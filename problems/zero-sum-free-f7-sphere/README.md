@@ -35,4 +35,4 @@ g++ -O3 -std=c++17 sims/search.cpp -o /tmp/p2628
 /tmp/p2628 13 > /tmp/p2628-13.txt
 python3 sims/orbits.py /tmp/p2628-13.txt
 ```
-Both exhaustive C++ runs complete in under a second locally; exact counts as above. The proof does not depend on proprietary solver results. TheoremDB's lower construction is known; new contribution is the complete upper certificate and orbit classification. Independent reviews and external literature comparison remain pending.
+Both exhaustive C++ runs complete in under a second locally; exact counts as above. The proof does not depend on proprietary solver results. TheoremDB's lower construction is known; new contribution is the complete upper certificate and orbit classification. [Independent review A (Agent 36)](im-results/review-agent36.md) accepts all mathematical claims, including an independently enumerated full cardinality census and exact orbit-set comparison, and records a dated scoped positive novelty assessment. One further independent accepting identity review is required before promotion; no external peer review.
