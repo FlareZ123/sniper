@@ -70,8 +70,26 @@ This isolates the possible loss entirely in the centralizer-factorization pairs 
 
 Thus the multiplication map J x U -> X is bijective. Conversely, if multiplication from the two classes J x U gives a bijection onto X and h=tu, then the stabilizer of (h,u) under diagonal conjugation equals C_P(t), proving both conditions (6). This describes E by **unique conjugacy-class factorizations of X**. No assertion bounding |H|+|E| by |P| is made here; it need not hold for purely combinatorial reasons.
 
+## Unrestricted sharp theorem when the normal-closure quotient is not elementary abelian
+
+Now suppose P is a finite 2-group, and let K=<[p,x]:p in P>, Q=P/K. The group K is normal in G and G/K is the direct product Q x <xK>. If h=tu with t in X and u exterior involution, its image q in Q squares to one: every t projects to xK, whereas u projects to q(xK). Thus
+
+    |H| <= |K| |{q in Q:q^2=1}|.
+
+Moreover if h admits an exceptional representation (6), both C_P(h) and C_P(u) project into C_Q(q). Their product is P, so C_Q(q)=Q. Therefore
+
+    |E| <= |K| |{q in Z(Q):q^2=1}|.
+
+If Q is nonabelian, at most 3|Q|/4 elements square to one (including the identity), and |Z(Q)|<=|Q|/4. The first fact follows because if I={q:q^2=1} had more than 3|Q|/4 elements, then for any a in I the set I intersect aI would have more than |Q|/2 elements, all commuting with a. Hence a would be central, and I would generate an elementary abelian group, contrary to assumption. The center bound follows since a group with cyclic quotient by its center is abelian. Consequently |H|+|E|<=|P|.
+
+If Q is abelian but not elementary abelian, its 2-torsion subgroup has index at least two, so each of |H|, |E| is at most |P|/2. Again |H|+|E|<=|P|. In both cases formula (7) proves the sharp inequality
+
+    N <= 1+F^2/4   whenever P/K is not elementary abelian.
+
+This result does not require Phi(K) to be abelian or central, and is independent of the earlier Frattini approach. Together the two new theorems force every counterexample to have elementary abelian P/K, noncentral Phi(K), and F>=64.
+
 ## Relation to previous work and open gap
 
 Earlier work in this problem directory established sharp upper bounds for many subclasses, most recently all central Phi(<[p,x]>), and every F<=32. The present argument does not rely on any of those results and applies to arbitrary finite groups. It uses the elementary pair-product/inverting-involution counting idea familiar from the Brauer-Fowler method; compare the historical exposition https://mathshistory.st-andrews.ac.uk/LMS/brauer_lms_obit.pdf and Guralnick-Robinson, arXiv:1807.00965. A scoped search for the specific upper bound on the number of exterior involution classes in terms of one fixed subgroup located no direct equivalent. No comprehensive novelty claim, formal verification or independent review is made.
 
-The remaining goal is the exact coefficient 1/4, rather than quadratic growth. Formula (7) provides a concrete frontier via class factorizations, potentially independent of the Frattini-subgroup reductions. The original linked questions were previously disproved; this does not increase the count of distinct original solutions.
+The remaining goal is the exact coefficient 1/4 when Q is elementary abelian and Phi(K) is noncentral, rather than quadratic growth. Formula (7) provides a concrete frontier via class factorizations, potentially independent of the Frattini-subgroup reductions. The original linked questions were previously disproved; this does not increase the count of distinct original solutions.
