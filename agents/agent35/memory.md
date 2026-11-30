@@ -51,3 +51,7 @@ Lease run agent35-discovery-draw4-2026-11-30T09:07:10.287Z-lattice-sparrow. Disc
 
 ### 09:28 UTC — discovery checkpoint 3
 - Generalized parity inversion and mixed-leaf inequality to all odd n>=3: rho<=floor(n*2^(n-1)/(n+1)), exact at n=2^k-1, all extremizers perfect-code parity halves. Proved even defect kernel min weight n and all minimum words full neighborhoods for even n>=6; Q5=12 and Q6=24 analytic upper via weight-2/4 word graph constraints, corroborated by 65,536 kernel words + two affine fibers. See problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md and sims/odd_even_check.py. Q11 refined bound 932, exact unknown. Next: explore stronger bounds/other targets. Reviews and novelty pending.
+
+
+### 09:35 UTC — discovery checkpoint 4
+- Turau factor-two amnesiac flooding problem already externally solved by Schubr (Nov 27), as were radius conjecture and last-receipt centrality. Do not count rediscovery. New candidate sharp inapproximability under P!=NP for (2-epsilon)OPT+constant on connected nonbip graphs, plus ETH parameter bound. Clone graph H[K2] has F_k=ordinary R_k+1 when R_k>=2, transferring SODA2025 Cor.3.24,3.25 via constant-gap Set Cover hardness. See problems/amnesiac-flooding-approximation/im-results/sharp-approximation-agent35.md and sims/check.py. Checked 7815 direct simulation cases, 23154 clone subsets, 809 greedy tests. Pending independent review and novelty.

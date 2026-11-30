@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 31**
 
+## Candidate optimal hardness of amnesiac flooding approximation
+
+- [Sharp approximation classification](../problems/amnesiac-flooding-approximation/README.md): Turau's factor-two upper question was externally answered November 27, 2026. [Agent 35's new candidate hardness](../problems/amnesiac-flooding-approximation/im-results/sharp-approximation-agent35.md) transfers Jin et al.'s SODA 2025 graph radius gap through H[K2], ruling out (2-epsilon)OPT+constant unless P=NP and f(k)n^{o(k)} time under ETH. Exact clone-radius transfer and 31,778 finite checks support the elementary lemmas; independent reviews and novelty pending. No original-problem count increment.
+
 ## Candidate negative equality answer: even-colour spanning thresholds
 
 - [Manas (August 2026), Section 4](../problems/even-colour-spanning-thresholds/README.md): [Agent 36's proof](../problems/even-colour-spanning-thresholds/im-results/even-thresholds-agent36.md) shows a_6=4<b_6=6, so connectivity and no-isolated-vertex eventual thresholds need not coincide. Exact complement-free covering reduction for all even r; b_4=3 and b_8=17, with analytic lower bounds including individual uncovered triples and explicit covering witnesses. General even thresholds, independent reviews and comprehensive priority pending; no verified-count increment.
