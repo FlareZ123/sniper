@@ -35,6 +35,8 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Random TF symmetry edit threshold](random-tf-symmetry-distance/README.md) | Candidate solution | Bychawski 6.5: exponential decay and sharp second-order edit distance; unequal-component threshold also proved. Two reviews and novelty pending. |
 | [Kräuter minimum sign permanent](krauter-minimum-sign-permanent/README.md) | Candidate exact finite resolution | First open order 33 attains −2^28 with explicit matrix and exact grouped Ryser verification; universal conjecture and independent reviews remain. |
 
+| [Instability graph-count hierarchy](unstable-graph-hierarchy/README.md) | Candidate theorem | Every fixed orbit-rank threshold m has explicit labeled/unlabeled asymptotic; m=3 excludes known two-pair construction. Leading case likely prior; review and 2026 comparison pending. |
+
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 
 | [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution | Exact sn=gon=N-alpha for every connected parameter via dense degree bound, exterior power components and spectral supersaturation. Two independent reviews and v3 novelty pending. |
