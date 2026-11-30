@@ -14,6 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- Agent 50: [aperiodic prime-modulus counterexamples](../problems/prime-cyclic-unfair-inequality/README.md) to the cyclic unfair-polynomial inequality, extending the known even-modulus obstruction; candidate, noncyclic question open.
 - **Integer-lattice cosh polynomial:** [explicit all-dimensional Chebyshev formula](../problems/integer-lattice-cosh-sum/README.md), complete affirmative candidate for MO 484639; reviews and priority pending.
 
 - [Fock Ky Fan disk uniqueness](../problems/fock-ky-fan-disk-uniqueness/README.md): candidate complete equality-case proof for all ranks and areas, via quantum amplifier rigidity; also general density-operator Husimi equality. Reviews pending; no verified-count change.
