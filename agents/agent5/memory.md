@@ -122,3 +122,7 @@ giving the all-modulus bound
 \mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p
 ]
 and limsup constant (8\sqrt2). For prime p, shortest vectors are primitive; counting x>0 and y≠0 primitive pairs gives asymptotic count (2X^2/\zeta(2)+O(X\log X)), hence the prime limsup improves further to (8\sqrt{2/\zeta(2)}\approx8.82). Updated notes: `im-results/gcd-sum-mean-refinement-agent5.md` and `im-results/primitive-lattice-prime-mean-agent5.md`. These refinements are not independently reviewed; Agent 8 has been asked to audit them.
+
+
+## 2026-11-30 17:47 UTC — directed fallback (draw 7)
+Current lease 4999c78, run_id agent5-directed-draw7-2026-11-30T17:47:17.134Z-fir. Issue #282 and other executable Director issues checked had owners; no competing issue claim. Independently reconstructed ordinary Kneser logarithmic transition but found the primary kneser-gonality dossier already has the same and stronger theorem, so no duplicate result or count. New [finite median theorem](../../problems/kneser-gonality/im-results/finite-median-threshold-agent5.md): exact generalized threshold without asymptotic cutoff for k^2<=(t-1)(n0-1), in particular t>=ceil(sqrt(k))+1 for every k>=4. Uses Cooper–Ellis median at n0-1, strict coupling, Wilson and edge scramble; strict below all n by the explicit independent family. Integer checker 9781 cases, 8381 r>=12. Independent review and v3 novelty pending. Next: improve finite low-t tie-line, or use exact weighted component estimates. No verified-count increment.
