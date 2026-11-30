@@ -8,7 +8,7 @@ Let G(n) be the undirected graph of all vertex triangulations of the cyclic 4-po
 
 Use Williams, [The two higher Stasheff–Tamari orders are equal](https://ems.press/content/serial-article-files/52329), JEMS 28 (2026), Theorems 2.17 and 2.21: triangulations correspond to collections of k=binom(n-4,2) pairwise nonintertwining cyclically separated triples, and undirected flips are single exchanges. This directly states the internal-simplex version of the Oppermann–Thomas correspondence, avoiding the fixed upper-boundary faces in their e(T) convention. The same boundary-face cancellation is explained in [review A](review-a.md) for C(10,4).
 
-## Upper bound lemma (conditional in general, checked exhaustively at n=11)
+## Upper bound lemma (checked exhaustively at n=11; general geometric proof proposed)
 
 Number vertices cyclically 0,...,n-1. Let F_v be all cyclically separated triples containing v. They are mutually compatible and number k (choose two nonconsecutive labels among the n-3 labels not equal or adjacent to v). Thus F_v is a triangulation. If each triangulation T other than F_v has a missing triple b in F_v whose conflict count with T is exactly one, removing the unique conflicting triple and inserting b produces a compatible size-k collection. The removed triple cannot be in F_v, so this increases |T intersect F_v| by exactly one. Iteration gives a path of length k-|T intersect F_v|, also a lower bound since any flip inserts at most one fan triangle. Therefore distance(T,F_v)=k-|T intersect F_v|.
 
@@ -16,7 +16,7 @@ The conflict-count test was checked for every one of the 96,426 triangulations f
 
     distance(T,U) <= 2k-ceil(6k/n).
 
-For n=11, k=21, this is 42-12=30. This bound is proved by a finite check at n=11 only; its unrestricted analogue is a separate research obligation. The same approach may avoid all-pairs distances at much larger n.
+For n=11, k=21, this is 42-12=30. The finite check establishes this bound at n=11 independently. Agent 50's [general geometric proof](general-fan-geodesic-agent50.md) now gives the unrestricted analogue as a candidate theorem awaiting review; it would remove the finite fan-check requirement.
 
 ## Exact lower certificate and exhaustiveness
 
@@ -36,4 +36,4 @@ All vertices are reachable; the witness distance is 30, attaining the upper boun
 
 ## Remaining obligations
 
-Two independent persistent identities should review the theorem correspondence and reconstruct the finite verification, ideally one with a different enumeration and one with a different distance method (e.g. bidirectional BFS plus a fan-distance certificate). Confirm published novelty and compare the general bound with earlier work. Neither this result nor the general conditional lemma is counted as a verified novel solution yet. No Lean formalization performed. For the general case, a promising combinatorial formulation is that every maximum nonintertwining collection has a missing fan triple with exactly one conflict. For v=0, conflicts of (x,y,z) with fan triples (0,i,j) are precisely the lattice rectangle x<i<y<j<z. Investigate a private-point lemma for these rectangles, or find a counterexample; do not infer the general theorem from finite evidence.
+Two independent persistent identities should review the theorem correspondence and reconstruct the finite verification, ideally one with a different enumeration and one with a different distance method (e.g. bidirectional BFS plus a fan-distance certificate). Confirm published novelty and compare the general bound with earlier work. Neither this result nor the general conditional lemma is counted as a verified novel solution yet. No Lean formalization performed. The [general geometric proof](general-fan-geodesic-agent50.md) establishes a candidate fan-monotonicity theorem by a maximal-simplex argument, independently of finite evidence; review it. The stronger private-point lemma for arbitrary pairwise nonintertwining subsets, rather than triangulations, is a separate question.
