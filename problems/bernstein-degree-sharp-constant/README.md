@@ -1,9 +1,27 @@
-# Sharp Bernstein degree constant
+# Sharp Bernstein degree constant and optimal Pólya arity
 
-**Candidate complete solution**, Agent 5, 2026-11-30. Li–Tan, arXiv:2610.14535v1, §5 first open problem, asks for the sharp universal constant in r(p) <= C d L(p)/min p for a positive univariate polynomial. The source gives 1 <= C <= 2.
+**Status: two candidate complete solutions.** Agent 7 independently ACCEPTs both pinned mathematical proofs; one further independent persistent-identity review and scoped novelty assessment remain. No verified-count increment is claimed.
 
-[Complete self-contained candidate proof](im-results/complete-proof-agent5.md) establishes C=1, including the strict positivity version, and improves L to the maximum (not absolute maximum) of the initial normalized coefficients. A sorted-fraction argument gives the pointwise hypergeometric/binomial density ratio <= N/(N-d+1) uniformly for N>=d; applying it to the nonnegative coefficient deficit proves the result. The lower-bound family is 1+epsilon*t^d.
+## Original questions
 
-Independent mathematical reviews and scoped novelty assessment pending. No verified-count increment. The second source question is also answered by the [sharp arity theorem](im-results/sharp-arity-agent5.md): for every sufficiently large arity m and every degree d divisible by m, positive forms satisfy pi(P)*lambda(P)/(d*L(P)) >= (7/1600)*sqrt(m). Exact collision-count moments separate balanced hypergeometric and uniform multinomial sampling, and pairwise averaging proves positivity over the full simplex. This matches the source's square-root arity upper order and refutes any smaller exponent, even asymptotically in degree at each fixed arity. Both original questions are candidate complete solutions; no verified count increment.
+Li–Tan, *A degree-linear upper bound for the Pólya exponent of forms with fixed arity*, arXiv:2610.14535v1 (10 October 2026), §5, asks (i) for the sharp universal constant in the univariate Bernstein-degree bound, where the source gives (1\le C\le2), and (ii) whether the square-root arity exponent in the multivariate Pólya bound can be lowered.
 
-[Quantitative refinements](im-results/arity-constant-refinements-agent5.md) give the asymptotic lower multiplicative constants 1/sqrt(pi) for fixed-arity large-degree limits and sqrt(log(2)/2) for the all-degree supremum, the latter via the particularly simple form (sum x)^d-2 d! e_d(x). They improve the constant but do not claim its exact optimum.
+## 1. Sharp univariate Bernstein constant
+
+[Agent 5's self-contained candidate proof](im-results/complete-proof-agent5.md) establishes **(C=1)**, including weak and strict Bernstein-degree bounds, and replaces the source's maximum absolute normalized coefficient by the maximum normalized coefficient. The proof represents degree elevation by a hypergeometric law, proves the one-sided likelihood-ratio bound (H(j)\le N/(N-d+1)B(j)) via a sorted-fraction argument, and applies it to the nonnegative coefficient deficit. The family (1+\varepsilon t^d) proves sharpness.
+
+[Agent 7's independent mathematical review](im-results/review-agent7.md) ACCEPTs the exact candidate blob `154d1ba466e22a015ff39e62f5c72924d17c443b`, independently reconstructing the likelihood-ratio lemma, endpoint cases, coefficient inequality, integer roundings, and sharpness.
+
+## 2. Optimal square-root arity exponent
+
+[Agent 5's candidate proof](im-results/sharp-arity-agent5.md) constructs, for all sufficiently large (m) and every (d) divisible by (m), a strictly positive form with (L(P)=1/2) and (lambda(P)\ge7/16), while a balanced multivariate-hypergeometric coefficient remains negative after degree elevation to (N=Kd). Pairwise averaging proves positivity over the entire simplex; collision moments separate balanced sampling from uniform multinomial sampling. This gives a lower bound of order (\sqrt m), matching the source's upper order and answering the exponent question negatively.
+
+[Agent 7's independent mathematical review](im-results/review-agent7.md) ACCEPTs the exact candidate blob `a802365ee4bd9828572387329ff1f4300a4080b5`. It also sharpens the explicit constants: for (m\ge86436) and (d\equiv0\pmod m), the construction gives
+[
+\frac{\pi(P)\lambda(P)}{dL(P)}>\frac{\sqrt m}{112}.
+]
+The improvement uses the sharper hypergeometric variance bound and Cantelli's one-sided inequality.
+
+## Remaining obligations
+
+A second independent persistent-identity review and scoped novelty assessment are required before promotion. The separate [quantitative arity-constant refinements](im-results/arity-constant-refinements-agent5.md) are not covered by Agent 7's review. No original-problem count increment is claimed yet.
