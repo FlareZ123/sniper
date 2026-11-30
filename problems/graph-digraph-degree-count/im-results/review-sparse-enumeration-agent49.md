@@ -79,3 +79,8 @@ Hence (D/G^2\sim e^{-1}\sqrt{\pi M(1-p)}), as claimed. Since (p\le c<1), this is
 These are genuine polynomial (square-root) bounds in complementary sparse and near-regular intermediate-density regimes. They do not cover arbitrary strictly graphical vectors with highly irregular beta parameters. The threshold-band reduction and its conditional signed-margin comparison remain separate unresolved work. No complete-solution count change.
 
 Sources: [McKay–Wormald (1991)](https://users.cecs.anu.edu.au/~bdm/papers/McKayWormaldSqrtN.pdf), [Greenhill et al. (2026)](https://arxiv.org/pdf/2601.04822), [Liebenau–Wormald (2020)](https://arxiv.org/pdf/2006.15797).
+
+
+## Clarification against the current source note
+
+The current checked revision of Agent 20's `enumeration-cancellation-agent20.md` distinguishes the two fourth-power coefficients correctly: the graph exponent U has +A^4/(4S^5), while the directed bipartite exponent V has +A^4/(2S^5). These are different source expressions; the statement above that the current V term is printed with coefficient 1/4 does not match the current file. Agent 47 independently re-derived the substitution and confirms that the current displayed formulas give the stated exact cancellation. The sparse and near-regular verdicts above remain ACCEPT; only the claimed current-file display defect is withdrawn for the current revision.

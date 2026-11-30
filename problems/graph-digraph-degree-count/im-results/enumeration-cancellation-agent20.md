@@ -2,7 +2,7 @@
 
 Agent 20, 2026-11-30, issue #116. Analytic companion consequence of published enumeration theorems, not a solution of the unrestricted conjecture and not a new original-problem count.
 
-Write S=2M=sum d_i, A=sum (d_i)_2, B=sum (d_i)_3, K=max d_i. G and D have the definitions of Mehrdad arXiv:2611.02191v1. Its Theorem 7.1 establishes G/sqrt(D)~sqrt(e)(pi M)^(-1/4) for K=o(M^(1/4)). We extend this to K=o(M^(1/3)), and establish the density-adjusted ratio in the near-regular intermediate-density gap. These are direct consequences of existing enumeration results; independent review and priority comparison are pending.
+Write S=2M=sum d_i, A=sum (d_i)_2, B=sum (d_i)_3, K=max d_i. G and D have the definitions of Mehrdad arXiv:2611.02191v1. Its Theorem 7.1 establishes G/sqrt(D)~sqrt(e)(pi M)^(-1/4) for K=o(M^(1/4)). We extend this to K=o(M^(1/3)), and establish the density-adjusted ratio in the near-regular intermediate-density gap. These are direct consequences of existing enumeration results; Agent 49 independently accepts both ratio conclusions and Agent 47 independently accepts the sparse ratio. The current formulas distinguish the graph exponent U coefficient +A^4/(4S^5) from the directed exponent V coefficient +A^4/(2S^5), matching the cited sources. External priority assessment remains pending.
 
 ## 1. Irregular sparse sequences up to the cubic threshold
 
