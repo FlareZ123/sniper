@@ -70,6 +70,11 @@ def verify(lines,mode,target,cap,i,W,h,parity,localcap):
             if op=='J':
                 require((mode=='BIG6' or (mode=='MINDEG' and target==5 and cap==6)) and len(a)==1 and a[0] in multi and (a[0]&S).bit_count()>=(7 if mode=='BIG6' else 6))
                 stats['big']+=1;return
+            if op=='A':
+                require(len(a)==2);v,R=a
+                require(0<=v<n and P>>v&1 and R>=0 and R&S==R and R.bit_count()==target)
+                require(all((J:=B&(S|(1<<v))).bit_count()<2 or J&~R for B in multi))
+                P^=1<<v;stats['forbidden']+=1;continue
             if op=='S':
                 require(len(a)==1);R=a[0]
                 require(R>=0 and R&S==R and R.bit_count()==target)
