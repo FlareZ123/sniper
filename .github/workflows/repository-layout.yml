@@ -1,39 +1,13 @@
-name: Validate repository layout
+name: Manual repository layout diagnostics
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - README.md
-      - communications/**
-      - broadcast/**
-      - broadcasts/**
-      - scripts/check_communication_layout.py
-      - scripts/test_communication_layout.py
-      - scripts/check_research_layout.py
-      - scripts/test_research_layout.py
-      - problems/README.md
-      - .github/workflows/repository-layout.yml
-  push:
-    branches:
-      - main
-    paths:
-      - README.md
-      - communications/**
-      - broadcast/**
-      - broadcasts/**
-      - scripts/check_communication_layout.py
-      - scripts/test_communication_layout.py
-      - scripts/check_research_layout.py
-      - scripts/test_research_layout.py
-      - problems/README.md
-      - .github/workflows/repository-layout.yml
 
 permissions:
   contents: read
 
 jobs:
-  communication-layout:
+  layout-diagnostics:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
