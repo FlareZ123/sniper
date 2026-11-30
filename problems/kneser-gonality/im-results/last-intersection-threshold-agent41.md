@@ -17,7 +17,7 @@ Consequently the exact threshold in the $t=k-1$ slice of Ballinas–Caine–Hopk
 \[
  f(k,k-1)=2k\quad(k\ge3),\qquad f(2,1)=6.
 \]
-The lower-threshold obstruction is explicit: for $k\ge3$, $n=2k-1$ is connected and the $k+1$ $k$-subsets of a fixed $(k+1)$-set form an independent family, so
+The graph is connected whenever $n\ge2k-1$ and $k\ge3$: two vertices with intersection at most $k-2$ are adjacent; if $A=S\cup\{x\}$ and $B=S\cup\{y\}$ have intersection $k-1$, choose $k-2$ elements from $[n]\setminus(A\cup B)$ and adjoin $x,y$ to obtain a common neighbor (there are at least $k-2$ available elements). The lower-threshold obstruction is explicit: for $k\ge3$, $n=2k-1$ is connected and the $k+1$ $k$-subsets of a fixed $(k+1)$-set form an independent family, so
 $\operatorname{gon}\le N-(k+1)<N-k=N-\binom{k}{1}$. For $k=2$, the Petersen graph $G(5,2,1)$ has gonality at most $4<6$; $G(4,2,1)$ is disconnected.
 
 ## Two standard reductions
