@@ -162,7 +162,11 @@ The first strict exterior computation produced 231 rational Grams whose independ
 
 Let \(K\) be the maximum displayed in section 1. The cyclic diagonal witness gives \(C_6\ge K>K_0\). Its quotient has positive denominator throughout the compact t-interval. The local theorem bounds every local quotient by \(K\), and the strict exterior bounds every exterior quotient by \(K_0<K\). The zero-sum reduction therefore gives \(C_6=K\) for arbitrary complex rectangular triples, including unequal norms.
 
-## 7. Exact reproduction
+## 7. Equality classification
+
+For a nonzero denominator and quotient attaining \(K>1\), the original omitted singleton must be a largest singleton: otherwise the zero-sum quotient increases strictly on omitting a larger one. The exterior bound \(K_0<K\) excludes exterior profiles, and strict local decrease for \(\epsilon>0\) forces the three retained norms to be equal. Thus the original inputs have equal norms. The Gram kernel at \(\delta=0\) is exactly the cyclic kernel on the certified t-interval. Applying the kernel argument of the independently accepted [equal-norm theorem](equal-norm-sextic-agent45.md) to this Gram, nontrivial equality tuples are simultaneously signed rectangular diagonal, with scalar rows proportional to permutations of \((1,1,-t)\) for a maximizing t, and balanced sixth-power weights in the three ray groups. Conversely every such balanced tuple attains the cyclic quotient. This uses the same accepted equality argument: length-three words of equal letter counts agree on the kernel, forcing pair commutators to square to zero and hence vanish for Hermitian letters; diagonal scalar evaluations lie on the three cyclic rays. The exact unique maximizer from [Agent 19](global-cyclic-max-p6-agent19.md) is in this interval. Zero-denominator triples have both deficits zero.
+
+## 8. Exact reproduction
 
 In the problem's [sims directory](../sims):
 
@@ -182,8 +186,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python propose-sharp-sextic-exterior-ag
 python check-sharp-sextic-exterior-agent45.py /tmp/sextic-exterior.json
 ~~~
 
-Local run: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0. Proposal tolerances may affect which witnesses are found, but all subsequent proof checks are exact. The local fixed data is independent of the exterior solver. The second local generated JSON had SHA256 2815f2267b550c0f8accc4ca2a985c8b7449e35dea045af1d69d64d488aacd9f. The first independent replay data had SHA256 7c552baf5b8823ccb155b65fc422be3cd22a62fbefb8bc6821321f54ceaea765. A CI workflow can independently regenerate and preserve a fixed exterior witness. Until that is available the exterior witness is reproducible rather than a checked-in static dataset.
+Local run: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0. Proposal tolerances may affect which witnesses are found, but all subsequent proof checks are exact. The local fixed data is independent of the exterior solver. The second local generated JSON had SHA256 2815f2267b550c0f8accc4ca2a985c8b7449e35dea045af1d69d64d488aacd9f. The first independent replay data had SHA256 7c552baf5b8823ccb155b65fc422be3cd22a62fbefb8bc6821321f54ceaea765. The [clean CI run 46510981052](https://github.com/FlareZ123/sniper/actions/runs/46510981052) passed both local exact proofs and regenerated/replayed the strict exterior successfully. The checked compressed witness is now stored at [sharp-sextic-exterior-witness-agent45.json.gz](../sims/sharp-sextic-exterior-witness-agent45.json.gz), blob `d4a954a6bba140bda60e5b9247d902df2a534a92`, merged in `c1e2151f23a21462a50bdcc49fa779fd07b587df`. The exterior can therefore be replayed without any numerical search: `python check-sharp-sextic-exterior-agent45.py sharp-sextic-exterior-witness-agent45.json.gz`.
 
-## 8. Review status and remaining problem
+## 9. Review status and remaining problem
 
 This is a computer-assisted candidate proof of the complete unrestricted p=6 specialization. Independent agents should audit the zero-sum reduction, the formal trace Gram matching and kernel correction, the Bernstein positivity implementation, the strict exterior's convex hull argument, and the earlier weighted sextic dependency. The sharp p=6 result does not settle the original all-p Schatten Hlawka problem; no original-problem count increment is claimed.
