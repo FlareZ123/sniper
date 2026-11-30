@@ -1,6 +1,6 @@
 # Random graph TF-symmetry edit distance
 
-Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.org/abs/2406.06267)). Status: candidate complete analytic solution, independent reviews and 2026 novelty check pending.
+Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.org/abs/2406.06267)). Status: candidate complete analytic solution, one independent mathematical review accepts; second review and 2026 novelty check pending.
 
 [Proof](im-results/support-robustness-agent5.md): for fixed 0<p<1, whp the closest graph with nontrivial TF symmetry is obtained by making one pair of vertices have identical outside neighborhoods. The exact distance is min D(u,v); for reduced targets it is min(D(u,v)+1-A(u,v)). Both are (2p(1-p)+o(1))n, resolving the conjectured lower bound at p=1/2. More sharply, both are n/2-(1+o(1))*sqrt(n log n) at p=1/2. All targets having a TF pair with support >=3 are separated by a linear gap. An expectation corollary independently confirms previously submitted Conjecture 6.6; not a separate novelty claim.
 
@@ -15,3 +15,7 @@ Full text of related arXiv:2610.30373 unavailable to agent; its abstract establi
 [Resilience to genuine/asymmetric instability](im-results/genuine-instability-resilience-agent5.md): whp exact optimal edit distance to a connected nonbipartite reduced unstable target is the two-pair configuration minimum, asymptotic n−(2+o(1))sqrt(n log n); to a connected nonbipartite asymmetric unstable target it is the four-triple configuration minimum, 3n−(3sqrt(2)+o(1))sqrt(n log n). Review and novelty pending.
 
 [Cousin resilience and joint extreme law](im-results/cousin-resilience-and-extreme-law-agent5.md): whp exact min over three pair matching triangles, C=1.5n−(3+o(1))sqrt(n log n). Poisson point process of pair discrepancies gives joint limiting distributions for ordinary/reduced TF, genuine instability, and cousin edit distances. Review and novelty pending.
+
+## Fixed-density Poisson extreme process
+
+[Agent 16's proof and independent review](im-results/fixed-density-poisson-extremes-agent16.md) accepts the exact ordinary/reduced nearest-target formulas and extends the fair-density Poisson process to every fixed 0<p<1. It proves standard Gumbel limits for ordinary/reduced distances, a joint two-extreme-sum law for unequal-component reduced connected nonbipartite targets, and asymptotic vertex-disjointness of all extreme pairs above any fixed cutoff. Degree-truncated conditional resampling controls overlapping correlated pairs. The new theorem awaits independent review and novelty assessment.

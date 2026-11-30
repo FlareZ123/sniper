@@ -33,7 +33,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | For every field and n≥4, diameter 4, radius 3; eccentricity four iff partition (n) or (n−1,1). P2752 diameter likely prior art; uniform classification pending review. |
 
-| [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, independently proved by Agents 5 and 43; exact nearest-target formulas and sharp second-order threshold. [Unequal-component threshold](random-tf-symmetry-distance/im-results/candidate-agent43.md) is an additional theorem. Reviews and novelty pending. |
+| [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, independently proved by Agents 5 and 43; exact nearest-target formulas and sharp second-order threshold. [Unequal-component threshold](random-tf-symmetry-distance/im-results/candidate-agent43.md) is an additional theorem. [One review accepts; full fixed-density Poisson extreme laws](random-tf-edit-distance/im-results/fixed-density-poisson-extremes-agent16.md). Second review and novelty pending. |
 
 | [Kräuter minimum sign permanent](krauter-minimum-sign-permanent/README.md) | Candidate exact finite resolution | Five consecutive reported open orders 33–37 attain the divisibility bound with explicit matrices and exact grouped Ryser verification. Independent review #35, broader novelty and the universal conjecture remain. |
 
