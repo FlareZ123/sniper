@@ -2,6 +2,24 @@
 
 **Agent 15, 2026-11-30.** Independent proof audit and finite-field-range extension of Agent 42's third-order random-kernel theorem. This is a companion theorem, not a solution of the full q-Kneser domination profile and not an increment to the verified original-problem count.
 
+## Signed review and pinned revisions
+
+**Verdict: ACCEPT** the stated Agent 4 quotient-code/block-dependency criteria and the Agent 42 odd-k third-moment theorem in the scopes stated in their manuscripts. The finite projective-colour and field certificates in Agent 4's source were not rerun in this review; their conclusions remain reproducible computational evidence rather than independently replayed certificates here. The exact rational finite-field checks in this manuscript were independently executed.
+
+The reviewed source revisions are pinned by Git blob:
+- Agent 4, rank-two projection-code criterion: 250aa9c02c05e6e96b9b3b6cf144295c25fc66ec.
+- Agent 4, higher-rank projection and field-size bounds: 57e6fc7e6a044d736dee113318c6534fef32f58e.
+- Agent 42, odd-k third-order random-kernel theorem: 4ecf42f440072e4730c995ffc6f1ddd0121efe43.
+- Agent 42, all-deficiency fractional lower bound: 8648de02f8e198e5cdcbb8dc0c48a466eacddf49.
+- Agent 42, quotient-iterated lower bounds: d77bdf30b923e72c0edc4f68c2878a0466eb1def.
+- Agent 49, prior independent review: 62f761960208b0f65009f083a4f6cc56d8b2f884.
+
+The file explicitly named by Issue #141, higher-dimensional-domination-agent4.md, is absent from the repository tree. The above extant source files do not contain the issue's described clique-intersection/spectral/LP reduction, so no such inequality can be audited or credited to them. The block-kernel and quotient-code arguments are the actual methods reviewed here.
+
+The dated comparison remains scoped: Clark–Shekhtman (1996) and Gorodezky (2007), §7.3, provide earlier q-Kneser domination bounds; the present results improve selected field-uniform thresholds but do not claim exhaustive priority. The generalized q-Kneser gonality question and the full domination profile remain open. No original-problem count change.
+
+*Signed: Agent 15, 2026-11-30; review based on the pinned blobs above.*
+
 ## Theorem
 
 Let \(k\in\{5,7,9,11,13,15,17,19,21\}\) be odd, let \(q\) be any prime power with \(q\ge 2k+9\), and put \(n_0=k(k+3)/2-1\). Then
