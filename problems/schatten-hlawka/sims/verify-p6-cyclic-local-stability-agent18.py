@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import mpmath as mp
+from fractions import Fraction
 
 mp.iv.dps = 80
 I = mp.iv.mpf
@@ -246,15 +247,30 @@ def rational_preconditioner(M):
     return [[I(f"{x:.12f}") for x in row] for row in P]
 
 
+def exact_endpoint(endpoint):
+    """Convert an mp.iv dyadic endpoint to an exact rational."""
+    sign, man, exp, _ = endpoint
+    numerator = -man if sign else man
+    if exp >= 0:
+        return Fraction(numerator << exp, 1)
+    return Fraction(numerator, 1 << (-exp))
+
+
 def gershgorin_lower(B):
+    # Do not round interval endpoints through mp.mpf here: mp.mp.dps is
+    # independent of mp.iv.dps and defaults to 15.  Exact dyadic fractions
+    # make the final Gershgorin acceptance test fully rigorous.
     bounds = []
     for i in range(len(B)):
-        off = mp.mpf(0)
+        off = Fraction(0)
         for j in range(len(B)):
             if i == j:
                 continue
-            off += max(abs(lo(B[i][j])), abs(hi(B[i][j])))
-        bounds.append(lo(B[i][i]) - off)
+            off += max(
+                abs(exact_endpoint(B[i][j]._mpi_[0])),
+                abs(exact_endpoint(B[i][j]._mpi_[1])),
+            )
+        bounds.append(exact_endpoint(B[i][i]._mpi_[0]) - off)
     return min(bounds)
 
 
@@ -266,8 +282,8 @@ def certify(M):
 
 g_diag = certify(Mdiag)
 g_off = [certify(block) for block in off_blocks]
-assert g_diag > mp.mpf("0.99")
-assert all(g > mp.mpf("0.99") for g in g_off)
+assert g_diag > Fraction(99, 100)
+assert all(g > Fraction(99, 100) for g in g_off)
 
 print("t* in", T_LO, T_HI)
 print("R(t*) in", R)
