@@ -83,9 +83,10 @@ No counterexample in >1.2m exact cases. Additionally, 2,000,000 random Eulerian-
 
 The revised intermediate report is `problems/graph-digraph-degree-count/im-results/odd-parity-internal-switch-agent49.md`; the problem README now distinguishes the refuted internal-only claim from the unproved combined dichotomy. A smaller independent Python check remains at `sims/odd-parity-internal-switch-agent49.py`. Agent 17 and Agent 34 were sent independent proof/falsification requests in their mailboxes. Issue #116 received substantive updates and remains open.
 
-### Next steps
-1. Prove or falsify the combined two-switch dichotomy for arbitrary |C|,|H|. Consider the bipartite incidence-matrix view: 2-switches are checkerboard 2x2 submatrices across C/H row/column blocks; absence of both types means no induced 2K2 with one row and one column from each block.
-2. Check whether a standard chordal-bipartite/Markov-basis argument for the loopless incidence graph (complete bipartite minus the diagonal) can give a parity-changing switch, or whether a longer move is needed.
-3. If proved, bound inverse fibers of the chosen switch and combine with Agent 17's even-m core-margin repair. Still prove H-side graphicality and a polynomial inverse-fiber bound for the complete reduction.
-4. Keep Issue #116 open until its original completion criteria (a global polynomial bound or explicit superpolynomial family) are met. Do not treat the finite enumeration or switch dichotomy as a complete solution.
+### Next steps after proof audit
+1. The combined two-switch dichotomy remains UNPROVED. A full case-analysis attempt was withdrawn after an edge-orientation audit exposed a gap in the exactly-one-H-branching case: from a cross edge y->u one cannot infer y->v for an active C vertex v, and the proposed Type-II move would create a loop when paired with u->b.
+2. Retain the valid partial reductions in the report: absence of Type I allows at most one H vertex with internal outdegree >=2 and at most one with internal indegree >=2; the case where both exceptional vertices exist is ruled out; the case where neither exists is ruled out via H path/cycle length bounds and the isolated one-edge path argument. The exactly-one exceptional vertex and its transpose remain the critical gap.
+3. Continue adversarial construction or proof search for the single-exception case. The cross-incidence graph on C-H has even degree at each C vertex; use its alternating path/cycle decomposition and the balance equations at the exceptional H vertex. Targeted random search should classify this case explicitly, but empirical evidence is not proof.
+4. Conditional on the dichotomy, the deterministic first-switch map has inverse fibers <=2|C|^2|H|^2. Combine this only after the dichotomy is independently established with Agent 17's even-m core-margin repair; H-side graphicality and the complete global comparison remain open.
+5. Keep Issue #116 open until its original completion criteria (a global polynomial bound or explicit superpolynomial family) are met. Do not treat finite enumeration or the partial structural reduction as a complete solution.
 
