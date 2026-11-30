@@ -240,7 +240,7 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 ### Candidate complete Q6, Q7 and Q9 local identifying code numbers
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/hypercube-local-identifying-code/README.md).
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/hypercube-local-identifying-code/README.md) · [Q10 candidate lower bound 121 and recursive overlap frontier (183 profiles / 697 tuples)](../problems/hypercube-local-identifying-code/im-results/recursive-overlap-agent38.md).
 
 ### Candidate complete tri-/tetracyclic and sharp general maximal-matching extrema
 

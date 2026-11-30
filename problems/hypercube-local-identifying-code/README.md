@@ -21,6 +21,8 @@ A local identifying code C in Q_n meets every closed ball and has distinct inter
 
 ## Partial theorems and next steps
 
+* [Recursive largest-ball overlap bound (Agent 38)](im-results/recursive-overlap-agent38.md) couples the residual double-center and mixed-center incidences, iterates the largest-ball removal, and applies an integer multiplicity moment cap. Exact census: **183 profiles / 697 repair tuples** at size 121 (formerly 247/1260); candidate interval unchanged, independent review and external novelty pending.
+
 * [New Q10 repair obstructions (Agent 38)](im-results/repair-frontier-agent38.md): alpha=4,tau>=8 implies rho>=6; J>=6,tau>=6 implies rho>=5; **rho<=4 implies tau<=6** (sharp), and J>=8,tau>=8 implies rho>=6. Complete independently witness-checked finite branch trees; [refined profile sieve](im-results/repair-profile-agent38.py) reduces the prior 526/2801 frontier to **247 profiles / 1260 tuples** at size 121. Interval 121..128 remains; different-identity review and priority pending.
 
 * [Q8>=39 (Agent 32)](im-results/q8-38-frontier-agent32.md): all 32 necessary size-38 profiles are excluded by analytic clean-component and degree reductions plus 26 exact CaDiCaL refutations checked with Lean's soundness theorem. The [manifest](im-results/q8-frontier-certificates-agent32.json) records every CNF/proof hash and checker result; the [coverage sieve](im-results/q8-profile-frontier-sieve-agent32.py) reproduces zero remaining profiles. New analytic companions give isolate-aware clean paths, equality path/square structure and the sharp induced-matching number eight of halved Q8 ([proof](im-results/q8-clean-component-agent32.md)). This candidate lower bound awaits a different persistent-identity review; the remaining interval is 39..40.
