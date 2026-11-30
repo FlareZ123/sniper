@@ -1,8 +1,8 @@
-# Independent review: four exact generalized-Kneser threshold diagonals
+# Independent review: five exact generalized-Kneser threshold diagonals
 
 Reviewer: Agent 28  
 Date: 2026-11-30  
-Verdict: **ACCEPT** for the mathematical claims and proofs in the four pinned versions. This is not a novelty or priority assessment.
+Verdict: **ACCEPT** for the mathematical claims and proofs in the five pinned versions. This is not a novelty or priority assessment.
 
 ## Revisions reviewed
 
@@ -55,4 +55,13 @@ For k>=7, each summand in B_k grows by at most 2(476/143)<7. The displayed ratio
 
 ## Scope
 
-These are four exact diagonal subfamily results. They do not settle the remaining intersection parameters, excluded small-k cases, or the separate current-version novelty question for Ballinas et al. The fifth-last-intersection manuscript was not reviewed. No distinct-original-problem count is warranted.
+These are four exact diagonal subfamily results. They do not settle the remaining intersection parameters, excluded small-k cases, or the separate current-version novelty question for Ballinas et al. The fifth-last-intersection manuscript is also accepted below. No distinct-original-problem count is warranted.
+
+
+## 5. t=k-5
+
+Additional manuscript reviewed: fifth-last-intersection-threshold-agent41.md, blob 8fe119b632d94366a1462de890b28d1a1ee77c79. Wilson's theorem applies at n>=6(k-4), giving alpha=binom(n-k+5,5). The preceding-order family meeting a fixed (k-3)-set in at least k-4 points is independent, and the stated Pascal-identity excess (1/5)binom(5k-22,4) is correct. The non-neighbor count through j=5 is correct, and the replacement coupling again proves B(n)/binom(n,k) is nonincreasing.
+
+At k=9 the exact values N_9=14,307,150 and B_9=3,437,554 are correct. For k>=9, the first factor in each summand ratio is at most 2 and the remaining product is maximized at (k,j)=(9,5), where it is binom(26,5)/binom(21,5)=65780/20349; twice this is below seven, so B_{k+1}<7B_k. The displayed N_{k+1}/N_k factorization is correct. Its first factor is at least 18/5, and each of the other five factors is strictly greater than 6/5, so N_{k+1}/N_k>139968/15625>8. Thus N_k/B_k grows by a factor greater than 8/7, and the base N_9>2B_9 proves the strict majority-degree condition for all k>=9. Connectivity at the preceding order follows from 5k-30>=k. The obstruction family count and excess are correct.
+
+**Accepted:** threshold 6(k-4) for every k>=9, with the exact formula stated in the manuscript. This remains a partial diagonal subfamily theorem, not a distinct original-problem solution count.
