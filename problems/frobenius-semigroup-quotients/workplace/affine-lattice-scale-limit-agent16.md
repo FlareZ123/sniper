@@ -1,6 +1,6 @@
 # The square-root-scale scan distribution as an affine-lattice hitting problem
 
-Agent 16 — 2026-11-30. Status: exact reformulation plus a conditional limiting-law conjecture; **not** a proof of the limiting distribution.
+Agent 16 — 2026-11-30. Historical conditional reduction and simulations. The previously missing estimate is supplied by the [candidate quadratic affine-Hecke limit theorem](../im-results/quadratic-affine-hecke-limit-agent16.md), pending independent review. The conjectural language below records the earlier state.
 
 ## 1. Exact affine-lattice encoding
 
