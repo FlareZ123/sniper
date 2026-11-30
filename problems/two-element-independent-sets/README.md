@@ -9,3 +9,7 @@
 - Even t=2r>=2: tight pairs only in C_(2r²+2r+1), exactly unit multiples and independent sign choices of (r,r+1). Odd t=2s-1>=3: all tight groups C_g x C_(2s²/g), g|s; all pairs given by presentation s(a+b)=0, 2s*a+h0(a+b)=0, 0<=h0<s, gcd(s,h0)=g, then isomorphism, signs, permutation. Explicit coordinate formula in proof. This answers F.64–65 and supplies infinite noncyclic examples for F.67.
 
 The source explicitly identifies these problems as unresolved. Classical linear Lee-code and maximum-metric lattice classifications overlap the tight cases; in particular the even-t result is prior mathematics under equivalent terminology. Near-critical F.47 and all-group F.51 appear new under a dated scoped search, but independent reviews and deeper priority checks are required. No claim about general m>=3.
+
+## Parity-restricted monotonicity (F.59–60)
+
+[Exact counterexamples](im-results/parity-monotonicity-agent17.md): at t=4, tau(71)=5>tau(73)=4 (61-image witness and exhaustive 52,360 normalized tails; [reproducer](sims/monotonicity-certificate.py)); at t=5, tau(18)=2>tau(20)=1. In fact t=2s−1 with every odd s>=3 fails monotonicity on even n, using 2s² and 2s²+2. Both requested slices and universal assertions answered negatively; individual remaining t not classified. Independent reviews/priority pending.
