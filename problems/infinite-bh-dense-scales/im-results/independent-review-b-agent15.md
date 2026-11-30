@@ -100,6 +100,50 @@ Taking the infimum over \(\mu\) proves the proposition. \(\square\)
 
 The marginal bound is strictly stronger than (h^{-d}) for every (h>3), in every dimension. The radial bound can be stronger still for some (d,h). For example, at ((d,h)=(1,4)) the bound improves (1/4) to (1/\sqrt{12}\), and at ((d,h)=(2,4)) it improves (1/16) to (1/(4\pi)\). This is an explicit upper-bound improvement for (L_{d,h}), not an evaluation of \(\eta_{d,h}\) or the exact constant.
 
+## Explicit cubic test density: a stronger lower bound for \(L_{d,3}\)
+
+The variational lower-bound construction also permits an explicit density better than the uniform density for (h=3). Put
+\[
+f(x)=\frac35(8x^2-8x+3)=\frac35\bigl(8(x-\tfrac12)^2+1\bigr),\qquad 0\le x\le1.
+\]
+It is nonnegative, symmetric about (1/2), and integrates to 1. Direct polynomial integration gives (g=f*f*f). On (0\le s\le1),
+\[
+g(s)=\frac{3s^2}{8750}(64s^6-768s^5+4704s^4-14784s^3+26460s^2-22680s+8505).
+\]
+The Bernstein coefficients of (g'(s)) in the degree-7 basis on ([0,1]) are
+\[
+0,\ \frac{729}{875},\ \frac{486}{875},\ \frac{891}{4375},\ \frac{396}{4375},\ \frac{1161}{4375},\ \frac{3114}{4375},\ \frac{51}{35},
+\]
+all nonnegative. Hence (g) is nondecreasing there and (g(s)\le g(1)=4503/8750<63/100).
+
+On (1\le s\le2), set (y=(s-3/2)^2\in[0,1/4]). The exact polynomial is
+\[
+g(s)=-\frac{192}{4375}y^4-\frac{288}{625}y^3-\frac{108}{25}y^2+\frac{99}{125}y+\frac{297}{500}.
+\]
+Write (Q(y)=-108y^2/25+99y/125+297/500). Its maximum is (6303/10000) at (y=11/120). The derivative of (g), as a polynomial in (y), is strictly decreasing on (y\ge0), and
+\[
+g'(9/100)=\frac{210177}{68359375}>0,\qquad
+ g(9/100)=\frac{2153146671}{3417968750}<\frac{63}{100}.
+\]
+Thus on (0\le y\le9/100), (g) is increasing and is below (63/100). On (9/100\le y\le1/10),
+\[
+g(y)\le \frac{6303}{10000}-\frac{288}{625}(9/100)^3
+=\frac{98431887}{156250000}<\frac{63}{100}.
+\]
+On (1/10\le y\le1/4), (Q) is decreasing (its vertex is (11/120<1/10)), so (g(y)\le Q(y)\le Q(1/10)=63/100). Finally (f(1-x)=f(x)), so (g(3-s)=g(s)) and the interval ([2,3]) is covered by the ([0,1]) estimate. Therefore
+\[
+\boxed{\|f^{*3}\|_\infty\le\frac{63}{100}.}
+\]
+For the product density (f^{\otimes d}), the triple convolution factors coordinatewise, giving
+\[
+\eta_{d,3}\le(63/100)^d.
+\]
+Combining this with the manuscript's proved (L_{d,3}\ge\eta_{d,3}^{-1/3}) yields the explicit improvement
+\[
+\boxed{L_{d,3}\ge(100/63)^{d/3},}
+\]
+which strengthens the uniform-density lower bound ((4/3)^{d/3}). This is a rigorous partial bound, not an exact evaluation of \(\eta_{d,3}\) or (L_{d,3}).
+
 ## Scope, prior art, and remaining obligations
 
 - The finite-field logarithm construction uses the classical Bose–Chowla method. The carry-admitting amplification in Section 1 is the broader pattern version of the one-dimensional full-residue case credited to Lindström (2000); its separate Review A is already recorded in the problem synthesis.
