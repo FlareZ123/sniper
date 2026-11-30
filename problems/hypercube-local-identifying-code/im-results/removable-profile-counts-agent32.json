@@ -34,20 +34,20 @@
       "candidate_size": 121,
       "profiles_before": 1706,
       "repair_tuples_before": 12836,
-      "profiles_after": 642,
-      "repair_tuples_after": 3331,
+      "profiles_after": 526,
+      "repair_tuples_after": 2801,
       "remaining_parities": {
         "61+60": 59,
         "62+59": 71,
         "63+58": 86,
-        "64+57": 107,
-        "65+56": 118,
-        "66+55": 136,
-        "67+54": 61,
-        "68+53": 4
+        "64+57": 101,
+        "65+56": 80,
+        "66+55": 94,
+        "67+54": 35
       }
     }
   ],
   "q10_four_anchor_rule": "rho<=4 implies tau<=7",
-  "q10_spectral_small_overlap": true
+  "q10_spectral_small_overlap": true,
+  "q10_spectral_nonisolates_collision_budget": true
 }
