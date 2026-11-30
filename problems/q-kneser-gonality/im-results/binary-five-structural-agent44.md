@@ -34,6 +34,13 @@ Thus, inside each 15-dimensional triple span S_E, the six 7-dimensional spaces X
 
 There is a second, complementary constraint from the 70 partitions of type 1+3+3. Fix a and partition the other six indices into complementary triples E,F. The 2+2+3 result already shows that every five centres span V, so S_E+S_F=V and therefore dim(S_E∩S_F)=12. The 1+3+3 condition says U_a∩S_E∩S_F=0. Consequently T_{a,E}=U_a∩S_E and T_{a,F}=U_a∩S_F are disjoint subspaces of the 5-space U_a, each of dimension at least 2. Hence their dimensions are in {2,3}, their sum is at most 5, and a complementary pair cannot both have dimension 3. Equivalently, for each fixed a, the 20 spaces T_{a,E} (one for each triple E among the other six indices) occur in ten complementary pairs of disjoint 2- or 3-spaces. Also each 12-space S_E∩S_F is disjoint from U_a and together they span a 17-dimensional hyperplane of V.
 
+
+An equivalent quotient formulation may be more useful for classification. Fix a and project V onto V/U_a, a 13-dimensional binary space. The six images W_i=(U_i+U_a)/U_a are 5-spaces and are pairwise disjoint: an intersection would give a nonzero relation among U_a,U_i,U_j, contradicting triple directness. Every four W_i span V/U_a, since the corresponding five original centres span V. For each triple E among the six, the preceding dimension calculation gives
+
+    dim(W_E)=dim((S_E+U_a)/U_a)=15-dim(T_{a,E}) in {12,13}.
+
+Thus every triple spans either a hyperplane or all of V/U_a. For complementary triples E,F, at most one of W_E,W_F is a hyperplane; if one is a hyperplane, the other spans all 13 dimensions. The binary endpoint would therefore induce, for each a, a six-member family of pairwise disjoint 5-spaces in F_2^13, every four of which span, with this complementary-triple restriction. This quotient configuration is another necessary condition; no classification or contradiction is claimed.
+
 These are necessary local incidence constraints, not a construction or nonexistence proof.
 
 ## Obstruction to uniform direct-sum constructions, binary field
