@@ -20,19 +20,12 @@ def parameter_pair(graph):
 
 
 def reduce_graph(graph):
-    """Reduce non-K2 graphs; K2 is the source paper's explicit exception."""
+    """Reduce non-K2 graphs; contract twins before deleting leaves."""
     if len(graph) == 2:
         return None
     reduced = nx.convert_node_labels_to_integers(graph.copy())
     while True:
         changed = False
-        leaves = [v for v in reduced if reduced.degree(v) == 1]
-        if leaves:
-            reduced.remove_nodes_from(leaves)
-            changed = True
-        if not reduced:
-            return reduced
-
         classes = defaultdict(list)
         for v in reduced:
             closed = frozenset(set(reduced.neighbors(v)) | {v})
@@ -51,28 +44,26 @@ def reduce_graph(graph):
                 if neighbor in reduced and neighbor != keep
             )
         changed |= bool(twin_classes)
+
+        leaves = [v for v in reduced if reduced.degree(v) == 1]
+        if leaves:
+            reduced.remove_nodes_from(leaves)
+            changed = True
         if not changed:
             return reduced
 
 
 def is_bi_point_determining(graph):
-    open_neighborhoods = [frozenset(graph.neighbors(v)) for v in graph]
-    closed_neighborhoods = [
-        frozenset(set(graph.neighbors(v)) | {v}) for v in graph
-    ]
-    return (
-        len(set(open_neighborhoods)) == len(graph)
-        and len(set(closed_neighborhoods)) == len(graph)
-    )
+    opened = [frozenset(graph.neighbors(v)) for v in graph]
+    closed = [frozenset(set(graph.neighbors(v)) | {v}) for v in graph]
+    return len(set(opened)) == len(graph) and len(set(closed)) == len(graph)
 
 
 def is_leafless_point_distinguishing(graph):
-    closed_neighborhoods = [
-        frozenset(set(graph.neighbors(v)) | {v}) for v in graph
-    ]
+    closed = [frozenset(set(graph.neighbors(v)) | {v}) for v in graph]
     return (
         all(graph.degree(v) != 1 for v in graph)
-        and len(set(closed_neighborhoods)) == len(graph)
+        and len(set(closed)) == len(graph)
     )
 
 
@@ -81,15 +72,23 @@ def symmetric(counter):
 
 
 def main():
-    atlas = nx.graph_atlas_g()
     by_order = defaultdict(list)
     theorem4 = Counter()
-    for graph in atlas:
+    bullet = nx.empty_graph(1)
+    bullet_counts = defaultdict(Counter)
+    point_distinguishing_bullet = Counter()
+    for graph in nx.graph_atlas_g():
         n = len(graph)
         if n == 0 or not nx.is_connected(graph):
             continue
         pair = parameter_pair(graph)
-        by_order[n].append((pair, reduce_graph(graph)))
+        core = reduce_graph(graph)
+        by_order[n].append((pair, core))
+        if core is not None and nx.is_isomorphic(core, bullet):
+            bullet_counts[n][pair] += 1
+            closed = [frozenset(set(graph.neighbors(v)) | {v}) for v in graph]
+            if len(set(closed)) == n:
+                point_distinguishing_bullet[n] += 1
         theorem4[n, "bi-point"] += is_bi_point_determining(graph)
         theorem4[n, "leafless-point-distinguishing"] += (
             is_leafless_point_distinguishing(graph)
@@ -118,9 +117,19 @@ def main():
             f"n={n}: connected={len(rows)}, "
             f"reduction_fibers={len(fibers) if fiber_rows else 'NA (K2 exception)'}, "
             f"Theorem1=PASS, Theorem3={'PASS' if fiber_rows else 'not applicable'}, "
-            f"Theorem4={bp}={lp}"
+            f"Theorem4={bp}={lp}, "
+            f"bullet_fiber={sum(bullet_counts[n].values())}, "
+            f"point_distinguishing_bullet={point_distinguishing_bullet[n]}"
         )
+        if n >= 4:
+            print(f"  bullet joint distribution: {sorted(bullet_counts[n].items())}")
 
+    expected_bullet = {1: 1, 3: 1, 4: 2, 5: 5, 6: 14, 7: 43}
+    assert all(
+        point_distinguishing_bullet[n] == count
+        for n, count in expected_bullet.items()
+    )
+    print("Point-distinguishing one-vertex-core counts match the source series through n=7")
     print(f"NetworkX={nx.__version__}; Graph Atlas connected types through n=7")
 
 

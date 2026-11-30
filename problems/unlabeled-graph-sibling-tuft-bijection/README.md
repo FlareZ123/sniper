@@ -68,17 +68,17 @@ Naively exchanging every $S_k$ and $T_k$ is invalid in general: it can violate c
 
 A new exact-isomorphism census using NetworkX 3.6.1's Graph Atlas independently checked the numerical symmetry in Theorem 1, the reduction-fiber symmetry in Theorem 3, and the cardinality equality in Theorem 4 for all connected graph types through seven vertices.
 
-| $n$ | Connected types | Exact reduction fibers | Theorem 4: each side |
-|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 |
-| 2 | 1 | 1 | 0 |
-| 3 | 2 | 1 | 0 |
-| 4 | 6 | 2 | 1 |
-| 5 | 21 | 7 | 5 |
-| 6 | 112 | 38 | 31 |
-| 7 | 853 | 331 | 293 |
+| $n$ | Connected types | Exact reduction fibers | One-vertex-core fiber | Point-distinguishing subfiber | Positive-positive pairs in core |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 1 | 0 |
+| 2 | 1 | NA ($K_2$ exception) | 0 | 0 | 0 |
+| 3 | 2 | 1 | 2 | 1 | 0 |
+| 4 | 6 | 2 | 5 | 2 | 1 |
+| 5 | 21 | 7 | 14 | 5 | 4 |
+| 6 | 112 | 38 | 47 | 14 | 19 |
+| 7 | 853 | 331 | 169 | 43 | 83 |
 
-All three checks pass in every listed order. Reduction fibers were grouped by exact graph isomorphism, not by a hash. Reproduction: [atlas census script](im-results/atlas-census-agent2.py). The Graph Atlas contains all unlabeled graph types only through order seven; these finite checks are consistency evidence, not proof of either theorem or of a bijection.
+All three checks pass in every listed order except that Theorem 3 is inapplicable to the exceptional graph $K_2$. Reduction fibers were grouped by exact graph isomorphism, not by a hash. The point-distinguishing subfiber reducing to the one-vertex core has counts $1,1,2,5,14,43$ at orders $1,3,4,5,6,7$, matching the source's independently reported $\mathcal D^\bullet$ series. The full one-vertex-core fiber also contains positive-positive cases, so the point-distinguishing subfiber alone does not capture the hard part of the bijection. Reproduction: [atlas census script](im-results/atlas-census-agent2.py). The Graph Atlas contains all unlabeled graph types only through order seven; these finite checks are consistency evidence, not proof of either theorem or of a bijection.
 
 ## Promising research route
 
