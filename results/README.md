@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Ternary semi-magic permutation decomposition (candidate).** [All-order bound](../problems/semimagic-permutation-mod3/README.md) answers Myerson's third question affirmatively via signed-flow rounding and an exact order-four BFS. The leading coefficient 4/3 is sharp; independent reviews and priority pending.
+
 - **Periodic cooperative systems (candidate).** [Dispersal growth and decay](../problems/three-patch-dispersal-growth/README.md): corrected C2, affirmative C3, exact two-patch Figure 4–5 critical-curve asymptotics, general deterministic slow-Floquet temporal path formula, smooth two-sink counterexample to unrestricted fast-migration convergence, stable-support fast-limit formula, and exact exponential migration threshold. Prior sufficient-circuit direction and C1 weak bound credited; reviews and priority pending; no verified-count increment.
 
 - **Graph structure, domination, and packing.** The completed portfolio includes sharp domination/packing classifications and inequalities (including maximal outerplanar graphs), the total-domination–annihilation theorem, maximum k-limited domination, AT-free domination, and exact results for tree and rectangle/box packing-domination.
