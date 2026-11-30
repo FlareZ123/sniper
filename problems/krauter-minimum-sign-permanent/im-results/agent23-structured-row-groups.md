@@ -1,6 +1,6 @@
 # Structured row groups and exact cofactor evaluation (Agent 23)
 
-Status: rigorous computational reductions; no new order claimed at this checkpoint. Source problem: Kräuter's minimum positive sign permanent, as in Wanless (2005), §3 and Ingram–Razborov, arXiv:2507.09433v1, §6 Problem 3. Lavi's current indexed Minc-list entry reports attainment through 32; the existing repository has candidate witnesses 33–38.
+Status: rigorous computational reductions and exact order-39 attainment (candidate pending independent identity review). Source problem: Kräuter's minimum positive sign permanent, as in Wanless (2005), §3 and Ingram–Razborov, arXiv:2507.09433v1, §6 Problem 3. Lavi's current indexed Minc-list entry reports attainment through 32; the existing repository has candidate witnesses 33–39.
 
 ## Near-identical pair cancellation
 
@@ -30,7 +30,7 @@ Proof: cycles of a permutation of length >=2 use the unperturbed transitions C_{
 
 ## Current search
 
-For n=39, use M=37 and groups 3 repeated twelve times plus one singleton, with two disjoint exceptional columns per triple. Choose common templates from Sylvester character table rows, each triple's exceptional patterns distinct. Exact grouped cofactor computation used 4^12*2=33554432 states, 106.116 s local elapsed on four effective vCPUs, all 741 normalized cofactors c_ij/d_37 integral, maximum absolute coefficient 865474002443934 (50 bits). The full normalized matrix Frobenius norm has log2 53.033. The two final sign rows x,y are found by signed subset sum y dot Cx = ±4. Search and alternative Hadamard templates ongoing. No candidate attainment yet. Full code and exact witness, if found, will be checkpointed.
+For n=39, use M=37 and groups 3 repeated twelve times plus one singleton, with two disjoint exceptional columns per triple. Choose common templates from Sylvester character table rows, each triple's exceptional patterns distinct. Exact grouped cofactor computation used 4^12*2=33554432 states, 106.116 s local elapsed on four effective vCPUs, all 741 normalized cofactors c_ij/d_37 integral, maximum absolute coefficient 865474002443934 (50 bits). The full normalized matrix Frobenius norm has log2 53.033. The two final sign rows x,y are found by signed subset sum y dot Cx = ±4. Exact two-row search found a completion at trial 14349, with normalized value +4, permanent +17179869184 = 2^34. The [matrix](../resources/order39.txt) has blob SHA 34e7d47e12bcd94e3587ef7d9cc1900819a344bc. A separate direct grouped Glynn evaluation using [verify-groups-agent23.cpp](../sims/verify-groups-agent23.cpp) computed 67,108,864 grouped states, numerator 4722366482869645213696 = 2^72, permanent +17179869184; local elapsed 14.7295 s. Because each sign term is bounded in magnitude by 39^39, the sum of absolute values is at most 2^38*39^39 < 2^245, so 512-bit arithmetic is sufficient. For the grouped Glynn identity, fix the last singleton sign positive. For each group use signed sum s_i=m_i-2t_i instead of t_i and sum over subsets of negative signs in its exceptional columns, with overall sign (-1)^(sum t_i). The disjointness factorization is unchanged. Multiplication by 2^-(n-1) yields the permanent. Run the command given in the problem README. Independent identity review and novelty confirmation are still required. Continuing with order 40.
 
 ## Literature scope
 
