@@ -11,3 +11,9 @@ W. Cames van Batenburg, [Domination-packing ratio for planar and unit disk graph
 The proof chooses a deepest bag containing a target vertex with no new target vertices below it. All non-target descendants relevant to interior targets are stars on adhesions; they embed in refined planar bags or replace missing edges in the cubic Wagner bag. The key boundary lemma bounds each interior non-target deficit by its number of boundary neighbors, strictly when it has both a boundary and an interior neighbor. This prevents a minimal counterexample from having a target in the bag interior, even when the adhesion clique exists only in a supergraph.
 
 Status: candidate substantial partial answer; independent review and novelty adjudication pending. Source and preliminary scoped novelty search are documented in the manuscript. No original-problem count increment. Next: independent reconstruction of the boundary-deficit and decomposition arguments, then seek a strict improvement or determine the exact extremal constant.
+
+## Independent targets: stronger factor-four candidate
+
+[Suppressed-incidence theorem](im-results/independent-target-four-agent4.md): gamma_X<=4 rho_X for independent X in every K5-minor-free graph, equivalently a factor-four transversal/matching bound for K5-minor-free incidence hypergraphs. The proof suppresses degree-two non-target vertices; degree-five targets on triangles then become reducible, and a distinct boundary discharging argument eliminates all other cases. This is a companion, not the unrestricted factor-four claim. Independent review and novelty pending.
+
+The original factor-five local boundary lemma now also has an executed [Lean finite model](im-results/BoundaryDeficit.lean) and [independent Python enumeration](im-results/check-boundary-deficit.py), 25,390 admissible corner configurations; no global formalization or independent agent review yet.

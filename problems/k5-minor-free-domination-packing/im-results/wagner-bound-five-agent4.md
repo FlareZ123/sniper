@@ -94,3 +94,14 @@ References:
 - K. Wagner, Über eine Eigenschaft der ebenen Komplexe, Math. Ann. 114 (1937), 570–590 (clique-sum theorem).
 - B. Bosek et al., European Journal of Combinatorics 102 (2022), 103505, Theorem 7 (modern statement of Wagner's theorem).
 - T. Böhme and B. Mohar, Domination, Packing and Excluded Minors, Electron. J. Combin. 10 (2003), N9, https://doi.org/10.37236/1749.
+
+## Finite independent computational certificate
+
+The cyclic corner model used in Section 2 is independently checked in [Python](check-boundary-deficit.py) and [Lean 4.36.0-rc2](BoundaryDeficit.lean). A corner is one of real triangle, virtual triangle, real quadrilateral, invalid quadrilateral, or longer face, with conservative charges 0,0,1,2,2. A virtual triangle requires both endpoints in S; an invalid quadrilateral requires at least one endpoint in S. The model includes short paths certified by real triangles, real quadrilaterals, and pairs of real triangular edges. Every neighbor must have some other neighbor not certified close. Degree two excludes two triangular corners. These are necessary conditions for an actual corner configuration, so the enumeration may overcount, which is safe.
+
+The Python enumeration checks 91,725 boundary/type vectors with q<=3, of which 25,390 satisfy the admissibility conditions; per d=2,3,4,5 counts are (100,17), (1000,280), (9375,3246), (81250,21847). All satisfy the deficit and strictness inequalities. The Lean theorem checks all 111,100 raw vectors, rejecting q>3 in admissibility, and computes matching admissible counts [17,280,3246,21847]. It was executed locally using the provided archive; output:
+
+    'BoundaryDeficit.check_all' depends on axioms: [propext, check_all._native.native_decide.ax_1_1]
+    [17, 280, 3246, 21847]
+
+This is an executable finite-model check using Lean native_decide (compiler trust), not a kernel-only proof of the graph-to-model reduction or the global theorem. The analytic case argument above is independent of it.
