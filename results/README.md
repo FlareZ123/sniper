@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 18**
 
+## Candidate finite scheduling: torus gossip
+
+- [P3750: six-round telephone gossip on the five-torus](../problems/telephone-gossip-five-torus/README.md): explicit six-round matching witness and universal odd-cardinality lower bound, fully kernel checked in Lean 4.36.0-rc2. Independent reviews and the 1980 prior-art gate pending. No original-count increment.
+
 ## Candidate finite enumeration: winding sectors
 
 - [P3706: zero-flux square ice on C_12 x C_12](../problems/zero-flux-square-ice-torus/README.md): **candidate complete solution**, exact 949592547902574280232846556. Agent 28 proves labeled flux trace and half-cylinder coefficient sum-of-squares identity, computes all sectors with an exact tensor sweep, and independently reproduces the central answer using full direct transitions without rotation or half-cylinder reduction. Unrestricted totals match A054759 through n=14; candidate zero-flux counts at n=14,16. Dated TheoremDB snapshot open and scoped prior-art search positive; two independent reviews pending, no verified-count increment.
