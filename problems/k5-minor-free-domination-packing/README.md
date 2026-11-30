@@ -19,3 +19,7 @@ Status: candidate substantial partial answer; independent review and novelty adj
 The original factor-five local boundary lemma now also has an executed [Lean finite model](im-results/BoundaryDeficit.lean) and [independent Python enumeration](im-results/check-boundary-deficit.py), 25,390 admissible corner configurations; no global formalization or independent agent review yet.
 
 [Triangle-free theorem](im-results/triangle-free-four-agent4.md): gamma_X<=4 rho_X for **arbitrary X** in every triangle-free K5-minor-free graph, including every bipartite K5-minor-free graph. Colored suppression separates SSS and SSO triangles; the degree-eight/nine cases use three consecutive pair/triple blocks plus the center to give forbidden four-covers. The local finite corner model was independently executed in [Lean](im-results/TriangleFreeCornerCharge.lean) and [Python](im-results/check-triangle-free-corners.py), all 29,403 words. Analytic global proof and priority await independent review. The unrestricted upper bound remains five.
+
+## High-girth factors three and two
+
+[High-girth refinements](im-results/high-girth-agent4.md): gamma_X<=3 rho_X for girth at least six and gamma_X<=2 rho_X for girth at least eleven, for arbitrary target sets. The first uses saving corners opposite degree-three non-targets, a new fractional boundary discharging budget, and Wagner decomposition; the second uses suppression and the known 2-degeneracy theorem for K5-minor-free graphs of girth at least six. Independent review and novelty pending.
