@@ -11,7 +11,7 @@ For a scramble Σ, its hitting number is the minimum size of a vertex set meetin
 
 ## General Ferrers top-row theorem
 
-The proof establishes the following stronger abstract statement. Let G be any finite simple graph with a clique A, |A|=a>=3, and outside set C=V(G)\\A, |C|=m<a, such that every vertex of C has exactly one neighbor in A. The graph induced by C is arbitrary. Since at most m<a vertices of A can be used as attachment vertices, there is automatically a pure vertex w in A with no neighbors in C. Then
+The proof establishes a stronger abstract small-cut clique theorem. Let G be any finite simple graph with a clique A, |A|=a>=3, and C=V(G)\\A. Assume |C|<=a-1, the edge boundary |delta(C)|<=a-1, and there is a vertex w in A with no neighbors in C. The graph induced by C is arbitrary. Then
 [
 sn(G)=scw(G)=a-1.
 ]
@@ -23,6 +23,7 @@ sn(G)=scw(G)=a-1.
 **Screewidth upper bound.** Use a three-node star tree-cut decomposition with central bag (A\setminus\{w\}) and leaf bags (C) and ({w}). The leaf bags have no edges between them. The two link adhesions are exactly (m) and (a-1). The central node adhesion is zero; the bag sizes are (a-1,m,1), each at most (a-1). Hence the width is (a-1), so (scw(G)\le a-1). Combining with (sn\le scw) and (sn=a-1) gives (scw(G)=a-1).
 
 The proof does not require (C) to be connected. It uses only the exact boundary count, the absence of edges from the pure vertex (w) to (C), and connectedness of eggs.
+The one-attachment version follows immediately: if |C|<a and each outside vertex has at most one neighbor in A, then |delta(C)|<=|C|<=a-1, and at most |C|<a vertices of A are attachment points, so a pure w exists automatically. In a Ferrers rook graph, each outside cell has exactly one top-row neighbor and |delta(C)|=|C|; hence every Ferrers board with fewer than a cells outside its top row satisfies the theorem.
 
 ## Hook-square classification
 

@@ -150,3 +150,5 @@ Also ACCEPTed the hook-square scramble/screewidth classification: for two clique
 
 
 Strengthening noted during the hook-square review: the top-row Ferrers statement is an instance of a more general graph theorem. If A is a clique of size a>=3, C=V\\A has m<a vertices, and each x in C has exactly one neighbor in A, then at most m vertices of A are attachment points, so a pure w in A exists automatically. With arbitrary G[C], the same cut/scramble/tree-cut proof gives sn(G)=scw(G)=a-1. The review file and Ferrers synthesis now state this stronger form.
+
+Further abstraction: the real sufficient hypotheses are only that A is a clique of size a>=3, C=V\\A has |C|<=a-1, the edge boundary |delta(C)|<=a-1, and some w in A has no neighbors in C. Then sn=scw=a-1, with arbitrary induced graph on C and no connectedness assumption. The at-most-one-attachment condition is merely one way to force |delta(C)|<=|C| and an unused (pure) vertex in A.
