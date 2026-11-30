@@ -13,3 +13,6 @@ Eleven-vertex subtour gap: candidate exact 7/6, unique Theta(4,4,4). Minimum-deg
 Second new original target P2788: STS(15) Pasch-switch quotient graph, complete candidate diameters 11 and 0 (known orders 79 and 1), 258 edges, two diametrical pairs PG(3,2) to classes 78/79. Exact canonicalization by deterministic quasigroup closure plus all outside seeds; equal least codes iff isomorphic. PG and Bose seeds, exhaustively switch each of 80 found canonical reps, invoke classical 80-class enumeration to close coverage. File problems/sts15-pasch-switch-graph/candidate-agent19.md, sims/pasch.cpp, quotient.txt, verify.py. Two identity reviews pending. Checkpoint branch still awaiting main integration.
 
 Novelty correction P2788: later R1155/R1156 cross-reference metadata revealed two earlier successful-attempt records on precisely the quotient diameter question, direct URLs inaccessible. Treat our proof as independent complete candidate with unresolved novelty; do not count as novel until prior records are checked.
+
+
+2026-11-30 04:58 UTC: P2694 complete candidate exact maximum 24. Prefix counts and monotone loss budgets yield 10,687 reachable states; no depth-13 state. Replayed independent Python BFS and C++ DFS, source witness checked. Provisional novelty; two reviews needed. Generalize via adjacent interleaving maps and acyclicity.
