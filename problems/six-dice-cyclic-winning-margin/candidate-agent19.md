@@ -1,48 +1,44 @@
-# P2694: six six-sided dice have exact maximum cyclic win count 24
+# P2694: exact cyclic winning margin for six six-sided dice
 
-**Status:** complete computer-assisted candidate proof, pending independent review. The result is 24/36 = 2/3. No floating-point arithmetic, optimization solver, or heuristic search is needed.
+**Status:** complete analytic candidate solution, awaiting independent review. Maximum minimum win count is 24/36 = 2/3. In fact this is the exact answer for every cycle length n >= 4 with six faces per die. More generally the order-statistic upper bound below is attained for all sufficiently long cycles at any fixed number of faces.
 
-## Statement and source
+## Statement
 
-Partition the integers 1,...,36 into six labelled sets D_0,...,D_5 of size six. Maximize the minimum, over i modulo six, of the number W_i of pairs (a,b) in D_i × D_{i+1} with a>b. TheoremDB P2694 posed the remaining alternatives 24 and 25, with the former already attained. The reviewed problem packet was found on 2026-11-30; a subsequent direct fetch failed and no indexed successful attempt was found by a targeted search. Novelty is therefore provisional, not a priority claim.
+Partition 1,...,36 into six labelled dice D_0,...,D_5 of size six, and maximize min_i W_i, where W_i counts pairs (a,b) in D_i × D_{i+1 mod 6} with a>b. TheoremDB P2694 asked whether the exact answer was 24 or 25; the 24 lower witness was already known. Source packet retrieved 2026-11-30; subsequent direct fetch failed and no indexed successful attempt was found by a targeted search. Novelty is provisional, not a priority claim.
 
-## Upper bound: an exact prefix obstruction
+## Theorem (general upper bound)
 
-Suppose all W_i >= 25. For each i, its total number of losses L_i=36-W_i is at most 11 (labels are distinct). Read the 36 labels in increasing order and write the die index of each label, obtaining a word with six occurrences of every symbol.
+For n >= 2 dice with m >= 1 faces each and all labels distinct, the minimum cyclic win count is at most
 
-For a prefix, let x_i count occurrences of i. Let s_i be the total number of losses incurred by its already placed faces against all six faces of die i+1, including future faces. When symbol i is appended, exactly 6-x_{i+1} faces of the next die will have larger labels, so the exact update is
+    m^2 - floor((m+1)^2/4).
 
-    x_i <- x_i+1,
-    s_i <- s_i+6-x_{i+1},
+Proof. Write a_{i,1}<...<a_{i,m} for the ordered face labels of die i. Fix a rank r between 1 and m. The cyclic inequalities a_{i,r}>a_{i+1,r} cannot all hold, since chaining them returns to the same number. Thus for some i, a_{i,r}<a_{i+1,r}. Every one of the first r faces of i is then below every one of the last m-r+1 faces of i+1. These disjoint losing pairs number r(m-r+1). Therefore W_i <= m^2-r(m-r+1). Maximize r(m-r+1) over integral r, obtaining floor((m+1)^2/4). QED.
 
-with all other entries unchanged. In particular every feasible full word has every prefix in the nonnegative integer domain x_i<=6, s_i<=11. Conversely, every length-36 word produced by the recurrence in that domain gives a legal partition with all W_i>=25.
+In P2694 choose r=3: twelve losses on some cyclic edge are unavoidable, and hence at most 24 wins on that edge. This fully excludes 25 without enumeration.
 
-Starting with both vectors zero, fix the first symbol to 0 without loss by cyclically renaming dice. For each depth d, form the set R_{d+1} of all successors of states in R_d via the above updates, subject to x_i<6 and s_i+6-x_{i+1}<=11. The recurrence is exhaustive by induction, and merging identical states is sound because the future updates depend only on x and s.
+## Exact lower construction for long cycles
 
-The following integer-only enumeration is reproducible with `python3 sims/verify.py`:
+Let m>=2, let L=floor((m+1)^2/4), q=floor(L/m), and p=m-q. Then 1<=q<=p. Form split dice A_q,A_{q+1},...,A_p (the subscript is the number of low faces), and one unsplit die B. Arrange the ascending labels in the following block order:
 
-| Prefix length | Distinct reachable states |
-|---:|---:|
-|0|1|
-|1|1|
-|2|5|
-|3|16|
-|4|45|
-|5|116|
-|6|272|
-|7|579|
-|8|1113|
-|9|1898|
-|10|2682|
-|11|2667|
-|12|1292|
-|13|0|
+    low(A_q), low(A_{q+1}), ..., low(A_p),
+    B,
+    high(A_q), high(A_{q+1}), ..., high(A_p).
 
-There are 10,687 reachable states in total; every subsequent layer is empty. Thus no legal prefix of length 13 exists, let alone a full word of length 36. This disproves W_i>=25 for all six i. A separate C++ memoized DFS gave the same 10,687 dead states (20,341 calls, 9,654 cache hits). The short Python verifier independently computes the full layer counts, rather than relying on the C++ traversal.
+Each split die A_t has t low labels and m-t high labels, while B has all m labels in its central block. The cycle order is
 
-## Lower bound
+    A_q -> B -> A_p -> A_{p-1} -> ... -> A_{q+1} -> A_q.
 
-The source's witness, checked independently by counting all 36 ordered face pairs for each consecutive pair, is:
+Here A_q loses exactly mq pairs to B, B loses m(m-p)=mq to A_p, and A_t loses t(m-t+1) pairs to A_{t-1} for q<t<=p. Each count is <=L by construction and the rank bound. When q=p, interpret the cycle as A_q -> B -> A_q. Thus the upper bound is attained with n=p-q+2=m-2q+2 dice.
+
+For any larger n, insert additional split dice with repeated low-block sizes in the same sorted sequence of low blocks and high blocks, and keep the reverse split-die order after B in the cycle. An adjacent equal-size transition t -> t loses t(m-t)<=L, and all other edges retain their loss counts. This constructs a legal cycle of every length n>=m-2 floor(L/m)+2. Assign labels 1,...,nm consecutively along the displayed block word; no ties or duplicate labels arise.
+
+For m=6, L=12, q=2, p=4, so n>=4 suffices. For example, four six-sided dice in cyclic order D0,D1,D2,D3 are obtained by ascending block word
+
+    D0^2 D3^3 D2^4 D1^6 D0^4 D3^3 D2^2.
+
+All four comparisons have 24 wins. Additional dice with duplicate split size two give every n>=4.
+
+The source's particular six-die witness (also verified by the independent integer-only script) is
 
     D0 = 3,4,5,32,33,34
     D1 = 1,2,28,29,30,31
@@ -51,8 +47,10 @@ The source's witness, checked independently by counting all 36 ordered face pair
     D4 = 10,11,12,13,14,15
     D5 = 6,7,8,9,35,36
 
-Its win counts in cyclic order are (24,24,36,36,24,24), so 24 is attained. Combining the two bounds proves the claimed exact maximum.
+Its win counts are (24,24,36,36,24,24). Therefore P2694 has exact answer 24.
 
-## Scope
+## Reproduction and scope
 
-The exact finite recurrence resolves the stated six-die problem. It does not depend on the general cyclic comparison bound of Komisarski (2021). Independent reviewers should check the placement/loss equivalence and reproduce the tiny recurrence. Priority and classification as novel are pending.
+The initial independent computational proof is preserved in [prefix-agent19.md](prefix-agent19.md); its verifier `python3 sims/verify.py` reproduces the empty reachable layer 13 under threshold 25. Neither the finite enumeration nor any literature theorem is required for the analytic proof.
+
+The general bound may be known; no priority is claimed for it or the construction pending a targeted independent literature review. The original finite problem is mathematically resolved by the elementary rank argument. Reviewers should assess novelty, including whether the source's question was independently settled before this run.

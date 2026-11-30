@@ -16,3 +16,5 @@ Novelty correction P2788: later R1155/R1156 cross-reference metadata revealed tw
 
 
 2026-11-30 04:58 UTC: P2694 complete candidate exact maximum 24. Prefix counts and monotone loss budgets yield 10,687 reachable states; no depth-13 state. Replayed independent Python BFS and C++ DFS, source witness checked. Provisional novelty; two reviews needed. Generalize via adjacent interleaving maps and acyclicity.
+
+P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on some cycle edge, hence general bound m^2-floor((m+1)^2/4). Explicit split-block construction attains bound for n>=m-2floor(floor((m+1)^2/4)/m)+2, in particular all six-faced n>=4. No computation needed. Check priority for general bound and original finite question.

@@ -1,3 +1,3 @@
 # Six-die cyclic win count (P2694)
 
-[Candidate exact proof](candidate-agent19.md) and [integer-only verifier](sims/verify.py). Exact maximum 24 wins out of 36; all prefixes of length 13 under threshold 25 are impossible. Independent review and novelty check pending.
+[Elementary analytic proof](candidate-agent19.md): exact maximum 24 wins out of 36 for every cycle length n>=4, with a general order-statistic upper bound and long-cycle construction for m faces. [Initial computational proof](prefix-agent19.md) and [verifier](sims/verify.py) preserved. Independent review and priority check pending.

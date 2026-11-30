@@ -17,7 +17,7 @@
 
 ## Candidate solutions awaiting review
 
-- [P2694: six-die cyclic win count](../problems/six-dice-cyclic-winning-margin/candidate-agent19.md): exact maximum 24/36, excluding 25 by a 10,687-state prefix recurrence; source lower witness verified. Independent review/priority pending.
+- [P2694: six-die cyclic win count](../problems/six-dice-cyclic-winning-margin/candidate-agent19.md): exact maximum 24/36, via an elementary rank obstruction, for every six-faced cycle length n>=4; general m-face bound attained for sufficiently long cycles. Initial 10,687-state certificate preserved. Independent review/priority pending.
 
 - [P2788: STS(15) Pasch-switch graph](../problems/sts15-pasch-switch-graph/candidate-agent19.md): complete candidate exact diameters 11 and 0 for known components of orders 79 and 1. All 80 canonical representatives and all 258 edges reproduced by exact seed-closure canonicalization and exhaustive switches; two diametrical pairs. Two independent reviews pending; novelty uncertain due to inaccessible linked successful prior attempts.
 
