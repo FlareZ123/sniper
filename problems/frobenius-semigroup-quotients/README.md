@@ -10,6 +10,8 @@ Feihu Liu, [arXiv:2607.23076v1](https://arxiv.org/html/2607.23076v1), 25 July 20
 
 ## Current established partial findings
 
+[Composite-modulus mean bound](im-results/composite-mean-scan-agent16.md) also proves that the average of I_p(r) over all residues is at most 9+2 sqrt(272 p D(p)), where D(p)=sum_{d|p} phi(d)/d<=tau(p)=p^{o(1)}. Hence the mean is O(p^(1/2+o(1))) uniformly over all moduli, extending the prime square-root upper bound; a matching lower bound for composite moduli remains open.
+
 [Composite-modulus extremum](im-results/composite-period-scan-agent16.md) proves, for every p>=3,
 `max_{1<=r<=p-2} I_p(r)=floor(p/2)`,
 where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior odd-prime result to every composite modulus using the multi-summand Kneser inequality. Equality is attained at r=1. The proof is analytic; [exact checker](sims/composite-period-scan-agent16.py) independently verifies all residues for p=3..300.
