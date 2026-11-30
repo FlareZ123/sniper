@@ -4,6 +4,7 @@ Ten distinct original problems are internally verified, including the exact mini
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Screewidth versus divisorial gonality](screewidth-vs-gonality/README.md) | Candidate complete disproof | Cenek et al. (2026) Question 5.1: nine-vertex multigraph gon=5, scw=6; family gon=2k−1 and scw>=ceil(k²/4), unbounded ratio even for simple subdivisions. Explicit rank-one cut firing and marked tree centroid. Two independent reviews and broader novelty assessment pending. |
 | [P2750: trace-profile fibers](sl2-trace-fibers/README.md) | Candidate complete solution | Unique largest F5 triple fiber has 32 conjugacy classes; analytic all odd q/all tuple lengths classification, length-three trace cutoff, full 125^3 tuple census. Two independent reviews and scoped novelty pending. |
 | [P2628: zero-sum-free F7 sphere](zero-sum-free-f7-sphere/README.md) | Candidate complete solution | Exact maximum 13; exhaustive subset-sum search excludes 14, classifies 336 extremizers in one orthogonal orbit. Two independent reviews and scoped novelty pending. |
 | [P2436: least trinomial multiple](primitive-degree61-trinomial-multiple/README.md) | Candidate complete solution | Exact minimum b=848144186, a=301682885; full 2^31 residue enumeration, three pairs, independently checked witness arithmetic. Scoped novelty; two reviews pending. |
