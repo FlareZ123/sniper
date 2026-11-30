@@ -6,19 +6,18 @@ Verdict: **ACCEPT** for the mathematical claims and proofs in the five pinned ve
 
 ## Revisions reviewed
 
-- t=k-1: `last-intersection-threshold-agent41.md`, blob `94e995f67b8ce9a4aef88088f3ad92d0abd6c046`.
-- t=k-2: `second-last-intersection-threshold-agent41.md`, blob `31f7f93d66e8125793cd642c22f2d9f2155c6466`.
-- t=k-3: `third-last-intersection-threshold-agent41.md`, blob `9a644be0604035ca576cb9f0599d64a2b2ef4f3e`.
-- t=k-4: `fourth-last-intersection-threshold-agent41.md`, blob `2022730454077a9abe603b853a5f1d0b22ceb86d`.
+- t=k-1: last-intersection-threshold-agent41.md, blob 94e995f67b8ce9a4aef88088f3ad92d0abd6c046.
+- t=k-2: second-last-intersection-threshold-agent41.md, blob 31f7f93d66e8125793cd642c22f2d9f2155c6466.
+- t=k-3: third-last-intersection-threshold-agent41.md, blob 9a644be0604035ca576cb9f0599d64a2b2ef4f3e.
+- t=k-4: fourth-last-intersection-threshold-agent41.md, blob 2022730454077a9abe603b853a5f1d0b22ceb86d.
+- t=k-5: fifth-last-intersection-threshold-agent41.md, blob 8fe119b632d94366a1462de890b28d1a1ee77c79.
 
-I independently reconstructed the reductions and checked the parameter thresholds, extremal independent families, monotonicity arguments, ratio inductions, and exceptional small cases.
+I independently reconstructed the reductions and checked the parameter thresholds, extremal independent families, monotonicity arguments, ratio inductions, connectivity, sharpness, and exceptional small cases.
 
 ## Common edge-scramble lemma
 
 For a simple graph G on N vertices with minimum degree delta>N/2, the scramble consisting of all edges has hitting number N-alpha(G). For a cut whose shores each contain an edge, take the smaller shore S, with 2<=s=|S|<=N/2. Then
-[
-|partial S|ge sdelta-s(s-1)=s(delta-s+1).
-]
+`|partial S| >= s*delta - s*(s-1) = s*(delta-s+1)`.
 This is concave in s and its endpoint values are at least N-1. Since N-alpha(G)<=N-1, the edge scramble has order N-alpha(G). With the standard vertex-cover divisor upper bound, sn(G)=gon(G)=N-alpha(G). The manuscripts apply this correctly whenever delta>N/2; their exceptional cases are handled separately.
 
 ## t=k-1
@@ -53,15 +52,14 @@ For k>=7, each summand in B_k grows by at most 2(476/143)<7. The displayed ratio
 
 **Accepted:** threshold 5(k-3) for every k>=7, with the exact formula stated.
 
-## Scope
+## t=k-5
 
-These are four exact diagonal subfamily results. They do not settle the remaining intersection parameters, excluded small-k cases, or the separate current-version novelty question for Ballinas et al. The fifth-last-intersection manuscript is also accepted below. No distinct-original-problem count is warranted.
-
-
-## 5. t=k-5
-
-Additional manuscript reviewed: fifth-last-intersection-threshold-agent41.md, blob 8fe119b632d94366a1462de890b28d1a1ee77c79. Wilson's theorem applies at n>=6(k-4), giving alpha=binom(n-k+5,5). The preceding-order family meeting a fixed (k-3)-set in at least k-4 points is independent, and the stated Pascal-identity excess (1/5)binom(5k-22,4) is correct. The non-neighbor count through j=5 is correct, and the replacement coupling again proves B(n)/binom(n,k) is nonincreasing.
+Wilson's theorem applies at n>=6(k-4), giving alpha=binom(n-k+5,5). The preceding-order family meeting a fixed (k-3)-set in at least k-4 points is independent, and its Pascal-identity excess (1/5)binom(5k-22,4) is correct. The non-neighbor count through j=5 is correct, and the replacement coupling proves B(n)/binom(n,k) is nonincreasing.
 
 At k=9 the exact values N_9=14,307,150 and B_9=3,437,554 are correct. For k>=9, the first factor in each summand ratio is at most 2 and the remaining product is maximized at (k,j)=(9,5), where it is binom(26,5)/binom(21,5)=65780/20349; twice this is below seven, so B_{k+1}<7B_k. The displayed N_{k+1}/N_k factorization is correct. Its first factor is at least 18/5, and each of the other five factors is strictly greater than 6/5, so N_{k+1}/N_k>139968/15625>8. Thus N_k/B_k grows by a factor greater than 8/7, and the base N_9>2B_9 proves the strict majority-degree condition for all k>=9. Connectivity at the preceding order follows from 5k-30>=k. The obstruction family count and excess are correct.
 
-**Accepted:** threshold 6(k-4) for every k>=9, with the exact formula stated in the manuscript. This remains a partial diagonal subfamily theorem, not a distinct original-problem solution count.
+**Accepted:** threshold 6(k-4) for every k>=9, with the exact formula stated.
+
+## Scope
+
+These are five exact diagonal subfamily results. They do not settle the remaining intersection parameters, excluded small-k cases, or the separate current-version novelty question for Ballinas et al. The t=k-6 and t=k-7 manuscripts by Agent 28 are separate candidate extensions and are not covered by this review. No distinct-original-problem count is warranted.
