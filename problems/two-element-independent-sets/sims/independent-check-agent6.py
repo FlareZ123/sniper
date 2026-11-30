@@ -81,3 +81,44 @@ for e in range(1, 17):
         if brute != prediction:
             raise SystemExit(f"GROUP MISMATCH C{h} x C{e}: brute={brute}, prediction={prediction}")
 print("PASS all-pairs Theorem B for C_h x C_e, e<=16, h|e")
+
+
+def max_distance(h, e):
+    elements = [(x, y) for x in range(h) for y in range(e)]
+    best = 0
+    limit = math.ceil(math.sqrt(2*h*e)) + 3
+    for a in elements:
+        for b in elements:
+            for ell in range(1, limit+1):
+                found = False
+                for x in range(-ell, ell+1):
+                    ya = ell - abs(x)
+                    ys = (0,) if ya == 0 else (ya, -ya)
+                    for y in ys:
+                        if x == 0 and y == 0:
+                            continue
+                        if (x*a[0] + y*b[0]) % h == 0 and (x*a[1] + y*b[1]) % e == 0:
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    best = max(best, ell)
+                    break
+    return best
+
+def divisors(n):
+    return [g for g in range(1, n+1) if n % g == 0]
+
+for t in range(2, 13):
+    order = t*t//2 + t + 1
+    groups = []
+    for g in divisors(order):
+        e = order // g
+        if g <= e and e % g == 0:
+            groups.append((g, e))
+    observed = [g for g, e in groups if max_distance(g, e) >= t+1]
+    expected = [1] if t % 2 == 0 else divisors((t+1)//2)
+    if sorted(observed) != sorted(expected):
+        raise SystemExit(f"TIGHT GROUP MISMATCH t={t}: observed={observed}, expected={expected}")
+    print(f"PASS tight group types t={t}, order={order}: g={observed}")

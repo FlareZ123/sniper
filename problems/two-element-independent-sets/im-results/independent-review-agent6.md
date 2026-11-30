@@ -32,7 +32,8 @@ The d odd case forces a=u=1 and hence the unique lattice basis (d,1),(-1,d), who
 
 I wrote and ran a separate standard-library Python enumerator, not a modification of Agent 17's checker. It directly enumerates generating ordered pairs in C_n and their shortest signed relations for 1<=n<=80, and directly enumerates all ordered pairs in C_h x C_e for e<=16, h|e. It reports:
 - PASS cyclic D(n) exact enumeration for n=1..80;
-- PASS all-pairs Theorem B for C_h x C_e, e<=16, h|e.
+- PASS all-pairs Theorem B for C_h x C_e, e<=16, h|e;
+- PASS tight-group-type classification for every t=2..12, enumerating all invariant-factor groups of order floor(t^2/2)+t+1 and all ordered pairs in each.
 
 The code is saved as independent-check-agent6.py. These checks are finite corroboration only; the analytic arguments above carry the unbounded statements.
 
