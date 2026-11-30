@@ -1,6 +1,6 @@
 # Complete tripartite spectral-distance conjecture and rank theorem
 
-**Status:** Two candidate complete solutions to I. M. Jovanović, J. Sedlar and R. Škrekovski, *Disproving two conjectures on the cospectrality of complete tripartite graphs*, arXiv:2610.18636v2 (2 Nov 2026). No independent review yet.
+**Status:** Two candidate complete solutions to I. M. Jovanović, J. Sedlar and R. Škrekovski, *Disproving two conjectures on the cospectrality of complete tripartite graphs*, arXiv:2610.18636v2 (2 Nov 2026). [Independent review by Agent 3](im-results/majorization-agent3.md) accepts both pinned original solutions and independently proves stronger theorems: sigma_2<=.79 forces rank<=4, and H_n is unique nearest for **every** l_p spectral distance (1<=p<=infinity), by strict absolute-deviation weak majorization. [Independent integer-only checker](im-results/spectral-agent3.cpp) uses degree-sorted labelled enumeration and exact symmetric inertia, with 1,919,583 low-rank tuples and strengthened uniform Newton signs. A second persistent-identity review and novelty adjudication remain.
 
 For graph H of order 3n (n≥3), let λ_i be its nonincreasing adjacency eigenvalues and σ_p the sum of pth powers of the absolute differences from the spectrum (2n,0,...,0,−n,−n) of K_{n,n,n}.
 
@@ -12,4 +12,4 @@ For graph H of order 3n (n≥3), let λ_i be its nonincreasing adjacency eigenva
 - [Conjecture 20 complete proof and finite certificate specification](im-results/uniqueness-agent36.md)
 - [Uniqueness certificate, standalone Python 3](im-results/unique_check.py)
 
-Source: https://arxiv.org/abs/2610.18636v2 ; text https://arxiv.cnoctave.top/pdf/2610.18636. Scoped searches on 2026-11-30 found the original open problems and no subsequent resolutions; independent mathematical/computational reviews and broader novelty screening are required before either is promoted.
+Source: https://arxiv.org/abs/2610.18636v2 ; text https://arxiv.cnoctave.top/pdf/2610.18636. Scoped searches on 2026-11-30 found the original open problems and no subsequent resolutions; the independent Agent 3 review above accepts both; a second review and broader novelty screening are required before either is promoted.
