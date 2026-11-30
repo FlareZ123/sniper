@@ -6,6 +6,8 @@
 [May 2026 polyhedral study](https://www.sciencedirect.com/science/article/pii/S1572528626000198) explicitly describes n>=6 as open (except perfect-code lengths). [Linderoth–Margot–Thain](https://pubsonline.informs.org/doi/10.1287/ijoc.1090.0334) develops computational bounds; [Cairn Commons](https://cairn-commons.com/problems/covering-codes), checked 2026-11-30, lists provisional 71–73. The Linderoth–Margot–Thain paper explicitly establishes the lower bound 71; Östergård's [1996 construction proof](https://www.sciencedirect.com/science/article/pii/S0097316596900977) establishes upper bound 73. There are 729 words and 13 words in each radius-one ball, hence the basic counting lower bound is 57; strong published bounds are substantially better.
 
 ## Restricted construction result
+[Order-nine symmetry exclusion](im-results/order9-exclusion.md) strengthens the translation result to all subgroups of order nine of the full Hamming isometry group: 55 representative types, 54 exact computational exclusions and one analytic layer argument. Any cover of size at most 72 has stabilizer order not divisible by nine. Independent review and novelty assessment are pending.
+
 [Rank-two translation exclusion](im-results/rank2-exclusion.md): an exact enumeration of all 20 quotient types proves that a cover invariant under a translation subgroup of dimension at least two has size at least 81 (sharp in that class). Thus a possible 72-word cover has translation stabilizer of dimension at most one. This is a restricted computational theorem pending independent review and novelty assessment, not an improvement in the unrestricted bracket.
 
 ## Lower-bound reduction
