@@ -95,3 +95,32 @@ Combining the bounds proves \(R_{\rm nd}(G)=(1+o_{\mathbb P}(1))n\). \(\square\)
 ## Status and novelty
 
 The support-at-least-four lemma and Construction 1.5 are prior results from arXiv:2610.30373v1. The new contribution here is the random edit-distance analysis: the orbit-wise lower bound and the matching \(X(A,B)\) construction show that the distance to the entire non-diagonal reduced target class is asymptotic to \(n\). This is a provisional result pending independent review of the TF-pair correspondence, the uniform large-support union bound, and the reducedness/upper-construction argument.
+
+
+## Further refinement: the nearest non-diagonal target has support four and two 2-orbits
+
+For an orbit of size \(r\), the target must make the \(r\) original fair adjacency bits to each outside vertex equal. The minimum number of flips is
+\[
+Y_r=\min(K_r,r-K_r),\qquad K_r\sim\operatorname{Bin}(r,1/2),
+\]
+with mean \(f(r)=\mathbb E Y_r\). We have
+\[
+f(2)=1/2,\qquad f(3)=3/4,\qquad f(4)=5/4,
+\]
+and \(f(r)\) is nondecreasing: adding one fair bit cannot decrease \(\min(K,r-K)\) under the natural coupling.
+
+For support \(s\ge5\), the orbit sizes are all at least two. If one orbit has size at least four, its contribution is at least \(f(4)=5/4\). Otherwise all orbits have size two or three; since their total size is at least five, there is at least one 3-orbit and another orbit of size at least two, giving total mean at least \(f(3)+f(2)=5/4\). The support-four one-orbit case also has mean \(5/4\). For \(s<C\log n\), sum these minimum-flip variables over all orbits and outside vertices. The per-outside-vertex sum is bounded by \(s/2=O(\log n)\), has mean at least \(5/4\), and is independent across outside vertices. Hoeffding gives \(\exp(-\Omega(n/\log^2 n))\); this dominates the \(\exp(O(\log^2 n))\) possible permutation pairs. For \(s\ge C\log n\), the equality-component bound still works uniformly for up to \(2n\) flips: there are at most \((2n+1)n^{4n}\) such flip sets, and choosing \(C\) larger makes the union bound vanish. Therefore, whp, every non-diagonal target with support at least five, or support four with one orbit, costs at least \((5/4-o(1))n\).
+
+The fixed-quadruple construction above costs \((1+o(1))n\), so a nearest non-diagonal target must have support four with two orbits of size two. Corollary 2.4 of arXiv:2610.30373v1 says every reduced target in this case is exactly a Construction 1.5 graph \(X(A,B)\).
+
+For disjoint unordered pairs \(P=\{u,v\}\), \(Q=\{x,y\}\), write \(D_G(P)=D_G(u,v)\) and define
+\[
+M(G)=\min_{P\cap Q=\varnothing}\bigl(D_G(P)+D_G(Q)\bigr).
+\]
+A support-four two-orbit target with these pairs must equalize the two outside rows, so it costs at least \(D_W(P)+D_W(Q)\ge D_G(P)+D_G(Q)-4\). Conversely, for every disjoint pair of pairs, Construction 1.5 applied to \(X=G[W]\), \(A=N_G(u)\cap W\), \(B=N_G(x)\cap W\) costs at most \(D_G(P)+D_G(Q)+6\). With high probability these constructions are reduced **uniformly over all quadruples**: every induced \(G[W]\) is connected and twin-free, and every such \(A,B\) is nonempty, by standard exponential tail bounds and a union bound over \(O(n^4)\) choices.
+
+It follows that, whp,
+\[
+M(G)-4\le R_{\rm nd}(G)\le M(G)+6.
+\]
+This is an \(O(1)\)-accurate characterization of the nearest non-diagonal target and reduces its second-order asymptotics to the extreme-value problem for the sum of the two smallest pair-discrepancy scores subject to disjointness. No second-order law is claimed here.
