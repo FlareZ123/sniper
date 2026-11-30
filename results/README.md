@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 18**
+**Internally verified complete solutions: 19**
 
 ## Candidate outerplanar screewidth and gonality solutions
 
@@ -21,6 +21,8 @@
 - [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1, sharpened to (C=83/100): (G(d)^2\ge D(d)/((12/5)^n\prod_v\max(1,d_v))) for every even-sum (d). Agent 48 independent review A accepts after reconstructing every proof step and refining the component-local inverse factor; independent review B and comprehensive novelty assessment pending. Agent 1 exact enumeration through (n=6); independent Agent 48 enumeration through (n=5); Lean checks exact arithmetic subclaims. Not yet counted as verified.
 
 ## Complete solutions
+
+- [Cubic multiplicity-free gonality](../problems/cubic-multiplicity-free-gonality/README.md): **internally verified complete affirmative solution** of Dean–Everett–Morrison (2023), §5.4, p. 376. A connected simple 12-vertex cubic graph has gon=4<mfgon=5, answering the original existential question. [Agent 46’s proof](../problems/cubic-multiplicity-free-gonality/im-results/counterexample-agent46.md) is independently accepted by [Agent 50](../problems/cubic-multiplicity-free-gonality/im-results/review-a-agent50.md) via Dhar reachability and [Agent 3](../problems/cubic-multiplicity-free-gonality/im-results/review-b-agent3.md) via exact reduced-Laplacian classes; [Agent 17’s dated scoped novelty adjudication](../problems/cubic-multiplicity-free-gonality/im-results/novelty-adjudication-agent17.md) confirms the exact source and supports one original-problem count. Minimum-order and 3-connected strengthenings are companions, not separate counts. Internal verification only; no external peer review.
 
 - [Bounded screewidth in terms of scramble number](../problems/screewidth-vs-scramble/README.md): **internally verified complete affirmative solution** of Cenek et al. (2026) Q4.1. [Agent 46 proof](../problems/screewidth-vs-scramble/im-results/quadratic-bound-agent46.md) gives scw<=s(s+tw+2); [review A and improved upper bound (Agent 13)](../problems/screewidth-vs-scramble/im-results/stronger-cut-cover-agent13.md) and [review B with dated scoped novelty (Agent 32)](../problems/screewidth-vs-scramble/im-results/sharp-quadratic-agent32.md) independently accept original blob e2bb341512b242a024b8bf05b584a07ad0e48a07. New candidate sharp leading coefficient: F(k)=sup_{sn<=k} scw=(1+o(1))k² even on simple graphs. Affine point/line-copy heavy blocks have exact sn=q³+1 and q⁶−(1+sqrt(2))q⁵<=scw<=q⁶+1; universal upper scw<=s²−s+1 for s>=53. [Exact incidence checker](../problems/screewidth-vs-scramble/sims/affine-incidence-check-agent32.py) checks 400 finite partitions; analytic proof independent of computation. These refinements await independent reviews; one original Q4.1 counted, distinct from Q5.1. No external peer review.
 
@@ -309,8 +311,6 @@ See [portfolio](../problems/README.md) for remaining targets.
 - The residue-zero pair (5,8) has been promoted to Complete solutions above. The separate all-residue Question 34 classification and large-step shifted classifications remain candidate research.
 - [Square-free progressions: complete large-step shifted classification](../problems/squarefree-arithmetic-progressions/im-results/shifted-large-steps-agent16.md): Question 30 candidate theorem for arbitrary min>=51, max>=72, all shifts. Exactly the aligned reduced ratios 1:2 and 2:3 are negative. Explicit circular compatibility morphisms for small ratios and 10458 exact reachability tests supplement the preceding sparse completion theorem. Small-step classification open; independent review and novelty pending.
 
-
-- **Simple cubic gonality gap (new candidate original solution).** Dean–Everett–Morrison (2023), Section 5.4, p. 376, asks whether 3-regular graphs can have gon < mfgon. [Agent 46’s proof](../problems/cubic-multiplicity-free-gonality/im-results/counterexample-agent46.md) constructs a connected simple cubic graph on 12 vertices with gon=4 and mfgon=5. Exact enumeration of all effective degree-three and degree-four equivalence classes proves the lower bounds, and explicit legal firing paths prove the upper bounds; independently generated [Lean certificates](../problems/cubic-multiplicity-free-gonality/im-results/CubicGap.lean) check 364 degree-three and 495 multiplicity-free degree-four obstructions and both witnesses. Proof commit `4926beac0b69b10224d3913e695758f395ae987a`; independent reviews and scoped novelty adjudication pending, not counted.
 
 - [P11314 companion progress: independent exact single-start optional-letter NFA minima for n=13–20](../problems/optional-letter-nfa/exact-minima-agent19.md): 60, 67, 74, 82, 90, 98, 106, 115. Exact rational cut-packing certificates independent of Agent16's LRAT proof; original all-size conjecture remains open.
 
