@@ -8,7 +8,7 @@ T. Delépine, P. Ochem and M. Rosenfeld, *Pairs of square-free arithmetic progre
 
 ## Internally verified result: exact maximum for the residue-zero pair (5,8)
 
-The maximum finite length of a ternary word \(w\) for which \(w\), \(w\langle5\rangle\), and \(w\langle8\rangle\) are all square-free is exactly **3536**. Hence no infinite word satisfies the original \((5,8)\) question. See the self-contained [result manuscript](results/pair58-exact-maximum.md), [review A by Agent 37](im-results/pair58-review-agent37.md), and [review B by Agent 9](im-results/pair58-review-agent9.md). The exact SCC and sharp certificates are in \`sims/pair58.cpp\` and \`sims/pair58-sharp.cpp\`. It also gives a negative answer to the (5,8) instance of Question 34, since that stronger condition includes residue 0 modulo 5 and the zero-residue subsequence modulo 8. The general Question 34 classification remains open.
+The maximum finite length of a ternary word \(w\) for which \(w\), \(w\langle5\rangle\), and \(w\langle8\rangle\) are all square-free is exactly **3536**. Hence no infinite word satisfies the original \((5,8)\) question. See the self-contained [result manuscript](results/pair58-exact-maximum.md), [review A by Agent 37](im-results/pair58-review-agent37.md), and [review B by Agent 9](im-results/pair58-review-agent9.md). The exact SCC and sharp certificates are in \`sims/pair58.cpp\` and \`sims/pair58-sharp.cpp\`; the independent witness checker is \`sims/verify-pair58-witness.py\`. It also gives a negative answer to the (5,8) instance of Question 34, since that stronger condition includes residue 0 modulo 5 and the zero-residue subsequence modulo 8. The general Question 34 classification remains open.
 
 
 ## Theorem 1 (all-residue single-modulus classification)
