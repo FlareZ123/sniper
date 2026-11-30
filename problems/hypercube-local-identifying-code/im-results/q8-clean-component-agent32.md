@@ -109,6 +109,37 @@ Acyclicity may be added but is unnecessary for a sound UNSAT relaxation. These f
 
 The maximum-degree restriction matters. Without it an explicit 18-center partial cover exists. Project a parity class to Q7, take a linear 16-word Hamming perfect code containing zero, remove zero, and add three weight-two centers whose supports partition the six coordinates other than a fixed coordinate j. Exactly {0,e_j} stays uncovered. The three added balls are disjoint; each recovers two other points of the removed zero ball, and no point has multiplicity above two. Thus holes and multiplicities alone cannot refute this profile.
 
+
+## 6. A clean P3 exists on each parity in the exceptional profile
+
+**Lemma 4 (matching obstruction).** There is no 18-word odd set B in Q8 such that N(B) contains every even vertex except 0 and 3, each covered vertex has one or two B-neighbors, and G(B) is a perfect matching.
+
+**Proof.** No weight-one word is in B because zero is uncovered. Let x,y,z count its words of weights three, five and seven. The full weight-eight word needs a neighbor and has multiplicity at most two, so 1<=z<=2. The 28 weight-six words receive 3y+7z incidences, hence 3y+7z>=28.
+
+Each weight-two word other than 3 needs coverage by weight-three words. View these as triangles covering the edges of K8 except edge {0,1}. Each of coordinates 0 and 1 must occur in at least three triangles, and each other coordinate in at least four. Therefore 3x>=2*3+6*4=30, so x>=10. Together with x+y+z=18, this leaves
+
+    (x,y,z)=(10,7,1), (10,6,2), (11,5,2).
+
+If z=1, the weight-six incidence count equals 28. No weight-five word is at distance two from the unique weight-seven word: such a pair would double-cover a weight-six word. A weight-three word cannot be at distance two from a weight-seven word. The latter is therefore isolated in G(B), a contradiction.
+
+For z=2, let u,v be the coordinates omitted by the weight-seven words. These words are at distance two and already paired. Every weight-five word must therefore contain both u and v: omitting either makes it a second neighbor of the corresponding weight-seven word.
+
+The complements of the weight-five words are distinct triples on the six coordinates outside {u,v}. They cover every pair of these six coordinates, because the corresponding weight-six word has no neighbor among the weight-seven words. Each pair occurs at most twice.
+
+If y=5, these triples partition all 15 pairs of K6, impossible: each point has five incident pairs whereas a triangle contributes two.
+
+If y=6, each point lies in at least three triples, and total point incidence is 18, so each lies in exactly three. There are exactly three repeated pairs. They form a perfect matching on the six points: each point has six pair incidences over five different pairs and hence belongs to exactly one repeated pair. A triple contains at most one pair of this matching. The repeated pairs supply six triple-pair incidences, so every triple contains exactly one. Consequently the six weight-five words are already perfectly matched among themselves in G(B).
+
+The ten weight-three words must be paired among themselves. But their triangles cover 27 pairs with 30 incidences and multiplicity at most two, so exactly three pairs are repeated. Each repeated pair corresponds to exactly one distance-two edge between weight-three words. Their graph has only three edges, too few to match ten vertices. QED.
+
+**Corollary 5.** In Theorem 3's exceptional profile, there is a P3 centered on each parity, and both are clean on both parities.
+
+**Proof.** G(B) is a forest with 18 vertices and nine components. Without a singleton, all nine components would have two vertices, giving the perfect matching excluded by Lemma 4. A singleton component of G(B) corresponds to a nontrivial code component with only one Q-word. By the path-or-square description and absence of K2, this is a P3 centered at that Q-word.
+
+Translate A by the unit word 1. Its holes {1,2} become {0,3}, so the same argument gives a P3 centered on P. All nontrivial components are clean on both parities by Theorem 3. QED.
+
+A search for this profile may therefore normalize a clean P3 centered on either chosen parity and require at least two P3 components. No orientation branch is needed. This is an analytic normalization theorem, not a full exclusion of the profile.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
