@@ -104,7 +104,7 @@ At original vertices 0 and 3, the neighbors have labels (-1,+1,+1). At every oth
 
 Every cycle contracts to a cycle in K_{3,3}. A base cycle has at least four edges. If it uses edge 03, its subdivided length is at least 1+3+3+3=10; otherwise it has length at least 12. A four-cycle containing 03 exists, so the girth is exactly ten.
 
-For reproduction, create new vertex pairs consecutively in the order (7). Give vertices 0,...,5 label -1 and then the pair (1,0) eight times. The exact full-adjacency rational-nullspace census, using the functions in the [subcubic reduction checker](../sims/recovery-agent36-subcubic-check.py), gives real nullity four and BDF counts
+For reproduction, create new vertex pairs consecutively in the order (7). Give vertices 0,...,5 label -1 and then the pair (1,0) eight times. The exact full-adjacency rational-nullspace census, using the functions in the [subcubic reduction checker](../sims/verify-subcubic-high-girth-agent36.py), gives real nullity four and BDF counts
 
     weight -2: 2;       weight 0: 15;       weight +2: 2.
 
@@ -181,6 +181,8 @@ For this particular base graph r=4, the word ball has
     |B_g|=1+8(7^g-1)/6=(4*7^g-1)/3
 
 points. Thus m<=|B_g|! is a crude explicit finite bound. No optimal or efficient size bound is claimed.
+
+The separate [every-order extremal construction](../../balanced-domination-layer-sums/im-results/sharp-degree23-bound-agent36.md) attains the rounded bound at every order n>=4. The [Lean counting certificate](extremal-counts-agent36.lean) and [preserved successful replay](verification-extremal-agent36/README.md) check the arithmetic implications used above.
 
 ## 7. Scope
 

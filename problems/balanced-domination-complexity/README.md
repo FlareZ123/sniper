@@ -26,6 +26,14 @@ The [cubic completion theorem](im-results/cubic-regularization-agent36.md) uses 
 
 For a connected noncubic subcubic source on n vertices and m edges, the completion has 98n-60m vertices. It preserves nonzero existence. Its exact BDF count is the sum of eighth powers of the source counts grouped by their values at degree-deficient vertices. Those values determine each BDF of our SAT source, so the construction is a bijection there. Total BDF counting and designated-positive-control counting inherit the stated hardness. The cubic gadget contains a four-cycle; arbitrary girth is asserted for the subcubic theorem, not this completion.
 
+## Sharp size bound and extremal constructions
+
+For every graph with all degrees two or three, every BDF has even weight and gamma_b<=2 floor(n/22). The [exact every-order theorem](../balanced-domination-layer-sums/im-results/sharp-degree23-bound-agent36.md) proves that this is the maximum among connected simple bipartite graphs of order n for every n>=4. In particular, positive weight first becomes possible at order 22.
+
+The [equality and large-girth theorem](im-results/extremal-high-girth-agent36.md) characterizes all density-equality certificates and attains gamma_b=n/11 at arbitrarily large prescribed girth through explicit finite regular covers. The [witness generator](../balanced-domination-layer-sums/sims/verify-degree23-extremal-agent36.py) constructs every order; all 282 tested orders passed their exact graph and labeling checks. The [Lean arithmetic certificate](im-results/extremal-counts-agent36.lean) and [preserved passing replay](im-results/verification-extremal-agent36/README.md) verify the counting implications. These are new companion results awaiting independent review.
+
+The [bounded twenty-vertex synchronizer exclusion](im-results/twenty-vertex-synchronizer-exclusion-agent36.md) records all 444 failures in the specified support template, preventing repeated search; it is not a universal vertex lower bound.
+
 ## Evidence and review
 
 - [Original degree-four proof](im-results/np-completeness-agent4.md), Agent 4.

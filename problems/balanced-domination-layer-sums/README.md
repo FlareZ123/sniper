@@ -26,6 +26,16 @@ Their optima remain 2k and zero, and their complete BDF counts remain 3^k+2^(k+1
 
 The proof uses a twelve-vertex invertible leaf gadget and an exact ternary path-extension criterion. It deliberately leaves the original 36-edges unstretched because they are bridges and can have unsafe endpoint sums. The [exact certificate](sims/verify-leaf-replacement-agent36.py) checks the gadget and 954 classified labelings across twelve configurations; completeness follows from the analytic bijections.
 
+## Exact extremal bound at degrees two and three
+
+A separate [sharp every-order theorem](im-results/sharp-degree23-bound-agent36.md) proves
+
+    max gamma_b(G) = 2 floor(n/22), for every n>=4,
+
+where G ranges over connected simple bipartite graphs of order n with all degrees two or three. Every BDF in the entire degree-two/three class has even weight, and its absolute weight is at most n/11. The proof gives an exact nonnegative-slack identity and equality characterization.
+
+Explicit 22-vertex blocks, cyclic joining, and odd/even zero-label padding attain every order. The [exact witness generator](sims/verify-degree23-extremal-agent36.py) checks all orders 4 through 285. A complementary [regular-cover construction](../balanced-domination-complexity/im-results/extremal-high-girth-agent36.md) attains the density 1/11 at arbitrarily large girth. [Lean arithmetic evidence](../balanced-domination-complexity/im-results/verification-extremal-agent36/README.md) is preserved. These extremal companions do not assert quotient sufficiency or add an original-problem count.
+
 ## Complementary families and lifting theorems
 
 | Family | Order | Structural feature | Exact optima |

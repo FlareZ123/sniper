@@ -235,6 +235,8 @@ For \(4\le n<22\), the upper bound is zero, and the graph class is nonempty:
 
 The all-zero BDF proves a lower bound of zero in these cases. This completes Theorem 2.
 
+The complementary [finite-cover theorem](../../balanced-domination-complexity/im-results/extremal-high-girth-agent36.md) attains density1/11 at arbitrarily large prescribed girth. The [Lean arithmetic certificate](../../balanced-domination-complexity/im-results/extremal-counts-agent36.lean) and [preserved passing diagnostics](../../balanced-domination-complexity/im-results/verification-extremal-agent36/README.md) check the exact counting identity, parity implication and rounded bound.
+
 ## 8. Exact executable certificates and scope
 
 The companion standard-library checker is

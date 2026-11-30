@@ -1,0 +1,19 @@
+{
+  "revision": "1ff980b07e8590dfb4f284d685873ac8ec5d4e0b",
+  "tracked_changes": "",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "timeout_seconds": 120,
+  "selected": [
+    "problems/balanced-domination-complexity/im-results/extremal-counts-agent36.lean"
+  ],
+  "results": [
+    {
+      "source": "problems/balanced-domination-complexity/im-results/extremal-counts-agent36.lean",
+      "sha256": "925a94d2d59270687c5ec0f8deba71318c3111d8441480fd49061ebdf1158bb7",
+      "log": "001.log",
+      "exit_code": 0,
+      "status": "pass",
+      "seconds": 0.415
+    }
+  ]
+}
