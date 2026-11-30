@@ -5,7 +5,7 @@ Uses the standalone earlier short-cycle classifier and standard Python.
 """
 from collections import defaultdict
 from functools import cache
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 import sys
 from check_triangle_upper_agent11 import graph, cycle_masks, valid, profile, orbit_reps
 
@@ -24,7 +24,7 @@ def paths(b, adj):
                         p2 |= 1 << (x*N+z+a*N*N)
     return p1,p2
 
-def main(output):
+def main(output, union_prefix=None):
     L2,A2 = graph(2)
     M2 = cycle_masks(A2)
     F2 = [b for b in range(512) if valid(b,M2)]
@@ -123,6 +123,74 @@ def main(output):
                 small += cost<=3
     print('Compatible good ordered pairs:',count,'with <=3 cross squares:',small)
     assert (count,small) == (2205,1043)
+    if union_prefix is not None:
+        three_good_unions(C,F3,P,third,admits,compat_good,output,union_prefix)
+
+def three_good_unions(R4,F3,P,third,admits,compat,output,prefix):
+    """Enumerate unions of three good 4D slices, excluding all-parallel."""
+    @cache
+    def exts(a):
+        C = compat(a)
+        out = []
+        for b in C:
+            t = third(a,b)
+            if 0 in t: continue
+            for c in C:
+                if not P[b]&P[c] and admits(t,c):
+                    out.append((b,c))
+        return out
+    def indices(axis,value):
+        return [x for x in range(81) if x//3**axis%3==value]
+    def restrict(a,inds):
+        return sum((a>>x&1)<<i for i,x in enumerate(inds))
+    def lift(b,inds):
+        return sum((b>>i&1)<<x for i,x in enumerate(inds))
+    # First good slice A is last-coordinate layer 0. For two orthogonal
+    # slices, their intersections with A are good 3D patterns. Extend each
+    # to a good 4D pattern, matching both 2D overlap patterns in layers 1,2.
+    count = 0
+    with open(prefix+'-orth.txt','w') as out:
+        for i,j in combinations(range(4),2):
+            for a,b in product(range(3),repeat=2):
+                I = indices(i,a); J = indices(j,b)
+                K = sorted(set(I)&set(J))
+                IK = [I.index(x) for x in K]; JK = [J.index(x) for x in K]
+                for A in R4:
+                    E = exts(restrict(A,I)); F = exts(restrict(A,J))
+                    H = {}
+                    for b1,b2 in F:
+                        key = (restrict(b1,JK),restrict(b2,JK))
+                        H.setdefault(key,[]).append((lift(b1,J),lift(b2,J)))
+                    for a1,a2 in E:
+                        key = (restrict(a1,IK),restrict(a2,IK))
+                        la1,la2 = lift(a1,I),lift(a2,I)
+                        for lb1,lb2 in H.get(key,[]):
+                            out.write(f'{i} {j} {a} {b} {A} {la1|lb1} {la2|lb2}\n')
+                            count += 1
+    print('Three orthogonal good slices:',count)
+    assert count == 7310
+    # Two parallel good slices have already been exhaustively generated.
+    # An orthogonal third slice must be good on its own; its intersection
+    # with the third layer extends the two known 3D restrictions.
+    @cache
+    def third_options(a,b):
+        if P[a]&P[b]: return ()
+        t = third(a,b)
+        if 0 in t: return ()
+        p = P[a]|P[b]
+        return tuple(c for c in F3 if not p&P[c] and admits(t,c))
+    pairs = [tuple(map(int,line.split())) for line in open(output)]
+    count = 0
+    with open(prefix+'-parallel.txt','w') as out:
+        for i in range(4):
+            for a in range(3):
+                I = indices(i,a)
+                for A,B,k in pairs:
+                    for z in third_options(restrict(A,I),restrict(B,I)):
+                        out.write(f'{i} {a} {A} {B} {lift(z,I)}\n')
+                        count += 1
+    print('Two parallel and one orthogonal good slices:',count)
+    assert count == 8296
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv)>2 else None)
