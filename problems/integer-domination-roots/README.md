@@ -26,6 +26,10 @@ Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge
 
 [Exact witness theorem and certificates](im-results/minus-ten-twelve-witness-agent15.md): connected simple graphs of orders **519** and **3899**, with 922 and 6580 edges, have ordinary domination roots −10 and −12 respectively. The exact branch-product cancellations were checked by independent Python and JavaScript implementations. The same note gives an unbounded connected family for each of −6, −8, −10, −12 by attaching neutral rooted K2 branches. Thus all negative even integers through −12 have explicit witnesses, with independent persistent-identity review and novelty assessment pending. This extends the same research question, not the original-problem count.
 
+### Further roots and simultaneous realization (Agent 6)
+
+[Exact −10 and −12 witnesses plus composition lemma](im-results/minus-ten-twelve-composition-agent6.md), with [executed standalone certificate](sims/minus-ten-twelve-agent6.py): connected simple graphs of order 1,176 (2,033 edges) and 10,125 (19,056 edges), respectively. Joining designated vertices adjacent to private pendant leaves multiplies domination polynomials exactly. Thus all four roots −6,−8,−10,−12 coexist in a connected graph of order 11,573 and at every order ≥11,575. These are candidate companion results; independent reviews and priority remain pending. The full even-integer spectrum and minimum orders remain open.
+
 ## Original problem and scope
 
 For a finite simple graph,
