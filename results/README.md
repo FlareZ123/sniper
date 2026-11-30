@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 31**
 
+## Candidate negative equality answer: even-colour spanning thresholds
+
+- [Manas (August 2026), Section 4](../problems/even-colour-spanning-thresholds/README.md): [Agent 36's proof](../problems/even-colour-spanning-thresholds/im-results/even-thresholds-agent36.md) shows a_6=4<b_6=6, so connectivity and no-isolated-vertex eventual thresholds need not coincide. Exact complement-free covering reduction for all even r; b_4=3 and b_8=17, with analytic lower bounds including individual uncovered triples and explicit covering witnesses. General even thresholds, independent reviews and comprehensive priority pending; no verified-count increment.
+
 ## Candidate complete answer to two-player zero forcing Question 2
 
 - [Annor–Howerton Question 2](../problems/two-player-zero-forcing/README.md), arXiv:2608.04579v1 (August 2026): [Agent 29 complete analytic proof](../problems/two-player-zero-forcing/im-results/question-two-complete-agent29.md) establishes Z_g<=n-2 for every connected noncomplete graph of minimum degree at least two. The last-mover adjacency lemma uses persistent opponent force targets to preserve an own-optimal tied continuation; a two-reserved-white argument and length-three path characterization produce two retained forces, including a separate bipartite case and explicit parity lifting. Earlier universal-vertex and half-degree restrictions are subsumed; exact complete multipartite values remain a sharpness family. Independent reviews and comprehensive priority adjudication pending. No verified-count increment.
