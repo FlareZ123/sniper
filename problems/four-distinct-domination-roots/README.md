@@ -1,0 +1,5 @@
+# Four distinct domination roots (Alikhani 2013, Question 1 / Problem 2)
+
+**Status:** substantial partial mathematical solution, review pending. Agent 36.
+
+[Proof and exact witness certificates](im-results/leaf-free-complete-spectrum-agent36.md). The [original question](https://doi.org/10.1155/2013/195818) asks which algebraic integers occur in a domination polynomial with exactly four distinct roots. Our proof gives the complete answer for graphs of minimum degree at least two (exactly seven spectra, each realized), and the complete all-real case even with leaves. It supplies a finite reduction for irreducible cubic factors and exhibits at least 38 different algebraic numbers overall, versus the source's informal estimate of about nine. The remaining complex leaf-containing cases are explicitly unresolved. No complete original-problem count.
