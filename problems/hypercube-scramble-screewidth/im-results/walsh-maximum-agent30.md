@@ -16,7 +16,7 @@ For every fixed finite simple graph G with q≥2 vertices, whether or not G is c
 
     sn(G^□n) ≤ scw(G^□n) = O_q(q^n sqrt(log(n)/n)).
 
-Thus the recent O_G(q^n log(n)/sqrt(n)) upper bound can be improved by a factor sqrt(log n). This does not determine the exact hypercube scramble number or divisorial gonality, ; the matching asymptotic lower bound is now supplied by the [sharp asymptotic manuscript](sharp-asymptotic-agent30.md).
+Thus the recent O_G(q^n log(n)/sqrt(n)) upper bound can be improved by a factor sqrt(log n). This does not determine the exact hypercube scramble number or divisorial gonality. Matching asymptotic lower bounds are now supplied by the [binary](sharp-asymptotic-agent30.md) and [general Cartesian-product](cartesian-powers-sharp-agent30.md) manuscripts.
 
 ## 1. Star decomposition
 
