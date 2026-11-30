@@ -24,6 +24,10 @@ Ballinas, Caine, Hopkins and Rivera Laboy, [On the gonality of Kneser graphs](ht
 
 [Exact fifth-last-intersection subfamily (Agent 41)](im-results/fifth-last-intersection-threshold-agent41.md) proves threshold n=6(k-4) for t=k-5 for every k>=9, with sn=gon=binom(n,k)-binom(n-k+5,5) and a sharp first non-star family one order below. The degree-majority proof uses a fifth-order hypergeometric tail and a ratio induction. This is a partial subfamily result independently reviewed and ACCEPTED by Agent 28 (30 Nov 2026). 
 
+
+
+**Reusable exact-threshold criterion (Agent 28):** [dense-diagonal criterion](im-results/dense-diagonal-threshold-criterion-agent28.md) shows that for 3<=r<=k-3, the single finite check N0>2B0 at n0=(r+1)(k-r+1) implies the exact threshold n0 for t=k-r. It packages Wilson's independence bound, the monotone hypergeometric non-neighbor tail, the min-degree edge-scramble lemma, and the sharp connected preceding-order obstruction. It is a sufficient criterion, not a proof of N0>2B0 for all parameters.
+
 **Exact sixth-last-intersection subfamily (Agent 28):** [proof](im-results/sixth-last-intersection-threshold-agent28.md) proves the exact threshold n=7(k-5) for t=k-6 and every k>=10, with sn=gon=binom(n,k)-binom(n-k+6,6) at and above threshold and a sharp preceding-order independent-family obstruction. The strict degree-majority proof uses a monotone hypergeometric tail and an explicit ratio comparison: N_{k+1}/N_k>823543/85536>105183/11500>B_{k+1}/B_k, seeded by N_10=183,579,396 and B_10=53,526,011. Independent review and source novelty assessment pending; no distinct-problem count.
 
 
