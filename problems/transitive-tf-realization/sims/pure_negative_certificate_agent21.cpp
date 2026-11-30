@@ -13,7 +13,7 @@ int refine(int N,const vector<vector<int>>&adj){
     }return nc;
 }
 vector<int> readv(){int n;cin>>n;vector<int> a(n);for(int&x:a)cin>>x;return a;}
-int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int id,count_cases=0;
+int main(int argc,char**argv){ios::sync_with_stdio(false);cin.tie(nullptr);int id,count_cases=0;
 while(cin>>id){
 assert(id==count_cases);count_cases++;
 auto B=readv(),P=readv(),Q=readv(),beta=readv();int v,c,chosen;cin>>v>>c>>chosen;int b=1,p=1,q=1;for(int x:B)b*=x;for(int x:P)p*=x;for(int x:Q)q*=x;int a=b*p*q,N=2*a;
@@ -33,5 +33,5 @@ for(int x=0;x<N;x++){assert(inv(sig(inv(sig(x))))==x);if(T[x]){assert(!forb[x]);
 vector<vector<int>> adj(2*N);for(int x=0;x<N;x++)for(int y=0;y<N;y++)if(T[diff[x][y]]){adj[x].push_back(N+y);adj[N+y].push_back(x);}
 assert(refine(N,adj)==2*N);cout<<id<<" verified "<<N<<" "<<count(T.begin(),T.end(),1)<<"\n";
 }
-assert(count_cases==917);
+assert(count_cases==(argc==2?stoi(argv[1]):917));
 }
