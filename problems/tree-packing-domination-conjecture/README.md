@@ -11,3 +11,7 @@ Original: [Aequationes Mathematicae 100, 25 (2026), Conjecture 6.2](https://link
 ### Lean kernel certificate
 
 [`sims/TreePacking.lean`](sims/TreePacking.lean) (Lean 4.36.0-rc2, only `Std`) establishes shortest-path semantics for the explicit parent tree using `distance_is_shortest`, the packing and covering witness of size nine, and the lower bound for **every** list of vertices satisfying both predicates, via counting distinct labels of covered terminal legs. Finite facts are checked by `decide`, not `native_decide`; symbolic counting uses `omega` and list subset length. `#print axioms exact_value` returns `[propext, Classical.choice, Quot.sound]`, and `distance_is_shortest` returns `[propext, Quot.sound]`. The manuscript compares the exact integer nine with the conjectural radical bound; the general family is proved in the manuscript, not formalized here.
+
+### Stronger counterexample family (all p ≥ 4)
+
+[Two-level clustered spiders](im-results/hierarchical-spider-agent4.md) prove the conjecture false for **every** fixed `4 ≤ p ≤ d`: `q=floor(p/4)`, `n=1+b+bc(q+s(d−q))`, `gamma=1+(b−1)cs` for `c≥b≥2`. Density can approach `1/(d−q)`; choosing `b>d/q` gives excess over `n/d` tending to infinity. Examples `(d,p,n,gamma)=(4,4,165,37),(5,5,331,61)`. Only the restricted `p=3` case remains unsettled here. The earlier smaller 61-vertex counterexample remains valid. 270 plus two explicit metric checks in `sims/verify-hierarchical.py`.

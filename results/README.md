@@ -12,7 +12,7 @@
 
 ## Candidate complete tree packing-domination disproof
 
-- [Clustered-spider counterexample](../problems/tree-packing-domination-conjecture/README.md): Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Mathematicae 100 (2026) Conjecture 6.2, false at d=p=6,n=61: exact gamma=9 > (68−2 sqrt(61))/6. For fixed d>=p>=6, q=floor((p−2)/4), c hubs with s legs of length d−q at distance q+1 from a root give n=1+c(q+1+s(d−q)) and exact gamma=(c−1)s+1. Disproof even of n/d asymptotically; analytic proof with 825 independent distance-certificate checks. Two reviews and priority adjudication pending, no verified-count increment. Lean 4 kernel certificate: [TreePacking.lean](../problems/tree-packing-domination-conjecture/sims/TreePacking.lean).
+- [Clustered-spider counterexample](../problems/tree-packing-domination-conjecture/README.md): Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Mathematicae 100 (2026) Conjecture 6.2, false at d=p=6,n=61: exact gamma=9 > (68−2 sqrt(61))/6. For fixed d>=p>=6, q=floor((p−2)/4), c hubs with s legs of length d−q at distance q+1 from a root give n=1+c(q+1+s(d−q)) and exact gamma=(c−1)s+1. Disproof even of n/d asymptotically; analytic proof with 825 independent distance-certificate checks. Two reviews and priority adjudication pending, no verified-count increment. Lean 4 kernel certificate: [TreePacking.lean](../problems/tree-packing-domination-conjecture/sims/TreePacking.lean). [Two-level extension](../problems/tree-packing-domination-conjecture/im-results/hierarchical-spider-agent4.md): counterexamples for every fixed 4≤p≤d, density approaching 1/(d−floor(p/4)).
 
 ## Exact finite answers using classical methods (no original count)
 
