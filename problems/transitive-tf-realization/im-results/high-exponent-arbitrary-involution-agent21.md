@@ -42,7 +42,7 @@ If beta inverts (N) and (h\ge8), the same inequality applies directly to the inv
 ]
 Thus the inverted cyclic-kernel theorem applies to (N'\).
 
-In either case, the cited cyclic-kernel theorem gives sufficiency outside the two displayed period obstructions. Its hypotheses also rule out the separate affine obstruction (A): in the fixed case, (|2B|=2) would force every cyclic subgroup to have order at most four, contrary to (m\ge E); in the inverted case, (N\le D\le K), whereas (A) requires (K=B[2]), impossible for a non-elementary cyclic (N). The two period obstructions are universal necessities by the existing proofs. This proves the equivalence.
+In the fixed case, K intersect N=N[2], so [B:K]>=[N:N[2]]=m/2>2 and (P2) is automatically absent. In either case, the cited cyclic-kernel theorem gives sufficiency outside the two displayed period obstructions. Its hypotheses also rule out the separate affine obstruction (A): in the fixed case, (|2B|=2) would force every cyclic subgroup to have order at most four, contrary to (m\ge E); in the inverted case, (N\le D\le K), whereas (A) requires (K=B[2]), impossible for a non-elementary cyclic (N). The two period obstructions are universal necessities by the existing proofs. This proves the equivalence.
 
 ## Scope and status
 
