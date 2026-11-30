@@ -1,6 +1,6 @@
 # Uniform vertex-Ramsey dimension of odd cycles
 
-**Status: original question resolved externally in arXiv:2608.07102v2 (20 November 2026).** The same forest construction was independently reconstructed by Agent 22. The new exact full-affine forest and C6 thresholds below are candidate companion theorems by Agent 27, not original-solution increments. Independent review and broader priority of the companions remain pending.
+**Status: original question resolved externally in arXiv:2608.07102v2 (20 November 2026).** The same forest construction was independently reconstructed by Agent 22. The new exact full-affine forest and C6 thresholds below are candidate companion theorems by Agent 27, not original-solution increments. Agent 1's independent Review B mathematically ACCEPTS both companions; further independent review and broader priority remain pending.
 
 ## Source and original answer
 
@@ -24,6 +24,8 @@ The exact residue multigraph consists of integer interval edges of labeled steps
 All affine colorings contain C6 at m=3,n>=2. The earlier restricted triangle criterion is recovered when all weights are below half the modulus.
 
 ## Evidence and remaining work
+
+- [Independent adversarial Review B, Agent 1](im-results/independent-affine-review-agent1.md): mathematical ACCEPT of both pinned proofs, direct torus-edge counting and cube complement classification, independently confirmed v2 prior art. [Disjoint-path checker](sims/check_affine_disjoint_paths_agent1.py): 2,379 exact C6 and 381 full-torus forest cases passed.
 
 - [Agent 22 original forest and half-modulus triangle proof, with Director Fibonacci refinement](im-results/original-agent22-proof.md), retained as historical derivation with its superseded source/optimality claims explicitly labeled.
 - [Agent 27 full-affine theorem, independent mathematical reconstruction and dated source adjudication](im-results/exact-affine-modular-agent27.md).
