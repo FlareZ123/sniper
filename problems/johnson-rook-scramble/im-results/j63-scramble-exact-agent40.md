@@ -224,6 +224,48 @@ Equality is attained by
 \]
 The only adjacent pairs in this family are 014--124, 026--236, and 057--257, so its induced maximum degree is one.
 
+## 5. A narrow interval for J(8,3)
+
+The methods above sharpen to
+\[
+43\le\operatorname{sn}(J(8,3))\le44.
+\]
+
+For the lower bound, take all connected vertex sets of size at least four as eggs. If F is the complement of a hitting set, every connected component of J(8,3)[F] has at most three vertices. Let t,p,q be the numbers of components of orders three, two, and one, respectively, and put f=3t+2p+q=|F|.
+
+A pair of points of [8] can occur in at most three triples of F; four such triples would form a connected component of order at least four. Count pair incidences with multiplicity. There are at most 28 distinct pairs. A component of order two contributes one excess incidence beyond its distinct pairs. A connected component of order three is either a path or a triangle in the Johnson graph; it contributes at most three excess incidences (in a path there are two distinct repeated pairs; in a triangle the three pairwise intersections give either one triple-used pair or three doubled pairs). Distinct pairs cannot be shared between components, since that would join them. Consequently
+\[
+3f\le28+3t+p,
+\]
+or
+\[
+6t+5p+3q\le28.
+\]
+But \(2f=6t+4p+2q\le28\), so f<=14. Equality would force p=q=0 and f=3t=14, impossible. Thus f<=13 and the hitting number is at least 56-13=43.
+
+The egg-cut number is at least 48. A cut separating two eggs has both sides of size at least four; by complement symmetry take 4<=s<=28. For 4<=s<=12, the degree-15 bound
+\[
+|\delta(U)|\ge15s-s(s-1)=s(16-s)\ge48
+\]
+suffices. For 13<=s<=28, the Laplacian spectral gap 8 gives
+\[
+|\delta(U)|\ge8s(1-s/56),
+\]
+which is increasing on this interval and already exceeds 48 at s=13. The scramble therefore has order at least 43.
+
+For the upper bound, let F be the following 12 vertices:
+\[
+\begin{aligned}
+F=\{&017,047,137;\\
+&124,145,146;\\
+&256,257,567;\\
+&023,035,036\}.
+\end{aligned}
+\]
+The induced subgraph is the disjoint union of four connected components of order three: respectively a path, a triangle, a triangle, and a triangle. Thus H=V(J(8,3))\\F has 44 vertices and meets every connected set of at least four vertices.
+
+If a scramble had order at least 45, it could contain no egg of order one, two, or three. Their edge boundaries are respectively 15, 28, and at most 41 (a connected three-vertex set has at least two internal edges, and its boundary is 45-2e). Since each such egg has fewer than 45 vertices, it cannot hit all eggs; another egg would be disjoint, and the egg's own boundary would separate the two eggs below order 45. Hence every egg would have at least four vertices, and H would hit every egg, contradicting a hitting number of at least 45. Therefore sn(J(8,3))<=44.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
