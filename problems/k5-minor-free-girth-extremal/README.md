@@ -25,3 +25,7 @@ For every k>=2 the exact minimum edge count at fixed cycle rank r is M_k(1)=4k, 
 ## Integer girth outside multiples of four (Critic companion)
 
 [Integer-girth rigidity and exact ranks 1–6](im-results/integer-girth-rigidity-critic.md): at even rank r>=4 and integer g not divisible by four, integer edge lengths force strict L>3g(r+2)/8. At g=4k+2, k>=1, exact rank 1..6 minima are g,6k+3,8k+4,9k+5,ceil(8g/3),12k+7. The rank-six minimum is one above the rounded metric bound. The Critic audit found no mathematical gap in the pinned metric/parity manuscripts; required two identity reviews and priority remain pending. General integer girth 4k+2 at rank >=7 is open.
+
+## Complete even-girth extension: girth 4k+2
+
+[New candidate exact theorem](im-results/girth-4k-plus-2-agent4.md): k>=1, g=4k+2, q=2k+1, A=3k+2. Exact rank minima M_g(1)=g, M_g(5)=ceil(8g/3), M_g(2t-2)=At-1, M_g(2t-1)=At+q-1 except r5. Explicit attaining constructions for every rank; exact n staircase as before. Stronger W-free lower bound adds one for any odd-length cycle. New induction uses cheap pair/tripod completions, incompatible terminal parity, sink pruning, and rank-three admissible triple geometry. [Lean arithmetic check](im-results/EvenGirthParity.lean) (symbolic omega, standard axioms only). All even girths now covered by the two candidate theorems; odd g>=7 beyond small ranks remain open. No verified-count increment.
