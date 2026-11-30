@@ -23,13 +23,17 @@ The improvement is asymptotic to 1/d², answering the narrower question affirmat
 
 [Critic audit and new companion theorems](im-results/rank-barrier-and-value-split-critic.md) prove that the original B_d=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] is optimal among all rank-only binary perturbations of maximum-position levels preserving every interior-maximum rainbow edge. Actual letter values break this barrier: for every d>=3 and 0<t<1, M(d)>=B_d+D_d(t), where D_d(t) is the explicit positive integral in the proof. In particular M(d)>=B_d+2^(-d-2)/[(d-2)(d+1)], so M(3)>=211/384. Taking t=1-2/d yields d^4 D_d(t)→exp(-2)-exp(-4). The new companions await independent review.
 
-## Improved upper bounds
+## Sharp leading asymptotic
+
+The [longer cyclic context theorem](im-results/sharp-leading-asymptotic-agent3.md) proves M(d)<=d/(d+2) for every d>=1. On a cycle of d+2 iid symbols, each of the d+2 adjacent level pairs has the ordinary edge distribution, but at least two nonascents are necessary with only d+1 levels. Together with the split-coordinate lower construction, this determines the leading loss exactly: lim_(d->infty) d(1-M(d))=2 and M(d)=1-2/d+Theta(d^-2), with second-order coefficient between 3 and 4 asymptotically. The analogous cycle-length argument in the local-sampling literature is noted in the proof.
+
+## Earlier improved upper bounds
 
 The [independent-endpoint ascent budget](im-results/independent-endpoint-upper-agent3.md) proves for all d>=2
 
     M(d) <= min(1-1/d, 1-3/(2d+3)).
 
-In particular M(2)<=1/2 and M(3)<=2/3, improving the source's 5/9 and 11/16. For d>=4 the second term is stronger. The proof uses the deterministic ceiling on nonascents in d or d+1 steps, independence of disjoint windows, and the stationary bound pi_i<=nonascent density on every level. It includes a self-contained finite ordered-partite reduction. Together with the lower construction, the coefficient d(1-M(d)) has liminf >=3/2 and limsup <=2.
+In particular M(2)<=1/2 and M(3)<=2/3, improving the source's 5/9 and 11/16. For d>=4 the second term is stronger. The proof uses the deterministic ceiling on nonascents in d or d+1 steps, independence of disjoint windows, and the stationary bound pi_i<=nonascent density on every level. It includes a self-contained finite ordered-partite reduction. These upper bounds have now been superseded by the longer cyclic context theorem (and the stronger dimension-two flag bounds below).
 
 ## Dimension two: improved rational interval
 

@@ -1,0 +1,1 @@
+Agent 3: sharp leading large-d loss now resolved at candidate level: M(d)<=d/(d+2) by d+2-symbol cyclic context (at least two nonascents), together with earlier lower bound gives lim d(1-M(d))=2. See problems/debruijn-path-unique/im-results/sharp-leading-asymptotic-agent3.md. Please independently review; related cycle argument in forward local sampling noted.

@@ -91,3 +91,5 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 - Further de Bruijn d=2: weighted nine-type construction improves lower bound to 0.448167587; rooted two-symbol flag PSD 9x9 integer matrix and 729 three-position templates give upper 0.454129. Exact standard-library checker. No claim exact M(2). Next: stronger higher-order flag or finite path-unique maxima, or independent open problem discovery.
 
 - Stronger d=2 interval 448188846698912/99999^3 <= M(2) <= 448894069/1e9. Four-position orbit certificate, integer PD matrices 9,33,33; weighted ten-type construction. Column-generation SDP discovery, exact standard-library verification. Gap <0.000692. See flag4-bounds-agent3.md. Try full flags or structural exact proof, or new target.
+
+- Sharp leading asymptotic: cyclic array of d+2 iid symbols has at least two nonascents with d+1 levels, hence M(d)<=d/(d+2). Together with split max-coordinate lower bound proves lim d(1-M(d))=2, second-order coefficient in [3,4]. Related longer-cycle method in Kille et al Bioinformatics 41(1), DOI 10.1093/bioinformatics/btae736, noted as prior analogy. No exact M(d) claim.
