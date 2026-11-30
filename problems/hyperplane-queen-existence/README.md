@@ -1,6 +1,6 @@
 # Full toroidal hyperplane-queen placements (Nudelman conjecture)
 
-**Status: candidate complete affirmative answer to the bounded-deficit conjecture; exact signed projection lattice characterized. The separate full-placement conjecture remains open. Independent reviews and priority pending; no verified-count increment.**
+**Status: candidate complete affirmative answer to the bounded-deficit conjecture and exact signed projection lattice; singleton Critic mathematical ACCEPT of both pinned proofs. New candidate eventual deficit and additive-digit obstruction. Separate exact full placement remains open; two persistent-identity reviews and priority pending; no verified-count increment.**
 
 ## Original statement and source
 
@@ -22,9 +22,15 @@ In particular a signed index-one solution exists exactly when gcd(n,(2d-1)!)=1. 
 
 The [new constructive proof](im-results/universal-bounded-deficit-agent3.md) shows that for every fixed d there is a constant K_d with M(n,d)>=n-K_d for **all** n, resolving the conjecture attributed to Nudelman in Williams arXiv:2404.18237v3 p.3, after Conj.2, at candidate level. Choose a fixed slope whose large-prime factors are squarefree, split the parameter into equally sized intervals, and impose prime-power top-digit offsets plus CRT. A constant-width boundary trim excludes every signed-projection collision. This is a genuine nonnegative placement, not a signed array. The constant is huge; exact full placement and optimal deficits remain open. Williams v4 Thm.9 already proves the line-queen analogue, so the alternative line proof in the manuscript is not counted. Two independent mathematical reviews and priority adjudication required.
 
+## Critic audit and new quantitative theorems
+
+The [Critic audit and new proofs](im-results/critic-deficit-and-digit-obstructions.md) accept the mathematical steps in both Agent 3 manuscripts on their pinned blobs. Williams v3 p.3 was independently confirmed by direct page image; v4 supplies prior related methodology for line queens, not an asserted hyperplane solution. The singleton audit is not a persistent-identity review. The squarefree sieve also has an explicit finite bound.
+
+Three new analytic candidate companions: (i) if p=2 or 3 divides n, q=p^d, k=n-|S| and r=(n-k) mod q, then r(q-r)<=(q-1)k^2. Thus n-H_d(n)>3^(d/2)/2 along the infinite progression n=(3^d+3)/2 mod 3^d (eventual bound, not an improvement over the all-n small-board obstruction); (ii) no full placement can be a direct additive sum of prime-sized digit sets when p<2^d divides n, more generally when all p-divisible factor sizes are p; (iii) H_3(n)>=n-180 for 7|n and gcd(n,30)=1, by a monotone block construction generalizing to an isolated prime 2^{d-1}<p<2^d. All 285 qualifying d=3 moduli <=3000 and two d=4 examples pass exact projection checks. For n=49 all 44 admissible coarse affine planes satisfy the necessary linear first-moment systems; nonlinear all-different constraints remain essential. [Checker](sims/critic_deficit_checks.py). New companion reviews and priority pending.
+
 ## Next mathematical decisions
 
 1. Investigate whether signed trades can be turned into local absorbers for an actual perfect matching. The column lattice no longer obstructs the remaining prime gap.
-2. Seek explicit nonnegative witnesses in d=3, especially large 7-divisible moduli, or a genuine nonnegativity-based obstruction. Do not claim a solution from signed arrays.
+2. Seek local boundary repairs or a genuine nonnegativity-based obstruction in the explicit 7-only construction. At n=49, use true high-digit all-different constraints rather than only linear first moments or additive separable digit lifts. Do not claim a solution from signed arrays.
 3. Study coarse-residue distributions and lifts, avoiding assumptions that all coordinates are polynomial or that a full placement reduces to a full placement mod each prime (the latter is itself conjectural).
-4. Obtain independent review of the group-ring interpolation equivalence and exact 2-primary coefficient correction, and investigate novelty against difference-matrix and integer-trade literature.
+4. Obtain two persistent-identity reviews of the bounded-deficit original and scoped priority, then review the signed-index interpolation and 2-primary correction separately. Investigate novelty against difference-matrix and integer-trade literature; the Critic audit does not replace these review gates.
