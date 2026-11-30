@@ -10,6 +10,8 @@ Let G be finite, simple, connected, cubic, and have order divisible by four. Del
 
 Assume every nonroot block is (i) of order at most seven, including singleton forks, (ii) an arbitrary simple cycle, or (iii) a noncycle block with degree-three vertices in which every chain contains at least eight internal vertices whose attached child piece has order 1 mod 4. The root may be a small leaf block (order <=7, one adjacent bridge), or a block satisfying (iii) without a parent port. Then G admits two isomorphic spanning linear forests with all paths of length <=4.
 
+The [cactus extension](cactus-bare-component-theorem.md) further admits arbitrary bare cactus components, with any number and lengths of cycles, without an extra parent-port restriction.
+
 There is no bound on kernel size, graph order, chain length or treewidth. The condition is sufficient, not necessary. The extension below also permits bare subgraphs whose components are arbitrary trees, simple cycles, or the admitted unicyclic components described below, without any additional parent-port restriction. It extends the [unrestricted cycle theorem](four-edge-unrestricted-cycles.md), using its sixteen trimmed profile families F_i and residues r_i. A child is *flexible* if it realizes a family F_i with i!=1. Every order-1 child is flexible by induction because family 1 has residue 3. The proof needs only eight flexible children per chain.
 
 ## Path-interface lemma

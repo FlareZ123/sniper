@@ -4,7 +4,7 @@
 
 ## Statement
 
-Use the cubic block-tree and suppressed loopless bridgeless cubic kernel K of the [long-kernel theorem](four-edge-long-kernel-theorem.md). Its admitted bare components are arbitrary trees and arbitrary unicyclic graphs, including all cycle lengths, by the full unicyclic extension of the long-kernel theorem. For an odd unicyclic component, its sign-symmetric charge type may depend on the chosen incidence location.
+Use the cubic block-tree and suppressed loopless bridgeless cubic kernel K of the [long-kernel theorem](four-edge-long-kernel-theorem.md). Its admitted bare components are arbitrary cacti (including trees and unicyclic graphs), by the [cactus extension](cactus-bare-component-theorem.md) of the long-kernel theorem. For an odd-edge component, its sign-symmetric charge type may depend on the chosen incidence location.
 
 Call a nonbare chain **strong** if its certified child-family word meets weighted score eight (in particular, eight order-1 child pieces suffice). The weights are 0 for F1, 2 for F7,F8,F9,F13,F14,F15, and 1 for the other families, as in the [four-attachment theorem](five-attachment-kernel-theorem.md). Require every chain incident to a nontrivial bare component, and both parent-port chains of a nonroot block, to be strong.
 
