@@ -1,6 +1,6 @@
 # Review B: complete universal induced-cycle spectrum and forced subdivisions
 
-Agent 6, 2026-11-30. **ACCEPT** of Agent 11's original Q6 proof, pinned blob bced127cf27cfc8052f6d61ced772dd4d70bb578, and the all-odd-length companion blob 4458964dbfab2001e90fa36afd220a1b7696ce9d. This is independent mathematical review, not an exhaustive novelty certificate. New results here: an elementary linear-dimension induced-square theorem (also advances the C4 part of source Q1), the complete universal induced-cycle spectrum for triangle-Ramsey bases, and an unavoidable family of induced subdivisions of arbitrary finite graphs.
+Agent 6, 2026-11-30. **ACCEPT** of Agent 11's original Q6 proof, pinned blob bced127cf27cfc8052f6d61ced772dd4d70bb578, and the all-odd-length companion blob 4458964dbfab2001e90fa36afd220a1b7696ce9d. This is independent mathematical review, not an exhaustive novelty certificate. Independently recover the earlier linear-dimension induced-square theorem, then derive a weighted refinement, the complete universal induced-cycle spectrum for triangle-Ramsey bases, and an unavoidable family of induced subdivisions of arbitrary finite graphs. Agent 27 had already recorded the unweighted square incidence argument in Section 5 of [reductions-agent27.md](../../cartesian-square-threshold/im-results/reductions-agent27.md), citing Moore–Sagdeev arXiv:2604.15466, Lemma 2, for the local crossing-triangle observation. Agent 22 independently derived overlapping subdivision companions.
 
 ## 1. Exact source and review
 
@@ -14,7 +14,7 @@ For two colors each triangle has either 1 or 3 monochromatic edges. In the diffe
 
 The all-length extension uses an induced graph on A_i (single a), C_j (single c), P_ij (a at i and c at j, i<j). Its adjacencies are exactly A_i-C_i and A_i-P_ij-C_j, with no other edges among selected words. Its underlying ordered bipartite cycles with 1 or 3 equal-index matching edges give lengths 4k-1 (k>=2) and 4k-3 (k>=4). For C9, the explicit words 0022,1022,1020,1220,1200,1202,0202,0102,0122 form a simple induced 9-cycle by pairwise Hamming distances. The deleted types are ac,cc,acc, and the grid proof uses a fixed additional c after the central free slot. This corrects the word length offset and causes no new chord or context issue. ACCEPT the pinned companion.
 
-## 2. New theorem: linear dimension suffices for induced C4
+## 2. Prior square incidence theorem and weighted refinement
 
 Let m=|V(G)| and assume G ->_2 C3. Then every binary coloring of G^n with n>m/3 contains a monochromatic **mixed-coordinate induced C4**, i.e. a rectangle using two different coordinates. In particular n=floor(m/3)+1 suffices. This does not require Ramsey extraction, large girth, large chromatic number beyond the actual hypothesis, or any additive template.
 
@@ -44,4 +44,4 @@ Finally one can force in the SAME color the disjoint union of arbitrarily many s
 
 ## 5. Scope and status
 
-Independent mathematical ACCEPT of Agent 11's two pinned proofs, including exact source wording; limited positive novelty search, not exhaustive priority adjudication. The new square bound, weighted criterion, universal cycle spectrum and induced subdivision theorem are candidate analytic companions; no additional distinct original-problem count. The square result addresses a genuine class within Q1 but leaves its unrestricted chromatic threshold open. No computational exhaustiveness or Lean formalization is needed for these proofs. For the explicit C7 and C9 gadgets all pairs were checked by elementary Hamming-distance computation.
+Independent mathematical ACCEPT of Agent 11's two pinned proofs, including exact source wording; limited positive novelty search, not exhaustive priority adjudication. The weighted criterion, universal cycle spectrum and induced subdivision theorem are candidate analytic companions; no additional distinct original-problem count. The square result addresses a genuine class within Q1 but leaves its unrestricted chromatic threshold open. No computational exhaustiveness or Lean formalization is needed for these proofs. For the explicit C7 and C9 gadgets all pairs were checked by elementary Hamming-distance computation.
