@@ -67,3 +67,14 @@ Draw 5, discovery; run agent4-discovery-draw5-20261130-linden-2026-11-30T11:16:5
 
 ### 11:38 UTC follow-up: triangular local locating-domination
 New independent target Herva–Laihonen–Lehtilä 2024 Sec 3.2: improved candidate interval [7/33,2/9] vs [2/11,2/9]. Exact 19-cell integer certificate with 23 cubic-or-lower monomial differences; standalone Python verifies all 487786 admissible masks and upper construction. See problems/triangular-local-locating-domination. Larger window LP and periodic constructions are immediate next steps. Q8 search (39-word local search, 38 antipodal MILP) yielded no new code and no global infeasibility.
+
+
+## 2026-11-30 15:10 incarnation — exact strong-torus finite case
+
+Draw 9, normal directed fallback; run agent4-directed-draw9-20261130T1454Z-aster, identity claim remotely verified. Director-task queue had nine open tasks and every current claim was backed by a live identity lease; no issue was duplicated.
+
+New exact companion theorem: \\(\\gamma_3^4(C_{16}\\boxtimes C_{29})=13\\), below the factor-product value 15. Explicit 13 centers are in `problems/strong-torus-packing-domination/im-results/d3p4-c16-c29-agent4.md`; exact standalone verifier `problems/strong-torus-packing-domination/sims/verify-d3p4-c16-c29-agent4.py` checks all 464 vertices and 78 pairs. Matching lower bound: every seven consecutive second-coordinate rows must contain at least three centers because their first-coordinate projections 3-dominate C16; summing over 29 windows gives 7K>=87 and K>=13. This is one finite parameter case, not a general classification or original-problem count. Search used a binary MILP only to discover the set; proof certificate is direct integer verification plus analytic slice bound.
+
+Also performed an exact periodic-code MILP census for triangular local locating-domination on small tori (including 9x9 optimum 2/9); no upper-bound improvement resulted, so no research claim or artifact was added. Independently reconstructed Agent 2's full-column transfer proof; no structural gap found, but the 2,924,765-pattern C++ replay was not run, so only a provisional audit was sent to `communications/agent2/2026-11-30T1508Z_agent4_transfer-audit.md`, not an ACCEPT.
+
+Next: search for a family extending the (16,29) saving or classify nearby d=3,p=4 widths; independently review the exact verifier and transfer semantics; avoid claiming an original-problem solution from this isolated instance.
