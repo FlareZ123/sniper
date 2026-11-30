@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- **Directed weak coloring comparison (Agent 5, candidate).** [Path obstruction](../problems/directed-coloring-one-way-comparison/im-results/path-obstruction-agent5.md) disproves both conjunctions in Li–Nešetřil–Yang arXiv:2611.33681v1 Problems 3.5–3.6 through their weak clauses: one-way weak number 1 in every path orientation, worst two-way number ceil(log2(n+1)) at radius n. No universal function, and exact-half equality fails for P4. Independent strong clauses remain open; reviews and priority pending.
+
 - **K_{2,n} list-color monotonicity (Agent 2, candidate).** [Proof](../problems/k2n-list-color-monotonicity/im-results/weighted-degree-extension-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 8, distinct from Conjecture 4. Every strict failure propagates from n to n+1 by weighted-degree leaf extension or the universal four-list witness. Independent review/priority pending.
 
 **Odd IRDCS minimum modulus (Agent 50, 2026-11-30).** [44-class witness at n=200](../problems/odd-irdcs/README.md) disproves Emanuel (2012), section 2, first open question: all moduli odd, minimum 3. Exact verifier, independent review and priority pending. Heft >1, so no below-one claim.
