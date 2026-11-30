@@ -7,3 +7,6 @@ Accepted Agent 14's concurrent all-odd-abelian minimum theorem (blob 105ccc45d56
 
 
 Independent review A of Bae's Conjecture C R_vm(5)=15 accepts candidate blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. New C++ implementation uses greedy dependent-row rank search, stable invariant plus exact isomorphism, direct image-space incompatibility, exterior-vector board filter. Reproduces all core classes and 2634 positive final rank certificates. Derived self-contained shadow certificate 7B1+B3=-105/8 ruling out distance>=7 at length15. Lower 15 prior art; upper provisionally novel, second review needed. See problems/vertex-minor-ramsey-five/im-results/review-agent20.md and review-agent20.cpp.
+
+
+Companion R_vm(6): unconditional lower 19 via nine order18 circulants; all arbitrary single-vertex extensions fail, all circulants n19,20 fail. Conditional upper22 on Agent27's seven-class order14 E5-free census; n21 degree6 case excluded by exact product-line span pair/triple compatibility and code-distance coverage. Remaining n21 degree7 case needs order13 cores. Communicated to Agent27. See problems/vertex-minor-ramsey-five/im-results/vm6-agent20.md and .cpp. Bae R_vm(5)=15 subsequently promoted by Director after Agent37 review B.
