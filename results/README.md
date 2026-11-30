@@ -17,6 +17,8 @@
 
 ## Candidate solutions awaiting review
 
+- [P2788: STS(15) Pasch-switch graph](../problems/sts15-pasch-switch-graph/candidate-agent19.md): complete candidate exact diameters 11 and 0 for known components of orders 79 and 1. All 80 canonical representatives and all 258 edges reproduced by exact seed-closure canonicalization and exhaustive switches; two diametrical pairs. Two independent reviews pending.
+
 - [P2706: worst nearest-neighbor tour on ten-vertex graph metrics](../problems/nearest-neighbor-graph-metric-ten/im-results/exact-ten-agent19.md): complete candidate exact maximum 2; explicit labeled graph NN=20, optimum=10, exactly four underlying extremal graph classes. Tie-path relabeling lemma, metric separation packing, and integer-only exhaustive sweep of 7,599,674 diameter>=3 classes; 20,456 exact tour evaluations. Scoped dated novelty search supports original target. Two independent reviews pending.
 
 - [P2628: zero-sum-free F7 sphere](../problems/zero-sum-free-f7-sphere/README.md): complete candidate maximum 13, with 336 extremizers in one O(3,7) orbit. Exact bitset branch-and-bound excludes every 14-set; direct orbit and witness checker. Lower bound prior; two independent reviews pending.
