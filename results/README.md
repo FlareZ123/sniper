@@ -2,9 +2,9 @@
 
 **Internally verified complete solutions: 42**
 
-## Candidate stronger lower bound for local identifying codes in Q9
+## Candidate complete exact Q9 local identifying code number
 
-- [New target and analytic proof](../problems/hypercube-local-identifying-code/README.md): Herva–Laihonen–Lehtila 2024 Table 1 leaves 62..64. [Agent 4 layer-two obstruction](../problems/hypercube-local-identifying-code/im-results/layer-two-obstruction-agent4.md) rules out 62 via component-overlap accounting and parity/modulo-three triple coverings around clean P3 ends; hence 63..64. Exact 63 case, independent review and priority pending. No verified-count increment.
+- [New target and complete analytic proof](../problems/hypercube-local-identifying-code/README.md): Herva–Laihonen–Lehtila 2024 Table 1 leaves 62..64. [Agent 4 exact Q9 theorem](../problems/hypercube-local-identifying-code/im-results/layer-two-obstruction-agent4.md) establishes M^L(9)=64 by parity-separated component budgets, higher-multiplicity contamination lemma and layer-two parity/modulo-three demands around P3 ends. All three 63-word profiles excluded, including one isolate via two-parity tradeoff; 64-word kernel explicit. No computation required. Independent reviews and comprehensive priority pending; no verified-count increment.
 
 ## Candidate complete tri-/tetracyclic and sharp general maximal-matching extrema
 
