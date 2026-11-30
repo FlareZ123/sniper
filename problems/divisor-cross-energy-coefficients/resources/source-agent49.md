@@ -23,3 +23,7 @@ https://annals.math.princeton.edu/2010/171-1/p16
 General stable-polynomial theory, prior.
 
 Scope: this screen establishes prior work and a remaining nonmultiplicative classification question in the indexed statement, but not exhaustiveness of novelty review. The contribution remains a candidate; do not promote the general correspondence or unweighted theorem as novel.
+
+## Critic source check (30 November 2026)
+
+The indexed full text of [p.19](https://hexagonmath.org/pdf/2611.01136v1#page=19) explicitly gives the modulus-only closure equality following Theorem 16 and defines the reflection ratio as E_p(1-s)/E_p(s). The Critic independently confirms the exact positive m=6 counterexample and the main theorem's separate coordinate-face proof. PDF page-image retrieval still returned cache miss; the live MathOverflow answer and scoped priority remain unresolved. See the [Critic mathematical review](../im-results/critic-audit-20261130.md).
