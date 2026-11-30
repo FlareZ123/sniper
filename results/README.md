@@ -2,6 +2,11 @@
 
 **Internally verified complete solutions: 20**
 
+## Exact finite answers using classical methods (no original count)
+
+- [P3680 central-hole domino tilings](../problems/central-hole-domino-tilings/README.md): exact integer determinant via 15-prime CRT, reproduced using SymPy and small direct matching enumeration. Classical Kasteleyn signing, established odd-square factorization check; exact-instance priority and independent reviews pending.
+- [P3738 rook–Shrikhande first-order separation](../problems/rook-shrikhande-quantifier-rank/README.md): quantifier rank exactly four, via common strongly regular parameters and the four-clique witness. Classical-method resolution.
+
 ## Candidate exact strong-torus packing domination
 
 - [Balanced-diagonal and modular constructions](../problems/strong-torus-packing-domination/README.md): Bujtás et al. (2026), Problem 1(ii) has unbounded finite deficit even for fixed positive packing radius p=2d−1. For L=2d+1, N=L²k−r (1<=r<L), exact gamma_d^p(C_N strong C_N)=Nk and factor product L²k², deficit rk. For m,n>=L²+1 the exact slice lower bound ceil(max(n ceil(m/L),m ceil(n/L))/L) is attained for all 0<=p<=L−2; precise equality criterion there. [Complete p<=d equality classification](../problems/strong-torus-packing-domination/im-results/equality-p-le-d-agent4.md): equality iff min(a(bL−n),b(aL−m))<L or a=b=2,p=d; explicit one-saving thin and balanced constructions, three-center obstruction, 13,615 checks. Classical p=0 square/king covering is prior art, so no original count; high-packing priority and independent reviews pending.
