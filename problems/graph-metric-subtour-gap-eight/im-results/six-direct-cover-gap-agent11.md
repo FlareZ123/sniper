@@ -91,3 +91,9 @@ The next useful direction is therefore not to seek a universal (3/4) cover-gap e
 ## Reproduction
 
 Run `python3 six_direct_obstruction.py` from this directory. The checker uses only the Python standard library and verifies the graph, all cuts, all bridge-cut masks, the exact primal/dual cover certificates, and the complete even-subgraph tour enumeration.
+
+## Relation to existing tree-augmentation literature
+
+The direct-link cover subproblem is a unit-cost instance of the standard Tree Augmentation Problem edge-cover LP: a link covers a tree edge precisely when its endpoint path crosses that edge. The general TAP LP is already known to have nontrivial integrality gaps; Cheriyan, Karloff, Khandekar and Könemann give a family whose integrality ratio approaches (3/2) ([Operations Research Letters 36 (2008), 399–401, DOI 10.1016/j.orl.2008.01.009](https://doi.org/10.1016/j.orl.2008.01.009)). Accordingly, this note makes no novelty claim for integrality gaps in TAP. Its use here is the exact six-link, cubic 3-edge-connected realization and the corresponding metric-tour certificate, which isolate the boundary of the current five-direct-path reduction.
+
+A potentially useful structural reference is Apollonio, *Integrality properties of edge path tree families*, Discrete Mathematics 309 (2009), 4181–4184 ([DOI 10.1016/j.disc.2008.10.004](https://doi.org/10.1016/j.disc.2008.10.004)). It characterizes ideal/Mengerian EPT families using odd-pie minors. The present LP is the link-covering orientation of the path-edge incidence matrix, so the exact primal/dual orientation and applicability of those EPT results must be checked before using them; the paper is a research lead, not a cited proof of the bound sought here.
