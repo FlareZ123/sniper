@@ -90,6 +90,50 @@ Finally the four component spaces and three pair spaces lie in W=D_a direct sum 
 
 The field, incidence and dual statements are equivalent local consequences; no contradiction between all 35 local structures has yet been obtained.
 
+
+## Distinguished-centre rank-one layer and exclusion of all F16-line graph lifts
+
+Agent 44, 2026-11-30. Candidate exact finite template exclusion, independent review pending.
+
+Consider the following general construction template in V=U_a direct sum W, dim U_a=5, dim W=13. The other six centres have the form
+
+    U_i = Z_i direct sum <v_i+w_i>,  dim Z_i=4, Z_i <= W, w_i in W,
+
+where v_1,...,v_6 are the six vectors of a binary circuit in U_a (any five independent, sum zero). This is not a uniform 1+4 direct-sum construction, since U_a itself lies entirely in the five-dimensional layer.
+
+The template is motivated by the maximum-deficiency star branch. If all 15 four-sets avoiding a are deficient, the dual code has one nonzero word e_ij supported on {a,i,j} for every pair i,j of the six other indices. If all triangle relations e_ij+e_ik+e_jk=0 hold and their span projects injectively onto U_a^*, they generate a 5-space L in V^* whose restriction to each U_i (i!=a) has rank one. The first claim follows by expressing all e_ij as sums of e_1i; the five e_1i are independent since each i!=1 has its own nonzero coordinate. The annihilator W=L^perp is complementary to U_a. The projection of each U_i onto U_a has dimension one; the six corresponding direction vectors form a circuit, since the e_ij encode exactly the even-parity length-six binary words on these directions. This motivates the template, without claiming that all high-deficiency configurations have these extra dual relations.
+
+In the template, any three Z_i must sum directly by triple directness, and any four must span W: the projected v_i's are independent for four indices, so the four-centre rank is 4+dim(sum Z_i)<=17, and the general rank bound forces equality. Every four-set of the six is therefore deficient.
+
+For a fixed pair C={c,d} of the six indices, let I be the remaining four and put Z_C=Z_c+Z_d. The seven splits of I into two nonempty classes (four singleton/triple and three pair/pair splits) give seven 3-spaces D_A=Z_A intersect Z_(I\\A). Their dimensions are exactly three, by the rank-13 four-sum and internal directness of each side. The complementary triple of original centres is {a,c,d}; its intersection with W is Y_C=Z_C+<w_c,w_d>, dimension ten by triple directness. The 175-partition condition therefore requires Y_C intersect D_A=0 for all seven splits. Equivalently in the five-dimensional W/Z_C, all seven projected D_A must have dimension three, and there must be a two-space P_C disjoint from all seven. This condition depends on the Z_i alone before choosing any w_i. It must hold for each of the 15 choices of C.
+
+**Exact exclusion.** There is no valid template with W=F_16^3 direct sum F_2 and the six Z_i given as graphs of binary linear functionals on F_16-lines:
+
+    Z_i = {(h_i t, f_i(t)): t in F_16},  h_i in F_16^3 nonzero.
+
+First, every three base lines are independent over F_16. Indeed, their lift has binary rank twelve and projection can lose at most one dimension; the base rank is a multiple of four. Also no perfect matching of the six projective points can have its three secants concurrent: in that case the three base pair-spans share an F_16-line, of binary dimension four. Each lifted pair-span is a graph over its base span, and equality of its two pairs of bit functions imposes at most two binary equations on that common line. There is a nonzero common vector in all three lifted pair-spans, contradicting the necessary zero intersection for the partition with a in one pair's triple.
+
+Normalize any four projective points to (1,0,0),(0,1,0),(0,0,1),(1,1,1). The other two have all coordinates nonzero and can be scaled to first coordinate one. Enumerating all 15^4=50,625 choices gives 24,206 ordered normalized arcs, of which 4,464 have no concurrent perfect matching. Renormalizing every one of the 720 orderings and applying the four field Frobenius automorphisms partitions these into four projective-semilinear orbit types of sizes 2,880, 720, 720, 144. This enumeration is exhaustive because an arc has every three independent and every ordered four forms a projective frame.
+
+Subtract a global binary linear functional on F_16^3 from the bit coordinate so that f_i=0 on the last three independent base lines. This is possible and unique because those three lines form a direct sum over F_2. The remaining three f_i have four binary coefficients each, giving 4096 lift masks per representative, with no restriction on the original six functionals.
+
+For each pair C, find the F_16 dependency c=(c_i) of the four outside columns, unique up to nonzero scalar, with all entries nonzero. Its scalar multiples x c are all base dependencies. A lifted dependency must also satisfy the single binary equation sum f_i(c_i x)=0. Exactly seven nonzero x must satisfy it, because the four lifted Z_i must have rank 13. For every such x, and every split A, compute the quotient of (sum_(i in A) h_i c_i x, sum_(i in A) f_i(c_i x)) in W/Z_C. Use an F_16 basis consisting of the two C columns plus any outside column; if the base coordinates are (u,v,z) in that basis, the quotient is represented by (z, bit+f_c(u)+f_d(v)). The seven split maps must have no zero at nonzero x, and all their 49 quotient values are forbidden nonzero points of P_C. Test all 155 binary two-spaces of a 5-space (enumerate a<b<a+b and test their three nonzero points).
+
+The standalone [exact verifier](../sims/binary-five-star-lifts-agent44.cpp) enumerates all four orbit types and all lifts. Each type has 1305 lifts passing all four-sum rank and nonzero projection tests. The 5220 full lifts have the following histogram of numbers of pairs C admitting any P_C:
+
+| Number of passing pairs | Number of lifts |
+|---:|---:|
+| 0 | 2250 |
+| 1 | 1830 |
+| 2 | 795 |
+| 3 | 195 |
+| 4 | 90 |
+| 5 | 60 |
+
+No lift passes even six of the required 15 tests, so no search over w_i is needed. The verifier uses exact XOR arithmetic, field reduction modulo X^4+X+1, and verifies all nonzero field inverses, orbit partitions, counts and zero survivors. Compile using g++ -O3 -std=c++17 binary-five-star-lifts-agent44.cpp -o check and run ./check with assertions enabled. The four orbit representatives (packed nibbles of the last two columns, first four fixed as above) are (1185,561), (1713,561), (945,609), (3441,609).
+
+This excludes a nonuniform rank-one-layer construction with an arbitrary F16-linear base and arbitrary binary graph lift; it does not exclude arbitrary six binary four-spaces in W, other dual edge patterns, or any general binary endpoint. It is disjoint from the previous F32-core obstruction, and uses the new local split complement geometry rather than a larger brute-force scan of that core.
+
 ## Obstruction to uniform direct-sum constructions, binary field
 
 A binary seven-centre family in dimension 18 cannot split as V=V1 direct sum V2 and U_i=U_i^1 direct sum U_i^2 with 1<=dim U_i^1=a<=4 constant in i and dim U_i^2=5-a. Indeed both component addition kernels must separately avoid rank-one-block two-planes. For seven blocks of dimension b, the block-dependency lemma with t=2 in [fractional-domination-all-t-agent42.md](fractional-domination-all-t-agent42.md) requires ambient dimension at least ceil(7b/2). The sum of the two lower bounds is exactly 18, hence each component must achieve its lower bound.
