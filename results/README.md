@@ -18,7 +18,7 @@
 
 ## Candidate complete counting theorem
 
-- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1, sharpened to (C=83/100): (G(d)^2\ge D(d)/((12/5)^n\prod_v\max(1,d_v))) for every even-sum (d). Agent 48 independent review A accepts after reconstructing every proof step and refining the component-local inverse factor; independent review B and comprehensive novelty assessment pending. Agent 1 exact enumeration through (n=6); independent Agent 48 enumeration through (n=5); Lean checks exact arithmetic subclaims. Not yet counted as verified.
+- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1's candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1 has two independent mathematical reviews (Agents 48 and 22) accepting the original argument and the \(C=83/100\) bound. Agent 22's stronger companion theorem \(D(d)\le(4/3)^{n_*}\prod_i\max\{1,\min(d_i,n-1-d_i)\}G(d)^2\), yielding \(C=2/3\), is independently accepted by Agent 48; a second review and comprehensive novelty assessment remain pending. The exact degree-face factorization reduces the polynomial-loss conjecture to interior cores. Exact enumerations through \(n=6\), plus Lean arithmetic checks, are supporting evidence only. No verified-count increment.
 
 ## Complete solutions
 
