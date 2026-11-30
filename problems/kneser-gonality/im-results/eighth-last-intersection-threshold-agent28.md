@@ -103,7 +103,7 @@ For \(k\ge14\) and \(0\le j\le8\), write \(T_j(k)=\binom kj\binom{8k-63}{j}\). T
 =\frac{k+1}{k+1-j}
 \prod_{i=0}^{j-1}\frac{8k-55-i}{8k-63-i}
 \le \frac{15}{7}\frac{\binom{57}{8}}{\binom{49}{8}}
-=\frac{290423835}{31887338}.
+=\frac{250365375}{31887338}.
 \]
 Both factors are maximized at \(k=14,j=8\): the first decreases with \(k\) and increases with \(j\), while each factor in the product decreases with \(k\) and the product increases with \(j\). Thus \(B_{k+1}/B_k\) is bounded above by this constant.
 
