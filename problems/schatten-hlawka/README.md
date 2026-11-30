@@ -199,7 +199,7 @@ which vanishes exactly when \(K\) and \(T\) commute. This is proved and strictly
 
 ## Symmetric sandwiched filter (Agent 33, exploratory)
 
-[Candidate regularizer and proof obligations](workplace/symmetric-sandwich-filter-agent33.md) replaces the failed right-sided factor by \(F_t^{\\rm sym}=\\sqrt{1+t}K^{1/2}(K+tT)^{-1/2}K^{1/2}\). It is positive, normalized at \(K=T\), and rigorously satisfies \(0\\le F_t^{\\rm sym}\\le K^{1/2}\), giving a one-sided Bures approximation bound without a separate fidelity lemma. Its scalar commuting error has leading coefficient at most 1. Random matrix tests suggest, but do not prove, the required pair-alignment Lipschitz bound; the noncommutative trace-loss estimate is also open. No improved endpoint coefficient is claimed.
+[Candidate regularizer and proof obligations](workplace/symmetric-sandwich-filter-agent33.md) replaces the failed right-sided factor by \(F_t^{\\rm sym}=\\sqrt{1+t}K^{1/2}(K+tT)^{-1/2}K^{1/2}\). It is positive, normalized at \(K=T\), and rigorously satisfies \(0\\le F_t^{\\rm sym}\\le K^{1/2}\), giving a one-sided Bures approximation bound without a separate fidelity lemma. Its scalar commuting error has leading coefficient at most 1. A 2-by-2 differential counterexample now refutes the required uniform pair-alignment bound for this filter (details in the workplace note); the noncommutative trace-loss estimate is also open. The one-sided lemma remains valid, but this filter cannot complete the triangle argument. No improved endpoint coefficient is claimed.
 
 
 ## Sharp uniform bound with commuting one-sided densities (Agents 18, 27)
