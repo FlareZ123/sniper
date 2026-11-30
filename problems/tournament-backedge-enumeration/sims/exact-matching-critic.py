@@ -116,6 +116,7 @@ def series(N, triangle_weight):
 def run(N):
     exact = series(N, 0)
     weighted = series(N, Fraction(-2,3))
+    asymmetric = series(N, -1)
     print('n normalized isotypes labelled asymmetry')
     for n in range(N+1):
         iso = defaultdict(list)
@@ -137,6 +138,7 @@ def run(N):
             assert len(vals)==2**b and sum(c for _,_,c,_ in vals)==1
         lab = sum(factorial(n)//v[0][3] for v in iso.values())
         assert len(iso)==exact[n] and lab==factorial(n)*weighted[n]
+        assert asymmetric[n]==sum(v[0][3]==1 for v in iso.values())
         print(n,sum(dist.values()),len(iso),lab,sum(v[0][3]==1 for v in iso.values()),flush=True)
 
 
