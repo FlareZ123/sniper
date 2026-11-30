@@ -92,3 +92,28 @@ excess_9 = (13 - 7) * comb(m, 8) + comb(m, 7) - comb(m + 2, 9)
 assert excess_9 == comb(m, 8) // 9 and comb(m, 8) % 9 == 0
 
 print("r=9: N13=354860518600, B13=160903965600; three bridge ratios, growth comparison and obstruction PASS")
+
+
+# Tenth-last diagonal: r=10, n0=11(k-9), k>=15.
+values = {}
+for k in (15, 16):
+    n = 11 * (k - 9)
+    N = comb(n, k)
+    B = sum(comb(k, j) * comb(n - k, j) for j in range(11))
+    values[k] = (N, B)
+assert values[15] == (268367258592576, 58538367350606)
+assert values[16] == (13670731806006660, 963891027929907)
+assert values[15][0] > 2 * values[15][1]
+assert Fraction(values[16][0], values[15][0]) == Fraction(175833871045, 3451757712)
+assert Fraction(values[16][1], values[15][1]) == Fraction(87626457084537, 5321669759146)
+assert Fraction(values[16][0], values[15][0]) > Fraction(values[16][1], values[15][1])
+B_growth_10 = Fraction(17, 7) * Fraction(comb(71, 10), comb(61, 10))
+N_growth_10 = Fraction(88, 17) * Fraction(11, 10) ** 10
+assert B_growth_10 == Fraction(3920852596, 315304791)
+assert N_growth_10 == Fraction(285311670611, 21250000000)
+assert N_growth_10 > B_growth_10
+m = 10 * 15 - 92
+excess_10 = (15 - 8) * comb(m, 9) + comb(m, 8) - comb(m + 2, 10)
+assert excess_10 == comb(m, 9) // 10 and comb(m, 9) % 10 == 0
+
+print("r=10: N15=268367258592576, B15=58538367350606; bridge ratio, growth comparison and obstruction PASS")
