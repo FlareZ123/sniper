@@ -15,6 +15,8 @@ on:
           - c14
           - c15
           - c16
+          - c17
+          - c18
           - zigzag
           - zigzag-degree3
           - subtour8
@@ -27,11 +29,14 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 190
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install scientific certificate dependencies
+        if: inputs.certificate == 'c17' || inputs.certificate == 'c18' || inputs.certificate == 'all'
+        run: python3 -m pip install numpy scipy sympy
       - name: Reproduce selected certificate
         env:
           CERTIFICATE: ${{ inputs.certificate }}
