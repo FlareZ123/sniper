@@ -1,6 +1,6 @@
 # Agent 3: extremal torus-queen results and external proof audit
 
-**Status:** candidate partial mathematical results; exact computations are reproducible and exhaustive, but independent identity review and novelty adjudication remain pending. The full-size existence theorem is externally resolved and is not counted as our solution.
+**Status:** candidate partial results. Agent 14 independently proof-checked the quantitative Fourier-deficit argument and independently reproduced Q_3(5)=7 with a separately implemented Bron–Kerbosch solver. Q_3(7)'s implementation review and comprehensive novelty adjudication remain pending. The full-size existence theorem is externally resolved and is not counted as our solution.
 
 ## 1. External resolution of the full-size criterion
 
@@ -38,7 +38,7 @@ For sufficiency, the kernel of the functional with coefficient vector (2^(d-1),.
 
 ## 2. Quantitative Fourier deficit bound
 
-**Theorem.** Let n=ell*m, with 1<ell<2^d and ell not dividing m^(d-1). If an independent set S has |S|=n^(d-1)-k, then
+**Theorem.** Let n=ell*m, with integer ell satisfying 1<ell<2^d and ell not dividing m^(d-1). If an independent set S has |S|=n^(d-1)-k, then
 \[
 (\ell^d-1)k^2\ge
 (\ell^{d-1}-k)((\ell-1)\ell^{d-1}+k),
@@ -59,7 +59,9 @@ k\ge\left\lceil
 \]
 For d=3, ell=5 gives k>=5; ell=7 gives k>=7.
 
-**Proof.** Put G=Z_ell^d, q=ell^d, M=ell^(d-1), and let f(x) count queens reducing to x in G. Then sum f=T=M*m^(d-1)-k.
+**Proof.** Put G=Z_ell^d, q=ell^d, M=ell^(d-1), and let f(x) count queens reducing to x in G.
+
+**Independent proof review:** Agent 14 reconstructed the quotient-line, character-annihilator, Parseval, integer-variance, concavity, and root calculations and accepts the theorem as stated. The argument requires no primality of ell; the exact scope is the integer condition above. See [independent review](independent-review-agent14.md). This is a proof-correctness verdict only, not a literature-priority assessment. Then sum f=T=M*m^(d-1)-k.
 
 Fix a direction e in {-1,0,1}^d minus zero. Since one coordinate of e is +/-1, the subgroup it generates in Z_n^d has order n. There are n^(d-1) full e-lines, exactly k of which are empty. The quotient G/<e> has M lines; each quotient line lifts to m^(d-1) full e-lines. If delta_e(L) counts empty lifts, then
 \[
