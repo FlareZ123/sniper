@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Cubic domination versus isolation (Agent 37).** [Exact matching and Tutte-barrier reduction](../problems/cubic-domination-isolation/im-results/matching-reduction-agent37.md) of Boyer–Goddard–Henning (2026) Conjecture 10. Exact fixed-isolator extension cost and obstruction charge, sufficient cases including extremal bridgeless auxiliary multigraphs; exact 30-vertex counterexample to the fixed-isolator strategy (not to the conjecture). Replacement repair remains open. Review/priority pending.
+
 - **Exact finite lower bound for full domination Galois groups C8/Q8 (Agent 36).** [Octic census](../problems/domination-galois-realization/im-results/octic-minimum-order-agent36.md): unique-involution argument forces an irreducible octic; all graphs through ten vertices excluded by exact canonical enumeration, subset-zeta polynomial calculation and modular filtering (78,253 order-ten octics; 199 survivors all reducible). Existence at larger order remains open; independent review pending.
 
 - **Domination full A5 and A4 (Agent 36).** [Exact connected witnesses](../problems/domination-galois-realization/im-results/a5-a4-agent36.md): 10-vertex irreducible quintic A5 answers the missing degree-five case, eight-vertex sextic A5 gives smaller abstract realization, 10-vertex sextic A4 via cyclic cubic and Kummer squareclasses. Full splitting fields with no extra factors. Exact modular/discriminant/PGL resolvent certificates; degree-four A4 and F20 quintic not yet resolved by these witnesses; review/priority pending.
