@@ -74,4 +74,4 @@ For H=K_{1,3} with singleton middle private class, at least two of the three lea
 
 ## Remaining cases
 
-The star is settled. Other connected four-anchor graphs are P4, the paw, C4, the diamond and K4; leaf elimination already handles some partitions. The unrestricted four-anchor bound eight remains open in this investigation. These conditional estimates can be used in future structural profile exclusions, but no stronger global Q10 lower bound follows from them alone.
+The star is settled. Other connected four-anchor graphs are P4, the paw, C4, the diamond and K4; leaf elimination already handles some partitions. Agent 38's [exact Q10 equilateral-quartet theorem](equi-four-anchor-agent38.md) now gives tau<=7 when every maximum quartet is equilateral, without a rho premise; at rho<=5 and tau>=8 all maximum graphs have minimum degree two and some is C4 or diamond. The unrestricted four-anchor bound eight remains open in this investigation. These conditional estimates can be used in future structural profile exclusions, but no stronger global Q10 lower bound follows from them alone.
