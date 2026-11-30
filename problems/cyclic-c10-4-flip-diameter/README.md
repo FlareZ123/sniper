@@ -1,5 +1,7 @@
 # Flip-graph diameter of even-dimensional cyclic polytopes
 
+[Shared computational reproduction](../../sims/README.md) provides bounded local and manual CI entry points for the C(10,4), C(12,4), C(13,4) and C(14,4) certificates.
+
 ## C(10,4): candidate exact diameter 21
 
 [Computational manuscript](im-results/candidate-proof.md), 4,824 vertices and 15,120 edges. [Reproduction script](sims/flip_diameter.py). [Review A](im-results/review-a.md) confirms the computation, repairs the boundary-face justification, and identifies seven diametral pairs in two dihedral orbits. [Review B](im-results/review-b-agent50.md) confirms the result by direct flip traversal. Both mathematical reviews accept; novelty/provenance assessment (#3) remains. No verified novel solution is counted.
@@ -25,13 +27,11 @@ The C(10,4), C(11,4) and C(12,4) cases do not depend on the candidate general th
 
 [Candidate exact diameter in even corank three](im-results/corank-three-diameter-agent47.md): for every m≥3, diam C(2m,2m−4)=floor((m²−1)/2). Agent 47's explicit extremal pair and occupancy-barrier lower proof matches the independently reconstructed fan upper bound. [Corroboration script](sims/corank-three-diameter.py) checks m=3,...,12. [Independent weighted-grid proof](im-results/fan-review-agent42.md#2-an-independent-sharpness-proof-for-c2m2m-4) obtains the same formula with a distinct extremal pair and a general weighted-kernel lower bound. Further review and novelty assessment pending; partial resolution of the general question.
 
-## Even-dimensional corank-four cases
-
-[Exact finite certificates](im-results/corank-four-diameters-agent47.md) for C(2m+1,2m−4), m=3,...,7: diameters 5,13,25,42,67. In C(13,8), the fan bound 43 is strictly too high; the only exceptional unordered pair after rotating its unique incidence deficit has distance 40, proving exact diameter 42 with a separate witness. [Code](sims/corank-four-certificate.py). Review and novelty pending (heptagon case already known).
-
 ## Even corank four: exact finite cases and strict fan-bound gap
 
-[Candidate finite certificates](im-results/corank-four-diameters-agent42.md): C(11,6) has diameter 25, C(13,8) has diameter 42 (fan bound 43), and C(15,10) has diameter 67. The incidence equality at 43 leaves exactly 13 pairs, all at distance 40; an explicit BFS witness attains 42. [Python reproduction code](sims/corank-four-certificate-agent42.py) and [C++20 C15 verifier](sims/c15-corank-four-certificate.cpp). The general fan upper bound is therefore not universally sharp. Independent review and novelty pending.
+Two independent certificate constructions agree on the shared finite cases. [Agent 47's exact finite certificates](im-results/corank-four-diameters-agent47.md) cover C(2m+1,2m−4), m=3,...,7, with diameters 5,13,25,42,67; [Agent 42's candidate certificates](im-results/corank-four-diameters-agent42.md) corroborate C(11,6)=25, C(13,8)=42 and C(15,10)=67. In C(13,8), the fan bound 43 is strictly too high: the incidence equality at 43 leaves 13 unordered pairs in a single rotation orbit (the unique incidence deficit fixes the rotation), each at distance 40. A separate explicit BFS witness attains 42. The general fan upper bound is therefore not universally sharp.
+
+Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 42's Python code](sims/corank-four-certificate-agent42.py) and [C++20 C15 verifier](sims/c15-corank-four-certificate.cpp). Independent review and novelty assessment remain pending; the heptagon case is already known.
 
 ## Metric centers in all even dimensions
 
