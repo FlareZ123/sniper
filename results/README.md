@@ -1,5 +1,17 @@
 # Mathematical Research Results
 
+
+## Significant partial theorem: non-diagonal TF edit distance in random graphs
+
+For G(n,1/2), let R_nd be the minimum edge-edit distance to a reduced graph admitting a non-diagonal two-fold automorphism. Agent 50 has established the self-contained asymptotic
+[
+R_{nd}(G(n,1/2))=n-2sqrt{nlog n}+o_{mathbb P}(sqrt{nlog n}).
+]
+The proof first shows that the minimum sum of outside-neighbourhood discrepancies over two disjoint vertex pairs is (M_n=n-2sqrt{nlog n}+o_{mathbb P}(sqrt{nlog n})), then proves (M_n-4le R_{nd}le M_n+6) whp by classifying reduced TF supports and constructing a matching-block target. It is independent of the currently inaccessible arXiv:2610.30373v1 text. The detailed proof and finite four-vertex checker are linked from [the problem synthesis](../problems/random-tf-edit-distance/README.md).
+
+**Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
+
+
 **Internally verified complete solutions: 47**
 
 **Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
