@@ -102,8 +102,37 @@ Compile g++ -std=c++17 -O3 run_witness.cpp -o run_witness, then ./run_witness 4 
 | 4 | 24,570 | 187 | 151 | 581 | 0 |
 | 5 | 4,712,500 | 2,224 | 1,717 | 7,132 | 0 |
 
-The same algorithm recovers the earlier f=2,3 exclusions. The counterexample at f=6 is independently directly checked, so its validity is not contingent on any search exhaustiveness. It was found by adding a coarsening search on the non-c equality classes into three symbols; every possible original square must have at least one unequal matched pair. No claim is made about the entire f=6 census or maximal possible length.
+The same algorithm recovers the earlier f=2,3 exclusions. The counterexample at f=6 is independently directly checked, so its validity is not contingent on any search exhaustiveness. It was found by adding a coarsening search on the non-c equality classes into three symbols; every possible original square must have at least one unequal matched pair. The full quaternary census is given below.
 
-## 6. Remaining route
+## 6. Complete quaternary census at frequency six (Agent 2)
 
-The unrestricted and restricted frequency inequalities are both disproved. The original four-letter extremal conjecture remains open. The general bound n<=35f-3 and the exact f<=5 theorem are still useful: any hypothetical extremal word must have at least one frequency f<=floor(n/4), and that frequency is at least six, so its length is at least 24. (The exact normalized enumeration through length 20 is superseded by this stronger exclusion.) A valid successor needs a joint constraint on the saturation of several distinct letters rather than a per-letter bound. The explicit quaternary example has frequencies (a,b,c,d)=(4,8,6,6), with only c saturated; this is the relevant distinction. Independent review of the finite f=4,5 certificate remains pending.
+For a square-free word on at most four letters with a saturated letter c of frequency six and length at least 24, the complete search finds only the following three normalized words, up to reversal and permutation of the non-c letters (c is 0):
+- 101231012032310120231012 (length 24)
+- 1202310120231320210132021 (length 25)
+- 1202310120231230310123031 (length 25)
+
+In each case no other letter is saturated. In particular, the maximum length for a quaternary word with a saturated letter of frequency six is exactly 25, and a hypothetical extremal quaternary word has minimum frequency at least seven, hence length at least 28. Indeed its least frequency f satisfies n>=4f, so f<=5 contradicts Section 5 and f=6 contradicts this census.
+
+### Exhaustive certificate
+
+The same run bound in Section 5 gives S=(2,4,5,6,5,4,2), B=(5,25,49,77,49,25,5) and n<=241. Enumerate all bounded runs with n>=24, retaining one reflection orientation. The additional arithmetic prefilter is necessary: for a two-c witness use the inequalities of Section 3; for any window of 2h c's with h>=2, match the h-1 consecutive c spacings in its two halves. A pair containing the inserted c determines the insertion location uniquely, as in Section 5. Record its mate at distance h in rank. At each nontrivial gap retain the possible mate set after prohibiting a repeated mate at consecutive gaps. This is only a necessary test, so surviving patterns still undergo the indicator and rollback-equality tests of Section 5.
+
+At a completed equality assignment, enumerate all identifications of the non-c classes into at most three colors. Every original potential square gives a clause requiring at least one of its pairs of distinct classes to have unequal colors. A fully assigned violated clause prunes that branch. New colors are introduced in first-use order, retaining all partitions up to permutation. At each complete admissible assignment directly check square-freeness and saturation, normalize non-c labels by first occurrence, deduplicate within its run pattern, and test saturation of the other three letters by actual insertion.
+
+Compile [extremal_census.cpp](../sims/extremal_census.cpp) with g++ -O3 -std=c++17; run ./extremal_census 6 4 r0 for each r0=0,...,5. All six runs terminate without an extremal word. Exact counts (color leaves are completed witness assignments before color coarsening):
+
+| r0 | Run patterns | Arithmetic | Indicator | Individually feasible | Equality nodes | Color leaves | Color nodes | Words |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 112183063 | 46346 | 7892 | 6401 | 24082 | 0 | 0 | 0 |
+| 1 | 100257297 | 28768 | 17368 | 12198 | 55683 | 2 | 20 | 1 |
+| 2 | 84801867 | 1710 | 527 | 291 | 1008 | 1 | 19 | 2 |
+| 3 | 65600946 | 308 | 115 | 82 | 395 | 0 | 0 | 0 |
+| 4 | 42442818 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 15120740 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Total | 420406731 | 77135 | 25903 | 18972 | 81168 | 3 | 39 | 3 |
+
+All three words have exactly one saturated letter. These claims are computational partial theorems, pending independent review; no original-conjecture resolution.
+
+## 7. Remaining route
+
+The unrestricted and restricted individual frequency inequalities are disproved. The original four-letter extremal conjecture remains open. The general bound n<=35f-3, exact f<=5 theorem and exact f=6 joint exclusion remain useful. A valid successor must exploit joint constraints on saturation of distinct letters or stronger run-pattern exclusions. Independent review of these finite certificates remains pending.
