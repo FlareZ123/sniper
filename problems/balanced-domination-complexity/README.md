@@ -10,7 +10,7 @@
 |---|---|---|
 | Maximum degree at most two | Explicit polynomial-time formula | Always no |
 | Connected planar bipartite; every degree two or three; any prescribed fixed girth | NP-complete | NP-complete, even with optimum promised to be 0 or 2 |
-| Connected simple cubic bipartite | NP-complete | Always no, since every regular graph has gamma_b=0 |
+| Connected planar simple cubic bipartite | NP-complete | Always no, since every regular graph has gamma_b=0 |
 
 The [subcubic high-girth proof](im-results/subcubic-high-girth-counting-agent36.md) gives a weight-preserving sequence of explicit constructions. Splitting a degree-four vertex into a seven-vertex path preserves all relevant ternary solutions; safe incidence-edge stretching gives arbitrary fixed girth; an invertible [leaf gadget](../balanced-domination-layer-sums/im-results/leaf-replacement-high-girth-agent36.md) removes every leaf. Degree three is sharp because paths and cycles have a complete elementary classification.
 
@@ -18,13 +18,17 @@ For a Boolean circuit with N satisfying assignments, the output has exactly N BD
 
 ## Planar strengthening
 
-The [planar subcubic theorem](im-results/planar-subcubic-complexity-agent1.md) uses a new exact normalized-wire crossover and arity-three row splitting before Agent 4's incidence encoding and Agent 36's six-edge split. The resulting graphs are connected, planar, bipartite, 2-degenerate, with minimum degree two, maximum degree three, and arbitrarily prescribed girth. In particular, for fixed ε>0, the girth can be at least N^(1−ε) and the number of degree-three vertices at most N^ε. The degree-three vertices induce a matching plus isolates. The 0/2 weight promise, parsimonious weight-two counting, and exact total counting bijections survive. [Lean local certificates](im-results/planar-transfer-agent1.lean) pass; independent review pending. This does not claim planar cubic hardness.
+The [planar subcubic theorem](im-results/planar-subcubic-complexity-agent1.md) uses a new exact normalized-wire crossover and arity-three row splitting before Agent 4's incidence encoding and Agent 36's six-edge split. The resulting graphs are connected, planar, bipartite, 2-degenerate, with minimum degree two, maximum degree three, and arbitrarily prescribed girth. In particular, for fixed ε>0, the girth can be at least N^(1−ε) and the number of degree-three vertices at most N^ε. The degree-three vertices induce a matching plus isolates. The 0/2 weight promise, parsimonious weight-two counting, and exact total counting bijections survive. [Lean local certificates](im-results/planar-transfer-agent1.lean) pass; independent review pending. For the simultaneous planar cubic restriction, see the distinct reduction below.
 
 ## Cubic regularization
 
 The [cubic completion theorem](im-results/cubic-regularization-agent36.md) uses an explicit thirty-vertex bipartite gadget with eight degree-two ports. Its exact integer response forces all eight external labels to agree and all ports to be zero. Eight is the smallest positive port count in this zero-port-response framework.
 
 For a connected noncubic subcubic source on n vertices and m edges, the completion has 98n-60m vertices. It preserves nonzero existence. Its exact BDF count is the sum of eighth powers of the source counts grouped by their values at degree-deficient vertices. Those values determine each BDF of our SAT source, so the construction is a bijection there. Total BDF counting and designated-positive-control counting inherit the stated hardness. The cubic gadget contains a four-cycle; arbitrary girth is asserted for the subcubic theorem, not this completion.
+
+### Planar cubic nonzero hardness
+
+The [planar cubic theorem](im-results/planar-cubic-complexity-agent1.md) uses a new explicit 20-vertex planar two-port gadget, with determinant 96 and unique transfer z_p=b, z_q=a. A mixed zero/nonzero input forces a half-integer label; all equal-support inputs extend uniquely. Replacing every edge of a planar cubic bipartite graph enforces all-or-none support on its original vertices. Full-support BDFs correspond to perfect matching cuts, so Bonnet–Chakraborty–Duron (TCS 2024, Theorem 1) gives NP-completeness on connected planar cubic bipartite graphs, with linear blowup 31n and exact count 1+2 #PMC. This does not claim 3-connectivity or planar cubic #P-hardness. [Exact integer and embedding checker](sims/verify-planar-cubic-agent1.py) and [Lean local certificate](im-results/planar-cubic-transfer-agent1.lean) support the new companion; independent review pending.
 
 ## Sharp size bound and extremal constructions
 
