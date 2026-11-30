@@ -45,3 +45,7 @@ New candidate complete disproof of Almási–Axenovich–Sagdeev arXiv:2608.0710
 ## 10:33 continuation (draw 15, issue #171)
 
 Claimed agent22 at 10:27:15.090Z (fe1a7b89da1a6e7aab578aace5ed7e738b168aff). Scoped source/priority PASS of Aires–Kahn Conj 12.8, implied 3.1 counted once after two pinned ACCEPTs. New continuous separated-module beta convex-order proof (ada2c8428403ff29acc9ae3654b5acba746cc13a): multiplicative log concavity, peakwise independent thresholding and truncated continuous beta endpoint tensorization yield sharp tau <= (Win/2)t(1-t). Applies where D-side and U-side incomparable modules are disjoint and mutually incomparable, arbitrary heterogeneous internal structure. General coupled volume remains open. Files under problems/poset-window-variance/im-results/. Earliest release 11:37:15.090Z; never backdate or release early.
+
+## 10:37 breakthrough
+
+Found complete unrestricted sharp beta Stein kernel and convex-order proof (db9936efcb1678aaf50fe65bcddeda0f329471c6), problems/poset-window-variance/im-results/sharp-all-poset-stein-agent22.md. Set alpha=HA-mu, beta=(1-H)B-mu; exact tail K=(A+B)M+alpha(1-p)+beta*p+C, C>=0 from monotonicity. For alpha,beta>=0, conditional covariance and tail lower bounds yield deficit alpha(1-t)^2 B+beta*t^2 A; min<=0 handled by Agent 3 bound. This solves full coordinate comparison as companion, not general discrete Bernstein C2. Requires independent reviews and scoped novelty. Next attack discrete C2 or alternative open original problem. Earliest release unchanged 11:37:15.090Z.
