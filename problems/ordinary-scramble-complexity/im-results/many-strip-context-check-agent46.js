@@ -61,8 +61,8 @@ function check(name,g,k,expectHypothesis) {
   const coreFull=(1<<g.a)-1,full=(1<<g.n)-1,half=1<<(g.n-1);
   let lambda=Infinity;
   for(let s=1;s<coreFull;s++) lambda=Math.min(lambda,capacity(s,g.coreEdges));
-  const hypothesis=k>2*g.r&&lambda>=k-2*g.r;
-  if(hypothesis!==expectHypothesis) throw Error("wrong test premise");
+  const sufficientCoreConnectivity=k>2*g.r&&lambda>=k-2*g.r;
+  let hypothesis=k>2*g.r;
   let examined=0,cheap=0,bonds=0,maxTransitions=0,witness=null;
   for(let x=0;x<half;x++) {
     const mask=(x<<1)|1;
@@ -73,17 +73,19 @@ function check(name,g,k,expectHypothesis) {
     const cut=capacity(mask,g.edges,k);
     if(cut>=k) continue;
     cheap++;
+    if(capacity(core,g.coreEdges)<k-2*g.r) hypothesis=false;
     if(!connected(mask,g.adj)||!connected(full^mask,g.adj)) continue;
     bonds++;
     const t=transitionCount(mask,g.strips);
     if(t>maxTransitions) {maxTransitions=t;witness={mask,capacity:cut};}
     if(hypothesis&&t>1) throw Error(JSON.stringify({name,mask,k,t,cut}));
   }
+  if(hypothesis!==expectHypothesis) throw Error("wrong extension-cut premise");
   if(!hypothesis&&maxTransitions<2) throw Error("missing outside-premise witness");
   return {name,k,r:g.r,coreOrder:g.a,coreConnectivity:lambda,vertices:g.n,
     strips:g.strips.length,cutsExamined:examined,cheapCoreSplitCuts:cheap,
     cheapCoreSplitBonds:bonds,maxTransitioningStrips:maxTransitions,witness,
-    theoremHypothesis:hypothesis,result:"PASS"};
+    sufficientCoreConnectivity,theoremHypothesis:hypothesis,result:"PASS"};
 }
 function run() {
   const pair=(m,r)=>[{m,left:Array(r).fill(0),right:Array(r).fill(1)},
@@ -97,6 +99,7 @@ function run() {
     check("two width-three strips",build(3,[[0,1,1],[1,2,1]],3,[{m:3,left:[0,0,0],right:[1,1,1]},{m:3,left:[1,1,1],right:[2,2,2],rungWeight:2}]),7,true),
     check("six-vertex doubled core",build(6,core6,2,[
       {m:3,left:[0,0],right:[3,3]},{m:3,left:[0,1],right:[1,2],rungWeight:2}]),6,true),
+    check("disconnected core certified by extension cuts",build(6,core6.filter(([u,v])=>!(u===2&&v===5)),2,[{m:2,left:[0,1],right:[3,4]},{m:2,left:[1,2],right:[4,5]},{m:2,left:[0,2],right:[3,5]}]),5,true),
     check("disconnected core outside hypothesis",build(2,[],2,pair(3,2)),5,false)
   ];
   return {claim:"core cut budget allows at most one transitioning strip",

@@ -17,6 +17,7 @@
         "mask": 25,
         "capacity": 3
       },
+      "sufficientCoreConnectivity": true,
       "theoremHypothesis": true,
       "result": "PASS"
     },
@@ -36,6 +37,7 @@
         "mask": 25,
         "capacity": 4
       },
+      "sufficientCoreConnectivity": true,
       "theoremHypothesis": true,
       "result": "PASS"
     },
@@ -55,6 +57,7 @@
         "mask": 57,
         "capacity": 4
       },
+      "sufficientCoreConnectivity": true,
       "theoremHypothesis": true,
       "result": "PASS"
     },
@@ -74,6 +77,24 @@
         "mask": 258247,
         "capacity": 4
       },
+      "sufficientCoreConnectivity": true,
+      "theoremHypothesis": true,
+      "result": "PASS"
+    },
+    {
+      "name": "disconnected core certified by extension cuts",
+      "k": 5,
+      "r": 2,
+      "coreOrder": 6,
+      "coreConnectivity": 0,
+      "vertices": 18,
+      "strips": 3,
+      "cutsExamined": 131071,
+      "cheapCoreSplitCuts": 0,
+      "cheapCoreSplitBonds": 0,
+      "maxTransitioningStrips": 0,
+      "witness": null,
+      "sufficientCoreConnectivity": false,
       "theoremHypothesis": true,
       "result": "PASS"
     },
@@ -93,11 +114,12 @@
         "mask": 781,
         "capacity": 4
       },
+      "sufficientCoreConnectivity": false,
       "theoremHypothesis": false,
       "result": "PASS"
     }
   ],
-  "totalCutsExamined": 1466363,
+  "totalCutsExamined": 1597434,
   "totalCheapCoreSplitBonds": 101,
   "result": "PASS"
 }

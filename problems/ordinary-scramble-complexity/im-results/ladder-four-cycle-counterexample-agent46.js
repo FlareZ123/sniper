@@ -21,50 +21,69 @@ function oracle(n, edges, k, allowed=null) {
 
 function ladder(na,ae,anchors,len){let edges=ae.slice();for(let i=0;i<len;i++){edges.push([na+i,na+len+i]);if(i){edges.push([na+i-1,na+i],[na+len+i-1,na+len+i]);}}let ports=[0,len,len-1,2*len-1];for(let j=0;j<4;j++)edges.push([anchors[j],na+ports[j]]);return [na+2*len,edges];}
 
-function main() {
-const na=6, ae=[];
-for(const [u,v] of [[0,1],[0,2],[1,2],[3,4],[3,5],[4,5],[2,5]])ae.push([u,v],[u,v]);
-const anchors=[0,3,1,4];
-function cut(edges,mask){return edges.reduce((a,[u,v])=>a+(((mask>>u)^(mask>>v))&1),0);}
-function mask(vs){return vs.reduce((a,v)=>a|(1<<v),0);}
-function assert(x,msg){if(!x)throw Error(msg);}
-const [n2,e2]=ladder(na,ae,anchors,2), [n3,e3]=ladder(na,ae,anchors,3);
-const T=mask([0,1,2,6,7]), ATop=mask([0,1,2]);
-assert(cut(e2,T)===4 && cut(e2,ATop)===4,"L2 cheap cuts");
-assert(e2.filter(([u,v])=>u===0||v===0).every(([u,v])=>(T>>u&1)&&(T>>v&1)),"0 has no outside-T neighbor");
-assert(e3.filter(([u,v])=>u===2||v===2).every(([u,v])=>u<na&&v<na),"2 has no ladder neighbor");
-const certificates=[{"S":[2,5],"T":[0,6],"flow":5,"paths":[[2,0],[2,0],[2,1,0],[2,1,0],[5,3,9,6]]},{"S":[0,6],"T":[1,8],"flow":5,"paths":[[0,1],[0,1],[0,2,1],[0,2,1],[6,7,8]]},{"S":[0,6],"T":[3,9],"flow":5,"paths":[[6,9],[0,2,5,3],[0,2,5,3],[6,7,10,9],[0,1,8,11,4,3]]},{"S":[0,6],"T":[4,11],"flow":5,"paths":[[0,1,8,11],[0,2,5,4],[0,2,5,4],[6,7,10,11],[6,9,3,4]]}];
-for(const cert of certificates){
- assert(cert.paths.length===5,"five paths");
- const use=new Map(), caps=new Map();
- function key(u,v){return u<v?u+","+v:v+","+u;}
- for(const[u,v]of e3){const k=key(u,v);caps.set(k,(caps.get(k)||0)+1);}
- for(const path of cert.paths){assert(cert.S.includes(path[0])&&cert.T.includes(path[path.length-1]),"path endpoints");assert(new Set(path).size===path.length,"simple path");for(let i=1;i<path.length;i++){const k=key(path[i-1],path[i]);use.set(k,(use.get(k)||0)+1);}}
- for(const[k,c]of use)assert(c<=(caps.get(k)||0),"edge-disjoint path occurrences");
+function deletionProfiles(m){
+ const n=2*m,adj=Array(n).fill(0);for(let i=0;i<m;i++){adj[i]|=1<<(m+i);adj[m+i]|=1<<i;if(i){adj[i]|=1<<(i-1);adj[i-1]|=1<<i;adj[m+i]|=1<<(m+i-1);adj[m+i-1]|=1<<(m+i);}}
+ const ports=[0,m-1,m,2*m-1],all=(1<<n)-1,profiles={};
+ function pc(x){let z=0;while(x){x&=x-1;z++;}return z;}
+ for(let h=0;h<=all;h++){const budget=pc(h);if(budget>4)continue;const D=ports.reduce((a,p,i)=>a|((h>>p&1)<<i),0);let rem=all^h,parts=[];
+ while(rem){let comp=rem&-rem,front=comp;rem^=comp;while(front){let bit=front&-front;front^=bit;let add=adj[31-Math.clz32(bit)]&rem;rem^=add;comp|=add;front|=add;}const part=ports.reduce((a,p,i)=>a|((comp>>p&1)<<i),0);if(part)parts.push(part);}
+ parts.sort((a,b)=>a-b);const key=D+":"+parts.join(",");profiles[key]=Math.min(profiles[key]??Infinity,budget);
+ }
+ return profiles;
 }
-const eggs3=[[2,5],[0,6],[1,8],[3,9],[4,11]].map(mask);
-const eggs2=[[0],[1],[3],[4]].map(mask);
-function minEggCut(n,edges,eggs){let best=Infinity;for(let s=1;s<(1<<(n-1));s++)if(eggs.some(e=>(e&s)===e)&&eggs.some(e=>!(e&s)))best=Math.min(best,cut(edges,s));return best;}
-const min2=minEggCut(n2,e2,eggs2),min3=minEggCut(n3,e3,eggs3);
-assert(min2===4&&min3===5,"exact egg cuts");
-const decisions=[];
-for(const [length,k,expected] of [[2,4,true],[2,5,false],[3,5,true],[3,6,false]]){
- const [n,edges]=ladder(na,ae,anchors,length);
- const ordinary=oracle(n,edges,k),directed=oracle(n,edges,k,(1<<na)-1);
- assert(ordinary===expected&&directed===expected,"exact scramble oracle");
- decisions.push({length,k,ordinary,directed,expected});
+
+function main(){
+function assert(x,msg){if(!x)throw Error(msg);}
+function mask(vs){return vs.reduce((a,v)=>a|(1<<v),0);}
+function pc(x){let z=0;while(x){x&=x-1;z++;}return z;}
+function cut(edges,s){return edges.reduce((a,[u,v])=>a+(((s>>u)^(s>>v))&1),0);}
+function core(b){let e=[];for(const[u,v]of [[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]])e.push([u,v],[u,v]);for(let z=0;z<b;z++)e.push([2,5]);return e;}
+function graph(m,b){return ladder(6,core(b),[0,3,1,4],m);}
+function checkPaths(m,b,certificates){
+ const [n,edges]=graph(m,b);
+ for(const cert of certificates){
+  assert(cert.paths.length===5,"five paths");const used=new Map(),caps=new Map();
+  function key(u,v){return u<v?u+","+v:v+","+u;}
+  for(const[u,v]of edges){const k=key(u,v);caps.set(k,(caps.get(k)||0)+1);}
+  for(const path of cert.paths){assert(cert.S.includes(path[0])&&cert.T.includes(path[path.length-1]),"path endpoints");assert(new Set(path).size===path.length,"simple path");for(let j=1;j<path.length;j++){const k=key(path[j-1],path[j]);used.set(k,(used.get(k)||0)+1);}}
+  for(const[k,c]of used)assert(c<=(caps.get(k)||0),"edge-disjoint occurrences");
+ }
+}
+const pathsBridge2=[{"S":[2,5],"T":[0,6],"flow":5,"paths":[[2,0],[2,0],[2,1,0],[2,1,0],[5,3,9,6]]},{"S":[0,6],"T":[1,8],"flow":5,"paths":[[0,1],[0,1],[0,2,1],[0,2,1],[6,7,8]]},{"S":[0,6],"T":[3,9],"flow":5,"paths":[[6,9],[0,2,5,3],[0,2,5,3],[6,7,10,9],[0,1,8,11,4,3]]},{"S":[0,6],"T":[4,11],"flow":5,"paths":[[0,1,8,11],[0,2,5,4],[0,2,5,4],[6,7,10,11],[6,9,3,4]]}];
+const pathsBridge1=[{"S":[2,5],"T":[0,6,7],"paths":[[2,0],[2,0],[2,1,0],[2,1,0],[5,3,10,6]]},{"S":[0,6,7],"T":[1,8,9],"paths":[[0,1],[0,1],[0,2,1],[0,2,1],[7,8]]},{"S":[0,6,7],"T":[3,10,11],"paths":[[6,10],[7,11],[0,2,5,3],[0,1,9,13,4,3],[7,8,12,11]]},{"S":[0,6,7],"T":[4,12,13],"paths":[[7,8,12],[6,10,3,4],[0,2,5,4],[0,1,9,13],[7,11,12]]}];
+checkPaths(3,2,pathsBridge2);checkPaths(4,1,pathsBridge1);
+const cases=[
+ {b:1,m:2,value:3,eggs:[[0],[1],[2]]},
+ {b:1,m:3,value:4,eggs:[[0,6],[1,8],[3,9],[4,11]]},
+ {b:1,m:4,value:5,eggs:[[2,5],[0,6,7],[1,8,9],[3,10,11],[4,12,13]]},
+ {b:2,m:2,value:4,eggs:[[0],[1],[3],[4]]},
+ {b:2,m:3,value:5,eggs:[[2,5],[0,6],[1,8],[3,9],[4,11]]}
+],results=[];
+for(const c of cases){
+ const[n,e]=graph(c.m,c.b),eggMasks=c.eggs.map(mask);let union=0;for(const egg of eggMasks){assert(!(union&egg),"disjoint eggs");union|=egg;}
+ let minimum=Infinity;
+ for(let s=1;s<(1<<(n-1));s++)if(eggMasks.some(x=>(x&s)===x)&&eggMasks.some(x=>!(x&s)))minimum=Math.min(minimum,cut(e,s));
+ assert(eggMasks.length===c.value&&minimum>=c.value,"lower witness");
+ const top=mask([0,1,2,...Array.from({length:c.m},(_,i)=>6+i)]),H=mask([2,...Array.from({length:c.m},(_,i)=>6+i)]);
+ assert(cut(e,top)===c.m+c.b&&cut(e,7)===c.b+2,"upper cut capacities");
+ assert(e.filter(([u,v])=>u===0||u===1||v===0||v===1).every(([u,v])=>((H|3)>>u&1)&&((H|3)>>v&1)),"top two core vertices isolated by H");
+ const decisions=[];
+ for(const k of[c.value,c.value+1]){const ordinary=oracle(n,e,k),directed=oracle(n,e,k,63);assert(ordinary===(k===c.value)&&directed===(k===c.value),"exact threshold");decisions.push({k,ordinary,directed});}
+ results.push({...c,vertices:n,edgeOccurrences:e.length,eggMasks,minimumEggCut:minimum,decisions});
 }
 function terminalProfile(length){
- const [n,edges]=ladder(4,[],[0,1,2,3],length),profile=[];
- for(let s=0;s<16;s++){let best=Infinity;for(let b=0;b<(1<<(2*length));b++)best=Math.min(best,cut(edges,s|(b<<4)));profile.push(best);}
+ const[n,e]=ladder(4,[],[0,1,2,3],length),profile=[];
+ for(let s=0;s<16;s++){let best=Infinity;for(let b=0;b<(1<<(2*length));b++)best=Math.min(best,cut(e,s|(b<<4)));profile.push(best);}
  return profile;
 }
-const terminalProfiles=[terminalProfile(2),terminalProfile(3)];
-for(let s=0;s<16;s++){let bits=0;for(let q=s;q;q&=q-1)bits++;const expected=Math.min(bits,4-bits);assert(terminalProfiles.every(p=>p[s]===expected),"equal terminal mincut profiles");}
-return {allPassed:true,terminalProfiles,retainedVertices:na,retainedEdges:ae,cornerAnchors:anchors,
- lowerWitnesses:[{length:2,eggs:eggs2,eggCut:min2},{length:3,eggs:eggs3,eggCut:min3}],
- pathCertificates:certificates,decisions,
- conclusion:"sn(G_2)=4 and sn(G_3)=5; the all-m>=3 extension is analytic"};
+const terminalProfiles=[2,3,4].map(m=>({m,profile:terminalProfile(m)}));
+for(const {profile}of terminalProfiles)for(let s=0;s<16;s++)assert(profile[s]===Math.min(pc(s),4-pc(s)),"terminal cut profile");
+const expected={};
+for(let D=0;D<16;D++){const R=15^D,d=pc(D);expected[D+":"+(R?R:"")]=d;const L=R&5,Q=R&10;if(L&&Q){const parts=[L,Q].sort((a,b)=>a-b);expected[D+":"+parts.join(",")]=d===0?2:d+1;}}
+function canonical(x){return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]));}
+const deletionSignatures=[3,4].map(m=>({m,signature:deletionProfiles(m)}));
+for(const {signature}of deletionSignatures)assert(canonical(signature)===canonical(expected),"exact minimum deletion profile");
+return{allPassed:true,conclusion:"sn=dsn(G_m,b)=min(m+b,5) for b=1,2; finite thresholds checked, infinite extension analytic",cases:results,pathsBridge1,pathsBridge2,terminalProfiles,deletionSignatureCount:Object.keys(expected).length,deletionSignatures};
 }
 
 console.log(JSON.stringify(main(),null,2));
