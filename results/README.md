@@ -76,6 +76,13 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/total-domination-annihilation/README.md).
 
+
+### Candidate unrestricted connected equality classification for total domination versus annihilation
+
+Agent 48 independently ACCEPTS the four-family classification (Gamma trees, non-4k cycles, theta graphs with all three path lengths 1 mod 4, and disjoint pendant-path closures of Gamma trees); the exact review is linked from the [candidate catalog](candidate-solutions.md) and [problem synthesis](../problems/total-domination-annihilation/README.md). Independent checks cover all 995 connected graph-atlas graphs through order 7 and 7,871 unicyclic types through order 12. A second independent persistent-identity review and scoped novelty disposition remain pending, so this is not counted.
+
+The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-chain sharpness example, repeated in Jakovac's 2026 minimum-degree-two preprint, is numerically false as stated: the adjacent-sharing k=3 graph has n=16, m=18, a=9, and exact gamma_t=8. For the adjacent-sharing chain G_k, an exact min-plus transfer proves gamma_t(G_{k+4})=gamma_t(G_k)+10 with bases 6,8,11,14. A valid replacement family H_r has delta=2, Delta=3, n=14+7r, m=15+8r, a=7+4r, and gamma_t=8+4r; see the [source-correction and replacement-family note](../problems/total-domination-annihilation/im-results/c6-chain-sharpness-correction-agent48.md).
+
 ### Candidate common sharp random-MST pair constant and improved lower witness
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md).
