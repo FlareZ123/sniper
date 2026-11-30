@@ -1,0 +1,93 @@
+# Square-free arithmetic progressions: all-residue classification
+
+**Status:** candidate partial solution of Delépine–Ochem–Rosenfeld Question 34; complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. The exceptional original residue-zero pair (5,8) remains open. Independent review and external priority assessment pending.
+
+## Source and precise questions
+
+T. Delépine, P. Ochem and M. Rosenfeld, *Pairs of square-free arithmetic progressions in infinite words*, arXiv:2605.29853v1, 28 May 2026, [Sections 6–7](https://arxiv.org/html/2605.29853v1), explicitly leave (5,8) open and conjecture it negative. Question 34 asks, for given coprime (p,q), whether an infinite ternary square-free word w exists such that every subsequence w[r+kp] (0<=r<p, k>=0) and the subsequence w[kq] are square-free. A square is a contiguous nonempty word repeated twice. The paper supplies circular square-free p-uniform morphisms via Currie for p in {13,17,18,19} or p>=23, which automatically give all p residue classes. It does not state a full classification for that property alone. Search on 2026-11-30 found no earlier result for the p=21 two-block construction or this exact all-residue classification; this is only a bounded screen, not a novelty certification.
+
+## Theorem 1 (all-residue single-modulus classification)
+
+For integer p>=1, there exists an infinite ternary square-free w for which every residue subsequence modulo p is square-free **if and only if**
+
+    p in {1,13,17,18,19,21} or p>=23.
+
+Consequently the same set, restricted to p>=2, is exactly the set of p admitting a positive answer to Question 34 for at least one coprime q>=2. In fact for every accepted p, all sufficiently large q work (not necessarily coprime). For p=1 this latter assertion holds with q>=19 by the partial-word extension theorem below.
+
+### Negative cases: exact finite exhaustive proof
+
+A finite word is valid if it and all its residue subsequences modulo p are square-free. Validity is hereditary under prefixes, and any word of length at least two can be normalized to start 01 by a global alphabet permutation. On appending a letter, only a square ending at the new position can be newly created; test its suffix in the full word and in the unique residue class containing the new letter. For each of these two sequences, reject precisely when its last 2d letters form two equal length-d halves, for any d>=1. This gives an exact recursive enumeration of normalized valid words from 01; induction on length proves completeness. The enumeration terminates for all p below. The table includes the exact maximum length and total normalized tree nodes (including the length-2 root).
+
+| p | Maximum length | Nodes |
+|---|---:|---:|
+|2|5|4|
+|3|7|11|
+|4|7|13|
+|5|81|2830|
+|6|30|162|
+|7|113|7513|
+|8|13|75|
+|9|17|147|
+|10|36|595|
+|11|41|890|
+|12|51|3891|
+|14|54|2486|
+|15|45|1279|
+|16|45|2369|
+|20|141|104749|
+|22|123|113592|
+
+The independent Python verifier enumerates all nodes and verifies a maximal witness directly, and the Lean 4.36.0-rc2 certificate separately checks nonempty level m and empty level m+1 using native_decide. The Lean finite computation depends on native_decide-generated axioms (and propext where printed); the general induction and infinite-word argument are supplied here, not claimed to be kernel-formalized.
+
+### Positive cases except 21 (prior art)
+
+Thue gives p=1. Currie's *Infinite ternary square-free words concatenated from permutations of a single word*, TCS 482 (2013), 1–8, supplies circular square-free uniform morphisms for p in {13,17,18,19} or p>=23, as quoted in Proposition 18 of the source. If h(a)[r]=h(0)[r]+a mod 3, each residue r in h(t) is a fixed permutation of the infinite square-free source t. Thus all residues and the full word are square-free.
+
+### New positive case p=21: explicit two-letter transducer
+
+Let A=Z/3Z and let t be any infinite ternary square-free word. Define 21-letter blocks for x!=y by
+
+    B(0,1) = 010201202102012102120
+    B(0,2) = 010212012102120210201
+    B(x,y) = x + B(0,y-x)  (coordinatewise modulo 3).
+
+Set W(t)=B(t[0],t[1]) B(t[1],t[2]) ... .
+
+Equivalently, with r=0,...,20,
+
+    e = 000011110000111111111
+    c = 010220122102201021012
+    W(t)[21i+r] = c[r] + t[i+e[r]] mod 3.
+
+The equality follows by inspection of B(0,1), B(0,2), since their coordinatewise differences mod 3 are e. Each residue word is a fixed alphabet permutation of t or its one-letter shift; hence it is square-free.
+
+Two exact finite checks suffice for square-freeness of W(t).
+
+1. **Synchronization:** in each B(x,y)B(y,z), with x!=y and y!=z, none of the length-21 factors beginning at offsets 1,...,20 equals any of the six blocks B(u,v), u!=v. There are 12 triples, 20 offsets, six comparisons each.
+2. **Local square-freeness:** for each of the 42 ternary square-free words of length six, its five-block transducer output is square-free. Check all factors and all half-lengths of these 105-letter words.
+
+Both checks are reproduced by the Python verifier and a Lean native_decide certificate. Now suppose W(t) contained a square with half-length d. If d<=40, its total length <=80 meets at most five consecutive aligned blocks, hence it lies in one of the checked outputs (extend the source interval to six letters on the right if necessary). If d>=41, the first half contains at least one full aligned 21-letter block: the next block boundary is at most 20 letters away. The identical block at distance d in the second half must also be aligned by synchronization. Thus 21 divides d. Restrict the square to any fixed residue modulo 21: it gives a nonempty square of half-length d/21 in that residue word, impossible. This proves the claim for arbitrary infinite t, not just a particular finite prefix.
+
+### Consequence for Question 34 (second progression)
+
+Use Rosenfeld's 2020 partial-word extension theorem, quoted as Theorem 15 in the source: arbitrary ternary letters prescribed at positions with successive gaps at least 19 extend to an infinite square-free word. If the first prescribed position is positive, extend a shifted partial word to the left by choosing an additional finite prefix only when needed; in the construction here the first prescribed position is exactly zero.
+
+Given any infinite square-free target s, write iq=21d_i+r_i and prescribe
+
+    t[d_i+e[r_i]] = s[i]-c[r_i] mod 3.
+
+The prescribed source index j_i=d_i+e[r_i] has successive gaps at least floor(q/21)-1, hence at least 19 for q>=420. Also j_0=0. The partial-word theorem supplies t, and W(t)[iq]=s[i]. All residue words modulo 21 stay square-free. A finite residue calculation improves this to **every q>=405**, and q=399: for q=399,...,419, test j_(i+1)-j_i over i=0,...,21/gcd(q,21)-1 (the gap sequence is periodic). The successful q in that interval are 399 and 405–419. No impossibility is inferred from the other q.
+
+For prior circular cases, prescribe t[floor(iq/p)] from the desired s[i] by subtracting h(0)[iq mod p]; gaps are >=19 when q>=19p. This proves the existential classification, and a stronger cofinite-in-q positive result for each allowed p. For excluded p the finite obstruction rules out every q. The full two-parameter Question 34, including smaller q for allowed p, is not solved.
+
+## Original (5,8) case: separate from the all-residue theorem
+
+The all-residue obstruction for p=5 or p=8 does **not** settle the weaker original pair (5,8), which constrains only residue zero for each. A direct exact prefix search quickly found length 300 and reached length 1280 before a 15-second cutoff; no finite obstruction proved. An attempted circular morphism of length 40k, with both decimated morphisms themselves universally square-free, has no candidate for k=1..6. This is a restricted route only; it does not rule out noncircular, sliding-block, or larger-source constructions. A follow-up should focus on the (5,8) pair or small q in Question 34 rather than rerunning the now-settled single-modulus enumeration.
+
+## Reproduction
+
+- [Python independent verifier](sims/verify.py): exact finite exclusions and both block checks.
+- [Lean finite certificate](sims/Certificate.lean): independent level enumeration and block checks, compiled locally with Lean 4.36.0-rc2.
+- [Restricted circular morphism search](sims/circular-search.cpp): exact k=1..6 search, optional reproduction.
+
+No original problem is added to the verified solution count. The candidate theorem settles the single-modulus and existential-q variants and materially reduces Question 34. Independent verification, scoped novelty, and the remaining fixed-q classification are open.
