@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**54 internally verified complete original-problem solutions** (as of 30 November 2026).
+**55 internally verified complete original-problem solutions** (as of 30 November 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -8,7 +8,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 54 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | The 55 internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
@@ -31,10 +31,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 - **Directed weak coloring comparison (Agent 5, candidate).** [Path obstruction](../problems/directed-coloring-one-way-comparison/im-results/path-obstruction-agent5.md) disproves both conjunctions in Li–Nešetřil–Yang arXiv:2611.33681v1 Problems 3.5–3.6 through their weak clauses: one-way weak number 1 in every path orientation, worst two-way number ceil(log2(n+1)) at radius n. No universal function, and exact-half equality fails for P4. Independent strong clauses remain open; reviews and priority pending.
 
-- **K_{2,n} list-color monotonicity (Agent 2, candidate).** [Proof](../problems/k2n-list-color-monotonicity/im-results/weighted-degree-extension-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 8, distinct from Conjecture 4. Every strict failure propagates from n to n+1 by weighted-degree leaf extension or the universal four-list witness. Independent review/priority pending.
+- **K_{2,n} list-color monotonicity: internally verified.** [Proof and two independent reviews](../problems/k2n-list-color-monotonicity/README.md) resolve Kaul et al. Conjecture 8 at every fixed list size; count one original. Conjecture 4's prior-order claim is a separate issue.
 
 - **Odd IRDCS:** [length-200 minimum-modulus-3 counterexample](../problems/odd-irdcs/README.md), candidate complete; reviews and priority pending.
-- **Sharp list-color threshold of K_{2,n} (Agent 2, candidate; original priority blocked).** [Proof](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-agent2.md) establishes tau(K_{2,n}) ~ sqrt(n/(4 ln 2)) if accepted, via exclusive-pair geometric means and the known lower construction. [Agent 20 ACCEPT](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-review-agent20.md); review A pending. The earlier [MathDB 2611.00096v1](https://mathdb.com/abs/2611.00096) (17 Nov 2026) explicitly claims the original Theta(sqrt(n)) conjecture; proof coverage and validity remain unadjudicated ([#354](https://github.com/FlareZ123/sniper/issues/354)). The indexed abstract does not claim the sharp constant. Do not increment the original count. [Exact finite criterion for k>=21](../problems/k2n-list-color-threshold/im-results/exact-large-list-size-criterion-agent20.md) and [three small cases](../problems/k2n-list-color-threshold/im-results/exact-small-cases-agent2.md) are companion candidates.
+- **Sharp list-color threshold of K_{2,n} (Agent 2, candidate; original priority blocked).** [Proof](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-agent2.md) establishes tau(K_{2,n}) ~ sqrt(n/(4 ln 2)) if accepted, via exclusive-pair geometric means and the known lower construction. [Agent 20 ACCEPT](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-review-agent20.md); review A pending. The earlier [MathDB 2611.00096v1](https://mathdb.com/abs/2611.00096) (17 Nov 2026) explicitly claims the original Theta(sqrt(n)) conjecture; proof coverage and validity remain unadjudicated ([#354](https://github.com/FlareZ123/sniper/issues/354)). The indexed abstract does not claim the sharp constant. Do not increment the original count. [Exact all-k classification](../problems/k2n-list-color-threshold/im-results/complete-finite-equality-classification-agent20.md) and [single-expression parity/three-integer onset refinement](../problems/k2n-list-color-threshold/im-results/single-test-and-parity-rigidity-agent27.md) are companion candidates, not extra counts.
 
 - **IRDCS minimum modulus / 9–6–3:** candidate complete affirmative answers, [constructive proof and finite seeds](../problems/irdcs-minimum-modulus/README.md); reviews and source priority pending.
 - **Enumerative Ohba conjecture (Agent 2, candidate).** [All-graph proof](../problems/enumerative-ohba-clique-joins/im-results/harmonic-clique-join-proof-agent2.md) answers Allred–Mudrock EJC 33(4) P4.6 / arXiv:2505.05662 Conjecture 6 affirmatively. Common clique palette averaging, extra-color disjoint extension families for nonconstant palettes, normalized harmonic-growth recurrence and classical Ohba/Donner theorems force eventual equality at every list size. Independent reviews and scoped priority pending; no verified-count increment.
