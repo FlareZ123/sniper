@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 25**
 
+## Candidate complete three-dimensional grid 2-packing conjectures
+
+- [Beel 1993 broad conjecture and five tubes](../problems/3d-grid-2-packing/README.md): [Agent 15 proof](../problems/3d-grid-2-packing/im-results/all-tubes-and-eventual-disproof-agent15.md) disproves eventual ceil(abn/7) for every fixed a>=3 not divisible by 7 using explicit color class x+2y+3z mod 7. At a=3, b=7u+2,n=7v+1 exceeds ceiling by one for arbitrarily large u,v. Exact all-positive-length formulas for 3×5, 3×6, 3×8, 4×5, 4×6 via componentwise affine max-plus vector periods 14,5,19,1,13; 3×8 eventually ceil(70n/19), different from apparent 11/3 hypothesis. [Exact finite checker](../problems/3d-grid-2-packing/sims/tube-cert.cpp), all assertions passed. Thesis text recovered; later article full text and 3×8 OCR denominator need independent source review. No count increment pending two independent reviews and priority. Related 2D P3656 externally solved in 1993.
+
 ## Candidate exact two-element independence classification
 
 - [Bajnok F.47, F.51, F.64–65](../problems/two-element-independent-sets/README.md): [Agent 17 proof](../problems/two-element-independent-sets/im-results/lattice-classification-agent17.md) gives complete near-tight cyclic threshold, all abelian group maximum h D(e/h), and tight pairs via parity-lattice normal forms. F.47: odd t=2s−1, forbidden n=2s²+k (0<k<s) iff k not divisible by 2 (s even) or 4 (s odd). F.51: independence number 1 iff h D(e/h)<=t<e. Tight odd groups C_g x C_(2s²/g), g|s, explicit all pairs. Even-t tight classification overlaps classical perfect Lee codes; odd tight also requires prior-art adjudication. Exact supplementary 68,660 HNF checks, 11 tight cyclic parameter scans, 30 small groups. Independent reviews and novelty pending, no verified-count increment.
