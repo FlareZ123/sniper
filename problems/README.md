@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Weighted Bernoulli entropy concavity](weighted-bernoulli-entropy/README.md) | Partial theorem | Neunhäuserer arXiv:2609.05546v2 Conj. 3.1: strict concavity for arbitrary positive real weights through n=6; 6767 six-variable signatures and exact rational interval proof. General case open. |
 | [Odd Fibonacci square-sum divisibility](fibonacci-odd-square-sums/README.md) | Open; candidate partial theorem | Mandal–Mohan Conj. 1.9: effective bounded exponent for each prime; fixed prime support finite; four second-sum witnesses and no first-sum witnesses through 500 million. |
 | [Small integer semi-magic square requiring ten permutations](semimagic-integer-small/README.md) | Partial progress | Taylor follow-on: upper bound improves from 64 to 50; exact characterization by 7,813 saturated hyperplanes. Minimum unknown. |
 | [Directed one-way versus two-way coloring numbers](directed-coloring-one-way-comparison/README.md) | Candidate negative answers to both conjunctions; strong-only clauses open | Li–Nešetřil–Yang arXiv:2611.33681v1, Problems 3.5–3.6: paths have one-way weak number 1 for every orientation, worst two-way weak number ceil(log2(n+1)) at radius n. No universal g; exact-half orientation impossible for P4. Reviews and priority pending. |
