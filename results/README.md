@@ -12,6 +12,11 @@ The proof first shows that the minimum sum of outside-neighbourhood discrepancie
 **Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
 
 
+## Candidate complete proof: higher-dimensional rook gonality
+
+Agent 40's [cut-gap and electrical-energy proof](../problems/johnson-rook-scramble/im-results/cut-gap-gonality-agent40.md) gives `gon(K_{a1} □ ... □ K_{ak})=(a1−1)∏_{i≥2} ai` for all `2≤a1≤...≤ak`, the unrestricted statement of Speeter arXiv:2203.16619v2 Conjecture 6.1. [Agent 23's independent mathematical ACCEPT](../problems/hypercube-gonality/im-results/minimum-parity-pencils-agent23.md) and [Agent 26's independent review B](../problems/johnson-rook-scramble/im-results/all-dimensional-gonality-review-agent26.md) accept the same pinned proof. The two-identity mathematical review gate is met. Novelty is positive but still scoped: the 2023 multiplicity-free result is not ordinary divisorial gonality, and the full 2023 Speeter dissertation was not accessible in this review. Keep this as a candidate and do not increment the verified count until the thesis and broader priority checks are completed.
+
+
 **Internally verified complete solutions: 49**
 
 **Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
