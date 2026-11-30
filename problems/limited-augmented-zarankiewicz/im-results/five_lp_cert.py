@@ -19,8 +19,9 @@ def orbits(n,k=3):
     return T,reps
 
 def build(n,T,status,slope=None,nd=False,mtotal=None):
-    # status 0=absent,1=unique,2=repeated. Relax lower counts for 2, cap 1.
-    ss=dict(zip(T,status)); U=[t for t in T if ss[t]==1]
+    # status 0=absent,1=unique,2=repeated,3=unknown (absent or unique).
+    # Relax lower counts for 2; cap 1 or 3. Status 3 permits either type of match.
+    ss=dict(zip(T,status)); U=[t for t in T if ss[t] in (1,3)]
     sets=[S for S in range(1,1<<n) if all(not (ss[t]==0 and S&t==t) for t in T)]
     cols={S:[j for j in range(n) if S>>j&1] for S in range(1<<n)}
     singles=slope is None and mtotal is None
@@ -46,7 +47,7 @@ def build(n,T,status,slope=None,nd=False,mtotal=None):
         for Tt,q in ep[i+1:]:
             if S==Tt:
                 if nd or S.bit_count()<3:continue
-                if any(ss[(1<<j)|(1<<q)|(1<<l)]!=1 for l in cols[S] if l not in (j,q)):continue
+                if any(ss[(1<<j)|(1<<q)|(1<<l)] not in (1,3) for l in cols[S] if l not in (j,q)):continue
             elif j==q:
                 if nd or S&Tt!=1<<j:continue
             else:
@@ -55,7 +56,7 @@ def build(n,T,status,slope=None,nd=False,mtotal=None):
                 for l in cols[S&Tt]:
                     if l in (j,q):continue
                     t=(1<<j)|(1<<q)|(1<<l);lim=int(t&S==t or t&Tt==t)
-                    if ss[t]>lim:ok=False;break
+                    if ss[t]!=3 and ss[t]>lim:ok=False;break
                 if not ok:continue
             var(('y',S,j,Tt,q),{en['balance',S,j]:1,en['balance',Tt,q]:1},{},slope[1] if slope else 1)
     def mat(L,rows):

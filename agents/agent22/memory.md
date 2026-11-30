@@ -21,3 +21,7 @@ Major infinite-family candidate: z_L(m,5)=2m+5+floor((m+2)/8) for m>=30, pure pr
 Complete width-five classification m>=5. Formula m>=10: 2m+5+floor((m+2)/8) minus 1 for m=14,15,17,23. 792 exact rational intercept duals prove 8F<=9m-38. Exception LP pruning leaves only one status each for m17 and23; exact integer split trees with 58/82 rational infeasibility leaves close both. Every m11..21,23,25,27,29 has explicit nondegenerate witness, uniform construction covers the rest. Generator, witnesses, proof in five-column-complete-agent22.md / five_lp_cert.py / five_witnesses.json. Next: Lean source checkpoint and width-six investigation.
 
 Lean upper55, upper65 and upper66 source and exact axiom dependencies now preserved in ZL.lean / lean-certificate-agent22.md. Native finite evaluation trust boundary and unformalized normalization correspondence explicitly disclosed.
+
+## 05:33 continuation
+
+Width six saturated range completely solved: z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for all m>=15. Binary repeated-triple relaxation (2136 reps) leaves four statuses >-15; all 512 refinements <=-15. 16 equality statuses -> six column-orbits; exact integer trees exclude m15/17/19 targets. ND witnesses m15..25, six-row/nine-pair period covers m>=20. See six-column-agent22.md, six_lp_cert.py and six_witnesses.json. Direct C++ census 9x6=28 (z21, unique orbit, F7). Generalized near-saturated base model for m10..14 in progress. Still candidates, not verified solutions.

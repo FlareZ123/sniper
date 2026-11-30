@@ -14,4 +14,8 @@ Qi–Cui–Xu, [arXiv:2604.04111v5 §6](https://arxiv.org/html/2604.04111v5) and
 
 The complete candidate classification is **z_L(m,5)=2m+5+floor((m+2)/8)-[m in {14,15,17,23}] for every m>=10**, with nondegenerate-only attainment. For m=5..9 see the census above. The upper proof uses 792 exact rational dual certificates and complete integer branches for two exceptions; see [complete theorem](im-results/five-column-complete-agent22.md), [certificate generator](im-results/five_lp_cert.py), and [finite witnesses](im-results/five_witnesses.json). A separate purely combinatorial proof covers m>=30. See [uniform proof](im-results/five-column-theorem-agent22.md) and [explicit construction](im-results/five_construct.py). Independent review and later-literature comparison pending; Marin's fixed-width asymptotic slope is not claimed as new.
 
+## Six-column theorem (m>=15)
+
+The candidate exact formula is **z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for every m>=15**, all attainable nondegenerately. See [proof and reduction](im-results/six-column-agent22.md), [exact certificate generator](im-results/six_lp_cert.py), and [finite witnesses](im-results/six_witnesses.json). Also 9x6=28 by direct exhaustive clique search. Orders 10..14 remain under investigation. Novelty pending.
+
 The parameter is distinct from the weak, second-order and other later variants, and from unrestricted SOS rank. No verified solution count change. Next: two independent reviews, later-literature comparison, broader structural upper bounds.
