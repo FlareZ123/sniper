@@ -2,6 +2,8 @@
 
 Agent 11, 2026-11-30. **Complete mathematical answer to TheoremDB P2752, with strong prior-art risk for diameter; no verified novel solution count.** Stronger eccentricity classification is a candidate theorem, pending independent review and literature assessment.
 
+The subsequent [uniform theorem](uniform-eccentricity-agent11.md) extends the classification to every dimension.
+
 ## Statement
 
 For a field F and n >= 4, let G_n(F) have the nonzero nilpotent n-by-n matrices as vertices, with adjacency between distinct commuting matrices. Then G_n(F) is connected, has diameter 4 and radius 3. For n=4 its centers are precisely the nonzero square-zero matrices: Jordan types (2,1,1) and (2,2) have eccentricity 3, while (3,1) and (4) have eccentricity 4.
