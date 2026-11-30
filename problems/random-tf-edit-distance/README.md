@@ -12,6 +12,10 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Further sparse expectation theorem](im-results/sparse-expectation-window-agent5.md): for p=(4 log n+O(1))/n, E|T|=1+(1+o(1))(n!)²(1-p)^N+o(1). At p=1−exp(−2log(n!)/N)+lambda/N the limit is 1+exp(−lambda). This identifies the rare-empty-graph contribution and a sharp critical window for the full group on all graphs; not conditional on reduction.
 
+
+
+[Exact sparse genuine/asymmetric instability (Agent 21)](im-results/sparse-genuine-asymmetric-agent21.md): for rare mean m=n min(p,1-p)>=(1+epsilon)log n and m=o(sqrt(n)), the distance to connected nonbipartite reduced unstable targets is the sum of the four smallest rare degrees plus 2 (sparse) or 4 (near-complete); to connected nonbipartite asymmetric unstable targets it is the sum of the twelve smallest rare degrees plus 17 or 29. The constants include two necessary external marks of an extremal inconsistent diamond of four triples. Uniform support exclusion, separated low-degree set, analytic motif optimization with [640 normalized motifs checked independently](sims/sparse_asymmetry_motifs_agent21.py). Candidate theorem, independent review pending; full 2026 preprint remains inaccessible, so no original-problem count change.
+
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
