@@ -165,4 +165,8 @@ def main():
   assert len(M)==54 and len(lows)==10 and len(groups)==36 and len(bydegree)==26
   assert not lowremain and not highremain
   print('PASS: complete width seventeen')
+ if n==18:
+  assert len(M)==73 and len(lows)==21 and len(groups)==42 and len(bydegree)==30
+  assert not lowremain and not highremain
+  print('PASS: complete width eighteen')
 if __name__=='__main__':main()
