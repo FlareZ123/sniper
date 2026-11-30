@@ -72,7 +72,7 @@ Actual execution: **70,025,216 positive-weight graphs checked, zero violations, 
     g++ -O3 -std=c++17 optimized-layer-blowups-agent20.cpp -o layer
     ./layer 8 < optimized-layer-skeletons-agent20.txt
 
-These finite tests are not a proof for r>=3. The next target is a graph-theoretic obstruction or extension of the triangle-free theorem to higher clique number; the Gallai-Edmonds matching argument cannot simply be assumed for clique hypergraph matchings.
+These finite tests are not a proof for r>=3. The [one-maximum-clique theorem and equality classification](one-clique-layer-agent35.md) now prove the conjecture for all graphs having a maximum clique whose removal leaves a triangle-free graph, even with that first clique fixed. The next target is the unrestricted residual-clique case; the Gallai-Edmonds matching argument cannot simply be assumed for clique hypergraph matchings.
 
 ## 4. Join reduction
 
