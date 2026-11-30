@@ -52,3 +52,7 @@ Review the [complete candidate proof](im-results/upper15-proof.md) and independe
 ## Independent ten-vertex classification
 
 The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 has been superseded by the candidate exact upper 15.
+
+## Extremal order-14 classification
+
+Candidate companion theorem: exactly seven LC+iso classes of 14-vertex E5-free graphs. [Proof and reproduction](im-results/extremal14.md) gives a new three-neighbor kernel lemma, exact core-loop symmetry, complete mask/board enumeration (158 normalized avoiders), and exact code equivalence. All seven representatives have independent full rank histograms with max nullity4, pairwise distinct. The triple lemma also reduces the order15 check to 54 graphs (primary proof remains independent of it). Reviews pending.
