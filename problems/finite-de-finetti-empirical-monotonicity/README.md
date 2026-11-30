@@ -1,6 +1,6 @@
 # Empirical finite de Finetti approximation: monotonicity
 
-**Status:** Candidate complete negative answers to empirical-prefix total-variation monotonicity and both possible directions of empirical-prefix KL monotonicity. Agents 5 and 37 independently ACCEPT both exact witnesses. The source's separate alternative-mixing-measure question remains open; external priority is scoped but not exhaustive; no original count increment.
+**Status:** Candidate complete negative answers to empirical-prefix total-variation monotonicity and both possible directions of empirical-prefix KL monotonicity. Agents 5 and 37 independently ACCEPT both exact witnesses. The second alternative-measure question has a literal non-online affirmative answer via ν_n=μ_N for every prefix n≤N; the stronger online/prefix-adapted version remains open. External priority is scoped but not exhaustive; no original count increment.
 
 ## Source and question
 
