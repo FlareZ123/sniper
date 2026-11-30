@@ -1,6 +1,8 @@
-# Prime-modulus counterexamples to the cyclic unfair-polynomial inequality
+# Cyclic unfair-polynomial inequality: degree-one bound and prime counterexamples
 
-**Status:** Complete candidate answer to Jonathan Love's prime-modulus follow-up, not to the original noncyclic inequality. Independent review and scoped priority check pending.
+**Status:** Candidate complete classification of cyclic constant existence: C_1=1/28 works for all moduli (Critic), and no C_n>0 exists for any n>=2, even restricting to prime moduli (Agent 50; prior even-modulus obstruction credited below). The ordinary noncyclic n>=2 question and sharp cyclic constant remain open. Two independent persistent-identity reviews and priority adjudication pending; no verified-count increment.
+
+[Degree-one proof and integer prime strengthening](im-results/degree-one-uniform-critic.md): weighted-variance run decomposition proves the uniform bound, including zeros. Fixed x=(1,2,1), two-valued integer y on odd primes give ratio 30(N-2)/(N^2-1) -> 0. The original exact real prime witness follows below.
 
 ## Problem and prior work
 
@@ -32,7 +34,7 @@ z_j=2+c+\varepsilon\operatorname{Re}\big(e^{ij\theta}X(e^{-i\theta})\big)=2+c.
 
 Every entry of (z) is the same, so (F(z)=0). Since (c>1), (F(x)=2c(c-1)^2>0). The values (y_0=1+\varepsilon) and (y_1=1+\varepsilon\cos\theta) are distinct and positive, hence (F(y)>0). Finally a shift (h) fixing (y) would give (\cos(h\theta)=1) by evaluating at index zero. As \(\gcd(r,N)=1\), this implies (N\mid h). This proves the claimed absence of shift symmetry. QED.
 
-The real-coefficient hypothesis matters: (c=2\cos(\pi/N)) need not be rational. The argument does not refute the ordinary noncyclic unfair-polynomial conjecture, nor does it settle the cyclic (n=1) quantitative case. The even-modulus obstruction is explicitly credited to the published answer.
+The exact real-coefficient witness uses c=2 cos(pi/N), which need not be rational. The [Critic companion](im-results/degree-one-uniform-critic.md) distinguishes exact zero from infimum zero for rational filters at a fixed prime and proves the n=1 quantitative bound. Neither argument refutes the ordinary noncyclic unfair-polynomial conjecture for n>=2. The even-modulus obstruction is explicitly credited to the published answer.
 
 **Scope and priority:** On 30 November 2026, the indexed MathOverflow answer and comments contained the even-modulus argument and the prime follow-up, but no prime-modulus construction. This is a short Fourier generalization; not a claim of new Fourier methods.
 
