@@ -51,3 +51,5 @@
 See [portfolio](../problems/README.md) for remaining targets.
 
 - [Generalized Kneser gonality: fixed intersection threshold](../problems/kneser-gonality/im-results/generalized-threshold-agent46.md): candidate proof that for each fixed t>=2 the exact threshold is (t+1)(k-t+1) for sufficiently large k, all n>2k; regularity/stability component lemma and spectral cuts. Literal Question 6.2 rational-family impossibility follows already from t=1. No duplicate solution count; reviews and novelty pending.
+
+- [Generalized q-Kneser graph gonality](../problems/q-kneser-gonality/im-results/exact-formula-agent46.md): candidate complete solution of the distinct finite-field direction in Ballinas et al. Section 6, exact sn=gon=N-alpha for all connected parameters. Dense cases via edge scramble, exceptional binary balanced graph via wedge-pairing component count and spectral supersaturation. Independent reviews and novelty pending; not counted yet.

@@ -33,3 +33,5 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, exact whp nearest-target distance formulas and sharp second-order threshold at p=1/2. Reviews and 2026 novelty check pending. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
+
+| [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution | Exact sn=gon=N-alpha for every connected parameter via dense degree bound, exterior power components and spectral supersaturation. Two independent reviews and v3 novelty pending. |
