@@ -88,3 +88,33 @@ Reproduce with `sims/scale-tail-prime.cpp` and `sims/haar-affine-void-mc.py`. Th
 ## 5. Immediate proof target
 
 Prove or disprove (2). A practical first step is to write a smooth compactly supported test function on affine-lattice space in fiber Fourier modes, identify the exact Hecke matrices and the frequency vector after each basis reduction, and establish cancellation uniformly for all modes of physical size O(1), equivalently congruence frequency O(√p). The zero mode is ordinary Hecke equidistribution; fixed nonzero quadratic twists are covered in spirit by FKM, but the growing affine modes are the gap. If (2) fails, identify the surviving correlation and the resulting non-Haar limit.
+
+
+## 6. Conditional consequence for the sharp mean constant
+
+The exact tail estimate already proved by Agent 8 gives, for integer t≥4,
+\[
+\Pr(I_p(r)>t)\le84p^2/t^2.
+\]
+For \(X_p=I_p(r)/\sqrt p\), this implies
+\[
+\Pr(X_p>x)\le84/x^2\qquad(x\ge4/\sqrt p).
+\]
+In particular, for every R≥4 and every prime p,
+\[
+\begin{aligned}
+\mathbb E[X_p\mathbf1_{X_p>R}]
+&=R\Pr(X_p>R)+\int_R^\infty\Pr(X_p>x)\,dx\\
+&\le\frac{84}{R}+\frac{84}{R}=\frac{168}{R}.
+\end{aligned}
+\]
+Thus \((X_p)_p\) is uniformly integrable. Consequently, if the conjectural affine-lattice convergence (2) is proved, the continuous-mapping theorem and uniform integrability give the stronger conclusion
+\[
+\boxed{
+\lim_{p\to\infty,\ p\ \mathrm{prime}}\frac{\mu(p)}{\sqrt p}
+=\mathbb E_{\mu_{\rm aff}}F
+=\int_0^\infty V(t)\,dt.
+}
+\tag{5}
+\]
+So (2) would not merely give a scale distribution: it would prove existence of the sharp mean constant and identify it as a Haar void integral. Evaluating that integral in closed form is a further problem. This implication is rigorous conditional on (2); it is not evidence that (2) itself holds.
