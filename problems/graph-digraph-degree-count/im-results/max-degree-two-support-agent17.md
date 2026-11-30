@@ -27,3 +27,19 @@ For d=(2,2,2,2,2), exhaustive enumeration of all 2^10 edge subsets of K5 gives D
 Within the max-degree-two support class, there is no positive multiplicative loss on supports that contribute to G(d)^2. The only discrepancy is the exact parity obstruction from odd cycle components. In the degree-two residual regime of #116, however, deg_S(v)=2k_v can equal four even when d_v=2, because deg_R(v) may be zero. Therefore this theorem does not cover the full residual-degree-two class. It reduces that class to the deg_S=4 vertices plus the need to aggregate odd-cycle supports through support-changing repairs.
 
 No asymptotic or computational claim is used beyond the explicitly enumerated five-vertex census.
+
+
+## Weighted orientation–2-factorization identity for 4-regular supports
+
+The next boundary above max degree two admits an exact weighted identity. Let S be a simple 4-regular graph. Let O(S) be its balanced orientations (indegree=outdegree=2), and let F(S) be its ordered 2-factorizations (S=F_1\sqcup F_2, with each F_i spanning and 2-regular). For an orientation A, form the bipartite directed-incidence graph B_A with a left and right copy of V(S), and an edge u_L v_R for each arc u→v. It is 2-regular bipartite, hence a disjoint union of cycles; write c(B_A) for its number of components. For a 2-factor F, write c(F) for its number of cycle components. Then
+\[
+\sum_{A\in O(S)}2^{c(B_A)}
+=
+\sum_{(F_1,F_2)\in F(S)}2^{c(F_1)+c(F_2)}.
+\]
+
+**Proof.** Count pairs (A,(F_1,F_2)) in which each F_i is a directed 1-factor of A and the two directed factors partition its arcs. For fixed A, the bipartite graph B_A is 2-regular. Choosing which alternating edges belong to the first perfect matching in each connected cycle component gives exactly 2^{c(B_A)} ordered perfect-matching decompositions. A perfect matching is a directed cycle cover, hence forgetting directions gives a 2-factor; the two matchings give an ordered 2-factorization. Conversely, for a fixed ordered 2-factorization, orient every cycle of each factor cyclically. There are exactly 2^{c(F_1)+c(F_2)} choices, and each produces a balanced orientation together with the specified ordered decomposition. Double counting proves the identity.
+
+For K5, every 2-factor is a 5-cycle, so each ordered factorization contributes 2^2=4 orientations; every regular tournament has a connected B_A and hence contributes 2 factorizations. The identity recovers 24·2=12·4.
+
+This is a weighted identity, not a bound for O(S)/|F(S)|: the cycle-count weights may be exponential. It nevertheless converts the 4-regular fixed-support discrepancy into an explicit comparison of cycle counts in directed incidence components versus the two 2-factors. A useful next target is to bound the weighted average of 2^{c(F_1)+c(F_2)-c(B_A)} or to exploit the degree-two residual's surrounding reciprocal/core structure to suppress many-cycle factorizations.
