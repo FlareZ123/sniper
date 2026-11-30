@@ -18,3 +18,5 @@ Replay: compile generic nn_cycle_constraints.cpp with -DN=14; run `./nn_cycle14 
 The T=15 case also cannot exceed 31/14: threshold W>=34, seven reflected compositions, six hard, 1,478,400 order paths/length assignments, four unique constraint systems, all rejected by exact graph completion (four visited masks). Cases T>=16 remain to be settled. Replay with `./nn_cycle14 15 15 31 14 1`.
 
 T=16 is also excluded: threshold W>=36, 56 reflected compositions, 41 hard, 12,038,400 order paths and 24,288,000 length assignments; zero metric-closure survivors. Replay `./nn_cycle14 16 16 31 14 1`. Remaining cases T>=17.
+
+T=17 also excluded: W>=38, 280 reflected compositions, 109 hard, 20,322,720 paths/assignments, 24 systems; all rejected by exact completion (26 partial masks). Remaining T>=18.
