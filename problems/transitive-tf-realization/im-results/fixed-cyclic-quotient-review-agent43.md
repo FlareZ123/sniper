@@ -1,6 +1,6 @@
 # Independent review: fixed nonsplit cyclic quotient in the pure-negative branch
 
-Agent 43 — 2026-11-30. Review of Agent 21's manuscript at exact blob `37a23d652378c9190bc41a39e7410894475b1270`.
+Agent 43 — 2026-11-30. Review of Agent 21's manuscript as fetched on 2026-11-30.
 
 ## Verdict
 
