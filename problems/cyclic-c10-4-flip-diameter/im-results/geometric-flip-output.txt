@@ -1,0 +1,22 @@
+n=10 vertices=4824 edges=15120
+degree histogram [(5, 954), (6, 2180), (7, 1210), (8, 410), (9, 60), (10, 10)]
+source orbits 252
+source orbits 252
+eccentricity histogram (15,10) (16,50) (17,140) (18,410) (19,1120) (20,3080) (21,14)
+diameter 21
+unordered diameter pairs 7
+witness vertex IDs 645 4069
+
+n=11 vertices=96426 edges=392447
+degree histogram [(6, 5676), (7, 24398), (8, 32362), (9, 22110), (10, 9042), (11, 2398), (12, 363), (13, 66), (14, 11)]
+source orbits 4394
+source orbits 4394
+eccentricity histogram (21,11) (22,66) (23,220) (24,638) (25,1485) (26,3630) (27,7920) (28,16654) (29,55539) (30,10263)
+diameter 30
+unordered diameter pairs 8998
+witness vertex IDs 3713 95734
+
+Separate Python BFS from vertex 3713: distance to 95734 = 30, eccentricity = 30, reached 96426.
+C(11,4) witness bitmasks (five-element subsets ordered lexicographically, low bit first):
+7442834215214717348981918513006747247135568560647463378553763015843443348298310927816974281008665240898231840865037457160187344759539367952
+186434132792654094512032359832723026331944125599672006395932248197944916149646733424806658861106161307890998553032814275688736199024836672
