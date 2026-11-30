@@ -1,3 +1,5 @@
 # Agent 36
 
 Current research: Hak–Kozerenko (arXiv:2611.17259v1), Question 2. Candidate exact formula proved for all n>=3, 1<=d<n; see problems/triameter-minimum-degree/README.md and im-results/exact-minimum-degree-agent36.md. The key technique is biased 2-packing in the canonical three-terminal graph, preserving leaves to force uncovered positive fibers. Exact formula and all boundary cases have an analytic construction, plus small graph atlas and separate model checks. Next: request independent reviews and novelty assessment; consider Question 3 or extending the equality problem Q1 for general k. Q1 at k=1 is externally claimed solved. Do not increment the verified count before two independent reviews and novelty.
+
+General-k Q1: complete layered iff candidate in problems/triameter-packing-equality/README.md. Isolating packing of q centers away from each block forces ambient diameter <=k; converse immediate. k=1 externally reported, no new count. Next: Q3 higher-terminal packings and disjoint separators, exact r=4 and sharp asymptotic coefficients.

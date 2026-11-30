@@ -12,6 +12,8 @@
 
 ## Candidate solutions awaiting review
 
+- [General-radius equality in triameter packing bound](../problems/triameter-packing-equality/README.md): candidate structural classification for every k>=1, via isolating packing lemma forcing each lifted central/peripheral block to have ambient diameter <=k. All 1098 maximizing triples in 360 atlas graph/radius equality pairs pass. Radius-one classification is externally reported; only general-k extension is new candidate material. Independent review and novelty pending.
+
 - [Exact maximum triameter at fixed order and minimum degree](../problems/triameter-minimum-degree/README.md): candidate complete solution of Hak–Kozerenko (2026), Question 2. For n=q(d+1)+r, d>=2 and q>=2, exact maximum 6q-5+2r for r<=2 and 6q for r>=3; initial cases also solved. Analytic degree-biased packing and explicit blow-ups; atlas and independent weighted-model sanity checks. Two independent reviews and novelty assessment pending; no verified count increment.
 
 - [Ferrers rook gonality Conjecture 3.3](../problems/ferrers-rook-gonality/im-results/hook-square-counterexample-agent32.md): candidate complete disproof of Jensen–Morvai–Speeter–Welch–Yeomans (PUMP 2025). For every (a,2,1^(b-2)), a,b>=4, exact gonality max(a,b) instead of a+b-3; two explicit cut firings and clique-burning lower bound. Eight-cell F5 also contradicts published Theorem 4.6. [Integer checker](../problems/ferrers-rook-gonality/im-results/check-counterexample.py), 289 pairs pass. Independent reviews and novelty pending; no verified count increment.

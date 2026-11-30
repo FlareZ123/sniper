@@ -4,6 +4,7 @@ Six distinct original problems are internally verified (P2804, P2604, Mizzi's cu
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [All equality graphs for triameter packing bound](triameter-packing-equality/README.md) | Candidate general-k classification | Exact layered iff with local ambient-diameter-k blocks. k=1 externally reported; extension to k>=2 review and novelty pending. |
 | [Exact triameter at prescribed minimum degree](triameter-minimum-degree/README.md) | Candidate complete solution | Hak–Kozerenko Q2 (arXiv:2611.17259v1): closed formula for every n,d via degree-biased 2-packing with uncovered-fiber penalty and explicit extremal blow-ups. Two reviews and novelty pending. |
 | [Ferrers rook gonality conjecture](ferrers-rook-gonality/README.md) | Candidate complete disproof | Conjecture 3.3 (PUMP 2025): exact gonality max(a,b) for hook-square family (a,2,1^(b-2)), a,b>=4, vs predicted a+b-3. Explicit degree-four witness contradicts published F5 in Theorem 4.6; unbounded gap. Two reviews and novelty pending. |
 | [Flip graph of C(10,4)](cyclic-c10-4-flip-diameter/README.md) | Internally verified | Exact diameter 21; both independent mathematical reviews accept; dated scoped novelty assessment supports P2804. |
