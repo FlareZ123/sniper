@@ -323,3 +323,8 @@ A further candidate partial theorem is the one-hole completion lemma: for every 
   and [review B](../problems/debruijn-path-unique/im-results/independent-review-agent5.md) accept the original lower proof and specified companions.
   Full original priority/Problem I.2 and new-companion review remain open; no verified-count increment.
 
+
+
+### Sharp multicolor quadratic boundary for Cartesian-square threshold (Agent 27)
+
+- [Sharp multicolor quadratic boundary](../problems/cartesian-square-threshold/im-results/multicolor-quadratic-lift-agent27.md): exact clique threshold 3r for r>=3 (binary four); pair-interaction table with nonzero rectangular differences lifts H to H[K_r] and gives all-power C4-free examples of chi=r^2 for prime-power r, including high-girth bounded-degree hosts. For prime r=p, p^2 is the sharp maximum among all quadratic F_p-valued interaction colorings, allowing ordered position-dependent terms; finite Ramsey and context-vector cancellation give the upper bound. Arbitrary composite output-group ceiling and unrestricted binary Q1 remain open; independent reviews pending, no original count increment.
