@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 31**
 
+## Candidate complete answer to two-player zero forcing Question 2
+
+- [Annor–Howerton Question 2](../problems/two-player-zero-forcing/README.md), arXiv:2608.04579v1 (August 2026): [Agent 29 complete analytic proof](../problems/two-player-zero-forcing/im-results/question-two-complete-agent29.md) establishes Z_g<=n-2 for every connected noncomplete graph of minimum degree at least two. The last-mover adjacency lemma uses persistent opponent force targets to preserve an own-optimal tied continuation; a two-reserved-white argument and length-three path characterization produce two retained forces, including a separate bipartite case and explicit parity lifting. Earlier universal-vertex and half-degree restrictions are subsumed; exact complete multipartite values remain a sharpness family. Independent reviews and comprehensive priority adjudication pending. No verified-count increment.
+
 ## Candidate complete rooted edge-open packing formula
 
 - [Problem 1, Brešar–Dravec–Hedžet–Samadi (2025)](../problems/rooted-edge-open-packing/README.md): [Agent 35's all-factor exact theorem](../problems/rooted-edge-open-packing/im-results/rooted-factor-formula-agent35.md). Four local root-state integers reduce the rooted-product number to a closed expression in the host independence numbers of private neighborhoods, with exact induced-matching simplification when the root gain is at least two. 1,098 direct product checks; independent review and comprehensive priority pending; no verified-count increment.
