@@ -85,5 +85,5 @@ For fixed bad row and column margins, the directed internal completion count is 
 - r=(2,0,...), c=(1,1,0,...): exactly one matrix (the unique two-edge out-star);
 - r=(2,2,0,...), c=(2,2,0,...): exactly one matrix (directed K_{2,2});
 - r=(2,2,0,...), c=(2,1,1,0,...): exactly two matrices (the two assignments of the two single-indegree targets to the labeled sources);
-- r=(2,2,0,...), c=(1,1,1,1,0,...): exactly six matrices (the [0m\(\binom42=6\)[0m ways to partition the four target vertices between the two labeled sources).
+- r=(2,2,0,...), c=(1,1,1,1,0,...): exactly six matrices (the binom(4,2)=6 ways to partition the four target vertices between the two labeled sources).
 The column-symmetric cases are identical. Thus every directed-feasible internal margin pair with a nongraphical side has at most six completions. This is a local multiplicity bound; the remaining issue is still to compare or transfer these bad cross-pattern contributions against nonzero graph-pair completions.
