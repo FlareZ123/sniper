@@ -13,6 +13,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Tripartite spectral-distance rank reduction](../problems/tripartite-spectral-distance/README.md): Candidate complete affirmative answer to Jovanović–Sedlar–Škrekovski Problem 21 (arXiv:2610.18636v2); rank≥6 forces squared spectral distance≥69/100 via principal pivots, exact integer orbit enumeration and interlacing. Stronger rank≤4 for potential minimizers in both metrics. Conjecture 20 uniqueness still open; two independent reviews pending.
+
 - [Higher-terminal distance packings and separators](../problems/higher-terminal-distance-packings/README.md): Q3 of Hak–Kozerenko. Exact four-terminal packing bound and equality pattern; exact separator bound s>=ceil((S-10)/4) (truncated at zero), attained for every S>=6, via integer rectangle-plus-arms tight-span projection. Sharp leading packing coefficient for all r and conjectural sharp general formulas. Independent review/novelty pending; full Q3 not claimed resolved.
 
 - [Candidate complete proof of odd-length uncommonness conjecture](../problems/equal-sums-multicolor-commonness/im-results/odd-full-conjecture-agent34.md): Dong–Mani–Pham–Tidor Conjecture 5.1 for every odd k and nonzero mixed-sign coefficients, with fixed macroscopic deficit. Least nonpolynomial even-order marginal gives a negative perturbation by sign averaging of disjoint parity bumps; highest-order marginal necessarily has genuine jump by deletion preserving magnitude extrema and excluding negation symmetry. Entirely analytic. Earlier [quadratic subfamily proofs](../problems/equal-sums-multicolor-commonness/im-results/odd-two-magnitudes-agent34.md) establish stronger local uncommonness in special cases. Independent reviews and novelty pending.
