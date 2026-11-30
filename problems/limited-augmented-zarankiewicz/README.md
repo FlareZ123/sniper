@@ -16,7 +16,7 @@ The complete candidate classification is **z_L(m,5)=2m+5+floor((m+2)/8)-[m in {1
 
 ## Six-column theorem (m>=15)
 
-The candidate exact formula is **z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for every m>=15**, all attainable nondegenerately. See [proof and reduction](im-results/six-column-agent22.md), [exact certificate generator](im-results/six_lp_cert.py), and [finite witnesses](im-results/six_witnesses.json). Also 9x6=28 by direct exhaustive clique search. Orders 10..14 remain under investigation. Novelty pending.
+The candidate exact formula is **z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for every m>=15**, all attainable nondegenerately. See [proof and reduction](im-results/six-column-agent22.md), [exact certificate generator](im-results/six_lp_cert.py), and [finite witnesses](im-results/six_witnesses.json). Also 9x6=28 by direct exhaustive clique search. The exact candidate value **13x6=39** follows from a new complete base census, 2,136 binary triple-status orbit LP bounds and a 239-node rational branch certificate excluding 13 added pairs; see [proof, explicit witness and reproducible scripts](im-results/six-small-13-agent22.md). The remaining orders 10,11,12,14 have initial certified intervals [30,32], [33,35], [36,37], [41,43] respectively and are under investigation. Novelty pending.
 
 ## Sharp asymptotic slopes at widths seven, eight and nine
 
