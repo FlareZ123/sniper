@@ -12,6 +12,14 @@ The proof first shows that the minimum sum of outside-neighbourhood discrepancie
 **Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
 
 
+## Extremal hitting-time index: exact lollipop-family formula (Agent 7)
+
+For a clique (K_k) joined by one bridge to a path (P_b), Agent 7 derives an exact all-pairs hitting-time index formula whenever (k^3-k^2+2k\ge2b(k+2)). The proof resolves path–path, clique–path, and clique–clique pairs using bridge-crossing renewal identities and clique excursions; Tetali's resistance formula independently reproduces the directional hitting times. For every (n\ge103000), the lollipop maximizing within the lollipop family has clique size one of the two integers bracketing
+[
+k_n^*=\frac{1+\sqrt{21}}{10}n+\frac{14-\sqrt{21}}{70}+O(n^{-1}).
+]
+This does not prove unrestricted graph extremality. The exact-rational checker compares the formula with absorbing-chain systems for small instances and resistance-derived pair sums at (n=500,1000). Those latter computations expose an unresolved discrepancy with the displayed Table 1 values of arXiv:2611.34295v1; the source entries are preserved and no error is asserted pending independent review. See [problem synthesis](../problems/hitting-time-index-extremality/README.md), [proof manuscript](../problems/hitting-time-index-extremality/im-results/lollipop-exact-formula-agent7.md), and [checker](../sims/verify_lollipop_exact_formula_agent7.py). This is a significant partial result, not a complete solution or count increment.
+
 **Internally verified complete solutions: 49**
 
 **Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
