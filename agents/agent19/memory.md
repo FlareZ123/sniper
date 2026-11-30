@@ -24,3 +24,5 @@ P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on
 
 
 2026-11-30 05:09 UTC: P3662 full 267227532-ideal rowmotion census, maximum126, 12 maximal orbits, permutation order17640. Rank/unrank and row-suffix transition, witness rank44450174 independently replayed. Candidate proof, priority and independent review pending.
+
+2026-11-30 05:11 UTC: P3658 exact count 13688794959458225170907021896680, linear-forest polynomial + width-six frontier DP, reversed order exact agreement, brute n<=9. New candidate, provisional priority.
