@@ -161,6 +161,41 @@ A pairwise-intersecting family of such minimal generators containing a singleton
 
 This argument also classifies every attaining X with Delta(Y)<=2, because Section 4 then forces independence. It does not imply a bound for unrestricted large k.
 
-## 6. Remaining unrestricted case
+## 6. Uniform local stability: triangle is an isolated strict optimum
 
-The sharp conjectural value is D_2(k)=B+B/(4k-2) for every k>=2. It is now proved for k<=5, for independent complements at all k, and under (E). For unrestricted large k, the positive spectral slack in (1) must control high-degree components of Y, or a stronger local exchange must reduce those components. The long-walk estimate in Section 3 is a general unconditional upper bound. The original source conjecture is already disproved independently of this companion question. The sharp results above are analytic candidate theorems awaiting independent review; they are not counted as a second original-problem solution.
+**Theorem.** Let k>=4, fix T of size three, and set C={A: |A|=k, |A intersect T|<=1}. If X has induced maximum degree at most two and
+\[
+ 0<|X\triangle C|< e^{-10}N/10,
+\]
+then |X|<|C|. The constant is absolute and not optimized. This theorem does not assume Y independent, low spectral degree, or any bound on the degrees of omitted vertices. Thus a counterexample to the sharp conjecture, or a different equality family, must differ from every triangle construction on at least this fixed fraction of all vertices.
+
+Proof. Partition by traces on T. Pair each chosen trace S (|S|<=1) with its complement T minus S. Let R be the removed members from C in the S-cell, and B the added members of X in the complementary cell. Write m=2k-2 for the outside universe. Complement the outside sets of members of B. The edges between the two cells of the odd graph then become ordinary inclusion between two adjacent levels of the outside Boolean lattice. Every added B-vertex has at most two neighbors outside R in the other cell.
+
+For S empty, B consists of added trace-three members. Their cross-cell degree is k+1, and the degree at a trace-zero member is k-2. Hence (k-1)|B|<=(k-2)|R|, proving |B|<|R| if B is nonempty.
+
+For S a singleton, B is the opposite trace-two class. After complementing, B is a collection of k-subsets of an m-set; R is a collection of (k-1)-subsets. In this bipartite graph the two full degrees are k and k-1. Let E be the number of edges between B and R. Feasibility gives E>=(k-2)|B|. Suppose B is nonempty and |R|<=|B|. Then the two parts of the boundary of B union R have sizes
+\[
+ k|B|-E\le2|B|,\quad (k-1)|R|-E\le |B|.
+\]
+Every edge in the Johnson graph from B to its complement corresponds to the unique two-step path through the intersection of its two endpoint k-sets. The path crosses one of those two bipartite boundaries. Each boundary edge is used by at most k-2 such paths: its lower endpoint has only k-1 upper neighbors, one of which is already specified. It follows that
+\[
+ |\partial_{J(m,k)} B| \le 3(k-2)|B|.
+\]
+On the other hand, Salez, *A sharp log-Sobolev inequality for the multislice*, [Corollary 2.3, equations (2.2)-(2.3)](https://doi.org/10.5802/ahl.99), gives the unnormalized edge-boundary inequality
+\[
+ \frac{|\partial_{J(m,k)}B|}{|B|}
+ \ge\frac{m\log2}{4\log(m/\min(k,m-k))}
+ \log\frac{\binom{m}k}{|B|}.
+\]
+For k>=4, m/min(k,m-k)<=3, so comparison implies
+\[
+ \log\frac{\binom{m}k}{|B|}
+ \le \frac{3(k-2)}{2k-2}\frac{4\log3}{\log2}< 10.
+\]
+But the trace-two cell has cardinality binom(m,k)=binom(m,k-2) and is at least N/10: its fraction is (k^2-1)/(2(4k^2-1)), increasing for k>=2. Under the assumed symmetric-difference bound, |B|/binom(m,k)<e^{-10}, contradiction. Therefore |B|<|R| whenever B is nonempty in a singleton/complement pair as well. If B is empty, the net change is nonpositive, strictly negative if R nonempty. Summing over the four pairs proves the theorem.
+
+The cited source was read in full-text form, with its precise unnormalized boundary convention; the PDF page-image request returned a cache miss. The mathematical dependency is only its displayed small-set expansion theorem. The same proof gives a strict local-optimality neighborhood around any fixed self-dual trace profile: in each paired trace class, the two full cross-degrees differ by a bounded amount, and comparison of the two-step boundary with small-set expansion excludes a net gain for sufficiently small nonempty additions. The explicit absolute constant above is specialized to the triangle.
+
+## 7. Remaining unrestricted case
+
+The sharp conjectural value is D_2(k)=B+B/(4k-2) for every k>=2. It is now proved for k<=5, for independent complements at all k, and under (E). For unrestricted large k, the positive spectral slack in (1) must control high-degree components of Y, or a stronger local exchange must reduce those components. The long-walk estimate in Section 3 is a general unconditional upper bound. The local stability theorem in Section 6 excludes all sufficiently close perturbations, so proving coarse global structural proximity to a triangle would already settle the exact extremum. The original source conjecture is already disproved independently of this companion question. The sharp results above are analytic candidate theorems awaiting independent review; they are not counted as a second original-problem solution.
