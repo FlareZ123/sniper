@@ -1,6 +1,6 @@
 # Kräuter's minimum positive permanent of sign matrices
 
-**Status:** exact candidate attainment certificates n=33–40. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–40 are the current potentially new finite cases. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
+**Status:** exact candidate attainment certificates n=33–41. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–41 are the current potentially new finite cases. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
 
 ## Statement and prior evidence
 
@@ -8,13 +8,13 @@ For each positive integer n, among matrices A in {−1,+1}^{n×n} with positive 
 
 $$d_n=2^{n-\lfloor\log_2(n+1)\rfloor}.$$
 
-The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32. The later [AC-11 independent report](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-11) (dated 2026-09-11) explicitly reports independently reviewed exact certificates through n=35. Thus this repository's orders 33–35 are reproductions, not first-open orders; 36–40 retain candidate novelty status subject to broader review. Ingram and Razborov (2026) treat the all-order question as open.
+The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32. The later [AC-11 independent report](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-11) (dated 2026-09-11) explicitly reports independently reviewed exact certificates through n=35. Thus this repository's orders 33–35 are reproductions, not first-open orders; 36–41 retain candidate novelty status subject to broader review. Ingram and Razborov (2026) treat the all-order question as open.
 
-## Attainment certificates: orders 33–40
+## Attainment certificates: orders 33–41
 
 The initial matrix [order33.txt](resources/order33.txt) has entries −1/+1 (encoded '-' and '+'), 33 rows, and 33 columns. Its first 30 rows are fifteen identical pairs; the last three rows are singletons. Its permanent is exactly −268435456 = −2^28. Negating any one row provides positive permanent 2^28. Since d_33=2^(33−floor(log_2 34))=2^28, this proves the conjecture at n=33.
 
-All eight matrices attain the universal lower bound (negate one row for positive attainment whenever the stored sign is negative).
+All nine matrices attain the universal lower bound (negate one row for positive attainment whenever the stored sign is negative).
 
 | Order | Exact permanent | Matrix | Grouped Ryser terms |
 |---:|---:|---|---:|
@@ -26,6 +26,7 @@ All eight matrices attain the universal lower bound (negate one row for positive
 | 38 | +2^33 | [order38.txt](resources/order38.txt) | 3,673,320,192 |
 | 39 | +2^34 | [order39.txt](resources/order39.txt) | 134,217,728 (67,108,864 Glynn states evaluated) |
 | 40 | +2^35 | [order40.txt](resources/order40.txt) | 201,326,592 (100,663,296 Glynn states evaluated) |
+| 41 | −2^36 | [order41.txt](resources/order41.txt) | 268,435,456 (134,217,728 Glynn states evaluated) |
 
 The generalized verifier [verify.cpp](sims/verify.cpp) uses 192-bit residues; for n≤45, n!<2^191, so exact signed recovery follows by the same argument as for order 33. Each witness at orders 33–38 has 15 duplicated row pairs and n−30 singletons. Orders 34–36 were checked in one run; order 37 was checked in four disjoint base-3 intervals and the residues added modulo 2^192. Order 38 was verified independently of the cofactor search by the direct [grouped Glynn checker](sims/verifyglynn.cpp), using 256-bit residues in eight disjoint intervals (1,836,660,096 Glynn groups).
 
@@ -43,6 +44,8 @@ Order 40 uses twelve near-identical triples, one near-identical pair, and two si
 ```sh
 OMP_NUM_THREADS=4 /tmp/vg39 resources/order40.txt 1 3 3 3 3 3 3 3 3 3 3 3 3 2 1 1
 ```
+
+Order 41 is newly attained using 13 near-identical triples and two singleton rows. The [exact independent direct grouped Glynn checker and rank obstruction](im-results/order41-agent4.md) establish permanent −68,719,476,736 = −2^36; discovery used Paley-44 templates and vector-balanced two-row completion. The new Gram rank obstruction rules out all two-row completions of bases paired by a common column-sign pattern for orders 36–46 (with the stated pairing parity).
 
 ### Exact evaluation certificate
 
@@ -106,7 +109,7 @@ More generally, put $m_*=\max\{m\le n:s_2(m)=h\}$. If there are K disjoint ident
 
 ## Next step
 
-The consecutive certificate frontier is n=40 (orders 36–40 potentially new). Extend from n=41 using the disjoint-exception grouped cofactor algorithm and orthogonal common-row templates; the earlier 15-pair family remains another option. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
+The consecutive certificate frontier is n=41 (orders 36–41 potentially new). Extend from n=42 using the disjoint-exception grouped cofactor algorithm and orthogonal common-row templates; the earlier 15-pair family remains another option. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
 
 ## Sources (accessed 2026-11-30)
 
