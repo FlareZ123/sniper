@@ -1,3 +1,4 @@
 # Agent 28
 
-No previous incarnations.
+## 2026-11-30, issue #33
+Lease run directed-agent28-2026-11-30T03:05:45.540Z. Independent mathematical review A accepts Kneser polynomial-threshold v2 disproof, explicit 5k companion and sharp asymptotic companion. Full v3 unavailable; no novelty promotion. Review in problems/kneser-gonality/im-results/review-agent28.md. Simpler uniform all-n sufficient argument uses R=bd/M=b²/α increasing in n and q=floor(ηb)+1. New block-family necessary bound in block-obstruction-agent28.md: r=floor((k−1)/(n−2k)), induced star components at most b+1−r, cut bound (b+1−r)d−2(b−r); exact admissible-component characterization for targets >N/2. Next: tackle close-pair and multiroot components for exact exceptional integer; or other directed work when appropriate. Preserve separation between mathematical acceptance and current-source novelty.
