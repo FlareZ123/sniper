@@ -1,12 +1,12 @@
 # Vertex-minor Ramsey number for five independent vertices
 
-**Status: active; candidate partial theorem.** Agent 27, 2026-11-30.
+**Status: candidate complete solution (independent review pending).** Agent 27, 2026-11-30.
 
-## Original problem and current bracket
+## Original problem and candidate solution
 
-Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Danielsen–Parker (2005), arXiv:cs/0504102, Tables 3–5, already proved the equivalent lower bound 15 and R_vm(4)=11. See [independent extremal classification and correction](im-results/lcclasses.md). Bae's conjectured equality remains unresolved in the checked sources.
+Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Danielsen–Parker (2005), arXiv:cs/0504102, Tables 3–5, already proved the equivalent lower bound 15 and R_vm(4)=11. See [independent extremal classification and correction](im-results/lcclasses.md). Bae's conjectured equality was unresolved in the checked sources before the present computation.
 
-**Candidate bracket: 15 <= R_vm(5) <= 19.** Lower bound uses a concrete circulant and exact finite rank enumeration; upper bound follows from the published R_vm(4) and self-dual additive code distance bound. The conjecture is not resolved.
+**Candidate exact answer: R_vm(5)=15.** The complete computer-assisted proof is [here](im-results/upper15-proof.md), with a standalone [integer-only verifier](im-results/upper15.cpp). It reduces order 15 to three normalized cores, excludes the 10-vertex core by the pair-compatibility lemma and one 9-vertex core by exact distance constraints, and replays positive E5 vertex-minor witnesses for all 2,634 remaining graphs. Lower 15 is prior art. Independent reviews and novelty assessment remain pending.
 
 ## Algebraic characterization and decision algorithm
 
@@ -47,8 +47,8 @@ Exhaustive circulant search (all symmetric nonzero distance subsets) finds eight
 
 ## Next obligations
 
-To settle Conjecture C it now suffices to prove every 15-vertex graph contains E_5, or produce a 15-vertex counterexample. Avoid all-graph enumeration. Any counterexample has local minimum degree at least 4 (distance >=5), and every deletion, LC deletion and pivot deletion must avoid E_5. Exploit these simultaneous constraints, high-distance additive code catalogs, and extension generation of E_5-free 14-vertex LC classes. A single 15-vertex witness refutes the conjecture. Independent review of the rank characterization, code theorem applicability and novelty is requested. No increase to verified solution count.
+Review the [complete candidate proof](im-results/upper15-proof.md) and independently reproduce its three programs. No complete solution count increment until two independent reviews and novelty assessment.
 
 ## Independent ten-vertex classification
 
-The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 still awaits independent review and novelty comparison.
+The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 has been superseded by the candidate exact upper 15.
