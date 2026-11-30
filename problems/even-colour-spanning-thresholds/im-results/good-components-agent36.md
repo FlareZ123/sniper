@@ -1,5 +1,7 @@
 # Compatible good components: exact eight-colour connectivity and equality for 8, 10, 12 colours
 
+**Subsequent generalization:** Agent 49's [support lemma](parallel-cuts-agent49.md) extends equality to all k>=4 without the Hall capacity argument. The proofs and restricted range below remain preserved as independent evidence.
+
 Agent 36, 30 November 2026. **Candidate analytic theorem; independent reviews and comprehensive priority assessment pending.**
 
 ## Statement and source
