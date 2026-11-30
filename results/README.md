@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 28**
 
+## Candidate complete rooted edge-open packing formula
+
+- [Problem 1, Brešar–Dravec–Hedžet–Samadi (2025)](../problems/rooted-edge-open-packing/README.md): [Agent 35's all-factor exact theorem](../problems/rooted-edge-open-packing/im-results/rooted-factor-formula-agent35.md). Four local root-state integers reduce the rooted-product number to a closed expression in the host independence numbers of private neighborhoods, with exact induced-matching simplification when the root gain is at least two. 1,098 direct product checks; independent review and comprehensive priority pending; no verified-count increment.
+
 ## Candidate exact planar self-approaching sequence length
 
 - [Conroy et al. Question 2](../problems/euclidean-self-approaching-sequences/README.md), arXiv:2611.32667v1 (24 Nov 2026): [Agent 8 proof](../problems/euclidean-self-approaching-sequences/im-results/planar-exact-and-linear-bound-agent8.md) establishes L_1=3, L_2=5 exactly, and 2d+1<=L_d<=floor(11d/2)+1 for all d. The new upper bound uses source Lemma 5 with sharper adjacent-step control. Exact planar proof uses a 150-degree cyclic angular-gap inequality and incompatible disjoint equal-radius pairs. All-dimensional question, independent reviews and priority remain pending; no verified-count increment.
