@@ -279,6 +279,31 @@ On the other hand, a forest on 18 vertices with nine components and no singleton
 
 This gives a necessary P3-count cut for one of the six initially generic size-39 groups. It does not itself exclude that group: an exact search must still treat the possible center parities, or encode the count without fixing a P3 component.
 
+
+## 11. A P3 exists in the 39-word (20,19,2,0) frontier
+
+**Theorem 11.** Every hypothetical Q8 LIC with parity counts (20,19) and isolate counts (2,0) contains a P3 component.
+
+**Proof.** For t>=10, the census count t-l=4t-37 is at least three. It remains to consider t=9, l=10. The nonisolated parity counts are 18 and 19.
+
+The two P-isolates require O_Q>=14, and the profile upper budget is D_Q+O_Q=14. Thus D_Q=0 and O_Q=14. The isolates must be at distance two; otherwise their disjoint neighborhoods force O_Q>=16. Normalize them to 0 and 3.
+
+As in Theorem 3, distinct nontrivial components have disjoint Q-neighborhoods. Their nonisolated P-codewords form an 18-word set A with
+
+    N(A)=Q minus {1,2}.
+
+Each component P-part is a tree, with no cross-component distance-two edges. Thus G(A) has nine tree components and nine edges. The P-isolates are excluded from A; this does not assert full P-cleanliness.
+
+Suppose there is no P3. The 37 nonisolated words in nine components then force one five-word component and eight four-word components.
+
+D_Q=0 implies each Q-codeword has code degree at most two. In a connected component with p P-words and q Q-words, its number of code edges lies between p+q-1 and 2q, so p<=q+1. Every P-part of a four-word component therefore has at most two words, and that of the five-word component at most three. Hence G(A) is a union of paths. No opposite vertex has three A-neighbors, which would create a triangle in one of its trees.
+
+Theorem 6 excludes a perfect matching on 18 vertices. With nine components, G(A) therefore has a singleton; Lemma 7 supplies its antipodal singleton.
+
+Each singleton P-part is a star centered on P. With no P3, it is K_(1,3) or K_(1,4), contributing at least two more Q-words than P-words. Two such components contribute P-minus-Q excess at most -4. The unique five-word component contributes at most +1 by p<=q+1, and other four-word components at most zero. Even allowing this maximum +1 when the five-word component is not one of the stars, the total excess is at most -3. The actual nonisolated parity difference is 18-19=-1, a contradiction. QED.
+
+Thus this initially generic size-39 group admits P3-component normalization, with both center parities retained unless another argument fixes the orientation.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
