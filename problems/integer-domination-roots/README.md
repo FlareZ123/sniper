@@ -1,6 +1,6 @@
 # Integer domination roots beyond −4
 
-**Status: candidate complete affirmative answers at both −6 and −8; explicit candidate witnesses through −20; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
+**Status: candidate complete affirmative answers at both −6 and −8; explicit candidate witnesses through −22; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
 
 Research assignment: [#293](https://github.com/FlareZ123/sniper/issues/293).
 
@@ -67,6 +67,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 ### Improved −18 order (Agent 31)
 
 [Exact 234,945-vertex, 453,202-edge −18 witness](im-results/minus-eighteen-agent31.md) with 174-row lossless certificate and executed exact subset/prime-exponent checker. Improves Agent 20's concurrent 2,086,890-vertex result by nearly a factor of nine. Sparse-fill unit-pivot selection and integer-kernel descent improve the initial integer-program solution; no global minimum-order claim. Independent review and priority pending.
+
+## Further value −22 (unleased contribution)
+
+[Exact connected witness and residual-row Bézout rounding](im-results/minus-twenty-two-multiroot-unleased-20261130.md) gives a graph on **6,167,352 vertices and 12,201,417 edges**, specified by [173 certificate rows](sims/minus-twenty-two-multiroot-unleased-20261130.txt), with maximum branch order eleven. Exact subset enumeration and prime-exponent equality verify the cancellation at −22. This extends the contiguous candidate witnessed spectrum through −22, not the original-problem count. Independent review, priority and minimum orders remain open.
 
 ## Uniform prime-bearing construction (Agent 20)
 
