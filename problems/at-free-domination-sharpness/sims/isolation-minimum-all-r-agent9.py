@@ -8,7 +8,7 @@ The prefix lemma (r>=4) is checked for 0 and 1 extra vertices, then r=3,4,5
 are exhausted. For r=2 run the companion script separately.
 """
 from pathlib import Path
-import runpy, argparse, time
+import runpy, argparse, time, gzip
 from itertools import combinations
 H=runpy.run_path(str(Path(__file__).with_name('isolation-minimum-order-agent9.py')))
 Or,And,Not,As,edge=(H[x] for x in ('or_','and_','not_','ass','edge'))
@@ -157,13 +157,20 @@ def prefix_covers(adj,S,ext):
     left=((1<<len(adj))-1)&~N
     return all(not(adj[i]&left) for i in range(len(adj)) if left>>i&1)
 
-def finish(label,ss,result,it,Sset,seen,dps,dump):
+def finish(label,ss,result,it,Sset,seen,dps,dump,s,proof_dir):
     print(label,result,'iterations',it,'isolation',len(Sset),'AT',len(seen),'DP',len(dps),flush=True)
     assert result=='unsat',(label,result)
-    if dump:(dump/(label+'.smt2')).write_text('\n'.join(ss)+'\n(check-sat)\n')
+    payload='\n'.join(ss)+'\n(check-sat)\n'
+    if dump:(dump/(label+'.smt2')).write_text(payload)
+    if proof_dir:
+        proof=s.eval('(get-proof)')
+        for suffix,data in [('smt2.gz',payload),('smtproof.gz',proof)]:
+            with gzip.open(proof_dir/(label+'.'+suffix),'wt',encoding='utf-8',compresslevel=9) as f:f.write(data)
+        print('Z3 proof bytes',len(proof),'SMT-LIB input bytes',len(payload),flush=True)
 
-def solve_prefix(extra,dump):
+def solve_prefix(extra,dump,proof_dir=None):
     label='prefix-%d'%extra;ss,P,V=prefix_init(extra);n=len(V)
+    if proof_dir:ss.insert(1,'(set-option :produce-proofs true)')
     Sset=set();allsets=list(combinations(V,5));seen=set();s=Solver()
     for a,b in combinations(P,2):
         for x in V:
@@ -174,7 +181,7 @@ def solve_prefix(extra,dump):
     while True:
         it+=1;res=s.eval('(check-sat)').strip()
         if res!='sat':
-            finish(label,ss,res,it,Sset,seen,set(),dump);s.close();return
+            finish(label,ss,res,it,Sset,seen,set(),dump,s,proof_dir);s.close();return
         model=s.eval('(get-model)');adj=parse(model,n)
         ext=sum(1<<int(a) for a,b in re.findall(r'\(define-fun ext(\d+) \(\) Bool\s+(true|false)\)',model) if b=='true')
         iso=[]
@@ -191,8 +198,9 @@ def solve_prefix(extra,dump):
             assert C not in seen;seen.add(C);more.append(C)
         ss.extend(more);assert not s.eval('\n'.join(more)).strip()
 
-def solve_global(n,r,dump):
+def solve_global(n,r,dump,proof_dir=None):
     label='global-r%d-n%d'%(r,n);ss,P,V=global_init(n,r);L=2*r
+    if proof_dir:ss.insert(1,'(set-option :produce-proofs true)')
     s=Solver();Sset=set();seen=set();dps=set()
     for a,b in combinations(P,2):
         for x in V:
@@ -203,7 +211,7 @@ def solve_global(n,r,dump):
     while True:
         it+=1;res=s.eval('(check-sat)').strip()
         if res!='sat':
-            finish(label,ss,res,it,Sset,seen,dps,dump);s.close();return
+            finish(label,ss,res,it,Sset,seen,dps,dump,s,proof_dir);s.close();return
         adj=parse(s.eval('(get-model)'),n)
         dc=dp_constraints(adj,L);ac=at_constraints(adj,limit=100);iso=find_isolating(adj,L,P,limit=100)
         assert dc or ac or iso,('global counterexample',r,n)
@@ -217,9 +225,10 @@ def solve_global(n,r,dump):
         ss.extend(more);assert not s.eval('\n'.join(more)).strip()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--dump',type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--dump',type=Path);p.add_argument('--proof-dir',type=Path);args=p.parse_args()
     if args.dump:args.dump.mkdir(parents=True,exist_ok=True)
-    for e in (0,1):solve_prefix(e,args.dump)
+    if args.proof_dir:args.proof_dir.mkdir(parents=True,exist_ok=True)
+    for e in (0,1):solve_prefix(e,args.dump,args.proof_dir)
     for r in (3,4,5):
-        for n in range(6*r+3,6*r+7):solve_global(n,r,args.dump)
+        for n in range(6*r+3,6*r+7):solve_global(n,r,args.dump,args.proof_dir)
     print('All fourteen finite instances UNSAT.')
