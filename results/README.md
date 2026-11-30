@@ -2,9 +2,9 @@
 
 **Internally verified complete solutions: 24**
 
-## Candidate exact weak rainbow cycle saturation coefficient
+## Candidate exact weak rainbow saturation of triangles and cycles
 
-- [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): all fixed ℓ≥4 have rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1). Integer lower bound from contraction of cycles of length ≤2ℓ−2; matching long-cycle petal construction using an added-color clique. Exact finite adversarial matching checker. Original Q4.4 was already disproved externally; the exact coefficient improves the September 2026 abstract's bound. Full-text priority and two mathematical reviews pending; no verified-count increment.
+- [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): exact triangle value ceil(7(n−1)/5) for n≥5, via square-component cycle-rank lower bound and colored-domino gluing upper bound (Q4.2 negative at t=3). Recoloring Lemma 2.4 counterexample. Every fixed ℓ≥4 has rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1), from short-cycle contraction and long-cycle petals. Exact finite checkers. Q4.4 already disproved externally; full-text priority and two mathematical reviews pending; no verified-count increment.
 
 ## Candidate partial extremal 2-CNF theorem
 
