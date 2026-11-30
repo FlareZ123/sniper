@@ -21,3 +21,7 @@ For every k>=2 the exact minimum edge count at fixed cycle rank r is M_k(1)=4k, 
 ## Equality and all-girth small ranks
 
 [Even-rank equality classification and exact small-rank theorem](im-results/equality-small-rank-agent4.md): the only metric even-rank equality graphs are equal-arm subdivisions of K3,t (rank two is an equal-path theta); for ordinary r>=4, equality requires g divisible by four. For every integer g>=5, exact minimum edge counts at ranks 1–6 are g, ceil(3g/2), 2g, ceil(3 ceil(3g/2)/2), ceil(8g/3)+[g mod 6 in {1,3}], and 3g+[g mod 4=2]+2[g odd], respectively. Analytic constructions and lower bounds include the odd-theta triple obstruction and a K5 minor in the remaining rank-six gluing case. Larger non-4k ranks remain open; independent reviews pending.
+
+## Integer girth outside multiples of four (Critic companion)
+
+[Integer-girth rigidity and exact ranks 1–6](im-results/integer-girth-rigidity-critic.md): at even rank r>=4 and integer g not divisible by four, integer edge lengths force strict L>3g(r+2)/8. At g=4k+2, k>=1, exact rank 1..6 minima are g,6k+3,8k+4,9k+5,ceil(8g/3),12k+7. The rank-six minimum is one above the rounded metric bound. The Critic audit found no mathematical gap in the pinned metric/parity manuscripts; required two identity reviews and priority remain pending. General integer girth 4k+2 at rank >=7 is open.
