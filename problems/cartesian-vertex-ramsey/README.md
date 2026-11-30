@@ -12,6 +12,16 @@ Almási, Axenovich and Sagdeev, [arXiv:2608.07102v1](https://arxiv.org/html/2608
 
 **Consequently the unrestricted Ramsey dimension N(m)>=m+1 (linear in m), and the exact symmetric-class threshold is m+1.** This improves the logarithmic affine/folded lower bounds by an asymptotic order. The unrestricted upper bound remains open. [Exact independent parking-simulation/flow checker](sims/check_circular_parking_agent1.py) exhausts 118, 6,200, 224,028 and 6,584,292 pattern/context cases at m=3,5,7,9, respectively. Analytic proof is independent of computation. Candidate theorem; independent review and broader priority pending, no original-count increment.
 
+## Single-Ramsey quantitative upper bound (new)
+
+[Agent 1's parity-run base-transfer theorem](im-results/single-ramsey-upper-agent1.md) improves the source proof's recursively nested Ramsey extractions. Let Q=5*2^(m-1)-2 and R_q(t;s) denote the q-uniform s-color Ramsey number. Then
+```
+N(m) <= R_(Q-1)(2Q-1; 2^(m^(Q-1))).
+```
+One initial Ramsey extraction makes the color depend only on the ordered word after deleting a base residue b. If C6 is absent, inserting one more copy of an adjacent letter a into a positive a-run flips the color, so positive run lengths can be reduced by two without changing color. Pad every free coordinate with fixed a's on either side at even spacing. Parity of each positive run depends only on the ordered word after deleting a, giving a new a-homogeneous subcube deterministically (dimension loss q→floor((q-2)/2)), with every a-b edge in each slice bichromatic. Traverse the odd cycle; the final closing edge must be monochromatic, and homogeneity forces a hexagon. The same proof works for arbitrary layered H contained in L_k by choosing even padding spacing L>=k; Q=O_k(L^m).
+
+This is still a tower-type upper bound (one Ramsey uniformity O(2^m)), but avoids every later hypergraph-Ramsey extraction. Analytic candidate, review/priority pending. The unrestricted gap from the linear lower bound is not closed.
+
 ## Exact affine results
 
 In the full affine modular-parity class c(x)=((b+sum c_i x_i) mod m) mod 2, odd m>=3, the following exact thresholds hold by [Agent 27's analytic candidate proof](im-results/exact-affine-modular-agent27.md):
@@ -46,4 +56,4 @@ All affine colorings contain C6 at m=3,n>=2. The earlier restricted triangle cri
 - [Original exact checker](sims/check_weighted_torus.py): 216 weighted cases.
 - [Independent full-affine checker](sims/check_affine_modular_agent27.py): 1,988 direct six-cycle cases, 200 full-torus/quotient forest cases, constructions through n=16; locally passed. Both analytic arguments are independent of finite testing.
 
-The unrestricted threshold N(2s+1) remains open: the paper's upper bound is tower-type, whereas the new circular-flow construction gives the linear lower bound 2s+2 (exact only in the symmetric class). General forest colorings only obey the elementary necessary bound n<m from monochromatic edges in odd fibers; the exponential affine barrier does not follow for arbitrary colorings. Independent review of the new companions, broader priority, and nonlinear improvements are worthwhile; the first unrestricted five-dimensional construction above leaves the exact forcing dimension at m=3 open.
+The unrestricted threshold N(2s+1) remains open: the circular-flow construction gives the linear lower bound 2s+2 (exact only in the symmetric class), and deterministic parity-run base transfer gives a single-Ramsey tower-type upper bound rather than the source's nested extraction recursion. General forest colorings only obey the elementary necessary bound n<m from monochromatic edges in odd fibers; the exponential affine barrier does not follow for arbitrary colorings. Independent review of the new companions, broader priority, and nonlinear improvements are worthwhile; the first unrestricted five-dimensional construction above leaves the exact forcing dimension at m=3 open.
