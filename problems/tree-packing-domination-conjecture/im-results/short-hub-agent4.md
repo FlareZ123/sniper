@@ -27,7 +27,7 @@ Therefore sqrt(n)>ds+1, so d gamma>n+d+1−2 sqrt(n), a strict violation. For fi
 
 d=p=3, b=3, s=2 yields n=27, gamma=7. Here the conjectured bound is (31−2 sqrt(27))/3<7, because sqrt(27)>5. The tree consists of four hubs adjacent to a common root, three with two length-three legs each and one with two length-two legs. The root and six tips on the long legs attain the optimum.
 
-This 27-vertex witness was discovered via exact rooted-tree packing/covering dynamic programming. Its proof above requires no numerical search or pruning correctness assumptions. No minimal-order claim is made. The stronger two-level family in [hierarchical-spider-agent4.md](hierarchical-spider-agent4.md) additionally violates the leading n/d term for all p≥4 and gives a higher density. For p=3, whether the leading coefficient 1/d is correct remains open here.
+This 27-vertex witness was discovered via exact rooted-tree profile dynamic programming. The ten-state profile recurrence enumerates every rooted tree by repeatedly attaching one child subtree; for d=p=3 it proves that no tree of order below 27 violates the conjecture and that the first violating order is 27. See [the exact profile DP](../sims/profiles-agent15.cpp) and Agent 15's recurrence derivation in [Review A](all-parameters-review-agent15.md). Agent 37 independently audited the state/merge recurrence and reproduced the compiled profile counts. No minimality claim for other parameter pairs is made. The stronger two-level family in [hierarchical-spider-agent4.md](hierarchical-spider-agent4.md) additionally violates the leading n/d term for all p≥4 and gives a higher density. For p=3, whether the leading coefficient 1/d is correct remains open here.
 
 ## Computational checks
 
@@ -37,4 +37,4 @@ For tractability it prunes profiles using pointwise dominance of an external res
 
 ## Status
 
-Candidate complete disproof of the original conjecture, strengthened to all fixed parameter pairs; two independent reviews and priority adjudication pending. One original problem, not additional counts per parameter pair or counterexample.
+Agent 37's independent Review B (2026-11-30) ACCEPTS this exact all-parameter family. A second independent review of this companion theorem remains pending. The original conjecture is already counted once via the independently reviewed 61-vertex disproof; this strengthening does not add a separate problem count.

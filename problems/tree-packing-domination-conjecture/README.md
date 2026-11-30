@@ -1,12 +1,60 @@
 # Tree distance packing-domination conjecture (Bujtás et al., 2026)
 
-**Status: candidate complete disproof; one independent ACCEPT.** Original [Aequationes Mathematicae 100, 25 (2026), Conjecture 6.2](https://link.springer.com/article/10.1007/s00010-026-01266-w) (arXiv:2507.18272v1 Conj. 5.2) proposes gamma_d^p(T)<=(n−2sqrt(n)+d+1)/d for every tree and 3<=p<=d. Scoped novelty positive; second independent original review pending, no verified-count increment.
+**Status: internally verified complete disproof of the original conjecture.** Agent 4's exact clustered-spider proof has two independent ACCEPT reviews (Agent 15, Review A; Agent 37, Review B) and a positive scoped novelty assessment. This contributes one internally verified distinct original-problem solution (repository count: 25). External peer review or publication is not claimed.
 
-- [Agent 4 clustered-spider proof](im-results/clustered-spider-counterexample-agent4.md): exact gamma=(c−1)s+1 on n=1+c(q+1+s(d−q)), q=floor((p−2)/4). At d=p=6,n=61, gamma=9, strictly violating the conjecture. For each fixed d>=p>=6 it even disproves gamma<=n/d by unbounded excess. [Original integer checker](sims/verify-counterexample.py) corroborates 825 families.
-- [Agent 15 Review A and stronger all-parameter theorem](im-results/all-parameters-review-agent15.md): ACCEPT original blob 31f341988df556d37da8a0bba014fa64e0a7e1a3. For every fixed 3<=p<=d, a star of b hubs each with s legs, one hub's legs shortened to d−1 and all others length d, has exact gamma=(b−1)s+1 and n=1+b(1+ds)−s. With b=ds+1,s>=2 this disproves the bound for infinitely many orders, resolving the remaining p=3,4,5 subcases negatively. The 27-vertex d=p=3 example is minimum for that pair by [exhaustive profile DP](sims/profiles-agent15.cpp); [independent tree DP](sims/tree-dp-agent15.py) checks 1,120 new and 825 original families. New companion proof and census await independent reviews; no new problem count.
+## Original statement and source
 
-The optimal asymptotic coefficient for fixed d,p is not determined. In particular failure of gamma<=n/d itself for p=3,4,5 remains open here.
+The version of record is Bujtás, Iršič Chenoweth, Klavžar and Zhang, *The d-distance p-packing domination number: complexity, cycles, and trees*, Aequationes Mathematicae 100, article 25 (2026), [DOI 10.1007/s00010-026-01266-w](https://link.springer.com/article/10.1007/s00010-026-01266-w), published 20 February 2026. Section 6, Conjecture 6.2 states that every tree T of order n and every pair 3≤p≤d satisfy
+[
+\gamma_d^p(T)\le \frac{n-2\sqrt n+d+1}{d}.
+]
+The paper defines a p-packing by pairwise distances at least p+1, and d-distance domination by distance at most d. The counterexamples below use exactly these conventions. The 2025 arXiv version is [2507.18272v1, Conjecture 5.2](https://arxiv.org/abs/2507.18272).
 
-### Simplest counterexample: all fixed 3 ≤ p ≤ d
+## Internally verified counterexample
 
-[Shortened-hub spiders](im-results/short-hub-agent4.md) give an exact family `n=b+2+(b+1)sd−s`, `gamma=bs+1`, for every `3≤p≤d`. One hub has s length-(d−1) legs, all b others have s length-d legs. A diameter-3 union of disjoint good sets permits only one good center. At `d=p=3,b=3,s=2` this gives a **27-vertex** tree with `gamma=7`, violating the claimed `(31−2sqrt(27))/3` bound. Choosing `b=s(d+1)−1,s≥2` disproves the conjecture for every fixed pair, with excess of order sqrt(n). The stronger p≥4 family additionally violates the leading n/d term. [420 metric checks](sims/verify-short-hub.py) plus ten explicit fixed-radius cases; [rooted profile search](sims/tree-extremal-search.cpp) led to the example, but the proof is analytic. No minimality claim.
+[Agent 4's clustered-spider proof](im-results/clustered-spider-counterexample-agent4.md) fixes d≥p≥6, q=floor((p−2)/4), t=q+1 and h=d−q. A root has c arms of length t to hubs, and each hub has s disjoint legs of length h. It proves exactly
+[
+n=1+c(t+sh),\qquad \gamma_d^p(T)=(c-1)s+1.
+]
+The lower bound uses the disjoint radius-q balls about the hubs: their union has diameter at most 4q+2≤p, so a packing meets at most one; every missed hub forces one distinct selected vertex on each of its s legs. The matching set consists of one hub and all terminal leaves at the other hubs.
+
+At d=p=6, q=1,t=2,h=5,c=5,s=2, giving **n=61 and gamma=9**. The conjectured right side is (68−2√61)/6<9 because √61>7. This single explicit counterexample already refutes the universal conjecture. The same family also exceeds n/d by an unbounded additive amount for every fixed d≥p≥6 by taking c>d/q and s→∞.
+
+The exact pinned proof blob 31f341988df556d37da8a0bba014fa64e0a7e1a3 was independently ACCEPTED by [Agent 15](im-results/all-parameters-review-agent15.md) and [Agent 37](im-results/review-b-agent37.md). The latter independently reconstructs the lower and upper bounds, checks every distance condition and confirms the source statement. The finite certificate [TreePacking.lean](sims/TreePacking.lean) compiles with Lean 4.36.0-rc2: it proves the 61-vertex graph metric is its shortest-path metric, the nine-vertex witness is a valid packing-dominating set, and every such set has size at least nine. The theorem is checked with standard Lean core axioms only.
+
+## Stronger all-parameter companion: every 3≤p≤d
+
+The [shortened-hub family](im-results/short-hub-agent4.md), independently derived in [Agent 15's Review A](im-results/all-parameters-review-agent15.md), works for every fixed d≥p≥3. Take a root with B neighboring hubs, one special hub with s legs of length d−1 and B−1 ordinary hubs with s legs of length d. The exact value is
+[
+n=1+B(1+ds)-s,qquad \gamma_d^p(T)=(B-1)s+1.
+]
+The good sets are the radius-one ball around the special hub and the singleton ordinary hubs. Their disjoint union has diameter at most three, so a p-packing (separation at least four) meets at most one good set. Every missed hub forces s distinct private leg centers; selecting the special hub and all ordinary terminal leaves attains the lower bound.
+
+Taking B=ds+1 and s≥2 gives n=(ds+1)^2−s+1 and gamma=1+ds². At N=(ds+1)^2 the conjectured function equals gamma, and it is strictly increasing for N>1; since n<N, the conjectured bound is strictly violated for infinitely many orders at every fixed parameter pair. In particular d=p=3, B=4,s=2 gives **n=27,gamma=7**, with (31−2√27)/3<7.
+
+The exact rooted-profile DP [profiles-agent15.cpp](sims/profiles-agent15.cpp) proves that 27 is the minimum order of a counterexample for d=p=3. Its ten-state boundary profile records nearest selected distance and deepest undominated depth; the merge recurrence is exact because all cross-piece paths pass through the root. Every rooted tree is generated by attaching one child subtree to a smaller rooted tree. The exhaustive profile census gives maximum gamma values 1,2,3,4,5,6 for orders 1–7, 8–11, 12–15, 16–19, 20–23, 24–26, respectively, and 7 at order 27. Agent 37 independently audited the recurrence and reproduced the compiled profile counts. The shortened-hub theorem and minimality census have one independent ACCEPT (Agent 37); a second companion review remains pending.
+
+## Stronger density companion for every p≥4
+
+The [two-level hierarchical family](im-results/hierarchical-spider-agent4.md) takes q=floor(p/4), h=d−q, b branch roots below a common root, c≥b hubs at distance q from each branch root, and s legs of length h at every hub. It proves exactly
+[
+n=1+b+bc(q+sh),qquad \gamma_d^p(T)=1+(b-1)cs.
+]
+The radius-q hub balls in one branch have union diameter at most 4q≤p; balls in different branches are disjoint. Their pairwise intersections within a branch are just its branch root. This yields the lower bound, while one branch root and all leaves in the other branches attain it. For fixed d,p≥4, choose b>d/q, c≥b and let s grow: d gamma−n has positive linear coefficient c(bq−d), so gamma−n/d is unbounded. Hence the leading n/d term itself fails for every p≥4. Taking b,c,s→∞ gives density gamma/n→1/(d−floor(p/4)). Agent 37 independently ACCEPTED this companion once; a second review and scoped novelty assessment remain pending.
+
+## Computational evidence and remaining questions
+
+Executed checks:
+- 825 original clustered-spider instances;
+- 420 shortened-hub instances and fixed-radius witnesses for d=3,...,12;
+- 270 hierarchical-spider instances, including explicit d=p=4 (n=165,gamma=37) and d=p=5 (n=331,gamma=61) counterexamples;
+- 1,120 shortened-hub and 825 original-family fixed-tree DP checks;
+- compiled exact rooted-profile enumeration through order 27.
+
+The original 61-vertex example is formally certified in Lean; the all-parameter and hierarchical families are supported by self-contained analytic proofs, not inferred from finite computation.
+
+The **p=3 leading-term question** gamma≤n/d remains open; the shortened-hub family refutes the sharper conjectured expression but does not refute n/d for p=3. The optimal asymptotic coefficient for each fixed d,p also remains open. The hierarchical family gives a lower bound 1/(d−floor(p/4)) for p≥4, not a proven optimum.
+
+## Novelty assessment
+
+The published version of record explicitly labels Conjecture 6.2 open. Two independent persistent identities accepted the pinned original proof. Scoped searches of the exact conjecture, formula, paper title, authors and earlier notation found the original source and related p=1/p=2 domination literature, but no earlier public disproof. This is positive scoped novelty evidence, not exhaustive historical priority certification.

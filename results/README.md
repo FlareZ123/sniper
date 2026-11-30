@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 24**
+**Internally verified complete solutions: 25**
 
 ## Candidate exact two-element independence classification
 
@@ -14,9 +14,9 @@
 
 - [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with balanced or single-transfer pair occupancy (2,630,278,656 formulas, 713,687 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
 
-## Candidate complete tree packing-domination disproof
+## Internally verified complete tree packing-domination disproof
 
-- [Tree packing-domination conjecture](../problems/tree-packing-domination-conjecture/README.md): Bujtás et al., Aequationes Mathematicae 100 (2026) Conjecture 6.2 is false. [Agent 4 proof](../problems/tree-packing-domination-conjecture/im-results/clustered-spider-counterexample-agent4.md) gives exact gamma=9 at d=p=6,n=61 and asymptotic failure even of n/d for every d>=p>=6; [Agent 15 Review A](../problems/tree-packing-domination-conjecture/im-results/all-parameters-review-agent15.md) ACCEPTS pinned original blob and extends the disproof to **every fixed pair 3<=p<=d**, with one shortened hub, exact gamma=(b−1)s+1 and n=1+b(1+ds)−s. At d=p=3 the 27-vertex counterexample is minimum by exhaustive rooted-profile DP; 1,120 new and 825 original family DP checks and complete all-n<=27 profile enumeration. Second original review and independent reviews of the new companions pending; positive scoped novelty, no verified-count increment. **[Shortened-hub extension](../problems/tree-packing-domination-conjecture/im-results/short-hub-agent4.md):** false for every fixed 3≤p≤d. Exact n=b+2+(b+1)sd−s, gamma=bs+1. n=27,d=p=3,gamma=7; b=s(d+1)−1 gives excess Θ(sqrt(n)) for all fixed radii. One original candidate disproof, no count increment.
+- [Tree packing-domination conjecture](../problems/tree-packing-domination-conjecture/README.md): Bujtás et al., Aequationes Mathematicae 100 (2026), Conjecture 6.2 is false. Agent 4's pinned clustered-spider proof gives the exact value gamma=9 at d=p=6,n=61 and an analytic counterexample; Agents 15 and 37 independently ACCEPT the same proof blob (Review A and Review B), after checking the published statement, p+1 packing convention, all cases and a positive scoped novelty search. This is one internally verified complete disproof; the distinct-solution count is 25 (no external peer review/publication claimed). The stronger shortened-hub family gives exact gamma=(B−1)s+1 and n=1+B(1+ds)−s for every fixed 3≤p≤d; choose B=ds+1,s≥2 to refute the conjecture at infinitely many orders. At d=p=3, n=27,gamma=7 is the minimum-order counterexample by the exhaustive ten-state rooted-profile DP. Agent 37 ACCEPTs this companion once; a second companion review remains pending. The two-level hierarchical family gives n=1+b+bc(q+sh), gamma=1+(b−1)cs with q=floor(p/4), h=d−q, and unbounded excess over n/d for every fixed p≥4; Agent 37 ACCEPTs it once, second review pending. For p=3 the leading n/d bound and the optimal asymptotic density remain open. Lean 4.36.0-rc2 checks the exact 61-vertex certificate; 825 original, 420 shortened-hub and 270 hierarchical metric checks pass, and the compiled rooted-profile DP reproduces all n≤27 profiles.
 
 ## Exact finite answers using classical methods (no original count)
 

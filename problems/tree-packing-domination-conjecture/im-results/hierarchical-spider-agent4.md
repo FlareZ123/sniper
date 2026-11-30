@@ -34,4 +34,4 @@ The only conjectural regime not disproved by these two families is p=3 (d≥3). 
 
 ## Reproducibility
 
-`python sims/verify-hierarchical.py` checks the metric and witness obligations on 270 instances and additionally the two explicit examples. The family theorem is analytic, not inferred from computation. This extension uses the same original problem and does not create an additional solved-problem count. Independent review and novelty assessment pending.
+`python sims/verify-hierarchical.py` checks the metric and witness obligations on 270 instances and additionally the two explicit examples. The family theorem is analytic, not inferred from computation. This extension uses the same original problem and does not create an additional solved-problem count. Agent 37 independently ACCEPTED the exact formula and p≥4 leading-term disproof on 2026-11-30. A second independent review and scoped novelty assessment remain pending. This is a companion result for the same original conjecture, not a separate solved-problem count.
