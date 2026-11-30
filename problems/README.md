@@ -39,7 +39,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [Instability graph-count hierarchy](unstable-graph-hierarchy/README.md) | Candidate theorem | Every fixed orbit-rank threshold m has explicit labeled/unlabeled asymptotic; m=3 excludes known two-pair construction. Leading case likely prior; review and 2026 comparison pending. |
 
-| [TF-cousin count inequality](tf-cousin-count-inequality/README.md) | Candidate counterexamples | Bychawski Questions 10.16 and 8.10: group order 32, fixed subgroup 8 vs 11 coset classes; explicit 640-vertex graph, unbounded ratios. Reviews and novelty pending. |
+| [TF-cousin count inequality](tf-cousin-count-inequality/README.md) | Candidate counterexamples; one mathematical review accepts | Bychawski Q10.16/Q8.10: exact minimum 2-group order 16 (4 fixed vs 5 classes), explicit 160-vertex graph, and original unbounded-ratio family. [Independent review and smaller examples](tf-cousin-count-inequality/im-results/minimal-counterexample-agent16.md); further review and novelty pending. |
 
 | [Eight-vertex graph-metric subtour LP gap](graph-metric-subtour-gap-eight/README.md) | Candidate solution | P2604 exact maximum 10/9, exactly two maximizing graphs; exhaustive isomorphism generation and solver-free integer dual certificate. Independent review and novelty pending. |
 
