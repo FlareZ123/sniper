@@ -32,6 +32,8 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 [Fractional root moments and near-linear branch complexity](im-results/branch-complexity-agent8.md) prove |B_p|=p^{1-o(1)} uniformly, with explicit lower bound ≫p/(2^omega(p)(log p)^22). For bounded omega(p), the branch density is bounded away from zero, independently of prime-power exponents; conversely it tends to zero exactly when omega(p) tends to infinity, by the upper bound |B_p|≤60p sqrt(product_{odd q|p}(q+1)/(2q)). Positive liminf of the density is equivalent to eventual boundedness of omega(p). The same manuscript improves the uniform mean liminf constant to 2√2/3 by integrating the early-hit estimate. [Exact local histogram checker](sims/branch-moment-histogram-agent8.py) corroborates 188 prime-power/parity cases and reports selected first-hit branch counts. The new bounds are analytic candidate refinements, not independently reviewed yet; the original problem remains open.
 
+[Sharp exponential branch dependence](im-results/sharp-branch-entropy-edge-agent8.md) resolves the exponential dependence left open in the preceding theorem: log(p/|B_p|)=ω(p) log 2+O(log(ω(p)+2)) uniformly, with a lower bound p/[2^ω(ω+2)^A] independent of prime-power exponents and upper O(p h(1+log(1/h))). The exact first-hit rectangle injection (J+1)(I−J+1)≤p localizes large indices to edge strips, where Burgess's character bound counts admissible discriminants; a size-biased root entropy estimate supplies the lower bound. [Exact C++ checker](sims/branch-entropy-edge-agent8.cpp) verifies the inequality on 720,930 residues. Polynomial correction and prime-power limiting densities remain open; review and priority pending.
+
 
 ## Profinite linear-scale spectrum and sharp high moments
 
@@ -39,7 +41,7 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 ## Remaining obligations
 
-[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, sharp dependence of branch complexity on omega(p) and prime-power limiting densities, and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
+[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, sharp polynomial correction to branch complexity and prime-power limiting densities, and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
 
 [Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
 \[
