@@ -1,13 +1,18 @@
-name: Replay a tracked Lean proof
+name: Replay tracked Lean proofs
 
 on:
   workflow_dispatch:
     inputs:
       source:
-        description: Exact tracked problem-local .lean path (see scripts/replay_lean.py --list)
-        required: true
+        description: Exact tracked problem-local .lean path (ignored if problem is set)
+        required: false
         type: string
         default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
+      problem:
+        description: Exact problem directory name; replay all its tracked Lean files (maximum 4)
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -18,15 +23,22 @@ jobs:
     timeout-minutes: 20
     env:
       LEAN_SOURCE: ${{ inputs.source }}
+      LEAN_PROBLEM: ${{ inputs.problem }}
       LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate exact tracked source before downloading Lean
+      - name: Validate bounded tracked sources before downloading Lean
         run: |
-          python3 scripts/replay_lean.py --list > "$RUNNER_TEMP/lean-sources.txt"
-          grep -Fxq -- "$LEAN_SOURCE" "$RUNNER_TEMP/lean-sources.txt"
+          if [[ -n "$LEAN_PROBLEM" ]]; then
+            python3 scripts/replay_lean.py --list --problem "$LEAN_PROBLEM" --max-files 4 > "$RUNNER_TEMP/lean-selected.txt"
+          else
+            python3 scripts/replay_lean.py --list > "$RUNNER_TEMP/lean-sources.txt"
+            test -n "$LEAN_SOURCE"
+            grep -Fxq -- "$LEAN_SOURCE" "$RUNNER_TEMP/lean-sources.txt"
+            printf '%s\n' "$LEAN_SOURCE" > "$RUNNER_TEMP/lean-selected.txt"
+          fi
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -35,9 +47,10 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Replay selected source (120-second proof timeout)
+      - name: Replay selected sources (120-second timeout per proof)
         run: |
-          python3 scripts/replay_lean.py --expect-version "$LEAN_VERSION" --timeout 120 --out "$RUNNER_TEMP/lean-replay" -- "$LEAN_SOURCE"
+          mapfile -t selected < "$RUNNER_TEMP/lean-selected.txt"
+          python3 scripts/replay_lean.py --expect-version "$LEAN_VERSION" --timeout 120 --max-files 4 --out "$RUNNER_TEMP/lean-replay" -- "${selected[@]}"
       - name: Preserve replay manifest and diagnostics even on proof failure
         if: always()
         uses: actions/upload-artifact@v4
