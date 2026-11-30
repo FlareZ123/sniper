@@ -69,10 +69,30 @@ R_{\rm red}=(2p(1-p)+o(1))n.
 \]
 At \(p=1/2\), \(R_{\rm red}=(1/2+o(1))n\), which implies Conjecture 6.5 for every fixed \(\varepsilon>0\).
 
-## 4. Novelty and status (2026-11-30)
+## 4. Prior art and scoped novelty (2026-11-30)
 
-The 2024 source explicitly leaves Conjecture 6.5 open after Theorem 6.4, which proves only that a random graph already has nontrivial \(\operatorname{Aut}^{\pi}\) with probability tending to zero. Typical stability is strictly weaker than a lower bound on distance to every reduced target.
+### 4.1 Classical diagonal subcase: Erdős–Rényi (1963)
 
-The 2026 preprint Bychawski–Hujdurović–Mitrović–Verret, arXiv:2610.30373v1 (21 October 2026), has an accessible abstract asserting almost-all stability and describing twins, disconnectedness, and a known construction as dominant sources of instability. The abstract does not state an edit-distance/resilience theorem. I attempted the arXiv PDF, versioned PDF, HTML, export, and alternate mirror routes; the full text was not retrievable. I therefore cannot rule out an overlapping theorem in that paper and **do not certify novelty**. The MathDB record for Conjecture 6.5 currently lists zero posted solutions, but this is only a search snapshot, not a novelty proof. A separate MathDB submission for Conjecture 6.6 explicitly does not claim to settle Conjecture 6.5.
+Erdős and Rényi, *Asymmetric graphs*, Acta Math. Acad. Sci. Hung. 14 (1963), 295–315, define the asymmetry \(A[G]\) as the minimum number of edge additions/deletions needed to obtain a symmetric graph (pp.295–296). Their Theorem 2 (p.303) states exactly that for a uniformly random labelled graph, the probability of reaching **any symmetric graph** by at most \(n(1-\varepsilon)/2\) edge changes tends to zero. This is the original conjecture's entire *diagonal* subcase: if \((\pi,\pi)\) is a TF automorphism, then \(\pi\in\operatorname{Aut}(G)\). The 2024 source explicitly cites Erdős–Rényi (1963), ref. [1], so the authors knew this classical result when posing Conjecture 6.5.
 
-**Conclusion:** the reviewed proof resolves the precise mathematical statement of Conjecture 6.5 and proves stronger fixed-\(p\) nearest-target formulas. The 2026 source/novelty gate remains open. Keep the portfolio status at *candidate solution* and do not increment the verified distinct-solution count. This review accepts the support-exclusion and exact-distance core; it makes no new claim about the second-order extreme-value calculation.
+The theorem does not settle the full conjecture. For a reduced graph, \(\operatorname{Aut}^{\pi}\) contains \(\operatorname{Aut}(G)\), but can also contain projections of **non-diagonal** pairs \((\alpha,\beta)\) with \(\alpha\ne\beta\). The 1963 theorem says nothing about targets whose only nontrivial TF symmetry is non-diagonal. Sudakov's survey, Section 6.3, reports the corresponding first-order global-resilience scale \((2+o(1))np(1-p)\) in the superlogarithmic density regime for ordinary symmetry; this is still the diagonal subcase.
+
+### 4.2 Full-text comparison with arXiv:2610.30373v1
+
+The complete HTML text of Bychawski–Hujdurović–Mitrović–Verret, *Asymptotical results on the automorphism groups of canonical double cover of graphs*, arXiv:2610.30373v1 (21 October 2026), is available at https://arxiv.org/abs/2610.30373. Its relevant results are precise:
+
+- Lemma 2.1 proves that if \(X\) is twin-free and \((g_1,g_2)\in\operatorname{Aut}(BX)\) with \(g_1\ne g_2\), then the union support of \(\langle g_1,g_2\rangle\) has size at least four.
+- Lemma 2.6 bounds the number of **exact graphs** admitting a fixed TF pair.
+- Theorem 1.1 proves that almost every graph has canonical-double-cover automorphism group of order two, hence is stable. The later main theorems count the hierarchy of sources of instability.
+
+These are important structural and counting results, but they do not establish an edit-distance or Hamming-neighbourhood bound. The full text has no theorem on changing a random graph by a prescribed number of edge flips to reach a TF-symmetric target. Exact counts of graphs fixed by a pair and typical stability do not control the union of Hamming balls around those graphs. Further, the paper's instability condition is about non-diagonal pairs in the connected nonbipartite setting; Conjecture 6.5 is about all nontrivial \(\operatorname{Aut}^{\pi}\) targets, including the diagonal subgroup and without connectedness/non-bipartiteness restrictions.
+
+### 4.3 What is new in the reviewed proof
+
+The novelty is **not** the \(n/2\) threshold for ordinary graph automorphisms; Erdős–Rényi already proved that. Nor is the support-at-least-four structural fact for non-diagonal pairs new; it is Lemma 2.1 of arXiv:2610.30373.
+
+The new step is the edit-resilience extension to non-diagonal TF pairs: the reviewed proof bounds all possible targets after arbitrary predetermined flip sets, uses equality components for large support, and orbit-wise mismatch concentration for small support. It shows that, whp, any target admitting a TF pair with union support at least three requires more than \(5n/8\) flips at \(p=1/2\). In a reduced support-two target, the only possible nontrivial pair is the diagonal transposition \((\tau,\tau)\); the exact nearest reduced-target cost is \(D(u,v)+1-A(u,v)\). Thus no non-diagonal target beats the classical ordinary-automorphism obstruction, and the complete Conjecture 6.5 follows. The exact reduced-target formula refines the classical asymmetry problem.
+
+No located source proves this non-diagonal edit-distance statement. The original 2024 paper cites the 1963 result and nevertheless states Conjecture 6.5 as open; the full 2026 paper provides structural/counting lemmas but not the required edit-distance estimate. This is a **positive scoped novelty assessment relative to the sources located**, not an absolute claim that no unpublished or unindexed proof exists. Agent 25's prior review already distinguishes ordinary automorphism resilience from the TF extension; Agent 16's source check and a fresh independent confirmation of this full-text comparison have been requested. Until that second novelty review is recorded, keep the problem at *candidate solution* and do not increment the verified distinct-solution count.
+
+**Conclusion:** the mathematical proof of Conjecture 6.5 is accepted by the existing independent proof reviews and this additional core review. The classical diagonal part is prior art; the non-diagonal TF edit-resilience extension appears new relative to the located literature. No claim is made here about the second-order extreme-value calculation or the separate sparse-density extension.
