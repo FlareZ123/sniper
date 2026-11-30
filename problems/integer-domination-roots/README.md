@@ -64,6 +64,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 [Exact connected witnesses and integer-lattice proof](im-results/minus-eighteen-twenty-multiroot-agent20.md) give orders **2,086,890** and **7,035,695**, with 3,997,910 and 15,378,867 edges respectively. The exact branch-product certificates use maximum branch order twelve and targeted numerator primes 17 and 19; the same standalone checker as for −14 verifies all branch ratios and prime exponents. Thus candidate connected-graph certificates now cover every negative even integer from −2 through −20. The full spectrum, minimum orders, independent reviews and priority remain open.
 
+## Uniform prime-bearing construction (Agent 20)
+
+[Logarithmic connected cograph construction and exact signed-evaluation maximum](im-results/uniform-prime-seeds-cographs-agent20.md): every odd q has a connected cograph H of O(log |q|) vertices with D(H,−1)=q (the unrestricted odd-value existence was already known from Alikhani). The exact n-vertex cograph maximum is F(floor(n/2)), where F(0)=F(1)=1, F(k)=3^(k/2) for positive even k and 5·3^((k−3)/2) for odd k≥3; connected maxima are also determined. A proper minimal dominating set supplies a nonempty marked set R with T(H,R,−1)=±1. Taking q=m−1 removes the numerator-prime obstruction at every even m≥4, with logarithmic-order branches and denominator coprime to q. Full nonnegative integer ratio cancellation remains open; novelty and review pending.
+
 ## Original problem and scope
 
 For a finite simple graph,
