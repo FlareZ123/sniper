@@ -69,7 +69,7 @@ The exception at rank five costs e=F(5)-w, with
 
     0<=e<=2q-A=floor(q/2).
 
-For q even this follows from F(5)=11q/2, and for q odd F(5)=(11q-1)/2. Direct substitution with the ceiling in w yields the inequality; even_exception in RootedGirthArithmetic.lean proves it for all q>=3. First prove L>=F(r) for W-free connected metric multigraphs by induction on rank then size. Then use the same induction allowing the one exceptional rank-five value w; rank-five graphs containing W have already been handled by the subdivision bound. The following calculations pay for the exception wherever it appears; set e=0 for the W-free proof.
+For q even this follows from F(5)=11q/2, and for q odd F(5)=(11q+1)/2. Direct substitution with the ceiling in w yields the inequality; even_exception in RootedGirthArithmetic.lean proves it for all q>=3. First prove L>=F(r) for W-free connected metric multigraphs by induction on rank then size. Then use the same induction allowing the one exceptional rank-five value w; rank-five graphs containing W have already been handled by the subdivision bound. The following calculations pay for the exception wherever it appears; set e=0 for the W-free proof.
 
 At rank one a cycle costs >=2q. At rank two either two edge-disjoint cycles or a theta exist, giving length >=3q=F(2). Delete leaves and suppress degree-two vertices without changing rank or girth. Deleting a loop decreases rank by one at cost >=2q; deleting the longer edge of two parallel edges does so at cost >=q. The increments in F alternate q (even to odd) and A-q (odd to even), both <=q. If the smaller rank is five, the increment is A-q and the parallel-edge surplus is 2q-A>=e. Thus a counterexample has simple minimum-degree-three core.
 
