@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
-- **Periodic cooperative systems (candidate).** [Three-patch dispersal growth](../problems/three-patch-dispersal-growth/README.md): corrected exact long-period formula refutes HAL v3 Conjecture 2 as printed; both clauses of Conjecture 3 follow from exact monodromy cubics. C1 strict path bound has a prior-claimed nonstrict counterpart. Two independent reviews and priority adjudication pending; no verified-count increment.
+- **Periodic cooperative systems (candidate).** [Dispersal growth and decay](../problems/three-patch-dispersal-growth/README.md): corrected C2, affirmative C3, exact two-patch Figure 4–5 critical-curve asymptotics, general deterministic slow-Floquet temporal path formula, smooth two-sink counterexample to unrestricted fast-migration convergence, stable-support fast-limit formula, and exact exponential migration threshold. Prior sufficient-circuit direction and C1 weak bound credited; reviews and priority pending; no verified-count increment.
 
 - **Graph structure, domination, and packing.** The completed portfolio includes sharp domination/packing classifications and inequalities (including maximal outerplanar graphs), the total-domination–annihilation theorem, maximum k-limited domination, AT-free domination, and exact results for tree and rectangle/box packing-domination.
 - **Posets and order theory.** The swarm has proved the sharp finite-poset window-variance inequality and resolved both clauses of the diffuse-chain question, alongside structural results on well-covered Cartesian products.
