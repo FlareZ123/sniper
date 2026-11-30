@@ -121,24 +121,20 @@ If a!=b, absence of Type II applied to u->a and b->v forces b->a. But then the C
 
 If a=b, every H-internal arc must either end at a or start at a: for any active C arc u->v, Type I would otherwise be available, since u's only cross out-neighbor and v's only cross in-neighbor are both a. For z in H\{a}, suppose exactly one of a->z,z->a is present. If a->z is present alone, balance at z forces some cross arc z->w with w in C. Such w cannot be active, since every active C vertex receives its unique cross in-arc from a. Pair this z->w with any active C arc u->a: the Type II additions u->w and z->a are both absent. The case z->a present alone is symmetric, using a cross arc w->z and an active arc a->v. Hence every H edge incident to a occurs in a reciprocal pair, so m_H is even, contradiction.
 
-### Step 3: Exactly one exceptional vertex exists
+### Step 3: Exactly one exceptional vertex exists — unresolved
 
-Suppose b is the unique H vertex with H-internal outdegree at least two, and no H vertex has H-internal indegree at least two. For every C arc u->v, b->v.
+Suppose b is the unique H vertex with H-internal outdegree at least two, and no H vertex has H-internal indegree at least two. For every C arc u->v, the branching bound gives b->v.
 
-Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (because it has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. The C-internal digraph is therefore a union of directed cycles: every vertex in T has one in- and one out-arc, and no arc can enter T from outside without giving its head a second internal in-arc. Since m_C is odd, |T|>=3.
+Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (it already has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. The C-internal digraph is a union of directed cycles: every vertex in T has one in- and one out-arc, and a path entering such a cycle from outside would give its entry vertex a second internal in-arc. Since m_C is odd, |T|>=3.
 
 Balance at b gives
 \[
 |\{u\in C:u\to b\}|-|\{u\in C:b\to u\}|
 =h_H^+(b)-h_H^-(b)\ge1.
 \]
-So there is a C->H arc u->b for which b->u is absent. Since p(u)>=1 and d_u<=2, c^+(u)<=1. If p(u)=2, then c^+(u)=0. The vertex u cannot lie in T, since every vertex of T has q=1; hence c^-(u)=0 and balance gives q(u)=2. Its two distinct H cross in-neighbors y_1,y_2 are both different from b. Choose any v in T. Since u has no C-outneighbor, absence of Type II for u->b and y_i->v forces y_i->b for both i, contradicting h_H^-(b)<=1. Thus p(u)=1; even cross degree gives q(u)=1. Write y->u for its unique cross in-arc. Since b->u is absent, y!=b. Choose v in T not among the at most one C-outneighbor of u. Absence of Type II for u->b and y->v forces y->b. This is the unique H-in-arc into b.
+So there is a C->H arc u->b for which b->u is absent. This is a useful restriction, but it does not yet yield a switch. In particular, if y->u is a cross in-arc to u, one cannot apply Type II to u->b and y->u: that would create the forbidden loop u->u. Nor does y->u imply y->v for v in T. The earlier attempted argument that forced y->b from such a pair was invalid and has been withdrawn.
 
-For any C arc u'->v', its head v' lies in T and has unique cross in-neighbor b, so y->v' is absent. Absence of Type I for u'->v' and y->b therefore forces u'->b. Thus every vertex in T sends to b, and each also receives from b; in particular each t in T has its unique cross out-neighbor equal to b.
-
-Now b has at least two distinct H-outneighbors. Choose x with b->x and x!=y. We show x has no outgoing arc. It cannot have an H arc x->z with z!=b: for any C arc t->v with t,v in T, t->z is absent (t's unique cross out-neighbor is b) and x->v is absent (v's unique cross in-neighbor is b), so this would be Type I. It also cannot have x->b, because y is the unique H-in-neighbor of b. Finally, it cannot have a cross arc x->w to C: choose t in T with t->w absent (each t has exactly one C out-neighbor and |T|>=3); then t->b and x->w would give Type II, since x->b is absent. Thus x has outdegree zero, while b->x gives it positive indegree, contradicting balance.
-
-The case of exactly one H-internal high-indegree vertex follows by transposing all arcs.
+The symmetric case with exactly one H-internal high-indegree vertex is likewise unresolved. This is now the principal proof obligation for the dichotomy. The both-exceptional case (Step 2) and the no-exceptional case (Step 4) remain valid partial reductions, but they do not cover this case.
 
 ### Step 4: Neither exceptional vertex exists
 
