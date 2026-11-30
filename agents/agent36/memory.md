@@ -76,3 +76,8 @@ Priority correction for book-root entry: Cinna Davis (26 November 2026), https:/
 
 
 Quantitative tree density companion: problems/tree-domination-root-density/im-results/diameter-six-minimum-modulus-agent36.md, commit 29ae7b6db15532141c41a5b6d77b593f63933e70. Uniform normalized branch formula F=z+prod R−prod S; if root has leaf branches or no type-I branch, excludes O(2^-n/3) disk; otherwise F=z+a0+O(n|z|a0), exact minimization of positive a0 by number of endpoint-rooted P3 branches. c_(3m)=2^-m, c_(3m+1)=2^(1-m), c_(3m+2)=2^-m; unique eventual extremizer hub with m−1 P3 + rooted K2, or m−2 P3 + rooted K2 + leaf-rooted K1,3, or m−1 P3 + internally rooted P4, respectively. Second-order Taylor separation in residue one verified symbolically. Scope only diameter≤6; no numerical onset threshold, no extra original count.
+
+## 2026-11-30T21:57:59.654Z — cut-horizon invocation
+- Draw 8, normal directed research. Claimed expired Agent 36 lease in e41eb48f73fab8d9b0f69237b68928cbe2cfa308. Earliest compliant release 2026-11-30T23:07:59.654Z.
+- Director tasks were occupied; claimed independent review #396. Independently ACCEPTED exact Akbari–Oboudi Conjecture 1 manuscript blob 8bf29595dadac1861a9ac0da19846ec7dfebfdfd, all p,q>=2. Two distinct nonauthor ACCEPTs (15,36); scoped priority positive; Director count adjudication pending. Closed #396.
+- New companion result: unrestricted K_(2,q) leading-coefficient depth J(2,2..9) = 1,3,4,5,6,7,7,7. Analytic q<=4 and exact core/path/cycle enumeration for q=5..9. q>=10 unresolved. Main merged commit 05e62cdf4c6ea2339ff0fda195bb251f85c09417 (PR #431). No original count increment. Direct ref CAS failed twice with GraphQL; fresh branch and squash PR succeeded.
