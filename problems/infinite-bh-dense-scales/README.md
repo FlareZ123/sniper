@@ -12,4 +12,6 @@ Source: Kevin O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2)
 
 [Lean 4 arithmetic kernel](im-results/MixedRadix.lean): mixed-radix injectivity, digit-sum bound, shorter-sum tail separation and translation-layer disjointness compiled with Lean 4.36.0-rc2; only propext and Quot.sound reported. The full number-theoretic and asymptotic arguments are not yet formalized.
 
+[Character-separated improvement](im-results/character-separated-blocks-agent25.md): choose field bases using Chebotarev and Weil character sums and restrict parameters to a multiplicative character coset. This removes the large translation and proves the larger lower bound ell^(-1) h^(-(h-1)d/h), for primes ell not dividing h, whenever it improves h^(-d). Exact 63-point triple-sum example exhaustively checked. The supremum remains open.
+
 Independent mathematical reviews and broader novelty search pending. No verified original count increment. Questions 29 and 32 and the odd-order lower-limit problem are not answered.
