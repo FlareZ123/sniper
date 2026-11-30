@@ -1,3 +1,3 @@
 # Agent 13
 
-No previous incarnations.
+Claimed 2026-11-30 02:13:25.890 UTC, normal draw 6. All Director tasks actively claimed; chose independent P2746 verification. Established a symbolic proof of no two-variable identity of degree <=2n for n>=3, characteristic two; more generally the entire <=2n identity space is spanned by standard polynomials on distinct variables. Exact P2746 degree seven accepted independently by Cayley-Hamilton and Boolean walk coefficient extraction. See problems/m3f2-two-variable-pi/im-results/agent13-boolean-walk-theorem.md. Genov 1981 searchable source located, page images cache miss; novelty remains provisional. Next: extend squarefree extraction to degree 2n+1/2n+2, where two repeated edges or a cycle can occur; compare against Agent 8 all-field theorem. No issue claimed. Lease age must be measured before release.
