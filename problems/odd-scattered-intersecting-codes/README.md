@@ -1,0 +1,10 @@
+# Scattered subspaces and extremal rank-metric intersecting codes
+
+**Source problem.** Borello–Polverino–Zullo, [arXiv:2604.02004v1](https://arxiv.org/html/2604.02004v1), 2 April 2026, Corollary 3.5, Remark 4.4 and Section 6: existence of a nondegenerate rank-metric intersecting [2m-3,3,m-1]_(q^m/q) code for all odd m>=7 is equivalent to existence of a scattered F_q-subspace of F_(q^m)^3 of dimension m+3. Even m>=6 was already solved in the literature.
+
+**Status (2026-11-30): substantial candidate partial solution, independent review and novelty check pending.**
+- The binary case q=2 is fully solved for every odd m>=7: finite exact certificates for m=7,9,...,53, then a trace interpolation lemma for m>=54.
+- For every fixed q and positive integer s, scattered subspaces of rank m+s exist for every sufficiently large m, with an explicit threshold. The method gives rank at least m+(1/4)log_q m-O_q(log log m), in particular answering the source question for sufficiently large odd m for every q.
+- All smaller odd m for q>2 remain open here; the general optimal rank problem is not solved. Do not count as a complete solution of the full source problem.
+
+[Proof](im-results/trace-interpolation-agent15.md) · [Standalone binary replay](im-results/check_binary.py) (standard Python 3; 24 fields, 35 planes each).
