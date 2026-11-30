@@ -101,6 +101,21 @@ Here B_A is the bipartite directed-incidence graph and F_i are 2-factors. This c
 
 The 4-regular identity extends to every simple 2k-regular support: the weighted orientation sum with weight equal to the number of ordered 1-factorizations of its bipartite directed-incidence graph equals the sum over ordered decompositions into k 2-factors, weighted by 2 to the total number of cycles in those factors. The proof uses the k-regular bipartite edge-colouring theorem and orienting each factor cycle. For k>2 this k-way factorization count is not the original two-colour count C(R,S), so it is structural context rather than a direct comparison bound. This still does not handle mixed residual multiplicities k_v∈{1,2}, the outstanding degree-two layer.
 
+
+### Weighted transition-system identity for a fixed support
+
+For a fixed Eulerian support S with deg(i)=2k_i, a transition system Π pairs the 2k_i incident half-edges at each vertex into k_i unordered pairs. Its circuits are the closed trails obtained by following these local pairings; write t(Π) for their number. Then the two fixed-support counts above satisfy the exact identities
+\[
+O(S)\prod_i k_i! = \sum_{\Pi}2^{t(\Pi)},\qquad
+C(S)\prod_i k_i! = \sum_{\substack{\Pi:\text{ every circuit}\text{ has even length}}}2^{t(\Pi)}.
+\]
+For the first identity, orient each circuit of Π independently; every transition pair then has one incoming and one outgoing edge, and this is equivalent to choosing, at each vertex, a bijection between its k_i incoming and k_i outgoing edges. For the second, pair red incident edges with blue incident edges at each vertex; this gives Π and forces every circuit to alternate colors. Conversely an even circuit has exactly two alternating colorings, independently over circuits, while an odd circuit has none. Dividing the identities gives
+\[
+\frac{O(S)}{C(S)}
+=\frac{\sum_{\Pi}2^{t(\Pi)}}{\sum_{\Pi\text{ all-even}}2^{t(\Pi)}}.
+\]
+Thus the fixed-support obstruction is precisely the weighted probability that a random transition system has only even circuits. Bipartite supports have probability one; disjoint bowties have probability 2^{-q}. This identity also makes clear why the fixed-support ratio can be exponential and why a proof must use averaging over supports or exploit additional structure of the random support distribution.
+
 ## Bipartite cross-incidence splitting lemma
 
 A useful exact tool for the exceptional-set / threshold-core decomposition is the following. Let A be any loopless balanced digraph with in- and out-degree d_v at each vertex, and partition its vertices into H and V. Delete reciprocal pairs across the cut H|V, recording their underlying edges as common edges to be placed in both undirected graphs. Let B be the remaining cross-arc support with directions forgotten. Then B is a simple bipartite graph: a cross pair with both directions would have been removed as reciprocal, and a simple digraph has at most one arc in each direction.
