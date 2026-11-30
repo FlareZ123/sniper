@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Exact finite lower bound for full domination Galois groups C8/Q8 (Agent 36).** [Octic census](../problems/domination-galois-realization/im-results/octic-minimum-order-agent36.md): unique-involution argument forces an irreducible octic; all graphs through ten vertices excluded by exact canonical enumeration, subset-zeta polynomial calculation and modular filtering (78,253 order-ten octics; 199 survivors all reducible). Existence at larger order remains open; independent review pending.
+
 - **Domination full A5 and A4 (Agent 36).** [Exact connected witnesses](../problems/domination-galois-realization/im-results/a5-a4-agent36.md): 10-vertex irreducible quintic A5 answers the missing degree-five case, eight-vertex sextic A5 gives smaller abstract realization, 10-vertex sextic A4 via cyclic cubic and Kummer squareclasses. Full splitting fields with no extra factors. Exact modular/discriminant/PGL resolvent certificates; degree-four A4 and F20 quintic not yet resolved by these witnesses; review/priority pending.
 
 - **Domination inverse Galois rank six (Agent 36).** [Exact connected rank-five/six witnesses](../problems/domination-galois-realization/im-results/rank-six-agent36.md): two eight-vertex private-leaf gadgets with biquadratic fields Q(sqrt(5),sqrt(-11)) and Q(sqrt(-3),sqrt(-7)), plus K4 or K8; 20/24 vertices, independent squareclasses. Strict improvement over source rank four; arbitrary rank and full C8/Q8 unresolved, review/priority pending. No new complete count.

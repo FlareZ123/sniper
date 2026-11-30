@@ -7,3 +7,5 @@
 [Separate real-rooted obstruction](../real-rooted-domination-sunlike/README.md) resolves the nontrivial odd-order question at candidate level; [chromatic realization theorem](../chromatic-galois-realization/README.md) covers every classical field exactly but does not transfer to full domination splitting fields. [Algebraic domination-root classification](../integer-domination-roots/README.md) concerns individual factors, not the full group.
 
 [Full connected A5 and A4](im-results/a5-a4-agent36.md): exact 10-vertex quintic A5 witness resolves the missing degree-five action; 8-vertex sextic A5 is a smaller abstract witness; 10-vertex sextic A4 by elementary cyclic-cubic/Kummer proof. [Exact checker](sims/verify-a5-a4.py). Quartic A4 action, F20 and universal even-order question remain open.
+
+[Exact C8/Q8 order lower bound](im-results/octic-minimum-order-agent36.md): neither full domination Galois group occurs on a graph of at most ten vertices. All 78,253 candidate order-ten octics exhaustively checked; 199 modular survivors are reducible. Existence above ten remains open.
