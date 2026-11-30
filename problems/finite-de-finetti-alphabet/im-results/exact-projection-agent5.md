@@ -84,6 +84,25 @@ To justify the error, two distinct pair events either share a position and speci
 
 By Theorem 1 this lower bound holds for the best mixture too. The upper bound above is asymptotic to (c-1)k^2/(2N^2). This proves the exact leading constant.
 
+## Exact minimax population for sample size two
+
+For k=2 the sampling divergence is explicitly
+
+    D(H_A||B_A)=log(N/(N-1))
+          + [sum_i g(A_i)]/[N*(N-1)],
+    g(x)=x*(x-1)*log(1-1/x) for x>1, g(1)=0.
+
+This follows by separating same-color and different-color pairs. The function g is continuous at 1 and strictly convex on (1,infinity), since
+
+    g''(x)=2 log(1-1/x)+(2x-1)/(x*(x-1))>0.
+
+Indeed -log(1-1/x)=integral_(x-1)^x 1/u du, strictly below the trapezoidal average (1/(x-1)+1/x)/2 by strict convexity of 1/u. With positive multiplicities of fixed number c, convexity implies the largest sum of g occurs at (N-c+1,1,...,1), by moving one unit at a time from a smaller non-singleton to a larger one. Allowing zero multiplicities cannot improve on using c positive colors when c<=N: splitting an A>=2 color into A-1 and 1 replaces g(A) by g(A-1)+g(1), which is larger, since g'(x)=(2x-1)log(1-1/x)+1<0. The latter follows e.g. from Jensen for the integral of 1/u, which is at least 1/(x-1/2). Hence for N>=c>=2,
+
+    W(N,2,c)=log(N/(N-1))
+              + g(N-c+1)/[N*(N-1)].
+
+This is an exact finite consequence of the minimax equality, not an additional original problem count.
+
 ## Scope
 
 The original Johnson–Gavalakis–Kontoyiannis question, whether the linear alphabet dependence in an optimal-order k²/N² finite de Finetti entropy bound is necessary even with arbitrary mixing, is answered affirmatively, with the sharp leading coefficient. The elementary-symmetric-polynomial proof applies to all fixed types, not just the balanced construction of the previous note. The intended monotonicity is proved for fixed types, but not arbitrary exchangeable mixtures. Source: J. Appl. Probab. 62 (2025), 1578–1593, DOI 10.1017/jpr.2025.27, §1.3 immediately after (19), and (6),(7),(18), https://doi.org/10.1017/jpr.2025.27. Independent reviews and scoped priority assessment remain pending.
