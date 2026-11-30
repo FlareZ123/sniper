@@ -67,7 +67,7 @@ def exhaustive_2regular_n6():
             if m_c % 2 == 0:
                 continue
             b = cross_degrees(E, C, H, n)
-            if any(b[v] % 2 for v in range(n)):
+            if any(b[v] % 2 for v in C):
                 continue
             eligible += 1
             assert internal_switch(E, C, H) is not None, (sorted(E), b)
