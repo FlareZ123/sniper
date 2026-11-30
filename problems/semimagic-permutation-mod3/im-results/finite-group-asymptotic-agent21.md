@@ -23,7 +23,7 @@ and n-1 can be replaced by n whenever n annihilates G. Therefore, for every fixe
 ```
 D_G(n) = 2(1-1/q)n + O_G(1).
 ```
-The leading coefficient depends only on the group order, not its exponent or invariant factors. The support-sensitive upper bound and the explicit O(q log q) additive term hold uniformly. For cyclic q=3 this recovers the optimal 4/3 leading coefficient of [the ternary theorem](signed-rounding-agent50.md), but not its sharper finite constants.
+The leading coefficient depends only on the group order, not its exponent or invariant factors. The support-sensitive upper bound and the explicit O(q log q) additive term hold uniformly. Section 5 strengthens the uniform error to O(q), indeed (16+o(1))q, using a small palette of triples. For cyclic q=3 this recovers the optimal 4/3 leading coefficient of [the ternary theorem](signed-rounding-agent50.md), but not its sharper finite constants.
 
 ## 1. One-sided pair-choice discrepancy
 
@@ -89,6 +89,70 @@ Consider any representation by K nonzero-coefficient permutation terms. Every te
 K >= (q-1)(2N-K),  so K >= ceil(2(q-1)N/q).
 ```
 This proves the sharp leading coefficient and works for composite moduli and noncyclic groups without any assumption about coefficient invertibility.
+
+## 5. Improved uniform additive bound O(q), via a small palette of triples
+
+The preceding deterministic two-choice bound has additive O(q log q). A second construction improves this to
+```
+beta_G(A) <= 2(1-1/q)d(A) + 264 q
+```
+uniformly in all n and all finite abelian groups of order q. In fact, as q tends to infinity the additive term can be taken to be (16+o(1))q, uniformly in the group and the matrix. The palette existence proof is probabilistic; a successful palette is finitely checkable and can be found by exhaustive search or sampling. The remaining rounding and decomposition steps are deterministic.
+
+### Small palette lemma
+
+For q>=2^32, put p=q^(-1/4), mu=p^2 q=q^(1/2), epsilon=q^(-1/8). There exists S subset G with
+```
+q^(3/4)/2 <= |S| <= 2 q^(3/4)
+```
+such that for every a in G, the uniform distribution on ordered triples of *pairwise distinct* elements of S summing to a has each coordinate marginal at most (1+4 epsilon)/|S| for every color in S. In particular every a has such a triple.
+
+To prove this choose S by independently including each element with probability p. For t in G let f_t be the number of solutions 2x=t in G, and K_t the number of ordered pairs of distinct elements of S summing to t. The involution x -> t-x partitions the nonfixed elements into disjoint two-cycles; K_t/2 is a sum of independent Bernoulli(p^2) variables, with expectation p^2(q-f_t)/2.
+
+For a sum Z of independent Bernoulli variables of mean lambda, the elementary exponential bound
+```
+Pr(|Z-lambda|>=u) <= 2 exp(-u^2/(4(lambda+u)))
+```
+follows from E exp(v(Z-lambda))<=exp(lambda(exp(v)-1-v)), using exp(v)-1-v<=v^2 for |v|<=1 and v=+/-u/(2(lambda+u)). Applying this to K_t/2 with u=epsilon mu/2 and lambda<=mu/2 gives
+```
+Pr(|K_t-p^2(q-f_t)|>=epsilon mu)
+ <= 2 exp(-epsilon^2 mu/(8(1+epsilon)))
+ <= 2 exp(-q^(1/4)/9).
+```
+For q>=2^32, q^(1/4)/9>=log(8q) (check at 2^32 and compare derivatives in log q). Hence the union of all q bad pair-count events has probability <=1/4. The same Bernoulli bound for |S| of mean q^(3/4), at deviation q^(3/4)/2, gives failure probability <=2 exp(-q^(3/4)/24)<1/4 for the desired size interval. Thus there is an S obeying all pair-count and size bounds.
+
+For fixed a and b in S, the number K_{a,b} of ordered choices of the other two distinct colors, neither equal to b, is at most K_{a-b} and at least K_{a-b}-2 (only the two possible ordered pairs containing b are removed). In particular K_{a,b}<=(1+epsilon)mu. The number of ordered pairwise-distinct triples summing to a is N_a=sum_{b in S} K_{a,b}. For any t, f_t is either zero or |ker(2:G->G)|, and the number of t with nonzero f_t is q/|ker(2:G->G)|. Thus sum_{b in S} f_{a-b}<=q, even in groups of exponent two. Consequently
+```
+N_a >= |S| (1-epsilon)mu - mu - 2|S|
+    >= |S| mu (1-2 epsilon).
+```
+The second inequality uses 1/|S|+2/mu<=epsilon for q>=2^32. In the uniform triple distribution the first-coordinate marginal at b is K_{a,b}/N_a, bounded by (1+epsilon)/(|S|(1-2epsilon)) <= (1+4epsilon)/|S| since epsilon<=1/16. Symmetry gives the same bound at the other two coordinates. This proves the lemma without restrictions on the group's torsion.
+
+### Triple rounding and sparse correction
+
+The rounding proof in Section 1 works with any finite collection of choices per token, and any fractional initial weights summing to one, provided each choice contributes the same total nonnegative weight W to the degree equalities. Replace four by W throughout its nullspace/drop argument: the strict one-sided upward discrepancy is <W. For ordered triples W=6.
+
+Given a semi-magic matrix C of support degree e, create an e-regular token graph as in Section 2. At every token labelled a use the uniform distribution on the pairwise-distinct triples of S summing to a. Initially every color degree is at most
+```
+M = 3(1+4epsilon)e/|S|.
+```
+After rounding all color degrees are <M+6. Regularize every color class (including zero if present) to L'=ceil(M)+5. The total filler degree at every line is R'=|S|L'-3e, with
+```
+0 <= R' < 12 epsilon e + 6|S|.
+```
+Decompose the classes into <=|S|L'=3e+R' permutation terms with nonzero coefficients after omitting zero. As before this represents C plus a semi-magic error of support degree <=R'. Correct that error by Section 3, at cost <=1+2(R'+1)log_2 q. Thus
+```
+beta_G(C) <= 3e + R' + 1 + 2(R'+1)log_2 q.
+```
+
+Now use the original pair stage (Sections 1-2) on A, paying <2(1-1/q)d(A)+4(q-1) terms and leaving E of support e<=4q-1. Apply the triple bound to E. Here
+```
+R' <= 48 q^(7/8) + 12 q^(3/4).
+```
+The correction cost beyond 3e is O(q^(7/8)log q)=o(q), so altogether
+```
+beta_G(A) <= 2(1-1/q)d(A) + 16q + O(q^(7/8)log q).
+```
+All constants are absolute. For an explicit uniform bound, let x=log_2 q>=32. Both x*2^(-x/8) and x*2^(-x/4) decrease on this range, and are at most 2 and 1/8 respectively. Thus 2R'log_2 q<=195q; also R'<=4q and 1+2log_2 q<=q. Including 3e<=12q and the initial pair overhead <=4q proves an additive bound <=216q for q>=2^32. For q<2^32 the original bound 4(q-1)+1+8q log_2 q is <261q. The displayed uniform 264q bound follows. Together with Section 4 this gives D_G(n)=2(1-1/q)n+O(q) for n>=q (and the upper bound for all n).
 
 ## Source and novelty scope
 
