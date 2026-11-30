@@ -16,3 +16,5 @@ Sparse expectation follow-up: [critical-window theorem](../../problems/random-tf
 [Asymmetric instability count](../../problems/unstable-graph-hierarchy/im-results/asymmetric-unstable-count-agent5.md): fixed-point-free coordinate swap implies T abelian odd and pairs inverse. Prime-order minimal rank8 has four triples; Q=diamond/K4, residue labels inconsistent reflection system. Count coefficient (5/12)2^36, probability n^12 2^-8n times coefficient, typical T=C3. Prior min order12 known 2019; asymptotic review/novelty pending.
 
 [Sharp genuine/asymmetric edit resilience](../../problems/random-tf-edit-distance/im-results/genuine-instability-resilience-agent5.md): exact whp min over two pairs / four triples, thresholds n−2sqrt(n log n), 3n−3sqrt(2)sqrt(n log n). Review/novelty pending.
+
+[Random TF-cousin enumeration](../../problems/unstable-graph-hierarchy/im-results/cousin-count-agent5.md): explicit asymptotic (4/3)n^6 2^{N−3n}, unlabeled factor 2/n!, typical stable unique cousin. Nonconstant even-orbit odd cycle necessary; rank3 forces matching triangle. Joint witness/aut weighting. Review/novelty pending.
