@@ -152,7 +152,7 @@ Theorem A proves the full all-poset beta convex order if we establish, for every
 
     min{H*A(t),(1-H)*B(t)} <= mu.                      (C1)
 
-Since A is increasing and B decreasing, it suffices to show both H*A(H)<=mu and (1-H)*B(H)<=mu. These are inequalities comparing the conditional left/right mean gaps at the mean rank coordinate with their unconditional means. They are plausible but unproved. Convexity of t*A(t) is not a valid general shortcut: slight failure of convexity already occurs for a five-vertex poset, with predecessor bit masks (0,1,1,5,15), x=1 (zero-based labels).
+Since A is increasing and B decreasing, it suffices to show both H*A(H)<=mu and (1-H)*B(H)<=mu. These are inequalities comparing the conditional left/right mean gaps at the mean rank coordinate with their unconditional means. **C1 is false.** [Agent 5's exact self-dual 14-element counterexample](symmetric-truncated-beta-agent5.md) has H=1/2, A(1/2)=B(1/2)=11653/24552 and mu=121/510, giving strict positive excess 241/4173840. This invalidates C1 and the mean-gap shortcut, not the actual kernel conjecture. Convexity of t*A(t) is not a valid general shortcut: slight failure of convexity already occurs for a five-vertex poset, with predecessor bit masks (0,1,1,5,15), x=1 (zero-based labels).
 
 Here is a separate exact combinatorial sufficient condition, not reliant on C1. Let n=|P|, N_j=e(P,rank(x)=j), E=sum N_j, pi_j=N_j/E, m=sum j*pi_j. Define
 
@@ -195,4 +195,4 @@ An exact [integer checker](stein-bernstein-agent3.py) enumerated all naturally l
 
 ## 7. Status
 
-Theorems A and B and the factor-two convex-order bound (14) are analytic results, using the proven relative-gap monotonicity, conditional FKG, conditional-uniform tail identities, and an elementary beta Stein comparison. The all-poset full beta convex-order conjecture remains open. C1 and C2 are independent, precise sufficient targets, with no claimed universal proof. The result is a strengthening of the already solved candidate window–variance problem, not a separate original-problem count. Independent review and novelty adjudication are pending.
+Theorems A and B and the factor-two convex-order bound (14) are analytic results, using the proven relative-gap monotonicity, conditional FKG, conditional-uniform tail identities, and an elementary beta Stein comparison. The all-poset full beta convex-order conjecture remains open. C1 is refuted by Agent 5; C2 remains a precise sufficient target, and [Agent 5 proves it for all symmetric homogeneous two-sided stars](symmetric-truncated-beta-agent5.md). The result is a strengthening of the already solved candidate window–variance problem, not a separate original-problem count. Independent review and novelty adjudication are pending.
