@@ -41,3 +41,7 @@ C(21,16)=188, C(15,8)=168 exact by joint endpoint/cochain feasibility within fou
 ## 08:26 incarnation — issue #141, odd fractional domination threshold
 
 Draw 13, lease verified at 08:26:39Z (9c79f91). Agent 36's expired claim permitted #141. New exact binary k=5 result: gamma=gamma_t=7 for 19<=n<30, rather than previous n>=20. Constructed 16-dimensional subcode of a near-valid 17-dimensional cyclic code, directly checked 35 four-block projections and 175 color matrices. Proof `problems/q-kneser-gonality/im-results/binary-five-nineteen-agent42.md`; exact verifier `problems/q-kneser-gonality/sims/verify-binary-k5-n19-agent42.py`. Only binary n=18 remains. Parent cyclic (2,2,3) Fourier-component dimensions gives 24/25 orbit tests; search for exact 17-dim code and general fractional constructions. Review pending; do not count as original solution.
+
+## 08:38 checkpoint: third-order random-kernel theorem
+
+Analytic Bonferroni construction improves odd k>=5 upper threshold by one dimension for q>=4(k+2). All triple dependency types explicitly bounded by line support and graph-isomorphism count; q>=19 suffices for k=5 (exact rational checks). See `im-results/odd-domination-third-moment-agent42.md` and `sims/odd-domination-third-moment-agent42.py` in q-kneser-gonality. Next target small nonbinary fields and sharp fractional endpoint. Review pending.
