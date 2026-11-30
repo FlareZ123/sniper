@@ -4,11 +4,11 @@
 
 ## Theorem
 
-With the explicit absolute constant \(\eta=4\cdot10^{-8}\), for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
+With the explicit absolute constant \(\eta=10^{-6}\), for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
 \[
 \frac{p_{ef}}{p_ep_f}\le 2-\eta.
 \]
-This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,1.99999996]\). Sections 1–6 give the conceptual strict-gap proof; section 7 supplies a first explicit constant, and section 8 improves it 400-fold.
+This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,1.999999]\). Sections 1–6 give the conceptual strict-gap proof; section 7 supplies a first explicit constant, section 8 improves it 400-fold, and section 9 improves it 10,000-fold relative to section 7.
 
 ## 1. Single-pair connection thresholds and near equality
 
@@ -360,6 +360,72 @@ At both rational endpoints \(q-q^2-\gamma>0\) and
  (q-q^2-\gamma)^2-8(q+d)(q+\gamma)^2>0;
 \]
 the respective rational differences exceed \(0.000025\) and \(0.00015\). Thus \(\Phi>0\) everywhere on the interval. This contradicts (17), and proves \(R<2-4\cdot10^{-8}\). The explicit bound \(C\le1.99999996\) follows. \(\square\)
+
+## 9. Refined triple-event estimate: \(\eta=10^{-6}\)
+
+This section strengthens the bound in section 8 by tracking the probability of exactly one cross connection, rather than bounding each pair probability independently. It uses the same external inequality (5), and introduces no additional graph theorem.
+
+Suppose \(R\ge2-\varepsilon\) with \(\varepsilon=10^{-6}\), and take \(d=3.1\varepsilon=0.0000031\). The marginal estimate (11), deletion sandwich, and integration (12) apply without change: \(m_A+m_B<1.002\varepsilon\), \(r\ge1-d>0.99999\), and (7), (13)–(16) hold. In particular with \(m=m_A\le m_B\), \(U=A/m_A\), \(V=B/m_B\),
+\[
+ \|U-V/r\|_2\le\sqrt{2d}+\sqrt2\,d/r .
+\]
+Fix a scaled interval \([\ell,u]\subset(0,1/m)\) of width \(w\). The integral of \(M(t)\) on that interval is at most \(\mathbb E[|U-V/r|\,\mathbf1_{\{\min(U,V/r)\le u\}}]\), because \(M(t)\) is the probability that \(t\) lies between the thresholds. By Cauchy–Schwarz and the marginal connection upper bounds (13),
+\[
+ \overline M\le
+ \frac{(\sqrt{2d}+\sqrt2 d/r)\sqrt{2(1-e^{-u}+d)}}w. \tag{18}
+\]
+Here and below the bar denotes interval average. Unlike (14), this estimate benefits from the small marginal connection probabilities on the interval.
+
+**Improved terminal inequality.** At each \(t\) call the mark with the larger loop probability \(e'\), and the other mark \(f'\). The probability \(M_{f'}(t)\) that only \(f'\) is a loop is at most \(M(t)/2\); this follows since \(Q_{f'}\le Q_{e'}\), and subtracting the common rank-zero probability gives the two one-loop probabilities.
+
+For disjoint marks write \(e'=ab,f'=cd\). The two possible choices of a third terminal \(z\in\{c,d\}\) have cross-type column sums, and the argument of section 8 (unchanged under exchanging marks) gives a choice with sum at most \(\sqrt{D^*(t)/2}\). For this triple let \(T=\Pr(a,b,z\text{ all connected})\) and \(J=\Pr(\text{exactly one of }a\leftrightarrow z,\ b\leftrightarrow z)\). The sum of the two cross-pair probabilities is exactly \(2T+J\). The rank-two configurations contributing to \(J\) are the chosen column's cross types; the rank-one parallel configurations contribute at most \(P(t)\); the rank-one loop configurations contribute only if \(f'\) alone is a loop (if \(e'\) is a loop, its endpoints are connected, so the two cross events are identical); rank zero contributes zero since \(e'\) is a loop. Therefore
+\[
+ J\le M(t)/2+P(t)+\sqrt{D^*(t)/2}.
+\]
+By AM–GM in Gladkov (5) with \(\Pr(a\leftrightarrow b)\le q+d\), and taking nonnegative square roots,
+\[
+ T\le k(t)(T+J/2),\qquad k(t)=\sqrt{8(q+d)}.
+\]
+Also \(T\ge q-q^2-L(t)\) with \(L(t)\) as in section 8. For adjacent marks \(e'=ab,f'=az\) use the unique triple, so the same reasoning gives \(J\le M(t)/2+P(t)\) and \(T\) is exactly the rank-zero probability, at least \(q-q^2-L(t)\). Thus whenever \(k<1\), in both cases,
+\[
+ (1-k)(q-q^2)\le
+ (1/2-k/4)M(t)
+ +(1-k)\left(\tfrac12(h_U(t)+h_V(rt)+dt)+2qd+d^2\right)
+ +\tfrac{k}{2}\left(P(t)+\sqrt{D^*(t)/2}\right). \tag{19}
+\]
+No positivity assumption on \(q-q^2-L(t)\) is required to derive this inequality: \(T\ge q-q^2-L\) and \(1-k>0\) suffice.
+
+**Rational interval estimates.** Set \(\ell=0.026,\ u=0.101,\ w=0.075\). Then \(0.453<k(t)<0.877\) by the Taylor bounds \(t-t^2/2\le q\le t-t^2/2+t^3/6\). The upper estimate (18) gives \(\bar M<0.014605\): indeed \(\sqrt{2d}<0.00249,\ \sqrt2<1.415,\ \sqrt{2(1-e^{-u}+d)}<0.439\), so the right side is below \(0.002495(0.439)/0.075<0.014605\). By (13), (15), (16) and \(v(\ell)\ge1.999\ell,\ v'\ge1.999\) as in section 8,
+\[
+\begin{split}
+ \overline{h_U(t)+h_V(rt)} &\le d(1+1/r)/w<0.000082668,\\
+ \bar P&\le d/(2\ell rw)<0.000795,\\
+ \bar D^*&\le 3d(1+1/r)/w+2d+
+ \frac{d}{2(1.999\ell)r(1.999)w}<0.00045313 .
+\end{split}
+\]
+Every displayed decimal comparison follows by substituting \(r>0.99999\) and multiplying positive rational denominators. In particular \(\sqrt{\bar D^*/2}<0.015053\). Consequently the interval average of the right side of (19) is less than
+\[
+ (0.5-0.453/4)0.014605
+ +(1-0.453)(0.000082668/2+du/2+2ud+d^2)
+ +(0.877/2)(0.000795+0.015053)<0.012621 .
+\]
+
+On the other hand, the tangent-line upper bound to the square root at \(q+d=9/128\) is \(k(t)\le3/8+(16/3)(q+d)\). Since \(q\le t\), the interval average of the left side of (19) is bounded below by the integral of a rational polynomial:
+\[
+\frac1w\int_\ell^u (5/8-(16/3)(t+d))(t-t^2/2)(1-t)\,dt
+ >0.01425 .
+\]
+The three factors used as lower bounds are nonnegative on the interval. For explicit exact verification let \(c_0=5/8-(16/3)d,\ k_0=16/3\); the antiderivative is
+\[
+ c_0t^2/2+(-3c_0/2-k_0)t^3/3+
+ (c_0/2+3k_0/2)t^4/4-k_0t^5/10.
+\]
+Substitution of the rational endpoints and division by \(w=3/40\) gives the claimed strict rational inequality. The incompatible averages contradict (19), establishing
+\[
+ C_{\mathrm{MST}}\le 2-10^{-6}=1.999999 .
+\]
+This improves section 8 by a further factor of 25, and section 7 by \(10^4\). The exact sharp value remains open. \(\square\)
 
 ## Scope and next steps
 
