@@ -6,7 +6,7 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
-- [Composite-modulus mean scan bound](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md): for every p>=3, the mean of I_p(r) over all residues is at most 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p}phi(d)/d<=tau(p)=p^{o(1)}. Hence the average is O(p^(1/2+o(1))) uniformly over composite moduli. The proof combines a shortest-vector lattice covering with exact divisor-weighted root counts; a matching composite-modulus lower bound remains open. Exact numerical corroboration through p=500 only.
+- [Composite-modulus mean scan order](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md): for every modulus p, the average of Liu's scan index satisfies p^(1/2+o(1)) as p grows. Explicit bounds are 9+2 sqrt(272 p D(p)) above and sqrt(p)/(256*8^omega(p)*tau(p)) below for all sufficiently large p, with D(p)=sum_{d|p}phi(d)/d. The upper proof uses lattice covering and divisor-weighted root counts; the lower proof uses prime-power quadratic-root bounds. Exact rational corroboration through p=500; sharp factors and the sqrt(p)-scale distribution remain open.
 
 - [Composite-modulus maximum for Liu's residue scan](../problems/frobenius-semigroup-quotients/im-results/composite-period-scan-agent16.md): for every p>=3, max_{1<=r<=p-2} I_p(r)=floor(p/2), with equality at r=1. Kneser's multi-summand theorem handles periodic stabilizers and extends the prime result to all composite moduli. Exact checker verifies all nonendpoint residues for p=3..300. Original Frobenius-quotient closed-form problem remains open; independent review and novelty assessment pending.
 
