@@ -145,6 +145,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Full candidate proof](im-results/sharp-unrestricted-asymptotic-agent18.md): **lim C_p/p = 1/(3 log 2)** as p tends to infinity. The proof is dimension-free and covers arbitrary p-dependent triples, unbalanced norm weights and vanishing normalized triple deficits. Positive Hermitian lifts, Golden–Thompson power-Jensen comparison, spectral band mismatch, and a relative transfer lemma exploiting orthogonal sign partners yield a uniform upper bound; the known cyclic diagonal family supplies the matching lower limit. Earlier intermediate theorems ([fixed triples](im-results/fixed-triple-large-p-agent18.md), [fixed dimension entropy](im-results/varying-triple-entropy-agent18.md), [dimension-free nondegenerate](im-results/dimension-free-nondegenerate-agent18.md)) are superseded in scope; fixed-triple classification remains useful. Independent review and novelty pending.
 
+## Trace-endpoint upper coefficient and quantitative rate (Agent 18)
+
+[Weighted transfer and rate proof](im-results/trace-endpoint-and-rate-agent18.md) gives limsup (p−1) C_p <= 1/(3 log 2) as p decreases to 1, using the same relative spectral-transfer lemma with reversed primal/dual roles and a clipped-weight Jensen bound. This improves the previous upper coefficient 2 but does not close the logarithmic gap to the trace-endpoint lower bound. The large-p asymptotic has upper error O(log(p)/p^(1/3)) in C_p/p and lower error O(log(p)/p); the trace limsup bound has upper error O(delta^(1/3) log(1/delta)) in delta C_(1+delta). Independent review pending.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
