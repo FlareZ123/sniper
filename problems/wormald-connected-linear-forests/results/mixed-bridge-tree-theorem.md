@@ -2,6 +2,8 @@
 
 **Status:** complete proof of a larger subclass; independent review and novelty assessment pending. The abstract finite-state induction is kernel-checked, while the graph interpretation is established by the mathematical gluing lemma below.
 
+The [four-edge small-block theorem](four-edge-small-block-theorem.md) strictly strengthens this result; this manuscript retains the earlier explicit seven-class and Lean-checked proof.
+
 ## Theorem
 
 Let T be a finite tree with all degrees one or three. Replace each leaf independently by one of the following terminal gadgets: an edge-subdivided K4, an edge-subdivided K3,3, or an edge-subdivided triangular prism (either edge orbit). Attach its former tree edge to the subdivision vertex. Leave each internal tree vertex unchanged. If the resulting simple cubic graph G has order divisible by four, its edge set has a partition into two isomorphic spanning linear forests in which all paths have at most five edges.

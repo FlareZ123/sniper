@@ -6,8 +6,10 @@ For every finite simple connected cubic graph on a multiple of four vertices, ca
 
 ## Strongest current result
 
-[Mixed bridge-tree theorem](results/mixed-bridge-tree-theorem.md): take any finite degree-1/degree-3 tree and independently replace each leaf by an edge-subdivided K4, K3,3, or triangular prism. Whenever the resulting order is divisible by four, the cubic graph admits two isomorphic spanning linear forests with every path of at most five edges. A seven-class, 26-profile finite-state certificate proves this uniformly for arbitrary tree shapes and sizes. This subsumes the initial [K4-only theorem](im-results/k4-only-proof.md). Lean kernel checks the abstract profile closure and unbounded tree induction; the graph interpretation is established in the manuscript. Independent review and novelty assessment remain pending (#14).
+[Four-edge small-block theorem](results/four-edge-small-block-theorem.md): every finite simple connected cubic graph of order divisible by four whose components after bridge deletion have at most seven vertices admits isomorphic spanning linear forests with every path of at most four edges. There is no bound on graph order or bridge-tree shape. The sixteen-family certificate checks 53 rooted block types and 9,703,133 finite cases, and the gluing induction proves all tree shapes. The computation and manuscript await independent review and novelty assessment.
+
+This strictly subsumes the [mixed bridge-tree theorem](results/mixed-bridge-tree-theorem.md), which used only single-vertex forks and subdivided K4, K3,3 or prism terminal blocks with path lengths at most five; its abstract seven-class induction is Lean-kernel checked. The [K4-only theorem](im-results/k4-only-proof.md) is the initial special case.
 
 ## Remaining work
 
-Extend profile rules to multiport blocks (#20) and arbitrary terminal blocks; compare earlier special-class results and prove graph-level formal correspondence. Investigate the connected bounded-length question and the independent Problem 9.4 of arXiv:2210.11458 (whether length four suffices for sufficiently large connected cubic graphs even without isomorphism).
+Extend the profile-family closure to arbitrary cycles, larger terminal/internal blocks and graphs with large bridgeless components; compare earlier special-class results and formalize graph correspondence. Problem 9.3's connected restriction and Problem 9.4 (four-edge paths without isomorphism for sufficiently large connected cubic graphs) remain unresolved in full.
