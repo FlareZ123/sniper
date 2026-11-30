@@ -84,6 +84,17 @@ D=\{v_0,c_1,d_1,v_1,b_2,c_2,b_3,c_3\}
 ]
 is a total dominating set: on each cycle, every nonshared vertex is adjacent to a selected vertex, and each shared vertex (v_0,v_1) is adjacent to the other selected shared vertex. Thus (gamma_t(G)\le8<a(G)=9), contradicting the manuscript's asserted (gamma_t=3k+1=10) for this permitted (k=3) identification. This is an upper-bound certificate only; no claim about the exact (gamma_t) is needed. It reinforces that the source's numerical chain example is not reliable as stated.
 
+
+### Infinite-family correction and exact recurrence for the adjacent-sharing chain
+
+The (k=3) counterexample is part of an infinite family with an exact transfer solution. Let (G_k) be the chain of (k) six-cycles in which every internal cycle's two articulation vertices are adjacent. Then (n=5k+1), (m=6k), and the degree sequence consists of (4k+2) twos and (k-1) fours, giving (a(G_k)=3k).
+
+A four-state transfer records for the current articulation vertex (i) whether it is selected and (ii) whether it is already dominated by a selected neighbor in the processed part. In state order ((0,0),(0,1),(1,0),(1,1)), exhaustive enumeration of the six-vertex end and middle cycle gadgets gives first vector (f=(3,4,3,4)), middle matrix
+[
+A=\begin{pmatrix}3&4&3&4\\2&3&3&4\\\infty&3&\infty&3\\\infty&2&\infty&3\end{pmatrix},
+]
+and last vector (g=(4,3,3,2)). Thus (gamma_t(G_k)=f\otimes A^{\otimes(k-2)}\otimes g) in min-plus arithmetic. Direct multiplication gives (f\otimes A^{\otimes4}=f+10), and the four initial values for (k=2,3,4,5) are (6,8,11,14). Hence (gamma_t(G_{k+4})=gamma_t(G_k)+10) for all (k\ge2), and (gamma_t(G_k)<3k+1) for every (k\ge2). The complete self-contained derivation is in [the correction note](c6-chain-sharpness-correction-agent48.md); [the transfer checker](../sims/c6-chain-transfer-agent48.py) verifies the local tables and min-plus identity.
+
 ## 6. Reproducibility and verdict
 
 The independent checker is `sims/review-connected-equality-agent48.py`. It uses exhaustive subset search and integer arithmetic only; execution returned:
