@@ -13,3 +13,7 @@ Scoped source/priority searches on November 30 found no matching resolution; com
 **Further strengthening:** [Chordal clique-number-three theorem](im-results/chordal-clique-three-agent47.md) extends the same twelve-profile method to all finite chordal graphs of clique number at most three. Reverse perfect elimination gives a grammar with triangle, parallel-edge and two vertex-gluing operations; the [exact checker](sims/check-chordal-agent47.py) verifies all 576 ordered pairs. The statement includes graphs with cut vertices and arbitrary disjoint unions. This is a new candidate companion, not a separate original problem count; review and priority remain pending.
 
 **Sharp threshold and lower bounds:** [larger-clique construction](im-results/chordal-clique-lower-agent47.md) shows that the coefficient-one theorem fails already at clique number four; ratio ceil(w/2) is attained for every w>=4, even in maximal (w-1)-trees. The corresponding upper bound for larger clique numbers remains open.
+
+### Lean numeric certificate
+
+[ChordalCertificate.lean](sims/ChordalCertificate.lean) independently checks the finite twelve-profile base, terminal margins and all four composition closures in Lean 4.36.0-rc2. Base and root checks use decide; closure uses native_decide (Lean.ofReduceBool trust boundary). This verifies the finite numeric obligations only, not the mathematical graph interpretation or novelty.
