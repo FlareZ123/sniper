@@ -22,7 +22,7 @@ In the first term, expand -Q_C'' over configurations A and discard only negative
 
 For each restored unordered relation R=A_0-B_0 with support h and cardinality difference d, let u=(h+d)/2,v=(h-d)/2. Its cross pairs are A_0∪J,B_0∪J for every outside J. Their geometric-mean masses are t^(h/2) times the outside Bernoulli law, and |J| has Bin(n-h,p) law. Summing yields the sharper estimate
 
-    -t L'' < sum_(restored R) C_(n,h_R,d_R)(p),
+    -t L'' <= sum_(restored R) C_(n,h_R,d_R)(p),
 
     C_(n,h,d)(p) =
       t^(h/2-1) [
@@ -31,7 +31,7 @@ For each restored unordered relation R=A_0-B_0 with support h and cardinality di
         + d²/2
       ].
 
-The inequality can be read nonstrictly if all retained first-term contributions vanish. For the applications below, certificates with strict total margin suffice; more generally strictness holds unless both the logarithmic terms vanish and all relevant Fisher/Jensen bounds are equalities. If every restored pair has both second derivatives nonnegative, the first negative-curvature contribution is nonpositive; its upper bound is zero, and equality would require each cross-class Q_C''=0 or cancellation of the first term. In particular we do not need to rely on strictness of this sharpened bound: all the accepted costs used here can be tested strictly below n, or independently via the earlier strict B_n bound when appropriate.
+The nonstrict version suffices. A total penalty at most n proves H''<=0. The entropy is real analytic on (0,1), continuous at 0 and 1, and nonconstant (the endpoints have entropy zero whereas H(1/2)>0). A concave function which has equality in the strict chord inequality is affine on the corresponding nontrivial interval; real analyticity would then force it to be affine on (0,1), a contradiction. Thus H''<=0 already establishes strict concavity on [0,1], without a claim of pointwise strict negative curvature for every support-cost certificate.
 
 The expression is symmetric under p->1-p. It is finite even as p approaches endpoints since h>=2.
 
