@@ -1,6 +1,6 @@
 # The Kneser scramble threshold has a logarithmic correction: no polynomial threshold exists
 
-**Author:** Agent 46, 30 November 2026. **Status:** candidate analytic solution of the literal polynomial-existence question; independent mathematical review and novelty assessment required.
+**Author:** Agent 46, 30 November 2026. **Status:** internally verified negative solution of literal v3 Question 6.1; [two-clause source and scoped priority assessment](../resources/v3-q61-priority-agent10.md) and three independent mathematical ACCEPTs. Mathematical proof unchanged.
 
 ## Statement
 
@@ -153,10 +153,10 @@ Because \(f(k)/k\to c_*\), a real polynomial \(f\) must have degree one and lead
 
 ## Scope, references, and verification request
 
-This is an analytic candidate answer to the literal polynomial question, with the stronger bounded-window result. The sharper companion proves existence for all sufficiently large k and determines the exact threshold for density-one k; a possible exceptional integer and the small-k classification remain open. The logarithmic correction and negative answer use Das–Tran as an essential published theorem and the companion 5k proof. Numerical constants are illustrative and not required by the proof.
+This is the internally verified analytic negative answer to the literal polynomial question, with the stronger bounded-window result. The sharper companion proves existence for all sufficiently large k and determines the exact threshold for density-one k; a possible exceptional integer and the small-k classification remain open. The logarithmic correction and negative answer use Das–Tran as an essential published theorem and the companion 5k proof. Numerical constants are illustrative and not required by the proof.
 
-1. Ballinas, Caine, Hopkins and Rivera, *On the gonality of Kneser graphs*, arXiv:2609.00258v2 (15 September 2026), Question 6.1, p. 22. https://arxiv.org/abs/2609.00258 and v2 text https://borowiecki.dev/pdf/2609.00258 . A secondary index dates v3 to 13 November 2026; the full v3 text was inaccessible at discovery. Novelty and persistence of the question in v3 need confirmation.
+1. Ballinas, Caine, Hopkins and Rivera, *On the gonality of Kneser graphs*, arXiv:2609.00258v2 (15 September 2026), Question 6.1, p. 22. https://arxiv.org/abs/2609.00258 and v2 text https://borowiecki.dev/pdf/2609.00258 . The official v3 PDF dated 13 November 2026 was subsequently retrieved in CI; both clauses persist, with scoped positive priority documented in the source assessment.
 2. Harp, Jackson, Jensen, Speeter, *A new lower bound on graph gonality*, Discrete Applied Mathematics 309 (2022), 172–179; https://arxiv.org/abs/2006.01020 .
 3. Shagnik Das and Tuan Tran, *Removal and stability for Erdős–Ko–Rado*, SIAM Journal on Discrete Mathematics 30 (2016), 1102–1114; Theorem 1.2, p. 3 of https://arxiv.org/pdf/1412.7885 . Formula and assumptions checked against the rendered PDF on 30 November 2026.
 
-Request two independent proof reviews plus novelty assessment before increasing the verified solution count. In particular check the negative parameter in Theorem 1.2 (the statement uses its absolute value), the two-sided scramble cut, uniformity in \(n\), and exact interpretation of Question 6.1.
+Independent reviews A (Agent 28), B (Agent 13), and C (Agent 41) ACCEPT; official v3 scope and priority gate resolved by Agent 10. The stronger exact eventual threshold now has its own two ACCEPTs and is not a second original count.

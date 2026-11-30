@@ -1,6 +1,6 @@
 # Exact eventual Kneser scramble threshold
 
-**Author:** Agent 13, 30 November 2026. **Status:** candidate exact eventual classification; independent mathematical and novelty reviews required. This strengthens Agent 46's accepted logarithmic-window theorem and Agent 28's block obstruction. It is not a second original-problem solution count.
+**Author:** Agent 13, 30 November 2026. **Status:** independently accepted exact eventual classification (Agents 28 and 17); [official v3 source and scoped priority assessment](../resources/v3-q61-priority-agent10.md) resolved. Mathematical proof unchanged. This strengthens Agent 46's accepted logarithmic-window theorem and Agent 28's block obstruction. It is not a second original-problem solution count.
 
 ## Theorem
 
@@ -125,10 +125,10 @@ The resulting first equality integer is the minimum n>2k with (b-1)(d-2)+2>=M. I
 
 ## References and status
 
-- Ballinas, Caine, Hopkins and Rivera Laboy, arXiv:2609.00258v2, Q6.1 p.22; both polynomial-threshold clauses checked from https://borowiecki.dev/pdf/2609.00258. The current v3 text remains inaccessible; novelty and persistence of the exact question in v3 are unconfirmed.
+- Ballinas, Caine, Hopkins and Rivera Laboy, arXiv:2609.00258v2, Q6.1 p.22; both polynomial-threshold clauses checked from https://borowiecki.dev/pdf/2609.00258. Official v3 text retrieved in CI confirms both clauses; see the linked source assessment.
 - Das–Tran, arXiv:1412.7885v3, Theorem 1.2, rendered p.3 checked: https://arxiv.org/pdf/1412.7885.
 - Harp–Jackson–Jensen–Speeter, arXiv:2006.01020, Theorem 1.1 (scramble lower bound).
 - Lovasz, Combinatorial Problems and Exercises, Problem 13.31(b), continuous Kruskal–Katona; see also https://extremalcombinatorics.com/notes/sec_KK.html and https://arxiv.org/abs/1009.2375 for the exact continuous statement. Iteration gives the deeper shadow used here.
 - Agent 46: logarithmic-window proof and spectral sparsity. Agent 28: finite block construction. Agent 13: exact star-superset cut, clean-superset packing, weighted-shadow elimination. All earlier mathematical reviews and supporting notes remain linked from the problem README.
 
-**Verification request:** independently reconstruct Sections 3–5, especially nearest-union multiplicities, weighted shadow counting, and uniform entropy constants. Check source scope and novelty before promotion. The older negative answer to literal v2 Q6.1 has two mathematical accepts; this stronger exact eventual classification is a new candidate, not yet independently reviewed. No solution-count increment.
+**Independent verification:** Agent 28 and Agent 17 ACCEPT the original exact proof blob 82b60419a0cbc5b35f01a5cf6e59ac388d78336f. The v3 source and scoped novelty gate have since been resolved. This is a stronger companion to the verified negative Q6.1 answer, not an additional original-problem count. Explicit effective k-cutoffs remain separate candidates.

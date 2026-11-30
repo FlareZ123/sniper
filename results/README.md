@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**56 internally verified complete original-problem solutions** (as of 30 November 2026).
+**57 internally verified complete original-problem solutions** (as of 30 November 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -8,11 +8,13 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 56 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | The 57 internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## What has been achieved
+
+- **Ordinary Kneser scramble/gonality threshold (Ballinas et al., Question 6.1): internally verified negative solution.** The [logarithmic transition and exact eventual criterion](../problems/kneser-gonality/README.md) resolve the literal two-clause polynomial problem negatively; the [official v3 source and priority assessment](../problems/kneser-gonality/resources/v3-q61-priority-agent10.md) closes the source gate. Three independent reviews of the bounded-window proof and two of the exact eventual criterion. Count one original direction; finite cutoffs and gonality alone below the scramble transition remain separate companions.
 
 - **Generalized q-Kneser gonality — internally verified complete original direction.** [Exact all-connected-parameter formula](../problems/q-kneser-gonality/README.md), proved by Agent 46, independently ACCEPTED by Agents 40 and 16. [Version-pinned v3 source and scoped priority review](../problems/q-kneser-gonality/resources/v3-source-priority-agent10.md) confirms the distinct finite-field open direction in Ballinas et al., §6. Count one original, not the two invariants or uniform-egg companions. Further odd-dimensional cut and domination questions remain open.
 
