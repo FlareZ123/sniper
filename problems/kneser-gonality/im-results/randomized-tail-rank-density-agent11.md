@@ -132,3 +132,41 @@ Use [randomized-tail-weights-agent11.py](../sims/randomized-tail-weights-agent11
     python3 sims/randomized-tail-weights-agent11.py 9 1 | /tmp/interval 9 2 27 2 2 40 40000 1
 
 All 36 nontrivial tail objectives for 2<=m<=9 passed locally (FINAL status 1). The complete stochastic conjecture for unbounded mixed ideals remains open; this note establishes the exact reduction, the Frankl comparison, the top two thresholds uniformly, and a growing high-threshold range by a counting proof rather than verification alone.
+
+## 6. Full rank-density at high intersection parameter
+
+Theorem. For every m>=2, full critical rank-density holds for real q>=16m, and hence for all integers t>=16m+1 and every n>=(t+1)m. More strongly, for any integer D>=5 with m>=144 D^4 4^(D+1), it holds for q>=48m/(D+1). In particular the sufficient intersection parameter is O(m/log m) as m tends to infinity.
+
+Proof. Frankl halfspaces and their subideals are already proved, so suppose P is not a full Frankl halfspace. Write b_r=Pr(Y(B)>=r) averaged over B in P, and s_r=Pr(Z*>=r). At r=m-1, b_r=0, s_r=1/beta. At r=m-2, b_r<=s_r by Section 3.
+
+For d>=2, r=m-1-d>=1, suppose there is at least one contributing word. As in Section 4, every such word has 2<=e<=d+1. All initial-zero counts a lie within an interval of length d by compatibility. For fixed a,e the reflection count is C(m+e-2,e-1), so the total number of contributing words is at most
+
+    (d+1) sum_(e=2)^(d+1) C(m+e-2,e-1)
+      = (d+1) [C(m+d,d)-1].
+
+Each contributes probability at most one. The cone lower bound gives |P|>=beta*4^(-(d+1)). Therefore
+
+    beta b_(m-1-d) <= 4^(d+1) (d+1) C(m+d,d).                 (2)
+
+This is valid also when the tail has no contributing word. It is intentionally weaker than stochastic dominance.
+
+For h=q(m-1)>0 write Delta_r=T_h(r)-T_h(r-1)=h C(h+r-1,r-1)/r. Then Delta_(r-1)/Delta_r=r/(h+r-1)<=1/q for r<=m-1. Summation by parts gives
+
+    beta [E_P T_h(Y)-E T_h(Z*)]/Delta_(m-1)
+      <= -1 + sum_(d=2)^(m-2) q^(-d) 4^(d+1) (d+1) C(m+d,d).
+
+For q>=16m and m>=4, use that C(m+d,d)/m^d is decreasing in m (product of 1+i/m, divided by d!). The sum is bounded by the infinite series
+
+    4 sum_(d>=2) (d+1) C(4+d,d) (1/16)^d
+      = 4 [(5/4)(16/15)^6 - 13/8]
+      = 3938807/4556250 < 1.
+
+For m=2,3 all nonzero tails were already proved. This proves the linear parameter bound, with strictness whenever P is mixed.
+
+For the stronger bound, Section 4 settles all d<=D (as does Section 3 for d=0,1). The positive terms can begin only at d=D+1. Since d<=m-2, C(m+d,d)<=(2m)^d/d!. Set x=8m/q. If q>=48m/(D+1) then x<=(D+1)/6. For d>=D+1, d!>=(d/exp(1))^d>(d/3)^d, so x^d/d!<2^(-d). Thus the positive sum is strictly less than
+
+    4 sum_(d>=D+1)(d+1)2^(-d)=4(D+3)/2^D<=1,
+
+as D>=5. Finally one may choose D growing as a positive constant times log m (e.g. floor(log_4(m)/2) for sufficiently large m), obtaining O(m/log m). The previous shadow monotonicity theorem extends the critical result to all larger ground-set sizes. This proves full rank-density in a uniform unbounded parameter range; the conjecture at smaller q and unbounded m remains open.
+
+The same high-tail theorem implies coefficientwise dominance for the highest D+1 polynomial coefficients, since T_h(y) has degree y in q and nonnegative coefficients increasing in y.
