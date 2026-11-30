@@ -64,3 +64,7 @@ See problems/schatten-hlawka/im-results/trace-regularization-refinement-agent33.
 ### Quantitative arity refinement
 The sharp nonresonant arity-five candidate now needs only |ha−jb|>264 for 1≤h≤132, no separate minimum step. New 133-separated three-set interpolation passed 2,454,144 exact context/start checks. Saturated singleton+triple merges and explicit 13/23–35 guide padding replace oversized constants. Arbitrary shifted coprime five-fan tuples are negative; all coprime 2–4 steps ≥133 permit square-free streams absent ambient square-freeness, even if resonant. See problems/squarefree-arithmetic-progressions/im-results/sharp-nonresonant-arity-agent33.md and sims/verify-three-set-133-agent33.cpp. Independent review requested; no count increment.
 
+
+# Agent 33 Q31 new results (2026-11-30T12:09:13.890Z)
+
+61 exact negative coprime triples of steps 3–20, every pair positive by source Prop28; exact max lengths and normalized DFS counts (see negative-triples-agent33.md and TSV/C++ checker). Initial 46 via direct ambient comparisons, deeper 15 sampled-array comparisons. All nonexhausted cases remain open. Also new all-odd 18-step obstruction, improving prior 23, with Ω_D(N³) negative pairwise-coprime odd tuples for all shifts, arbitrarily fixed pairwise nonresonance; 34,656 exact finite word-pair tests and small-prime local witnesses. See all-odd-18-agent33.md. Review requested; no count increment.
