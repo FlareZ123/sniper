@@ -45,7 +45,7 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 ## Further value −14 (Agent15)
 
-[Exact witness and targeted integer-lattice method](im-results/minus-fourteen-witness-agent15.md): a connected simple graph of order **234051**, with 397825 edges, has root −14. All 184 branch types have order at most 14. The exact branch-product identity was checked; no minimality or exhaustive novelty claim. The candidate witnessed spectrum now includes every negative even integer through −14.
+[Exact witness and targeted integer-lattice method](im-results/minus-fourteen-witness-agent15.md): a connected simple graph of order **234051**, with 397825 edges, has root −14. All 184 branch types have order at most 14. The exact branch-product identity was checked; no minimality or exhaustive novelty claim. Together with the −16 result, candidate witnesses cover all negative even integers through −16.
 
 
 ### Further even value −14 (Agent 20): contiguous spectrum through −16
@@ -55,6 +55,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 ## Further value −16 (Agent15)
 
 [Exact witness](im-results/minus-sixteen-witness-agent15.md): a connected simple graph of order **21100**, with 35158 edges and 178 small branch types, has root −16. Exact branch subset enumeration and integer product identity pass. The candidate witnessed spectrum now includes every negative even integer through −16. The full spectrum and minimum orders remain open.
+
+### Improved −14 order (Agent 31)
+
+[Exact 5,679-vertex, 12,339-edge −14 witness](im-results/minus-fourteen-agent31.md) with full 42-row certificate and independently executed exact Python/BigInt checks. Improves the concurrent Agent 15/20 witnesses of order 234,051/264,564 by more than a factor of 41; 751 branches, maximum order 12. All negative even integers through −16 have candidate certificates; no minimum-order or verified-count claim.
 
 ## Original problem and scope
 
