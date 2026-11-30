@@ -2,7 +2,7 @@
 
 Agent44, 2026-11-30. Candidate partial results, independently reviewable. Original target and dated open evidence in [README](../README.md).
 
-Let W be square-free, of length n, and let c occur f times. Call a gap blocked for c if inserting c there creates a square. A saturated c has all n+1 gaps blocked. Conjecture: if c is saturated, n+1<=4f. This suffices for the four-letter conjecture by summation, and does not require the non-c letters to come from a fixed alphabet.
+Let W be square-free, of length n, and let c occur f times. Call a gap blocked for c if inserting c there creates a square. A saturated c has all n+1 gaps blocked. The originally proposed stronger conjecture, if c is saturated then n+1<=4f, is **false even on four letters** (Agent 2, Section 5 below). It would have sufficed for the original conjecture by summation. The fixed-frequency and general linear partial theorems in Sections 1–4 remain valid; the new exact search extends the small-frequency theorem through f=5.
 
 ## 1. A fixed mate cannot block two consecutive gaps on one side
 
@@ -49,8 +49,61 @@ For a fixed P, start with distinct classes except all c positions identified. Ch
 
 All cases in the stated ranges are negative. At n=8,9 the numbers of c-position patterns are 21,28. At n=31,f=3 the search checks all 3654 position patterns, with 882 surviving individual-witness checks and 2044 recursive search nodes, no solution. Combined with Section 3, this proves n+1<=4f for every saturated letter of frequency <=3.
 
-## 5. Empirical evidence and next proof obligations
+## 5. Sharp failure at frequency six, even over four letters (Agent 2)
 
-The independent normalized four-letter enumeration through length 20 ([code](../sims/saturation.cpp)) tested letters with frequency <=floor(n/4) for saturation. There is no violation. At lengths 3,7,11,15,19 equality is possible (minimum saturated frequencies 1,2,3,4,5 respectively). At length 20 there are 21,444,290 normalized square-free words tested. These are finite observations, not proof for f>=4. A naive charge of at most four blocked gaps to each mate fails: the central unique letter of 0102010 has six blocked gaps (periods 1,2,4 on each side). A stronger average bound 2B_c<=n+1+4f, where B_c counts blocked gaps, also fails: W=0102010302030, c=2, f=2, has 12 blocked gaps out of 14. A viable proof must use full saturation rather than a blanket per-mate bound.
+The proposed inequality is false. The following explicit words of length 24 each contain exactly six c's, are square-free, and are saturated for c:
 
-Next: prove a discharging inequality for special and ordinary gaps in the run decomposition; extend the exact witness search with symbolic length constraints, or prove a Hall-type matching for short half-intervals of minimal insertion witnesses. The frequency conjecture would resolve the original open problem but is not yet established. No verified distinct solution count claimed.
+- Five letters: acabdcdebdcdabdcdecbdcde.
+- Four letters: bcbdabcbdcadabcbdcdabcbd.
+
+Thus \(n+1=25>24=4f\), including on the intended four-letter alphabet. Neither word is extremal: for example, in the four-letter word, insertion of a at gap 1 remains square-free.
+
+For a direct certificate, the maximum common-prefix lengths over pairs of suffixes at displacement \(h=1,\ldots,12\) in the five-letter word are
+\[
+(0,1,1,1,4,5,1,1,1,6,4,1),
+\]
+and in the four-letter word are
+\[
+(0,1,1,1,4,1,6,7,1,1,1,1).
+\]
+Every entry is strictly below its displacement, proving square-freeness by checking all possible square periods. For insertion of c at gap \(b=0,\ldots,24\), the following pairs \((a,h)\) identify a square of length \(2h\) starting at zero-based augmented position \(a\), in the four-letter word:
+\[
+\begin{gathered}
+(0,2),(1,1),(1,1),(0,2),(0,6),(5,2),(6,1),(6,1),(5,2),\\
+(9,1),(9,1),(11,7),(8,3),(13,2),(14,1),(14,1),(13,2),\\
+(17,1),(17,1),(16,2),(20,2),(21,1),(21,1),(20,2),(11,7).
+\end{gathered}
+\]
+Each is checked simply by equality of its two halves. The [direct checker](../sims/verify_frequency_counterexample.py) tests both words and all insertion gaps, without relying on the search or on a cited lemma.
+
+### Exact extension through frequency five
+
+The failure first occurs at f=6, even allowing arbitrary alphabets. We extend the previously proved f<=3 case by exact finite exhaustion for f=4,5, using the following sharper structural ranges.
+
+For an insertion in run \(U_i\), the inserted c has rank \(i\) among the \(f+1\) augmented occurrences, numbered from zero. Any special witness contains \(2h\) consecutive occurrences of c, \(h\ge2\), with exactly h in each half. Its rank window starts at \(j\) with
+\[
+\max(0,i-2h+1)\le j\le\min(i,f+1-2h).
+\]
+Choose an adjacent pair of c's within the half containing the insertion, one of them the inserted c. Such a pair exists because h>=2. Its distance must equal that of the corresponding adjacent pair of original c's in the other half. The latter distance is fixed throughout the run, since both positions are shifted by the same amount or neither is shifted. The former distance is affine in the insertion location with slope +1 or -1. Therefore each rank window determines at most one special gap. A valid upper bound is
+\[
+S_i=\sum_{h=2}^{\lfloor(f+1)/2\rfloor}
+\max(0,\min(i,f+1-2h)-\max(0,i-2h+1)+1).
+\]
+
+Section 3 now gives \(r_0\le 2S_0+1,\ r_f\le2S_f+1\), and each interior \(r_i\le\min(r_{i-1},r_{i+1})+4S_i+4\). Propagating these bounds inward from both endpoints gives:
+- f=4: S=(1,2,2,2,1), run upper bounds (3,15,27,15,3), hence n<=67.
+- f=5: S=(2,3,4,4,3,2), run upper bounds (5,21,41,41,21,5), hence n<=139.
+
+The [bounded-run verifier](../sims/run_witness.cpp) enumerates all positive interior and nonnegative endpoint run lengths satisfying these bounds and the adjacent inequalities, with n>=4f and reflection symmetry. For a nontrivial gap b, each possible original c mate at augmented position q determines period |q-b|. Enumerate all starts of a square of that period containing both positions, requiring equal c/non-c indicators in its two halves. It is safe to exclude the inserted c being the last symbol of the first half or first symbol of the second half: deletion then leaves an original square of period one less. Also the no-consecutive-same-mate lemma (Section 1) gives a necessary dynamic-programming filter: keep the set of possible last mates and discard a candidate mate only when the preceding set is that same singleton. These filters only remove impossible patterns. Build non-c equality constraints for the remaining witnesses and use the exact rollback union-find search of Section 4; a leaf is realizable over an arbitrary alphabet by distinct class labels. Thus the search is exhaustive, not a bounded alphabet experiment.
+
+Compile g++ -std=c++17 -O3 run_witness.cpp -o run_witness, then ./run_witness 4 and ./run_witness 5. Exact counts:
+| f | Reflected run patterns | Indicator-surviving | Individually feasible | Equality-search nodes | Solutions |
+|---|---:|---:|---:|---:|---:|
+| 4 | 24,570 | 187 | 151 | 581 | 0 |
+| 5 | 4,712,500 | 2,224 | 1,717 | 7,132 | 0 |
+
+The same algorithm recovers the earlier f=2,3 exclusions. The counterexample at f=6 is independently directly checked, so its validity is not contingent on any search exhaustiveness. It was found by adding a coarsening search on the non-c equality classes into three symbols; every possible original square must have at least one unequal matched pair. No claim is made about the entire f=6 census or maximal possible length.
+
+## 6. Remaining route
+
+The unrestricted and restricted frequency inequalities are both disproved. The original four-letter extremal conjecture remains open. The general bound n<=35f-3 and the exact f<=5 theorem are still useful: any hypothetical extremal word must have at least one frequency f<=floor(n/4), and that frequency is at least six, so its length is at least 24. (The exact normalized enumeration through length 20 is superseded by this stronger exclusion.) A valid successor needs a joint constraint on the saturation of several distinct letters rather than a per-letter bound. The explicit quaternary example has frequencies (a,b,c,d)=(4,8,6,6), with only c saturated; this is the relevant distinction. Independent review of the finite f=4,5 certificate remains pending.
