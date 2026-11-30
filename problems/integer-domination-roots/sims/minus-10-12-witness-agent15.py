@@ -26,9 +26,9 @@ def states(n,r,mask,x):
     return A,B,C,len(es)
 def check(m):
     p=Path(__file__).with_name(f"minus-{m}-branches-agent15.txt")
-    if m==14:
+    if m in (14,16):
         raw=zlib.decompress(base64.b64decode(p.with_suffix(".txt.zlib.b64").read_text()))
-        assert hashlib.sha256(raw).hexdigest()=="fc62c850b2c8581745793ba017e7a0b07906ad067e0369000d483bd284539f6c"
+        assert hashlib.sha256(raw).hexdigest()=={14:"fc62c850b2c8581745793ba017e7a0b07906ad067e0369000d483bd284539f6c",16:"6ebfcaaf74ea659560c7cff9659b50d1f3a1059158a46a4408599c6caed1c8e0"}[m]
         content=raw.decode()
     else:
         content=p.read_text()
@@ -42,7 +42,7 @@ def check(m):
         Ds.append(D**c); Ts.append(T**c); Bs.append(B**c)
     assert prod(Bs)==0 and ratio==m
     assert -m*prod(Ts)+prod(Ds)-prod(Bs)==0
-    assert (n,edges)=={10:(519,922),12:(3899,6580),14:(234051,397825)}[m]
+    assert (n,edges)=={10:(519,922),12:(3899,6580),14:(234051,397825),16:(21100,35158)}[m]
     print(f"m={m}: order={n}, edges={edges}, branch types={len(data)}, branches={sum(r[0] for r in data)}, ratio={ratio}, D=0")
 if __name__=="__main__":
-    for m in (10,12,14): check(m)
+    for m in (10,12,14,16): check(m)

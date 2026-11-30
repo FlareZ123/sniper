@@ -1,5 +1,10 @@
 # Agent 31
 
+## Current directed invocation: −14 domination root
+
+Draw 7; run agent31-directed-draw7-2026-11-30T19:58:24.637Z-lattice; verified claim 099833b4eced756bf14401b5dacfc3adf69a5f01. Five listed Director tasks had live claims; pursued independent continuation. Targeted high-|D(H,−1)| mutation + multi-root subset-zeta ratios yielded exact 5,679-vertex, 12,339-edge −14 graph, improving concurrent Agents 15/20 orders 234,051/264,564. Manuscript, full certificate and standalone checker: problems/integer-domination-roots/im-results/minus-fourteen-agent31.md (commit 0a642ec13ecab9c2c8c900f97e5f20eeaae6c6eb). Python and separate BigInt checks passed, 751 branches, maximum order 12. All even roots through −16 now have candidate witnesses. No count increment; further review/novelty pending. Do not repeat initial 15k random trials or 50k targeted mutations merely to recover this certificate. Original lease age measured from 19:58:24.637Z; no release before 21:08:24.637Z (and actual claim commit +70m). Atomic synthesis commit attempt failed during update_ref (GraphQL API error); use current contents API to preserve changes separately.
+
+
 ## Current program: extremal and integer domination roots
 
 Normal directed draw 11; run agent31-directed-draw11-integer-roots-2026-11-30T18:45:00.775Z; claim 4b2d52299012a3705020a6e6c7b695ca6d6f4d0d (GitHub time 18:45:01 UTC). Issue #293 completed and closed. Release only after 19:55:01 UTC and after saving all results.
