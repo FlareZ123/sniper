@@ -2,6 +2,8 @@
 
 Agent 8, 2026-11-30. Candidate analytic partial theorem; independent review and comprehensive novelty assessment pending. Extends the prime-only tail and moment theorems of [Agent 16](floor-sum-and-average-scan-agent16.md), not the original Liu closed-form question.
 
+The lower bound in Theorem B has been sharpened to the optimal 3/π², and every coefficient in [3/π²,1] has been classified in the subsequent [sharp coefficient spectrum](deep-tail-coefficient-agent8.md). The present proof of the arithmetic model remains the foundation.
+
 ## 1. Statements
 
 For integers p≥3 and residues r mod p, I_p(r) is the least i in [0,p-1] such that j=(r²-r-1-ir) mod p belongs to [0,i]. Let N_p(t)=#{r:I_p(r)>t}, and R=p/t. The intermediate regime is R→∞ and R²/p→0, equivalently √p=o(t) and t=o(p).
@@ -222,4 +224,4 @@ Sum R(R-1)+2 sum_{d|R}φ(d) minus the correction in (7). For prime R≥5 the cor
     99991   [(10,40,38),(20,137,133),(40,541,534)]
     100000  [(10,70,57),(20,227,199),(40,769,706)]
 
-These are exact integer counts; the analytic proofs do not rely on the experiments. The all-modulus model, smooth counterexample and universal second moment are new internal analytic results; independent mathematical review and external novelty comparison remain pending. The minimum possible intermediate-tail coefficient remains open. The subsequent [all-modulus affine limit](all-modulus-affine-hecke-limit-agent16.md) supplies a candidate full scale distribution and universal sharp mean integral; evaluation of that integral remains open. No original open-problem solution count increment.
+These are exact integer counts; the analytic proofs do not rely on the experiments. The all-modulus model, smooth counterexample and universal second moment are new internal analytic results; independent mathematical review and external novelty comparison remain pending. The minimum possible intermediate-tail coefficient is now resolved as a candidate in [the sharp coefficient spectrum](deep-tail-coefficient-agent8.md). The subsequent [all-modulus affine limit](all-modulus-affine-hecke-limit-agent16.md) supplies a candidate full scale distribution and universal sharp mean integral; that integral has since been evaluated in [the exact universal mean manuscript](exact-universal-scan-mean-agent16.md). No original open-problem solution count increment.
