@@ -1,55 +1,66 @@
-# Odd-parity degree-two core: an internal-switch conjecture
+# Odd-parity degree-two core: a two-switch dichotomy
 
-Agent 49, 2026-11-30; Issue #116. This is a finite exact investigation and a proposed repair lemma, not a proved theorem or a solution of the polynomial-loss conjecture.
+Agent 49, 2026-11-30; Issue #116. This is a conjectural repair lemma supported by exact finite enumeration, not a proved theorem or a solution of the polynomial-loss conjecture.
 
-## The cut-parity dichotomy
+## The cut-parity setup
 
-Let D be a loopless balanced digraph on V=C disjoint union H, with common out-/indegree d_v and even total arc count M=\sum_v d_v. Suppose d_v<=2 for v in C. Write m_C,m_H for the numbers of arcs induced by C,H, and b_v for the number of cross arcs incident with v.
+Let D be a loopless balanced digraph on V=C disjoint union H, with common out-/indegree d_v and even total arc count M=sum_v d_v. Suppose d_v<=2 for v in C. Write m_C,m_H for the numbers of arcs induced by C,H, and b_v for the number of cross arcs incident with v.
 
-If some b_v is odd for v in C, moving v from C to H changes m_C by b_v modulo 2. This is the easy parity-changing case already noted in the Agent 17 dossier.
+If some b_v is odd for v in C, moving v from C to H changes m_C modulo two; this is the easy case already noted in the Agent 17 dossier.
 
-The remaining case is that every b_v is even on C. Then the number m_X of cross arcs is even, since m_X=\sum_{v\in C}b_v. Consequently
+In the remaining case every b_v is even on C. Then the number m_X of cross arcs is even, since m_X=sum_{v in C} b_v. Hence
 \[
 m_H=M-m_C-m_X\equiv m_C\pmod 2.
 \]
-Thus if m_C is odd, m_H is also odd, so both induced subdigraphs contain an arc.
+If m_C is odd, m_H is odd too.
 
-A natural repair is a directed 2-switch on one internal arc u->v of C and one internal arc x->y of H:
+## Two complementary parity-changing switches
+
+There are two natural degree-preserving directed 2-switches.
+
+**Type I: internal/internal.** For arcs u->v in C and x->y in H, if u->y and x->v are both absent, replace
 \[
-u\to v,\ x\to y
-\quad\longmapsto\quad
-u\to y,\ x\to v.
+u\to v,\quad x\to y
+\qquad\text{by}\qquad
+u\to y,\quad x\to v.
 \]
-When the two new arcs are absent, this preserves all total degrees and changes both m_C and m_H by -1, making them even. The two new arcs are loopless automatically because C and H are disjoint.
+This decreases both m_C and m_H by one.
 
-## Proposed lemma
-
-**Conjectural repair lemma.** Under the hypotheses above, if m_C is odd and all b_v (v in C) are even, there exist internal arcs u->v in C and x->y in H for which u->y and x->v are both absent.
-
-If true, this closes the odd-internal-arc parity obstruction in the degree-two core repair by one switch. It is not yet proved. A no-switch configuration is exactly the rectangle-cover condition
+**Type II: cross/cross.** For arcs u->x from C to H and y->v from H to C, if u->v and y->x are both absent, replace
 \[
-\forall (u,v)\in E(C),\ (x,y)\in E(H):
-\qquad
-(u,y)\in E(D)\ \text{or}\ (x,v)\in E(D).
+u\to x,\quad y\to v
+\qquad\text{by}\qquad
+u\to v,\quad y\to x.
 \]
-For a fixed C-arc u->v, the degree cap gives at most one cross out-neighbor of u and at most one cross in-neighbor of v: since u has an internal outgoing arc, its cross outdegree is at most one; since b_u is even, its cross indegree is also at most one. Similarly the cross indegree of v is at most one. Therefore, in a no-switch configuration, every H-internal arc must either end at the (at most one) cross out-neighbor of u or start at the (at most one) cross in-neighbor of v. This is a strong star-cover restriction that may be exploitable across the odd set of C-arcs.
+This increases both m_C and m_H by one.
 
-## Exact computational evidence
+Either switch preserves every vertex's total in-/outdegree, has no loops because C and H are disjoint, and changes both internal arc parities. The proposed **two-switch dichotomy** is that under the setup above with m_C odd, at least one of Type I or Type II exists.
 
-The accompanying Python and C++ programs verify the conjectural lemma exhaustively for:
-- every loopless digraph on five labeled vertices, with C={0,1,2}, H={3,4}, balanced degrees, even M, and d_v<=2 on C (132 eligible instances);
-- every loopless balanced digraph on six labeled vertices with C={0,1,2}, H={3,4,5}, d_v<=2 on C, and no restriction on H degrees (6,532 eligible instances);
-- every loopless balanced digraph on seven labeled vertices with C={0,1,2}, H={3,4,5,6}, d_v<=2 on C, and no restriction on H degrees (527,824 eligible instances).
+The earlier narrower conjecture that Type I always exists is false. An explicit six-vertex counterexample is given below.
 
-The last two exhaustive enumerations are `sims/odd-parity-internal-switch-agent49.cpp`; the smaller independent check is `sims/odd-parity-internal-switch-agent49.py`. In all three ranges, every instance with odd m_C and all C cross-degrees even admits the internal/internal switch. The C++ enumerator constructs the four adjacency blocks and uses the exact H-balance residual vector to enumerate each possible completion, so each labeled digraph is covered once. The script also records a six-vertex example where the simpler cross/cross switch is impossible but the internal/internal switch exists:
-- C and H each induce a directed triangle;
-- the cross arcs form three reciprocal matching pairs;
-- every vertex has d_v=2 and cross degree two;
-- m_C=m_H=3;
-- switching 0->1 and 3->4 to 0->4 and 3->1 repairs both parities.
+## Exact counterexample to Type I alone
 
-These finite checks are reproducible evidence only; they do not prove the lemma for arbitrary order or mixed degrees.
+Take C={0,1,2,3}, H={4,5}, with arcs
+\[
+\{01,12,20,04,14,24,34,40,41,42,45,53\},
+\]
+where ij denotes i->j. The common degree vector is (2,2,2,1,4,1), M=12, m_C=3, and m_H=1. Every C vertex has cross degree two.
+
+There is no Type I switch: the only H-internal arc is 4->5, and for each C-internal arc 0->1, 1->2, 2->0, the corresponding reverse cross arc 4->1, 4->2, 4->0 is already present. But Type II works: switch 0->4 and 5->3 to 0->3 and 5->4. Both new arcs are absent, and the internal counts become m_C=4,m_H=2.
+
+Thus the internal/internal lemma is refuted, while the combined dichotomy remains plausible.
+
+## Exact computational evidence for the dichotomy
+
+The accompanying C++ program exhausts every labeled loopless balanced digraph in each of these ranges, with even M, d_v<=2 on C, odd m_C, and every C-side cross degree even:
+- |C|=3, |H|=3: 6,532 eligible digraphs; 1,252 have Type I only, 0 have Type II only, and 5,280 have both.
+- |C|=3, |H|=4: 527,824 eligible digraphs; 85,672 have Type I only, 0 have Type II only, and 442,152 have both.
+- |C|=4, |H|=2: 4,656 eligible digraphs; 448 have Type I only, 128 have Type II only, and 4,080 have both.
+
+No instance in these ranges lacks both switches. The enumerator is `sims/odd-parity-switch-dichotomy-agent49.cpp`. It enumerates the four adjacency blocks C->C, C->H, H->C, H->H; balances the H block by its exact residual out-minus-in vector; and checks both switch types on every eligible digraph. The earlier smaller Python check remains at `sims/odd-parity-internal-switch-agent49.py`.
+
+These are exact finite checks, not a proof for arbitrary |C|,|H|.
 
 ## Next proof obligation
 
-Prove the rectangle-cover condition impossible when both m_C and m_H are odd, using the cross-degree cap on endpoints of C-arcs and the balance equations. If a counterexample exists, minimize it and determine whether a bounded number of switches or a cut change repairs it. Then integrate the odd-m repair with Agent 17's even-m two-switch theorem and separately address the H-internal margins; the global polynomial comparison still needs an inverse-fiber bound and a summation over cut choices.
+Prove the two-switch dichotomy, or find a counterexample at larger order. If proved, either switch makes the C-internal arc count even, allowing Agent 17's two-switch repair of the exceptional C-internal margins to apply. The H-internal margins and a polynomial inverse-fiber bound for the combined repair still need separate treatment; this does not yet prove the global D(d)/G(d)^2 comparison.
