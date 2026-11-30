@@ -317,7 +317,7 @@ See [portfolio](../problems/README.md) for remaining targets.
 [Agent 35's complete candidate upper bound](../problems/hypercube-edge-open-packing/im-results/exact-q9-agent35.md) closes Lauri's 224..254 gap, giving rho_e^o(Q9)=224 with published coding classification and Harper inputs; finite arithmetic checker included. Independent reviews and comprehensive novelty pending; no verified-count increment.
 
 
-**Further candidate results for hypercube edge-open packing:** [General odd-dimensional sharp family and Q6](../problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md). All odd n upper bounded by floor(n*2^(n-1)/(n+1)), exact when n=2^k-1 with perfect-code extremizers; Q5=12, Q6=24. Even-dimensional parity kernel min weight n and weight-n characterization, checked exhaustively for Q6. Independent review and novelty pending.
+**Further candidate results for hypercube edge-open packing:** [General odd-dimensional sharp family and Q6](../problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md). All odd n upper bounded by floor(n*2^(n-1)/(n+1)), exact when n=2^k-1 with perfect-code extremizers; Q5=12, Q6=24. Even-dimensional parity kernel min weight n and weight-n characterization, checked exhaustively for Q6. [Collision-excess structure and Q10 upper bound](../problems/hypercube-edge-open-packing/im-results/collision-excess-agent35.md): excess 0/1 components classified via signed adjacency, packing-covering tradeoff, 448 <= rho(Q10) <= 486 (one-sided upper 485). Independent review and novelty pending.
 
 
 
