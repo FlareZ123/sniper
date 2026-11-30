@@ -71,3 +71,7 @@ Output: 1820 and [1,16,120,158,0,...,0]. This proves the numerical value without
 Discovery: random degree-preserving switches of a regular graph on fourteen word vertices with two fixed independent centers, retaining exactly seven word neighbors at each center (even versus odd labels). Optimized the count of four-subsets whose closure admits domination. Seed 202 reached zero at iteration 1,405,847. This does not establish that order sixteen is globally minimal; that question is open here.
 
 For larger fixed k,m and the sharp universal repair see [the analytic construction](degree-condition-counterexample-agent29.md) and [the sharp positive theorem](sharp-universal-replacement-agent29.md).
+
+## Kernel-checked finite complement certificate
+
+The standalone Lean file [limited16.lean](../sims/limited16.lean) (Lean 4.36.0-rc2) checks every 16-bit complement mask in sixteen blocks using `by decide`. The theorem `no_large_white` bounds every feasible complement by three; `white_three` exhibits the mask for {13,14,15}. Axiom reports: `each_mask` and `no_large_white` use `propext, Quot.sound`; `white_three` uses `propext`. No `sorryAx` or native evaluation. This certifies the finite predicate, while the graph-theoretic interpretation above supplies its mathematical meaning.
