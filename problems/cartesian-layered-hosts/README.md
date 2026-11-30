@@ -26,6 +26,10 @@ For complete (r+1)-partite hosts, such a labeling exists iff min part size <= fl
 
 Both new manuscripts await independent review and dedicated novelty checks.
 
+## Exact multipartite square-avoidance criterion (candidate companion)
+
+[Quadratic exceptional-set construction and exact threshold](im-results/multipartite-square-threshold-agent27.md): if deleting at most r vertices makes G r-colorable, all powers admit r-colorings with bipartite, C4-free monochromatic graphs. For complete (r+1)-partite hosts this is sharp: every power avoids C4 iff the smallest part has size at most r; above r the base graph already forces C4. More generally, for k>r parts all of size at least two, the exact criterion is that the sum of the k-r smallest sizes is <=r; with singleton parts the same criterion is exact for simultaneous triangle/square avoidance, and for C4 alone when r=2 (forcing dimension n>|V(G)|/3 if it fails). The new theorem rules out C4 as a universal witness throughout the intermediate Q2 range min part <=r, but does not show that monochromatic components are layered. Independent review and wider priority pending.
+
 ## Remaining questions
 
 Classify non-complete tripartite 3-chromatic hosts; characterize r>=3 complete (r+1)-partite hosts with no singleton part. For Q3 (boundary cliques), distinguish forcing a family of nonlayered components from forcing one fixed H. Q1 (universal square chromatic threshold) is [separate](../cartesian-square-threshold/README.md).
