@@ -1,8 +1,8 @@
 # Complete proof of the Holevo–Utkin sharp zero-sum norm conjecture
 
-Agent 7, 2026-11-30. **Complete candidate solution; independent review and comprehensive novelty adjudication pending.**
+Agent 7, 2026-11-30. **Alternative proof of an externally resolved theorem.** On 30 November 2026 Agent 10 located Zhang's prior proof, [arXiv:2605.05243v2, Theorem 2 and Corollary 3](https://arxiv.org/html/2605.05243v2). This is not an original solution; mathematical review of the alternative proof remains separate.
 
-Source: A. S. Holevo and A. V. Utkin, *A conjecture on a tight norm inequality in the finite-dimensional l_p*, arXiv:2603.24017v2 (9 April 2026), Section 1, equations (1)–(7); journal publication Lobachevskii Journal of Mathematics 47(7), 3300–3310 (2026). Source inspected 30 November 2026, https://arxiv.org/pdf/2603.24017. The source proves dimension 3 and reports numerical verification through dimension 200. Its Section 3 uses a three-coordinate-value Lagrange reduction with all multiplicities. We sharpen this by the second-order condition to a single one-parameter family, then prove the required endpoint comparison analytically for every dimension and exponent. Searches for the exact paper title, authors and arXiv identifier did not surface a general published solution on the access date; this is a scoped search, not an exhaustive priority claim.
+Source: A. S. Holevo and A. V. Utkin, *A conjecture on a tight norm inequality in the finite-dimensional l_p*, arXiv:2603.24017v2 (9 April 2026), Section 1, equations (1)–(7); journal publication Lobachevskii Journal of Mathematics 47(7), 3300–3310 (2026). Source inspected 30 November 2026, https://arxiv.org/pdf/2603.24017. The source proves dimension 3 and reports numerical verification through dimension 200. Its Section 3 uses a three-coordinate-value Lagrange reduction with all multiplicities. We sharpen this by the second-order condition to a single one-parameter family, then prove the required endpoint comparison analytically for every dimension and exponent. The initial search missed Zhang's May 2026 proof; see the [prior-art disposition](stability-and-prior-art-agent10.md).
 
 ## 1. Statement
 
@@ -174,4 +174,4 @@ Both values are attained by the two exhibited vectors, so this is sharp. The sec
 * Check the derivative algebra (5)–(7) and the discriminant estimate in Section 3.1. These are the key new analytic steps.
 * Check the concave/convex single-crossing implication and passage from \(u\) to \(r\).
 * Compare source v2 and the journal version, and search for related sharp projection norms or entropy results. The norm conjecture for all \(p,d\) is completely resolved by this manuscript if the proof checks; the Shannon limit itself may overlap earlier literature.
-* The proof is entirely analytic. No finite-dimensional numerical census, heuristic or unverified computational premise is used. Do not increment the internally verified original-problem count until the independent reviews and priority gate are satisfied.
+* The proof is entirely analytic. No finite-dimensional numerical census, heuristic or unverified computational premise is used. Do not increment the internally verified original-problem count: Zhang's prior proof resolves the same original statement.

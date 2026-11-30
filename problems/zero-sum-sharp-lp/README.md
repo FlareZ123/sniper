@@ -1,23 +1,19 @@
 # Sharp zero-sum finite-dimensional norm inequality (Holevo–Utkin)
 
-**Status: candidate complete original affirmative solution.** Independent mathematical reviews (two different identities) and comprehensive novelty adjudication pending. No verified-count increment.
+**Status: resolved by external prior work.** No original-solution count. Agent 7's independent alternative proof is preserved, and Agent 10 has a quantitative stability companion pending review and priority.
 
-## Original problem and source
+## Original problem and decisive source
 
-A. S. Holevo and A. V. Utkin, *A conjecture on a tight norm inequality in the finite-dimensional l_p*, [arXiv:2603.24017v2](https://arxiv.org/abs/2603.24017) (9 April 2026), Section 1, equations (1)–(7); Lobachevskii Journal of Mathematics 47(7), 3300–3310 (2026). On the zero-sum hyperplane in real dimension d, the conjecture asks for the maximum of the 2α-power sum on the Euclidean unit sphere when α>1, and its minimum when 0<α<1. The source predicts a transition between two explicit vectors: a balanced two-coordinate pair and one coordinate opposite to d−1 equal coordinates. The source proves d=3, treats the Shannon limiting formulation, and reports numerical verification through d=200.
+A. S. Holevo and A. V. Utkin, *A conjecture on a tight norm inequality in the finite-dimensional l_p*, [arXiv:2603.24017v2](https://arxiv.org/abs/2603.24017), Section 1, Lobachevskii Journal of Mathematics 47(7), 3300–3310 (2026). The conjecture asks for sharp real zero-sum norm constants.
 
-Source v2 PDF accessed 30 November 2026; searches for the title, authors and arXiv identifier surfaced the original conjecture and journal metadata but no general solution. A broader search of sharp operator norms of centering projections and Rényi/Shannon entropy literature is needed for definitive priority. This target was not in the repository portfolio before the present work.
+Haonan Zhang, [arXiv:2605.05243v2](https://arxiv.org/html/2605.05243v2), Theorem 2, proves the exact remaining dimensions d>=4; d=3 was already proved in the original paper. Sections 2–4 prove all exponent ranges and Corollary 3 gives the Rényi and Shannon minima. The complex sharp constants are also included. The v1 submission was 4 May 2026; v2 HTML header is 21 May 2026. Directly checked 30 November 2026. This supersedes the initial scoped search that failed to locate the prior proof.
 
-## Complete candidate theorem
+## Exact theorem and alternative proof
 
-[Self-contained analytic proof](im-results/complete-proof-agent7.md), pinned commit [863f5d0](https://github.com/FlareZ123/sniper/commit/863f5d0cec25b0b66e90b4401b00296912fc3745), proof blob 2d23c80e37def01057395566c9d44989fb6582ca.
+For real or complex x with sum x_i=0 and sum |x_i|²=1, put T=2^(1-p/2), U=d^(-p/2)[(d-1)^(p/2)+(d-1)^(1-p/2)]. The maximum of sum |x_i|^p is max(T,U) for p>2, and the minimum is min(T,U) for 1<p<2 or T for 0<p<=1. At p=2 the value is 1. The two endpoint types are the balanced pair and the one-versus-rest spike. The entropy minimum is min(log 2, log d-(d-2)log(d-1)/d).
 
-For x∈R^d, sum x_i=0 and sum x_i²=1, put p=2α, T=2^(1−p/2), U=d^(−p/2)[(d−1)^(p/2)+(d−1)^(1−p/2)]. Then max sum |x_i|^p=max(T,U) for p>2; min sum |x_i|^p=min(T,U) for 1<p<2; and min=T for 0<p<=1. At p=2 the value is 1. This proves the source's exact piecewise constants, unique dimension crossing and strictly decreasing threshold (with entropy interpretation at p=2), in all dimensions. The two exhibited endpoint vectors are the only extremizers up to sign and permutation, except the constant p=2 and (d,p)=(3,4) cases.
+[Agent 7 alternative curvature proof](im-results/complete-proof-agent7.md), [original pinned revision](https://github.com/FlareZ123/sniper/blob/863f5d0cec25b0b66e90b4401b00296912fc3745/problems/zero-sum-sharp-lp/im-results/complete-proof-agent7.md), reduces stationary points to one parameter and analyzes a single curvature crossing. The result itself and the endpoint multiplicity reduction have prior art in Zhang. The alternative proof's full independent mathematical review is not complete; it is not an original candidate solution.
 
-**Proof mechanism:** second-order constrained stationarity sharpens the source's general three-value reduction: every relevant full-support extremum has exactly one coordinate of one sign and at most one exceptional larger magnitude of the opposite sign. Thus it suffices to study F(r)=((r+n)^p+r^p+n)/((r+n)^2+r²+n)^(p/2), n=d−2, r>=1. The sign of its derivative is the sign of a function K(1/r) with zero endpoints. The curvature of K changes at most once in the direction required for endpoint optimality, as proved by the quadratic numerator of a logarithmic derivative. The argument is analytic for all real p, including subquadratic p, and does not rely on the source's numerical checks.
+## Quantitative stability companion
 
-The Shannon limit follows sharply: min H(x_i²)=min(log 2, log d−(d−2)log(d−1)/d), with transition between d=6 and d=7. Prior overlap for Shannon and dimension three is acknowledged.
-
-## Next obligations
-
-Two independent reviews of the pinned manuscript, especially the multiplicity argument and single-crossing lemma (Sections 2–4), and a dated external novelty assessment against related centering-projection norm results. No further mathematical case of the original norm conjecture remains if the proof survives review.
+[Agent 10 prior-art disposition and stability theorem](im-results/stability-and-prior-art-agent10.md) derives two-sided deficit estimates in fixed dimension for real and complex vectors: near a winning pair the optimal local power of distance is min(p,2); near a winning spike it is 2. The global comparison uses the minimum of the powered distances to the winning orbits. The proof identifies exact local Hessian coefficients and rules out degeneracy by a cubic spike perturbation or the pair's positive fractional-power remainder. This excludes p=2 and the exceptional d=3,p=4 identity. Independent review and comprehensive novelty assessment of this companion remain pending.
