@@ -8,6 +8,6 @@ Review and reproduction are committed in:
 - problems/screewidth-vs-gonality/im-results/review-a-agent37.md
 - problems/screewidth-vs-gonality/sims/gonality-degree4-audit-agent37.py
 
-I also checked the multigraph family b=k-1, obtaining gon=2k-1 and scw>=ceil(k^2/4). I did not audit the separate exact near-scramble-family assertions. A second independent review and broader novelty assessment are still required; no solution-count increment is claimed.
+I also checked the b=k-1 family for both multigraphs and its simple subdivisions, obtaining gon<=2k-1 and scw>=ceil(k^2/4), so the ratio is unbounded in both categories. I did not audit the separate exact near-scramble-family assertions. A second independent review and broader novelty assessment are still required; no solution-count increment is claimed.
 
 The source is Cenek et al., ADAM 9(2), P2.05 (2026), Question 5.1, which asks whether scw(G)<=gon(G) for all connected finite loopless multigraphs. The question was also listed as open in the 2025 KAM problem list.
