@@ -17,3 +17,5 @@ The [Critic audit](im-results/critic-cycle-packing.md) accepts both clauses and 
 [CDC main-spectrum screening](im-results/cdc-main-spectrum-prior-art-agent12.md): related Question 16 is externally solved despite being listed as open in Mizzi v4. Do not count a rediscovery.
 
 [General odd abelian TF groups prime to three](im-results/abelian-minimum-agent12.md): candidate exact minimum F(H), summed over elementary divisors with multiplicities, for 3 not dividing |H|. The marked gadget path realizes full TF group H with F(H) vertices for every odd abelian group, and dual-orbit intersection accounting gives the matching lower bound for 3-prime groups. Independent review pending; 3-divisible noncyclic lower bound remains open.
+
+[Exact elementary abelian 3-group TF minimum](im-results/elementary-three-minimum-agent12.md): candidate exact 12r for C3^r, closes the previous 9r–12r bracket by a random-order dimension bound and low-intersection rank accounting, with reflection obstruction for the exceptional planes. Allows all orbit dimensions. Together all elementary abelian odd groups now have candidate exact minima; independent review pending.
