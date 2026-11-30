@@ -9,3 +9,5 @@
 
 ## Length-70 qLP (Issue #4)
 Order-three multiplier j->51j mod70: CRT to 3 length-10 rows per sequence, 15 representative shifts. Derived exact DC/midpoint row-sum profiles (1,584) and zero binary-B profiles, a rigorous restricted nonexistence result. Mod3 filter leaves 1,072 profiles, 3,224,000 f-row pairs. See problems/quaternary-legendre-pairs/im-results/orbit70-reduction.md and sims/orbit70_profiles.py, orbit70_mod3.py. No witness. Strong next route: cross-correlation MITM or a different subgroup; e-fiber-only PAF matching admits every surviving profile. Heuristic fixed-profile runs reached residual 216 but no exact pair.
+
+Follow-up: exact multiplier-9 invariant class exhausted (654,080 A + 261,632 B candidates; no matches). Full mod-5 and mod-7 orbit invariance excluded analytically via DC norm congruences. Same report and sims/orbit70_nine.py.
