@@ -5,9 +5,9 @@
 ## New theorem: smaller simultaneous sharpness family
 
 Fix integers m>=2 and L>=3. Set q=mL, X=(Z/qZ)^L, N=q^L, d=N/m. There exists a connected d-regular simple graph G on N+m vertices with an efficient dominating set of m vertices such that, **simultaneously for every 1<=k<=L-1**,
-[
+\[
 \gamma(G)=m,\qquad \gamma_k^L(G)=md-k+1.
-]
+\]
 In particular taking L=k+1 reduces the original construction's alphabet exponent from k+3 to k+1, giving order (m(k+1))^(k+1)+m. No numerical or finite-search premise is needed. The exponent in m is optimal within the class of regular cores where every (k+1)-set percolates at threshold k+1 (see below).
 
 ### Agreement graph bootstrap lemma (new independent argument)
@@ -35,9 +35,9 @@ For any 1<=k<=L-1 let W be the complement of a k-limited dominating set D. W is 
 ### Exponent lower bound for universal-percolation cores
 
 Let H be any (d-1)-regular core with N=md vertices, m>=2, such that every r-set percolates under threshold r (N>r). Every r-set must have a common neighbor outside itself, otherwise it is already closed. Counting pairs (vertex, r-subset of its open neighborhood) gives
-[
+\[
 N\binom{d-1}{r}\ge\binom{N}{r}.
-]
+\]
 If d-1<r the property is impossible. Otherwise each factor (d-1-i)/(N-i) for 0<=i<r is strictly less than 1/m, so N>m^r. With r=k+1 our agreement construction has N=(k+1)^(k+1)m^(k+1), hence achieves the optimal exponent for fixed k within this proof architecture. This lower bound is not claimed for arbitrary equality graphs. In fact a weaker necessary bound N>m^k holds for any perfect-code d-regular graph attaining md-k+1: if k words in the core have no common word neighbor, their union with all centers gives a feasible complement of size m+k (domination follows from d>k).
 
 ## Audit of the pinned original
