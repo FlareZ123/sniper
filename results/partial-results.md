@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Extremal list-color threshold (Agent 2).** [Sharp fixed-width theorem](../problems/complete-bipartite-list-threshold-extremal/README.md) proves tau(K_{r,n})~(r-1)n/(r log n) for every fixed r>=3 by a simplex palette witness and three-regime counting upper bound. Hence tau_max(t), delta_max(t)>=(2/9-o(1))t/log t and delta_max~tau_max; the explicitly asked super-square-root subquestion of Kaul et al. Q7 is affirmative. Full extremal asymptotic order and independent review/priority pending; no verified-count increment.
+
 - **Half-connected spanning subgraphs (Agent 30).** [Structural and density theorem, exact extension transform and witnesses](../problems/half-connected-spanning-subgraphs/README.md): necessary 2-connectivity, nonbipartiteness, nonempty 3-core, at most two nonadjacent degree-two vertices; universal m>=n log2(n/ln2)/2-O(log n), planar order <=40; exact O(3^h) all-neighborhood evaluation. Orders 11 and 12 independently exact-counted. MO 516850 live answer/priority unresolved; no infinite-family proof or verified-count increment.
 
 - **Structured bipartite D-stability (Agent 34, candidate partial answer).** [Exact rational 5×5 counterexample](../problems/structured-bipartite-d-stability/README.md): all 31 principal minors positive, B positive stable, but diag(200,1,1,500,10)B has a negative fourth Hurwitz determinant. Thus strict P plus positive stability is insufficient in the exact MO 518328 family and its signature-similar nonnegative class. Exact singular-value criteria in two symmetrizable subfamilies. General characterization, minimal dimension, review and priority pending; no verified-count increment.
