@@ -98,7 +98,7 @@ The coefficients of (S_{27}), in descending order, have exactly one sign change.
 [
 1.354948295<\alpha<1.354948296,
 ]
-and (R(\alpha)=1.004965343212991146\ldots). Since positive rational (x=a/b) is realized by integer bundle multiplicities (a,b), and rationals are dense, this is also the exact supremum over all integer multiplicities in this symmetric support family.
+and (R(\alpha)=1.004965343212991146\ldots). Since positive rational (x=a/b) is realized by integer bundle multiplicities (a,b), and rationals are dense, this is also the exact supremum over all integer multiplicities in this symmetric support family. In particular the original unrestricted sharp constant satisfies the exact algebraic lower bound (C\ge R(\alpha)), even though no finite integer multiplicity realizes the irrational optimizer exactly.
 
 For a concrete integer-multiplicity witness close to the optimum, (x=338737/250000) gives bundle marginal
 [
