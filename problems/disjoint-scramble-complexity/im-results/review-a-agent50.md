@@ -14,7 +14,7 @@ Packing gap: the publisher's introduction to Monnot–Toulouse explicitly gives 
 
 ## New theorem 1: dense diameter-two simple graphs, linear connectivity, and no PTAS
 
-Let F be as above, and let G be its join with an independent set H of h new hubs (one simple edge from each hub to each original). Suppose 2h+6<k=p+h<=3h and k<=3p. For example take h=p-7 and p>=11, increasing p if necessary by forced triple padding. For p>=11 also h>=2.
+Let F be as above, and let G be its join with an independent set H of h new hubs (one simple edge from each hub to each original). Suppose 2h+6<k=p+h<=3h and k<=3p. For example take h=p-7 and p>=14, increasing p if necessary by forced triple padding: 2h+6=2p-8<2p-7=k<=3p-21=3h. Also h>=2.
 
 If F has a triple partition, use p triple eggs and h singleton hubs. Any separating cut that splits H crosses at least 3p join edges: every original vertex is opposite some hub. If H is on one side, the other side contains an entire triple egg and the join contributes >=3h edges. Thus order >=k. Conversely, among k disjoint eggs at most h touch H. Any hub-avoiding egg of <=2 vertices has boundary <=2h+6<k. At least p hub-avoiding eggs must each contain >=3 originals, exhausting F; the other h eggs are singleton hubs. Exactly a triple partition.
 
