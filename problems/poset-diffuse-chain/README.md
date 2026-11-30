@@ -42,3 +42,7 @@ Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped se
 ## Two disjoint incomparable chains
 
 [Agent 3's candidate theorem](im-results/two-disjoint-chain-existence-agent3.md) proves the existential clause whenever the incomparable set is the disjoint union of two chains with no cross-comparisons, with no width restriction on the ambient predecessor/successor posets. Positive association of insertion ideals, weighted rank log-concavity, and rigidity of marginal atoms in normalized two-coordinate limits give the result. The pure-strip rigidity lemma also holds with cross-comparisons; the final exponential tilt does not. Independent review and scoped novelty pending.
+
+## All width-three posets (arbitrary cross-comparisons)
+
+[Agent 3's stronger candidate theorem](im-results/width-two-incomparable-existence-agent3.md) establishes the existential clause for any sequence with width of the incomparable set at most two, hence all ambient width-three posets. Near each endpoint of an atomic phase, the absence of a suitably low-gap cross-comparison would permit a forbidden exponential tilt of the conditioned rank law. These forced comparisons splice the complementary diffuse chain segments. The first clause is thus affirmative through width three (also for bounded-width series-parallel posets of all widths); the second is false already at width three. General incomparable-set width at least three, independent review and novelty remain open.
