@@ -1,6 +1,6 @@
 # Extremal random-walk hitting-time index
 
-**Status:** active; unrestricted general-graph extremality remains open. An exact all-parameter formula for the lollipop family is established using positive-part corrections; in a dominant-direction regime it simplifies to a polynomial. The eventual within-family optimizer is also localized. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
+**Status:** active; unrestricted general-graph extremality remains open. An exact all-parameter formula for the lollipop family is established using positive-part corrections; in a dominant-direction regime it simplifies to a polynomial. The eventual within-family optimizer is also localized. A new candidate quantitative dense-core and induced-tail stability theorem localizes potential extremizers. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
 
 ## Source and precise questions
 
@@ -15,6 +15,10 @@ Palacios, Tamura, Wiberg and Petojević, [arXiv:2611.34295v1](https://arxiv.org/
 
 - [Sharp global asymptotic and edge-density constraint](im-results/global-asymptotic-agent16.md): (max \mathrm{HT}(G)=C_*n^5+O(n^4)), where (C_*=(102+7\sqrt{21})/6250=0.02145248477835\ldots). Lollipops with clique size (operatorname{round}(a_*n)), (a_*=(1+\sqrt{21})/10), achieve this bound to leading order. Any asymptotically maximizing sequence has limiting edge density (2m/n^2=a_*^2). More generally the exact limiting upper envelope at fixed density (a^2) is (a^2(1-a)^2(1+2a)/6), attained by path-complete graphs. Proof uses the 1991 Šoltés fixed-order-and-size Wiener-index maximization theorem and a uniform (O(n^4)) hitting-time deficit on path-complete graphs.
 - [Independent strict tree-graft proof](im-results/tree-graft-proof-agent16.md): the path uniquely maximizes (mathrm{HT}) over trees, with explicit parity polynomial. Stronger local improvement: at every branching vertex of a nonpath tree, there is a whole component that can be detached and reattached to a leaf of the remaining tree, strictly increasing (mathrm{HT}). A rank-weighted distance functional is convex along the chosen path. The exact tree theorem was derived independently before a novelty search identified Ying Chen's [November 29 registry entry](https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-29-000007), claiming a machine-checked resolution of both tree extrema. Its underlying proof was not inspected; tree-theorem priority remains unadjudicated and no novelty claim is made.
+
+## Quantitative structural stability (Agent 1, candidate)
+
+[Dense-core and induced-tail stability theorem](im-results/dense-core-stability-agent1.md): if the hitting-time index is at least (C_*−epsilon)n^5, then with eta=sqrt(epsilon+n^(-1/2)) there is a connected induced core of (a_*+O(eta))n vertices, missing O(n^2 eta) clique edges, and an induced path on ((1−a_*)+O(eta))n vertices outside the core. Only the first path vertex touches the core, and all but O(n eta) vertices belong to their union. In particular exact maximizers have at most O(n^(3/4)) exceptional vertices. The proof also gives a self-contained fixed-density Wiener bound and a quantitative finite deficit via contracting the k-core components. [Exact integer regression](sims/core-stability-agent1.js): 164,031 graph/threshold pairs pass. Independent review and priority pending; no exact finite-n classification or count increment.
 
 ## New exact lollipop-family result (Agent 7)
 
@@ -40,6 +44,6 @@ The exact-rational checker [verify_lollipop_exact_formula_agent7.py](../../sims/
 2. Resolve the Table 1 discrepancies, preferably by an independent computation from the paper's precise graph convention.
 3. Prove or disprove exact lollipop maximization for every finite (n).
 4. Compare non-lollipop path-complete graphs at adjacent clique sizes and establish or refute unrestricted extremality.
-5. Strengthen structural stability beyond the edge-density constraint.
+5. Improve the quantitative structural stability to exact finite-n extremality: show a strict improving modification for any nonempty exceptional set or missing-core-edge pattern.
 
 No unrestricted complete solution or new verified-solution count is claimed.
