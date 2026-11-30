@@ -71,7 +71,7 @@ def signatures(T,p,nlo,detailed=False):
     loss=[sum(min(T-v,m) for v in vs)+(s-j)*min(max(T-s+2,0),m) for m in range(1,p)]
     yield j,s,W,loss,caps
 
-def make(r,p,nlo,nhi=None,timeout=120000):
+def make(r,p,nlo,nhi=None,timeout=120000,sharp=False):
  k,s0,h=target(r);Q=tri(k+4)+2*k+8;lines=['(set-option :timeout %d)'%timeout,'(set-logic QF_LIA)','(declare-const n Int)'];vars=['n']
  def declare(x,ty='Int'):lines.append(f'(declare-const {x} {ty})');vars.append(x);return x
  def assertion(e):lines.append(f'(assert {e})')
@@ -88,7 +88,18 @@ def make(r,p,nlo,nhi=None,timeout=120000):
  fun('bal',['x'],plus(*(ite(ge('x',Bthresh(j)),1,0) for j in range(1,Q+1))))
  fun('balN',['x'],plus(*(ite(ge('x',Bthresh(j)),'n',0) for j in range(1,Q+1))))
  # F<=unrestricted-slack upper envelope, expressed without division.
- fun('Uge',['x','E','f'],disj(le(prod(2,minus('(mN f)','(balN x)')),'E'),*(le(prod(2,'(mN f)'),plus(prod(2*l,plus('x','n')),prod(-l*l,minus('n',1)),'E')) for l in range(0,k+7))), 'Bool')
+ if not sharp:
+  fun('Uge',['x','E','f'],disj(le(prod(2,minus('(mN f)','(balN x)')),'E'),*(le(prod(2,'(mN f)'),plus(prod(2*l,plus('x','n')),prod(-l*l,minus('n',1)),'E')) for l in range(0,k+7))), 'Bool')
+ else:
+  # Stronger upper envelope retaining the exact sum of the complete row.
+  # c1 term, plus the endpoint n-1 term when its deficit a<=T+1.
+  extra=[]
+  for t in range(1,k+3):
+   a=minus(prod(t,'n'),'x')
+   near=[conj(eq(a,aa),le(prod(2,minus('(mN f)',prod(tri(t+1)-aa,'n'))),plus(prod(-1,'n'),1+2*aa,'E'))) for aa in range(1,t+2)]
+   c1=le(prod(2,minus('(mN f)',prod(tri(t),'n'))),plus('n',1,prod(-2,a),'E'))
+   extra.append(conj(ge(a,1),le(a,'n'),disj(c1,*near)))
+  fun('Uge',['x','E','f'],disj(le(prod(2,minus('(mN f)','(balN x)')),0),*(le(prod(2,'(mN f)'),plus(prod(2*l,plus('x','n')),prod(-l*l,minus('n',1)),'E')) for l in range(0,k+7)),*extra), 'Bool')
  w=[declare('w%d'%i) for i in range(p)];F=[declare('F%d'%i) for i in range(p)];T=[declare('T%d'%i) for i in range(p)];b=[declare('b%d'%i) for i in range(p)];B=[define('B%d'%i,f'(bal {w[i]})') for i in range(p)];br=[declare('br%d'%i,'Bool') for i in range(p-1)]
  for i in range(p):
   rng(w[i],0,plus(prod(k,'n'),-s0-1));rng(F[i],0,tri(k+2)+k+4);rng(T[i],1,k);rng(b[i],0,minus('n',1));assertion(eq(w[i],plus(f'(mN (- {T[i]} 1))',b[i])));assertion(f'(Uge {w[i]} 0 {F[i]})')
@@ -123,7 +134,7 @@ def make(r,p,nlo,nhi=None,timeout=120000):
   cond=[ge(W,plus(minus(F[i],B[i]),e)),le(sz,minus(prod(2,minus(j,e)),1)),le(sz,'n'),ge(S,0)]
   opts=[]
   for tt in range(2,k+1):
-   for jj,ss,ww,ll,caps in signatures(tt,p-i,nlo,r==20):
+   for jj,ss,ww,ll,caps in signatures(tt,p-i,nlo,sharp or r==20):
     prefix=jj*tt-tri(jj-1)+ww;maxF=prefix+(tri(tt-jj) if jj<=tt else 0)
     capconds=[disj(ge(plus(b[i],l),plus('n',Wl)),ge(plus(prod(2*l,b[i]),prod(-l,'n'),l*l),prod(2*Wl,'n'))) for l,Wl in enumerate(caps,1) if Wl>0]
     # Smax=2n(j-s-W)+2sb-s(n-s).
@@ -143,8 +154,9 @@ def make(r,p,nlo,nhi=None,timeout=120000):
 
 if __name__=='__main__':
  r=int(sys.argv[1]);p=int(sys.argv[2]);nlo=int(sys.argv[3]) if len(sys.argv)>3 else 18;hi=int(sys.argv[4]) if len(sys.argv)>4 and sys.argv[4]!='-' else None;to=int(sys.argv[5]) if len(sys.argv)>5 else 120000
- s,v=make(r,p,nlo,hi,to)
- filename=f'rook-smt-{r}-{p}-{nlo}.smt2'
+ sharp=len(sys.argv)>6 and sys.argv[6]=='sharp'
+ s,v=make(r,p,nlo,hi,to,sharp)
+ filename=f'rook-smt-{r}-{p}-{nlo}'+('-sharp' if sharp else '')+'.smt2'
  open(filename,'w').write(s);t=time.monotonic();a=solve(s)
  print(r,p,nlo,hi,filename,len(s),a.strip(),time.monotonic()-t,flush=True)
  if a.strip()=='sat':
