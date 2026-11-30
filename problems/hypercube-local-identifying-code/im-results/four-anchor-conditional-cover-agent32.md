@@ -10,7 +10,7 @@ Let S lie in one parity class of Q_n and satisfy alpha(S)=4, where adjacency mea
 
 1. If H is disconnected, then tau(S)<=8.
 2. If H has a leaf i with neighbor j, then tau(S)<=9-e_j. More generally tau(S)<=8 whenever that leaf package P_i union U_ij has a two-ball cover.
-3. If H is the star K_{1,3} and its middle private class contains at least two words, then tau(S)<=8. This includes a tetrahedral middle class.
+3. If H is the star K_{1,3}, then tau(S)<=8, including singleton middle private class. Two same-type leaf packages with a common neighbor can be covered together with that neighbor in five balls.
 
 These are conditional bounds. They do not prove the unrestricted conjectural bound tau(S)<=8.
 
@@ -54,6 +54,24 @@ Only leaves satisfying c outside D and R subset D can still cost three balls. If
 
 If R={r}, either c or r can be the middle-class center. Privacy forbids any leaf from containing both coordinates. Among three leaves, choose the center so that at most one leaf contains the other coordinate but not the chosen center: the two possible counts sum to at most three, so their minimum is at most one. Again at most one leaf costs three and the others cost two, giving eight.
 
+## Paired-leaf lemma and the singleton middle class
+
+For any maximum independent anchor set of size h, two leaves i,j of H with the same neighbor k and the same private-class type (ordinary or tetrahedral) satisfy
+
+    tau({a_k} union L_i union L_j) <= 5,    L_i=P_i union U_ik.
+
+Translate a_k to zero. The leaf anchors D,E are four-sets with intersection at most one. Every word in the packages is nonadjacent to the h-3 other anchors by its exact record. Consequently their union cannot contain an independent four-set.
+
+A single leaf package together with zero costs at most three balls. For an ordinary private class use its private ball, a unit center q in D, and the complementary triple D minus {q}. For a tetrahedral private class the shared class is a clique by the elementary anchor lemmas. If empty or with a common coordinate, use two tetrahedron balls and one unit center covering zero and the shared class. Otherwise it consists of all three pairs of a triple T subset D: T covers the shared class and D, and the other three tetrahedron words have one common center. In this last case the package alone costs two balls.
+
+**Two ordinary private classes.** If D and E meet at c, the center c covers zero and every shared word containing c. The two complementary triples cover all remaining shared words. The two private balls complete the five-ball cover. If D and E are disjoint, all cross-package distances are at least four, since the anchors have distance eight and each package lies within distance two of its anchor. Both packages cannot contain a nonadjacent pair, since their union would contain an independent four-set. One is therefore a clique and costs at most two balls; cover the other with zero in at most three.
+
+**Two tetrahedral private classes.** If either shared class is empty or consists of all three pairs of a triple, its package costs two balls and the other with zero costs at most three. Otherwise both shared classes are nonempty with a common coordinate in each. If every shared word on one side meets every shared word on the other, both classes must contain the same coordinate c in D intersect E. The center c and four private balls suffice.
+
+In the remaining case take disjoint shared two-sets u and v, one from each package. In each private tetrahedron choose a weight-six word x or y by flipping two defining coordinates outside its own four-set anchor. This is possible because privacy permits at most one of the three defining coordinates inside the anchor (relative to the zero middle anchor). Each of x,y is at distance at least four from each of u,v by weight difference; also d(u,v)=4. If d(x,y)>=4 the four words form a forbidden independent set. They are distinct by exact records, so d(x,y)=2. One ball covers x and y; the other three words in each tetrahedron have a common center. This covers both private classes in three balls. Two unit centers cover the shared classes and zero, giving five in total.
+
+For H=K_{1,3} with singleton middle private class, at least two of the three leaf private classes have the same type. Apply the lemma to them, and cover the remaining package together with zero in at most three balls. Thus tau(S)<=8 for the last star case.
+
 ## Remaining cases
 
-The unresolved star case has a singleton middle private class; the leaf bound gives nine there. The connected leafless four-anchor graphs are C4, the diamond, and K4. The unrestricted four-anchor bound eight remains open in this investigation. These conditional estimates can be used in future structural profile exclusions, but no stronger global Q10 lower bound follows from them alone.
+The star is settled. Other connected four-anchor graphs are P4, the paw, C4, the diamond and K4; leaf elimination already handles some partitions. The unrestricted four-anchor bound eight remains open in this investigation. These conditional estimates can be used in future structural profile exclusions, but no stronger global Q10 lower bound follows from them alone.
