@@ -18,9 +18,9 @@ An integer-valued nonnegative count with expectation <1 must be zero for some tr
 
 The exact s<=q result does NOT continue universally. In fact
 
-    13 <= mu_3(2,4) <= 14 < 15 = 3(2^2+1).
+    mu_3(2,4) = 13 < 15 = 3(2^2+1).
 
-### Explicit upper certificate
+### Earlier 14-edge upper certificate
 
 Encode a vector of F_2^8 by the integer whose eight bits are its coordinates. Each row below is a basis of a four-space; rows are grouped into the components of their *intersection* graph H (not the disjointness graph).
 
@@ -44,6 +44,30 @@ Construction mechanism (useful for further search): split the ambient space as S
 
 with M=(f,g) an arbitrary 4-by-3 binary matrix. For d!=e, L(d,M) and L(e,N) are disjoint iff no nonzero z has (M+N)z equal to 0 or (d+e,0). For equal d they always intersect. The displayed certificate uses bins of sizes 2,2,2,2,2,2,4,2 and no cross-bin intersections. One explicit seed of pairwise disjoint representatives is f_d(z)=d^2 z, g_d(z)=Tr(dz) over F_8: at a potential nonzero collision z=(d+e)^(-1), the trace difference equals Tr(1)=1. Enumerating all 4096 matrix candidates per bin compatible with these representatives, then searching the resulting small compatibility graph, found the witness. The proof of the witness needs neither search completeness nor any claim about minimality.
 
+### Sharp 13-edge upper certificate (six-cycle construction)
+
+The following 20 bases, in the same XOR encoding, improve the earlier 14-edge witness to the exact optimum.
+
+    (1,2,4,128)   (1,2,4,192)
+    (8,16,32,64)  (8,16,32,192)
+    (9,18,36,64)  (9,18,36,128)
+    (22,34,65,136) (28,39,66,140)
+    (15,49,67,151) (29,46,68,142)
+    (11,17,69,163) (21,47,70,138)
+    (13,33,71,148) (20,38,65,136)
+    (31,35,66,143) (14,55,67,150)
+    (30,43,68,139) (10,19,69,162)
+    (23,42,70,141) (12,37,71,145)
+
+Run `python3 exact-mu3-certificate.py` in this directory. The standard-library checker verifies independence of each basis, all 20 spaces distinct, and all 190 intersections: 177 dimension zero, 3 dimension one, 7 dimension two, 3 dimension three. It also checks that all 255 nonzero points are covered, with precisely 45 double-covered. In zero-based row-major order the intersection graph consists of the cycle 0-1-3-2-4-5-0, with alternating dimension-3 and dimension-1 overlaps, and seven isolated edges (i,i+7) for 6<=i<=12, each of dimension two.
+
+For reproducible construction insight, identify V=F_8^2+F_2^2, using x^3+x+1 for the field polynomial, coordinates (x,y,alpha,beta) encoded x+8y+64alpha+128beta. Take the three 3-spaces S_1={(x,0,0,0)}, S_2={(0,x,0,0)}, S_3={(x,x,0,0)}. Put p_1=(0,0,1,0), p_2=(0,0,0,1), p_3=p_1+p_2. The six spaces S_i+<p_j> for i!=j form the alternating six-cycle. The remaining fourteen spaces are the two scalar orbits, under h in F_8^*, of
+
+    M_A + <(1,0,1,0),(0,1,0,1)>,
+    M_B + <(1,0,1,0),(0,1,0,1)>,
+
+where M_A=< (6,2,0,0),(2,4,0,0)> and M_B=< (4,2,0,0),(6,4,0,0)>; scalars multiply only the first two field coordinates. The certificate is a direct proof regardless of how the two orbit representatives were found.
+
 ### Analytic lower bound 13
 
 Let F contain 20 distinct 4-spaces in F_2^8, with H its intersection graph and m edges. The previously proved s=2 theorem says any 19 of these spaces have at least 10 intersecting pairs. Hence every vertex has degree <=m-10. In particular m<=11 is impossible: m<10 contradicts the 19-space bound, m=10 forces all degrees zero, and m=11 forces maximum degree <=1, allowing at most 10 edges.
@@ -56,7 +80,7 @@ Fix a high edge UW; T=U+W has dimension 5 and T outside U union W has exactly ei
 * t=1 with the outside neighbor adjacent to both endpoints would require 1+2+10=13. Otherwise equality is forced at 12: H consists of one P3 (two-edge path containing UW), one triangle, and seven isolated edges. Indeed 17 nonneighbors must occupy one triple and seven pairs, and there is no edge budget left. All isolated edges and triangle edges cannot be high by the preceding exclusions. The two P3 edges cannot both be high: two 3-spaces inside their common 4-space meet nontrivially, which would force adjacency of the path endpoints. So at most one high edge.
 * t=2 means two distinct neighbors and a base P4 with UW its middle edge. The 16 nonneighbors have at most nine edges within the eight cliques; either all eight pairs (eight edges), or one triple, one singleton and six pairs (nine edges). This follows from the convex penalty for any bin of size >=3. In the first case exactly one further edge can be added to the disjoint P4 and eight K2s. With maximum degree two, the resulting graph is triangle-free (closing either length-two subpath of P4 would exceed degree two at an internal vertex). It has at most four degree-two vertices. Every high edge in this graph must have t=2, since t=0 is impossible and t=1 forces the triangle-containing skeleton just proved. Thus both endpoints of every high edge have degree two. Two high edges cannot share an endpoint in a triangle-free graph, so at most two high edges exist. In the second case the graph is precisely P4, one triangle, one singleton and six K2s. No isolated or triangle edge can be high by the t=0 and t=1 common-neighbor exclusions; at most two nonadjacent edges of P4 can be high.
 
-This proves m>=13 without relying on search. The remaining exact question is whether a 13-edge family exists. The 14-edge witness is a strict counterexample to the unconditional extension of the small-s linear formula, not a disproof of the already established range.
+This proves m>=13 without relying on search. Together with the sharp upper certificate this proves the exact value mu_3(2,4)=13. This refutes unconditional extension of the small-s linear formula without affecting the already established range.
 
 ## 3. Infinite binary counterexample family (even k>=4)
 
@@ -127,6 +151,6 @@ Here d/N >= prod_(i>=1)(1-2^(-i)) >= 147/512; the final bound follows from the f
 
 using (B+1+s)^2>=4s(B+1) and A>=4. Contradiction. The complement is connected by g/2>r and the spectral bound on a component of size <=N/2: such a component would have boundary entirely into S, at most r times its size. This proves both restricted and connected egg-cut equalities for the whole double-spread range.
 
-For the concrete case q=2,k=4,s=3, c_20=lambda_20 lies in {1310366,1310368}. The exact minimum mu_s remains a separate extremal problem for larger s.
+For the concrete case q=2,k=4,s=3, c_20=lambda_20=1310366 exactly. The exact minimum mu_s remains a separate extremal problem for larger s.
 
 The prior mathematical reviews of the original gonality problem and its unresolved latest-version source gate are unchanged. No separate verified original-problem count. Independent review of the counterexample, infinite family and cut reduction requested.
