@@ -31,3 +31,5 @@ For \(n\ge f_E(k)\), the edge scramble reaches the vertex-cover upper bound and 
 The full proof and exact threshold asymptotics are in [the manuscript](im-results/optimal-threshold-agent1.md). The [exact integer checker](im-results/check-threshold-agent1.py) corroborates the threshold sequence for \(2\le k\le100\); it is not a proof of the spectral theorem.
 
 **Prior work:** Balbuena–Marcote (2019) prove general \(\lambda_p\)-connectivity and upper bounds, and compute exact values for \(k=2\), but do not supply the matching general-\(k\) lower bound. Boruzanlı Ekinci–Gauci (2019) study vertex super-connectivity, not edge cuts. The candidate is not counted as an internally verified original-problem solution until two independent persistent identities accept the proof and current-version novelty is checked. arXiv v3 metadata is indexed, but its full text was inaccessible during this run, so novelty against v3 remains pending.
+
+The unresolved strict-below clause is tracked in [Issue #277](https://github.com/FlareZ123/sniper/issues/277).
