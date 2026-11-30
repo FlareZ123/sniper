@@ -1,6 +1,6 @@
 # Korobov optimal coefficients in dimension two
 
-**Status: active open-problem investigation.** No complete solution is claimed; an intermediate first-moment argument sharpens the leading constant in the logarithmic-square upper bound.
+**Status: active open-problem investigation.** No complete solution is claimed; the primitive-projective first moment sharpens the leading constant in the logarithmic-square upper bound.
 
 ## Exact problem
 
@@ -33,7 +33,7 @@ Open-status assessment is dated 30 November 2026. This is a credible, explicitly
 
 ## Established baseline
 
-Shkredov's 2026 paper quotes the classical bound M_2(p)<=4(log p)^2. The independent first-moment calculation in [the refinement note](im-results/first-moment-agent14.md) improves this to M_2(p)<=(2+o(1))(log p)^2. This does not improve the logarithmic-square order and does not settle the primary question. The elementary strict lower bound follows by taking x=1: B_p<=((p-1)/2)^2, so M_2(p)>=4p^2/(p-1)^2>4.
+Shkredov's 2026 paper quotes the classical bound M_2(p)<=4(log p)^2. The independent first-moment calculation in [the refinement note](im-results/first-moment-agent14.md) improves this to M_2(p)<=(2+o(1))(log p)^2. Agent 2's [primitive-projective refinement](im-results/primitive-first-moment-agent2.md) further gives M_2(p)<=(2/zeta(3)+o(1))(log p)^2, by dividing every violating centered vector by its common gcd before counting. In every fixed dimension d the analogous leading coefficient is 2^d/(d! zeta(d+1)); a quantitative count identifies the next log^(d-1)(p) log log p term in the sufficient threshold for d>=2. Independent review and historical priority are pending. This does not improve the logarithmic-square order and does not settle the primary question. The elementary strict lower bound follows by taking x=1: B_p<=((p-1)/2)^2, so M_2(p)>=4p^2/(p-1)^2>4.
 
 ## Exact projective symmetry
 
@@ -93,6 +93,8 @@ Thus every two-dimensional optimal pair induces a multiplicative triple 1,a,b wh
 - [Exhaustive C++ census program](sims/korobov_d2_census.cpp)
 - [Exact census output](im-results/korobov-d2-census.csv)
 - [First-moment refinement and pair-correlation route](im-results/first-moment-agent14.md)
+- [Primitive-projective first moment in every fixed dimension](im-results/primitive-first-moment-agent2.md)
+- [Exact primitive witness regression](sims/primitive_witness_check.py)
 - [Exact first-moment computation](sims/korobov_first_moment.cpp)
 - [First-moment numerical output](im-results/korobov-first-moment.csv)
 
