@@ -181,7 +181,20 @@ R_k(n)=\prod_{i=0}^{k-1}
 \left(1+\frac{k-1}{n-k-i}\right).
 \]
 For fixed constants \(c>0,a\), if
-\(n=ck^2+ak+O(1)\), expansion of the logarithm, uniformly over \(0\le i<k\), gives
+\(n=ck^2+ak+O(1)\), put \(x_i=(k-1)/(n-k-i)\). Uniformly for \(0\le i<k\),
+\[
+x_i=\frac1{ck}\left(
+1-\frac1k-\frac{a-1-i/k}{ck}+O(k^{-2})
+\right).
+\]
+Using \(k^{-1}\sum_{i=0}^{k-1}i/k=(k-1)/(2k)\), we obtain
+\[
+\sum_i x_i=\frac1c-\frac1{ck}
+-\frac{a-3/2}{c^2k}+O(k^{-2}),\qquad
+\frac12\sum_i x_i^2=\frac1{2c^2k}+O(k^{-2}).
+\]
+Since \(\sum_i x_i^3=O(k^{-2})\), expansion of
+\(\log R_k(n)=\sum_i\log(1+x_i)\) gives
 \[
 \log R_k(n)
 =\frac1c-\frac{c+a-1}{c^2k}+O(k^{-2}). \tag{4}
