@@ -10,7 +10,7 @@ D_p(w)=w_0w_pw_{2p}w_{3p}\cdots.
 \]
 A word is square-free if it contains no nonempty factor \(uu\). The problem is to determine whether there is an infinite ternary square-free word whose \(D_5\) and \(D_8\) decimations are also square-free.
 
-Delépine, Ochem and Rosenfeld, [*Pairs of square-free arithmetic progressions in infinite words*](https://arxiv.org/html/2605.29853v1), arXiv:2605.29853v1 (28 May 2026), explicitly leave \((5,8)\) open among the relatively prime pairs \(3\le p\le q\le20\), and conjecture it is negative (Introduction, §6). This result resolves exactly that residue-zero pair. It does not solve their distinct all-starting-positions question or the broader all-residue classification.
+Delépine, Ochem and Rosenfeld, [*Pairs of square-free arithmetic progressions in infinite words*](https://arxiv.org/html/2605.29853v1), arXiv:2605.29853v1 (28 May 2026), explicitly leave \((5,8)\) open among the relatively prime pairs \(3\le p\le q\le20\), and conjecture it is negative (Introduction, §6). This result resolves exactly that residue-zero pair. It also answers the specific (5,8) instance of Question 34 negatively: that stronger condition requires every residue class modulo 5, including residue 0, and the zero-residue subsequence modulo 8. It does not settle Question 34 for other pairs or the broader classification.
 
 ## Theorem
 

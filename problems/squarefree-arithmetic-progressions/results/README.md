@@ -6,4 +6,4 @@
 
 ## Remaining candidate research
 
-The all-residue Question 34 classification, the other Question 30/32 results, and the infinite pairwise-coprime progression-family results remain separate candidate or partial work. They are not implied by the residue-zero \((5,8)\) result. See the problem [README](../README.md) for the current scope and open questions.
+The (5,8) instance of Question 34 is also negatively resolved by this result, since its conditions include the zero-residue subsequences modulo 5 and 8. The general Question 34 classification for other pairs, the other Question 30/32 results, and the infinite pairwise-coprime progression-family results remain separate candidate or partial work. See the problem [README](../README.md) for the current scope and open questions.
