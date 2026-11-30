@@ -127,11 +127,16 @@ Suppose b is the unique H vertex with H-internal outdegree at least two, and no 
 
 Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (because it has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. The C-internal digraph is therefore a union of directed cycles: every vertex in T has one in- and one out-arc, and no arc can enter T from outside without giving its head a second internal in-arc. Since m_C is odd, |T|>=3.
 
-If there is no C->b cross arc, then b has at least |T| cross out-arcs to T, at least two H-internal out-arcs, and at most one H-internal in-arc. It has no cross in-arcs from C, contradicting balance.
+Balance at b gives
+\[
+|\{u\in C:u\to b\}|-|\{u\in C:b\to u\}|
+=h_H^+(b)-h_H^-(b)\ge1.
+\]
+So there is a C->H arc u->b for which b->u is absent. Since p(u)>=1 and d_u<=2, c^+(u)<=1. If p(u)=2, then c^+(u)=0. The vertex u cannot lie in T, since every vertex of T has q=1; hence c^-(u)=0 and balance gives q(u)=2. Its two distinct H cross in-neighbors y_1,y_2 are both different from b. Choose any v in T. Since u has no C-outneighbor, absence of Type II for u->b and y_i->v forces y_i->b for both i, contradicting h_H^-(b)<=1. Thus p(u)=1; even cross degree gives q(u)=1. Write y->u for its unique cross in-arc. Since b->u is absent, y!=b. Choose v in T not among the at most one C-outneighbor of u. Absence of Type II for u->b and y->v forces y->b. This is the unique H-in-arc into b.
 
-If u->b is a C->H arc, then p(u)>=1 and d_u<=2 give c^+(u)<=1. We first rule out p(u)=2. In that case c^+(u)=0. If c^-(u)>0, then u belongs to T and the preceding paragraph gives q(u)=1, contradicting even p(u)+q(u). Thus c^-(u)=0 and balance gives q(u)=2. Let y_1,y_2 be its two distinct H cross in-neighbors. Since u has no C-outneighbor, choose any v in T; absence of Type II for u->b and y_i->v forces y_i->b for i=1,2, contradicting that b has at most one H-in-neighbor. Hence p(u)=1. Even cross degree now forces q(u) odd, and q(u)<=2 gives q(u)=1; write y->u for its unique cross in-arc, with y!=b. Choose v in T not among the at most one C-outneighbor of u. Absence of Type II for u->b and y->v forces y->b. Since b has at most one H-in-neighbor, y is its unique one.
+For any C arc u'->v', its head v' lies in T and has unique cross in-neighbor b, so y->v' is absent. Absence of Type I for u'->v' and y->b therefore forces u'->b. Thus every vertex in T sends to b, and each also receives from b; in particular each t in T has its unique cross out-neighbor equal to b.
 
-Now take any C arc u'->v'. Its head v' lies in T and has unique cross in-neighbor b, so y->v' is absent. Absence of Type I for u'->v' and y->b therefore forces u'->b. Thus every vertex in T sends to b, while b sends to every vertex in T. The cross in- and outdegrees of b are both at least |T|, but its H-internal outdegree is at least two and its H-internal indegree at most one. This again contradicts balance.
+Now b has at least two distinct H-outneighbors. Choose x with b->x and x!=y. We show x has no outgoing arc. It cannot have an H arc x->z with z!=b: for any C arc t->v with t,v in T, t->z is absent (t's unique cross out-neighbor is b) and x->v is absent (v's unique cross in-neighbor is b), so this would be Type I. It also cannot have x->b, because y is the unique H-in-neighbor of b. Finally, it cannot have a cross arc x->w to C: choose t in T with t->w absent (each t has exactly one C out-neighbor and |T|>=3); then t->b and x->w would give Type II, since x->b is absent. Thus x has outdegree zero, while b->x gives it positive indegree, contradicting balance.
 
 The case of exactly one H-internal high-indegree vertex follows by transposing all arcs.
 
