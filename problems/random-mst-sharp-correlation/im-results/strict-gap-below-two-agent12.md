@@ -4,11 +4,11 @@
 
 ## Theorem
 
-With the explicit absolute constant \(\eta=10^{-10}\), for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
+With the explicit absolute constant \(\eta=4\cdot10^{-8}\), for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
 \[
 \frac{p_{ef}}{p_ep_f}\le 2-\eta.
 \]
-This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,1.9999999999]\). Sections 1–6 give the conceptual strict-gap proof; section 7 supplies the explicit constant.
+This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,1.99999996]\). Sections 1–6 give the conceptual strict-gap proof; section 7 supplies a first explicit constant, and section 8 improves it 400-fold.
 
 ## 1. Single-pair connection thresholds and near equality
 
@@ -237,6 +237,129 @@ where the left side is 0.001089 and the right side is 0.00103968, a contradictio
 For adjacent marks, any pair connectivity requires rank less than two, so all three pair probabilities are below 0.04; triple connectivity equals rank-zero probability and exceeds 0.0346 by (10). The contradiction \(0.0346^2<8\cdot0.04^3\) is even stronger.
 
 This rules out every ratio at least \(2-10^{-10}\), giving the explicit uniform bound claimed. No numerical optimization or unverified floating-point step enters the argument. \(\square\)
+
+## 8. Improved explicit gap: \(\eta=4\cdot10^{-8}\)
+
+This section supersedes the numerical constant in section 7. The improvements are a sharp marginal moment bound, integrated scale synchronization, and averaging terminal-partition errors before applying (5). All numerical comparisons below are rational.
+
+**Marginal moment refinement.** For a connection threshold \(X\) put \(Y=-\log(1-X)\), allowing \(Y=\infty\), and \(H_Y(t)=\Pr(Y>t)\). Multiplicative sprinkling makes \(H_Y(s+t)\le H_Y(s)H_Y(t)\). For \(\lambda>0\) let \(I(\lambda)=\int_0^\infty e^{-\lambda t}H_Y(t)\,dt\). Integrating the tail inequality gives
+\[
+-I'(\lambda)=\int_0^\infty t e^{-\lambda t}H_Y(t)\,dt\le I(\lambda)^2.
+\]
+If \(m=\mathbb E X>0\), then \(I(1)=m,\ 2I(2)=2m-\mathbb E X^2\), and integration of \((1/I)'\le1\) from 1 to 2 gives \(I(2)\ge m/(1+m)\). Consequently
+\[
+\mathbb E X^2\le\frac{2m^2}{1+m}.
+\]
+Applying conditional Jensen and Cauchy–Schwarz exactly as in section 2 proves
+\[
+R=\frac{p_{ef}}{p_ep_f}\le\frac{2}{\sqrt{(1+p_e)(1+p_f)}}. \tag{11}
+\]
+This independently recovers the reported marginal refinement of the factor two; the new gap comes from the graphic argument below.
+
+Set \(\varepsilon=4\cdot10^{-8}\), \(d=3.1\varepsilon=0.000000124\) and suppose \(R\ge2-\varepsilon\). Equation (11) gives
+\[
+p_e+p_f\le(1-\varepsilon/2)^{-2}-1\le1.001\varepsilon.
+\]
+The deletion sandwich gives \(m_A\le2p_e,\ m_B\le2p_f,\ p_e\ge m_A(1-m_A),\ p_f\ge m_B(1-m_B)\). Hence
+\[
+m_A+m_B\le \frac{1.001\varepsilon}{1-2.002\varepsilon}<1.002\varepsilon.
+\]
+Writing \(U=A/m_A,\ V=B/m_B\), the deletion sandwich again gives \(p_{ef}/(m_A m_B)\ge(2-\varepsilon)(1-1.002\varepsilon)\ge 2-d\). Therefore the three estimates in (7) hold with this new \(d\).
+
+Exchange the marks if needed so \(m=m_A\le m_B\) and put \(r=m_A/m_B\). For \(0\le x\le y<1\) the nested sprinkling argument in section 3 gives \(\Pr(A>x,B>y)\le F_A(x)F_B(y-x)\) because the independent additional parameter \((y-x)/(1-x)\) is at least \(y-x\). The inequality holds also for \(y\ge1\) since the left side vanishes. Integrating over \(y\ge x\ge0\) bounds that part of \(\mathbb E AB\) by \(m_A m_B\). On \(0\le y<x\) use \(\Pr(A>x,B>y)\le F_A(x)\), giving an upper bound \(\mathbb E A^2/2\le m_A^2\). Combining with (7),
+\[
+(2-d)m_A m_B\le\mathbb E AB\le m_A m_B+m_A^2,
+\quad r\ge1-d. \tag{12}
+\]
+In particular \(r>0.999999\).
+
+**Integrated error bounds.** For each \(Z=U,V\), write \(f_Z(t)=\Pr(Z>t)\), \(g_Z(t)=\int_t^\infty f_Z(v)\,dv\), and \(h_Z=f_Z-g_Z\). The residual-life calculation in section 7 gives
+\[
+h_Z\ge0,\quad\int h_Z\le d,\quad
+ e^{-t}-d\le f_Z(t)\le e^{-t}+h_Z(t),\quad 0\le h_Z\le1. \tag{13}
+\]
+At environmental parameter \(x=mt<1\), let \(Q_A=\Pr(A\le x), Q_B=\Pr(B\le x)\), \(q=1-e^{-t}\), and let \(M(t)\) be the probability that precisely one mark is a loop after contracting the environmental components. Then
+\[
+ q-h_U(t)\le Q_A\le q+d,\qquad
+ q-dt-h_V(rt)\le Q_B\le q+d,
+\]
+since \(1-r\le d\). The tail integral for the mismatch of two thresholds gives
+\[
+\int_0^{1/m}M(t)\,dt=\mathbb E|U-V/r|
+ \le\sqrt{2d}+d/r. \tag{14}
+\]
+Let \(P(t)\) be the probability that the marks are nonloop parallel at parameter \(mt\), set to zero for \(t\ge1/m\). The rank-drop formula in section 4 gives exactly
+\[
+ \int_0^\infty 2tP(t)\,dt=\frac{\mathbb E(AB-c)}{m^2}\le d/r. \tag{15}
+\]
+Indeed only the parallel-first realizations contribute, for which the integral of the indicator over the interval from \(S/m\) to \(A/m=B/m\), weighted by \(2t\), is \((A^2-S^2)/m^2\).
+
+Take two independent samples at \(mt\), whose union has parameter \(mv(t)\), \(v(t)=2t-mt^2\). Let \(D_A(t)\) be the probability that e is a nonloop in both samples but a loop in their union, and define \(D_B\) likewise. Then
+\[
+D_A(t)=f_U(t)^2-f_U(v(t))\le3h_U(t)+d,
+\quad
+D_B(t)=f_V(rt)^2-f_V(rv(t))\le3h_V(rt)+d. \tag{16}
+\]
+Here \(v(t)\le2t\) and (13) bounds each square using \(h_Z^2\le h_Z\). Put \(D^*(t)=D_A(t)+D_B(t)+P(v(t))\).
+
+**Terminal partition estimate.** Suppose first the marks are disjoint, \(e=ab,f=cd\), using distinct terminal names (not the conditional joint \(c\) of section 2). Define \(x_{ac},x_{ad},x_{bc},x_{bd}\) as in section 6. If two rank-two samples have different cross types, the union either has a loop of a mark or has nonloop parallel marks. This event is contained in the union of the events of (16) and the event defining \(P(v(t))\). In particular
+\[
+ 2(x_{ac}+x_{bc})(x_{ad}+x_{bd})\le D^*(t).
+\]
+Choose \(z\in\{c,d\}\) whose column sum is smaller. Then \(x_{az}+x_{bz}\le\sqrt{D^*(t)/2}\). The probability of rank less than two is exactly \((Q_A+Q_B+M(t))/2+P(t)\), at most \(q+d+M(t)/2+P(t)\). Hence, using AM–GM for the last two factors,
+\[
+\Pr(a\leftrightarrow b)\Pr(a\leftrightarrow z)\Pr(b\leftrightarrow z)
+ \le (q+d)\left(q+d+M(t)/2+P(t)+\tfrac12\sqrt{D^*(t)/2}\right)^2.
+\]
+The rank-zero probability equals \((Q_A+Q_B-M(t))/2\). By the separate-components estimate of section 6, the all-four-connected probability is at least this probability minus \(Q_AQ_B\). It follows that
+\[
+ \Pr(a,b,z\text{ all connected})\ge q-q^2-L(t),
+\quad L(t)=\tfrac12(h_U(t)+h_V(rt)+dt+M(t))+2qd+d^2 .
+\]
+Define the combined error
+\[
+ E(t)=\tfrac12 M(t)+\tfrac12(h_U(t)+h_V(rt)+dt)
+       +3d+P(t)+\tfrac12\sqrt{D^*(t)/2}.
+\]
+It dominates both \(L(t)\) and \(d+M(t)/2+P(t)+\tfrac12\sqrt{D^*(t)/2}\), since \(2q+d<3\). Consequently if \(q-q^2-E(t)>0\), Gladkov (5) implies
+\[
+ (q-q^2-E(t))^2\le8(q+d)(q+E(t))^2. \tag{17}
+\]
+For adjacent marks \(e=ab,f=ac\), the same inequality follows even more directly: triple connection equals rank zero, the two marked-pair connections are at most \(q+d\), and the third pair connection is at most the probability of rank less than two. Since \(E(t)\ge d\), (17) is valid in both cases.
+
+**Averaging and exact numerical contradiction.** Take the interval \([\ell,u]=[0.017,0.072]\) of width \(w=0.055\). On it \(mt<1\), \(v(\ell)\ge1.999\ell\), \(v'(t)\ge1.999\), by the earlier bounds on \(m\). By (13)–(16), substitution in the integral of \(P(v(t))\), and concavity of the square root, the average \(\overline E\) on this interval satisfies
+\[
+\begin{split}
+ \overline E\le{}&
+ \frac{\sqrt{2d}+d/r}{2w}+\frac{d(1+1/r)}{2w}
+ +du/2+3d+\frac{d}{2\ell rw}\\
+ &+\tfrac12\sqrt{\left(3d(1+1/r)/w+2d+
+ \frac{d}{2(1.999\ell)r(1.999)w}\right)/2}.
+\end{split}
+\]
+Using \(r>0.999999,\ \sqrt{2d}<0.000498\), the six terms are respectively bounded above by
+\[
+0.004529,\quad 0.00000226,\quad 0.000000005,\quad
+0.000000372,\quad 0.00006632,\quad 0.001949.
+\]
+For the last bound, the expression inside the large parentheses is less than \(0.000030388808=8(0.001949)^2\); the comparison is rational after replacing \(r\) by \(0.999999\). The sum \(0.006546957<\gamma=0.0066\). Hence some \(t\in[\ell,u]\) has \(E(t)<\gamma\).
+
+It remains to show that (17) is impossible throughout this interval when \(E(t)<\gamma\). The alternating exponential Taylor bounds imply
+\[
+q\in[\ell-\ell^2/2,\ u-u^2/2+u^3/6]
+ =[0.0168555,0.069470208].
+\]
+On that interval the function
+\[
+ \Phi(q)=q-q^2-\gamma-\sqrt{8(q+d)}(q+\gamma)
+\]
+is concave: its second derivative is
+\(-2-\sqrt8(3q+4d-\gamma)/(4(q+d)^{3/2})<0\).
+At both rational endpoints \(q-q^2-\gamma>0\) and
+\[
+ (q-q^2-\gamma)^2-8(q+d)(q+\gamma)^2>0;
+\]
+the respective rational differences exceed \(0.000025\) and \(0.00015\). Thus \(\Phi>0\) everywhere on the interval. This contradicts (17), and proves \(R<2-4\cdot10^{-8}\). The explicit bound \(C\le1.99999996\) follows. \(\square\)
 
 ## Scope and next steps
 
