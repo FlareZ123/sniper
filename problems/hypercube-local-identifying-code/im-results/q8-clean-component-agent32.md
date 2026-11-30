@@ -304,6 +304,31 @@ Each singleton P-part is a star centered on P. With no P3, it is K_(1,3) or K_(1
 
 Thus this initially generic size-39 group admits P3-component normalization, with both center parities retained unless another argument fixes the orientation.
 
+
+## 12. Exact classification of a one-unit neighborhood deficit
+
+**Theorem 12.** Let S be a same-parity subset of Q_n whose distance-two graph G(S) is connected. Define
+
+    delta(S)=(n-2)|S|+2-|N(S)|.
+
+Then delta(S)=1 if and only if G(S) has exactly one cycle and that cycle is a triangle.
+
+**Proof.** Choose a connected ordering of S. The first open ball contributes n points; every later ball overlaps the earlier union in at least two points. The total deficit is the sum, over these later balls, of their overlap sizes minus two.
+
+If the total is one, all overlap sizes are two except one of size three. A word with overlap two has exactly one earlier graph neighbor: two distinct earlier neighbors cannot have the same pair of common opposite neighbors with the new word.
+
+For the exceptional word, translate it to zero. Its earlier distance-two neighbors are two-coordinate supports, and the union of these supports is exactly the three opposite neighbors where its ball overlaps the earlier union. There are at least two earlier graph neighbors. There cannot be three: the three two-subsets of a three-set form a triangle, so the already connected earlier prefix would have a cycle and therefore positive deficit by Lemma 2. The exceptional overlap would then make the total at least two. Thus there are exactly two earlier neighbors; their supports intersect, so they are adjacent. This introduces one triangle. Every other vertex has exactly one earlier neighbor, so no further cycle is introduced.
+
+Conversely suppose G(S) is connected with one cycle, a triangle. It has |S| edges. The triangle has exactly one common opposite neighbor; no other opposite ball can meet S in three words, and none can meet it in four. Every graph edge has two common opposite neighbors. Therefore the overlap loss sum_y(|N(y) intersect S|-1), over occupied balls, is 2|S|-1: the unique triple intersection lowers the pair-incidence count by one. Hence
+
+    |N(S)|=n|S|-(2|S|-1)=(n-2)|S|+1,
+
+giving delta=1. QED.
+
+If a parity's total component deficit is at most one, all its component distance-two graphs are trees, except possibly one unicyclic graph with a triangular cycle. There is at most one opposite vertex with three code neighbors, and no opposite vertex with four.
+
+For example, the size-39 profile (20,19,1,0,t=7) has D_P=1 and D_Q=0. Thus all Q-codewords have code degree at most two, all P-codewords at most three, and at most one P-codeword has degree three. This gives a stronger necessary restriction for that specific low-component branch; it must not be imposed on the whole isolate-count group without separating t.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
