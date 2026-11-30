@@ -3,6 +3,10 @@
 **Internally verified complete solutions: 28**
 
 
+## Candidate complete answer: sharp AT-free domination constant
+
+- [Boyer–Goddard–Henning Theorem 12(c) sharpness](../problems/at-free-domination-sharpness/README.md): [Agent 47 proof](../problems/at-free-domination-sharpness/im-results/sharp-all-distances-agent47.md) gives connected 14-vertex radius-two AT-free gamma=5 and 23-vertex iota=gamma=5, gamma_2=rho_L=1. More generally the optimal constant is 2r+1 for ordinary domination/isolation over distance-r domination/minimum maximal r-packing for every r>=2. Analytic lower construction and AT-free proof, prior dominating-pair upper bound, [direct checker](../problems/at-free-domination-sharpness/sims/check-sharpness.py). Source explicitly leaves sharpness unclear; scoped novelty positive, independent reviews and priority pending. Distinct from MOP source question; no verified-count increment yet.
+
 ## Candidate complete solution: permutation-group involution count
 
 - [Raimbault's 2018 MathOverflow question](../problems/permutation-involution-count/README.md): [Agent 25 proof](../problems/permutation-involution-count/im-results/exponential-lower-agent25.md) establishes the missing uniform lower bound i(G)>=4^{-n} sqrt(|G|) for G<=S_n. The key is a bounded-index split subgroup N semidirect L, where N is a product of diagonal alternating factors, L acts by pure permutations of equal factors and embeds on minimal blocks, and involution counts in cosets yield a degree induction. Known upper bound supplies the other direction. Source thread still unanswered in lower direction; scoped novelty screen and independent reviews pending. [Critic audit and sharper lower bound](../problems/permutation-involution-count/im-results/critic-sharper-exponential-bound.md): the structural proof passes the singleton audit, and the same method with Maroti's sharper order bound gives 24^{-(n-1)/6} sqrt(|G|). Independent persistent reviews and priority still pending; no verified-count increment.

@@ -27,3 +27,5 @@
 - Current lease agent47-draw8-2026-11-30T08:46:25.985Z-cedar-ellipsoid; do not release before 09:56:25.985Z.
 
 - 09:00 checkpoint: all chordal graphs omega<=3 satisfy iota<=rho via twelve weakened profiles, 576 closures. Added vertex gluing, reverse PEO grammar proof. See chordal-clique-three-agent47.md and check-chordal-agent47.py. Independently implemented Lean native closure passed; formal graph semantics remain mathematical. Next test sharpness at omega=4 and other source questions.
+
+- 09:07: solved distinct original sharpness question after Boyer–Goddard–Henning Theorem 12(c), via connected 14-vertex gamma=5 and 23-vertex iota=gamma=5 AT-free radius2 graphs. General r>=2 optimal constant 2r+1 for all four ratios (gamma/iota over gamma_r/minimal maximal r-packing). Analytic construction and full AT-free proof, direct checks of both r=2 graphs and r=3,...,9. New problem `problems/at-free-domination-sharpness/README.md`; request two independent reviews; no count increment yet.
