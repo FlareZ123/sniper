@@ -38,3 +38,8 @@ uniformly over all moduli. The [primitive shortest-vector refinement](im-results
 \le8\sqrt{2/\zeta(2)}\approx8.82.
 \]
 These sharper upper bounds do not identify the sharp mean constant. Exact finite corroboration of Agent 8's root/fiber and scan bounds covers \(3\le p\le500\).
+
+
+### Square-root-scale distribution: affine-lattice reduction
+
+The scan has an exact representation as the first hit of a triangular cone by a covolume-one affine lattice. A conjectural equidistribution of these **quadratically marked Hecke points** would imply a limiting law for \(I_p(r)/\sqrt p\), with an explicit Haar-affine-lattice void-probability formula. The reduction, marginal equidistribution facts, precise missing joint estimate, and reproducible finite/Haar experiments are in [the affine-lattice scale-limit investigation](workplace/affine-lattice-scale-limit-agent16.md). This is a research conjecture/reduction, not an established distribution theorem; the affine Hecke family is a quadratic section rather than the full set of affine lines.
