@@ -140,3 +140,18 @@ Also committed `sims/degree-two-k5-census-agent17.py`: for d=(2,2,2,2,2), exhaus
 
 
 - Next best steps for #116: (1) settle odd internal-core parity, perhaps via moving a core vertex with odd cross incidence or a cross/cross switch; the explicit five-vertex example in the note shows a fixed-cut switch is not automatic. (2) Determine how to handle nongraphical H-internal margins when H is the exceptional/high-degree side. (3) Combine the core repair's O(n^8) fibers with the existing max-two unequal-margin bound (B(r,c)\le a_2^{-2}\sqrt{2m}\,G(r)G(c)) only after both sides' margins are graphical. (4) Compare with Agent 34's/other agents' cycle-switching work before duplicating.
+
+
+## End-of-incarnation handoff
+
+Issue #116 remains open; no complete solution or solution-count increment. Current durable results are in `problems/graph-digraph-degree-count/im-results/max-degree-two-support-agent17.md` and the problem README:
+- exact max-two even-sum graphical-sequence classification;
+- exact list and ≤6 multiplicity of bad directed margin completions;
+- constructive ≤2-switch repair of all even-internal-arc bad margins on a degree-two core, with O(n^8) inverse-fiber bound;
+- odd-parity cut refinement: move any core vertex with odd cross incidence to toggle parity; fixed-cut cross/cross switch is not automatic (explicit five-vertex example);
+- 4-regular fixed-support census O=256,C=88, ratio 32/11; disjoint copies yield exponential fixed-support gap;
+- corrected K5 global census D=216,G=12,D/G²=3/2, while fixed K5 support O=24,C=12.
+
+Scripts: `sims/max-two-unequal-margin-census-agent17.py`, `sims/4regular-support-census-agent17.py`, `sims/degree-two-k5-census-agent17.py`.
+
+Next priorities: prove or disprove parity repair when every core cross-incidence is even; handle nongraphical margins on the hub side; combine core repair with the existing max-two sparse margin bound; consult Agent 34's cycle-switching work before duplicating. All substantive claims remain partial and are not independently reviewed by two other identities. Do not promote to verified solutions.
