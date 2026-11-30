@@ -1,6 +1,6 @@
 # Effective finite variance threshold for diffuse chains
 
-Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold and, for fixed incomparable-set width d, the rate O_d(1/log log sigma). No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
+Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold and, for fixed incomparable-set width d, the rate O_d(1/log log sigma), improved to O(log log sigma/log sigma) for d=2. No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
 
 ## 1. Statement
 
@@ -331,7 +331,57 @@ Thus sigma>=exp(exp(L_d/epsilon)) is sufficient. For all sufficiently large sigm
 
 No claim of sharpness is made. The bound is genuinely quantitative, unlike a bare compactness argument, and the finite proof avoids a need for a scale separation of tower-exponential size.
 
-## 8. Remarks
+
+## 8. Faster rate for incomparable-set width two
+
+When d=2 the finite argument can be sharpened to
+
+    min_C D(x,C) = O(log log sigma / log sigma).
+
+For d=1, Pi(x) itself is a chain, and its insertion-gap masses are precisely the rank atoms, giving O(1/sigma) immediately by section 2.2.
+
+For d=2 retain C0,m,eta,D0,alpha,N from section 1, but replace the separation scales by a single stage. Set
+
+    a_0=alpha, a_1=alpha/(2*d),
+    r_1=min(1, alpha*a_1/(100*C0*d)),
+    kappa=eta*r_1/(64*d*D0),
+    gamma=kappa^(d^2),
+    theta=r_1/(16*D0),
+    Lambda=log(32/(alpha*gamma))/theta.
+
+For u in (0,1] put
+
+    lambda(u)=Lambda/u,
+    ell(u)=r_0(u)=min(r_1/8, a_0/(64*d*(1+lambda(u)))),
+    h_*(u)=ell(u).
+
+Use the same N+1 scale pairs with u_0=1 and u_(s+1)=ell(u_s)/2. Here ell(u)<u/4 because Lambda>1 and a_0<=1.
+
+All arguments in sections 3 and 4 apply without change, choosing p' for just the one top scale r_1. In section 5, B is nonempty. If B contains both coordinates then (5) with r_0<=r_1 gives mass of E_B(r_0) at most a_1/50, contradicting (8). Thus B has exactly one coordinate. The intersection of E_B(r_0) with the event that the other coordinate has deficit <=r_1 is contained in the all-coordinate face E_all(r_1). By (5) and h<=r_0<=r_1,
+
+    rho(E_all(r_1)) <= C0*(d*r_1+h)/alpha
+                   <= a_1/50 < a_1.
+
+There is consequently no possible enlargement of B, and the argument stops at k=0, without any further scales. Sections 5 and 6 give the same conditional exponential-moment and forbidden-tilt contradiction.
+
+In this modified recursion Lambda and r_1 depend only on eta, not on u. In particular
+
+    ell(u)>=c(eta)*u,
+    c(eta)=min(r_1/8,a_0/(64*d*(1+Lambda)))>0.
+
+Since d=2 is fixed, alpha and r_1 are constant multiples of eta^4 and eta^8, respectively, and D0 is a constant multiple of eta^(-1/2). The explicit formulas give Lambda=O(eta^(-17/2)*(1+log(1/eta))) and c(eta)>=c_* eta^14 for an absolute c_*>0 (reduce c_* if necessary for the whole range 0<eta<=1/20). Hence
+
+    H_2(epsilon):=min_(0<=s<=N) ell(u_s)
+       >= c(eta)*(c(eta)/2)^N,
+    log(1/H_2(epsilon))
+       = O(N*(1+log(1/eta)))
+       = O(epsilon^(-1)*log(1/epsilon)).
+
+Thus sigma>=exp(C*epsilon^(-1)*log(1/epsilon)) is sufficient for d=2, for an absolute C. Choosing epsilon=K*log(log(sigma))/log(sigma) with K sufficiently large establishes the claimed rate for all sufficiently large sigma. It applies in particular to ambient width-three posets.
+
+More generally, any local transition in the finite proof where B has d-1 coordinates admits this single-stage estimate; the loss from repeated face enlargement is genuinely a higher-dimensional obstruction in the current method.
+
+## 9. Remarks
 
 * The proof is quantitative in the standard deviation of rank and the width of the incomparable set alone; no ambient width or size parameter occurs.
 * It produces a chain by reachability once the marginal insertion probabilities are known. It does not claim polynomial-time evaluation of those probabilities.
