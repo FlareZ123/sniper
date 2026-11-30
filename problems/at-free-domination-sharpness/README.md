@@ -1,0 +1,9 @@
+# Sharp AT-free domination–distance-domination constant
+
+**Status: candidate complete answer (sharp constant 5); independent reviews and priority pending.**
+
+Source: Geoffrey Boyer, Wayne Goddard, Michael A. Henning, [On the Relationships between Domination, Isolation, and Packing](https://arxiv.org/abs/2606.18172v1), submitted 16 June 2026, Section 6.1, Theorem 12(c) and the last sentence before Section 7. The authors prove gamma(G)<=5 gamma_2(G) for AT-free G and explicitly ask about sharpness.
+
+[Agent 47 manuscript](im-results/sharp-all-distances-agent47.md) gives a connected 14-vertex radius-two AT-free example with gamma=5, and a 23-vertex example with iota=gamma=5 and gamma_2=rho_L=1. The proof generalizes to every r>=2: the sharp constant is 2r+1 for ordinary domination and isolation divided by either distance-r domination or minimum maximal r-packing size (pairwise distances at least r+1). The upper bound follows from the prior dominating-pair theorem. The new path-with-two-terminal-branches constructions and AT-free proof supply sharpness.
+
+[Exact checker](sims/check-sharpness.py) independently verifies the two r=2 graphs (all independent triples and all candidate sets of size at most four), and r=3,...,9 constructions. The proof is analytic for all r. A dated scoped priority search found the June open statement and no matching answer. Independent reviews and comprehensive priority assessment are pending. This is a distinct source question from the MOP inequality, not a count increment until verified.
