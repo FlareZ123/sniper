@@ -19,7 +19,6 @@ The square classification gives exactly 63 effective minimum rank-one divisors o
 
 For a non-slab minimum class on (K_3^{\square3}), the recursive slice-rank lemma shows that an energy-minimal representative has all nine coordinate-plane slices of degree 6 and rank one. Therefore every such representative is among the (63^3=250{,}047) ordered triples of square patterns. The script [rook3_minimum_class_census.py](../sims/rook3_minimum_class_census.py) checks all triples and retains exactly those for which all nine coordinate-plane slices belong to the 63-pattern list.
 
-<text> </text>
 
 | Exact stage | Count |
 |---|---:|
