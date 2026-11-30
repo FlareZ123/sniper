@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 40**
 
+## Candidate quadratic-order improvement for path-unique de Bruijn density
+
+- [New target and analytic construction](../problems/debruijn-path-unique/README.md), Cao–Wei–Zhang arXiv:2611.32249v1 §IV-A/V: for every d>=3, M(d)>=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)]. This answers affirmatively the explicitly posed order-1/d² improvement, using the spare top level and retaining all original interior-maximum edges. Finite rainbow count and exact rank-permutation regression checks through d=8. Unrestricted exact Problem I.2 and independent reviews/priority remain open; no verified-count increment.
+
 ## Candidate exact central-block decomposition of eccentricity matrices
 
 - [Agent 8's structural theorem](../problems/eccentricity-matrix-structure/im-results/central-block-components-agent8.md), Chakraborty–Mahato arXiv:2611.32567v1 Problem 1.1: every connected graph's eccentricity component partition is determined by a single block containing a midpoint-adjacent edge of any diametral geodesic and its attachment heights. Exact height-only criterion for all unicyclic and cactus graphs, [linear weighted-cycle procedure and sharp component bound](../problems/eccentricity-matrix-structure/im-results/cycle-linear-components-agent8.md): odd girth g>=5 has at most floor(g/4) components, attained by height-one attachments, with direct binary-height local-word rules for both parities; complete maximum-height-set classification for diameter-two central blocks (complete multipartite: reducible iff each part contains at least two maximum-height roots). Analytic proof and atlas/height-word regression checks. [Complete unicyclic invertibility companion](../problems/eccentricity-matrix-structure/im-results/sun-invertibility-agent8.md) fills source §5 gap: even binary suns have exact path-parity nullity and inertia; odd binary suns have an exact finite-width determinant recurrence and smaller signed-form test, all girths covered with source Thm 5.2. General 2-connected irreducibility, independent reviews and priority pending; no original verified-count increment.

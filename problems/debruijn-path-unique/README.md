@@ -1,0 +1,24 @@
+# Maximum path-unique de Bruijn subgraphs
+
+**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Independent reviews and priority pending.
+
+## Original questions
+
+For positive integers q,d, the de Bruijn digraph has vertices [q]^d and a directed edge from (a_1,...,a_d) to (a_2,...,a_d,b) for every b in [q]. A subgraph is path-unique when every ordered vertex pair has at most one walk of each fixed positive length. Write gamma(q,d) for its largest edge count. Hofmeister et al., *Achieving DNA Labeling Capacity With Minimum Labels Through Extremal de Bruijn Subgraphs*, IEEE TIT 72 (2026), 1122–1132, [DOI](https://doi.org/10.1109/TIT.2025.3640866), relate it to minimum full-capacity label set size s(q,d+1)=q^(d+1)-gamma(q,d).
+
+Cao–Wei–Zhang, [arXiv:2611.32249v1](https://arxiv.org/abs/2611.32249), Problem I.2, submitted 24 Nov 2026, explicitly ask to find gamma(q,d). In §IV-A and §V they also ask whether the fixed-d limiting density M(d)=lim_(q→∞) gamma(q,d)/q^(d+1) admits an improvement of order 1/d² over (d-1)/(d+1). The source body establishes (d-1)/(d+1) <= M(d) <= d/(d+1)-3/[4d(d+1)] for d>=3, and 0.448 < M(2) <= 5/9. Its Lemma III.2 reduces the limit to ordered (d+1)-partite subgraphs. Source text inspected 30 Nov 2026 via [mirror](https://borowiecki.dev/pdf/2611.32249); body rather than inconsistent mirrored abstract governs.
+
+## New candidate theorem
+
+For every d>=3,
+
+    M(d) >= (d-1)/(d+1) + (d-2)/[(d-1)d(d+1)].
+
+The improvement is asymptotic to 1/d², answering the narrower question affirmatively. An explicit finite construction for q>=d+1 retains at least the displayed fraction times q(q-1)...(q-d). The spare top level is assigned to a maximum-first word precisely when its second-largest letter is not second. All old interior-maximum transitions survive, and an additional transition is selected when the largest, second-largest and third-largest letters occur respectively first, second, and anywhere other than third. The level strictly increases along walks and prevents length>d, giving path uniqueness.
+
+- [Complete elementary argument and scope](im-results/maximum-coordinate-split-agent3.md)
+- [Exact relative-rank verifier](sims/rank_split.py), run for d=3,...,8.
+
+## Remaining work
+
+Exact M(2) and M(d) generally; exact finite gamma(q,d); stronger leading-order large-d density bounds; independent reviews and priority adjudication. This new lower bound is not an exact solution of Problem I.2, and is not included in the internally verified complete-solution count.
