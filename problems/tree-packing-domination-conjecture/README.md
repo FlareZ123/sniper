@@ -84,6 +84,12 @@ $
 $
 for all sufficiently large $n$. The lower example uses only $a$ branching levels in the height-$B$ core and padding at the root for exact order. The upper refinement uses periodic path centers of period $L=\max(p+1,Q+1)$: for a path of order $kL+Q$, $Q\gamma\le n-k(L-Q)-b$ for p>=4, with analogous saving of components off all but one residue class for p=3. This includes a 12-row exact boundary phase induction for d=p=3. The logarithmic and polynomial deficit bounds do not yet match; the sharp subleading exponent remains open.
 
+The [balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. Distributing the total private legs as evenly as possible among the $H=k^a$ hubs removes the $QH$-scale padding loss and proves
+$
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le (a+1)\left(\frac{2B-1}{a}\right)^{a/(a+1)}.
+$
+The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established.
+
 
 ## Novelty assessment
 
