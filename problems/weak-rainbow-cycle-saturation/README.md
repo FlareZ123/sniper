@@ -14,3 +14,7 @@ Li–Ma–Xie arXiv:2401.11525v1 Q4.4's proposed coefficient 3/2 was already dis
 [General odd-cycle theorem](im-results/odd-cycle-eventual-exact-agent16.md): for every even k≥4, rwsat(n,C_(k+1))=n−1+ceil((n−1)/(2k−1)) for n≥1+(2k−1)(k²/4+3). Analytic chain-of-long-cycles construction: added antipodal spine completes to a clique, absorbs all half-path vertices, and a single ear handles each residue. [C5 finite seed improvement](im-results/c5-eventual-agent16.md): exact formula for all n≥36; 14 exact matching certificates ([script](sims/c5_eventual.py)). No review or priority increment.
 
 **Lean certificate:** [Domino.lean](sims/Domino.lean) proves the six-vertex colored domino's universal fixed-order saturation and impossibility of any rainbow recoloring (all possible first cross-part edges). Checked with Lean 4.36.0-rc2, no sorry. The full triangle formula is not yet formalized.
+
+## Eventual exact even-cycle formula
+
+[General even-cycle theorem](im-results/even-cycle-eventual-exact-agent16.md): for odd k≥5 and T=max(2k+1,floor(k²/4)+3), rwsat(n,C_(k+1))=n+ceil(n/(2k−1)) for n≥(2k−1)(T+1). Analytic construction from two k-cycle windmill seed and antipodal chain of 2k-cycles: complete bipartite added spine, shell K2,2 parity-breaking, complete reservoir, then residue ear. Matches signed lower bound. Thus every fixed cycle now has a candidate eventual exact formula (triangle separate; C4 and C6 exact for all n). No independent reviews/priority increment.
