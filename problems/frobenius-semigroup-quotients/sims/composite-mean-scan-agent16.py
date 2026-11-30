@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite checks for composite-modulus residue scan estimates."""
 from fractions import Fraction
-from math import gcd
+from math import gcd, isqrt
 import argparse
 
 
@@ -23,6 +23,15 @@ def omega(n):
                 n //= q
         q += 1
     return count + int(n > 1)
+
+
+def squarefree(n):
+    q = 2
+    while q * q <= n:
+        if n % (q * q) == 0:
+            return False
+        q += 1
+    return True
 
 
 def scan_index(p, r):
@@ -47,6 +56,26 @@ def main():
         D = sum((Fraction(phi(d), d) for d in ds), Fraction())
         mean = Fraction(sum(values), p)
         assert mean <= 9 or (mean - 9) ** 2 <= 1088 * p * D, (p, mean, D)
+
+        if squarefree(p):
+            w = omega(p)
+            pairs = {
+                (values[r], (r * r - r - 1 - values[r] * r) % p)
+                for r in range(p)
+            }
+            nonzero_pairs = {
+                (values[r], (r * r - r - 1 - values[r] * r) % p)
+                for r in range(1, p)
+            }
+            assert len(pairs) * (2**w) >= p, (p, len(pairs), w)
+            assert len(nonzero_pairs) * (2**w) >= p - 1, (
+                p, len(nonzero_pairs), w
+            )
+            S = isqrt(p // (2**w))
+            if S >= 6:
+                t = S - 2
+                assert sum(value <= t for value in values) <= p // 2
+                assert (4 * mean) ** 2 >= Fraction(p, 2**w)
 
         # Check the local quadratic-root bound on a growing finite sample.
         root_i = min(16, int(p**0.5))
@@ -75,7 +104,7 @@ def main():
                 )
 
     print(
-        f"PASS: exact scans, extremum, mean-bound comparison, sampled "
+        f"PASS: exact scans, extremum, mean-bound comparison, squarefree branch/mean bounds, sampled "
         f"quadratic-root bounds, and divisor-pair bounds for "
         f"p=3..{args.max_modulus}"
     )
