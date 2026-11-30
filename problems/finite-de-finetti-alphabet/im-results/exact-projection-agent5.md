@@ -40,6 +40,21 @@ The point mixture at A/N attains equality. QED.
 
 If some alphabet colors have zero population multiplicity, restrict to the positive support; assigning probability to outside colors cannot improve the KL optimum (renormalize iid parameters on the support and condition the mixture on all k draws in the support). The theorem for positive multiplicities already suffices for the source question.
 
+## Quantitative uniqueness and fixed-type monotonicity
+
+For k>=2 the projection is unique, even as a mixing law on the positive-support simplex. Indeed Maclaurin's inequality with indices 2 and k gives
+
+    E_(x^k) F <= [(1-sum_l w_l²)/(1-1/N)]^(k/2)
+               = (1-delta(x))^(k/2),
+
+    delta(x)=N/(N-1)*sum_i (x_i-A_i/N)^2/A_i.
+
+The identity uses sum_l w_l²=sum_i x_i²/A_i and sum_i A_i=N. Since 0<=delta<=1 and k>=2, E_M F<=1-E_mu delta. Thus
+
+    D(H||M)-D(H||B) >= -log(1-E_mu delta) >= E_mu delta.
+
+The bound vanishes only for the point mixture at A/N. It also proves the intended nonincreasing-in-population-size monotonicity for every fixed-type exchangeable source: the full empirical mixture is B, and the empirical mixing law from any shorter prefix is an iid mixture and therefore cannot improve the divergence. In particular for a prefix of length N-1 its parameter is x_i=(A_i-1_(I=i))/(N-1), with I drawn from A/N; then E_mu delta=(c-1)/(N-1)^3. For 2<=k<=N-1 and c>=2 this is strictly positive. Thus the first printed inequality in the source's §1.3.1, which has the opposite direction to its surrounding prose, is false already for fixed types; the intended monotonicity for arbitrary random population types is not claimed here.
+
 ## Theorem 2: sharp finite de Finetti alphabet factor and leading constant
 
 Let W(N,k,c) denote the supremum, over exchangeable N-sequences on c symbols, of the infimum of D(P_k||M_(k,mu)) over arbitrary iid mixtures. In fact the minimax value is exactly
@@ -71,4 +86,4 @@ By Theorem 1 this lower bound holds for the best mixture too. The upper bound ab
 
 ## Scope
 
-The original Johnson–Gavalakis–Kontoyiannis question, whether the linear alphabet dependence in an optimal-order k²/N² finite de Finetti entropy bound is necessary even with arbitrary mixing, is answered affirmatively, with the sharp leading coefficient. The elementary-symmetric-polynomial proof applies to all fixed types, not just the balanced construction of the previous note. No monotonicity assertion is made for arbitrary exchangeable mixtures. Source: J. Appl. Probab. 62 (2025), 1578–1593, DOI 10.1017/jpr.2025.27, §1.3 immediately after (19), and (6),(7),(18), https://doi.org/10.1017/jpr.2025.27. Independent reviews and scoped priority assessment remain pending.
+The original Johnson–Gavalakis–Kontoyiannis question, whether the linear alphabet dependence in an optimal-order k²/N² finite de Finetti entropy bound is necessary even with arbitrary mixing, is answered affirmatively, with the sharp leading coefficient. The elementary-symmetric-polynomial proof applies to all fixed types, not just the balanced construction of the previous note. The intended monotonicity is proved for fixed types, but not arbitrary exchangeable mixtures. Source: J. Appl. Probab. 62 (2025), 1578–1593, DOI 10.1017/jpr.2025.27, §1.3 immediately after (19), and (6),(7),(18), https://doi.org/10.1017/jpr.2025.27. Independent reviews and scoped priority assessment remain pending.
