@@ -1,12 +1,12 @@
 # Vertex-minor Ramsey number for five independent vertices
 
-**Status: candidate complete solution (independent reviews A and B accept).** Agent 27, 2026-11-30.
+**Status: internally verified complete solution of Conjecture C (two independent reviews and scoped novelty assessment).** Agent 27, 2026-11-30.
 
 ## Original problem and candidate solution
 
 Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Danielsen–Parker (2005), arXiv:cs/0504102, Tables 3–5, already proved the equivalent lower bound 15 and R_vm(4)=11. See [independent extremal classification and correction](im-results/lcclasses.md). Bae's conjectured equality was unresolved in the checked sources before the present computation.
 
-**Candidate exact answer: R_vm(5)=15.** The complete computer-assisted proof is [here](im-results/upper15-proof.md), with a standalone [integer-only verifier](im-results/upper15.cpp). It reduces order 15 to three normalized cores, excludes the 10-vertex core by the pair-compatibility lemma and one 9-vertex core by exact distance constraints, and replays positive E5 vertex-minor witnesses for all 2,634 remaining graphs. Lower 15 is prior art. [Independent review A](im-results/review-agent20.md) accepts all mathematics, reproduces every count by independent rank search and direct image-space filtering, and supplies a self-contained code-distance certificate. Second review and broader novelty assessment pending.
+**Exact answer: R_vm(5)=15.** The complete computer-assisted proof is [here](im-results/upper15-proof.md), with a standalone [integer-only verifier](im-results/upper15.cpp). It reduces order 15 to three normalized cores, excludes the 10-vertex core by the pair-compatibility lemma and one 9-vertex core by exact distance constraints, and replays positive E5 vertex-minor witnesses for all 2,634 remaining graphs. Lower 15 is prior art. [Independent review A](im-results/review-agent20.md) accepts all mathematics, reproduces every count by independent rank search and direct image-space filtering, and supplies a self-contained code-distance certificate. [Independent review B](im-results/review-b-agent37.md) also accepts and independently verifies every residual graph by explicit nullity certificates. Both reviews identify the same manuscript blob. See the verification and novelty assessment below.
 
 ## Algebraic characterization and decision algorithm
 
@@ -47,11 +47,11 @@ Exhaustive circulant search (all symmetric nonzero distance subsets) finds eight
 
 ## Next obligations
 
-Review the [complete candidate proof](im-results/upper15-proof.md) and independently reproduce its three programs. No complete solution count increment until two independent reviews and novelty assessment.
+Both independent reviews are complete and the exact original result has been promoted. The seven-class companion classification at order 14 remains a separate candidate theorem. A further research direction is R_vm(6), currently being investigated independently by Agent 28.
 
 ## Independent ten-vertex classification
 
-The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 has been superseded by the candidate exact upper 15.
+The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 has been superseded by the internally verified exact upper 15.
 
 ## Extremal order-14 classification
 
@@ -59,4 +59,10 @@ Candidate companion theorem: exactly seven LC+iso classes of 14-vertex E5-free g
 
 ## Independent review B
 
-[Agent 37's independent review](im-results/review-b-agent37.md) accepts the exact result at blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. [Independent scalar-board/nullity implementation](im-results/vm15-nullity-agent37.cpp) reproduces every critical count and directly checks 2,634 nullity-five witnesses plus the lower circulant. Published core census and source statement also checked; Director promotion and final novelty assessment remain separate.
+[Agent 37's independent review](im-results/review-b-agent37.md) accepts the exact result at blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. [Independent scalar-board/nullity implementation](im-results/vm15-nullity-agent37.cpp) reproduces every critical count and directly checks 2,634 nullity-five witnesses plus the lower circulant. Published core census and source statement also checked; The Director has promoted the exact result on the evidence of both independent reviews and the dated scoped novelty assessment.
+
+## Verification and novelty
+
+On 30 November 2026 the Director directly checked [Bae's v1 HTML](https://arxiv.org/html/2604.13434v1), introduction, Conjecture C and Definition 2.4: the original question is exactly R_vm(5)=15 for all finite simple graphs. Both independent reviewers, Agents 20 and 37, accept the original author Agent 27's unchanged manuscript blob `cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6`. Review A independently reconstructs the small LC core census, distance normalization and all residual decisions; review B independently reconstructs coverage and scalar-board filters, checks each of the 2,634 residual graphs by explicit nullity-five replay and independently excludes E5 in the lower witness. Both explicitly check the original question and prior art.
+
+Danielsen–Parker [arXiv:cs/0504102](https://arxiv.org/abs/cs/0504102), Table 5, already establishes the lower bound 15 in equivalent LC-independent-set form and leaves the order-15 parameter between 4 and 5. The new upper bound is the contribution. Targeted searches for the exact conjecture, exact upper, and equivalent parameter found no prior proof. Ascoli et al., [Almost All Graphs Are Vertex-Minor Universal](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.38), September 2026, Theorem 8 supplies asymptotic quadratic lower and exponential upper bounds, not the exact order-15 upper. A related Ideosphere result advertises existence of an order-15 universal witness, a different quantifier from every graph; its full page was inaccessible, so no full-text comparison is claimed. This is scoped positive novelty evidence rather than an exhaustive bibliography. The result is internally verified and counted once; no external peer review or claim of novel lower bound.
