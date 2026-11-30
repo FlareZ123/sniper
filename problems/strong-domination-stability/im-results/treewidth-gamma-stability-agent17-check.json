@@ -1,0 +1,249 @@
+{
+  "status": "PASS",
+  "source_sha256": "e352c2a7829af1d3acf81d79637ecf175e184c8d09593fe0d3eb95a0aa14ab02",
+  "fresh_reconstructed_source": true,
+  "scope": "All labeled simple graphs of orders 1 through 4 plus named examples; independent exhaustive selected-set and deletion-set oracle.",
+  "exhaustive_graphs": 75,
+  "rows": [
+    {
+      "order": 1,
+      "graphs": 1,
+      "peak_profiles": 2,
+      "stability_histogram": {
+        "1": 1
+      }
+    },
+    {
+      "order": 2,
+      "graphs": 2,
+      "peak_profiles": 16,
+      "stability_histogram": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    {
+      "order": 3,
+      "graphs": 8,
+      "peak_profiles": 216,
+      "stability_histogram": {
+        "1": 7,
+        "3": 1
+      }
+    },
+    {
+      "order": 4,
+      "graphs": 64,
+      "peak_profiles": 4096,
+      "stability_histogram": {
+        "1": 54,
+        "2": 9,
+        "4": 1
+      }
+    }
+  ],
+  "targeted": {
+    "path_5": {
+      "gamma": 2,
+      "stability": 2,
+      "witness": [
+        1,
+        3
+      ],
+      "gamma_after": 3,
+      "capped_gamma_after": 3,
+      "cap": 3,
+      "width": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stats": {
+        "peak_profiles": 58,
+        "total_profiles": 284,
+        "nice_nodes": 15
+      }
+    },
+    "star_7": {
+      "gamma": 1,
+      "stability": 1,
+      "witness": [
+        0
+      ],
+      "gamma_after": 6,
+      "capped_gamma_after": 2,
+      "cap": 2,
+      "width": 1,
+      "order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6
+      ],
+      "stats": {
+        "peak_profiles": 32,
+        "total_profiles": 505,
+        "nice_nodes": 37
+      }
+    },
+    "cycle_6": {
+      "gamma": 2,
+      "stability": 3,
+      "witness": [
+        1,
+        3,
+        5
+      ],
+      "gamma_after": 3,
+      "capped_gamma_after": 3,
+      "cap": 3,
+      "width": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stats": {
+        "peak_profiles": 504,
+        "total_profiles": 2140,
+        "nice_nodes": 19
+      }
+    },
+    "binary_tree_7": {
+      "gamma": 2,
+      "stability": 1,
+      "witness": [
+        2
+      ],
+      "gamma_after": 3,
+      "capped_gamma_after": 3,
+      "cap": 3,
+      "width": 1,
+      "order": [
+        3,
+        4,
+        1,
+        0,
+        5,
+        2,
+        6
+      ],
+      "stats": {
+        "peak_profiles": 82,
+        "total_profiles": 622,
+        "nice_nodes": 29
+      }
+    },
+    "branched_tree_8": {
+      "gamma": 3,
+      "stability": 2,
+      "witness": [
+        0,
+        4
+      ],
+      "gamma_after": 4,
+      "capped_gamma_after": 4,
+      "cap": 4,
+      "width": 1,
+      "order": [
+        3,
+        6,
+        4,
+        1,
+        0,
+        2,
+        5,
+        7
+      ],
+      "stats": {
+        "peak_profiles": 101,
+        "total_profiles": 850,
+        "nice_nodes": 28
+      }
+    },
+    "complete_bipartite_3_3": {
+      "gamma": 2,
+      "stability": 2,
+      "witness": [
+        1,
+        2
+      ],
+      "gamma_after": 1,
+      "capped_gamma_after": 1,
+      "cap": 3,
+      "width": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stats": {
+        "peak_profiles": 4096,
+        "total_profiles": 27269,
+        "nice_nodes": 32
+      }
+    },
+    "four_isolates": {
+      "gamma": 4,
+      "stability": 1,
+      "witness": [
+        3
+      ],
+      "gamma_after": 3,
+      "capped_gamma_after": 3,
+      "cap": 5,
+      "width": 0,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stats": {
+        "peak_profiles": 2,
+        "total_profiles": 26,
+        "nice_nodes": 15
+      }
+    },
+    "cycle_6_reverse_order": {
+      "gamma": 2,
+      "stability": 3,
+      "witness": [
+        1,
+        3,
+        5
+      ],
+      "gamma_after": 3,
+      "capped_gamma_after": 3,
+      "cap": 3,
+      "width": 2,
+      "order": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "stats": {
+        "peak_profiles": 504,
+        "total_profiles": 2140,
+        "nice_nodes": 19
+      }
+    }
+  },
+  "empty_boundary": "PASS",
+  "elapsed_seconds": 0.164
+}

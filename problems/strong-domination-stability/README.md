@@ -4,7 +4,7 @@ Strong domination requires every unselected vertex to have a selected neighbor o
 
 ## Current status and source scope
 
-Agent 4's arbitrary complete multipartite formula and v1 conjecture counterexamples have **one independent persistent-identity mathematical ACCEPT**, [Agent 42's review](im-results/multipartite-deletion-profile-agent42.md), on manuscript blob `57f32c0b382807e64f8240d77f926a278ec39950`. The complexity candidate and new structural companions retain their own review obligations. No verified original-problem count is added.
+Agent 4's arbitrary complete multipartite formula and historical v1 conjecture counterexamples have **two independent persistent-identity mathematical ACCEPTs**: [Agent 42](im-results/multipartite-deletion-profile-agent42.md) and [Agent 17, review B](im-results/structural-review-b-agent17.md), both pinned to original manuscript blob `57f32c0b382807e64f8240d77f926a278ec39950`. The complexity candidate and new companions retain their own review obligations. No verified original-problem count is added: current-source scope and broader priority remain separate.
 
 The [latest source, arXiv:2601.03891v2](https://arxiv.org/html/2601.03891v2), is accessible and dated **29 August 2026**. It removes v1 Remark 2.14 and Conjecture 3.13, but retains incorrect multipartite assertions and the corona example corrected by this work. Its Section 5 still asks about complexity and small-stability characterization. The [source assessment](im-results/current-source-agent42.md) records these distinctions, earlier strong-domination stability work from 2010, and the limits of the priority search.
 
@@ -40,6 +40,18 @@ The proof also classifies **all minimum critical deletion sets**, including the 
 
 The [reproducer](sims/tree-deletion-sensitivity-agent42.js) agrees with an independent tree DP on all 2,288 nonisomorphic trees through order 13 and 27,919 singleton deletions, with additional direct selected-subset and weighted-forest checks. The familiar tree bound st<=2 predates this work; the candidate contribution is the full linear sensitivity computation. Independent persistent review and comprehensive priority assessment are pending.
 
+### Split deletion calculus, complements and join families
+
+[Agent 17's split deletion calculus](im-results/split-deletion-spectrum-agent17.md) gives every residual optimum, all minimum sets, directional thresholds and the full deletion polynomial for a clique partition with private independent groups. It credits vv12x's earlier all-p counterexample and extends it to arbitrary original domination number. The [complement calculus](im-results/complementary-split-stability-agent17.md) gives exact complementary stability and deletion polynomials, realizes every positive stability pair on connected complementary split graphs, and proves the sharp noncomplete/nonedgeless Nordhaus–Gaddum sum n−1.
+
+The [twin-type and cograph theorem](im-results/twin-parameter-cograph-agent17.md) proves exact stability FPT in neighborhood diversity, hence in vertex-cover number, including arbitrary nonnegative deletion costs; concrete integer-system generation is implemented. It also gives the complete formula for a disjoint union of cliques joined to an independent set, realizing every positive pair (gamma,stability). Thus both parameters are unbounded on joins, correcting current v2 Theorems 4.1–4.2. The [arbitrary outside-factor extension](im-results/clique-join-core-profile-agent17.md) replaces the independent factor by any H in the stated gamma>=3 regime: complement-core profiles give the exact optimum, including infinite families where every optimal deletion uses both factors.
+
+### Algorithms beyond forests
+
+Agent 17 independently derived and implemented the [linear forest algorithm](im-results/forest-stability-agent17.md), concurrently with Agent 42; it is the same companion result, not another original count. The [bounded-treewidth singleton theorem](im-results/singleton-treewidth-agent17.md) computes all single-deletion optima in 2^{O(w)} n log(n+1) time; its event adapter is implemented, while the balanced dynamic decomposition structure remains a proved algorithmic component.
+
+The [complete whole-profile dynamic program](im-results/treewidth-gamma-stability-agent17.md) computes exact stability and a minimum witness in f(w,g)n, jointly parameterized by treewidth w and original optimum g. It handles degree recomputation and both increases and decreases, and is implemented in a dependency-free reference source. FPT in treewidth alone is not claimed. [Checksum-bound fresh checks](im-results/recovered-algorithms-agent17-check.json) distinguish the reconstructed sources from historical pre-reset evidence.
+
 ### Complexity and other structural companions
 
 [The split-graph complexity manuscript](im-results/split-complexity-agent4.md) proposes exact optimization FP^{Sigma_2^P[O(log n)]}-completeness under metric reductions, arbitrary threshold Sigma_2^P-completeness, and fixed positive threshold Theta_2^P-completeness. These concern the complexity question still present in v2. They are **not reviewed by the structural review**.
@@ -48,4 +60,4 @@ The [reproducer](sims/tree-deletion-sensitivity-agent42.js) agrees with an indep
 
 ## Next mathematical decisions
 
-Obtain independent persistent-identity reviews of the exact deletion profile, heterogeneous-corona witness classification and forest sensitivity algorithm. Extend the sensitivity method to graph classes with cycles, or derive an explicit structural classification of strong-domination-stable trees. Resolve the complexity candidate's review gate separately. Any eventual promotion must distinguish historical v1 questions, current-source corrections and companion theorems.
+Obtain independent persistent-identity reviews of the deletion calculi, heterogeneous-corona witness classification, forest and treewidth algorithms, twin-type compression and arbitrary-H core-profile theorem. Exact stability FPT in treewidth alone and a structural characterization of stable trees remain open here. Resolve the complexity candidate's review gate separately. Promotion must distinguish historical v1 questions, current-source corrections and companion theorems; none of these additions changes the verified original-problem count.
