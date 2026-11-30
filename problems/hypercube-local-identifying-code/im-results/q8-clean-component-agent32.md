@@ -184,6 +184,35 @@ This proves equality.
 
 **Component consequence.** In any Q8 LIC, at most eight pairwise Q-clean nontrivial components can each contain at least two Q-codewords: choose one distance-two edge in each connected Q-part, and the chosen edges form an induced matching. The analogous statement holds for P. This supplies another structural constraint for profile searches; the theorem does not by itself determine the LIC optimum.
 
+
+## 8. Antipodal rigidity of a singleton parity component
+
+**Lemma 7.** Suppose S is a same-parity 18-word subset of Q8, its open neighborhood misses exactly two opposite-parity words, every covered word has one or two S-neighbors, and G(S) is a union of paths with nine edges. If x is isolated in G(S), its antipode is also isolated in G(S). After translating x to zero, S consists of zero, the full word 255, and sixteen weight-four words. The two holes have weights three and five.
+
+**Proof.** Translate x to zero. There are no weight-two words in S. Let a,b,c count the words of S of weights four, six and eight, so a+b+c=17. There are no holes of weight one, since zero covers them. Let h_3,h_5,h_7 count the holes on the remaining odd layers; their sum is two.
+
+Coverage of weight three gives 4a>=56-h_3, hence a>=14. Distance-two edges within the weight-four layer correspond bijectively to double-covered weight-three words. Their number is
+
+    e_44=4a-56+h_3.                                          (2)
+
+First suppose c=0. Covering the eight weight-seven vertices, with at most two holes, requires 2b>=6. Thus a=14,b=3, and all holes are on weight seven. Equation (2) gives e_44=0. The six covered weight-seven words each have a single neighbor, so no two weight-six words are at distance two either. All nine edges of G(S) must therefore join weight four to weight six. But the three weight-six vertices have degree at most two, allowing at most six edges: a contradiction.
+
+Thus c=1. The full word has every weight-six word as a distance-two neighbor, so b<=2. Two weight-six words cannot be at distance two, since their common weight-seven neighbor would then have three S-neighbors, including the full word. As a=16-b, (2) becomes e_44=8-4b+h_3. There are exactly b edges between weights six and eight. Writing e_46 for the edges between weights four and six, the total of nine edges gives
+
+    e_46=9-e_44-b=1+3b-h_3.
+
+Each weight-six word is already adjacent to the full word and has degree at most two, so e_46<=b. Consequently 1+2b<=h_3<=2. Hence b=0, a=16, and then e_46=0 forces h_3=1. The full word is isolated, and the other hole has weight five, as claimed. QED.
+
+**Corollary 8.** In the exceptional LIC profile of Theorem 3 there are at least four clean P3 components: at least two centered on each parity, with the two centers on each parity forming an antipodal pair.
+
+**Proof.** Corollary 5 supplies a singleton in each of G(A),G(B). Lemma 7 supplies its antipodal singleton. A singleton parity part corresponds to a P3 centered on that parity, as in Corollary 5. All nontrivial components are clean on both parities. QED.
+
+The rigid form also gives a compact necessary search problem. Normalize one singleton to zero. The two holes are at distance two; since their weights are three and five, their supports are nested. Coordinate permutations therefore normalize them to masks 7 and 31. The selected set is
+
+    {0,255} union F,
+
+where F consists of sixteen weight-four words. No member of F contains {0,1,2}, and no member is contained in {0,1,2,3,4}. Every other weight-three or weight-five word is covered once or twice. The distance-two graph on F has maximum degree two. This uses only the 70 possible weight-four words (62 remain after the two hole restrictions), and is a necessary relaxation of the full LIC problem. No feasibility claim about this relaxation is made here.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
