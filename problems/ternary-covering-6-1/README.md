@@ -11,6 +11,9 @@
 ## Lower-bound reduction
 [Projection lift and excess-budget cuts](im-results/projection-lift-cuts.md): for M=71 it suffices to examine a five-coordinate multiplicity projection with at most 10 collisions. Valid binary-cube slack cuts and rainbow propagation reject explicit projected configurations that satisfy the standard covering system; an exact 243-fiber mask lift formulation isolates the remaining search. No unrestricted bound improvement yet.
 
+## Explicit near-covers and repair
+[Asymmetric near-cover search](im-results/near-cover-repair.md) provides four reproducible 72-word sets covering exactly 727/729 words, three explicit 73-word completions, and exhaustive exclusion of repairs with at most four replacements for each near-cover. No new global upper bound. Larger exchanges and diverse seeds remain promising.
+
 ## Active routes
 - [#6](https://github.com/FlareZ123/sniper/issues/6): improve upper bound by explicit cover.
 - [#7](https://github.com/FlareZ123/sniper/issues/7): improve lower bound with structural argument or checkable infeasibility certificate.
