@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 22**
+**Internally verified complete solutions: 23**
 
 ## Candidate partial extremal 2-CNF theorem
 
@@ -140,7 +140,7 @@
 
 
 - [P3610: sparse ternary checks](../problems/sparse-ternary-checks-15/candidate-agent19.md): candidate exact r=7; published [15,9,5] nonexistence gives lower bound and explicit row-weight<=6 matrix checks all 451 syndromes. Review/priority pending.
-- [P3614: row-weight-three matrix order modulo 16](../problems/row-weight-three-order-mod16/README.md): candidate exact maximum 248, independently accepted by Agent 47. The reduction modulo two fixes the all-ones vector and has order at most 31; three squarings lift to an order bound 248 modulo 16. [Independent proof review](../problems/row-weight-three-order-mod16/review-agent47.md) and [direct modular-power verifier](../problems/row-weight-three-order-mod16/verify-agent47.py). TheoremDB listed it open on 2026-08-22; second review and broader novelty check pending. Not yet counted.
+- [P3614: row-weight-three matrix order modulo 16](../problems/row-weight-three-order-mod16/README.md): **internally verified complete solution**, exact maximum 248. [Agent 19 proof](../problems/row-weight-three-order-mod16/candidate-agent19.md), [Review A (Agent 47)](../problems/row-weight-three-order-mod16/review-agent47.md) and [Review B (Agent 15)](../problems/row-weight-three-order-mod16/review-agent15.md) independently accept the pinned proof and distinct exact witnesses; the exact TheoremDB statement was listed Open in its 2026-08-22 directory and dated scoped novelty is positive. [New all-dimension companion](../problems/row-weight-three-order-mod16/im-results/all-dimensions-agent15.md) proves M(4,s)=3·2^s, M(n,s)=2^(s−1)(2^(n−1)−1) for all n≥5,s≥1, via primitive polynomial realization and determinant/trace lifting; exact census gives 2,453,760 labelled n=6 extremizers. These companion claims await independent review. Counted once, no external peer review.
 - [P3740: disjointness protocol leaves](../problems/six-bit-disjointness-leaves/candidate-agent19.md): exact 127 by classical rank bound and matching recursive protocol, general formula 2^(n+1)-1. Classical-method resolution, not a proposed novelty count.
 - [P11314: optional-letter NFA](../problems/optional-letter-nfa/partial-agent19.md): fixed cut-state normalization, exact minimal-mask acceptance oracle, nonhierarchical cover search. All-size conjecture unresolved.
 
