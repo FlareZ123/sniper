@@ -32,11 +32,16 @@ The complete M4 Hessian therefore consists of:
 
 Hence the full Hessian is negative semidefinite with kernel dimension 34 = 16+12+6. This is a second-order statement only.
 
-## Sixth-order scalar-block check
+## Sixth-order scalar-block term: unresolved
 
-For a pure direct-sum perturbation diag(A_i,epsilon z_i), expansion of each sixth power norm shows that the first possible change in N-RD is
-epsilon^6/6 times
-[ sum |z_i| - |sum z_i| - R sum_{i<j} (|z_i|+|z_j|-|z_i+z_j|) ],
-up to the common positive denominator factor. The scalar Hilbert-space Hlawka inequality bounds the first bracketed difference by the pair-deficit sum. Since R>1 and the pair-deficit sum is nonnegative, this coefficient is nonpositive. This controls pure scalar direct-sum paths, not arbitrary mixed paths.
+For a pure direct-sum perturbation diag(A_i,epsilon z_i), with z_i complex scalars, expansion of the Schatten-sixth-power sums gives the coefficient of epsilon^6 in N-RD as
+K(z)/6, where
+K(z)=(1-2R)u sum_i |z_i|^6 - v |z_1+z_2+z_3|^6
+     + R w sum_{i<j}|z_i+z_j|^6,
+u=(t^6+2)^(-5/6), v=[3(2-t)^6]^(-5/6), and
+w=[2(1-t)^6+64]^(-5/6).
+The quotient change has the additional common positive factor 1/D0, where D0 is the witness denominator.
+
+**The sign of K on C^3 is unresolved.** The earlier inference from the scalar Hilbert-space Hlawka inequality was invalid: the three weights u, v, w are different, so K is not the scalar Hlawka difference minus R times its pair-deficit sum. No sign claim is made. Establishing K<=0 (or finding a positive direction) is now an explicit next proof obligation. Mixed higher-order interactions are also unresolved.
 
 **Limitations:** no strict local maximum in M4 is claimed. Mixed higher-order interactions between scalar-flat and cross-block variables have not been bounded, and this calculation does not address two or more new zero coordinates or unrestricted C6.
