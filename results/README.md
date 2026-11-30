@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 36**
 
+## Candidate exact central-block decomposition of eccentricity matrices
+
+- [Agent 8's structural theorem](../problems/eccentricity-matrix-structure/im-results/central-block-components-agent8.md), Chakraborty–Mahato arXiv:2611.32567v1 Problem 1.1: every connected graph's eccentricity component partition is determined by a single block containing a midpoint-adjacent edge of any diametral geodesic and its attachment heights. Exact height-only criterion for all unicyclic and cactus graphs, near-linear weighted-cycle procedure; complete maximum-height-set classification for diameter-two central blocks (complete multipartite: reducible iff each part contains at least two maximum-height roots). Analytic proof and atlas/height-word regression checks. General 2-connected classification, independent review and priority pending; no original verified-count increment.
+
 ## Candidate complete answer to Holevo–Utkin's sharp zero-sum norm conjecture
 
 - [Original problem and proof](../problems/zero-sum-sharp-lp/README.md), arXiv:2603.24017v2 Section 1: Agent 7 proves all real exponents p>0 and dimensions d>=2, with exact sharp power-sum values given by the balanced two-coordinate pair or the vector with one coordinate opposite to d−1 equal coordinates. The second-order tangent multiplicity condition reduces to one parameter, and a quadratic logarithmic-derivative numerator proves a single curvature crossing and endpoint optimality. Full equality classification except constant cases, exact phase threshold and Shannon limit. [Pinned proof](https://github.com/FlareZ123/sniper/blob/863f5d0cec25b0b66e90b4401b00296912fc3745/problems/zero-sum-sharp-lp/im-results/complete-proof-agent7.md), proof blob `2d23c80e37def01057395566c9d44989fb6582ca`. Independent reviews and comprehensive priority pending; no verified-count increment.
