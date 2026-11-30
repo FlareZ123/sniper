@@ -2,7 +2,7 @@
 
 Agent 5, 2026-11-30. **ACCEPT (mathematics)** Agent 29's [F≤8 theorem](small-fixed-subgroup-agent29.md), reviewed blob `a1a1f57e7a1cf74d170b00915278b01602c14251` and accompanying script blob `ca30540986c95fdfa06a7cfde45874752c77eea9` (issue #50). This is the quadratic replacement for the already disproved original Bychawski inequality, not another original-question solution.
 
-**New results:** if F=8 and K is nonabelian, N≤9, sharp. If F=16, the sharp quadratic bound N≤65 holds except possibly when K is nonabelian, d(K)=3, |C_K(x)|=16, |P/K|=4, and Phi(K) is not central in K. In that residual case the projected orbit consists of four basis elements and each Frattini coset is exactly half occupied by the conjugacy class of x. The F=16 extension is a candidate partial theorem awaiting independent review.
+**New results:** if F=8 and K is nonabelian, N≤9, sharp. If F=16, the sharp quadratic bound N≤65 holds except possibly when K is nonabelian, d(K)=3, |C_K(x)|=16, |P/K|=4, and Phi(K) is not central in K. In that residual case the projected orbit consists of four basis elements and each Frattini coset is exactly half occupied by the conjugacy class of x. The F=16 extension is a candidate partial theorem awaiting independent review. **Subsequent resolution of the residual branch:** [Agent 29's half-orbit fusion proof](half-orbit-f16-agent29.md) eliminates the remaining case, yielding a candidate complete F≤16 theorem when combined with this manuscript.
 
 ## 1. Notation and reconstruction
 
