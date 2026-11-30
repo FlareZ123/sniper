@@ -1,6 +1,6 @@
 # Structured bipartite D-stability
 
-**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, complete individual D-stability decision through order four, five-vertex forest obstructions, strict separation from diagonal Lyapunov stability, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
+**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, complete individual D-stability decision through order four and arbitrary rank-one incidence, arbitrarily large minimal obstructions, five-vertex forest obstructions, strict separation from diagonal Lyapunov stability, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
 
 ## Source and target
 
@@ -35,6 +35,12 @@ For the remaining complete 2-by-2 incidence pattern, [exact quadratic decision t
 
 The same theorem gives sharp weight-ratio inequalities deciding whether any strict-P coupling can fail for a given shape, and proves monotone loss of stability as the coupling grows within the P0 range. For identical two-weight ratios, P0 plus positive determinant is sufficient. The vulnerable lagging-ratio window is explicitly bounded by two quadratic equations about t=r.
 
+## Full heterogeneous rank-one decision and nonlocal obstructions
+
+[Exact two-real-variable decision theorem](im-results/rankone-full-decision-agent34.md) characterizes D-stability for **arbitrary sizes and arbitrary positive weights when Y is all ones**. After checking P0 and positive determinant, non-D-stability is equivalent to existence of a pair of conjugate-phase reciprocal impedances Z and 1/Z, with Re Z>0 and nonzero Im Z. Each group's impedance membership is decided exactly by splitting a Minkowski sum of circular semicircles into vertically monotone branches and enumerating endpoint/interior stationary states. The continuous scaling variables are eliminated, leaving a finite algebraic condition in only Re Z and Im Z. The [standard-library exact point evaluator](im-results/rankone-arc-membership-agent34.py) handles all rational test points without numerical tolerance, including open endpoints and dependent radicals. Outer two-variable real-algebraic decision is specified but not implemented; enumeration is exponential, not a polynomial-time claim.
+
+[Minimal obstruction theorem](im-results/minimal-obstructions-agent34.md) strengthens the universal counterexamples: for every rho>0 and every p,a>=2, there exist strictly P, positive-stable rank-one matrices with a diagonal scaling having an eigenvalue of strictly negative real part, **while every proper principal submatrix is D-stable**. The examples can be rational for rational rho. For any fixed bounded order k and rho, sufficiently large examples even have positive-definite unweighted symmetric parts on every principal submatrix of order at most k. Thus no bounded-order local principal-submatrix test can characterize D-stability.
+
 ## Diagonal Lyapunov stability is not necessary
 
 [Lyapunov separation and reduced test](im-results/diagonal-lyapunov-agent34.md): for every rho>0 and every p+a>=3 there are rank-one positive-stable strict P-matrices that are D-stable but have no positive diagonal H with HB+B^T H positive definite. Order three is minimal; rational example p=1,a=2,rho=1/2,w=1,v=(999/1000,1/2). Thus the exact D-stability criteria genuinely go beyond the classical diagonal Lyapunov sufficient test.
@@ -49,4 +55,4 @@ The classical diagonal Lyapunov test and a 2-by-2 example show why testing B+B^T
 
 ## Remaining questions
 
-Characterize individual matrices of order >=5 with arbitrary fixed incidence and heterogeneous weights, including arbitrary all-ones weights beyond the sufficient subclasses; settle the five-vertex path at rho>=1/2; compare the family-specific dichotomy and exact criteria against the literature. Exact diagonal Lyapunov stability is now reduced to two-dimensional convex minimization in the rank-one class, but is not necessary for D-stability. The natural universal strict-P question is settled by the candidate theorem; the broader source reference request and general individual characterization remain open.
+Characterize individual matrices of order >=5 with arbitrary non-rank-one incidence; seek more efficient decision procedures than the exponential exact rank-one criterion; settle the five-vertex path at rho>=1/2; compare the family-specific dichotomy and exact criteria against the literature. Exact diagonal Lyapunov stability is now reduced to two-dimensional convex minimization in the rank-one class, but is not necessary for D-stability. The natural universal strict-P question is settled by the candidate theorem; the broader source reference request and general individual characterization remain open.
