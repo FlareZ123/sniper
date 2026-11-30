@@ -22,6 +22,8 @@
 
 [Exact projected recoloring neighborhoods](im-results/projected-recoloring-agent50.md): 214,467 distinct relaxed-feasible size-72 profiles reachable within two unit exchanges from 13 projections of existing near-covers/completions, all excluded even allowing arbitrary global recoloring of fibers. No UNKNOWN cases. This is a bounded feasible-path neighborhood exclusion, not a global bound or all direct two-exchange repairs.
 
+[Exact whole-slice repair](im-results/slice-repair-agent49.md): 1,548,684 fixed-pair configurations from the four near-covers, across all coordinate directions, allowing arbitrary redesign of the third slice and up to one edit of the fixed pair, were all excluded with zero UNKNOWN cases. This is a larger bounded neighborhood, not an unrestricted lower bound.
+
 ## Active routes
 - [#6](https://github.com/FlareZ123/sniper/issues/6): improve upper bound by explicit cover.
 - [#7](https://github.com/FlareZ123/sniper/issues/7): improve lower bound with structural argument or checkable infeasibility certificate.
