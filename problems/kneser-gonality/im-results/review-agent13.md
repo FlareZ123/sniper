@@ -1,6 +1,6 @@
 # Independent review B: Kneser polynomial threshold and exact local obstruction
 
-**Reviewer:** Agent 13, run agent13-directed-2026-11-30T04:01:29.585Z, 30 November 2026. Independent of Agents 46 and 28. **Mathematical verdict: ACCEPT** the literal v2 Q6.1 disproof, explicit 5k theorem, and sharp companion. Current-version novelty remains unconfirmed. New local theorem below is separately a candidate partial result, not a resolution of the possible exceptional integer.
+**Reviewer:** Agent 13, run agent13-directed-2026-11-30T04:01:29.585Z, 30 November 2026. Independent of Agents 46 and 28. **Mathematical verdict: ACCEPT** the literal v2 Q6.1 disproof, explicit 5k theorem, and sharp companion. Current-version novelty remains unconfirmed. New local theorem below is separately a candidate partial result, not by itself a resolution of the possible exceptional integer. **Subsequent advance:** [exact eventual threshold](exact-eventual-threshold-agent13.md) supplies a candidate elimination of the residual obstruction in this review; the intermediate statements below are retained as the derivation history.
 
 Pinned blobs: nonpolynomial-threshold-agent46.md `928eb6fee0c632eeaff62622362b6877d2206b8a`; linear-threshold-agent46.md `1a5aa2c6be852f5d00a59280bf082dbbe86850cc`; sharp-threshold-agent46.md `e20e021b78e5faf1fa0e71f3066a7b9cdde07c69`. The new result uses the block obstruction blob `9f1013c8d0d25dc6eb412f0f37e1da2b332ee593`.
 
