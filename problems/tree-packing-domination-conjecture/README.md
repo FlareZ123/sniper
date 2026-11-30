@@ -59,7 +59,14 @@ $$
 $$
 For $d\ge4$, the proof uses a phase-count potential on $d$ independent boundary configurations; given any path of order $d$ with $b$ components outside it, the stronger $\gamma_d^3(T)\le\lfloor(n-b)/d\rfloor$ holds. The [two-boundary induction](im-results/p3-leading-bound-agent37.md) handles $d=3$ (and independently $d=4$). The shortened-hub family makes the asymptotic coefficient $1/d$ sharp for each fixed $d$. The [phase potential checker](sims/phase-potential-agent37.py) passed all 956272 admissible vectors for $d=4,\ldots,11$; the proof itself is symbolic for arbitrary $d$. This complete companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
 
-The [previous exact profile census](im-results/p3-leading-term-profile-census.md) is superseded as evidence of the leading bound. The original square-root correction is false; the optimal lower-order correction for $p=3$ remains open. For $p\ge4$ the hierarchical family gives an asymptotic lower bound $1/(d-\lfloor p/4\rfloor)$, not a proven optimum.
+
+The [two-level phase theorem](im-results/p4-p5-leading-bound-agent37.md) also resolves the leading coefficient for **both p=4 and p=5, every d>=p**:
+$
+\gamma_d^p(T)\le\max\{1,\lfloor n/(d-1)\rfloor\}.
+$
+For any path of order $d-1$ with $b$ off-path components the stronger floor bound is $\lfloor(n-b)/(d-1)\rfloor$. The hierarchical family matches the leading coefficient $1/(d-1)$. The proof uses a pending-selection boundary state and a two-level reset, with a symbolic deadline-prefix induction and explicit admissibility exclusions for $p=5$. The regression checker is [two-level-phase-agent37.py](sims/two-level-phase-agent37.py); it passed every admissible vector through $d=11$ for both $p$. Independent review and scoped novelty remain pending.
+
+The [previous exact profile census](im-results/p3-leading-term-profile-census.md) is superseded as evidence of the leading bound. The original square-root correction is false; the optimal lower-order correction for $p=3$ remains open. For $p\ge6$ the hierarchical family gives an asymptotic lower bound $1/(d-\lfloor p/4\rfloor)$, not yet a proven optimum.
 
 ## Novelty assessment
 
