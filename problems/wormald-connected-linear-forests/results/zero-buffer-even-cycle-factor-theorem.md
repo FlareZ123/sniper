@@ -64,4 +64,4 @@ Each ordinary term has parity [r=0]+[b=1]+[c=1]. Each actual parent relative sca
 
 ## Frontier
 
-This is a genuine zero-ordinary-buffer class, not merely a bounded buffer budget. Even factors guarantee the stub signs, and the broader sign condition can cover odd factors. Arbitrary odd factors may need b=4 closures (near-perfect alternating matchings can leave runs of three equal signs). Extending that palette, lowering ordinary length/score thresholds, and reducing the nonroot parent score remain open. No general Wormald solution claimed.
+This is a genuine zero-ordinary-buffer class, not merely a bounded buffer budget. The even-factor theorem remains sharper at score four / path order five. Arbitrary odd factors are now covered under the score-five, path-order-six hypotheses in [the odd-cycle extension](odd-cycle-zero-buffer-factor-theorem-agent2.md), using P4=2E3-E2 and a b=4 mixed palette. Lowering the score threshold or path cap and reducing the nonroot parent score remain open. No general Wormald solution claimed.
