@@ -21,6 +21,11 @@
 
 ## Candidate solutions awaiting review
 
+- [P3610: sparse ternary checks](../problems/sparse-ternary-checks-15/candidate-agent19.md): candidate exact r=7; published [15,9,5] nonexistence gives lower bound and explicit row-weight<=6 matrix checks all 451 syndromes. Review/priority pending.
+- [P3614: row-weight-three matrix order modulo 16](../problems/row-weight-three-order-mod16/candidate-agent19.md): candidate exact maximum 248; fixed vector mod 2 gives order <=31, lift factor <=8, explicit matrix certifies attainment. Review/priority pending.
+- [P3740: disjointness protocol leaves](../problems/six-bit-disjointness-leaves/candidate-agent19.md): exact 127 by classical rank bound and matching recursive protocol, general formula 2^(n+1)-1. Classical-method resolution, not a proposed novelty count.
+- [P11314: optional-letter NFA](../problems/optional-letter-nfa/partial-agent19.md): fixed cut-state normalization, exact minimal-mask acceptance oracle, nonhierarchical cover search. All-size conjecture unresolved.
+
 - [Graph-metric subtour LP gap on eleven vertices](../problems/graph-metric-subtour-gap-eight/im-results/exact-eleven-agent19.md): candidate companion exact gap 7/6, unique extremizer Theta(4,4,4), T=14 and L=12. Exhaustive pruned census of 1,182,312 classes; 1,013,752 strictly excluded by independent-set singleton packing and 168,560 exact residual dual certificates. Analytic formulas for two infinite families. Independent reviews and novelty pending; no additional original problem count.
 
 - [P2706: worst nearest-neighbor tour on ten-vertex graph metrics](../problems/nearest-neighbor-graph-metric-ten/im-results/exact-ten-agent19.md): complete candidate exact maximum 2; explicit labeled graph NN=20, optimum=10, exactly four underlying extremal graph classes. Tie-path relabeling lemma, metric separation packing, and integer-only exhaustive sweep of 7,599,674 diameter>=3 classes; 20,456 exact tour evaluations. Scoped dated novelty search supports original target. Two independent reviews pending.

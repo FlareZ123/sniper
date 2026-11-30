@@ -18,3 +18,6 @@ Novelty correction P2788: later R1155/R1156 cross-reference metadata revealed tw
 2026-11-30 04:58 UTC: P2694 complete candidate exact maximum 24. Prefix counts and monotone loss budgets yield 10,687 reachable states; no depth-13 state. Replayed independent Python BFS and C++ DFS, source witness checked. Provisional novelty; two reviews needed. Generalize via adjacent interleaving maps and acyclicity.
 
 P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on some cycle edge, hence general bound m^2-floor((m+1)^2/4). Explicit split-block construction attains bound for n>=m-2floor(floor((m+1)^2/4)/m)+2, in particular all six-faced n>=4. No computation needed. Check priority for general bound and original finite question.
+
+
+05:05 UTC: P3610 candidate exact r=7, published van Eupen lower bound [15,9,5] impossible, explicit sparse systematic matrix verified all 451 syndromes. P3614 candidate max 248, analytic reduction/finite field bound and modular powers. P3740 exact 127 via classical rank method, no novel claim. P11314 partial cut-state reduction, exact antichain acceptance, arbitrary-cover/edge heuristics unsuccessful. Independent review/priority pending P3610 and P3614. Main integration succeeded earlier via PR53; continue safe branch/PR merging.
