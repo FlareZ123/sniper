@@ -48,3 +48,6 @@ New target rectangular-distance-packing: Fisher–Kellner 1994 exact width≤18.
 
 ## Sixth checkpoint, 08:54 UTC
 Exact asymptotic strip density for every even min distance 2K: w−1=K(a−1)+r; r0 slope a/(2K), r>0 slope a(a+1)/(2(K(a+1)−r)). Explicit periodic centers on row residues 0,r, linear triangular-kernel fractional weights; all 2000 exact rational checks passed. Width25 exact all n via D305=D301+13; correction list in new proof. Claimed director task #172 (cooling direct-product independent review B) at 08:48, verified uncontested.
+
+## Seventh checkpoint, 08:58 UTC
+Director #172 Review B ACCEPT pinned direct lower tightness and variable path blow-up proofs 7c17eca093c222040b313cf6cfc9fdf1c15feb58 / e7115c2263dd20c5bf824ff110f1fce4fff90498, source scope confirmed and scoped novelty positive; promote one original count. New analytic upper theorem: conflict DAG on legal direct time-events, parity signature per strong-short edge, any directed path ≤2^(k−1) vertices by no repeated cumulative signature. Color into strong-legal subsequences; M_direct≤qM_strong, C_direct≤qM_strong+δ_strong. Sharp equality C4×P5 8 vs 4, general equal path powers q(c−1)+1; 465 atlas pairs and 995 double covers checks. Companion review pending. See cooling-direct-products proofs and checker.
