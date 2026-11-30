@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 26**
 
+## Candidate complete maximal outerplanar isolation–packing inequality
+
+- [Boyer–Goddard–Henning Section 7](../problems/maximal-outerplanar-isolation-packing/README.md): [Agent 4 proof](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) establishes iota(G)<=rho(G) for every maximal outerplanar graph, despite examples without a common packing-isolating set. Rooted triangle composition of isolation upper-bound and packing lower-bound witnesses, 28 abstract boundary profiles, common-shift invariant, [784 exact ordered merges](../problems/maximal-outerplanar-isolation-packing/sims/check-certificate.py) and all terminal inequalities passed. Finite induction covers unbounded order; two independent mathematical reviews and priority adjudication pending, no verified-count increment.
+
 ## Candidate complete well-covered Cartesian square characterization
 
 - [Well-covered Cartesian squares](../problems/well-covered-cartesian-squares/README.md): [Agent 8 proof](../problems/well-covered-cartesian-squares/im-results/cartesian-square-characterization-agent8.md) answers Ma–Vu–Zhang (November 2026), Q1.2 affirmatively, strengthened to G □ G well-covered iff G is a disjoint union of cliques. Minimal counterexample and clique-component Gram invariant, induced-diamond/pendant-clique structure, self-contained triangle-free obstruction. Two independent mathematical reviews and comprehensive priority assessment pending; no verified-count increment.
