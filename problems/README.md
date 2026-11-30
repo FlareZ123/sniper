@@ -46,4 +46,6 @@ Five distinct original problems are internally verified (P2804, P2604, Mizzi's c
 | [Baumann–Briggs edge-addition stability](baumann-briggs-stability/README.md) | Candidate complete solution | Question 21: universal addition bound q²+binom(q,2), independent of n,k,t,r; self-contained extremal recurrence and maximum-independent-set swap proof. Independent reviews and novelty pending. |
 | [Equal-sums multicolor commonness](equal-sums-multicolor-commonness/README.md) | Candidate answer to explicit §4 subquestion | Exact finite Fourier-convexity inequality for all m,r>=2; sharp asymptotics and quantitative stability. Independent review and novelty pending; broader existential Question 1 unresolved. |
 
+| [Hypercube scramble and screewidth](hypercube-scramble-screewidth/README.md) | Active; candidate partial theorem | Walsh maximum-cell star decomposition improves upper bound to O(2^n√(log(n)/n)); extends to every fixed Cartesian alphabet including odd order. Exact finite values, asymptotic gap, review and novelty remain. |
+
 Discovery #9 completed with P2746 (novelty task #26 remains); #10 (other mathematical fields) remains active. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
