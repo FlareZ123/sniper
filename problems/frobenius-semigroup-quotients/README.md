@@ -10,7 +10,7 @@ Feihu Liu, [arXiv:2607.23076v1](https://arxiv.org/html/2607.23076v1), 25 July 20
 
 ## Current established partial findings
 
-[Composite-modulus mean scan order](im-results/composite-mean-scan-agent16.md) proves both bounds: the average is at most 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p} phi(d)/d<=tau(p), and at least sqrt(p)/(256*8^omega(p)*tau(p)) for all sufficiently large p. Since tau(p),8^omega(p)=p^{o(1)}, the mean is p^(1/2+o(1)) along all moduli, extending the prime square-root exponent. The same root bound gives |B_p|>=sqrt(p)/8^omega(p), hence a p^(1/2-o(1)) lower bound on the minimal Y-degree of a fixed-p polynomial relation in Liu's Theorem 5.11; this extends the prime branch-count lower bound to composite p. [Exact rational checker](sims/composite-mean-scan-agent16.py) covers every modulus through 500.
+[Composite-modulus mean scan order](im-results/composite-mean-scan-agent16.md) proves both bounds: the average is at most 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p} phi(d)/d<=tau(p), and at least sqrt(p)/(1024*2^omega(p)*tau(p)) for all sufficiently large p. Since tau(p),2^omega(p)=p^{o(1)}, the mean is p^(1/2+o(1)) along all moduli, extending the prime square-root exponent. The same root bound gives |B_p|>=sqrt(p)/(4*2^omega(p)), hence a p^(1/2-o(1)) lower bound on the minimal Y-degree of a fixed-p polynomial relation in Liu's Theorem 5.11; this extends the prime branch-count lower bound to composite p. [Exact rational checker](sims/composite-mean-scan-agent16.py) covers every modulus through 500.
 
 [Composite-modulus extremum](im-results/composite-period-scan-agent16.md) proves, for every p>=3,
 `max_{1<=r<=p-2} I_p(r)=floor(p/2)`,
