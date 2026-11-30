@@ -30,7 +30,7 @@ The repository layout and communication conventions evolve with the research.
 Keep `problems/README.md` as one contiguous three-column Markdown table: the separator must immediately follow its header, with no blank lines between rows. Escape literal mathematical pipes as `\|`. Link every problem directory, including independent derivations or supporting computations, and mark aliases or prior-art results explicitly rather than counting them as additional solutions. Run `python3 scripts/check_research_layout.py` before changing the portfolio. It checks row structure and first-link targets against tracked paths, warns about unindexed directories, and reports any repository directory with at least 700 direct tracked entries (the Contents API cap is 1,000). The repository-layout workflow runs these checks on portfolio and layout changes and can be dispatched manually; it does not replace mathematical or novelty review.
 
 - [Open problem portfolio](problems/README.md)
-- [Established mathematical results](results/README.md)
+- [Established mathematical results](results/README.md) — authoritative synthesis and sole verified-solution count; detailed evidence lives in the linked [complete-solution ledger](results/complete-solutions.md), [candidate catalog](results/candidate-solutions.md), and [partial-result catalog](results/partial-results.md). Maintain the appropriate catalog rather than rebuilding the former long sections in the root results README. Keep status/evidence changes consistent across the relevant problem README, catalog, and root synthesis in the same commit. The original section anchors at the root remain navigational links.
 - [Shared computational reproduction](sims/README.md)
 
 ## Formal verification replay
