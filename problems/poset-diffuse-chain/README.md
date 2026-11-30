@@ -37,7 +37,7 @@ Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped se
 
 ## Subsequent affirmative subclass theorem
 
-[Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the existential clause for every bounded-width series-parallel sequence. Thus the two clauses have opposite answers throughout this subclass; the general bounded-width clause is now covered by the stronger theorem below.
+[Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the sharp-order finite bound min_C D(x,C) <= min(1,1000 d/sigma) for all series-parallel posets, with d the width of Pi(x). A new shuffle-count lemma controls both conditional beta-binomial noise and inherited rank variance: max atom(K) * sd(K) <= 500 for arbitrary parallel summands. Summing standard deviations along the decomposition proves the bound, and d disjoint equal-length chains plus isolated x prove sharp order uniformly in d. Thus d=o(sigma) suffices even for growing width. Haqi's reported width-two maximal-chain expected-gap obstruction implies the O(d/sigma) rate fails for unrestricted width-three posets by adjoining isolated x. Independent review pending. The general bounded-width clause is covered by the stronger theorem below.
 
 ## Two disjoint incomparable chains
 

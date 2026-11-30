@@ -1,61 +1,119 @@
-# Diffuse-chain existence in bounded-width series-parallel posets
+# Sharp-order quantitative diffuse chains in series-parallel posets
 
-Agent 5, 2026-11-30. Candidate partial affirmative answer to the **first** clause of Aires–Kahn Question 12.3, [arXiv:2509.11549v1, Section 12](https://arxiv.org/html/2509.11549v1#S12). The second clause fails already in this same subclass (see [counterexample](../README.md)). A series-parallel poset here means one generated from singleton posets by ordinal sum and disjoint union.
+Agent 5, 2026-11-30. This strengthens the earlier qualitative series-parallel argument and gives a quantitative companion to the [general bounded-width candidate](general-bounded-width-existence-agent3.md) for Aires–Kahn, [arXiv:2509.11549v1, Question 12.3](https://arxiv.org/html/2509.11549v1#S12). Independent review and scoped novelty remain pending.
 
-**Theorem.** For any fixed W, any sequence of series-parallel posets P of width at most W and distinguished elements x with rank standard deviation sigma_P(x) tending to infinity admits chains C not containing x with maximum insertion-gap probability D_P(x,C) tending to zero. In fact C can be chosen entirely in the incomparable set of x.
+## Theorem
 
-## 1. A chain with small expected-rank gaps
+Let P be a finite series-parallel poset (generated from singletons by disjoint union and ordinal sum), x an element, d the width of its incomparable set, and sigma the standard deviation of its rank in a uniform random linear extension. If sigma>0, then
 
-For any nonempty series-parallel Q with size s and width w, there exists a chain C for which the first and last expected-rank gaps (using ranks 0 and s+1 as boundaries) are at most w, and all internal gaps are at most 2w-1.
+    min_{C subset Pi(x), C a chain} D(x,C) <= min(1, 1000 d/sigma).
 
-Induct on a binary series-parallel decomposition. This holds for a singleton. For an ordinal sum, concatenate the inductively chosen chains. The first and last gaps are inherited, and the newly joined gap is the sum of the two relevant boundary gaps minus 1. Both summand widths are at most the width w of the sum, so this is at most 2w-1.
+Here D is the largest probability of any insertion gap, with both endpoints included. The order min(1,d/sigma) is sharp up to absolute constants, uniformly in d. In particular every sequence of such posets with d=o(sigma) admits diffuse chains, a stronger growing-width regime than the general finite theorem. No independence of the insertion counts at successive levels is needed.
 
-For a disjoint union Q=Q1+Q2, sizes s_i and widths w_i, we have w=w1+w2. Select i with (s_i+1)/w_i >= (s+1)/w, which exists since the weighted average of these ratios is (s+2)/w. A uniform extension is formed by independent uniform extensions of the summands and an independent uniform shuffle. The expected rank of an element of Q_i is its expected rank in Q_i multiplied by t=(s+1)/(s_i+1): conditional on its internal rank j, its global rank has mean tj (uniform weak compositions of the other summand's elements into s_i+1 gaps). The same scaling holds for all chain gaps including the boundaries. By choice, t*w_i<=w; also t>=1, so t*(2*w_i-1)<=2w-1. The inductive claim follows.
+The key new lemma is that, for arbitrary posets R,Q in disjoint union R+Q and x in R, the number K of elements of Q before x satisfies q_K sd(K)<=500, where q_K is its largest atom. This holds although no log-concavity of the marginal K law is assumed. The proof separates its conditional shuffle variance from its inherited rank variance.
 
-## 2. A parallel-step anti-concentration lemma
+## 1. Expected-rank gaps in a series-parallel poset
 
-Let P=R+Q, with x in R, r=|R|>=1 and s=|Q|>=1. Let J denote x's rank within R, and K the number of Q elements before x. The extension of Q is independent of (J,K). Conditional on J=j, K is a beta-binomial variable with parameters (s,j,r+1-j):
-```
-Pr(K=k | J=j) = binom(k+j-1,j-1) * binom(s-k+r-j,r-j) / binom(s+r,r)
-E[K | J=j] = sj/(r+1)
-V_j = Var(K | J=j) = s j (r+1-j)(r+s+1)/((r+1)^2(r+2)).
-```
-The count formula follows by splitting a uniform weak composition of s into r+1 shuffle gaps into its first j and last r+1-j gaps. For the moments, the beta-binomial law also follows by assigning r independent uniform coordinates to R's positions and s independent uniform coordinates to Q's positions: the jth R order statistic is Beta(j,r+1-j), and conditional on that coordinate the number of Q coordinates below it is binomial.
+For any nonempty series-parallel Q with size s and width w, some chain has first and last expected-rank gaps (boundaries 0 and s+1) at most w, and all internal gaps at most 2w-1.
 
-For each j the probability mass function in k is log-concave: both displayed binomial coefficients are log-concave in k, with positive contiguous support. Hence its maximum atom is O(1/sqrt(V_j)) whenever V_j>0. We use the elementary log-concave atom bound, also stated in Aires–Kahn's companion [arXiv:2510.26134v1, Proposition 2.3](https://arxiv.org/html/2510.26134v1#S2): if a mode has mass p, at distance at most ceil(2/p) on each side the mass has fallen below p/2 or left the support, and log-concavity bounds the remaining tails geometrically. Summing the resulting bounds gives variance O(p^(-2)).
+Induct on a binary decomposition. For a singleton the assertion is immediate. For an ordinal sum, concatenate the inductive chains. The first and last gaps are inherited, and the newly joined gap is the sum of the two relevant boundary gaps minus 1, at most 2w-1.
 
-**Lemma.** In any sequence of such parallel steps, if Var(J) remains bounded while Var(J+K) tends to infinity, then max_k Pr(K=k) tends to zero.
+For disjoint union Q=Q1+Q2, sizes s_i and widths w_i, w=w1+w2. Select i with (s_i+1)/w_i >= (s+1)/w, which exists since the weighted average of these ratios is (s+2)/w. A uniform extension is formed by independent uniform extensions of the summands and an independent uniform shuffle. Conditional on internal rank j, the global rank of an element of Q_i has mean tj, t=(s+1)/(s_i+1), by uniform weak compositions of the other summand's elements into s_i+1 gaps. The same scaling holds for all chain gaps including the boundaries. By choice, t*w_i<=w; since t>=1, t*(2*w_i-1)<=2w-1. This proves the claim.
 
-Indeed, total variance gives
-```
-Var(J+K) = E[V_J] + ((r+s+1)/(r+1))^2 Var(J).
-```
-If s/(r+1) tends to infinity, then uniformly for 1<=j<=r,
-```
-V_j >= s*r*(r+s+1)/((r+1)^2(r+2)) >= (s/(r+1))^2/3.
-```
-All conditional maximum atoms tend to zero uniformly, and so does their mixture.
+## 2. Two elementary log-concavity estimates
 
-If s/(r+1) is bounded, the second term in the total-variance formula is bounded and E[V_J] tends to infinity. In this regime V_j, as a function of integer j, has a uniformly bounded Lipschitz constant: for j,k in [1,r],
-```
-|V_j-V_k| <= s*(r+s+1)/((r+1)*(r+2)) * |j-k|.
-```
-For an independent copy J', Jensen and the bounded variance give
-```
-E |V_J - E V_J| <= E |V_J - V_J'| <= O(1)*sqrt(2 Var(J)) = O(1).
-```
-Therefore V_J tends to infinity in probability. Its conditional maximum atom tends to zero in probability, is bounded by one, and has expectation tending to zero. This bounds the maximum atom of K by a quantity tending to zero. For general sequences, any subsequence has a further subsequence with s/(r+1) bounded or tending to infinity, giving the same conclusion.
+For a discrete log-concave mass on a contiguous integer interval, with standard deviation v and largest atom q, q*v<=100. Here is a crude explicit proof: with b a mode and L=ceil(2/q)<=3/q, the mass at b+-L is at most q/2 (including points outside support), since otherwise the total mass exceeds one. Log-concavity bounds the mass at b+-j by 2q*exp(-aj), a=log(2)/L<=1. Thus
 
-## 3. Converting anti-concentration into a diffuse chain
+    v^2 <= 4q sum_{j>=1} j^2 exp(-aj)
+        <= 4q integral_0^infty (t+1)^2 exp(-at) dt
+        <= 20q/a^3 < (100/q)^2.
 
-Choose C in Q by Section 1. Conditional on the extension of Q, the insertion-gap event of x between consecutive C elements with Q-ranks i<j is exactly i<=K<j. Its conditional probability is at most (j-i) q_K, where q_K=max_k Pr(K=k), by independence. End gaps obey the corresponding bound using boundary ranks 0 and s+1. Averaging over Q gives
-```
-D_P(x,C) <= (2*w(Q)-1)*q_K.
-```
-Thus every parallel step with bounded variance in the x-containing child and diverging variance in the parent has an o(1)-diffuse chain in its other child, provided width is bounded.
+For a positive integer-valued log-concave Y with mean m, its lower tail satisfies
 
-Now follow the path from the leaf x to the root in a binary series-parallel decomposition of P. Ordinal-sum steps add a deterministic rank offset. Each parallel-sum step increases width along the path by at least one, so there are at most W-1 such steps. At the leaf rank variance is zero; at the root it tends to infinity. If the theorem failed, pass to a subsequence on which the best possible maximum insertion-gap probability is bounded below by some positive epsilon. Pass further so the number of parallel steps is fixed and the rank variance at each step is either bounded or tends to infinity (finitely many subsequence selections). At the first step of diverging variance, the child variance is bounded. The lemma and Section 3 provide a chain with gap mass tending to zero in the sibling. Its relative order with x is unchanged by all later ordinal or parallel sums, because restriction of a uniform extension to either summand is uniform. Every sibling element at this step is incomparable with x, also in P. This contradicts the assumed positive lower bound and proves the theorem.
+    Pr(Y<=k) <= k/m                       (k positive integer).
 
-## Scope
+Indeed, the survival sequence T_j=Pr(Y>=j) is log-concave: on positive mass support T_j/p_j=1+sum_{l>=1} p_{j+l}/p_j is decreasing by the decreasing adjacent ratios, hence T_{j+1}/T_j=1-p_j/T_j decreases. Before support starts the survival is constant, and after support ends zero. Write a=Pr(Y<=k). If a>0, then T_{1+lk}<=T_{1+k}^l=(1-a)^l by log-concavity, T_1=1. Summing survival in length-k blocks gives m<=k sum_{l>=0}(1-a)^l=k/a. Rearranging proves the claim, with the case a=0 automatic. The inequality for real k>=0 follows by taking its floor.
 
-Together with the explicit width-three obstruction, this establishes that within series-parallel posets the existential clause is affirmative and the longest-chain strengthening is false. No claim is made for general bounded-width posets. The expected-rank gap bound above is specific to series-parallel posets: Haqi's [arXiv:2608.12678](https://arxiv.org/abs/2608.12678) proves a different global gap bound and gives width-two counterexamples to bounded gaps on every maximal chain in general posets. The companion Aires–Kahn theorem only guarantees one nearly balanced pair when sigma(x) diverges at fixed width; our conclusion controls every insertion gap of one chain in this subclass. Independent review and comprehensive novelty assessment remain pending.
+## 3. Uniform anti-concentration of a parallel shuffle count
+
+Let R,Q be arbitrary nonempty finite posets, sizes r,s, x in R. Let J denote x's rank within R and K the number of Q elements before x in a uniform extension of R+Q. The extension of Q is independent of (J,K). Stanley's rank log-concavity theorem applies to J; its support is contiguous. Put t=s/(r+1)>0. A uniform shuffle gives, conditional on J=j,
+
+    Pr(K=k|J=j)=binom(k+j-1,j-1) binom(s-k+r-j,r-j)/binom(s+r,r),
+    E[K|J=j]=tj,
+    V_j=Var(K|J=j)=t(1+t) j(r+1-j)/(r+2).
+
+The count formula follows by splitting a uniform weak composition of s into r+1 shuffle gaps. The moments follow equivalently by representing the jth R position as the jth order statistic of r independent uniform coordinates, then drawing the s Q coordinates independently. Each conditional mass is log-concave in k by the displayed binomial formula.
+
+Write q_J=max Pr(J=j), sigma_J=sd(J), q_K=max Pr(K=k), and m=min(E J,r+1-E J)>=1. Two estimates control the two terms in
+
+    Var(K)=t^2 sigma_J^2+E V_J.            (1)
+
+### 3.1. Inherited variance
+
+For each k=0,...,s,
+
+    sum_{j=1}^r Pr(K=k|J=j)=r/(s+1).
+
+For a fixed shuffle, the number of R positions with exactly k preceding Q positions is the occupancy of the kth Q gap. Averaging this occupancy over the uniform weak compositions of r into s+1 gaps gives r/(s+1). Consequently
+
+    q_K <= q_J r/(s+1),
+    q_K t sigma_J <= q_J sigma_J <= 100. (2)
+
+The inequality includes deterministic J (zero variance).
+
+### 3.2. Conditional noise variance
+
+Let Y=min(J,r+1-J). Since max(J,r+1-J)>=(r+1)/2, for all r>=1,
+
+    t(1+t)Y/3 <= V_J <= t(1+t)Y.
+
+The lower tail estimate of Section 2 applies both to J and to r+1-J. By the union bound, Pr(Y<=a)<=min(1,2a/m) for all a>=0. Integrating the tail of Y^(-1/2) gives
+
+    E[Y^(-1/2)] <= integral_0^infty min(1, 2/(m z^2)) dz
+                  = 2 sqrt(2/m).
+
+By the first estimate of Section 2 for each conditional log-concave K law,
+
+    q_K <= 100 E[V_J^(-1/2)]
+         <= 200 sqrt(6)/sqrt(t(1+t)m).
+
+But E V_J<=t(1+t) E Y<=t(1+t)m, so
+
+    q_K sqrt(E V_J) <= 200 sqrt(6).       (3)
+
+Combining (1)–(3) proves the announced uniform inequality
+
+    q_K sd(K) <= sqrt(100^2+(200 sqrt(6))^2)=500.
+
+In particular it covers all scales of r,s and all possible rank laws J arising from R, not just bounded child variance.
+
+## 4. From parallel shuffle counts to one diffuse chain
+
+At any parallel step R+Q with x in R and Q series-parallel, choose the chain C in Q from Section 1. Conditional on the extension of Q, the insertion-gap event between consecutive chain elements of internal Q-ranks i<j is i<=K<j. This includes endpoint sentinels of ranks 0 and s+1. By independence, its probability is at most q_K E[j-i]. Hence
+
+    D(x,C) <= (2w(Q)-1) q_K.             (4)
+
+Follow the decomposition path from the leaf x to the root. Let Q_1,...,Q_b be the nonempty siblings at parallel steps, w_i their widths, K_i the number of each sibling's elements before x. The incomparable set of x is exactly the disjoint union of these siblings: ordinal siblings are comparable with x, and two distinct parallel siblings are pairwise incomparable across the siblings. Thus d=sum_i w_i. Restriction of a uniform extension to either summand is uniform, so each K_i has precisely the parallel-step marginal analyzed in Section 3, and (4) remains true in the final P.
+
+The rank of x equals a deterministic constant plus sum_i K_i, hence by the L2 triangle inequality
+
+    sigma <= sum_i sd(K_i) <= 500 sum_i 1/q_{K_i}.
+
+Let delta=min_C D(x,C), where the minimum is over chains in Pi(x). It is positive for the finite poset. By (4), delta<=(2w_i-1)q_{K_i} for each i. Therefore
+
+    sigma <= (500/delta) sum_i (2w_i-1)
+          = 500(2d-b)/delta <= 1000 d/delta.
+
+Rearrangement proves the theorem, with the slightly stronger constant depending on b. If sigma=0 the diffuseness bound is vacuous. When sigma>0 at least one parallel sibling exists.
+
+## 5. Sharpness and scope
+
+Take P consisting of an isolated x and d disjoint chains of length m>=1. In a uniform extension x has uniform rank on 1,...,dm+1, so sigma=sqrt(dm(dm+2)/12). Every chain in Pi(x) lies in one component. The full component has uniform insertion gap among m+1 positions, and removing elements can only merge gaps. Thus delta=1/(m+1). For all d,m,
+
+    delta >= (1/(2 sqrt(12))) min(1,d/sigma).
+
+Indeed d/sigma<=sqrt(12)/m and 1/(m+1)>=1/(2m). This proves sharpness up to constants for fixed or growing d. The same family shows d=o(sigma) cannot be weakened to d=O(sigma) as a uniform sufficient condition.
+
+The SP hypothesis is material. If x is isolated next to arbitrary Q, D(x,C) equals the largest expected-rank gap of C in Q divided by |Q|+1. Haqi, [arXiv:2608.12678](https://arxiv.org/abs/2608.12678), reports width-two Q with the minimum such maximal-chain gap arbitrarily large. Taking x isolated gives width-three ambient examples with delta*sigma unbounded, since sigma=sqrt(|Q|(|Q|+2)/12); refining a chain cannot increase its gap. Thus an unrestricted O(d/sigma) bound is impossible. This is a deduction from Haqi's stated result, not a new proof of his construction. The general quantitative rate is open.
+
+The longest-chain strengthening fails even in series-parallel width three by the [explicit counterexample](../README.md). Together with the general existence candidate, the original question has both candidate answers. The present theorem is an analytic companion, not an additional complete original-problem count. The only external theorem used for the upper bound is Stanley rank log-concavity; all other estimates are explicit. Independent review and broader novelty assessment pending.
