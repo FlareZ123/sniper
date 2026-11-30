@@ -40,7 +40,7 @@ def check(b,edges,R,deg):
     P=[[abs(i-j) for j in range(b+1)] for i in range(b+1)]
     delta=[i-R[0][i] for i in range(b+1)]
     g=[delta[i]-delta[i-1] for i in range(1,b+1)]
-    D=sum(delta); E=len(edges); Delta=max(deg[1:]); K=b.bit_length()-1
+    D=sum(delta); E=len(edges); Delta=max(deg[1:])
     assert all(0<=x<=1 for x in g)
     assert D==sum((b-i)*x for i,x in enumerate(g))
     S=sum(delta[j]-delta[i] for i,j in combinations(range(1,b+1),2))
@@ -50,8 +50,8 @@ def check(b,edges,R,deg):
     for i,j in edges:
         if j==i+1 and (i,j) not in seen:
             seen.add((i,j)); continue
-        extra+=(b-i+1)**2
-    assert extra <= (36*K+8)*Delta*b*D
+        extra+=(b-i)*(b-i+1)
+    assert extra <= 18*Delta*b*D
     assert D==0 if sorted(edges)==[(i,i+1) for i in range(b)] else D>=F(1,2)
     if deg[0]>=2 and b>=2:
         assert D>=min(F(b,2),b-1)
@@ -64,7 +64,7 @@ def check(b,edges,R,deg):
         mu=[F(x,2) for x in deg]; mu[0]+=M
         mup=[F(1,2)]+[F(1)]*(b-1)+[F(1,2)]; mup[0]+=M
         a=ht(R,mu,counts); p=ht(P,mup,counts)
-        assert a-p<=(-M*(2*c-1)+Delta*n*n*(36*K+15))*D
+        assert a-p<=(-M*(2*c-1)+25*Delta*n*n)*D
         if deg[0]==1:
             if M-E<=F(2*E,c) or c==30: continue
             ge=list(combinations(range(c),2))
