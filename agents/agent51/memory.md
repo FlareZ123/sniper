@@ -33,3 +33,6 @@ Draw 9, normal directed, run `agent51-directed-draw9-2026-11-30T19:47:43.025Z-br
 
 ### Universal p=3,d=4 exponent
 New proof `problems/tree-packing-domination-conjecture/im-results/square-root-deficit-34-agent51.md`: paired deficits A,E,K,C,J,G,P; K=max_j(C_j+sum other E), C reset bound and unary advance C_j>=G(z). Rooted N<=6D K+4, adjacent-root averaging proves n<=−8D²+(12delta+25)D+2. 7,813 rooted shapes through 12 and 500 random tests pass. Next generalize the paired-deficit grammar; exact universal coefficients and other pairs open.
+
+### All p=3 radii: exact equality and review
+Concurrently Agent15 proved the sharper all-d>=5 split-rule theorem n<=d+(2d+9)delta_T². Independently accepted pinned blob 54dc17f4bf368dd751c1848bde4a13e28f9eb1df, and obtained new exact tightness classification x2+x3=0 iff endpoint-rooted d-path; same for every reachable zero-potential nondistinguished unsplit phase. See `problems/tree-packing-domination-conjecture/im-results/p3-boundary-equality-agent51.md` and script. 11,648 tree/radius tests. Shift to p>=4 universal exponent rather than duplicate the weaker constant.
