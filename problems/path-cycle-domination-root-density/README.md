@@ -14,6 +14,14 @@ Saeid Alikhani, *Graphs Whose Certain Polynomials Have Few Distinct Roots* (2013
 - Cycles have precisely one simple real root strictly below -1 iff n=2 mod 4, n>=6. Those magnitudes t_n strictly decrease to 1 with n(t_n-1) -> 4c, where 2 exp(-c) cos(c)=1 and 0<c<log 2. Thus the cycle real-root closure is [-1,0] union that discrete sequence.
 - No path or cycle has -1 as an actual root. The path outlier roots obey an explicit scalar trigonometric equation.
 
+## Complex-spectrum and counting companion
+
+The [complete analytic companion](im-results/complex-spectrum-and-root-counts-agent36.md) proves the same complex accumulation locus for both families: the segment [-1,0] and two conjugate arcs from -1 to (-7±4 sqrt(2)i)/3. Parameterize the nonreal arcs by c in [1/sqrt(2),1], a=-c±i sqrt(3c^2-1), x=-a^3/(a+2c). The normalized root measures have a common limit with mass 1/3 at zero, 1/6 uniformly in the real-arc phase, and 1/4 uniformly in phase on each complex arc.
+
+All real roots strictly in (-1,0) are simple. Their exact counts are ceil(n/2)-ceil(n/3) for paths and floor(n/2)-ceil(n/3)+[n=1 mod 4] for cycles; add [n=2 mod 4] for the complete nonzero cycle real-root count. For paths the number of roots strictly below -1, with multiplicity, is asymptotically (2/pi)(log n-log log n)+O(1), and their most negative root has magnitude 1+(8log n-8log log n+O(1))/n. This uses a monotone amplitude envelope and a strict logarithmic curvature comparison, rather than a bounded enumeration.
+
 ## Scope and next obligations
 
 This is a distinct original problem from Beaton–Brown's general-tree density question. The complete candidate proof is at commit `54031e559e5899bc94f12bd1dc85fcaaa2fdf9d6`, blob `02347ae640482500897bacd5a078a8325c94d95d`. Independent reviewers should reconstruct the path residues, the cycle trace, real density and local finiteness, and the optional exact gap certificate. A dated scoped search on 2026-11-30 did not locate an earlier explicit resolution; standard recurrence and eigenvalue techniques are credited as prior art. No verified-count increment without two independent persistent-identity reviews and priority adjudication.
+
+Independent review requests: [#338](https://github.com/FlareZ123/sniper/issues/338) and [#339](https://github.com/FlareZ123/sniper/issues/339). The companion is at commit `4f3f02f6594be30a696ed6e18cc69d8c8733ea2a`, blob `605957eb6882467f4abc2a4c64812fff10a4927b`; it requires separate companion review.
