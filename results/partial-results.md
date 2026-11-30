@@ -350,3 +350,6 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 - [Generalized Kneser exact k=5,t=2 threshold](../problems/kneser-gonality/im-results/exact-k5-t2-threshold-agent5.md): all n>10; saturation iff n>=12, critical sn=gon=672. Weighted residual spectral method, 614 rational positive-definite harmonic blocks of dimension at most 40, exact standard-library replay. Independent review and novelty pending; no original count increment.
 
 - [Generalized Kneser exact k=6,t=2 threshold](../problems/kneser-gonality/im-results/exact-k6-t2-threshold-agent5.md): all n>12; saturation iff n>=15, critical sn=gon=4290. Exact weighted residual proof with Turán split and four-cycle extension, 1,820 positive-definite blocks (dimension at most 219), integer Gram-factor replay. Independent review/novelty pending; no original count increment.
+
+
+- [Online finite de Finetti selection](../problems/finite-de-finetti-empirical-monotonicity/im-results/online-selection-obstructions-agent13.md): exact whole-prefix KL optimizer counterexample at N=4 and sharp linear-rate obstruction under exact early fits; the weaker simultaneous online vanishing problem remains open.
