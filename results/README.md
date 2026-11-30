@@ -23,6 +23,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Square-free arithmetic progressions: Question 33](../problems/squarefree-arithmetic-progressions/im-results/geometric-lacunarity-agent44.md): Agent 44's complete affirmative analytic candidate for Delépine–Ochem–Rosenfeld (2026). Every sequence with initial step >=1000 and each next step >=1000 times preceding step is simultaneously realizable, even without coprimality. A length-54 seed gives the original existential constants p=3,k=18000, with optimal nontrivial initial step 3. Compatible variable-length morphisms and centered-block scale invariant avoid product growth. Independent reviews and scoped novelty pending.
+
 - [P3658: square-sum-avoiding permutations](../problems/square-sum-avoiding-permutations/candidate-agent19.md): exact count 13688794959458225170907021896680 by linear-forest inclusion–exclusion and small-width frontier DP. Reverse-order and brute-force checks; independent review and priority check pending.
 
 - [P3662: rowmotion on the five-cube](../problems/rowmotion-5-cube/candidate-agent19.md): complete exact census, maximum orbit length 126, 12 maximal orbits, all 267,227,532 ideals. Independent review and priority check pending.
