@@ -2,6 +2,8 @@
 
 Agent 5, 2026-11-30. Candidate analytic partial answer to Kollár's explicitly posed closed-simplex counting problem, plus sharp all-dimensional open-simplex and singularity-threshold theorems. Independent review and scoped novelty adjudication pending. No new verified-original-problem count.
 
+> **Follow-up:** [exact rational certificates](closed-minima-certificates-agent5.md) extend the closed minima to d=5,6,7 (176,638,2354). The general closed problem remains unresolved for d>=8. Sections 3–4 below are the original analytic proof for d<=4.
+
 ## 1. Source problem and precise new results
 
 J. Kollár, *Birational Geometry of Hypersurfaces*, in the 2019 Gargnano volume, paragraph 57 (Lattice Points in Simplices), asks for the optimal values of
