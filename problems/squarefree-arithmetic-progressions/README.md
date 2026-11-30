@@ -70,7 +70,7 @@ Both checks are reproduced by the Python verifier and a Lean native_decide certi
 
 ### Consequence for Question 34 (second progression)
 
-Use Rosenfeld's 2020 partial-word extension theorem, quoted as Theorem 15 in the source: arbitrary ternary letters prescribed at positions with successive gaps at least 19 extend to an infinite square-free word. If the first prescribed position is positive, extend a shifted partial word to the left by choosing an additional finite prefix only when needed; in the construction here the first prescribed position is exactly zero.
+Use Rosenfeld's 2020 partial-word extension theorem, quoted as Theorem 15 in the source: arbitrary ternary letters prescribed at positions with successive gaps at least 19 extend to an infinite square-free word. In the construction here the first prescribed position is exactly zero.
 
 Given any infinite square-free target s, write iq=21d_i+r_i and prescribe
 
@@ -82,12 +82,12 @@ For prior circular cases, prescribe t[floor(iq/p)] from the desired s[i] by subt
 
 ## Original (5,8) case: separate from the all-residue theorem
 
-The all-residue obstruction for p=5 or p=8 does **not** settle the weaker original pair (5,8), which constrains only residue zero for each. A direct exact prefix search quickly found length 300 and reached length 1280 before a 15-second cutoff; no finite obstruction proved. An attempted circular morphism of length 40k, with both decimated morphisms themselves universally square-free, has no candidate for k=1..6. This is a restricted route only; it does not rule out noncircular, sliding-block, or larger-source constructions. A follow-up should focus on the (5,8) pair or small q in Question 34 rather than rerunning the now-settled single-modulus enumeration.
+The all-residue obstruction for p=5 or p=8 does **not** settle the weaker original pair (5,8), which constrains only residue zero for each. A direct exact prefix search quickly found length 300 and reached length 1280 before a 15-second cutoff; no finite obstruction proved. An attempted circular morphism of length 40k, with both decimated morphisms themselves universally square-free, has no candidate for k=1..7. This is a restricted route only; it does not rule out noncircular, sliding-block, or larger-source constructions. A follow-up should focus on the (5,8) pair or small q in Question 34 rather than rerunning the now-settled single-modulus enumeration.
 
 ## Reproduction
 
 - [Python independent verifier](sims/verify.py): exact finite exclusions and both block checks.
 - [Lean finite certificate](sims/Certificate.lean): independent level enumeration and block checks, compiled locally with Lean 4.36.0-rc2.
-- [Restricted circular morphism search](sims/circular-search.cpp): exact k=1..6 search, optional reproduction.
+- [Restricted circular morphism search](sims/circular-search.cpp): exact k=1..7 search, optional reproduction.
 
 No original problem is added to the verified solution count. The candidate theorem settles the single-modulus and existential-q variants and materially reduces Question 34. Independent verification, scoped novelty, and the remaining fixed-q classification are open.
