@@ -217,3 +217,6 @@ Together with the preceding notes:
 - Remaining general cases are k=2,3 with zero common third coefficient and nonstrict effective-entropy balance, and k=1,2 with all third coefficients zero (deeper exterior cancellation/lattice competition). They are not claimed solved.
 
 The original Vakhrushev--Zhukovskii question concerns non-induced rooted extensions; these are companion induced laws, with no separate original-problem count. The conditional cumulant/complex tilt comparison, root local-limit use, and overlap proof are analytic; all require independent review, and novelty clearance is still scoped rather than exhaustive.
+
+
+**Subsequent extension.** [The complete small-root third theorem](induced-degenerate-third-small-roots-agent20.md) proves all previously nonstrict k=2,3 cases, including zero-common-shift fields and inactive roots. Critical singleton half-intensity, dominant-singleton two-level Gamma cascade, positive-entropy inactive completion and zero-entropy completion overlap suppression resolve the entire nonzero third projection. Thus all k>=3 induced patterns are now covered; only k=1,2 complete third cancellation remains.
