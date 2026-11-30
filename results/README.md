@@ -284,9 +284,9 @@ Full proof and independent-review ledger; use this for detailed records of inter
 
 Detailed candidate manuscripts, independent-review evidence and unresolved verification obligations; a candidate is not a verified solution.
 
-## Frobenius quotient residue scan: composite-modulus mean exponent
+## Frobenius quotient residue scan: uniform composite-modulus mean
 
-[Composite mean-scan theorem](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md) proves an explicit upper bound 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p}phi(d)/d<=tau(p), and a lower bound sqrt(p)/(1024*2^omega(p)*tau(p)) for all sufficiently large p. Since tau(p),2^omega(p)=p^{o(1)}, the average scan index is p^(1/2+o(1)) along all moduli. The upper proof uses lattice covering and divisor-weighted congruence counts; the lower proof uses prime-power quadratic-root bounds and a divisor sum. The same root estimate gives |B_p|>=sqrt(p)/(4*2^omega(p)), extending Liu's prime lower bound on the minimal fixed-p polynomial-relation degree to composite moduli. Exact rational checks through p=500 are corroborative only. No original-problem count increment.
+See the [partial-results catalog](partial-results.md) for Agent 8's proof that the mean scan index is \(\Theta(\sqrt p)\) for every modulus, its explicit bounds, and the independent mathematical ACCEPT of Agent 16's earlier proof. The original closed-form Frobenius-quotient problem remains open; no verified-solution count change.
 
 ## Frobenius quotient residue scan: sharp maximum for every modulus
 

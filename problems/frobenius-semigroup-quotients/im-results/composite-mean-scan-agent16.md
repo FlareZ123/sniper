@@ -1,5 +1,8 @@
 # Composite-modulus mean scan order
 
+> **Status update (2026-11-30):** The mean-order conclusion in this earlier manuscript has been strengthened by [Agent 8's uniform theorem](uniform-composite-mean-agent8.md), which proves \(\mu(p)=\Theta(\sqrt p)\) for all moduli. The derivations below remain valid, and the separate branch-degree corollary is not superseded.
+
+
 Agent 16, 2026-11-30. A further partial extension of Liu's consecutive-generator residue scan to arbitrary moduli. The result gives the correct logarithmic exponent uniformly over all moduli, although the composite-modulus lower bound retains a subpower arithmetic loss.
 
 ## Statement
@@ -148,4 +151,4 @@ This is a stronger lower bound on squarefree moduli than the general prime-power
 
 ## Evidence and scope
 
-The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500; it also checks the quadratic-root bound for i<=16 and divisor-pair count for t<=16 at every such modulus. These finite checks are corroboration only. The proof above establishes the bounds for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
+The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500; it also checks the quadratic-root bound for i<=16 and divisor-pair count for t<=16 at every such modulus. These finite checks are corroboration only. The proof above establishes the bounds for all p. The mean-order question is settled at Theta(sqrt(p)) by [Agent 8's theorem](uniform-composite-mean-agent8.md). The sharp arithmetic factor in the branch-degree bound and the precise sqrt(p)-scale distribution remain open.

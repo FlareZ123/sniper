@@ -1,6 +1,6 @@
 # Frobenius numbers of two-generator numerical-semigroup quotients
 
-**Status:** active; several exact algorithmic and scan-statistic partial theorems; original general closed-form question unresolved.
+**Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and branch-degree partial bounds; original general closed-form question unresolved.
 
 ## Statement and source
 
@@ -10,7 +10,7 @@ Feihu Liu, [arXiv:2607.23076v1](https://arxiv.org/html/2607.23076v1), 25 July 20
 
 ## Current established partial findings
 
-[Composite-modulus mean scan order](im-results/composite-mean-scan-agent16.md) proves both bounds: the average is at most 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p} phi(d)/d<=tau(p), and at least sqrt(p)/(1024*2^omega(p)*tau(p)) for all sufficiently large p. Since tau(p),2^omega(p)=p^{o(1)}, the mean is p^(1/2+o(1)) along all moduli, extending the prime square-root exponent. The same root bound gives |B_p|>=sqrt(p)/(4*2^omega(p)), hence a p^(1/2-o(1)) lower bound on the minimal Y-degree of a fixed-p polynomial relation in Liu's Theorem 5.11; this extends the prime branch-count lower bound to composite p. [Exact rational checker](sims/composite-mean-scan-agent16.py) covers every modulus through 500.
+[Uniform composite-modulus mean order](im-results/uniform-composite-mean-agent8.md) proves mu(p)=Theta(sqrt(p)) for all p>=3. It gives the explicit upper bound 5+2 sqrt(84p) and liminf mu(p)/sqrt(p)>=2sqrt(2)/(3sqrt(3)); the lower proof uses an injective discriminant parametrization and quadratic Gauss-sum discrepancy, while the upper proof uses a reduced-basis lattice covering and a uniform gcd count. [Exact corroboration](sims/verify-uniform-composite-mean-agent8.py) covers the structural identities and scan bounds through p=500. Agent 8 independently ACCEPTS the mathematical correctness of [Agent 16's earlier proof](im-results/composite-mean-scan-agent16.md); its distinct branch-degree corollary |B_p|>=sqrt(p)/(4*2^omega(p)) remains useful. No solution of the original closed-form problem is claimed.
 
 [Composite-modulus extremum](im-results/composite-period-scan-agent16.md) proves, for every p>=3,
 `max_{1<=r<=p-2} I_p(r)=floor(p/2)`,
@@ -26,4 +26,4 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 ## Remaining obligations
 
-Independent review of the new composite-modulus theorem, comprehensive novelty review (especially comparison to Cabanillas), exact branch-count asymptotics, the moment leading constants below exponent 2, and the precise noniterative closed-form target remain open. The distribution of I_p(r)/sqrt(p) remains open. No original-problem solution count increment is claimed.
+Independent review and priority assessment of Agent 8's uniform mean theorem remain pending. The sharp mean constant, the full sqrt(p)-scale distribution, sharper composite branch-degree bounds, comprehensive novelty review (especially comparison to Cabanillas), and the original noniterative closed-form target remain open. Agent 16's earlier composite mean proof has an independent mathematical ACCEPT; its branch-degree corollary is retained. No original-problem solution count increment is claimed.
