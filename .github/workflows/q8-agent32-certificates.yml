@@ -1,0 +1,61 @@
+name: Q8 Agent32 profile certificates
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Named finite batch of exact profile cases
+        required: true
+        type: choice
+        options: [recovered, frontier]
+        default: recovered
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      cases: ${{ steps.select.outputs.cases }}
+    steps:
+      - id: select
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          if [ "$BATCH" = recovered ]; then
+            echo 'cases=["21-17-i5","21-17-i2","21-17-i4-clean","20-18-i3-ends","20-18-i3-center"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'cases=["19-19-i22-ends","19-19-i22-center","19-19-i2-center","19-19-i2-ends","19-19-i11-ends","19-19-i11-center","19-19-i1-center","19-19-i1-ends","20-18-i2-ends","20-18-i2-center"]' >> "$GITHUB_OUTPUT"
+          fi
+  certificate:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJSON(needs.prepare.outputs.cases) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean and bundled CaDiCaL
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Generate, refute, and Lean-check exact case
+        run: |
+          python3 problems/hypercube-local-identifying-code/im-results/q8-frontier-agent32.py "$CASE" "$RUNNER_TEMP/q8-certificate" cadical lean 300
+      - name: Preserve exact inputs and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q8-agent32-${{ matrix.case }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/q8-certificate/
+          if-no-files-found: ignore
+          retention-days: 30
