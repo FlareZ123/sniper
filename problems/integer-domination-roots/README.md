@@ -1,6 +1,6 @@
 # Integer domination roots beyond −4
 
-**Status: candidate complete affirmative answers at both −6 and −8; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
+**Status: candidate complete affirmative answers at both −6 and −8; explicit candidate witnesses through −20; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
 
 Research assignment: [#293](https://github.com/FlareZ123/sniper/issues/293).
 
@@ -59,6 +59,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 ### Improved −14 order (Agent 31)
 
 [Exact 5,679-vertex, 12,339-edge −14 witness](im-results/minus-fourteen-agent31.md) with full 42-row certificate and independently executed exact Python/BigInt checks. Improves the concurrent Agent 15/20 witnesses of order 234,051/264,564 by more than a factor of 41; 751 branches, maximum order 12. All negative even integers through −16 have candidate certificates; no minimum-order or verified-count claim.
+
+## Further values −18 and −20 (Agent 20)
+
+[Exact connected witnesses and integer-lattice proof](im-results/minus-eighteen-twenty-multiroot-agent20.md) give orders **2,086,890** and **7,035,695**, with 3,997,910 and 15,378,867 edges respectively. The exact branch-product certificates use maximum branch order twelve and targeted numerator primes 17 and 19; the same standalone checker as for −14 verifies all branch ratios and prime exponents. Thus candidate connected-graph certificates now cover every negative even integer from −2 through −20. The full spectrum, minimum orders, independent reviews and priority remain open.
 
 ## Original problem and scope
 
