@@ -16,3 +16,5 @@ The legal NN order 0,1,...,13,0 has lengths 1,1,1,1,2,1,1,1,1,2,3,3,7,6, sum 31.
 Replay: compile generic nn_cycle_constraints.cpp with -DN=14; run `./nn_cycle14 14 14 32 14 0` for the strict exclusion of W>=32 (zero systems), and `./nn_cycle14 14 14 31 14 0` for the equality witness systems; run nn_graph_complete.py on the latter. The original graph-metric extremum at n=14 can be at least 31/14, but T>14 requires further work.
 
 The T=15 case also cannot exceed 31/14: threshold W>=34, seven reflected compositions, six hard, 1,478,400 order paths/length assignments, four unique constraint systems, all rejected by exact graph completion (four visited masks). Cases T>=16 remain to be settled. Replay with `./nn_cycle14 15 15 31 14 1`.
+
+T=16 is also excluded: threshold W>=36, 56 reflected compositions, 41 hard, 12,038,400 order paths and 24,288,000 length assignments; zero metric-closure survivors. Replay `./nn_cycle14 16 16 31 14 1`. Remaining cases T>=17.
