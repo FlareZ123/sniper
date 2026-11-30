@@ -80,6 +80,89 @@ There is a further useful consequence of Type I being absent. If some H vertex x
 
 Thus any no-Type-I obstruction has H-internal maximum outdegree and indegree at most one, except possibly one exceptional vertex in each direction. This may sharply reduce the remaining cases when combined with absence of Type II and the balance equations.
 
-## Next proof obligation
+## Candidate proof of the two-switch dichotomy
+
+The following argument appears to prove the dichotomy for arbitrary finite C,H. It is marked **candidate proof / awaiting independent review** until two other persistent identities have independently reconstructed and checked every case.
+
+### Setup and elementary bounds
+
+For v in C, let p(v) be its cross outdegree (arcs v->H), q(v) its cross indegree (arcs H->v), and let c^+(v),c^-(v) be its internal C out- and indegrees. Then
+\[
+d_v=c^+(v)+p(v)=c^-(v)+q(v)\le 2,
+\qquad p(v)+q(v)=b_v\equiv0\pmod2.
+\]
+Consequently
+\[
+c^+(v)+c^-(v)=2d_v-b_v
+\]
+is even for every v in C. In particular, if u->v is a C-internal arc, then p(u)<=1 and q(v)<=1.
+
+Assume for contradiction that neither Type I nor Type II exists. We already know m_C,m_H are both odd.
+
+### Step 1: H has at most one branching vertex in each direction
+
+There is at most one x in H with H-internal outdegree at least two. Indeed, suppose x has two distinct H-outneighbors y_1,y_2. For any C arc u->v, if x->v were absent, absence of Type I would force both u->y_1 and u->y_2. But u already has the C-internal out-arc u->v, so p(u)<=1, a contradiction. Thus x->v exists for every C-internal arc head v. Two distinct vertices x,x' with H-internal outdegree at least two would both send to every such v, contradicting q(v)<=1.
+
+By transposition, there is at most one vertex in H with H-internal indegree at least two.
+
+We split according to whether these two exceptional vertices exist.
+
+### Step 2: Both exceptional vertices exist
+
+Let b have H-internal outdegree at least two and a have H-internal indegree at least two. Step 1 gives, for every C arc u->v,
+\[
+b\to v,\qquad u\to a.
+\]
+Every C vertex incident with an internal C arc therefore has exactly one internal in-arc, one internal out-arc, one cross in-arc (from b), and one cross out-arc (to a). To see this for a tail u, u->a and c^+(u)>=1 imply p(u)=1; even b_u then forces q(u)=1, and d_u<=2 forces c^-(u)=1. The head case is symmetric.
+
+Thus the C-internal digraph is a disjoint union of directed cycles. Since m_C is odd, one such cycle has at least three vertices. Choose u,v on it with u->v absent.
+
+If a!=b, absence of Type II applied to u->a and b->v forces b->a. But then the C arc u->v and H arc a->b admit Type I: u->b is absent because u's unique cross out-neighbor is a, and a->v is absent because v's unique cross in-neighbor is b. Contradiction.
+
+If a=b, every H-internal arc must either end at a or start at a: for any active C arc u->v, Type I would otherwise be available, since u's only cross out-neighbor and v's only cross in-neighbor are both a. For z in H\{a}, suppose exactly one of a->z,z->a is present. If a->z is present alone, balance at z forces some cross arc z->w with w in C. Such w cannot be active, since every active C vertex receives its unique cross in-arc from a. Pair this z->w with any active C arc u->a: the Type II additions u->w and z->a are both absent. The case z->a present alone is symmetric, using a cross arc w->z and an active arc a->v. Hence every H edge incident to a occurs in a reciprocal pair, so m_H is even, contradiction.
+
+### Step 3: Exactly one exceptional vertex exists
+
+Suppose b is the unique H vertex with H-internal outdegree at least two, and no H vertex has H-internal indegree at least two. For every C arc u->v, b->v.
+
+Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (because it has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. The C-internal digraph is therefore a union of directed cycles: every vertex in T has one in- and one out-arc, and no arc can enter T from outside without giving its head a second internal in-arc. Since m_C is odd, |T|>=3.
+
+If there is no C->b cross arc, then b has at least |T| cross out-arcs to T, at least two H-internal out-arcs, and at most one H-internal in-arc. It has no cross in-arcs from C, contradicting balance.
+
+If u->b is a C->H arc, then p(u)>=1 and d_u<=2 give c^+(u)<=1. Even cross degree forces q(u) to be odd, hence q(u)=1; write y->u for its unique cross in-arc, with y!=b. Choose v in T not among the at most one C-outneighbor of u. Absence of Type II for u->b and y->v forces y->b. Since b has at most one H-in-neighbor, y is its unique one.
+
+Now take any C arc u'->v'. Its head v' lies in T and has unique cross in-neighbor b, so y->v' is absent. Absence of Type I for u'->v' and y->b therefore forces u'->b. Thus every vertex in T sends to b, while b sends to every vertex in T. The cross in- and outdegrees of b are both at least |T|, but its H-internal outdegree is at least two and its H-internal indegree at most one. This again contradicts balance.
+
+The case of exactly one H-internal high-indegree vertex follows by transposing all arcs.
+
+### Step 4: Neither exceptional vertex exists
+
+Now every H vertex has H-internal indegree and outdegree at most one. Its H-internal components are directed paths and directed cycles.
+
+Fix any C arc u->v. For every H arc x->y, absence of Type I requires u->y or x->v. Since p(u)<=1 and q(v)<=1, a directed H path can have at most two arcs, and a directed H cycle can have at most two arcs: the distinct heads of its arcs cannot all be covered by the single possible cross out-neighbor of u, nor can the distinct tails all be covered by the single possible cross in-neighbor of v. Thus all H components have zero, one, or two arcs. Since m_H is odd, there is an isolated one-arc path x->y.
+
+Put
+\[
+U=\{u\in C:u\to x\},\quad V=\{v\in C:y\to v\},\quad
+W=\{w\in C:w\to y\},\quad Z=\{z\in C:x\to z\}.
+\]
+Balance at x and y gives
+\[
+|U|=|Z|+1,\qquad |V|=|W|+1,
+\]
+so U,V are nonempty. Also y->x is absent. Absence of Type II therefore forces u->v for every u in U and v in V with u!=v. Each u in U already has a cross out-arc, so it has at most one C-internal out-neighbor; hence |V|<=2. Symmetrically |U|<=2. It follows that |W|,|Z| are each zero or one.
+
+Absence of Type I, applied to any C arc r->s and the H arc x->y, says r->y or x->s. Thus every C-internal arc has its tail in W or its head in Z. We finish by the four possibilities for (|U|,|V|):
+
+- If (1,1), then W=Z=empty, so there are no C arcs, contrary to m_C odd.
+- If (1,2), then W={w} and Z is empty. Every C arc leaves w. But w->y is a cross out-arc, so c^+(w)<=1. Hence m_C<=1; oddness forces exactly one C arc, giving odd internal incidence degree at its two endpoints, contrary to c^+(t)+c^-(t)=2d_t-b_t even.
+- If (2,1), the transposed argument applies.
+- If (2,2), write W={w}, Z={z}. Every C arc leaves w or enters z. If w!=z, the cross arcs w->y and x->z imply c^+(w)<=1 and c^-(z)<=1. For any t outside {w,z}, the only possible incident C arcs are w->t and t->z, each at most once. Its internal incidence degree is even, so these two arcs are either both present or both absent. The C arcs are therefore q paths w->t->z plus possibly w->z. Odd m_C forces w->z to be present; then c^+(w)<=1 forces q=0, leaving just one C arc and again odd incidence at its endpoints, a contradiction. If w=z, every C arc is incident to w; the cross arcs w->y and x->w leave at most one internal in-arc and one internal out-arc at w. Every other vertex must have either both reciprocal arcs with w or neither, so m_C is even, another contradiction.
+
+All cases contradict the assumption that neither switch exists. This proves the two-switch dichotomy, subject to independent review of the case analysis.
+
+## Consequence and remaining scope
+
+The dichotomy is a candidate proved lemma for the degree-two core parity boundary. Either switch changes m_C and m_H to even while preserving all vertex degrees. It does **not** by itself prove the global polynomial-loss strengthening: one still needs the inverse-fiber bound for selecting the switch, the subsequent core-margin repair, H-side graphicality, and the complete comparison with G(d)^2. The original Issue #116 therefore remains open.
 
 Prove the two-switch dichotomy, or find a counterexample at larger order. If proved, either switch makes the C-internal arc count even, allowing Agent 17's two-switch repair of the exceptional C-internal margins to apply. The H-internal margins and a polynomial inverse-fiber bound for the combined repair still need separate treatment; this does not yet prove the global D(d)/G(d)^2 comparison.
