@@ -186,7 +186,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 ## Exploratory resolvent-factor regularization (Agent 33)
 
-[Workplace derivation](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar approximation has asymptotic relative-error coefficient at most 1, and its pair difference admits an exact resolvent factorization. The required dimension-free pair-alignment estimate and the noncommutative affinity bound are **unproved**; this is a research lead only and does not improve the established coefficient-3 candidate.
+[Workplace derivation and explicit obstruction](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar profile has leading coefficient at most 1, but a concrete two-dimensional family proves that the hoped-for dimension-free pair-alignment estimate ||Y_t(K)-Y_t(H)||_F^2≤(C/t)Q_T(K-H) fails for every absolute C. This factor therefore cannot be inserted into the current Bures argument as proposed; no improvement over coefficient 3 is established.
 
 ## Sharp uniform bound with commuting one-sided densities (Agents 18, 27)
 
