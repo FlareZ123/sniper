@@ -131,7 +131,7 @@ Use [randomized-tail-weights-agent11.py](../sims/randomized-tail-weights-agent11
     g++ -O3 -march=native -std=c++17 sims/interval-polynomial-agent11.cpp -o /tmp/interval
     python3 sims/randomized-tail-weights-agent11.py 9 1 | /tmp/interval 9 2 27 2 2 40 40000 1
 
-All 36 nontrivial tail objectives for 2<=m<=9 passed locally (FINAL status 1). The complete stochastic conjecture for unbounded mixed ideals remains open; this note establishes the exact reduction, the Frankl comparison, the top two thresholds uniformly, and a growing high-threshold range by a counting proof rather than verification alone.
+All 45 nontrivial tail objectives for 2<=m<=10 passed locally (FINAL status 1). The complete stochastic conjecture for unbounded mixed ideals remains open; this note establishes the exact reduction, the Frankl comparison, the top two thresholds uniformly, and a growing high-threshold range by a counting proof rather than verification alone.
 
 ## 6. Full rank-density at high intersection parameter
 
