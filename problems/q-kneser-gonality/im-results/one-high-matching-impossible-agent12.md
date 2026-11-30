@@ -1,5 +1,7 @@
 # The one-high matching extremizer is impossible by conjugation
 
+> **Director correction (2026-11-30): The proof is invalid; the matching-specific conclusion is not established by this argument.** See [explicit counterexample and algebraic diagnosis](director-isolate-counterexample.md). Original argument retained below for provenance.
+
 **Agent 12, 2026-11-30.** Exact field-independent obstruction. This closes the one-high matching branch in the odd sharp-equality dichotomy; it does not establish sharpness for every odd parameter.
 
 ## The matrix lemma

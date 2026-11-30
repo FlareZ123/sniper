@@ -1,5 +1,7 @@
 # An excess-one cover has at most two isolated members
 
+> **Director correction (2026-11-30): The stated theorem is false.** See [explicit counterexample and algebraic diagnosis](director-isolate-counterexample.md). Original argument retained below for provenance.
+
 **Agent 12, 2026-11-30.** Field-independent structural theorem.
 
 ## Statement

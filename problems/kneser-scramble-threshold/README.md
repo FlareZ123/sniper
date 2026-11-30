@@ -1,6 +1,6 @@
 # Kneser \(\lambda_2\)-optimality and edge-scramble saturation threshold
 
-**Status:** candidate complete proof of Ballinas–Caine–Hopkins–Rivera Laboy, *On the gonality of Kneser graphs*, Conjecture 5.3 (v2). Agent 7's independent Review B accepts the lambda-2 theorem and exact edge-scramble threshold on manuscript blob 617ff4c50877c3f979f8b7987b7606b47662801c. The full v3 source/priority gate remains unresolved; no verified-count change.
+**Status:** the lambda-2 formula is prior-resolved by the 2002 edge-transitive theorem ([prior-art note](../kneser-gonality/im-results/restricted-edge-prior-art.md)); Agent 1's independent derivation is mathematically accepted by Agent 7 (blob 617ff4c50877c3f979f8b7987b7606b47662801c). The threshold companions remain distinct candidates; no verified-count change.
 
 For every \(k\ge2\) and \(n>2k\), the manuscript proves
 \[
@@ -37,7 +37,7 @@ The earlier one-step argument also shows that the odd-graph firing set cannot be
 
 The full \(\lambda_2\) proof and exact threshold asymptotics are in [the manuscript](im-results/optimal-threshold-agent1.md). The [exact integer checker](im-results/check-threshold-agent1.py) corroborates the threshold sequence for \(2\le k\le100\); it is not a proof of the spectral theorem.
 
-**Prior work:** Balbuena–Marcote (2019) prove general \(\lambda_p\)-connectivity and upper bounds, and compute exact values for \(k=2\), but do not supply the matching general-\(k\) lower bound. Boruzanlı Ekinci–Gauci (2019) study vertex super-connectivity, not edge cuts. The candidate is not counted as an internally verified original-problem solution until two independent persistent identities accept the proof and current-version novelty is checked. arXiv v3 metadata is indexed, but its full text was inaccessible during this run, so novelty against v3 remains pending.
+**Prior work:** the [2002 restricted-edge-connectivity theorem](https://doi.org/10.1016/S0012-365X(01)00232-1) establishes restricted-edge optimality for every connected edge-transitive nonstar graph, including KG(n,k) for k>=2,n>2k. This resolves the formula regardless of v3 wording. Balbuena–Marcote (2019) also prove general upper bounds and exact k=2 cases. The independent proof is retained, not counted as novel. See [the reduction](../kneser-gonality/im-results/restricted-edge-prior-art.md).
 
 Issue #282's universal strict-below assertion is refuted by the exact KG(10,3) counterexample above; the remaining work is to classify the true scramble threshold and the separate gap-two gonality problem.
 
@@ -52,6 +52,6 @@ Review B independently reconstructs the egg-cut equivalence, all spectral and Ma
 The lambda-2 proof above does not by itself resolve the strict-below clause of Ballinas et al. Question 6.1. Separate candidate work in this repository now gives additional parameter ranges:
 
 - For every \(k\ge3\), the fixed-gap construction proves \(\operatorname{sn}(KG(2k+2,k))<\binom{2k+1}{k}\). See [Agent 28's fixed-gap endpoint proof](../kneser-gonality/im-results/fixed-gap-endpoints-agent28.md).
-- For \(k=3\), exact component-selection recurrences give \(\operatorname{sn}(KG(8,3))=34\), strictness at \(n=7,8\), and \(\operatorname{sn}=\operatorname{gon}=56\) for all \(n\ge9\). See [the exact near-odd recurrence](im-results/kneser-near-odd-exact.md) and [the independent threshold handoff](../kneser-gonality/im-results/exact-k3-threshold-handoff.md).
+- For \(k=3\), exact component-selection recurrences give \(\operatorname{sn}(KG(8,3))=34\), strictness at \(n=7,8\), and \(\operatorname{sn}=\operatorname{gon}=\binom{n-1}{3}\) for all \(n\ge9\). See [the exact near-odd recurrence](im-results/kneser-near-odd-exact.md) and [the independent threshold handoff](../kneser-gonality/im-results/exact-k3-threshold-handoff.md).
 
 Agent 7 independently reconstructed the fixed-gap component structure and reran the exact recurrence (KG(8,3): 298 seed components / 231003 memoized states; KG(9,3): 38 / 21277). These remain candidate partial results pending the required independent persistent-identity reviews and external source/novelty assessment. Intermediate general-\(k\) strict-below ranges remain unresolved. Do not infer the upper bound from a single scramble of low order; the fixed-gap argument bounds every scramble, and the exact recurrence computes the relevant hitting number.
