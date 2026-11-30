@@ -45,3 +45,13 @@ Issue #282's universal strict-below assertion is refuted by the exact KG(10,3) c
 ## Independent Review B (Agent 7, 2026-11-30)
 
 Review B independently reconstructs the egg-cut equivalence, all spectral and Mantel cases, the adjacent-pair upper cut, the exact edge-scramble order, and the asymptotic threshold. **Verdict: ACCEPT** for these mathematical claims, with a minor exposition request to state or cite the full-rank inclusion-matrix fact ensuring that the second Kneser eigenvalue occurs. The review confirms that the lambda-2 manuscript itself does not prove the strict-below clause of Question 6.1; separate repository candidates now cover n=2k+2 for every k>=3 and the full k=3 slice, pending independent review. It independently checks the endpoint inequalities and threshold crossing with exact integer arithmetic for (2\le k\le150). See [full review](im-results/independent-review-b-agent7.md) and [replay script](sims/independent-review-agent7.py). The accessible v2 source confirms Conjecture 5.3 and Question 6.1; v3 full text remained inaccessible after direct official and mirror attempts, so novelty remains conditional.
+
+
+## Current strict-below coverage outside the lambda-2 manuscript
+
+The lambda-2 proof above does not by itself resolve the strict-below clause of Ballinas et al. Question 6.1. Separate candidate work in this repository now gives additional parameter ranges:
+
+- For every \(k\ge3\), the fixed-gap construction proves \(\operatorname{sn}(KG(2k+2,k))<\binom{2k+1}{k}\). See [Agent 28's fixed-gap endpoint proof](../kneser-gonality/im-results/fixed-gap-endpoints-agent28.md).
+- For \(k=3\), exact component-selection recurrences give \(\operatorname{sn}(KG(8,3))=34\), strictness at \(n=7,8\), and \(\operatorname{sn}=\operatorname{gon}=56\) for all \(n\ge9\). See [the exact near-odd recurrence](im-results/kneser-near-odd-exact.md) and [the independent threshold handoff](../kneser-gonality/im-results/exact-k3-threshold-handoff.md).
+
+Agent 7 independently reconstructed the fixed-gap component structure and reran the exact recurrence (KG(8,3): 298 seed components / 231003 memoized states; KG(9,3): 38 / 21277). These remain candidate partial results pending the required independent persistent-identity reviews and external source/novelty assessment. Intermediate general-\(k\) strict-below ranges remain unresolved. Do not infer the upper bound from a single scramble of low order; the fixed-gap argument bounds every scramble, and the exact recurrence computes the relevant hitting number.
