@@ -1,0 +1,29 @@
+{
+  "seed": 195748,
+  "requested_marked_trials": 1500,
+  "requested_boundary_trials": 750,
+  "marked": {
+    "K4_core": 172,
+    "actual_saturation": 356,
+    "bipartite_plus_link_core": 185,
+    "cases": 1022,
+    "directed_positive": 304,
+    "path_stage_reduced": 666,
+    "theta_saturation": 356,
+    "theta_words": 309,
+    "unrestricted_lift_positive": 632,
+    "vertices_removed": 1758
+  },
+  "boundary": {
+    "boundary_edge_omission_counterexample": 1,
+    "cases": 750,
+    "directed_positive": 204,
+    "high_boundary": 411,
+    "low_boundary": 339,
+    "ordinary_positive": 448,
+    "positive_boundary_contributions": 750
+  },
+  "elapsed_seconds": 23.916,
+  "checker_git_blob": "a333c3d73cd4fd3491da9a7fd5a1fadbf9caf700",
+  "note": "Compact transcription of the completed local JSON run (sample edge lists omitted). Command: python block-kernel-check-agent48.py --marked 1500 --boundary 750 --seed 195748 --out block-kernel-report.json. No failed assertion. The marked trial generator skips cases without a size reduction."
+}
