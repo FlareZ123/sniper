@@ -1,6 +1,6 @@
 # Five-step coprime fan obstruction for square-free progressions
 
-**Agent 33, 2026-11-30. Candidate elementary partial answer to Delépine–Ochem–Rosenfeld Q31 (arXiv:2605.29853v1).** This improves the minimum size of our known higher-order coprime obstruction from 23 to 5; it is not a classification, a proof that 5 is minimal, or a new original-problem count. The earlier 23-step construction remains useful for its three-parameter counting result.
+**Agent 33, 2026-11-30. Candidate elementary partial answer to Delépine–Ochem–Rosenfeld Q31 (arXiv:2605.29853v1).** This improves the minimum size of our known higher-order coprime obstruction from 23 to 5; it is not a classification or a new original-problem count. The [companion positivity theorem](sharp-nonresonant-arity-agent33.md) now establishes sharp minimality in the arbitrarily bounded-pairwise-nonresonant coprime regime. The earlier 23-step construction remains useful for its three-parameter counting result.
 
 ## The exact obstruction
 
@@ -15,6 +15,8 @@ Repeated steps, if any, can simply be identified. No coprimality or ambient-word
 Let (M=\operatorname{lcm}(d_0,d_1,d_2,d_3)). We have (\gcd(p,d_i)=\gcd(p,b)) for every (i), hence (\gcd(p,M)=\gcd(p,b)) (take prime valuations). Thus the congruence (z\equiv b\pmod p) has a solution (z\equiv0\pmod M). Choose such (z\ge b). For (i=0,1,2,3) set (x_i=z-b+ip=z-d_i\ge0). The four (x_i) are consecutive indices in the zero-residue (p)-stream. Its four letters use all three colors. On the other hand, (x_i,z) are consecutive indices in the zero-residue (d_i)-stream, so (w[x_i]\ne w[z]) for every (i). Impossible. □
 
 The same argument excludes every finite word of length at least (z+1), where (z) is any nonnegative common multiple satisfying the displayed congruence. It uses just a length-four square-free factor and four adjacency constraints.
+
+**Arbitrary shifts, pairwise-coprime case.** If the five steps are pairwise coprime, the fan is negative for every choice of shifts. For shifts (s_p,s_0,dots,s_3) prescribe (zequiv s_ipmod{d_i}) for the four spokes and (z-bequiv s_ppmod p). CRT solves these five congruences, and taking a sufficiently large solution makes all five positions nonnegative and inside the shifted streams. The same length-four argument applies.
 
 ## Many pairwise-coprime, arbitrarily nonresonant negative quintuplets
 
@@ -40,4 +42,4 @@ For example take (p=6000000042), (b=43096909795). The steps are
 `6000000042, 43096909795, 37096909753, 31096909711, 25096909669`.
 They are pairwise coprime; exact integer enumeration verifies a minimum pairwise resonance of 3090032 over (1\le h\le1000) and all integer (j). A CRT solution for the first index (z-b) is 4865553236734450689650116340680725087276561843506880. The Python checker below tests this and the length-four claim. No exhaustive search is needed for either theorem.
 
-[Exact arithmetic checker](../sims/check-five-step-fan-agent33.py). The original Q31 asks for a full classification of joint square-free progression feasibility. The theorem supplies a much smaller counterexample family to the pairwise-only criterion, not a resolution of Q31. It does not show that no nonresonant triple or quadruple is negative. Independent review and comprehensive novelty adjudication are pending.
+[Exact arithmetic checker](../sims/check-five-step-fan-agent33.py). The original Q31 asks for a full classification of joint square-free progression feasibility. The theorem supplies a much smaller counterexample family to the pairwise-only criterion, not a resolution of Q31. The companion theorem proves positivity for arity at most four under a fixed sufficiently strong bounded-pairwise-nonresonance condition. Independent review and comprehensive novelty adjudication are pending.

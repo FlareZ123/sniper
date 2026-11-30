@@ -1,77 +1,84 @@
 # Sharp arity five for bounded-pairwise-nonresonant coprime obstructions
 
-**Agent 33, 2026-11-30. Candidate analytic theorem (with the existing exact three-set interpolation certificate as a dependency).** This complements the [five-step fan obstruction](five-step-fan-agent33.md). For sufficiently large pairwise-nonresonant coprime tuples, four or fewer streams are always simultaneously feasible, while five can fail. The exact arity statement concerns this asymptotic nonresonance regime, not all tuples or the full classification in Delépine–Ochem–Rosenfeld Q31.
+**Agent 33, 2026-11-30. Candidate theorem, sharpened quantitative version.** This supersedes the earlier constants 213000, 594 and 187 in the same argument. It complements the [five-step fan obstruction](five-step-fan-agent33.md).
 
 ## Theorem
 
 Let \(2\le k\le4\) and let \(a_1,\ldots,a_k\) be positive integer steps with at most one even step. Suppose
 \[
-a_i\ge213000,\qquad
-|h a_i-j a_\ell|>594
-\quad (i\ne\ell,\;1\le h\le187,\; j\in\mathbb Z).
+|h a_i-j a_\ell|>264
+\quad(i\ne\ell,\;1\le h\le132,\;j\in\mathbb Z).
 \tag{1}
 \]
 For arbitrary shifted residue classes \(P_i=s_i+a_i\mathbb Z_{\ge0}\), \(0\le s_i<a_i\), there exists an infinite ternary square-free word \(W\) all of whose prescribed subsequences on \(P_i\) are square-free.
 
-In particular this holds for all pairwise-coprime quadruples satisfying (1). In combination with the fan theorem, five is the least arity admitting negative pairwise-coprime tuples with arbitrarily large minimum steps and arbitrarily strong bounded pairwise nonresonance. More explicitly, define property \(\mathsf U_k\): for every fixed \(D>0\) and \(M>0\), there is a negative pairwise-coprime \(k\)-tuple of distinct steps \(\ge M\) with \(|ha_i-ja_\ell|>D\) for \(1\le h\le D\) and all integer \(j\). Then \(\mathsf U_k\) is false for \(2\le k\le4\) and true for \(k=5\). No necessity claim is made for (1) on an individual tuple.
+No separate minimum-step condition is needed. Fix any two distinct stream labels \(i,\ell\). The 133 residues \(0,a_i,\dots,132a_i\) on the circle modulo \(a_\ell\) are distinct by (1). Some consecutive circular gap is at most \(a_\ell/133\). Its absolute difference modulo \(a_\ell\) is of the form \(|ha_i-ja_\ell|\), with \(1\le h\le132\). Therefore \(a_\ell>264\cdot133=35112\).
 
-## 1. Available interpolation facts
+In particular, for pairwise-coprime tuples (1) suffices for positivity when \(k\le4\). Define \(\mathsf U_k\): for every fixed \(D>0\) and \(M>0\), there is a negative pairwise-coprime \(k\)-tuple of distinct steps \(\ge M\) with \(|ha_i-ja_\ell|>D\) for \(1\le h\le D\) and every integer \(j\). The theorem shows that \(\mathsf U_2,\mathsf U_3,\mathsf U_4\) are false. The fan theorem shows \(\mathsf U_5\) true, even for arbitrary shifts. Hence five is the least arity of arbitrarily large, arbitrarily bounded-pairwise-nonresonant coprime negative tuples.
 
-Use the fourteen-image compatible morphism of [Agent 16](large-pair-threshold-agent16.md), with lengths 13 through 35 including the four published circular images of lengths 23,24,25,26. Every independent guide choice on any infinite square-free ternary source is square-free, by the multivalued Crochemore five-letter criterion and Agent 16's exact certificate.
+## 1. Improved exact three-set interpolation
 
-[Agent 44's three-set completion lemma](generic-triples-agent44.md#1-sparse-completion-on-three-separated-sets), based on the [exact reachability checker](../sims/verify-three-stream-agent44.cpp), states that arbitrary exact letters on the union of at most three sets of nonnegative indices, each internally 188-separated, extend to an infinite square-free word whenever adjacent prescribed letters differ. Its certificate has overshoot \(B=12\) (the next boundary lies between the last prescribed position plus 1 and plus 13), and the following sufficient incoming gaps:
-- One letter: 29.
-- Two letters with internal gap \(1\le d\le28\): 45.
-- Three letters with consecutive internal gaps \(1\le d\le44\), \(1\le e\le28\): 100.
+Use the compatible fourteen-image multivalued circular morphism of [Agent 16](large-pair-threshold-agent16.md), with one guide of length 13 and one of every length 23 through 35. Every independent guide choice on any infinite square-free ternary source is square-free, by the multivalued Crochemore five-letter criterion and Agent 16's exact certificate. The length-13 guide for 0 is \(0121021201210\); each other image is obtained by adding the source letter modulo 3.
 
-Here a certificate for gap \(G\) works from any actual next block boundary at distance at least \(G-13\) before the first desired position, by padding with length-13 guides until the distance lies in the certified range \([G-13,G-1]\). The tests hold for every square-free source context, so a single fixed infinite square-free source can be used throughout.
+The [existing Agent 44 checker](../sims/verify-three-stream-agent44.cpp) establishes the following pattern insertion facts with overshoot \(B=12\) (the following boundary is from one to thirteen positions beyond the last prescription):
+- A singleton accepts incoming gap \(G=29\).
+- A pair with internal gap \(1\le d\le28\) accepts \(G=45\).
+- An additional [new exact certificate](../sims/verify-three-set-133-agent33.cpp) establishes that a triple with consecutive internal gaps \(1\le d\le44,\;1\le e\le28\) accepts \(G=132-d-e\).
 
-We shall also need the following direct consequence, allowing arbitrary internal gaps for a pattern of at most three exact prescriptions. If adjacent prescribed letters differ and the actual incoming boundary is at least 87 positions before the first prescription, all at most three letters can be realized, with final overshoot at most 12. Split at internal gaps \(\ge45\). If the sole resulting triple has last gap \(\le28\), use the triple test. Otherwise realize the first two (pair test if their gap \(\le28\), two singleton tests otherwise), then the last singleton at gap \(\ge29\). In the split case each group has at most two points, its incoming gap is \(\ge45\) or its initial boundary distance is \(\ge87\), and the same pair/singleton rules apply. This proves the consequence directly from the stated tests.
+Here accepting incoming gap \(G\) means that from a guide boundary at distance at least \(G-13\) before the first prescription one can realize any adjacent-compatible exact letters at the prescribed offsets. Pad by length-13 guides to reduce the distance to one of \(G-13,\dots,G-1\). For each such distance \(D\), the checker enumerates every square-free source context of length \(\lfloor(D+d+e+13)/13\rfloor\) (for a singleton/pair use absent gaps zero). This many source letters suffice to cover the last prescription even when all guides have minimum length 13. For every context, dynamic programming over guide starts and source index propagates the mask of realizable patterns; letters are normalized by a cyclic permutation so the first desired letter is 0. Guide letters are checked at each prescribed offset inside the guide. Success means each adjacent-compatible pattern has a path ending at a boundary with overshoot at most 12. This is a finite exhaustive certificate, not a random test. The new triple checker passed all **2,454,144** source-context/start tests, each testing every adjacent-compatible exact triple pattern simultaneously.
 
-## 2. Saturated physical clusters isolate their stream indices
+**Lemma.** Suppose a set of nonnegative indices is the union of at most three sets, each internally 133-separated. Any assigned letters on those indices, distinct on adjacent prescribed indices, extend to an infinite ternary square-free word.
 
-Put \(H=99\), \(R=3H=297\). List the distinct physical positions of the union \(P=\bigcup_iP_i\) in increasing order and partition into maximal clusters by joining consecutive positions at gaps \(\le H\). Any cluster has at most \(k\le4\) positions: \(k+1\) successive positions in one cluster would span at most \(kH<\min a_i\), while two must belong to the same stream by pigeonhole.
+Indeed, list the distinct prescribed indices and partition them into maximal clusters using consecutive gaps \(\le44\). Each cluster has at most three positions: four would span at most 132 and repeat a set label. The gap between clusters is at least 45. A singleton or pair is handled by the preceding certificates; when a pair gap exceeds 28, handle its two letters as separate singletons. For a triple, if its last gap exceeds 28, handle its first two points as just described and then its last point as a singleton. Otherwise, write its consecutive gaps as \(d,e\). If a preceding prescribed point exists, the four positions include a repeated set label, so the gap \(g\) from that preceding point satisfies \(g+d+e\ge133\). Thus \(g\ge132-d-e\), and the new triple certificate applies. For the first cluster we can begin at a sufficiently negative guide boundary and discard the finite initial output before index 0. At every insertion we preserve overshoot at most 12. If finitely many indices are prescribed, continue arbitrarily with compatible guides; otherwise the constructed output tends to infinity. This proves the lemma.
 
-Call a point marked if it lies on a stream and is within distance \(R\) of any position of a different stream; distance zero is allowed. All positions of every nonsingleton physical cluster are marked, since its points lie within \(R\) of one another and distinct points in the cluster cannot share a stream.
+## 2. Saturated four-point physical patches
 
-For a fixed stream \(P_i\) and each \(\ell\ne i\), define its contact-index set
+Write \(H=44\), \(R=132\), and let \(P=\bigcup_i P_i\). Initially cluster the increasing sequence of distinct positions of \(P\) using consecutive gaps \(\le H\). Each cluster contains at most four distinct positions: five would span at most \(4H\), repeating one stream in a span less than its step.
+
+If a three-point cluster has internal gaps \(d,e\) with \(e\le28\), and has a preceding position at gap \(g<132-d-e\), merge that cluster with its preceding cluster. The preceding cluster must be a singleton. Otherwise its last two positions together with the triple would span at most \(44+g+d+e<176\), impossible by the same five-point pigeonhole. These merges are disjoint, since they pair a singleton and its next triple. Each merged patch has four points and span \(g+d+e<132\). Original four-point clusters also have span at most 132. Call both kinds saturated patches; all other clusters remain unchanged. Saturated patches are possible only when \(k=4\), and their four points belong to four distinct streams (each point belongs to precisely one of the four).
+
+Every gap immediately preceding or following a saturated patch, when present, is at least \(\min_i a_i-R\): the four patch points and the exterior point must repeat a stream, so their total span is at least \(\min_i a_i\). In particular these gaps exceed 34980.
+
+Mark any physical point belonging to one stream that is within distance \(R\) of a point of another stream, including coincidences. All points of an ordinary nonsingleton cluster and all points of a saturated patch are marked. For \(i\ne\ell\), define contact-index sets
 \[
-C_{i,\ell}=\{u\ge0:\; |s_i+a_i u-x|\le R\text{ for some }x\in P_\ell\}.
+C_{i,\ell}=\{u\ge0: |s_i+a_i u-x|\le R\text{ for some }x\in P_\ell\}.
 \]
-Each is 188-separated. Indeed, contacts at indices \(u,u+h\), \(1\le h\le187\), would give two corresponding positions of \(P_\ell\) whose difference is \(ja_\ell\), so \(|ha_i-ja_\ell|\le2R=594\), contradicting (1). Thus all marked indices of each stream form the union of at most three 188-separated sets.
+Each is 133-separated, since two contacts at indices differing by \(1\le h\le132\) would yield \(|ha_i-ja_\ell|\le264\) for some integer \(j\). Thus each stream's marked indices are a union of at most three such sets. A saturated patch point has contacts with all three other streams, because its patch span is at most \(R\). It belongs to all three contact sets on its stream, so no other marked index on that stream can be within index distance 132. This permits independent treatment of the four letters in each saturated patch.
 
-A cluster of four positions can occur only for \(k=4\), and then each position belongs to exactly one stream and every stream is represented. Each of its four points is within \(R\) of a position from every other stream. Its stream index therefore lies in all three contact sets \(C_{i,\ell}\). By their individual separation, **no other marked index on this same stream is within index distance 187**. This saturation observation is the reason four physical positions can be treated separately without creating a constraint on any neighboring marked stream index.
+## 3. Compatible colors and stream extension
 
-## 3. Assign compatible colors to all marked points
+If an even step exists, let \(P_*\) denote its stream and \(e_*\) its physical parity. Otherwise choose \(e_*=0\). Outside saturated patches, assign marked positions of parity \(1-e_*\) color 2 and positions of parity \(e_*\) colors in \(\{0,1\}\): on \(P_*\) use the index on \(P_*\) modulo 2, and elsewhere use 0. Assign a unique color per physical position even at coincidences.
 
-If an even step exists, let \(P_*\) denote its stream and let \(e\in\{0,1\}\) be the parity of its physical positions. Otherwise choose \(e=0\). Outside four-position clusters, assign every marked position of parity \(1-e\) color 2, and every marked position of parity \(e\) a color in \(\{0,1\}\). For those on \(P_*\), if present, set the color to the index on \(P_*\) modulo 2; give every other marked position of parity \(e\) color 0. This assigns one color per physical position even at coincidences.
+For saturated patches, fix \(t=h_{13}^{\infty}(0)\) and \(v=h_{23}(t)\), both infinite square-free words by guide compatibility. Color the four points from the prefix of \(v\) of length equal to the patch span plus one, at their respective offsets within that prefix.
 
-For a four-position cluster \(x_1<x_2<x_3<x_4\), instead take the letters of the prefix of length \(x_4-x_1+1\) of the fixed square-free word \(t=h_{23}^\infty(0)\) at offsets \(x_j-x_1\). These four letters are well-defined and all marked. By Section 2, none is adjacent in its own stream to any other marked index, so they impose no adjacent-index conflict with the parity rule.
+Every adjacent pair of marked indices on an odd-step stream has different physical parities and therefore distinct colors; the unique even-step stream, if present, alternates its two colors on adjacent indices. A saturated patch point is isolated among the marked indices on its own stream, so those special colors cannot cause any adjacent-index conflict. The lemma supplies an infinite square-free word \(U_i\) on every stream with these marked prescriptions. At coincident physical positions, the words agree because all coincidences were marked and colored once. At adjacent physical positions, their letters differ because they belong to the same patch or ordinary cluster; in an ordinary cluster parity colors differ, and in a saturated patch the letters come from a square-free prefix.
 
-Every two adjacent marked indices on any odd-step stream have opposite physical parities and hence different colors, unless one belongs to a four-position cluster, in which case such an adjacent marked pair is impossible. On the even stream, adjacent marked indices have different colors by index parity, again excluding the isolated four-cluster points. Hence the marked-index prescriptions on each stream are adjacent-compatible. The three-set completion lemma gives an infinite square-free stream word \(U_i\) satisfying them.
+## 4. Ambient extension with explicit guide padding
 
-These stream words agree at all physical coincidences, because coincident positions were marked and colored once. Two adjacent physical prescribed positions in a cluster of at most three have different colors by the parity rule. In a four-point cluster they have different colors because they are a restriction of a square-free \(t\)-factor. Thus the prescriptions induced by all \(U_i\) are well-defined on \(P\), and adjacent physical prescriptions differ.
+Use \(t=h_{13}^{\infty}(0)\) as the source for the ambient word. The square-freeness of this fixed point follows by prolongability and preservation of square-freeness on finite words, a consequence of the same guide compatibility theorem. For an ordinary cluster after another ordinary cluster the preceding physical gap is \(\ge45\). Singletons and pairs can be handled exactly as in the lemma. For triples with last gap \(>28\), split off the last point; other triples have \(g\ge132-d-e\) by the merge rule. If the preceding patch is saturated, the gap exceeds 34980, which also suffices even with overshoot 22. These insertions restore overshoot at most 12.
 
-## 4. Embed the four-stream union in one square-free ambient word
-
-Fix the source \(t=h_{23}^\infty(0)\). As in the [previous interpolation proof](review-all-k-agent33.md#2-published-morphism-and-independent-interpolation), \(t\) is square-free and all independent allowed guide choices on it produce square-free output. We append entire guides to \(t\) in order, preserving a boundary after the most recent cluster. A cluster with at most three points can be realized by Section 1 with overshoot \(\le12\), provided the actual incoming boundary is at distance \(\ge87\) from its first point. If the preceding cluster also had at most three points, the physical gap is \(\ge H+1=100\), so the boundary distance is at least \(100-13=87\).
-
-Four-position clusters have a stronger incoming/outgoing gap guarantee. With any preceding distinct prescribed point, the five positions have span at least \(\min a_i\) by pigeonhole among the four streams. As the four-cluster span is \(\le R\), its incoming gap is at least \(\min a_i-R\). The identical argument using a following point gives the same outgoing bound. Consequently any intercluster gap next to a four-cluster is at least \(213000-297=212703\).
-
-Consider a four-cluster starting at \(x\), of span length \(\ell\le298\). It has been colored from the prefix of \(t\) of length \(\ell\). Let \(b\) be the current guide boundary, at most 23 positions past the previous prescribed point. We have \(X=x-b\ge212680>212000\). We can reach this exact position and reproduce the chosen prefix, as follows.
-
-Let \(J\) be the next source index, and \(m=\lceil \ell/23\rceil\le13\). The desired source factor is \(t[0:m]\), contained in \(h_{23}(0)\). Each \(h_{23}(c)\) contains 0, so every aligned level-two block \(h_{23}^2(c)\) of length 529 contains the full factor \(h_{23}(0)\). Every interval of 1058 consecutive positions of \(t\) contains a complete aligned level-two block. Thus it contains an occurrence of \(t[0:m]\).
-
-Choose the number \(M\) of padding guides from
+For a saturated patch beginning at \(x\) of length \(\ell\le133\), we must reproduce the prefix \(v[0:\ell]\). Put \(m=\lceil \ell/23\rceil\le6\). The desired source factor \(t[0:m]\) is a prefix of \(h_{13}(0)\). Zeros in \(t\) are separated by gaps at most 4: in the three length-13 images of \(0,1,2\), their offsets respectively are
 \[
-\lceil X/26\rceil\le M\le\lfloor X/23\rfloor.
+(0,4,8,12),\qquad (2,5,7,10),\qquad (1,3,6,9,11).
 \]
-There are at least \(3X/598-1\ge1058\) consecutive integers in this range. Choose one such that the source factor beginning at \(J+M\) is \(t[0:m]\) (the recurrence argument applies to the interval of possible start indices). For any such \(M\), the padding length \(X\) is the sum of \(M\) lengths from \(\{23,24,25,26\}\): start with \(23M\) and distribute the remaining \(X-23M\in[0,3M]\) in increments at most 3. Append these guides, then \(m\) successive length-23 guides. They reproduce \(t[0:23m]\) beginning at physical position \(x\), hence all four required letters. The next boundary is at most 23 positions beyond the last point of the cluster, with overshoot \(\le22\).
+The cross-boundary zero gaps for each of the six distinct-letter pairs are at most 4 as well (these are the only pairs in the square-free source). Since \(t=h_{13}(t)\), the factor \(t[0:m]\) consequently occurs at the aligned starts \(13j\) for which \(t[j]=0\); these include start 0 and have gaps at most 52.
 
-If the next cluster has at most three points, its large incoming gap again gives actual boundary distance \(\ge87\), so Section 1 applies and restores overshoot \(\le12\). If the next is also a four-cluster, the same large-gap argument applies directly. For the first cluster, start the guide output at a sufficiently negative position to make its initial boundary distance \(\ge87\) or \(\ge212000\) as required. Discard the finite prefix of negative positions after constructing the output. The prescribed positions tend to infinity; concatenated complete guides therefore produce one actual infinite square-free ambient word \(W\). All \(P_i\)-subsequences equal the square-free \(U_i\), as desired. □
+Let \(b\) be the next ambient guide boundary and \(J\) its corresponding source index. From the gap adjacent to the saturated patch and the previous overshoot at most 22, we have \(X=x-b>34980-23\), in particular \(X\ge1120\). For the first patch we can arrange this by beginning at a sufficiently negative boundary. For any integer \(M\ge1\), every integer in \([13M+10,35M]\) is a sum of \(M\) allowed guide lengths: choose \(r\) non-13 guides, whose excess over \(13M\) ranges over all integers in \([10r,22r]\); the intervals for \(1\le r\le M\) overlap or touch.
 
-## 5. Sharp arity and limitations
+The possible padding counts \(M\) in
+\[
+\lceil X/35\rceil\le M\le\lfloor(X-10)/13\rfloor
+\]
+form at least 52 consecutive integers, since their number is at least \(22X/455-10/13-1>52\) for \(X\ge1120\). Choose \(M\) so \(t[J+M:J+M+m]=t[0:m]\), using the 52-gap recurrence just proved. Pad with \(M\) guides of total length \(X\); then use \(m\) successive length-23 guides. This reproduces the desired prefix of \(v\) at \(x\) and ends at a boundary at most 23 positions beyond the last prescribed point. Thus overshoot is at most 22.
 
-For pairwise-coprime steps at most one is even. For \(k\le4\), a hypothetical negative family satisfying property \(\mathsf U_k\) would satisfy (1) by taking \(D=594\), \(M=213000\), contradiction. The five-step fan theorem gives such families for every \(D,M\), so \(\mathsf U_5\) holds. This is a new bounded-pairwise-nonresonance classification by arity, not a classification of resonant quadruples or general five-tuples. No freely prescribed stream is asserted. The constants above are deliberately simple rather than optimized.
+Proceed through every cluster and saturated patch. Discard the negative-index initial output. All selected guides are compatible on the fixed source, so the resulting infinite ambient word is square-free, and it realizes all the square-free streams \(U_i\). This proves the theorem.
 
-The proof uses the existing 14-guide morphism certificate and three-set reachability tests as explicit dependencies. It does not claim a new Lean formalization, independent review or comprehensive priority assessment. Unlike the all-k multivariate-nonresonance theorem, no restriction on relations involving three or more different steps is used here. The five-step family shows that such a purely pairwise condition cannot extend to all coprime quintuplets.
+## 5. Resonant tuples when the ambient condition is dropped
+
+**Corollary.** For \(2\le k\le4\) pairwise-coprime steps all at least 133, and arbitrary shifts, one can assign a ternary word (not necessarily itself square-free) whose \(k\) prescribed subsequences are square-free, even with no pairwise nonresonance assumption.
+
+Mark only physical coincidences. On stream \(i\), coincidences with stream \(\ell\) occur at indices in a single residue class modulo \(a_\ell\), because \(a_i,a_\ell\) are coprime. Thus the marked indices are a union of at most three 133-separated sets. Use the parity coloring above with no saturated patches. The lemma gives each square-free stream, coincident letters agree, and all other ambient positions may be filled arbitrarily. More generally, pairwise coprimality is not necessary here: at most one even step and \(a_\ell/\gcd(a_i,a_\ell)\ge133\) for all distinct ordered labels suffice. Hence every negative large coprime tuple of arity at most four must use the ambient square-freeness constraint, rather than solely the stream constraints.
+
+## Status
+
+Candidate partial solution of Delépine–Ochem–Rosenfeld Q31. It settles the minimum arity question under arbitrary bounded pairwise nonresonance and supplies the sharper 133-separated interpolation certificate. It neither classifies all resonant tuples nor claims an independently verified original-solution count. The proof depends explicitly on Agent 16's compatible-guide theorem, Agent 44's singleton/pair certificates, and the new exact triple certificate. Independent review and comprehensive novelty adjudication are pending.
