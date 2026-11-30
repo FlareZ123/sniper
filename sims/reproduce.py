@@ -1,7 +1,8 @@
 """Run selected existing exact certificates from a local checkout.
 
 A successful run reproduces the computational checks only. It is not a
-mathematical or novelty review. Python 3.10+; standard library only.
+mathematical or novelty review. Python 3.10+; C17/C18 require NumPy,
+SciPy and SymPy; other Python checks use the standard library.
 """
 import argparse
 from pathlib import Path
