@@ -171,6 +171,28 @@ Choosing \(k=\lfloor(n/2)^{1/3}\rfloor\) yields the sharper special-case estimat
 \]
 This is a construction-side bound for every fixed \(d\ge p\) with \(p=4\) or \(5\); it does not establish optimality of the constant.
 
+## 6. A sharper constant when \(B=4\)
+
+For \(B=4\) (equivalently \(p\in\{8,9\}\)), the sparse levels are \(j_1=1,j_2=3,j_3=4\). The first class has \(u\le2\), so its selected vertices have depth \(x\le3\); the second class has \(u=3\), so its selected vertices have depth \(x\le5\). A center from each of these two classes would therefore have mutual distance at most \(3+5=8\le p\), impossible. Thus at most one of the first two classes is occupied. The third class may coexist with either, and (3) gives
+\[
+ M\le\frac{H}{k_3}+\max\left(\frac{H}{k_1},\frac{H}{k_2}\right).
+\]
+
+Set \(k_1=k_2=x\) and \(k_3=y\). Then \(H=x^2y\), and the same balanced-leg construction gives
+\[
+ \delta(n)\le x^2y+n\left(\frac1x+\frac1y\right)+o(n^{3/4})
+\]
+when \(x,y\) are of order \(n^{1/4}\). Taking
+\[
+ x\sim\frac{n^{1/4}}{\sqrt2},\qquad y\sim\sqrt2\,n^{1/4}
+\]
+minimizes the leading expression \(x^2y+n(1/x+1/y)\), and yields
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}\frac{\delta(n)}{n^{3/4}}\le2\sqrt2.}
+\]
+This is a construction-side refinement for \(p=8,9\), all fixed \(d\ge p\), and does not establish optimality of the constant.
+
 ## Scope
 
 This improves the explicit constant in the construction-side upper bound on \(n-QF(n)\), preserving the exponent \(a/(a+1)\). It does not prove a matching universal lower bound, settle the optimal subleading exponent, or constitute another solution count for the original conjecture. The result is analytic; independent review and scoped novelty assessment are pending.

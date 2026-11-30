@@ -84,13 +84,17 @@ $
 $
 for all sufficiently large $n$. The lower example uses only $a$ branching levels in the height-$B$ core and padding at the root for exact order. The upper refinement uses periodic path centers of period $L=\max(p+1,Q+1)$: for a path of order $kL+Q$, $Q\gamma\le n-k(L-Q)-b$ for p>=4, with analogous saving of components off all but one residue class for p=3. This includes a 12-row exact boundary phase induction for d=p=3. The logarithmic and polynomial deficit bounds do not yet match; the sharp subleading exponent remains open.
 
-The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. The key hub-hit bound groups selected centers by the sparse branching level of their hub-ancestor. Packing forces their mapped ancestors to occupy distinct parent blocks, giving $M\le H\sum_{i=1}^a 1/k_i$. Taking all branching factors $k_i\sim n^{1/(a+1)}$ proves the clean bound
+The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. The key hub-hit bound groups selected centers by the sparse branching level of their hub-ancestor. Packing forces their mapped ancestors to occupy distinct parent blocks, giving $M\le H\sum_{i=1}^a 1/k_i$. Taking all branching factors $k_i\sim n^{1/(a+1)}$ proves
 $$
 \limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le a+1,\qquad a=\lceil\log_2(B+1)\rceil.
 $$
-For $B=2$ ($p=4,5$), a sharper two-class exclusion gives
+Two sharper small-$B$ cases follow from incompatibility between hit-center classes: for $B=2$ ($p=4,5$),
 $$
-\limsup_{n\to\infty}\frac{n-QF(n)}{n^{2/3}}\le \frac{3}{2^{2/3}}.
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{2/3}}\le \frac{3}{2^{2/3}},
+$$
+and for $B=4$ ($p=8,9$),
+$$
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{3/4}}\le 2\sqrt2.
 $$
 The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. These analytic refinements have not yet received independent review.
 
