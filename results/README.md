@@ -2,9 +2,11 @@
 
 **Internally verified complete solutions: 18**
 
-## Candidate outerplanar screewidth solution
+## Candidate outerplanar screewidth and gonality solutions
 
 - [Outerplanar screewidth](../problems/planar-scramble/README.md): affirmative answer to Rivera Laboy (2026) Question 5.1, scw<=ceil(sqrt((tw+1)m)) by edge-owner tree fragmentation; simple outerplanar graphs satisfy scw<=ceil(sqrt(6n-9)), improving the published scramble constant. Also degree-free O(n^(2/3)) screewidth/scramble bound for simple graphs in any fixed excluded-minor family, partial progress on Connor et al. Q7.7. [Agent 50 proof](../problems/planar-scramble/im-results/edge-budget-fragmentation-agent50.md). Independent reviews and novelty pending.
+
+- [Outerplanar gonality](../problems/planar-scramble/im-results/outerplanar-gonality-chain-agent50.md): complete candidate **negative** answer to Rivera Laboy (2026) Question 5.2. Chain of logarithmic-size subcubic ladder blocks with terminal torsion exceeding the number of ladders, joined by bridges. Reduced-root chip-transmission loss in initially empty blocks forces gonality Omega(n/log n), disproving O(sqrt(n)); scw<=9. Independent reviews and novelty pending.
 
 ## Candidate structural theorem
 
