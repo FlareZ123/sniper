@@ -19,3 +19,7 @@ The new [s=4 theorem](im-results/perfect-restricted-four-agent17.md) ([certifica
 ## Radii six through eight
 
 [Complete exclusions for s=6,7,8](im-results/perfect-restricted-six-eight-agent17.md) ([certificate](sims/perfect6-8-certificate-agent17.py)): no m>=2s+2. Exact Hermite-majorant cutoffs, local Fourier and prime moment sieves leave only (s,M)=(7,22); its C41 projection is two zeros plus a quadratic-residue coset. A full-rank fiber-incidence obstruction modulo 5 eliminates it. The known Golay case at s=3 is therefore the only large-size candidate for all radii 3 through 8. Independent review and priority audit remain pending.
+
+## Question 12: exactly s distinct summands
+
+[Complete classification for s=2,3](im-results/exact-sums-two-three-agent17.md) ([certificate](sims/exact3-certificate-agent17.py)): for exactly two summands the groups are C3,C6; for exactly three they are C4,C2^2,C20. The explicit nontrivial C20 construction is {0,1,2,4,7,13}. The proof gives an all-size Fourier cutoff and exact character-order Parseval and quotient fiber exclusions. More generally with r=min(s,m-s)>=2 one has m<400r^4, reducing every fixed s to finitely many parameters. The arbitrary-s original Question 12 remains open in this work. Independent review and priority audit required.
