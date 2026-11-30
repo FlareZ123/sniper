@@ -1,6 +1,6 @@
 # Square-free arithmetic progressions: all-residue classification
 
-**Status:** candidate partial solution of Delépine–Ochem–Rosenfeld Question 34; complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. The exceptional original residue-zero pair (5,8) remains open. Independent review and external priority assessment pending.
+**Status:** candidate partial solutions of Delépine–Ochem–Rosenfeld Questions 32 and 34; existence and optimal first nontrivial step for infinite pairwise-coprime progression families, complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. The exceptional original residue-zero pair (5,8) remains open. Independent review and external priority assessment pending.
 
 ## Source and precise questions
 
@@ -91,3 +91,7 @@ The all-residue obstruction for p=5 or p=8 does **not** settle the weaker origin
 - [Restricted circular morphism search](sims/circular-search.cpp): exact k=1..7 search, optional reproduction.
 
 No original problem is added to the verified solution count. The candidate theorem settles the single-modulus and existential-q variants and materially reduces Question 34. Independent verification, scoped novelty, and the remaining fixed-q classification are open.
+
+## Infinite pairwise-coprime progression family (Question 32)
+
+[New analytic extension theorem](im-results/infinite-coprime-agent44.md) answers the source's existence and minimum-first-step subquestions: there exists an increasing pairwise-coprime sequence of square-free progression steps beginning at 3, optimal among steps >=2. In fact **every** such sequence with first step 3 and each next step at least 4500 times the product of all prior steps admits an infinite ternary square-free word. Sparse interpolation within circular morphisms is obtained using the compatible length-23–26 multivalued morphism and compensated guide-length changes; nested morphism composition preserves all prior progression constraints, adds the next step, and yields an infinite limit. [Exact construction example and seed checks](sims/coprime.py) executed successfully. Full Question 32 classification, merely geometric lacunarity in Question 33, and original (5,8) remain open; no verified solution count change pending review and novelty.
