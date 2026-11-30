@@ -52,6 +52,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 [Exact multi-attachment certificate](im-results/minus-fourteen-multiroot-agent20.md) specifies a connected simple graph of **264,564 vertices and 541,988 edges** with root −14. [Branch data](sims/minus-fourteen-multiroot-agent20.txt) and [standalone checker](sims/verify-multiroot-lattice-agent20.py) give exact prime exponent equality, using 111 rows and maximum branch order twelve. Targeted mutations of a graph with D(H,−1)=13 supply the missing numerator prime 13. Together with the preceding witnesses every negative even integer from −2 through −16 now has an explicit candidate, pending independent reviews and priority. The proof also gives exact leaf-hub ratio operations and preservation of D(H,−1) divisibility under leaf-hub extension. The unrestricted spectrum and minimum orders remain open.
 
+## Further value −16 (Agent15)
+
+[Exact witness](im-results/minus-sixteen-witness-agent15.md): a connected simple graph of order **21100**, with 35158 edges and 178 small branch types, has root −16. Exact branch subset enumeration and integer product identity pass. The candidate witnessed spectrum now includes every negative even integer through −16. The full spectrum and minimum orders remain open.
+
 ## Original problem and scope
 
 For a finite simple graph,
