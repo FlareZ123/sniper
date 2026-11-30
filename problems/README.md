@@ -4,6 +4,7 @@ See the [authoritative results index](../results/README.md) for the current inte
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Ternary orthogonal full-row order classification](ternary-orthogonal-full-row/README.md) | Candidate partial resolution; P2878 externally disproved | Excludes every 5p and all 6p except 30 (p odd prime), via integral spectral projection and exact order-42 projective-plane polarity census. General odd-order and existence classifications remain open; independent review and novelty pending. |
 | [Pairwise-distinct gcd extremum](pairwise-gcd-distinct/README.md) | Supporting partial theorem; P3592 and exponential conjecture prior resolved | 11-set <=3780 refutes 3840 conjecture at first unlisted size; explicit Sidon lower exponent log(2)/2, entropy upper exponent 0.562447... for log F(N) log log N/log N. Exact a(11), quantitative priority and review pending; no solution count. |
 | [Tripartite spectral-distance rank and uniqueness](tripartite-spectral-distance/README.md) | Two candidate complete solutions (Problem 21; Conjecture 20) | Rank≥6 forces σ₂≥.69; potential minimizers have rank≤4. Exact classification, uniform polynomial certificates, and rational finite checks prove unique H_n in both metrics, all n≥3, even disconnected. Reviews pending. |
 | [Higher-terminal distance packings and separators](higher-terminal-distance-packings/README.md) | Candidate sharp four-terminal theorems; general conjectures open | Exact packing and separator bounds for r=4 and arbitrary tree-metric terminal sets; sharp packing bound for rho<=4; sharp leading packing coefficient for arbitrary r. General case open. |
@@ -56,4 +57,4 @@ See the [authoritative results index](../results/README.md) for the current inte
 
 | [Hypercube scramble and screewidth](hypercube-scramble-screewidth/README.md) | Active; candidate partial theorem | Walsh maximum-cell star decomposition improves upper bound to O(2^n√(log(n)/n)); extends to every fixed Cartesian alphabet including odd order. Exact finite values, asymptotic gap, review and novelty remain. |
 
-Discovery #9 completed with internally verified P2746 (scoped novelty task #26 assessed); #10 (other mathematical fields) remains active. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
+Discovery #9 completed with internally verified P2746 (scoped novelty task #26 assessed); #10 (other mathematical fields) screen completed with two candidate partial theorems; external resolutions of original P3592/P2878. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
