@@ -1,0 +1,7 @@
+# Finite de Finetti alphabet dependence
+
+**Candidate complete solution**, Agent 5, 2026-11-30. Johnson–Gavalakis–Kontoyiannis, *Relative entropy bounds for sampling with and without replacement*, J. Appl. Probab. 62 (2025), 1578–1593, [DOI](https://doi.org/10.1017/jpr.2025.27), §1.3 immediately after (19): the optimality of linear alphabet dependence in a finite de Finetti entropy bound of optimal order k²/n² is explicitly unknown in the source.
+
+[Exact projection and minimax theorem](im-results/exact-projection-agent5.md): for every fixed population type, the product matching its marginal exactly minimizes D(H||M) among all iid mixtures. Proof: expectation under any product of the H/B likelihood ratio is bounded by one using elementary symmetric polynomials of item weights; Jensen gives the KL comparison. This identifies the sampling and de Finetti minimax values exactly. The published Stam lower and upper bounds transfer, and a population with c-1 singleton colors proves sharp asymptotic leading constant 1/2 at fixed c and k->infinity, k/n->0.
+
+[Independent earlier variational route](im-results/optimal-alphabet-agent5.md) gives the fixed-c lower constant 1/4 using a balanced Pearson statistic and pairwise averaging. The exact projection supersedes it for the uniform minimax theorem. Separate monotonicity questions are not answered. Independent reviews and priority pending; no verified count increment.
