@@ -16,7 +16,7 @@ For every fixed finite simple graph G with q≥2 vertices, whether or not G is c
 
     sn(G^□n) ≤ scw(G^□n) = O_q(q^n sqrt(log(n)/n)).
 
-Thus the recent O_G(q^n log(n)/sqrt(n)) upper bound can be improved by a factor sqrt(log n). This does not determine the exact hypercube scramble number or divisorial gonality, or close the remaining asymptotic gap to the known hypercube lower bound of order N/sqrt(n).
+Thus the recent O_G(q^n log(n)/sqrt(n)) upper bound can be improved by a factor sqrt(log n). This does not determine the exact hypercube scramble number or divisorial gonality, ; the matching asymptotic lower bound is now supplied by the [sharp asymptotic manuscript](sharp-asymptotic-agent30.md).
 
 ## 1. Star decomposition
 
@@ -87,4 +87,4 @@ Exact local enumeration of binary m=4,8,16 corroborates nonadjacency, equal cell
 
 ## Remaining work
 
-The known order-N/sqrt(n) lower bound and the new upper bound leave a factor sqrt(log n). Determine the true order, exact Q_6 scramble number and screewidth, and the distinct divisorial gonality problem. Obtain two independent reviews before considering promotion of any complete answer. No verified solution-count increment.
+The [sharp asymptotic manuscript](sharp-asymptotic-agent30.md) now gives a candidate matching lower bound of order N sqrt(log n/n). The exact general parameters and the distinct divisorial gonality problem remain open; see the problem README for the candidate Q_6 and Q_7 equalities. Obtain two independent reviews before considering promotion of any complete answer. No verified solution-count increment.

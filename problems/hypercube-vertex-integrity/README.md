@@ -1,0 +1,9 @@
+# Hypercube vertex integrity
+
+**Status:** candidate complete asymptotic solution; independent mathematical reviews and novelty adjudication pending.
+
+For the binary cube Q_n, define I(Q_n)=min_{S subset V(Q_n)} (|S|+max component size of Q_n-S). Determine its asymptotic order. Beineke, Goddard, Hamburger, Kleitman, Lipman and Pippert, *The integrity of the cube is small* (1991), established lower Omega(2^n/sqrt(n)) and upper O(2^n log(n)/sqrt(n)) bounds. Balogh, Meszaros and Wagner, *Two results about the hypercube*, Discrete Applied Mathematics 247 (2018), 322-326, [arXiv:1710.08509](https://arxiv.org/abs/1710.08509), Theorems 1.3-1.4, improved the upper bound to O(2^n sqrt(log n/n)); §3 uses iterative Hamming-sphere peeling.
+
+**Candidate matching lower bound:** [Sharp asymptotic scale manuscript](../hypercube-scramble-screewidth/im-results/sharp-asymptotic-agent30.md), §§1-4, proves I(Q_n)=Theta(2^n sqrt(log n/n)). The signed cube matrix makes the boundary row spaces of different remaining components orthogonal; approximate diagonal balancing proves that a cut matching of size k forces rank at least k/2. The resulting total matching budget, Konig's theorem and Harper's vertex isoperimetry force a separator of the claimed order unless a large component already exists. The upper bound is prior work (and also follows from the Walsh maximum construction in §6).
+
+Dated source/novelty evidence: the 2017 arXiv v1 full text and 2018 abstract were inspected on 2026-11-30. Targeted searches did not locate a later matching lower bound, but independent novelty review remains necessary. The exact value and sharp leading constant are not addressed. This is distinct from the asymptotic scramble/screewidth question, though the proof is shared; no verified solution count change at this stage.
