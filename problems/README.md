@@ -22,7 +22,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | No polynomial satisfies literal Question 6.1; exponentially sharp ratio test bd/M≈1, eventual monotonicity and density-one exact integer formula. Generalized fixed t>=2 has exact eventual threshold (t+1)(k-t+1). Independent reviews and v3 novelty pending; exceptional integer and varying t open. |
 
 | [Claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exact cubic count two for odd n>=3; extended to all generalized r-leaf claws and instability indices. Reviews and novelty pending. |
-| [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; Critic audit accepts and strengthens (B) to disjoint cycle packing. Two persistent-identity reviews and broader novelty pending. |
+| [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; Critic audit accepts and strengthens (B) to disjoint cycle packing. [Effective-period/full-width packing](tf-cousin-cycle-conjecture/im-results/orbit-period-packing-agent43.md) strengthens both clauses. Two persistent-identity reviews and broader novelty pending. |
 
 | [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |
 | [M4(F2) companion PI degree](m3f2-two-variable-pi/im-results/m4-degree-agent9.md) | Candidate exact companion parameter | Degree 11, analytic S3 identity and exact rank 2047; uniform upper bound n(n+1)/2+1. Prior-art comparison and independent review pending. |
@@ -31,6 +31,8 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | Connected, diameter 4, radius 3, exact Jordan-type eccentricities. P2752 diameter likely prior art; stronger classification pending review. |
 
 | [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, exact whp nearest-target distance formulas and sharp second-order threshold at p=1/2. Reviews and 2026 novelty check pending. |
+
+| [Random TF symmetry edit threshold](random-tf-symmetry-distance/README.md) | Candidate solution | Bychawski 6.5: exponential decay and sharp second-order edit distance; unequal-component threshold also proved. Two reviews and novelty pending. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 
