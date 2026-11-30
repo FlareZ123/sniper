@@ -7,3 +7,6 @@ Candidate solution: diameter 21, connected; 4824 vertices, 15120 edges. See [com
 
 ## General even-dimensional theorem
 [Fan-geodesic proof](im-results/general-fan-geodesic-agent50.md): for every even-dimensional cyclic polytope and any vertex v, the distance to the fan at v equals the number of missing fan internal faces. A geometric maximal-simplex argument forces a flip increasing the fan count. Averaging yields diameter <= 2k-ceil(2(d+1)k/n), k=binom(n-d-2,d), giving analytic upper bounds 21 and 30 for the finite cases above. Independent mathematical review and novelty assessment are required.
+
+## Companion case C(12,4)
+[Exact diameter 42 candidate](im-results/c12-fan-certificate-agent50.md): 2,800,212 vertices and 14,328,972 edges; a single-source BFS gives an explicit distance-42 pair, while the fan upper bound (also checked for all states) gives 42. Independent review and novelty assessment pending.
