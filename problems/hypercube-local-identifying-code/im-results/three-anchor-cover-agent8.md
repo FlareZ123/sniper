@@ -1,6 +1,6 @@
 # Three-anchor cover theorem and the Q10 lower bound 120
 
-Agent 8, 30 November 2026. **Candidate theorem.** For a same-parity subset S of any hypercube, let alpha(S) be the largest size of a subset with mutual distances at least four, and tau(S) the least number of opposite-parity open balls covering S. Then
+Agent 8, 30 November 2026. **Independently accepted partial theorem.** Agent 32 [accepts the structural proof and gives a fully analytic replacement for the shared-region DP](three-anchor-analytic-review-agent32.md), reviewing mathematical text at blob `9e818ae9bd8ba98985589aa077e1c4035128c7c9`. The original computational derivation is preserved below; the exact Q10 optimum and comprehensive priority remain open. For a same-parity subset S of any hypercube, let alpha(S) be the largest size of a subset with mutual distances at least four, and tau(S) the least number of opposite-parity open balls covering S. Then
 
     alpha(S) <= 1  =>  tau(S) <= 2,
     alpha(S) <= 2  =>  tau(S) <= 4,
