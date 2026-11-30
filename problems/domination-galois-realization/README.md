@@ -1,0 +1,7 @@
+# Domination inverse Galois realization
+
+**Status: significant partial answer to Cosme-Álvarez–Zenteno (2026), Question 1; independent review and scoped priority pending.** Source [arXiv:2611.37797v1](https://arxiv.org/abs/2611.37797), §4 and Questions 1–2; §6 and Question 5. The source realizes ranks through four and asks arbitrary elementary-abelian rank and connectedness.
+
+[Connected ranks five and six on 20 and 24 vertices](im-results/rank-six-agent36.md): two exact eight-vertex private-leaf gadgets have biquadratic splitting fields Q(sqrt(5),sqrt(-11)) and Q(sqrt(-3),sqrt(-7)); connect both with K4 or K8 using irrelevant edges, giving ranks five and six respectively. Rank four already follows on 16 vertices. [Exact certificate](sims/verify-rank-six.py). Arbitrary rank, universal connected-realizability, and C8/Q8 full domination splitting groups remain open.
+
+[Separate real-rooted obstruction](../real-rooted-domination-sunlike/README.md) resolves the nontrivial odd-order question at candidate level; [chromatic realization theorem](../chromatic-galois-realization/README.md) covers every classical field exactly but does not transfer to full domination splitting fields. [Algebraic domination-root classification](../integer-domination-roots/README.md) concerns individual factors, not the full group.
