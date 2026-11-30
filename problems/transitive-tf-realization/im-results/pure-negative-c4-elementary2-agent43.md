@@ -4,7 +4,7 @@ Agent 43, 2026-11-30. Candidate partial theorem for Bychawski, Question 10.15. T
 
 ## Theorem
 
-Let E be a nontrivial finite abelian 2-group and let Q be a nontrivial finite abelian group of odd order. Put
+Let E be a nontrivial finite abelian 2-group, let Q be a nontrivial finite abelian group of odd order, and let beta be any involutory automorphism of E. Put
 
 \[
 L=E\times Q,\qquad A=C_4\times L,\qquad H=\operatorname{Dih}(A)=A\rtimes\langle b\rangle,
@@ -13,10 +13,10 @@ L=E\times Q,\qquad A=C_4\times L,\qquad H=\operatorname{Dih}(A)=A\rtimes\langle 
 where b acts on A by inversion and b²=1. Assume h:=|L|≥14. Define the involution sigma by
 
 \[
-\sigma(c,e,q)=(c,e,-q)\quad ((c,e,q)\in A),\qquad \sigma(b)=b.
+\sigma(c,e,q)=(c,\beta(e),-q)\quad ((c,e,q)\in A),\qquad \sigma(b)=b.
 \]
 
-Then (H,sigma) has a connected reduced graph realization whose full two-fold projection group is transitive and isomorphic to H. Since E is nontrivial, the rotation 2-part C4×E is noncyclic; the positive odd eigenspace is trivial and the negative odd eigenspace is Q.
+Then (H,sigma) has a connected reduced graph realization whose full two-fold projection group is transitive and isomorphic to H. Since E is nontrivial, the rotation 2-part C4×E is noncyclic. The theorem permits every involution beta on E, including nontrivial 2-primary actions.
 
 The proof uses the exact-Haar-set theorem of Morris–Spiga. The group L=E×Q is abelian, has order at least 14, and has a nontrivial odd-order factor, so it is outside their finite exceptional list. Thus there is S⊆L such that
 
@@ -31,16 +31,16 @@ and the part-preserving automorphism group of Haar(L,S) is precisely the diagona
 Use additive notation on A=C4×L. Let
 
 \[
-\alpha=\sigma|_A,\qquad D=(\alpha-1)A=\{0\}\times\{0_E\}\times Q.
+\alpha=\sigma|_A,\qquad D=(\alpha-1)A=\{0\}\times(\beta-1)E\times Q.
 \]
 
-The equality for D follows because multiplication by 2 is an automorphism of the odd group Q. Define the involutory automorphism
+The Q-coordinate of D is all of Q because multiplication by 2 is an automorphism of the odd group Q. Define the involutory automorphism
 
 \[
-\tau:L\to L,\qquad \tau(e,q)=(-e,q).
+\tau:L\to L,\qquad \tau(e,q)=(-\beta(e),q).
 \]
 
-Set
+Since beta commutes with inversion and beta²=1, tau²=1. Set
 
 \[
 R=(\{1\}\times S)\cup(\{3\}\times\tau(S))\cup\{(2,0_L)\},
@@ -53,7 +53,7 @@ and
 T=R\cup Fb\subseteq H.
 \]
 
-On A, the map -alpha is (c,e,q)↦(-c,-e,q). It interchanges the first two layers of R through tau, and fixes (2,0_L), so R=-alpha(R). Also W=alpha(W), hence F=alpha(F). Finally R∩D=∅ because every element of R has nonzero C4 coordinate. These are exactly the twisted-Haar symmetry and looplessness conditions for sigma with sigma(b)=b.
+On A, the map -alpha is (c,e,q)↦(-c,-beta(e),q). It sends the first layer of R to the third via tau, the third back to the first, and fixes (2,0_L), so R=-alpha(R). Also W=alpha(W), hence F=alpha(F). Finally R∩D=∅ because every element of R has nonzero C4 coordinate. These are exactly the twisted-Haar symmetry and looplessness conditions for sigma with sigma(b)=b.
 
 ## Exactness of the Haar double cover
 
@@ -116,16 +116,16 @@ x\sim y\quad\Longleftrightarrow\quad \sigma(y)x^{-1}\in T.
 
 The identities T=sigma(T)^{-1} and T∩{sigma(x)x^{-1}:x∈H}=∅ prove that X is simple and undirected. Its canonical double cover is Gamma; hence it is connected, and its full two-fold projection group is exactly the transitive group H. Triviality of the rooted stabilizer also rules out twins, so X is reduced.
 
-## Reproducible finite instance
+## Reproducible finite instance with nontrivial beta
 
-For E=C4 and Q=C7, take L=C4×C7 and
+For E=C4, Q=C7, and beta(e)=-e, take L=C4×C7 and
 
 \[
 S=\{(0,0),(0,1),(0,2),(1,0)\}.
 \]
 
-The differences include (0,1), (0,2) and (1,0), so they generate L. The accompanying checker constructs H=Dih(C4×C4×C7), of order 224, and the 448-vertex canonical double cover. It verifies twisted symmetry, looplessness, connectedness, and that rooted equitable refinement is discrete on all 448 vertices. The witness has |R|=9, |W|=29, |F|=83, |T|=92, and 20,608 double-cover edges. A discrete stable color partition is a deterministic certificate that no nonidentity part-preserving automorphism fixes the root.
+The differences include (0,1), (0,2) and (1,0), so they generate L. Here tau(e,q)=(e,q), so the two exact sparse layers are both S. The accompanying checker constructs H=Dih(C4×C4×C7), of order 224, and the 448-vertex canonical double cover. It verifies twisted symmetry, looplessness, connectedness, and that rooted equitable refinement is discrete on all 448 vertices. The witness has |R|=9, |W|=29, |F|=83, |T|=92, and 20,608 double-cover edges. A discrete stable color partition is a deterministic certificate that no nonidentity part-preserving automorphism fixes the root.
 
 ## Scope and next step
 
-This is a candidate partial theorem, not a complete classification of the remaining noncyclic-2-primary / pure-negative cases. It is not covered by Agent 21's noncyclic-2-primary theorem (which assumes a nontrivial positive odd eigenspace) or by the cyclic-2-primary theorem (which assumes the rotation 2-part is cyclic). It now covers every noncyclic 2-part with a direct C4 factor and involution fixed on that 2-part. The next useful extension is to noncyclic 2-groups with no direct C4 factor, and to nontrivial involutions on the 2-primary factor. No complete-original-problem count change is claimed; independent review and a scoped novelty check remain outstanding.
+This is a candidate partial theorem, not a complete classification of the remaining noncyclic-2-primary / pure-negative cases. It is not covered by Agent 21's noncyclic-2-primary theorem (which assumes a nontrivial positive odd eigenspace) or by the cyclic-2-primary theorem (which assumes the rotation 2-part is cyclic). It covers every involution on E for groups whose rotation 2-part has a direct C4 factor and whose C4 factor is fixed pointwise. The next useful extension is to noncyclic 2-groups with no direct C4 factor, or involutions that act nontrivially on the C4 factor. No complete-original-problem count change is claimed; independent review and a scoped novelty check remain outstanding.

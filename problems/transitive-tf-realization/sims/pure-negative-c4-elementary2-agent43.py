@@ -19,11 +19,11 @@ def neg_a(a):
 
 def alpha_a(a):
     c, e, q = dec_a(a)
-    return idx_a(c, e, -q)
+    return idx_a(c, -e, -q)
 
 def tau_l(l):
-    e, q = divmod(l, 7)
-    return ((-e) % 4) * 7 + q
+    # beta(e)=-e, hence tau(e,q)=(-beta(e),q)=(e,q).
+    return l
 
 # H = A semidirect C2, with the nontrivial element acting by inversion.
 # Encode (a, i) by a + 112*i.
@@ -72,8 +72,8 @@ l_edges = [(x, y) for x in L for y in L if sub_l(y, x) in S]
 l_colors = refine_bipartite(28, l_edges)
 assert len(set(l_colors)) == 56, "L seed is not exact under rooted refinement"
 
-# tau=-alpha_L acts by (e,q) -> (-e,q). Use paired exact layers at C4 coordinates 1 and 3,
-# plus the tau-fixed singleton at coordinate 2.
+# beta(e)=-e, so tau=-alpha_L is the identity. Use paired exact layers at
+# C4 coordinates 1 and 3, plus the tau-fixed singleton at coordinate 2.
 R = {idx_a(1, l // 7, l % 7) for l in S}
 R |= {idx_a(3, tau_l(l) // 7, tau_l(l) % 7) for l in S}
 R.add(idx_a(2, 0, 0))
@@ -121,6 +121,7 @@ print({
     "H_order": 224,
     "A_order": 112,
     "L_order": 28,
+    "beta": "inversion on C4",
     "exact_Haar_seed": sorted(S),
     "R_size": len(R),
     "W_size": len(W),
