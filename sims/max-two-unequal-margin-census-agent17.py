@@ -1,31 +1,24 @@
 #!/usr/bin/env python3
 """Exhaustive checks of the max-two unequal-margin feasibility lemma, n=3,4,5."""
-from itertools import product
 
 
-def exceptional(seq):
-    return sorted(seq) == [0] * (len(seq) - 2) + [2, 2]
-
-
-def is_graphical(seq):
-    n = len(seq)
-    target = tuple(sorted(seq))
-    for mask in range(1 << (n * (n - 1) // 2)):
+def graphical_sequences(n):
+    from itertools import combinations
+    edges = list(combinations(range(n), 2))
+    result = set()
+    for mask in range(1 << len(edges)):
         deg = [0] * n
-        bit = 0
-        for u in range(n):
-            for v in range(u + 1, n):
-                if (mask >> bit) & 1:
-                    deg[u] += 1
-                    deg[v] += 1
-                bit += 1
-        if tuple(sorted(deg)) == target:
-            return True
-    return False
+        for j, (u, v) in enumerate(edges):
+            if (mask >> j) & 1:
+                deg[u] += 1
+                deg[v] += 1
+        result.add(tuple(sorted(deg)))
+    return result
 
 
 for n in (3, 4, 5):
     arcs = [(u, v) for u in range(n) for v in range(n) if u != v]
+    graphical = graphical_sequences(n)
     checked = bad_rows = bad_cols = both_bad = 0
     for bits in range(1 << len(arcs)):
         row = [0] * n
@@ -39,14 +32,12 @@ for n in (3, 4, 5):
         if max(row) > 2 or max(col) > 2 or sum(row) % 2:
             continue
         checked += 1
-        row_bad = not is_graphical(row)
-        col_bad = not is_graphical(col)
-        assert row_bad == exceptional(row)
-        assert col_bad == exceptional(col)
-        if row_bad:
-            bad_rows += 1
-        if col_bad:
-            bad_cols += 1
+        row_bad = tuple(sorted(row)) not in graphical
+        col_bad = tuple(sorted(col)) not in graphical
+        assert row_bad == (tuple(sorted(row)) == (0,) * (n - 2) + (2, 2))
+        assert col_bad == (tuple(sorted(col)) == (0,) * (n - 2) + (2, 2))
+        bad_rows += row_bad
+        bad_cols += col_bad
         if row_bad and col_bad:
             both_bad += 1
             X = {u for u, d in enumerate(row) if d}
