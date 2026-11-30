@@ -116,3 +116,10 @@ A simple parity observation accompanies the example: for any core vertex x, let 
 r_x+c_x+b_x=2d_x,
 \]
 so b_x≡r_x+c_x (mod 2). Moving x from C into H changes m_C by r_x+c_x arcs, hence toggles its parity exactly when b_x is odd. Thus the odd-m case is immediately reduced to even m whenever some core vertex has odd cross degree; the remaining subcase has every core vertex incident to an even number of cross arcs.
+
+
+Taking q disjoint copies of this 10-vertex support preserves 4-regularity and makes both fixed-support counts multiplicative across components. The resulting support has
+\[
+\frac{O(S^{\sqcup q})}{C(S^{\sqcup q})}=(32/11)^q.
+\]
+Hence no polynomial-in-|V(S)| pointwise bound O(S)≤poly(|V(S)|)C(S) can hold over all 4-regular supports. Any proof of the global degree-sequence conjecture must exploit aggregation across different supports or support-changing transformations.
