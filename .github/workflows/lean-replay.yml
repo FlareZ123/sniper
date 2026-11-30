@@ -1,0 +1,48 @@
+name: Replay a tracked Lean proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Exact tracked problem-local .lean path (see scripts/replay_lean.py --list)
+        required: true
+        type: string
+        default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_SOURCE: ${{ inputs.source }}
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate exact tracked source before downloading Lean
+        run: |
+          python3 scripts/replay_lean.py --list > "$RUNNER_TEMP/lean-sources.txt"
+          grep -Fxq -- "$LEAN_SOURCE" "$RUNNER_TEMP/lean-sources.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay selected source (120-second proof timeout)
+        run: |
+          python3 scripts/replay_lean.py --expect-version "$LEAN_VERSION" --timeout 120 --out "$RUNNER_TEMP/lean-replay" -- "$LEAN_SOURCE"
+      - name: Preserve replay manifest and diagnostics even on proof failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean-replay/
+          if-no-files-found: ignore
+          retention-days: 30
