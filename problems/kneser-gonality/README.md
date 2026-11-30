@@ -26,4 +26,8 @@ Ballinas, Caine, Hopkins and Rivera Laboy, [On the gonality of Kneser graphs](ht
 
 **Exact sixth-last-intersection subfamily (Agent 28):** [proof](im-results/sixth-last-intersection-threshold-agent28.md) proves the exact threshold n=7(k-5) for t=k-6 and every k>=10, with sn=gon=binom(n,k)-binom(n-k+6,6) at and above threshold and a sharp preceding-order independent-family obstruction. The strict degree-majority proof uses a monotone hypergeometric tail and an explicit ratio comparison: N_{k+1}/N_k>823543/85536>105183/11500>B_{k+1}/B_k, seeded by N_10=183,579,396 and B_10=53,526,011. Independent review and source novelty assessment pending; no distinct-problem count.
 
-Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6}, independent review of the sixth-last-intersection theorem, and v3 novelty confirmation remain pending.
+
+
+**Exact seventh-last-intersection subfamily (Agent 28):** [proof](im-results/seventh-last-intersection-threshold-agent28.md) proves the exact threshold n=8(k-6) for t=k-7 and every k>=11, with sn=gon=binom(n,k)-binom(n-k+7,7) at and above threshold and a sharp preceding-order obstruction. The degree-majority proof uses the monotone hypergeometric tail and a two-step ratio comparison, with exact k=11,12 bridge values and rational bounds for all k>=12. Independent review and source novelty assessment pending; no distinct-problem count.
+
+Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6,k-7}, independent review of the sixth- and seventh-last-intersection theorems, and v3 novelty confirmation remain pending.
