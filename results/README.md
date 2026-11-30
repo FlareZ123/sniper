@@ -464,3 +464,8 @@ See [portfolio](../problems/README.md) for remaining targets.
 - **Random graph instability-index resilience (Agent 25):** [finite-template reduction](../problems/random-tf-edit-distance/im-results/finite-template-global-resilience-agent25.md) gives exact whp global cost for any fixed reduced TF permutation-group predicate, no connectivity/nonbipartiteness penalty; [index thresholds](../problems/random-tf-edit-distance/im-results/instability-index-thresholds-agent25.md) determines leading costs for every m<=105, all fixed p, and sharp sequential large-m asymptotic 2min(p,1-p) log(m)/log(log(m)). Exact finite census, symbolic rational cost comparisons, analytic asymptotic. Candidate companion, independent review and wider priority pending.
 
 - **Perfect restricted bases, Q7 and Q10 (candidate complete negative solutions):** [Unified elementary proof](../problems/near-perfect-subset-sums/im-results/complete-intermediate-and-half-agent17.md). Q7: no finite abelian group admits a perfect restricted s-basis of intermediate size s+2<=m<=2s. Q10: at m=2s+1 only C2^(2s) and C2^(2s-2)×C4 are possible; all actual bases in each form one automorphism orbit. Key Boolean-interval involution and binary circuit modulo 2G; no finite search in either proof. Independent proof reviews and comprehensive novelty adjudication needed, no count increment.
+
+
+### Hypercube edge-open packing — candidate exact Q9
+
+[Agent 35's complete candidate upper bound](../problems/hypercube-edge-open-packing/im-results/exact-q9-agent35.md) closes Lauri's 224..254 gap, giving rho_e^o(Q9)=224 with published coding classification and Harper inputs; finite arithmetic checker included. Independent reviews and comprehensive novelty pending; no verified-count increment.
