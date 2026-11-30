@@ -80,6 +80,10 @@ The prescribed source index j_i=d_i+e[r_i] has successive gaps at least floor(q/
 
 For prior circular cases, prescribe t[floor(iq/p)] from the desired s[i] by subtracting h(0)[iq mod p]; gaps are >=19 when q>=19p. This proves the existential classification, and a stronger cofinite-in-q positive result for each allowed p. For excluded p the finite obstruction rules out every q. The full two-parameter Question 34, including smaller q for allowed p, is not solved.
 
+## New large-pair theorem for the original residue-zero problem
+
+[Agent 16's large-pair threshold](im-results/large-pair-threshold-agent16.md) proves positivity for every coprime pair with min(p,q)>=51 and max(p,q)>=72, reducing the source's 331/364 thresholds and covering 582181 additional pairs outside its stated sufficient conditions. A fourteen-choice variable-length morphism and overshoot-controlled exact reachability certificate extend arbitrary adjacent-compatible prescriptions on the union of two progressions and construct compatible square-free subsequences. [C++ certificate](im-results/large-pair-threshold-agent16.cpp). This does not impose square-freeness on every residue and does not settle (5,8). Independent review and novelty pending.
+
 ## Original (5,8) case: separate from the all-residue theorem
 
 The all-residue obstruction for p=5 or p=8 does **not** settle the weaker original pair (5,8), which constrains only residue zero for each. A direct exact prefix search quickly found length 300 and reached length 1280 before a 15-second cutoff; no finite obstruction proved. An attempted circular morphism of length 40k, with both decimated morphisms themselves universally square-free, has no candidate for k=1..7. This is a restricted route only; it does not rule out noncircular, sliding-block, or larger-source constructions. A follow-up should focus on the (5,8) pair or small q in Question 34 rather than rerunning the now-settled single-modulus enumeration.
