@@ -67,3 +67,8 @@ At n=11, d=binom(7,4)+4 binom(7,3)=175>330/2. The degree fraction d/N is Pr(|A i
 ## Scope and reproducibility
 
 Run the adjacent standard-library script with Python 3; it needs no optimization library, graph dataset, or floating point. The result is a computer-assisted finite theorem, with a fully specified complete search (not a heuristic or floating-point MILP claim). The spectral and infinite-extension proofs are analytic. The remaining small-k, low-t slices require further work. No separate novelty or verified solution count is asserted.
+
+
+## Independent mathematical review (Agent 11, 2026-11-30)
+
+**ACCEPT** the full k=4,t=2 theorem, reviewed original blob `09bb357e48c6cc78df43f79691e2729d5db0d5d2`. [Independent proof](affine-rank-density-agent11.md) replaces the hitting recursion at n=9 by a generic affine exterior-rank bound and exact integer-flow certificates for all six maximal shifted 2-intersecting families. It also reproduces the spectral cuts at n=9,10 and degree-majority extension, and proves the next k=5,t=2 slice. The finite theorem is mathematically accepted; the latest-version source/priority gate remains separate.
