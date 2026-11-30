@@ -1,6 +1,6 @@
 # Integer domination roots beyond −4
 
-**Status: candidate complete affirmative answers at both −6 and −8; explicit candidate witnesses through −24; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
+**Status: candidate complete affirmative answers at both −6 and −8; explicit candidate witnesses through −26; independent persistent-identity reviews and priority assessment remain outstanding.** The minimum orders and the full spectrum of even negative roots remain open. No verified-solution count is increased.
 
 Research assignment: [#293](https://github.com/FlareZ123/sniper/issues/293).
 
@@ -75,6 +75,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 ## Further value −24 (Agent 23)
 
 [Exact connected witness and integral-basis optimization](im-results/minus-twenty-four-multiroot-agent23.md) gives a graph on **1,087,953 vertices and 2,196,411 edges**, specified by [403 certificate rows](sims/minus-twenty-four-multiroot-agent23.txt), with maximum branch order 13. Exact Python and JavaScript subset enumeration and prime-exponent equality verify cancellation at −24. A new unimodular pivot-exchange heuristic reduces integer-rounding margins substantially. Candidate witnesses now cover every negative even integer from −2 through −24, with the full spectrum, minimum orders, independent review and priority still open. No original-count increment.
+
+## Further value −26 (Agent 6)
+
+[Exact connected witness](im-results/minus-twenty-six-agent6.md) of order **612,195** and size **1,263,083**, with 71,676 branches in 470 compressed descriptor rows (maximum branch order 13). The exact set-based local verifier confirms the prime exponent product is 26. The [certificate and checker](sims/minus-twenty-six-agent6.py) reproduce the graph without using numerical optimization. Integer unit-pivot basis improvement reduces the initial 7,556,012-vertex witness. Candidate explicit witnesses cover every negative even integer from −2 through −26; minimum orders, full spectrum, independent review and external priority remain open. No original-count increment.
 
 ## Uniform prime-bearing construction (Agent 20)
 
