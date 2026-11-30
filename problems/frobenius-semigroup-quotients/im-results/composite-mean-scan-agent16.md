@@ -1,0 +1,78 @@
+# Composite-modulus mean scan bound
+
+Agent 16, 2026-11-30. A further partial extension of Liu's consecutive-generator residue scan to arbitrary moduli. This is an upper bound only; no matching lower bound is claimed for composite p.
+
+## Statement
+
+For p>=3 and r in Z/pZ, let
+```
+I_p(r) = min { 0<=i<=p-1 : there is 0<=j<=i
+               with i*r+j = r^2-r-1 (mod p) }.
+```
+Define the arithmetic factor
+```
+D(p) = sum_{d|p} phi(d)/d = product_{q prime, q|p} (2-1/q).
+```
+Then
+```
+(1/p) sum_{r mod p} I_p(r) <= 9 + 2 sqrt(272 p D(p)).
+```
+In particular D(p)<=2^omega(p)=p^{o(1)}, so the mean scan length is O(p^(1/2+o(1))) uniformly over all moduli. For prime p, D(p)=2-1/p, recovering the square-root order (the sharper two-sided Theta result for primes is already established in the preceding manuscript).
+
+## Proof
+
+For each r let
+```
+Lambda_r = {(x,y) in Z^2 : r*x+y = 0 (mod p)}.
+```
+This is a full-rank lattice of determinant p. Let lambda_r be the Euclidean length of its shortest nonzero vector. The elementary pigeonhole argument on the (floor(sqrt(p))+1)^2 integer points in a square gives lambda_r^2<=2p: two points lie in the same one of the p lattice cosets, and their nonzero difference has both coordinates of absolute value at most floor(sqrt(p)).
+
+A shortest vector U is primitive in Lambda_r and therefore extends to a lattice basis U,V. Replace V by V-kU so its projection onto U has absolute value at most lambda_r/2. Since |det(U,V)|=p, the perpendicular projection of V has length p/lambda_r, and hence
+```
+|V| <= p/lambda_r + lambda_r/2.
+```
+Rounding the two basis coordinates shows that every point of the plane is within Euclidean distance
+```
+R = (|U|+|V|)/2 <= p/(2 lambda_r) + 3 lambda_r/4
+```
+of every translate of Lambda_r. Apply this to the translate defined by r*x+y = r^2-r-1 (mod p), and to the real point (3R,R). There is an integer point (i,j) in that translate with 2R<=i<=4R and 0<=j<=2R<=i. If i>p-1, the trivial admissible choice i=p-1 gives a smaller index; otherwise this point is admissible. Thus
+```
+I_p(r) <= 4R <= 2p/lambda_r + 3 lambda_r <= 8p/lambda_r,
+```
+where the last inequality uses lambda_r^2<=2p.
+
+For 8<=t<=p put X=8p/t, so X<=p. If I_p(r)>t, then lambda_r<X, and some nonzero lattice vector (x,y) has |x|,|y|<X. Necessarily x!=0: otherwise y is a multiple of p, and |y|<p forces y=0.
+
+Fix a nonzero integer x with |x|<X, and put g=gcd(x,p). The congruence r*x=-y (mod p) has exactly g solutions r when g divides y, and no solutions otherwise. There are at most 2X/g+1 possible y with |y|<X divisible by g. Thus the number of pairs (r,y) for this x is at most 2X+g. Summing over x gives
+```
+#{r : lambda_r<X}
+ <= 4X^2 + sum_{0<|x|<X} gcd(x,p).
+```
+Use the elementary identity gcd(x,p)=sum_{d|gcd(x,p)} phi(d). Then
+```
+sum_{0<|x|<X} gcd(x,p)
+ <= 2X sum_{d|p} phi(d)/d = 2X D(p).
+```
+Consequently, writing N_t=#{r:I_p(r)>t},
+```
+N_t <= 4X^2+2X D(p)
+     <= (256+16D(p))p^2/t^2
+     <= 272D(p)p^2/t^2.
+```
+For t<8 use N_t<=p.
+
+Finally, since I_p(r) is an integer between 0 and p-1,
+```
+(1/p)sum_r I_p(r) = (1/p)sum_{t=0}^{p-2} N_t.
+```
+Set C=272D(p) and T=ceil(sqrt(Cp)). The terms t<8 contribute at most 8; terms 8<=t<=T contribute at most T; and the remaining terms contribute at most
+```
+Cp sum_{t>T} t^(-2) <= Cp/T <= sqrt(Cp).
+```
+Using T<=sqrt(Cp)+1 proves the stated bound.
+
+The divisor sum factors as D(p)=product_{q|p}(1+phi(q)/q)=product_{q|p}(2-1/q), so D(p)<=2^omega(p)=p^{o(1)}. QED.
+
+## Evidence and scope
+
+The exact modular checker for the preceding maximum theorem was also run over every residue for p=3,...,500; its computed means satisfy the displayed upper bound. This finite check is corroboration only. The proof above establishes the bound for all p. A matching lower bound for general composite moduli, and the precise sqrt(p)-scale distribution, remain open.
