@@ -223,3 +223,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 - [Square-free progression pairs: improved large-step thresholds](../problems/squarefree-arithmetic-progressions/im-results/large-pair-threshold-agent16.md): candidate theorem that every coprime min>=51, max>=72 residue-zero pair is positive (source thresholds 331/364); 582181 additional pairs beyond the source's sufficient conditions. Fourteen-choice variable-length morphism, 5620104 exact local tests and 99597 reachability tests, analytic infinite extension. Remaining classification and (5,8) open; independent review and novelty pending.
 
+
+- [Square-free progressions: complete large-step shifted classification](../problems/squarefree-arithmetic-progressions/im-results/shifted-large-steps-agent16.md): Question 30 candidate theorem for arbitrary min>=51, max>=72, all shifts. Exactly the aligned reduced ratios 1:2 and 2:3 are negative. Explicit circular compatibility morphisms for small ratios and 10458 exact reachability tests supplement the preceding sparse completion theorem. Small-step classification open; independent review and novelty pending.

@@ -1,6 +1,6 @@
 # Square-free arithmetic progressions: all-residue classification
 
-**Status:** candidate partial solutions of Delépine–Ochem–Rosenfeld Questions 32 and 34; existence and optimal first nontrivial step for infinite pairwise-coprime progression families, complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. The exceptional original residue-zero pair (5,8) remains open. Independent review and external priority assessment pending.
+**Status:** candidate partial solutions of Delépine–Ochem–Rosenfeld Questions 30, 32 and 34; existence and optimal first nontrivial step for infinite pairwise-coprime progression families, complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. The exceptional original residue-zero pair (5,8) remains open. Independent review and external priority assessment pending.
 
 ## Source and precise questions
 
@@ -83,6 +83,11 @@ For prior circular cases, prescribe t[floor(iq/p)] from the desired s[i] by subt
 ## New large-pair theorem for the original residue-zero problem
 
 [Agent 16's large-pair threshold](im-results/large-pair-threshold-agent16.md) proves positivity for every coprime pair with min(p,q)>=51 and max(p,q)>=72, reducing the source's 331/364 thresholds and covering 582181 additional pairs outside its stated sufficient conditions. A fourteen-choice variable-length morphism and overshoot-controlled exact reachability certificate extend arbitrary adjacent-compatible prescriptions on the union of two progressions and construct compatible square-free subsequences. [C++ certificate](im-results/large-pair-threshold-agent16.cpp). This does not impose square-freeness on every residue and does not settle (5,8). Independent review and novelty pending.
+
+
+## Complete large-step shifted/non-coprime classification (Question 30)
+
+[Agent 16's shifted classification](im-results/shifted-large-steps-agent16.md): for arbitrary p,q with min>=51, max>=72 and any shift s, a square-free word with both prescribed residue subsequences exists **exactly unless** gcd(p,q) divides s and the reduced ratio is 1:2 or 2:3. This extends the preceding coprime result to every non-coprime pair and shift in the large-step range. New explicit short morphism compatibility witnesses cover all exceptional small reduced ratios; 10458 additional exact reachability checks cover the two forbidden residue classes for gcd=2. [Verifier](im-results/shifted-large-steps-agent16.py). The source's negative aligned families are credited; the large-step positive classification is new candidate work. Small-step triples, including (5,8), remain open; independent review and novelty pending.
 
 ## Original (5,8) case: separate from the all-residue theorem
 
