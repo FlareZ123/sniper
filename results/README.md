@@ -252,9 +252,9 @@ Full proof and independent-review ledger; use this for detailed records of inter
 
 Detailed candidate manuscripts, independent-review evidence and unresolved verification obligations; a candidate is not a verified solution.
 
-## Frobenius quotient residue scan: composite-modulus mean upper bound
+## Frobenius quotient residue scan: composite-modulus mean exponent
 
-[Composite mean-scan theorem](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md) proves the uniform average bound 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p}phi(d)/d<=tau(p)=p^{o(1)}, hence O(p^(1/2+o(1))) for every modulus. It extends the prime square-root upper bound; no matching lower bound is claimed for composite p. Analytic lattice-covering and divisor-sum proof; exact checks through p=500 are corroborative only. No original-problem count increment.
+[Composite mean-scan theorem](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md) proves an explicit upper bound 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p}phi(d)/d<=tau(p), and a lower bound sqrt(p)/(256*8^omega(p)*tau(p)) for all sufficiently large p. Since tau(p),8^omega(p)=p^{o(1)}, the average scan index is p^(1/2+o(1)) along all moduli. The upper proof uses lattice covering and divisor-weighted congruence counts; the lower proof uses prime-power quadratic-root bounds and a divisor sum. Exact rational checks through p=500 are corroborative only. No original-problem count increment.
 
 ## Frobenius quotient residue scan: sharp maximum for every modulus
 
