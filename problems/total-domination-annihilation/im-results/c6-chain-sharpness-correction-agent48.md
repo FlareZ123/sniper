@@ -68,7 +68,7 @@ Close every one of these paths by adding an edge from its root to its leaf, obta
 [
 \gamma_t(H_r)=a(H_r)+1.
 ]
-More explicitly, (n(H_r)=14+7r), (m(H_r)=15+8r), and its degree-two vertices number (11+6r), so
+More explicitly, (n(H_r)=14+7r), (m(H_r)=15+8r), and it has at least (11+6r) degree-two vertices (exactly (12) when (r=0)), so
 [
 a(H_r)=\left\lfloor\frac{m(H_r)}2\right\rfloor=7+4r,
 \qquad
