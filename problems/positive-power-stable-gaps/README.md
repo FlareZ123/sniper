@@ -1,6 +1,6 @@
 # Stable exceptions in generalized positive-power Waring problems
 
-**Status: candidate complete proof of Conjecture 9.3 and complete disproof of Conjecture 10.18; analytic growth rate; exact exponents 9–15 and 17. Independent review and broader novelty assessment pending.** Prime-minus-one stable-gap asymptotics and limsup proved (candidate); multiplicative stabilization asymptotic, the full stable-gap ratio limit and uniqueness for every exponent remain unresolved.
+**Status: candidate complete proof of Conjecture 9.3 and complete disproof of Conjecture 10.18; analytic growth rate; exact exponents 9–20. Independent review and broader novelty assessment pending.** Prime-minus-one stable-gap asymptotics and limsup proved (candidate); multiplicative stabilization asymptotic, the full stable-gap ratio limit and uniqueness for every exponent remain unresolved.
 
 ## Original questions
 
@@ -19,5 +19,9 @@ Neighboring conjectures 10.1 and 10.2 (symmetry at powers of two), 10.4 (parity)
 - [Exact tenth-power theorem](im-results/tenth-power-exact-agent24.md): g(1,10)=1130, largest stable gap 259379677393, stable gap count 129689838697, and unique last unstable offset 259384920268. Modular decomposition at 11, exact low-coin DP and interval extension, Waring g(10)=1079 bridge for all large offsets. [Standalone certificate](sims/cert10.cpp) passed. This is a new candidate exact sequence value, not a full resolution of Conjecture 10.6 or Question 10.19.
 
 - [Prime-minus-one stable-gap asymptotic and simultaneous forced-prime gluing](im-results/prime-gluing-asymptotics-agent24.md): exact core formulas for all k; F_(p-1)=(p-1)(p^(p-1)-1)+O(p^(p-2)), G_(p-1)=(p-1)(p^(p-1)-2)/2+O(p^(p-2)), hence ratio tends to 2 at rate O(p^-2) along primes p and limsup over all k is 2. Faster exponential convergence for p=3 mod 4. [Apéry checks](sims/prime-gluing-check-agent24.py) passed k=2..16. Full Conj. 10.3 remains open; independent review and novelty pending.
+
+- [Exact stabilization lengths at k=16,18,19,20](im-results/exact-16-18-19-20-agent24.md): 66332,264148,644434,1052433 respectively, each unique extremal. Forced-prime normalization, residue-envelope dominance pruning, global interval ascent and Bennett bridge. [C++](sims/residue-envelope-normalized-agent24.cpp), [bridge](sims/normalized-envelope-bridge-agent24.py). Together the new values cover all k=13..20.
+- [Sublinear generator cutoff and stronger gap asymptotics](im-results/small-base-cutoff-agent24.md): exact small-base gcd product for N(m)>k; cutoff O(sqrt(k log k)) for odd exponents and sparse forced-prime exceptions for even exponents. Ratio convergence to 2 when a forced prime exceeds (2+epsilon)m; superexponentially small defect on k=p-1. [Checker](sims/small-base-cutoff-agent24.py) passed all k=2..2000.
+- [Three-generator gap geometry](im-results/three-generator-shape-agent24.md): explicit L-shaped Apéry diagram, exact defect formula and delta/T<=1/9. Asymptotic F/G>=9/5-o(1) for gcd(P2,P3,P5)=1; ratio tends to 2 when the least gcd-one prime cutoff is a fixed q>=7. [Checker](sims/three-generator-shape-agent24.py) computes 429 exponents through k=1000 and compares random small triples. No full ratio limit proof.
 
 Dated targeted literature search 2026-11-30 for the paper, conjecture, stabilization and asymptotics, and the values 2160 and 1215, did not locate these results. Broader novelty review and independent mathematical review remain necessary. No verified-problem count increment.
