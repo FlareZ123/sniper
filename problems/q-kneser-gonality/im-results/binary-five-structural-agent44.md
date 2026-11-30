@@ -41,6 +41,15 @@ An equivalent quotient formulation may be more useful for classification. Fix a 
 
 Thus every triple spans either a hyperplane or all of V/U_a. For complementary triples E,F, at most one of W_E,W_F is a hyperplane; if one is a hyperplane, the other spans all 13 dimensions. The binary endpoint would therefore induce, for each a, a six-member family of pairwise disjoint 5-spaces in F_2^13, every four of which span, with this complementary-triple restriction. This quotient configuration is another necessary condition; no classification or contradiction is claimed.
 
+
+## Global restriction on the 35 four-centre spans
+
+For a four-set I of centre indices, let r(I)=dim S_I. The 175 conditions force r(I) to be either 17 or 18. Indeed, choose a in I, put E=I\\{a} and F=[7]\\I. Triple directness gives dim S_E=dim S_F=15 and dim U_a=5, so both T_{a,E}=U_a∩S_E and T_{a,F}=U_a∩S_F have dimension at least 2. The 1+3+3 condition makes them disjoint, hence dim T_{a,E}<=3. Since S_I=U_a+S_E, r(I)=20-dim T_{a,E} is 17 or 18.
+
+Call I deficient when r(I)=17. If deficient four-sets I,J met in exactly one index a, their complementary triples E=[7]\\I and F=[7]\\J would partition the other six indices. Deficiency gives dim T_{a,E}=dim T_{a,F}=3, while the 1+3+3 condition requires these two subspaces of U_a to be disjoint. Two 3-spaces cannot be disjoint in a 5-space. Thus no two deficient four-sets meet in exactly one index. Since any two 4-subsets of [7] meet, the complements of the deficient four-sets form an intersecting family of 3-subsets of [7]. By the Erdős–Ko–Rado theorem, there are at most \(\binom{6}{2}=15\) such sets.
+
+Therefore at most 15 of the 35 four-centre spans can have dimension 17, and at least 20 must have dimension 18. If equality 15 occurs, the equality case of Erdős–Ko–Rado (7>2·3) says that all complementary triples contain one fixed index a; equivalently, the 15 deficient four-sets are exactly the four-sets avoiding a. This is a global necessary restriction, not a contradiction: the existing cyclic near-code has all 35 spans of dimension 18.
+
 These are necessary local incidence constraints, not a construction or nonexistence proof.
 
 ## Obstruction to uniform direct-sum constructions, binary field
