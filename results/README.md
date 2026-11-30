@@ -354,7 +354,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Generalized q-Kneser odd-k matching frontier
 
-[High-fiber field-perturbation obstruction (Agent 20)](../problems/q-kneser-gonality/im-results/high-fiber-field-perturbation-agent20.md) proves in every odd dimension k=2h+1>=5 and every field that any fixed correction image Z for field-perturbed isolates satisfies dim(S_0+Z)>=k−1, and a common kernel C satisfies dim(E_0 intersect C)<=1. Thus rank-one models are excluded for k>=7 with arbitrary paired cores and no completion assumption. Boundary affine holes explicitly constrained. The separate [dense partial trace rigidity theorem](../problems/q-kneser-gonality/im-results/dense-rank-one-isolates-agent20.md) remains useful beyond matching; reviews pending.
+[High/low-fiber field-perturbation obstruction (Agent 20)](../problems/q-kneser-gonality/im-results/high-fiber-field-perturbation-agent20.md) proves for all odd k=2h+1>=5 and every q that a fixed correction image Z for field-perturbed isolates requires dim Z>=h and dim(S_0+Z)>=k−1; dual kernel C requires codim C>=h and dim(E_0 intersect C)<=1. High-fiber projection determines boundary affine holes, and low fibers exclude minimum rank h−1 by rank-one bilinear rigidity (q>2) and binary Grassmann-clique obstruction. No assumed completion or parameter additivity. All rank-one models excluded; unrestricted matching open. [Dense partial trace rigidity](../problems/q-kneser-gonality/im-results/dense-rank-one-isolates-agent20.md) remains useful beyond matching; reviews pending.
 
 See the [partial catalog](partial-results.md) · [problem evidence](../problems/q-kneser-gonality/im-results/binary-one-high-matching-dho-reduction-agent42.md).
 
