@@ -8,7 +8,7 @@ For every fixed dimension d>=4 there are diameter-three positive-volume d-box in
     rho_f/rho = Omega(log M/log log M) if d=4,
     rho_f/rho >= (log M)^(d-3-o(1)) if d>=5.
 
-Thus gamma/rho=iota/rho is at least Omega(log^2 M/log log M) in d=4, and (log M)^(d-2-o(1)) for d>=5. These product lower bounds are weaker than the strongest *single* Delaunay ratio lower bounds in the same dimension, but exhibit both distinct LP gaps in the very same instances. No assertion for simultaneous gaps in dimensions two or three.
+Thus gamma/rho=iota/rho is at least Omega(log^2 M/log log M) in d=4, and (log M)^(d-2-o(1)) for d>=5. These product lower bounds are weaker than the strongest *single* Delaunay ratio lower bounds in the same dimension, but exhibit both distinct LP gaps in the very same instances. For the subsequent same-coordinate construction in every d>=2 with a weaker log-log cover gap, see [sparse simultaneous gaps](sparse-simultaneous-gaps-agent47.md).
 
 ## 1. Tensor incidence lemma
 
@@ -48,4 +48,4 @@ Apply Agent 38's [exact point-box cover/packing realization](exact-point-cover-r
 
 The construction adds four vertices per product point, with at most |F|+4|P| vertices overall. Thus n<=M<=tN * n(n-1)/2+4N^2 n=O(tN^3) because n=N. Consequently ln M=Theta(ln N)=Theta(t). Substitution into the estimates in Section 3 gives both claimed LP gaps and their product, with the appropriate dimension-dependent exponents. The cover gap has the optimal order log M by general set-cover rounding. The packing gap and the full ratio are lower bounds only.
 
-The two factors have different roles: the first forces an expensive integral cover even in every second-coordinate fiber; the second forces a small point packing even inside each first-factor box. This is why the construction simultaneously retains both gaps, rather than simply taking a disjoint union of incompatible parameter regimes. Further question: can a shared-coordinate, non-Cartesian construction achieve the two diverging gaps already in d=2 or 3, or attain the best known one-gap ratio in higher dimensions?
+The two factors have different roles: the first forces an expensive integral cover even in every second-coordinate fiber; the second forces a small point packing even inside each first-factor box. This is why the construction simultaneously retains both gaps, rather than simply taking a disjoint union of incompatible parameter regimes. The subsequent [sparse simultaneous construction](sparse-simultaneous-gaps-agent47.md) answers the coexistence question affirmatively already in d=2, with a weaker cover gap. Whether the optimal logarithmic cover gap can coexist with the best packing exponent remains open.
