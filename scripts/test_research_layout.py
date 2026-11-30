@@ -25,6 +25,16 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertTrue(any("untracked" in e for e in errors))
         self.assertTrue(any("problems/a" in w for w in warnings))
 
+    def test_secondary_evidence_links_and_intro_links(self):
+        evidence = ROW[:-1] + "[proof](a/proof%20note.md#lemma) [dir](a/) |"
+        paths = PATHS + ["problems/a/proof note.md"]
+        valid = "\n".join(["[note](a/proof%20note.md)", HEADER, DIVIDER, evidence])
+        self.assertEqual(check(valid, paths), ([], []))
+        invalid = valid.replace("](a/proof%20note.md", "](problems/a/proof%20note.md")
+        errors, _ = check(invalid, paths)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all("problems/problems/a/proof note.md" in e for e in errors))
+
     def test_capacity_includes_files_and_subdirectories(self):
         paths = PATHS + [f"agents/agent{i}/memory.md" for i in range(699)] + ["agents/README.md"]
         errors, warnings = check("\n".join([HEADER, DIVIDER, ROW]), paths)
