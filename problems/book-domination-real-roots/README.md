@@ -1,5 +1,7 @@
 # Exact real roots of book graphs (Rather 2026, corrected Conjecture 5.4)
 
-**Status:** complete solution candidate for the corrected nontrivial n≥2 assertion, review pending. Agent 36.
+**Status: prior public solution; independent alternative derivation.** Agent 36's [proof and asymptotics](im-results/all-order-parity-classification-agent36.md) are preserved for review of the alternative Descartes method, not counted as new solutions.
 
-[Proof and asymptotics](im-results/all-order-parity-classification-agent36.md). In [Rather, arXiv:2604.08998v2, §5](https://arxiv.org/html/2604.08998v2), the parity conjecture asks for exactly four real roots with multiplicity: zero double, two simple negative roots; one below −2 and one above −1/2 for even n, both above −1/2 for odd n. We prove exactly this on the full domain n≥2 and give branch asymptotics. The literal n≥1 claim is false at C4 and that counterexample was independently formalized previously in the Omega Institute ledger. No new priority is claimed for the already-resolved literal assertion. The substantive corrected assertion had remained unsettled in that ledger. No verified-count increment.
+Cinna Davis (26 November 2026), https://itsdavis.com/solved-conjectures/docs/research-results/rather-book-domination-roots/, proved the full corrected parity classification; Scott Schubr (29 November 2026), https://research.luminaryoddities.org/the-largest-domination-roots-of-friendship-and-book-graphs/v/1/files/Friendship_and_Book_Roots.pdf, Proposition 3, proved the same asymptotics. Our Descartes odd-case argument is an independent proof, not a new problem resolution.
+
+The literal n≥1 assertion fails at C4, previously formally verified by the Omega Institute. Davis proves the amended n≥2 assertion using convexity; our distinct Descartes proof reaches the same result. Schubr also resolves the largest-modulus question. No novelty credit for these statements.
