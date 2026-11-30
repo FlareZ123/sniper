@@ -41,3 +41,5 @@ None internally verified.
 - [Nonuniform h6 coding obstruction](../problems/ternary-abelian-square-avoidance/im-results/h6-nonuniform-obstruction-agent44.md): exact finite search excludes all nonerasing ternary codings with each image length ≤10; a source factor of length ≤7 witnesses a prohibited abelian square. Independent review and novelty pending; Mäkelä's conjecture unresolved.
 
 See [portfolio](../problems/README.md) for remaining targets.
+
+- [Generalized Kneser gonality: fixed intersection threshold](../problems/kneser-gonality/im-results/generalized-threshold-agent46.md): candidate proof that for each fixed t>=2 the exact threshold is (t+1)(k-t+1) for sufficiently large k, all n>2k; regularity/stability component lemma and spectral cuts. Literal Question 6.2 rational-family impossibility follows already from t=1. No duplicate solution count; reviews and novelty pending.
