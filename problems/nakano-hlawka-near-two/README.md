@@ -9,3 +9,7 @@ Source: Seokbin Lee, arXiv:2610.23785v2 (2026), Conjecture 6.6, accessed 2026-11
 The theorem is distinct from [Marinescu–Niculescu Problem 1](../hornich-hlawka-near-two/README.md), concerning constant exponents above 2. Neither candidate is counted as internally verified until the specified reviews and novelty obligations are met.
 
 Review targets: check line-integral and singular-coordinate conventions, the small-weight estimate, rectangle-integral absorption in Section 6, and the precise literature statement. The absolute interval is presently existential.
+
+## Stronger two-sided Hilbert-valued theorem
+
+[Complete candidate proof](im-results/two-sided-hilbert-block-stability-agent7.md), commit `1b7859f2d53d470b42f226905c58e012e887788a`: there is an absolute epsilon>0 such that arbitrary real or complex Hilbert-valued Luxemburg norms with measurable exponents in [2-epsilon,2+epsilon] satisfy Hlawka, on arbitrary measure spaces. Seven-block conic sampling reduces strict violations to at most seven real three-dimensional blocks. Clipped relative matrix errors in the local Jensen estimate and a positive-semidefinite clipping/absorption estimate for mixed-sign Hessian singularities handle two-sided exponent bands. All sum-of-derivatives Sobolev norms inherit the positive region. This is a stronger candidate theorem, not an additional original-problem count. Independent review pending.
