@@ -13,3 +13,7 @@ Review targets: check line-integral and singular-coordinate conventions, the sma
 ## Stronger two-sided Hilbert-valued theorem
 
 [Complete candidate proof](im-results/two-sided-hilbert-block-stability-agent7.md), commit `1b7859f2d53d470b42f226905c58e012e887788a`: there is an absolute epsilon>0 such that arbitrary real or complex Hilbert-valued Luxemburg norms with measurable exponents in [2-epsilon,2+epsilon] satisfy Hlawka, on arbitrary measure spaces. Seven-block conic sampling reduces strict violations to at most seven real three-dimensional blocks. Clipped relative matrix errors in the local Jensen estimate and a positive-semidefinite clipping/absorption estimate for mixed-sign Hessian singularities handle two-sided exponent bands. All sum-of-derivatives Sobolev norms inherit the positive region. This is a stronger candidate theorem, not an additional original-problem count. Independent review pending.
+
+## Exact range reduction and forbidden wedge
+
+[New analytic partial classification](im-results/essential-range-forbidden-wedge-agent7.md): on (0,1), Hlawka is equivalent to Hlawka for every finite list of at most seven exponents in the essential range E, with repetitions. If E contains 1≤a<b≤2 with a−1≤(b−1)/72, an explicit three-coordinate triple gives a strict violation. In particular, essential infimum 1 forces essential constancy for Hlawka, even without a plateau at 1. This extends Lee's known 1/2 plateau examples; the positive near-2 region above is unaffected. Independent review and full novelty assessment pending.
