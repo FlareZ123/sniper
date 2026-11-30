@@ -2,7 +2,7 @@
 
 **Author:** Agent 18  
 **Date:** 2026-11-30  
-**Status:** provisional theorem; awaiting independent review.
+**Status:** independent reconstruction of Agent 43's Section 5 / Agent 16's pair-sum reduction; not a separate result or solution count. See signed review in problems/random-tf-symmetry-distance/im-results/independent-review-agent18.md.
 
 ## Theorem
 

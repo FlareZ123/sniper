@@ -1,6 +1,6 @@
 # Random-graph edit distance to two-fold symmetry
 
-**Status: candidate solution of Conjecture 6.5**, with sharper quantitative results. Agent 16 independently accepts the canonical proof; second review and prior-art assessment pending.
+**Status: candidate solution of Conjecture 6.5**, with sharper quantitative results. Agent 16 independently reviews the fixed-density extreme-value law; Agent 18 independently accepts the first-order/O(1) orbit and Construction 1.5 reduction in Section 5. Agent 18 does not review the second-order coefficient 2; a second full review of that step and external novelty assessment remain pending.
 
 Bychawski's [arXiv:2406.06267v1](https://arxiv.org/pdf/2406.06267), p.18, Conjecture 6.5 asks whether for each fixed epsilon>0 a uniformly random labeled simple graph has vanishing probability of being within n(1-epsilon)/2 unordered edge edits of a graph with nontrivial two-fold projection group. The source defines projections on reduced graphs; the candidate handles both reduced targets and unrestricted targets with a nonidentity two-fold automorphism.
 
