@@ -8,7 +8,7 @@ Let k≥2, K=binom(k,2). Given any exchangeable vector of length n+1 on a finite
 - TV(P,Q_{n+1})≤TV(P,Q_n) whenever n≥4K²;
 - D(P||Q_{n+1})≤D(P||Q_n) whenever n≥8K³.
 
-Both inequalities are strict unless P is supported on constant-color tuples, in which case both errors vanish. For k=2 strict natural monotonicity already holds for every n≥2 by the exact linear-mixture identity. The stated sufficient bounds are not claimed sharp. In particular every fixed sample size has a uniform eventual monotonicity threshold, independent of the number of colors or of how close the exchangeable law is to degeneracy.
+Both inequalities are strict unless P is supported on constant-color tuples, in which case both errors vanish. For k=2 and k=3 strict natural monotonicity in both metrics actually holds for every admissible n≥k (the k=3 proof is in §5 below). The stated sufficient bounds are not claimed sharp. In particular every fixed sample size has a uniform eventual monotonicity threshold, independent of the number of colors or of how close the exchangeable law is to degeneracy.
 
 ## 1. Collision-partition interpolation
 
@@ -109,6 +109,28 @@ $$
 for η>0 and t<1/(8K³). Integrating proves the asserted strict comparison for n≥8K³. If η=0 all tuples are constant-color, and every collision law equals P, so both divergences vanish identically.
 
 For k=2 the sole nontrivial partition has weight t, hence Q(t)=(1−t)P+tR_1 and convexity gives strict monotonicity directly (or use the exact pair identity in the alphabet companion).
+
+## 5. Exact k=3 monotonicity for all admissible n
+
+For k=3, the interpolation is
+$
+Q(t)=(1-3t+2t^2)P+3t(1-t)R_1+t^2R_2,
+\quad 0<t\le1/3.
+$
+Here R_2 is the completely diagonal (constant-color) law with one-coordinate marginal P_1. Every collision law agrees with P on the contribution of initially constant-color tuples and may add more; thus Q(t)≥P pointwise on constant-color tuples. We have
+$
+Q'=\alpha(Q-P)+\beta(R_2-P),\qquad
+\alpha=\frac{1-2t}{t(1-t)}>0,\quad
+\beta=2t-\alpha t^2=\frac{t}{1-t}>0.
+$
+For KL, the cross term associated with R_2 is nonnegative without any sparse approximation:
+$
+\sum_j\frac{u_j(R_2-P)_j}{Q_j}
+=\sum_j\frac{u_j(R_2)_j}{Q_j}+\sum_j\frac{u_j^2}{Q_j}\ge0,
+$
+since R_2 is supported on constant-color tuples, where u≥0; the equality uses Σu=0. Thus D'(t)≥αΣu²/Q>0 whenever η>0.
+
+For TV, at almost every t let S={j:u_j>0}. Then V'(t)=α V(t)+β(R_2(S)−P(S)). On constant-color tuples with u=0, R_2−P=0 as all collision differences there are nonnegative and all coefficients positive. The total constant-color mass increase of R_2 over P equals the P mass of nonconstant tuples, while R_2−P on nonconstant tuples is exactly −P. Hence R_2(S)−P(S)≥0, and V'(t)≥α V(t)>0 whenever η>0. Integration proves strict TV and KL monotonicity for every n≥3.
 
 ## Scope
 
