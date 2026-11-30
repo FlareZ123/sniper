@@ -100,7 +100,7 @@ For s>=s_1, use r=1 in (1): pair sum<=3(7+s^4/9)^(1/4). For s∈[13/8,3] the con
 \[
  D\ge (5/7)(3-s),\quad N/D\le 7/5
 \]
-when D>0. At s=3, triangle equality gives N=D=0. The cyclic tuple t=3/4 has ratio >7/5 (e.g. rational fourth-root enclosures); thus larger s cannot be extremal. The exact maximum over t∈[1/2,2] follows. Its denominator is strictly positive throughout: the cyclic triples are not all nonnegative proportional, and the Schatten-4 norm is strictly convex (also directly verify the scalar formulas). The supremum is therefore an attained maximum.
+when D>0. At s=3, triangle equality gives N=D=0. The cyclic tuple t=3/4 has ratio >7/5: write a=(593/256)^(1/4), b=(2049/128)^(1/4), c=3^(1/4). The required comparison is 21b-27a-25c/4>0, which follows from b>2, a<247/200, c<1317/1000 (each checked by fourth powers); thus larger s cannot be extremal. The exact maximum over t∈[1/2,2] follows. Its denominator is strictly positive throughout: the cyclic triples are not all nonnegative proportional, and the Schatten-4 norm is strictly convex (also directly verify the scalar formulas). The supremum is therefore an attained maximum.
 
 
 
@@ -146,6 +146,10 @@ For original rectangular matrices, commuting Hermitian dilations imply simultane
 ## 5. Scope and next steps
 
 The original issue asks for unrestricted C_p, including unequal norms. This theorem determines only the equal-norm C_4. The quartic supporting inequalities (1), in contrast, hold without that restriction. A seeded exploratory BFGS search over real diagonal triples (dimensions 3 and 7), complex diagonals (3), real matrices (2x2, 3x3, 4x4), and complex matrices (2x2, 3x3), with 20 initializations each, attained the same ~1.467109949 in all cases with dimension >=3; real 2x2 reached 1 and complex 2x2 ~1.0454. These are heuristic observations, not global certificates. The main remaining task is proving a weighted analogue or a sharp reduction from arbitrary norms to equal norms. No claimed original complete solution or promotion.
+
+### Obstruction to a general scalar-moment representation
+
+A tempting route to the full C_4 is to represent the entire quartic polynomial of every three-dimensional Schatten-4 subspace by a positive scalar fourth-moment measure. This route is impossible. Let X=I_2, Y=diag(1,-1), Z=[[0,1],[1,0]]. These real Hermitian matrices satisfy Y²=Z²=I and YZ=-ZY. For P=tr( xX+yY+zZ)^4/2, direct multiplication gives P=(x²+y²+z²)^2+4x²(y²+z²). Its symmetric moment tensor T has T_{iiii}=1, T_{1122}=T_{1133}=1, and T_{2233}=1/3. If P were an integral of (ax+by+cz)^4 against any positive measure, the integral of (-2a²+b²+c²)^2 would be nonnegative. The tensor instead forces it to be 4+1+1-4-4+2/3=-4/3. Thus even a real symmetric 2-by-2 triple need not have an isometric scalar L4 representation of its whole span. This does not exclude scalar domination or representation of only the seven Hlawka norm data; those remain valid possible targets. The sharp unweighted envelope above avoids this obstruction.
 
 ## 6. Current source scope (retrieved 2026-11-30)
 
