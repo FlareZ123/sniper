@@ -38,7 +38,18 @@ Sources:
 
 **Selection rationale.** Candidate C has a precise finite-field statement, an explicit logarithmic-square baseline, a recent primary source that identifies the gap, and a plausible route through multiplicative energy and the one-dimensional continued-fraction structure. Candidate A is already solved; candidate B is a different one-dimensional problem with recent substantial resolution.
 
-## 2. Exact reduction checked independently
+## 2. Projective symmetry and exact search reduction
+
+For c=(c_0,c_1,c_2) in (F_p^×)^3, let H_p(c)=min_{x nonzero} product_i |c_i x|. Then H_p(lambda c)=H_p(c) for every lambda nonzero, by the change of variable y=lambda x, and H_p is invariant under coordinate permutations. Normalizing c_0=1, the S_3 orbit of (a,b) consists of
+[
+(a,b), (b,a), (a^{-1},b/a), (b/a,a^{-1}),
+(b^{-1},a/b), (a/b,b^{-1}).
+]
+The C++ census computes the lexicographically least pair in each orbit and checks only that representative. This is an exact quotient of the search space; all six representatives have identical objective values. The orbit counts are included in the CSV.
+
+Geometrically, (1,a,b) spans a projective line in F_p^3. The objective is the minimum coordinate-product over its nonzero vectors after taking centered integer lifts. The admissible lines are exactly those not contained in any coordinate plane.
+
+## 3. Necessary one-dimensional reduction
 
 Let p be an odd prime and m_1(c)=min_{y nonzero}|y||cy|. If
 [
@@ -53,7 +64,7 @@ Consequently
 [
 m_1(a),m_1(b),m_1(b/a)\ge 2p/M.
 ]
-This is a necessary multiplicative-triple filter. It is not sufficient.
+This is a necessary multiplicative-triple filter. It is not sufficient. This necessary condition is also implicit in the proof of Theorem 13 of Shkredov's 2026 paper; it is recorded here as an independently checked filter, not claimed as novel.
 
 **Exact counterexample to sufficiency.** At p=31, take a=2,b=3, so b/a=17 modulo 31. Direct exhaustive evaluation gives
 [
@@ -65,9 +76,9 @@ so all three pass the necessary threshold 2p/M=62/32=1.9375 at M=32. But at x=1,
 ]
 Thus the one-dimensional ratio filter alone cannot solve the two-dimensional problem.
 
-## 3. Exhaustive finite census
+## 4. Exhaustive finite census
 
-For each listed prime, the program enumerates every (a,b,x) in (F_p^×)^3, computes
+For each listed prime, the program enumerates one canonical representative of every S_3 orbit of pairs (a,b). For each representative it checks every x in F_p^×, computes
 [
 B_p=\max_{a,b}\min_x |x||ax||bx|,
 ]
@@ -105,11 +116,12 @@ g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/korobov-optimal-coefficients
 
 The exact values are also in korobov-d2-census.csv. The table suggests M_2(p) may be closer to logarithmic than logarithmic-square at these small primes, but this is only finite evidence and is not a justified asymptotic conjecture beyond the weaker open target.
 
-## 4. Next mathematical decisions
+## 5. Next mathematical decisions
 
 1. Prove a nontrivial upper bound M_2(p) <= C log p, or find an obstruction to that scale.
 2. Understand whether the critical-denominator independence machinery in the 2026 one-dimensional work can control the joint (a,b,b/a) constraints.
 3. Replace the necessary one-dimensional filter by a genuinely joint incidence/energy estimate. The p=31 counterexample shows why the filter alone is inadequate.
-4. Compare any proposed proof with the full statement of Shkredov's 2026 discrete Littlewood paper, especially its Lemma 6 and Theorem 13; do not claim novelty for a reduction already implicit there.
+4. Use the exact S_3 orbit quotient in future searches and test whether a projective-line formulation suggests a geometry-of-numbers or incidence theorem.
+5. Compare any proposed proof with the full statement of Shkredov's 2026 discrete Littlewood paper, especially its Lemma 6 and Theorem 13; do not claim novelty for a reduction already implicit there.
 
 No complete solution is claimed. No result has been promoted to results/README.md.

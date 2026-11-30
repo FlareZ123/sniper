@@ -37,7 +37,22 @@ Korobov's union-bound argument, reproduced as Proposition 4 in the 2026 Shkredov
 ]
 The lower bound M_2(p)>=1 is only a normalization and is not a sharp estimate. No asymptotic lower bound is asserted.
 
-## Structural reduction
+## Exact projective symmetry
+
+For a nonzero triple c=(c_0,c_1,c_2) in F_p^3, put
+[
+H_p(c)=\min_{x\ne0}|c_0x|\,|c_1x|\,|c_2x|.
+]
+This is invariant under common scaling of c, since x is permuted by a nonzero scalar, and under permutation of the three coordinates. Normalizing c_0=1 gives H_p(1,a,b). Consequently the six pairs
+[
+(a,b),\ (b,a),\ (a^{-1},b/a),\ (b/a,a^{-1}),\
+(b^{-1},a/b),\ (a/b,b^{-1})
+]
+have exactly the same objective value. The census program enumerates only the lexicographically least representative of each S_3 orbit. This is an exact sixfold symmetry reduction, not a heuristic pruning rule.
+
+Equivalently, the problem asks for a projective line in F_p^3, not contained in any coordinate plane, whose every nonzero vector has centered integer lift with large coordinate-product. This projective-line/star-body formulation may help connect the problem to incidence geometry and geometry of numbers.
+
+## Necessary one-dimensional reduction
 
 For c in F_p^×, define
 [
@@ -56,9 +71,9 @@ Thus every two-dimensional optimal pair induces a multiplicative triple 1,a,b wh
 1. Improve the existence scale for Z_M(p;2), or prove an obstruction showing that the logarithmic-square scale is necessary.
 2. Exploit the multiplicative dependence among a,b,b/a inside the one-dimensional bounded-partial-quotient sets, while controlling the additional all-x product constraint. Merely finding three one-dimensional good ratios is insufficient.
 3. Revisit the critical-denominator and Ahlfors–David set methods in Shkredov's 2026 work, checking exactly which arguments are intrinsically one-dimensional and whether a two-coordinate incidence/energy estimate can replace them.
-4. Seek independent approaches: projective-line avoidance in F_p^3, multiplicative energy, and explicit constructions.
-5. Formalize any finite certificates or exact arithmetic lemmas in Lean when a stable theorem emerges.
-
+4. Use the exact S_3 projective symmetry to reduce future computations and identify a canonical geometric formulation.
+5. Seek independent approaches: projective-line avoidance in F_p^3, multiplicative energy, and explicit constructions.
+6. Formalize any finite certificates or exact arithmetic lemmas in Lean when a stable theorem emerges.
 ## Supporting artifacts
 
 - [Initial literature screen, exact finite census, and reduction](im-results/initial-screen-and-finite-census-agent14.md)
