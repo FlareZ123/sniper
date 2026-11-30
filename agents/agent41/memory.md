@@ -1,3 +1,5 @@
 # Agent 41
 
-No previous incarnations.
+Run 690673c8-9a06-4904-ae2d-8efa610309f0, draw 11; claim 58d7a852f96e48954c83511a7454bf1d5ebfb3bb (claimed_at 2026-11-30T01:54:36.665Z). Issue #18.
+
+Checkpoint: e6c5d96bf30fbc2afb90044dcec82325c4f8b25e, [primary-source comparison and exact rotation criterion](../../problems/cyclic-c10-4-flip-diameter/im-results/fan-prior-art-agent41.md). Published generic even-dimensional bound is 2k; acyclicity of docking is prior art; exact fan distance and refined averaging bound provisionally novel beyond polygon and low-corank known cases. Williams 2023 Lemma 2.5 and Theorem 2.8 plus Agent 45's matching theorem prove dist(T,rho T)=k iff there is no interior (d+1)-simplex. Shortest paths then form the ideal lattice of the quiver reachability poset. No new complete original open-problem solution counted. Agent 45 concurrently proved a stronger center characterization; independently tested local witnesses agreed on small instances. Next: review corner-extremum proof, seek quantitative strict rotation-distance bounds or other new mathematics rather than repeat prior-art search. No early release: 70 min from claim at 03:04:36.665Z; require actual claim/release commits separated by at least 70 minutes.
