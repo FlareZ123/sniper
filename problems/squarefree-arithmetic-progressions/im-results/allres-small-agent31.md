@@ -16,7 +16,7 @@ The 264 entries are not counted as separate original solved questions. The full 
 
 ## Constructive positive theorem for p=13
 
-Every q>=60 coprime to 13 is positive. Additionally q in {43,45,48,50,53,54,55,56,57,58} is positive. For q>=247 this follows from the source's Corollary 19 (19p). The new finite range and smaller values are certified constructively.
+Every q>=48 coprime to 13 is positive. Additionally q in {43,45,46} is positive. The earlier threshold 60 is improved by the new q=49,51,59 certificates below. For q>=247 this follows from the source's Corollary 19 (19p). The new finite range and smaller values are certified constructively.
 
 For a ternary word b, define the circular |b|-uniform morphism B(a)=b+a coordinatewise modulo 3. By Crochemore's uniform-morphism criterion (1982; see source Theorem 21 and cited paper), B is square-free if it maps every square-free input of length three to a square-free output. Because B commutes with cyclic alphabet shifts, it suffices to check 010,012,020,021. All the morphisms below are verified with this exact finite test.
 
@@ -34,6 +34,22 @@ The separate q=45 certificate uses a circular 585-uniform morphism W with a sing
 
 Executed local output on the uncompressed data: Verified 182 phase-composition witnesses; Verified direct q=45 witness.
 
+## Two-letter transducers and a direct q=59 witness
+
+A cyclic two-letter transducer of block length L has two templates A,B for adjacent source letters (x,y): emit A+x if y-x=1 modulo 3, and B+x if y-x=2. Here the source s is any infinite ternary square-free word. The following finite conditions suffice for its output to be square-free:
+
+* A and B have an equal letter in at least one column j. The j-th residue subsequence of the output is therefore s plus a fixed shift.
+* For every square-free source triple, the two emitted blocks have no occurrence of any of the six possible block images starting at a nonzero offset less than L.
+* For every square-free source factor of length six, its five emitted blocks concatenate to a square-free word.
+
+Indeed a square with half-length at most 2L-2 fits within five consecutive blocks and is excluded by the last condition. If its half-length is at least 2L-1, its first half contains an entire aligned block. Its equal copy in the second half must align by the second condition. Thus the half-length is divisible by L. The square then contains an entire square in the j-th residue subsequence, a contradiction.
+
+Take G to be such a transducer of block length q and C one of block length 13, with templates g0,g1 and c0,c1 respectively. Keep H the ordinary circular 13-uniform square-free morphism. The same phase-composition identity as above, checked separately on both templates, gives the q-residue-zero subsequence of H(G(s))[d:] equal to C(s). All thirteen residues are square-free since they are shifts of the square-free G(s). Explicit verified templates give q=46,49,51, including q=46 where both G and C genuinely depend on two source letters.
+
+The same direct-morphism method used at q=45 now gives a 767-uniform W at q=59, offset 20. The full W and all fourteen requisite decimations satisfy the exact length-three criterion.
+
+[Standalone verifier with all four new certificates](../sims/verify13extra.py) checks these conditions on all 12 source triples and all 42 square-free source factors of length six, and reproduces all decimation identities. Executed locally, all assertions pass.
+
 ## Remaining p=13 line
 
-Among q>=3 coprime to 13, only nine cases remain unresolved by these results: **35, 40, 42, 44, 46, 47, 49, 51, 59**. All other cases are positive by the constructions or negative with exact finite maxima. In particular these data do not establish an exact least cofinite threshold; the new bound 60 is sufficient. The other admissible p lines remain partially classified. The 264 negative entries and 183 finite positive certificates are not counted as separate original solved questions.
+Among q>=3 coprime to 13, only five cases remain unresolved: **35, 40, 42, 44, 47**. All other cases are positive by the constructions or negative with exact finite maxima. The bound 48 is sufficient for the cofinite coprime tail. Other admissible p lines remain partially classified. The 264 negative entries and 187 finite positive certificates are not counted as separate original solved questions.
