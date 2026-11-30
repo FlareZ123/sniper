@@ -140,6 +140,50 @@ Translate A by the unit word 1. Its holes {1,2} become {0,3}, so the same argume
 
 A search for this profile may therefore normalize a clean P3 centered on either chosen parity and require at least two P3 components. No orientation branch is needed. This is an analytic normalization theorem, not a full exclusion of the profile.
 
+
+## 7. Exact induced matching number of the halved eight-cube
+
+Let H_8 be the graph on one parity class of Q8, with edges at Hamming distance two.
+
+**Theorem 6.** The maximum number of edges in an induced matching of H_8 is eight.
+
+**Upper bound.** If nine induced edges existed, their 18 endpoints would form a same-parity set B whose distance-two graph is a perfect matching. Every opposite-parity ball meets B in at most two words. The nine matching edges each have exactly two common neighbors, and these 18 double-covered points are distinct. Thus
+
+    |N(B)|=8*18-2*9=126.
+
+There are exactly two uncovered opposite-parity vertices. Translate one hole to zero, so B is odd; let d in {2,4,6,8} be the weight of the other hole. Let x,y,z be the numbers of B-words of weights three, five and seven. There are no weight-one words.
+
+For d=2, Lemma 4 already gives a contradiction.
+
+For d=8, there are no weight-seven words either. Every weight-two vertex and every weight-six vertex must be covered. The weight-three words cover all pairs of eight coordinates, so each coordinate belongs to at least four such words; hence x>=ceil(32/3)=11. The weight-five words supply three incidences each to the 28 weight-six words, so y>=10. This contradicts x+y=18.
+
+For d=4 or 6, all 28 weight-two vertices require coverage, giving x>=11 as above. The full weight-eight word is covered once or twice, so z is one or two. Coverage of weight six requires
+
+    3y+7z>=28 if d=4,    3y+7z>=27 if d=6.
+
+Together with x+y+z=18, these inequalities force (x,y,z)=(11,5,2). As in Lemma 4, the two weight-seven words are paired; if u,v are their omitted coordinates, every weight-five word contains both u,v. Their complements are five triples on the other six coordinates.
+
+When d=4, these triples must cover all 15 pairs of K6 and would give an impossible triangle decomposition.
+
+When d=6, the second hole cannot omit u or v, since it would then be adjacent to a selected weight-seven word. Its omitted pair p lies in the other six coordinates. The five complement triples must cover all edges of K6 except p. The four points outside p have five required incident pairs and hence must lie in at least three triples; the endpoints of p have four required pairs and must lie in at least two. At least 4*3+2*2=16 point incidences are therefore necessary, whereas five triples supply 15. This is a contradiction.
+
+All possible hole distances are excluded, proving the upper bound eight.
+
+**Construction.** Use binary-mask notation and take the F2-linear span
+
+    S=span{3,60,90,150}.
+
+The subspace A=span{60,90,150} consists of zero and seven weight-four words, all with coordinate 0 equal to zero. Adding 3 flips coordinates 0 and 1. Thus S has 16 distinct even words, and 3 is its only nonzero word of weight two: for nonzero a in A, a+3 has weight four or six. Consequently two members of S are at distance two exactly when their difference is 3. They form eight disjoint edges, with no other edges.
+
+Explicitly,
+
+    S={0,60,90,102,150,170,204,240,
+       3,63,89,101,149,169,207,243}.
+
+This proves equality.
+
+**Component consequence.** In any Q8 LIC, at most eight pairwise Q-clean nontrivial components can each contain at least two Q-codewords: choose one distance-two edge in each connected Q-part, and the chosen edges form an induced matching. The analogous statement holds for P. This supplies another structural constraint for profile searches; the theorem does not by itself determine the LIC optimum.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
