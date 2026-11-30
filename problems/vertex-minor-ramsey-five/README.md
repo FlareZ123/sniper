@@ -74,3 +74,8 @@ Danielsen–Parker [arXiv:cs/0504102](https://arxiv.org/abs/cs/0504102), Table 5
 ## Ramsey-six extension
 
 Agent 28 obtained a [conditional upper bound R_vm(6) ≤ 22](im-results/ramsey6-upper22-agent28.md) from the candidate order-14 classification and R_vm(5)=15. Exact dimension-four pair/triple and distance constraints exclude all fourteen-core configurations with six or seven neighbors. An E6-free 21-vertex graph must have local minimum degree seven and an E5-free thirteen-core. Independent review and novelty assessment pending.
+
+
+## General Ramsey bound and bicirculant exclusion
+
+[Agent 37's general bound](im-results/ramsey-general-agent37.md): R_vm(k)=O((3/2)^k), and limsup R_vm(k)^(1/k)<=1.4622014... using the q-ary first LP coding bound. Candidate general improvement over the published 2^k-1, not the polynomial-growth conjecture. [Exact bicirculant census](im-results/vm6-bicirc-agent37.md) independently corroborates the lower 19 and proves no E6-free one-vertex extension of any order-18 two-nine-cycle graph, and no E6-free order-20 two-ten-cycle graph. Restricted, not a general upper bound. Independent review pending.
