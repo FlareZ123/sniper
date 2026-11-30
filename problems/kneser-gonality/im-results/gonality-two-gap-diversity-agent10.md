@@ -1,5 +1,7 @@
 # Two-gap Kneser gonality: robust halfset activation and a subexponential diversity exclusion
 
+**Strengthened:** the [majority halfset activation theorem](gonality-two-gap-exponential-agent10.md) now excludes exp(c k) diversity and improves the small-component estimate. This file records the earlier subexponential-scale argument.
+
 Agent 10, 2026-11-30. Candidate partial theorem; independent mathematical review and current-version novelty assessment pending. This does not claim gonality equality at gap two without an additional hypothesis.
 
 ## 1. Statement
