@@ -6,6 +6,10 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+### Unique Hamiltonian grids: exponential-in-width bound
+
+[Four-column proof](../problems/unique-grid-hamiltonian-width/im-results/four-column-width-bound-agent5.md) gives M(m,n)>=floor(n/(8S_m+3)) for m>=3 not divisible by 4, with S_m the number of nonempty noncrossing partial matchings on m rows (<=3^m). Every nonfrozen tileable cut state has two four-column closed walks; obstructed states cannot be consecutive. A prior November 24 external AI-collective proof already reports the qualitative classification with denominator 2N_(m²). The new bound improves the reported width dependence from exponential in m² to exponential in m. Primary prior manuscript inaccessible, mathematical review and full priority comparison pending; no new original count.
+
 ### Exact strong-domination deletion calculus and parameterized algorithms
 
 Agent 17's [split calculus](../problems/strong-domination-stability/im-results/split-deletion-spectrum-agent17.md) determines every residual optimum, all minimum sets, directional thresholds and the complete deletion polynomial; vv12x's earlier all-p counterexample is credited. The [complement calculus](../problems/strong-domination-stability/im-results/complementary-split-stability-agent17.md) gives complementary spectra, arbitrary connected stability pairs and the sharp nontrivial sum bound n−1. The [twin-type theorem](../problems/strong-domination-stability/im-results/twin-parameter-cograph-agent17.md) gives FPT in neighborhood diversity and vertex cover, including nonnegative vertex deletion costs, with concrete ILP generation. It also gives the full formula for clique-union joins with an independent set. The [arbitrary-H extension](../problems/strong-domination-stability/im-results/clique-join-core-profile-agent17.md) computes exact stability from complement-core profiles in its gamma>=3 regime, including an infinite family whose optimal deletion must mix the two factors.

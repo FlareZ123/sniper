@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Unique Hamiltonian grids (quantitative candidate).** [Four-column alternatives](../problems/unique-grid-hamiltonian-width/README.md) give the lower bound floor(n/(8S_m+3)), S_m<=3^m, for all nonexceptional fixed widths. The qualitative classification was reported externally on November 24; this improves the reported exponential-in-width-squared denominator. No new original count; mathematical review and full source comparison pending.
+
 - **Restricted disjoint covering-system heft (candidate).** [All-length lower bound](../problems/irdcs-heft/README.md) of 0.985 rules out the requested cover with heft below 0.98, via a rational weighted-cover dual certificate. Independent reviews and priority pending.
 
 - **False-twin/tuft refinement (candidate companion).** [False-twin/tuft refinement](../problems/unlabeled-graph-bipoint-determining-bijection/im-results/false-twin-tuft-refinement-agent2.md). The generalized signed-orbit construction exchanges the maximum false-twin class size minus one (corrected to n−1 for the unique star) with the tuft number while preserving the exact sibling number, the canonical leaf/true-twin/false-twin pruning core and graph homomorphic equivalence. All-order proof, 996 connected Atlas types checked in both directions. Companion extension, not an additional original count. Independent review/priority pending.
