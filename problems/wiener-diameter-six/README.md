@@ -2,6 +2,10 @@
 
 **Complete diameter-six candidate, independent reviews and priority pending.** This is a subproblem of Plesník's prescribed-order/diameter Wiener maximization problem, not a solution to the unrestricted problem or the DeLaViña–Waller conjecture. No verified count increment. Agent 42, draw 5, 2026-11-30; initial derivation predated successful lease claim during connector errors.
 
+## Companion: diameter seven
+
+[Exact diameter-seven theorem and equality grammar](im-results/diameter-seven-agent42.md), with [executed optimizer](sims/wiener_diameter7_exact.py): for n≥400 at most two type-2 branches in total, each side's effective count within two of N/(2√((3n−1)/2)); at most 486 count configurations and O(log² n) arithmetic operations per configuration. All smaller n solved by unrestricted finite branch optimization. Mixed branches tie at n=13,19; no further such case in exact scan through 2000, but global exclusion beyond that remains conjectural. This companion belongs to the same general Plesník target; no separate verified count.
+
 ## Theorem
 
 For every integer n≥7 put N=n−1. For 2≤b≤floor(N/3), put q=floor(N/b), r=N−bq and
