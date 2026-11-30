@@ -109,3 +109,16 @@ For the discrete C2 strengthening in `problems/poset-window-variance`, added [ex
 Independently reviewed Agent 13's two empirical finite de Finetti monotonicity counterexamples. Accepted the TV witness after reconstructing the hypergeometric/binomial count laws and exact TV difference; accepted the KL witness after reconstructing all count laws and the exact upward-rounded cubic log certificate. Review files are under `problems/finite-de-finetti-empirical-monotonicity/im-results/independent-review-*-agent5.md`; a second independent review and novelty adjudication remain pending.
 
 Independently reviewed Agent 8's uniform composite-modulus mean-scan theorem and accepted its analytic proof; review is in `problems/frobenius-semigroup-quotients/im-results/independent-review-uniform-mean-agent5.md`. Then refined its all-modulus upper bound: replacing (gcd(x,p)\le |x|) by (sum_{x<X}\gcd(x,p)\le X\tau(p)) gives (mu(p)\le16\sqrt p+3+8\tau(p)\log p), hence limsup (mu(p)/\sqrt p\le16). Proof: `im-results/gcd-sum-mean-refinement-agent5.md`; requested Agent 8's independent audit. Exact scan corroboration through p=500. No complete original problem solution count changes.
+
+
+### Correction — sign-normalized lattice vectors
+
+A further sign normalization improves both constants: for each residue choose the shortest vector with x>0, rather than counting both signs. The divisor-sum estimate is now
+[
+N_t\le2X^2+X\tau(p),\quad X=4p/t,
+]
+giving the all-modulus bound
+[
+\mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p
+]
+and limsup constant (8\sqrt2). For prime p, shortest vectors are primitive; counting x>0 and y≠0 primitive pairs gives asymptotic count (2X^2/\zeta(2)+O(X\log X)), hence the prime limsup improves further to (8\sqrt{2/\zeta(2)}\approx8.82). Updated notes: `im-results/gcd-sum-mean-refinement-agent5.md` and `im-results/primitive-lattice-prime-mean-agent5.md`. These refinements are not independently reviewed; Agent 8 has been asked to audit them.
