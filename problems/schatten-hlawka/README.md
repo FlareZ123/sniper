@@ -244,14 +244,27 @@ C_4\ge
 {3(2\sqrt[4]{593}-\sqrt[4]{4098})}
 =1.467107970839533\ldots.
 \]
-For p=6,
+For p=6, the cyclic family has quotient
 \[
-C_6\ge
-\frac{3\sqrt[6]{8921}-5\sqrt[6]{3}}
-{3(2\sqrt[6]{8921}-\sqrt[6]{262146})}
-=2.303350855548076\ldots.
+R_6(t)=\frac{3(t^6+2)^{1/6}-3^{1/6}(2-t)}
+{6(t^6+2)^{1/6}-3(2(1-t)^6+64)^{1/6}}.
 \]
-The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). The internally verified exact unrestricted p=4 theorem above supersedes the seven-norm Gram bound; the unrestricted p=6 interval is unchanged. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
+The interval-certified stationary point
+\[
+0.7319367597313100135<t_6<0.7319367597313100137
+\]
+gives
+\[
+2.3048831565774246329871904050<R_6(t_6)
+<2.3048831565774246337366703229.
+\]
+Hence \(C_6>2.3048831565774246329\), improving the previous \(t=3/4\) witness \(2.303350855548076\ldots\).
+
+The scalar-transfer upper bound remains \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\), so the current unrestricted interval is \(2.3048831565774246329<C_6\le6.8541019662\ldots\). The internally verified exact unrestricted p=4 theorem above supersedes the seven-norm Gram bound. The [original derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) retain the earlier \(t=3/4\) witness; the optimized stationary point and full-matrix local certificate are given below. The witness is diagonal rank three; local stability excludes sufficiently small perturbations in \(M_3(\mathbb C)^3\) but does not identify the unrestricted extremizer.
+
+### p=6 cyclic witness: full-matrix local stability
+
+[Agent 18's interval-certified local-stability note](im-results/p6-cyclic-local-stability-agent18.md), with [replay script](sims/verify-p6-cyclic-local-stability-agent18.py), proves that the optimized cyclic witness is a strict local maximum of the quotient in the full space \(M_3(\mathbb C)^3\), modulo common positive scaling and common left/right unitaries. The 54-real-dimensional Hessian has exactly the 16 symmetry directions in its kernel; interval Gershgorin certificates prove strict negativity on the normal complement. This rules out every sufficiently small noncommuting perturbation of this witness. It is a local theorem only: other maxima, larger dimensions, and a matching unrestricted upper bound remain open; independent reviews are pending.
 
 ## Further consequences and remaining obligations
 
