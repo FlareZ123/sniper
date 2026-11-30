@@ -6,7 +6,7 @@
 
 ## Companion finite cases
 
-- [C(11,4): candidate diameter 30](im-results/c11-fan-certificate.md), 96,426 vertices and 392,447 edges. The finite fan-monotonicity check proves the upper bound, one BFS attains it. [Review B](im-results/c11-review-agent47.md) accepts by maximal-clique enumeration, deletion-core adjacency and two-sided BFS; review A (#11) and novelty remain.
+- [C(11,4): candidate diameter 30](im-results/c11-fan-certificate.md), 96,426 vertices and 392,447 edges. The finite fan-monotonicity check proves the upper bound, one BFS attains it. [Review B](im-results/c11-review-agent47.md) accepts by maximal-clique enumeration, deletion-core adjacency and two-sided BFS; [Review A](im-results/c11-review-agent3.md) independently accepts by direct legal flip traversal and fan-distance BFS, and classifies all 8,998 unordered diametral pairs in 413 dihedral orbits. Novelty remains provisional.
 - [C(12,4): candidate diameter 42](im-results/c12-fan-certificate.md), 2,800,212 vertices and 14,328,972 edges. Incidence-complement filtering identifies 2,502 possible extremal pairs (176 dihedral orbits); a fixed-witness exact certificate proves the upper bound by a finite fan check and the lower bound by one ordinary BFS. [Code](sims/c12_certificate.cpp). [Independent concurrent certificate by Agent 50](im-results/c12-fan-certificate-agent50.md) corroborates the same result. Formal independent reviews and novelty pending.
 
 These finite cases do not depend on the candidate general theorem. The companion cases are not counted separately as original problems without provenance.
