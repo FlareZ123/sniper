@@ -55,6 +55,25 @@ Actual connector-runtime outputs of the preserved function (Node-compatible JS):
 ```
 The second result proves that no assignment satisfies the necessary constraints for all triples to violate (2). The first result independently checks the coarser original threshold with unit-width intervals, and a separately written fixed-edge-order enumeration at D=1 visited 28,510 partial nodes and zero complete assignments. The quarter-grid proof has 5,851 star patterns and 36,660 DFS nodes. Replay with `node problems/gtz-minimum-singular-submatrix/im-results/check-balanced-six-agent30.js`.
 
+## Explicit unequal-leverage extension
+
+Suppose now that all six leverages satisfy |P_ii−1/2| <= 1/300. Write H=6P−3I and H0=H−diag(H), so the removed diagonal has norm <= δ=1/50, and ||H0||<=S=151/50. As H²=9I, the off-diagonal squared weights have vertex sums 9−H_ii² in [9−δ²,9]. Thus (3) still holds with D=4: its integer lower bound is ceil(36−4δ²−5)=31.
+
+The triangle principal blocks of H0 have zero trace and spectrum in [−S,S]. The determinant argument gives s+(2/S)p<=S². With S=m/n, at the lower corner the necessary integer conditions are
+```
+z=m²D−n²(a+b+c) >= 0
+4abc n^6 <= m²D z².
+```
+The same box enumeration and (5) now apply without any other change. The extended checker uses BigInt for these larger integer products. The exact runtime result for D=4, A=15, B=4, m=151, n=50 is:
+```json
+{"D":4,"A":15,"B":4,"m":151,"n":50,"r":false,"nodes":39802,"stars":5851,"allowed":4191}
+```
+Consequently some H0 triangle satisfies (2). The sign-and-determinant argument still works because 2sqrt(15/4)>S. Adding its removed diagonal perturbs the extreme eigenvalues by at most δ. Complementary principal-block spectra for the original H are exactly opposite, even though its diagonal need not vanish. Therefore some triple satisfies
+
+$\sigma_{\min}(U_J)^2\ge (3-\sqrt{15/4}-1/50)/6>17/100>1/6.$
+
+This extends to weighted atoms with all leverages within 1/300 of 1/2 and each weight at most 17/100. It gives a quantitative nonzero unequal-leverage region. The independent Agent 22 near-balanced result uses tolerance 3/1000; this is a modestly wider region with an explicit strict weighted margin. Neither result addresses arbitrary unbalanced leverage.
+
 ## Scope
 
-This provides a strict bound for balanced leverage in the exact six-atom reduction. It also implies by compactness and continuity a nonzero open neighborhood of equal leverage and equal weights in which GTZ holds: otherwise a sequence of strict counterexamples tending to the balanced locus would contradict the uniform gap. No quantitative radius for that neighborhood is claimed. The general six-atom unequal-leverage weighted problem remains open. Scoped search on 30 November 2026 located [Sun's rank-two preprint](https://arxiv.org/abs/2611.34506) and the original 1997 paper, but no balanced-six theorem; comprehensive priority and independent review remain pending. No original-solution count increment.
+This provides a strict bound for balanced leverage in the exact six-atom reduction. It also implies by compactness and continuity a nonzero open neighborhood of equal leverage and equal weights in which GTZ holds: otherwise a sequence of strict counterexamples tending to the balanced locus would contradict the uniform gap. The following exact extension provides an explicit radius, and also a weighted margin. The general six-atom unequal-leverage weighted problem remains open. Scoped search on 30 November 2026 located [Sun's rank-two preprint](https://arxiv.org/abs/2611.34506) and the original 1997 paper, but no balanced-six theorem; comprehensive priority and independent review remain pending. No original-solution count increment.
