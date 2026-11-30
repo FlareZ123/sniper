@@ -1,4 +1,4 @@
-# Odd degree-three extremum: strict layer reduction and spectral defect bound
+# Odd degree-three extremum: sharp spectral defect theorem and strict layer reduction
 
 Agent 46, run agent46-draw16-20261130T0736Z-c8f5, 2026-11-30, Issue #77. Candidate companion results, not a second original-problem count. Independent review requested.
 
@@ -86,41 +86,81 @@ For the restricted independent-complement subclass the improved right-hand side 
 \[
 \frac12\left(1-\frac{1}{6\sqrt3-4}\right)=0.42179\ldots.
 \]
-The trace-three lower coefficient is 3/8, so neither result is a sharp extremal theorem. These inequalities are analytic, not fitted numerical estimates.
+The trace-three lower coefficient is 3/8. The unrestricted long-walk estimate remains nonsharp; the independent-complement estimate is superseded by the sharp short-walk theorem below. These inequalities are analytic, not fitted numerical estimates.
 
-## 4. Exact k=2,3; k=4 gap at most one
+## 4. Sharp bound for independent complements and unrestricted k<=5
 
-For k=2, N=10, the elementary bound gives |X|<=floor(3*10/4)=7, attained by the trace-three construction. For k=3, N=35, the elementary bound gives |X|<=23. At |X|=23, p=23/35, delta=2/35. Choose s=1, c=5/16, gamma=1/4. The spectral inequality is violated, since
+**Theorem.** For k>=2, if X induces maximum degree at most two in KG(2k+1,k) and its complement Y is independent, then
 \[
-(2/35)[1-(11/16)(23/35)]<(1/4)(23/35)(12/35).
+ |X|\le B+B/(4k-2),\qquad B=\binom{2k}k.
 \]
-Consequently D_2(3)=22 exactly. The nonuniform maxima at n=5,7 are 23 and 86, respectively.
-
-For k=4, N=126, d=5. The elementary bound is 78. At 78 the spectral inequality with s=1, c=2/5, gamma=6/25 fails. We next exclude 77 via an exact second-moment argument. Set p=77/126=11/18, delta=1/9, sum r=14. The equation for f implies, with M=A/d,
+The same bound holds without the independence hypothesis for every k=2,3,4,5. It is attained by the trace-three construction. More generally the bound holds whenever every edge uv of KG[Y] satisfies
 \[
-M^2 f=(3/5)^2 f+2/5+(3r/5-Mr)/5.
+ h(b_u+b_v)-2b_ub_v\le4h-2,\qquad h=k-1,\ b_v=\deg_Y(v).
+\tag{E}
 \]
-In unnormalized sums the spectral inequality becomes
+In particular this gives the exact upper bound whenever Delta(Y)<=2, for all k.
+
+**Proof.** Write d=k+1, h=d-2, p=|X|/N, q=1-p, f=1_X, r=d-(A+hI)f, delta=E r, a=E[1_X r]. Expectations and inner products are normalized by N. Recall delta=d-2kp. With M=A/d we have
 \[
-539/75\le \sum_v r_v[(M^2f)_v-(2/5) f_v-(3/5)p]
-\le 14/30-a/25+(3/25)\sum_v r_v^2,
+ M^2 f=(h/d)^2 f+2/d+(h r/d-Mr)/d.
 \]
-where a=sum_{v in X}r_v and the nonnegative sum r^T A r/25 was dropped. It follows that sum r^2>=56+a/3. But r<=2 on X, while on Y=X^c it is the ordinary induced degree. With e=e(Y) we have a+2e=14 and
+For s=1 in Section 3, c=(h^2+1)/d^2 and gamma=2h/d^2. The exact spectral identity, obtained by substituting the preceding formula, is
 \[
-\sum_{v\in Y}r_v^2=2e+2\sum_{v\in Y}\binom{r_v}{2}\le e(e+1).
+ 2hpq+S=[2d-(4d-5)p]\delta-a+h\,E r^2-\langle r,Ar\rangle,
+\tag{1}
 \]
-Each pair of distinct edges contributes at most one to the latter sum. If e<=6 then sum r^2<=2a+e(e+1)=28-3e+e^2<=46. If e=7 then a=0 and equality 56 requires every pair of edges in Y to intersect. Seven pairwise intersecting edges in a simple graph form a star of degree seven (a pairwise intersecting non-star edge family has at most three edges), impossible in a 5-regular graph. Therefore sum r^2<56 always, contradiction. So
+where the nonnegative slack is
 \[
-75\le D_2(4)\le76,\qquad 331\le V_3(9)\le332.
+ S=\sum_{j=1}^k(a_j^2-1)(2h-a_j)\|u_j\|_2^2,\quad
+ a_j=\lambda_j+h,\quad u=f-p.
 \]
-The three-coordinate family gives 75; the exclusion of 76 is a concrete remaining finite problem.
+Indeed a_j(h^2+1-lambda_j^2)-2h=(a_j^2-1)(2h-a_j). The nonconstant eigenvalues a_j belong to {-1} union [1,2h]. The coefficient vanishes at levels 1,2,3 and is positive at all levels j>=4. (Only levels present for that k are included.)
 
-## 5. Trace-class exact theorem for monotone juntas
+On X, r lies in {0,1,2}, so h E[1_X r^2]-a <=(2h-1)a. On Y, r=b. Its contribution including its own edge energy, in unnormalized sums, equals
+\[
+ h\sum_{v\in Y} b_v^2-2\sum_{uv\in E(Y)}b_ub_v
+ =\sum_{uv\in E(Y)}[h(b_u+b_v)-2b_ub_v].
+\]
+Under (E) this is at most (2h-1)sum_Y b_v. All other terms in the adjacency energy are nonnegative and may be dropped. Equation (1) therefore gives
+\[
+ 2hpq \le (4d-5)q\delta.
+\]
+As q>0, substitution yields
+\[
+ p\le\frac{d(4d-5)}{2(2d-1)(2d-3)}
+ =\frac{B}{N}\left(1+\frac1{4k-2}\right).
+\]
+This proves the independent-complement claim vacuously under (E), and also the claim for Delta(Y)<=2: all degree pairs on edges are in [1,2]^2, and the maximum of the bilinear expression occurs at a corner. The three distinct corner values are 2h-2, 3h-4, 4h-8, all strictly below 4h-2.
 
-For completeness the trace construction is sharp among downward trace families on a fixed T, provided k>=|T|+2. Indeed let C be a downward-closed family of traces, with X={k-sets A:A intersect T in C} and Delta<=2. If both S and T minus S were selected, a vertex of trace S would have at least k+1-|T minus S|>=3 selected neighbors whose omitted point is outside T. Thus C has at most one of each complementary pair. If it has exactly one of each pair (the self-dual case), every maximal trace S has |T minus S|<=2: all missing-coordinate additions are rejected, so all their complementary traces are selected and contribute disjoint neighbors. The complements of maximal traces form the minimal generators of the dual upward family, of sizes one or two. Self-duality implies these generators are pairwise intersecting. If there is a singleton, all minimal generators meet it, so it is the only minimal generator, yielding a dictator. Otherwise the pairwise-intersecting edges form a star or triangle. A proper star with at least two edges is not self-dual: the singleton center is losing and its complement is also losing. The triangle is self-dual, and gives precisely the three-coordinate majority construction. Thus in this saturated monotone junta subclass the only profiles are dictator and triangle, and the triangle has the larger k-layer.
+For d=3,4,5, all degree pairs on Y-edges belong to [1,d]^2, with corner values 2h-2, d^2-3d-2, -4d, all strictly below 4h-2. Thus (E) holds unconditionally. For d=6 choose a largest feasible X minimizing e(Y). No Y-vertex can have degree d within Y, because it could be added to X. If v in Y has Y-degree d-1, it has a unique X-neighbor u. If deg_X(u)<=1 we can add v, impossible. Otherwise swap u out and v in. This preserves feasibility and reduces e(Y) by (d-1)-(d-3)=2, contradicting minimality. Thus Delta(Y)<=d-2=h=4 for this extremizer. On [1,4]^2 the corner values are 6,12,0, all strictly below 14=4h-2. Again (E) holds. The trace-three construction has independent Y (each member of Y contains two of the three trace points) and attains equality for every k.
 
-For nonsaturated trace families and unrestricted nonmonotone traces, no extremality conclusion follows from this argument. Exact MILP exploratory tests of self-dual traces with 3<=|T|<=9, k=10, found the majority value (not independently certified and not relied on). The main open obligation is a sharp global bound or a counterexample to the trace-three candidate; even k=4 still has a one-vertex gap.
+The exact unrestricted values are therefore
+\[
+\begin{array}{c|rrrr}
+ k&2&3&4&5\\
+ D_2(k)&7&22&75&266\\
+ V_3(2k+1)&23&86&331&1290
+\end{array}
+\]
+No computational search or assumed structural characterization is needed. The swap argument works for every d, so a remaining general case is Delta(Y)<=h but with edge degree pairs violating (E).
 
-## 6. Next steps
+**Equality information.** If the edge condition is strict for all Y-edges, equality forces e(Y)=0. This applies when Delta(Y)<=2, for all k, and to the extremizers just used for k<=5. Equality in (1) also forces S=0 and r=0 or 2 on X. Thus under an independent-complement hypothesis any optimum has slice polynomial degree at most three, and every selected vertex is either isolated or of induced degree two. This yields the eventual classification below.
 
-The new strict layer reduction, spectral bound, and small-k exact results are independent of the exploratory optimization. A productive next route is to strengthen the nonnegative-defect inequality using higher moments or local edge exchanges. The elementary lower construction and the source disproof are accepted mathematically; the new extremal question is a companion, not part of the original eventual-conjecture count.
+## 5. Eventual uniqueness with independent complement
+
+For sufficiently large k the only attaining X with independent Y is, up to relabeling, the trace-three family. Here is a proof using Filmus's slice junta theorem. From equality in Section 4, f is Boolean and belongs to U_3 (the span of monomials of degree at most three on the slice). Filmus, [Junta threshold for low degree Boolean functions on the slice, Theorem 1.1](https://arxiv.org/abs/2203.04760), implies for n>=2k and k>=6 that f depends on at most an absolute constant number m(3) of coordinates. Let T be such a set, and assume k>=|T|+2, which holds eventually. All traces are realizable.
+
+Let C be the selected traces. If both S and T minus S were selected, any k-set of trace S would have at least k+1-|T minus S|>=3 selected disjoint neighbors of complementary trace (the omitted point lies outside T). If both traces were rejected, two disjoint k-sets of those traces exist, contradicting independence of Y. Thus C is self-dual: exactly one of each complementary pair is selected.
+
+Moreover the rejected traces are upward closed. Otherwise there is a rejected U and selected U+i for some i outside U. Self-duality makes T minus (U+i) rejected. Those two rejected traces are disjoint and leave exactly one point of T uncovered, so they extend to disjoint k-sets by partitioning the coordinates outside T. This again contradicts independence. Hence C is downward closed.
+
+For any maximal selected trace S, each one-point addition is rejected, so its complementary trace is selected. This yields |T minus S| distinct selected disjoint neighbors of every k-set with trace S. Consequently |T minus S|<=2. By self-duality the complements of maximal selected traces are exactly the minimal rejected traces. They have size one or two and are pairwise intersecting: disjoint rejected traces U,V would make T minus U rejected by upward closure, contrary to self-duality.
+
+A pairwise-intersecting family of such minimal generators containing a singleton consists solely of that singleton (minimality excludes larger generators containing it). Otherwise it is a pairwise-intersecting edge family, hence either a star or triangle. A proper star with at least two edges is not self-dual: its center singleton and complementary trace would both be selected. A single edge is likewise not self-dual. Thus the only possible profiles are a dictator (one rejected singleton) and the triangle (three rejected pairs). The dictator gives |X|=B and cannot attain the larger bound. The triangle gives exactly the announced construction.
+
+This argument also classifies every attaining X with Delta(Y)<=2, because Section 4 then forces independence. It does not imply a bound for unrestricted large k.
+
+## 6. Remaining unrestricted case
+
+The sharp conjectural value is D_2(k)=B+B/(4k-2) for every k>=2. It is now proved for k<=5, for independent complements at all k, and under (E). For unrestricted large k, the positive spectral slack in (1) must control high-degree components of Y, or a stronger local exchange must reduce those components. The long-walk estimate in Section 3 is a general unconditional upper bound. The original source conjecture is already disproved independently of this companion question. The sharp results above are analytic candidate theorems awaiting independent review; they are not counted as a second original-problem solution.
