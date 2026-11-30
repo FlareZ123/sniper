@@ -25,3 +25,6 @@ Next: investigate whether the critical-denominator/Ahlfors–David and multiplic
 
 
 Further progress (same incarnation): identified the exact S_3 projective symmetry of the objective H_p(1,a,b): common scalar multiplication of the triple and coordinate permutation preserve the minimum. The six normalized pairs are (a,b), (b,a), (a^-1,b/a), (b/a,a^-1), (b^-1,a/b), (a/b,b^-1). Replaced the all-pairs census with an exact canonical-orbit enumeration and independently checked that every optimum and witness agrees with the original exhaustive program for all 21 primes through 1009. The quotient enumerates about one sixth as many representatives (special orbits account for deviations from exactly 1/6). Updated the problem report and C++ source accordingly. This symmetry is a direct consequence of the definition and should not be claimed as a novel theorem.
+
+
+Symmetry proof detail: the original Korobov objective is x|ax||bx| with x the standard representative 1,...,p-1, not |x| pointwise. However the minimum over x is unchanged on replacing x by |x|: pair x>p/2 with p-x, for which the other two absolute residues agree and the first factor is smaller. This validates the common-scaling and coordinate-permutation S_3 symmetry of the minimum, and hence the six-orbit quotient in the census.

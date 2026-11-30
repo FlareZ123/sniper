@@ -21,6 +21,8 @@ is nonempty.
 
 The logarithm is natural. Replacing it by another fixed base does not change either asymptotic question.
 
+The original definition writes the first factor as the standard integer representative x in {1,...,p-1}. This is equivalent inside the minimum to |x|: if x>p/2, replace it by p-x. The other two absolute residues are unchanged because multiplication by -1 preserves absolute residue, while the leading positive factor decreases. Hence a minimizer always has x<=p/2.
+
 ## Source and open-status evidence
 
 The exact definition is the d=2 specialization of I. D. Shkredov, *On the exceptional set in Littlewood's discrete conjecture*, Bulletin of the London Mathematical Society 58 (2026), e70359, DOI [10.1112/blms.70359](https://doi.org/10.1112/blms.70359), first published 17 April 2026. Its introduction states that for d=2 the known general construction only gives Z_M(q;2) nonempty at M=4 log^2 q, and that for d>1 nonemptiness at M=o(log^d q) was not clear. Proposition 4 gives the general M=(2 log q)^d construction.

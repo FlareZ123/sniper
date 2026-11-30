@@ -40,7 +40,7 @@ Sources:
 
 ## 2. Projective symmetry and exact search reduction
 
-For c=(c_0,c_1,c_2) in (F_p^×)^3, let H_p(c)=min_{x nonzero} product_i |c_i x|. Then H_p(lambda c)=H_p(c) for every lambda nonzero, by the change of variable y=lambda x, and H_p is invariant under coordinate permutations. Normalizing c_0=1, the S_3 orbit of (a,b) consists of
+The source writes the first factor as the standard representative x in {1,...,p-1}. In the minimum this can be replaced by |x|: for x>p/2, the representative p-x has the same |ax| and |bx| but a smaller leading factor. Thus the objective is H_p(1,a,b), where H_p(c)=min_{x nonzero} product_i |c_i x|. Then H_p(lambda c)=H_p(c) for every lambda nonzero, by the change of variable y=lambda x, and H_p is invariant under coordinate permutations. Normalizing c_0=1, the S_3 orbit of (a,b) consists of
 [
 (a,b), (b,a), (a^{-1},b/a), (b/a,a^{-1}),
 (b^{-1},a/b), (a/b,b^{-1}).
