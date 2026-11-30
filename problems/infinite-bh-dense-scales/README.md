@@ -10,4 +10,6 @@ Source: Kevin O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2)
 - Q31: every finite B_h set in N^d extends to an infinite one with normalized limsup h^(-d) and liminf zero. Uses F_{p^d} moment-curve blocks with separated shorter sums, extending Wang–Yang's prior one-dimensional construction. The exact supremum is unresolved.
 - Q33: the printed exponent g^(d/h) is false for d>1 by counting; the corrected sharp order is Theta_{d,h}(g^(1/h)), via digit thickening.
 
+[Lean 4 arithmetic kernel](im-results/MixedRadix.lean): mixed-radix injectivity, digit-sum bound, shorter-sum tail separation and translation-layer disjointness compiled with Lean 4.36.0-rc2; only propext and Quot.sound reported. The full number-theoretic and asymptotic arguments are not yet formalized.
+
 Independent mathematical reviews and broader novelty search pending. No verified original count increment. Questions 29 and 32 and the odd-order lower-limit problem are not answered.

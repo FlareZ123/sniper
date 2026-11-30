@@ -8,4 +8,6 @@ Nathanson, [arXiv:2608.07416v4](https://arxiv.org/abs/2608.07416v4), Problem 5 a
 
 [All planar separations and higher-order bounds](im-results/all-planar-separations-agent25.md): using Mazel–Stuhl–Suhov's prior square-lattice packing theorem, the exact leading term for every real separation Delta>0 is sqrt(m_1 m_2/S(Delta)), uniformly when min(m_i)/max(1,Delta) tends to infinity. S is the minimum admissible sublattice index, effectively computable by Hermite normal form. All h have growth order V^(1/h), with explicit constants; the even-order packing upper bounds extend to all fixed convex shapes. Planar disks admit a finite-field lower bound within 95.2% of the upper constant.
 
+[Convex lattice tiles and Hecke quotient lower bound](im-results/hecke-convex-bodies-agent25.md): cyclic Hecke equidistribution and Bose–Chowla give a torus-projection variational lower bound for all h. This proves sharp h=2 asymptotics in every convex lattice tile where optimal packing is lattice-optimal, including fixed planar discrete separation and real dimensions 2,3,8,24. Improves the disk lower bound; arbitrary-shape constants remain open.
+
 Finite maxima, sharp constants in arbitrary convex bodies and h>=3 remain unresolved. No verified complete solution increment.
