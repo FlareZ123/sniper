@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [K_{2,n} list-color monotonicity](k2n-list-color-monotonicity/README.md) | Candidate complete solution | Kaul et al. Conjecture 8: equality at n+1 implies equality at n for every fixed list size. Weighted-degree extension and disjoint-palette witness. Independent reviews and priority pending. |
 | [Odd IRDCS minimum modulus](odd-irdcs/README.md) | Candidate complete | Emanuel 2012: explicit length-200 odd IRDCS with modulus 3 disproves minimum >=9. Exact positive witness. |
 | [List color threshold of K_{2,n}](k2n-list-color-threshold/README.md) | Candidate complete solution | Kaul et al. Conjecture 4: tau(K_{2,n}) ~ sqrt(n/(4 ln 2)); new geometric-mean upper bound and known four-list lower construction. Independent reviews and priority pending. |
 | [IRDCS minimum modulus and 9–6–3](irdcs-minimum-modulus/README.md) | Candidate complete | Myerson Q2 and Lyman–Morris–Toomey 2012 Conj. 1: every n>=17 min modulus>=3; every n>=25 pattern 9,6,3; all moduli multiples of 3 for n>=129. |
