@@ -37,6 +37,14 @@ CHECKS = {
         [CYCLIC + "im-results/c16-exact-certificate-agent6.py"],
         "diameter: 107",
     ),
+    "c17": (
+        [CYCLIC + "im-results/c17-exact-certificate-agent6.py"],
+        '"diameter": 128',
+    ),
+    "c18": (
+        [CYCLIC + "im-results/c18-exact-certificate-agent6.py"],
+        '"diameter": 151',
+    ),
     "zigzag": (
         ["problems/polygon-zigzag-eccentricity/im-results/zigzag-certificate.py"],
         "all exact checks passed",
