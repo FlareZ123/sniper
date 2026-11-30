@@ -7,6 +7,9 @@ from collections import Counter
 
 # Keys are nondecreasing binary exponents, coordinates lexicographic.
 HAAR = {
+(1,1,1,1,1,1): [0,32,35,45,58,44,27,40,46,39,10,20,7,61,34,41],
+(1,1,1,1,1,1,1): [0,104,83,88,52,75,42,34,100,24,78,45,64,46,117,109,35,110,41,10,14,74,60,101,115,43,32,87,38,73,108,12],
+(1,1,1,1,1,2): [0,91,125,78,111,100,126,59,45,52,122,94,28,120,102,101,24,112,42,5,106,104,14,37,66,71,81,31,124,121,40,41],
 (1,3): [0,13,12,2],
 (2,2): [0,1,2,4,5,9],
 (1,1,1,2): [0,20,21,1,18,16,7,25,3],
@@ -120,8 +123,8 @@ def rooted_exact(M):
 
 def verify_haar():
     exc={(1,1),(1,1,1),(1,2),(1,1,1,1),(1,1,2),(1,1,1,1,1)}
-    required={p for t in range(4,8) for p in partitions(t) if 2<=len(p)<=5 and p[-1]>1 and p not in exc}
-    assert set(HAAR)==required and len(HAAR)==28
+    required={p for t in range(4,8) for p in partitions(t) if 2<=len(p) and p not in exc}
+    assert set(HAAR)==required and len(HAAR)==31
     for p,S in sorted(HAAR.items()):
         pts,idx,add,neg=tables(tuple(2**i for i in p));n=len(pts)
         S=set(S)
@@ -196,4 +199,4 @@ def verify_c4sq():
 
 if __name__=="__main__":
     verify_haar();verify_c4sq()
-    print("28 Haar certificates + 35 exact realizations PASS")
+    print("31 Haar certificates + 35 exact realizations PASS")
