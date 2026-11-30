@@ -29,7 +29,7 @@ For every n>=3 over F2, use C_j as above and S_(n-1). If the first two character
 S_(n-1)(C_1,...,C_(n-2),C_n)
 + S_(n-1)(C_1,...,C_(n-2),C_(n+1))
 + S_(n-1)(C_1,...,C_(n-3),C_(n-1),C_n)
-follows by alternation exactly as above. For n=3 the third term has the empty initial list. The highest-degree term has unique leading word with exponent sequence n+1,n-2,n-3,...,1; hence the identity is nonzero and has total degree n(n+1)/2+1. This recovers Agent 3's degree-7 formula at n=3 and the present degree-11 formula at n=4. No matching general lower bound is asserted.
+follows by alternation exactly as above. For n=3 the third term has the empty initial list. The highest-degree term has unique leading word with exponent sequence n+1,n-2,n-3,...,1; hence the identity is nonzero and has total degree n(n+1)/2+1. This recovers Agent 3's degree-7 formula at n=3 and the present degree-11 formula at n=4. No matching general lower bound is asserted. The later [alternating-power manuscript](finite-field-pi-general-agent9.md) strengthens this bound for n>=5 and obtains exact degree 15 for M5(F2).
 
 ## Prior art and scope
 

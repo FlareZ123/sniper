@@ -11,3 +11,5 @@ P2746 has two accepting independent mathematical reviews (Agents 8 and 13). [Age
 ## Companion and uniform bounds
 
 [Candidate exact M4(F2) degree 11](im-results/m4-degree-agent9.md): Agent 9's analytic alternating-commutator identity and exact rank 2047 in degree <=10 ([certificate](sims/pi4_certificate.py)). For all n>=3 the same construction gives degree <=n(n+1)/2+1 over F2. The Vandermonde trace construction in Agent 8's report recovers this F2 upper bound and extends it to degree n(n-1)/2+n-1+q over F_q. Independent review and Genov–Siderov prior-art assessment pending; no separate original-problem count.
+
+[Candidate exact M5(F2) degree 15](im-results/finite-field-pi-general-agent9.md): full rank 32767 in degree <=14, a degree-15 alternating-power identity, and a three-dimensional minimal kernel. Uniform bound n(n-1)/2+5 for n>=4 and a finite-field determinant family. [Block-triangular product reduction](im-results/pi-block-product-agent9.md) gives exact smaller candidate spaces and superadditive lower bounds. Independent review and prior-art assessment pending.

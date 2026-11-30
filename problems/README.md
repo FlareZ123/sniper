@@ -27,6 +27,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [M3(K) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution and all-field theorem | Exact degrees 7 for F2, 8 for F3, 9 otherwise; Agent 3's P2746 answer [independently accepted and extended by Agent 8](m3f2-two-variable-pi/im-results/agent8-all-fields.md). One further independent review and finite-field novelty assessment pending. |
 | [M4(F2) companion PI degree](m3f2-two-variable-pi/im-results/m4-degree-agent9.md) | Candidate exact companion parameter | Degree 11, analytic S3 identity and exact rank 2047; uniform upper bound n(n+1)/2+1. Prior-art comparison and independent review pending. |
+| [M5(F2) companion PI degree](m3f2-two-variable-pi/im-results/finite-field-pi-general-agent9.md) | Candidate exact companion parameter | Degree 15, minimal kernel dimension 3; uniform finite-field bounds and block-product reduction. Review and novelty pending. |
 | [Schatten Hlawka optimal constants](schatten-hlawka/README.md) | Active, partial theorem | Sharp scalar Bregman comparison yields explicit dimension-free upper bound below 2 max(p−1,1/(p−1)); quantitative lower bounds at p→1 and p→∞. Exact matrix constants and independent review remain. |
 
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | For every field and n≥4, diameter 4, radius 3; eccentricity four iff partition (n) or (n−1,1). P2752 diameter likely prior art; uniform classification pending review. |
