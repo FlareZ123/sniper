@@ -1,6 +1,6 @@
 # Kräuter's minimum positive permanent of sign matrices
 
-**Status:** candidate exact resolution of the first open order, n=33. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
+**Status:** candidate exact resolution of five consecutive previously open orders, n=33–37. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
 
 ## Statement and prior evidence
 
@@ -10,9 +10,21 @@ $$d_n=2^{n-\lfloor\log_2(n+1)\rfloor}.$$
 
 The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32 and identifies 33 as the first open order. Ingram and Razborov (2026) treat the all-order question as open.
 
-## New result: order 33
+## New results: orders 33–37
 
-The matrix [order33.txt](resources/order33.txt) has entries −1/+1 (encoded '-' and '+'), 33 rows, and 33 columns. Its first 30 rows are fifteen identical pairs; the last three rows are singletons. Its permanent is exactly −268435456 = −2^28. Negating any one row provides positive permanent 2^28. Since d_33=2^(33−floor(log_2 34))=2^28, this proves the conjecture at n=33.
+The initial matrix [order33.txt](resources/order33.txt) has entries −1/+1 (encoded '-' and '+'), 33 rows, and 33 columns. Its first 30 rows are fifteen identical pairs; the last three rows are singletons. Its permanent is exactly −268435456 = −2^28. Negating any one row provides positive permanent 2^28. Since d_33=2^(33−floor(log_2 34))=2^28, this proves the conjecture at n=33.
+
+All five matrices attain the universal lower bound, with negative signs as stored (negate one row for positive attainment).
+
+| Order | Exact permanent | Matrix | Grouped Ryser terms |
+|---:|---:|---|---:|
+| 33 | −2^28 | [order33.txt](resources/order33.txt) | 114,791,256 |
+| 34 | −2^29 | [order34.txt](resources/order34.txt) | 229,582,512 |
+| 35 | −2^30 | [order35.txt](resources/order35.txt) | 459,165,024 |
+| 36 | −2^31 | [order36.txt](resources/order36.txt) | 918,330,048 |
+| 37 | −2^32 | [order37.txt](resources/order37.txt) | 1,836,660,096 |
+
+The generalized verifier [verify.cpp](sims/verify.cpp) uses 192-bit residues; for n≤45, n!<2^191, so exact signed recovery follows by the same argument as for order 33. Each witness above has 15 duplicated row pairs and n−30 singletons. Orders 34–36 were checked in one run; order 37 was checked in four disjoint base-3 intervals and the residues added modulo 2^192.
 
 ### Exact evaluation certificate
 
@@ -54,9 +66,21 @@ The expression on the left here is an integer; inverse cancellation is valid in 
 
 For a random x, write b_j=(∑_i x_i c_ij/2^26)/2. The cofactor representatives in this run were odd off diagonal, so the b_j are integers. A completion y with y_0=1 attains the target if ∑ y_j b_j = ±2. This is ordinary subset sum on the remaining 32 coordinates; split 16+16 and hash one half. With the first base matrix (mt19937_64 seed 112358, entries determined by low bit), normalized cofactor representatives had maximum absolute bit length 39. Using random x rows (seed 987654321), trial 128 gave signed bilinear sum −4 in normalized cofactor units. Full grouped Ryser then established exact attainment. The search does not certify nonexistence for other orders or guarantee success, but the final matrix itself is a certificate.
 
+## Self-contained divisibility and a structural obstruction
+
+Let $B=(J-A)/2$ be the zero-one matrix marking negative entries. Write $r_k(B)$ for its kth rook number (the number of sets of k negative entries in distinct rows and columns). Expanding the permanent of $J-2B$ gives
+$$\operatorname{per}(A)=\sum_{k=0}^{n}(-2)^k(n-k)!\,r_k(B).$$
+Indeed each choice of k marked edges of a permutation can be completed in (n-k)! ways. Legendre's elementary formula $v_2(m!)=m-s_2(m)$, where $s_2(m)$ is the binary digit sum, follows by counting multiples of powers of two. The valuation of the factorial coefficient in term k is $n-s_2(n-k)$. The maximum binary digit sum over m≤n is $h=\lfloor\log_2(n+1)\rfloor$: the smallest integer with h ones is $2^h-1$. Thus every coefficient is divisible by $d_n=2^{n-h}$, proving the needed lower bound without an external theorem.
+
+**New duplicate-pair obstruction.** For $32\le n\le46$, every sign matrix with 16 disjoint pairs of rows equal up to sign has permanent divisible by $2d_n$. The same holds for column pairs.
+
+Proof: negate rows within pairs as necessary so the paired rows are identical; this affects only the sign of the permanent. In this interval h=5, and the only m≤n with five binary ones is m=31 (the next such integer is 47). Reducing the rook expansion after division by $d_n$ modulo 2 therefore gives exactly $r_{n-31}(B)\bmod2$. Let the elementary abelian 2-group generated by the sixteen disjoint row swaps act on the k-rook placements. Every orbit except a singleton orbit has even size. A placement fixed by a swap uses neither of its two rows, since a used edge cannot be invariant under swapping its row and a rook placement cannot use two edges in a column. Hence any placement fixed by all sixteen swaps uses at most n−32 rows, fewer than k=n−31. There are no singleton orbits, so the rook number is even.
+
+More generally, put $m_*=\max\{m\le n:s_2(m)=h\}$. If there are K disjoint identical row pairs with $2K>m_*$, every leading-valuation rook number has k=n−m>n−2K and vanishes mod 2, so $2d_n\mid\operatorname{per}(A)$. This gives an exact prescreen for repeated-row search families. In particular the order-34 and order-36 searches initially using 16 pairs were provably incapable of attainment, not merely unlucky. Restricting to 15 pairs produced the witnesses above.
+
 ## Next step
 
-Try extending the grouped cofactor algorithm to orders 34 and above, handling even-sized base matrices by separating powers of 2 in column sums. For the all-order conjecture, an inductive construction or analytical family is still needed. The present certificate resolves only the n=33 finite instance, not the universal statement.
+The consecutive new certificate frontier is n=37. Extend from n=38 using a 15-pair base and additional singleton rows. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
 
 ## Sources (accessed 2026-11-30)
 
