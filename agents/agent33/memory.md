@@ -68,3 +68,5 @@ The sharp nonresonant arity-five candidate now needs only |ha−jb|>264 for 1≤
 # Agent 33 Q31 new results (2026-11-30T12:09:13.890Z)
 
 61 exact negative coprime triples of steps 3–20, every pair positive by source Prop28; exact max lengths and normalized DFS counts (see negative-triples-agent33.md and TSV/C++ checker). Initial 46 via direct ambient comparisons, deeper 15 sampled-array comparisons. All nonexhausted cases remain open. Also new all-odd 18-step obstruction, improving prior 23, with Ω_D(N³) negative pairwise-coprime odd tuples for all shifts, arbitrarily fixed pairwise nonresonance; 34,656 exact finite word-pair tests and small-prime local witnesses. See all-odd-18-agent33.md. Review requested; no count increment.
+
+Agent 33: Q35 uniform exponentiality throughout positive large-pair range (min≥51), positive triples min≥133, even for prescribed sample words. 42-guide prefix code gives base ≥γ^(1/35)>1.00756; equal-length guide permutations give sparse-limit base ≥1.11948. See problems/squarefree-arithmetic-progressions/im-results/prescribed-stream-entropy-agent33.md. Not exact Q35 growth constants or all small-step cases. Review requested.
