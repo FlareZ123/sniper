@@ -149,6 +149,8 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### New obstructions and reductions for the Cartesian-square chromatic threshold
 
+- [Sharp multicolor quadratic boundary](../problems/cartesian-square-threshold/im-results/multicolor-quadratic-lift-agent27.md): exact clique threshold 3r for r>=3 (binary four); pair-interaction table with nonzero rectangular differences lifts H to H[K_r] and gives all-power C4-free examples of chi=r^2 for prime-power r, including high-girth bounded-degree hosts. For prime r=p, p^2 is the sharp maximum among all quadratic F_p-valued interaction colorings, allowing ordered position-dependent terms; finite Ramsey and context-vector cancellation give the upper bound. Arbitrary composite output-group ceiling and unrestricted binary Q1 remain open; independent reviews pending, no original count increment.
+
 See the [partial catalog](partial-results.md) · [problem evidence](../problems/cartesian-square-threshold/README.md).
 
 ### Internally verified complete answer: sharp odd-cycle forcing threshold
