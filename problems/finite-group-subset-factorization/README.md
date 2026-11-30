@@ -23,3 +23,8 @@ Prove the even-field family uniformly, or extend exact certificates to q=64 and 
 - q=64 remains open; three residual certificates found, harder cases not ruled out.
 
 Independent review and external priority remain pending; no verified original-count increment.
+
+## Uniform full-torus theorem and further finite cases
+
+- [Uniform full-torus constructions](im-results/psl2-full-torus-agent21.md): for any odd prime p, every split with p on one side and the full split or nonsplit torus order dividing the opposite factor is realized. In particular **all PSL2(p) with (p-1)/2 or (p+1)/2 prime have CFS**, without a size bound. The nonsplit construction works also over odd extension fields when the full field order belongs to the opposite factor. Exact sanity tests pass 19 primes. This is the strongest analytic partial result here.
+- [PSL2(53) and PSL2(67)](im-results/psl2-odd-53-67-agent21.md): 16 additional direct residual certificates, each group fully settled. Neither satisfies the prime-neighbor hypothesis. Together with the earlier groups and analytic theorem, all odd prime fields through p=67 are now covered; p=73 and 83 also follow analytically. Mixed proper divisors of both tori remain the key obstruction to the uniform argument.
