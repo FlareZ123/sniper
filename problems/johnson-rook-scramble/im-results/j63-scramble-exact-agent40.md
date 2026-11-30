@@ -149,6 +149,39 @@ The seven Fano triples listed in the dissociation-number lemma are independent. 
 \]
 completing the proof.
 
+## 3. A uniform lower bound for J(n,3), n >= 8
+
+The same construction gives a further, non-exact family bound:
+\[
+\operatorname{sn}(J(n,3))\ge 9n-33\qquad(n\ge8).
+\]
+
+Let N=binom(n,3), d=3(n-3), and take as eggs all connected vertex sets of size at least three. As above, the complement of a hitting set must induce maximum degree at most one. If F is such a set and f=|F|, let p be the number of 2-subsets occurring in two members of F. A pair cannot occur three times, and no triple can contain two repeated pairs, so 2p<=f. Counting pair incidences gives
+\[
+3f\le {n\choose2}+p\le {n\choose2}+f/2,
+\]
+hence f<=n(n-1)/5. The hitting number is therefore at least
+\[
+{n\choose3}-\frac{n(n-1)}5.
+\]
+For n>=8 this is at least 9n-33 (the difference, multiplied by 30, is 5n^3-21n^2-254n+990, positive and increasing from n=8).
+
+For the egg-cut number, a cut separating two eggs has both sides of size at least three. By complement symmetry write 3<=s<=N/2. The Johnson graph has degree d and Laplacian spectral gap n. If s=3, then e(U)<=3 and
+\[
+|\delta(U)|=3d-2e(U)\ge9n-33.
+\]
+For 4<=s<=8, the elementary estimate e(U)<=binom(s,2) gives
+\[
+|\delta(U)|\ge sd-s(s-1)=s(3n-8-s)\ge9n-33
+\]
+for n>=8. For s>=9, the spectral bound
+\[
+|\delta(U)|\ge ns(1-s/N)
+\]
+is increasing up to N/2 and at s=9 is at least 9n-33, since N/n=(n-1)(n-2)/6>=7>27/11. Thus the egg-cut number is at least 9n-33. Both components of the scramble order are at least 9n-33, proving the bound.
+
+This linear lower bound is not asserted to be sharp and is asymptotically weaker than the repository's fixed-rank asymptotic result. Its value is as a short uniform finite-n certificate and as a reusable dissociation/edge-cut construction.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
