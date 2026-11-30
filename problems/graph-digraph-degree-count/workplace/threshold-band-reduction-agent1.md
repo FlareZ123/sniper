@@ -95,3 +95,27 @@ The \(2\nu\) normalized vectors
 are orthonormal and orthogonal to the unique degree-balance null vector. Their compression has the same lower bound, so \(\Sigma\) has at least \(2\nu\) non-null eigenvalues at least \(2\varepsilon(1-\varepsilon)\).
 
 This gives a quantitative dichotomy for the interval band. If \(\nu\varepsilon\to\infty\), there are an increasing number of independent covariance directions whose variances collectively diverge; if \(\nu\) is small, the known convex-bipartite chain-cover duality partitions the band into few Ferrers blocks. This is a covariance certificate only: it does not by itself prove a local central limit theorem, control lattice span, or bound the ratio of central masses. Those are the remaining analytic obligations.
+
+
+## Exceptional-vertex / threshold-backbone dichotomy
+
+Let \(\mu\) be the maximum matching size of the cross band \(F_\varepsilon\), and choose a minimum vertex cover \(C\) of \(F_\varepsilon\). By König's theorem, \(|C|=\mu\). Put \(E=H\cup C\) and \(V_0=V\setminus E\). Every pair in \(V_0\) is extreme: otherwise it would be a non-extreme cross pair in \(F_\varepsilon\), but neither endpoint lies in its vertex cover.
+
+Define the threshold graph \(T\) on \(V_0\) by
+\[
+ij\in E(T)\quad\Longleftrightarrow\quad u_i+u_j\ge L.
+\]
+For every pair in \(V_0\),
+\[
+|p_{ij}-\mathbf 1_{\{u_i+u_j\ge L\}}|\le\varepsilon,
+\qquad
+\sum_{\{i,j\}\subset V_0}|p_{ij}-\mathbf 1_{\{ij\in E(T)\}}|
+\le\varepsilon\binom{|V_0|}{2}.
+\]
+Thus the full beta model splits into an exceptional set of size \(|H|+\mu\), unrestricted interactions incident to that set, and an \(\varepsilon n^2/2\)-expected-edit perturbation of a threshold graph on the remaining vertices.
+
+This is a useful exact dichotomy, not yet a counting theorem:
+- large \(\mu\) supplies many nondegenerate covariance directions by the preceding lemma;
+- small \(\mu\) leaves a small exceptional vertex set and a nearly deterministic threshold-graph backbone.
+
+A possible route is to combine the threshold graph's split/nested-neighborhood structure with the existing exceptional-hub comparisons, while handling the sparse perturbation by a uniform enumeration estimate. The current proofs do not yet justify multiplying these factors or ignoring the degree constraints across \(E\).
