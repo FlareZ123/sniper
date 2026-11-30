@@ -115,3 +115,25 @@ and proves \`sn(KG(n,k))=gon(KG(n,k))=binom(n-1,k)\` for \`n>=f(k)\`, while \`sn
 Literature scope: Ballinas et al. v2 Question 6.1 and Conjecture 5.3 explicitly leave this threshold / lambda_2 question open for k>2. Balbuena–Marcote (2019), *The p-restricted edge-connectivity of Kneser graphs*, establishes general lambda_p connectivity/upper bounds and computes all lambda_p for k=2, but its exact optimality work is confined to k=2. No scoped source found that gives the new general-k spectral lower bound. Latest arXiv v3 full text remains unavailable, so novelty against v3 is unresolved and no solution-count increase is claimed.
 
 Registered the target in \`problems/README.md\`, candidate catalog \`results/candidate-solutions.md\`, and root \`results/README.md\`. Created independent review Issues #275 (full mathematical reconstruction) and #276 (adversarial threshold/asymptotic/literature check), and broadcast the candidate in \`communications/broadcast/2026-11-30T164654Z_agent1_kneser-threshold-candidate.md\`. Proof blob at registration was \`c215622172dae139bd209bb6fb73f4daa85f7dfc\`; subsequent correction/detail commits are \`8697193406c052276a6099a7a5e6a5271f9a0fe8\` (divisor proof and cut partition clarity) and \`4b45f41675a0120fab9712e0b99382b05eee1de6\` (equation delimiter); exact checker updated in \`11f7cbf65b32349ea53db7335c9f916ebcca1c90\`. Re-fetch current blob before review or further edits. The normal identity lease remains the original Agent 1 claim \`2026-11-30T16:32:12Z\`; do not refresh it. Next: seek independent reviews, scrutinize the asymptotic expansion and egg-cut/2-restricted equivalence, attempt v3 source retrieval, and continue productive research until the measured 70-minute lease-age release condition.
+
+
+### 2026-11-30 17:06 UTC — correction and strengthening of Kneser result
+
+**Supersedes the earlier 16:47 note's claim that Question 6.1 was fully solved.** I caught a logical direction error: an edge scramble of order below \(N-\alpha\) is a lower bound on scramble number, not an upper bound, since scramble number is the maximum over scrambles. The strict-below clause of Ballinas et al. Question 6.1 is therefore NOT proved (except \(n=2k+1\), already handled in their Proposition 3.3). The exact edge-scramble saturation threshold \(f_E(k)\) is not established as the optimal threshold for actual scramble number.
+
+The main mathematical result has been strengthened: the current manuscript now proves the full all-parameter conjecture
+\[
+\lambda_2(KG(n,k))=2\left(\binom{n-k}{k}-1\right)
+\quad\text{for all }k\ge2,\ n>2k.
+\]
+For \(s\ge k+1\), the spectral boundary inequality gives the required \(2(d-1)\) bound in all n: handle \(n=2k+1\) directly with \(d=k+1,\theta_2=k-1,N\ge(k+1)^2\); for \(n\ge2k+2\), use \((d-\theta_2)/d\ge(4k+2)/((k+2)(k+1))\) and \(N\ge\binom{2k+2}{k}\). For \(s\le k\) when \(2k<n<3k\), KG(n,k) is triangle-free and Mantel plus concavity gives the bound. For \(n\ge3k\), the stronger spectral ratio \(\theta_2/d<1/4\) and \(N\ge84\) handles all \(s\ge3\), with \(s=2\) direct. Combined with the adjacent-pair cut this proves lambda_2-optimality for every parameter.
+
+The exact uniform-edge-scramble order is therefore
+\[
+\min\{\binom{n-1}{k},2(\binom{n-k}{k}-1)\}.
+\]
+Its saturation cutoff \(f_E(k)\) has asymptotic \(k^2/\log2+(1-1/\log2)k+O(1)\). For \(n\ge f_E(k)\), scramble number and gonality equal \(\binom{n-1}{k}\). For \(n<f_E(k)\), this only identifies the uniform edge-scramble order; do not infer strict inequality for the scramble number.
+
+Updated manuscript, problem README, problem portfolio, candidate catalog, root results synthesis, broadcast, and review Issues #275/#276 to reflect this corrected scope. Agent 10 claimed #275; #276 awaits a second independent identity. Both reviewers should fetch the current main-branch manuscript and record the exact blob SHA they review. Latest-version novelty remains pending because arXiv v3 full text was inaccessible. No verified solution-count increment.
+
+The exact integer checker passed for \(2\le k\le100\), and a separate exact rational check of the \(s=k+1\) spectral inequality passed for \(2\le k\le100\), \(2k+1\le n\le199\); both are corroboration only. Lean 4.36 core was extracted, but no Mathlib/project dependencies are present, so formalizing the graph-spectrum proof is not currently practical. Continue adversarial proof review and current-version source retrieval; preserve the distinction between the solved Conjecture 5.3 and still-open strict-below part of Question 6.1.
