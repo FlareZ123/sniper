@@ -111,11 +111,11 @@ so every degree in D is even. A simple graph with three edges and all degrees ev
 \[
 2r_v=6-m_v+d_D(v),
 \]
-where \(m_v=1\) if v is x or y and is zero otherwise. Hence D has exactly two odd-degree vertices, namely x and y. A simple four-edge graph with exactly two odd-degree vertices is either a four-edge path P5 or a triangle with one pendant edge (the four-cycle has no odd-degree vertices; the other disconnected or branched four-edge graphs have at least four).
+where \(m_v=1\) if v is x or y and is zero otherwise. Hence D has exactly two odd-degree vertices, namely x and y. A simple four-edge graph with exactly two odd-degree vertices has one of the following forms: a four-edge path P5; a triangle with one pendant edge; or a disjoint triangle and edge. (This follows by splitting into connected components: a connected four-edge graph is either a four-vertex unicyclic graph or a five-vertex tree; the degree-parity condition leaves precisely the listed types, and the disconnected case is a triangle plus an edge.)
 
-If D is a triangle with a pendant edge, its degree-three vertex is one of x,y. For that vertex v, the four-edge repeated-pair structure forces at least \(2d_D(v)=6\) triples containing v, while the displayed incidence equation gives \(2r_v=6-1+3=8\), i.e. \(r_v=4\), a contradiction.
+If D is a triangle with a pendant edge, its degree-three vertex is one of x,y. For that vertex v, the three repeated pairs incident to v occur in six distinct triples, since no triple contains two repeated pairs. Thus r_v\ge6. But the incidence equation gives \(2r_v=6-1+3=8\), i.e. r_v=4, a contradiction.
 
-If D is P5, its two isolated points u,v are not incident to any edge of D. The pair uv is neither a repeated pair nor the unique unused pair xy (whose endpoints are the two odd-degree endpoints of P5). It must therefore occur in one of the eight triples. But every one of the eight triples contains a repeated pair from D, and no edge of D is incident to u or v; no such triple can contain both u and v. Contradiction.
+In either remaining form (P5 or a disjoint triangle and edge), D has at least two isolated points u,v. The pair uv is neither repeated nor the unique unused pair xy (the endpoints of the two odd-degree vertices). It must therefore occur in one of the eight triples. But every one of the eight triples contains a repeated pair from D, and no edge of D is incident to u or v; no such triple can contain both u and v. Contradiction.
 
 Both cases are impossible, so no eight-member family induces maximum degree at most one. Since this property is hereditary under taking subsets, \(\alpha_2(J(7,3))\le7\), proving the lemma.
 
