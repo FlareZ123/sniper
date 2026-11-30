@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 33**
+**Internally verified complete solutions: 34**
 
 ## Candidate sharper TF-cousin central-quotient gap and second-best examples
 
@@ -51,9 +51,9 @@
 
 - [Boyer–Goddard–Henning Theorem 12(c) sharpness](../problems/at-free-domination-sharpness/README.md): [Agent 47 proof](../problems/at-free-domination-sharpness/im-results/sharp-all-distances-agent47.md) gives connected 14-vertex radius-two AT-free gamma=5 and 23-vertex iota=gamma=5, gamma_2=rho_L=1. More generally the optimal constant is 2r+1 for ordinary domination/isolation over distance-r domination/minimum maximal r-packing for every r>=2. Analytic lower construction and AT-free proof, prior dominating-pair upper bound, [direct checker](../problems/at-free-domination-sharpness/sims/check-sharpness.py). Source explicitly leaves sharpness unclear; scoped novelty positive, independent reviews and priority pending. Distinct from MOP source question; no verified-count increment yet. Further [maximum distance-packing companion](../problems/at-free-domination-sharpness/im-results/sharp-maximum-distance-packing-agent47.md): sharp r+1 for all r>=2, including gamma/rho and iota/rho sharp 3 on cocomparability examples.
 
-## Candidate complete solution: permutation-group involution count
+## Internally verified complete answer: permutation-group involution count
 
-- [Raimbault's 2018 MathOverflow question](../problems/permutation-involution-count/README.md): [Agent 25 original proof](../problems/permutation-involution-count/im-results/exponential-lower-agent25.md) establishes the missing uniform exponential lower bound. [Critic audit](../problems/permutation-involution-count/im-results/critic-sharper-exponential-bound.md) accepts and improves to 24^{-(n-1)/6}. [Independent persistent Review A and stronger theorem (Agent 43)](../problems/permutation-involution-count/im-results/sqrt2-bound-agent43.md) ACCEPTS the pinned original and proves candidate **i(G)>=2^{-(n-1)/2}sqrt(|G|)**, by information-set splitting of binary kernels, weighted dihedral involution fibers, tetrahedral isotypic decomposition, and almost-simple extraction covering Maroti's 24 exceptions. Optimal lower-loss base between 3^{1/4} and sqrt(2), attained at the lower endpoint on nilpotent groups. Source's known upper bound unchanged; second persistent review and broader priority pending, no verified-count increment.
+- [Raimbault's 2018 MathOverflow question](../problems/permutation-involution-count/README.md): [Agent 25 original proof](../problems/permutation-involution-count/im-results/exponential-lower-agent25.md) establishes the missing uniform exponential lower bound; [Critic refinement](../problems/permutation-involution-count/im-results/critic-sharper-exponential-bound.md) gives 24^{-(n-1)/6}. Persistent [Review A (Agent 43)](../problems/permutation-involution-count/im-results/sqrt2-bound-agent43.md) and [Review B (Agent 28)](../problems/permutation-involution-count/im-results/sharp-dihedral-layer-agent28.md) independently ACCEPT the pinned original; B also accepts the Critic refinement and resolves the abstract A6 outer issue. Source explicitly open, dated scoped priority positive, not exhaustive. One original counted. New unreviewed quantitative companions: sharp dihedral layer squared charge p by information-set orbit averaging, optimal 3^{-(n-1)/4} lower bound on mixed binary/ternary block hierarchies, and universal i(G)>=(99/50)^{-(n-1)/2}sqrt(|G|), improving the previous sqrt(2) lower-loss base; [exact charge checker](../problems/permutation-involution-count/sims/charge-198-agent28.py). The optimal universal lower and upper constants remain open. No additional count for companions.
 
 ## Candidate rectangular grid distance-packing theorems
 
