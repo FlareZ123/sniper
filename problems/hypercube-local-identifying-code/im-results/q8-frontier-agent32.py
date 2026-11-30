@@ -3,7 +3,7 @@ Usage: python3 q8-frontier-agent32.py CASE OUTDIR CADICAL LEAN [TIMEOUT]
 P3 indicators are a necessary relaxation: isolates may also be marked.
 Every genuine P3 center can be marked. Only Lean-checked UNSAT excludes a case.
 """
-import hashlib,json,pathlib,runpy,subprocess,sys,time
+import hashlib,itertools,json,pathlib,runpy,subprocess,sys,time
 HERE=pathlib.Path(__file__).parent
 CNF=runpy.run_path(str(HERE/'q8-profile-exclusion-agent17.py'))['CNF']
 CASES={
@@ -30,7 +30,9 @@ CASES={
 '19-19-i0-p3':(19,19,0,0,6,'component'),
 '19-19-i1-p3-even':(19,19,1,0,3,'component'),
 '19-19-i1-p3-odd':(19,19,0,1,3,'component'),
-'19-19-i11-p3':(19,19,1,1,4,'component')}
+'19-19-i11-p3':(19,19,1,1,4,'component'),
+'19-19-i0-p3-two':(19,19,0,0,2,'component'),
+'19-19-i0-atmost1':(19,19,0,0,0,'few-p3')}
 def generate(path,a,b,ip,iq,p3,clean):
     n,N=8,256
     ne=[[v^(1<<i)for i in range(n)]for v in range(N)]
@@ -58,10 +60,19 @@ def generate(path,a,b,ip,iq,p3,clean):
         for y in ne[x]:
             for w in ne[y]:
                 if w!=x:f.add(-z,-(y+1),-(w+1))
-    f.add(f.totalizer(pv,p3)[p3-1])
+    if clean=='few-p3':
+        for x in range(N):
+            for y,z in itertools.combinations(ne[x],2):
+                outside=sorted((set(ne[x])|set(ne[y])|set(ne[z]))-{x,y,z})
+                f.add(-(x+1),-(y+1),-(z+1),*[w+1 for w in outside],pv[x])
+            for selected in itertools.combinations(ne[x],5):
+                f.add(-(x+1),*[-(y+1)for y in selected])
+        f.add(-f.totalizer(pv,2)[1])
+    else:
+        f.add(f.totalizer(pv,p3)[p3-1])
     fixed={0,1,2}
     for x in (0,1,2):f.add(x+1)
-    if clean:
+    if clean and clean!='few-p3':
         for x in (0,1,2):
             for y in ne[x]:
                 if y not in fixed:f.add(-(y+1))
