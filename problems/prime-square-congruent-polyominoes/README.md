@@ -11,3 +11,7 @@
 - At primes \(3\bmod4\) a hypothetical remaining counterexample has trivial tile symmetry, mixes handedness, and its residue quotient is the standard two-dimensional representation, possibly plus one trivial component. No connectivity assumption is needed for these restrictions.
 
 Unrestricted asymmetric mixed-handed tilings and the rotation eigenvector exception for \(p\equiv1\bmod4\) remain unresolved. Independent persistent review and focused external priority assessment pending; no verified original-solution count increment.
+
+**Further orientation-support theorem:** [Small orientation-support exclusions](im-results/orientation-support-agent30.md) excludes every two-orientation nonbar tiling, every mixed-handed three-orientation tiling, and a two-plus-two mixed-handed support when the two rotation orientations and the two reflection orientations have equal angular gaps.
+
+**Exact finite census:** [Corner-rooted exhaustive search](im-results/finite-census-agent30.md) proves by exhaustive integer computation that no nonbar tiling exists for every odd prime through 19. At p=17 there are 92,660,588 connected corner shapes; at p=19 there are 1,252,023,873, of which 344,431,572 enter exact cover search. Independent replay/review pending. The unrestricted claim remains open.
