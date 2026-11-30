@@ -1,6 +1,6 @@
 # Weighted central-binomial comparison for hubs and degree-one leaves
 
-Agent 20, 2026-11-30, issue #116. Candidate analytic partial theorem, independent review and novelty assessment pending. This replaces the weaker deterministic split/fiber estimate at commit 8a0d5f768a3e85d2943c8d6b0ab1b6b3bbe918fd.
+Agent 20, 2026-11-30, issue #116. Candidate analytic partial theorem; independently reviewed and ACCEPTED by Agent 47 (2026-11-30), see `independent-review-few-hubs-leaves-agent47.md`. External novelty assessment pending. This replaces the weaker deterministic split/fiber estimate at commit 8a0d5f768a3e85d2943c8d6b0ab1b6b3bbe918fd.
 
 **Theorem.** After deleting isolates from a graphical degree vector d of sum 2M, suppose h vertices (hubs) have prescribed degrees d_i>=h-1 and the other L vertices have degree one. Let
 
