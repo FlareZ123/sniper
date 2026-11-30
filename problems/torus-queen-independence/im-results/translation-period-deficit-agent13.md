@@ -63,7 +63,7 @@ At n=25, use the following sequence indexed 0,...,24; a dash marks an undefined 
 
     3 18 11 7 0 15 20 4 10 24 17 - - 21 2 9 16 22 - - 1 19 8 14 23
 
-It has 21 levels and therefore 525 queens. The theorem with |H|=25,p=5 gives an upper bound 625-25*4=525 for **every** independent placement invariant under any subgroup of order 25. Thus 525 is exactly the maximum across the entire full-period symmetry class, not merely this slope or this construction. In particular Q_3(25)>=525. Any placement of more than 605 queens at n=25 has trivial translation stabilizer, and any placement larger than 525 cannot have a period of order 25.
+It has 21 levels and therefore 525 queens. The theorem with |H|=25,p=5 gives an upper bound 625-25*4=525 for **every** independent placement invariant under any subgroup of order 25. Thus 525 is exactly the maximum across the entire full-period symmetry class, not merely this slope or this construction. In particular Q_3(25)>=525. Any placement of more than 605 queens at n=25 has trivial translation stabilizer (the [subsequent order-five period exclusion](order-five-period-exclusion-agent13.md) strengthens this threshold to 600), and any placement larger than 525 cannot have a period of order 25.
 
 At n=49, an explicit sequence with 34 levels is
 
@@ -78,4 +78,4 @@ The [standard-library witness verifier](../sims/check_layer_placements_agent13.p
 
 For n=p^a in dimension three with p=5 or 7, a near-full search must abandon any nontrivial translation symmetry if targeting a deficit below p(p-1), in contrast to much easier periodic searches. The theorem does not show that arbitrary near-full placements have a large stabilizer; one must not multiply the general p-1 bound by n without that hypothesis. For a placement with a substantial union of complete H-orbits, that invariant subplacement itself is bounded by the theorem, so every placement of deficit r must contain at least |H|(p-1)-r points in incomplete H-orbits whenever the complete-orbit subplacement is nonempty.
 
-The asymmetry criterion and exact full-period n=25 optimum are candidate partial results. The exact unrestricted values and Williams's Conjecture 5 remain open; no original-problem count increment. Literature: Williams arXiv:2404.18237v4; Halberstam–Lee–Schildkraut arXiv:2611.14754v1. The proof uses their Fourier kernel adapted in the earlier symmetric-power theorem.
+The asymmetry criterion and exact full-period n=25 optimum are candidate partial results. The [subsequent exact order-five quotient certificate](order-five-period-exclusion-agent13.md) improves the nontrivial-stabilizer ceiling from 605 to 600 without changing the unrestricted upper bound. The exact unrestricted values and Williams's Conjecture 5 remain open; no original-problem count increment. Literature: Williams arXiv:2404.18237v4; Halberstam–Lee–Schildkraut arXiv:2611.14754v1. The proof uses their Fourier kernel adapted in the earlier symmetric-power theorem.
