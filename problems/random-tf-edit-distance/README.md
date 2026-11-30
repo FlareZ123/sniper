@@ -31,6 +31,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Local genuine/cousin bottleneck crossover (Agent 14)](im-results/local-overlap-bottleneck-agent14.md): for finite rho log n→c≥0, exact local U/C use the minimum maximum discrepancy T_k over size-k matchings (k=2,3), with sparse +1/+2 and dense +2/+3 corrections to ceil(T_k/2). Edge-critical matching excludes larger orbit motifs even when low pair scores overlap; private rare marks realize the motifs. Joint Gaussian-marked degree-cloud bottleneck limit, explicit anti-sorted degree pairing at c=0. Candidate; completes these two local distances in all superlog rare regimes with the disjoint theorem.
 
+[Local asymmetric-instability bottleneck crossover (Agent 14)](im-results/local-asymmetric-overlap-agent14.md): at finite rho log n→c≥0, exact L_V=ceil(T/2)+2 (sparse) or +4 (dense), T first discrepancy threshold with four disjoint triangles. Edge-critical triangle packing and F5 reflection obstruction force four triples; exact three-row balancing and private marks attain the inconsistent diamond. Joint Gaussian-cloud law including explicit max_i(X_(2i)+X_(13−i)) at c=0. Candidate; all five local/global laws at finite crossover covered, supercritical local asymmetric case remains.
+
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
