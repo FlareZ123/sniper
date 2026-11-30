@@ -58,17 +58,75 @@ Fix a high edge UW; T=U+W has dimension 5 and T outside U union W has exactly ei
 
 This proves m>=13 without relying on search. The remaining exact question is whether a 13-edge family exists. The 14-edge witness is a strict counterexample to the unconditional extension of the small-s linear formula, not a disproof of the already established range.
 
-## 3. Exact reduction of the cut problem across the double-spread range
+## 3. Infinite binary counterexample family (even k>=4)
 
-Let G=K_q(2k,k,1), k even >=4, r=B+1+s with 1<=s<=B+1. Write d=q^(k^2)=B^k, N=[2k choose k]_q, g=d(1-q/B^2). Then the minimum boundary over all bipartitions with both sides of size >=r equals
+Put k=2h, A=2^h, B=A^2, D=B/2, a=k-1. For 1<=s<=D-1 there is an explicit family with
 
-    r(d-r+1)+2 mu_s(q,k).
+    mu_s(2,k) <= D + binom(s+1,2).
 
-For c_r and lambda_r the equality follows when mu_s<r-1, and in particular for the new binary case. Indeed r<=2B+2, and for x=r+1<=2B+3<=3B, using B>=16, q<=B^(1/4), N>=B^4,
+In particular, at every s satisfying (s-A)^2<s this beats s(A+1) strictly; at s=A the saving is A/2. Hence the linear continuation fails in every even binary dimension k>=4.
+
+### Proof
+
+Let E=F_(2^a), Tr:E->F_2 its absolute trace, and V=E+F_2+F_2+E. Start with U=E+F_2+0+0 and W=E+0+F_2+0. They intersect in dimension a. For d,u in E define
+
+    L(d,u) = {(d^2 z + u Tr(uz) + lambda d, lambda,
+               Tr(dz)+lambda, z): z in E, lambda in F_2}.
+
+These are k-spaces disjoint from U,W, since at z=0 the unique nonzero vector has both middle coordinates 1. Within each bin d they all share that vector; distinct u yield distinct spaces (the nonzero rank-one operator z->u Tr(uz) has image <u>, and Tr is nondegenerate). 
+
+For distinct d,e write r=d+e. Intersection off zero is equivalent to failure of invertibility of
+
+    z -> (r^2 z + u Tr(uz) + v Tr(vz), Tr(rz)) mod <(r,0)>,
+
+a map E -> (E+F_2)/<(r,0)>. The unperturbed map T_r is invertible: a nonzero kernel vector would be 1/r, but Tr(1)=1 as a is odd. Its inverse on a horizontal class [w,0] is
+
+    T_r^(-1)([w,0]) = (w+r Tr(w/r))/r^2.
+
+Define the F_2-bilinear form
+
+    b_r(w,u)=Tr(wu/r^2)+Tr(w/r)Tr(u/r).
+
+It is alternating by Tr(x^2)=Tr(x), symmetric, and r belongs to its radical. The rank-two determinant lemma (det(I+XY)=det(I+YX)) gives the perturbed map's determinant relative to T_r as
+
+    det [[1+b_r(u,u), b_r(u,v)],
+         [b_r(v,u), 1+b_r(v,v)]] = 1+b_r(u,v).
+
+Thus different bins are disjoint exactly when b_r(u,v)=0.
+
+Take s+1 distinct u in the central bin d=0. In every other bin d take u=0,d. All distinct-bin pairs are disjoint: central versus noncentral has r=e and v either 0 or r; two noncentral bins have either zero perturbation or u=d,v=e=d+r, so alternation and the radical condition apply. The family has 2+2(D-1)+(s+1)=B+1+s spaces. Its intersection graph is the disjoint union of D copies of K2 (including UW) and one K_(s+1); the edge count is D+binom(s+1,2). Finally comparison with s(A+1) gives the claimed strict inequality. Since s=A<=D-1 for A>=4, this is an infinite counterexample family. No computational assumption.
+
+### Rigidity of a high pair in a full bin packing
+
+In the binary k=4 case, consider arbitrary maps M: E -> E+F_2 defining bin d as in Section 2, and suppose all eight bins are occupied and pairwise cross-disjoint. If two maps in bin d differ by a rank-one map u*l, with u nonzero in F_2^4 and l nonzero on E, then u must be horizontal, i.e. (u0,0). Apart from the exceptional bin d+u0, each of the six remaining bins is assigned bijectively to one of the six slots (z,lambda), z in ker(l) minus 0, lambda in F_2; all its maps N agree at that z, with
+
+    N(z)=M(z)+u+lambda*(d+e,0).
+
+Indeed for e!=d the projected map T=pi_(d+e,0)(M+N) is invertible. If pi(u) is nonzero then the rank-one determinant lemma forces l(T^(-1)pi(u))=0, defining one of the six slots. Two different e cannot occupy the same slot: at lambda=0 their maps have equal values, and at lambda=1 their values differ by (e+e',0), both forbidden by cross-disjointness. If u were not horizontal, seven bins would require distinct slots. If u is horizontal, all six nonexceptional bins exhaust the slots, forcing every map of each bin to use its unique slot. In particular two distinct rank-one differences from one map in the same bin cannot have the same image, since then the six inverse vectors would belong to the intersection of two distinct kernel planes, leaving only two slots. This is a necessary condition, not an exclusion of all 13-edge families.
+
+## 4. Exact reduction of the cut problem across the double-spread range
+
+Let G=K_q(2k,k,1), k even >=4, r=B+1+s with 1<=s<=B+1. Write d=q^(k^2)=B^k, N=[2k choose k]_q, g=d(1-q/B^2). Then
+
+    c_r = lambda_r = r(d-r+1)+2 mu_s(q,k).
+
+Moreover every minimizing cut isolates an r-family attaining mu_s, with both sides connected. Indeed r<=2B+2, and for x=r+1<=2B+3<=3B, using B>=16, q<=B^(1/4), N>=B^4,
 
     x*q/B^2 + x^2/N <= 3 B^(-3/4) + 9/B^2
                       <= 3/8 + 9/256 < 1.
 
-The spectral boundary lower bound g*x*(1-x/N)>rd excludes every larger smaller side by monotonicity on [0,N/2]. The explicit double-spread construction ensures mu_s<=s(A+1) and has a boundary below rd. A disconnected r-family has at least r-1 missing pairs, so every minimizer is connected if mu_s<r-1. For larger s, connectivity of a minimizing r-family is not established by this argument; equality with connected egg cuts throughout the full range is left open. For the new concrete case q=2,k=4,s=3, mu_3<=14<r-1=19, so every minimizing r-family is connected. Its complement is connected by g/2>r and the spectral bound on a component of size <=N/2. Consequently the exact c_20=lambda_20 lies between 20(65536-19)+26 and 20(65536-19)+28, with only these two values possible. The full double-spread reduction becomes valid whenever mu_s<r-1, e.g. whenever s(A+1)<B+s, equivalently s<A. The complement connectivity proof itself holds throughout the full range.
+The spectral boundary lower bound g*x*(1-x/N)>rd excludes every larger smaller side by monotonicity on [0,N/2]. The explicit double-spread construction ensures mu_s<=s(A+1) and has a boundary below rd.
 
-The prior mathematical reviews of the original gonality problem and its unresolved latest-version source gate are unchanged. No separate verified original-problem count. Independent review of the counterexample and lower bound requested.
+To prove connectivity of every maximizing induced-edge r-family S, use a single-vertex exchange. For each v in S, its induced degree is at least the average degree into S minus v of a vertex outside S, otherwise exchanging v would improve the objective. Each of the r-1 vertices in S minus v has at least d-r+1 neighbors outside S. Hence
+
+    deg_S(v) >= (r-1)(d-r+1)/(N-r) > (r-1)/4.
+
+Here d/N >= prod_(i>=1)(1-2^(-i)) >= 147/512; the final bound follows from the first three factors times (1-sum_(i>=4)2^(-i))=7/8. Also (r-1)/N <= (2B+1)/B^4 <=33/65536, so (d-r+1)/(N-r)>1/4. (The product expression for d/N has additional denominator factors <1 and is bounded below by the infinite product.) Each component thus has size >r/4. If disconnected, a smallest component of size v in (r/4,r/2] gives more than 3r^2/16 intersecting pairs across the partition. But
+
+    mu_s <= s(A+1) <= r^2(A+1)/(4(B+1)) <= 5r^2/68 < 3r^2/16,
+
+using (B+1+s)^2>=4s(B+1) and A>=4. Contradiction. The complement is connected by g/2>r and the spectral bound on a component of size <=N/2: such a component would have boundary entirely into S, at most r times its size. This proves both restricted and connected egg-cut equalities for the whole double-spread range.
+
+For the concrete case q=2,k=4,s=3, c_20=lambda_20 lies in {1310366,1310368}. The exact minimum mu_s remains a separate extremal problem for larger s.
+
+The prior mathematical reviews of the original gonality problem and its unresolved latest-version source gate are unchanged. No separate verified original-problem count. Independent review of the counterexample, infinite family and cut reduction requested.
