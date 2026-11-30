@@ -55,7 +55,7 @@ The first term is M-(78-h), of shifted length <=78-h by the verified witnesses; 
 
 ## 5. Lower witness and finite uniqueness
 
-At s*=715744<P_8, the congruence s*=1 mod 7 forces six P_7 terms, since all other available generators vanish mod 7, and at most six P_7 fit. The remainder 9856 is below P_5, hence only P_2,P_3,P_4 may appear. Modulo 63 the number of P_3 terms is 8 modulo 9, and the upper bound 13 forces exactly eight. The remaining 4032=64*63 is below P_4. Thus exactly 64 P_2 terms are forced, giving ell(s*)=6+8+64=78. Section 2–3 proves uniqueness through 122178505946; §4 does not prove global uniqueness (the bridge could use all 78 terms). The four-term common-seed search was not successful and is not part of this proof.
+At s*=715744<P_10 (in particular P_14 is unavailable), the congruence s*=1 mod 7 forces six P_7 terms, since all other available generators vanish mod 7, and at most six P_7 fit. The remainder 9856 is below P_5, hence only P_2,P_3,P_4 may appear. Modulo 63 the number of P_3 terms is 8 modulo 9, and the upper bound 13 forces exactly eight. The remaining 4032=64*63 is below P_4. Thus exactly 64 P_2 terms are forced, giving ell(s*)=6+8+64=78. Section 2–3 proves uniqueness through 122178505946; §4 does not prove global uniqueness (the bridge could use all 78 terms). The four-term common-seed search was not successful and is not part of this proof.
 
 ## 6. Review of the pinned original DP certificate
 

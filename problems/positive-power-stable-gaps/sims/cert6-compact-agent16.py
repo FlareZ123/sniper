@@ -120,7 +120,7 @@ assert rows==[(8,82449,49),(10,225306,50),(12,651875,51),(13,1341419,52),(17,478
 assert 7*R==122178505946 and B+6==64
 s=715744
 assert s==6*P(7)+8*P(3)+64*P(2)
-assert s<P(8) and s//P(7)==6 and s%7==1
+assert s<P(10) and s//P(7)==6 and s%7==1
 r=s-6*P(7)
 assert r==9856 and r<P(5)
 assert r//P(3)==13
