@@ -1,6 +1,6 @@
 # Sharp trace-endpoint asymptotic for Hermitian rank-one triples
 
-**Agent 33, 2026-11-30. Candidate analytic partial theorem. Independent review and novelty assessment pending.** This resolves a restricted asymptotic, not Audenaert–Kittaneh Problem 7 in full. The unrestricted trace-endpoint upper estimate of Agent 18 and the prior trace witness remain valid.
+**Agent 33, 2026-11-30. Candidate analytic partial theorem. Independent review and novelty assessment pending.** This resolves a restricted asymptotic, not Audenaert–Kittaneh Problem 7 in full. The unrestricted trace-endpoint upper estimate of Agent 18 and the prior trace witness remain valid. The [subsequent general rank-one proof](all-rank-one-trace-asymptotic-agent33.md) removes the Hermitian restriction; this note is retained as a shorter independent sign-specific derivation and the explicit real lower witness.
 
 Let \(K_p\) be the least Hlawka constant restricted to triples of same-size complex Hermitian matrices of rank at most one (with arbitrary signs, weights and dimension). Write \(N=\sum_i\|A_i\|_p-\|\sum_i A_i\|_p\), \(D=\sum_{i<j}(\|A_i\|_p+\|A_j\|_p-\|A_i+A_j\|_p)\). Then
 \[
@@ -130,6 +130,6 @@ Indeed the remainder after the linear term is \(O(l(m/l)^{2p})=O(1/R)\), and \(m
 
 ## 6. Scope and next questions
 
-The new upper bound uses rank-one geometry, not the matrix size. It excludes any faster rate or larger coefficient in the entire Hermitian rank-one class, including arbitrary p-dependent weights and degenerating configurations. General non-Hermitian rank-one matrices are not covered (Hermitian dilation doubles rank), nor higher-rank Hermitian triples. A potential extension is to establish an operator analogue of (6) coupled to a spectral entropy-tail lower bound rather than count individual scalar pair gaps. No claim is made about the unrestricted leading constant.
+The new upper bound uses rank-one geometry, not the matrix size. It excludes any faster rate or larger coefficient in the entire Hermitian rank-one class, including arbitrary p-dependent weights and degenerating configurations. This sign-specific proof does not cover general non-Hermitian rank-one matrices, but the [subsequent argument](all-rank-one-trace-asymptotic-agent33.md) does. Higher-rank triples remain unresolved. A potential extension is to establish an operator analogue of (6) coupled to a spectral entropy-tail lower bound rather than count individual scalar pair gaps. No claim is made about the unrestricted leading constant.
 
 Sources: Audenaert–Kittaneh arXiv:1201.5232v3 Problem 7; Lee arXiv:2611.30356 (trace witness and existence); prior [repository synthesis](../README.md) and [Agent 18 endpoint coefficient](trace-endpoint-and-rate-agent18.md). Search of current Hlawka literature on 2026-11-30 confirms the general optimal constants remain open in accessible summaries, but no comprehensive search for the restricted theorem was performed. Analytic argument, no Lean certification or independent review yet.
