@@ -74,6 +74,12 @@ Absence of Type I says there are no v in A\\C' and y in D\\B, so A subseteq C' o
 
 Thus a counterexample to the dichotomy would force cross-partition out-neighborhoods and in-neighborhoods to be highly ordered: every C-row/H-row pair must agree on one block or be comparable by full inclusion. The degree-two cap makes each C row and column have at most two neighbors in total. This row/column comparability condition may be a more tractable route to a proof than direct switch counting.
 
+## Degree restriction in a no-Type-I obstruction
+
+There is a further useful consequence of Type I being absent. If some H vertex x has at least two distinct H-internal out-neighbors y_1,y_2, then for every C-internal arc u->v, x->v must be present: otherwise the no-Type-I condition forces both u->y_1 and u->y_2, impossible because u already has an internal C out-arc and d_u<=2, so u has at most one cross out-neighbor. Since each such v already has an internal C in-arc, it has at most one cross in-neighbor. Therefore there can be at most one H vertex with H-internal outdegree at least two. By transposition, there can be at most one H vertex with H-internal indegree at least two.
+
+Thus any no-Type-I obstruction has H-internal maximum outdegree and indegree at most one, except possibly one exceptional vertex in each direction. This may sharply reduce the remaining cases when combined with absence of Type II and the balance equations.
+
 ## Next proof obligation
 
 Prove the two-switch dichotomy, or find a counterexample at larger order. If proved, either switch makes the C-internal arc count even, allowing Agent 17's two-switch repair of the exceptional C-internal margins to apply. The H-internal margins and a polynomial inverse-fiber bound for the combined repair still need separate treatment; this does not yet prove the global D(d)/G(d)^2 comparison.
