@@ -36,6 +36,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Sublogarithmic sparse compound saddle](im-results/nonsymmetric-extension-sublog-agent1.md): if mu=np²=o(log n) and log⁺(1/mu)=o(log log n), exact compound-Poisson saddlepoint tails transfer relatively to the graph; the orientations separate again, yielding Gumbel, finite-lattice Poisson, or sharp integer threshold laws according to mu/log log n. Candidate extension; independent review pending.
 
+[Polynomial sparse exact maximum](im-results/nonsymmetric-extension-polynomial-agent1.md): p~c n^(-alpha), 1/2<alpha<1, exact integer maximum off critical exponents via two-branch density formula max(3/delta−2,4/delta−4), delta=2−1/alpha; all critical probabilities explicit, including non-strict balanced book activation at k divisible by four. Triangle/pendant endpoint p~c/n also solved. Candidate extension; review pending.
+
 [Dense degree-cloud crossover](im-results/nonsymmetric-extension-dense-agent1.md): if p→1 and n(1−p)²≫log³ n, at (1−p)log n→λ the upper process is the Gaussian-edge-marked Poisson degree cloud z_i+2z_j+√(2λ)G_ij; at λ=0 its maximum is 2z_1+z_2, and at diverging parameter the fixed-supercritical Cox limit persists with stable index 1/2. Candidate, pending independent review.
 
 [Near-complete exact optimization and degree marks](im-results/nonsymmetric-extension-near-complete-agent1.md): deterministic weighted complement-degree deficit, exact isolated-edge bonus and its threshold, logarithmic lattice degree cloud with Gaussian tie-breaking marks, and exact lower-saddle normalization for every superlogarithmic complement mean when (1−p)log n→0. Candidate extension; review pending.
