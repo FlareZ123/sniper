@@ -36,7 +36,7 @@ If m=min_i n_i and f=floor(N/h), then
 
 For the first inequality, when m=f-x<f, transfer x vertices from a currently largest class to this designated smallest class until its size is f. At every transfer the donor has at least f+1 vertices, since the total is at least hf and the designated class still has fewer than f. The increase in cross-pairs is at least x,x-1,...,1, respectively. The balanced maximum is at least the final cross count. Hence B0>=x(x+1)/2>=x²/2.
 
-If Delta>=(2h/j)|P|, split each of the j classes with largest internal edge counts into two by a cut crossing at least half its internal edges. This uses at most h+j<=r colors with residual conflict count <=(1-j/(2h))I. Label the colors injectively by anchors, paying at most |P| private and |E|<=D exceptional anchor conflicts. By I<=Delta this gives <=D+Delta. This also handles P empty and Delta=0. We may therefore assume
+If Delta>=(2h/j)|P|, split each of the j classes with largest internal edge counts into two by a cut crossing at least half its internal edges. This uses at most h+j<=r colors with residual conflict count <=(1-j/(2h))I. Label the colors injectively by anchors, paying at most |P| private and |E|<=D exceptional anchor conflicts. By I<=Delta this gives <=D+Delta. This also handles P empty. The case Delta=0 is covered by the argument below. We may therefore assume
 
     Delta < (2h/j)|P| = (2h/j) alpha N.                   (5)
 
