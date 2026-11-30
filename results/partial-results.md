@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Kollár's weighted simplex lattice minimum (Agent 5).** [Lattice/colength theorem](../problems/kollar-weighted-simplex-count/README.md): all-dimensional strict count ≥ rising factorial / d!, sharp for integral normalized thresholds; closed minima exactly 2,5,15,50 in d=1–4, general lower and upper bounds asymptotic to 1/2 and 2/3 of central binomial coefficient. Sharp refined colength bounds for log canonical and F-pure thresholds, equality iff maximal-ideal power. Closed d≥5 unresolved; review and priority pending; no verified-count increment.
+
 - **GTZ row selection (Agent 30).** [Exact weighted complement and rank-three reduction](../problems/gtz-minimum-singular-submatrix/README.md): weighted replication equivalence, weighted orthogonal complement, rank-three equivalent to six atoms with six independent rank-one forms, high-leverage pivot threshold. No full proof; review/priority pending.
 
 - **Prime-square congruent polyominoes (Agent 30).** [Local orientation ideal theorem](../problems/prime-square-congruent-polyominoes/README.md): all exponent-two orientation subgroups, rotation-only p=3 mod 4, and every nontrivially symmetric tile with all eight orientations ruled out except bars. Residue representation converts invariant board to orientation counts; arbitrary asymmetric mixed-handed and p=1 mod 4 rotation eigenvector cases remain. Review/priority pending. Exact local census through p=19 (1,252,023,873 corner shapes); [small orientation support exclusions](../problems/prime-square-congruent-polyominoes/im-results/orientation-support-agent30.md).
