@@ -13,6 +13,8 @@ Source: Kevin O'Bryant, [Bounds for Greedy B_h-Sets](https://arxiv.org/html/2312
 - [Ehrhart interpretation](im-results/ehrhart-obstructions-agent25.md): neither the fourth nor eventual fifth term is the Ehrhart quasipolynomial of a closed rational convex polytope; gamma_4 counts a specified half-open rational polyhedral region. The source's undefined broader notion of region is explicitly scoped.
 - [Reciprocal-sum nonoptimality for h=3](im-results/reciprocal-b3-agent25.md): a 13-element B_3 set extends to an infinite set beating the entire greedy reciprocal sum by >31/100000, with an [exact checker](im-results/reciprocal-b3-check-agent25.py). General h>=4 and infimum exponent remain open.
 
+- [Exact sixth positive term](im-results/sixth-term-carry-agent25.md): period-30 quintic formula, leading coefficient 8/45, all 150 rational proof branches independently checked and all 29 smaller h exactly enumerated. The residue 3 polynomial has negative coefficients, disproving the extension of the source's nonnegativity observation; index-6 monotonicity follows by polynomial expansion. Independent identity review and priority pending.
+
 ## Status
 
-Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. The coefficient nonnegativity, monotonicity in h and explicit formulas for higher terms are separate questions not settled by EQP existence.
+Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; general monotonicity and formulas beyond index 6 remain open.
