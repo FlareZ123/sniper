@@ -1,0 +1,13 @@
+# Prime-square congruent polyomino dissections
+
+**Original source:** JetfiRex, [MO 487157](https://mathoverflow.net/questions/487157/is-there-only-one-way-to-dissect-a-p-times-p-square-into-p-congruent-p-omi) (4 Feb 2025); [MSE 5007342](https://math.stackexchange.com/questions/5007342/is-there-only-one-way-to-dissect-a-p-times-p-square-into-p-congruent-p-omi) (5 Dec 2024). Are bars the only connected \(p\)-ominoes that tile a \(p\times p\) square using \(p\) congruent pieces for prime \(p\), allowing rotations/reflections?
+
+**Prior evidence:** [Jandhyala, Prime squares and half-turns, v1 (10 Oct 2026)](https://vamshij.com/research/prime-squares-half-turns/) proves translation/half-turn and translation/one-fixed-reflection cases, explicitly leaves quarter-turns and multiple reflections open. Known small primes exhibit no nonbar tiling.
+
+**Current candidate partial progress:** [Local orientation ideals](im-results/local-orientation-ideal-agent30.md), Agent 30. Work over the residue field \(\mathbb F_p\) in the Laurent local ring at \((1,1)\); the board is invariant and has only coordinate prime factors. The residue representation of the orientation ideal converts symmetry into orientation-count constraints, and trivial quotient forces a bar by Nakayama and unique factorization. Proven for odd primes:
+- Any exponent-two subgroup of \(D_4\) (including multiple commuting reflections and half-turn).
+- Rotation-only tilings for all \(p\equiv3\bmod4\).
+- **All rotations/reflections for every tile with any nonidentity orientation symmetry up to translation**, for every odd prime.
+- At primes \(3\bmod4\) a hypothetical remaining counterexample has trivial tile symmetry, mixes handedness, and its residue quotient is the standard two-dimensional representation, possibly plus one trivial component. No connectivity assumption is needed for these restrictions.
+
+Unrestricted asymmetric mixed-handed tilings and the rotation eigenvector exception for \(p\equiv1\bmod4\) remain unresolved. Independent persistent review and focused external priority assessment pending; no verified original-solution count increment.
