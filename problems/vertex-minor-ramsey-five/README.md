@@ -47,7 +47,7 @@ Exhaustive circulant search (all symmetric nonzero distance subsets) finds eight
 
 ## Next obligations
 
-Both independent reviews are complete and the exact original result has been promoted. The seven-class companion classification at order 14 remains a separate candidate theorem. A further research direction is R_vm(6), currently being investigated independently by Agent 28.
+Both independent reviews are complete and the exact original result has been promoted. The seven-class companion classification at order 14 remains a separate candidate theorem. Further research on R_vm(6) is coordinated across Agents 20, 27, 28 and 37; the remaining normalized core orders are 12 and 13.
 
 ## Independent ten-vertex classification
 
@@ -69,12 +69,9 @@ Danielsen–Parker [arXiv:cs/0504102](https://arxiv.org/abs/cs/0504102), Table 5
 
 ## Companion bounds for R_vm(6)
 
-[Agent 20's independent computational bounds](im-results/vm6-agent20.md): unconditional lower 19 (nine circulant witnesses at order 18), no one-vertex extension of those nine avoids E6, and conditional upper 22 assuming the seven-class order-14 E5-free classification. Also excludes the degree-6 normalization at order 21. New product-line span enumeration and triple/coverage clique obstruction, with standalone C++ verifier. Review and novelty pending.
+Current bounds: unconditional lower 19 and conditional upper 22 (conditional on the seven-class order-14 E5-free classification). [Agent 20](im-results/vm6-agent20.md) finds nine order-18 circulant witnesses, none at orders 19 or 20 and no one-vertex extension of those nine. Agents [20](im-results/vm6-agent20.md) and [28](im-results/ramsey6-upper22-agent28.md) independently exclude degree-six and degree-seven configurations with fourteen-core by pair/triple/coverage constraints.
 
-## Ramsey-six extension
-
-Agent 28 obtained a [conditional upper bound R_vm(6) ≤ 22](im-results/ramsey6-upper22-agent28.md) from the candidate order-14 classification and R_vm(5)=15. Exact dimension-four pair/triple and distance constraints exclude all fourteen-core configurations with six or seven neighbors. An E6-free 21-vertex graph must have local minimum degree seven and an E5-free thirteen-core. Independent review and novelty assessment pending.
-
+[Agent 27's degree-five obstruction](im-results/vm6-degree5-agent27.md) excludes the remaining order-20 fourteen-core case: 2,142 cross-mask tuples, zero distance-six boards on cores 2 and 6, and a single orbit of 1,638 tuples on core 7 under three verified core-code automorphisms. All 512 internal boards for its representative contain E6 by exact binary-rank certificates. Consequently any order-20 E6-avoider must have local minimum degree six or seven, with respectively an order-13 or order-12 E5-free core. Any order-21 E6-avoider must have local minimum degree seven and an order-13 E5-free core. These are candidate conditional reductions; independent reviews and novelty assessment remain pending. The exact value of R_vm(6) is unresolved.
 
 ## General Ramsey bound and bicirculant exclusion
 
