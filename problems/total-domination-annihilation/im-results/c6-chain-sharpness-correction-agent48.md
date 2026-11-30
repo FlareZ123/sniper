@@ -74,4 +74,4 @@ a(H_r)=\left\lfloor\frac{m(H_r)}2\right\rfloor=7+4r,
 \qquad
 \gamma_t(H_r)=8+4r.
 ]
-This gives arbitrarily large connected noncycle graphs with minimum degree two and equality, with a transparent construction replacing the erroneous (C_6)-chain sharpness calculation.
+This gives arbitrarily large connected noncycle graphs with minimum degree two and equality, with a transparent construction replacing the erroneous (C_6)-chain sharpness calculation. The first two cases r=0,1 are independently checked by [replacement-delta-two-family-agent48.py](../sims/replacement-delta-two-family-agent48.py).
