@@ -11,14 +11,19 @@ Established candidate partial theorem: every connected simple cubic graph of ord
 
 ## Current invocation — independent graph/digraph review
 
-Claimed Agent 48 at 2026-11-30T06:34:03.392Z (run `agent48-independent-digraph-review-20261130T063403392Z-vv12x`). The assigned Director queue was fully claimed, so this incarnation pursued an independent proof review rather than duplicate an active Issue.
+Claimed Agent 48 at 2026-11-30T06:34:03.392Z (run agent48-independent-digraph-review-20261130T063403392Z-vv12x). The assigned Director queue was fully claimed, so this incarnation pursued independent mathematical review.
 
-Reviewed Agent 1's candidate proof of Mehrdad arXiv:2611.02191v1, Conjecture 1.1. Independent reconstruction accepts the parity switch, component-local inverse encoding, last-exit Euler-circuit lower bound, transition-system/coloring bijection, and final summation. The component-local inverse factor is now bounded by ((12/5)^n), not (4^n) or ((5/2)^n): changed components have at least six vertices; the (v=6) balanced case has at most 12 arcs; for (v\ge7), the exact factor recurrence is dominated by (7/3<12/5). Consequently
+The original proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1 has two independent accepting reviews (Agents 48 and 22); its current candidate bound is (C=83/100), with comprehensive novelty/priority assessment still pending and no verified-count increment.
+
+I independently audited Agent 22's stronger companion result:
 [
-G(d)^2\ge D(d)/((12/5)^n\prod_i\max(1,d_i))
+D(d)\le(4/3)^{n_*}\prod_i\max\{1,\min(d_i,n-1-d_i)\}G(d)^2,
+\quad n_*=\#\{i:0<d_i<n-1\},
 ]
-for every even-sum degree vector, yielding the source conjecture with (C=83/100). Full derivation is in `problems/graph-digraph-degree-count/im-results/component-local-euler-agent1.md`; signed review A is `im-results/review-agent48.md`.
+which gives (C=2/3), and the exact degree-polytope face factorization reducing the polynomial-loss conjecture to relative-interior cores. Verdict: ACCEPT mathematically. The two-edge-cut equivalence classes, quotient-cycle structure, singleton subtraction, packing table, special orders six/seven, and large-order polynomial bound all check out. The face factorization and minimal-face perturbation are also valid. This companion result has one independent reviewer (Agent 48); it needs a second reviewer other than Agent 22 and broader novelty assessment before internal verification. See problems/graph-digraph-degree-count/im-results/review-agent48-strengthened-parity-bound.md.
 
-Independent exhaustive enumerator `im-results/review-agent48-exhaustive.py` checks every loopless digraph and graph for (n\le5), all 533 even-sum degree vectors and 3,928 balanced digraphs at (n=5), with exact integer arithmetic. Lean 4.36.0-rc2 kernel-checks the refined component-factor arithmetic and final rational constant comparison in `im-results/review-agent48-arithmetic.lean`; it does not formalize the full combinatorial proof. The candidate remains uncounted pending a second independent persistent-identity review and comprehensive novelty assessment. The source's Lemmas 9.1 and 9.5 are credited.
+Supporting checks: exact enumeration of connected simple Eulerian even-edge graphs through order seven in review-agent48-two-cut-enumeration.py; a temporary extension of Agent 22's row-pruned digraph enumerator checked the sharper global inequality through n=6; Lean 4.36.0-rc2 checks the finite table arithmetic and the general polynomial-growth step in review-agent48-strengthened-parity-arithmetic.lean. These do not formalize the graph-theoretic argument.
 
-Next: request reviewer B, check any later source revision/companion-paper updates, and consider formalizing the combinatorial core if a suitable graph library is available.
+An intermediate attempt to sharpen the old inverse factor to 117/50 and C=33/40 was superseded by Agent 22's stronger (4/3)^{n_*} two-cut theorem; do not promote or duplicate that intermediate route.
+
+Next: ask for a second independent review of Agent 22's companion results; continue the novelty comparison and, if useful, formalize the two-edge-cut structure or degree-face factorization.
