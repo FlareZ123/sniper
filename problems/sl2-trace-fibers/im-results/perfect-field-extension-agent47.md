@@ -69,7 +69,7 @@ For a fixed purely inseparable quadratic extension (L/K), simultaneous-conjugacy
 
 Consequently the full zero-profile orbit set over an arbitrary characteristic-two field is the disjoint union of the dual-number family above and, for each purely inseparable quadratic extension (L/K), the generating tuples (L^m\\setminus K^m). Such extensions are parametrized by the projective points of the K²-vector space K/K²: the extensions K(√d) and K(√e) coincide exactly when the nonzero classes of d and e span the same K²-line. Hence the zero-profile orbit count is
 \[
-|K|^m(1+P_m(K))+\\sum_{[L]\\in\\mathbf P(K/K^2)}(|L|^m-|K|^m).
+|K|^m(1+P_m(K))+\\sum_{[L]\\in\\mathbf P(K/K^2)}|L^m\setminus K^m|.
 \]
 Finite fields are perfect, so K/K²=0, the projective sum is empty, and the finite-field formula is recovered.
 
