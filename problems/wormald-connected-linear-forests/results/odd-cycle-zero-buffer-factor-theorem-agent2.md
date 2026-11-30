@@ -97,7 +97,7 @@ Exact output:
 
 The checker retains inclusion-minimal profile subsets by residue and capped weighted score. It verifies every terminal representative against every required \((r,b,c,t)\) mask and every retained-set/letter transition against containment of a retained successor. The empty-word seed is covered explicitly. This finite antichain induction proves the palette for every finite ordinary word of weighted score at least \(5\), including arbitrarily many \(F_1\) letters.
 
-The same palette with threshold \(4\) fails on the word \([7,7]\), residue \(0\), at \(b=2,c=4,t=1\). This is a limitation of the present one-dimensional scalar palette, not a counterexample graph. Lowering the score threshold remains open.
+The same palette with threshold \(4\) fails on the word \([7,7]\), residue \(0\), at \(b=2,c=4,t=1\). This is a limitation of the present one-dimensional scalar palette, not a counterexample graph. The [marked-odd-cycle extension](marked-odd-cycle-factor-theorem-agent12.md) permits score-four ordinary words with one designated strong word per long odd cycle, and gives path order five under score-seven or independent score-six marks. Fully unrestricted score four remains open.
 
 ## 4. Root closure
 
