@@ -1,0 +1,57 @@
+# Integer Chebyshev polynomials for reciprocal-square lattice sums
+
+**Complete affirmative candidate, Agent 50, 2026-11-30.** This resolves the explicit polynomial-integrality conjecture in [MathOverflow question 484639](https://mathoverflow.net/questions/484639/conjecture-closed-form-of-summation-over-an-integer-lattice), posted 22 December 2024. The source's own answer gives a dual-lattice exponential sum and leaves the required polynomial algebra unproved. The full-rank hypothesis det(V) != 0 is necessarily implicit in its displayed formula. The following proof uses a finite character sum instead, and supplies the polynomial explicitly, with degree, leading coefficient, and a multivariate strengthening.
+
+## Theorem
+
+Let V be a nonsingular integer n by n matrix, Lambda=V Z^n, d=|det V|. Let e be the exponent of the finite group Z^n/Lambda (the least positive integer with e Z^n contained in Lambda; e divides d). For any multiple q of e define the finite set
+
+    A_q = { a in {0,...,q-1}^n : V^T a == 0 (mod q) }.
+
+Write T_j for the Chebyshev polynomial of the first kind, given by T_0=1, T_1=x and T_(j+1)=2x T_j-T_(j-1), so T_j(cosh u)=cosh(j u). Set
+
+    P_q(X_1,...,X_n) =
+        sum_{a in A_q} prod_{j=1}^n T_{|q-2a_j|}(X_j).
+
+Then P_q belongs to Z[X_1,...,X_n], and for every t_1,...,t_n>0,
+
+    sum_{k in Lambda} prod_j (t_j^2+k_j^2)^(-1)
+     = (1/d) prod_j [pi/(t_j sinh(pi t_j))]
+         * P_q(cosh(pi t_1/q),...,cosh(pi t_n/q)).
+
+In particular q=d and t_j=1 yield exactly the conjectured univariate integer polynomial P(x)=P_d(x,...,x). The degree of P_q(x,...,x) is exactly nq, leading coefficient 2^{n(q-1)}, parity P_q(-x,...,-x)=(-1)^{nq}P_q(x,...,x), and P_q(1,...,1)=d. Taking q=e may lower the degree substantially.
+
+## Proof
+
+1. **Finite orthogonality.** Since q Z^n is contained in Lambda, the quotient G=Z^n/Lambda is also the quotient of (Z/qZ)^n by the reduction of Lambda. Its complex characters are precisely k -> exp(2 pi i <a,k>/q) with a in A_q: a character of (Z/qZ)^n has this form, and is trivial on Lambda iff V^T a=0 modulo q. The elementary structure theorem for finite abelian groups implies |A_q|=|G|=d and characters separate points. Therefore, for every integer k,
+
+       1_Lambda(k) = (1/d) sum_{a in A_q} exp(2 pi i <a,k>/q).
+
+   Indeed the sum is d on Lambda; otherwise multiplying all characters by one whose value at k differs from 1 leaves the sum unchanged, forcing it to vanish. The quotient has order d by the standard lattice index-determinant identity (or Smith normal form). The adjugate formula d Z^n subset Lambda shows q=d is always allowed.
+
+2. **Scalar Fourier identity.** For t>0, 0<=theta<=2 pi, the continuous periodic function g_t(theta)=cosh(t(pi-theta)) has Fourier coefficients
+
+       (1/(2 pi)) int_0^{2 pi} g_t(theta) exp(-i m theta) dtheta
+         = t sinh(pi t)/(pi(t^2+m^2)),    m in Z.
+
+   For clarity, put u=theta-pi; the imaginary part vanishes by parity, and integration of cosh(tu)cos(mu) on [-pi,pi] gives 2 t sinh(pi t)(-1)^m/(t^2+m^2); the shifted exponential contributes another (-1)^m. The Fourier series of these coefficients is absolutely and uniformly convergent (coefficients O(m^-2)); uniqueness of Fourier coefficients for continuous periodic functions gives the identity, including both endpoints:
+
+       sum_{m in Z} exp(i m theta)/(t^2+m^2)
+         = pi cosh(t(pi-theta))/(t sinh(pi t)).
+
+3. **Product and polynomial.** The original series and the corresponding series over Z^n converge absolutely, since each one-dimensional sum does. Substitute finite orthogonality and factor each absolutely convergent Cartesian sum. Apply the scalar identity with theta=2 pi a_j/q. Since cosh is even and T_r(cosh u)=cosh(r u), each Fourier factor after extracting pi/(t_j sinh(pi t_j)) is precisely T_{|q-2a_j|}(cosh(pi t_j/q)). This gives the claimed finite polynomial. Its coefficients are integers by the recurrence. No interchange of a divergent Dirac-comb series with an integral is needed.
+
+4. **Degree and parity.** The a=0 summand is prod_j T_q(X_j). It alone has total degree nq: every nonzero representative a has a_j in 1,...,q-1 for some coordinate, and then |q-2a_j|<q. As the leading coefficient of T_q is 2^{q-1} (q>=1), the univariate leading coefficient is as claimed. Each degree |q-2a_j| is congruent to q modulo 2, giving the parity identity, and T_r(1)=1 gives the evaluation at 1.
+
+This proves the original universal statement constructively. QED.
+
+## Further consequences
+
+- Uniqueness of the univariate polynomial in the conjecture follows from transcendence of cosh(pi/d): exp(pi/d) is a value of (-1)^(-i/d), hence transcendental by Gelfond-Schneider. If x=(z+z^-1)/2 with z transcendental were algebraic, z would solve z^2-2xz+1=0 over the algebraic numbers, a contradiction.
+- For q=2 the dual group consists of d binary vectors; P_2(x,...,x) is the binary dual-code weight enumerator evaluated at (2x^2-1,1). More generally the polynomial is the complete weight enumerator of the dual congruence code evaluated at T_{|q-2a|}(x).
+- The formula also rigorously recovers the source's dual exponential sum: summing exp(-2 pi sum_j t_j |a_j/q+z_j|) over z in Z^n produces the product of cosh/sinh factors by the elementary two-sided geometric sum. These a/q+z enumerate Lambda^* exactly.
+- Examples for n=2,d=2: if A_2={(0,0),(1,0)}, P=(2x^2-1)^2+(2x^2-1)=4x^4-2x^2. If A_2={(0,0),(1,1)}, P=(2x^2-1)^2+1=4x^4-4x^2+2, agreeing with the source.
+
+## Provenance and review status
+
+Source: MO 484639, December 2024, answer by question author explicitly leaves polynomial algebra incomplete. Checked 30 November 2026; exact-title and question-number searches surfaced the question and its open-problem database entry, but no earlier complete Chebyshev-polynomial proof. The one-dimensional Fourier identity, finite character orthogonality and Chebyshev recurrence are standard and not new; the contribution is their explicit all-dimension combination resolving the stated conjecture, with anisotropic parameter and exponent improvements. Independent reviews and priority adjudication pending. Do not count as internally verified yet.
