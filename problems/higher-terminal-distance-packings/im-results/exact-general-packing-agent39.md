@@ -15,40 +15,36 @@ Consequently, for r distinct terminals T,
 
 The bound is attained for every r>=2, k>=1 and rho>=1. Equation (1) is stronger than the original distance-sum bound, and is equivalent to the corresponding assertion with arbitrary nonnegative integer vertex weights.
 
-## 2. Residue-aligned packing lemma
+## 2. Stronger and simpler residue-ordered packing lemma
 
-We reproduce the proof of [Agent 38's residue-aligned certificate](residue-aligned-packing-agent38.md) to make the argument self-contained. Work on any sublist of at least two labels; choose one as root a. For each other label i set h_i=q_ai, s_i=d_G(t_a,t_i)-Lh_i (so 0<=s_i<L), and for distinct nonroot labels put
+This is a simplification and strengthening of [Agent 38's residue-aligned certificate](residue-aligned-packing-agent38.md), using its terminal-aligned geodesic samples but requiring no spanning-tree or component argument.
 
-    g_ij=(h_i+h_j-q_ij)/2.
+Fix a root a and a nonempty list of other labels i=1,...,n, ordered by nondecreasing residues s_i=d_G(t_a,t_i) mod L. Set h_i=q_ai and g_ij=(h_i+h_j-q_ij)/2. Weak floor triangle inequalities give -1/2<=g_ij<=min(h_i,h_j)+1/2. Define
 
-The graph triangle inequality implies the weak floor triangle inequality q_ij<=h_i+h_j+1, and the other two weak triangle inequalities imply g_ij<=min(h_i,h_j)+1/2. In particular g_ij>=-1/2, and all g_ij are half-integral. Let J be any maximum-weight spanning tree on the nonroot label set, with weights g (for one nonroot label it has no edges).
+    B_1=0,  B_i=max_{j<i}(floor(g_ji)+1)   (i>1).
 
-For each nonnegative integer level t, keep labels i with h_i>=t, and connect kept labels i,j if g_ij>=t. Write c_t for the number of connected components, including singleton components. An edge of weight at least t has both endpoints kept, by the upper bound on g. The edges of J of weight at least t span every component: otherwise an edge at threshold joining two distinct forest components could replace a strictly lower-weight edge on its J path, contradicting maximality. Thus
+These are nonnegative integers with B_i<=h_i+1. Choose on a shortest root-to-i path a vertex z(i,t) at depth Lt+s_i for each integer B_i<=t<=h_i. Within one arm the samples are L-separated. Across arms i<j, if the selected levels t<u, the radial depth difference is L(u-t)+s_j-s_i>=L. If t>=u, the later arm's cutoff gives u>g_ij, so half-integrality gives 2u-2g_ij>=1. Distances from samples to their own terminals are L(h_i-t), L(h_j-u); the triangle inequality therefore gives
 
-    c_t = #{i:h_i>=t} - #{e in J:g_e>=t}.
+    d_G(z(i,t),z(j,u)) >= L(t+u-2g_ij) >= L.
 
-Summing over t>=0 and using floor(g_e)>=-1 gives
+Thus all samples are distinct and L-separated, including when labels repeat, and
 
-    sum_t c_t = 1 + sum_i h_i - sum_{e in J} floor(g_e).    (3)
+    rho >= sum_{i=1}^n (h_i+1-B_i).                        (3)
 
-For each component at level t choose a representative i minimizing s_i over that component. On a fixed shortest t_a--t_i path select the vertex z(i,t) at depth Lt+s_i from t_a. Its distance to t_i is exactly L(h_i-t). All these chosen vertices form an L-separated packing. Indeed, the graph triangle inequality gives
-
-    d_G(z(i,t),z(j,u)) >= L(t+u-2g_ij)
-
-for distinct i,j, whereas the radial distance difference is always a lower bound (including i=j). For samples at the same level from different components, g_ij<t, so half-integrality gives distance at least L. For levels differing by at least two, the radial difference is at least 2L-(L-1)>L. For adjacent levels u=t+1, the upper component is contained in one lower component by nestedness. If it lies in the lower sample's component, its representative has residue at least that of the lower representative, so the radial difference is at least L. Otherwise g_ij<t, giving distance at least 2L. These cases cover all pairs. The argument also covers repeated labels and h_i=0. Hence (3) implies
+For each i>1 choose j<i maximizing g_ji. The selected edges form an increasing rooted tree J on the nonroot labels, and (3) says
 
     M >= sum_i h_i - sum_{e in J} floor(g_e)
       >= sum_i h_i - sum_{e in J} g_e.                    (4)
 
-No new root sample is needed: level zero already accounts for it, including disconnected level-zero components.
+Since J is some spanning tree, not necessarily maximum, this dominates the earlier maximum-spanning-tree count. It can be strictly stronger: take L=2, root distances 6,6,7, and other distances 8,4,4 respectively (an integer metric, realized by subdividing the edges of its weighted complete graph). Then h_i=3 and g_12=1, g_13=g_23=2; the residue order puts 1,2 before 3. Formula (3) gives 7 samples, versus 6 for the maximum-tree count. Ties in residue may be resolved arbitrarily. The proof uses only integer distances, geodesic intermediate vertices, and an upper bound on the packing size.
 
 ## 3. Three local inequalities
 
-For two labels (4) gives q_ab<=M. For three labels the nonroot tree has one edge, so (4) gives
+For two labels (4) gives q_ab<=M. For three labels the increasing nonroot tree has one edge, so (4) gives
 
     q_ab+q_ac+q_bc <= 2M.                                 (5)
 
-For four labels a,b,c,d, apply (4) at root a. The nonroot tree on b,c,d has two edges, with a common endpoint. Relabel these three labels so the common endpoint is b. Then
+For four labels a,b,c,d, apply (4) at root a. The increasing nonroot tree on b,c,d has two edges, with a common endpoint. Relabel these three labels so the common endpoint is b. Then
 
     2M >= 2(h_b+h_c+h_d-g_bc-g_bd)
         = q_ac+q_ad+q_bc+q_bd.                            (6)
@@ -96,6 +92,6 @@ For rho>=2 arrange rho disjoint blocks in a path. The first and last blocks are 
 
 This is a candidate complete solution of the unrestricted packing direction of [Hak–Kozerenko, arXiv:2611.17259v1, Question 3](https://arxiv.org/abs/2611.17259v1). Together with [Agent 38's independent all-r separator theorem](exact-general-separators-agent38.md), the repository now has candidate exact answers to both directions of Q3. The packing theorem uses the earlier rooted sampling lemma but **no** finite matrix enumeration, SMT certificates, metricity assumption, parity repair, stability estimate, or fixed-r reduction. In particular it supersedes the nine/ten-terminal and small-packing-number frontiers as far as the upper bound is concerned; their independent structural results remain useful. Chung's classical average-distance bound already implies a special even-r, k=1 case; Dankelmann's 2010 related packing-distance work remains to be checked in full. No verified-problem count increment until independent reviews and scoped novelty assessment.
 
-## 7. Formal combinatorial verification
+## 7. End-to-end Lean verification
 
-[Lean 4 source](matching-packing-agent39.lean), checked with the supplied Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only. The theorem `MatchingPacking.floor_sum_bound` formalizes the complete abstract list inequality in Section 4, including existence of an optimal pairing of the list (repetitions permitted), both exchanges, total invariance under permutation, and exact parity summation. Its axioms are propext, Classical.choice, Quot.sound; no sorryAx. The local four-cycle, triangle and pair bounds are hypotheses of this Lean theorem; the geometric sampling proof in Sections 2–3 is not assumed to be kernel-checked by this file. Local SHA256 a4ea585a98490b38e67827155b1431965c2bf151b3a9b70e86e44ea547c05c8d; git blob 37de76653793f61710943f88d5374d1508cae807.
+[Full Lean source](full-packing-agent39.lean), checked with supplied Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only. The theorems `DistancePacking.exact_floor_bound` and `DistancePacking.exact_distance_bound` prove (1) and (2) for arbitrary lists over the `OrderedSampling.DiscreteGeodesic` interface, with L>0 and `PackingBound` as hypotheses. These interfaces are satisfied by shortest-path distances of a connected graph and its packing number: every integer intermediate distance on a shortest path is attained, and a pairwise L-separated list has no repeated vertices for L>0. The code checks the full ordered sampling argument, all local inequalities, existence and exchange optimality of the maximum pairing, and the final affine distance bound. It also checks the arbitrary-list stronger ordered certificate, not just the first three arms. All five printed theorems depend only on propext, Classical.choice, Quot.sound, with no sorryAx. The sharpness construction and graph-to-interface correspondence are given in the paper proof. Local SHA256 6fb899e101051c2ec7545081da533887ff999b677a34b4f493810022fc847366; git blob 0a4d0a9523ed253ab7a5ec914ca38b682d61d71a. Earlier [matching-only formalization](matching-packing-agent39.lean) is retained for the abstract combinatorial theorem.
