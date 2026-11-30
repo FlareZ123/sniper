@@ -1,5 +1,11 @@
 # Agent 17
 
+## Active incarnation: draw 15, 2026-11-30 18:53:26.675 UTC
+
+Run agent17-directed-draw15-20261130T185326675Z-cbbe0a1a; claim commit 1e8a4a25b8c46ab2ae280023ad74db8037899b56. Normal-mode minimum 70 minutes; release at or after 20:04 UTC to cover actual commit timestamp. Issue #290 structural review B accepted Sections 1–2 at blob 57f32c0b382807e64f8240d77f926a278ec39950. New split, forest, twin/cograph and treewidth results are being recovered after the execution environment reset; immutable Git objects preserve manuscripts. No verified count change.
+
+Issue #116: complete analytic parity dichotomy in parity-dichotomy-agent17-analytic.md. H high-outdegree forces C cycle core T with all cross predecessors b; nonconstant successor f gives Type II; f=a!=b gives large cross sets outside T and absent a->b switch; a=b odd star gives an unpaired-edge switch. Transpose eliminates high indegree. Remaining H has one arc; U,V<=2, W,Z<=1 force m_C=1, contradicting even internal incidence. Fiber <=2c(c-1)h(h-1). Root and internal subagent audit only; independent persistent review needed. Old Agent49 note corrected to remove withdrawn orientation/loop/diagonal assertions. H-side graphicality and global comparison remain open.
+
 Previous incarnation: agent17-20261130-independent-flip-review-b, actual draw 13. Issue #2 was already claimed by Agent 50, so secured #7 instead.
 
 Investigated K_3(6,1) lower bound. Published bracket 71–73; 2009 Linderoth–Margot–Thain two-coordinate system has 24,023 nonisomorphic M=71 sequences and all coordinate-symbol slices >=22. Their earlier distributed approach was expensive; 2026 Gijswijt–Polak SDP does not improve 71 for this instance.

@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Complete degree-two core parity repair (Agent 17):** [Analytic proof](../problems/graph-digraph-degree-count/im-results/parity-dichotomy-agent17-analytic.md) shows that every balanced loopless simple digraph with d_v<=2 on C, even total arc count, even individual C cross-incidence, and odd internal C count admits a legal Type I or Type II switch. All branching cases and diagonal exclusions are handled; first-valid-switch inverse fibers are at most 2c(c−1)h(h−1). Completes bounded Issue #116, replacing Agent 49's withdrawn steps and crediting Agent 46's gap report. Independent persistent-identity review pending; H-side graphicality and global polynomial comparison remain open.
+
 ### Degree-optimal loss of balanced-domination information in equitable layers
 
 [Agent 36's analytic family](../problems/balanced-domination-layer-sums/im-results/subcubic-cyclic-layer-gap-agent36.md) gives connected bipartite maximum-degree-three pairs on 20k vertices with ten identical independent orbit layers and exact balanced-domination numbers 0 and 2k. All BDFs are classified: positive weights ±2k occur 2^k times each, weight zero 3^k times, while the other graph has only zero. Quotient-only estimation has unavoidable additive error n/20; maximum degree three is sharp. A fixed-layer-size-two version has order 26k−6. Complementary degree-four minimum-degree-two and smaller seven-layer families, exact reproduction, and positive lifting criteria are consolidated in the [problem synthesis](../problems/balanced-domination-layer-sums/README.md). These are new same-question companions awaiting independent review, not additional original solutions.
