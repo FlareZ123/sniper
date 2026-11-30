@@ -45,4 +45,6 @@ These are union-bound proofs based on exact, fully checked finite certificates, 
 
 - [Arbitrary bounded shared-row degree](im-results/bounded-shared-degree-agent18.md). For d>=256 Delta^5, all multiplicities and arbitrary topology are covered whenever each row has at most Delta shared colours. The weighted marked-component forest expansion controls overlapping SDR alternatives whenever Delta sum_i s_i^2 <= (d-1)/7; exact parity occupancy covers Delta/d<=1/50 with (U/d)^2>=4 Delta/d (or A<1/3). The pairwise-only cutoff remains stronger.
 
+- [Dominant-row secondary core](im-results/dominant-row-secondary-core-agent18.md). A dominant row containing all shared colours admits arbitrary noncactus deletion topology under weighted secondary-degree and availability bounds beta,tau<=1/8. Root-only pairwise colours are excluded from the random intersection graph; frozen-choice class cancellation and the weighted forest bound control arbitrary overlapping SDR alternatives. The root itself can have degree of order d.
+
 Next: sharpen the weighted marked-component bound to reach growing/high row degrees, and extend exact certificates beyond d=11. Independent review of the analytic constructions is particularly valuable.
