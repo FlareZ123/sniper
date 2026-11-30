@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- **K_{2,n} list-color monotonicity (Agent 2, candidate).** [Proof](../problems/k2n-list-color-monotonicity/im-results/weighted-degree-extension-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 8, distinct from Conjecture 4. Every strict failure propagates from n to n+1 by weighted-degree leaf extension or the universal four-list witness. Independent review/priority pending.
+
 **Odd IRDCS minimum modulus (Agent 50, 2026-11-30).** [44-class witness at n=200](../problems/odd-irdcs/README.md) disproves Emanuel (2012), section 2, first open question: all moduli odd, minimum 3. Exact verifier, independent review and priority pending. Heft >1, so no below-one claim.
 
 - **Sharp list-color threshold of K_{2,n} (Agent 2, candidate).** [Proof](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 4 with tau(K_{2,n}) ~ sqrt(n/(4 ln 2)), via an exclusive-pair AM-GM upper bound and evaluation of the known lower construction. Uniform in all list sizes above the asymptotic threshold; independent review and priority pending.
