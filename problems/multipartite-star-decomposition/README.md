@@ -3,7 +3,7 @@
 ## Result
 Partial answer to Juho Lee, *Star decomposition of complete multipartite graphs*, arXiv:2611.24973v1 (17 Nov 2026), Section 6(i): does the minimum edge-degree sum sigma(G)>=k^2 suffice for decomposition into stars of sizes k and k+1, for complete multipartite G and k>=4? The source proves k=3 and gives the obstruction K_{k^2-k-1,k-2,1} with sigma=k^2-1 for all k>=3.
 
-**The exact threshold is k^2 for k=4,5,6,7.** General k>=8 remains open here. Source: https://arxiv.org/abs/2611.24973 . The source explicitly leaves k>=4 open and scoped search on 30 Nov 2026 identified no later resolution. Independent review pending.
+**The exact threshold is k^2 for k=4,5,6,7,8 and every k>=54.** The analytic large-k theorem is in [large-k.md](large-k.md). Only k=9..53 remains open here. Source: https://arxiv.org/abs/2611.24973 . The source explicitly leaves k>=4 open and scoped search on 30 Nov 2026 identified no later resolution. Independent review pending.
 
 ## Finite reduction
 A decomposition is equivalent to an orientation with every outdegree in S_k={ak+b(k+1): a,b nonnegative integers}. Indeed orient each star away from its center, or partition outgoing edges into groups of sizes k,k+1. For d=kq+r, 0<=r<k, membership is equivalent to q>=r, so every d>=C=k(k-1) belongs to S_k.
@@ -28,7 +28,7 @@ for each t=0,...,n. A min-plus DP over parts calculates each minimum. The progra
 
 ## Reproduction
 g++ -O3 -std=c++17 proof.cpp -o proof
-./proof 4 7
+./proof 4 8
 
 | k | B | irreducible cases | sink fallback | failures |
 |---|---:|---:|---:|---:|
@@ -36,5 +36,6 @@ g++ -O3 -std=c++17 proof.cpp -o proof
 |5|36|1799|0|0|
 |6|52|15483|8|0|
 |7|72|117899|1|0|
+|8|94|845066|12|0|
 
-Total 135382. Exact integer arithmetic, no external solver. Full enumeration without generation pruning independently gave the same counts and successful orientations. The reduction covers arbitrary graph order. The paper's obstruction gives sharpness. Independent review and novelty pending; no complete-problem count claimed for the general question.
+Total 980448. For k=8 a fast initial score proposal uses consecutive allowed pairs bracketing each half-degree, with greedy switches and one-unit adjustments; as always every proposal is accepted only after the full exact cut certificate. Exact integer arithmetic, no external solver. For k=4..7 full enumeration without generation pruning independently gave the same counts and successful orientations. The reduction covers arbitrary graph order. The paper's obstruction gives sharpness. Independent review and novelty pending; no complete-problem count claimed for the general question.

@@ -51,9 +51,27 @@ V targets(const V&p,int k,bool restricted,bool sink){
  }if(dp[E]>=INT_MAX/4)return {};
  V q(n);int t=E;for(int i=s-1;i>=0;i--){int x=trace[i][t];assert(x>=0);q[i+L]=x+L;t-=x;}assert(t==0);return q;
 }
+V rounded(const V&p,int k){
+ int n=N(p),E=0;V lo,hi;
+ for(int a:p){int d=n-a,low=-1,high=-1;E+=a*d;
+  for(int q=0;q<d;q++)if(allowed(q,k)&&allowed(q+1,k)){
+   if(2*q<=d)low=q;
+   if(2*q>=d&&high<0)high=q;
+  }
+  if(low<0||high<0)return {};
+  for(int i=0;i<a;i++){lo.push_back(low);hi.push_back(high);}
+ } E/=2;V q=lo;int t=N(q);if(t>E)return {};
+ for(int i=0;i<n;i++){int delta=hi[i]-lo[i];if(t+delta<=E){q[i]=hi[i];t+=delta;}}
+ if(E-t>n)return {};
+ for(int i=0;t<E&&i<n;i++,t++)q[i]++;
+ if(t!=E)return {};
+ return q;
+}
 long long ncases=0,hard=0,fail=0;map<int,long long> hist;
 void test(const V&p,int k){if(!minimal(p,k))return;ncases++;hist[N(p)]++;
- V q=targets(p,k,true,false);if(feasible(p,q,k))return;
+ V q;
+ if(k>=8){q=rounded(p,k);if(feasible(p,q,k))return;}
+ q=targets(p,k,true,false);if(feasible(p,q,k))return;
  q=targets(p,k,false,false);if(feasible(p,q,k))return;
  hard++;q=targets(p,k,false,true);if(feasible(p,q,k))return;
  fail++;cout<<"FAIL "<<k<<" :";for(int a:p)cout<<' '<<a;cout<<endl;
