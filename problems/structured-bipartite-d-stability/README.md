@@ -1,6 +1,6 @@
 # Structured bipartite D-stability
 
-**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, complete fixed-incidence classification through order four, five-vertex forest obstructions, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
+**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, complete individual D-stability decision through order four, five-vertex forest obstructions, strict separation from diagonal Lyapunov stability, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
 
 ## Source and target
 
@@ -29,6 +29,18 @@ The minimal order of a strict-P counterexample is **four**, since smaller orders
 
 Acyclic incidence nevertheless fails to guarantee D-stability starting at order five. For Y=[[1,1,0],[0,1,1]] (the five-vertex path), **every 0<rho<1/2** admits positive-stable strict P-matrices with positive weights and a diagonal scaling yielding an imaginary-axis eigenvalue. The proof constructs a scalar feedback gain from a boundary P0 matrix, then restores strict positivity of all minors and all weights by continuity. In particular K_{2,2}-freeness and incidence maximum degree two are insufficient. At rho=5/17, w=(19/50,91/100), v=(1/10000,1,1/1000), D=diag(20,10000,15,10000,1), a [rational strict-instability certificate](im-results/forest-witness-agent34.py) has all principal minors positive and scaled fourth Hurwitz determinant negative. This is a minimum-order forest obstruction. The fixed path pattern for rho>=1/2 remains open.
 
+## Exact individual decision through order four
+
+For the remaining complete 2-by-2 incidence pattern, [exact quadratic decision theorem](im-results/rank-four-individual-agent34.md) eliminates all four diagonal scaling variables. After sorting weights, put q=w_low/w_high, t=v_low/v_high, P=w_high*v_high (gamma absorbed), r=rho. Check P0 and positive determinant using K_q=max(1,(1+q)/(1+r)). For each orientation with q<r and r/(2-r)<t<1, an explicit concave quadratic G(b) is evaluated at its clamped vertex on an explicit bounded interval; D-stability fails exactly when this value is positive. Both orientations tested; the [exact rational implementation](im-results/rank-four-criterion-agent34.py) requires a fixed number of arithmetic operations. Combined with the forest and singleton theorems, this is a finite necessary-and-sufficient individual criterion for every structured matrix through order four.
+
+The same theorem gives sharp weight-ratio inequalities deciding whether any strict-P coupling can fail for a given shape, and proves monotone loss of stability as the coupling grows within the P0 range. For identical two-weight ratios, P0 plus positive determinant is sufficient. The vulnerable lagging-ratio window is explicitly bounded by two quadratic equations about t=r.
+
+## Diagonal Lyapunov stability is not necessary
+
+[Lyapunov separation and reduced test](im-results/diagonal-lyapunov-agent34.md): for every rho>0 and every p+a>=3 there are rank-one positive-stable strict P-matrices that are D-stable but have no positive diagonal H with HB+B^T H positive definite. Order three is minimal; rational example p=1,a=2,rho=1/2,w=1,v=(999/1000,1/2). Thus the exact D-stability criteria genuinely go beyond the classical diagonal Lyapunov sufficient test.
+
+For arbitrary rank-one incidence, the same work gives an exact diagonal-stability decision via a convex minimization over a single 2-by-2 trace-one PSD matrix Q: the minimum of the maximum of two explicit convex functions must be strictly positive. Each objective evaluation is linear in group size; decision dimension is two, regardless of p+a. This extends to arbitrary rank updates with group-indicator right factor.
+
 ## Independent non-rank-one witness
 
 The [earlier five-dimensional proof](im-results/p-matrix-counterexample-agent34.md) gives rho=17/30, gamma=1, Y=[[1,1,1],[1,0,1]], W_P=diag(2,1/28), W_A=diag(1/4,3/10,12/25). Every principal minor is positive; B itself is positive stable; D=diag(200,1,1,500,10) yields a negative fourth Hurwitz determinant. The [Python standard-library checker](im-results/p-matrix-certificate-agent34.py) reproduces the exact arithmetic. This remains a non-rank-one obstruction; it is superseded as the minimum order by the four-dimensional theorem.
@@ -37,4 +49,4 @@ The classical diagonal Lyapunov test and a 2-by-2 example show why testing B+B^T
 
 ## Remaining questions
 
-Characterize individual matrices with arbitrary fixed incidence and heterogeneous weights, including arbitrary all-ones weights beyond the sufficient subclasses; compare the family-specific dichotomy against the literature; seek efficient necessary-and-sufficient or stronger sufficient tests. The natural universal strict-P question is settled by the candidate theorem; the broader source reference request and general individual characterization remain open.
+Characterize individual matrices of order >=5 with arbitrary fixed incidence and heterogeneous weights, including arbitrary all-ones weights beyond the sufficient subclasses; settle the five-vertex path at rho>=1/2; compare the family-specific dichotomy and exact criteria against the literature. Exact diagonal Lyapunov stability is now reduced to two-dimensional convex minimization in the rank-one class, but is not necessary for D-stability. The natural universal strict-P question is settled by the candidate theorem; the broader source reference request and general individual characterization remain open.
