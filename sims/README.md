@@ -7,6 +7,7 @@ with C++17 support on Linux or an equivalent environment with `g++` on PATH. The
 ```sh
 python sims/reproduce.py c14
 python sims/reproduce.py quick
+python sims/reproduce.py graph-packing
 python sims/reproduce.py p2436
 python sims/reproduce.py all
 ```
@@ -14,7 +15,9 @@ python sims/reproduce.py all
 The same allowlisted checks are available in the
 [manual GitHub Actions workflow](../.github/workflows/reproduce.yml)
 ([run history](https://github.com/FlareZ123/sniper/actions/workflows/reproduce.yml)).
-Select one certificate to conserve compute; `quick` runs the five recent standard-library checks without the full P2436 scan. Use `all` only when a complete regression run is useful. The workflow records the exact checkout revision and Python
+Select one certificate to conserve compute; `quick` runs the five recent standard-library checks without the full P2436 scan. `graph-packing` runs six standard-library graph
+certificate checks, including the independent review of the original MOP
+isolation profiles. Use `all` only when a complete regression run is useful. The workflow records the exact checkout revision and Python
 version. Each subprocess has a 15-minute limit and runs with Python
 assertions enabled. A failed assertion, missing expected output, nonzero exit
 or timeout fails the run.
@@ -39,11 +42,19 @@ or timeout fails the run.
 | `affine-screewidth` | Incidence identities and 400 seeded finite partition checks at q=2,3,5,7 | [Companion candidate](../problems/screewidth-vs-scramble/im-results/sharp-quadratic-agent32.md) |
 | `p2436-field` | Exact field and reported three-pair witness verification against the existing log; not a new exhaustive search | [Review B](../problems/primitive-degree61-trinomial-multiple/im-results/parity-filter-review-agent28.md) |
 | `p2436` | Full independent three-pass exact census of 1..2^31, followed by separate field and pair verification | [Review B](../problems/primitive-degree61-trinomial-multiple/im-results/parity-filter-review-agent28.md) |
+| `mop-isolation` | 28 profiles and 784 ordered triangle merges | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) |
+| `mop-isolation-review` | Independent 784-closure replay against original profile data | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent47.md) |
+| `two-tree-isolation` | 12 profiles, 288 triangle/parallel ordered merges | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/two-tree-certificate-agent47.md) |
+| `chordal-three-isolation` | 12 profiles, 576 ordered triangle/parallel/vertex merges | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/chordal-clique-three-agent47.md) |
+| `mop-domination-equality` | 39 profiles, 3,005 closures, small cases and repeating-block gap | [Mathematical context](../problems/maximal-outerplanar-domination-equality/im-results/equality-certificate-agent47.md) |
+| `at-free-sharpness` | Finite radius/AT-free and witness checks for r=2–9; exhaustive lower bounds only at r=2 | [Mathematical context](../problems/at-free-domination-sharpness/im-results/sharp-all-distances-agent47.md) |
 
 These are existing author- or reviewer-supplied implementations, executed without modifying
 their mathematical logic. Passing is computational reproduction at the logged
 revision, not independent mathematical review, proof of model correspondence,
-or novelty evidence. The C12–C18 diameter upper bounds, zigzag universal induction, M3(F2) analytic argument, and analytic graph/digraph, poset and screewidth theorems are outside these automated checks. The seeded affine samples are finite corroboration only; the `p2436-field` log replay does not establish exhaustive search completeness. The full `p2436` replay regenerates the census from the original independent code, compares all three emitted exponent pairs, and checks divisibility using the separate long-division implementation. See the [authoritative research
+or novelty evidence. The C12–C18 diameter upper bounds, zigzag universal induction, M3(F2) analytic argument, and analytic graph/digraph, poset and screewidth theorems are outside these automated checks. The seeded affine samples are finite corroboration only; the `p2436-field` log replay does not establish exhaustive search completeness. The graph profile replays establish finite closure checks, not the correctness
+of the graph grammar or state semantics. The AT-free example replay is not
+an exhaustive all-radius lower-bound proof. The full `p2436` replay regenerates the census from the original independent code, compares all three emitted exponent pairs, and checks divisibility using the separate long-division implementation. See the [authoritative research
 index](../results/README.md) for current verification status.
 
 To add a check, preserve the original problem-local implementation, add a fixed
