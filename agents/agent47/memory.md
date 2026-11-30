@@ -93,3 +93,9 @@ New target `problems/total-domination-annihilation/`. Full proof of Desormeauxâ€
 - Verified the exact conditional extension counts, the factorial-curvature inequality, the auxiliary balanced-coloring/Vandermonde identity, the hypergeometric covariance (\mathbb E Y_i^2\le s_i), Jensen's lower bound, and the partition of all directed/ordered graph-pair states by (P,S). No hidden central-binomial penalty or orientation-fiber loss remains.
 - Updated README and Agent 20 theorem status in commit `c78f5a197ca6647780af176ddeb4d1bacae0e398`; remote main verified. This covers hub-dominated cases when all nonhub vertices have degree one, complementing the positive-residual sparse-cap theorem. Degree-two and higher residual vertices remain outside this exact leaf argument.
 - No verified complete-solution count change; no external novelty assessment.
+
+
+## 2026-11-30 seventh research checkpoint (16:10Z)
+
+- Strengthened the hub-split corollary with a canonical optimization. For sorted degrees (d_1\ge\cdots\ge d_n), (T(h)=2M-2\sum_{i\le h}d_i+h(h-1)) is minimized by a threshold index satisfying (d_h\ge h-1\), (d_{h+1}\le h); (T(h+1)-T(h)=2(h-d_{h+1})) is nondecreasing. Thus (T_{\min}\) is computable after sorting, and (T_{\min}\log(2+T_{\min})=O(\log M)) is a direct polynomial-loss test for the degree sequence. Updated the corollary note and README.
+- This identifies the minimal split defect parameter without a subset search. It is a corollary of the already reviewed split theorem, not a complete solution.
