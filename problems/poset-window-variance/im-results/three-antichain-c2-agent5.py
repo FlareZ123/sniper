@@ -5,7 +5,7 @@ Uses integer linear-extension DP and the exact rank/slot-pair decompositions.
 The generator permits arbitrary internal orders on D and U.
 """
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, product
 import math
 import random
 
@@ -160,8 +160,94 @@ def check(d, u, m, pred, I, U):
     return True, None, N, W
 
 
+
+
+def internal_types(size):
+    if size == 1:
+        return [[0]]
+    if size == 2:
+        return [[0, 0], [0, 1 << 0], [1 << 1, 0]]
+    raise ValueError("this exhaustive generator is intended for sizes 1 and 2")
+
+
+def ideals_of(pred):
+    n = len(pred)
+    return [
+        mask for mask in range(1 << n)
+        if all(not (mask >> v & 1) or (pred[v] & ~mask) == 0 for v in range(n))
+    ]
+
+
+def filters_of(pred):
+    n = len(pred)
+    succ = [0] * n
+    for v in range(n):
+        for w in range(n):
+            if pred[w] >> v & 1:
+                succ[v] |= 1 << w
+    return [
+        mask for mask in range(1 << n)
+        if all(not (mask >> v & 1) or (succ[v] & ~mask) == 0 for v in range(n))
+    ]
+
+
+def exhaustive_small():
+    checked = 0
+    for d in (1, 2):
+        for u in (1, 2):
+            for dp in internal_types(d):
+                for up in internal_types(u):
+                    d_ideals = ideals_of(dp)
+                    u_filters = filters_of(up)
+                    for d_assign in product(d_ideals, repeat=3):
+                        for u_assign in product(u_filters, repeat=3):
+                            n = d + 1 + 3 + u
+                            x = d
+                            I = list(range(d + 1, d + 4))
+                            U = list(range(d + 4, n))
+                            pred = [0] * n
+                            for v in range(d):
+                                pred[x] |= 1 << v
+                            for v in U:
+                                pred[v] |= 1 << x
+                                for w in range(d):
+                                    pred[v] |= 1 << w
+                            for v in range(d):
+                                pred[v] |= dp[v]
+                            for q, i in enumerate(I):
+                                for v in range(d):
+                                    if d_assign[q] >> v & 1:
+                                        pred[i] |= 1 << v
+                                for v in range(u):
+                                    if u_assign[q] >> v & 1:
+                                        pred[U[v]] |= 1 << i
+                            for v in range(u):
+                                pred[U[v]] |= sum(
+                                    1 << U[w] for w in range(u)
+                                    if up[v] >> w & 1
+                                )
+                            pred = transitive_closure(pred)
+                            for i in I:
+                                assert not (pred[i] >> x & 1)
+                                assert not (pred[x] >> i & 1)
+                                for j in I:
+                                    if i != j:
+                                        assert not (pred[i] >> j & 1)
+                            failures, N, W = check(d, u, 3, pred, I, U)
+                            checked += 1
+                            if failures:
+                                print("EXHAUSTIVE FAIL", d, u, dp, up,
+                                      d_assign, u_assign, "N", N, "W", W,
+                                      "failures", failures)
+                                return checked, False
+    return checked, True
+
+
 def main():
     rng = random.Random(20261130)
+    exhaustive_count, exhaustive_ok = exhaustive_small()
+    if not exhaustive_ok:
+        return 1
     checked = 0
     for z in range(5000):
         d = rng.randint(1, 5)
