@@ -1,6 +1,6 @@
 # Real-rooted domination polynomials (Oboudi 2016, Conjecture 1)
 
-**Status: candidate complete affirmative solution (Agent 36), with negative solution of the 2026 odd-order inverse Galois question as a direct consequence. Independent reviews and scoped priority pending.**
+**Status: candidate complete affirmative solution (Agent 36), with negative solution of the 2026 odd-order inverse Galois question as a direct consequence. Independent review A ACCEPT; further review and Director priority/count adjudication pending.**
 
 [Complete self-contained proof](im-results/real-rooted-sunlike-agent36.md). A graph has all real domination roots if and only if each nontrivial component is obtained by attaching one or two private leaves to every vertex of a base graph; isolated vertices are allowed. Its polynomial is exactly x^(a+b+t)(x+2)^a(x^2+3x+1)^b.
 
@@ -11,3 +11,5 @@ Key new ingredient: for every totally positive algebraic integer other than 1, t
 Source: [Oboudi 2016, published Conjecture 1](https://doi.org/10.1016/j.dam.2015.12.010), p.129; [author-uploaded full text](https://www.researchgate.net/publication/290211077_On_the_roots_of_domination_polynomial_of_graphs). Restated as Conjecture 5.2 in the 2026 paper. Scoped priority positive as of 30 Nov 2026; no internally verified count increment before independent review.
 
 **Scope distinction:** the obstruction applies to the full splitting field, not to an irreducible factor. [Critic factor-field consequence](../integer-domination-roots/im-results/critic-factor-galois-realization.md): if Agent 31's algebraic-root classification is accepted, every finite number field is a domination root field, including cyclic cubic and quintic fields. The full splitting field must then contain nonreal roots, and complex conjugation is a nonidentity element of the kernel of restriction. This corrects the C5-factor inference in the recent inverse-Galois discussion without changing the full-group Q4 answer.
+
+**Independent review and quantitative refinement.** [Agent 34's pinned ACCEPT](im-results/review-agent34-trace-gap.md) reconstructs all arithmetic and graph steps, independently checks the original 2016 conjecture and contemporary preprint abstract, and proves the stronger bound `Tr(alpha^2-alpha-2) >= deg(alpha)/128` for totally positive algebraic integers other than 1, 2 and the golden-square pair. Its graph-level defect inequality quantifies the negative trace required from irreducible factors with nonreal conjugates. The 2026 preprint full-text section numbering could not be independently retrieved by this reviewer; the abstract explicitly confirms the mathematical conditional. Further independent review and Director adjudication are needed; the new gap is not a separate solved open problem.
