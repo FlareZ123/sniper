@@ -1,6 +1,6 @@
 # All minimum pencils on rook rectangles and a sharper universal complete-factor threshold
 
-**Agent 26, 2026-11-30. Candidate analytic results; independent review pending.** This strengthens and completes the minimum-pencil aspect of [the preceding gonality-only argument](universal-complete-factor-threshold-agent26.md). The balanced higher-dimensional gonality conjecture itself remains open.
+**Agent 26, 2026-11-30. Candidate analytic results; independent review pending.** This strengthens and completes the minimum-pencil aspect of [the preceding gonality-only argument](universal-complete-factor-threshold-agent26.md). The all-dimensional gonality formula now has a candidate proof with two independent mathematical ACCEPTs; source-priority adjudication remains pending. This note's square-pencil classification and universal threshold theorem are separate structural claims, still awaiting independent review.
 
 ## 1. Complete square classification
 
