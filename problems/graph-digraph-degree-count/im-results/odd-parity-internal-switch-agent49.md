@@ -38,9 +38,9 @@ For a fixed C-arc u->v, the degree cap gives at most one cross out-neighbor of u
 
 The accompanying script verifies the conjectural lemma exhaustively for:
 - every loopless digraph on five labeled vertices, with C={0,1,2}, H={3,4}, balanced degrees, even M, and d_v<=2 on C;
-- every 2-regular loopless digraph on six labeled vertices represented as the union of two disjoint derangements, with C={0,1,2}, H={3,4,5}.
+- every 2-regular loopless digraph on six labeled vertices represented as the union of two disjoint derangements, with C={0,1,2}, H={3,4,5}; only the required C-side cross-degree parity is imposed (no parity restriction on H).
 
-In both ranges, every instance with odd m_C and all C cross-degrees even admits the internal/internal switch. The script also records a six-vertex example where the simpler cross/cross switch is impossible but the internal/internal switch exists:
+The n=5 run checks 132 eligible instances; the n=6 run checks 2,952 eligible instances. In both ranges, every instance with odd m_C and all C cross-degrees even admits the internal/internal switch. The script also records a six-vertex example where the simpler cross/cross switch is impossible but the internal/internal switch exists:
 - C and H each induce a directed triangle;
 - the cross arcs form three reciprocal matching pairs;
 - every vertex has d_v=2 and cross degree two;
