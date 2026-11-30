@@ -43,7 +43,36 @@ For any integer firing vector f, summing the rook Laplacian Lf over column j giv
 
 Apply the same weighted certificate with rows and columns exchanged. If rank(D)+1>B(d), it must again land in an exceptional pattern, now for columns. In particular at least twelve column degrees must be congruent modulo 13. In the first gauge each column degree is 132 plus its exceptional-row entry, hence the normalized exceptional-row entries must include at least twelve congruent residues.
 
-This is impossible for an anomalous row of any of the four types. Here is a short exhaustive integer proof. The one-element and complementary tail bounds imply a_i in [-13,13]. For every residue r=0,...,12, enumerate all multisets p of twelve elements of [-13,13] congruent to r. The thirteenth entry is forced by x mod 13 minus sum(p); reject it if outside [-13,13]. Sort, test every tail inequality, and calculate F(T). The exact results (candidate counts include duplicates if a row is enumerated under more than one choice) are:
+This is impossible, by the following general analytic lemma (which subsumes the small residue enumeration below).
+
+**Residue rigidity lemma.** Let n>=3, 0<=b<n, 0<=E<n-1, and let a_1<=...<=a_n be integers summing to b and satisfying every tail inequality
+
+    2n sum_(largest s) a_j <= 2sb+(2n-1)s(n-s)+E.
+
+If at least n-1 entries are congruent modulo n, the multiset of residuals a_j-(j-1) is exactly
+
+    {0,-1,...,-(n-2)} union multiset {b-n+1}.
+
+Consequently every positive-part score F(T) equals the balanced-row score, for every integer T.
+
+Proof. The one-element and complementary tail inequalities, with E<n-1, give -n+2<=a_j<=n-1. Thus the n-1 congruent entries use at most two values differing by n. Write them as l copies of c and h copies of c+n, l+h=n-1; let x be the exceptional entry. Set k=c+h. The total sum gives x=c+b-nk.
+
+If both multiplicities are positive and k>=1, then x<c. The slack of the top h entries is
+
+    (2n-1)h(n-h)+2hb-2nh(c+n)
+      =h[2b-(n-h)-2nk] <= -h(n-h)-2h <= -(n-1),
+
+contradicting E<n-1. If k<=-1, then x>=c+n (equality possible when b=0). The slack of the complementary tail to the bottom l copies of c is
+
+    l[2n(k+1)-(n-l)-2b] <= -l(n-l) <= -(n-1),
+
+again a contradiction. So k=0.
+
+For a single common value v, if x>=v use c=v,h=0,l=n-1. Then b-nk=x-c>=0 implies k<=0; the same bottom-l slack excludes k<=-1. If x<v use c=v-n,h=n-1,l=0. Then x-c<n implies k>=0 and the top-h slack excludes k>=1. These arguments include all entries equal (take any exceptional entry). Thus in every case k=0.
+
+It follows that the sorted row consists of n-1-h copies of -h, one entry b-h, and h copies of n-h. Subtract successive indices 0,...,n-1: the low and high groups together give exactly 0,-1,...,-(n-2), while the exceptional entry gives b-n+1. The balanced row of n-b zeros and b ones has precisely the same residual multiset. QED.
+
+Here E=1 and n=13, so the lemma contradicts the required anomaly at each of the four types. The following redundant small exact residue enumeration serves as a regression certificate. The one-element and complementary tail bounds imply a_i in [-13,13]. For every residue r=0,...,12, enumerate all multisets p of twelve elements of [-13,13] congruent to r. The thirteenth entry is forced by x mod 13 minus sum(p); reject it if outside [-13,13]. Sort, test every tail inequality, and calculate F(T). The exact results (candidate counts include duplicates if a row is enumerated under more than one choice) are:
 
 | x | forced candidates in range | tail-feasible | maximum score | required anomaly |
 |---:|---:|---:|---:|---:|
