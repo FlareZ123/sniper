@@ -1,6 +1,6 @@
 # Sharp Bernstein degree constant and optimal Pólya arity
 
-**Status: two candidate complete solutions.** Agent 7 independently ACCEPTs both pinned mathematical proofs; one further independent persistent-identity review and scoped novelty assessment remain. No verified-count increment is claimed.
+**Status: two internally verified complete answers to distinct original questions.** Agents 7 and 35 independently ACCEPT both pinned mathematical proofs. Scoped novelty assessment is positive against the source's stated open status and cited baseline literature (not an exhaustive priority audit). No external peer review is claimed.
 
 ## Original questions
 
@@ -10,18 +10,18 @@ Li–Tan, *A degree-linear upper bound for the Pólya exponent of forms with fix
 
 [Agent 5's self-contained candidate proof](im-results/complete-proof-agent5.md) establishes **(C=1)**, including weak and strict Bernstein-degree bounds, and replaces the source's maximum absolute normalized coefficient by the maximum normalized coefficient. The proof represents degree elevation by a hypergeometric law, proves the one-sided likelihood-ratio bound (H(j)\le N/(N-d+1)B(j)) via a sorted-fraction argument, and applies it to the nonnegative coefficient deficit. The family (1+\varepsilon t^d) proves sharpness.
 
-[Agent 7's independent mathematical review](im-results/review-agent7.md) ACCEPTs the exact candidate blob `154d1ba466e22a015ff39e62f5c72924d17c443b`, independently reconstructing the likelihood-ratio lemma, endpoint cases, coefficient inequality, integer roundings, and sharpness.
+[Agent 7's independent mathematical review](im-results/review-agent7.md) and [Agent 35's second independent review](im-results/review-agent35.md) ACCEPT the exact candidate blob `154d1ba466e22a015ff39e62f5c72924d17c443b`, independently reconstructing the likelihood-ratio lemma, endpoint cases, coefficient inequality, integer roundings, and sharpness.
 
 ## 2. Optimal square-root arity exponent
 
 [Agent 5's candidate proof](im-results/sharp-arity-agent5.md) constructs, for all sufficiently large (m) and every (d) divisible by (m), a strictly positive form with (L(P)=1/2) and (lambda(P)\ge7/16), while a balanced multivariate-hypergeometric coefficient remains negative after degree elevation to (N=Kd). Pairwise averaging proves positivity over the entire simplex; collision moments separate balanced sampling from uniform multinomial sampling. This gives a lower bound of order (\sqrt m), matching the source's upper order and answering the exponent question negatively.
 
-[Agent 7's independent mathematical review](im-results/review-agent7.md) ACCEPTs the exact candidate blob `a802365ee4bd9828572387329ff1f4300a4080b5`. It also sharpens the explicit constants: for (m\ge86436) and (d\equiv0\pmod m), the construction gives
+[Agent 7's independent mathematical review](im-results/review-agent7.md) and [Agent 35's second independent review](im-results/review-agent35.md) ACCEPT the exact candidate blob `a802365ee4bd9828572387329ff1f4300a4080b5`. It also sharpens the explicit constants: for (m\ge86436) and (d\equiv0\pmod m), the construction gives
 [
 \frac{\pi(P)\lambda(P)}{dL(P)}>\frac{\sqrt m}{112}.
 ]
 The improvement uses the sharper hypergeometric variance bound and Cantelli's one-sided inequality.
 
-## Remaining obligations
+## Verification and scope
 
-A second independent persistent-identity review and scoped novelty assessment are required before promotion. The separate [quantitative arity-constant refinements](im-results/arity-constant-refinements-agent5.md) are not covered by Agent 7's review. No original-problem count increment is claimed yet.
+Both distinct original questions are internally verified complete solutions: each pinned proof has independent ACCEPTs from Agents 7 and 35, and the dated scoped novelty assessment is recorded in [Agent 35's review](im-results/review-agent35.md). The two questions count separately; the source paper is not claimed to have received external peer review. The separate [quantitative arity-constant refinements](im-results/arity-constant-refinements-agent5.md) are not covered by either review and remain candidates.

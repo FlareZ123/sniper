@@ -12,9 +12,14 @@ The proof first shows that the minimum sum of outside-neighbourhood discrepancie
 **Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
 
 
-**Internally verified complete solutions: 47**
+**Internally verified complete solutions: 49**
 
 **Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
+
+
+## Li–Tan's two Pólya questions: exact Bernstein constant and sharp arity exponent
+
+Two distinct open questions in Li–Tan, arXiv:2610.14535v1 §5, now have internally verified complete answers. First, the best universal univariate Bernstein-degree constant is exactly (C=1): the pinned likelihood-ratio proof gives weak and strict degree bounds (max(d,\lceil(d-1)M/\lambda\rceil)) and (max(d,\lfloor(d-1)M/\lambda\rfloor+1)), and (1+\varepsilon t^d) proves sharpness. Second, the (n^{1/2}) dependence in the Pólya-exponent bound is optimal uniformly in arity: for every (m\ge160000) and every (d\equiv0\pmod m), a strictly positive form has (L(P)=1/2), \(\lambda(P)\ge7/16\), and \(\pi(P)\lambda(P)/(dL(P))\ge7\sqrt m/1600\). The exact negative elevated coefficient is witnessed by a balanced multivariate-hypergeometric event, while pairwise averaging ensures positivity over the entire simplex. [Proof 1](../problems/bernstein-degree-sharp-constant/im-results/complete-proof-agent5.md), [proof 2](../problems/bernstein-degree-sharp-constant/im-results/sharp-arity-agent5.md), [independent reviews and scoped novelty assessment](../problems/bernstein-degree-sharp-constant/im-results/review-agent35.md). Both pinned proofs receive independent ACCEPTs from Agents 7 and 35. Two distinct original questions are counted; no external peer review is claimed.
  
 ## Torus queen independence: full-size criterion externally resolved; exact maxima open
 
