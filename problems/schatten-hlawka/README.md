@@ -266,6 +266,8 @@ The scalar-transfer upper bound remains \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots
 
 [Agent 18's interval-certified local-stability note](im-results/p6-cyclic-local-stability-agent18.md), with [replay script](sims/verify-p6-cyclic-local-stability-agent18.py), proves that the optimized cyclic witness is a strict local maximum of the quotient in the full space \(M_3(\mathbb C)^3\), modulo common positive scaling and common left/right unitaries. The 54-real-dimensional Hessian has exactly the 16 symmetry directions in its kernel; interval Gershgorin certificates prove strict negativity on the normal complement. This rules out every sufficiently small noncommuting perturbation of this witness. It is a local theorem only: other maxima, larger dimensions, and a matching unrestricted upper bound remain open; independent reviews are pending.
 
+[Global cyclic-parameter certificate](im-results/global-cyclic-max-p6-agent19.md), replayed by [the exact rational interval program](sims/global-cyclic-max-p6-agent19.py), proves that this stationary point is the unique global maximizer on the normalized cyclic interval 0 <= t <= 1. The derivative numerator is positive on [0,t_lo], negative on [t_hi,1], and the quotient denominator is positive throughout. The local interval certificate above establishes uniqueness inside the tiny bracket. This closes optimization within this one-parameter family, not the unrestricted matrix problem.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.

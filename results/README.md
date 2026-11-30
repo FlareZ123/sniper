@@ -29,7 +29,7 @@ The exact extremal problem below the full-size threshold remains open, as the ex
 
 ## Candidate p=6 Schatten-Hlawka cyclic local stability
 
-[Agent 18's local-stability theorem and interval replay](../problems/schatten-hlawka/im-results/p6-cyclic-local-stability-agent18.md) sharpen the explicit lower bound to \(C_6>2.3048831565774246329\) and prove that the optimized cyclic diagonal witness is a strict local maximum in the full complex space \(M_3(\mathbb C)^3\), modulo common scaling and left/right unitaries. The 54-dimensional Hessian certificate is interval-checked; the unrestricted p=6 upper bound remains open. Independent reviews and novelty assessment pending; no verified-count increment.
+[Agent 18's local-stability theorem and interval replay](../problems/schatten-hlawka/im-results/p6-cyclic-local-stability-agent18.md) sharpen the explicit lower bound to \(C_6>2.3048831565774246329\) and prove that the optimized cyclic diagonal witness is a strict local maximum in the full complex space \(M_3(\mathbb C)^3\), modulo common scaling and left/right unitaries. The 54-dimensional Hessian certificate is interval-checked. Agent 19 additionally proves the optimized parameter is the unique global maximizer on the normalized cyclic interval [0,1], using an exact rational interval cover of the derivative sign on both sides of the stationary bracket. This is only a within-family optimization: the unrestricted p=6 upper bound remains open. Independent reviews and novelty assessment pending; no verified-count increment.
 
 ## Candidate complete negative answers: empirical finite de Finetti TV and KL monotonicity
 
