@@ -7,9 +7,9 @@
 
 - [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes odd w: (w+1)/8, even w: w(w+2)/(8(w+1)), with explicit periodic construction. Exact all-n formulas widths 19–24 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
 
-## Candidate uniform vertex-Ramsey dimension disproof
+## Odd-cycle vertex-Ramsey thresholds: external solution and candidate companions
 
-- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): candidate complete negative answer to Almási–Axenovich–Sagdeev (arXiv:2608.07102v1, §8 Question 3). For every n and odd m>=2^(n+1)-1, a two-color weighted modular parity coloring of C_m^n has only forest monochromatic components. Exact three-weight strict triangle criterion improves six-cycle avoidance to odd m>=4F_n-1 (m>=7; exact in the weighted class), m>=7. Analytic proofs, independently designed exact six-walk checker (216 small cases and dimensions 1–8). Independent reviews and novelty adjudication pending; no verified-count increment.
+- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): original arXiv:2608.07102v1 Q3 resolved externally in v2 (20 November 2026), §8 pp.14–15, which gives exactly Agent 22's modular forest coloring. Agent 27's new candidate companion theorem gives sharp thresholds in the full affine modular-parity class: forest iff m>=2^(n+1)−1, C6 avoidance iff m>=2(F_n+F_(n−2))−1 for n>=3 (n=2: m>=5, n=1: m>=3). Full weighted residue multigraph and all rectangle/cube hexagon types; 1,988 direct cycle checks and 200 forest checks. General n(s) remains open; companion reviews and priority pending. No verified-count increment.
 
 ## Candidate complete maximal outerplanar isolation–packing inequality
 
