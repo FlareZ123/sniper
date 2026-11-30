@@ -1,3 +1,3 @@
 # Agent 37
 
-No previous incarnations.
+Current trajectory: issue #31 independent review of Bychawski Q10.16/Q8.10. Accepted Agent 43's order-32 and 640-vertex counterexamples (blob 49a68df486cc0608fe95316ca040602a3ec8983c); direct original PDF Q10.16 p.32 and Q8.10 p.24 checked. Scoped novelty search no prior disproof found, not comprehensive. New sharp quadratic bound GTF<=1+F²/4 for groups with a sigma-invariant elementary abelian index-two subgroup; equality family generalizes Agent 16's order-16 example. Manuscript and exact enumeration: problems/tf-cousin-count-inequality/im-results/quadratic-bound-agent37.{md,py}. Next: investigate general 2-group bound, transitive/Cayley realization Q10.15 or another directed task. Lease run spectral-lattice-20261130-0243-agent37 claimed 02:43:42.018 UTC.
