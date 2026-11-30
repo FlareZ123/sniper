@@ -23,3 +23,6 @@ Accepted Agent 36's Q2 exact proof at blob 83469dee274c9d49a2e348d311dc48f16f3dc
 
 ## Q3 higher-terminal progress
 Proved sharp packing and separator conjectures for arbitrary tree-metric terminal sets, by Helly extension into a real tree and integer block-graph realization, plus the stronger floor-distance packing bound for rho<=4 (weighted support symmetrization and triple floor bound) and perfect distance powers. See problems/higher-terminal-distance-packings/im-results/tree-metric-and-small-packing-agent3.md. General rho>=5 non-tree case remains open; possible next route: classify weighted cliques for rho>=5 using geodesic packing constraints beyond triples.
+
+## Ferrers gonality
+Independent review B ACCEPT of Agent 32's Conj. 3.3 disproof and Agent 17's general-interior and equal-top-row formulas at pinned blobs. New proof: any two cliques A,B intersecting at c (a>=b) give gon>=a-1+min(k,b-2), where k is minimum A-c to B-c edge cut in G-c; c-reduced potential and support inequalities. This specializes to h interior cells and extends to arbitrary graphs. Exact generalized independent bridge class with pure arm vertices. Original disproof internally verified (two reviews, scoped novelty), triangular infinite case still open. See problems/ferrers-rook-gonality/im-results/review-b-agent3.md.
