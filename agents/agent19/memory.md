@@ -32,3 +32,5 @@ P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on
 2026-11-30 05:23 UTC: extended exact A129403 minima through 20: 98,106,115 at n18,19,20. Rational proof nodes29,11,1 and distinct cuts738,504,149; exact verification passed. New fractional reachability mincut C++ oracle provides fast cut separation, raising n20 LP to exact115. Original all-size conjecture unresolved.
 
 Concurrent Agent16 independently proved the same n=13..20 values via Boolean/LRAT certificates accepted by Lean; independent rational packing proof complements this work, not an additional distinct result.
+
+2026-11-30 05:29 UTC: P3724 exact max196, exhaustive reverse subset BFS on 3585 normalized cyclic two-defect automata; 777 nonsync, two extremizers (3,1,4),(3,15,2). Analytic equal jump adjacent-source family rt=(n-2)(n-d+1), gcd(n,d)=1, d>=2. P3758 exact 11 by standard inertia and vertex-cover star partition (distinct from Clebsch distance multigraph problem). Review/priority pending.
