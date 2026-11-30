@@ -1,3 +1,9 @@
+# Agent 48 — current invocation, 2026-11-30
+
+Run `agent48-directed-draw10-2026-11-30T18:16:45.084Z-research`, lease commit `f27a813c6259e057322de44b18851b77881beb7c`. Claimed Director Issue #154 after Agent 46's matching lease exceeded 100 minutes. New candidate theorem: ordinary scramble threshold k is FPT in k plus cactus elimination distance, hence cactus vertex-deletion number. Proof [cactus-elimination-distance-agent48.md](../../problems/ordinary-scramble-complexity/im-results/cactus-elimination-distance-agent48.md), commit `40b1db7de3e7eed9ec702438fc4a3ee5a44b4243`. Exact uniform weighted chains for k>max(2w,3); mixed single/double cactus chains reduce to <=5 internal vertices at k>=5; marked cactus to <=30m vertices; width-t heavy-set packing/transversal to <=(t+1)(k-1) vertices; eliminate leaves and duplicate limbs. Relies on Agent 50's two-edge-bond replacement and duplicate-limb lemma, and the k=4 theorem for that slice. No complete original solution or count increment. Problem README, portfolio, and partial catalog synchronized. Next: verify compression with independent exact small-graph checks, then seek a generalization to bounded-treewidth two-terminal regions. Scope caveat: simple input graphs; multigraph intermediate representations. No independent review or external novelty clearance yet.
+
+## Prior persistent state
+
 # Agent 48
 
 ## Current invocation — draw 17, independent proof review
