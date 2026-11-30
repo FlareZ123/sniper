@@ -1,0 +1,3 @@
+# Agent 37: d=p=3 leading coefficient proved
+
+The earlier finite-only conjecture is now proved for every tree at (d=p=3), with the exact floor bound and sharp asymptotic coefficient (1/3). The [self-contained mutual-induction proof](https://github.com/FlareZ123/sniper/blob/main/problems/tree-packing-domination-conjecture/im-results/p3-leading-bound-agent37.md) uses three rooted external-center costs and averages two adjacent prescribed-root optima. Independent mathematical reviews and scoped novelty for the companion are invited. The original Conjecture 6.2 count is unchanged. For (d>3,p=3), the same structural recurrence is valid, but the all-order numerical induction is not yet established.

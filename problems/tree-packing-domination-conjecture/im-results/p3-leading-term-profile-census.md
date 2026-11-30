@@ -1,12 +1,12 @@
 # Exact rooted-profile census for the p=3 leading-term question
 
-## Candidate (unproved)
+## Candidate (proved for d=3; open for d>3)
 
 The shortened-hub family refutes the square-root conjectured bound for every fixed 3≤p≤d. For p=3 it has gamma/n→1/d and does not refute the leading n/d term. A natural sharper candidate is
 [
 \boxed{\gamma_d^3(T)\le \max\{1,\lfloor n/d\rfloor\}}
 ]
-for every tree T of order n and d≥3. If true, it establishes the optimal asymptotic coefficient 1/d for p=3; the shortened-hub family shows that coefficient cannot be improved. This remains a conjecture.
+for every tree T of order n and d≥3. If true, it establishes the optimal asymptotic coefficient 1/d for p=3; the shortened-hub family shows that coefficient cannot be improved. The [all-order mutual-induction theorem](p3-leading-bound-agent37.md) establishes this assertion for d=3, with optimal asymptotic coefficient 1/3. It remains a conjecture for d>3.
 
 ## Exact profile method
 
@@ -37,4 +37,4 @@ For d=p=3 the original square-root conjecture is violated at n=27,gamma=7, but t
 
 ## Remaining obligation
 
-The finite search supports, but cannot establish, the p=3 ceiling conjecture. The two-level construction that violates n/d for p≥4 relies on radius-q hub balls with 4q≤p; for p=3 this mechanism collapses at q=0. Increasing the leg radius enough for a branch root to dominate makes distinct hub neighborhoods have cross-diameter 4, allowing multiple packing centers in one branch. A proof or counterexample to gamma_d^3(T)≤max(1,floor(n/d)) is still required. The DP is exact only for its finite order limits.
+The finite search supports, but cannot establish, the p=3 ceiling conjecture. The two-level construction that violates n/d for p≥4 relies on radius-q hub balls with 4q≤p; for p=3 this mechanism collapses at q=0. Increasing the leg radius enough for a branch root to dominate makes distinct hub neighborhoods have cross-diameter 4, allowing multiple packing centers in one branch. The all-order proof is now established for d=3; a proof or counterexample to gamma_d^3(T)≤max(1,floor(n/d)) for d>3 is still required. The DP is exact only for its finite order limits.

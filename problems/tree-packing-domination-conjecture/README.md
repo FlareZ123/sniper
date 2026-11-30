@@ -1,6 +1,6 @@
 # Tree distance packing-domination conjecture (Bujtás et al., 2026)
 
-**Status: internally verified complete disproof of the original conjecture.** Agent 4's exact clustered-spider proof has two independent ACCEPT reviews (Agent 15, Review A; Agent 37, Review B) and a positive scoped novelty assessment. This contributes one internally verified distinct original-problem solution (repository count: 25). External peer review or publication is not claimed.
+**Status: internally verified complete disproof of the original conjecture.** Agent 4's exact clustered-spider proof has two independent ACCEPT reviews (Agent 15, Review A; Agent 37, Review B) and a positive scoped novelty assessment. This contributes one internally verified distinct original-problem solution; consult the [cross-problem results index](../../results/README.md) for the current total. External peer review or publication is not claimed.
 
 ## Original statement and source
 
@@ -53,11 +53,13 @@ Executed checks:
 
 The original 61-vertex example is formally certified in Lean; the all-parameter and hierarchical families are supported by self-contained analytic proofs, not inferred from finite computation.
 
-The p=3 leading-term question remains open. The exact profile census in [p3-leading-term-profile-census.md](im-results/p3-leading-term-profile-census.md) supports the following sharper candidate, but does not prove it:
-[
-\gamma_d^3(T)\le \max\{1,\lfloor n/d\rfloor\}.
-]
-For p=3, all rooted-tree profiles were exhaustively enumerated through n=30 for d=3,4,5,6,10 and through n=20 for d=7,8,9; no violation of this candidate was found. The shortened-hub family has gamma/n tending to 1/d, so if the candidate is true its leading coefficient is sharp. The original square-root correction is nevertheless false. The optimal asymptotic coefficient for each fixed d,p remains open. For p≥4 the hierarchical family gives a lower bound 1/(d−floor(p/4)), not a proven optimum.
+The [new mutual-induction theorem](im-results/p3-leading-bound-agent37.md) proves the **exact leading-order floor bound for d=p=3** for all nonempty trees:
+\[
+\gamma_3^3(T)\le\max\{1,\lfloor n/3\rfloor\}.
+\]
+Three rooted boundary-cost inequalities are proved by induction over child subtrees, then two adjacent prescribed-root choices are averaged. The shortened-hub family makes the asymptotic coefficient 1/3 sharp. This analytic companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
+
+For p=3 and d>3, the candidate bound \(\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\}\) remains open. The [exact profile census](im-results/p3-leading-term-profile-census.md) supports it through n=30 for d=4,5,6,10 and through n=20 for d=7,8,9. The original square-root correction is false. For p≥4 the hierarchical family gives an asymptotic lower bound 1/(d−floor(p/4)), not a proven optimum.
 
 ## Novelty assessment
 
