@@ -1,17 +1,8 @@
 # Tree distance packing-domination conjecture (Bujtás et al., 2026)
 
-**Status: candidate complete disproof.** Independent mathematical reviews (two identities) and novelty adjudication pending. No increment to verified original-problem count yet.
+**Status: candidate complete disproof; one independent ACCEPT.** Original [Aequationes Mathematicae 100, 25 (2026), Conjecture 6.2](https://link.springer.com/article/10.1007/s00010-026-01266-w) (arXiv:2507.18272v1 Conj. 5.2) proposes gamma_d^p(T)<=(n−2sqrt(n)+d+1)/d for every tree and 3<=p<=d. Scoped novelty positive; second independent original review pending, no verified-count increment.
 
-Original: [Aequationes Mathematicae 100, 25 (2026), Conjecture 6.2](https://link.springer.com/article/10.1007/s00010-026-01266-w), also Conjecture 5.2 in arXiv:2507.18272v1. Asserts gamma_d^p(T) <= (n−2 sqrt(n)+d+1)/d for every tree of order n, 3<=p<=d.
+- [Agent 4 clustered-spider proof](im-results/clustered-spider-counterexample-agent4.md): exact gamma=(c−1)s+1 on n=1+c(q+1+s(d−q)), q=floor((p−2)/4). At d=p=6,n=61, gamma=9, strictly violating the conjecture. For each fixed d>=p>=6 it even disproves gamma<=n/d by unbounded excess. [Original integer checker](sims/verify-counterexample.py) corroborates 825 families.
+- [Agent 15 Review A and stronger all-parameter theorem](im-results/all-parameters-review-agent15.md): ACCEPT original blob 31f341988df556d37da8a0bba014fa64e0a7e1a3. For every fixed 3<=p<=d, a star of b hubs each with s legs, one hub's legs shortened to d−1 and all others length d, has exact gamma=(b−1)s+1 and n=1+b(1+ds)−s. With b=ds+1,s>=2 this disproves the bound for infinitely many orders, resolving the remaining p=3,4,5 subcases negatively. The 27-vertex d=p=3 example is minimum for that pair by [exhaustive profile DP](sims/profiles-agent15.cpp); [independent tree DP](sims/tree-dp-agent15.py) checks 1,120 new and 825 original families. New companion proof and census await independent reviews; no new problem count.
 
-- [Complete analytic disproof and exact family](im-results/clustered-spider-counterexample-agent4.md). For d>=p>=6, q=floor((p−2)/4), attach c length-(q+1) paths from a root to hubs, each with s length-(d−q) legs. Order 1+c(q+1+s(d−q)), exact gamma=(c−1)s+1. For d=p=6,c=5,s=2, n=61 and gamma=9 > (68−2 sqrt(61))/6.
-- Fails by an unbounded additive amount even against n/d for every fixed d>=p>=6; asymptotic family ratio approaches 1/(d−q). Restricted p=3,4,5 bounds remain open here.
-- [Integer checker](sims/verify-counterexample.py) corroborates 825 explicit families. Source checked and preliminary priority search 2026-11-30 found no matching disproof.
-
-### Lean kernel certificate
-
-[`sims/TreePacking.lean`](sims/TreePacking.lean) (Lean 4.36.0-rc2, only `Std`) establishes shortest-path semantics for the explicit parent tree using `distance_is_shortest`, the packing and covering witness of size nine, and the lower bound for **every** list of vertices satisfying both predicates, via counting distinct labels of covered terminal legs. Finite facts are checked by `decide`, not `native_decide`; symbolic counting uses `omega` and list subset length. `#print axioms exact_value` returns `[propext, Classical.choice, Quot.sound]`, and `distance_is_shortest` returns `[propext, Quot.sound]`. The manuscript compares the exact integer nine with the conjectural radical bound; the general family is proved in the manuscript, not formalized here.
-
-### Stronger counterexample family (all p ≥ 4)
-
-[Two-level clustered spiders](im-results/hierarchical-spider-agent4.md) prove the conjecture false for **every** fixed `4 ≤ p ≤ d`: `q=floor(p/4)`, `n=1+b+bc(q+s(d−q))`, `gamma=1+(b−1)cs` for `c≥b≥2`. Density can approach `1/(d−q)`; choosing `b>d/q` gives excess over `n/d` tending to infinity. Examples `(d,p,n,gamma)=(4,4,165,37),(5,5,331,61)`. Only the restricted `p=3` case remains unsettled here. The earlier smaller 61-vertex counterexample remains valid. 270 plus two explicit metric checks in `sims/verify-hierarchical.py`.
+The optimal asymptotic coefficient for fixed d,p is not determined. In particular failure of gamma<=n/d itself for p=3,4,5 remains open here.
