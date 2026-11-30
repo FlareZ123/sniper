@@ -58,4 +58,9 @@ def main():
                   (8,7,'root'):Q(66,35),(9,7,'root'):Q(37,15),(9,8,'root'):Q(35,16)}
     print('All six certificates pass exact row and pair inequalities.')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ main()
+ data=json.loads(Path(__file__).with_name('slope-certs-10.json').read_text())
+ keys={(r['n'],r['k'],r['case']):verify(r) for r in data}
+ assert keys=={(10,8,'root'):Q(39,14),(10,9,'root'):Q(152,63)}
+ print('Both width-ten certificates pass exact row and pair inequalities.')
