@@ -7,7 +7,7 @@ Source: Kevin O'Bryant, [Bounds for Greedy B_h-Sets](https://arxiv.org/html/2312
 - [Section 7 eventual quasipolynomial question](im-results/eventual-quasipolynomial-agent25.md): YES for every fixed index, with each constituent of gamma_k(h) of degree k-1 for k>=1. The key is a uniform bound on the forbidden relation's new-element multiplicity near the minimum; this enables the one-parameter Presburger theorem.
 - [Conjecture 4.1 exact fifth term](im-results/fifth-term-carry-agent25.md): the stated six quartic residue formulas and exception h=4 follow from a finite signed-digit carry covering certificate. Symbolic QF_LIA checks passed all six unbounded residue classes. All 18 independent exact rational refutations passed; [replay code](im-results/fifth-term-carry-check-agent25.py), [output](im-results/fifth-term-carry-replay-agent25.md). The mathematical reduction, carry lists and exclusion bounds are explicit.
 
-- [Section 7 strict monotonicity question](im-results/seventh-term-monotonicity-agent25.md): NO. gamma_7(311)>=61971415645895>61641902683550>=gamma_7(312), by exact carry covering and exhaustive signed-witness exclusion.
+- [Section 7 strict monotonicity question](im-results/seventh-term-monotonicity-agent25.md): NO, with the original exact finite counterexample gamma_7(311)>gamma_7(312). The [stronger asymptotic separation](im-results/seventh-term-asymptotic-separation-agent25.md) proves gamma_7(30n+11)>gamma_7(30n+12) for every n>=333333, with normalized residue-11 liminf >=76/1125 and residue-12 limsup <=1/15. Thus the seventh term has no common leading coefficient. The standalone [integer/rational certificate](im-results/seventh-term-asymptotic-separation-agent25.py) verifies 168939 boxes (84470 covered leaves) and both upper exclusions; explicit finite-h transfer. 
 
 ## Further theorems and partial answers
 
@@ -19,4 +19,4 @@ Source: Kevin O'Bryant, [Bounds for Greedy B_h-Sets](https://arxiv.org/html/2312
 
 ## Status
 
-Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; general strict monotonicity fails at index 7; exact formulas beyond index 6 remain open.
+Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; strict monotonicity fails infinitely often at index 7, and its common leading coefficient does not exist; exact formulas beyond index 6 remain open.
