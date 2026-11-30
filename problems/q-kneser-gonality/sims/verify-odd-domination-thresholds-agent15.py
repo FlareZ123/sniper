@@ -52,9 +52,9 @@ def third_moment_bound(k, q):
 
 
 def main():
-    for k in range(5, 22, 2):
+    for k in range(5, 24, 2):
         lower = 2*k+9
-        upper = 4*(k+2)
+        upper = 3*(k+2)
         qs = [q for q in prime_powers_below(upper) if q >= lower]
         values = [third_moment_bound(k, q) for q in qs]
         assert values and all(value > 0 for value in values), (k, qs, values)

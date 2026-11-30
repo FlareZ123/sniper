@@ -22,12 +22,14 @@ The dated comparison remains scoped: Clark–Shekhtman (1996) and Gorodezky (200
 
 ## Theorem
 
-Let \(k\in\{5,7,9,11,13,15,17,19,21\}\) be odd, let \(q\) be any prime power with \(q\ge 2k+9\), and put \(n_0=k(k+3)/2-1\). Then
+Let \(k\ge5\) be odd, \(q\) a prime power, and \(n_0=k(k+3)/2-1\). Then
 \[
 \gamma(K_q(n,k,1))=\gamma_t(K_q(n,k,1))=k+2
-\quad\text{for }n_0\le n<k(k+1).
+\quad(n_0\le n<k(k+1))
 \]
-This improves Agent 42's sufficient field-size condition \(q\ge4(k+2)\) in these nine dimensions. It does not settle the remaining \((k-3)/2\) dimensions between \(\lceil k(k+2)/2\rceil\) and \(n_0\), or establish the same field-size threshold for odd \(k\ge23\).
+whenever \(q\ge3(k+2)\). For the ten dimensions \(k\in\{5,7,9,11,13,15,17,19,21,23\}\), the exact finite-field checks below improve this to every prime power \(q\ge2k+9\).
+
+The general \(q\ge3(k+2)\) assertion applies to every odd \(k\ge5\). The sharper \(q\ge2k+9\) assertion is established here only for the ten listed dimensions. The fractional-endpoint gap of \((k-3)/2\) dimensions and the full exact domination profile remain open.
 
 ## Independent proof audit
 
@@ -72,23 +74,66 @@ I reconstructed the dependent-triple partition. A triple with an intersecting pa
 
 If this rational lower bound is positive, some \(H\) has no bad plane. A kernel bad plane supported on at most two blocks is impossible: \(\dim\ker H\ge kN-n_0>2k\), so there is an independent kernel vector vanishing on those blocks. Thus the \(N\) coordinate \(k\)-spaces embed as pairwise disjoint spaces in the quotient. A common \(k\)-transversal lifts to an \(N\)-space whose intersection with \(\ker H\) has dimension at least \(N-k=2\), again a bad plane. This gives a total dominating family of \(k+2\) centers. The standard dependency lower bound excludes \(k+1\) centers for \(n<k(k+1)\), proving the plateau.
 
-## Exact finite-field extension
+## Uniform analytic improvement for all odd k
 
-Agent 42's elementary analytic estimate proves positivity for \(q\ge4N=4(k+2)\). For \(2k+9\le q<4(k+2)\), I independently evaluated the expression with exact integer and rational arithmetic, enumerating every prime power in the interval. The table lists all such prime powers; the last column is the minimum exact rational bound in the row, displayed as a decimal for readability. The verifier uses fractions.Fraction and asserts strict positivity.
+This proof sharpens Agent 42's uniform sufficient field-size condition from \(q\ge4N\) to \(q\ge3N\), where \(N=k+2\). Let
+\[
+A_0=\frac{(1+1/q)^N}{(1-1/q)(1-1/q^2)}.
+\]
+The exact counts above give \(\alpha\le A_0\) and
+\[
+\lambda=\delta(1-q^{-k})^N A_0.
+\]
+For \(q\ge3N\) and \(N\ge7\), the elementary series bound
+\[
+e^{1/3}\le1+\frac13+\frac1{16}=\frac{67}{48}<\frac75
+\]
+(the tail uses \(j!\ge2\cdot3^{j-2}\) for \(j\ge2\)) and the denominator estimate give
+\[
+A_0\le\frac75\frac{9261}{8800}
+=\frac{64827}{44000}<\frac{59}{40}.
+\]
+The occupancy bound from Agent 42 gives \(\delta\ge89/96\). Also
+\[
+(1-q^{-k})^N\ge1-\frac{N}{q^k}\ge\frac{999}{1000},
+\]
+so \(\lambda\ge(23/25)\alpha\), while \(\lambda\le\alpha<59/40<2\).
+
+Let \(f(x)=x^2/2-x^3/6\). It is increasing on \([0,2]\), and
+\[
+g(a)=1-a+f(23a/25)
+\]
+is decreasing for \(0\le a\le59/40\), since \(g'(a)\le-1+23/50<0\). Therefore
+\[
+1-\alpha+f(\lambda)\ge
+g(59/40)=\frac{175500707}{6000000000}>\frac{29}{1000}.
+\]
+
+The dependent-triple error estimates remain valid with these slightly larger constants: \(n_0-[N+(k-1)h]=3h-2\ge4\), \(L\le2q^{N+(k-1)h-2}\), \(P_3\le2q^2\), \(P_4\le2q^3\), and \(\lambda\le59/40\) imply
+\[
+E_1\le9q^{-3},\quad E_2\le2q^{-3},\quad E_3\le q^{-3},\quad
+\lambda p/2\le q^{-3}.
+\]
+For \(E_3\), use \(z\le q^{-4}\), \((1+q^{-3})^N\le2\), \(\delta\ge89/96\), and \(2(59/40)^2/(6(89/96))<1\). Thus the total subtracted error is at most \(13q^{-3}\le13/21^3<2/1000\). The probability lower bound is consequently positive (in fact greater than \(27/1000\)). This proves existence for every odd \(k\ge5\) and every prime power \(q\ge3(k+2)\).
+
+## Exact finite-field extension for k=5,7,...,23
+
+For the remaining interval \(2k+9\le q<3(k+2)\), I independently evaluated the displayed expression using exact integer and rational arithmetic, enumerating every prime power in that interval for the ten listed dimensions. The final column is the minimum exact rational bound in the row, displayed as a decimal only for readability. The verifier uses fractions.Fraction and asserts strict positivity.
 
 | \(k\) | All prime powers \(q\) in the finite interval | Minimum exact bound (decimal display) |
 |---:|---|---:|
-| 5 | 19, 23, 25, 27 | 0.007749172 |
-| 7 | 23, 25, 27, 29, 31, 32 | 0.035223125 |
-| 9 | 27, 29, 31, 32, 37, 41, 43 | 0.029353641 |
-| 11 | 31, 32, 37, 41, 43, 47, 49 | 0.022112772 |
-| 13 | 37, 41, 43, 47, 49, 53, 59 | 0.040682612 |
-| 15 | 41, 43, 47, 49, 53, 59, 61, 64, 67 | 0.033931520 |
-| 17 | 43, 47, 49, 53, 59, 61, 64, 67, 71, 73 | 0.007160028 |
-| 19 | 47, 49, 53, 59, 61, 64, 67, 71, 73, 79, 81, 83 | 0.003731904 |
-| 21 | 53, 59, 61, 64, 67, 71, 73, 79, 81, 83, 89 | 0.019286564 |
+| 5 | 19 | 0.007749172 |
+| 7 | 23, 25 | 0.035223125 |
+| 9 | 27, 29, 31, 32 | 0.029353641 |
+| 11 | 31, 32, 37 | 0.022112772 |
+| 13 | 37, 41, 43 | 0.040682612 |
+| 15 | 41, 43, 47, 49 | 0.033931520 |
+| 17 | 43, 47, 49, 53 | 0.007160028 |
+| 19 | 47, 49, 53, 59, 61 | 0.003731904 |
+| 21 | 53, 59, 61, 64, 67 | 0.019286564 |
+| 23 | 59, 61, 64, 67, 71, 73 | 0.031305390 |
 
-Together with the analytic \(q\ge4(k+2)\) range, this proves positivity for every prime power \(q\ge2k+9\) in the nine listed dimensions. The smallest displayed margin is positive; all decisions are exact rational comparisons, not floating-point acceptance. Reproduce with:
+Together with the analytic \(q\ge3(k+2)\) range, this proves positivity for every prime power \(q\ge2k+9\) in the ten listed dimensions. All decisions are exact rational comparisons, not floating-point acceptance. Reproduce with:
 
     python3 problems/q-kneser-gonality/sims/verify-odd-domination-thresholds-agent15.py
 
