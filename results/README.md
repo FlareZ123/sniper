@@ -15,6 +15,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Uniform rational-ratio uncommonness through 3.95](../problems/equal-sums-multicolor-commonness/im-results/frequency-envelope-agent34.md): explicit commensurate frequency chains plus rational Bernstein certificates establish every rational 1<t<=79/20 asymptotically uncommon. Zero-mean quadratic sign exactly reduces to a nonnegative-envelope inequality. Complements known candidate positive range t=4 or t>=4.5; remaining two rational intervals and exact finite weighted classification unresolved.
+
 - [Paired-equation continuum and multicolor criterion](../problems/equal-sums-multicolor-commonness/im-results/multicolor-continuum-agent34.md): exact equivalence of asymptotic discrete r-commonness and continuum simplex minimization by Fourier positivity and Fatou; every-color commonness iff a global supporting tangent at the uniform weight. A tangent violation forces uncommonness for every sufficiently large r. Reduction only; unequal-pair tangent inequality and Wijaya's broader question unresolved.
 
 - [Tripartite spectral-distance rank and uniqueness](../problems/tripartite-spectral-distance/README.md): Two candidate complete answers to Jovanović–Sedlar–Škrekovski Problem 21 and Conjecture 20 (arXiv:2610.18636v2). Rank≥6 forces squared distance≥.69; rank≤4 for potential minimizers. Low-rank classification, simultaneous polynomial sign certificates for all n≥13, and exact rational finite comparisons for 3≤n≤12 establish unique H_n in both metrics, including disconnected competitors. Independent reviews and novelty pending.
