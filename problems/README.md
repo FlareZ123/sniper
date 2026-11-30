@@ -64,4 +64,6 @@ Nine distinct original problems are internally verified, including the exact min
 
 | [Korobov optimal coefficients in dimension two](korobov-optimal-coefficients-d2/README.md) | Active open problem | For prime p, determine whether M_2(p)=o(log^2 p); known M_2(p)<=4 log^2 p. Exact exhaustive census through p=1009 and a necessary one-dimensional ratio filter with a counterexample to sufficiency. No asymptotic improvement claimed. |
 
+| [Limited augmented Zarankiewicz exact small values](limited-augmented-zarankiewicz/README.md) | Candidate complete solutions (two finite questions) | Exact strict limited z_L(6,5)=17 and z_L(6,6)=20; orbit census and exact pair-set enumeration, matching prior lower bounds; independent review and novelty pending. Companion 5x5=15 and prior 6x3=11. |
+
 Discovery #9 completed with internally verified P2746 (scoped novelty task #26 assessed); #10 (other mathematical fields) screen: real-binary typical-rank lead rejected as solved by Blekherman; one-dimensional Zaremba lead separated from its multidimensional analogue; registered the prime d=2 Korobov optimal-coefficient problem with exact finite census through 1009. External resolutions of original P3592/P2878. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
