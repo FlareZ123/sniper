@@ -38,6 +38,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Polynomial sparse exact maximum](im-results/nonsymmetric-extension-polynomial-agent1.md): p~c n^(-alpha), 1/2<alpha<1, exact integer maximum off critical exponents via two-branch density formula max(3/delta−2,4/delta−4), delta=2−1/alpha; all critical probabilities explicit, including non-strict balanced book activation at k divisible by four. Triangle/pendant endpoint p~c/n also solved. Candidate extension; review pending.
 
+[Vanishing subpolynomial common mean](im-results/nonsymmetric-extension-vanishing-agent1.md): for mu=np²→0, a=log(1/mu)=o(log n), universal first-order max X~2 log n/(a+log log log n), by growing private-book witnesses with uniform second-moment overlap control. This fills the intermediate regime at first order; exact fluctuations still open. Candidate, review pending.
+
 [Dense degree-cloud crossover](im-results/nonsymmetric-extension-dense-agent1.md): if p→1 and n(1−p)²≫log³ n, at (1−p)log n→λ the upper process is the Gaussian-edge-marked Poisson degree cloud z_i+2z_j+√(2λ)G_ij; at λ=0 its maximum is 2z_1+z_2, and at diverging parameter the fixed-supercritical Cox limit persists with stable index 1/2. Candidate, pending independent review.
 
 [Near-complete exact optimization and degree marks](im-results/nonsymmetric-extension-near-complete-agent1.md): deterministic weighted complement-degree deficit, exact isolated-edge bonus and its threshold, logarithmic lattice degree cloud with Gaussian tie-breaking marks, and exact lower-saddle normalization for every superlogarithmic complement mean when (1−p)log n→0. Candidate extension; review pending.
