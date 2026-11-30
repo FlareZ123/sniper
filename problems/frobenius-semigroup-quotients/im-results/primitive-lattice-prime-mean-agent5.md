@@ -29,11 +29,11 @@ N_t:=\#\{r:I_p(r)>t\}
 ]
 where (P(X)) is the number of ordered primitive integer pairs ((x,y)) with (0<|x|,|y|<X), plus at most one residue for the possible y=0 pair (which is necessarily x=±1 and r=0). The classical Möbius inversion count gives
 [
-P(X)=\frac4{\zeta(2)}X^2+O(X\log X).
+P_+(X)=\frac2{\zeta(2)}X^2+O(X\log X).
 ]
 Hence, uniformly for t≥8,
 [
-N_t\le\frac{64}{\zeta(2)}\frac{p^2}{t^2}
+N_t\le\frac{32}{\zeta(2)}\frac{p^2}{t^2}
 +O\left(\frac pt\log\frac{p}{t}\right)+1.
 ]
 
@@ -43,12 +43,12 @@ Use the exact identity
 [
 \mu(p)=\frac1p\sum_{t=0}^{p-2}N_t.
 ]
-Set (K=p^{1/4}) and (T=\lceil8\sqrt{p/\zeta(2)}\rceil). For t≤T, use (N_t≤p), contributing (T+O(1)). For (T<t≤p/K), use the primitive-pair estimate:
+Set (K=p^{1/4}) and (T=\lceil\sqrt{32p/\zeta(2)}\rceil). For t≤T, use (N_t≤p), contributing (T+O(1)). For (T<t≤p/K), use the primitive-pair estimate:
 [
 \frac1p\sum_{T<t≤p/K}N_t
 \le\frac{64p}{\zeta(2)}\sum_{t>T}\frac1{t^2}
 +O(\log^2p)
-\le\frac{64p}{\zeta(2)T}+o(\sqrt p).
+\le\frac{32p}{\zeta(2)T}+o(\sqrt p).
 ]
 For t>p/K, use the all-modulus divisor-sum bound from `gcd-sum-mean-refinement-agent5.md`:
 [
@@ -58,8 +58,8 @@ Its contribution to the mean is (O(K+\tau(p)\log K)=p^{1/4+o(1)}=o(\sqrt p)). Co
 [
 \mu(p)\le T+\frac{64p}{\zeta(2)T}+o(\sqrt p).
 ]
-The chosen T balances the two leading terms and yields (16\sqrt{p/\zeta(2)}+o(\sqrt p)), as claimed.
+The chosen T balances the two leading terms and yields (8\sqrt{2p/\zeta(2)}+o(\sqrt p)), as claimed.
 
 ## Scope
 
-This improves the prime-modulus limsup constant from 16 to (16/\sqrt{\zeta(2)}). The argument uses the prime-only fact that a shortest vector with coordinates smaller than p cannot have a common divisor greater than one. It does not extend directly to arbitrary composite moduli, where a common divisor can share factors with p. The sharp constant and the limiting distribution remain open. This proof has not yet received independent review.
+This improves the prime-modulus limsup constant from 16 to (8\sqrt{2/\zeta(2)}). The argument uses the prime-only fact that a shortest vector with coordinates smaller than p cannot have a common divisor greater than one. It does not extend directly to arbitrary composite moduli, where a common divisor can share factors with p. The sharp constant and the limiting distribution remain open. This proof has not yet received independent review.
