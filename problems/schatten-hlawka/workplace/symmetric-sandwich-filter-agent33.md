@@ -67,7 +67,7 @@ Numerical experiments on random positive contractions in dimensions 2, 3, 5, and
 \[
 t\|F_t^{\rm sym}(K,T)-F_t^{\rm sym}(H,T)\|_F^2/\mathcal Q_T(K-H).
 \]
-This is exploratory numerical evidence, not a proof or a certified global bound. The right-sided factor's counterexample does not transfer: the sandwich places (K^{1/2}) on both sides of ((K+tT)^{-1/2}), and the large inverse-root amplification is canceled in the tested family.
+This is exploratory numerical evidence, not a proof or a certified global bound. A deterministic-seed NumPy scan for reproducing and extending the search is available at `sims/symmetric-sandwich-pair-scan.py`. The right-sided factor's counterexample does not transfer: the sandwich places (K^{1/2}) on both sides of ((K+tT)^{-1/2}), and the large inverse-root amplification is canceled in the tested family.
 
 ## Remaining proof obligations
 
