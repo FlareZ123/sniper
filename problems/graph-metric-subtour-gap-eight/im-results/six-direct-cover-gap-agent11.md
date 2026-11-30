@@ -61,26 +61,47 @@ For the weighted kernel, each tree path has length two and each direct path has 
 
 ## Exact metric tour
 
-The total path length is (L=9cdot2+6=24), the kernel has 10 vertices and 15 edges, and its cycle rank is (r=6). The subdivision therefore has
-[
+The total path length is \(L=9\cdot2+6=24\), the kernel has 10 vertices and 15 edges, and its cycle rank is \(r=6\). The subdivision therefore has
+\[
 N=L-r+1=19
-]
+\]
 vertices.
 
-Use the exact kernel formula already established in the graph-metric investigation:
-[
-T=L+min_{substack{Fsubseteq E(K)\F	ext{ even}}}
-left(ell(E(K)setminus F)-2(r(K)-r(F))ight),
-]
-where (F) is even when every vertex has even degree in (F), and (r(F)=|F|-|V|+c(F)), with isolated vertices included in (c(F)).
+There is a short analytic evaluation of the parity-correction tour formula. For an even edge set \(F\subseteq E(K)\), cubicity and simplicity imply that \(F\) is a vertex-disjoint union of cycles and isolated vertices. Let \(b\) be the number of direct edges in \(F\), and let \(c=c(F)\) count all its components, including isolated vertices. Since the tree edges alone contain no cycle, every nontrivial cycle of \(F\) contains at least one direct edge. Substitution of \(r(F)=|F|-10+c\) and \(\ell(F)=2|F\cap E_T|+b\) into the exact kernel formula gives
+\[
+\ell(E(K)\setminus F)-2(r(K)-r(F))=-8+b+2c.
+\]
+It remains to show \(b+2c\ge6\).
 
-The accompanying standard-library checker enumerates all (2^{15}=32768) edge subsets, retains exactly the even subsets, computes their cycle-space ranks by disjoint-set union, and finds the minimum correction (-2). Consequently (T=24-2=22). It also reports the exact number of minimizing even subsets. No floating-point optimization is used.
+If \(F\) is empty, then \(c=10\). If it has at least two cycle components, each requires a direct edge, so \(b\ge k\) and \(c=k+z\) for \(k\ge2\) cycles and \(z\ge0\) isolated vertices; hence \(b+2c\ge3k+2z\ge6\).
+
+Suppose \(F\) has exactly one cycle, on \(s\) vertices. If \(s\le8\), then \(c=1+(10-s)\ge3\), so \(b+2c\ge7\). If \(s=9\), then \(c=2\). The case \(b=1\) would make the eight tree edges of the cycle a path on nine vertices; the one remaining tree edge attaches the tenth vertex to that path, so the spanning tree would have at most one degree-three vertex. The displayed tree has three (vertices 1, 3 and 4), a contradiction. Thus \(b\ge2\).
+
+If \(s=10\), then \(c=1\), and we show \(b\ge4\). If \(b\le2\), the \(b-1\) tree edges omitted from the Hamiltonian cycle cannot be incident to all three degree-three vertices of the spanning tree. If \(b=3\), the two omitted tree edges must cover all three branch vertices. The only possible pairs are
+\[
+(0,1),(3,4);\quad (1,4),(3,4);\quad
+(1,4),(3,6);\quad (1,4),(3,8);\quad (1,5),(3,4).
+\]
+Deleting any such pair leaves three path components. To complete them to one Hamiltonian cycle, the three direct edges in \(F\) would have to join the endpoints of those paths in a triangle on the three components. In the order of the five pairs above, the available endpoint-joining component pairs are respectively
+\[
+\{01,12\},\quad \{12\},\quad
+\{01,12\},\quad \{12\},\quad \{01,02\};
+\]
+each is missing at least one side of the required triangle. Thus \(b=3\) is impossible, proving \(b\ge4\).
+
+Consequently every even \(F\) has correction at least \(-2\). Equality is attained by the Hamiltonian cycle
+\[
+0-1-5-6-3-4-7-8-2-9-0,
+\]
+which uses four direct edges and is connected, so \(b=4,c=1\). Hence the exact metric tour value is
+\[
+T=24-2=22.
+\]
+The accompanying standard-library checker independently enumerates all \(2^{15}=32768\) edge subsets, retains exactly the even subsets, computes their cycle-space ranks by disjoint-set union, and confirms the same minimum correction \(-2\) (with three minimizers). No floating-point optimization is used.
 
 Finally,
-[
-rac{T}{H}=rac{22}{21}<rac{16}{13}
-=rac43-rac{2}{19+(19mod3)/2}=R(19).
-]
+\[
+\frac{T}{H}=\frac{22}{21}<\frac{16}{13}=R(19).
 
 ## Consequence for the research program
 
