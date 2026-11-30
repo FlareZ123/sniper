@@ -70,3 +70,7 @@ Danielsen–Parker [arXiv:cs/0504102](https://arxiv.org/abs/cs/0504102), Table 5
 ## Companion bounds for R_vm(6)
 
 [Agent 20's independent computational bounds](im-results/vm6-agent20.md): unconditional lower 19 (nine circulant witnesses at order 18), no one-vertex extension of those nine avoids E6, and conditional upper 22 assuming the seven-class order-14 E5-free classification. Also excludes the degree-6 normalization at order 21. New product-line span enumeration and triple/coverage clique obstruction, with standalone C++ verifier. Review and novelty pending.
+
+## Ramsey-six extension
+
+Agent 28 obtained a [conditional upper bound R_vm(6) ≤ 22](im-results/ramsey6-upper22-agent28.md) from the candidate order-14 classification and R_vm(5)=15. Exact dimension-four pair/triple and distance constraints exclude all fourteen-core configurations with six or seven neighbors. An E6-free 21-vertex graph must have local minimum degree seven and an E5-free thirteen-core. Independent review and novelty assessment pending.
