@@ -4,6 +4,7 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Banana-tree gonality](banana-tree-gonality/README.md) | Candidate complete family classification and algorithms | Every gonality-tight banana tree is, after bridge contraction, the increasing path with bunches 2,...,n or singleton; proves all gonality-tight conjecture clauses for this family. O(n²) first-gonality and polynomial fixed-rank DP. General conjecture open; review pending. |
 | [Cubic multiplicity-free gonality](cubic-multiplicity-free-gonality/README.md) | Candidate complete solution | Dean–Everett–Morrison (2023), §5.4: simple 12-vertex cubic graph with gon=4 < mfgon=5; exhaustive exact replay and kernel-checked Lean finite certificates. Independent reviews and novelty adjudication pending. |
 | [P3658 square-sum avoidance](square-sum-avoiding-permutations/README.md) | Candidate complete proof | Exact count by linear-forest inclusion–exclusion |
 | [P3662 rowmotion five-cube](rowmotion-5-cube/README.md) | Candidate complete proof | Maximum 126; exact full census |
