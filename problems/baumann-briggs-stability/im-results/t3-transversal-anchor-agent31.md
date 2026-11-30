@@ -8,6 +8,7 @@ Let G be an (n,k,3)-graph with independence number r, put H=G-complement, N=n-r 
 1. R is h-colorable and contains an h-clique.
 2. omega(R)=p<h and T_h(N)-T_p(N)>=N, where T_j(N) is the edge count of the balanced complete j-partite graph.
 3. h=2 (equivalently k=r+3), with no residual colorability assumption.
+4. h>=2 and either N>=160h^5 or r>=2h(3h-1), with no residual colorability assumption.
 
 The case h>r is already in the ordinary balanced-feasible regime. Feasibility implies h>=1. Condition 1 includes, but does not require, the residual graph being complete multipartite.
 
@@ -67,5 +68,44 @@ Thus M counts missing cross-pairs between P_Y and X. Because X is independent, a
 
 Choose i attaining this minimum. The constructed coloring has at most |B|+e(R[B_Y])+e_i<=D+Delta=q monochromatic edges by (B). Complementation proves the required edge-addition bound. This proof includes nonbipartite residual graphs, arbitrary anchor-list sizes, and all n>=k; no assumption on the actual excess is needed.
 
+## All sufficiently large residual orders, and all sufficiently large anchor counts
+
+**Theorem.** For t=3, h=k-r-1>=2 and h<r, the linear bound holds whenever either
+
+* N=n-r >= 160 h^5, or
+* r >= 2h(3h-1).
+
+The case h>=r is balanced-feasible and h=1 is immediate because R is independent. In particular for every fixed h, all sufficiently large n-r satisfy the exact coefficient-one bound, uniformly in r. These are sufficient thresholds, not claimed sharp.
+
+We use the classical Andrásfai–Erdős–Sós minimum-degree theorem: a K_(h+1)-free graph on m vertices with minimum degree greater than beta m, where beta=(3h-4)/(3h-1), is h-colorable. See B. Andrásfai, P. Erdős, V. T. Sós, "On the connection between chromatic number, maximal clique and minimal degree of a graph", Discrete Math. 8 (1974), 205–218; the statement is also given as Theorem 1.2 in [Lüders–Reiher, Weighted variants of the Andrásfai–Erdős–Sós theorem](https://intlpress.com/site/pub/files/_fulltext/journals/joc/2020/0011/0002/JOC-2020-0011-0002-a004.pdf). Put eta=(h-1)/h-beta=1/[h(3h-1)].
+
+We can work throughout with the weaker residual hypotheses: S is a maximum r-clique, all residual vertices have a nonempty anchor list, R is K_(h+1)-free, and every set consisting of S plus h+1 residual vertices contains an independent triple. These hypotheses persist under deleting residual vertices, even when fewer than h+1 remain (the last condition is then vacuous). The algebraic quantities D and Delta for the smaller residual are defined by the same formulas. If a residual graph on m>=h+1 vertices has minimum degree >beta m, its clique number is exactly h: otherwise Turán's theorem gives average degree <=(1-1/(h-1))m, which is strictly below beta m (including h=2). AES gives a proper h-coloring, so the full-transversal proof above produces a coloring of S plus the residual whose residual vertices use only h distinct anchor colors, with at most D+Delta monochromatic edges.
+
+### Large N
+
+First suppose Delta>=2hN. By Füredi, R admits an h-coloring with total monochromatic count c<=Delta. Split a class with at least c/h internal edges by a cut crossing at least half of its edges, using the spare (h+1)st color. The resulting residual coloring has at most (1-1/(2h))c<=(1-1/(2h))Delta monochromatic edges. Assign its h+1 colors injectively to anchors, giving S distinct colors. There are at most N monochromatic S-to-R edges, so the total is at most Delta and in particular <=D+Delta.
+
+Now suppose Delta<2hN. Repeatedly remove a residual vertex of degree at most beta m from the current residual of order m, stopping when no such vertex remains. Each removal decreases the Turán deficit by
+
+T_h(m)-T_h(m-1)-degree(v)
+= m-1-floor((m-1)/h)-degree(v)
+>= eta m-(h-1)/h.
+
+For m>=N/2 and N>=4/eta this is at least eta N/4. The number s of deletions before the process stops is strictly less than 8h/eta: otherwise the decreases would exhaust the initial deficit 2hN, and all smaller deficits are nonnegative by Turán. This argument is legitimate because N>=160h^5 ensures that 8h/eta<N/2, and thus the asserted decrease holds throughout the potentially needed deletions. The core residual has order >N/2>=h+1 and minimum degree >beta times its order. By the preceding AES/transversal argument we can color the core and S with at most D_core+Delta_core monochromatic edges, using only h anchors on the core residual.
+
+Give every removed vertex the same spare anchor color. There is no monochromatic residual edge from a removed vertex to the core. There are at most binom(s,2) monochromatic edges among removed vertices and at most s such edges from them to S. For s>=1, the initial-to-core deficit decrease is at least s eta N/4. Since N>=160h^5 >=16h/eta^2+2/eta, and s<8h/eta, we have eta N/4 >= (s+1)/2. Hence this decrease pays the entire extra binom(s,2)+s. The case s=0 needs no extension. D_core<=D, and the total cost is <=D+Delta.
+
+### Large r (all N)
+
+Prove the abstract residual coloring claim by induction on m=|R|, with r>=2/eta fixed. If m<=r, give every private vertex its unique anchor color; assign exceptional vertices pairwise distinct anchor colors unused by any private vertex. Such colors exist because the number of used private colors is at most the number of private vertices. Private vertices of the same anchor are nonadjacent. The only possible monochromatic edges are exceptional-to-anchor edges, at most |B|<=D. This base works even if m<h+1.
+
+If m>r, then m>2/eta. A residual minimum degree >beta m is covered by AES and the full-transversal theorem. Otherwise choose a residual vertex v with d=degree_R(v)<=beta m, remove it and apply the induction hypothesis. In the coloring of S plus R-v every vertex has an anchor color. The full degree of v into that colored graph is at most d+r-1, so a least frequent color among its neighbors creates at most floor((d+r-1)/r)=ceil(d/r) monochromatic edges. The decrease of residual deficit satisfies
+
+Delta-Delta' >= eta m-(h-1)/h >= eta m/2 >= d/r,
+
+where the second inequality uses m>2/eta and the third uses r>=2/eta and d<=m. As the deficit decrease is an integer, it is at least ceil(d/r), paying for extension. Also D'<=D. The induction is complete.
+
+Both proofs use only the residual conditions and the stated classical minimum-degree theorem; they do not depend on computational verification.
+
 ## Remaining problem
-For h>=3 the main missing cases are residual graphs with chromatic number greater than h, or lower residual clique number and small Turan gap. The h=2 proof above resolves those exceptions completely on that parameter line. The first proof charges anchor mismatches to missing cross-edges only, and does not immediately extend to approximate h-colorings with internal monochromatic edges: those internal edges consume the same deficit budget.
+For h>=3 the remaining cases must have N<160h^5 and r<2h(3h-1), and residual graphs with chromatic number greater than h, or lower residual clique number and small Turan gap. The h=2 proof above resolves those exceptions completely on that parameter line. The first proof charges anchor mismatches to missing cross-edges only, and does not immediately extend to approximate h-colorings with internal monochromatic edges: those internal edges consume the same deficit budget.
