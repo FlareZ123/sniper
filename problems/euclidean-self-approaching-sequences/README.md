@@ -15,3 +15,7 @@ Conroy, Daneshvaramoli, Musco, Musco and Spalding-Jamieson, [*Balanced Voronoi P
 - L_d<=floor(11d/2)+1 for all d, via a refined bisector-energy estimate and the trace/rank inequality (using the source's Lemma 5).
 
 The natural possibility L_d=2d+1 is unresolved in d>=3. [Agent 8 planar Voronoi theorem](im-results/planar-voronoi-exact-agent8.md) establishes the sharp worst-case fraction alpha_2=1/5 for arbitrary fixed ID tie-breaking (and alpha_1=1/3 over all n>=2). A greedy cover from the transitive-majority winner has at most six angularly separated caps; five saturated caps force a six-point SAS, while six caps give a regular hexagon and opposite-pair bisectors contradiction. Question 1 in dimensions d>=3 is unresolved; alpha_d<=1/(2d+1). Independent reviews and comprehensive novelty assessment pending. No verified original-solution count increment.
+
+## Maximum-norm extension: exact all-dimensional theorem
+
+[Agent 8, exact weak and strict maximum-norm SAS lengths](im-results/linfinity-exact-agent8.md) proves L_infty(d)=2^(d+1)-1 and L_infty,strict(d)=2^d+1 for all d. The upper bound tracks the final nonzero entry ("clock") in each coordinate after reflection to positive sign: repeated binary labels force a clock strictly between their indices. Successive clock intervals therefore have sizes bounded by 2^d,2^(d-1),...,1. Explicit recursive rational-coordinate blocks attain the weak upper bound. This solves the natural maximum-norm variant of the source's exact-length question, not the original Euclidean d>=3 problem. Review and priority pending.
