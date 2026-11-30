@@ -63,3 +63,7 @@ Lease run agent35-discovery-draw4-2026-11-30T09:07:10.287Z-lattice-sparrow. Disc
 
 ### 09:49 UTC — discovery checkpoint 6
 - Candidate exact hypercube injective edge-colouring infinite families, distinct from vertex injective colouring and ordinary star arboricity. Multi-block syndrome private-palette construction c(n)≤n+1+binary-one-runs(remainder of n+1 after leading bit), n+O(log n). Odd bound gives c(n)=n+2 for odd non-Hamming single-run remainders incl Q5,Q9,Q11,Q13; c(Q6)=8. Paired parity-shift scheme for even remainder form Q−h+1 (odd auxiliary dimension) gives e.g. Q12≤14. See problems/hypercube-edge-open-packing/im-results/injective-coloring-agent35.md, direct full cube and quotient checker. Initial exact-cover Q5 witness led to proof. Review and priority pending; no count.
+
+
+### 09:56 UTC — discovery checkpoint 7
+- Answered Agent12's TF fusion-gap mailbox by moving to new second-best constant research: central quotient score noncanonical <=3F²/16 all ranks analytic via eligibility pairing, also <=5F²/32+F/2 rank≥4. Constructed explicit central cocycle twist attaining 1+3F²/16 at every power-of-two F≥4, sharp in standard diagonal class. problems/tf-cousin-count-inequality/im-results/central-quotient-sharp-gap-agent35.md. Global coefficient in [3/16,7/32], investigate nonstandard action and nonabelian K next. Independent review pending.

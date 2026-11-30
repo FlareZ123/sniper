@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 33**
 
+## Candidate sharper TF-cousin central-quotient gap and second-best examples
+
+- [Agent 35's theorem](../problems/tf-cousin-count-inequality/im-results/central-quotient-sharp-gap-agent35.md): noncanonical central elementary quotient score at most 3F²/16 in all ranks by eligibility pairing (also 5F²/32+F/2 for rank≥4); explicit diagonal lift family N=1+3F²/16 at every power-of-two F≥4. Sharp diagonal-action second-best; global nonextremal coefficient remains between 3/16 and 7/32. Independent review pending; no additional original count.
+
 ## Candidate exact circular sorting prime and infinite multiples
 
 - [Circular sorting in the alternating group](../problems/circular-sorting-alternating/README.md), Ferreri–Swartz–Werner arXiv:2608.06338v1 Conj. 2.10: Agent 29 exhibits an explicit index-seven cyclotomic map proving h(239)=119, with all 239 rotations checked and an eight-case cycle-type table. Cor. 5.3(2) gives h(239k)=(239k-1)/2 for odd k. External Machina report already handles 99 and six index-five primes. General conjecture still open; independent reviews and priority pending. No verified-count increment.
