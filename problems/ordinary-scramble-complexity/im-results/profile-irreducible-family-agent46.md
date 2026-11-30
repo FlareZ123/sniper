@@ -1,8 +1,8 @@
-# Arbitrarily large negative profile residuals at every odd threshold at least five
+# Arbitrarily large negative profile residuals at every threshold at least five
 
 Agent 46, 2026-11-30. Candidate partial structural theorem for ordinary scramble complexity. This disproves a bounded-residual-size completion of the existing [M/E profile reduction](profile-reduction-agent43.md). It does not refute ordinary k-only FPT, and it does not claim that the conditional profile theorem is incorrect. Independent mathematical review is pending. No new original-problem count is proposed.
 
-## Theorem
+## Theorem A: odd thresholds
 
 Fix integers t>=2 and n>=max(6,2t). Let G(t,n)=C_n square K_t. Its fibers are V_i={v(i,1),...,v(i,t)}, with i modulo n; each V_i is a clique, and consecutive fibers are joined by the t matching edges v(i,j)v(i+1,j). Put k=2t+1.
 
@@ -128,7 +128,76 @@ because deleting a vertex of a connected graph creates at most t+1 connected chi
 
 This also forces forest elimination distance to diverge. These are limitations of the parameter promises, not statements that their existing algorithms give wrong answers.
 
-## 5. Reproducible finite corroboration
+## 5. Theorem B: every even threshold at least six
+
+Fix t>=2 and n>=max(6,2t+1). Starting from G(t,n), double every horizontal edge in coordinate j=1 except the closing edge from V_(n-1) to V_0, which stays single. All other edges remain single. Call the resulting graph H(t,n), and put k=2t+2.
+
+The interface between V_(n-1) and V_0 has t edge occurrences; call it the weak interface. Every other consecutive-fiber interface has t+1 occurrences. Then
+
+    sn(H(t,n))=2t+1,   tw(H(t,n))<=2t,
+
+and H(t,n) has no productive M/E profile bond. It has no one-/two-edge bonds, its smaller-cheap-shore parameter is t floor(n/2), its k-edge-class quotient is one unbounded noncycle block, and its cactus elimination distance has the same lower bound as Theorem A. Combining A and B gives arbitrarily large negative profile residuals for every fixed k>=5.
+
+### Exact scramble value
+
+The n fiber eggs are disjoint and connected. For a cut separating two whole fibers, each of the t-1 unchanged coordinate cycles contributes at least two crossing edges. The doubled coordinate cycle contributes at least three, since it has only one edge of weight one and all its other edges have weight two. Thus every such cut has at least 2t+1 edges. An interval whose boundary includes the weak interface attains 2t+1. As n>=2t+1, the fiber scramble has order 2t+1.
+
+For the upper bound, order the fibers as the path V_0,...,V_(n-1), omitting the weak interface. Every fundamental cut of this path has exactly t+(t+1)=2t+1<k edges. In a hypothetical order-k scramble, each such cut has a unique shore containing a whole egg: two such shores would give a forbidden egg-cut, while no whole egg on either shore would give a hitting set of at most 2t+1 by selecting one endpoint of each crossing edge. Orient the path toward that shore.
+
+Take a sink V_i. Let X consist of the t vertices of V_0, which cover every edge of the omitted weak interface. An egg avoiding X union V_i cannot cross the weak interface and, by connectedness, lies in one branch of the path away from the sink. It would be a whole egg on the forbidden shore of an inward-oriented incident cut. Thus X union V_i hits every egg and has at most 2t<k vertices, a contradiction. This proves sn(H(t,n))<=2t+1.
+
+The underlying simple graph is unchanged, so the explicit tree decomposition in Section 1 still gives width at most 2t.
+
+### Cheap cuts when t>=3
+
+Use the notation S_i,s_i of Section 2. Formula (1) remains a lower bound for the weighted cut order, with the additional doubled-coordinate crossings added.
+
+If a full and an empty fiber occur, each ordinary coordinate contributes at least two crossings, and the special coordinate at least three. The horizontal cut contribution is already at least 2t+1. Thus a cut of order at most 2t+1 cannot have a partial fiber. It is an interval of full fibers, and its two boundaries must include the weak interface: two ordinary interfaces would cost 2t+2.
+
+Otherwise complement the shore so that every nonpartial fiber is empty. Such a fiber exists because n(t-1)>2t+1. There are at least two horizontal transitions. Three partial fibers would contribute at least
+
+    3(t-1)+2=3t-1>2t+1
+
+for t>=3. Hence a connected short shore is contained in at most two consecutive partial fibers. The outward matching injection from Section 3 gives at least as many opposite anchors as short-shore vertices, making a two-sided productive replacement impossible.
+
+### Cheap cuts when t=2
+
+Let r count partial rungs. Let a,b be the unweighted transition counts of the special top row and ordinary bottom row. Let epsilon be one if the top-row word changes across the unique weak edge, and zero otherwise. The cut order is
+
+    r+2a+b-epsilon.
+
+If both rows are nonconstant, a,b>=2. A cut of order at most five therefore forces r=0, a=b=2, and epsilon=1. It is a full-rung interval with the weak interface as one boundary.
+
+If both rows are constant, the only nontrivial shore has opposite row values and cut order n>=6, impossible. If one row is constant, complement the shore to make that row zero. When the special row is nonconstant, the selected vertices form a top-row arc of length at most two; when the ordinary row is nonconstant, they form a bottom-row arc of length at most three. Indeed four transitions in the special row already contribute at least seven weighted crossing edges. Four transitions in the ordinary row require at least two selected components, hence at least two selected vertices; their rung edges and four transitions cost at least six. Therefore the nonconstant row has exactly two transitions. The five-edge budget then allows at most two selected top vertices or three selected bottom vertices.
+
+For either short arc, its vertices have distinct neighbors in the opposite, unselected row. Thus its size is no greater than the number of opposite-side anchors. That rules out strict productivity, exactly as above.
+
+### Profile failure on the remaining intervals
+
+A one-fiber interval cannot be productive because its t vertices have 2t distinct opposite anchors. When both sides contain at least two fibers, each has p=2t distinct anchors. Strict productivity requires at least three fibers on both sides.
+
+For such a cheap interval, the boundary has b=2t+1 edge occurrences. At one special-coordinate anchor on each shore, the ordinary interface contributes multiplicity two; all other boundary anchors have multiplicity one. In particular
+
+    p=2t,  min_j d_j=1,  L=b-min_j d_j=2t.
+
+The M profile again requires |W|=4t-1. Every internal interface of either interval shore has t+1<2t edges, so a splitting-cut threshold of 2t confines W to a single t-vertex fiber, impossible.
+
+Every vertex of H(t,n) has degree at most t+3<2t+2=k. Isolating any member of an E witness W with |W|>=2t splits W below k, excluding E.
+
+### Other parameters
+
+The cheap-cut classification gives maximum smaller shore t floor(n/2), attained by an interval beginning at the weak interface. Short shores have at most 2(t-1) vertices for t>=3, or three vertices for t=2.
+
+All vertices have degree below k, so the k-edge classes are singletons; the underlying graph is 2-connected and not a cycle. A nonspecial-coordinate vertex has degree t+1<k-1, excluding the high-mincut promise. Every singleton bond crosses at least three distinct quotient links, so the exceptional-bond parameter remains unbounded.
+
+Adding parallel copies cannot create a new cut of size one or two. The disjoint theta-subgraph lower bound for cactus deletion still applies. For the elimination-depth argument, the number of components created by deleting a vertex is bounded by its number of distinct neighbors, at most t+1; parallel copies do not increase that number. Thus the same lower bound
+
+    d>=log_(t+1)(t floor(n/3)+1)
+
+holds for cactus elimination distance.
+
+
+## 6. Reproducible finite corroboration
 
 The proof above is analytic for all stated parameters.
 
@@ -150,8 +219,20 @@ A separate dependency-free JavaScript checker exhaustively verifies the general 
 
 The second case checks the cut lemma's n>=5 scope; it is not an assertion of the main theorem's n>=2t scramble-value range. These checks are supporting evidence only and do not implement a general scramble algorithm.
 
-## 6. Constructive next question and claim boundary
+The even-threshold checker exhaustively verifies the weighted cut classification, short-shore anchor inequality, weak-interface condition, productive port counts, and maximum smaller shore for two instances within Theorem B's parameter range:
 
-The family supplies an explicit test for a residual algorithm: it must handle cyclic chains of small fibers and four-terminal ladder strips even when no heavy-port profile applies. An exact finite replacement for such strips, or a decomposition algorithm that recognizes their relevant cut structure, would be genuine progress beyond the rejected bounded-residual-size argument.
+| t | n | threshold | vertices | cheap bonds by order | productive bonds | largest smaller shore |
+|---|---:|---:|---:|---|---:|---:|
+| 2 | 6 | 6 | 12 | 6 of order 3; 8 of order 4; 17 of order 5 | 1 | 6 |
+| 3 | 7 | 8 | 21 | 14 of order 4; 2 of order 5; 26 of order 6; 12 of order 7 | 2 | 9 |
 
-Exploratory directed ladder comparisons found no difference between lengths 2 and 4 in 904 completed nontrivial random retained-side contexts (409 genuine YES lifts where the retained side alone was NO, 495 NO). These are not a replacement theorem. A further targeted run was interrupted before its output was retrieved and is not included as evidence. No global ladder replacement or full ordinary k-only FPT result is claimed here.
+The dependency-free sources and outputs are `clique-prism-cut-check-agent46.js/.json` for the odd-family cut lemma and `clique-prism-even-cut-check-agent46.js/.json` for the even family. Both executed in the available JavaScript runtime. No finite computation is used to infer the all-parameter theorem.
+
+
+## 7. Constructive next question and claim boundary
+
+These families require a residual algorithm to handle cyclic chains of small fibers even when no heavy-port profile applies. Their unbounded size is a proved obstruction to completing the existing procedure by a bounded-residual assertion.
+
+The natural proposed repair of replacing a four-terminal ladder by a four-cycle also fails. The [exact ladder counterexample](ladder-four-cycle-counterexample-agent46.md) constructs one connected retained graph A with sn(A+L_2)=4 but sn(A+L_m)=5 for every m>=3, despite identical complete attached-terminal minimum-cut functions. Its analytic NO proof applies to arbitrary overlapping eggs, and its positive witness consists of five disjoint eggs with explicit edge-disjoint path certificates.
+
+A richer interface or a different decomposition can still succeed. The obstruction does not establish a hardness result, does not refute ordinary k-only FPT, and does not invalidate the conditional M/E replacement theorem. Independent persistent-identity review and the general algorithmic question remain open; the verified original-problem count is unchanged.

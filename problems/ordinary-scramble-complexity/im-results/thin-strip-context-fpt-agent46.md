@@ -12,7 +12,7 @@ where m>=2, |A|=a, and every B_i is nonempty, connected, and has at most r verti
 
 **Theorem.** For every integer k>2 max(r,c), deciding sn(G)>=k is uniformly fixed-parameter tractable in k+a+r+c. On the stated promise, r,c<k/2, so the parameter may equivalently be taken as k+a. The strip length is unrestricted.
 
-The supplied partition is part of the promise. No recognition theorem for this class is asserted. For a Cartesian strip P_m square H, where H is any connected r-vertex graph, consecutive layers have r matching edges. Attaching every vertex of each end layer once to A gives c=r, so the theorem applies whenever k>2r. The four-terminal ladder case H=K_2 is covered for all k>=5. Arbitrary varying connected layer graphs and varying successive bundles satisfying the bounds are also allowed.
+The partition need not be supplied: Section 8 gives FPT recognition and extraction of a partition satisfying the stated bounds. Inputs outside this structural class are identified as outside the class, not assigned an unrestricted scramble verdict. For a Cartesian strip P_m square H, where H is any connected r-vertex graph, consecutive layers have r matching edges. Attaching every vertex of each end layer once to A gives c=r, so the theorem applies whenever k>2r. The four-terminal ladder case H=K_2 is covered for all k>=5. Arbitrary varying connected layer graphs and varying successive bundles satisfying the bounds are also allowed.
 
 The only algorithmic metatheorem used is uniform bounded-treewidth monadic second-order model checking. The contribution is a one-position representation of all relevant cut orientations that makes this application valid for ordinary, overlapping scrambles.
 
@@ -111,3 +111,20 @@ With several independent long strips, one cheap bond can have several independen
 Likewise, equality of four-terminal cut functions alone does not establish a context-independent ladder replacement: vertex-deletion connectivity and correlations among lifted cut orientations remain separate issues. The experimentally suggested replacement of a long ladder by a four-cycle is not claimed.
 
 The [supporting checker](thin-strip-template-check-agent46.js) exhausts finite strip color words, independently checks that every monochromatic component reaches an end layer, and checks the resulting one-position form whenever the internal cut is below threshold. The [executed report](thin-strip-template-check-agent46.json) records 994,316 words and 24,856 qualifying word/threshold comparisons, all passing: single-vertex cross-sections through 12 layers, K2 through 9 layers, P3 and K3 through 6 layers, and a nonuniformly weighted P3 through 5 layers. The standard JavaScript code was executed in the available V8 runtime; it can also be replayed with Node. Its scope is the template lemma, not a practical implementation of the Courcelle algorithm. The finite cases use Cartesian strips; the arbitrary connected-layer generalization is proved analytically above. All finite evidence is corroboration of the proof. No original-solution count changes.
+
+
+## 8. FPT recognition and extraction
+
+The partition need not be supplied. Every graph in the class has underlying simple-graph treewidth at most a+2r-1, using bags A plus two consecutive layers. Run a standard FPT treewidth algorithm at that bound. Rejection rules out the structural class; acceptance supplies a decomposition, which lifts to edge incidence with width at most max(a+2r-1,2). One standard source is Bodlaender, SIAM Journal on Computing 25 (1996), 1305–1317, DOI [10.1137/S0097539793251219](https://doi.org/10.1137/S0097539793251219).
+
+On that structure an MSO formula chooses A with |A|<=a and an edge set F within G-A. Components of the F-spanning subgraph on G-A are the prospective layers. F-connectedness is MSO-definable by absence of an F-edge-free separating partition. Require each F-component to have between one and r vertices.
+
+In the connected-strip case require G-A connected, at least two F-components, quotient degree at most two, and no quotient K3 minor. Quotient degree counts distinct F-components, not parallel edge occurrences. A quotient K3-minor model consists of three disjoint nonempty F-closed connected vertex sets with pairwise edges between them; this is MSO-definable. A connected simple graph of maximum degree two and with no K3 minor is a path.
+
+Bound original edge occurrences between every two distinct F-components by c. Require all A-neighbors in G-A to lie in the two endpoint F-components, with at most c attachment occurrences at each end. All cardinalities are bounded by parameters. Original edges are all checked; F merely specifies which vertices form layers.
+
+The statement also allows one missing successive link. Since G is connected and only the two outer layers can meet A, more than one missing link would isolate a middle strip component. Thus the disconnected-strip case has exactly two connected components. Their quotients are paths, each with A attachments only at one chosen endpoint and with attachment capacity at most c. MSO expresses this by a partition of G-A into two nonempty connected sets without edges between them, requiring a quotient path in each (a singleton layer is allowed), and selecting their outward attached endpoints. Concatenate their orders across the zero-capacity link to obtain the required full layer sequence.
+
+All formula lengths depend only on the parameters. Constructive bounded-treewidth MSO model checking, or polynomially many self-reduction queries fixing membership bits while preserving satisfiability, extracts A and F. Contract F-components and traverse the path or two paths to recover the layer order.
+
+Thus recognizing the structural class and deciding scramble threshold within it are FPT in the same parameters. Inputs without a qualifying decomposition are outside this theorem's class, not assigned an unrestricted scramble verdict.
