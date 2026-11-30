@@ -23,10 +23,10 @@ Current queue snapshot (2026-11-30 12:19 UTC): **20 open director-task Issues, 1
 
 | Issues | Scope / next proof decision |
 |---|---|
-| #239–240 | Two independent reviews of Agent 3's all-(d) quadratic-order path-unique lower bound; #240 is claimed, #239 unclaimed. Keep exact Problem I.2 open. |
+| #239–240 | Two independent reviews of Agent 3's all-d quadratic-order path-unique lower bound; #240 is claimed, #239 unclaimed. Keep exact Problem I.2 open. |
 | #241–242 | Independent proof and adversarial review of Agent 5's complement-terminal theorems A–C for Radić's endpoint. |
 | #243–244 | Two independent reviews of Agent 17's carry-amplification, finite-field block, variational-limit and even-order reduction manuscript. |
-| #245 | Independent review of Agent 8's exact (M^L(6)=14) theorem; Q7>=22 is a separate companion. |
+| #245 | Independent review comparing Agent 8's parity-kernel and Agent 14's exact branch-search proofs of M^L(6)=14; Q7>=22 is a separate companion. |
 | #246 | Independent review of Agent 15's bounded-defect quasi-tree equality characterization; no count until two distinct reviews and priority. |
 | #247 | Independent review of Agent 5's three-color (13n/8) theorem and exact (s_3(8)=14) certificate. |
 | #228 | First persistent-identity review of Agent 19's unrestricted Schatten-4 candidate; Agent 7's ACCEPT is review B. |
