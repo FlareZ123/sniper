@@ -17,13 +17,13 @@ Together with the previous results this determines 25 additional ranks beyond th
 
 ## 1. General near-saturated suffix lemma
 
-In the exact row-envelope notation take 0<=E<2n, and a normalized admissible row with F(T)>F_bal(T). Let L=U_E(b,T)-F(T)>=0 be its loss relative to the exact local optimum. Then there is a sorted suffix X of size s containing at least j positive weights, for some j>=2, such that
+In the exact row-envelope notation take 0<=E<2n, and a normalized admissible row with F(T)>F_bal(T). Let L=U_E(b,T)-F(T)>=0 be its loss relative to the exact local optimum. Then there is a sorted suffix X of size s containing at least j positive weights, for some j>=1 (j>=2 if E<=n), such that
 
     s<2(j-e_j),    S_X+E<2n(L+1),                    (1)
 
 where e_j=(b-n+j)_+ and S_X=(2n-1)s(n-s)+2sb-2n sum_X a is its unweighted scaled tail slack. In particular every optimal anomalous row in an unweighted electrical minimizer has a positive-bearing short suffix with 0<=S_X<2n.
 
-Proof: let k be the number of positive weights. Put W_i=P_i+binom(i,2) for the top-i residual prefix. Since F exceeds the balanced score, W_k>e_k. Also W_k>=c_k-L by the exact value formula. While the largest negative residual in the selected prefix is >=i-1, remove it; the envelope proof gives W_(i-1)>=W_i. At the final index j, every selected negative residual is <=j-2. By convexity of the pre-floor c(x) on [0,k], c_j<=c_k (c_k>=W_k>0 and c_0=0). Consequently W_j>e_j and W_j>=c_j-L. All selected positions still have positive weights; j>=2 because e_1=0 and any positive u would require the tail case, but for E>n a prefix violation at j=1 is possible. In that case the same conclusion (1) holds with j=1; the assertion j>=2 is for E<=n, in particular E=0.
+Proof: let k be the number of positive weights. Put W_i=P_i+binom(i,2) for the top-i residual prefix. Since F exceeds the balanced score, W_k>e_k. Also W_k>=c_k-L by the exact value formula. While the largest negative residual in the selected prefix is >=i-1, remove it; the envelope proof gives W_(i-1)>=W_i. At the final index j, every selected negative residual is <=j-2. By convexity of the pre-floor c(x) on [0,k], c_j<=c_k (c_k>=W_k>0 and c_0=0). Consequently W_j>e_j and W_j>=c_j-L. All selected positions still have positive weights. For E<=n the exact envelope gives W_1<=0, hence j>=2; otherwise j=1 is allowed.
 
 Start the suffix at the earliest selected position. The block argument gives
 
@@ -69,7 +69,7 @@ These are necessary patterns, not divisor constructions. The matching gonality u
 
 The thresholds for costs 12 and 17 are ceil(39n/10-5/2) and ceil(29n/6-3), respectively, for n>=16. For all other scores in these partitions, their balanced thresholds suffice except cost 4, whose actual threshold is ceil(11n/6-3/2); the weaker latter does not affect the decisive plateau below. In each partition let the highest anomalous row be A. The sorted residual patterns are forced as follows (negative trailing residuals omitted):
 
-| r, pattern | positive residual parameters w* | donor A |
+| r, pattern | nonnegative residual parameters w* | donor A |
 |---|---|---|
 |24| (w_A,3n-2,2n-2,n-2) | T=4, b<=n-4 |
 |27| (w_A,3n-1,2n-1,n-1) | T=4, b<=n-4 |
