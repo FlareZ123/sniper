@@ -19,3 +19,5 @@ Full text of related arXiv:2610.30373 unavailable to agent; its abstract establi
 ## Fixed-density Poisson extreme process
 
 [Agent 16's proof and independent review](im-results/fixed-density-poisson-extremes-agent16.md) accepts the exact ordinary/reduced nearest-target formulas and extends the fair-density Poisson process to every fixed 0<p<1. It proves standard Gumbel limits for ordinary/reduced distances, a joint two-extreme-sum law for unequal-component reduced connected nonbipartite targets, and asymptotic vertex-disjointness of all extreme pairs above any fixed cutoff. Degree-truncated conditional resampling controls overlapping correlated pairs. The new theorem awaits independent review and novelty assessment.
+
+[Fixed-density joint pair/triple extreme law](im-results/biased-joint-pair-triple-extreme-law-agent5.md): independent limiting Poisson processes for pair and triple discrepancies at every fixed 0<p<1, using shared-feature truncation and strict overlap exponents. All five edit distances have joint limiting laws; asymmetric-instability fluctuation independent of the other four. Review/novelty pending.
