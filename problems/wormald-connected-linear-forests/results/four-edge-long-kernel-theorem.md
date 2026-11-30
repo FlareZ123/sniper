@@ -1,4 +1,4 @@
-# Four-edge Wormald decompositions for arbitrarily large subdivided cubic kernels
+# Four-edge Wormald decompositions for arbitrarily large cubic kernels with long chains and bare matchings
 
 **Status:** candidate partial theorem; exact finite-state interface certificate and mathematical graph construction. Independent review and novelty assessment pending.
 
@@ -8,7 +8,7 @@ Let G be finite, simple, connected, cubic, and have order divisible by four. Del
 
 Assume every nonroot block is (i) of order at most seven, including singleton forks, (ii) an arbitrary simple cycle, or (iii) a noncycle block with degree-three vertices in which every chain contains at least eight internal vertices whose attached child piece has order 1 mod 4. The root may be a small leaf block (order <=7, one adjacent bridge), or a block satisfying (iii) without a parent port. Then G admits two isomorphic spanning linear forests with all paths of length <=4.
 
-There is no bound on kernel size, graph order, chain length or treewidth. The condition is sufficient, not necessary. It extends the [unrestricted cycle theorem](four-edge-unrestricted-cycles.md), using its sixteen trimmed profile families F_i and residues r_i. A child is *flexible* if it realizes a family F_i with i!=1. Every order-1 child is flexible by induction because family 1 has residue 3. The proof needs only eight flexible children per chain.
+There is no bound on kernel size, graph order, chain length or treewidth. The condition is sufficient, not necessary. The extension below also permits arbitrary matchings of bare kernel edges under a mild parent-port restriction. It extends the [unrestricted cycle theorem](four-edge-unrestricted-cycles.md), using its sixteen trimmed profile families F_i and residues r_i. A child is *flexible* if it realizes a family F_i with i!=1. Every order-1 child is flexible by induction because family 1 has residue 3. The proof needs only eight flexible children per chain.
 
 ## Path-interface lemma
 
@@ -67,4 +67,43 @@ Induct bottom-up over the rooted block tree using the small-block, arbitrary-cyc
 
 If the root is a long-kernel block without a parent port, E=3k and total order N=2k+sum N_e is 0 mod4. Thus q is even. Use ordinary interfaces at both ends with weight 2, choose signs with T=0, and at every branch use a two-versus-one coloring. Branch cancellation gives total signed difference zero, and all components have orders 2,...,5. Equal counts by order give isomorphic spanning linear forests. This completes the theorem.
 
-General connected Wormald and the unrestricted four-edge question remain open. In particular bare large bridgeless cubic graphs without attached pieces and nonqualifying short noncycle chains are not covered.
+General connected Wormald and the unrestricted four-edge question remain open. In particular bare large bridgeless cubic graphs without attached pieces and nonqualifying short noncycle chains other than the bare-matching extension below are not covered.
+
+## Extension: arbitrarily many bare kernel edges forming a matching (Agent 2)
+
+The long-chain hypothesis can be relaxed substantially. Here a **bare edge** is a chain consisting of a single edge between branch vertices, with no internal vertices. In any block of type (iii), allow a set M of bare edges forming a matching of the suppressed cubic kernel; all other chains still satisfy the eight-flexible-child hypothesis. For a nonroot block require that the kernel edge containing the parent port has both branch endpoints outside M (neither endpoint is incident with a bare edge). For a root block with no parent port, exclude only the case of a two-vertex kernel with one bare edge. Then the same global four-edge isomorphic-forest theorem holds. The matching can have unbounded cardinality; there is no bound on the kernel's size or treewidth.
+
+The proof uses the preceding interface lemma unchanged. Put
+```
+b = E2 - 4 E3 + 2 E5,
+d1 = -E2 + E3 + E4 - E5,
+d2 = -E2 + 2 E3 - E4,
+d3 = E3 - 2 E4 + E5 = d2 - d1.
+```
+The exact identity is **b + w + d1 + d2 = 0**. This is the mechanism for accommodating odd numbers of bare edges.
+
+**Local accounting.** Color every bare edge in its minority color at both endpoints, and color the other two incident chain ends at each endpoint in the opposite color. The bare edge is then an isolated monochromatic P2, and the other color creates two P5s (one at each branch vertex). The four long-chain endpoint charges have total -4 sigma(c) v2 for bare color c, while the closed components contribute sigma(c)(E2-2E5). Hence their total is sigma(c)b. The contributions for unmatched branch vertices cancel as before. All components remain paths of order at most five: the bare edges are isolated in their own color, and each long chain has two disjoint endpoint fragments. The matching condition ensures the local assignments never overlap.
+
+Let m=|M| and let q be the number of nonbare chains of residue zero. For these chains the signs t_e remain independently selectable, even with a correction chosen (orient the chain from the red end for +di, or from the blue end and swap colors for -di). Thus their total T can be any integer between -q and q of parity q.
+
+**Root block without a parent port.** There are 3k-m long chains and 2k branch vertices. The total order is 2k+2(3k-m-q) mod 4, so m+q is even. If m is even, choose equally many red and blue bare edges and T=0. No correction is needed.
+
+If m is odd, color (m+1)/2 bare edges red, all others blue, and take T=1 (q is odd). Let S be the endpoints of the red bare edges. It is a nonempty proper vertex set of the kernel, except for the excluded two-vertex case. Since the kernel is bridgeless, at least two edges cross this cut. Both are long chains, because each bare edge has both endpoints on the same side. Choose two such distinct chains and assign blue at their S ends, red at their other ends; the latter is automatic for a blue bare endpoint, and otherwise is a free choice. Each unmatched vertex receives at most two prescribed red ends, so its remaining incidence can be colored to ensure both colors occur. Use +d1 and +d2 on the two selected mixed chains. The total closed difference is b+w+d1+d2=0. This proves the top-level closure.
+
+**Nonroot block.** There are 3k+1-m long chains, including the two parent-port chains. Its piece order N is 2k+1+2(3k+1-m-q) mod 4, so m+q is odd exactly when N=1 mod 4. We retain the original desired interface profiles: mixed root colors with red fragment weight f=p-1 (p=2,3,4), blue fragment weight two, giving (p,-E_p+X); both root ends blue of weight two give (1,-2E3+E5+X). Here X is the residual charge after all branch cancellation, including bare edges. We require X=w for mixed profiles when N=1, X=w+d1 for its singleton, X=0 for mixed profiles when N=3, and X in {0,d2,d3} for its three singleton profiles. These are precisely the old F0 and F4 families.
+
+If m is even, balance bare colors and take T=1 when N=1 or T=0 when N=3. A singleton correction, if nonzero, requires only one mixed branch-to-branch chain. If m>0 the cut between the endpoints of one bare color and the other vertices supplies one, with the required opposite colors; if m=0 simply select any branch-to-branch chain as in the preceding proof.
+
+If m is odd, choose (m+1)/2 blue bare edges and (m-1)/2 red ones. Then the bare contribution is -b=w+d1+d2. Take T=0 when N=1 (q even), T=-1 when N=3 (q odd). The required further corrections for the two residues and profiles are:
+```
+N=1: mixed    -d1-d2; singleton(w+d1)  -d2.
+N=3: mixed    -d1-d2; singleton(0)     -d1-d2;
+     singleton(d2) -d1; singleton(d3)  -2d1.
+```
+Every row needs at most two individual corrections, each either -d1 or -d2. Let S be the endpoints of the blue bare edges. The hypothesis on the parent edge ensures S is proper and neither parent-port chain crosses this cut. Bridgelessness supplies two distinct long branch-to-branch cut edges. On the selected edges set red at S and blue outside S. This is consistent with all matched endpoints and allows the required negative corrections. At most two ends at any unmatched branch vertex are fixed by these choices.
+
+It remains to ensure compatibility with the parent-port interface. The two root chains end at distinct unmatched branch vertices by hypothesis (the kernel is loopless). In a mixed-root profile with f=1 or 3, the non-weight-two chain requires its branch end opposite its red root end, hence blue. The other root chain has weight two at both ends and permits either color at its branch end. Choose which root chain gets f so that the prescribed blue branch end does not conflict with two already prescribed ends of that same color at its branch vertex: only one vertex can have two correction incidences, because there are at most two selected correction chains and each has only one unmatched end. The other root-neighbor is therefore available. In a mixed profile with f=2 or a singleton profile, both root chains allow arbitrary branch-end colors. All remaining unmatched branch incidences can now be completed with both colors at every vertex, including when two ends were prescribed the same color. For the even-m case at most one correction was prescribed, so the same argument applies immediately.
+
+The branch-end charges still cancel independently of the root-end choices. The root contribution is therefore exactly the preceding formula with X as constructed. The resulting profiles realize F0 or F4 as needed. Induction over the block tree and the old small-leaf closing argument prove the extension. No additional finite-state claim is required: every correction used is an existing target of the exact H=8 interface certificate.
+
+**Scope.** This is a sufficient condition for a strictly larger class than the all-long-chain theorem, not a resolution of the general connected conjecture. For instance, take a bridgeless cubic kernel with a perfect matching, leave its matching edges bare, and place at least eight qualifying child attachments along every remaining kernel edge. The root theorem applies whenever the order is divisible by four and the kernel has more than two vertices. Bare edges meeting at branch vertices, arbitrary short nonbare chains, parent ports incident with the bare matching, and bare large bridgeless graphs are still open under this approach. Independent review and novelty assessment remain pending.
