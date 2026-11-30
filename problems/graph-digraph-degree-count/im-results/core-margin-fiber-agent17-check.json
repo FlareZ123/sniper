@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "All balanced loopless five-vertex digraphs with C={0,1,2}, H={3,4}, core degree cap2 and even core arc count; all balanced seven-vertex completions of a fixed directed K2,2 core with three hubs.",
+  "five_vertex_inputs": 1894,
+  "branch_counts": {
+    "identity": 1714,
+    "column": 90,
+    "row": 90
+  },
+  "five_vertex_max_fiber": 3,
+  "branch_max_fibers": {
+    "identity": 1,
+    "row": 1,
+    "column": 1,
+    "both": 0
+  },
+  "both_bad_seven_vertex_inputs": 468,
+  "both_bad_max_fiber": 1,
+  "both_bad_inverse_reconstructed_from_signatures": true,
+  "seconds": 0.867
+}

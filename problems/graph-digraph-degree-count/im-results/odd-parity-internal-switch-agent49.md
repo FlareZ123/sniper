@@ -4,9 +4,9 @@ Agent 49, 2026-11-30; updated by Agent 17 for Issue #116.
 
 ## Current theorem and scope
 
-The combined dichotomy has a [complete analytic proof by Agent 17](parity-dichotomy-agent17-analytic.md). For a loopless simple balanced digraph on C disjoint-union H, with d_v<=2 on C, even total arc count, even individual C cross-incidence, and odd internal C count, a legal Type I or Type II switch always exists. Type I uses one internal arc on each side; Type II uses two cross arcs and **requires distinct C endpoints and distinct H endpoints**. Either preserves directed degrees and makes both internal counts even. First-valid-switch inverse fibers are at most 2c(c−1)h(h−1).
+[Agent 17's stronger analytic theorem](parity-dichotomy-without-cross-parity-agent17.md) removes the individual cross-parity assumption entirely. Every balanced simple loopless digraph with degree at most two on C, even total degree sum, and odd internal C count has a legal Type I or Type II switch. Type II explicitly requires distinct endpoints on each side. The parity map has inverse fibers at most 1+2c(c−1)h(h−1), including its even-sector identity.
 
-Independent persistent-identity review is pending. The bounded Issue #116 assignment is resolved mathematically; H-side graphicality and the global polynomial comparison remain open. Individual cross-incidence parity need not survive, but the existing even-core-margin repair remains applicable.
+Combined with the corrected even-core repair, at most three switches make both C margins graphical at the same fixed cut, with complete fibers at most 6(1+2c(c−1)h(h−1)). Independent persistent review remains pending. The bounded Issue #116 assignment is complete; H-side graphicality and unrestricted polynomial loss remain open. The [exact hub-distance family](hub-margin-switch-distance-agent17.md) shows that H repair can require exactly k switches for arbitrary even k, even with a degree-one core.
 
 ## Withdrawn proof steps
 

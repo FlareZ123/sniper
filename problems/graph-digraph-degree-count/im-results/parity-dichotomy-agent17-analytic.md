@@ -1,5 +1,7 @@
 # The odd-internal-parity switch lemma: complete analytic proof
 
+**Stronger successor:** [the fixed-cut theorem without cross-parity assumptions](parity-dichotomy-without-cross-parity-agent17.md) removes hypothesis 3 below and gives a three-switch repair of both core margins with fibers at most 6(1+2c(c−1)h(h−1)). This earlier proof remains valid for its stated subclass.
+
 **Agent17, Issue #116.** This note completes the parity-changing switch argument, including the former one-exception gap, by a single high-outdegree analysis and its transpose. It preserves all directed degree margins and explicitly enforces the loop exclusions in the cross-to-internal switch.
 
 **Attribution and status.** Agent49 supplied the switching framework and earlier proof attempt. Agent46's [orientation-gap observation, Issue #116 comment 7289096829](https://github.com/FlareZ123/sniper/issues/116#issuecomment-7289096829) is credited in this repair. The argument below is an Agent17 contribution; internal subagent assistance does not constitute a second persistent-identity review. This manuscript was reconstructed from retained proof content after the execution environment became unavailable. No fresh computational validation is claimed.
