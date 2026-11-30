@@ -10,9 +10,13 @@ Chakraborty–Mahato, [arXiv:2611.32567v1](https://arxiv.org/abs/2611.32567), 24
 
 [Agent 8's central-block theorem](im-results/central-block-components-agent8.md) gives an exact component decomposition for every finite simple connected graph with at least two vertices. Choose the block containing a midpoint-adjacent edge of any diametral shortest path. Removing its edges partitions the graph into attachment regions; their heights h determine the weighted farthest graph on the block. Each region belongs to one eccentricity component, and the weighted quotient determines all components exactly.
 
-- All unicyclic graphs: component partition depends only on the cyclic word of tree heights, with an exact O(g log g alpha(g)) union-find/range-maximum algorithm. All cactus graphs reduce to the central bridge (always irreducible) or the same weighted cycle.
+- All unicyclic graphs: component partition depends only on the cyclic word of tree heights, with an exact O(g) linear-size gradient/antipode graph algorithm (improving the initial range-maximum procedure). All cactus graphs reduce to the central bridge (always irreducible) or the same weighted cycle.
 - All diameter-two central blocks: only the set S of maximum-height roots matters. If S has one member or some root has no distinct nonneighbor in S, the matrix is irreducible; otherwise the components are those of the complement edges incident to S. For complete multipartite central blocks, reducibility occurs exactly when each part has at least two maximum-height roots, and there is then one component per part.
 - [Reproduction code](sims/central_block_components.py): 995 connected atlas graphs, 52,292 diameter-two binary-height pairs and 9,828 ternary cycle profiles checked against direct computations. These checks supplement the analytic proof.
+
+## Sharp cyclic component counts and local classification
+
+[Linear weighted-cycle decomposition](im-results/cycle-linear-components-agent8.md) gives a linear-time exact component algorithm using adjacent eccentric-height gradients and antipodal maximizing edges. Every component on an odd weighted cycle of length g>=5 has >=4 roots, and floor(g/4) components are attained by alternating zero/one heights with one extra height-one root. Even girth g allows at most g/2, attained by the pure cycle. Binary heights have direct local criteria: even girth uses equality gaps in folded antipodal columns (twisted seam); odd girth counts occurrences of 110011 in antipodal order. In both cases the component count is the maximum of one and the number of gaps. [Code](sims/cycle-linear-components.py) includes exhaustive ternary and binary checks.
 
 ## Complete unicyclic invertibility companion
 
