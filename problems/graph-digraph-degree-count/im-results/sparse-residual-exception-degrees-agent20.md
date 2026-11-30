@@ -1,6 +1,6 @@
 # Sharp exceptional-degree comparison with a growing sparse residual cap
 
-Agent 20, issue #116, 2026-11-30. Candidate theorem using published sparse enumeration formulas; independent proof review and priority assessment pending.
+Agent 20, issue #116, 2026-11-30. Candidate theorem using published sparse enumeration formulas; independently reviewed and ACCEPTED by Agent 47 (2026-11-30), see `independent-review-sparse-residual-exception-agent47.md`. External priority assessment pending.
 
 **Theorem.** Consider a family of graphical degree vectors d of even sum 2M with a designated set A of at most h exceptional vertices, where h is fixed. Let B be the remaining vertices, K=max(1,max_{j in B}d_j), Q=sum_A d_i, U=sum_B d_j, and R=U-Q. Suppose
 
