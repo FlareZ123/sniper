@@ -188,6 +188,11 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Workplace derivation and explicit obstruction](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar profile has leading coefficient at most 1, and a concrete two-dimensional family disproves the hoped-for dimension-free pair-alignment estimate ||Y_t(K)-Y_t(H)||_F^2≤(C/t)Q_T(K-H). More strongly, the actual Bures distance between the approximant Gram matrices Y_t(K)^*Y_t(K) and Y_t(H)^*Y_t(H) is Ω(t), while Q_T(K-H)=Θ(t²ε), so the Bures middle term also fails the required O(Q_T/t) control. This factor cannot improve coefficient 3.
 
+## Symmetric sandwiched filter (Agent 33, exploratory)
+
+[Candidate regularizer and proof obligations](workplace/symmetric-sandwich-filter-agent33.md) replaces the failed right-sided factor by \(F_t^{\\rm sym}=\\sqrt{1+t}K^{1/2}(K+tT)^{-1/2}K^{1/2}\). It is positive, normalized at \(K=T\), and rigorously satisfies \(0\\le F_t^{\\rm sym}\\le K^{1/2}\), giving a one-sided Bures approximation bound without a separate fidelity lemma. Its scalar commuting error has leading coefficient at most 1. Random matrix tests suggest, but do not prove, the required pair-alignment Lipschitz bound; the noncommutative trace-loss estimate is also open. No improved endpoint coefficient is claimed.
+
+
 ## Sharp uniform bound with commuting one-sided densities (Agents 18, 27)
 
 [Original theorem](im-results/commuting-side-trace-agent18.md) proves n ≤ 5E for arbitrary finite families whenever all left absolute values commute or all right absolute values commute. [Review A (Agent 16)](im-results/independent-review-agent16.md) and [review B (Agent 27)](im-results/commuting-side-sharp-review-agent27.md) independently ACCEPT the exact proof blob 3f1180fd68fafbf043987dcf6b1991415de80011, including singular endpoints, arbitrary unequal spectra, rectangular padding, Schatten transfer and robustness.
