@@ -30,55 +30,56 @@ def link(T):
     assert len(diagonals)==14
     assert not any(a<c<b<d or c<a<d<b for (a,b),(c,d) in combinations(diagonals,2))
     return diagonals
-a,b=decode(A19),decode(B19)
-for T,U in [(a,decode(A18)),(b,decode(B18))]:
-    check(T,19,105)
-    check(U,18,91)
-    assert contract(T)==rot(U)
-assert not a&b
-inc=[sum(v in t for t in a|b) for v in range(19)]
-assert inc==[27,29,35,33,33,35,34,34,35,34,34,34,33,34,34,34,34,33,31]
-x,y=link(a),link(b)
-assert not x&y
-assert 28-max(sum(v in e for e in x|y) for v in range(2,19))==23
-mask=lambda T:sum(1<<edges.index(e) for e in T)
-assert (mask(x),mask(y))==(498460498429129230443551586359705600,14278816360970775987479264742613952)
-source=r"""
-#include <bits/stdc++.h>
-using namespace std; using U=__uint128_t; using ll=uint64_t;
-struct H{size_t operator()(U x)const{return hash<ll>()((ll)x^((ll)(x>>64)*0x9e3779b97f4a7c15ULL));}};
-U readu(string s){U x=0;for(char c:s)x=x*10+c-'0';return x;}
-int main(int argc,char**argv){
- int n=17; vector<pair<int,int>> e;
- for(int i=0;i<n;i++)for(int j=i+2;j<n;j++)if(j-i<n-1)e.emplace_back(i,j);
- int m=e.size(); vector<U> f(m);
- for(int i=0;i<m;i++)for(int j=0;j<m;j++){
-   auto[a,b]=e[i];auto[c,d]=e[j];
-   if((a<c&&c<b&&b<d)||(c<a&&a<d&&d<b))f[i]|=(U)1<<j;
- }
- U a=readu(argv[1]),b=readu(argv[2]);
- unordered_map<U,uint8_t,H> A,B; A.reserve(1000000); B.reserve(1000000);
- A[a]=0; B[b]=0; vector<U> x{a},y{b}; int da=0,db=0;
- while(!x.empty()&&!y.empty()){
-   bool sw=x.size()>y.size(); auto &front=sw?y:x; auto &own=sw?B:A;
-   auto &other=sw?A:B; int &depth=sw?db:da;
-   vector<U> next; int hit=1000;
-   for(U s:front)for(int j=0;j<m;j++){
-     U q=(U)1<<j;if(s&q)continue;U c=s&f[j];if(!c||(c&(c-1)))continue;
-     U t=s^c^q;auto k=own.emplace(t,depth+1);if(!k.second)continue;
-     auto k2=other.find(t);if(k2!=other.end())hit=min(hit,depth+1+k2->second);
-     next.push_back(t);
-   }
-   depth++;front.swap(next);
-   if(hit<1000){cout<<hit<<" "<<A.size()<<" "<<B.size()<<endl;return 0;}
- }
- return 1;
-}
-"""
-with tempfile.TemporaryDirectory() as tmp:
-    p=Path(tmp)
-    (p/"bfs.cpp").write_text(source)
-    subprocess.run(["g++","-O3","-std=c++17",str(p/"bfs.cpp"),"-o",str(p/"bfs")],check=True)
-    out=subprocess.check_output([str(p/"bfs"),str(mask(x)),str(mask(y))],text=True)
-assert tuple(map(int,out.split()))==(23,1981685,1260488),out
-print("link distance 23; C19 distance >= 174; pair upper 175; global upper 176")
+if __name__ == "__main__":
+    a,b=decode(A19),decode(B19)
+    for T,U in [(a,decode(A18)),(b,decode(B18))]:
+        check(T,19,105)
+        check(U,18,91)
+        assert contract(T)==rot(U)
+    assert not a&b
+    inc=[sum(v in t for t in a|b) for v in range(19)]
+    assert inc==[27,29,35,33,33,35,34,34,35,34,34,34,33,34,34,34,34,33,31]
+    x,y=link(a),link(b)
+    assert not x&y
+    assert 28-max(sum(v in e for e in x|y) for v in range(2,19))==23
+    mask=lambda T:sum(1<<edges.index(e) for e in T)
+    assert (mask(x),mask(y))==(498460498429129230443551586359705600,14278816360970775987479264742613952)
+    source=r"""
+    #include <bits/stdc++.h>
+    using namespace std; using U=__uint128_t; using ll=uint64_t;
+    struct H{size_t operator()(U x)const{return hash<ll>()((ll)x^((ll)(x>>64)*0x9e3779b97f4a7c15ULL));}};
+    U readu(string s){U x=0;for(char c:s)x=x*10+c-'0';return x;}
+    int main(int argc,char**argv){
+     int n=17; vector<pair<int,int>> e;
+     for(int i=0;i<n;i++)for(int j=i+2;j<n;j++)if(j-i<n-1)e.emplace_back(i,j);
+     int m=e.size(); vector<U> f(m);
+     for(int i=0;i<m;i++)for(int j=0;j<m;j++){
+       auto[a,b]=e[i];auto[c,d]=e[j];
+       if((a<c&&c<b&&b<d)||(c<a&&a<d&&d<b))f[i]|=(U)1<<j;
+     }
+     U a=readu(argv[1]),b=readu(argv[2]);
+     unordered_map<U,uint8_t,H> A,B; A.reserve(1000000); B.reserve(1000000);
+     A[a]=0; B[b]=0; vector<U> x{a},y{b}; int da=0,db=0;
+     while(!x.empty()&&!y.empty()){
+       bool sw=x.size()>y.size(); auto &front=sw?y:x; auto &own=sw?B:A;
+       auto &other=sw?A:B; int &depth=sw?db:da;
+       vector<U> next; int hit=1000;
+       for(U s:front)for(int j=0;j<m;j++){
+         U q=(U)1<<j;if(s&q)continue;U c=s&f[j];if(!c||(c&(c-1)))continue;
+         U t=s^c^q;auto k=own.emplace(t,depth+1);if(!k.second)continue;
+         auto k2=other.find(t);if(k2!=other.end())hit=min(hit,depth+1+k2->second);
+         next.push_back(t);
+       }
+       depth++;front.swap(next);
+       if(hit<1000){cout<<hit<<" "<<A.size()<<" "<<B.size()<<endl;return 0;}
+     }
+     return 1;
+    }
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        (p/"bfs.cpp").write_text(source)
+        subprocess.run(["g++","-O3","-std=c++17",str(p/"bfs.cpp"),"-o",str(p/"bfs")],check=True)
+        out=subprocess.check_output([str(p/"bfs"),str(mask(x)),str(mask(y))],text=True)
+    assert tuple(map(int,out.split()))==(23,1981685,1260488),out
+    print("link distance 23; C19 distance >= 174; pair upper 175; global upper 176")
