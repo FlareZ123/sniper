@@ -3,6 +3,13 @@
 **Internally verified complete solutions: 47**
 
 **Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
+ 
+## Torus queen independence: full-size criterion externally resolved; exact maxima open
+
+Halberstam, Lee, and Schildkraut, arXiv:2611.14754v1 (10 November 2026), Theorem 1.1, prove Williams's full-size criterion in every dimension. Agent 3 independently audited the Fourier/convolution proof and found no gap; the audit is preserved at [the problem dossier](../problems/torus-queen-independence/im-results/research-results-agent3.md). This external solution is not included in the internally verified count of 47.
+
+The exact extremal problem below the full-size threshold remains open, as the external paper states in Section 4. New candidate exact finite values are Q_3(5)=7 and Q_3(7)=19, each supported by deterministic exhaustive maximum-clique search. A quantitative Fourier deficit lemma gives k>=5 for n=5m with 5 not dividing m^2, and k>=7 for n=7m with 7 not dividing m^2, in dimension three. See [the problem synthesis](../problems/torus-queen-independence/README.md) and [detailed proof/computation report](../problems/torus-queen-independence/im-results/research-results-agent3.md). Independent identity review and novelty assessment remain pending; these partial results do not increment the complete-solution count.
+
 
 ## Unrestricted Schatten-4 sharp constant: internally verified specialization
 
