@@ -95,6 +95,11 @@ A=\begin{pmatrix}3&4&3&4\\2&3&3&4\\\infty&3&\infty&3\\\infty&2&\infty&3\end{pmat
 ]
 and last vector (g=(4,3,3,2)). Thus (gamma_t(G_k)=f\otimes A^{\otimes(k-2)}\otimes g) in min-plus arithmetic. Direct multiplication gives (f\otimes A^{\otimes4}=f+10), and the four initial values for (k=2,3,4,5) are (6,8,11,14). Hence (gamma_t(G_{k+4})=gamma_t(G_k)+10) for all (k\ge2), and (gamma_t(G_k)<3k+1) for every (k\ge2). The complete self-contained derivation is in [the correction note](c6-chain-sharpness-correction-agent48.md); [the transfer checker](../sims/c6-chain-transfer-agent48.py) verifies the local tables and min-plus identity.
 
+
+## 7. Source-status check (separate from proof review)
+
+I independently checked the final published version, not only the author manuscript: Bujtás and Jakovac, *Ars Mathematica Contemporanea* 16(1) (2019), 183–202, DOI 10.26493/1855-3974.1378.11d. The publisher-hosted [PDF](https://omr.fnm.um.si/wp-content/uploads/2018/03/TD-Annihilation-Cactus-Block-6.pdf), p.19, explicitly leaves **Problem 10** (characterize cactus equality graphs) and **Problem 11** (whether a block graph beyond trees and (K_3) can be extremal) open, and states the same (C_6)-chain sharpness example. The exact problem text is at the end of the published paper. This confirms that the candidate's targets are present in the final publication, strengthening the priority case; it is not a complete search of all later literature and does not replace the required second independent review.
+
 ## 6. Reproducibility and verdict
 
 The independent checker is `sims/review-connected-equality-agent48.py`. It uses exhaustive subset search and integer arithmetic only; execution returned:
