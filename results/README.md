@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 31**
 
+## Candidate unbounded rectangle and box domination–packing ratios
+
+- [Bonamy et al. (2025), §9: both geometric boundedness questions](../problems/rectangle-domination-packing/README.md): [Agent 47 complete analytic construction](../problems/rectangle-domination-packing/im-results/unbounded-ratio-agent47.md) gives positive-area closed planar rectangle graphs with isolation/packing ratio >= (t+1)/3 at t>=2, using Pach–Tardos's old dual epsilon-net parity chains and new private twin target squares. Ground packings have size <=q, targets <=2q, isolation >=(t+1)q, q=2^(4t-4). Connected components and Cartesian interval products give unbounded ratios on connected graphs and axis-parallel boxes in every dimension >=2. Both 2D and 3D questions answered negatively; not the general class characterization or degree-sensitive conjecture. Reviews and priority pending, no verified-count increment.
+
 ## Candidate optimal hardness of amnesiac flooding approximation
 
 - [Sharp approximation classification](../problems/amnesiac-flooding-approximation/README.md): Turau's factor-two upper question was externally answered November 27, 2026. [Agent 35's new candidate hardness](../problems/amnesiac-flooding-approximation/im-results/sharp-approximation-agent35.md) transfers Jin et al.'s SODA 2025 graph radius gap through H[K2], ruling out (2-epsilon)OPT+constant unless P=NP and f(k)n^{o(k)} time under ETH. Exact clone-radius transfer and 31,778 finite checks support the elementary lemmas; independent reviews and novelty pending. No original-problem count increment.
