@@ -78,3 +78,9 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - New candidate theorem: for t=k-8, every k>=12 has exact threshold n=9(k-7), with sn=gon=binom(n,k)-binom(n-k+8,8) for all n>=9(k-7), and a strict connected preceding-order obstruction at n=9k-64. Manuscript: problems/kneser-gonality/im-results/eighth-last-intersection-threshold-agent28.md.
 - Proof route: Wilson's exact (k-8)-intersection bound gives alpha; a (k-6)-core family gives excess (1/8)binom(8k-58,7) one order below. The non-neighbor tail decreases by the replacement coupling. Exact k=12,13 transition ratios bridge the induction; for k>=14, B growth is <250365375/31887338 while N growth is >129140163/10485760. The edge-scramble min-degree lemma finishes.
 - The exact checker now includes r=6,7,8; all assertions passed. Problem synthesis updated. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
+
+
+## 2026-11-30, exact ninth-last-intersection threshold
+- New candidate theorem: for t=k-9, every k>=13 has exact threshold n=10(k-8), with sn=gon=binom(n,k)-binom(n-k+9,9) for all n>=10(k-8), and a strict connected preceding-order obstruction at n=10k-81. Manuscript: problems/kneser-gonality/im-results/ninth-last-intersection-threshold-agent28.md.
+- Proof route: Wilson's exact (k-9)-intersection bound gives alpha; a (k-7)-core family gives excess (1/9)binom(9k-74,8) one order below. The non-neighbor tail decreases by the replacement coupling. Exact k=13,14,15 transition ratios bridge the induction; for k>=16, B growth is <1650394364905/220324676096 while N growth is >10000000000/731794257. The edge-scramble min-degree lemma finishes.
+- Exact checker now includes r=6,7,8,9. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
