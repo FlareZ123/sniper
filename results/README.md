@@ -186,3 +186,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 - [Sharp triangular Ferrers scramble and screewidth asymptotics](../problems/ferrers-rook-gonality/im-results/triangle-scramble-asymptotic-agent46.md): candidate analytic theorem sn and scw each N-n^(3/2)/sqrt(2)+O(n), N=n(n+1)/2; gon/N tends to 1. Linear spectral gap, safe eggs, staircase blocks. [Hook-square and long-arm scramble/screewidth classification](../problems/ferrers-rook-gonality/im-results/review-b-agent46.md) gives sn=scw=max(a,b)-1 for unequal arms and a when equal, plus unbounded exact gaps for sufficiently unbalanced Ferrers arms. Both new partial results await independent review; exact triangular gonality remains unresolved.
 
+
+- [Rectangular Ferrers long-tail theorem](../problems/ferrers-rook-gonality/im-results/rectangular-long-tail-agent17.md): candidate exact gonality ar+m-max(a,r+1) for m>=a and K=r+m>g+2, or r,n=a-1>=3 and K>=g+3-min(r,n), g=rn-max(r,n). Large-clique spread normalization and simultaneous impoverished-row/column burning. Complements short-tail and single-interior-row results; all fixed cores settled for sufficiently long tails. Independent review pending.
