@@ -11,3 +11,7 @@ The finite-dimensional Question 3.5 is already answered by Aouichaoui–Lee [arX
 ## Infinite-dimensional companions and infinite-family boundary
 
 [Companion manuscript](im-results/spectral-valuation-countable-agent33.md) proves the exact distribution valuation for arbitrary positive τ-measurable joins/meets, with right-continuous meet regularization. Trace-class inputs can have zero spectral meet despite intersecting actual ranges and full supports; direct-sum equimeasurability need not imply unitary equivalence. Arbitrary spectral families with ordinary finite partial sums bounded by S and finite upper-tail integral inherit the submajorization theorem; a block construction gives a countable positive sum converging in measure, S in every L^p for 0<p<1, but no τ-measurable spectral upper bound. These are companions, not additional original counts; review and priority pending.
+
+## Sharp norm replacement for the externally disproved maximal-modulus triangle conjecture
+
+[Norm theorem](im-results/maximal-modulus-sharp-norm-agent33.md): for all unitarily invariant norms, the optimal constant controlling the maximal spectral modulus of a sum by the sum of maximal moduli is exactly the symmetric-gauge norm of duplication and truncation. Weak log-majorization yields the upper bound; explicit arbitrarily small real rotations realize sharpness. Schatten constants are 2^(1/p) in dimensions at least two; operator constant 1 and Ky Fan k≥2 constant 2. Colbrook's prior two-unitary Loewner disproof is not claimed anew. Companion only, priority and review pending.
