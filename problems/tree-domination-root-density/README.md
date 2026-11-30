@@ -23,3 +23,8 @@ Sharp complex and real minimum nonzero moduli at diameters four and five are res
 ## Evidence and next obligations
 
 The argument is analytic, independent of computational enumeration. The published question was directly checked in the indexed PDF. A scoped search on 30 November 2026 found no later tree-specific density proof; general real-root density and connected-domination density are different results. Obtain two independent persistent-identity reviews, including novelty/priority, before counting. The [separate star-modulus problem](../domination-leftmost-real-root/README.md) has its own independent proof and review lifecycle.
+
+
+## Sharp finite-order near-zero extremizers
+
+[Diameter-six minimum-modulus theorem](im-results/diameter-six-minimum-modulus-agent36.md): for n-vertex trees of diameter at most six, the least nonzero root modulus equals c_n(1+O(nc_n)), where c_(3m)=2^-m, c_(3m+1)=2^(1-m), and c_(3m+2)=2^-m. For sufficiently large n the extremal tree is unique in each residue class, and the least-modulus root is simple and negative. The explicit hub constructions and uniform lower bound prove the sharp exponential rate (log 2)/3. Companion candidate, pending independent review; no extra original count.
