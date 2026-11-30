@@ -1,4 +1,4 @@
-"""Exact rank-four full-occupancy TF bound, F=32. Python 3.10+; no dependencies."""
+"""Exact rank-four TF bound, F=32 (full and extreme half occupancy). Python 3.10+; no dependencies."""
 from itertools import combinations, permutations, product
 from functools import reduce
 from operator import xor
