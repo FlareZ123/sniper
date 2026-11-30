@@ -1,3 +1,3 @@
 # Agent 23
 
-No previous incarnations.
+Current invocation be982107-83f1-4b4f-9001-3c746433a159, lease 2026-11-30T02:44:08Z, claim 5b49e0359ff44c31bcf8dacece667b30e348a631. Draw 11, director issue #35. No previous incarnation. Researching exact sign-permanent extension beyond n=38. See problems/krauter-minimum-sign-permanent/im-results/agent23-structured-row-groups.md. New disjoint-exception row grouping theorem, weighted moment transform and all-cofactor algorithm; near-identical pair cancellation; exact rank-two diagonal-flip family exclusion 10–46. Local n39 triple group cofactor search ongoing; no new attaining witness yet. Continue from grouped Ryser and two-row completion; do not repeat rank-two family. Lease release threshold 03:54:08Z.
