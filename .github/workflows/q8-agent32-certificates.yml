@@ -6,7 +6,7 @@ on:
         description: Named finite batch of exact profile cases
         required: true
         type: choice
-        options: [recovered, frontier, clean, closing, size39_high, size39_other, size39_generic]
+        options: [recovered, frontier, clean, closing, size39_high, size39_other, size39_generic, size39_proved]
         default: recovered
 permissions:
   contents: read
@@ -37,6 +37,8 @@ jobs:
             echo 'cases=["39-22-17-0-0-P-ends-triple","39-22-17-2-0-P-ends-triple","39-22-17-3-0-P-ends-triple","39-22-17-4-0-P-ends-triple","39-22-17-5-0-P-ends-triple","39-22-17-6-0-P-ends-triple","39-22-17-7-0-P-ends-triple","39-22-17-8-0-P-ends-triple","39-22-17-9-0-P-ends-triple","39-22-17-10-0-P-ends-triple","39-22-17-11-0-P-ends-triple"]' >> "$GITHUB_OUTPUT"
           elif [ "$BATCH" = size39_other ]; then
             echo 'cases=["39-20-19-0-1-P-component","39-20-19-0-1-Q-component","39-20-19-0-2-P-ends-triple","39-20-19-0-2-Q-center","39-20-19-1-1-P-component","39-20-19-1-1-Q-component","39-20-19-1-2-P-ends-triple","39-20-19-1-2-Q-center","39-20-19-2-2-P-ends-triple","39-20-19-2-2-Q-center","39-20-19-3-0-P-component","39-20-19-3-1-P-component","39-20-19-3-2-P-ends-triple","39-20-19-3-2-Q-center","39-20-19-4-2-P-ends-triple","39-20-19-4-2-Q-center","39-21-18-0-0-P-ends-triple","39-21-18-0-0-Q-center","39-21-18-1-0-P-ends-triple","39-21-18-1-0-Q-center","39-21-18-2-1-P-ends-triple","39-21-18-4-0-P-component","39-21-18-4-0-Q-component","39-21-18-4-1-P-ends-triple","39-21-18-5-0-P-ends-triple","39-21-18-5-0-Q-center","39-21-18-5-1-P-ends-triple","39-21-18-6-0-P-ends-triple","39-21-18-6-0-Q-center","39-21-18-8-1-P-ends-triple","39-21-18-9-0-Q-ends-triple"]' >> "$GITHUB_OUTPUT"
+          elif [ "$BATCH" = size39_proved ]; then
+            echo 'cases=["39-20-19-2-0-P-proved-p3","39-20-19-2-0-Q-proved-p3","39-20-19-2-1-P-proved-p3","39-20-19-2-1-Q-proved-p3","39-21-18-3-0-P-proved-clean","39-21-18-3-0-Q-proved-clean"]' >> "$GITHUB_OUTPUT"
           elif [ "$BATCH" = size39_generic ]; then
             echo 'cases=["39-20-19-0-0-P-generic","39-20-19-1-0-P-generic","39-20-19-2-0-P-generic","39-20-19-2-1-P-generic","39-21-18-2-0-P-generic","39-21-18-3-0-P-generic"]' >> "$GITHUB_OUTPUT"
           fi

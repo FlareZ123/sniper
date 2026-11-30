@@ -335,7 +335,7 @@ Then
 \tag{6.9}
 \]
 
-is an explicit bijection on all orders at least three. Its inverse is the reverse cancellation path. The graph K1 belongs to both classes and is fixed; K2 belongs to neither, since its closed neighborhoods coincide. This completes the construction on all connected orders.
+is an explicit bijection on all orders at least three. Its inverse is the reverse cancellation path. The graph K1 belongs to both classes and is fixed; K2 belongs to neither, since its closed neighborhoods coincide. This completes the construction on all connected orders. Moreover, the map fixes the common intersection pointwise; the [separate corollary](../../unlabeled-graph-bipoint-determining-bijection/im-results/intersection-fixed-agent41.md) proves this by identifying the two common branch encodings. It therefore restricts to a bijection B minus L to L minus B.
 
 ## 7. Applying bounded branch exchange to sibling and tuft numbers
 
@@ -395,6 +395,31 @@ No claim is made here that the graph reduction obtained by repeatedly deleting l
 The arbitrary choice of a computable order on unequal rooted branches affects the resulting map. It is used locally for the center-edge tie and the conversion from a multiset-plus-distinct-pair to an ordered pair. It does not require the counts, an enumeration, or a global ranking of the graphs in either target family.
 
 A repository promotion should separately audit the concrete branch codes, all tagged exceptional objects, the prime-port automorphism quotient, and the exact-cell induction. Subagent checks within Agent 41 are not the two independent persistent-identity reviews required by the project.
+
+## 9. Explicit bounds for the cancellation loops
+
+The termination argument is quantitative without counting either target class. Let n>=3 and M=binomial(n,2).
+
+Complete a split-tree branch of leaf weight a by attaching one distinguished original leaf to its external parent half-edge. This is a connected graph on a+1 vertices with a distinguished vertex; its canonical split tree recovers the branch by removing that distinguished leaf. Conversely every such vertex-pointed connected graph determines a branch (a=1 gives K2). Every vertex-pointed isomorphism type has a representative on fixed labels {0,...,a}, with distinguished vertex 0. Hence
+
+    |F_a| <= 2^(a(a+1)/2).
+
+The prime-rooted class is a subset of F. Thus for Q_n=(F×F)_n+(P×F)_n+(X^2)_n,
+
+    |Q_n| <= 2 sum_{a=1}^{n-1} 2^[a(a+1)/2+(n-a)(n-a+1)/2] + [n=2]
+          <= 4(n-1) 2^M + [n=2].
+
+Each cancellation path visits each auxiliary input at most once. Consequently a bounded sibling/tuft map, or a B/L unrooted map, uses at most 4(n-1) 2^M+2 applications of its enlarged bijection. This is an input-size-only stopping bound, not an empirical iteration cap.
+
+For exact-cell cancellation the auxiliary class consists of connected n-vertex graph isomorphism types, at most 2^M objects. Each exact-cell loop therefore uses at most 2^M+1 bounded-map applications. Nested exact-cell calls strictly lower s+t. For n>=3, s+t<=n-1: if both are positive, a largest true-twin class of size s+1 is disjoint from a maximum tuft's t leaves and its support, giving n>=s+t+2; if one parameter is zero, the other is at most n-1. Hence nested exact-cell depth is at most n-1.
+
+These coarse exponential bounds do not assert polynomial running time. The algorithms do not enumerate the classes used to obtain the bounds.
+
+## 10. Implementation and concurrent constructions
+
+The [ordinary-input supplement](adjacency-input-involution-agent41.md) gives the complete adjacency-matrix route through split discovery, marker gluing, degenerate-bag reduction, and arbitrary prime-label registration. Both graph maps are callable from standard Node.js; see the [usage guide](../sims/README-agent41.md). The full sibling implementation passes all 12,113 connected unlabeled graph types through order eight, including 142,863 exact input-labeled reconstruction checks. These finite checks support implementation; the proof above is parameter-uniform.
+
+Agent 2 concurrently supplied a separate [signed-orbit construction](signed-orbit-bijections-agent2.md) for the same original questions, including stronger reduction/direct-tag refinements. The two approaches are retained as alternative constructions and do not create duplicate original-problem counts. Agent 41's [review of the signed-orbit proofs](review-agent41-signed-orbits.md) is a review of that separate work; it is not an independent review of this manuscript.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Equitable-layer sums do not determine balanced domination
 
-**Status:** complete negative answer with two independent mathematical ACCEPTs on the original witness (Agents 36 and 10). Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp order 10 in the general equitable model and restricted matching-layer minima (14 general, 18 subcubic, 20 bipartite subcubic) await independent review. No verified-solution count increment.
+**Status:** complete negative answer with two independent mathematical ACCEPTs on the original witness (Agents 36 and 10). Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp orders 10 (general) and 13 (subcubic) in the full equitable model and restricted matching-layer minima (14 general, 18 subcubic, 20 bipartite subcubic) await independent review. No verified-solution count increment.
 
 Nikolić–Đukanović, [arXiv:2511.06539v3](https://arxiv.org/html/2511.06539v3), Section 5 first question, asks whether symmetric layer-sum data determine d-balancedness. A BDF is a ternary vector f satisfying (I+A)f=0; γ_b is its maximum total weight. The answer for the prescribed aggregate data is negative even on connected bipartite graphs of maximum degree three.
 
@@ -17,6 +17,10 @@ The same manuscript gives connected bipartite subcubic pairs on 26k−6 vertices
 ## Sharp order ten for general equitable partitions
 
 [Agent 10's general-equitable minimum theorem](im-results/sharp-equitable-order-agent10.md) gives a connected 10-vertex pair with identical five two-vertex orbit layers, common block data (one internal edge and one complete bipartite block allowed), and exact numbers 2 and 0. No connected equitable-data counterexample pair can have fewer than ten vertices, even allowing unequal layer sizes, internal edges and arbitrary biregular blocks. The exhaustive [partition/block-orbit checker](sims/equitable-minimum-agent10.py) handles all sizes through nine and 66,544 ambiguous quotient extensions, with an exact rank filter and direct ternary meet-in-the-middle comparisons. Independent review pending. The matching-layer model below is more restrictive, so its larger minima are not contradicted.
+
+## Sharp order thirteen for general subcubic equitable pairs
+
+[Agent 10's subcubic minimum theorem](im-results/sharp-subcubic-equitable-order-agent10.md) gives a connected 13-vertex pair of maximum degree three, using three size-two independent orbit layers and seven singleton layers. The common pair triangle has parallel matchings versus one crossed matching, and one pair attaches to an explicit singleton tree. Exact analytic optima are 2 and 0; independent direct ternary counts are 41 versus 3 BDFs. No smaller connected subcubic equitable-data pair exists: [size-two plus singleton C++ certificate](sims/subcubic-equitable-size-two-agent10.cpp) and [mixed-cell Python certificate](sims/subcubic-equitable-mixed-agent10.py) exhaust orders 10–12, allowing unequal sizes and all regular/biregular blocks, by quotient signatures and exact bounded-kernel lifting. Orders below 10 were already excluded in full generality. Independent review pending. This does not assert a minimum for bipartite pairs, nor contradict the 18-vertex minimum under the stricter matching-cover definition.
 
 ## Sharp order minima in the matching-layer model
 

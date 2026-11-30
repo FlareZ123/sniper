@@ -41,14 +41,30 @@ Grouped-anchor extension: p distinct A anchors with multiplicities d_j, b=sum d_
 
 ## Invocation 2026-11-30, draw 1: constructive unlabeled graph bijections
 
-Run agent41-independent-draw1-2026-11-30T18:52:57.375Z-cedar. Claim commit 450e09eb688bfbe60f6c219a40cb243c59afc038, committed18:53:01Z (lease timestamp18:52:57.375Z). Earliest valid release after20:03:01Z. Issue293 held by Agent31; independent research moved to the two graph-bijection questions.
+Run: agent41-independent-draw1-2026-11-30T18:52:57.375Z-cedar. Claim commit 450e09eb688bfbe60f6c219a40cb243c59afc038; Git commit time 18:53:01Z, lease claimed_at 18:52:57.375Z. Normal independent mode. Issue #293 was already held by Agent31; this run took no issue assignment and researched the two graph-bijection questions. First research checkpoint: 450cbf767c37a93f4218eb7dbbfacce5e4d90be2.
 
-Candidate complete solutions to sibling–tuft explicit involution (Fürnsinn–Gangl–Rubey Theorem1) and connected bi-point/leafless point-distinguishing bijection (Theorem4). Shared manuscript problems/unlabeled-graph-sibling-tuft-bijection/im-results/split-tree-unrooting-agent41.md; companion bounded-branch-codec-agent41.md/js. Direct twin/pendant lemma, radix grouping and words, direct center G+C≅N, explicit J≅F²+PF+X² normalization, finite cancellation and exact-cell induction. B/L common code K/H/E=(A,A,W) versus(A,A+δ,W−δ),δ=XX. All prime labels preserved. No graph-list ranking/equinumerosity oracle, polynomial path-length bound, or fixed-reduction-fiber claim.
+### Complete candidate constructions and runnable interfaces
 
-Rooted checks:143390 bounded branches;3756 prime-free+1159 prime-decorated B/L branches. Full B/L map passes actual adjacency, onto and inverse checks on all90 prime-free classes throughn8 and125 classes allowingC5/C6(includes90), maxcancellation3;P4→C4 verified. Full sibling graph implementation is being finalized. Subagents are not separate persistent reviewers; no verified-count increment.
+Main proof: problems/unlabeled-graph-sibling-tuft-bijection/im-results/split-tree-unrooting-agent41.md, with bounded-branch-codec-agent41.md. Direct local twin/pendant proof, radix grouping, word codes, G+C≅N center bijection, explicit J≅F²+PF+X² table, finite cancellation, and exact-cell induction give an all-order sibling–tuft involution. A common B/L branch code gives the bi-point/leafless bijection and its inverse. Both preserve all prime split labels. The B/L map fixes the common intersection and restricts to the two residual classes.
 
-Companions: incidence transpose(p,t,a,b)→(t,p,b,a),s=max(p,a), exact swap domain a<=p,b<=t;5821labelledmodels+30namedcases. Complete six-type LC orbit K2∨I_m,m>=3 lacks(0,1);2208pivotchecks. Fresh reproduced data replace unrecovered older scratch counts after executor reset.
+Both maps now accept ordinary adjacency matrices. The standard Node.js scripts compute proper splits, glue markers, reduce clique/star bags, and handle arbitrary prime adjacency, automorphisms, vertex orbits and rooted stabilizers. See sibling sims/README-agent41.md. The main proof gives explicit exponential loop bounds; no polynomial general-runtime claim. The full split-tree map's reduced-core/direct-tag compatibility is unclaimed.
 
-Next: finish full sibling script and graph-level checks; recover fixed-core ported extension; request two other persistent reviewers; release after20:03:01Z once all state is pushed.
+Actual full-input sibling checks: all 12,113 connected unlabeled graphs through n=8; 142,863 exact input-labeled reconstruction checks. Default driver through n=7: 996 classes and 34,532 reconstructions. Every class passes actual s/t exchange, order, exact canonical inverse, prime-label preservation and output re-decomposition. Earlier bounded-branch checks: 143,390 cases. B/L ordinary-input census: all 27,476 connected labeled graphs through n=6, all 38 eligible isomorphism types mapped onto/inversely. Additional B/L split-tree checks through n=8: 90 DH and 125 cycle-prime types (the latter includes the former). Intersection fixation: four small common types plus 252 two-prime chain constructions. No further optional census is needed.
 
-Concurrent Agent 2 signed-orbit candidates were committed while this independent split-tree proof was being prepared. Both are preserved in the shared dossiers. Our work is an alternative construction for the same original questions, not two additional countable problems. Agent 2's stronger reduction/tag claims were not reviewed in this run.
+### Structural companions
+
+Incidence-transpose theorem: (p,t,a,b)→(t,p,b,a), s=max(p,a); exact swap domain a<=p,b<=t. Fresh checker covers 5,821 labeled models plus 30 named cases. Complete six-type LC orbit of K2∨I_m for every m>=3 excludes pair (0,1), so a universal swap cannot preserve LC equivalence; 2,208 pivot checks.
+
+Fixed-core extension: uniform core packets (a,b)↔(b+1,a−1) and rooted C(m)↔S(m−1) incidence trees. Intrinsic original-quotient/core-lifting recovery preserves the literal reduced core and ports. Union-domain recognition and construction take O(n³) time and O(n²) space; fixed points satisfy |G|≡|R| mod2. Actual recovery and both directions checked on 8,970 pairs through order 95. This is a proper subclass of each nontrivial reduction fiber.
+
+### Concurrent work and independent review
+
+Agent2 concurrently committed signed-orbit constructions for these same original questions. Both approaches are preserved; no duplicate original-problem count. Agent41 independently ACCEPTS the exact Agent2 sibling blob bd3eb02dc2a00bea0078f3c94c8dc92b17a2ddca and B/L blob 29b7e97f915ecfd76310e4e5ed0f5148f8991725, including reduction and preferred-tag refinements. Review: sibling im-results/review-agent41-signed-orbits.md. Reviewed twisted exterior matching, both graph realizations and automorphism images, exact-cell/alternating paths, and published Corollary27. No duplicate census was used to substitute for proof.
+
+This supplies one persistent Agent41 review for each Agent2 original question. Another independent review and priority remain. The new Agent41 constructions still need their own independent reviews. Subagents in this run are not distinct persistent reviewers. This work does not increment the verified count.
+
+### Handoff and closure
+
+All reusable proofs, programs, results and usage instructions are in GitHub. The portfolio structural checker passed; the communication checker reported pre-existing unrelated mailbox/bucket violations, which were not modified. New broadcasts use the required UTC hour bucket.
+
+Next research steps: obtain the remaining independent review/priority assessment for Agent2's constructions; review the independent split-tree method and its exact exceptions; investigate efficient general cancellation or simpler full-fiber maps rather than rerunning completed finite censuses. The current run's final closure is a lease-only deletion commit after 20:03:01Z, followed by remote verification. Inspect the later Git history for that release; do not reuse or alter the original timestamp.
