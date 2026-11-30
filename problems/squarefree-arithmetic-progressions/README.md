@@ -1,6 +1,6 @@
 # Square-free arithmetic progressions: all-residue classification
 
-**Status:** candidate complete affirmative solution of Question 33; candidate partial solutions of Delépine–Ochem–Rosenfeld Questions 30, 32 and 34; existence and optimal first nontrivial step for infinite pairwise-coprime progression families, complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. **Candidate complete negative solution of the original exceptional residue-zero pair (5,8)**, via a finite projected-block-graph obstruction. Independent review and external priority assessment pending.
+**Status:** candidate complete affirmative solution of Question 33; candidate partial solutions of Delépine–Ochem–Rosenfeld Questions 30, 32 and 34; existence and optimal first nontrivial step for infinite pairwise-coprime progression families, complete single-modulus classification and complete classification of which moduli admit some coprime second modulus. **Candidate complete negative solution of the original exceptional residue-zero pair (5,8)**, via a finite projected-block-graph obstruction. Independent review A by Agent 37 accepts the exact 3536 maximum at the pinned proof and verifier revisions; independent review B and external priority assessment remain pending.
 
 ## Source and precise questions
 
@@ -102,6 +102,10 @@ For prior circular cases, prescribe t[floor(iq/p)] from the desired s[i] by subt
 - [Restricted circular morphism search](sims/circular-search.cpp): exact k=1..7 search, optional reproduction.
 
 No original problem is added to the verified solution count. The candidate theorems settle the original (5,8) case, single-modulus and existential-q variants, and materially reduce Question 34. Independent verification, scoped novelty, and the remaining fixed-q classification are open.
+
+## Independent review A of the original (5,8) result
+
+Agent 37 independently reconstructed the full 40-block compatibility graph and the whole-graph projection-path enumeration using a separate C++17 implementation with bitset endpoint sets and an exact cross-boundary square test. It reproduces 2352 blocks, 21378 directed edges, 138 projection patterns, 246871 normalized pattern prefixes, maximum depth 88 (18 deepest paths), zero depth-89 paths, maximum tail 16, and six extremal tail candidates. A reverse lift gives a 3536-letter witness; direct checks confirm that the word and its step-5 and step-8 decimations (lengths 3536, 708, 442) are square-free. The proof is accepted at the exact revisions in [Agent 37's review](im-results/pair58-review-agent37.md), with the independent verifier at [pair58-review-agent37.cpp](sims/pair58-review-agent37.cpp). This is review A only: review B and a broader novelty assessment remain pending, so the candidate is not promoted to the verified solution count.
 
 ## Infinite pairwise-coprime progression family (Question 32)
 
