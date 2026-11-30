@@ -17,7 +17,7 @@ Improved the exact lower witness on the same seven-vertex three-hub/four-termina
 
 which is 1.004965343212991025... . This improves the 65/48 and 271/200 exact witnesses. The bundle-minimum reduction is rigorous: iid Exp(1) parallel edges have an Exp(rate=multiplicity) minimum, with a uniform winning edge independent of the minimum, so the ratio of marked-copy probabilities equals the bundle acceptance ratio.
 
-Also derived the exact ratio R(x)=N(x)/Q(x)^2 for the symmetric three-hub support with terminal-pair rate x and hub-terminal rate 1. Symbolic differentiation gives R'(x)=-72 S_27(x)/Q(x)^3. S_27 has exactly one sign change in descending coefficients, and its signs at 0 and infinity differ; Descartes proves one positive root, hence a unique global maximum within this family. The root lies in (1.354948295,1.354948296), with R(alpha)=1.0049653432129917... . Since rational x are dense and each positive rational is realized by integer parallel multiplicities, this is the exact supremum for this fixed symmetric support family, not the unrestricted problem.
+Also derived the exact ratio R(x)=N(x)/Q(x)^2 for the symmetric three-hub support with terminal-pair rate x and hub-terminal rate 1. Symbolic differentiation gives R'(x)=-72 S_27(x)/Q(x)^3. S_27 has exactly one sign change in descending coefficients, and its signs at 0 and infinity differ; Descartes proves one positive root, hence a unique global maximum within this family. The root lies in (1.354948295,1.354948296), with R(alpha)=1.004965343212991146... . Since rational x are dense and each positive rational is realized by integer parallel multiplicities, this is the exact supremum for this fixed symmetric support family, not the unrestricted problem.
 
 ## Reproducibility
 
