@@ -1,6 +1,6 @@
-# Exact scramble numbers of J(6,3), J(7,3), J(8,3) and two gonalities
+# Exact scramble numbers and screewidths of J(6,3) through J(9,3), and two gonalities
 
-Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle three finite scramble instances and two gonality instances only; no general Johnson scramble formula or original-problem count is claimed.
+Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle four finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
 
 ## Theorems
 
@@ -8,10 +8,11 @@ For the Johnson graphs on 3-subsets,
 \[
 \operatorname{sn}(J(6,3))=\operatorname{gon}(J(6,3))=16,\qquad
 \operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28,\qquad
-\operatorname{sn}(J(8,3))=44.
+\operatorname{sn}(J(8,3))=44,\qquad
+\operatorname{sn}(J(9,3))=66.
 \]
 
-The proofs are self-contained. The finite configurations used for the upper bounds are explicitly listed below.
+Furthermore, screewidth equals scramble number in all four instances. The first three scramble proofs are analytic; the fourth uses a small exact pair-mask search with an explicit recurrence and reproducible Python checker. The finite configurations used for the upper bounds are explicitly listed below.
 
 ## 1. The value for J(6,3)
 
@@ -275,6 +276,47 @@ The induced subgraph is the disjoint union of four connected components of order
 
 If a scramble had order at least 45, it could contain no egg of order one, two, or three. Their edge boundaries are respectively 15, 28, and at most 41 (a connected three-vertex set has at least two internal edges, and its boundary is 45-2e). Since each such egg has fewer than 45 vertices, it cannot hit all eggs; another egg would be disjoint, and the egg's own boundary would separate the two eggs below order 45. Hence every egg would have at least four vertices, and H would hit every egg, contradicting a hitting number of at least 45. Therefore sn(J(8,3))<=44, completing the exact determination.
 
+## 6. Exact scramble and screewidth of J(9,3)
+
+Let N=84 and d=18. We prove sn(J(9,3))=scw(J(9,3))=66.
+
+For an upper-bound witness, the following seven connected components have mutually disjoint pair-supports (all notation as before):
+
+    012 013 023 123
+    278
+    047
+    245 246
+    148 348
+    056 058 068 568
+    157 167 357 367
+
+The component sizes are 4,1,1,2,2,4,4; their internal edge counts are 6,0,0,1,1,6,4, so their boundary sizes are 60,18,18,34,34,60,64. Their union F has size 18. Its complement of size 66 can be the central bag of a star tree-cut decomposition, with each component of F a leaf bag. All node adhesions vanish (no edges between leaf bags), and link adhesions are the displayed cuts. The width is 66. Thus scw<=66 and sn<=66 by Cenek et al., *Scramble number and tree-cut decompositions*, arXiv:2209.01459, Theorem 1.1.
+
+For the lower bound use eggs comprising all connected sets of size at least five, together with all connected four-vertex sets with exactly three internal edges. Every separating cut has size >=66. Indeed its smaller side has at least four vertices; if exactly four, it must itself be an eligible four-vertex egg with boundary 72-6=66. For sizes 5 through 14, the elementary bound s(19-s)>=70 applies; from 15 through 42, the spectral bound 9s(1-s/84)>=9*15*(1-15/84)>66 applies.
+
+A set avoiding every egg therefore has all components of order at most four, with every order-four component having at least four internal edges. We prove no such set has 19 or more vertices using the following exact finite argument.
+
+For a connected family of at most four triples, let its pair-mask consist of every 2-subset contained in at least one triple. Components have disjoint masks. A component of size s costs at least 2s distinct pairs, except a full tetrahedral component consisting of the four triples on a four-point set (size four, six pairs). For s<=3 this follows from Section 5. For s=4, if the number of excess incidences is at least five, there must be at least five adjacency edges. If exactly five edges, their diamond has two triangles sharing an edge: if neither triangle is a common-pair triangle, both must be tetrahedral triangles on the same four points, giving all six adjacency edges, contradiction. If a pair occurs in at least three triples, the adjacency edge count overcounts excess incidences by at least one, so excess<=4 in the five-edge case. If all six edges occur, the four triples either share a common pair or are the four triples on four points: start with abc, abd; any other triple adjacent to both either contains ab or is acd or bcd, and mixing a new abx with a non-ab triple cannot make a clique. In the common-pair case excess=3, and in the full tetrahedral case excess=6. This proves the claimed mask cost.
+
+There must be at least one full tetrahedral component if the total size is >=19, because otherwise the cost is >=38>36. There can be at most three: their four-point supports intersect pairwise in at most one point, and four supports would have union of size at least 16-6=10. Up to permutation of the nine points, the possible collections of full tetrahedra have exactly the following representatives:
+
+    0123
+    0123,4567
+    0123,0456
+    0123,0456,1478
+
+For two supports the intersection size is 0 or 1. For three supports, inclusion-exclusion forces all pairwise intersections to be distinct singletons and the union to be all nine points, giving the last representative. For h fixed full tetrahedra, remove their 6h pairs and seek at least 19-4h additional triples in non-full-tetrahedral components. The remaining pair budget is 36-6h, and every remaining component has cost at least twice its size.
+
+The exact recurrence is as follows. Generate all connected sets of one to four triples by starting with singleton triples and repeatedly adjoining any neighboring triple, retaining each sorted set once. Discard size-four sets with fewer than four adjacency edges and discard full tetrahedra. For each distinct pair-mask M retain a component of maximum size w(M): replacing another component on the identical pair-mask by this one cannot affect any other component. Let R be the unused-pair mask and t the remaining target size. A state (R,t) is feasible if t<=0, impossible if |R|<2t. Otherwise choose any pair e in R. A solution either leaves e unused, reducing to (R-{e},t), or uses a component with e in M subset R, reducing to (R-M,t-w(M)). It is sound to consider only masks with |M|-2w(M)<=|R|-2t, and to omit the unused branch if |R|=2t. The checker chooses the pair with fewest eligible masks to accelerate this exact recurrence and memoizes states.
+
+The retained masks, grouped by (component size, pair cost), have counts (1,3):84; (2,5):756; (3,6):126; (3,7):8820; (4,8):5670; (4,9):31500. The four anchor cases return infeasible, with respectively 1348, 344, 773, 5 visited memo states (diagnostic counts, not mathematical premises). Every eligible branch is searched. Thus the maximum egg-free size is exactly 18 by the explicit witness, so hitting number is 84-18=66. Both parts of the scramble order are >=66, proving the result.
+
+The attached standalone exact checker [j93-threshold-agent40.py](../sims/j93-threshold-agent40.py) implements the recurrence using integer masks, checks the explicit witness, and makes no floating-point or solver-optimality assumption. Independent replay is requested; the proof is computational only for the four small pair-mask infeasibility cases.
+
+## 7. Exact screewidth of J(6,3), J(7,3), and J(8,3)
+
+The same star construction gives scw=sn in the earlier finite cases. For J(6,3) and J(7,3), take the displayed independent families of sizes 4 and 7 respectively as singleton leaf bags; the central bags have sizes 16 and 28, and the respective link adhesions 9 and 12 are smaller. For J(8,3), take the four displayed three-vertex components as leaf bags. Their boundary sizes are at most 41 and the central bag has size 44. Hence scw<=sn in each case, and the general sn<=scw inequality gives equality.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
@@ -283,4 +325,4 @@ The Johnson-graph eigenvalue formula used in both cut estimates is standard. One
 
 The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-These are three finite scramble instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
+These are four finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
