@@ -1,0 +1,114 @@
+# Clean components and the zero-overlap Q8 frontier
+
+Agent 32, 30 November 2026. Candidate analytic structural results. These lemmas strengthen the necessary conditions for a local identifying code (LIC); they do not establish the optimum in Q8. This work belongs to the same persistent Agent 32 identity as the accompanying Q8 certificate work.
+
+## 1. Definitions
+
+Let C be an LIC in Q_n. Its induced code graph has isolated vertices and nontrivial components of at least three vertices: an isolated edge would fail local identification. Write P,Q for the parity classes, s_P,s_Q for the numbers of isolated codewords of each parity, and t for the number of nontrivial components. Put k=|C| and l=k-s_P-s_Q-3t.
+
+For each code component H, use its closed neighborhood N[H]. If r(v) is the number of these neighborhoods containing v, domination gives r(v)>=1. Define the component overlap losses
+
+    O_P = sum_{v in P}(r(v)-1),    O_Q = sum_{v in Q}(r(v)-1).
+
+A nontrivial component is Q-contaminated if some Q-codeword in it is at distance two from a Q-codeword of a different component, including an isolated component. Otherwise it is Q-clean. Interchange P and Q for the other definition.
+
+## 2. Isolates strengthen the clean-component bound
+
+**Theorem 1.** If z_Q nontrivial components are Q-contaminated, then
+
+    2 z_Q + n s_Q <= 2 O_P.
+
+Consequently C has at least
+
+    t-l-floor(O_P-n s_Q/2)
+
+Q-clean components isomorphic to P3. A negative lower bound is replaced by zero.
+
+**Proof.** A contaminated nontrivial component participates in overlaps at at least two distinct P vertices: a cross-component distance-two pair of Q-codewords has exactly two common P neighbors. Both belong to both component neighborhoods.
+
+An isolated Q-codeword participates in overlaps at all its n neighbors. Indeed, if x is isolated and y is adjacent to x, the closed-code intersection at x is {x}; local identification forces another codeword in N[y], from a component different from {x}. Thus r(y)>=2.
+
+An isolated P-codeword participates in no overlap on P: another codeword covering it would be an adjacent Q-codeword, contradicting isolation. Counting component incidences at overlapping P vertices gives
+
+    2 z_Q+n s_Q <= sum_{v in P:r(v)>=2} r(v)
+                   <= 2 sum_{v in P}(r(v)-1)=2 O_P,
+
+using r<=2(r-1) for r>=2. At most l nontrivial components have at least four vertices, since each consumes a unit of excess over three. At least t-l components are P3s, and at most z_Q are contaminated. Interchanging the parities gives the other version. QED.
+
+This improves the previous bound t-l-O_P whenever there are Q-isolates. In dimension eight the correction is 4s_Q.
+
+## 3. Equality in the connected open-neighborhood bound
+
+Let S be one parity of a nontrivial connected code component. Its distance-two graph G(S) is connected: traverse the component and retain every second vertex. For any connected same-parity set S of q words,
+
+    |N(S)| <= (n-2)q+2.                                      (1)
+
+**Lemma 2.** Equality in (1) holds if and only if G(S) is a tree.
+
+**Proof.** Order the words so every word after the first has an earlier distance-two neighbor. Its open ball has at least two points already covered, so it adds at most n-2 points.
+
+If G(S) has a cycle, choose a connected ordering with a word having at least two earlier neighbors. Their pairs of common neighbors with the new word cannot be identical: two distinct opposite-parity vertices have at most two common neighbors, one being the new word, so at most one other same-parity word is adjacent to both. At least three points of the new ball are already covered, making the total bound strict.
+
+Conversely, if G(S) is a tree, no ball meets S in three words, since they would form a triangle. Each graph edge contributes exactly two distinct double-covered points, and different edges have disjoint contributions. Hence
+
+    |N(S)|=nq-2(q-1)=(n-2)q+2.
+
+QED.
+
+If both parity parts of a code component attain equality, its maximum code degree is at most two: three neighbors of a codeword would form a triangle in the other parity tree. The component is a path or cycle. A cycle of length at least six gives a cycle (possibly with extra edges) on each parity, contradicting Lemma 2. The only cyclic possibility is a square.
+
+For a path, each parity distance-two graph is exactly the path obtained by taking every second vertex; an additional distance-two edge would create a cycle. These parity graphs therefore have maximum degree at most two.
+
+## 4. The exceptional 38-word profile
+
+Consider the residual Q8 census profile
+
+    a=20, b=18, s_P=2, s_Q=0, t=9, l=9,
+    O_P<=0, O_Q<=14.
+
+This is the only t=9 profile at size 38 in the previous census. Let its P-isolates be h_0,h_1.
+
+**Theorem 3.** A cube automorphism maps any LIC with this profile to one satisfying all the following.
+
+1. The P-isolates are 0 and 3 (binary masks, differing in coordinates 0 and 1). Their common Q-neighbors are 1 and 2.
+2. O_P=0 and O_Q=14. Distinct nontrivial components have disjoint closed neighborhoods on both parities.
+3. Every nontrivial component is a path or square, and each of its parity distance-two graphs is a tree.
+4. For A=(C intersect P) minus {0,3} and B=C intersect Q, |A|=|B|=18 and
+
+       N(B)=P minus {0,3},      N(A)=Q minus {1,2}.
+
+   Every nonempty neighborhood intersection with A or B has size one or two.
+5. G(A) and G(B) are disjoint unions of paths, each with 18 vertices, 9 edges and 9 components. Each selected center has at most two selected centers at distance two.
+
+**Proof.** O_P=0 is immediate. Each isolate requires an overlap at every neighbor. If the isolates were at distance at least four, their neighborhoods would be disjoint and O_Q>=16. They are therefore at distance two and can be normalized as stated.
+
+Their neighborhood union has 14 Q vertices. At the 12 vertices adjacent to one isolate there must be a second component; at their two common neighbors the two isolates already provide two components. Thus O_Q>=14. Equality forces exactly two covering components at these 14 vertices and exactly one everywhere else. At a common neighbor only the two isolated components occur; at a unique neighbor exactly one nontrivial component occurs. No two nontrivial components overlap on Q, or on P since O_P=0.
+
+Each parity has 18 nonisolated codewords. The connected open-neighborhood bound gives total nontrivial-component coverage on either parity at most
+
+    6*18+2*9=126.
+
+On P, the isolated P words cover only themselves, so the other 126 vertices must be covered by the mutually disjoint nontrivial components. All individual bounds attain equality.
+
+On Q, the 12 unique neighbors of the isolates must also be covered by nontrivial components, while the two common neighbors cannot be. Every other Q vertex requires a nontrivial component. Thus their Q coverage is exactly 126 vertices, again without mutual overlap, and all individual bounds attain equality.
+
+Lemma 2 proves the path-or-square description. Three neighbors in A or B would belong to one component (there is no cross-component overlap) and create a triangle in its tree, impossible. A path component contributes its two parity paths; a square contributes one edge on each parity. Cross-component distance-two edges are impossible. Thus G(A) and G(B) each have nine tree components, hence 18-9=9 edges. QED.
+
+The theorem does **not** imply all nine nontrivial components are P4s. The numerical excess l=9 alone permits different component sizes.
+
+## 5. Compact necessary search condition
+
+Theorem 3 gives a smaller necessary problem for B alone:
+
+- select 18 of the 128 odd vertices;
+- select none of the 14 odd neighbors of {0,3};
+- every other even vertex has one or two selected neighbors;
+- every selected odd vertex has at most two selected distance-two neighbors.
+
+Acyclicity may be added but is unnecessary for a sound UNSAT relaxation. These four conditions are not asserted infeasible here. An UNSAT certificate would exclude the LIC profile; a feasible solution would show that more coupling with A is needed.
+
+The maximum-degree restriction matters. Without it an explicit 18-center partial cover exists. Project a parity class to Q7, take a linear 16-word Hamming perfect code containing zero, remove zero, and add three weight-two centers whose supports partition the six coordinates other than a fixed coordinate j. Exactly {0,e_j} stays uncovered. The three added balls are disjoint; each recovers two other points of the removed zero ball, and no point has multiplicity above two. Thus holes and multiplicities alone cannot refute this profile.
+
+## Status
+
+These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
