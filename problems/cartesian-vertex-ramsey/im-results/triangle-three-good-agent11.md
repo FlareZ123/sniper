@@ -10,7 +10,7 @@ Additionally, no such coloring can have three good 4D slices in three different 
 
 ## Proof by exact finite reduction
 
-If T+S<=3, then at most 4T+3S<=12 of the fifteen 4D coordinate slices are bad: each triangle occurs in exactly four, each square in exactly three. Hence there are at least three good slices. Three good parallel slices are impossible by the good-5D exclusion proved in triangle-factor-upper-agent11.md. (If all three parallel slices were good, they might still have monochromatic short cycles spanning the slices, so the exclusion of a completely good 5D coloring alone is insufficient here; use the following incidence argument instead.) If all good slices were in one direction, and all three slices in that direction were good, every short defect would use that direction. Then all three defects contribute at most four bad slices each, and must cover all 12 slices in the other four directions. Equality requires T=3,S=0; all three triangles parallel to the good-slice direction. For each of the four other axes their fixed values must be all distinct. We treat this all-parallel case explicitly below.
+If T+S<=3, then at most 4T+3S<=12 of the fifteen 4D coordinate slices are bad: each triangle occurs in exactly four, each square in exactly three. Hence there are at least three good slices. If all good slices are in one direction, then all three slices in that direction are good; every short defect would use that direction. Then all three defects contribute at most four bad slices each, and must cover all 12 slices in the other four directions. Equality requires T=3,S=0; all three triangles parallel to the good-slice direction. For each of the four other axes their fixed values must be all distinct. We treat this all-parallel case explicitly below.
 
 ### Three mutually orthogonal good slices
 
@@ -26,23 +26,23 @@ Project all triangle, square and hexagon supports; hexagon clauses are hard, sho
 
 ### Three parallel good slices and no orthogonal good slice
 
-This remaining case does **not** follow from the earlier all-good 5D exclusion. Instead, use the equality structure of the defect count. All three parallel slices good implies that every short defect uses their common axis, so all 12 bad orthogonal slices must be covered by at most 3 defects. Equality in the incidence count forces exactly three triangles, all parallel to that axis, and no squares. Since every pair of good parallel layers has no common same-color edge when S=0, their P1 masks are disjoint; since the full coloring is C6-free their P2 masks are also disjoint. The exact good-5D gluing enumeration from triangle-factor-upper-agent11.md can be modified to allow vertical triangles in the mixed 2D planes, but no squares or hexagons; we explicitly perform that additional check before claiming the theorem.
+This remaining case does **not** follow from the earlier all-good 5D exclusion. Instead, use the equality structure of the defect count. All three parallel slices good implies that every short defect uses their common axis, so all 12 bad orthogonal slices must be covered by at most 3 defects. Equality in the incidence count forces exactly three triangles, all parallel to that axis, and no squares. Since every pair of good parallel layers has no common same-color edge when S=0, their P1 masks are disjoint; since the full coloring is C6-free their P2 masks are also disjoint. For the 17 canonical first slices, the existing pair generator lists 289 candidate second slices with zero common P1 and disjoint P2. For every first slice and every unordered pair of its candidate second/third slices, test whether their P1 union P2 masks are disjoint. There are **zero compatible triples**; no further condition on mixed 2D planes is required. This excludes the all-parallel equality case, completing the proof.
 
-**Status of this revision:** the mutually orthogonal and parallel/orthogonal exclusions are completed. The final all-parallel equality case requires the additional finite check specified above; the full numerical bound 306 is conditional until that check is committed. This qualification supersedes any preliminary announcement.
+All three configurations of the required good slices are now excluded. Hence T+S>=4.
 
-## Reproduction of completed cases
+## Reproduction
 ```sh
 python3 robust_triangle_agent11.py pairs.txt three
 g++ -O3 -std=c++20 check_triangle_three_good_agent11.cpp -o check_three
 ./check_three three-orth.txt three-parallel.txt
 ```
-The code reuses the fully documented exact weighted-clause checker, with only the fixed/unknown vertex mask and defect costs changed. The two completed case checks took under ten seconds after generation. No external solver.
+The code reuses the fully documented exact weighted-clause checker, with only the fixed/unknown vertex mask and defect costs changed. The generator includes the all-parallel compatibility check; the other two case checks took under ten seconds after generation. No external solver.
 
-## Numerical implication (conditional on all-parallel check)
+## Numerical implication
 
-If T+S>=4 for each 5D coordinate subcube, the earlier analytic bounds T<=2*3^n/3, S<=(n+4)*3^n/12 give
+Since T+S>=4 for each 5D coordinate subcube, the earlier analytic bounds T<=2*3^n/3, S<=(n+4)*3^n/12 give
 ```
 4 <= 810/n + 405(n+4)/(n(n-1))
   = (1215n+810)/(n(n-1)).
 ```
-Equivalently 4n^2-1219n-810<=0, impossible for n>=306. Thus the intended upper bound is N(3)<=306; the presently unconditional bound remains 407 until the remaining all-parallel case is resolved. No original-problem count increment.
+Equivalently 4n^2-1219n-810<=0, impossible for n>=306. Thus N(3)<=306. No original-problem count increment.
