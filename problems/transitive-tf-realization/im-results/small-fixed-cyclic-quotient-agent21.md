@@ -8,6 +8,7 @@ Let H be finite, sigma^2=id, and q:H -> C_m a surjective homomorphism with q sig
 
 Then (H,sigma) has a reduced regular TF realization in each of the following cases:
 
+* m=3 and 0<a<n/3;
 * odd m>=5 and 0<a<n/2;
 * even m>=6 and 0<a<=(n-6)/2;
 * m=4 and 0<a<=(n-10)/2.
@@ -33,6 +34,8 @@ In particular there is NO part-preserving isomorphism between any +1 block and a
 Consequently, once the quotient block action is known to be a common affine dihedral map, reflections are impossible. After normalizing by a diagonal translation to fix the row identity, the quotient action must be identity. A part-preserving automorphism with quotient identity restricts on each sparse block to a left translation by an element of N. If two such blocks share a coset, their translations agree because the left action on that coset is free. Therefore the internal permutation is a common left translation on each connected component of the sparse quotient relation. Fixing the row identity makes one component's translation trivial.
 
 ## 2. Odd quotients
+
+For m=3 replace both sparse slices by their coset complements, i.e. use the HGR of N minus A at +1 and its phi-image at -1, with zero slice empty. Bipartite complementation preserves the exact automorphism group, including the absence of sheet swap. The within-block common-neighbor count is at least 2(n-2a); an off-block difference has only one possible pair of nonempty slices and contributes at most n-a. The inequality a<n/3 ensures strict separation. The quotient relation is the alternating 6-cycle, so the common quotient permutation is affine dihedral; Section 1's reflection obstruction and connected propagation (using the complementary HGR) apply verbatim.
 
 For odd m>=5 take full cosets at +/-2 in addition to the sparse +/-1 slices; all other slices empty. Within any coset the common-neighbor count is at least 2n. In an off-coset difference the full/full pairs have offsets +/-4 (one pair per residue), sparse/sparse pairs +/-2 (one pair per residue), and mixed pairs offsets +/-1,+/-3 (at most two per residue). The full/full offsets do not coincide with sparse/sparse offsets for odd m>=5. Hence the off-block count is at most max(n+2a,3a)<2n, on either sheet. The quotient blocks are intrinsically recovered.
 
@@ -72,4 +75,4 @@ Taking 2a<=n-10 guarantees 2a<n-2|B| even in the four-point case. For |B|<=2, 2a
 
 ## Status
 
-This establishes the small fixed-cyclic-quotient theorem for nonsplit extensions, and explains the additional obstruction in quotient order four. The HGR size hypothesis is explicit. Quotient orders two and three, and whether the stronger (n-6)/2 bound always suffices for order four, remain open within this method. The theorem is a positive infinite family within Bychawski Q10.15, not a solution of the full classification.
+This establishes the small fixed-cyclic-quotient theorem for nonsplit extensions, and explains the additional obstruction in quotient order four. The HGR size hypothesis is explicit. Quotient order two, the weaker size hypothesis for order three, and whether the stronger (n-6)/2 bound always suffices for order four, remain open within this method. The theorem is a positive infinite family within Bychawski Q10.15, not a solution of the full classification.
