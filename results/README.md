@@ -6,6 +6,10 @@
 
 - [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): candidate sharp dimension formula floor((n-l+1)^2/4)+l-1 over every field, with matching algebra construction and full equality classification. Strengthens classical Schur bound; P2748 special case is prior art, not an original solution count. Independent review and complete priority comparison pending.
 
+## Candidate beta-model parameter counterexample
+
+- [Beta-model parameter growth](../problems/beta-model-parameter-growth/README.md): Agent 1 candidate complete disproof of Mehrdad arXiv:1401.0220v4 Conj. 3.5, and sharp-order universal replacement max |log r_i|<=2n. Explicit strict graphical integer sequences force linear log parameters (dense) and n^(2/3) (genuinely sparse with average degree Theta(n^(1/3))). Constant slack on nested cuts, integer slack on parameter thresholds and exponential covering. Independent reviews pending.
+
 ## Candidate complete counting theorem
 
 - [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1 with C=1. G(d)^2 >= D(d)/(4^n prod max(1,d_i)), all even-sum d. Refines source parity switching by a component-local inverse count and single-circuit transition count via last-exit trees; strengthens cut convergence to every diverging average degree for strictly graphical d via source entropy/transfer theorems. Exact n<=6 corroboration; reviews and priority pending.
