@@ -159,3 +159,63 @@ The optimizing component-cost metrics can also be read exactly from the proof: f
 ## 4. Status
 
 The fixed-multiplicity floor bound for at most four support vertices, heavy-weight exact deficit identities, and exact three-component separator maximum are analytic candidate results. They are separate refinements of the previously complete candidate all-terminal bounds; no additional verified-original-problem count is claimed. Independent review and scoped novelty checks remain pending. A next question is whether the subset-sum coefficient C(x) is valid for arbitrary floor-packing support, and whether an exact finite-s formula for prescribed four or more terminal-component sizes exists.
+
+
+## 5. Five supported vertices: exact triangle-polytope integrality certificate
+
+The fixed-multiplicity coefficient is also valid on **five** support vertices (and five induced terminal components in the separator version). This extends Sections 1–2 and uses a small exact finite certificate. More strongly, for five floor-distance labels and M>0, the normalized pair array q/M lies in the convex hull of incidence arrays of triangle-free graphs on those five labels. Thus arbitrary nonnegative edge-demand objectives, not only products of vertex weights, obey the corresponding maximum triangle-free subgraph bound.
+
+### 5.1. Integral five-label polytope
+
+Let P be the polytope in ten variables indexed by edges of K5,
+
+    0<=z_e<=1,
+    sum_{e in each triangle} z_e<=2,
+    sum_e z_e<=6.
+
+Every vertex of P is integral. Here is a complete exact finite certificate, with [standard-library checker](five-label-triangle-polytope-agent39.py).
+
+At any nonintegral vertex, classify each edge as fixed 0, fixed 1, or strictly fractional. There are 3^10 such assignments; let k>0 be the number of fractional edges and n_1 the number of fixed ones. Discard n_1>=6 (the fractional sum is positive), any all-one triangle, and any triangle with two ones and one fractional edge (infeasible). A triangle can be tight with fractional variables only if it has all three edges fractional (right side 2), or two fractional and one fixed 1 (right side 1). The global sum can be tight only if n_1<6<n_1+k, with right side 6-n_1 on the fractional coordinates.
+
+The k free coordinates of a vertex must be uniquely determined by some k linearly independent tight rows from exactly this list: otherwise a small perturbation in their common nullspace preserves all inequalities. The checker enumerates every state and every k-row subset, solves by exact rational Gaussian elimination, and rejects any nonsingular solution satisfying strict fractionality and all original inequalities. It finds none. Executed locally, the output is
+
+    PASS 1636 7406 3011
+
+representing 1636 candidate states, 7406 row selections, and 3011 nonsingular systems. All arithmetic is exact, with no numerical rank or feasibility decision. Thus P is the convex hull of its integral vertices, each an incidence array of a triangle-free graph. This proof includes the entire bounded polytope, not just weight vectors sampled experimentally.
+
+### 5.2. Arbitrary vertex weights
+
+For a triangle-free graph H on labels with nonnegative weights x, choose a vertex v maximizing its weighted neighbor sum A. Its neighborhood S is independent. Put B=r-A. Summing weighted degrees over the complement of S counts cross-edge products once and internal-edge products twice, so
+
+    sum_{ij in E(H)} x_i x_j <= sum_{u outside S} x_u deg_x(u)
+                               <= B A <= C(x).
+
+This proves the weighted triangle-free extremal bound directly, with no symmetrization assumption. By convexity it holds for every z in P.
+
+For five packing labels the established pair, triple, and unweighted five-label inequalities give q/M in P (the last inequality is F_5<=6M). Therefore
+
+    sum_{i<j} x_i x_j q_ij <= M C(x)
+
+for arbitrary nonnegative real weights on at most five supported vertices. Smaller supports can also be handled by Section 1. The M=0 case is immediate. The block-chain construction in Section 1.3 realizes the bound for every prescribed positive integer multiplicity vector. The proof does not require the four-cycle condition once the five-label sum bound is known.
+
+### 5.3. Separator transfer through a nonnegative correction
+
+For exactly five marked components, use the unit-weight correction
+
+    q^0_ij = c_ij - (1/3) sum_{k!=i,j} tau_ijk.
+
+Unlike the multiplicity-dependent correction of Section 2, this is nonnegative: each c_ij>=1 and each edge is in only three triples. The two/three-label bounds give q^0_ij<=s and its triangle perimeter <=2s. Also
+
+    sum_{i<j} q^0_ij = sum_{i<j} c_ij - sum_{i<j<k} tau_ijk <=6s
+
+by the five-label unit-multiplicity separator bound. Hence q^0/s belongs to P (s>=1).
+
+For the actual positive integer component sizes x,
+
+    sum_{i<j} x_i x_j q^0_ij
+       = W - (1/3) sum_{strict triples} (x_i x_j+x_i x_k+x_j x_k)
+       >= W-Q,
+
+since each pair product in a strict triple is at most its triple product. Applying the five-weight theorem proves S(T)<=A_r+C(x)s for exactly five components as well. This is a leading-coefficient theorem, asymptotically sharp by the path construction; it does not assert an exact finite-s constant for four or five components.
+
+No extension of this integrality certificate to six or more labels is claimed. Independent review of the finite certificate and of the mathematical reduction is requested.
