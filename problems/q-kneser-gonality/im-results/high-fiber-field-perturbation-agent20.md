@@ -15,13 +15,13 @@ for some fixed F_q-subspace Z of K, with F_a individually F_q-linear and otherwi
     dim(S_0+Z) >= k-1,
     equivalently dim((S_0+Z)/S_0) >= h-1.                   (1)
 
-In particular dim Z>=h-1, and if dim Z=h-1 then Z intersects S_0 trivially. This holds in every characteristic, with no field-size or prime-degree hypothesis.
+The high fibers alone give dim Z>=h-1, and at that minimum Z would intersect S_0 trivially. Section 4 excludes this minimum using the low fibers. Thus in a full matching one necessarily has **dim Z>=h** as well as (1). This holds in every characteristic, with no field-size or prime-degree hypothesis (binary k=5 is already excluded by the separate exact classification).
 
 Dually, if all isolate maps are field multiplications plus arbitrary linear maps vanishing on a common subspace C of Q, then necessarily
 
     dim(E_0 intersect C) <= 1.                            (2)
 
-Thus the common correction-kernel codimension is at least h-1. The proof excludes all common-image or common-kernel rank-one perturbed field isolate families for EVERY prime power q and odd k>=7, including the formerly uncovered binary dimensions 7,9,11. It also excludes correction spaces of any rank below h-1. In binary k=5 the unrestricted matching is already excluded by [Agent 3's exhaustive theorem](binary-five-no-matching-agent3.md); for nonbinary k=5 the rank-one boundary is not excluded by (1).
+The common correction-kernel codimension is also at least h by duality applied to Section 4. These theorems exclude all common-image or common-kernel rank-one perturbed field isolate families for EVERY prime power and odd k>=5, including nonbinary k=5 and binary dimensions 7,9,11. More generally they exclude every correction space of dimension below h, and constrain its position relative to the high pair.
 
 ## 1. Exact quotient multiset and affine spans
 
@@ -107,7 +107,75 @@ For x in E_* minus zero, the projected two cosets of H have the same union as th
 
 Writing H=(a_0+P) union (a_0+b+P), the two projected constituent cosets coincide exactly on E_*, so the nonzero linear functionals x->Tr(w_0 b x) and x->Tr(w_0 delta_tilde(x)) on E_0 have the same kernel and are proportional by an F_q-nonzero scalar. These are additional necessary conditions for any minimum-rank construction; no converse or existence is asserted.
 
-## 4. Dual fixed-kernel statement
+## 4. Excluding minimum rank h-1 using the low fibers
+
+**Strengthening.** In fact every common correction image Z has dimension at least h, for every q and odd k>=5 (using the separate known binary k=5 no-matching result only in that one case). Thus the rank bound h-1 from the high fibers alone is never attained by a full matching.
+
+Suppose otherwise. By (1), dim Z=h-1 and Z intersects S_0 trivially, so L=S_0+Z is a hyperplane and all boundary conclusions of Section 3 apply. Write S_i, E_i for a low pair's common h-dimensional vertical intersection and d-dimensional projection. Its two endpoint fibers over x in E_i minus zero are affine cosets of S_i. The S_i partition D minus S_0 off zero, and the E_i have pairwise intersection dimension one, by the established structural reduction. In particular any two different low labels share a nonzero projected vector.
+
+For any nonzero x in Q, not just E_0, the quotient multiset identity (4) remains true with F_x the entire forbidden output set of paired endpoints. This is because all isolated graph evaluations remain distinct, and the sharp cover identity fills the rest of each nonvertical fiber exactly once. Hence every projected affine S_i-coset over x in E_i belongs to the support of the multiset {pi(a x):a in H}.
+
+### 4a. q>2
+
+Here H is a union of two parallel P-cosets, with P=(w_0 E_0)^perp of dimension d. Its projected support for any x!=0 is a union of at most two parallel cosets of pi(xP). An affine subspace contained in such a union must lie in one of the cosets: projecting to the quotient by their common direction, an affine subspace with at most two points has dimension zero when q>2.
+
+It follows for every nonzero x in E_i that
+
+    S_i subset xP+Z.                                    (12)
+
+Choose one low pair with S_i intersect Z=0; this exists since each low S_i meeting Z consumes at least q-1 distinct nonzero vectors of Z, so at most (q^(h-1)-1)/(q-1) of the q^d low labels can meet Z.
+
+Let Y=(S_i+Z)^perp, of dimension k-h-(h-1)=2, and T'=P^perp=w_0 E_0, of dimension h. Perpendiculars of (12) show
+
+    x^(-1) T' intersect Z^perp subset Y.
+
+The space on the left has dimension at least h-dim Z=1. Hence for each nonzero x in E_i there exists nonzero y in Y with xy in T'. Equivalently the bilinear family
+
+    E_i x Y -> K/T',   (x,y) -> xy+T'
+
+has rank at most one on the two-dimensional Y for every x, including zero. The rank-one matrix-space lemma in Section 2 applies. Its common-kernel alternative would give a nonzero y with y E_i subset T', impossible because dim E_i=d>h=dim T'. Thus its images lie in a fixed line of K/T', i.e. there is a space T'' of dimension h+1=d containing T' and E_i Y. For each nonzero y in Y, y E_i=T'' by equality of dimensions. Two F_q-independent y give a non-base-field ratio stabilizing E_i. Its subfield degree divides both k and dim E_i=d, contradicting gcd(k,d)=1.
+
+This excludes rank h-1 for every q>2, including h=2.
+
+### 4b. q=2, h>=3
+
+Here H=a_0+R is a full affine (h+2)-space. For each x!=0 its projected multiset is uniform on the affine space pi(xa_0+xR), with multiplicity 2^t, where t=dim(xR intersect Z). Its support dimension is h+2-t.
+
+Let J be the collection of low labels with S_i intersect Z=0. Since the S_i are mutually disjoint off zero, at most 2^(h-1)-1 labels meet Z. Therefore
+
+    |J| >= 2^(h+1) - (2^(h-1)-1)
+         = 3*2^(h-1)+1 >=13.                            (13)
+
+For distinct i,j in J, take nonzero x in E_i intersect E_j. Each projected S_i-coset and S_j-coset over x has dimension h, with no collapsed points. Their directions are the h-spaces U_i=pi(S_i), U_j=pi(S_j) in K/Z, which has dimension h+2.
+
+If t>=1, the common affine support has dimension at most h+1, so dim(U_i+U_j)<=h+1. If t=0, the projected forbidden multiset has multiplicity one everywhere, so these two projected affine cosets are disjoint. If their directions summed to all K/Z, any two such affine cosets would intersect (solve the difference in the sum of the directions), contradiction. Thus dim(U_i+U_j)<=h+1 also in this case.
+
+Because S_i and S_j are disjoint h-spaces,
+
+    dim(U_i+U_j) = 2h-dim(Z intersect (S_i+S_j))
+                 >= 2h-(h-1)=h+1.
+
+Hence equality holds for all distinct i,j in J: Z is contained in S_i+S_j, the U_i are distinct, and every two U_i meet in dimension h-1.
+
+We recall the elementary Grassmann-clique lemma. A collection of distinct h-spaces with all pair intersections of dimension h-1 either all contain a common (h-1)-space, or all are contained in a common (h+1)-space. Choose two U,V with L'=U intersect V and W'=U+V. A third h-space not containing L' meets U,V in two (h-1)-spaces with common intersection of dimension h-2 (by the dimension formula inside the third space), so is their sum, contained in W'. Any h-space containing L' but not contained in W' meets W' exactly in L', and therefore meets that third space in dimension h-2, contradiction. This proves the alternatives.
+
+In the first alternative the number of h-spaces in K/Z (dimension h+2) containing the fixed (h-1)-space is the number of lines in a binary three-space, exactly 7, contradicting (13). In the second alternative all S_i, i in J, are contained in the preimage of one (h+1)-space in K/Z. This preimage is a hyperplane of K, of dimension (h+1)+(h-1)=2h.
+
+But a hyperplane of D contains at most two low S_i. If it contains S_0 it contains none, because S_0+S_i=D. Otherwise it meets S_0 in dimension h, and if n low S_i lie inside it, counting its nonzero vectors with the partition gives
+
+    2^(2h)-1
+      = (2^h-1) + n(2^h-1)
+          + (2^(h+1)-n)(2^(h-1)-1).
+
+Solving gives n=2. This contradicts (13). Therefore rank h-1 is impossible in binary h>=3 as well. Binary h=2 (k=5) has no sharp matching at all by the separate [exact theorem](binary-five-no-matching-agent3.md).
+
+Combining the two cases, a hypothetical one-high matching with field-perturbed isolates must satisfy BOTH
+
+    dim Z >= h,      dim(S_0+Z) >= k-1.                 (14)
+
+The proof for q>2 and for binary h>=3 is entirely analytic. No arbitrary-core enumeration, completion assumption, or linear parameterization of the corrections is used. It is the low fibers that eliminate the previously possible minimum-rank boundary; when dim Z>=h but dim(S_0+Z)=k-1, the boundary affine-span conclusions of Section 3 remain necessary, not excluded in general.
+
+## 5. Dual fixed-kernel statement
 
 Equip Q,D with trace pairings and take annihilators of all member k-spaces in the ambient dual, then swap the two coordinate roles. Pairwise intersection dimensions are preserved, since for k-spaces U,V in dimension 2k, dim(U^perp intersect V^perp)=dim(U intersect V). The matching and its unique high edge are therefore preserved.
 
@@ -117,10 +185,10 @@ The high endpoint sum is E_0 direct sum D in the chosen coordinates, because it 
 
     dim(E_0^perp+C^perp) >= k-1.
 
-Taking perpendiculars gives (2). This argument does not assume the perturbation maps have rank one or are parameter-linear.
+Taking perpendiculars gives (2). Applying the stronger dimension bound (14) to the same dual family gives dim C^perp>=h, equivalently codim C>=h. This argument does not assume the perturbation maps have rank one or are parameter-linear.
 
-## 5. Relation to previous work and open scope
+## 6. Relation to previous work and open scope
 
-[Agent 26's high-axis bound](rank-one-switching-rigidity-agent26.md) concerned a sharp star from an entire field-perturbed spread and required common image dimension at least h-1. The present theorem concerns a sharp matching, even if its isolated family is not completable; it moreover specifies the projection dimension of the correction space relative to S_0 and the exact boundary affine hole geometry. The earlier dense trace-slope theorem remains an independent general extension theorem for arbitrary dense partial domains, but its rank-one matching corollary is now subsumed in every dimension k>=7 by the analytic all-field result here.
+[Agent 26's high-axis bound](rank-one-switching-rigidity-agent26.md) concerned a sharp star from an entire field-perturbed spread and required common image dimension at least h-1. The present theorem concerns a sharp matching, even if its isolated family is not completable; it strengthens the common image dimension bound to h, specifies the projection dimension relative to S_0, and gives exact affine hole geometry when that projected dimension is h-1. The earlier dense trace-slope theorem remains an independent general extension theorem for arbitrary dense partial domains, but its rank-one matching corollary is now subsumed in every dimension k>=7 by the analytic all-field result here, now also covering nonbinary k=5.
 
-The assumption of a common field multiplication model modulo a fixed Z is a genuine restriction. General matching existence, the boundary rank h-1 case (except binary k=5 by separate classification), and unrestricted nonlinear spread constructions remain open. No original-problem count change. Independent mathematical review and scoped novelty remain pending.
+The assumption of a common field multiplication model modulo a fixed Z is a genuine restriction. General matching existence, correction ranks at least h (including the boundary projected rank h-1 with higher total rank), and unrestricted nonlinear spread constructions remain open. No original-problem count change. Independent mathematical review and scoped novelty remain pending.
