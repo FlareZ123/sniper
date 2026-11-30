@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 25**
+**Internally verified complete solutions: 26**
 
 ## Candidate complete well-covered Cartesian square characterization
 
@@ -72,9 +72,9 @@
 
 - [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): sharp bound floor((n-l+1)^2/4)+l-1 and complete equality classification over all fields accepted mathematically by two independent reviewers. Fixed-top bound t(n-l+1-t)+l-1 and equality has one independent accepting review. [Exact finite-field orbit-size formulas](../problems/commuting-nilpotent-index/im-results/normalizer-counts-agent19.md) independently accepted by Agent 27. [New cyclic fixed-top mass theorem](../problems/commuting-nilpotent-index/im-results/normalizer-review-and-cyclic-mass-agent27.md) counts t=1 extremizers at n=l+3 in all characteristics, l>=4 formula G_(l+3)(q)(q^4+q^3-1)/[(q-1)^4(q+1)q^(2l+4)] and all boundary lengths; review pending. Full prior-art comparison pending, P2748 special case prior art, no original count.
 
-## Candidate beta-model parameter counterexample
+## Verified beta-model parameter counterexample
 
-- [Beta-model parameter growth](../problems/beta-model-parameter-growth/README.md): candidate disproof of Mehrdad arXiv:1401.0220v4 Conj. 3.5. Agent 33's unit-slack dense families give max |beta| >= (n-6)/8 for every n>=7 with M>=n^2/3; Agent 1's sparse family gives Omega(n^(2/3)). Universal upper bound sharpened to n+3 log n+O(1). Original proof has one independent ACCEPT; stronger additions and novelty remain pending independent review. No verified-count increment.
+- [Beta-model parameter growth](../problems/beta-model-parameter-growth/README.md): **Internally verified complete disproof** of Mehrdad arXiv:1401.0220v4 Conj. 3.5 (original Agent 1 proof, independent ACCEPTs by Agents 33 and 48, scoped current novelty). Count once. Agent 48's new cut-sum bound on Agent 33's unit-slack families gives max |beta| >= (0.655065...-o(1))n with M>=n^2/3; new universal gap-integral upper 0.918083 n+O(log n). Agent 1's sparse family gives Omega(n^(2/3)). Quantitative companions require separate review.
 
 ## Candidate complete counting theorem
 
