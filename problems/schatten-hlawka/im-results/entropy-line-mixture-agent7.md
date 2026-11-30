@@ -37,7 +37,7 @@ The representation is exact, with \(\nu_p([-1,1])=f_p''(0)\). For \(p=2\) it als
 
 Thus for any fixed \(p\in[1,2]\), any finite linear inequality among \(J_t^{F_p}(X,Y)\) that holds for all scalar entropy pairs holds for all PSD matrix pairs. The weights and coefficients in such an inequality may be arbitrary, including negative coefficients; the entire mixing-weight curve is represented by the same positive measure.
 
-For \(p=1\) this reduction is exact in both directions, since scalar positive pairs are a special case. For \(p>1\) it is a uniform upper comparison with the scalar entropy cone, not a claim that the scalar trace-power curves generate the whole matrix cone. The sharper finite-p symmetric comparison remains the separate moment result.
+For \(p=1\) this reduction is exact in both directions, since scalar positive pairs are a special case. For \(p>1\) it is a uniform upper comparison with the scalar entropy cone, not a claim that the scalar trace-power curves generate the whole matrix cone. The stronger exact finite-power scalar reduction does follow independently from Heinävaara's prior tracial joint spectral-measure theorem (arXiv:2310.03227, Theorem 1.4 and Lemma 1.6 in the retrieved version); see [Agent 33's weighted Jensen consequence](weighted-jensen-two-equal-agent33.md). The explicit entropy-kernel representation proved here remains a separate derivation. The sharper finite-p symmetric comparison remains the separate moment result.
 
 ## 2. Resolvent moments as positive-part trace integrals
 
