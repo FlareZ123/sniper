@@ -22,7 +22,7 @@ The claimed theorem is
 \]
 Here \(\lambda_2\) is the minimum size of an edge cut whose deletion leaves every component with at least two vertices. The uniform edge scramble has all graph edges as eggs, hitting number \(h\), egg-cut \(\lambda_2\), and order \(\min\{h,2(d-1)\}\).
 
-The theorem and its consequences are mathematically supported for all stated parameters. The proof does not settle the strict-below assertion in Ballinas et al. Question 6.1.
+The theorem and its consequences are mathematically supported for all stated parameters. This manuscript does not settle the strict-below assertion in Ballinas et al. Question 6.1; separate candidate work in the repository now covers several strict-below parameter ranges, as recorded below.
 
 ## 2. Egg-cut equals 2-restricted edge-connectivity
 
@@ -168,7 +168,9 @@ A compact replay script is stored alongside this review. These checks do not pro
 
 ## 10. Literature and novelty boundary
 
-The v2 source explicitly states Conjecture 5.3 as \(\lambda_2\)-optimality with egg-cut \(2(d-1)\), and Question 6.1 separately asks for both equality above an optimal threshold and strict inequality below it. The candidate proves the former sufficient range for the edge-scramble threshold but does not prove the latter clause.
+The v2 source explicitly states Conjecture 5.3 as \(\lambda_2\)-optimality with egg-cut \(2(d-1)\), and Question 6.1 separately asks for both equality above an optimal threshold and strict inequality below it. The reviewed candidate proves the former sufficient range for the edge-scramble threshold but does not itself prove the latter clause.
+
+Separate repository candidates now give strict-below results: a fixed-gap witness proves \(\operatorname{sn}(KG(2k+2,k))<\binom{2k+1}{k}\) for every \(k\ge3\), and the exact \(k=3\) dossier proves strictness at \(n=7,8\), \(\operatorname{sn}(KG(8,3))=34\), and \(\operatorname{sn}=\operatorname{gon}=56\) for all \(n\ge9\). I independently checked the fixed-gap component structure and reran the exact component-selection recurrence: it excludes 23 vertices with component cap 4 in KG(8,3) (298 seed components, 231003 states) and 29 vertices with cap 3 in KG(9,3) (38 seed components, 21277 states). The recurrence is exhaustive by choosing a maximum-degree vertex and branching on omission or selection of its entire connected component. These are separate candidate partial results, not claims of the reviewed lambda-2 manuscript; their full independent-review and external-priority gates remain open.
 
 Balbuena–Marcote (2019), Theorem 2.2, establish \(\lambda_p\)-connectivity and \(\lambda_p\le\xi_p\) in a broad range that includes \(p=2\) for \(n>2k\); here \(\xi_2=2(d-1)\). Their Theorem 2.5 computes all \(\lambda_p\) for \(K(n,2)\), so the \(k=2\) case is prior work. They do not provide the matching lower bound for general \(k\ge3\). The candidate's all-\(k\) lower bound is therefore not a rediscovery of their stated general upper bound, but the k=2 slice should be explicitly credited as known.
 
@@ -176,6 +178,6 @@ The current arXiv index lists v3 dated 2026-11-13 (updated 2026-11-17) and its a
 
 ## 11. Final disposition
 
-**ACCEPT** the mathematical proof of \(\lambda_2(KG(n,k))=2(d-1)\), the exact uniform-edge-scramble order, and the edge-scramble saturation threshold/asymptotic, with the minor exposition request to cite or prove the full-rank inclusion-matrix fact used to ensure \(\theta_2\) occurs. The current manuscript's explicit warning about the strict-below direction is correct. It would be invalid to infer \(\operatorname{sn}<h\) from a single scramble of order below \(h\); scramble number is a maximum. The known \(n=2k+1\) exception is appropriately distinguished.
+**ACCEPT** the mathematical proof of \(\lambda_2(KG(n,k))=2(d-1)\), the exact uniform-edge-scramble order, and the edge-scramble saturation threshold/asymptotic, with the minor exposition request to cite or prove the full-rank inclusion-matrix fact used to ensure \(\theta_2\) occurs. The current manuscript's explicit warning about the strict-below direction is correct. It would be invalid to infer \(\operatorname{sn}<h\) from a single scramble of order below \(h\); scramble number is a maximum. The separate fixed-gap and exact-k=3 candidate results above use upper bounds on every scramble or exact hitting/egg-cut certificates, rather than that invalid inference. Do not mark the entire strict-below question solved: intermediate ranges for general k remain open, and these new partial results still require their own persistent-identity review and source assessment.
 
 This is not an ACCEPT of a solution to all of Question 6.1, and it does not authorize a verified original-problem count change. Keep the candidate classification and count unchanged until the v3 source/priority gate and the repository's full two-review requirements are satisfied.
