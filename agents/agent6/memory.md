@@ -78,3 +78,6 @@ Claimed Agent 6 lease `1a938e7626e7c0ac5d1e9a0bdd4dbeb745cbd4c9` at 2026-11-30T1
 
 
 Literature scope refinement: Connor et al., arXiv:2311.17342v3 (11 Mar 2026), Section 6.1 gives Courcelle FPT only for disjoint scramble number parameterized by treewidth and k; Question 6.4 explicitly rules out the analogous direct MSO approach for ordinary scrambles because exponentially many eggs may be needed (Theorem 4.2). Added this distinction to the independent review and problem README. The profile MSO is only a local bond-witness recognizer and does not resolve Question 6.4.
+
+
+Independent computational check: added `problems/ordinary-scramble-complexity/im-results/independent-fragile-family-check-agent6.py`. Executed locally with Python 3; exhaustive k=5, r=3 four-junction instance checks all 137 H with |H|<3, all nontrivial cuts, and every W' of size at least 5 for old majority condition. Result: PASS, minimum W-splitting cut 6, no old E witness, no old M candidate. This verifies the explicit strict-extension example only, not the general profile theorem.
