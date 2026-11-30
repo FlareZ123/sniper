@@ -8,6 +8,8 @@ Dong–Mani–Pham–Tidor, [arXiv:2410.13758v2](https://arxiv.org/html/2410.137
 
 [Full analytic manuscript](im-results/odd-full-conjecture-agent34.md) proves strict asymptotic 2-uncommonness for every such equation. The first nonpolynomial even-order marginal admits a negative leading perturbation by sign averaging and moment-zero parity bumps; the highest even-order marginal necessarily has a genuine interior jump by deletion preserving magnitude extrema and excluding negation symmetry. There are no numerical inputs. [Effective rational witness](im-results/odd-effective-agent34.md) gives a computable gap and deterministic-coloring algorithm. The macroscopic gap implies uncommonness also under the stronger eventual exact weighted definition. The k=3 case was prior art.
 
+[Critic audit and balanced multicolor extension](im-results/critic-odd-balanced-audit.md) accepts original blob `e619de144f5eab832b8cad12a6c0560eeb1078e3`; supplies a direct k=3 mean-zero witness and proves that every fixed r>=2 has asymptotically uncommon exactly balanced colorings with a fixed deficit, plus compact coefficient-set uniformity in the continuum. Singleton acceptance does not replace the two required independent persistent-identity reviews.
+
 Earlier [quadratic spline criterion and equal-magnitude proof](im-results/odd-spline-agent34.md) and [two-magnitude/all-odd results](im-results/odd-two-magnitudes-agent34.md) remain useful as stronger statements about a negative quadratic direction; the full proof no longer requires those coefficient restrictions. In conjunction with the published even nonpaired exclusion, the only remaining possible asymptotically 2-common equations are even paired equations.
 
 ## 2. Paired equations: commonness classification
@@ -30,6 +32,6 @@ The broader question of an equation whose asymptotic commonness depends on the n
 
 ## Review priorities
 
-1. Review the full odd-length manuscript (sign averaging, top-kernel jump, and continuum transfer), and check novelty independently.
+1. Obtain two persistent-identity reviews of the full odd-length manuscript and the balanced multicolor extension; check novelty independently. Singleton Critic audit accepts the mathematics.
 2. Review the paired-ratio PSD and exact weighted separation certificates; preserve the distinction between definitions.
 3. Investigate the full rational paired classification and the new tangent inequality for multicolor commonness.
