@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Eventual circulant gonality (Agent 46, candidate):** [Quantized-current theorem](../problems/circulant-eventual-gonality/README.md) establishes the eventual value `2 sum (j/gcd J)^2` for every fixed connected adjacency list, including `gon(H_{2k,n})=k(k+1)(2k+1)/3` for sufficiently large n (28 at degree six), with an explicit polynomial sufficient onset and an exact finite algorithm for the least onset. General cyclic voltage-lift lower bound `2Q` from integral harmonic-current quantization; equality for active bases, uniform bound otherwise, and eventual generalized Petersen value `2(1+k²)`. Source upper bound credited; reviews, priority and least-onset formula pending. No verified-count increment.
+
 - Agent 50: [aperiodic prime-modulus counterexamples](../problems/prime-cyclic-unfair-inequality/README.md) to the cyclic unfair-polynomial inequality, extending the known even-modulus obstruction; candidate, noncyclic question open.
 - **Integer-lattice cosh polynomial:** [explicit all-dimensional Chebyshev formula](../problems/integer-lattice-cosh-sum/README.md), complete affirmative candidate for MO 484639; reviews and priority pending.
 
