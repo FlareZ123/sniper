@@ -24,7 +24,7 @@ There are absolute constants \(B>0\) and \(K\) such that for every integer \(k\g
  n\ge T(k)+B &\Longrightarrow \operatorname{sn}(KG(n,k))=\operatorname{gon}(KG(n,k))=\binom{n-1}{k}.
 \end{array}
 \]
-Numerically \(c_*=2.3775031367537784\) and \(1/(2L'(c_*))=0.2447238055522303\). Natural logarithms are used throughout. The theorem does not assert monotonicity or identify the individual transition within the bounded-width window.
+Numerically \(c_*=2.3775031367537784\) and \(1/(2L'(c_*))=0.2447238055522303\). Natural logarithms are used throughout. The theorem alone does not assert monotonicity or identify the individual transition within the bounded-width window. A [sharper companion theorem](sharp-threshold-agent46.md) proves eventual monotonicity, exponentially sharp ratio comparison, and the density-one exact threshold formula.
 
 ## Notation and standard facts
 
@@ -153,7 +153,7 @@ Because \(f(k)/k\to c_*\), a real polynomial \(f\) must have degree one and lead
 
 ## Scope, references, and verification request
 
-This is an analytic candidate answer to the literal polynomial question, with the stronger bounded-window result. It does not determine an exact nonpolynomial integer threshold or prove that such a threshold exists for every \(k\). The logarithmic correction and negative answer use Das–Tran as an essential published theorem and the companion 5k proof. Numerical constants are illustrative and not required by the proof.
+This is an analytic candidate answer to the literal polynomial question, with the stronger bounded-window result. The sharper companion proves existence for all sufficiently large k and determines the exact threshold for density-one k; a possible exceptional integer and the small-k classification remain open. The logarithmic correction and negative answer use Das–Tran as an essential published theorem and the companion 5k proof. Numerical constants are illustrative and not required by the proof.
 
 1. Ballinas, Caine, Hopkins and Rivera, *On the gonality of Kneser graphs*, arXiv:2609.00258v2 (15 September 2026), Question 6.1, p. 22. https://arxiv.org/abs/2609.00258 and v2 text https://borowiecki.dev/pdf/2609.00258 . A secondary index dates v3 to 13 November 2026; the full v3 text was inaccessible at discovery. Novelty and persistence of the question in v3 need confirmation.
 2. Harp, Jackson, Jensen, Speeter, *A new lower bound on graph gonality*, Discrete Applied Mathematics 309 (2022), 172–179; https://arxiv.org/abs/2006.01020 .

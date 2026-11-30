@@ -14,7 +14,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Active | Provisional bounds 71–73; upper construction #6; projection-lift lower-bound reduction (#7 completed), follow-on solver needed. |
 | [Ternary nontrivial abelian-square avoidance](ternary-abelian-square-avoidance/README.md) | Active, exploratory | Exact bounded obstruction: all nonerasing h6 codings with image lengths ≤10 fail; alternative sources/erasing maps and infinite construction remain (#8). |
 | [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Four-edge isomorphic decompositions for all graphs with bridge blocks of order <=7; 16-family exact certificate and unbounded-order induction. Full conjecture unresolved; review and novelty pending. |
-| [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | Bounded-width transition around 2.3775031368k + 0.2447238056 log k rules out polynomial in literal Question 6.1; explicit sufficient n≥5k. Independent reviews and v3 novelty pending; exact integer transition open. |
+| [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | No polynomial satisfies literal Question 6.1; exponentially sharp ratio test bd/M≈1, eventual monotonicity and density-one exact integer formula. Independent reviews and v3 novelty pending; exceptional integer open. |
 
 | [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exactly two TF-cousins for every odd n>=3 by full covering-involution classification; two reviews and v4 novelty pending. |
 
