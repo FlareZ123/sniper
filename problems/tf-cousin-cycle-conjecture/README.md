@@ -15,3 +15,5 @@ The [Critic audit](im-results/critic-cycle-packing.md) accepts both clauses and 
 [Elementary abelian TF groups](im-results/elementary-abelian-minimum-agent14.md): candidate exact minimum order for a connected asymmetric graph admitting C_p^r (also realizing it as its full TF group) is 3pr for primes p>=7, and 20r for p=5; for p=3, 9r<=n_min<=12r. The subspace-intersection dimension bound and ordered gadget chain handle arbitrary orbit sizes and repeated prime factors. Independent review and priority assessment pending.
 
 [CDC main-spectrum screening](im-results/cdc-main-spectrum-prior-art-agent12.md): related Question 16 is externally solved despite being listed as open in Mizzi v4. Do not count a rediscovery.
+
+[General odd abelian TF groups prime to three](im-results/abelian-minimum-agent12.md): candidate exact minimum F(H), summed over elementary divisors with multiplicities, for 3 not dividing |H|. The marked gadget path realizes full TF group H with F(H) vertices for every odd abelian group, and dual-orbit intersection accounting gives the matching lower bound for 3-prime groups. Independent review pending; 3-divisible noncyclic lower bound remains open.
