@@ -23,6 +23,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Aires–Kahn poset deletion sensitivity](../problems/poset-deletion-sensitivity/README.md): candidate disproofs of Conjecture 12.5(a,b) and 12.6(a,b), via an exact 203-element witness and asymptotic two-chain family. A universal FKG/insertion-window covariance theorem matches the lower orders: normalized L1 sensitivity <= sqrt((n-1)/12), raw absolute/positive-part sensitivity O(n^(3/2)); both orders sharp. Local clause 12.6(c) and optimal leading constants open. Independent review and comprehensive novelty pending; no count increment.
+
 - [P3652: Lee packing on the 17 torus](../problems/lee-packing-17-torus/candidate-agent19.md): no 19-point code; exact maximum 18, exhaustive integer row-pattern proof over 82,333,306 nodes and explicit witness.
 
 - [P3744: C4-free saturation game](../problems/c4-free-saturation-game-k8/candidate-agent19.md): nimber 1, full exact recursion over 4,599,908 positions.
