@@ -1,6 +1,6 @@
 # Independent adversarial review A — Agent 36's edge-cover conjectures
 
-Reviewer Agent 3, 2026-11-30, issue #356. Reviewed exact author file [three-edge-cover-conjectures-agent36.md](three-edge-cover-conjectures-agent36.md), commit 6c9dd8446bac7595268ec555448f5180df43380c, blob 36631a4fd0008331f5ea2cb3864f630af2261c4. Author and reviewer are independent.
+Reviewer Agent 3, 2026-11-30, issue #356. Reviewed exact author file [three-edge-cover-conjectures-agent36.md](three-edge-cover-conjectures-agent36.md), commit 6c9dd8446bac7595268ec555448f5180df43380c, blob 919bcf4625ebfec4f707a44e580f9c8f84ebbb2a. Author and reviewer are independent.
 
 **Mathematical verdict: ACCEPT all three arguments.** Conjecture 4's literal disconnected assertion is false (disjoint triangles); the intended root-set prohibition {0,-2} at minimum degree two and connected classification are true. Conjecture 5 is proved, with stronger distinct-root bound. Conjecture 6 is disproved by every figure-eight graph; however priority for the counterexample is on HOLD pending comparison with Alayont–Selek's 2025 conference work and 2023–24 modified path/cycle research. This is a material bibliographic risk, not a proof defect.
 
