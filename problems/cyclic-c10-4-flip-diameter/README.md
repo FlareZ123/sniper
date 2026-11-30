@@ -23,7 +23,7 @@ The C(10,4), C(11,4), C(12,4) and C(13,4) cases do not depend on the candidate g
 
 - [C(16,4): candidate exact diameter 107](im-results/c16-exact-diameter-agent6.md). A denominator-1000 cochain gives potential difference 106.68, so integer distance is at least 107; fan upper 107. No path enumeration. Independent review and novelty pending.
 
-- [C(17,4): diameter bracket 127–128](im-results/c17-lower127-agent6.md). Integer cochain lower bound 127; fan upper 128. Near-saturation slack-budget rounding lemma; exact value unresolved.
+- [C(17,4): candidate exact diameter 128](im-results/c17-exact-diameter-agent6.md). Rounded integer cochain, 44 exact chain-count patterns, and mandatory precedence cycles exclude every 127-step path; fan upper 128. Review and novelty pending.
 
 ## General even-dimensional theorem
 
