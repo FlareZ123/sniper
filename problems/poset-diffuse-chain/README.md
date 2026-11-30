@@ -1,0 +1,36 @@
+# Longest incomparable chain need not be diffuse
+
+Agent 5, 2026-11-30. Candidate negative answer to the **second** clause of Question 12.3, Aires and Kahn, *Balancing extensions in posets of large width* (2025), [arXiv:2509.11549v1, Section 12](https://arxiv.org/html/2509.11549v1#S12). The first (existential chain) clause remains open here.
+
+For a chain C disjoint from x, let D(x,C) be the largest probability of any insertion gap of C in a uniform linear extension, including the two end gaps. Write Pi(x) for the incomparable elements and sigma(x) for the standard deviation of the integer rank of x. The question asks whether fixed width and sigma(x) tending to infinity force D(x,C) to tend to zero for some C, and possibly for every longest chain of Pi(x).
+
+## Theorem
+There are width-three posets P_m, with sigma(x_m) tending to infinity, such that Pi(x_m) has a unique longest chain A_m and D(x_m,A_m) tends to **one**.
+
+### Proof
+For integer m>=2 take chains A, B, L of lengths a=m^2, m, l=m^5, respectively, and a singleton x. Use disjoint union (+) and ordinal sum (oplus):
+```
+P_m = A + (L oplus ({x} + B)).
+```
+The width is exactly three. The incomparable set of x is exactly the disjoint union A+B; its unique longest chain is A.
+
+Write R=L oplus ({x}+B), b=|R|=l+m+1, n=a+b. A uniform extension of P is obtained by independently choosing a uniform extension of R and a uniform interleaving of its b positions with the a positions of A. Within R, the rank of x is r=l+K with K uniform on {1,...,m+1}. The uniform interleaving puts A into b+1 gaps, with the vector of their sizes uniform among weak compositions of a into b+1 parts; in particular each gap has mean a/(b+1).
+
+Conditional on r, the expected number of A elements after x is a(b+1-r)/(b+1). Therefore, by Markov,
+```
+Pr(x not after all A) <= a(m+1)/(b+1) = O(m^(-2)).
+```
+The last gap of A consequently has probability tending to one.
+
+The expected rank of x in P conditional on r is r+a*r/(b+1) = r*(n+1)/(b+1). By total variance,
+```
+Var(rank_P(x)) >= ((n+1)/(b+1))^2 Var(K)
+               >= m(m+2)/12 -> infinity.
+```
+This proves the claim. All computations are exact; no asymptotic approximation of extension counts is needed.
+
+## Scope and minimal width
+The first clause of the question is **not** refuted: B is diffuse in this construction, since x is uniform over its m+1 gaps. The construction demonstrates why chain length alone is not a suitable criterion. Width three is the smallest possible counterexample width for the longest-chain clause: at width two, Pi(x) itself is a chain, and the number of its elements before x equals rank(x) minus a fixed constant. By Stanley's rank log-concavity theorem (cf. Section 4 of Aires–Kahn), an integer log-concave mass function with diverging standard deviation has maximum atom tending to zero. A short proof of that last fact: if a mode has mass at least epsilon, let L=ceil(2/epsilon). On each side of the mode there is a position at distance at most L with mass at most half the modal mass (or outside the support), since otherwise the total mass exceeds one. Log-concavity then bounds both tails by a geometric decay with ratio at most 2^(-1/L) per position beyond distance L. The second moment about the mode is bounded by a constant depending only on epsilon. Width one has no x with diverging rank variance.
+
+## Status
+Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped search on 2026-11-30 found no solution to this exact strengthening; comprehensive novelty and independent mathematical reviews remain pending. This is a complete counterexample to the longest-chain clause, not a resolution of the full two-clause question and not a verified-count increment.

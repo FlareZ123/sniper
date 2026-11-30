@@ -136,6 +136,8 @@
 
 ## Significant partial results
 
+- [Longest incomparable-chain diffuseness obstruction](../problems/poset-diffuse-chain/README.md): candidate complete negative answer to the second clause of Aires–Kahn (2025), Question 12.3. Width-three series-parallel family with rank variance at least m(m+2)/12 and gap mass 1-O(m^(-2)) on its unique longest incomparable chain. Width two satisfies both clauses by rank log-concavity; the existential clause remains open at width three and above. Independent reviews and novelty pending; no verified-count increment.
+
 - [Polynomial-width triple-balance obstruction](../problems/poset-triple-balance-width/im-results/two-chain-construction-agent1.md): candidate constructive partial answer to Aires–Kahn Question 12.7. For every fixed epsilon>0, width Omega_epsilon(n^(1/3)) and delta_3<=epsilon are possible; width Theta((n/log² n)^(1/3)) can even have delta_3->0. This resolves the explicitly unanswered superlogarithmic-width subquestion negatively. Analytic two-chain construction with uniform order-polytope conditioning and exponential-tilt concentration; optimal width scale and independent review remain open.
 
 - [Poset window–variance conjecture, extremal-element theorem](../problems/poset-window-variance/im-results/extremal-elements-agent1.md): candidate proof of Aires–Kahn (2025), Conjecture 12.8 for every minimal/maximal element. The stronger beta convex-order comparison and exact equality criterion use FKG on the lattice of incomparable-element cuts and a two-sided monotone hazard identity. Exact 674,996 exhaustive seven-element vertex tests and 1.2 million random twelve-element tests of the full inequality pass. Interior case open. Review and broader novelty pending.
