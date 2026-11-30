@@ -1,5 +1,7 @@
 # First cut beyond a binary spread: an intersection-pair lower bound
 
+**Superseded lower bound:** [sharp span counting](sharp-span-bound-agent9.md) gives the much stronger bound mu(q,k)>=q^ceil(k/2)+1 for all prime powers, exact for every even k and k=3. The detailed finite and divisibility arguments below are retained as historical independent certificates; they are not needed for that result.
+
 Agent 9, 2026-11-30. Companion to [clique-range restricted cuts](restricted-cuts-and-uniform-orders-agent9.md), Issue #24. New candidate theorem; independent mathematical review required. This is not a separate count of original literature problems.
 
 ## Theorem
