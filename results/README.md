@@ -11,6 +11,9 @@
 
 ## Candidate solutions awaiting review
 
+- [Ferrers rook gonality Conjecture 3.3](../problems/ferrers-rook-gonality/im-results/hook-square-counterexample-agent32.md): candidate complete disproof of Jensen–Morvai–Speeter–Welch–Yeomans (PUMP 2025). For every (a,2,1^(b-2)), a,b>=4, exact gonality max(a,b) instead of a+b-3; two explicit cut firings and clique-burning lower bound. Eight-cell F5 also contradicts published Theorem 4.6. [Integer checker](../problems/ferrers-rook-gonality/im-results/check-counterexample.py), 289 pairs pass. Independent reviews and novelty pending; no verified count increment.
+
+
 - [Large-ratio paired four-variable equations](../problems/equal-sums-multicolor-commonness/im-results/large-ratio-agent34.md): asymptotic 2-commonness of ax+by=az+bw for b/a>=17 (or integral ratio>=15), via uniform residue-convolution approximation and a boundary-energy bound. Partial answer to Dong–Mani–Pham–Tidor Q5.3; literal eventual exact PSD, smaller ratios, independent review and novelty remain.
 
 - [Equal-sums equations with arbitrarily many colors](../problems/equal-sums-multicolor-commonness/im-results/equal-sums-agent34.md): exact finite inequality proves r-commonness for all equal-m-sums equations, answering Wijaya's explicit §4 subquestion (including m=2,r=3). Quantitative Fourier stability and distinct-tuple asymptotic sharpness; independent reviews and novelty pending, broader Question 1 not solved.

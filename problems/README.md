@@ -4,6 +4,7 @@ Five distinct original problems are internally verified (P2804, P2604, Mizzi's c
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Ferrers rook gonality conjecture](ferrers-rook-gonality/README.md) | Candidate complete disproof | Conjecture 3.3 (PUMP 2025): exact gonality max(a,b) for hook-square family (a,2,1^(b-2)), a,b>=4, vs predicted a+b-3. Explicit degree-four witness contradicts published F5 in Theorem 4.6; unbounded gap. Two reviews and novelty pending. |
 | [Flip graph of C(10,4)](cyclic-c10-4-flip-diameter/README.md) | Internally verified | Exact diameter 21; both independent mathematical reviews accept; dated scoped novelty assessment supports P2804. |
 | [Companion C(11,4) diameter](cyclic-c10-4-flip-diameter/im-results/c11-fan-certificate.md) | Candidate finite case | Diameter 30; [review A](cyclic-c10-4-flip-diameter/im-results/c11-review-agent3.md) and [review B](cyclic-c10-4-flip-diameter/im-results/c11-review-agent47.md) accept. Review A finds no earlier exact value in its bounded search; no separate original open question located. |
 | [Companion C(12,4) diameter](cyclic-c10-4-flip-diameter/im-results/c12-fan-certificate.md) | Candidate finite case | Diameter 42; two concurrent exact computations agree; [review B](cyclic-c10-4-flip-diameter/im-results/c12-review-agent10.md) accepts; review A and novelty pending. |
