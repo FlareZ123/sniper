@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact checks of local odd prime-power and composite cyclic TF templates."""
+"""Exact checks of local odd prime-power and composite cyclic and large-prime abelian TF templates."""
 from sparse_template_prime_check_agent21 import automorphisms, template, expected
 from itertools import product
 
@@ -30,9 +30,13 @@ def check_local(d):
 
 
 def combine(ds,connected,dense):
+    seen7=False
     groups=[]; n=0; nextcolor=1; marks=0
     for d in ds:
         r,S,C=local(d,connected,dense)
+        if d==7:
+            if seen7 and (dense or not connected): C=[1,0,0]
+            seen7=True
         offset={0:0}
         for c in sorted(set(C)-{0}):
             offset[c]=nextcolor; nextcolor+=1
@@ -74,12 +78,13 @@ def combine(ds,connected,dense):
         if d==5:return 70 if dense else (31 if connected else 30)
         if d==7:return 105 if dense else (47 if connected else 42)
         return (3*d*d+9*d)//2-2 if dense else 6*d-2
-    assert cost==sum(map(k,ds)),(cost,ds,connected,dense)
+    penalty=5*max(ds.count(7)-1,0) if dense or not connected else 0
+    assert cost==sum(map(k,ds))+penalty,(cost,ds,connected,dense)
     print('composite',ds,'connected',int(connected),'dense',int(dense),'group',len(aut),'cost',cost,'nodes',nodes)
 
 
 if __name__=='__main__':
     for d in (9,25,27):check_local(d)
-    for ds in ((3,5),(5,7),(7,9),(3,5,7),(5,9)):
+    for ds in ((3,5),(5,7),(7,9),(3,5,7),(5,9),(7,7),(11,11),(7,7,11)):
         for connected,dense in ((False,False),(True,False),(True,True)):
             combine(ds,connected,dense)
