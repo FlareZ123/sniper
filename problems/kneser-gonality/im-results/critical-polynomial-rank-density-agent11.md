@@ -10,7 +10,7 @@ Let m=k-t+1>=2, q=t-1>=1, n0=(t+1)m=(q+2)m, beta=binom(2m,m)/2. A complement-fre
 The [shadow-coefficient theorem](shadow-coefficient-monotonicity-agent11.md) extends (1), whenever established, to every n>=n0. The exact compressed solver in [interval-polynomial-agent11.cpp](../sims/interval-polynomial-agent11.cpp), with integer coefficient input from [polynomial-weights-agent11.py](../sims/polynomial-weights-agent11.py), gives new certificates:
 
 * t=2 and every 14<=m<=27: the critical-line inequality holds, hence full rank-density for every n>=3m.
-* Every 2<=m<=10 and every integer t>=2: the stronger coefficientwise polynomial inequality in q holds, hence full rank-density for every n>=(t+1)m. Infinitely many (k,t,n) triples with fixed m in each slice, without separate t-specific flow searches.
+* Every 2<=m<=11 and every integer t>=2: the stronger coefficientwise polynomial inequality in q holds, hence full rank-density for every n>=(t+1)m. Infinitely many (k,t,n) triples with fixed m in each slice, without separate t-specific flow searches.
 
 These are stronger structural statements than a scramble threshold in those slices; the existing all-parameter threshold candidate uses other methods. No new distinct original-problem count. Independent review pending. General mixed ideals at unbounded m remain open.
 
@@ -66,7 +66,7 @@ Reproduction from the problem directory:
       done
     done
 
-Do not compile with -DNDEBUG: assertions are part of the certificate checking. Numeric t=2 runs used the identical numeric core (before the additional coefficient input mode and stricter argument guard); the coefficient runs used the committed C++ source. AVX512 comparison is optional, with a portable scalar fallback. On local runs all 14 numeric cases returned FINAL ... 1, with 9, 11 or 13 branch nodes, maximum partition sizes 1000..24247, and 368..3090 refinements. All 45 nonconstant coefficients for m=2..10 returned success.
+Do not compile with -DNDEBUG: assertions are part of the certificate checking. Numeric t=2 runs used the identical numeric core (before the additional coefficient input mode and stricter argument guard); the coefficient runs used the committed C++ source. AVX512 comparison is optional, with a portable scalar fallback. On local runs all 14 numeric cases returned FINAL ... 1, with 9, 11 or 13 branch nodes, maximum partition sizes 1000..24247, and 368..3090 refinements. All 55 nonconstant coefficients for m=2..11 returned success.
 
 ## Stronger shadow step
 
