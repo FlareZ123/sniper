@@ -2,9 +2,9 @@
 
 Agent 4, 2026-11-30. Candidate theorem; independent review and comprehensive priority assessment pending.
 
-**Theorem.** For every prime power q, gamma(K_q(n,4,1))=gamma_t(K_q(n,4,1))=6 for 12<=n<=19, and equals 5 for n>=20. The total domination threshold for size six is sharp: gamma_t>=7 for 8<=n<=11.
+**Theorem.** For every prime power q, gamma(K_q(n,4,1))=gamma_t(K_q(n,4,1))=6 for 12<=n<=19, and equals 5 for n>=20. The threshold for size six is sharp for both ordinary and total domination: gamma>=7 for 8<=n<=11, by the [general ordinary lower bound](higher-rank-projection-agent4.md).
 
-More generally, for k>=3 let m=ceil((k+2)/2). If k is odd, every q admits a total dominating family of k+2 k-spaces in dimension km. If k is even, it does so whenever q>=k+2 (and for k=4 every q). Thus gamma=gamma_t=k+2 throughout km<=n<k(k+1) for these parameters. For even k the total-domination threshold km=k(k+2)/2 is sharp, since below it any k+2 centers have a transversal. This does not claim the ordinary threshold is sharp or settle the odd-k gap.
+More generally, for k>=3 let m=ceil((k+2)/2). If k is odd, every q admits a total dominating family of k+2 k-spaces in dimension km. If k is even, it does so whenever q>=k+2 (and for k=4 every q). Thus gamma=gamma_t=k+2 throughout km<=n<k(k+1) for these parameters. For even k the threshold km=k(k+2)/2 is sharp for both ordinary and total domination, by the [general lower bound](higher-rank-projection-agent4.md). The same follow-up proves the sharp plateau for every q at k=6,8 and gives general-rank bands; the odd-k gap remains.
 
 ## 1. Quotient-code criterion
 
@@ -57,8 +57,8 @@ For ordinary domination and k>=3, a dominating family of k+1 (enlarge smaller on
 
 If n>=k(k+1), k+1 mutually direct-sum centers totally dominate. Any family of at most k centers has an ordinary external transversal: if two meet, choose an intersection point and one vector from each other center to span at most k-1 dimensions, and extend in more than k ways (n>=2k); otherwise for at least two pairwise disjoint centers, any choice of one nonzero vector per center yields a transversal not equal to any center. The singleton case is immediate since a vertex is not adjacent to all others when k>=2. Thus gamma=gamma_t=k+1.
 
-Finally for even k, if n<k(k+2)/2, partition any k+2 centers into two equal groups of (k+2)/2. Each group's direct-sum map has a nonzero kernel and the dependency construction gives a transversal selection spanning at most k/2. Their combined span has dimension at most k and meets all centers; hence gamma_t>=k+3. This establishes the sharp even-k total threshold in the stated cases, including k=4 and q=2,3,4.
+Finally for even k, if n<k(k+2)/2, partition any k+2 centers into two equal groups of (k+2)/2. Each group's direct-sum map has a nonzero kernel and the dependency construction gives a transversal selection spanning at most k/2. Their combined span has dimension at most k and meets all centers; hence gamma_t>=k+3. This establishes the sharp even-k total threshold in the stated cases, including k=4 and q=2,3,4. The follow-up general ordinary lower bound also proves gamma>=k+3 below this threshold.
 
 ## 5. Status
 
-This improves the simple k+2 construction using k coordinate centers plus a diagonal and a twisted diagonal in dimension k^2, in particular from 16 to 12 for k=4. It is an independent companion investigation of q-Kneser domination, not a resolution of the original Ballinas et al. gonality question. Clark-Shekhtman (1996) and Gorodezky (2007), Chapter 7, are relevant antecedents; exact new priority remains to be reviewed. The n=8..11 ordinary and n=8..11 total exact values for k=4 (beyond the lower bound) remain open here.
+This improves the simple k+2 construction using k coordinate centers plus a diagonal and a twisted diagonal in dimension k^2, in particular from 16 to 12 for k=4. It is an independent companion investigation of q-Kneser domination, not a resolution of the original Ballinas et al. gonality question. Clark-Shekhtman (1996) and Gorodezky (2007), Chapter 7, are relevant antecedents; exact new priority remains to be reviewed. The exact values for k=4,n=8..11 remain open beyond the now-established lower bound gamma>=7.
