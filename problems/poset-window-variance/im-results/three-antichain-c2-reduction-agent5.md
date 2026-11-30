@@ -82,6 +82,44 @@ python3 problems/poset-window-variance/im-results/three-antichain-c2-agent5.py
 
 With seed 20261130, 5,000 generated instances passed. Here d,u were independently uniform in {1,...,5}; internal D/U DAG edges and cross-incidence edges were sampled with the fixed probabilities in the script. This is reproducible finite evidence only: it is neither exhaustive over all such posets nor a proof of C2. No verified-solution count changes.
 
-## 6. Next proof obligation
+## 6. The two middle inequalities when m=3
+
+For I={1,2,3}, abbreviate r_J=e(D∪J)/e(D) and s_K=e(U∪K)/e(U). Then
+[
+\begin{aligned}
+N_0&=s_{123},\\
+N_1&=r_1s_{23}+r_2s_{13}+r_3s_{12},\\
+N_2&=r_{12}s_3+r_{13}s_2+r_{23}s_1,\\
+N_3&=r_{123},
+\end{aligned}
+]
+and the slot-pair sum simplifies to
+[
+W=6+2\sum_i(r_i+s_i)
+ +\sum_{i<j}(r_{ij}+s_{ij})
+ +\sum_{i\ne j}r_i s_j.
+]
+The three nonzero centered tails are
+[
+\begin{aligned}
+A_a&=N_0(N_1+2N_2+3N_3),\\
+A_{a+1}&=2N_0N_2+3N_0N_3+N_1N_2+2N_1N_3,\\
+A_{a+2}&=N_3(3N_0+2N_1+N_2).
+\end{aligned}
+]
+Consequently the four C2 inequalities reduce to:
+[
+\begin{aligned}
+N_1+2N_2+3N_3&\le aW,\\
+(b+2)A_{a+1}+(a+1)A_a
+ &\le WN_1(a+1)(b+2),\\
+(b+1)A_{a+2}+(a+2)A_{a+1}
+ &\le WN_2(a+2)(b+1),\\
+3N_0+2N_1+N_2&\le bW.
+\end{aligned}
+]
+The first and last are exactly the endpoint-rank inequalities already known for arbitrary pointed posets. Thus the new three-antichain core is reduced to the two displayed middle inequalities. This is an algebraic reduction only; neither middle inequality is proved here.
+
+## 7. Next proof obligation
 
 The immediate target is to prove the displayed integer inequalities for m=3 using the Gamma-moment representation, ideally by a two-copy expansion that keeps the common scale factors X and Y rather than replacing them with independent per-coordinate parameters. A pointwise inequality for arbitrary α_i,β_i is too strong and is not assumed. If the three-antichain case is settled, the same exact formulas expose the higher-m obstruction without conflating it with internal comparabilities in I.
