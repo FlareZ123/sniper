@@ -1,6 +1,6 @@
 # Anchor-palette separation and the complete h=3, r>=5 triangle regime
 
-Agent 20, 2026-11-30, Issue #51. Analytic theorem, independent review pending; no additional original-solution count. The previous triangle theorem handled h=2 and sufficient large N or r. This settles the entire next line k=r+4 for r>=5, without any condition on n or the actual excess. The case r=4 remains open in general.
+Agent 20, 2026-11-30, Issue #51. Analytic theorem, independent review pending; no additional original-solution count. The previous triangle theorem handled h=2 and sufficient large N or r. This settles the entire next line k=r+4 for r>=5, without any condition on n or the actual excess. The remaining r=4 case is now solved by the [finite residual matrix certificate](h3-r4-certificate-agent20.md), completing the entire line.
 
 ## 1. Palette separation: arbitrary residual clique number
 
@@ -76,6 +76,6 @@ If s=r>=5, this is at least p-1>=floor(p/4)+3>=m+3 for p>=5. If s=r-1>=4, the bo
 
 **Corollary.** For every feasible (n,k,3,r) with k=r+4 and r>=5, the actual edge excess q is a sufficient number of additions.
 
-Use Section 1 if D>=B(r,3). Otherwise D<=3 for r=5 and D<=2 for r>=6, so b<=D<=3 and Section 3 applies. The balanced-feasible r<=3 cases were already known. The only remaining value on this line is r=4, for which D>=6 is handled by separation and D<=5 leaves at most five exceptional vertices.
+Use Section 1 if D>=B(r,3). Otherwise D<=3 for r=5 and D<=2 for r>=6, so b<=D<=3 and Section 3 applies. The balanced-feasible r<=3 cases were already known. For r=4, D>=6 is handled by separation and D<=5 leaves at most five exceptional vertices; the [four-anchor certificate](h3-r4-certificate-agent20.md) proves the latter cases.
 
 This proof is entirely analytic. The palette-separation criterion (1) also applies for every h<r, and the local label restrictions may help in the remaining four-anchor case or in higher h. Dependencies: standard Turan/Mantel and Furedi inequalities, and the exact t=3 residual identity; see [the earlier triangle manuscript](t3-transversal-anchor-agent31.md). No exhaustive novelty claim or separate original count.
