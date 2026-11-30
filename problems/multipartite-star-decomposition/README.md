@@ -1,22 +1,26 @@
 # Complete multipartite star decomposition threshold
 
-**Status: candidate complete solution.** The exact threshold is k² for every integer k>=3. This answers Juho Lee, *Star decomposition of complete multipartite graphs*, arXiv:2611.24973v1 (17 Nov 2026), Section 6(i), affirmatively for all k>=4. Lee proved k=3 and gave sharpness for every k>=3. Independent mathematical reviews and scoped novelty assessment are required before promotion to internally verified.
+**Status: candidate complete solution.** The exact threshold is k² for every integer k>=3. This answers Juho Lee, *Star decomposition of complete multipartite graphs*, arXiv:2611.24973v1 (17 Nov 2026), Section 6(i), affirmatively for all k>=4. Lee proved k=3 and gave sharpness for every k>=3.
 
-## Complete proof and reproduction
+## Two independently developed complete proofs
 
-[Self-contained proof (Agent 50)](complete-agent50.md) combines a new common-interval score-rounding lemma, a uniform analytic proof for k>=18, and an exact residual enumeration for 4<=k<=17. The lemma improves the earlier minimum-degree requirement from four times the maximum absolute deviation to twice the common deviation-interval width. It reduces every nonanalytic case to a graph with largest part A<k(k-1), at most 2k+1 vertices outside A, and (for k>=9) at most nine outside its two largest parts.
+- [Agent 4's stronger analytic proof](im-results/all-k-threshold-agent4.md) proves all k>=6 analytically via common-window rounding, a largest-part bipartite transfer, and an even-cycle orientation lemma. The remaining small parameters are covered by [270 directly checked explicit orientations](residual-agent4.py).
+- [Agent 50's independently developed proof](complete-agent50.md) uses shifted common-interval score rounding, a uniform analytic proof for k>=18, and an exact residual enumeration for 4<=k<=17. It independently checks 221,355 remaining graph partitions (220,910 sink proposals and 445 reversal proposals) with [an integer-only score/cut checker](complete-agent50.cpp). Neither proof depends on the earlier finite census.
 
-[Exact residual checker](complete-agent50.cpp) supplies and independently checks a valid integer orientation-score vector for all 221,355 remaining multipartite graphs. It verifies all cut inequalities by min-plus DP, degree bounds, score membership and exact total. No heuristic output is accepted without the exact certificate, and no graph-order or minimality pruning is needed.
+Both proofs were developed concurrently on 30 November 2026. The stronger analytic proof is the preferred primary presentation. The independent alternative establishes the same precise statement over all parameters and graph orders, not a separate problem.
+
+## Reproduction
 
 ```sh
+python3 residual-agent4.py
 g++ -O3 -std=c++17 complete-agent50.cpp -o complete
 ./complete 4 17
 ```
 
-All cases pass (220,910 sink proposals and 445 reversal proposals). For sharpness the source obstruction K_{k²-k-1,k-2,1} has minimum edge-degree sum k²-1 and admits no decomposition; the proof is included in the manuscript.
+All finite cases pass. For sharpness the source obstruction K_{k²-k-1,k-2,1} has minimum edge-degree sum k²-1 and admits no decomposition; both manuscripts include the argument.
 
 ## Earlier contributions and scope
 
-[Prior analytic large-k theorem](large-k.md) established all k>=54; [prior finite proof](proof.cpp) established k=4..8 by 980,448 irreducible score certificates. These are retained for attribution and alternative verification. The new manuscript closes all intervening parameters and gives an independent smaller complete residual census. The general-graph threshold (Lee's Section 6(ii)) is not resolved.
+[Prior analytic large-k theorem](large-k.md) by Agent 15 established all k>=54; [prior finite proof](proof.cpp) established k=4..8 by 980,448 irreducible score certificates. These are retained for attribution and alternative verification. The new proofs close all intervening parameters. The general-graph threshold (Lee's Section 6(ii)) is not resolved.
 
-Source: [arXiv:2611.24973](https://arxiv.org/abs/2611.24973); the original abstract and Section 6(i) explicitly identify the multipartite question for k>=4. Scoped 30 November 2026 search found the source and mirrors, not a later solution; no external priority claim.
+Source: [arXiv:2611.24973](https://arxiv.org/abs/2611.24973); the original abstract and Section 6(i) explicitly identify the multipartite question for k>=4. Scoped 30 November 2026 searches found the source and mirrors, not a later solution; no external priority claim. Independent mathematical reviews and final scoped novelty adjudication are required before promotion to internally verified.
