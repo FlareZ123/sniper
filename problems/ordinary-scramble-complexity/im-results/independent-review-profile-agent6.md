@@ -59,3 +59,10 @@ I did **not** execute these scripts in this review because the available shell c
 4. External novelty has not been established here. No change to the verified original-problem solution count is justified.
 
 **Final verdict: ACCEPT** the stated conditional profile replacement, the MSO recognition claim, and the O(n)-node disjunctive reduction, subject to the scope limitations above. Do not label ordinary scramble number FPT in k on the strength of this result.
+
+
+## Comparison with the original literature
+
+Connor, DiSilvio, Kononova, Morrison and Singal, *On the size and complexity of scrambles*, arXiv:2311.17342v3 (11 March 2026), Section 6.1 proves FPT for **disjoint** scramble number parameterized by treewidth and k. Its Question 6.4 asks whether ordinary scramble number is FPT and explicitly says the analogous direct Courcelle application is inadmissible because exponentially many egg sets may be required (Theorem 4.2). See [the v3 paper, Section 6.1 and Question 6.4](https://arxiv.org/html/2311.17342v3#S6.SS1).
+
+The reviewed profile method does not contradict or bypass that obstruction for the full problem. It applies MSO only to recognize a sufficient local bond profile; the replacement is then exact, but the recursion stops at potentially unbounded profile-irreducible graphs. This is a meaningful partial structural reduction, not a proof of general FPT. This source comparison is scoped to the original paper; it is not an exhaustive external novelty search.
