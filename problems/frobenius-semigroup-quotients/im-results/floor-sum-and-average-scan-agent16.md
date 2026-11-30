@@ -99,6 +99,74 @@ The residues from distinct reduced fractions s/q are distinct: equality modulo p
 
 For the moment assertions use E[I^s]=integral_0^infty s t^(s-1) Pr(I>t) dt and I<=p-1. Theorem 2 bounds the probability by min(1,289p/t^2). Splitting at sqrt(p) yields the three claimed upper orders. For s<2, the new lower tail at sqrt(p) gives Omega_s(p^(s/2)); for s=2 integration from sqrt(p) to c0 p gives Omega(p log p); for s>2 even r=0 alone has probability 1/p and I=p-1, giving Omega_s(p^(s-1)). QED.
 
+## Theorem 4: explicit high-moment subsequential limits and nonconvergence
+
+For every fixed real alpha>2 the normalized high moment
+
+    M_alpha(p)=p^(1-alpha) E[I^alpha]
+              = sum_{r=0}^{p-1} (I(r)/p)^alpha
+
+has an explicit convergent series for each possible prime-residue profile. Moreover, for every alpha>=200 it does **not** converge as p tends to infinity through the primes.
+
+A prime-residue profile a is a compatible family a_q of invertible residues modulo q, for all q>=2. Compatibility means reduction agrees whenever one modulus divides another. Let p tend to infinity along primes eventually equal to a_q modulo each fixed q. For reduced fractions s/q, q>=1, s any integer, define L_a(q,s) as follows:
+
+- q=1: L_a(1,s)=1/(s+1) for s>=0, and 1/(-s) for s<0.
+- q>=2: theta=((-a_q^(-1) s^2) mod q)/q lies strictly between 0 and 1. Set L_a(q,s) to the minimum of theta/(s+q) if s+q>0 and (1-theta)/(-s) if s<0, ignoring any term whose denominator is not positive.
+
+Then
+
+    lim M_alpha(p) = C_alpha(a)
+                  = sum_{q>=1} sum_{s in Z, gcd(s,q)=1} L_a(q,s)^alpha.
+
+The series converges absolutely and uniformly over profiles. Every compatible profile is realized by some increasing prime sequence (Dirichlet's theorem and diagonal construction), and these series values are exactly the subsequential limits of M_alpha.
+
+### Fixed rational slope
+
+Fix a reduced fraction s/q and let r=s q^(-1) mod p for p>q. We show I(r)/p tends to L_a(q,s).
+
+For q>=2 set E=s^2-qs-q^2, K=(-p^(-1)s^2) mod q. For large p, K is eventually fixed in [1,q-1], so the integer C=(E+Kp)/q lies in [0,p-1] and is the least residue of q(r^2-r-1) modulo p. Consequently C/p tends to theta. The admissibility condition for (i,j) is
+
+    si+qj=C+kp,  0<=j<=i,  k in Z.
+
+Every positive right side is at least C, so a positive-side solution requires s+q>0 and i>=C/(s+q). Every negative right side is at most C-p, so a negative-side solution requires s<0 and i>=(p-C)/(-s). These lower bounds apply to every possible solution.
+
+Conversely, when s+q>0 choose y=C and take the least i>=y/(s+q) satisfying s i=y mod q. It is less than y/(s+q)+q because gcd(s,q)=1. Then j=(y-si)/q is integral and j<=i. Also j>=0 for all sufficiently large p: automatic if s<=0, otherwise y-si>=yq/(s+q)-sq tends to infinity. When s<0 choose y=C-p and take the least i>=(-y)/(-s) satisfying the same congruence. This gives j>=0, and j<=i for large p: automatic when s+q>=0, otherwise the upper bound i<=(-y)/(-s-q) is larger than the lower bound by a quantity tending to infinity. Taking the better available sign and dividing by p proves the limit. These admissible indices lie below p for large p, since L_a(q,s)<=1/q.
+
+For q=1 the right side before modular reduction is E=s^2-s-1. If s>=0, E is not of the form si+j with 0<=j<=i: for s=0,1 it is negative, and for s>=2 the maximal value at i=s-2 is E-1 and the minimal value at i=s-1 is E+1. If s<0, E is positive while si+j<=0. Thus k=0 never works. For s>=0 the smallest available nonnegative right side is E+p, and the least feasible index is asymptotic to (E+p)/(s+1) by rounding i upward (the constraint j>=0 holds for large p). For s<0 the largest available negative right side is E-p, and the least feasible index is asymptotic to (p-E)/(-s), again by rounding. The exceptional s=0,-1 have exact I=p-1. This proves the q=1 formula.
+
+### Uniform control of the rational-slope truncation
+
+The fixed-slope expression satisfies
+
+    L_a(q,s) <= 1/max(q,|s|).
+
+Indeed for s>=0 or s<=-q this follows directly from the available direction, and for -q<s<0 the minimum of the two terms is at most 1/q: if both were larger, their inequalities would sum to 1>1. The q=1 cases are direct. There are at most 4B-1 pairs (q,s) on the shell max(q,|s|)=B, even before restricting to coprime pairs, since the number within B is B(2B+1). This proves uniform absolute convergence for alpha>2 and also sum L_a(q,s)^3<8 (use sum B^(-2)<2).
+
+For each integer B>=1, the reduced fractions with max(q,|s|)<=B give distinct residues modulo all sufficiently large p (a cross determinant has absolute value <=2B^2<p). For any other residue r, the shortest nonzero vector (x,y) of Lambda_r from Theorem 2 must have length>B: if it had length<=B, its first coordinate would be nonzero modulo p, and changing sign and reducing the pair gives r=-y/x mod p among the included fractions. In fact the shortest vector is primitive in Z^2 because any common divisor less than p is invertible modulo p, so division would yield a shorter lattice vector. Theorem 2 gives I(r)/p<=8/B for omitted residues. Its tail bound also gives #{r:I(r)/p>x}<=289/x^2 for 0<x<=1; when x<1/p this bound is trivial. Therefore the sum of (I/p)^alpha over all omitted residues is at most
+
+    integral_0^(8/B) alpha x^(alpha-1) (289/x^2) dx
+       = (289 alpha/(alpha-2)) (8/B)^(alpha-2),
+
+using the bound trivially also for x>1. This tends to zero uniformly in p. For fixed B the finite slope sum converges by the previous subsection. Let B tend to infinity to establish the series limit.
+
+Dirichlet's theorem yields increasing prime sequences realizing every profile: at stage k choose a prime larger than all previous ones congruent to the prescribed invertible residue modulo lcm(1,...,k). Conversely every increasing prime sequence has a diagonal subsequence eventually constant modulo every fixed modulus, with invertible compatible residues. Applying this to any sequence on which M_alpha converges proves the exact subsequential-limit assertion.
+
+### Explicit nonconvergence at large moment exponents
+
+Take a^(1) to be the profile 1 modulo every q. Take a^(2) to be 2 modulo every positive power of 5, and 1 modulo powers of all other primes, extended by CRT. These agree at q=1,2,3,4,6, and differ at q=5. We compare their series.
+
+At q=5, the unique term equal to 1/5 for a^(1) is s=-1. For the remaining mixed slopes s=-2,-3,-4 the L values are respectively 1/15,1/10,1/20. All nonmixed slopes have L<=2/15, since theta and 1-theta are at most 4/5 and the relevant positive denominator is at least 6. At q=5 for a^(2), the s=-2 term equals 1/5 and the s=-4 term equals 3/20. Thus, after cancelling the two terms (1/5)^alpha, the q=5 difference C_alpha(a^(2))-C_alpha(a^(1)) is bounded below by
+
+    (3/20)^alpha - 8 (2/15)^(alpha-3).
+
+At q>=7 every L is <=1/7, and the sum of cubes is <8, so the total negative contribution from these denominators is no worse than -8(1/7)^(alpha-3). All q<=6 except q=5 cancel exactly. Hence the full difference is positive whenever
+
+    8(15/2)^3(8/9)^alpha + 8*7^3(20/21)^alpha < 1.
+
+This holds for every alpha>=200: use (1-u)^alpha<=exp(-u alpha), giving upper bounds 3375 exp(-200/9) and 2744 exp(-200/21), whose sum is <0.21. This proves distinct prime-subsequence limits and nonconvergence. QED.
+
+This is a leading-constant result, not just moment-order bounds. The limiting distribution on the sqrt(p) scale and the coefficient of p log p in the second moment remain undetermined.
+
 ## Next obligations
 
-Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The sharp tail and moment-order results do not establish the limiting distribution or exact leading constants; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
+Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The high-moment series settles subsequential leading constants for alpha>2, including nonconvergence at alpha>=200. The sqrt(p)-scale limiting distribution and lower-moment leading constants remain open; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
