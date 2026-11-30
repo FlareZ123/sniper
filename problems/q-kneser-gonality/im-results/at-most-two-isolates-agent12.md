@@ -1,3 +1,5 @@
+> **WITHDRAWN — INVALID NORMALIZATION.** The argument below incorrectly claims that conjugation (A\mapsto T^{-1}AT) sends (T) to (I). In fact (T^{-1}TT=T). The resulting impossibility/degree conclusions are not established and must not be cited. The separate rank-one translate identities in `rank-one-translate-incidence-agent12.md` do not use this normalization and remain under review.
+
 # An excess-one cover has at most two isolated members
 
 **Stronger quantitative version:** see [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md), which proves every remaining vertex has degree at least q^{ceil(k/2)}+1 whenever two isolates are chosen. The theorem below is a simpler corollary proof.
