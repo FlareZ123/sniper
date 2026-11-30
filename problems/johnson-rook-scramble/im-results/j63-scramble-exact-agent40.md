@@ -1,6 +1,6 @@
-# Exact scramble numbers and screewidths of J(6,3) through J(10,3), and two gonalities
+# Exact scramble numbers and screewidths of J(6,3) through J(11,3), and two gonalities
 
-Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle five finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
+Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle six finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
 
 ## Theorems
 
@@ -10,10 +10,11 @@ For the Johnson graphs on 3-subsets,
 \operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28,\qquad
 \operatorname{sn}(J(8,3))=44,\qquad
 \operatorname{sn}(J(9,3))=66,\qquad
-\operatorname{sn}(J(10,3))=95.
+\operatorname{sn}(J(10,3))=95,\qquad
+\operatorname{sn}(J(11,3))=132.
 \]
 
-Furthermore, screewidth equals scramble number in all five instances. The first three scramble proofs are analytic; the fourth and fifth use small exact pair-mask searches with explicit recurrences and reproducible Python checkers. The finite configurations used for the upper bounds are explicitly listed below.
+Furthermore, screewidth equals scramble number in all six instances. The first three scramble proofs are analytic; the last three use exact pair-mask searches with explicit recurrences and reproducible Python or C++17 checkers. The finite configurations used for the upper bounds are explicitly listed below.
 
 ## 1. The value for J(6,3)
 
@@ -365,6 +366,78 @@ The chosen scramble has hitting number 120-25=95 and egg-cut number at least 95.
 
 The K4-anchor reduction is useful beyond this instance: for any J(n,3) threshold where allowed components have at most five vertices, a packing of f triples requires at least ceil((2f-binomial(n,2))/2) distinct efficient components when that quantity is positive. Each contributes a pair-disjoint K4 support. This replaces a search over arbitrary vertex subsets by a small number of anchor-support orbits and residual pair-mask DPs. For n=10 only one four-anchor orbit is needed. This statement does not assume that the same threshold is optimal for n>10.
 
+## 9. Exact scramble and screewidth of J(11,3)
+
+**Theorem.** sn(J(11,3)) = scw(J(11,3)) = 132.
+
+Here N=165, d=24. Take as eggs all connected sets of size at least eight and connected six- or seven-vertex sets with boundary at least 132. A seven-vertex set of boundary less than 132 must have at least 19 of the 21 possible internal edges. Such a set is necessarily a common-pair clique: at most two missing adjacencies leave at least three universal vertices. Three pairwise adjacent triples either share a common pair or are three faces of a tetrahedron (start with abc and abd). In the tetrahedral case only the fourth face can be adjacent to all three, impossible with seven vertices. In the common-pair case every triple adjacent to all three must contain their common pair. Thus any cheap seven-set is a clique, and all its six-subsets have boundary 114, below 132.
+
+Every cut separating two eggs has size at least 132. Its smaller side has at least six vertices. For sizes six and seven, a cheap side cannot contain an egg by the preceding observation and the definition. For sizes 8<=s<=17, the elementary estimate s(25-s)>=136 suffices; for 18<=s<=82 the spectral estimate 11s(1-s/165)>132 suffices.
+
+An egg-free set therefore consists of mutually nonadjacent connected components of size <=5, or of size six with at least seven internal edges, or common-pair cliques of size seven. Conversely every such set is egg-free.
+
+### Explicit witness and screewidth upper bound
+
+With A denoting point 10, use these six components:
+
+    012 019 029 129 018
+    345 349 359 459 045 135
+    678 679 689 789 267 567
+    036 03A 06A 36A 037
+    147 14A 17A 47A 146
+    258 25A 28A 58A 238 248
+
+Their sizes are 5,6,6,5,5,6 and boundaries are 104,124,122,104,104,122. They have disjoint pair masks. One construction identifies points 0..8 with a 3x3 grid: the first three tetrahedra are the rows augmented by point 9 and the last three are columns augmented by point A. Each added triple is a wing on one row/column edge, using two distinct residual pairs. Their union has 33 vertices, so a star tree-cut decomposition with 132-vertex center and the six displayed leaves has width 132.
+
+### Efficient-component lemma and anchor budget
+
+For a component of size s with pair-mask cost q, call 2s-q its saving. For s<=6 the following exact finite assertions hold:
+
+* 3s<=2q and saving<=3.
+* Saving three requires (s,q)=(6,9) and the mask contains a K4.
+* A positive-saving mask without a K4 must have (s,q)=(6,11).
+
+The [C++17 checker](../sims/j113-threshold-agent40.cpp) proves these assertions by the same exhaustive connected-prefix generation as Section 8, this time on eight ground points (any connected family of at most six triples uses at most eight points). It retains maximum size per mask. This is safe even for the precise saving statements: a smaller family cannot exceed the maximum saving, and a positive saving without K4 implies the maximal family is a 6,11 family, hence itself has size six. The retained efficient-mask counts, in the order (s,q,has K4), are (4,6,1):70; (5,8,1):1680; (6,9,1):560; (6,10,1):25256; (6,11,0):6720; (6,11,1):26460. Seven-cliques on a common pair use 15 pairs, have saving -1, and also satisfy 3s<=2q.
+
+Suppose an egg-free set has size f>=34. Replace every component, if possible, by a larger eligible connected family with the same pair mask; this preserves disjointness and egg avoidance. We may thus assume maximum eligible weight per mask. Since 3f<=2*55, f<=36. Let h be the number of positive-saving components containing K4, a the number among them with saving three, and b the number of positive-saving components without K4. Each of the h components has at least four triples, each of the a has six, and each of the b has six. Therefore
+
+    4h+2a+6b <= f <=36,
+    2h+a+b >= 2f-55 >=13.
+
+For h<=3 the first inequality implies 2h+a+b<=6+(4/3)h+(2/3)a<=6+2h<=12, a contradiction. Choose one K4 anchor in every positive-saving K4 component. The h four-point supports intersect pairwise in at most one point. No point can belong to four anchors, since each incident anchor consumes three distinct other points. Seven anchors would have total incidence 28 and pair-intersection count at least 2*28-3*11=23 (use binom(r,2)>=2r-3 for each membership r<=3), exceeding binom(7,2)=21. Thus 4<=h<=6.
+
+### Exactly seven anchor orbits
+
+For h=4 or5, put u=union size and p=sum over points of binom(r,2), where r is point membership; put t=sum over used points of (r-1)(r-2)/2. Then u=4h-p+t, p<=binom(h,2). Since 4h-binom(h,2)=10, u<=11 gives (binom(h,2)-p)+t<=1. Therefore the only possibilities up to block and point permutation are:
+
+1. all pair intersections distinct singletons (union10);
+2. one disjoint pair, all other intersections distinct (union11);
+3. one triple point and all other pair intersections distinct (union11).
+
+Private points fill each anchor to size four. For h=6, let x_i count points of membership i. Then x_2+2x_3=24-u>=13 and x_2+3x_3<=15, so x_3<=2. Also 24<=2u+x_3<=22+x_3, giving x_3=2, x_2=9, x_1=0, u=11 and every pair of anchors intersects. Each anchor contains exactly one triple point because its four points account for exactly five pair intersections. The two triple points partition the six anchors into triples; the remaining nine points are the cross intersections. This is precisely the row/column grid orbit used in the witness.
+
+### Exact residual exclusion
+
+For each of the seven anchor orbits remove all 6h anchor pairs, leaving a mask R. Generate all eligible connected families with at most six triples by connected-prefix extensions, and the eligible seven-cliques directly. Use maximum weight per mask. For anchor i keep efficient masks supported in R union A_i and containing its anchor A_i. Divide these options into high (saving three, weight six, three extra pairs) and low (saving one or two, weight s, at least 2(s-4) extra pairs). From R alone retain all efficient no-K4 masks (weight six, cost eleven) and all non-efficient masks (cost>=2s). Discard efficient K4 masks in the residual, since h is the exact number of such components and each already has an anchor.
+
+Enumerate every subset of a anchors to receive high options and every b satisfying 4h+2a+6b<=36 and 2h+a+b>=13. Choose pair-disjoint high options and b distinct pair-disjoint efficient no-K4 options. For each such assignment, recursively choose low options at all remaining anchors and then arbitrary residual non-efficient masks to reach total weight at least 34. A state with m remaining low anchors, remaining target weight w and available-pair count q is impossible if 2(w-4m)>q. When no anchors remain, use the Section 8 pair-branch recurrence, now with feasibility target and bound 2w<=q. Memoization of failure at target w also excludes larger targets for the same unused mask and remaining anchors. Returning success immediately for a nonpositive target, even if some low anchors remain, is a harmless relaxation for the infeasibility certificate.
+
+Every actual 34-or-larger family would yield a branch in this finite search by the orbit argument and the exact mask generation. No floating point, heuristic pruning or MILP status is used. Local C++17 replays (each orbit selectable by the two command-line arguments h,type) gave:
+
+| h,type | Feasible | High assignments | Low states | Residual states |
+|---|---|---:|---:|---:|
+| 4,0 | no | 0 | 0 | 0 |
+| 4,1 | no | 48 | 0 | 48 |
+| 4,2 | no | 144 | 0 | 132 |
+| 5,0 | no | 20 | 230 | 2200 |
+| 5,1 | no | 78 | 1348 | 10398 |
+| 5,2 | no | 44 | 526 | 4840 |
+| 6,0 | no | 0 | 0 | 0 |
+
+Compile with g++ -O3 -std=c++17 j113-threshold-agent40.cpp -o j113 and run ./j113 for all checks (including the eight-point census and witness); individual ./j113 4 0 through ./j113 6 0 run just the stated orbit. The local runtime required splitting the seven orbits into bounded runs; all printed infeasible and no assertion failed. The census and witness passed before the first orbit. The final CLI-output change distinguishes a selected-orbit replay from the full replay.
+
+Thus the avoidance maximum is exactly 33. The threshold scramble has hitting number 165-33=132 and egg-cut number >=132. The witness star gives the opposite screewidth bound, and sn<=scw proves both equalities. QED (finite exact computational proof).
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
@@ -373,4 +446,4 @@ The Johnson-graph eigenvalue formula used in both cut estimates is standard. One
 
 The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-These are five finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. Targeted public-web searches on 30 November 2026, including a separate J(10,3) scramble/screewidth query, did not surface prior exact values for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
+These are six finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. Targeted public-web searches on 30 November 2026, including separate J(10,3) and J(11,3) scramble/screewidth queries, did not surface prior exact values for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
