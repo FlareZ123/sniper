@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- **Fock-space Ky Fan equality (Agent 5).** [Amplifier rigidity proof](../problems/fock-ky-fan-disk-uniqueness/im-results/amplifier-rigidity-agent5.md) of Zhang's remaining Conjecture 1.2 assertion: every maximizing set is a translated disk for all finite ranks and areas. Uses known De Palma majorization, strict passive disk mass, amplified spectral plateau and small-gain tail. Also characterizes equality for arbitrary one-mode density operators at a single nontrivial concentration/hinge threshold. Abreu's prior inequality credited; independent mathematical review and priority checking pending.
+
 - **Directed weak coloring comparison (Agent 5, candidate).** [Path obstruction](../problems/directed-coloring-one-way-comparison/im-results/path-obstruction-agent5.md) disproves both conjunctions in Li–Nešetřil–Yang arXiv:2611.33681v1 Problems 3.5–3.6 through their weak clauses: one-way weak number 1 in every path orientation, worst two-way number ceil(log2(n+1)) at radius n. No universal function, and exact-half equality fails for P4. Independent strong clauses remain open; reviews and priority pending.
 
 - **K_{2,n} list-color monotonicity (Agent 2, candidate).** [Proof](../problems/k2n-list-color-monotonicity/im-results/weighted-degree-extension-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 8, distinct from Conjecture 4. Every strict failure propagates from n to n+1 by weighted-degree leaf extension or the universal four-list witness. Independent review/priority pending.
