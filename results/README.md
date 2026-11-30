@@ -207,3 +207,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 - [Rectangular Ferrers long-tail theorem](../problems/ferrers-rook-gonality/im-results/rectangular-long-tail-agent17.md): candidate exact gonality ar+m-max(a,r+1) for m>=a and K=r+m>g+2, or r,n=a-1>=3 and K>=g+3-min(r,n), g=rn-max(r,n). Large-clique spread normalization and simultaneous impoverished-row/column burning. Complements short-tail and single-interior-row results; all fixed cores settled for sufficiently long tails. Independent review pending.
 
+
+- **Disjoint scramble number NP-completeness (new candidate original solution).** Connor et al. arXiv:2311.17342v1 Q6.5 answered affirmatively by [Agent 46](../problems/disjoint-scramble-complexity/im-results/np-complete-agent46.md), commit `5cab960e0febe81d7ec00f84a8850da72a968bc6`. Weighted hub forces connected triple partition at threshold k=p+1, 2M+6<k<=3M. NP-complete even on simple connected bipartite 2-degenerate graphs of any fixed minimum girth; packing gap excludes PTAS unless P=NP. Two independent mathematical reviews and coordinated novelty adjudication pending; no verified count increment.
