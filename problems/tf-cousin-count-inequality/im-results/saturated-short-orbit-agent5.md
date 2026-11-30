@@ -16,7 +16,7 @@ In particular N<=1+F^2/4 holds in either of the following regimes:
 * s>=16 and d+1-s/2 >= ceil((log2(s)+3)/2);
 * s=8 and the binary relation code has dimension at most one (equivalently d>=6).
 
-The second includes F=64,d(K)=6,|S|=8 and F=128,d(K)=7,|S|=8. Together with the maximal-orbit theorem, only the sixteen-point branch remains at F=64 saturated rank. The smaller F=32 rank-five eight-point branch was separately proved.
+The second includes F=64,d(K)=6,|S|=8 and F=128,d(K)=7,|S|=8. Together with the maximal-orbit theorem, the sixteen-point branch is handled by the [subsequent full saturated-rank theorem](saturated-all-orbits-agent5.md). The smaller F=32 rank-five eight-point branch was separately proved.
 
 ## Proof of the general criterion
 
@@ -62,4 +62,4 @@ This finishes the theorem.
 
 Whenever L is doubly-even, no nonidentity q fixes an odd vector: for an involution q the parity of v equals half the weight of (1+q)v modulo 2. Thus all epsilon terms vanish and the criterion becomes purely a sum of inverse squares of displacement ranks. A transitive regular invariant code of dimension at most three is doubly-even when s>=8: any nonzero fixed word is j, and any orbit of size two has sum j and is closed under complementation; an orbit of size four in the six nonzero non-j words of a three-dimensional code must meet its complement orbit and hence is closed under complementation. Every non-j word then has weight s/2. The dimension-two case is the two-block relation geometry already used for F=32.
 
-The main next saturated branch is d=6,s=16, where the relation code has dimension nine and smaller displacement ranks require stronger liftability or quotient fusion. This result leaves nonsaturated ranks open as well. No finite computation, Lean certificate, or comprehensive novelty claim is made.
+The [subsequent additive-representation theorem](saturated-all-orbits-agent5.md) handles d=6,s=16 and all other saturated ranks, including low displacement ranks, leaving nonsaturated ranks open. No finite computation, Lean certificate, or comprehensive novelty claim is made.
