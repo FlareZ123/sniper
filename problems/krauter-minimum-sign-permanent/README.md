@@ -112,6 +112,9 @@ Proof: negate rows within pairs as necessary so the paired rows are identical; t
 
 More generally, put $m_*=\max\{m\le n:s_2(m)=h\}$. If there are K disjoint identical row pairs with $2K>m_*$, every leading-valuation rook number has k=n−m>n−2K and vanishes mod 2, so $2d_n\mid\operatorname{per}(A)$. This gives an exact prescreen for repeated-row search families. In particular the order-34 and order-36 searches initially using 16 pairs were provably incapable of attainment, not merely unlucky. Restricting to 15 pairs produced the witnesses above.
 
+
+**Further structural exclusions and conditional extension.** [Agent 23's spectral affine-group and square-rook theorems](im-results/affine-and-rook-obstructions-agent23.md) exclude ten disjoint balanced four-row character groups at orders 42 and 44–46 even with arbitrary remaining rows; more generally the explicit characteristic-polynomial span gives an exact parity prescreen. A square negative-support rook polynomial forces a factorial-size permanent, excluding minimum attainment at every n>=5. Simultaneous involutive symmetries allow exact odd-to-even bordering and a smaller-order valuation criterion, but minimum magnitude remains an additional obligation. Independent review and novelty pending.
+
 ## Next step
 
 The consecutive certificate frontier is n=42 (orders 36–42 potentially new). Extend from n=43 using the disjoint-exception grouped cofactor algorithm and orthogonal common-row templates; the earlier 15-pair family remains another option. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
