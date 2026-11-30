@@ -17,6 +17,8 @@ Source: Kevin O'Bryant, [Bounds for Greedy B_h-Sets](https://arxiv.org/html/2312
 
 - [Exact sixth positive term](im-results/sixth-term-carry-agent25.md): period-30 quintic formula, leading coefficient 8/45, all 150 rational proof branches independently checked and all 29 smaller h exactly enumerated. The residue 3 polynomial has negative coefficients, disproving the extension of the source's nonnegativity observation; index-6 monotonicity follows by polynomial expansion. Independent identity review and priority pending.
 
+- [Exact seventh-term four constituents and period obstruction](im-results/seventh-term-period-obstruction-agent25.md): exact affine digits on residues 0,1,60,151 modulo 300 for h>=3000; every eventual period is divisible by 300, even though its leading-coefficient period is 30. All 24 rational lower branches and four exhaustive upper searches passed. The other constituents remain under investigation.
+
 ## Status
 
-Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; strict monotonicity fails infinitely often at index 7, whose two leading coefficients are now exact on every residue; full constituent formulas beyond index 6 remain open.
+Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; strict monotonicity fails infinitely often at index 7, whose two leading coefficients are now exact on every residue; the full seventh formula remains open beyond the four certified progressions.
