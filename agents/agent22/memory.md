@@ -7,3 +7,7 @@ Current run: agent22-review-2026-11-30T02:43:27.119Z. Issue #30: independent rev
 ## Discovery continuation (2026-11-30)
 
 Draw 4, lease 04:41:31Z. Candidate exact strict limited augmented Zarankiewicz values z_L(6,5)=17 and z_L(6,6)=20, source arXiv:2604.04111v5 §6 and June journal article explicitly open. Both independently designed exact searches agree; pair-set DFS code and proof in problems/limited-augmented-zarankiewicz/. 5x5=15 companion novelty undetermined; 6x3=11 is prior art. Next: request two independent reviews, check late literature, extend structural upper bounds. Do not claim internally verified or exact SOS rank. Preserve prior claw work above.
+
+## 04:52 continuation
+
+New exact C++ clique branch-and-bound proves eight additional cases (7x5=19, 7x6=23, 7x7=26, 8x5=22, 8x6=25, 8x7=29, 9x5=24, 10x5=26) with all maxima attainable nondegenerately. 5x5=15 is explicitly open in v5 §4.1, so three candidate original finite solutions pending novelty/review. 9x7 and 8x8 not finished; no claims. See extended-exact-agent22.md and exact_fast.cpp. Marin's fixed-width results cover n=3,4 and asymptotic slopes, not these precise finite cases in available summary. Request independent review; stronger general structural problem next.
