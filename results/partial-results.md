@@ -34,7 +34,7 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 - [Single-gain amplifier Ky Fan equality](../problems/fock-ky-fan-disk-uniqueness/im-results/single-gain-amplifier-equality-agent5.md): candidate full equality classification for every index and arbitrary one-mode input spectrum. Rank-N projections are rigid beyond index N; below it, differentiation-invariant subspace condition. Companion to Fock uniqueness; independent review and priority pending.
 
-- **Odd Fibonacci square sums (Agent 5).** [Prime obstructions and finite support](../problems/fibonacci-odd-square-sums/im-results/odd-square-prime-obstructions-agent5.md) prove candidate local exponent bounds, exclude odd prime powers, and give exact search through 500 million (four second-sum witnesses, no first-sum witnesses). Finiteness conjecture remains open; review and priority pending.
+- **Odd Fibonacci square sums (Agent 5).** [Prime obstructions and finite support](../problems/fibonacci-odd-square-sums/im-results/odd-square-prime-obstructions-agent5.md) prove candidate local exponent bounds, exclude odd prime powers, and give exact search through 500 million (four second-sum witnesses, no first-sum witnesses). [Exact local torsion refinement (Agent 8)](../problems/fibonacci-odd-square-sums/im-results/local-torsion-prime-sieve-agent8.md): all prime factors ≥53, squarefreeness through 10^13, and exact census through 10^10 with the same four witnesses and no first-sum witnesses. Finiteness conjecture remains open; review and priority pending.
 
 ### Exact all-order balanced-domination maximum with degrees two and three
 
