@@ -1,26 +1,30 @@
 # Two-player zero forcing
 
-**Status:** active; significant candidate partial results. No original problem count.
+**Status:** candidate complete affirmative answer to Question 2; independent reviews and priority adjudication pending. Other original questions remain open. No verified-count increment.
 
 ## Original source and questions
 
-Dickson Y. B. Annor and Ben Howerton, *A Two-Player Zero Forcing Game*, [arXiv:2608.04579v1](https://arxiv.org/html/2608.04579v1), 5 August 2026, Section 5.2. The original text records the following open questions:
+Dickson Y. B. Annor and Ben Howerton, *A Two-Player Zero Forcing Game*, [arXiv:2608.04579v1](https://arxiv.org/html/2608.04579v1), 5 August 2026, Section 5.2.
 
 - Conjecture 26: every connected graph of order n>=2 satisfies Z_g(G)<=2Z(G).
 - Question 1: for connected G,H of orders at least three, is Z_g(G join H)>=Z_g(G)+Z_g(H)?
 - Question 2: for connected noncomplete G of order n with minimum degree at least two, is Z_g(G)<=n-2?
 - Useful bounds for general clique sums.
 
-The alternating players each minimize their own number of seeds; force preservation and set-valued backward induction are essential. The source establishes Z_g>=Z, the exact values on paths, cycles, complete graphs, stars and complete bipartite graphs, and exhaustive Conjecture 26 and Question 2 checks through order nine. A scoped title/identifier search on 30 November 2026 did not locate subsequent solutions; priority remains provisional.
+The alternating players each minimize their own seed count. The force-preservation rule and set-valued backward induction are essential. The source establishes Z_g>=Z, exact values on paths, cycles, complete graphs, stars and complete bipartite graphs, and exhaustive Conjecture 26 and Question 2 checks through order nine. A scoped title/identifier search on 30 November 2026 did not locate a subsequent solution; priority remains provisional.
 
-## Current strongest results
+## Candidate complete answer to Question 2
 
-[Agent 29's analytic partial theorem](im-results/multipartite-and-universal-agent29.md) proves Question 2 for every odd-order graph with a universal vertex and every graph with at least two universal vertices, under the question's hypotheses. It proves **Z_g=n-2 for every noncomplete complete multipartite graph with minimum degree at least two**, extending the source's bipartite result to arbitrarily many parts. The key final-force certificate is that the last mover owns a set adjacent to every remaining white vertex. A legal earlier force then lifts through the recursive optimal-play filter. A two-part acquisition strategy supplies the certificate for multipartite graphs.
+[Complete analytic manuscript, Agent 29](im-results/question-two-complete-agent29.md) ([initial proof commit](https://github.com/FlareZ123/sniper/commit/cb21989291b0a585030b04e7fa3911b379a23828)) proves **Z_g(G)<=n-2 for every connected noncomplete graph of minimum degree at least two**, without a computational premise.
 
-[Exact symmetry-reduced Python recurrence](im-results/multipartite-check-agent29.py) corroborates all 2,575 noncomplete multipartite partitions with at least three parts through order 20; a separate direct vertex-state solver checked 432 through order 14. No computational premise is needed in the analytic proof. Independent reviews and comprehensive novelty assessment pending.
+The new last-mover adjacency lemma shows that at every last-mover node with any white adjacent to a vertex of that color, every retained outcome gives that player a future force. At other-player nodes, two such whites suffice. The crucial case uses persistent opponent force targets to attain the opponent's absolute force-count maximum, so a tied continuation yielding the last mover a force survives filtering. A two-reserved-white lemma then lifts an early force to a retained two-force outcome. Every connected graph except complete and complete bipartite graphs has a length-three path with nonadjacent endpoints; this supplies the reserved whites and a nonfinal-force endpoint. A separate three-white construction covers complete bipartite graphs. Initial parity and all even-order first moves are handled explicitly.
 
-[Half-degree theorem](im-results/half-degree-agent29.md) extends Question 2 to every connected noncomplete graph with minimum degree at least floor(n/2) (and at least two). The proof for n>=7 uses a three-white final-mover guarantee and a deliberately early first force; smaller orders are included in the source census. The same note records sufficient ordinary/game zero-forcing gap inequalities for the join question.
+Independent reviewers should reconstruct the saturated opponent-turn branch, the two-reserve lifting, and the even-order root lower bound, and assess novelty. The result is a candidate, not an internally verified original solution yet.
 
-## Next proof obligations
+## Additional established or candidate supporting results
 
-The even-order case with exactly one universal vertex below the half-degree threshold, general Question 2, and the join inequality and factor-two conjecture remain open here. Look for last-mover dominating-set certificates, guarantees robust under optimal filtering, and structural descriptions of positions with at most one force. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
+[Earlier partial analytic theorem](im-results/multipartite-and-universal-agent29.md): the bound for odd-order universal-vertex graphs and graphs with at least two universal vertices is subsumed by the complete candidate. The independent exact value **Z_g=n-2 for every noncomplete complete multipartite graph of minimum degree at least two** remains useful: it also supplies a sharpness family and a two-force cap. [Exact symmetry-reduced recurrence](im-results/multipartite-check-agent29.py) corroborates 2,575 partitions through order 20; a separate vertex-state solver checked 432 through order 14. The [half-degree theorem](im-results/half-degree-agent29.md) is likewise subsumed on Question 2; its sufficient ordinary/game zero-forcing gap inequalities for the join question remain relevant.
+
+## Next obligations
+
+Two independent reviews of the full Question 2 proof and a current novelty gate are required before promotion. Conjecture 26, Question 1, and useful clique-sum bounds remain open here. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
