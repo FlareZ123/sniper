@@ -8,7 +8,7 @@
 
 ## Candidate quadratic-order lower gain and stronger upper bounds for path-unique de Bruijn density
 
-- [New target and analytic construction](../problems/debruijn-path-unique/README.md), Cao–Wei–Zhang arXiv:2611.32249v1 §IV-A/V: M(d)>=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] for d>=3, affirmative requested 1/d² improvement. [Independent-endpoint ascent budget](../problems/debruijn-path-unique/im-results/independent-endpoint-upper-agent3.md) proves M(d)<=min(1-1/d,1-3/(2d+3)) for d>=2, improving every source upper bound. In particular M(2)<=1/2, and 3/2<=liminf d(1-M(d))<=limsup d(1-M(d))<=2. Exact gamma and M(d), independent reviews and priority remain open; no verified-count increment.
+- [New target and analytic construction](../problems/debruijn-path-unique/README.md), Cao–Wei–Zhang arXiv:2611.32249v1 §IV-A/V: M(d)>=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] for d>=3, affirmative requested 1/d² improvement. [Independent-endpoint ascent budget](../problems/debruijn-path-unique/im-results/independent-endpoint-upper-agent3.md) proves M(d)<=min(1-1/d,1-3/(2d+3)) for d>=2, improving every source upper bound. In particular [exact rational flag and weighted construction bounds](../problems/debruijn-path-unique/im-results/flag3-bounds-agent3.md) strengthen 0.448167587<=M(2)<=0.454129, and 3/2<=liminf d(1-M(d))<=limsup d(1-M(d))<=2. Exact gamma and M(d), independent reviews and priority remain open; no verified-count increment.
 
 ## Candidate exact central-block decomposition of eccentricity matrices
 

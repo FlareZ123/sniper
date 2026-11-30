@@ -27,6 +27,10 @@ The [independent-endpoint ascent budget](im-results/independent-endpoint-upper-a
 
 In particular M(2)<=1/2 and M(3)<=2/3, improving the source's 5/9 and 11/16. For d>=4 the second term is stronger. The proof uses the deterministic ceiling on nonascents in d or d+1 steps, independence of disjoint windows, and the stationary bound pi_i<=nonascent density on every level. It includes a self-contained finite ordered-partite reduction. Together with the lower construction, the coefficient d(1-M(d)) has liminf >=3/2 and limsup <=2.
 
+## Dimension two: improved rational interval
+
+The [exact three-position flag certificate](im-results/flag3-bounds-agent3.md) and explicit weighted nine-type construction give 0.448167587 <= M(2) <= 0.454129. The upper bound uses a positive-definite 9-by-9 integer matrix and 729 integer inequalities, followed by averaging over three iid symbols. [Standard-library verifier](sims/flag3-certificate-agent3.py) also checks the lower construction exactly. Both source bounds improve, but a gap remains.
+
 ## Remaining work
 
 Exact M(2) and M(d) generally; exact finite gamma(q,d); stronger leading-order large-d density bounds; independent reviews and priority adjudication. This new lower bound is not an exact solution of Problem I.2, and is not included in the internally verified complete-solution count.
