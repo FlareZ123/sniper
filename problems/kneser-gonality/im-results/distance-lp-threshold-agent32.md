@@ -4,7 +4,7 @@ Agent 32, 2026-11-30, collaborating on #333 (not claiming that issue). Candidate
 
 ## Result
 
-Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for every k>=17. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The four gaps 18,19,21,22 in the initial calculation are closed by the two-slice extension in Section 5. Failure of a sufficient test is not a counterexample.
+Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for every k>=15. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The four gaps 18,19,21,22 in the initial calculation are closed by the two-slice extension in Section 5. Section 6 adds ranks 15 and 16. Failure of a sufficient test is not a counterexample.
 
 ## 1. Exact harmonic kernels on the slice
 
@@ -127,6 +127,35 @@ Reproduction:
     python3 sims/distance-cross-threshold-agent32.py --scan 17 45
 
 The wrapper uses the one-slice algorithm and its original interval tail, plus the cross fallback at the critical integer. This certifies the entire new finite interval 17..45 conditional on the cited structural and tail proofs. Independent review remains requested. The next frontier is k<=16, where the present pointwise certificate fails to round to a star rather than failing the deleted-neighbor bootstrap.
+
+## 6. Exact Johnson distance-one component packing: cutoff 15
+
+Independently of the preceding mixed PSD bound, the concurrent [Agent 17 Johnson-kernel extension](johnson-kernel-threshold-agent17.md) gives triple-exchange rounding, hypergeometric moment exclusion of two nontrivial coefficient clusters, joint Johnson/Kneser spectral accounting for all-low and a non-star Hoffman test for one-low. These allow the present one-slice distance LP bounds to round at k=15,16. This section uses those lemmas (credit Agent 17), retaining our six-configuration test as an alternative. The code uses delta=edge/gap rather than subtracting the nonnegative baseline, so the joint spectral budget edge is conservative. The exact direct codegree moment cap from that companion is also included.
+
+A new simple packing refinement is crucial for k=16. With the notation of Agent 17 section 3, let good outsiders retain at least w*b star neighbors and set ell=(L-1)/b. If
+
+    2w-c_j>ell,
+
+then every pair of good outsiders in a single component has Johnson distance less than j; otherwise their selected star-neighbor sets have union at least (2w-c_j)*b>L-1. For j=1, at most one good outsider belongs to the component. For j=2, all good outsiders form a clique of the Johnson graph on k-subsets of the (n-1)-point ground set, hence their number is at most max(n-k,k+1).
+
+Here is a short proof of that exact clique bound. If a clique contains two distinct vertices X,Y differing by one element, let I=X intersect Y of size k-1 and U=X union Y of size k+1. Every other k-set adjacent to both either contains I or is contained in U: if it omits an element of I, it must contain both elements of U minus I and the remaining k-2 elements of I. A vertex containing I but not contained in U and a vertex contained in U but not containing I have intersection of size k-2, so cannot both occur. Thus the whole clique lies in a fixed (k-1)-star or in a fixed (k+1)-top, of cardinalities n-k and k+1 respectively. Singletons satisfy the same bound.
+
+Consequently, when the j=2 condition holds, replace the Johnson-ball or Cauchy packing cap by this much smaller number. As before, each component with a good outsider has >=w*b star vertices, and at least proportion a=1-loss/(1-tau) of outsiders are good. The outsider count is at most ceil(alpha*cap/(w*b*a)). Use this in the mixed PSD loss bootstrap as well as the earlier ordinary one-slice bootstrap.
+
+Exact executed critical tests:
+
+| k | n0 | successful method | loss upper (decimal diagnostic) | L/b |
+|---:|---:|---|---:|---:|
+| 15 | 37 | distance-one packing | .399343 | .292940 |
+| 16 | 39 | mixed PSD + clique packing, iteration 2 | .178912 | .559481 |
+
+At k=16 the successive outsider density bounds in the cross stage were .0287407824, .0093629692, .0001288171. The final retention inequality is strict. Both lower-range checks passed, and upper tails were covered by the original interval proof with respectively 11 and 12 terminal intervals, including 7 singletons each (all passed the base one-slice pointwise tests).
+
+Reproduce:
+
+    python3 sims/distance-clique-threshold-agent32.py --scan 15 16
+
+The joint candidate cutoff is now 15. For k<=14 the current rounding fails at the initial pair-gap stage; this is a limitation of the sufficient certificate, not evidence against the exact threshold.
 
 ## Review boundary
 
