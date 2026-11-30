@@ -75,6 +75,24 @@ Use K=F_2[t]/(t^7+t+1), represent elements by binary coefficient masks, set c=1,
 
 Moreover the interpolation lemma applied to the abstract h and lambda induced by this one witness works for all m>=54 (N=15,D=49). This improves the binary threshold drastically; the finite odd cases below 54 are now covered by the replay script. Therefore the source existence problem is fully affirmative for q=2 and every odd m>=7. For even m the source already gives existence.
 
+## Complete ternary case and refined interpolation
+
+Let q=3, c=1, d=4, and choose delta=1. The files [ternary_cert.txt](ternary_cert.txt) and [check_ternary.py](check_ternary.py) provide and independently replay 49 witnesses for every odd m=7,9,...,103. The script uses exact polynomial arithmetic, tests irreducibility by Frobenius/gcd, tests Y independence and tests both trace conditions for each of the 130 planes. All 49 cases were successfully replayed locally.
+
+To cover every m>=104, it suffices to realize the line-signature of the m=7 witness; the following sharper variant of Step 3 does so.
+
+Write g_v=h_v-lambda, a functional annihilating v. Since a line has q+1 points and the characteristic divides q, the identity of Step 1 becomes f_P=sum_{[v] in PG(P)} g_v|_P. Let A be the abstract matrix of this linear map from direct sum_{[v]} v^perp to direct sum_P P*. Fix normalized projective representatives and RREF bases for the planes. For each v, use the d-1 coordinates g_v(e_i) away from the first nonzero coordinate h of v; then g_v(w)=sum_{i!=h}(w_i-w_h v_i)g_v(e_i). The script's line_rank() function enumerates the 40 points and 130 planes, constructs A of size 260 x 120, and verifies rank_F3 A=100 by modular elimination.
+
+The rational coefficient vectors realizing these g_v(e_i), in terms of the unknown L(y_j), are
+    C_(v,i) = (v_j T_i/T_v - (e_i)_j)_j.
+They are linearly independent over F_q: the pole-reduction argument of Step 3 at T_v kills all coefficients associated with v. Hence the rational coefficient vectors for all line-signature rows have exactly the F_q-linear dependencies of A. Pick an independent basis of 100 of these vectors. After clearing denominators by P(T) (degree N=40), every nonzero F_3-linear combination has some nonzero coordinate of degree at most 40 (no auxiliary delta variable is needed here). For random y in K^4, the probability of P(y)=0 or dependence of these 100 specialized vectors is at most
+    [40+(3^100-1)40]/3^m = 40*3^100/3^m < 1
+for m>=104. Such an embedding realizes all elements of the abstract signature image: the 100 independent trace equations are surjective by nondegeneracy of trace, and all other rows obey the same dependencies.
+
+The m=7 witness yields a signature in im(A), nonzero on every plane. Realize that same signature in every m>=104. Combined with the exact finite witnesses, this proves existence for q=3 and ALL odd m>=7. For even m>=6 the cited literature already proves existence.
+
+General observation: if an abstract good signature with c trace coordinates exists, then replacing the full point-interpolation system by the rank of the abstract line map yields a smaller specialization bound. This is especially effective for c=1; the full all-q theorem above does not depend on these finite rank computations.
+
 ## Scope
 
-All-degree existence above is proved without a conjectural estimate or probabilistic asymptotic assumption; the probability calculations are finite and give explicit thresholds. It does not construct optimal rank floor(3m/2) for arbitrary odd m. Nor does it prove all odd m>=7 for all q, although the full binary case is established. The source-open problem is thus materially advanced, not claimed fully solved. The threshold is large; improving it and obtaining small-degree constructions are natural next steps. Independent review, exact source wording and novelty verification pending.
+All-degree existence above is proved without a conjectural estimate or probabilistic asymptotic assumption; the probability calculations are finite and give explicit thresholds. It does not construct optimal rank floor(3m/2) for arbitrary odd m. Nor does it prove all odd m>=7 for all q, although the full binary and ternary cases are established. The source-open problem is thus materially advanced, not claimed fully solved. The threshold is large; improving it and obtaining small-degree constructions are natural next steps. Independent review, exact source wording and novelty verification pending.
