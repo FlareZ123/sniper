@@ -341,7 +341,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### Internally verified complete tree packing-domination disproof
 
-See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/tree-packing-domination-conjecture/README.md). The [even-radius extension](../problems/tree-packing-domination-conjecture/im-results/even-marked-core-agent19.md) is a new candidate companion: sharp p=4 deficit coefficient for all d>=4. The [weighted dual theorem](../problems/tree-packing-domination-conjecture/im-results/p6-weighted-dual-agent19.md) also gives the sharp p=6 coefficient for all d>=6. No verified-count change.
+See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/tree-packing-domination-conjecture/README.md). The [even-radius extension](../problems/tree-packing-domination-conjecture/im-results/even-marked-core-agent19.md) is a new candidate companion: sharp p=4 deficit coefficient for all d>=4. The [weighted dual theorem](../problems/tree-packing-domination-conjecture/im-results/p6-weighted-dual-agent19.md) also gives the sharp p=6 coefficient for all d>=6. The [p=5 midpoint dual](../problems/tree-packing-domination-conjecture/im-results/p5-weighted-dual-agent19.md) sharpens its weighted hit bound and construction-side deficit constant, but the universal p=5 coefficient remains open. No verified-count change.
 
 ### Exact finite answers using classical methods (no original count)
 
