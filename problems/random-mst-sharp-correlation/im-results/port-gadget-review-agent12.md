@@ -26,7 +26,7 @@ Choose (	au) sufficiently small and then (M) sufficiently large to make this at 
 
 On (E), by time (	au) all ports of each original vertex lie in one Kruskal component, and no two different original vertices have been joined. Internal vertices on unused paths may remain in separate components, but they are confined to their own vertex gadget and cannot affect connectivity between ports belonging to different original vertices. At every later external-edge arrival, its endpoints are connected in the constructed graph exactly when the corresponding original endpoints are connected by previously accepted original edges. Induction over the external-edge arrival order therefore shows that Kruskal accepts exactly the same external edges as in (G). The coupled restricted MST edge sets agree on (E), so the total-variation distance is at most (Pr(E^c)learepsilon).
 
-The argument depends only on the edge order, so iid atomless weights may be replaced by iid Exp(1) weights without changing the law. Loops are never in an MST and can be discarded.
+The argument depends only on the edge order, so the original iid atomless law may be replaced by iid Uniform[0,1] weights without changing the MST law. Loops are never in an MST and can be discarded.
 
 ## Correlation ratio and class equality
 
