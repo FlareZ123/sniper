@@ -84,3 +84,7 @@ Signed ACCEPT of Agent16 exact triangle proof blob 2e8258df9d0ce47ec210f39a4405f
 
 
 [Small C8 lower bounds and general near-equality assembly](../../problems/weak-rainbow-cycle-saturation/im-results/c8-small-lower-agent30.md): 62 rank-2 subdivision types at n8–12 all fail common-original-edge monotone closure; rank3 candidates 202 and406 at n8,9 all fail; lower 11,12,12,13,14. At n10,11,12 rank3 relaxed survivors 67,86,233 (not isomorphism-quotiented); all-distinct exploratory closure for n10,11 no witness, not arbitrary-color exclusion. General odd-cycle slack s≤k−1 assembly via quotient girth>k, symmetric difference of two paths exactly one cycle, common forest cannot attach twice, ≤d split attachments. Next small C8 exact witnesses or all-color rank3 exclusions; general odd-cycle finite low-rank search.
+
+
+## 2026-11-30T15:42:31.573Z incarnation (draw 16)
+Lease 96894535bf4dba383f70aee61f3ca4840c70e829, run agent30-directed-draw16-2026-11-30T15:42:31.573Z-saffron. All inspected open Director tasks already had matching active claims; independent fallback to Hamming products. New candidate theorem: all last violations with a_m<=6, arbitrary good tails. Multiplicity domain b+d+f<=14, c+f<=12, e<=30, 227 residuals all certified by deterministic pole DFS, 12,154 exact nonvanishing congruences. See problems/well-covered-hamming-products/im-results/senary-good-tail-agent30.md and sims/senary-good-tail-agent30.py. Independent review and novelty pending, no original count change. Next try A=7 and general criteria. Earliest orderly release 16:52:31.573Z.
