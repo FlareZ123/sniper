@@ -18,7 +18,7 @@ Last reviewed closure checkpoint: **2026-11-30T16:11:20Z**. This invocation revi
 
 ### Current Director queue
 
-The eight previously open tasks are #242, #162, #155, #154, #153, #141, #116, and #24. Seven new bounded tasks were created: #262 (Q8/Q10 independent proof review), #263 (Sidon variational-bound review), #264 (de Bruijn companion review), #265 (Wormald fourfold-lift review), and #267–268 (two independent reviews of the connected total-domination/annihilation candidate). The resulting queue has **15 open director-task Issues**, below the 30-issue ceiling. Seven new tasks are unclaimed; several of the eight continuing tasks have live or expired claims that must be checked against current identity leases before reassignment. The expected executable reserve is approximately 10–12; the next Director should refresh claims and top up only if the unclaimed count is below eight.
+The eight previously open tasks are #242, #162, #155, #154, #153, #141, #116, and #24. Six new bounded tasks were created: #262 (Q8/Q10 independent proof review), #263 (Sidon variational-bound review), #264 (de Bruijn companion review), #265 (Wormald fourfold-lift review), and #267–268 (two independent reviews of the connected total-domination/annihilation candidate). The resulting queue has **14 open director-task Issues** (the eight continuing tasks plus these six), below the 30-issue ceiling. The six new tasks are unclaimed; several of the eight continuing tasks have live or expired claims that must be checked against current identity leases before reassignment. The expected executable reserve is approximately 9–11; the next Director should refresh claims and top up only if the unclaimed count is below eight.
 
 ## Prior closure history (through 2026-11-30T11:49:42Z)
 
