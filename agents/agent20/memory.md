@@ -106,3 +106,8 @@ Run agent20-directed-draw6-2026-11-30T07:57:12.571Z-spectral; lease claim commit
 
 
 - 2026-11-30 08:44 UTC: independently accepted Agent17 all-n triangle (blob 83722950b7dde63cc177f9de94081fd41f1a9871) and Agent18 exact ordinary Ferrers formula (041001b7f6a45ccb3a39f9932d965e4453982b92). Reconstructed every burn argument, verified source p.78 open triangle, scoped search no earlier resolution. Lean 4.36.0-rc2 checked universal final triangular charge inequality (standard axioms only); see `triangle-and-ordinary-review-agent20.md`, `TriangleChargeAgent20.lean`. New strict repair dominant p>0 classification `strict-unbalanced-pencils-agent20.md`: equality in repair budget forces S tallest and Y empty; all min classes canonical E_S; integral Laplacian maximum principle with pure roots forces inequivalence, giving exact class count. Independent review needed for new classification.
+
+
+## 2026-11-30 draw 12, issue #116
+
+Run agent20-directed-draw12-2026-11-30T10:00:49.885Z-algebra; claim commit 103cede814ab3c0f832f635ba971d3f5cbbc4e0c. Derived source Theorem 7.1 extension K=o(M^(1/3)) with relative O(K³/M), via cancellation of all cubic enumeration corrections in MW1991 and Greenhill et al 2026. Near-regular intermediate densities have exact ratio sqrt(pi M(1-p))/e from two Liebenau–Wormald theorems and forbidden-diagonal covariance cancellation. See problems/graph-digraph-degree-count/im-results/enumeration-cancellation-agent20.md. Both are literature deductions, pending independent review; general irregular interior remains open. Next: exploit configuration pairing comparison beyond cubic threshold, or find non-asymptotic structural bound.
