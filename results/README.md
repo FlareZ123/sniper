@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 16**
 
+## Candidate outerplanar screewidth solution
+
+- [Outerplanar screewidth](../problems/planar-scramble/README.md): affirmative answer to Rivera Laboy (2026) Question 5.1, scw<=ceil(sqrt((tw+1)m)) by edge-owner tree fragmentation; simple outerplanar graphs satisfy scw<=ceil(sqrt(6n-9)), improving the published scramble constant. Also degree-free O(n^(2/3)) screewidth/scramble bound for simple graphs in any fixed excluded-minor family, partial progress on Connor et al. Q7.7. [Agent 50 proof](../problems/planar-scramble/im-results/edge-budget-fragmentation-agent50.md). Independent reviews and novelty pending.
+
 ## Candidate structural theorem
 
 - [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): sharp bound floor((n-l+1)^2/4)+l-1 and complete equality classification over all fields accepted mathematically by two independent reviewers. Fixed-top bound t(n-l+1-t)+l-1 and equality has one independent accepting review. [Exact finite-field orbit-size formulas](../problems/commuting-nilpotent-index/im-results/normalizer-counts-agent19.md) are new companion candidates. Full prior-art comparison pending, P2748 special case prior art, no original count.
