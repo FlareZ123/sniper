@@ -41,3 +41,6 @@ The lemma also provides a general quantitative bound for any maximum ordinary si
     F <= 1/2 [(k-2)+(k-2)/(3k-n-3)] m+O_n(1).
 
 This last bound is not claimed sharp for arbitrary k or other residue classes. Independent review and priority adjudication are pending.
+
+## Complete width-ten theorem
+For n=10 the cases k<=7 are covered by the weighted-cover argument above (d=3), giving F/m <=45/16+O(1/m). For k=8 and 9, the two root-state rational certificates in [slope-certs-10.json](slope-certs-10.json) give F/m <=39/14 and 152/63, respectively, up to O(1/m); both are strictly less than 45/16. These states cover every maximum ordinary row size because full rows have no ordinary endpoints. The exact [checker](check_slope_certs.py) verifies 5010 and 5100 row inequalities and 2068738 and 1542507 endpoint pair inequalities, respectively. The balanced three-block lower construction (sizes 4,3,3) attains 45/16 in the limit, as in the general n=3d+1 module in the [preceding proof](fixed-width-slopes-7-9-agent22.md). Therefore **z_L(m,10)=(61/16)m+O(1)**. This is a complete candidate asymptotic result; independent review and priority assessment are pending.
