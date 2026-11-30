@@ -4,6 +4,7 @@ Six distinct original problems are internally verified (P2804, P2604, Mizzi's cu
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Higher-terminal distance packings and separators](higher-terminal-distance-packings/README.md) | Candidate sharp four-terminal theorems; general conjectures open | Exact packing and separator bounds for r=4, sharp packing coefficient for arbitrary r; all atlas checks pass. |
 | [All equality graphs for triameter packing bound](triameter-packing-equality/README.md) | Candidate general-k classification | Exact layered iff with local ambient-diameter-k blocks. k=1 externally reported; extension to k>=2 review and novelty pending. |
 | [Exact triameter at prescribed minimum degree](triameter-minimum-degree/README.md) | Candidate complete solution | Hak–Kozerenko Q2 (arXiv:2611.17259v1): closed formula for every n,d via degree-biased 2-packing with uncovered-fiber penalty and explicit extremal blow-ups. Two reviews and novelty pending. |
 | [Ferrers rook gonality conjecture](ferrers-rook-gonality/README.md) | Candidate complete disproof | Conjecture 3.3 (PUMP 2025): exact gonality max(a,b) for hook-square family (a,2,1^(b-2)), a,b>=4, vs predicted a+b-3. Explicit degree-four witness contradicts published F5 in Theorem 4.6; unbounded gap. Review A accepts and proves exact long-arm arbitrary-interior theorem (min arm >= interior size+2), general lower/upper bounds and single-interior-row/column formula. Second original review, extension review and coordinated novelty pending. |

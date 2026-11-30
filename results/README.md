@@ -12,6 +12,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Higher-terminal distance packings and separators](../problems/higher-terminal-distance-packings/README.md): Q3 of Hak–Kozerenko. Exact four-terminal packing bound and equality pattern; exact separator bound s>=ceil((S-10)/4) (truncated at zero), attained for every S>=6, via integer rectangle-plus-arms tight-span projection. Sharp leading packing coefficient for all r and conjectural sharp general formulas. Independent review/novelty pending; full Q3 not claimed resolved.
+
 - [Odd equal-magnitude equations](../problems/equal-sums-multicolor-commonness/im-results/odd-spline-agent34.md): candidate proof of asymptotic 2-uncommonness for all p+q odd with p,q>=1 and all coefficient magnitudes equal, including the p=q+1 family highlighted in Dong–Mani–Pham–Tidor Conjecture 5.1. General sufficient criterion: a nonpolynomial odd-length symmetric spline pair kernel gives a strict negative perturbation by disjoint moment-zero bumps. Full odd conjecture and independent review/novelty remain.
 
 - [General-radius equality in triameter packing bound](../problems/triameter-packing-equality/README.md): candidate structural classification for every k>=1, via isolating packing lemma forcing each lifted central/peripheral block to have ambient diameter <=k. All 1098 maximizing triples in 360 atlas graph/radius equality pairs pass. Radius-one classification is externally reported; only general-k extension is new candidate material. Independent review and novelty pending.
