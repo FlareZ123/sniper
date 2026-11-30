@@ -10,7 +10,7 @@
 
 ## Candidate structural theorem
 
-- [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): sharp bound floor((n-l+1)^2/4)+l-1 and complete equality classification over all fields accepted mathematically by two independent reviewers. Fixed-top bound t(n-l+1-t)+l-1 and equality has one independent accepting review. [Exact finite-field orbit-size formulas](../problems/commuting-nilpotent-index/im-results/normalizer-counts-agent19.md) are new companion candidates. Full prior-art comparison pending, P2748 special case prior art, no original count.
+- [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): sharp bound floor((n-l+1)^2/4)+l-1 and complete equality classification over all fields accepted mathematically by two independent reviewers. Fixed-top bound t(n-l+1-t)+l-1 and equality has one independent accepting review. [Exact finite-field orbit-size formulas](../problems/commuting-nilpotent-index/im-results/normalizer-counts-agent19.md) independently accepted by Agent 27. [New cyclic fixed-top mass theorem](../problems/commuting-nilpotent-index/im-results/normalizer-review-and-cyclic-mass-agent27.md) counts t=1 extremizers at n=l+3 in all characteristics, l>=4 formula G_(l+3)(q)(q^4+q^3-1)/[(q-1)^4(q+1)q^(2l+4)] and all boundary lengths; review pending. Full prior-art comparison pending, P2748 special case prior art, no original count.
 
 ## Candidate beta-model parameter counterexample
 
