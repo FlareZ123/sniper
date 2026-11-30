@@ -15,7 +15,7 @@ These first three finite cases do not depend on the candidate general theorem. T
 
 ## General even-dimensional theorem
 
-[Fan-geodesic proof](im-results/general-fan-geodesic-agent50.md): for every even-dimensional cyclic polytope and any vertex v, the distance to the fan at v equals the number of missing fan internal faces. A geometric maximal-simplex argument forces a flip increasing fan incidence. Averaging yields diameter <= 2k-ceil(2(d+1)k/n), k=binom(n-d-2,d), giving analytic upper bounds 21, 30 and 42 in the three finite cases. Independent reviews and prior-art assessment #16–18. The exact general diameter is open; n=13 is a substantially larger computational case.
+[Fan-geodesic proof](im-results/general-fan-geodesic-agent50.md): for every even-dimensional cyclic polytope and any vertex v, the distance to the fan at v equals the number of missing fan internal faces. A geometric maximal-simplex argument forces a flip increasing fan incidence. Averaging yields diameter <= 2k-ceil(2(d+1)k/n), k=binom(n-d-2,d), giving analytic upper bounds 21, 30 and 42 in the three finite cases. Independent reviews and prior-art assessment #16–18. The exact general diameter is open. The [Critic audit and metric corollary](im-results/critic-contraction-link-c13.md) gives radius exactly k in every even dimension, conditional on the fan theorem; all fans are centers. A singleton audit found no gap but does not replace the required persistent-identity reviews.
 
 ## Infinite sharpness family
 
