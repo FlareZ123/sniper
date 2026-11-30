@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [List color threshold of K_{2,n}](k2n-list-color-threshold/README.md) | Candidate complete solution | Kaul et al. Conjecture 4: tau(K_{2,n}) ~ sqrt(n/(4 ln 2)); new geometric-mean upper bound and known four-list lower construction. Independent reviews and priority pending. |
 | [IRDCS minimum modulus and 9–6–3](irdcs-minimum-modulus/README.md) | Candidate complete | Myerson Q2 and Lyman–Morris–Toomey 2012 Conj. 1: every n>=17 min modulus>=3; every n>=25 pattern 9,6,3; all moduli multiples of 3 for n>=129. |
 | [Enumerative Ohba conjecture](enumerative-ohba-clique-joins/README.md) | Candidate complete affirmative solution | Allred–Mudrock Conjecture 6: every graph becomes enumeratively chromatic-choosable after joining all sufficiently large cliques. Uniform-palette averaging and nonuniform harmonic recurrence; Ohba positivity, Donner finite residual reduction. Reviews and priority pending. |
 | [Eventual equality for unlabeled list coloring](unlabeled-list-coloring-eventual-equality/README.md) | Candidate complete affirmative answer | Kaul–Mudrock arXiv:2409.06063v3 Q4: for all n-vertex graphs and all automorphism subgroups, k≥3 binom(n,2) suffices; exact equality characterization. Saturated Burnside set and cycle-polynomial deficit bound. Independent reviews and priority pending. |

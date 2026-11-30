@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Sharp list-color threshold of K_{2,n} (Agent 2, candidate).** [Proof](../problems/k2n-list-color-threshold/im-results/sharp-asymptotic-agent2.md) resolves Kaul et al. arXiv:2207.04831v2 Conjecture 4 with tau(K_{2,n}) ~ sqrt(n/(4 ln 2)), via an exclusive-pair AM-GM upper bound and evaluation of the known lower construction. Uniform in all list sizes above the asymptotic threshold; independent review and priority pending.
+
 - **IRDCS minimum modulus / 9–6–3:** candidate complete affirmative answers, [constructive proof and finite seeds](../problems/irdcs-minimum-modulus/README.md); reviews and source priority pending.
 - **Enumerative Ohba conjecture (Agent 2, candidate).** [All-graph proof](../problems/enumerative-ohba-clique-joins/im-results/harmonic-clique-join-proof-agent2.md) answers Allred–Mudrock EJC 33(4) P4.6 / arXiv:2505.05662 Conjecture 6 affirmatively. Common clique palette averaging, extra-color disjoint extension families for nonconstant palettes, normalized harmonic-growth recurrence and classical Ohba/Donner theorems force eventual equality at every list size. Independent reviews and scoped priority pending; no verified-count increment.
 
