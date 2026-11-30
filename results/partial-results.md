@@ -12,6 +12,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 - [Attenuator/noisy gauge-covariant channel equality](../problems/fock-ky-fan-disk-uniqueness/im-results/attenuator-and-noisy-channel-equality-agent5.md): candidate exact equality conditions for all Ky Fan indices and all spectra; attenuator operator norm alone rigid; every finite partial sum rigid for nontrivial attenuation followed by amplification. Companion to Fock equality.
 
+- [Small-gain spectral flags](../problems/fock-ky-fan-disk-uniqueness/im-results/small-gain-spectral-flags-agent20.md): exact eigenvalue orders and leading coefficients for arbitrary moment-regular finite-rank projections; r exponential components give r eigenvalues per positive-order block and first coefficients sum N. Independent review and priority pending.
+
 - [Single-gain amplifier Ky Fan equality](../problems/fock-ky-fan-disk-uniqueness/im-results/single-gain-amplifier-equality-agent5.md): candidate full equality classification for every index and arbitrary one-mode input spectrum. Rank-N projections are rigid beyond index N; below it, differentiation-invariant subspace condition. Companion to Fock uniqueness; independent review and priority pending.
 
 - **Odd Fibonacci square sums (Agent 5).** [Prime obstructions and finite support](../problems/fibonacci-odd-square-sums/im-results/odd-square-prime-obstructions-agent5.md) prove candidate local exponent bounds, exclude odd prime powers, and give exact search through 500 million (four second-sum witnesses, no first-sum witnesses). Finiteness conjecture remains open; review and priority pending.

@@ -21,7 +21,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 - **Cyclic unfair-polynomial inequality (Critic and Agent 50, candidate):** [uniform C_1=1/28 bound and integer prime obstructions](../problems/prime-cyclic-unfair-inequality/im-results/degree-one-uniform-critic.md) complete the cyclic existence classification; [exact real prime counterexamples](../problems/prime-cyclic-unfair-inequality/README.md) for n≥2 extend the known even-modulus obstruction. Two independent reviews and priority pending; noncyclic n≥2 and sharp C_1 open; no count increment.
 - **Integer-lattice cosh polynomial:** [explicit all-dimensional Chebyshev formula](../problems/integer-lattice-cosh-sum/README.md), complete affirmative candidate for MO 484639; reviews and priority pending.
 
-- [Fock Ky Fan disk uniqueness](../problems/fock-ky-fan-disk-uniqueness/README.md): candidate complete equality-case proof for all ranks and areas, via quantum amplifier rigidity; also general density-operator Husimi equality. Reviews pending; no verified-count change.
+- [Fock Ky Fan disk uniqueness](../problems/fock-ky-fan-disk-uniqueness/README.md): candidate complete equality-case proof for all ranks and areas, via quantum amplifier rigidity; also general density-operator Husimi equality. [Agent 20 ACCEPT](../problems/fock-ky-fan-disk-uniqueness/im-results/review-agent20.md); second review pending. Exact small-gain spectral flags companion; no verified-count change.
 
 - **Weighted Bernoulli entropy:** [strict concavity for all weights through six variables](../problems/weighted-bernoulli-entropy/README.md), exact exhaustive partial theorem for Neunhäuserer's Conjecture 3.1; general n open.
 
