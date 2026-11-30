@@ -336,7 +336,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### Internally verified complete tree packing-domination disproof
 
-See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/tree-packing-domination-conjecture/README.md).
+See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/tree-packing-domination-conjecture/README.md). The [even-radius extension](../problems/tree-packing-domination-conjecture/im-results/even-marked-core-agent19.md) is a new candidate companion: sharp p=4 deficit coefficient for all d>=4; no verified-count change.
 
 ### Exact finite answers using classical methods (no original count)
 
