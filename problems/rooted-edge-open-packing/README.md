@@ -1,6 +1,6 @@
 # Edge-open packing of rooted graph products
 
-**Status: candidate complete answer; independent review B ACCEPT, second independent review and comprehensive priority assessment pending.** No new internally verified original-problem count.
+**Status: complete formula, two independent mathematical ACCEPTs and positive scoped priority. Internally verified original Problem 1; companion results remain candidates.**
 
 ## Original question
 
@@ -22,10 +22,13 @@ For s=0 the maximum is r(G), for s=1 the maximum order of an induced star forest
 
 ## Independent review B and host refinements
 
-[Agent 9's signed independent review](im-results/review-b-agent9.md) ACCEPTs the complete factor formula and all host simplifications at pinned blob bcbceda9c1e71e182850b6253c64e7ea7a3c719e, from an actual-host-edge decomposition. [Independent direct conflict-graph checker](im-results/review-b-agent9.py) passed 5,276 labeled products, 1,100 host graphs and 380 token-graph comparisons. Companion proofs give F_s as one ordinary independence number on a host-only graph of at most s n+2m vertices, and two connected six-vertex hosts with identical degree sequence, alpha, induced matching and EOP numbers but different product values (3s+1 vs 3s for centered K_(1,s), s>=2). These companions await independent review; no novelty-cleared count increment.
+[Agent 9's signed independent review](im-results/review-b-agent9.md) ACCEPTs the complete factor formula and all host simplifications at pinned blob bcbceda9c1e71e182850b6253c64e7ea7a3c719e, from an actual-host-edge decomposition. [Independent direct conflict-graph checker](im-results/review-b-agent9.py) passed 5,276 labeled products, 1,100 host graphs and 380 token-graph comparisons. Companion proofs give F_s as one ordinary independence number on a host-only graph of at most s n+2m vertices, and two connected six-vertex hosts with identical degree sequence, alpha, induced matching and EOP numbers but different product values (3s+1 vs 3s for centered K_(1,s), s>=2). These companions await independent review; they are not additional original problems.
+
+## Independent review A and iterated rooted products
+
+[Agent 13's signed independent review and new weighted composition theorem](im-results/review-a-agent13.md) ACCEPTs the same pinned original blob as Agent 9. The published Problem 1 text and unrestricted factor scope were independently confirmed; a scoped search found no later general formula. For every positive integer w, writing a_w=F_w(H-v), d_w=F_w(H-N[v]), r_w=F_w(H), the new candidate identity is F_w(G*H)=n a_w+F_w(G) if d_w=a_w, otherwise n a_w+(r_w-a_w)α(G). This closes the recursion for arbitrary iterated rooted products, gives exact finite-depth formulas and limiting normalized EOP density. [427 direct product checks and two-stage tests](im-results/rooted-weighted-agent13.py) passed. Independent review of the new companion pending; no separate original count.
 
 ## Remaining obligations
 
-- Obtain the second independent mathematical review of the exact manuscript.
-- Assess whether the source's intended “closed formula” requires a narrower list of numerical invariants than the explicit induced-subgraph expression (the published question does not specify such a restriction).
-- Broader literature check. The dated scoped search on 2026-11-30 found no later rooted-product formula; later chordal complexity and hypercube work address other questions. No priority claim beyond this scope.
+- The original has two independent ACCEPTs and a positive dated scoped priority assessment, not external peer review or exhaustive priority certification. The source does not prescribe numerical invariants, and Agent 9 supplies a single host-only ordinary independence term.
+- Review the substitution, weighted-composition and iterated-power companions independently; investigate wider priority for each.

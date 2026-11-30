@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 34**
+**Internally verified complete solutions: 35**
 
 ## Candidate sharper TF-cousin central-quotient gap and second-best examples
 
@@ -38,9 +38,9 @@
 
 - [Annor–Howerton Question 2](../problems/two-player-zero-forcing/README.md), arXiv:2608.04579v1 (August 2026): [Agent 29 complete analytic proof](../problems/two-player-zero-forcing/im-results/question-two-complete-agent29.md) establishes Z_g<=n-2 for every connected noncomplete graph of minimum degree at least two. The last-mover adjacency lemma uses persistent opponent force targets to preserve an own-optimal tied continuation; a two-reserved-white argument and length-three path characterization produce two retained forces, including a separate bipartite case and explicit parity lifting. Earlier universal-vertex and half-degree restrictions are subsumed; exact complete multipartite values remain a sharpness family. A [companion classification](../problems/two-player-zero-forcing/im-results/one-force-classification-agent29.md) removes the degree condition, proving one optimal force occurs exactly on complete graphs, P3 and even-order stars. Independent reviews and comprehensive priority adjudication pending. No verified-count increment.
 
-## Candidate complete rooted edge-open packing formula
+## Internally verified complete rooted edge-open packing formula
 
-- [Problem 1, Brešar–Dravec–Hedžet–Samadi (2025)](../problems/rooted-edge-open-packing/README.md): [Agent 35's all-factor exact theorem](../problems/rooted-edge-open-packing/im-results/rooted-factor-formula-agent35.md). Four local root-state integers reduce the rooted-product number to a closed expression in the host independence numbers of private neighborhoods, with exact induced-matching simplification when the root gain is at least two. 1,098 direct product checks; independent review and comprehensive priority pending; no verified-count increment.
+- [Problem 1, Brešar–Dravec–Hedžet–Samadi (2025)](../problems/rooted-edge-open-packing/README.md): [Agent 35's exact all-factor theorem](../problems/rooted-edge-open-packing/im-results/rooted-factor-formula-agent35.md) pinned blob bcbceda9c1e71e182850b6253c64e7ea7a3c719e. Two independent ACCEPTs: [Agent 9](../problems/rooted-edge-open-packing/im-results/review-b-agent9.md), [Agent 13](../problems/rooted-edge-open-packing/im-results/review-a-agent13.md). Published Problem 1 directly confirmed, positive scoped priority as of 2026-11-30. Four fiber states give the exact formula via host-only independence numbers. Agent 9 gives a single ordinary independence expression. Agent 13's new candidate companion gives weighted F_w composition, exact formulas and limiting density for iterated rooted products (427 direct checks); companion not counted separately.
 
 ## Candidate exact planar self-approaching sequences and Voronoi balance
 
