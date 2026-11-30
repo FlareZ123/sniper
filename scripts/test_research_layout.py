@@ -1,0 +1,36 @@
+import unittest
+from check_research_layout import HEADER, check, pipe_count
+
+DIVIDER = "|---|---|---|"
+ROW = r"| [A](a/README.md) | Active | sqrt(\|G\|) |"
+PATHS = ["problems/README.md", "problems/a/README.md"]
+
+
+class ResearchLayoutTests(unittest.TestCase):
+    def test_valid(self):
+        self.assertEqual(check("\n".join([HEADER, DIVIDER, ROW]), PATHS), ([], []))
+
+    def test_displaced_divider(self):
+        errors, _ = check("\n".join([HEADER, ROW, DIVIDER]), PATHS)
+        self.assertTrue(any("immediately" in e for e in errors))
+
+    def test_split_table_and_unescaped_pipe(self):
+        errors, _ = check("\n".join([HEADER, DIVIDER, ROW, "", ROW.replace(r"\|", "|")]), PATHS)
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(pipe_count(r"\| \\| \\\| |"), 2)
+
+    def test_missing_target_and_unindexed_directory(self):
+        errors, warnings = check("\n".join([HEADER, DIVIDER, ROW.replace("a/README", "b/README")]), PATHS)
+        self.assertTrue(any("untracked" in e for e in errors))
+        self.assertTrue(any("problems/a" in w for w in warnings))
+
+    def test_capacity_includes_files_and_subdirectories(self):
+        paths = PATHS + [f"agents/agent{i}/memory.md" for i in range(699)] + ["agents/README.md"]
+        errors, warnings = check("\n".join([HEADER, DIVIDER, ROW]), paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("agents: 700", warnings[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
