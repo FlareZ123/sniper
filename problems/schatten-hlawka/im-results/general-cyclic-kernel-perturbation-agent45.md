@@ -98,3 +98,66 @@ The accompanying sharp equal-norm octic certificate supplies precisely the base 
 certifies \(H_+>0,H_->0,-L_8>0\) over the entire interval, by exact rational power-to-Bernstein conversion. All three rational expressions pass on a single interval (positive numerator and denominator Bernstein coefficients), without any subdivisions. Therefore the exact sharp equal-norm octic constant remains a valid strict upper bound for sufficiently close unequal norms in the critical total-norm region. A full unrestricted sharp proof still requires an explicit local radius and exterior coverage (or another global argument). 
 
 This general construction explains why anisotropic semidefinite feasibility near a cyclic extremizer is controlled by a two-dimensional scalar Hessian. It is not a claim that the required base trace Gram or the sign of the curvature holds at every even exponent. It can be applied independently when those hypotheses are certified. Independent review and novelty assessment pending.
+
+
+## 5. Universal analytic curvature sign for the critical parameter range
+
+**Strengthening.** For every real \(p\ge4\) and \(2/3\le t\le1\), the scalar curvature quadratic \(L_p(t;k,0)\) has a strictly negative minimum over \(k>0\). Consequently for every even \(p\ge4\), on any compact base-Gram interval contained in \([2/3,1)\), the local strict unequal-norm descent theorem holds automatically whenever the base Grams have exactly the cyclic kernel. No further scalar certificate or anisotropic SDP is required. (The trace-Gram existence assumption is still essential.)
+
+Write \(x=t^{p-1}\), \(u=tx=t^p\), \(e=(1-t)^{p-2}/2^{p-1}\), \(v=(1-t)^p/2^p=e(1-t)^2/2\), and \(\rho=(1-t)^{p-2}/A=e(1+x)/(1-(1-t)e)\). The endpoint \(t=1\) is interpreted by continuity. Set \(g_+=1+\lambda(2^p-(1-t)^{p-1})\), \(g_-=1+\lambda(1-t)^{p-1}\). The definitions of \(A,V\) give the useful exact simplifications
+\[
+ \frac{H_+}{p(p-1)A}=\frac{u-t^2\rho}{2-t},\qquad
+ \frac{H_-}{p(p-1)A}=1-\rho.
+\]
+Indeed \(2^{p-1}=A(1+x)+(1-t)^{p-1}\); substitution into \(H_+\) and collecting the two powers of \(1-t\) gives the first identity.
+
+The discriminant condition for the quadratic \(L_p(t;k,0)\), after division by strictly positive factors, is precisely
+\[
+ D:=2(2+u)-\frac{(2-t)g_+^2}{u-t^2\rho}
+ -\frac{3g_-^2}{1-\rho}-2AC\lambda^2>0.
+\]
+For \(e=0\) the corresponding expression simplifies exactly to
+\[
+ D_0=2(2+u)-(2-t)u-3-\frac{(1-u)^2}{1+x}
+ =\frac{x(1+t)^2}{1+x}\ge\frac{25}{18}x.
+\]
+The following direct bounds control the difference for the actual \(e\).
+
+For \(p\ge4\), \(2/3\le t\le1\),
+\[
+ e\le1/72,\quad e/x\le3/64,\quad
+ 0\le\rho\le3e\le1/24,\quad t^2\rho/u\le9/64<1/4,\quad e/u<1.
+\]
+The second bound follows by writing \(e/x=(2t)^{-1}[(1-t)/(2t)]^{p-2}\); the others follow from their definitions. In particular both Hessian eigenvalues above are positive. Since \(v\le e/18\), the formulas
+\[
+ g_+=\frac{u-v}{1-v}+\frac{(1-u)e(1-t)}{2(1-v)},\qquad
+ g_-=1-\frac{(1-u)e(1-t)}{2(1-v)}
+\]
+imply \(0\le g_+\le u+e/4\) and \(0\le g_-\le1\). Thus
+\[
+ \frac{(2-t)g_+^2}{u-t^2\rho}-(2-t)u
+ \le\frac{2-t}{1-t^2\rho/u}
+ \left(\frac e2+\frac{e^2}{16u}+t^2\rho\right)
+ \le\frac{16}{9}\left(\frac12+\frac1{16}+3\right)e<7e,
+\]
+and
+\[
+ \frac{3g_-^2}{1-\rho}-3\le\frac{3\rho}{1-\rho}<10e
+\]
+for \(e>0\) (use non-strict bounds at \(e=0\)). Finally
+\[
+ 2AC\lambda^2=\frac{(1-u)^2}{1+x}
+ \frac{(1+2v)(1-2v/(1-t))}{(1-v)^2}
+ \le\frac{(1-u)^2}{1+x}.
+\]
+The last comparison follows because the numerator minus \((1-v)^2\) is
+\(2v(2-1/(1-t))-(4/(1-t)+1)v^2\le0\) for \(t\ge1/2\).
+
+Combining,
+\[
+ D\ge D_0-17e
+ \ge \left(\frac{25}{18}-\frac{51}{64}\right)x>0.
+\]
+This proves the discriminant claim by elementary inequalities only.
+
+For the local theorem, allow \(k=k(t)\) to be the positive minimizer of \(L_p(t;k,0)\), a continuous positive function on the compact interval. The strict negative minimum is uniform there. Choose a sufficiently small fixed \(\eta>0\); the curvature remains uniformly negative by continuity. The proof of Sections 2–3 is unchanged with \(\delta=k(t)\epsilon\), since \(k(t)\) is bounded on the compact interval. This yields a uniform local radius. This analytic criterion applies in particular to the certified quartic, sextic, and octic critical parameter ranges whenever the corresponding base-Gram kernel hypothesis has been established. It does not certify the full global exterior for higher powers.
