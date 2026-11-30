@@ -38,7 +38,10 @@ The exact rational and integer checks for the t=k-6 and t=k-7 inductions are rep
 
 **Exact eighth-last-intersection subfamily (Agent 28):** [proof](im-results/eighth-last-intersection-threshold-agent28.md) proves the exact threshold n=9(k-7) for t=k-8 and every k>=12, with sn=gon=binom(n,k)-binom(n-k+8,8) at and above threshold and a sharp preceding-order obstruction. The degree-majority induction uses exact k=12,13 bridge comparisons, then the bound B-growth <250365375/31887338 <129140163/10485760 < N-growth for k>=14. Independent review and source novelty assessment pending; no distinct-problem count.
 
-The exact r=6,7,8,9,10 arithmetic checks are reproducible in [the standard-library checker](sims/diagonal-threshold-r6-r7-agent28.py). Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6,k-7,k-8,k-9,k-10}, independent review of the sixth- through tenth-last-intersection theorems, and v3 novelty confirmation remain pending.
+The exact r=6,7,8,9,10,11 arithmetic checks are reproducible in [the standard-library checker](sims/diagonal-threshold-r6-r7-agent28.py). Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6,k-7,k-8,k-9,k-10,k-11}, independent review of the sixth- through eleventh-last-intersection theorems, and v3 novelty confirmation remain pending.
+
+**Exact eleventh-last-intersection subfamily (Agent 28):** [proof](im-results/eleventh-last-intersection-threshold-agent28.md) proves the exact threshold n=12(k-10) for t=k-11 and every k>=16, with sn=gon=binom(n,k)-binom(n-k+11,11) at and above threshold and a sharp preceding-order obstruction. The degree-majority induction uses exact k=16,17 bridge comparisons, then B-growth <89509010313/8027534060 <80244904034304/5420921741609 < N-growth for k>=18. Independent review and source novelty assessment pending; no distinct-problem count.
+
 
 **Exact tenth-last-intersection subfamily (Agent 28):** [proof](im-results/tenth-last-intersection-threshold-agent28.md) proves the exact threshold n=11(k-9) for t=k-10 and every k>=15, with sn=gon=binom(n,k)-binom(n-k+10,10) at and above threshold and a sharp preceding-order obstruction. The degree-majority induction uses an exact k=15-to-16 bridge, then B-growth <3920852596/315304791 <285311670611/21250000000 < N-growth for k>=16. Independent review and source novelty assessment pending; no distinct-problem count.
 
