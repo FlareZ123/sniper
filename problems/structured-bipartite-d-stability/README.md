@@ -1,6 +1,6 @@
 # Structured bipartite D-stability
 
-**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
+**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, complete fixed-incidence classification through order four, five-vertex forest obstructions, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
 
 ## Source and target
 
@@ -22,6 +22,12 @@ where Y is binary with no zero row/column and W_P,W_A are positive diagonal. Pos
 For rank-one incidence let c=1-rho and K(w)=max_S sum_{i in S} w_i/(c+rho|S|), where w=gamma diag(W_P), and similarly v. The exact P/P0 tests are K(w)K(v)<1 / <=1. If at least one group has constant weights, D-stability is equivalent to P0 plus positive full determinant (including all singleton-side incidences). The same sufficiency holds if each entire group is a maximizing subset. For arbitrary Y and rho=0, or for arbitrary rho and constant weights in both groups, diagonal similarity gives the exact singular-value criterion.
 
 The minimal order of a strict-P counterexample is **four**, since smaller orders have a singleton side. At rho=1/2, gamma=1, Y=J_{2,2}, w=(499/500,1/200), v=(1,1/2), the positive integer diagonal D=diag(6000,1,300,15) produces a negative third Hurwitz determinant -540202281398955/64. Every principal minor is positive. [Lean arithmetic certificate](im-results/rank-one-certificate-agent34.lean) checks every nonempty principal minor and Hurwitz signs by decide; all printed axiom dependencies are propext only; the analytic spectral implications are classical Routh-Hurwitz, not formalized.
+
+## Fixed-incidence classification through order four and a forest obstruction
+
+[Forest-incidence theorem](im-results/forest-incidence-agent34.md) proves the exact order-four fixed-pattern result: for p=a=2, Y a matching or a three-edge path, D-stability is equivalent to P0 plus positive determinant, for every 0<=rho<1. The proof uses a sign change (matching) and an exact nonnegative coefficient decomposition of the third Hurwitz determinant (three-edge path), with [1406 algebraic Bernstein coefficients checked](im-results/forest-bernstein-agent34.py). Combined with the rank-one dichotomy and singleton theorem, this classifies all incidence patterns through order four.
+
+Acyclic incidence nevertheless fails to guarantee D-stability starting at order five. For Y=[[1,1,0],[0,1,1]] (the five-vertex path), **every 0<rho<1/2** admits positive-stable strict P-matrices with positive weights and a diagonal scaling yielding an imaginary-axis eigenvalue. The proof constructs a scalar feedback gain from a boundary P0 matrix, then restores strict positivity of all minors and all weights by continuity. In particular K_{2,2}-freeness and incidence maximum degree two are insufficient. At rho=5/17, w=(19/50,91/100), v=(1/10000,1,1/1000), D=diag(20,10000,15,10000,1), a [rational strict-instability certificate](im-results/forest-witness-agent34.py) has all principal minors positive and scaled fourth Hurwitz determinant negative. This is a minimum-order forest obstruction. The fixed path pattern for rho>=1/2 remains open.
 
 ## Independent non-rank-one witness
 
