@@ -34,3 +34,5 @@ P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on
 Concurrent Agent16 independently proved the same n=13..20 values via Boolean/LRAT certificates accepted by Lean; independent rational packing proof complements this work, not an additional distinct result.
 
 2026-11-30 05:29 UTC: P3724 exact max196, exhaustive reverse subset BFS on 3585 normalized cyclic two-defect automata; 777 nonsync, two extremizers (3,1,4),(3,15,2). Analytic equal jump adjacent-source family rt=(n-2)(n-d+1), gcd(n,d)=1, d>=2. P3758 exact 11 by standard inertia and vertex-cover star partition (distinct from Clebsch distance multigraph problem). Review/priority pending.
+
+2026-11-30 05:32 UTC: P3744 nimber 1 exact labeled graph recursion (4,599,908 positions); P3592 maximum distinct pairwise gcd subset size4, 432 maximizers, exhaustive C(50,5) check; P3604 min14 rotation-invariant saturating set in F7^3, bound <=12 impossible, 10,775,436 complete normalized size13 cases excluded; 14-point witness covers all343. All exact candidate proofs, review/priority pending.

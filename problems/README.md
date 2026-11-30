@@ -4,6 +4,9 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P3744 C4-free saturation game](c4-free-saturation-game-k8/README.md) | Candidate complete proof | nimber 1 |
+| [P3592 distinct gcds](distinct-gcd-50/README.md) | Candidate complete proof | maximum 4 |
+| [P3604 rotation saturating set](rotation-saturating-ag3-7/README.md) | Candidate complete proof | minimum 14 |
 | [P3724 cyclic two-defect reset threshold](cyclic-two-defect-reset/README.md) | Candidate complete proof | 196; full exact census and analytic family |
 | [P3758 Clebsch biclique partition](clebsch-biclique-partition/README.md) | Candidate complete elementary proof | 11 by inertia and stars |
 | [Global and long-distance local poset deletion sensitivity](poset-deletion-sensitivity/README.md) | Candidate complete disproofs | Aires–Kahn (2025), Conjecture 12.5(a,b) and 12.6(a,b): explicit 203-element two-chain witness with exact integer certificate for both global inequalities; analytic odd-chain family has global rank sensitivity Omega(n^(3/2)), normalized L1 Omega(sqrt(n)), and pointwise rank shift Theta(sqrt(n)) despite linear chain and cover-graph distance. Independent reviews and comprehensive novelty pending; local clause 12.6(c) remains open. |
