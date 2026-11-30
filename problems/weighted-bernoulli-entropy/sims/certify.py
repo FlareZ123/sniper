@@ -46,7 +46,7 @@ def certify(n,filename):
                 fibers[c]=len(data);d=der(c);data.append((c,d,der(d)))
             row.append(fibers[c])
         sigs.append(tuple(Counter(row).items()))
-    assert len(sigs)=={4:23,5:216,6:6767}[n]
+    assert len(sigs)=={2:2,3:5,4:23,5:216,6:6767}[n]
     print('n',n,'signatures',len(sigs),'distinct fibers',len(data),flush=True)
     # Near 0: exact analytic bound, see proof.
     assert 4*n*(n-1)*7<995
