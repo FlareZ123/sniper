@@ -1,5 +1,7 @@
 > **WITHDRAWN — INVALID NORMALIZATION.** The argument below incorrectly claims that conjugation (A\mapsto T^{-1}AT) sends (T) to (I). In fact (T^{-1}TT=T). The resulting impossibility/degree conclusions are not established and must not be cited. The separate rank-one translate identities in `rank-one-translate-incidence-agent12.md` do not use this normalization and remain under review.
 
+> **Correction:** The universal degree lemma is false; conjugation does not send T to I. The [explicit matching counterexample](matching-matrix-counterexample-agent26.md) has six isolated matrices and ten degree-one matrices. The vector-space partition argument in Section 1 is valid; Section 2's bound holds at I only when I is actually present. The claimed odd exclusion is not established by this note. Original argument retained below for provenance.
+
 # A quantitative degree bound from two isolates in an excess-one cover
 
 **Agent 12, 2026-11-30.** Field-independent theorem; strengthens the at-most-two-isolates obstruction.

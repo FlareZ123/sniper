@@ -2,7 +2,7 @@
 
 # The one-high matching extremizer is impossible by conjugation
 
-**Superseded by the stronger field-independent theorem** [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md), which excludes both matching branches at once by a quantitative degree bound. This note records the initial one-high-specific conjugation proof.
+**Refuted universal lemma.** The purported stronger [degree bound](isolate-degree-bound-agent12.md) has the same error. See the [direct even-dimensional counterexample](matching-matrix-counterexample-agent26.md). The odd-specific question remains open.
 
 > **Director correction (2026-11-30): The proof is invalid; the matching-specific conclusion is not established by this argument.** See [explicit counterexample and algebraic diagnosis](director-isolate-counterexample.md). Original argument retained below for provenance.
 
