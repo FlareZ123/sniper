@@ -18,6 +18,20 @@ Now take q=2. For A subset of the seven indices let S_A=sum_{i in A} U_i. Given 
 
 for every partition of the seven indices into three nonempty classes A,B,E of size at most three. Indeed, independent compatible words x,y in C satisfy at least one of x_i=0, y_i=0, x_i=y_i in every block. Assign each block to a corresponding class A,B,E; each class has size <=3, since otherwise a nonzero word x, y or x+y would be supported on at most three blocks. The kernel equations yield a vector w equal to each of the three class sums of their appropriate nonzero block components. If w=0, triple directness on each class forces all components zero. Conversely a nonzero common w has a decomposition in each class; taking the two words supported on B+E and A+E respectively (identical E component) gives independent compatible words. This proves the equivalence. There are exactly 175 unordered partitions (70 of sizes 1,3,3 and 105 of sizes 2,2,3). Thus any construction at dimension 18 has full span and satisfies triple directness plus these 175 geometric intersection conditions; no assumption of cyclic symmetry or special coordinates is necessary.
 
+## Local geometry forced by the 105 balanced 2+2+3 partitions
+
+The partition criterion has a sharper dimension consequence that is useful for any noncyclic search. Fix a three-set E={i,j,k}, and write the other four indices as a,b,c,d. Put S_X=\sum_{x\in X}U_x, T_a=U_a\cap S_E, and X_{ab}=S_{\{a,b\}}\cap S_E (similarly for the other five pairs).
+
+For every pair ab|cd, the 2+2+3 partition condition gives X_{ab}\cap X_{cd}=0. Triple directness gives \(\dim S_E=15\) and \(\dim S_{\{a,b\}}=10\), so each X_{ab} has dimension at least 7. Since X_{ab} and X_{cd} are disjoint subspaces of the 15-space S_E, both have dimension exactly 7 and their direct sum is a hyperplane of S_E. In particular \(S_{\{a,b\}}+S_E=V\): every five of the seven centres span V.
+
+For any distinct a,b,c,d, the four T-spaces are pairwise disjoint and each has dimension at least 2, because \(\dim(U_a\cap S_E)\ge5+15-18=2\). Moreover,
+
+- \(T_a\oplus T_b\subseteq X_{ab}\), hence \(\dim T_a+\dim T_b\le7\);
+- \(X_{ab}\cap X_{ac}=T_a\), since triple directness gives \(S_{\{a,b\}}\cap S_{\{a,c\}}=U_a\);
+- \(X_{ab}\cap X_{cd}=0\) for complementary pairs, and \(X_{ab}\oplus X_{cd}\) is a hyperplane of S_E.
+
+Thus, inside each 15-dimensional triple span S_E, the six 7-dimensional spaces X_ab are indexed by the edges of K_4: two spaces meet exactly in T_a when their edges share vertex a, and are disjoint when their edges are complementary. This is a necessary local incidence geometry for every binary endpoint code, independent of cyclic or field-linear assumptions. It is a derived structural reduction, not a nonexistence proof.
+
 ## Obstruction to uniform direct-sum constructions, binary field
 
 A binary seven-centre family in dimension 18 cannot split as V=V1 direct sum V2 and U_i=U_i^1 direct sum U_i^2 with 1<=dim U_i^1=a<=4 constant in i and dim U_i^2=5-a. Indeed both component addition kernels must separately avoid rank-one-block two-planes. For seven blocks of dimension b, the block-dependency lemma with t=2 in [fractional-domination-all-t-agent42.md](fractional-domination-all-t-agent42.md) requires ambient dimension at least ceil(7b/2). The sum of the two lower bounds is exactly 18, hence each component must achieve its lower bound.
