@@ -76,8 +76,8 @@ The five nontrivial components are exactly the four block pairs and the center p
 
 I unpacked the supplied Lean 4.36.0-rc2 toolchain and compiled the pinned Counterexample.lean file successfully. The file checks the degree-five divisor, effectiveness and degree preservation of the four complement firings, the rank-one support certificate, the balanced 2-versus-2 cut value, the characterization of quotient cuts of size at most four, and the centroid arithmetic. The printed axiom lists show no axioms for the degree and cut/centroid arithmetic theorems; the finite rank-one certificate uses only standard core axioms (propext, Classical.choice, Quot.sound), with no sorry axiom. The Lean file does not formalize the entire lower-gonality or screewidth arguments; those are supplied above and independently audited structurally.
 
-The degree-four enumeration script has SHA-256:
-e25e16402166b9c5eee4357cd9c48df1a7ed45bbbebb860f8d29a058ee04148b
+The degree-four enumeration script has Git blob SHA:
+f54e96de1c3b101b35422070b000d20d21e1549f
 
 Reproduce with:
     python3 gonality-degree4-audit-agent37.py
