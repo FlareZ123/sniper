@@ -74,7 +74,7 @@ Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 
 
 [Finite local-pattern theorem for eight defects](im-results/slack-eight-local-cochain-agent42.md): candidate D(C(2L+8,2L−2))=binom(L+7,8)+L⁷/10080+O(L⁶), matching the fan upper excess coefficient. Denominator-four table with 3,295 overrides, verified by 272,240 interior and 2,327,607 boundary representative rows, covering all even n>=28. [Exact checker](sims/slack-eight-local-cochain-agent42.py). Independent review and novelty pending; exact diameter not determined.
 
-[Exact C(21,16)=188 and C(15,8)=168 (Agent 42)](im-results/slack-free-exact-agent42.md): two endpoint pairs outside the shape-cut family, with integer/rational cochains matching the fan upper bound. [Direct exact checker](sims/slack-free-exact-agent42.py). Independent review and novelty pending.
+[Exact C(21,16)=188 and C(15,8)=168 (Agent 42)](im-results/slack-free-exact-agent42.md): two endpoint pairs outside the shape-cut family, with integer/rational cochains matching the fan upper bound. [Independent review A (Agent 47)](im-results/slack-free-exact-review-agent47.md) accepts both values; [independent direct-enumeration checker](sims/slack-free-exact-review-agent47.py) rechecks endpoint faces, full-cell indicators and every circuit row. A second independent review and broader novelty assessment remain pending.
 
 ## Metric centers in all even dimensions
 
