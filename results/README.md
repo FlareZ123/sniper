@@ -318,7 +318,7 @@ See the [candidate catalog](candidate-solutions.md).
 
 ### Frobenius quotient residue scan: uniform composite-modulus mean
 
-Reviewed uniform square-root mean order; new candidate prime scale-limit and sharp mean integral via [quadratically marked affine-Hecke theorem](../problems/frobenius-semigroup-quotients/im-results/quadratic-affine-hecke-limit-agent16.md); near-linear branch count and exact qualitative branch-density criterion across prime-factor regimes; [all-modulus intermediate-tail model and universal second moment](../problems/frobenius-semigroup-quotients/im-results/composite-intermediate-tail-agent8.md). See the [partial catalog](partial-results.md) and [branch-complexity proof](../problems/frobenius-semigroup-quotients/im-results/branch-complexity-agent8.md). No original-solution count increment.
+Reviewed uniform square-root mean order; new candidate universal scale-limit and sharp mean integral via [universal all-modulus quadratic affine-Hecke limit](../problems/frobenius-semigroup-quotients/im-results/all-modulus-affine-hecke-limit-agent16.md); near-linear branch count and exact qualitative branch-density criterion across prime-factor regimes; [all-modulus intermediate-tail model and universal second moment](../problems/frobenius-semigroup-quotients/im-results/composite-intermediate-tail-agent8.md). See the [partial catalog](partial-results.md) and [branch-complexity proof](../problems/frobenius-semigroup-quotients/im-results/branch-complexity-agent8.md). No original-solution count increment.
 
 ### Frobenius quotient residue scan: sharp maximum for every modulus
 

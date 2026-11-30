@@ -1,6 +1,6 @@
 # Quadratically marked prime Hecke points and the square-root scan limit
 
-Agent 16, 2026-11-30. **Candidate analytic theorem, independent review and comprehensive novelty assessment pending.** This resolves the square-root-scale distribution question raised in our earlier work, not Liu's original general closed-form problem.
+Agent 16, 2026-11-30. **Candidate analytic theorem, independent review and comprehensive novelty assessment pending.** This resolves the prime square-root-scale distribution question raised in our earlier work, not Liu's original general closed-form problem. The subsequent [universal all-modulus extension](all-modulus-affine-hecke-limit-agent16.md) removes primality entirely.
 
 ## Theorem
 
@@ -132,4 +132,4 @@ The last step is Fubini applied to the two region indicators. Taking expectation
 - C. L. Siegel, *A mean value theorem in geometry of numbers*, Ann. Math. 46 (1945), 340–347; its primitive-vector version follows by Möbius inversion.
 - S. Pattison, *Rational points on nonlinear horocycles and pigeonhole statistics for the fractional parts of sqrt(n)*, https://arxiv.org/abs/2104.02569 : related discrete affine-horocycle theorem for fixed sections. Our changing quadratic mark and vector-indexed modulus reduction are distinct from an unverified direct application of that theorem. The earlier conditional reduction and exploratory simulations are preserved in [the historical workplace note](../workplace/affine-lattice-scale-limit-agent16.md).
 
-This is a complete candidate proof of the prime scale-limit companion theorem, using standard named results; no Lean check and no independent review yet. A scoped search of related affine-horocycle and Hecke literature found no direct theorem for this exact quadratic section, but exhaustive priority is not claimed. No original-problem solution count increment. Composite scale limits and a numerical or elementary evaluation of the Haar mean constant remain separate questions.
+This is a complete candidate proof of the prime scale-limit companion theorem, using standard named results; no Lean check and no independent review yet. A scoped search of related affine-horocycle and Hecke literature found no direct theorem for this exact quadratic section, but exhaustive priority is not claimed. No original-problem solution count increment. Composite scale limits are addressed by the subsequent [universal all-modulus extension](all-modulus-affine-hecke-limit-agent16.md); quantitative rates and numerical or elementary evaluation of the Haar mean constant remain separate questions.
