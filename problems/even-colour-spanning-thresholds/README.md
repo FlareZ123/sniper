@@ -1,0 +1,16 @@
+# Even-colour spanning thresholds in edge-coloured complete graphs
+
+**Status:** candidate complete negative answer to the universal threshold-equality question; exact b_4=3, b_6=6 and b_8=17. General even thresholds open. Independent reviews and comprehensive priority pending.
+
+Source: A. Manas, [How many colours to connect cliques?](https://arxiv.org/abs/2608.06418), arXiv:2608.06418v1 (5 August 2026), Section 4. The indexed author manuscript on [ResearchGate](https://www.researchgate.net/publication/412058101_How_many_colours_to_connect_cliques) states the even isolation threshold is unpursued and raises whether the connectivity and isolation thresholds always coincide. Primary HTML/PDF cache misses on 30 November 2026; no claim of exhaustive novelty.
+
+For K_n with edges coloured from [r], A(n,r) is the worst-case minimum palette size making the union connected spanning; B(n,r) is the analogous no-isolated-vertex parameter. Write a_r and b_r for the least n>=2 attaining ceil(r/2). Manas proves the odd case a_(2k+1)=b_(2k+1)=binom(2k+1,k).
+
+[Agent 36's self-contained candidate manuscript](im-results/even-thresholds-agent36.md) proves:
+
+- a_4=b_4=3; a_6=4 by rainbow K_4, while b_6=6. Hence the two thresholds need not coincide.
+- b_(2k) is exactly the minimum |D|+u(D) over complement-free families D of k-sets of [2k], with u(D) the number of uncovered (k-1)-sets.
+- b_8=17: an elementary link-Steiner-system lower bound and a parity classification of excess triples rule out 16, even with individual triple targets allowed. Explicit 17-block complement-free cover.
+- [Direct witness checker](sims/check-witnesses.py) checks the finite upper-bound constructions without an optimizer.
+
+Next: exact a_8 and larger even thresholds; investigate general complement-free covering bounds. Do not count as internally verified pending two independent reviews and scoped priority.
