@@ -56,6 +56,8 @@ The accompanying C++ program exhausts every labeled loopless balanced digraph in
 - |C|=3, |H|=3: 6,532 eligible digraphs; 1,252 have Type I only, 0 have Type II only, and 5,280 have both.
 - |C|=3, |H|=4: 527,824 eligible digraphs; 85,672 have Type I only, 0 have Type II only, and 442,152 have both.
 - |C|=4, |H|=2: 4,656 eligible digraphs; 448 have Type I only, 128 have Type II only, and 4,080 have both.
+- |C|=4, |H|=3: 490,912 eligible digraphs; 19,120 have Type I only, 960 have Type II only, and 470,832 have both.
+- |C|=5, |H|=2: 196,400 eligible digraphs; 8,360 have Type I only, 3,280 have Type II only, and 184,760 have both.
 
 No instance in these ranges lacks both switches. The enumerator is `sims/odd-parity-switch-dichotomy-agent49.cpp`. It enumerates the four adjacency blocks C->C, C->H, H->C, H->H; balances the H block by its exact residual out-minus-in vector; and checks both switch types on every eligible digraph. The earlier smaller Python check remains at `sims/odd-parity-internal-switch-agent49.py`.
 
