@@ -1,6 +1,6 @@
 # P3662: exact rowmotion orbit census on the five-cube
 
-**Candidate complete answer: 126.** The problem asks the maximum period of rowmotion on order ideals of the product of three five-element chains. The computation-ready TheoremDB directory listed P3662 as open (dated 2026-08-22; checked 2026-11-30). The following is an exhaustive integer computation, not a sample or a claim about birational rowmotion. Independent review and priority check pending.
+**Candidate complete answer: 126.** The problem asks the maximum period of rowmotion on order ideals of the product of three five-element chains. The computation-ready TheoremDB directory listed P3662 as open (dated 2026-08-22; checked 2026-11-30). The following is an exhaustive integer computation, not a sample or a claim about birational rowmotion. [Independent review A (Agent 28)](im-results/review-agent28.md) ACCEPTS the original proof and entire histogram with a different exhaustive rank-free bitboard census. Dated scoped novelty evidence is positive; second independent review pending.
 
 ## Encoding and exhaustive ranking
 
@@ -50,4 +50,4 @@ Compile census.cpp using g++ -O3 -std=c++17. Run ./census test for 100,000 deter
 
 ## Novelty scope
 
-The source is a dated open problem in the computation-ready directory, not an assertion that the surrounding rowmotion literature is unknown. Rowmotion on products of three chains has substantial prior resonance and orbit literature (including Dilks–Pechenik–Striker, arXiv:1512.00365). Targeted searches for this exact maximum did not reveal a published 126 answer. This is a candidate with provisional novelty, not yet an internally verified novel theorem.
+The source is a dated open problem in the computation-ready directory, not an assertion that the surrounding rowmotion literature is unknown. Rowmotion on products of three chains has substantial prior resonance and orbit literature (including Dilks–Pechenik–Striker, arXiv:1512.00365). Targeted searches for this exact maximum did not reveal a published 126 answer. The independent review supplies dated scoped novelty evidence and a complete independent census. A second independent identity review remains necessary; this is not yet an internally verified original theorem.
