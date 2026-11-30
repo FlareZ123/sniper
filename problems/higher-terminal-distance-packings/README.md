@@ -2,7 +2,7 @@
 
 **Source:** Hak and Kozerenko, *Triameter, distance packings, and vertex connectivity*, arXiv:2611.17259v1, Question 3. [Original paper](https://arxiv.org/abs/2611.17259).
 
-**Candidate results:** exact solutions of both four-terminal analogues; for arbitrary r, sharp leading packing coefficient and explicit separator lower bounds. The exact packing conjecture holds for every r<=6, and all packing numbers through seven for arbitrary r; the separator conjecture remains open for r>=5 in unrestricted graphs, but now holds for all terminal sets with at most four terminal-induced components or separator-packing number at most one.
+**Candidate results:** exact solutions of both four-terminal analogues; for arbitrary r, sharp leading packing coefficient and explicit separator lower bounds. The exact packing conjecture holds for every r<=6, and all packing numbers through seven for arbitrary r; the separator conjecture remains open for r>=5 in unrestricted graphs, but now holds for all terminal sets with at most four terminal-induced components or separator-packing number at most three.
 
 Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,2), m=floor(r^2/4), L=k+1, and rho=rho_k(G). Let s(T) be the maximum number of pairwise disjoint terminal-free vertex separators that disconnect at least one pair of terminals.
 
@@ -26,3 +26,5 @@ Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,
 No new verified complete problem count: independent reviews and novelty assessment pending. The full general-r sharp bounds are not claimed solved.
 
 * [Four-component cost-metric theorem](im-results/component-cost-four-separators-agent3.md): proves the sharp separator bound for arbitrarily many terminals whenever G[T] has at most four connected components, with arbitrary positive component sizes. A parity-preserving four-point tight-span projection and weighted strict-triple charging pay all fractional-arm losses. Analytic candidate; review and novelty pending.
+
+* [Small separator-packing theorem](im-results/small-separator-packing-agent3.md): proves the sharp conjecture for all terminal sets whenever s<=3, arbitrary number and sizes of components. A general weighted symmetrization reduces to support where each pair's cost exceeds the total weight of its strict-triple partners; diameter and triple-perimeter packing constraints then give an exact analytic classification. Candidate; review and novelty pending.
