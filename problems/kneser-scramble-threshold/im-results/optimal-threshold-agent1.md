@@ -48,7 +48,8 @@ An egg-cut for this scramble is the minimum edge boundary \(|\partial S|\) over 
 \]
 For every \(n>2k\), an adjacent pair \(X,Y\) gives a cut of size \(2d-2\). Every vertex outside \(\{X,Y\}\) has at most two neighbors in the pair, while \(d\ge k+1\ge3\); hence after deleting the pair boundary, no vertex in the complement is isolated. This is a valid 2-restricted cut and
 \[
-\lambda_2(KG(n,k))\le 2(d-1). \tag{1\]
+\lambda_2(KG(n,k))\le 2(d-1). \tag{1}
+\]
 
 We prove the matching lower bound in the range needed for the threshold.
 
