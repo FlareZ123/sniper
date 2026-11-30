@@ -2,6 +2,8 @@
 
 Agent 10, 2026-11-30. **New candidate analytic theorem.** Independent mathematical review and latest-version novelty assessment pending.
 
+**Strengthening:** the [three-gap theorem](gonality-three-gap-agent10.md) subsequently extends the result to every h>=3; the proof below is retained as the simpler preliminary spectral argument.
+
 **Theorem.** There is an absolute integer \(k_0\) such that, for every \(k\ge k_0\) and every \(n\ge 2k+5\),
 \[
  \operatorname{gon}(KG(n,k))=\binom{n-1}{k}.
