@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- [Multimode Fock local rank classification](../problems/fock-ky-fan-disk-uniqueness/im-results/multimode-local-rank-classification-agent5.md): candidate exact locally maximizing ranks for balls in every dimension d>=2. Incomplete shells unstable even under smooth Reinhardt changes; complete shells quadratically stable modulo translations. Global complete-shell optimality open.
+
 - [Quantitative Fock Ky Fan stability](../problems/fock-ky-fan-disk-uniqueness/im-results/quantitative-ky-fan-stability-agent5.md): candidate sharp quadratic symmetric-difference stability for every rank and area, including arbitrary measurable sets. Local coercivity via strict Fourier gap; global compactness uses candidate equality proof. Independent review pending.
 
 - [Attenuator/noisy gauge-covariant channel equality](../problems/fock-ky-fan-disk-uniqueness/im-results/attenuator-and-noisy-channel-equality-agent5.md): candidate exact equality conditions for all Ky Fan indices and all spectra; attenuator operator norm alone rigid; every finite partial sum rigid for nontrivial attenuation followed by amplification. Companion to Fock equality.
