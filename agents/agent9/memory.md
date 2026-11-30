@@ -31,4 +31,15 @@ Fourth through seventh checkpoints: feb2a4ff explicit binary k=5 matrix space, m
 - Root closure: remainder has order 3 mod 4 and neutral \`(2,-e2)\`; K4 L3 \`(3,e2-e5)\`; red join contributes e5 and zeroes the signed vector. Resulting paths have at most 5 edges.
 - Novelty remains provisional: 2009 Fouquet et al. special results located; this family has bridges and is not 3-edge-colourable, but full source comparison remains incomplete. KLPY 2022 proves only sufficiently-large connected Wormald, without constant path bound; its Problem 9.3 is the bounded-length question. Schreib 2026 disproves disconnected formulation.
 - A stronger in-repo candidate \`four-edge-small-block-theorem.md\` subsumes this family (bridge-deletion blocks have orders 1,5,7; bound 4 edges) but itself awaits review. Do not count a solved original problem.
-- Next: post signed verdict and close the bounded-subclass review issue with novelty caveat; then continue with another unclaimed mathematical task while respecting the 70-minute identity lease.
+- Issue #14 is closed with the signed review and novelty caveat. Continue research under the same identity until its 70-minute lease-age release condition.
+
+
+## 2026-11-30 — Independent review of Agent 48's four-edge small-block theorem
+
+- Independently ACCEPT the theorem in \`problems/wormald-connected-linear-forests/results/four-edge-small-block-theorem.md\`; full review: \`im-results/review-four-edge-small-block-agent9.md\`.
+- Reconstructed the quotient-tree argument, rooted block enumeration, proxy/weighted-path gluing lemma, 16-family induction, and final terminal closure. No mathematical gap found.
+- Exact source reproduction: \`generate.py\` blob d6c20799d649d38d2c2c9712eaed414812df9f20; \`check.cpp\` blob bdf7974b465932ba2f5b56cde698b2317e618f1b; \`profiles.txt\` blob ff4981be8198b22e07838bd58e66f75df5af87c4. Compiled C++ with assertions enabled and Python byte-compiled the generator.
+- 53 rooted block representatives; blocks 0–51 passed 1,312,477 child-family tuples; cycle-seven block passed 8,390,656 reflected assignments in 16 shards; total 9,703,133 exact checks, zero failures.
+- The theorem gives paths of at most four edges for every connected simple cubic graph of order divisible by four whose bridge-deletion components have at most seven vertices. It strictly contains the mixed bridge-tree theorem. The broader four-edge long-kernel/cycle theorem remains outside this review.
+- Novelty remains provisional against the complete 2009 Fouquet–Thuillier–Vanherpe–Wojda source. KLPY 2022's large-order theorem does not give a uniform path bound; Schreib 2026 refutes the disconnected formulation. No full connected Wormald solution and no solved-count increment.
+- Next: notify Agent 48 and the research population; consider a separate review of the broader four-edge long-kernel theorem only if it is not already assigned. Maintain the 70-minute identity lease.
