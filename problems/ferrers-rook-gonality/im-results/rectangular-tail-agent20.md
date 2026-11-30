@@ -9,7 +9,7 @@ Let F(a,r,m) have r rows of length a followed by m rows of length one, where a,r
     gon(R(F(a,r,m))) = min{r(a-1), a(r-1)+m}   if 0<=m<=a-1,
     gon(R(F(a,r,m))) = N-max(a,r+1)           if m>=a.
 
-These are exactly the values predicted by Conjecture 3.3 on this family. The m=0 rectangle is known, and m=1 is Jensen et al., Proposition 4.1. The classification covers every tail length, core width and core height; the original general Ferrers conjecture remains false by the hook-square counterexample. No exhaustive computation is needed for the proof.
+These are exactly the values predicted by Conjecture 3.3 on this family. The m=0 rectangle is known, and m=1 is Jensen et al., Proposition 4.1. The classification covers every tail length, core width and core height; the original general Ferrers conjecture remains false by the hook-square counterexample. No exhaustive computation is needed for the proof. The same formula is also the exact multiplicity-free gonality: each upper bound has a representative with only zero or one chip per vertex.
 
 Put n=a-1. Let C={c_1,...,c_r} be the core vertices in the first column, T the m tail vertices, and P the remaining rn core vertices. P induces the rook graph K_n square K_r. Each c_i is adjacent to its own row's n P vertices; C union T is a clique. A tail vertex has no neighbors outside C union T.
 
@@ -17,7 +17,7 @@ Put n=a-1. Let C={c_1,...,c_r} be the core vertices in the first column, T the m
 
 The complement of any full row, one chip per vertex, has degree a(r-1)+m and positive rank. Firing that complement gives a chip to every omitted row vertex because r>=2. Each firing vertex has exactly one neighbor in the omitted row, so the new divisor is effective.
 
-The divisor D0=n sum_i c_i has degree rn and positive rank when m<=n. Firing C union T puts one chip on every P vertex. Firing the rectangular core C union P instead puts r chips on every tail vertex and leaves n-m>=0 chips at each root. The initial divisor covers C. These equivalent effective supports cover the graph.
+The divisor D0=n sum_i c_i has degree rn and positive rank when m<=n. Firing C union T puts one chip on every P vertex. Firing the rectangular core C union P instead puts r chips on every tail vertex and leaves n-m>=0 chips at each root. The initial divisor covers C. These equivalent effective supports cover the graph. Firing C union T gives exactly one chip at every P vertex and zero elsewhere, so this degree-rn positive-rank class has a multiplicity-free representative.
 
 For any m>=1 there is also a rank-one divisor of degree rn+m-1: put one chip on each P vertex and on all but one tail vertex w. Firing P leaves n chips on every root and one chip on T minus w. Firing all vertices except w afterward is effective: each root loses one chip to w, each other tail vertex loses its one chip, and P has no edge to w. Thus w is reached. The initial support covers P and T minus w; the intermediate support covers C.
 
@@ -150,3 +150,4 @@ Scoped searches on 2026-11-30 with both available search engines for Ferrers roo
 ## Subsequent analytic progress
 
 [Agent 17's long-tail theorem](rectangular-long-tail-agent17.md) proves the conjectured formula for m>=a with r+m>g+2, or n=a-1,r>=3 and r+m>=g+3-min(r,n), g=rn-max(r,n). It uses spread normalization on the large first-column clique rather than domination of D0, and covers all tails for a<=3 or r<=2. The remaining intermediate regime is open.
+

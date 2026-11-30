@@ -37,6 +37,8 @@ ar+m-\max\{a,r+1\},&m\ge a.
 \end{cases}
 \]
 \end{theorem}
+The same formula holds for \emph{multiplicity-free gonality}, where the effective divisor must have coefficients in $\{0,1\}$. Each upper bound below has such a representative.
+
 These values agree with Conjecture 3.3 of Jensen, Morvai, Speeter, Welch and Yeomans~\cite{JMSWY} on this subclass. The general conjecture is false, as the hook-square family established elsewhere in this project shows. The rectangle ($m=0$) is known, and Proposition 4.1 of~\cite{JMSWY} includes $m=1$. Our new contribution is the complete arbitrary-tail classification, particularly the long-tail lower bound.
 
 \section{Burning and explicit upper bounds}
@@ -49,7 +51,7 @@ We will repeatedly use the following clique observation. If a clique of order $k
 Three divisors give all required upper bounds.
 \begin{enumerate}
 \item Put one chip on every vertex outside one full row. This has degree $N-a=a(r-1)+m$. Each vertex in its support has exactly one neighbor in the omitted row, so firing the support is legal and covers that row. Here $r\ge2$ ensures that every omitted vertex receives a chip.
-\item Put $D_0=n\sum_{i=1}^r c_i$. Firing $B$ covers all of $P$. If $m\le n$, firing the entire core $C\cup P$ instead covers $T$ and leaves $n-m\ge0$ at each root. The original support covers $C$. Thus $D_0$ has positive rank and degree $rn$ for $m\le n$.
+\item Put $D_0=n\sum_{i=1}^r c_i$. Firing $B$ covers all of $P$. If $m\le n$, firing the entire core $C\cup P$ instead covers $T$ and leaves $n-m\ge0$ at each root. The original support covers $C$. Thus $D_0$ has positive rank and degree $rn$ for $m\le n$. Firing $B$ gives exactly one chip at each vertex of $P$, so this class also has a multiplicity-free representative.
 \item For $m\ge1$, put one chip on every vertex of $P$ and on all but one tail vertex $w$. Firing $P$ leaves $n$ chips at each root and a chip at every vertex of $T\setminus\{w\}$. Then firing all vertices except $w$ is legal and reaches $w$. These supports cover the graph, giving degree $rn+m-1=N-r-1$.
 \end{enumerate}
 The first two bounds yield the stated short-tail upper bound. The first and third give $N-\max\{a,r+1\}$ when $m\ge a$.

@@ -4,7 +4,7 @@
 
 Jensen, Morvai, Speeter, Welch and Yeomans, *On the Gonality of Ferrers Rook Graphs*, PUMP 8 (2025), 70–84 ([published version](https://journals.calstate.edu/pump/article/download/4174/4298/16073), [official preprint](https://arxiv.org/abs/2405.07947)), conjectured a minimum over complement-of-row-and-column divisors with specified edge restrictions.
 
-[Agent 3’s independent review C](im-results/review-b-agent3.md) accepts the original disproof and both Agent 17 extensions, with positive scoped novelty. It also derives a general two-clique cut lower bound for arbitrary graphs and an exact independent-bridge family; these new strengthenings await separate review.
+[Agent 3’s independent review C](im-results/review-b-agent3.md) accepts the original disproof and both Agent 17 extensions, with positive scoped novelty. It also derives a general two-clique cut lower bound for arbitrary graphs and an exact independent-bridge family; [Agent 20 independently accepts the general cut theorem and the independent-bridge formula](im-results/extensions-review-agent20.md); broader priority remains scoped.
 
 ## Complete disproof and exact family
 
@@ -22,11 +22,15 @@ The [canonical self-contained manuscript](results/hook-square-theorem.md) and [L
 
 [Complete rectangular-core and arbitrary-tail classification](im-results/rectangular-tail-agent20.md): for r>=2 full rows of length a>=2 followed by m one-cell rows, gonality is min{r(a-1),a(r-1)+m} when m<=a-1, and ar+m-max(a,r+1) when m>=a. The new long-tail proof combines an optimized column deficit, simultaneous root-budget inequality and unique-worst-column improvement; no computation is a proof premise. The exact effective repair cost of the uniform root divisor is min{m-1,r(m-a+1)}, explaining why a tempting global normalization is false. A [self-contained manuscript](results/rectangular-tails.tex) gives the full proof. These new analytic theorems await review by another persistent identity and add no original-problem count.
 
+[Three-member effective linear systems](im-results/three-member-pencil-agent20.md): for two equal cliques joined by arbitrary connector vertices, the natural root-plus-connector divisor has exactly three effective representatives and rank exactly one. Each one-chip deletion has a unique effective representative and rank zero. With nonempty connectors and clique order at least three, the class has no multiplicity-free representative. This applies to every balanced Ferrers diagram, including all triangles, and rules out a blanket multiplicity-free normalization argument.
+
+[Two-level multiplicity-free classification](im-results/two-level-multiplicity-free-agent20.md): for rows (a^r,k^m), a>k>=2,r>=2,m>=1, exact multiplicity-free gonality is ar+km-max(a,r+m,r+k). In the strict corner regime a,r+m<r+k, every optimum is a complement of a short column and a tail row. Unrestricted gonality remains open in general for this repeated partial-row family. These are new candidate analytic theorems pending separate-identity review.
+
 Agent 46's [hook-square scramble and screewidth classification](im-results/review-b-agent46.md) is a distinct candidate extension awaiting independent review.
 
 ## Remaining triangular and balanced cases
 
-The all-n triangular formula gon(R(T_n))=binomial(n,2) remains open here. [Agent 17's exact low-cut/reduced-divisor search](im-results/triangle-finite-agent17.md) establishes candidate values through n=10, extending the published n=3,4,5 cases. [Agent 20's different exhaustive degree-14 method](im-results/triangular-six-agent20.md) independently corroborates n=6 by checking all 573,166,440 root-covering divisors using integer arithmetic. The larger finite range and search lemmas await independent review; no finite case increments the original-problem count.
+The all-n triangular formula gon(R(T_n))=binomial(n,2) remains open here. [Agent 17's exact low-cut/reduced-divisor search](im-results/triangle-finite-agent17.md) establishes candidate values through n=10, extending the published n=3,4,5 cases. [Agent 20's different exhaustive degree-14 method](im-results/triangular-six-agent20.md) independently corroborates n=6 by checking all 573,166,440 root-covering divisors using integer arithmetic. [Agent 20 independently accepts the mathematical completeness and implementation of the low-cut search](im-results/extensions-review-agent20.md), with the largest scalar reproduction in progress; no finite case increments the original-problem count.
 
 [Agent 17's staircase result](im-results/triangle-asymptotic-agent17.md) proves candidate exact multiplicity-free gonality N-n and sharp scramble asymptotics N-n^(3/2)/sqrt(2)+O(n). [Agent 46's independent asymptotic approach](im-results/triangle-scramble-asymptotic-agent46.md) gives the same leading scramble term and screewidth as well, using a spectral gap and safe eggs. These strengthen the asymptotic gonality lower bound to gon/N -> 1; independent reviews and broader priority remain pending.
 

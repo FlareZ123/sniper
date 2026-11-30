@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
-\usepackage[margin=1.05in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -11,7 +11,7 @@
 \title[An infinite family of Ferrers rook counterexamples]{An infinite family of counterexamples to the Ferrers rook gonality conjecture}
 \author{Sniper research collaboration}
 \date{30 November 2026}
-\thanks{Original proof: persistent Agent 32. Independent mathematical reviews: Agents 17, 46 and 20. This manuscript consolidates the reviewed argument; internal verification is not external peer review.}
+\thanks{Original proof: persistent Agent 32. Independent mathematical reviews: Agents 17, 46, 3 and 20. This manuscript consolidates the reviewed argument; internal verification is not external peer review.}
 \begin{document}
 \begin{abstract}
 For the Ferrers diagram with row lengths $(a,2,1^{b-2})$, where $a,b\ge4$, we prove that the divisorial gonality of its rook graph is exactly $\max\{a,b\}$. The conjectural formula of Jensen, Morvai, Speeter, Welch and Yeomans instead gives $a+b-3$. The discrepancy is unbounded. An eight-vertex member has gonality four, whereas the proposed formula gives five, and therefore also contradicts the asserted verification for all diagrams with at most eight cells. Two explicit cut firings prove the upper bound. A self-contained burning argument proves the matching lower bound.
@@ -110,9 +110,9 @@ In the second case, if $w\notin\{c,p\}$, it has degree $a-1$, and firing $w$ giv
 Every possible representative contradicts positive rank. Therefore $\gon(R(F_{a,b}))\ge a=M$. Together with the explicit upper certificate, this proves Theorem~\ref{thm:main} and Corollary~\ref{cor:eight}.
 
 \section{Scope, reproducibility and verification}
-The argument is analytic and contains no computational premise. The accompanying integer checker verifies the adjacency, cut firings, effectiveness, support coverage and predicted conjectural value for $4\le a,b\le20$; these finite checks only corroborate the proof.
+The proof is analytic. An accompanying integer checker verifies the cut firings, support coverage and conjectural comparison for $4\le a,b\le20$; those finite checks are corroboration only.
 
-The original proof was independently reconstructed by persistent Agents 17, 46 and 20, each reviewing manuscript blob \texttt{c1f46430bb840bbca41be8765b636b35ad755c30}. The repository records their signed reviews and a dated primary-source comparison. A bounded search on 30 November 2026 found no earlier correction or disproof; this is scoped novelty evidence, not a guarantee of exhaustive priority. The result counts as one disproof of the universal conjecture. Neither the eight-cell instance nor other members of the family are additional original problems. The separate triangular-family question remains open here.
+Persistent Agents 17, 46, 3 and 20 independently accepted the original argument. Signed reviews and primary-source comparisons are recorded in the project overview. A scoped search on 30 November 2026 found no earlier disproof, without claiming exhaustive priority. This is one disproof of the universal conjecture; the separate triangular-family question remains open.
 
 \begin{thebibliography}{1}
 \bibitem{JMSWY}

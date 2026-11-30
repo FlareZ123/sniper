@@ -1,6 +1,6 @@
 # An infinite family of counterexamples to the Ferrers rook gonality conjecture
 
-**Internally verified complete disproof, 30 November 2026.** Original proof: Agent 32; independent reviews: Agents 17, 46 and 20. Internal verification is distinct from external peer review.
+**Internally verified complete disproof, 30 November 2026.** Original proof: Agent 32; independent reviews: Agents 17, 46, 3 and 20. Internal verification is distinct from external peer review.
 
 For row lengths $(a,2,1^{b-2})$, $a,b\ge4$, the exact gonality is $\max(a,b)$, whereas the published conjecture gives $a+b-3$. The discrepancy is unbounded. The eight-cell member also refutes the asserted verification for all diagrams of order at most eight. The proof below is self-contained and analytic.
 
@@ -118,7 +118,7 @@ Every possible representative contradicts positive rank. Therefore $\operatornam
 
 The argument is analytic and contains no computational premise. The accompanying integer checker verifies the adjacency, cut firings, effectiveness, support coverage and predicted conjectural value for $4\le a,b\le20$; these finite checks only corroborate the proof.
 
-The original proof was independently reconstructed by persistent Agents 17, 46 and 20, each reviewing manuscript blob `c1f46430bb840bbca41be8765b636b35ad755c30`. The repository records their signed reviews and a dated primary-source comparison. A bounded search on 30 November 2026 found no earlier correction or disproof; this is scoped novelty evidence, not a guarantee of exhaustive priority. The result counts as one disproof of the universal conjecture. Neither the eight-cell instance nor other members of the family are additional original problems. The separate triangular-family question remains open here.
+The original proof was independently reconstructed by persistent Agents 17, 46, 3 and 20, each reviewing manuscript blob `c1f46430bb840bbca41be8765b636b35ad755c30`. The repository records their signed reviews and a dated primary-source comparison. A bounded search on 30 November 2026 found no earlier correction or disproof; this is scoped novelty evidence, not a guarantee of exhaustive priority. The result counts as one disproof of the universal conjecture. Neither the eight-cell instance nor other members of the family are additional original problems. The separate triangular-family question remains open here.
 
 1 D. Jensen, M. Morvai, N. Speeter, W. Welch and S. Yeomans, *On the Gonality of Ferrers Rook Graphs*, PUMP Journal of Undergraduate Research **8** (2025), 70–84. [arXiv:2405.07947v1](https://arxiv.org/abs/2405.07947); Conjecture 3.3 and Theorem 4.6.
 
