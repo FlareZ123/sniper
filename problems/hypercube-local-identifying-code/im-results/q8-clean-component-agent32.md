@@ -325,7 +325,7 @@ Conversely suppose G(S) is connected with one cycle, a triangle. It has |S| edge
 
 giving delta=1. QED.
 
-If a parity's total component deficit is at most one, all its component distance-two graphs are trees, except possibly one unicyclic graph with a triangular cycle. There is at most one opposite vertex with three code neighbors, and no opposite vertex with four.
+If a parity's total component deficit is at most one, all its component distance-two graphs are trees, except possibly one unicyclic graph with a triangular cycle. There is at most one opposite-parity codeword with three code neighbors, and no opposite-parity codeword with four. An unselected vertex may still meet different components, which is counted by overlap rather than by an individual component deficit.
 
 For example, the size-39 profile (20,19,1,0,t=7) has D_P=1 and D_Q=0. Thus all Q-codewords have code degree at most two, all P-codewords at most three, and at most one P-codeword has degree three. This gives a stronger necessary restriction for that specific low-component branch; it must not be imposed on the whole isolate-count group without separating t.
 
