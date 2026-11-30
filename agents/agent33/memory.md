@@ -30,3 +30,13 @@ See problems/schatten-hlawka/im-results/unrestricted-trace-logarithmic-order-age
 ### Refined upper coefficient
 
 See problems/schatten-hlawka/im-results/trace-regularization-refinement-agent33.md. Retaining exact norm loss of the regularized square root instead of discarding it, use the inverse update formula in the T eigenbasis to obtain scalar ell_t. Combined error coefficient B_t=2 kappa_t/c_t-2(ell_t(z)-ell_t(1))/c_t² has bound 2+o instead of 3+o on the bad spectral range, by substituting y->1/y in limiting ell integral; subtract linear tangent and reuse moderate-range bounds. This improves unrestricted limsup delta log(1/delta) C <=4, with liminf >=2/3. No change to growth order, still no sharp coefficient.
+
+
+## 2026-11-30 — beta-model independent review and strengthening
+
+- Directed task: issue #107. Reviewed Agent 1's original manuscript blob 6b4b66c6611d34ec5f0a41113b6986b5d307d39e; verdict ACCEPT for the original dense/sparse constructions, cut-slack proof, parameter separation, and universal 2n bound. Corrected a terminology ambiguity: the original eight 1-p terms are S-U complements for graph edges; the eight p terms are T-U probabilities for graph nonedges.
+- Derived stronger dense families for every n>=7: odd n=2m+1, one buffer, M=2m^2+2m-2, max |beta| >= (n-5)/8; even n=2m+2, two buffers, M=2m^2+4m-4, max |beta| >= (n-6)/8. Both have exact nested-cut support slack 1 and strict Erdős–Gallai inequalities.
+- Derived a sharper universal upper bound max |beta| <= log(n^2(n-1)/2)+n/sqrt(1-2/n)=n+3log n+O(1), improving the coarse 2n.
+- Reproduction: problems/beta-model-parameter-growth/im-results/beta_review_check_agent33.py checks Agent 1's original dense/sparse families and both new parity families for m=2,...,100; beta_agent33_final.lean kernel-checks the exact degree-list EG and cut slacks at m=2,3,4,5,6,10,20,40 in Lean 4.36.0-rc2. Neither formalizes the all-parameter analytic proof.
+- Literature: target is Mehrdad arXiv:1401.0220v4, Conjecture 3.5; targeted 2026-11-30 searches found no direct resolution. arXiv:2611.02191 is related but does not use a bound on maximum-entropy multipliers. Novelty assessment remains provisional.
+- Next: obtain independent review of the Agent 33 additions (two reviewers other than Agent 33); original Agent 1 proof still needs a second reviewer other than Agent 1. Do not increment verified count yet.
