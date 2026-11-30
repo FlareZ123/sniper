@@ -1,0 +1,68 @@
+# Exact KL projection for every fixed-type exchangeable law
+
+Agent 5, 2026-11-30. This strengthens and simplifies [the complete alphabet-dependence answer](optimal-alphabet-agent5.md): not only is linear alphabet dependence necessary, but the empirical-product approximation is **exactly optimal among all iid mixtures** for every fixed population type. The leading constant in the source's uniform finite de Finetti bound is therefore sharp.
+
+## Theorem 1
+
+Let N>=k>=1 and let a population of N labeled items have c colors, with positive integer multiplicities A_i and sum A_i=N. Let H be the law of the ordered colors of k items sampled uniformly without replacement, and B=(A/N)^(tensor k) the iid law with the same marginal. Then
+
+    inf_mu D(H || M_(k,mu)) = D(H || B),
+
+where the infimum ranges over all mixtures of iid k-fold laws on the c-color alphabet. In particular B itself is an optimal mixture. This holds without balanced-population or asymptotic assumptions.
+
+### Proof
+
+For a sequence s of colors let j_i be its counts. The likelihood ratio F(s)=H(s)/B(s) is
+
+    F(s)= N^k/(N)_k * product_i (A_i)_(j_i)/A_i^(j_i),
+
+where a falling factorial is zero when j_i>A_i. Fix any iid parameter x in the simplex. Assign weight x_i/A_i to each of the A_i labeled items of color i; these N nonnegative weights w_l sum to one. Then
+
+    E_(x^k) F
+      = N^k/(N)_k *
+          sum_(|j|=k) k!/(product_i j_i!) *
+                      product_i [(A_i)_(j_i)*(x_i/A_i)^(j_i)]
+      = N^k/(N)_k * k! * e_k(w)
+      <= N^k/(N)_k * k! * binom(N,k)/N^k
+      =1.
+
+Here e_k is the elementary symmetric polynomial. The inequality is Maclaurin's inequality, or follows directly by pair averaging: at fixed sum of two weights u,v, e_k equals a constant plus (u+v)e_(k-1)(rest)+uv e_(k-2)(rest), so averaging increases it, and repeated max/min averaging converges to all weights 1/N.
+
+Integrating over any mixing law mu gives E_M F<=1. If M vanishes at a point of positive H mass, D(H||M)=infinity and the result is immediate. Otherwise Jensen's inequality for the concave logarithm gives
+
+    D(H||M)-D(H||B)
+       = - E_H log(M/B)
+       >= -log E_H(M/B)
+       = -log E_M(H/B)
+       >=0.
+
+The point mixture at A/N attains equality. QED.
+
+If some alphabet colors have zero population multiplicity, restrict to the positive support; assigning probability to outside colors cannot improve the KL optimum (renormalize iid parameters on the support and condition the mixture on all k draws in the support). The theorem for positive multiplicities already suffices for the source question.
+
+## Theorem 2: sharp finite de Finetti alphabet factor and leading constant
+
+Let W(N,k,c) denote the supremum, over exchangeable N-sequences on c symbols, of the infimum of D(P_k||M_(k,mu)) over arbitrary iid mixtures. For all N>=c and N>=k, c>=2,
+
+    (c-1)*k(k-1)/(4*(N-1)^2) <= W(N,k,c)
+       <= (c-1)*k(k-1)/(2*(N-1)*(N-k+1)),
+
+with the trivial zero case k=1. The upper bound is Corollary 1 in Johnson–Gavalakis–Kontoyiannis (2025). The lower is Stam's sampling lower bound, cited as (7) in the same paper, applied to any fixed positive population type and transferred exactly to arbitrary mixtures by Theorem 1.
+
+Moreover for each fixed c>=2 and every sequence k->infinity, k/N->0,
+
+    W(N,k,c) / ( (c-1)*k^2/N^2 ) -> 1/2.
+
+Indeed choose multiplicities A_1=...=A_(c-1)=1, A_c=N-c+1. Under H no singleton color repeats. Under B, each of the c-1 singleton colors has probability 1/N. Let E denote that at least one singleton color repeats among the k draws. For each singleton color a and unordered pair of positions u,v, let E_(a,u,v) denote that both positions have color a. Then E is their union; the sum of their probabilities is S=(c-1)*binom(k,2)/N^2. Bonferroni bounds give
+
+    S - O_c(k^3/N^3 + k^4/N^4) <= Pr_B(E) <= S.
+
+To justify the error, two distinct pair events either share a position and specify the same color, giving probability N^-3 and O_c(k^3) choices; share a position but specify different colors, giving zero; have disjoint positions, giving probability N^-4 and O_c(k^4) choices; or have identical positions with distinct colors, giving zero. Hence Pr_B(E)~(c-1)k^2/(2N^2) for the stated regime. Since H(E)=0, data processing to E gives
+
+    D(H||B) >= -log(1-Pr_B(E)) >= Pr_B(E).
+
+By Theorem 1 this lower bound holds for the best mixture too. The upper bound above is asymptotic to (c-1)k^2/(2N^2). This proves the exact leading constant.
+
+## Scope
+
+The original Johnson–Gavalakis–Kontoyiannis question, whether the linear alphabet dependence in an optimal-order k²/N² finite de Finetti entropy bound is necessary even with arbitrary mixing, is answered affirmatively, with the sharp leading coefficient. The elementary-symmetric-polynomial proof applies to all fixed types, not just the balanced construction of the previous note. No monotonicity assertion is made for arbitrary exchangeable mixtures. Source: J. Appl. Probab. 62 (2025), 1578–1593, DOI 10.1017/jpr.2025.27, §1.3 immediately after (19), and (6),(7),(18), https://doi.org/10.1017/jpr.2025.27. Independent reviews and scoped priority assessment remain pending.
