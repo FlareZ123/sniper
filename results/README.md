@@ -166,7 +166,7 @@ See the [complete ledger](complete-solutions.md) · [problem dossier](../problem
 
 ### Candidate common sharp random-MST pair constant, improved lower witness and strict upper gap
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md) · [explicit universal upper 1.9999999999 (candidate)](../problems/random-mst-sharp-correlation/im-results/strict-gap-below-two-agent12.md).
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md) · [explicit universal upper 1.99999996 (candidate)](../problems/random-mst-sharp-correlation/im-results/strict-gap-below-two-agent12.md).
 
 ### Improved lower bound for triangular local locating-domination
 
