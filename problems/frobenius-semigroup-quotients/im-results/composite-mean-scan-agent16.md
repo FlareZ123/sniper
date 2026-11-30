@@ -17,7 +17,7 @@ Then
 ```
 (1/p) sum_{r mod p} I_p(r) <= 9 + 2 sqrt(272 p D(p)).
 ```
-In particular D(p)<=2^omega(p)=p^{o(1)}, so the mean scan length is O(p^(1/2+o(1))) uniformly over all moduli. For prime p, D(p)=2-1/p, recovering the square-root order (the sharper two-sided Theta result for primes is already established in the preceding manuscript).
+In particular D(p)<=tau(p)=p^{o(1)}, so the mean scan length is O(p^(1/2+o(1))) uniformly over all moduli. For prime p, D(p)=2-1/p, recovering the square-root order (the sharper two-sided Theta result for primes is already established in the preceding manuscript).
 
 ## Proof
 
@@ -96,9 +96,9 @@ whenever t<=sqrt(p).
 If I_p(r)<=t, at least one such pair (i,j) is a root of its quadratic. A union bound and (1) show
 ```
 #{r mod p : I_p(r)<=t}
- <= 32 * 8^omega(p) * tau(p) * t * sqrt(p).
+ <= 128 * 2^omega(p) * tau(p) * t * sqrt(p).
 ```
-Set C=32*2^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=16C^2, t>=sqrt(p)/(4C), while the displayed count is at most p/2. Hence at least half the residues have I_p(r)>t and
+Set C=128*2^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=262144*4^omega(p)*tau(p)^2, t>=sqrt(p)/(4C), while the displayed count is at most p/2. Hence at least half the residues have I_p(r)>t and
 ```
 (1/p)sum_r I_p(r) >= t/2 >= sqrt(p)/(8C)
                          = sqrt(p)/(1024*2^omega(p)*tau(p)).
@@ -116,7 +116,7 @@ For any pair (i,j) in either set, every residue r mapping to it is a root of
 ```
 r^2-(i+1)r-(j+1) = 0 (mod p).
 ```
-Since 0<=i,j<=p-1, its discriminant Delta=(i+1)^2+4(j+1) is positive and gcd(Delta,p)<=p. The prime-power root bound above therefore shows that every fiber has size at most 8^omega(p)*sqrt(p). As the fibers partition all p residues (or the p-1 nonzero residues),
+Since 0<=i,j<=p-1, its discriminant Delta=(i+1)^2+4(j+1) is positive and gcd(Delta,p)<=p. The prime-power root bound above therefore shows that every fiber has size at most 4*2^omega(p)*sqrt(p). As the fibers partition all p residues (or the p-1 nonzero residues),
 ```
 |B_p|   >= sqrt(p)/(4*2^omega(p)),
 |B_p^x| >= (p-1)/(4*2^omega(p)*sqrt(p)).
