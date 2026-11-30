@@ -99,10 +99,57 @@ Conversely, suppose a deletion of size at most k increases gamma_st. If some pai
 
 Since no allowed deletion can lower the optimum, a change is equivalent to an increase in this construction. The Sigma_2^P upper bound was established in Section 3, completing the proof. Notice that deletion of both choices in any pair cannot give a spurious yes-instance: it leaves another pair untouched, whose escape valuation is a valid cover. This is the reason for the extra disjunct.
 
-**Corollaries.** For arbitrary k, deciding st(G)>k is Pi_2^P-complete. Computing exact stability is in FP with O(log |V|) Sigma_2^P oracle queries and Sigma_2^P-hard under polynomial-time Turing reductions. Unless the polynomial hierarchy collapses, the unrestricted decision has no NP or coNP characterization. The fixed-k and arbitrary-k classifications differ for a substantive reason: enumerating the candidate deletion sets is polynomial only when k is fixed.
+**Corollaries.** For arbitrary k, deciding st(G)>k is Pi_2^P-complete. Computing exact stability is in FP with O(log |V|) Sigma_2^P oracle queries; Section 6 proves completeness under metric reductions. Unless the polynomial hierarchy collapses, the unrestricted decision has no NP or coNP characterization. The fixed-k and arbitrary-k classifications differ for a substantive reason: enumerating the candidate deletion sets is polynomial only when k is fixed.
 
-## 6. Scope and status
+## 6. Exact function complexity and all fixed positive thresholds
 
-The two class-completeness theorems classify the first nontrivial stability decision and the full threshold problem, not merely NP-hardness for the optimization. They answer the source's open computational-complexity investigation in its natural decision formulations and give explicit optimization bounds. The source also has a separate structural Conjecture 3.13, addressed in the companion note.
+The previous results can be sharpened to classify the optimization function under polynomial-time metric reductions.
+
+**Theorem 4.** Computing st(G) exactly is FP^{Sigma_2^P[O(log n)]}-complete under polynomial-time metric reductions, even for connected split graphs whose correct gamma_st(G) is supplied. Every fixed positive threshold k has a Theta_2^P-complete decision st(G)<=k, even under the promise st(G) in {k,k+1}.
+
+Here a metric reduction of a function f to a function g means polynomial-time maps R,H with f(x)=H(x,g(R(x))). The upper bound for the optimization was proved in Section 3: binary search the Sigma_2^P-complete monotone threshold predicate. We now give the function lower bound, including the details that protect the reduction against arbitrary deletions.
+
+### 6.1 A collection of weighted quantified-satisfiability instances
+
+Suppose we are given polynomially many quantified formulas P_i of the form exists X forall Y phi_i(X,Y), with distinct nonnegative integer offsets i from 0 to M, where M is polynomially bounded. Pad the existential lists with dummy variables to a common length n>=1; dummies do not affect truth. Set W=M+1, B=(n+1)W, and K=B+M. For each P_i construct the circuit and Tseitin CNF Q_i of Section 5 with n+1 pairs (t_j,f_j). The last pair corresponds to an extra dummy existential variable, ignored in F_i=not phi_i. Its only purpose is its deletion cost.
+
+Within module i, the true-choice types of the first n pairs are each represented by W interchangeable clique vertices; both true-choice types of the last pair are represented by W+i copies. Every other truth-choice type is protected with K+1 copies. A true-choice type is unavailable exactly when its entire block has been deleted. Before deletion each Q_i is satisfiable by an escape valuation.
+
+Construct a single split graph containing all choice blocks and, for each module, K+1 guard vertices in one common clique C. For each variable or clause of Q_i make a group of R=L+K+2 independent vertices, where L=sum_i(m_i+1), m_i being the number of variables of Q_i. As in Section 5, each variable group is adjacent to its variable's choice blocks and each clause group to the satisfying literal blocks, all within its module. Also give each module a private independent group adjacent only to its own guard block. Let A be the total number of ordinary independent vertices across all modules; take every private group to have size P=A+K+L+2.
+
+The graph is connected and split. Its size is polynomial in the collection, because M,n,m_i and all multiplicities are polynomially bounded. For any deletion S of at most K vertices, all protected choice types and all guard blocks survive. Every independent group retains more than L vertices. Every guard has degree at least |C'|-1+P-K, strictly greater than any non-guard clique vertex, whose independent neighbors number at most A. All independent degrees are at most |C'|-1 because there is a surviving clique vertex not adjacent to the independent vertex (a guard for ordinary groups, a protected choice for private groups).
+
+Thus
+
+    gamma_st(G-S)>=L,
+    gamma_st(G-S)=L iff every Q_i is satisfiable using surviving choice types.
+
+Indeed, a set of size at most L must select at least one guard per module, or else all remaining private vertices of that module, more than L. It must also select at least one choice of each Boolean variable, or else the whole surviving variable group. These disjoint requirements total L, so exactly one of each is selected and every clause group must have a selected satisfying choice. Conversely choose such an assignment and one guard per module. Among the selected guards is a maximum-degree vertex of the surviving graph's clique, because all surviving guards in a module have the same neighbors and every module contributes one guard. Therefore the clique is strongly dominated; every independent group has an adjacent selected clique vertex of sufficient degree. This proves equality and the initial value gamma_st(G)=L.
+
+For a module i to become unsatisfiable, at least one true-choice type of every pair must be unavailable, since otherwise the escape valuation sets both true in an intact pair and all other t,f false. Unavailability of one type per pair costs at least nW+(W+i)=B+i. To remove an additional type from any pair costs at least W more, giving a total >=B+i+W>K. Hence within the entire budget K, unsatisfiability of Q_i can only arise through exactly one unavailable true-choice type per pair. Its satisfiability is then equivalent to existence of Y satisfying F_i for the uniquely imposed assignment (the last dummy does not affect F_i). It follows that if P_i is false, module i cannot become unsatisfiable within K deletions; if true, it can become unsatisfiable in exactly B+i deletions and no fewer.
+
+Consequently, whenever at least one P_i is true,
+
+    st(G) = B + min {i : P_i is true}.
+
+The proof also establishes that if all P_i are false, st(G)>K. It is not necessary to determine the exact stability above K.
+
+### 6.2 Encoding a logarithmic oracle transcript
+
+Let f be computed by a deterministic polynomial-time machine with at most ell=O(log |x|) queries to a fixed Sigma_2^P-complete language. Pad to exactly ell queries with ignored dummy queries. Enumerate the 2^ell possible yes/no transcripts b in polynomial time, simulating the machine to generate the query strings for each transcript. Define P_b to be the predicate that all query strings answered yes in b actually belong to the oracle language. No condition is imposed on the no answers. This is uniformly a Sigma_2^P predicate: polynomially many yes-membership predicates may be conjoined by grouping their existential witnesses and universal variables. The empty conjunction is true. Convert each P_b to an equivalent quantified formula as in Section 6.1 using standard Sigma_2^P-completeness of quantified satisfiability.
+
+Order transcripts lexicographically with 1=yes larger than 0=no. The actual oracle transcript is the largest b with P_b true. To see this, the actual transcript is feasible. A lexicographically larger transcript first differs at a position where it claims yes and the actual transcript says no; all preceding answers and hence the query at this position are identical, so P_b is false. Thus no larger feasible transcript exists.
+
+Assign offsets in reverse lexicographic order, i(b)=2^ell-1-b interpreted as a binary integer. The all-no transcript satisfies its empty conjunction, so at least one P_b is true. Apply Section 6.1. From st(G)-B recover the smallest feasible offset and therefore the actual transcript. Simulate the original machine with these answers to compute f(x). This is a polynomial-time metric reduction and proves completeness for the exact optimization function. It uses no oracle during construction of G, only simulations with prescribed hypothetical transcripts and standard reductions to QSAT.
+
+### 6.3 Fixed k, with exact promise
+
+In the comparison construction of Sections 1–2, replace the two copies of every set type, both guards and every ordinary element other than e by k+1 copies. Represent the distinguished e by exactly k copies, and take sufficiently many private vertices (more than total ordinary vertices plus k+h+2). The same cover proof applies to every deletion of at most k vertices: only e can vanish as an element type, and that costs exactly k. Thus st(G)<=k iff the original comparison holds, and no fewer than k deletions can change the optimum. If the comparison is false, remove the k+1 copies of the independent K2's edge a, which affects no other edge and decreases the cover minimum by one. The degree and counting proof still applies to this particular deletion: guards and all set types survive. Therefore st(G)=k+1 in the false case. Membership for fixed k is Section 3.
+
+This completes the natural decision and function complexity classifications; the graph class can be restricted to connected split graphs throughout.
+
+## 7. Scope and status
+
+The two class-completeness theorems classify the first nontrivial stability decision and the full threshold problem, not merely NP-hardness for the optimization. They answer the source's open computational-complexity investigation in its natural decision formulations and give explicit optimization bounds. The exact function classification is Theorem 4. The source also has a separate structural Conjecture 3.13, addressed in the companion note.
 
 The current candidate has a mathematical proof; independent review and scoped novelty adjudication are required before promotion. Source: arXiv:2601.03891, Section 5; the September revision retains the computational-complexity question in the available text. Search on 2026-11-30 for strong domination stability complexity found the source and work on ordinary and independent domination stability, not this strong-domination class theorem. Related general stability complexity work: Frei et al., JCSS 123 (2022), 103–121; *Stability, Vertex Stability, and Unfrozenness for Special Graph Classes*, Theory Comput. Syst. (2023), DOI 10.1007/s00224-023-10149-5. No claim is made that the generic comparison-hardness technique is new.
