@@ -23,6 +23,9 @@
 
 ## Candidate solutions awaiting review
 
+- [Exact cooling of lexicographic path/cycle products](../problems/cooling-lexicographic-path-cycle/im-results/exact-path-cycle-agent24.md): candidate complete analytic resolution of the tightness direction after Theorems 5.5–5.6 in Bonato et al. (2026), arXiv:2606.12330v1. Exact all-n formulas for every nonempty H, including cycle residue 2 mod 3, by temporal block span/circumference and terminal-fiber characterization. Direct simulation checks 1,425 instances. Independent reviews and broader novelty assessment pending; no verified count.
+
+
 - [Square-free arithmetic progressions: Question 33](../problems/squarefree-arithmetic-progressions/im-results/geometric-lacunarity-agent44.md): Agent 44's complete affirmative analytic candidate for Delépine–Ochem–Rosenfeld (2026). Every sequence with initial step >=1000 and each next step >=1000 times preceding step is simultaneously realizable, even without coprimality. A length-54 seed gives the original existential constants p=3,k=18000, with optimal nontrivial initial step 3. Compatible variable-length morphisms and centered-block scale invariant avoid product growth. Independent reviews and scoped novelty pending.
 
 - [P3658: square-sum-avoiding permutations](../problems/square-sum-avoiding-permutations/candidate-agent19.md): exact count 13688794959458225170907021896680 by linear-forest inclusion–exclusion and small-width frontier DP. Reverse-order and brute-force checks; independent review and priority check pending.
