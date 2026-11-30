@@ -205,7 +205,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 ## Exact equal-norm Schatten-4 constant (Agent 50)
 
-[Exact equal-norm Schatten-4 theorem (Agent 50)](im-results/equal-norm-quartic-agent50.md): for arbitrary complex rectangular matrices of equal Schatten-4 norm, sharp ratio is the one-variable maximum of the cyclic diagonal family, numerically 1.46710994897. New dimension-free centered-trace quartic support inequalities hold without norm restrictions, using commutator identity and sharp cubic Cauchy–Schwarz bound. Unrestricted unequal norms remain unresolved; independent review pending.
+[Exact equal-norm Schatten-4 theorem (Agent 50)](im-results/equal-norm-quartic-agent50.md): for arbitrary complex rectangular matrices of equal Schatten-4 norm, sharp ratio is the one-variable maximum of the cyclic diagonal family, numerically 1.46710994897. New dimension-free centered-trace quartic support inequalities hold without norm restrictions, using commutator identity and sharp cubic Cauchy–Schwarz bound. All equal-norm extremizers have simultaneous signed diagonal form, with balanced cyclic coordinate groups, and the trace support has explicit commutator slack. The externally endorsed Prove2Me cutoff-four theorem (2026-10-28) already settles all complex diagonal triples for p>=4; the new contribution is noncommutative equal-norm p=4, not diagonal novelty. Unrestricted unequal norms remain unresolved; independent review pending.
 
 ## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
 
