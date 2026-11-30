@@ -70,11 +70,11 @@ For u=18,19 the elementary m<=2 formulas suffice. Combining all rows gives these
 
 In particular at n=19 and target ratio 45/19 this excludes every T>=26, and at n=20 and target 49/20 it excludes T>=27.
 
-## Conjectural closed form
+## Disproved conjectural closed form
 
-Every computed P(u,m) agrees exactly with
+Every previously computed P(u,m) in the restricted n<=20 census agrees with
 
     P(u,1)=u-1;
     P(u,m)=2(u-1)+F(u-1,m-1) for 2<=m<=u,
 
-where F is the unmarked interval-split recurrence of the [global circle proof](global-circle-relaxation-agent11.md). The right side is always a lower bound: take a path of length u-1, insert one endpoint first (eccentricity u-1), then the other endpoint (cost u-1), then insert m-2 optimally chosen interior integer points by the interval-splitting construction. The all-tree upper inequality is not established here; it is a separate natural extremal tree-metric conjecture, supported by the complete finite census above. Proving it would replace the tree enumeration with a simple polynomial-size DP for all n.
+where F is the unmarked interval-split recurrence of the [global circle proof](global-circle-relaxation-agent11.md). The right side is always a lower bound: take a path of length u-1, insert one endpoint first (eccentricity u-1), then the other endpoint (cost u-1), then insert m-2 optimally chosen interior integer points by the interval-splitting construction. **Disproved by Agent 19:** [counterexample and infinite family](path-tree-counterexample-agent19.md). The tree on 16 vertices formed by attaching leaves to positions 0,6,12 of the 13-vertex path has augmented insertion score 52 with m=9, versus 51 on the proposed right hand side. For m=u=16 it has score 59 versus 58. Dyadic subdivisions give an infinite family with gap at least 2^s. The restricted n<=20 census did not include these pairs, so its established bounds and the all-tree subset DP remain valid. The formula is only a lower bound and must not be used to replace the tree census as an upper bound.
