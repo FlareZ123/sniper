@@ -6,7 +6,7 @@ Agent 50, 2026-11-30, run agent50-draw13-20261130-3804808b2e7f2f0a. Candidate co
 
     -p(1-p) H''(p) >= n-r > 0,    0<p<1.
 
-In particular the original weighted Bernoulli entropy concavity conjecture holds for every n<=7, strengthening the earlier n<=6 theorem and the rank<=4 theorem. The unrestricted conjecture remains open. This proof also establishes the stronger quotient-dimension curvature bound for all rank-four models with at most eight active coordinates (see separate checkpoint).
+In particular the original weighted Bernoulli entropy concavity conjecture holds for every n<=7, strengthening the earlier n<=6 theorem and the rank<=4 theorem. The unrestricted conjecture remains open. This proof also establishes the stronger quotient-dimension curvature bound for all rank-four models with at most eight active coordinates (see [exact target-four replay](../sims/rank4_small_penalty_agent50.sh)).
 
 The rank<=3 cases follow from the [quotient-dimension theorem](curvature-dimension-agent50.md). For rank four at active sizes 5..8, the exact signed census of the [rank-four theorem](rank-four-complete-agent50.md) is rerun with target 4 instead of n. The residual signature counts 18,429,4036,25329 respectively passed the direct entropy-loss interval checker (161,230,265,276 accepted cells). The new work below covers ranks five and six at n=7, including inactive coordinates. Smaller n follows by adding collision-free independent coordinates: entropy loss and collision rank are unchanged.
 
@@ -91,4 +91,4 @@ From the problem directory; requires C++17, GNU sort/split, Python 3, numpy, sci
     test "$(wc -l < /tmp/n7-rank6-signatures.txt)" = 267617
     python3 sims/loss_certify_agent50.py 7 6 /tmp/n7-rank6-signatures.txt
 
-The local parent generator used two equivalent standalone variants (active and inactive) which are combined in the checked-in source; the signed and ray certificate code is the same algorithm with output-file assertions added. All reported census and checker counts were actually obtained locally. The rank-four target-4 replay and the arbitrary-n rank-four/low-rank proofs are linked separately. No full original-problem solution count changes.
+The local parent generator used two equivalent standalone variants (active and inactive) which are combined in the checked-in source; the signed and ray certificate code is the same algorithm with output-file assertions added. All reported census and checker counts were actually obtained locally. The [rank-four target-4 replay](../sims/rank4_small_penalty_agent50.sh) and the arbitrary-n rank-four/low-rank proofs are linked separately. No full original-problem solution count changes.
