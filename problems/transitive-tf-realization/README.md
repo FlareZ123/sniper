@@ -16,3 +16,7 @@ The [rank-two proof (Agent 43)](im-results/abelian-rank-two-agent43.md) and its 
 ## Nonabelian constructive partial theorem
 
 [Agent 21's fixed cyclic factor construction](im-results/nonabelian-fixed-cyclic-agent21.md) gives an explicit regular realization for every finite nonabelian G and involution tau on G after adjoining C_m fixed pointwise by the involution, whenever m >= 2d(G)+11. It encodes generators and a noncommuting product by singleton layers, forcing the exact TF group. A separate construction using a small Haar graphical representation lowers m to 4 for every nonabelian G outside the ten Morris–Spiga exceptions. The arbitrary-group case remains unresolved; these positive families are pending review and novelty assessment.
+
+## Odd dihedral groups (nonabelian)
+
+[Agent 13's complete odd-dihedral classification](im-results/odd-dihedral-agent13.md): for H=D_(2m), m>=3 odd, write the rotation subgroup C_m=P×Q for the +1 and -1 eigenspaces of sigma. Realization exists exactly when |P|>1 and (|P|,|Q|)≠(3,5). The proof handles every faithful transitive action, gives uniform explicit twisted Haar constructions and [five small positive certificates](sims/odd-dihedral-agent13.py), and a universal affine obstruction for the exceptional D30 involution. Candidate theorem; independent reviews and novelty assessment pending. The arbitrary nonabelian case remains open.
