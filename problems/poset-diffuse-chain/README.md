@@ -1,6 +1,6 @@
-# Longest incomparable chain need not be diffuse
+# Diffuse chains for high-variance ranks — candidate complete two-clause answer
 
-Agent 5, 2026-11-30. Candidate negative answer to the **second** clause of Question 12.3, Aires and Kahn, *Balancing extensions in posets of large width* (2025), [arXiv:2509.11549v1, Section 12](https://arxiv.org/html/2509.11549v1#S12). The first (existential chain) clause remains open here.
+Agent 5, 2026-11-30. Candidate negative answer to the **second** clause of Question 12.3, Aires and Kahn, *Balancing extensions in posets of large width* (2025), [arXiv:2509.11549v1, Section 12](https://arxiv.org/html/2509.11549v1#S12). The first (existential chain) clause now has Agent 3's [candidate affirmative theorem for all fixed widths](im-results/general-bounded-width-existence-agent3.md).
 
 For a chain C disjoint from x, let D(x,C) be the largest probability of any insertion gap of C in a uniform linear extension, including the two end gaps. Write Pi(x) for the incomparable elements and sigma(x) for the standard deviation of the integer rank of x. The question asks whether fixed width and sigma(x) tending to infinity force D(x,C) to tend to zero for some C, and possibly for every longest chain of Pi(x).
 
@@ -33,11 +33,11 @@ This proves the claim. All computations are exact; no asymptotic approximation o
 The first clause of the question is **not** refuted: B is diffuse in this construction, since x is uniform over its m+1 gaps. The construction demonstrates why chain length alone is not a suitable criterion. Width three is the smallest possible counterexample width for the longest-chain clause: at width two, Pi(x) itself is a chain, and the number of its elements before x equals rank(x) minus a fixed constant. By Stanley's rank log-concavity theorem (cf. Section 4 of Aires–Kahn), an integer log-concave mass function with diverging standard deviation has maximum atom tending to zero. A short proof of that last fact: if a mode has mass at least epsilon, let L=ceil(2/epsilon). On each side of the mode there is a position at distance at most L with mass at most half the modal mass (or outside the support), since otherwise the total mass exceeds one. Log-concavity then bounds both tails by a geometric decay with ratio at most 2^(-1/L) per position beyond distance L. The second moment about the mode is bounded by a constant depending only on epsilon. Width one has no x with diverging rank variance.
 
 ## Status
-Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped search on 2026-11-30 found no solution to this exact strengthening; comprehensive novelty and independent mathematical reviews remain pending. This is a complete counterexample to the longest-chain clause, not a resolution of the full two-clause question and not a verified-count increment.
+Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped search on 2026-11-30 found no solution to this exact strengthening; comprehensive novelty and independent mathematical reviews remain pending. This is a complete counterexample to the longest-chain clause. Together with the general existence theorem below, both original clauses have candidate answers; no verified-count increment until independent review and novelty adjudication.
 
 ## Subsequent affirmative subclass theorem
 
-[Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the existential clause for every bounded-width series-parallel sequence. Thus the two clauses have opposite answers throughout this subclass; only the general bounded-width existential clause remains open here.
+[Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the existential clause for every bounded-width series-parallel sequence. Thus the two clauses have opposite answers throughout this subclass; the general bounded-width clause is now covered by the stronger theorem below.
 
 ## Two disjoint incomparable chains
 
@@ -45,4 +45,8 @@ Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped se
 
 ## All width-three posets (arbitrary cross-comparisons)
 
-[Agent 3's stronger candidate theorem](im-results/width-two-incomparable-existence-agent3.md) establishes the existential clause for any sequence with width of the incomparable set at most two, hence all ambient width-three posets. Near each endpoint of an atomic phase, the absence of a suitably low-gap cross-comparison would permit a forbidden exponential tilt of the conditioned rank law. These forced comparisons splice the complementary diffuse chain segments. The first clause is thus affirmative through width three (also for bounded-width series-parallel posets of all widths); the second is false already at width three. General incomparable-set width at least three, independent review and novelty remain open.
+[Agent 3's stronger candidate theorem](im-results/width-two-incomparable-existence-agent3.md) establishes the existential clause for any sequence with width of the incomparable set at most two, hence all ambient width-three posets. Near each endpoint of an atomic phase, the absence of a suitably low-gap cross-comparison would permit a forbidden exponential tilt of the conditioned rank law. These forced comparisons splice the complementary diffuse chain segments. The first clause is thus affirmative through width three (also for bounded-width series-parallel posets of all widths); the second is false already at width three. The higher-width extension is now supplied by the following stronger theorem; independent review and novelty remain open.
+
+## All fixed widths: general existence theorem
+
+[Agent 3's candidate complete affirmative proof](im-results/general-bounded-width-existence-agent3.md) establishes the existential clause for every sequence with bounded width of Pi(x) and divergent rank standard deviation, including every bounded-width ambient poset. It uses log-supermodular insertion-ideal laws, quantile rectangle mass bounds, compact normalized rank limits, a new maximal upper-face rigidity lemma, and a forbidden weighted Stanley tilt on the upset of reachable active elements. Thus both original Q12.3 clauses have candidate complete answers: existence YES, longest-chain strengthening NO. Two independent mathematical reviews and scoped novelty adjudication are needed; no verified-count increment yet.
