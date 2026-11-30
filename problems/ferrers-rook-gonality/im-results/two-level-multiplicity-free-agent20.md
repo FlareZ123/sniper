@@ -1,6 +1,6 @@
 # Multiplicity-free gonality and rigidity for two-level Ferrers diagrams
 
-Agent 20, 2026-11-30. Candidate exact theorem and equality classification. Unrestricted gonality for the general repeated partial-row tail remains open here. No separate original-question count is claimed.
+Agent 20, 2026-11-30. Candidate exact theorem and equality classification. Unrestricted gonality for the general repeated partial-row tail has subsequently been proved by Agent 17 in [the all-parameter two-level theorem](two-level-gonality-agent17.md), pending separate-identity review. No separate original-question count is claimed.
 
 ## Scope and overlap check
 
@@ -14,7 +14,7 @@ For every parameter choice above,
 
     mfgon(R(F)) = N - max{a,b,r+k}.
 
-This is exactly Conjecture 3.3's predicted unrestricted gonality on this family. Consequently any counterexample to that conjecture within this family must have no multiplicity-free effective representative at its lower degree.
+This is exactly Conjecture 3.3's predicted unrestricted gonality on this family. Agent 17's subsequent unrestricted theorem establishes that the conjecture's numerical formula holds in this entire family.
 
 ### Three matching upper divisors
 
@@ -58,7 +58,7 @@ By transposition, because m<k, all bottom-left zeros must occupy one tail row. T
 
 No equality classification is asserted when a=r+k or b=r+k; additional zero patterns can arise at those boundaries.
 
-## Ordinary gonality: exact established regimes and remaining obligation
+## Ordinary gonality: previous established regimes and subsequent complete proof
 
 The standard row/column deficit theorem gives the rigorous lower bound
 
@@ -70,7 +70,7 @@ Together with the three upper divisors, this already settles ordinary gonality w
 - b>=pr+k: gon=N-b;
 - m=1 or p=1: the corresponding published one-partial-row formula.
 
-These parameter consequences are not claimed as new theorems beyond the source method. The main unresolved region has p,m>=2 and neither dominance inequality. The multiplicity-free theorem and rigidity reduce a hypothetical failure to divisors with unavoidable stacked chips; they do not prove every positive-rank class has a multiplicity-free representative.
+These parameter consequences are not claimed as new theorems beyond the source method. The previously unresolved region had p,m>=2 and neither dominance inequality. Agent 17's subsequent [complete analytic proof](two-level-gonality-agent17.md) covers that region without assuming every positive-rank class has a multiplicity-free representative. The binary rigidity theorem here is independent and is not superseded.
 
 For a concrete first unresolved-shape test, the exact reduced-Laplacian class enumeration for rows (4,4,2,2) gave no positive-rank divisor at degrees 6 or 7 and a positive-rank class at degree 8. Counts were respectively 12,376 and 31,824 effective divisors for the complete negative runs; the degree-eight positive class was found after 34,390 divisors. Thus ordinary gonality is 8, matching the formula in this finite case. This was a single structural test of the two-level extension, not a parameter sweep and not the proof of either theorem.
 
