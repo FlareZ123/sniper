@@ -63,7 +63,7 @@ Expand in the binomial basis of functions of \(i\); its degree-j coefficient is 
 \theta_{jt}=\sum_{i=0}^j(-1)^{j-i}\binom ji
 \binom{k-i}{t-i}\binom{k+1-j+i}{k-j-t+i}.
 \]
-All out-of-range binomials are zero. Hence the symmetric operators \(M_t\) act by scalar \(\theta_{jt}\) on \(U_j\ominus U_{j-1}\). The dimensions of these spaces are \(\binom{2k+1}j-\binom{2k+1}{j-1}>0\) (the standard full-row-rank inclusion matrix theorem; alternatively positivity follows from the usual harmonic subset basis). Here one can also avoid that theorem: the \(k+1\) eigenvalues of \(A\) computed from this formula, \((-1)^j(k+1-j)\), are distinct and all occur because the odd graph is distance-regular of diameter k, or directly because \(A^0,\ldots,A^k\) are independent by graph distance. Thus all \(k+1\) eigenspaces are nonzero.
+All out-of-range binomials are zero. Hence the symmetric operators \(M_t\) act by scalar \(\theta_{jt}\) on \(U_j\ominus U_{j-1}\). Each level is nonzero without using an inclusion-matrix rank theorem: choose \(j\) disjoint coordinate pairs \((a_i,b_i)\) and form \(g(U)=\prod_i(1_{a_i\in U}-1_{b_i\in U})\). This belongs to \(U_j\), is nonzero by selecting exactly one point from each pair and \(k-j\) other points, and is orthogonal to every degree-at-most-\(j-1\) monomial. Such a monomial misses one whole pair, whose swap preserves the monomial but negates \(g\).
 
 The matrices \(M_t\) are mutually orthogonal under the trace inner product, with \(\operatorname{tr}(M_t^2)=Nm_t\). They span the algebra of operators scalar on the preceding eigenspaces, since there are \(k+1\) linearly independent \(M_t\). The orthogonal projector \(E_j\) on level j has the expansion
 \[
