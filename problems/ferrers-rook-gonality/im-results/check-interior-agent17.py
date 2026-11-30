@@ -6,7 +6,7 @@ The reduced Laplacian's inverse gives their exact class modulo Z^(n-1).
 A class has positive rank iff its union of supports is the entire graph.
 """
 from itertools import combinations_with_replacement
-from math import lcm
+from math import comb, lcm
 from sympy import Matrix
 
 
@@ -90,6 +90,19 @@ def main():
     assert witness is not None
     print("F5 representative:", witness)
     print("PASS: 89 lower checks, 47 matching upper checks.")
+    full_row_checks = 0
+    for a in range(3, 7):
+        for b in range(3, 7):
+            rows = (a, a) + (1,)*(b-2)
+            degree = a+b-3
+            if comb(sum(rows)+degree-1, degree) > 300000:
+                continue
+            witness = positive_rank(graph_signatures(rows), degree)
+            assert (witness is not None) == (b == a+1), (a, b, witness)
+            full_row_checks += 1
+            print("full top rows", a, b, "degree", degree, "rank-one", witness is not None)
+    assert full_row_checks == 14
+    print("PASS: 14 equal-top-row checks.")
 
 
 if __name__ == "__main__":
