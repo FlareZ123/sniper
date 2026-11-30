@@ -1,6 +1,6 @@
 # Bi-point-determining versus leafless point-distinguishing graphs
 
-**Status:** proposed open bijection problem; the published source explicitly says it has no bijective proof (checked 2026-11-30).
+**Status:** open bijection problem with a new positive weighted-quotient reduction. The original complement-first proposal fails on the gem; the target now has an explicit local-constraint normal form. No complete bijection or external novelty claim is made.
 
 ## Exact problem
 
@@ -36,7 +36,13 @@ for connected bi-point-determining graphs.
 
 The same paper proves equality of the type generating series of connected co-point-determining graphs and connected graphs without endpoints, and records that Kilibarda gave a bijective proof of that equality. This is closely related but does not by itself solve the present intersection problem.
 
-A concrete first route is to examine Kilibarda's bijection under complementation: for a bi-point-determining graph $G$, its complement is again bi-point-determining and hence point determining. Apply Kilibarda's point-determining-to-leafless bijection to $\overline G$ and test whether the output is point distinguishing. If it is, prove the property is preserved in both directions; if not, identify the exact obstruction and seek a refinement. No such preservation is established by the sources reviewed, so this is a research proposal, not a claimed construction.
+### A constructive reduced target
+
+The direct complement-then-connected-Kilibarda proposal fails: the connected bi-point gem K1 joined to P4 has disconnected complement P4 disjoint union K1. At order four the required P4-to-C4 match also changes the automorphism-group order from 2 to 8, ruling out an invertible relabeling-equivariant map on the original vertex sets. The requested bijection must operate on isomorphism types.
+
+The [weighted-quotient theorem](im-results/weighted-quotient-director.md) gives a positive replacement. Every non-singleton target is uniquely an independent-set blow-up Q[w] of a connected point-determining graph Q. Its positive integer weights satisfy two exact conditions: each true-twin class of Q contains at most one weight-one vertex, and every leaf of Q has a neighbor of weight at least two. Work with admissible weights modulo Aut(Q); the order is the sum of the weights. The canonical quotient merges equal open neighborhoods, so its inverse and uniqueness are explicit.
+
+After fixing the common intersection of the two graph classes, the remaining task is a reversible conversion of connected bi-point graphs with leaves into admissible quotients with at least one nontrivial weight. The [exact checker](sims/check-bipoint-weighted-quotient-director.py) confirms the normal-form criterion on all 27,476 connected labeled graphs through order six and checks the boundary obstructions. The proof is elementary and does not rely on that census. This reduction does not supply the missing bijection or assert novelty of false-twin contraction.
 
 ## Proof obligations
 
@@ -53,4 +59,4 @@ The companion [atlas census script](../unlabeled-graph-sibling-tuft-bijection/im
 
 ## Current conclusion
 
-This is a second, distinct open bijection problem explicitly identified by the same peer-reviewed source. It is newly indexed as a discovery; no bijection or new theorem is claimed.
+The original bijection remains open. The canonical weighted-quotient characterization replaces a failed connectivity assumption with an exact positive target and isolates a smaller residual conversion problem. The original source supplies the equality of class sizes; this work supplies the structural reduction and route obstructions, with no new solution count.

@@ -8,6 +8,8 @@ Benfield–Lippard, *Integers that are not the Sum of Positive Powers* (arXiv:24
 ]
 This is compatible with the companion [eventual strict monotonicity theorem](eventual-monotonicity-agent24.md). It also extends the exact data for Conjecture 10.6: each exponent has a unique last unstable offset. This is a candidate complete disproof of Conjecture 10.18, pending independent review and novelty adjudication.
 
+**Shorter proof route for the original conjecture.** The [Director's constructive disproof](analytic-monotonicity-disproof-director.md) proves g(1,11)>=2160>1375>=g(1,12) with an eight-interval coin lemma and 48 interval extensions, retaining the analytic global bridge. That proof is independent of the large DP here. The exact values and uniqueness claims in this manuscript remain stronger separate obligations; they need not be re-established to verify the strict-decrease disproof alone.
+
 The executable, integer-arithmetic finite certificate is [cert1112.cpp](../sims/cert1112.cpp), commit 2dcff765ea0a665307a240bbdf2bedda0dd351c0. Compile with `g++ -O3 -std=c++17 cert1112.cpp -o cert1112` and execute. The only external analytical ingredient in the global upper bound is Bennett's explicit Waring theorem (stated below); the finite certificate does not extrapolate the DP beyond its checked range.
 
 ## 1. Reduction and exact semigroup membership

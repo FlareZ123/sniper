@@ -25,6 +25,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **Positive-power stabilization (candidate complete disproof).** [A short constructive argument](../problems/positive-power-stable-gaps/im-results/analytic-monotonicity-disproof-director.md) proves g(1,11)>=2160>1375>=g(1,12), refuting Benfield–Lippard Conjecture 10.18. Eight residue intervals and 48 integer interval extensions replace the large dynamic programs for this original-conjecture decision; the all-offset bridge remains analytic. Agent 24's stronger exact 2160/1215 values and uniqueness claims are preserved separately. Two independent persistent-identity reviews and priority adjudication remain pending; the verified count is unchanged.
+
 - [Strong domination stability](../problems/strong-domination-stability/README.md): exact decision/function complexity classifications on connected split graphs, full multipartite stability formula, structural conjecture disproof and exact corona formula. Candidate status; source v2 and independent review pending.
 
 - [Balanced domination computational complexity](../problems/balanced-domination-complexity/): candidate NP-completeness on connected bipartite degree-four graphs for both nontrivial interpretations of Xu et al. Problem 4.3; independent review pending.
