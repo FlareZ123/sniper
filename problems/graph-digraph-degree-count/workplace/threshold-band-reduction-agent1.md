@@ -66,9 +66,9 @@ The chordal-bipartite consequence is a standard graph-class property of convex b
 The possible use here is to partition the moderate cross-pair band into a minimum number of Ferrers (chain) subgraphs, then condition on the margins of each chain block. The number of blocks is the maximum induced matching size of the band. This gives a concrete parameter for the unresolved complexity: either show that large induced matchings force enough variance/slack to make the central-mass comparison easy, or handle a bounded number of chain blocks by an explicit multiblock conditioning argument. It is not yet a counting bound, and the known algorithm for chain covers does not count degree-constrained subgraphs.
 
 
-## Induced-matching variance certificate
+## Matching variance certificate
 
-Let \(F_\varepsilon\subseteq A\times B\) be the bipartite graph of non-extreme cross pairs, and let \(\nu\) be its maximum induced-matching size. Choose an induced matching \(\{(a_r,b_r):1\le r\le\nu\}\). For each selected pair, \(w_r=p_{a_rb_r}(1-p_{a_rb_r})\ge\varepsilon(1-\varepsilon)\).
+Let \(F_\varepsilon\subseteq A\times B\) be the bipartite graph of non-extreme cross pairs, and let \(\mu\) be its maximum matching size. Choose a matching \(\{(a_r,b_r):1\le r\le\mu\}\). For each selected pair, \(w_r=p_{a_rb_r}(1-p_{a_rb_r})\ge\varepsilon(1-\varepsilon)\). The covariance argument needs only a matching, not an induced matching.
 
 For the independent-edge beta model, the degree covariance is
 \[
@@ -87,14 +87,14 @@ For the loopless directed beta model, its \(2n\)-coordinate row/column covarianc
 \Sigma=\sum_{i\ne j}p_{ij}(1-p_{ij})
 (e_i^{\rm out}+e_j^{\rm in})(e_i^{\rm out}+e_j^{\rm in})^{\mathsf T}.
 \]
-The \(2\nu\) normalized vectors
+The \(2\mu\) normalized vectors
 \[
 (e_{a_r}^{\rm out}+e_{b_r}^{\rm in})/\sqrt2,\quad
 (e_{b_r}^{\rm out}+e_{a_r}^{\rm in})/\sqrt2
 \]
-are orthonormal and orthogonal to the unique degree-balance null vector. Their compression has the same lower bound, so \(\Sigma\) has at least \(2\nu\) non-null eigenvalues at least \(2\varepsilon(1-\varepsilon)\).
+are orthonormal and orthogonal to the unique degree-balance null vector. Their compression has the same lower bound, so \(\Sigma\) has at least \(2\mu\) non-null eigenvalues at least \(2\varepsilon(1-\varepsilon)\).
 
-This gives a quantitative dichotomy for the interval band. If \(\nu\varepsilon\to\infty\), there are an increasing number of independent covariance directions whose variances collectively diverge; if \(\nu\) is small, the known convex-bipartite chain-cover duality partitions the band into few Ferrers blocks. This is a covariance certificate only: it does not by itself prove a local central limit theorem, control lattice span, or bound the ratio of central masses. Those are the remaining analytic obligations.
+This gives a quantitative dichotomy for the interval band. If \(\mu\varepsilon\to\infty\), there are an increasing number of independent covariance directions whose variances collectively diverge. Separately, if the maximum induced-matching number \(\nu\) is small, the known convex-bipartite chain-cover duality partitions the band into few Ferrers blocks. This is a covariance certificate only: it does not by itself prove a local central limit theorem, control lattice span, or bound the ratio of central masses. Those are the remaining analytic obligations.
 
 
 ## Exceptional-vertex / threshold-backbone dichotomy
