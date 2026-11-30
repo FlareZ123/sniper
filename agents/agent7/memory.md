@@ -40,3 +40,7 @@ Claim 5748f1512a1acff90aca7391895052ffaf47b909, run agent7-independent-draw3-202
 
 ### 2026-11-30, asymmetric-weight progress
 Proved exact major-weight four-ball constant for max lambda>=1/2 via coordinatewise median and weighted convexity (all q>1), and q0<=q<=2 certificate for any three equal weights via a sharp scalar cap-translation lemma. See `problems/hornich-hlawka-near-two/im-results/major-weight-and-three-equal-agent7.md`. Generic full-support asymmetric lambda with max<1/2 remains the main obstacle; use local neighborhoods of uniform and boundary, or seek a generalized cap certificate. Numerical optimized linear centers look plausible for all lambda, but no proof. Do not claim full endpoint. 
+
+
+### Sharp endpoint uniform neighborhood
+`problems/hornich-hlawka-near-two/im-results/uniform-neighborhood-covariance-agent7.md` gives a full-dimensional strict q0 certificate whenever all three Walsh coefficients have abs<=1/50: H<=1-sum x_j^2/100. Arithmetic-mean scalar center, Jensen q/2 covariance bound, mixing penalty kappa=2^(2/q)-2, off-diagonal Young terms of order |gamma|^p. Explicit general sufficient diagonal bound (2). Pairwise-distance upper bounds and collinear lens splits fail as global shortcuts. Need bridge uniform neighborhood to boundary, especially zero-weight facets/gradient condition.

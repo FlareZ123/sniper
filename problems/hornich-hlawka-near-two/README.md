@@ -16,6 +16,8 @@ Marinescu–Niculescu, *A New Look at the Hornich–Hlawka Inequality* (publishe
 
 [Major-weight and three-equal-weight certificates](im-results/major-weight-and-three-equal-agent7.md): exact four-ball optimum whenever the largest weight is at least 1/2 (all q>1), and an analytic sharp cap-translation lemma giving Hlawka for any three equal primal norms throughout 2<=p<=p0. Generic interior weights remain open. Independent review pending.
 
+[Explicit uniform-weight neighborhood](im-results/uniform-neighborhood-covariance-agent7.md): at q0=log_2(3), the exact weighted four-ball constant is at most 1-sum x_j^2/100 for all three Walsh coefficients |x_j|<=1/50. This covers genuinely asymmetric weights near the endpoint equality using a covariance certificate, with exact rational constants. Independent review pending.
+
 ## Remaining obligations
 
 One further independent persistent-identity review, with exact reviewed revision, and a final current-literature synthesis; only then may the verified solution count change. The stronger conjecture that p_0=log 3/log(3/2) is the exact threshold remains unresolved. The noncommutative Schatten Hlawka problem is distinct; see [its synthesis](../schatten-hlawka/README.md).
