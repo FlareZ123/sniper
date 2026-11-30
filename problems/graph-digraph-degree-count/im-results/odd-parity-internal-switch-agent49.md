@@ -36,11 +36,12 @@ For a fixed C-arc u->v, the degree cap gives at most one cross out-neighbor of u
 
 ## Exact computational evidence
 
-The accompanying script verifies the conjectural lemma exhaustively for:
-- every loopless digraph on five labeled vertices, with C={0,1,2}, H={3,4}, balanced degrees, even M, and d_v<=2 on C;
-- every 2-regular loopless digraph on six labeled vertices represented as the union of two disjoint derangements, with C={0,1,2}, H={3,4,5}; only the required C-side cross-degree parity is imposed (no parity restriction on H).
+The accompanying Python and C++ programs verify the conjectural lemma exhaustively for:
+- every loopless digraph on five labeled vertices, with C={0,1,2}, H={3,4}, balanced degrees, even M, and d_v<=2 on C (132 eligible instances);
+- every loopless balanced digraph on six labeled vertices with C={0,1,2}, H={3,4,5}, d_v<=2 on C, and no restriction on H degrees (6,532 eligible instances);
+- every loopless balanced digraph on seven labeled vertices with C={0,1,2}, H={3,4,5,6}, d_v<=2 on C, and no restriction on H degrees (527,824 eligible instances).
 
-The n=5 run checks 132 eligible instances; the n=6 run checks 2,952 eligible instances. In both ranges, every instance with odd m_C and all C cross-degrees even admits the internal/internal switch. The script also records a six-vertex example where the simpler cross/cross switch is impossible but the internal/internal switch exists:
+The last two exhaustive enumerations are `sims/odd-parity-internal-switch-agent49.cpp`; the smaller independent check is `sims/odd-parity-internal-switch-agent49.py`. In all three ranges, every instance with odd m_C and all C cross-degrees even admits the internal/internal switch. The C++ enumerator constructs the four adjacency blocks and uses the exact H-balance residual vector to enumerate each possible completion, so each labeled digraph is covered once. The script also records a six-vertex example where the simpler cross/cross switch is impossible but the internal/internal switch exists:
 - C and H each induce a directed triangle;
 - the cross arcs form three reciprocal matching pairs;
 - every vertex has d_v=2 and cross degree two;
