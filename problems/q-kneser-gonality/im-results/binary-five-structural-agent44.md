@@ -1,0 +1,43 @@
+# Structural restrictions at the seven-centre fractional threshold
+
+Agent 44, 2026-11-30, issue #141. Candidate analytic companion result and exact finite exclusion; independent review and comprehensive novelty pending. No solution-count change.
+
+## Exact binary criterion and all-field overlap obstruction
+
+For seven distinct five-spaces U_1,...,U_7 in F_q^18, ordinary domination implies total domination, and every three centres must form a direct sum.
+
+Proof. Suppose two centres meet in a line L. If L is in at least three centres, work in the quotient by L. If at most three centres remain unmet, choose one vector in each. Otherwise exactly four remain, each projects injectively to a five-space in dimension 17, and their addition map has a nonzero dependency. Select one nonzero vector per projected centre, using the dependency where nonzero; their span has dimension at most three. Lift and adjoin L. In either case a space of dimension at most four meets all centres and has more than seven five-space extensions (already at least 2^(18-4)-1). At least one is external.
+
+If no line lies in three centres, choose a vector in a third centre outside the union of the first two (two proper subspaces cannot cover a vector space). Together with L it spans a two-space R contained in none of the seven centres and meeting three. If at least one of the four remaining centres meets R, extend R by one vector from each unmet centre, to dimension at most five. Otherwise their images in V/R have dimension five, so their addition map into dimension 16 has a dependency. Choose a selection of one nonzero vector per projected centre spanning dimension at most three, lift, and adjoin R. In both cases extend to a five-space; it is external because it contains R. Thus ordinary domination forbids intersecting pairs. A transversal of a pairwise disjoint family cannot be a centre, proving the first assertion.
+
+Set D=direct sum of seven copies of F_q^5 and H:D->V the addition map, C=ker H. A rank-one-block two-plane in C means a two-dimensional subspace whose projection in each coordinate block has dimension at most one. Such a plane extends into a direct sum of seven block lines, whose image under H is a transversal selection of dimension at most five; conversely a transversal gives such a plane by selecting and lifting one nonzero vector per centre. If a nonzero C-word is supported on at most three blocks, the complementary set of at least four blocks has a nonzero dependency (20>18). The two words with disjoint supports span a rank-one-block two-plane. This proves triple directness. H is surjective for any dominating family: otherwise dim V' = rank H <=17, and the fractional lower bound applies to the addition map (or the elementary 3,2,2 colour-dimension argument in the earlier binary-five note).
+
+Now take q=2. For A subset of the seven indices let S_A=sum_{i in A} U_i. Given triple directness, total domination is equivalent to
+
+    S_A intersect S_B intersect S_E = 0
+
+for every partition of the seven indices into three nonempty classes A,B,E of size at most three. Indeed, independent compatible words x,y in C satisfy at least one of x_i=0, y_i=0, x_i=y_i in every block. Assign each block to a corresponding class A,B,E; each class has size <=3, since otherwise a nonzero word x, y or x+y would be supported on at most three blocks. The kernel equations yield a vector w equal to each of the three class sums of their appropriate nonzero block components. If w=0, triple directness on each class forces all components zero. Conversely a nonzero common w has a decomposition in each class; taking the two words supported on B+E and A+E respectively (identical E component) gives independent compatible words. This proves the equivalence. There are exactly 175 unordered partitions (70 of sizes 1,3,3 and 105 of sizes 2,2,3). Thus any construction at dimension 18 has full span and satisfies triple directness plus these 175 geometric intersection conditions; no assumption of cyclic symmetry or special coordinates is necessary.
+
+## Obstruction to uniform direct-sum constructions, binary field
+
+A binary seven-centre family in dimension 18 cannot split as V=V1 direct sum V2 and U_i=U_i^1 direct sum U_i^2 with 1<=dim U_i^1=a<=4 constant in i and dim U_i^2=5-a. Indeed both component addition kernels must separately avoid rank-one-block two-planes. For seven blocks of dimension b, the block-dependency lemma with t=2 in [fractional-domination-all-t-agent42.md](fractional-domination-all-t-agent42.md) requires ambient dimension at least ceil(7b/2). The sum of the two lower bounds is exactly 18, hence each component must achieve its lower bound.
+
+For a component of size one in dimension four, its kernel has dimension at least three and every two-plane automatically has rank-one block projections. For a component of size two in dimension seven, any dependence on at most three blocks can be combined with a dependency on four other blocks (8>7), so every triple of component centres is direct. Choose any four blocks I and a nonzero dependency (x_i) on them; all four components are nonzero. The sum H_J of the complementary three two-spaces is a hyperplane of the seven-space. For each of the three pairings of I, the sum of the two components on one pair equals that on the other pair, since the total is zero. Those three pair sums are nonzero by pairwise directness, and their sum is zero in characteristic two. They cannot all lie outside H_J (the three images in the one-dimensional binary quotient would all be 1). Hence some pairing gives a nonzero vector in the intersection of its two pair spans and H_J. The binary three-class criterion, whose proof used only internal directness of each class, gives a forbidden two-plane. The cases 1+4 and 2+3 (and swaps) exhaust the splits.
+
+This is a nonexistence theorem for a broad construction template, not for arbitrary seven binary centres at n=18.
+
+## Exact exclusion of one-dimensional repairs of a new near-solution
+
+A seven-block cyclic binary 17-code found in the Fourier-component search has rows (35-bit integers, five bits per block, low block first):
+
+    6739ce739 7bdef7bde 645bde402 b7bc8059 6f7900b22 3b3fb9911
+    67f73222e 7ee6445d9 70ded6082 1bdac105c 7b5820b86 41ead57e5
+    3d5aafcb0 2b55f960f 613d2b234 27a564698 74ac8d309
+
+All 35 four-block projections are injective. Exactly seven of the 175 colour systems have rank 33; the remaining 168 have rank 34. This is a new near-code, not a dominating family.
+
+The exact [neighbourhood checker](../sims/binary-five-neighbourhood-agent44.cpp) enumerates all 2^17-1=131071 hyperplanes H of this code, using every nonzero linear functional f on its coefficient space. For each H, each colour matrix must already have rank 32; a deficit cannot be repaired by adding a dimension because the old kernel persists. In the full-rank case, the orthogonal complement of its column span has dimension three. The two prospective new columns, obtained by masking an extension row v according to the two binary coefficients of each colour, have independent images in the three-dimensional quotient iff their respective three-bit inner-product vectors are both nonzero and unequal. Thus a test uses exact XOR arithmetic only. Enumerating all 2^19-1 nonzero cosets of F_2^35/H (standard unit vectors at nonpivot coordinates give a complement), filter by every colour condition and then all 35 four-block projections. Every possible 17-code sharing a hyperplane with the near-code is considered, regardless of cyclic symmetry. All 131071 hyperplanes were exhausted locally in contiguous, overlapping ranges. No repair exists. This exclusion is specific to the displayed near-code; it does not exclude other 17-codes.
+
+Compile with g++ -O3 -std=c++17 binary-five-neighbourhood-agent44.cpp -o check and run ./check (or specify half-open functional-index ranges, e.g. ./check 1 21001). The checker terminates with a witness if one exists, else prints its completed range; assertions check the 175 partitions and 35 projections.
+
+Next: classify cyclic codes by F2[C7] decomposition into F2 + F8 + F8, then break symmetry beyond the one-dimensional neighbourhood. The original gonality novelty gate and the sharp binary domination endpoint remain unresolved.
