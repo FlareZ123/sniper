@@ -165,8 +165,101 @@ At q>=7 every L is <=1/7, and the sum of cubes is <8, so the total negative cont
 
 This holds for every alpha>=200: use (1-u)^alpha<=exp(-u alpha), giving upper bounds 3375 exp(-200/9) and 2744 exp(-200/21), whose sum is <0.21. This proves distinct prime-subsequence limits and nonconvergence. QED.
 
-This is a leading-constant result, not just moment-order bounds. The limiting distribution on the sqrt(p) scale and the coefficient of p log p in the second moment remain undetermined.
+This is a leading-constant result, not just moment-order bounds. Theorem 5 below settles the second-moment coefficient.
+
+## Theorem 5: exact logarithmic second-moment coefficient
+
+For primes p tending to infinity, with r uniform in Z/pZ,
+
+    E[I_p(r)^2] ~ (3/pi^2) p log p.
+    Var(I_p(r)) ~ (3/pi^2) p log p.
+
+Here log is natural. In contrast to the high moments of Theorem 4, the leading logarithmic coefficient is independent of the prime residue profile.
+
+Proof. Write M_2(p)=sum_r (I(r)/p)^2 and let B=floor(sqrt(p)/(log p)^2). In the following all constants are absolute unless specified. We first show
+
+    M_2(p) = sum_{q<=B, |s|<=B, gcd(s,q)=1} L_p(q,s)^2 + O(log log p),
+
+where L_p means the expression L_a of Theorem 4 with a_q=p mod q. Then we evaluate the sum to leading order.
+
+### Truncation and uniform approximation
+
+The reduced fractions in the displayed sum give distinct residues because 2B^2<p. For any omitted residue, Theorem 4's shortest-vector argument gives I/p<=8/B. Theorem 2 gives the unrestricted tail count min(p,289/x^2) for I/p>x, so the total omitted contribution is at most
+
+    integral_0^(8/B) 2x min(p,289/x^2) dx = O(log log p),
+
+by splitting at x=17/sqrt(p). For an included fraction let H=max(q,|s|). The vector (q,-s) is a shortest nonzero lattice vector: a dependent integer vector is an integral multiple because gcd(q,s)=1; any independent lattice vector has determinant with it a nonzero multiple of p, hence length >=p/sqrt(q^2+s^2)>sqrt(q^2+s^2). Thus I/p<=8/H, and L_p<=1/H. The q=1 terms contribute O(1) to both sums.
+
+For q>=2 put theta=K/q, K=(-p^(-1)s^2) mod q, E=s^2-qs-q^2. Then C=(E+Kp)/q is the least residue of q(r^2-r-1), since |E|<=3B^2<p and 1<=K<=q-1. In particular |C/p-theta|<=3B^2/(qp).
+
+Set delta=16B^2/p. Call a fraction exceptional if theta<delta or 1-theta<delta. For each fixed q, the number of exceptional s modulo q, even without the coprimality restriction, is
+
+    O(delta q + 1 + sqrt(q) tau(q) log(q+1)).
+
+This follows by the same interval Fourier estimate as Theorem 3, now allowing even q. For any quadratic exponential sum S(k) over Z/qZ with unit quadratic multiplier, expansion of |S(k)|^2 via x=y+h gives |S(k)|^2<=q gcd(2k,q)<=2q gcd(k,q); the previous geometric-series argument then works without parity restriction. For a fixed residue s mod q, the sum of 1/max(q,|s|)^2 over all integer representatives is O(1/q^2), by comparison with sum_{n>=1} n^(-2) on each side. Therefore the total weight H^(-2) of exceptional fractions is
+
+    O(delta log(B+1) + sum_{q>=1} (1+sqrt(q) tau(q) log(q+1))/q^2)
+      = O(1),
+
+using tau(q)=O(q^(1/4)) as above and delta=O((log p)^(-4)). Since I/p<=8/H and L_p<=1/H, exceptional fractions affect the difference of the two sums of squares by O(1).
+
+For a nonexceptional fraction, both C and p-C are at least 8B^2 for large p. The rounding proof of Theorem 4 is now uniform: on the positive side (s+q>0) choose i within q above C/(s+q) in the required congruence class. If s>0, j>=0 is guaranteed by C>=s(s+q), which holds since s(s+q)<=2B^2. On the negative side (s<0), choose i within q above (p-C)/(-s); if s+q<0, the needed upper bound on i is guaranteed by p-C>=(-s)(-s-q), also at most 2B^2. Mixed signs need neither extra condition. Thus the true optimum differs from the continuous minimum at most q. The continuous minimum divided by p is the expression for L_p with theta replaced by C/p, which changes its value by at most |C/p-theta| because each available reciprocal denominator is <=1 and a minimum preserves this Lipschitz bound. The candidate i is <p because the continuous minimum is <=p/q and q<=B. Hence
+
+    |I/p-L_p| <= q/p + 3B^2/(qp).
+
+The difference of squares is at most (9/H) times this. Summing over all q<=B, |s|<=B, we use sum q/H=O(B^2) and sum 1/(qH)=O((log(B+1))^2), the latter from summing 1/max(q,|s|) over s and then harmonic summation over q. The total is O(B^2/p + (B^2/p)(log(B+1))^2)=o(1). This proves the claimed approximation. Also, extending s to all integers at each q<=B changes the rational-slope sum by only O(1), since sum_{q<=B} sum_{|s|>B}1/s^2=O(1).
+
+### Joint residue equidistribution
+
+For real x and 0<theta<1 define
+
+    ell(x,theta) = min(theta/(x+1) if x+1>0,
+                       (1-theta)/(-x) if x<0),
+
+again ignoring unavailable directions, and let F(u,theta)=sum_{n in Z} ell(n+u,theta)^2, 0<u<1. This series is uniformly bounded and its tails converge uniformly by the inverse-square bound. On the interior of the unit square it is continuous; on the torus possible discontinuities are contained in its coordinate boundaries, a measure-zero set. For q>=2 write s=q n+u, 1<=u<=q-1, gcd(u,q)=1. Then
+
+    sum_{s in Z, gcd(s,q)=1} L_p(q,s)^2
+       = q^(-2) sum_{u mod q, gcd(u,q)=1} F(u/q, ((-p^(-1)u^2) mod q)/q).
+
+We claim, uniformly for all units c modulo q as q tends to infinity,
+
+    sum_{u mod q, gcd(u,q)=1} F(u/q, ((c u^2) mod q)/q)
+       = phi(q) integral_[0,1]^2 F + o(q).
+
+Here is a direct Fourier proof, including composite q. For fixed integers m,n not both zero use the Mobius identity for coprimality:
+
+    sum_{u unit mod q} exp(2 pi i (m u+n c u^2)/q)
+      = sum_{d|q} mu(d) sum_{v mod Q} exp(2 pi i (m v+n c d v^2)/Q),
+        Q=q/d.
+
+If n!=0, expansion of the squared magnitude of the inner quadratic sum, with v=w+h, gives a bound sqrt(Q gcd(2ncd,Q)) <= sqrt(2|n|q). This uses gcd(c,Q)=1. Summing over d gives O_n(sqrt(q)tau(q))=o(q), uniformly in c. If n=0 and m!=0, the inner linear sum vanishes unless Q divides m, in which case it equals Q; the total magnitude is at most sum_{Q||m|} Q=O_m(1), where the sum is over positive divisors of |m|. The zero Fourier mode is exactly phi(q). By uniform trigonometric approximation of continuous periodic functions, the asserted formula follows first for those functions. It extends to our bounded F by cutting away strips of width epsilon along the coordinate boundaries. The number of sampled points in these strips is at most O(epsilon q)+o(q) uniformly in c, by continuous periodic majorants and the just-proved continuous formula. On the remaining compact interior, F times a continuous cutoff extends continuously to the torus. Let epsilon tend to zero. This proves the claim without assuming any unproved joint equidistribution.
+
+### Integral and summation
+
+For fixed 0<theta<1, integrating F over 0<u<1 is equivalent, by nonnegative summation, to integrating ell(x,theta)^2 over the real line. On x>=0 the integral is theta^2, and on x<=-1 it is (1-theta)^2. In the interval -1<x<0, put v=-x. The two terms exchange at v=1-theta, so the contribution is
+
+    integral_0^(1-theta) theta^2/(1-v)^2 dv
+      + integral_(1-theta)^1 (1-theta)^2/v^2 dv
+      = 2 theta(1-theta).
+
+The total is exactly 1, for every theta. Consequently the double integral of F is 1. The uniform Fourier result gives
+
+    sum_{q<=B} sum_{gcd(s,q)=1} L_p(q,s)^2
+      = sum_{q<=B} phi(q)/q^2 + o(log B).
+
+The q=1 term contributes only O(1), and the uniform o(q) errors for q>=2 sum to o(log B) after division by q^2 (fix a sufficiently large threshold before taking B to infinity).
+
+Finally, using phi(q)/q=sum_{d|q} mu(d)/d and summing the harmonic series,
+
+    sum_{q<=B} phi(q)/q^2
+      = sum_{d<=B} mu(d)/d^2 sum_{m<=B/d} 1/m
+      = (1/zeta(2)) log B + O(1)
+      = (6/pi^2) log B + O(1).
+
+Absolute convergence of sum log(d)/d^2 justifies the bounded error. Since log B=(1/2)log p-2log log p+o(1), our truncation error is lower order and M_2(p)~(3/pi^2)log p. Multiplying by p gives the claimed second moment. Theorem 2 bounds (E I)^2 by O(p), negligible compared with p log p, so the variance has the same coefficient. QED.
+
+Numerical corroboration (not part of proof): for p=101,1009,10007,100003,1000003, E[I^2]/(p log p) is approximately 0.923685,0.777176,0.672398,0.603991,0.555679; the slow decrease is consistent with an O(p) lower-order term, but the theorem does not establish such a remainder. Reproduction: quotient-scan-moments-agent16.cpp.
 
 ## Next obligations
 
-Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The high-moment series settles subsequential leading constants for alpha>2, including nonconvergence at alpha>=200. The sqrt(p)-scale limiting distribution and lower-moment leading constants remain open; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
+Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The high-moment series settles subsequential leading constants for alpha>2, including nonconvergence at alpha>=200. The second-moment coefficient is 3/pi^2. The sqrt(p)-scale limiting distribution and moment leading constants below exponent 2 remain open; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
