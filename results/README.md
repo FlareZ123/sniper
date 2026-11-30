@@ -3,6 +3,10 @@
 **Internally verified complete solutions: 26**
 
 
+## Candidate rectangular grid distance-packing theorems
+
+- [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes odd w: (w+1)/8, even w: w(w+2)/(8(w+1)), with explicit periodic construction. Exact all-n formulas widths 19–24 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
+
 ## Candidate uniform vertex-Ramsey dimension disproof
 
 - [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): candidate complete negative answer to Almási–Axenovich–Sagdeev (arXiv:2608.07102v1, §8 Question 3). For every n and odd m>=2^(n+1)-1, a two-color weighted modular parity coloring of C_m^n has only forest monochromatic components. Exact three-weight strict triangle criterion improves six-cycle avoidance to odd m>=4F_n-1 (m>=7; exact in the weighted class), m>=7. Analytic proofs, independently designed exact six-walk checker (216 small cases and dimensions 1–8). Independent reviews and novelty adjudication pending; no verified-count increment.
