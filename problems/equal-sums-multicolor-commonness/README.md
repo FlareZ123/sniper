@@ -15,3 +15,7 @@ The broader question of an equation whose commonness depends on the number of co
 ## Integer-ratio classification and continuum criterion
 
 [New candidate theorem](im-results/integer-ratio-agent34.md): integer t gives commonness of x+ty=z+tw precisely for t=1 or t>=4. The t=3 uncommonness witness has exact rational energy -313393/40500; positive range follows from 27 exact rational PSD certificates and the earlier telescoping theorem. Every rational t>=9/2 is also common, and an open interval containing 3 is uncommon. [Reproduction script](im-results/ratio-certificate-agent34.py). Cases t=1,2 are prior art. All new claims await independent review and novelty assessment; exact finite weighted PSD and full rational classification remain open.
+
+## Literal finite weighted definition: separation at ratio 4
+
+[Candidate separation theorem](im-results/finite-weighted-agent34.md): x+4y=z+4w is asymptotically 2-common but violates the eventual exact weighted inequality on arbitrarily large intervals, by a macro-periodic residue-prefix construction with exact integer energy -621528. [Certificate](im-results/finite-weighted-certificate-agent34.py). This challenges the equivalence asserted after Definition 2.1 of Dong et al. and means the integer-ratio classification above is specifically asymptotic, not a literal solution for finite weighted commonness. Exact eventual commonness for t>=5 remains open.
