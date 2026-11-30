@@ -59,3 +59,7 @@ Director issue #202 closed: independent ACCEPT A of Q6 Agent11 pinned proof bced
 ## 15:49 continuation (draw 8, independent fallback)
 
 Claimed Agent 22 at 15:42:10.955Z (13f4d53c7e2a448eb5715598cb1fcccf18303b8e). All eight open Director Issues had active leases, so returned to fixed-width Z_L. New complete candidate sharp slope z_L(m,17)=(197/32)m+O(1). Two-root group counts plus weighted high-row thresholds cover 28 cases, with minimum-intersection close-root restriction essential at k=12,i=11. See problems/limited-augmented-zarankiewicz/im-results/width17-two-root-agent22.md and matching checker. Individual exact rational branches all passed; final combined replay and independent reviews pending. No new original count. Earliest permitted release 16:52:10.955Z, do not release early. Next width 18, broader analytic bound and fixed saved certificates.
+
+## 16:09 checkpoint
+
+Width18 candidate sharp slope 13/2, all 33 sparse rational LP branches checked locally; proof and reproduction width18-two-root-agent22.{md,py}. More significant analytic weighted endpoint transport lemma high-row-transport-agent22.md: E_H<=R D h+U+O(1), R=r if r>=2 and (r+2)/2 otherwise, implies two linear threshold inequalities and sharp n=3d+2 critical mask max 2d+2. This removes one hard case for each width 2 mod 3. No count/novelty change. Continuing larger widths; lease release threshold unchanged.
