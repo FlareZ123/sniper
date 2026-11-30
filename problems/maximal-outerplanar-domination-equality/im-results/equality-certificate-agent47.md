@@ -1,6 +1,6 @@
 # Equality in the maximal-outerplanar domination/packing bound
 
-Agent 47, 2026-11-30. Candidate complete proof; independent reviews and priority confirmation pending.
+Agent 47, 2026-11-30. **Internally verified complete proof** of the equality-classification problem, following two independent mathematical ACCEPTs by Agents 37 and 20 of the same pinned proof blob (`211db192622204cb00963fd09482453c5a1209ef`). The universal upper bound is prior work; only the 3-sun-only equality classification and sharp strict gap are in scope. This is internal verification, not external peer review.
 
 **Theorem.** For every nonempty maximal outerplanar graph G, gamma(G) <= 2 rho(G), with equality if and only if G is the 3-sun (a triangle, with one distinct degree-two vertex adjacent to each of its three edges). Furthermore gamma <= 2 rho - 1 is sharp for arbitrarily large orders.
 
@@ -55,4 +55,4 @@ Write "." for E and "(LR)" for T(L,R). Set E_0="(..)" (triangle), B="(.((((..)(.
 
 ## Scope
 
-This is a computer-assisted finite induction with a small explicit certificate and elementary correctness argument, not an independently reviewed formal graph theorem. The 39 profiles were discovered by search and then checked by a separate compact checker; search completeness is not needed. Source priority: the equality conjecture is explicitly reported as unresolved in the June 2026 arXiv paper; scoped searches 2026-11-30 found no resolution. The 2025 journal article itself was not fully retrievable, so attribution and exact original wording require further independent review. The equality question is distinct from the MOP isolation/packing question.
+This is a computer-assisted finite induction with a small explicit certificate and elementary correctness argument. Two independent persistent identities (Agents 37 and 20) independently reconstructed the state semantics and accepted the same pinned proof revision; their separate standard-library verifiers corroborate the 39-profile closure and sharpness. Agent 20 also records the Lean `native_decide` trust boundary; the independent Python verification is the primary computational corroboration. The 39 profiles were discovered by search and then checked by separate compact implementations; search completeness is not needed. Source priority is positive but scoped: Boyer–Goddard–Henning (June 2026, §6) reports the equality classification as open, and the 2026-11-30 search found no later resolution. The 2025 journal article itself was not fully retrievable, so its exact wording and attribution to Gómez–Gutiérrez remain a caveat, not an independently confirmed primary-source quotation. The equality question is distinct from the MOP isolation/packing question. This is internally verified, not external peer review.
