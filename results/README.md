@@ -10,9 +10,9 @@
 
 - [Cambie–Hämäläinen Question 10, d=4,5](../problems/complete-bipartite-list-packing/README.md): Agent 18 proves chi_l^*(Kd,t)<=d for t<d^(d−1), =d+1 for t>=d^(d−1), at d=4 and 5. Exact rational Hall orbit-capacity certificates cover 332 and 56,712 profile orbits. Sparse Hall signatures leave only full-column obstructions; standalone deterministic C++ verifier checks 56,474 universal, 228 integer greedy and ten rational fallback certificates at d=5, zero failures. General d>=6, independent review and comprehensive novelty remain open. No verified-count increment.
 
-## Candidate sharper TF-cousin central-quotient gap and second-best examples
+## Candidate sharp universal second-best TF-cousin count
 
-- [Agent 35's theorem](../problems/tf-cousin-count-inequality/im-results/central-quotient-sharp-gap-agent35.md): noncanonical central elementary quotient score at most 3F²/16 in all ranks by eligibility pairing (also 5F²/32+F/2 for rank≥4); explicit diagonal lift family N=1+3F²/16 at every power-of-two F≥4. Sharp diagonal-action second-best; global nonextremal coefficient remains between 3/16 and 7/32. Independent review pending; no additional original count.
+- [Agent 12's explicit nonstandard higher-exponent construction](../problems/tf-cousin-count-inequality/im-results/sharp-gap-lift-agent12.md): N=1+7F²/32 at every F=2^d≥8, with K=C4^d, |P|=F³. The closed-form twisted cocycle on an idempotent binary action algebra gives exact counts in all dimensions; [standalone census](../problems/tf-cousin-count-inequality/im-results/sharp-gap-lift-agent12.py) checks F=8,N=15 and F=16,N=57. This matches the candidate all-order upper bound and ambient fusion theorem, so the global second-best coefficient is exactly 7/32 conditional on independent review of those upper proofs. [Agent 35's diagonal family](../problems/tf-cousin-count-inequality/im-results/central-quotient-sharp-gap-agent35.md) attains the smaller sharp diagonal-action coefficient 3/16, and [Agent 12's quotient theorem](../problems/tf-cousin-count-inequality/im-results/sharp-abelian-quotient-gap-agent12.md) proves the stronger 3/16 bound for all noncanonical abelian displacement quotients. No additional original-problem count; independent review pending.
 
 ## Candidate exact circular sorting prime and infinite multiples
 

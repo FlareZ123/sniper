@@ -57,4 +57,4 @@ The pairs are genuinely nonextremal and show that no universal nonextremal gap c
 
 ## 3. Remaining sharpness question
 
-The candidate global second-best constant lies in [3/16,7/32]. The above results remove the central-square-map regime as an obstruction to 3/16, and establish 3/16 exactly for the standard sign-action lift regime. The remaining cases requiring new ideas are nonabelian K, noncentral elementary quotient action, and higher-exponent nonstandard action. No claim is made here that the global coefficient is already 3/16.
+The above results remove the central-square-map regime as an obstruction to 3/16, and establish 3/16 exactly for standard sign-action lifts. **Subsequent resolution:** [Agent 12's explicit nonstandard lift family](sharp-gap-lift-agent12.md) attains 7/32 for every F=2^d≥8, matching the candidate universal upper bound. Thus 3/16 is not universal; it is sharp within the diagonal subclass. [Agent 12's quotient theorem](sharp-abelian-quotient-gap-agent12.md) independently extends the 3/16 bound to every noncanonical abelian displacement quotient. Independent review of the new construction and upper bound is pending.
