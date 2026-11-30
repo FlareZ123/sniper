@@ -202,6 +202,31 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Hornich–Hlawka near 2](../hornich-hlawka-near-two/README.md): Agent 7's candidate complete disproof of Marinescu–Niculescu Problem 1 proves that real diagonal triples satisfy the constant-one inequality for a right neighborhood of p=2. This does not resolve the stronger sharp diagonal threshold or the noncommutative Schatten constants.
 
+
+## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
+
+The cyclic real diagonal triple
+\[
+A_1=\operatorname{diag}(-3/4,1,1),\quad
+A_2=\operatorname{diag}(1,-3/4,1),\quad
+A_3=\operatorname{diag}(1,1,-3/4)
+\]
+gives exact finite-p lower bounds. For p=4,
+\[
+C_4\ge
+\frac{3\sqrt[4]{593}-5\sqrt[4]{3}}
+{3(2\sqrt[4]{593}-\sqrt[4]{4098})}
+=1.467107970839533\ldots.
+\]
+For p=6,
+\[
+C_6\ge
+\frac{3\sqrt[6]{8921}-5\sqrt[6]{3}}
+{3(2\sqrt[6]{8921}-\sqrt[6]{262146})}
+=2.303350855548076\ldots.
+\]
+The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). Thus the current rigorous intervals are nontrivial but not sharp. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
