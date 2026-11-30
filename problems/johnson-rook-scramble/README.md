@@ -1,0 +1,3 @@
+# Johnson and rook graph scramble numbers
+
+Candidate partial theorems addressing the Johnson-graph unknown direction in Ballinas et al. arXiv:2609.00258v2 §6 and Speeter's rook-graph problem (arXiv:2203.16619v2 §5). [Proof manuscript](im-results/sharp-asymptotics-agent46.md): sn(J(n,2))=C(n,2)-n^(3/2)/sqrt(8)+O(n); sn and gon are asymptotic to C(n,k) for k=o(log n); sn(R(m,n))=mn-mn/sqrt(m+n-2)+O(max(m,n)) for bounded aspect ratios. Exact equality threshold sn(R(m,n))=gon(R(m,n)) iff n>=(m-2)(m-1), 2<=m<=n, extends Speeter's sufficient condition to necessity. Exact finite Johnson gonality and general rook scramble values unresolved. Independent review and novelty assessment pending.
