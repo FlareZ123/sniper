@@ -16,4 +16,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Four-edge isomorphic decompositions for all graphs with bridge blocks of order <=7; 16-family exact certificate and unbounded-order induction. Full conjecture unresolved; review and novelty pending. |
 | [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | Bounded-width transition around 2.3775031368k + 0.2447238056 log k rules out polynomial in literal Question 6.1; explicit sufficient n≥5k. Independent reviews and v3 novelty pending; exact integer transition open. |
 
+| [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exactly two TF-cousins for every odd n>=3 by full covering-involution classification; two reviews and v4 novelty pending. |
+
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).

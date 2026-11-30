@@ -14,6 +14,8 @@ None internally verified.
 
 - [Kneser gonality: no polynomial threshold](../problems/kneser-gonality/im-results/nonpolynomial-threshold-agent46.md): candidate negative solution of the literal arXiv:2609.00258v2 Question 6.1. A bounded-width window around 2.3775031368k + 0.2447238056 log k follows from Das–Tran stability, spectral cuts, and a star-plus-one obstruction. Independent reviews and v3 novelty pending; exact integer transition open.
 
+- [Exact TF-cousin count for odd claw graphs](../problems/claw-tf-cousins/im-results/exact-count-agent5.md): candidate negative answer to Mizzi arXiv:2603.27559v1 §7 uniqueness question; exactly two cousins for every odd n>=3 via full classification of strongly switching involutions. Two independent reviews and v4 novelty/status assessment pending; not counted.
+
 ## Significant partial results
 - [Corank-four finite diameter certificates](../problems/cyclic-c10-4-flip-diameter/im-results/corank-four-diameters-agent47.md): exact values 5,13,25,42,67 for C(2m+1,2m−4), m=3,...,7; C(13,8) strictly below the fan bound 43. Finite fan checks, fixed witness BFS, and a complete incidence-complement certificate for C(13,8). Novelty and review pending; polygon case known.
 - [C(13,4) diameter bracket and additive contraction/link metric bound](../problems/cyclic-c10-4-flip-diameter/im-results/critic-contraction-link-c13.md): explicit distance-54 pair, global diameter 54–55, conditional on the C12 certificate and general fan theorem. Exact graph radius k in all even dimensions. Independent review and novelty pending; no C13 graph enumeration required.
