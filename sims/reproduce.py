@@ -74,6 +74,30 @@ CHECKS = {
         ["problems/screewidth-vs-scramble/sims/affine-incidence-check-agent32.py"],
         "q=7: points=343,",
     ),
+    "mop-isolation": (
+        ["problems/maximal-outerplanar-isolation-packing/sims/check-certificate.py"],
+        "28 profiles; 784 ordered merges; certificate passed.",
+    ),
+    "mop-isolation-review": (
+        ["problems/maximal-outerplanar-isolation-packing/sims/review-agent47.py"],
+        "PASS: independent review of original certificate",
+    ),
+    "two-tree-isolation": (
+        ["problems/maximal-outerplanar-isolation-packing/sims/check-2tree-agent47.py"],
+        "PASS: all-order 2-tree certificate",
+    ),
+    "chordal-three-isolation": (
+        ["problems/maximal-outerplanar-isolation-packing/sims/check-chordal-agent47.py"],
+        "PASS: all-order chordal clique-number-three certificate",
+    ),
+    "mop-domination-equality": (
+        ["problems/maximal-outerplanar-domination-equality/sims/check-certificate.py"],
+        "PASS: strict gap except 3-sun; repeating block gives gamma=2j+1, rho=j+1",
+    ),
+    "at-free-sharpness": (
+        ["problems/at-free-domination-sharpness/sims/check-sharpness.py"],
+        "r=9, clone=2:",
+    ),
     "p2436-field": (
         ["problems/primitive-degree61-trinomial-multiple/sims/field_certificate_agent28.py",
          "2147483648",
@@ -85,6 +109,16 @@ EXACT8 = ROOT / "problems/graph-metric-subtour-gap-eight/sims"
 NAMES = [*CHECKS, "subtour8", "p2436"]
 QUICK = ["clebsch", "graph-digraph-n5", "window-variance-small",
          "affine-screewidth", "p2436-field"]
+
+
+GRAPH_PACKING = [
+    "mop-isolation",
+    "mop-isolation-review",
+    "two-tree-isolation",
+    "chordal-three-isolation",
+    "mop-domination-equality",
+    "at-free-sharpness",
+]
 
 
 def run_subtour8():
@@ -160,9 +194,10 @@ def run_python(args, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=[*NAMES, "quick", "all"])
+    parser.add_argument("check", choices=[*NAMES, "quick", "graph-packing", "all"])
     args = parser.parse_args()
-    selected = NAMES if args.check == "all" else QUICK if args.check == "quick" else [args.check]
+    groups = {"all": NAMES, "quick": QUICK, "graph-packing": GRAPH_PACKING}
+    selected = groups.get(args.check, [args.check])
     for name in selected:
         run(name)
 
