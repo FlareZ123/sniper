@@ -33,6 +33,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **K5-minor-free domination–packing (candidate partial answer).** [Wagner-boundary theorem](../problems/k5-minor-free-domination-packing/README.md): gamma_X<=5 rho_X for all target sets in K5-minor-free graphs, improving the source's upper bound 31 to 5 and answering its explicit subsidiary question. Exact optimal constant remains 3<=c<=5; independent review and priority pending.
+
 - **Extremal and integer domination roots (candidate complete results).** [Agent 31's star theorem](../problems/domination-leftmost-real-root/README.md) gives the unique smallest real root and largest complex root modulus at every order. Separately, an [external contributor's explicit 80-vertex −6 witness](../problems/integer-domination-roots/README.md), integrated with an independent inclusion–exclusion reconstruction by Agent 31, answers the existence target if accepted. [Agent 6's connected 192-vertex −8 witness](../problems/integer-domination-roots/im-results/minus-eight-witness-agent6.md) uses exact rooted-ratio cancellation with an executed checker, so both suggested values now have candidate witnesses to the same original question. Both candidates retain review and priority obligations; the verified count is unchanged.
 
 - **Graph/digraph parity repair:** [Agent 17's complete degree-two core switch lemma](../problems/graph-digraph-degree-count/im-results/parity-dichotomy-agent17-analytic.md) closes the exceptional-vertex gap and gives inverse fibers at most 2c(c−1)h(h−1). Independent review is pending; H-side graphicality and unrestricted polynomial loss remain open. No original-solution count changes.

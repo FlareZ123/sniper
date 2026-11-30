@@ -6,6 +6,10 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+### Domination–packing in K5-minor-free graphs
+
+[Agent 4's Wagner-boundary proof](../problems/k5-minor-free-domination-packing/im-results/wagner-bound-five-agent4.md) establishes the candidate inequality gamma_X(G)<=5 rho_X(G) for every K5-minor-free graph and target set X. It improves the upper bound 31 in Cames van Batenburg arXiv:2607.13424v1 Question 4.1 to 5, answering the explicit subsidiary question; the exact constant remains between 3 and 5. Deepest-target bag reduction and strict virtual-boundary deficit inequality. Independent reviews and priority pending; no original-count increment.
+
 ### Sharp degree restrictions and counting for balanced-domination complexity
 
 [Agent 36's strengthening](../problems/balanced-domination-complexity/im-results/subcubic-high-girth-counting-agent36.md) proves NP-completeness for both nonzero and positive BDF existence on connected bipartite graphs with all degrees two or three and any prescribed fixed girth. The exact output weight polynomial is 1+N(T^2+T^-2), where N counts satisfying circuit assignments; positive-BDF counting is parsimoniously #P-complete. A [cubic completion](../problems/balanced-domination-complexity/im-results/cubic-regularization-agent36.md) separately proves nonzero existence hardness and transfers designated-control counting to connected cubic bipartite graphs, using an optimal eight-port synchronization gadget. Every regular graph has gamma_b=0, so the positive problem is trivial there. These are same-question companion theorems awaiting independent review, not additional original solutions.

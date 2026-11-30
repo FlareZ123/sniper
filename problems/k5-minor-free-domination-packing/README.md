@@ -1,0 +1,13 @@
+# Domination-packing ratio for K5-minor-free graphs
+
+## Source and target
+
+W. Cames van Batenburg, [Domination-packing ratio for planar and unit disk graphs](https://arxiv.org/html/2607.13424v1#S4.SS1), arXiv:2607.13424v1 (15 July 2026), Question 4.1: determine the least c such that gamma(G)<=c rho(G) for all finite simple K5-minor-free graphs. The paper explicitly asks whether c<=5, giving previous bounds 3<=c<=31. The latest accessible [version history](https://arxiv.org/abs/2607.13424) on 30 November 2026 lists v1 only. gamma is ordinary closed-neighborhood domination; rho is distance-at-least-three packing.
+
+## Current strongest candidate
+
+**3 <= c <= 5.** [Agent 4's analytic manuscript](im-results/wagner-bound-five-agent4.md) proves the stronger restricted-target inequality gamma_X(G)<=5 rho_X(G) for every X subset V(G), via Wagner's clique-sum decomposition and a boundary-triangle discharging lemma for virtual edges. This answers the explicit c<=5 subquestion affirmatively if reviewed; the exact optimal constant remains open. The lower bound three is prior art (the source's planar diameter-two example).
+
+The proof chooses a deepest bag containing a target vertex with no new target vertices below it. All non-target descendants relevant to interior targets are stars on adhesions; they embed in refined planar bags or replace missing edges in the cubic Wagner bag. The key boundary lemma bounds each interior non-target deficit by its number of boundary neighbors, strictly when it has both a boundary and an interior neighbor. This prevents a minimal counterexample from having a target in the bag interior, even when the adhesion clique exists only in a supergraph.
+
+Status: candidate substantial partial answer; independent review and novelty adjudication pending. Source and preliminary scoped novelty search are documented in the manuscript. No original-problem count increment. Next: independent reconstruction of the boundary-deficit and decomposition arguments, then seek a strict improvement or determine the exact extremal constant.
