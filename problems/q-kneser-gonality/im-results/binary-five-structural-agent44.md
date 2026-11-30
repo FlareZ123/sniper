@@ -30,7 +30,11 @@ For any distinct a,b,c,d, the four T-spaces are pairwise disjoint and each has d
 - \(X_{ab}\cap X_{ac}=T_a\), since triple directness gives \(S_{\{a,b\}}\cap S_{\{a,c\}}=U_a\);
 - \(X_{ab}\cap X_{cd}=0\) for complementary pairs, and \(X_{ab}\oplus X_{cd}\) is a hyperplane of S_E.
 
-Thus, inside each 15-dimensional triple span S_E, the six 7-dimensional spaces X_ab are indexed by the edges of K_4: two spaces meet exactly in T_a when their edges share vertex a, and are disjoint when their edges are complementary. This is a necessary local incidence geometry for every binary endpoint code, independent of cyclic or field-linear assumptions. It is a derived structural reduction, not a nonexistence proof.
+Thus, inside each 15-dimensional triple span S_E, the six 7-dimensional spaces X_ab are indexed by the edges of K_4: two spaces meet exactly in T_a when their edges share vertex a, and are disjoint when their edges are complementary. This is a necessary local incidence geometry for every binary endpoint code, independent of cyclic or field-linear assumptions.
+
+There is a second, complementary constraint from the 70 partitions of type 1+3+3. Fix a and partition the other six indices into complementary triples E,F. The 2+2+3 result already shows that every five centres span V, so S_E+S_F=V and therefore dim(S_E∩S_F)=12. The 1+3+3 condition says U_a∩S_E∩S_F=0. Consequently T_{a,E}=U_a∩S_E and T_{a,F}=U_a∩S_F are disjoint subspaces of the 5-space U_a, each of dimension at least 2. Hence their dimensions are in {2,3}, their sum is at most 5, and a complementary pair cannot both have dimension 3. Equivalently, for each fixed a, the 20 spaces T_{a,E} (one for each triple E among the other six indices) occur in ten complementary pairs of disjoint 2- or 3-spaces. Also each 12-space S_E∩S_F is disjoint from U_a and together they span a 17-dimensional hyperplane of V.
+
+These are necessary local incidence constraints, not a construction or nonexistence proof.
 
 ## Obstruction to uniform direct-sum constructions, binary field
 
