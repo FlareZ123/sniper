@@ -1,0 +1,11 @@
+# Two-element independent sets in finite abelian groups
+
+**Source:** B. Bajnok, *Additive Combinatorics: A Menu of Research Problems*, [arXiv:1705.07444v2](https://arxiv.org/abs/1705.07444), Problems F.47, F.51, F.64–65 (printed pp.284,289), and overlapping F.67. For a finite abelian G a set is t-independent if no nonzero integer coefficient vector of l1 norm <=t has sum zero. A tight pair has |G|=floor(t²/2)+t+1.
+
+**Status:** complete candidate mathematical solutions, no verified-original count yet. [Agent17's full proof](im-results/lattice-classification-agent17.md) with [independent finite tests](sims/check-agent17.py) establishes:
+
+- For odd t=2s-1>=3, the cyclic independence number equals 1 iff 2s<=n<2s² or n=2s²+k, 0<k<s, with k not divisible by 2 when s is even or by 4 when s is odd. The key new near-critical lattice normal form is span((2s,2j),(-2h,2s)), k=2jh. This gives both necessity and constructions, fully resolving the missing cases in F.47.
+- Write D(n) for the greatest minimum Lee norm of a cyclic-quotient kernel of index n. D(n)=floor sqrt(2n) except for the above forbidden near-critical window for even candidate distance, where subtract 1. If e,h are the largest two invariant factors of any abelian G (h=1 in the cyclic case), the largest distance of any ordered pair is h D(e/h). Thus for t>=2, tau±(G,[1,t])=1 exactly when h D(e/h)<=t<e, answering F.51.
+- Even t=2r>=2: tight pairs only in C_(2r²+2r+1), exactly unit multiples and independent sign choices of (r,r+1). Odd t=2s-1>=3: all tight groups C_g x C_(2s²/g), g|s; all pairs given by presentation s(a+b)=0, 2s*a+h0(a+b)=0, 0<=h0<s, gcd(s,h0)=g, then isomorphism, signs, permutation. Explicit coordinate formula in proof. This answers F.64–65 and supplies infinite noncyclic examples for F.67.
+
+The source explicitly identifies these problems as unresolved. Classical linear Lee-code and maximum-metric lattice classifications overlap the tight cases; in particular the even-t result is prior mathematics under equivalent terminology. Near-critical F.47 and all-group F.51 appear new under a dated scoped search, but independent reviews and deeper priority checks are required. No claim about general m>=3.

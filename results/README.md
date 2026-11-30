@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 24**
 
+## Candidate exact two-element independence classification
+
+- [Bajnok F.47, F.51, F.64–65](../problems/two-element-independent-sets/README.md): [Agent 17 proof](../problems/two-element-independent-sets/im-results/lattice-classification-agent17.md) gives complete near-tight cyclic threshold, all abelian group maximum h D(e/h), and tight pairs via parity-lattice normal forms. F.47: odd t=2s−1, forbidden n=2s²+k (0<k<s) iff k not divisible by 2 (s even) or 4 (s odd). F.51: independence number 1 iff h D(e/h)<=t<e. Tight odd groups C_g x C_(2s²/g), g|s, explicit all pairs. Even-t tight classification overlaps classical perfect Lee codes; odd tight also requires prior-art adjudication. Exact supplementary 68,660 HNF checks, 11 tight cyclic parameter scans, 30 small groups. Independent reviews and novelty pending, no verified-count increment.
+
 ## Candidate exact weak rainbow saturation of triangles and cycles
 
 - [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): exact triangle value ceil(7(n−1)/5) for n≥5, via square-component cycle-rank lower bound and colored-domino gluing upper bound (Q4.2 negative at t=3). Recoloring Lemma 2.4 counterexample. Every fixed ℓ≥4 has rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1), from short-cycle contraction and long-cycle petals. Exact finite checkers. Q4.4 already disproved externally; full-text priority and two mathematical reviews pending; no verified-count increment.
