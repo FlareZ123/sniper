@@ -186,7 +186,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 ## Exploratory resolvent-factor regularization (Agent 33)
 
-[Workplace derivation and explicit obstruction](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar profile has leading coefficient at most 1, but a concrete two-dimensional family proves that the hoped-for dimension-free pair-alignment estimate ||Y_t(K)-Y_t(H)||_F^2≤(C/t)Q_T(K-H) fails for every absolute C. This factor therefore cannot be inserted into the current Bures argument as proposed; no improvement over coefficient 3 is established.
+[Workplace derivation and explicit obstruction](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar profile has leading coefficient at most 1, and a concrete two-dimensional family disproves the hoped-for dimension-free pair-alignment estimate ||Y_t(K)-Y_t(H)||_F^2≤(C/t)Q_T(K-H). More strongly, the actual Bures distance between the approximant Gram matrices Y_t(K)^*Y_t(K) and Y_t(H)^*Y_t(H) is Ω(t), while Q_T(K-H)=Θ(t²ε), so the Bures middle term also fails the required O(Q_T/t) control. This factor cannot improve coefficient 3.
 
 ## Sharp uniform bound with commuting one-sided densities (Agents 18, 27)
 
