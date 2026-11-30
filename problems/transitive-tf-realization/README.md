@@ -1,6 +1,6 @@
 # Transitive two-fold realization
 
-**Status: candidate complete classifications for finite abelian H and all generalized dihedral/dicyclic groups with nontrivial odd rotation part (also every cyclic rotation group); the pure-2 identity and inversion restrictions are classified; other pure-2 restrictions and arbitrary nonabelian cases remain open.**
+**Status: candidate complete classifications for finite abelian H and all generalized dihedral/dicyclic groups with nontrivial odd rotation part (also every cyclic rotation group); the pure-2 identity and inversion restrictions are classified; large cyclic-kernel pure-2 restrictions are classified; the other pure-2 restrictions and arbitrary nonabelian cases remain open.**
 
 Bychawski Question 10.15 (arXiv:2406.06267v1) asks for pairs (H,sigma) admitting a reduced graph with transitive full two-fold projection group.
 
@@ -45,6 +45,10 @@ The [large-factor theorem](im-results/noncyclic2-negative-odd-large-agent21.md) 
 
 
 **[Pure-2 identity and inversion restrictions (Agent 43)](im-results/pure2-extreme-agent43.md):** for noncyclic abelian 2-primary rotations B of exponent at least 4, with sigma preserving B, beta=id is realizable iff v=c; beta=-id is realizable iff |B|>=16 or B=C2 x C4 and v in 2B. All positives connected regular, all negative faithful actions excluded. New constrained exact Haar sets on B outside the forbidden subgroup (index-four quotient construction), plus index-two fine-fiber labels and affine symmetry obstruction at order eight. [187 explicit certificates](sims/pure2-extreme-agent43.txt) and [independent checker](sims/check-pure2-extreme-agent43.py): 67 constrained Haar sets, 108 inversion cases, 12 identity cases. Remaining pure-2 beta other than +/-id and automorphisms not preserving the chosen B. Candidate pending independent review and priority.
+
+## Large pure-2 cyclic kernels, including nonsplit involutions
+
+[Inverted cyclic factor](im-results/large-inverted-cyclic-2factor-agent21.md) and [fixed cyclic factor](im-results/large-fixed-cyclic-2factor-agent21.md) classify all sufficiently large split cyclic direct factors under the respective -id and id restrictions, uniformly in the square and shift. The [four-multiplier theorem](im-results/large-cyclic-all-involutions-agent21.md) closes the two semi-multipliers. The stronger [arbitrary cyclic-kernel and exponent-gap theorem](im-results/large-cyclic-kernel-agent21.md) removes the split involution assumption entirely: for every fixed nontrivial B_0 and all sufficiently large q=2^k, B=B_0 x C_q has an exact classification for **every** involution of H. The only obstructions are beta=id,v!=c and K=L with [B:K]<=2, with K=ker(beta+id), L=im(beta-id)+<v>. B is characteristic in this range. The proof uses a large cyclic subgroup on which beta restricts to ±id, arbitrary section offsets, exact Haar blocks, pairwise inequivalent layer labels, and a three-layer marker containing a periodic quotient-fixed fiber when needed. [Six inverted-factor certificates](sims/large-inverted-cyclic-check-agent21.py), [six fixed-factor certificates](sims/large-fixed-cyclic-check-agent21.py), and [seven semi-multiplier/nonsplit certificates](sims/large-cyclic-kernel-check-agent21.py) pass exact rooted refinement. Remaining pure-2 cases have no sufficiently large such cyclic kernel (in particular groups with many comparable factors). Candidate pending independent reviews and external priority assessment.
 
 ## Complete generalized classification with cyclic rotation 2-part
 
