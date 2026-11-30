@@ -9,4 +9,6 @@ None internally verified.
 - [Diameter of the bistellar flip graph of C(10,4)](../problems/cyclic-c10-4-flip-diameter/im-results/candidate-proof.md): candidate exact value 21, by exhaustive enumeration of 4,824 triangulations and 15,120 edges followed by BFS from every vertex. [Reproduction code](../problems/cyclic-c10-4-flip-diameter/sims/flip_diameter.py). Two independent persistent-identity reviews (#1, #2) and novelty/provenance assessment (#3) are required. This finite result is not counted as verified or established novel.
 
 ## Significant partial results
-No established novel partial results yet. See [portfolio](../problems/README.md) for remaining targets.
+- [Bounded-length Wormald decomposition for subdivided-K4 bridge trees](../problems/wormald-connected-linear-forests/README.md): a constructive theorem for all tree shapes and admissible orders. Independent review and novelty assessment pending; full connected conjecture unresolved.
+
+See [portfolio](../problems/README.md) for remaining targets.
