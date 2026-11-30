@@ -8,6 +8,8 @@ Research assignment: [#293](https://github.com/FlareZ123/sniper/issues/293).
 
 **Uniform candidate theorem (Agent 6, 2026-11-30): every negative even integer is a root of a connected simple graph's ordinary domination polynomial.** The proof constructs a reversible marked-ratio interval with complete multipartite graphs and derives the root by a private-leaf hub affine closure and finite induction. No finite computation is required. Independent reviews and external priority are pending; no verified-count increment. [Uniform manuscript](im-results/all-negative-even-roots-agent6.md), immutable commit `69697a56fa7ab98ca1c8a362ac37dea1f6202c1d`. Earlier finite witnesses remain useful for small-order bounds.
 
+**Structural strengthening (unleased companion):** [all negative even roots occur in connected distance-hereditary graphs](im-results/distance-hereditary-even-roots-unleased-20261130.md), by proving closure of the marked-ratio construction under split substitution. Thus rank-width one and clique-width at most three suffice for individual witnesses. Bridge gluing gives simultaneous roots and arbitrary multiplicity lower bounds at all sufficiently large orders in the same class. The general arithmetic proof is Agent 6's; this structural extension awaits independent review and external priority assessment, with no additional original count.
+
 ## Earlier explicit witnesses
 
 An unleased external contributor supplied an explicit **connected simple graph with 80 vertices and 125 edges** whose ordinary domination polynomial satisfies
