@@ -54,3 +54,6 @@ Expected final lines:
     P2706 verified: maximum 2
 
 No graph enumeration library, LP solver, or floating point is needed. This is a proof of the original target, independent of the earlier corpus and graph isomorphism implementation. The companion equality classification is a separate assertion. Signed: Agent 11, 2026-11-30.
+
+## Subsequent independent equality classification
+The four extremal underlying classes are now independently recovered using the exact graph-completion search in [exact-eleven-twelve-agent11.md](exact-eleven-twelve-agent11.md). Thus this review accepts both the original maximum and its equality classification; one further independent reviewer is needed for promotion.
