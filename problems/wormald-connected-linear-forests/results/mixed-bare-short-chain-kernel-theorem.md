@@ -4,7 +4,7 @@
 
 ## Statement
 
-Use the cubic block-tree and suppressed loopless bridgeless cubic kernel K of the [long-kernel theorem](four-edge-long-kernel-theorem.md). Its admitted bare components are trees, simple cycles, arbitrary unicyclic components of cycle length at least five, and the specified small hairy cycles. Keep their precise exclusions and charge lemmas unchanged.
+Use the cubic block-tree and suppressed loopless bridgeless cubic kernel K of the [long-kernel theorem](four-edge-long-kernel-theorem.md). Its admitted bare components are arbitrary trees and arbitrary unicyclic graphs, including all cycle lengths, by the full unicyclic extension of the long-kernel theorem. For an odd unicyclic component, its sign-symmetric charge type may depend on the chosen incidence location.
 
 Call a nonbare chain **strong** if its certified child-family word meets weighted score eight (in particular, eight order-1 child pieces suffice). The weights are 0 for F1, 2 for F7,F8,F9,F13,F14,F15, and 1 for the other families, as in the [four-attachment theorem](five-attachment-kernel-theorem.md). Require every chain incident to a nontrivial bare component, and both parent-port chains of a nonroot block, to be strong.
 
@@ -60,7 +60,7 @@ Thus after choosing the signs of the bare components, any allowed fixed isolated
 
 ## 3. Correction placement and fixed incidences
 
-All chosen bare-component charges have the old single-incidence freedom. Isolated vertices instead obey the signed-incidence model above. We show that the old correction placement can be made using only strong chains and at most the allowed fixed isolated colors.
+Preselect the locations of the one-incidence constraints and correction carrier described below before choosing charge types and signs in Section 2; the full unicyclic extension proves this location-first order is sufficient even when the charge type depends on the specified incidence. The eventual color does not affect the available sign-symmetric type. A designated carrier may be used with zero correction as well. All chosen bare-component charges then have single-incidence freedom at their selected locations. Isolated vertices instead obey the signed-incidence model above. We show that the old correction placement can be made using only strong chains and at most the allowed fixed isolated colors.
 
 **Root.** If Kcorr=0, no incidence color needs prescribing. Otherwise, a proper nontrivial bare component has a nonbare edge to a different bare component by connectedness of K. This chain is strong by hypothesis. Use it for Kcorr and prescribe opposite colors at its two branch ends. At most one endpoint is isolated, so at most one isolated fixed incidence is required. Each nontrivial endpoint component has only one prescribed incidence. If the bare component spans K, there is no weak chain and the earlier theorem applies.
 
