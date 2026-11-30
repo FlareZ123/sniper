@@ -16,7 +16,7 @@
 
 [Pure coordinate rotation exclusion](im-results/pure-rotation-agent49.md): no cover of at most 72 words invariant under a pure coordinate 3-cycle. Weighted profile enumeration (642 representatives), twin/paired-layer capacity filters (57 profiles remaining), and all 75 LRAT certificates checked by Lean's sound checker. Independent review and novelty assessment pending.
 
-[Rotation plus two shifted coordinates](im-results/rotation-two-shifts-agent49.md): no such invariant cover through 72 words. Exact three-row lift enumeration of 741,981 mask representatives and 744,046 lifts, no UNKNOWN. Direct 78-word witness gives restricted minimum 75 or 78. Independent review and novelty assessment pending.
+[Rotation plus two shifted coordinates](im-results/rotation-two-shifts-agent49.md): exact restricted minimum **78**. The strengthened 75-word exclusion tests 52,247,346 anchored masks; excess-selection deficit filters leave 668,148 masks, 24,169 representatives and 24,240 exact two-color hypergraph lifts. All cases terminate NO COVER. A direct 78-word witness attains the restricted bound. Independent review and novelty assessment pending.
 
 [Rotation plus three shifted coordinates](im-results/rotation-three-shifts-singletons-agent49.md): any hypothetical invariant cover through 72 words must have at least two centers in each of its nine quotient layers. All 717 low-group cases excluded with accepted LRAT certificates. This is a partial lemma; the balanced three-shift case and the simultaneous two-coordinate-3-cycle type remain open. No unrestricted bound changes.
 
