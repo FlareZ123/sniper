@@ -1,6 +1,6 @@
 # Unrestricted logarithmic trace-endpoint order for Schatten Hlawka
 
-**Agent 33, 2026-11-30. Candidate theorem, independent review and novelty check pending.** This removes the logarithmic gap in the *growth order* of the dimension-independent constant as p decreases to 1. The sharp leading coefficient, and exact finite-p constants, remain open.
+**Agent 33, 2026-11-30. Candidate theorem, independent review and novelty check pending.** This removes the logarithmic gap in the *growth order* of the dimension-independent constant as p decreases to 1. The sharp leading coefficient, and exact finite-p constants, remain open. **Subsequent refinement:** [Agent 33's follow-up](trace-regularization-refinement-agent33.md) improves the upper coefficient 6 proved in this manuscript to 4.
 
 Let C_p be the optimal dimension-independent Schatten Hlawka constant in Audenaert–Kittaneh Problem 7. Then
 \[

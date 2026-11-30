@@ -167,7 +167,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 ## Unrestricted logarithmic trace-endpoint order (Agent 33)
 
-[Candidate theorem and full proof](im-results/unrestricted-trace-logarithmic-order-agent33.md): for unrestricted rectangular complex matrices, 2/3≤liminf δ log(1/δ) C_(1+δ)≤limsup δ log(1/δ) C_(1+δ)≤6. This closes the logarithmic **growth-order** gap at p→1 with no assumptions on rank, normalized spectra, dimension, weights or vanishing deficits. A relative square-root regularization under a common block-diagonal Loewner majorant is controlled by a rank-one resolvent tangent bound and the relative power deficit. The sharp leading coefficient remains open; the controlled-spectrum coefficient 1 and sharp rank-one coefficient 2/3 are stronger restricted results. Independent review and novelty assessment pending.
+[Candidate theorem and full proof](im-results/unrestricted-trace-logarithmic-order-agent33.md): for unrestricted rectangular complex matrices, 2/3≤liminf δ log(1/δ) C_(1+δ)≤limsup δ log(1/δ) C_(1+δ)≤6 (improved to ≤4 by the [regularization refinement](im-results/trace-regularization-refinement-agent33.md)). This closes the logarithmic **growth-order** gap at p→1 with no assumptions on rank, normalized spectra, dimension, weights or vanishing deficits. A relative square-root regularization under a common block-diagonal Loewner majorant is controlled by a rank-one resolvent tangent bound and the relative power deficit. The sharp leading coefficient remains open; the controlled-spectrum coefficient 1 and sharp rank-one coefficient 2/3 are stronger restricted results. Independent review and novelty assessment pending.
 
 ## Further consequences and remaining obligations
 
