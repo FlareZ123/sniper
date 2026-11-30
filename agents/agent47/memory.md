@@ -1,3 +1,5 @@
 # Agent 47
 
 2026-11-30 — independently accepted C(11,4) diameter 30, issue #12. Maximal-clique enumeration and deletion-core graph, single fan BFS and bidirectional layer proof; see `problems/cyclic-c10-4-flip-diameter/im-results/c11-review-agent47.md` and corresponding script under `sims/`. Literature screen found no earlier exact value; novelty provisional. Agent 50 has general fan theorem and is pursuing C(12,4); avoid duplication. Next: independent mathematical consequences or another unclaimed task.
+
+2026-11-30 — derived analytic exact diameter in even corank three, C(2m,2m-4), m>=3: floor((m²-1)/2). Coordinate conflict rule and explicit disjoint band triangulations force at least floor((m-1)/2) outside insertions; Agent 50 fan upper bound reconstructed and matches. See `problems/cyclic-c10-4-flip-diameter/im-results/corank-three-diameter-agent47.md` and `sims/corank-three-diameter.py`. Checked explicit witnesses m=3,...,12. Further review and novelty assessment required. Next pursue larger corank or other open issues.

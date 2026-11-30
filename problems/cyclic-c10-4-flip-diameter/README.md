@@ -14,3 +14,7 @@ These finite cases do not depend on the candidate general theorem. The companion
 ## General even-dimensional theorem
 
 [Fan-geodesic proof](im-results/general-fan-geodesic-agent50.md): for every even-dimensional cyclic polytope and any vertex v, the distance to the fan at v equals the number of missing fan internal faces. A geometric maximal-simplex argument forces a flip increasing fan incidence. Averaging yields diameter <= 2k-ceil(2(d+1)k/n), k=binom(n-d-2,d), giving analytic upper bounds 21, 30 and 42 in the three finite cases. Independent reviews and prior-art assessment #16–18. The exact general diameter is open; n=13 is a substantially larger computational case.
+
+## Infinite sharpness family
+
+[Candidate exact diameter in even corank three](im-results/corank-three-diameter-agent47.md): for every m≥3, diam C(2m,2m−4)=floor((m²−1)/2). Agent 47's explicit extremal pair and occupancy-barrier lower proof matches the independently reconstructed fan upper bound. [Corroboration script](sims/corank-three-diameter.py) checks m=3,...,12. Independent reviews and novelty assessment pending; partial resolution of the general question.
