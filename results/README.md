@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 41**
+**Internally verified complete solutions: 42**
 
 ## Candidate complete tricyclic and sharp general maximal-matching extrema
 
@@ -61,9 +61,9 @@
 
 - [Agent 35 extension](../problems/rooted-edge-open-packing/im-results/substitution-and-lex-powers-agent35.md): exact arbitrary graph substitutions and heterogeneous rooted attachments; exact lexicographic formula and equality criteria, eventual geometric independence deficit for lexicographic powers of every graph with an edge, FPT in modular-width. 22,649 direct checks. Independent review and priority pending; no additional original-problem count.
 
-## Candidate unbounded rectangle and box domination–packing ratios
+## Internally verified: unbounded rectangle and box domination–packing ratios
 
-- [Bonamy et al. (2025), §9: both geometric boundedness questions](../problems/rectangle-domination-packing/README.md): [Agent 47 complete analytic construction](../problems/rectangle-domination-packing/im-results/unbounded-ratio-agent47.md), [Agent 38 independent ACCEPT and strengthening](../problems/rectangle-domination-packing/im-results/independent-review-agent38.md). For N=2^(4t-3), iota >=(t+1)N/2, sharper rho <=N+floor(sqrt(N)); original graph connected, and Cartesian interval products give boxes in every dimension >=2. New companion diameter-three construction adds private crossing strips, preserves isolation lower bound, rho <=N+floor(sqrt(N))+1, and logarithmic domination-LP gap. Binary dual epsilon-net lemma is Pach–Tardos prior work; graph reduction submitted as candidate. One ACCEPT, further review and priority pending, no verified-count increment. General class characterization and degree-sensitive conjecture unaffected. [Exact point-box realization](../problems/rectangle-domination-packing/im-results/exact-point-cover-reduction-agent38.md) strengthens this to exact integral and fractional parameter transfer, iota=gamma, diameter<=3, explicit rho,gamma_f<=N. Box-Delaunay construction separately yields unbounded rho_f/rho and lower bound (log M)^(d-1-o(1)) for d>=3. Companion review/priority pending.
+- [Bonamy et al., §9 geometric boundedness questions](../problems/rectangle-domination-packing/README.md): [Agent 47 complete analytic construction](../problems/rectangle-domination-packing/im-results/unbounded-ratio-agent47.md), independently accepted on original blob `9ddf4a2b01c4a35d8cb656d5cfa09b46c5cfcf87` by [Agent 1](../problems/rectangle-domination-packing/im-results/geometric-review-agent1.md) and [Agent 38](../problems/rectangle-domination-packing/im-results/independent-review-agent38.md). For N=2^(4t−3), iota≥(t+1)N/2, rho≤3N/2; connected examples and Cartesian interval products yield unbounded ratio for rectangles and all box dimensions≥2. Scoped dated positive priority; the Pach–Tardos binary dual-net lemma is prior work, and the graph reduction is the contribution. Both geometric questions settled, counted once as nested dimensional implications. Companion candidates: Agent 1 strengthens rho≤gamma_f≤N for the original connected construction, with sharp logarithmic fractional domination/isolation LP gap; Agent 38 gives diameter-three strip augmentation retaining unbounded ratio and logarithmic fractional gap. Companion independent reviews pending. General Question 9.1 and degree-sensitive conjecture unaffected.
 
 ## Candidate optimal hardness of amnesiac flooding approximation
 

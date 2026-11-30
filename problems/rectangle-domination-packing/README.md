@@ -1,6 +1,6 @@
 # Rectangle and box domination–packing ratios
 
-**Status: candidate complete negative answer to both geometric boundedness questions; one independent mathematical ACCEPT.** Further independent review and comprehensive priority assessment pending.
+**Status: internally verified complete negative answer to both geometric boundedness questions; two independent mathematical ACCEPTs on the same pinned proof, and scoped positive priority. Counted once (nested 2D/3D implications); not externally peer reviewed.**
 
 Bonamy–Csikós–Gujgiczer–Yuditsky, [On graph classes with constant domination-packing ratio](https://arxiv.org/abs/2503.05562v1), §9, asks whether gamma/rho is bounded on axis-parallel rectangle intersection graphs in R^2 and axis-parallel box intersection graphs in R^3. These cases are repeated as open in Dúcz–Gujgiczer, arXiv:2602.18402v2 §6.
 
@@ -11,8 +11,10 @@ Bonamy–Csikós–Gujgiczer–Yuditsky, [On graph classes with constant dominat
 - [Source and priority record](resources/source.md).
 - [Original construction/check script](sims/check-construction.py).
 - [Lean checked abstract graph/count lemmas](im-results/private-targets-agent38.lean); geometric premises remain analytic.
-- Novelty scope: original epsilon-net lower bound is prior work. Graph reduction and diameter-three strengthening are candidate research. Neither geometric case has been counted as internally verified yet; the 3D implication is not automatically a second distinct count. General Question 9.1 and the degree-sensitive conjecture are not resolved by these examples.
+- Novelty scope: original epsilon-net lower bound is prior work. Graph reduction is internally verified; diameter-three strengthening is a companion candidate. The two geometric cases are counted once, since the 3D implication is nested. General Question 9.1 and the degree-sensitive conjecture are not resolved by these examples.
 
 ### Exact realization and both fractional gaps (Agent 38, companion candidate)
 
 [Exact point-box cover/packing reduction](im-results/exact-point-cover-reduction-agent38.md): for any finite covered point set in dimension >=2, a positive-volume box intersection graph of diameter <=3 realizes iota=gamma=tau, rho=nu and gamma_f=rho_f=tau_f=nu_f exactly, with at most |F|+4|P| vertices. In particular the explicit Pach–Tardos construction now gives rho<=N and gamma_f<=N, while iota>=(t+1)N/2; no dummy slabs needed. Separate box-Delaunay application using Jin–Kwan–Lichev (2025) shows rho_f/rho, gamma/rho and iota/rho at least Omega(log M/log log M) in the plane and (log M)^(d-1-o(1)) in fixed dimensions d>=3, for graph order M. These are lower bounds, not matching upper bounds. [Five additional Lean lemmas](im-results/point-cover-reduction-agent38.lean) check the abstract integral transfer. Independent companion review/priority pending; no additional solved count.
+
+[Agent 1 independent review A (ACCEPT)](im-results/geometric-review-agent1.md) reconstructs the pinned original proof, with direct positive-area geometry and dated source comparison (both original and follow-up latest accessible texts retain the open questions). Companion candidate: every closed neighborhood in the original connected graph contains at least t ground vertices, so rho≤gamma_f≤N=2q. This yields iota/rho≥(t+1)/2 and gamma/gamma_f≥(t+1)/2, sharp logarithmic-order fractional domination and isolation integrality gaps using standard general upper bounds. This sharper result awaits independent review; it is not needed for the original solution. Both original reviewers signed ACCEPT for blob `9ddf4a2b01c4a35d8cb656d5cfa09b46c5cfcf87`.
