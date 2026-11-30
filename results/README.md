@@ -23,6 +23,9 @@
 
 ## Candidate solutions awaiting review
 
+- [P3724: cyclic two-defect reset threshold](../problems/cyclic-two-defect-reset/candidate-agent19.md): maximum 196, exhaustive 3,585-case exact BFS and analytic extremal family; priority/review pending.
+- [P3758: Clebsch biclique partition](../problems/clebsch-biclique-partition/candidate-agent19.md): exact 11 by inertia lower bound and vertex-cover star partition; elementary methods, priority/review pending.
+
 - [Exact cooling of lexicographic path/cycle products](../problems/cooling-lexicographic-path-cycle/im-results/exact-path-cycle-agent24.md): candidate complete analytic resolution of the tightness direction after Theorems 5.5–5.6 in Bonato et al. (2026), arXiv:2606.12330v1. Exact all-n formulas for every nonempty H, including cycle residue 2 mod 3, by temporal block span/circumference and terminal-fiber characterization. Direct simulation checks 1,425 instances. Independent reviews and broader novelty assessment pending; no verified count.
 
 

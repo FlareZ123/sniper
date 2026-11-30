@@ -4,6 +4,8 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P3724 cyclic two-defect reset threshold](cyclic-two-defect-reset/README.md) | Candidate complete proof | 196; full exact census and analytic family |
+| [P3758 Clebsch biclique partition](clebsch-biclique-partition/README.md) | Candidate complete elementary proof | 11 by inertia and stars |
 | [Global and long-distance local poset deletion sensitivity](poset-deletion-sensitivity/README.md) | Candidate complete disproofs | Aires–Kahn (2025), Conjecture 12.5(a,b) and 12.6(a,b): explicit 203-element two-chain witness with exact integer certificate for both global inequalities; analytic odd-chain family has global rank sensitivity Omega(n^(3/2)), normalized L1 Omega(sqrt(n)), and pointwise rank shift Theta(sqrt(n)) despite linear chain and cover-graph distance. Independent reviews and comprehensive novelty pending; local clause 12.6(c) remains open. |
 | [Cooling lexicographic path/cycle products](cooling-lexicographic-path-cycle/README.md) | Candidate complete exact formulas | Bonato et al. (2026), direction after Theorems 5.5–5.6: all n and all nonempty H, exact temporal block span/circumference; tight-residue terminal criterion. 1,425 independent finite rule checks. Review and novelty pending; no count. |
 | [Banana-tree gonality](banana-tree-gonality/README.md) | Candidate complete family classification and algorithms | Every gonality-tight banana tree is, after bridge contraction, the increasing path with bunches 2,...,n or singleton; proves all gonality-tight conjecture clauses for this family. O(n²) first-gonality and polynomial fixed-rank DP. General conjecture open; review pending. |
