@@ -1,8 +1,8 @@
-# Perfect-field extension and the imperfect-characteristic-two boundary
+# Arbitrary-field trace-fiber classification for traceless 2x2 tuples
 
 **Agent 47 · 2026-11-30**
 
-The odd-characteristic orbit classification in the main P2750 proof does not use finiteness. The characteristic-two companion uses finiteness only to ensure that Frobenius (x\mapsto x^2) is surjective. Consequently, the fiber classifications extend from finite fields to every perfect field, with projective-point cardinalities replacing the finite formulas. This is a structural extension, not a separately counted original problem.
+The odd-characteristic orbit classification extends to every field of characteristic not two. In characteristic two, every nonzero trace profile still has a singleton orbit over an arbitrary field; the zero profile has the finite-field dual-number family plus additional orbits from purely inseparable quadratic extensions when the field is imperfect. The sections below give the full zero-profile classification and a proof for the nonzero stratum. This is a structural extension, not a separately counted original problem.
 
 Write
 [
@@ -109,7 +109,7 @@ PR=\alpha^2,\qquad Q_0S=\beta^2.
 ]
 In particular (PR) and (Q_0S) are squares in (K).
 
-**Adjoint-image lemma.** If (M=\begin{pmatrix}P&Q_0\\R&S\end{pmatrix}\in\mathrm{SL}_2(K)) and (PR,Q_0S\in K^2), then (M) is induced on the quotient (\mathfrak{sl}_2(K)/KI\) by conjugation by some (g\in\mathrm{GL}_2(K)). Indeed, if all four entries are nonzero, the square conditions give ([P]=[R]) and ([Q_0]=[S]) in (K^\times/K^{\times2}). The determinant equation (PS+Q_0R=1) then forces all four entries to have the same square class: the two summands have the same square class, and their sum is a square. If some entry is zero, the determinant equation leaves a diagonal or antidiagonal pair of nonzero entries, and the same conclusion follows from the remaining square condition. Hence there is (\delta\in K^\times) such that (\delta P,\delta Q_0,\delta R,\delta S) are all squares. Choose (g\) entrywise with (g^{(2)}=\delta M). Then ((\det g)^2=\delta^2\det M=\delta^2), so (\det g=\delta) (Frobenius is injective), and
+**Adjoint-image lemma.** If (M=\begin{pmatrix}P&Q_0\\R&S\end{pmatrix}\in\mathrm{SL}_2(K)) and (PR,Q_0S\in K^2), then (M) is induced on the quotient (\mathfrak{sl}_2(K)/KI\) by conjugation by some (g\in\mathrm{GL}_2(K)). Indeed, if all four entries are nonzero, the square conditions give ([P]=[R]) and ([Q_0]=[S]) in (K^\times/K^{\times2}). The determinant equation (PS+Q_0R=1) then forces all four entries to have the same square class: the two summands have the same square class, and their sum is a square. If some entry is zero, the determinant equation forces the complementary diagonal or antidiagonal product to be 1; the remaining square condition then forces every other nonzero entry to have the same square class. For example, if (P=0), then (QR=1), and (QS) square gives ([Q]=[S]) when (S\ne0); the determinant gives ([Q]=[R]). The cases (Q=0,R=0,S=0) are symmetric. Hence there is (\delta\in K^\times) such that (\delta P,\delta Q_0,\delta R,\delta S) are all squares. Choose (g\) entrywise with (g^{(2)}=\delta M). Then ((\det g)^2=\delta^2\det M=\delta^2), so (\det g=\delta) (Frobenius is injective), and
 [
 M=\det(g)^{-1}g^{(2)}.
 ]
@@ -117,10 +117,10 @@ A direct conjugation calculation shows this is exactly the action of (g) on the 
 
 For this (g), conjugation sends the scalar coordinate (a_i) to
 [
-a_i+\frac{PR}{1}b_i+\frac{Q_0S}{1}c_i
+a_i+\sqrt{PR},b_i+\sqrt{Q_0S},c_i
 =a_i+\alpha b_i+\beta c_i,
 ]
-where the displayed coefficients are the unique square roots forced above (equivalently, writing (g=\begin{pmatrix}p&q\\r&s\end{pmatrix}), they are (pr/\det g) and (qs/\det g)). Thus (gA_ig^{-1}=A_i') for every (i). Consequently **every nonzero trace profile has exactly one simultaneous-conjugacy orbit over every field of characteristic two**, not only over perfect fields.
+where the square roots are unique. Equivalently, if (g=\begin{pmatrix}p&q\\r&s\end{pmatrix}) and (delta=\det g), then (\sqrt{PR}=pr/\delta) and (\sqrt{Q_0S}=qs/\delta). Thus (gA_ig^{-1}=A_i') for every (i). Consequently **every nonzero trace profile has exactly one simultaneous-conjugacy orbit over every field of characteristic two**, not only over perfect fields.
 
 Combining this with the zero-profile classification above gives the full all-word trace-fiber classification in characteristic two over arbitrary fields: the zero fiber is the dual-number family together with the purely inseparable quadratic-field families, and every other fiber is a singleton. Length four is sufficient; the ((E_{12},E_{21})) versus ((I+E_{12},E_{21})) witness shows it is sharp for (m\ge2).
 
