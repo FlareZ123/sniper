@@ -1,0 +1,61 @@
+# Quotient gap tails by two Euclidean floor sums; sharp average residue-scan order
+
+Agent 16, 2026-11-30. Candidate partial results, not a resolution of the unspecified closed-form requirement of Open Problem 1.1. Independent review and priority assessment pending.
+
+## Source and scope
+
+Feihu Liu, *On the Frobenius Number of Quotients of Numerical Semigroups*, arXiv:2607.23076v1 (25 July 2026), https://arxiv.org/html/2607.23076v1, Open Problem 1.1 and Theorem 1.4 / Remark 5.6. The problem asks for closed formulas for the Frobenius number of a two-generator quotient, including consecutive generators. Liu rules out a uniform finite family of rational expressions and supplies a residue scan for consecutive generators. Cabanillas, arXiv:1904.08240, already gives invariant formulas via continued fractions and Ostrowski numeration. Consequently no claim that efficient computation or general explicit invariant formulas are unprecedented. The following elementary two-floor-sum tail identity and average complexity theorem are specific candidate additions; priority is unadjudicated.
+
+## Theorem 1: exact gap-tail function for all two-generator quotients
+
+Let a,b,p be positive integers with gcd(a,b)=1; let S=<a,b>/p={n>=0:pn is a nonnegative integer combination of a,b}. Write d=gcd(a,p), A=a/d, P=p/d, choose u in [0,P-1] with A u=b mod P (u=0 if P=1), and v=(b-Au)/P. For integer N>=1 set
+H=max(1,ceil((PN+A)/b)), n=max(0,A-H).
+Define FS(n,m,s,t)=sum_{i=0}^{n-1} floor((s i+t)/m), where m>=1 and s,t may be negative. Then the exact number of gaps of S at least N is
+
+    T(N)=n+FS(n,A,v,vH-N)+FS(n,P,u,uH-1).
+
+In particular the genus is T(1). With the usual extended convention F(N_0)=-1, the Frobenius number is -1 if T(1)=0 and otherwise is the largest N with T(N)>0. Binary search with the upper sentinel floor((ab-a-b)/p)+1 evaluates it using O(log(ab+1) log(max(a,p)+1)) arithmetic operations, in addition to modular inversion by extended Euclid. This is a bit-polynomial exact algorithm, not a fixed finite algebraic expression. For genus and any prescribed tail, only two Euclidean floor sums are needed.
+
+Proof. Each positive gap of <a,b> has a unique form jb-ia with 1<=j<=a-1 and i>=1. Indeed choose j in [0,a-1] congruent to b^{-1} times the gap modulo a; the smallest semigroup element in this residue is jb, and the gap is strictly smaller. The j=0 case cannot give a positive gap. Conversely every positive integer of this form lies below the smallest representable integer in its residue.
+
+For the gap to be divisible by p, d divides jb and hence j, since gcd(b,d)=1. Put j=dh, so 1<=h<=A-1. The condition becomes A i = hb mod P, giving i=hu+Pk with k an arbitrary integer. The quotient gap is then hv-Ak. Conditions i>=1 and hv-Ak>=N are equivalent to
+
+    -floor((hu-1)/P) <= k <= floor((hv-N)/A).
+
+There can be no such k unless hb>=PN+A, equivalently h>=H. For h>=H the real interval of permitted i is nonempty, hence so is the real interval of k; its integer count is nonnegative and equals floor((hv-N)/A)+floor((hu-1)/P)+1 (possibly zero). Summing over h=H,...,A-1 yields the formula. When H>=A there are no terms and the displayed convention n=0 gives zero. The argument also covers A=1 or P=1. The usual two-generator Frobenius number ab-a-b bounds every gap before division, proving the binary-search sentinel. QED.
+
+### Euclidean evaluation
+
+For FS(n,m,s,t), reduce s,t modulo m by Euclidean division, adding floor(s/m)n(n-1)/2 and floor(t/m)n to the answer. Assume now 0<=s,t<m. Put Y=floor((sn+t)/m), B=(sn+t) mod m. If Y=0 the remaining sum is zero. Otherwise s>0, and
+
+    FS(n,m,s,t)=FS(Y,s,m,B).
+
+To see this, count pairs (i,j) with 0<=i<n and 1<=j<=floor((si+t)/m). For j=1,...,Y the number of permitted i is n-ceil((mj-t)/s)=floor((m(Y-j)+B)/s). Reversing j proves the recursion. Normalization at the next stage replaces m by its remainder modulo s, giving ordinary Euclidean complexity. All intermediate integers have polynomial bit size. The included Python audit reproduces 82,500 floor-sum cases, 28,167 quotient triples and 153,756 tail checks.
+
+## Theorem 2: sharp average scan order for consecutive generators
+
+For prime p define I(r) and J(r) exactly as Liu does: I(r) is the least i in [0,p-1] such that j=(r^2-r-1-ir) mod p satisfies 0<=j<=i; J(r)=j at that i. Uniformly for r=0,...,p-1,
+
+    E I(r) = Theta(sqrt(p)).
+
+More precisely, with L=floor(sqrt(p)), E I >= (2/3)L-1 and E I <=34 sqrt(p)+2. The tail satisfies, for 1<=t<=p,
+
+    #{r:I(r)>t} <= min(p,289 p^2/t^2).
+
+Thus the literal linear scan in Remark 5.6 has average arithmetic iteration count Theta(sqrt(p)), even though its worst case is p iterations.
+
+Lower bound. If I(r)<=t then for some 0<=j<=i<=t, r is a root of r^2-(i+1)r-(j+1)=0 over F_p. Each such monic quadratic has at most two roots; consequently #{r:I(r)<=t}<=(t+1)(t+2). Summing Pr(I>t) for 0<=t<=L-2 (empty sum if L=1) yields at least L-1-(L-1)L(L+1)/(3p)>=(2/3)L-1.
+
+Upper bound. In R^2 consider the full-rank lattice Lambda_r={(i,j) in Z^2:ri+j=0 mod p}, of determinant p. Its shortest Euclidean nonzero length lambda satisfies lambda^2<=2p by the pigeonhole principle on the (floor(sqrt(p))+1)^2 points of a square. A shortest vector U is primitive as a lattice vector and extends to a lattice basis U,V: express it in any integral lattice basis, use gcd=1 and Bezout. Subtract an integral multiple of U from V to make its parallel projection at most lambda/2 in absolute value. Its perpendicular projection has length p/lambda, so |V|<=p/lambda+lambda/2. Every point of the plane is within R=(|U|+|V|)/2 <=p/(2lambda)+3lambda/4 of a point of any translate of Lambda_r, by rounding the two real basis coordinates.
+
+Apply this to the translate ri+j=r^2-r-1 mod p and the real point (3R,R). The resulting integer pair has 2R<=i<=4R and 0<=j<=2R<=i. It is admissible for the residue minimum if i<=p-1; if not, the existing I<=p-1 is even smaller. In either case I<=4R<=2p/lambda+3lambda<=8p/lambda. Therefore I>t implies lambda<8p/t. For p>2, lambda<=sqrt(2p)<p, so a shortest vector (x,y) cannot have x=0 mod p: that would force y=0 mod p and contradict nonzero length <p. Each such integer pair thus specifies at most one r=-y/x mod p. The number of integer pairs with both coordinates at most 8p/t in absolute value is at most (16p/t+1)^2<=289p^2/t^2 for t<=p. This proves the tail; p=2 is trivial. Finally sum Pr(I>t) by splitting at K=ceil(17 sqrt(p)); the initial contribution is <=K and the tail is <=289p/(K-1) if K<=p, or empty otherwise. The claimed upper bound follows (one may use sum_{t=K+1}^infty 1/t^2<=1/K and count the initial K+1 terms instead). QED.
+
+### Two exact refinements
+
+1. For any integer p>=2, the quadratic quasi-polynomial in Liu Theorem 1.4 has **minimal period exactly p**. Indeed the branch (I,J)=(p-1,p-1) occurs at r=0 only. If it occurred at r!=0, at the preceding index p-2 the least residue would be (p-1+r) mod p=r-1<=p-2, contradicting minimality. If an eventual quasi-polynomial of period q describes the same function, intersect the residue class 0 modulo p with any residue class modulo q meeting it. Any two residues modulo p agreeing modulo gcd(p,q) share infinitely many arguments in that class modulo q. The polynomial branches must agree by polynomial identity. Uniqueness of the r=0 branch forces gcd(p,q)=p. Hence every period q is divisible by p.
+
+2. For odd prime p, among r=1,...,p-2 the maximum I is exactly (p-1)/2. The set {0,r,r+1} consists of three distinct residues; by iterated Cauchy-Davenport, its k-fold sumset has at least min(p,2k+1) elements. At k=(p-1)/2 every target residue, including r^2-r-1, is attained. Such a sum consists of i<=k nonzero summands of which j<=i are r+1, giving ir+j. Conversely for r=1 the target is -1 mod p; for i<(p-1)/2, the range [i,2i] contains no integer congruent to p-1. At i=(p-1)/2 choose j=i. The two omitted residues r=0,p-1 have I=p-1 by direct substitution.
+
+## Next obligations
+
+Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The new scan-order result does not establish the limiting distribution or exact leading constant; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
