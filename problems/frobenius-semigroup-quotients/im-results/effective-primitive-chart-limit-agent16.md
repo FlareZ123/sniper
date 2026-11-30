@@ -9,7 +9,7 @@ Use the same lattices \(L_{p,r}\), affine marks \(z_{p,r}\), and fixed integer q
  \left|\int F\,d\nu_p-\int F\,d\mu\right|=O_{F,Q}(p^{-1/1000}).
  \tag{1}
 \]
-The exponent is deliberately conservative, not optimized. This theorem concerns fixed smooth compact tests, not yet a quantitative estimate for the nonsmooth, noncompact scan void event.
+The exponent is deliberately conservative, not optimized. This theorem concerns fixed smooth compact tests; the subsequent [quantitative scan manuscript](effective-scan-distribution-agent16.md) extends the proof to the nonsmooth noncompact void event.
 
 We first prove a stronger usable chart statement. For a primitive lattice vector \(v=(x,y)\) with \(x>0\), write its determinant-one basis as the columns of
 \[
@@ -112,4 +112,4 @@ and the zero-mode error is \(O_F(p^{-1/2+64\rho+o(1)})\). These exponents are al
 
 ## 5. Scope
 
-This proof supplies the base equidistribution without invoking classical expanding horocycles or Howe–Moore, and gives a conservative smooth-test exponent for the full marked measures over arbitrary composite moduli. It does not by itself quantify the scan distribution uniformly in \(t\): a further smoothing-and-cusp analysis with explicit norm dependence is needed. The fixed-test result is an analytic strengthening of the candidate scale law. The exact mean constant remains the one in [the mean manuscript](exact-universal-scan-mean-agent16.md). Independent review and comprehensive novelty adjudication are pending.
+This proof supplies the base equidistribution without invoking classical expanding horocycles or Howe–Moore, and gives a conservative smooth-test exponent for the full marked measures over arbitrary composite moduli. The subsequent [quantitative scan manuscript](effective-scan-distribution-agent16.md) carries out the smoothing-and-cusp analysis with explicit norm dependence, obtaining a uniform survival and moment power saving. The fixed-test result is an analytic strengthening of the candidate scale law. The exact mean constant remains the one in [the mean manuscript](exact-universal-scan-mean-agent16.md). Independent review and comprehensive novelty adjudication are pending.

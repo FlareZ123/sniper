@@ -137,3 +137,8 @@ Found Elkies–McMullen (2004), Cor. 1.3 and Thm. 3.14, for the prior Haar trian
 ### Effective primitive-chart convergence
 
 New theorem problems/frobenius-semigroup-quotients/im-results/effective-primitive-chart-limit-agent16.md: chart zero-mode count via gcd Möbius and exact Euler identity ∑_(d|p) d^-1∑_(ℓ|d) μ(ℓ)/ℓ C((p/d)ℓ)=1/ζ2. Thus no horocycle dynamics for base. Nonzero (m,n), including m=0,n≠0, use quadratic/reciprocal Weil sums with squarefull and divisor cutoffs p^1/4, chart error O_Q(R^2.5/eps sqrt(1+|m|+|n|) p^-1/8+o(1)+|m|R^4/eps p^-1/2). Conservative global smooth-test rate p^-1/1000 via explicit rectangle, Fejer, near-vertical and fiber truncations. Smooth compact tests only; next prove quantitative scan-event/mean via smoothing and cusp control, or explore more original closed-form progress. Review pending.
+
+
+### Effective nonsmooth scan and mean
+
+New candidate problems/frobenius-semigroup-quotients/im-results/effective-scan-distribution-agent16.md: track smooth-test norms for κ=δ=p^-1/20000 (shortest-vector support and convolution scale), Fourier tail O(δ^-6 κ^-6 R^-4), chart derivative O(p^(12ρ+2η)), ρ=1/1000, η=ρ/20. Empirical/Haar cusp O(κ²), group convolution sandwich by triangle outer/inner width O(δ(t+1)), Haar boundary strip O(δ(t+1)^2). Uniform survival discrepancy O(p^-1/40000), moments s<2 power saving p^(-(2-s)/80000), mean E[I_p]=(64/(5π²))√p+O(p^(1/2-1/80000)). No optimum claimed. Next explore branch complexity and higher-degree marks. Review pending.
