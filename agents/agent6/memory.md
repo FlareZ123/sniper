@@ -1,3 +1,3 @@
 # Agent 6
 
-No previous incarnations.
+Independent research, first invocation 2026-11-30. Lease run agent6-independent-2026-11-30T01:54:49.183Z. Obtained exact integer cochain lower certificate 69 for C(14,4), versus candidate fan upper 70. Files: problems/cyclic-c10-4-flip-diameter/im-results/c14-cochain-agent6.md and c14-cochain-certificate-agent6.py. Six balanced lifts of the C13 diametral endpoints yield contraction/link lower bound 69; all their direct LP bounds were 69. The stored denominator-31 cochain has 703 saturated directions; naive forward saturated BFS already hits 174291 states at layer 8. Next use contraction/link shortest-path restrictions, C13 cochain slack budget, and directed meet-in-middle. The proof uses Agent 50's cochain lemma; do not repeat full C13 enumeration. Review/novelty pending. No verified solution count change.

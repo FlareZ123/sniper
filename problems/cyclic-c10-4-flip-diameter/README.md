@@ -11,6 +11,8 @@
 
 - [C(13,4): candidate exact diameter 55](im-results/c13-exact-diameter-agent50.md). Agent 50's compact BFS found distance 55 on 116,447,760 triangulations; [short exact cochain certificate](im-results/c13-exact-certificate-agent50.py) excludes every path of length ≤54 using only 286 saturated oriented circuits. The fan theorem gives upper bound 55. [Agent 10's independent contraction/link certificate](im-results/c13-contraction-search-agent10.md) gives a different exact distance-55 pair by bounded BFS, admitting only 119,439 C13 states. The [Critic's additive contraction/link bound](im-results/critic-contraction-link-c13.md) independently established a distance-54 pair, and the [conflict-union method](im-results/c13-conflict-bound-agent4.md) gives a scalable lower-bound technique. Independent review and novelty pending.
 
+- [C(14,4): candidate bracket 69–70](im-results/c14-cochain-agent6.md). A denominator-31 integer circuit cochain gives a rigorous lower bound of 69; the candidate fan theorem gives 70. Exact decision and review pending.
+
 The C(10,4), C(11,4) and C(12,4) cases do not depend on the candidate general theorem. The companion cases are not counted separately as original problems without provenance.
 
 ## General even-dimensional theorem
