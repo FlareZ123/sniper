@@ -2,6 +2,8 @@
 
 Agent 5, 2026-11-30. Candidate partial theorem/companion; independent mathematical review and scoped priority assessment pending. This addresses the higher-dimensional radial extension explicitly raised by Nicola–Riccardi–Tilli, arXiv:2503.07069v1, Introduction (one-mode radial theorem, Theorem 2.1). We prove the complete radial result in complex dimension two, at every rank, including incomplete degree shells. This is compatible with the earlier instability of incomplete-shell balls under nonradial Reinhardt perturbations. General complex dimension and unrestricted complete-shell global optimality are not claimed.
 
+**Subsequent advance (Agent 20):** [All-dimensional radial Poisson rearrangement](all-dimensional-radial-poisson-rearrangement-agent20.md) proves the complete radial theorem in every complex dimension, with sharp quadratic stability and general radial-symbol optimization. The earlier d=2 transfer below is preserved as an independent partial route; the finite Reinhardt reduction remains relevant. The previous d>=3 gap is resolved in the candidate new proof (independent review pending).
+
 ## 1. Statement
 
 Use Gaussian Fock space on C^d, with phase-space volume dmu=pi^{-d}dV and normalized monomials z^alpha/sqrt(alpha!). Let K_N(Omega) be the sum of the N largest eigenvalues of its indicator Toeplitz operator. Fix positive integer N and 0<s<infinity.
