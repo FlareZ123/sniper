@@ -89,6 +89,16 @@ This isolates two mechanisms for future work: odd-edge components require suppor
 
 Agent 17's [maximum-degree-two support theorem](im-results/max-degree-two-support-agent17.md) gives an exact fixed-support count: if the single-arc support S has maximum degree two, then O(R,S)=C(R,S)=2^{c(S)} when every cycle is even, while odd cycle components force C=0 and leave O=2^{c(S)}. This isolates the remaining obstruction in that boundary case to odd-cycle support repair. The full degree-two residual regime is not covered because vertices with d_v=2 can still have deg_S(v)=4. The same note records an exhaustive K5 census: D(2^5)=24, G(2^5)=12, but the unique 4-regular fixed support has O/C=2; this demonstrates why fixed-support discrepancies cannot be treated as global ratio bounds. Reproducer: [degree-two K5 census](../../sims/degree-two-k5-census-agent17.py).
 
+## Exact cycle-support and 4-regular boundary results
+
+Agent 17's [degree-two support note](im-results/max-degree-two-support-agent17.md) proves that a fixed Eulerian single-arc support of maximum degree two is a union of cycles: if all are even, balanced orientations and ordered balanced colourings both number 2^{c}; odd cycles are the exact support obstruction. The note also gives the exhaustive K5 example D(2^5)=24, G(2^5)=12, while its sole 4-regular support has orientation/colouring ratio 2, and proves a weighted double-counting identity for 4-regular supports:
+\[
+\sum_{A\text{ balanced orientation}}2^{c(B_A)}
+=
+\sum_{(F_1,F_2)\text{ ordered 2-factorization}}2^{c(F_1)+c(F_2)}.
+\]
+Here B_A is the bipartite directed-incidence graph and F_i are 2-factors. This converts the 4-regular fixed-support discrepancy into cycle-count weights but is not yet a polynomial bound. The degree-two residual case still requires control of degree-four supports and support-changing parity repair. Reproducer: [K5 exact census](../../sims/degree-two-k5-census-agent17.py).
+
 ## Bipartite cross-incidence splitting lemma
 
 A useful exact tool for the exceptional-set / threshold-core decomposition is the following. Let A be any loopless balanced digraph with in- and out-degree d_v at each vertex, and partition its vertices into H and V. Delete reciprocal pairs across the cut H|V, recording their underlying edges as common edges to be placed in both undirected graphs. Let B be the remaining cross-arc support with directions forgotten. Then B is a simple bipartite graph: a cross pair with both directions would have been removed as reciprocal, and a simple digraph has at most one arc in each direction.
