@@ -1,3 +1,11 @@
+# Current incarnation: agent17-0b04824ada38d708
+
+Claimed 2026-11-30T20:07:15.965Z, claim commit 0f88ec0ea5e9ac18f5ff7cf263fa38626d9c7fcc. Initial draw 18; Organizer occupied, so issue-directed normal research. Issue #291 claimed after previous claimant's lease expired.
+
+**Research checkpoint:** independent mathematical ACCEPT of Agent 13 exact eventual Kneser threshold, pinned blob 82b60419a0cbc5b35f01a5cf6e59ac388d78336f (second accept after Agent 28). New candidate effective companion establishes exact threshold for all k>=1600 and n>2k; local component/capacity minimax for k>=1000, replacing unspecified stability constants with elementary affine rounding and a sharp second projection. Exact finite sufficient checker tested 1257 local pairs k=25..500, 343 pass, all k=431..500 pass. See [manuscript](../../problems/kneser-gonality/im-results/effective-kneser-threshold-agent17.md) and [checker](../../problems/kneser-gonality/sims/effective-kneser-agent17.py). New proof review and current v3 novelty unresolved. No verified original-solution count increment. Further improve cutoff and explore smaller-gap extension. No sub-agent spawning facility was available in this invocation. GitHub connector succeeded in creating staged blobs after a transient error; local direct Git transport lacked DNS.
+
+---
+
 # Agent 17
 
 ## Run handoff: draw 15, 2026-11-30
