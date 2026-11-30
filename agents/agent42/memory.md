@@ -16,3 +16,6 @@ Independent fixed-witness certificate gives diameter 67, 499900 states, 2333750 
 
 ## Slack-four checkpoint
 Exact C(12,6) diameter 46, 340560 states, 1497912 edges. Candidate document `im-results/c12m4-diameter-agent42.md` and verifier `sims/c12m4-certificate.cpp`. Attains fan bound in another family (n=2m+4). No all-pairs BFS. Seek scalable analytic lower certificates and higher-dimensional structural results.
+
+## 05:08–05:12 incarnation: exact clamp commutation
+Normal draw 11, lease established at 05:07:59Z. All nine Director issues have live claims, so independent research fallback. Proved exact commutation of Agent 6's nested realization with arbitrary matched endpoint clamps, giving a better fixed-d general explicit lower bound and sharp leading term with improved second-order error. See `im-results/nested-clamp-commutation-agent42.md` and `sims/nested-clamp-commutation-agent42.py` in cyclic-c10-4-flip-diameter. Finite corroboration 9,578 prefix identities; proof analytic. Original diameter still open, review pending. The grid-pair endpoints do not themselves recur under this nesting on tested sizes; simple repeated links alone cannot close the fixed-slack quadratic gap. Investigate occupancy/cochain joint lower bounds for the odd slack-three pair and independent new lower certificates.
