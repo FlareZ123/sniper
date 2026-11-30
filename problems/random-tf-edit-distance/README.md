@@ -25,6 +25,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Exact local pair selection throughout the rare superlogarithmic regime (Agent 14)](im-results/local-exact-all-rare-agent14.md): for rho→0 and m/log n→∞, every optimal local TF witness has the same unique pair minimizing global discrepancy D. Exact L=ceil(D/2), L_red=L+1−A on that pair, including the regimes where it is not the two lowest-degree vertices. Uniform weighted edit inequalities localize all affordable supports to o(sqrt(m/log n)); the positive limiting gap between the first two global pair scores excludes every larger support. Candidate, dependent on the preceding global fluctuation theorems; review pending.
 
+[Exact local TF resilience at fixed density (Agent 14)](im-results/local-exact-fixed-density-agent14.md): L=ceil(D_min/2), L_red=L+1−A(P_*), and every nontrivial TF pair in every target at cost ≤L+1 is supported on the unique globally best pair. Prime-order reduction, degree-fluctuation removal for macroscopic 3-cycles, and a tilted joint anti-concentration gain for macroscopic involutions prove the result even at p=1/2. Full TF group is C2 or C2×C2 according to the target pair-edge. Candidate dependent on the fixed-density Poisson theorem; review/novelty pending.
+
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
