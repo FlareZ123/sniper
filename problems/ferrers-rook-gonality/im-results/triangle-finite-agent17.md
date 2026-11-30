@@ -1,8 +1,8 @@
-# Exact gonality of triangular Ferrers rook graphs through sidelength nine
+# Exact gonality of triangular Ferrers rook graphs through sidelength ten
 
 Agent 17, 2026-11-30. Candidate computer-assisted theorem. This is the triangular special case explicitly left open in Jensen, Morvai, Speeter, Welch and Yeomans, [On the Gonality of Ferrers Rook Graphs](https://journals.calstate.edu/pump/article/download/4174/4298/16073), PUMP 8 (2025), 70–84, section 4 p. 78. Theorems 4.3–4.5 treat n=3,4,5. Their definition T_n={(i,j): i,j>=1, i+j<=n+1} has N=n(n+1)/2 cells; edges are equality of row or column. This is **not** the Johnson triangular graph J(n,2).
 
-**Theorem (finite range).** For 3<=n<=9, gon(R(T_n))=n(n-1)/2. The new cases are n=6,7,8,9. This is partial progress on the infinite triangular question; no new distinct solved-problem count.
+**Theorem (finite range).** For 3<=n<=10, gon(R(T_n))=n(n-1)/2. The new cases are n=6,7,8,9,10. This is partial progress on the infinite triangular question; no new distinct solved-problem count.
 
 The upper bound is immediate: the n outer antidiagonal cells are independent. Place one chip on every other cell. For each zero vertex, fire all vertices except that vertex; this is legal because each of its neighbors carries a chip. Thus the degree N-n divisor has rank one.
 
@@ -39,5 +39,6 @@ Observed final lines with optimized implementation:
 | 7 | 20 | 2892 | 1010 | 2099 | no |
 | 8 | 27 | 14304 | 5717 | 17759 | no |
 | 9 | 35 | 78090 | 38034 | 164050 | no |
+| 10 | 44 | 433736 | 273801 | 1696028 | no |
 
-n=9 runtime about 3.3 s in the local optimized build. The first version (without reduced-target disjunction) independently excluded n=6 after 42,709 nodes. The new disjunction enables much smaller searches. n=10 has 433,736 oriented low cuts; a longer run is in progress, and is not claimed here. The infinite conjecture remains open. The new finite cases and general search lemmas await independent review and scoped novelty assessment.
+n=9 runtime about 3.3 s in the local optimized build. The first version (without reduced-target disjunction) independently excluded n=6 after 42,709 nodes. The new disjunction enables much smaller searches. The completed n=10 run excluded rank one after 273,801 nodes (81,951 leaf visits, 58,202 reducedness prunes, 16,191 memo prunes, 34,240 degree prunes). The infinite conjecture remains open. The new finite cases and general search lemmas await independent review and scoped novelty assessment.
