@@ -177,11 +177,11 @@ The standalone [checker](../sims/branch-moment-histogram-agent8.py) exactly corr
     p       branches  max_fiber  mean/sqrt(p)
     256     149       6          1.632080
     4096    2261      22         1.465633
-    65536   34985     86         1.364397
+    65536   34985     86         1.364396
     729     444       11         1.527511
     19683   11402     47         1.381945
     15625   9721      39         1.381063
     7776    2584      31         1.574247
-    30030   4518      62         1.608723
+    30030   4518      62         1.608722
 
 Only the histogram and count columns are exact; the normalized means are display approximations. The proofs above are analytic and do not depend on these computations. The bounds concern the specific Liu residue-scan branch set and do not classify all possible closed-form representations. They improve the already reviewed local maximum/root-fiber bound, not the original open problem's verified-solution count. Determining the sharp dependence on omega(p), the limiting branch density for individual prime-power sequences, the exact mean constant and the square-root-scale distribution remain open. No comprehensive literature priority or independent review of these new results has yet been obtained.
