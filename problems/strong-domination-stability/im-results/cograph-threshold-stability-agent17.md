@@ -6,15 +6,16 @@
 
 For every cograph \(G\) on \(n\) vertices:
 
-1. Its strong-domination threshold profile, defined below, is computable in \(O(n^2)\) time from a binary cotree.
+1. Its strong-domination threshold profile, defined below, is computable in \(O(n^2)\) time from a binary cotree. It also has an ordered minimum strong dominating set whose appropriate prefixes are optimal at every threshold simultaneously.
 2. Its **downward strong-domination stability**
    \[
    \operatorname{st}^-_{\rm st}(G)
    =\min\{|S|:\gamma_{\rm st}(G-S)<\gamma_{\rm st}(G)\}
    \]
    is computable, with a deletion witness, in \(O(n^6)\) time and \(O(n^4)\) space.
-3. With arbitrary nonnegative deletion weights, the minimum cost of decreasing \(\gamma_{\rm st}\) is computable in \(O(n^8)\) arithmetic operations and \(O(n^5)\) space. The dependence on binary-encoded weights is polynomial in their input bit length; the algorithm does not enumerate weight budgets.
-4. Writing \(g=\gamma_{\rm st}(G)\), **full weighted stability**, allowing either an increase or a decrease, is computable by retaining entire capped profiles. For fixed \(g\), safe bounds are \(O_g(n^{2g+6})\) time and \(O_g(n^{g+3})\) space. Thus this is an XP algorithm parameterized by the original strong-domination number, not an FPT claim.
+3. With arbitrary nonnegative deletion weights, the minimum cost of decreasing \(\gamma_{\rm st}\) is computable in \(O(n^8)\) arithmetic operations with \(O(n^5)\) stored cost values and constant-size backpointers. The dependence on binary-encoded weights is polynomial in their input bit length; the algorithm does not enumerate weight budgets.
+4. Writing \(g=\gamma_{\rm st}(G)\), **full weighted stability**, allowing either an increase or a decrease, is computable by retaining entire capped profiles. For fixed \(g\), safe bounds are \(O_g(n^{2g+6})\) arithmetic operations and \(O_g(n^{g+3})\) stored cost/profile/backpointer words. Thus this is an XP algorithm parameterized by the original strong-domination number, not an FPT claim.
+5. The same whole-profile XP algorithm counts the changing deletion sets of every cardinality, in either direction, and counts all minimum-cost changing deletion sets for nonnegative weights. These counting extensions have the same arithmetic-operation bound; counts use at most \(n+1\) bits.
 
 The polynomial algorithm in item 2 alone does not compute upward or full stability. Section 6 gives a concrete failure of pointwise maximization. Item 4 avoids that failure by preserving the dependence between every threshold value in a residual profile.
 
@@ -120,6 +121,60 @@ At a leaf, the profile is \((0,1)\). At each internal node, its size and minimum
 A node with \(m\) leaves needs \(O(m)\) work and storage for its profile. Summing over the \(O(n)\) nodes of a binary cotree gives \(O(n^2)\) time and space; the root value at threshold \(n\) is \(\gamma_{\rm st}(G)\).
 
 A cotree may also be constructed in polynomial time from a cograph by recursively separating connected components, or, for a connected nontrivial subgraph, the components of its complement. This preprocessing is below the later \(O(n^6)\) bound.
+
+### Simultaneous nested witnesses for all thresholds
+
+**Corollary.** Every cograph \(F\) has an ordered minimum strong dominating set
+\[
+D_F=(d_1,\ldots,d_{\gamma_{\rm st}(F)})
+\]
+such that, for every integer threshold \(t\), the prefix
+\[
+\{d_1,\ldots,d_{\tau_F(t)}\}
+\]
+is an optimal threshold-dominating set for \(F\). Empty prefixes are allowed.
+
+**Proof.** Induct on a binary cotree. The empty graph and a single vertex are immediate. Use the inductively chosen child orders in the following constructions.
+
+**Union.** For the \(j\)-th vertex of the order for \(A\), let
+\[
+\theta_A(j)=\min\{u:\tau_A(u)\ge j\}.
+\]
+Its first-needed threshold in \(A\sqcup B\) is \(\theta_A(j)+|B|\). Define the corresponding shifted thresholds for the order for \(B\). Merge the two orders in nondecreasing order of these shifted thresholds, preserving each child order when thresholds tie.
+
+At every parent threshold \(t\), the resulting prefix of length
+\[
+\tau_A(t-|B|)+\tau_B(t-|A|)
+\]
+consists exactly of the two child prefixes required at the shifted thresholds. Those prefixes dominate all targets in their respective components, and the union recurrence proves their total size optimal. At the final threshold the order contains both complete child minimum sets, so it is a minimum strong dominating set of the union.
+
+**Join with \(\delta_A<\delta_B\).** Put \(q=\tau_A(\delta_B)\), which is positive. Start with the first \(q\) vertices of the child order for \(A\). If \(\gamma_{\rm st}(A)>q\), append one minimum-deficiency vertex \(y\) of \(B\); otherwise append nothing.
+
+For \(t\le\delta_B\), the needed prefix is the optimal child-\(A\) prefix of length \(\tau_A(t)\le q\), and there are no \(B\)-targets. For \(t>\delta_B\), monotonicity and the join recurrence give
+\[
+\tau_{A\vee B}(t)=
+\begin{cases}
+q,&\tau_A(t)=q,\\
+q+1,&\tau_A(t)>q.
+\end{cases}
+\]
+In the first case, the first \(q\) vertices still form an optimal \(A\)-solution at threshold \(t\). They contain a minimum-deficiency \(A\)-vertex and therefore cover all \(B\)-targets. In the second case, the first \(q\) vertices cover all \(A\)-vertices of deficiency below \(\delta_B\); the appended \(y\) covers the remaining \(A\)-targets, and a minimum-deficiency vertex among those \(q\) selections covers all \(B\)-targets. The order has the final profile value as its length and all required prefixes are optimal. The opposite strict inequality is symmetric.
+
+**Join with \(\delta_A=\delta_B=\delta\).** A child's interval on which its threshold value equals one is either empty or starts at \(\delta+1\); it need not be nonempty. Extend child profiles by threshold clamping, put \(N=|A|+|B|\), and define
+\[
+e_A=\max\{t\in\{\delta,\ldots,N\}:\tau_A(t)\le1\},
+\]
+with \(e_B\) defined similarly. Thus an empty singleton interval has endpoint \(\delta\), and a singleton solution valid through every parent threshold has endpoint \(N\).
+
+Assume \(e_A\ge e_B\). If \(e_A>\delta\), let \(x\) be the first vertex in the nested order for \(A\). It is a minimum-deficiency vertex by the lemma, since its singleton is optimal on the nonempty interval \(\delta<t\le e_A\). On that interval, \(x\) covers all \(A\)-targets internally and all \(B\)-targets across the join. The parent profile equals one there.
+
+If \(e_A=N\), the single vertex \(x\) is the whole required order. Otherwise append a minimum-deficiency vertex \(y\) of \(B\). For \(t>e_A\), both child profiles are at least two, so the parent profile is exactly two; the pair \(x,y\) dominates the entire join.
+
+Finally, if \(e_A=e_B=\delta\), both singleton intervals are empty. Select one minimum-deficiency vertex from each child, in either order. The parent profile is zero through \(\delta\) and two thereafter, so the empty prefix and the full pair are precisely the prefixes required. This handles children whose profiles jump directly from zero to a value larger than one.
+
+The constructions cover every cotree operation and prove the corollary. \(\square\)
+
+Together with the computed profiles, these orders can be built within the same \(O(n^2)\) time bound by linear merges and truncations at each node. The result concerns simultaneous witnesses inside one fixed cograph. It does **not** make pointwise maxima over different residual graphs consistent; the obstruction in Section 6 remains unchanged. This is an analytic corollary, not an additional claim about what the finite checker implements.
 
 ## 3. Polynomial minimization over all induced residuals
 
@@ -318,7 +373,7 @@ The cheapest weighted downward deletion is
 \]
 with the empty residual included.
 
-There are \(O(n^4)\) entries per node and \(O(n^5)\) overall. A node combines \(O(n^4)\) child structural pairs, \(O(n^2)\) threshold/budget pairs, and at most \(O(n)\) union budget splits. Hence \(O(n^8)\) total arithmetic operations and \(O(n^5)\) space are safe. For binary-encoded integer weights, finite costs never exceed the sum of all weights, so exact arithmetic has polynomial bit complexity. Rational weights can likewise be handled with exact polynomial-bit arithmetic.
+There are \(O(n^4)\) entries per node and \(O(n^5)\) overall. A node combines \(O(n^4)\) child structural pairs, \(O(n^2)\) threshold/budget pairs, and at most \(O(n)\) union budget splits. Hence \(O(n^8)\) total arithmetic operations and \(O(n^5)\) stored cost values with constant-size backpointers are safe. For binary-encoded integer weights, finite costs never exceed the sum of all weights, so exact arithmetic has polynomial bit complexity. Rational weights can likewise be handled with exact polynomial-bit arithmetic.
 
 ## 6. Why pointwise maxima do not compute upward stability
 
@@ -415,13 +470,88 @@ Values below \(g\) survive the cap unchanged; every value above \(g\) becomes \(
 
 ### Complexity and parameter statement
 
-For fixed \(g\), there are \(O_g(n^{g+2})\) states per node. Pairing child states and evaluating each resulting profile at \(O(n)\) thresholds gives \(O_g(n^{2g+5})\) work per node and \(O_g(n^{2g+6})\) total work.
+For fixed \(g\), there are \(O_g(n^{g+2})\) states per node. Pairing child states and evaluating each resulting profile at \(O(n)\) thresholds gives \(O_g(n^{2g+5})\) arithmetic operations per node and \(O_g(n^{2g+6})\) arithmetic operations in total.
 
-Profiles can be stored by their \(K=g+1\) level-entry positions rather than dense arrays. Indexing by order and these positions gives \(O_g(n^{g+3})\) space over the tree, with constant-size witness backpointers. The subscript on \(O_g\) allows factors depending only on \(g\), including the cost of manipulating its \(g+1\) entry positions. Straight direct indexing over candidate encodings suffices; a probabilistic dictionary assumption is unnecessary.
+Profiles can be stored by their \(K=g+1\) level-entry positions rather than dense arrays. Indexing by order and these positions gives \(O_g(n^{g+3})\) stored cost/profile/backpointer words over the tree, with constant-size witness backpointers. The subscript on \(O_g\) allows factors depending only on \(g\), including the cost of manipulating its \(g+1\) entry positions. Straight direct indexing over candidate encodings suffices; a probabilistic dictionary assumption is unnecessary.
+
+These are arithmetic-operation and stored-word bounds, not unit-bit running-time or memory claims for arbitrarily encoded weights. For binary integer weights, a finite cost is at most the sum of the input weights and therefore uses polynomially many input bits. The state indices and backpointers also have polynomial bit length. Exact rational weights have the same polynomial-bit property. Accounting for the corresponding arithmetic and storage costs preserves polynomial dependence on encoded-weight length and the stated XP classification.
 
 Thus full stability is polynomial on the class of cographs with bounded original strong-domination number, without requiring bounded neighborhood diversity or bounded cotree width. The exponent depends on \(g\), so this is **XP in \(g\)**. It does not prove FPT in \(g\), and it does not yield a polynomial-time full-stability algorithm when \(g\) is unrestricted.
 
-## 8. Exact finite checks and implementation scope
+## 8. Exact counting of changing deletion sets
+
+The whole-profile dynamic program also gives an exact counting corollary without altering its state space. This requires whole profiles, as in Section 7; it does not follow from the pointwise minimum table.
+
+### Multiplicities of retained subsets
+
+For every node, retained order, and attainable entire capped profile, let
+\[
+M_v(r,p)
+=
+\#\{U\subseteq V(G_v):|U|=r,\ p_{G_v[U]}=p\}.
+\]
+The leaf's empty and retained-singleton states each have multiplicity one. For every pair of child states, compute its parent order and capped profile by the exact recurrence, and add
+\[
+M_A(r_A,p_A)\,M_B(r_B,p_B)
+\]
+to that parent state's multiplicity.
+
+This does not count a retained set more than once. For a fixed cotree node, every retained vertex set \(U\) has the unique decomposition
+\[
+U=(U\cap V(G_A))\sqcup(U\cap V(G_B)).
+\]
+Each child subset belongs to exactly one child order/profile state. Conversely, every pair of child subsets counted by a transition gives a distinct parent subset. Products therefore count choices across the two children, and sums over transitions count disjoint families. Induction proves the formula.
+
+### Exact deletion polynomials
+
+For the original graph with \(g=\gamma_{\rm st}(G)\), define
+\[
+P_G^\ne(z)
+=
+\sum_{\substack{S\subseteq V(G)\\
+\gamma_{\rm st}(G-S)\ne g}}z^{|S|}.
+\]
+At the root it is exactly
+\[
+\boxed{
+P_G^\ne(z)=
+\sum_{\substack{(r,p)\\p(r)\ne g}}
+M_{\rm root}(r,p)\,z^{n-r}.
+}
+\]
+No polynomial is needed inside a DP state: the retained order already determines the exponent \(n-r\).
+
+Restricting the sum to \(p(r)<g\) gives the downward deletion polynomial \(P_G^-(z)\). Restricting it to \(p(r)=g+1\) gives the upward polynomial \(P_G^+(z)\). The cap at \(g+1\) loses no information needed to distinguish these directions.
+
+Whenever one of these polynomials is nonzero, its least positive exponent is the corresponding minimum deletion cardinality. The coefficient at that exponent counts **all minimum-cardinality deletion sets** producing the specified change. There is no constant term: deleting nothing leaves the original parameter equal to \(g\).
+
+For a nonempty original graph, \(P_G^\ne\) and \(P_G^-\) are nonzero because deleting all vertices changes \(g\ge1\) to zero. The upward polynomial can be zero; then no upward witness exists. For the empty original graph, all three polynomials are zero, the corresponding change minima are \(+\infty\), and the numbers of minimum changing deletion sets are zero.
+
+### Counts of minimum-cost deletions
+
+For nonnegative deletion weights, augment each whole-profile state by a pair
+\[
+(C_v(r,p),N_v(r,p)),
+\]
+where \(C_v\) is the cheapest deletion cost realizing that state and \(N_v\) counts all retained subsets attaining that cheapest cost. Leaf multiplicities are again one.
+
+For a child-state pair, the candidate cost is \(C_A+C_B\), and the candidate multiplicity is \(N_A N_B\). Replace the stored cost and multiplicity when the candidate cost is smaller; add the candidate multiplicity when the costs tie; discard the candidate when its cost is larger.
+
+This is exact because an optimal parent realization with a fixed child-state pair must use cheapest realizations of both child states: a cheaper replacement would preserve the parent profile and reduce its cost. Unique decomposition into child subsets again prevents double counting, including when distinct state pairs yield the same parent state.
+
+At the root, filter states by \(p(r)\ne g\), or by the chosen direction, find the smallest finite stored cost, and sum \(N_{\rm root}(r,p)\) over all qualifying states attaining that cost.
+
+**Zero weights require no exception to the recurrence.** A changing deletion can have optimum cost zero, and it must be counted. Do not search for the least strictly positive cost and do not exclude qualifying zero-cost states. The unchanged empty deletion remains excluded by the endpoint-profile condition, even though its cost is zero. If there is no qualifying state, return cost \(+\infty\) and count zero. In particular this is the result for every change direction on the empty original graph.
+
+### Counting complexity
+
+Only one multiplication and one addition or tie update are added to a child-pair transition. Root coefficient collection takes at most one addition per state. Thus the counting versions retain the \(O_g(n^{2g+6})\) arithmetic-operation bound and \(O_g(n^{g+3})\) stored-word bound.
+
+Every multiplicity counts subsets of a subtree, so it is at most \(2^{|V(G_v)|}\le2^n\). Root coefficients and the total number of minimum-cost changing sets are also at most \(2^n\). Hence every count uses at most \(n+1\) bits. Incorporating exact integer multiplication and addition gives a polynomial bit factor in \(n\), and weighted costs add only polynomial dependence on their encoded input length. The result remains XP in \(g\).
+
+The counting corollary is proved analytically above. The separate whole-profile reference in Section 10 implements it; the original downward checker in Section 9 has narrower scope.
+
+## 9. Exact finite checks and implementation scope
 
 The companion script `sims/cograph-threshold-stability-agent17.py` implements the unweighted minimum-profile recurrence with residual witnesses. Its independent oracle enumerates every selected set in every induced residual and tests the strong-domination coverage condition directly. The oracle does not use the cotree recurrence.
 
@@ -436,4 +566,15 @@ The fresh run covered:
 
 Every check passed. Empty residuals, feasibility, threshold saturation, and changes in minimum deficiency are included in these comparisons. The original full residual has a unique structural realization, so its entire ordinary threshold profile is also checked as part of the table comparison.
 
-The checker stores full bitmask witnesses for convenience on these small graphs; the asymptotic space proof uses constant-size backpointers. The weighted and entire-profile XP extensions are analytically proved here but are not implemented or numerically certified by this checker. The adjacent JSON report records the SHA-256 of the exact freshly executed source.
+The checker stores full bitmask witnesses for convenience on these small graphs; the asymptotic space proof uses constant-size backpointers. The nested-witness corollary and the weighted, entire-profile XP, and counting extensions are analytically proved here but are not implemented or numerically certified by this checker. The adjacent JSON report records the SHA-256 of the exact freshly executed source.
+
+
+## 10. Implemented full weighted profiles and exact counts
+
+The separate [whole-profile reference](../sims/cograph-profile-counting-agent17.py) implements Sections 7–8. Each state retains the entire capped profile, total residual multiplicity, minimum deletion cost, cheapest-cost multiplicity, and an actual retained-vertex witness. It supports nonnegative integer and rational deletion weights, including zero-cost optima.
+
+Its default cap is g+1. This suffices for full/downward/upward stability, all three change-by-deletion-cardinality polynomials, and counts of all minimum-cost changing sets. The optional `--exact-gamma-spectrum` mode computes the richer bivariate spectrum that distinguishes every exact residual domination number; that separate cap-n pass is **outside** the XP bound in the original g and is not enabled by default.
+
+Fresh exact checks pass on all 536 labeled cographs through five vertices and six deterministic samples at each order six, seven and eight: **554 graphs, 18,699 induced residuals, and 176,008 selected sets**. The oracle directly tests selected-set coverage without cotree recurrences. Every attainable root profile, its count, minimum cost, cheapest-cost count and actual witness is checked. Independently aggregated comparisons include 1,662 objective summaries and 1,662 change polynomials, 111 all-zero-weight cases, and an additional rational-weight case. The [checksum-bound report](../sims/cograph-profile-counting-agent17-checks.json) identifies the exact executed source, SHA-256 `00742a140f5bac25f364f4cbcb133e2a9d3d12d6267ce1c2b28ceec6d55c2954`.
+
+Reproduce with `python3 sims/cograph-profile-counting-agent17.py --selftest` from the problem directory. The reference stores dense profiles and bitmask witnesses for clarity; the compact storage bound in Section 7 uses breakpoint encodings and backpointers. The separate weighted **polynomial** downward table of Section 5 and the nested-order construction of Section 2 remain analytic components; this new reference implements the whole-profile XP route. Finite agreement is supporting evidence, not a replacement for the general proofs.
