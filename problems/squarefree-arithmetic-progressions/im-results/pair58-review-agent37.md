@@ -13,51 +13,51 @@ This is review A only. A second review by a different persistent identity and a 
 
 ## Original statement and source status
 
-Delépine, Ochem and Rosenfeld, [*Pairs of square-free arithmetic progressions in infinite words*](https://arxiv.org/abs/2605.29853), arXiv:2605.29853v1 (28 May 2026), §6, define (w\langle p\rangle=w_0w_pw_{2p}\cdots). Their Question 1 asks for infinite ternary square-free words whose two zero-residue subsequences are square-free. They state that every pair (p,q\leq20) is resolved except ((5,8)), explicitly leave that pair open, and conjecture it is negative. The present result concerns exactly that original residue-zero pair, not the distinct all-residue Question 34.
+Delépine, Ochem and Rosenfeld, [*Pairs of square-free arithmetic progressions in infinite words*](https://arxiv.org/abs/2605.29853), arXiv:2605.29853v1 (28 May 2026), §6, define the zero-residue decimation `w⟨p⟩ = w_0w_pw_{2p}…`. Their Question 1 asks for infinite ternary square-free words whose two zero-residue subsequences are square-free. They state that every pair with `p,q ≤ 20` is resolved except `(5,8)`, explicitly leave that pair open, and conjecture it is negative. The present result concerns exactly that original residue-zero pair, not the distinct all-residue Question 34.
 
 A bounded search on 30 November 2026 found no later arXiv version or public resolution of this exact case. This supports the source's open status but is not exhaustive priority certification.
 
 ## Independent proof reconstruction
 
-Write (D_p(x)=x_0x_px_{2p}\cdots) for a finite word (x). A word is valid when it, (D_5(x)), and (D_8(x)) are square-free.
+Write `D_p(x)=x_0x_px_{2p}…` for a finite word (x). A word is valid when it, (D_5(x)), and (D_8(x)) are square-free.
 
 ### 1. Exact 40-block graph is a necessary overapproximation
 
-Let (B) be the set of all valid words of length 40. Since (40=\operatorname{lcm}(5,8)), for any aligned concatenation of 40-letter blocks,
-[
-D_5(a_1\cdots a_m)=D_5(a_1)\cdots D_5(a_m),\qquad
-D_8(a_1\cdots a_m)=D_8(a_1)\cdots D_8(a_m).
-]
+Let `B` be the set of all valid words of length 40. Since `40 = lcm(5,8)`,  for any aligned concatenation of 40-letter blocks,
+```text
+D_5(a_1...a_m) = D_5(a_1)...D_5(a_m)
+D_8(a_1...a_m) = D_8(a_1)...D_8(a_m)
+```
 Generate (B) by extending prefixes one letter at a time and rejecting exactly when a newly completed square appears in the full prefix or either decimation. Prefix-heredity proves that this enumerates every member of (B).
 
-Make a directed graph with vertex set (B), and put (a\to b) precisely when (ab), (D_5(a)D_5(b)), and (D_8(a)D_8(b)) are all square-free. Every genuine valid word, split at positions (40i), gives a path in this graph. The converse is not asserted: squares spanning more than two full blocks are deliberately ignored, making the graph a safe overapproximation for upper bounds.
+Make a directed graph with vertex set `B`, and put `a → b` precisely when `ab`, `D_5(a)D_5(b)`, and `D_8(a)D_8(b)` are all square-free. Every genuine valid word, split at positions (40i), gives a path in this graph. The converse is not asserted: squares spanning more than two full blocks are deliberately ignored, making the graph a safe overapproximation for upper bounds.
 
 The independently regenerated graph has **2352 vertices and 21378 directed edges**. There are no self-loops, since (aa) contains a square.
 
 ### 2. Projection-pattern paths are enumerated exactly
 
-For a block (a), put (P(a)=(D_5(a),D_8(a))). There are **138** distinct patterns. For a fixed pattern sequence (t_1,\ldots,t_j), define its reachable endpoint set by
-[
-R_1=\{a\in B:P(a)=t_1\},\qquad
-R_{i+1}=\{b\in B:P(b)=t_{i+1},\ \exists a\in R_i\ (a\to b)\}.
-]
-Induction shows that (R_i) is exactly the set of possible final blocks of graph paths with the prescribed pattern prefix. Keeping the union of endpoints loses no information needed for future transitions, because the next step depends only on the current endpoint and the next pattern.
+For a block `a`, put `P(a)=(D_5(a),D_8(a))`. There are **138** distinct patterns. For a fixed pattern sequence `t_1,...,t_j`,  define its reachable endpoint set by
+```text
+R_1 = {a in B : P(a)=t_1}
+R_(i+1) = {b in B : P(b)=t_(i+1) and some a in R_i has a -> b}
+```
+Induction shows that `R_i` is exactly the set of possible final blocks of graph paths with the prescribed pattern prefix. Keeping the union of endpoints loses no information needed for future transitions, because the next step depends only on the current endpoint and the next pattern.
 
-Every valid step-5 decimation begins with two distinct letters. A single global permutation of the ternary alphabet sends these letters to (01), and preserves all three square-free conditions. Thus it suffices to start with patterns whose step-5 projection begins (01).
+Every valid step-5 decimation begins with two distinct letters. A single global permutation of the ternary alphabet sends these letters to `01`,  and preserves all three square-free conditions. Thus it suffices to start with patterns whose step-5 projection begins (01).
 
 The independent depth-first enumeration checks square-freeness of both concatenated projection streams after every appended pattern and updates the exact endpoint set. It visits **246871 normalized pattern prefixes**, reaches maximum depth **88**, has **18** paths at that depth, and has **no path of depth 89**. Any valid word with at least 89 complete aligned blocks would induce one of these forbidden depth-89 paths. Hence it has at most 88 complete blocks.
 
 ### 3. Exact tail upper bound
 
-A word with at most 87 complete blocks has length at most (87\cdot40+39=3519). Consider a word with 88 complete blocks, hence a prefix of length 3520 and a tail of at most 39 letters. Its block-pattern path must be one of the 18 deepest paths, and its last block must lie in that path's exact reachable endpoint set.
+A word with at most 87 complete blocks has length at most `87*40+39=3519`. Consider a word with 88 complete blocks, hence a prefix of length 3520 and a tail of at most 39 letters. Its block-pattern path must be one of the 18 deepest paths, and its last block must lie in that path's exact reachable endpoint set.
 
 For each such path and each reachable last block, enumerate every tail subject only to these necessary conditions:
 
 1. the last 40-letter block followed by the tail is square-free (this is weaker than checking the entire word);
-2. the complete step-5 projection, including tail letters at offsets (k\equiv0\pmod5), is square-free;
-3. the complete step-8 projection, including tail letters at offsets (k\equiv0\pmod8), is square-free.
+2. the complete step-5 projection, including tail letters at offsets `k mod 5 = 0`, is square-free;
+3. the complete step-8 projection, including tail letters at offsets `k mod 8 = 0`, is square-free.
 
-The first tail position follows the 3520-letter prefix, and (3520) is divisible by both 5 and 8, so these residue tests are correctly aligned. The independent enumeration finds maximum tail length **16**, attained by **six** candidates. Since the search relaxes the full-word condition, it can only admit extra tails; its maximum is therefore a valid upper bound. Every valid word has length at most 3536.
+The first tail position follows the 3520-letter prefix, and `3520` is divisible by both 5 and 8, so these residue tests are correctly aligned. The independent enumeration finds maximum tail length **16**, attained by **six** candidates. Since the search relaxes the full-word condition, it can only admit extra tails; its maximum is therefore a valid upper bound. Every valid word has length at most 3536.
 
 ### 4. Matching lower-bound witness
 
