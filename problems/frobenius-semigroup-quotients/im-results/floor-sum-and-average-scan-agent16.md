@@ -56,6 +56,49 @@ Apply this to the translate ri+j=r^2-r-1 mod p and the real point (3R,R). The re
 
 2. For odd prime p, among r=1,...,p-2 the maximum I is exactly (p-1)/2. The set {0,r,r+1} consists of three distinct residues; by iterated Cauchy-Davenport, its k-fold sumset has at least min(p,2k+1) elements. At k=(p-1)/2 every target residue, including r^2-r-1, is attained. Such a sum consists of i<=k nonzero summands of which j<=i are r+1, giving ir+j. Conversely for r=1 the target is -1 mod p; for i<(p-1)/2, the range [i,2i] contains no integer congruent to p-1. At i=(p-1)/2 choose j=i. The two omitted residues r=0,p-1 have I=p-1 by direct substitution.
 
+## Theorem 3: sharp heavy-tail order and all positive moments
+
+There exist absolute constants c0,c1>0 such that, for all sufficiently large primes p and real sqrt(p)<=t<=c0 p,
+
+    #{r:I(r)>t} >= c1 p^2/t^2.
+
+Together with Theorem 2 this determines the tail order on that entire range. In particular, for each fixed real s>0,
+
+    E[I^s] = Theta_s(p^(s/2))       if 0<s<2,
+             Theta(p log p)        if s=2,
+             Theta_s(p^(s-1))      if s>2.
+
+The estimates are uniform over primes; no unproved equidistribution assumption is needed.
+
+Proof. Put L=floor(p/(32t)); by taking c0 sufficiently small, L is larger than an arbitrary fixed absolute threshold, and t>=sqrt(p) ensures L<=sqrt(p)/32. We construct Omega(L^2) distinct residues r with no admissible i<=t.
+
+Choose odd q in [L/2,L], with q=1 mod 210 and phi(q)>=3q/4. There are Omega(L) such q for all large L. Indeed, the number B of q in this progression in the interval is L/420+O(1). For a prime ell>7 the number divisible by ell is at most B/ell+1, by the Chinese remainder theorem, or directly by stepping through the progression. Consequently the average of sum_{ell prime, ell|q} 1/ell over these B q is at most
+
+    sum_{n>=11} 1/n^2 + (1/B) sum_{n<=L} 1/n < 1/10 + o(1).
+
+(The first sum is at most integral_10^infty x^(-2) dx=1/10, with strict inequality.) By Markov's inequality at least a fixed positive fraction have the sum <=1/4. For those q, phi(q)/q=product_{ell|q}(1-1/ell)>=1-sum_{ell|q}1/ell>=3/4.
+
+For each such q there are Omega(q) integers s in [1,q-1] with gcd(s,q)=1 and
+
+    q/4 <= K <= 3q/4,    K=(-p^{-1} s^2) mod q in [0,q-1].
+
+Here the inverse exists because q<p and p is prime. To establish the claimed count uniformly, let A be the integer interval [q/4,3q/4] in Z/qZ and c=-p^{-1} mod q. For nonzero frequency k define S(k)=sum_{s mod q} exp(2 pi i k c s^2/q). Since q is odd, the substitution (x,y)->(x-y,x+y) is bijective modulo q. Expanding |S(k)|^2 and summing one variable therefore gives exactly q*gcd(k,q). The discrete Fourier coefficients of 1_A satisfy |hat(1_A)(k)|/q <= C/min(k,q-k) by the geometric progression formula. Fourier inversion gives the number of all s with c s^2 in A as
+
+    |A| + O(sqrt(q) sum_{k=1}^{floor(q/2)} sqrt(gcd(k,q))/k)
+    = |A| + O(sqrt(q) tau(q) log(q+1)).
+
+For the last bound, replace sqrt(gcd(k,q)) by sum_{d|q,d|k} sqrt(d) and sum k in each progression: the resulting bound is (1+log q) sum_{d|q} d^(-1/2) <= (1+log q) tau(q). The elementary divisor bound tau(q)=O(q^(1/4)) follows by bounding e+1<=ell^(e/4) for prime ell>=16 and absorbing the finitely many smaller primes into an absolute constant. Thus the error is o(q) uniformly in p. Since at most q/4 residues s are nonunits, at least q/4-o(q)>=q/8 choices are units for all sufficiently large q.
+
+For every chosen coprime (s,q), set r=s q^{-1} mod p and C=(q(r^2-r-1)) mod p in [0,p-1]. Define E=s^2-qs-q^2, so -5q^2/4<=E<=-q^2. The chosen K satisfies E+Kp=0 mod q. As q<=sqrt(p)/32, for all large p the integer C'=(E+Kp)/q lies in [p/8,3p/4]. Moreover q C'=E mod p=q^2(r^2-r-1) mod p, so C'=C. But for 0<=j<=i<=t,
+
+    q(ri+j) = si+qj mod p,
+
+and the integer on the right lies in [0,2qt] subset [0,p/16]. It cannot equal C modulo p. Hence no admissible pair exists up to t, and I(r)>t.
+
+The residues from distinct reduced fractions s/q are distinct: equality modulo p gives p|(sq'-s'q), whose absolute value is less than L^2<p, so the fractions coincide over the rationals and their reduced positive denominators agree. There are Omega(L) good denominators and Omega(q)=Omega(L) good numerators for each. Since L is within an absolute constant factor of p/t, this proves the sharp lower tail.
+
+For the moment assertions use E[I^s]=integral_0^infty s t^(s-1) Pr(I>t) dt and I<=p-1. Theorem 2 bounds the probability by min(1,289p/t^2). Splitting at sqrt(p) yields the three claimed upper orders. For s<2, the new lower tail at sqrt(p) gives Omega_s(p^(s/2)); for s=2 integration from sqrt(p) to c0 p gives Omega(p log p); for s>2 even r=0 alone has probability 1/p and I=p-1, giving Omega_s(p^(s-1)). QED.
+
 ## Next obligations
 
-Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The new scan-order result does not establish the limiting distribution or exact leading constant; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
+Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The sharp tail and moment-order results do not establish the limiting distribution or exact leading constants; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
