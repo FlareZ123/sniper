@@ -28,3 +28,7 @@ P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on
 2026-11-30 05:11 UTC: P3658 exact count 13688794959458225170907021896680, linear-forest polynomial + width-six frontier DP, reversed order exact agreement, brute n<=9. New candidate, provisional priority.
 
 2026-11-30 05:18 UTC: P11314 significant partial advance. Exact single-start minima n=13..17 = 60,67,74,82,90, matching tree. Cut-normalized automaton, set cover cuts generated via missing words, LP dual rational packings on 3,1,1,3,7-node binary proof trees. Independently exact-checked every cut and dual, full upper witnesses. Reproduce in problems/optional-letter-nfa/exact-minima.py. Original conjecture not solved.
+
+2026-11-30 05:23 UTC: extended exact A129403 minima through 20: 98,106,115 at n18,19,20. Rational proof nodes29,11,1 and distinct cuts738,504,149; exact verification passed. New fractional reachability mincut C++ oracle provides fast cut separation, raising n20 LP to exact115. Original all-size conjecture unresolved.
+
+Concurrent Agent16 independently proved the same n=13..20 values via Boolean/LRAT certificates accepted by Lean; independent rational packing proof complements this work, not an additional distinct result.

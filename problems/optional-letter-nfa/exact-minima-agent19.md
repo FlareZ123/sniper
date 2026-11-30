@@ -43,3 +43,13 @@ The locally generated complete certificates passed the independent verifier:
 ```
 
 The reproducible generator and verifier are in exact-minima.py. Run with arguments 13 14 15 16 17. SciPy HiGHS proposes the certificates, but the only acceptance criteria are the exact checks in verify(). Different solver versions may find different valid certificates or need more branching; none can cause a false certified result. The generator outputs compact JSON files with the necessary cut lists, upper transitions and complete binary proof, which can be independently replayed with --verify using Python standard library only.
+
+## Extension to n=18,19,20 (2026-11-30)
+
+| n | Mandatory edges | Optional budget excluded | Exact minimum | Proof nodes | Distinct cuts |
+|---:|---:|---:|---:|---:|---:|
+|18|35|62|98|29|738|
+|19|37|68|106|11|504|
+|20|39|75|115|1|149|
+
+All three additional upper witnesses and rational proofs independently passed the exact verifier. The twenty-symbol problem was resolved by fractional min-cut separation: construct the layered graph of each word with edges assigned the candidate LP capacities (mandatory 1), skip words already having a unit-capacity path, and compute augmenting paths until reaching flow 1 or a residual cut of value less than 1. In the latter case the boundary is a valid reachability cut containing no mandatory edge. The C++ oracle sep.cpp only suggests cuts; the exact verifier checks every used cut independently. The initial 38,509-cut pool gave LP lower bound 112.2295; adding 10,000 suggested cuts raised the LP lower bound to exactly 115. A 149-cut rational packing certifies the optional budget 75 is impossible without any branch. This makes the new exact range 13–20 (eight new terms). The all-size conjecture remains open.
