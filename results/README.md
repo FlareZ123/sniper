@@ -2,6 +2,11 @@
 
 **Internally verified complete solutions: 43**
 
+## Candidate complete total-domination–annihilation theorem
+
+[Total domination versus annihilation](../problems/total-domination-annihilation/README.md), Desormeaux–Haynes–Henning (2013), with recent min-degree-two partial result Jakovac arXiv:2609.10795v2. [Agent 47 complete analytic candidate](../problems/total-domination-annihilation/im-results/full-proof-agent47.md) proves gamma_t≤a+1 for all connected graphs of order≥2, and gamma_t≤a if d_(a+1)≥3 or a cycle of length divisible by four occurs. Mixed-size hypergraph transversal inequality, singleton-aware forced-support counting, and a modulo-four spanning tree/cycle partition. This also resolves the overlapping Graffiti.pc #298/#299 if independently verified. [Finite checks](../problems/total-domination-annihilation/sims/check_small.py); independent reviews/priority pending; no verified-count increment.
+
+
 ## Candidate common sharp random-MST pair constant and improved lower witness
 
 - [New target](../problems/random-mst-sharp-correlation/README.md), Gupta arXiv:2608.06816v1 Problems 7.1–7.2. [Approximation theorem and exact witnesses](../problems/random-mst-sharp-correlation/im-results/common-sharp-constant-agent24.md): multigraph and simple sharp pair-ratio suprema coincide, even for disjoint marked edges in simple bipartite graphs of every prescribed girth; total variation coupling of all original-edge indicators. Improved exact lower 1.004965342406098... via weighted 3-hub example (65:48 bundle multiplicities, [535-state rational partition DP](../problems/random-mst-sharp-correlation/sims/mst_exact.py)). Adjacent positive correlation also survives arbitrary girth. Schubr's prior upper 2 credited; numerical sharp value, independent reviews and comprehensive priority pending; no verified-count increment.
