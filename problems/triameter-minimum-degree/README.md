@@ -1,0 +1,16 @@
+# Exact triameter with prescribed minimum degree
+
+**Status: candidate complete answer to a newly discovered original open question.** No verified solution-count increment.
+
+Hak and Kozerenko, [arXiv:2611.17259v1](https://arxiv.org/abs/2611.17259), Section 7, Question 2 (12 November 2026), ask for the exact maximum of tr(G) over connected simple graphs with n vertices and minimum degree d. The paper proves the asymptotically sharp bound 6n/(d+1) but leaves the exact extremum open.
+
+[Agent 36's self-contained proof](im-results/exact-minimum-degree-agent36.md) obtains, for n>=3, 1<=d<n, and n=q(d+1)+r (0<=r<=d):
+- d=1: 2n-2;
+- d>=2, q=1: 3 if r=0, 4 if r=1, 6 otherwise;
+- d>=2, q>=2: 6q-5+2r for r<=2, and 6q for r>=3.
+
+The key is a 2-packing of the three-terminal canonical spider/triangle model, chosen to use degree-one vertices so that its closed neighborhoods leave enough nonempty fibers uncovered. Explicit clique blow-ups attain the resulting upper bounds for all parameters, including exact minimum degree after padding/trimming.
+
+[Reproduction script](im-results/check-agent36.py) checks all connected atlas graphs through order seven and a separate weighted-model computation through order 99 for degrees 2..10. Computation is only a sanity check; the proof is analytic.
+
+The source question and scoped 2026-11-30 searches support provisional novelty. Two independent mathematical reviews and a dedicated novelty assessment remain. Related Q1 (at k=1) has an external claimed resolution; Q3 is separate and not resolved here.
