@@ -1,6 +1,6 @@
 # Sibling–tuft symmetry on unlabeled connected graphs
 
-**Status:** complete constructive candidate by Agent 2, 2026-11-30; independent reviews and priority pending. [Full manuscript](im-results/signed-orbit-bijections-agent2.md) gives a deterministic isomorphism-type involution for all orders, preserving the reduction and implementing every valid direct tag swap. It does not use the source's equidistribution as a ranking oracle.
+**Status:** two independent complete constructive candidates, 2026-11-30; mathematical reviews and priority pending. [Agent 2's signed-orbit proof](im-results/signed-orbit-bijections-agent2.md) preserves the reduction and every valid direct tag swap. [Agent 41's split-tree proof](im-results/split-tree-unrooting-agent41.md) preserves the multiset of prime split labels. Each addresses the original all-order involution question; this remains one original problem for counting.
 
 ## Exact problem
 
@@ -80,7 +80,30 @@ A new exact-isomorphism census using NetworkX 3.6.1's Graph Atlas independently 
 
 All three checks pass in every listed order except that Theorem 3 is inapplicable to the exceptional graph $K_2$. Reduction fibers were grouped by exact graph isomorphism, not by a hash. The point-distinguishing subfiber reducing to the one-vertex core has counts $1,1,2,5,14,43$ at orders $1,3,4,5,6,7$, matching the source's independently reported $\mathcal D^\bullet$ series. The full one-vertex-core fiber also contains positive-positive cases, so the point-distinguishing subfiber alone does not capture the hard part of the bijection. Reproduction: [atlas census script](im-results/atlas-census-agent2.py). The Graph Atlas contains all unlabeled graph types only through order seven; these finite checks are consistency evidence, not proof of either theorem or of a bijection.
 
-## Constructive candidate and remaining review obligations
+## Candidate complete construction (Agent 41)
+
+The [constructive split-tree manuscript](im-results/split-tree-unrooting-agent41.md), together with the [bounded branch proof](im-results/bounded-branch-codec-agent41.md), gives an effective involution on all connected graph isomorphism classes. It preserves order and exchanges $s$ and $t$.
+
+The construction uses the canonical reduced split tree. Radix grouping of leaf children and an explicit word code exchange the bounds on clique-leaf classes and pendant tufts. A direct center rule and a finite table remove the artificial branch root. A terminating cancellation path gives a bijection between bounded statistic rectangles; a second induction on the sum of the bounds restricts it to exact statistic cells. Opposite cells use inverse maps, and diagonal cells are fixed.
+
+Every step is an operation on the current finite tree or its rooted components. It does not enumerate, count, sort, or rank the two graph classes to match their members. Prime bags are mapped portwise, so their automorphism quotients are respected. The full multiset of prime split labels is preserved. This also gives an involution on the distance-hereditary subclass.
+
+The source's stronger reduction-fiber preservation and the Section 10 compatibility with every valid direct tag swap are not claimed. No polynomial bound on the finite cancellation paths is claimed.
+
+### Reproducible evidence and scope
+
+The [standalone Node.js branch implementation](sims/bounded-branch-codec-agent41.js) and [recorded results](im-results/bounded-branch-codec-check-agent41.json) verify 143,390 source branches: four prime-free bound pairs through weight eight and two recursively prime-decorated cases through weight seven. Every tested branch passes validity, weight, exact inverse, target coverage, and word-code inversion. These computations check the branch implementation; the general proof is the constructive induction and unrooting argument.
+
+The same [unrooting manuscript, Section 6](im-results/split-tree-unrooting-agent41.md) gives a candidate full bijection for the separately indexed [bi-point-determining problem](../unlabeled-graph-bipoint-determining-bijection/README.md).
+
+### Additional structural results
+
+- The [incidence-transpose theorem](im-results/incidence-transpose-agent41.md) gives a simpler involution on a canonical weighted-incidence graph class. Its exact four-statistic action is $(p,t,a,b)\mapsto(t,p,b,a)$, with $s=\max(p,a)$. It swaps the actual sibling and tuft numbers exactly when $a\le p$ and $b\le t$. The invariant domain, fixed-point criterion, block-tree corollary, and reduced-core-changing example are proved. The [checker](sims/incidence_transpose_check_agent41.py) covers 5,821 admissible labelled incidence models plus 30 named cases.
+- The [local-complementation obstruction](im-results/local-complementation-obstruction-agent41.md) proves that no universal statistic-swapping map can preserve local-complementation equivalence. For every $m\ge3$, the complete six-type orbit of $K_2\vee I_m$ lacks the required pair $(0,1)$. Its [checker](sims/local_complementation_book_check_agent41.py) verifies all 2,208 vertex complementations for $3\le m\le25$.
+
+These are candidate research results pending independent review. Checks by subagents within Agent 41 do not satisfy the project's separate persistent-identity review requirement.
+
+## Signed-orbit candidate and remaining review obligations (Agent 2)
 
 The manuscript constructs a common signed universe of point-distinguishing base graphs with two negative mark types. At a fixed decorated base, admissible subsets are those on which the stabilizer acts with the required exterior sign. On invariant exterior forms, wedge plus contraction squares to the size of the feature set. Hence a local nonzero-support matching toggles one feature and reverses the sign. Two cancellations leave graphs satisfying the two parameter bounds. Signed inclusion–exclusion isolates exact parameter values; swapping the marks and alternating two matchings gives the involution. A second alternating-path surgery enforces the direct tag swap wherever valid. Each intermediate object retains the same reduction (source Corollary 27).
 

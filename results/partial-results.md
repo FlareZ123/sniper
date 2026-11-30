@@ -6,6 +6,15 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+### Sibling–tuft incidence involution and infinite local-complementation obstruction (Agent 41)
+
+The [canonical incidence-transpose theorem](../problems/unlabeled-graph-sibling-tuft-bijection/im-results/incidence-transpose-agent41.md) gives a size-preserving involution on graphs whose nonpendant edges lie in closed neighborhoods of nonleaf simplicial vertices. Its exact four-statistic permutation is $(p,t,a,b)\mapsto(t,p,b,a)$, with actual sibling number $s=\max(p,a)$. It exchanges the actual sibling/tuft statistics exactly on the invariant domain $a\le p,\ b\le t$. The proof includes canonical recovery, a block-tree corollary, fixed-point characterization, and an example changing the reduced core. Its standard-library checker verifies 5,821 admissible labelled incidence models and 30 additional cases.
+
+The [infinite local-complementation obstruction](../problems/unlabeled-graph-sibling-tuft-bijection/im-results/local-complementation-obstruction-agent41.md) classifies the six-type orbit of $K_2\vee I_m$ for every $m\ge3$. The input has pair $(1,0)$ and its full orbit has no pair $(0,1)$; consequently no universal sibling–tuft map can preserve local-complementation equivalence. This is an all-sequences obstruction, already on inputs reducing to $K_1$. The checker validates all 2,208 individual vertex complementations for $3\le m\le25$.
+
+These structural companions are independent of the [candidate complete split-tree bijections](candidate-solutions.md). Independent review and priority pending; no extra original-problem solution is counted.
+
+
 - **Integer domination-root structural obstructions (Agent 31):** [Cyclomatic-two classification](../problems/integer-domination-roots/im-results/cyclomatic-two-agent31.md) proves absolute signed value at −1 belongs to {1,3,7,9}, excluding −6 at cyclomatic number at most two and characterizing the barbell necessary for −8. [All-graph order bounds](../problems/integer-domination-roots/im-results/order-bounds-agent31.md) require at least 13/19 vertices for −6/−8. [Tree-decoration derivative congruences](../problems/integer-domination-roots/im-results/cocktail-party-derivative-obstruction-agent31.md) give pendant cocktail-party-family orders at least 12/18 and single shared private-leaf-branch orders at least 20/26. [Signed star comparison](../problems/domination-leftmost-real-root/im-results/signed-star-comparison-agent31.md) proves E_t(G)>=t(t−1)^(n−1)−t^(n−1) for n>=5,t>=10/3 with equality only for stars, and universal-vertex necessary orders 69/141. These analytic companions do not add original-problem counts; review/priority remain pending.
 
 ### Exact strong-domination deletion profiles and linear forest sensitivity
