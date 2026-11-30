@@ -25,7 +25,7 @@ The C(10,4), C(11,4), C(12,4) and C(13,4) cases do not depend on the candidate g
 
 - [C(17,4): candidate exact diameter 128](im-results/c17-exact-diameter-agent6.md). Rounded integer cochain, 44 exact chain-count patterns, and mandatory precedence cycles exclude every 127-step path; fan upper 128. Review and novelty pending.
 
-- [C(18,4): diameter bracket 150–151](im-results/c18-lower150-agent6.md). Integer cochain lower 150, fan upper 151; exact decision pending.
+- [C(18,4): candidate exact diameter 151](im-results/c18-exact-diameter-agent6.md). Integer cochain, exact rank1535 chain-count system, and 128 cyclic precedence patterns exclude 150-step paths; fan upper 151. Review and novelty pending.
 
 ## General even-dimensional theorem
 
