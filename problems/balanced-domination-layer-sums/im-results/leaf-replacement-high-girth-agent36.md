@@ -163,6 +163,6 @@ For every prescribed fixed girth g, choose L=6r+1 with 4L>=g. There are connecte
 
 An estimator using only these common aggregate data has absolute error at least k=n/(106L-20) on one member. This is linear information loss even under minimum degree two and any fixed girth restriction. It is a companion strengthening of the original aggregate-data counterexample, not an additional original-problem count.
 
-The same leaf replacement, combined with the separate subcubic hardness reduction and safe stretching of incidence edges, removes leaves from the NP-hardness examples while preserving their 0/2 optimum promise and exact BDF count correspondence.
+The same leaf replacement, combined with the [subcubic hardness reduction](../../balanced-domination-complexity/im-results/subcubic-high-girth-counting-agent36.md) and safe stretching of incidence edges, removes leaves from the NP-hardness examples while preserving their 0/2 optimum promise and exact BDF count correspondence. Section 6.1 of that proof supplies the complete minimum-degree-two composition.
 
 [Exact standard-library certificate](../sims/verify-leaf-replacement-agent36.py) verifies the gadget, finite stretched gadgets, the enhanced base counts, safe edge sums and orbit-family extensions without large global row reduction.

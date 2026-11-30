@@ -95,7 +95,7 @@ Each map has 81 distinct values on {-1,0,1}^4. Their entire residue-set intersec
 | 116 | (-1,-1,-1,-1) | (-1,-1,-1,-1) |
 | 860 | (1,1,1,1) | (1,1,1,1) |
 
-The [standalone standard-library checker](../sims/recovery-agent36-cubic-check.py) constructs both complete residue maps, verifies their injectivity and intersection, and separately checks all 3^8=6561 external tuples. It computes the determinant by fraction-free integer elimination and checks every entry of MR=-976J. Thus the certificate uses exact integer arithmetic throughout, with no tolerance, heuristic search, optimizer, external solver or unverified inverse.
+The [standalone standard-library checker](../sims/verify-cubic-regularization-agent36.py) constructs both complete residue maps, verifies their injectivity and intersection, and separately checks all 3^8=6561 external tuples. It computes the determinant by fraction-free integer elimination and checks every entry of MR=-976J. Thus the certificate uses exact integer arithmetic throughout, with no tolerance, heuristic search, optimizer, external solver or unverified inverse.
 
 Equation (1) forces beta=x(1,...,1). Direct substitution gives Mq=-J(1,...,1), with q zero on the ports. Nonsingularity makes xq unique. This proves the synchronization lemma.
 
@@ -160,14 +160,14 @@ Every output BDF restricts to an ordered eight-tuple (f_0,...,f_7) of source BDF
 
 If restriction to D(G) is injective, every N_b is zero or one. All eight functions must coincide, so the extension map is a bijection. It preserves zero/nonzero status and the label of any designated original vertex.
 
-For the SAT source construction, the determining property follows once its local module proofs establish the following: every variable is visible either at a private leaf carrying its negative or at a degree-two internal vertex of a split-variable path carrying the value itself; special double-star leaves reveal the control variable; equation vertices are forced zero; and all remaining labels are determined by these variable values. Thus equality on D(G) yields equality everywhere. These source-module obligations belong to the source proof, not to an assertion about arbitrary subcubic graphs.
+For the [SAT source construction](subcubic-high-girth-counting-agent36.md), Section 9 proves the determining property through the following local facts: every variable is visible either at a private leaf carrying its negative or at a degree-two internal vertex of a split-variable path carrying the value itself; special double-star leaves reveal the control variable; equation vertices are forced zero; and all remaining labels are determined by these variable values. Thus equality on D(G) yields equality everywhere. These source-module obligations belong to the source proof, not to an assertion about arbitrary subcubic graphs.
 
 If the source has exactly 1+2s BDFs for s satisfying assignments, and its positive-control BDFs are in bijection with those assignments, the cubic output has the same counts. Marked positive-control counting then transfers parsimoniously from #SAT. Total BDF counting transfers by the exact affine relation (#BDF-1)/2. Without the determining property, the general eighth-moment formula is the applicable counting statement.
 
 
 ## 7. Complexity and scope
 
-Nonzero-BDF existence is in NP: a ternary label list can be checked directly in all closed neighborhoods. Consequently NP-hardness of nonzero-BDF existence on connected bipartite subcubic graphs transfers to connected cubic bipartite graphs by the explicit linear-size reduction above. The source NP-hardness theorem is a separate dependency.
+Nonzero-BDF existence is in NP: a ternary label list can be checked directly in all closed neighborhoods. Consequently NP-hardness of nonzero-BDF existence on connected bipartite subcubic graphs transfers to connected cubic bipartite graphs by the explicit linear-size reduction above. The source NP-hardness theorem is established in [the subcubic high-girth proof](subcubic-high-girth-counting-agent36.md). Hence nonzero-BDF existence is NP-complete on connected simple cubic bipartite graphs. Its determining-property and exact weight-count proof also establish #P-completeness of total BDF counting under polynomial-time counting reductions, and parsimonious #P-completeness of counting BDFs with a designated original control vertex labeled +1. The designated-label formulation is necessary for the parsimonious claim; all nonzero BDFs occur in sign pairs.
 
 On every r-regular graph, summing the BDF equations gives (r+1) sum_v f(v)=0. Every BDF therefore has weight zero, and gamma_b=0. This result concerns nonzero BDF existence and counting. It supplies no hardness claim for evaluating gamma_b on regular graphs.
 

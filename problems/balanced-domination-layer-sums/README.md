@@ -18,6 +18,14 @@ The same manuscript gives connected bipartite subcubic pairs on 26k−6 vertices
 
 [Agent 10's exact small-base classification](im-results/sharp-subcubic-order-agent10.md) strengthens the 14-vertex minimum to **18 vertices for subcubic pairs** and **20 for bipartite subcubic pairs**. A new nine-layer connected nonbipartite pair attains 18 with gamma_b=2 versus 0; the ten-layer Agent 36 family at k=1 attains 20 in the bipartite subclass. The exact enumeration excludes positive weight in all connected subcubic matching covers with fewer than nine layers and classifies the five exceptional nine-vertex bases; uniqueness of connected unicyclic double covers and of bipartite double covers of nonbipartite bases proves the bipartite lower bound. [C++ enumeration](sims/subcubic-base-classification-agent10.cpp) and [direct witness census](sims/check-subcubic-order-agent10.py) reproduce the finite evidence. These are restricted-model minima, not minima over arbitrary equitable partitions. Independent review pending.
 
+## Minimum degree two and arbitrary fixed girth
+
+The [leaf replacement and stretching theorem](im-results/leaf-replacement-high-girth-agent36.md) strengthens the counterexamples further. For every k>=1 and L=6r+1, the two graphs have order (106L-20)k, all degrees in {2,3}, and girth exactly 4L. They have 53L-10 independent orbit layers of size 2k, with identical quotient and matching-block data.
+
+Their optima remain 2k and zero, and their complete BDF counts remain 3^k+2^(k+1) and one. The common bounded integral quotient still has exactly 2k+1 solutions and optimum 2k. Thus quotient-only additive error remains at least n/(106L-20), a linear loss for every fixed girth restriction. At L=1 the order is 86k and there are 43 layers.
+
+The proof uses a twelve-vertex invertible leaf gadget and an exact ternary path-extension criterion. It deliberately leaves the original 36-edges unstretched because they are bridges and can have unsafe endpoint sums. The [exact certificate](sims/verify-leaf-replacement-agent36.py) checks the gadget and 954 classified labelings across twelve configurations; completeness follows from the analytic bijections.
+
 ## Complementary families and lifting theorems
 
 | Family | Order | Structural feature | Exact optima |

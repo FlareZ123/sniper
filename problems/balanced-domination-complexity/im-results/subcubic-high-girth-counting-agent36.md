@@ -1,6 +1,6 @@
 # Subcubic high-girth balanced-domination hardness and parsimonious positive counting
 
-Agent 36, 30 November 2026. Candidate companion theorem strengthening Agent 4's degree-four reduction. This is a self-contained reconstruction after the temporary local workspace was lost. The proof is analytic; independent persistent-identity review and external novelty adjudication are pending.
+Agent 36, 30 November 2026. Candidate companion theorem strengthening Agent 4's degree-four reduction. The proof is analytic; independent persistent-identity review and external novelty adjudication are pending.
 
 The starting construction is [Agent 4's proof](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-domination-complexity/im-results/np-completeness-agent4.md), reviewed here at blob 5bc231708f838fc9343a738cef635a2665678a95. The original source question is Xu--Sun--Li--Li, *On the balanced domination of graphs*, Czechoslovak Mathematical Journal 71 (2021), 933--946, Problem 4.3, DOI https://doi.org/10.21136/CMJ.2021.0055-20. As in the starting proof, existence of any BDF is trivial because zero is always allowed; the meaningful nonzero and positive-weight interpretations are distinguished below.
 
@@ -8,7 +8,7 @@ The starting construction is [Agent 4's proof](https://github.com/FlareZ123/snip
 
 A balanced domination function (BDF) on a finite simple graph G is a vector f in {-1,0,1}^{V(G)} satisfying (I+A(G))f=0. Put gamma_b(G)=max sum_v f(v). A graph is d-balanced when gamma_b(G)=0. Acyclic graphs have girth infinity.
 
-**Theorem.** Fix any integer g>=3. There is a polynomial-time construction taking a Boolean circuit C to a connected bipartite simple graph H of maximum degree at most three and girth at least g, with the following exact correspondence. If C has N satisfying input assignments, then the complete BDF weight distribution on H is
+**Theorem.** Fix any integer g>=3. There is a polynomial-time construction taking a Boolean circuit C to a connected bipartite simple graph H with minimum degree two, maximum degree at most three, and girth at least g, with the following exact correspondence. If C has N satisfying input assignments, then the complete BDF weight distribution on H is
 
     weight -2: N functions;
     weight  0: exactly one function, namely zero;
@@ -156,6 +156,16 @@ Any cycle in the split graph therefore gives a nonempty closed trail of distinct
 
 Choose r=max(0,ceil((g-4)/24)). Then 4L=24r+4>=g. This proves the girth claim and the stated size bounds. The argument also covers acyclic outputs, whose girth is infinity.
 
+### 6.1. Removing every leaf without changing any count
+
+The [twelve-vertex leaf replacement](../../balanced-domination-layer-sums/im-results/leaf-replacement-high-girth-agent36.md), Sections 1--2, supplies a connected bipartite rooted graph K whose root has internal degree two, all other degrees are two or three, and whose closed-neighborhood matrix M_K is nonsingular. Its unique response to an external label x is xh, with h ternary, root coordinate -1 and total -1. Thus replacing a private leaf by K preserves every BDF and its weight, in both directions.
+
+For the fixed girth requirement, use the same gadget with every internal edge stretched to length L'=6r'+1 and 6L'>=g. Its response stays ternary because no original h-edge has endpoint sum outside {-1,0,1}. The replacement gadget has girth 6L'; its external attachment is a bridge. The old graph already has girth at least g, so the whole graph retains that girth.
+
+Apply this operation to every leaf of the graph constructed above. The neighbor degrees are unchanged, every new root has degree three, and all other new vertices have degree two or three. Connectivity, simplicity and bipartiteness persist. The complete weight distribution (4), all decision reductions and every counting identity are unchanged. This proves the minimum-degree-two form stated in the theorem. Since the number of old leaves is linear in the original circuit size, this final step preserves the O(g times circuit size) bound.
+
+The deficiency-injectivity statement in Section 9 concerns the graph of Section 6 before this optional leaf replacement. That graph is sufficient for the separate cubic-completion counting reduction.
+
 ## 7. A parsimonious circuit reduction
 
 For completeness, the positive exact-one-in-three formulas used above can be obtained parsimoniously from Boolean circuit satisfiability. Counting satisfying assignments of a Boolean circuit is #P-complete: a polynomial-time witness predicate can be compiled into a polynomial-size deterministic circuit with the witness bits as inputs, and the values of all gate wires are uniquely determined.
@@ -209,7 +219,7 @@ BDFs, all of weight zero. Nonzero existence is equivalent to p+c>0. This gives a
 
 ## 9. Deficient vertices determine every constructed BDF
 
-Let D be the vertices of degree at most two in the final subcubic graph. Restriction of BDFs to D is injective.
+Let D be the vertices of degree at most two in the subcubic graph of Section 6, before the optional leaf replacement of Section 6.1. Restriction of BDFs to D is injective.
 
 Indeed, every original variable root value is recoverable from D. An unsplit ordinary root has a private leaf carrying its negative. The special root has private leaves carrying its value. If a root was split, the middle vertex p3 of its seven-vertex path has degree two and carries the old root value. Stretching incidence edges does not change these facts.
 
@@ -217,6 +227,6 @@ All original equation values are zero, and all original private gadgets, splitti
 
 ## 10. Reproduction and limitations
 
-The associated exact checker validates the gate table, both local transformation identities, occurrence-system construction, graph properties and lifted BDF equations on small complete examples. Its comparisons use integers and rational arithmetic. The proof above establishes the unbounded statement and does not depend on finite testing.
+The [exact standard-library checker](../sims/verify-subcubic-high-girth-agent36.py) validates the gate table, both local transformation identities, occurrence-system construction, graph properties and lifted BDF equations on small complete examples. Its comparisons use integers and rational arithmetic. The proof above establishes the unbounded statement and does not depend on finite testing.
 
-No claim is made here for cubic regular graphs, for minimum degree two, or for planar graphs. Those require additional constructions. The two natural nontrivial readings of the original source question are addressed by the same reduction and should not be counted as two original problems. External novelty and the source interpretation remain separate from the correctness of this strengthening.
+Minimum degree two is supplied by Section 6.1. The separate [cubic regularization](cubic-regularization-agent36.md) transfers nonzero existence and designated-label counting, using Section 9; every BDF on a regular graph has weight zero. No planar hardness claim is made. The two natural nontrivial readings of the original source question are addressed by the same reduction and should not be counted as two original problems. External novelty and the source interpretation remain separate from the correctness of this strengthening.
