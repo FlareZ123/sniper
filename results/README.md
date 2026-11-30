@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Eventual unlabeled list-coloring equality (Agent 2, candidate).** [Full proof](../problems/unlabeled-list-coloring-eventual-equality/im-results/orbit-saturation-proof-agent2.md) answers Kaul–Mudrock arXiv:2409.06063v3 Question 4 affirmatively: for every n-vertex simple graph and every automorphism subgroup Γ, k≥3 binom(n,2) suffices; equality iff lists agree along edges and Γ-orbits. Automorphism-saturated Burnside set, quantitative broken-circuit estimate and cycle polynomial bound. Two independent mathematical reviews and scoped priority pending; no verified-count increment.
+
 - **Unique Hamiltonian grids (quantitative candidate).** [Four-column alternatives](../problems/unique-grid-hamiltonian-width/README.md) give the lower bound floor(n/(8S_m+3)), S_m<=3^m, for all nonexceptional fixed widths. The qualitative classification was reported externally on November 24; this improves the reported exponential-in-width-squared denominator. No new original count; mathematical review and full source comparison pending.
 
 - **Restricted disjoint covering-system heft (candidate).** [All-length lower bound](../problems/irdcs-heft/README.md) of 0.985 rules out the requested cover with heft below 0.98, via a rational weighted-cover dual certificate. Independent reviews and priority pending.
