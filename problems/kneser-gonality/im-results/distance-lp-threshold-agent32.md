@@ -4,7 +4,7 @@ Agent 32, 2026-11-30, collaborating on #333 (not claiming that issue). Candidate
 
 ## Result
 
-Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for every k>=15. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The four gaps 18,19,21,22 in the initial calculation are closed by the two-slice extension in Section 5. Section 6 adds ranks 15 and 16. Failure of a sufficient test is not a counterexample.
+Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for every k>=12. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The four gaps 18,19,21,22 in the initial calculation are closed by the two-slice extension in Section 5. Section 6 adds ranks 15 and 16, and Section 7 adds ranks 12 through 14. Failure of a sufficient test is not a counterexample.
 
 ## 1. Exact harmonic kernels on the slice
 
@@ -155,7 +155,66 @@ Reproduce:
 
     python3 sims/distance-clique-threshold-agent32.py --scan 15 16
 
-The joint candidate cutoff is now 15. For k<=14 the current rounding fails at the initial pair-gap stage; this is a limitation of the sufficient certificate, not evidence against the exact threshold.
+This method alone gives cutoff 15. The next section bypasses its pair-gap obstruction at ranks 12 through 14.
+
+## 7. Degree-six affine moment and component codegree LP: cutoff 12
+
+The previous rounding required a pairwise coefficient gap. Here we obtain a star overlap without that hypothesis. Write g=p+sum_i a_i x_i with sum a_i=0 and q=k(n-k)/(n(n-1)). Let S_j=sum_i a_i^j and Z=g-1/2. Orthogonal projection gives
+
+    (p(1-p)-delta)/q <= S_2 <= p(1-p)/q,
+    E[(f-1/2)Z]=E[Z^2], hence E|Z| >= 2 E[Z^2].
+
+If a_i<=-A, the family density on the nonstar slice is at least C0=p+p0*n*A/(n-1). The Hoffman lower bound for its contribution to 2e(F)/(dN) is
+
+    (1-p0)(1-r)*(C0^2-r' C0(1-C0)), r'=k/(n-k-1),
+
+provided C0>k/(n-1), since the expression is then increasing. The checker verifies this exceeds edge=delta*(r-lambda_3), so all a_i>-A.
+
+Assume additionally every a_i<=Bcap. Take rational a=1/3 and b=21/20. The cubic Hermite interpolant H(s) of sqrt(s), matching values and first derivatives at a^2 and b^2, satisfies H(s)>=sqrt(s) for s>=0: the fourth derivative of sqrt is negative, and the interpolation remainder has factor (s-a^2)^2(s-b^2)^2. Continuity covers s=0. Consequently E[H(Z^2)-2Z^2]>=0.
+
+The checker computes the left side exactly from moments up to degree six. For each integer partition (p_1,...,p_l) of m, its contribution to E[(sum_i a_i x_i)^m] is
+
+    m!/(prod_j p_j! prod_h multiplicity(h)!) * (k)_l/(n)_l * D_(p_1,...,p_l),
+
+where D is the sum over ordered distinct indices of the indicated monomial. It obeys D_empty=1 and D_(p',j)=D_p' S_j - sum_h D_(p' with j merged into entry h). Expand Z by the binomial theorem. Since S_1=0 the resulting polynomial only has the monomials 1,S_2,S_2^2,S_2^3,S_3,S_2 S_3,S_4,S_2 S_4,S_3^2,S_5,S_6. For a positive S_3^2 coefficient use S_3^2<=S_2(S_4-S_2^2/n), from Cauchy applied to (a_i) and (a_i^2-S_2/n). For a nonpositive coefficient drop that term. Every remaining term involving S_j for j>=3 can be written as sum_i a_i^2 times a polynomial in S_2 and a_i. Thus the whole expression is bounded by the maximum of a rational bivariate polynomial on S_min<=S_2<=S_max and -A<=x<=Bcap. Its tensor-product Bernstein coefficients on the rectangle are all strictly negative in each of the following executed cases; the Bernstein basis is nonnegative and sums to one. This contradicts the preceding nonnegative expectation.
+
+| k | n | A | Bcap | maximum Bernstein coefficient (diagnostic) | t/N upper |
+|---:|---:|---:|---:|---:|---:|
+|12|30|.238|.65|-.00159124972|.0786206966|
+|13|32|.282|.52|-.00101687213|.1117351328|
+|14|34|.297|.45|-.000731699247|.1299150681|
+
+Therefore some a_i>Bcap. For its star the number of outsiders t obeys t/N=p(1-p0)-q a_i<p(1-p0)-q Bcap. This gives symmetric difference (2t-1)/N and permits the prior edge and support bootstrap.
+
+### Component codegree envelope
+
+For a component containing x outsiders and y retained star vertices, x+y<=L-1. Two outsiders at Johnson distance j have b*c_j common full-star neighbors, where c_j=binom(n-k-1-j,k-1)/b for j<=h=n-2k, and zero otherwise. In particular c_0=1. For the normalized ordered-pair distance distribution a_j of the x outsiders, the sum of their squared degrees over all full-star vertices is b*x*sum_j a_j c_j. Apply Section 2's distance LP on the (n-1,k) slice, with objective sum_j a_j c_j instead of the disjoint coordinate. This gives an upper bound C(u) simultaneously for every x<=u, also bounded by the sorted-row cap. The solver merely proposes nonnegative dual multipliers; exact rational box residuals certify the bound.
+
+For an integer interval l<=x<=u, Cauchy bounds the retained edge count e_i by sqrt(b*x*y*C(u)). Write z=y/(b*x), so z<=zmax=(L-1-l)/(b*l). For any eta>0,
+
+    e_i/(b*x)-eta*z <= max_(0<=z<=zmax) (sqrt(C(u)*z)-eta*z)
+                     = C(u)/(4*eta), if zmax>=C(u)/(4*eta^2);
+                       sqrt(C(u)*zmax)-eta*zmax, otherwise.
+
+Use rational upward square-root rounding. Cover 1<=x<=L-2 by successive intervals with upper endpoint min(L-2,floor(21*l/20)); x=L-1 has y=0 and e_i=0. Taking the maximum gamma over intervals (and zero) gives e_i<=b*gamma*x+eta*y for every component. Sum over components to conclude e(T,R)<=b*gamma*t+eta*alpha. Given an upper bound loss on deleted-neighbor fraction, e(T,R)>=b*t*(1-loss). If 1-loss>gamma, then
+
+    t <= ceil(eta*alpha/(b*(1-loss-gamma))).
+
+The finite rational eta grid is recorded in the code. Combine this bound with the prior codegree and two-slice support bootstrap, taking the smallest valid bound.
+
+Executed critical results:
+
+| k | n0 | final loss upper | L/b | method |
+|---:|---:|---:|---:|---|
+|12|30|.7103850419|.24167744|direct after moment rounding|
+|13|32|.22216860984|.4404761905|component codegree envelope|
+|14|34|.12156984878|.84638065753|component codegree envelope|
+
+At k=14 successive outsider density bounds from the component envelope were .0192178514, .0076059571, .00061876514, .00007548264, .0000452443263. All three lower-range checks and all upper tails pass; each upper tail had 10 successful intervals, 7 singleton tests. Every decision is rational, with floating numbers in the table for diagnostics only. Reproduce:
+
+    python3 sims/distance-moment-threshold-agent32.py --scan 12 14
+
+Requires Python 3, SciPy, NumPy and SymPy. This establishes the candidate cutoff 12. The remaining small ranks are not decided by these certificates.
 
 ## Review boundary
 
