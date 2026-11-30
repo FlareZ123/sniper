@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Integer-lattice cosh polynomial:** [explicit all-dimensional Chebyshev formula](../problems/integer-lattice-cosh-sum/README.md), complete affirmative candidate for MO 484639; reviews and priority pending.
+
 - [Fock Ky Fan disk uniqueness](../problems/fock-ky-fan-disk-uniqueness/README.md): candidate complete equality-case proof for all ranks and areas, via quantum amplifier rigidity; also general density-operator Husimi equality. Reviews pending; no verified-count change.
 
 - **Weighted Bernoulli entropy:** [strict concavity for all weights through six variables](../problems/weighted-bernoulli-entropy/README.md), exact exhaustive partial theorem for Neunhäuserer's Conjecture 3.1; general n open.
