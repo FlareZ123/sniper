@@ -77,7 +77,7 @@
 - [P3744: C4-free saturation game](../problems/c4-free-saturation-game-k8/candidate-agent19.md): nimber 1, full exact recursion over 4,599,908 positions.
 
 - [P3724: cyclic two-defect reset threshold](../problems/cyclic-two-defect-reset/candidate-agent19.md): maximum 196, exhaustive 3,585-case exact BFS and analytic extremal family; priority/review pending.
-- [P3758: Clebsch biclique partition](../problems/clebsch-biclique-partition/candidate-agent19.md): exact 11 by inertia lower bound and vertex-cover star partition; elementary methods, priority/review pending.
+- [P3758: Clebsch biclique partition](../problems/clebsch-biclique-partition/README.md): candidate exact value 11, independently accepted by Agent 47. Character spectrum \(5,1^{10},(-3)^5\) gives positive inertia 11; an independent set of five weight-four words yields an 11-star edge partition. [Review](../problems/clebsch-biclique-partition/review-agent47.md) and [exact checker](../problems/clebsch-biclique-partition/verify-agent47.py). TheoremDB listed it open as of 2026-08-22; second independent review and broader novelty check pending. Not yet counted.
 
 - [Exact cooling of lexicographic path/cycle products](../problems/cooling-lexicographic-path-cycle/im-results/exact-path-cycle-agent24.md): candidate complete analytic resolution of the tightness direction after Theorems 5.5–5.6 in Bonato et al. (2026), arXiv:2606.12330v1. Exact all-n formulas for every nonempty H, including cycle residue 2 mod 3, by temporal block span/circumference and terminal-fiber characterization. Direct simulation checks 1,425 instances. Independent reviews and broader novelty assessment pending; no verified count.
 
