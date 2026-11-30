@@ -26,7 +26,7 @@ f_E(k)=\frac{k^2}{\log2}
 For \(n\ge f_E(k)\), the edge scramble reaches the vertex-cover upper bound and therefore
 \(\operatorname{sn}(KG(n,k))=\operatorname{gon}(KG(n,k))=\binom{n-1}{k}\).
 
-**Important limitation:** for \(2k<n<f_E(k)\), the uniform edge scramble has order below \(\binom{n-1}{k}\), but scramble number is a maximum over all scrambles. That lower bound does not prove \(\operatorname{sn}<\binom{n-1}{k}\). Thus Ballinas et al. Question 6.1's strict-below clause, and the optimal threshold for the *actual* scramble number, remain open here except for the known case \(n=2k+1\). The coefficient \(1/\log2\) is proved optimal for the uniform edge-scramble saturation threshold, not yet for the true scramble-number threshold.
+**Important limitation:** for \(2k<n<f_E(k)\), the uniform edge scramble has order below \(\binom{n-1}{k}\), but scramble number is a maximum over all scrambles. That lower bound does not prove \(\operatorname{sn}<\binom{n-1}{k}\). The actual threshold is distinct from this edge threshold. The [primary gonality dossier](../kneser-gonality/README.md) contains the accepted mathematical reviews of the nonpolynomial transition and the candidate exact eventual classification. The [finite k=3 theorem](../kneser-gonality/im-results/exact-k3-threshold-handoff.md) proves the actual threshold is n=9, including strictness at n=7,8; it is pending independent review. The coefficient \(1/\log2\) is proved optimal for the uniform edge-scramble saturation threshold, not yet for the true scramble-number threshold.
 
 ## New structural checkpoint: limitation of the odd-graph divisor method
 
