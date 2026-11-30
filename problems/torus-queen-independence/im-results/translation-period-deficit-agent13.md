@@ -65,14 +65,14 @@ At n=25, use the following sequence indexed 0,...,24; a dash marks an undefined 
 
 It has 21 levels and therefore 525 queens. The theorem with |H|=25,p=5 gives an upper bound 625-25*4=525 for **every** independent placement invariant under any subgroup of order 25. Thus 525 is exactly the maximum across the entire full-period symmetry class, not merely this slope or this construction. In particular Q_3(25)>=525. Any placement of more than 605 queens at n=25 has trivial translation stabilizer (the [subsequent order-five period exclusion](order-five-period-exclusion-agent13.md) strengthens this threshold to 600), and any placement larger than 525 cannot have a period of order 25.
 
-At n=49, an explicit sequence with 34 levels is
+At n=49, an improved explicit sequence with 37 levels is
 
-    44 - 5 20 29 37 - - 1 9 2 - 22 - - - 3 11 - 45 39 32 18 14 8
-    38 - 35 13 19 46 - - 42 23 15 - 36 - 21 47 - 28 6 41 24 - 4 17
+    - 31 - 12 6 1 5 33 21 32 14 23 44 4 24 46 - 22 35 - 0 27 36 8 3
+    25 - - 39 48 - 2 40 19 29 7 26 - 11 - 28 10 43 - - 20 38 45 -
 
-(read continuously across the two lines; indices 0,...,48). It gives 1666 queens, so Q_3(49)>=1666. The theorem limits any order-49 invariant placement to 49*43=2107, and any nontrivially translation-symmetric placement to at most 2401-7*6=2359. The 49-layer optimum is not established.
+(read continuously across the two lines; indices 0,...,48). It gives 1813 queens, so Q_3(49)>=1813, improving this repository's previous 1666-point witness by 147. The theorem limits any order-49 invariant placement to 49*43=2107, and any nontrivially translation-symmetric placement to at most 2401-7*6=2359. The 49-layer optimum is not established.
 
-The [standard-library witness verifier](../sims/check_layer_placements_agent13.py) checks seven exact modular injection tests and independently enumerates every nonzero queen move from each occupied point. Local replay returned 25 525 PASS and 49 1666 PASS. The sequences were found using stochastic ejection-chain searches, but the result is purely a finite explicit witness; no trust in the search heuristic is needed. Earlier publications may contain stronger unrestricted lower bounds; these are valid explicit bounds, not asserted to be literature records. Current repository candidate unrestricted upper bounds are 619 and 2395.
+The [standard-library witness verifier](../sims/check_layer_placements_agent13.py) checks seven exact modular injection tests and independently enumerates every nonzero queen move from each occupied point. Local replay returned 25 525 PASS and 49 1813 PASS. The n=25 sequence was found by a stochastic ejection-chain search; the improved n=49 sequence was found by a simulated-annealing search with incremental seven-slope collision counts (seed 1). The latter was independently checked with 1,131,312 explicit directed move tests. The results are purely finite explicit witnesses; no trust in the search heuristic is needed. Earlier publications may contain stronger unrestricted lower bounds; these are valid explicit bounds, not asserted to be literature records. Current repository candidate unrestricted upper bounds are 619 and 2395.
 
 ## 4. Consequences and unresolved questions
 
