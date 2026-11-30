@@ -65,14 +65,14 @@ def main():
     assert count==10746796
     print("prefix attainment:",count)
     count=0
-    for n in range(2,11):
-        for b,E,T in product(range(n),range(n+1),range(-1,n+2)):
+    for n in range(2,12):
+        for b,E,T in product(range(n),range(2*n),range(-2,n+3)):
             got=row_dp(n,b,E,T)
             assert got==envelope(n,b,E,T),(n,b,E,T,got)
             if 0<=T<n:
                 assert got==tent(n,b,E,T),(n,b,E,T,got)
             count+=1
-    assert count==4722
+    assert count==13760
     print("independent exact DP comparisons:",count)
     for n in (15,16,20,30,100):
         gains=[(w,envelope(n,w%n,0,w//n+1)-balanced(n,w%n,w//n+1))
