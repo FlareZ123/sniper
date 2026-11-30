@@ -1,13 +1,14 @@
-# Exact scramble numbers and gonalities of J(6,3) and J(7,3)
+# Exact scramble numbers of J(6,3), J(7,3), J(8,3) and two gonalities
 
-Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle two finite instances only; no general Johnson scramble formula or original-problem count is claimed.
+Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle three finite scramble instances and two gonality instances only; no general Johnson scramble formula or original-problem count is claimed.
 
 ## Theorems
 
 For the Johnson graphs on 3-subsets,
 \[
 \operatorname{sn}(J(6,3))=\operatorname{gon}(J(6,3))=16,\qquad
-\operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28.
+\operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28,\qquad
+\operatorname{sn}(J(8,3))=44.
 \]
 
 The proofs are self-contained. The finite configurations used for the upper bounds are explicitly listed below.
@@ -224,11 +225,11 @@ Equality is attained by
 \]
 The only adjacent pairs in this family are 014--124, 026--236, and 057--257, so its induced maximum degree is one.
 
-## 5. A narrow interval for J(8,3)
+## 5. Exact scramble number of J(8,3)
 
 The methods above sharpen to
 \[
-43\le\operatorname{sn}(J(8,3))\le44.
+\operatorname{sn}(J(8,3))=44.
 \]
 
 For the lower bound, take all connected vertex sets of size at least four as eggs. If F is the complement of a hitting set, every connected component of J(8,3)[F] has at most three vertices. Let t,p,q be the numbers of components of orders three, two, and one, respectively, and put f=3t+2p+q=|F|.
@@ -241,7 +242,15 @@ or
 \[
 6t+5p+3q\le28.
 \]
-But \(2f=6t+4p+2q\le28\), so f<=14. Equality would force p=q=0 and f=3t=14, impossible. Thus f<=13 and the hitting number is at least 56-13=43.
+But \(2f=6t+4p+2q\le28\), so f<=14. Equality would force p=q=0 and f=3t=14, impossible. Thus f<=13. We now exclude f=13 without computation.
+
+Call a three-vertex component **tetrahedral** if its three triples are distinct 3-subsets of the same four points. Its pair-support is all six edges of a K4; its nine pair incidences have exactly three excess incidences. Every other three-vertex component has at most two excess incidences: a path repeats two pairs, and a non-tetrahedral triangle consists of three triples sharing a common pair, repeated three times. To see the classification, start with adjacent triples abc, abd; a third triple adjacent to both either contains ab or is acd or bcd.
+
+If h is the number of tetrahedral components, then the total excess is at most 2t+p+h. Since 3(2t+p)<=2f, f=13 gives 2t+p<=8. But 39 pair incidences on eight points require at least 39-28=11 excess incidences. Thus h>=3.
+
+Different components have disjoint pair-supports. In particular any two tetrahedral four-point supports intersect in at most one point. Three such supports would have union of size at least 12-3=9, impossible on eight points. Hence f<=12.
+
+The explicit 12-vertex family below attains this bound. In particular the maximum induced vertex set whose components have at most three vertices has size exactly 12, and the hitting number is 56-12=44.
 
 The egg-cut number is at least 48. A cut separating two eggs has both sides of size at least four; by complement symmetry take 4<=s<=28. For 4<=s<=12, the degree-15 bound
 \[
@@ -251,7 +260,7 @@ suffices. For 13<=s<=28, the Laplacian spectral gap 8 gives
 \[
 |\delta(U)|\ge8s(1-s/56),
 \]
-which is increasing on this interval and already exceeds 48 at s=13. The scramble therefore has order at least 43.
+which is increasing on this interval and already exceeds 48 at s=13. The scramble therefore has order 44.
 
 For the upper bound, let F be the following 12 vertices:
 \[
@@ -264,7 +273,7 @@ F=\{&017,047,137;\\
 \]
 The induced subgraph is the disjoint union of four connected components of order three: respectively a path, a triangle, a triangle, and a triangle. Thus H=V(J(8,3))\\F has 44 vertices and meets every connected set of at least four vertices.
 
-If a scramble had order at least 45, it could contain no egg of order one, two, or three. Their edge boundaries are respectively 15, 28, and at most 41 (a connected three-vertex set has at least two internal edges, and its boundary is 45-2e). Since each such egg has fewer than 45 vertices, it cannot hit all eggs; another egg would be disjoint, and the egg's own boundary would separate the two eggs below order 45. Hence every egg would have at least four vertices, and H would hit every egg, contradicting a hitting number of at least 45. Therefore sn(J(8,3))<=44.
+If a scramble had order at least 45, it could contain no egg of order one, two, or three. Their edge boundaries are respectively 15, 28, and at most 41 (a connected three-vertex set has at least two internal edges, and its boundary is 45-2e). Since each such egg has fewer than 45 vertices, it cannot hit all eggs; another egg would be disjoint, and the egg's own boundary would separate the two eggs below order 45. Hence every egg would have at least four vertices, and H would hit every egg, contradicting a hitting number of at least 45. Therefore sn(J(8,3))<=44, completing the exact determination.
 
 ## Spectral reference
 
@@ -274,4 +283,4 @@ The Johnson-graph eigenvalue formula used in both cut estimates is standard. One
 
 The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-These are two finite instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep both as candidate partial results until independent mathematical review and a broader literature comparison are completed.
+These are three finite scramble instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
