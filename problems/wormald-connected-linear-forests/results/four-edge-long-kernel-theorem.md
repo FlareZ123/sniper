@@ -4,6 +4,8 @@
 
 ## Theorem
 
+For bare-free kernels, the complementary [five-attachment theorem](five-attachment-kernel-theorem.md) improves the branch-to-branch threshold to five and the parent-port threshold to seven by global orientation reconfiguration. Its weighted certificate also proves the full score-eight interface used throughout this theorem (families 7,8,9,13,14,15 count twice when individually certified). The bare-component extensions below retain their original hypotheses.
+
 Let G be finite, simple, connected, cubic, and have order divisible by four. Delete all bridges and root the resulting block tree. The parent port of a nonroot block is the vertex incident with its bridge toward the root. In a noncycle block with degree-three vertices, mark all its degree-three vertices and also the parent port if present. A chain is a maximal path between marked vertices with only unmarked degree-two vertices internally. Each such internal vertex has an attached child piece (the side of its child bridge away from the block).
 
 Assume every nonroot block is (i) of order at most seven, including singleton forks, (ii) an arbitrary simple cycle, or (iii) a noncycle block with degree-three vertices in which every chain contains at least eight internal vertices whose attached child piece has order 1 mod 4. The root may be a small leaf block (order <=7, one adjacent bridge), or a block satisfying (iii) without a parent port. Then G admits two isomorphic spanning linear forests with all paths of length <=4.

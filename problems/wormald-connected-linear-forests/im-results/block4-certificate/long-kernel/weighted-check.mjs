@@ -29,10 +29,11 @@ function certify(profileText){
    }edges.push(row)
   }
   function target(c,e,t){const g=U.map((x,h)=>x-(h===F-1?1:0)+sign(c)*V[h]+t*W[h]+e[h]);let i=idx.get([c,F,2,...g].join(","));return i===undefined?0n:1n<<BigInt(i)}
+  function required(c,e,t){const b=target(c,e,t);if(!b)throw Error("missing required signed target");return b}
   const targets={};
   for(const r of [0,2]){
-   const ts=r===0?[-1,1]:[0],opp=(F===2?D:[D[0]]).map(e=>ts.reduce((b,t)=>b|target(1,e,t),0n));
-   const like=F===2?[ts.reduce((b,t)=>b|target(0,D[0],t),0n)]:[];
+   const ts=r===0?[-1,1]:[0],opp=(F===2?D:[D[0]]).map(e=>ts.reduce((b,t)=>b|required(1,e,t),0n));
+   const like=F===2?[ts.reduce((b,t)=>b|required(0,D[0],t),0n)]:[];
    const buffer=r===2&&F===2?target(1,D[0],-2)|target(1,D[0],2):0n;
    if(opp.some(x=>x===0n)||like.some(x=>x===0n)||(F===2&&r===2&&!buffer))throw Error("missing target");
    targets[r]={opp,like,buffer}
