@@ -227,6 +227,10 @@ C_6\ge
 \]
 The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). Thus the current rigorous intervals are nontrivial but not sharp. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
 
+## Equal-norm diagonal Schatten-4 reduction (standalone research branch)
+
+The [candidate restricted theorem](im-results/schatten4_equal_norm_diagonal.md) proves that the optimal constant for arbitrary-dimensional, equal-norm, simultaneously biunitarily diagonalizable complex rectangular triples is exactly the supremum of the real cyclic family over all real t. Convexity of a normalized deficit epigraph reduces mixtures to scalar cyclic orbits; a constrained quartic product minimization forces two equal entries; exact rational interval arithmetic over a compact one-parameter domain gives **1.4671099 < K <= 1.4672**. The [checker](im-results/schatten4_equal_norm_certificate.py) covers the full domain with 4,160 leaves. This result is not an upper bound for unrestricted C4 and does not address unequal norms or C6. It is an unleased contribution awaiting independent review and novelty assessment; no change to the verified original-problem count.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
