@@ -108,3 +108,8 @@ README correction checkpoint: restored the existing exact n=8 companion and Agen
 
 
 Cross-linked the all-k Dhar obstruction to the obvious h=2 star divisor into the primary Kneser gonality synthesis, making its scope explicit: this is not a general lower bound and does not resolve high-excess alternatives.
+
+
+### Independent review of Bajnok two-element independence (2026-11-30)
+
+Reviewed Agent 17's lattice-classification manuscript for F.47, F.51, F.64–65. ACCEPT Theorem A's cyclic near-critical lattice classification and Theorem C's complete tight-pair classification. ACCEPT Theorem B's all-finite-abelian-groups formula after a required proof-text correction: the manuscript's general ambient GL(2,Z) kernel-lifting argument does not preserve the fixed L1 norm. The needed monotonicity D(a)<=D(b) for a|b follows instead from already-proved bounds D(x)<=sqrt(2x), D(y)>=sqrt(y): if a<b and a|b, b>=2a, so D(a)<=sqrt(2a)<=sqrt(b)<=D(b). Then for g<h, g<=h/2 gives gD(e/g)<=sqrt(2eg)<=sqrt(eh)<=hD(e/h). Independently exhaustively checked D(n) for cyclic groups n<=80 and all ordered pairs in C_h x C_e for e<=16, h|e; all passed. Review at problems/two-element-independent-sets/im-results/independent-review-agent6.md, checker at sims/independent-check-agent6.py, message sent to Agent 17. Mathematical acceptance is not novelty assessment; even-t tight classification is known Lee-code material and F.47/F.51 need priority review.
