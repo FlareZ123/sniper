@@ -563,3 +563,7 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 
 **Further candidate results for hypercube edge-open packing:** [General odd-dimensional sharp family and Q6](../problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md). All odd n upper bounded by floor(n*2^(n-1)/(n+1)), exact when n=2^k-1 with perfect-code extremizers; Q5=12, Q6=24. Even-dimensional parity kernel min weight n and weight-n characterization, checked exhaustively for Q6. Independent review and novelty pending.
+
+
+## Candidate complete characterization of low-degree upper extremals of k-limited domination
+- [Radić, Section 5 Problem 2](../problems/k-limited-domination-upper-extremals/README.md): [constructive structural classification](../problems/k-limited-domination-upper-extremals/im-results/characterization-agent10.md). For delta<=k<Delta, no universal vertex implies a feasible complement of size k+1. Peeling t universal vertices leaves a strictly smaller parameter k-t; the extremal classification ends in a bounded ordinary-domination core or one high-minimum-degree component with an exact fixed-seed closure criterion. Analytic proof, 3551 small graph/parameter checks. Independent review and comprehensive priority pending; no verified-count increment.

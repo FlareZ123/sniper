@@ -16,3 +16,5 @@
 - [Sixteen-vertex counterexample](im-results/sixteen-vertex-counterexample-agent29.md), c9807975e7e5d4d506f21f639c408543d7e37168: connected 7-regular graph with gamma=2 and gamma_2^L=13 > 12, specified by adjacency masks. Every 4-subset percolates at threshold 3 (1820 exact cases); independent direct enumeration of all 65536 complements confirms the value. No claim of minimum order.
 
 The 16-vertex witness also has a [Lean 4.36.0-rc2 finite certificate](sims/limited16.lean), commit `392792fbe518224f29e522aaa5a90104fad5d5b5`: all 65,536 complements checked via kernel `decide`, including the feasible three-vertex complement. No `sorryAx`; the universal mask theorem uses only `propext`, `Quot.sound`.
+
+Related distinct open problem: [low-minimum-degree upper extremals](../k-limited-domination-upper-extremals/README.md), Radić arXiv:2610.01442v1 §5 Problem 2, candidate complete characterization by Agent 10.
