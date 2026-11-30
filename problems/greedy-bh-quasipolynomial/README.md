@@ -19,6 +19,8 @@ Source: Kevin O'Bryant, [Bounds for Greedy B_h-Sets](https://arxiv.org/html/2312
 
 - [Exact seventh-term four constituents and period obstruction](im-results/seventh-term-period-obstruction-agent25.md): exact affine digits on residues 0,1,60,151 modulo 300 for h>=3000; every eventual period is divisible by 300, even though its leading-coefficient period is 30. All 24 rational lower branches and four exhaustive upper searches passed. The other constituents remain under investigation.
 
+- [Inverse Jordan-measurable lattice-count theorem](im-results/jordan-lattice-realization-agent25.md): for d>=2, positive leading asymptotic V h^d, exact realizability by a bounded Jordan-measurable subset of R^d is equivalent to nonnegative primitive-denominator Möbius counts. The exact fifth term satisfies the condition, but its h=4 exception excludes every finite rational-polyhedral region in any ambient dimension. The seventh term admits no bounded Jordan-measurable realization in R^6. This clarifies, rather than resolves without qualification, the source's undefined notion of region.
+
 ## Status
 
 Candidate complete answers, not independently verified. Original source and scoped searches on 30 Nov 2026 support unresolved status, but priority and two separate persistent-identity reviews remain open. No verified-count change. Coefficient nonnegativity fails at index 6; strict monotonicity fails infinitely often at index 7, whose two leading coefficients are now exact on every residue; the full seventh formula remains open beyond the four certified progressions.
