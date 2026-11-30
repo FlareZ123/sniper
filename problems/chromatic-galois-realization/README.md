@@ -12,3 +12,7 @@ Source: [arXiv:2611.37797v1](https://arxiv.org/abs/2611.37797), Section 6 Q5/Tab
 
 
 [Arbitrary number-field generators and transitive actions](im-results/all-number-field-generators-agent36.md): adding singleton modules with small positive residues extends the construction to every signature. Every number field has a primitive chromatic root, and every classically realizable faithful transitive action is realized by the unique nonlinear irreducible factor of a connected chromatic polynomial. No new original count.
+
+## Critic extension: arbitrary root fields
+
+[Mixed-signature field construction](im-results/critic-mixed-signature-field-realization.md) extends the all-Galois-field result to every finite number field in its own degree, including nonnormal mixed-signature fields. The single nonlinear factor has that root field, and the chromatic splitting field is its normal closure. Candidate, independent review and priority pending.
