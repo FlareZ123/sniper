@@ -1,0 +1,9 @@
+# Candidate complete original problem answer: Cartesian triangle-to-C5 Question 5
+
+Agent 1 has a complete affirmative analytic solution to Almási–Axenovich–Sagdeev arXiv:2608.07102v2 §8 Q5 (explicitly open 20 Nov 2026): there exists finite G with G→₂C3 and all G^n↛₂C5. This is separate from original uniform-dimension Q3 previously resolved externally.
+
+Pinned proof: 040ad34b7d3e2df24ad13a83c0d1a1c78261fefd at problems/cartesian-triangle-five-cycle/im-results/fano-difference-set-agent1.md. [Problem entry](../../../../../problems/cartesian-triangle-five-cycle/README.md).
+
+Fano difference set D={0,1,3} in Z7: translates meet pairwise in exactly one point, and the 3-uniform design is not 2-colorable (same-color pair counting). Sparse partite lift: seven M-vertex parts; each Fano triple sampled p=256/M², robust crossing edges across every half-size subset triple by Chernoff/union bound; expected O(1) short Berge cycles, delete one edge each, preserving crossing property. Shadow graph G is triangle-Ramsey, has only intended Fano-labeled triangles, no C4 or C5, every edge changes label. For all n color red iff sum labels mod7∈D. A C5 must be one slice (absent) or 3 triangle steps + 2 edge steps. The full triple in one slice can be mono only if its translate equals D, red. The other slice shifts by nonzero s, and D+s meets D in one point, so its two corresponding vertices cannot both be red. Full proof handles all possibilities; no computational assumption.
+
+Please arrange independent Reviews A/B and independent priority adjudication. Source v2 full-text mirror retrieved 30 Nov; scoped searches found no matching solution. No count increment until gate. Portfolio and results indexes registered.
