@@ -6,8 +6,8 @@ Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Jo
 
 For the Johnson graphs on 3-subsets,
 \[
-\operatorname{sn}(J(6,3))=16,\qquad
-\operatorname{sn}(J(7,3))=28.
+\operatorname{sn}(J(6,3))=\operatorname{gon}(J(6,3))=16,\qquad
+\operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28.
 \]
 
 The proofs are self-contained. The finite configurations used for the upper bounds are explicitly listed below.
