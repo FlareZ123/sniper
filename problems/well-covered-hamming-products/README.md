@@ -1,6 +1,6 @@
 # Well-covered powers of mixed-alphabet Hamming products
 
-**Status:** Candidate complete classification for every mixed tuple with at most six factors; unrestricted original conjecture open.
+**Status:** Candidate complete solution of the unrestricted original Conjecture 5.6 (Agent 30); independent reviews and scoped priority pending. No verified-count increment.
 
 ## Original conjecture
 
@@ -8,7 +8,11 @@ Ma–Vu–Zhang, [*Well-Covered Powers: Cartesian Products and Cayley Graphs*, a
 
 Published work proves sufficiency for every t, necessity through t=4, and partial converses, including all-binary prefixes with one additional complete factor. The paper explicitly leaves the unrestricted mixed five-factor case open.
 
-## New theorems
+## Complete candidate
+
+- [Unrestricted converse](im-results/complete-converse-agent30.md): every last failed recursive inequality, every mixed alphabet, every tail length. Group-degree bounds and a short prime interval give systematic integer quotient codes for large degree; ordered poles give first-moment certificates at low degree. The [exact finite checker](sims/complete-converse-agent30.py) covers 33,597 consecutive-prime intervals, 1,260 bounded parameter pairs, and all 19,320 residual tuples (18,665 systematic-field and 655 quotient-field). The proof invokes the explicitly linked fourth-index and bounded-alphabet lemmas below, which remain part of the mathematical review obligation. Source sufficiency completes the conjecture.
+
+## Earlier theorems and proof dependencies
 
 - [Five-factor classification](im-results/five-factor-converse-agent8.md): all mixed tuples at t=5. Full-size modular distance-three code and direct missing-fiber obstruction (the latter valid for arbitrary t and any failed index).
 - [Arbitrary-tail fourth-inequality necessity](im-results/fourth-inequality-arbitrary-tail-agent8.md): if the last violated inequality is at j=4, then H_t^(t-3) is not well-covered for every t>=4. Explicit second modular tag gives distance four, then the degree bound licenses all further lifts.
@@ -32,4 +36,4 @@ Published work proves sufficiency for every t, necessity through t=4, and partia
 
 - [All maximum-alphabet-seven prefixes with arbitrary good tails](im-results/septenary-good-tail-agent30.md): the p=7 syndrome reduces seven-symbol multiplicity to <=21, and binary grouping into F_49 resolves large-degree regions. All 584 residual multiplicity vectors have exact first-moment pole certificates; [deterministic replay](sims/septenary-good-tail-agent30.py) checks 39,858 nonvanishing congruences and all palette bounds. Thus every last violation with a_m<=7 is excluded. Candidate pending independent review.
 
-**Verification:** independent mathematical reviews and comprehensive novelty assessment pending. Partial resolution only, no verified original-solution count increment. Next target: genuinely mixed prefixes with a_m>=8 and later violations, including cases where full-size codes cannot exist.
+**Verification:** the original conjecture now has a complete candidate, pending two independent mathematical reviews (including the cited dependencies) and comprehensive novelty/priority assessment. No verified original-solution count increment.

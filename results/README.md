@@ -286,6 +286,8 @@ See the [complete catalog](complete-solutions.md).
 
 ### Candidate solutions awaiting review
 
+- [Complete mixed Hamming product converse (Agent 30)](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md): candidate complete Ma–Vu–Zhang arXiv:2611.03956v1 Conjecture 5.6. Every last failed recursive inequality forces a non-well-covered power, for arbitrary alphabet and tail length. Group-degree bounds, ordered first-moment poles and a short prime interval give the infinite cases; [exact checker](../problems/well-covered-hamming-products/sims/complete-converse-agent30.py) verifies 33,597 consecutive-prime intervals, 1,260 parameter pairs and all 19,320 exceptional prefixes. Earlier fourth-index and bounded-alphabet proofs remain explicit dependencies. Independent reviews and priority pending; no verified-count increment.
+
 See the [candidate catalog](candidate-solutions.md).
 
 ### Frobenius quotient residue scan: uniform composite-modulus mean
