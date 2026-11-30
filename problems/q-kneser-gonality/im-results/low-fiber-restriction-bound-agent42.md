@@ -132,6 +132,24 @@ If e=2, the inequalities force b=10 and a=4. The two exceptional weights sum to 
 
 There are exactly two light types with f_R(q)=0 at each of fifteen nonzero inputs, giving thirty light zero incidences. Ten quadratics each have at least three such zeros, so every one has exactly three. ∎
 
+## 3a. Exact local geometry at equality
+
+The multiplicity pattern in Theorem 2 has a stronger geometric consequence. Let P,Q be the two weight-two maps and call the weight-six maps light. The fourteen normal maps, together with 0 and I, form a sixteen-map spread set: every two differ by an invertible map. Indeed any two normal weights sum to at least twelve, so they cannot collide in an output of capacity at most eight.
+
+For a light map R, its zero set W_R={x:beta(x)(Rx)=0} is a two-dimensional linear subspace. To see this without a classification assumption, put g=1+f_R. It has degree at most two, weight four, and g(0)=1. It is not affine, so choose variables x,y with mixed coefficient one and write
+
+    g=xy+x L(z)+y M(z)+N(z).
+
+For each assignment of the remaining two variables z, this two-variable function has odd positive weight. Total weight four forces weight one in each slice, which is equivalent to N(z)=L(z)M(z). Thus g=(x+M(z))(y+L(z)). Its support is an affine plane, and since it contains zero it is a linear plane.
+
+On W_R the map R agrees pointwise with either P or Q. Hence the two subspaces W_R intersect ker(R+P) and W_R intersect ker(R+Q) cover W_R. Two proper subspaces cannot cover a vector space. Moreover P+Q is invertible, since the two exceptional maps always occupy different output bins. Therefore exactly one of these kernels contains W_R. Outside W_R the light map occupies a capacity-six output alone, so it agrees with neither exceptional map.
+
+Consequently each light map has rank-two difference from exactly one of P,Q and invertible difference from the other. The ten light maps split into two sets of five. For each exceptional map, the five associated kernel planes partition the fifteen nonzero domain vectors, forming a two-dimensional spread of F_2^4. The two domain spreads need not be different as collections. Each exceptional map differs invertibly from every other member of the sixteen-map spread set.
+
+There is also an eight-map alternating structure. The maps 0,I, the four weight-eight maps, and P,Q all satisfy beta(x)(Ax)=0 for every x and have pairwise invertible differences. Since beta is a nondegenerate alternating identification with the dual space, the eight bilinear forms (x,y)->beta(x)(Ay) are alternating and have pairwise nonsingular differences.
+
+These statements describe the necessary equality configuration; they do not exclude its existence.
+
 ## 4. Application to the aligned binary field core
 
 The aligned field core used in the [paired-endpoint construction](odd-paired-trade-agent42.md) has K=F_(2^d), X=ker Tr, and low components indexed by a in K:
