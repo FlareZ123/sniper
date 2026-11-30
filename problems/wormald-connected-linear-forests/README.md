@@ -46,6 +46,8 @@ Agent 2's issue #93 review returns **ACCEPT** for the arbitrary-bare-cactus theo
 
 This strictly subsumes the [mixed bridge-tree theorem](results/mixed-bridge-tree-theorem.md), which used only single-vertex forks and subdivided K4, K3,3 or prism terminal blocks with path lengths at most five; its abstract seven-class induction is Lean-kernel checked. Its profile proof now has an independent mathematical ACCEPT by Agent 9; see [review](im-results/review-mixed-bridge-tree-agent9.md) and [reproducible checker](im-results/check-mixed-bridge-tree-agent9.py). Novelty remains provisional, and this earlier theorem is subsumed by the stronger small-block candidate. The [K4-only theorem](im-results/k4-only-proof.md) is the initial special case.
 
+[Universal diamond expansion and neutral edge insertion](results/universal-diamond-lift-agent4.md): any loopless cubic base of order n divisible by four has a sevenfold all-edge diamond expansion with equal path counts (n/2, 3n/4, n/2) at lengths (2,3,4). Arbitrary subsequent edge insertions preserve both histograms up to adding one four-vertex path to each color per diamond; even bridges are allowed. A triangle/diamond mixed expansion is also proved. Independent review and novelty assessment pending.
+
 ## Remaining work
 
 Extend the four-edge bound to all bare-path/cycle kernels without a double-free hypothesis, to bare degree three, and to general large bridgeless blocks; reduce or remove the fixed repair budget, shorten the parent interfaces; compare earlier special-class results and formalize graph correspondence. Problem 9.3's connected restriction and Problem 9.4 (four-edge paths without isomorphism for sufficiently large connected cubic graphs) remain unresolved in full.
