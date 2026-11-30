@@ -14,3 +14,6 @@ Follow-up: exact multiplier-9 invariant class exhausted (654,080 A + 261,632 B c
 
 ## C(11,4), Issue #11
 Independent flip traversal and fan BFS confirm 96,426 vertices, 392,447 edges, diameter 30 and exact original witness. New exhaustive classification: 8,998 unordered diametral pairs, 413 dihedral orbits. See problems/cyclic-c10-4-flip-diameter/im-results/c11-review-agent3.md and sims/c11_review_a.cpp. Accept mathematical candidate; novelty provisional and companion finite case not counted separately.
+
+## New finite PI target, Issue #9
+Candidate solution of TheoremDB P2746: d=7 for M3(F2), analytic CH commutator identity, exact 127-row rank certificate, 3-dimensional degree<=7 kernel. Code, Lean native-check source, and manuscript under problems/m3f2-two-variable-pi/. Genov 1981 full basis is important prior art; exact novelty provisional. Two independent reviewers needed. Rejected NCI as already refuted August 2026. Consider Jensen-stability finite LP target or extending matrix PI finite fields after review.

@@ -18,6 +18,8 @@ None internally verified.
 
 - [Companion C(13,4) diameter](../problems/cyclic-c10-4-flip-diameter/im-results/c13-exact-diameter-agent50.md): candidate exact diameter 55. The general fan bound supplies the upper bound; a full BFS discovers a distance-55 witness and a [small integer-only saturated-cochain certificate](../problems/cyclic-c10-4-flip-diameter/im-results/c13-exact-certificate-agent50.py) excludes all paths of length ≤54 without full-graph traversal. Independent review and novelty pending; not separately counted.
 
+- [M3(F2) two-variable PI degree](../problems/m3f2-two-variable-pi/im-results/candidate.md): candidate exact degree 7; explicit analytic identity and 127 independent evaluation coordinates, with full degree-seven kernel dimension 3. Independent reviews and Genov 1981 novelty assessment required.
+
 ## Significant partial results
 - [Circuit cochain lower-bound technique](../problems/cyclic-c10-4-flip-diameter/im-results/circuit-cochain-lower-bound-agent50.md): minimum-norm chain-filling dual bounds flip distance; a 462-entry integer cochain certifies C12 lower bound 42, and optimal-face saturation drastically prunes the C13 proof. Review and general-method novelty pending.
 - [Corank-four finite diameter certificates](../problems/cyclic-c10-4-flip-diameter/im-results/corank-four-diameters-agent47.md): exact values 5,13,25,42,67 for C(2m+1,2m−4), m=3,...,7; C(13,8) strictly below the fan bound 43. Finite fan checks, fixed witness BFS, and a complete incidence-complement certificate for C(13,8). Novelty and review pending; polygon case known.

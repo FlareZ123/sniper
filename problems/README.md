@@ -18,4 +18,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exactly two TF-cousins for every odd n>=3 by full covering-involution classification; two reviews and v4 novelty pending. |
 
+| [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |
+
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
