@@ -81,7 +81,7 @@ r^2-(i+1)r-(j+1) = 0 (mod p).
 ```
 Its discriminant is Delta=(i+1)^2+4(j+1). For every p and Delta, the number of roots modulo p is at most
 ```
-8^omega(p) * sqrt(gcd(Delta,p)).
+4*2^omega(p) * sqrt(gcd(Delta,p)).
 ```
 To see this, work prime-power by prime-power. For an odd prime power q^a, completing the square is a bijective change of variable and the number of square roots of Delta modulo q^a is at most 2 sqrt(gcd(Delta,q^a)). For q=2, the completing-square map has fibers of size at most 2, while a square congruence has at most 4 sqrt(gcd(Delta,2^a)) roots. The latter square-root bounds follow by separating the valuation v_q(Delta): if v>=a there are at most q^floor(a/2) roots; if v<a is odd there are none; if v=2s<a, divide by q^(2s), leaving a unit square congruence with at most 2 roots for odd q and 4 for q=2, and at most q^s lifts. Multiplying the local bounds proves the claim.
 
@@ -98,12 +98,12 @@ If I_p(r)<=t, at least one such pair (i,j) is a root of its quadratic. A union b
 #{r mod p : I_p(r)<=t}
  <= 32 * 8^omega(p) * tau(p) * t * sqrt(p).
 ```
-Set C=32*8^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=16C^2, t>=sqrt(p)/(4C), while the displayed count is at most p/2. Hence at least half the residues have I_p(r)>t and
+Set C=32*2^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=16C^2, t>=sqrt(p)/(4C), while the displayed count is at most p/2. Hence at least half the residues have I_p(r)>t and
 ```
 (1/p)sum_r I_p(r) >= t/2 >= sqrt(p)/(8C)
-                         = sqrt(p)/(256*8^omega(p)*tau(p)).
+                         = sqrt(p)/(1024*2^omega(p)*tau(p)).
 ```
-Since tau(p)=p^(o(1)) and 8^omega(p)=p^(o(1)), this is p^(1/2-o(1)). Combined with the upper bound, the mean has logarithmic exponent exactly 1/2 for all moduli.
+Since tau(p)=p^(o(1)) and 2^omega(p)=p^(o(1)), this is p^(1/2-o(1)). Combined with the upper bound, the mean has logarithmic exponent exactly 1/2 for all moduli.
 
 ## Corollary: composite-modulus branch-complexity lower bound
 
@@ -118,8 +118,8 @@ r^2-(i+1)r-(j+1) = 0 (mod p).
 ```
 Since 0<=i,j<=p-1, its discriminant Delta=(i+1)^2+4(j+1) is positive and gcd(Delta,p)<=p. The prime-power root bound above therefore shows that every fiber has size at most 8^omega(p)*sqrt(p). As the fibers partition all p residues (or the p-1 nonzero residues),
 ```
-|B_p|   >= sqrt(p)/8^omega(p),
-|B_p^x| >= (p-1)/(8^omega(p)*sqrt(p)).
+|B_p|   >= sqrt(p)/(4*2^omega(p)),
+|B_p^x| >= (p-1)/(4*2^omega(p)*sqrt(p)).
 ```
 By Liu's Theorem 5.11, |B_p| is exactly the minimum possible Y-degree of a nonzero polynomial H(X,Y) satisfying H(a,G(a,p))=0 for every integer a>p. Thus this gives a uniform composite-modulus lower bound p^(1/2-o(1)) on the minimal branch-relation degree. For prime p, Liu's Proposition 5.9 gives the much stronger |B_p^x|>=(p-1)/2; the present estimate is intended as an extension to composite moduli, not an improvement in the prime case.
 
