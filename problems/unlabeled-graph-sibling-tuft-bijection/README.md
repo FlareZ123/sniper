@@ -1,0 +1,79 @@
+# Sibling–tuft symmetry on unlabeled connected graphs
+
+**Status:** proposed open problem; source explicitly identifies the bijection as open (checked 2026-11-30). No solution, partial theorem, or novelty claim is made here.
+
+## Exact problem
+
+Let (G) be a finite simple connected graph and write (ar N(v)={v}\cup N(v)). Define
+\[
+s(G)=\max_{v\in V(G)}|\{u\ne v:\bar N(u)=\bar N(v)\}|,
+\qquad
+t(G)=\max_{v\in V(G)}|\{u:\deg(u)=1,\ uv\in E(G)\}|.
+\]
+For each (n\ge1), let \(\mathcal C_n\) be the isomorphism classes of connected simple graphs on (n) vertices. Theorem 1 of the source proves
+\[
+\sum_{G\in\mathcal C_n}x^{s(G)}y^{t(G)}
+=
+\sum_{G\in\mathcal C_n}x^{t(G)}y^{s(G)}.
+\]
+**Open objective:** construct an explicit, mathematically meaningful bijection \(\Phi_n:\mathcal C_n\to\mathcal C_n\) satisfying \(s(\Phi_n(G))=t(G)\) and \(t(\Phi_n(G))=s(G)\). A stronger and well-motivated objective is an involution equivariant with respect to the reduction below. The source does not formally define “natural”; a construction should state its effective combinatorial rules and prove it is well-defined on isomorphism classes.
+
+## Source and dated open-status evidence
+
+Florian Fürnsinn, Moritz Gangl, and Martin Rubey, “Unexpectedly, a Symmetry on Unlabeled Graphs,” *The Electronic Journal of Combinatorics* **33**(4) (2026), Paper P4.32, DOI [10.37236/15312](https://doi.org/10.37236/15312). Published 2026-11-06.
+
+- The abstract states the symmetric distribution and explicitly says an explicit bijection interchanging the parameters remains open.
+- Theorem 1 is the exact equidistribution statement.
+- Theorem 3 proves the stronger fiberwise statement: for each connected leafless point-distinguishing graph (R), the two parameters have symmetric joint distribution on the connected graphs with (n) vertices reducing to (R).
+- Section 10 (“Towards a Bijection”) gives the decorated-graph formulation and explains why direct tag exchange does not work.
+- Theorem 4 gives a second enumerative coincidence, between connected bi-point-determining graphs and connected leafless point-distinguishing graphs; the authors also state that they do not have a bijective proof for it. This is related but distinct.
+
+This is a peer-reviewed EJC article, not merely an unreviewed preprint. The open-status assessment is source-based and checked 2026-11-30; it is not an exhaustive search for any very recent independent solution.
+
+## Structural reduction already available
+
+For (G\ne K_2), the source defines its **reduction** by repeatedly removing all leaves and contracting each maximal group of siblings to one vertex. The result is a connected leafless point-distinguishing graph (R). Theorem 3 shows that the desired parameter symmetry holds separately inside every fiber of this reduction map. Thus a bijection can be sought fiberwise without moving between reduced cores.
+
+The source encodes (G) by a decorated graph (G_{\rm dec}):
+- remove leaves and tag a vertex adjacent to (k) leaves by (T_k);
+- replace each maximal sibling group of size (k+1) by one vertex tagged (S_k);
+- retain all other vertices untagged.
+
+Proposition 32 characterizes valid decorated graphs:
+1. an isolated vertex is not tagged (S_1) or (T_1);
+2. if two vertices in the decorated graph are siblings, at least one has a (T_k) tag;
+3. every untagged leaf is adjacent to a vertex tagged (S_k).
+
+The original order is
+\[
+|V(G_{\rm dec})|+\sum_{S_k\text{ tags}}k+\sum_{T_k\text{ tags}}k.
+\]
+The maxima of the (S)- and (T)-tag indices recover (s(G)) and (t(G)), respectively (empty-tag maximum zero).
+
+Naively exchanging every (S_k) and (T_k) is invalid in general: it can violate condition 3. Figure 11 exhibits this obstruction. A valid involution therefore needs a nonlocal repair/reconfiguration or a different canonical encoding; simply swapping each sibling cluster for a tuft is not a solution.
+
+## Promising research route
+
+1. Fix a reduced core (R) and work only in its fiber. Enumerate valid decorated graphs over (R), retaining isomorphism/automorphism information rather than labeled representatives.
+2. Regard each decoration as a finite weighted tagged configuration on a fixed core. Seek reversible local moves preserving total order and exchanging the largest (S)- and (T)-indices while restoring Proposition 32.
+3. Use the molecular-species decomposition as a count-level invariant and guide for pairing exceptional configurations obstructing direct tag exchange.
+4. Test candidate rules on canonical representatives for small (n), checking bijectivity, parameter exchange, reduction preservation, and involutivity independently. Finite tests are exploratory only.
+5. If no graph-level involution exists under a proposed naturality constraint, prove the obstruction precisely, then weaken the constraint while retaining an explicit effective bijection.
+
+## Proof obligations
+
+- Define the map independently of arbitrary vertex labels and prove it descends to isomorphism classes.
+- Preserve connectedness, simplicity, and vertex count.
+- Prove both parameter identities, including zero-tag, isolated-core, and (K_2) cases.
+- If claiming an involution, prove \(\Phi_n^2=\mathrm{id}\).
+- If claiming reduction equivariance, prove the reduced core is unchanged.
+- Distinguish an explicit constructive bijection from a tautological ranking/sorting bijection.
+- Compare the construction against the published species proof and Section 10 obstructions.
+
+## Related distinct question
+
+Theorem 4 states that connected bi-point-determining graphs and connected leafless point-distinguishing graphs have equal counts at each order, and explicitly notes the absence of a bijective proof. This may merit a separate dossier if a concrete route emerges; it is not part of this target.
+
+## Current conclusion
+
+This is a newly indexed discovery, not a mathematical result. The contribution at registration is the precise source-pinned problem statement, the fiberwise reduction route, and the obstruction to the obvious tag-swap. No complete solution or partial theorem is claimed.
