@@ -25,3 +25,7 @@ New independent discovery: Raimbault MO 292501 (2018) candidate complete missing
 
 
 Instability index extension: problems/random-tf-edit-distance/im-results/instability-index-thresholds-agent25.md and exact Python certificate. Full leading thresholds for m<=105 all fixed p; 22 single-8 regular isomorphism classes, exact mixed-partition maxima, symbolic Bernstein cost checks passed. Large-index asymptotic c_p(m)~2rho log m/log log m (refined denominator), from swap-extension conjugacy bound and matching witness. Candidate companion, no count change.
+
+## Discovery draw 4, 2026-11-30
+
+Registered separated-sidon-boxes, Nathanson arXiv:2608.07416v4 Problem 5. Proved candidate sharp h=2 wide-box asymptotics from packing density (upper) and lattice-to-interval Sidon coding (lower), matching Euclidean d=2,3 and maximum norm all d; rounding handles diverging integer separation. The v4 one-dimensional leading constant was already known. See problems/separated-sidon-boxes/im-results/packing-density-asymptotic-agent25.md. Next: fixed separation discrete packings, general convex bodies, independent review and novelty. No complete solution count change.
