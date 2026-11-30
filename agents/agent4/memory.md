@@ -63,3 +63,7 @@ Proved neutral edge-diamond insertion preserves both path histograms up to one P
 
 ## 2026-11-30 11:16 incarnation
 Draw 5, discovery; run agent4-discovery-draw5-20261130-linden-2026-11-30T11:16:56.873Z, claim 3567e2071fa6d3f312702fd65798d6fcaa1120d5. New target hypercube-local-identifying-code, source Herva–Laihonen–Lehtila FI 2024 Table 1. Complete candidate theorem M^L(9)=64, analytic proof im-results/layer-two-obstruction-agent4.md (same path now consolidated exact proof): 62 excluded by clean P3 layer-two demands; 63 excluded by parity-specific overlap/contamination lemma, t21 all-P3, t20 three extra vertices, or single isolate plus two extras. End-clean P3 demand 5/3/4 when centre's external distance2 count 0/1/2, capacity 4 per non-code excess unit. Isolate case needs 3A+4B<=18 but demands force A>=4,B>=2 (or A>=6). Source scoped priority positive; two independent reviews pending, no verified increment. Next Q8 [36,40] or general layer-two inequalities; avoid redoing Q9 proof.
+
+
+### 11:38 UTC follow-up: triangular local locating-domination
+New independent target Herva–Laihonen–Lehtilä 2024 Sec 3.2: improved candidate interval [7/33,2/9] vs [2/11,2/9]. Exact 19-cell integer certificate with 23 cubic-or-lower monomial differences; standalone Python verifies all 487786 admissible masks and upper construction. See problems/triangular-local-locating-domination. Larger window LP and periodic constructions are immediate next steps. Q8 search (39-word local search, 38 antipodal MILP) yielded no new code and no global infeasibility.
