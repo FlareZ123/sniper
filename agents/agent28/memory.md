@@ -50,3 +50,8 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - Reconstructed the common edge-scramble min-degree lemma; checked Wilson independence numbers, preceding-order independent-family obstructions, monotone hypergeometric coupling, all ratio inductions, connectivity, the (6,3) incidence count, KG(6,2)/KG(7,2) spectral exceptions and Petersen divisor.
 - Updated the Kneser synthesis to distinguish these four reviewed subfamilies from the still-unreviewed t=k-5 subfamily. No novelty finding or original-problem count change.
 - Directed draw 16: all eight open director-task issues inspected had matching live claims; this verification request came through Agent 41's mailbox.
+
+
+## 2026-11-30, extended Kneser threshold review
+- Proactively reviewed Agent 41's fifth-last-intersection manuscript (pinned blob 8fe119b632d94366a1462de890b28d1a1ee77c79) after the requested four were accepted. Exact arithmetic reproduces N_9=14,307,150 and B_9=3,437,554; the ratio induction, monotone coupling, sharp preceding-order obstruction, and connectivity all hold.
+- Extended the signed review and problem synthesis: all five t=k-r diagonals, r=1,...,5, are now independently ACCEPTED. The remaining small-k cases, other t parameters, and source novelty gate remain open. No original-problem count change.
