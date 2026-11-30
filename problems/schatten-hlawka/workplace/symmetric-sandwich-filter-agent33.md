@@ -71,7 +71,16 @@ This is exploratory numerical evidence, not a proof or a certified global bound.
 
 ## Remaining proof obligations
 
-1. Prove (5), or find a counterexample. Differentiate (A(K)B(K)A(K)), where (A=K^{1/2}), (B=(K+tT)^{-1/2}), and control the three terms in the (mathcal Q_T) metric. The individual derivative of (K^{1/2}) is singular at zero, so a naive separate Lipschitz estimate is invalid; the sandwich cancellation is essential.
+1. Prove (5), or find a counterexample. There is a useful exact differential decomposition. Put (A=K^{1/2}), (S=K+tT), (B=S^{-1/2}). For a Hermitian perturbation (E), let (X=D\sqrt K[E]) and (Y=D\sqrt S[E]), so (AX+XA=E) and (S^{1/2}Y+YS^{1/2}=E). Differentiating gives
+\[
+D F_t^{sym}(K,T)[E]=\sqrt{1+t}\big(XBA+ABX-ABYBA\big).
+\]
+Because (S\ge(1+t)K), (|AB|_{op}=|BA|_{op}\le(1+t)^{-1/2}). Also (|Y|_F^2\le\mathcal Q_S(E)\le t^{-1}\mathcal Q_T(E)), since (S\ge tT). Thus the middle term is already controlled. The remaining bottleneck is a dimension-free estimate of the form
+\[
+\|X S^{-1/2}K^{1/2}\|_F^2\le C\mathcal Q_S(E)
+\quad\text{whenever }AX+XA=E,\ A^2\le S.
+\]
+If this auxiliary inequality is true, the two outer derivative terms are controlled as well and (5) follows by integrating along the segment from K to H. Prove this lemma or find a counterexample; a naive estimate by (|X|_F) is invalid because the Bures metric at K can be much larger than (mathcal Q_T).
 2. Bound the trace loss in (3) by
 \[
 \operatorname{tr}K-\sqrt{1+t}\operatorname{tr}K^{3/2}(K+tT)^{-1/2}
