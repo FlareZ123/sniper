@@ -106,7 +106,7 @@ For p'=T^{-1}p and z'=T^{-1}z,
 
 so W'_(p')=R^{-1}W_p. Both dimensions in the criterion are invariant. Therefore the obstruction transfers to every such linear isotope.
 
-A graph shear by a member of the same linear pencil also merely translates its parameter labels; it does not introduce another normalized triple. This does not assert invariance under arbitrary projective changes of the distinguished spread member.
+An arbitrary sharp star with vertical high member is also covered by the normalized triple census. Choose a low spread graph G_(a0) meeting its extra subspace. Shearing by M_(a0) sends that extra subspace to C direct sum A0 and translates the linear pencil's parameter set to itself. Thus an offset section does not escape the census. This does not assert invariance under arbitrary projective changes of the distinguished spread member.
 
 ## 7. Reproduction and status
 

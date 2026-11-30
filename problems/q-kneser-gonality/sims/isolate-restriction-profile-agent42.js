@@ -2,7 +2,7 @@
 /* Exact certificate for the isolate-restriction profile, Agent 42.
    Run: node isolate-restriction-profile-agent42.js
    No external dependencies. Matrices are encoded by three 3-bit columns. */
-function checkIsolateProfiles() {
+function checkIsolateProfiles(includeOrbits=false) {
   function assert(ok, message) { if (!ok) throw new Error(message); }
   function apply(m, x) {
     let y = 0;
@@ -110,6 +110,7 @@ function checkIsolateProfiles() {
   /* A twelve-type support with one saturated type has eleven of its twelve
      neighbors. A singleton remaining bin would force another saturated type. */
   let saturatedSupports = 0;
+  const saturatedThirteenProfiles = [];
   for (const v of indices) {
     const ns = indices.filter(u => adj[v][u]); let validOmissions = 0;
     for (const omit of ns) {
@@ -140,10 +141,20 @@ function checkIsolateProfiles() {
         assert(numerator === 48,"unique fractional profile satisfies every equation");
       }
       assert(16 % 3 !== 0,"fractional profile is not integral");
+      /* Restore the omitted neighbor: all integral saturated thirteen-type profiles. */
+      for(let t=1;t<=5;t++) {
+        const weights=indices.map(u=>u===v?16:u===omit?16-3*t:big.includes(u)?t:small.includes(u)?16-t:0);
+        assert(weights.filter(Boolean).length===13 && weights.filter(m=>m===16).length===1,
+          "thirteen types with one saturated type");
+        assert(rows.every(row=>row.reduce((sum,u)=>sum+weights[u],0)===16),
+          "saturated thirteen-type equations");
+        saturatedThirteenProfiles.push({weights,t});
+      }
     }
     assert(validOmissions === 1,"unique admissible omission");
   }
   assert(saturatedSupports === 48,"forty-eight fractional saturated supports");
+  assert(saturatedThirteenProfiles.length===240 && new Set(saturatedThirteenProfiles.map(p=>p.weights.join(","))).size===240,"240 saturated thirteen profiles");
   /* Exhaust all twelve-type supports with two entries in each of the 42 bins.
      At each step choose an unfilled bin, and choose all remaining entries in
      that bin. Saturated bins discard every incompatible unchosen column. */
@@ -198,7 +209,51 @@ function checkIsolateProfiles() {
   assert(bipartiteSupports === 28 && oddSupports === 336 &&
     allIntegerProfiles.length === 756 &&
     new Set(allIntegerProfiles.map(w => w.join(","))).size === 756,"756 distinct integer profiles");
-  return {
+  /* Natural high-fiber coordinate changes: conjugation and exchange of 0,I. */
+  const gl = Array.from({length:512},(_,i)=>i).filter(invertible);
+  assert(gl.length === 168,"GL(3,2) order");
+  const typeIndex = new Map(types.map((m,i)=>[m,i])), actions = [];
+  for(const g of gl) {
+    const gi = gl.find(h=>compose(g,h)===I);
+    assert(gi !== undefined,"group inverse");
+    for(const e of [0,I]) actions.push(types.map(m=>typeIndex.get(compose(g,compose(m^e,gi)))));
+  }
+  assert(new Set(actions.map(p=>p.join(","))).size===336,"336 distinct profile actions");
+  const smallProfiles = singers.map(s=>indices.map(i=>s.includes(i)?16:0)).concat(allIntegerProfiles);
+  const known = new Set(smallProfiles.map(p=>p.join(","))), visited = new Set(), profileOrbits = [];
+  for(const p of smallProfiles) {
+    if(visited.has(p.join(",")))continue;
+    const orbit = new Set(actions.map(g=>{
+      const r=Array(48).fill(0);
+      for(let i=0;i<48;i++)r[g[i]]=p[i];
+      return r.join(",");
+    }));
+    for(const key of orbit){assert(known.has(key),"profile orbit closes in classified set");visited.add(key);}
+    profileOrbits.push({
+      size:orbit.size,support:p.filter(Boolean).length,
+      positiveWeights:[...new Set(p.filter(Boolean))].sort((a,b)=>a-b),
+      representative:p.map((m,i)=>m?[types[i],m]:null).filter(Boolean)
+    });
+  }
+  assert(visited.size===764 && profileOrbits.length===13,"thirteen small-profile orbits");
+  assert(profileOrbits.map(o=>o.size).sort((a,b)=>a-b).join(",") ===
+    [8,28,28,56,56,56,56,56,56,56,56,84,168].join(","),"orbit sizes");
+  const saturatedKnown=new Set(saturatedThirteenProfiles.map(p=>p.weights.join(",")));
+  const saturatedVisited=new Set(), saturatedOrbits=[];
+  for(const p of saturatedThirteenProfiles) {
+    if(saturatedVisited.has(p.weights.join(",")))continue;
+    const orbit=new Set(actions.map(g=>{
+      const r=Array(48).fill(0);
+      for(let i=0;i<48;i++)r[g[i]]=p.weights[i];
+      return r.join(",");
+    }));
+    for(const key of orbit){assert(saturatedKnown.has(key),"saturated orbit closure");saturatedVisited.add(key);}
+    saturatedOrbits.push({size:orbit.size,t:p.t,
+      representative:p.weights.map((m,i)=>m?[types[i],m]:null).filter(Boolean)});
+  }
+  assert(saturatedOrbits.length===5 && saturatedOrbits.every(o=>o.size===48) &&
+    saturatedVisited.size===240,"five saturated thirteen-type orbits");
+  const report = {
     status:"PASS", matricesExamined:512, admissibleTypes:48, incidenceRank,
     compatibilityDegree:12, compatiblePairs:{noCommonNeighbor:edgesZero,fourCommonNeighbors:edgesFour},
     singerSextets:singers.length, supportDichotomy:"6 or at least 12",
@@ -206,10 +261,16 @@ function checkIsolateProfiles() {
     twoCoverSearchNodes:nodes, twelveTypeSupports:solutions.length,
     singerPairSupports:bipartiteSupports, otherTwelveSupports:oddSupports,
     twelveTypeIntegerProfiles:allIntegerProfiles.length,
-    totalIntegerProfilesWithAtMostTwelveTypes:allIntegerProfiles.length+singers.length
+    totalIntegerProfilesWithAtMostTwelveTypes:allIntegerProfiles.length+singers.length,
+    naturalSymmetryActions:actions.length,smallProfileOrbits:profileOrbits.length,
+    saturatedThirteenProfiles:saturatedThirteenProfiles.length,saturatedThirteenOrbits:saturatedOrbits.length,
+    profilesWithAtMostTwelveTypesOrASaturatedType:1004,coordinateTemplatesForTheseProfiles:18,
+    smallProfileOrbitSizes:profileOrbits.map(o=>o.size).sort((a,b)=>a-b)
   };
+  if(includeOrbits){report.orbitRepresentatives=profileOrbits;report.saturatedThirteenRepresentatives=saturatedOrbits;}
+  return report;
 }
 if(typeof module !== "undefined") {
   module.exports = {checkIsolateProfiles};
-  if(require.main === module) console.log(JSON.stringify(checkIsolateProfiles(),null,2));
+  if(require.main === module) console.log(JSON.stringify(checkIsolateProfiles(process.argv.includes("--orbits")),null,2));
 }
