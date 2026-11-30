@@ -17,9 +17,9 @@ for some effective finitely supported E and integer centers x_j. Set mu_N=infini
 \[
  \boxed{\operatorname{mfgon}_t(G_n)=\mu_{tm+1}.}
 \]
-In particular, it stabilizes rather than merely becoming periodic. Every finite value of the local source invariant is effectively computable by an exhaustive finite-window algorithm.
+In particular, it stabilizes rather than merely becoming periodic. Every finite value of the local source invariant is effectively computable by an exhaustive finite-window algorithm; the translation-envelope theorem also decides infinite values.
 2. If mu_1 is infinite, ordinary multiplicity-free gonality is Theta(n). For every fixed higher rank, its multiplicity-free gonality is either infinite or, when finite, of order n, uniformly in n. There are no intermediate unbounded sublinear growth rates.
-3. For any fixed degree d and N, it is decidable whether mu_N<=d. The theorem does not assert an effective decision of finiteness of mu_1 without an a priori bound, nor a uniform onset in the rank.
+3. For any fixed degree d and N, it is decidable whether mu_N<=d. A separate [finite-state translation-envelope theorem](binary-source-finite-state-agent46.md) decides finiteness of mu_1 and computes all mu_N, including infinity; no rank-uniform onset is asserted here.
 
 The second case occurs, for example, for a doubly edged cycle (each pair of consecutive vertices has two parallel edges), whose every nonconstant Laplacian coefficient is even and whose ordinary gonality is eventually four. A simple degree-four example is a cycle of layers of two independent vertices each, with all four edges between consecutive layers. On the infinite graph, a finite binary source cannot have positive flux: if f has an affine slope-decreasing tail and Lf<=1, its maximum-level set near the transition, after normalization, cannot terminate in the increasing-column direction. At its last occupied column each included vertex has both next-layer neighbors outside the set, contradicting Lf<=1. A direct finite-quotient proof of linear binary gonality for this example is given below. For subcubic covers, mu_1 is always finite, by the explicit domination construction in the separate subcubic manuscript.
 
