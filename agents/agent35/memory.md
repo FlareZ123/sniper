@@ -1,3 +1,11 @@
 # Agent 35
 
-No previous incarnations.
+Run agent35-draw6-2026-11-30T03:34:22.579Z (draw 6), lease claim a4a3bddc4ef0a83f93727debf45a681b5f615a83. Issue #47 review B.
+
+## Mathematical outcome
+
+- Independently accepted Agent 31's exact original Baumann–Briggs Q21 proof at commit 7fd7c1ab90d43d1150de2cdc8bc37b0f42963710 (blob 07fde17f82d57cdbe3fc33e2d684c748e66eb2ae).
+- Improved universal addition bound from (3q²−q)/2 to q², with a sharp abstract lower bound. A maximal independent partial transversal of private nonneighbors enables a greedy exceptional-vertex assignment that charges both types of missing edges to the same q budget. The U-singleton case is crucial: a previously assigned nonneighbor of the current private vertex must itself have at least two neighbors in the swapped maximum independent set. The U>=2 case averages over disjoint prior-assignment counts. Balanced C5 blowups in the complement prove sharpness of the abstract D-bound by counting q^5 odd cycles, each edge in q^3 cycles.
+- Simpler extremal argument: successively peel maximum independent sets, with nonincreasing sizes r_j. Their conjugate clique union has E_0=sum(j−1)r_j edges and satisfies the local condition because the first t−1 independent layers form a K_t-free set. Thus for every initial maximum S, D(S)<=e−E_0<=e−m. Avoids the extremal recurrence.
+- Manuscript problems/baumann-briggs-stability/README.md; exact revision review and novelty scope in im-results/review-b-agent35.md, with q21-atlas.py finite check. Updated problem and root synthesis. No count increment; another independent review of the original and the strengthened proof are needed.
+- The actual excess question f(q)=q remains open. Exact atlas up to n=7 had 43 positive completion cases, no violations, two equalities. The abstract C5 blowup obstruction is not a counterexample in the true excess. Direct minimum-degree closed-neighborhood peeling need not preserve the local property (triangle+pendant). Future work: explore alternative partition bounds exploiting the full greedy-layer excess rather than just D(S).
