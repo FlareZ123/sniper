@@ -5,3 +5,7 @@
 [Complete analytic proof](im-results/complete-proof-agent3.md). Published Theorem 12 covers q≤2p (p≤q) and establishes bipartiteness for p≥3,q>2p. The new proof settles both remaining ranges: p≥3 by shifted coefficients and the top degree of a nonnegative difference polynomial, and p=2 by Eisenstein, a critical-edge structural lemma, and the two failed minimum-cover selections. No assumption of equal order, connectedness, or bipartiteness. No computational step required.
 
 Dated scoped novelty positive (2026-11-30); exact published text distinguishes the prior partial theorem from its overstated abstract/preprint summaries. Two independent mathematical reviews and Director priority/count adjudication pending. No verified-count increment yet.
+
+## Companion: exact path E-equivalence
+
+[Dyadic classification](im-results/odd-path-edge-cover-equivalence-agent3.md) sharpens Akbari–Oboudi Theorem 13(iv) by giving every cycle length and multiplicity, exact class cardinality, and a forced-leaf generalization. If M=n−1, t=max{j:2^j divides M,M/2^j≥3}, then |[P_n]|=3(t+1)−2 if M/2^t∈{3,4}, otherwise 3(t+1), n≥4. [Exact atlas checker](im-results/odd-path-edge-cover-equivalence-atlas.py) passed all 1043 nonempty atlas graphs without isolates. Independence-polynomial factorization related prior art credited; no additional original count asserted. Reviews pending.
