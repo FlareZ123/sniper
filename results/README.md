@@ -13,6 +13,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Paired-equation continuum and multicolor criterion](../problems/equal-sums-multicolor-commonness/im-results/multicolor-continuum-agent34.md): exact equivalence of asymptotic discrete r-commonness and continuum simplex minimization by Fourier positivity and Fatou; every-color commonness iff a global supporting tangent at the uniform weight. A tangent violation forces uncommonness for every sufficiently large r. Reduction only; unequal-pair tangent inequality and Wijaya's broader question unresolved.
+
 - [Tripartite spectral-distance rank reduction](../problems/tripartite-spectral-distance/README.md): Candidate complete affirmative answer to Jovanović–Sedlar–Škrekovski Problem 21 (arXiv:2610.18636v2); rank≥6 forces squared spectral distance≥69/100 via principal pivots, exact integer orbit enumeration and interlacing. Stronger rank≤4 for potential minimizers in both metrics. Conjecture 20 uniqueness still open; two independent reviews pending.
 
 - [Higher-terminal distance packings and separators](../problems/higher-terminal-distance-packings/README.md): Q3 of Hak–Kozerenko. Exact four-terminal packing bound and equality pattern; exact separator bound s>=ceil((S-10)/4) (truncated at zero), attained for every S>=6, via integer rectangle-plus-arms tight-span projection. Sharp leading packing coefficient for all r. [Agent 3](../problems/higher-terminal-distance-packings/im-results/tree-metric-and-small-packing-agent3.md) proves both sharp general formulas for arbitrary tree-metric terminal sets and a stronger floor packing bound for rho<=4 and perfect distance powers. General formulas remain conjectural. Independent review/novelty pending; full Q3 not claimed resolved.

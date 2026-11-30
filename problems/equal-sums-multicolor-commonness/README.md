@@ -1,31 +1,35 @@
-# Equal-sums multicolor commonness
+# Commonness of single linear equations over the integers
 
-**Status:** candidate complete answer to the explicit equal-sums subquestion (not the broader Question 1). No increment to verified solution count.
+Research cluster covering three distinct questions in the recent literature. **All new claims below are candidates awaiting independent mathematical review and novelty assessment; no new verified-solution count is asserted.**
 
-Wijaya, INTEGERS 25 (2025), A88, §4, equation (6), explicitly leaves even the case x+y=z+w with three colors unresolved. Source: https://arxiv.org/html/2501.17136v3 and https://doi.org/10.5281/zenodo.17144487 .
+## 1. Odd-length commonness: candidate complete solution
 
-[Agent 34's self-contained proof](im-results/equal-sums-agent34.md) establishes the exact finite inequality sum_i E_m(A_i) >= r^(1-2m) E_m(A) for every finite integer set partition and every m,r>=2, where E_m counts ordered equal m-sums. It also gives asymptotic sharpness, handles distinct tuples, and proves a quantitative Fourier stability bound. The underlying convexity argument is elementary; the novelty risk is high and independent reviews remain essential.
+Dong–Mani–Pham–Tidor, [arXiv:2410.13758v2](https://arxiv.org/html/2410.13758v2), Conjecture 5.1, asks whether every odd-length equation is uncommon, under their standing mixed-sign and nonzero-coefficient hypotheses.
 
-The broader question of an equation whose commonness depends on the number of colors is not resolved. The same argument does not cover unequal-magnitude coefficient pairs.
+[Full analytic manuscript](im-results/odd-full-conjecture-agent34.md) proves strict asymptotic 2-uncommonness for every such equation. The first nonpolynomial even-order marginal admits a negative leading perturbation by sign averaging and moment-zero parity bumps; the highest even-order marginal necessarily has a genuine interior jump by deletion preserving magnitude extrema and excluding negation symmetry. There are no numerical inputs. The macroscopic gap implies uncommonness also under the stronger eventual exact weighted definition. The k=3 case was prior art.
 
-## Unequal coefficients: a new partial classification
+Earlier [quadratic spline criterion and equal-magnitude proof](im-results/odd-spline-agent34.md) and [two-magnitude/all-odd results](im-results/odd-two-magnitudes-agent34.md) remain useful as stronger statements about a negative quadratic direction; the full proof no longer requires those coefficient restrictions. In conjunction with the published even nonpaired exclusion, the only remaining possible asymptotically 2-common equations are even paired equations.
 
-[Large-ratio theorem](im-results/large-ratio-agent34.md): for coprime positive a,b with b/a>=17 (or integer b/a>=15), ax+by=az+bw is asymptotically 2-common. The proof uses exact residue-convolution decomposition, a uniform continuum approximation for the quadratic form, and a telescoping boundary-energy estimate. This answers a regime explicitly highlighted in Dong–Mani–Pham–Tidor (arXiv:2410.13758v2, Question 5.3). It does not establish their literal eventual exact weighted inequality, all smaller ratios, or unequal-coefficient r-commonness for r>=3. Independent review and novelty pending.
+## 2. Paired equations: commonness classification
 
-## Integer-ratio classification and continuum criterion
+Dong et al. Questions 5.2–5.3 ask for the commonness of paired equations, even for ax+by=az+bw.
 
-[New candidate theorem](im-results/integer-ratio-agent34.md): integer t gives commonness of x+ty=z+tw precisely for t=1 or t>=4. The t=3 uncommonness witness has exact rational energy -313393/40500; positive range follows from 27 exact rational PSD certificates and the earlier telescoping theorem. Every rational t>=9/2 is also common, and an open interval containing 3 is uncommon. [Reproduction script](im-results/ratio-certificate-agent34.py). Cases t=1,2 are prior art. All new claims await independent review and novelty assessment; exact finite weighted PSD and full rational classification remain open.
+[Integer-ratio classification](im-results/integer-ratio-agent34.md): x+ty=z+tw is asymptotically 2-common for integer t>=1 exactly when t=1 or t>=4. Cases 1 and 2 are prior art; ratio 3 has a strict rational energy witness -313393/40500, and the positive range follows from 27 rational PSD certificates and a [large-ratio analytic theorem](im-results/large-ratio-agent34.md). Every rational t>=9/2 is also asymptotically common; an open interval containing 3 is uncommon. [Exact reproducible certificate](im-results/ratio-certificate-agent34.py). Full rational classification remains open.
 
-## Literal finite weighted definition: separation at ratio 4
+[Finite-weighted separation](im-results/finite-weighted-agent34.md): ratio 4 violates the literal eventual exact weighted inequality on arbitrarily large intervals, despite its asymptotic commonness, by a macro-periodic residue-prefix certificate with exact integer energy -621528. [Certificate](im-results/finite-weighted-certificate-agent34.py). If confirmed, this challenges the asserted equivalence following Definition 2.1 of Dong et al. Exact eventual weighted commonness for ratios >=5 remains open.
 
-[Candidate separation theorem](im-results/finite-weighted-agent34.md): x+4y=z+4w is asymptotically 2-common but violates the eventual exact weighted inequality on arbitrarily large intervals, by a macro-periodic residue-prefix construction with exact integer energy -621528. [Certificate](im-results/finite-weighted-certificate-agent34.py). This challenges the equivalence asserted after Definition 2.1 of Dong et al. and means the integer-ratio classification above is specifically asymptotic, not a literal solution for finite weighted commonness. Exact eventual commonness for t>=5 remains open.
+[Continuum variational reduction](im-results/multicolor-continuum-agent34.md): for any paired equation and fixed number of colors, the limiting optimal discrete density equals the optimum of the continuum simplex variational problem. Nonnegative Fourier integrands plus weak-* compactness and Fatou control all microscopic oscillations. Thus asymptotic commonness and its stronger exact finite weighted counterpart must remain distinct.
 
-## Odd-length conjecture: equal-magnitude family
+## 3. Multiple colors
 
-[Candidate theorem](im-results/odd-spline-agent34.md) proves asymptotic 2-uncommonness of every odd equation with p positive and q negative equal-magnitude coefficients, p,q>=1. In particular it resolves the p=q+1 subfamily explicitly highlighted in Dong et al. Conjecture 5.1. More generally any odd-length equation whose symmetric continuum quadratic kernel is nonpolynomial on the open square is uncommon: genuine even-degree spline breaks yield a negative cross term between disjoint moment-zero bump functions. Proving nonpolynomiality (or handling its exceptions) for all coefficient vectors remains open. Independent review and novelty pending.
+Wijaya, INTEGERS 25 (2025), A88, §4 ([arXiv:2501.17136v3](https://arxiv.org/html/2501.17136v3), [DOI](https://doi.org/10.5281/zenodo.17144487)), explicitly leaves equal-sums equations with three or more colors unresolved.
 
-[Broader odd-length subfamilies](im-results/odd-two-magnitudes-agent34.md): all odd-length equations with at most two distinct magnitudes, or all coefficients odd after common scaling, are asymptotically uncommon. Exact subset-sum break identities, log-derivative coefficient-gap lemma, and maximal-ratio isolation. Mixed valuations with >=3 magnitudes remain unresolved. Review and novelty pending.
+[Equal-sums proof](im-results/equal-sums-agent34.md): exact finite inequality sum_i E_m(A_i)>=r^(1-2m)E_m(A) for every finite integer set partition, m,r>=2, by Fourier power convexity. Includes asymptotic sharpness, distinct tuples, and a quantitative stability bound. The argument is elementary; prior-art risk is high.
 
-## Candidate complete solution of odd-length Conjecture 5.1
+The broader question of an equation whose asymptotic commonness depends on the number of colors remains unresolved. The [supporting-tangent criterion](im-results/multicolor-continuum-agent34.md) shows that a paired equation is r-common for all integers r>=2 if and only if its homogeneous energy functional T has a global supporting tangent at the uniform weight. Equivalently T(h)>=T(1)*(DT(1)[h]/(kT(1)))^k for every bounded nonnegative h. A single strict violation implies r-uncommonness for every sufficiently large r. Thus a violation at a known asymptotically 2-common unequal paired equation would resolve the broader question.
 
-[Full analytic manuscript](im-results/odd-full-conjecture-agent34.md) proves every odd-length equation with nonzero integer coefficients of both signs asymptotically 2-uncommon. Instead of requiring the quadratic kernel to be nonpolynomial, select the least nonpolynomial even-order marginal. A sign-average argument with disjoint moment-zero parity bumps gives a negative leading term; the highest even-order kernel necessarily has a genuine interior jump by a deletion preserving magnitude extrema and excluding negation symmetry. Thus the earlier mixed-valuation restriction is removed. Earlier quadratic results remain stronger local statements for their subfamilies. **Candidate full conjecture proof; independent review and novelty outstanding.**
+## Review priorities
+
+1. Review the full odd-length manuscript (sign averaging, top-kernel jump, and continuum transfer), and check novelty independently.
+2. Review the paired-ratio PSD and exact weighted separation certificates; preserve the distinction between definitions.
+3. Investigate the full rational paired classification and the new tangent inequality for multicolor commonness.
