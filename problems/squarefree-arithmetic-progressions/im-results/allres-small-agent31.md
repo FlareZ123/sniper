@@ -1,4 +1,4 @@
-# Question 34: 264 exact negative pairs and the p=13 positive threshold
+# Question 34: 268 exact negative pairs and complete p=13 classification
 
 Agent 31, 2026-11-30. Candidate partial classification of the original Question 34, Delépine–Ochem–Rosenfeld [arXiv:2605.29853v1, §7](https://arxiv.org/html/2605.29853v1). Independent review and scoped novelty pending.
 
@@ -16,7 +16,7 @@ The 264 entries are not counted as separate original solved questions. The full 
 
 ## Constructive positive theorem for p=13
 
-Every q>=48 coprime to 13 is positive. Additionally q in {43,45,46} is positive. The earlier threshold 60 is improved by the new q=49,51,59 certificates below. For q>=247 this follows from the source's Corollary 19 (19p). The new finite range and smaller values are certified constructively.
+Every q>=48 coprime to 13 is positive. Additionally q in {35,43,45,46} is positive (the new q=35 return-path transducer is given below). The earlier threshold 60 is improved by the new q=49,51,59 certificates below. For q>=247 this follows from the source's Corollary 19 (19p). The new finite range and smaller values are certified constructively.
 
 For a ternary word b, define the circular |b|-uniform morphism B(a)=b+a coordinatewise modulo 3. By Crochemore's uniform-morphism criterion (1982; see source Theorem 21 and cited paper), B is square-free if it maps every square-free input of length three to a square-free output. Because B commutes with cyclic alphabet shifts, it suffices to check 010,012,020,021. All the morphisms below are verified with this exact finite test.
 
@@ -50,6 +50,45 @@ The same direct-morphism method used at q=45 now gives a 767-uniform W at q=59, 
 
 [Standalone verifier with all four new certificates](../sims/verify13extra.py) checks these conditions on all 12 source triples and all 42 square-free source factors of length six, and reproduces all decimation identities. Executed locally, all assertions pass.
 
-## Remaining p=13 line
+## Four further exact finite obstructions by aligned-block compatibility
 
-Among q>=3 coprime to 13, only five cases remain unresolved: **35, 40, 42, 44, 47**. All other cases are positive by the constructions or negative with exact finite maxima. The bound 48 is sufficient for the cofinite coprime tail. Other admissible p lines remain partially classified. The 264 negative entries and 187 finite positive certificates are not counted as separate original solved questions.
+For q=40,42,44,47, a direct prefix traversal was replaced by a complete aligned-block graph, with block length L=13q. Generate every valid length-L block normalized to begin 01 and then all six alphabet permutations. Since L is divisible by 13 and q, the fourteen decimated streams of a concatenation of aligned blocks are concatenations of the corresponding streams of its blocks. A directed edge a->b exists exactly when the two blocks concatenate to a valid word, tested on all fifteen streams (the full word, thirteen p-residues and the q-residue). Every valid sequence of full blocks is a path. Conversely, enumerate all normalized-start paths while retaining a next block only if its concatenation with the **entire** prefix is valid in all fifteen streams. This last test is necessary: pair compatibility alone is only a relaxation. The search tree thus contains exactly the valid words of lengths that are multiples of L, normalized on their first two letters. The next-depth test exhausts all children even at the asserted maximum.
+
+The exact crossing-square test used to accelerate this enumeration is elementary. Suppose a and b are separately square-free, the split of their concatenation is at n=|a|, and a square of half-length d starts at i. A square not already excluded inside one word must have i<n<i+2d. The d consecutive equalities s[j]=s[j+d] for i<=j<i+d then include j=n-1 if n<=i+d, or j=n-d otherwise. For each d and these two anchor positions, extend the equality run left and right; reject if its length reaches d. Thus the test is exhaustive, also for unequal block lengths. The caches merely memoize exact tests modulo simultaneous alphabet permutations, not probabilistic hashes.
+
+For each longest full-block path, enumerate every valid tail of length <L letter by letter. Every shorter full-block path can attain at most one less than the length of a longest full-block path, so cannot improve the maximum. All claimed maxima are attained by the witness written by the verifier.
+
+| q | Normalized L-blocks | Edges from normalized blocks | Valid full-block paths | Longest block count | Longest paths | Max tail | Exact maximum |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|40|7433|27045|218489|6|3803|440|3560|
+|42|35095|196692|809725|4|90022|252|2436|
+|44|6225|7346|43530|7|1878|352|4356|
+|47|21084|34041|435313|10|6243|248|6358|
+
+[Standalone C++17 certificate](../sims/allres-block.cpp) generates all blocks and edges, performs exact path and tail enumeration, checks every census, and writes attaining words. All four executions completed locally, and a separate direct Python slice-equality check of the four witnesses confirmed every stream square-free. q=42 uses the largest cache (about 2.5 GiB peak); run cases sequentially.
+
+    g++ -O3 -std=c++17 allres-block.cpp -o allres-block
+    ./allres-block 40 42 44 47
+
+These are four additional negative pairs, bringing the exhaustive negative census to 268.
+
+## Positive construction at q=35: synchronized return-path transducer
+
+The same compatibility graph for q=35 has a recurrent component of 1248 full blocks. Exact valid path enumeration produced a 500-block prefix, but an arbitrarily long finite prefix is not an existence proof. To obtain an infinite construction, choose a normalized block in that component and search valid return paths to its alphabet-permuted copies. Two paths, each of 60 blocks, return to its cyclic +1 and +2 shifts respectively. Concatenate the 60 blocks on each path (excluding the next return block). The resulting explicit templates A,B have length 27300=60*13*35. Their complete 54602-byte representation, including line endings, is in [macro35.dat.b64](../sims/macro35.dat.b64) as zlib-compressed Base64; SHA256 of the uncompressed bytes is f3b34f3c84b8ad4dad08ef5dd7d94b4b8e0acd408282ab76d931a50722478961.
+
+Use the same cyclic two-letter transducer defined above, directly on A,B. Since the block length is divisible by 13 and 35, taking any of the thirteen p-residues or the q-residue commutes with the transducer. Thus it suffices to check the transducer criterion independently on all fifteen pairs of templates. The first column is common to A,B in every projected stream and in the full word. Every square-free source triple passes the unaligned-image exclusion, and every square-free source factor of length six has square-free five-block output, for every stream. [Standalone C++17 verifier](../sims/verify35.cpp) checks all these conditions from the two literal templates, using the exact crossing-square test recursively (split any word into halves, verify each and then their join). It requires no graph enumeration, random choices or search assumptions.
+
+    g++ -O3 -std=c++17 verify35.cpp -o verify35
+    python3 -c "import base64,zlib,sys;sys.stdout.buffer.write(zlib.decompress(base64.b64decode(open('macro35.dat.b64').read())))" | ./verify35
+
+All fifteen checks passed locally, including the full word. The synchronization lemma proves infinite square-freeness for **every** infinite ternary square-free source s. This resolves the last p=13 case constructively, not merely by finite experiments.
+
+## Complete p=13 classification
+
+For positive integers q coprime to 13, an infinite (13,q)-all-residue-valid word exists **if and only if**
+
+* q=1; or
+* q belongs to {35,43,45,46}; or
+* q>=48.
+
+Proof: q=1 is the ordinary Leech construction; q=2 is impossible by Harju's theorem. For 3<=q<=47, the earlier prefix table settles 34 exact negative cases, the aligned-block theorem settles 40,42,44,47 negatively, and the explicit constructions settle 35,43,45,46 positively. The constructive cofinite theorem covers every coprime q>=48, and q=47 is negative, so 48 is the sharp cofinite threshold. All 38 negative coprime q>=3 below the threshold have exact finite maxima. This completes one full infinite parameter line of Question 34; the general two-parameter problem remains open. The 268 negative pairs and 188 finite positive certificates are not counted as separate original solved questions.
