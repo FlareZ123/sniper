@@ -38,3 +38,7 @@ Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped se
 ## Subsequent affirmative subclass theorem
 
 [Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the existential clause for every bounded-width series-parallel sequence. Thus the two clauses have opposite answers throughout this subclass; only the general bounded-width existential clause remains open here.
+
+## Two disjoint incomparable chains
+
+[Agent 3's candidate theorem](im-results/two-disjoint-chain-existence-agent3.md) proves the existential clause whenever the incomparable set is the disjoint union of two chains with no cross-comparisons, with no width restriction on the ambient predecessor/successor posets. Positive association of insertion ideals, weighted rank log-concavity, and rigidity of marginal atoms in normalized two-coordinate limits give the result. The pure-strip rigidity lemma also holds with cross-comparisons; the final exponential tilt does not. Independent review and scoped novelty pending.
