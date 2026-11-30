@@ -23,7 +23,7 @@ It follows that S=Q_A+Q_B is reciprocal in degree n, has constant zero, and coef
 
 ## 2. At most three maximal facets in the cone case
 
-Suppose there is a vertex of A adjacent in H to all of B. Then Q_B=y^b. Write k for the number of distinct inclusion-maximal F_i. If k=1 its facet is A and the result follows. Otherwise all maximal facets are proper, so S_b=0 as well (its reflected coefficient at a is zero; if a=b this already implies no degree-a term from Q_A and the following argument uses S_b=1 from Q_B, giving a contradiction only if a>b). We first handle a=b separately: all proper maximal facets have degree<a, so coefficients below b of Q_A vanish, and Q_A(1)=1 but deg Q_A<b, impossible. Thus a>b in a non-binomial case, and indeed S_j=0 for j<=b.
+Suppose there is a vertex of A adjacent in H to all of B. Then Q_B=y^b. Write k for the number of distinct inclusion-maximal F_i. If k=1 its facet is A and the result follows. Otherwise all maximal facets are proper. We first handle a=b separately: all proper maximal facets have degree<a, so coefficients below b of Q_A vanish, and Q_A(1)=1 but deg Q_A<b, impossible. Thus a>b in a non-binomial case, and indeed S_j=0 for j<=b.
 
 For k=2, let the two sizes be p,q and intersection size c>0. Then Q_A=y^p+y^q-y^c, with p,q>c. If c<b, its unique smallest term is -y^c and cannot cancel; if c>b, S_b=1. Both contradict the coefficient gap. Thus c=b, the -y^c term cancels with Q_B=y^b, and S=y^p+y^q. Reciprocity gives p+q=n and P=(y^p-1)(y^q-1).
 
