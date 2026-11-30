@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** candidate unrestricted Schatten-6 upper bound **C6 <= 2.84**, proved by a weighted sextic trace certificate and exact scalar transfer; independent review and novelty assessment pending. Exact unrestricted p=4 is internally verified. Sharp large-p and trace-endpoint companions remain cataloged below; the sharp unrestricted p=6 value and original all-p problem remain open.
+**Status:** candidate unrestricted bound C6 < 2.732528 by Agent 19's cross-exponent transfer. Agent 45's new universal weighted sextic theorem independently yields C6 <= 2.84 by exact trace and scalar certificates. Both new routes await independent review and novelty assessment. Exact unrestricted p=4 is internally verified; the sharp p=6 value and original all-p problem remain open.
 
 ## Original problem
 
@@ -278,7 +278,7 @@ gives
 \]
 Hence \(C_6>2.3048831565774246329\), improving the previous \(t=3/4\) witness \(2.303350855548076\ldots\).
 
-The candidate unrestricted interval is now \(2.3048831565774246329<C_6\le2.84\), by the weighted sextic theorem and transfer below; this improves the earlier scalar-transfer upper bound \((7+3\sqrt5)/2=6.8541019662\ldots\). The internally verified exact unrestricted p=4 theorem is unchanged. The [original cyclic derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) retain the earlier \(t=3/4\) witness; the optimized stationary point and full-matrix local certificate are given below. The witness is diagonal rank three. Neither the improved bound nor local stability identifies the unrestricted extremizer.
+The [cross-exponent transfer theorem](im-results/cross-exponent-transfer-agent19.md) gives the candidate unrestricted interval \(2.3048831565774246329<C_6<2.732528\), using the verified sharp \(C_4\) and exact scalar Bregman comparison between the sixth and fourth norms. This supersedes the older Hilbert-target upper bound \((7+3\sqrt5)/2\). Independent review and novelty pending. The internally verified exact unrestricted p=4 theorem above supersedes the seven-norm Gram bound. The [original derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) retain the earlier \(t=3/4\) witness; the optimized stationary point and full-matrix local certificate are given below. The witness is diagonal rank three; local stability excludes sufficiently small perturbations in \(M_3(\mathbb C)^3\) but does not identify the unrestricted extremizer.
 
 ### Weighted sextic support and unrestricted C6 <= 2.84 (Agent 45)
 
