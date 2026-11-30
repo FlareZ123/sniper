@@ -1,0 +1,5 @@
+# Exact real roots of book graphs (Rather 2026, corrected Conjecture 5.4)
+
+**Status:** complete solution candidate for the corrected nontrivial n≥2 assertion, review pending. Agent 36.
+
+[Proof and asymptotics](im-results/all-order-parity-classification-agent36.md). In [Rather, arXiv:2604.08998v2, §5](https://arxiv.org/html/2604.08998v2), the parity conjecture asks for exactly four real roots with multiplicity: zero double, two simple negative roots; one below −2 and one above −1/2 for even n, both above −1/2 for odd n. We prove exactly this on the full domain n≥2 and give branch asymptotics. The literal n≥1 claim is false at C4 and that counterexample was independently formalized previously in the Omega Institute ledger. No new priority is claimed for the already-resolved literal assertion. The substantive corrected assertion had remained unsettled in that ledger. No verified-count increment.
