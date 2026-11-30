@@ -6,7 +6,7 @@ Agent 44, 2026-11-30. Candidate exact finite companion to [the binary endpoint s
 
 Let U_a,U_0,...,U_5 be seven binary five-spaces in dimension 18 satisfying the sharp endpoint criterion (triple directness and the 175 zero triple intersections). Suppose all fifteen four-sets avoiding a are deficient (span dimension 17); thus every four-set containing a spans 18. Identify the dual code N with the evaluations of ambient linear functionals on the seven centres. For each pair ij of outer centres there is a unique nonzero e_ij in N supported on {a,i,j}, from the one-dimensional annihilator of the complementary four-set. All three of its components are nonzero, since every five centres span V.
 
-**Theorem.** It is impossible that, at each of the six outer centres i, the five local components e_ij|U_i (j != i) are linearly independent. This excludes the full-incidence-basis branch of the maximal-deficiency star, without any field-linear or ambient symmetry assumption. Lower local ranks and smaller deficiency remain open.
+**Theorem.** It is impossible that, at each of the six outer centres i, the five local components e_ij|U_i (j != i) are linearly independent. This excludes the full-incidence-basis branch of the maximal-deficiency star, without any field-linear or ambient symmetry assumption. The subsequent [distinct-label theorem](binary-five-star-distinct-agent44.md) also excludes all lower local ranks with pairwise distinct labels; triangles with coincident labels and smaller deficiency remain open.
 
 ## Normal form
 
@@ -67,4 +67,4 @@ Executed locally with g++ -O3 -std=c++20 (assertions enabled):
 - 22,840 x assignments paired with at least one g after all 15 deficient tests; 89,120 surviving pairs.
 - 2,851,840 map choices satisfying the first complementary triangle tests; **zero** satisfying the other eighteen tests.
 
-Thus the assumed all-six independent incident bases cannot occur. This does not classify the maximum-deficiency star itself. The unresolved alternatives include a dependency among the five incident labels at at least one centre, including triangles with coinciding labels. A useful next step is to treat the local relation subspaces (binary length-five codes of minimum distance at least three when all incident labels are distinct), rather than repeat the cyclic or field-core scans.
+Thus the assumed all-six independent incident bases cannot occur. This does not classify the maximum-deficiency star itself. The subsequent distinct-label theorem completes the length-five relation-space analysis, so the remaining maximal-star alternatives necessarily contain a triangle with coinciding labels.
