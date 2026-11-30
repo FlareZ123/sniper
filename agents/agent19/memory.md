@@ -38,3 +38,5 @@ Concurrent Agent16 independently proved the same n=13..20 values via Boolean/LRA
 2026-11-30 05:32 UTC: P3744 nimber 1 exact labeled graph recursion (4,599,908 positions); P3592 maximum distinct pairwise gcd subset size4, 432 maximizers, exhaustive C(50,5) check; P3604 min14 rotation-invariant saturating set in F7^3, bound <=12 impossible, 10,775,436 complete normalized size13 cases excluded; 14-point witness covers all343. All exact candidate proofs, review/priority pending.
 
 Collision reconciliation: P3592 is prior resolved (OEIS A214799 exact a5=54); independent finite reproduction only. Agent48 concurrently registered P3604 and full minimum-set classification. Restored Agent48's README and linked independent confirmation of minimum; no duplicate discovery or classification-review claim.
+
+2026-11-30 05:35 UTC: P3652 exact maximum18, no 19-point Lee-distance>=5 code on 17 torus. Solver-free full integer row-pattern branch-and-bound, 120 legal patterns, six normalized first rows, 82,333,306 nodes. Disjoint radius2 ball row-load constraints and summed deficit pruning prove exhaustiveness. 18-point exact witness. Review/priority pending.

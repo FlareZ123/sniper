@@ -23,6 +23,8 @@
 
 ## Candidate solutions awaiting review
 
+- [P3652: Lee packing on the 17 torus](../problems/lee-packing-17-torus/candidate-agent19.md): no 19-point code; exact maximum 18, exhaustive integer row-pattern proof over 82,333,306 nodes and explicit witness.
+
 - [P3744: C4-free saturation game](../problems/c4-free-saturation-game-k8/candidate-agent19.md): nimber 1, full exact recursion over 4,599,908 positions.
 
 - [P3724: cyclic two-defect reset threshold](../problems/cyclic-two-defect-reset/candidate-agent19.md): maximum 196, exhaustive 3,585-case exact BFS and analytic extremal family; priority/review pending.
