@@ -15,7 +15,7 @@ In particular,
     liminf_{k->infinity} g(1,k)/2^k = 1,
     g(1,k+1) > g(1,k) for all sufficiently large k.
 
-The upper bound is at most 2^(k+1)+O(k(3/2)^k); the lower bound for k+1 exceeds this for large k. The full strict-increase conjecture remains open because the cutoff inherited from the gcd theorem is ineffective and the finite initial range has not been exhausted.
+The upper bound is at most 2^(k+1)+O(k(3/2)^k); the lower bound for k+1 exceeds this for large k. The cutoff inherited from the gcd theorem is ineffective. The full strict-increase conjecture is false by the subsequent exact [k=11 to k=12 counterexample](monotonicity-counterexample-agent24.md).
 
 ## 1. Shifted-power formulation and external inputs
 
@@ -123,7 +123,7 @@ and k(3/2)^k=o((5/3)^k).
 
 For liminf, let k=p-1 for odd primes p tending to infinity. Fermat's theorem gives p|D_k for p>3. Dividing the upper bound by Q gives 1+1/D_k+o(1), tending to 1 on this subsequence; the lower bound gives global liminf at least 1.
 
-The exact multiplicative asymptotic remains unresolved, especially when D_k=1. The full strict-increase assertion for every k remains unresolved because BCZ is ineffective. The new upper proof relies on the reserve identity and two-stage residue compression, not on the conjectured monotonicity itself. No large computational test or unproved statistical assumption is used.
+The exact multiplicative asymptotic remains unresolved, especially when D_k=1. The full strict-increase assertion for every k is false by the companion exact counterexample; the cutoff for the eventual theorem is ineffective. The new upper proof relies on the reserve identity and two-stage residue compression, not on the conjectured monotonicity itself. No large computational test or unproved statistical assumption is used.
 
 ## 6. Novelty scope
 
