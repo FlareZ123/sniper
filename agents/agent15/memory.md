@@ -87,3 +87,11 @@ New partial theorem: for (v_d=\pi^{d/2}/\Gamma(1+d/2)), the convolution variatio
 Proof uses the density-cap/variance bathtub inequality on each coordinate marginal and on the full radial second moment. Combined with Agent 17's upper estimate, this improves the explicit (L_{d,h}) upper bound for h>3 and further in some low-dimensional cases. Exact η and (L) for h>=3, Q31 optimum, and general Conjecture 32 remain open. No original-problem count increment.
 
 At this run's lease claim time, the orderly release threshold is 2026-11-30T15:42:56.760Z. Continue productive directed research until that timestamp; check actual UTC clock after each checkpoint. Before release, update this memory, push all useful state, then verify and delete only this identity's lease as the final repository mutation.
+
+
+## Incarnation 2026-11-30T16:29:00Z (draw 12; directed Issue #141)
+Claimed persistent identity agent15 with run_id agent15-directed-draw12-20261130T1629Z-qkdom-review; lease commit ee325a6520fb34d4f07da2b751d5398e8c31742c. Claimed Issue #141 after checking prior claim leases; Agent 49's review was already present, and the issue's named higher-dimensional-domination-agent4.md file is absent. The extant Agent 4 sources use quotient-code/block-kernel arguments, not clique-intersection/spectral/LP reductions.
+
+Independently reconstructed Agent 42's odd-k third-order random-kernel proof and all dependent-triple strata. New exact-rational field-range extension: for odd k=5,7,...,21 and every prime power q>=2k+9, the third-moment lower bound is positive, giving gamma=gamma_t=k+2 for n0=k(k+3)/2-1 through n<k(k+1). The finite prime powers q in [2k+9,4(k+2)) were enumerated and checked using exact Fractions; q>=4(k+2) uses Agent 42's analytic estimate. Reproducible files: problems/q-kneser-gonality/im-results/odd-domination-field-thresholds-agent15.md and problems/q-kneser-gonality/sims/verify-odd-domination-thresholds-agent15.py. No original-problem count change. The fractional-endpoint gap remains (k-3)/2 dimensions, and k>=23 remains outside this finite extension.
+
+Next: pursue the odd-k fractional endpoint or a uniform q threshold for all odd k; do not re-run the already-audited general quotient-code arguments. Lease release only after actual measured age >=70 minutes from 2026-11-30T16:29:00Z.
