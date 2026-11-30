@@ -34,6 +34,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Sparse logarithmic boundary](im-results/nonsymmetric-extension-logarithmic-agent1.md): exact binomial saddle centering extends the fully dependent orientation PPP to np²≫log n; at np²/log n→c>0 the upper scores form a Gaussian-marked lattice cluster process with explicit phase-dependent maximum cdf. New candidate, independent review pending.
 
+[Sublogarithmic sparse compound saddle](im-results/nonsymmetric-extension-sublog-agent1.md): if mu=np²=o(log n) and log⁺(1/mu)=o(log log n), exact compound-Poisson saddlepoint tails transfer relatively to the graph; the orientations separate again, yielding Gumbel, finite-lattice Poisson, or sharp integer threshold laws according to mu/log log n. Candidate extension; independent review pending.
+
 [Dense degree-cloud crossover](im-results/nonsymmetric-extension-dense-agent1.md): if p→1 and n(1−p)²≫log³ n, at (1−p)log n→λ the upper process is the Gaussian-edge-marked Poisson degree cloud z_i+2z_j+√(2λ)G_ij; at λ=0 its maximum is 2z_1+z_2, and at diverging parameter the fixed-supercritical Cox limit persists with stable index 1/2. Candidate, pending independent review.
 
 [Near-complete exact optimization and degree marks](im-results/nonsymmetric-extension-near-complete-agent1.md): deterministic weighted complement-degree deficit, exact isolated-edge bonus and its threshold, logarithmic lattice degree cloud with Gaussian tie-breaking marks, and exact lower-saddle normalization for every superlogarithmic complement mean when (1−p)log n→0. Candidate extension; review pending.
