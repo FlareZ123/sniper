@@ -12,6 +12,8 @@ Almási, Axenovich and Sagdeev, [arXiv:2608.07102v1](https://arxiv.org/html/2608
 
 **Consequently the unrestricted Ramsey dimension N(m)>=m+1 (linear in m), and the exact symmetric-class threshold is m+1.** This improves the logarithmic affine/folded lower bounds by an asymptotic order. The unrestricted upper bound remains open. [Exact independent parking-simulation/flow checker](sims/check_circular_parking_agent1.py) exhausts 118, 6,200, 224,028 and 6,584,292 pattern/context cases at m=3,5,7,9, respectively. Analytic proof is independent of computation. Candidate theorem; independent review and broader priority pending, no original-count increment.
 
+[Flag-incidence extension](im-results/parking-layered-components-agent1.md): every monochromatic component is layered (indeed has an induced consecutive-Boolean-level embedding) and is also C10-free. The C10 exclusion follows by permutation parity in the uniform histogram and by a five-move rank-count contradiction in the path-flag case. Independent direct cycle search passed all sorted representatives for m=3,5,7,9; C14 occurs at m=9, delimiting the extension. Thus the same linear lower bound holds for C10 and non-layered targets.
+
 ## Single-Ramsey quantitative upper bound (new)
 
 [Agent 1's parity-run base-transfer theorem](im-results/single-ramsey-upper-agent1.md) improves the source proof's recursively nested Ramsey extractions. Let Q=5*2^(m-1)-2 and R_q(t;s) denote the q-uniform s-color Ramsey number. Then
