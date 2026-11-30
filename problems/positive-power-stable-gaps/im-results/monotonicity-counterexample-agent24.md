@@ -60,7 +60,7 @@ To extend a certified interval ([L,R]) of elements with length at most (t), add 
 | 11 | 257120831496304036717288 | 1123 | 1133920449 | 1145 |
 | 12 | 5541289530167775964352494 | 819 | 279661064352216 | 841 |
 
-The enormous endpoints are represented in integer arithmetic; they are not loop bounds. The code checks (DR-A+1\ge(16k)^k) (the actual output above reports the corresponding full-scale endpoint (DR)). For any stable offset (s\le DR), the canonical expression has (u\le R), so either the exact DP or the extended interval gives length at most (m+22), where (m=2138) or (1193). Equality is possible only when the canonical representative has 22 summands and (u) is the unique DP maximizer. In particular there is at most one possible extremal offset, (s^*=X+D\operatorname{argmax}d).
+The enormous endpoints are represented in integer arithmetic; they are not loop bounds. The code checks (DR-A+1\ge(16k)^k). For any stable offset (s\le DR), the canonical expression has (u\le R), so either the exact DP or the extended interval gives length at most (m+22), where (m=2138) or (1193). Equality is possible only when the canonical representative has 22 summands and (u) is the unique DP maximizer. In particular there is at most one possible extremal offset, (s^*=X+D\operatorname{argmax}d).
 
 Moreover, every integer (s\in[A,DR]) has canonical quotient (u\in[L,R]); it is in (S) and has length at most (B). This is the seed interval for the global proof.
 
@@ -72,7 +72,7 @@ w'\ge\frac{15}{16}(w/k)^{k/(k-1)}.
 ]
 Set (\alpha=k/(k-1)) and (C=k\log k+(k-1)\log(16/15)). Then (\log w'-C\ge\alpha(\log w-C)). Initially (\log w-C>2k). After 220 steps (\log w_{220}>2k\alpha^{220}>446k^6+1) for both exponents. The latter is the exact integer inequality (2k\,k^{220}>(446k^6+1)(k-1)^{220}).
 
-Bennett's Theorem 1.2, *Explicit bounds for the solution of certain Diophantine equations*, Acta Arithmetica 66 (1994), 125–132, DOI [10.4064/aa-66-2-125-132](https://doi.org/10.4064/aa-66-2-125-132), states that for (k\ge6), every integer exceeding (\exp(446k^6)) is a sum of at most (6k\log k+(3\log6+4)k) positive kth powers. This bound is less than 300 for (k=11,12), using (\log12<2.5,\log6<1.8).
+Bennett's Theorem 1.2, *An ideal Waring problem with restricted summands*, Acta Arithmetica 66 (1994), 125–132, DOI [10.4064/aa-66-2-125-132](https://doi.org/10.4064/aa-66-2-125-132), states that for (k\ge6), every integer exceeding (\exp(446k^6)) is a sum of at most (6k\log k+(3\log6+4)k) positive kth powers. This bound is less than 300 for (k=11,12), using (\log12<2.5,\log6<1.8).
 
 For (s-A>\exp(446k^6)), choose a positive-power representation (s-A=\sum_{i=1}^{h}x_i^k), (h\le300). Then
 [
