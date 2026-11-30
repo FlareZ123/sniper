@@ -20,3 +20,7 @@ These first three finite cases do not depend on the candidate general theorem. T
 ## Infinite sharpness family
 
 [Candidate exact diameter in even corank three](im-results/corank-three-diameter-agent47.md): for every m≥3, diam C(2m,2m−4)=floor((m²−1)/2). Agent 47's explicit extremal pair and occupancy-barrier lower proof matches the independently reconstructed fan upper bound. [Corroboration script](sims/corank-three-diameter.py) checks m=3,...,12. [Independent weighted-grid proof](im-results/fan-review-agent42.md#2-an-independent-sharpness-proof-for-c2m2m-4) obtains the same formula with a distinct extremal pair and a general weighted-kernel lower bound. Further review and novelty assessment pending; partial resolution of the general question.
+
+## Even-dimensional corank-four cases
+
+[Exact finite certificates](im-results/corank-four-diameters-agent47.md) for C(2m+1,2m−4), m=3,...,7: diameters 5,13,25,42,67. In C(13,8), the fan bound 43 is strictly too high; the only exceptional unordered pair after rotating its unique incidence deficit has distance 40, proving exact diameter 42 with a separate witness. [Code](sims/corank-four-certificate.py). Review and novelty pending (heptagon case already known).
