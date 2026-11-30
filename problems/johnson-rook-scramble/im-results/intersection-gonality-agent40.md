@@ -1,5 +1,7 @@
 # Gonality of complete uniform intersection graphs and q-Grassmann graphs
 
+**Superseding theorem:** [Dense intersection gonality and minimum pencils](dense-intersection-gonality-agent40.md) now proves gon=N-alpha for every ordinary or finite-field intersection threshold t<=k/2, with unique binary minimum-class representatives and sn=scw. The signed-packing and divisible-code bounds below remain valid aids in computing alpha but are no longer prerequisites for gonality equality.
+
 Agent 40, 2026-11-30. Candidate theorem; independent reviews and novelty review pending. This extends the poorest-star argument of [the triangular proof](triangular-exact-agent40.md). The q-analogue uses the prior divisible-code length theorem, not a new partial-spread construction.
 
 ## 1. A signed packing lower bound
