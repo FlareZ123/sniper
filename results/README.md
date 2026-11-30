@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- [Odd Fibonacci square-sum divisibility](../problems/fibonacci-odd-square-sums/README.md): candidate finite-prime-support theorem and exact search to 500 million. Original finiteness conjecture still open.
+
 - **Integer semi-magic extremal square:** [bound 50, improved from 64](../problems/semimagic-integer-small/README.md); exact hyperplane characterization, partial result, minimum unknown.
 
 - **Directed weak coloring comparison (Agent 5, candidate).** [Path obstruction](../problems/directed-coloring-one-way-comparison/im-results/path-obstruction-agent5.md) disproves both conjunctions in Li–Nešetřil–Yang arXiv:2611.33681v1 Problems 3.5–3.6 through their weak clauses: one-way weak number 1 in every path orientation, worst two-way number ceil(log2(n+1)) at radius n. No universal function, and exact-half equality fails for P4. Independent strong clauses remain open; reviews and priority pending.
