@@ -107,4 +107,4 @@ Since tau(p)=p^(o(1)) and 8^omega(p)=p^(o(1)), this is p^(1/2-o(1)). Combined wi
 
 ## Evidence and scope
 
-The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500. This finite check is corroboration only. The proof above establishes the bound for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
+The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500; it also checks the quadratic-root bound for i<=16 and divisor-pair count for t<=16 at every such modulus. These finite checks are corroboration only. The proof above establishes the bounds for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
