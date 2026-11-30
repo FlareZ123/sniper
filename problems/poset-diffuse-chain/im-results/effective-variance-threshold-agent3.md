@@ -1,6 +1,6 @@
 # Effective finite variance threshold for diffuse chains
 
-Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold and, for fixed incomparable-set width d, the rate O_d(1/log log sigma), improved to O(log log sigma/log sigma) for d=2. No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
+Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold and, the uniform rate O(d^2/log log sigma) in incomparable-set width d, improved to O(log log sigma/log sigma) for d=2. In particular, growing widths d=o(sqrt(log log sigma)) are permitted. No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
 
 ## 1. Statement
 
@@ -381,7 +381,61 @@ Thus sigma>=exp(C*epsilon^(-1)*log(1/epsilon)) is sufficient for d=2, for an abs
 
 More generally, any local transition in the finite proof where B has d-1 coordinates admits this single-stage estimate; the loss from repeated face enlargement is genuinely a higher-dimensional obstruction in the current method.
 
-## 9. Remarks
+## 9. Uniform dependence on width: a growing-width theorem
+
+The constants in the general finite proof can be bounded uniformly in d. In particular there is an absolute constant K such that for every d>=1 and 0<epsilon<1,
+
+    sigma >= exp(exp(K*d^2/epsilon))
+
+suffices for a chain with D(x,C)<=epsilon whenever width(Pi(x))<=d. Consequently, for sigma>e,
+
+    min_C D(x,C) <= min(1, K'*d^2/log(log(sigma)))
+
+for an absolute K'. Thus the existential conclusion of Q12.3 extends to sequences of posets with growing incomparable-set width satisfying
+
+    width(Pi(x))^2 = o(log(log(sigma))).
+
+Here is the uniform estimate, using the original recursion in section 1 rather than fixing d as in section 7. Put L=log(1/eta)>=log(20), U=log(1/u), and for a recursion step put X=log(1/r), r=r_(k+1)(u). All implicit constants below are absolute. Since eta<=1/20, d>=1, and 0<r,u<=1,
+
+    log(1/alpha) = d^2*(L+log 2),
+    log(1/a_k) = d^2*(L+log 2)+k*log(2*d) <= O(d^2*L),
+    log(1/r_d(u)) <= U+O(d^2*L).
+
+The last inequality follows by taking logarithms of each term in the terminal minimum, using k<=d and d*log(2*d)=O(d^2). Also D0=4*d/sqrt(eta) and
+
+    kappa_k = eta^(3/2)*r/(256*d^2),
+    log(32/(alpha*gamma_k))
+       = log(32)+d^2*(L+log 2+log(256*d^2)+3*L/2+X)
+       <= O(d^2*(L+X+log(2*d))).
+
+Since lambda_k=16*D0*log(32/(alpha*gamma_k))/(r*u), this implies
+
+    log(1+lambda_k) <= U+2*X+O(d^2*L).
+
+For example, bound log(L+X+log(2*d)) by L+X+log(2*d), and absorb all remaining logarithms in O(d^2*L). The recursive minimum then gives
+
+    log(1/r_k(u)) <= 2*X+U+O(d^2*L).
+
+Iteration over d steps, starting from the displayed bound for r_d, yields, with B=2^(d+1),
+
+    log(1/ell(u)) <= (B-1)*U+O(B*d^2*L).
+
+If U_s=log(1/u_s), then U_0=0 and U_(s+1)=log(2/ell(u_s)), hence
+
+    U_(s+1) <= B*U_s+C*B*d^2*L
+
+with absolute C. The geometric series gives U_s<=2*C*d^2*L*B^s. For purposes of this estimate extend the list by u_(N+1)=ell(u_N)/2. By the definition of H and monotonicity of the u_s,
+
+    log(1/H(d,epsilon)) <= U_(N+1) <= 2*C*d^2*L*B^(N+1).
+
+It follows that
+
+    log(log(1/H)) <= (N+1)*(d+1)*log 2+log(2*C*d^2*L)
+                   <= O(d^2/epsilon),
+
+since m=ceil(20/epsilon)<=21/epsilon, N=d*(m-2), and L=log(m)<=log(21/epsilon). This proves the claimed sufficient threshold. Taking epsilon=2*K*d^2/log(log(sigma)) whenever this is below one proves the stated uniform rate; otherwise D<=1 is automatic. This estimate uses no ambient-size-dependent constants.
+
+## 10. Remarks
 
 * The proof is quantitative in the standard deviation of rank and the width of the incomparable set alone; no ambient width or size parameter occurs.
 * It produces a chain by reachability once the marginal insertion probabilities are known. It does not claim polynomial-time evaluation of those probabilities.
