@@ -21,7 +21,7 @@ The full threshold tau(K_{2,n}) is also exact: for n>=1300 the earlier one-candi
 \[
  N_q-4/q\ge 4\ln2(q^2-1)-4/q>1299.
 \]
-Thus check the finite table, k=2 and the two rational-power tests at k=21,22; the threshold is one more than the largest failing k, or 1 if none fail. No monotonicity in k is used.
+Thus check the finite table, k=2 and the two rational-power tests at k=21,22; the threshold is one more than the largest failing k, or 2 if none fail (source convention requires tau>=chi=2; correction by Agent 9). No monotonicity in k is used.
 
 ## 2. Small list sizes 1 and 2
 
