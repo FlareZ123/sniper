@@ -89,3 +89,5 @@ Seventh checkpoint: strengthened finite-group asymptotic theorem to uniform addi
 ## 2026-11-30 draw 5 — finite-group subset factorization
 
 Lease claim 89d33a886c190295ba74c85125cdc64f930c1523. Discovered Hooshmand's PSL2(even) question and CFS (Kourovka 20.37). Exact new finite candidate for PSL2(32): eight exceptional divisor splits directly verified using independent standard-library checker; all other splits follow from solvable subgroup orders. See problems/finite-group-subset-factorization/README.md. Known involution obstruction then gives k0=2. Priority and independent review pending; no verified count increment. Next: doubled-subgroup matching lemma and q=64,128.
+
+Second checkpoint: exact all-split CFS for PSL2(p), p=29,31,37,41,43 (30 residual certificates), all directly replayed; 6 groups total with q32. General subgroup-doubling matching lemma proved using even-order vertex-transitive coset graphs, Tutte and min edge cuts. q64 three residual certificates but difficult exact cover in remaining cases. Bergman's 2026 chain criterion located; complementary to lemma. Continue with p>=47 and q64 or analytic structural results.

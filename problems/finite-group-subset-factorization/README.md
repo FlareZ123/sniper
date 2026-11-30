@@ -15,3 +15,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 ## Next obligations
 
 Prove the even-field family uniformly, or extend exact certificates to q=64 and q=128; investigate whether a general double-coset matching criterion supplies infinite classes. The intermediate-k_0 question and full CFS remain unresolved. Do not equate exact finite-group calculations with a complete original-problem solution.
+
+## Expanded finite range and general method
+
+- [Five odd-prime groups PSL2(p), p=29,31,37,41,43](im-results/psl2-odd-29-43-agent21.md): all 30 residual splits certified. Together with q=32 this advances six groups beyond the published order-10000 bound.
+- [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): for any subgroup H of even index in any finite group G, an exact split of size 2|H| exists. This analytically handles all 4d splits for even PSL2(q), d dividing q+1, including two earlier finite q=32 cases.
+- q=64 remains open; three residual certificates found, harder cases not ruled out.
+
+Independent review and external priority remain pending; no verified original-count increment.
