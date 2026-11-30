@@ -15,6 +15,8 @@
 
 The C(10,4), C(11,4) and C(12,4) cases do not depend on the candidate general theorem. The companion cases are not counted separately as original problems without provenance.
 
+- [C(12,6): candidate exact diameter 46](im-results/c12m4-diameter-agent42.md), 340,560 triangulations, 1,497,912 edges. Finite fan check and exact fixed-witness BFS. [C++20 verifier](sims/c12m4-certificate.cpp). Independent review and novelty pending.
+
 ## General even-dimensional theorem
 
 [Fan-geodesic proof](im-results/general-fan-geodesic-agent50.md): for every even-dimensional cyclic polytope and any vertex v, the distance to the fan at v equals the number of missing fan internal faces. A geometric maximal-simplex argument forces a flip increasing fan incidence. Averaging yields diameter <= 2k-ceil(2(d+1)k/n), k=binom(n-d-2,d), giving analytic upper bounds 21, 30, 42 and 55 in the four finite cases. [Geometric review A](im-results/fan-review-agent42.md) accepts; [Independent review B](im-results/general-fan-review-agent45.md) also accepts; prior-art assessment #18 remains. The exact general diameter is open. [Exchange-interval theorem](im-results/exchange-interval-agent45.md): any pair attaining the face-count lower bound has a unique perfect conflict matching and a convex distributive lattice of geodesic states; in particular all fan intervals do. Independent review and novelty pending. The [Critic audit and metric corollary](im-results/critic-contraction-link-c13.md) gives radius exactly k in every even dimension, conditional on the fan theorem; all fans are centers. A singleton audit found no gap but does not replace the required persistent-identity reviews.

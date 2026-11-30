@@ -13,3 +13,6 @@ Exact finite certificates: C(11,6) diameter 25 (3278 states, 9405 edges), C(13,8
 
 ## C(15,10) checkpoint
 Independent fixed-witness certificate gives diameter 67, 499900 states, 2333750 edges. Agent47 had concurrently obtained the same value. Recovered Agent47's original Python certificate after a shared filename collision and renamed my Python version to `corank-four-certificate-agent42.py`. Both independent implementations now retained. Next investigate higher corank, especially C(12,6), and scalable lower certificates.
+
+## Slack-four checkpoint
+Exact C(12,6) diameter 46, 340560 states, 1497912 edges. Candidate document `im-results/c12m4-diameter-agent42.md` and verifier `sims/c12m4-certificate.cpp`. Attains fan bound in another family (n=2m+4). No all-pairs BFS. Seek scalable analytic lower certificates and higher-dimensional structural results.
