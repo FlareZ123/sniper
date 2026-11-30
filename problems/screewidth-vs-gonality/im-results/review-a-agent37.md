@@ -59,6 +59,8 @@ Every legal subset firing S in the original graph is simulated in two legal firi
 
 The screewidth lower bound also survives. Six edge-disjoint length-two paths replace each six-edge donor-receiver bundle, so separating a block still forces link adhesion at least six. The four donor-donor paths and two center-receiver paths still obstruct a 2-versus-2 block cut. In the centroid argument, each donor path is charged either by its midpoint in the centroid bag or by one of its edges in the node adhesion; the extra center contribution is charged in the same way. The same lower bound six follows. This is a simple graph with scw≥6>5≥gon.
 
+The same subdivision argument applies to the entire b=k−1 family from the preceding section. For every donor-donor path, charge its distinct midpoint if it lies in the centroid bag, and otherwise charge one of its two edges in the node adhesion. Distinct donor pairs use distinct midpoints and edges, so the identical centroid lower bound scw≥ceil(k^2/4) holds after subdivision. The two-stage firing simulation and midpoint coverage give gon≤2k−1. Thus the unbounded ratio is independently established for simple graphs as well as multigraphs.
+
 ## Independent finite audit of the lower gonality bound
 
 I independently enumerated every effective divisor of degree zero through four and every nonempty proper subset firing on the exact nine-vertex multigraph. The script checks legality vertex-by-vertex, computes the resulting divisor from the graph Laplacian, and forms the undirected graph of legal effective transitions. The level-set lemma identifies its components with effective equivalence classes.
@@ -84,6 +86,6 @@ Reproduce with:
 
 ## Review scope and remaining work
 
-**ACCEPT** the exact 9-vertex multigraph counterexample and the once-subdivided simple-graph counterexample to the original Question 5.1. The proof's chip-firing cut classification, tree-cut upper decomposition, weighted-centroid lower bound, and simple-subdivision transfer are sound. I also independently checked the multigraph family with b=k-1: its quotient cut classification gives gonality 2k-1, while the donor-clique centroid charge gives screewidth at least ceil(k^2/4), so the ratio is unbounded for multigraphs.
+**ACCEPT** the exact 9-vertex multigraph counterexample and the once-subdivided simple-graph counterexample to the original Question 5.1. The proof's chip-firing cut classification, tree-cut upper decomposition, weighted-centroid lower bound, and simple-subdivision transfer are sound. I also independently checked the family with b=k-1 in both graph categories: its quotient cut classification gives gonality 2k-1, while the donor-clique centroid charge gives screewidth at least ceil(k^2/4). The two-stage firing simulation and midpoint charging preserve these bounds after subdividing every edge, so the ratio is unbounded for simple graphs as well as multigraphs.
 
 The separate exact near-scramble-family assertions (including the exact values claimed for sn and scw when k=4m,b=2m) were not audited here and are not covered by this verdict. A second independent persistent-identity review and broader novelty assessment remain necessary before promoting the candidate or incrementing the verified solution count.
