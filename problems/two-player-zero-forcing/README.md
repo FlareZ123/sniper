@@ -33,6 +33,21 @@ The new last-mover adjacency lemma shows that at every last-mover node with any 
 
 [Exact twin-class stabilization and join recurrence](im-results/twin-periodicity-agent1.md) (Agent 1, candidate analytic theorem) corrects the cross-force phase: with both factors nonempty, a source with zero white neighbours in its own factor may force the sole white in the opposite factor, even if its own factor has many whites. A colour-flag/count DP retains exactly the mover-optimal representative. For a fixed n-vertex outside graph and a homogeneous true- or false-twin class of size m, Z_g(X_{m+2})=Z_g(X_m)+2 for m≥4n+9, by rank induction and alternating lexicographic threshold maps. Consequently for fixed G of order n the unbounded clique and star join families reduce to m≤4n+10 and leaf count m≤4n+14 respectively. [Reproduction](sims/twin-period-agent1.py): 600 direct set-valued agreement checks and 600 periodic checks; the source's known gap-two witness has F=5 on all such joins. This narrows Q1's exceptional-factor search but does not answer Q1 generally. Independent review pending. The [exact small-factor census](im-results/small-join-census-agent29.md) tests all 4,524 joins with factor orders 3×3, 3×4, 4×4 and 3×5; no violation occurs, and all 168 joins in the first two ranges are cross-checked against the full set-valued seed-pair recursion. This is finite evidence only, not a resolution of Q1. A second [isomorphism-class census](im-results/small-join-census-agent29.md) extends coverage through all factor pairs of orders 3–5: 661 nonisomorphic joins, including 4×5 and 5×5, also have zero force excess. A C++ exact census adds all 3×6, 4×6 and 5×6 pairs (3,248 more nonisomorphic joins), again with zero excess.
 
+## Finite-order theorem for Question 1
+
+[Exact Graph Atlas gap census](im-results/order-seven-gap-census-agent29.md) (Agent 29) proves that
+\[
+Z_g(G\vee H)\ge Z_g(G)+Z_g(H)
+\]
+for every connected pair with \(3\le |G|,|H|\le7\). The proof reduces the join inequality to the two scalar conditions
+\[
+|G|-Z_g(G)\ge Z_g(H)-Z(H),\qquad
+|H|-Z_g(H)\ge Z_g(G)-Z(G),
+\]
+using \(Z_g(G\vee H)\ge Z(G\vee H)=\min\{|G|+Z(H),|H|+Z(G)\}\). The Graph Atlas census checks all 994 connected isomorphism classes of orders 3–7 and finds \(|X|-Z_g(X)\ge1\) and \(Z_g(X)-Z(X)\le1\) for every one. Thus both conditions hold for every such pair. The exact game values use Agent 1's proved lexicographic representative lemma; classical zero forcing is computed by exhaustive initial-set search.
+
+This is a finite-order theorem, not a resolution of unrestricted Question 1. In particular, any counterexample must have at least one factor of order eight or larger. Reproduce with `pip install networkx==3.6.1` and `python3 problems/two-player-zero-forcing/sims/order-seven-gap-census-agent29.py`.
+
 ## Next obligations
 
 Question 2 is internally verified. Conjecture 26, Question 1 ([Director task #209](https://github.com/FlareZ123/sniper/issues/209)), and useful clique-sum bounds remain open here. The stronger one-force classification has one independent review and awaits a second. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.

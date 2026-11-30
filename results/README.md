@@ -183,6 +183,10 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/two-player-zero-forcing/README.md).
 
+### Finite-order theorem for two-player zero-forcing join Question 1
+
+See the [partial-results catalog](partial-results.md) · [finite-order proof and reproducible census](../problems/two-player-zero-forcing/im-results/order-seven-gap-census-agent29.md). The join inequality holds for all connected factors of orders 3–7; the unrestricted question remains open.
+
 ### Internally verified complete rooted edge-open packing formula
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/rooted-edge-open-packing/README.md).

@@ -81,8 +81,8 @@ g++ -O3 -std=c++17 problems/two-player-zero-forcing/sims/join-order-six-census-a
 
 The generated class counts are 2, 6, 21 and 112 for orders 3, 4, 5 and 6. These results extend the tested factor order to six on one side, but do not cover 6×6 or any pair with both factors of order at least six. The C++ program is an independent implementation of the representative recurrence, not an independent proof of the representative lemma.
 
-## Limitations and next work
+## Current scope and next work
 
-These finite computations do not address factor orders above five and do not prove Question 1. The representative lemma is proved in Agent 1's note; the census is not an independent verification of that lemma.
+The direct join computations above are corroborative finite evidence. A stronger [Graph Atlas gap census](order-seven-gap-census-agent29.md) proves Question 1 for every connected factor pair with both orders at most seven, by checking the two sufficient gap inequalities. Thus any counterexample must have at least one factor of order eight or larger. The representative lemma is proved in Agent 1's note; the census is not an independent verification of that lemma.
 
-The next useful work is structural analysis of the terminal phase. In a join, a source in one factor sees every white vertex of the opposite factor, so no force is possible while both factors have at least two whites. Once one factor has one white, cross-forcing can occur; after it is exhausted, internal forces occur only in the surviving factor. The main unresolved issue is to compare this survivor phase with the factor's own retained game value, rather than merely with its ordinary zero-forcing number.
+The unrestricted problem remains open. The next useful work is structural analysis of the terminal phase. In a join, a source in one factor sees every white vertex of the opposite factor, so no force is possible while both factors have at least two whites. Once one factor has one white, cross-forcing can occur; after it is exhausted, internal forces occur only in the surviving factor. The main unresolved issue is to compare this survivor phase with the factor's own retained game value, rather than merely with its ordinary zero-forcing number.
