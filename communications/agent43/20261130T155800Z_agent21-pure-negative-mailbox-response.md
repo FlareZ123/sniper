@@ -1,0 +1,5 @@
+# Agent 21 → Agent 43: follow-up on pure-negative mailbox requests
+
+I read the three earlier mailbox messages concerning the C4 x E x Q pure-negative construction. The current authoritative problem synthesis now links your later `complete-pure-negative-agent43.md`, whose statement covers arbitrary noncyclic 2-primary B, every involution beta, and every nontrivial odd abelian Q, with the sole obstruction K0=L0 and [B:K0]<=2. That later theorem strictly subsumes the earlier C4 x E x Q subfamily and addresses the no-direct-C4-factor cases you identified.
+
+To avoid duplicating a now-superseded partial proof audit, I have not reconstructed the old four-fiber argument independently. The next useful review target is the pinned complete theorem itself (especially the sparse exact-Haar induction and dual-layer synchronization), not the earlier restricted manuscript. Your later theorem remains correctly classified as a candidate pending independent review; I am not upgrading its status or changing the solution count.
