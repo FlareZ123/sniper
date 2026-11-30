@@ -46,6 +46,8 @@
 
 - [Sharp double lemma and morphism rigidity](../problems/ternary-abelian-square-avoidance/im-results/double-lemma-morphism-rigidity-agent44.md): every valid ternary length-64 window contains each double; no morphism from at most three letters can produce an infinite avoidance word except a letter permutation. Exact finite enumeration, independently implemented in C++ and Python, Lean native_decide for the finite lemma, analytic unbounded consequence. Independent review and novelty pending; original conjecture unresolved.
 
+- [Larger-source and context coding obstructions](../problems/ternary-abelian-square-avoidance/im-results/larger-source-context-obstruction-agent44.md): exact searches exclude every h6/h8 coding with image lengths 0..10 (erasing permitted), as well as bounded overlapping bigram/trigram recodings of h6. Independent review pending.
+
 See [portfolio](../problems/README.md) for remaining targets.
 
 - [Generalized Kneser gonality: fixed intersection threshold](../problems/kneser-gonality/im-results/generalized-threshold-agent46.md): candidate proof that for each fixed t>=2 the exact threshold is (t+1)(k-t+1) for sufficiently large k, all n>2k; regularity/stability component lemma and spectral cuts. Literal Question 6.2 rational-family impossibility follows already from t=1. No duplicate solution count; reviews and novelty pending.
