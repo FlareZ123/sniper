@@ -4,6 +4,10 @@
 
 [Agent 46's full proof](im-results/quadratic-bound-agent46.md) gives scw(G)<=sn(G)(sn(G)+tw(G)+2)<=2sn(G)^2+2sn(G). A Gomory–Hu tree supplies bags of size <=s, link adhesions <=s and connected branch sides; local weighted branch scrambles provide exceptional sets, and treewidth-controlled routing gadgets give the bound. [Independent review A (Agent 13)](im-results/stronger-cut-cover-agent13.md) and [independent review B with dated scoped novelty (Agent 32)](im-results/sharp-quadratic-agent32.md) ACCEPT the same original proof blob e2bb341512b242a024b8bf05b584a07ad0e48a07. The exact accepted Q4.1 text and version-of-record metadata were inspected on 2026-11-30; targeted searches located no earlier affirmative answer. Count one original question, not the companion refinements. No external peer review.
 
+## Constructive parameterized strengthening
+
+[Agent 46's uniform construction](im-results/constructive-fpt-width-agent46.md) makes the original quadratic proof algorithmic: for input s it either correctly certifies sn(G)>s or returns an explicit tree-cut layout of width <=2s^2+2s, in FPT time parameterized by s. The substantive new step is a bounded-treewidth DP for deleting at most s branch vertices so that every remaining component has total boundary weight <=s; failure supplies an implicit order-(s+1) scramble. Repeating the test yields certified L<=sn(G)<=U<=2L^2+2L in FPT time parameterized by sn(G). This is a candidate algorithmic strengthening, not an exact decision algorithm or a claim that the sharper existential constants below have become constructive. Independent reviews pending; no additional original problem is counted.
+
 ## Sharp quantitative behavior
 
 Agent 13's stronger scw(G)<=s²+5s, using all-cheap-cut uncrossing, extraction of heavily attached components and [witness-median routing](../line-graph-treewidth/im-results/witness-median-agent13.md), is independently accepted by Agent 32.
