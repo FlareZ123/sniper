@@ -47,3 +47,42 @@ It is nonzero for the possible spike range p>1,p≠2. The normalization contribu
 The orbit families are compact and disjoint for d>=3; the phase chart gives uniform local estimates at each orbit by symmetry. On the compact complement of small neighborhoods the continuous functions Δ and L are both strictly positive, so their ratio is bounded above and below. Along any nonzero tangent direction the local expansions give the claimed exact orders (and therefore the powers cannot be changed in a two-sided estimate). At a tie the local order is p near the pair for p<2, and 2 near the spike; using the minimum of the two powered distances is essential. For real vectors use real tangent directions, with phase replaced by sign.
 
 This companion follows from the established sharp constants and equality sets plus the elementary nondegeneracy argument; it is not a new solution to the original conjecture. A targeted search for the exact paper and quantitative stability surfaced Zhang's sharp theorem but no matching stability statement. This is not a comprehensive priority assessment. No Lean formalization or independent review yet.
+
+## Shannon equality and sharp logarithmic stability
+
+For every fixed d>=3, the Shannon functional H(z)=-sum |z_i|² log |z_i|² on the real or complex zero-sum unit sphere has only phased/permuted pairs as minimizers for d<=6 and only phased/permuted spikes for d>=7. In the pair regime the deficit has order δ² log(e/δ) near the winning orbit, where δ is Euclidean distance to that orbit; in the spike regime it has order δ². The comparisons extend globally by compactness (define the first expression to be zero at δ=0; δ<=sqrt(2) for complex phase or real sign orbits). Zhang's Corollary 3 already proves the minimum values; the equality and sharp local stability statements are the companion here.
+
+### Direct entropy endpoint argument
+
+For real x, the gradient of -x² log x² is -2x(log x²+1) with value 0 at x=0. At a stationary point of H on the zero-sum sphere, subtract the quadratic multiplier: the positive-coordinate function g(t)=-2t(log t²+1)-2λt is strictly concave, g''(t)=-4/t, and starts at zero with derivative +infinity before decreasing to -infinity. If the constant multiplier is zero, all nonzero magnitudes coincide, yielding H=log(k) for even support k>=2. Otherwise there are no zero coordinates, and sign reversal makes the single-root side correspond to a negative level of g. The second variation on a difference of equal signed coordinates forces multiplicity one for a root with g'<0 at a local minimum. Thus every potential minimizer is, up to permutation and sign, a normalization of (r+n,-r,-1,...,-1), n=d-2, r>=1; this also includes the case when all the negative magnitudes coincide.
+
+Let Q=(r+n)²+r²+n, u=1/r, and F_p(r)=((r+n)^p+r^p+n)Q^(-p/2). Its derivative is exactly
+F'_p(r)=p n Q^(-p/2-1) r^p K_p(u),
+where K_p(u)=1+(n+1)u-(1-u)(1+nu)^(p-1)-u^(p-1)(2+nu). At p=2, K_2=0 identically, and H(r)=-2 ∂_p F_p(r)|_(p=2). Define
+B(u)=∂_p K_p(u)|_(p=2)=-(1-u)(1+nu)log(1+nu)-u(2+nu)log u.
+Then H'(r)=-4n r² Q^(-2) B(1/r), and B(0)=B(1)=0.
+
+A direct second differentiation (no limiting single-crossing inference) gives B''(u)=2n L(nu), with
+L(v)=log(n(1+v)/v)-(n+1)/(2(1+v))-1/v.
+Its derivative is 1/[v²(1+v)]+(n+1)/[2(1+v)²]>0. The limits are -infinity at 0 and log n at infinity. Consequently B is strictly concave followed by strictly convex, allowing the latter interval to be empty. A continuous function vanishing at both endpoints with this curvature pattern can change sign at most once from positive to negative: if its inflection value is nonnegative, the concave prefix is nonnegative and convex-tail values after the first nonpositive one remain nonpositive by the chord to 1; if the inflection value is nonpositive, the tail is nonpositive and a negative prefix value stays negative by the chord from 0. Hence H' in increasing r is first nonnegative then nonpositive, with either part allowed empty. Analytic nonconstancy follows from the strict increase of L, so no interior r can attain the smaller endpoint. This proves the claimed real equality classification including d=3. The exact endpoint comparison follows from H(U)=log d-(d-2)log(d-1)/d, which rises then falls for real d>2, with H(U)>log2 at d=6 (3³>5²) and H(U)<log2 at d=7 (7⁷<2⁷6⁵). For complex vectors, strict concavity of Shannon entropy on probability vectors in the normalized real/imaginary decomposition forces identical squared magnitudes at equality, as above.
+
+### Local entropy expansions
+
+In the pair chart z=(P+v)/sqrt(1+||v||²), v=(a,a,w), sum w=-2a, the nonzero-coordinate terms are smooth with canceling linear terms. The zero-coordinate terms contribute sum |w_j|² log(1/|w_j|²)+O(||v||⁴ log(e/||v||)), so
+H(z)-log2 = sum |w_j|² log(1/|w_j|²)+O(||v||²)
+=Θ(||v||² log(e/||v||)).
+For the last equality use ||w||²<=||v||²<=(1+n/2)||w||² and write the logarithmic sum as ||w||²[log(1/||w||²)+H(|w_j|²/||w||²)], with the second entropy between 0 and log n.
+
+In the spike chart with v_1=0 and sum remaining v_j=0, differentiate the previously derived exact power Hessian at p=2 (all coordinates of U nonzero, so joint differentiability holds). Put R'=s log s/(s+1). Since H=-2 ∂_p A_p|_(p=2), its quadratic term is
+2(R'-1)||Re v||²+2R'||Im v||².
+When d>=7, s>=6 gives R'>1 (log6>7/6 and s log s/(s+1) increases). The Hessian is positive definite, so the deficit is Θ(||v||²). Compactness outside a neighborhood yields the global comparisons. The local estimates show sharpness of the logarithmic correction in the pair regime and quadratic order in the spike regime.
+
+## Exact exceptional complex quartic
+
+For d=3,p=4, let u=(1,-1,0)/sqrt2 and v=(1,1,-2)/sqrt6, a real orthonormal basis of the zero-sum plane. Write z=αu+βv with |α|²+|β|²=1. Expansion of the three coordinate squares gives the exact identity
+A_4(z)=1/2-(2/3)(Im(α conjugate(β)))².
+Thus equality at the sharp maximum 1/2 holds precisely when z is a global phase times a real zero-sum unit vector. Let E be this whole orbit family, δ=dist(z,E), and λ the largest eigenvalue of the real 2-by-2 matrix formed as aa^T+bb^T from a=(Re α,Re β), b=(Im α,Im β). Its trace is 1 and determinant (Im(α conjugate(β)))²; λ∈[1/2,1]. Maximizing the real inner product after optimizing phase and real unit vector yields δ²=2-2sqrt(λ), hence the exact deficit
+1/2-A_4(z)=(2/3)λ(1-λ),  λ=(1-δ²/2)².
+In particular this is Θ(δ²) uniformly, including arbitrary distance to E; the real case is identically zero. The p=2 case is identically zero for every d, and d=2 has only one phase orbit, so both are trivial.
+
+These entropy and quartic refinements are submitted as candidate companion theorems, not as original open-problem solutions. Independent review and scoped novelty search beyond Zhang's value theorem remain outstanding.

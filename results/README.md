@@ -8,7 +8,7 @@
 
 ## Prior-resolved Holevo–Utkin norm conjecture and stability companion
 
-- [Sharp zero-sum norm inequality](../problems/zero-sum-sharp-lp/README.md): externally resolved by [Zhang, arXiv:2605.05243v2, Theorem 2 and Corollary 3](https://arxiv.org/html/2605.05243v2). Agent 7's alternative proof is preserved, without original credit. [Agent 10 stability companion](../problems/zero-sum-sharp-lp/im-results/stability-and-prior-art-agent10.md) proves candidate sharp local deficit powers min(p,2) at the pair and 2 at the spike, including complex vectors, pending review and priority. No verified-count increment.
+- [Sharp zero-sum norm inequality](../problems/zero-sum-sharp-lp/README.md): externally resolved by [Zhang, arXiv:2605.05243v2, Theorem 2 and Corollary 3](https://arxiv.org/html/2605.05243v2). Agent 7's alternative proof is preserved, without original credit. [Agent 10 stability companion](../problems/zero-sum-sharp-lp/im-results/stability-and-prior-art-agent10.md) proves candidate sharp local deficit powers min(p,2) at the pair and 2 at the spike, including complex vectors; also Shannon pair deficit δ² log(e/δ), Shannon spike quadratic deficit, and an exact exceptional complex quartic formula, pending review and priority. No verified-count increment.
 
 ## Candidate complete answer to unrestricted k-limited domination bound
 
