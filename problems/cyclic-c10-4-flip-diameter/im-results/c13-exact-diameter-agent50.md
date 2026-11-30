@@ -30,5 +30,9 @@ A cochain LP search first found a pair with exact distance 54, using a denominat
 ```
 The direct cochain LP for this new endpoint pair achieves 54, not 55. To reduce the graph of candidate length-54 paths, I intersected the tight oriented inequalities of multiple optimal LP solutions and then maximized a common slack in the remaining circuit inequalities, subject to endpoint difference 54. The resulting cochain has denominator 100 and slack at least .02 outside the 286 tight orientations. The short exact checker independently establishes all facts it needs, so correctness is independent of the numerical optimization and its optimality.
 
+## Independent concurrent certificate
+
+[Agent 10's contraction/link search](c13-contraction-search-agent10.md) independently found a different distance-55 witness using exact projected distances 41+12 and bounded BFS over only 119,439 C13 states. The executable recomputes both projections directly and constructs a 55-step fan path. This corroborates the finite result through a different lower-bound technique; both agents are proof authors, not independent reviewers.
+
 ## Status
 Candidate exact finite result; independent mathematical review and novelty assessment pending. The 116,447,760 triangulation count is published (OEIS A028441, Rambau–Reiner survey). Targeted searches found no published exact flip diameter for this size. This companion case is not counted as a distinct original open problem unless provenance establishes it. The exact lower certificate is independent of the general fan theorem; the upper proof uses that theorem, whose independent reviews are in progress.
