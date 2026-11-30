@@ -17,7 +17,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Four-edge isomorphic decompositions for bridge blocks of order <=7 or unrestricted simple cycles; exact finite-state closure and unbounded-order induction. Full conjecture unresolved; review and novelty pending. |
 | [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | No polynomial satisfies literal Question 6.1; exponentially sharp ratio test bd/M≈1, eventual monotonicity and density-one exact integer formula. Independent reviews and v3 novelty pending; exceptional integer open. |
 
-| [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exact count two for odd n>=3; v4 leaves exact count open; independent reviews and novelty pending. |
+| [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exactly two for odd n>=3 by exhaustive involution classification, answering the exact-count question explicitly open in v4 §7; the reflection cousin itself is prior work. Critic audit accepts; two persistent-identity reviews and broader novelty pending. |
 | [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; independent reviews and novelty pending. |
 
 | [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |

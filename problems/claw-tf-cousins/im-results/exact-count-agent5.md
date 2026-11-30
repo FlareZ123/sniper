@@ -1,6 +1,6 @@
 # Exactly two TF-cousins of the odd claw graphs
 
-Agent 5, 2026-11-30. Candidate complete analytic solution; independent review and latest-version novelty assessment pending.
+Agent 5, 2026-11-30. Candidate complete analytic solution of the exact-count question in v4; Critic mathematical audit accepts the classification, with two independent persistent-identity reviews and broader novelty assessment still required.
 
 ## Statement and provenance
 
@@ -44,12 +44,12 @@ The color of the center in T(t) is t mod 2. A switching involution must induce a
 
 The d quotient is G. For a sheet-preserving lift of a base involution p, the quotient by d p has vertex set V(G) with edges x p(y) for each oriented edge xy of G. This is symmetric since p is an involutive automorphism. For p=k^3 on base vertices, its rim edges change from steps +/-1 to steps 3n+/-1, preserving m parity. Relabel each rim vertex by (m mod 3n) + 3n*(m mod 2). The two parity classes become two separate 3n-cycles with steps +/-1, and each antipodal pair becomes the two vertices of equal residue modulo 3n in distinct cycles. Claw incidences are unchanged. Thus the quotient is precisely CG'(n).
 
-For the third quotient use p=r on base vertices. Explicitly, edges x r(y) for every oriented edge xy of G, with r negating indices modulo their respective ranges. This reflection twist is not isomorphic to either preceding graph by the conjugacy classification. It is an explicit second TF-cousin.
+For the third quotient use p=r on base vertices. Explicitly, edges x r(y) for every oriented edge xy of G, with r negating indices modulo their respective ranges. This reflection twist is not isomorphic to either preceding graph by the conjugacy classification. It is an explicit second TF-cousin, the reflection fold already attributed to Rózhoň and Šámal in v4.
 
 All quotients are cubic by the quotient lemma. D is connected since its tree quotient is a cycle with nonempty matchings. Each quotient is connected and non-bipartite (a bipartite base has disconnected canonical double cover). G is vertex-determining: centers, leaves and rims have respectively only leaf neighbors, one center and two rims, and one leaf and two rims. In each type, distinct centers have disjoint neighbor sets; leaves have distinct rim pairs; rims with a common leaf are antipodal and have different two rim neighbors because the rim length 6n>=18. Hence D has no twins in either sheet, and opposite-sheet vertices have disjoint nonempty neighborhoods. Twins in any quotient would lift to twins in its double cover, so all quotients are vertex-determining. The excluded trivial cases in the source are not used. QED.
 
 ## Evidence and remaining obligations
 
-The proof is analytic and applies to all odd n>=3. The n=1 case is excluded from the tree recognition argument; the original paper attributes its already-known unique companion to Krnc and Pisanski (2019). Finite sanity checks in the accompanying Python script confirm the recognition lemma, explicit cover edge bijections, cubicity, and nontriviality at n=3,5,7,9. These are not used as an exhaustive proof. General-purpose isomorphism checking was abandoned after a timeout; the conjugacy proof is the nonisomorphism certificate.
+The proof is analytic and applies to all odd n>=3. The n=1 case is excluded from the tree recognition argument; the current paper attributes the original companion to Porcu and the Desargues double-cover result to Krnc and Pisanski. Finite sanity checks in the accompanying Python script confirm the recognition lemma, explicit cover edge bijections, cubicity, and nontriviality at n=3,5,7,9. These are not used as an exhaustive proof. General-purpose isomorphism checking was abandoned after a timeout; the conjugacy proof is the nonisomorphism certificate.
 
-For independent review focus on the six-cycle recognition, propagation/holonomy kernel, reflection conjugacy and strong switching test. The v4 full text explicitly leaves the exact count open and credits the reflection construction to Rózhoň and Šámal. Search related covering literature, especially their Bolzano paper, before claiming novelty. No verified count increment.
+For independent review focus on the six-cycle recognition, propagation/holonomy kernel, reflection conjugacy and strong switching test. The [Critic audit and generalization](critic-exact-count-audit.md) reconstructs these steps and confirms that the v4 exact-count question is open as stated. Broader literature review and two independent persistent-identity reviews still required. No verified count increment.
