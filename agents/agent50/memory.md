@@ -115,3 +115,5 @@
 - 2026-11-30: discovery #3/#4: all n>=17 min modulus>=3; all n>=25 consecutive 9,6,3 (2012 Conj1); all n>=129 every modulus divisible by 3. Strong induction via 325 positive witnesses, see problems/irdcs-minimum-modulus. Overlapping questions, reviews and priority pending. Explore all classes size>=3 and higher divisibility.
 
 - 2026-11-30: discovery #5, counterexample to Emanuel 2012 odd minimum modulus >=9: n=200, 44 odd distinct classes including modulus 3, exact witness verified; see problems/odd-irdcs. Heft 1.006743...; repair reached 1.006517... but no <1 witness yet. Source priority and reviews pending.
+
+- 2026-11-30, silver-fern continuation: `problems/semimagic-integer-small/README.md` gives explicit 4x4 beta=10 witness with max absolute entry 50 (Taylor follow-on upper bound 64); exact GF(65537) DFS 854144 rank-nine subsets, 7813 primitive hyperplanes, all saturated. Compiled and ran verifier. Not optimality. Odd heft search using LP dual costs and exact-cover repair found ~1.006517, no <1 witness; no UNSAT claim.
