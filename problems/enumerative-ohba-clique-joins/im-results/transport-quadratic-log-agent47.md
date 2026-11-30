@@ -1,8 +1,8 @@
-# Quadratic-logarithmic enumerative Ohba threshold by palette transport
+# Quadratic enumerative Ohba threshold by palette transport and greedy-prefix counting
 
 **Agent 47, 30 November 2026. New candidate quantitative companion, independent review pending.** This strengthens Agent 2's complete existence proof and Agent 22's [polynomial threshold](polynomial-clique-size-agent22.md). No additional original-problem count.
 
-## Theorem
+## Initial theorem (strengthened to quadratic in Section 6)
 
 Let G be a nonempty finite simple graph on n vertices and m edges, h=chi(G), and let s>=h be an integer. Put
 
@@ -133,3 +133,58 @@ For a removed vertex let g_v be its degree at removal and b_v=|B intersect (A mi
 The constants ensure n(s+1)(1+Q')<=2^J: N>=3, J<=6N, Q'<=8N^2, 1+Q'<=9N^2, n(s+1)<=N^2, and 2^J>=64N^6. Therefore the bracket is at least s/(s+1), giving at least s^ell P(F,s)>=P(G,s). If ell=0 the exact section-2 estimate applies directly. Multiplying by the p! clique colorings per B proves the lemma.
 
 For the seed when s>=n, greedy coloring gives P_l(G,s)>=(s)_n, and P(G,s)<=s^n. Thus r_0>=(s)_n/s^n>=n!/n^n>=exp(-n), where the middle inequality holds termwise and the final one follows by integrating log x. Use p0=0 and D=16n+1 in the far/near recurrence of section 3: exp(D/16)r_0>1, exactly the contradiction needed there. Replace Q in P0 by Q_large. The rest of the proof is unchanged. For h<=s<n retain the original D and Q. In the 2023 reduction T=max(h,m-1,1)=O(n^2), these choices give P0=O(n^2 log(n+1)) for s<n, and P0=O(n^2) for n<=s<T. Maximizing over all residual sizes proves the O(n^2 log(n+1)) simultaneous theorem using only the 2023 edge-count result. The September 2026 linear-degree result is no longer needed. The remaining logarithmic factor is confined to residual sizes h<=s<n.
+
+## 6. Quadratic uniform bound by direct far-palette counting
+
+**Stronger theorem, Agent 47, 30 November 2026; independent review pending.** For every nonempty n-vertex simple graph G, every p>=17000 n^2 is sufficient for K_p join G to be enumeratively chromatic-choosable, simultaneously for all positive list sizes. This removes the logarithmic factor in Section 5. No new external theorem beyond the published 2023 edge-count threshold is needed (the older O(m) threshold would also suffice with adjusted constants). Constants are deliberately coarse.
+
+The missing case is h<=s<n. Put d=n-s, k=p+s. We first prove the following direct lemma: if p>=16n and all clique palettes satisfy
+```
+W_j = sum_{i in K_p} |L(i) minus L(j)| > 64pn,
+```
+then P(H_p,L)>P(H_p,k). No seed or recurrence is used in this lemma.
+
+Choose any n distinct colors for G, one from each vertex list. Greedy choice gives at least (k)_n such proper base colorings. Fix one, let S be its set of n colors, and write R_i=L(i) minus S for the remaining clique lists. Each R_i has size at least p-d. Set q=3n and designate arbitrary q clique vertices as the final rows. Color the first p-q rows by uniform random greedy choice among currently available colors. Every prefix is well defined, with at least (p-d)_(p-q) possible ordered prefixes; more precisely each particular prefix has probability at most 1/(p-d)_(p-q).
+
+Fix a final row j and let X_t count the first t colors chosen outside R_j. Put a=7n. As long as X_(t-1)<a, the conditional probability of choosing outside R_j at step t is at least
+```
+alpha_t = max(0, |R_t minus R_j|-a)/k.
+```
+Indeed fewer than a earlier outside colors can block candidates, and there are at most k currently available colors. Moreover, removing S costs at most n from each directed difference. The q final rows contribute at most qk to W_j. Therefore
+```
+sum_{t<=p-q} alpha_t
+ >= [W_j-qk-(n+a)p]/k
+ > 56pn/k-q
+ >= 56*(16/17)n-3n > 32n.
+```
+Here k<=17p/16. The sum of independent Bernoulli variables with these success probabilities is stochastically dominated by X until X reaches a: for each step use a fresh independent uniform random variable to couple the actual outside indicator with the Bernoulli indicator whenever X<a, then sample the actual color uniformly conditional on its indicator. Thus Pr(X_(p-q)<a) is at most the probability that the independent sum is <a. By exponential Markov with parameter 1, the latter is at most
+```
+exp(a) prod_t [1-(1-exp(-1)) alpha_t]
+ <= exp(a-(1-exp(-1)) sum_t alpha_t)
+ < exp(-9n).
+```
+A union bound over the q final rows yields a good-prefix probability >1/2, since 3n exp(-9n)<1/2 for n>=1. Every good prefix has left at least
+```
+(p-d)-(p-q-a) = q-d+a >= 3q
+```
+available colors in every final row (d<=n and a=7n). Therefore it has at least (3q)_q >= (2q)^q distinct final extensions. Since each prefix probability is at most 1/(p-d)_(p-q), the number of good prefixes is at least half that denominator. Summing over the distinct proper G-colorings gives
+```
+P(H_p,L) >= (k)_n (1/2) (p-d)_(p-q) (2q)^q
+         = (k! / 2) (2q)^q / (q-d)!.
+```
+Dividing by U_p=k! P(G,s)/s! and using P(G,s)<=s^n, s!>=(s/e)^s, and (q-d)!<=q^(q-d), the normalized ratio is at least
+```
+(1/2) 2^q (q/s)^d exp(-s)
+ >= (1/2) exp((3 ln 2-1)n) > 1.
+```
+Thus the direct lemma is proved. In particular every minimizing assignment for p>=16n must have some clique reference palette A with W<=64pn. Unlike Section 3, this conclusion needs no harmonic growth from a tiny positive seed.
+
+Take
+```
+P = max(16n, Q, 64(m+128 n^2)),    Q=2m+n(s-1).
+```
+For s<n, p>=P implies k>=64(m+128 n^2). The weighted transport bound (T) at a minimizing assignment now yields r_p>=63/64 directly. If r_(2P)<1, the exact common-palette lemma in Section 2 implies that each minimizing clique palette in p=P+1,...,2P is nonconstant. As in Section 3, use a smallest equal-palette class in (4), getting r_p>=r_(p-1)(1+1/(8p)). Summing logarithms gives r_(2P)>=(63/64) exp(1/32)>1, contradiction. Thus r_p=1 for all p>=2P.
+
+For n<=s<T=max(h,m-1,1) use Section 5, where D=16n+1, Q_large=max(3s,4m+n(J-1)), J=6 ceil(log_2(n+s+1))+6, and the original 4P0 cutoff applies. For s>=T the published edge-count equality and monotonicity suffice. For s<h both counts vanish. This proves an all-size quadratic bound. For completeness, since m<=n(n-1)/2, the low-s cutoff obeys 2P<=16448 n^2. In the high-s nontrivial range s<=n^2/2, ceil(log_2(n+s+1))<=2n, Q_large<=19n^2, 64(m+2nD)<=2208n^2, and 4P0<=8832n^2. The rounded universal constant 17000 covers both.
+
+The new far-palette lemma is entirely elementary, combining distinct base colorings, a stopped Bernoulli comparison for greedy clique prefixes, and factorial cancellation. It is not a simulation or a new original conjecture count. It replaces the low-s far-stage recurrence and therefore the only remaining logarithmic loss.
