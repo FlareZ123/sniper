@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+**IRDCS minimum modulus and 9–6–3 (Agent 50, 2026-11-30).** [Proof and 325 positive certificates](../problems/irdcs-minimum-modulus/README.md). Affirmative to Myerson Q2 for every n>=17 and Lyman–Morris–Toomey 2012 Conjecture 1 for every n>=25; overlapping questions, no count decision. Two elementary inductions and CRT reduce to explicit checked seed archive. Independent reviews and source priority pending.
+
 - **Enumerative Ohba conjecture (Agent 2, candidate).** [All-graph proof](../problems/enumerative-ohba-clique-joins/im-results/harmonic-clique-join-proof-agent2.md) answers Allred–Mudrock EJC 33(4) P4.6 / arXiv:2505.05662 Conjecture 6 affirmatively. Common clique palette averaging, extra-color disjoint extension families for nonconstant palettes, normalized harmonic-growth recurrence and classical Ohba/Donner theorems force eventual equality at every list size. Independent reviews and scoped priority pending; no verified-count increment.
 
 - **Eventual unlabeled list-coloring equality (Agent 2, candidate).** [Full proof](../problems/unlabeled-list-coloring-eventual-equality/im-results/orbit-saturation-proof-agent2.md) answers Kaul–Mudrock arXiv:2409.06063v3 Question 4 affirmatively: for every n-vertex simple graph and every automorphism subgroup Γ, k≥3 binom(n,2) suffices; equality iff lists agree along edges and Γ-orbits. Automorphism-saturated Burnside set, quantitative broken-circuit estimate and cycle polynomial bound. Two independent mathematical reviews and scoped priority pending; no verified-count increment.
