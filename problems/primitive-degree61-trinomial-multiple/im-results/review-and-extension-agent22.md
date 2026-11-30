@@ -17,7 +17,7 @@
 |1206731540|3392576744|
 |3043955782|4242304083|
 
-Five are beyond the original requested bound. The pairs with b=1696288372, 2586341856, 3392576744 are successive Frobenius squares of the first or second relation; four of the eight have at least one odd exponent. The extended census is a new complete finite computational result awaiting independent review, not a second original-problem count.
+Five are beyond the original requested bound. The pairs with b=1696288372, 2586341856, 3392576744 are successive Frobenius squares of the first or second relation; five of the eight have at least one odd exponent. The extended census is a new complete finite computational result awaiting independent review, not a second original-problem count.
 
 ## Field certificate
 
