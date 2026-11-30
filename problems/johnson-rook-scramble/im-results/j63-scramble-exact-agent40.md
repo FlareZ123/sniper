@@ -1,4 +1,4 @@
-# Exact scramble numbers of J(6,3) and J(7,3)
+# Exact scramble numbers and gonalities of J(6,3) and J(7,3)
 
 Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle two finite instances only; no general Johnson scramble formula or original-problem count is claimed.
 
@@ -149,7 +149,27 @@ The seven Fano triples listed in the dissociation-number lemma are independent. 
 \]
 completing the proof.
 
-## 3. A uniform lower bound for J(n,3), n >= 8
+## 3. The corresponding gonalities
+
+The same finite cases also give exact divisorial gonalities:
+\[
+\operatorname{gon}(J(6,3))=16,\qquad
+\operatorname{gon}(J(7,3))=28.
+\]
+
+For every connected graph G, the scramble number is a lower bound on gonality:
+\[
+\operatorname{sn}(G)\le\operatorname{gon}(G).
+\]
+Also, the complement of a maximum independent set gives the standard upper bound
+\[
+\operatorname{gon}(G)\le |V(G)|-\alpha(G).
+\]
+Both inequalities are stated in Ballinas, Caine, Hopkins, and Rivera, arXiv:2609.00258v2, §1 and Lemma 3.1 (the latter is attributed there to Deveau, Jensen, Kainic, and Mitropolsky).
+
+For J(6,3), Section 1 proves alpha=4, so gon<=20-4=16. The exact scramble value gives gon>=16. For J(7,3), the Fano-plane triples displayed in Section 2 are independent, and pair counting gives alpha<=floor(21/3)=7; hence alpha=7 and gon<=35-7=28. The exact scramble value gives gon>=28. Thus equality holds in both cases.
+
+## 4. A uniform lower bound for J(n,3), n >= 8
 
 The same construction gives a further, non-exact family bound:
 \[
