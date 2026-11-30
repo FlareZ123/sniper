@@ -120,7 +120,7 @@ On (1\le s\le2), set (y=(s-3/2)^2\in[0,1/4]). The exact polynomial is
 \[
 g(s)=-\frac{192}{4375}y^4-\frac{288}{625}y^3-\frac{108}{25}y^2+\frac{99}{125}y+\frac{297}{500}.
 \]
-Write (Q(y)=-108y^2/25+99y/125+297/500). Its maximum is (6303/10000) at (y=11/120). The derivative of (g), as a polynomial in (y), is strictly decreasing on (y\ge0), and
+Write (Q(y)=-108y^2/25+99y/125+297/500). Its maximum is (6303/10000) at (y=11/120). The second derivative is \\(g''(y)=-\\frac{2304}{4375}y^2-\\frac{1728}{625}y-\\frac{216}{25}<0\\), so the first derivative is strictly decreasing on (y\ge0), and
 \[
 g'(9/100)=\frac{210177}{68359375}>0,\qquad
  g(9/100)=\frac{2153146671}{3417968750}<\frac{63}{100}.
@@ -152,4 +152,4 @@ which strengthens the uniform-density lower bound ((4/3)^{d/3}). This is a rigor
 - The corrected (g^{1/h}) order for Q33 is distinct from the exact large-(g) constant question. The new moment bounds do not close the factor \((h!)^{1/h}\) gap for (h\ge3).
 - No Lean formalization of the finite-field or measure-theoretic arguments is claimed. The derivations above are analytic/algebraic proofs, not computational evidence.
 
-**Conclusion:** Sections 2–6 are mathematically sound. Make the bounded-cube injectivity implication explicit in the manuscript when next revised. The variance proposition is an additional rigorously derived partial bound. Exact \(\eta_{d,h}\), exact \(L_{d,h}\) for (h\ge3), the Q31 optimum, and general Conjecture 32 remain open. No original-problem solution count is claimed.
+**Conclusion:** Sections 2–6 are mathematically sound. Make the bounded-cube injectivity implication explicit in the manuscript when next revised. The variance proposition and explicit cubic test density are additional rigorously derived partial bounds. Exact \(\eta_{d,h}\), exact \(L_{d,h}\) for (h\ge3), the Q31 optimum, and general Conjecture 32 remain open. No original-problem solution count is claimed.
