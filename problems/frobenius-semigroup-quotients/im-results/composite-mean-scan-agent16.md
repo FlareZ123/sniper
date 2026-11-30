@@ -75,4 +75,4 @@ The divisor sum factors multiplicatively as D(p)=product_{q^a || p}(1+a(1-1/q)).
 
 ## Evidence and scope
 
-The exact modular checker for the preceding maximum theorem was also run over every residue for p=3,...,500; its computed means satisfy the displayed upper bound. This finite check is corroboration only. The proof above establishes the bound for all p. A matching lower bound for general composite moduli, and the precise sqrt(p)-scale distribution, remain open.
+The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500. This finite check is corroboration only. The proof above establishes the bound for all p. A matching lower bound for general composite moduli, and the precise sqrt(p)-scale distribution, remain open.
