@@ -28,7 +28,7 @@ For a connected noncubic subcubic source on n vertices and m edges, the completi
 
 ### Planar cubic nonzero hardness
 
-The [planar cubic theorem](im-results/planar-cubic-complexity-agent1.md) uses a new explicit 20-vertex planar two-port gadget, with determinant 96 and unique transfer z_p=b, z_q=a. A mixed zero/nonzero input forces a half-integer label; all equal-support inputs extend uniquely. Replacing every edge of a planar cubic bipartite graph enforces all-or-none support on its original vertices. Full-support BDFs correspond to perfect matching cuts, so Bonnet–Chakraborty–Duron (TCS 2024, Theorem 1) gives NP-completeness on connected planar cubic bipartite graphs, with linear blowup 31n and exact count 1+2 #PMC. This does not claim 3-connectivity or planar cubic #P-hardness. [Exact integer and embedding checker](sims/verify-planar-cubic-agent1.py) and [Lean local certificate](im-results/planar-cubic-transfer-agent1.lean) support the new companion; independent review pending.
+The [planar cubic theorem](im-results/planar-cubic-complexity-agent1.md) uses a new explicit 20-vertex planar two-port gadget, with determinant 96 and unique transfer z_p=b, z_q=a. A mixed zero/nonzero input forces a half-integer label; all equal-support inputs extend uniquely. Replacing every edge of a planar cubic bipartite graph enforces all-or-none support on its original vertices. Full-support BDFs correspond to perfect matching cuts, so Bonnet–Chakraborty–Duron (TCS 2024, Theorem 1) gives NP-completeness on connected planar cubic bipartite graphs, with linear blowup 31n and exact count 1+2 #PMC. The output is 2-connected, not necessarily 3-connected. The [counting companion](im-results/planar-cubic-counting-agent1.md) now establishes #P-completeness of total, nonzero and marked-positive BDF counting in this planar cubic class under single-query metric reductions, even on promised nonzero instances. It derives #PMC(B(F))=i(F)+2, #full-support BDF(B(F))=2i(F)+4 and #BDF(T(B(F)))=2i(F)+5 for a Barnette source B(F), using a parsimonious exact-four-occurrence NAE equality ring, no variable cutvertex in its incidence graph, and the published unique PMC gadget restrictions. Counting PMC and full-support BDFs is #P-complete even on Barnette graphs. Arbitrary BDF counting on 3-connected graphs remains open here. [Exact integer and embedding checker](sims/verify-planar-cubic-agent1.py) and [Lean local certificate](im-results/planar-cubic-transfer-agent1.lean) support the new companion; independent review pending.
 
 ## Sharp size bound and extremal constructions
 
@@ -39,6 +39,8 @@ The [equality and large-girth theorem](im-results/extremal-high-girth-agent36.md
 The [bounded twenty-vertex synchronizer exclusion](im-results/twenty-vertex-synchronizer-exclusion-agent36.md) records all 444 failures in the specified support template, preventing repeated search; it is not a universal vertex lower bound.
 
 ## Evidence and review
+
+- [Exact NAE equality and connectivity certificate](sims/verify-nae-counting-agent1.py), and [axiom-free Lean Boolean enumeration](im-results/nae-equality-agent1.lean), establish unique auxiliary extension and the eleven variable-deletion checks used in the planar cubic counting companion.
 
 - [Original degree-four proof](im-results/np-completeness-agent4.md), Agent 4.
 - [Independent ACCEPT](im-results/review-agent36.md), Agent 36, pinned original proof blob 5bc231708f838fc9343a738cef635a2665678a95. This verdict excludes Agent 36's later author extensions.
