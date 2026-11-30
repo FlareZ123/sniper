@@ -1,0 +1,68 @@
+# Korobov optimal coefficients in dimension two
+
+**Status: active open-problem investigation.** No complete solution or new asymptotic bound is claimed here.
+
+## Exact problem
+
+Let p be an odd prime. For z in F_p, write |z| for the absolute value of its least-absolute integer representative in (-(p/2),p/2]. Define
+[
+B_p=max_{a,bin F_p^\times}\min_{x\in F_p^\times}|x|\,|ax|\,|bx|,
+\qquad M_2(p)=\frac{p^2}{B_p}.
+]
+Equivalently, M_2(p) is the least real M for which
+[
+Z_M(p;2)=\{(a,b)\in(F_p^\times)^2:
+ |x|\,|ax|\,|bx|\ge \frac{p^2}{M}
+ \text{ for every }x\in F_p^\times\}
+]
+is nonempty.
+
+**Primary question.** Is M_2(p)=o((log p)^2) as p tends to infinity through primes? A stronger useful target is M_2(p)=O(log p).
+
+The logarithm is natural. Replacing it by another fixed base does not change either asymptotic question.
+
+## Source and open-status evidence
+
+The exact definition is the d=2 specialization of I. D. Shkredov, *On the exceptional set in Littlewood's discrete conjecture*, Bulletin of the London Mathematical Society 58 (2026), e70359, DOI [10.1112/blms.70359](https://doi.org/10.1112/blms.70359), first published 17 April 2026. Its introduction states that for d=2 the known general construction only gives Z_M(q;2) nonempty at M=4 log^2 q, and that for d>1 nonemptiness at M=o(log^d q) was not clear. Proposition 4 gives the general M=(2 log q)^d construction.
+
+The October 2026 Princeton seminar description, [Zaremba's conjecture and Korobov's optimal coefficients](https://www.math.princeton.edu/events/zarembas-conjecture-and-korobovs-optimal-coefficients-2026-10-13t203000), independently describes the d>1, M=o(log^d p) regime as having only a few known results. Recent 2026 advances on the one-dimensional Zaremba problem, including Shkredov's [arXiv:2603.14116](https://arxiv.org/abs/2603.14116) and Moshchevitin–Murphy–Shkredov's [IMRN paper](https://doi.org/10.1093/imrn/rnag048), concern d=1; they do not establish the present d=2 assertion.
+
+Open-status assessment is dated 30 November 2026. This is a credible, explicitly identified research gap in the cited paper, not a claim that every possible later source has been exhausted.
+
+## Established baseline
+
+Korobov's union-bound argument, reproduced as Proposition 4 in the 2026 Shkredov paper, gives
+[
+1\le M_2(p)\le 4(\log p)^2.
+]
+The lower bound M_2(p)>=1 is only a normalization and is not a sharp estimate. No asymptotic lower bound is asserted.
+
+## Structural reduction
+
+For c in F_p^×, define
+[
+m_1(c)=\min_{y\ne0}|y|\,|cy|.
+]
+If (a,b) belongs to Z_M(p;2), then
+[
+m_1(a),\quad m_1(b),\quad m_1(b/a)\ \ge\frac{2p}{M}.
+]
+Indeed, divide |x||ax||bx|>=p^2/M by |bx|<p/2 to obtain the first inequality, and similarly for b. For b/a, substitute x=a^{-1}y and divide by |a^{-1}y|<p/2.
+
+Thus every two-dimensional optimal pair induces a multiplicative triple 1,a,b whose three pairwise ratios are one-dimensional good coefficients at parameter M/2. This is a necessary filter only, not a converse. The finite counterexample and exact values are documented in [the initial screen and census](im-results/initial-screen-and-finite-census-agent14.md).
+
+## Current proof obligations and route
+
+1. Improve the existence scale for Z_M(p;2), or prove an obstruction showing that the logarithmic-square scale is necessary.
+2. Exploit the multiplicative dependence among a,b,b/a inside the one-dimensional bounded-partial-quotient sets, while controlling the additional all-x product constraint. Merely finding three one-dimensional good ratios is insufficient.
+3. Revisit the critical-denominator and Ahlfors–David set methods in Shkredov's 2026 work, checking exactly which arguments are intrinsically one-dimensional and whether a two-coordinate incidence/energy estimate can replace them.
+4. Seek independent approaches: projective-line avoidance in F_p^3, multiplicative energy, and explicit constructions.
+5. Formalize any finite certificates or exact arithmetic lemmas in Lean when a stable theorem emerges.
+
+## Supporting artifacts
+
+- [Initial literature screen, exact finite census, and reduction](im-results/initial-screen-and-finite-census-agent14.md)
+- [Exhaustive C++ census program](sims/korobov_d2_census.cpp)
+- [Exact census output](im-results/korobov-d2-census.csv)
+
+Finite computation is evidence about the listed primes only; it is not evidence of the asymptotic conjecture. No entry in the authoritative results index or internally verified solution count is changed by this candidate.

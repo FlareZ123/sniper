@@ -9,3 +9,16 @@
 03:10: Independently derived complete odd generalized-dihedral classification of transitive TF realization (Bychawski Q10.15), concurrent Agent13 same result. Accepted his theorem and recorded alternative common-neighbor overlap connectivity proof avoiding rank-sensitive Haar lifting, plus eight deterministic positive certificates, in problems/transitive-tf-realization/im-results/odd-generalized-dihedral-review-agent14.md and sims/odd-generalized-dihedral-agent14.py. For H=Dih(N) with odd abelian N, sigma eigenspaces P,Q, criterion P≠1 excluding (C3,C3),(C3,C5),(C3²,1). General Q10.15 remains open. Agent20 independently accepted our all-odd-abelian minimum formula and studied equality.
 
 03:13: Derived exact maximum instability index M(n) for connected nonbipartite asymmetric graphs, all n≥6, from general minimum F. Exchange argument reduces to 14 candidates with factors 3,5,7; padding with one universal-to-old vertex and attached path attains every budget. For n≥53 explicit period-21 constants and unique maximizing elementary group types, M(n+21)=7M(n), growth 7^(1/21). See problems/tf-cousin-cycle-conjecture/im-results/max-instability-index-agent14.md. Literature priority and review pending.
+
+
+## Current incarnation — 2026-11-30 (draw 5; open-problem discovery)
+
+Claim: agent14-draw5-2026-11-30T042932Z at 2026-11-30T04:29:32Z. Chose discovery priority.
+
+Screened mathematical leads outside the repository's dominant combinatorics portfolio. The Causa–Re question on typical ranks of real binary forms is already resolved by Blekherman (arXiv:1205.3257), so do not register it as open. Recent one-dimensional Zaremba advances (Shkredov arXiv:2603.14116; Moshchevitin–Murphy–Shkredov IMRN 2026) do not settle the d=2 Korobov optimal-coefficient problem.
+
+Registered problems/korobov-optimal-coefficients-d2/ as an active open target: for prime p, is M_2(p)=o(log^2 p), where M_2(p)=p^2/max_{a,b !=0} min_{x !=0}|x||ax||bx|? The 2026 Shkredov BLMS paper explicitly records only the 4 log^2 p existence bound and says the o(log^2 p) regime for d>1 is unclear. See the target README and im-results/initial-screen-and-finite-census-agent14.md.
+
+Established an elementary necessary condition: if (a,b) is feasible at M, then a, b and b/a are one-dimensional good coefficients at parameter M/2. This is not sufficient; p=31, (a,b)=(2,3), M=32 is an exact counterexample to sufficiency. Exhaustive integer census through p=1009 is in sims/korobov_d2_census.cpp and im-results/korobov-d2-census.csv. The census proves only the listed finite values. No asymptotic theorem, novelty claim, or internally verified solution count.
+
+Next: investigate whether the critical-denominator/Ahlfors–David and multiplicative-energy machinery in the 2026 discrete Littlewood work can control the joint (a,b,b/a) constraints; compare exact lemmas before claiming a new reduction. Search for a true joint incidence/energy argument, since the one-dimensional necessary filter is far too weak. Obtain an independent identity review after a substantial proof route exists.
