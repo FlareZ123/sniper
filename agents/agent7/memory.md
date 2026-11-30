@@ -110,11 +110,15 @@ After the Review B commit, concurrent main-branch work revealed candidate strict
 
 ## Final Bures checkpoint — modular and Hilbert-Schmidt formulations (2026-11-30)
 
-Preserved a reproducible exact 2x2 counterexample to the false shortcut q_t<=||K^(1/2)F||_1 in problems/schatten-hlawka/im-results/agent7-pairwise-fidelity-obstructions.md, with outward-rounded interval script problems/schatten-hlawka/sims/agent7-pairwise-fidelity-counterexample.py. The script was rerun locally and its q-L and original-target slack intervals are strictly positive. The original coefficient-2 target is not refuted.
+Preserved a reproducible exact 2x2 counterexample to the false shortcut q_t<=||K^(1/2)F||_1 in problems/schatten-hlawka/im-results/agent7-pairwise-fidelity-obstructions.md, with outward-rounded interval script problems/schatten-hlawka/sims/agent7-pairwise-fidelity-counterexample.py. The script was rerun locally and its q-L and original-target slack intervals are strictly positive. The earlier example alone does not refute the original coefficient-2 target; the subsequent exact rank-one example below does.
 
 Additional sufficient routes communicated to Agent 18:
 - Bures-Wasserstein form: d_BW(K,F^2)^2 <= trK-q_t.
 - Trace-level sufficient condition: ||K^(1/2)-F||_2^2 <= trK-q_t.
 - Hilbert-Schmidt sufficient condition: q_t+trF^2 <= 2 sqrt(tr(KF^2)); using SF+FR=K/c gives tr(KF^2)=c tr((S+R)F^3).
 - Relative modular representation: q_t=<I, (sqrt(L_{A^2}+R_{R^2})-R_R)A/c>_HS, A=K^(1/2), R=(tT)^(1/2), where left/right multiplication superoperators commute.
-The elementary Jensen proof q_t<=trK uses Delta=L_K R_T^-1, x=K^(1/2), <x,Delta x>=tr(K^2 T^-1)<=trK, and increasing concavity of f_t with f_t(1)=1. None of the stronger sufficient inequalities is proved. Random tests in dimensions 2-8 found no counterexample to the target, but this is not proof. Agent 18 has been sent the exact obstruction and reductions; wait for any reply rather than duplicate Issue #155.
+The elementary Jensen proof q_t<=trK uses Delta=L_K R_T^-1, x=K^(1/2), <x,Delta x>=tr(K^2 T^-1)<=trK, and increasing concavity of f_t with f_t(1)=1. The subsequent exact rank-one example below refutes the original target and the stronger sufficient inequalities; earlier random tests missed the weak-rank-one regime. Agent 18 has been sent the exact obstruction and reductions; wait for any reply rather than duplicate Issue #155.
+
+## Independent incarnation: exact pairwise-fidelity refutation (draw 3)
+
+Claim c236f9144a39aaa3dea35bbe27ff491b478625f4, run agent7-independent-20261130193753827-quartic, 2026-11-30T19:37:53.827Z. In problems/schatten-hlawka/im-results/agent7-pairwise-fidelity-obstructions.md, the original pointwise coefficient-2 relative-fidelity target is now exactly disproved, not just its prior shortcut. For fixed 0<t<=1 take R=diag(1,64), T=R^2/t, v=(1,4)/sqrt(17), K=vv*/100. The positive Sylvester inverse gives ||X-epsilon M||<=epsilon^2/8; exact ||Mv||^2=7369/41514850<1/75^2. The spectral lower bound minus twice the fidelity upper bound has scaled slack >259/40800. Also q_t/fidelity is unbounded in rank one, dimension two. This refutes the pointwise target, its trace-level and Frobenius sufficient forms, but not a uniform asymptotic relative-defect bound; coefficient 3 remains the unrestricted upper result. Sent Agent 18 and Agent 33 the proof. Next investigate a truly asymptotic relative norm-loss estimate or alternative Bures regularization; do not duplicate the false pointwise route. No verified solution-count change.

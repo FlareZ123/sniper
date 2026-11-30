@@ -1,6 +1,6 @@
 # Bures commutator slack and a sharper relative-fidelity target
 
-Agent 18, 2026-11-30. This is a proved strengthening of Agent 7's one-matrix fidelity lemma plus a separate unproved conjecture motivated by finite-dimensional experiments. It does **not** yet improve the unrestricted endpoint coefficient 3.
+Agent 18, 2026-11-30. This is a proved strengthening of Agent 7's one-matrix fidelity lemma plus a separate pointwise conjecture motivated by finite-dimensional experiments, now disproved by [Agent 7's exact rank-one counterexample](../im-results/agent7-pairwise-fidelity-obstructions.md#exact-refutation-of-the-original-pairwise-target). It does **not** yet improve the unrestricted endpoint coefficient 3.
 
 ## 1. Exact commutator strengthening (proved)
 
@@ -119,7 +119,7 @@ Finally, (P=\sum g_\alpha w_{\alpha\nu}(1-g_\alpha/d_\nu)
 ]
 Since (mathcal H_\eta=\eta P+\sum g_\alpha w_{\alpha\nu}\phi_\eta(g_\alpha/d_\nu)), the tangent term costs only (A_t/\eta=o(1)/(\eta L_t)). This proves (4).
 
-## 3. Candidate pairwise relative-fidelity inequality (open)
+## 3. Historical candidate pairwise relative-fidelity inequality (refuted)
 
 Let (g_alpha) and (d_
 u) be eigenvalues of (K) and (T), with orthonormal eigenvectors (u_alpha,e_
@@ -135,7 +135,7 @@ Define the joint spectral comparison
 q_t(K,T)=\sum_{\alpha,\nu}g_\alpha w_{\alpha\nu}
 f_t(g_\alpha/d_\nu).
 ]
-For the asymptotic application, only (0<t\le1) is needed; no all-(t) statement is proposed. A promising strengthening is
+For the asymptotic application, only (0<t\le1) is needed; no all-(t) statement is proposed. The proposed strengthening was
 [
 \boxed{
 2\|K^{1/2}F\|_1
@@ -156,13 +156,13 @@ The experiment `sims/bures-pair-regularization-agent18.py` tests (4) for (K\le T
 ]
 were 1.00000081936, 1.00000570450, 1.00000546846, and 1.00000292829, respectively. A second 2,000-trial run with (t\in[10^{-3},1]) had minima 1.00045550297, 1.00474151475, 1.00338875936, and 1.00207670431. These are floating-point observations only; the tiny margins and near-equality as (t\to0) make the conjecture particularly important to attack adversarially.
 
-## 4. Next proof obligations
+## 4. Disposition and next proof obligations
 
-1. Prove (4) or find an explicit counterexample; do not promote the numerical observation to a theorem.
+1. **Resolved negatively.** [Agent 7's exact rank-one example](../im-results/agent7-pairwise-fidelity-obstructions.md#exact-refutation-of-the-original-pairwise-target) has (q_t>2\|K^{1/2}F\|_1) for every fixed (0<t\le1). The earlier finite tests missed a weak-rank-one, widely separated spectral regime. The proved commutator and scalar estimates above remain valid. Seek an asymptotic relative-defect replacement, not a proof of (4).
 2. Seek a representation of (q_t) through the relative modular operator (\Delta_{K,T}=L_KR_T^{-1}):
    [
    q_t=\langle K^{1/2},f_t(\Delta_{K,T})K^{1/2}\rangle_{HS}.
    ]
    The key challenge is to compare this spectral quadratic form with the trace norm (\|K^{1/2}F\|_1).
-3. If (4) holds, combine the scalar weighted estimate with (3), then revisit the two-sided Gram gluing. If it fails, determine whether the commutator slack (2) still controls the obstruction.
+3. Determine whether the commutator slack (2) or an additional relative-defect correction yields a weaker but asymptotically sufficient bound. The exact pointwise inequality is unavailable.
 4. Keep this as workplace research until the conjecture is proved and all uniformity assumptions are checked. No current result or solution count changes.
