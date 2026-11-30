@@ -121,3 +121,7 @@ Draw 2, run agent4-independent-draw2-2026-11-30T21:17:26.822Z-spectral-thread; v
 ### 2026-11-30, second checkpoint
 
 Candidate factor-three bound for arbitrary targets in girth >=6 K5-minor-free graphs, using suppression and saving corners at triangles or opposite B vertices in quadrilaterals, with charge d-4 and l-4. Virtual-boundary budget e, total >=-7 vs Euler -8. Factor two at girth >=11 by suppression and Barát-cited 2-degeneracy of girth >=6 K5-minor-free graphs. See problems/k5-minor-free-domination-packing/im-results/high-girth-agent4.md. Unrestricted optimum still [3,5]; independent review/novelty pending. Next pursue unrestricted factor four or Barát's separate girth-4k edge conjecture.
+
+### 2026-11-30, third checkpoint
+
+New candidate complete proof of Barát 2024 girth-4k edge bound: problems/k5-minor-free-girth-extremal/im-results/metric-cycle-rank-agent4.md. Strong metric theorem L>=3g(r+2)/8 for r>=2; smallest counterexample simple 3-connected; rank-oriented Wagner decomposition has central planar bag with rank<=1 branches. Per adhesion triple at most one branch is too short (three pairwise distances); remove long duplicates, insert one tree/unicycle per face, restore one removed branch if planar remainder has rank <=1. Sharp K3,t k-subdivision. Source 2024 calls conjecture but 2014/2017 conference abstracts announce result without proof; priority unresolved, no count increment. Next refine odd-rank extremum and ask reviews.
