@@ -58,6 +58,65 @@ def tour_certificate():
     return sum(WEIGHTS) + best, best, minimizers
 
 
+
+def subdivided_graph_certificate():
+    # Subdivide each tree edge once: branch vertices 0..9, subdivision
+    # vertices 10..18. All capacities are scaled by two to stay integral.
+    original_edges = []
+    for i, (u, v) in enumerate(TREE):
+        w = 10 + i
+        original_edges.extend(((u, w), (w, v)))
+    original_edges.extend(DIRECT)
+    scaled_capacity = [2] * 18 + [1] * 6
+
+    # Check the primal assignment (tree edges 1, direct edges 1/2) on
+    # every nontrivial cut of the 19-vertex graph.
+    for mask in range(1, (1 << 19) - 1):
+        capacity = sum(c for (u, v), c in zip(original_edges, scaled_capacity)
+                       if ((mask >> u) & 1) != ((mask >> v) & 1))
+        assert capacity >= 4
+
+    # Explicit dual: two branch-side cuts of weight 1/4 for each of the six
+    # minimal pair rows, plus each subdivision-vertex singleton cut with
+    # weight 3/4 on selected paths and 1 on the other three.
+    selected = {0, 1, 2, 3, 6, 7}
+    dual_cuts = []
+    all_branch = set(V)
+    for i in sorted(selected):
+        u, v = TREE[i]
+        adj = {v: [] for v in V}
+        for j, (a, b) in enumerate(TREE):
+            if j != i:
+                adj[a].append(b)
+                adj[b].append(a)
+        side_u, stack = {u}, [u]
+        while stack:
+            a = stack.pop()
+            for b in adj[a]:
+                if b not in side_u:
+                    side_u.add(b)
+                    stack.append(b)
+        for side in (side_u, all_branch - side_u):
+            cut = set(side)
+            for j, (a, b) in enumerate(TREE):
+                if j != i and a in side and b in side:
+                    cut.add(10 + j)
+            dual_cuts.append((cut, Fraction(1, 4)))
+    for i in range(9):
+        dual_cuts.append(({10 + i}, Fraction(3, 4) if i in selected else Fraction(1, 1)))
+
+    coefficients = [Fraction(0, 1) for _ in original_edges]
+    rhs = Fraction(0, 1)
+    for cut, weight in dual_cuts:
+        rhs += 2 * weight
+        for j, (u, v) in enumerate(original_edges):
+            if (u in cut) != (v in cut):
+                coefficients[j] += weight
+    assert rhs == 21
+    assert coefficients == [Fraction(1, 1)] * len(original_edges)
+    return len(original_edges), len(dual_cuts)
+
+
 def main():
     degrees = [0] * len(V)
     for u, v in EDGES:
@@ -104,6 +163,8 @@ def main():
     integer_cover = 4           # vertex cover number of two disjoint triangles
     assert integer_cover - fractional_cover == 1
 
+    original_edge_count, dual_cut_count = subdivided_graph_certificate()
+    assert original_edge_count == 24
     T, correction, minimizers = tour_certificate()
     assert T == 22 and correction == -2
     L = sum(WEIGHTS)
