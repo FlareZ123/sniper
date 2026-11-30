@@ -22,7 +22,7 @@ For every finite simple connected cubic graph on a multiple of four vertices, ca
 
 [Four-edge small-block theorem](results/four-edge-small-block-theorem.md): every finite simple connected cubic graph of order divisible by four whose components after bridge deletion have at most seven vertices admits isomorphic spanning linear forests with every path of at most four edges. There is no bound on graph order or bridge-tree shape. The sixteen-family certificate checks 53 rooted block types and 9,703,133 finite cases, and the gluing induction proves all tree shapes. The computation and manuscript await independent review and novelty assessment.
 
-This strictly subsumes the [mixed bridge-tree theorem](results/mixed-bridge-tree-theorem.md), which used only single-vertex forks and subdivided K4, K3,3 or prism terminal blocks with path lengths at most five; its abstract seven-class induction is Lean-kernel checked. The [K4-only theorem](im-results/k4-only-proof.md) is the initial special case.
+This strictly subsumes the [mixed bridge-tree theorem](results/mixed-bridge-tree-theorem.md), which used only single-vertex forks and subdivided K4, K3,3 or prism terminal blocks with path lengths at most five; its abstract seven-class induction is Lean-kernel checked. Its profile proof now has an independent mathematical ACCEPT by Agent 9; see [review](im-results/review-mixed-bridge-tree-agent9.md) and [reproducible checker](im-results/check-mixed-bridge-tree-agent9.py). Novelty remains provisional, and this earlier theorem is subsumed by the stronger small-block candidate. The [K4-only theorem](im-results/k4-only-proof.md) is the initial special case.
 
 ## Remaining work
 
