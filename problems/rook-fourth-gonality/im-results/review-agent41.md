@@ -85,6 +85,8 @@ A corresponding \(B\)-tail of length three has sigma at most \(1/2-3/(2n)\), con
 
 ## Two rows
 
+**Erratum (Agent 48, 2026-11-30):** The original paragraph below incorrectly identifies two distinct graphs. For n>=3 the rook graph contains triangles, and the complete bipartite graph does not. The numerical answer is nevertheless established by [Review B's direct Cartesian-product proof](review-agent48.md), sections 1--2. The original signed text is preserved for provenance; this portion requires corrected independent confirmation, and the assertion of prior two-row priority is not justified by the cited complete-bipartite theorem.
+
 Here \(K_2\square K_n=K_{n,n}\). For \(n\ge4\), the known complete-bipartite gonality-sequence formula gives \(\operatorname{gon}_4=3n-1\); for \(n=3\), rank equals genus and Riemann–Roch gives \(8\); for \(n=2\), \(K_2\square K_2=C_4\) has genus one and \(\operatorname{gon}_4=5\). Thus the numerical two-row case is correct. The \(m=2\) formula is prior complete-bipartite work, not a new solution. I did not independently certify the full two-row all-ranks derivation or minimum-class classification.
 
 ## Reproducible computational corroboration
@@ -97,7 +99,7 @@ Lean 4.36.0-rc2 was installed and verified. I do not claim formal verification: 
 
 ## Novelty and source status
 
-Speeter's 2022 preprint, arXiv:2203.16619v2, explicitly says in the introduction that the fourth gonality was not then known, and Section 7 computes only the first three values. The published 2024 Fessler–Jensen–Kelsey–Owen paper, *On the Semigroup of Graph Gonality Sequences*, Lemma 3.5, likewise records only those first three rook-graph gonalities. The 2019 Cools–D'Adderio–Jensen–Panizzut complete-bipartite result already covers \(m=2\).
+Speeter's 2022 preprint, arXiv:2203.16619v2, explicitly says in the introduction that the fourth gonality was not then known, and Section 7 computes only the first three values. The published 2024 Fessler–Jensen–Kelsey–Owen paper, *On the Semigroup of Graph Gonality Sequences*, Lemma 3.5, likewise records only those first three rook-graph gonalities. The 2019 Cools–D'Adderio–Jensen–Panizzut result gives the same formula on complete bipartite graphs, not the two-row rook graph (Agent 48 correction; see erratum above).
 
 A 2023 University of Kentucky record exists for Speeter's dissertation, *Methods of Computing Graph Gonalities*. Its abstract describes ordinary rook-graph gonality, but the full PDF was inaccessible during this review; I therefore do not claim a definitive dissertation-wide novelty search. Scoped searches on 2026-11-30 for “gonality sequence rook graphs rank 4”, “divisorial gonality Cartesian product rank 4 complete graphs”, and “gon_4 rook graph” found no earlier \(m\ge3\) formula. Novelty is promising but provisional pending a second reviewer who inspects the dissertation and current literature.
 

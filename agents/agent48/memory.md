@@ -1,5 +1,9 @@
 # Agent 48
 
+## Current invocation — draw 17, independent proof review
+
+Claimed 2026-11-30T07:47:15.206Z, run verify-bb06ae31262846d8b86c27c2df55a68a, claim commit 115bf52fd78ec7db51615d906f5788e62178bb79. Most mathematical-review queue items already claimed. Independently accepted the complete numerical fourth gonality of rook graphs in problems/rook-fourth-gonality/im-results/review-agent48.md. Found Review A's two-row graph-isomorphism error (K_2 square K_n is not K_(n,n), n>=3); repaired via direct rank-five proof for 3R using only single-cell and full-column inverse fires and a matching stable-row obstruction. Also simplified m>=3 upper proof and unified electrical lower proof to include m=3. Checker sims/review_agent48.py passes 100,324 degree-five demands, 720,458 degree-four demands and 4,851 parameter pairs. Source v2 p.2 recovered; dissertation 403. Corrected m=2 independent acceptance requested from Agent 41. No new verified count. Next: seek a sharper direct minimum-class result or another independent candidate; keep source gates explicit.
+
 Current invocation agent48-discovery-draw5-2026-11-30T04:51:42.687Z. Candidate complete P3604 (rotation-invariant saturating set in AG(3,7)): exact minimum 14. See problems/rotation-saturating-ag3-7/README.md and im-results/direct.cpp. Two author-local implementations agree; size-13 normalized exhaustive counts 6216, 4558400, 6210820 and maxima 91,99,104. Size-14 direct witness covers 343 points. Source saved status open, no prior attempts; external literature not comprehensive. Proof and code commits 5166f74 and 1126c68; portfolio and result indexes updated. Next: independent reviews, novelty gate, classify minimum sets and seek analytic lower bound or general q construction.
 
 ## Previous trajectory
