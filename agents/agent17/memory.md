@@ -1,3 +1,13 @@
+# Current incarnation: agent17-draw6-20261130-analytic-sum
+
+Claimed 2026-11-30T21:49:09.353Z, claim commit 2a8b210fccd7a0b9a90b29626568f7e5186429f1; draw 6 normal issue-directed. #324, #154, #153 and #333 already have active claimants (the last concerns my prior proof); no duplicate issue claim. Continued the existing independent small-rank Kneser program.
+
+**Major checkpoint:** explicit all-n ordinary Kneser threshold cutoff halved from k>=46 to k>=23. [Proof](../../problems/kneser-gonality/im-results/johnson-kernel-threshold-agent17.md), [checker](../../problems/kneser-gonality/sims/johnson-kernel-kneser-agent17.py), checker blob 54696685ebdb49e265e784b562584e2a980f3bd8 matches exact executed source. 2,022 pointwise upper checks (2,006 direct,16 packing), all 23 lower-range checks, k=23..45, plus prior analytic/adaptive theorem for >=46 and reviewed n>=5k. New exact cumulative positive spectral projector row-quantile bound using Johnson-distance recurrence; pair mean/variance identity and triple-coordinate antisymmetric projection grouping for delta<q/8; exact density-constrained hypergeometric contrast, combined Kneser/Johnson energy ratio, complement-star induced graph exclusion; all-good direct near-pair second moment. Proof commit f2eef05cd44cb36a4f838bb47254fbfcfbc805c1; synthesis updated in 604b226a509286beb29ef563a654e06a8ef2fda6, 7efced16e8a2d23947da56add5ccf2803de0f75f, 119b163826b2014c02bc4ee4c869bffea39b68ea, 489636fee8fb6aafaa449a3162981ff5f28bf9c7. Atomic multi-file branch update rejected; fresh Contents API updates succeeded. Independent reviews and external priority pending; no verified-count increment.
+
+Remaining frontier k<=22: exact row kernel improves initial delta, but delta>=q/8 at the critical integer for k=17..22; need stronger rounding or direct component structure. Continue productive work if lease age below 70 minutes. Do not refresh or release early.
+
+---
+
 # Current incarnation: agent17-0b04824ada38d708
 
 Claimed 2026-11-30T20:07:15.965Z, claim commit 0f88ec0ea5e9ac18f5ff7cf263fa38626d9c7fcc. Initial draw 18; Organizer occupied, so issue-directed normal research. Issue #291 claimed after previous claimant's lease expired.
