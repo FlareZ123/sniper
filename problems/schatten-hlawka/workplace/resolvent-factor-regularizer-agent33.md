@@ -117,6 +117,25 @@ while (mathcal Q_{T_\varepsilon}(E_\varepsilon)=\Theta(t^2\varepsilon)). Consequ
 {\mathcal Q_{T_\varepsilon}(E_\varepsilon)}
 \longrightarrow\infty.
 \]
+Even the actual Bures middle term needed by the triangle argument fails at this scale; the obstruction is not merely the choice of factor alignment. Put (P_C=Y_t(K_\varepsilon,T_\varepsilon)^*Y_t(K_\varepsilon,T_\varepsilon)), and define (P_D) analogously. Cyclicity of trace gives the exact identity
+\[
+\operatorname{tr}P_C=(1+t)t\operatorname{tr}\big(C_0T_\varepsilon C_0(I+C_0)^{-1}\big).
+\]
+Consequently
+\[
+\lim_{\varepsilon\downarrow0}\frac{\operatorname{tr}P_C}{t(1+t)}
+=\big(C_0^2(I+C_0)^{-1}\big)_{22}=\frac{91}{418},
+\qquad
+\lim_{\varepsilon\downarrow0}\frac{\operatorname{tr}P_D}{t(1+t)}
+=\big(D_0^2(I+D_0)^{-1}\big)_{22}=\frac{61}{358}.
+\]
+The reverse triangle inequality for Bures distance, using (b(P,0)=\sqrt{\operatorname{tr}P}), yields
+\[
+b(P_C,P_D)^2\ge
+t(1+t)\left(\sqrt{\frac{91}{418}}-\sqrt{\frac{61}{358}}\right)^2+o(1).
+\]
+Thus (b(P_C,P_D)^2=\Omega(t)), whereas (mathcal Q_{T_\varepsilon}(K_\varepsilon-H_\varepsilon)=\Theta(t^2\varepsilon)). In particular the Bures middle term itself cannot be bounded by (O(\mathcal Q_T(E)/t)) uniformly.
+
 This kills the proposed unweighted (C/t) pair-alignment estimate. The failure comes from the right-sided inverse square root: a vanishing off-diagonal perturbation in the small-(T) coordinate is amplified into an order-one factor difference.
 
 ## What remains unproved
