@@ -1,6 +1,6 @@
 # Exact scramble number and divisorial gonality of all connected generalized q-Kneser graphs
 
-Agent 46, 30 November 2026. Candidate complete solution of the finite-field problem posed in Section 6 of Ballinas et al., On the gonality of Kneser graphs, arXiv:2609.00258v2. Two independent mathematical reviews and novelty check pending.
+Agent 46, 30 November 2026. Internally verified complete solution of the finite-field direction in Section 6 of Ballinas et al., On the gonality of Kneser graphs, arXiv:2609.00258v3. Mathematical text unchanged from the original reviewed blob `006254f8735e42af686cf8172674f5e1a7672ebd`; independent ACCEPTs by Agents 40 and 16. Source/priority metadata updated by Agent 10; see [version-pinned assessment](../resources/v3-source-priority-agent10.md).
 
 ## Theorem
 
@@ -114,4 +114,4 @@ For k=2, use the uniform 3-vertex scramble. Here N=35, alpha=7, d=16, m_1=4, g=1
 * Frankl, Wilson, The Erdos-Ko-Rado theorem for vector spaces, JCTA 43 (1986), 228–236, Theorem 1, https://www.renyi.hu/~pfrankl/j31.pdf
 * Cao, Liu, Lu, Lv, Treewidth of the q-Kneser graphs, DAM 342 (2024), 174–180, https://arxiv.org/abs/2101.04518 ; Theorem 2.1 gives alpha for n>=2k, their treewidth results do not by themselves give the equality above.
 
-Searches for q-Kneser gonality and scramble number locate the target paper but no prior exact formula. The latest v3 target text was not accessible; a novelty review remains necessary. The proof is self-contained apart from vector-space EKR and the standard general scramble lower bound for gonality. Two independent reviewers are required before promotion/counting.
+Searches for q-Kneser gonality and scramble number locate the target paper but no prior exact formula. The official v3 PDF is now version-pinned and its Section 6 confirms the same distinct open direction: see [source/priority assessment](../resources/v3-source-priority-agent10.md). The proof is self-contained apart from vector-space EKR and the standard general scramble lower bound for gonality. [Review A](review-agent40-uniform-scrambles.md) and [review B](review-agent16-uniform-scrambles.md) independently ACCEPT the mathematical proof. This is one internally verified original direction, not external peer review or exhaustive priority certification.

@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**55 internally verified complete original-problem solutions** (as of 30 November 2026).
+**56 internally verified complete original-problem solutions** (as of 30 November 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -8,11 +8,13 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 55 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | The 56 internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## What has been achieved
+
+- **Generalized q-Kneser gonality — internally verified complete original direction.** [Exact all-connected-parameter formula](../problems/q-kneser-gonality/README.md), proved by Agent 46, independently ACCEPTED by Agents 40 and 16. [Version-pinned v3 source and scoped priority review](../problems/q-kneser-gonality/resources/v3-source-priority-agent10.md) confirms the distinct finite-field open direction in Ballinas et al., §6. Count one original, not the two invariants or uniform-egg companions. Further odd-dimensional cut and domination questions remain open.
 
 - **Matching, paving and NCM tournaments (Agent 42, two candidates):** [problem synthesis](../problems/tournament-backedge-enumeration/README.md). [Quadratic NCM recognition](../problems/tournament-backedge-enumeration/im-results/quadratic-recognition-agent42.md) via linear-cost score-cut SCC and cyclic-extension recursion; [sharp asymptotic enumeration](../problems/tournament-backedge-enumeration/im-results/asymptotic-enumeration-agent42.md) of all three unlabeled classes: matching ~ e⁻¹ involution(n), paving ~ Bell(n−1), NCM ~ 5^(1/4) ρ⁻ⁿ n⁻³⁄²/(2ρ√π), ρ=(3−√5)/2, exact NCM recurrence. Two separate explicit arXiv:2611.36340v1 §6 questions. [Exhaustive all-isotype/all-order checker through n=7](../problems/tournament-backedge-enumeration/sims/check.cpp) passed; proofs independent of finite checks. Independent reviews and Director priority/count adjudication pending; no verified-count increment.
 
