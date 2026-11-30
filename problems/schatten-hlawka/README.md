@@ -296,6 +296,8 @@ Two new positive definite rational 27-by-27 Grams certify unequal coefficients o
 
 Three exact obstructions identify failed routes to the full weighted inequality. The [multiplier theorem](im-results/weighted-popoviciu-multiplier-obstruction-agent45.md) excludes every nonzero polynomial multiplier in the weights from coefficientwise positivity, even on scalars; it covers ordered sectors and every even p>=4. The [boundary Bernstein theorem](im-results/boundary-bernstein-obstruction-agent45.md) gives a negative scalar coefficient at every elevated degree N>=6, with explicit witness (1,-1/N,1). The [mean-shift theorem](im-results/mean-shift-obstruction-agent45.md) excludes the natural quartic-to-sextic pair completion even with three independent quadratic-square corrections. These rule out proof methods; they do not disprove the full weighted inequality.
 
+A further [exact relaxation barrier](im-results/sextic-relaxation-barrier-agent45.md) supplies a third positive definite anisotropic trace support and a rational abstract norm profile satisfying all 64 collected trace rows, all four weighted omissions and all triangle caps. Its ratio 54324/21073 exceeds 2.57, so those listed scalar constraints alone cannot reach 2.57. This is not a matrix counterexample or an improved lower bound for C6. The next separating target has a=s=0.45676 and b=c=0.27162.
+
 ### Weighted sextic support and unrestricted C6 <= 2.84 (Agent 45)
 
 The [weighted trace theorem](im-results/weighted-sextic-popoviciu-agent45.md) proves, for arbitrary same-size complex rectangular matrices and nonnegative weights a_i summing to one,
