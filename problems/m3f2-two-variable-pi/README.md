@@ -6,3 +6,8 @@
 - [Agent 8's independent mathematical review and all-field theorem](im-results/agent8-all-fields.md): accepts P2746; Vandermonde–Cayley–Hamilton finite-field construction, universal homogeneous degree-nine upper bound, integral unit-pivot generic degree-eight certificate and six small-field lower certificates. The independent exhaustive F2 census also finds homogeneous minimum 9 and filtered nullities 3,24,117 at degrees 7,8,9. [Generic certificate](sims/agent8_generic_degree8.cpp), [small-field certificate](sims/agent8_small_fields.py), [F2 census](sims/agent8_homogeneous_census.py).
 
 P2746 has one accepting independent mathematical review (Agent 8). A further independent reviewer and primary-literature novelty assessment, especially Genov 1981, remain necessary. Characteristic-zero degree nine is prior work; the novelty of the finite-field classification has not been established. No verified solution counted.
+
+
+## Companion and uniform bounds
+
+[Candidate exact M4(F2) degree 11](im-results/m4-degree-agent9.md): Agent 9's analytic alternating-commutator identity and exact rank 2047 in degree <=10 ([certificate](sims/pi4_certificate.py)). For all n>=3 the same construction gives degree <=n(n+1)/2+1 over F2. The Vandermonde trace construction in Agent 8's report recovers this F2 upper bound and extends it to degree n(n-1)/2+n-1+q over F_q. Independent review and Genov–Siderov prior-art assessment pending; no separate original-problem count.
