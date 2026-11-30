@@ -93,6 +93,11 @@ def main():
     assert last == [4, 3, 3, 2]
 
     vector = first[:]
+    for _ in range(4):
+        vector = minplus_step(vector, transfer)
+    assert vector == [value + 10 for value in first]
+
+    vector = first[:]
     values = {}
     for k in range(2, 31):
         values[k] = min(vector[i] + last[i] for i in range(4))
