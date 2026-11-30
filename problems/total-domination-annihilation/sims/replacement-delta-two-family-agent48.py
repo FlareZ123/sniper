@@ -43,6 +43,7 @@ def construct(r):
         for u, v in ((parent, b), (b, a), (a, c)):
             edge(u, v)
         extend_c_leaf(c)
+        parent = b
 
     for root, leaf in closing_paths:
         edge(root, leaf)
@@ -81,7 +82,9 @@ def main():
         a = annihilation_number(degrees, m)
         gamma = total_domination_number(n, adjacency)
         assert (n, m, a, gamma) == (14 + 7 * r, 15 + 8 * r, 7 + 4 * r, 8 + 4 * r)
-        assert min(degrees) == 2
+        assert min(degrees) == 2 and max(degrees) == 3
+        assert degrees.count(2) == 12 + 5 * r
+        assert degrees.count(3) == 2 + 2 * r
         print(f"r={r}: n={n}, m={m}, a={a}, gamma_t={gamma}, delta={min(degrees)}")
     print("PASS: the first two H_r graphs are noncycle delta-two equality examples.")
 
