@@ -105,6 +105,24 @@ Set C=32*8^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=16C^2, t>=sqrt(p)/(
 ```
 Since tau(p)=p^(o(1)) and 8^omega(p)=p^(o(1)), this is p^(1/2-o(1)). Combined with the upper bound, the mean has logarithmic exponent exactly 1/2 for all moduli.
 
+## Corollary: composite-modulus branch-complexity lower bound
+
+Liu defines
+```
+B_p = {(I_p(r),J_p(r)): r=0,...,p-1},
+B_p^x = {(I_p(r),J_p(r)): r=1,...,p-1}.
+```
+For any pair (i,j) in either set, every residue r mapping to it is a root of
+```
+r^2-(i+1)r-(j+1) = 0 (mod p).
+```
+Since 0<=i,j<=p-1, its discriminant Delta=(i+1)^2+4(j+1) is positive and gcd(Delta,p)<=p. The prime-power root bound above therefore shows that every fiber has size at most 8^omega(p)*sqrt(p). As the fibers partition all p residues (or the p-1 nonzero residues),
+```
+|B_p|   >= sqrt(p)/8^omega(p),
+|B_p^x| >= (p-1)/(8^omega(p)*sqrt(p)).
+```
+By Liu's Theorem 5.11, |B_p| is exactly the minimum possible Y-degree of a nonzero polynomial H(X,Y) satisfying H(a,G(a,p))=0 for every integer a>p. Thus this gives a uniform composite-modulus lower bound p^(1/2-o(1)) on the minimal branch-relation degree. For prime p, Liu's Proposition 5.9 gives the much stronger |B_p^x|>=(p-1)/2; the present estimate is intended as an extension to composite moduli, not an improvement in the prime case.
+
 ## Evidence and scope
 
 The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500; it also checks the quadratic-root bound for i<=16 and divisor-pair count for t<=16 at every such modulus. These finite checks are corroboration only. The proof above establishes the bounds for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
