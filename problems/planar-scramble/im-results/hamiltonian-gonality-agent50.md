@@ -8,7 +8,7 @@ Let G be a finite connected loopless multigraph and H=G-F a connected spanning s
 
     gamma_r(H) <= d + sum_{uv in F} floor(d R_G(u,v)).
 
-In particular, deleting a single nonbridge edge gives gamma_r(G-e)<=2 gamma_r(G)-1. This also holds for ordinary gonality (r=1).
+In particular, deleting a single nonbridge edge gives gamma_r(G-e)<=2 gamma_r(G)-1. This also holds for ordinary gonality (r=1). The [sharpness companion](sharp-gonality-edge-deletion-agent50.md) attains equality at r=1 for every d>=2, even among simple planar graphs, by an explicit 2d^2+d-1 vertex construction.
 
 Proof. Regard vertex functions and divisors as column vectors, L_G as the positive Laplacian, and b_e=1_u-1_v for an arbitrarily oriented edge e=uv. Choose an effective divisor D of degree d and rank >=r on G. For every effective E of degree r choose an effective D_E>=E with D_E=D-L_G f_E for an integral vertex function f_E. There are finitely many E, so all the extrema below exist. Include the reference representative D itself with f=0 in the family.
 
