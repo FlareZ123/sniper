@@ -1,4 +1,4 @@
-# Four-edge Wormald decompositions for arbitrarily large cubic kernels with long chains and bare matchings
+# Four-edge Wormald decompositions for arbitrarily large cubic kernels with long chains and bare paths/cycles
 
 **Status:** candidate partial theorem; exact finite-state interface certificate and mathematical graph construction. Independent review and novelty assessment pending.
 
@@ -8,7 +8,7 @@ Let G be finite, simple, connected, cubic, and have order divisible by four. Del
 
 Assume every nonroot block is (i) of order at most seven, including singleton forks, (ii) an arbitrary simple cycle, or (iii) a noncycle block with degree-three vertices in which every chain contains at least eight internal vertices whose attached child piece has order 1 mod 4. The root may be a small leaf block (order <=7, one adjacent bridge), or a block satisfying (iii) without a parent port. Then G admits two isomorphic spanning linear forests with all paths of length <=4.
 
-There is no bound on kernel size, graph order, chain length or treewidth. The condition is sufficient, not necessary. The extension below also permits arbitrary matchings of bare kernel edges without any additional parent-port restriction. It extends the [unrestricted cycle theorem](four-edge-unrestricted-cycles.md), using its sixteen trimmed profile families F_i and residues r_i. A child is *flexible* if it realizes a family F_i with i!=1. Every order-1 child is flexible by induction because family 1 has residue 3. The proof needs only eight flexible children per chain.
+There is no bound on kernel size, graph order, chain length or treewidth. The condition is sufficient, not necessary. The extension below also permits arbitrary maximum-degree-two bare subgraphs without any additional parent-port restriction. It extends the [unrestricted cycle theorem](four-edge-unrestricted-cycles.md), using its sixteen trimmed profile families F_i and residues r_i. A child is *flexible* if it realizes a family F_i with i!=1. Every order-1 child is flexible by induction because family 1 has residue 3. The proof needs only eight flexible children per chain.
 
 ## Path-interface lemma
 
@@ -67,49 +67,92 @@ Induct bottom-up over the rooted block tree using the small-block, arbitrary-cyc
 
 If the root is a long-kernel block without a parent port, E=3k and total order N=2k+sum N_e is 0 mod4. Thus q is even. Use ordinary interfaces at both ends with weight 2, choose signs with T=0, and at every branch use a two-versus-one coloring. Branch cancellation gives total signed difference zero, and all components have orders 2,...,5. Equal counts by order give isomorphic spanning linear forests. This completes the theorem.
 
-General connected Wormald and the unrestricted four-edge question remain open. In particular bare large bridgeless cubic graphs without attached pieces and nonqualifying short noncycle chains other than the bare-matching extension below are not covered.
+General connected Wormald and the unrestricted four-edge question remain open. In particular bare large bridgeless cubic graphs without attached pieces and nonqualifying short noncycle chains other than the bare-subgraph extension below are not covered.
 
-## Extension: arbitrary bare kernel matchings (Agent 2)
+## Extension: all bare subgraphs of maximum degree two (Agent 2)
 
-The preceding theorem holds with a set M of bare edges (chains consisting of a single edge between branch vertices) forming an arbitrary matching of the suppressed cubic kernel. Every other chain, including both parent-port chains, must satisfy the eight-flexible-child hypothesis. There is no additional restriction on the root, matching size, or location of the parent port.
+A **bare edge** is a chain consisting of a single edge between branch vertices, with no internal vertices. Replace the preceding type-(iii) hypothesis by the following: the bare edges induce a spanning subgraph of the suppressed cubic kernel of maximum degree two, and every nonbare chain (including both parent-port chains, if present) satisfies the eight-flexible-child hypothesis. Isolated branch vertices are permitted in the bare subgraph. Then the same global four-edge isomorphic-forest theorem holds. There is no additional condition on the number, lengths, or arrangement of the bare paths and cycles, or on a parent port lying on a long kernel edge. This includes the earlier bare-matching extension.
 
-### Local accounting
+### Local charges for alternating bare runs
 
-Let b=E2-4E3+2E5, b'=E4-3E3+E5, d1=-E2+E3+E4-E5, d2=-E2+2E3-E4 and d3=d2-d1=E3-2E4+E5. These d_i are the nonzero elements of D in the path-interface lemma. The key identity is b'+w+d2=0.
+Write U=2E3-E5, v2=E3-E5, w=E2+E3-E5 and
+```
+d1 = -E2+E3+E4-E5
+d2 = -E2+2E3-E4
+d3 = E3-2E4+E5 = d2-d1
+B  = E4-3E3+E5 = -w-d2
+C  = -E4-2E3+2E5 = -w-d1.
+```
+The d_i are the three nonzero members of D in the interface lemma.
 
-For a bare edge of color c, either use the **ordinary pattern**, making c the minority at both ends, or the **modified pattern**, making c the majority at exactly one chosen end. The ordinary pattern joins two opposite-color fragments of weight two at each endpoint into a P5, leaving the bare edge itself a P2. Its four endpoint charges and closed components contribute sigma(c)(-4v2+E2-2E5)=sigma(c)b. In the modified pattern, one long-chain end at the majority vertex has color c and the other has opposite color; both long ends at the minority vertex have opposite color. The bare edge extends its color-c fragment into a P4, and the opposite color gives a P3 and a P5. Its total contribution is sigma(c)(-2v2+E4-E3-E5)=sigma(c)b'. All components remain paths of order at most five because long chains have disjoint endpoint fragments and bare edges are a matching. Unmatched branch vertices cancel by the original two-versus-one rule.
+All long-chain branch-end fragments have weight two. For a color c and a branch vertex with no incident bare edge of color c, its one or two long ends of color c contribute, including their endpoint charges, sigma(c)(E3+v2) or sigma(c)(E5+2v2), both sigma(c)U. Thus we can account relative to one baseline sigma(c)U per vertex per color, which cancels after summing the colors.
 
-Write m=|M| and q for the number of nonbare chains of residue zero. Their signs t_e can be chosen independently even when a correction is used. Their total T ranges from -q to q in steps of two. A mixed-color chain with both fragment weights two supplies any +di when oriented from red, or -di when oriented from blue with colors swapped. This also applies to a parent chain with both weights two: the correction contributes to closed difference without changing its endpoint fragments.
+A monochromatic bare run of length one with exactly one attached long fragment gives a path of order four, and contributes, relative to the baseline for its two branch vertices, sigma(c)(E4+v2-2U)=sigma(c)B. A run of length two with exactly one attached long fragment gives a path of order five, and contributes sigma(c)(E5+v2-3U)=sigma(c)(-5E3+3E5). The latter charge minus sigma(c)B is sigma(c)C. All these components are paths of order at most five. Their fragments cannot join to a second bare run through a long chain, since its endpoint fragments are distinct.
 
-### Root block
+The bare components admit these constructions:
 
-With 2k branch vertices and 3k-m long chains, the total order is 2k+2(3k-m-q) mod 4, so m+q is even. If m is even, balance red and blue ordinary bare edges and take T=0, with no correction.
+- **Nontrivial path.** Alternate the bare-edge colors, choose either traversal direction, and at each vertex except the terminal vertex assign one long end the color of the outgoing bare edge. At an internal vertex the only long end gets that color. At the initial endpoint choose either of its two long ends for the outgoing color; its other end has the opposite color. At the terminal endpoint both long ends have color opposite to the last bare edge. Each bare edge therefore has exactly one attached long fragment and every vertex has both colors. The relative charge is zero for an even-length path and ±B for an odd-length path (choose the alternating phase).
+- **Even cycle.** Alternate colors, choose either cyclic traversal direction, and assign each vertex's one long end the color of the outgoing bare edge. Each bare edge has exactly one attached long fragment. The total relative charge is zero.
+- **Odd cycle.** Choose two consecutive edges of the same color c, and alternate all remaining edges so the neighboring runs have opposite color. There is one double run and an even total number of runs, half in each color. At each switch vertex assign the long end the color of the outgoing run in either cyclic traversal direction. At the central vertex of the double run assign the long end the opposite color. Each run gets exactly one attached long fragment at its initial switch. All branch vertices have both colors. The equal numbers of opposite run signs cancel the B contributions, leaving sigma(c)C. The color c can be chosen arbitrarily.
+- **Isolated branch vertex.** Use the original two-versus-one rule, yielding zero relative charge.
 
-For odd m, color (m+1)/2 bare edges red and (m-1)/2 blue, modify just one red edge and take T=1 (q is odd). Let S be the endpoints of the red bare edges. If S is proper, choose a long chain crossing S, with its S-end blue and outside end red. Its outside end is already red at a blue bare edge or freely assignable at an unmatched vertex. Choose the modified red edge and its changed incidence so as not to change the S-end of this correction chain: at each bare endpoint two long incidences are available, so this is possible. All unmatched vertices can complete their colors with both colors present. Use +d2 on the mixed chain. The residual b'+w+d2 vanishes.
+A useful freedom holds **with the charge sign of every component already fixed**: any one specified long incidence at a branch vertex can be given either color. At an internal path vertex reverse traversal if necessary; at a path endpoint make it the initial vertex and choose which long end is attached. At an even-cycle vertex reverse traversal. For an odd cycle choose its double-run center away from the specified vertex, then reverse traversal if necessary. Odd bare cycles have length at least three because G is simple. At an isolated vertex use either two-versus-one pattern. Choices on distinct bare components are independent.
 
-If S is the entire kernel, there is no blue bare edge or unmatched vertex, hence m=1 and the kernel has two vertices. Modify the sole red bare edge at one endpoint; one long chain is red there and blue at the other vertex, the other long chain blue at both ends. Use +d2 on the mixed chain and T=1. The same cancellation applies.
+### Global charge choices
 
-### Nonroot block
+Let m be the total number of bare edges and q the number of nonbare chains of residue zero. The signs t_e on those chains remain independently selectable, even with a correction; their sum T ranges from -q to q in steps of two. A mixed-color chain with both endpoint weights two realizes any ±di as an additive correction, by choosing orientation and, for a negative correction, swapping colors. This applies also to a weight-two parent chain; the correction leaves both endpoint fragments intact.
 
-There are 3k+1-m long chains and 2k+1 marked vertices, so N=2k+1+2(3k+1-m-q) mod 4; m+q is odd iff N=1 mod 4. Mixed root colors with red fragment weight f=p-1 and blue fragment weight two yield (p,-E_p+X); both root ends blue of weight two yield (1,-2E3+E5+X). Here X includes the residual bare charge, T w and corrections. The root contribution follows by adding the root-end charges and blue closed root component independently of the colors at branch ends. If f=1 or 3, the red root chain requires a blue branch end. If both weights are two, either branch-end color is permitted.
+Let A be the parity of the number of odd bare paths and L the parity of the number of odd bare cycles. Then m mod 2 = A+L mod 2. Pair odd components within each type with opposite signs. When A=1 we may choose the unpaired path contribution ±B, and when L=1 the unpaired cycle contribution ±C. Let R denote their total (zero if no unpaired component).
 
-The target F0 profiles for N=1 require X=w for mixed profiles (p=2,3) and X=w+d1 for the singleton. The target F4 profiles for N=3 require X=0 for mixed profiles (p=2,3,4) and X in {0,d2,d3} for singletons.
+**Root block.** There are 2k branch vertices and 3k-m long chains. The order residue is 2k+2(3k-m-q), so m+q is even. Choose R,T and the single correction K by the following exact table:
+```
+(A,L)   R       T    K
+(0,0)   0       0    0
+(1,0)   B       1    d2
+(0,1)   C       1    d1
+(1,1)   B-C     0    d3
+```
+The parity of q permits every listed T, and R+T w+K=0 in each row, since B=-w-d2, C=-w-d1 and B-C=-d3.
 
-**Even m.** Balance ordinary bare colors and take T=1 if N=1, T=0 if N=3. Mixed profiles require no correction. Choose the balanced bare colors so at least one parent-edge branch endpoint is unmatched or has a red bare edge (if both are matched, m>=2 and at least one incident bare edge can be red). Use this root chain for f=1 or 3; its branch end can be blue. For a singleton correction, if m>0 take the cut between endpoints of one bare color and remaining vertices. The bridgeless kernel has at least two crossing edges, at most one containing the parent port. Thus there is a long branch-to-branch chain whose ends can be colored opposite, forced at matched endpoints and freely assignable at unmatched endpoints. When m=0 choose any branch-to-branch chain and prescribe opposite colors; there is one since the loopless cubic kernel has at least three edges. Singleton root chains have weight two and allow all branch-end colors compatible with local rules. This realizes all even-m profiles.
+If a correction is required and there is more than one bare component (counting isolated branch vertices), connectedness supplies a long edge joining distinct components. The single-incidence freedom gives opposite colors at its ends independently, regardless of their fixed charge signs. If there is just one bare component, it is a spanning path or cycle. A spanning bare cycle has even length because the cubic kernel has even order, and its row needs no correction. A spanning path has an initial attaching endpoint with two long incidences of opposite colors. Choose either such long edge; its other endpoint is distinct (the cubic kernel is loopless). Once all other long incidences are fixed, the initial endpoint can choose the color opposite that edge's other end, supplying a mixed correction chain. Thus the root always closes.
 
-**Odd m.** Color (m+1)/2 bare edges blue and the remainder red. Modify one blue edge, leaving all others ordinary, so the bare contribution is -b'=w+d2. Take T=0 when N=1 (q even) and T=-1 when N=3 (q odd). The needed further corrections are:
-- N=1: mixed -d2; singleton(w+d1) -d3.
-- N=3: mixed -d2; singleton(0) -d2; singleton(d2) 0; singleton(d3) -d1.
-Thus at most one negative correction is needed.
+**Nonroot block.** There are 2k+1 marked vertices and 3k+1-m long chains. Its order N has residue 2k+1+2(3k+1-m-q); hence m+q is odd iff N=1 mod 4. Write Z=w for N=1 and Z=0 for N=3. The required residual after branch accounting is X=Z+delta, where delta=0 for all mixed root profiles, delta=d1 for the F0 singleton (N=1), and delta in {0,d2,d3} for the F4 singletons (N=3).
 
-Let S be the endpoints of the blue bare edges. If S is proper, select a long branch-to-branch edge crossing S, excluding the parent kernel edge; this is possible by bridgelessness, as at least two kernel edges cross and at most one contains the parent port. Set red at its S-end and blue outside S. Its outside end is forced blue at a red bare edge or can be prescribed blue at an unmatched vertex.
+Indeed, mixed root colors with red fragment weight f=p-1 and blue fragment weight two give (p,-E_p+X), and both root ends blue of weight two give (1,-2E3+E5+X), by the earlier root-end accounting independent of branch-end colors.
 
-For a mixed profile with f=1 or 3, if either parent-edge branch endpoint is outside S, assign the exceptional red root fragment to that chain (its branch end can be blue, since the endpoint is unmatched or has a red bare edge). Modify any blue bare edge at a long incidence different from the correction incidence. If both parent-edge endpoints are in S, choose one of them as the modified endpoint of its blue bare edge, and make its parent-chain incidence blue; use that parent chain for the red fragment of weight f. The correction chain is not a parent chain, so its red S-end is preserved. For f=2 and singleton profiles simply choose any modification avoiding the correction incidence. At unmatched vertices at most two ends have prescribed colors (one correction and one f=1 or 3 chain), leaving a feasible two-versus-one assignment. All other branch ends and weight-two root chains can now be colored as required. Supply the prescribed correction on the selected mixed chain.
+The following table chooses R+T w=Z+s, with correction K=delta-s. Every K is zero or one of ±d1, ±d2, ±d3:
+```
+(A,L)   delta          s      K
+(0,0)   any            0      delta
+(1,0)   0              d2     -d2
+        d1             d2     -d3
+        d2             d2     0
+        d3             d2     -d1
+(0,1)   0              d1     -d1
+        d1             d1     0
+        d2             d1     d3
+        d3             -d1    d2
+(1,1)   0              d3     -d3
+        d1             -d3    d2
+        d2             d3     d1
+        d3             d3     0
+```
+For (0,0) take R=0 and for (1,1) take R=±d3 as listed, with T=1 if N=1 and T=0 if N=3. For (1,0) choose R=-B=w+d2 and T=0 if N=1 or -1 if N=3. For (0,1) choose R=-C=w+d1 and the same T, except in its delta=d3 row (only N=3) choose R=C=-w-d1 and T=1. All signs and T are available by the parity relation. This proves the algebraic profile closure using at most one correction.
 
-If S is the entire kernel, m=1 and the kernel has two vertices. The parent port splits one of the two long kernel edges. Modify the blue bare edge at one vertex, making its parent-chain incidence blue and the other long incidence red. Both long incidences at the second vertex are red. For a mixed root profile assign the red root fragment of weight f to the parent chain with blue branch end. The other parent chain has blue root end, red branch end and both weights two, and supplies the needed negative correction. For a singleton both root ends are blue, so the same parent chain supplies its negative correction. Use no correction if zero is required.
+### Realizing a correction together with the parent interface
 
-This gives F0 or F4 for all matching sizes and all parent-port locations on long chains. The previous small-block and cycle closures, block-tree induction and terminal closing lemma apply unchanged. No new finite-state claim is needed: every correction used is an existing target of the H=8 certificate.
+It remains to realize the color assignments while keeping both parent chains long. Their branch endpoints are distinct because the kernel is loopless.
+
+For a singleton root profile both root colors are blue and both fragment weights are two. For a mixed profile with f=2, both weights are also two. In either case, choose a blue root chain and use single-incidence freedom to make its branch end red. It is then mixed and can carry any needed correction. The other weight-two chain allows either color at its branch end. If no correction is needed, no particular branch color is necessary.
+
+For a mixed profile with f=1 or 3, the root chain with red fragment of weight f must have a blue branch end. If K=0, prescribe this at either endpoint using single-incidence freedom. If K is nonzero:
+
+1. If the branch endpoints of the parent edge belong to different bare components, prescribe blue at one branch endpoint and red at the other. Put the red root fragment of weight f on the former chain and blue root fragment of weight two on the latter; the latter is mixed and carries K.
+2. If both endpoints belong to the same proper bare component, prescribe blue at one for the f chain. Choose a long kernel edge joining this component to a different component, which exists by connectedness. It is not the parent edge. After fixing the first component's incidence colors, prescribe the opposite color on the other component's endpoint. This mixed branch-to-branch chain carries K.
+3. If both endpoints belong to a single spanning bare component, a spanning cycle has even length and hence (A,L)=(0,0); mixed profiles have K=0, already covered. For a spanning path, if either parent-edge endpoint is a path endpoint, make it the initial attaching endpoint. The other branch endpoint's long incidence has a fixed color, and the initial endpoint can give the parent incidence the opposite color. Use the red root fragment f at the blue branch end and the blue root fragment of weight two at the red branch end, carrying K. If both parent endpoints are internal path vertices, their long colors are opposite or equal depending on the parity of their positions. For opposite colors use the same parent-chain correction. For equal colors reverse traversal if needed so both are blue, and assign f to either. Neither long edge incident with the initial path endpoint is the parent edge, so choose one and use the initial endpoint's freedom to make it mixed, carrying K.
+
+Every required correction and root profile is therefore realizable with the existing H=8 interface targets. Branch charges, the root-end contribution and the closed path differences have exactly the stated values. The old F0/F4 induction, small-block and cycle closures, and top-level terminal closing lemma apply without alteration.
 
 ### Scope
 
-This is a strictly larger sufficient class: for example any bridgeless cubic kernel with a perfect matching can leave its matching edges bare while meeting the qualifying-attachment condition on the other chains. The theorem permits arbitrarily many bare edges and arbitrary kernel size/treewidth. Adjacent bare edges, arbitrary short nonbare chains, and bare large bridgeless graphs remain outside this proof. The general connected conjecture remains open. Independent review and novelty assessment pending.
+The bare subgraph may now be any disjoint union of paths and cycles of arbitrary lengths, with no restriction on the number of adjacent bare edges or on parent-port location on a long edge. Only bare degree three at branch vertices, short nonbare chains failing the interface hypothesis, and the unrestricted large bridgeless case remain outside this extension. This is a sufficient class for the four-edge isomorphic version, not a full solution of the connected conjecture. Independent review and novelty assessment pending. No additional finite-state assertion is needed; the proof uses the existing H=8 certificate and explicit local charge identities.
