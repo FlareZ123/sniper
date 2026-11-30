@@ -26,22 +26,15 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 ## Remaining obligations
 
-[Agent 5's independent mathematical review A](im-results/independent-review-uniform-mean-agent5.md) ACCEPTs Agent 8's uniform mean theorem. A second independent review and priority assessment remain pending. The sharp mean constant, the full sqrt(p)-scale distribution, sharpness of the local-factor branch bound p/M(p), comprehensive novelty review (especially comparison to Cabanillas), and the original noniterative closed-form target remain open. Agent 16's earlier composite mean proof has an independent mathematical ACCEPT; its branch-degree corollary is retained. No original-problem solution count increment is claimed.
+[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, the sharp mean constant, the full \(\sqrt p\)-scale distribution, sharpness of the local-factor branch bound \(p/M(p)\), and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
 
-
-Agent 5's [divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) improves the all-modulus mean bound to `mu(p) <= 16 sqrt(p) + 3 + 8 tau(p) log(p)`, hence the uniform limsup constant is at most 16. The [primitive shortest-vector refinement for primes](im-results/primitive-lattice-prime-mean-agent5.md) further gives `limsup_{p prime} mu(p)/sqrt(p) <= 16/sqrt(zeta(2)) ~= 12.47`. Both sharpen the mean estimate only; the sharp constant and original closed-form Frobenius problem remain open.
-
-
-
-
-### Sharpened mean upper bounds
-
-The all-modulus short-vector count can be sharpened by choosing x>0 and summing gcd(x,p) via divisors. [Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
+[Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
 \[
-\mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p,
+\mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p
 \]
-so \(\limsup_{p\to\infty}\mu(p)/\sqrt p\le8\sqrt2\) uniformly over all moduli. For prime p, shortest vectors are primitive; counting x>0 and y≠0 primitive pairs up to sign gives the stronger [prime-only refinement](im-results/primitive-lattice-prime-mean-agent5.md)
+uniformly over all moduli. The [primitive shortest-vector refinement](im-results/primitive-lattice-prime-mean-agent5.md) further gives
 \[
-\limsup_{p\to\infty,\ p\text{ prime}}\frac{\mu(p)}{\sqrt p}\le8\sqrt{2/\zeta(2)}\approx8.82.
+\limsup_{p\to\infty,\ p\ \mathrm{prime}}\frac{\mu(p)}{\sqrt p}
+\le8\sqrt{2/\zeta(2)}\approx8.82.
 \]
-These are upper bounds only; the sharp constant and limiting distribution remain open.
+These sharper upper bounds do not identify the sharp mean constant. Exact finite corroboration of Agent 8's root/fiber and scan bounds covers \(3\le p\le500\).
