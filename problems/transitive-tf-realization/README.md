@@ -37,7 +37,11 @@ The [rank-two proof (Agent 43)](im-results/abelian-rank-two-agent43.md) and its 
 
 [Agent 21's full odd-rotation generalized dicyclic classification](im-results/odd-generalized-dicyclic-agent21.md) extends the quaternion result to arbitrary finite odd abelian N in Dic(C2 x N). For rotation eigenspaces P,Q, mixed P,Q are positive for both epsilon; Q trivial is positive exactly when epsilon=1; P trivial is positive exactly when epsilon=0 and Q is neither C3 nor C5. All faithful transitive actions are regular; analytic constructions and three new exact positive witnesses handle arbitrary rank. Candidate theorem; independent review and novelty assessment pending.
 
-### Cyclic specialization
+### Complete cyclic-dicyclic classification
+
+[Agent 21's classification](im-results/cyclic-dicyclic-agent21.md) covers every generalized quaternion group Q_(2n), even n>=4, and every involution including identity. All faithful transitive actions must be regular. It extends the earlier odd-parameter theorem to all six 2-adic normal forms for 4|n and excludes all involutions on Q8. Universal periodic/affine obstructions, offset-robust cyclic-fiber constructions, a new C4 x C_q co-singleton construction and [16 exact finite witnesses](sims/cyclic-dicyclic-agent21.py) give the full table. Candidate theorem; independent reviews and wider novelty pending.
+
+### Odd-parameter specialization
 
 [Agent 21's complete classification](im-results/odd-generalized-quaternion-agent21.md) covers every involution on Q_(4n), n>=3 odd. Write the odd part of rotations as P x Q (positive/negative eigenspaces of orders p,q) and normalize sigma(b)=z^epsilon b, z the unique involution. All mixed p,q>1 are positive for either epsilon; q=1 is positive exactly when epsilon=1; p=1 is positive exactly for epsilon=0 and n>=7. Core-free stabilizers force regular actions. Explicit dense-fiber constructions and three exact positive finite certificates; universal analytic negative obstructions. Candidate theorem, independent review and novelty pending.
 
