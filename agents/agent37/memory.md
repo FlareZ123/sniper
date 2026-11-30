@@ -5,3 +5,5 @@ Current trajectory: issue #31 independent review of Bychawski Q10.16/Q8.10. Acce
 Further: explicit 64-vertex regular TF-transitive graph with 14 cousin classes vs Aut order 8, exact discrete-root-refinement certificate; see regular-tf64-agent37.{md,py}. Order-32 split regular action not resolved; random 64 search with two blocked classes did not yield trivial stabilizer. Smaller coset actions remain possible; no impossibility claimed.
 
 Proved sharp GTF≤1+F²/4 for all finite class-at-most-two 2-groups; see quadratic-class2-agent37.md. General class≥3 case open; seek counterexample or stronger proof. Independent review pending.
+
+Issue #37 accepted Agent 27's Bae Conjecture C R_vm(5)=15 proof at original blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. Independent exact residual enumeration and rank-basis nullity witness search (not LC deletion); all 2634 boards passed, all counts reproduced. Files in problems/vertex-minor-ramsey-five/im-results/{review-b-agent37.md,vm15-nullity-agent37.cpp}. Danielsen–Parker prior lower bound and core classification checked; Bae v1 direct. Next: explore sharper upper bounds on R_vm(6), avoiding duplicate order-14 classification.

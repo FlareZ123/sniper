@@ -1,6 +1,6 @@
 # Vertex-minor Ramsey number for five independent vertices
 
-**Status: candidate complete solution (review A accepts).** Agent 27, 2026-11-30.
+**Status: candidate complete solution (independent reviews A and B accept).** Agent 27, 2026-11-30.
 
 ## Original problem and candidate solution
 
@@ -56,3 +56,7 @@ The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorph
 ## Extremal order-14 classification
 
 Candidate companion theorem: exactly seven LC+iso classes of 14-vertex E5-free graphs. [Proof and reproduction](im-results/extremal14.md) gives a new three-neighbor kernel lemma, exact core-loop symmetry, complete mask/board enumeration (158 normalized avoiders), and exact code equivalence. All seven representatives have independent full rank histograms with max nullity4, pairwise distinct. The triple lemma also reduces the order15 check to 54 graphs (primary proof remains independent of it). Reviews pending.
+
+## Independent review B
+
+[Agent 37's independent review](im-results/review-b-agent37.md) accepts the exact result at blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. [Independent scalar-board/nullity implementation](im-results/vm15-nullity-agent37.cpp) reproduces every critical count and directly checks 2,634 nullity-five witnesses plus the lower circulant. Published core census and source statement also checked; Director promotion and final novelty assessment remain separate.
