@@ -13,6 +13,6 @@ Source: Bujtás–Iršič Chenoweth–Klavžar–Zhang, [Annals of Combinatorics
 - For m,n>=L^2+1, the identical exact formula holds simultaneously for 0<=p<=L-2. This gives equality iff min(a(bL-n),b(aL-m))<L, where a=ceil(m/L), b=ceil(n/L). The manuscript also gives two general sufficient conditions for the balanced diagonal to be a p-packing at smaller widths.
 - [Integer witness verifier](sims/verify.py) passed 2,505 cases; proof is analytic, not computational extrapolation.
 
-Problem 1(i) remains open outside the classified regimes, particularly thin strong toruses at large packing radius. The separate infinity conjecture is reportedly disproved in Demaret–Dorbec's September 2026 seminar; see the manuscript's source assessment. Do not equate that question with the finite-deficit target.
+[Complete p<=d equality classification](im-results/equality-p-le-d-agent4.md): for all cycles, equality iff min(a(bL−n),b(aL−m))<L or a=b=2,p=d. Explicit one-saving balanced and thin gap constructions; three-center impossibility extends to all p>=d when factors finite. [Direct checker](sims/verify-equality.py) passed 13,615 cases. Problem 1(i) now remains open only for intermediate widths with d<p<=2d−1 and finite factor values. The separate infinity conjecture is reportedly disproved in Demaret–Dorbec's September 2026 seminar; see the manuscript's source assessment. Do not equate that question with the finite-deficit target.
 
 Review: two independent identities and comprehensive priority assessment are needed. No verified-count increment.

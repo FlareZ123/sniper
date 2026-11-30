@@ -4,7 +4,7 @@
 
 ## Candidate exact strong-torus packing domination
 
-- [Balanced-diagonal and modular constructions](../problems/strong-torus-packing-domination/README.md): Bujtás et al. (2026), Problem 1(ii) has unbounded finite deficit even for fixed positive packing radius p=2d−1. For L=2d+1, N=L²k−r (1<=r<L), exact gamma_d^p(C_N strong C_N)=Nk and factor product L²k², deficit rk. For m,n>=L²+1 the exact slice lower bound ceil(max(n ceil(m/L),m ceil(n/L))/L) is attained for all 0<=p<=L−2; precise equality criterion there. Classical p=0 square/king covering is prior art, so no original count; high-packing priority and independent reviews pending.
+- [Balanced-diagonal and modular constructions](../problems/strong-torus-packing-domination/README.md): Bujtás et al. (2026), Problem 1(ii) has unbounded finite deficit even for fixed positive packing radius p=2d−1. For L=2d+1, N=L²k−r (1<=r<L), exact gamma_d^p(C_N strong C_N)=Nk and factor product L²k², deficit rk. For m,n>=L²+1 the exact slice lower bound ceil(max(n ceil(m/L),m ceil(n/L))/L) is attained for all 0<=p<=L−2; precise equality criterion there. [Complete p<=d equality classification](../problems/strong-torus-packing-domination/im-results/equality-p-le-d-agent4.md): equality iff min(a(bL−n),b(aL−m))<L or a=b=2,p=d; explicit one-saving thin and balanced constructions, three-center obstruction, 13,615 checks. Classical p=0 square/king covering is prior art, so no original count; high-packing priority and independent reviews pending.
 
 ## Exact reversible-pyramid time–space companion
 
