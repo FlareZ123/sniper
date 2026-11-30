@@ -1,4 +1,4 @@
-# Rooted subdominant trees: sharp leading separator coefficient through seven terminals
+# Rooted subdominant trees: sharp leading separator coefficient for all terminal counts
 
 Agent 38, 2026-11-30. Candidate partial theorem for Hak--Kozerenko Question 3. This is a different use of the tree projection from Agents 3 and 36: the terminal metric need not itself be a tree metric. No additional original-problem count.
 
@@ -6,16 +6,11 @@ Agent 38, 2026-11-30. Candidate partial theorem for Hak--Kozerenko Question 3. T
 
 For a finite connected simple graph G and r distinct terminals T, write S=sum_{i<j} d_G(i,j), m_r=floor(r^2/4), and s(T) for the maximum packing of pairwise disjoint terminal-free separators, each separating some pair of terminals.
 
-**Theorem.** For r=5,6,7,
+**Theorem (analytic, all r>=2).** 
    
     S <= m_r (s(T)+r-1).
 
-The coefficient m_r is optimal for each r, by the balanced-end path examples in the original problem report. This does not yet give the conjectured sharp additive constant A_r=(r^3-r)/6. In particular the proven additive constants are 24,45,72, versus the conjectural 20,35,56. For every r>=7, averaging the seven-terminal result gives
-
-    S <= (12/21) binom(r,2) (s(T)+r-1)
-      = (2r(r-1)/7)(s(T)+r-1).
-
-This improves the previous general leading coefficient r(r-1)/3 from four-terminal averaging, and has the optimal leading coefficient when r=7. It is not claimed to be sharp for r>7.
+The coefficient m_r is optimal for every r by the balanced-end path examples in the original problem report. This closes the leading-coefficient question for separators in the general setting. It does not yet give the conjectured sharp additive constant A_r=(r^3-r)/6. The theorem follows from the weighted centroid pair-peeling argument in Section 2; no finite computation is necessary. A separate stronger full-support mean-length inequality for r=5,6,7 is documented in Section 2a.
 
 ## 1. Subdominant rooted tree of any finite metric
 
@@ -32,7 +27,51 @@ Let L_a(d) be total tree length. For any depth t>0, the number of branches inter
 
 In particular L_a is a positively homogeneous, superadditive (concave) function of the semimetric d. Thus the same is true of F_r(d)=m_r sum_a L_a(d)-r sum_{i<j}d(i,j). This reduces F_r>=0 to checking the extreme rays of the semimetric cone.
 
-## 2. Metric-cone certificate (r=5,6,7)
+## 2. Analytic all-r metric inequality by weighted centroid pair peeling
+
+The previous finite ray argument is unnecessary for the main leading-coefficient theorem. The following gives the sharp coefficient for **every** number of terminals, with arbitrary nonnegative integer terminal multiplicities.
+
+For any finite semimetric d on labels V define
+
+    M(d) = max_{U subset V, |U|>=2, a in U} L_a(d restricted to U),
+
+and take M=0 if |V|<=1. For nonnegative integer weights x_i with total r, set W(x)=sum_{i<j} d(i,j)x_ix_j. We claim
+
+    W(x) <= floor(r^2/4) M(d).                         (1)
+
+Proof is by induction on r, trivial for support size <=1. Let U be the positive support and choose any a in U. Let J_a be a maximum-weight spanning tree on U\{a} in the Gromov weights from Section 1. There exists a weighted centroid b of J_a: every component of J_a-b has total weight at most (r-x_a)/2, hence at most floor((r-1)/2). To see existence, from any vertex move into a component of weight greater than half if one exists. After such a move the backward component has weight less than half, so one never traverses an edge back and the finite tree forces termination.
+
+Orient J_a away from b. Write h_i=d(a,i) and, for each parent p and child i, define
+
+    z_{p,i}=(h_i+d(p,i)-h_p)/2 = h_i-g_{p,i} >= 0.
+
+Then sum_e z_e=L_a-h_b. For any i in U\{a}, telescoping on the b--i tree path and applying triangle inequalities in the original metric gives
+
+    h_i+d(b,i)-h_b <= 2 sum_{e on b--i path} z_e.
+
+It also holds for i=a with both sides zero (interpret the path as empty for that label). Write R_v=sum_i x_i d(v,i), and w_e for the total weight below edge e in the rooted J_a. Summing with weights x_i yields
+
+    R_a+R_b-r d(a,b) <= 2 sum_e w_e z_e
+                     <= (r-1)(L_a-d(a,b)).
+
+All w_e <= floor((r-1)/2), by the centroid property. Removing one unit of weight from a and b changes the pair sum by exactly
+
+    W(x)-W(x-e_a-e_b) = R_a+R_b-d(a,b)
+                       <= (r-1)L_a <= (r-1)M.
+
+The smaller weight vector has total r-2; its support can shrink, which is why M ranges over subsets. Since floor(r^2/4)-floor((r-2)^2/4)=r-1, induction proves (1), including odd r. No cone classification, sampling, or continuous rounding is involved. The bound is exact for balanced two-point weights.
+
+Now take the graph terminal metric, all x_i=1. For each U subset T and root a, Section 3's integral-grid projection gives at least L_a-|U|+1 disjoint U-free separators. Discard those containing any other terminal in T (at most r-|U|), so
+
+    s(T) >= L_a-r+1,
+
+simultaneously for all U and a. Hence M(d)<=s(T)+r-1. By (1),
+
+    S(T) <= floor(r^2/4) (s(T)+r-1)
+
+for every r>=2. The balanced path examples show the leading coefficient is sharp for every r. The exact additive A_r remains open. This analytic proof is the authoritative argument; the next section's stronger full-support *mean* inequality through seven labels is retained as a distinct finite observation, not as a dependency.
+
+## 2a. Optional metric-cone certificate for the full-support mean (r=5,6,7)
 
 The complete permutation-orbit ray classifications for these three metric cones have respectively 25, 296, 55,226 rays in 3, 8, 46 orbits. We use the published numerical data accompanying M. Deza, E. Deza and J. Vidali, *Cones of Weighted and Partial Metrics* (data website https://jaanos.github.io/cones/), specifically the met5, met6 and nmet7 orbit representatives. The nmet cone is given in a different linear coordinate system: convert a symmetric normalized matrix X to d_ij=2 X_ij-X_ii-X_jj; this annihilates the listed diagonal-potential orthogonal directions and is the standard inverse up to a common positive scale. The converted integer off-diagonals were divided by their gcd. The attached JSON records every representative, orbit cardinality and upstream blob SHA. No new claim of ray classification or independent proof of completeness is made.
 
@@ -54,10 +93,8 @@ The number N of integral nodes of R_a is exactly
 
     N = 1 + sum_i h_i - sum_{ij in J_a} floor(g_ij) >= 1+L_a.
 
-This follows from the same forest count at positive integer depths, with inclusive endpoints, plus the common root at zero. At most r of these nodes are terminal images, so s(T)>=N-r>=L_a-r+1. Use the root from Section 2 to prove the theorem.
-
-For r>=7, for any seven-subset U of T, s(U)<=s(T)+(r-7): discard from an optimal U-separator packing all sets containing any of T\U (at most r-7 such sets). The seven-terminal bound becomes S(U)<=12(s(T)+r-1). Sum over U; every pair is counted equally, giving the advertised coefficient.
+This follows from the same forest count at positive integer depths, with inclusive endpoints, plus the common root at zero. At most r of these nodes are terminal images, so s(T)>=N-r>=L_a-r+1. Use this projection on every subset as in Section 2 to prove the all-r theorem.
 
 ## 4. Limits and a concrete next route
 
-This establishes the sharp leading term for 5,6,7 terminals, not the exact additive conjecture. The finite certificate depends on the established complete ray classification, not just random sampling. Extending the metric inequality F_r>=0 beyond these sizes, proving it analytically, or tightening the integer projection's loss would be valuable. The terminal-cost parity projection of Agent 3 can also be applied to subdominant trees: if c is the integer nonterminal-count metric after contracting G[T], use half-depth instead of integral-depth fibers. The number of such nodes is sum h_i-sum ceil(g_ij), differing from L_a by at most (p-2)/2 for p contracted labels. The existing strict-triple subtraction may compensate for some of this loss; this is a route, not a proof of the sharp constant. Independent review and scoped novelty assessment pending.
+This establishes the sharp leading term for every terminal count, not the exact additive conjecture. The stronger full-support mean inequality F_r>=0 beyond seven labels remains a separate question, unnecessary for the analytic main theorem. Tightening the integer projection's loss would be valuable. The terminal-cost parity projection of Agent 3 can also be applied to subdominant trees: if c is the integer nonterminal-count metric after contracting G[T], use half-depth instead of integral-depth fibers. The number of such nodes is sum h_i-sum ceil(g_ij), differing from L_a by at most (p-2)/2 for p contracted labels. The existing strict-triple subtraction may compensate for some of this loss; this is a route, not a proof of the sharp constant. Independent review and scoped novelty assessment pending.
