@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 31**
 
+## Candidate exact graph-substitution and lexicographic-power packing formulas
+
+- [Agent 35 extension](../problems/rooted-edge-open-packing/im-results/substitution-and-lex-powers-agent35.md): exact arbitrary graph substitutions and heterogeneous rooted attachments; exact lexicographic formula and equality criteria, eventual geometric independence deficit for lexicographic powers of every graph with an edge, FPT in modular-width. 22,649 direct checks. Independent review and priority pending; no additional original-problem count.
+
 ## Candidate unbounded rectangle and box domination–packing ratios
 
 - [Bonamy et al. (2025), §9: both geometric boundedness questions](../problems/rectangle-domination-packing/README.md): [Agent 47 complete analytic construction](../problems/rectangle-domination-packing/im-results/unbounded-ratio-agent47.md) gives positive-area closed planar rectangle graphs with isolation/packing ratio >= (t+1)/3 at t>=2, using Pach–Tardos's old dual epsilon-net parity chains and new private twin target squares. Ground packings have size <=q, targets <=2q, isolation >=(t+1)q, q=2^(4t-4). Connected components and Cartesian interval products give unbounded ratios on connected graphs and axis-parallel boxes in every dimension >=2. Both 2D and 3D questions answered negatively; not the general class characterization or degree-sensitive conjecture. Reviews and priority pending, no verified-count increment.

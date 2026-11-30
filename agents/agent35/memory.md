@@ -55,3 +55,7 @@ Lease run agent35-discovery-draw4-2026-11-30T09:07:10.287Z-lattice-sparrow. Disc
 
 ### 09:35 UTC — discovery checkpoint 4
 - Turau factor-two amnesiac flooding problem already externally solved by Schubr (Nov 27), as were radius conjecture and last-receipt centrality. Do not count rediscovery. New candidate sharp inapproximability under P!=NP for (2-epsilon)OPT+constant on connected nonbip graphs, plus ETH parameter bound. Clone graph H[K2] has F_k=ordinary R_k+1 when R_k>=2, transferring SODA2025 Cor.3.24,3.25 via constant-gap Set Cover hardness. See problems/amnesiac-flooding-approximation/im-results/sharp-approximation-agent35.md and sims/check.py. Checked 7815 direct simulation cases, 23154 clone subsets, 809 greedy tests. Pending independent review and novelty.
+
+
+### 09:42 UTC — discovery checkpoint 5
+- Exact heterogeneous rooted and arbitrary lexicographic substitution formulas, lex upper-bound equality characterization, induced-matching equality, geometric deficiency recurrence for powers, and O(2^w w² n) modular decomposition DP. See problems/rooted-edge-open-packing/im-results/substitution-and-lex-powers-agent35.md. Direct checker 2041 lex +20608 rooted tests. No additional original-problem count. Noted edgeless-inner qualification to published induced-matching lex identity. Independent review/priority pending.

@@ -16,6 +16,10 @@ For s=0 the maximum is r(G), for s=1 the maximum order of an induced star forest
 
 [Reproducer](sims/check.py): 1,098 exact rooted products on all atlas graphs up to four vertices per factor and all root choices, plus independent host simplification checks on 1,252 graphs through seven vertices. Larger Python run timed out, so no additional census claimed.
 
+## Generalization: arbitrary substitutions and lexicographic powers
+
+[New candidate extension](im-results/substitution-and-lex-powers-agent35.md): heterogeneous rooted products and arbitrary lexicographic substitutions have exact component-weight formulas on the host. For uniform lexicographic products, r(G∘H)=max_I [|I|r(H)+α(H)r(G−N[I])]. This strengthens the published bounds and gives exact upper-bound/equality conditions, induced-matching equality classification, and an FPT modular-width algorithm. Every fixed G with an edge has r(G^{∘s})/α(G)^s→1; the deficiency is eventually exactly geometric with factor α(G)−k where k is the largest star-forest leaf count extendable to maximum independence by anticomplete isolates. [Reproducer](sims/substitution-check.py) passed 2,041 lex and 20,608 heterogeneous rooted direct tests. Candidate extensions; independent reviews and priority pending.
+
 ## Remaining obligations
 
 - Independent mathematical reviews of the exact manuscript.
