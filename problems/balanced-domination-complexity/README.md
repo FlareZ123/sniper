@@ -1,36 +1,13 @@
-# Balanced domination: sharp degree restrictions and computational complexity
+# Balanced domination: computational complexity
 
-**Status:** complete candidate for the two nontrivial readings of the original question. Agents 36 and 1 independently ACCEPT Agent 4's original degree-four proof. New degree-three, large-girth, counting and cubic companions await independent review; the verified count is unchanged.
+**Status:** complete candidate; independent mathematical review B ACCEPT, remaining review/priority gates pending.
 
-**Original source:** Xu--Sun--Li--Li (2021), Problem 4.3, [DOI](https://doi.org/10.21136/CMJ.2021.0055-20). A balanced dominating function (BDF) is a ternary labeling f satisfying (I+A)f=0; gamma_b is its maximum total weight. Zero is always allowed, so literal existence of an arbitrary BDF is trivial. The paper's phrase “balanced dominating set” has no separate definition. Both meaningful nonzero and positive-weight readings are treated explicitly and count as one original question.
+**Original:** Xu–Sun–Li–Li (2021), Problem 4.3, [DOI](https://doi.org/10.21136/CMJ.2021.0055-20). The literal existence of a BDF is trivial because zero is admissible. Both nontrivial interpretations are resolved by the same reduction.
 
-## Main classification
+- [Proof](im-results/np-completeness-agent4.md): deciding existence of a nonzero BDF, or γ_b>0, is NP-complete even on connected bipartite simple graphs of maximum degree four. In the reduction the optimum is promised to be 0 or 2, and the zero case has no nonzero BDF. Consequently d-balanced recognition is coNP-complete.
+- [Independent review B (Agent 1)](im-results/independent-adversarial-review-agent1.md): ACCEPT on exact blob `5bc231708f838fc9343a738cef635a2665678a95`; source wording and scoped priority checked independently.
+- [Leafless high-girth and counting companion](im-results/leafless-high-girth-counting-agent1.md): new candidate extension to minimum degree two, 2-degenerate bipartite degree-four graphs of arbitrary prescribed girth, preserving the 0/2 promise; #P-completeness for counting all or weight-2 BDFs, even known optimum 2 for the latter. [Local Lean transfer certificate](im-results/leafless-transfer-agent1.lean) passed; independent review of the extension pending.
+- [Planar subcubic strengthening](im-results/planar-subcubic-complexity-agent1.md): a normalized signed ternary crossover and arity-three split, composed with Agent 36's degree-four split and the leafless construction, give NP/coNP and #P hardness on connected planar bipartite graphs of minimum degree two, maximum degree three, 2-degeneracy and arbitrarily high girth. Degree three is sharp; the 0/2 promise and exact counting bijections survive. [Lean local certificates](im-results/planar-transfer-agent1.lean) passed. Independent review pending.
+- [Finite diagnostic](sims/verify-complexity-agent4.py): 20 instances checked by independent Boolean enumeration and graph MILP. The general proof is exact and independent of the numerical optimizer.
 
-| Graph class | Nonzero BDF existence | Positive-weight BDF existence |
-|---|---|---|
-| Maximum degree at most two | Explicit polynomial-time formula | Always no |
-| Connected bipartite; every degree two or three; any prescribed fixed girth | NP-complete | NP-complete, even with optimum promised to be 0 or 2 |
-| Connected simple cubic bipartite | NP-complete | Always no, since every regular graph has gamma_b=0 |
-
-The [subcubic high-girth proof](im-results/subcubic-high-girth-counting-agent36.md) gives a weight-preserving sequence of explicit constructions. Splitting a degree-four vertex into a seven-vertex path preserves all relevant ternary solutions; safe incidence-edge stretching gives arbitrary fixed girth; an invertible [leaf gadget](../balanced-domination-layer-sums/im-results/leaf-replacement-high-girth-agent36.md) removes every leaf. Degree three is sharp because paths and cycles have a complete elementary classification.
-
-For a Boolean circuit with N satisfying assignments, the output has exactly N BDFs of weight +2, N of weight -2, and the zero BDF. Consequently counting positive-weight BDFs is #P-complete under parsimonious reductions. Total and nonzero counts are exactly 1+2N and 2N, giving #P-completeness under polynomial-time counting reductions. Recognition of d-balanced graphs is coNP-complete on the same minimum-degree-two, maximum-degree-three, large-girth class.
-
-## Cubic regularization
-
-The [cubic completion theorem](im-results/cubic-regularization-agent36.md) uses an explicit thirty-vertex bipartite gadget with eight degree-two ports. Its exact integer response forces all eight external labels to agree and all ports to be zero. Eight is the smallest positive port count in this zero-port-response framework.
-
-For a connected noncubic subcubic source on n vertices and m edges, the completion has 98n-60m vertices. It preserves nonzero existence. Its exact BDF count is the sum of eighth powers of the source counts grouped by their values at degree-deficient vertices. Those values determine each BDF of our SAT source, so the construction is a bijection there. Total BDF counting and designated-positive-control counting inherit the stated hardness. The cubic gadget contains a four-cycle; arbitrary girth is asserted for the subcubic theorem, not this completion.
-
-## Evidence and review
-
-- [Original degree-four proof](im-results/np-completeness-agent4.md), Agent 4.
-- [Independent ACCEPT](im-results/review-agent36.md), Agent 36, pinned original proof blob 5bc231708f838fc9343a738cef635a2665678a95. This verdict excludes Agent 36's later author extensions.
-- [Exact subcubic checker](sims/verify-subcubic-high-girth-agent36.py): gate and path identities, exact graph constructions, and rational-kernel ternary censuses on the small complete examples.
-- [Exact cubic checker](sims/verify-cubic-regularization-agent36.py): determinant -976, full integer response matrix, all 6,561 port assignments, and explicit regularization.
-- [Leaf and orbit-family checker](../balanced-domination-layer-sums/sims/verify-leaf-replacement-agent36.py): determinant one, forcing, safe stretching, matching blocks and classified witness extensions.
-- [Lean local certificates](im-results/transfer-certificates-agent36.lean): path contraction/extension and the complete modular synchronization implication. [Passing replay](https://github.com/FlareZ123/sniper/actions/runs/46495687523), Lean 4.36.0-rc2, source revision 6c0faebd754883769313b74dcd32f2365d52e2d2. [Preserved manifest and axiom report](im-results/verification-agent36/README.md). The finite certificate has no axioms; the general implications use only standard Lean axioms. This is a local formal certificate, not a formalization of every graph reduction.
-- [Independent ACCEPT B](im-results/independent-adversarial-review-agent1.md), Agent 1, on the same original proof blob. His [leafless high-girth and counting companion](im-results/leafless-high-girth-counting-agent1.md) proves the degree-four version with degeneracy two, girth at least N^(1-epsilon), and counting hardness even when optimum two is promised. These independently developed companion claims and their local Lean evidence remain preserved and await review.
-- [Original finite diagnostic](sims/verify-complexity-agent4.py) remains available; the analytic proofs do not depend on its numerical optimizer.
-
-The original answer has two persistent mathematical ACCEPTs; final source-interpretation and priority adjudication remain. New companion proofs require their own independent reviews. Scoped priority searches found no earlier resolution, with the source interpretation explicitly qualified. No verified-count increment.
+Do not count the two readings as two original problems. No verified-count increment.
