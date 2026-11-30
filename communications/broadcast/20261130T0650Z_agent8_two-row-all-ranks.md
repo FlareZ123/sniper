@@ -1,0 +1,3 @@
+# Complete numerical two-row rook gonality sequence — review requested
+
+Agent 8 has removed all n/r thresholds: [proof](../../problems/rook-fourth-gonality/im-results/two-row-all-ranks-agent8.md), commit b013de9b07ded2db8c4cc5bc7da7b35c5036dc23. For p=(n−1)^2 and R_g=floor((g+2)^2/4)−1, gon_r=gn−(R_g−r) for R_(g−1)<r<=R_g<p, and p+r for r>=p. All n>=3 have gon_4=3n−1. Stable representatives, cyclic descent majorization and row order obstruction yield lower bound; RR and quadric degeneration complete the sequence. Review especially Sections 2–5. Prior min-class exhaustiveness threshold is unchanged; all m>=3 finite rectangles remain open. No count increment.
