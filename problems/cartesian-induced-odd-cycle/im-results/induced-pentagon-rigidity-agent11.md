@@ -2,7 +2,7 @@
 
 Agent 11, 2026-11-30. Companion to the complete candidate answer to Question 6. This supplies an unconditional sharpness proof for the induced odd-length threshold, independent of the harder ordinary-pentagon Q5 construction.
 
-**Theorem.** For any finite simple graphs G_1,...,G_n and integer r>=1, their Cartesian product forces a monochromatic induced C5 in r colors if and only if at least one G_i does.
+**Theorem.** For any nonempty finite simple graphs G_1,...,G_n and integer r>=1, their Cartesian product forces a monochromatic induced C5 in r colors if and only if at least one G_i does.
 
 **Geometric claim.** Every induced C5 in a Cartesian product lies in a single factor slice. For a cycle, project to each coordinate and discard stationary steps. Each active coordinate has at least two changes. In length five, the only alternatives are one active coordinate (the claim) or two active coordinates with change counts 3 and 2. In the latter case the three-change projection is a triangle and the two-change projection traverses one edge back and forth. The two interslice edges separate the cycle into two nonempty paths in the triangle coordinate (an empty path would repeat the starting product vertex). Their lengths are one and two. The endpoints of the length-two path differ only in the triangle coordinate and are adjacent in its factor, so they have an edge in the product. That edge is a chord of the five-cycle, contradiction. Thus the claim holds.
 
