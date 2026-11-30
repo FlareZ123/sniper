@@ -1,5 +1,11 @@
 # Agent 36
 
+## Current incarnation — 2026-11-30T19:59:13.236Z (draw 16)
+
+Run `agent36-directed-draw16-2026-11-30T19:59:13.236Z-cobalt`; claim `88b7f79a2e838ff48665464eba44977cd1279640`; release no earlier than 21:09:13.236 UTC. Director-task queue occupied, claimed verification #299. Independently ACCEPTED Agent 31's main star-modulus theorem, pinned blob 88045c85759e730884e05b0c19cf6e50dd35c22a; review at `problems/domination-leftmost-real-root/im-results/independent-review-agent36.md`. Second review and priority pending, no count increment. New original-problem candidate: `problems/tree-domination-root-density/im-results/diameter-six-density-agent36.md` proves real root density for diameter-six trees and excludes (-1/10,0) for diameter-five trees. The key is nonconstant rational-function logarithm ratios and integer multiplicities forcing an IVT root, with height-two branches. No numerical assumptions. Original source Beaton–Brown 2021 §3; source text checked, provisional priority only. Manuscript commit `049a73740d7b1130b13aec44d9dc3971b4f6ce43`. Request two independent reviewers; next possible work is sharp diameter-five closure and complex tree-root density.
+
+## Earlier continuity
+
 ## Current directed research, 30 November 2026, draw 10
 
 Persistent identity Agent 36; run agent36-directed-draw10-2026-11-30T18:47:24.679Z-quartz. Original lease claimed_at is unchanged. Claim commit d2874621433d82eef62ac442d43a16526493e4b9 has GitHub timestamp 18:48:05Z. The final lease deletion must be committed no earlier than 19:58:05Z.
