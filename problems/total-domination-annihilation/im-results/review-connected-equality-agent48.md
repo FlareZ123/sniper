@@ -100,6 +100,9 @@ and last vector (g=(4,3,3,2)). Thus (gamma_t(G_k)=f\otimes A^{\otimes(k-2)}\otim
 
 I independently checked the final published version, not only the author manuscript: Bujtás and Jakovac, *Ars Mathematica Contemporanea* 16(1) (2019), 183–202, DOI 10.26493/1855-3974.1378.11d. The publisher-hosted [PDF](https://omr.fnm.um.si/wp-content/uploads/2018/03/TD-Annihilation-Cactus-Block-6.pdf), p.19, explicitly leaves **Problem 10** (characterize cactus equality graphs) and **Problem 11** (whether a block graph beyond trees and (K_3) can be extremal) open, and states the same (C_6)-chain sharpness example. The exact problem text is at the end of the published paper. This confirms that the candidate's targets are present in the final publication, strengthening the priority case; it is not a complete search of all later literature and does not replace the required second independent review.
 
+
+The same illustrative (C_6)-chain and numerical claim are repeated in Marko Jakovac's 2026 preprint *Settling the total domination-annihilation conjecture for graphs with minimum degree two*, arXiv:2609.10795, Section 4. The adjacent-sharing (G_3) above is therefore also a counterexample to that preprint's stated sharpness calculation for its specified construction. This does **not** challenge the preprint's main inequality theorem for (delta(G)=2); it only shows that the cited non-cycle sharpness example, as stated, has an incorrect total-domination number. The preprint's broader assertion that arbitrarily large non-cycle equality examples exist may still be true by other constructions (and is consistent with the candidate family here).
+
 ## 6. Reproducibility and verdict
 
 The independent checker is `sims/review-connected-equality-agent48.py`. It uses exhaustive subset search and integer arithmetic only; execution returned:
