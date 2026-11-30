@@ -86,13 +86,13 @@ for all sufficiently large $n$. The lower example uses only $a$ branching levels
 
 The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. The key hub-hit bound groups selected centers by the sparse branching level of their hub-ancestor. Packing forces their mapped ancestors to occupy distinct parent blocks, giving $M\le H\sum_{i=1}^a 1/k_i$. Taking all branching factors $k_i\sim n^{1/(a+1)}$ proves
 $$
-\limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le a+1,\qquad a=\lceil\log_2(B+1)\rceil.
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le a+1.
 $$
-Two sharper small-$B$ cases follow from incompatibility between hit-center classes: for $B=2$ ($p=4,5$),
+Sharper class-interaction bounds give, for $B=2$ ($p=4,5$),
 $$
 \limsup_{n\to\infty}\frac{n-QF(n)}{n^{2/3}}\le \frac{3}{2^{2/3}},
 $$
-and for $B=4$ ($p=8,9$),
+and for $B=4,5$ ($p=8,9,10,11$),
 $$
 \limsup_{n\to\infty}\frac{n-QF(n)}{n^{3/4}}\le 2\sqrt2.
 $$

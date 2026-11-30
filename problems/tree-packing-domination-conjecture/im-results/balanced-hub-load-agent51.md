@@ -204,6 +204,48 @@ minimizes the leading expression \(x^2y+n(1/x+1/y)\), and yields
 \]
 This is a construction-side refinement for \(p=8,9\), all fixed \(d\ge p\), and does not establish optimality of the constant.
 
+## 7. A sharper constant when \(B=5\)
+
+For \(B=5\) (equivalently \(p\in\{10,11\}\)), the sparse levels are \(j_1=1,j_2=4,j_3=5\). Write the branching factors as \(k_1,k_2,k_3\), so \(H=k_1k_2k_3\). The three classes have ancestor depths \(u\le3\), \(u=4\), and \(u=5\), respectively.
+
+Let \(m_2\) be the number of selected centers in class two. If class one is occupied, it has at most one center, hitting at most \(k_2k_3\) hubs. A class-two center must lie in a different root branch: for \(u\le3,v=4\), the packing inequality gives \(\ell\le u+v-B-2\le0\). Hence \(m_2\le k_1-1\). Moreover, the class-one center excludes at least \(k_2\) class-three parent blocks at depth four. This follows by considering its mapped depth \(u=1,2,3\): class-three ancestors must have LCA depth at most \(u-2\), so they avoid, respectively, all depth-four blocks, the root branch, or the depth-two subtree containing the class-one ancestor; each excluded region contains at least \(k_2\) depth-four blocks.
+
+Each class-two center maps to a depth-four node. Its depth-three parent contains \(k_2\) depth-four children, and the packing inequality for \(u=4,v=5\) forces every class-three center to avoid those children. Distinct class-two centers have distinct depth-three parents, and these excluded blocks are disjoint from the class-one exclusion. Therefore
+\[
+ m_3\le k_1k_2-(m_2+1)k_2.
+\]
+Since class-two centers each hit at most \(k_3\) hubs and class-three centers each hit one, we get
+\[
+ M\le k_2k_3+m_2k_3+k_1k_2-(m_2+1)k_2.
+\]
+Maximizing over \(0\le m_2\le k_1-1\) gives
+\[
+ M\le\max\{k_3(k_1+k_2-1),\,k_2(k_1+k_3-1)\}.
+ \tag{6}
+\]
+If class one is empty, the same bound follows directly: class-two centers exclude \(k_2\) class-three blocks each, so \(M\le k_1k_2+m_2(k_3-k_2)\), \(0\le m_2\le k_1\), which is no larger than the right side of (6).
+
+Set \(k_1=x\) and \(k_2=k_3=y\). Then (6) gives
+\[
+ M\le y(x+y-1)\le H\left(\frac1x+\frac1y\right),
+ \qquad H=xy^2.
+\]
+Using \(N_0\le H+5H/y\), the balanced-leg construction yields
+\[
+ \delta(n)\le xy^2+n\left(\frac1x+\frac1y\right)+o(n^{3/4}).
+\]
+Choose
+\[
+ x\sim\sqrt2\,n^{1/4},\qquad y\sim\frac{n^{1/4}}{\sqrt2}.
+\]
+Then \(xy^2/n^{3/4}\to1/\sqrt2\) and
+\(n(1/x+1/y)/n^{3/4}\to3/\sqrt2\), proving
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}\frac{\delta(n)}{n^{3/4}}\le2\sqrt2.}
+\]
+This is a construction-side bound for \(p=10,11\), all fixed \(d\ge p\), and does not establish optimality of the constant.
+
 ## Scope
 
 This improves the explicit constant in the construction-side upper bound on \(n-QF(n)\), preserving the exponent \(a/(a+1)\). It does not prove a matching universal lower bound, settle the optimal subleading exponent, or constitute another solution count for the original conjecture. The result is analytic; independent review and scoped novelty assessment are pending.
