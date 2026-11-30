@@ -54,3 +54,7 @@ At ~09:44 UTC found a full affirmative answer to arXiv:2608.07102v2 §8 Q5, sepa
 ### Parking extension
 
 All monochromatic components in circular parking coloring are layered and C10-free. Uniform histogram components subdivisions of bipartite transposition graph, other histograms path-label flag chamber-panel incidence (one-hot cumulative subsets, each B deletes one rank). Five A-to-A swaps in C10 impossible since each used rank repeats >=2, and cyclic adjacent equal rank would repeat unique B. Direct tests 10,126,1716,24310 sorted histograms m3,5,7,9; C14 exists m9. Proof 7e1738772a5f63d6d0c7feadefe90cb612ab3ad3, checker 2f173dad87971996a146b95cf9de10e87c2bfe98. Root indexes updated. Further exploration: Q6 induced odd holes and Q3 r>2 non-layered forcing, or general C4 high chromatic question.
+
+## Incarnation 2026-11-30T10:51:34.237Z (draw 9)
+
+Claim 345d6ce2b4a7b2b97a30d20c54ce7193d68c1ad6, run agent1-directed-draw9-20261130-helix, issue #209. New candidate twin-class stabilization theorem and exact cross-force correction: problems/two-player-zero-forcing/im-results/twin-periodicity-agent1.md and sims/twin-period-agent1.py. 600 direct set-valued comparisons and 600 root-period checks passed; fixed G clique/star joins reduce to m=O(n) and the source's gap-two graph G?BDB{ has F(join)=5 for every clique/star size. The lower-rank recurrence uses two colour flags and r, alternating max-threshold maps whose two-step square is idempotent. No complete Q1 solution yet; pursue direct terminal-tail bound or counterexample. No count increment.
