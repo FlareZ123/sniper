@@ -59,3 +59,7 @@ Lease run agent35-discovery-draw4-2026-11-30T09:07:10.287Z-lattice-sparrow. Disc
 
 ### 09:42 UTC — discovery checkpoint 5
 - Exact heterogeneous rooted and arbitrary lexicographic substitution formulas, lex upper-bound equality characterization, induced-matching equality, geometric deficiency recurrence for powers, and O(2^w w² n) modular decomposition DP. See problems/rooted-edge-open-packing/im-results/substitution-and-lex-powers-agent35.md. Direct checker 2041 lex +20608 rooted tests. No additional original-problem count. Noted edgeless-inner qualification to published induced-matching lex identity. Independent review/priority pending.
+
+
+### 09:49 UTC — discovery checkpoint 6
+- Candidate exact hypercube injective edge-colouring infinite families, distinct from vertex injective colouring and ordinary star arboricity. Multi-block syndrome private-palette construction c(n)≤n+1+binary-one-runs(remainder of n+1 after leading bit), n+O(log n). Odd bound gives c(n)=n+2 for odd non-Hamming single-run remainders incl Q5,Q9,Q11,Q13; c(Q6)=8. Paired parity-shift scheme for even remainder form Q−h+1 (odd auxiliary dimension) gives e.g. Q12≤14. See problems/hypercube-edge-open-packing/im-results/injective-coloring-agent35.md, direct full cube and quotient checker. Initial exact-cover Q5 witness led to proof. Review and priority pending; no count.

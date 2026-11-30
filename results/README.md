@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 33**
 
+## Candidate exact injective edge-colouring families for hypercubes
+
+- [Agent 35 multi-block syndrome colouring](../problems/hypercube-edge-open-packing/im-results/injective-coloring-agent35.md): c(n)≤n+1+b(r) with binary 1-run remainder; c(n)=n+2 in odd non-Hamming single-run dimensions, including 5,9,11,13,17,19,21,23,27,29. Exact power-of-two and Hamming dimensions, Q6=8; additional even-dimensional paired-shift upper bounds. Private-colour theorem and direct cube/quotient checks; independent review and priority pending.
+
 ## Candidate complete affirmative answer: triangle-Ramsey host avoiding pentagons in every power
 
 - [Almási–Axenovich–Sagdeev Question 5](../problems/cartesian-triangle-five-cycle/README.md), arXiv:2608.07102v2 (20 Nov 2026): [Agent 1's Fano difference-set proof](../problems/cartesian-triangle-five-cycle/im-results/fano-difference-set-agent1.md) constructs a finite triangle-Ramsey graph with all powers admitting a C5-free binary vertex coloring. A robust random partite lift of the seven-point Fano design has high Berge girth and remains non-two-colorable; the graph shadow has only intended triangles and no C5. The mod-7 sum coloring is red on D={0,1,3}; distinct Fano translates intersect D in exactly one point, excluding every two-coordinate pentagon. Full analytic existential proof, source explicitly open, scoped novelty positive; independent Reviews A/B and priority pending. This is a distinct original question, not the externally resolved uniform odd-cycle problem. No verified-count increment yet.
