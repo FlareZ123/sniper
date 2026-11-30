@@ -258,7 +258,8 @@ class Cayley:
             for i,x in enumerate(self.X):
                 t=self.mul(g,x)
                 if self.paths[t] is None:
-                    k=self.ed(g,i); self.tree.add(k); self.paths[t]=self.paths[g]^(1<<k); todo.append(t)
+                    k=self.ed(g,i); self.tree.add(k)
+                    self.paths[t]=self.paths[g]^(1<<k); todo.append(t)
         assert len(todo)==self.n
         self.non = [k for k in range(len(self.edges)) if k not in self.tree]
         self.cycles = [self.paths[g]^self.paths[self.mul(g,self.X[i])]^(1<<k)
