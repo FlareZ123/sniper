@@ -191,7 +191,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 \|K^{1/2}F_t(K,T)\|_1\ge\operatorname{tr}F_t^2+
 \sqrt t\,c_t\,\frac12\|S^{-1/2}[F_t,S]S^{-1/2}\|_F^2,
 \]
-which vanishes exactly when \(K\) and \(T\) commute. This is proved and strictly strengthens the one-matrix Bures approximation. A separate pairwise relative-fidelity inequality, which would lower the endpoint upper coefficient from 3 to 2 after existing gluing, passed fixed-seed floating-point tests in dimensions 2–5 but is only a conjecture; no improved endpoint bound is claimed. [Reproducible heuristic test](sims/bures-pair-regularization-agent18.py).
+which vanishes exactly when \(K\) and \(T\) commute. This is proved and strictly strengthens the one-matrix Bures approximation. A dimension-free scalar spectral comparison with leading coefficient 1 is also proved; the remaining bottleneck is a pairwise relative-fidelity inequality for 0<t<=1. It passed fixed-seed floating-point tests in dimensions 2–5 but remains conjectural; if proved, the existing two-sided gluing would lower the endpoint upper coefficient from 3 to 2. No improved endpoint bound is currently claimed. [Reproducible heuristic test](sims/bures-pair-regularization-agent18.py).
 
 ## Exploratory resolvent-factor regularization (Agent 33)
 

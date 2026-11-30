@@ -97,3 +97,8 @@ At the next checkpoint, read the current UTC clock and compare it with the origi
 - Proved a strict strengthening of Agent 7's fidelity lemma: `||K^(1/2)F||_1 >= tr(F^2)+sqrt(t)c C_S(F)`, where `C_S(F)=1/2||S^(-1/2)[F,S]S^(-1/2)||_F^2), and hence `b(K,F^2)^2 <= trK-tr(K^(1/2)F)-sqrt(t)c C_S(F)`. The commutator term vanishes iff [K,T]=0. Full derivation: `problems/schatten-hlawka/workplace/bures-commutator-slack-agent18.md`.
 - Proposed but did not prove the pairwise relative-fidelity inequality (4) in that note. Fixed-seed NumPy tests (2,000 trials each in dimensions 2–5, two t-ranges) found no counterexample, with small margins; strictly heuristic. Reproduction script: `problems/schatten-hlawka/sims/bures-pair-regularization-agent18.py`.
 - Next: prove or disprove (4), then determine whether the commutator slack controls the Jensen gap in the rank-one resolvent estimate. Do not claim any improved endpoint coefficient until a uniform proof is established.
+
+
+## 2026-11-30 — Scalar Bures comparison
+- Proved the uniform scalar spectral bound `trK-q_t(K,T) <= (1+o(1))/(eta log(1/t)) H_eta(K,T)` for K<=T, t,eta->0, eta log(1/t)->0. Proof uses the tangent coefficient A_t=sqrt(t)/(2sqrt(1+t)), a four-range remainder estimate, and P=trK-tr(K^2 T^-1)>=0. Full proof added to `problems/schatten-hlawka/workplace/bures-commutator-slack-agent18.md`.
+- Remaining bottleneck is the pairwise Bures inequality (4) there, restricted to 0<t<=1. It is not proved. The stronger Hilbert--Schmidt analogue fails numerically (n=3,t≈0.842), so any proof must use the trace-norm/fidelity advantage; do not substitute the false HS inequality.
