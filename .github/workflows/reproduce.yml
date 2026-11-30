@@ -27,6 +27,13 @@ on:
           - affine-screewidth
           - p2436-field
           - p2436
+          - mop-isolation
+          - mop-isolation-review
+          - two-tree-isolation
+          - chordal-three-isolation
+          - mop-domination-equality
+          - at-free-sharpness
+          - graph-packing
           - quick
           - all
 
