@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Fock Ky Fan disk uniqueness](fock-ky-fan-disk-uniqueness/README.md) | Candidate complete proof; reviews pending | Zhang Conj. 1.2 equality assertion: amplifier isospectrality and Kraus plateau/tail rigidity force disk; all-density Husimi concentration equality corollary. Inequality credited to Abreu. |
 | [Weighted Bernoulli entropy concavity](weighted-bernoulli-entropy/README.md) | Partial theorem | Neunhäuserer arXiv:2609.05546v2 Conj. 3.1: strict concavity for arbitrary positive real weights through n=6; 6767 six-variable signatures and exact rational interval proof. General case open. |
 | [Odd Fibonacci square-sum divisibility](fibonacci-odd-square-sums/README.md) | Open; candidate partial theorem | Mandal–Mohan Conj. 1.9: effective bounded exponent for each prime; fixed prime support finite; four second-sum witnesses and no first-sum witnesses through 500 million. |
 | [Small integer semi-magic square requiring ten permutations](semimagic-integer-small/README.md) | Partial progress | Taylor follow-on: upper bound improves from 64 to 50; exact characterization by 7,813 saturated hyperplanes. Minimum unknown. |
