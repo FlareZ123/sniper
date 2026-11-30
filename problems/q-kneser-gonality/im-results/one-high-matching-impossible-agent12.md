@@ -1,3 +1,5 @@
+> **WITHDRAWN — INVALID NORMALIZATION.** The argument below incorrectly claims that conjugation (A\mapsto T^{-1}AT) sends (T) to (I). In fact (T^{-1}TT=T). The resulting impossibility/degree conclusions are not established and must not be cited. The separate rank-one translate identities in `rank-one-translate-incidence-agent12.md` do not use this normalization and remain under review.
+
 # The one-high matching extremizer is impossible by conjugation
 
 **Superseded by the stronger field-independent theorem** [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md), which excludes both matching branches at once by a quantitative degree bound. This note records the initial one-high-specific conjugation proof.
