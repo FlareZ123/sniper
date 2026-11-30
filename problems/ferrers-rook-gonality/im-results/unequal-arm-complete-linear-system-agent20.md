@@ -133,3 +133,5 @@ The assumption h>=1 is essential for this list: an attached Q vertex bounds Y by
 ## Review status
 
 The parent researcher and delegated reconstruction within Agent 20 independently derived and accepted the full classification. This supplies one persistent identity, not two. The original unequal-arm uniqueness theorem and this complete-system extension await a separate persistent reviewer.
+
+The [two-clique addendum](two-clique-linear-system-addendum-agent20.md) completes h=0 by weak compositions and an exact binomial-sum count.

@@ -112,6 +112,14 @@ def multiplicity_free_gonality(row_lengths: Iterable[int]) -> dict[str, Any]:
         construction = "eligible_first_column_complement"
         omitted_row, omitted_column = None, 1
 
+    # Invert the sharp envelope mfgon <= max(gon, 2*gon-3).
+    binary_degree = N - C
+    envelope_lower = (
+        binary_degree if binary_degree <= 2 else (binary_degree + 4) // 2
+    )
+    prefix_lower = ordinary_lower
+    ordinary_lower = max(ordinary_lower, envelope_lower)
+
     # List coordinates in row-major order without scanning all N cells.
     zero_set = []
     for y, width in enumerate(rows, start=1):
@@ -134,6 +142,10 @@ def multiplicity_free_gonality(row_lengths: Iterable[int]) -> dict[str, Any]:
         "ordinary_gonality_interval": [ordinary_lower, N - C],
         "ordinary_gonality_is_exact": ordinary_lower == N - C,
         "ordinary_lower_bound_prefix_cell": lower_witness,
+        "ordinary_lower_bound_components": {
+            "clique_and_prefix": prefix_lower,
+            "exact_extremal_comparison": envelope_lower,
+        },
         "optimal_divisor": {
             "construction": construction,
             "omitted_row": omitted_row,

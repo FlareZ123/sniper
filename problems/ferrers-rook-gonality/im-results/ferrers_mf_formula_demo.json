@@ -59,7 +59,11 @@
       "ordinary_lower_bound_prefix_cell": [
         2,
         4
-      ]
+      ],
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 8,
+        "exact_extremal_comparison": 6
+      }
     },
     {
       "name": "rectangle",
@@ -109,7 +113,11 @@
       "ordinary_lower_bound_prefix_cell": [
         4,
         3
-      ]
+      ],
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 8,
+        "exact_extremal_comparison": 6
+      }
     },
     {
       "name": "staircase",
@@ -160,7 +168,11 @@
       "ordinary_lower_bound_prefix_cell": [
         3,
         2
-      ]
+      ],
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 5,
+        "exact_extremal_comparison": 5
+      }
     },
     {
       "name": "hook_square",
@@ -208,7 +220,11 @@
       "ordinary_lower_bound_prefix_cell": [
         2,
         2
-      ]
+      ],
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 5,
+        "exact_extremal_comparison": 5
+      }
     },
     {
       "name": "first_row_term_wins",
@@ -253,7 +269,11 @@
         4
       ],
       "ordinary_gonality_is_exact": true,
-      "ordinary_lower_bound_prefix_cell": null
+      "ordinary_lower_bound_prefix_cell": null,
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 4,
+        "exact_extremal_comparison": 4
+      }
     },
     {
       "name": "first_column_term_wins",
@@ -296,7 +316,11 @@
         4
       ],
       "ordinary_gonality_is_exact": true,
-      "ordinary_lower_bound_prefix_cell": null
+      "ordinary_lower_bound_prefix_cell": null,
+      "ordinary_lower_bound_components": {
+        "clique_and_prefix": 4,
+        "exact_extremal_comparison": 4
+      }
     },
     {
       "name": "single_row",
@@ -387,5 +411,5 @@
       "ordinary_lower_bound_prefix_cell": null
     }
   ],
-  "ordinary_gonality": "Each interval uses the exact binary upper bound and the strongest source prefix/clique lower bound; its upper endpoint is at most twice its lower endpoint minus one for N>=2."
+  "ordinary_gonality": "The lower endpoint also inverts the exact extremal comparison mfgon<=max(gon,2gon-3)."
 }
