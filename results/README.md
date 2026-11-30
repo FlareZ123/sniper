@@ -17,6 +17,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Marinescu–Niculescu Problem 1: Hornich–Hlawka near 2](../problems/hornich-hlawka-near-two/README.md): **candidate complete disproof** of universal failure for p>2. [Self-contained analytic manuscript](../problems/hornich-hlawka-near-two/im-results/near-two-stability-agent7.md) proves existence of a right neighborhood of 2 on which real ell_p^n is Hlawka in each fixed dimension, including n=3. Weighted relative-Hessian Popoviciu lemma and all Euclidean equality degenerations. Sharp threshold p_0 remains open; two independent reviews and novelty pending.
+
 - [Uniform rational-ratio uncommonness through 3.95](../problems/equal-sums-multicolor-commonness/im-results/frequency-envelope-agent34.md): explicit commensurate frequency chains plus rational Bernstein certificates establish every rational 1<t<=79/20 asymptotically uncommon. Zero-mean quadratic sign exactly reduces to a nonnegative-envelope inequality. Complements candidate positive range t=4 or t>=4.367 ([sharpened path-matrix proof](../problems/equal-sums-multicolor-commonness/im-results/sharpened-positive-agent34.md)); remaining rational intervals (3.95,4), (4,4.367) and exact finite weighted classification unresolved.
 
 - [Paired-equation continuum and multicolor criterion](../problems/equal-sums-multicolor-commonness/im-results/multicolor-continuum-agent34.md): exact equivalence of asymptotic discrete r-commonness and continuum simplex minimization by Fourier positivity and Fatou; every-color commonness iff a global supporting tangent at the uniform weight. A tangent violation forces uncommonness for every sufficiently large r. Reduction only; unequal-pair tangent inequality and Wijaya's broader question unresolved.

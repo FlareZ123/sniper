@@ -177,6 +177,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Candidate theorem and full proof](im-results/unrestricted-trace-logarithmic-order-agent33.md): for unrestricted rectangular complex matrices, 2/3≤liminf δ log(1/δ) C_(1+δ)≤limsup δ log(1/δ) C_(1+δ)≤3 ([Bures refinement](im-results/bures-trace-refinement-agent7.md); earlier coefficients 6 and 4 followed from fixed square-root comparison). This closes the logarithmic **growth-order** gap at p→1 with no assumptions on rank, normalized spectra, dimension, weights or vanishing deficits. A relative square-root regularization under a common block-diagonal Loewner majorant is controlled by a rank-one resolvent tangent bound and the relative power deficit. Agent 7 proves a new fidelity inequality for square-root increments, yielding relative Bures approximation coefficient 3/2 and hence the unrestricted coefficient 3. The sharp leading coefficient remains open; the controlled-spectrum coefficient 1 and sharp rank-one coefficient 2/3 are stronger restricted results. Independent review and novelty assessment pending.
 
+## Distinct real diagonal question
+
+[Hornich–Hlawka near 2](../hornich-hlawka-near-two/README.md): Agent 7's candidate complete disproof of Marinescu–Niculescu Problem 1 proves that real diagonal triples satisfy the constant-one inequality for a right neighborhood of p=2. This does not resolve the stronger sharp diagonal threshold or the noncommutative Schatten constants.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
