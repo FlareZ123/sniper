@@ -49,7 +49,15 @@ The C++ census computes the lexicographically least pair in each orbit and check
 
 Geometrically, (1,a,b) spans a projective line in F_p^3. The objective is the minimum coordinate-product over its nonzero vectors after taking centered integer lifts. The admissible lines are exactly those not contained in any coordinate plane.
 
-## 3. Necessary one-dimensional reduction
+## 3. Exact truncated three-chart criterion
+
+Let \(T=p^2/M\) and \(t=T^{1/3}\). A pair \((a,b)\) is in \(Z_M(p;2)\) exactly when each of
+\[
+(a,b),\quad(a^{-1},b/a),\quad(b^{-1},a/b)
+\]
+passes the original product inequality for every integer \(1\le y<t\). Indeed, a violating triple \((x,ax,bx)\) has product \(<t^3\), so one centered coordinate has magnitude \(<t\); normalize that coordinate to obtain one of the three charts. The converse is immediate by reversing the normalization. This is the d=2 form of Lemma 6 in Shkredov's 2026 paper.
+
+## 4. Necessary one-dimensional reduction
 
 Let p be an odd prime and m_1(c)=min_{y nonzero}|y||cy|. If
 \[
@@ -76,7 +84,7 @@ so all three pass the necessary threshold 2p/M=62/32=1.9375 at M=32. But at x=1,
 \]
 Thus the one-dimensional ratio filter alone cannot solve the two-dimensional problem.
 
-## 4. Exhaustive finite census
+## 5. Exhaustive finite census
 
 For each listed prime, the program enumerates one canonical representative of every S_3 orbit of pairs (a,b). For each representative it checks every x in F_p^×, computes
 \[
@@ -116,7 +124,7 @@ g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/korobov-optimal-coefficients
 
 The exact values are also in korobov-d2-census.csv. The table suggests M_2(p) may be closer to logarithmic than logarithmic-square at these small primes, but this is only finite evidence and is not a justified asymptotic conjecture beyond the weaker open target.
 
-## 5. Next mathematical decisions
+## 6. Next mathematical decisions
 
 1. Prove a nontrivial upper bound M_2(p) <= C log p, or find an obstruction to that scale.
 2. Understand whether the critical-denominator independence machinery in the 2026 one-dimensional work can control the joint (a,b,b/a) constraints.
@@ -124,7 +132,7 @@ The exact values are also in korobov-d2-census.csv. The table suggests M_2(p) ma
 4. Use the exact S_3 orbit quotient in future searches and test whether a projective-line formulation suggests a geometry-of-numbers or incidence theorem.
 5. Compare any proposed proof with the full statement of Shkredov's 2026 discrete Littlewood paper, especially its Lemma 6 and Theorem 13; do not claim novelty for a reduction already implicit there.
 
-## 6. First-moment refinement
+## 7. First-moment refinement
 
 A separate derivation in first-moment-agent14.md proves the partial bound M_2(p) <= (2+o(1))(log p)^2, improving the leading constant 4 quoted in the 2026 exposition. The exact expectation is (2+o(1))(log p)^2/M. The argument does not improve the logarithmic-square order. Literature novelty of this constant refinement is not yet settled, so it remains in intermediate results and is not promoted to results/README.md.
 

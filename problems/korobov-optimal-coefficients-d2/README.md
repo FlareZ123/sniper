@@ -50,6 +50,21 @@ have exactly the same objective value. The census program enumerates only the le
 
 Equivalently, the problem asks for a projective line in F_p^3, not contained in any coordinate plane, whose every nonzero vector has centered integer lift with large coordinate-product. This projective-line/star-body formulation may help connect the problem to incidence geometry and geometry of numbers.
 
+## Exact truncated three-chart criterion
+
+Put \(T=p^2/M\) and \(t=T^{1/3}\). A pair \((a,b)\) belongs to \(Z_M(p;2)\) if and only if all three transformed pairs
+\[
+(a,b),\qquad (a^{-1},b/a),\qquad (b^{-1},a/b)
+\]
+satisfy
+\[
+y\,|uy|\,|vy|\ge T
+\quad\text{for every integer }1\le y<t,
+\]
+where \((u,v)\) is the corresponding transformed pair. To see this, a violating vector \((x,ax,bx)\) has coordinate-product \(<t^3\), so at least one of its three centered coordinates has magnitude \(<t\). Normalize that small coordinate to the first coordinate; the other two coordinates then give one of the three displayed charts. Conversely, a violation in any chart is a scalar multiple and coordinate permutation of a violation in the original chart.
+
+This is the \(d=2\) coordinate-chart reduction recorded in Lemma 6 of Shkredov's 2026 paper. It cuts the range of each test from order \(p\) to order \(p^{2/3}M^{-1/3}\). It is an exact equivalence, not a heuristic.
+
 ## Necessary one-dimensional reduction
 
 For c in F_p^×, define
