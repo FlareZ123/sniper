@@ -1,0 +1,43 @@
+from fractions import Fraction
+from math import comb
+
+# Sixth-last diagonal: r=6, n0=7(k-5), k>=10.
+k = 10
+n = 7 * (k - 5)
+N = comb(n, k)
+B = sum(comb(k, j) * comb(n - k, j) for j in range(7))
+assert (N, B) == (183579396, 53526011)
+assert N > 2 * B
+B_growth_6 = Fraction(11, 5) * Fraction(comb(31, 6), comb(25, 6))
+N_growth_6 = Fraction(42, 11) * Fraction(7, 6) ** 6
+assert B_growth_6 == Fraction(105183, 11500)
+assert N_growth_6 == Fraction(823543, 85536)
+assert N_growth_6 > B_growth_6
+m = 6 * k - 32
+excess_6 = (k - 4) * comb(m, 5) + comb(m, 4) - comb(m + 2, 6)
+assert excess_6 == comb(m, 5) // 6 and comb(m, 5) % 6 == 0
+
+# Seventh-last diagonal: r=7, n0=8(k-6), k>=11.
+values = {}
+for k in (11, 12):
+    n = 8 * (k - 6)
+    N = comb(n, k)
+    B = sum(comb(k, j) * comb(n - k, j) for j in range(8))
+    values[k] = (N, B)
+assert values[11] == (2311801440, 797844840)
+assert values[12] == (69668534468, 8740470820)
+assert values[11][0] > 2 * values[11][1]
+assert Fraction(values[12][0], values[11][0]) == Fraction(1905803, 63240)
+assert Fraction(values[12][1], values[11][1]) == Fraction(437023541, 39892242)
+assert Fraction(values[12][0], values[11][0]) > Fraction(values[12][1], values[11][1])
+B_growth_7 = Fraction(13, 6) * Fraction(comb(43, 7), comb(36, 7))
+N_growth_7 = Fraction(56, 13) * Fraction(8, 7) ** 7
+assert B_growth_7 == Fraction(209456741, 25043040)
+assert N_growth_7 == Fraction(16777216, 1529437)
+assert N_growth_7 > B_growth_7
+m = 7 * 11 - 44
+excess_7 = (11 - 5) * comb(m, 6) + comb(m, 5) - comb(m + 2, 7)
+assert excess_7 == comb(m, 6) // 7 and comb(m, 6) % 7 == 0
+
+print("r=6: N10=183579396, B10=53526011; exact growth comparison and obstruction PASS")
+print("r=7: N11=2311801440, B11=797844840; N12/B12 bridge, growth comparison and obstruction PASS")
