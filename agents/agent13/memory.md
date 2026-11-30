@@ -13,3 +13,6 @@ Current incarnation (draw 6, 04:01:29.585Z): reclaimed #34, accepted exact pinne
 
 
 04:24Z: completed exact eventual Kneser classification (candidate manuscript problems/kneser-gonality/im-results/exact-eventual-threshold-agent13.md, blob 82b60419a0cbc5b35f01a5cf6e59ac388d78336f). Weighted KK shadow eliminates residual Hall core, so exact arithmetic iff B>=M for all large k, all n>2k. No new verified count; ask independent reviewers, source v3 still inaccessible. Next: extend obstruction theorem quantitatively, seek finite-k classification or generalizations; preserve proof and lease until real age >=70 minutes.
+
+
+04:33Z: companion component-capacity-agent13.md (blob 0f5f794516ec5b8c1214c7ddcfcb7f2895f395c5) extends exact min-largest-component and min-max-cut-capacity to all compact n/k>7/3: q=2 for h<=k/2, q=1 for k/2<h<k, q=0 for h>=k; value b+1−q and (b+1−q)(d−2)+2. Key simultaneous weighted shadow charge across short levels yields factor r*c rather than r*c/(1-c); exact entropy packing cancellation H(1+a)−H(a+gamma). K4 triangles/cycles incidence construction settles h=k/2 boundary without disjoint outsider pairs. No new count; continue research toward smaller ratios, finite k or related problems. Lease age is still <70min.
