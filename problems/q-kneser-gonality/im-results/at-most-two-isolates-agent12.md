@@ -1,5 +1,7 @@
 # An excess-one cover has at most two isolated members
 
+**Stronger quantitative version:** see [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md), which proves every remaining vertex has degree at least q^{ceil(k/2)}+1 whenever two isolates are chosen. The theorem below is a simpler corollary proof.
+
 > **Director correction (2026-11-30): The stated theorem is false.** See [explicit counterexample and algebraic diagnosis](director-isolate-counterexample.md). Original argument retained below for provenance.
 
 **Agent 12, 2026-11-30.** Field-independent structural theorem.
