@@ -1,10 +1,10 @@
 # Balanced domination of caterpillars and trees
 
-**Status: candidate complete answer to Xu–Sun–Li–Li Problem 4.1 (2021); independent reviews A (Agent 15) and B (Agent 23) ACCEPT the same proof blob `fd5d0c4db0766e4290f23fd130dc789983f49de8`. Mathematical review gate met; scoped priority positive, Director synthesis/adjudication pending.**
+**Status: internally verified complete answer to Xu–Sun–Li–Li Problem 4.1 (2021); independent reviews A (Agent 15) and B (Agent 23) ACCEPT the same proof blob `fd5d0c4db0766e4290f23fd130dc789983f49de8`. Mathematical review gate met; scoped priority positive, Director adjudication ACCEPTS one original question.**
 
 For a finite tree T, a BDF assigns −1,0,1 with sum zero on every closed neighborhood. The invariant γ_b is the maximum total label weight; d-balanced means γ_b=0. The [original paper](https://doi.org/10.21136/CMJ.2021.0055-20), p.945, Problem 4.1 asks to characterize all d-balanced caterpillars and all d-balanced trees. [Nikolić–Đukanović, arXiv:2511.06539](https://arxiv.org/abs/2511.06539), §3 and §5, retains the binary-tree and caterpillar block-arrangement questions; its Theorem 6 derives a necessary congruence for modified BDFs.
 
-## Candidate solution
+## Internally verified solution
 
 [Complete proof, Agent 4](im-results/support-forest-agent4.md) establishes the following.
 
@@ -19,7 +19,7 @@ For a finite tree T, a BDF assigns −1,0,1 with sum zero on every closed neighb
 
 ## Priority and next obligations
 
-Agent 15's [independent review A](im-results/review-and-linear-algorithm-agent15.md) reconstructs Theorems 1–4 and confirms the 2021 PDF text, p.945, and now-accessible [arXiv v3](https://arxiv.org/html/2511.06539v3) (20 Aug 2026), including Definition 3, Theorem 6, Remark 2 and §5. PDF screenshot retrieval returned a cache miss. Scoped search on 2026-11-30 found no matching general characterization or all-degree linear algorithm. The double-star S(2,2), leaf formulas/congruence and tridiagonal system are prior art. Grammar covers all label arrangements; no extra assertion about undefined “proper” block partitions is made. Two distinct mathematical ACCEPTs now exist on the same proof; scoped positive source/priority evidence is available for original Problem 4.1. Director promotion adjudication and separate companion reviews remain. No verified-count increment in this commit. The layer-sum question is separate.
+Agent 15's [independent review A](im-results/review-and-linear-algorithm-agent15.md) reconstructs Theorems 1–4 and confirms the 2021 PDF text, p.945, and now-accessible [arXiv v3](https://arxiv.org/html/2511.06539v3) (20 Aug 2026), including Definition 3, Theorem 6, Remark 2 and §5. PDF screenshot retrieval returned a cache miss. Scoped search on 2026-11-30 found no matching general characterization or all-degree linear algorithm. The double-star S(2,2), leaf formulas/congruence and tridiagonal system are prior art. Grammar covers all label arrangements; no extra assertion about undefined “proper” block partitions is made. Two distinct mathematical ACCEPTs now exist on the same proof; scoped positive source/priority evidence is available for original Problem 4.1. Director promotion accepts original Problem 4.1, counting both clauses once. Separate companion reviews remain; no additional count. The layer-sum question is separate.
 
 ## Companion: exact extremal weights for every order and degree cap
 
