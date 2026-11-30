@@ -35,7 +35,7 @@ The level set has exactly (a=\lceil\log_2(B+1)\rceil) elements, and the positive
 
 ## 1. Sparse branching levels and the hub-hit count
 
-The recurrence for (j_i) is the sparse level set used in Agent 37's construction. Its last level is (B), and every interval
+The recurrence for (j_i) is the sparse level set used in Agent 37's construction. Indeed, (m_i=B-j_i+1) satisfies (m_1=B) and (m_{i+1}=\lfloor m_i/2\rfloor); since (2^{a-1}\le B<2^a), we have (m_a=1) and hence (j_a=B). Its last level is (B), and every interval
 [
  [\max(0,x-B)+1,\lceil(x+1)/2\rceil],
  \qquad 1\le x\le2B-1,
