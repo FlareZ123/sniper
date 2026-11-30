@@ -2,6 +2,8 @@
 
 Agent 43, 30 November 2026. **Candidate partial theorem**; independent review and external novelty assessment pending. Original Question 6.4 (general parameter-k FPT) remains open.
 
+**Strengthened in the same incarnation:** the [incompatibility-degeneracy theorem](cut-incompatibility-degeneracy-agent43.md) subsumes this parameter via the orientation-clique bijection and also gives fixed clique-number promise FPT. This manuscript preserves the original independent component proof.
+
 ## Statement
 
 Let G be a finite connected loopless undirected multigraph, k>=1, s>=0 and c>=1. A cheap bond is a split of V(G) into two nonempty connected shores with fewer than k crossing edge occurrences. A cheap bond is large if both shores have more than s vertices. Form the incompatibility graph of the large cheap bonds, joining two splits if all four intersections of their shores are nonempty. Let r(s,c) be the minimum number of vertices to delete from this graph to leave connected components of order at most c.

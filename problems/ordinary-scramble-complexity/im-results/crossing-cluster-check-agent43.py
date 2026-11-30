@@ -59,6 +59,41 @@ def clustered(splits, full):
     return out
 
 
+def clique_orientations(splits, full):
+    m = len(splits)
+    adj = [{j for j in range(m) if j != i and crossing(splits[i],splits[j],full)} for i in range(m)]
+    alive = set(range(m))
+    order = []
+    d = 0
+    while alive:
+        i = min(alive,key=lambda j:(len(adj[j]&alive),j))
+        d = max(d,len(adj[i]&alive))
+        order.append(i)
+        alive.remove(i)
+    out = set()
+    count = 0
+    def emit(clique):
+        nonlocal count
+        count += 1
+        a = tuple(s if any(splits[i]&~s==0 for i in clique) else full^s for s in splits)
+        assert a not in out
+        out.add(a)
+        assert all(t&u for t,u in combinations(a,2))
+    def expand(clique, candidates):
+        emit(clique)
+        while candidates:
+            i = candidates.pop(0)
+            expand(clique+[i],[j for j in candidates if j in adj[i]])
+    emit([])
+    for pos,i in enumerate(order):
+        forward = [j for j in order[pos+1:] if j in adj[i]]
+        assert len(forward)<=d
+        expand([i],forward)
+    assert count <= 1+m*(1<<d)
+    assert m <= (d+1)*max(0,2*full.bit_count()-3)
+    return out,d
+
+
 def minimal(a):
     return tuple(t for t in a if not any(u != t and u & ~t == 0 for u in a))
 
@@ -92,12 +127,13 @@ def check(n, edges, rng):
                 rest = [s for s in large if s not in exceptional]
                 c = max((len(g) for g in clusters(rest,full)),default=1)
                 orientations = clustered(rest,full)
-                assert orientations == brute(rest,full)
+                clique_set,d = clique_orientations(rest,full)
+                assert orientations == brute(rest,full) == clique_set
                 assert len(orientations) <= 1+len(rest)*(1<<(c-1))
                 result = False
                 for a in orientations:
                     ma = minimal(a)
-                    assert all(sum(not(t>>v&1) for t in ma)<=c for v in range(n))
+                    assert all(sum(not(t>>v&1) for t in ma)<=min(c,d+1) for v in range(n))
                     for extra in brute(small+exceptional,full):
                         assert feasible(a+extra,full,adj,k) == feasible(ma+extra,full,adj,k)
                         if feasible(ma+extra,full,adj,k):
@@ -125,6 +161,15 @@ def main():
         if x[0]:
             graphs += 1
             totals = [a+b for a,b in zip(totals,x)]
+    for _ in range(1000):
+        n = rng.randrange(3,9)
+        full = (1<<n)-1
+        splits = rng.sample(list(range(2,full,2)),rng.randrange(1,min(11,(1<<(n-1))-1)+1))
+        a,d = clique_orientations(splits,full)
+        assert a == brute(splits,full)
+        for o in a:
+            assert all(sum(not(t>>v&1) for t in minimal(o))<=d+1 for v in range(n))
+    print('PASS 1000 arbitrary split systems')
     print(f'PASS graphs={graphs} threshold_decisions={totals[0]} cluster_profiles={totals[1]} YES={totals[2]} NO={totals[0]-totals[2]}')
 
 
