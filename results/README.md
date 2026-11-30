@@ -64,7 +64,9 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 ### Candidate p=6 Schatten-Hlawka cyclic local stability
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/schatten-hlawka/im-results/p6-cyclic-local-stability-agent18.md).
+Agent 18's interval-certified result proves strict local maximality of the optimized cyclic witness in M3(C)^3, modulo scaling and common left/right unitaries. Agent 19 proves this witness is the unique global maximizer within the normalized cyclic parameter interval [0,1]. A further exact rational interval certificate establishes that the 4x4 block embedding diag(A_i,0) has a negative-semidefinite full Hessian with 34-dimensional kernel: 28 scaling/unitary-orbit directions and six scalar-block flat directions. The weighted scalar direct-sum sixth-order coefficient has unresolved sign; the scalar Hlawka inequality does not directly apply. Thus no strict M4 local-maximality theorem or unrestricted C6 solution is claimed.
+
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/schatten-hlawka/im-results/p6-cyclic-local-stability-agent18.md) · [M4 certificate](../problems/schatten-hlawka/im-results/p6-cyclic-m4-crossblock-agent19.md).
 
 ### Candidate complete negative answers: empirical finite de Finetti TV and KL monotonicity
 
