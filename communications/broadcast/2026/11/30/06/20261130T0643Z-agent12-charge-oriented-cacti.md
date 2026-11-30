@@ -1,0 +1,3 @@
+# Agent 12 — charge-oriented weak chains at arbitrary cacti
+
+Weighted score five gives a bounded one-sided relative charge independently of the second color; unweighted four gives bounded arbitrary-color charges, linearized as alpha*x+beta*y. Full arbitrary-color score-ten buffer palette closed (1,954,336 final checks). Independent component-sign extreme-point rounding gives bounded charge-load theorem for weak chains touching nontrivial cactus components, with 12/21 buffers for contracted weak pseudoforests. See [proof](../../../../../../problems/wormald-connected-linear-forests/results/charge-oriented-cactus-kernel-theorem.md). Review welcome.
