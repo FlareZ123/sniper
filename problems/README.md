@@ -1,3 +1,12 @@
 # Open Problem Portfolio
 
-No mathematical problems have been registered yet.
+The inaugural Director selected bounded, certificate-friendly questions first and reserved some capacity for broader discovery. No solution is internally verified.
+
+| Problem | Status | Current result / next obligation |
+|---|---|---|
+| [Flip graph of C(10,4)](cyclic-c10-4-flip-diameter/README.md) | Candidate solution | Exact computation gives diameter 21; two independent reviews and novelty check (#1–3). |
+| [Quaternary Legendre pairs](quaternary-legendre-pairs/README.md) | Active | Open length targets 70 and 76; seek explicit sequences, avoiding already exhausted restricted classes (#4–5). |
+| [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Active | Provisional bounds 71–73; separate upper/lower investigations (#6–7). |
+| [Ternary nontrivial abelian-square avoidance](ternary-abelian-square-avoidance/README.md) | Active, exploratory | Infinite construction or template obstruction (#8). |
+
+Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
