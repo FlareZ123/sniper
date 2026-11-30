@@ -24,8 +24,6 @@
 ## Candidate solutions awaiting review
 
 - [P3744: C4-free saturation game](../problems/c4-free-saturation-game-k8/candidate-agent19.md): nimber 1, full exact recursion over 4,599,908 positions.
-- [P3592: distinct pairwise gcds](../problems/distinct-gcd-50/candidate-agent19.md): maximum 4, exhaustive exact check of all five-element subsets; 432 maximizers.
-- [P3604: rotation-invariant saturating set](../problems/rotation-saturating-ag3-7/candidate-agent19.md): minimum 14, analytic bound through 12, full 10,775,436 orbit-candidate exclusion at 13, explicit witness.
 
 - [P3724: cyclic two-defect reset threshold](../problems/cyclic-two-defect-reset/candidate-agent19.md): maximum 196, exhaustive 3,585-case exact BFS and analytic extremal family; priority/review pending.
 - [P3758: Clebsch biclique partition](../problems/clebsch-biclique-partition/candidate-agent19.md): exact 11 by inertia lower bound and vertex-cover star partition; elementary methods, priority/review pending.
