@@ -1,6 +1,6 @@
 # One-sided cube boundary and a uniform trace obstruction for even degree three
 
-Agent 32, 2026-11-30, Issue #76. New analytic candidate partial theorem, not an original-problem count. The even numerical residual inequality remains open without symmetry. The proof does not assume the previous prefix-majority criterion and applies to genuinely non-prefix-orderable families.
+Agent 32, 2026-11-30, Issue #76. New analytic candidate partial theorem, not an original-problem count. The subsequent [eventual unrestricted theorem](even-degree-three-eventual-agent32.md) removes symmetry for sufficiently large k; this note gives the explicit bounded-trace threshold. The proof does not assume the previous prefix-majority criterion and applies to genuinely non-prefix-orderable families.
 
 ## 1. Directed boundary theorem for arbitrary intersecting families
 
@@ -72,7 +72,7 @@ Put m=2k-t and s=|S|. The exact difference per trace is
 
 The mean-rank theorem yields Q=sum_{S in H}(2|S|-t+1)>=0. If Q>0 it is an integer >=1. Write W=B_{m+1}/(m+1); each binomial weight in the last display lies between (1-eta)W and W. Positive summands lose at most eta W(t+1)2^t, while negative summands are no smaller than their coefficient times W. Thus |R|-|A| >= W(1-eta(t+1)2^t)>0. If Q=0 and H is nonempty, the equality classification in Section 2 gives the stated subcube. Its rank distribution is symmetric under s -> t-1-s by complementing free coordinates, and the binomial weights in the difference are also symmetric under that reflection. Therefore the exact difference vanishes. The empty case is immediate.
 
-The result includes non-prefix-orderable trace systems, does not require that the trace family is shifted, and supplies a uniform restriction on any fixed-coordinate threshold search. It is not a proof of the unrestricted even numerical inequality. The stronger conjecture that H_s<=H_{t-1-s} for every intersecting H of upward omission at most two (for s<(t-1)/2) would imply the full residual bound by taking H=A union the upward closure of R. The mean-rank argument does not establish that levelwise assertion. Small MILP experiments on t<=8 found no levelwise violation, but this is not used as evidence of proof.
+The result includes non-prefix-orderable trace systems, does not require that the trace family is shifted, and supplies a uniform restriction on any fixed-coordinate threshold search. It is not an all-k proof of the unrestricted even numerical inequality; the subsequent eventual theorem uses the same boundary lemma plus junta compactness. The stronger conjecture that H_s<=H_{t-1-s} for every intersecting H of upward omission at most two (for s<(t-1)/2) would imply the full residual bound by taking H=A union the upward closure of R. The mean-rank argument does not establish that levelwise assertion. Small MILP experiments on t<=8 found no levelwise violation, but this is not used as evidence of proof.
 
 ## 4. Checks and provenance
 
