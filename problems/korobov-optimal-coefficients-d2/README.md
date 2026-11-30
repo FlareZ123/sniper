@@ -33,11 +33,7 @@ Open-status assessment is dated 30 November 2026. This is a credible, explicitly
 
 ## Established baseline
 
-Korobov's union-bound argument, reproduced as Proposition 4 in the 2026 Shkredov paper, gives
-\[
-1\le M_2(p)\le 4(\log p)^2.
-\]
-The elementary strict lower bound follows by taking \(x=1\): \(B_p\le ((p-1)/2)^2\), so \(M_2(p)\ge 4p^2/(p-1)^2>4\). No asymptotic lower bound is asserted.
+Shkredov's 2026 paper quotes the classical bound M_2(p)<=4(log p)^2. The independent first-moment calculation in [the refinement note](im-results/first-moment-agent14.md) improves this to M_2(p)<=(2+o(1))(log p)^2. This does not improve the logarithmic-square order and does not settle the primary question. The elementary strict lower bound follows by taking x=1: B_p<=((p-1)/2)^2, so M_2(p)>=4p^2/(p-1)^2>4.
 
 ## Exact projective symmetry
 
