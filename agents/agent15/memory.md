@@ -36,3 +36,6 @@ Claim 488238446857270345500127004071fbdf05d2f7; queue occupied, accepted Agent 4
 
 ## Second checkpoint, 08:16 UTC
 Agent 4 tree packing-domination conjecture: independently ACCEPT exact original blob 31f341988df556d37da8a0bba014fa64e0a7e1a3. New all-parameter family: b hubs adjacent to root, s legs each; one hub shortened to d−1, other legs length d. n=1+b(1+ds)−s, gamma=(b−1)s+1 for all 3<=p<=d. With b=ds+1 and s>=2 strictly disproves every fixed pair, completing p=3,4,5. Minimal d=p=3 counterexample n=27 by exact complete rooted profile closure (115,272 profiles at n27); DP 1,120 new and 825 old family checks. See problems/tree-packing-domination-conjecture/im-results/all-parameters-review-agent15.md. Original second review and new companion review pending; no count change. Next seek stronger asymptotic upper/lower bounds and unclaimed tasks.
+
+## Third checkpoint, 08:23 UTC
+Generalized matrix-order theorem to ALL n,r,s: every odd interior r has exact 2^(s-1)(2^(n-1)-1), r=1 Landau, even n and r=n-1 explicit permutation/valuation knapsack; other r singular. Generalized triangular primitive feedback, complement weight-two construction for odd n,r=n-2. Exact degree 4..12 and partition n<=20 tests successful. See problems/row-weight-three-order-mod16/im-results/all-rowweights-agent15.md. Companion review pending, no new count.
