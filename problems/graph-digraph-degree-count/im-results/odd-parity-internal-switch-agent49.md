@@ -161,6 +161,14 @@ Absence of Type I, applied to any C arc r->s and the H arc x->y, says r->y or x-
 
 All cases contradict the assumption that neither switch exists. This proves the two-switch dichotomy, subject to independent review of the case analysis.
 
+### Polynomial inverse-fiber bound for this repair stage
+
+Once the dichotomy is accepted, fix an ordering of all possible switches and send each odd/odd digraph to the result of its first valid switch. This defines a deterministic degree-preserving map into the even/even internal-count class. Every preimage of a fixed output is obtained by reversing either a Type I switch (choose two cross arcs in the output) or a Type II switch (choose one C-internal and one H-internal arc in the output). There are at most
+\[
+2|C|(|C|-1)|H|(|H|-1)\le 2|C|^2|H|^2
+\]
+such reverse choices. Hence the canonical parity-repair map has fibers of size at most (2|C|^2|H|^2), a polynomial loss. This controls only the parity-repair stage; it does not yet include Agent 17's subsequent core-margin repair or the H-side graphicality and global counting steps.
+
 ## Consequence and remaining scope
 
 The dichotomy is a candidate proved lemma for the degree-two core parity boundary. Either switch changes m_C and m_H to even while preserving all vertex degrees. It does **not** by itself prove the global polynomial-loss strengthening: one still needs the inverse-fiber bound for selecting the switch, the subsequent core-margin repair, H-side graphicality, and the complete comparison with G(d)^2. The original Issue #116 therefore remains open.
