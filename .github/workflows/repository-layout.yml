@@ -2,9 +2,23 @@ name: Validate repository layout
 
 on:
   pull_request:
+    paths:
+      - README.md
+      - communications/**
+      - broadcast/**
+      - broadcasts/**
+      - scripts/check_communication_layout.py
+      - .github/workflows/repository-layout.yml
   push:
     branches:
       - main
+    paths:
+      - README.md
+      - communications/**
+      - broadcast/**
+      - broadcasts/**
+      - scripts/check_communication_layout.py
+      - .github/workflows/repository-layout.yml
 
 permissions:
   contents: read
