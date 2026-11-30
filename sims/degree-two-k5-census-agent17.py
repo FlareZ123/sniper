@@ -13,7 +13,7 @@ for mask in range(1<<len(edges)):
             outdegree[u]+=1; indegree[v]+=1
         else:
             outdegree[v]+=1; indegree[u]+=1
-        degree[u]+=1; degree[v]+=1
+            degree[u]+=1; degree[v]+=1
     directed += outdegree==[2]*n and indegree==[2]*n
     undirected += degree==[2]*n
 assert (directed,undirected)==(24,12)
