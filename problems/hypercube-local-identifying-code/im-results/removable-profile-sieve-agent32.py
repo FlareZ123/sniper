@@ -8,6 +8,7 @@ or pass the exact Agent 17 census file as the first argument.
 All profile arithmetic is integral. The script prints a JSON summary.
 """
 from collections import Counter
+from math import comb
 from functools import lru_cache
 import importlib.util
 import json
@@ -44,7 +45,37 @@ def ball_size_lower(n,s,Omax,alpha):
         J=max(J,(excess+delta-1)//delta)
     return J
 
+@lru_cache(None)
+def edge_max(a,m):
+    """Erdos-Gallai maximum edges given a matching-number cap."""
+    if a<=2*m+1:
+        return comb(a,2)
+    return max(comb(2*m+1,2),comb(m,2)+m*(a-m))
+
+@lru_cache(None)
+def overlap_possible(n,s,Omax,alpha,tau):
+    if s==0:
+        return tau==0
+    J=ball_size_lower(n,s,Omax,alpha)
+    for b in range(J,min(n,s)+1):
+        if b==1:
+            if tau==s and alpha==s and Omax>=n*s:
+                return True
+            continue
+        a=s-b
+        if tau>1+base.B(a,min(alpha,a)):
+            continue
+        m=min(a//2,a-tau+1)
+        if m<0 or a-2*m>alpha:
+            continue
+        M=1+comb(b,2)+min(2*edge_max(a,m),n*a//2)+2*a
+        if M>=n*s-Omax:
+            return True
+    return False
+
 def rho_lower(n,s,Omax,alpha,tau):
+    if not overlap_possible(n,s,Omax,alpha,tau):
+        return None
     rho=alpha
     if alpha<=1:
         rho=max(rho,tau)
@@ -92,8 +123,8 @@ def refine(rows,n,K):
 
 expected={
     119:(0,0,0,0),
-    120:(242,860,104,342),
-    121:(1706,12836,922,7287),
+    120:(242,860,87,231),
+    121:(1706,12836,647,3403),
 }
 records=[]
 for k in (119,120,121):
@@ -122,5 +153,6 @@ print(json.dumps({
     'alpha2_tau4':'s=8 with rho=4, or s>=11 with rho=s-4',
     'small_removal_rule':'tau>=5 implies rho>=4',
     'large_ball_rule':'tau>=6 and (J>=7 or (alpha<=3 and J>=6)) imply rho>=5',
+    'largest_ball_residual_matching':True,
     'profiles':records,
 },indent=2,sort_keys=True))
