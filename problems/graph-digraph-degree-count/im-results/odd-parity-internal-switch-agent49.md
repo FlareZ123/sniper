@@ -121,23 +121,21 @@ If a!=b, absence of Type II applied to u->a and b->v forces b->a. But then the C
 
 If a=b, every H-internal arc must either end at a or start at a: for any active C arc u->v, Type I would otherwise be available, since u's only cross out-neighbor and v's only cross in-neighbor are both a. For z in H\{a}, suppose exactly one of a->z,z->a is present. If a->z is present alone, balance at z forces some cross arc z->w with w in C. Such w cannot be active, since every active C vertex receives its unique cross in-arc from a. Pair this z->w with any active C arc u->a: the Type II additions u->w and z->a are both absent. The case z->a present alone is symmetric, using a cross arc w->z and an active arc a->v. Hence every H edge incident to a occurs in a reciprocal pair, so m_H is even, contradiction.
 
-### Step 3: Exactly one exceptional vertex exists
+### Step 3: Exactly one exceptional vertex exists — unresolved
 
 Suppose b is the unique H vertex with H-internal outdegree at least two, and no H vertex has H-internal indegree at least two. For every C arc u->v, the branching bound gives b->v.
 
-Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (it already has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. As in Step 2, the C-internal digraph is a union of directed cycles. Since m_C is odd, |T|>=3. Each t in T has a unique C-internal out-neighbor and a unique cross out-neighbor z_t in H.
+Let T be the set of heads of C-internal arcs. Each v in T has q(v)=1 (it already has an internal in-arc and d_v<=2), and then p(v)=1 by even cross degree; hence c^-(v)=c^+(v)=1. The C-internal digraph is a union of directed cycles: every vertex in T has one in- and one out-arc, and a path entering such a cycle from outside would give its entry vertex a second internal in-arc. Since m_C is odd, |T|>=3.
 
-First, there is no H-internal arc x->y with x!=b and y!=b. For any C arc t->v with t,v in T, x->v is absent because v's unique cross in-neighbor is b. Absence of Type I therefore forces t->y for every t in T. Choose v in T other than the unique C-outneighbor of t. Absence of Type II for t->y and b->v forces b->y. Then y has two distinct H-in-neighbors x and b, contradicting the bound h_H^-(y)<=1.
+Balance at b gives
+\[
+|\{u\in C:u\to b\}|-|\{u\in C:b\to u\}|
+=h_H^+(b)-h_H^-(b)\ge1.
+\]
+So there is a C->H arc u->b for which b->u is absent. This is a useful restriction, but it does not yet yield a switch. In particular, if y->u is a cross in-arc to u, one cannot apply Type II to u->b and y->u: that would create the forbidden loop u->u. Nor does y->u imply y->v for v in T. The attempted arguments that forced y->b from such pairs were invalid and have been withdrawn.
 
-Thus every H-internal arc starts at b or ends at b, and at most one H arc enters b. Let x be its H-in-neighbor if it exists. Since b has at least two H-outneighbors, choose y with b->y and y!=x. There is no H-internal out-arc from y: an arc y->b would make y a second H-in-neighbor of b, and an arc y->z with z!=b was just ruled out. Balance at y therefore forces a cross arc y->w for some w in C.
+The symmetric case with exactly one H-internal high-indegree vertex is likewise unresolved. This is now the principal proof obligation for the dichotomy. The both-exceptional case (Step 2) and the no-exceptional case (Step 4) remain valid partial reductions, but they do not cover this case.
 
-Choose t in T with t!=w and t->w absent. Such a t exists because |T|>=3 and w has internal C-indegree at most one. Let z_t be t's unique cross out-neighbor.
-- If z_t!=b, choose v in T distinct from t and from its unique C-outneighbor. Type II applied to t->z_t and b->v forces b->z_t. Since t!=w and t->w is absent, Type II applied to t->z_t and y->w would force y->z_t. But b->z_t is already present, and y!=b, so y->z_t would give z_t two H-in-neighbors, impossible.
-- If z_t=b, Type II applied to t->b and y->w would force y->b, impossible because x is the unique H-in-neighbor of b and y!=x.
-
-This contradiction rules out the chosen cross arc y->w, while balance at y required such an arc.
-
-The case of exactly one H-internal high-indegree vertex follows by transposing all arcs. Together with Steps 2 and 4, this closes the case split for the candidate dichotomy proof.
 ### Step 4: Neither exceptional vertex exists
 
 Now every H vertex has H-internal indegree and outdegree at most one. Its H-internal components are directed paths and directed cycles.
