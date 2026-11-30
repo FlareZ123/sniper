@@ -83,6 +83,11 @@ Adding edges to G to obtain two spanning cliques is equivalent to deleting edges
 
 Thus the q² abstract bound cannot be lowered, even for independence number two. This does not imply q² is optimal in Question 21 itself: the balanced C_5 blowup has ordinary extremal edge excess of order a² already. For example, with t=1 its excess over the balanced two-clique minimum is floor(5a²/4). The exact relationship between completion cost and the original (n,k,t,r) edge excess, particularly whether f(q)=q suffices, is a separate question.
 
+
+### Linear bound in substantial parameter regimes
+
+The [large-clique refinement](im-results/linear-large-clique-agent35.md) proves the stronger bound f(q)=q for all independence numbers when k<=2t-2, and for all parameters when r<=2. The proof complements G, obtains a large independent set from the classical vertex-cover obstruction, and extends Füredi's coloring of the neighborhood of a maximum-cross-degree vertex while charging every additional monochromatic edge to missing cross edges. The ordinary Turán regime k>r(t-1) also has the known linear bound. The intermediate constrained regime r>=3, 2t-1<=k<=r(t-1) is the remaining frontier for the all-parameter linear question. Independent review pending.
+
 ## 4. Scope and novelty
 
 The conclusion is a spanning clique-union subgraph; existing inter-clique edges can remain. We do not claim that deleting all those edges is cheap, or that the resulting union alone still satisfies the original local clique condition. Finding a maximum independent set or a maximal independent partial transversal may be computationally expensive; no polynomial-time claim is made.
