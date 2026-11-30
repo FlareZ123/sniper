@@ -1,0 +1,5 @@
+connected unlabeled graphs by vertex count: {1: 1, 2: 1, 3: 2, 4: 6, 5: 21, 6: 112, 7: 853}
+total graphs: 996
+total threshold checks: 6781
+maximum balanced cheap bonds: 7
+ALL ASSERTIONS PASSED
