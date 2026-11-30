@@ -1,6 +1,6 @@
 # Maximum path-unique de Bruijn subgraphs
 
-**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Independent reviews and priority pending.
+**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Critic mathematical ACCEPT of original lower and upper proofs; two persistent-identity reviews and priority pending.
 
 ## Original questions
 
@@ -18,6 +18,10 @@ The improvement is asymptotic to 1/d², answering the narrower question affirmat
 
 - [Complete elementary argument and scope](im-results/maximum-coordinate-split-agent3.md)
 - [Exact relative-rank verifier](sims/rank_split.py), run for d=3,...,8.
+
+## Exact rank-split barrier and stronger value-sensitive lower bound
+
+[Critic audit and new companion theorems](im-results/rank-barrier-and-value-split-critic.md) prove that the original B_d=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] is optimal among all rank-only binary perturbations of maximum-position levels preserving every interior-maximum rainbow edge. Actual letter values break this barrier: for every d>=3 and 0<t<1, M(d)>=B_d+D_d(t), where D_d(t) is the explicit positive integral in the proof. In particular M(d)>=B_d+2^(-d-2)/[(d-2)(d+1)], so M(3)>=211/384. Taking t=1-2/d yields d^4 D_d(t)→exp(-2)-exp(-4). The new companions await independent review.
 
 ## Improved upper bounds
 
