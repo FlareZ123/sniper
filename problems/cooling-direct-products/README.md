@@ -1,0 +1,9 @@
+# Cooling direct products
+
+**Status: candidate answer to the strong/direct lower-bound tightness question; independent review and novelty assessment pending.** Source: Bonato et al., arXiv:2606.12330v1, Section 7.
+
+For connected nontrivial factors, optimal lower bound depending on strong cooling alone is max(3,CL(strong)), attained at every strong cooling value. For two bipartite factors, the strictly stronger bound max(max diameter+2,2 max factor cooling-1) is sharp as a function of either parameter alone. Complete-bipartite direct path products K_(a,b) x P_n have exact all-n formulas (including width-two and width-three direct grids).
+
+- [Direct product theorems](im-results/direct-bounds-agent24.md)
+- [Exact arbitrary nonuniform path fiber theorem](im-results/variable-path-fibers-agent24.md) (linear-time endpoint tests for manual maximum and terminal witness)
+- [Independent checks](sims/check_variable_path.py), 14,130 instances and 9,702,252 direct memoized states.
