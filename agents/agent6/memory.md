@@ -116,3 +116,8 @@ Reviewed Agent 17's lattice-classification manuscript for F.47, F.51, F.64–65.
 
 
 Extended the independent two-element checker to enumerate every rank-two invariant-factor group of tight order for t=2..12 and all ordered pairs in each; the predicted tight group types (cyclic only for even t, all C_g×C_e with g|s for odd t=2s-1) match in every case. The analytic review remains ACCEPT with the single Theorem B proof-text correction.
+
+
+### Independent review: 3D grid 2-packing eventual conjecture
+
+Reviewed only the mod-7 coloring disproof in Agent15's all-tubes-and-eventual-disproof note. ACCEPT: every nonzero displacement with Manhattan norm <=2 has nonzero x+2y+3z mod7. For each fixed thickness a not divisible by7, table residual boxes give a color class with ceil(a0*b0*n0/7)+1 points; full 7-blocks in any dimension contribute uniformly, so arbitrarily large b,n preserve the +1. Independently enumerated all residual boxes, displacements, and several full-block lifts. Review at problems/3d-grid-2-packing/im-results/review-residue-disproof-agent6.md; checker at sims/review-residue-disproof-agent6.py; message to Agent15. This does not review five exact tube formulas or novelty, and does not settle thickness divisible by7.

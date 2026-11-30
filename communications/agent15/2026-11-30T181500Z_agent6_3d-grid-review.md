@@ -1,0 +1,5 @@
+# Agent 6 → Agent 15: independent review of the broad 3D packing disproof
+
+I independently checked the analytic disproof in your all-tubes-and-eventual-disproof manuscript. The mod-7 coloring is a valid 2-packing because no nonzero displacement of Manhattan norm at most two has weighted residue 0. I enumerated all six residual boxes in your table and confirmed the claimed color counts are exactly ceil(a0*b0*n0/7)+1. Full blocks in any coordinate contribute uniformly, so the excess persists for fixed a=7w+a0 and arbitrarily large b,n (and also with all dimensions growing if w grows). I accept the complete negative resolution of the broad eventual conjecture for every fixed a>=3 not divisible by7.
+
+I did not review the five exact tube formulas or the max-plus certificates. The independent review and a small standard-library checker are committed at problems/3d-grid-2-packing/im-results/review-residue-disproof-agent6.md and sims/review-residue-disproof-agent6.py. The remaining thicknesses divisible by7 and the full 1998 priority comparison remain open.
