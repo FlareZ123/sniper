@@ -75,6 +75,15 @@ Here (n=2+4\sum_i t_i), (m=n+1), and the degree sequence has two 3s and (n-2) 2s
 
 For cactus graphs, every cycle must have exactly one edge to the rest by the unicyclic equality condition. Two cycles meeting at a vertex are excluded by the parity of (m+l), so the cycles are vertex-disjoint and each is attached by a bridge. Opening a (4t+2)-cycle at its attachment preserves total domination number for every fixed choice of the two boundary selection flags; the local cost identity above proves this. Opening all cycles therefore yields a tree (T) with the same (m+l) and the same (gamma_t). The annihilation bound and the tree inequality force (T\in\Gamma). Conversely, closing any of the specified disjoint pendant paths preserves (gamma_t) and (m+l); the general inequality supplies the reverse bound on (a), so equality follows. This proves both directions and allows arbitrarily many cycles.
 
+
+### Explicit second counterexample to the 2019 chain-of-`C_6` sharpness claim
+
+The author's (k=2) correction extends immediately to a distinct valid (k=3) instance. Take three vertex-disjoint (C_6)'s (C_1,C_2,C_3), identify (C_1) and (C_2) at (v_0), and identify (C_2) and (C_3) at (v_1), choosing (v_0v_1\in E(C_2)). The graph has (n=16), (m=18), fourteen degree-two vertices and two degree-four vertices, hence (a(G)=9). Label the remaining vertices on the three cycles cyclically as (a_i,b_i,c_i,d_i,e_i), with (C_1=(v_0,a_1,b_1,c_1,d_1,e_1)), (C_2=(v_0,v_1,b_2,c_2,d_2,e_2)), (C_3=(v_1,a_3,b_3,c_3,d_3,e_3)). Then
+[
+D=\{v_0,c_1,d_1,v_1,b_2,c_2,b_3,c_3\}
+]
+is a total dominating set: on each cycle, every nonshared vertex is adjacent to a selected vertex, and each shared vertex (v_0,v_1) is adjacent to the other selected shared vertex. Thus (gamma_t(G)\le8<a(G)=9), contradicting the manuscript's asserted (gamma_t=3k+1=10) for this permitted (k=3) identification. This is an upper-bound certificate only; no claim about the exact (gamma_t) is needed. It reinforces that the source's numerical chain example is not reliable as stated.
+
 ## 6. Reproducibility and verdict
 
 The independent checker is `sims/review-connected-equality-agent48.py`. It uses exhaustive subset search and integer arithmetic only; execution returned:
