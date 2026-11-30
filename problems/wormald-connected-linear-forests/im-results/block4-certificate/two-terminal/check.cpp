@@ -82,6 +82,19 @@ bool ring(const Bits&a){
   if(eq)return true;
  }return false;
 }
+bool variableunit(const Bits&a){
+ for(int j=0;j<W;j++)for(uint64_t x=a[j];x;x&=x-1){
+  auto p=ps[64*j+__builtin_ctzll(x)];if(!p[2])continue;
+  int e[4],t=0,sum=0;
+  for(int h=0;h<4;h++){
+   e[h]=p[3+h]-(1+sg(p[0]))*((h==1?2:0)-(h==3?1:0))+(h==p[1]-1)+sg(p[0])*(h==p[2]-1);
+   sum+=(h+2)*e[h];t+=e[h];
+  }
+  assert(sum==0);int b=-e[3]-t,g=b-e[2];
+  if(abs(t)<=1&&abs(b)<=1&&abs(g)<=1)return true;
+ }
+ return false;
+}
 void insert(int r,int k,Bits a,int parent,int op,int base){auto &A=anti[r/2][k];int sz=card(a);
  for(int i:A)if(nodes[i].sz<=sz&&subset(nodes[i].a,a))return;
  int i=nodes.size();nodes.push_back({r,k,move(a),parent,op,base,sz,true});
@@ -100,7 +113,7 @@ int main(int argc,char**argv){if(argc>1)M=stoi(argv[1]);if(argc>2)maxnodes=stoi(
  for(int j=0;j<(int)prim.size();j++)insert(pr[j],j?1:0,bits(prim[j],W),-1,-1,j);
  for(size_t i=0;i<nodes.size();i++){if(!nodes[i].live)continue;int r=nodes[i].r,k=nodes[i].k;Bits a=nodes[i].a;for(int j=0;j<(int)ops.size();j++){auto &o=ops[j];if(k==0&&(!o.op||!o.other))continue;tested++;insert((r+o.r)%4,2,step(a,o),i,j,-1);}if(i%1000==0){size_t live=0;for(auto &R:anti)for(auto &A:R)live+=A.size();cerr<<"i="<<i<<" n="<<nodes.size()<<" live="<<live<<" tested="<<tested<<"\n";}}
  cerr<<"DONE n="<<nodes.size()<<" states="<<ps.size()<<" tested="<<tested<<"\n";
- long long checks=0;int retained=0,ringchecks=0;for(auto &R:anti)for(auto &A:R)for(int i:A){retained++;auto &n=nodes[i];if(n.k==2){assert(accept(n.r,n.a));if(n.r==0){assert(ring(n.a));ringchecks++;}}for(auto &o:ops){if(n.k==0&&(!o.op||!o.other))continue;auto b=step(n.a,o);bool ok=false;for(int j:anti[((n.r+o.r)%4)/2][2])if(subset(nodes[j].a,b)){ok=true;break;}assert(ok);checks++;}}
+ long long checks=0;int retained=0,ringchecks=0,variablechecks=0;for(auto &R:anti)for(auto &A:R)for(int i:A){retained++;auto &n=nodes[i];if(n.k){assert(variableunit(n.a));variablechecks++;}if(n.k==2){assert(accept(n.r,n.a));if(n.r==0){assert(ring(n.a));ringchecks++;}}for(auto &o:ops){if(n.k==0&&(!o.op||!o.other))continue;auto b=step(n.a,o);bool ok=false;for(int j:anti[((n.r+o.r)%4)/2][2])if(subset(nodes[j].a,b)){ok=true;break;}assert(ok);checks++;}}
  for(int j=0;j<(int)prim.size();j++){bool ok=false;auto b=bits(prim[j],W);for(int i:anti[pr[j]/2][j?1:0])if(subset(nodes[i].a,b)){ok=true;break;}assert(ok);}
  int pairs=0;for(int i=0;i<16;i++)for(int j=i+1;j<16;j++)if(rs[i]!=rs[j]){
   bool ok=false;for(auto a:fs[i])for(auto b:fs[j]){
@@ -109,5 +122,5 @@ int main(int argc,char**argv){if(argc>1)M=stoi(argv[1]);if(argc>2)maxnodes=stoi(
    ok|=eq;
   }assert(ok);pairs++;
  }
- cout<<"retained="<<retained<<" closure="<<checks<<" ring="<<ringchecks<<" complementary-pairs="<<pairs<<"\n";
+ cout<<"retained="<<retained<<" closure="<<checks<<" ring="<<ringchecks<<" variable-unit="<<variablechecks<<" complementary-pairs="<<pairs<<"\n";
 }
