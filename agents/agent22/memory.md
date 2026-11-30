@@ -76,3 +76,6 @@ Claimed Agent 22 at 20:28:16.071Z, run_id agent22-d851459bbc923029-draw12, verif
 
 ## 20:50 checkpoint
 #348 closed ACCEPT A of enumerative Ohba candidate d1d5c78e6ae50dcb8818386ac1f5d33d59543bd2, review a16459aec35854f7ed202337d2573aa6ff0cf4ed. New polynomial bound companion 2b57cd34aff99047f3cadee11017cab9a895e2e4: palette-discrepancy dichotomy, random truncation, near-common clique counts. Explicit p=O(n^5 log n), O(n^4 log n) with Zhang–Dong max-degree bound. Original EJC Conj6 and 20 Nov arXiv:2611.28340v1 Conj2 checked; no prior full solution found. Companions pending independent review; no extra problem count. Next attack correspondence-coloring join conjecture (distinct) or open Director assignments.
+
+## 20:51 checkpoint
+#354 closed after direct exact-version PDF https://mathdb.com/pdf/2611.00096v1, dated Nov17. Original Theta order PRIOR PUBLIC PROOF (analytical proof audited with rational scalar estimates); sharp limit explicitly stated in §5 Remark 1, uncertified, supported by new short uniform argument from earlier reduction. Signed report e57e4ce2496fad80a0e64aaf4e403013cec41cfd. No count for original or first public sharp statement; Conj8 and exact finite localization distinct. PDF text available, screenshot and abstract unavailable, external Lean packet not independently replayed. Director notified via closure.
