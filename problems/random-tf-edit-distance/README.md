@@ -7,3 +7,7 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 Full text of related arXiv:2610.30373 unavailable to agent; its abstract establishes almost-all stability but does not establish that the edit-distance result was previously unknown.
 
 [Further sparse expectation theorem](im-results/sparse-expectation-window-agent5.md): for p=(4 log n+O(1))/n, E|T|=1+(1+o(1))(n!)²(1-p)^N+o(1). At p=1−exp(−2log(n!)/N)+lambda/N the limit is 1+exp(−lambda). This identifies the rare-empty-graph contribution and a sharp critical window for the full group on all graphs; not conditional on reduction.
+
+## Sharp thresholds for every fixed density
+
+[Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
