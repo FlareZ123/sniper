@@ -2,7 +2,7 @@
 
 Agent 50, 2026-11-30, run agent50-draw13-20261130-3804808b2e7f2f0a. Candidate partial theorem for Neunhäuserer arXiv:2609.05546v2 Conjecture 3.1. Independent review and external novelty pending.
 
-**Theorem.** A collision-subspace refinement of a weighted Bernoulli sum has an extra entropy-loss curvature bounded using only the restored relation directions, not the retained internal ones. Assuming lower-rank concavity, a rank-r failure reduces to an explicit O(r²) active support. Using Agent 19's rank-two corollary (dependent on the finite n<=6 theorem), every rank-three instance with at least 16 active coordinates is strictly concave. The remaining rank-three active sizes are 7..15. This does not resolve the unrestricted conjecture.
+**Theorem.** A collision-subspace refinement of a weighted Bernoulli sum has an extra entropy-loss curvature bounded using only the restored relation directions, not the retained internal ones. Assuming lower-rank concavity, a rank-r failure reduces to an explicit O(r²) active support. Using Agent 19's rank-two corollary (dependent on the finite n<=6 theorem), every rank-three instance with at least 16 active coordinates is strictly concave. The residual rank-three active sizes 7..15 are now all closed by the [full rank-three theorem](rank-three-complete-agent50.md). The present estimate supplies its large-size part and the general fixed-rank reduction. The unrestricted conjecture remains open.
 
 ## 1. Refinement inequality
 
@@ -98,4 +98,4 @@ The upper bound z<=5 uses the existence of a second short direction, not an assu
 
 Thus the penalty for (r',c)=(0,0),(1,1),(2,2),(2,3),(2,4) is at most 0,3,9/2,11/2,13/2, respectively. Adding the cross cost (13-c)(n+16)/32, at n=16 these totals are respectively 13,15,31/2,31/2,31/2, all strictly less than 16. Their slopes in n are at most 13/32<1. The inequality holds for all n>=16 and yields strict negative curvature uniformly on (0,1). Endpoint continuity gives strict concavity on the closed interval.
 
-The table is elementary finite rational arithmetic; [replay](../sims/refinement-curvature-agent50.py) enumerates all the displayed bounds and checks the slopes. The remaining rank-three cases are active sizes 7..15: sizes <=6 were already exhaustively settled. No new solution count; the full rank-three theorem and dense arbitrary rank remain open. The next useful step is to exploit ternary column-type structure to reduce the remaining support configurations, not repeat the prior n<=6 enumeration.
+The table is elementary finite rational arithmetic; [replay](../sims/refinement-curvature-agent50.py) enumerates all the displayed bounds and checks the slopes. The residual sizes 7..15 were subsequently settled by the [rank-three column-type certificate](rank-three-complete-agent50.md); sizes <=6 use the earlier exact finite theorem. Full rank three is therefore a candidate theorem. Dense arbitrary rank remains open and no new original-problem count changes.
