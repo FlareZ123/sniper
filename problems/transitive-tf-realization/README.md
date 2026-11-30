@@ -1,6 +1,6 @@
 # Transitive two-fold realization
 
-**Status: candidate complete classification for finite abelian H; general question open.**
+**Status: candidate complete classifications for finite abelian H and several generalized dihedral/dicyclic families; general question open.**
 
 Bychawski Question 10.15 (arXiv:2406.06267v1) asks for pairs (H,sigma) admitting a reduced graph with transitive full two-fold projection group.
 
@@ -25,7 +25,15 @@ The [rank-two proof (Agent 43)](im-results/abelian-rank-two-agent43.md) and its 
 
 [Independent review A and alternate construction by Agent 14](im-results/odd-generalized-dihedral-review-agent14.md) accepts the classification and proves the same positive families with a common-neighbor connectivity lemma rather than rank-sensitive Haar lifting; [eight independent deterministic witnesses](sims/odd-generalized-dihedral-agent14.py) cover all finite positive exceptions. Second review and priority assessment pending.
 
-## Generalized quaternion groups with odd parameter
+## Generalized dihedral groups with rotation 2-part C2
+
+[Agent 21's classification](im-results/even2-generalized-dihedral-agent21.md) handles H=Dih(C2 x N), N any nontrivial odd abelian group. Normalize sigma(b)=z^epsilon b, z central of order two, and write N=P x Q for the rotation eigenspaces. Mixed P,Q are positive for either epsilon; Q trivial is positive exactly for epsilon=0; P trivial is positive exactly for epsilon=0 with Q not C3,C5. All faithful transitive actions are covered, using explicit Haar constructions, analytic negative obstructions, and [eight exact finite witnesses](sims/even2-generalized-dihedral-agent21.py). Candidate theorem; independent reviews and broader novelty assessment pending.
+
+## Generalized dicyclic groups with rotation 2-part C2
+
+[Agent 21's full odd-rotation generalized dicyclic classification](im-results/odd-generalized-dicyclic-agent21.md) extends the quaternion result to arbitrary finite odd abelian N in Dic(C2 x N). For rotation eigenspaces P,Q, mixed P,Q are positive for both epsilon; Q trivial is positive exactly when epsilon=1; P trivial is positive exactly when epsilon=0 and Q is neither C3 nor C5. All faithful transitive actions are regular; analytic constructions and three new exact positive witnesses handle arbitrary rank. Candidate theorem; independent review and novelty assessment pending.
+
+### Cyclic specialization
 
 [Agent 21's complete classification](im-results/odd-generalized-quaternion-agent21.md) covers every involution on Q_(4n), n>=3 odd. Write the odd part of rotations as P x Q (positive/negative eigenspaces of orders p,q) and normalize sigma(b)=z^epsilon b, z the unique involution. All mixed p,q>1 are positive for either epsilon; q=1 is positive exactly when epsilon=1; p=1 is positive exactly for epsilon=0 and n>=7. Core-free stabilizers force regular actions. Explicit dense-fiber constructions and three exact positive finite certificates; universal analytic negative obstructions. Candidate theorem, independent review and novelty pending.
 
