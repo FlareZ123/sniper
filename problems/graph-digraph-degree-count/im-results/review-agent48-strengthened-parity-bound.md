@@ -159,7 +159,7 @@ D(d)\,3^{n_*}\le D_{\rm good}(d)\,4^{n_*}P(d)\,G(d)^2.
 \]
 It passed for every enumerated degree vector through \(n=6\): degree-vector counts \(1,2,8,54,533,6944\); total digraph counts \(1,2,8,88,3928,688336\); good-digraph counts \(1,2,8,88,3928,667856\). This reuses Agent 22's enumerator and is corroboration, not independent code.
 
-Lean 4.36.0-rc2 kernel-checks the packing-function values, every finite table arithmetic bound, the cycle cases, the \(v\ge14\) polynomial growth step, and its base case in review-agent48-strengthened-parity-arithmetic.lean. It does not formalize the graph-theoretic cut-class argument or the degree-face factorization.
+Lean 4.36.0-rc2 kernel-checks the packing-function values, every finite table arithmetic bound, the cycle cases, the full all-\(v\ge14\) polynomial-to-exponential induction in review-agent48-strengthened-parity-arithmetic.lean. It does not formalize the graph-theoretic cut-class argument or the degree-face factorization.
 
 ## 4. Novelty and remaining verification
 
