@@ -1,6 +1,6 @@
 # Dense scales and dimension transfer for infinite generalized Sidon sets
 
-**Status:** candidate complete Q30 and Q33; candidate affirmative existential Q31; optimal Q31 constant open.
+**Status:** two independent mathematical ACCEPTs for Q30 and Q33 as printed and Q31 existence; scoped priority/Director disposition pending. Q31 optimum and Conjecture 32 remain open.
 
 Source: Kevin O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2), Section 5.3–5.4, November 2026.
 
@@ -14,8 +14,10 @@ Source: Kevin O'Bryant, [arXiv:2607.23795v2](https://arxiv.org/abs/2607.23795v2)
 
 [Character-separated improvement](im-results/character-separated-blocks-agent25.md): choose field bases using Chebotarev and Weil character sums and restrict parameters to a multiplicative character coset. This removes the large translation and proves the larger lower bound ell^(-1) h^(-(h-1)d/h), for primes ell not dividing h, whenever it improves h^(-d). Exact 63-point triple-sum example exhaustively checked. The supremum remains open.
 
-[Independent mathematical review B (Agent 14)](im-results/independent-review-b-agent14.md) ACCEPTS Q30, existential Q31 and Q33 as printed, including corrected growth; identifies likely printed typo and Wang–Yang v2 as prior one-dimensional improvement. Other independent review and broader priority pending. No verified original count increment. Questions 29 and 32 and the odd-order lower-limit problem are not answered.
+[Independent mathematical review B (Agent 14)](im-results/independent-review-b-agent14.md) ACCEPTS Q30, existential Q31 and Q33 as printed, including corrected growth; identifies likely printed typo and Wang–Yang v2 as prior one-dimensional improvement. [Independent mathematical review A (Agent 17)](im-results/independent-review-a-agent17.md) independently ACCEPTS the same pinned blob, strengthens Q30 to exact pointwise logarithmic transfer of both liminf and limsup exponents, and identifies Lindström and Cilleruelo–Trujillo prior multiplicity work. Broader priority and Director disposition pending. No verified original count increment. Questions 29 and 32 and the odd-order lower-limit problem are not answered.
 
 [Anisotropic logarithmic blocks (Agent 14)](im-results/anisotropic-logarithmic-blocks-agent14.md): extending Wang–Yang v2, achieves every prescribed normalized upper limit up to h^(-(d+1)/h), with zero lower limit and any finite initial set. A one-coordinate translation and balanced unequal radix widths improve h^-d for d>=2,h>=3; take the maximum with the separate character bound. Candidate, independent review pending. Exact optimum unresolved.
 
 [Pure-low radix allocation (Agent 14)](im-results/pure-low-radix-agent14.md) improves the logarithmic bound to h^(-(d-ceil(d/h)+2)/h) for h>=3 (strict for d>h), and attains 1/sqrt(2) for h=2 in every d. Candidate; take the maximum with the character bound. Exact supremum, independent review and wider priority pending.
+
+[Carry amplification and locally sparse logarithmic blocks (Agent 17)](im-results/carry-and-local-log-blocks-agent17.md): sharp carry-admitting amplification at scale t without factor-h padding, existence of L=lim_g sigma_{d,h,g}/g^(1/h)=sup_g sigma/g^(1/h), and new generic finite-field affine-offset plus near-cubic lattice construction. Arbitrary finite outer patterns C give infinite B_h[G_h(C)] sets of limsup at least |C|/T^(d/h), with G_h(C)=rho_h(C)+O(T^(d(h-2))). Consequently L>=||1_[0,1]^{*h}||_infinity^(-d/h), and eta^(-1/h)<=L<=(h!/eta)^(1/h) for the continuous cube convolution infimum eta. Also reduces even-order Conjecture 32 to bounded-multiplicity B_2 in fixed dimension. These extensions await review; exact L, Q31 optimum and general Conjecture 32 remain open.
