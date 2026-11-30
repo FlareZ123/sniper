@@ -329,6 +329,29 @@ If a parity's total component deficit is at most one, all its component distance
 
 For example, the size-39 profile (20,19,1,0,t=7) has D_P=1 and D_Q=0. Thus all Q-codewords have code degree at most two, all P-codewords at most three, and at most one P-codeword has degree three. This gives a stronger necessary restriction for that specific low-component branch; it must not be imposed on the whole isolate-count group without separating t.
 
+
+## 13. Unequal degree caps for the zero-isolate 39-word branch
+
+**Theorem 13.** A hypothetical 39-word Q8 LIC with parity counts (20,19), no isolates, and at most one P3 component has code degree at most four on the 20-word parity P and at most five on the 19-word parity Q.
+
+**Proof.** At most one P3, together with the lower count t-l=4t-39, gives t<=10. If t=10, the components must be one P3 and nine four-word components, so all code degrees are at most three.
+
+For t<=9, the parity deficit budgets give
+
+    D_P<=2t-14<=4,       D_Q<=2t-8<=10.
+
+A codeword with d selected neighbors forces deficit at least binom(d-1,2) on its own parity: the neighbors have open union 1+7d-binom(d,2), and extending their connected parity set adds at most six points per further word. Thus P-codewords have degree at most four, and Q-codewords at most six.
+
+Degree six at a Q-codeword would force t=9,D_Q=10,O_Q=0. Its component has at most eight words, since the eight others contain at least 8*4-1=31 words when at most one is P3.
+
+Normalize the Q-codeword to zero, with its six P-neighbors the first six unit words. These seven words are already in its component. No further P-codeword can be in the component: a further neighbor of zero would give degree seven, while a P-word not adjacent to zero would need an extra Q-word to connect it, exceeding eight words. The only possible additional component word is a Q-word adjacent to one of the six units.
+
+O_Q=0 forbids any P-codeword outside this component at distance two from one of its six P-leaves. The Q-word e_7+e_8 is not in the component, since it is adjacent to none of the leaves. Its P-neighbors are e_7,e_8 and the six triples e_7+e_8+e_i. All are outside the component and at distance two from at least one selected P-leaf, so none is a codeword.
+
+The word e_7+e_8 consequently has no P-code neighbor. It is undominated if unselected, and isolated if selected, both impossible. This excludes degree six and proves the Q-degree-five cap. QED.
+
+An exact search may therefore use an at-most-one-P3 branch with parity degree caps four and five. It must not impose degree four on both parities. The complementary branch has at least two actual P3s and admits whole-component normalization in either center orientation.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
