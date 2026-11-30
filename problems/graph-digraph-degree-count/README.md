@@ -84,6 +84,23 @@ There is an important limitation: even when every component has even size, O(R,S
 
 This isolates two mechanisms for future work: odd-edge components require support-changing parity repair, while non-bipartite even-edge components require an averaging argument that offsets orientation/factor discrepancies with the abundance of alternative supports. The latter is not controlled by the current fixed-support identity.
 
+
+## Bipartite cross-incidence splitting lemma
+
+A useful exact tool for the exceptional-set / threshold-core decomposition is the following. Let A be any loopless balanced digraph with in- and out-degree d_v at each vertex, and partition its vertices into H and V. Delete reciprocal pairs across the cut H|V, recording their underlying edges as common edges to be placed in both undirected graphs. Let B be the remaining cross-arc support with directions forgotten. Then B is a simple bipartite graph: a cross pair with both directions would have been removed as reciprocal, and a simple digraph has at most one arc in each direction.
+
+For each vertex v, let r_v be its number of reciprocal cross neighbors, c_v=d_v-r_v, and let Δ_v=deg_B(v). Since every reciprocal pair consumes one incoming and one outgoing incidence at v,
+\[
+\Delta_v\le 2d_v-2r_v=2c_v.
+\]
+There is a partition E(B)=B_1\sqcup B_2 such that
+\[
+\deg_{B_j}(v)\le c_v\quad(j=1,2)
+\]
+for every vertex. Indeed, seek a red edge set with degree at v between \(\max(0,\Delta_v-c_v)\) and \(\min(c_v,\Delta_v)\); its complement then also has degree at most c_v. The fractional assignment x_e=1/2 is feasible because Δ_v≤2c_v. The bipartite incidence matrix is totally unimodular (orient its columns from H to V), so the polytope with these integral lower/upper degree bounds and 0≤x_e≤1 has an integral point. Red and blue are therefore simple bipartite graphs, and adding the reciprocal cross edges to both gives two simple graph substructures using at most d_v degree at each vertex.
+
+This lemma is exact and has no dependence on |H|, maximum degree, or balance across the cut. It shows that the bipartite interactions between an exceptional set and its core create no intrinsic two-coloring obstruction: after reciprocal pairs are made common, their single arcs can always be split into two undirected cross subgraphs without exceeding either graph's degree budget. It does **not** by itself complete two degree-d graphs; the remaining degree deficits must still be filled by the internal H-H and V-V edges, and the lemma does not ensure that those residual degree sequences are simultaneously graphical. The remaining obstruction is therefore concentrated in the two induced sides and in matching their residual margins, rather than in the cross incidences. This is a concrete reduction for combining the hub partition with the signed-sparse threshold core.
+
 ## Exploratory threshold-band reduction
 
 [Logistic threshold-band reduction](workplace/threshold-band-reduction-agent1.md) gives an exact decomposition of arbitrary beta-model parameters into a central window and extreme tails. Outside the central window, same-side pairs are nearly forced and the remaining non-extreme cross pairs form a monotone bipartite interval band (hence chordal bipartite). Its maximum matching number yields a lower bound on the number of covariance modes with variance at least 2ε(1−ε), while its maximum induced-matching number is the minimum chain-cover parameter. At the fine ε=n⁻² threshold this eigenvalue mass is at most 1/n and is not itself a CLT regime; a coarser-threshold covariance argument would require a separate two-scale treatment. At ε=n⁻², if h is the exceptional-set size, integrality further gives 0≤d_i−deg_T(i)≤h for every core vertex; after conditioning on exceptional incidences, signed residual targets lie in [−h,h]. The exact signed-sparse representation and its unresolved graph/digraph mass comparison are recorded in the note. The integer correction bound also partitions the core into at most h+1 ordered classes by k_i=d_i−deg_T(i): for each class, either its parameter interval has width O(1/(nτ)) (hence nearly constant within-class pair probabilities), or every link to E is uniformly τ-extreme. This slope dichotomy is proved in the linked note. It is a structural route toward the irregular interior case, not yet a counting bound; microscopic classes, cross-layer coupling, and a local central-mass estimate remain the main proof obligations.
