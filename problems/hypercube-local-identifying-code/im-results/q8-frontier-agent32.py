@@ -33,6 +33,8 @@ CASES={
 '19-19-i11-p3':(19,19,1,1,4,'component'),
 '19-19-i0-p3-two':(19,19,0,0,2,'component'),
 '19-19-i0-atmost1':(19,19,0,0,0,'few-p3')}
+CASES.update(json.loads("{\"39-20-19-0-0-P-generic\":[20,19,0,0,0,null],\"39-20-19-0-1-P-component\":[20,19,0,1,2,\"component\"],\"39-20-19-0-1-Q-component\":[19,20,1,0,2,\"component\"],\"39-20-19-0-2-P-ends-triple\":[20,19,0,2,11,\"ends-triple\"],\"39-20-19-0-2-Q-center\":[19,20,2,0,11,\"center\"],\"39-20-19-1-0-P-generic\":[20,19,1,0,0,null],\"39-20-19-1-1-P-component\":[20,19,1,1,3,\"component\"],\"39-20-19-1-1-Q-component\":[19,20,1,1,3,\"component\"],\"39-20-19-1-2-P-ends-triple\":[20,19,1,2,12,\"ends-triple\"],\"39-20-19-1-2-Q-center\":[19,20,2,1,12,\"center\"],\"39-20-19-2-0-P-generic\":[20,19,2,0,0,null],\"39-20-19-2-1-P-generic\":[20,19,2,1,0,null],\"39-20-19-2-2-P-ends-triple\":[20,19,2,2,9,\"ends-triple\"],\"39-20-19-2-2-Q-center\":[19,20,2,2,9,\"center\"],\"39-20-19-3-0-P-component\":[20,19,3,0,8,\"component\"],\"39-20-19-3-1-P-component\":[20,19,3,1,9,\"component\"],\"39-20-19-3-2-P-ends-triple\":[20,19,3,2,10,\"ends-triple\"],\"39-20-19-3-2-Q-center\":[19,20,2,3,10,\"center\"],\"39-20-19-4-2-P-ends-triple\":[20,19,4,2,11,\"ends-triple\"],\"39-20-19-4-2-Q-center\":[19,20,2,4,11,\"center\"],\"39-21-18-0-0-P-ends-triple\":[21,18,0,0,1,\"ends-triple\"],\"39-21-18-0-0-Q-center\":[18,21,0,0,1,\"center\"],\"39-21-18-1-0-P-ends-triple\":[21,18,1,0,2,\"ends-triple\"],\"39-21-18-1-0-Q-center\":[18,21,0,1,2,\"center\"],\"39-21-18-2-0-P-generic\":[21,18,2,0,0,null],\"39-21-18-2-1-P-ends-triple\":[21,18,2,1,12,\"ends-triple\"],\"39-21-18-3-0-P-generic\":[21,18,3,0,0,null],\"39-21-18-4-0-P-component\":[21,18,4,0,1,\"component\"],\"39-21-18-4-0-Q-component\":[18,21,0,4,1,\"component\"],\"39-21-18-4-1-P-ends-triple\":[21,18,4,1,10,\"ends-triple\"],\"39-21-18-5-0-P-ends-triple\":[21,18,5,0,10,\"ends-triple\"],\"39-21-18-5-0-Q-center\":[18,21,0,5,10,\"center\"],\"39-21-18-5-1-P-ends-triple\":[21,18,5,1,11,\"ends-triple\"],\"39-21-18-6-0-P-ends-triple\":[21,18,6,0,11,\"ends-triple\"],\"39-21-18-6-0-Q-center\":[18,21,0,6,11,\"center\"],\"39-21-18-8-1-P-ends-triple\":[21,18,8,1,10,\"ends-triple\"],\"39-21-18-9-0-Q-ends-triple\":[18,21,0,9,10,\"ends-triple\"],\"39-22-17-0-0-P-ends-triple\":[22,17,0,0,13,\"ends-triple\"],\"39-22-17-2-0-P-ends-triple\":[22,17,2,0,11,\"ends-triple\"],\"39-22-17-3-0-P-ends-triple\":[22,17,3,0,12,\"ends-triple\"],\"39-22-17-4-0-P-ends-triple\":[22,17,4,0,9,\"ends-triple\"],\"39-22-17-5-0-P-ends-triple\":[22,17,5,0,10,\"ends-triple\"],\"39-22-17-6-0-P-ends-triple\":[22,17,6,0,7,\"ends-triple\"],\"39-22-17-7-0-P-ends-triple\":[22,17,7,0,8,\"ends-triple\"],\"39-22-17-8-0-P-ends-triple\":[22,17,8,0,5,\"ends-triple\"],\"39-22-17-9-0-P-ends-triple\":[22,17,9,0,6,\"ends-triple\"],\"39-22-17-10-0-P-ends-triple\":[22,17,10,0,3,\"ends-triple\"],\"39-22-17-11-0-P-ends-triple\":[22,17,11,0,8,\"ends-triple\"]}"))
+
 def generate(path,a,b,ip,iq,p3,clean):
     n,N=8,256
     ne=[[v^(1<<i)for i in range(n)]for v in range(N)]
@@ -68,7 +70,7 @@ def generate(path,a,b,ip,iq,p3,clean):
             for selected in itertools.combinations(ne[x],5):
                 f.add(-(x+1),*[-(y+1)for y in selected])
         f.add(-f.totalizer(pv,2)[1])
-    else:
+    elif p3>0:
         f.add(f.totalizer(pv,p3)[p3-1])
     fixed={0,1,2}
     for x in (0,1,2):f.add(x+1)
@@ -109,7 +111,17 @@ def main():
             r=subprocess.run([cadical,'-q','--lrat',str(cnf),str(proof)],stdout=log,stderr=subprocess.STDOUT,timeout=limit)
         m['solver_exit']=r.returncode;m['solver_seconds']=round(time.monotonic()-start,3)
         if r.returncode!=20:
-            m['status']='SAT'if r.returncode==10 else'solver_error';save();return 1
+            m['status']='solver_error'
+            if r.returncode==10:
+                selected=set()
+                for line in(out/'solver.log').read_text().splitlines():
+                    if line.startswith('v '):
+                        selected.update(int(v)-1 for v in line.split()[1:]if 0<int(v)<=256)
+                intersections=[selected&({v}|{v^(1<<j)for j in range(8)})for v in range(256)]
+                valid=len(selected)==sum(CASES[case][:2])and all(intersections)and all(intersections[v]!=intersections[v^(1<<j)]for v in range(256)for j in range(8))
+                m['model_codewords']=sorted(selected);m['model_is_local_identifying']=bool(valid)
+                m['status']='SAT_valid_code'if valid else'SAT_unparsed_or_invalid'
+            save();return 0 if m['status']=='SAT_valid_code'else 1
         m['lrat_bytes']=proof.stat().st_size;m['lrat_sha256']=sha(proof);m['status']='UNSAT_pending_check';save()
         with(out/'lean.log').open('w')as log:
             r=subprocess.run([lean,'--run',str(HERE/'q7-lrat-check-agent17.lean'),str(cnf),str(proof)],stdout=log,stderr=subprocess.STDOUT,timeout=limit)
