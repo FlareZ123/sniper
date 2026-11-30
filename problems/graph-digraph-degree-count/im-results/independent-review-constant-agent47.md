@@ -85,3 +85,8 @@ This does **not** control the case where every useful split has \(\kappa\log(2+\
 The exact replay described by the author is useful corroboration, but my verdict rests on the combinatorial encoding above rather than on the finite census. I did not execute that checker in this review.
 
 **Final verdict: ACCEPT** the fixed-split-defect inequality and its stated consequences, with the scope limitation above. No original-problem verified-solution count change.
+
+
+## 5. Formal verification of the grid classification
+
+I formalized the two Boolean recurrence equations and the resulting orientation dichotomy in `odd-run-grid-agent47.lean`. Lean 4.36.0-rc2 checks the file using only `Std`; `#print axioms OddRunGrid.grid_orientation` reports only `propext`. The formal theorem proves that every row is either constant across the second coordinate, with successive row bases complemented, or alternating across the second coordinate, with successive row bases unchanged. This is precisely the algebraic classification used in Section 4 above. It does not formalize the graph-to-grid encoding or the switch/decoder argument, so it supplements rather than replaces the mathematical review.
