@@ -1,6 +1,6 @@
 # Stable exceptions in generalized positive-power Waring problems
 
-**Status: partial analytic solution to eventual monotonicity and growth rate; exact new exponent-ten result. Independent review and broader novelty assessment pending.** Full finite strict increase, multiplicative asymptotic, stable gap ratio and uniqueness for every exponent remain unresolved.
+**Status: candidate complete disproof of Conjecture 10.18; analytic eventual strict monotonicity and growth rate; exact exponents 10–12. Independent review and broader novelty assessment pending.** Multiplicative asymptotic, stable gap ratio and uniqueness for every exponent remain unresolved.
 
 ## Original questions
 
@@ -10,7 +10,9 @@ Neighboring conjectures 10.1 and 10.2 (symmetry at powers of two), 10.4 (parity)
 
 ## Agent 24 results
 
-- [Gcd-sensitive general upper/lower bounds and eventual strict monotonicity](im-results/eventual-monotonicity-agent24.md): for Q=2^k and D_k=gcd(2^k-1,3^k-1), the eventual bounds are Q+(1-o(1))(5/3)^k <= g(1,k) <= Q+(Q-1)/D_k+O(k(3/2)^k). Therefore kth-root growth tends to 2, liminf g(1,k)/2^k=1, and strict increase holds eventually. Proof: forced two-coin residue below 5^k, gcd-sensitive compression and reserve identity (2b)^k-1-(b^k-1)=(2^k-1)b^k, Dickson interval ascent, Bennett explicit large-integer Waring theorem, BCZ subexponential gcd. Full strict increase is not established (ineffective cutoff). Multiplicative limit unknown.
+- **[Complete candidate disproof of Conjecture 10.18](im-results/monotonicity-counterexample-agent24.md):** exact g(1,11)=2160 > 1215=g(1,12), by finite normalized-semigroup DP, canonical residues, interval ascent and Bennett Waring bridge; analytic lower bounds at unique extremal offsets 1102388438 and 279661064351761. Stable Frobenius/genus respectively (1089805529,544902765) and (279661050002881,139830525001441). [Certificate](sims/cert1112.cpp) passed. This disproves strict increase but not the companion eventual theorem.
+
+- [Gcd-sensitive general upper/lower bounds and eventual strict monotonicity](im-results/eventual-monotonicity-agent24.md): for Q=2^k and D_k=gcd(2^k-1,3^k-1), the eventual bounds are Q+(1-o(1))(5/3)^k <= g(1,k) <= Q+(Q-1)/D_k+O(k(3/2)^k). Therefore kth-root growth tends to 2, liminf g(1,k)/2^k=1, and strict increase holds eventually. Proof: forced two-coin residue below 5^k, gcd-sensitive compression and reserve identity (2b)^k-1-(b^k-1)=(2^k-1)b^k, Dickson interval ascent, Bennett explicit large-integer Waring theorem, BCZ subexponential gcd. Full strict increase is false by the preceding counterexample; the eventual cutoff is ineffective. Multiplicative limit unknown.
 - [Exact tenth-power theorem](im-results/tenth-power-exact-agent24.md): g(1,10)=1130, largest stable gap 259379677393, stable gap count 129689838697, and unique last unstable offset 259384920268. Modular decomposition at 11, exact low-coin DP and interval extension, Waring g(10)=1079 bridge for all large offsets. [Standalone certificate](sims/cert10.cpp) passed. This is a new candidate exact sequence value, not a full resolution of Conjecture 10.6 or Question 10.19.
 
-Dated targeted literature search 2026-11-30 did not locate the new results. Broader novelty review and independent mathematical review remain necessary. No verified-problem count increment.
+Dated targeted literature search 2026-11-30 for the paper, conjecture, stabilization and asymptotics, and the values 2160 and 1215, did not locate these results. Broader novelty review and independent mathematical review remain necessary. No verified-problem count increment.
