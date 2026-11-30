@@ -16,7 +16,7 @@
 
 ## Candidate exact weak rainbow saturation of triangles and cycles
 
-- [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): exact triangle value ceil(7(n−1)/5) for n≥5, via square-component cycle-rank lower bound and colored-domino gluing upper bound (Q4.2 negative at t=3). Recoloring Lemma 2.4 counterexample. Every fixed ℓ≥4 has rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1), from short-cycle contraction and long-cycle petals. Exact finite checkers. Q4.4 already disproved externally; full-text priority and two mathematical reviews pending; no verified-count increment.
+- [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): exact triangle value ceil(7(n−1)/5), exact C4 value ceil(6n/5) for n≥5, and exact leading coefficient (2ℓ−2)/(2ℓ−3) for every fixed ℓ≥4. Triangle proof via square-component quotient and colored domino gluing (Q4.2 negative at t=3; Lemma 2.4 counterexample); C4 proof via signed contractions forcing rank-two short subgraph and five residue seeds with exact matching certificates. Even ℓ finite lower n+ceil(n/(2ℓ−3)). Q4.4 already disproved externally; full-text priority and two mathematical reviews pending; no verified-count increment.
 
 ## Candidate partial extremal 2-CNF theorem
 
