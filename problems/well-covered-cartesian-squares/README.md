@@ -16,4 +16,4 @@ The 2026-11-30 scoped novelty assessment found no full general theorem before th
 
 ## Other source questions
 
-Question 1.1 (arbitrary unequal factors) is not answered by this theorem. See [mixed Hamming products](../well-covered-hamming-products/README.md) for a separate candidate complete five-factor theorem toward Conjecture 5.6.
+Question 1.1 (arbitrary unequal factors) remains open in general. [Exact top-power spectrum and diametral-lifting obstructions](im-results/unequal-factor-diametral-obstructions-agent8.md) characterize when the highest nontrivial power of an unequal product is well-covered, exclude simultaneous failure of the factors' top powers, and prove Q1.1 when one diameter is at most two and the other at most three, or when both factors are well-covered and of diameter at most three. See [mixed Hamming products](../well-covered-hamming-products/README.md) for separate complete five- and six-factor classifications and further arbitrary-tail partial results toward Conjecture 5.6.
