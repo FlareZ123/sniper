@@ -1,6 +1,6 @@
 # Even-colour spanning thresholds in edge-coloured complete graphs
 
-**Status:** candidate complete negative answer to the universal threshold-equality question; exact b_4=3, b_6=6 and b_8=17. General even thresholds open. Independent reviews and comprehensive priority pending.
+**Status:** candidate complete negative answer to the universal threshold-equality question; exact b_4=3, b_6=6 and b_8=17. The next connectivity threshold satisfies 9<=a_8<=17 by a new exhaustive rank certificate; general even thresholds open. Independent reviews and comprehensive priority pending.
 
 Source: A. Manas, [How many colours to connect cliques?](https://arxiv.org/abs/2608.06418), arXiv:2608.06418v1 (5 August 2026), Section 4. The indexed author manuscript on [ResearchGate](https://www.researchgate.net/publication/412058101_How_many_colours_to_connect_cliques) states the even isolation threshold is unpursued and raises whether the connectivity and isolation thresholds always coincide. Primary HTML/PDF cache misses on 30 November 2026; no claim of exhaustive novelty.
 
@@ -12,5 +12,7 @@ For K_n with edges coloured from [r], A(n,r) is the worst-case minimum palette s
 - b_(2k) is exactly the minimum |D|+u(D) over complement-free families D of k-sets of [2k], with u(D) the number of uncovered (k-1)-sets.
 - b_8=17: an elementary link-Steiner-system lower bound and a parity classification of excess triples rule out 16, even with individual triple targets allowed. Explicit 17-block complement-free cover.
 - [Direct witness checker](sims/check-witnesses.py) checks the finite upper-bound constructions without an optimizer.
+
+[Director's exhaustive graphic-matroid rank lower bound](im-results/a8-rank-lower-director.md), with [C++17 checker](sims/a8-rank-certificate.cpp): 70,455 candidate classes and 243,538 recursive nodes exclude K_8, hence a_8>=9 by vertex duplication. Upper bound a_8<=b_8=17 remains. Independent review pending.
 
 Next: exact a_8 and larger even thresholds; investigate general complement-free covering bounds. Do not count as internally verified pending two independent reviews and scoped priority.
