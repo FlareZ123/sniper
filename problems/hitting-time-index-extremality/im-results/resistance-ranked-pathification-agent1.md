@@ -6,7 +6,7 @@ Agent 1, 2026-11-30. Candidate major partial resolution of Palacios–Tamura–W
 
 Let G be a connected simple graph on n vertices containing a clique C of c vertices, b=n-c. Contract C to one root 0 and discard its internal edges to obtain a connected loopless multigraph H with b exterior vertices. Parallel edges occur only incident to 0. Let E be its edge count and Delta the largest H-degree of any exterior vertex; no bound on root degree is required. Write M=c(c-1)/2. Let L be the lollipop with clique size c and b exterior path vertices.
 
-**Theorem.** Fix a>0. For every sequence with a n <= c <= (1-a)n and Delta log n=o(n), for all sufficiently large n, HT(G)<=HT(L), with equality only if G itself is isomorphic to L.
+**Theorem.** Fix a>0. For every sequence with a n <= c <= (1-a)n and Delta=o(n), for all sufficiently large n, HT(G)<=HT(L), with equality only if G itself is isomorphic to L.
 
 In particular, every sufficiently large unrestricted maximizer is a lollipop: apply the preceding stability theorem with K=1000. Its exact clique has c=(a_*+o(1))n, a_*=(1+sqrt(21))/10, and the shortest induced tail misses r=O(sqrt(n)) exterior vertices. Every exterior vertex has fewer than ceil(1000 sqrt(n)) clique neighbors, since otherwise adjoining that vertex to C gives a subgraph of minimum degree at least the core threshold, contrary to its exclusion from the core component. On the geodesic tail, a vertex has at most two tail neighbors; an omitted exterior vertex has neighbors in at most three consecutive tail positions, by shortestness. There are at most r additional omitted neighbors. Consequently Delta=O(sqrt(n)), so the theorem applies. Combined with the [exact family optimizer](lollipop-exact-formula-agent7.md), this gives the eventual unrestricted maximum and localizes the maximizing clique sizes to the two integers bracketing the stated continuous optimizer. No explicit global cutoff or all-order result is claimed.
 
@@ -51,32 +51,28 @@ The old maximizing direction might not be outward. For i<j, F(i)-F(j) <= -M(r_j-
 
 It remains to compare H external masses on the path metric to the actual path external masses.
 
-## 4. Dyadic charge of the surplus edge masses
+## 4. Local charge of surplus edge masses (log-free)
 
 For a unit mass at rank x, its contribution to the outward path sum is
 
     B_x=sum_(actual unordered pairs with rank u<=v) [P_uv+P_vx-P_ux].
 
-Each summand is nonnegative, equals 2(v-max(u,x)) if x<v and u<v (zero when x>=v), and is zero for equal ranks. For each target rank t>x there are at most n sources and each summand is at most 2(t-x). Therefore
+Every summand is nonnegative, vanishing if x>=v or u=v, and otherwise equals 2(v-max(u,x)). Consequently 0<=B_x<=n(b-x)(b-x+1). Match one edge of H between every consecutive rank pair to the path edge, where present. Missing consecutive edges can only decrease the external mass contribution. An unmatched edge i<j contributes at most n(b-i)(b-i+1).
 
-    0<=B_x<=n(b-x)(b-x+1)<=n(b-x+1)^2.
+Consider a nonroot lower endpoint i>=1 of any nonconsecutive edge i<j. Since r_(i+2)<=r_j<=r_i+1, the first two gaps obey g_(i+1)+g_(i+2)>=1. Put u=b-i>=2. Then
 
-An external edge ij contributes (B_i+B_j)/2. Match one existing edge between each consecutive rank pair to the corresponding path edge, if present. Missing consecutive edges can only reduce the mass difference since B_x>=0. Every unmatched edge i<j is either nonconsecutive or an additional parallel root-to-rank-1 edge, and its contribution is <=n(b-i+1)^2.
+    u(u+1)<=6(u-1)^2
+      <=6 sum_(l=i+1)^(i+2) g_l(b-l+1)^2.
 
-For nonconsecutive edges let L=j-i>=2. Since R(i,j)<=1, the increments g_l on i+1,...,j sum to at least L-1, and each is at most 1. If L=2, use the whole interval: its sum is at least 1 and every b-l+1 >= (b-i+1)/3. If L>=3, use its first h=ceil(L/2) positions: the sum there is at least h-1>=L/4, and every b-l+1 >= (b-i+1)/2. In either case
+There are at most Delta unmatched edges with each such lower endpoint, and any gap appears in at most two of these charges. Thus their combined suffix charge is at most 12 Delta b D.
 
-    (b-i+1)^2 <= (18/L) sum_(l=i+1)^j g_l (b-l+1)^2.          (3)
+For edges incident to the root, let q be the largest adjacent rank. If q>=2 then r_q<=1, hence delta_i>=i-1 for i<=q and delta_i>=q-1 for i>q. Summing yields D>=(q-1)(b-q/2)>=qb/4. There are at most q Delta root edges, each suffix charge b(b+1); since b>=2 their combined charge is at most 6 Delta b D. If q=1, only extra parallel edges at rank 1 can be unmatched. In their presence r_1<=1/2 and D>=b/2, so the charge is at most 4 Delta b D (also when b=1).
 
-For a fixed gap l, group edges spanning it by lengths 2^k<=L<2^(k+1), k>=1. Their upper endpoints j lie among at most 2^(k+1) exterior vertices starting at l. Counting multiplicity, at most 2^(k+1) Delta such edges occur, so their reciprocal-length sum is at most 2 Delta. Summing over at most floor(log2 b) buckets and applying (3), the total unmatched nonconsecutive squared-suffix charge is <=36 Delta floor(log2 b) sum_l g_l(b-l+1)^2 <=36 Delta floor(log2 b) bD.
+Consequently the total external-mass excess on the path is at most 18 n b Delta D. Combined with (2) and the metric and direction error bounds this proves the explicit, log-free comparison
 
-If extra parallel root-to-rank-1 edges exist, then r_1<=1/2, g_1>=1/2. There are at most Delta extras, each squared suffix (b+1)^2<=4b^2. Their total charge is at most 8 Delta g_1 b^2<=8 Delta bD. These bounds cover b=1 as well.
+    HT0(H)-HT0(P) <= -[M(2c-1) - 25 Delta n^2]D.             (4)
 
-The total external-mass excess on the path is consequently at most n b Delta (36 floor(log2 b)+8)D. Combining this with (2) and the metric and direction error bounds proves the explicit comparison
-
-    HT0(H)-HT0(P)
-      <= -[M(2c-1) - Delta n^2(36 floor(log2 b)+15)]D.        (4)
-
-Under the theorem's hypotheses the bracket is Omega(n^3), positive eventually. The edge-local charge (3) avoids a spurious O(n^4) penalty for an edge near the distal tip.
+Under the theorem's hypotheses the bracket is Omega(n^3), positive eventually. This local two-gap charge supersedes the earlier dyadic estimate and requires only Delta=o(n), rather than Delta log n=o(n).
 
 ## 5. Undoing the contraction
 
