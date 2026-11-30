@@ -146,6 +146,8 @@
 
 ## Significant partial results
 
+- [Odd scattered-subspace construction and extremal rank-metric intersecting codes](../problems/odd-scattered-intersecting-codes/README.md): Borello–Polverino–Zullo arXiv:2604.02004v1 Section 6. Candidate complete binary case q=2, all odd m>=7, and all prime powers q for sufficiently large m, with scattered rank at least m+(1/4)log_q m-O_q(log log m). Explicit trace interpolation theorem and 24 exact finite binary certificates. Full all-q small-degree range not yet solved; independent review and scoped novelty pending.
+
 - [Entire saturated-rank quadratic TF theorem](../problems/tf-cousin-count-inequality/im-results/saturated-all-orbits-agent5.md): proves N<=1+F^2/4 for every finite 2-group with d(K)=log2(F), all projected orbit sizes. New additive-representation counts bound the total T-classes by F^2/|S| and each nonidentity quotient fiber by F^2/(|S| 2^m); quotient rank-one geometry and four-point complement parity finish. Subsumes all earlier saturated orbit theorems, including every saturated F=64 case. Subsumed by the central-Frattini extension below; independent review pending.
 
 - [Central Frattini quadratic TF theorem](../problems/tf-cousin-count-inequality/im-results/central-frattini-all-orbits-agent5.md): sharp bound for every K with Phi(K)<=Z(K), without rank saturation. Deficient row averaging yields the lift bound; full occupancy supplies extra kernel fusion, class weighting and four-point complement parity. Noncentral Phi(K) remains open; independent review pending.
