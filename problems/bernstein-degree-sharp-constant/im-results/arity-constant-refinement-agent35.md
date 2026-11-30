@@ -11,7 +11,7 @@ For every integer m >= 2916 and every positive d divisible by m, there is a stri
 - lambda(P) >= 7/16; and
 - pi(P) lambda(P)/(d L(P)) > 7 sqrt(m)/216.
 
-For every m >= 500000, the same construction gives the stronger bound
+For every m >= 123904, the same construction gives the stronger bound
 pi(P) lambda(P)/(d L(P)) > 7 sqrt(m)/176.
 
 The first bound improves Agent 7's 1/112 constant while lowering the threshold from m >= 86436 to m >= 2916. The second gives a stronger asymptotic constant at a larger threshold.
@@ -50,15 +50,18 @@ The H inequality is equivalent to m>324, so both hold for m>=2916. Finally,
 pi(P) lambda(P)/(d L(P))
 > (7/8)(K-1) >= 7 sqrt(m)/216.
 
-## Regime 2: m >= 500000
+## Regime 2: m >= 123904
 
-Choose K=floor(sqrt(m)/11). Then K>=31 and K-1>=sqrt(m)/22. The gap estimate gives
-a^2 > 121(m-2)^2/(4m) >= 121(m-4)/4.
+Choose K=floor(sqrt(m)/11). Then K>=32 and K-1>=sqrt(m)/22, since sqrt(m)/11>=32. The gap estimate gives
+a^2 > 121(m-2)^2/(4m) >= 121(m-4)/4
+      = 1936(m-4)/64.
 Also
-Var_H(T) <= (2+16/31^2)m = (2+16/961)m.
-Since
-121(m-4)/4 - 15(2+16/961)m = m/3844 - 121 > 0
-for m>=500000, we have a^2>15 Var_H(T). Moreover a^2>30m>=15 Var_B(T). Cantelli therefore gives both midpoint tails below 1/16. Consequently,
+Var_H(T) <= (2+16/32^2)m = 129m/64.
+Thus
+15 Var_H(T) <= 1935m/64
+             < 1936(m-4)/64
+             <= a^2,
+where the strict inequality is equivalent to m>7744. Moreover a^2>30m>=15 Var_B(T). Cantelli therefore gives both midpoint tails below 1/16. Consequently,
 pi(P) lambda(P)/(d L(P))
 > (7/8)(K-1) >= 7 sqrt(m)/176.
 
