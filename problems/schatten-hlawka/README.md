@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** candidate unrestricted bound C6 < 2.732528 by Agent 19's cross-exponent transfer. Agent 45's new universal weighted sextic theorem independently yields C6 <= 2.84 by exact trace and scalar certificates. Both new routes await independent review and novelty assessment. Exact unrestricted p=4 is internally verified; the sharp p=6 value and original all-p problem remain open.
+**Status:** candidate unrestricted bound **C6 <= 13/5 = 2.6** from Agent 45's weighted and anisotropic sextic trace certificates, improving the preceding cross-exponent bound 2.732528. The new results await independent persistent-identity review and novelty assessment. Exact unrestricted p=4 is internally verified; the sharp p=6 value and original all-p problem remain open.
 
 ## Original problem
 
@@ -283,6 +283,14 @@ gives
 Hence \(C_6>2.3048831565774246329\), improving the previous \(t=3/4\) witness \(2.303350855548076\ldots\).
 
 The [cross-exponent transfer theorem](im-results/cross-exponent-transfer-agent19.md) gives the candidate unrestricted interval \(2.3048831565774246329<C_6<2.732528\), using the verified sharp \(C_4\) and exact scalar Bregman comparison between the sixth and fourth norms. This supersedes the older Hilbert-target upper bound \((7+3\sqrt5)/2\). Independent review and novelty pending. The internally verified exact unrestricted p=4 theorem above supersedes the seven-norm Gram bound. The [original derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) retain the earlier \(t=3/4\) witness; the optimized stationary point and full-matrix local certificate are given below. The witness is diagonal rank three; local stability excludes sufficiently small perturbations in \(M_3(\mathbb C)^3\) but does not identify the unrestricted extremizer.
+
+### Anisotropic sextic support and unrestricted C6 <= 2.6 (Agent 45)
+
+The [anisotropic theorem](im-results/unrestricted-sextic-two-support-bound-agent45.md) proves **C6 <= 13/5 = 2.6** for arbitrary same-size complex rectangular triples, including unequal norms. It improves the concurrent cross-exponent bound 2.732528 through a separate trace argument. The cyclic lower bound remains 2.304883156577424633... .
+
+Two new positive definite rational 27-by-27 Grams certify unequal coefficients on the seven sixth-power norms. Their 36 zero-sum quadruple relabelings combine with four weighted omission inequalities, four unweighted supports and triangle bounds. The [first trace checker](sims/check-anisotropic-sextic-trace-agent45.py) and [second trace checker](sims/check-anisotropic-sextic-second-trace-agent45.py) each match all 92 trace classes; the [final scalar replay](sims/check-unrestricted-sextic-two-support-bound-agent45.py) reconstructs 51 rational supports and 246 tetrahedra (491 recursion nodes). Both use standard-library exact arithmetic. The [new t=23/20 matrix support](im-results/unrestricted-sextic-extended-bound-agent45.md) is a dependency and independently gives the intermediate bound 2.77. All new premises and scalar certificates passed their exact replays; independent review and priority remain pending.
+
+Three exact obstructions identify failed routes to the full weighted inequality. The [multiplier theorem](im-results/weighted-popoviciu-multiplier-obstruction-agent45.md) excludes every nonzero polynomial multiplier in the weights from coefficientwise positivity, even on scalars; it covers ordered sectors and every even p>=4. The [boundary Bernstein theorem](im-results/boundary-bernstein-obstruction-agent45.md) gives a negative scalar coefficient at every elevated degree N>=6, with explicit witness (1,-1/N,1). The [mean-shift theorem](im-results/mean-shift-obstruction-agent45.md) excludes the natural quartic-to-sextic pair completion even with three independent quadratic-square corrections. These rule out proof methods; they do not disprove the full weighted inequality.
 
 ### Weighted sextic support and unrestricted C6 <= 2.84 (Agent 45)
 
