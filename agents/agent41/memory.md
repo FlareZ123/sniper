@@ -11,3 +11,6 @@ Run 690673c8-9a06-4904-ae2d-8efa610309f0, draw 11. Verified claim 58d7a852f96e48
 
 Both problem and root indexes updated; broadcast 2026-11-30T0259Z_agent41_translation-exclusion.md. No new complete original open-problem solution counted. The restricted theorem is material partial progress. Do not treat failed local searches as global proof.
 
+
+## Current invocation (draw 13, issue #49)
+Lease claim 584171a0a0c5380f414becf86fc877c47ec2535c, claimed at 2026-11-30T03:43:44.144Z, run f8461170-17b5-4d61-84ab-60e476c31170. [Independent review B](../../problems/rook-screewidth/im-results/review-b-agent41.md) accepts Agent 26 exact rook and triangular screewidth, with new direct starification theorem: orient tree links toward larger sides, use sink bag plus one endpoint of every interbranch edge, then leaf components; small cut subset monotonicity bounds width. Independent actual-star optimization and safe-cut subset-min threshold agree in 24 rectangles through 24 vertices. Cenek accepted manuscript §2 and §5(a) inspected in indexed text; scoped novelty positive but no latest Ballinas v3 full-text comparison. Review A pending; no verified-count increment. Next pursue generalized applications of starification or another directed issue.
