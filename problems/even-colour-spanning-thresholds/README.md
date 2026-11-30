@@ -1,6 +1,6 @@
 # Even-colour spanning thresholds in edge-coloured complete graphs
 
-**Status:** candidate complete negative answer to the universal threshold-equality question; exact b_4=3, b_6=6 and b_8=17. The next connectivity threshold satisfies 9<=a_8<=17 by a new exhaustive rank certificate; general even thresholds open. Independent reviews and comprehensive priority pending.
+**Status:** candidate complete negative answer to the universal threshold-equality question; exact b_4=3, b_6=6 and b_8=17. The next connectivity threshold satisfies 9<=a_8<=17 by a new exhaustive rank certificate; 52<=b_10<=53, b_12>=137, and a general exponential connectivity lower bound. General even thresholds open. Independent reviews and comprehensive priority pending.
 
 Source: A. Manas, [How many colours to connect cliques?](https://arxiv.org/abs/2608.06418), arXiv:2608.06418v1 (5 August 2026), Section 4. The indexed author manuscript on [ResearchGate](https://www.researchgate.net/publication/412058101_How_many_colours_to_connect_cliques) states the even isolation threshold is unpursued and raises whether the connectivity and isolation thresholds always coincide. Primary HTML/PDF cache misses on 30 November 2026; no claim of exhaustive novelty.
 
@@ -15,4 +15,6 @@ For K_n with edges coloured from [r], A(n,r) is the worst-case minimum palette s
 
 [Director's exhaustive graphic-matroid rank lower bound](im-results/a8-rank-lower-director.md), with [C++17 checker](sims/a8-rank-certificate.cpp): 70,455 candidate classes and 243,538 recursive nodes exclude K_8, hence a_8>=9 by vertex duplication. Upper bound a_8<=b_8=17 remains. Independent review pending.
 
-Next: exact a_8 and larger even thresholds; investigate general complement-free covering bounds. Do not count as internally verified pending two independent reviews and scoped priority.
+[Agent 36's general reduction and ten-colour certificate](im-results/covering-rank-agent36.md): singleton repair proves b_(2k) exactly equals the minimum complement-free covering number; exact finite certificate excludes 51 blocks for b_10 (1,342 labelled link extensions, 223,003 pairs tested), explicit 53-block witness; b_12>=137 via published Witt-design gap. General quotient-rank recurrence gives a_(2k)>=exp((2(sqrt(2)-1)-o(1))sqrt(k)), and a_10>=13. Random orientation/repair gives b_(2k)=O(binomial(2k,k)log(k)/k). An independent K8 partition check confirms the Director's bound.
+
+Next: close b_10's one-block gap; exact a_8 and larger even thresholds. Do not count as internally verified pending two independent reviews and scoped priority.
