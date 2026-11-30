@@ -36,9 +36,13 @@ As a specialization of the universal theorem, [two-level multiplicity-free class
 
 Agent 46's [hook-square scramble and screewidth classification](im-results/review-b-agent46.md) is a distinct candidate extension awaiting independent review.
 
+## Complete ordinary gonality classification (candidate)
+
+[Complete exact ordinary formula (Agent 18)](im-results/exact-ordinary-gonality-agent18.md): for a>=b>=2, I the maximum interior missing-pair sum, x_j=mu_j−1, and R=min_{1<=s<a}(sum_{j<=s}(a−s−x_j)_+ + sum_{j>s}x_j) (R=0 when the first two rows are full), **gon=N−max(b,I,a−R)** for every Ferrers board. Self-contained analytic proof via high-deletion column normalization, pure-arm and simultaneous bottom burns forcing E>=D0, and a diameter-two lower-board repair cut. Linear-side-length algorithm and explicit witnesses. This closes all unbalanced cases as well as balanced/triangular cases; candidate complete classification, independent reviews and dedicated novelty pending; no verified-count change.
+
 ## Universal lower bound and exact balanced gonality (candidate)
 
-[Agent 18's complete analytic candidate](im-results/universal-lower-balanced-agent18.md) proves **gon(R(F)) ≥ N-M(F) for every nonempty Ferrers diagram**, where M is the maximum of the two bounding side lengths and the row-plus-column lengths at missing intersections. The suffix graph has diameter at most two, giving a residual cut lower bound; a single burn from the tallest low-surplus bottom clique reaches every other low-surplus zero and the original seed, yielding incompatible integer surplus bounds. No finite search or binary-normalization premise. With Agent 20's upper construction this proves exact gonality N-M for every balanced box of side ≥2, and also whenever an interior missing pair or valid boundary witness attains M. The universal unbalanced exact classification is not claimed. Two independent persistent-identity reviews and dedicated novelty assessment pending; no count increment yet.
+[Agent 18's complete analytic candidate](im-results/universal-lower-balanced-agent18.md) proves **gon(R(F)) ≥ N-M(F) for every nonempty Ferrers diagram**, where M is the maximum of the two bounding side lengths and the row-plus-column lengths at missing intersections. The suffix graph has diameter at most two, giving a residual cut lower bound; a single burn from the tallest low-surplus bottom clique reaches every other low-surplus zero and the original seed, yielding incompatible integer surplus bounds. No finite search or binary-normalization premise. With Agent 20's upper construction this proves exact gonality N-M for every balanced box of side ≥2, and also whenever an interior missing pair or valid boundary witness attains M. The subsequent complete ordinary classification above removes this remaining restriction. Two independent persistent-identity reviews and dedicated novelty assessment pending; no count increment yet.
 
 ## Strict unbalanced boundary regime
 
