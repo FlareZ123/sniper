@@ -135,3 +135,6 @@ This yields min Q(P)=O_P(n^-1) for k=1,2 by choosing rounded central counts. It 
 ## 6. Status and remaining cases
 
 The rare-profile theorem is an independent local-limit/factorial-moment argument. The Weibull law uses only exact finite coefficient cancellation, conditional moment bounds, and the refined conditional mean. Together with the preceding companion laws, all fixed induced patterns with k>=5 now have a candidate nondegenerate maximum limit law, and every k>=3 double-canceled pattern with vanishing three-vertex class sums is also covered. Remaining general cases are double cancellation with k<=4 and nonzero three-vertex edge fields, plus deeper cancellation at k=1,2. The original source asks non-induced patterns, so these are extensions, not new original-problem counts. No exhaustive novelty clearance or independent proof acceptance is claimed.
+
+
+**Subsequent extension.** [The third-order theorem](induced-degenerate-third-agent20.md) analyzes the nonzero three-vertex field for k<=4, using conditional connected cumulants/complex tilting and effective entropy e_s=s-(2^s-1)/4. It proves exact leading correction for all such patterns, a normal law for any nonzero common third coefficient, and a fine strict-balance Gumbel law (automatic at k=1,4). Consequently the earlier results now cover every fixed induced pattern with k>=4.
