@@ -260,6 +260,46 @@ Absolute convergence of sum log(d)/d^2 justifies the bounded error. Since log B=
 
 Numerical corroboration (not part of proof): for p=101,1009,10007,100003,1000003, E[I^2]/(p log p) is approximately 0.923685,0.777176,0.672398,0.603991,0.555679; the slow decrease is consistent with an O(p) lower-order term, but the theorem does not establish such a remainder. Reproduction: quotient-scan-moments-agent16.cpp.
 
+## Theorem 6: exact intermediate tail coefficient
+
+Let primes p tend to infinity and let t=t(p)>0 be any real thresholds satisfying sqrt(p)=o(t) and t=o(p). Then
+
+    #{0<=r<p : I_p(r)>t} ~ (3/pi^2) (p/t)^2.
+
+In particular, the constant in the intermediate heavy tail does not depend on a prime residue profile.
+
+Proof. Put R=p/t, so R tends to infinity and R^2=o(p). By the shortest-vector bound of Theorem 2, every residue counted has a nonzero lattice vector of norm less than 8R. Divide by the gcd of its coordinates to obtain a primitive vector (division is legitimate modulo p since both coordinates are less than p), and choose its sign to write it (q,-s) with q>0. The case q=0 is impossible for such a short vector because p would divide its other coordinate. Thus each counted residue is represented by a reduced fraction s/q with max(q,|s|)<=B=ceil(8R). Such fractions represent distinct residues for sufficiently large p, since a nonzero cross determinant has magnitude at most 2B^2<p.
+
+We first show that threshold counting for I/p can be replaced by threshold counting for L_p as defined in Theorem 4. Fix 0<epsilon<1. Fractions in the box with q<epsilon R number O(epsilon R^2+R), regardless of the threshold. For q>=epsilon R, put theta=((-p^(-1)s^2) mod q)/q and delta=16B^2/p=o(1). Exclude theta<delta or theta>1-delta. The interval estimate in Theorem 5 bounds the number of excluded unit residues modulo q by O(delta q+sqrt(q)tau(q)log(q+1)+1). Each has O(1+B/q) representatives in the box. Summation over q>=epsilon R yields o(R^2), using tau(q)=O(q^(1/4)); the constants may depend on epsilon. For the remaining fractions, the rounding argument in Theorem 5, which only needs B^2=o(p), gives
+
+    |I/p - L_p(q,s)| <= q/p + 3B^2/(qp).
+
+After multiplication by R the right side is O_epsilon(R^2/p)=o(1) uniformly. (The continuous feasible minimum is at most p/q and rounding adds at most q, so the resulting index is less than p for these q.) Thus for every fixed 0<eta<1/2, the count is sandwiched between the counts of reduced fractions in the box with R L_p>1+eta and R L_p>1-eta, up to O(epsilon R^2)+o(R^2) errors. All fractions satisfying either of these L thresholds already lie in the box because L_p<=1/max(q,|s|). Let epsilon tend to zero after taking limits.
+
+It remains to evaluate the rational threshold count N_p(U)=#{(q,s): q>=1, s integer, gcd(q,s)=1, U L_p(q,s)>1} for U tending to infinity with U=O(R). Terms with q=1 contribute O(U). Other terms have q<=U and |s|<=U. For z=q/U and s=qn+u, with 1<=u<q and gcd(u,q)=1, use the function ell from Theorem 5 to obtain
+
+    N_p(U) = O(U) + sum_{2<=q<=U} sum_{u unit mod q} F_z(u/q,((-p^(-1)u^2) mod q)/q),
+    F_z(v,theta)=sum_{n in Z} 1_{ell(n+v,theta)>z}.
+
+For 0<theta<1 and z>0 the strict inequality ell(x,theta)>z is exactly
+
+    -(1-theta)/z < x < theta/z - 1.
+
+Indeed in the middle interval -1<x<0 both available inequalities are necessary and sufficient; outside that interval the unavailable inequality is automatic. The interval length is max(1/z-1,0), independent of theta. Consequently, by partitioning the real line into unit intervals,
+
+    A(z):=integral_[0,1]^2 F_z = max(1/z-1,0).
+
+For each fixed epsilon>0, F_z for epsilon<=z<=1 is bounded, with finitely many summands, and its discontinuities lie on coordinate boundaries or the two linear interval-endpoint conditions for each n. These sets have measure zero. The uniform-in-unit-multiplier Fourier equidistribution proved in Theorem 5 therefore applies to each F_z by continuous upper and lower approximation. It holds uniformly over epsilon<=z<=1: take a finite grid of z values, use monotonicity of F_z, and uniform continuity of A(z) on the compact interval to sandwich every intermediate value. Thus the inner sum is phi(q) A(q/U)+o(q), uniformly for epsilon U<=q<=U. The error sums to o(U^2). Terms with q<epsilon U count at most O(epsilon U^2+U), since |s|<=U.
+
+The elementary totient asymptotic sum_{q<=X} phi(q)=(3/pi^2)X^2+O(X log(2X)) follows by substituting phi(q)=q sum_{d|q}mu(d)/d, summing q=dm, and using absolute convergence of sum mu(d)/d^2. It implies by Riemann-sum approximation for continuous A on [epsilon,1] that
+
+    U^(-2) sum_{epsilon U<=q<=U} phi(q) A(q/U)
+      -> (6/pi^2) integral_epsilon^1 z A(z) dz.
+
+Now let epsilon tend to zero. Since z A(z)=1-z on (0,1], the integral is 1/2. Hence N_p(U)~(3/pi^2)U^2, uniformly along the permitted sequences. Applying this to U=R/(1+eta) and R/(1-eta) in the threshold sandwich, and then letting eta tend to zero, proves the stated asymptotic. QED.
+
+This theorem does not assert the full limiting distribution at thresholds t proportional to sqrt(p); that regime requires control of several independent lattice directions and cannot be reached by the distinct-rational-slope argument above.
+
 ## Next obligations
 
-Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The high-moment series settles subsequential leading constants for alpha>2, including nonconvergence at alpha>=200. The second-moment coefficient is 3/pi^2. The sqrt(p)-scale limiting distribution and moment leading constants below exponent 2 remain open; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
+Determine whether the tail identity is already implicit in published floor-sum methods, and whether an explicit noniterative formula in a precisely defined broader class is possible. The high-moment series settles subsequential leading constants for alpha>2, including nonconvergence at alpha>=200. The second-moment coefficient and exact intermediate tail coefficient are both 3/pi^2. The sqrt(p)-scale limiting distribution and moment leading constants below exponent 2 remain open; observed E(I)/sqrt(p) at p=101,1009,10007,100003 is approximately 1.3674,1.3561,1.3202,1.3061. These are exploratory values, not evidence of a specific limit. The source's no-uniform-rational-formula theorem remains intact. No original problem is counted as solved.
