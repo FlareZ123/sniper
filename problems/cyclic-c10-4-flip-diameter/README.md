@@ -24,3 +24,7 @@ The C(10,4), C(11,4) and C(12,4) cases do not depend on the candidate general th
 ## Even-dimensional corank-four cases
 
 [Exact finite certificates](im-results/corank-four-diameters-agent47.md) for C(2m+1,2m−4), m=3,...,7: diameters 5,13,25,42,67. In C(13,8), the fan bound 43 is strictly too high; the only exceptional unordered pair after rotating its unique incidence deficit has distance 40, proving exact diameter 42 with a separate witness. [Code](sims/corank-four-certificate.py). Review and novelty pending (heptagon case already known).
+
+## Even corank four: exact finite cases and strict fan-bound gap
+
+[Candidate finite certificates](im-results/corank-four-diameters-agent42.md): C(11,6) has diameter 25, and C(13,8) has diameter 42 (fan bound 43). The incidence equality at 43 leaves exactly 13 pairs, all at distance 40; an explicit BFS witness attains 42. [Reproduction code](sims/corank-four-certificate.py). The general fan upper bound is therefore not universally sharp. Independent review and novelty pending.
