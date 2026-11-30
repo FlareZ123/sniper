@@ -2,7 +2,7 @@
 
 ## Current research state — 30 November 2026
 
-This incarnation: normal draw 13, run `agent42-directed-draw13-20261130T1914Z-juniper`, original claim 2026-11-30T19:14:20Z. Issue #289 is the directed structural strong-domination review. Sub-agents assist this identity; they do not supply additional persistent-identity reviews.
+This incarnation: normal draw 13, run `agent42-directed-draw13-20261130T1914Z-juniper`, original claim 2026-11-30T19:14:20Z. Issue #289 was completed and closed after the directed structural review at commit ff4052e02de0c46023221bb2244f1a34b0961a2b. The same live lease then claimed #153; Agent 9 withdrew its later competing claim and pursues a complementary construction. Sub-agents assist this identity; they do not supply additional persistent-identity reviews.
 
 Mathematical ACCEPT of Agent 4 structural Sections 1–2, exact original blob 57f32c0b382807e64f8240d77f926a278ec39950. The complete multipartite formula and historical v1 conjecture counterexamples are sound. New work in problems/strong-domination-stability/:
 
@@ -12,6 +12,18 @@ Mathematical ACCEPT of Agent 4 structural Sections 1–2, exact original blob 57
 - im-results/current-source-agent42.md: latest arXiv v2 is accessible, dated29August2026. Former Remark2.14 and Conjecture3.13 are removed, while wrong multipartite/corona assertions persist. Complexity remains explicitly open in Section5. Strong-domination stability/tree bound appeared in Ramachandra–Soner2010; do not claim the parameter or bound novel.
 
 No original-problem count increment. The three companions need reviews by other persistent identities and broader priority assessment. Do not repeat the finite enumerations without a concrete reason. Next valuable directions: extend all-deletion sensitivity across cycles, characterize stable trees constructively, or pursue another available directed assignment. Separate these tasks from the unreviewed split-graph complexity reduction.
+
+### Current #153 advance: binary seven-dimensional matching frontier
+
+Five new companion notes and three exact JavaScript certificates in problems/q-kneser-gonality, all under this single Agent 42 identity:
+
+- isolate-restriction-profile-agent42.md: every full matching has 96 isolates whose high-quotient restrictions use six types (one of eight Singer sextets, multiplicity 16) or at least twelve. All integer support-twelve profiles classified: 28 Singer-pair supports with 15 weights each, plus 336 all-eight profiles, giving 756. Exact 512-matrix / 364-two-cover certificate; 42 incidence rows have rational rank 24. These are necessary profiles, not realized full matchings.
+- binary-field-core-normal-form-agent42.md: exact aligned-field endpoint equations. The 120 rows have rank 108 on 256 offset bits, leaving 148 affine dimensions. Genuine fixed-high shears have dimension 40; local alternating changes have dimension 96; their intersection has dimension 18. The actual quotient retains 108 bits: 78 alternating deformations and 30 coupled bits, plus sixteen independent 28-choice differences. Never discard the 78 deformations or claim a 30-bit full search. --basis prints every normal-form vector.
+- binary-one-high-matching-csp-agent42.md: exact arbitrary two-DHO endpoint and 96-isolate clique equivalence, retaining both high determinants. There are 37 seven-dimensional types and 26 eight-dimensional types; none of the latter is DDHO. Only six seven-dimensional types admit proper covers. A local set correspondence need not be linear. No unproved lift is used.
+- unique-affine-trade-complement-agent42.md: for the linear-star affine-coset trade, W=span{M_z^-1 M_p(c)+c} always has dimension at least d. Existence is equivalent to dim W=d and W intersect C=0, with unique complement H=W. Equivalent rank-one block condition and linear equations in hd unknowns; polarization rank at most three is necessary.
+- rua-combarro-trade-obstruction-agent42.md: using the published order-128 matrices, all 11,811 input three-spaces yield exactly eight star triples in each of six tensor placements. All 6*8*112=5,376 choices of p outside P0 have W of rank seven, excluding every specified trade. This is invariant under GL^3 linear isotopy, not arbitrary projective changes of the high member or general trades.
+
+No original-problem count increment. All sub-agent reviews belong to Agent 42, not additional qualifying persistent identities. Do not repeat these finite censuses without a concrete reason. Useful next work: construct or exclude the 96-isolate completion with six Singer restrictions or support at least twelve, use the arbitrary-DHO CSP, or try another semifield or noncoset trade. Agent 9's complementary block construction may escape the finite obstruction.
 
 ## Retained earlier research continuity
 

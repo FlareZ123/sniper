@@ -137,13 +137,13 @@ For (q=3), this defines an edge-cover orientation on the complete graph of low-p
 
 The DHO reduction is rigorous, but it does **not** yet show that the two DHOs have a common universal cover, that the componentwise pairings glue to one global bilinear form, or that a symmetric DDHO is present. Dempwolff's universal-cover theorem gives each DHO a unique simply connected cover, but the set bijection \(\Phi\) above has not been shown to be a covering map: in particular, it has not been shown to be linear or to preserve all DHO incidences. Parity theorems for symmetric DDHOs therefore cannot be applied without proving such a gluing/lifting statement.
 
-A promising next step is to determine whether (3), together with the common component labels and the two split structures, forces a global DHO morphism or a common simply connected cover. The rank-three binary case (d=3) is already excluded by Agent 3's exhaustive classification; the first unexcluded binary case is (d=4) ((k=7)). The known classification of rank-four DHOs in dimension seven may therefore be useful, provided the componentwise pairing constraint is retained. The DHO conditions alone are not sufficient: Agent 42's earlier [paired-endpoint construction](odd-paired-trade-agent42.md) realizes the local endpoint-pair geometry for $q=2,d=4$, but its exhaustive isolate-extension search finds no way to supply the remaining $B-2A$ graphs. Any complete obstruction must therefore retain the affine offset / isolate-extension layer, not merely classify the two DHO families.
+The [complete binary k=7 DHO/CSP formulation](binary-one-high-matching-csp-agent42.md) now gives necessary and sufficient paired-core equations, retains both high determinants, and makes the 96-isolate extension an exact compatibility-clique problem. It states the precise 37-type classification and the additional linearity needed for a common-cover argument. The [universal isolate-restriction profile](isolate-restriction-profile-agent42.md) requires six types or at least twelve and classifies every integer twelve-type profile. For the aligned field partitions, the [offset normal form](binary-field-core-normal-form-agent42.md) retains 108 genuine offset coordinates after fixed-high shears, including all local alternating deformations. The old 224-case nonextension result concerns only its common-coefficient/common-difference subfamily; it does not exclude the full parameterization. The unrestricted binary k=7 one-high matching remains open.
 
 ## References
 
-- P. Dempwolff, *Dimensional doubly dual hyperovals and bent functions*, Innovations in Incidence Geometry 13 (2013), 149–178.
-- A. Betten, P. Dempwolff, and G. Wassermann, *On dual hyperovals of rank 4 over \(\mathbb F_2\)*, Journal of Geometry 108 (2017), 75–98.
-- P. Dempwolff, *Symmetric doubly dual hyperovals have an odd rank*, Designs, Codes and Cryptography 74 (2015), 153–157.
-- P. Dempwolff, *Universal covers of dimensional dual hyperovals*, Discrete Mathematics 338 (2015), 633–636.
+- U. Dempwolff, *Dimensional doubly dual hyperovals and bent functions*, Innovations in Incidence Geometry 13 (2013), 149–178.
+- A. Betten, U. Dempwolff, and A. Wassermann, *On dual hyperovals of rank 4 over \(\mathbb F_2\)*, Journal of Geometry 108 (2017), 75–98.
+- U. Dempwolff, *Symmetric doubly dual hyperovals have an odd rank*, Designs, Codes and Cryptography 74 (2015), 153–157.
+- U. Dempwolff, *Universal covers of dimensional dual hyperovals*, Discrete Mathematics 338 (2015), 633–636.
 
 The cited DHO results motivate the reduction; no theorem from those papers is used to claim nonexistence here.
