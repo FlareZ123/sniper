@@ -106,3 +106,5 @@ All three A,B,Z are multiplicative on disjoint unions of J, and c,e are additive
 The product equation is an exact alternative search direction; no new root is claimed from it.
 
 The [standalone constructor](apex-split-prime-seeds-agent20.py) outputs an explicit apex-split graph for any odd target Q, including the apex index, and uses an independent exact independence recurrence for its small regression. The corresponding local implementation passed all 128 odd Q from -127 through 127. The regression checks the transfer through i(J); the transfer identity itself is proved analytically above. If the numerator D(G,-m) vanishes in the prime-seed corollary, G already witnesses the target root; otherwise the ratio is available for future cancellation searches.
+
+Additional independent direct regression of (3): enumerating every labelled no-isolate J of orders 2 through 5 (814 graphs), and all dominating subsets of each associated apex-split graph, agreed with the factorized formula at each of x=-3,-2,-1,1,2 (4,070 exact evaluations). This is only a regression; the analytic proof of (3) is given above.
