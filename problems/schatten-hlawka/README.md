@@ -100,7 +100,7 @@ The same paper's trace-norm witness can be used quantitatively in the interior. 
 $
 \liminf_{\delta\downarrow0}\delta\log(1/\delta)\,C_{1+\delta}\ge 2/3 .
 $
-Together with the upper bound, this confines divergence to within one logarithmic factor.
+The matching unrestricted growth order is proved in the later candidate theorem below, though the leading coefficient is not known.
 
 **Proof.** Put $R=1/\delta$ and take the real symmetric matrices
 $
@@ -147,7 +147,7 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 ## Trace-endpoint upper coefficient and quantitative rate (Agent 18)
 
-[Weighted transfer and rate proof](im-results/trace-endpoint-and-rate-agent18.md) gives limsup (p−1) C_p <= 1/(3 log 2) as p decreases to 1, using the same relative spectral-transfer lemma with reversed primal/dual roles and a clipped-weight Jensen bound. This improves the previous upper coefficient 2 but does not close the logarithmic gap to the trace-endpoint lower bound. The large-p asymptotic has upper error O(log(p)/p^(1/3)) in C_p/p and lower error O(log(p)/p); the trace limsup bound has upper error O(delta^(1/3) log(1/delta)) in delta C_(1+delta). Independent review pending.
+[Weighted transfer and rate proof](im-results/trace-endpoint-and-rate-agent18.md) gives limsup (p−1) C_p <= 1/(3 log 2) as p decreases to 1, using the same relative spectral-transfer lemma with reversed primal/dual roles and a clipped-weight Jensen bound. This improves the previous upper coefficient 2 on the 1/(p−1) scale; the logarithmic growth-order gap is closed by Agent 33's later theorem below. The large-p asymptotic has upper error O(log(p)/p^(1/3)) in C_p/p and lower error O(log(p)/p); the trace limsup bound has upper error O(delta^(1/3) log(1/delta)) in delta C_(1+delta). Independent review pending.
 
 
 ## Sharp trace-endpoint asymptotic for all rectangular rank-one triples (Agent 33)
@@ -163,6 +163,11 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 ## Higher-rank logarithmic endpoint bound under spectral-range control (Agent 33)
 
 [Candidate theorem](im-results/spectral-range-trace-endpoint-agent33.md): let K be the ratio of the largest to smallest positive eigenvalue among the normalized densities |A_i/||A_i||_p|^p. If log K=o(log(1/(p−1))), then limsup (p−1)log(1/(p−1)) N_p/D_p≤1, uniformly in dimensions, ranks, and norm weights. In particular arbitrary equal-rank partial isometries with arbitrary scalar multiples have sharp logarithmic order, with coefficient between 2/3 and 1. Gram square-root comparison handles the large spectrum; the density affinity deficit pays for the low spectral mass. Faster unrestricted divergence would require a genuinely broad normalized spectrum. The exact coefficient and unrestricted multiscale estimate remain open.
+
+
+## Unrestricted logarithmic trace-endpoint order (Agent 33)
+
+[Candidate theorem and full proof](im-results/unrestricted-trace-logarithmic-order-agent33.md): for unrestricted rectangular complex matrices, 2/3≤liminf δ log(1/δ) C_(1+δ)≤limsup δ log(1/δ) C_(1+δ)≤6. This closes the logarithmic **growth-order** gap at p→1 with no assumptions on rank, normalized spectra, dimension, weights or vanishing deficits. A relative square-root regularization under a common block-diagonal Loewner majorant is controlled by a rank-one resolvent tangent bound and the relative power deficit. The sharp leading coefficient remains open; the controlled-spectrum coefficient 1 and sharp rank-one coefficient 2/3 are stronger restricted results. Independent review and novelty assessment pending.
 
 ## Further consequences and remaining obligations
 
