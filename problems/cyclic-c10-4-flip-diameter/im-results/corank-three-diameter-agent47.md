@@ -4,7 +4,7 @@
 
 ## 1. Coordinate model
 
-Put n=2m, d=m-2, k=binom(m,2). Williams, *The two higher Stasheff–Tamari orders are equal*, JEMS 28 (2026), Proposition 2.16 and Theorems 2.17/2.21, identifies triangulations with size-k collections of nonintertwining cyclically separated (d+1)-subsets, and flips with single exchanges. Thus we work with independent k-sets in the conflict graph of separated (m-1)-subsets of the cyclic labels 0,...,2m-1. Conflict means that the two subsets strictly alternate around the circle. Source: https://ems.press/journals/jems/articles/14298602 (journal title search identifies the same paper; theorem numbering as above).
+Put n=2m, d=m-2, k=binom(m,2). Williams, *The two higher Stasheff–Tamari orders are equal*, JEMS 28 (2026), Proposition 2.16 and Theorems 2.17/2.21, identifies triangulations with size-k collections of nonintertwining cyclically separated (d+1)-subsets, and flips with single exchanges. Thus we work with independent k-sets in the conflict graph of separated (m-1)-subsets of the cyclic labels 0,...,2m-1. Conflict means that the two subsets strictly alternate around the circle. Source: https://ems.press/journals/jems/articles/14298059 (DOI 10.4171/JEMS/1497).
 
 Represent a separated face as a cyclic binary word with m-1 ones. No adjacent ones; there are exactly two edges of type 00, since there are 2(m-1) mixed edges. Their starting positions have opposite parity: the intervening edges alternate 01 and 10, beginning and ending at a zero, so their number is even. Conversely, any even-start edge 2e -> 2e+1 and odd-start edge 2o+1 -> 2o+2 uniquely determine a face F(e,o) by alternating on all other edges. Indices e,o lie in Z/mZ. Hence exactly m² faces.
 
