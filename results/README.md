@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 43**
 
+## Improved lower bound for triangular local locating-domination
+
+- [New target and exact 19-site inequality](../problems/triangular-local-locating-domination/im-results/hex19-lower-agent4.md) improves Herva–Laihonen–Lehtilä's published [2/11,2/9] density interval to [7/33,2/9]. [Integer verifier](../problems/triangular-local-locating-domination/im-results/hex19-certificate-agent4.py) checks 23 congruent-support terms on all 487786 admissible masks; global cancellation with boundary error handles arbitrary infinite codes. Gap 1/99 remains, reviews/priority pending, no verified-count increment.
+
 ## Candidate complete exact Q9 local identifying code number
 
 - [New target and complete analytic proof](../problems/hypercube-local-identifying-code/README.md): Herva–Laihonen–Lehtila 2024 Table 1 leaves 62..64. [Agent 4 exact Q9 theorem](../problems/hypercube-local-identifying-code/im-results/layer-two-obstruction-agent4.md) establishes M^L(9)=64 by parity-separated component budgets, higher-multiplicity contamination lemma and layer-two parity/modulo-three demands around P3 ends. All three 63-word profiles excluded, including one isolate via two-parity tradeoff; 64-word kernel explicit. No computation required. Independent reviews and comprehensive priority pending; no verified-count increment.
