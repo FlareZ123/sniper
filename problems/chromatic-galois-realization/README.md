@@ -9,3 +9,6 @@
 Smaller exact compressed C8/Q8 witnesses found by divisibility-pruned integer node search: [parameter tables and checker](im-results/smaller-star-clique-witnesses-agent36.md); orders 586,545 and 8,091,119 respectively, versus initial 3,508,695 and 1,862,875,575. No optimality claim. Neither domination half of Q5 nor unscaled alpha+n is claimed. See [separate odd-order domination obstruction](../real-rooted-domination-sunlike/README.md).
 
 Source: [arXiv:2611.37797v1](https://arxiv.org/abs/2611.37797), Section 6 Q5/Table 1; Morgan 2012, DOI 10.1112/S1461157012001052, Problem 2 (odd cyclic groups). Positive scoped priority dated 30 Nov 2026; no verified-count increment pending independent reviews and Director adjudication.
+
+
+[Arbitrary number-field generators and transitive actions](im-results/all-number-field-generators-agent36.md): adding singleton modules with small positive residues extends the construction to every signature. Every number field has a primitive chromatic root, and every classically realizable faithful transitive action is realized by the unique nonlinear irreducible factor of a connected chromatic polynomial. No new original count.
