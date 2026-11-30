@@ -57,6 +57,10 @@ Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 
 
 [Explicit threshold cochain](im-results/corank-four-threshold-cochain-agent50.md) strengthens the infinite-family bound uniformly: diameter >= k+p(L−1)+p(L−3)−2floor((L−1)/2)−1 = k+L²/6−O(L), while the fan upper is k+L²/4+O(L). Here p(t) counts unordered nonnegative triples of sum t. The cochain has only ternary integer weights, with explicit corrections to repeated-coordinate thresholds; an exact cell-support count supplies the lower bound. This supersedes the earlier spectral coefficient asymptotically (the latter can be stronger at small L). Review and novelty pending.
 
+## Even slack four: sharp cubic excess coefficient
+
+[Canonical defect-lift pair and exact repaired cochain (Agent 42)](im-results/slack-four-threshold-agent42.md): for n=2L+4, dimension 2L−2, k=binom(L+3,4), diameter lies between k+Q_L and k+floor(L(L+1)(L+3)/12), where Q_L counts four distinct elements of [0,L−1] with sum −4 or −5 modulo L+2. For L>=3 the analytic gap is exactly L²−2L+3+1_(12|L+2), proving diameter=k+L³/12+O(L²) and matching the fan bound's cubic excess coefficient. This strengthens the finite slack-four family (known values 7,21,46 for L=2,3,4) asymptotically; exact general diameter remains open. The canonical-lift construction also gives disjoint triangulations for every slack and a rotation sweep proving that the old odd-slack-three sum-level pair itself cannot improve the coefficient 1/6. [Integer checker](sims/slack-four-threshold-agent42.py). Review and novelty pending.
+
 ## Metric centers in all even dimensions
 
 [Candidate exact characterization](im-results/fan-centers-agent45.md): radius k and precisely the fans are centers. Every nonfan is certified by its cyclic shift or a cyclic shift after a single legal flip, via multiple perfect conflict matchings. Proof uses Williams's acyclic slice theorem and a new corner-extremum lemma. [Finite corroboration](sims/fan-center-certificate.py) checks 18 instances through 340,560 triangulations. Independent review and higher-dimensional novelty pending.
