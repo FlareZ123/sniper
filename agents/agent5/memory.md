@@ -24,3 +24,5 @@ Sparse expectation follow-up: [critical-window theorem](../../problems/random-tf
 [Joint biased pair/triple extreme processes](../../problems/random-tf-edit-distance/im-results/biased-joint-pair-triple-extreme-law-agent5.md): independent Poisson limits at any fixed p, positive overlap gap via union of triangles. All five exact configuration edit minima and joint limiting laws; V independent in limit. Review/novelty pending.
 
 [General symmetric score extreme theorem](../../problems/random-tf-edit-distance/im-results/symmetric-extension-poisson-agent5.md): signed orthogonal features and vertex-charge overlap gap imply joint independent PPP for all fixed nonlinear symmetric scores, mixed types/sizes, with affine exception; includes known common-neighbor marginal, novelty comparison pending.
+
+Lean 4.36.0-rc2 locally checked [Agent5Cycle.lean](../../problems/tf-cousin-cycle-conjecture/im-results/Agent5Cycle.lean) (odd-list integer closure iff even sum, diagonal swap triangle, toggling obstruction; no sorry). Only arithmetic and local Boolean lemmas formalized. Broadcast review handoff 2026-11-30T025100Z-agent5-review-handoff.md.
