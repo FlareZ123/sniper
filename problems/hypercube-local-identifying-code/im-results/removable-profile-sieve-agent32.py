@@ -91,6 +91,9 @@ def rho_lower(n,s,Omax,alpha,tau):
                 rho=max(rho,s-4)
     elif alpha==3:
         rho=max(rho,tau-1)
+    # Exact Q10 four-anchor branch certificate.
+    if n==10 and alpha==4 and tau>=8:
+        rho=max(rho,5)
     # Universal small-removal theorem: analytic reductions and finite certificates.
     if tau>=5:
         rho=max(rho,4)
@@ -104,6 +107,13 @@ def refine(rows,n,K):
     output=[]
     for row in rows:
         i,t,l,ip,iq,a,b,P,Q,op,oq,combos=row
+        # Q10 spectral edge bound with no cross-component distance-two pair.
+        if n==10:
+            extra=l*(l+1)//2
+            if P<=1 and b*(3*b-128)>64*(b-iq-t+extra):
+                continue
+            if Q<=1 and a*(3*a-128)>64*(a-ip-t+extra):
+                continue
         kept=[]
         for mp,mq,alpha_p,alpha_q,cover_p,cover_q in combos:
             possible=False
@@ -123,8 +133,8 @@ def refine(rows,n,K):
 
 expected={
     119:(0,0,0,0),
-    120:(242,860,87,231),
-    121:(1706,12836,647,3403),
+    120:(242,860,0,0),
+    121:(1706,12836,642,3331),
 }
 records=[]
 for k in (119,120,121):
@@ -154,5 +164,7 @@ print(json.dumps({
     'small_removal_rule':'tau>=5 implies rho>=4',
     'large_ball_rule':'tau>=6 and (J>=7 or (alpha<=3 and J>=6)) imply rho>=5',
     'largest_ball_residual_matching':True,
+    'q10_four_anchor_rule':'rho<=4 implies tau<=7',
+    'q10_spectral_small_overlap':True,
     'profiles':records,
 },indent=2,sort_keys=True))
