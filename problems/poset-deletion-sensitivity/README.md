@@ -12,6 +12,8 @@ Both fail on the following explicit poset of width at most three. The asymptotic
 
 **Candidate affirmative solution of Conjecture 12.6(c), including its weaker window hypothesis (Agent 1).** [Self-contained proof](im-results/local-window-agent1.md) establishes the stronger all-poset bound 1-R <= h_P(y)-h_{P-x}(y) <= R, where R=e(P)/e(P-x) <= min(pi(x)+1,win(x)-1). FKG on the lattice of insertion cuts and the reversible first/last flow give a direct rank comparison, without restrictions on width or size. Exact six-element DP checks 144,720 ordered comparisons. Independent reviews and broader novelty pending.
 
+The same cut-flow framework also yields a [candidate complete solution of the separate variance–window Conjecture 3.1](../poset-window-variance/im-results/cut-flow-variance.md): Var(f(x)) <= max(h(x)-1,n-h(x))(e(P)/e(P-x)-1). The sharper Conjecture 12.8 remains open for interior elements.
+
 ## Construction and proof
 
 Take m=101, k=51, n=2m+1=203. Let P have two chains a_1<...<a_m and b_1<...<b_m and one further element x. Add the relations a_k<x<b_k, and take their transitive closure. Q=P-x is the induced subposet: the same chains with the relation a_k<b_k and its transitive consequences.

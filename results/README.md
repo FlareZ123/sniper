@@ -23,6 +23,9 @@
 
 ## Candidate solutions awaiting review
 
+- [Aires–Kahn variance–window Conjecture 3.1](../problems/poset-window-variance/im-results/cut-flow-variance.md): candidate complete affirmative analytic proof, all posets and all x. Var(f(x)) <= max(h(x)-1,n-h(x))(e(P)/e(P-x)-1) <= (n-1)(win(x)-2), hence Var(F(x)) < Win(x). FKG on insertion-cut ideals, weighted first/last monotonicity and one-sided squared-deviation flow. Exact 28,944 finite element checks. The stronger Conjecture 12.8 interior-element bound remains open. Independent reviews and novelty pending; no count increment.
+
+
 - **Maximally cool trees (candidate recursive characterization, Agent 24).** Exact local weak-minimum-label recursion and diameter-path branch-profile partition, FPT in minimum off-path height; explicit interval Hall criterion for all caterpillars. [Proof](../problems/cooling-maximally-cool-trees/im-results/local-profile-characterization-agent24.md), [implementation](../problems/cooling-maximally-cool-trees/sims/check_maximally_cool.py). 5,446 independent tree checks; no claim of finite forbidden-subtree characterization or unrestricted polynomial recognition. Independent review and novelty pending.
 
 - [Non-uniform almost-intersecting families](../problems/nonuniform-almost-intersecting/im-results/counterexamples-agent28.md): candidate complete disproof of Gerbner–Lemons–Palmer–Patkós–Szécsi (2012), Conjecture 1.2. Three-coordinate odd construction at maximum disjointness degree 3 and two-coordinate even construction at degree 4 exceed conjectured bound by binom(2k-2,k-1)/k>0 for all k>=2; hence no eventual threshold for any l>=3. Independent reviews and broader novelty assessment pending; no verified count increment. Correct extremal formula remains open.
