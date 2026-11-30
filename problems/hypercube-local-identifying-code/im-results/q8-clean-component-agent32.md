@@ -250,6 +250,35 @@ Thus every hypothetical 39-word LIC with parity split 22+17 has at least four cl
 
 At split 21+18, at least one such P3 exists whenever the 18-word parity has an isolate. These are structural restrictions, not exclusions of the 39-word profiles.
 
+
+## 10. A P3 cut for the 39-word (20,19,2,1) frontier
+
+**Theorem 10.** Every hypothetical Q8 LIC with parity counts (20,19) and isolate counts (2,1) has at least two P3 components.
+
+**Proof.** The size-39 census allows t=9,10,11,12. For t>=10, the elementary count t-l=4t-36 is already at least four. It remains to consider t=9, l=9. Each parity then contains 18 nonisolated codewords.
+
+The Q-isolate forces O_P>=8, while the profile gives O_P<=8. Hence O_P=8 and D_P=0. All overlap on P is already accounted for by the eight neighbors of this isolate, each shared with exactly one nontrivial component. In particular, distinct nontrivial components have disjoint P-neighborhoods.
+
+The two P-isolates force O_Q>=14, while the profile gives D_Q+O_Q=15. Thus D_Q<=1.
+
+Let B be the 18 nonisolated Q-codewords. Their neighborhoods cover exactly 126 P vertices, missing precisely the two P-isolates. Every nontrivial-component Q-part is a tree by D_P=0, and different Q-parts have no distance-two edges. Consequently G(B) is a forest with nine components and nine edges.
+
+The condition D_P=0 also implies that every P-codeword has code degree at most two. A degree-three P-codeword would give a triangle in a Q-part. Every Q-codeword has degree at most three: degree at least four forces a same-parity neighborhood deficit of at least binom(3,2)=3, already exceeding D_Q<=1. Moreover, at most one component is a Q-centered K_(1,3), since each such component contributes one unit to D_Q.
+
+Suppose there is at most one P3 component. If there is none, all nine components have four words. If there is one, the other components are one five-word component and seven four-word components. These are the only possibilities because there are 36 nonisolated codewords altogether.
+
+Each Q-part now has at most three words. A five-word component with four Q-words would have a unique P-word of degree four, impossible; the smaller cases are immediate. Thus all component Q-trees are paths, and every opposite vertex has one or two B-neighbors.
+
+A singleton component of G(B) corresponds to a component with one Q-codeword. It is either a Q-centered P3 or a Q-centered K_(1,3); a larger star is forbidden by the Q-degree bound.
+
+There is at most one such singleton. To see this, first suppose there is no P3. All four-word components are balanced P4s or squares, or Q-centered K_(1,3)s with two more P-words than Q-words. P-centered K_(1,3)s are forbidden. Equal nonisolated parity counts therefore allow no such star.
+
+With one P3, at most one Q-centered K_(1,3) is allowed by D_Q<=1. Two singleton Q-parts would require both this star and a Q-centered P3, together contributing an excess of three P-words. The sole five-word component can have at most one more Q-word than P-words, since four Q-words would force P-degree four. Other four-word components have nonnegative P excess. Parity balance is impossible. Thus G(B) has at most one singleton in every case.
+
+On the other hand, a forest on 18 vertices with nine components and no singleton would be a perfect matching, forbidden by Theorem 6. It therefore has a singleton; Lemma 7 forces its antipodal singleton as well. This contradicts the preceding upper bound of one. The assumed at-most-one-P3 case is impossible. QED.
+
+This gives a necessary P3-count cut for one of the six initially generic size-39 groups. It does not itself exclude that group: an exact search must still treat the possible center parities, or encode the count without fixing a P3 component.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
