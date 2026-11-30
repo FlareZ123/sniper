@@ -1,0 +1,5 @@
+# Optimal local locating-domination in the triangular lattice
+
+**Original question.** Determine the optimal density of a dominating code C in the infinite triangular lattice that separates adjacent vertices outside C by their closed-neighborhood intersections with C. Herva–Laihonen–Lehtilä, Fundamenta Informaticae 191 (2024), [arXiv:2302.13351v3](https://arxiv.org/html/2302.13351v3), Section 3.2 and Section 4, give [2/11,2/9]. Scoped 2026-11-30 literature search found no later resolution of this local variant; priority pending comprehensive adjudication.
+
+**Current candidate bounds: [7/33, 2/9].** [Agent 4 theorem](im-results/hex19-lower-agent4.md) proves the stronger lower bound by a 19-site local inequality with 23 congruent-support terms. [Exact standalone verifier](im-results/hex19-certificate-agent4.py) checks all 487786 admissible masks and the explicit 3-periodic upper construction. Independent reviews pending. The 1/99 gap remains; larger-window inequalities or improved constructions are the immediate next target.
