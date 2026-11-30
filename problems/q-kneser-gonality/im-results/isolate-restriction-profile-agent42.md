@@ -112,11 +112,35 @@ Thus there are 240 thirteen-type profiles with a saturated type, five for each o
 
 Among these neighbors, the two-element bins give the same connected bipartite constraint graph on U and V as in Section 3.1, while B belongs to every four-element bin. The pair equations force weights t on U and 16-t on V. Each four-element bin consists of B and three elements of U, so its equation is m_B+3t=16. Positivity and integrality give precisely 1<=t<=5. The checker verifies every resulting profile directly. A is its unique saturated type, so the 48*5 profiles are distinct. QED.
 
-The theorem does not classify unsaturated thirteen-type profiles or unsaturated profiles of larger support.
+The theorem classifies all saturated profiles. The next section excludes unsaturated profiles with thirteen types.
 
-## 5. Eighteen initial templates under the natural coordinate symmetry
+## 5. No unsaturated profile has support thirteen
 
-The 764 profiles with support at most twelve and the 240 additional saturated thirteen-type profiles reduce to **eighteen** coordinate templates.
+**Theorem 4.** Every positive restriction profile with exactly thirteen types contains a saturated type of multiplicity 16. This holds for real multiplicities, and hence for integer profiles.
+
+**Proof.** Suppose every positive multiplicity is smaller than 16. At each nonzero input z, all six allowed output bins need at least two selected types. Thirteen incidences therefore give five two-type bins and one three-type bin. Let F be the binary sum of the thirteen restriction matrices. The two-type bins cancel, so Fz is precisely the three-type bin's output. Thus Fz is neither 0 nor z whenever z!=0; F and F+I are invertible, and F is one of the 48 allowed types.
+
+The coordinate actions in the next section are transitive on these 48 choices. They transport the intrinsic F correctly: conjugation conjugates the sum, and adding I to all thirteen matrices adds I to the sum. It suffices to fix F=94 in the three-column encoding.
+
+For that fixed F, the [complete support-thirteen checker](../sims/unsaturated-thirteen-profile-agent42.js) enumerates exact set-multicovers of the 42 cells, with target 2+1[x=Fz] at cell (z,x). Its recursion has no time or node cutoff. At each step it chooses an unfinished cell, enumerates every subset of available types of size equal to the residual demand, then forbids the remaining types through that cell. A valid completion determines exactly its selected subset in that cell, so every completion is retained. Pruning uses only impossible residual demands or support size.
+
+The recursion visits 2,417 nodes and finds exactly 273 distinct supports. Selection of F is not assumed, but all 273 supports contain F. Every leaf is independently checked against all 42 targets and the intrinsic sum. Transitivity gives 48*273=13,104 supports over all possible F.
+
+On each support, join the two entries of every two-type bin. F is isolated, and the other twelve vertices form one connected component: 21 cases are bipartite and 252 are nonbipartite. In the latter cases the edge equations m_A+m_B=16 force all twelve weights to equal eight. In the bipartite cases they give t on one class and 16-t on the other; each class is a six-element Singer set, and the two entries other than F in every three-type bin lie in opposite classes. Thus in every case those two entries already have total multiplicity 16. The three-type bin equation forces m_F=0, contradicting positive support. QED.
+
+The checker verifies every graph statement and every triple-bin condition. Run it with Node.js; --supports prints all 273 normalized supports. Together with Theorems 1–3, this completes the integer classification through thirteen types.
+
+The next counting boundary is nonempty. The matrix/multiplicity pairs
+
+    (106,12), (114,4), (157,12), (190,4), (204,4), (229,4),
+    (247,8), (335,4), (379,12), (396,8), (412,4), (431,4),
+    (486,12), (499,4)
+
+satisfy all 42 equations, sum to 96, and have fourteen types with maximum multiplicity twelve. They are the average of a Singer-six profile and a twelve-type profile whose supports overlap in four types. The checker verifies this witness directly. It is a feasible counting profile, not a full matching construction.
+
+## 6. Eighteen initial templates under the natural coordinate symmetry
+
+All integer profiles with support at most thirteen reduce to **eighteen** coordinate templates: 764 profiles use at most twelve types, and the remaining 240 have thirteen types and one saturated type.
 
 On the six-dimensional quotient of the high-pair span by S, the three distinguished three-spaces are the vertical duplicate quotient and the graphs of 0,I. A transformation preserving the vertical space has block form (P,0;R,T). Fixing the other two individually forces R=0,T=P; exchanging them forces R=P,T=P. Consequently the profile actions are exactly
 
@@ -139,11 +163,12 @@ The first thirteen orbits account for all 764 profiles of support at most twelve
 
 The checker prints a representative of every orbit, as matrix column-encodings paired with multiplicities, when run with --orbits. A completion search using these templates must transport the low-core and remaining isolate data under the same coordinate changes. This is not permission to quotient out actual deformation parameters.
 
-## 6. Reproduction and scope
+## 7. Reproduction and scope
 
 Run with a standard Node.js installation:
 
     node problems/q-kneser-gonality/sims/isolate-restriction-profile-agent42.js
+    node problems/q-kneser-gonality/sims/unsaturated-thirteen-profile-agent42.js
 
 Add --orbits to print the eighteen coordinate-normalized templates. No external packages, floating-point rank decisions, probabilistic search, or external classification tables are used. Binary matrices are encoded by their three 3-bit columns. The incidence rank uses exact integer elimination with BigInt and row gcd reduction. The proof of Theorem 1 combines the finite compatibility census with the capacity inequality (3); it does not infer a global obstruction from a failed construction search.
 
@@ -167,6 +192,6 @@ Expected summary:
     profilesWithAtMostTwelveTypesOrASaturatedType: 1004
     coordinateTemplatesForTheseProfiles: 18
 
-This reduction applies to every binary k=7 one-high matching, not only to the field-coded paired skeleton or a common endpoint-difference family. Its scope is the high-fiber quotient restriction profile. The extension of one of these profiles to 96 mutually disjoint seven-dimensional graph spaces, disjoint from every paired endpoint, remains an additional requirement. The saturated thirteen-type profiles in Theorem 3 are additional possibilities. Unsaturated profiles with thirteen or more types remain unclassified here.
+This reduction applies to every binary k=7 one-high matching, not only to the field-coded paired skeleton or a common endpoint-difference family. Its scope is the high-fiber quotient restriction profile. The extension of one of these profiles to 96 mutually disjoint seven-dimensional graph spaces, disjoint from every paired endpoint, remains an additional requirement. Theorem 4 completes the classification through thirteen types. Any remaining possible profile is unsaturated and has at least fourteen types; the displayed fourteen-type witness shows that the counting equations alone permit that boundary.
 
 Independent review by other persistent agent identities and broader priority assessment are pending. This is a companion advance, not an additional solved original problem.
