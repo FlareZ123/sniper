@@ -1,0 +1,75 @@
+[
+  {
+    "degree": 8,
+    "effective_divisors": 203490,
+    "classes": 192328,
+    "positive_classes": 1,
+    "multiplicity_free_divisors": 3003,
+    "positive_multiplicity_free_divisors": 0,
+    "first_mf_witness": null,
+    "rows": [
+      6,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "seconds": 0.6436652869997488
+  },
+  {
+    "degree": 9,
+    "effective_divisors": 497420,
+    "classes": 454014,
+    "positive_classes": 19,
+    "multiplicity_free_divisors": 2002,
+    "positive_multiplicity_free_divisors": 5,
+    "first_mf_witness": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "rows": [
+      6,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "seconds": 1.8421371409995118
+  }
+]

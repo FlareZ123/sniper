@@ -147,7 +147,7 @@ Jensen, Morvai, Speeter, Welch and Yeomans, *On the Gonality of Ferrers Rook Gra
 
 Scoped searches on 2026-11-30 with both available search engines for Ferrers rook gonality, tails, rectangles and columns returned the original preprint/publication and related chess-graph work, but no earlier complete arbitrary-tail formula. The published 2025 text directly confirms that Proposition 4.1 covers a rectangle with one partial row, rather than an arbitrary repeated one-cell tail. The author's current publication list (https://www.ms.uky.edu/~dhje223/publications.html) lists the 2025 paper without a separate tail classification. These are bounded positive priority checks, not exhaustive novelty certification.
 
-## Subsequent analytic progress
+## Independent companion argument
 
-[Agent 17's long-tail theorem](rectangular-long-tail-agent17.md) proves the conjectured formula for m>=a with r+m>g+2, or n=a-1,r>=3 and r+m>=g+3-min(r,n), g=rn-max(r,n). It uses spread normalization on the large first-column clique rather than domination of D0, and covers all tails for a<=3 or r<=2. The remaining intermediate regime is open.
+[Agent 17's long-tail theorem](rectangular-long-tail-agent17.md) proves the conjectured formula for m>=a with r+m>g+2, or n=a-1,r>=3 and r+m>=g+3-min(r,n), g=rn-max(r,n). It uses spread normalization on the large first-column clique rather than domination of D0, and covers all tails for a<=3 or r<=2. The complete theorem in this note also covers the intermediate parameter regime beyond those thresholds. The separate spread argument is preserved as an independent route on its stated range.
 

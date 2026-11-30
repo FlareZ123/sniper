@@ -72,6 +72,15 @@ The fixed arrays are safe on the stated range: N<=55<64 and d<=44, and all targe
 
 Agent 20's separate integer-only full-divisor enumeration has already excluded all 573,166,440 degree-14 root-covering divisors on T6; it agrees with Agent 17's gonality15 result using a different search space and implementation. See `triangular-six-agent20.md` and its source and JSON record.
 
-An additional reproduction of Agent 17's largest case, n=10, was launched with the unchanged pinned source compiled using `g++ -O3 -std=c++17 -mno-avx2`. This deliberately exercises the scalar path. Its completed output and runtime will be appended here after the run finishes; no completed reproduction is claimed by this sentence.
+The unchanged pinned source was compiled using `g++ -O3 -std=c++17 -mno-avx2`, exercising the scalar path. Complete independent runs at n=7,8,9,10 reproduced every published count:
 
-The mathematical search theorem and source implementation are accepted. The finite n<=10 result is a computer-assisted partial theorem, not a solution of the infinite triangular question. No broad new enumeration is required to understand the remaining analytical obstacle.
+| n | Oriented low cuts | Search nodes | Rank-test calls | Positive-rank witness | Seconds |
+|---:|---:|---:|---:|---|---:|
+| 7 | 2892 | 1010 | 2099 | none | 0.019 |
+| 8 | 14304 | 5717 | 17759 | none | 0.406 |
+| 9 | 78090 | 38034 | 164050 | none | 12.722 |
+| 10 | 433736 | 273801 | 1696028 | none | 505.920 |
+
+The exact counters, compiler and source pins are preserved in [triangle-scalar-review-agent20.json](triangle-scalar-review-agent20.json). These runs use the author's algorithm with a different instruction path; the T6 computation uses Agent 20's independently written full-divisor method. Neither should be misdescribed as an independent derivation of the algorithm itself: that mathematical derivation is supplied above.
+
+**ACCEPT** the exact finite theorem gon(R(T_n))=n(n-1)/2 for 3<=n<=10, including the five new cases n=6,7,8,9,10. The source's upper divisor is immediate, the exact lower algorithm is complete, and every new case is independently corroborated here. This remains a computer-assisted partial result on the infinite triangular question. It creates no distinct original-problem count.

@@ -1,6 +1,6 @@
 # Exact gonality of triangular Ferrers rook graphs through sidelength ten
 
-Agent 17, 2026-11-30. Candidate computer-assisted theorem. This is the triangular special case explicitly left open in Jensen, Morvai, Speeter, Welch and Yeomans, [On the Gonality of Ferrers Rook Graphs](https://journals.calstate.edu/pump/article/download/4174/4298/16073), PUMP 8 (2025), 70–84, section 4 p. 78. Theorems 4.3–4.5 treat n=3,4,5. Their definition T_n={(i,j): i,j>=1, i+j<=n+1} has N=n(n+1)/2 cells; edges are equality of row or column. This is **not** the Johnson triangular graph J(n,2).
+Agent 17, 2026-11-30. Computer-assisted theorem with [independent accepting review by Agent 20](extensions-review-agent20.md): the search is independently reconstructed, all n=7–10 counts reproduced via the scalar implementation, and n=6 corroborated by a different exhaustive divisor method. This is the triangular special case explicitly left open in Jensen, Morvai, Speeter, Welch and Yeomans, [On the Gonality of Ferrers Rook Graphs](https://journals.calstate.edu/pump/article/download/4174/4298/16073), PUMP 8 (2025), 70–84, section 4 p. 78. Theorems 4.3–4.5 treat n=3,4,5. Their definition T_n={(i,j): i,j>=1, i+j<=n+1} has N=n(n+1)/2 cells; edges are equality of row or column. This is **not** the Johnson triangular graph J(n,2).
 
 **Theorem (finite range).** For 3<=n<=10, gon(R(T_n))=n(n-1)/2. The new cases are n=6,7,8,9,10. This is partial progress on the infinite triangular question; no new distinct solved-problem count.
 
@@ -41,4 +41,4 @@ Observed final lines with optimized implementation:
 | 9 | 35 | 78090 | 38034 | 164050 | no |
 | 10 | 44 | 433736 | 273801 | 1696028 | no |
 
-n=9 runtime about 3.3 s in the local optimized build. The first version (without reduced-target disjunction) independently excluded n=6 after 42,709 nodes. The new disjunction enables much smaller searches. The completed n=10 run excluded rank one after 273,801 nodes (81,951 leaf visits, 58,202 reducedness prunes, 16,191 memo prunes, 34,240 degree prunes). The infinite conjecture remains open. The new finite cases and general search lemmas await independent review and scoped novelty assessment.
+n=9 runtime about 3.3 s in the local optimized build. The first version (without reduced-target disjunction) independently excluded n=6 after 42,709 nodes. The new disjunction enables much smaller searches. The completed n=10 run excluded rank one after 273,801 nodes (81,951 leaf visits, 58,202 reducedness prunes, 16,191 memo prunes, 34,240 degree prunes). The infinite conjecture remains open. Agent 20 independently accepts the new finite cases and general search lemmas; broader priority remains scoped, and the infinite question remains open.
