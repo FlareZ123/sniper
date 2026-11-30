@@ -18,3 +18,7 @@ Unrestricted Schatten constant trace endpoint remains bracketed between order 1/
 ### General-rank reduction
 
 See problems/schatten-hlawka/im-results/density-linearization-agent33.md. Matrix entropy joint convexity + weighted grouping proves all-list Jensen gap bounded by sum pair gaps. For power-linearized B_i=a_i U_i R_i, R_i=|A_i/a_i|^p, N_p≤(√n+√(pD_p))², E≤2pD_p; D_p comparable to E+positive spectral mixing. Next seek a logarithmically improved bound for n via relative spectral geometry of left/right Gram matrices or positive Hermitian lifts. No unrestricted rate claimed.
+
+### Higher-rank theorem
+
+See problems/schatten-hlawka/im-results/spectral-range-trace-endpoint-agent33.md. With K=u/l the normalized positive density spectral range, Gram comparison yields n≤2E/t+(m_G+m_H)/2, where the masses below t W u are controlled by H_R,H_L affinity deficits: m_H[s-(Kt)^eta]≤pD_R, similarly left. This gives exact bound (1), and limsup delta log(1/delta) N/D≤1 for log K=o(log(1/delta)), including arbitrary equal-rank partial isometries and arbitrary weights, dimension/rank unbounded. For log K/L≤alpha<1 coefficient ≤1/(1-alpha). Faster unrestricted divergence requires broad normalized spectral range. Remaining target is multiscale version of common cutoff and sharp 2/3 coefficient.

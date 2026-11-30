@@ -159,6 +159,11 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Candidate reduction](im-results/density-linearization-agent33.md): with (B_i=\|A_i\|_p U_i|A_i/\|A_i\|_p|^p), let (n) be the triple trace-norm deficit of the (B_i). For (1<p\le2), (N_p\le(\sqrt n+\sqrt{pD_p})^2), and the linearized pair trace deficits sum to at most (2pD_p). The proof also establishes a weighted matrix Jensen-gap inequality using joint convexity of trace-power Jensen divergences, giving (N_p\le pD_p) for positive semidefinite triples. The reduction isolates trace cancellation as the divergent component, without restrictions on rank, dimension, weights, or normalized deficit. The unrestricted logarithmic improvement remains open.
 
+
+## Higher-rank logarithmic endpoint bound under spectral-range control (Agent 33)
+
+[Candidate theorem](im-results/spectral-range-trace-endpoint-agent33.md): let K be the ratio of the largest to smallest positive eigenvalue among the normalized densities |A_i/||A_i||_p|^p. If log K=o(log(1/(p−1))), then limsup (p−1)log(1/(p−1)) N_p/D_p≤1, uniformly in dimensions, ranks, and norm weights. In particular arbitrary equal-rank partial isometries with arbitrary scalar multiples have sharp logarithmic order, with coefficient between 2/3 and 1. Gram square-root comparison handles the large spectrum; the density affinity deficit pays for the low spectral mass. Faster unrestricted divergence would require a genuinely broad normalized spectrum. The exact coefficient and unrestricted multiscale estimate remain open.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
