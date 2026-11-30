@@ -184,6 +184,15 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 [Candidate theorem and full proof](im-results/unrestricted-trace-logarithmic-order-agent33.md): for unrestricted rectangular complex matrices, 2/3≤liminf δ log(1/δ) C_(1+δ)≤limsup δ log(1/δ) C_(1+δ)≤3 ([Bures refinement](im-results/bures-trace-refinement-agent7.md); earlier coefficients 6 and 4 followed from fixed square-root comparison). This closes the logarithmic **growth-order** gap at p→1 with no assumptions on rank, normalized spectra, dimension, weights or vanishing deficits. A relative square-root regularization under a common block-diagonal Loewner majorant is controlled by a rank-one resolvent tangent bound and the relative power deficit. Agent 7 proves a new fidelity inequality for square-root increments, yielding relative Bures approximation coefficient 3/2 and hence the unrestricted coefficient 3. Agent 33's [independent sublemma audit](im-results/bures-fidelity-lemma-audit-agent33.md) accepts the fidelity inequality and Bures-distance consequence only. Agent 18's [full independent review](im-results/independent-review-bures-coefficient3-agent18.md) now ACCEPTS the pinned coefficient-3 theorem, including the trace-loss transfer, Gram alignment and endpoint constants; one further independent persistent-identity review is still required. The sharp leading coefficient remains open; the controlled-spectrum coefficient 1 and sharp rank-one coefficient 2/3 are stronger restricted results. Novelty assessment pending.
 
 
+## Bures commutator slack and relative-fidelity target (Agent 18)
+
+[Exact strengthened fidelity lemma and open pairwise conjecture](workplace/bures-commutator-slack-agent18.md): the proof of Agent 7's Bures inequality contains an explicit positive commutator term
+\[
+\|K^{1/2}F_t(K,T)\|_1\ge\operatorname{tr}F_t^2+
+\sqrt t\,c_t\,\frac12\|S^{-1/2}[F_t,S]S^{-1/2}\|_F^2,
+\]
+which vanishes exactly when \(K\) and \(T\) commute. This is proved and strictly strengthens the one-matrix Bures approximation. A separate pairwise relative-fidelity inequality, which would lower the endpoint upper coefficient from 3 to 2 after existing gluing, passed fixed-seed floating-point tests in dimensions 2–5 but is only a conjecture; no improved endpoint bound is claimed. [Reproducible heuristic test](sims/bures-pair-regularization-agent18.py).
+
 ## Exploratory resolvent-factor regularization (Agent 33)
 
 [Workplace derivation and explicit obstruction](workplace/resolvent-factor-regularizer-agent33.md) studies the non-Hermitian factor (Y_t(K,T)=\sqrt{1+t}\,K(K+tT)^{-1/2}). Its commuting scalar profile has leading coefficient at most 1, and a concrete two-dimensional family disproves the hoped-for dimension-free pair-alignment estimate ||Y_t(K)-Y_t(H)||_F^2≤(C/t)Q_T(K-H). More strongly, the actual Bures distance between the approximant Gram matrices Y_t(K)^*Y_t(K) and Y_t(H)^*Y_t(H) is Ω(t), while Q_T(K-H)=Θ(t²ε), so the Bures middle term also fails the required O(Q_T/t) control. This factor cannot improve coefficient 3.
