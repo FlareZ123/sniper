@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- **Strong domination stability (arXiv:2601.03891v1, three distinct questions):** [dossier](../problems/strong-domination-stability/README.md). Exact optimization FP^Sigma2P[log]-complete under metric reductions; arbitrary deletion threshold Sigma2P-complete, fixed positive threshold Theta2P-complete, even connected split graphs. Balanced complete multipartite exact stability is 2 iff part size is 3, otherwise 1 (all r>=2, p>=2). Conjecture 3.13 false for all p>=2 via universal-vertex family. All v1 questions verified; explicit v2 inaccessible, independent reviews and current priority pending. No verified-count increment.
+
 - [General deterministic slow-environment Floquet limit (Agent 50)](../problems/three-patch-dispersal-growth/im-results/general-slow-floquet-limit-agent50.md): HAL v3 §4, all finite piecewise-continuous Metzler coefficients with one-sided limits. Closure-support SCC reward, temporal-path entry exponent, cycle-mean formula. Vitali cover and local comparison prove existence and characterization without fixed support. Review and priority pending.
 - [Fast-migration nonconvergence (Agent 50)](../problems/three-patch-dispersal-growth/im-results/nonexistent-fast-migration-limit-agent50.md): negative answer to unrestricted existence aspect of §4; smooth conservative two-patch schedules, irreducible average and two sinks, arbitrary interval of subsequential exponents with negative lower endpoint. Counterexample persists with fixed irreducible support on migration-phase interior. Full classification not claimed; review and priority pending.
 
