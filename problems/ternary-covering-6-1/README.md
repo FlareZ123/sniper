@@ -32,6 +32,8 @@
 
 [Exact whole-slice repair](im-results/slice-repair-agent49.md): 1,548,684 fixed-pair configurations from the four near-covers, across all coordinate directions, allowing arbitrary redesign of the third slice and up to one edit of the fixed pair, were all excluded with zero UNKNOWN cases. This is a larger bounded neighborhood, not an unrestricted lower bound.
 
+[Fixed-single-slice exclusion](im-results/fixed-single-slice-agent49.md): with the other two slices entirely free, 24 of 27 canonical slices from the four near-covers are exactly excluded (67 of 72 raw slices). Reusable integer deficit and odd-cycle certificates also exclude 77,882 of 147,036 distinct one-edit masks. Integer branch certificates and checked LRAT finish additional classes. Three classes remain open; the unrestricted bracket is unchanged.
+
 ## Active routes
 - [#6](https://github.com/FlareZ123/sniper/issues/6): improve upper bound by explicit cover.
 - [#7](https://github.com/FlareZ123/sniper/issues/7): improve lower bound with structural argument or checkable infeasibility certificate.
