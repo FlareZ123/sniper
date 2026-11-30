@@ -117,3 +117,6 @@ Additional #116 theorem: problems/graph-digraph-degree-count/im-results/few-hubs
 
 
 Strengthened few-hub theorem replaces deterministic split: weighted Vandermonde adds t auxiliary leaf positions, global balanced signs give E[Y_i²]<=s_i, and exact factorial curvature plus Jensen gives D/G² <= max(1,2sqrt(M)) exp((h-1)/4 sum_i 1/(d_i-h+2)). Uniform square-root order for growing h with d_i>=h-1+c h²; polynomial when exponent O(log M). See problems/graph-digraph-degree-count/im-results/few-hubs-leaves-agent20.md. Prior weaker proof remains at commit 8a0d5f768a3e85d2943c8d6b0ab1b6b3bbe918fd; independent review needed.
+
+
+Bounded-exception theorem in problems/graph-digraph-degree-count/im-results/few-exceptional-degrees-agent20.md (e3655113): for fixed h hubs and remaining maximum K, D/G²<=C_(h,K) max(1,2M)^(2J+h(h-1)+1/2), J=(2h+1)h(h-1)+2hK(K+1). Conditional hub adjacency, bounded-degree MW simplicity and short alternating paths to fixed feasible weighted cross margins, plus small-residual column repair. Arbitrary exceptional magnitudes, no hub lower bound. Pending review; next improve exponent or sharpen to square-root.
