@@ -12,8 +12,10 @@ The proof chooses a deepest bag containing a target vertex with no new target ve
 
 Status: candidate substantial partial answer; independent review and novelty adjudication pending. Source and preliminary scoped novelty search are documented in the manuscript. No original-problem count increment. Next: independent reconstruction of the boundary-deficit and decomposition arguments, then seek a strict improvement or determine the exact extremal constant.
 
-## Independent targets: stronger factor-four candidate
+## Factor-four refinements: independent targets or triangle-free graphs
 
 [Suppressed-incidence theorem](im-results/independent-target-four-agent4.md): gamma_X<=4 rho_X for independent X in every K5-minor-free graph, equivalently a factor-four transversal/matching bound for K5-minor-free incidence hypergraphs. The proof suppresses degree-two non-target vertices; degree-five targets on triangles then become reducible, and a distinct boundary discharging argument eliminates all other cases. This is a companion, not the unrestricted factor-four claim. Independent review and novelty pending.
 
 The original factor-five local boundary lemma now also has an executed [Lean finite model](im-results/BoundaryDeficit.lean) and [independent Python enumeration](im-results/check-boundary-deficit.py), 25,390 admissible corner configurations; no global formalization or independent agent review yet.
+
+[Triangle-free theorem](im-results/triangle-free-four-agent4.md): gamma_X<=4 rho_X for **arbitrary X** in every triangle-free K5-minor-free graph, including every bipartite K5-minor-free graph. Colored suppression separates SSS and SSO triangles; the degree-eight/nine cases use three consecutive pair/triple blocks plus the center to give forbidden four-covers. The local finite corner model was independently executed in [Lean](im-results/TriangleFreeCornerCharge.lean) and [Python](im-results/check-triangle-free-corners.py), all 29,403 words. Analytic global proof and priority await independent review. The unrestricted upper bound remains five.
