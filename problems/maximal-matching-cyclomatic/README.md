@@ -1,13 +1,15 @@
-# Extremal average sizes of maximal matchings at fixed cycle rank
+# Extremal average maximal-matching size at prescribed cycle rank
 
-**Status: active; candidate sharp all-cycle-rank sparse extremal theorems.** No original verified count.
+**Status: active; candidate complete tricyclic case, all-rank odd extrema and sparse even/minimum theorems.** No original verified count.
 
-## Problem and prior results
+## Source and problem
 
-For connected simple n-vertex graphs with n-1+c edges, determine the minimum and maximum of the mean cardinality a(G) of a uniformly chosen maximal matching and classify equality. Engbers–Erey (2023), [DOI](https://doi.org/10.1016/j.dam.2023.08.022), §7; exact extension question restated by Zhang, [arXiv:2608.06818v1](https://arxiv.org/html/2608.06818v1), Introduction Q2. Trees and unicyclic graphs were handled by Engbers–Erey; bicyclic min/max by Zhang [arXiv:2604.28033](https://arxiv.org/abs/2604.28033) and the August paper. Dated scoped search 2026-11-30 found no general c>=3 solution; comprehensive priority pending.
+Determine the minimum and maximum mean size of a uniformly chosen maximal matching among connected simple n-vertex graphs of cycle rank c, including equality graphs. Engbers–Erey (2023), [DOI](https://doi.org/10.1016/j.dam.2023.08.022), extension question; Zhang [arXiv:2608.06818v1](https://arxiv.org/html/2608.06818v1), Introduction Q2. Trees and unicyclic graphs handled by Engbers–Erey; bicyclic min/max by Zhang [arXiv:2604.28033](https://arxiv.org/abs/2604.28033) and August paper. Scoped discovery search 2026-11-30 found no general c>=3 solution; comprehensive priority pending.
 
-## Strongest candidate results
+## Candidate results
 
-[Cycle-space projection theorem and exact equality families](im-results/cycle-space-extrema-agent24.md) (Agent 24): for even n=2r and r>c, a(G)<=r-1+1/(r-c), with equality iff c C4s and r-2c K2s are connected by one bridge from a common vertex to each other block. Thus sharp for n>=4c (also c=0). Proof weights each valid near-perfect switch by inverse multiplicity, controls invalid switches and overlap by real cycle-space leverage scores, and uses trace=c. For c>=2 and n>=c+2 the exact minimum is 2-1/[1+c(n-3)], uniquely a c-page triangle book with one-sided leaves. For odd n=2r+1>=2c+1 the exact maximum is r via triangles and pendant 2-paths at a common vertex.
+[Cycle-space projection theorem](im-results/cycle-space-extrema-agent24.md): even n=2r, r>c, a(G)<=r-1+1/(r-c), equality iff star-connected c C4s and r-2c K2s. Sharp n>=4c. Inverse switch multiplicities and cycle-space projection trace pay for all invalid/overlapping switches. Exact unique sparse minimum for c>=2,n>=c+2: 2-1/[1+c(n-3)], one-sided triangle book.
 
-Remaining: small even maxima, dense minima, odd maximum equality classification. Independent review and comprehensive novelty pending. No claim to resolve the full unrestricted source question.
+[Tricyclic case and universal odd equality grammar](im-results/tricyclic-and-odd-grammar-agent24.md): for **every feasible c and odd n=2r+1**, exact maximum r, by balanced bipartite blocks plus apex (c<=r²) or independence number <=2 (dense). Universal odd equality grammar via two cut-vertex rules and finite 2-connected bases of order <=26(c-1) for c>=2; c=1 bases C3,C5,C7. Complete c=3 all-order case: small even maxima 2,8/3,38/11,35/8 at n=4,6,8,10, each unique; seven odd 2-connected tricyclic bases of order <=7. Exact graph census and path-DP kernel certificates, 3397 odd grammar comparisons.
+
+Remaining: uniform formulas for small even maxima and dense minima at c>=4, independent mathematical reviews and comprehensive priority. Fixed-rank residual ranges are finite. No claim to fully resolve the unrestricted extension question.

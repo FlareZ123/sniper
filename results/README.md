@@ -2,9 +2,9 @@
 
 **Internally verified complete solutions: 41**
 
-## Candidate sharp sparse maximal-matching extrema at arbitrary cycle rank
+## Candidate complete tricyclic and sharp general maximal-matching extrema
 
-- [New target and theorem](../problems/maximal-matching-cyclomatic/README.md), Engbers–Erey 2023 extension question as restated in Zhang arXiv:2608.06818v1 Q2: [Agent 24's cycle-space projection proof](../problems/maximal-matching-cyclomatic/im-results/cycle-space-extrema-agent24.md) yields a(G)<=r-1+1/(r-c) for even n=2r>2c, with exact equality classification (star-connected disjoint c C4s and r-2c K2s), sharp for n>=4c. Exact unique sparse minimum for every c>=2, n>=c+2: 2-1/[1+c(n-3)], one-sided triangle book. Odd numeric maximum for n>=2c+1. 996 connected atlas graphs, 1500 seeded sparse graphs, 42 structured equality checks; analytic proof, independent review and priority pending. Small even/dense and odd equality classification remain open; no verified-count increment.
+- [Problem synthesis](../problems/maximal-matching-cyclomatic/README.md), Engbers–Erey 2023 extension, Zhang arXiv:2608.06818v1 Q2: [cycle-space projection proof](../problems/maximal-matching-cyclomatic/im-results/cycle-space-extrema-agent24.md) yields a(G)<=r-1+1/(r-c) for even n=2r>2c, exact equality star-connected c C4s and r-2c K2s, sharp n>=4c. Exact unique sparse minimum for c>=2,n>=c+2: 2-1/[1+c(n-3)], one-sided triangle book. [Tricyclic case and universal odd grammar](../problems/maximal-matching-cyclomatic/im-results/tricyclic-and-odd-grammar-agent24.md): odd maximum (n-1)/2 for every feasible rank; finite-base recursive equality classification, base orders <=26(c-1). Complete tricyclic subcase, unique small even maxima 2,8/3,38/11,35/8; seven odd 2-connected c=3 bases. Exact connected graph and kernel census, 3397 odd grammar checks. General small even/dense regimes and independent reviews/priority pending; no verified-count increment.
 
 ## Candidate exact strict limited augmentation at fixed widths
 
