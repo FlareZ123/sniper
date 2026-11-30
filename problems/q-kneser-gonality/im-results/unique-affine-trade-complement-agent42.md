@@ -116,6 +116,31 @@ There is also a direct way to recover the unique candidate from (2). The hyperpl
 
 Therefore two distinct hyperplanes K_z and K_w exist. They span U. Their prescribed maps in (2) either disagree on their intersection, immediately proving impossibility, or determine a unique linear map L:U->C. Check that map against the remaining restrictions. This provides an exact alternative to computing the entire span W_p.
 
+### 3.1. The bound is sharp at the binary k=3 boundary
+
+The general bound dim W_p>=d cannot be increased without additional hypotheses. Let
+
+    K = F_2[t]/(t^3+t+1),        Tr = Tr_(K/F_2),
+    C = F_2 * 1,                P_0=A_0=ker Tr,
+    M_a(x)=a*x,                 p=1.
+
+Here k=3, h=1 and d=2. Multiplication by any nonzero field element is invertible, Tr(1)=1, and M_z(C)<=A_0 for z in P_0. Thus these data satisfy the normalized sharp-star hypotheses.
+
+The three nonzero trace-zero elements are t,t^2,t^4, the roots of z^3+z+1=0. For any such z, put w=z^(-1). Then
+
+    w^3+w^2+1=0,       w^4=w^2+w+1,
+
+and therefore Tr(w)=w+w^2+w^4=1. It follows that z^(-1)+1 is a nonzero trace-zero element. The three such values are distinct, so they exhaust P_0 minus zero. Since C has only one nonzero vector,
+
+    W_p = span{z^(-1)+1 : 0!=z in P_0}
+        = ker Tr.
+
+Consequently dim W_p=d=2 and W_p intersect C={0}. The projection onto C along W_p is x -> Tr(x)*1, and the associated low-partner map from the earlier trade theorem is
+
+    N(x)=x+Tr(x)*1.
+
+Thus the specified affine-coset trade actually exists in this binary Desarguesian example. It gives the boundary matching on ten three-spaces with five paired intersections and no isolates. This establishes sharpness of the analytic bound; it does not answer the remaining odd k>=5 question, whose first unresolved binary matching case is k=7.
+
 ## 4. A quick quadratic polarization obstruction
 
 The rank-one criterion also gives an inexpensive preliminary filter. For distinct nonzero z,w in P_0, linearity of the blocks gives

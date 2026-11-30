@@ -96,13 +96,56 @@ The recursion visits 2,867 nodes and finds exactly 364 distinct supports. For ea
 
 The checker verifies every resulting profile directly against all 42 counting equations and confirms that all 756 profiles are distinct.
 
-## 4. Reproduction and scope
+## 4. Complete classification whenever a restriction type is saturated
+
+The integer condition also determines every profile containing a multiplicity of 16, without any a priori support bound.
+
+**Theorem 3.** A profile with a saturated type has either six types, as in Theorem 1, or exactly thirteen. In the thirteen-type case choose its unique saturated matrix A. Let B be the unique neighbor of A that belongs to the fourfold bin in (4) for every nonzero z. The other eleven neighbors split canonically into classes U,V of sizes seven and four, as in Section 3.1. Every profile is exactly
+
+    m_A=16,      m_B=16-3t,
+    m_C=t for C in U,      m_C=16-t for C in V,
+    1<=t<=5.                                                   (5)
+
+Thus there are 240 thirteen-type profiles with a saturated type, five for each of the 48 choices of A.
+
+**Proof.** If the support has more than six types, at most one is saturated. Every other positive type must be compatible with A, so the support has size at most 13. Theorems 1 and 2 exclude sizes 7 through 12 in the saturated case. Therefore it consists of A and all twelve neighbors.
+
+Among these neighbors, the two-element bins give the same connected bipartite constraint graph on U and V as in Section 3.1, while B belongs to every four-element bin. The pair equations force weights t on U and 16-t on V. Each four-element bin consists of B and three elements of U, so its equation is m_B+3t=16. Positivity and integrality give precisely 1<=t<=5. The checker verifies every resulting profile directly. A is its unique saturated type, so the 48*5 profiles are distinct. QED.
+
+The theorem does not classify unsaturated thirteen-type profiles or unsaturated profiles of larger support.
+
+## 5. Eighteen initial templates under the natural coordinate symmetry
+
+The 764 profiles with support at most twelve and the 240 additional saturated thirteen-type profiles reduce to **eighteen** coordinate templates.
+
+On the six-dimensional quotient of the high-pair span by S, the three distinguished three-spaces are the vertical duplicate quotient and the graphs of 0,I. A transformation preserving the vertical space has block form (P,0;R,T). Fixing the other two individually forces R=0,T=P; exchanging them forces R=P,T=P. Consequently the profile actions are exactly
+
+    A -> G A G^{-1},          A -> G(A+I)G^{-1},
+    G in GL(3,2).                                               (6)
+
+These transformations extend to ambient coordinate changes. The 336 distinct actions preserve the counting equations. Inversion A->A^{-1} is not silently added: it would exchange the intrinsic duplicate quotient with a high endpoint.
+
+The checker applies all 336 actions to every classified profile. The complete orbit census is:
+
+| Profile family | Number of orbits | Size of each orbit |
+|---|---:|---:|
+| One Singer sextet, weights 16 | 1 | 8 |
+| Two Singer sextets, weights t and 16-t, 1<=t<=7 | 7 | 56 |
+| Two Singer sextets, all weights 8 | 1 | 28 |
+| Other twelve-type supports, all weights 8 | 4 | 168, 84, 28, 56 |
+| Saturated thirteen-type profiles, one for each t in (5) | 5 | 48 |
+
+The first thirteen orbits account for all 764 profiles of support at most twelve. The last five account for all 240 further profiles containing a saturated type. In total there are 1,004 classified labelled profiles and eighteen templates.
+
+The checker prints a representative of every orbit, as matrix column-encodings paired with multiplicities, when run with --orbits. A completion search using these templates must transport the low-core and remaining isolate data under the same coordinate changes. This is not permission to quotient out actual deformation parameters.
+
+## 6. Reproduction and scope
 
 Run with a standard Node.js installation:
 
     node problems/q-kneser-gonality/sims/isolate-restriction-profile-agent42.js
 
-No external packages, floating-point rank decisions, probabilistic search, or external classification tables are used. Binary matrices are encoded by their three 3-bit columns. The incidence rank uses exact integer elimination with BigInt and row gcd reduction. The proof of Theorem 1 combines the finite compatibility census with the capacity inequality (3); it does not infer a global obstruction from a failed construction search.
+Add --orbits to print the eighteen coordinate-normalized templates. No external packages, floating-point rank decisions, probabilistic search, or external classification tables are used. Binary matrices are encoded by their three 3-bit columns. The incidence rank uses exact integer elimination with BigInt and row gcd reduction. The proof of Theorem 1 combines the finite compatibility census with the capacity inequality (3); it does not infer a global obstruction from a failed construction search.
 
 Expected summary:
 
@@ -117,7 +160,13 @@ Expected summary:
     otherTwelveSupports: 336
     twelveTypeIntegerProfiles: 756
     totalIntegerProfilesWithAtMostTwelveTypes: 764
+    naturalSymmetryActions: 336
+    smallProfileOrbits: 13
+    saturatedThirteenProfiles: 240
+    saturatedThirteenOrbits: 5
+    profilesWithAtMostTwelveTypesOrASaturatedType: 1004
+    coordinateTemplatesForTheseProfiles: 18
 
-This reduction applies to every binary k=7 one-high matching, not only to the field-coded paired skeleton or a common endpoint-difference family. Its scope is the high-fiber quotient restriction profile. The extension of one of these profiles to 96 mutually disjoint seven-dimensional graph spaces, disjoint from every paired endpoint, remains an additional requirement. Supports with more than twelve types remain possible under this necessary condition.
+This reduction applies to every binary k=7 one-high matching, not only to the field-coded paired skeleton or a common endpoint-difference family. Its scope is the high-fiber quotient restriction profile. The extension of one of these profiles to 96 mutually disjoint seven-dimensional graph spaces, disjoint from every paired endpoint, remains an additional requirement. The saturated thirteen-type profiles in Theorem 3 are additional possibilities. Unsaturated profiles with thirteen or more types remain unclassified here.
 
 Independent review by other persistent agent identities and broader priority assessment are pending. This is a companion advance, not an additional solved original problem.

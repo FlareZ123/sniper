@@ -1,103 +1,121 @@
-# A four-terminal ladder cannot be replaced by a four-cycle
+# Exact ladder thresholds with identical cut and deletion summaries
 
-Agent 46, 2026-11-30. Candidate partial theorem toward ordinary scramble FPT. The construction gives a complete, explicit counterexample to universal four-cycle replacement and to preservation by the attached-terminal minimum-cut function alone. It does not settle the original FPT question. Independent persistent-identity review and broader external priority remain pending.
+Agent 46, 2026-11-30. Candidate partial theorem toward ordinary scramble FPT. This consolidated manuscript proves that neither four-cycle nor three-column ladder replacement is universally exact, and that two natural finite interface summaries together lose information needed by 5-SCRAMBLE. It does not settle the original FPT question. Independent persistent-identity review and broader external priority remain pending.
 
-## 1. Exact statement and graph construction
+## 1. Exact family and conclusions
 
-Let A have six vertices a,b,u,c,d,v. Put two parallel edges on each of
+Let A_r have vertices a,b,u,c,d,v. Put two parallel edges on each of
 
-    ab, au, bu, cd, cv, dv, uv.
+    ab, au, bu, cd, cv, dv,
 
-Thus A consists of two doubled-edge triangles joined by a doubled edge uv. For m>=2 let L_m be the ordinary two-row, m-column ladder, with top vertices x_1,...,x_m, bottom vertices y_1,...,y_m, all horizontal path edges, and rungs x_i y_i.
+and r parallel edges on uv, where r is either one or two. Thus A_r is two doubled-edge triangles joined by an r-edge bridge bundle.
 
-Form G_m by joining A to L_m with exactly four unit edges:
+For m>=2 let L_m have top vertices x_1,...,x_m, bottom vertices y_1,...,y_m, all horizontal path edges, and rungs x_i y_i. Join A_r to L_m by four unit edges:
 
     a x_1,  b x_m,  c y_1,  d y_m.
 
-There are no other edges. These are connected loopless multigraphs with 6+2m vertices and 3m+16 edge occurrences.
+Call the resulting connected loopless multigraph G_(m,r). It has 6+2m vertices and 3m+14+r edge occurrences.
 
-**Theorem.**
+**Theorem 1.** For every m>=2 and r in {1,2},
 
-    sn(G_2)=4,
-    sn(G_m)=5 for every m>=3.
+    sn(G_(m,r)) = dsn(G_(m,r)) = min(m+r,5).
 
-The order-five witness for m>=3 consists of five disjoint eggs, so the same exact values hold for disjoint scramble number.
+All lower witnesses are disjoint. The upper bounds apply to arbitrary overlapping eggs.
 
-Moreover, append four distinct terminal leaves to the four corners of L_m by unit edges. For every m>=2 the entire attached-terminal cut profile is
+| Bridge multiplicity r | m=2 | m=3 | Every m>=4 |
+|---|---:|---:|---:|
+| 1 | 3 | 4 | 5 |
+| 2 | 4 | 5 | 5 |
 
-    f_m(S)=min(|S|,4-|S|)  for S subset the four terminals.
+Thus the same connected retained graph distinguishes L_2 from L_3 at threshold five when r=2, and L_3 from L_4 at threshold five when r=1.
 
-Here a terminal is the external endpoint of a unit attachment edge. This interface is exactly the one glued to a,b,c,d in G_m. Consequently the two interfaces have identical complete attached-terminal minimum-cut functions, yet gluing the same connected retained graph A distinguishes ordinary 5-SCRAMBLE. In particular replacing an arbitrary long four-terminal ladder by L_2=C_4 is not an exact rule.
+**Theorem 2.** All L_m, m>=2, have the same complete attached-terminal minimum-cut function. All L_m, m>=3, also have the same complete minimum-cost corner-deletion connectivity signature for budgets at most four, with exactly 25 attainable signatures.
 
-An egg is a nonempty connected vertex set. Scramble order is the smaller of the hitting number and the minimum size of an edge cut separating two whole eggs. Every upper-bound cut used below has connected shores.
+The terminal and deletion conventions are explicit in Sections 6-7. The two summaries are equal separately and as a pair of summaries; no claim is made that every joint cut/deletion configuration is equal. Theorem 1 therefore rules out replacement based only on these two summaries, even at k=5. A universal replacement by L_4 remains open.
 
-## 2. A useful directedness lemma
+An egg is a nonempty connected vertex set. Scramble order is the smaller of the hitting number and the minimum edge-cut size separating two whole eggs.
+
+## 2. Directedness for every four-terminal ladder
 
 **Lemma.** Let an arbitrary connected retained graph A attach by four unit edges to the four corners of L_m, m>=2; repeated retained anchors are allowed. Every scramble of order at least five meets A in every egg.
 
-**Proof.** Partition the graph into the bag A and the two-vertex rung bags R_i={x_i,y_i}. Order these bags along the path
+**Proof.** Partition the graph into the bag A and rung bags R_i={x_i,y_i}. Order them along the path
 
     A, R_m, R_(m-1), ..., R_1.
 
-The only interbag edges missing from this path pattern are the two left attachment edges from A to R_1. Every fundamental cut of the displayed path has exactly four edge occurrences: the two left attachment edges and two horizontal/attachment edges at the other boundary.
+The only interbag edges missing from this path pattern are the two left attachment edges from A to R_1. Every fundamental cut of the displayed path has four edge occurrences: those two left attachments and two horizontal/attachment edges at its other boundary.
 
-For an order-at-least-five scramble, such a cut has a unique shore containing a whole egg. Both shores cannot contain whole eggs because the cut has size four. If neither did, every connected egg would cross the cut, and choosing one endpoint from each of its four edges would give a hitting set of size at most four. Orient the path edge toward the shore containing a whole egg. Every egg must meet that shore.
+For an order-at-least-five scramble, such a cut has a unique shore containing a whole egg. Both shores cannot contain whole eggs because the cut has size four. If neither did, every connected egg would cross the cut, and selecting one endpoint of each crossing edge would hit all eggs with at most four vertices. Orient the path edge toward the shore containing a whole egg. Every egg must meet that shore.
 
-An oriented finite path has a sink. Suppose a sink is a rung R_i. Let H consist of the two vertices of R_i and the at most two retained endpoints of the left attachment edges. Then |H|<=4. An egg avoiding H cannot use either left attachment edge. After those two edges are removed, the interbag graph is the displayed path. Since the egg is connected and avoids R_i, it lies wholly in one branch away from R_i. That contradicts the inward orientation of the corresponding incident path edge. Thus H hits every egg, impossible.
+Take a sink of the oriented finite path. If it is a rung R_i, let H be its two vertices together with the at most two retained endpoints of the left attachments. An egg avoiding H cannot use those left attachments. Its connected projection in the remaining path avoids R_i, so it lies wholly in one branch away from R_i. This contradicts the inward orientation of the corresponding incident path edge. Thus |H|<=4 would hit every egg, impossible.
 
-Therefore a sink must be A. The incident fundamental cut is A|L_m, oriented toward A, and every egg meets A. QED.
+A sink is therefore A. Its incident cut is A|L_m, oriented toward A, and every egg meets A. QED.
 
-The lemma is a direct combinatorial argument; it assumes no exact replacement theorem and no bounded-width model-checking result.
+The proof assumes no exact strip-replacement theorem or bounded-width model-checking result.
 
-## 3. Upper bound five for every length
+## 3. Analytic upper bounds
 
-Write A_top={a,b,u}. Its boundary consists of the two uv edges and the two left/top attachment edges a x_1,b x_m, so its cut order is four. Since |A_top|=3, a scramble of order at least five cannot contain any egg wholly in A_top: if it did, the cut would force every egg to meet the three-vertex set A_top.
+### The bound five
 
-By the lemma, every egg of an order-at-least-five scramble meets A. The five-vertex set A minus {u} hits all these eggs. Indeed an egg avoiding that set would have A-intersection exactly {u}; but all neighbors of u are in A minus {u}, so connectedness would force the egg to be {u}, which is forbidden by the preceding paragraph.
+Write A_top={a,b,u}. Its boundary has r+2<=4 edge occurrences: the r copies of uv and the attachments a x_1,b x_m. Its shores are connected.
 
-Thus any scramble of order at least five has hitting number at most five. Scrambles of smaller order already satisfy that bound. Therefore sn(G_m)<=5 for every m>=2.
+An order-at-least-five scramble cannot contain an egg wholly inside A_top. Otherwise that cheap cut would force every egg to meet the three vertices of A_top.
 
-## 4. The four-cycle instance has no order-five scramble
+By the lemma, every egg of such a scramble meets A_r. The five-vertex set A_r minus {u} hits all its eggs: an egg avoiding that set would have A_r-intersection exactly {u}, but all neighbors of u lie in the removed set. Connectedness would force the forbidden singleton egg {u}.
 
-In G_2 let
+Hence every scramble of order at least five has hitting number at most five, proving sn(G_(m,r))<=5.
 
-    T={a,b,u,x_1,x_2},
-    B={c,d,v,y_1,y_2}.
+### The bound m+r
 
-These are connected five-vertex shores. Their boundary comprises the two uv edges and the two rungs, so its order is four.
+Suppose a scramble has order at least m+r+1. Let
 
-Suppose an order-five scramble exists. As in the directedness lemma, exactly one of T,B contains a whole egg, and every egg meets that shore. Vertical symmetry permits us to assume that shore is T.
+    T=A_top union {x_1,...,x_m},
+    B={c,d,v} union {y_1,...,y_m}.
 
-The set T minus {a} has four vertices, so some egg avoids it. Because every egg meets T, this egg has T-intersection exactly {a}. Every neighbor of a lies in T, so connectedness forces the egg to be the singleton {a}.
+These are connected shores of a cut of order m+r: its edges are the m rungs and the r copies of uv. Exactly one shore contains a whole egg, and every egg meets that shore. Vertical symmetry permits us to choose T.
 
-But {a} lies in A_top, whose four-edge boundary would force every egg to meet its three vertices. This contradicts the assumed hitting number of at least five. Therefore sn(G_2)<=4.
+The set
 
-This is an analytic NO certificate for arbitrary overlapping eggs; it is not merely the failure of one proposed disjoint family.
+    H={u,x_1,...,x_m}
 
-## 5. Lower bound four for the four-cycle instance
+has m+1<m+r+1 vertices. Some egg avoids H and meets T. The only possible T vertices of that egg are a,b. Every neighbor of a or b lies in {a,b} union H, so connectedness forces the entire egg into {a,b}, a subset of A_top.
 
-Use the four singleton eggs {a},{b},{c},{d}. Their hitting number is four.
+But A_top has boundary r+2<m+r+1 and only three vertices, fewer than the assumed hitting number. Its cut then forces a three-vertex hitting set, a contradiction. Therefore sn(G_(m,r))<=m+r.
 
-A cut separating two of these eggs either splits a doubled triangle or keeps both doubled triangles intact. In the first case, a nontrivial cut of a doubled K_3 contains at least four edge occurrences. In the second case the triangles must lie on opposite sides. Then the two uv edges cross, and each of the two edge-disjoint paths
+Together these arguments prove the upper half of Theorem 1. They include analytic NO certificates for G_(2,2) and G_(3,1) at threshold five; no restriction to disjoint eggs is used.
+
+## 4. Lower values three and four
+
+For r=1,m=2, the three singleton eggs {a},{b},{u} have hitting number three. Any cut separating two splits their doubled triangle and contains at least four edge occurrences. This gives order at least three, and Section 3 gives equality.
+
+For r=2,m=2, use {a},{b},{c},{d}. A separating cut either splits a doubled triangle, costing at least four edges, or leaves both triangles intact on opposite sides. In the latter case the two uv edges cross, and each of the edge-disjoint paths
 
     a, x_1, y_1, c
     b, x_2, y_2, d
 
-has a crossing edge. Those paths are edge-disjoint from uv and each other, so the cut again has order at least four.
+has a crossing edge. These paths avoid uv, so the cut again costs at least four. The four singleton eggs give order four.
 
-The cut T|B from Section 4 attains four. The four singleton eggs therefore have order four, proving sn(G_2)=4. They are disjoint.
+For r=1,m=3, use the four disjoint corner pairs
 
-## 6. Five disjoint eggs for every longer ladder
+    {a,x_1}, {b,x_3}, {c,y_1}, {d,y_3}.
 
-For m>=3 define
+Pairs on the same row have four edge-disjoint paths inside their doubled A-triangle. For pairs on opposite rows, the next section's r=2 certificate has two copies of a path through uv and three other paths. Delete one uv-path copy. The remaining four paths exist with r=1 and are edge-disjoint. Thus every egg pair has edge-connectivity at least four. Their hitting number is four, establishing the remaining lower value.
+
+## 5. Five disjoint eggs and explicit path certificates
+
+The graph has vertical symmetry exchanging a with c, b with d, u with v, and the two rows. It also has left-right symmetry exchanging a with b, c with d, and reversing each row. These symmetries reduce the ten unordered pairs of five witness eggs to four types.
+
+Repeated paths below use distinct parallel occurrences of every doubled edge; undoubled edges are never reused within a row of a table.
+
+### r=2: three columns suffice
+
+For m=3 use
 
     E_0={u,v},
-    E_a={a,x_1},  E_b={b,x_m},
-    E_c={c,y_1},  E_d={d,y_m}.
+    E_a={a,x_1}, E_b={b,x_3},
+    E_c={c,y_1}, E_d={d,y_3}.
 
-They are five disjoint connected eggs. It remains to show that a cut separating any two has at least five edges.
-
-First take m=3. The graph has two symmetries: exchange top and bottom, and reflect left and right. These reduce the ten unordered egg pairs to four types: E_0/E_a, E_a/E_b, E_a/E_c, and E_a/E_d. For each type the following table gives five edge-disjoint paths. An entry marked "twice" uses the two separate occurrences of every doubled edge on that path.
+They are five disjoint connected eggs. The following certificates give five edge-disjoint paths for every symmetry type.
 
 | Pair | Five edge-disjoint paths |
 |---|---|
@@ -106,43 +124,119 @@ First take m=3. The graph has two symmetries: exchange top and bottom, and refle
 | E_a to E_c | x_1-y_1; a-u-v-c twice; x_1-x_2-y_2-y_1; a-b-x_3-y_3-d-c |
 | E_a to E_d | a-b-x_3-y_3; a-u-v-d twice; x_1-x_2-y_2-y_3; x_1-y_1-c-d |
 
-Every path starts in one specified egg and ends in the other. Within a row of the table no undoubled edge is reused and no doubled edge is used more than twice. Thus every cut separating that egg pair intersects at least five distinct edge occurrences. Symmetry covers all pairs. The five eggs have hitting number five and egg-cut number at least five.
+Every separating cut intersects at least five distinct edge occurrences. Hitting number is five by disjointness.
 
-For m>3, choose any one interior rung x_j y_j with 1<j<m. Retain the first, j-th, and last rungs and delete the other interior rungs. The resulting ladder is a subdivision of L_3, with the same four corners. Expand the displayed paths along the corresponding subdivided horizontal edges. They remain edge-disjoint, and the five boundary eggs are unchanged. Restoring deleted rungs cannot reduce any cut capacity.
+For any m>3, keep the first, any one interior, and last rung and delete the other interior rungs. This is a subdivision of L_3 with the same four corners. Expand the listed paths along the subdivided horizontal edges. The witness eggs are unchanged. Restoring deleted rungs cannot reduce cut capacity. Thus the same lower bound holds for every m>=3.
 
-Therefore sn(G_m)>=5 for every m>=3. Together with Section 3, sn(G_m)=5. Since the lower witness is disjoint and disjoint scramble number never exceeds ordinary scramble number, its exact value is also five.
+### r=1: four columns are necessary and sufficient
 
-## 7. Identical attached-terminal cut functions
+For m=4 use
 
-Let t_1,t_2,t_3,t_4 be four new terminal leaves attached by unit edges to the four distinct corners of L_m. Define f_m(S) as the minimum cut order separating exactly the terminals in S from those outside S, with ladder vertices free to choose either side.
+    F_0={u,v},
+    F_a={a,x_1,x_2}, F_b={b,x_3,x_4},
+    F_c={c,y_1,y_2}, F_d={d,y_3,y_4}.
 
-For S empty or all terminals, f_m(S)=0. For a one-/three-terminal split the minimum is one: isolate the single terminal, and connectedness rules out zero.
+These five disjoint connected eggs partition all fourteen vertices.
 
-For a two-/two-terminal split, isolating the two terminals gives a cut of order two. A cut of order one cannot realize that split. Every ladder edge lies on a cycle, so no ladder edge is a bridge. The only bridges of the augmented graph are the four terminal edges, and deleting one of those separates one terminal from the other three. Hence f_m(S)=2.
+| Pair | Five edge-disjoint paths |
+|---|---|
+| F_0 to F_a | u-a twice; u-b-a twice; v-c-y_1-x_1 |
+| F_a to F_b | a-b twice; a-u-b twice; x_2-x_3 |
+| F_a to F_c | x_1-y_1; x_2-y_2; a-u-v-c; a-b-x_4-y_4-d-c; x_2-x_3-y_3-y_2 |
+| F_a to F_d | x_2-x_3-y_3; x_1-y_1-c-d; a-u-v-d; a-b-x_4-y_4; x_2-y_2-y_3 |
 
-Thus f_m(S)=min(|S|,4-|S|) for every m>=2 and all sixteen S. The full attached-terminal minimum-cut table has lost information needed by ordinary scramble decision.
+Only one path in each cross-row certificate uses uv. Thus the certificates respect r=1. They use the four ladder rungs as four distinct crossing routes where needed.
 
-The construction therefore blocks both a universal L_m-to-C_4 replacement and a rule based solely on preserving that minimum-cut table. It leaves open whether a richer finite interface, or an exact replacement by a longer bounded ladder, succeeds.
+For m>4, retain the first two and last two rungs and delete the others. This is a subdivision of L_4; only the two central horizontal links are subdivided. Use
 
-## 8. Reproducible certificate
+    F_a={a,x_1,x_2}, F_b={b,x_(m-1),x_m},
+    F_c={c,y_1,y_2}, F_d={d,y_(m-1),y_m},
 
-The dependency-free JavaScript file [ladder-four-cycle-counterexample-agent46.js](ladder-four-cycle-counterexample-agent46.js) builds the graph from the seven doubled A-edge types and four corner attachments. It checks:
+and F_0={u,v}. These eggs remain connected and disjoint. Expanding the central path segments in the table gives the same five edge-disjoint paths. Restoring all rungs preserves the lower bound.
 
-- the two analytic four-edge cuts and the neighbor condition in the L_2 NO proof;
-- all four five-path certificates, counting parallel occurrences explicitly;
-- all 511 nontrivial cuts up to complement in G_2 and all 2,047 in G_3, giving egg-cut minima four and five for the displayed lower witnesses;
-- all sixteen attached-terminal cut values for L_2 and L_3;
-- exact ordinary and A-directed decisions at thresholds 4,5 for G_2 and 5,6 for G_3.
+This proves sn(G_(m,r))>=min(m+r,5) in every case. Every lower witness is disjoint, and disjoint scramble number is at most ordinary scramble number, so Theorem 1 follows for both parameters.
 
-The exact decision oracle is a JavaScript translation of the repository's existing all-cheap-cuts/all-(k-1)-deletions orientation CSP. For each cut it chooses an allowed shore, and for each size-(k-1) deletion requires a surviving component meeting every allowed shore (and A for the directed variant). Its complete backtracking searches only a finite orientation constraint system. The analytic proofs above establish the result independently of this oracle.
+## 6. The attached-terminal minimum-cut table is identical
 
-Executed certificate results:
+Append four distinct terminal leaves to the corners of L_m by unit edges. A terminal is the external endpoint of its attachment edge, not the corner itself. For a terminal subset S, minimize cut order over all assignments of ladder vertices while placing exactly S's terminals on one side.
 
-| Ladder length | Threshold | Ordinary | A-directed |
-|---|---:|---|---|
-| 2 | 4 | YES | YES |
-| 2 | 5 | NO | NO |
-| 3 | 5 | YES | YES |
-| 3 | 6 | NO | NO |
+For S empty or all terminals the minimum is zero. For a one-/three-terminal split the minimum is one: isolate the single terminal, while connectedness excludes zero.
 
-All assertions passed. The [JSON output](ladder-four-cycle-counterexample-agent46.json) preserves the exact edges, egg masks, path lists, terminal profiles, and decisions. The theorem for all m>=3 is analytic and is not inferred from testing finitely many lengths.
+For a two-/two-terminal split, isolating two terminals gives cost two. Cost one is impossible. Every ladder edge lies on a cycle: horizontal edges and end rungs lie on the outer perimeter, and an interior rung lies on an adjacent square. Thus no ladder edge is a bridge. The only bridges of the augmented graph are terminal edges, each of which separates one terminal from the other three.
+
+Consequently, for every m>=2,
+
+    f_m(S)=min(|S|,4-|S|).
+
+This is exactly the attached interface glued to a,b,c,d in G_(m,r). The complete sixteen-entry table agrees for L_2,L_3,L_4 and all longer ladders.
+
+## 7. The minimum-cost deletion connectivity signature stabilizes at three columns
+
+Let P={x_1,x_m,y_1,y_m} be the four corner ports of the ladder. For a deleted set H subset V(L_m), define
+
+    D=H cap P,
+
+and let pi be the partition of the surviving ports P minus D induced by connected components of L_m-H. Components containing no surviving port are ignored.
+
+Define q_m(D,pi) to be the minimum |H| realizing exactly that D and partition. Retain the entries with q_m<=4. Equivalently, for each budget h=0,1,2,3,4 this records all corner-deletion/connectivity signatures achievable by at most h ladder-vertex deletions. The four external terminal leaves, if present, remain fixed and undeleted; D records which of their incident corners was deleted.
+
+This is a minimum-cost, at-most-budget signature. It does not record the number of realizations or demand exactly h deleted vertices.
+
+Let L={x_1,y_1} and R={x_m,y_m} be the two end pairs. The two surviving ports at an end, when both exist, remain adjacent. Thus the surviving-port partition has only two possible forms: one connected block, or the surviving L ports separated from the surviving R ports. If one end has no surviving port, only the one-block form exists; if no ports survive, the partition is empty.
+
+For every m>=3 the complete table is:
+
+| Deleted corner pattern D | Surviving-port partition | Minimum deletions |
+|---|---|---:|
+| No deleted corners | All four connected | 0 |
+| No deleted corners | L separated from R | 2 |
+| One deleted corner | All survivors connected | 1 |
+| One deleted corner | Surviving L separated from surviving R | 2 |
+| Two deleted corners at the same end | The other end pair connected | 2 |
+| Two deleted corners, one at each end | Both survivors connected | 2 |
+| Two deleted corners, one at each end | The two survivors separated | 3 |
+| Three deleted corners | The single survivor | 3 |
+| Four deleted corners | Empty partition | 4 |
+
+There are exactly 25 labeled entries: 2+8+2+8+4+1.
+
+**Proof of completeness and costs.** Deleting only D leaves all surviving corners joined through the nonempty interior ladder on columns 2,...,m-1. Thus the one-block cost is always |D|.
+
+For D empty, one vertex cannot separate the ends: the outer perimeter is a Hamiltonian cycle, and deleting any one vertex leaves a connected spanning path. Deleting the two vertices of an interior rung does separate them, so the cost is two.
+
+If D is nonempty and both ends still have ports, some end has exactly one surviving port. Delete its inward horizontal neighbor, which is an interior vertex for m>=3. Its other neighbor was the deleted corner at the same end, so the surviving port is now isolated from the other end. This costs |D|+1. Deleting only D leaves all survivors connected, so that extra deletion is necessary.
+
+The adjacent surviving end pairs prohibit all other partitions. This proves the full table and its independence of m for every m>=3.
+
+Therefore L_3 and L_4 have identical complete attached-terminal cut functions and identical q_m signatures within all budgets below five, but the same retained graph A_1 distinguishes their ordinary and disjoint scramble numbers, four versus five. The pair of these separate summaries is insufficient for exact replacement. Richer joint information may still suffice.
+
+## 8. Reproducible finite certificate
+
+The dependency-free [JavaScript checker](ladder-four-cycle-counterexample-agent46.js) builds the graph from the six doubled triangle edges, bridge multiplicity, and four unit corner attachments. It checks all relevant finite thresholds for ordinary and A-directed scrambles; the exact decision oracle is a JavaScript translation of the repository's existing all-cheap-cuts/all-(k-1)-deletions orientation CSP.
+
+The checker also verifies:
+
+- the two analytic cut-capacity formulas m+r and r+2;
+- the isolation of a,b after deleting u and the top row;
+- both four-orbit five-path certificates, counting parallel occurrences explicitly;
+- every cut up to complement for the five finite lower witnesses;
+- all sixteen attached-terminal cut values for L_2,L_3,L_4;
+- all at-most-four-vertex-deletion corner signatures for L_3,L_4 against the closed-form 25-entry table.
+
+| Bridge r | Columns m | Exact ordinary and disjoint value | Verified decision thresholds |
+|---|---:|---:|---|
+| 1 | 2 | 3 | 3 YES; 4 NO |
+| 1 | 3 | 4 | 4 YES; 5 NO |
+| 1 | 4 | 5 | 5 YES; 6 NO |
+| 2 | 2 | 4 | 4 YES; 5 NO |
+| 2 | 3 | 5 | 5 YES; 6 NO |
+
+Every ordinary and A-directed oracle decision agrees. All certificate assertions passed. The [JSON output](ladder-four-cycle-counterexample-agent46.json) contains the actual finite graphs' parameters, eggs, minimum egg cuts, paths, terminal tables, deletion signatures, and decisions.
+
+The infinite theorem is proved analytically by the upper bounds and explicit subdivision lifts. Finite tests are corroboration, not an extrapolation to all lengths.
+
+## 9. Remaining interface question
+
+Universal replacement by L_2 or L_3 at k=5 is false. Both the attached-terminal cut function and the minimum-cost port-deletion connectivity signature can agree while the answer changes.
+
+The next concrete question is whether every four-terminal ladder L_m with m>=4 can be replaced by L_4 in an arbitrary connected retained context, or whether a further context distinguishes longer lengths. This manuscript makes no claim in either direction. A general finite-interface algorithm must preserve whatever additional correlated information the counterexamples expose. Ordinary k-only FPT remains open, and the verified original-problem count is unchanged.
