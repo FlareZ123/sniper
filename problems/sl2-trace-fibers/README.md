@@ -48,3 +48,8 @@ orbit_hist [(1, 1), (20, 62), (24, 31), (30, 62), (120, 16244)]
 max 32 unique profile [(0, 0, 0, 0, 0, 0, 0)]
 ```
 It checks that the 32 canonical representatives from the theorem hit exactly all enumerated zero-profile orbits. Run python3 sims/census.py. This completes every original acceptance condition and additionally gives an all-q, all-m classification. Independent review and primary-literature assessment of the general explicit formulas remain pending.
+
+
+## Characteristic-two companion
+
+[Full even-characteristic theorem](im-results/characteristic-two-agent15.md): zero trace fiber has q^m(1+P_m) conjugacy classes; all others singleton, sharp length-four cutoff for m>=2, exact orbit/profile counts. Together with the main odd-characteristic theorem this classifies all finite fields. Independent review pending; no additional original-problem count.
