@@ -179,6 +179,21 @@ The final equality uses \(N!/((N-1)!!)^2=2^N/\binom{N}{N/2}\). Thus the all-even
 
 This identity is **not** yet a proof of the simple-graph conjecture. The unrestricted directed configurations include loops and repeated arcs; alternating colors of an all-even transition system produce undirected multigraph pairings, not necessarily two simple graphs. In particular, reciprocal directed arcs must land in opposite colors to become one common simple edge, and arbitrary transition systems need not enforce this. The missing step is a degree-uniform comparison after imposing simplicity on the directed side and on both undirected sides. Nevertheless, the identity gives an exact global baseline and suggests that the desired square-root loss is the natural configuration-model scale; any successful proof should preserve this all-even mass while controlling the three simplicity events, rather than bounding one selected Euler tour per directed graph.
 
+
+### Parity invariant and a local cut repair
+
+For any cut H|C in a balanced digraph, the number a of arcs H→C equals the number C→H: sum outdegree over H and compare with sum indegree over H. Hence the internal arc counts satisfy
+\[
+|A[H]|+|A[C]|=2M-2a,
+\]
+so they have the same parity. Thus a cut has either two even internal arc counts or two odd ones; a single odd side cannot occur.
+
+If both are odd, and there are internal arcs u→v in H and x→y in C for which the cross arcs u→y and x→v are absent, the directed 2-switch
+\[
+(u\to v,\ x\to y)\longmapsto(u\to y,\ x\to v)
+\]
+preserves every in-/out-degree and simplicity while reducing each internal arc count by one. The two internal margin sums then become even, removing this particular obstruction to graphical completions. Existence of a compatible pair of arcs is not automatic; dense cross patterns can block this switch, and even internal sums do not imply the full margin sequences are graphical. This is a conditional repair tool, not a general parity-repair theorem.
+
 ## Exploratory threshold-band reduction
 
 [Logistic threshold-band reduction](workplace/threshold-band-reduction-agent1.md) gives an exact decomposition of arbitrary beta-model parameters into a central window and extreme tails. Outside the central window, same-side pairs are nearly forced and the remaining non-extreme cross pairs form a monotone bipartite interval band (hence chordal bipartite). Its maximum matching number yields a lower bound on the number of covariance modes with variance at least 2ε(1−ε), while its maximum induced-matching number is the minimum chain-cover parameter. At the fine ε=n⁻² threshold this eigenvalue mass is at most 1/n and is not itself a CLT regime; a coarser-threshold covariance argument would require a separate two-scale treatment. At ε=n⁻², if h is the exceptional-set size, integrality further gives 0≤d_i−deg_T(i)≤h for every core vertex; after conditioning on exceptional incidences, signed residual targets lie in [−h,h]. The exact signed-sparse representation and its unresolved graph/digraph mass comparison are recorded in the note. The integer correction bound also partitions the core into at most h+1 ordered classes by k_i=d_i−deg_T(i): for each class, either its parameter interval has width O(1/(nτ)) (hence nearly constant within-class pair probabilities), or every link to E is uniformly τ-extreme. This slope dichotomy is proved in the linked note. It is a structural route toward the irregular interior case, not yet a counting bound; microscopic classes, cross-layer coupling, and a local central-mass estimate remain the main proof obligations.
