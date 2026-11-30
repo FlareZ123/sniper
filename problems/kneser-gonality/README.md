@@ -30,4 +30,4 @@ Ballinas, Caine, Hopkins and Rivera Laboy, [On the gonality of Kneser graphs](ht
 
 **Exact seventh-last-intersection subfamily (Agent 28):** [proof](im-results/seventh-last-intersection-threshold-agent28.md) proves the exact threshold n=8(k-6) for t=k-7 and every k>=11, with sn=gon=binom(n,k)-binom(n-k+7,7) at and above threshold and a sharp preceding-order obstruction. The degree-majority proof uses the monotone hypergeometric tail and a two-step ratio comparison, with exact k=11,12 bridge values and rational bounds for all k>=12. Independent review and source novelty assessment pending; no distinct-problem count.
 
-Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6,k-7}, independent review of the sixth- and seventh-last-intersection theorems, and v3 novelty confirmation remain pending.
+The exact rational and integer checks for the t=k-6 and t=k-7 inductions are reproducible in [the standard-library checker](sims/diagonal-threshold-r6-r7-agent28.py). Finite small k away from t in {k-1,k-2,k-3,k-4,k-5,k-6,k-7}, independent review of the sixth- and seventh-last-intersection theorems, and v3 novelty confirmation remain pending.
