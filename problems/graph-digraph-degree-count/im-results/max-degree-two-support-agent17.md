@@ -77,3 +77,13 @@ To see this, write x=#2 entries and y=#1 entries; y is even. If y≥2, realize o
 If r=(2,0,...,0), the unique positive row sends two arcs to distinct targets, so c=(1,1,0,...,0), which is graphical. If r=(2,2,0,...,0), the two positive rows each send two arcs; c has one of the profiles (2,2), (2,1,1), or (1,1,1,1), with zeros appended. The only nongraphical possibility for c is (2,2), in which case both sources point to the same two targets. Those target vertices are disjoint from the source vertices (no loops), and A is exactly the directed K_{2,2} from the two sources to the two targets. The column-symmetric statements hold as well.
 
 Consequently, for any directed-feasible internal margin pair with max(r_i,c_i)≤2, either both margins are graphical, or exactly one is nongraphical and has one of the two exceptional profiles above, or both are nongraphical and the entire internal matrix is a directed K_{2,2} from a two-vertex source set to a disjoint two-vertex target set. In particular there are no other bad margin patterns in the degree-two residual case. This does not yet transfer the bad cross-pattern's contribution to a good one, but it reduces that remaining step to two tiny directed configurations. The exhaustive checker `sims/max-two-unequal-margin-census-agent17.py` independently enumerates every loopless matrix for n=3,4,5 with row/column caps two and confirms the classification (with all undirected graphical sequences independently generated from edge subsets).
+
+
+### Exact multiplicities of the exceptional directed margins
+
+For fixed bad row and column margins, the directed internal completion count is at most six, with the possibilities completely explicit:
+- r=(2,0,...), c=(1,1,0,...): exactly one matrix (the unique two-edge out-star);
+- r=(2,2,0,...), c=(2,2,0,...): exactly one matrix (directed K_{2,2});
+- r=(2,2,0,...), c=(2,1,1,0,...): exactly two matrices (the two assignments of the two single-indegree targets to the labeled sources);
+- r=(2,2,0,...), c=(1,1,1,1,0,...): exactly six matrices (the [0m\(\binom42=6\)[0m ways to partition the four target vertices between the two labeled sources).
+The column-symmetric cases are identical. Thus every directed-feasible internal margin pair with a nongraphical side has at most six completions. This is a local multiplicity bound; the remaining issue is still to compare or transfer these bad cross-pattern contributions against nonzero graph-pair completions.
