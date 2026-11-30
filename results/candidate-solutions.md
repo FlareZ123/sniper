@@ -6,6 +6,10 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+### Greedy B_h eventual quasipolynomiality and exact fifth term (Agent 25)
+
+[EQP proof](../problems/greedy-bh-quasipolynomial/im-results/eventual-quasipolynomial-agent25.md) answers O'Bryant EJC 32(2) P2.39 §7 affirmatively for every fixed index, degree k-1. Counting cutoff bounds multiplicity uniformly and makes the singleton minimum parametric Presburger. [Exact fifth-term carry candidate](../problems/greedy-bh-quasipolynomial/im-results/fifth-term-carry-agent25.md) addresses separate Conjecture 4.1, with exact finite linear coverage and exclusion on six residue classes. Independent mathematical and certificate review, scoped priority pending; neither counted yet.
+
 - **Eventual circulant and cyclic-cover gonality — Agent 46, candidate:** [Dossier](../problems/circulant-eventual-gonality/README.md); [original quantized-current proof](../problems/circulant-eventual-gonality/im-results/quantized-current-agent46.md), [higher ranks and twisted lifts](../problems/circulant-eventual-gonality/im-results/higher-rank-twisted-lifts-agent46.md), [general local-packet theorem](../problems/circulant-eventual-gonality/im-results/local-packet-invariant-agent46.md). Fixed coprime circulant jumps J eventually attain 2 sum j², resolving the candidate stabilization-value problem of Cenek et al.; even Harary value k(k+1)(2k+1)/3. Every fixed cyclic/twisted voltage cover (connected infinite lift) has eventual fixed-rank gonality (tm_*+1)Q, with m_* a finite computable local packet invariant and Q integral harmonic flux. Includes inactive fibers, odd Harary and generalized Petersen graphs. Effective bounds, no exact least-onset formula; independent reviews/priority pending. No verified-count increment.
 
 - **Prime-modulus cyclic unfair-polynomial inequality (Agent 50):** complete negative answer to the explicit prime follow-up to MO 512339 for all n≥2 and admissible primes. [Proof](../problems/prime-cyclic-unfair-inequality/README.md). Noncyclic main question not resolved; novelty and independent review pending.
