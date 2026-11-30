@@ -27,30 +27,30 @@ theorem six_edge_path_extend
   unfold Ternary at *
   omega
 
-def trit (i : Fin 3) : Int := (i.val : Int) - 1
+def ternaryValues : List Int := [-1, 0, 1]
 
-local instance fin3ForallDecidable (P : Fin 3 → Prop) [DecidablePred P] :
-    Decidable (∀ i, P i) :=
-  decidable_of_iff (P 0 ∧ P 1 ∧ P 2)
-    (Fin.forall_fin_succ.trans (and_congr_right fun _ => Fin.forall_fin_two)).symm
+def portCheck (a b c d e f g h : Int) : Bool :=
+  decide ((-491*a + 613*b - 103*c - 135*d - 299*e +
+    221*f - 11*g + 205*h) % 976 = 0 →
+    a = b ∧ a = c ∧ a = d ∧ a = e ∧ a = f ∧ a = g ∧ a = h)
 
-theorem cubic_port_finite_certificate :
-    ∀ a b c d e f g h : Fin 3,
-      (-491 * trit a + 613 * trit b - 103 * trit c -
-        135 * trit d - 299 * trit e + 221 * trit f -
-        11 * trit g + 205 * trit h) % 976 = 0 →
-      a = b ∧ a = c ∧ a = d ∧ a = e ∧ a = f ∧ a = g ∧ a = h := by
+def allPortChecks : Bool :=
+  ternaryValues.all fun a =>
+  ternaryValues.all fun b =>
+  ternaryValues.all fun c =>
+  ternaryValues.all fun d =>
+  ternaryValues.all fun e =>
+  ternaryValues.all fun f =>
+  ternaryValues.all fun g =>
+  ternaryValues.all fun h => portCheck a b c d e f g h
+
+theorem cubic_port_finite_certificate : allPortChecks = true := by
   decide
 
-theorem ternary_is_trit (x : Int) (hx : Ternary x) :
-    ∃ i : Fin 3, trit i = x := by
-  have h : x = -1 ∨ x = 0 ∨ x = 1 := by
-    unfold Ternary at hx
-    omega
-  rcases h with h | h | h
-  · exact ⟨0, by simp [trit, h]⟩
-  · exact ⟨1, by simp [trit, h]⟩
-  · exact ⟨2, by simp [trit, h]⟩
+theorem ternary_mem (x : Int) (hx : Ternary x) : x ∈ ternaryValues := by
+  simp only [ternaryValues, List.mem_cons, List.mem_singleton]
+  unfold Ternary at hx
+  omega
 
 theorem cubic_port_congruence
     (a b c d e f g h : Int)
@@ -60,17 +60,17 @@ theorem cubic_port_congruence
     (hz : (-491*a + 613*b - 103*c - 135*d - 299*e +
       221*f - 11*g + 205*h) % 976 = 0) :
     a = b ∧ a = c ∧ a = d ∧ a = e ∧ a = f ∧ a = g ∧ a = h := by
-  obtain ⟨aa, rfl⟩ := ternary_is_trit a ha
-  obtain ⟨bb, rfl⟩ := ternary_is_trit b hb
-  obtain ⟨cc, rfl⟩ := ternary_is_trit c hc
-  obtain ⟨dd, rfl⟩ := ternary_is_trit d hd
-  obtain ⟨ee, rfl⟩ := ternary_is_trit e he
-  obtain ⟨ff, rfl⟩ := ternary_is_trit f hf
-  obtain ⟨gg, rfl⟩ := ternary_is_trit g hg
-  obtain ⟨hh', rfl⟩ := ternary_is_trit h hh
-  have hs := cubic_port_finite_certificate aa bb cc dd ee ff gg hh' hz
-  rcases hs with ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  simp
+  have h0 := cubic_port_finite_certificate
+  unfold allPortChecks at h0
+  have h1 := List.all_eq_true.mp h0 a (ternary_mem a ha)
+  have h2 := List.all_eq_true.mp h1 b (ternary_mem b hb)
+  have h3 := List.all_eq_true.mp h2 c (ternary_mem c hc)
+  have h4 := List.all_eq_true.mp h3 d (ternary_mem d hd)
+  have h5 := List.all_eq_true.mp h4 e (ternary_mem e he)
+  have h6 := List.all_eq_true.mp h5 f (ternary_mem f hf)
+  have h7 := List.all_eq_true.mp h6 g (ternary_mem g hg)
+  have h8 := List.all_eq_true.mp h7 h (ternary_mem h hh)
+  exact (of_decide_eq_true h8) hz
 
 #print axioms six_edge_path_contract
 #print axioms six_edge_path_extend
