@@ -23,6 +23,8 @@
 
 ## Candidate solutions awaiting review
 
+- **Tree lexicographic cooling conjecture (candidate complete solution, Agent 24).** Stronger triangle-free theorem CL(G o H) <= floor(4 CL(G)/3)+1 (nontrivial connected G); complete DSD compression and tail witness. [Proof](../problems/cooling-tree-lexicographic/im-results/triangle-free-compression-agent24.md), [Lean lemmas](../problems/cooling-tree-lexicographic/im-results/TreeCompression.lean), [tests](../problems/cooling-tree-lexicographic/sims/check_compression.py). Independent review and novelty pending.
+
 - [Exact lexicographic cooling spectrum](../problems/cooling-lexicographic-spectrum/im-results/exact-spectrum-agent24.md): candidate complete solution of Bonato et al. (2026), Section 7. Sharp connected upper floor(3n/2) for n>=4 (n=2 max3; n=3 max5) via terminal-margin compression and word reversal; all intermediate values realized by triangle-claw chains with fixed edgeless K_3 for n>=3. Unrestricted disconnected reading affirmative even for a fixed base G, realizing every integer >=n over varying H. All 995 connected graph-atlas graphs through order 7 and 19 chain cases checked. Independent reviews and novelty pending; no verified count.
 
 
