@@ -8,7 +8,7 @@
 
 ## Candidate partial extremal 2-CNF theorem
 
-- [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with two binary clauses per pair (60,466,176 formulas, 17,735 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
+- [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with balanced or single-transfer pair occupancy (2,630,278,656 formulas, 713,687 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
 
 ## Candidate complete tree packing-domination disproof
 

@@ -1,6 +1,6 @@
 # P3762: extremal number of minimally unsatisfiable subsets of a small 2-CNF
 
-**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below. The unrestricted maximum remains unresolved.
+**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below, including the near-balanced extension covering 2,630,278,656 formulas. The unrestricted maximum remains unresolved.
 
 ## Source statement
 
@@ -10,7 +10,7 @@ Relevant literature: O. Kullmann and E. Clewer, *Simple minimally unsatisfiable 
 
 ## Exact partial theorem: two clauses on every pair of five variables
 
-For each of the ten unordered pairs of five variables, choose exactly two distinct binary clauses on that pair. There are 6^10=60,466,176 labeled formulas, all with twenty clauses. The maximum number of MUSs in this entire class is **738**, attained by 1,920 labeled formulas (one orbit of the signed variable-permutation group, if the orbit count output is checked; the included program currently verifies the labeled count). A maximizing formula, written with literal indices 2v for x_v and 2v+1 for its negation, v=0,...,4, is
+For each of the ten unordered pairs of five variables, choose exactly two distinct binary clauses on that pair. There are 6^10=60,466,176 labeled formulas, all with twenty clauses. The maximum number of MUSs in this entire class is **738**, attained by 1,920 labeled formulas (one orbit of the signed variable-permutation group, since the extremal representative's orbit has size 1,920 and the total labeled extremal count is 1,920). A maximizing formula, written with literal indices 2v for x_v and 2v+1 for its negation, v=0,...,4, is
 
 ```
 (0,3) (1,3) (0,5) (1,5) (1,6) (1,7) (0,8) (0,9)
@@ -36,6 +36,31 @@ python3 sims/witness_and_four.py
 
 A distinct Python direct enumeration of all 2^20 clause subsets by the union of their falsified-assignment masks reproduced the exact histogram for the 738 witness. It does not use downward closure of the satisfying assignment masks.
 
+## Exact near-balanced five-variable extension
+
+The balanced extremum 738 remains exact even if a single pair loses one or two clauses and a different pair gains the same number. All other pairs have occupancy 2. There are precisely four unbalanced pattern types up to vertex permutation: the two exceptional edges either share a vertex or are disjoint, and their occupancies are either (1,3) or (0,4).
+
+The mixed-radix implementation [pair_occupancy.cpp](sims/pair_occupancy.cpp) enumerates every sign choice for an arbitrary fixed occupancy vector. It retains only the permutations preserving that vector and combines them with all 32 variable negations. For each fixed pattern, the orbit partition covers its entire Cartesian product of sign choices. The score is the exact 20-clause subset calculation already described. Digits of the input pattern are ordered by pairs 01,02,03,04,12,13,14,23,24,34; each digit chooses how many of the four possible clauses are included, and masks of that cardinality are numbered in ascending numerical order.
+
+| Pattern | Fixed-pattern formulas | Orbits | Maximum MUSs | Representative ID | Fixed-pattern maximizers |
+|---|---:|---:|---:|---:|---:|
+| 1322222222 | 26,873,856 | 431,760 | 705 | 642318 | 32 |
+| 1222222322 | 26,873,856 | 215,028 | 701 | 584205 | 32 |
+| 0422222222 | 1,679,616 | 32,900 | 611 | 78184 | 16 |
+| 0222222422 | 1,679,616 | 16,264 | 674 | 483269 | 8 |
+
+For each exceptional occupancy choice there are 60 ordered adjacent edge pairs and 30 ordered disjoint edge pairs. Including the balanced case, these five pattern types therefore represent 6^10 + 90(16*6^8 + 6^8) = **2,630,278,656 distinct labeled formulas**, with 713,687 orbit representatives. All four unbalanced maxima are strictly below 738, so the previous unique signed-permutation orbit is still the sole extremizer in the expanded class.
+
+Reproduce (the longer two runs were split into consecutive ranges of 40,000 representatives and aggregated by maximum and sum of covered orbit sizes):
+
+```sh
+g++ -O3 -march=native -std=c++20 sims/pair_occupancy.cpp -o /tmp/mus_occ
+for p in 1322222222 1222222322 0422222222 0222222422; do
+  /tmp/mus_occ "$p" orbits "/tmp/mus.$p"
+  /tmp/mus_occ "$p" score "/tmp/mus.$p" 0 "$(wc -l < "/tmp/mus.$p")"
+done
+```
+
 ## All ten variables occurring
 
 Delete zero-based clauses 5,9,14 from the listed 738 witness, then add (10,12),(14,16),(10,18). The resulting formula has 20 clauses, uses all ten variables, and has exactly 292 MUSs: 3 of size 4, 21 of size 5, 89 of size 6, 179 of size 7. The three new clauses form a satisfiable component on disjoint variables, so they cannot enter an MUS. Direct enumeration on all ten variables independently checks the count.
@@ -56,4 +81,4 @@ For the strict all-ten-occurring case, if every literal occurs at least twice in
 
 ## Remaining obligations
 
-The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The balanced-pair census and sparse-polarity reduction are partial results, not a global solution. Next: enumerate near-balanced pair occupancy patterns on five variables, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.
+The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The balanced-pair census and sparse-polarity reduction are partial results, not a global solution. Next: enumerate more general pair occupancy patterns on five variables, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.

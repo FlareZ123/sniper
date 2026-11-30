@@ -22,3 +22,6 @@ Run agent49-covering-20261130T011415Z; Director Issue #6. Excluded rank-two (or 
 Four explicit 72-word near-covers (727/729 covered), three valid 73 completions, exact R<=4 local-repair exclusion, in im-results/near-cover-repair.md. Source sims/repair.cpp and sims/exchange.cpp. No verified 72-word cover yet.
 
 No cover <=72 invariant under ANY order-nine subgroup of S3 wr S6; all 55 representative types excluded, 54 exact search and one analytic case. See im-results/order9-exclusion.md. Only 3-Sylow stabilizer order <=3 can remain. Independent review and novelty pending.
+
+### P3762 near-balanced extension
+Exact maxima 705, 701, 611, 674 for the four pattern types with two exceptional occupancies (1,3) or (0,4). Together with balanced, 2,630,278,656 labeled formulas and 713,687 symmetry orbits covered; maximum 738 remains unique up to signed permutation. Code and proof in problems/max-mus-2cnf/README.md and sims/pair_occupancy.cpp. The global maximum remains open.
