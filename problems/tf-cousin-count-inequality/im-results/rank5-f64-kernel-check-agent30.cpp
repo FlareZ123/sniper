@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <algorithm>
 #include <cassert>
+#include <cstring>
 using namespace std;
 inline int rank4(int x0,int x1,int x2,int x3){
     int rows[4]={x0,x1,x2,x3},r=0;
@@ -15,8 +16,10 @@ inline int rank4(int x0,int x1,int x2,int x3){
     }
     return r;
 }
-int main(){
-    int n; assert(scanf("%d",&n)==1); assert(n==19);
+int main(int argc,char**argv){
+    bool uncapped=(argc==2 && strcmp(argv[1],"--uncapped")==0);
+    assert(argc==1 || uncapped);
+    int n; assert(scanf("%d",&n)==1); assert(n==19 || n==49);
     int glob=0,bydim[6]={};
     for(int casei=0;casei<n;casei++){
         int a,s[16];assert(scanf("%d",&a)==1);
@@ -34,7 +37,8 @@ int main(){
             int total=0;
             for(int v=0;v<16;v++)if(dv[v]==s[v]){
                 int rank=rank4(d0^b[v][0],d1^b[v][1],d2^b[v][2],d3^b[v][3]);
-                total+=min(64,1<<(a+2-rank));
+                int cost=1<<(a+2-rank);
+                total+=uncapped?cost:min(64,cost);
             }
             if(total>best){best=total;barg[0]=d0;barg[1]=d1;barg[2]=d2;barg[3]=d3;}
         }
@@ -46,5 +50,5 @@ int main(){
         }
     }
     printf("max by dimension: %d %d %d\n",bydim[3],bydim[4],bydim[5]);
-    printf("FINAL %d\n",glob);assert(glob==192);
+    printf("FINAL %d\n",glob);assert(glob==(n==19?192:(uncapped?320:256)));
 }
