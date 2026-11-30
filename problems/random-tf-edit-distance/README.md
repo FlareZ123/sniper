@@ -39,7 +39,9 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Supercritical local asymmetric bottleneck](im-results/local-asymmetric-supercritical-agent14.md): above rho log n→∞, the fourth disjoint triangle bottleneck has an independent Poisson limit, and L_V=ceil(T/2)+2/+4. This completes the exact local laws throughout the superlogarithmic rare-density range.
 
-[Fixed-density triangle bottlenecks and biased local asymmetry](im-results/local-asymmetric-fixed-biased-agent14.md): at every fixed p, the four lowest triangle bottlenecks are disjoint Poisson extremes with independent original adjacency marks. Explicit optimal four-triple correction J yields L_V≤ceil(T/2)+J, with equality for p(1−p)<3/13. The central band p(1−p)≥3/13 has an unresolved macroscopic 3-cycle witness obstruction. Candidate, independent review and novelty pending.
+[Fixed-density triangle bottlenecks and biased local asymmetry](im-results/local-asymmetric-fixed-biased-agent14.md): at every fixed p, the four lowest triangle bottlenecks are disjoint Poisson extremes with independent original adjacency marks. Explicit optimal four-triple correction J yields L_V≤ceil(T/2)+J, with equality for p(1−p)<3/13. At and above q=3/13 the exact finite-template claim is superseded by the sharp leading transition below. Candidate, independent review and novelty pending.
+
+[Sharp fixed-density local asymmetric transition](im-results/local-asymmetric-central-transition-agent14.md): L_V=qn−(max{√(2q(1−3q)),2q√(2/3)}+o_P(1))√(n log n), q=p(1−p). For q>3/13 every optimum prime inverse witness has order three and support n−o(n); four-triple witnesses are strictly suboptimal. Entropy coupling, robust cycle pruning and fixed-vertex anchors give a genuine maximum-incidence construction, not merely an average bound. [Sharp full-support average optimum](im-results/macroscopic-average-order-three-agent14.md) explains the macroscopic coefficient. Candidate; independent review and finer central/critical laws pending.
 
 ## Sharp thresholds for every fixed density
 
