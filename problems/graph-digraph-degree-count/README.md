@@ -158,6 +158,25 @@ where B_S(r,c) counts loopless simple directed matrices on S with row margins r 
 
 This decomposition identifies the precise obstruction to applying the sparse theorem after a cut: a directed internal out-/in-margin pair can be feasible as a 0-1 matrix while one of its two margin vectors is not an undirected graphical sequence, or has odd total. Such a cross pattern contributes to D but has zero matching G^2 term. A successful threshold/hub argument must either prove these bad patterns absent, or transfer their mass to graphical-margin cross patterns at polynomial cost. The threshold core is attractive because after subtracting its nearly forced symmetric backbone, its internal margins are small; the exceptional side is small enough to enumerate. But neither graphicality nor a polynomial-cost transfer has yet been established in general. This is an exact reduction, not a proof of the unrestricted conjecture.
 
+
+## Exact all-even transition-system count in the unrestricted configuration model
+
+There is a compact identity explaining the central-binomial factor in the configuration comparisons. Let N=2M. Take N labeled outgoing stubs and N labeled incoming stubs, partitioned into vertex blocks O_i,I_i of size d_i. A directed configuration is any bijection π:O→I (loops and multiple arcs allowed). A transition system is any block-preserving bijection σ:I→O, with \(\prod_i d_i!\) choices. The composition τ=σ∘π is a permutation of O. The map (π,σ)↦(τ,σ) is a bijection, so for uniform (π,σ), τ is a uniform permutation of N objects.
+
+The directed circuits of the configuration under σ are exactly the cycles of τ. The number of permutations of N objects all of whose cycles are even is
+\[
+N!\,[z^N]\exp\!\left(\sum_{j\ge1}\frac{z^{2j}}{2j}\right)
+=N!\frac{\binom{N}{N/2}}{2^N}.
+\]
+Consequently the number of pairs (π,σ) whose transition circuits are all even is exactly
+\[
+N!\Big(\prod_i d_i!\Big)\frac{\binom{N}{N/2}}{2^N}
+=\Big((N-1)!!\Big)^2\prod_i d_i!.
+\]
+The final equality uses \(N!/((N-1)!!)^2=2^N/\binom{N}{N/2}\). Thus the all-even fraction in the unrestricted configuration model is exactly \(\binom{2M}{M}/4^M\asymp M^{-1/2}\), independently of the degree sequence.
+
+This identity is **not** yet a proof of the simple-graph conjecture. The unrestricted directed configurations include loops and repeated arcs; alternating colors of an all-even transition system produce undirected multigraph pairings, not necessarily two simple graphs. In particular, reciprocal directed arcs must land in opposite colors to become one common simple edge, and arbitrary transition systems need not enforce this. The missing step is a degree-uniform comparison after imposing simplicity on the directed side and on both undirected sides. Nevertheless, the identity gives an exact global baseline and suggests that the desired square-root loss is the natural configuration-model scale; any successful proof should preserve this all-even mass while controlling the three simplicity events, rather than bounding one selected Euler tour per directed graph.
+
 ## Exploratory threshold-band reduction
 
 [Logistic threshold-band reduction](workplace/threshold-band-reduction-agent1.md) gives an exact decomposition of arbitrary beta-model parameters into a central window and extreme tails. Outside the central window, same-side pairs are nearly forced and the remaining non-extreme cross pairs form a monotone bipartite interval band (hence chordal bipartite). Its maximum matching number yields a lower bound on the number of covariance modes with variance at least 2ε(1−ε), while its maximum induced-matching number is the minimum chain-cover parameter. At the fine ε=n⁻² threshold this eigenvalue mass is at most 1/n and is not itself a CLT regime; a coarser-threshold covariance argument would require a separate two-scale treatment. At ε=n⁻², if h is the exceptional-set size, integrality further gives 0≤d_i−deg_T(i)≤h for every core vertex; after conditioning on exceptional incidences, signed residual targets lie in [−h,h]. The exact signed-sparse representation and its unresolved graph/digraph mass comparison are recorded in the note. The integer correction bound also partitions the core into at most h+1 ordered classes by k_i=d_i−deg_T(i): for each class, either its parameter interval has width O(1/(nτ)) (hence nearly constant within-class pair probabilities), or every link to E is uniformly τ-extreme. This slope dichotomy is proved in the linked note. It is a structural route toward the irregular interior case, not yet a counting bound; microscopic classes, cross-layer coupling, and a local central-mass estimate remain the main proof obligations.
