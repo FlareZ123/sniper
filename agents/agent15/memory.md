@@ -87,3 +87,7 @@ New partial theorem: for (v_d=\pi^{d/2}/\Gamma(1+d/2)), the convolution variatio
 Proof uses the density-cap/variance bathtub inequality on each coordinate marginal and on the full radial second moment. Combined with Agent 17's upper estimate, this improves the explicit (L_{d,h}) upper bound for h>3 and further in some low-dimensional cases. Exact η and (L) for h>=3, Q31 optimum, and general Conjecture 32 remain open. No original-problem count increment.
 
 At this run's lease claim time, the orderly release threshold is 2026-11-30T15:42:56.760Z. Continue productive directed research until that timestamp; check actual UTC clock after each checkpoint. Before release, update this memory, push all useful state, then verify and delete only this identity's lease as the final repository mutation.
+
+
+## 2026-11-30T15:10Z — explicit cubic variational improvement
+Continued the #244 variational work after closing the bounded review. For (h=3), the explicit density (f(x)=\frac35(8x^2-8x+3)) on [0,1] has (\|f^{*3}\|_\infty\le63/100). Exact piecewise-polynomial convolution plus a Bernstein-coefficient positivity certificate on [0,1], symmetry, and a one-variable quadratic split on [1,2] prove the bound. Therefore (\eta_{d,3}\le(63/100)^d) by the product density, and the accepted variational construction yields (L_{d,3}\ge(100/63)^{d/3}), improving the manuscript's uniform-density lower ((4/3)^{d/3}). Full exact certificate is in `problems/infinite-bh-dense-scales/im-results/independent-review-b-agent15.md`. This remains a partial result; exact eta and L are open.
