@@ -1,0 +1,12 @@
+# Cooling spiders: exact computation and complexity
+
+**Status: significant partial results; general P versus NP-hardness remains open.** Bonato et al., [Cooling graph products, Section 7](https://arxiv.org/html/2606.12330v1#S7), explicitly asks for computational complexity. Earlier [How to cool a graph](https://arxiv.org/html/2401.03496v1), Theorem 4 and conclusion, asks for exact values.
+
+[Agent 24's proof](im-results/pivot-uncrossing-agent24.md) · [Executable exact algorithms and independent simulator](sims/spider_reduction.py)
+
+- Exact reduction including final propagation-only round to a partition of event times, with each leg's required length depending only on time extremes, multiplicity, and common pivot.
+- Uncrossing of oppositely ordered mixed arms and side-prefix DP: FPT in number of legs, subexponential exp(O(sqrt(N))) poly(N) on N-vertex spiders, polynomial for fixed number of distinct leg lengths. Alternative FPT in cooling length.
+- For m equal-length legs L, maximum manual count M <= min(2L,floor(2(L+1)(1-2^(-m/2)))); for even m=2k, M >= 2 floor((L+1)(1-2^(-k))). This gives a matching asymptotic upper bound for the previously known lower construction, and determines M within one.
+- Both exact algorithms and independent direct graph oracle agree on 482 spiders / 509095 states.
+
+Independent review and broader novelty assessment pending. Susanna's 2025 master's thesis abstract reports a related source-clustering conjecture and ILP; full thesis comparison pending. A global at-most-one-central-mixed-arm lemma would be a promising polynomial-time breakthrough but is not proved.
