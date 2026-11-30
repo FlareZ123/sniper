@@ -43,3 +43,6 @@ These sharper upper bounds do not identify the sharp mean constant. Exact finite
 ### Square-root-scale distribution: affine-lattice reduction
 
 The scan has an exact representation as the first hit of a triangular cone by a covolume-one affine lattice. A conjectural equidistribution of these **quadratically marked Hecke points** would imply a limiting law for \(I_p(r)/\sqrt p\), with an explicit Haar-affine-lattice void-probability formula. The reduction, marginal equidistribution facts, precise missing joint estimate, and reproducible finite/Haar experiments are in [the affine-lattice scale-limit investigation](workplace/affine-lattice-scale-limit-agent16.md). This is a research conjecture/reduction, not an established distribution theorem; the affine Hecke family is a quadratic section rather than the full set of affine lines.
+
+
+If the conjectural affine-lattice equidistribution holds, Agent 8's uniform \(84p^2/t^2\) tail bound makes \(I_p(r)/\sqrt p\) uniformly integrable. Hence the sharp mean constant would exist and equal the Haar expectation \(\mathbb E F=\int_0^\infty V(t)\,dt\). This is a conditional formula, not an established limit; see Section 6 of the linked investigation.
