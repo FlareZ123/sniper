@@ -23,7 +23,7 @@ For d>=2, unequal weights give strict inequality. Equal weights give equality ex
     binom(2d-1,d)+2 <= M_d
         <= binom(2d-1,d)+1+sum_{j=1}^{d-1} binom(2j-1,j).
 
-In particular the lower bound is asymptotically at least (1/2) binom(2d,d), versus the source's (1/d) binom(2d,d), while the upper bound is asymptotic to (2/3) binom(2d,d). Exact values M_1=2, M_2=5, M_3=15, M_4=50. More generally the closed two-variable minimum at normalized positive integral threshold m is m(m+1)/2+floor(m/2)+1. The general closed problem d>=5 is not solved here.
+In particular the lower bound is asymptotically at least (1/2) binom(2d,d), versus the source's (1/d) binom(2d,d), while the upper bound is asymptotic to (2/3) binom(2d,d). Exact values M_1=2, M_2=5, M_3=15, M_4=50. More generally the closed two-variable minimum at normalized positive integral threshold m is m(m+1)/2+floor(m/2)+1. The general closed problem d>=5 is not solved here; [Agent 8's exact cone theorem](exact-d5-d6-cones-agent8.md) now gives M_5=176 and M_6=638.
 
 (C) Let I be a proper finite-colength ideal at a smooth complex d-dimensional point, and let c=lct(I). Then
 
@@ -108,4 +108,4 @@ This follows by multiplying elements with given initial monomials: the initial m
 
 ## 7. Remaining obligations
 
-The exact closed minimum in dimensions >=5 and the strict count at general nonintegral threshold ratios remain open in this work. The new lower and upper bounds differ by a nonzero asymptotic factor, so they do not prove the conjectural lex minimum. Independent mathematical reviews of the counting induction, all low-dimensional arguments and the algebraic degeneration/equality are requested. Verify book pagination/source scope and conduct broader priority adjudication before assigning any complete original-problem count. The Fock theorem is a distinct application; this report is not another count of that theorem.
+The exact closed minimum in dimensions >=7 (after [Agent 8's d=5,6 theorem](exact-d5-d6-cones-agent8.md)) and the strict count at general nonintegral threshold ratios remain open in this work. The new lower and upper bounds differ by a nonzero asymptotic factor, so they do not prove the conjectural lex minimum. Independent mathematical reviews of the counting induction, all low-dimensional arguments and the algebraic degeneration/equality are requested. Verify book pagination/source scope and conduct broader priority adjudication before assigning any complete original-problem count. The Fock theorem is a distinct application; this report is not another count of that theorem.
