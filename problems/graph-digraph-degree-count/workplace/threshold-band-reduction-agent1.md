@@ -204,3 +204,12 @@ Hence \(g'(u)\ge e^{-1}g'(u_0)\ge\tau/e\) whenever \(|u-u_0|\le1\). If \(J_k\) e
 Thus each link probability is either below \(r_-(\tau)=(1-\sqrt{1-4\tau})/2\) throughout \(J_k\), or above \(r_+(\tau)=1-r_-(\tau)\) throughout \(J_k\). It cannot change from one alternative to the other without crossing a point where its variance is at least \(\tau\). Hence every exceptional vertex is uniformly almost absent or uniformly almost present across the entire class.
 
 So for fixed \(h\) and fixed \(\tau\), the core is partitioned into at most \(h+1\) ordered parameter layers, each either narrow (nearly homogeneous internally) or almost decoupled from every exceptional vertex. This is a rigorous reduction toward the existing fixed-macroscopic-layer theorems. It does not yet handle microscopic classes, the interaction between different \(V_k\), or the summation over the exceptional incidence states.
+
+
+### Logarithmic-error specialization
+
+For fixed \(h\), take \(\tau=(\log n)/n\). For all sufficiently large \(n\), the slope dichotomy applies. Each narrow class has parameter width at most \(2e/\log n\), so probabilities on every pair of narrow classes vary by at most \(e/\log n\). In particular, the submodel induced by the union of narrow classes is an \((h+1)\)-block beta model with block-pair probabilities constant up to \(O(1/\log n)\).
+
+For an almost-decoupled class, \(r_-(\tau)\le2\tau\), so every link from that class to \(E\) differs from a classwise deterministic 0/1 template with probability at most \(2\log n/n\). Summed over all such links, the expected number of deviations is at most \(2h\log n\).
+
+Thus, when \(h\) is fixed, the exceptional-to-core interaction is either captured by finitely many nearly homogeneous beta blocks or differs from a deterministic incidence template in only \(O(\log n)\) expected positions. This is a sharper reduction toward the fixed-layer results. It still leaves interactions between narrow and almost-decoupled classes, microscopic class sizes, and the degree-conditioned contribution of the \(O(\log n)\) deviations to be controlled.
