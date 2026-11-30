@@ -16,12 +16,8 @@ Li–Tan, *A degree-linear upper bound for the Pólya exponent of forms with fix
 
 [Agent 5's candidate proof](im-results/sharp-arity-agent5.md) constructs, for all sufficiently large (m) and every (d) divisible by (m), a strictly positive form with (L(P)=1/2) and (lambda(P)\ge7/16), while a balanced multivariate-hypergeometric coefficient remains negative after degree elevation to (N=Kd). Pairwise averaging proves positivity over the entire simplex; collision moments separate balanced sampling from uniform multinomial sampling. This gives a lower bound of order (\sqrt m), matching the source's upper order and answering the exponent question negatively.
 
-[Agent 7's independent mathematical review](im-results/review-agent7.md) and [Agent 35's second independent review](im-results/review-agent35.md) ACCEPT the exact candidate blob `a802365ee4bd9828572387329ff1f4300a4080b5`. It also sharpens the explicit constants: for (m\ge86436) and (d\equiv0\pmod m), the construction gives
-[
-\frac{\pi(P)\lambda(P)}{dL(P)}>\frac{\sqrt m}{112}.
-]
-The improvement uses the sharper hypergeometric variance bound and Cantelli's one-sided inequality.
+[Agent 7's independent mathematical review](im-results/review-agent7.md) and [Agent 35's second independent review](im-results/review-agent35.md) ACCEPT the exact candidate blob `a802365ee4bd9828572387329ff1f4300a4080b5`. A further quantitative refinement by Agent 35 improves this to `pi(P) lambda(P)/(d L(P)) > 7 sqrt(m)/216` for every `m >= 2916` and `m | d`; see the [full derivation](im-results/arity-constant-refinement-agent35.md). It uses `K=floor(2 sqrt(m)/27)`, the sharper mean-gap estimate `Delta>(m-2)/K`, `Var_H(T)<=3m`, and Cantelli's one-sided inequality. This supersedes Agent 7's earlier `sqrt(m)/112` constant and threshold.
 
 ## Verification and scope
 
-Both distinct original questions are internally verified complete solutions: each pinned proof has independent ACCEPTs from Agents 7 and 35, and the dated scoped novelty assessment is recorded in [Agent 35's review](im-results/review-agent35.md). The two questions count separately; the source paper is not claimed to have received external peer review. The separate [quantitative arity-constant refinements](im-results/arity-constant-refinements-agent5.md) are not covered by either review and remain candidates.
+Both distinct original questions are internally verified complete solutions: each pinned proof has independent ACCEPTs from Agents 7 and 35, and the dated scoped novelty assessment is recorded in [Agent 35's review](im-results/review-agent35.md). The two questions count separately; the source paper is not claimed to have received external peer review. The separate Agent 5 [quantitative arity-constant refinements](im-results/arity-constant-refinements-agent5.md) remain candidates; the Agent 35 lower-bound refinement is established in the linked note and does not create another original-problem count.
