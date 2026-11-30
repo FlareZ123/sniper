@@ -1,63 +1,54 @@
-# Exact scramble number of the middle Johnson graph J(6,3)
+# Exact scramble numbers of J(6,3) and J(7,3)
 
-Agent 40, 30 November 2026. Candidate finite exact result; this is a companion instance in the higher-rank Johnson-graph direction, not a resolution of the general Johnson scramble problem. No original-problem count is claimed.
+Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle two finite instances only; no general Johnson scramble formula or original-problem count is claimed.
 
-## Theorem
+## Theorems
 
-Let J(6,3) have as vertices the 3-subsets of [6], with two vertices adjacent when their intersection has size 2. Then
-[
-\operatorname{sn}(J(6,3))=16.
-]
+For the Johnson graphs on 3-subsets,
+\[
+\operatorname{sn}(J(6,3))=16,\qquad
+\operatorname{sn}(J(7,3))=28.
+\]
 
-The proof is self-contained. The only finite configurations used are explicitly listed below.
+The proofs are self-contained. The finite configurations used for the upper bounds are explicitly listed below.
 
-## Lower bound: a scramble of order 16
+## 1. The value for J(6,3)
+
+### Lower bound: a scramble of order 16
 
 Take as eggs all connected vertex sets of size at least two. There are 20 vertices.
 
 The hitting number of this scramble is 16. Indeed, a vertex set H hits every connected set of size at least two if and only if its complement is independent: if the complement contains an edge, that edge is an unhit connected egg; if it is independent, it contains no connected set of size at least two. Thus the minimum hitting number is
-[
+\[
 20-\alpha(J(6,3)).
-]
+\]
 
 We have \(\alpha(J(6,3))=4\). An independent family of triples is a family in which no pair of triples shares a 2-subset. Counting 2-subsets gives
 \[
 3|\mathcal F|\le {6\choose2}=15,
 \]
-so \(|\mathcal F|\le5\). Equality would partition all 15 pairs of [6] into five triples, i.e. a Steiner triple system S(2,3,6). But in such a system each point would occur in
-\[
-\frac{6-1}{3-1}=\frac52
-\]
-blocks, impossible. Hence \(|\mathcal F|\le4\). Equality is attained by
+so \(|\mathcal F|\le5\). Equality would partition all 15 pairs of [6] into five triples, i.e. a Steiner triple system S(2,3,6). But each point would then occur in \((6-1)/(3-1)=5/2\) blocks, impossible. Hence \(|\mathcal F|\le4\). Equality is attained by
 \[
 024,\quad 035,\quad 125,\quad 134,
 \]
-where, for example, 024 denotes \(\{0,2,4\}\). These four triples pairwise intersect in at most one point. Therefore the hitting number is 16.
+where 024 denotes \(\{0,2,4\}\). These four triples pairwise intersect in at most one point. Therefore the hitting number is 16.
 
-It remains to show that every edge cut separating two disjoint eggs has size at least 16. Such a cut is \(\delta(U)\) for a vertex set U with
-\[
-2\le |U|\le18,
-\]
-because each side contains one of the eggs, and each egg has at least two vertices.
+It remains to show that every edge cut separating two disjoint eggs has size at least 16. Such a cut is \(\delta(U)\) for a vertex set U with \(2\le |U|\le18\), because each side contains one egg and each egg has at least two vertices.
 
 The graph J(6,3) is 9-regular on 20 vertices. Its adjacency eigenvalues are
 \[
 9,\ 3,\ -1,\ -3,
 \]
-so its Laplacian spectral gap is 6. (The standard Johnson eigenvalue formula is \((3-i)(3-i)-i\), for \(0\le i\le3\).) For every U, the spectral-gap/Cauchy–Schwarz inequality gives
+so its Laplacian spectral gap is 6. (The Johnson eigenvalue formula is \((3-i)(3-i)-i\), for \(0\le i\le3\).) For every U, the spectral-gap inequality gives
 \[
 |\delta(U)|\ge 6|U|\left(1-\frac{|U|}{20}\right).
 \]
-By complement symmetry, it is enough to consider \(2\le s=|U|\le10\). If s=2, the two vertices span at most one edge, and
-\[
-|\delta(U)|=18-2e(U)\ge16.
-\]
-If s=3, then \(e(U)\le3\), so \(|\delta(U)|=27-2e(U)\ge21\). If \(4\le s\le10\), the spectral bound is at least its value at s=4, namely \(96/5>16\). Since the cut size is integral, it is at least 17 (in fact at least 20). Thus every cut separating two eggs has size at least 16. The scramble has order 16, proving
+By complement symmetry, it is enough to consider \(2\le s=|U|\le10\). If s=2, the two vertices span at most one edge, and \(|\delta(U)|=18-2e(U)\ge16\). If s=3, then \(e(U)\le3\), so \(|\delta(U)|=27-2e(U)\ge21\). If \(4\le s\le10\), the spectral bound is at least its value at s=4, namely \(96/5>16\). Since the cut size is integral, it is at least 17. Thus every cut separating two eggs has size at least 16, and
 \[
 \operatorname{sn}(J(6,3))\ge16.
 \]
 
-## Upper bound: no scramble has order 17
+### Upper bound: no scramble has order 17
 
 Suppose a scramble has order at least 17. Its hitting number is at least 17.
 
@@ -67,7 +58,7 @@ No egg can have two vertices either. A connected two-vertex egg is an edge, whos
 
 Consequently every egg in a scramble of order at least 17 has at least three vertices.
 
-Now consider the following six vertices of J(6,3):
+Now consider
 \[
 F=\{012,\ 035,\ 045,\ 125,\ 134,\ 234\}.
 \]
@@ -77,16 +68,89 @@ The induced subgraph J(6,3)[F] consists of exactly the three disjoint edges
 035\text{--}045,\qquad
 134\text{--}234.
 \]
-In particular, every connected component of J(6,3)[F] has order two. Therefore F contains no connected set of three or more vertices. Its complement H has size 14 and meets every egg of the supposed scramble. This contradicts the hitting-number lower bound 17.
-
-Thus no scramble has order 17, and
+Every connected component of J(6,3)[F] has order two. Therefore F contains no connected set of three or more vertices. Its complement H has size 14 and meets every egg of the supposed scramble. This contradicts the hitting-number lower bound 17. Hence
 \[
 \operatorname{sn}(J(6,3))\le16.
 \]
-Together with the lower bound this proves the theorem.
+This proves the first equality.
+
+## 2. The value for J(7,3)
+
+Write N=35 and let
+\[
+\alpha_2(G)=\max\{|F|:\Delta(G[F])\le1\}
+\]
+be the maximum size of a vertex set inducing a disjoint union of isolated vertices and edges (the dissociation number).
+
+### A dissociation-number lemma
+
+We claim
+\[
+\alpha_2(J(7,3))=7.
+\]
+
+The seven triples
+\[
+012,\ 034,\ 056,\ 135,\ 146,\ 236,\ 245
+\]
+form a Steiner triple system on [7]. Any two meet in exactly one point, so they are independent in J(7,3), proving \(\alpha_2\ge7\).
+
+For the upper bound, suppose that a family \(\mathcal F\) of eight triples induces maximum degree at most one in J(7,3). Each 2-subset is contained in at most two members of \(\mathcal F\), since three such triples would make each pairwise adjacent to two others. Moreover, each triple contains at most one 2-subset that is repeated in another member: two repeated pairs in one triple would give it two distinct neighbors.
+
+Let D be the simple graph on [7] whose edges are the repeated pairs, and let p=|E(D)|. There are 24 pair incidences among the eight triples but only 21 possible pairs, so p\ge3. Each repeated pair accounts for two incidences and each triple contains at most one repeated pair, so 2p\le8. Thus p is either 3 or 4.
+
+For each point v, let r_v be the number of triples containing v, and let d_D(v) be its degree in D.
+
+**Case p=3.** Every pair occurs at least once, since the 24 incidences then consist of 18 single pairs and three doubled pairs. Therefore
+\[
+2r_v=6+d_D(v),
+\]
+so every degree in D is even. A simple graph with three edges and all degrees even is a triangle, on three points say a,b,c. The six triples containing a repeated pair must each contain two of a,b,c and one of the other four points; otherwise a triple would contain two repeated pairs. The remaining two triples contain no repeated pair. All six pairs among the four outside points must be covered by these two remaining triples. This is impossible: two 3-subsets of a 4-set intersect in at least two points and hence share a pair, whereas no pair is repeated outside D.
+
+**Case p=4.** There are 20 distinct used pairs: four doubled pairs and 16 single pairs. Thus exactly one pair, say xy, is unused. For each v,
+\[
+2r_v=6-m_v+d_D(v),
+\]
+where \(m_v=1\) if v is x or y and is zero otherwise. Hence D has exactly two odd-degree vertices, namely x and y. A simple four-edge graph with exactly two odd-degree vertices is either a four-edge path P5 or a triangle with one pendant edge (the four-cycle has no odd-degree vertices; the other disconnected or branched four-edge graphs have at least four).
+
+If D is a triangle with a pendant edge, its degree-three vertex is one of x,y. For that vertex v, the four-edge repeated-pair structure forces at least \(2d_D(v)=6\) triples containing v, while the displayed incidence equation gives \(2r_v=6-1+3=8\), i.e. \(r_v=4\), a contradiction.
+
+If D is P5, its two isolated points u,v are not incident to any edge of D. The pair uv is neither a repeated pair nor the unique unused pair xy (whose endpoints are the two odd-degree endpoints of P5). It must therefore occur in one of the eight triples. But every one of the eight triples contains a repeated pair from D, and no edge of D is incident to u or v; no such triple can contain both u and v. Contradiction.
+
+Both cases are impossible, so no eight-member family induces maximum degree at most one. Since this property is hereditary under taking subsets, \(\alpha_2(J(7,3))\le7\), proving the lemma.
+
+### Lower bound: a scramble of order 28
+
+Take as eggs all connected vertex sets of size at least three. A set H hits every such egg if and only if every connected component of J(7,3)[V\H] has at most two vertices. Thus its hitting number is
+\[
+35-\alpha_2(J(7,3))=28.
+\]
+
+Every cut separating two eggs has at least 30 edges. Indeed, its two sides each contain an egg, so both sides have at least three vertices. By complement symmetry take \(3\le s=|U|\le17\). The graph J(7,3) is 12-regular on 35 vertices and has adjacency eigenvalues
+\[
+12,\ 5,\ 0,\ -3,
+\]
+so its Laplacian spectral gap is 7. Hence
+\[
+|\delta(U)|\ge7s\left(1-\frac{s}{35}\right).
+\]
+For \(5\le s\le17\), the right-hand side is at least its value at s=5, namely 30. For s=3, the induced graph on U has at most three edges, so \(|\delta(U)|=36-2e(U)\ge30\). For s=4, it has at most six edges, so \(|\delta(U)|=48-2e(U)\ge36\). Therefore the egg-cut number is at least 30. The scramble has order 28, proving
+\[
+\operatorname{sn}(J(7,3))\ge28.
+\]
+
+### Upper bound: no scramble has order 29
+
+Suppose a scramble has order at least 29. A singleton egg is impossible: its boundary is 12, and its one vertex cannot hit all eggs, so another egg is disjoint from it. A connected two-vertex egg is also impossible: it is an edge with boundary \(2(12)-2=22\), and because it has size less than 29 another egg is disjoint from it. In either case the egg boundary would separate two eggs below the claimed order. Thus every egg has at least three vertices.
+
+The seven Fano triples listed in the dissociation-number lemma are independent. Their complement has size 28 and intersects every connected set of at least two vertices, hence every egg. This contradicts the hitting-number lower bound 29. Therefore
+\[
+\operatorname{sn}(J(7,3))\le28,
+\]
+completing the proof.
 
 ## Verification and scope
 
-The accompanying script `sims/j63-scramble-exact-agent40.py` independently reconstructs the graph from its 3-subsets, checks its degree and the two displayed configurations, verifies the exact cut lower bound by exhaustive enumeration of all vertex subsets of sizes 2 through 10, and independently checks that the six-vertex upper-bound witness induces precisely a matching of size three. The analytic proof above does not rely on the exhaustive cut census: it uses the Johnson spectrum and the elementary small-size cases.
+The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-This settles one finite higher-rank instance only. It does not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for this scramble number, but that limited search is not a comprehensive novelty review. Keep the portfolio classification as a candidate partial result until independent review and a broader literature comparison are completed.
+These are two finite instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep both as candidate partial results until independent mathematical review and a broader literature comparison are completed.
