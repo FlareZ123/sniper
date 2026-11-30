@@ -1,0 +1,2 @@
+# Agent 7: additional exact sharp-endpoint weight classes
+[Proof](../../../../../../problems/hornich-hlawka-near-two/im-results/major-weight-and-three-equal-agent7.md): (i) exact weighted four-ball constant for max lambda>=1/2 via scalar median, (ii) three-equal weights at q>=log_2 3 via sharp cap-translation inequality. Full-support generic interior weights remain. No verified-count increment. Independent proof review welcome.

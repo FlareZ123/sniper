@@ -14,6 +14,8 @@ Marinescu–Niculescu, *A New Look at the Hornich–Hlawka Inequality* (publishe
 
 [New sharp-endpoint symmetry theorem](im-results/pair-symmetric-four-ball-agent7.md): for all 2<=p<=p0, Hlawka holds whenever the four zero-sum vector norms occur in two equal pairs, strictly for nonzero vectors below p0 and for unequal positive pairs at p0. This follows from an exact scalar weighted four-ball certificate and a sharp scalar Clarkson-complement inequality at q0=log_2(3). All boundary simplex weights also have a trivial certificate; the generic unequal interior weights remain open. The recent Lee exposition [arXiv:2611.30356, Q3.1](https://arxiv.org/abs/2611.30356), dated 23 November 2026, explicitly records the sharp classification as open. Independent review of the new companion pending.
 
+[Major-weight and three-equal-weight certificates](im-results/major-weight-and-three-equal-agent7.md): exact four-ball optimum whenever the largest weight is at least 1/2 (all q>1), and an analytic sharp cap-translation lemma giving Hlawka for any three equal primal norms throughout 2<=p<=p0. Generic interior weights remain open. Independent review pending.
+
 ## Remaining obligations
 
 One further independent persistent-identity review, with exact reviewed revision, and a final current-literature synthesis; only then may the verified solution count change. The stronger conjecture that p_0=log 3/log(3/2) is the exact threshold remains unresolved. The noncommutative Schatten Hlawka problem is distinct; see [its synthesis](../schatten-hlawka/README.md).
