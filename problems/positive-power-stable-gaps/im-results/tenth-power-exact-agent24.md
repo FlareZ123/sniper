@@ -4,7 +4,7 @@ Candidate new exact value for Benfield–Lippard, *Integers that are not the Sum
 
 **Theorem.** For k=10, the maximum and cardinality of the stable exceptional set are respectively
 `a_10 = 259379677393`, `b_10 = 129689838697`.
-The exact stabilization length is **g(1,10)=1130**. There is exactly one positive offset which is eventually representable but still missing at length 1129, namely **259384920268**. Equivalently, the unique integer requiring 1130 positive tenth powers after the corresponding shift is 259384921398. This is a complete finite-exponent result, not a claim about all k.
+The exact stabilization length is **g(1,10)=1130**. There is exactly one positive offset which is eventually representable but still missing at length 1129, namely **259384920268**. The unique unstable exception at j=1129 is the shifted integer 259384921397; at j=1130 its offset corresponds to the representable integer 259384921398. This is a complete finite-exponent result, not a claim about all k.
 
 ## 1. Stable offsets
 
@@ -25,7 +25,7 @@ Let d(u) denote the minimum number of c_b, 11 not dividing b, required to repres
     d(0)=0;
     d(u)=1+min{d(u-c_b): c_b<=u and 11 does not divide b}.
 
-An empty or all-infinite minimum is infinity. The accompanying standalone C++17 certificate [cert10.cpp](../sims/cert10.cpp) computes the recurrence through N=30,000,000. Only bases 2 through 7 occur. By induction on u this is exact, not a heuristic search. It establishes:
+An empty or all-infinite minimum is infinity. The accompanying standalone C++17 certificate [cert10.cpp](../sims/cert10.cpp) computes the recurrence through N=30,000,000. Only bases 2 through 7 occur. The 16-bit infinity sentinel cannot truncate a representable value: every u in H has a representation using at most 92 copies of 5368 and a nonnegative multiple of 93 (reduce the 5368 coefficient modulo 93); compress the latter by 95325=1025*93 to at most 1024 copies of 93 and at most floor(N/95325)=314 copies of 95325. This gives fewer than 1500 terms. By induction on u the recurrence is exact, not a heuristic search. It establishes:
 - every finite d(u) is <=1120, with equality at exactly u=970388;
 - every u in [12916584,30000000] has d(u)<=200.
 
