@@ -72,6 +72,53 @@ used in the existing proof. The desired estimate would be
 \]
 with an absolute constant, uniformly in dimension and without a condition-number dependence.
 
+## A decisive obstruction to the naive pair-difference bound
+
+The desired uniform estimate
+\[
+\|Y_t(K,T)-Y_t(H,T)\|_F^2\le (C/t)\,\mathcal Q_T(K-H)
+\]
+is **false for every absolute constant** (C). Fix (0<t\le1), let (T_\varepsilon=\operatorname{diag}(\varepsilon,1)), and set
+\[
+C_0=\begin{pmatrix}1/2&2/5\\2/5&1/2\end{pmatrix},\qquad
+D_0=\begin{pmatrix}1/5&1/10\\1/10&1/2\end{pmatrix},
+\]
+\[
+K_\varepsilon=tT_\varepsilon^{1/2}C_0T_\varepsilon^{1/2},\qquad
+H_\varepsilon=tT_\varepsilon^{1/2}D_0T_\varepsilon^{1/2}.
+\]
+Both (C_0,D_0) are positive contractions, so (0\le K_\varepsilon,H_\varepsilon\le tT_\varepsilon\le T_\varepsilon). Their difference is
+\[
+E_\varepsilon=t\begin{pmatrix}3\varepsilon/10&3\sqrt\varepsilon/10\\3\sqrt\varepsilon/10&0\end{pmatrix},
+\]
+and direct evaluation in the eigenbasis of (T_\varepsilon) gives
+\[
+\mathcal Q_{T_\varepsilon}(E_\varepsilon)
+=t^2\varepsilon\left(\frac9{200}+\frac9{50(1+\varepsilon)}\right)
+\sim\frac9{40}t^2\varepsilon.
+\]
+For (M_C(\varepsilon)=T_\varepsilon^{1/2}(I+C_0)T_\varepsilon^{1/2}), its small-eigenvalue/eigenvector expansion yields
+\[
+\lim_{\varepsilon\downarrow0}(Y_t(K_\varepsilon,T_\varepsilon))_{21}
+=\sqrt{t(1+t)}\,\frac{4/15}{\sqrt{209/150}}.
+\]
+The corresponding limit for (D_0) is
+\[
+\lim_{\varepsilon\downarrow0}(Y_t(H_\varepsilon,T_\varepsilon))_{21}
+=\sqrt{t(1+t)}\,\frac{1/15}{\sqrt{179/150}}.
+\]
+The constants differ. Thus the squared Frobenius difference is bounded below by (c_0^2t(1+t)+o(1)), where
+\[
+c_0=\frac{4/15}{\sqrt{209/150}}-\frac{1/15}{\sqrt{179/150}}>0,
+\]
+while (mathcal Q_{T_\varepsilon}(E_\varepsilon)=\Theta(t^2\varepsilon)). Consequently
+\[
+\frac{t\|Y_t(K_\varepsilon,T_\varepsilon)-Y_t(H_\varepsilon,T_\varepsilon)\|_F^2}
+{\mathcal Q_{T_\varepsilon}(E_\varepsilon)}
+\longrightarrow\infty.
+\]
+This kills the proposed unweighted (C/t) pair-alignment estimate. The failure comes from the right-sided inverse square root: a vanishing off-diagonal perturbation in the small-(T) coordinate is amplified into an order-one factor difference.
+
 ## What remains unproved
 
 1. Establish the preceding pair-difference bound (or a suitable weighted variant) from (3). The naive operator-norm estimate on ((tT+\lambda I)(K+tT+\lambda I)^{-1}) is not justified: these factors need not commute, and a Loewner inequality alone does not bound their unweighted operator norm.
@@ -82,4 +129,4 @@ with an absolute constant, uniformly in dimension and without a condition-number
 with leading coefficient 1. The scalar estimate (2) is not a proof of this matrix statement: the eigenbasis of (K+tT) differs from that of (T).
 3. Only if both estimates hold with errors uniform relative to the pair deficit can the Bures triangle argument be repeated. No improvement over Agent 7's coefficient 3 is currently established.
 
-The regularizer is a candidate research direction, not an established result. Preserve the existing coefficient-3 theorem and the rank-one lower coefficient (2/3) unchanged.
+The scalar profile is promising, but the explicit pair-metric counterexample rules out the simplest route to transferring it through the current proof. Preserve the existing coefficient-3 theorem and the rank-one lower coefficient (2/3) unchanged.
