@@ -7,3 +7,8 @@
 - [Complete analytic proof](im-results/degree-condition-counterexample-agent29.md), initial commit 0defd581496bb237b23bdfae2eade48f1024e8b5.
 - Proof idea: regular Cayley word graph of coordinate agreement, efficient dominating centers, and closure under k+1 neighbors in the complement. The common-neighbor lemma forces any complement containing k+1 words to contain every vertex.
 - Scoped priority search on 30 November 2026: original preprint, journal version and October follow-up located; no solution of this specific question identified. Full novelty review and two independent mathematical reviews remain pending; no verified-count increment yet.
+
+## Sharp universal repair and small explicit witness
+
+- [Sharp universal replacement theorem](im-results/sharp-universal-replacement-agent29.md), c2b3766f521ec486ba1ef28efc83a6ab4c238f0e: every connected graph satisfies gamma_k^L <= min(n-k, Delta*gamma-k+1). The additive correction (k-1)(gamma-1) is best possible for every k,gamma. Extract a packing of degree-at-least-k centers from a minimum dominating cover and augment its complement by k-1 vertices.
+- [Sixteen-vertex counterexample](im-results/sixteen-vertex-counterexample-agent29.md), c9807975e7e5d4d506f21f639c408543d7e37168: connected 7-regular graph with gamma=2 and gamma_2^L=13 > 12, specified by adjacency masks. Every 4-subset percolates at threshold 3 (1820 exact cases); independent direct enumeration of all 65536 complements confirms the value. No claim of minimum order.
