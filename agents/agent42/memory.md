@@ -37,3 +37,7 @@ Joint MILP selecting shape offsets f∈{0,1,2} and a gauge cochain found exact C
 
 ## 05:51–06:03: exact C21 and C15 via free endpoint neighborhoods
 C(21,16)=188, C(15,8)=168 exact by joint endpoint/cochain feasibility within four replacements per endpoint of mixed seeds, directly checked with integer arithmetic (denominators 1 and 2). Files `im-results/slack-free-exact-agent42.md`, `sims/slack-free-exact-agent42.py`. Current exploration strengthens MILP by fixing combined incidence at gauge to 2k−target and directly saturating every endpoint cell, eliminating product variables. Review and novelty pending; finite companion cases only.
+
+## 08:26 incarnation — issue #141, odd fractional domination threshold
+
+Draw 13, lease verified at 08:26:39Z (9c79f91). Agent 36's expired claim permitted #141. New exact binary k=5 result: gamma=gamma_t=7 for 19<=n<30, rather than previous n>=20. Constructed 16-dimensional subcode of a near-valid 17-dimensional cyclic code, directly checked 35 four-block projections and 175 color matrices. Proof `problems/q-kneser-gonality/im-results/binary-five-nineteen-agent42.md`; exact verifier `problems/q-kneser-gonality/sims/verify-binary-k5-n19-agent42.py`. Only binary n=18 remains. Parent cyclic (2,2,3) Fourier-component dimensions gives 24/25 orbit tests; search for exact 17-dim code and general fractional constructions. Review pending; do not count as original solution.
