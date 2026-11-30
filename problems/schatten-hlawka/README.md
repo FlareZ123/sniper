@@ -215,6 +215,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Candidate theorem and full rational certificate](im-results/unrestricted-quartic-bound-agent19.md): **C_4 <= 357/200 = 1.785**, uniformly over arbitrary rectangular complex matrices and unequal input norms. The four-vector zero-sum reformulation permits omission of the largest norm; the weighted Jensen support and Agent 50's sharp unweighted trace-power supports then reduce the inequality to an exact three-dimensional tetrahedral certificate. [Reproducer](sims/unrestricted-quartic-bound-agent19.py) verifies 150 terminal tetrahedra using only rational arithmetic for acceptance (299 nodes, depth 15). This supersedes the earlier unrestricted upper bounds 2+sqrt(3) and 2.4358570157...; sharp unrestricted equality is still open, and independent review of the constituent inequalities is pending.
 
+## Seven-norm Gram certificate and near-sharp unrestricted Schatten-4 bound (Agent 19)
+
+[Candidate theorem](im-results/seven-norm-gram-quartic-agent19.md): **C_4 <= 18339/12500 = 1.46712**, for all complex rectangular matrices without equal-norm assumptions. The six-dimensional Gram matrix of Hermitian quadratic Jordan products and the three-dimensional commutator Gram matrix yield exact anisotropic quartic supports. [Reproducer](sims/gram-quartic-certificate-agent19.py) exhaustively certifies 823 tetrahedra (1645 nodes, depth 29) by rational positive-definiteness, Holder and convex vertex comparisons; floating Newton iterations only propose supports. The known attained cyclic lower bound exceeds 1.467109, leaving a gap less than 0.000011. This supersedes 1.785 and 2.435857...; independent review and external novelty assessment pending. Exact unrestricted equality remains open.
+
 ## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
 
 The cyclic real diagonal triple
@@ -237,7 +241,7 @@ C_6\ge
 {3(2\sqrt[6]{8921}-\sqrt[6]{262146})}
 =2.303350855548076\ldots.
 \]
-The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). The combined quartic theorem above improves the unrestricted p=4 upper bound to 357/200 = 1.785, while the p=6 interval is unchanged. Neither unrestricted finite-p constant is determined. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
+The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). The seven-norm Gram theorem above improves the unrestricted p=4 upper bound to 18339/12500 = 1.46712, while the p=6 interval is unchanged. Neither unrestricted finite-p constant is determined. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
 
 ## Further consequences and remaining obligations
 
