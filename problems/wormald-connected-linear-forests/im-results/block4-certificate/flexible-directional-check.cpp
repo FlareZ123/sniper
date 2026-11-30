@@ -1,0 +1,69 @@
+// Agent 2. Run: g++ -O3 -std=c++17 variable-endpoint-check.cpp -o variable-check; ./variable-check
+// Run from block4-certificate with profiles.txt. Exact subset-antichain proof.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using P=array<int,7>; using Root=array<int,5>; using Bits=vector<uint64_t>;
+struct PH {size_t operator()(const P&p) const {size_t x=0;for(int a:p)x=x*131+a;return x;}};
+vector<P> ps;unordered_map<P,int,PH> ids;vector<int> rs,pr;vector<vector<Root>> fs;vector<vector<int>> prim;
+int sg(int c){return 1-2*c;}
+int id(P p){
+ if(p[2]==0){if(p[0]!=0||p[1]<0||p[1]>3)return -1;}
+ else if(p[0]<0||p[0]>1||p[1]<1||p[1]>4||p[2]<1||p[2]>4)return -1;
+ int sum=0;for(int j=0;j<4;j++){if(abs(p[3+j])>3)return -1;sum+=(j+2)*p[3+j];}
+ assert(sum+p[1]+sg(p[0])*p[2]==0);
+ auto [it,ins]=ids.emplace(p,ps.size());if(ins)ps.push_back(p);return it->second;
+}
+void push(vector<int>&a,P p){int i=id(p);if(i>=0)a.push_back(i);}
+void uniq(vector<int>&a){sort(a.begin(),a.end());a.erase(unique(a.begin(),a.end()),a.end());}
+vector<int> atom(int i){vector<int> out;for(auto q:fs[i]){
+ int p=q[0];P a{0,1,0,0,0,0,0};for(int j=0;j<4;j++)a[3+j]=-q[1+j];if(p+1<=5){a[p+2]--;push(out,a);}
+ a={1,p+1,1,0,0,0,0};for(int j=0;j<4;j++)a[3+j]=q[1+j];push(out,a);
+ a={1,1,p+1,0,0,0,0};for(int j=0;j<4;j++)a[3+j]=-q[1+j];push(out,a);
+ }uniq(out);return out;}
+vector<int> splice(P a,P b){
+ P z{};z[0]=a[0]^b[0];for(int j=0;j<4;j++)z[3+j]=a[3+j]+sg(a[0])*b[3+j];
+ if(!a[2]&&!b[2]){z[1]=a[1]+b[1];z[2]=0;}
+ else if(!a[2]){z[1]=a[1]+b[1];z[2]=b[2];}
+ else if(!b[2]){z[1]=a[1];z[2]=a[2]+b[1];}
+ else{int k=a[2]+b[1];if(k<2||k>5)return {};z[1]=a[1];z[2]=b[2];z[k+1]+=sg(a[0]);}
+ vector<int> out;push(out,z);return out;
+}
+struct Op{vector<vector<int>> delta;vector<Bits> masks;};vector<Op> ops(16);
+int W;Bits target[2];
+Bits bits(const vector<int>&a,int W){Bits b(W);for(int i:a)b[i/64]|=1ull<<(i%64);return b;}
+bool subset(const Bits&a,const Bits&b){for(int i=0;i<(int)a.size();i++)if(a[i]&~b[i])return false;return true;}
+int card(const Bits&a){int n=0;for(auto x:a)n+=__builtin_popcountll(x);return n;}
+Bits step(const Bits&a,const Op&o){Bits b(a.size());for(int j=0;j<(int)a.size();j++)for(uint64_t x=a[j];x;x&=x-1){const auto&v=o.masks[64*j+__builtin_ctzll(x)];for(int k=0;k<(int)b.size();k++)b[k]|=v[k];}return b;}
+struct Node{int r,k;Bits a;int parent,op,sz;bool live=true;};vector<Node> nodes;vector<int> anti[2][2];
+bool hits(const Bits&a,const Bits&b){for(int i=0;i<W;i++)if(a[i]&b[i])return true;return false;}
+string expr(int i){if(nodes[i].parent<0)return "";return expr(nodes[i].parent)+" "+to_string(nodes[i].op);}
+void insert(int r,int k,Bits a,int parent,int op){auto &A=anti[r/2][k];int sz=card(a);
+ for(int i:A)if(nodes[i].sz<=sz&&subset(nodes[i].a,a))return;
+ int i=nodes.size();nodes.push_back({r,k,move(a),parent,op,sz,true});
+ if(k&&(!hits(nodes[i].a,target[0])||!hits(nodes[i].a,target[1]))){cerr<<"FAIL r="<<r<<" k="<<k<<" expr="<<expr(i)<<" states="<<sz<<" nodes="<<nodes.size()<<"\n";exit(2);}
+ vector<int>B;for(int j:A){if(sz<=nodes[j].sz&&subset(nodes[i].a,nodes[j].a))nodes[j].live=false;else B.push_back(j);}A.swap(B);A.push_back(i);
+}
+int main(int argc,char**argv){int T=argc>1?stoi(argv[1]):1;ifstream in("profiles.txt");string line;while(getline(in,line)){istringstream ss(line);int r;ss>>r;rs.push_back(r);string s;vector<Root>f;while(ss>>s){replace(s.begin(),s.end(),',',' ');istringstream t(s);Root q;for(auto &x:q)t>>x;f.push_back(q);}sort(f.begin(),f.end());fs.push_back(f);}assert(fs.size()==16);
+ int E=id({0,0,0,0,0,0,0});for(int i=0;i<16;i++){prim.push_back(atom(i));pr.push_back((rs[i]+1)%4);}
+ for(size_t i=0;i<ps.size();i++){P a=ps[i];for(int j=0;j<16;j++){vector<int> out;for(int z:prim[j]){auto v=splice(a,ps[z]);out.insert(out.end(),v.begin(),v.end());}uniq(out);ops[j].delta.push_back(move(out));}}
+ W=(ps.size()+63)/64;for(auto &o:ops){for(auto &a:o.delta)o.masks.push_back(bits(a,W));o.delta.clear();}
+ vector<int> m[2];
+ for(int j=0;j<(int)ps.size();j++){auto p=ps[j];if(!p[2]){if(p[1]==1)m[0].push_back(j);continue;}if(p[1]>2||p[2]>3)continue;
+ int e[4];for(int h=0;h<4;h++)e[h]=p[3+h]-(1+sg(p[0]))*((h==1?2:0)-(h==3?1:0))+(h==p[1]-1)+sg(p[0])*(h==p[2]-1);int sum=0,t=0;for(int h=0;h<4;h++){sum+=(h+2)*e[h];t+=e[h];}assert(sum==0);int b=-e[3]-t,g=b-e[2];if(abs(t)<=T&&abs(b)<=T&&abs(g)<=T)m[p[0]].push_back(j);}
+ for(int i=0;i<2;i++)target[i]=bits(m[i],W);
+ cerr<<"states="<<ps.size()<<" targets="<<m[0].size()<<","<<m[1].size()<<"\n";
+ // k=0 empty word; k=1 nonempty word.
+ insert(0,0,bits({E},W),-1,-1);long long checked=0;for(size_t i=0;i<nodes.size();i++){if(!nodes[i].live)continue;int r=nodes[i].r,k=nodes[i].k;Bits a=nodes[i].a;for(int j=0;j<16;j++){int kk=1;insert((r+pr[j])%4,kk,step(a,ops[j]),i,j);checked++;}if(i%1000==0)cerr<<"i="<<i<<" n="<<nodes.size()<<" checks="<<checked<<"\n";}
+ long long closure=0;int retained=0,good=0;for(auto &R:anti)for(auto &A:R)for(int i:A){auto &n=nodes[i];retained++;if(n.k){assert(hits(n.a,target[0]));assert(hits(n.a,target[1]));good++;}for(int j=0;j<16;j++){auto b=step(n.a,ops[j]);int kk=1;bool ok=false;for(int z:anti[((n.r+pr[j])%4)/2][kk])if(subset(nodes[z].a,b)){ok=true;break;}assert(ok);closure++;}}
+ assert(anti[0][0].size()==1&&subset(nodes[anti[0][0][0]].a,bits({E},W)));
+ cout<<"retained="<<retained<<" good="<<good<<" nodes="<<nodes.size()<<" checks="<<checked<<" closure="<<closure<<"\n";
+}
