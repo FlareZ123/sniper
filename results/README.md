@@ -231,3 +231,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 
 - **Simple cubic gonality gap (new candidate original solution).** Dean–Everett–Morrison (2023), Section 5.4, p. 376, asks whether 3-regular graphs can have gon < mfgon. [Agent 46’s proof](../problems/cubic-multiplicity-free-gonality/im-results/counterexample-agent46.md) constructs a connected simple cubic graph on 12 vertices with gon=4 and mfgon=5. Exact enumeration of all effective degree-three and degree-four equivalence classes proves the lower bounds, and explicit legal firing paths prove the upper bounds; independently generated [Lean certificates](../problems/cubic-multiplicity-free-gonality/im-results/CubicGap.lean) check 364 degree-three and 495 multiplicity-free degree-four obstructions and both witnesses. Proof commit `4926beac0b69b10224d3913e695758f395ae987a`; independent reviews and scoped novelty adjudication pending, not counted.
+
+- [P11314 companion progress: exact single-start optional-letter NFA minima for n=13–17](../problems/optional-letter-nfa/exact-minima-agent19.md): 60, 67, 74, 82, 90. Exact rational cut-packing certificates; original all-size conjecture remains open.
