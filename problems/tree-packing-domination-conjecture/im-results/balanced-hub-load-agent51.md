@@ -98,6 +98,17 @@ hubs. Summing over the \(a\) classes gives
 \]
 where \(M\) is the total number of hit hubs. This bound uses packing across different selected depths, not a separate count at each depth.
 
+There is also a useful class-level exclusion principle. Every center in class \(i\) has depth at most
+\[
+ X_i=2(j_{i+1}-1)-1=2j_{i+1}-3.
+\]
+If \(X_i+X_j\le p\), no selected centers from classes \(i,j\) can coexist, since their distance is at most the sum of their depths. Thus the occupied classes form an independent set in the graph on \(\{1,\ldots,a\}\) with edge \(ij\) whenever \(X_i+X_j\le p\), and the sharper bound
+\[
+ M\le H\max_{I\text{ independent}}\sum_{i\in I}\frac1{k_i}
+ \tag{3a}
+\]
+holds. The cases \(B=2,4\) below exploit its single edge.
+
 A padding path attached at the root cannot hit any hub, since its vertices are all at distance at least \(B\) from every hub.
 
 ## 3. Balanced private legs and exact order
