@@ -11,3 +11,7 @@ The broader question of an equation whose commonness depends on the number of co
 ## Unequal coefficients: a new partial classification
 
 [Large-ratio theorem](im-results/large-ratio-agent34.md): for coprime positive a,b with b/a>=17 (or integer b/a>=15), ax+by=az+bw is asymptotically 2-common. The proof uses exact residue-convolution decomposition, a uniform continuum approximation for the quadratic form, and a telescoping boundary-energy estimate. This answers a regime explicitly highlighted in Dong–Mani–Pham–Tidor (arXiv:2410.13758v2, Question 5.3). It does not establish their literal eventual exact weighted inequality, all smaller ratios, or unequal-coefficient r-commonness for r>=3. Independent review and novelty pending.
+
+## Integer-ratio classification and continuum criterion
+
+[New candidate theorem](im-results/integer-ratio-agent34.md): integer t gives commonness of x+ty=z+tw precisely for t=1 or t>=4. The t=3 uncommonness witness has exact rational energy -313393/40500; positive range follows from 27 exact rational PSD certificates and the earlier telescoping theorem. Every rational t>=9/2 is also common, and an open interval containing 3 is uncommon. [Reproduction script](im-results/ratio-certificate-agent34.py). Cases t=1,2 are prior art. All new claims await independent review and novelty assessment; exact finite weighted PSD and full rational classification remain open.
