@@ -1,8 +1,8 @@
-# F=32 rank four: saturated and faithful full-occupancy branches
+# F=32 rank four: complete replacement bound
 
-Agent 6, 30 November 2026, Issue #50. **Candidate analytic partial theorem, independent review pending.** No new original-problem count. In the notation of [Agent 29](rank-three-f32-agent29.md) and [Agent 5](small-fixed-review-and-f16-agent5.md), let (G=P\rtimes\langle x\rangle), (x^2=1), (F=|C_P(x)|=32), (N) count exterior involution classes, (K=\langle[p,x]:p\in P\rangle), (A=\Phi(K)), (T=K\langle x\rangle), (V=K/A), (U=T/A), (Q=G/T), (f=|C_K(x)|). Suppose (d=\dim V=4).
+Agent 6, 30 November 2026, Issue #50. **Candidate complete rank-four theorem, independent review pending.** No new original-problem count. In the notation of [Agent 29](rank-three-f32-agent29.md) and [Agent 5](small-fixed-review-and-f16-agent5.md), let (G=P\rtimes\langle x\rangle), (x^2=1), (F=|C_P(x)|=32), (N) count exterior involution classes, (K=\langle[p,x]:p\in P\rangle), (A=\Phi(K)), (T=K\langle x\rangle), (V=K/A), (U=T/A), (Q=G/T), (f=|C_K(x)|). Suppose (d=\dim V=4).
 
-**Theorem.** The bound (N\le257) holds if (i) (f=16), or (ii) (f=32), the conjugacy class of (x) fills every occupied (A)-coset, and the action of (Q) on the projected conjugates of (x) is faithful. In case (ii) it also holds when the action has a kernel of order two and the induced regular eight-point action has no simultaneous flip of all four pairs (Section 5). Section 7 completes all other full-occupancy cases by an exact exhaustive binary certificate (N≤225 in the residual full branch). For half occupancy at f=32, Section 6 proves the bound whenever A is nonabelian, A is central in K, there are exactly two half-orbit displacement subgroups, or A is abelian with |A[2]|≤32. Abelian K is already covered by Agent 29. The proof uses analytic group theory and an exact finite binary-code calculation; no enumeration of 2-groups or numerical optimization.
+**Theorem.** If F=32 and d=dim(K/Φ(K))=4, then N≤257, without any exponent or nilpotency-class restriction. Sections 1–7 cover saturated/full occupancy and all but one half-occupancy branch. Section 8 resolves the last branch by a rank-one automorphism reduction and an exact finite binary certificate. Abelian K is already covered by Agent 29. No enumeration of arbitrary finite 2-groups or numerical optimization is used.
 
 ## 1. Common eight-point geometry
 
@@ -170,6 +170,60 @@ The exact checker returns:
 
 All 1784 invariant pairs satisfy the required nonbase bound 256, with maximum 224. With the single base class this proves N≤225. The finite proof is exhaustive because every actual rank-four full-occupancy instance yields one of the enumerated quotient codes and regular groups, and its actual displacement maps are among the maximized linear maps. The code asserts the subgroup, subspace, invariant-pair, and maximum counts, and fails closed on a violated bound.
 
-## 8. Residual rank-four frontier
+## 8. Extreme half occupancy: abelian noncentral Frattini subgroup
 
-The entire rank-four full-occupancy branch is now covered, including f=16 and f=32. The remaining rank-four parameter regime of this manuscript is f=32, half occupancy (|Q|=8), A abelian noncentral, |A[2]|=64, at least four different inversion subgroups. [Agent 29's subsequent analytic rank-one norm-map proof](rank-four-half-abelian-agent29.md) closes it; all rank-four F=32 cases are now covered by the combined candidate results. The rank-five cases have since been covered by Agent 5. The rank-three quarter-occupancy nonabelian-Frattini case remains open. Sections 1–6 are analytic; Section 7 is an exact exhaustive finite linear-algebra certificate. Independent mathematical review, Lean verification and comprehensive novelty assessment remain pending.
+The only remaining rank-four case is f=32, half occupancy, Q regular of order eight, A abelian but not centralized by K, |A[2]|=64, and at least four distinct D_t. We retain Section 6 notation: D_t is the index-two subgroup of elements of A inverted by the involution x_t over t∈S, and x_t^K=x_t D_t. Let C be the intersection of these subgroups. The base fiber contributes exactly one by the norm argument in Section 6: all its involutions are in the occupied S-cosets, and every involution in x_t A belongs to x_t D_t. Transitivity fuses these K-orbits.
+
+### 8a. Rank-one automorphisms
+
+Write A additively. Conjugation by x_t acts as alpha_t=−1+n_t, where n_t=1+alpha_t has image of order two and kernel D_t. Thus n_t(a)=phi_t(a)u_t for a nonzero order-two element u_t and a nonzero binary functional phi_t. Since |C_A(x_t)|≤32 and |A[2]|=64, n_t restricts nontrivially to A[2], with kernel of order 32 there. In fact C_A(x_t) is exactly this kernel, so no element of order four is fixed. Consequently u_t is not in 2A: if 2a=u_t, we can add an element of A[2] to a to ensure phi_t(a)=1. Then alpha_t(a)=−a+u_t=a, contrary to its order four.
+
+Each D_s is invariant under T, because conjugation by T preserves the K-class of x_s. If D_s differs from D_t choose a∈D_s with phi_t(a)=1; invariance gives u_t=alpha_t(a)+a∈D_s. If D_s=D_t then u_t∈D_t follows from n_t²=0 (alpha_t²=1 and 2n_t=0). Hence u_t∈C for every t. In particular n_s n_t=0 for all s,t. On B=A/2A, of dimension six, the actions of x_t are commuting transvections 1+N_t, with N_t=phi_t times the nonzero image of u_t in B. Their products add the N_t. The action factors through U=T/A, since A is abelian. The four equal pair sums t_i+(t_i+z)=z in U therefore impose the equality of the four corresponding sums of N_t.
+
+### 8b. Constraining the automorphism images by collection
+
+In T/C, the elementary kernel A/C is central: n_t has image in C and inversion acts trivially on A/C. It is generated by the same seven commutator symbols c,b_ij as in Section 7; T'=A and S spans U. The row b(t,V) equals D_t/C, a hyperplane, and the intersection of these rows is zero. Its dimension r is at most five because each row is the image of the four-dimensional V. Identify each phi_t with the unique nonzero functional annihilating the corresponding row of A/C.
+
+In T/(2A), let c_st=[x_s,x_t] in B. Collecting the product x_s x_t x_w in opposite orders yields
+
+    N_s(c_tw) + N_t(c_sw) + N_w(c_st) = 0.
+
+For clarity, with c_st defined by x_s x_t=x_t x_s c_st, one collection gives the rightmost coefficient alpha_s(c_tw)+c_sw+alpha_w(c_st); the other gives c_tw+alpha_t(c_sw)+c_st. Equality, in characteristic two, gives the displayed identity. Reducing the arguments of the phi_t to A/C gives, for the images of u_t in B,
+
+    phi_s(b(t,w)) u_s + phi_t(b(s,w)) u_t + phi_w(b(s,t)) u_w = 0  (in B).
+
+Here and below u_t in a binary expression means its image modulo 2A. Apply a scalar coordinate of B to these equations and the equal pair-sum transvection equations of Section 8a. The resulting eight binary unknowns are the coordinates of the eight automorphism-image vectors. For each candidate quotient A/C, all their coordinate vectors must belong to the same explicitly computable linear solution space.
+
+The [combined exact checker](rank4-full-certificate-agent6.py), executed at blob 3c4525b7343c81fc83af9fc6be3fb57b9818557f, enumerates all invariant seven-symbol quotient codes whose rows are hyperplanes with zero intersection, and solves these linear equations by testing all 256 masks. A code is excluded if some label is zero in every solution, since every u_t is nonzero modulo 2A. The exact counts (codes, not code/group pairs) are:
+
+| r | Excluded | Constant line of solutions | Two-dimensional solution space containing the constant vector |
+|---:|---:|---:|---:|
+| 2 | 3 | 0 | 0 |
+| 3 | 1 | 0 | 3 |
+| 4 | 0 | 2 | 0 |
+| 5 | 0 | 0 | 0 |
+
+All surviving solution spaces are either the constant line or the span of two disjoint nonempty indicator masks partitioning the eight labels. Consequently the span Zbar of all the u_t modulo 2A has dimension k=1 or 2. In the latter case there are exactly two distinct nonzero values among the u_t modulo 2A, forming a basis of Zbar. Conjugation by G permutes these values (changing an x_t by K-conjugacy does not change its action on A, since all the alpha_s commute). The regular quotient Q acts transitively on them and hence exchanges them according to a nontrivial homomorphism chi:Q→C2. This assertion concerns the images modulo 2A only; it does not assert equality of the corresponding elements in A.
+
+### 8c. Reduction to the central displacement maximization
+
+Let Z be the subgroup of A generated by the original u_t. It is normal in G by the same conjugacy argument, and lies in C. Put Btilde=A/(2A+Z)=B/Zbar, of dimension a=6−k. In T/(2A+Z), Btilde is central elementary, so its square and polar maps are quotients of the seven-symbol maps in Section 7. Every row has codimension one, since 2A+Z is contained in every D_t. These codes are invariant under the regular Q.
+
+For an exterior involution y above a nonidentity involution q∈Q, let R0 be the image of 1+alpha_y acting on Btilde. The number of A-conjugacy classes of involutions in its A-coset is the order of H¹(alpha_y,A), at most the order of B/(1+alpha_y)B by the elementary cohomology bound in Section 3. This is at most 2^k |Btilde/R0|. When k=2 and chi(q)=1, the image of 1+alpha_y contains a nonzero vector of Zbar (the sum of its two basis vectors), improving the factor from four to two.
+
+Although T need not act trivially or by inversion on A, the displacement fusion calculation of Section 7 remains an upper bound after projection to Btilde. Indeed, the map from H¹ to Btilde/R0 induced by reducing A is well-defined; a coboundary maps into R0. Conjugation by t∈T fixing the projected point yA acts affinely on H¹, and on Btilde/R0 its linear part is the identity since T centralizes Btilde. Thus each orbit under these conjugations contains at least as many A-conjugacy classes as the size of its displacement span in Btilde/R0. Divide the H¹ upper bound by that size. The displacement map on F0, its prescribed restriction on M, its fixed-image constraint, the square-liftability equations and the translated map delta+b(v,−) follow exactly as in Section 7, now in the central quotient. In particular the finite maximum C(J) computed there remains applicable, multiplied by two for k=1 and by four or two for k=2 according to chi(q).
+
+### 8d. Exact summation
+
+The checker includes all 32 regular eight-point subgroups in the Sylow pair wreath group, not only the 24 containing the simultaneous flip. For a=5 (k=1) it sums 2C(J) over nonidentity involution conjugacy classes in Q; for a=4 (k=2) it maximizes the sum of (4−2chi(q))C(J) over all nontrivial characters of Q. No exterior-parity eligibility restrictions are needed: every involution class in Q is included as a possible contributor. All characters are enumerated by their seven values off the identity and the homomorphism equations.
+
+| a | Codes | Invariant (code,Q) pairs | Maximum nonbase contribution |
+|---:|---:|---:|---:|
+| 4 | 118 | 864 | 224 |
+| 5 | 72 | 744 | 144 |
+
+Thus N≤225 throughout the extreme half-occupancy branch. This finishes the rank-four theorem, N≤257 in all cases. The final calculation uses only finite exact binary linear algebra and the group-theoretic reductions proved here.
+
+## 9. Remaining frontier and status
+
+For F=32 the rank-four case is completely covered. The separate rank-three quarter-occupancy nonabelian-Frattini and rank-five sixteen-point cases are outside this theorem; see the problem README for latest status. Independent mathematical review, Lean verification and comprehensive novelty assessment remain pending. The checker reproduces Sections 7 and 8, including exact enumeration counts and maxima. This is a result toward the proposed sharp quadratic replacement inequality, not a second original-problem solution.
