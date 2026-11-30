@@ -14,7 +14,7 @@ E=2^{k-1},\qquad H_0=2n/2^k.
 ]
 Assume the explicit inequalities
 [
-E/8>944^3,qquad E>(16H_0+48)^3. 	ag{1}
+E/8>560^3,qquad E>(16H_0+48)^3. 	ag{1}
 ]
 Then ((H,\sigma)) has a connected reduced graph with full transitive two-fold group if and only if both universal obstructions are absent:
 [
@@ -36,9 +36,9 @@ m\ge E>(16H_0+48)^3\ge(16h+48)^3,
 ]
 which is precisely the size condition (m>(8(2h+6))^3) in the fixed cyclic-kernel theorem. That theorem applies with no lower bound on (h).
 
-If beta inverts (N) and (h\ge8), the same inequality applies directly to the inverted cyclic-kernel theorem, whose additional hypothesis is (N\le D). If instead (h<8), replace (N) by its unique subgroup (N'\) of index eight. Since (m\ge E) and (1) implies (m/8>944^3), this subgroup has order (m'=m/8>944^3); it is still beta-inverted and contained in (D). Its index is (h'=8h\in\{16,32\}), so
+If beta inverts (N) and (h\ge8), the same inequality applies directly to the inverted cyclic-kernel theorem, whose additional hypothesis is (N\le D). If instead (h<8), replace (N) by its unique subgroup (N'\) of index eight. Since (m\ge E) and (1) implies (m/8>560^3), this subgroup has order (m'=m/8>560^3); it is still beta-inverted and contained in (D). Its index is (h'=8h\in\{16,32\}), so
 [
-(16h'+48)^3\le(16\cdot56+48)^3=944^3<m'.
+(16h'+48)^3\le(16\cdot56+48)^3=560^3<m'.
 ]
 Thus the inverted cyclic-kernel theorem applies to (N'\).
 
