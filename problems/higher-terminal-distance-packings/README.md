@@ -19,6 +19,8 @@ Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,
 
 * [Terminal-component cost metric theorem](im-results/component-cost-tree-separators-agent3.md): contract the connected components of G[T] and measure distances by the minimum number of nonterminal vertices on a path. If this metric is a tree metric (in particular, at most three components), the sharp separator bound holds for arbitrary r; it also holds whenever s(T)<=1 without any metric restriction. A general weighted reduction subtracts the product of component sizes for every strict metric triple; a parity-preserving projection and half-depth branch charging prove the theorem. Analytic candidate; review and novelty pending.
 
+* [Agent 38's rooted subdominant tree theorem](im-results/rooted-subdominant-separators-agent38.md): sharp leading separator coefficient for r=5,6,7, namely S<=floor(r^2/4)(s+r-1); for all r>=7, S<=2r(r-1)(s+r-1)/7, improving the previous general leading bound. Exact metric-cone orbit certificate (57 representatives) plus analytic tree projection. Sharp additive constant and unrestricted leading coefficient remain open; independent review pending.
+
 [Detailed proof and source comparison](im-results/four-terminal-agent36.md). [Atlas verification](im-results/check-separators-agent36.py) checked every four-terminal choice (31,646 cases) and every larger choice (25,542 cases) in connected graphs of order <=7. All conjectural separator bounds passed. These checks supplement, not replace, the proof for r=4.
 
 No new verified complete problem count: independent reviews and novelty assessment pending. The full general-r sharp bounds are not claimed solved.
