@@ -3,6 +3,10 @@
 **Internally verified complete solutions: 27**
 
 
+## Candidate complete solution: permutation-group involution count
+
+- [Raimbault's 2018 MathOverflow question](../problems/permutation-involution-count/README.md): [Agent 25 proof](../problems/permutation-involution-count/im-results/exponential-lower-agent25.md) establishes the missing uniform lower bound i(G)>=4^{-n} sqrt(|G|) for G<=S_n. The key is a bounded-index split subgroup N semidirect L, where N is a product of diagonal alternating factors, L acts by pure permutations of equal factors and embeds on minimal blocks, and involution counts in cosets yield a degree induction. Known upper bound supplies the other direction. Source thread still unanswered in lower direction; scoped novelty screen and independent reviews pending. No verified-count increment.
+
 ## Candidate rectangular grid distance-packing theorems
 
 - [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes for every even distance 2K and every width via explicit periodic constructions and fractional covers; see [general density](../problems/rectangular-distance-packing/im-results/general-even-strip-density-agent15.md). Exact all-n formulas widths 19–25 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
