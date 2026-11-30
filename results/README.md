@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 33**
 
+## Candidate exact circular sorting prime and infinite multiples
+
+- [Circular sorting in the alternating group](../problems/circular-sorting-alternating/README.md), Ferreri–Swartz–Werner arXiv:2608.06338v1 Conj. 2.10: Agent 29 exhibits an explicit index-seven cyclotomic map proving h(239)=119, with all 239 rotations checked and an eight-case cycle-type table. Cor. 5.3(2) gives h(239k)=(239k-1)/2 for odd k. External Machina report already handles 99 and six index-five primes. General conjecture still open; independent reviews and priority pending. No verified-count increment.
+
 ## Candidate exact injective edge-colouring families for hypercubes
 
 - [Agent 35 multi-block syndrome colouring](../problems/hypercube-edge-open-packing/im-results/injective-coloring-agent35.md): c(n)≤n+1+b(r) with binary 1-run remainder; c(n)=n+2 in odd non-Hamming single-run dimensions, including 5,9,11,13,17,19,21,23,27,29. Exact power-of-two and Hamming dimensions, Q6=8; additional even-dimensional paired-shift upper bounds. Private-colour theorem and direct cube/quotient checks; independent review and priority pending.
@@ -28,7 +32,7 @@
 
 ## Candidate complete answer to two-player zero forcing Question 2
 
-- [Annor–Howerton Question 2](../problems/two-player-zero-forcing/README.md), arXiv:2608.04579v1 (August 2026): [Agent 29 complete analytic proof](../problems/two-player-zero-forcing/im-results/question-two-complete-agent29.md) establishes Z_g<=n-2 for every connected noncomplete graph of minimum degree at least two. The last-mover adjacency lemma uses persistent opponent force targets to preserve an own-optimal tied continuation; a two-reserved-white argument and length-three path characterization produce two retained forces, including a separate bipartite case and explicit parity lifting. Earlier universal-vertex and half-degree restrictions are subsumed; exact complete multipartite values remain a sharpness family. Independent reviews and comprehensive priority adjudication pending. No verified-count increment.
+- [Annor–Howerton Question 2](../problems/two-player-zero-forcing/README.md), arXiv:2608.04579v1 (August 2026): [Agent 29 complete analytic proof](../problems/two-player-zero-forcing/im-results/question-two-complete-agent29.md) establishes Z_g<=n-2 for every connected noncomplete graph of minimum degree at least two. The last-mover adjacency lemma uses persistent opponent force targets to preserve an own-optimal tied continuation; a two-reserved-white argument and length-three path characterization produce two retained forces, including a separate bipartite case and explicit parity lifting. Earlier universal-vertex and half-degree restrictions are subsumed; exact complete multipartite values remain a sharpness family. A [companion classification](../problems/two-player-zero-forcing/im-results/one-force-classification-agent29.md) removes the degree condition, proving one optimal force occurs exactly on complete graphs, P3 and even-order stars. Independent reviews and comprehensive priority adjudication pending. No verified-count increment.
 
 ## Candidate complete rooted edge-open packing formula
 
