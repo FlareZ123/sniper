@@ -82,8 +82,9 @@ for order in (2, 4, 8):
     subs = {H | frozenset(mul[h][x] for h in H) for H in subs for x in range(128)
             if x not in H and mul[x][x] in H and all(mul[mul[inv[x]][h]][x] in H for h in H)}
     assert len(subs) == {2: 43, 4: 167, 8: 215}[order]
-Hlist = [H for H in subs if flip in H and len({JA[h][1] for h in H}) == 8]
-assert len(Hlist) == 24
+Hregular = [H for H in subs if len({JA[h][1] for h in H}) == 8]
+Hlist = [H for H in Hregular if flip in H]
+assert len(Hregular) == 32 and len(Hlist) == 24
 
 
 def classes(H):
@@ -136,8 +137,43 @@ def fiber(proj, reps, a, ss, bb, j):
     return best
 
 
+# Nontrivial characters of regular Q; used if its action exchanges two
+# distinct automorphism-image vectors in the extreme half-occupancy branch.
+chars = {}
+for H in Hregular:
+    non = sorted(H - {identity})
+    ch = []
+    for bits in range(1, 1 << len(non)):
+        f = {identity: 0, **{x: (bits >> i) & 1 for i, x in enumerate(non)}}
+        if all(f[mul[x][y]] == (f[x] ^ f[y]) for x in H for y in H):
+            ch.append(f)
+    chars[H] = ch
+
+
+def jacobi_solution(proj, rows, bb, a):
+    # phi_i is the unique nonzero row-annihilating linear functional.
+    phi = [next(f for f in range(1, 1 << a) if all((f & v).bit_count() % 2 == 0 for v in row))
+           for row in rows]
+    def evaluate(i, x):
+        return (phi[i] & x).bit_count() & 1
+    equations = []
+    # n(t)+n(t+z) is the same linear map for all four pairs.
+    for i in (2, 4, 6):
+        for j in range(a):
+            equations.append(sum(evaluate(k, 1 << j) << k for k in (0, 1, i, i+1)))
+    # Three-involution collection identity, reduced modulo 2A.
+    for i, j, k in combinations(range(8), 3):
+        equations.append((evaluate(i, bb[S[j]][S[k]]) << i) ^
+                         (evaluate(j, bb[S[k]][S[i]]) << j) ^
+                         (evaluate(k, bb[S[i]][S[j]]) << k))
+    return frozenset(x for x in range(256) if all((x & eq).bit_count() % 2 == 0 for eq in equations))
+
+
 counts = Counter()
 maxima = Counter()
+half_counts = Counter()
+half_maxima = Counter()
+jacobi_counts = Counter()
 for a in range(1, 6):
     codes = list(subspaces(7, 7-a))
     assert len(codes) == {1:127, 2:2667, 3:11811, 4:11811, 5:2667}[a]
@@ -149,11 +185,47 @@ for a in range(1, 6):
         if any(len(row) != 1 << (a-1) for row in rows):
             continue
         counts[a, 'rows'] += 1
-        good = [H for H in Hlist if all(all(BA[j][x] in L for x in L) for j in H)]
+        regular = [H for H in Hregular if all(all(BA[j][x] in L for x in L) for j in H)]
+        if not regular:
+            continue
+        cache = {}
+        # For C=intersection D_i, the row hyperplanes in A/C intersect in zero.
+        if a >= 2 and set.intersection(*(set(row) for row in rows)) == {0}:
+            sol = jacobi_solution(proj, rows, bb, a)
+            # Every coordinate of every automorphism-image vector satisfies sol.
+            # Each label must have some nonzero coordinate. In the surviving
+            # cases sol is either the constant line or the span of two disjoint
+            # masks partitioning the labels.
+            if reduce(lambda x, y: x | y, sol, 0) != 255:
+                jacobi_counts[a, 'excluded'] += 1
+            elif sol == {0, 255}:
+                jacobi_counts[a, 'one'] += 1
+            else:
+                assert len(sol) == 4 and 255 in sol, (a, L, sol)
+                jacobi_counts[a, 'two'] += 1
+        # For B/(span n_i), dimension is 5 if k=1 and 4 if k=2.
+        if a in (4, 5):
+            half_counts[a, 'codes'] += 1
+            for H in regular:
+                costs = []
+                for C in classes(H):
+                    j = min(C)
+                    if j == identity or mul[j][j] != identity:
+                        continue
+                    if j not in cache:
+                        cache[j] = fiber(proj, reps, a, ss, bb, j)
+                    costs.append((j, cache[j]))
+                if a == 5:
+                    total = 2 * sum(c for j, c in costs)
+                else:
+                    total = max(sum((2 if f[j] else 4) * c for j, c in costs) for f in chars[H])
+                assert total <= 256, (a, L, H, total)
+                half_maxima[a] = max(half_maxima[a], total)
+                half_counts[a, 'pairs'] += 1
+        good = [H for H in regular if flip in H]
         if not good:
             continue
         counts[a, 'codes'] += 1
-        cache = {}
         for H in good:
             orb = sum(sum(JA[h][v] == v for v in V) for h in H) // 8
             kernel = 80 if a == 5 else (1 << (a-1)) * orb
@@ -173,3 +245,12 @@ for a in range(1, 6):
 assert [counts[a,'pairs'] for a in range(1,6)] == [0,56,296,768,664]
 assert [maxima[a] for a in range(1,6)] == [0,76,144,224,224]
 print('PASS: all 1784 invariant (code, regular group) pairs; N <= 225 in residual full case')
+
+assert jacobi_counts == Counter({(2,'excluded'):3,(3,'excluded'):1,(3,'two'):3,(4,'one'):2}), jacobi_counts
+assert [half_counts[a,'pairs'] for a in (4,5)] == [864,744]
+assert [half_maxima[a] for a in (4,5)] == [224,144]
+print('Jacobi exclusions and surviving code types:', sorted(jacobi_counts.items()))
+print('Half occupancy a, codes, pairs, maximum nonbase contribution:')
+for a in (4,5):
+    print(a, half_counts[a,'codes'], half_counts[a,'pairs'], half_maxima[a])
+print('PASS: all rank-four extreme half-occupancy cases, N <= 225')
