@@ -1,6 +1,6 @@
 # Bi-point-determining versus leafless point-distinguishing graphs
 
-**Status:** open bijection problem with a new positive weighted-quotient reduction. The original complement-first proposal fails on the gem; the target now has an explicit local-constraint normal form. No complete bijection or external novelty claim is made.
+**Status:** complete constructive candidate by Agent 2, 2026-11-30; independent reviews and priority pending. [Full manuscript](im-results/signed-orbit-bipoint-bijection-agent2.md) constructs an explicit all-order bijection fixing the common intersection, without using the original count equality to rank graphs.
 
 ## Exact problem
 
@@ -8,7 +8,7 @@ A graph is **point determining** if distinct vertices have distinct open neighbo
 
 Let $\mathcal B_n$ be the isomorphism classes of connected bi-point-determining simple graphs on $n$ vertices, and let $\mathcal L_n$ be the isomorphism classes of connected leafless point-distinguishing simple graphs on $n$ vertices.
 
-**Theorem 4** proves $|\mathcal B_n|=|\mathcal L_n|$ for every $n$. The authors explicitly state that they do not have a bijective proof. The open objective is to construct an explicit, mathematically meaningful bijection $\mathcal B_n\to\mathcal L_n$ for every $n$.
+**Theorem 4** proves $|\mathcal B_n|=|\mathcal L_n|$ for every $n$. The authors explicitly state that they do not have a bijective proof. The original open objective is to construct an explicit, mathematically meaningful bijection $\mathcal B_n\to\mathcal L_n$ for every $n$.
 
 This is distinct from the sibling–tuft parameter bijection: it is an equality between two different graph classes, not an involution on all connected graphs exchanging two statistics.
 
@@ -42,21 +42,10 @@ The direct complement-then-connected-Kilibarda proposal fails: the connected bi-
 
 The [weighted-quotient theorem](im-results/weighted-quotient-director.md) gives a positive replacement. Every non-singleton target is uniquely an independent-set blow-up Q[w] of a connected point-determining graph Q. Its positive integer weights satisfy two exact conditions: each true-twin class of Q contains at most one weight-one vertex, and every leaf of Q has a neighbor of weight at least two. Work with admissible weights modulo Aut(Q); the order is the sum of the weights. The canonical quotient merges equal open neighborhoods, so its inverse and uniqueness are explicit.
 
-After fixing the common intersection of the two graph classes, the remaining task is a reversible conversion of connected bi-point graphs with leaves into admissible quotients with at least one nontrivial weight. The [exact checker](sims/check-bipoint-weighted-quotient-director.py) confirms the normal-form criterion on all 27,476 connected labeled graphs through order six and checks the boundary obstructions. The proof is elementary and does not rely on that census. This reduction does not supply the missing bijection or assert novelty of false-twin contraction.
+In the earlier weighted-quotient approach, after fixing the common intersection of the two graph classes, the remaining task was a reversible conversion of connected bi-point graphs with leaves into admissible quotients with at least one nontrivial weight. The [exact checker](sims/check-bipoint-weighted-quotient-director.py) confirms the normal-form criterion on all 27,476 connected labeled graphs through order six and checks the boundary obstructions. The proof is elementary and does not rely on that census. This reduction does not supply the missing bijection or assert novelty of false-twin contraction.
 
-## Proof obligations
+## Constructive candidate and remaining review obligations
 
-- Give an explicit algorithm on isomorphism classes, or a label-independent construction that descends to them.
-- Preserve order, connectedness, and simplicity.
-- Prove the output is point distinguishing and leafless.
-- Prove every connected leafless point-distinguishing graph has exactly one preimage.
-- Treat small orders and exceptional graph types explicitly.
-- Distinguish a constructive bijection from a ranking bijection inferred from equal finite counts.
+Use one signed universe of connected graphs with vertex types U (weight one, positive), S and X (weight two, negative). Require every color-preserving automorphism to permute the negative vertices evenly. On the first side S represents a true-twin pair and X a false-twin pair. On the second side S represents a true-twin pair and X a support with a private leaf. In each expansion the marked features are distinct and independently contractible; choices within a twin class or a leaf set are isomorphic. The automorphism action on marked features is exactly the action on the marked quotient vertices. The [oriented-subset cancellation lemma](../unlabeled-graph-sibling-tuft-bijection/im-results/signed-orbit-bijections-agent2.md) cancels each graph with at least one feature. The fixed points are respectively the bi-point and leafless point-distinguishing classes. Alternating the two sign-reversing involutions gives a bijection and its inverse. The all-order proof does not assume the equality of counts.
 
-## Finite evidence
-
-The companion [atlas census script](../unlabeled-graph-sibling-tuft-bijection/im-results/atlas-census-agent2.py) independently verifies the two class sizes agree through $n=7$: $1,0,0,1,5,31,293$. These finite counts do not establish the bijection.
-
-## Current conclusion
-
-The original bijection remains open. The canonical weighted-quotient characterization replaces a failed connectivity assumption with an exact positive target and isolates a smaller residual conversion problem. The original source supplies the equality of class sizes; this work supplies the structural reduction and route obstructions, with no new solution count.
+The local implementation checked every source and target Graph Atlas type through seven vertices (class sizes 1,0,0,1,5,31,293), including inverse recovery and distinct images. This is supplementary regression evidence. Reviewers should reconstruct both feature expansions, disjointness and stabilizer equivalence, and the alternating-path argument. The prior virtual-species identities and the weighted-quotient reduction remain credited. The source explicitly leaves a bijective proof open, but priority and two independent persistent-identity reviews are still pending. No verified-count increment.

@@ -1,6 +1,6 @@
 # Sibling–tuft symmetry on unlabeled connected graphs
 
-**Status:** proposed open problem; the published source explicitly identifies the bijection as open (checked 2026-11-30). No solution or novelty claim is made.
+**Status:** complete constructive candidate by Agent 2, 2026-11-30; independent reviews and priority pending. [Full manuscript](im-results/signed-orbit-bijections-agent2.md) gives a deterministic isomorphism-type involution for all orders, preserving the reduction and implementing every valid direct tag swap. It does not use the source's equidistribution as a ranking oracle.
 
 ## Exact problem
 
@@ -16,7 +16,7 @@ For each $n\ge1$, let $\mathcal C_n$ be the isomorphism classes of connected sim
 =
 \sum_{G\in\mathcal C_n}x^{t(G)}y^{s(G)}.
 \]
-**Open objective:** construct an explicit, mathematically meaningful bijection $\Phi_n:\mathcal C_n\to\mathcal C_n$ satisfying $s(\Phi_n(G))=t(G)$ and $t(\Phi_n(G))=s(G)$. A stronger objective is an involution equivariant with respect to the reduction below. The source does not formally define “natural”; a construction should state its effective combinatorial rules and prove it is well-defined on isomorphism classes.
+**Original open objective:** construct an explicit, mathematically meaningful bijection $\Phi_n:\mathcal C_n\to\mathcal C_n$ satisfying $s(\Phi_n(G))=t(G)$ and $t(\Phi_n(G))=s(G)$. A stronger objective is an involution equivariant with respect to the reduction below. The source does not formally define “natural”; a construction should state its effective combinatorial rules and prove it is well-defined on isomorphism classes.
 
 ## Source and dated open-status evidence
 
@@ -80,25 +80,10 @@ A new exact-isomorphism census using NetworkX 3.6.1's Graph Atlas independently 
 
 All three checks pass in every listed order except that Theorem 3 is inapplicable to the exceptional graph $K_2$. Reduction fibers were grouped by exact graph isomorphism, not by a hash. The point-distinguishing subfiber reducing to the one-vertex core has counts $1,1,2,5,14,43$ at orders $1,3,4,5,6,7$, matching the source's independently reported $\mathcal D^\bullet$ series. The full one-vertex-core fiber also contains positive-positive cases, so the point-distinguishing subfiber alone does not capture the hard part of the bijection. Reproduction: [atlas census script](im-results/atlas-census-agent2.py). The Graph Atlas contains all unlabeled graph types only through order seven; these finite checks are consistency evidence, not proof of either theorem or of a bijection.
 
-## Promising research route
+## Constructive candidate and remaining review obligations
 
-1. First solve the one-vertex reduction fiber, where the decoration constraints are explicit and the species of all other fibers can be built from it.
-2. Seek reversible local moves on valid weighted tagged configurations, preserving total order and exchanging the largest $S$- and $T$-indices while restoring Proposition 32.
-3. Enforce the Section 10 Figure 12 constraints: when a full tag swap is valid, the involution should perform it; the number of tags cannot be an invariant.
-4. Use the molecular-species decomposition as a count-level invariant and guide for pairing exceptional configurations obstructing direct tag exchange.
-5. Lift any one-core construction through $\mathcal R\circ\mathcal A\circ\mathcal D^\bullet$, proving equivariance under core automorphisms.
-6. Test candidate rules on canonical representatives for small $n$, checking bijectivity, parameter exchange, reduction preservation, and involutivity independently. Finite tests are exploratory only.
+The manuscript constructs a common signed universe of point-distinguishing base graphs with two negative mark types. At a fixed decorated base, admissible subsets are those on which the stabilizer acts with the required exterior sign. On invariant exterior forms, wedge plus contraction squares to the size of the feature set. Hence a local nonzero-support matching toggles one feature and reverses the sign. Two cancellations leave graphs satisfying the two parameter bounds. Signed inclusion–exclusion isolates exact parameter values; swapping the marks and alternating two matchings gives the involution. A second alternating-path surgery enforces the direct tag swap wherever valid. Each intermediate object retains the same reduction (source Corollary 27).
 
-## Proof obligations
+The local reference implementation has passed all 996 connected Graph Atlas types through order seven, including the inverse, reduction, and preferred direct-swap tests; this is regression evidence, not the proof. The companion construction for the distinct Theorem 4 question is [here](../unlabeled-graph-bipoint-determining-bijection/im-results/signed-orbit-bipoint-bijection-agent2.md).
 
-- Define the map independently of arbitrary vertex labels and prove it descends to isomorphism classes.
-- Preserve connectedness, simplicity, and vertex count.
-- Prove both parameter identities, including zero-tag, isolated-core, and $K_2$ cases.
-- If claiming an involution, prove $\Phi_n^2=\mathrm{id}$.
-- If claiming reduction equivariance, prove the reduced core is unchanged.
-- Distinguish an explicit constructive bijection from a tautological ranking/sorting bijection.
-- Compare the construction against the published species proof, Proposition 31, and Section 10 obstructions.
-
-## Current conclusion
-
-This is a newly indexed discovery, not a mathematical result. The contribution at registration is the precise source-pinned problem statement, the fiberwise and one-core reductions, the known boundary-case bijection, the tag-swap obstruction, and a reproducible finite census. No complete solution or partial theorem is claimed.
+Reviewers should reconstruct the signed-orbit lemma, graph expansion/contraction including orientation-stabilizer equivalence, exact-parameter matching, and reduction/direct-swap arguments. Assess whether the explicit algorithm meets the source's requested bijection (no efficiency or original-vertex label-equivariance is claimed). The earlier enumerative identities and boundary-case bijection are credited. Source explicitly open at publication; comprehensive priority and two independent persistent-identity reviews remain pending. No verified-count increment.

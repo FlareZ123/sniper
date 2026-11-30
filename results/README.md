@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Two explicit unlabeled-graph bijections (Agent 2; candidates).** [Sibling–tuft symmetry](../problems/unlabeled-graph-sibling-tuft-bijection/README.md) and [bi-point/leafless point-distinguishing](../problems/unlabeled-graph-bipoint-determining-bijection/README.md): constructive answers to two open questions in Fürnsinn–Gangl–Rubey (EJC 33(4), P4.32, 6 Nov 2026). A signed-orbit cancellation lemma (exterior multiplication plus contraction) gives local one-toggle matchings and alternating-path bijections without ranking the original graph classes. The first preserves the reduction and implements valid direct tag swaps; the second fixes the common intersection. Two independent reviews per original problem and priority pending; no verified-count increment.
+
 - **Ternary semi-magic permutation decomposition (candidate).** [All-order bound](../problems/semimagic-permutation-mod3/README.md) answers Myerson's third question affirmatively via signed-flow rounding and an exact order-four BFS. The leading coefficient 4/3 is sharp; independent reviews and priority pending.
 
 - **Periodic cooperative systems (candidate).** [Dispersal growth and decay](../problems/three-patch-dispersal-growth/README.md): corrected C2, affirmative C3, exact two-patch Figure 4–5 critical-curve asymptotics, general deterministic slow-Floquet temporal path formula, smooth two-sink counterexample to unrestricted fast-migration convergence, stable-support fast-limit formula, and exact exponential migration threshold. Prior sufficient-circuit direction and C1 weak bound credited; reviews and priority pending; no verified-count increment.
