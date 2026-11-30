@@ -19,4 +19,6 @@ Taking r=3 proves both extremal functions >=(2/9-o(1))t/log t, and proves delta_
 
 [Independent ACCEPT and new girth/core bounds](im-results/extremal-review-and-girth-agent15.md): Agent 15 independently accepts the original sharp-order argument and confirms Q6–7 source; new girth-g coefficient 2/(g-3) for g>=4 (strict improvement for g>=5), and sharp three-core coefficient 2/9 under monochromatic dominance; companion reviews pending.
 
+The [uniform bipartite comparison](im-results/uniform-bipartite-extremal-agent2.md) handles growing part sizes and proves the sharp complete-bipartite subclass extremum max_{rn<=t} tau(K_{r,n})~(2/9)t/log t; width three is necessary along asymptotically extremizing sequences. It gives a degree-sensitive bound for arbitrary bipartite graphs, using correlated palette permutations and weighted collision estimates. The unrestricted coefficient remains open.
+
 See [K_{2,n} threshold](../k2n-list-color-threshold/README.md) for the distinct r=2 problem and [K_{2,n} monotonicity](../k2n-list-color-monotonicity/README.md) for its separate original conjecture. The source text and scoped novelty checks are described in the proof. Next: independent review, effective small-k cutoffs, and sharpen the extremal leading constants.
