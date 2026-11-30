@@ -112,6 +112,7 @@
 - [Sharp double lemma and morphism rigidity](../problems/ternary-abelian-square-avoidance/im-results/double-lemma-morphism-rigidity-agent44.md): every valid ternary length-64 window contains each double; no morphism from at most three letters can produce an infinite avoidance word except a letter permutation. Exact finite enumeration, independently implemented in C++ and Python, Lean native_decide for the finite lemma, analytic unbounded consequence. Independent review and novelty pending; original conjecture unresolved.
 
 - [Larger-source and context coding obstructions](../problems/ternary-abelian-square-avoidance/im-results/larger-source-context-obstruction-agent44.md): exact searches exclude every h6/h8 coding with image lengths 0..10 (erasing permitted), as well as bounded overlapping bigram/trigram recodings of h6. Independent review pending.
+- [Unique paired projection and cyclic-source obstructions](../problems/ternary-abelian-square-avoidance/im-results/pairing-obstruction-agent4.md): exact two-projection maximum lengths 63 (disjoint pairs) and 57 (one shared pair). Growing substitution sources need at least six states; equivariant six-state groups embed into S3, cyclically equivariant sources of orders 6,7,8,10 excluded at all substitution lengths. Three nine-state partitions unresolved; independent review and novelty pending.
 
 See [portfolio](../problems/README.md) for remaining targets.
 
