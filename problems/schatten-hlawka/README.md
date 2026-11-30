@@ -207,6 +207,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Exact equal-norm Schatten-4 theorem (Agent 50)](im-results/equal-norm-quartic-agent50.md): for arbitrary complex rectangular matrices of equal Schatten-4 norm, sharp ratio is the one-variable maximum of the cyclic diagonal family, numerically 1.46710994897. New dimension-free centered-trace quartic support inequalities hold without norm restrictions, using commutator identity and sharp cubic Cauchy–Schwarz bound. All equal-norm extremizers have simultaneous signed diagonal form, with balanced cyclic coordinate groups, and the trace support has explicit commutator slack. The externally endorsed Prove2Me cutoff-four theorem (2026-10-28) already settles all complex diagonal triples for p>=4; the new contribution is noncommutative equal-norm p=4, not diagonal novelty. Unrestricted unequal norms remain unresolved; independent review pending.
 
+## Weighted fourth-power Jensen inequality and unrestricted p=4 bound (Agent 19)
+
+[Candidate theorem and exact certificate](im-results/weighted-quartic-jensen-agent19.md): for arbitrary complex rectangular X_i and weights a_i summing to one, sum_(i<j) (a_i+a_j)|| (a_i X_i+a_j X_j)/(a_i+a_j)||_4^4 ≤ sum_i a_i||X_i||_4^4+||sum_i a_i X_i||_4^4. A scalar decomposition into products of squared linear forms and a nonnegative binary quartic residual transfers by trace polarization; integer polynomial coefficient checks establish the residual for every positive weight. Weighted Hölder and the reverse triangle bound then give C_4 ≤ (1-s_*)/(1-3s_*) = 2.4358570157..., where (1+3s_*)^4=8(1+s_*^4), 0<s_*<1/3. This improves the former scalar-transfer bound 2+sqrt(3), with no equal-norm restriction. Exact unrestricted C_4 remains open; independent review and priority pending.
+
 ## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
 
 The cyclic real diagonal triple
@@ -229,7 +233,7 @@ C_6\ge
 {3(2\sqrt[6]{8921}-\sqrt[6]{262146})}
 =2.303350855548076\ldots.
 \]
-The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). Thus the current rigorous intervals are nontrivial but not sharp. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
+The scalar-transfer upper bound specializes exactly to \(C_4\le2+\sqrt3=3.7320508075\ldots\) and \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots\). The weighted quartic theorem above improves the unrestricted p=4 upper bound to 2.4358570157..., while the p=6 interval is unchanged. Neither unrestricted finite-p constant is determined. The [derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) are available; the golden-section maximizers are exploratory only. The witness is commuting diagonal rank three and does not identify the unrestricted extremizer.
 
 ## Further consequences and remaining obligations
 
