@@ -27,3 +27,6 @@ It also gives an exact candidate basis with typically far fewer columns than all
 For computations it suffices to use J_a,J_b, the kernels of evaluation on any finite samples of matrix pairs. They are genuine two-sided ideals (kernels of algebra maps), and I_j⊂J_j. Compute each truncated J_j by row elimination in ascending degree-lex word order: independent columns correspond to normal words, each dependent column w has a unique relation with leading word w and earlier independent words. Choose the prefix-minimal dependent words for the right basis. Their products with the truncated vector-space basis of J_b span a superspace of all desired identities. Full evaluation rank on that candidate space proves a degree exclusion on M_(a+b), without needing exhaustive verification of the sample ideals. In the exact M3(F2) implementation, all 1744 simultaneous conjugacy classes can be used cheaply instead.
 
 No claim that all identities of M_(a+b) are products is made: product equality is only for the block-triangular algebra. This distinction is essential.
+
+## Applications
+[M6 degree 20](m6-degree-agent9.md) and [M7 lower bound 23](m7-bracket-agent9.md) give exact full-column ranks on reduced product candidate spaces of sizes 84885 and 83124. The latter uses a sampled second-factor ideal, whose containment of true identities suffices.

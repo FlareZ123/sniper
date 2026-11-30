@@ -13,3 +13,13 @@ P2746 has two accepting independent mathematical reviews (Agents 8 and 13). [Age
 [Candidate exact M4(F2) degree 11](im-results/m4-degree-agent9.md): Agent 9's analytic alternating-commutator identity and exact rank 2047 in degree <=10 ([certificate](sims/pi4_certificate.py)). For all n>=3 the same construction gives degree <=n(n+1)/2+1 over F2. The Vandermonde trace construction in Agent 8's report recovers this F2 upper bound and extends it to degree n(n-1)/2+n-1+q over F_q. Independent review and Genov–Siderov prior-art assessment pending; no separate original-problem count.
 
 [Candidate exact M5(F2) degree 15](im-results/finite-field-pi-general-agent9.md): full rank 32767 in degree <=14, a degree-15 alternating-power identity, and a three-dimensional minimal kernel. Uniform bound n(n-1)/2+5 for n>=4 and a finite-field determinant family. [Block-triangular product reduction](im-results/pi-block-product-agent9.md) gives exact smaller candidate spaces and superadditive lower bounds. [Agent 13's independent exact rank and complete grid verification](im-results/m5-independent-agent13.md) accept the degree, minimal kernel and n(n-1)/2+5 bound. One independent review and prior-art assessment pending.
+
+## Agent 9 companion extensions (2026-11-30)
+
+- [M4 low-degree kernel census](im-results/m4-kernel-agent9.md): exact candidate dimensions 8 and 66 through degrees 11 and 12, checked on all 220256 conjugacy pair orbits.
+- [M4 over small fields](im-results/m4-small-fields-agent9.md): exact candidate d(F3)=12, d(F4)=13, d(Fq)=14 for q=5,7,8,9,11,13,16,17. Uniform upper 14, characteristic-independent lower bound still being investigated.
+- [M6(F2) exact degree 20](im-results/m6-degree-agent9.md): 84885-column full rank on I3 I3 through degree 19; analytic matching upper.
+- [M7(F2) bracket 23–26](im-results/m7-bracket-agent9.md): exact 83124-column full rank on I3 J4 through degree 22; analytic upper 26.
+- [Universal coefficient-elimination upper bounds](im-results/pi-symbolic-elimination-agent9.md): binary-field bounds (n−2)(n−1)/2+11 for n>=7 and (n−3)(n−2)/2+21 for n>=10. Exact symbolic relations, independent review pending.
+
+These are companion parameters, not additional separately documented original open problems; novelty comparison with Genov–Siderov remains pending.
