@@ -4,9 +4,9 @@
 
 ## Original problem and current bracket
 
-Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Scoped search on 2026-11-30 found no subsequent exact result or this specific circulant witness; wider novelty and independent review remain necessary.
+Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Danielsen–Parker (2005), arXiv:cs/0504102, Tables 3–5, already proved the equivalent lower bound 15 and R_vm(4)=11. See [independent extremal classification and correction](im-results/lcclasses.md). Bae's conjectured equality remains unresolved in the checked sources.
 
-**Candidate new bracket: 15 <= R_vm(5) <= 19.** Lower bound uses a concrete circulant and exact finite rank enumeration; upper bound follows from the published R_vm(4) and self-dual additive code distance bound. The conjecture is not resolved.
+**Candidate bracket: 15 <= R_vm(5) <= 19.** Lower bound uses a concrete circulant and exact finite rank enumeration; upper bound follows from the published R_vm(4) and self-dual additive code distance bound. The conjecture is not resolved.
 
 ## Algebraic characterization and decision algorithm
 
@@ -35,11 +35,11 @@ Take V=Z/14Z, with ij an edge iff min(|i-j|,14-|i-j|) in {1,3,4}. For each of th
 | 4 | 2156 |
 | >=5 | 0 |
 
-The standalone [rank certificate](im-results/rank-check.cpp) reproduces this histogram using only integer XOR and bit counts. The separate [graph recursion](sims/circulant-search.cpp) agrees. Therefore F(G)=4 and R_vm(5)>=15. This is the lower-bound direction of Conjecture C.
+The standalone [rank certificate](im-results/rank-check.cpp) reproduces this histogram using only integer XOR and bit counts. The separate [graph recursion](sims/circulant-search.cpp) agrees. Therefore F(G)=4 and R_vm(5)>=15. This independently reproduces the lower-bound direction, already established by Danielsen–Parker (2005).
 
 ## Upper bound from coding theory
 
-The additive code L_A, regarded as a code in GF(4)^n by identifying each pair of binary coordinates with a field symbol, has size 2^n and is self-dual for the trace-Hermitian form: the symplectic pairing of (x,Ax),(y,Ay) is x^TAy+(Ax)^Ty=0 by symmetry. Its minimum Hamming weight is min_{empty != S subset V}|S union Odd(S)|. Høyer, Mhalla and Perdrix, *Resources required for preparing graph states*, Theorem 11, identify this as delta_loc(G)+1, where delta_loc is the smallest vertex degree over the LC orbit. See https://arxiv.org/abs/quant-ph/0605090 (reference theorem, not re-proved here). Rains–Sloane, *Self-Dual Codes*, Theorem 33 (https://arxiv.org/abs/math/0208001), bound the minimum distance of any length-19 trace-Hermitian self-dual additive GF(4) code by 2 floor(19/6)+2=8. Therefore some LC equivalent graph of order 19 has a vertex of degree at most 7, leaving at least 11 nonneighbors. Delete its neighbors, retaining it as an isolated vertex, and apply Bae's R_vm(4)=11 to the remaining 11 or more vertices. This yields E_5 and proves R_vm(5)<=19, conditional only on the cited published theorems. The same argument says any E_5-free n-vertex graph must have code distance at least n-10.
+The additive code L_A, regarded as a code in GF(4)^n by identifying each pair of binary coordinates with a field symbol, has size 2^n and is self-dual for the trace-Hermitian form: the symplectic pairing of (x,Ax),(y,Ay) is x^TAy+(Ax)^Ty=0 by symmetry. Its minimum Hamming weight is min_{empty != S subset V}|S union Odd(S)|. Høyer, Mhalla and Perdrix, *Resources required for preparing graph states*, Theorem 11, identify this as delta_loc(G)+1, where delta_loc is the smallest vertex degree over the LC orbit. See https://doi.org/10.1007/11940128_64 (reference theorem, not re-proved here). Rains–Sloane, *Self-Dual Codes*, Theorem 33 (https://arxiv.org/abs/math/0208001), bound the minimum distance of any length-19 trace-Hermitian self-dual additive GF(4) code by 2 floor(19/6)+2=8. Therefore some LC equivalent graph of order 19 has a vertex of degree at most 7, leaving at least 11 nonneighbors. Delete its neighbors, retaining it as an isolated vertex, and apply Bae's R_vm(4)=11 to the remaining 11 or more vertices. This yields E_5 and proves R_vm(5)<=19, conditional only on the cited published theorems. The same argument says any E_5-free n-vertex graph must have code distance at least n-10.
 
 ## Search beyond the witness
 
@@ -48,3 +48,7 @@ Exhaustive circulant search (all symmetric nonzero distance subsets) finds eight
 ## Next obligations
 
 To settle Conjecture C it now suffices to prove every 15-vertex graph contains E_5, or produce a 15-vertex counterexample. Avoid all-graph enumeration. Any counterexample has local minimum degree at least 4 (distance >=5), and every deletion, LC deletion and pivot deletion must avoid E_5. Exploit these simultaneous constraints, high-distance additive code catalogs, and extension generation of E_5-free 14-vertex LC classes. A single 15-vertex witness refutes the conjecture. Independent review of the rank characterization, code theorem applicability and novelty is requested. No increase to verified solution count.
+
+## Independent ten-vertex classification
+
+The [reproduction](im-results/lcclasses.md) confirms exactly one LC-and-isomorphism class at order 10 (six isomorphism types), two at order 9, and none at order 11. This corrects Bae's five-class assertion and supplies a bounded-core reduction for order 15. Prior art is credited. The upper bound 19 still awaits independent review and novelty comparison.

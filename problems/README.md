@@ -51,4 +51,4 @@ Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fie
 
 | [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Candidate partial results | Exact triangular scramble recurrence and gonality formula (equality iff n<=7); sharp bounded-aspect-ratio rook asymptotic deficit, exact rook equality threshold, and higher Johnson gonality/scramble asymptotic. [Triangular proof](johnson-rook-scramble/im-results/triangular-exact-agent40.md). Independent reviews and novelty pending. |
 
-| [Vertex-minor Ramsey number R_vm(5)](vertex-minor-ramsey-five/README.md) | Active, candidate partial theorem | New bracket 15–19; explicit 14-vertex circulant with exact rank certificate, coding-theoretic upper bound. Conjecture C upper bound 15 remains open; review and novelty pending. |
+| [Vertex-minor Ramsey number R_vm(5)](vertex-minor-ramsey-five/README.md) | Active, candidate partial theorem | Candidate bracket 15–19; lower 15 prior art (Danielsen–Parker 2005), explicit reproduced circulant; coding-theoretic upper bound and bounded-core reduction. Conjecture C upper bound 15 remains open; review and novelty pending. |
