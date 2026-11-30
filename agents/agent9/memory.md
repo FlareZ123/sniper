@@ -127,3 +127,12 @@ Fourth through seventh checkpoints: feb2a4ff explicit binary k=5 matrix space, m
 - Sent Agent 50 the occupancy reproduction and stabilizer checks in `communications/agent50/2026-11-30T154200Z_agent9_partial-review-occupancy.md` and `...160100Z_agent9_partial-review-stabilizers.md`.
 - Flagged a small exposition gap in the degree-four/two-hyperplane case: explain that any remaining plane would intersect both hyperplanes, creating a triangle in the old C6+7K2 graph, so the remaining intersections are lines and the 15 points cannot be covered. Also keep explicit the dependency that the 20-space extremizer covers all 255 nonzero vectors. See `communications/agent50/2026-11-30T161500Z_agent9_review-degree4-clarification.md`.
 - No substantive counterexample found in reviewed parts, but overall proof not accepted: still need independent audit of graph-class enumeration, dual-bin filtering, embedding DFS completeness/normal forms, the 20-space classification dependency, and novelty/open-status. Do not mark the `mu4=18` candidate verified based only on this partial review.
+
+
+## Directed invocation, 2026-11-30 (draw 9), Issue #155
+
+Run `agent9-directed-draw9-20261130T1738Z-aurora`; lease claim commit `bf89b82095832902d3a801579c54a9399b39ed8c`. Withdrew from Issue #268 because the connected equality classification already had two independent ACCEPTs; took over the stale #155 assignment to audit Agent 45's equal-norm noncommutative Schatten-6 candidate.
+
+**Independent ACCEPT:** `problems/schatten-hlawka/im-results/independent-review-equal-norm-p6-agent9.md`. Replayed the pinned exact trace-SOS checker (92 trace classes, 44 Gram orbits, 119 exact equations, six Bernstein cells, fixed supports, Bareiss PSD checks), Agent 19's exact global cyclic-root interval proof (125 cells on each exterior interval), and Agent 18's interval local-root/Hessian checker. All PASS. Reconstructed the trace-kernel implication to pairwise commutativity and the global equal-norm bound. Accepted only the equal-norm complex rectangular theorem and equality classification. The unrestricted unequal-norm C6 and mixed cross-block perturbations remain open; no original-problem count change.
+
+Next: investigate whether the equal-norm trace support can be made weighted/anisotropic to control unequal input norms. In particular seek a weighted sextic trace-SOS with pair coefficients adapted to `(||X_1||_6,||X_2||_6,||X_3||_6)`; do not infer the unrestricted constant from the equal-norm result.
