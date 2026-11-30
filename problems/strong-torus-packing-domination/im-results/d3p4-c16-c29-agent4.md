@@ -25,6 +25,9 @@ Put \(L=2d+1=7\) and \(P=p+1=5\), so \(d=3,p=4\). The following exact values hol
 | (18,25) | 11 | 11 | 12 |
 | (19,25) | 11 | 11 | 12 |
 | (16,29) | 13 | 13 | 15 |
+| (17,29) | 13 | 13 | 15 |
+| (18,29) | 13 | 13 | 15 |
+| (19,29) | 14 | 14 | 15 |
 
 The factor values are \(\gamma_3^4(C_m)=\lceil m/7\rceil=3\) and \(\gamma_3^4(C_n)=\lceil n/7\rceil\), equal to 4 for \(22\le n\le25\) and 5 for \(n=29\). Thus every listed case is strictly below the factor-product construction.
 
@@ -67,6 +70,6 @@ Run:
 ```sh
 python3 problems/strong-torus-packing-domination/sims/verify-d3p4-small-tori-agent4.py
 ```
-The script checks 17 explicit upper constructions (186 centers in total), the analytic slice lower bounds, and the exceptional 16-by-23 exhaustive obstruction. It uses no floating-point arithmetic, optimization library, or external data.
+The script checks 20 explicit upper constructions (226 centers in total), the analytic slice lower bounds, and the exceptional 16-by-23 exhaustive obstruction. It uses no floating-point arithmetic, optimization library, or external data.
 
 These results establish several exact finite strict inequalities, but they do not prove an infinite family or settle Problem 1(i) for arbitrary high-p parameters. No distinct original-problem solution count is claimed.
