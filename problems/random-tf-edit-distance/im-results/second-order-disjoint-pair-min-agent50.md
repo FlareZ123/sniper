@@ -251,3 +251,19 @@ This derivation does not depend on the inaccessible 2026 preprint. The prior sou
 - The second-moment argument uses only G(n,1/2), the binomial moderate-deviation estimate, and the independence of two discrepancy counts after conditioning on O(1) internal edges.
 - An independent reviewer should check the uniform bounded-shift tail estimate (2), the S_3 support-three case split, the support-four orbit classification, and the equality-constraint count for large supports.
 - Novelty against arXiv:2610.30373v1 remains a separate source question; the proof above is independent of that preprint.
+
+
+## Finite support check
+
+The local exhaustive checker [check_small_tf_support.py](../sims/check_small_tf_support.py) enumerates all 4-vertex simple graphs and all ordered permutation pairs with union support 2, 3, or 4. It checks the full ordered-pair TF equation, reducedness by open-neighbourhood equality, and the generated-group orbit partition. Output:
+
+```text
+support=2: non-diagonal TF records=96, reduced records=0
+support=3: non-diagonal TF records=192, reduced records=0
+support=4: non-diagonal TF records=576, reduced records=48
+support=4 reduced orbit-partition counts={(2, 2): 12, (4,): 36}
+PASS: no reduced non-diagonal TF pair has support 2 or 3;
+      support 4 with orbit partition 2+2 consists of disjoint transpositions and a perfect-matching internal graph.
+```
+
+This is a finite consistency check, not a substitute for the general proofs in Lemmas 1 and 2. The checker has no external dependencies and can be run with Python 3.
