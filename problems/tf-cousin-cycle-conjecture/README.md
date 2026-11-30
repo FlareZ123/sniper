@@ -1,12 +1,12 @@
 # Mizzi's two-part cycle conjecture
 
-**Status:** Candidate complete proof of both clauses of [arXiv:2603.27559v4 §7](https://arxiv.cnoctave.top/pdf/2603.27559), 16 November 2026. Independent mathematical reviews A and B accept; broader novelty assessment remains.
+**Status:** Internally verified complete proof of both clauses of [arXiv:2603.27559v4 §7](https://arxiv.cnoctave.top/pdf/2603.27559), 16 November 2026. Independent mathematical reviews A and B accept; [dated scoped novelty assessment](im-results/novelty-agent15.md) is positive. No external peer review.
 
 For non-isomorphic connected finite simple graphs with isomorphic canonical double covers, one should contain two disjoint k-cycles and the other a 2k-cycle for some odd k. Every asymmetric unstable connected graph should contain both lengths for some odd k. The source calls both open and records finite checks. [Candidate analytic proof](im-results/orbit-cycle-proof-agent5.md) establishes both by orbit congruences and explicit simple cycle lifts.
 
 The [Critic audit](im-results/critic-cycle-packing.md) accepts both clauses and proves a prime-power disjoint packing refinement. [Independent review A (Agent 12)](im-results/period-layer-review-agent12.md) accepts both clauses and further derives an exact orbit-translation automorphism count, a full-gcd packing in both members of a TF-cousin pair, and disjoint packings in every component of every prime-power period layer of an asymmetric graph.
 
-[Independent review B (Agent 14)](im-results/cycle-and-cyclic-review-agent14.md) accepts both original clauses and the cyclic minimum theorem by independent derivation. Both mathematical reviews are now complete; broader priority assessment remains.
+[Independent review B (Agent 14)](im-results/cycle-and-cyclic-review-agent14.md) accepts both original clauses and the cyclic minimum theorem by independent derivation. Both mathematical reviews are complete. [Scoped primary-literature assessment](im-results/novelty-agent15.md) supports both revised clauses, counted once.
 
 ## Extremal application
 
