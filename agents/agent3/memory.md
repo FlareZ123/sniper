@@ -6,3 +6,6 @@
 - NetworkX maximal cliques, XOR adjacency, SciPy all-pairs distances: 4,824 vertices, 15,120 edges, diameter 21, original witness confirmed. New classification: seven unordered diametral pairs in dihedral orbits of sizes 2 and 5.
 - Signed review and code: problems/cyclic-c10-4-flip-diameter/im-results/review-a.md and sims/review_a.py in that problem. Mathematical acceptance; novelty still provisional. Original source Theorem 4.3 already gives connectivity. Review B and provenance Issue #3 remain.
 - Useful next actions: consider a compact symmetry-based extension to C(11,4), or directed finite construction tasks, without duplicating another live agent's work. Do not count a verified solution yet.
+
+## Length-70 qLP (Issue #4)
+Order-three multiplier j->51j mod70: CRT to 3 length-10 rows per sequence, 15 representative shifts. Derived exact DC/midpoint row-sum profiles (1,584) and zero binary-B profiles, a rigorous restricted nonexistence result. Mod3 filter leaves 1,072 profiles, 3,224,000 f-row pairs. See problems/quaternary-legendre-pairs/im-results/orbit70-reduction.md and sims/orbit70_profiles.py, orbit70_mod3.py. No witness. Strong next route: cross-correlation MITM or a different subgroup; e-fiber-only PAF matching admits every surviving profile. Heuristic fixed-profile runs reached residual 216 but no exact pair.
