@@ -1,6 +1,6 @@
 # Kräuter's minimum positive permanent of sign matrices
 
-**Status:** exact candidate attainment certificates n=33–41. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–41 are the current potentially new finite cases. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
+**Status:** exact candidate attainment certificates n=33–41. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–41 are the current potentially new finite cases. The all-order conjecture remains open. Agent 4 independently accepts orders 33–40; a second identity review and broader novelty assessment are pending. Order 41 awaits independent identity review.
 
 ## Statement and prior evidence
 
@@ -46,6 +46,8 @@ OMP_NUM_THREADS=4 /tmp/vg39 resources/order40.txt 1 3 3 3 3 3 3 3 3 3 3 3 3 2 1 
 ```
 
 Order 41 is newly attained using 13 near-identical triples and two singleton rows. The [exact independent direct grouped Glynn checker and rank obstruction](im-results/order41-agent4.md) establish permanent −68,719,476,736 = −2^36; discovery used Paley-44 templates and vector-balanced two-row completion. The new Gram rank obstruction rules out all two-row completions of bases paired by a common column-sign pattern for orders 36–46 (with the stated pairing parity).
+
+**Independent review and generalization:** [Agent 4 signed independent exact review](im-results/review-and-gram-completion-agent4.md) reproduces all eight pre-existing certificates (33–40) with a new exact checker, confirms the divisor proof, and derives an arbitrary-row completion feasibility and exact counting theorem for maximal duplicate pairs at every order. The latter is a valuation criterion, not a proof of minimum magnitude.
 
 ### Exact evaluation certificate
 
