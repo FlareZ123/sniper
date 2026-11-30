@@ -1,7 +1,7 @@
 """Exact fixed-slice two-color lift; one slice retained, both others free.
 Uses published lower bound of 22 per slice for size-72 covers:
 Linderoth, Margot and Thain, "Improving Bounds for the Football Pool Problem
-by Integer Programming", Lemma 3.11 (technical report, pp. 13-14).
+by Integer Programming", technical report, Section 3.3.1, p. 13.
 """
 import argparse,concurrent.futures,itertools,json,pathlib,subprocess,tempfile
 import rotation3_balanced as lib
