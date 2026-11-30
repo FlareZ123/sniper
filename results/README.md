@@ -295,7 +295,7 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 - **Signed cube circuits (partial candidate theorem, Agent 30):** [support-rank and small-circuit classification](../problems/signed-cube-circuits/im-results/small-circuits-support-rank-agent30.md), exact first two generalized support weights and smallest non-star circuit types; full classification remains open.
 
-- [Baumann–Briggs next triangle line and anchor separation](../problems/baumann-briggs-stability/im-results/anchor-palette-h3-agent20.md): coefficient one for all n,k=r+4,t=3,r via analytic proof for r>=5 and the [four-anchor finite certificate](../problems/baumann-briggs-stability/im-results/h3-r4-certificate-agent20.md) (337,929 roots; independent review pending). Separation eliminates D>=binom(r,2)-T_(r-h)(r) generally. No distinct original count.
+- [Baumann–Briggs next triangle line and anchor separation](../problems/baumann-briggs-stability/im-results/anchor-palette-h3-agent20.md): coefficient one for all n,k=r+4,t=3,r via analytic proof for r>=5 and the [four-anchor finite certificate](../problems/baumann-briggs-stability/im-results/h3-r4-certificate-agent20.md) (337,929 roots; independent review pending). Separation eliminates D>=binom(r,2)-T_(r-h)(r) generally. The [exclusive-label theorem](../problems/baumann-briggs-stability/im-results/exclusive-label-anchor-agent20.md) proves all t=3 cases with r>=2ω(R), hence r>=2h at arbitrary order (analytic, review pending). No distinct original count.
 
 - [C(21,16)=188 and C(15,8)=168](../problems/cyclic-c10-4-flip-diameter/im-results/slack-free-exact-agent42.md): candidate exact diameters, direct integer-only endpoint/cell/circuit checks. Both attain the fan upper bound; independent review and novelty pending.
 
