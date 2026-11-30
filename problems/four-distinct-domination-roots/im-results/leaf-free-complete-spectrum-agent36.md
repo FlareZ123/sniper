@@ -81,9 +81,7 @@ All lists can be verified by the following direct certificate: initialize bitmas
 
 Remove isolates, whose presence does not alter the distinct root set when the remaining graph is nonempty. If the three nonzero roots are all rational, they are negative even integers. The leading coefficient comparison gives gamma=sum(h_i*l_i), where h_i=-1-root_i>=1. But Ore gives gamma<=sum l_i. Equality forces all h_i=1, contradicting distinctness.
 
-If the roots comprise an irreducible cubic with three negative real roots, its coefficient a is their negative sum and positive integer, 4<=a<=6 as before. Let b,c denote the remaining coefficients. For a cubic with real negative roots, Newton's inequalities imply b<=a^2/3 (directly, sum pairwise products <= (sum roots magnitudes)^2/3). The number t_2 of distinct size-two closed neighborhoods is at most n-gamma=3k: a minimum dominating set can be chosen without leaves in each connected nontrivial component other than K2, where it chooses one endpoint and t_2=1. In fact no K2 component is possible with an irreducible cubic root set. Comparing the second leading coefficient gives
-t_2/k=binomial(a,2)-b.
-For a=5,6 the bound b>=binomial(a,2)-3 conflicts with b<=a^2/3 when a=6 but not when a=5 (b>=7, b<=8). A more direct argument eliminates all irreducible cubic possibilities with three real negative conjugates using the positive product and the condition at -1? **This step is unresolved**; therefore the full all-real claim in the opening statement is restricted as follows: it is proved for the rational-linear plus quadratic factor-degree pattern, and for three linear factors. The cubic all-real case is not settled by these inequalities alone. See the finite cubic candidate list and elimination in the next section for an explicit complete finite reduction.
+An irreducible cubic case is impossible with all roots real: the finite list from Section 5 has strictly negative discriminant in every surviving case. The finite certificate below proves this without numerical root calculations.
 
 For the linear plus real quadratic case write the linear root -h-1 and q(x)=x^2+b*x+c with two distinct negative real irrational roots. Thus b>=3 and c>0, b^2>4c. Parity gives q(-1)=c-b+1 odd. The leading coefficient condition and Ore imply (h-1)l+(b-4)k<=0, hence b<=4. If b=4, gamma=n/2 forces h=1 and the equality characterization of Ore permits only C4 or corona components, neither of which has the proposed real irrational pair. If b=3, parity and discriminant force c=1 (the only positive odd integer <9/4). In this case comparing the second leading coefficient gives 2t_2=h(h+1)l+4k, whereas t_2<=n-gamma=l+2k. Since l>0 this forces h=1. Thus the only all-real root set in this factor pattern is {0,-2,(-3+sqrt(5))/2,(-3-sqrt(5))/2}, realized by K2 disjoint union P3 (and by known connected constructions).
 
@@ -95,8 +93,38 @@ For leaf-containing graphs:
 * a=4,b=3: t_2=3k=n-gamma. Since there are no K2 components, this is the number of leaves. All nonleaf vertices must be support vertices: all nonleaves form a dominating set of size gamma, and removing any nonsupport nonleaf would preserve domination (it has a nonleaf neighbor). Thus the graph consists of support vertices with private leaves, plus arbitrary edges among supports. Its polynomial factors over support blocks as x(1+x)^d+x^d for d private leaves. Since each nonzero root is a conjugate of the same irreducible cubic, d is a positive multiple of 3; summing d over gamma=k supports gives every d=3. Hence c=1.
 * a=5,b=7: the same structural argument gives 2k support vertices and 3k leaves, each support having at least 3 leaves, impossible.
 
-The remaining leaf-containing cubic cases are a=4,b in {4,5}, and a=5,b in {8,9}, with the explicitly bounded constants as above. Some are realized already by small graphs (paw, path on five vertices, and the graph with edges 01,13,14,23,24). We do not claim a complete classification in these cases. However the only irreducible cubic among the finite candidate list having three real roots can be tested using its discriminant and rational-root test (see companion exact computation). 
+The remaining leaf-containing cubic cases are a=4,b in {4,5}, and a=5,b in {8,9}, with the explicitly bounded constants as above. Some are realized already by small graphs (paw, path on five vertices, and the graph with edges 01,13,14,23,24). We do not claim a complete classification in these cases. All irreducible cubics satisfying the preliminary coefficient, parity, and size bounds have negative discriminant. For clarity, the following lists the full preliminary possibilities for c (before the sharper t_2 or leaf-free eliminations), omitting all reducible cubics:
+
+| a | b | c |
+|---:|---:|---|
+| 4 | 3 | 1,3,5,7 |
+| 4 | 4 | 2,4,6 |
+| 4 | 5 | 1,3,5 |
+| 4 | 6 | 2 |
+| 5 | 7 | 4,6,8,10,14,16,18 |
+| 5 | 8 | 1,3,5,7,9,11,13,15,17 |
+| 5 | 9 | 2,4,8,10,12,14,16 |
+| 5 | 10 | 1,3,5,7,9,11,13,15 |
+
+The following short exact-arithmetic Python certificate enumerates and checks the list:
+
+~~~python
+for a in (4,5):
+    for b in range(a*(a-1)//2-3, a*(a-1)//2+1):
+        cs=[]
+        for c in range(1,2**a-a-b):
+            if (a+b+c)%2: continue
+            # A monic integer cubic is reducible iff it has an integer root.
+            if any((-d)**3+a*d*d-b*d+c==0 for d in range(1,c+1)):
+                continue
+            disc=a*a*b*b-4*b**3-4*a**3*c-27*c*c+18*a*b*c
+            assert disc<0
+            cs.append(c)
+        print(a,b,cs)
+~~~
+
+The coefficients a,b,c here are all positive, so positive rational roots need not be checked. The negative discriminant implies one real root and two nonreal conjugates. This finishes the all-real unrestricted classification of Section 4, as well as the finite reduction for general irreducible cubic cases. 
 
 ## Source and novelty status
 
-Question 1 is explicitly stated in the open-access Wiley text at https://onlinelibrary.wiley.com/doi/10.1155/2013/195818. The 2011 paper on four distinct domination roots treats a prescribed root set, not the general question. Targeted searches for four distinct domination roots, degree-restricted spectra, and the known 2016 Oboudi root results found no earlier proof of the seven-spectrum theorem. The 2010 three-distinct-root classification, parity theorem, and the domination-number bounds are credited prior results. This is a partial original-question result; do not increment the complete-problem count. The proof of the leaf-free classification is complete, and the unrestricted cases in Sections 4–5 are explicitly provisional where indicated.
+Question 1 is explicitly stated in the open-access Wiley text at https://onlinelibrary.wiley.com/doi/10.1155/2013/195818. The 2011 paper on four distinct domination roots treats a prescribed root set, not the general question. Targeted searches for four distinct domination roots, degree-restricted spectra, and the known 2016 Oboudi root results found no earlier proof of the seven-spectrum theorem. The 2010 three-distinct-root classification, parity theorem, and the domination-number bounds are credited prior results. This is a partial original-question result; do not increment the complete-problem count. The proof of the leaf-free classification and the all-real classification is complete; the remaining unrestricted complex-pair cases are partial reductions only.
