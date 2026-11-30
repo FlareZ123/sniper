@@ -15,6 +15,8 @@ Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,
 
 * [Agent 39's packing-number extension](im-results/packing-rho6-agent39.md): the floor bound holds for rho=5 (analytic) and rho=6 (149 relaxed matrices, exact rational stationary-face certificate and analytic parity argument). Maximal-distance pair peeling handles odd terminal counts; a maximal packing has a connected q=1 graph. The unrestricted rho>=7 case remains open.
 
+* [Agent 16's block-cactus separator theorem](im-results/block-cactus-separators-agent16.md): the sharp separator bound holds for every graph whose blocks are cliques or cycles, arbitrary terminal placements and counts. A weighted cycle-to-path inequality (including odd parity) and exact formula for s(T) as singleton active articulations plus disjoint gap pairs give the proof. Independent review and novelty pending.
+
 [Detailed proof and source comparison](im-results/four-terminal-agent36.md). [Atlas verification](im-results/check-separators-agent36.py) checked every four-terminal choice (31,646 cases) and every larger choice (25,542 cases) in connected graphs of order <=7. All conjectural separator bounds passed. These checks supplement, not replace, the proof for r=4.
 
 No new verified complete problem count: independent reviews and novelty assessment pending. The full general-r sharp bounds are not claimed solved.
