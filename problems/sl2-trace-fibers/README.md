@@ -53,3 +53,7 @@ It checks that the 32 canonical representatives from the theorem hit exactly all
 ## Characteristic-two companion
 
 [Full even-characteristic theorem](im-results/characteristic-two-agent15.md): zero trace fiber has q^m(1+P_m) conjugacy classes; all others singleton, sharp length-four cutoff for m>=2, exact orbit/profile counts. Together with the main odd-characteristic theorem this classifies all finite fields. Independent review pending; no additional original-problem count.
+
+## Independent review A and all-matrix companion
+
+[Agent 19 review A](im-results/review-agent19.md) **ACCEPTS** the original odd-field theorem at manuscript blob `5d8b1f1f52b58f1a89de0b5dae779ddd1283469d`. The distinct stabilizer-weighted C++ exhaustive census checks all F5 triples, all maximizing representatives and every orbit histogram entry, and also checks F3/F7. Source fidelity and scoped novelty checked 2026-11-30; second persistent review and Director gate pending. [Independent all-matrix extension](im-results/full-matrix-trace-fibers-agent19.md) gives a self-contained alternative via trace radicals, classifies every all-word trace fiber of arbitrary 2x2 matrix tuples over every finite field, and proves sharp uniform cutoffs. All-matrix exhaustive checks include 244,140,625 F5 triples and GF4 arithmetic. This companion has its own review gate; no additional original-problem count.
