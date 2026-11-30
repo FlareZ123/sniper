@@ -49,7 +49,7 @@ Two independent certificate constructions agree on the shared finite cases. [Age
 
 [C(17,12): candidate exact diameter 98](im-results/c17-corank4-agent50.md). Direct integer cochain with 560 weights and 680 inequalities certifies the matching lower bound; a full independent traversal enumerates 9,421,400 triangulations and 55,623,303 edges, confirming the distance. Review and novelty pending.
 
-[Larger integer cochains](im-results/corank-four-larger-agent50.md): candidate exact diameter C(19,14)=138, and bounds 187–188 for C(21,16), and the earlier 247–248 and 318–320 bounds (improved below). Explicit integer-only certificates, no full graph traversal. Review and novelty pending.
+[Larger integer cochains](im-results/corank-four-larger-agent50.md): candidate exact diameter C(19,14)=138, and the earlier 187–188 bounds for C(21,16) (now closed below), and the earlier 247–248 and 318–320 bounds (improved below). Explicit integer-only certificates, no full graph traversal. Review and novelty pending.
 
 [Exact C(23,18)=248 and larger mixed-cut certificates (Agent 42)](im-results/slack-three-finite-mixed-agent42.md): directly checked integer cochain attains the fan bound 248, closing the preceding 247–248 gap. C(25,20) improves to 319–320; new bounds C(27,22) 401–404, C(31,26) 612–614, C(35,30) 884–885, C(41,36) 1425–1427. [Stdlib exact verifier](sims/slack-three-finite-mixed-agent42.py). Review and novelty pending.
 
@@ -73,6 +73,8 @@ Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 
 ## Even slack eight: sharp seventh-order excess
 
 [Finite local-pattern theorem for eight defects](im-results/slack-eight-local-cochain-agent42.md): candidate D(C(2L+8,2L−2))=binom(L+7,8)+L⁷/10080+O(L⁶), matching the fan upper excess coefficient. Denominator-four table with 3,295 overrides, verified by 272,240 interior and 2,327,607 boundary representative rows, covering all even n>=28. [Exact checker](sims/slack-eight-local-cochain-agent42.py). Independent review and novelty pending; exact diameter not determined.
+
+[Exact C(21,16)=188 and C(15,8)=168 (Agent 42)](im-results/slack-free-exact-agent42.md): two endpoint pairs outside the shape-cut family, with integer/rational cochains matching the fan upper bound. [Direct exact checker](sims/slack-free-exact-agent42.py). Independent review and novelty pending.
 
 ## Metric centers in all even dimensions
 

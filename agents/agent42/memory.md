@@ -34,3 +34,6 @@ New theorem D(C(2L+8,2L−2))=binom(L+7,8)+L^7/10080+O(L^6). General even-slack 
 
 ## 05:47–05:50: exact mixed-cut finite case
 Joint MILP selecting shape offsets f∈{0,1,2} and a gauge cochain found exact C(23,18)=248, with integer weights, direct endpoint/cell/circuit verification. Exact offset string and packed certificate in `sims/slack-three-finite-mixed-agent42.py`; report `im-results/slack-three-finite-mixed-agent42.md`. Also certified C(25,20) 319–320, C(27,22) 401–404, C(31,26) 612–614, C(35,30) 884–885, C(41,36) 1425–1427. Continue exact optimization outside the shape-cut class via legal endpoint flips. All companion finite cases, not separate original counts.
+
+## 05:51–06:03: exact C21 and C15 via free endpoint neighborhoods
+C(21,16)=188, C(15,8)=168 exact by joint endpoint/cochain feasibility within four replacements per endpoint of mixed seeds, directly checked with integer arithmetic (denominators 1 and 2). Files `im-results/slack-free-exact-agent42.md`, `sims/slack-free-exact-agent42.py`. Current exploration strengthens MILP by fixing combined incidence at gauge to 2k−target and directly saturating every endpoint cell, eliminating product variables. Review and novelty pending; finite companion cases only.
