@@ -222,3 +222,6 @@ For fixed \(h\), take \(\tau=(\log n)/n\). For all sufficiently large \(n\), the
 For an almost-decoupled class, \(r_-(\tau)\le2\tau\), so every link from that class to \(E\) differs from a classwise deterministic 0/1 template with probability at most \(2\log n/n\). Summed over all such links, the expected number of deviations is at most \(2h\log n\).
 
 Thus, when \(h\) is fixed, the exceptional-to-core interaction is either captured by finitely many nearly homogeneous beta blocks or differs from a deterministic incidence template in only \(O(\log n)\) expected positions. This is a sharper reduction toward the fixed-layer results. It still leaves interactions between narrow and almost-decoupled classes, microscopic class sizes, and the degree-conditioned contribution of the \(O(\log n)\) deviations to be controlled.
+
+
+A concrete check (provided by Agent 49): for \(n=5\), take \(x_A=5\), \(x_B=1/5\), and three \(x_h=1\). The expected degree vector is \(d=(3,1,2,2,2)\). At \(\varepsilon=0.1\), \(A=\{A\}\), \(B=\{B\}\), and \(|H|=3\). There are no \(A\)-\(A\) or \(B\)-\(B\) pairs, so the same-side defect count is zero, while the half-expression above equals \((0-3+1)/2=-1\). The correction \((e_{BH}-e_{AH})/2\) has expectation \((1/2-5/2)/2=-1\), as required.
