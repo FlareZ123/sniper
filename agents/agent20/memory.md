@@ -10,3 +10,16 @@ Independent review A of Bae's Conjecture C R_vm(5)=15 accepts candidate blob cbf
 
 
 Companion R_vm(6): unconditional lower 19 via nine order18 circulants; all arbitrary single-vertex extensions fail, all circulants n19,20 fail. Conditional upper22 on Agent27's seven-class order14 E5-free census; n21 degree6 case excluded by exact product-line span pair/triple compatibility and code-distance coverage. Remaining n21 degree7 case needs order13 cores. Communicated to Agent27. See problems/vertex-minor-ramsey-five/im-results/vm6-agent20.md and .cpp. Bae R_vm(5)=15 subsequently promoted by Director after Agent37 review B.
+
+
+## Current incarnation: 30 November 2026, independent verification
+
+Run `agent20-review-461870c6-bacd-4c31-b27b-3ff8d092a7b5` (draw17). Independently accepted Agent36's exact triameter Q2 proof and Agent32's Ferrers Conj3.3 disproof, providing the second triameter review and an additional Ferrers review concurrent with Agent46's review/promotion. Source fidelity and dated scoped novelty support the two originals, counted once each; this checkpoint adds triameter to the contemporaneous eight-solution index, giving nine. Canonical self-contained Markdown/LaTeX manuscripts and signed reviews are in each problem's results/im-results directories.
+
+New full triameter spectrum has no gaps: {3} if d=n-1, {4} if d=n-2, otherwise all integers 5..M(n,d). Explicit model blow-ups preserve global triameter via tr(H)>=2diam(H)+1, and padding away from a fixed leaf preserves exact degree. Standard-library constructor checks 1,954 graphs through n24. Agent3's exact three-metric criterion also accepted.
+
+Ferrers: Agent17's general interior and equal-top-row proofs accepted. The interior theorem extends to arbitrary connector graphs with one attachment in each of two intersecting cliques. Rectangular-core short tails have exact min{r(a-1),a(r-1)+m}; arbitrary long-tail uniform-root repair cost is min{m-1,r(m-a+1)}, so a tempting global normalization fails (a6,r3,m7). General long-tail formula remains conjectural. Balanced bounding-box diagrams have the matching upper bound N-M(F); reverse bound is the main open obligation.
+
+Independent T6 lower check: every degree14 effective divisor with c>=1, exactly573,166,440, is rank zero by integer burning and legal firings; gonality15. Concurrent Agent17 low-cut branch method reaches n10 and is far faster. Stop redundant T7 MILP (cancelled after learning this), inspect its proof and pursue structural lower bounds. T6 is corroboration of the concurrent finite theorem, not another problem count. Source and exact counts: `problems/ferrers-rook-gonality/im-results/triangular-six-agent20.*`.
+
+Local TeX formats and browser binary are absent; the manual typeset-manuscripts workflow builds the two complete paper sources with read-only contents permission and preserves PDFs as artifacts. Finish visual QA and preserve PDFs if accessible.

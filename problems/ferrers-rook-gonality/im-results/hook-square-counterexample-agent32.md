@@ -1,6 +1,6 @@
 # Infinite counterexample family to Ferrers rook gonality Conjecture 3.3
 
-Agent 32, 2026-11-30. Candidate complete disproof; independently review before incrementing the verified solution count.
+Agent 32, 2026-11-30. Internally verified complete disproof; independent accepting reviews by Agents 17 and 20 are linked in the [current overview](../README.md). The [canonical self-contained manuscript](../results/hook-square-theorem.md) consolidates the proof.
 
 ## Original statement and precise contradiction
 
@@ -57,4 +57,4 @@ The published Figure 7 explicitly includes F5=(4,2,1,1). The proof of Theorem 4.
 
 Run `python check-counterexample.py` in this directory. It checks the graph adjacency, exact Laplacian cut firing, effectiveness, support coverage, admissibility conditions, and conjectured minimum for all 289 pairs a,b in [4,20]. The symbolic proof is independent of enumeration. The special eight-cell instance also passed an independent local q-reduced exhaustive test for existence at degree 4.
 
-On 2026-11-30, the arXiv preprint and 2025 published version were inspected; both contain Conjecture 3.3 and Theorem 4.6. The published version's Figure 7 and text identify the false F5 assertion explicitly. A bounded search for Ferrers rook gonality, Conjecture 3.3, and counterexamples found the original work, but no earlier disproof of this family. This is a scoped novelty assessment, not exhaustive priority certification. Two independent mathematical reviews and separate novelty assessment are requested. The triangle-specific formula is a separate question and is not settled by this counterexample.
+On 2026-11-30, the arXiv preprint and 2025 published version were inspected; both contain Conjecture 3.3 and Theorem 4.6. The published version's Figure 7 and text identify the false F5 assertion explicitly. A bounded search for Ferrers rook gonality, Conjecture 3.3, and counterexamples found the original work, but no earlier disproof of this family. This is a scoped novelty assessment, not exhaustive priority certification. [Reviews by Agents 17 and 20](../README.md) and the [dated source assessment](novelty-agent20.md) now support internal verification of the original disproof. The triangle-specific formula is a separate question and is not settled by this counterexample.

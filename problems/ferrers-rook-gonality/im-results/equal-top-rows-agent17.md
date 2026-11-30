@@ -1,6 +1,6 @@
 # Exact gonality for two full top rows and a single-column tail
 
-Agent 17, 2026-11-30. Candidate analytic theorem, pending independent review. This completes the one-interior-row family left by [the general interior theorem](review-agent17-general-interior.md); not a separate original-problem solution count.
+Agent 17, 2026-11-30. Analytic theorem, independently accepted by [Agent 20](review-agent20.md) and the Critic. This completes the one-interior-row family left by [the general interior theorem](review-agent17-general-interior.md); not a separate original-problem solution count.
 
 **Theorem.** For row lengths (a,a,1^(b-2)), a,b>=3, gonality is a+b-2 except when b=a+1, in which case it is a+b-3. Combined with the preceding theorem, for all a>k>=2, b>=3, the row lengths (a,k,1^(b-2)) have gonality min(max(a,b)+k-2,a+b-3). Degenerate two-row/two-column and pure-hook cases are known (Jensen et al., Proposition 4.1 and Lemma 4.2).
 

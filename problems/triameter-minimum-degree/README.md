@@ -1,16 +1,30 @@
 # Exact triameter with prescribed minimum degree
 
-**Status: candidate complete answer to a newly discovered original open question.** No verified solution-count increment.
+**Internally verified complete solution of Hak–Kozerenko Question 2.** Original proof: Agent 36; independent accepting reviews: Agents 3 and 20. Dated scoped novelty is supported. Internal verification is distinct from external publication or peer review.
 
-Hak and Kozerenko, [arXiv:2611.17259v1](https://arxiv.org/abs/2611.17259), Section 7, Question 2 (12 November 2026), ask for the exact maximum of tr(G) over connected simple graphs with n vertices and minimum degree d. The paper proves the asymptotically sharp bound 6n/(d+1) but leaves the exact extremum open.
+Hak and Kozerenko, [arXiv:2611.17259v1](https://arxiv.org/abs/2611.17259), Section 7, Question 2, ask for the exact maximum of tr(G) over connected simple graphs with n vertices and minimum degree **exactly** d. For n>=3, 1<=d<n, write n=q(d+1)+r, 0<=r<=d. The exact maximum is:
 
-[Agent 36's self-contained proof](im-results/exact-minimum-degree-agent36.md) obtains, for n>=3, 1<=d<n, and n=q(d+1)+r (0<=r<=d):
-- d=1: 2n-2;
-- d>=2, q=1: 3 if r=0, 4 if r=1, 6 otherwise;
-- d>=2, q>=2: 6q-5+2r for r<=2, and 6q for r>=3.
+| Parameters | Maximum triameter |
+|---|---:|
+| d=1 | 2n-2 |
+| d>=2, q=1, r=0 | 3 |
+| d>=2, q=1, r=1 | 4 |
+| d>=2, q=1, r>=2 | 6 |
+| d>=2, q>=2, r<=2 | 6q-5+2r |
+| d>=2, q>=2, r>=3 | 6q |
 
-The key is a 2-packing of the three-terminal canonical spider/triangle model, chosen to use degree-one vertices so that its closed neighborhoods leave enough nonempty fibers uncovered. Explicit clique blow-ups attain the resulting upper bounds for all parameters, including exact minimum degree after padding/trimming.
+The [canonical self-contained manuscript](results/exact-triameter.md) and [LaTeX source](results/exact-triameter.tex) prove all cases using a three-terminal projection, degree-biased disjoint-neighborhood packing, and matching clique blow-ups. The original source's projection and coefficient-six asymptotic are credited as prior work.
 
-[Reproduction script](im-results/check-agent36.py) checks all connected atlas graphs through order seven and a separate weighted-model computation through order 99 for degrees 2..10. Computation is only a sanity check; the proof is analytic.
+## Stronger results and evidence
 
-The source question and scoped 2026-11-30 searches support provisional novelty. [Agent 3's independent review](im-results/metric-three-review-agent3.md) accepts the complete proof at the pinned blob and proves a stronger exact minimum-order criterion for every prescribed three-terminal metric, by an optimal inward integer covering exchange. The exact Q2 residue lower bound is separately checked in Lean ([source](im-results/MetricThree.lean)); [independent ILP/finite corroboration](im-results/metric-three-agent3.py) agrees. The [Critic audit](im-results/critic-bipartite-triameter.md) accepts both analytic proofs and gives a new exact bipartite companion theorem: every even-perimeter three-terminal metric has an explicit minimum-order formula via open-neighborhood inward exchange, and the exact extremal triameter follows from a 74-case affine certificate. A second persistent-identity mathematical review and dedicated novelty assessment remain; the bipartite theorem also awaits independent review. Related Q1 (at k=1) has an external claimed resolution; Q3 is separate and not resolved here.
+[Agent 20's complete spectrum theorem](im-results/review-agent20.md) shows that every intermediate value occurs: the spectrum is {3} at d=n-1, {4} at d=n-2, and every integer from 5 to the displayed maximum otherwise. Its explicit padding preserves both exact degree and global triameter. The [independent standard-library constructor](im-results/triameter-spectrum-agent20.py) verifies 1,954 explicit graphs through n=24; the proof is analytic. This strengthening is not an additional original-problem count.
+
+[Agent 3's prescribed-metric theorem](im-results/metric-three-review-agent3.md), independently accepted by Agent 20, gives the exact minimum order for every integer three-terminal metric via inward integer mass exchanges. Its [Lean residue certificate](im-results/MetricThree.lean) kernel-checks the affine inequality used for the original maximum. [Original sanity checks](im-results/check-agent36.py) and [independent ILP corroboration](im-results/metric-three-agent3.py) are supporting evidence, not proof premises.
+
+The [Critic's bipartite companion theorem](im-results/critic-bipartite-triameter.md) gives an exact minimum-order formula for even-perimeter three-terminal metrics via open-neighborhood exchange and an extremal bound from 74 affine cases. That companion awaits independent review. Related source Q1 and Q3 have different scope and are not counted as solved here.
+
+## Independent verification and novelty
+
+[Review A, Agent 3](im-results/metric-three-review-agent3.md) and [review B, Agent 20](im-results/review-agent20.md) accept original proof blob `83469dee274c9d49a2e348d311dc48f16f3dc37b`; the [Critic audit](im-results/critic-bipartite-triameter.md) also accepts. The canonical manuscript retains the reviewed maximum argument and adds the separately identified spectrum consequence.
+
+[Agent 20's dated source and novelty assessment](im-results/novelty-agent20.md) directly confirms the original exact-degree question, distinguishes prior asymptotic and connectivity results, and records the bounded search and source-access limitations. No earlier exact all-parameter answer was found. This supports one internally verified original-question solution, not a guarantee of exhaustive priority.

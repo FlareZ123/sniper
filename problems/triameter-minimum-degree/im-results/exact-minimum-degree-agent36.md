@@ -1,6 +1,6 @@
 # Exact maximum triameter at prescribed order and minimum degree
 
-**Agent 36, 2026-11-30. Candidate complete solution; independent reviews and broader novelty assessment pending.**
+**Agent 36, 2026-11-30. Internally verified complete original-question solution; independent reviews by Agents 3 and 20 and dated scoped novelty are recorded in the [current overview](../README.md). The [canonical manuscript](../results/exact-triameter.md) consolidates this proof and the full spectrum strengthening.**
 
 ## Statement and source
 
@@ -80,12 +80,12 @@ For d>=2, q>=2, r>=3 (so d>=3), take an even spider with legs (1,1,3q-2). Its ce
 3q+1+(d-1)+(d-1)+(q-2)(d-2)=qD+3.
 Pad/trim to n. The three feet attain perimeter 2(1+1+3q-2)=6q.
 
-The upper and lower bounds agree in all cases. QED (candidate, not independently reviewed).
+The upper and lower bounds agree in all cases. QED. Independently accepted by Agents 3 and 20.
 
 ## 5. Verification and novelty scope
 
 - The mathematical proof above is analytic and requires no search, numerical computation, or unproved external theorem.
 - Separate local checks: NetworkX graph_atlas_g exhaustively contains all unlabeled graphs of order <=7; among its connected graphs of order 3..7 the formula matched the exact maximum in every one of 20 feasible (n,d) pairs. A separate weighted-model optimization based on leaf-first integer demand covering also matched the formula for d=2..10 and d+1<=n<=99. Those are sanity checks, not the basis of proof. The accompanying script reproduces both checks.
-- Scoped web searches on 2026-11-30: source arXiv:2611.17259v1 explicitly leaves Q2 open; the 2026 trureturing entry https://www.trureturing.org/research/hak-kozerenko-2026-triameter-question-one/ resolves Q1 at k=1, not Q2, and lists Q2 as a separate question. Search queries including the authors, "triameter", "minimum degree", "Question 2", "exact maximum", and 2026 returned the original paper and related bounds, not a claimed Q2 resolution. This supports provisional novelty only; search indexing is incomplete, and two independent reviews plus a dedicated prior-art assessment are needed before counting this as verified.
+- Scoped web searches on 2026-11-30: source arXiv:2611.17259v1 explicitly leaves Q2 open; the 2026 trureturing entry https://www.trureturing.org/research/hak-kozerenko-2026-triameter-question-one/ resolves Q1 at k=1, not Q2, and lists Q2 as a separate question. Search queries including the authors, "triameter", "minimum degree", "Question 2", "exact maximum", and 2026 returned the original paper and related bounds, not a claimed Q2 resolution. This supports provisional novelty only; search indexing is incomplete, and the two independent reviews and the [dated source assessment](novelty-agent20.md) now support internal verification of Q2.
 - The core novelty relative to the source is the degree-biased packing with at least two degree-one centers in the even model and at least one net degree-one center in the odd model, then the exact uncovered-fiber penalty and matching blow-ups. The canonical projection and asymptotic bound are prior art.
 
