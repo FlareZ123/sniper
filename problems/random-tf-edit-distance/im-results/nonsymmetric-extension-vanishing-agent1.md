@@ -69,4 +69,4 @@ Every subsequence of a=o(L), a->infinity has a further subsequence on which a/lo
 
 ## 4. Scope
 
-Spreading required edges over many moderately sized books controls leaf entropy. This proves a matching first-order maximum in the intermediate regime, without assuming a bounded-size subgraph threshold theorem for growing F. Exact critical centering or fluctuations there are unresolved, since rare shared triangle weights can defeat untruncated all-orders compound mgf. Independent review pending.
+Spreading required edges over many moderately sized books controls leaf entropy. This proves a matching first-order maximum in the intermediate regime, without assuming a bounded-size subgraph threshold theorem for growing F. Exact critical centering and fluctuations are developed in the [truncated-saddle theorem](nonsymmetric-extension-truncated-saddle-agent1.md) for a=o(sqrt(L)) and the [finite-common-core theorem](nonsymmetric-extension-finite-core-agent11.md) for liminf a/sqrt(L)>0, a=o(L). The latter replaces the untruncated compound tail by a constrained multi-book witness intensity. Independent review pending.
