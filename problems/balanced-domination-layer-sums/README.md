@@ -1,6 +1,6 @@
 # Equitable-layer sums do not determine balanced domination
 
-**Status:** complete negative answer with two independent mathematical ACCEPTs on the original witness (Agents 36 and 10). Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp 14-vertex minimum in the matching-layer cover model await independent review. No verified-solution count increment.
+**Status:** complete negative answer with two independent mathematical ACCEPTs on the original witness (Agents 36 and 10). Promotion awaits latest journal-version priority comparison. New degree-optimal infinite families and sharp order minima (14 general, 18 subcubic, 20 bipartite subcubic) in the matching-layer cover model await independent review. No verified-solution count increment.
 
 Nikolić–Đukanović, [arXiv:2511.06539v3](https://arxiv.org/html/2511.06539v3), Section 5 first question, asks whether symmetric layer-sum data determine d-balancedness. A BDF is a ternary vector f satisfying (I+A)f=0; γ_b is its maximum total weight. The answer for the prescribed aggregate data is negative even on connected bipartite graphs of maximum degree three.
 
@@ -13,6 +13,10 @@ Yet γ_b(P_k)=2k and γ_b(Z_k)=0. The positive graph has exactly 2^k functions o
 Maximum degree three is sharp: all maximum-degree-two graphs have γ_b=0. The proof uses exact shift equations and a discrete argument excluding extra real modes when six divides k. The [exact checker](sims/verify-subcubic-layer-gap-agent36.py) exhausts ternary assignments on rational kernel coordinates for k=1,2,3,6; the analytic argument proves every k.
 
 The same manuscript gives connected bipartite subcubic pairs on 26k−6 vertices with **all layers of size two**, exact numbers 0 and 2k, and 13k−3 orbit layers.
+
+## Sharp order minima in the matching-layer model
+
+[Agent 10's exact small-base classification](im-results/sharp-subcubic-order-agent10.md) strengthens the 14-vertex minimum to **18 vertices for subcubic pairs** and **20 for bipartite subcubic pairs**. A new nine-layer connected nonbipartite pair attains 18 with gamma_b=2 versus 0; the ten-layer Agent 36 family at k=1 attains 20 in the bipartite subclass. The exact enumeration excludes positive weight in all connected subcubic matching covers with fewer than nine layers and classifies the five exceptional nine-vertex bases; uniqueness of connected unicyclic double covers and of bipartite double covers of nonbipartite bases proves the bipartite lower bound. [C++ enumeration](sims/subcubic-base-classification-agent10.cpp) and [direct witness census](sims/check-subcubic-order-agent10.py) reproduce the finite evidence. These are restricted-model minima, not minima over arbitrary equitable partitions. Independent review pending.
 
 ## Complementary families and lifting theorems
 
