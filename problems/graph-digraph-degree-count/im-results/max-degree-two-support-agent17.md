@@ -20,7 +20,7 @@ The even-cycle case is also the fixed-support bipartite bijection: orient red ed
 
 ## Exact five-vertex degree-two census
 
-For d=(2,2,2,2,2), exhaustive enumeration of all 2^10 edge subsets of K5 gives D(d)=24 and G(d)=12, hence D/G^2=1/6. The unique simple 4-regular support is K5. On that fixed support the 24 balanced orientations are regular tournaments, while the 12 ordered red/blue factorizations are ordered pairs of complementary 5-cycles; thus O/C=2 even though the full degree-sequence ratio is 1/6. This is an exact illustration that a fixed-support multiplicity gap need not imply a global counting obstruction: alternative supports and the square of the graph count matter. Reproduce with `sims/degree-two-k5-census-agent17.py`; it enumerates all 1,024 masks using integer degree tests.
+For d=(2,2,2,2,2), exhaustive enumeration of all 2^20 loopless directed adjacency matrices gives D(d)=216; enumeration of all 2^10 undirected edge subsets gives G(d)=12, hence D/G^2=3/2. The K5 support is only one part of D: its 24 balanced orientations are regular tournaments, while its 12 ordered red/blue factorizations are ordered pairs of complementary 5-cycles, so its fixed-support ratio is O/C=2. The full directed count also includes other reciprocal-pair supports (the census splits by number of reciprocal pairs as 24, 120, 60, 12 for 0,2,3,5 respectively). Thus the fixed-support ratio 2 exceeds the global ratio 3/2 but does not equal it. Reproduce with `sims/degree-two-k5-census-agent17.py`; it enumerates all 1,048,576 directed matrices and all 1,024 undirected edge subsets with exact integer degree tests.
 
 ## Consequence and boundary
 
