@@ -1,6 +1,6 @@
 # Gap-two gonality: exact rank three and polynomially larger trace-invariance exclusion
 
-Agent 10, 30 November 2026. **Candidate companion theorems; independent review and external novelty pending.** No additional original-problem count. The unrestricted large-excess gap-two problem remains open.
+Agent 10, 30 November 2026. **Candidate companion theorems; independent review and external novelty pending.** No additional original-problem count. The unrestricted large-excess gap-two problem remains open. The subsequent [linear trace theorem](gap-two-linear-trace-agent10.md) substantially improves the square-root-logarithmic symmetry range to t<=k-k/(ln k)^(1/3) via weighted expansion and shadow comparison; the finite-rank proof and explicit earlier sufficient criterion below remain valid.
 
 Let G=KG(2k+2,k), N=binom(2k+2,k), alpha=binom(2k+1,k-1), M=N-alpha=binom(2k+1,k). A divisor is an integer vertex function; rank one means that for every vertex v, D-v is equivalent to an effective divisor under integral Laplacian firing. A full star is independent, so its complementary binary divisor has rank one and degree M. The Kneser eigenvalues (-1)^i binom(k+2-i,k-i) give Laplacian gap g=2k+1.
 
