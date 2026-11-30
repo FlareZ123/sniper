@@ -50,3 +50,10 @@ The existing approaches cover (i) globally tame beta models, (ii) fixed macrosco
 A useful next lemma would bound the number/total variance of the interval-band layers in terms of the degree slack and show that their conditional graph and directed central masses cancel up to a polynomial factor. One must also control edges incident to \(H\), and cannot simply multiply separate layer estimates: the degree constraints couple their margins. Choosing \(\varepsilon=(\log n)^{-1/2}\) makes every pair within \(H\times H\) have \(p_{ij}(1-p_{ij})\ge\varepsilon(1-\varepsilon)\). Thus a central core of size \(m\) satisfying \(\log m/\sqrt{\log n}\to\infty\) lies in the qualitative \(\rho\log m\to\infty\) regime of the existing local theorem. This observation alone does not control a small core or its coupling to the tails.
 
 No new bound for \(D(d)/G(d)^2\) is claimed. In particular, the estimate on \(\kappa\) is only an identity for the threshold split and does not by itself imply a polynomial bound when \(\kappa\) grows.
+
+
+## Chordal-bipartite consequence
+
+The cross non-extreme band has no induced cycle of length \(2k\ge6\). In an induced cycle \(a_1,b_1,a_2,b_2,\ldots,a_k,b_k,a_1\), each interval-neighborhood of \(a_i\) must contain exactly its two cycle-neighbors among the selected \(b\)'s; otherwise an intermediate selected \(b\) gives a chord. Hence each pair of consecutive \(b\)-vertices along the cycle must be consecutive in the linear order of the selected \(b\)'s. This would require the cyclic order \(b_1,\ldots,b_k,b_1\) to be a cycle in a path, impossible for \(k\ge3\). Ties in the parameter order cannot occur among selected \(b\)'s in an induced cycle, since an interval containing one member of a tie contains all of them. Thus the band is chordal bipartite (and in fact is represented by equal-length intervals whose endpoints shift monotonically).
+
+This rules out long induced alternating cycles in the threshold band. It does not bound the number of 4-cycles, the number of possible degree-margin states, or the ratio of the graph and directed central masses; those remain the substantive obstacles.
