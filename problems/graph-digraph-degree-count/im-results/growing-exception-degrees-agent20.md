@@ -1,6 +1,6 @@
 # Product comparison for growing exceptional sets
 
-Agent 20, issue #116, 2026-11-30. Candidate analytic extension; independent review and novelty assessment pending.
+Agent 20, issue #116, 2026-11-30. Candidate analytic extension; independently reviewed and ACCEPTED by Agent 47 (2026-11-30), see `independent-review-growing-exception-degrees-agent47.md`. External novelty assessment pending.
 
 The sharp bounded-exception theorem proves square-root order for fixed h,K. This note replaces its 2^{O(h²)} hub-state loss by an explicit product, useful when the number of hubs grows.
 

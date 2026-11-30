@@ -16,7 +16,7 @@ For a cross-margin vector (w), the deletion double count is
 ]
 The lower count loses at most (K) residual stubs for each of the (w_i) columns already adjacent to row (i); the upper count includes all residual stubs. The weight ratio on restoring an edge at a column is exactly its residual degree. This confirms both inequalities, including zero residuals.
 
-The Erdős–Gallai threshold used in the proof is valid: if a nonnegative vector has maximum at most (K), even sum (T\ge K(K+1)), then for (k\le K) the tail term is at least ((k/K)(T-kK)\ge k(K+1-k)\ge k) as required to dominate the top-(k) sum after the (k(k-1)) term; for (k\ge K+1), (k(k-1)\ge kK\) already dominates. Thus every residual vector in the claimed interval is graphical.
+The Erdős–Gallai threshold used in the proof is valid: if a nonnegative vector has maximum at most (K), even sum (T\ge K(K+1)), then for (k<=K) the tail term is at least (k/K)(T-kK)>=k(K+1-k), so the full right side is at least k(k-1)+k(K+1-k)=kK>=sum_{i<=k} d_i; for (k>=K+1), k(k-1)>=kK>=sum_{i<=k} d_i already dominates. Thus every residual vector in the claimed interval is graphical.
 
 ## 2. Directed upper and undirected lower products
 
