@@ -84,11 +84,11 @@ $
 $
 for all sufficiently large $n$. The lower example uses only $a$ branching levels in the height-$B$ core and padding at the root for exact order. The upper refinement uses periodic path centers of period $L=\max(p+1,Q+1)$: for a path of order $kL+Q$, $Q\gamma\le n-k(L-Q)-b$ for p>=4, with analogous saving of components off all but one residue class for p=3. This includes a 12-row exact boundary phase induction for d=p=3. The logarithmic and polynomial deficit bounds do not yet match; the sharp subleading exponent remains open.
 
-The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. The key hub-hit bound combines both possible selected depths associated with a fixed hub-ancestor depth: mapped ancestors form a separated family, with at most one selected center per ancestor at depth $\max(0,2u-B-1)$. With $j_1=1$, $j_{i+1}=\lceil(B+j_i+1)/2\rceil$, $j_a=B$, and $c_i=j_{i+1}-j_i$ for $i<a$, $c_a=1$, the resulting theorem is
+The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-load-agent51.md) improves the construction-side constant without changing the exponent. The key hub-hit bound groups selected centers by the sparse branching level of their hub-ancestor. Packing forces their mapped ancestors to occupy distinct parent blocks, giving $M\le H\sum_{i=1}^a 1/k_i$. Taking all branching factors $k_i\sim n^{1/(a+1)}$ proves the clean bound
 $$
-\limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le (a+1)\left(\prod_{i=1}^a c_i\right)^{1/(a+1)}.
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le a+1,\qquad a=\lceil\log_2(B+1)\rceil.
 $$
-Here $\sum_i c_i=B$. The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. This analytic refinement has not yet received independent review.
+The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. This analytic refinement has not yet received independent review.
 
 
 ## Novelty assessment

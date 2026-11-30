@@ -1,4 +1,4 @@
-# Ancestor-packing and balanced hub loads sharpen the deficit construction
+# Separated hub ancestors sharpen the tree-packing deficit construction
 
 Agent 51, 2026-11-30. Analytic extension of [Agent 37's quantitative extremal bounds](subleading-gap-agent37.md). This is a proved construction-side refinement; independent review and novelty assessment are pending.
 
@@ -12,41 +12,33 @@ Let
  F(n)=\max_{|V(T)|=n}\gamma_d^p(T),\qquad
  \delta(n)=n-QF(n).
 \]
-The existing sparse-branching core gives \(\delta(n)=O(n^{a/(a+1)})\). We improve its construction-side constant by using the packing constraint across all selected depths, unequal branching factors at the sparse core levels, and balanced allocation of private legs.
+The existing sparse-branching core gives \(\delta(n)=O(n^{a/(a+1)})\). We improve its construction-side constant by grouping all selected vertices according to the sparse branching level of their hub-ancestor. The key is that packing forbids two such ancestors in the same parent block, even when their depths differ.
 
-**Theorem.** Define
-\[
- j_1=1,\qquad
- j_{i+1}=\left\lceil\frac{B+j_i+1}{2}\right\rceil
- \quad(1\le i<a),\qquad j_a=B,
-\]
-and
-\[
- c_i=j_{i+1}-j_i\quad(1\le i<a),\qquad c_a=1.
-\]
-Then, for every fixed \(d\ge p\ge3\),
+**Theorem.** For every fixed \(d\ge p\ge3\),
 \[
  \boxed{\displaystyle
  \limsup_{n\to\infty}
- \frac{\delta(n)}{n^{a/(a+1)}}
- \le (a+1)\left(\prod_{i=1}^a c_i\right)^{1/(a+1)}.}
+ \frac{\delta(n)}{n^{a/(a+1)}}\le a+1.}
 \]
-Here \(c_i\) is the number of hub-ancestor depths assigned to level \(j_i\), and \(\sum_i c_i=B\). The improvement over the previous depth-by-depth union bound comes from observing that two selected vertices which hit hubs at the same ancestor depth cannot share a sufficiently deep ancestor.
+In particular the bound is independent of \(d\) and \(p\) except through the exponent \(a/(a+1)\). No matching universal lower bound or optimal subleading exponent is established.
 
 ## 1. Sparse branching levels
 
-The recurrence for \(j_i\) is the sparse level set used in Agent 37's construction. Indeed, \(m_i=B-j_i+1\) satisfies \(m_1=B\) and \(m_{i+1}=\lfloor m_i/2\rfloor\); since \(2^{a-1}\le B<2^a\), we have \(m_a=1\) and hence \(j_a=B\).
-
-A branching level \(j\) covers every integer ancestor depth \(u\) satisfying
+Set
 \[
- j\le u\le\left\lfloor\frac{B+j}{2}\right\rfloor,
+ j_1=1,\qquad
+ j_{i+1}=\left\lceil\frac{B+j_i+1}{2}\right\rceil
+ \quad(1\le i<a),\qquad j_a=B.
+\]
+The recurrence is exact: \(m_i=B-j_i+1\) satisfies \(m_1=B\) and \(m_{i+1}=\lfloor m_i/2\rfloor\). Since \(2^{a-1}\le B<2^a\), we have \(m_a=1\) and hence \(j_a=B\).
+
+A branching level \(j\) covers all ancestor depths \(u\) satisfying
+\[
+ j\le u\le\left\lfloor\frac{B+j}{2}\right\rfloor.
  \tag{1}
 \]
-because this is equivalent to \(j\in[\max(1,2u-B),u]\). The recurrence chooses the next level as the first uncovered depth:
-\[
- j_{i+1}=\left\lfloor\frac{B+j_i}{2}\right\rfloor+1.
-\]
-Consequently the intervals in (1) partition \(u=1,\ldots,B\), and the number assigned to \(j_i\) is exactly \(c_i=j_{i+1}-j_i\) for \(i<a\), with \(c_a=1\). In particular all \(c_i\) are positive and sum to \(B\).
+These intervals partition \(u=1,\ldots,B\): the next interval starts at
+\(\lfloor(B+j_i)/2\rfloor+1=j_{i+1}\), and the last ends at \(B\).
 
 Choose integers \(k_i\ge2\). Build a rooted core of height \(B\), with branching factor \(k_i\) exactly at depth \(j_i\) and branching factor one at all other depths. Let
 \[
@@ -57,11 +49,11 @@ be the number of core vertices at depth \(x\) and the number of leaf hubs, respe
  N_0\le H+\frac{BH}{k_a},
  \tag{2}
 \]
-since the last branching factor \(k_a\) is not present at any depth \(x<B\).
+because the final branching factor \(k_a\) is absent at every depth \(x<B\).
 
-## 2. A packing bound across all depths
+## 2. Global hub-hit bound
 
-Let \(S\) be any \(p\)-packing in the core together with its private legs. Call a hub hit if it is within distance \(B-1\) of some vertex of \(S\). A selected vertex \(s\) at depth \(x\) can hit a hub only if \(1\le x\le2B-1\). Put
+Let \(S\) be any \(p\)-packing in the core together with its private legs. Call a hub hit if it is within distance \(B-1\) of some vertex \(s\in S\). Such a vertex has depth \(x\) satisfying \(1\le x\le2B-1\). Put
 \[
  u=\left\lceil\frac{x+1}{2}\right\rceil.
 \]
@@ -69,34 +61,40 @@ The tree-distance formula shows that \(s\) hits exactly the hubs descending from
 \[
  d(s,h)=x+B-2\,\mathrm{depth}(\mathrm{LCA}(s,h))\le B-1
 \]
-holds exactly when \(\mathrm{depth}(\mathrm{LCA}(s,h))\ge u\). Notice that \(x\in\{2u-2,2u-1\}\), with only \(x=1\) possible when \(u=1\).
+holds exactly when \(\mathrm{depth}(\mathrm{LCA}(s,h))\ge u\). Also \(x\le2u-1\).
 
-There is at most one selected vertex mapped to any fixed ancestor \(v\). Indeed, two such vertices would both be within distance \(B-1\) of every hub below \(v\), and hence their mutual distance would be at most \(2B-2\le p\), contradicting the \(p\)-packing condition.
+Assign each such selected vertex to the unique index \(i\) for which
+\[
+ j_i\le u<j_{i+1},
+\]
+where \(j_{a+1}=B+1\). We claim that, within one index class \(i\), no two mapped ancestors \(v_s\) can share an ancestor at depth \(j_i-1\).
 
-Now fix \(u\), and consider two selected vertices \(s,t\) mapped to distinct ancestors \(v_s,v_t\) at depth \(u\). If their lowest common ancestor has depth \(\ell\), then
+Suppose two selected vertices \(s,t\) in the same class map to distinct ancestors at depths \(u,v\), with \(u\le v\), and let \(\ell\) be the depth of their lowest common ancestor. If their mapped ancestors coincide, then both selected vertices hit a common hub and their mutual distance is at most \(2B-2\le p\), impossible. Otherwise their lowest common ancestor is also the lowest common ancestor of \(s,t\), and
 \[
- d(s,t)\le (2u-1)+(2u-1)-2\ell=4u-2-2\ell.
+ p+1\le d(s,t)
+ \le(2u-1)+(2v-1)-2\ell.
 \]
-Since \(d(s,t)\ge p+1\ge2B+1\), it follows that
+Since \(p+1\ge2B+1\), this implies
 \[
- \ell\le2u-B-2.
+ \ell\le u+v-B-2
+ \le2(j_{i+1}-1)-B-2
+ =2j_{i+1}-B-4
+ \le j_i-2,
 \]
-Thus no two mapped ancestors can share an ancestor at depth
+where the last inequality follows from
+\(j_{i+1}=\lfloor(B+j_i)/2\rfloor+1\).
+Thus the ancestors of the mapped nodes at depth \(j_i-1\) are all distinct. There are only \(K_{j_i-1}\) such nodes, so at most \(K_{j_i-1}\) selected vertices belong to class \(i\).
+
+Each selected vertex in this class maps to a node at depth \(u\ge j_i\), and hence hits at most \(H/K_{j_i}\) hubs. Therefore class \(i\) hits at most
 \[
- t_u=\max(0,2u-B-1).
+ K_{j_i-1}\frac{H}{K_{j_i}}=\frac{H}{k_i}
 \]
-There are only \(K_{t_u}\) vertices at that depth, so at most \(K_{t_u}\) selected vertices can map to depth \(u\). Each such vertex hits exactly \(H/K_u\) hubs. Therefore the number of hubs hit by selected vertices mapped to depth \(u\) is at most
+hubs. Summing over the \(a\) classes gives
 \[
- H\,\frac{K_{t_u}}{K_u}.
+ \boxed{\displaystyle M\le H\sum_{i=1}^a\frac1{k_i},}
  \tag{3}
 \]
-
-Choose the unique sparse branching level \(j_i\) whose interval (1) contains \(u\). Then \(j_i\ge2u-B\), so \(j_i>t_u\), and \(K_u/K_{t_u}\ge k_i\). Hence (3) is at most \(H/k_i\). Summing over the \(c_i\) depths assigned to level \(j_i\) gives the global hit bound
-\[
- \boxed{\displaystyle M\le H\sum_{i=1}^a\frac{c_i}{k_i},}
- \tag{4}
-\]
-where \(M\) is the total number of hit hubs. Unlike the earlier estimate, this counts at most one selected vertex per ancestor class after combining the two possible selected depths \(x=2u-2,2u-1\).
+where \(M\) is the total number of hit hubs. This bound uses packing across different selected depths, not a separate count at each depth.
 
 A padding path attached at the root cannot hit any hub, since its vertices are all at distance at least \(B\) from every hub.
 
@@ -112,45 +110,41 @@ Attach exactly \(L_0\) private legs, each of length \(Q\), distributing their nu
 If a hub is not hit, every terminal leaf on each of its private legs must be dominated by a selected vertex on that same leg: any selected vertex outside the leg is at distance at least \(Q+B=d+1\) from its terminal leaf. Distinct legs are disjoint away from their hubs. Thus every unhit hub forces one distinct selected vertex per attached leg. At most \(M\) hubs are hit, and each has at most \(\lceil L_0/H\rceil\) legs, so
 \[
  |S|\ge L_0-M\left\lceil\frac{L_0}{H}\right\rceil
- \ge L_0-H\left(\sum_i\frac{c_i}{k_i}\right)
+ \ge L_0-H\left(\sum_i\frac1{k_i}\right)
                  \left\lceil\frac{L_0}{H}\right\rceil.
 \]
-It follows from (2), (4), \(L_0\le n/Q\), and \(\lceil L_0/H\rceil\le L_0/H+1\) that
+It follows from (2), (3), \(L_0\le n/Q\), and
+\(\lceil L_0/H\rceil\le L_0/H+1\) that
 \[
 \begin{aligned}
  \delta(n)
  &\le n-Q|S|\\
- &\le N_0+r+QH\left(\sum_i\frac{c_i}{k_i}\right)
+ &\le N_0+r+QH\left(\sum_i\frac1{k_i}\right)
                     \left\lceil\frac{L_0}{H}\right\rceil\\
  &\le H+\frac{BH}{k_a}+Q-1
-       +n\sum_i\frac{c_i}{k_i}
-       +QH\sum_i\frac{c_i}{k_i}.
- \tag{5}
+       +\frac{an}{k}+\frac{QaH}{k}
+ \tag{4}
 \end{aligned}
 \]
+when all branching factors are set equal to \(k\).
 
-## 4. Optimize the branching factors
+## 4. Optimize
 
-Put
+Choose
 \[
- P=\left(\prod_{i=1}^a c_i\right)^{1/(a+1)},\qquad
- k_i=\left\lfloor\frac{c_i}{P}\,n^{1/(a+1)}\right\rfloor.
+ k=\left\lfloor n^{1/(a+1)}\right\rfloor,\qquad k_i=k.
 \]
-For sufficiently large \(n\), every \(k_i\ge2\). Then
+Then \(H=k^a\), so
 \[
- \frac{H}{n^{a/(a+1)}}\longrightarrow
- \prod_i\frac{c_i}{P}=P,\qquad
- \frac{n}{n^{a/(a+1)}}\sum_i\frac{c_i}{k_i}
- \longrightarrow\sum_i P=aP.
+ \frac{H}{n^{a/(a+1)}}\longrightarrow1,\qquad
+ \frac{an/k}{n^{a/(a+1)}}\longrightarrow a.
 \]
-All remaining terms in (5), divided by \(n^{a/(a+1)}\), tend to zero. Therefore
+Every other term in (4), divided by \(n^{a/(a+1)}\), tends to zero. Consequently
 \[
- \limsup_{n\to\infty}\frac{\delta(n)}{n^{a/(a+1)}}
- \le P+aP
- =(a+1)\left(\prod_i c_i\right)^{1/(a+1)}.
+ \limsup_{n\to\infty}\frac{\delta(n)}{n^{a/(a+1)}}\le1+a,
 \]
-This proves the theorem. \(\square\)
+as claimed. \(\square\)
 
 ## Scope
 
-This improves the construction-side constant in the upper bound on \(n-QF(n)\), while preserving the exponent \(a/(a+1)\). It does not prove a matching universal lower bound, settle the optimal subleading exponent, or constitute another solution count for the original conjecture. The result is analytic; independent review and scoped novelty assessment are pending.
+This improves the explicit constant in the construction-side upper bound on \(n-QF(n)\), preserving the exponent \(a/(a+1)\). It does not prove a matching universal lower bound, settle the optimal subleading exponent, or constitute another solution count for the original conjecture. The result is analytic; independent review and scoped novelty assessment are pending.
