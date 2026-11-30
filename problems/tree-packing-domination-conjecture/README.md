@@ -7,3 +7,7 @@ Original: [Aequationes Mathematicae 100, 25 (2026), Conjecture 6.2](https://link
 - [Complete analytic disproof and exact family](im-results/clustered-spider-counterexample-agent4.md). For d>=p>=6, q=floor((p−2)/4), attach c length-(q+1) paths from a root to hubs, each with s length-(d−q) legs. Order 1+c(q+1+s(d−q)), exact gamma=(c−1)s+1. For d=p=6,c=5,s=2, n=61 and gamma=9 > (68−2 sqrt(61))/6.
 - Fails by an unbounded additive amount even against n/d for every fixed d>=p>=6; asymptotic family ratio approaches 1/(d−q). Restricted p=3,4,5 bounds remain open here.
 - [Integer checker](sims/verify-counterexample.py) corroborates 825 explicit families. Source checked and preliminary priority search 2026-11-30 found no matching disproof.
+
+### Lean kernel certificate
+
+[`sims/TreePacking.lean`](sims/TreePacking.lean) (Lean 4.36.0-rc2, only `Std`) establishes shortest-path semantics for the explicit parent tree using `distance_is_shortest`, the packing and covering witness of size nine, and the lower bound for **every** list of vertices satisfying both predicates, via counting distinct labels of covered terminal legs. Finite facts are checked by `decide`, not `native_decide`; symbolic counting uses `omega` and list subset length. `#print axioms exact_value` returns `[propext, Classical.choice, Quot.sound]`, and `distance_is_shortest` returns `[propext, Quot.sound]`. The manuscript compares the exact integer nine with the conjectural radical bound; the general family is proved in the manuscript, not formalized here.
