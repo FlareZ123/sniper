@@ -59,6 +59,39 @@ if len(sys.argv)>5:
   assert L>0
   if len(loss)>=L:
    C=total(loss,L);add(-C[L-1])
+# Optional additional constraints: project away two nearby letters at once.
+if len(sys.argv)>6:
+ from collections import defaultdict
+ lower2=int(sys.argv[6])
+ gap=int(sys.argv[7]) if len(sys.argv)>7 else 1
+ for j in range(1,n):
+  for h in range(j+1,min(n,j+gap)+1):
+   deleted={j,h}
+   cut=[p-sum(x<=p for x in deleted) for p in range(n+1)]
+   groups=defaultdict(list)
+   const=0;loss=[]
+   for e in E:
+    p,k,q=e
+    if k in deleted:
+     if e in M:const+=1
+     else:loss.append(opt[e])
+    else:
+     groups[(cut[p],cut[k],cut[q])].append(e)
+   for es in groups.values():
+    if len(es)<2:continue
+    mandatory=sum(e in M for e in es)
+    xs=[opt[e] for e in es if e not in M]
+    if mandatory:
+     const+=mandatory-1;loss.extend(xs)
+    else:
+     for i,x in enumerate(xs[1:],1):
+      y=new()
+      for v in xs[:i]:add(-x,-v,y)
+      loss.append(y)
+   L=K-lower2-const+1
+   if L<=0:add()
+   elif len(loss)>=L:
+    C=total(loss,L);add(-C[L-1])
 print('optional',len(opt),'mandatory',len(M),'segments',count,'vars',nv,'clauses',len(clauses),file=sys.stderr)
 with open(out+'.cnf','w') as f:
  print('p cnf',nv,len(clauses),file=f)
