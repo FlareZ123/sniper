@@ -104,7 +104,7 @@ The identities above imply
 \[
 \max(1,k_i)\le\max\{1,\min(d_i,n-1-d_i)\}.
 \]
-Summing over \(R,S\) gives the claimed comparison for repaired digraphs with factor \(P(d)\); multiplying by the parity-repair fiber bound proves (A).
+For each fixed \(R,S\), the red/blue colorings are ordered pairs of graph realizations whose intersection is \(R\) and symmetric difference is \(S\). Conversely every ordered pair of graph realizations has this unique \((R,S)\), so \(\sum_{R,S}N_{\rm col}(S)=G(d)^2\). Summing the orientation inequality over \(R,S\) gives \(D_{\rm good}(d)\le P(d)G(d)^2\); multiplying by the parity-repair fiber bound proves (A).
 
 ### 1.5. Consequence \(C=2/3\)
 
