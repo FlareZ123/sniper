@@ -49,3 +49,27 @@ To verify, at each k<=d-1 the argument is d-k+(t-k)(r-1)>=0. Expand F_2(x)=x(x+1
 If max a_i < d b/(d-1) (d>=2), every point of total degree <d is included. On the degree-d shell, put beta=(alpha_2,...,alpha_d), alpha_1=d-|beta|, and c_i=a_(i+1)-a_1. The shell inequality is c·beta<=sum c, with |beta|<=d. For distinct lightest weight, all c_i>0. If the dimension-(d-1) lexicographic lower theorem has a degree cutoff d (as the exact d=5,6,7 certificates do), the shell contributes at least U_(d-1). For equal lightest weights, approximate by distinct sorted weights; the finite closed count cannot decrease on taking the limit. Thus the lex lower bound holds in the near-equal region for dimensions through 8 (d<=5 by the earlier exact cases; d=6,7,8 by the cutoff theorems). This does not claim that missing lower-degree points always have higher-degree compensators, which is false.
 
 The imbalance bound and near-equal argument rule out two complementary regions. The intermediate regime and the all-dimensional lex formula remain open. No original verified-problem count increment. Independent review and source priority pending.
+
+
+## Explicit dimension-eight reduction to a middle cone
+
+For d=8, the exact d=7 certificate with cutoff degree 8 proves that whenever 7 a_max <= A=sum_i a_i, the count is >= B_8+U_7=6435+2354=8789: all degrees <=7 are counted and the degree-8 shell supplies U_7 via the preceding argument. This includes equality at 7 a_max=A, because the count is closed.
+
+For sorted positive weights let L_s=sum_{i<=s} a_i and r=s(A-L_s)/((8-s)L_s), the ratio of the heavier block mean to the lighter block mean. The block-slicing bound above is a convex function G_s(r), with G_s(1)=6435. The following exact rational evaluations all exceed 8789:
+
+| s | r_s | G_s(r_s) |
+|---:|---:|---:|
+|1|179/100|880737/100|
+|2|169/100|88238007/10000|
+|3|163/100|1768336251/200000|
+|4|81/50|5514333549/625000|
+|5|83/50|55233635399937/6250000000|
+|6|44/25|10740687006786/1220703125|
+|7|52/25|53723292243192/6103515625|
+
+Each is obtained by the finite rational sum defining G_s. Convexity, G_s(1)<8789 and r_s>1 imply that G_s(r)>=G_s(r_s) whenever r>=r_s. Therefore a counterexample to M_8=8789 must satisfy the eight strict linear inequalities
+
+    7 a_8 > A,
+    100 s (A-L_s) < R_s (8-s)L_s   (s=1,...,7),
+
+where (R_1,...,R_7)=(179,169,163,162,166,176,208). This is an exact analytic exclusion of the complementary regions, not a sampling assertion. In gap coordinates a_i=sum_{j<=i} delta_j these inequalities cut the positive orthant to a smaller polyhedral cone; its closure is a valid domain for any finite arrangement proof of the remaining lower bound. Pair-incompatibility certificates can be strengthened by checking g_i+lambda g_j<=0 on all its extreme rays instead of coordinatewise over the full orthant. The residual cone and the general d=8 equality remain unresolved.
