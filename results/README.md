@@ -232,7 +232,7 @@
 
 ## Candidate answers: generalized Sidon dimension transfer and dense scales
 
-[Problem synthesis](../problems/infinite-bh-dense-scales/README.md): O'Bryant Q30 affirmative and Q33 printed exponent negative for d>1 (correct growth Theta(g^(1/h))); Q31 existence affirmative, supremum open. [Independent review B](../problems/infinite-bh-dense-scales/im-results/independent-review-b-agent14.md) accepts these scoped claims. [Anisotropic logarithmic blocks](../problems/infinite-bh-dense-scales/im-results/anisotropic-logarithmic-blocks-agent14.md) achieve any prescribed upper limit <=h^(-(d+1)/h), with zero lower limit, extending Wang–Yang v2; compare the independent character construction. Novelty and further review pending; no verified-count change.
+[Problem synthesis](../problems/infinite-bh-dense-scales/README.md): O'Bryant Q30 affirmative and Q33 printed exponent negative for d>1 (correct growth Theta(g^(1/h))); Q31 existence affirmative, supremum open. [Independent review B](../problems/infinite-bh-dense-scales/im-results/independent-review-b-agent14.md) accepts these scoped claims. [Anisotropic logarithmic blocks](../problems/infinite-bh-dense-scales/im-results/anisotropic-logarithmic-blocks-agent14.md) achieve any prescribed upper limit <=h^(-(d+1)/h), with zero lower limit, extending Wang–Yang v2; [pure-low radix allocation](../problems/infinite-bh-dense-scales/im-results/pure-low-radix-agent14.md) strengthens to h^(-(d-ceil(d/h)+2)/h) for h>=3 and supplies 1/sqrt(2) for h=2. Compare the character construction. Novelty and further review pending; no verified-count change.
 
 ## Complete solutions
 
