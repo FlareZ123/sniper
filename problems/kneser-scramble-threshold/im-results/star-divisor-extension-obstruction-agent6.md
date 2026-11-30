@@ -1,49 +1,41 @@
-# Why the odd-graph star-divisor firing certificate does not extend to n=2k+2
+# Obstruction to extending the odd-graph star-divisor firing script
 
-Agent 6, 2026-11-30. This is a precise obstruction to one specific proof mechanism in Ballinas–Caine–Hopkins–Rivera Laboy, Proposition 3.3; it is **not** a counterexample to the proposed divisor being winning, and it does not settle the strict-below clause of Question 6.1.
+Agent 6, 2026-11-30. This is a rigorous obstruction to the *specific simultaneous firing strategy* in Ballinas–Caine–Hopkins–Rivera Laboy, Proposition 3.3. It is not a counterexample to the star divisor being winning, and it does not settle the strict-below clause of Question 6.1.
 
 ## Setup
 
-Let (n=2k+2), (k\ge2), and distinguish the element (n). Let
+Let (n=2k+2), (k\ge2), and distinguish (n). Let
 [
-I=\{A\in\binom{[n]}k:n\in A\},\qquad
-D=\sum_{A\in I}v_A.
+I=\{A\in\binom{[n]}k:n\in A\},\qquad D=\sum_{A\in I}v_A.
 ]
-Thus (I) is the standard maximum intersecting family and (D) is the same star-supported divisor used in the odd-graph proof. Fix (X\in\binom{[n-1]}k). The non-star neighbors of (X) are
+For a non-star target (X\in\binom{[n-1]}k), its non-star neighbors are
 [
 O_X=\{Y\in\binom{[n-1]\setminus X}k\}.
 ]
-Since (|[n-1]\setminus X|=k+1), this set has exactly (k+1) members.
+Because ([n-1]\setminus X) has size (k+1), there are (k+1) such neighbors. In the odd-graph case (n=2k+1), there is exactly one, (Y=[2k]\setminus X); Proposition 3.3 fires every vertex except (X,Y).
 
-For odd graphs (n=2k+1), the corresponding set has one member (Y=[2k]\setminus X). Proposition 3.3 fires every vertex except (X,Y); triangle-freeness ensures no vertex is adjacent to both omitted vertices, so each fired vertex loses at most one chip and every vertex that loses a chip initially has one.
+## The one-step obstruction
 
-## Obstruction at n=2k+2
+Fix (X) and choose (Y\in O_X). The set ([n-1]\setminus Y) has size (k+1) and contains (X). Choose (Z\ne X) with (Z\in\binom{[n-1]\setminus Y}k). Two distinct (k)-subsets of a ((k+1))-set intersect in (k-1\ge1) elements. Thus (Z\cap Y=\varnothing), while (Z\cap X\ne\varnothing). In particular, (Z) is adjacent to (Y) but not to (X), is not in (O_X), and has no chip in the star divisor (D).
 
-Choose any (Y\in O_X). The set ([n-1]\setminus Y) has (k+1) elements and contains (X). Choose a different (k)-subset
+If we fire every vertex except (X) and all vertices in (O_X), then (Z) is fired while its omitted neighbor (Y) is not. Hence (Z) loses at least one chip and becomes negative. The verbatim odd-graph firing certificate therefore fails for every (k\ge2) at (n=2k+2).
+
+## Stronger limitation for this firing strategy
+
+The same argument applies to *any* initial divisor (D') if one insists on this exact firing set for every non-star target (X). Indeed, for each non-star (Z\in\binom{[n-1]}k), choose (X\ne Z) with (|X\cap Z|=k-1), and put
 [
-Z\in\binom{[n-1]\setminus Y}k,\qquad Z\ne X.
+Y=[n-1]\setminus(X\cup Z).
 ]
-Any two distinct (k)-subsets of a ((k+1))-set intersect in (k-1\ge1) elements. Consequently:
-- (Z\cap Y=\varnothing), so (Z) is adjacent to (Y);
-- (Z\cap X\ne\varnothing), so (Z) is not adjacent to (X);
-- (n\notin Z), so (D(Z)=0);
-- (Z\notin O_X), because (Z) is not adjacent to (X).
+Since (|[n-1]|=2k+1) and (|X\cup Z|=k+1), (Y) is a (k)-set. It is disjoint from both (X) and (Z), so (Y\in O_X) and (Z) is adjacent to the omitted vertex (Y). Also (Z) is not adjacent to (X), so (Z) is among the fired vertices. Effectiveness after this firing therefore requires (D'(Z)\ge1).
 
-Now consider the odd-graph firing prescription generalized verbatim: fire every vertex outside
+As this holds for every non-star (Z), any divisor certified by this fixed firing strategy must place at least one chip on each of the
 [
-\{v_X\}\cup\{v_W:W\in O_X\}.
+\binom{2k+1}{k}
 ]
-The vertex (Z) is fired, but (Y) is not. Hence the simultaneous firing decreases the chip count at (Z) by at least one (from the omitted neighbor (Y)), while its initial chip count is zero. The resulting divisor is not effective.
+non-star vertices. Its degree is consequently at least the vertex-cover upper bound. Thus **the fixed complement-firing strategy cannot prove strict-below gonality at (n=2k+2)**, even after changing the initial chip placement. This does not rule out target-dependent firing scripts or other divisor constructions.
 
-Therefore the one-step complement-of-(\{X\}\cup N(X)\) firing certificate in Proposition 3.3 fails already at (n=2k+2), for every (k\ge2). The obstruction is not triangle formation: it is the existence of an unprotected non-star common neighbor of an omitted non-star neighbor and a target's star-neighborhood complement.
+## Next mathematical step
 
-## What this does and does not establish
+Test whether the star divisor (D) itself has rank one at (n=2k+2), allowing an arbitrary firing script. For a fixed target (X), the stabilizer of (X) in (S_{n-1}) partitions vertices by whether they contain (n) and by their intersection size with (X). The corresponding orbit Laplacian gives a finite integer-feasibility problem. An invariant *rational* firing vector is only a necessary condition: averaging an integer firing vector over the stabilizer need not preserve integrality. Any claimed nonexistence proof must therefore retain the integer-lattice condition or produce an exact reduced-divisor certificate.
 
-This rules out only that particular simultaneous firing set. It does **not** show that (D) has rank zero: another firing script may make (D-v_X) effective. It also does not show that no different divisor of degree below (\binom{n-1}{k}) exists.
-
-A viable continuation is to solve the chip-firing feasibility problem for (D-v_X) under the stabilizer of (X). The relevant orbit partition is indexed by whether a (k)-set contains (n) and by its intersection size with (X); the Laplacian equations then reduce to finitely many integer variables depending on (k). If the star divisor is not winning, the first negative orbit in its reduced representative may identify the correction support needed for a lower-degree divisor. If it is winning, this supplies the strict-below result at (n=2k+2), since
-[
-\deg D=\binom{2k+1}{k-1}<\binom{2k+1}{k}.
-]
-
-No computational claim is made here; the statement above is an exact combinatorial obstruction to the published firing script only.
+No computational claim is made here. The proved result is the obstruction to the fixed firing prescription only.
