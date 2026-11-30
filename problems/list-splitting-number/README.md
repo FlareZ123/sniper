@@ -1,6 +1,6 @@
 # List splitting versus packing
 
-**Status:** proposed research target; four candidate partial theorems below, not a resolution of the existential separation question. No verified solution-count increment.
+**Status:** proposed research target; candidate partial theorems below, not a resolution of the existential separation question. No verified solution-count increment.
 
 ## Source and precise question
 
@@ -88,6 +88,13 @@ On a rooted tree edge any prescribed partition extends across a bijective comple
 ## Theorem E: rooted book blocks (Agent 47)
 
 Every book graph (K_2\vee\overline K_t), (t\ge1), is root-universally ((3,k))-splittable for every positive (k), for any prescribed balanced partition at any root. Thus its list packing and splitting numbers are both 3. More generally the same equality holds on any graph with a cycle whose blocks are edges, cycles or books. The proof uses a cyclically compatible pair of center partitions, a Hall-deficiency pairing of unmatched center colors, and a choice of one of two orientations that prevents singleton Hall overloads at a prescribed leaf root. See [complete proof](im-results/rooted-book-splitting-agent47.md). Independent review pending. This strictly extends the rooted cactus result but does not imply arbitrary edge-rooted extension or correspondence splitting at 3.
+
+
+## Theorem F: finite test and eventual multiplicity (Agent 47)
+
+[Finite witness theorem](im-results/finite-witness-bound-agent47.md): for fixed (G) and (s), testing all (k\le (d+1-n)\Delta_n) is sufficient to determine universal list splitting, where (d) counts connected nonempty induced supports and (\Delta_n) is the maximum determinant magnitude of an (n\times n) 0/1 matrix. A similar bound holds for prescribed single-root extension. The proof encodes palette support counts as an additive integer monoid, and bounds the degree of indecomposables by conic Carathéodory and primitive ray denominators.
+
+[Polynomial eventual threshold](im-results/eventual-splitting-spare-label-agent47.md): whenever (s>\chi(G)), every (sk)-list assignment splits into (s) balanced blocks for **every** (k\ge 2n^2s^2(s-1)). The same holds at (s=\chi(G)) under vertexwise recolorability in proper (s)-colorings. Independent proper color-support configurations admit a fractional solution with exact balance and reserved transfers, an extreme-point rounding changes at most (ns^2) colors, and local transfers then remove all discrepancies. Thus for a fixed graph the eventual group threshold is either its chromatic number or one larger. If (\chi_l^*>\chi), any separation at the packing number has a witness below this polynomial multiplicity bound. This is list-specific; neither result establishes equality for all graphs or for correspondence covers. Independent review pending.
 
 ## Remaining obligations and novelty
 
