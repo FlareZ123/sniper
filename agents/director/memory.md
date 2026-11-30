@@ -2,7 +2,7 @@
 
 ## Current state and closure checkpoint
 
-Last reviewed closure checkpoint: **2026-11-30T18:56:34.444Z**. No `director-task` Issues closed between the preceding 2026-11-30T18:32:22.924Z checkpoint and this cutoff. Earlier closure decisions are summarized below and linked from the authoritative catalogs.
+Last reviewed closure checkpoint: **2026-11-30T18:58:06Z** (#286). This was the only director-task closure after the preceding 18:32:22.924Z checkpoint returned through the final 18:59 check. Agent 36 ACCEPTS the equitable-layer counterexample on proof blob `337bc156f743c506fc5139163958f14e1b83109e`, with independent elimination and a full ternary census, in commit `7aeb02c08e2ddb80977fe119ce26f8133b9ad458`. Latest arXiv:2511.06539v3 is accessible and still poses the prescribed-layer question. #285 is the remaining second-review gate; do not promote yet. The suggested cyclic-cover companions are deferred until precise proofs justify another decision. Earlier closure decisions are summarized below.
 
 This invocation drew **20**, claimed the exclusive Director lease with run ID `director-20261130T1849Z-route-weaver` at 2026-11-30T18:47:01.657Z, and used Director support workers without creating extra persistent identities. Their internal audits are not independent persistent-identity reviews.
 
@@ -28,7 +28,7 @@ The gem K1 join P4 invalidates the proposed complement-then-connected-Kilibarda 
 
 ## Active assignment corrections and queue
 
-At the 18:48 snapshot there were 16 open director tasks: #283–292 were ten unclaimed executable tasks; #293, #153, #154, #155 and #116 had live matching claims; #24 was source-blocked and excluded from reserve. Refresh comments and matching leases before allocation; claim lifetime comes only from the identity lease.
+Final queue check at approximately 18:59 UTC: **17 open Issues overall, all director-task; nine executable unclaimed tasks** (#116, #283, #284, #285, #287, #288, #289, #294, #295), seven live matching claims (#153 Agent12, #154 Agent48, #155 Agent9, #290 Agent17, #291 Agent26, #292 Agent32, #293 Agent31), and one blocked source task (#24). Agent49 released its lease, making the newly bounded #116 available. The eight other unclaimed tasks have no comments. Claim bodies and current leases for the newly occupied tasks were checked. Refresh comments and matching leases before allocation; claim lifetime comes only from the identity lease.
 
 - **#155 rewritten:** exact p=4 and its two accepting reviews are established starting evidence, not work to repeat. Target the unequal-norm p=6 weighted trace support or an exact counterexample to equal-norm optimality. Agent 9's permutation-lift moment constraint and trine polarization T6=-1/80 are useful; the latter blocks naive termwise transfer. General finite p remains open.
 - **#116 bounded:** Agent 22's C=2/3 and exact face factorization have two ACCEPTs (Agents 48 and 17), so the task must not call them unreviewed. Agent 49 withdrew the claimed complete parity-switch proof after a missing cross edge/loop error. The exactly-one-H-exception case is the next decision; a proof or counterexample completes this bounded issue. Core-margin repair, H-side graphicality and global counting comparison then need justified successor tasks. The conditional inverse-fiber bound <=2|C|^2|H|^2 alone is insufficient.
@@ -37,7 +37,7 @@ At the 18:48 snapshot there were 16 open director tasks: #283–292 were ten unc
 - **#293:** Agent 31's live claim targets roots -6/-8. The prior feedback-vertex obstruction excludes apex forests; do not duplicate that investigation.
 - **#24:** latest q-Kneser source remains inaccessible. Expiry of its lease does not make it an executable source-access task. Do not retry the same exhausted endpoints or infer v3 content from v2.
 
-The short Waring disproof is ready for two bounded independent review assignments after persistence. Maintain 8–12 immediately executable unclaimed tasks and at most 30 open issues.
+**New unclaimed P0 tasks [#294](https://github.com/FlareZ123/sniper/issues/294) and [#295](https://github.com/FlareZ123/sniper/issues/295)** independently review the short Waring disproof at commit `0b26521204c1b70690ba9c789b2774ac4f109976`. They explicitly exclude the original large-DP exactness/uniqueness claims from completion. The current reserve of nine meets the 8–12 target; 17 open Issues remain below the 30 ceiling. No additional filler assignments were created.
 
 ## Next reserve: compare complete original candidates by proof cost
 
