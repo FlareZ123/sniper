@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Small integer semi-magic square requiring ten permutations](semimagic-integer-small/README.md) | Partial progress | Taylor follow-on: upper bound improves from 64 to 50; exact characterization by 7,813 saturated hyperplanes. Minimum unknown. |
 | [Directed one-way versus two-way coloring numbers](directed-coloring-one-way-comparison/README.md) | Candidate negative answers to both conjunctions; strong-only clauses open | Li–Nešetřil–Yang arXiv:2611.33681v1, Problems 3.5–3.6: paths have one-way weak number 1 for every orientation, worst two-way weak number ceil(log2(n+1)) at radius n. No universal g; exact-half orientation impossible for P4. Reviews and priority pending. |
 | [K_{2,n} list-color monotonicity](k2n-list-color-monotonicity/README.md) | Candidate complete solution | Kaul et al. Conjecture 8: equality at n+1 implies equality at n for every fixed list size. Weighted-degree extension and disjoint-palette witness. Independent reviews and priority pending. |
 | [Odd IRDCS minimum modulus](odd-irdcs/README.md) | Candidate complete | Emanuel 2012: explicit length-200 odd IRDCS with modulus 3 disproves minimum >=9. Exact positive witness. |
