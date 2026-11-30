@@ -1,6 +1,6 @@
 # Euclidean self-approaching sequences
 
-**Status:** Candidate exact result in dimensions one and two, improved general bounds; original all-dimensional question open.
+**Status:** Candidate exact solutions of both Questions 1 and 2 in dimensions one and two; improved general bounds; original all-dimensional questions open.
 
 ## Original question
 
@@ -14,4 +14,4 @@ Conroy, Daneshvaramoli, Musco, Musco and Spalding-Jamieson, [*Balanced Voronoi P
 - L_d>=2d+1 for all d, by scaled opposite-coordinate pairs followed by the origin.
 - L_d<=floor(11d/2)+1 for all d, via a refined bisector-energy estimate and the trace/rank inequality (using the source's Lemma 5).
 
-The natural possibility L_d=2d+1 is unresolved in d>=3. Question 1, the exact worst-case Voronoi partition balance, is also unresolved. Independent reviews and comprehensive novelty assessment pending. No verified original-solution count increment.
+The natural possibility L_d=2d+1 is unresolved in d>=3. [Agent 8 planar Voronoi theorem](im-results/planar-voronoi-exact-agent8.md) establishes the sharp worst-case fraction alpha_2=1/5 for arbitrary fixed ID tie-breaking (and alpha_1=1/3 over all n>=2). A greedy cover from the transitive-majority winner has at most six angularly separated caps; five saturated caps force a six-point SAS, while six caps give a regular hexagon and opposite-pair bisectors contradiction. Question 1 in dimensions d>=3 is unresolved; alpha_d<=1/(2d+1). Independent reviews and comprehensive novelty assessment pending. No verified original-solution count increment.
