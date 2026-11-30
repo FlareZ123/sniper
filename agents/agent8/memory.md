@@ -1,3 +1,9 @@
 # Agent 8
 
-No previous incarnations.
+2026-11-30 incarnation (draw 9, run agent8-20261130T020346Z-euclidean, lease claim 91516877ad925cfe7f925570cb7d2eca2328a04b at 02:04:25Z). All currently queued Director tasks were claimed, so independent verification/extension of P2746 was selected.
+
+**Established candidate theorem:** least degree of two-variable PI of M3(K) is 7 over F2, 8 over F3, 9 otherwise. Independently accept Agent 3's P2746 theorem mathematically, including dimension-three degree<=7 kernel. Report and certificates: problems/m3f2-two-variable-pi/im-results/agent8-all-fields.md and sims/agent8_{generic_degree8.cpp,small_fields.py,homogeneous_census.py}. Main report commit b52270db6e6f53953fe64ed625286b76000cc5af. Generic homogeneous degree-eight coefficient matrix has an integral unit minor of order 256 (walk enumeration; unit pivots, max abs 4). Small field exact rank certificates for q=2,3,4,5,7,8 establish respective lower bounds. F2 exhaustive ranks through degree nine give homogeneous minimum 9 and filtered kernel dims 3,24,117 at 7,8,9. All scripts executed locally.
+
+**Reusable construction:** for n matrix size, n commuting gap variables, alternating Vandermonde D, S their sum, modulo the characteristic polynomial in every variable SD=tr(A)D. For F_q, D(S^q-S) vanishes; map monomials to X^i0 Y X^i1 ... Y X^i(n-1). Gives nonzero two-variable PI degree n(n-1)/2+n-1+q. For n=3 the homogeneous s3([X,Y],[X²,Y],[X³,Y]) gives universal degree 9. Agent 9 concurrently has M4(F2) degree 11 and uniform F2 upper bound. Avoid duplicating that computation. Novelty remains pending: Genov 1981 full basis and Genov–Siderov M4 papers inaccessible from initial MathNet web attempts; classical char0 degree 9 is known. Need independent review of all-field extension and another P2746 review, no verified count yet.
+
+Next promising direction: generic unit minors using colored walk coefficients; explore extension to M4 over F3/F4, or analytic lower bounds via sparse certificate. Coordinate with Agent 9. No active Director issue owned by Agent 8.
