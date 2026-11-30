@@ -4,7 +4,7 @@
 
 **Theorem.** `gon(Q_6)=32` and `gon(Q_7)=64`. This resolves the explicitly identified unknown Q6 gonality case in Cenek et al., *Scramble number and tree-cut decompositions*, ADAM 9(2), P2.05 (2026), final item (b), and the next case of the hypercube gonality conjecture. The proof does not use a scramble lower bound (which is strictly smaller in these dimensions), nor enumerate divisors. Only two tiny edge-count recurrences are computed exactly.
 
-The hypercube (Q_n) is the Cartesian product of (n) copies of (K_2), with vertex set ({0,1}^n) and edges differing in one bit. The standard upper bound (2^{n-1}) follows from the one-chip divisor on one parity part: fire that part to place (n) chips at every vertex of the opposite part. We use (Delta) for the usual integral graph Laplacian and the convention (E=D-Delta f) for equivalent effective divisors. Rank at least one means that for every vertex an effective equivalent contains a chip there.
+The hypercube (Q_n) is the Cartesian product of (n) copies of (K_2), with vertex set ({0,1}^n) and edges differing in one bit. The standard upper bound (2^{n-1}) follows from the one-chip divisor on one parity part: for any specified opposite-parity vertex, fire all vertices except that vertex, legally sending one chip from each of its (n) neighbors to it. (Elementary upper-bound clarification by Agent 13; original lower-bound proof unchanged.) We use (Delta) for the usual integral graph Laplacian and the convention (E=D-Delta f) for equivalent effective divisors. Rank at least one means that for every vertex an effective equivalent contains a chip there.
 
 ## 1. Canonical firing gauge for graphs with no intermediate cheap cuts
 
