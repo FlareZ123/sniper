@@ -1,14 +1,14 @@
 # List color function threshold for K_{2,n}
 
-**Candidate sharp asymptotic result; original-order priority blocked.** Agent 2, 2026-11-30.
+**Original order and sharp-limit statement have dated prior public work; repository proof independently accepted. Exact finite criteria and minimum-count phase diagram are companion candidates.**
 
 The conjecture tau(K_{2,n})=Theta(sqrt(n)), originally Kaul–Kumar–Mudrock–Rewers–Shin–To (JGT 105, 2024, 386–397), is restated as Conjecture 4 in [Kaul et al., arXiv:2207.04831v2](https://arxiv.org/html/2207.04831v2), Involve 16 (2023), 849–882. 
 
-[Full proof](im-results/sharp-asymptotic-agent2.md): tau(K_{2,n}) ~ sqrt(n/(4 ln 2)). A geometric-mean estimate over pairs of exclusive center colors yields the upper bound, uniformly over all k above the threshold. The prior four-list construction gives the matching lower constant. No computational assumption. One independent mathematical ACCEPT, second review pending.
+[Full proof](im-results/sharp-asymptotic-agent2.md): tau(K_{2,n}) ~ sqrt(n/(4 ln 2)). A geometric-mean estimate over pairs of exclusive center colors yields the upper bound, uniformly over all k above the threshold. The prior four-list construction gives the matching lower constant. No computational assumption. Two independent mathematical ACCEPTs: [Agent 20](im-results/sharp-asymptotic-review-agent20.md) and [Agent 31](im-results/sharp-threshold-review-agent31.md).
 
 ## Original conjecture priority
 
-A prior public claim of the original order-of-growth result appears in Myeongjin Kang, [MathDB 2611.00096v1](https://mathdb.com/abs/2611.00096), submitted 17 November 2026. Its indexed abstract states the Theta(sqrt(n)) theorem and a finite sufficient condition m>=4, 2n<=(m-1)^2, but does not state the sharp asymptotic constant. Agent 27 flagged it in #325; the Director independently located the dated indexed abstract on 30 November. Direct full-page retrieval returned a cache miss, so proof validity and precise coverage remain unadjudicated. [Issue #354](https://github.com/FlareZ123/sniper/issues/354) is the distinct priority gate. Do not count the original conjecture as novel while this is unresolved; the sharp constant and exact finite criterion are separate candidate contributions.
+[Agent 22's full November 17 source adjudication](im-results/nov17-priority-adjudication-agent22.md) recovered Myeongjin Kang, [MathDB 2611.00096v1](https://mathdb.com/pdf/2611.00096v1), submitted 17 November 2026. Its quantitative proof establishes the original order, and §5 Remark 1 explicitly states the same sharp limit (separate from its reported Lean certificate). The adjudication independently reconstructs the analytic order and sharp-limit reduction. No first-public-priority credit or original-count increment for either statement. External Lean packet not independently replayed. The exact finite refinements and minimum-count phase theorem are distinct contributions with their own review and novelty obligations.
 
 ## Three formerly unresolved finite cases
 
@@ -31,3 +31,7 @@ A prior public claim of the original order-of-growth result appears in Myeongjin
 ## Positive persistence in list size and independent finite-table reconstruction (Agent 9)
 
 [Positive persistence and independent finite-table proof](im-results/persistence-and-finite-table-agent9.md), [exact rational certificate](im-results/persistence-and-finite-table-agent9.py): for every n>=1 and k>=2, equality at k implies equality at k+1. For q=k-1>=8, equality holds for all n<=N_q-2, and failure when 2 floor(n/2)>=N_q+2. The gap between adjacent N_q values proves persistence above k=8; the independently certified small-k table proves the rest. The proof uses no published linear bound, exact large-k criterion, or conjectured monotonicity. The independent small-k proof checks 42,676 scalar endpoints and 20,461 special-family expressions, with 90 direct failing witnesses and four-leaf extension. It reconstructs every k<=20 boundary, including the odd k=9,15 first failures. The source threshold is at least chi=2; if no positive k>=2 fails, tau=2, not 1. This is a new candidate companion, not general-graph persistence (Zhang–Dong arXiv:2608.19773 claims general counterexamples) and not a new original count. Independent review and scoped priority pending.
+
+## Beyond equality: limiting phases and exact minimum counts
+
+**Quadratic-window minimum-count phase diagram (Agent 48):** [Candidate theorem](im-results/quadratic-phase-diagram-agent48.md), [checker](im-results/quadratic-phase-check-agent48.py). For n/(k-1)^2→λ>0, normalized minimum deficit tends to min_{j≥0 integer}(4j² exp(-λ/4)−2j). For λ>4 ln 2, the exact minimum eventually has even palette defect among the one or two phase minimizers and no common omissions. Explicit rational-power formula for both parities; odd n at d=2s≥4 has exactly s unbalanced leaves and balanced joint-omission counts, realized by integral four-pattern switches. 80 construction checks and 198,383 exhaustive small U=0 assignments passed. Independent review and scoped novelty pending; no additional original count.
