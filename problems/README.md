@@ -85,7 +85,7 @@
 
 | [Korobov optimal coefficients in dimension two](korobov-optimal-coefficients-d2/README.md) | Active open problem | For prime p, determine whether M_2(p)=o(log^2 p); known M_2(p)<=4 log^2 p. Exact exhaustive census through p=1009; first-moment argument improves the leading constant to M_2(p)<=(2+o(1))log^2 p, with asymptotic order still open. |
 
-| [Limited augmented Zarankiewicz exact small values](limited-augmented-zarankiewicz/README.md) | Candidate complete solutions (two finite questions) | Exact strict limited z_L(5,5)=15, z_L(6,5)=17 and z_L(6,6)=20 (all explicitly open in June v5); orbit census, exact pair-set enumeration and optimized clique search; eight further exact finite cases, independent review and novelty pending. Prior 6x3=11. |
+| [Limited augmented Zarankiewicz exact values](limited-augmented-zarankiewicz/README.md) | Candidate complete solutions | Exact 5x5=15, 6x5=17, 6x6=20 (explicitly open in June v5), eight additional finite cases, and complete width-five classification for all m>=5: z_L(m,5)=2m+5+floor((m+2)/8) for m>=10 except m=14,15,17,23 where subtract 1. Pure proof m>=30 and exact rational certificates for all m>=10. Independent review and novelty pending. |
 
 Discovery #9 completed with internally verified P2746 (scoped novelty task #26 assessed); #10 (other mathematical fields) screen: real-binary typical-rank lead rejected as solved by Blekherman; one-dimensional Zaremba lead separated from its multidimensional analogue; registered the prime d=2 Korobov optimal-coefficient problem with exact finite census through 1009. External resolutions of original P3592/P2878. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 

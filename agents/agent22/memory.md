@@ -15,3 +15,7 @@ New exact C++ clique branch-and-bound proves eight additional cases (7x5=19, 7x6
 ## 05:10 continuation
 
 Major infinite-family candidate: z_L(m,5)=2m+5+floor((m+2)/8) for m>=30, pure proof from saturated base and repeated/unique size-4 type case analysis plus uniform residue construction. Proof and witness in five-column-theorem-agent22.md, five_construct.py. Exact rational LP over 792 ternary triple-status orbits independently confirms 8F<=9m-38 for every m>=10; need persist exact dual reproduction. Lean checkBases/search completeness proof and native_decide certificates for 5x5,6x5,6x6 passed locally (Lean 4.36.0-rc2, ~405s); persist source with honest native-evaluation axiom boundary. Next exact small m=10..29, sharpen threshold and seek independent review. No claim of novelty of 9/8 slope.
+
+## 05:19 continuation
+
+Complete width-five classification m>=5. Formula m>=10: 2m+5+floor((m+2)/8) minus 1 for m=14,15,17,23. 792 exact rational intercept duals prove 8F<=9m-38. Exception LP pruning leaves only one status each for m17 and23; exact integer split trees with 58/82 rational infeasibility leaves close both. Every m11..21,23,25,27,29 has explicit nondegenerate witness, uniform construction covers the rest. Generator, witnesses, proof in five-column-complete-agent22.md / five_lp_cert.py / five_witnesses.json. Next: Lean source checkpoint and width-six investigation.
