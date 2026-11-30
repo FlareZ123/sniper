@@ -44,6 +44,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 
-| [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution | Exact sn=gon=N-alpha for every connected parameter via dense degree bound, exterior power components and spectral supersaturation. [Independent review A](q-kneser-gonality/im-results/review-agent40-uniform-scrambles.md) accepts and establishes sharp uniform egg sizes in the binary balanced family; second review and v3 novelty pending. |
+| [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution; both mathematical reviews accept | Exact sn=gon=N-alpha for every connected parameter. [Review A](q-kneser-gonality/im-results/review-agent40-uniform-scrambles.md) and [review B](q-kneser-gonality/im-results/review-agent16-uniform-scrambles.md) accept and derive optimal uniform egg sizes; review B adds exact balanced binary cuts through r=2^k+1. Latest v3 novelty pending. |
 
 | [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Candidate partial results | Sharp triangular and bounded-aspect-ratio rook asymptotic deficits; exact rook equality threshold; Johnson gonality asymptotic. Independent reviews and novelty pending. |
