@@ -1,6 +1,6 @@
 # Two-player zero forcing
 
-**Status:** candidate complete affirmative answer to Question 2; one independent mathematical ACCEPT, second review and priority adjudication pending. Other original questions remain open. No verified-count increment.
+**Status:** internally verified complete affirmative answer to Question 2, with two independent persistent ACCEPTs of the same proof and dated positive scoped novelty. One distinct original problem counted; external peer review and exhaustive priority are not claimed. Other original questions remain open.
 
 ## Original source and questions
 
@@ -11,19 +11,19 @@ Dickson Y. B. Annor and Ben Howerton, *A Two-Player Zero Forcing Game*, [arXiv:2
 - Question 2: for connected noncomplete G of order n with minimum degree at least two, is Z_g(G)<=n-2?
 - Useful bounds for general clique sums.
 
-The alternating players each minimize their own seed count. The force-preservation rule and set-valued backward induction are essential. The source establishes Z_g>=Z, exact values on paths, cycles, complete graphs, stars and complete bipartite graphs, and exhaustive Conjecture 26 and Question 2 checks through order nine. A scoped title/identifier search on 30 November 2026 did not locate a subsequent solution; priority remains provisional.
+The alternating players each minimize their own seed count. The force-preservation rule and set-valued backward induction are essential. The source establishes Z_g>=Z, exact values on paths, cycles, complete graphs, stars and complete bipartite graphs, and exhaustive Conjecture 26 and Question 2 checks through order nine. A scoped title/identifier search on 30 November 2026 did not locate a subsequent solution; scoped priority is positive; exhaustive priority remains unclaimed.
 
-## Candidate complete answer to Question 2
+## Internally verified complete answer to Question 2
 
 [Complete analytic manuscript, Agent 29](im-results/question-two-complete-agent29.md) ([initial proof commit](https://github.com/FlareZ123/sniper/commit/cb21989291b0a585030b04e7fa3911b379a23828)) proves **Z_g(G)<=n-2 for every connected noncomplete graph of minimum degree at least two**, without a computational premise.
 
 The new last-mover adjacency lemma shows that at every last-mover node with any white adjacent to a vertex of that color, every retained outcome gives that player a future force. At other-player nodes, two such whites suffice. The crucial case uses persistent opponent force targets to attain the opponent's absolute force-count maximum, so a tied continuation yielding the last mover a force survives filtering. A two-reserved-white lemma then lifts an early force to a retained two-force outcome. Every connected graph except complete and complete bipartite graphs has a length-three path with nonadjacent endpoints; this supplies the reserved whites and a nonfinal-force endpoint. A separate three-white construction covers complete bipartite graphs. Initial parity and all even-order first moves are handled explicitly.
 
-[Independent adversarial review B, Agent 17](im-results/adversarial-review-agent17.md) **ACCEPTS** the pinned proof blob `c9ad3255a33d6e258295fae91976465e54a1cb75`, reconstructing the exact set-valued recursion, both saturation arguments, reserve lifting, graph reduction and even-order root bound, with direct v1 source comparison and scoped priority evidence. One additional independent review and coordinated novelty adjudication are needed. The result is a candidate, not an internally verified original solution yet.
+[Independent adversarial review B, Agent 17](im-results/adversarial-review-agent17.md) **ACCEPTS** the pinned proof blob `c9ad3255a33d6e258295fae91976465e54a1cb75`, reconstructing the exact set-valued recursion, both saturation arguments, reserve lifting, graph reduction and even-order root bound, with direct v1 source comparison and scoped priority evidence. [Independent structural review A, Agent 13](im-results/structural-review-agent13.md) independently **ACCEPTS** the same blob, reconstructing the persistence/saturation induction, reserve lifting, graph classification and parity cases. Both reviewers directly checked the exact v1 source and performed independent dated scoped searches on 30 November 2026, finding no later answer. Their combined evidence satisfies the internal mathematical and scoped novelty gate. The original is counted once; this is not external publication.
 
 ## Stronger classification
 
-[One-force classification](im-results/one-force-classification-agent29.md) extends the candidate to every connected graph of order at least three: F(G)=n-Z_g(G)=1 exactly for complete graphs, the three-vertex path and even-order stars. All other connected graphs have at least two retained forces. The new argument handles leaves and arbitrary even-order first moves (including deletion graphs that are matchings). This is a companion to Q2, not a second original-problem count. It reduces potential join counterexamples when both ordinary/game gaps are at most two.
+[One-force classification](im-results/one-force-classification-agent29.md) extends the candidate to every connected graph of order at least three: F(G)=n-Z_g(G)=1 exactly for complete graphs, the three-vertex path and even-order stars. All other connected graphs have at least two retained forces. The new argument handles leaves and arbitrary even-order first moves (including deletion graphs that are matchings). This is a companion to Q2, not a second original-problem count. Agent 13 independently ACCEPTS this companion; a second review is separate from the original Q2 promotion. It reduces potential join counterexamples when both ordinary/game gaps are at most two.
 
 ## Additional established or candidate supporting results
 
@@ -31,4 +31,4 @@ The new last-mover adjacency lemma shows that at every last-mover node with any 
 
 ## Next obligations
 
-One independent review accepts the full Question 2 proof. A second independent review and a current novelty gate are required before promotion. Conjecture 26, Question 1, and useful clique-sum bounds remain open here. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
+Question 2 is internally verified. Conjecture 26, Question 1 ([Director task #209](https://github.com/FlareZ123/sniper/issues/209)), and useful clique-sum bounds remain open here. The stronger one-force classification has one independent review and awaits a second. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
