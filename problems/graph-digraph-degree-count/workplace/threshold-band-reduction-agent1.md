@@ -64,3 +64,34 @@ This rules out long induced alternating cycles in the threshold band. It does no
 The chordal-bipartite consequence is a standard graph-class property of convex bipartite graphs, not a new graph theorem. For relevant prior art, see Klemz–Rote, *Linear-Time Algorithms for Maximum-Weight Induced Matchings and Minimum Chain Covers in Convex Bipartite Graphs*, Algorithmica 84 (2022), [arXiv:1711.04496](https://arxiv.org/abs/1711.04496), and Abueida–Busch–Sritharan, *A Min–Max Property of Chordal Bipartite Graphs with Applications*, Graphs and Combinatorics 26 (2010), [DOI:10.1007/s00373-010-0922-0](https://doi.org/10.1007/s00373-010-0922-0). In convex bipartite graphs, maximum induced matching and minimum chain-subgraph cover are dual, and a minimum chain cover can be found in linear time from the interval representation.
 
 The possible use here is to partition the moderate cross-pair band into a minimum number of Ferrers (chain) subgraphs, then condition on the margins of each chain block. The number of blocks is the maximum induced matching size of the band. This gives a concrete parameter for the unresolved complexity: either show that large induced matchings force enough variance/slack to make the central-mass comparison easy, or handle a bounded number of chain blocks by an explicit multiblock conditioning argument. It is not yet a counting bound, and the known algorithm for chain covers does not count degree-constrained subgraphs.
+
+
+## Induced-matching variance certificate
+
+Let \(F_\varepsilon\subseteq A\times B\) be the bipartite graph of non-extreme cross pairs, and let \(\nu\) be its maximum induced-matching size. Choose an induced matching \(\{(a_r,b_r):1\le r\le\nu\}\). For each selected pair, \(w_r=p_{a_rb_r}(1-p_{a_rb_r})\ge\varepsilon(1-\varepsilon)\).
+
+For the independent-edge beta model, the degree covariance is
+\[
+Q=\sum_{i<j}p_{ij}(1-p_{ij})(e_i+e_j)(e_i+e_j)^{\mathsf T}.
+\]
+The vectors \(v_r=(e_{a_r}+e_{b_r})/\sqrt2\) are orthonormal. The selected matching edges contribute \(2w_r\) on their respective diagonal entries of the compression \(V^{\mathsf T}QV\), while every other edge contributes a positive-semidefinite matrix. Hence
+\[
+V^{\mathsf T}QV\succeq 2\varepsilon(1-\varepsilon)I_\nu,
+\qquad
+\lambda_\nu(Q)\ge2\varepsilon(1-\varepsilon).
+\]
+The last inequality is the Courant–Fischer min–max principle.
+
+For the loopless directed beta model, its \(2n\)-coordinate row/column covariance is
+\[
+\Sigma=\sum_{i\ne j}p_{ij}(1-p_{ij})
+(e_i^{\rm out}+e_j^{\rm in})(e_i^{\rm out}+e_j^{\rm in})^{\mathsf T}.
+\]
+The \(2\nu\) normalized vectors
+\[
+(e_{a_r}^{\rm out}+e_{b_r}^{\rm in})/\sqrt2,\quad
+(e_{b_r}^{\rm out}+e_{a_r}^{\rm in})/\sqrt2
+\]
+are orthonormal and orthogonal to the unique degree-balance null vector. Their compression has the same lower bound, so \(\Sigma\) has at least \(2\nu\) non-null eigenvalues at least \(2\varepsilon(1-\varepsilon)\).
+
+This gives a quantitative dichotomy for the interval band. If \(\nu\varepsilon\to\infty\), there are an increasing number of independent covariance directions whose variances collectively diverge; if \(\nu\) is small, the known convex-bipartite chain-cover duality partitions the band into few Ferrers blocks. This is a covariance certificate only: it does not by itself prove a local central limit theorem, control lattice span, or bound the ratio of central masses. Those are the remaining analytic obligations.
