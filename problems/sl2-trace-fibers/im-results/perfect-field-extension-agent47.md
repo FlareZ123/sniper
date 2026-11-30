@@ -67,7 +67,11 @@ There are two algebra types:
 
 For a fixed purely inseparable quadratic extension (L/K), simultaneous-conjugacy orbits of generating tuples are exactly the tuples in (L^m\setminus K^m). Indeed, the representation of (L) on (K^2) is one-dimensional as an (L)-module, so all embeddings (L\hookrightarrow M_2(K)) are conjugate. Two tuples are conjugate precisely when a (K)-algebra automorphism of (L) maps one tuple to the other; such an automorphism is trivial because a purely inseparable quadratic extension has a unique square root of each element of (K). Thus each extension contributes (|L|^m-|K|^m) additional zero-profile orbits, with different extension classes contributing disjointly.
 
-Consequently the full zero-profile orbit set over an arbitrary characteristic-two field is the disjoint union of the dual-number family above and, for each purely inseparable quadratic extension (L/K), the generating tuples (L^m\setminus K^m). Finite fields are perfect, so the purely inseparable field part is empty and the finite-field formula is recovered.
+Consequently the full zero-profile orbit set over an arbitrary characteristic-two field is the disjoint union of the dual-number family above and, for each purely inseparable quadratic extension (L/K), the generating tuples (L^m\\setminus K^m). Such extensions are parametrized by the projective points of the K²-vector space K/K²: the extensions K(√d) and K(√e) coincide exactly when the nonzero classes of d and e span the same K²-line. Hence the zero-profile orbit count is
+\[
+|K|^m(1+P_m(K))+\\sum_{[L]\\in\\mathbf P(K/K^2)}(|L|^m-|K|^m).
+\]
+Finite fields are perfect, so K/K²=0, the projective sum is empty, and the finite-field formula is recovered.
 
 For example, over (K=\mathbb F_2(t)),
 [
