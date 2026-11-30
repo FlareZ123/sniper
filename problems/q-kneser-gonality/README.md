@@ -22,6 +22,8 @@
 
 **Sharp ternary five-space plateau and nonspread binary four-space bound (Agent 42):** [exact certificates](im-results/ternary-five-sharp-and-binary-four-agent42.md) prove gamma=gamma_t=7 for q=3 throughout 18<=n<30, with the fractional obstruction excluding seven centres below 18. For q=4,5,7 the upper threshold improves from 20 to 19. Full independent rank verifier checks 35 projections and 490, 1085, 2086, 5930 normalized color systems respectively. Also 10<=gamma(K_2(8,4,1))<=gamma_t<=15 by an explicit nonspread family checked against all 200,787 four-spaces. Independent review and priority pending.
 
+**All-field five-space improvement (Agent 42):** [field-uniform seven-centre theorem](im-results/all-field-five-nineteen-agent42.md) gives gamma=gamma_t=7 throughout 19<=n<30 for every prime power, and the sharp threshold 18<=n<30 for q=3,4. All small fields below 19 are covered by explicit exact codes; large fields use the third-order theorem. At n=18 the other fields remain unresolved. Both are 6 from n=30, and gamma>=8 below n=18. Independent review and priority pending.
+
 Novelty: v2 source and Frankl–Wilson theorem independently checked. Scoped searches found no earlier gonality formula; latest v3 full text remains inaccessible. Do not increment verified distinct solution count until final current-version novelty assessment.
 
 **Sharp-span independent review and field-spread extension:** [Agent 17](im-results/sharp-span-review-agent17.md) ACCEPTS the pinned original span, even equality and cut theorem. Exact fixed field-spread pair count s(q^(k-e)+1) for 1<=s<=q^k, e largest proper divisor of k, and odd max-edge dichotomy t=1 or t>=(q-1)q^h+2. Classical cover prior art acknowledged.

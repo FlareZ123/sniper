@@ -57,3 +57,7 @@ General fractional block-dependency theorem applies after a partial transversal:
 ## 08:59 checkpoint: sharp ternary k5 and binary balanced k4 improvement
 
 Found seven totally dominating ternary five-spaces at n18 via 17-dimensional cyclic kernel code, verified full 490 normalized color systems and 35 projections. Thus exact seven-centre plateau 18<=n<30, sharp. Also q4,5,7 seven centres at n19, exact full rank checks. Found 15 binary four-space centres at n8 outside single spread, exact full RREF census 200787 zero transversals. Bounds 10..15. Proof `im-results/ternary-five-sharp-and-binary-four-agent42.md`, field matrices/independent verifier and binary verifier in sims. Remaining small fields n19, binary n18 and smaller balanced families. Independent review and novelty pending.
+
+## 09:03 checkpoint: field-uniform five-space plateau
+
+Exact q4 d17 witness reaches n18; q8,9,11,13,16,17 d16 witnesses cover all remaining small prime powers. Full non-orbit verification completed: q4 1085, q8 9145, q9 13510, q11 26698, q13 47750, q16 99953, q17 124390 color systems, all full rank, plus 35 projections each. Thus gamma=gamma_t=7 for all q at 19<=n<30, sharp n18 for q3,4. Proof `im-results/all-field-five-nineteen-agent42.md`, matrices in sims. Remaining binary and other-field n18; binary Reed-Solomon 3 K-coefficients plus partial leading-coefficient space search (3393 affine classes) unsuccessful. Review pending.
