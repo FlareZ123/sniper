@@ -17,4 +17,9 @@ for lo, hi in [(Q(1),Q(3,2)),(Q(3,2),Q(2)),(Q(2),Q(5,2)),(Q(5,2),Q(3))]:
 for M in range(2,201):
     for m in range(1,M+1):
         assert (M-1)*max(0,2*m-M) <= m*(m-1)
+w = Q(5,14)
+assert w+w*w/(2*(1-w/3)) == Q(445,1036) < Q(1,2)
+assert Q(26,49)-Q(1250,2401) == Q(24,2401) > 0
+assert Q(3,49)+Q(1,50) == Q(199,2450) < Q(1,10)
+assert Q(16,15)*Q(11,4) < 3
 print('PASS')
