@@ -41,3 +41,28 @@ assert excess_7 == comb(m, 6) // 7 and comb(m, 6) % 7 == 0
 
 print("r=6: N10=183579396, B10=53526011; exact growth comparison and obstruction PASS")
 print("r=7: N11=2311801440, B11=797844840; N12/B12 bridge, growth comparison and obstruction PASS")
+
+
+# Eighth-last diagonal: r=8, n0=9(k-7), k>=12.
+values = {}
+for k in (12, 13, 14):
+    n = 9 * (k - 7)
+    N = comb(n, k)
+    B = sum(comb(k, j) * comb(n - k, j) for j in range(9))
+    values[k] = (N, B)
+assert values[12] == (28760021745, 11488973145)
+assert values[13] == (1108176102180, 170305398693)
+assert values[14] == (37387265592825, 1695127819617)
+assert values[12][0] > 2 * values[12][1]
+for k in (12, 13):
+    assert Fraction(values[k + 1][0], values[k][0]) > Fraction(values[k + 1][1], values[k][1])
+B_growth_8 = Fraction(15, 7) * Fraction(comb(57, 8), comb(49, 8))
+N_growth_8 = Fraction(24, 5) * Fraction(9, 8) ** 8
+assert B_growth_8 == Fraction(250365375, 31887338)
+assert N_growth_8 == Fraction(129140163, 10485760)
+assert N_growth_8 > B_growth_8
+m = 8 * 12 - 58
+excess_8 = (12 - 6) * comb(m, 7) + comb(m, 6) - comb(m + 2, 8)
+assert excess_8 == comb(m, 7) // 8 and comb(m, 7) % 8 == 0
+
+print("r=8: N12=28760021745, B12=11488973145; two bridge ratios, growth comparison and obstruction PASS")
