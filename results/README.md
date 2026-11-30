@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 21**
 
+## Candidate partial extremal 2-CNF theorem
+
+- [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with two binary clauses per pair (60,466,176 formulas, 17,735 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
+
 ## Candidate complete tree packing-domination disproof
 
 - [Clustered-spider counterexample](../problems/tree-packing-domination-conjecture/README.md): Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Mathematicae 100 (2026) Conjecture 6.2, false at d=p=6,n=61: exact gamma=9 > (68−2 sqrt(61))/6. For fixed d>=p>=6, q=floor((p−2)/4), c hubs with s legs of length d−q at distance q+1 from a root give n=1+c(q+1+s(d−q)) and exact gamma=(c−1)s+1. Disproof even of n/d asymptotically; analytic proof with 825 independent distance-certificate checks. Two reviews and priority adjudication pending, no verified-count increment.

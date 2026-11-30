@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P3762: maximum minimally unsatisfiable 2-CNF subsets](max-mus-2cnf/README.md) | Active; exact restricted maxima | 738 lower bound (292 if all ten variables must occur). Exact 738 for two binary clauses per pair on five variables (60,466,176 labeled formulas, 17,735 orbits); exact 577 for four-variable binary-only. Exact singleton-polarity elimination with labeled resolvents; global maximum open. |
 | [Tree packing-domination conjecture](tree-packing-domination-conjecture/README.md) | Candidate complete disproof | Bujtás et al. Aequationes Mathematicae (2026) Conj. 6.2: 61-vertex tree at d=p=6 has exact gamma=9 > (68−2 sqrt(61))/6. Exact clustered-spider family disproves every fixed d>=p>=6 with unbounded excess over n/d; 825 integer checks. Independent reviews and novelty pending. |
 | [P3680: central-hole domino tilings](central-hole-domino-tilings/README.md) | Complete candidate exact answer, classical method | 448-by-448 signed determinant, exact 15-prime CRT and independent integer determinant agree; small direct matching counts agree; numerical priority and reviews pending, no original count. |
 | [P3738: rook–Shrikhande quantifier rank](rook-shrikhande-quantifier-rank/README.md) | Classical-method resolution, no novelty count | Exactly 4; rank-three EF strategy from equal strongly regular parameters, four-clique separation; general three-variable counting indistinguishability. |

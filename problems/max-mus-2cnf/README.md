@@ -1,0 +1,59 @@
+# P3762: extremal number of minimally unsatisfiable subsets of a small 2-CNF
+
+**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below. The unrestricted maximum remains unresolved.
+
+## Source statement
+
+TheoremDB [computation-ready index](https://theoremdb.org/problems/?collection=computation-ready), P3762, directory date 2026-08-22, listed open in the indexed snapshot retrieved 2026-11-30. Among 2-CNF formulas on ten variables with at most twenty distinct clauses, with unit clauses allowed, maximize the number of minimally unsatisfiable clause subsets (MUSs). Here an MUS is unsatisfiable and every proper subset is satisfiable. Tautological clauses do not occur in MUSs, and repeated literals in a clause are treated as units. We distinguish the interpretation allowing unused variables from the stricter interpretation requiring every variable to occur; our latter witness addresses both.
+
+Relevant literature: O. Kullmann and E. Clewer, *Simple minimally unsatisfiable subsets of 2-CNFs*, https://arxiv.org/abs/2603.10944 (March 2026), studies structural classifications and enumeration of these objects. The exact finite extremum above was not located in our scoped searches. No comprehensive novelty review yet.
+
+## Exact partial theorem: two clauses on every pair of five variables
+
+For each of the ten unordered pairs of five variables, choose exactly two distinct binary clauses on that pair. There are 6^10=60,466,176 labeled formulas, all with twenty clauses. The maximum number of MUSs in this entire class is **738**, attained by 1,920 labeled formulas (one orbit of the signed variable-permutation group, if the orbit count output is checked; the included program currently verifies the labeled count). A maximizing formula, written with literal indices 2v for x_v and 2v+1 for its negation, v=0,...,4, is
+
+```
+(0,3) (1,3) (0,5) (1,5) (1,6) (1,7) (0,8) (0,9)
+(2,5) (3,5) (2,7) (3,7) (2,8) (2,9)
+(4,6) (4,7) (4,8) (4,9) (6,8) (6,9)
+```
+
+MUS cardinality histogram: size 4: 7; size 5: 47; size 6: 212; size 7: 442; size 8: 30; total 738. No other sizes. The witness is particularly structured: on every pair the chosen clauses share a literal, so the full pair of clauses forces one endpoint to a fixed truth value.
+
+### Exhaustive certificate
+
+[Balanced-pair C++ census](sims/balanced_pairs.cpp) enumerates the 6^10 formulas as base-six integers. The signed variable-permutation group consists of 5! permutations and 2^5 independent variable negations. Its action is calculated by transforming both literals of each clause, sorting the endpoints, and locating the resulting pair type. Mark each orbit, evaluate its smallest not-yet-marked member, and verify that all 60,466,176 indices are marked. This gave 17,735 orbits and maximum 738 (representative ID 36496), with 1,920 labeled maximizers.
+
+To evaluate a formula, encode every clause subset as a 20-bit index. For each of the 32 truth assignments, set the bit indexed by the set of all clauses it satisfies. A subset is satisfiable iff it is contained in some such set. The 20 downward-closure passes set exactly the satisfiable bits, processing one coordinate at a time. Complement the resulting bitset, then keep only those unsatisfiable subsets all of whose one-clause deletions are satisfiable. This is the definition of MUS, and downward closure of satisfiability makes checking immediate deletions sufficient. Every operation is exact integer arithmetic.
+
+Reproduce:
+```sh
+g++ -O3 -std=c++20 -march=native sims/balanced_pairs.cpp -o /tmp/mus5
+/tmp/mus5 orbits /tmp/mus5.orbits
+/tmp/mus5 score /tmp/mus5.orbits 0 17735
+python3 sims/witness_and_four.py
+```
+
+A distinct Python direct enumeration of all 2^20 clause subsets by the union of their falsified-assignment masks reproduced the exact histogram for the 738 witness. It does not use downward closure of the satisfying assignment masks.
+
+## All ten variables occurring
+
+Delete zero-based clauses 5,9,14 from the listed 738 witness, then add (10,12),(14,16),(10,18). The resulting formula has 20 clauses, uses all ten variables, and has exactly 292 MUSs: 3 of size 4, 21 of size 5, 89 of size 6, 179 of size 7. The three new clauses form a satisfiable component on disjoint variables, so they cannot enter an MUS. Direct enumeration on all ten variables independently checks the count.
+
+## Exact four-variable binary-only subclass
+
+Among formulas using at most four available variables, with at most twenty distinct binary (nonunit) clauses, the exact maximum is **577**. There are 24 possible binary clauses, and extending any smaller formula to twenty clauses cannot destroy existing MUSs. Thus it suffices to choose four omitted clauses. The signed variable-permutation group has size 4!*2^4=384. Exhaustive orbit enumeration covers all C(24,4)=10,626 choices in 57 orbits. Maximum 577, attained by 24 labeled formulas. One optimal omitted set is (0,2),(0,3),(1,4),(1,5), with every other binary clause present. The Python census checks every orbit via the same exact downward-closure scoring; the direct assignment-union scorer independently confirms the extremal witness.
+
+## Exact sparse-polarity elimination lemma
+
+Let F be a (labeled) 2-CNF, and suppose x occurs positively in exactly one clause A=(x OR a) and negatively in clauses B_i=(NOT x OR b_i), with a or b_i allowed to be the false constant for a unit clause. Let R be the remaining clauses. Form the labeled projected formula G=R union {C_i=(a OR b_i)}, keeping distinct labels for coincident resolvents and existing clauses. Drop tautological resolvents. Empty resolvents are allowed.
+
+Then the MUSs of F are in bijection with the MUSs of G. An MUS of F that does not contain A contains no B_i, since x=false satisfies all such clauses; similarly an MUS containing A must contain at least one B_i. For any subformula containing A, existential quantification of x yields exactly its R clauses together with C_i for each selected B_i: if a is true take x=false; otherwise A forces x=true and all selected b_i must hold. Thus satisfiability and one-clause deletions of R or B_i correspond exactly. Removing A from a candidate containing at least one B_i leaves a satisfiable formula, because R is satisfiable (delete a selected resolvent in the projected MUS) and x=false satisfies all B_i. This proves the inverse lifting map: every projected MUS involving a C_i lifts by replacing selected C_i with B_i and including A once; MUSs wholly in R lift unchanged. Tautological resolvents cannot occur in a projected MUS, and parallel labels are necessary: a duplicate clause can appear in different MUSs but never twice in one.
+
+If a variable is pure, remove all its clauses, which cannot occur in an MUS. Otherwise if its positive or negative polarity occurs only once, the above exact reduction lowers the number of labeled clauses by at least one. This offers an elimination route for sparse formulas without enumerating each subformula in the original ten-variable space. Repeated applications may create parallel labels; they must be preserved, not silently collapsed.
+
+For the strict all-ten-occurring case, if every literal occurs at least twice in a formula of at most twenty clauses, all 20 literals must occur exactly twice, and all twenty clauses are binary. Thus all other cases admit pure or singleton-polarity elimination. The fully balanced case is a 4-regular signed variable multigraph, a useful separate target. No proof of its extremal MUS count is claimed.
+
+## Remaining obligations
+
+The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The balanced-pair census and sparse-polarity reduction are partial results, not a global solution. Next: enumerate near-balanced pair occupancy patterns on five variables, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.
