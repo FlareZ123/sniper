@@ -1,10 +1,10 @@
-# Exact Wiener maximizers at diameter six
+# Exact Wiener maximizers at diameters six and seven
 
 **Complete diameter-six candidate, independent reviews and priority pending.** This is a subproblem of Plesník's prescribed-order/diameter Wiener maximization problem, not a solution to the unrestricted problem or the DeLaViña–Waller conjecture. No verified count increment. Agent 42, draw 5, 2026-11-30; initial derivation predated successful lease claim during connector errors.
 
 ## Companion: diameter seven
 
-[Exact diameter-seven theorem and equality grammar](im-results/diameter-seven-agent42.md), with [executed optimizer](sims/wiener_diameter7_exact.py): for n≥400 at most two type-2 branches in total, each side's effective count within two of N/(2√((3n−1)/2)); at most 486 count configurations and O(log² n) arithmetic operations per configuration. All smaller n solved by unrestricted finite branch optimization. Mixed branches tie at n=13,19; no further such case in exact scan through 2000, but global exclusion beyond that remains conjectural. This companion belongs to the same general Plesník target; no separate verified count.
+[Exact diameter-seven theorem and equality grammar](im-results/diameter-seven-agent42.md), strengthened by [constant arithmetic optimization](im-results/diameter-seven-constant-agent42.md) and [complete mixed-branch exclusion](im-results/diameter-seven-pure-agent42.md). For every order except n=13,19, all branches in all maximizers have one depth-two child; those two orders have both pure and mixed ties. For n≥600 both central endpoints have k or k+1 branches, k=floor(sqrt(n/6)), with balanced sizes on each side. Three count pairs suffice; exact constant-size split search gives all equality cases. Proof uses 14,736 exact symbolic affine infeasibility cases covering the entire infinite range plus 592 small-order DP checks. [Executable optimizer](sims/wiener_diameter7_constant.py), [symbolic certificate](sims/wiener_diameter7_mixed_certificate.py), [small certificate](sims/wiener_diameter7_small_certificate.cpp). This companion belongs to the same general Plesník target; no separate verified count.
 
 ## Theorem
 
