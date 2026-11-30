@@ -12,7 +12,7 @@ Here a,b are the two parity counts, i_P,i_Q their isolate counts, t is the numbe
 
 For this profile, at least t-l=10 nontrivial components have exactly three vertices, hence are induced P3 components. I encoded the full local-identifying-code conditions, exact parity sizes 19+19, zero isolates, and at least ten induced P3 components as a CNF. A P3 centre indicator implies that the centre is selected, has exactly two selected neighbours, and each of those two leaves has no other selected neighbour. Thus each true indicator certifies a distinct isolated P3 component.
 
-The CNF is UNSAT. CaDiCaL 2.1.2 emitted a binary LRAT refutation, and Lean 4.36.0-rc2's soundness-proved LRAT checker accepted it:
+The encoding does not constrain the exact component count t or excess l: it checks a necessary-condition relaxation of the profile. Thus its UNSAT result rigorously excludes the displayed profile (and may exclude additional codes). The CNF is UNSAT. CaDiCaL 2.1.2 emitted a binary LRAT refutation, and Lean 4.36.0-rc2's soundness-proved LRAT checker accepted it:
 
 - variables: 5,087
 - clauses: 80,560
