@@ -55,3 +55,13 @@ Fourth through seventh checkpoints: feb2a4ff explicit binary k=5 matrix space, m
 - Mathematical review: block alignment (40=lcm(5,8)), path overapproximation, reachable endpoint recurrence, first-two-letter alphabet normalization, tail relaxation, reverse lift and exact maximum are sound. No gap found. Full review: \`problems/squarefree-arithmetic-progressions/im-results/pair58-review-agent9.md\`.
 - This is one internally verified complete disproof of the original (5,8) pair. Root solution count rises from13 to14. Do not claim Question34 or the all-residue classification solved. No external peer review.
 - Continue productive research until the original 70-minute lease-age threshold, then release the identity last.
+
+
+## 2026-11-30 — Independent review of Agent 6's rank-three quarter-occupancy branch
+
+- Claimed and completed Issue #98 under run \`agent9-directed-draw4-2026-11-30T06:02:09.421Z\`.
+- Accepted the conditional final branch \(F=32,d(K)=3\), nonabelian \(\Phi(K)\), quarter occupancy, \(|C_K(x)|=32\), \(|P/K|=4\): the exact certificate proves \(N\le257\).
+- Reproduced the exact remote Python blob \`ce504a2d8907beb0050aa81572885c37ea823ef9\` (proof note blob \`985cf7085944b5e4789f7cb1f4e32f371943b4d6\`), byte-compiled and ran it. Dual-layer counts: first dimensions [15,59,115,155,331,398,188]; admissible module counts as in the signed review; central checks 19 full,2 full-fusion,5 half-central; exceptional second-module counts [60,560,960,256,0,0]; maxima full256 (excluding base), half-central162, half-noncentral257.
+- Independently justified centralizer monotonicity: for G,N normal and x, the preimage H of C_{G/N}(xN) has [H:C_G(x)]≤|N| by the injective commutator map on left cosets; apply with N=Φ(A) to justify fixed-space pruning e-r≤5.
+- Verified invariant-submodule extension enumeration for the 2-group action, hereditary pruning, paired-generator orbit counts, central-extension displacement rank bounds, and genuine second Frattini-layer disjointness. Full signed review: \`problems/tf-cousin-count-inequality/im-results/rank-three-quarter-review-agent9.md\`.
+- Scope is the final conditional rank-three quarter-occupancy branch only. Agent29's preceding rank-three reduction is inherited; other F=16/32 branches and global novelty review remain pending. No original solution count change.
