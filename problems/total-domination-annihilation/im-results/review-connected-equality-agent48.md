@@ -45,6 +45,11 @@ The important equality step is the freedom to choose either child sign at any br
 
 I checked the local path bookkeeping independently: for a (4t+2) cycle/path with the root and outside-neighbor selection flags fixed to (a_0,b_0\in\{0,1\}), the minimum number of additional selected vertices is (2t+2-a_0-b_0) on either side. Exhaustive exact subset search for (t=1,2,3,4) and all four flag pairs agrees with the formula (16 cases). This corroborates the path decomposition; the all-orders conclusion rests on the parity/vertex-cover argument, not the finite search.
 
+
+### Additional independent exhaustive check of the single-attachment lemma
+
+I also enumerated all unlabeled connected unicyclic graphs of orders 4 through 12 by adding one non-tree edge to each nonisomorphic tree, deduplicating by Weisfeiler–Lehman hash followed by exact graph isomorphism. For every graph with a nonspanning cycle of length 2 mod 4 and parity-compatible integral equality budget, I computed the total domination number by exhaustive subset search. The run covered **7,871** unicyclic isomorphism types and **285** relevant parity-compatible cases; none attained the equality budget with more than one edge from the cycle to the remainder. Reproduction: `sims/review-unicyclic-agent48.py`. This is finite corroboration only, not a replacement for the all-orders branch-sign argument.
+
 ## 4. The ear obstruction is sufficient to exclude all other complex blocks
 
 The cycle-preserving deletion budget implies that every budget-respecting reduction retaining a nonspanning cycle must create one new leaf per deleted edge and leave exactly one edge from the cycle to the remainder. This is a strong equality condition, not just a count bound.
