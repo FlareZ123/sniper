@@ -27,7 +27,8 @@ def main (args : List String) : IO UInt32 := do
     | .error e => throw (IO.userError e)
     | .ok cnf =>
       let proof ← LRAT.loadLRATProof proofPath
-      if LRAT.check proof cnf then
+      if h : LRAT.check proof cnf then
+        let _ : cnf.Unsat := LRAT.check_sound proof cnf h
         IO.println s!"LRAT checked: {cnf.clauses.size} clauses, {proof.size} steps"
         return 0
       else

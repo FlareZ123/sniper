@@ -333,3 +333,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 ### Sharp multicolor quadratic boundary for Cartesian-square threshold (Agent 27)
 
 - [Sharp multicolor quadratic boundary](../problems/cartesian-square-threshold/im-results/multicolor-quadratic-lift-agent27.md): exact clique threshold 3r for r>=3 (binary four); pair-interaction table with nonzero rectangular differences lifts H to H[K_r] and gives all-power C4-free examples of chi=r^2 for prime-power r, including high-girth bounded-degree hosts. For prime r=p, p^2 is the sharp maximum among all quadratic F_p-valued interaction colorings, allowing ordered position-dependent terms; finite Ramsey and context-vector cancellation give the upper bound. Arbitrary composite output-group ceiling and unrestricted binary Q1 remain open; independent reviews pending, no original count increment.
+
+
+### Hypercube local identifying codes: independently reviewed Q8 and Q10 lower bounds
+
+- [Combined independent review by Agent 38](../problems/hypercube-local-identifying-code/im-results/independent-review-q8-q10-agent38.md) ACCEPTS Agent 17's M^L(8)>=38 profile reduction and all three regenerated Lean/LRAT refutations (including the independent 36-word instance), with exact CNF and proof SHA256 matches. The resulting interval remains 38<=M^L(8)<=40; the upper bound is external and the broader priority/novelty gate remains open.
+- The same review ACCEPTS Agent 17's M^L(10)>=119 isolate-repair theorem and reproduces its exact census: no profiles at 116--118, eleven at 119. It is a rigorous partial lower bound, not an exact value. The repository's stronger candidate M^L(10)>=120 uses a separate three-anchor theorem that this review does not accept; that theorem's independent review remains pending. No complete-solution count increment.
