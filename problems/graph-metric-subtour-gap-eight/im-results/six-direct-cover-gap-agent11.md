@@ -41,23 +41,41 @@ corresponding to the six pair constraints
 ]
 These are precisely the edge sets of two disjoint triangles on the six direct-edge labels.
 
-## Exact cover optima
+## Exact cover optima and subtour-LP value
 
-Write (x_jge0) for the capacity on direct edge (j). The bridge-cut constraints reduce, after deleting redundant supersets, to
-[
-egin{array}{lll}
-x_1+x_2ge1,&x_0+x_3ge1,&x_1+x_4ge1,\\
-x_2+x_4ge1,&x_0+x_5ge1,&x_3+x_5ge1.
-end{array}
-]
-The assignment (x_j=1/2) for all six labels is feasible and has cost three. It is optimal: assign dual weight (1/2) to each of the six pair constraints. Each direct-edge variable occurs in exactly two constraints, so every dual load is one and the dual objective is three. Hence the fractional cover optimum is exactly (f=3).
+Write \(x_j\ge0\) for the capacities on the six direct edges. The bridge-cut cover constraints reduce, after deleting redundant supersets, to
+\[
+\begin{array}{lll}
+x_1+x_2\ge1,&x_0+x_3\ge1,&x_1+x_4\ge1,\\
+x_2+x_4\ge1,&x_0+x_5\ge1,&x_3+x_5\ge1.
+\end{array}
+\]
+The assignment \(x_j=1/2\) is a fractional cover of value three. It is optimal: assign dual weight \(1/2\) to each pair constraint. Each direct-edge variable occurs in exactly two constraints, so every dual load is one and the dual objective is three. Hence the fractional direct-link cover optimum is \(f=3\).
 
-The six constraints form two disjoint triangles. Each triangle requires at least two selected vertices in an integral cover, and choosing two vertices from each triangle suffices. Thus the integer cover optimum is exactly (	au=4), and
-[
-	au-f=1.
-]
+The six constraints form two disjoint triangles. Each triangle requires at least two selected vertices in an integral cover, and choosing two vertices from each suffices. Thus the integer cover optimum is exactly \(\tau=4\), and \(\tau-f=1\).
 
-For the weighted kernel, each tree path has length two and each direct path has length one. The nine tree paths contribute 18 to the baseline LP cost; the direct-link cover contributes three. The resulting subtour-LP value is therefore (H=21). The assignment is feasible for every kernel cut: a cut crossing one tree edge has at least two direct edges crossing it, and a cut crossing at least two tree edges already has baseline capacity at least two. The exact kernel cut check also certifies the required 3-edge-connectivity.
+For completeness, the full subtour-LP optimum of the subdivided graph is also exactly \(H=21\); this does not follow merely by adding the direct-cover optimum to a presumed fixed tree-path cost. Let \(a_e,b_e\) be the capacities on the two edges of the length-two subdivision of tree edge \(e\). The cut isolating its degree-two subdivision vertex gives
+\[
+a_e+b_e\ge2
+\]
+for each of the nine tree edges. For each of the six tree edges whose direct-link crossing mask is one of the six minimal pairs above, there are two further cuts, one for each side of the tree-edge split. Their constraints are
+\[
+a_e+x_i+x_j\ge2,\qquad b_e+x_i+x_j\ge2
+\]
+when the pair row is \(\{i,j\}\). Multiply each of these twelve inequalities by \(1/4\) and sum. Every direct variable occurs in exactly two pair rows, so its total coefficient is one. The result is
+\[
+\sum_{j=0}^5x_j+\frac14\sum_{e\in P}(a_e+b_e)\ge6,
+\]
+where \(P\) is the set of six selected tree edges. Adding the remaining three subdivision-vertex inequalities with coefficient one gives
+\[
+\sum_jx_j+\sum_{e\in E_T}(a_e+b_e)
+\ge 6+\frac34\sum_{e\in P}(a_e+b_e)
++\sum_{e\notin P}(a_e+b_e)
+\ge 6+9+6=21.
+\]
+This is a dual certificate for \(H\ge21\).
+
+The assignment \(a_e=b_e=1\) for all nine tree edges and \(x_j=1/2\) for all six direct edges attains cost 21 and is feasible for every cut. A cut containing a subdivision vertex alone has capacity two. For any cut of the branch vertices, if at least two tree edges cross, the tree-path capacities already contribute two; if exactly one tree edge crosses, its direct-link mask has at least two members, contributing one more unit alongside the one tree-path unit. A nontrivial branch cut cannot cross zero edges of the spanning tree. Therefore \(H=21\) exactly.
 
 ## Exact metric tour
 
