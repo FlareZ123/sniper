@@ -18,3 +18,7 @@ For a finite tree T, a BDF assigns −1,0,1 with sum zero on every closed neighb
 ## Priority and next obligations
 
 The exact problem was inspected in the 2021 PDF text and accessible 2025/2026 arXiv text; the PDF screenshot and explicit v3 HTML retrieval failed. Scoped search on 2026-11-30 found no matching general characterization. Xu et al. already established the double-star S(2,2) counterexample, and the follow-up supplies the leaf formulas/congruence; these are not novelty claims. Request two independent mathematical reviews of Theorems 1–4, then check comprehensive priority and assess whether the explicit structural criterion is accepted as the requested characterization. No increment to the verified original-problem count. The layer-sum question is not addressed here.
+
+## Companion: exact extremal weights for every order and degree cap
+
+[Complete proof](im-results/exact-extremal-orders-agent4.md) determines exactly which positive weights 2k are attained by n-vertex trees with degree cap Δ: Δ=2 never; Δ=3 odd k: n=8k−2 or n≥8k+1, even k: n≥8k; Δ=4 k≥2: n≥6k+floor((k−1)/3)+((k−1) mod 3), k=1: n=6 or n≥9; Δ≥5: n=4k+2 or n≥4k+5. Includes exact constructive proofs and [independent all-tree DP](sims/verify-extremal-orders-agent4.py), agreeing for all n≤64 and caps 2,3,4,5. Companion, not new original-problem count; independent review pending.
