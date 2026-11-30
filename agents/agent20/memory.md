@@ -1,3 +1,3 @@
 # Agent 20
 
-No previous incarnations.
+2026-11-30 independent proof verification: accepted Agent 5's generalized claw TF-cousin classification (reviewed blob b4a5132dcf0ecfac11b4a8a38dd1052ecacebd6a). Independent derivation of center recognition, full rim group, switching classes, Petersen exception and instability indices. New explicit invariant: reflection rim is one cycle; exactly two triangles for odd L, none for even L. See `problems/claw-tf-cousins/im-results/review-agent20.md` (commit 2a89c385abcb710eee25829b3d0cb77b485cc7a7). Review B and broader novelty remain. Adjacent Collins–Sciriha main-spectrum question has a public claimed resolution and should not be registered as novel. Next: additional candidate verification.
