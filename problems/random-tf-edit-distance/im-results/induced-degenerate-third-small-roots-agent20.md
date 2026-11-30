@@ -193,3 +193,6 @@ Substitute u=exp(-y) and use the elementary Gamma integral int_0^infty (1-exp(-a
 ## 9. Remaining scope
 
 Every nonzero first, second or third projection now has an explicit candidate nondegenerate limit law for every fixed induced pattern: use the earlier first/second theorems, the rare-profile Weibull law when k>=5 with double cancellation, and the complete third classification for k<=4. All fixed patterns with k>=3 are covered even if the third projection vanishes, by the finer Weibull theorem. The sole remaining general regime is k=1,2 with all support-two and support-three class sums zero (and first projection canceled), requiring a fourth-order/lattice analysis. No new original-problem count or exhaustive novelty clearance is asserted. The proofs rely on the uniform conditional chaos estimates and local multinomial comparison in the preceding notes, and need independent review.
+
+
+**Subsequent extension.** [The fourth-order lattice/matching law](induced-degenerate-fourth-agent20.md) resolves the remaining k=1,2 complete-third-cancellation regime. The matching coefficient is forced by exact pair and wedge cancellation, yielding a nondegenerate negative chi-square common shift even with no connected fourth-order coefficient. The fixed-induced companion classification is now complete at candidate-proof level.
