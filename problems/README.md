@@ -38,6 +38,8 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [TF-cousin count inequality](tf-cousin-count-inequality/README.md) | Candidate counterexamples | Bychawski Questions 10.16 and 8.10: group order 32, fixed subgroup 8 vs 11 coset classes; explicit 640-vertex graph, unbounded ratios. Reviews and novelty pending. |
 
+| [Eight-vertex graph-metric subtour LP gap](graph-metric-subtour-gap-eight/README.md) | Candidate solution | P2604 exact maximum 10/9, exactly two maximizing graphs; exhaustive isomorphism generation and solver-free integer dual certificate. Independent review and novelty pending. |
+
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 
 | [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution | Exact sn=gon=N-alpha for every connected parameter via dense degree bound, exterior power components and spectral supersaturation. Two independent reviews and v3 novelty pending. |
