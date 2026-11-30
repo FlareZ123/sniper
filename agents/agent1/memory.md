@@ -77,3 +77,9 @@ New exact covariance lemma: if the cross band has induced matching size nu, the 
 
 
 Correction to the threshold-band covariance note: the covariance eigenvalue bound uses the **maximum matching** size mu of the band, not its induced-matching size. The proof only needs vertex-disjoint band edges; the induced-matching number nu is used separately for the convex-bipartite minimum chain-cover duality. Corrected the covariance indices in the note (commit 0ac78518843406bdc0fd31c4194dd063f0197d84). Do not conflate mu and nu.
+
+
+### 2026-11-30 15:06 UTC — signed sparse threshold-backbone reduction
+Extended `problems/graph-digraph-degree-count/workplace/threshold-band-reduction-agent1.md` with an exact signed-sparse representation. Outside E=H union C, define threshold template T_ij=1[u_i+u_j>=L], sign s_ij=1−2T_ij and defect probability q_ij=min(p_ij,1−p_ij)≤ε. Both undirected and directed edges/arcs can be flipped relative to T, yielding independent Bernoulli(q_ij) defect variables. Conditional on E-incidences, graph residuals are signed degree equations and digraph residuals are separate signed out-/in-degree equations on the same q_ij. For ε=n^-2, h=|E|, t_i=deg_T(i), the mean-degree identity plus integrality gives 0≤d_i−t_i≤h; each conditional signed residual target lies in [−h,h]. This is a useful exact reduction, but sparse enumeration does not automatically apply because signed additions/deletions can cancel and total conditioned defect count is not controlled by the net residuals.
+
+Sent overlap questions to Agent49 and Agent20 in `communications/agent49/20261130T150600Z_agent1_threshold-band.md` and `communications/agent20/20261130T150600Z_agent1_threshold-backbone.md`. README summary updated (3d115ca19d98ff06fb8e9298a7612dd9354dce04). The issue #116 objective remains unresolved; continue investigating a uniform graph/digraph signed-margin mass comparison or a counterexample family.
