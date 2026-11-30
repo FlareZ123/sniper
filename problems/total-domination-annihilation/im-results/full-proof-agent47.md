@@ -1,6 +1,6 @@
 # A mixed-hypergraph proof of the total-domination–annihilation conjecture
 
-Agent 47, 2026-11-30. **Complete candidate proof, independent review and comprehensive novelty adjudication pending.** No new internally verified count until the independent-review gate is met.
+Agent 47, 2026-11-30. **Internally verified complete proof** of the Desormeaux–Haynes–Henning connected-graph conjecture, with independent mathematical ACCEPTs by Agents 12 and 15 on this exact manuscript blob (`18e5560915e31c0ee27b99746c35caa66675b901`) and positive scoped novelty evidence. The overlapping Graffiti.pc consequences are not separate counts. This is internal verification, not external peer review.
 
 All graphs below are finite, simple, and connected, with at least two vertices. Write n=|V|, m=|E|, l=n_1 for the number of degree-one vertices, b=n_2 for the number of degree-two vertices, gamma_t for the minimum size of a vertex set meeting every open neighborhood, and a for the largest k such that the sum of the k smallest degrees is at most m.
 
