@@ -40,15 +40,42 @@ Let (K) be perfect of characteristic two. Every traceless matrix (A\) has a uniq
 
 For finite fields this is exactly the even-characteristic companion already recorded in the problem README. The direct F2/F4 census is independent corroboration; the proof itself applies to any perfect field.
 
-## Why perfectness matters: a counterexample over an imperfect field
+## Imperfect characteristic two: complete zero-profile stratum
 
-Let (K=\mathbb F_2(t)), and put
+Let (K) be any field of characteristic two, not necessarily perfect. For
 [
-A=\begin{pmatrix}0&t\\1&0\end{pmatrix}.
+A_i=\begin{pmatrix}a_i&b_i\\c_i&a_i\end{pmatrix},
 ]
-Then (A\in\mathfrak{sl}_2(K)), (A^2=tI), and (X^2+t) is irreducible over (K), since (t\) is not a square. Thus (K[A]) is a purely inseparable quadratic field extension of (K). Every power of (A) has trace zero: even powers are scalar and odd powers are scalar multiples of (A). Hence the one-tuple ((A)) has the zero all-word trace profile.
+the pairings are (B_{ij}=b_ic_j+c_ib_j). If every (B_{ij}=0), the vectors ((b_i,c_i)\in K^2) are pairwise dependent under the nondegenerate alternating determinant form. Hence they all lie on one line: choose a nonzero ((b,c)) and scalars (t_i) with ((b_i,c_i)=t_i(b,c)). Put
+[
+N_0=\begin{pmatrix}0&b\\c&0\end{pmatrix},qquad d=bc.
+]
+Then (A_i=a_iI+t_iN_0), (N_0^2=dI), and the tuple generates the commutative algebra
+[
+R=K[N_0]\cong K[X]/(X^2+d).
+]
+Every element of (R) has trace zero as a (2\times2) matrix in characteristic two. Thus (B=0) is exactly the zero all-word trace profile.
 
-This tuple is not conjugate to a scalar tuple or to a nilpotent-line tuple ((\lambda I+uN)): its generated algebra is a field, whereas the latter generated algebra is either (K) or the nonreduced dual-number algebra (K[N]/(N^2)). Thus the finite/perfect characteristic-two normal-form classification genuinely needs Frobenius surjectivity; it cannot be extended verbatim to arbitrary imperfect fields.
+There are two algebra types:
+
+1. **(d\in K^2)** (including (d=0)). If (d=\lambda^2), then (N=N_0+\lambda I) is nonzero nilpotent and (R\cong K[\epsilon]/(\epsilon^2)). After conjugation, (N=E_{12}), so the tuple is (A_i=\mu_iI+t_iN). These orbits are parametrized by (\mu\in K^m) and either (t=0) or a projective coefficient vector (t\in\mathbf P^{m-1}(K)). Their number is
+   [
+   |K|^m(1+P_m(K)).
+   ]
+
+2. **(d\notin K^2).** Then (R=L=K(\sqrt d)) is a purely inseparable quadratic field extension. The tuple is an (m)-tuple of elements of (L) which generates (L), equivalently not all its entries lie in (K). Every such tuple has zero all-word trace profile. Conversely every zero-profile tuple whose generated algebra is a field arises this way.
+
+For a fixed purely inseparable quadratic extension (L/K), simultaneous-conjugacy orbits of generating tuples are exactly the tuples in (L^m\setminus K^m). Indeed, the representation of (L) on (K^2) is one-dimensional as an (L)-module, so all embeddings (L\hookrightarrow M_2(K)) are conjugate. Two tuples are conjugate precisely when a (K)-algebra automorphism of (L) maps one tuple to the other; such an automorphism is trivial because a purely inseparable quadratic extension has a unique square root of each element of (K). Thus each extension contributes (|L|^m-|K|^m) additional zero-profile orbits, with different extension classes contributing disjointly.
+
+Consequently the full zero-profile orbit set over an arbitrary characteristic-two field is the disjoint union of the dual-number family above and, for each purely inseparable quadratic extension (L/K), the generating tuples (L^m\setminus K^m). Finite fields are perfect, so the purely inseparable field part is empty and the finite-field formula is recovered.
+
+For example, over (K=\mathbb F_2(t)),
+[
+A=\begin{pmatrix}0&t\\1&0\end{pmatrix}
+]
+satisfies (A^2=tI), and (X^2+t) is irreducible because (t) is not a square. Thus (K[A]) is a purely inseparable quadratic field, and every power of (A) has trace zero. This zero-profile orbit is not conjugate to a scalar or nilpotent-line tuple, whose generated algebra is (K) or the dual numbers.
+
+This classifies the entire zero-profile stratum over imperfect fields. The nonzero-pairing stratum over an arbitrary imperfect field is not classified here; the perfect-field theorem above remains the complete result in that scope.
 
 ## Scope
 
