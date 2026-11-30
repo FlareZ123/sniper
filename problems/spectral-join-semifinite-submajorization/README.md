@@ -15,3 +15,7 @@ The finite-dimensional Question 3.5 is already answered by Aouichaoui–Lee [arX
 ## Sharp norm replacement for the externally disproved maximal-modulus triangle conjecture
 
 [Norm theorem](im-results/maximal-modulus-sharp-norm-agent33.md): for all unitarily invariant norms, the optimal constant controlling the maximal spectral modulus of a sum by the sum of maximal moduli is exactly the symmetric-gauge norm of duplication and truncation. Weak log-majorization yields the upper bound; explicit arbitrarily small real rotations realize sharpness. Schatten constants are 2^(1/p) in dimensions at least two; operator constant 1 and Ky Fan k≥2 constant 2. Colbrook's prior two-unitary Loewner disproof is not claimed anew. Companion only, priority and review pending.
+
+## Exact type-II boundary
+
+[Type-II characterization](im-results/type-II-universal-join-boundary-agent33.md): in every semifinite type II factor the upper-tail integrability condition is necessary and sufficient for universal measurable spectral joins of positive families whose finite partial sums are bounded by S, equivalently all countable bounded positive decompositions converging to S in measure. If the condition fails, donor spectral bands and small signed graph projections give a decomposition with one fixed positive-trace projection contained in every upper projection of any putative spectral bound. The necessity is not asserted for nonfactors. Companion, review/priority pending.
