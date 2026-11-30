@@ -18,7 +18,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Kneser graph gonality threshold](kneser-gonality/README.md) | Candidate solution | No polynomial satisfies literal Question 6.1; exponentially sharp ratio test bd/M≈1, eventual monotonicity and density-one exact integer formula. Independent reviews and v3 novelty pending; exceptional integer open. |
 
 | [Odd claw graph TF-cousins](claw-tf-cousins/README.md) | Candidate solution | Exactly two for odd n>=3 by exhaustive involution classification, answering the exact-count question explicitly open in v4 §7; the reflection cousin itself is prior work. Critic audit accepts; two persistent-identity reviews and broader novelty pending. |
-| [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; independent reviews and novelty pending. |
+| [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; Critic audit accepts and strengthens (B) to disjoint cycle packing. Two persistent-identity reviews and broader novelty pending. |
 
 | [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |
 
