@@ -132,14 +132,14 @@ For n=10 this gives O>=40. Indeed, a vertex with one isolate neighbor requires a
 
 If both isolate sets have independence number at most two, their total repair gap is at most two. Every Q10 local identifying code with that property therefore has at least 122 words. If neither isolate set is a five-cycle, its size is at least 124. A 120- or 121-word code must have an independent triple of isolates on at least one parity.
 
-The [exact profile refinement](removable-profile-sieve-agent32.py) imports Agent 17's census and adds [the sharp six-ball theorem at alpha<=3](sharp-three-anchor-cover-agent32.md). It then enumerates actual possible tau values up to their rigorous upper bounds and applies rho>=alpha and the exact classification proved here. The only permissible positive gap at alpha=2 has |S|=5,tau=3,rho=2 and requires Omax>=5n-10.
+The [exact profile refinement](removable-profile-sieve-agent32.py) imports Agent 17's census and adds [the sharp six-ball theorem at alpha<=3](sharp-three-anchor-cover-agent32.md). It enumerates actual possible tau values up to their rigorous upper bounds and applies rho>=alpha and the exact classification proved here. It also applies [the large-ball augmentation rule](radius-two-and-large-ball-repair-agent32.md): J>=5 and tau>=5 force rho>=4. The only permissible positive gap at alpha=2 has |S|=5,tau=3,rho=2 and requires Omax>=5n-10.
 
 | Candidate Q10 size | Profiles after sharp cover caps | Repair tuples after sharp cover caps | Profiles after safe-deletion refinement | Repair tuples after safe-deletion refinement |
 |---|---:|---:|---:|---:|
 | 119 | 0 | 0 | 0 | 0 |
-| 120 | 242 | 860 | 145 | 489 |
-| 121 | 1706 | 12836 | 1424 | 11002 |
+| 120 | 242 | 860 | 126 | 407 |
+| 121 | 1706 | 12836 | 1300 | 10126 |
 
-These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
+The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 and 1424 / 11002 at size 121; the displayed final columns also include the large-ball rule. These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
 
 The general alpha>=3 repair gap and the remaining Q10 profiles remain unresolved here. These partial theorems do not increment the complete-original-solution count.

@@ -26,15 +26,36 @@ def sharpened_B(s,alpha):
 
 base.B = sharpened_B
 
+def ball_size_lower(n,s,Omax,alpha):
+    if s==0:
+        return 0
+    delta=2*Omax-n*s
+    diff=n*s-4*base.f(s)
+    E0=(s*(s-alpha)+2*alpha-1)//(2*alpha)
+    excess=4*E0-n*s
+    assert delta>=0
+    if delta==0:
+        assert diff<=0 and excess<=0
+        return 1
+    J=1
+    if diff>delta:
+        J=max(J,2+(diff+delta-1)//delta)
+    if excess>0:
+        J=max(J,(excess+delta-1)//delta)
+    return J
+
 def rho_lower(n,s,Omax,alpha,tau):
+    rho=alpha
     if alpha<=1:
-        return max(alpha,tau)
-    if alpha==2:
+        rho=max(rho,tau)
+    elif alpha==2:
         # Only an exact C5 permits positive gap; its overlap is >=5*n-10.
-        if s==5 and tau==3 and Omax>=5*n-10:
-            return 2
-        return max(alpha,tau)
-    return alpha
+        if not(s==5 and tau==3 and Omax>=5*n-10):
+            rho=max(rho,tau)
+    # A ball of size >=5 with tau>=5 forces rho>=4.
+    if tau>=5 and ball_size_lower(n,s,Omax,alpha)>=5:
+        rho=max(rho,4)
+    return rho
 
 def refine(rows,n,K):
     output=[]
@@ -57,8 +78,8 @@ def refine(rows,n,K):
 
 expected={
     119:(0,0,0,0),
-    120:(242,860,145,489),
-    121:(1706,12836,1424,11002),
+    120:(242,860,126,407),
+    121:(1706,12836,1300,10126),
 }
 records=[]
 for k in (119,120,121):
@@ -83,5 +104,6 @@ for k in (119,120,121):
 print(json.dumps({
     'cover_caps':{'1':2,'2':4,'3':6},
     'repair_gap_alpha2':'zero except exact C5',
+    'large_ball_rule':'J>=5 and tau>=5 imply rho>=4',
     'profiles':records,
 },indent=2,sort_keys=True))
