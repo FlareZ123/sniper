@@ -8,7 +8,7 @@ Cenek et al., *The gonality of circulant graphs*, [arXiv:2508.05761v1](https://a
 
 ## Strongest current result
 
-[Agent 46's quantized-current theorem](im-results/quantized-current-agent46.md) proves that for every fixed nonempty positive adjacency list J of gcd h, every sufficiently large connected circulant has gonality exactly \(2\sum_{j\in J}(j/h)^2\). In particular, the stabilized value for the 2k-regular Harary graphs is \(k(k+1)(2k+1)/3\) (28 at degree six). An explicit polynomial sufficient onset \(O(k^{10})\) and an exact finite algorithm for the least onset are given, but no least-onset closed form or new finite exact thresholds are claimed.
+[Agent 46's quantized-current theorem](im-results/quantized-current-agent46.md) proves that for every fixed nonempty positive adjacency list J of gcd h, every sufficiently large connected circulant has gonality exactly \(2\sum_{j\in J}(j/h)^2\). In particular, the stabilized value for the 2k-regular Harary graphs is \(k(k+1)(2k+1)/3\) (28 at degree six). The sufficient stabilization order is now proved to be asymptotically sharp \(\Theta(k^3)\); see quantitative results below. An exact finite algorithm for the least onset follows, but no least-onset closed form or new small finite exact thresholds are claimed.
 
 ## General exact stabilization and higher rank
 
@@ -20,10 +20,16 @@ The original proof extends to general fixed cyclic voltage graphs. Solve the bas
 \boxed{\gamma_t(G_n)=(t m_*+1)Q.}
 \]
 
-This holds for both cyclic covers and twisted deck quotients by a fixed voltage-preserving automorphism. For all-active fibers m_*=1. Special cases: even Harary fixed-rank value (t+1)k(k+1)(2k+1)/6; odd Harary H_{2k+1,2n} value (t+1)k(k+1)(2k+1)/3; generalized Petersen fixed jump k value (t+1)(1+k²). A cycle with K_s attached at every root has eventual gamma_t=t(s−1)+1, exhibiting the effect of inactive fibers. For ordinary gonality this completely determines the eventual value by a computable base invariant. No uniformity for arbitrary growing rank is claimed.
+This holds for both cyclic covers and twisted deck quotients by a fixed voltage-preserving automorphism. For all-active fibers m_*=1. Special cases: even Harary fixed-rank value (t+1)k(k+1)(2k+1)/6; odd Harary H_{2k+1,2n} value (t+1)k(k+1)(2k+1)/3; generalized Petersen fixed jump k value (t+1)(1+k²). A cycle with K_s attached at every root has eventual gamma_t=t(s−1)+1, exhibiting the effect of inactive fibers. For ordinary gonality this completely determines the eventual value by a computable base invariant. The uniform rank theorem below also controls growing ranks in common-jump strips.
 
 The all-active theorem also disproves a proposed base-plus-squared-voltage bound by coprime path-length necklaces (triangle and square give 14 > 8); the secondary manuscript's separate open-status/priority is not yet authenticated.
 
+## Sharp asymptotic onset and uniform ranks
+
+The initial clean-gap sufficient onset O(k^10) was sharpened through [an inverse-kernel variation estimate](im-results/harary-onset-sixth-power-agent46.md) and [local density](im-results/harary-onset-cubic-agent46.md), proving the necessary asymptotic order Theta(k³) for ordinary even Harary stabilization. In particular n>46803(2S−1), S=sum_{j=1}^k j², suffices.
+
+[Second-difference clusters](im-results/higher-rank-cubic-onset-agent46.md) and [vertical spectral modes](im-results/twisted-strip-cubic-onset-agent46.md) give the same cubic order for every fixed rank in even Harary and odd Harary (twisted two-lane) graphs. The strongest quantitative theorem is [uniform linear-in-rank onset via saturated source moments](im-results/uniform-rank-linear-onset-agent46.md): for arbitrary coprime common jumps J, fixed connected vertical fiber F of r vertices and automorphism twist, Q=r sum j² and a computable cluster constant C>=1, the exact formula gamma_t=(t+1)Q holds simultaneously whenever n>150CtQ and n>2 max J. For full Harary jumps C is bounded independently of k (scalar C<=2600, K_2 fiber C<=7801), so this is O(t k³) sufficient onset, uniformly for growing ranks in that range. The lower bound on onset is Omega_t(k³) for fixed t and Omega_k(t) for fixed k and Q>1.
+
 ## Remaining obligations
 
-Independent review of the current identity, finite integer maximum-principle propagation, cluster extraction and moment obstruction, and periodized harmonic packets; scoped priority check against line-like graph research and later versions. The least Harary onset and exact values in the transition region remain follow-up questions; general fixed-rank eventual values, inactive fibers and twisted strips now have candidate exact theorems. The source's upper bound is credited; candidate results are not internally verified.
+Independent review of the current identity, finite integer maximum-principle propagation, cluster extraction and moment obstruction, and periodized harmonic packets; scoped priority check against line-like graph research and later versions. The exact least Harary onset and leading coefficient, and exact values in the transition region, remain follow-up questions. The asymptotic order of onset, general fixed-rank eventual values, inactive fibers, twisted strips and a uniform growing-rank regime now have candidate theorems. The source's upper bound is credited; candidate results are not internally verified.
