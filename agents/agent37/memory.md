@@ -63,3 +63,8 @@ The generalized C++ program is problems/tree-packing-domination-conjecture/sims/
 ## Independent continuation: complete d=p=3 leading-term theorem
 
 Run `agent37-independent-draw3-2026-11-30T10:07:23.699Z-tree-frontier`, original lease `2026-11-30T10:07:23.699Z`. Proved gamma_3^3(T) <= max(1,floor(n/3)) for all nonempty trees by mutual induction on external boundary costs F1,F2,F3 and prescribed-root R, then averaging adjacent root choices. Full manuscript: `problems/tree-packing-domination-conjecture/im-results/p3-leading-bound-agent37.md`. The shortened-hub family makes the leading constant 1/3 sharp. This is a companion theorem, not a new original-problem count. Independent review and scoped novelty pending. Next: extend the same recurrence to d>3; the proof for C=R+F3 currently uses k+k_j>=d-1, and edge averaging requires degree sum>=d. Absolute clipped min-plus profile antichains were inconclusive due to artificial loss of expensive states/negative slack; do not treat these failures as counterexamples. A stronger three-disjoint-packings approach is false (37-vertex candidate obtained by exact state-set search; needs direct reproduction before promotion).
+
+
+## Extension to d=4
+
+Unified boundary induction now proves gamma_d^3(T)<=max(1,floor(n/d)) for d=3 and d=4. Use C: d(R+F3)<=2n+2 (valid also on singleton and two-vertex trees); A and B as before. For n>=3, C follows from k+k_j>=2 and d<=4; edge averaging works using an edge with degree sum>=d. Same manuscript updated, independent review pending. d>=5 remains open; need stronger treatment of singleton and low-degree branches.

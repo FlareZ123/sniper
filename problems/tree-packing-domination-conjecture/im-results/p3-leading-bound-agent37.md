@@ -1,4 +1,4 @@
-# Sharp leading-order bound for 3-packing, 3-distance domination in trees
+# Sharp leading-order bound for 3-packing, d-distance domination in trees: d=3,4
 
 **Status:** complete analytic companion theorem, awaiting independent mathematical review and scoped novelty assessment. This does not increment the distinct original-problem count: Bujtás et al., Conjecture 6.2, is already internally refuted.
 
@@ -8,7 +8,7 @@ For every nonempty finite tree (T) of order (n),
 [
 \gamma_3^3(T)\le \max\{1,\lfloor n/3\rfloor\}.
 ]
-Here a 3-packing has pairwise distances at least four, and the domination radius is three. The asymptotic coefficient (1/3) is optimal, by the already established [shortened-hub construction](short-hub-agent4.md) with (d=p=3). The theorem replaces the finite-only conclusion for (d=3) in the [rooted-profile census](p3-leading-term-profile-census.md); it does not yet prove the corresponding assertion for (d>3).
+Here a 3-packing has pairwise distances at least four, and the domination radius is three. The asymptotic coefficient (1/3) is optimal, by the already established [shortened-hub construction](short-hub-agent4.md) with (d=p=3). The theorem replaces the finite-only conclusion for (d=3) in the [rooted-profile census](p3-leading-term-profile-census.md); the final section extends the proof to d=4.
 
 ## Rooted boundary costs
 
@@ -83,3 +83,33 @@ At least one root choice has size at most (n/3), hence at most (\lfloor n/3\rflo
 ## Remaining work
 
 The identities (1) and construction (2) also hold for every (d\ge3) when the domination radius is (d) and the packing radius remains three. The numerical induction above is specific to (d=3): the (C) step only guarantees (2n/d) by this argument when (k+k_j\ge d-1), and the two-root averaging also has a degree-sum condition. Extending those two steps to arbitrary (d) is the next proof obligation. A finite census is not a substitute for this theorem or its independent review.
+
+## Extension to domination radius four
+
+**Theorem.** For $d=4$ and every nonempty tree $T$ of order $n$, $\gamma_4^3(T)\le\max(1,\lfloor n/4\rfloor)$. The shortened-hub family makes the leading constant $1/4$ sharp.
+
+The structural identities (1) and construction (2) hold with domination radius $d=4$ (the distance-four packing arguments are unchanged). In fact the following unified inequalities hold for both $d=3,4$:
+$$
+\begin{aligned}
+A(U):\quad d(F_1(U)+F_2(U))&\le 2(n-1),\\
+B(U):\quad d(F_2(U)+F_3(U))&\le 2n,\\
+C(U):\quad d(R(U)+F_3(U))&\le 2n+2.
+\end{aligned}
+$$
+For $n=1$, all $F_r$ vanish and $R=1$, so all bounds hold. For $n=2$, $R=1$ and $F_3=1$ if $d=3$, $F_3=0$ if $d=4$, so $C$ holds. Induct on $n$. As before, $A$ follows by summing $B$ over the children. For $n\ge3$, choose a child $j$ with $k+k_j\ge2$ (where $k,k_j$ are the respective numbers of children). The same expansion of $R(U)+F_3(U)$ using (1) and (2) and the smaller $A$ inequalities yields
+$$
+d(R(U)+F_3(U))\le 2d+2(n-1-k-k_j)\le2n+2.
+$$
+This proves $C$. For any nonleaf, choose any child $j$ in (2). Combine $F_2(U)=\sum_i F_3(U_i)$ with $B$ on all children other than $j$ and $C$ on $j$:
+$$
+d(F_2(U)+F_3(U))\le2\sum_i n_i+2=2n.
+$$
+This proves $B$ without any exceptional child cases.
+
+Finally, when $n\ge4$, some edge $vw$ has degree sum at least four: either there is a vertex of degree at least three, or the tree is a path with an edge between two internal vertices. For $d=3$, an edge with degree sum at least three exists when $n\ge3$. The earlier adjacent-root averaging formula now gives
+$$
+d(R_v+R_w)\le2d+2(n-2-k)\le2n
+$$
+because $k=\deg(v)+\deg(w)-2\ge d-2$. One of the two rooted optima has size at most $\lfloor n/d\rfloor$. For $n<d$, one center suffices.
+
+Thus the leading floor bound is established for $d=3,4$ and remains open for $d\ge5$. For larger radii the unified $C$ fails already on the singleton; even away from singleton children, low-degree branches can make the displayed $C$ estimate inadequate. The analytic proofs require independent review; this remains a companion theorem with no original-problem-count increment.

@@ -53,13 +53,13 @@ Executed checks:
 
 The original 61-vertex example is formally certified in Lean; the all-parameter and hierarchical families are supported by self-contained analytic proofs, not inferred from finite computation.
 
-The [new mutual-induction theorem](im-results/p3-leading-bound-agent37.md) proves the **exact leading-order floor bound for d=p=3** for all nonempty trees:
+The [new mutual-induction theorem](im-results/p3-leading-bound-agent37.md) proves the **exact leading-order floor bound for p=3 and d=3,4** for all nonempty trees:
 \[
-\gamma_3^3(T)\le\max\{1,\lfloor n/3\rfloor\}.
+\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\},\qquad d\in\{3,4\}.
 \]
-Three rooted boundary-cost inequalities are proved by induction over child subtrees, then two adjacent prescribed-root choices are averaged. The shortened-hub family makes the asymptotic coefficient 1/3 sharp. This analytic companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
+Three rooted boundary-cost inequalities are proved by induction over child subtrees, then two adjacent prescribed-root choices are averaged. The shortened-hub family makes the asymptotic coefficients 1/3 and 1/4 sharp. This analytic companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
 
-For p=3 and d>3, the candidate bound \(\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\}\) remains open. The [exact profile census](im-results/p3-leading-term-profile-census.md) supports it through n=30 for d=4,5,6,10 and through n=20 for d=7,8,9. The original square-root correction is false. For p≥4 the hierarchical family gives an asymptotic lower bound 1/(d−floor(p/4)), not a proven optimum.
+For p=3 and d>4, the candidate bound \(\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\}\) remains open. The [exact profile census](im-results/p3-leading-term-profile-census.md) supports it through n=30 for d=5,6,10 and through n=20 for d=7,8,9. The original square-root correction is false. For p≥4 the hierarchical family gives an asymptotic lower bound 1/(d−floor(p/4)), not a proven optimum.
 
 ## Novelty assessment
 
