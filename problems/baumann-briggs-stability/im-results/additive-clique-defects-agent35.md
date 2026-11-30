@@ -77,12 +77,61 @@ Otherwise all private groups have pairwise cross edges. Give v the label minimiz
 
 For two-label lists the earlier sharper rectangle argument improves the budget: if P_i,P_j have a cross edge, the neighbor sets A_i,A_j are anticomplete. If some a in A_i sees a b in P_j, the edge ab is a witness for all A_j. Otherwise any cross edge ab of P_i,P_j witnesses all A_i. The witness weight is at least min(|A_i|,|A_j|), with no one-unit loss. Thus when all lists have two labels the stronger bound c_r(H)<=z+sigma(R) holds, where z counts exceptions whose private groups are anticomplete.
 
-For G=complement(H), the conjugate clique union associated with the greedy sequence starting at S satisfies every (n,k,t) condition satisfied by G (the capped-sum argument in the problem README). Its edge count is at least the true constrained minimum, so this also proves the coefficient-one actual-excess conclusion for this class. Unlike the prior one-exception and two-adjacent-exception results, the number of exceptions, their individual list sizes, and the residual clique number are unrestricted. Repeated/overlapping missing lists remain outside this theorem.
+For G=complement(H), the conjugate clique union associated with the greedy sequence starting at S satisfies every (n,k,t) condition satisfied by G (the capped-sum argument in the problem README). Its edge count is at least the true constrained minimum, so this also proves the coefficient-one actual-excess conclusion for this class. Unlike the prior one-exception and two-adjacent-exception results, the number of exceptions, their individual list sizes, and the residual clique number are unrestricted. Theorems 4–5 below extend this to certain repeated and overlapping missing lists.
+
+## Theorem 4: a repeated two-label pair, at any maximum anchor
+
+Suppose exactly two exceptions v,w use a given label pair {i,j}, and no other exception uses either label. These two exceptions can be colored, along with anchors i,j and private groups P_i,P_j, using just those two colors at cost at most 2 plus the weight of a witness family supported on P_i union P_j. Hence Theorem 3 extends to arbitrarily many such repeated-pair components mixed with singleton disjoint lists. The two exceptions need not be adjacent.
+
+**Proof.** Write A=N(v) intersect P_i, B=N(v) intersect P_j, C=N(w) intersect P_i, D=N(w) intersect P_j. By maximality of S, A,B are anticomplete, and C,D are anticomplete.
+
+If P_i,P_j are anticomplete, merge their anchors and use the freed color for both private groups as before, giving both exceptions the merged color. The cost is one plus the possible edge vw, at most two.
+
+Otherwise, if there is an edge cb between C and B, use {c,b} as a witness clique for the arbitrary defective set A union D. Indeed c cannot be in A and b cannot be in D, and every vertex of A misses both c (same independent group) and b (A,B anticomplete); every D vertex similarly misses both. Give v color i and w color j, at cost |A|+|D|, entirely covered by the witness. The case of an edge between A and D is symmetric, using colors j,i.
+
+We may now assume U=A union C and V=B union D are anticomplete. If U has a cross edge xy to P_j and V a cross edge x'y' to P_i (x,x' in P_i and y,y' in P_j, with x in U and y' in V), then y is outside V and x' outside U. Use the two disjoint witness blocks
+
+    ({x,y}, V minus {y'}), ({x',y'}, U minus {x}).
+
+They have weight |U|+|V|-2. Assign v color i,w color j, at cost |A|+|D|<=|U|+|V|.
+
+If V is anticomplete to all of P_i but U has a cross edge to P_j, that edge witnesses all of V. Give both exceptions color j. For every y in V adjacent to both exceptions, move y from its private color j to color i: this creates exactly one anchor conflict and no other conflict with private vertices (V is independent and anticomplete to P_i). Vertices adjacent to just one exception retain color j, costing one each. The total is |V| plus the possible edge vw, covered by the witness and the two-unit allowance. The case U anticomplete to P_j is symmetric. If both have no cross edge, any cross edge of P_i,P_j avoids U,V and witnesses their union; the same coloring works.
+
+All operations stay within the pair's palette, and all witness supports lie in its private groups. Thus this component can be combined with any other component using disjoint labels by Theorem 1. QED.
+
+## Theorem 5: overlapping two-label lists of multiplicity at most two
+
+Let S be a maximum clique of H minimizing the sum of degrees of its vertices among all maximum cliques. Equivalently S maximizes D_S, since its size is fixed. Suppose every exception has exactly two missing labels, and each anchor label belongs to at most two exceptional lists. Then
+
+    c_r(H) <= D_S + sigma(H-S) <= sigma(H).
+
+This is a new overlapping-list regime: the exception-label multigraph may contain arbitrary paths and cycles as well as parallel pairs.
+
+**Proof.** Put b=|E|=D_S, and for a private vertex p in P_i write m(p) for its number of missing edges to other private groups. Replacing anchor i by p gives another maximum clique. Minimal degree sum implies deg(p)>=deg(i). Both degrees agree on the other anchors and on the absence of neighbors within P_i (apart from the anchor itself, also a nonneighbor). Comparing their neighbors in the other private groups and in E gives
+
+    m(p) <= |N(p) intersect E| - |{v in E:i not in L(v)}|
+         <= |{v in E:i in L(v), p adjacent to v}| <= 2.        (3)
+
+For each exception v with list {i,j}, put A_{v,i}=N(v) intersect P_i and A_{v,j}=N(v) intersect P_j. These two sets are anticomplete. If both nonempty, (3) bounds each size by two: any member of one side misses the entire opposite side. Call an exception zero if the smaller size is zero; light if the smaller size is one; and heavy if both sizes equal two.
+
+The multigraph with labels as vertices and exceptions as edges has maximum degree two. Each parallel pair is an entire isolated component; handle it by Theorem 4, with a two-unit allowance and witnesses on its own private labels. Now consider the simple remaining components.
+
+If v is heavy and w shares label i with v, then w must have a different other label k. Every p in A_{v,i} misses both members of A_{v,j}; thus (3) forces p adjacent to w and all its missing cross edges are already used on P_j. Any q in A_{w,k} would be another missing cross neighbor of p, because the two neighbor sets for w are anticomplete. Hence A_{w,k} is empty. In particular w is zero, with its zero option at k, not i. Thus no heavy edge touches another nonzero edge.
+
+For a heavy edge with a cross edge between its private groups, assign either label, costing two, and use the two-label rectangle witness from Theorem 3, of weight at least two. Such heavy edges use disjoint pairs of labels. If its private groups are anticomplete, merge the anchors and color the union of private groups with the freed color as before, costing one. The neighboring zero exceptions use their other labels, so this merge causes no further conflict.
+
+For a light edge with sizes 1 and 2, assign the size-one label i. Its unique neighbor p in that group misses both vertices of the other group, so by exactly the same saturation argument as above any other edge at i must be zero. Thus this forced choice reserves a label not incident to any other nonzero edge. The remaining light edges have sizes 1 and 1 and form a simple graph of maximum degree two, disjoint from all already reserved labels. Orient each path towards one end and each cycle cyclically, assigning each edge to its head label. This gives distinct labels at cost one per light edge. Heavy labels and forced light labels cannot collide with them.
+
+Finally assign each zero edge to any zero label. No merged heavy label is a zero choice, as proved above. A monochromatic exception-exception edge among simple components must now involve a zero exception. Each zero exception can collide with at most one other exception (label incidence at most two), so the total additional cost is at most the number of zero exceptions. The cost in the simple components is therefore at most their number of exceptions plus the number of nonmerged heavy edges. The witness weights for the latter are at least twice that number. Their support is disjoint from every parallel component and from every other heavy pair, so all these witnesses and the Theorem 4 witness families satisfy Theorem 1 simultaneously. The parallel allowances are exactly their numbers of exceptions. Summing proves the theorem.
+
+The degree-minimizing anchor hypothesis is essential to (3); we do not claim that every maximum anchor has bounded private cross-defect degree. The theorem needs one such minimum-degree-sum maximum clique satisfying the incidence condition, not that every maximum clique does. QED.
 
 ## Computational corroboration and remaining frontier
 
 The [exact checker](additive-clique-defects-agent35.py) enumerates every possible clique T and positive-weight subset B disjoint from it, maximizes the weighted score for each block support, and uses subset packing DP over all disjoint supports. A separate maximum-clique recurrence computes sigma. All 1,252 nonempty graph-atlas graphs (42,901 possible positive-weight supports counted across graphs) and 1,000 seeded random graphs of orders 8–11 (313,011 supports) passed. This is corroboration, not a proof or a priority certification. A second [constructive witness checker](disjoint-list-witness-agent35.py) generated 12,000 seeded random multipartite instances with 2–6 groups and arbitrary subsets, of which 1,973 satisfied the pairwise-cross-edge/no-transversal hypotheses; every constructed family passed all clique, disjointness, anticompleteness, and weight checks.
 
+A [constructive coloring checker](overlap-pairs-agent35.py) also checked 250 qualifying minimum-degree maximum anchors from the graph atlas (151 with at least two exceptions) and 1,465 qualifying anchors from 12,000 seeded random graphs (369 with at least two exceptions). These samples did not exercise the heavy-witness branches; the analytic proof covers them. The program checks the degree inequality, orientation, coloring cost and any constructed witnesses.
+
 Two tempting stronger recurrences failed: a fixed-edge marginal c_2(J)<=c_2(J-{u,v})+number of vertices missing both endpoints is false on the triangle-free graph with edges 09,04,08,01,02,16,25,36,38,37,39,46,45,47,58 for edge 04 (2>0+1); and replacing maximum matching by arbitrary maximal matching in the triangle-free optimized-layer inequality is false on edges 07,01,16,14,13,27,24,37,48,45,57,56,78, where a maximal matching of size 2 gives bound 1 but c_2=2. These are route obstructions, not counterexamples to the optimized conjecture.
 
-Next: handle repeated and overlapping exceptional lists, e.g. by exploiting common label-pair triangle-free induced subgraphs and additive missing-matchings. Theorem 1 allows overlapping witness cliques under anticompleteness of the associated defective sets, but does not license charging a shared defective vertex repeatedly.
+Next: higher label multiplicity, overlapping lists of size greater than two, and arbitrary repeated pairs. The local repeated-pair argument does not require the degree-minimizing anchor, whereas the path/cycle argument does. Theorem 1 allows overlapping witness cliques under anticompleteness of the associated defective sets, but does not license charging a shared defective vertex repeatedly.
