@@ -70,7 +70,7 @@ In particular r,k>=2, and the simpler bound from (2) gives s<=k-1<=n-3. Conseque
 
     N-2n+3 <= gon(R(T_n)) <= N-n.
 
-The sharper (3) also gives, for n>=16, s<=n-n^(3/4): if s<n/2, use n/2<=n-n^(3/4); otherwise min(r,k)>=sqrt(n), max(r,k)>=n/2 and AM-GM gives (u+1)/2+r*k/u >= 1/2+sqrt(2*r*k)>=1/2+n^(3/4). Thus gon>=N-2n+n^(3/4) for n>=16. The exact all-n equality is still open; this strengthens the earlier order n^(3/2) deficit bound to order n.
+The sharper (3) also gives, for n>=16, s<=n-n^(3/4): if s<n/2, use n/2<=n-n^(3/4); otherwise min(r,k)>=sqrt(n), max(r,k)>=n/2 and AM-GM gives (u+1)/2+r*k/u >= 1/2+sqrt(2*r*k)>=1/2+n^(3/4). Thus gon>=N-2n+n^(3/4) for n>=16. This intermediate triangular estimate is superseded by the [complete all-n analytic theorem](triangle-exact-agent17.md), which retains the additional chip charges on untouched good columns and proves exact gonality N-n. The general Ferrers bound above remains valid and useful.
 
 ## Balanced diagrams and scope
 
