@@ -40,8 +40,7 @@ def enumerate_codes(k,reps,diff,lin,maps,counts,q):
             for j in range(1,q):
                 if j==v: continue
                 S[2]=j; seen[canonical(S,diff,lin,maps,counts,q)]=1
-        else:
-            assert k==4
+        elif k==4:
             for j in range(1,q):
                 if j==v: continue
                 S[2]=j
@@ -49,6 +48,19 @@ def enumerate_codes(k,reps,diff,lin,maps,counts,q):
                     if m==v: continue
                     S[3]=m
                     seen[canonical(S,diff,lin,maps,counts,q)]=1
+        elif k==5:
+            for j in range(1,q):
+                if j==v: continue
+                S[2]=j
+                for m in range(j+1,q):
+                    if m==v: continue
+                    S[3]=m
+                    for l in range(m+1,q):
+                        if l==v: continue
+                        S[4]=l
+                        seen[canonical(S,diff,lin,maps,counts,q)]=1
+        else:
+            raise ValueError('unsupported support size')
     return np.flatnonzero(seen)
 
 def orbits(p,k=4):
