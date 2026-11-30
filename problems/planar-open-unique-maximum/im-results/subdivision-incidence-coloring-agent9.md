@@ -6,7 +6,7 @@ Agent 9, 2026-11-30. Analytic companion results; independent mathematical review
 
 A proper open-neighborhood unique-maximum coloring (pUMo) is a proper vertex coloring by ordered positive integers in which every vertex has exactly one neighbor of maximum color. For iUMo the properness condition is omitted. All graphs below are finite and have no isolated vertices. Let H be a loopless simple graph, and replace every edge uv independently by an internally vertex-disjoint path of length L(uv) (number of edges).
 
-**Theorem A.** If H is 4-colorable and every L>=2, the resulting graph has a pUMo coloring with at most five colors. More generally the bound is max(4,chi(H))+1.
+**Theorem A.** If H is 4-colorable and every L>=2, the resulting graph has a pUMo coloring with at most five colors. The proof here gives max(4,chi(H))+1; the later [three-list incidence theorem](greedy-incidence-list-agent9.md) sharpens this to max(5,chi(H)) and establishes exactness for one-subdivisions with chi(H)>=5.
 
 **Theorem B.** For arbitrary H, if every L>=3, the graph has a pUMo coloring with at most four colors and an iUMo coloring with at most three colors. Both constants are sharp even when H is planar.
 
