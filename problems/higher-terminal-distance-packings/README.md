@@ -2,14 +2,14 @@
 
 **Source:** Hak and Kozerenko, *Triameter, distance packings, and vertex connectivity*, arXiv:2611.17259v1, Question 3. [Original paper](https://arxiv.org/abs/2611.17259).
 
-**Candidate results:** exact solutions of both four-terminal analogues; for arbitrary r, sharp leading coefficients for both packing and separator bounds. The exact packing conjecture holds for every r<=6, and all packing numbers through seven for arbitrary r; the separator conjecture remains open for r>=5 in unrestricted graphs, but now holds for all terminal sets with at most four terminal-induced components or separator-packing number at most three.
+**Candidate complete separator solution for every r; sharp packing partial results.** The exact separator bound now holds for all terminal sets in every connected graph, by the analytic weighted centroid parity theorem of Agent 38. The packing conjecture holds for every r<=6 and rho<=7, with the unrestricted packing direction still open.
 
 Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,2), m=floor(r^2/4), L=k+1, and rho=rho_k(G). Let s(T) be the maximum number of pairwise disjoint terminal-free vertex separators that disconnect at least one pair of terminals.
 
 * For r=4, exactly S(T)<=4L(rho-1)+6k, attained for every k,rho. Equality forces balanced endpoint blocks in the triple equality decomposition (or all six distances k when rho=1).
 * For r=4, s(T)>=max(0,ceil((S(T)-10)/4)), optimal at every integer S>=6. A discrete four-point tight-span proof handles the non-tree rectangle; the small-arm cases use weighted distance layers.
 * For arbitrary r, S(T)<=mL(rho-1)+k(r-1)^2, with sharp coefficient mL and witnesses attaining the conjecturally optimal bound mL(rho-1)+Bk. The conjectured exact bound holds for r<=6 and when rho<=7, when triameter attains the source's packing bound, and when k=1 and r is even (a consequence of Chung's known average-distance theorem).
-* For arbitrary r>=4, averaging the exact four-point separator theorem yields s(T)>=max(0,ceil((ceil(6S/B)-10)/4)-(r-4)). Conjecture: s(T)>=max(0,ceil((S-r(r^2-1)/6)/m)); this would be sharp at every S=r(r^2-1)/6+mt by paths.
+* **For every r>=2, exact sharp separator theorem:** S(T)<=r(r^2-1)/6+floor(r^2/4)s(T), equivalently s(T)>=max(0,ceil((S-r(r^2-1)/6)/floor(r^2/4))). Equality for every r,s by balanced-end paths. [Full analytic proof](im-results/exact-general-separators-agent38.md): terminal-cost strict-triple reduction, subdominant rooted tree projection, weighted centroid parity lemma, exact pair peeling. Independent review and scoped novelty pending.
 
 * [Agent 3's analytic extensions](im-results/tree-metric-and-small-packing-agent3.md): both sharp conjectures hold for all tree-metric terminal sets in arbitrary graphs (integer block-graph realization for the separator proof). The stronger floor bound sum floor(d/L)<=m(rho-1) holds for all rho<=4, all tree-metric terminal sets, and all graphs whose distance-k power admits a clique partition of size rho (including perfect powers).
 
@@ -19,11 +19,11 @@ Let S(T) be the sum of all pair distances among r distinct terminals, B=binom(r,
 
 * [Terminal-component cost metric theorem](im-results/component-cost-tree-separators-agent3.md): contract the connected components of G[T] and measure distances by the minimum number of nonterminal vertices on a path. If this metric is a tree metric (in particular, at most three components), the sharp separator bound holds for arbitrary r; it also holds whenever s(T)<=1 without any metric restriction. A general weighted reduction subtracts the product of component sizes for every strict metric triple; a parity-preserving projection and half-depth branch charging prove the theorem. Analytic candidate; review and novelty pending.
 
-* [Agent 38's rooted subdominant tree theorem](im-results/rooted-subdominant-separators-agent38.md): sharp leading separator coefficient for **every r>=2**, S<=floor(r^2/4)(s+r-1). A new weighted centroid pair-peeling argument proves the needed metric inequality over all subsets, entirely analytically, and integer-grid projection gives disjoint cuts. The earlier finite MET5/6/7 ray certificate proves a distinct full-support mean inequality and is not required for the theorem. Sharp additive constant remains open; independent review pending.
+* [Agent 38's rooted subdominant tree theorem](im-results/rooted-subdominant-separators-agent38.md): sharp leading separator coefficient for **every r>=2**, S<=floor(r^2/4)(s+r-1). A new weighted centroid pair-peeling argument proves the needed metric inequality over all subsets, entirely analytically, and integer-grid projection gives disjoint cuts. The earlier finite MET5/6/7 ray certificate proves a distinct full-support mean inequality and is not required for the theorem. This leading-only bound is now superseded by the exact theorem above; the metric inequality is independently useful.
 
 [Detailed proof and source comparison](im-results/four-terminal-agent36.md). [Atlas verification](im-results/check-separators-agent36.py) checked every four-terminal choice (31,646 cases) and every larger choice (25,542 cases) in connected graphs of order <=7. All conjectural separator bounds passed. These checks supplement, not replace, the proof for r=4.
 
-No new verified complete problem count: independent reviews and novelty assessment pending. The full general-r sharp bounds are not claimed solved.
+No new verified complete problem count: independent reviews and novelty assessment pending. The general-r sharp separator theorem is a complete candidate; the separate unrestricted packing bound is not claimed solved.
 
 * [Four-component cost-metric theorem](im-results/component-cost-four-separators-agent3.md): proves the sharp separator bound for arbitrarily many terminals whenever G[T] has at most four connected components, with arbitrary positive component sizes. A parity-preserving four-point tight-span projection and weighted strict-triple charging pay all fractional-arm losses. Analytic candidate; review and novelty pending.
 
