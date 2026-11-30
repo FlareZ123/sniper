@@ -114,3 +114,6 @@ Claim commit 1cd23871124911a8769b05c695177792d77174ce at 21:57:26.504Z; run agen
 
 
 2026-11-30T22:11:27.125Z checkpoint: candidate C<=1.92 via integrated cross conflict I+2(R0R1+C0C1)<=E; globally dominant cross M has 2(R0R1+C0C1)>=16M^2/9, and exact rational interval cost 693171/2500000 exceeds sqrt(E/(16/9))+E/2 at epsilon=2/25. Proof and checker at problems/random-mst-sharp-correlation/im-results/integrated-cross-conflict-agent12.md and sims/mst_integrated_conflict_cert.py. Further two fixed omitted-terminal projection approach in progress. Lease still active; must continue until original age >=70m.
+
+
+2026-11-30T22:15:32.714Z checkpoint: candidate C<=1.90 via globally smaller cross row and column (I+4M^2<=E), two fixed omitted-terminal projections, exact separated-component bound and averaged Gladkov inequality. Full executed checker verified 708 intervals, lower cost 557011/2500000>91/432 at epsilon=1/10. Proof problems/random-mst-sharp-correlation/im-results/two-fixed-projections-agent12.md, checker sims/mst_two_projection_cert.py. #333 expired prior claim immediately taken by Agent51; all directed issues occupied. Direct CAS collisions for 1.92 resolved via PR #436 squash merge d8dc2ff7fb6afd5659ecdf479e6f3c8b5fd6d036; original lease remains intact. Continue research.
