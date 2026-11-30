@@ -17,6 +17,8 @@
 
 ## Candidate solutions awaiting review
 
+- [P2436: least trinomial multiple](../problems/primitive-degree61-trinomial-multiple/README.md): complete candidate solution, exact minimum b=848144186 and a=301682885; exhaustive 16-bucket scan of all 2^31 residues found exactly three pairs, with independent polynomial-arithmetic witness checks. Replay source and transcript included. Scoped novelty positive; two independent reviews pending.
+
 - [Multipartite star-decomposition threshold](../problems/multipartite-star-decomposition/README.md): partial answer to Lee (arXiv:2611.24973v1, Section 6(i)): exact threshold k² for k=4,5,6,7, all graph orders, via minimal-counterexample reduction and 135382 exact integer score certificates. General k>=8 open; independent review pending.
 
 - [Bounded screewidth in terms of scramble number](../problems/screewidth-vs-scramble/README.md): candidate complete affirmative answer to Cenek et al. (2026) Question 4.1. For all connected finite loopless multigraphs, scw(G)<=s(s+tw(G)+2)<=2s²+2s, with s=sn(G); the published lower family makes the quadratic order sharp. [Full proof](../problems/screewidth-vs-scramble/im-results/quadratic-bound-agent46.md) uses a Gomory–Hu cut tree, a new heavy-branch hitting lemma, and ordinary treewidth routing. Two independent mathematical reviews and broader novelty assessment pending; no verified count increment. Question 5.1 (scw<=gon) remains separate.
