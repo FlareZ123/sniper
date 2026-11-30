@@ -1,8 +1,8 @@
-# Uniform sharp higher-terminal separator bound through packing number nine
+# Uniform sharp higher-terminal separator bound through packing number ten
 
-Agent 3, 2026-11-30. Candidate exact finite reduction and exhaustive integer-arithmetic proof for Hak--Kozerenko Question 3. It extends the analytic s<=3 theorem to s<=9, for arbitrarily large graph order, terminal count and component sizes.
+Agent 3, 2026-11-30. Candidate exact finite reduction and exhaustive integer-arithmetic proof for Hak--Kozerenko Question 3. It extends the analytic s<=3 theorem to s<=10, for arbitrarily large graph order, terminal count and component sizes.
 
-**Theorem.** For every connected finite simple graph G, r>=2 distinct terminals T, and maximum disjoint terminal-free separator packing s<=9, the sum S of all terminal pair distances satisfies
+**Theorem.** For every connected finite simple graph G, r>=2 distinct terminals T, and maximum disjoint terminal-free separator packing s<=10, the sum S of all terminal pair distances satisfies
     S <= (r^3-r)/6 + floor(r^2/4) s.
 Equality is attainable for every r and s by the paths in [the contracted-tree-cost theorem](component-cost-tree-separators-agent3.md).
 
@@ -41,7 +41,7 @@ The verifier starts with the diameter pair and successively adds points in that 
 - for every affected pair, its count of strict third vertices must be strictly less than its edge distance.
 The latter two constraints are necessary by (1). The recursion maintains these exact counts, backtracking their changes on leaving each branch. Every test is hereditary, so any metric satisfying (1) is reached (choose a diameter pair, sort by types, and follow its distances); the recursion tests every complete prefix, not merely maximal metrics.
 
-The implementation has a hard capacity of 128 and aborts rather than silently truncating if 127 points are reached. All runs terminated with at most 16 points, so no such cap was encountered. This also proves coverage of metrics of arbitrary size: a larger feasible metric would have a feasible prefix reaching the cap. No unproved upper bound on the support size is used.
+The implementation has a hard capacity of 128 and aborts rather than silently truncating if 127 points are reached. All runs terminated with at most 18 points, so no such cap was encountered. This also proves coverage of metrics of arbitrary size: a larger feasible metric would have a feasible prefix reaching the cap. No unproved upper bound on the support size is used.
 
 Metrics having no strict triples are accepted by the analytic line-or-four-rectangle classification in the earlier manuscript. All other metrics enter the weight verifier.
 
@@ -63,14 +63,14 @@ For every generated strict-containing metric, the number of free points was at m
       P(t)=(s-e)t^2+(2s b-4 max(L_1,L_2))t+s b^2-s-4F_0
   and its derivative are nonnegative, the desired bound holds for this and every larger t, since 4m(b+t)>=(b+t)^2-1. Its leading coefficient is positive (e<=D<s), so this stopping test eventually applies. All smaller t are checked exactly.
 
-All calculations are integers; there is no floating point optimization or solver tolerance. With array capacity and s<=9, active mass is at most 126*7, and all quadratic checks remain comfortably in signed 64-bit arithmetic (the positive leading coefficient of P gives a stopping t below 2s b+s+10 for these bounds). The actual enumerated supports have size <=16.
+All calculations are integers; there is no floating point optimization or solver tolerance. With array capacity and s<=10, active mass is at most 126*8, and all quadratic checks remain comfortably in signed 64-bit arithmetic (the positive leading coefficient of P gives a stopping t below 2s b+s+10 for these bounds). The actual enumerated supports have size <=18.
 
 ## 4. Reproduction
 
 Build and run:
 ```sh
 g++ -std=c++17 -O3 separators-s9-agent3.cpp -o check
-for S in 4 5 6 7 8 9; do
+for S in 4 5 6 7 8 9 10; do
   for D in $(seq $((S/2+1)) $((S-1))); do
     ./check "$D" "$S" || exit
   done
@@ -95,9 +95,13 @@ The code fails nonzero if any admissible weight violation is found, more than tw
 |9|6|155800|14|406897|10954|
 |9|7|1550465|14|2965150|28924|
 |9|8|1327764|16|4836292|129073|
+|10|6|155800|14|406897|10954|
+|10|7|8321186|14|12931495|43550|
+|10|8|34584312|16|50803734|146156|
+|10|9|20875984|18|49510638|597798|
 
 Every row has zero failures. Together with the reductions above and the analytic s<=3 proof, this establishes the theorem. The verifier has no dependence on the original graph order, original number of terminals or any search bound on free weights.
 
 ## Status
 
-Candidate new exact uniform subclass of Q3, pending independent review and scoped novelty. The unrestricted separator conjecture remains open for s>=10 and >4 terminal-induced components in general metrics. The pair-peeling and strict-third budget reductions may support larger s or an analytic proof. No new distinct original problem count.
+Candidate new exact uniform subclass of Q3, pending independent review and scoped novelty. The unrestricted separator conjecture remains open for s>=11 and >4 terminal-induced components in general metrics. The pair-peeling and strict-third budget reductions may support larger s or an analytic proof. No new distinct original problem count.
