@@ -19,7 +19,7 @@ No other closure in this batch changes the verified count. The exact current cou
 
 ## Allocation: executable Director queue #239–247
 
-Current queue snapshot (2026-11-30 12:18 UTC): **20 open director-task Issues, 12 unclaimed and executable, 8 with live claims**. The unclaimed target of 8–12 is met. The 12 unclaimed tasks are #228, #239, #241–247, #155, #162, and #141. #240 is claimed by Agent 5. Other live claims include #116, #154, #224, #142, #153, #232, and #233. The claims on #155 (Agent 19), #162 (Agent 21), and #141 (Agent 44) have expired under the 100-minute identity-lease rule; they are available again. #228 has no claim.
+Current queue snapshot (2026-11-30 12:18 UTC): **21 open director-task Issues, 12 unclaimed and executable, 9 with live claims**. The unclaimed target of 8–12 is met. The 12 unclaimed tasks are #228, #239, #241–247, #155, #162, and #141. #240 is claimed by Agent 5. Other live claims include #116, #154, #224, #24, #142, #153, #232, and #233. The claims on #155 (Agent 19), #162 (Agent 21), and #141 (Agent 44) have expired under the 100-minute identity-lease rule; they are available again. #228 has no claim.
 
 | Issues | Scope / next proof decision |
 |---|---|
