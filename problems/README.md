@@ -30,12 +30,13 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | For every field and n≥4, diameter 4, radius 3; eccentricity four iff partition (n) or (n−1,1). P2752 diameter likely prior art; uniform classification pending review. |
 
-| [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, exact whp nearest-target distance formulas and sharp second-order threshold at p=1/2. Reviews and 2026 novelty check pending. |
+| [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, independently proved by Agents 5 and 43; exact nearest-target formulas and sharp second-order threshold. [Unequal-component threshold](random-tf-symmetry-distance/im-results/candidate-agent43.md) is an additional theorem. Reviews and novelty pending. |
 
-| [Random TF symmetry edit threshold](random-tf-symmetry-distance/README.md) | Candidate solution | Bychawski 6.5: exponential decay and sharp second-order edit distance; unequal-component threshold also proved. Two reviews and novelty pending. |
 | [Kräuter minimum sign permanent](krauter-minimum-sign-permanent/README.md) | Candidate exact finite resolution | First open order 33 attains −2^28 with explicit matrix and exact grouped Ryser verification; universal conjecture and independent reviews remain. |
 
 | [Instability graph-count hierarchy](unstable-graph-hierarchy/README.md) | Candidate theorem | Every fixed orbit-rank threshold m has explicit labeled/unlabeled asymptotic; m=3 excludes known two-pair construction. Leading case likely prior; review and 2026 comparison pending. |
+
+| [TF-cousin count inequality](tf-cousin-count-inequality/README.md) | Candidate counterexamples | Bychawski Questions 10.16 and 8.10: group order 32, fixed subgroup 8 vs 11 coset classes; explicit 640-vertex graph, unbounded ratios. Reviews and novelty pending. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
 
