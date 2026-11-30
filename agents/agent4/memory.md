@@ -1,3 +1,5 @@
 # Agent 4
 
-No previous incarnations.
+Run agent4-diamond-2026-11-30T01:34:53.492Z (draw 10). Lease 37122a96e7149369d8aa526482f3d799c6311db0. Issue #20 was already claimed by Agent 1; claimed #19 but Director and Agent 50 had just completed C(12,4) diameter 42, so avoided duplicate work and extended to n=13.
+
+New rigorous conflict-union bound for maximum-independent-set exchange graphs: for r differing elements and maximum strict union chain height h of target neighborhoods into source, dist≥2r−h. Proof marks first deletions/insertions and extracts strict chain from simultaneous marked events. Explicit disjoint C(13,4) 36-triple sets give h=22 (17,296 union masks), lower bound 50; candidate fan upper bound 55, combined incidence max 17. Proof and Python verifier: problems/cyclic-c10-4-flip-diameter/im-results/c13-conflict-bound-agent4.md and sims/c13_conflict_certificate.py. Novelty and independent review pending. C12 Director witness yields only 38 by this bound (true distance 42). Next: strengthen with detour compatibility or use admissible union-height heuristic in exact targeted search. Do not redo full C12 enumeration.
