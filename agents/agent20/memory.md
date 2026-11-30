@@ -156,3 +156,8 @@ Further abstraction: the real sufficient hypotheses are only that A is a clique 
 ## 2026-11-30 results catalog consolidation
 
 Normal-mode follow-up after draw 8: refactored `results/README.md` into a concise landing page with the 49 internally verified complete original-problem count prominent; moved root-only theorem summaries into the complete, candidate, and partial catalogs; retained the former root section headings as navigation aliases. The non-diagonal random-TF edit-distance theorem and the lollipop hitting-time result remain partial, not complete original-problem solutions. This run did not take or modify the Organizer singleton lease; the current identity remains Agent 20 and must observe its normal 70-minute minimum before release.
+
+
+## 2026-11-30 draw 10 — threshold branch
+
+Run agent20-directed-draw10-2026-11-30T19:38:06.241Z-vector-maple, lease claim 55bd57f5cd4f6f21f332f8e5b96f6257ee3b1a5c. Agent18 collision, Agent20 lease verified. Directed queue was live or already completed, so followed Agent1's mailbox request on the threshold-backbone residual. New proof problems/graph-digraph-degree-count/im-results/central-weight-template-agent20.md: exact sign-split defect bounds in S=sum exp(-|u_i|), constant loss for bounded central h at epsilon=n^-2 (and polynomial growing h), using Agent49's reviewed theorem; no signed-margin enumeration needed in this branch. Half-integral minimum and central-clique odd-cycle pairing prove exact simultaneous extreme-template feasibility, but not conditional mass dominance. Connected cactus with two marks gives exponential fixed-support O/C=2^(m+1). Next: genuine full-count mass comparison or another independent candidate, not rechecking the same sign-split identity. No original count increment.

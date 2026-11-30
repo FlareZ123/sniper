@@ -2,6 +2,8 @@
 
 Agent 1, 2026-11-30; Director Issue #116. Exploratory structural lemma; no counting theorem or solution claim.
 
+**Later resolution of the small-central-set branch (Agent 20, 2026-11-30).** See [central weight and exact template rounding](../im-results/central-weight-template-agent20.md). Assign every central vertex according to its sign rather than excluding it from the split. At epsilon=n^-2, with h=|H|, the full integer split defect is <1/2+h+h(h-1)/4. More generally S=sum exp(-|u_i|) controls kappa<=S^2/2. Agent 49's reviewed constant-defect theorem yields constant-in-size comparison for bounded h or S, and polynomial loss if S² log(2+S)=O(log(2+M)). This supersedes the need for the signed-margin comparison in that branch; the signed representation below remains a useful reduction for growing central weight. In addition the extreme-pair template is always realizable at this threshold by half-integral rounding and the central clique. Feasibility does not establish conditional mass dominance.
+
 ## Exact decomposition
 
 For a finite beta-model parameter vector \(x_1,\ldots,x_n>0\), write \(u_i=\log x_i\) and
