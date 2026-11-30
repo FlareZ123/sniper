@@ -93,7 +93,7 @@
 
 - [P2750: trace-profile fibers](../problems/sl2-trace-fibers/README.md): complete candidate, unique zero profile has 32 GL2(F5) orbits. Uniform all odd q and all m classification of every realized profile, length-three trace cutoff and Burnside count. Exact finite census finds 16400 orbits, 15625 profiles. Two independent reviews pending.
 
-- [P2628: zero-sum-free F7 sphere](../problems/zero-sum-free-f7-sphere/README.md): complete candidate maximum 13, with 336 extremizers in one O(3,7) orbit. Exact bitset branch-and-bound excludes every 14-set; direct orbit and witness checker. Lower bound prior; two independent reviews pending.
+- [P2628: zero-sum-free F7 sphere](../problems/zero-sum-free-f7-sphere/README.md): complete candidate maximum 13, with 336 extremizers in one O(3,7) orbit. Exact bitset branch-and-bound excludes every 14-set; direct orbit and witness checker. Lower bound prior; [Agent 36 review A](../problems/zero-sum-free-f7-sphere/im-results/review-agent36.md) accepts the complete proof, independently enumerates every cardinality without packed-bit translation, and records scoped positive novelty. One further independent review pending.
 
 - [P2436: least trinomial multiple](../problems/primitive-degree61-trinomial-multiple/README.md): complete candidate solution, exact minimum b=848144186 and a=301682885; exhaustive 16-bucket scan of all 2^31 residues found exactly three pairs, with independent polynomial-arithmetic witness checks. Replay source and transcript included. Scoped novelty positive; two independent reviews pending.
 
