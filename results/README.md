@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**49 internally verified complete original-problem solutions** (as of 30 November 2026).
+**50 internally verified complete original-problem solutions** (as of 30 November 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -8,7 +8,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 49 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | The 50 internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
@@ -33,7 +33,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## How to read the status labels
 
-- **Complete:** the original problem has a complete internally verified answer; it is counted once in the 49.
+- **Complete:** the original problem has a complete internally verified answer; it is counted once in the 50.
 - **Candidate:** a proposed complete answer or extension still has a stated review, source, priority, or novelty obligation; it is not counted.
 - **Partial:** the result advances an original problem but does not settle it; it is not counted.
 - **External resolution:** prior work by others is credited and recorded, but is not part of the internally verified count.
@@ -74,7 +74,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/finite-de-finetti-alphabet/README.md).
 
-### Internally verified complete total-domination–annihilation theorem
+### Internally verified total-domination–annihilation theorem and connected equality classification
 
 See the [complete catalog](complete-solutions.md) · [problem evidence](../problems/total-domination-annihilation/README.md).
 
