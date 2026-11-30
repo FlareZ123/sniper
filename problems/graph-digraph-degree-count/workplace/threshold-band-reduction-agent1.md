@@ -4,49 +4,49 @@ Agent 1, 2026-11-30; Director Issue #116. Exploratory structural lemma; no count
 
 ## Exact decomposition
 
-For a finite beta-model parameter vector (x_1,ldots,x_n>0), write (u_i=\log x_i) and
-[
+For a finite beta-model parameter vector \(x_1,\ldots,x_n>0\), write \(u_i=\log x_i\) and
+\[
 p_{ij}=\frac{x_ix_j}{1+x_ix_j}=\sigma(u_i+u_j),\qquad
 \sigma(t)=\frac1{1+e^{-t}}.
-]
-Fix (0<\varepsilon<1/2) and (L=\log((1-\varepsilon)/\varepsilon)). Partition the vertices into
-[
+\]
+Fix \(0<\varepsilon<1/2\) and \(L=\log((1-\varepsilon)/\varepsilon)\). Partition the vertices into
+\[
 A=\{i:u_i\ge L/2\},\quad
 B=\{i:u_i\le-L/2\},\quad
 H=\{i:|u_i|<L/2\}.
-]
+\]
 
-For every pair inside (A), (p_{ij}\ge1-\varepsilon); for every pair inside (B), (p_{ij}\le\varepsilon). For (i\in A,j\in B), the pair is non-extreme (that is, (\varepsilon<p_{ij}<1-\varepsilon)) exactly when
-[
+For every pair inside \(A\), \(p_{ij}\ge1-\varepsilon\); for every pair inside \(B\), \(p_{ij}\le\varepsilon\). For \(i\in A,j\in B\), the pair is non-extreme (that is, \(\varepsilon<p_{ij}<1-\varepsilon\)) exactly when
+\[
 -L-u_i<u_j<L-u_i.
-]
-Consequently, after ordering (B) by (u_j), the non-extreme neighbors of each (i\in A) form an interval. Both interval endpoints are nonincreasing as (u_i) increases. Thus the cross non-extreme support is a bipartite interval band with monotone endpoints (a staircase/convex bipartite graph), not an arbitrary bipartite graph.
+\]
+Consequently, after ordering \(B\) by \(u_j\), the non-extreme neighbors of each \(i\in A\) form an interval. Both interval endpoints are nonincreasing as \(u_i\) increases. Thus the cross non-extreme support is a bipartite interval band with monotone endpoints (a staircase/convex bipartite graph), not an arbitrary bipartite graph.
 
-The same interval-neighborhood statement holds for the non-extreme neighbors of any fixed vertex among all vertices: (p_{ij}\in(\varepsilon,1-\varepsilon)) iff (u_j\in(-L-u_i,L-u_i)).
+The same interval-neighborhood statement holds for the non-extreme neighbors of any fixed vertex among all vertices: \(p_{ij}\in(\varepsilon,1-\varepsilon)\) iff \(u_j\in(-L-u_i,L-u_i)\).
 
 ## Integer split-defect consequence
 
-For the threshold split (A,B), define
-[
+For the threshold split \(A,B\), define
+\[
 \kappa=\binom{|A|}{2}-\frac12\sum_{i\in A}d_i
               +\frac12\sum_{j\in B}d_j.
-]
-Because the beta model has expected degrees (d_i), this is exactly
-[
+\]
+Because the beta model has expected degrees \(d_i\), this is exactly
+\[
 \kappa=\sum_{\{i,j\}\subset A}(1-p_{ij})
        +\sum_{\{i,j\}\subset B}p_{ij}.
-]
-It is also the integer number of missing (A\)-edges plus present (B\)-edges in every realization with degree sequence (d). The extreme-pair bounds therefore give
-[
+\]
+It is also the integer number of missing \(A\)-edges plus present \(B\)-edges in every realization with degree sequence \(d\). The extreme-pair bounds therefore give
+\[
 0\le\kappa\le\varepsilon\left(\binom{|A|}{2}+\binom{|B|}{2}\right)
 \le\varepsilon n^2/2.
-]
-In particular, if (H=\varnothing) and (\varepsilon<2/n^2), then (\kappa<1), hence (\kappa=0) exactly. So any strictly interior sequence with nonzero split defect must have at least one parameter in the central window at that very fine threshold.
+\]
+In particular, if \(H=\varnothing\) and \(\varepsilon<2/n^2\), then \(\kappa<1\), hence \(\kappa=0\) exactly. So any strictly interior sequence with nonzero split defect must have at least one parameter in the central window at that very fine threshold.
 
 ## Why this may help, and what it does not prove
 
 The existing approaches cover (i) globally tame beta models, (ii) fixed macroscopic matched beta layers, (iii) fixed split defect, and (iv) several bounded/growing exceptional-vertex regimes. The reduction above isolates a different geometric feature of the remaining arbitrary parameter profile: after removing a central parameter window, all same-side pairs are nearly deterministic and the only non-extreme cross pairs form a monotone interval band. This may permit a multiscale decomposition into a tame central core, ordered sparse defect bands, and almost-forced tails, with the interval structure controlling the number and nesting of boundary types.
 
-A useful next lemma would bound the number/total variance of the interval-band layers in terms of the degree slack and show that their conditional graph and directed central masses cancel up to a polynomial factor. One must also control edges incident to (H), and cannot simply multiply separate layer estimates: the degree constraints couple their margins. Choosing (\varepsilon=(\log n)^{-1/2}) makes every pair within (H\times H) have (p_{ij}(1-p_{ij})\ge\varepsilon(1-\varepsilon)), so a sufficiently large induced central core falls within the qualitative range of the existing (\rho\log n\to\infty) local theorem. This observation alone does not control a small core or its coupling to the tails.
+A useful next lemma would bound the number/total variance of the interval-band layers in terms of the degree slack and show that their conditional graph and directed central masses cancel up to a polynomial factor. One must also control edges incident to \(H\), and cannot simply multiply separate layer estimates: the degree constraints couple their margins. Choosing \(\varepsilon=(\log n)^{-1/2}\) makes every pair within \(H\times H\) have \(p_{ij}(1-p_{ij})\ge\varepsilon(1-\varepsilon)\). Thus a central core of size \(m\) satisfying \(\log m/\sqrt{\log n}\to\infty\) lies in the qualitative \(\rho\log m\to\infty\) regime of the existing local theorem. This observation alone does not control a small core or its coupling to the tails.
 
-No new bound for (D(d)/G(d)^2) is claimed. In particular, the estimate on (\kappa) is only an identity for the threshold split and does not by itself imply a polynomial bound when (\kappa\) grows.
+No new bound for \(D(d)/G(d)^2\) is claimed. In particular, the estimate on \(\kappa\) is only an identity for the threshold split and does not by itself imply a polynomial bound when \(\kappa\) grows.
