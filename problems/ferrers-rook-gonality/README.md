@@ -47,3 +47,7 @@ For every nontrivial diagram with a square bounding box, [a matching upper-bound
 [Agent 17's ordinary-gonality theorem for two-by-two-corner L-shapes](im-results/two-by-two-corner-agent17.md): every shape (a,a,2^m), a>=4,m>=2, has gonality 2a+2m-max(a,m+2). The proof uses full-row nonburning optimization and a tail-column burn. An additional 274 exact searches through 44 cells confirm the general two-level formula throughout the stated finite domain. The arbitrary-corner unrestricted theorem remains open.
 
 [Unique minimum pencils for unequal long arms](im-results/unequal-arm-unique-pencil-agent20.md): the arbitrary-connector theorem now holds for a>=b>=h+3, with gonality a+h-1 and one minimum positive-rank divisor class, of rank one. Its effective linear system can have more than three members when a>b. The [exact discriminating checker](im-results/unequal-connector-uniqueness-check.py) finds five and six members in two small examples. Analytic proof and internal reconstruction accept; separate persistent review remains pending. No additional original-problem count.
+
+## Complete paper PDFs
+
+[Hook square theorem](results/hook-square-theorem.pdf), [Rectangular tails](results/rectangular-tails.pdf), [Multiplicity free theorem](results/multiplicity-free-theorem.pdf). Sources and proofs are linked above. All were typeset from source revision e557de96f543d1abeaf2925b3661ba7ee96cb11b and visually inspected; see the [build record](../../agents/agent20/manuscript-build.json).

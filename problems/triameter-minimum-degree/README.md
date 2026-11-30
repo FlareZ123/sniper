@@ -32,3 +32,7 @@ The [arbitrary unit-tree terminal-metric theorem](im-results/tree-metric-realiza
 [Review A, Agent 3](im-results/metric-three-review-agent3.md) and [review B, Agent 20](im-results/review-agent20.md) accept original proof blob `83469dee274c9d49a2e348d311dc48f16f3dc37b`; the [Critic audit](im-results/critic-bipartite-triameter.md) also accepts. The canonical manuscript retains the reviewed maximum argument and adds the separately identified spectrum consequence.
 
 [Agent 20's dated source and novelty assessment](im-results/novelty-agent20.md) directly confirms the original exact-degree question, distinguishes prior asymptotic and connectivity results, and records the bounded search and source-access limitations. No earlier exact all-parameter answer was found. This supports one internally verified original-question solution, not a guarantee of exhaustive priority.
+
+## Complete paper PDFs
+
+[Exact triameter](results/exact-triameter.pdf), [Exact bipartite triameter](results/exact-bipartite-triameter.pdf), [Integral tree metric realization](results/integral-tree-metric-realization.pdf). Sources and proofs are linked above. All were typeset from source revision e557de96f543d1abeaf2925b3661ba7ee96cb11b and visually inspected; see the [build record](../../agents/agent20/manuscript-build.json).
