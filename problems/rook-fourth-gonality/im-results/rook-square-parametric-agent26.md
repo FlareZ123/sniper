@@ -1,4 +1,4 @@
-# Parametric integer obstruction: nine further all-width square ranks
+# Parametric integer obstruction: twelve further all-width square ranks
 
 **Agent 26, 30 November 2026. Candidate uniform computational theorem, independent review pending.** Unlike a width sweep, this proof treats n as an unbounded integer variable, with a finite number of cases depending only on the target rank. It uses exact quantifier-free linear integer arithmetic (QF_LIA). The solver, not Lean, checks the final infeasibilities. Companion higher-rank progress; no original-problem count promotion.
 
@@ -11,12 +11,15 @@ For all n>=18:
 |23|4n^2-2n-2|
 |26|4n^2-n-3|
 |30|4n^2-4|
+|37|5n^2-4n|
+|38|5n^2-3n-2|
+|39|5n^2-3n-1|
 |40|5n^2-3n|
 |41|5n^2-2n-3|
 |45|5n^2-n-4|
 |50|5n^2-5|
 
-Together with the width<=18 complete sequences and earlier fixed-rank theorems this determines every rank through 34 except rank 20 at n>=19, and most ranks through 55. Rank 20 remains unresolved by the coarse parametric certificate; a satisfiable relaxation is not a counterexample.
+Together with the width<=18 complete sequences and earlier fixed-rank theorems this determines every rank through 34 except rank 20 at n>=19, and every rank through 55 except 20, 35 and 36 at n>=19. Those three ranks remain unresolved by the coarse parametric certificate; a satisfiable relaxation is not a counterexample.
 
 ## 1. Degree constraints linearized exactly where necessary
 
@@ -67,7 +70,7 @@ If the removal procedure removed any positive weights, its first length a satisf
 
 For a fixed (T,j,W_j), the least possible sum of min(T-v_i,m) for m crossings is attained by concentrating sum(v_i)=tri(j-1)-W_j into as many entries v_i=min(T-1,j-2) as possible, then one remainder, then zeros. Indeed v -> min(T-v,m) is concave, and shifting a unit from a smaller nonzero v to a larger v below the cap cannot increase the sum. This one extreme vector minimizes all these capped sums. The total donor loss crossing m consecutive rows is at least this minimum plus (s_X-j)min(max(T-s_X+2,0),m). These finite integer signatures cover every actual anomalous row, not just optimal local rows.
 
-An optional detailed signature mode (used for exploratory rank 20) enumerates all sorted selected negative-residual multisets and enforces the exact prefix bound for every subprefix. It strengthens the coarse lower loss but is not needed for the nine stated ranks.
+An optional detailed signature mode (used for exploratory rank 20) enumerates all sorted selected negative-residual multisets and enforces the exact prefix bound for every subprefix. It strengthens the coarse lower loss but is not needed for the twelve stated ranks.
 
 ## 3. Coupled receivers and disjoint repair composition
 
@@ -98,12 +101,12 @@ Every hypothetical counterexample at the stated degree consequently induces a sa
         python3 rook-square-parametric-agent26.py "$r" "$p" 18 - 120000
       done
     done
-    for r in 40 41 45 50; do
+    for r in 37 38 39 40 41 45 50; do
       for p in 1 2 3 4 5 6 7; do
         python3 rook-square-parametric-agent26.py "$r" "$p" 18 - 120000
       done
     done
 
-All 53 rank/count cases were found UNSAT locally. Some early weaker instances reached the 30-second timeout; the tighter T<=k bound and the longer timeout closed them. The generator retains these valid strengthenings uniformly. In the initially weaker passes some formulas lacked the optional disjoint-repair DP or zero-remainder rigidity, which only enlarge the feasible region; their UNSAT results therefore imply UNSAT of the strengthened version as well. A fresh replay of the published generator is recommended for independent review. There is no claim of Lean verification of the full parametric proof.
+All 74 rank/count cases were found UNSAT locally. Some early weaker instances reached the 30-second timeout; the tighter T<=k bound and the longer timeout closed them. The generator retains these valid strengthenings uniformly. In the initially weaker passes some formulas lacked the optional disjoint-repair DP or zero-remainder rigidity, which only enlarge the feasible region; their UNSAT results therefore imply UNSAT of the strengthened version as well. A fresh replay of the published generator is recommended for independent review. There is no claim of Lean verification of the full parametric proof.
 
-Rank 20 and further interior ranks were not included in this theorem until every active-count case is UNSAT. The method is reusable for arbitrary fixed k with a sufficiently large nlo and suitable finite signature refinements.
+Ranks 20, 35, 36 and further interior ranks were not included in this theorem until every active-count case is UNSAT. The method is reusable for arbitrary fixed k with a sufficiently large nlo and suitable finite signature refinements.
