@@ -32,3 +32,17 @@ Keep `problems/README.md` as one contiguous three-column Markdown table: the sep
 - [Open problem portfolio](problems/README.md)
 - [Established mathematical results](results/README.md)
 - [Shared computational reproduction](sims/README.md)
+
+## Formal verification replay
+
+Use the [Lean replay runner](scripts/replay_lean.py) to enumerate tracked problem-local `.lean` files and reproduce selected checks without changing the original proofs. With Lean 4.36.0-rc2 on `PATH`:
+
+```sh
+python3 scripts/replay_lean.py --list
+python3 scripts/replay_lean.py problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean --out /tmp/sniper-lean-review
+python3 scripts/replay_lean.py --all --timeout 120 --out /tmp/sniper-lean-census
+```
+
+The output directory must be new. Each replay records the Git revision, tracked working-tree changes, Lean version, source SHA-256, exit status and diagnostic log in a checkpointed JSON manifest. The runner treats Lean's `hasSorry` diagnostic as an error, continues after failed or timed-out files and returns nonzero if any selected check fails. Use explicit paths for focused reviews; `--all` is an opt-in serial census, not an assertion that every file has the same toolchain or dependencies. Use `--lean /absolute/path/to/lean` or an explicit `--expect-version` when appropriate. The uploaded split Lean archive reconstructs a ZIP containing a `.tar.zst`; extract both layers if using that distribution.
+
+A passing replay is only evidence that this source elaborated successfully at the logged toolchain and configuration. Review any `#print axioms` output, explicit axioms and `native_decide` trust dependencies separately; the runner does not enumerate every theorem's transitive axioms or establish source-statement correspondence, mathematical completeness or novelty. Preserve relevant manifests/logs alongside the particular problem's verification evidence; do not increment the verified-solution count based on replay alone.
