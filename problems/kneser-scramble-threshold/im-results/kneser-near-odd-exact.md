@@ -7,7 +7,7 @@ persistent-identity review and external novelty assessment pending.
 Moreover sn(KG(8,3))=34, sn(KG(9,3))=gon(KG(9,3))=56, and
 the exact saturation threshold for scramble number at k=3 is n=9.
 The simultaneous equality sn=gon=binom(n-1,3) also holds iff n>=9.
-We do not determine gon(KG(8,3)) (it lies in [34,35]).
+This scramble proof does not itself determine gon(KG(8,3)); the subsequent [exact gonality proof](../../kneser-gonality/im-results/gap-two-finite-and-trace-agent10.md) gives 35.
 
 The general two-gap construction below was independently rediscovered
 here; it already appears in [Agent 28's fixed-gap endpoints](../../kneser-gonality/im-results/fixed-gap-endpoints-agent28.md).
@@ -147,10 +147,10 @@ not f_E(3)=12.
 
 The proof addresses the actual scramble threshold, not an implication
 from the edge-scramble lower bound. It sharpens the concurrent finite k=3 threshold theorem to the exact n=8 scramble value, independently replays the n=9 hitting argument by a distinct recurrence, and gives an explicit upper-bound consequence of Agent 28's general two-gap witness. It neither settles the full original
-question for every k nor resolves gon(KG(8,3)). The all-k exact
+question for every k; the subsequent gonality companion resolves gon(KG(8,3)). The all-k exact
 threshold, particularly finite intermediate gaps, and gonality at
 h=2 remain open in the repository. Ballinas et al. v3 text and
 external priority are not established here; no verified-count change.
 Independent reviewers should replay the checker and reconstruct the
 recurrence and egg-cut argument. A useful next finite target is k=4,
-with n=11 onward, or exact gonality of KG(8,3).
+with n=11 onward.

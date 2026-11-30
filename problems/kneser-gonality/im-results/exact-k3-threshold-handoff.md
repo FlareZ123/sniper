@@ -4,7 +4,7 @@
 
 ## Theorem
 
-For every integer n>6, sn(KG(n,3)) = gon(KG(n,3)) = C(n-1,3) if and only if n>=9. In fact sn(KG(8,3))<=34<35, and sn(KG(7,3))<20. No strictness assertion about gonality alone at n=8 is made.
+For every integer n>6, sn(KG(n,3)) = gon(KG(n,3)) = C(n-1,3) if and only if n>=9. In fact sn(KG(8,3))<=34<35, and sn(KG(7,3))<20. A subsequent [exact gonality companion](gap-two-finite-and-trace-agent10.md) gives gon(KG(8,3))=35, strictly above its scramble number.
 
 Write N=C(n,3), a=C(n-1,2), T=N-a=C(n-1,3), d=C(n-3,3). EKR gives independence number a, and the standard scramble/divisor sandwich is sn<=gon<=T: put one chip on each vertex outside a full star; to reach a vertex in the star, fire every other vertex once. Each neighbor of the desired vertex lies outside the star and has one chip to pay.
 
