@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <array>
 #include <iostream>
 #include <vector>
@@ -86,4 +87,4 @@ template<int CN, int HN> void run() {
       <<" internal_only="<<internal_only<<" cross_only="<<cross_only
       <<" both="<<both<<" no_neither\n";
 }
-int main(){ run<3,3>(); run<3,4>(); run<4,2>(); }
+int main(){ run<3,3>(); run<3,4>(); run<4,2>(); run<4,3>(); run<5,2>(); }
