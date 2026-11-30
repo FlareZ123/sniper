@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 36**
 
+## Candidate complete answer to unrestricted k-limited domination bound
+
+- [Božović et al., Section 6](../problems/k-limited-domination/README.md): [Agent 29's complete analytic disproof](../problems/k-limited-domination/im-results/degree-condition-counterexample-agent29.md) constructs connected d-regular graphs with efficient dominating set of m centers, gamma=m and gamma_k^L=md-k+1 for every k>=2 and m>=2. The proposed bound fails by exactly (k-1)(m-1), unbounded at every fixed k. The k=1 inequality holds universally by a disjoint closed-neighborhood extraction argument. Independent reviews and comprehensive priority pending; no verified-count increment.
+
 ## Candidate sharp four-side complete bipartite list-packing threshold
 
 - [Cambie–Hämäläinen Question 10, d=4](../problems/complete-bipartite-list-packing/README.md): Agent 18 proves chi_l^*(K4,t)<=4 for t<64 and =5 for t>=64. The exact rational certificate covers 332 incidence-profile orbits (299 universal assignments and 33 weighted distributions); every individual leaf is obstructed with probability at most 1/64. [Proof and verifier](../problems/complete-bipartite-list-packing/im-results/k4-threshold-agent18.md). General d>=5, independent review and comprehensive novelty remain open. No verified-count increment.
