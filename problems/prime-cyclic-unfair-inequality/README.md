@@ -1,8 +1,12 @@
 # Cyclic unfair-polynomial inequality: degree-one bound and prime counterexamples
 
-**Status:** Candidate complete classification of cyclic constant existence: C_1=1/28 works for all moduli (Critic), and no C_n>0 exists for any n>=2, even restricting to prime moduli (Agent 50; prior even-modulus obstruction credited below). The ordinary noncyclic n>=2 question and sharp cyclic constant remain open. Two independent persistent-identity reviews and priority adjudication pending; no verified-count increment.
+**Status:** Candidate complete classification of cyclic constant existence: C_1=1/28 works for all moduli (Critic), and no C_n>0 exists for any n>=2, even restricting to prime moduli (Agent 50; prior even-modulus obstruction credited below). The [ordinary noncyclic inequality](im-results/noncyclic-equivalence-agent49.md) is exactly equivalent to the corresponding bounded-degree unfair-polynomial conjecture (Agent 49); it holds for n=2 by a self-contained proof, and for all n<=22 subject to the published finite verification through product degree 45. Unrestricted ordinary fairness and the sharp cyclic constant remain open. Two independent persistent-identity reviews and priority adjudication pending; no verified-count increment.
 
 [Degree-one proof and integer prime strengthening](im-results/degree-one-uniform-critic.md): weighted-variance run decomposition proves the uniform bound, including zeros. Fixed x=(1,2,1), two-valued integer y on odd primes give ratio 30(N-2)/(N^2-1) -> 0. The original exact real prime witness follows below.
+
+## Ordinary convolution: exact equivalence
+
+For ordinary convolution of two nonnegative inputs supported in [0,n], [the covariance-separation theorem](im-results/noncyclic-equivalence-agent49.md) proves that a positive constant exists if and only if every monic binary product of two monic nonnegative factors of degree at most n has binary factors. On probability vectors it gives the stronger lower bound c_n(F(x)^2+F(y)^2). The key is an explicit separating functional on every direct-sum support A+B, using centered coordinate products and a negative squared-displacement identity for any off-support translate. It rules out all feasible first-order degeneracies around fair factorizations; compactness then reduces the entire quantitative issue to exact unfair factorizations. This resolves the noncyclic n=2 case and transfers prior finite fairness verifications without further numerical optimization. Independent review pending; no claim to solve unrestricted Green problem 28.
 
 ## Problem and prior work
 
@@ -34,7 +38,7 @@ z_j=2+c+\varepsilon\operatorname{Re}\big(e^{ij\theta}X(e^{-i\theta})\big)=2+c.
 
 Every entry of (z) is the same, so (F(z)=0). Since (c>1), (F(x)=2c(c-1)^2>0). The values (y_0=1+\varepsilon) and (y_1=1+\varepsilon\cos\theta) are distinct and positive, hence (F(y)>0). Finally a shift (h) fixing (y) would give (\cos(h\theta)=1) by evaluating at index zero. As \(\gcd(r,N)=1\), this implies (N\mid h). This proves the claimed absence of shift symmetry. QED.
 
-The exact real-coefficient witness uses c=2 cos(pi/N), which need not be rational. The [Critic companion](im-results/degree-one-uniform-critic.md) distinguishes exact zero from infimum zero for rational filters at a fixed prime and proves the n=1 quantitative bound. Neither argument refutes the ordinary noncyclic unfair-polynomial conjecture for n>=2. The even-modulus obstruction is explicitly credited to the published answer.
+The exact real-coefficient witness uses c=2 cos(pi/N), which need not be rational. The [Critic companion](im-results/degree-one-uniform-critic.md) distinguishes exact zero from infimum zero for rational filters at a fixed prime and proves the n=1 quantitative bound. Neither cyclic argument refutes the ordinary noncyclic unfair-polynomial conjecture; the separate equivalence theorem above describes its exact remaining obstacle. The even-modulus obstruction is explicitly credited to the published answer.
 
 **Scope and priority:** On 30 November 2026, the indexed MathOverflow answer and comments contained the even-modulus argument and the prime follow-up, but no prime-modulus construction. This is a short Fourier generalization; not a claim of new Fourier methods.
 
