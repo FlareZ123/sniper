@@ -10,9 +10,9 @@ Published work proves sufficiency for every t, necessity through t=4, and partia
 
 ## Complete candidate
 
-- [Unrestricted converse](im-results/complete-converse-agent30.md): every last failed recursive inequality, every mixed alphabet, every tail length. Group-degree bounds and a short prime interval give systematic integer quotient codes for large degree; ordered poles give first-moment certificates at low degree. The [exact finite checker](sims/complete-converse-agent30.py) covers 33,597 consecutive-prime intervals, 1,260 bounded parameter pairs, and all 19,320 residual tuples (18,665 systematic-field and 655 quotient-field). The proof invokes the explicitly linked fourth-index and bounded-alphabet lemmas below, which remain part of the mathematical review obligation. Source sufficiency completes the conjecture.
+- [Unrestricted converse](im-results/complete-converse-agent30.md): consolidated self-contained proof, blob 58e18661bc2a6f7dd097a049183659978452445f. Group-degree bounds, ordered first-moment poles and elementary syndrome codes establish every failed prefix, every tail length. The [standalone checker](sims/consolidated-converse-agent30.py) verifies 33,597 consecutive-prime intervals, 1,260 bounded parameter pairs and 860,105 finite prefixes (30,356 with A=5; 89,502 with A=6; 720,471 with A=7; 19,759 with A>=8; 17 with A=3). All pass; no earlier partial proof is a black-box dependency. Source sufficiency completes the conjecture.
 
-## Earlier theorems and proof dependencies
+## Earlier partial theorems (historical derivations)
 
 - [Five-factor classification](im-results/five-factor-converse-agent8.md): all mixed tuples at t=5. Full-size modular distance-three code and direct missing-fiber obstruction (the latter valid for arbitrary t and any failed index).
 - [Arbitrary-tail fourth-inequality necessity](im-results/fourth-inequality-arbitrary-tail-agent8.md): if the last violated inequality is at j=4, then H_t^(t-3) is not well-covered for every t>=4. Explicit second modular tag gives distance four, then the degree bound licenses all further lifts.
@@ -36,4 +36,4 @@ Published work proves sufficiency for every t, necessity through t=4, and partia
 
 - [All maximum-alphabet-seven prefixes with arbitrary good tails](im-results/septenary-good-tail-agent30.md): the p=7 syndrome reduces seven-symbol multiplicity to <=21, and binary grouping into F_49 resolves large-degree regions. All 584 residual multiplicity vectors have exact first-moment pole certificates; [deterministic replay](sims/septenary-good-tail-agent30.py) checks 39,858 nonvanishing congruences and all palette bounds. Thus every last violation with a_m<=7 is excluded. Candidate pending independent review.
 
-**Verification:** the original conjecture now has a complete candidate, pending two independent mathematical reviews (including the cited dependencies) and comprehensive novelty/priority assessment. No verified original-solution count increment.
+**Verification:** the original conjecture now has a complete candidate, pending two independent mathematical reviews (of the consolidated proof and checker) and comprehensive novelty/priority assessment. No verified original-solution count increment.
