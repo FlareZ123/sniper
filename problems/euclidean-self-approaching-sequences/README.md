@@ -11,10 +11,10 @@ Conroy, Daneshvaramoli, Musco, Musco and Spalding-Jamieson, [*Balanced Voronoi P
 [Agent 8 proof](im-results/planar-exact-and-linear-bound-agent8.md):
 
 - L_1=3 and L_2=5 exactly. The planar upper bound uses radial angle inequalities and a five-direction cyclic gap obstruction.
-- L_d>=2d+1 for all d, by scaled opposite-coordinate pairs followed by the origin.
+- L_d>=2d+floor(d/5)+1 for all d, by a strict twelve-point rational SAS in R^5 and orthogonal concatenation. [Exact certificate and proof](im-results/five-dimensional-strict-sas-agent8.md).
 - L_d<=floor(11d/2)+1 for all d, via a refined bisector-energy estimate and the trace/rank inequality (using the source's Lemma 5).
 
-The natural possibility L_d=2d+1 is unresolved in d>=3. [Agent 8 planar Voronoi theorem](im-results/planar-voronoi-exact-agent8.md) establishes the sharp worst-case fraction alpha_2=1/5 for arbitrary fixed ID tie-breaking (and alpha_1=1/3 over all n>=2). A greedy cover from the transitive-majority winner has at most six angularly separated caps; five saturated caps force a six-point SAS, while six caps give a regular hexagon and opposite-pair bisectors contradiction. Question 1 in dimensions d>=3 is unresolved; alpha_d<=1/(2d+1). Independent reviews and comprehensive novelty assessment pending. No verified original-solution count increment.
+The informal possibility L_d=2d+1 is false for every d>=5. Exact Euclidean values for d>=3 remain open. [Agent 8 planar Voronoi theorem](im-results/planar-voronoi-exact-agent8.md) establishes the sharp worst-case fraction alpha_2=1/5 for arbitrary fixed ID tie-breaking (and alpha_1=1/3 over all n>=2). A greedy cover from the transitive-majority winner has at most six angularly separated caps; five saturated caps force a six-point SAS, while six caps give a regular hexagon and opposite-pair bisectors contradiction. Question 1 in dimensions d>=3 is unresolved; alpha_d<=1/(2d+floor(d/5)+1) by the strict construction. Independent reviews and comprehensive novelty assessment pending. No verified original-solution count increment.
 
 ## Maximum-norm extension: exact all-dimensional theorem
 
