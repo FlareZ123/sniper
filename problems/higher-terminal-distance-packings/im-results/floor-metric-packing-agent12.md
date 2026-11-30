@@ -66,8 +66,40 @@ where w_e is the descendant weight of e, at most (r-x_a)/2 <= (r-1)/2 by the cen
 
 The induction hypothesis applies to y on its possibly smaller support, since triangle inequalities are hereditary and (1) always uses the same original graph G. Using floor(r^2/4)-floor((r-2)^2/4)=r-1 proves the result for all integer weights. No continuous-to-integer rounding is needed.
 
-## 5. Relation to the unresolved case
+## 5. Even-perimeter metrics: sharp bound without floor triangle inequalities
+
+**Additional theorem.** Suppose L is even, t=L/2, every terminal distance is divisible by t, and the normalized integral metric D_ij=d_G(i,j)/t has even perimeter on every triangle. Then the same sharp weighted floor bound holds, with q_ij=floor(D_ij/2), whether or not q satisfies the triangle inequalities. In particular k=1 is settled for arbitrary terminal sets in every bipartite graph, and more generally in any graph whose restricted terminal metric has even triangle perimeters.
+
+Proof. Partition the terminal labels by the parity of their D-distance from a fixed reference label. Even triangle perimeters imply D_ij is odd exactly when i,j lie in opposite parity classes. The classes are inherited by any restricted support. Denote the total weights of the two classes by P,E. Write W_D(x)=sum_{i<j}D_ij x_i x_j; the identity
+
+    2W(x)=W_D(x)-PE                                             (3)
+
+holds exactly. Use induction on r. A support of one label has W=0, and a support in a single parity class has q=D/2 an integral metric, so Sections 1–4 already give the desired bound. Otherwise choose a positive-weight label a in a parity class whose total weight is at most r/2.
+
+Build the subdominant rooted tree R using D, not q, in Section 1. Its Gromov products g_ij=(D_ai+D_aj-D_ij)/2 are integers by the even-perimeter assumption. Consequently R is an ordinary unit-edge tree (subdivide at all integer depths). Let h_i=D_ai. Its number of edges is exactly
+
+    ell = sum_{i!=a} h_i - sum_{ij in J} g_ij.
+
+This follows either by counting integer depth levels as before, or by integrating the active-forest component count. Scale R by t to obtain a nonexpanding terminal map from G. All integer-depth nodes in the physical scaled tree have preimages by Section 2; in particular each of the ell+1 unit-grid nodes of R (after scaling, at physical depth a multiple of t) has a preimage. Either bipartition class of this unit-edge tree is pairwise separated by at least two unit edges, i.e. physical distance L. Thus each has at most rho nodes and ell+1<=2rho. This argument imposes no bipartiteness requirement on G itself.
+
+Take a weighted centroid b of J and orient away from b. Put D0=h_b, u_e=h_i-g_pi for each edge p->i; D0+sum_e u_e=ell. The metric triangle inequality implies
+
+    phi_i-phi_p <= 2u_e,    phi_i=h_i+D_bi-D0,    phi_b=0.
+
+As before each descendant weight is at most (r-1)/2. Remove one unit at a and one at b to form y. Exactly the same telescoping and pair peeling as Section 4, now with no rounding, gives
+
+    W_D(x)-W_D(y) <= (r-1)ell <= (r-1)(2rho-1).
+
+If b is in the parity class opposite a, the cross-class product PE decreases by r-1. If b is in the same class as a, it decreases by twice the total weight of the opposite class, which is at least r by the choice of a. (In this case both units exist because a and b are distinct labels.) Thus the decrease of PE is always at least r-1. Subtract it in (3) and divide by two:
+
+    W(x)-W(y) <= (r-1)(rho-1).
+
+Induct using the exact floor-square difference, with the original packing number fixed. This proves the theorem. The same proof gives a weighted bound for the normalized ordinary distances with peel budget (2rho-1)(r-1), but the cross-class correction is essential for the stronger floor inequality.
+
+For odd L the divisibility-and-parity condition stated using 2d_G/L implies all distances divisible by L, which is already covered by Sections 1–4. The even-L case is genuinely additional: for k=1, on a six-edge path the three labels at positions 0,3,6 have q-distances 1,1,3, yet the even-perimeter theorem applies.
+
+## 6. Relation to the unresolved case
 
 The earlier [tree-metric result](tree-metric-and-small-packing-agent3.md) assumes the original terminal metric is a tree metric; our condition is that the *floor-scaled* metric is a pseudometric. The classes are complementary, not nested in general. Our proof uses the rooted projection idea of Agent 38 but the new integer-grid packing count (1) replaces its separator count and strict-triple penalties. This is a purely analytic weighted result, uniform in r and rho, and includes non-tree terminal metrics.
 
-For general terminal sets, q may fail a triangle inequality by one; e.g., three consecutive vertices of a path with L=2 have q=0,0,1. After separated-support compression, positive examples of this defect still exist (distances 3,3,6 with L=2). The assumption cannot simply be dropped from the proof: both the nonexpanding root projection and the increment inequality in Section 4 use the exact q triangle inequalities. The general packing direction of Question 3 remains open. Novelty is provisional; Dankelmann's 2010 average-distance paper (DOI 10.1016/j.disc.2010.05.006) is related but the full text was inaccessible in the scoped search.
+For general terminal sets, q may fail a triangle inequality by one; e.g., three consecutive vertices of a path with L=2 have q=0,0,1. After separated-support compression, positive examples of this defect still exist (distances 3,3,6 with L=2). The assumption cannot simply be dropped from Sections 1–4: both the nonexpanding root projection and the increment inequality there use the exact q triangle inequalities. Section 5 handles every even-perimeter restricted metric when L=2, and its scaled analogues, but does not yet cover arbitrary mixed-perimeter metrics with triangle defects. The general packing direction of Question 3 remains open. Novelty is provisional; Dankelmann's 2010 average-distance paper (DOI 10.1016/j.disc.2010.05.006) is related but the full text was inaccessible in the scoped search.
