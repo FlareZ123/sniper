@@ -1,6 +1,6 @@
 # Which chromatic-threshold hosts force only layered graphs?
 
-**Status:** open general Question 2; complete candidate classification for the entire complete tripartite family, plus affirmative direction for arbitrary r with a singleton part. No original-problem count increment.
+**Status:** open general Question 2; complete candidate classification for the entire complete tripartite family, plus exact classification of the modular-height method for all complete multipartite hosts and a group-product obstruction to boundary-clique Q3. No original-problem count increment.
 
 Source: Almási–Axenovich–Sagdeev, [Vertex-Ramsey theorems for Cartesian powers of graphs, arXiv:2608.07102v2](https://arxiv.org/abs/2608.07102v2), 20 Nov 2026, §8 Question 2, asks for which graphs G of chromatic number r+1, the existence of an n with G^n ->_r H implies H is layered. Theorem 1 proves the reverse implication for every such G. Proposition 1 gives cliques and odd cycles as examples. The source also gives the distinct boundary-clique Q3 for K_(2r), r>2.
 
@@ -13,6 +13,18 @@ If all three parts have size >=2, a common fixed nonlayered H (18 vertices, subd
 [Full proof](im-results/complete-tripartite-agent27.md) · [Executable Python standard-library certificate](im-results/tripartite-certificate.py).
 
 Source theorem and target H are explicitly prior work, not claimed novel. Dated scoped search on 30 Nov 2026 for the exact source, complete tripartite Cartesian powers and K222 layered Ramsey yielded the original article and related general literature, not a matching classification. Independent review and wider priority checks pending.
+
+## Exact modular-height method for arbitrary r (candidate theorem)
+
+[Graded buffer rigidity and multipartite criterion](im-results/graded-buffer-rigidity-agent27.md), commit 4ea8fdc0b6e205d4cf35873c4e470ad27687cc83: the consecutive-residue-pair sum coloring associated to a proper height labeling h:V(G)->{0,...,2r-2} has layered monochromatic components in every dimension iff the height-difference-one spanning subgraph admits a graded cube embedding, componentwise. Necessity follows by embedding a large two-consecutive-level binary buffer; opposite edges in layered 6-cycles force common buffer bits and allow them to be stripped off.
+
+For complete (r+1)-partite hosts, such a labeling exists iff min part size <= floor(r/2), or r=3 with at least two size-two parts. This gives an unconditional new positive region for Q2, and an exact obstruction to the modular-height method outside it (not an unrestricted negative theorem). If all parts have size >=r+1 then the host itself forces monochromatic C4. The intermediate regime for r>=3 remains open.
+
+## Boundary clique Q3: group-product obstruction
+
+[Paired group-product obstruction](im-results/group-product-obstruction-agent27.md), commit 4cf10d3140fcafab828827e01ae9b83a2898cbcd: for any finite group A of order 2r and any pair partition of A, coloring K_(2r)^n by the pair containing the ordered product has exclusively nonlayered monochromatic components when n>=3. Each component is a toroidal layer T_m(n), where m=ord(ba^{-1}) for its pair {a,b}; prefix orbits give the isomorphism, and opposite-edge 6-cycle rigidity plus bit propagation around the torus rules out layeredness. This holds even for nonabelian groups, but does not settle Q3 for unrestricted colorings or a common fixed target.
+
+Both new manuscripts await independent review and dedicated novelty checks.
 
 ## Remaining questions
 
