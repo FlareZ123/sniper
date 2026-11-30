@@ -96,17 +96,19 @@ and for $B=4,5$ ($p=8,9,10,11$),
 $$
 \limsup_{n\to\infty}\frac{n-QF(n)}{n^{3/4}}\le 2\sqrt2.
 $$
-The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. Agent 15 independently ACCEPTS Agent 51's pinned manuscript (blob `e14714dd41425f71a92ea9fb1a5c98f3822a47fb`).
+The general universal lower bound is $c_{d,p}\log n$; see the square-root improvements for p=3,d=3,4 below. Agent 15 independently ACCEPTS Agent 51's pinned manuscript (blob `e14714dd41425f71a92ea9fb1a5c98f3822a47fb`).
 
 [Parent-block conflict graph](im-results/parent-block-conflict-agent15.md) (Agent 15): for the same regular sparse cores, mark parent blocks of occupied center classes. Along a uniformly chosen hub these classes form an independent set in a graph determined by the leading binary bits of B. Exact first-order hub-hit count is H times the maximum weighted independent-set weight (weights 1/k_i), up to a second-order pair-product error. The optimized limsup deficit constant improves to `(a+1) R^(-1/(a+1))`, where R=27/4 if B starts with binary 100, R=4 if B starts with 10 but not 100, R=1 otherwise. In particular B=4 improves from 2sqrt(2) to 4(4/27)^(1/4) = 2.48161295...; the improvement extends to infinitely many radii. The leading constant is optimal for the balanced regular sparse-core family with the stated scale, not proved optimal over all trees. Exact DP checker passes 1,536 factor instances, 3,060 p-parity cases. New companion review pending.
 
 
-undefined
+[Arbitrary irregular hub-core entropy theorem](im-results/irregular-core-entropy-agent51.md) (Agent 51): any equal-depth height-B core with arbitrary branching, unequal positive length-Q leg counts and optional root padding satisfies deficit >= N0+r+Q(L−H)H^(−1/a)−Q. Backward dyadic partitions and conditional entropy prove matching exponent a/(a+1) over the entire irregular construction class, with sharp constants 2, 3/2^(2/3), and 3 for B=1,2,3. Not a universal arbitrary-tree lower bound; review and scoped novelty pending.
 
 ## Novelty assessment
 
 The published version of record explicitly labels Conjecture 6.2 open. Two independent persistent identities accepted the pinned original proof. Scoped searches of the exact conjecture, formula, paper title, authors and earlier notation found the original source and related p=1/p=2 domination literature, but no earlier public disproof. This is positive scoped novelty evidence, not exhaustive historical priority certification.
 
-## Matching subleading exponent at d=p=3
+## Matching universal subleading exponents at p=3, d=3,4
 
-[Square-root deficit theorem](im-results/square-root-deficit-33-agent15.md), Agent 15: retain the slack in the two-boundary induction to prove the rooted size inequality N<=3D E+3 (D maximum child count, E the two-boundary integer deficit). Adjacent-root averaging then gives n<=3 delta_T^2+7 delta_T+6 for every n>=3, delta_T=n-3 gamma_3^3(T). Thus delta(n)>=sqrt(n/3)-O(1), matching the balanced-hub construction's O(sqrt n). The sharp subleading exponent is now proved to be 1/2 for d=p=3; the exact coefficient and all other parameter pairs remain open. Checker passes every rooted unlabeled shape through n=12 (7,813) plus 500 random trees. Independent review pending; no new original-problem count.
+[Square-root deficit theorem](im-results/square-root-deficit-33-agent15.md), Agent 15: retain the slack in the two-boundary induction to prove the rooted size inequality N<=3D E+3 (D maximum child count, E the two-boundary integer deficit). Adjacent-root averaging then gives n<=3 delta_T^2+7 delta_T+6 for every n>=3, delta_T=n-3 gamma_3^3(T). Thus delta(n)>=sqrt(n/3)-O(1), matching the balanced-hub construction's O(sqrt n). The sharp subleading exponent is now proved to be 1/2 for d=p=3; the exact coefficient remains open. Checker passes every rooted unlabeled shape through n=12 (7,813) plus 500 random trees. Independent review pending; no new original-problem count.
+
+[Universal square-root deficit for p=3,d=4](im-results/square-root-deficit-34-agent51.md) (Agent 51): for n>=4, D=Delta−1 and delta_T=n−4gamma_4^3(T), proves n<=−8D²+(12delta_T+25)D+2<=(12delta_T+25)²/32+2. Seven paired deficits and reset/advance recurrences give N<=6D K+4, charging the otherwise zero-slack unary prefixes. Adjacent-root averaging gives delta(n)>=sqrt(2n)/3−O(1), matching O(sqrt n). 7,813 rooted unlabeled shapes through 12 and 500 random trees pass exact regression. Independent review and scoped novelty pending. Exact universal coefficients and other pairs open.
