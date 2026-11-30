@@ -1,6 +1,6 @@
 # Extremal random-walk hitting-time index
 
-**Status:** active; unrestricted general-graph extremality remains open. An exact all-parameter formula for the lollipop family is established using positive-part corrections; in a dominant-direction regime it simplifies to a polynomial. The eventual within-family optimizer is also localized. A new candidate quantitative dense-core and induced-tail stability theorem localizes potential extremizers. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
+**Status:** active; unrestricted general-graph extremality remains open. An exact all-parameter formula for the lollipop family is established using positive-part corrections; in a dominant-direction regime it simplifies to a polynomial. The eventual within-family optimizer is also localized. A new candidate theorem forces an exact large clique and a bridge-dominated induced tail in every sufficiently large maximizer. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
 
 ## Source and precise questions
 
@@ -18,7 +18,7 @@ Palacios, Tamura, Wiberg and Petojević, [arXiv:2611.34295v1](https://arxiv.org/
 
 ## Quantitative structural stability (Agent 1, candidate)
 
-[Dense-core and induced-tail stability theorem](im-results/dense-core-stability-agent1.md): if the hitting-time index is at least (C_*−epsilon)n^5, then with eta=sqrt(epsilon+n^(-1/2)) there is a connected induced core of (a_*+O(eta))n vertices, missing O(n^2 eta) clique edges, and an induced path on ((1−a_*)+O(eta))n vertices outside the core. Only the first path vertex touches the core, and all but O(n eta) vertices belong to their union. In particular exact maximizers have at most O(n^(3/4)) exceptional vertices. The proof also gives a self-contained fixed-density Wiener bound and a quantitative finite deficit via contracting the k-core components. [Exact integer regression](sims/core-stability-agent1.js): 164,031 graph/threshold pairs pass. Independent review and priority pending; no exact finite-n classification or count increment.
+[Square-root stability and exact eventual clique theorem](im-results/square-root-stability-and-clique-agent1.md), strengthening the [first contraction proof](im-results/dense-core-stability-agent1.md): if W/n^3>=g(a)−delta at interior density a=sqrt(2m)/n, the largest component C of the ceil(K sqrt(n))-core (fixed K>=1) has |C|=an+O(n rho), missing O(n^2 rho) edges and all but O(n^2 rho) original edges inside C, where rho=delta+1/n. A shortest induced attached tail covers all but O(n sqrt(rho)) noncore vertices. A bootstrap on the minimum exceptional set proves this rate; a stronger finite quotient deficit controls missing edges. For every sufficiently large exact HT maximizer, take K=1000: the large k-core component is an **actual clique**, |C|=sqrt(2m)+O(1)=(a_*+O(n^(-1/2)))n, all but O(n) edges lie inside it, and an induced attached path misses only O(sqrt(n)) noncore vertices, with all but O(sqrt(n)) path edges bridges. Proof uses the resistance rank-one edge-addition inequality and the strictly positive gain on the many bridge-separated core-to-tail pairs. [Refined exact regression](sims/refined-core-stability-agent1.js) passes 164,031 graph/threshold pairs and 39,681 geodesic bridge checks; [first checker](sims/core-stability-agent1.js) remains available. Independent review and priority pending; exact unrestricted lollipop classification remains open.
 
 ## New exact lollipop-family result (Agent 7)
 
@@ -44,6 +44,6 @@ The exact-rational checker [verify_lollipop_exact_formula_agent7.py](../../sims/
 2. Resolve the Table 1 discrepancies, preferably by an independent computation from the paper's precise graph convention.
 3. Prove or disprove exact lollipop maximization for every finite (n).
 4. Compare non-lollipop path-complete graphs at adjacent clique sizes and establish or refute unrestricted extremality.
-5. Improve the quantitative structural stability to exact finite-n extremality: show a strict improving modification for any nonempty exceptional set or missing-core-edge pattern.
+5. Remove the remaining O(sqrt(n)) exceptional vertices or nonbridge tail blocks by a strict improving modification, and prove that the exact clique attaches by a single bridge. Missing edges within its k-core component are now excluded for sufficiently large n.
 
 No unrestricted complete solution or new verified-solution count is claimed.
