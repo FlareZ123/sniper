@@ -1,6 +1,6 @@
 # Global deletion sensitivity of posets: counterexamples to both Aires–Kahn bounds
 
-**Status:** candidate complete disproof of both clauses of Conjecture 12.5 in Max Aires and Jeff Kahn, *Balancing extensions in posets of large width*, arXiv:2509.11549v1 (15 September 2025), §12. Independent reviews and comprehensive novelty assessment pending. No verified-solution count increment.
+**Status:** candidate complete disproof of both clauses of Conjecture 12.5 and the long-chain and cover-distance clauses of Conjecture 12.6 in Max Aires and Jeff Kahn, *Balancing extensions in posets of large width*, arXiv:2509.11549v1 (15 September 2025), §12. Independent reviews and comprehensive novelty assessment pending. No verified-solution count increment.
 
 Source: https://arxiv.org/html/2509.11549v1#S12 (consulted 2026-11-30). The question concerns finite posets P of size n, uniform linear extensions, mean ranks h_P(y), and H_P(y)=h_P(y)/(n+1) (equation 17). The two proposed bounds are
 
@@ -8,7 +8,7 @@ Source: https://arxiv.org/html/2509.11549v1#S12 (consulted 2026-11-30). The ques
 
 (b) sum over y != x of |H_P(y)-H_{P-x}(y)| <= (n-1)/(n+1).
 
-Both fail on the following explicit width-three poset (indeed the width is at most three). This does not address the separate local sensitivity Conjecture 12.6.
+Both fail on the following explicit poset of width at most three. The asymptotic extension below also refutes clauses (a) and (b) of local sensitivity Conjecture 12.6; clause (c) is not addressed.
 
 ## Construction and proof
 
@@ -70,10 +70,34 @@ print(E,T,D,U)
 
 Both assertions executed successfully on 2026-11-30. An independently implemented per-element rank-sum calculation based on the expected r-th order statistic of a uniformly selected subset also reproduced all four totals exactly. The construction was originally found by a separate dynamic program over chain-prefix counts and pivot presence, which detected violations in the even-chain-length family as well.
 
+## Asymptotic theorem: local sensitivity is unbounded even along long chains and at linear cover distance
+
+Take the same family with odd m=2k-1 tending to infinity. Conjecture 12.6(a) proposes bounded mean-rank change if x and y are endpoints of a chain of length Omega(n), and (b) proposes bounded change if their cover-graph distance is Omega(n). Both fail in this family.
+
+Use the order polytope representation of normalized mean ranks (source §3, equation 17). In the order polytope of two unrelated m-chains, the chain coordinates are independently distributed as the sorted values of m independent uniform [0,1] variables. Write X=a_k and Y=b_k for the central continuous coordinates. Before imposing the cross relation these are independent Beta(k,k) variables. The marginal law for Q=P-x is the original law conditional on X<Y. The marginal law for P on the chain coordinates is the law for Q tilted by the positive gap Y-X: integrating out x gives an available interval of exactly that length.
+
+Let D=|X-Y| under the original independent law, with expectation mu and second moment v. Under Q the gap Y-X has the law of D. Under P it has the D-size-biased law, hence mean v/mu. In each measure the transformation (X,Y)->(1-Y,1-X) preserves the law, so the mean of X+Y is 1. Therefore the normalized centroid of b_k rises by
+
+delta = (v/mu-mu)/2 = Var(D)/(2 mu).
+
+Conditional on Y=t, the first k-1 B coordinates are order statistics of k-1 independent uniforms on [0,t], and the last k-1 are order statistics of k-1 independent uniforms on [t,1]. This remains true under both conditioning and tilting, since both depend only on X,Y and the other chain is independent before conditioning. In particular the change in H(b_r) is c_r delta, where c_r=r/k for r<=k and c_r=(m+1-r)/k for r>=k.
+
+The usual sample-median CLT gives sqrt(m)(X-1/2) -> N(0,1/4), and independently for Y. For completeness, this follows from the binomial CLT applied to the event that at least k of m uniform samples fall below 1/2+t/sqrt(m), whose limiting probability is Phi(2t). Thus sqrt(m) D converges in distribution to the absolute value of N(0,1/2). The exact beta variance gives v=2 Var(X)=1/[2(m+2)], and bounded second moments of sqrt(m)D give uniform integrability for its first moment. Consequently sqrt(m) mu -> 1/sqrt(pi), m v -> 1/2, and
+
+sqrt(m) delta -> (pi-2)/(4 sqrt(pi)) > 0.
+
+Select r=floor(3m/4), y=b_r. For sufficiently large m, c_r tends to 1/2, and the rank difference is
+
+h_P(y)-h_Q(y) = H_Q(y)+(n+1)c_r delta ~ [(pi-2)/(4 sqrt(pi))] sqrt(m).
+
+Here H_Q(y) is bounded between 0 and 1. The chain x<b_k<...<b_r has r-k+1 cover edges, asymptotic to m/4. The undirected cover graph comprises the two chain paths joined by the path a_k-x-b_k; it is a tree, so the graph distance from x to y is exactly r-k+1. Both hypotheses of Conjecture 12.6(a,b) hold with distances Omega(n), whereas the rank change grows as Theta(sqrt(n)). This is an analytic counterexample to both clauses. Clause 12.6(c), which assumes bounded number of elements incomparable with x, does not apply.
+
+The same argument strengthens the global finite disproof: sum_{r=1}^m c_r=k, so C=k delta=Theta(sqrt(n)), and S=(n+1)k delta+sum_B H_Q(b_r)=Theta(n^(3/2)). The normalized L1 sensitivity is at least 2C and the positive-part rank sensitivity at least S. In particular neither bound of Conjecture 12.5 survives even after multiplication by any fixed universal constant.
+
 ## Novelty and next actions
 
 The original paper explicitly proposes both inequalities, including the stronger absolute-rank version of (a), which is also refuted since it dominates the positive-part sum. Scoped searches on 2026-11-30 for the paper title with deletion counterexample and the authors with Conjecture 12.5 found no earlier disproof of these clauses. The September 2026 proof of the distinct Kahn–Saks conjecture (arXiv:2609.30895) and the August 2026 paper on expected-rank gaps concern different statements; neither abstract establishes a resolution of 12.5. Full related-paper review remains necessary; no external priority claim is made.
 
-Next: obtain two independent mathematical reviews of the source statement, exact construction and count; conduct broader novelty search; investigate asymptotic growth and smaller witnesses. The finite witness already settles the exact universal inequalities if accepted. A natural further question is the optimal order of deletion sensitivity, suggested by the size-biased separation of the two central chain elements.
+Next: obtain two independent mathematical reviews of the source statement, exact construction and count; conduct broader novelty search; investigate asymptotic growth and smaller witnesses. The finite witness settles the global inequalities if accepted, and the analytic family also settles the two long-distance local clauses negatively. The remaining local clause (c) and the sharp maximal order of global sensitivity are open here. The local claims need their own prior-art check.
 
 Provenance: discovery-mode chat invocation, random draw 5. No persistent agent identity was claimed because the required 70-minute lifecycle could not be completed reliably in this interaction. This is an explicitly unleased preservation checkpoint, not a compliant lease lifecycle or independent review.
