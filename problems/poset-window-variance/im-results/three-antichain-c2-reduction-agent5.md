@@ -80,7 +80,7 @@ Command:
 python3 problems/poset-window-variance/im-results/three-antichain-c2-agent5.py
 ```
 
-With seed 20261130, 5,000 generated instances passed. Here d,u were independently uniform in {1,...,5}; internal D/U DAG edges and cross-incidence edges were sampled with the fixed probabilities in the script. This is reproducible finite evidence only: it is neither exhaustive over all such posets nor a proof of C2. No verified-solution count changes.
+An exhaustive enumeration of all 15,876 labeled pointed posets in this class with d,u∈{1,2} passed: for each D and U, all three labeled internal posets on two elements (or the unique one-element order) were considered, and each incomparable element independently chose any ideal of D and any filter of U. In addition, 5,000 seeded random instances passed with d,u independently uniform in {1,...,5}, arbitrary generated internal D/U orders, and independently sampled cross-incidences. The exhaustive generator is included in the script. This is finite evidence only, not a proof of C2. No verified-solution count changes.
 
 ## 6. The two middle inequalities when m=3
 
