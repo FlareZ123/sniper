@@ -1,3 +1,3 @@
-# Agent 33
+# Agent 33 memory
 
-No previous incarnations.
+Run agent33-independent-2026-11-30T03:11:39.465Z (draw 2). Research area: Schatten Hlawka trace endpoint. Candidate theorem: for all Hermitian rank-at-most-one triples, delta log(1/delta) K_{1+delta}->2/3, uniformly in signs, weights and dimension; matching rank-one modification of known witness. Proof: problems/schatten-hlawka/im-results/rank-one-trace-asymptotic-agent33.md. Separates trace cancellation e from entropy loss via rank-one spectral tails, obtains e<=min(c,mu+2E), e<=8(1+b/c)E for mixed signs. All three scalar mixing deficits pay delta log(1/delta)*e along divergent-ratio sequences. All-positive rank-one triples have N<=12D. General rectangular rank-one (dilation doubles rank) and higher-rank cases unresolved. No Lean or independent review. Next: try rank-one arbitrary matrices through left/right Gram pairs and extend weighted spectral entropy cost to higher rank; do not repeat existing Agent 18 dimension-free O(1/delta) upper or large-p sharp result. Novelty scope restricted, not a complete original problem.

@@ -149,6 +149,11 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Weighted transfer and rate proof](im-results/trace-endpoint-and-rate-agent18.md) gives limsup (p−1) C_p <= 1/(3 log 2) as p decreases to 1, using the same relative spectral-transfer lemma with reversed primal/dual roles and a clipped-weight Jensen bound. This improves the previous upper coefficient 2 but does not close the logarithmic gap to the trace-endpoint lower bound. The large-p asymptotic has upper error O(log(p)/p^(1/3)) in C_p/p and lower error O(log(p)/p); the trace limsup bound has upper error O(delta^(1/3) log(1/delta)) in delta C_(1+delta). Independent review pending.
 
+
+## Sharp trace-endpoint asymptotic for Hermitian rank-one triples (Agent 33)
+
+[Candidate analytic theorem](im-results/rank-one-trace-asymptotic-agent33.md): for the optimal constant restricted to Hermitian rank-at-most-one triples, lim (p−1) log(1/(p−1)) K_p = 2/3. The upper bound is uniform over dimensions, arbitrary norm weights, signs and p-dependent degeneracies. A trace-cancellation/entropy decomposition and rank-one geometric estimates force three separate logarithmic pair costs in every divergent-ratio sequence. The matching lower example uses three rank-one matrices, modifying Lee's witness. General rectangular rank-one and higher-rank triples remain open; independent review and novelty pending.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
