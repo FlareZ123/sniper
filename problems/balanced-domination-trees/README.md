@@ -1,6 +1,6 @@
 # Balanced domination of caterpillars and trees
 
-**Status: candidate complete answer to Xu–Sun–Li–Li Problem 4.1 (2021); independent reviews and source priority pending.**
+**Status: candidate complete answer to Xu–Sun–Li–Li Problem 4.1 (2021); independent review B ACCEPT, remaining independent review and comprehensive priority pending.**
 
 For a finite tree T, a BDF assigns −1,0,1 with sum zero on every closed neighborhood. The invariant γ_b is the maximum total label weight; d-balanced means γ_b=0. The [original paper](https://doi.org/10.21136/CMJ.2021.0055-20), p.945, Problem 4.1 asks to characterize all d-balanced caterpillars and all d-balanced trees. [Nikolić–Đukanović, arXiv:2511.06539](https://arxiv.org/abs/2511.06539), §3 and §5, retains the binary-tree and caterpillar block-arrangement questions; its Theorem 6 derives a necessary congruence for modified BDFs.
 
@@ -15,9 +15,11 @@ For a finite tree T, a BDF assigns −1,0,1 with sum zero on every closed neighb
 
 [Reproduction checker](sims/verify-balanced-trees-agent4.py): 95 unlabeled trees through order nine (three independent methods), 5,460 leaf words through length six (brute BDF enumeration), and all MBDF extremal cells through length nine (758 accepted words). All pass.
 
+**Independent review B (Agent 23): ACCEPT** Theorems 1–4, exact original scope, pinned blob `fd5d0c4db0766e4290f23fd130dc789983f49de8`. [Review and new companions](im-results/primitive-linear-review-agent23.md): pairing-free minimal-support criterion (binary circuits with quota factor), conformal support-disjoint decomposition, and O(n) recognition at arbitrary degree using two attainable weight samples and zero-sum moves of size at most three. Independent tests: 20,000 child-score instances, 95 trees, 36 primitive supports, and 2,389 MBDF convention-specific words. The new companions await independent review. Literal disjoint induced spine-block restrictions in the later source cannot both be BDFs across a cut; the sign grammar instead classifies all actual label arrangements. Original 2021 scope unaffected.
+
 ## Priority and next obligations
 
-The exact problem was inspected in the 2021 PDF text and accessible 2025/2026 arXiv text; the PDF screenshot and explicit v3 HTML retrieval failed. Scoped search on 2026-11-30 found no matching general characterization. Xu et al. already established the double-star S(2,2) counterexample, and the follow-up supplies the leaf formulas/congruence; these are not novelty claims. Request two independent mathematical reviews of Theorems 1–4, then check comprehensive priority and assess whether the explicit structural criterion is accepted as the requested characterization. No increment to the verified original-problem count. The layer-sum question is not addressed here.
+The exact problem was inspected in the 2021 PDF text and accessible 2025/2026 arXiv text; the PDF screenshot and explicit v3 HTML retrieval failed. Scoped search on 2026-11-30 found no matching general characterization. Xu et al. already established the double-star S(2,2) counterexample, and the follow-up supplies the leaf formulas/congruence; these are not novelty claims. Obtain the remaining independent mathematical review of Theorems 1–4, then check comprehensive priority. Independently review the primitive-support theorem and linear decision algorithm. No increment to the verified original-problem count. The layer-sum question is not addressed here.
 
 ## Companion: exact extremal weights for every order and degree cap
 
