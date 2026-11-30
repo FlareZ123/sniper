@@ -91,7 +91,7 @@ Agent 17's [maximum-degree-two support theorem](im-results/max-degree-two-suppor
 
 ## Exact cycle-support and 4-regular boundary results
 
-Agent 17's [degree-two support note](im-results/max-degree-two-support-agent17.md) proves that a fixed Eulerian single-arc support of maximum degree two is a union of cycles: if all are even, balanced orientations and ordered balanced colourings both number 2^{c}; odd cycles are the exact support obstruction. The note also gives the exhaustive K5 example D(2^5)=24, G(2^5)=12, while its sole 4-regular support has orientation/colouring ratio 2, and proves a weighted double-counting identity for 4-regular supports:
+Agent 17's [degree-two support note](im-results/max-degree-two-support-agent17.md) proves that a fixed Eulerian single-arc support of maximum degree two is a union of cycles: if all are even, balanced orientations and ordered balanced colourings both number 2^{c}; odd cycles are the exact support obstruction. The note also gives the exhaustive K5 example D(2^5)=216, G(2^5)=12 (global ratio 3/2), while the K5 fixed support itself has orientation/colouring ratio 2; it also proves a weighted double-counting identity for 4-regular supports:
 \[
 \sum_{A\text{ balanced orientation}}2^{c(B_A)}
 =
