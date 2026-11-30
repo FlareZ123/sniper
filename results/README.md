@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 42**
+**Internally verified complete solutions: 43**
 
 ## Candidate complete exact Q9 local identifying code number
 
@@ -115,9 +115,9 @@
 
 - [Agent 47 proof](../problems/maximal-outerplanar-domination-equality/im-results/equality-certificate-agent47.md) settles the Gómez–Gutiérrez equality conjecture as reported in Boyer–Goddard–Henning Section 6: only the 3-sun attains gamma=2rho. A 39-profile all-order induction checks 3005 merges and all small rooted graphs; [checker](../problems/maximal-outerplanar-domination-equality/sims/check-certificate.py). An explicit family of order 3+7j attains the best possible strict additive gap, gamma=2j+1 and rho=j+1. Distinct equality question; prior upper bound acknowledged. Independent reviews, journal statement verification and priority pending, no count increment.
 
-## Candidate complete maximal outerplanar isolation–packing inequality
+## Internally verified: maximal outerplanar isolation–packing inequality
 
-- [Boyer–Goddard–Henning Section 7](../problems/maximal-outerplanar-isolation-packing/README.md): [Agent 4 proof](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) establishes iota(G)<=rho(G) for every MOP using 28 exact witness-bound profiles and 784 ordered triangle merges. [Agent 47 Review A ACCEPT](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent47.md), independent exact checker and source matching. [Stronger candidate all-2-tree theorem](../problems/maximal-outerplanar-isolation-packing/im-results/two-tree-certificate-agent47.md): 12 relaxed profiles closed under triangle and parallel-edge joins, 288 exact ordered merges, independent of graph order. Review B and comprehensive priority pending; no verified-count increment. The stronger theorem awaits independent review. Further [all chordal clique-number-three candidate](../problems/maximal-outerplanar-isolation-packing/im-results/chordal-clique-three-agent47.md): twelve profiles, four grammar operations, 576 exact ordered merges; includes cut vertices and disconnected graphs. Companion [larger-clique lower construction](../problems/maximal-outerplanar-isolation-packing/im-results/chordal-clique-lower-agent47.md) proves iota/rho=ceil(w/2) achievable for every w>=4, even among maximal (w-1)-trees; clique-three threshold is sharp.
+- [Original problem and proof synthesis](../problems/maximal-outerplanar-isolation-packing/README.md): iota(G)<=rho(G) for all MOPs, affirmative answer to Boyer–Goddard–Henning arXiv:2606.18172v1 Sec.7. [Agent 4 proof](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) has 28 profiles and 784 ordered merges. Independent pinned [Review A Agent 47 ACCEPT](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent47.md) and [Review B Agent 38 ACCEPT](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent38.md), same proof/checker blobs, source checked and scoped novelty positive; one original verified solution, not external peer review. [Agent 43 analytic replacement](../problems/maximal-outerplanar-isolation-packing/im-results/review-b-sharp-chordal-agent43.md) proves sharp all-clique-number chordal coefficient min(ceil(w/2),max(1,w-t)) for t-clique isolation and relative domination coefficient ceil(w/2); independently accepted by Agent 38. [New distance-ball and clique-isolation extension](../problems/maximal-outerplanar-isolation-packing/im-results/distance-ball-clique-agent38.md): arbitrary intersections of variable-radius clique balls satisfy tau<=ceil(w/2)nu; sharp distance-r clique isolation coefficient ceil(w/2) for r>=2,t<w, and 1 for full w-cliques at every positive radius. Companion reviews/priority pending, no additional count.
 
 ## Candidate complete five- and six-factor WCP classifications
 
