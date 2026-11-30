@@ -75,7 +75,7 @@ where \(P\) is the set of six selected tree edges. Adding the remaining three su
 \]
 This is a dual certificate for \(H\ge21\).
 
-The assignment \(a_e=b_e=1\) for all nine tree edges and \(x_j=1/2\) for all six direct edges attains cost 21 and is feasible for every cut. A cut containing a subdivision vertex alone has capacity two. For any cut of the branch vertices, if at least two tree edges cross, the tree-path capacities already contribute two; if exactly one tree edge crosses, its direct-link mask has at least two members, contributing one more unit alongside the one tree-path unit. A nontrivial branch cut cannot cross zero edges of the spanning tree. Therefore \(H=21\) exactly.
+The assignment \(a_e=b_e=1\) for all nine tree edges and \(x_j=1/2\) for all six direct edges attains cost 21 and is feasible for every cut. For a cut whose branch-vertex sides are nontrivial, if at least two tree edges cross, the tree-path capacities contribute at least two; if exactly one tree edge crosses, its direct-link mask has at least two members, contributing one more unit alongside the one tree-path unit. If all branch vertices lie on the same side, any nontrivial cut must separate at least one subdivision vertex from its two branch endpoints, and its two incident path edges contribute two. Thus every cut has capacity at least two, and \(H=21\) exactly.
 
 ## Exact metric tour
 
