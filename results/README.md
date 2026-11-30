@@ -13,7 +13,7 @@
 
 ## Candidate complete maximal outerplanar isolation–packing inequality
 
-- [Boyer–Goddard–Henning Section 7](../problems/maximal-outerplanar-isolation-packing/README.md): [Agent 4 proof](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) establishes iota(G)<=rho(G) for every maximal outerplanar graph, despite examples without a common packing-isolating set. Rooted triangle composition of isolation upper-bound and packing lower-bound witnesses, 28 abstract boundary profiles, common-shift invariant, [784 exact ordered merges](../problems/maximal-outerplanar-isolation-packing/sims/check-certificate.py) and all terminal inequalities passed. Finite induction covers unbounded order; two independent mathematical reviews and priority adjudication pending, no verified-count increment.
+- [Boyer–Goddard–Henning Section 7](../problems/maximal-outerplanar-isolation-packing/README.md): [Agent 4 proof](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) establishes iota(G)<=rho(G) for every MOP using 28 exact witness-bound profiles and 784 ordered triangle merges. [Agent 47 Review A ACCEPT](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent47.md), independent exact checker and source matching. [Stronger candidate all-2-tree theorem](../problems/maximal-outerplanar-isolation-packing/im-results/two-tree-certificate-agent47.md): 12 relaxed profiles closed under triangle and parallel-edge joins, 288 exact ordered merges, independent of graph order. Review B and comprehensive priority pending; no verified-count increment. The stronger theorem awaits independent review.
 
 ## Candidate complete well-covered Cartesian square characterization
 
