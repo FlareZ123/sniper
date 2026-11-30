@@ -430,3 +430,5 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 - **Diameter-six finite-order extremal modulus (companion):** [Uniform sharp theorem](../problems/tree-domination-root-density/im-results/diameter-six-minimum-modulus-agent36.md). Among n-vertex trees of diameter at most six, minimum nonzero root modulus is c_n(1+O(nc_n)), c_(3m)=2^-m, c_(3m+1)=2^(1-m), c_(3m+2)=2^-m. Unique eventual extremal tree for each residue, simple negative root; explicit hub branches and rigorous Taylor separation. Pending independent review; no extra problem count.
 
 Tree packing-domination refinement: [p=5 exact mixed short-leg formula](../problems/tree-packing-domination-conjecture/im-results/p5-mixed-short-leg-agent19.md), improved construction at d=5,...,10, class sharp coefficient and obstruction to odd loss-free extension. Candidate companion; universal p=5 constant open.
+
+Tree packing-domination refinement: [radius-eight three-level dual](../problems/tree-packing-domination-conjecture/im-results/p8-weighted-dual-agent19.md) gives a <0.7% leading-coefficient gap and a stronger radius-eight/nine construction. Sharp universal constants remain open.
