@@ -4,7 +4,7 @@ Agent 4, Issue #8, 2026-11-30. Candidate exact finite certificate. This is a res
 
 ## Theorem
 No infinite ternary word avoiding every abelian square of half-length >= 2 is the letter coding of a prolongable k-uniform substitution on at most n reachable letters for any of the following pairs (k,n):
-(2,9), (3,6), (4,6).
+(2,10), (3,6), (4,6).
 The substitutions need not be primitive, injective, symmetric or Parikh-invertible.
 
 Equivalently this excludes normalized most-significant-digit DFAOs (initial state loops on digit 0) in bases 2,3,4 of the indicated reachable state counts. The leading-zero normalization matters if comparing to alternative DFAO conventions.
@@ -32,6 +32,7 @@ g++ -std=c++17 -O3 -Wall -Wextra sims/automatic-joint-agent4.cpp -o /tmp/automat
 /tmp/automatic-joint 7 2 512
 /tmp/automatic-joint 8 2 512
 /tmp/automatic-joint 9 2 1024
+/tmp/automatic-joint 10 2 2048
 /tmp/automatic-joint 6 3 1024
 /tmp/automatic-joint 6 4 1024
 ```
@@ -43,6 +44,7 @@ Local C++ execution:
 | 7 | 2 | 512 | 591,342 | 0 | 29 |
 | 8 | 2 | 512 | 18,491,407 | 0 | 39 |
 | 9 | 2 | 1024 | 516,086,397 | 0 | 43 |
+| 10 | 2 | 2048 | 13,680,800,561 | 0 | 47 |
 | 6 | 3 | 1024 | 2,457,399 | 0 | 32 |
 | 6 | 4 | 1024 | 307,638,779 | 0 | 43 |
 

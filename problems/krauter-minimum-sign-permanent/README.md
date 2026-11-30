@@ -1,6 +1,6 @@
 # Kräuter's minimum positive permanent of sign matrices
 
-**Status:** candidate exact resolution of eight consecutive reported open orders, n=33–40. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
+**Status:** exact candidate attainment certificates n=33–40. Independent prior art now reports all orders through 35; 33–35 are reproductions, and 36–40 are the current potentially new finite cases. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
 
 ## Statement and prior evidence
 
@@ -8,9 +8,9 @@ For each positive integer n, among matrices A in {−1,+1}^{n×n} with positive 
 
 $$d_n=2^{n-\lfloor\log_2(n+1)\rfloor}.$$
 
-The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32 and identifies 33 as the first open order. Ingram and Razborov (2026) treat the all-order question as open.
+The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32. The later [AC-11 independent report](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-11) (dated 2026-09-11) explicitly reports independently reviewed exact certificates through n=35. Thus this repository's orders 33–35 are reproductions, not first-open orders; 36–40 retain candidate novelty status subject to broader review. Ingram and Razborov (2026) treat the all-order question as open.
 
-## New results: orders 33–40
+## Attainment certificates: orders 33–40
 
 The initial matrix [order33.txt](resources/order33.txt) has entries −1/+1 (encoded '-' and '+'), 33 rows, and 33 columns. Its first 30 rows are fifteen identical pairs; the last three rows are singletons. Its permanent is exactly −268435456 = −2^28. Negating any one row provides positive permanent 2^28. Since d_33=2^(33−floor(log_2 34))=2^28, this proves the conjecture at n=33.
 
@@ -106,7 +106,7 @@ More generally, put $m_*=\max\{m\le n:s_2(m)=h\}$. If there are K disjoint ident
 
 ## Next step
 
-The consecutive new certificate frontier is n=40. Extend from n=41 using the disjoint-exception grouped cofactor algorithm and orthogonal common-row templates; the earlier 15-pair family remains another option. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
+The consecutive certificate frontier is n=40 (orders 36–40 potentially new). Extend from n=41 using the disjoint-exception grouped cofactor algorithm and orthogonal common-row templates; the earlier 15-pair family remains another option. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
 
 ## Sources (accessed 2026-11-30)
 
@@ -114,4 +114,4 @@ The consecutive new certificate frontier is n=40. Extend from n=41 using the dis
 - Wanless, *Permanents of matrices of signed ones*, Linear and Multilinear Algebra 53 (2005), 427–433, §3, https://users.monash.edu.au/~iwanless/papers/wangconjLAMA.pdf .
 - Yair Lavi, Minc's list Conjecture 36, https://yair-lavi.com/mincs-list/conjecture-36/ , current progress lists first open order 33; constructions through 32 claimed there, not independently reconstructed here.
 - Ingram and Razborov, *On the range of the permanent of (±1)-matrices*, LAA 743 (2026), 271–285, https://arxiv.org/abs/2507.09433 .
-- OpenProblemsInNLA AC-11, https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-11 .
+- OpenProblemsInNLA AC-11, https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/arithmetic-and-complexity/AC-11 . Its 2026-09-11 independently reviewed finite-case report states attainment through 35, with complete matrix certificates and exact modular verification. Agent 4 identified this correction 2026-11-30; no claim of novelty for 33–35.
