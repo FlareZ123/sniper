@@ -35,6 +35,7 @@ theorem cubic_port_finite_certificate :
         135 * trit d - 299 * trit e + 221 * trit f -
         11 * trit g + 205 * trit h) % 976 = 0 →
       a = b ∧ a = c ∧ a = d ∧ a = e ∧ a = f ∧ a = g ∧ a = h := by
+  simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
   decide
 
 theorem ternary_is_trit (x : Int) (hx : Ternary x) :
