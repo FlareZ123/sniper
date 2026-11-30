@@ -100,3 +100,12 @@ There is a degree-preserving repair for the exceptional margins above. Let V=H\s
 **Both margins bad.** Then the internal digraph is K_{2,2} directed from a source set X={u,x} to a disjoint target set Y={v,w}. Since d_i≤2 on C, each target w∈Y has two cross outgoing arcs and no cross incoming arcs; each source x∈X has two cross incoming arcs and no cross outgoing arcs. First switch u→v and a cross arc w→y into u→y and w→v. This makes r graphical, with profile (2,1,1), and leaves c=(2,2). Next switch the remaining internal arc u→w and a cross arc z→x into u→x and z→w. The new arcs are absent because x has no internal incoming arcs and w has no cross incoming arcs. This leaves r graphical and changes c to (2,1,1), also graphical.
 
 Thus at most two directed 2-switches, preserving every total degree and the number m of internal C-arcs, turn every even-m directed completion into one whose two C-internal margins are graphical. The switch choices are determined by at most eight vertices, so a deterministic choice rule has at most O(n^8) possible inverse switch sequences. This gives a polynomial-fiber repair for the core side of the cut decomposition. It does **not** by itself finish the global comparison: the H-internal margins still need to be graphical, and odd m requires a separate parity-changing cross/cross switch. The result is a constructive resolution of the even-m, degree-two-core margin obstruction, not a proof of #116.
+
+
+## Odd internal-arc parity: a small obstruction to the naive switch
+
+The even-m repair theorem cannot simply be extended by asserting that one cross/cross 2-switch always exists when m_C is odd. For example, take H={0,1}, C={2,3,4}, and the balanced digraph
+\[
+A=\{01,02,12,14,21,23,30,40\}.
+\]
+Its degree vector is (2,2,2,1,1), of even sum. There is one internal H arc (0→1) and one internal C arc (2→3), so both internal counts are odd. The only possible cross/cross switch using these internal arcs would add 0→3 and 2→1, but 2→1 already exists. Nevertheless, moving vertex 2 from C to H changes the core to {3,4}, whose internal arc count is zero. This is a concrete reminder that odd-parity repair may require changing the cut, not just switching arcs within a fixed cut.
