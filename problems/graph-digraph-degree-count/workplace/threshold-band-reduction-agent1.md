@@ -150,3 +150,24 @@ d_i-t_i-\sum_{j\in E}X_{ji}
 Thus both central-mass problems reduce, after conditioning on the exceptional set, to the same inhomogeneous sparse defect probabilities \(q_{ij}\le\varepsilon\), but with one signed degree constraint per vertex in the graph model and separate signed out-/in-constraints in the directed model.
 
 This identifies the missing comparison more sharply: prove a polynomial-factor comparison between these two signed sparse central masses, uniformly over the residual integer targets produced by conditioning on \(E\), and then sum over the exceptional-set configurations without losing a superpolynomial factor. Existing sparse enumeration theorems do not apply automatically: signed edge contributions and potentially large residual defect degrees must be handled, and the conditional targets can vary with the exceptional configuration.
+
+
+### Integer residual-degree bound at \(\varepsilon=n^{-2}\)
+
+Take \(\varepsilon=n^{-2}\) (for \(n\ge2\)), so \(q_{ij}\le n^{-2}\), and write \(h=|E|=|H|+\mu\). For \(i\in V_0\), the expected-degree equation and the signed-defect representation give
+\[
+d_i-t_i
+=\sum_{j\in E}p_{ij}
+ +\sum_{j\in V_0\setminus\{i\}}s_{ij}q_{ij}.
+\]
+The first term lies in \([0,h]\); the absolute value of the second is at most \((|V_0|-1)n^{-2}<1/n\). Since \(d_i-t_i\) is an integer,
+\[
+0\le d_i-t_i\le h.
+\]
+Thus the prescribed degree on the threshold backbone differs from its threshold-graph degree by at most the exceptional-set size. After conditioning on the edges incident to \(E\), the signed residual target
+\[
+\delta_i=d_i-t_i-\deg_X(i,E)
+\]
+is an integer in \([-h,h]\). The same coordinatewise bound holds for the directed residual out- and in-targets separately, with the corresponding directed incidences to \(E\).
+
+This strengthens the small-\(h\) branch: the core is not just close in expected edit distance to a threshold graph; its required signed degree corrections are uniformly bounded by \(h\). It suggests applying sparse signed-margin enumeration with bounded target magnitude, then summing over the \(E\)-incidence states. The latter sum and the comparison of graph versus directed signed-margin counts are still unproved.
