@@ -97,5 +97,7 @@ assert go.cache_info().currsize == 535
 print("PASS: symbolic ratio and derivative; 535 partitions")
 print("Descartes sign variations:", variations)
 print("unique positive critical point in (", left, ",", right, ")")
-print("R(left) =", sp.N(R.subs(x, left), 18))
-print("R(right) =", sp.N(R.subs(x, right), 18))
+alpha = sp.nsolve(S27, x, (left + right) / 2, prec=80)
+assert left < alpha < right
+print("alpha =", sp.N(alpha, 70))
+print("R(alpha) =", sp.N(R.subs(x, alpha), 70))
