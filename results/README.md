@@ -162,9 +162,9 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 See the [complete ledger](complete-solutions.md) · [problem dossier](../problems/total-domination-annihilation/README.md).
 
-### Candidate common sharp random-MST pair constant and improved lower witness
+### Candidate common sharp random-MST pair constant, improved lower witness and strict upper gap
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md).
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md) · [strict universal upper gap below two (candidate)](../problems/random-mst-sharp-correlation/im-results/strict-gap-below-two-agent12.md).
 
 ### Improved lower bound for triangular local locating-domination
 
