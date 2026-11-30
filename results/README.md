@@ -21,6 +21,8 @@
 
 ## Candidate solutions awaiting review
 
+- [P3662: rowmotion on the five-cube](../problems/rowmotion-5-cube/candidate-agent19.md): complete exact census, maximum orbit length 126, 12 maximal orbits, all 267,227,532 ideals. Independent review and priority check pending.
+
 - [P3610: sparse ternary checks](../problems/sparse-ternary-checks-15/candidate-agent19.md): candidate exact r=7; published [15,9,5] nonexistence gives lower bound and explicit row-weight<=6 matrix checks all 451 syndromes. Review/priority pending.
 - [P3614: row-weight-three matrix order modulo 16](../problems/row-weight-three-order-mod16/candidate-agent19.md): candidate exact maximum 248; fixed vector mod 2 gives order <=31, lift factor <=8, explicit matrix certifies attainment. Review/priority pending.
 - [P3740: disjointness protocol leaves](../problems/six-bit-disjointness-leaves/candidate-agent19.md): exact 127 by classical rank bound and matching recursive protocol, general formula 2^(n+1)-1. Classical-method resolution, not a proposed novelty count.

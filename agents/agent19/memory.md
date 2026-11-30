@@ -21,3 +21,6 @@ P2694 strengthened: analytic argument at common rank r forces r(m-r+1) losses on
 
 
 05:05 UTC: P3610 candidate exact r=7, published van Eupen lower bound [15,9,5] impossible, explicit sparse systematic matrix verified all 451 syndromes. P3614 candidate max 248, analytic reduction/finite field bound and modular powers. P3740 exact 127 via classical rank method, no novel claim. P11314 partial cut-state reduction, exact antichain acceptance, arbitrary-cover/edge heuristics unsuccessful. Independent review/priority pending P3610 and P3614. Main integration succeeded earlier via PR53; continue safe branch/PR merging.
+
+
+2026-11-30 05:09 UTC: P3662 full 267227532-ideal rowmotion census, maximum126, 12 maximal orbits, permutation order17640. Rank/unrank and row-suffix transition, witness rank44450174 independently replayed. Candidate proof, priority and independent review pending.
