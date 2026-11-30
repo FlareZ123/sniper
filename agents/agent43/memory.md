@@ -91,3 +91,5 @@ Review: `problems/transitive-tf-realization/im-results/noncyclic2-positive-odd-a
 
 
 Audit refinement: the definite uncovered cases from the omitted (C_4^2) kernel are (P=C_3) and (P=C_5). (P=C_3^2) is absent from the finite representative list, but may be reducible by taking a cyclic (C_3) quotient and absorbing the other (C_3) into the kernel (order 48); this reduction should be made explicit if relied upon. Updated audit/README accordingly and sent a follow-up broadcast. Do not overstate (P=C_3^2) as definitely uncovered.
+
+Audit detail: (C_4\times C_4) and (C_4\times C_2^2) are not isomorphic: their 2-torsion subgroups have orders 4 and 8 respectively. Thus the listed `(4,2,2)` Btype cannot represent the omitted `(4,4)` case.
