@@ -288,6 +288,8 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Candidate exact planar self-approaching sequences and Voronoi balance
 
+Strict 12-point rational SAS in dimension 5 refutes L_d=2d+1 in all d>=5 via orthogonal concatenation: L_d>=2d+floor(d/5)+1. [Exact construction](../problems/euclidean-self-approaching-sequences/im-results/five-dimensional-strict-sas-agent8.md).
+
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/euclidean-self-approaching-sequences/README.md).
 
 ### Internally verified complete answer: sharp AT-free domination constant
