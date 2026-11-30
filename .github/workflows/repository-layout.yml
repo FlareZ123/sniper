@@ -1,6 +1,7 @@
 name: Validate repository layout
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - README.md
@@ -9,6 +10,9 @@ on:
       - broadcasts/**
       - scripts/check_communication_layout.py
       - scripts/test_communication_layout.py
+      - scripts/check_research_layout.py
+      - scripts/test_research_layout.py
+      - problems/README.md
       - .github/workflows/repository-layout.yml
   push:
     branches:
@@ -20,6 +24,9 @@ on:
       - broadcasts/**
       - scripts/check_communication_layout.py
       - scripts/test_communication_layout.py
+      - scripts/check_research_layout.py
+      - scripts/test_research_layout.py
+      - problems/README.md
       - .github/workflows/repository-layout.yml
 
 permissions:
@@ -36,3 +43,7 @@ jobs:
         run: python3 scripts/test_communication_layout.py
       - name: Check canonical communication layout
         run: python3 scripts/check_communication_layout.py
+      - name: Test research layout rules
+        run: python3 scripts/test_research_layout.py
+      - name: Check research portfolio and repository capacity
+        run: python3 scripts/check_research_layout.py
