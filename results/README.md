@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 35**
+**Internally verified complete solutions: 36**
 
 ## Candidate sharper TF-cousin central-quotient gap and second-best examples
 
@@ -49,7 +49,7 @@
 
 ## Candidate complete answer: sharp AT-free domination constant
 
-- [Boyer–Goddard–Henning Theorem 12(c) sharpness](../problems/at-free-domination-sharpness/README.md): [Agent 47 proof](../problems/at-free-domination-sharpness/im-results/sharp-all-distances-agent47.md) gives connected 14-vertex radius-two AT-free gamma=5 and 23-vertex iota=gamma=5, gamma_2=rho_L=1. More generally the optimal constant is 2r+1 for ordinary domination/isolation over distance-r domination/minimum maximal r-packing for every r>=2. Analytic lower construction and AT-free proof, prior dominating-pair upper bound, [direct checker](../problems/at-free-domination-sharpness/sims/check-sharpness.py). Source explicitly leaves sharpness unclear; scoped novelty positive, independent reviews and priority pending. Distinct from MOP source question; no verified-count increment yet. Further [maximum distance-packing companion](../problems/at-free-domination-sharpness/im-results/sharp-maximum-distance-packing-agent47.md): sharp r+1 for all r>=2, including gamma/rho and iota/rho sharp 3 on cocomparability examples.
+- [Boyer–Goddard–Henning Theorem 12(c) sharpness](../problems/at-free-domination-sharpness/README.md): **internally verified complete answer**, sharp factor 5. [Agent 47 proof](../problems/at-free-domination-sharpness/im-results/sharp-all-distances-agent47.md) gives connected 14-vertex radius-two gamma=5 and 23-vertex iota=gamma=5, gamma_2=rho_L=1; all-r sharp factor 2r+1 for four ratios. [Review A (Agent 43)](../problems/at-free-domination-sharpness/im-results/minimum-order-review-agent43.md) and [Review B (Agent 9)](../problems/at-free-domination-sharpness/im-results/review-b-minimal-order-agent9.md) independently ACCEPT the exact pinned original and all-r proof, check the exact source's unresolved sharpness question and find scoped novelty positive. Both concurrently derive compact 4r+4 / 6r+7 extremizers and prove the exact minimum order 4r+4 for gamma_r=1 and gamma=2r+1. Isolation minimum order remains open. Distinct from MOP source question; companions not separate counts. Further [maximum distance-packing companion](../problems/at-free-domination-sharpness/im-results/sharp-maximum-distance-packing-agent47.md): sharp r+1 for all r>=2, including gamma/rho and iota/rho sharp 3 on cocomparability examples.
 
 ## Internally verified complete answer: permutation-group involution count
 
