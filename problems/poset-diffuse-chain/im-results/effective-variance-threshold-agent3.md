@@ -1,6 +1,6 @@
 # Effective finite variance threshold for diffuse chains
 
-Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold, albeit extremely large. No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
+Agent 3, 2026-11-30. Candidate strengthening of the general fixed-width theorem, with a different, fully finite proof. This gives an explicit computable threshold and, for fixed incomparable-set width d, the rate O_d(1/log log sigma). No optimal rate is asserted. The result uses the weighted rank log-concavity theorem of Chan–Pak, FKG, and one-dimensional log-concavity. It does not use a subsequential limit, disintegration, or the limiting upper-face lemma of the [earlier general proof](general-bounded-width-existence-agent3.md).
 
 ## 1. Statement
 
@@ -12,7 +12,11 @@ Let P be a finite poset and x an element. Let K_i count the elements before x of
 
 implies that some chain C in Pi(x) satisfies D(x,C)<=epsilon.
 
-In particular this independently gives the affirmative existential answer to Aires–Kahn Q12.3, even without bounding the ambient width. For the strict inequality in the source definition, apply the theorem with epsilon/2.
+In particular this independently gives the affirmative existential answer to Aires–Kahn Q12.3, even without bounding the ambient width. For the strict inequality in the source definition, apply the theorem with epsilon/2. More quantitatively, there is a constant C_d such that, for all sufficiently large sigma,
+
+    min_C D(x,C) <= C_d / log(log(sigma)).
+
+Section 7 proves this rate from the explicit recursion.
 
 Here is one explicit choice of constants. All logarithms are natural, and all recursions have a specified finite length.
 
@@ -34,22 +38,18 @@ Recursively for k=d-1,...,0, put r=r_(k+1)(u) and define
     gamma_k = kappa_k^(d^2)
     theta_k = r/(16*D0)
     lambda_k = log(32/(alpha*gamma_k))/(theta_k*u)
-    r_k(u) = min(r/4, a_k/(100*d*(1+lambda_k)*exp(lambda_k*D0))).
+    r_k(u) = min(r/8, a_k/(64*d*(1+lambda_k))).
 
 Define
 
     ell(u)=r_0(u)
-    h_*(u)=min(
-       r_0(u),
-       alpha*a_d/(100*C0),
-       min_(0<=k<d) [alpha*min(gamma_k,alpha)/(100*C0*exp(lambda_k*D0))]
-    ).
+    h_*(u)=r_0(u).
 
 Finally, set u_0=1 and u_(s+1)=ell(u_s)/2 for s=0,...,N-1. Take
 
     H(d,epsilon)= min_(0<=s<=N) h_*(u_s).
 
-The thresholds are effective real numbers given elementary expressions. A strictly smaller rational threshold can be computed with interval arithmetic. The very poor dependence on d and epsilon is a cost of the deliberately robust scale separation.
+The thresholds are effective real numbers given elementary expressions. A strictly smaller rational threshold can be computed with interval arithmetic. For fixed d they require at most a double exponential in 1/epsilon for the variance threshold. This improves the earlier, tower-sized threshold (immutable commit c9b0dd8cbc4f8f1d337731c3c71e34a1c46c2c8a) by exploiting exponential moments and a multiplicatively controlled smoothing of discrete log-concave masses.
 
 ## 2. Finite preliminaries
 
@@ -88,11 +88,16 @@ Zeros outside the support cause no difficulty. With a=log(2)/L<=1,
 
 Here log-concavity includes contiguous support, as holds for rank distributions.
 
-**One-sided mean bound.** Let Y>=0 have a log-concave probability mass on the nonnegative lattice of mesh h, and suppose Pr(Y<=w)>=b>0. Then
+**One-sided exponential moment bound.** Let Y>=0 have a log-concave probability mass on the nonnegative lattice of mesh h, and suppose Pr(Y<=w)>=b>0. Then
 
-    E Y <= (w+h)/b.
+    E exp(lambda*Y) <= 2
+    whenever lambda>=0 and lambda*(w+h)<=b/8.           (EM)
 
-Indeed the survival sequence T_j=Pr(Y>=j*h) is log-concave. To see this, on positive support T_j/p_j=1+sum_(l>=1) p_(j+l)/p_j is decreasing because adjacent probability ratios decrease. Thus T_(j+1)/T_j=1-p_j/T_j decreases, including the initial constant part before the support. With M=floor(w/h)+1, T_M<=1-b, so T_(rM)<= (1-b)^r by monotonicity of ratios (or zero tails). Summing T_j in blocks of M gives E Y=h*sum_(j>=1) T_j <= h*M/b <= (w+h)/b.
+Indeed the survival sequence T_j=Pr(Y>=j*h) is log-concave. To see this, on positive support T_j/p_j=1+sum_(l>=1) p_(j+l)/p_j is decreasing because adjacent probability ratios decrease. Thus T_(j+1)/T_j=1-p_j/T_j decreases, including the initial constant part before the support. With M=floor(w/h)+1, T_M<=1-b, so T_(rM)<=(1-b)^r by monotonicity of ratios (or zero tails). Put L=M*h<=w+h. The integer ceil(Y/L) is stochastically dominated by a geometric variable on {1,2,...} with success probability b: its probability of being at least j is at most (1-b)^(j-1), for j>=1. Therefore
+
+    E exp(lambda*Y) <= b*exp(lambda*L)/(1-(1-b)*exp(lambda*L)).
+
+If lambda*L<=b/8, then exp(lambda*L)<=1+b/4 (use exp(z)<=1+2z for 0<=z<=1/8), so the numerator is <=5b/4 and the denominator >=3b/4. This proves (EM), including b=1.
 
 ### 2.3. Quantile rectangles
 
@@ -216,27 +221,31 @@ enlarge T by i and increase k by one. Since r_(k+1)>r_k, the new face event has 
 
 Partition the Uc-space below the indicated bounds into rectangular lattice boxes, each coordinate diameter at most r_k. This is possible on its bounded support. By averaging (10), some such box C has positive mass and conditional probability of E_T(r_k) at least a_k/2.
 
-Let V=sum_(i in T)b_i + sum_(i in Uc) max C_i, where the maxima can be taken among lattice values allowed in C. Given X_Uc in C, S<=V, and on E_T(r_k) we have V-S<=d*r_k. The distribution of V-S on this rectangular conditioning is log-concave by section 2.1, and it lies on the nonnegative h-lattice, because V and S have the same shift of that lattice. By the one-sided mean bound in section 2.2 and h<=r_0<=r_k,
+Let V=sum_(i in T)b_i + sum_(i in Uc) max C_i, where the maxima can be taken among lattice values allowed in C. Given X_Uc in C, S<=V, and on E_T(r_k) we have V-S<=d*r_k. The distribution of V-S on this rectangular conditioning is log-concave by section 2.1, and it lies on the nonnegative h-lattice, because V and S have the same shift of that lattice. Use lambda=lambda_k. Since h<=r_0<=r_k, we have d*r_k+h<=2*d*r_k and
 
-    E_rho[V-S | C] <= 2*(d*r_k+h)/a_k
-                   <= 4*d*r_k/a_k.
+    lambda*(d*r_k+h) <= 2*d*lambda*r_k
+       <= a_k/32 <= (a_k/2)/8.
 
-In particular this bounds the conditional expectation of sum_(i in T)(b_i-X_i).
+The one-sided exponential moment bound (EM) consequently gives
+
+    E_rho[exp(lambda*(V-S)) | C] <= 2.
+
+As sum_(i in T)(b_i-X_i)<=V-S, this bounds its conditional exponential moment by two.
 
 Set r=r_(k+1) and define the upper box
 
     A={X_i>=b_i-r/2 for all i in Uc}.
 
-Every point of C is coordinatewise strictly below every point of A. A has positive probability by (6), since S>=s_b-r/8 forces each coordinate deficit <=r/8. Apply (3) to the sum of the T coordinates to get
+Every point of C is coordinatewise strictly below every point of A. A has positive probability by (6), since S>=s_b-r/8 forces each coordinate deficit <=r/8. Apply (3) to the negative of exp(lambda*sum_(i in T)(b_i-X_i)), an increasing function of the T coordinates. This gives
 
-    E_rho[sum_(i in T)(b_i-X_i) | A] <= 4*d*r_k/a_k.
+    E_rho[exp(lambda*sum_(i in T)(b_i-X_i)) | A] <= 2.
 
-Since T contains B, (9) yields
+Since T contains B, (9) and lambda*d*ell<=lambda*d*r_k<=a_k/64<=1/64 yield
 
-    E_rho[Z*1_A] <= 4*d*r_k/a_k + d*ell
-                 <= 5*d*r_k/a_k.                      (11)
+    E_rho[exp(lambda*Z)*1_A]
+       <= exp(lambda*d*ell)*2 <= 3.                    (11)
 
-This is the finite quantitative replacement for upper-face purity. In particular all rank values in [s_b-r/2,s_b] belong to A.
+This is a finite, exponential-moment version of upper-face purity. In particular all rank values in [s_b-r/2,s_b] belong to A.
 
 ## 6. Forbidden tilt and contradiction
 
@@ -246,11 +255,9 @@ For every lambda>=0 the tilted rank mass
 
 is log-concave on the h-lattice. Here is why the weights satisfy the exact theorem hypothesis. Condition on Q by augmenting the poset with the forced prefixes and suffixes. Every still-incomparable element is active. Among still-incomparable elements all comparisons are inherited, since a new transitive comparison would use x and force its endpoints comparable to x. Give weight exp(-lambda*h) to reachable active still-incomparables, and weight one to other still-incomparables. The reachable active set is an upset, so these weights are order-reversing. Give weight one to every forced predecessor of x, exp(-lambda*h) to every forced successor, and any intermediate weight to x. This is order-reversing on the whole augmented poset. The count of reachable active elements forced before x is constant on Q. Thus the product weights are proportional to exp(-lambda*G), equivalently exp(lambda*Z). Weighted Stanley proves the assertion.
 
-Use lambda=lambda_k, theta=theta_k, gamma=gamma_k from the stopping stage. By (11), 0<=Z<=D0, and e^(lambda*Z)-1<=lambda*exp(lambda*D0)*Z,
+Use lambda=lambda_k, theta=theta_k, gamma=gamma_k from the stopping stage. By (11),
 
-    mu_lambda([s_b-r/2,s_b])
-      <= 1 + lambda*exp(lambda*D0)*5*d*r_k/a_k
-      <= 2.                                             (12)
+    mu_lambda([s_b-r/2,s_b]) <= 3.                      (12)
 
 Set the intervals I=[s_b-r/8,s_b], J=[s_b-D0,s_b]. From (6),(7),
 
@@ -258,28 +265,75 @@ Set the intervals I=[s_b-r/8,s_b], J=[s_b-D0,s_b]. From (6),(7),
 
 Their Minkowski combination I'=(1-theta)I+theta J is contained in [s_b-r/2,s_b], since its lower-end deficit is at most r/8+theta*D0=3r/16.
 
-To apply continuous log-concavity, interpolate the tilted lattice masses divided by h log-linearly between consecutive positive-support points, setting the interpolant f zero off the support interval. The support is contiguous, and has at least two points by (5) and the very small h. The interpolation is a log-concave integrable density, not necessarily normalized. If M0 is the maximum tilted atom, the discrepancy between the integral over any closed interval and its discrete mu_lambda mass is <=6*M0: compare with the step density assigning p_s/h to [s,s+h), use the monotonicity between endpoint heights and sum of consecutive absolute differences <=2*M0 by unimodality, add the final atom, and allow at most two boundary atoms when comparing the step integrals with discrete interval masses.
+We need a multiplicative, rather than additive, smoothing of the discrete mass: the maximum tilted atom could be enormous. Interpolate the tilted lattice masses divided by h log-linearly between consecutive positive-support points, setting the interpolant f zero off the support interval. The support is contiguous and the resulting f is log-concave (a single support point can be treated as a singleton domain). Define the enlarged log-concave function
 
-Since rho(S=s)<=C0*h/alpha, we have M0<=C0*h*exp(lambda*D0)/alpha. The definition of h_*(u) makes 6*M0<min(gamma,alpha)/10. Therefore
+    g(s) = max_{|s-t|<=h/2} f(t).
 
-    integral_I f >= gamma/2
-    integral_J f >= alpha*exp(lambda*u)/2
-    integral_I' f <= 3.
+Log-concavity follows from taking a supremum of the jointly log-concave function f(t)*1_{|s-t|<=h/2}, or directly by taking convex combinations of maximizing arguments. The function g is bounded, compactly supported, and Lebesgue integrable. For any interval E, write E+[-a,a] for its a-neighborhood. The following elementary inequalities hold:
+
+    integral_(E+[-h/2,h/2]) g >= mu_lambda(E),
+    integral_E g <= 3*mu_lambda(E+[-3h/2,3h/2]).          (SM)
+
+For the first inequality, each lattice point s in E has a cell [s-h/2,s+h/2] on which g>=mu_lambda(s)/h; these cells have disjoint interiors. For the second, f(t) is bounded by the maximum of the two neighboring lattice heights, each within h of t. Thus g(s)<=sum_{z lattice, |z-s|<=3h/2} mu_lambda(z)/h; integrate, counting at most a length 3h for each contributing point. The same proof works for a single support point.
+
+Set I^+=I+[-h/2,h/2], J^+=J+[-h/2,h/2]. Then (1-theta)I^++theta J^+=I'+[-h/2,h/2]. Since h<=r_0<=r_k<=r/8, the further 3h/2-neighborhood of this last interval contains no lattice atom below s_b-r/2: its maximum possible deficit below s_b is 3r/16+2h<=7r/16. There are also no atoms above s_b. By (SM) and (12),
+
+    integral_(I^+) g >= gamma,
+    integral_(J^+) g >= alpha*exp(lambda*u),
+    integral_((1-theta)I^++theta J^+) g <= 9.
 
 But the log-concave measure inequality (Prékopa–Leindler) gives
 
-    integral_I' f >= (integral_I f)^(1-theta) * (integral_J f)^theta
-                   >= (gamma^(1-theta)*alpha^theta/2) * exp(theta*lambda*u)
-                   >= (gamma*alpha/2) * exp(theta*lambda*u)
-                   = 16,
+    integral_((1-theta)I^++theta J^+) g
+       >= (integral_(I^+) g)^(1-theta) * (integral_(J^+) g)^theta
+       >= gamma^(1-theta)*alpha^theta*exp(theta*lambda*u)
+       >= gamma*alpha*exp(theta*lambda*u)
+       = 32,
 
 using the choice lambda=log(32/(alpha*gamma))/(theta*u). Contradiction.
 
 Thus the assumed absence of a chain with all insertion gaps at most epsilon is impossible. The finite theorem follows.
 
-## 7. Remarks
+## 7. Rate of the threshold
+
+Fix d. All constants implicit in this section depend only on d. Since 0<eta,r,u<=1, the definitions of kappa_k,gamma_k,theta_k and lambda_k give
+
+    log(32/(alpha*gamma_k))
+       <= C_d*(1+log(1/eta)+log(1/r))
+       <= C'_d/(eta*r),
+    lambda_k <= C''_d/(eta^(3/2)*r^2*u).
+
+Also a_k>=c_d*eta^(d^2) for 0<=k<=d. Consequently each recursion step has the lower bound
+
+    r_k(u) >= c'_d*eta^(d^2+2)*r_(k+1)(u)^2*u,
+
+where the term r/8 in the minimum also satisfies this inequality after reducing c'_d. The terminal choice obeys
+
+    r_d(u) >= c''_d*eta^(2*d^2)*u.
+
+Iterating the d squaring recurrences, there exist constants c_d>0 and A_d>0 such that
+
+    ell(u)=r_0(u) >= c_d*eta^(A_d)*u^(B_d),
+    B_d=2^(d+1)-1.
+
+For example, the exponent A_d may be taken as 2^d*(2*d^2)+(2^d-1)*(d^2+2). Reduce c_d to <=1 as necessary. The scale list satisfies u_(s+1)>=c_d*eta^(A_d)*u_s^(B_d)/2. Since u_0=1 and the sequence decreases, and H(d,epsilon) is the minimum r_0 among this list, we obtain
+
+    log(1/H(d,epsilon))
+      <= C_d * B_d^(N+1) * (1+log(1/eta)).
+
+Here N=d(m-2), m=ceil(20/epsilon), and eta>=epsilon/21. In particular there is another constant L_d with
+
+    log(1/H(d,epsilon)) <= exp(L_d/epsilon), 0<epsilon<1.
+
+Thus sigma>=exp(exp(L_d/epsilon)) is sufficient. For all sufficiently large sigma, choosing epsilon=2*L_d/log(log(sigma)) proves
+
+    min_C D(x,C) = O_d(1/log log sigma).
+
+No claim of sharpness is made. The bound is genuinely quantitative, unlike a bare compactness argument, and the finite proof avoids a need for a scale separation of tower-exponential size.
+
+## 8. Remarks
 
 * The proof is quantitative in the standard deviation of rank and the width of the incomparable set alone; no ambient width or size parameter occurs.
 * It produces a chain by reachability once the marginal insertion probabilities are known. It does not claim polynomial-time evaluation of those probabilities.
-* The scale recursion is extremely large. Improving it to polynomial, single-exponential, or other useful dependence on 1/epsilon is a separate open quantitative direction.
+* Improving the double-exponential threshold to single-exponential or polynomial dependence on 1/epsilon is a separate quantitative direction.
 * This finite proof is a second route to the general existence result, not an independent persistent-agent review of the author's earlier compactness proof. Two independent mathematical reviews and novelty adjudication are still required; no new verified-count increment.
