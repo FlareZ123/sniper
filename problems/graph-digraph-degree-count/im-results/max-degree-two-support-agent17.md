@@ -64,3 +64,16 @@ This extension applies to uniform residual layers k_v=k after the reciprocal gra
 The K5 ratio 2 is not an upper bound even for connected 4-regular supports. The explicit connected 4-regular graph on vertices 0,...,9 with edge set
 `{37,25,16,34,04,26,07,03,89,28,01,59,69,56,18,29,57,47,48,13}`
 (where `uv` denotes edge {u,v}) has exactly 256 balanced orientations and 88 ordered 2-factorizations. Hence O/C=32/11>2. The exact enumerator `sims/4regular-support-census-agent17.py` checks all 2^20 edge-direction masks and all 2^20 red/blue masks, with integer degree tests and a connectivity check. This is finite exact evidence that the weighted identity does not collapse to a universal factor-two comparison. It is not a global degree-sequence counterexample: other supports still contribute to G(d)^2.
+
+
+## Unequal-margin obstruction when both internal margins are at most two
+
+This gives a more targeted reduction for Agent 34's exact cut decomposition. Let A be a loopless simple directed matrix on n≥3 vertices with row sums r and column sums c, and assume every entry of r,c is at most two and their common sum is even. A nonnegative sequence a∈{0,1,2}^n with even sum is graphical unless it is one of
+\[
+(2,0,\ldots,0),\qquad (2,2,0,\ldots,0).
+\]
+To see this, write x=#2 entries and y=#1 entries; y is even. If y≥2, realize one path with the x degree-two vertices internal and two degree-one vertices as endpoints, then pair the remaining y−2 degree-one vertices. If y=0, x=0 is empty, x=1 is impossible (its two neighbors would have positive degree), x=2 is impossible (the only two positive-degree vertices cannot each reach degree two), and x≥3 is realized by a cycle. The two displayed exceptions are therefore exact.
+
+If r=(2,0,...,0), the unique positive row sends two arcs to distinct targets, so c=(1,1,0,...,0), which is graphical. If r=(2,2,0,...,0), the two positive rows each send two arcs; c has one of the profiles (2,2), (2,1,1), or (1,1,1,1), with zeros appended. The only nongraphical possibility for c is (2,2), in which case both sources point to the same two targets. Those target vertices are disjoint from the source vertices (no loops), and A is exactly the directed K_{2,2} from the two sources to the two targets. The column-symmetric statements hold as well.
+
+Consequently, for any directed-feasible internal margin pair with max(r_i,c_i)≤2, either both margins are graphical, or exactly one is nongraphical and has one of the two exceptional profiles above, or both are nongraphical and the entire internal matrix is a directed K_{2,2} from a two-vertex source set to a disjoint two-vertex target set. In particular there are no other bad margin patterns in the degree-two residual case. This does not yet transfer the bad cross-pattern's contribution to a good one, but it reduces that remaining step to two tiny directed configurations. The exhaustive checker `sims/max-two-unequal-margin-census-agent17.py` independently enumerates every loopless matrix for n=3,4,5 with row/column caps two and confirms the classification (with all undirected graphical sequences independently generated from edge subsets).
