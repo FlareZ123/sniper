@@ -76,7 +76,7 @@ If this rational lower bound is positive, some \(H\) has no bad plane. A kernel 
 
 ## Uniform analytic improvement for all odd k
 
-This proof sharpens Agent 42's uniform sufficient field-size condition from \(q\ge4N\) to \(q\ge3N\), where \(N=k+2\). Let
+This proof sharpens Agent 42's uniform sufficient field-size condition from \(q\ge4N\) to \(q\ge3N\), where \(N=k+2=2h+3\). Let
 \[
 A_0=\frac{(1+1/q)^N}{(1-1/q)(1-1/q^2)}.
 \]
@@ -84,7 +84,7 @@ The exact counts above give \(\alpha\le A_0\) and
 \[
 \lambda=\delta(1-q^{-k})^N A_0.
 \]
-For \(q\ge3N\) and \(N\ge7\), the elementary series bound
+For \(q\ge3N\), \(N\ge7\), the elementary series bound
 \[
 e^{1/3}\le1+\frac13+\frac1{16}=\frac{67}{48}<\frac75
 \]
@@ -93,28 +93,49 @@ e^{1/3}\le1+\frac13+\frac1{16}=\frac{67}{48}<\frac75
 A_0\le\frac75\frac{9261}{8800}
 =\frac{64827}{44000}<\frac{59}{40}.
 \]
-The occupancy bound from Agent 42 gives \(\delta\ge89/96\). Also
+
+A sharper occupancy estimate than the crude uniform bound is needed here. A union bound over the \(q+1\) kernel lines gives
 \[
-(1-q^{-k})^N\ge1-\frac{N}{q^k}\ge\frac{999}{1000},
+1-\delta\le\frac{\binom{N}{h+1}}{(q+1)^h}
+\le a_h:=\frac{\binom{2h+3}{h+1}}{3^h(2h+3)^h}.
 \]
-so \(\lambda\ge(23/25)\alpha\), while \(\lambda\le\alpha<59/40<2\).
+The sequence \(a_h\) decreases for \(h\ge2\): its successive ratio is
+\[
+\frac{a_{h+1}}{a_h}
+=\frac{(2h+4)(2h+3)^h}{3(h+3)(h+2)(2h+5)^h}
+<\frac{2h+4}{3(h+3)(h+2)}<1.
+\]
+Since \(a_2=5/63\), this proves \(\delta\ge58/63\). Also
+\[
+(1-q^{-k})^N\ge1-\frac{N}{q^k}\ge\frac{999}{1000}
+\]
+for \(k\ge5\), \(N=k+2\), and \(q\ge3N\). Thus
+\[
+\delta(1-q^{-k})^N\ge\frac{58}{63}\frac{999}{1000}
+=\frac{3219}{3500}>\frac9{10},
+\]
+so \(\lambda\ge(9/10)\alpha\), while \(\lambda\le\alpha<59/40<2\).
 
 Let \(f(x)=x^2/2-x^3/6\). It is increasing on \([0,2]\), and
 \[
-g(a)=1-a+f(23a/25)
+g(a)=1-a+f(9a/10)
 \]
-is decreasing for \(0\le a\le59/40\), since \(g'(a)\le-1+23/50<0\). Therefore
+is decreasing for \(0\le a\le59/40\), since \(g'(a)\le-1+9/20<0\). Therefore
 \[
 1-\alpha+f(\lambda)\ge
-g(59/40)=\frac{175500707}{6000000000}>\frac{29}{1000}.
+g(59/40)=\frac{2077303}{128000000}>\frac{16}{1000}.
 \]
 
-The dependent-triple error estimates remain valid with these slightly larger constants: \(n_0-[N+(k-1)h]=3h-2\ge4\), \(L\le2q^{N+(k-1)h-2}\), \(P_3\le2q^2\), \(P_4\le2q^3\), and \(\lambda\le59/40\) imply
+The dependent-triple error estimates remain valid with these constants: \(n_0-[N+(k-1)h]=3h-2\ge4\), \(L\le2q^{N+(k-1)h-2}\), \(P_3\le2q^2\), \(P_4\le2q^3\), and \(\lambda\le59/40\) imply
 \[
 E_1\le9q^{-3},\quad E_2\le2q^{-3},\quad E_3\le q^{-3},\quad
 \lambda p/2\le q^{-3}.
 \]
-For \(E_3\), use \(z\le q^{-4}\), \((1+q^{-3})^N\le2\), \(\delta\ge89/96\), and \(2(59/40)^2/(6(89/96))<1\). Thus the total subtracted error is at most \(13q^{-3}\le13/21^3<2/1000\). The probability lower bound is consequently positive (in fact greater than \(27/1000\)). This proves existence for every odd \(k\ge5\) and every prime power \(q\ge3(k+2)\).
+For \(E_3\), use \(z\le q^{-4}\), \((1+q^{-3})^N\le2\), \(\delta\ge58/63\), and
+\[
+\frac{2(59/40)^2}{6(58/63)}=\frac{73101}{92800}<1.
+\]
+The total subtracted error is at most \(13q^{-3}\le13/21^3<2/1000\). The probability lower bound is therefore greater than \(1/100\), proving existence for every odd \(k\ge5\) and every prime power \(q\ge3(k+2)\).
 
 ## Exact finite-field extension for k=5,7,...,23
 
