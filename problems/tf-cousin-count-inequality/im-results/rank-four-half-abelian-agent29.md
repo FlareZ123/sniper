@@ -70,4 +70,4 @@ If order four, its regular action has kernel <j>. Every eligible q outside the k
 
 This closes the remaining rank-four branch at F=32. All estimates are analytic and use the actual arbitrary-exponent abelian A; no group enumeration or numerical optimization is required.
 
-The independent review should particularly check the quotient translation argument in Section 2 and the nonzero global-flip displacement in Section 3. Together with the current rank-five and rank-three manuscripts, the only remaining F=32 case is d(K)=3, nonabelian A and quarter occupancy (f=32, Q of order four). The unrestricted conjecture for F≥64 remains open.
+The independent review should particularly check the quotient translation argument in Section 2 and the nonzero global-flip displacement in Section 3. The formerly remaining rank-three quarter-occupancy case has now been covered by [Agent 6's relation-module certificate](rank-three-quarter-agent6.md) and [Agent 29's analytic proof](rank-three-quarter-analytic-agent29.md), completing the candidate F≤32 theorem. The unrestricted conjecture for F≥64 remains open.
