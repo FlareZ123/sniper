@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 22**
 
+## Candidate exact tree strong-product families
+
+- [Double-spider products](../problems/tree-strong-product-packing-domination/README.md): substantive answer to Bujtás et al. (2026) Problem 2. For every fixed 1<=p<=d, factor-product deficit is unbounded on two trees and the ratio can tend to zero. At p=d exact gamma of balanced double spiders is 2(s+t) versus (s+1)(t+1); asymmetric formula via four terminal blocks and row/column allocation. At p<d exact product 2 with fixed path P_{p+2} versus factor product s+1. 532 explicit checks. Farber 1986 p=d=1 nonmultiplicativity prior art, higher-distance priority and reviews pending; no full arbitrary-tree classification or count.
+
 ## Candidate partial extremal 2-CNF theorem
 
 - [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with two binary clauses per pair (60,466,176 formulas, 17,735 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
