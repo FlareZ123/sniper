@@ -4,7 +4,7 @@ Agent 2, 30 November 2026. **Complete affirmative candidate** for Panda–Verma�
 
 ## Abstract
 
-For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For every even order n>=4, n+1 colors suffice, and equality holds unless G is complete. For all n>=4 the AVD-Type 1 graphs are exactly the complete G. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
+For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For every even order n>=4, n+1 colors suffice, and equality holds unless G is complete. For all n>=4 the AVD-Type 1 graphs are exactly the complete G. Using Plantholt's theorem and Vizing's adjacency lemma, we also classify all connected graphs and prove the odd-order sufficient condition |E(G)| >= (n-1)/2, with a matching-number parity obstruction in the sparse range. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
 
 ## 1. Statement
 
@@ -108,10 +108,49 @@ Consequently, for n>=4:
 
 This sharpens the complete affirmative bound to an exact even-order classification and resolves the Type 1 part of the second question of Panda–Verma–Keerti. No separate full-classification count is claimed.
 
-## 8. Source scope and novelty
+## 8. Odd order: complete connected classification and a sparse obstruction
 
-- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question; Section 7 also resolves the Type 1 and even-order portions of the separate classification question, while odd-order noncomplete classification remains open.
+Let n=2r+1>=5, m=|E(G)|, and nu be the maximum matching size in G.
+
+- If m>=r, then C(G) admits an AVD total coloring with n+1 colors, with all original-vertex colors pairwise distinct and all original-vertex missing singleton colors pairwise distinct.
+- If m+2nu<r, then C(G) has no AVD total coloring with n+1 colors.
+
+In particular, for every connected G of order n>=4, the exact answer is n if G is complete and n+1 otherwise. For odd n>=5 and noncomplete G, the only unresolved range in this classification is m<r<=m+2nu.
+
+**Sufficiency.** Put k=n+1=2r+2. Construct a simple auxiliary graph H starting with C(G). Add two new, nonadjacent hub vertices x,y, each joined to every original vertex (not to any subdivision vertex). Each of the n original vertices now has degree k, the two hubs have degree n=k-1, and subdivision vertices have degree 2. Let H0 be induced by the original vertices and x,y. It has order n+2=k+1, an odd number, and
+```
+|E(H0)| = binom(n,2)-m+2n
+        = binom(k+1,2)-1-m
+        <= k^2/2  iff  m >= r.
+```
+Plantholt's theorem (1981) states: a simple graph of order 2s+1 and maximum degree 2s is edge-colorable with 2s colors if and only if it has at most 2s^2 edges. If H0 has maximum degree below k, Vizing's theorem gives a k-edge-coloring; otherwise Plantholt's theorem with s=k/2 does so.
+
+This coloring existence extends to H (not necessarily by preserving the particular H0 coloring). Indeed, suppose H is not k-edge-colorable. Choose an inclusion-minimal non-k-edge-colorable edge subgraph F. Since F is simple and has maximum degree at most k, Vizing's theorem implies Delta(F)=k, chi'(F)=k+1, and deletion of any edge leaves a k-edge-colorable graph. Thus F is k-critical. If F contains an edge uw to a subdivision vertex w, then d_F(w)<=2. Vizing's adjacency lemma on the critical edge uw requires u to have at least k-d_F(w)+1 >= k-1 distinct degree-k neighbors other than w. However, only original vertices of H can have degree k, and there are at most n-1=k-2 such vertices other than u. This contradiction shows that F contains no subdivision edge. Consequently F is an edge subgraph of H0 and is k-edge-colorable, again a contradiction.
+
+Take a proper k-edge-coloring of H. In C(G), color every original vertex u by the color of xu and every edge by its H color. At u, all k colors appear on its k incident H edges, so exactly the color of yu is missing from S(u) in C(G). The colors of xu are distinct over u, as are the colors of yu. Thus original-original adjacencies satisfy both the ordinary vertex constraint and the AVD constraint. Color subdivision vertices avoiding their two incidence colors and the two neighboring original-vertex colors, as in Section 6. This is possible since k>=6. Degrees distinguish every original-subdivision adjacency. This proves sufficiency.
+
+The threshold m>=r is also necessary if the two kinds of original-vertex colors (vertex colors and missing colors) are each required to be injective: any such AVD coloring extends to a proper k-edge-coloring of H by coloring xu by the vertex color and yu by the missing color. The induced H0 must have at most k^2/2 edges, since each color class is a matching on its k+1 vertices.
+
+**General parity obstruction.** Suppose a proper AVD total k-coloring exists, whether or not its two kinds of colors are injective. For each color a let V_a be the number of original vertices of color a, M_a the number of original vertices missing color a, S_a the number of original-subdivision edges colored a, and E_a the number of original-original edges colored a. Each original vertex has degree n-1 and a proper total palette of size n=k-1; adding its one missing color makes every color occur exactly once in its augmented row. Counting rows for color a gives
+```
+n = V_a + M_a + S_a + 2 E_a.
+```
+In particular if both V_a and M_a are odd, S_a is odd and hence at least 1.
+
+Any color class of original vertices is a clique of G, because a nonedge of G is an original-original edge of C(G); similarly the set of vertices missing a given color is a clique of G, by AVD. Pair vertices arbitrarily within each vertex-color class, leaving at most one unpaired in each class. The pairs form a matching in G, so sum_a floor(V_a/2)<=nu. Because sum_a V_a=n, the number of colors with V_a odd is at least n-2nu. The same argument applies to M_a. Among the k colors, at least 2(n-2nu)-k=n-4nu-1 have both counts odd. Summing S_a over these colors, and using sum_a S_a=2m, gives
+```
+2m >= n-4nu-1,  equivalently m+2nu >= r.
+```
+This proves the obstruction. For example, an edgeless odd-order G yields C(G)=K_n and forces n+2 colors, as expected. More generally, if m<r/3 then even the bound nu<=m implies Type 3.
+
+**Small orders and classification.** At n=1 the single vertex is Type 1; at n=2 the central graphs K2 and P3 have chromatic number 3 in the AVD-total sense. At n=3, a nonempty G gives a cycle of length 4, 5, or 6. These have AVD-total chromatic number 4, because all vertices have degree 2 and three colors cannot distinguish any neighboring sets. For C4 a four-color alternating vertex/edge sequence is 0,1,2,0,3,1,2,3; the C5 and C6 rows in Section 6 already use four. For the empty G the central graph is C3=K3, which requires five colors: with four colors, each vertex misses one color and the three vertex colors and three missing colors must each be distinct; at least two colors occur in both roles, contradicting n=V_a+M_a+2E_a for odd n=3. Thus the connected classification extends to all orders n>=4, and the small cases are explicit.
+
+**Additional references for this section.** M. Plantholt, *The chromatic index of graphs with a spanning star*, J. Graph Theory 5 (1981), 45–53, [DOI](https://doi.org/10.1002/jgt.3190050103). The needed critical-graph adjacency inequality is the classical Vizing adjacency lemma, e.g. Lemma 3.1 in *Fractional Matchings, Component-Factors and Edge-Chromatic Critical Graphs*, [Graphs and Combinatorics (2020)](https://doi.org/10.1007/s00373-020-02266-6). This Section 8 uses those two established edge-coloring results; Sections 2–7 are elementary and independent of them.
+
+## 9. Source scope and novelty
+
+- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question; Section 7 also resolves the Type 1 and even-order portions of the separate classification question, and Section 8 completely classifies connected graphs of order at least four, leaving only sparse disconnected odd-order graphs in the stated intermediate range.
 - A. Banerjee, *AVD Total Colorings of Subdivision Graphs, Joins, and Deleted Lexicographic Products*, [arXiv:2607.01979](https://arxiv.org/abs/2607.01979), Question 1.6. Version 2 (3 August 2026) covers several classes including regular graphs. The later [v4 record](https://arxiv.cnoctave.top/abs/2607.01979) dated 9 November 2026 explicitly strengthens Theorem 4.9 to connected order at least five and minimum degree at least two; its indexed abstract and §1.2 identify the remaining general question. The cyclic Latin-square palette setup overlaps this earlier work. The exact palette-preserving incidence lemma and isolated-edge repairs above replace the min-degree restriction. We do not claim priority for the known cyclic Latin-square setup.
 - A scoped search on 30 November 2026 found these partial results and no general affirmative theorem covering all G. The latest arXiv mirror identifies v4; the official cached PDF was v2. Further independent priority search, especially related late-2026 preprints, is required before counting the solution.
 
-The proof is analytic and uses no computational assumption. Independent reviews should check the tree feasibility induction, the labeling obstruction, both parities of the K_2 repair, and all small orders, as well as source scope and priority.
+The proofs are analytic and use no computational assumption; the strengthening in Section 8 invokes two classical edge-coloring theorems. Independent reviews should check the tree feasibility induction, the labeling obstruction, both parities of the K_2 repair, and all small orders, as well as source scope and priority.
