@@ -4,6 +4,7 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Cubic multiplicity-free gonality](cubic-multiplicity-free-gonality/README.md) | Candidate complete solution | Dean–Everett–Morrison (2023), §5.4: simple 12-vertex cubic graph with gon=4 < mfgon=5; exhaustive exact replay and kernel-checked Lean finite certificates. Independent reviews and novelty adjudication pending. |
 | [P3658 square-sum avoidance](square-sum-avoiding-permutations/README.md) | Candidate complete proof | Exact count by linear-forest inclusion–exclusion |
 | [P3662 rowmotion five-cube](rowmotion-5-cube/README.md) | Candidate complete proof | Maximum 126; exact full census |
 | [P3610: sparse ternary checks](sparse-ternary-checks-15/README.md) | Candidate complete proof | r=7; known code nonexistence and explicit sparse witness; review pending |
