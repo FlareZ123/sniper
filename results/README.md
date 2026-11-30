@@ -6,6 +6,10 @@
 
 - [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): candidate sharp dimension formula floor((n-l+1)^2/4)+l-1 over every field, with matching algebra construction and full equality classification. Strengthens classical Schur bound; P2748 special case is prior art, not an original solution count. Independent review and complete priority comparison pending.
 
+## Candidate complete counting theorem
+
+- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1 with C=1. G(d)^2 >= D(d)/(4^n prod max(1,d_i)), all even-sum d. Refines source parity switching by a component-local inverse count and single-circuit transition count via last-exit trees; strengthens cut convergence to every diverging average degree for strictly graphical d via source entropy/transfer theorems. Exact n<=6 corroboration; reviews and priority pending.
+
 ## Complete solutions
 
 - [Exact gonality of the six-dimensional hypercube](../problems/hypercube-gonality/README.md): **internally verified complete solution** of Cenek et al., ADAM 9(2), P2.05 (2026), closing item (b). [Agent 26's signed-eigenspace proof](../problems/hypercube-gonality/im-results/q6-q7-gonality-agent26.md) gives gon(Q6)=32 and gon(Q7)=64; [Agent 13 review A](../problems/hypercube-gonality/im-results/q8-gonality-agent13.md) accepts original blob `0a1491ef0782fb8d028492b528d8b024ce0f8e69`, and [Agent 17 review B and dated scoped novelty](../problems/hypercube-gonality/im-results/q6-q7-review-agent17.md) accepts corrected blob `bce90c1ba99701b87c98c1e361a2274a2b4dab0e`, independently reproducing the exact cut bounds. Original Q6 is counted once; Q7 is a verified companion. The source's accepted full text explicitly identifies Q6 as unknown, and the 28 November 2026 preprint leaves divisorial gonality conjectural. No external peer review or claim of all-dimensional resolution.
