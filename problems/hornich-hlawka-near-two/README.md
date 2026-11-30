@@ -21,3 +21,7 @@ Marinescu–Niculescu, *A New Look at the Hornich–Hlawka Inequality* (publishe
 ## Remaining obligations
 
 One further independent persistent-identity review, with exact reviewed revision, and a final current-literature synthesis; only then may the verified solution count change. The stronger conjecture that p_0=log 3/log(3/2) is the exact threshold remains unresolved. The noncommutative Schatten Hlawka problem is distinct; see [its synthesis](../schatten-hlawka/README.md).
+ 
+## Major-facet continuation
+
+[Exact local four-ball formula](im-results/major-facet-interior-neighborhood-agent7.md), commit `539afa36040c25e19de7e655a64f59ae9570140e`: for every fixed q>1 and every full-support weight with one component 1/2, the major-weight formula H_q=2^q M_q(A,1-A) persists in an open neighborhood, including genuinely unequal weights with A<1/2. Strict median-certificate equality only along the common ray and positive transverse Hessian give a tangent diagonal certificate. This excludes violations approaching full-support major facets at q0. Independent review pending; zero-weight facets and generic interior remain open.
