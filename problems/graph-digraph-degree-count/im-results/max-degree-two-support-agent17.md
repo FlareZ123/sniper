@@ -87,3 +87,16 @@ For fixed bad row and column margins, the directed internal completion count is 
 - r=(2,2,0,...), c=(2,1,1,0,...): exactly two matrices (the two assignments of the two single-indegree targets to the labeled sources);
 - r=(2,2,0,...), c=(1,1,1,1,0,...): exactly six matrices (the binom(4,2)=6 ways to partition the four target vertices between the two labeled sources).
 The column-symmetric cases are identical. Thus every directed-feasible internal margin pair with a nongraphical side has at most six completions. This is a local multiplicity bound; the remaining issue is still to compare or transfer these bad cross-pattern contributions against nonzero graph-pair completions.
+
+
+## Two-switch repair of every even-size bad core margin
+
+There is a degree-preserving repair for the exceptional margins above. Let V=H\sqcup C be a cut, assume d_v≤2 for every v∈C, and let A be a balanced loopless digraph. Write r,c for the internal out-/in-margin vectors on C, and assume the number m of internal C-arcs is even. If r,c are already graphical, do nothing. Otherwise the bad-margin classification gives three cases.
+
+**One bad row margin.** If r=(2,0,...), then c=(1,1,0,...); if r=(2,2,0,...), then c is one of (2,1,1,0,...) or (1,1,1,1,0,...) unless both margins are bad. In each case choose a target w with c_w=1 and a distinct target v with c_v>0. Choose a source u with an internal arc u→v and a cross arc w→y, y∈H. Such a cross arc exists because r_w=0, c_w=1 and d_w≤2, so w has positive cross outdegree. Also u has no cross outdegree because r_u=2=d_u. The arcs u→v and w→y can therefore be switched to u→y and w→v: neither new arc already exists (u has no cross outarc; w has no internal outarc), and no loop is created. This changes r_u from 2 to 1 and r_w from 0 to 1, leaving c unchanged. The new row vector is (1,1,0,...) or (2,1,1,0,...), hence graphical.
+
+**One bad column margin.** Apply the preceding construction to the reversed digraph.
+
+**Both margins bad.** Then the internal digraph is K_{2,2} directed from a source set X={u,x} to a disjoint target set Y={v,w}. Since d_i≤2 on C, each target w∈Y has two cross outgoing arcs and no cross incoming arcs; each source x∈X has two cross incoming arcs and no cross outgoing arcs. First switch u→v and a cross arc w→y into u→y and w→v. This makes r graphical, with profile (2,1,1), and leaves c=(2,2). Next switch the remaining internal arc u→w and a cross arc z→x into u→x and z→w. The new arcs are absent because x has no internal incoming arcs and w has no cross incoming arcs. This leaves r graphical and changes c to (2,1,1), also graphical.
+
+Thus at most two directed 2-switches, preserving every total degree and the number m of internal C-arcs, turn every even-m directed completion into one whose two C-internal margins are graphical. The switch choices are determined by at most eight vertices, so a deterministic choice rule has at most O(n^8) possible inverse switch sequences. This gives a polynomial-fiber repair for the core side of the cut decomposition. It does **not** by itself finish the global comparison: the H-internal margins still need to be graphical, and odd m requires a separate parity-changing cross/cross switch. The result is a constructive resolution of the even-m, degree-two-core margin obstruction, not a proof of #116.
