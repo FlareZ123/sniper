@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Exact-rational checks for the lollipop HT-index formula.
+"""Exact-rational checks for the all-parameter lollipop HT-index formula.
 
-The theorem in lollipop-exact-formula-agent7.md applies when
-k >= 2, b >= 1, and k**3-k**2+2*k >= 2*b*(k+2).
-It compares the closed form with a direct absorbing-chain calculation
-for small graphs, and separately checks the resistance-derived pair sums
-for two large cases. This is reproducibility support, not the proof.
+The manuscript derives a positive-part correction formula valid for every
+k >= 2, b >= 1. This script compares it with direct absorbing-chain systems
+for all small lollipops and with resistance-derived pairwise sums for two
+large lollipops. It is reproducibility support, not the proof.
 """
 from fractions import Fraction
 from itertools import combinations
@@ -74,11 +73,7 @@ def exact_ht_index_by_markov_chain(k, b):
     )
 
 
-def lollipop_formula(k, b):
-    if k < 2 or b < 1:
-        raise ValueError("Require k >= 2 and b >= 1.")
-    if k**3 - k**2 + 2*k < 2*b*(k + 2):
-        raise ValueError("The closed-form direction regime does not hold.")
+def forward_sum(k, b):
     path_pairs = Fraction(b * (b*b - 1) * (b + k*k - k + 1), 6)
     clique_path_pairs = (
         b * (k - 1)**2
@@ -90,6 +85,31 @@ def lollipop_formula(k, b):
         + Fraction(b * (k - 1) * (k + 2), k)
     )
     return path_pairs + clique_path_pairs + clique_pairs
+
+
+def lollipop_formula(k, b):
+    if k < 2 or b < 1:
+        raise ValueError("Require k >= 2 and b >= 1.")
+    t = 2*b - k*(k - 1)
+    total = forward_sum(k, b)
+
+    # Path-path correction, grouped by u = r+s.
+    upper = min(2*b - 1, (t - 1)//2)
+    for u in range(3, upper + 1):
+        pair_separation_sum = (u - 1)**2//4 - b*max(0, u - b - 1)
+        total += (t - 2*u) * pair_separation_sum
+
+    # Anchor-to-path correction.
+    a = min(b, max(0, (t - 1)//2))
+    total += Fraction(t*a*(a + 1), 2)
+    total -= Fraction(a*(a + 1)*(2*a + 1), 3)
+
+    # Non-anchor-clique-to-path correction.
+    correction = Fraction(0)
+    for s in range(1, b + 1):
+        correction += max(Fraction(0), Fraction(4*b, k) + s*(t - 2*s))
+    total += (k - 1) * correction
+    return total
 
 
 def pairwise_resistance_identity_sum(k, b):
@@ -120,11 +140,10 @@ def self_test(max_n=12):
     for n in range(3, max_n + 1):
         for k in range(2, n):
             b = n - k
-            if k**3 - k**2 + 2*k >= 2*b*(k + 2):
-                direct = exact_ht_index_by_markov_chain(k, b)
-                closed = lollipop_formula(k, b)
-                assert direct == closed, (n, k, b, direct, closed)
-                checked += 1
+            direct = exact_ht_index_by_markov_chain(k, b)
+            closed = lollipop_formula(k, b)
+            assert direct == closed, (n, k, b, direct, closed)
+            checked += 1
     print(f"PASS: {checked} exact-rational Markov-chain cases through n={max_n}")
 
     for k, b in ((279, 221), (558, 442)):
