@@ -123,7 +123,30 @@ Using the Stein identity for T,
 
 by (2). Continuous convex functions on the compact interval can be uniformly approximated by smooth convex functions (for example their Bernstein polynomials, whose second differences are nonnegative). This proves convex order for all convex tests. The equality statement follows from the sharp variance theorem: equality of distributions implies equality of variances, whose characterization is already proved there; conversely without either cross-comparison the law is the stated beta.
 
-## 5. Two precise sufficient conditions for the remaining general theorem
+
+## 5. All-poset factor-two convex-order theorem
+
+There is also a full convex-order bound for every poset, with a factor two loss in the beta dispersion parameter. Define
+
+    mu_bar=min{2*mu,H,1-H}.
+
+Then for all 0<t<1,
+
+    tau(t)<=mu_bar*t*(1-t),
+    T <=_cx Beta(H/mu_bar,(1-H)/mu_bar).                (14)
+
+Indeed A and B take values in [0,1], so Theorem A gives the H and 1-H bounds. To obtain 2*mu, let P_+ and P_- be the T-size-biased and (1-T)-size-biased laws. Monotonicity and the unconditional gap identities imply
+
+    mu=E[T*A(T)] >= H*A(t)*P_+(T>=t),
+    mu=E[(1-T)*B(T)] >= (1-H)*B(t)*P_-(T<=t).
+
+The size-biased laws have increasing likelihood ratio proportional to T/(1-T), so P_+ stochastically dominates P_-. Thus their indicated probabilities sum to at least one (the coordinate has a continuous density). Adding the inequalities gives
+
+    2*mu >= min{H*A(t),(1-H)*B(t)}.
+
+This proves (14)'s kernel bound, and the Stein comparison in section 4 gives its convex-order assertion. The sharp desired comparator uses mu, not mu_bar; (14) is an unconditional factor-two full convex-order theorem, distinct from the existing sharp power-moment inequalities.
+
+## 6. Two precise sufficient conditions for the remaining general theorem
 
 Theorem A proves the full all-poset beta convex order if we establish, for every 0<t<1,
 
@@ -170,6 +193,6 @@ Then (C2) is equivalent to
 
 An exact [integer checker](stein-bernstein-agent3.py) enumerated all naturally labelled posets through order six (30,915 vertex cases), then 200 fixed-seed random posets at each order 7 through 14 (1,600 vertex cases). All these exact inequalities passed. This is finite evidence for a new conjecture, not a proof. In particular failure of one Bernstein coefficient would refute C2 but not necessarily the actual kernel comparison (2).
 
-## 6. Status
+## 7. Status
 
-Theorems A and B are analytic results, using the proven relative-gap monotonicity, conditional FKG, conditional-uniform tail identities, and an elementary beta Stein comparison. The all-poset full beta convex-order conjecture remains open. C1 and C2 are independent, precise sufficient targets, with no claimed universal proof. The result is a strengthening of the already solved candidate window–variance problem, not a separate original-problem count. Independent review and novelty adjudication are pending.
+Theorems A and B and the factor-two convex-order bound (14) are analytic results, using the proven relative-gap monotonicity, conditional FKG, conditional-uniform tail identities, and an elementary beta Stein comparison. The all-poset full beta convex-order conjecture remains open. C1 and C2 are independent, precise sufficient targets, with no claimed universal proof. The result is a strengthening of the already solved candidate window–variance problem, not a separate original-problem count. Independent review and novelty adjudication are pending.
