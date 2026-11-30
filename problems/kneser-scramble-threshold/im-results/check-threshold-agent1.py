@@ -20,8 +20,10 @@ def main() -> None:
             d = comb(n - k, k)
             N = comb(n, k)
             theta2 = comb(n - k - 2, k - 2)
-            # Exact integer form of 4(d-theta2)(1-4/N) >= 2(d-1).
-            assert 2 * (d - theta2) * (N - 4) >= (d - 1) * N
+            # Exact integer form of the spectral lower bound at s=3.
+            assert 3 * (d - theta2) * (N - 3) >= 2 * (d - 1) * N
+        else:
+            assert n == 6
         print(f"k={k:3d} f(k)={n}")
 
 
