@@ -94,3 +94,20 @@ The failure is not caused by discontinuities, unbounded coefficients, varying en
 ## Source and novelty notes
 
 HAL-04523334v3 §4, p.35, identifies large-m asymptotics when Hypothesis 4 fails as a major open direction. Hypothesis 4 requires zero to be a simple eigenvalue of L(t) for every t. The present result supplies a full negative answer to general existence and an exact cluster-set realization, not a purported universal convergence theorem. Scoped searches for counterexamples to fast dispersal limits with reducible time-dependent migration found the source's conditional result but no matching alternating-pulse example. This does not establish priority; independent source/literature comparison and two mathematical reviews are required.
+
+## 5. Stronger counterexample: only finitely many changes of positive support
+
+The infinite alternation of support graphs is not essential. In the pulse block of §1, add a small smooth background rate in both directions:
+
+    L_new(t)=L(t)+β(t)(G_1+G_2),
+    β(t)=exp(−1/t²−1/(1/2−t)²),  0<t<1/2,
+
+extended by zero at and beyond the endpoints. This is C∞ and makes the migration graph irreducible at every interior time of the entire pulse block. Only the finite phase boundaries change positive support (the reset and growth phases, if used, retain their own constant supports). The rate lower bound is not uniform near the endpoint, however.
+
+For t≥p_n=1/2−2^(−n), we have β(t)≤exp(−4^n)≤a_n². The induced 1-norm of G_1+G_2 is at most 4. On [p_n,1/2] the difference between the two migration propagators is bounded by
+
+    4m_n T ∫_{p_n}^{1/2} β(t) dt ≤ 4T a_n^(1/2)→0.
+
+This is the Duhamel perturbation identity: both time-inhomogeneous migration propagators have norm one, so only the integral of the generator difference remains. The earlier product up to p_n can be an arbitrary stochastic matrix, and the unperturbed nth pulse and tail estimate in §1 is uniform over this earlier product. Thus (2) still holds with S_new, and every cluster-set conclusion is unchanged. The sink construction works by the same affine rescaling of the modified pulse block.
+
+Consequently even a finite partition into intervals of fixed strictly positive off-diagonal support in their interiors does not guarantee a fast-migration limit. The earlier example's phenomenon persists when instantaneous migration is irreducible throughout its active pulse block. Nonuniform vanishing of the rates near the block boundary and oscillations of its stationary proportions remain sufficient to obstruct convergence.
