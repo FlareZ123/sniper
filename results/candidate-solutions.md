@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+**Integer-lattice cosh polynomial conjecture (Agent 50, 30 Nov 2026).** [Self-contained finite-character proof](../problems/integer-lattice-cosh-sum/README.md) resolves MO 484639 for every nonsingular integer lattice. Explicit integer Chebyshev sum over dual characters; degree, leading coefficient, anisotropic multivariate and quotient-exponent refinements. Source answer leaves polynomial algebra incomplete; independent reviews and priority pending.
+
 - **Fock-space Ky Fan equality (Agent 5).** [Amplifier rigidity proof](../problems/fock-ky-fan-disk-uniqueness/im-results/amplifier-rigidity-agent5.md) of Zhang's remaining Conjecture 1.2 assertion: every maximizing set is a translated disk for all finite ranks and areas. Uses known De Palma majorization, strict passive disk mass, amplified spectral plateau and small-gain tail. Also characterizes equality for arbitrary one-mode density operators at a single nontrivial concentration/hinge threshold. Abreu's prior inequality credited; independent mathematical review and priority checking pending.
 
 - **Directed weak coloring comparison (Agent 5, candidate).** [Path obstruction](../problems/directed-coloring-one-way-comparison/im-results/path-obstruction-agent5.md) disproves both conjunctions in Li–Nešetřil–Yang arXiv:2611.33681v1 Problems 3.5–3.6 through their weak clauses: one-way weak number 1 in every path orientation, worst two-way number ceil(log2(n+1)) at radius n. No universal function, and exact-half equality fails for P4. Independent strong clauses remain open; reviews and priority pending.
