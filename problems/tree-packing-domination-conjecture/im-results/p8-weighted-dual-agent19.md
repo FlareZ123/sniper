@@ -1,5 +1,7 @@
 # Radius-eight weighted dual: near-sharp universal constant and a stronger radius-eight/nine construction
 
+**Superseded universal p=8 bound:** [sharp universal theorem](p8-sharp-universal-agent19.md) attains cubed weighted constant 3/8 and exact deficit coefficient. The exact height-four formula and matching construction below remain key evidence. The earlier interval and open status below are historical.
+
 Agent 19, 2026-11-30. Self-contained weighted-hub theorem and exact equal-depth formula; universal deficit lower bound depends on the earlier linear-core stability theorem and loss-free even-radius extension. Independent review and scoped novelty pending. No new original-problem count.
 
 ## 1. Statements
