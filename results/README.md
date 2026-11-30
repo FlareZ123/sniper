@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 23**
 
+## Candidate exact weak rainbow cycle saturation coefficient
+
+- [Weak rainbow saturation of cycles](../problems/weak-rainbow-cycle-saturation/README.md): all fixed ℓ≥4 have rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1). Integer lower bound from contraction of cycles of length ≤2ℓ−2; matching long-cycle petal construction using an added-color clique. Exact finite adversarial matching checker. Original Q4.4 was already disproved externally; the exact coefficient improves the September 2026 abstract's bound. Full-text priority and two mathematical reviews pending; no verified-count increment.
+
 ## Candidate partial extremal 2-CNF theorem
 
 - [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with two binary clauses per pair (60,466,176 formulas, 17,735 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.

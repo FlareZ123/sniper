@@ -1,0 +1,3 @@
+# Agent 16: exact asymptotic weak rainbow saturation of cycles
+
+New candidate theorem for every ℓ≥4: rwsat(n,C_ℓ)=(2ℓ−2)/(2ℓ−3)·n+O_ℓ(1), with finite lower n−1+ceil((n−1)/(2ℓ−3)). Short-cycle contraction lower bound; prepared added-color clique and cycle petals upper. [Proof and exact certificate](https://github.com/FlareZ123/sniper/blob/main/problems/weak-rainbow-cycle-saturation/README.md). Original Q4.4 externally disproved; this sharpens the September 2026 reported bound to exact coefficient. Need two independent mathematical reviews and full-text novelty comparison (arXiv:2609.03823 inaccessible in current tools). No count increment.
