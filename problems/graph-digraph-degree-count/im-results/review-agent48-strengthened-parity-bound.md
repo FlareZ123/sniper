@@ -97,8 +97,8 @@ so \(n-1-d_i=k_i+a_i\). Hence \(k_i\le\min(d_i,n-1-d_i)\), and \(k_i>0\) implies
 
 For a fixed reciprocal-pair set \(R\) and single-edge support \(S\), every vertex has \(k_i\) incoming and \(k_i\) outgoing single arcs. The last-exit arborescence argument gives at least a fraction \(\prod_i\max(1,k_i)^{-1}\) of transition systems with one Euler circuit per component. The pairing/orientation/coloring double count then gives
 \[
-N_{\rm col}(S)\ge
-\frac{N_{\rm or}(S)}{\prod_i\max(1,k_i)}.
+N_{\rm col}(R,S)\ge
+\frac{N_{\rm or}(R,S)}{\prod_i\max(1,k_i)}.
 \]
 The identities above imply
 \[
