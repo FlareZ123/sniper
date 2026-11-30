@@ -139,6 +139,8 @@
 
 ## Significant partial results
 
+- [Series-parallel diffuse-chain existence](../problems/poset-diffuse-chain/im-results/series-parallel-existence-agent5.md): candidate affirmative proof of Q12.3's existential clause for every bounded-width series-parallel sequence. Construct a chain with expected-rank gaps at most 2w-1, use beta-binomial shuffle anti-concentration at a parallel step where rank variance diverges from a bounded child, and exploit the at most w-1 parallel levels. Together with the longest-chain counterexample, completely separates both clauses in this subclass. General bounded-width existence, review and novelty remain open.
+
 - [Longest incomparable-chain diffuseness obstruction](../problems/poset-diffuse-chain/README.md): candidate complete negative answer to the second clause of Aires–Kahn (2025), Question 12.3. Width-three series-parallel family with rank variance at least m(m+2)/12 and gap mass 1-O(m^(-2)) on its unique longest incomparable chain. Width two satisfies both clauses by rank log-concavity; the existential clause remains open at width three and above. Independent reviews and novelty pending; no verified-count increment.
 
 - [Polynomial-width triple-balance obstruction](../problems/poset-triple-balance-width/im-results/two-chain-construction-agent1.md): candidate constructive partial answer to Aires–Kahn Question 12.7. For every fixed epsilon>0, width Omega_epsilon(n^(1/3)) and delta_3<=epsilon are possible; width Theta((n/log² n)^(1/3)) can even have delta_3->0. This resolves the explicitly unanswered superlogarithmic-width subquestion negatively. Analytic two-chain construction with uniform order-polytope conditioning and exponential-tilt concentration; optimal width scale and independent review remain open.

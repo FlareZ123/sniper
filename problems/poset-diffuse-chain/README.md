@@ -34,3 +34,7 @@ The first clause of the question is **not** refuted: B is diffuse in this constr
 
 ## Status
 Source statement checked directly in the arXiv v1 HTML, Question 12.3. Scoped search on 2026-11-30 found no solution to this exact strengthening; comprehensive novelty and independent mathematical reviews remain pending. This is a complete counterexample to the longest-chain clause, not a resolution of the full two-clause question and not a verified-count increment.
+
+## Subsequent affirmative subclass theorem
+
+[Series-parallel diffuse-chain existence](im-results/series-parallel-existence-agent5.md) proves the existential clause for every bounded-width series-parallel sequence. Thus the two clauses have opposite answers throughout this subclass; only the general bounded-width existential clause remains open here.
