@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Find and independently check cut-packing certificates for single-start optional-letter NFAs."""
-import json,sys,itertools
+import json,sys,itertools,subprocess,os
 from fractions import Fraction
 
 TARGET={13:60,14:67,15:74,16:82,17:90,18:98,19:106,20:115}
@@ -128,17 +128,36 @@ def generate(n):
         rows=[];cols=[]
         for j,c in enumerate(cuts):rows.extend([j]*len(c));cols.extend(c)
         return coo_matrix((np.ones(len(rows)),(rows,cols)),shape=(len(cuts),N)).tocsr()
+    poolfile='cutpool-%d.json'%n
+    if os.path.exists(poolfile):
+        C.update(map(tuple,json.load(open(poolfile))))
     for it in range(100):
         A=matrix(sorted(C))
-        R=milp(np.ones(N),integrality=np.ones(N),bounds=Bounds(0,1),constraints=LinearConstraint(A,1,np.inf),options={'time_limit':30,'mip_rel_gap':0.0})
+        R=milp(np.ones(N),integrality=np.ones(N),bounds=Bounds(0,1),constraints=LinearConstraint(A,1,np.inf),options={'time_limit':12,'mip_rel_gap':0.0})
         assert R.x is not None
         sel={i for i,x in enumerate(R.x) if x>.5}
         print(n,it,'cuts',len(C),'cost',len(sel)+len(M),'status',R.status,flush=True)
         bad=violations(sel)
+        json.dump(sorted(C),open(poolfile,'w'))
         if bad==0:
             assert len(sel)==len(U),('new upper candidate',sel)
             break
         if R.status==0 and R.fun>=len(U)-1e-6 and n>=16:break
+        if n>=18 and it>=4:break
+    if n>=20:
+        if not os.path.exists('./sep'):
+            subprocess.run(['g++','-O3','-std=c++17','sep.cpp','-o','sep'],check=True)
+        for it in range(15):
+            cc=sorted(C);A=matrix(cc)
+            R=linprog(np.ones(N),A_ub=-A,b_ub=-np.ones(len(cc)),bounds=(0,1),method='highs')
+            assert R.success
+            print('LP separation',it,len(cc),R.fun+len(M),flush=True)
+            if R.fun>budget+1e-7:break
+            s=str(N)+'\n'+'\n'.join(' '.join(map(str,e))+' '+str(x) for e,x in zip(E,R.x))+'\n'
+            out=subprocess.run(['./sep',str(n),'10000'],input=s,text=True,stdout=subprocess.PIPE,check=True)
+            old=len(C);C.update(tuple(map(int,l.split())) for l in out.stdout.splitlines())
+            json.dump(sorted(C),open(poolfile,'w'))
+            if len(C)==old:break
     C=sorted(C);nodes=0
     def rec(yes,no):
         nonlocal nodes
