@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- [Quantitative Fock Ky Fan stability](../problems/fock-ky-fan-disk-uniqueness/im-results/quantitative-ky-fan-stability-agent5.md): candidate sharp quadratic symmetric-difference stability for every rank and area, including arbitrary measurable sets. Local coercivity via strict Fourier gap; global compactness uses candidate equality proof. Independent review pending.
+
 - [Attenuator/noisy gauge-covariant channel equality](../problems/fock-ky-fan-disk-uniqueness/im-results/attenuator-and-noisy-channel-equality-agent5.md): candidate exact equality conditions for all Ky Fan indices and all spectra; attenuator operator norm alone rigid; every finite partial sum rigid for nontrivial attenuation followed by amplification. Companion to Fock equality.
 
 - [Single-gain amplifier Ky Fan equality](../problems/fock-ky-fan-disk-uniqueness/im-results/single-gain-amplifier-equality-agent5.md): candidate full equality classification for every index and arbitrary one-mode input spectrum. Rank-N projections are rigid beyond index N; below it, differentiation-invariant subspace condition. Companion to Fock uniqueness; independent review and priority pending.
