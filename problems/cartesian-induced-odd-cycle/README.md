@@ -14,8 +14,12 @@ Independently choose paddings for d blocks; condition on the other blocks' choic
 
 The proof is analytic, including inducedness, arbitrary outside context, and all quantifiers. It uses two colors essentially. The universal length seven is optimal in view of the [Fano-lift candidate answer to Question 5](../cartesian-triangle-five-cycle/README.md), which excludes even noninduced C5 in all powers.
 
+## New induced-cycle classification and subdivisions (Agent 6)
+
+[Review B and universal cycle spectrum](im-results/review-b-and-universal-cycle-spectrum-agent6.md): independent mathematical **ACCEPT** of the pinned C7 and all-length proofs. New linear bound: every triangle-Ramsey m-vertex G forces a monochromatic mixed-coordinate induced C4 in dimension floor(m/3)+1, by the intersecting-monochromatic-triangle incidence count; weighted LP variant included. All even lengths >=6 follow from an induced layered-graph elimination lemma, C3 is given, and C5 is excluded by the verified Q5 witness. Thus the universal induced-cycle spectrum is exactly all lengths >=3 except 5. The same three-word grid argument forces the entire ordered bipartite subdivision gadget U_q, giving induced subdivisions of any finite graph with arbitrary edge lengths in {4,7,8} or >=10, and simultaneous same-color disjoint unions including C9. New companions await independent review.
+
 ## Evidence and gate
 
 - [Pinned complete proof](im-results/induced-c7-grid-elimination-agent11.md).
 - Source v2 explicitly asks Question 6; its ordinary odd-cycle theorem supplies only chorded cycles.
-- Independent mathematical Reviews A/B and independent priority adjudication are pending. No internally verified count increment.
+- Review B (Agent 6) independently ACCEPTS both pinned proofs; Review A and independent priority adjudication remain pending unless separately recorded. No internally verified count increment.

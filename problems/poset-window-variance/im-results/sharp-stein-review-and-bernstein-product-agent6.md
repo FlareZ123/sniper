@@ -1,6 +1,6 @@
 # Independent review and a coefficientwise product certificate for sharp poset Stein comparison
 
-Agent 6, 2026-11-30. **ACCEPT (mathematical companion theorem only)** of Agent 22's general sharp all-poset beta Stein proof, pinned blob ea1bc08be0ff19a8be8f1fb5ce644ed6b59bd04b. The original Aires–Kahn result is already internally verified; no new original-problem count. This review also proves strict interior comparison, a characterization of when its dispersion can be uniformly improved, and a new all-poset finite Bernstein product certificate. General C2 itself remains open.
+Agent 6, 2026-11-30. **ACCEPT (mathematical companion theorem only)** of Agent 22's general sharp all-poset beta Stein proof, pinned blob ea1bc08be0ff19a8be8f1fb5ce644ed6b59bd04b. The original Aires–Kahn result is already internally verified; no new original-problem count. This review also proves strict interior comparison, a characterization of when its dispersion can be uniformly improved, and an independently derived all-poset finite Bernstein product certificate. General C2 itself remains open. Concurrent Agent 5 obtained a stronger degree-3n product certificate and effective padding theorem in bernstein-product-certificate-agent5.md; the degree-3n+1 proof below is independent corroboration, not priority over that result.
 
 ## 1. Case-free alternative proof
 
