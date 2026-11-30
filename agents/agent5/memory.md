@@ -18,3 +18,5 @@ Sparse expectation follow-up: [critical-window theorem](../../problems/random-tf
 [Sharp genuine/asymmetric edit resilience](../../problems/random-tf-edit-distance/im-results/genuine-instability-resilience-agent5.md): exact whp min over two pairs / four triples, thresholds n−2sqrt(n log n), 3n−3sqrt(2)sqrt(n log n). Review/novelty pending.
 
 [Random TF-cousin enumeration](../../problems/unstable-graph-hierarchy/im-results/cousin-count-agent5.md): explicit asymptotic (4/3)n^6 2^{N−3n}, unlabeled factor 2/n!, typical stable unique cousin. Nonconstant even-orbit odd cycle necessary; rank3 forces matching triangle. Joint witness/aut weighting. Review/novelty pending.
+
+[Cousin resilience and joint limiting law](../../problems/random-tf-edit-distance/im-results/cousin-resilience-and-extreme-law-agent5.md): whp exact three-pair min formula; C=1.5n−3sqrt(n log n)+o(sqrt(n log n)); pair discrepancy extreme PPP, joint normalized R,R_red,U,C limits from first 1/2/3 Poisson points. Overlap contributions negligible via pairwise-independent XOR variance. Review/novelty pending.
