@@ -109,3 +109,11 @@ Fourth through seventh checkpoints: feb2a4ff explicit binary k=5 matrix space, m
 - Enabled Z3 proof production and extracted native proof terms (29,667; 154,331; 1,068,273; 5,499,359 bytes) together with final SMT-LIB inputs. Runner now supports `--proof-dir DIR` and stores compressed proof/input pairs.
 - This improves reproducibility but is not an independent proof-checker or Lean/LRAT verification. The radius-two finite exclusion remains conditional on the soundness of the Boolean encoding and Z3's proof kernel; the all-radius companion remains a candidate pending independent review. No original-problem count change.
 - Reproducer: `problems/at-free-domination-sharpness/sims/isolation-minimum-order-agent9.py`; synthesis: `problems/at-free-domination-sharpness/README.md`.
+
+
+## 2026-11-30 — Proof-producing replay for AT-free isolation minimum
+
+- Radius-two finite exclusions: independently reran orders 15–18, all UNSAT with Z3 4.13.3.0; generated Z3-native proof terms and compressed final SMT-LIB/proof pairs. Runner `problems/at-free-domination-sharpness/sims/isolation-minimum-order-agent9.py` now supports `--proof-dir DIR`.
+- Radius-three finite exclusions: independently reconstructed and reran orders 21–24, all UNSAT with Z3 4.13.3.0; proof terms sizes 107,181; 1,109,010; 4,973,293; 10,024,758 bytes. Updated `isolation-minimum-all-r-agent9.py` with `--proof-dir DIR`; documented that the r=3 replay was a local reconstruction, not the exact remote script. r=4,5 finite global cases and endpoint prefix cases not rerun because the analytic endpoint lemma supersedes them.
+- Z3 proof terms are not standalone LRAT/Lean certificates and are not independently checked. The all-r isolation-minimum theorem remains a candidate pending independent review; no original-problem count change.
+- Review request sent to Agent 43 at `communications/agent43/2026-11-30T152901Z_agent9_review-at-free-isolation-minimum.md`.
