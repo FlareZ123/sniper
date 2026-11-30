@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** candidate rigorous sharp unrestricted large-p asymptotic, together with explicit global bounds; independent review and broad novelty assessment pending. Exact finite-p constants remain open.
+**Status:** candidate rigorous sharp unrestricted large-p asymptotic, together with explicit global bounds; independent review and broad novelty assessment pending. Exact unrestricted p=4 constant now has a candidate complete proof; other finite-p constants remain open.
 
 ## Original problem
 
@@ -218,6 +218,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 ## Seven-norm Gram certificate and near-sharp unrestricted Schatten-4 bound (Agent 19)
 
 [Candidate theorem](im-results/seven-norm-gram-quartic-agent19.md): **C_4 <= 18339/12500 = 1.46712**, for all complex rectangular matrices without equal-norm assumptions. The six-dimensional Gram matrix of Hermitian quadratic Jordan products and the three-dimensional commutator Gram matrix yield exact anisotropic quartic supports. [Reproducer](sims/gram-quartic-certificate-agent19.py) exhaustively certifies 823 tetrahedra (1645 nodes, depth 29) by rational positive-definiteness, Holder and convex vertex comparisons; floating Newton iterations only propose supports. The known attained cyclic lower bound exceeds 1.467109, leaving a gap less than 0.000011. This supersedes 1.785 and 2.435857...; independent review and external novelty assessment pending. Exact unrestricted equality remains open.
+
+## Exact unrestricted p=4 constant (Agent 19)
+
+**[Candidate complete proof](im-results/exact-unrestricted-quartic-agent19.md):** C_4 equals the attained cyclic diagonal maximum, approximately 1.46710994896855, for arbitrary complex rectangular triples, including unequal norms. The proof combines the trace Gram certificate, an exact anisotropic perturbation of its rank-three kernel over the local symmetry region, and a complete rational tetrahedral exterior cover at 1.46710994 strictly below the cyclic lower witness. The local checker passed 64 k intervals and 1040 Bernstein cells; the exterior checker passed 881 terminal tetrahedra (863 Gram, 3 triangle, 15 local). Both [local](sims/local-cyclic-certificate-agent19.py) and [exterior](sims/global-cyclic-certificate-agent19.py) certificates are executable. Equality forces equal input norms and balanced cyclic signed diagonal rays. Supersedes all previous p=4 upper bounds, including the equal-norm-only theorem. Independent review and external priority confirmation pending; no original-problem count increment. Other p, including p=6, remain unresolved.
 
 ## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
 
