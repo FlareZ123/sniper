@@ -21,6 +21,13 @@ on:
           - zigzag-degree3
           - subtour8
           - m3f2
+          - clebsch
+          - graph-digraph-n5
+          - window-variance-small
+          - affine-screewidth
+          - p2436-field
+          - p2436
+          - quick
           - all
 
 permissions:
@@ -29,7 +36,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 220
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:

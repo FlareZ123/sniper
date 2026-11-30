@@ -58,9 +58,33 @@ CHECKS = {
         ["problems/m3f2-two-variable-pi/sims/certificate.py"],
         "all 262144 ordered matrix pairs verified",
     ),
+    "clebsch": (
+        ["problems/clebsch-biclique-partition/verify-agent47.py"],
+        "Therefore the biclique partition number is exactly 11.",
+    ),
+    "graph-digraph-n5": (
+        ["problems/graph-digraph-degree-count/im-results/review-agent48-exhaustive.py"],
+        "n=5:",
+    ),
+    "window-variance-small": (
+        ["problems/poset-window-variance/im-results/review-agent16-exact-check.py"],
+        "PASS: 30915 exact vertex cases.",
+    ),
+    "affine-screewidth": (
+        ["problems/screewidth-vs-scramble/sims/affine-incidence-check-agent32.py"],
+        "q=7: points=343,",
+    ),
+    "p2436-field": (
+        ["problems/primitive-degree61-trinomial-multiple/sims/field_certificate_agent28.py",
+         "2147483648",
+         "problems/primitive-degree61-trinomial-multiple/im-results/parity-filter-agent28-31.log"],
+        "PASS 3",
+    ),
 }
 EXACT8 = ROOT / "problems/graph-metric-subtour-gap-eight/sims"
-NAMES = [*CHECKS, "subtour8"]
+NAMES = [*CHECKS, "subtour8", "p2436"]
+QUICK = ["clebsch", "graph-digraph-n5", "window-variance-small",
+         "affine-screewidth", "p2436-field"]
 
 
 def run_subtour8():
@@ -78,10 +102,44 @@ def run_subtour8():
                    "exact solver-free certificate: 11117 graphs, gamma_8=10/9")
 
 
+
+def run_p2436():
+    # Re-enumerate the entire interval, rather than only checking the old log.
+    # The original independent scan requires roughly 3 GiB peak memory.
+    problem = ROOT / "problems/primitive-degree61-trinomial-multiple"
+    expected_pairs = [
+        "pair 301682885 848144186",
+        "pair 452471585 1293170928",
+        "pair 603365770 1696288372",
+    ]
+    with tempfile.TemporaryDirectory(prefix="sniper-p2436-") as tmp:
+        binary = Path(tmp) / "p2436filter"
+        logfile = Path(tmp) / "p2436filter.log"
+        subprocess.run(
+            ["g++", "-O3", "-std=c++17", "-pthread",
+             str(problem / "sims/parity_filter_agent28.cpp"), "-o", str(binary)],
+            check=True, timeout=900,
+        )
+        with logfile.open("w", encoding="ascii") as out:
+            subprocess.run(
+                [str(binary), "2147483648", "33", "4"],
+                stdout=out, check=True, timeout=900,
+            )
+        log = logfile.read_text(encoding="ascii")
+        print(log, end="", flush=True)
+        pairs = [line for line in log.splitlines() if line.startswith("pair ")]
+        if pairs != expected_pairs:
+            raise RuntimeError(f"unexpected exact census: {pairs!r}")
+        run_python([str(problem / "sims/field_certificate_agent28.py"),
+                    "2147483648", str(logfile)], "PASS 3")
+
+
 def run(name):
     print(f"=== {name} ===", flush=True)
     if name == "subtour8":
         run_subtour8()
+    elif name == "p2436":
+        run_p2436()
     else:
         run_python(*CHECKS[name])
     print(f"PASS {name}: computational reproduction", flush=True)
@@ -102,9 +160,10 @@ def run_python(args, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=[*NAMES, "all"])
+    parser.add_argument("check", choices=[*NAMES, "quick", "all"])
     args = parser.parse_args()
-    for name in NAMES if args.check == "all" else [args.check]:
+    selected = NAMES if args.check == "all" else QUICK if args.check == "quick" else [args.check]
+    for name in selected:
         run(name)
 
 
