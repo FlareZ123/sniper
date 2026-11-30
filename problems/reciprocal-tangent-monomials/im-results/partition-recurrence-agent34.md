@@ -84,7 +84,7 @@ Using (1), every partition through weight 60 was evaluated with arbitrary-precis
 
 Every other partition through degree 60 has nonzero coefficient. In particular the 2022 census through degree 30 extends to degree 60, and neither of the two known higher-part exceptions has a new companion in this range. The two-part family predicts the next zero degree 62; the finite computation does not establish that no other zeros exist at higher degree.
 
-The exact partition recurrence has been separately checked against (2) on all partitions through weight 12; the first small polynomials match OEIS A356144. See the [independent formula checker](reciprocal-tangent-formula-check-agent34.py).
+The exact partition recurrence has been separately checked against (2) on all partitions through weight 11; the first small polynomials match OEIS A356144. See the [independent formula checker](reciprocal-tangent-formula-check-agent34.py).
 
 ## Open structural question
 
