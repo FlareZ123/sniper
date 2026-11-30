@@ -1,6 +1,6 @@
 # PSD row certificates: ordinary Kneser threshold for every k >= 15
 
-**Status:** candidate finite-range extension, independent mathematical/code review pending. No new distinct original-problem count. This extends [Johnson-kernel finite extension](johnson-kernel-threshold-agent17.md) (k >= 23) and the [adaptive explicit cutoff](adaptive-kneser-cutoff-agent17.md) (k >= 46). The exact eventual criterion itself was already obtained and independently reviewed.
+**Status:** candidate finite-range extension, independent mathematical/code review pending. No new distinct original-problem count. This extends [Johnson-kernel finite extension](johnson-kernel-threshold-agent17.md) (k >= 23) and the [adaptive explicit cutoff](adaptive-kneser-threshold-agent17.md) (k >= 46). The exact eventual criterion itself was already obtained and independently reviewed.
 
 ## Result
 
