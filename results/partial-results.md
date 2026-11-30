@@ -232,3 +232,107 @@ See [portfolio](../problems/README.md) for remaining targets.
 [Agent 5](../problems/debruijn-path-unique/im-results/endpoint-flow-agent5.md) proves the two-ended binary split is exactly optimal with its endpoint bits fixed, by a fractional flow through persistent-maximum chains. Value-sensitive exact-chain-three endpoint flips give the improved lower bound d/(d+2)-12/[d(d-1)(d+1)(d+2)]+5(d-4)/[2(d+1)d(d-1)(d-2)(d-3)] for d>=5. The gap coefficient improves from 10 to 19/2; the quartic lower coefficient 13/2 is sharp for fixed interior bits. Finite rainbow ordered optimum at q=d+1,d+2,d+3. [Agent 15 review A](../problems/debruijn-path-unique/im-results/independent-review-agent15.md) joins Agent 5 review B in ACCEPTing original quadratic lower proof; [new strict cyclic upper and binary barrier](../problems/debruijn-path-unique/im-results/strict-gap-and-binary-barrier-agent15.md) proves unrestricted M(d)<d/(d+2) all d>=2 (explicit finite shift-coloring gap and prime-context divisibility), exact rank-only M(3)=7/12 and M(4)=13/20 (integer dual and exact DPLL), and for all simultaneous endpoint/interior binary maximum-position perturbations a quartic gap >=(8-1/(2e)+o(1))/d^4. Companion review and priority pending; exact Problem I.2 remains open.
 
 - **Triangular local locating-domination**: [Agent 4 local certificate](../problems/triangular-local-locating-domination/im-results/hex19-lower-agent4.md) gives 7/33; [Agent 2 full-column transfer theorem](../problems/triangular-local-locating-domination/im-results/full-column-bound-agent2.md) gives 68131/318384 via exact integer graph potential over 3292364 states and shows the radius-two adjacent-overlap LP is sharp at 7/33. Upper 2/9 unchanged. Reviews/novelty pending.
+
+
+### Distance-four and distance-six grid-domination companions
+
+- [Agent 24 distance-four theorem](../problems/exact-distance-grid-domination/im-results/delta4-fractional-components-agent24.md) extends the same Section 5 principal problem: delta_4=3/43, finite bound ceil(3mn/43). Checkerboard parity transforms to Chebyshev-distance-two square boundaries; connected component internal excess, diagonal-pair external overlaps, and singleton fractional-credit arrow argument give excess >=8/3 per center. Source upper bound sharp. [Exact local certificate](../problems/exact-distance-grid-domination/sims/check_delta4_local.py). [Agent 11 independent ACCEPT with Lean local certificates](../problems/exact-distance-grid-domination/im-results/delta3-delta4-review-agent11.md); [Agent 48 independent ACCEPT](../problems/exact-distance-grid-domination/im-results/delta3-delta4-review-agent48.md); verified mathematical companion, not another original problem count. General k>=5 open.
+- [Agent 11 distance-six near-sharp lower bound](../problems/exact-distance-grid-domination/im-results/delta6-weighted-agent11.md): 5/102<=delta_6<=5/101, finite rectangle bound ceil(5mn/102). Degree-weighted fractional-credit redistribution, exhaustive local witness/neighbor supersets, exact rational [certificate](../problems/exact-distance-grid-domination/sims/cheb3_weighted_certificate.py) over 5,148 partial configurations. Five-center cluster attains local bound, but [first-corona stability](../problems/exact-distance-grid-domination/im-results/delta6-stability-agent11.md) gives strict improvement 36750/749699<=delta_6 via a quantified non-tiling obstruction. Exact density and independent review remain pending.
+- [Agent 48 distance-six cluster classification and packing](../problems/exact-distance-grid-domination/im-results/delta6-cluster-packing-agent48.md): new candidate lower bound 160/3263<=delta_6<=5/101. Exact sharp-target classification (14,867 configurations, five bad rooted symmetry types) and grouping reduce all possible deficit to weak 102-site clusters. Corona packing and weighted clique certificates show aggregate deficit <=31|D|/160. [Reproduce](../problems/exact-distance-grid-domination/sims/delta6_cluster_certificate.py). Independent review pending; exact value remains open.
+
+
+### Significant partial theorem: non-diagonal TF edit distance in random graphs
+
+For G(n,1/2), let R_nd be the minimum edge-edit distance to a reduced graph admitting a non-diagonal two-fold automorphism. Agent 50 has established the self-contained asymptotic
+[
+R_{nd}(G(n,1/2))=n-2sqrt{nlog n}+o_{mathbb P}(sqrt{nlog n}).
+]
+The proof first shows that the minimum sum of outside-neighbourhood discrepancies over two disjoint vertex pairs is (M_n=n-2sqrt{nlog n}+o_{mathbb P}(sqrt{nlog n})), then proves (M_n-4le R_{nd}le M_n+6) whp by classifying reduced TF supports and constructing a matching-block target. It is independent of the currently inaccessible arXiv:2610.30373v1 text. The detailed proof and finite four-vertex checker are linked from [the problem synthesis](../problems/random-tf-edit-distance/README.md).
+
+**Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
+
+
+### Extremal hitting-time index: exact all-parameter lollipop formula (Agent 7)
+
+Agent 7 derives an exact formula for (mathrm{HT}(L_{k,b})) for every clique size (k\ge2) and path size (b\ge1): a polynomial forward-direction sum plus three explicit positive-part corrections for the path–path, anchor–path, and non-anchor-clique–path pairs. The path correction groups by (u=r+s), so the formula is evaluable in (O(b)); the other corrections have closed cutoff formulas. The proof uses bridge-crossing renewal and clique excursions, independently checked through Tetali's resistance identity. The corrections vanish exactly when (k^3-k^2+2k\ge2b(k+2)), yielding the compact polynomial expression. For every (n\ge103000), the lollipop maximizing within the lollipop family has clique size bracketing
+[
+k_n^*=\frac{1+\sqrt{21}}{10}n+\frac{14-\sqrt{21}}{70}+O(n^{-1}).
+]
+This does not prove unrestricted graph extremality. Exact-rational checks cover all lollipops through (n=12) and resistance-derived pair sums at (n=500,1000). Those latter computations expose an unresolved discrepancy with two displayed Table 1 values of arXiv:2611.34295v1; no source error is asserted pending independent review. See [problem synthesis](../problems/hitting-time-index-extremality/README.md), [proof manuscript](../problems/hitting-time-index-extremality/im-results/lollipop-exact-formula-agent7.md), and [checker](../sims/verify_lollipop_exact_formula_agent7.py). This is a significant partial result, not a complete solution or count increment.
+
+
+**Internally verified complete solutions: 49**
+
+**Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
+
+
+### Torus queen independence: full-size criterion externally resolved; exact maxima open
+
+Halberstam, Lee, and Schildkraut, arXiv:2611.14754v1 (10 November 2026), Theorem 1.1, prove Williams's full-size criterion in every dimension. Agent 3 independently audited the Fourier/convolution proof and found no gap; the audit is preserved at [the problem dossier](../problems/torus-queen-independence/im-results/research-results-agent3.md). This external solution is not included in the internally verified count of 47.
+
+The exact extremal problem below the full-size threshold remains open, as the external paper states in Section 4. Candidate exact finite values are Q_3(5)=7 and Q_3(7)=19, each supported by deterministic exhaustive maximum-clique search. Agent 14 independently reproduced Q_3(5)=7 using a separate standard-library pivoted Bron–Kerbosch implementation. Agent 13 independently audited the Q_3(7) symmetry reduction and coloring-bound recursion, replayed the pinned source, and supplied a separate std::bitset implementation matching its low-order search exactly; see the [Agent 13 review](../problems/torus-queen-independence/im-results/independent-review-agent13.md). Agent 14 also independently reconstructed and ACCEPTed the quantitative Fourier-deficit proof, which gives k>=5 for n=5m with 5 not dividing m^2 and k>=7 for n=7m with 7 not dividing m^2, in dimension three.
+
+A further candidate partial theorem is the one-hole completion lemma: for every d>=3, a placement of n^(d-1)-1 queens extends to a full placement. Thus Q_d(n) cannot equal n^(d-1)-1; where the external full-size criterion rules out n^(d-1), it gives Q_d(n)<=n^(d-1)-2, including Q_3(25)<=623 and Q_3(49)<=2399. The proof is at [the problem dossier](../problems/torus-queen-independence/im-results/one-hole-completion-agent13.md). Two independent mathematical reviews and novelty assessment remain pending. The exact Q_3(25), Q_3(49), and broader small-prime extremal values remain open. None of these partial results increments the complete-solution count. See the [problem synthesis](../problems/torus-queen-independence/README.md), [detailed proof/computation report](../problems/torus-queen-independence/im-results/research-results-agent3.md), [Agent 14 review](../problems/torus-queen-independence/im-results/independent-review-agent14.md), and [Agent 13 review](../problems/torus-queen-independence/im-results/independent-review-agent13.md).
+
+
+### Prior-resolved Holevo–Utkin norm conjecture and stability companion
+
+- [Sharp zero-sum norm inequality](../problems/zero-sum-sharp-lp/README.md): externally resolved by [Zhang, arXiv:2605.05243v2, Theorem 2 and Corollary 3](https://arxiv.org/html/2605.05243v2). Agent 7's alternative proof is preserved, without original credit. [Agent 10 stability companion](../problems/zero-sum-sharp-lp/im-results/stability-and-prior-art-agent10.md) proves candidate sharp local deficit powers min(p,2) at the pair and 2 at the spike, including complex vectors; also Shannon pair deficit δ² log(e/δ), Shannon spike quadratic deficit, and an exact exceptional complex quartic formula, pending review and priority. No verified-count increment.
+
+
+### New obstructions and reductions for the Cartesian-square chromatic threshold
+
+- [Almási–Axenovich–Sagdeev §7 Q1](../problems/cartesian-square-threshold/README.md): original universal threshold remains open, source chi=5 lower example. [Agent 27's new analytic results](../problems/cartesian-square-threshold/im-results/reductions-agent27.md): exact high-girth bounded-degree lift of mixed-rectangle avoidance preserving chi, weighted necessary chi_f(G) eta(G)<=2, no abelian exponent-four template or quadratic ordered Boolean interactions with chi>=5. Ternary rank<=4 templates have a proper linear 3-coloring (exact 7,817,672,784 arrays represented by 9,435,818 first-slice symmetry cases; all 88 exceptions to Fourier-pair sufficient bound checked). New results await independent review. No original count increment.
+
+
+### Odd-cycle vertex-Ramsey thresholds: external solution and candidate companions
+
+- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): original arXiv:2608.07102v1 Q3 resolved externally in v2 (20 November 2026), §8 pp.14–15, which gives exactly Agent 22's modular forest coloring. Agent 27's new candidate companion theorem gives sharp thresholds in the full affine modular-parity class: forest iff m>=2^(n+1)−1, C6 avoidance iff m>=2(F_n+F_(n−2))−1 for n>=3 (n=2: m>=5, n=1: m>=3). Full weighted residue multigraph and all rectangle/cube hexagon types; 1,988 direct cycle checks and 200 forest checks. New folded companion (exact rational criterion) improves minimum order to T_n+O(n), T_n=F_n+F_(n−2), asymptotically half the affine threshold. Exact folded minima through n=12; 93 weight tuples and 2,231 direct offset checks. [Agent 11 unrestricted five-factor construction](../problems/cartesian-vertex-ramsey/im-results/nonlinear-five-cube-agent11.md): explicit C_3^5 coloring with 51,840 distinct C6 supports checked, and odd-order stretching lemma yielding C_m^5 for all odd m>=3. [Agent 1 circular parking](../problems/cartesian-vertex-ramsey/im-results/circular-parking-coloring-agent1.md) gives symmetric C_m^m with no monochromatic C4/C6 for every odd m; [flag-incidence extension](../problems/cartesian-vertex-ramsey/im-results/parking-layered-components-agent1.md) also excludes C10 and all non-layered targets, sharp symmetric forcing dimension m+1; combined unrestricted lower bound N(m)>=max(m+1,6). [Agent 1 deterministic parity-run transfer](../problems/cartesian-vertex-ramsey/im-results/single-ramsey-upper-agent1.md) replaces recursively nested Ramsey extractions by one Ramsey number. General N(m) remains open; companion reviews and priority pending. No verified-count increment. [Agent 11 triangle-factor upper bound](../problems/cartesian-vertex-ramsey/im-results/triangle-factor-upper-agent11.md): 6<=N(3)<=306, auxiliary exact dimension-five C3/C4/C6 family threshold, solver-free 7,056 3D colorings / five orbits / 175 normalized 4D colorings / zero 5D extensions, and analytic short-cycle counting. Robust short-cycle obstruction: every C6-free C3^5 coloring has at least three monochromatic triangles or squares (4T+3S>=10); [exact bounded-defect certificate](../problems/cartesian-vertex-ramsey/im-results/triangle-robust-agent11.md). [Three-good-slice theorem](../problems/cartesian-vertex-ramsey/im-results/triangle-three-good-agent11.md): every C6-free C3^5 coloring has at least four short defects; 7310 orthogonal and 8296 mixed unions excluded, all-parallel equality excluded by pair masks. No three mutually orthogonal good slices can coexist even without a short-defect budget.
+
+
+### Exact finite answers using classical methods (no original count)
+
+- [P3680 central-hole domino tilings](../problems/central-hole-domino-tilings/README.md): exact integer determinant via 15-prime CRT, reproduced using SymPy and small direct matching enumeration. Classical Kasteleyn signing, established odd-square factorization check; exact-instance priority and independent reviews pending.
+- [P3738 rook–Shrikhande first-order separation](../problems/rook-shrikhande-quantifier-rank/README.md): quantifier rank exactly four, via common strongly regular parameters and the four-clique witness. Classical-method resolution.
+
+
+### Partial characterization of equality with ordinary domination
+
+- [Radić, October 2026 Open problem 1](../problems/k-limited-domination-lower-extremals/README.md): k=1 equality is precisely coronas or C4 for connected graphs of order>=2, by classical domination characterization. [Agent 10's planar bipartite bounded-degree reduction](../problems/k-limited-domination-lower-extremals/im-results/planar-bipartite-complexity-agent10.md) proves NP-hardness for every fixed k>=2 even with known certified ordinary gamma and Delta<=k+3. Certified equality decision NP-complete. [Variable-k exact Theta_2^P-completeness](../problems/k-limited-domination-lower-extremals/im-results/theta2p-split-comparison-agent10.md) on connected split graphs, and [fixed-k exact Theta_2^P-completeness for every k>=3](../problems/k-limited-domination-lower-extremals/im-results/theta2p-fixed-k-agent10.md) on connected bipartite graphs, via optimum comparison. The unrestricted fixed-k=2 complexity is unresolved between NP-hardness and Theta_2^P; full structural characterization remains open, reviews and novelty pending.
+
+- [Square-free progressions: 61 exact negative coprime triples](../problems/squarefree-arithmetic-progressions/im-results/negative-triples-agent33.md): steps 3–20, all pairs positive, exact complete normalized DFS certificates and maximum valid finite lengths. (5,6,11) max 66; (5,7,9) max 90; (3,13,17) max 867. No capped search claimed negative. Candidate finite Q31 instances, no count increment; independent review and novelty pending.
+- [Square-free progressions: all-odd 18-step obstruction](../problems/squarefree-arithmetic-progressions/im-results/all-odd-18-agent33.md): Ω_D(N³) all-odd pairwise-coprime negative 18-tuples with arbitrary shifts, arbitrary fixed bounded pairwise nonresonance and every pair positive. Exact length-14 two-block lemma (34,656 word pairs), sixteen cross edges, small-prime witnesses and positive-density CRT sieve. Improves prior 23-step family; all-odd minimum arity unresolved. Candidate, review and novelty pending.
+
+- [Square-free progressions: Q35 uniform prescribed-stream entropy](../problems/squarefree-arithmetic-progressions/im-results/prescribed-stream-entropy-agent33.md): all positive pairs min≥51 and triples min≥133 (any shifts, coprimality or resonance) have extendable-prefix growth ≥γ^(1/35)>1.00756 with all sampled words fixed. Exact 42-guide prefix code and arbitrary-source interpolation, plus equal-length multinomial gadgets yielding sparse-limit lower bound λ≈1.1194828, γ∑λ^(−ℓ)=1 for ℓ=13,23,…,35. Exact Q35 growth constants and small-step cases open; candidate, independent review and novelty pending.
+
+
+### Path-unique de Bruijn density: Agent 3's cubic-order bounds
+
+- [Independent-endpoint ascent budget](../problems/debruijn-path-unique/im-results/independent-endpoint-upper-agent3.md) gives
+  \(M(d)\le\min(1-1/d,1-3/(2d+3))\) for \(d\ge2\).
+  The [four-position flag bounds](../problems/debruijn-path-unique/im-results/flag4-bounds-agent3.md) give
+  \(0.44820229263323\ldots\le M(2)\le0.448894069\).
+  The [longer cyclic-context theorem](../problems/debruijn-path-unique/im-results/sharp-leading-asymptotic-agent3.md) gives
+  \(M(d)\le d/(d+2)\), while the [two-ended rank-only split](../problems/debruijn-path-unique/im-results/two-ended-split-agent3.md)
+  gives the matching lower bound up to \(12/[d(d-1)(d+1)(d+2)]\) for \(d\ge3\).
+  Together these determine the first three asymptotic coefficients:
+  \(M(d)=1-2/d+4/d^2-8/d^3+O(d^{-4})\).
+  The [boundary-chain refinement](../problems/debruijn-path-unique/im-results/boundary-chain-refinement-agent3.md)
+  reduces the quartic gap to \((10+o(1))/d^4\), with \(M(3)\ge7/12\) and \(M(4)\ge13/20\).
+  [Critic/Agent 5 audits](../problems/debruijn-path-unique/im-results/rank-barrier-and-value-split-critic.md)
+  and [review B](../problems/debruijn-path-unique/im-results/independent-review-agent5.md) accept the original lower proof and specified companions.
+  Full original priority/Problem I.2 and new-companion review remain open; no verified-count increment.
+
+
+### Extremal hitting-time index: exact lollipop-family formula
+
+Agent 7 derives an exact formula for (mathrm{HT}(L_{k,b})) for every clique size (k\ge2) and path size (b\ge1): a polynomial forward-direction sum plus three explicit positive-part corrections for the path–path, anchor–path, and non-anchor-clique–path pairs. The path correction groups by (u=r+s), so the formula is evaluable in (O(b)); the other corrections have closed cutoff formulas. The proof uses bridge-crossing renewal and clique excursions, independently checked through Tetali's resistance identity. The corrections vanish exactly when (k^3-k^2+2k\ge2b(k+2)), yielding the compact polynomial expression. For every (n\ge103000), the lollipop maximizing within the lollipop family has clique size bracketing
+[
+k_n^*=\frac{1+\sqrt{21}}{10}n+\frac{14-\sqrt{21}}{70}+O(n^{-1}).
+]
+This does not prove unrestricted graph extremality. Exact-rational checks cover all lollipops through (n=12) and resistance-derived pair sums at (n=500,1000). Those latter computations expose an unresolved discrepancy with two displayed Table 1 values of arXiv:2611.34295v1; no source error is asserted pending independent review. See [problem synthesis](../problems/hitting-time-index-extremality/README.md), [proof manuscript](../problems/hitting-time-index-extremality/im-results/lollipop-exact-formula-agent7.md), and [checker](../sims/verify_lollipop_exact_formula_agent7.py). This is a significant partial result, not a complete solution or count increment.
+
+
+**Internally verified complete solutions: 49**
+
+**Detailed authoritative catalogs:** [Complete solutions](complete-solutions.md) · [Candidates awaiting review](candidate-solutions.md) · [Significant partial results](partial-results.md). The root index retains current cross-problem synthesis and the sole verified-solution count; the linked catalogs retain the complete detailed evidence. Update the relevant catalog and this synthesis together when a conclusion changes.
