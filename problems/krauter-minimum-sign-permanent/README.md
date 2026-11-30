@@ -1,6 +1,6 @@
 # Kräuter's minimum positive permanent of sign matrices
 
-**Status:** candidate exact resolution of five consecutive previously open orders, n=33–37. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
+**Status:** candidate exact resolution of six consecutive previously open orders, n=33–38. The all-order conjecture remains open. Independent identity reviews and comprehensive prior-art check pending.
 
 ## Statement and prior evidence
 
@@ -10,11 +10,11 @@ $$d_n=2^{n-\lfloor\log_2(n+1)\rfloor}.$$
 
 The equivalent least nonzero absolute permanent statement follows by negating one row. Kräuter and Seifter (Israel J. Math. 45 (1983), 53–62) proved the universal divisibility by d_n, so an attaining matrix suffices. Wanless (2005), §3, provides explicit constructions through n=20. Lavi's current Minc's list entry reports explicit attainment through n=32 and identifies 33 as the first open order. Ingram and Razborov (2026) treat the all-order question as open.
 
-## New results: orders 33–37
+## New results: orders 33–38
 
 The initial matrix [order33.txt](resources/order33.txt) has entries −1/+1 (encoded '-' and '+'), 33 rows, and 33 columns. Its first 30 rows are fifteen identical pairs; the last three rows are singletons. Its permanent is exactly −268435456 = −2^28. Negating any one row provides positive permanent 2^28. Since d_33=2^(33−floor(log_2 34))=2^28, this proves the conjecture at n=33.
 
-All five matrices attain the universal lower bound, with negative signs as stored (negate one row for positive attainment).
+All six matrices attain the universal lower bound (negate one row for positive attainment whenever the stored sign is negative).
 
 | Order | Exact permanent | Matrix | Grouped Ryser terms |
 |---:|---:|---|---:|
@@ -23,8 +23,9 @@ All five matrices attain the universal lower bound, with negative signs as store
 | 35 | −2^30 | [order35.txt](resources/order35.txt) | 459,165,024 |
 | 36 | −2^31 | [order36.txt](resources/order36.txt) | 918,330,048 |
 | 37 | −2^32 | [order37.txt](resources/order37.txt) | 1,836,660,096 |
+| 38 | +2^33 | [order38.txt](resources/order38.txt) | 3,673,320,192 |
 
-The generalized verifier [verify.cpp](sims/verify.cpp) uses 192-bit residues; for n≤45, n!<2^191, so exact signed recovery follows by the same argument as for order 33. Each witness above has 15 duplicated row pairs and n−30 singletons. Orders 34–36 were checked in one run; order 37 was checked in four disjoint base-3 intervals and the residues added modulo 2^192.
+The generalized verifier [verify.cpp](sims/verify.cpp) uses 192-bit residues; for n≤45, n!<2^191, so exact signed recovery follows by the same argument as for order 33. Each witness above has 15 duplicated row pairs and n−30 singletons. Orders 34–36 were checked in one run; order 37 was checked in four disjoint base-3 intervals and the residues added modulo 2^192. Order 38 was verified independently of the cofactor search by the direct [grouped Glynn checker](sims/verifyglynn.cpp), using 256-bit residues in eight disjoint intervals (1,836,660,096 Glynn groups).
 
 ### Exact evaluation certificate
 
@@ -51,6 +52,14 @@ residue high=18446744073709551615 low=18446744073441116160
 EXACT permanent -268435456
 ~~~
 Elapsed computation approximately 1.4 seconds on four vCPUs. The checker has no random input or external dependencies.
+
+### Direct grouped Glynn certificate
+
+Expanding the products and summing over independent row signs gives
+$2^{n-1}\operatorname{per}(A)=\sum_{\epsilon_i\in\{-1,1\},\epsilon_{30}=1}(\prod_i\epsilon_i)\prod_j\sum_i\epsilon_i A_{ij},$
+using zero-based indexing and fixing the sign of the first singleton. Indeed each row must occur an odd number of times in a surviving monomial except the fixed row; since there are exactly n factors, the fixed row must also occur once. Identical paired rows collapse to ternary choices t=-1,0,1 with respective signed multiplicities 1,-2,1. If n is even, all column sums are even, so dividing each sum by two and multiplying the entire weighted sum by two gives the permanent itself. If n is odd, the checker computes the numerator displayed above. For n≤45, n!·2^(n−1)<2^255, so the signed residue modulo 2^256 determines the integer exactly.
+
+Compile with `g++ -O3 -fopenmp -std=c++17 -DORDER=38 -DPAIRS=15 sims/verifyglynn.cpp -o /tmp/vg38`. Running `OMP_NUM_THREADS=4 /tmp/vg38 resources/order38.txt` gives the exact target. Optional integer arguments lo hi restrict the ternary index to [lo,hi), all singleton masks included. The limbs are printed highest first; sum the interval residues modulo 2^256 before signed recovery. Intervals must partition [0,3^15).
 
 ### Discovery algorithm
 
@@ -80,7 +89,7 @@ More generally, put $m_*=\max\{m\le n:s_2(m)=h\}$. If there are K disjoint ident
 
 ## Next step
 
-The consecutive new certificate frontier is n=37. Extend from n=38 using a 15-pair base and additional singleton rows. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
+The consecutive new certificate frontier is n=38. Extend from n=39 using a 15-pair base and additional singleton rows. For the all-order conjecture, an inductive construction or analytical family is still needed. A permanent equal to the lower bound proves the corresponding finite case, not the universal statement.
 
 ## Sources (accessed 2026-11-30)
 
