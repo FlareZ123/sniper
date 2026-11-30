@@ -12,5 +12,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Active | Provisional bounds 71–73; upper construction #6; projection-lift lower-bound reduction (#7 completed), follow-on solver needed. |
 | [Ternary nontrivial abelian-square avoidance](ternary-abelian-square-avoidance/README.md) | Active, exploratory | Infinite construction or template obstruction (#8). |
 | [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Uniform length-five theorem for mixed K4, K3,3 and prism bridge trees; full connected conjecture unresolved; review #14 and two-port extension #20. |
+| [Kneser graph gonality threshold](kneser-gonality/README.md) | Active, candidate partial theorem | Linear sufficient threshold n>=5k via uniform connected eggs, set pairs and spectral cuts; exact optimum open; independent review and novelty pending. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).

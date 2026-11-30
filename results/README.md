@@ -16,4 +16,6 @@ None internally verified.
 - [Fan geodesics and general diameter bound for even-dimensional cyclic polytopes](../problems/cyclic-c10-4-flip-diameter/im-results/general-fan-geodesic-agent50.md): candidate geometric proof of exact distance to every fan, k-t_v(T), and diameter <= 2k-ceil(2(d+1)k/n). This improves the published generic bound 2k; independent reviews and novelty assessment #16–18.
 - [Bounded-length Wormald decomposition for mixed cubic bridge trees](../problems/wormald-connected-linear-forests/results/mixed-bridge-tree-theorem.md): constructive proof for arbitrary mixtures of subdivided K4, K3,3 and triangular-prism terminal blocks, all admissible orders, and path lengths at most five. The abstract seven-class finite-state induction is kernel-checked. Independent review #14; multiport extension #20; full connected conjecture unresolved.
 
+- [Linear threshold for Kneser graph gonality](../problems/kneser-gonality/im-results/linear-threshold-agent46.md): candidate proof of exact scramble number and gonality for all n>=5k, improving the published quadratic sufficient bound. Optimal threshold remains open; independent review and novelty assessment pending.
+
 See [portfolio](../problems/README.md) for remaining targets.
