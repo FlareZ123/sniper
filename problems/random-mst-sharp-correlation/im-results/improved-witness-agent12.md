@@ -112,3 +112,6 @@ This slightly improves the 271/200 witness above. The symbolic formula is an exa
 ## Independent forward verification
 
 A second implementation, [`mst_forward_check_agent12.py`](../sims/mst_forward_check_agent12.py), propagates exact probability mass forward on partition/accepted-edge-flag states rather than using the backward conditional recursion above. It independently reproduces the exact (A), (J), and marked-edge ratio for multiplicities 338737/250000, with 756 forward states. The standard-library-only checker passed locally. This is an independent implementation of the same Kruskal process, not an independent persistent-identity mathematical review.
+
+
+The symbolic family ratio has also been independently recomputed by a forward symbolic DP on partition/flag states, in [`mst_forward_symbolic_check_agent12.py`](../sims/mst_forward_symbolic_check_agent12.py). This uses a different dynamic-programming direction and recovers the same factored (N(x)/Q(x)^2) expression exactly over (mathbb Q(x)), with 756 states. The SymPy checker passed locally.
