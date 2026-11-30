@@ -9,6 +9,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Quaternary Legendre pairs](quaternary-legendre-pairs/README.md) | Active | Open length targets 70 and 76; seek explicit sequences, avoiding already exhausted restricted classes (#4–5). |
 | [Ternary radius-one covering K_3(6,1)](ternary-covering-6-1/README.md) | Active | Provisional bounds 71–73; separate upper/lower investigations (#6–7). |
 | [Ternary nontrivial abelian-square avoidance](ternary-abelian-square-avoidance/README.md) | Active, exploratory | Infinite construction or template obstruction (#8). |
-| [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Uniform proof for subdivided-K4 bridge trees, with path length at most five; review and extension #14–15. |
+| [Connected Wormald linear forests](wormald-connected-linear-forests/README.md) | Active | Uniform length-five theorem for mixed K4, K3,3 and prism bridge trees; full connected conjecture unresolved; review #14–15. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
