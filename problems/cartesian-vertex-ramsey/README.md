@@ -8,7 +8,7 @@ Almási, Axenovich and Sagdeev, [Vertex-Ramsey theorems for Cartesian powers of 
 
 **Theorem A (stronger negative answer).** For every n>=1 and every odd m>=2^(n+1)-1, the Cartesian graph C_m^n admits a two-coloring whose monochromatic components are forests. In particular there is no uniform dimension forcing C_6, or any other fixed graph containing a cycle.
 
-**Theorem B (sharper six-cycle threshold).** Let F_1=F_2=1 be the Fibonacci numbers. For every n>=2 and odd m>=4F_(n+1)-1 with m>=7, C_m^n admits a two-coloring avoiding monochromatic C_6. For n=1 take m=7. The exact criterion for a broad class of weighted parity colorings is given below.
+**Theorem B (original six-cycle threshold; sharpened below).** Let F_1=F_2=1 be the Fibonacci numbers. For every n>=2 and odd m>=4F_(n+1)-1 with m>=7, C_m^n admits a two-coloring avoiding monochromatic C_6. For n=1 take m=7. The exact criterion for a broad class of weighted parity colorings is given below.
 
 ## Proof of Theorem A
 
@@ -35,6 +35,18 @@ Necessity of a+c>b follows because 0<t<=a+c-b; necessity of a<b+c follows from a
 Conversely, if the three strict triangle inequalities hold, each of 0,a-b,c-b is strictly smaller than each of a,c,a+c-b, so the displayed interval contains its positive integer upper endpoint U. Let g=gcd(m,a_1,...,a_n). All three quantities defining U are multiples of g, hence so is U. The initial residue m-U is realizable by some torus vertex because the image of the weighted-sum homomorphism is precisely the subgroup of multiples of g. Perform the six coordinate steps specified above. The wrapping inequalities hold, so all six vertices have the same color. The six offsets, in the three named coordinates, are (0,0,0),(1,0,0),(1,-1,0),(1,-1,1),(0,-1,1),(0,0,1); they are distinct modulo m and the next step returns to the origin. This is a monochromatic six-cycle.
 
 Now choose a_1=1, a_2=3 and a_i=a_(i-1)+a_(i-2)+1 for i>=3, giving a_i=2F_(i+1)-1. The weights are positive odd and strictly increasing. In any triple of distinct indices i<j<k, a_i+a_j <= a_(k-2)+a_(k-1) < a_k. Thus no strict triangle occurs. The assumed m>=4F_(n+1)-1 gives m>2a_n. The criterion proves Theorem B. This Fibonacci bound is sharper than the forest construction for excluding C_6 alone.
+
+## Director refinement: sharp threshold within this coloring class
+
+Theorem B can be sharpened by starting with **two equal unit weights**, rather than requiring strict increase from the first coordinate. For every n>=2 and odd m>=7, a weighted parity coloring with positive odd weights a_i<m/2 avoids a monochromatic C_6 if and only if there is a choice of such weights with
+
+    m >= 4 F_n - 1.
+
+More precisely, after sorting any admissible weights as b_1<=...<=b_n, the strict-triangle criterion above is equivalent to b_j>=b_(j-1)+b_(j-2)+1 for j=3,...,n. Indeed a sorted triple fails the strict triangle test exactly when its largest entry is at least the sum of the two smaller entries. For positive odd entries that sum is even, so the smallest permitted odd largest entry is the sum plus one. Necessity follows by taking each consecutive triple; sufficiency follows because the two immediately preceding entries dominate the sum of any two earlier entries.
+
+Since b_1,b_2>=1, induction gives b_j>=2F_j-1. Equality is attained simultaneously by b_1=b_2=1 and the recurrence b_j=b_(j-1)+b_(j-2)+1; the Fibonacci recurrence verifies the closed form. This sequence is positive, odd and nondecreasing. The strict bound b_n<m/2 for odd m is exactly m>=4F_n-1. Thus the sufficient and necessary threshold in this class is max(7,4F_n-1), with the restriction m>=7 inherited from the six-step nonwinding proof. For n=1 the original m=7 example suffices.
+
+This improves the earlier 4F_(n+1)-1 construction by a factor tending to the golden ratio, and gives the exact maximum dimension of a C_6-free coloring in this particular positive-odd, less-than-half-modulus class: the largest n>=2 with F_n<=(m+1)/4, for every odd m>=7. Repeated weights are allowed in the original triangle criterion; the first two equal weights create no forbidden triple by themselves. They do create longer monochromatic cycles, so this is not an improvement to the separate forest bound in Theorem A. No optimality is asserted among arbitrary two-colorings or weights outside the stated class. The refinement is an analytic consequence of Agent 22's candidate criterion, and inherits its pending independent review and priority status.
 
 ## Evidence, reproducibility, and outstanding work
 

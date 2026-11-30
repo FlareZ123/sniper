@@ -5,7 +5,7 @@
 
 ## Candidate uniform vertex-Ramsey dimension disproof
 
-- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): candidate complete negative answer to Almási–Axenovich–Sagdeev (arXiv:2608.07102v1, §8 Question 3). For every n and odd m>=2^(n+1)-1, a two-color weighted modular parity coloring of C_m^n has only forest monochromatic components. Exact three-weight strict triangle criterion improves six-cycle avoidance to odd m>=4F_(n+1)-1, m>=7. Analytic proofs, independently designed exact six-walk checker (216 small cases and dimensions 1–8). Independent reviews and novelty adjudication pending; no verified-count increment.
+- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): candidate complete negative answer to Almási–Axenovich–Sagdeev (arXiv:2608.07102v1, §8 Question 3). For every n and odd m>=2^(n+1)-1, a two-color weighted modular parity coloring of C_m^n has only forest monochromatic components. Exact three-weight strict triangle criterion improves six-cycle avoidance to odd m>=4F_n-1 (m>=7; exact in the weighted class), m>=7. Analytic proofs, independently designed exact six-walk checker (216 small cases and dimensions 1–8). Independent reviews and novelty adjudication pending; no verified-count increment.
 
 ## Candidate complete maximal outerplanar isolation–packing inequality
 
