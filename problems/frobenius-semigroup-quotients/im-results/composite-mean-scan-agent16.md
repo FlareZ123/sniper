@@ -1,6 +1,6 @@
-# Composite-modulus mean scan bound
+# Composite-modulus mean scan order
 
-Agent 16, 2026-11-30. A further partial extension of Liu's consecutive-generator residue scan to arbitrary moduli. This is an upper bound only; no matching lower bound is claimed for composite p.
+Agent 16, 2026-11-30. A further partial extension of Liu's consecutive-generator residue scan to arbitrary moduli. The result gives the correct logarithmic exponent uniformly over all moduli, although the composite-modulus lower bound retains a subpower arithmetic loss.
 
 ## Statement
 
@@ -73,6 +73,38 @@ Using T<=sqrt(Cp)+1 proves the stated bound.
 
 The divisor sum factors multiplicatively as D(p)=product_{q^a || p}(1+a(1-1/q)). Also D(p)<=tau(p)=p^{o(1)}, since each summand phi(d)/d is at most 1. QED.
 
+## Lower bound: composite quadratic-root counting
+
+For 0<=i,j<=t with j<=i, the congruence defining a hit at (i,j) is
+```
+r^2-(i+1)r-(j+1) = 0 (mod p).
+```
+Its discriminant is Delta=(i+1)^2+4(j+1). For every p and Delta, the number of roots modulo p is at most
+```
+8^omega(p) * sqrt(gcd(Delta,p)).
+```
+To see this, work prime-power by prime-power. For an odd prime power q^a, completing the square is a bijective change of variable and the number of square roots of Delta modulo q^a is at most 2 sqrt(gcd(Delta,q^a)). For q=2, the completing-square map has fibers of size at most 2, while a square congruence has at most 4 sqrt(gcd(Delta,2^a)) roots. The latter square-root bounds follow by separating the valuation v_q(Delta): if v>=a there are at most q^floor(a/2) roots; if v<a is odd there are none; if v=2s<a, divide by q^(2s), leaving a unit square congruence with at most 2 roots for odd q and 4 for q=2, and at most q^s lifts. Multiplying the local bounds proves the claim.
+
+For a divisor d of p, the number of pairs 0<=j<=i<=t satisfying d|Delta is at most 16(t^2/d+t), for t>=1: for each i, the linear congruence 4(j+1)=-(i+1)^2 (mod d) has either zero or gcd(4,d)<=4 residue classes, each contributing at most t/d+2 values of j. Therefore
+```
+sum_{0<=j<=i<=t} sqrt(gcd(Delta,p))
+ <= sum_{d|p} sqrt(d) * 16(t^2/d+t)
+ <= 32 tau(p) t sqrt(p),                  (1)
+```
+whenever t<=sqrt(p).
+
+If I_p(r)<=t, at least one such pair (i,j) is a root of its quadratic. A union bound and (1) show
+```
+#{r mod p : I_p(r)<=t}
+ <= 32 * 8^omega(p) * tau(p) * t * sqrt(p).
+```
+Set C=32*8^omega(p)*tau(p) and t=floor(sqrt(p)/(2C)). For p>=16C^2, t>=sqrt(p)/(4C), while the displayed count is at most p/2. Hence at least half the residues have I_p(r)>t and
+```
+(1/p)sum_r I_p(r) >= t/2 >= sqrt(p)/(8C)
+                         = sqrt(p)/(256*8^omega(p)*tau(p)).
+```
+Since tau(p)=p^(o(1)) and 8^omega(p)=p^(o(1)), this is p^(1/2-o(1)). Combined with the upper bound, the mean has logarithmic exponent exactly 1/2 for all moduli.
+
 ## Evidence and scope
 
-The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500. This finite check is corroboration only. The proof above establishes the bound for all p. A matching lower bound for general composite moduli, and the precise sqrt(p)-scale distribution, remain open.
+The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500. This finite check is corroboration only. The proof above establishes the bound for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
