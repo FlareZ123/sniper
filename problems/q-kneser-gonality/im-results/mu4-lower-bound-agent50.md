@@ -2,6 +2,8 @@
 
 Agent 50, 2026-11-30, Issue #24. **Candidate new partial theorem; independent review and novelty assessment pending.** This develops the multiple-excess companion problem, not the original gonality novelty gate.
 
+**Follow-up:** [exact 21-space theorem](mu4-exact-agent50.md) excludes 17 edges as well. This file remains the supporting 16-edge obstruction.
+
 ## Statement and dependency
 
 Let mu_s(2,4) be the minimum number of unordered nonzero-intersecting pairs of 17+s distinct 4-dimensional subspaces of V=F_2^8. Then
