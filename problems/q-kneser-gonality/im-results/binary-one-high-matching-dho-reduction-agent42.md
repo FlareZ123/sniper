@@ -96,6 +96,32 @@ Each (\delta_i) induces a nondegenerate bilinear pairing
 ]
 For fixed (i), the labels (j\ne i) run bijectively through the nonzero vectors (y_{ij}\in E_i), and also through the nonzero vectors (\lambda_{ij}\in S_i^\perp). Thus the matching identifies the nonzero points of the first DHO with the nonzero points of the second, component by component, in such a way that the paired points are orthogonal under the corresponding nondegenerate pairing.
 
+The common labels in fact define a global set bijection
+[
+\Phi:Q\setminus E_0\longrightarrow D^*\setminus S_0^\perp,
+\qquad
+\Phi(y)=\lambda_{ij}
+]
+where (i,j) are the unique two low indices with (y\in E_i\cap E_j). This is well-defined and bijective: the same pair (i,j) is recovered from the unique two components (S_i^\perp,S_j^\perp) containing (\lambda_{ij}). Moreover,
+[
+\Phi(E_i\setminus\{0\})=S_i^\perp\setminus\{0\}
+\]
+for every low (i). Thus the two split DHOs are identified by a global *set* bijection on their complements, although no linearity of (\Phi) has been proved. Equation (3) becomes
+[
+\Phi(y)(\delta_i(y))=0
+\quad(y\in E_i\setminus\{0\}).
+]
+
+There is also a canonical edge bit. Choose any linear section (s_i:E_i\to U_i) of the quotient map, and for (y=y_{ij}\ne0) put
+[
+c_i(y)=\lambda_{ij}(s_i(y))\in\mathbb F_2.
+]
+This does not depend on the chosen section, since (\lambda_{ij}) annihilates (S_i). It is also unchanged if (U_i) is replaced by (V_i), by (3). The two affine endpoint cosets from pair (i) have the same image in (D/(S_i+S_j)\cong\mathbb F_2), and the corresponding common image for pair (j) is the other element. Hence
+[
+c_i(y_{ij})+c_j(y_{ij})=1.
+]
+So the matching determines a tournament orientation of the complete graph on the low-pair labels, with the orientation bit constrained by the local DHO pairings. This edge-bit structure may be useful in a covering or cohomological formulation.
+
 This is a strong additional structure beyond the two DHO partitions alone. It is the natural target for a DHO-cover or doubly-dual-hyperoval argument.
 
 ## 4. The corresponding restriction for (q=3)
