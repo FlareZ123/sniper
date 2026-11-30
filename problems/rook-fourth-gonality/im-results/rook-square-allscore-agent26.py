@@ -220,9 +220,14 @@ def main():
   d,e,*a=map(int,line.split());a=tuple(a)
   assert len(a)<n and all(x>=0 for x in a) and sum(U(x) for x in a)==B(d)+e
   if sum(x<n for x in a)!=1:
-   special.append((d,e,a));assert n-len(a)==1
+   special.append((d,e,a))
+   if n-len(a)>1:
+    # A nonnegative run can end only at a residual x with x-n<=max(negative).
+    # If at most one such row exists for every negative completion, there is
+    # still exactly one run. Enumerating all small endpoints is conservative.
+    assert all(sum(x-n<=max(neg) for x in a)==1 for neg in negative_multisets(a,d)),(d,e,a)
   multisets[a,e].append(d);count+=1;ds.add(d);maxe=max(maxe,e)
- print('profiles',count,'degrees',len(ds),'active types',len(multisets),'max excess',maxe,'special',special,flush=True)
+ print('profiles',count,'degrees',len(ds),'active types',len(multisets),'max excess',maxe,'special count',len(special),'special examples',special[:5],flush=True)
  orders=set()
  for a,e in multisets:
   for p in run_orders(a):orders.add((p,e))
