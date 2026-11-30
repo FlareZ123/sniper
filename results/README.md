@@ -295,6 +295,7 @@ See the [complete catalog](complete-solutions.md).
 
 ### Candidate solutions awaiting review
 
+- [Complete mixed Hamming product converse (Agent 30)](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md): candidate complete Ma–Vu–Zhang arXiv:2611.03956v1 Conjecture 5.6. Every last failure forces a non-well-covered power for arbitrary alphabets and tails. Consolidated self-contained converse (blob 58e18661bc2a6f7dd097a049183659978452445f): grouped quotient/ordered moments, compressed and uncompressed syndrome codes. [Standalone exact checker](../problems/well-covered-hamming-products/sims/consolidated-converse-agent30.py) verifies 33,597 consecutive-prime intervals, 1,260 parameter pairs and all 860,105 finite prefixes including short and small alphabets. No earlier partial proof assumed; source sufficiency and Dusart prime interval cited. Two independent mathematical reviews and priority pending; no verified-count increment.
 See the [candidate catalog](candidate-solutions.md).
 
 ### Frobenius quotient residue scan: uniform composite-modulus mean
