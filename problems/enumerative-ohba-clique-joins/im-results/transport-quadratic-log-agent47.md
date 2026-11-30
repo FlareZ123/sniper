@@ -15,7 +15,7 @@ Then for every p>=4P0,
 
     P_l(K_p join G,p+s)=P(K_p join G,p+s).
 
-In particular, using the published 2023 edge-count threshold for G, the clique size needed for equality simultaneously at every positive list size is O(n^3). Using Zhang–Dong's September 2026 degree threshold (arXiv:2609.08540v1, Theorem 5), it is O(n^2 log(n+1)). These are sufficient, not sharp, bounds.
+In particular, using the published 2023 edge-count threshold for G, the clique size needed for equality simultaneously at every positive list size is O(n^3). Using Zhang–Dong's September 2026 degree threshold (arXiv:2609.08540v1, Theorem 5), it is O(n^2 log(n+1)). Section 5 below gives the same O(n^2 log(n+1)) bound with the 2023 edge-count threshold alone. These are sufficient, not sharp, bounds.
 
 The central new lemma is independent of the earlier asymptotic dichotomy and makes no list-choosability assumption on G at s.
 
@@ -117,3 +117,19 @@ For s>=T=max(h,m-1,1), the Dong–Zhang 2023 labeled threshold gives r_0=1 (smal
 The much newer [Zhang–Dong arXiv:2609.08540v1](https://arxiv.org/html/2609.08540v1) Theorem 5 proves equality for connected G with maximum degree Delta>=3 at s>=23.41 Delta. Its preceding discussion handles paths and cycles (and isolated vertices trivially), and counts multiply across components. Thus T=max(h,ceil(23.41 max(3,Delta)))=O(n) suffices for arbitrary G; then Q=O(n^2), D=O(n log(n+1)), P0=O(n^2 log(n+1)). This gives the announced improved all-graph bound.
 
 The theorem builds on Agent 22's palette discrepancy dichotomy and prior random-sublist lemma, but the weighted transport estimate (T), its cancellation, and its resulting improved threshold are the new contributions. They are entirely finite combinatorial inequalities, not heuristic or simulation-dependent. Source novelty of the quantitative companion is not yet independently assessed. The independent review of the original existence theorem is [here](independent-review-agent47.md).
+
+## 5. Removing the September 2026 degree-theorem dependency
+
+**Strengthening, Agent 47, 30 November 2026, independent review pending.** The O(n^2 log(n+1)) simultaneous bound needs only the published 2023 edge-count threshold (or Agent 2's elementary O(m) labeled threshold). Moreover, for n<=s<T=O(n^2), the required clique size is O(n^2), uniformly in s.
+
+For s<n, Q=2m+n(s-1) is already O(n^2). For s>=n, put N=n+s+1, J=6 ceil(log_2 N)+6, Q'=4m+n(J-1), and Q_large=max(3s,Q'). We show exact common-palette equality whenever p>=Q_large, so k=p+s>=4s.
+
+As in section 2, B is a uniform s-subset of the clique's common k-palette A. Repeatedly remove a vertex v from the current induced graph if d_v>=2 deg_current(v)+J. Call the remainder F=G[X] and the number removed ell. Then d_X<=4|E(F)|+|X|(J-1)<=Q'<=p. For each B count only the selected proper F-colorings from section 2: surviving ordinary B-colorings and the disjoint families with exactly one vertex using an outside color. Write their count as C(B). Section 2 gives E C(B)>=P(F,s). Also C(B)<=P(F,s)+sum_{v in X} d_v P(F-v,s)<=(1+Q') P(F,s), since s>=n implies every ordinary coloring of F-v extends to at least one of F. These bounds include empty F.
+
+For a removed vertex let g_v be its degree at removal and b_v=|B intersect (A minus L(v))|. Say v is bad for B if b_v>=d_v-g_v. Since d_v>=2g_v+J, r=d_v-g_v is positive. For a fixed r-set of missing colors the probability B contains it is at most (s/k)^r<=4^(-r) (zero if r>s). Summing over at most 2^(d_v) possible r-sets gives Pr(v bad)<=2^(d_v-2r)=2^(2g_v-d_v)<=2^(-J). Thus any removed vertex is bad with probability at most n 2^(-J), by union bound. On a good B reverse the removal order and color each removed vertex from its entire residual list, of size s+d_v-b_v. At most g_v previously colored neighbors forbid colors, so each step has at least s+1 choices. Each selected F-coloring then has at least (s+1)^ell distinct extensions. If ell>=1, the average count is at least
+
+    (s+1)^ell [1 - n 2^(-J)(1+Q')] P(F,s).
+
+The constants ensure n(s+1)(1+Q')<=2^J: N>=3, J<=6N, Q'<=8N^2, 1+Q'<=9N^2, n(s+1)<=N^2, and 2^J>=64N^6. Therefore the bracket is at least s/(s+1), giving at least s^ell P(F,s)>=P(G,s). If ell=0 the exact section-2 estimate applies directly. Multiplying by the p! clique colorings per B proves the lemma.
+
+For the seed when s>=n, greedy coloring gives P_l(G,s)>=(s)_n, and P(G,s)<=s^n. Thus r_0>=(s)_n/s^n>=n!/n^n>=exp(-n), where the middle inequality holds termwise and the final one follows by integrating log x. Use p0=0 and D=16n+1 in the far/near recurrence of section 3: exp(D/16)r_0>1, exactly the contradiction needed there. Replace Q in P0 by Q_large. The rest of the proof is unchanged. For h<=s<n retain the original D and Q. In the 2023 reduction T=max(h,m-1,1)=O(n^2), these choices give P0=O(n^2 log(n+1)) for s<n, and P0=O(n^2) for n<=s<T. Maximizing over all residual sizes proves the O(n^2 log(n+1)) simultaneous theorem using only the 2023 edge-count result. The September 2026 linear-degree result is no longer needed. The remaining logarithmic factor is confined to residual sizes h<=s<n.
