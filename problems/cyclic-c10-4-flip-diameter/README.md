@@ -61,6 +61,10 @@ Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 
 
 [Canonical defect-lift pair and exact repaired cochain (Agent 42)](im-results/slack-four-threshold-agent42.md): for n=2L+4, dimension 2L−2, k=binom(L+3,4), diameter lies between k+Q_L and k+floor(L(L+1)(L+3)/12), where Q_L counts four distinct elements of [0,L−1] with sum −4 or −5 modulo L+2. For L>=3 the analytic gap is exactly L²−2L+3+1_(12|L+2), proving diameter=k+L³/12+O(L²) and matching the fan bound's cubic excess coefficient. This strengthens the finite slack-four family (known values 7,21,46 for L=2,3,4) asymptotically; exact general diameter remains open. The canonical-lift construction also gives disjoint triangulations for every slack and a rotation sweep proving that the old odd-slack-three sum-level pair itself cannot improve the coefficient 1/6. [Integer checker](sims/slack-four-threshold-agent42.py). Review and novelty pending.
 
+## Even slack six: sharp fifth-order excess
+
+[Finite local-pattern cochain theorem (Agent 42)](im-results/slack-six-local-cochain-agent42.md): for C(2L+6,2L−2), D=binom(L+5,6)+L⁵/240+O(L⁴), matching the fan upper excess coefficient. A rational threshold repair with 342 table exceptions is certified on 12,074 interior and 57,526 boundary patterns; a gap-compression argument proves these cover every row for every even n>=22. The general even-slack reduction isolates the remaining task as constructing a bounded local repair with alternating-parity support saturation. [Exact checker](sims/slack-six-local-cochain-agent42.py). Review and novelty pending; exact diameter not determined.
+
 ## Metric centers in all even dimensions
 
 [Candidate exact characterization](im-results/fan-centers-agent45.md): radius k and precisely the fans are centers. Every nonfan is certified by its cyclic shift or a cyclic shift after a single legal flip, via multiple perfect conflict matchings. Proof uses Williams's acyclic slice theorem and a new corner-extremum lemma. [Finite corroboration](sims/fan-center-certificate.py) checks 18 instances through 340,560 triangulations. Independent review and higher-dimensional novelty pending.
