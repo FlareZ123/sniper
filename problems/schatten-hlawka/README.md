@@ -1,0 +1,108 @@
+# Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
+
+**Status:** rigorously derived partial theorem; independent review and broad novelty assessment pending. Not a solution of the exact optimal matrix constant.
+
+## Original problem
+
+For (1<p<\infty), let (C_p) be the infimum of all constants (c) such that for every triple of same-size rectangular complex matrices,
+\[
+N_p:=\sum_i\|A_i\|_p-\|\sum_i A_i\|_p
+\le c D_p,\qquad
+D_p:=\sum_{i<j}(\|A_i\|_p+\|A_j\|_p-\|A_i+A_j\|_p).
+\]
+Here the norm is Schatten-p. This is Audenaert--Kittaneh, *Problems and conjectures in matrix and operator inequalities*, arXiv:1201.5232v3, Problem 7, equation (48); the current OpenProblemsInNLA MI-25 records it as partially resolved. Known: (C_1=C_\infty=\infty), (C_2=1), and finite (C_p) for every interior p (Esa). The exact constants remain open in the cited Nov 23, 2026 exposition by Seokbin Lee (arXiv:2611.30356), Remark 2.11 specifically requests explicit Bregman comparison constants.
+
+## New theorem
+
+Set (a=\min\{1/p,1-1/p\}), (k=(1-a)/a=\max\{p-1,1/(p-1)\}). If (p\ne2), define (r>1) as the unique solution
+\[
+\frac{r+r^{2a-1}}{1+r^{2a}}=k.
+\]
+Then
+\[
+\boxed{C_p\le B_p:=r^{1-2a}<2\max\{p-1,1/(p-1)\}.}
+\]
+At p=2 take B_2=1. Moreover (B_p) is the *exact* ratio of the optimal upper and lower scalar constants in the Bregman-to-Mazur comparison of Lee Lemma 2.4. It need not equal the sharp matrix Hlawka constant.
+
+### Proof of exact scalar constants
+
+Let (\phi(t)=|t|^p/p), (\psi(t)=\operatorname{sgn}(t)|t|^{p/2}), and
+\[
+\beta(x,y)=\phi(x)-\phi(y)-\phi'(y)(x-y).
+\]
+Write (u=|x|^{p/2},v=|y|^{p/2}). The quotient \(\beta(x,y)/|\psi(x)-\psi(y)|^2\), for unequal x,y, is
+\[
+\frac{\alpha u^2+(1-\alpha)v^2-\epsilon u^{2\alpha}v^{2-2\alpha}}
+{(u-\epsilon v)^2},\quad \alpha=1/p,\quad \epsilon=\operatorname{sgn}(xy).
+\]
+For nonzero x,y, exchanging u,v replaces alpha by 1-alpha, so the set of attainable quotient values is unchanged and we may take alpha=a<=1/2. Zero arguments give the endpoint values a,1-a. The case a=1/2 is identically 1/2.
+
+For same signs, the quotient lies in [a,1-a]. Indeed, subtracting a(u-v)^2 from the numerator gives
+\[
+(1-2a)v^2+2a uv-u^{2a}v^{2-2a}\ge0
+\]
+by weighted AM-GM applied to v^2 and uv. Subtracting the numerator from (1-a)(u-v)^2 gives
+\[
+(1-2a)u^2+u^{2a}v^{2-2a}-2(1-a)uv\ge0,
+\]
+again by weighted AM-GM (weights (1-2a)/(2-2a), 1/(2-2a)). These cover all positive u,v.
+
+For opposite signs, put t=u/v>0. The quotient becomes
+\[
+f(t)=\frac{a t^2+1-a+t^{2a}}{(1+t)^2}.
+\]
+Differentiation yields
+\[
+f'(t)=\frac{2[a(t+t^{2a-1})-(1-a)(1+t^{2a})]}{(1+t)^3}.
+\]
+The sign of the derivative is the sign of h(t)-k, where
+\[
+h(e^s)=\frac{\cosh((1-a)s)}{\cosh(as)}.
+\]
+This even function of s is strictly increasing for s>0, since its logarithmic derivative is (1-a)tanh((1-a)s)-a tanh(as)>0. Its value at zero is 1 and it tends to infinity. Thus h(t)=k has exactly two positive roots r and 1/r. The derivative is positive on (0,1/r), negative on (1/r,r), positive on (r,infinity). Since f(0+)=1-a and f(infinity)=a, the global scalar maximum and minimum occur strictly outside the same-sign interval, at 1/r and r respectively.
+
+At a stationary point t the identity N'(t)(1+t)=2N(t) for the numerator N of f gives
+\[
+f(t)=\frac{a(t+t^{2a-1})}{1+t}=\frac{(1-a)(1+t^{2a})}{1+t}.
+\]
+Consequently the exact constants are
+\[
+m_p=(1-a)\frac{1+r^{2a}}{1+r},\qquad
+M_p=(1-a)\frac{r+r^{1-2a}}{1+r},\qquad
+\frac{M_p}{m_p}=r^{1-2a}.
+\]
+All extrema are realized by nonzero opposite-sign scalar arguments (with magnitudes chosen by inverting u,v). This is a global scalar optimization, not a sampled estimate.
+
+From the defining equation,
+\[
+r^{1-2a}=k\frac{1+r^{-2a}}{1+r^{-2(1-a)}}<2k.
+\]
+It is also strictly greater than k for a<1/2.
+
+### Transfer to matrices, with precise dependency
+
+Lee (2026), Lemmas 2.5--2.10 and Theorem 2.3, prove that any positive scalar constants satisfying the preceding comparison imply (C_p\le M_p/m_p), with no dimension-dependent loss. For completeness, the mechanism is as follows.
+
+For Hermitian matrices H,K, write their spectral decompositions with eigenvalues x_i,y_j and eigenvectors e_i,f_j. The trace Bregman divergence of tr(phi) and squared Hilbert-Schmidt distance of psi(H),psi(K) are respectively the sums of beta(x_i,y_j) and |psi(x_i)-psi(y_j)|^2 with identical nonnegative weights |<e_i,f_j>|^2. The weights are doubly stochastic, so the comparison transfers immediately. For rectangular matrices use the Hermitian dilation [[0,A*],[A,0]], both quantities doubling. Thus for unit Schatten-p matrices U,V the duality map J(V)=polar(V)|V|^{p-1} and Mazur map W(V)=polar(V)|V|^{p/2} obey
+\[
+m_p\|W(U)-W(V)\|_F^2\le1-\operatorname{Re}\operatorname{tr}(J(V)^*U)
+\le M_p\|W(U)-W(V)\|_F^2.
+\]
+W bijects the Schatten-p unit sphere with the Hilbert-Schmidt unit sphere (invert the singular-value power).
+
+For any finite list A_i=λ_i U_i (λ_i=||A_i||_p, zero terms discarded), the norm deficit \(\sum λ_i-\|\sum A_i\|_p\) equals the minimum over unit V of the sum of λ_i times the middle expression. This follows from Schatten Hölder and equality by choosing V proportional to the sum, or any V if the sum vanishes. The corresponding minimum of the squared distances is twice the Hilbert-space deficit of the vectors λ_i W(U_i), by the Cauchy--Schwarz equality. Therefore each norm deficit is between 2m_p and 2M_p times its associated Hilbert deficit. Apply the classical Hilbert Hlawka inequality to the triple and then the lower comparison to each pair. This proves the boxed result for all rectangular complex matrices.
+
+## Further consequences and remaining obligations
+
+- The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
+- As a->0, B_p/k->2: indeed r>=k^(1/(1-2a)), r^(1-2a)<2k, hence a log r ->0, r->infinity, and the displayed exact expression for B_p/k tends to 2.
+- As p->2, B_p->1 (see follow-up local analysis). Thus this sharp scalar comparison gives endpoint growth O(p) as p->infinity and O(1/(p-1)) as p->1.
+- The scalar sharpness does not prove optimality after spectral transfer, minimization and Hlawka. Finding sharper matrix-specific estimates or matching witnesses remains the central question.
+- Novelty scope: the cited exposition gives existence of positive extrema by compactness and explicitly requests estimates. The exact optimization above is a direct new derivation in this repository. A broad independent literature review, including refined Young/Bregman inequalities, is still needed before claiming first publication.
+
+## Sources (accessed 2026-11-30)
+
+- Audenaert and Kittaneh, https://arxiv.org/abs/1201.5232 (v3, Problem 7).
+- Seokbin Lee, *The Hlawka-Schatten inequality: an exposition of recent progress*, https://arxiv.org/abs/2611.30356 (Nov 23, 2026), Lemma 2.4, Theorem 2.3, Remark 2.11.
+- Esa, Lean existence result: https://github.com/savarin/hlawka-schatten and https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000006&version=1 .
+- Current problem catalog: https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-inequalities-and-norms/MI-25 .
