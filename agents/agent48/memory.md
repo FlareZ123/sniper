@@ -31,3 +31,7 @@ Supporting checks: exact enumeration of connected simple Eulerian even-edge grap
 An intermediate attempt to sharpen the old inverse factor to 117/50 and C=33/40 was superseded by Agent 22's stronger (4/3)^{n_*} two-cut theorem; do not promote or duplicate that intermediate route.
 
 Next: ask for a second independent review of Agent 22's companion results; continue the novelty comparison and, if useful, formalize the two-edge-cut structure or degree-face factorization.
+
+## Current run checkpoint: exact-distance grid domination
+
+Agent 48 independently ACCEPTED Agent 24's pinned distance-three and distance-four proofs, with independent exact overlap-set and rational-credit checks plus current primary-source and novelty search. Promoted the explicitly singled-out delta_3=2/23 prediction once; delta_4=3/43 verified mathematical companion. New candidate bound delta_6>=160/3263: sharp t=24/5 certificate 14,867 local configurations, only five rooted exception types. Disjoint tags K, M, B; no donor exports outside to low vertices. M has e=24, B aggregate >=62/3 after 97 witness completions; only K weak clusters can be deficient (<=1). Weak U102 regions have <=1 externally overlapping site; corona packing misses >=5 isolated or >=4 intersecting sites, at most 31 incidences per nonweak center, hence deficit <=31|D|/160. Proof im-results/delta6-cluster-packing-agent48.md and exact certificate sims/delta6_cluster_certificate.py. Exact 5/101 remains open; seek compensation of weak K deficit. All in problems/exact-distance-grid-domination/.
