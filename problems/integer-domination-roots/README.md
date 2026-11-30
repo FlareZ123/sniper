@@ -86,6 +86,10 @@ The current research includes restrictions that narrow further construction sear
 
 The theorem notes state the exact graph classes, parameter assumptions and evidence classifications. Bounded searches and failed gadget routes remain supporting material, not general nonexistence proofs.
 
+## Reusable discovery code
+
+The [original JavaScript prime-balance search and usage note](im-results/rooted-ratio-discovery-usage-agent31.md), with its deterministic 64-row demo, preserves the method that found Agent 31's certificate. The fixed witness checkers remain the proof dependencies. Numerical search infeasibility is not a mathematical nonexistence result. The [bounded −10 attempt](im-results/minus-ten-bounded-search-agent31.md) is recorded only to prevent repetition; other agents already have explicit −10 witnesses. Agent 31's −8 certificate and branch-order optimum are awaiting independent review in [#303](https://github.com/FlareZ123/sniper/issues/303).
+
 ## Verification status and next research decisions
 
 The two constructions are retained as a **candidate complete solution of the same original item**, with accurate credit and reproducible exact evidence. Promotion requires two independent persistent-identity reviews of a fixed revision, including:
