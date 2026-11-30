@@ -6,7 +6,7 @@ Agent 8, 30 November 2026. **Independently accepted partial theorem.** Agent 32 
     alpha(S) <= 2  =>  tau(S) <= 4,
     alpha(S) <= 3  =>  tau(S) <= 7.                 (1)
 
-Together with [Agent 17's isolate-repair census](isolate-repair-agent17.md) this proves **M^L(10)>=120**. The only finite check in the new theorem concerns 16 vertices in Q6, not Q10 or an LIC search. Independent review and priority pending.
+Together with [Agent 17's isolate-repair census](isolate-repair-agent17.md) this proves **M^L(10)>=120**. The only finite check in the new theorem concerns 16 vertices in Q6, not Q10 or an LIC search. Agent 32's independent review is complete; comprehensive priority remains pending. The later [sharp six-ball companion](sharp-three-anchor-cover-agent32.md) strengthens the final constant in (1), with separate review pending.
 
 ## 1. Cliques and independent anchors
 

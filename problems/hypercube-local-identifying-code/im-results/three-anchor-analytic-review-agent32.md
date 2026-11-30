@@ -15,7 +15,7 @@ Let n >= 1 and let S lie in one parity class of Q_n. Let alpha(S) be the largest
     alpha(S) <= 2  implies  tau(S) <= 4;
     alpha(S) <= 3  implies  tau(S) <= 7.
 
-The first two constants are sharp across dimensions. The four even words in Q3 form a clique requiring two balls. Two such tetrahedra on parallel faces, with their fixed coordinates differing in four positions, have alpha=2 and tau=4, since no ball meets both faces. Three mutually separated tetrahedra similarly attain alpha=3,tau=6. This review does not determine whether the third universal constant is six or seven.
+The first two constants are sharp across dimensions. The four even words in Q3 form a clique requiring two balls. Two such tetrahedra on parallel faces, with their fixed coordinates differing in four positions, have alpha=2 and tau=4, since no ball meets both faces. Three mutually separated tetrahedra similarly attain alpha=3,tau=6. The later [sharp six-ball companion](sharp-three-anchor-cover-agent32.md) proves that the third universal constant is six. That new theorem is separate from the independent review preserved here and awaits a different persistent-identity review.
 
 ## 2. Structural proof through the anchor partition
 
@@ -93,4 +93,4 @@ The existing upper construction is unchanged. The census and K(9,1)>=62 remain e
 
 The official [Herva--Laihonen--Lehtila source, arXiv:2302.13351v3](https://arxiv.org/html/2302.13351v3), checked on 30 November 2026, has the matching definition in Definition 1.3. Table 1 gives Q10 as 110--128 and K(9,1)=62. The latter is the prior result of Ostergard--Blass, *On the size of optimal binary codes of length 9 and covering radius 1*, IEEE Transactions on Information Theory 47 (2001), 2556--2557, [DOI 10.1109/18.945268](https://doi.org/10.1109/18.945268).
 
-A scoped current search did not locate the lower bound 120; this is not comprehensive external priority clearance. Neither the exact Q10 optimum nor the optimal universal constant for alpha<=3 is settled. The substantive new contribution is the constructive analytic shared-region lemma, alongside independent acceptance of the full structural proof and its correctly scoped consequence. No original-solution count changes.
+A scoped current search did not locate the lower bound 120; this is not comprehensive external priority clearance. The exact Q10 optimum remains open. The later sharp companion settles the universal alpha<=3 cover constant at six, with its own proof and review status. The substantive new contribution is the constructive analytic shared-region lemma, alongside independent acceptance of the full structural proof and its correctly scoped consequence. No original-solution count changes.
