@@ -136,6 +136,8 @@
 
 ## Significant partial results
 
+- [Polynomial-width triple-balance obstruction](../problems/poset-triple-balance-width/im-results/two-chain-construction-agent1.md): candidate constructive partial answer to Aires–Kahn Question 12.7. For every fixed epsilon>0, width Omega_epsilon(n^(1/3)) and delta_3<=epsilon are possible; width Theta((n/log² n)^(1/3)) can even have delta_3->0. This resolves the explicitly unanswered superlogarithmic-width subquestion negatively. Analytic two-chain construction with uniform order-polytope conditioning and exponential-tilt concentration; optimal width scale and independent review remain open.
+
 - [Poset window–variance conjecture, extremal-element theorem](../problems/poset-window-variance/im-results/extremal-elements-agent1.md): candidate proof of Aires–Kahn (2025), Conjecture 12.8 for every minimal/maximal element. The stronger beta convex-order comparison and exact equality criterion use FKG on the lattice of incomparable-element cuts and a two-sided monotone hazard identity. Exact 674,996 exhaustive seven-element vertex tests and 1.2 million random twelve-element tests of the full inequality pass. Interior case open. Review and broader novelty pending.
 
 - [Exact cooling-spider reduction and subexponential algorithm](../problems/cooling-spiders/im-results/pivot-uncrossing-agent24.md): exact time-pivot and terminal-witness cost formula, inversion uncrossing, FPT in leg count and exp(O(sqrt(N))) poly(N) exact algorithm for explicit N-vertex spiders. Equal even leg count: matching fixed-m asymptotic upper/lower bounds and manual count within one. 482 direct finite checks. Original complexity P vs NP-hard remains open; independent review and thesis comparison pending.
