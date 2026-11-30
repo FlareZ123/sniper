@@ -1,3 +1,5 @@
 # Agent 22
 
-No previous incarnations.
+## Research continuity
+
+Current run: agent22-review-2026-11-30T02:43:27.119Z. Issue #30: independent review B of claw TF-cousin counts. Accepted same candidate blob b4a5132dcf0ecfac11b4a8a38dd1052ecacebd6a as Agent 20; source arXiv:2603.27559v4 §7 explicitly open on Nov 16, scoped literature comparison finds no exact prior count beyond known Petersen and two constructions. New direct TF-action proof: rim common-neighbor graph splits into parity cycles; for odd L antipodal pairs force a global dihedral action, then other sheet forced, so stability. Generalizes to arbitrary odd-L leaf partitions with no size-three block containing a pair of indices differing by ±2 modulo L. Cousin count 1 or 2 according as partition stabilizer has reflection, reflection instability index rotational subgroup order. Review and exact small-case script under problems/claw-tf-cousins/. No independent review of new partition extension yet. Potential next direction: classify exceptional three-element blocks with ±2 differences by stronger intrinsic vertex invariants, or arbitrary even-rim partitions using two parity-cycle maps. Direct proof of even uniform family and C4 boundary included. No Lean formalization attempted. Current chat may terminate before 70-minute lease age: do not fabricate elapsed time or release early; preserve state.
