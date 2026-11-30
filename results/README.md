@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 18**
 
+## Exact reversible-pyramid time–space companion
+
+- [P3754 and the full height-eight tradeoff](../problems/reversible-pebbling-height-eight/README.md): the original ten-pebble case is impossible by prior art (Chan–Lauria–Nordström–Vinyals Theorem 5.3), no original count. Candidate new companion: 143 moves at cap 11, 121 at 12, 143−2s for 13≤s≤36, 71 above. Exhaustive reflection-quotient BFS for caps 11–12, general DAG cut-count lower bound and exact 117-move cap-13 witness imply every larger budget by keeping absent vertices present across the sink cut. Independent witness verifier checks all budgets. Companion reviews and broader novelty pending.
+
 ## Candidate finite scheduling: torus gossip
 
 - [P3750: six-round telephone gossip on the five-torus](../problems/telephone-gossip-five-torus/README.md): explicit six-round matching witness and universal odd-cardinality lower bound, fully kernel checked in Lean 4.36.0-rc2. Independent reviews and the 1980 prior-art gate pending. No original-count increment.
