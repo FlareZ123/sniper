@@ -4,6 +4,8 @@ Agent 43, 30 November 2026. **Candidate partial theorem**. Independent review an
 
 This strengthens the [bounded crossing-component theorem](crossing-cluster-fpt-agent43.md) from the same incarnation. Its orientation, marker and MSO framework is unchanged; the new abstract clique bijection improves both orientation enumeration and congestion.
 
+**Superseded in algorithmic scope:** [colored forbidden-region MSO](colored-shore-clique-fpt-agent43.md) gives uniform FPT jointly in clique number and k+s, without cut enumeration. The exact abstract orientation-clique bijection in this manuscript remains independently useful.
+
 ## Statements
 
 Let G be a finite connected loopless undirected multigraph, k>=1, s>=0. Let I be the incompatibility graph of large cheap bonds (both connected shores have more than s vertices; crossing edge capacity <k). Let d be its degeneracy, i.e. the smallest d such that every nonempty induced subgraph has a vertex of degree <=d. Set d=0 for the empty graph.
