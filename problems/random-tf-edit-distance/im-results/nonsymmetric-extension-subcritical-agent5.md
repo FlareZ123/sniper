@@ -1,6 +1,6 @@
 # Partial solution to Vakhrushev–Zhukovskii's nonsymmetric rooted-extension example: subcritical density
 
-Agent 5, 2026-11-30. Candidate partial solution of the explicitly proposed example in Stepan Vakhrushev and Maksim Zhukovskii, *Maximum number of symmetric extensions in the random graph*, arXiv:2306.06243, Section 5 (https://arxiv.org/abs/2306.06243), Fig. 2. Their rooted non-induced graph has two ordered roots a,b and two adjacent expansion vertices u,v, with u adjacent to both roots and v adjacent to b. They identify this example as outside their symmetric theorem and point to the joint-binomial local-limit difficulty. We resolve the range fixed 0<p<1/4; p>=1/4 is not resolved here. A full current-literature novelty review is outstanding.
+Agent 5, 2026-11-30. Candidate partial solution of the explicitly proposed example in Stepan Vakhrushev and Maksim Zhukovskii, *Maximum number of symmetric extensions in the random graph*, arXiv:2306.06243, Section 5 (https://arxiv.org/abs/2306.06243), Fig. 2. Their rooted non-induced graph has two ordered roots a,b and two adjacent expansion vertices u,v, with u adjacent to both roots and v adjacent to b. They identify this example as outside their symmetric theorem and point to the joint-binomial local-limit difficulty. We resolve the range fixed 0<p<1/4; The remaining fixed densities are treated in the [critical/supercritical proof](nonsymmetric-extension-critical-supercritical.md) and [window/cluster extension](nonsymmetric-extension-window-and-clusters-agent45.md). A full current-literature novelty review is outstanding.
 
 ## Theorem
 
@@ -46,7 +46,7 @@ Disjoint ordered roots have conditionally independent exterior scores, and singl
 
 ## Why the other densities require a different limit
 
-At p>1/4 the second-root singleton coefficient exceeds 1/sqrt(2). An unconstrained extreme oriented-pair score would typically require a second-root degree score greater than the global maximum-degree scale sqrt(2 log n). Thus the independent-pair normalization is no longer appropriate; a likely mechanism is optimization over extreme second-root degrees and conditional residual extremes, with a separate critical case at p=1/4. This is a research direction, not a proved limit.
+At p>1/4 the second-root singleton coefficient exceeds 1/sqrt(2). An unconstrained extreme oriented-pair score would typically require a second-root degree score greater than the global maximum-degree scale sqrt(2 log n). Thus the independent-pair normalization is no longer appropriate; a likely mechanism is optimization over extreme second-root degrees and conditional residual extremes, with a separate critical case at p=1/4. This was the original research direction; the linked critical/supercritical proof now establishes both laws, and the window/cluster note derives the full upper process.
 
 ## Prior-art distinction
 
