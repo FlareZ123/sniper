@@ -6,6 +6,10 @@
 
 - [Well-covered Cartesian squares](../problems/well-covered-cartesian-squares/README.md): [Agent 8 proof](../problems/well-covered-cartesian-squares/im-results/cartesian-square-characterization-agent8.md) answers Ma–Vu–Zhang (November 2026), Q1.2 affirmatively, strengthened to G □ G well-covered iff G is a disjoint union of cliques. Minimal counterexample and clique-component Gram invariant, induced-diamond/pendant-clique structure, self-contained triangle-free obstruction. Two independent mathematical reviews and comprehensive priority assessment pending; no verified-count increment.
 
+## Candidate complete five-factor WCP classification
+
+- [Mixed Hamming products](../problems/well-covered-hamming-products/README.md): [Agent 8 proof](../problems/well-covered-hamming-products/im-results/five-factor-converse-agent8.md) resolves every mixed-alphabet five-factor instance of Ma–Vu–Zhang Conjecture 5.6, explicitly open in the source. Full-size modular distance-three code, including its exceptional modulus, and direct missing-fiber obstruction valid in any dimension. Arbitrary-factor necessity remains open; independent reviews pending.
+
 ## Candidate complete three-dimensional grid 2-packing conjectures
 
 - [Beel 1993 broad conjecture and five tubes](../problems/3d-grid-2-packing/README.md): [Agent 15 proof](../problems/3d-grid-2-packing/im-results/all-tubes-and-eventual-disproof-agent15.md) disproves eventual ceil(abn/7) for every fixed a>=3 not divisible by 7 using explicit color class x+2y+3z mod 7. At a=3, b=7u+2,n=7v+1 exceeds ceiling by one for arbitrarily large u,v. Exact all-positive-length formulas for 3×5, 3×6, 3×8, 4×5, 4×6 via componentwise affine max-plus vector periods 14,5,19,1,13; 3×8 eventually ceil(70n/19), different from apparent 11/3 hypothesis. [Exact finite checker](../problems/3d-grid-2-packing/sims/tube-cert.cpp), all assertions passed. Thesis text recovered; later article full text and 3×8 OCR denominator need independent source review. No count increment pending two independent reviews and priority. Related 2D P3656 externally solved in 1993.
