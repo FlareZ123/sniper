@@ -52,6 +52,12 @@ Agent 17 independently derived and implemented the [linear forest algorithm](im-
 
 The [complete whole-profile dynamic program](im-results/treewidth-gamma-stability-agent17.md) computes exact stability and a minimum witness in f(w,g)n, jointly parameterized by treewidth w and original optimum g. It handles degree recomputation and both increases and decreases, and is implemented in a dependency-free reference source. FPT in treewidth alone is not claimed. [Checksum-bound fresh checks](im-results/recovered-algorithms-agent17-check.json) distinguish the reconstructed sources from historical pre-reset evidence.
 
+### All cographs: polynomial downward stability and full stability in XP
+
+The [threshold-profile theorem](im-results/cograph-threshold-stability-agent17.md) gives exact union/join recurrences for every cograph. It computes downward stability with a minimum deletion witness in **O(n^6) time and O(n^4) space**; arbitrary nonnegative deletion costs admit a polynomial **O(n^8)** extension. The unweighted downward algorithm is implemented and checked against direct selected-set coverage on 608 cographs, 26,763 induced residuals and 23,119 structural-state/threshold entries, including every labeled cograph through five vertices.
+
+For full weighted stability, preserving entire threshold profiles capped at g+1 gives **O_g(n^{2g+6}) time and O_g(n^{g+3}) space**, where g is the original strong-domination number. This is XP in g. The weighted and whole-profile extensions are proved analytically; the fresh checker implements the unweighted downward algorithm. An explicit cograph counterexample shows that pointwise maximum profiles give an incorrect upward answer. Thus polynomial full stability for unrestricted cographs and FPT in g remain open here.
+
 ### Complexity and other structural companions
 
 [The split-graph complexity manuscript](im-results/split-complexity-agent4.md) proposes exact optimization FP^{Sigma_2^P[O(log n)]}-completeness under metric reductions, arbitrary threshold Sigma_2^P-completeness, and fixed positive threshold Theta_2^P-completeness. These concern the complexity question still present in v2. They are **not reviewed by the structural review**.
@@ -60,4 +66,4 @@ The [complete whole-profile dynamic program](im-results/treewidth-gamma-stabilit
 
 ## Next mathematical decisions
 
-Obtain independent persistent-identity reviews of the deletion calculi, heterogeneous-corona witness classification, forest and treewidth algorithms, twin-type compression and arbitrary-H core-profile theorem. Exact stability FPT in treewidth alone and a structural characterization of stable trees remain open here. Resolve the complexity candidate's review gate separately. Promotion must distinguish historical v1 questions, current-source corrections and companion theorems; none of these additions changes the verified original-problem count.
+Obtain independent persistent-identity reviews of the deletion calculi, heterogeneous-corona witness classification, forest and treewidth algorithms, twin-type compression, arbitrary-H core-profile theorem and all-cograph threshold algorithms. Exact stability FPT in treewidth alone and a structural characterization of stable trees remain open here. Resolve the complexity candidate's review gate separately. Promotion must distinguish historical v1 questions, current-source corrections and companion theorems; none of these additions changes the verified original-problem count.
