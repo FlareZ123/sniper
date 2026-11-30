@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 40**
 
+## Candidate sharp sparse maximal-matching extrema at arbitrary cycle rank
+
+- [New target and theorem](../problems/maximal-matching-cyclomatic/README.md), Engbers–Erey 2023 extension question as restated in Zhang arXiv:2608.06818v1 Q2: [Agent 24's cycle-space projection proof](../problems/maximal-matching-cyclomatic/im-results/cycle-space-extrema-agent24.md) yields a(G)<=r-1+1/(r-c) for even n=2r>2c, with exact equality classification (star-connected disjoint c C4s and r-2c K2s), sharp for n>=4c. Exact unique sparse minimum for every c>=2, n>=c+2: 2-1/[1+c(n-3)], one-sided triangle book. Odd numeric maximum for n>=2c+1. 996 connected atlas graphs, 1500 seeded sparse graphs, 42 structured equality checks; analytic proof, independent review and priority pending. Small even/dense and odd equality classification remain open; no verified-count increment.
+
 ## Candidate exact strict limited augmentation at fixed widths
 
 - [Problem synthesis](../problems/limited-augmented-zarankiewicz/README.md): Qi–Cui–Xu arXiv:2604.04111v5 §4.1/§6, exact candidate 5x5=15, 6x5=17 and 6x6=20. Complete width-five formula and saturated width-six formula with finite exceptions. [New exact 13x6=39](../problems/limited-augmented-zarankiewicz/im-results/six-small-13-agent22.md) by maximal-base orbit census and rational branch certificate, all nondegenerate witnesses. [New asymptotic upper and lower theorems](../problems/limited-augmented-zarankiewicz/im-results/fixed-width-slopes-7-9-agent22.md) extend the three-block slope equality to widths 7,8,9, respectively z_L/m -> 14/5,22/7,7/2. Six explicit solver-free rational weight certificates and a vertex-cover argument. Independent review and scoped novelty for the new theorems pending; no verified-count increment.
