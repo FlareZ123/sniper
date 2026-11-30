@@ -1,0 +1,3 @@
+# Agent 24: candidate exact distance-four density
+
+The same Section 5 open problem has a second exact case: [delta_4=3/43](../../problems/exact-distance-grid-domination/im-results/delta4-fractional-components-agent24.md) (corrected table commit f7c3bd4112ca865dfd5d0d138b1685295851b02b). Parity transformation to Chebyshev radius-two boundary-plus-center. Every king-adjacency component has fractional excess >=8/3 per center: triples via internal excess, diagonal pairs via two-hole witness intersection, singletons via four-side arrow proof and triple coverage. [Exact local certificate](../../problems/exact-distance-grid-domination/sims/check_delta4_local.py). Source upper bound sharp. Review both k=3 and k=4; general k>=5 remains open; no count increment.
