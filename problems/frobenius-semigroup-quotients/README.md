@@ -32,13 +32,15 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 Agent 5's [divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) improves the all-modulus mean bound to `mu(p) <= 16 sqrt(p) + 3 + 8 tau(p) log(p)`, hence the uniform limsup constant is at most 16. The [primitive shortest-vector refinement for primes](im-results/primitive-lattice-prime-mean-agent5.md) further gives `limsup_{p prime} mu(p)/sqrt(p) <= 16/sqrt(zeta(2)) ~= 12.47`. Both sharpen the mean estimate only; the sharp constant and original closed-form Frobenius problem remain open.
 
 
+
+
 ### Sharpened mean upper bounds
 
 The all-modulus short-vector count can be sharpened by choosing x>0 and summing gcd(x,p) via divisors. [Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
 \[
 \mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p,
 \]
-so \(\limsup_{p\to\infty}\mu(p)/\sqrt p\le8\sqrt2\) uniformly over all moduli. For prime p, shortest vectors are primitive; counting primitive pairs up to sign gives the stronger [prime-only refinement](im-results/primitive-lattice-prime-mean-agent5.md)
+so \(\limsup_{p\to\infty}\mu(p)/\sqrt p\le8\sqrt2\) uniformly over all moduli. For prime p, shortest vectors are primitive; counting x>0 and y≠0 primitive pairs up to sign gives the stronger [prime-only refinement](im-results/primitive-lattice-prime-mean-agent5.md)
 \[
 \limsup_{p\to\infty,\ p\text{ prime}}\frac{\mu(p)}{\sqrt p}\le8\sqrt{2/\zeta(2)}\approx8.82.
 \]
