@@ -31,4 +31,6 @@ These are union-bound proofs based on exact, fully checked finite certificates, 
 
 - [Exact parity-defect occupancy criterion and high-multiplicity theorem](im-results/exact-parity-occupancy-agent18.md). The symmetric disjoint-colour occupancy construction now has a necessary and sufficient scalar criterion, valid with arbitrary row degrees. It proves the sharp threshold whenever all shared colours have multiplicity at least four, including common-colour profiles.
 
+- [Whole-row block gluing and cycle-signature cancellation](im-results/whole-row-block-and-cycle-signature-agent18.md). Any combination of padded incidence blocks with a column-cap law now yields a global column-cap law, without conditional robustness. In particular exact parity-defect occupancy, arbitrary complete blocks and earlier couplings can be mixed freely. A new exact signature-residual criterion controls cancellations at articulation labels even inside cyclic row-label graphs; for pairwise colours only SDR cycles entirely internal to row-label blocks can survive.
+
 Next: control large irregular low-multiplicity incidence blocks failing these criteria, particularly cyclic row-label components, and extend exact certificates beyond d=8. Independent review of the analytic constructions is particularly valuable.
