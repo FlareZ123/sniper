@@ -5,16 +5,16 @@
 ## Exact problem
 
 Let p be an odd prime. For z in F_p, write |z| for the absolute value of its least-absolute integer representative in (-(p/2),p/2]. Define
-[
-B_p=max_{a,bin F_p^\times}\min_{x\in F_p^\times}|x|\,|ax|\,|bx|,
+\[
+B_p=\max_{a,b\in\mathbb F_p^\times}\min_{x\in F_p^\times}|x|\,|ax|\,|bx|,
 \qquad M_2(p)=\frac{p^2}{B_p}.
-]
+\]
 Equivalently, M_2(p) is the least real M for which
-[
+\[
 Z_M(p;2)=\{(a,b)\in(F_p^\times)^2:
  |x|\,|ax|\,|bx|\ge \frac{p^2}{M}
  \text{ for every }x\in F_p^\times\}
-]
+\]
 is nonempty.
 
 **Primary question.** Is M_2(p)=o((log p)^2) as p tends to infinity through primes? A stronger useful target is M_2(p)=O(log p).
@@ -34,22 +34,22 @@ Open-status assessment is dated 30 November 2026. This is a credible, explicitly
 ## Established baseline
 
 Korobov's union-bound argument, reproduced as Proposition 4 in the 2026 Shkredov paper, gives
-[
+\[
 1\le M_2(p)\le 4(\log p)^2.
-]
-The lower bound M_2(p)>=1 is only a normalization and is not a sharp estimate. No asymptotic lower bound is asserted.
+\]
+The elementary strict lower bound follows by taking \(x=1\): \(B_p\le ((p-1)/2)^2\), so \(M_2(p)\ge 4p^2/(p-1)^2>4\). No asymptotic lower bound is asserted.
 
 ## Exact projective symmetry
 
 For a nonzero triple c=(c_0,c_1,c_2) in F_p^3, put
-[
+\[
 H_p(c)=\min_{x\ne0}|c_0x|\,|c_1x|\,|c_2x|.
-]
+\]
 This is invariant under common scaling of c, since x is permuted by a nonzero scalar, and under permutation of the three coordinates. Normalizing c_0=1 gives H_p(1,a,b). Consequently the six pairs
-[
+\[
 (a,b),\ (b,a),\ (a^{-1},b/a),\ (b/a,a^{-1}),\
 (b^{-1},a/b),\ (a/b,b^{-1})
-]
+\]
 have exactly the same objective value. The census program enumerates only the lexicographically least representative of each S_3 orbit. This is an exact sixfold symmetry reduction, not a heuristic pruning rule.
 
 Equivalently, the problem asks for a projective line in F_p^3, not contained in any coordinate plane, whose every nonzero vector has centered integer lift with large coordinate-product. This projective-line/star-body formulation may help connect the problem to incidence geometry and geometry of numbers.
@@ -57,13 +57,13 @@ Equivalently, the problem asks for a projective line in F_p^3, not contained in 
 ## Necessary one-dimensional reduction
 
 For c in F_p^×, define
-[
+\[
 m_1(c)=\min_{y\ne0}|y|\,|cy|.
-]
+\]
 If (a,b) belongs to Z_M(p;2), then
-[
+\[
 m_1(a),\quad m_1(b),\quad m_1(b/a)\ \ge\frac{2p}{M}.
-]
+\]
 Indeed, divide |x||ax||bx|>=p^2/M by |bx|<p/2 to obtain the first inequality, and similarly for b. For b/a, substitute x=a^{-1}y and divide by |a^{-1}y|<p/2.
 
 Thus every two-dimensional optimal pair induces a multiplicative triple 1,a,b whose three pairwise ratios are one-dimensional good coefficients at parameter M/2. This is a necessary filter only, not a converse. The finite counterexample and exact values are documented in [the initial screen and census](im-results/initial-screen-and-finite-census-agent14.md).

@@ -27,9 +27,9 @@ Sources:
 ### C. Korobov optimal coefficients, d=2 — selected open target
 
 For prime p, find a,b nonzero modulo p maximizing
-[
+\[
 \min_{x\ne0}|x|\,|ax|\,|bx|.
-]
+\]
 Equivalently minimize M_2(p)=p^2/B_p. Shkredov's *On the exceptional set in Littlewood's discrete conjecture*, first published 17 April 2026, explicitly says that Z_M(p;2) is known nonempty at M=4 log^2 p, while nonemptiness at M=o(log^2 p) is not clear. The October 2026 Princeton seminar independently characterizes d>1, M=o(log^d p) as a regime with few known results.
 
 Sources:
@@ -41,10 +41,10 @@ Sources:
 ## 2. Projective symmetry and exact search reduction
 
 The source writes the first factor as the standard representative x in {1,...,p-1}. In the minimum this can be replaced by |x|: for x>p/2, the representative p-x has the same |ax| and |bx| but a smaller leading factor. Thus the objective is H_p(1,a,b), where H_p(c)=min_{x nonzero} product_i |c_i x|. Then H_p(lambda c)=H_p(c) for every lambda nonzero, by the change of variable y=lambda x, and H_p is invariant under coordinate permutations. Normalizing c_0=1, the S_3 orbit of (a,b) consists of
-[
+\[
 (a,b), (b,a), (a^{-1},b/a), (b/a,a^{-1}),
 (b^{-1},a/b), (a/b,b^{-1}).
-]
+\]
 The C++ census computes the lexicographically least pair in each orbit and checks only that representative. This is an exact quotient of the search space; all six representatives have identical objective values. The orbit counts are included in the CSV.
 
 Geometrically, (1,a,b) spans a projective line in F_p^3. The objective is the minimum coordinate-product over its nonzero vectors after taking centered integer lifts. The admissible lines are exactly those not contained in any coordinate plane.
@@ -52,36 +52,36 @@ Geometrically, (1,a,b) spans a projective line in F_p^3. The objective is the mi
 ## 3. Necessary one-dimensional reduction
 
 Let p be an odd prime and m_1(c)=min_{y nonzero}|y||cy|. If
-[
+\[
 |x||ax||bx|\ge p^2/M\quad\text{for every }x\ne0,
-]
+\]
 then:
 - |x||ax| >= 2p/M, since |bx| <= (p-1)/2 < p/2;
 - |x||bx| >= 2p/M, by symmetry;
 - |y||(b/a)y| >= 2p/M, after setting x=a^{-1}y and using |a^{-1}y| < p/2.
 
 Consequently
-[
+\[
 m_1(a),m_1(b),m_1(b/a)\ge 2p/M.
-]
+\]
 This is a necessary multiplicative-triple filter. It is not sufficient. This necessary condition is also implicit in the proof of Theorem 13 of Shkredov's 2026 paper; it is recorded here as an independently checked filter, not claimed as novel.
 
 **Exact counterexample to sufficiency.** At p=31, take a=2,b=3, so b/a=17 modulo 31. Direct exhaustive evaluation gives
-[
+\[
 m_1(2)=2,\quad m_1(3)=3,\quad m_1(17)=6,
-]
+\]
 so all three pass the necessary threshold 2p/M=62/32=1.9375 at M=32. But at x=1,
-[
+\[
 |x||ax||bx|=1\cdot2\cdot3=6<31^2/32.
-]
+\]
 Thus the one-dimensional ratio filter alone cannot solve the two-dimensional problem.
 
 ## 4. Exhaustive finite census
 
 For each listed prime, the program enumerates one canonical representative of every S_3 orbit of pairs (a,b). For each representative it checks every x in F_p^×, computes
-[
+\[
 B_p=\max_{a,b}\min_x |x||ax||bx|,
-]
+\]
 and records a maximizing pair and a minimizing x. All arithmetic is integer arithmetic. The search is exhaustive for each listed modulus.
 
 | p | B_p | maximizing (a,b) | minimizing x | exact M_2(p)=p^2/B_p |
