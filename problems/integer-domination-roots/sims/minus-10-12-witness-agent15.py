@@ -3,6 +3,7 @@
 from pathlib import Path
 from fractions import Fraction
 from math import prod
+import base64,zlib,hashlib
 def states(n,r,mask,x):
     pairs=[(i,j) for i in range(n) for j in range(i+1,n)]
     assert 0<=r<n and 0<=mask<1<<len(pairs)
@@ -25,7 +26,13 @@ def states(n,r,mask,x):
     return A,B,C,len(es)
 def check(m):
     p=Path(__file__).with_name(f"minus-{m}-branches-agent15.txt")
-    data=[list(map(int,l.split())) for l in p.read_text().splitlines() if l.strip()]
+    if m==14:
+        raw=zlib.decompress(base64.b64decode(p.with_suffix(".txt.zlib.b64").read_text()))
+        assert hashlib.sha256(raw).hexdigest()=="fc62c850b2c8581745793ba017e7a0b07906ad067e0369000d483bd284539f6c"
+        content=raw.decode()
+    else:
+        content=p.read_text()
+    data=[list(map(int,l.split())) for l in content.splitlines() if l.strip()]
     n=1; edges=0; ratio=Fraction(1); Ds=[]; Ts=[]; Bs=[]
     for c,a,b,k,r,mask in data:
         assert c>0 and b>0
@@ -35,7 +42,7 @@ def check(m):
         Ds.append(D**c); Ts.append(T**c); Bs.append(B**c)
     assert prod(Bs)==0 and ratio==m
     assert -m*prod(Ts)+prod(Ds)-prod(Bs)==0
-    assert (n,edges)=={10:(519,922),12:(3899,6580)}[m]
+    assert (n,edges)=={10:(519,922),12:(3899,6580),14:(234051,397825)}[m]
     print(f"m={m}: order={n}, edges={edges}, branch types={len(data)}, branches={sum(r[0] for r in data)}, ratio={ratio}, D=0")
 if __name__=="__main__":
-    for m in (10,12): check(m)
+    for m in (10,12,14): check(m)

@@ -43,6 +43,10 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 [Exact single-root lattice certificate](im-results/minus-sixteen-lattice-agent20.md), with [finite branch data](sims/minus-sixteen-lattice-agent20.txt) and [executed standalone checker](sims/verify-root-lattice-agent20.py), gives a connected simple graph of order **15,877,616** and 25,294,356 edges with ordinary domination root −16. This large, nonoptimized construction has maximum branch order eleven. Prime-exponent equality is verified without expanding huge products. A general integer-lattice rounding lemma supplies nonnegative integer branch multiplicities from unit-pivot elimination and a positive kernel direction; the prime divisors of m−1 must occur in some branch evaluation D(H,−1), identifying a useful obstruction to small catalogues. Independent review and priority pending. The gap at −14 and the full spectrum remain open; no new original-problem count.
 
+## Further value −14 (Agent15)
+
+[Exact witness and targeted integer-lattice method](im-results/minus-fourteen-witness-agent15.md): a connected simple graph of order **234051**, with 397825 edges, has root −14. All 184 branch types have order at most 14. The exact branch-product identity was checked; no minimality or exhaustive novelty claim. The candidate witnessed spectrum now includes every negative even integer through −14.
+
 ## Original problem and scope
 
 For a finite simple graph,
