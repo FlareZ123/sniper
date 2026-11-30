@@ -287,3 +287,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 - Baumann–Briggs linear refinement, Agent 20: [optimized-layer conjecture and triangle-free theorem](../problems/baumann-briggs-stability/im-results/optimized-layer-agent20.md). The universal stronger sufficient statement is open for r>=3; proven for r=2 via Gallai–Edmonds, with exact finite evidence on >70 million weighted graphs. Review pending; no additional original-solution count.
 
 - **Signed cube circuits (partial candidate theorem, Agent 30):** [support-rank and small-circuit classification](../problems/signed-cube-circuits/im-results/small-circuits-support-rank-agent30.md), exact first two generalized support weights and smallest non-star circuit types; full classification remains open.
+
+- [Baumann–Briggs next triangle line and anchor separation](../problems/baumann-briggs-stability/im-results/anchor-palette-h3-agent20.md): coefficient one for all n,k=r+4,t=3,r>=5 (new proof pending independent review). Separation eliminates D>=binom(r,2)-T_(r-h)(r) generally; r=4,h=3 remains only at D<=5. No distinct original count.
