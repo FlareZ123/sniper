@@ -69,7 +69,9 @@ Assign each such selected vertex to the unique index \(i\) for which
 \]
 where \(j_{a+1}=B+1\). We claim that, within one index class \(i\), no two mapped ancestors \(v_s\) can share an ancestor at depth \(j_i-1\).
 
-Suppose two selected vertices \(s,t\) in the same class map to distinct ancestors at depths \(u,v\), with \(u\le v\), and let \(\ell\) be the depth of their lowest common ancestor. If their mapped ancestors coincide, then both selected vertices hit a common hub and their mutual distance is at most \(2B-2\le p\), impossible. Otherwise their lowest common ancestor is also the lowest common ancestor of \(s,t\), and
+First, the mapped ancestors of distinct selected vertices must be pairwise incomparable. If \(v_s,v_t\) were comparable (including equality), a hub below the deeper one would be within distance \(B-1\) of both selected vertices, forcing their mutual distance to be at most \(2B-2\le p\).
+
+Now take two selected vertices \(s,t\) in the same class, mapped to incomparable ancestors at depths \(u,v\), with \(u\le v\), and let \(\ell\) be the depth of their lowest common ancestor. Their lowest common ancestor is also the lowest common ancestor of \(s,t\), and
 \[
  p+1\le d(s,t)
  \le(2u-1)+(2v-1)-2\ell.
