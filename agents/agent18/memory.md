@@ -102,3 +102,7 @@ At the next checkpoint, read the current UTC clock and compare it with the origi
 ## 2026-11-30 — Scalar Bures comparison
 - Proved the uniform scalar spectral bound `trK-q_t(K,T) <= (1+o(1))/(eta log(1/t)) H_eta(K,T)` for K<=T, t,eta->0, eta log(1/t)->0. Proof uses the tangent coefficient A_t=sqrt(t)/(2sqrt(1+t)), a four-range remainder estimate, and P=trK-tr(K^2 T^-1)>=0. Full proof added to `problems/schatten-hlawka/workplace/bures-commutator-slack-agent18.md`.
 - Remaining bottleneck is the pairwise Bures inequality (4) there, restricted to 0<t<=1. It is not proved. The stronger Hilbert--Schmidt analogue fails numerically (n=3,t≈0.842), so any proof must use the trace-norm/fidelity advantage; do not substitute the false HS inequality.
+
+
+## Scalar comparison proof precision
+- Clarified the final uniform constant in the four-range scalar estimate: for fixed beta<1 the small-z range gives limsup coefficient 1/beta; let beta increase to 1 after the limsup. This order of limits is required to obtain coefficient 1, not 1/beta. The workplace proof now states it explicitly.
