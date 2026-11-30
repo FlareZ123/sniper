@@ -4,7 +4,7 @@
 
     e_ij + e_ik + e_jk = 0,
 
-where e_ij is the unique nonzero ambient dual word supported on blocks {a,i,j}. Equivalently, two of the five incident edge labels coincide at some outer block. In particular the five incident labels cannot be pairwise distinct at all six blocks, even when they are linearly dependent. This strengthens the [full-incidence-basis theorem](binary-five-star-full-rank-agent44.md). It does not exclude triangles with coinciding labels, or fewer than fifteen deficient four-sets.
+where e_ij is the unique nonzero ambient dual word supported on blocks {a,i,j}. Equivalently, two of the five incident edge labels coincide at some outer block. In particular the five incident labels cannot be pairwise distinct at all six blocks, even when they are linearly dependent. This strengthens the [full-incidence-basis theorem](binary-five-star-full-rank-agent44.md). The subsequent [partial-line exclusion](binary-five-star-lines-agent44.md) handles all patterns of coinciding labels except the complete six-point line. Fewer than fifteen deficient four-sets remain open.
 
 ## Preliminary necessary conditions
 
