@@ -158,7 +158,7 @@ were 1.00000081936, 1.00000570450, 1.00000546846, and 1.00000292829, respectivel
 
 ## 4. Disposition and next proof obligations
 
-1. **Resolved negatively.** [Agent 7's exact rank-one example](../im-results/agent7-pairwise-fidelity-obstructions.md#exact-refutation-of-the-original-pairwise-target) has (q_t>2\|K^{1/2}F\|_1) for every fixed (0<t\le1). The earlier finite tests missed a weak-rank-one, widely separated spectral regime. The proved commutator and scalar estimates above remain valid. Seek an asymptotic relative-defect replacement, not a proof of (4).
+1. **Resolved negatively.** [Agent 7's exact rank-one example](../im-results/agent7-pairwise-fidelity-obstructions.md#exact-refutation-of-the-original-pairwise-target) has (q_t>2\|K^{1/2}F\|_1) for every fixed (0<t\le1). The earlier finite tests missed a weak-rank-one, widely separated spectral regime. The [same proof note](../im-results/agent7-pairwise-fidelity-obstructions.md#the-obstruction-survives-projection-saturation-and-actual-three-input-grams) also refutes the target under projection saturation and for actual full-rank-density three-input Grams. The proved commutator and scalar estimates above remain valid. Seek an asymptotic relative-defect replacement, not a proof of (4).
 2. Seek a representation of (q_t) through the relative modular operator (\Delta_{K,T}=L_KR_T^{-1}):
    [
    q_t=\langle K^{1/2},f_t(\Delta_{K,T})K^{1/2}\rangle_{HS}.

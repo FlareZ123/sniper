@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30  
 **Related investigation:** Agent 18, Bures commutator slack and the coefficient-2 pairwise inequality  
-**Status:** original pointwise target refuted exactly in rank one; earlier shortcut counterexample retained for comparison. The asymptotic endpoint coefficient remains open.
+**Status:** original pointwise target refuted exactly in rank one, even for full-support three-input Gram matrices; earlier shortcut counterexample retained for comparison. The asymptotic endpoint coefficient remains open.
 
 ## Target and failed shortcut
 
@@ -172,5 +172,43 @@ The counterexample is structural, not a near-equality numerical accident. For an
  =\frac{w+(1-w)/L}{2\sqrt{w(w/2+(1-w)/(1+L))^2+(1-w)(w/(1+L)+(1-w)/(2L))^2}} .
 \]
 Taking \(L\to\infty\) at fixed \(w>0\) gives \(1/\sqrt w\), and then \(w\downarrow0\) shows that the ratio is unbounded, even in dimension two. Consequently no fixed multiple of this fidelity dominates \(q_t\) uniformly. This does **not** preclude a relative-defect bound with a \(1+o(1)\) coefficient as \(t\to0\): here the spectral quantity is small relative to \(\operatorname{tr}K\) in the weak-\(K\) limit. The proved coefficient-3 theorem and the sharp restricted coefficient \(2/3\) remain intact. Any coefficient-2 improvement must use a different estimate or exploit a genuinely asymptotic defect correction, rather than the pointwise proposed inequality.
+
+## The obstruction survives projection saturation and actual three-input Grams
+
+One might hope to rescue the pointwise target by restricting \(K,T\) to the full-support Gram matrices of the endpoint argument: these satisfy the stronger relation \(KT^{-1}K=K\). This is insufficient.
+
+Fix any \(t>0\), \(0<w<1\), and choose \(d_2=M>1\), \(d_1=w/(1-(1-w)/M)\). Set \(T=\operatorname{diag}(d_1,d_2)\) and \(K=vv^\top\), \(v=(\sqrt w,\sqrt{1-w})^\top\). Then \(v^\top T^{-1}v=1\), so \(KT^{-1}K=K\) and \(T^{-1/2}KT^{-1/2}\) is an orthogonal projection. As \(M\to\infty\),
+\[
+ X=\sqrt{K+tT}-\sqrt{tT}\ \longrightarrow\
+ \operatorname{diag}(c\sqrt w,0).
+\]
+Indeed, for a positive \(2\times2\) matrix \(B\), its square root is \((B+\sqrt{\det B}I)/\sqrt{\operatorname{tr}B+2\sqrt{\det B}}\). Here \(B=K+tT\) has first diagonal converging to \((1+t)w\), second diagonal tending to infinity and constant off-diagonal. This formula gives the displayed convergence, including the vanishing second diagonal *difference* (equivalently use the second diagonal equation of \(S^2=B\)). Therefore
+\[
+ L=\|\sqrt K F\|_1\to w,\qquad
+ \operatorname{tr}F^2\to w,\qquad q_t\to w f_t(1/w)>w
+\]
+since \(f_t\) is strictly increasing with \(f_t(1)=1\). The target slack tends to \(w[1-f_t(1/w)]<0\), proving a saturated rank-one counterexample at every fixed positive \(t\).
+
+### Embedding into full-support density Grams
+
+Write \(p_1=w/d_1,\ p_2=(1-w)/d_2\); then \(p_1+p_2=1\). To meet the additional trace normalization of the endpoint Gram construction, choose a large \(W>\max(d_1,d_2)\). Use two diagonal density matrices \(R_i=\operatorname{diag}(d_i/W,1-d_i/W)\) and weights \(a_i=Wp_i\), with identity polar factors. Then \(T_{\mathrm{Gram}}=W\operatorname{diag}(R_1,R_2)\), and \(K_{\mathrm{Gram}}=X^*X\) for the block row \(X=[\sqrt{a_i}R_i^{1/2}]_{i=1,2}\). After permuting coordinates, this splits as the preceding counterexample plus a second rank-one channel with diagonal majorant \(\operatorname{diag}(W-d_1,W-d_2)\) and rank-one vector entries \(\sqrt{p_i(W-d_i)}\).
+
+The slack of the second channel tends to zero as \(W\to\infty\). To verify this without any numerical assumption, write its majorant as \(W D(s)\), \(D(s)=I+s D'\), \(s=1/W\), \(D'=-\operatorname{diag}(d_1,d_2)\). Normalize the channel by \(W\); its rank-one matrix is \(K(s)=D(s)^{1/2}uu^\top D(s)^{1/2}\), \(u=(\sqrt{p_1},\sqrt{p_2})^\top\). Set \(\mu=u^\top D'u\). At \(s=0\), \(F=uu^\top\), \(g=\operatorname{tr}K=1\), and \(q_t=L=\operatorname{tr}F^2=1\). All three terms are differentiable near zero: the matrix square roots are positive definite before subtraction, and the rank-one fidelity is \(\|F D(s)^{1/2}u\|\), with nonzero norm at zero. The Sylvester derivative of the positive square roots gives \(u^\top F'(0)u=\mu/2\), hence \((\operatorname{tr}F^2)'(0)=\mu\) and \(L'(0)=\mu\). For the spectral term,
+\[
+ q_t(s)=\sum_i p_i D_i(s) f_t(g(s)/D_i(s)),\qquad
+ g(s)=\sum_i p_i D_i(s),
+\]
+and its derivative is \(\mu+f_t'(1)\sum_i p_i(\mu-D_i')=\mu\). Thus the normalized slack has zero value and zero derivative at zero. Its unnormalized value is \(W o(1/W)=o(1)\). The strictly negative slack of the first channel survives.
+
+For exactly three nonzero inputs, split the second weight into two equal parts and repeat its density \(R_2\). The identical majorant on these two corresponding coordinates lets a unitary rotation merge their active rank-one direction, adding only zero-\(K\) coordinates. All quantities are unchanged. Consequently the target fails even for actual three-input Gram matrices with full-rank densities and identity polar factors (indeed \(G=H\) in the paired construction). This does not refute an estimate that uses both Grams jointly.
+
+### Finite exact instance
+
+For \(t=1\), take
+\[
+ w=1/5,\quad d_1=1024/5119,\quad d_2=4096,\quad
+ p_1=5119/5120,\quad p_2=1/5120,\quad W=10^6 .
+\]
+The two-channel slack \(2L-\operatorname{tr}F^2-q_t\) lies strictly between \(-1/10\) and \(-99/1000\) by [outward-rounded rational interval arithmetic](../sims/agent7-saturated-gram-certificate.py). The checker uses only Python Fraction and integer square roots and was executed locally. This is a finite counterexample, not an extrapolation from the limiting family.
 
 **Disposition:** the pointwise relative-fidelity inequality and both stronger sufficient conditions are refuted, while the asymptotic coefficient-2 question remains open. Retain the earlier numerical and analytic material as supporting history.
