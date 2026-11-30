@@ -8,7 +8,7 @@ Fix any 0<rho<1, gamma>0, and any p,a>=2. There exists B in the source family wi
 
 1. B has strictly positive weights and is a strict P-matrix;
 2. B itself is positive stable;
-3. B is not D-stable (some strictly positive finite row scaling gives a nonzero imaginary-axis eigenvalue);
+3. B is not D-stable (some strictly positive finite row scaling gives an eigenvalue with strictly negative real part);
 4. **every proper principal submatrix of B is D-stable**.
 
 Thus even within the complete-incidence family, there is no characterization of D-stability by checking D-stability of principal submatrices up to a fixed bounded order. In addition, for every fixed rho and integer k, examples of large enough order can be chosen so that every principal submatrix of order at most k has positive-definite unweighted symmetric part. This rules out any bounded-order local test based on these strong sufficient conditions.
@@ -84,5 +84,11 @@ Fix r and k. Take h,l sufficiently large that c/h,c/l < c/(4k), and then choose 
     B_ref=c I+r [1_p;-1_a][1_p;-1_a]^T,
 
 so every principal submatrix has smallest eigenvalue >=c. In any submatrix of order at most k, every entry of the symmetric perturbation (B+B^T)/2-B_ref has absolute value <c/(2k), and its diagonal entries are zero. Its operator norm is at most its maximum absolute row sum, <c/2. Hence every such submatrix's unweighted symmetric part has smallest eigenvalue >c/2. The full matrix still fails D-stability by Step 2.
+
+### Step 5: strict instability and rational witnesses
+
+The imaginary-axis root in Step 2 can be shifted into the open right half-plane of the characteristic variable. After choosing delta,e and the four finite positive time scales, keep the resulting D and lagging weights fixed. For s=sigma+i replace each transfer variable by x_i(s)=c/(c+s/d_i). Solve the same two real linear equations for the leading high and low weights, now at s. At sigma=0 their coefficient matrix was invertible, and the lagging transfer was nonzero. Hence for sufficiently small sigma>0 the solution exists and varies continuously. Strict P and membership in the open neighborhood from Step 1 persist; all submatrices omitting a low vertex still have a constant side and strict P. Thus every proper principal submatrix remains D-stable, while det(sI+DB)=0 with Re s=sigma>0, giving a strictly negative-real-part eigenvalue of DB. The small-submatrix symmetric-part bounds also persist.
+
+For rational r, choose delta,e,sigma rational and sufficiently small. The displayed alpha,beta,T and all four time scales are rational, as are the real and imaginary parts of the transfer variables and the solution of the two real equations. Thus the examples can be chosen with rational weights and rational positive D for every rational r.
 
 This proves both claims and the absence of a bounded-order principal-submatrix characterization. It does not assert that every D-stable matrix has all proper principal submatrices D-stable (that hereditary direction is a separate issue). Nor does it settle individual higher-order rank-one D-stability; it shows that a simple bounded-size local reduction cannot do so.
