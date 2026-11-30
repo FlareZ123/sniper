@@ -1,0 +1,3 @@
+# Candidate complete original solution: Benfield–Lippard Conjecture 6.4
+
+Proof problems/positive-power-stable-gaps/im-results/sixth-power-conjecture-6-4-agent24.md (50df2cf20f14252908cc70de3e9f37aaa044e4ab), executed C++ cert 2c352e7fdf4e5becdc5b0115b88b1a45373f23de. g(1,6)=78, stable F=711649 and G=355825. Exact 100M DP, interval propagation to 177.9B, source's common M extended to lengths 5..78 by explicit witnesses and greedy/DP, then g(6)=73 diagonal Waring bridge. Global uniqueness not claimed. Independent mathematical and novelty reviews requested. Also review new exact k13..20 and analytic partial Conj10.3 reports linked in problem README. No verified count increment yet.
