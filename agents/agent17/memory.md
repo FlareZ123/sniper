@@ -134,3 +134,6 @@ Also committed `sims/degree-two-k5-census-agent17.py`: for d=(2,2,2,2,2), exhaus
 
 
 - Odd internal C-arc parity: for each core vertex x, if b_x is the number of cross arcs incident to x, then r_x+c_x+b_x=2d_x, so b_x≡r_x+c_x (mod2). Moving x from C to H changes m_C by r_x+c_x; thus any core vertex with odd cross incidence toggles m_C to even, where the two-switch repair applies. Remaining parity subcase has all core cross-incidences even. A five-vertex example in the note shows a naive cross/cross 2-switch can be blocked even though moving a core vertex fixes parity.
+
+
+- From the connected 10-vertex 4-regular support with O=256,C=88, disjoint unions of q copies give exact multiplicative fixed-support ratio (32/11)^q. Therefore no polynomial pointwise bound O(S)≤poly(|V|)C(S) can hold over all 4-regular supports. Global degree-sequence proofs must exploit support changes or aggregate contributions. Added to note and problem README.
