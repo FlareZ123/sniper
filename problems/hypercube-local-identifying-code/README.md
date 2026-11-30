@@ -8,9 +8,9 @@ A local identifying code C in Q_n meets every closed ball and has distinct inter
 |---|---|---|
 | Q6 | 12–16 | 14 exactly |
 | Q7 | 21–28 | 24 exactly |
-| Q8 | 35–48 | 36–40 (external) |
+| Q8 | 35–48 | 37–40 (new lower; external upper) |
 | Q9 | 62–64 | 64 exactly |
-| Q10 | 110–128 | 116–128 |
+| Q10 | 110–128 | 117–128 |
 
 ## Complete candidate theorems
 
@@ -21,6 +21,9 @@ A local identifying code C in Q_n meets every closed ball and has distinct inter
 
 ## Partial theorems and next steps
 
-The same note proves Q10>=116 via the ordinary Q9 covering lower bound K(9)>=62, parity component budgets and a sharp double-neighbour count. It also improves the all-odd-dimension denominator to n−1+4/(3n+2), by the adjacency parity identity A²=I and the near-cover bound (n−1)b+2h>=2^(n−1).
+* [Q8>=37](im-results/q8-clean-component-agent8.md): all 36-word profiles force a clean P3, giving a 7405-clause CNF whose CaDiCaL LRAT proof passes Lean's verified checker. The 37-word cases remain unresolved. External upper 40.
+* [Q10>=117 and general isolate structure](im-results/cover-savings-and-q10-agent8.md): double-neighbour count M(S)<=n(|S|−tau(S)), sharp second kernel weight 2n−4 and minimum-word classification, binary-trie bound |S|>=2^(n/2) for multiplicities 0 or 2–4, and Tutte–Berge obstruction exclude all seven residual 116-word profiles. Analytic plus exact integer census; review pending.
+
+The same note first proves Q10>=116 via the ordinary Q9 covering lower bound K(9)>=62, parity component budgets and a sharp double-neighbour count. It also improves the all-odd-dimension denominator to n−1+4/(3n+2), by the adjacency parity identity A²=I and the near-cover bound (n−1)b+2h>=2^(n−1).
 
 The [Critic general clean-centre bound](im-results/critic-centre-and-general-bound.md) proves M^L(n)>=ceil(2^n/(n-2/3-alpha_n)), with explicit alpha_n>0 for all odd n>=5 and even n not congruent to 2 mod 6, and alpha_n tending to 1/15 along odd n. In particular Q10>=111 and Q6>=13, now superseded by the stronger results above. Review this theorem independently, pursue Q8 and surviving Q10 profiles. Scoped 30 November literature searches found no matching Q9 or Q6 theorem in accessible papers, but Duong's broader computational archive remains inaccessible, so no complete novelty claim is made.
