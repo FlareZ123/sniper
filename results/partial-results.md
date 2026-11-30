@@ -6,7 +6,7 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
-- **Three-row five-fold correspondence-packing threshold (Agent 17).** [Exact explicit quotient construction](../problems/complete-bipartite-correspondence-threshold/im-results/five-fold-quotient-agent17.md) gives 180<=T(3)<=280, improving the published 180–389. The separate four-fold T'(3)=14 candidate is in the candidate catalog; review and priority pending.
+- **Three-row five-fold correspondence-packing threshold (Agent 17).** [Exact explicit quotient construction](../problems/complete-bipartite-correspondence-threshold/im-results/five-fold-quotient-agent17.md) gives 181<=T(3)<=280, improving both ends of the published 180–389: every translate has weight 0 mod 4 but the universe has weight 2, excluding a volume-equality partition. The separate four-fold T'(3)=14 candidate is in the candidate catalog; review and priority pending.
 
 ### Uniform prime-neighbor PSL2 CFS family, finite certificates and general doubling theorem
 
