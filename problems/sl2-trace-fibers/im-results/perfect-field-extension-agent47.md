@@ -75,7 +75,56 @@ A=\begin{pmatrix}0&t\\1&0\end{pmatrix}
 ]
 satisfies (A^2=tI), and (X^2+t) is irreducible because (t) is not a square. Thus (K[A]) is a purely inseparable quadratic field, and every power of (A) has trace zero. This zero-profile orbit is not conjugate to a scalar or nilpotent-line tuple, whose generated algebra is (K) or the dual numbers.
 
-This classifies the entire zero-profile stratum over imperfect fields. The nonzero-pairing stratum over an arbitrary imperfect field is not classified here; the perfect-field theorem above remains the complete result in that scope.
+## Nonzero pairing over an arbitrary characteristic-two field
+
+The nonzero-pairing stratum is also classifiable without perfectness. For
+[
+A_i=\begin{pmatrix}a_i&b_i\\c_i&a_i\end{pmatrix},
+]
+put (v_i=(b_i,c_i)), (Q(b,c)=bc), (B_{ij}=\det(v_i,v_j)), and
+[
+T_{ijk}=\operatorname{tr}(A_iA_jA_k).
+]
+Direct multiplication gives
+[
+T_{ijk}=a_iB_{jk}+a_jB_{ki}+a_kB_{ij},\qquad
+D_i=\det(A_i)=a_i^2+Q(v_i).
+]
+When some (B_{st}\ne0), the trace profile reveals all (B_{ij}) (length two), all (T_{ijk}) (length three), and all (D_i) (length four), since
+[
+\operatorname{tr}(A_i^2A_sA_t)=D_iB_{st}.
+]
+
+Suppose two tuples have the same (B,T,D), and write their off-diagonal vectors as (v_i) and (v_i'). Since (v_s,v_t) are a basis and their symplectic pairing is the same nonzero (B_{st}), there is a unique (M\in\mathrm{SL}_2(K)) with (v_i'=Mv_i) for every (i). Equality of the triple traces says
+[
+(a'-a)\wedge b\wedge c=0,
+]
+so (a_i'=a_i+\alpha b_i+\beta c_i) for some (\alpha,\beta\in K). Equality of determinants then gives
+[
+Q(Mv_i)+Q(v_i)=(\alpha b_i+\beta c_i)^2.
+]
+Because (M\in\mathrm{SL}_2(K)), the quadratic form on the left has zero polar part; it is of the form (P R,b^2+Q_0 S,c^2), where (M=\begin{pmatrix}P&Q_0\\R&S\end{pmatrix}). Evaluating at the basis vectors (v_s,v_t) and using (B_{st}\ne0) shows
+[
+PR=\alpha^2,\qquad Q_0S=\beta^2.
+]
+In particular (PR) and (Q_0S) are squares in (K).
+
+**Adjoint-image lemma.** If (M=\begin{pmatrix}P&Q_0\\R&S\end{pmatrix}\in\mathrm{SL}_2(K)) and (PR,Q_0S\in K^2), then (M) is induced on the quotient (\mathfrak{sl}_2(K)/KI\) by conjugation by some (g\in\mathrm{GL}_2(K)). Indeed, if all four entries are nonzero, the square conditions give ([P]=[R]) and ([Q_0]=[S]) in (K^\times/K^{\times2}). The determinant equation (PS+Q_0R=1) then forces all four entries to have the same square class: the two summands have the same square class, and their sum is a square. If some entry is zero, the determinant equation leaves a diagonal or antidiagonal pair of nonzero entries, and the same conclusion follows from the remaining square condition. Hence there is (\delta\in K^\times) such that (\delta P,\delta Q_0,\delta R,\delta S) are all squares. Choose (g\) entrywise with (g^{(2)}=\delta M). Then ((\det g)^2=\delta^2\det M=\delta^2), so (\det g=\delta) (Frobenius is injective), and
+[
+M=\det(g)^{-1}g^{(2)}.
+]
+A direct conjugation calculation shows this is exactly the action of (g) on the off-diagonal quotient coordinates.
+
+For this (g), conjugation sends the scalar coordinate (a_i) to
+[
+a_i+\frac{PR}{1}b_i+\frac{Q_0S}{1}c_i
+=a_i+\alpha b_i+\beta c_i,
+]
+where the displayed coefficients are the unique square roots forced above (equivalently, writing (g=\begin{pmatrix}p&q\\r&s\end{pmatrix}), they are (pr/\det g) and (qs/\det g)). Thus (gA_ig^{-1}=A_i') for every (i). Consequently **every nonzero trace profile has exactly one simultaneous-conjugacy orbit over every field of characteristic two**, not only over perfect fields.
+
+Combining this with the zero-profile classification above gives the full all-word trace-fiber classification in characteristic two over arbitrary fields: the zero fiber is the dual-number family together with the purely inseparable quadratic-field families, and every other fiber is a singleton. Length four is sufficient; the ((E_{12},E_{21})) versus ((I+E_{12},E_{21})) witness shows it is sharp for (m\ge2).
+
+The arbitrary-field characteristic-two classification is therefore complete; only the explicit finite-field orbit/profile count uses finiteness. 
 
 ## Scope
 
