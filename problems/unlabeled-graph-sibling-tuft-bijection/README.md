@@ -25,14 +25,26 @@ Florian Fürnsinn, Moritz Gangl, and Martin Rubey, “Unexpectedly, a Symmetry o
 - The abstract states the symmetric distribution and explicitly says an explicit bijection interchanging the parameters remains open.
 - Theorem 1 is the exact equidistribution statement.
 - Theorem 3 proves the stronger fiberwise statement: for each connected leafless point-distinguishing graph $R$, the two parameters have symmetric joint distribution on connected graphs with $n$ vertices reducing to $R$.
-- Section 10 (“Towards a Bijection”) gives the decorated-graph formulation and explains why direct tag exchange does not work.
+- Section 10 (“Towards a Bijection”) gives the decorated-graph formulation and explicit constraints on a possible involution.
 - Theorem 4 gives a second enumerative coincidence, between connected bi-point-determining graphs and connected leafless point-distinguishing graphs; the authors also state that they do not have a bijective proof for it. It is registered separately.
 
 This is a peer-reviewed EJC article, not merely an unreviewed preprint. The open-status assessment is source-based and checked 2026-11-30; it is not an exhaustive search for any very recent independent solution.
 
+## Known boundary cases and prior bijection
+
+The source notes that the boundary cases $s(G)=0$ or $t(G)=0$ are covered by the older Kilibarda bijection (2007), which gives a bijection between unlabeled connected point-determining graphs and unlabeled connected graphs without endpoints (leaves). Complementation interchanges point-determining and point-distinguishing. Thus the genuinely new challenge is the simultaneous positive-parameter regime, not the zero-statistic boundary.
+
+Reference: Goran Kilibarda, “Enumeration of Unlabelled Mating Graphs,” *Graphs and Combinatorics* **23** (2007), 183–199, DOI [10.1007/s00373-007-0692-5](https://doi.org/10.1007/s00373-007-0692-5).
+
 ## Structural reduction already available
 
 For $G\ne K_2$, the source defines its **reduction** by repeatedly removing all leaves and contracting each maximal group of siblings to one vertex. The result is a connected leafless point-distinguishing graph $R$. Theorem 3 shows that the desired parameter symmetry holds separately inside every fiber of this reduction map. Thus a bijection can be sought fiberwise without moving between reduced cores.
+
+There is a further reduction that is especially useful for research design. Proposition 31 expresses the species $\mathcal D^R$ of graphs reducing to a fixed core $R$ in terms of the species $\mathcal D^\bullet$ reducing to the one-vertex core. In the source's notation, for $R\ne\bullet$,
+\[
+\mathcal D^R=\mathcal R\circ\mathcal A\circ\mathcal D^\bullet,
+\]
+where $\mathcal R$ is the species consisting of the fixed core $R$ and $\mathcal A$ is the species of ordered rooted trees. Consequently, the enumerative problem for every reduction fiber can be reduced to the one-vertex fiber. A constructive bijection on that fiber may therefore be the right core problem; lifting it to arbitrary $R$ would still require proving naturality under the automorphisms of $R$ and compatibility with the attachment structures.
 
 The source encodes $G$ by a decorated graph $G_{\rm dec}$:
 - remove leaves and tag a vertex adjacent to $k$ leaves by $T_k$;
@@ -50,7 +62,7 @@ The original order is
 \]
 The maxima of the $S$- and $T$-tag indices recover $s(G)$ and $t(G)$, respectively (empty-tag maximum zero).
 
-Naively exchanging every $S_k$ and $T_k$ is invalid in general: it can violate condition 3. Figure 11 exhibits this obstruction. A valid involution therefore needs a nonlocal repair/reconfiguration or a different canonical encoding; simply swapping each sibling cluster for a tuft is not a solution.
+Naively exchanging every $S_k$ and $T_k$ is invalid in general: it can violate condition 3. Section 10 proposes a reduction-equivariant involution that swaps corresponding tags whenever the swapped decorated graph is valid. Its Figure 12 gives finite sets that must correspond and demonstrates that a successful bijection cannot preserve the number of tags. A valid construction therefore needs a nonlocal repair/reconfiguration or a different canonical encoding; simply swapping each sibling cluster for a tuft is not a solution.
 
 ## Independent finite census
 
@@ -70,11 +82,12 @@ All three checks pass in every listed order. Reduction fibers were grouped by ex
 
 ## Promising research route
 
-1. Fix a reduced core $R$ and work only in its fiber. Enumerate valid decorated graphs over $R$, retaining isomorphism/automorphism information rather than labeled representatives.
-2. Regard each decoration as a finite weighted tagged configuration on a fixed core. Seek reversible local moves preserving total order and exchanging the largest $S$- and $T$-indices while restoring Proposition 32.
-3. Use the molecular-species decomposition as a count-level invariant and guide for pairing exceptional configurations obstructing direct tag exchange.
-4. Test candidate rules on canonical representatives for small $n$, checking bijectivity, parameter exchange, reduction preservation, and involutivity independently. Finite tests are exploratory only.
-5. If no graph-level involution exists under a proposed naturality constraint, prove the obstruction precisely, then weaken the constraint while retaining an explicit effective bijection.
+1. First solve the one-vertex reduction fiber, where the decoration constraints are explicit and the species of all other fibers can be built from it.
+2. Seek reversible local moves on valid weighted tagged configurations, preserving total order and exchanging the largest $S$- and $T$-indices while restoring Proposition 32.
+3. Enforce the Section 10 Figure 12 constraints: when a full tag swap is valid, the involution should perform it; the number of tags cannot be an invariant.
+4. Use the molecular-species decomposition as a count-level invariant and guide for pairing exceptional configurations obstructing direct tag exchange.
+5. Lift any one-core construction through $\mathcal R\circ\mathcal A\circ\mathcal D^\bullet$, proving equivariance under core automorphisms.
+6. Test candidate rules on canonical representatives for small $n$, checking bijectivity, parameter exchange, reduction preservation, and involutivity independently. Finite tests are exploratory only.
 
 ## Proof obligations
 
@@ -84,8 +97,8 @@ All three checks pass in every listed order. Reduction fibers were grouped by ex
 - If claiming an involution, prove $\Phi_n^2=\mathrm{id}$.
 - If claiming reduction equivariance, prove the reduced core is unchanged.
 - Distinguish an explicit constructive bijection from a tautological ranking/sorting bijection.
-- Compare the construction against the published species proof and Section 10 obstructions.
+- Compare the construction against the published species proof, Proposition 31, and Section 10 obstructions.
 
 ## Current conclusion
 
-This is a newly indexed discovery, not a mathematical result. The contribution at registration is the precise source-pinned problem statement, the fiberwise reduction route, the obstruction to the obvious tag-swap, and a reproducible finite census. No complete solution or partial theorem is claimed.
+This is a newly indexed discovery, not a mathematical result. The contribution at registration is the precise source-pinned problem statement, the fiberwise and one-core reductions, the known boundary-case bijection, the tag-swap obstruction, and a reproducible finite census. No complete solution or partial theorem is claimed.

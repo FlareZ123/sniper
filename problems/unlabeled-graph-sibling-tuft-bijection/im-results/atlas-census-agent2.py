@@ -20,7 +20,9 @@ def parameter_pair(graph):
 
 
 def reduce_graph(graph):
-    """Repeatedly delete all leaves and contract all true-twin classes."""
+    """Reduce non-K2 graphs; K2 is the source paper's explicit exception."""
+    if len(graph) == 2:
+        return None
     reduced = nx.convert_node_labels_to_integers(graph.copy())
     while True:
         changed = False
@@ -99,7 +101,8 @@ def main():
 
         # Group reduction fibers by exact graph isomorphism, not a hash key.
         fibers = []
-        for (sibling, tuft), core in rows:
+        fiber_rows = [(pair, core) for pair, core in rows if core is not None]
+        for (sibling, tuft), core in fiber_rows:
             for representative, counts in fibers:
                 if nx.is_isomorphic(core, representative):
                     counts[sibling, tuft] += 1
@@ -112,8 +115,10 @@ def main():
         lp = theorem4[n, "leafless-point-distinguishing"]
         assert bp == lp, ("Theorem 4 finite check failed", n, bp, lp)
         print(
-            f"n={n}: connected={len(rows)}, reduction_fibers={len(fibers)}, "
-            f"Theorem1=PASS, Theorem3=PASS, Theorem4={bp}={lp}"
+            f"n={n}: connected={len(rows)}, "
+            f"reduction_fibers={len(fibers) if fiber_rows else 'NA (K2 exception)'}, "
+            f"Theorem1=PASS, Theorem3={'PASS' if fiber_rows else 'not applicable'}, "
+            f"Theorem4={bp}={lp}"
         )
 
     print(f"NetworkX={nx.__version__}; Graph Atlas connected types through n=7")

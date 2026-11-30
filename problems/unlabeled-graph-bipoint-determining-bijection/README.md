@@ -22,9 +22,21 @@ Florian Fürnsinn, Moritz Gangl, and Martin Rubey, “Unexpectedly, a Symmetry o
 
 This is a source-based open-status assessment checked 2026-11-30, not an exhaustive search for any very recent independent solution.
 
-## Initial research direction
+## Structural literature and a concrete candidate route
 
-The species identity supplies an exact counting invariant but does not directly pair individual isomorphism classes. First seek a structural encoding of both classes by a common reduced core or by canonical orbit data. Theorem 2 in the same paper relates connected point-determining, point-distinguishing, and leafless graph counts, but those equalities alone do not provide the required map. A proposed construction must account for automorphisms and avoid depending on arbitrary vertex labels.
+Gessel and Li, “Enumeration of point-determining graphs,” *J. Combin. Theory Ser. A* **118** (2011), 591–612, DOI [10.1016/j.jcta.2010.03.009], prove a unique decomposition of every graph as a superimposition of a bi-point-determining graph on cographs (their Theorem 4.4, $G=B\circ C$). They derive the virtual-species identities
+\[
+B^c=(1+X)^c\circ B_+-(1+X)^c+X
+\]
+and
+\[
+B^c=G^c\circ(2(1+X)^c-X)-(1+X)^c+X
+\]
+for connected bi-point-determining graphs.
+
+The same paper proves equality of the type generating series of connected co-point-determining graphs and connected graphs without endpoints, and records that Kilibarda gave a bijective proof of that equality. This is closely related but does not by itself solve the present intersection problem.
+
+A concrete first route is to examine Kilibarda's bijection under complementation: for a bi-point-determining graph $G$, its complement is again bi-point-determining and hence point determining. Apply Kilibarda's point-determining-to-leafless bijection to $\overline G$ and test whether the output is point distinguishing. If it is, prove the property is preserved in both directions; if not, identify the exact obstruction and seek a refinement. No such preservation is established by the sources reviewed, so this is a research proposal, not a claimed construction.
 
 ## Proof obligations
 
