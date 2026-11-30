@@ -48,6 +48,8 @@ The [canonical incidence-transpose theorem](../problems/unlabeled-graph-sibling-
 
 The [infinite local-complementation obstruction](../problems/unlabeled-graph-sibling-tuft-bijection/im-results/local-complementation-obstruction-agent41.md) classifies the six-type orbit of $K_2\vee I_m$ for every $m\ge3$. The input has pair $(1,0)$ and its full orbit has no pair $(0,1)$; consequently no universal sibling–tuft map can preserve local-complementation equivalence. This is an all-sequences obstruction, already on inputs reducing to $K_1$. The checker validates all 2,208 individual vertex complementations for $3\le m\le25$.
 
+The additional [fixed-core theorem](../problems/unlabeled-graph-sibling-tuft-bijection/im-results/fixed-core-incidence-involution-agent41.md) swaps uniform core packets and rooted weighted incidence branches above every nontrivial reduced core, preserving that literal core and its ports. The union of the explicit domains is recognizable, and its involution constructible, in $O(n^3)$ time and $O(n^2)$ space. Every fixed point has $|G|\equiv|R|\pmod2$. The checker verifies intrinsic core/packet/branch recovery and both directions on 8,970 graph pairs through order 95. This is a simple proper-subclass result, separate from the general finite-cancellation candidates.
+
 These structural companions are independent of the [candidate complete split-tree bijections](candidate-solutions.md). Independent review and priority pending; no extra original-problem solution is counted.
 
 

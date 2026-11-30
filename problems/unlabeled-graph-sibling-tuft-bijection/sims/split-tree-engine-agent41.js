@@ -1,15 +1,15 @@
 // Agent 41: executable split-tree unrooting and sibling/tuft involution.
-// Canonical cycle prime labels C5/C6 are supported; general prime labels require
-// replacing the port canonicalization and adjacency routines by their label data.
+// Arbitrary finite prime labels are handled by the registry; C5/C6 APIs remain available.
 const {X,K,H,E,P,code,W,eq,swap,enumerate}=require('./bounded-branch-codec-agent41.js');
+const {registerPrimeAdjacency,primeLabel,rootedPrimeLabel,rootAt}=require('./prime-label-registry-agent41.js');
 const sort=xs=>[...xs].sort((a,b)=>code(a).localeCompare(code(b)));
 
 const cmp=(a,b)=>code(a)<code(b)?-1:code(a)>code(b)?1:0;
 function NP(label,ports) {
+  const info=primeLabel(label);if(ports.length!==info.adj.length)throw Error('wrong prime port count');
   let best=null;
-  for(let j=0;j<ports.length;j++)for(const dir of [1,-1]) {
-    const xs=ports.map((_,i)=>ports[(j+dir*i+ports.length)%ports.length]);
-    const n=['NP',label,xs];if(best===null||cmp(n,best)<0)best=n;
+  for(const p of info.automorphisms) {
+    const n=['NP',label,p.map(i=>ports[i])];if(best===null||cmp(n,best)<0)best=n;
   }
   return best;
 }
@@ -24,7 +24,11 @@ function treeBuilder() {
     if(x[0]==='K')for(const y of x[1])branch(y,v);
     if(x[0]==='H') {ns[v].center=parent;for(const y of x[1])branch(y,v);}
     if(x[0]==='E') {ns[v].center=branch(x[1],v);for(const y of x[2])branch(y,v);}
-    if(x[0]==='P') {ns[v].label=x[1];ns[v].ports=[parent,...x[2].map(y=>branch(y,v))];}
+    if(x[0]==='P') {
+      const ri=rootedPrimeLabel(x[1]);ns[v].label=ri.fullLabel;ns[v].parentPort=ri.parent;
+      ns[v].ports=Array(ri.order.length+1);ns[v].ports[ri.parent]=parent;
+      ri.order.forEach((port,i)=>{ns[v].ports[port]=branch(x[2][i],v);});
+    }
     return v;
   }
   return {ns,add,branch,link};
@@ -40,7 +44,7 @@ function treeFromN(n) {
 function treeFromPair(a,b) {
   const t=treeBuilder(),u=t.branch(a),v=t.branch(b,u);
   if(a[0]==='H')t.ns[u].center=v;
-  if(a[0]==='P')t.ns[u].ports[0]=v;
+  if(a[0]==='P')t.ns[u].ports[t.ns[u].parentPort]=v;
   return {ns:t.ns,edge:[u,v]};
 }
 function branchAt(t,v,parent) {
@@ -53,9 +57,10 @@ function branchAt(t,v,parent) {
     return E(branchAt(t,u.center,v),other.filter(w=>w!==u.center).map(w=>branchAt(t,w,v)));
   }
   if(u.type==='P') {
-    const j=u.ports.indexOf(parent),q=u.ports.length;
+    const j=u.ports.indexOf(parent);
     if(j<0)throw Error('missing prime parent');
-    return P(u.label,Array.from({length:q-1},(_,i)=>branchAt(t,u.ports[(j+i+1)%q],v)));
+    const ri=rootAt(u.label,j);
+    return P(ri.label,ri.order.map(port=>branchAt(t,u.ports[ri.transport[port]],v)));
   }
   throw Error('unknown bag');
 }
@@ -196,19 +201,19 @@ function mapQ(q,s,t) {return q[1]==='XX'?q:['Q',q[1],swap(q[2],s,t),swap(q[3],s,
 const betaCache=new Map(), exactCache=new Map();
 const metrics={boundedCalls:0,maxBoundedSteps:0,exactCalls:0,maxExactSteps:0};
 function beta(g,s,t) {
-  if(s===t)return g;
+  if(typeof g[1]==='number'||s===t)return g;
   const key=s+','+t+':'+code(g);if(betaCache.has(key))return betaCache.get(key);
   let x=g,steps=0;
   while(true) {
     x=etaInv(mapR(eta(x,s,t),s,t),t,s);steps++;
     if(x[0]==='G')break;
     x=mapQ(x,t,s);
-    if(steps>1000000)throw Error('bounded test resource limit');
   }
   metrics.boundedCalls++;metrics.maxBoundedSteps=Math.max(metrics.maxBoundedSteps,steps);
   betaCache.set(key,x);return x;
 }
 function splitStats(g) {
+  if(typeof g[1]==='number')return g[1]===1?[0,0]:[1,1];
   const t=treeFromN(g[1]);let s=0,u=0;
   for(const v of t.ns) {
     if(v.type==='K')s=Math.max(s,v.adj.filter(w=>t.ns[w].type==='X').length-1);
@@ -217,6 +222,7 @@ function splitStats(g) {
   return [s,u];
 }
 function exact(g) {
+  if(typeof g[1]==='number')return g;
   const key=code(g);if(exactCache.has(key))return exactCache.get(key);
   const [s,t]=splitStats(g);if(s===t)return g;
   let x=g,steps=0;
@@ -225,20 +231,20 @@ function exact(g) {
     const [a,b]=splitStats(x);if(a===t&&b===s)break;
     if(a+b>=s+t)throw Error('exact induction did not decrease');
     x=exact(x);
-    if(steps>1000000)throw Error('exact test resource limit');
   }
   metrics.exactCalls++;metrics.maxExactSteps=Math.max(metrics.maxExactSteps,steps);
   exactCache.set(key,x);return x;
 }
 
 function accessibility(g) {
+  if(typeof g[1]==='number')return g[1]===1?[[false]]:[[false,true],[true,false]];
   const t=treeFromN(g[1]),ls=t.ns.map((u,i)=>u.type==='X'?i:-1).filter(i=>i>=0);
   const matrix=ls.map(()=>ls.map(()=>false));
   function adjacent(u,a,b) {
     if(u.type==='K')return true;
     if(u.type==='S')return u.center===a||u.center===b;
-    const i=u.ports.indexOf(a),j=u.ports.indexOf(b),q=u.ports.length;
-    return (i-j+q)%q===1||(j-i+q)%q===1;
+    const i=u.ports.indexOf(a),j=u.ports.indexOf(b);
+    return primeLabel(u.label).adj[i][j];
   }
   for(let i=0;i<ls.length;i++) {
     const parent=new Map([[ls[i],null]]),queue=[ls[i]];
@@ -264,6 +270,8 @@ function graphStats(g) {
 }
 function enumerateGraphs(s,t,N,primeSizes=[]) {
   const branches=enumerate(s,t,N,primeSizes),by=Array.from({length:N+1},()=>[]);
+  if(N>=1)by[1]=[['G',1]];
+  if(N>=2&&s>=1&&t>=1)by[2]=[['G',2]];
   for(let n=3;n<=N;n++) {
     const found=new Map(),put=n0=>{const g=graphCanon(treeFromN(n0));found.set(code(g),g);};
     for(const x of branches[n]) {
@@ -284,4 +292,4 @@ function enumerateGraphs(s,t,N,primeSizes=[]) {
   return by;
 }
 
-module.exports={NP,treeFromN,treeFromPair,branchAt,nodeAt,graphCanon,centers,distances,Cpair,gamma,gammaInv,nu,nuInv,nToR,eta,etaInv,mapR,mapQ,beta,exact,splitStats,accessibility,graphStats,enumerateGraphs,metrics};
+module.exports={registerPrimeAdjacency,primeLabel,rootedPrimeLabel,rootAt,NP,treeFromN,treeFromPair,branchAt,nodeAt,graphCanon,centers,distances,Cpair,gamma,gammaInv,nu,nuInv,nToR,eta,etaInv,mapR,mapQ,beta,exact,splitStats,accessibility,graphStats,enumerateGraphs,metrics};

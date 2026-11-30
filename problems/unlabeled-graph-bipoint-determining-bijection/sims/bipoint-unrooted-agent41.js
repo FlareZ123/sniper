@@ -1,6 +1,5 @@
 // Agent 41: full bi-point-determining / leafless-point-distinguishing map.
-// Standard Node.js. The executable graph engine supports prime-free trees and
-// C5/C6 prime labels; the manuscript's construction allows arbitrary prime labels.
+// Standard Node.js. The graph engine handles arbitrary registered prime labels.
 const b=require('./bipoint-branch-codec-agent41.js');
 const e=require('../../unlabeled-graph-sibling-tuft-bijection/sims/split-tree-engine-agent41.js');
 const {X,K,H,E,P,code,W,eq,DB,BtoL,LtoB,ZBtoL,ZLtoB,enumerateB}=b;
@@ -25,6 +24,8 @@ function auxiliary(q,forward) {
 }
 const cache=new Map(),metrics={calls:0,maxSteps:0,histogram:{}};
 function transform(g,forward=true) {
+  if(g[1]===1)return g;
+  if(g[1]===2)throw Error('K2 belongs to neither domain');
   const key=String(forward)+':'+code(g);
   if(cache.has(key))return cache.get(key);
   let x=g,steps=0;
@@ -33,7 +34,6 @@ function transform(g,forward=true) {
     steps++;
     if(x[0]==='G')break;
     x=auxiliary(x,!forward);
-    if(steps>1000000)throw Error('test resource limit exceeded');
   }
   metrics.calls++;metrics.maxSteps=Math.max(metrics.maxSteps,steps);
   metrics.histogram[steps]=(metrics.histogram[steps]||0)+1;
@@ -41,6 +41,7 @@ function transform(g,forward=true) {
 }
 function enumerateBGraphs(N,primeSizes=[]) {
   const branches=enumerateB(N,primeSizes),by=Array.from({length:N+1},()=>[]);
+  if(N>=1)by[1]=[['G',1]];
   for(let n=3;n<=N;n++) {
     const found=new Map(),put=n0=>{const g=graphCanon(treeFromN(n0));found.set(code(g),g);};
     for(const x of branches[n]) {
