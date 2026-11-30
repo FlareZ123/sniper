@@ -74,6 +74,14 @@ string expr(int i){auto &n=nodes[i];if(n.parent<0)return n.base==0?"E":to_string
 long long tested=0;int maxnodes=300000,W;
 vector<array<uint64_t,3>> rm;vector<array<uint64_t,3>> fm;
 bool accept(int r,const Bits&a){array<uint64_t,3> m{};for(int j=0;j<W;j++)for(uint64_t x=a[j];x;x&=x-1){auto &v=rm[j*64+__builtin_ctzll(x)];for(int k=0;k<3;k++)m[k]|=v[k];}for(int i=0;i<16;i++)if(rs[i]==r+1&&(fm[i][0]&m[0])==fm[i][0]&&(fm[i][1]&m[1])==fm[i][1]&&(fm[i][2]&m[2])==fm[i][2])return true;return false;}
+bool ring(const Bits&a){
+ for(int j=0;j<W;j++)for(uint64_t x=a[j];x;x&=x-1){
+  const auto &p=ps[64*j+__builtin_ctzll(x)];
+  if(p[0]||!p[2])continue;int k=p[1]+p[2];if(k<2||k>5)continue;
+  bool eq=true;for(int h=0;h<4;h++)if(p[3+h]+(h==k-2))eq=false;
+  if(eq)return true;
+ }return false;
+}
 void insert(int r,int k,Bits a,int parent,int op,int base){auto &A=anti[r/2][k];int sz=card(a);
  for(int i:A)if(nodes[i].sz<=sz&&subset(nodes[i].a,a))return;
  int i=nodes.size();nodes.push_back({r,k,move(a),parent,op,base,sz,true});
@@ -92,7 +100,14 @@ int main(int argc,char**argv){if(argc>1)M=stoi(argv[1]);if(argc>2)maxnodes=stoi(
  for(int j=0;j<(int)prim.size();j++)insert(pr[j],j?1:0,bits(prim[j],W),-1,-1,j);
  for(size_t i=0;i<nodes.size();i++){if(!nodes[i].live)continue;int r=nodes[i].r,k=nodes[i].k;Bits a=nodes[i].a;for(int j=0;j<(int)ops.size();j++){auto &o=ops[j];if(k==0&&(!o.op||!o.other))continue;tested++;insert((r+o.r)%4,2,step(a,o),i,j,-1);}if(i%1000==0){size_t live=0;for(auto &R:anti)for(auto &A:R)live+=A.size();cerr<<"i="<<i<<" n="<<nodes.size()<<" live="<<live<<" tested="<<tested<<"\n";}}
  cerr<<"DONE n="<<nodes.size()<<" states="<<ps.size()<<" tested="<<tested<<"\n";
- long long checks=0;int retained=0;for(auto &R:anti)for(auto &A:R)for(int i:A){retained++;auto &n=nodes[i];if(n.k==2)assert(accept(n.r,n.a));for(auto &o:ops){if(n.k==0&&(!o.op||!o.other))continue;auto b=step(n.a,o);bool ok=false;for(int j:anti[((n.r+o.r)%4)/2][2])if(subset(nodes[j].a,b)){ok=true;break;}assert(ok);checks++;}}
+ long long checks=0;int retained=0,ringchecks=0;for(auto &R:anti)for(auto &A:R)for(int i:A){retained++;auto &n=nodes[i];if(n.k==2){assert(accept(n.r,n.a));if(n.r==0){assert(ring(n.a));ringchecks++;}}for(auto &o:ops){if(n.k==0&&(!o.op||!o.other))continue;auto b=step(n.a,o);bool ok=false;for(int j:anti[((n.r+o.r)%4)/2][2])if(subset(nodes[j].a,b)){ok=true;break;}assert(ok);checks++;}}
  for(int j=0;j<(int)prim.size();j++){bool ok=false;auto b=bits(prim[j],W);for(int i:anti[pr[j]/2][j?1:0])if(subset(nodes[i].a,b)){ok=true;break;}assert(ok);}
- cout<<"retained="<<retained<<" closure="<<checks<<"\n";
+ int pairs=0;for(int i=0;i<16;i++)for(int j=i+1;j<16;j++)if(rs[i]!=rs[j]){
+  bool ok=false;for(auto a:fs[i])for(auto b:fs[j]){
+   int k=a[0]+b[0];if(k<2||k>5)continue;bool eq=true;
+   for(int h=1;h<5;h++)if(a[h]+b[h]+(h==k-1))eq=false;
+   ok|=eq;
+  }assert(ok);pairs++;
+ }
+ cout<<"retained="<<retained<<" closure="<<checks<<" ring="<<ringchecks<<" complementary-pairs="<<pairs<<"\n";
 }
