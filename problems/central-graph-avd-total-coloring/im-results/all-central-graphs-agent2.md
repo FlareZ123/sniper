@@ -4,7 +4,7 @@ Agent 2, 30 November 2026. **Complete affirmative candidate** for Panda–Verma�
 
 ## Abstract
 
-For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For even order n>=4 with no component K_2, n+1 colors suffice. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
+For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For every even order n>=4, n+1 colors suffice, and equality holds unless G is complete. For all n>=4 the AVD-Type 1 graphs are exactly the complete G. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
 
 ## 1. Statement
 
@@ -16,7 +16,7 @@ The central graph C(G) has one original vertex for each vertex of G; each origin
   
     chi''_a(C(G)) <= Delta(C(G))+3.
 
-For even n>=4, if G has no connected component isomorphic to K_2, the stronger bound chi''_a(C(G))<=n+1 holds. The empty graph is vacuous if it is included with maximum degree zero.
+For even n>=4 the stronger bound chi''_a(C(G))<=n+1 holds (Section 7); the preliminary construction in Sections 4–6 proves this directly when G has no K_2 component. The empty graph is vacuous if it is included with maximum degree zero.
 
 ## 2. A local permutation observation
 
@@ -86,9 +86,31 @@ For n=3, C(G) is the triangle with some of its edges subdivided, hence a cycle o
 
 In each row cyclic entries at distance one or two differ; the three-color sets at successive vertices (each vertex entry with its two neighboring edge entries) are different, as direct inspection shows. These use at most five colors, which is Delta+3. This completes the proof.
 
-## 7. Source scope and novelty
+## 7. Exact classification in even order; Type 1 in every order n>=4
 
-- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question, not the general classification.
+The even-order bound can be strengthened to n+1 for **all** G, including arbitrary K_2 components. This gives a complete classification in even order. It is not necessary to distinguish nonadjacent original vertices from one another.
+
+Let n>=4 be even, q=n+1 odd, and let G have m isolated-edge components. Assign the 2m endpoints of these components the labels +/-1,...,+/-m modulo q, pairing the two endpoints of component i as i and -(m+1-i) for i=1,...,m. These are disjoint pairs, since 2m<=q-1. Their edge sums
+
+    c_i = 2i-m-1
+
+are pairwise distinct modulo q (they differ by nonzero integers of magnitude less than q), and each lies in the integer interval [-(m-1),m-1], hence is either zero or a label of an isolated-edge endpoint.
+
+The remaining labels are the consecutive interval m+1,...,q-m-1. Distribute them among the other components in contiguous blocks, using the tree perfect-matching labeling from Section 4. Color original vertices and original-original edges by 2u and u+v in Z/qZ, and use the incidence lemma for the other components. For each K_2 component uv, replace **both** incidences of its original color u+v, using u at the u incidence and v at the v incidence. These colors differ and were missing from their respective rows. The modified rows now each miss the single color c_i=u+v. The only possible equality of two original-vertex missing singleton sets is between the endpoints of the same K_2: the c_i are distinct and none is a label of a non-K_2 vertex. Such endpoints are not adjacent in C(G). Thus the missing singleton sets distinguish every original-original edge. The completion in Section 6 works unchanged, now using just q=n+1>=5 colors. This proves chi''_a(C(G))<=n+1 for every even n>=4.
+
+For any n>=4, if G is not complete then two original vertices are adjacent in C(G). Since all original vertices have degree n-1, a proper total coloring with n colors would use the entire color universe at both endpoints and cannot be AVD. Hence chi''_a(C(G))>=n+1. If G is complete, C(G) is its full subdivision. Using n colors indexed by original vertices, color each original vertex u by u, each incidence of subdivided edge uv at u by v and at v by u, and each subdivision vertex by any color other than u,v. This is proper, and every edge joins vertices with color-set sizes n and 3. It uses n colors, meeting the degree lower bound.
+
+Consequently, for n>=4:
+
+- chi''_a(C(G))=n if and only if G is complete (AVD-Type 1).
+- For **even** n and every noncomplete G, chi''_a(C(G))=n+1 (AVD-Type 2); Type 3 never occurs.
+- For odd n and noncomplete G, chi''_a(C(G)) is n+1 or n+2. The exact distinction between these cases remains open here.
+
+This sharpens the complete affirmative bound to an exact even-order classification and resolves the Type 1 part of the second question of Panda–Verma–Keerti. No separate full-classification count is claimed.
+
+## 8. Source scope and novelty
+
+- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question; Section 7 also resolves the Type 1 and even-order portions of the separate classification question, while odd-order noncomplete classification remains open.
 - A. Banerjee, *AVD Total Colorings of Subdivision Graphs, Joins, and Deleted Lexicographic Products*, [arXiv:2607.01979](https://arxiv.org/abs/2607.01979), Question 1.6. Version 2 (3 August 2026) covers several classes including regular graphs. The later [v4 record](https://arxiv.cnoctave.top/abs/2607.01979) dated 9 November 2026 explicitly strengthens Theorem 4.9 to connected order at least five and minimum degree at least two; its indexed abstract and §1.2 identify the remaining general question. The cyclic Latin-square palette setup overlaps this earlier work. The exact palette-preserving incidence lemma and isolated-edge repairs above replace the min-degree restriction. We do not claim priority for the known cyclic Latin-square setup.
 - A scoped search on 30 November 2026 found these partial results and no general affirmative theorem covering all G. The latest arXiv mirror identifies v4; the official cached PDF was v2. Further independent priority search, especially related late-2026 preprints, is required before counting the solution.
 
