@@ -109,3 +109,10 @@ The even-m repair theorem cannot simply be extended by asserting that one cross/
 A=\{01,02,12,14,21,23,30,40\}.
 \]
 Its degree vector is (2,2,2,1,1), of even sum. There is one internal H arc (0→1) and one internal C arc (2→3), so both internal counts are odd. The only possible cross/cross switch using these internal arcs would add 0→3 and 2→1, but 2→1 already exists. Nevertheless, moving vertex 2 from C to H changes the core to {3,4}, whose internal arc count is zero. This is a concrete reminder that odd-parity repair may require changing the cut, not just switching arcs within a fixed cut.
+
+
+A simple parity observation accompanies the example: for any core vertex x, let r_x,c_x be its internal out-/in-degrees and let b_x be the number of cross arcs incident to x. Since its total out- and indegree both equal d_x,
+\[
+r_x+c_x+b_x=2d_x,
+\]
+so b_x≡r_x+c_x (mod 2). Moving x from C into H changes m_C by r_x+c_x arcs, hence toggles its parity exactly when b_x is odd. Thus the odd-m case is immediately reduced to even m whenever some core vertex has odd cross degree; the remaining subcase has every core vertex incident to an even number of cross arcs.
