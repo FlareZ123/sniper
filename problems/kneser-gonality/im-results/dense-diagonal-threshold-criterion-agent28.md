@@ -71,4 +71,4 @@ elements. For \(k\ge r+3\) and \(r\ge3\), this is at least k because \((r-1)k\ge
 
 ## Use
 
-For each fixed r, the only remaining numerical obligation for this criterion is the explicit finite inequality \(N_0>2B_0\). The r=6,7,8,9 cases are verified in [diagonal-threshold-r6-r7-agent28.py](../sims/diagonal-threshold-r6-r7-agent28.py) and yield the separate exact diagonal manuscripts. This criterion does not itself establish that inequality for all r,k.
+For each fixed r, the only remaining numerical obligation for this criterion is the explicit finite inequality \(N_0>2B_0\). The r=6,7,8,9,10,11 cases are verified in [diagonal-threshold-r6-r7-agent28.py](../sims/diagonal-threshold-r6-r7-agent28.py) and yield the separate exact diagonal manuscripts. This criterion does not itself establish that inequality for all r,k.
