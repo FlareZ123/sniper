@@ -35,6 +35,8 @@ In particular M(2)<=1/2 and M(3)<=2/3, improving the source's 5/9 and 11/16. For
 
 The [exact three-position flag certificate](im-results/flag3-bounds-agent3.md) and explicit weighted nine-type construction give 0.448167587 <= M(2) <= 0.454129. The upper bound uses a positive-definite 9-by-9 integer matrix and 729 integer inequalities, followed by averaging over three iid symbols. [Standard-library verifier](sims/flag3-certificate-agent3.py) also checks the lower construction exactly. Both source bounds improve, but a gap remains.
 
+The stronger [four-position flag certificate](im-results/flag4-bounds-agent3.md), with 3867 orbit representatives and exact positive-definite matrices of dimensions 9,33,33, gives 0.44820229263323... <= M(2) <= 0.448894069. [Verifier](sims/flag4-certificate-agent3.py). The gap is below 0.000692.
+
 ## Remaining work
 
 Exact M(2) and M(d) generally; exact finite gamma(q,d); stronger leading-order large-d density bounds; independent reviews and priority adjudication. This new lower bound is not an exact solution of Problem I.2, and is not included in the internally verified complete-solution count.
