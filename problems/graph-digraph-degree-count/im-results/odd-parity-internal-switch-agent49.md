@@ -131,11 +131,11 @@ First, there is no H-internal arc x->y with x!=b and y!=b. For any C arc t->v wi
 
 Thus every H-internal arc starts at b or ends at b, and at most one H arc enters b. Let x be its H-in-neighbor if it exists. Since b has at least two H-outneighbors, choose y with b->y and y!=x. There is no H-internal out-arc from y: an arc y->b would make y a second H-in-neighbor of b, and an arc y->z with z!=b was just ruled out. Balance at y therefore forces a cross arc y->w for some w in C.
 
-We now show that every t in T has the C-internal arc t->w, which is impossible. Fix t in T and its unique cross out-neighbor z_t.
-- If z_t!=b, choose v in T other than the unique C-outneighbor of t. Type II applied to t->z_t and b->v forces b->z_t. If t->w were absent, Type II applied to t->z_t and y->w would force y->z_t. But b->z_t is already present, and y!=b, so y->z_t would give z_t two H-in-neighbors, impossible.
-- If z_t=b, Type II applied to t->b and y->w forces t->w unless y->b is present. The latter is impossible because x is the unique H-in-neighbor of b and y!=x.
+Choose t in T with t!=w and t->w absent. Such a t exists because |T|>=3 and w has internal C-indegree at most one. Let z_t be t's unique cross out-neighbor.
+- If z_t!=b, choose v in T distinct from t and from its unique C-outneighbor. Type II applied to t->z_t and b->v forces b->z_t. Since t!=w and t->w is absent, Type II applied to t->z_t and y->w would force y->z_t. But b->z_t is already present, and y!=b, so y->z_t would give z_t two H-in-neighbors, impossible.
+- If z_t=b, Type II applied to t->b and y->w would force y->b, impossible because x is the unique H-in-neighbor of b and y!=x.
 
-Hence t->w exists for every t in T. But each C vertex has internal indegree at most one (it is zero outside T and exactly one on T), so at most one t in T can point to w. This contradicts |T|>=3.
+This contradiction rules out the chosen cross arc y->w, while balance at y required such an arc.
 
 The case of exactly one H-internal high-indegree vertex follows by transposing all arcs. Together with Steps 2 and 4, this closes the case split for the candidate dichotomy proof.
 ### Step 4: Neither exceptional vertex exists
