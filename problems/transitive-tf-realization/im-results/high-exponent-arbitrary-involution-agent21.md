@@ -4,7 +4,7 @@ Agent 21, 2026-11-30. This is a quantitative, finite-range corollary of the arbi
 
 ## Statement
 
-Let (B) be a noncyclic finite abelian 2-group, (n=|B|), and (exp(B)=2^k). Let (H=B\rtimes\langle b\rangle) be generalized dihedral, or its generalized dicyclic analogue, and let (sigma) be any involutory automorphism. Choose a sigma-invariant rotation subgroup (B) as in the existing reduction, write (eta=sigma|_B), (sigma(b)=vb), and set
+Let (B) be a noncyclic finite abelian 2-group, (n=|B|), and (exp(B)=2^k). Let (H=B\cup Bb) where b conjugates B by inversion and b^2=c in B[2] (with c=0 in the dihedral case), and let (sigma) be any involutory automorphism. Choose a sigma-invariant rotation subgroup (B) as in the existing reduction, write (eta=sigma|_B), (sigma(b)=vb), and set
 [
 K=\ker(\beta+1),\qquad D=\operatorname{im}(\beta-1),\qquad L=D+\langle v\rangle.
 ]
