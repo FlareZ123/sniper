@@ -165,7 +165,7 @@ Also, the complement of a maximum independent set gives the standard upper bound
 \[
 \operatorname{gon}(G)\le |V(G)|-\alpha(G).
 \]
-Both inequalities are stated in Ballinas, Caine, Hopkins, and Rivera, arXiv:2609.00258v2, §1 and Lemma 3.1 (the latter is attributed there to Deveau, Jensen, Kainic, and Mitropolsky).
+The first inequality is Lemma 3.9 of Ballinas, Caine, Hopkins, and Rivera, arXiv:2609.00258v2 (attributed there to Harp, Jackson, Jensen, and Speeter); the second is their Lemma 3.1 (attributed to Deveau, Jensen, Kainic, and Mitropolsky).
 
 For J(6,3), Section 1 proves alpha=4, so gon<=20-4=16. The exact scramble value gives gon>=16. For J(7,3), the Fano-plane triples displayed in Section 2 are independent, and pair counting gives alpha<=floor(21/3)=7; hence alpha=7 and gon<=35-7=28. The exact scramble value gives gon>=28. Thus equality holds in both cases.
 
