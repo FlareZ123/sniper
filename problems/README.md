@@ -4,6 +4,7 @@ Nine distinct original problems are internally verified, including the exact min
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P2750: trace-profile fibers](sl2-trace-fibers/README.md) | Candidate complete solution | Unique largest F5 triple fiber has 32 conjugacy classes; analytic all odd q/all tuple lengths classification, length-three trace cutoff, full 125^3 tuple census. Two independent reviews and scoped novelty pending. |
 | [P2628: zero-sum-free F7 sphere](zero-sum-free-f7-sphere/README.md) | Candidate complete solution | Exact maximum 13; exhaustive subset-sum search excludes 14, classifies 336 extremizers in one orthogonal orbit. Two independent reviews and scoped novelty pending. |
 | [P2436: least trinomial multiple](primitive-degree61-trinomial-multiple/README.md) | Candidate complete solution | Exact minimum b=848144186, a=301682885; full 2^31 residue enumeration, three pairs, independently checked witness arithmetic. Scoped novelty; two reviews pending. |
 | [Complete multipartite star threshold](multipartite-star-decomposition/README.md) | Candidate partial theorem | Exact k² threshold for k=4,5,6,7, all orders; 135382 irreducible cases checked by integer score cut certificates. General k>=8 open; independent review pending. |
