@@ -255,7 +255,7 @@ This improves the previous 8delta metric-floor diameter estimate **only for comm
 
 Let a,b,v,w be four label indices (vertices may repeat). Set
 
-    j=q_ab, c=M-j, x=q_av, y=q_aw, 0<=x<=y<=j.
+    j=q_ab, c=M-j, x=q_av, y=q_aw, 0<=x<=y.
     g=(x+y-q_vw)/2.
 
 Suppose each terminal of floor depth y among v,w has floor distance to b at least j-y. Then
@@ -264,9 +264,9 @@ Suppose each terminal of floor depth y among v,w has floor distance to b at leas
 
 To prove this, use Section 2's two-arm sampling from a to v,w. Its cardinality is exactly x+y+1-floor(g), irrespective of which terminal residue is smaller. Each chosen point has a-distance Lt+s_i with t<=y. If t<y, then its a-distance is at most Ly-1, and its b-distance is at least d(a,b)-(Ly-1)>=(j-y)L+1. If t=y, it is the arm's own terminal (its floor depth is y), whose b-distance is at least (j-y)L by hypothesis.
 
-On a shortest a-b path select the j-y vertices at distances 0,L,...,(j-y-1)L from b (none if j=y). These suffix points are pairwise L-separated and have distance at least L from every rooted sample, by the difference in b-distances. The union is a packing, so
+On a shortest a-b path select the max(0,j-y) vertices at distances 0,L,...,(j-y-1)L from b (none if j<=y). These suffix points are pairwise L-separated and have distance at least L from every rooted sample, by the difference in b-distances. The union is a packing, so
 
-    M+1 >= x+y+1-floor(g)+(j-y) = x+j+1-floor(g).
+    M+1 >= x+y+1-floor(g)+max(0,j-y) >= x+j+1-floor(g).
 
 Thus floor(g)>=x-c, implying (13).
 
@@ -306,4 +306,4 @@ As in Section 8.3, even r has a matching edge of floor weight M, and odd r>=5 ha
 
 For pairs involving a,b this is already equality by the complementary identities. The line sum is at most M floor(r^2/4), whereas the actual floor sum equals that number. All individual upper bounds must thus be equalities. Section 8.3's gap identity now gives exactly the balanced endpoint / free median classification for r>=4. The r=2 case is immediate. For r=3, F=2M and the pair bound q<=M imply all three triangle inequalities, since each edge is at most half the perimeter. The same integer tripod representation follows. Repeated labels cause no issue because their floor distance is zero; the sampling and cut arguments are on label indices.
 
-For the original unrounded distance equality the realizations and common residue k in Section 8.4 still apply unchanged. This unrestricted floor equality theorem strictly strengthens Section 8, and makes its common-residue assumption unnecessary for equality; that section is retained as a distinct shorter proof for the tied-residue case. The new prefix-suffix lemma is fully analytic. Independent review, formal verification and literature priority checks of Sections 8–10 remain pending.
+For the original unrounded distance equality the realizations and common residue k in Section 8.4 still apply unchanged. This unrestricted floor equality theorem strictly strengthens Section 8, and makes its common-residue assumption unnecessary for equality; that section is retained as a distinct shorter proof for the tied-residue case. The new prefix-suffix lemma is fully analytic. [Standalone Lean formalization](prefix-suffix-packing-agent39.lean), commit `eef3b8715c97263d735ea996e596082e0b605a2d`, checked locally using Lean 4.36.0-rc2: `prefix_suffix_bound`, `prefix_suffix_relaxed`, `prefix_suffix_metric`, and `diametral_line_cap` all print only propext, Classical.choice, Quot.sound. Exact checked blob `6e25314da67e70adc82ebfd97fc3efc2b6887856` matches the remote file. This proves the prefix/suffix union of separated sample lists and numerical cap, including the case y>j (empty suffix). The five-label cut-support and final equality classification arguments remain analytic, not yet formalized. Independent review and literature priority checks of Sections 8–10 remain pending.
