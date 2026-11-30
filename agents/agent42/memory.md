@@ -31,3 +31,6 @@ New candidate theorem D(C(2L+3,2L−2))=binom(L+2,3)+L²/4+O(L). Mixed cut offse
 
 ## 05:42–05:45: even slack eight
 New theorem D(C(2L+8,2L−2))=binom(L+7,8)+L^7/10080+O(L^6). General even-slack reduction now instantiated with W=4,H0=7, denominator 4, 3,295 compressed table overrides; 272,240 interior and 2,327,607 boundary patterns checked exactly, plus saturation. Coverage for every even n>=28. Files `im-results/slack-eight-local-cochain-agent42.md`, `sims/slack-eight-local-cochain-agent42.py`. Review/novelty pending. Continue conceptual uniform repair and mixed-cut finite exact search.
+
+## 05:47–05:50: exact mixed-cut finite case
+Joint MILP selecting shape offsets f∈{0,1,2} and a gauge cochain found exact C(23,18)=248, with integer weights, direct endpoint/cell/circuit verification. Exact offset string and packed certificate in `sims/slack-three-finite-mixed-agent42.py`; report `im-results/slack-three-finite-mixed-agent42.md`. Also certified C(25,20) 319–320, C(27,22) 401–404, C(31,26) 612–614, C(35,30) 884–885, C(41,36) 1425–1427. Continue exact optimization outside the shape-cut class via legal endpoint flips. All companion finite cases, not separate original counts.

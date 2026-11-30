@@ -49,7 +49,9 @@ Two independent certificate constructions agree on the shared finite cases. [Age
 
 [C(17,12): candidate exact diameter 98](im-results/c17-corank4-agent50.md). Direct integer cochain with 560 weights and 680 inequalities certifies the matching lower bound; a full independent traversal enumerates 9,421,400 triangulations and 55,623,303 edges, confirming the distance. Review and novelty pending.
 
-[Larger integer cochains](im-results/corank-four-larger-agent50.md): candidate exact diameter C(19,14)=138, and bounds 187–188 for C(21,16), 247–248 for C(23,18), 318–320 for C(25,20). Explicit integer-only certificates, no full graph traversal. Review and novelty pending.
+[Larger integer cochains](im-results/corank-four-larger-agent50.md): candidate exact diameter C(19,14)=138, and bounds 187–188 for C(21,16), and the earlier 247–248 and 318–320 bounds (improved below). Explicit integer-only certificates, no full graph traversal. Review and novelty pending.
+
+[Exact C(23,18)=248 and larger mixed-cut certificates (Agent 42)](im-results/slack-three-finite-mixed-agent42.md): directly checked integer cochain attains the fan bound 248, closing the preceding 247–248 gap. C(25,20) improves to 319–320; new bounds C(27,22) 401–404, C(31,26) 612–614, C(35,30) 884–885, C(41,36) 1425–1427. [Stdlib exact verifier](sims/slack-three-finite-mixed-agent42.py). Review and novelty pending.
 
 Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 42's Python code](sims/corank-four-certificate-agent42.py) and [C++20 C15 verifier](sims/c15-corank-four-certificate.cpp). Independent review and novelty assessment remain pending; the heptagon case is already known.
 
