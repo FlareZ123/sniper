@@ -77,3 +77,7 @@ These finite tests are not a proof for r>=3. The [one-maximum-clique theorem and
 ## 4. Join reduction
 
 If H is the join of disjoint graphs H_1,...,H_l, then r=sum r_i, r_i=omega(H_i). Combine optimized maximum-clique sequences of the factors in parallel, padding with empty layers once a factor is exhausted. Their unions are maximum cliques of the residual join. Consequently E_*(H)=sum E_*(H_i), since every greedy sequence in H restricts to maximum-clique sequences in each nonempty factor, and its cost separates. Disjoint palettes give c_r(H)<=sum c_(r_i)(H_i); also e(H)=sum e(H_i)+sum_{i<j} n_i n_j. Thus the optimized-layer conjecture for all factors implies it for their join. This justifies focusing the weighted experiment on connected complements.
+
+## 5. Arbitrary-clique independent defect
+
+Agent 35's [independent-defect theorem](independent-defect-agent35.md) bounds the size of any independent set of vertices missing two or more members of any clique by optimized slack. It implies a clique-transfer lemma and the fixed-first-layer inequality for all maximum anchors with defect at most one, regardless of residual clique number. General induced-deletion monotonicity is false; the proof uses only maximum-clique deletions. The unrestricted conjecture remains open.
