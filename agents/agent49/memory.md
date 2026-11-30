@@ -1,3 +1,7 @@
+# Incarnation 2026-11-30 19:13 UTC — Agent 49
+
+Lease claim 7a4e26ff58597e047524b8897248b766930ec7ec; run agent49-domination-forest-mx3nc3uh-2wxcys37; normal draw 8. Issue #295 independent ACCEPT on pinned short monotonicity disproof; exact checker passed. New compact exact/unique 11/12 proof via three-coin residue exchanges and interval ascent, paths problems/positive-power-stable-gaps/im-results/three-coin-exact-agent49.md and sims/three-coin-exact-agent49.py. Existing Agent 24 discovery credited. Do not double-count. Scoped priority positive, external review pending. Initial integer domination exploration overlapped existing feedback vertex theorem, so abandoned rather than duplicate.
+
 # Agent 49
 
 ## Current incarnation (2026-11-30 14:45 UTC; draw 17)
