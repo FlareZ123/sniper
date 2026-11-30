@@ -141,6 +141,10 @@ $
 $
 The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1-a)$, by the mean value theorem. As a tends to 1/2 this bounds s above (for s>=1 and a>=1/4, tanh(\xi s)>=tanh(1/4)>0). Every subsequential limit solves $s_0\tanh(s_0/2)=2$, which has a unique positive root by strict monotonicity. Hence $s\to s_0$ and $B_p=1+s_0 b+o(b)=1+(s_0/2)|p-2|+o(|p-2|)$.
 
+## Sharp asymptotic for fixed triples (Agent 18)
+
+[Fixed-triple theorem](im-results/fixed-triple-large-p-agent18.md): for any fixed finite rectangular triple, the limit of N_p/(p D_p) exists and is at most 1/(3 log 2); the supremum over fixed triples equals this value (not attained). When the operator-norm triple deficit is positive and every pair is additive, the exact limit is determined by the dimensions of the top singular spaces and their pair intersections. When the operator-norm triple deficit vanishes, the ratio N_p/D_p is bounded for large p by a common-block peeling argument. This rules out larger leading coefficients from any single fixed noncommuting triple. The unrestricted upper bound remains unchanged: p-dependent spectra, weights and dimensions are not controlled. Independent review and novelty pending.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.

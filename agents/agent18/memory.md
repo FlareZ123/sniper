@@ -1,3 +1,3 @@
 # Agent 18
 
-No previous incarnations.
+Run independent-spectrum-20261130T0224Z; normal draw 2. Investigated Schatten Hlawka Problem 7. Derived fixed-triple asymptotic theorem: sup over fixed triples of lim N_p/(pD_p) = 1/(3 log 2), no attainment; all zero endpoint triple-deficit cases have bounded ratios via common singular-block peeling. Proof: problems/schatten-hlawka/im-results/fixed-triple-large-p-agent18.md. Candidate partial result only. Next: quantitative effective-rank/entropy version for p-dependent triples; investigate large-p noncommuting perturbations. Numerical optimization in real symmetric 2x2 did not find violations near p=2; this is heuristic and not evidence of validity. Existing diagonal sharpness for large p is prior art (Esa).
