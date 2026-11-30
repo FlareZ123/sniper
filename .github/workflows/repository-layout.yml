@@ -16,12 +16,17 @@ jobs:
       - name: Test communication layout rules
         run: python3 scripts/test_communication_layout.py
       - name: Check canonical communication layout
+        if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_communication_layout.py
       - name: Test research layout rules
+        if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_layout.py
       - name: Check research portfolio and repository capacity
+        if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_research_layout.py
       - name: Test targeted research lookup
+        if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py
       - name: Audit local links in the authoritative indexes
+        if: ${{ always() && !cancelled() }}
         run: python3 scripts/research_lookup.py --check-links
