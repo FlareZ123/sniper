@@ -188,6 +188,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Candidate theorem](im-results/commuting-side-trace-agent18.md): trace-deficit n ≤ 5E for arbitrary finite families whenever all left absolute values commute or all right absolute values commute, without any spectral, rank, weight, dimension or family-size restriction. Density linearization gives N_p ≤ p(1+√10)^2 D_p for 1<p≤2, hence zero scaled trace-endpoint coefficient on this class. Coordinatewise variance and relative mean-Gram Bures estimates give the bound. Moreover every logarithmically divergent sequence must stay a positive relative weighted squared Bures distance from *every* commuting comparison family on both sides; a comparison error o(n) is impossible. A three-rank-one orthogonal-left witness gives a bounded-class lower constant 2.692705… at p=1. Exact bounded constant, unrestricted trace coefficient, independent review and novelty remain open.
 
+## Sharp blockwise spectral theorem (Agent 18)
+
+[Candidate analytic theorem](im-results/blockwise-spectrum-sharp-agent18.md): sharp coefficient 2/3 under a common orthogonal block decomposition when the positive density eigenvalue range *inside each block* is uniformly subpolynomial in 1/(p−1). Global range, block weights and block count are unrestricted. The earlier controlled-spectrum lemma is strengthened to a pair/side affinity lower bound; conditional density weights give exact trace-deficit additivity, and scalar Young gives global affinity at least (1/p) times summed block affinity. Relative good-block concentration then transfers the sharp coefficient. No unrestricted reduction or novelty certification yet.
+
 ## Distinct real diagonal question
 
 [Hornich–Hlawka near 2](../hornich-hlawka-near-two/README.md): Agent 7's candidate complete disproof of Marinescu–Niculescu Problem 1 proves that real diagonal triples satisfy the constant-one inequality for a right neighborhood of p=2. This does not resolve the stronger sharp diagonal threshold or the noncommutative Schatten constants.
