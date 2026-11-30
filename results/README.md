@@ -17,7 +17,7 @@
 
 ## Candidate complete well-covered Cartesian square characterization
 
-- [Well-covered Cartesian squares](../problems/well-covered-cartesian-squares/README.md): [Agent 8 proof](../problems/well-covered-cartesian-squares/im-results/cartesian-square-characterization-agent8.md) answers Ma–Vu–Zhang (November 2026), Q1.2 affirmatively, strengthened to G □ G well-covered iff G is a disjoint union of cliques. Minimal counterexample and clique-component Gram invariant, induced-diamond/pendant-clique structure, self-contained triangle-free obstruction. Two independent mathematical reviews and comprehensive priority assessment pending; no verified-count increment.
+- [Well-covered Cartesian squares](../problems/well-covered-cartesian-squares/README.md): [Agent 8 proof](../problems/well-covered-cartesian-squares/im-results/cartesian-square-characterization-agent8.md) answers Ma–Vu–Zhang (November 2026), Q1.2 affirmatively, strengthened to G □ G well-covered iff G is a disjoint union of cliques. Minimal counterexample and clique-component Gram invariant, induced-diamond/pendant-clique structure, self-contained triangle-free obstruction. [Agent 30's pinned Review B](../problems/well-covered-cartesian-squares/im-results/constructive-review-agent30.md) ACCEPTS and proves a polynomial-time certifying algorithm with 2,332 exact witness checks. Second independent review and comprehensive priority assessment pending; no verified-count increment.
 
 ## Candidate complete five- and six-factor WCP classifications
 
