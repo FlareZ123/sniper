@@ -105,3 +105,6 @@ Issue #282 can be closed on its explicit completion criterion (counterexample). 
 
 
 README correction checkpoint: restored the existing exact n=8 companion and Agent 28 two-gap construction paragraph, which was inadvertently removed while replacing the stale strict-below status. Replaced the stale “next step: rank-one test for the star divisor” with the proved Dhar X-reduced obstruction. The problem README now distinguishes the k=3 counterexample, the n=8/k>=3 companion, and the still-open different-divisor gap-two gonality question.
+
+
+Cross-linked the all-k Dhar obstruction to the obvious h=2 star divisor into the primary Kneser gonality synthesis, making its scope explicit: this is not a general lower bound and does not resolve high-excess alternatives.
