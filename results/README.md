@@ -19,6 +19,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Lee Conjecture 6.6: Nakano variable-exponent rigidity](../problems/nakano-hlawka-near-two/README.md): candidate complete disproof. Every measurable exponent in a universal interval [2-epsilon,2] yields Hlawka Luxemburg norm, including nonconstant exponents. [Complete proof](../problems/nakano-hlawka-near-two/im-results/nakano-near-two-stability-agent7.md) uses at-most-eight-coordinate sampling and singular-diagonal Hessian estimates. Independent reviews and novelty pending; not counted as internally verified.
+
 - [P2750: trace-profile fibers](../problems/sl2-trace-fibers/README.md): complete candidate, unique zero profile has 32 GL2(F5) orbits. Uniform all odd q and all m classification of every realized profile, length-three trace cutoff and Burnside count. Exact finite census finds 16400 orbits, 15625 profiles. Two independent reviews pending.
 
 - [P2628: zero-sum-free F7 sphere](../problems/zero-sum-free-f7-sphere/README.md): complete candidate maximum 13, with 336 extremizers in one O(3,7) orbit. Exact bitset branch-and-bound excludes every 14-set; direct orbit and witness checker. Lower bound prior; two independent reviews pending.
