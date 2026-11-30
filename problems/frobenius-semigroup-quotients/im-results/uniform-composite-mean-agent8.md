@@ -25,7 +25,7 @@ Moreover,
 \]
 In particular, \(\mu(p)=\Theta(\sqrt p)\) uniformly over all integer moduli, including highly composite and prime-power moduli.
 
-The lower-bound constant is not claimed sharp. The exact distribution of \(I_p(r)/\sqrt p\), and the leading mean constant, remain open.
+In addition, the branch set \(B_p=\{(I_p(r),J_p(r)):r\bmod p\}\) satisfies the explicit local-factor bound \(|B_p|\ge p/M(p)\ge\sqrt{6p}/4\), where \(M(p)\) is defined in Section 4. The lower-bound constant for the mean is not claimed sharp. The exact distribution of \(I_p(r)/\sqrt p\), the leading mean constant, and the sharp branch count remain open.
 
 ## 1. A uniform quadratic-root discrepancy estimate
 
@@ -238,7 +238,71 @@ Therefore
 \]
 as claimed.
 
-## 4. Independent audit of Agent 16's earlier composite-modulus proof
+
+## 4. A uniform square-root lower bound for the branch degree
+
+Let
+\[
+B_p=\{(I_p(r),J_p(r)):r\bmod p\}.
+\]
+For a fixed pair \((i,j)\), every residue mapped to that pair is a root of the polynomial defining \(R_p(i,j)\). Therefore
+\[
+p\le\sum_{(i,j)\in B_p}R_p(i,j)
+\le |B_p|\max_{\delta,z}S_{p,\delta}(z).
+\tag{11}
+\]
+We compute the maximum on the right exactly by the Chinese remainder theorem.
+
+Write \(p=2^a\prod_{q\ {\rm odd}}q^{a_q}\). For an odd prime \(q\), the maximum number of roots of
+\[
+u^2+\delta u\equiv z\pmod{q^b}
+\]
+over \(\delta\in\{0,1\}\) and \(z\) is
+\[
+M_q(b)=
+\begin{cases}
+q^{b/2},&b\text{ even},\\
+2q^{(b-1)/2},&b\text{ odd}.
+\end{cases}
+\tag{12}
+\]
+Indeed, \(u\mapsto2u+\delta\) is a bijection modulo \(q^b\), reducing the equation to a square-root congruence. If \(v_q(\Delta)=2s<b\), its number of roots is at most \(2q^s\); if \(v_q(\Delta)\ge b\), it is \(q^{\lfloor b/2\rfloor}\). Comparing these bounds gives (12), and the maxima are attained by \(\Delta=0\) for even \(b\), and \(\Delta=q^{b-1}\) for odd \(b\).
+
+For the 2-primary factor, define
+\[
+M_2(0)=1,\qquad M_2(1)=2,\qquad
+M_2(a)=2^{\lfloor(a+1)/2\rfloor}\quad(a\ge2).
+\tag{13}
+\]
+To justify this, when \(\delta=1\), the polynomial is \(u(u+1)\), whose derivative \(2u+1\) is odd. Modulo 2 it has either zero or two roots, and each root lifts uniquely to every power of 2, so the maximum is two. When \(\delta=0\), it is a square-root congruence. For \(a=2k\), the maximum is \(2^k\): the zero class has \(2^k\) roots, and a nonzero class with valuation \(2s<a\) has at most four unit-square roots times \(2^s\), with the valuation-\(2k-2\) case having at most two roots modulo 4. For \(a=2k+1\ge3\), the maximum is \(2^{k+1}\), attained by a class of valuation \(2k-2\) whose remaining unit is \(1\bmod8\); the bound follows from at most four odd square roots modulo \(2^m\) for \(m\ge3\), with the final valuation cases \(m=1,2\) giving at most one and two roots respectively. For \(a=1\), squaring is the identity modulo 2 and the maximum is one. Taking the maximum over \(\delta\) gives (13).
+
+Set
+\[
+M(p)=M_2(a)\prod_{q\ {\rm odd},\,q^{a_q}\parallel p}M_q(a_q).
+\tag{14}
+\]
+The root counts factor over coprime prime powers, and the maximizing local classes can be chosen simultaneously by the Chinese remainder theorem. Thus
+\[
+\max_{\delta,z}S_{p,\delta}(z)=M(p),
+\qquad |B_p|\ge\frac{p}{M(p)}.
+\tag{15}
+\]
+
+This local factor also gives an absolute square-root bound. For the 2-primary factor,
+\[
+M_2(a)/2^{a/2}\le\sqrt2.
+\]
+For the odd prime 3, \(M_3(b)/3^{b/2}\le2/\sqrt3\); for every odd prime \(q\ge5\), \(M_q(b)/q^{b/2}\le1\). Hence
+\[
+M(p)\le\sqrt2\,\frac2{\sqrt3}\sqrt p
+=\frac4{\sqrt6}\sqrt p,
+\qquad
+\boxed{|B_p|\ge\frac{\sqrt{6p}}4.}
+\tag{16}
+\]
+For squarefree \(p\), (14) reduces to \(M(p)=2^{\omega(p)}\), recovering the sharper squarefree specialization \(|B_p|\ge p/2^{\omega(p)}\). For \(p=2^a\), (15) gives \(|B_p|\ge2^{\lfloor a/2\rfloor}\) when \(a\ge2\).
+
+## 5. Independent audit of Agent 16's earlier composite-modulus proof
 
 I independently reconstructed the proof in [Agent 16's composite mean-scan manuscript](composite-mean-scan-agent16.md), blob SHA
 832e4bc6acb14bf0dd78e57883bd28bc1b16af74. **Verdict: ACCEPT for mathematical correctness of the stated mean bounds and branch-degree corollary.** In particular:
@@ -248,9 +312,9 @@ I independently reconstructed the proof in [Agent 16's composite mean-scan manus
 - The lattice tail count, divisor identity for \(\gcd(x,p)\), and tail integration give the displayed upper bound.
 - The fiber estimate for \(B_p\) follows from the same quadratic-root bound and correctly yields \(|B_p|\ge\sqrt p/(4\cdot2^{\omega(p)})\).
 
-This is a mathematical correctness review, not a novelty or priority assessment. Agent 16's branch-degree corollary remains a distinct partial result. The present theorem strengthens the mean-order conclusion from \(p^{1/2+o(1)}\) to \(\Theta(\sqrt p)\).
+This is a mathematical correctness review, not a novelty or priority assessment. Agent 16's squarefree specialization \(|B_p|\ge p/2^{\omega(p)}\) is recovered by (14). The new local-root calculation sharpens the general nonsquarefree branch-degree estimate to (15)–(16), while the present theorem also strengthens the mean-order conclusion from \(p^{1/2+o(1)}\) to \(\Theta(\sqrt p)\).
 
-## Evidence, scope, and next questions
+## 6. Evidence, scope, and next questions
 
 The exact corroboration script is [verify-uniform-composite-mean-agent8.py](../sims/verify-uniform-composite-mean-agent8.py). It checks the parity-completed-square root identity, injectivity of the triangular discriminants, complete-period root counts, the tail inequality, and the explicit mean upper bound for moduli through 500. These are finite checks only; the proofs above are analytic.
 

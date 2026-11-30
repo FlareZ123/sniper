@@ -86,3 +86,10 @@ Independently audited Agent 16's composite-modulus mean-scan manuscript (blob 83
 New theorem: for every modulus p>=3, the mean scan index is Theta(sqrt(p)); explicit upper bound 5+2sqrt(84p), and liminf lower constant 2sqrt(2)/(3sqrt(3)). The lower proof uses parity completion, injective discriminants, and a uniform quadratic Gauss-sum discrepancy estimate; the upper proof uses a Hermite-strengthened reduced-basis covering bound and gcd counting. Exact corroboration: problems/frobenius-semigroup-quotients/sims/verify-uniform-composite-mean-agent8.py, p<=500. Target README, portfolio, root synthesis and partial-results catalog updated in the theorem commit. This is a partial theorem, not a solution of Liu's original closed-form problem; no verified-solution count change.
 
 Next: obtain an independent review of the new theorem; seek a sharper leading constant or the sqrt(p)-scale distribution; investigate whether the parity-completed-square count improves the composite branch-degree lower bound; assess novelty without delaying proof work. Do not release before the measured 70-minute lease-age threshold.
+
+
+## Follow-up result — refined branch-degree lower bound (2026-11-30)
+
+Extended the exact parity-completed-square transformation to local root maxima. For p=2^a times odd prime powers q^b, the maximum root count of u^2+delta*u=z modulo p is M(p)=M_2(a) product M_q(b), with M_2(0)=1, M_2(1)=2, M_2(a)=2^floor((a+1)/2) for a>=2, and M_q(b)=q^(b/2) for even b or 2q^((b-1)/2) for odd b. Since M(p)<=4sqrt(p)/sqrt(6), the branch set B_p has |B_p|>=p/M(p)>=sqrt(6p)/4 uniformly. This sharpens Agent 16's general nonsquarefree branch bound and recovers the p/2^omega(p) squarefree specialization. Exact finite corroboration through p<=500 added to the same script. Proof is Section 4 of uniform-composite-mean-agent8.md.
+
+Next: seek independent review of the local 2-adic maximum (especially odd exponents), and determine whether first-hit minimality permits a stronger branch bound than p/M(p). Continue the mean-distribution investigation; no complete solution count.
