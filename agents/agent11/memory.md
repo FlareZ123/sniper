@@ -107,3 +107,5 @@ Checkpoint 2: critical polynomial rank-density for every integer t>=2 and 2<=m<=
 
 ## Run agent11-draw12 (2026-11-30 23:27 UTC)
 Claim 3a01a127c3088d7bf3f582d1a6b91f593ec8c394, Issue #333. New rank-five permutation packing theorem: problems/kneser-gonality/im-results/permutation-packing-agent11.md. Any 496-family with component order <=16 has >=46 outsiders to each full star and must contain a non-star component. Arbitrary component event packing with pivot isolation term; colex star costs and exact harmonic dual. General non-star extension in progress. No new original count.
+
+Checkpoint 2: new forest exclusion at KG(13,5), all bad F have >=79 outsiders to each full star, tau>=71, and a cyclic component. Mixed-slice PSD three rational duals (56 t), independent-family diversity by harmonic frame and KK, separated edges connected chain graph, Euler identity for tree components, 272 exact degree partitions. Code passed locally. Continue cyclic component bounds; no complete rank-five solution or count increment.
