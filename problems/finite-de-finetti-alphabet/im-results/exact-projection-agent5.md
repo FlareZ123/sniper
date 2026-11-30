@@ -42,7 +42,13 @@ If some alphabet colors have zero population multiplicity, restrict to the posit
 
 ## Theorem 2: sharp finite de Finetti alphabet factor and leading constant
 
-Let W(N,k,c) denote the supremum, over exchangeable N-sequences on c symbols, of the infimum of D(P_k||M_(k,mu)) over arbitrary iid mixtures. For all N>=c and N>=k, c>=2,
+Let W(N,k,c) denote the supremum, over exchangeable N-sequences on c symbols, of the infimum of D(P_k||M_(k,mu)) over arbitrary iid mixtures. In fact the minimax value is exactly
+
+    W(N,k,c) = max_(A_1+...+A_c=N) D(H_A||B_A),
+
+where the maximum includes zero multiplicities (restrict to their positive support). For the upper direction every finite exchangeable sequence is a mixture over its population types; using the same mixing weights on their corresponding iid products and the log-sum inequality gives the upper bound by the maximum. For the lower direction choose a maximizing fixed type and apply Theorem 1. Thus the sampling and de Finetti minimax problems have identical values, not merely matching asymptotic orders.
+
+For all N>=c and N>=k, c>=2,
 
     (c-1)*k(k-1)/(4*(N-1)^2) <= W(N,k,c)
        <= (c-1)*k(k-1)/(2*(N-1)*(N-k+1)),
