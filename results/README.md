@@ -25,6 +25,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- [Balanced domination layer sums](../problems/balanced-domination-layer-sums/): a candidate counterexample pair with identical equitable quotient and exact numbers 0 and 2; independent review pending.
 - **Balanced domination of trees.** A new [candidate structural characterization](../problems/balanced-domination-trees/README.md) of all d-balanced trees (Xu et al. 2021, Problem 4.1) uses admissible support forests, a unique half-degree edge factor and bipartition-weight imbalance. It includes a polynomial exact algorithm, the caterpillar leaf-word characterization, and sharp modified-BDF extremal formulas. Independent review and priority pending; no verified-count increment.
 
 - **Kneser scramble threshold (candidate complete):** A new spectral cut argument proves the uniform edge scramble is optimal for `KG(n,k)` when `k>=3,n>=3k` (and for `k=2,n>=5`), which resolves Ballinas et al. v2 Question 6.1 at its exact threshold `f(k)=min{n>2k: 2(C(n-k,k)-1)>=C(n-1,k)}`. It gives `sn=gon=C(n-1,k)` for `n>=f(k)` and strict `sn<C(n-1,k)` below; `f(k)=k^2/log(2)+(1-1/log(2))k+O(1)`. Proof and exact arithmetic checker are in [the problem dossier](../problems/kneser-scramble-threshold/README.md). Independent reviews and latest-version novelty check remain pending; this is not yet counted.
