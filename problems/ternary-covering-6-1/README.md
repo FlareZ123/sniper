@@ -20,6 +20,8 @@
 ## Explicit near-covers and repair
 [Asymmetric near-cover search](im-results/near-cover-repair.md) provides four reproducible 72-word sets covering exactly 727/729 words, three explicit 73-word completions, and exhaustive exclusion of repairs with at most four replacements for each near-cover. No new global upper bound. Larger exchanges and diverse seeds remain promising.
 
+[Exact projected recoloring neighborhoods](im-results/projected-recoloring-agent50.md): 214,467 distinct relaxed-feasible size-72 profiles reachable within two unit exchanges from 13 projections of existing near-covers/completions, all excluded even allowing arbitrary global recoloring of fibers. No UNKNOWN cases. This is a bounded feasible-path neighborhood exclusion, not a global bound or all direct two-exchange repairs.
+
 ## Active routes
 - [#6](https://github.com/FlareZ123/sniper/issues/6): improve upper bound by explicit cover.
 - [#7](https://github.com/FlareZ123/sniper/issues/7): improve lower bound with structural argument or checkable infeasibility certificate.
