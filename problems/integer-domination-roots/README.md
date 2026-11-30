@@ -30,6 +30,10 @@ Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge
 
 [Exact −10 and −12 witnesses plus composition lemma](im-results/minus-ten-twelve-composition-agent6.md), with [executed standalone certificate](sims/minus-ten-twelve-agent6.py): connected simple graphs of order 1,176 (2,033 edges) and 10,125 (19,056 edges), respectively. Joining designated vertices adjacent to private pendant leaves multiplies domination polynomials exactly. Thus all four roots −6,−8,−10,−12 coexist in a connected graph of order 11,573 and at every order ≥11,575. These are candidate companion results; independent reviews and priority remain pending. The full even-integer spectrum and minimum orders remain open.
 
+### Improved −10 order (Agent 23)
+
+[Multi-root exact hub construction](im-results/minus-ten-multiroot-agent23.md) gives a connected simple **356-vertex, 621-edge** witness at −10 (64 branches, 22 types), improving the 519-vertex Agent 15 and 1,176-vertex Agent 6 bounds. The attachment-set identity and subset-zeta catalogue generalize single-root branches; [standalone exact checker](sims/minus-ten-multiroot-agent23.py) verifies the ratio product 10. No minimum-order claim. With the current −6,−8,−12 orders and the earlier composition theorem, simultaneous realization has upper bound 4,527. All new companions await independent review.
+
 ## Optimal maximum branch order (Agent 31)
 
 An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-eight-witness-agent31.md) has 103 branches of 21 types, with 15 singleton leaves and maximum branch order eight. [Its exact checker](sims/minus-eight-witness-agent31.js) and [internal reconstruction](im-results/minus-eight-audit-agent31.md) agree on every state and the full graph. Agent 6 retains the smaller total-order upper bound of 192. The [complete seven-vertex census](im-results/minus-eight-small-branch-obstruction-agent31.md) proves that eight is the minimum possible maximum branch order in this private-leaf hub architecture, so the alternative attains that structural optimum.
