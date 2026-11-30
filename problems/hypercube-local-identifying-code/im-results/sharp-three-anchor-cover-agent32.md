@@ -50,27 +50,13 @@ Now suppose c lies outside D union E. If some r is outside D, v={c,r} is at dist
 
 ### 2.2. Singleton middle private class
 
-Let P_0={0}. If either leaf private class is ordinary, a unit coordinate of its four-set and the complementary triple cover 0 and the corresponding shared class in two balls, giving six total. If both leaves are tetrahedral but either shared class is empty, the cost is already six. If a nonempty shared class lies in a coordinate star, its unit-coordinate center covers that class and 0, saving one ball.
+Let P_0={0}. It suffices to cover {0} union P_D union U_D with three balls, since the other leaf package costs at most three.
 
-Only this case remains: both leaf private classes are tetrahedra, and U_D,U_E are full triangles of two-subsets on three-sets T_D subset D and T_E subset E. Choose u in U_D and v in U_E avoiding the possible unique coordinate of D intersect E. They are disjoint and nonadjacent. Each tetrahedron supplies a word x=D union B with B a two-set outside D, and similarly y=E union C. These weight-six words are nonadjacent to u,v. If D,E are disjoint, d(x,y)>=4, giving four independent words.
+If P_D is ordinary, cover it with its one ball. For any coordinate q in D, the unit center q and the complementary triple D minus {q} cover all six possible midpoint words and also 0. Thus three balls suffice.
 
-Thus D intersect E={o}. To avoid the same contradiction x,y must be adjacent for every available choice of outside pairs B,C. Their weights are six, so adjacency forces
+If P_D is tetrahedral, U_D is a clique of at most three two-subsets of D. If U_D is empty, use two balls for P_D and one for 0. If the members of U_D have a common coordinate q, the unit center q covers 0 and U_D, and two further balls cover P_D.
 
-    B subset E minus D,  C subset D minus E.                 (A)
-
-To see this precisely, x,y have at most five common coordinates. Five requires their common D/E coordinate, both B coordinates inside E, and both C coordinates inside D; any common coordinate outside D union E consumes one coordinate from each outside pair and lowers that maximum.
-
-Write L for the coordinate triple defining P_D, so P_D is D translated by the even tetrahedron on L. At most one coordinate of L is in D. If none is in D, all three lie in E minus D by (A). Choose distinct outside-pair words x,x' in P_D and u in U_D avoiding o. The anchors u,x,E have distances four, four, and six, with x the middle anchor. The word x' is near x and nonadjacent to u,E, so the new middle private class is nontrivial. Section 2.1, or the tetrahedral-middle cost bound, gives six balls.
-
-Otherwise L={t,r,s}, where t belongs to D and r,s belong to E minus D. If t is not in T_D, then T_D=D minus {t}; its triple center covers U_D and the three private words D,D-t+r,D-t+s. One more ball covers D+r+s. Thus P_D union U_D costs two rather than three, giving six total.
-
-If t belongs to T_D but t!=o, choose u in U_D containing t and avoiding o. Put x=D+r+s and x'=D-t+r. The anchors u,x,E again form a path with middle x, and x' is near x but at distance four from u and nonadjacent to E. The nontrivial-middle case applies.
-
-Performing the same reductions at the other leaf leaves only t=o in T_D and the analogous condition at E. Four balls now suffice, centered at
-
-    {o},  D minus {o},  E minus {o},  any common neighbor of x and y.
-
-The first covers 0 and the o-containing words in both shared triangles. The next two cover the remaining shared words and three words of their respective private tetrahedra. The fourth covers the two remaining outside-pair words x,y, adjacent by (A). This completes the nontriangular case.
+The only other possibility is that U_D consists of all three pairs of a three-set T subset D. The center T then covers D and every word of U_D. The three words of P_D minus {D} form a clique and have one common center by Section 1. A third ball covers 0. This proves the desired three-ball cover in every case, and hence the six-ball bound for a nontriangular anchor graph.
 
 ## 3. Shared six-coordinate geometry
 
