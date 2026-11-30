@@ -138,9 +138,9 @@ The [exact profile refinement](removable-profile-sieve-agent32.py) imports Agent
 |---|---:|---:|---:|---:|
 | 119 | 0 | 0 | 0 | 0 |
 | 120 | 242 | 860 | 104 | 342 |
-| 121 | 1706 | 12836 | 922 | 7800 |
+| 121 | 1706 | 12836 | 922 | 7736 |
 
-The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 and 1424 / 11002 at size 121; the displayed final columns also include the large-ball rule. The final column also uses the companion's universal implication tau>=5 => rho>=4 and its seven-word-ball augmentation rule; the former depends on two exact finite certificates. Earlier stages retained 126 profiles / 407 tuples at size 120 and 1300 / 10126 at size 121 before these last two rules.
+The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 and 1424 / 11002 at size 121; the displayed final columns also include the large-ball rule. The final column also uses the companion's universal implication tau>=5 => rho>=4 and its large-ball augmentation rules (threshold seven in general, six at alpha<=3); the former depends on two exact finite certificates. Earlier stages retained 126 profiles / 407 tuples at size 120 and 1300 / 10126 at size 121 before these last two rules.
 
 These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
 

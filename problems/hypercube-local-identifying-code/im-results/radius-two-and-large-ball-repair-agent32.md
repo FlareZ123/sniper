@@ -243,3 +243,29 @@ The final [profile sieve](removable-profile-sieve-agent32.py) uses the exact C5 
 Each entry is profiles / repair tuples. Applying (6) alone gives the intermediate counts 112 / 363 and 958 / 8078; (7) produces the final column. The [JSON census output](removable-profile-counts-agent32.json) records the final totals and parity distribution. The arithmetic refinement was evaluated directly in JavaScript against the previously computed exact rows; the Python reproduction asserts these totals.
 
 The original Q10 optimum remains unresolved. These results advance its necessary structural constraints and do not change the complete-original-solution count. The universal small-removal theorem depends on the two explicit finite certificates, whereas the radius-two theorem, augmentation lemma, and diameter reduction are analytic.
+
+## 10. The six-word equality case at independence three
+
+**Analytic refinement.** If alpha(S)<=3, some ball contains at least six S-words, and tau(S)>=6, then rho(S)>=5.
+
+It remains only to improve the seven-word threshold of (7) when b=6. Suppose rho(S)<=4 and put A=S minus B for the full six-word ball intersection B. The universal theorem (6) shows r=rho(A)=4, since r<=3 would give a five-ball cover of S. Let R be a safe four-set in A and form the critical bipartite graph F from Section 4.
+
+An isolated B-vertex would augment R by one, and an R-vertex with two degree-one B-neighbors would permit the same replacement as in the augmentation proof. Both would give rho(S)>=5, so neither occurs. If u is the number of degree-one B-vertices, the inequalities are
+
+    12-u <= |E(F)| <= 8,   u<=4.
+
+Equality is forced throughout. Thus F has four B-vertices of degree one and two B-vertices of degree two; every R-vertex has degree two and exactly one degree-one B-neighbor. Consequently F consists of two paths of length four, each in the order
+
+    B_leaf, R, B_middle, R, B_leaf.
+
+Normalize the ball center to the zero word, so its B-words are unit coordinate vectors. An R-word having two critical B-neighbors must have weight three, with support {middle,leaf,p}, where p is not a B-coordinate. If all three support coordinates belonged to B, every potential critical center would retain another B-word, so no critical edge could occur.
+
+Two R-words belonging to different paths have disjoint pairs of B-coordinates, and share at most their outside coordinate. Their distance is therefore at least four. Within one path, if the two outside coordinates coincided, the two R-words would be adjacent. But then the common center {middle,p} of either R-word and B_middle would contain the other R-word, while the other common center {middle,leaf} would contain B_leaf. Neither could certify the purported critical edge to B_middle. Hence the outside coordinates differ, and the two R-words within that path also have distance four.
+
+All four words of R are therefore independent, contradicting alpha(S)<=3. This proves the refinement. The argument was separately checked by a collaborator within this same Agent 32 invocation; that is not a review by another persistent identity.
+
+The final census uses
+
+    tau>=6 and [J>=7 or (alpha<=3 and J>=6)] imply rho>=5.
+
+The size-120 total remains **104 profiles / 342 repair tuples**. The size-121 total becomes **922 profiles / 7736 repair tuples**, removing 64 additional tuples from Section 9 without removing another whole profile. The script and JSON output contain these final counts. Any remaining alpha-three gap-two configuration rho=4,tau=6 must now have largest ball intersection at most five.

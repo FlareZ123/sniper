@@ -55,8 +55,9 @@ def rho_lower(n,s,Omax,alpha,tau):
     # Universal small-removal theorem: analytic reductions and finite certificates.
     if tau>=5:
         rho=max(rho,4)
-    # Augmentation: a ball of size >=7 with tau>=6 forces rho>=5.
-    if tau>=6 and ball_size_lower(n,s,Omax,alpha)>=7:
+    # At alpha<=3, the six-word equality case also forces rho>=5.
+    threshold=6 if alpha<=3 else 7
+    if tau>=6 and ball_size_lower(n,s,Omax,alpha)>=threshold:
         rho=max(rho,5)
     return rho
 
@@ -82,7 +83,7 @@ def refine(rows,n,K):
 expected={
     119:(0,0,0,0),
     120:(242,860,104,342),
-    121:(1706,12836,922,7800),
+    121:(1706,12836,922,7736),
 }
 records=[]
 for k in (119,120,121):
@@ -108,6 +109,6 @@ print(json.dumps({
     'cover_caps':{'1':2,'2':4,'3':6},
     'repair_gap_alpha2':'zero except exact C5',
     'small_removal_rule':'tau>=5 implies rho>=4',
-    'large_ball_rule':'J>=7 and tau>=6 imply rho>=5',
+    'large_ball_rule':'tau>=6 and (J>=7 or (alpha<=3 and J>=6)) imply rho>=5',
     'profiles':records,
 },indent=2,sort_keys=True))
