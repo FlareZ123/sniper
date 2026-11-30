@@ -12,6 +12,8 @@
 
 [Complete translation stabilizer exclusion](im-results/rank1-weight6-exclusion.md): every covering of size at most 72 has trivial translation stabilizer. The proof exhausts all six generator weights: [weights 1–4](im-results/rank1-low-weight-exclusion.md), [weight 5](im-results/rank1-weight5-exclusion.md), and full weight. The final full-weight balanced case has 68,340 affine representatives, all exactly excluded. Reproducible integer-mask verifiers; independent review and novelty assessment pending. This eliminates all nonzero translation-symmetric constructions of size at most 72. [Three explicit 78-word coverings](sims/translation78_witness.py) show that the restricted minimum is either 75 or 78; no change to the unrestricted bounds.
 
+[Rotation plus one shifted coordinate](im-results/rotation-one-shift-agent49.md): exact restricted minimum **75** for invariance under a coordinate 3-cycle plus a nonzero shift on exactly one fixed coordinate. All 168 quotient cases have accepted LRAT UNSAT certificates checked with Lean's sound LRAT checker; a direct 75-word witness attains the restricted bound. Independent review and novelty assessment pending. Four other nontranslation order-three types remain; the unrestricted 71–73 bracket is unchanged.
+
 ## Lower-bound reduction
 [Projection lift and excess-budget cuts](im-results/projection-lift-cuts.md): for M=71 it suffices to examine a five-coordinate multiplicity projection with at most 10 collisions. Valid binary-cube slack cuts and rainbow propagation reject explicit projected configurations that satisfy the standard covering system; an exact 243-fiber mask lift formulation isolates the remaining search. No unrestricted bound improvement yet.
 
