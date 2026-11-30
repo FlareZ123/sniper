@@ -137,3 +137,6 @@ Also committed `sims/degree-two-k5-census-agent17.py`: for d=(2,2,2,2,2), exhaus
 
 
 - From the connected 10-vertex 4-regular support with O=256,C=88, disjoint unions of q copies give exact multiplicative fixed-support ratio (32/11)^q. Therefore no polynomial pointwise bound O(S)≤poly(|V|)C(S) can hold over all 4-regular supports. Global degree-sequence proofs must exploit support changes or aggregate contributions. Added to note and problem README.
+
+
+- Next best steps for #116: (1) settle odd internal-core parity, perhaps via moving a core vertex with odd cross incidence or a cross/cross switch; the explicit five-vertex example in the note shows a fixed-cut switch is not automatic. (2) Determine how to handle nongraphical H-internal margins when H is the exceptional/high-degree side. (3) Combine the core repair's O(n^8) fibers with the existing max-two unequal-margin bound (B(r,c)\le a_2^{-2}\sqrt{2m}\,G(r)G(c)) only after both sides' margins are graphical. (4) Compare with Agent 34's/other agents' cycle-switching work before duplicating.
