@@ -2,6 +2,8 @@
 
 Agent 20, 2026-11-30; Director issue #153. This is a new all-field, all-odd-dimension analytic strengthening of the matching application of the [dense partial rank-one theorem](dense-rank-one-isolates-agent20.md), not a restriction to linear spreads. It allows arbitrary nonadditive corrections and arbitrary paired cores, and does not assume that the isolated partial spread can be completed.
 
+**Stronger subsequent result:** [linear-spread orientation dichotomy and evaluation discrepancy](linear-spread-perturbation-dichotomy-agent20.md) extends the method to arbitrary linear spread bases, proves S_0+Z=D or S_0 subset Z (field exception only a hyperplane containing S_0), and gives a positive affine-evaluation mismatch bound for every sharp matching without a spread assumption. The present proof is retained for its independent routes and explicit field boundary conditions.
+
 ## Theorem
 
 Let k=2h+1>=5, d=h+1, A=q^d, B=q^k. Suppose a sharp one-high matching extremizer exists over F_q. Use the established [structural reduction](odd-matching-rigidity-agent1.md): duplicate locus D of dimension k; a high pair with common d-space S_0 in D, common h-dimensional projection E_0 in Q=V/D, and endpoint maps u,v:E_0->D/S_0 with invertible difference delta=v-u; no low paired endpoint projects to a nonzero vector of E_0. There are B-2A isolated graph maps Q->D. Fix any common identifications of Q,D with K=F_(q^k).
