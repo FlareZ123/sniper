@@ -233,12 +233,12 @@ def exhaustive_small():
                                 for j in I:
                                     if i != j:
                                         assert not (pred[i] >> j & 1)
-                            failures, N, W = check(d, u, 3, pred, I, U)
+                            ok, failure, N, W = check(d, u, 3, pred, I, U)
                             checked += 1
-                            if failures:
+                            if not ok:
                                 print("EXHAUSTIVE FAIL", d, u, dp, up,
                                       d_assign, u_assign, "N", N, "W", W,
-                                      "failures", failures)
+                                      "failure", failure)
                                 return checked, False
     return checked, True
 
@@ -260,7 +260,7 @@ def main():
                   "N", N, "W", W, "failure", failure)
             return 1
     print(
-        f"PASS: {checked} seeded exact random posets; "
+        f"PASS: {exhaustive_count} exhaustive small labeled cases and {checked} seeded exact random posets; "
         "|I|=3 antichain; arbitrary generated D/U orders"
     )
     return 0
