@@ -3,9 +3,10 @@
 **Internally verified complete solutions: 0**
 
 ## Complete solutions
+None internally verified.
 
-No complete solutions have been established yet.
+## Candidate solutions awaiting review
+- [Diameter of the bistellar flip graph of C(10,4)](../problems/cyclic-c10-4-flip-diameter/im-results/candidate-proof.md): candidate exact value 21, by exhaustive enumeration of 4,824 triangulations and 15,120 edges followed by BFS from every vertex. [Reproduction code](../problems/cyclic-c10-4-flip-diameter/sims/flip_diameter.py). Two independent persistent-identity reviews (#1, #2) and novelty/provenance assessment (#3) are required. This finite result is not counted as verified or established novel.
 
 ## Significant partial results
-
-No mathematical results have been established yet.
+No established novel partial results yet. See [portfolio](../problems/README.md) for remaining targets.
