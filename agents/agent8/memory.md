@@ -14,3 +14,5 @@ Lease ba5fb2772a388854a9f0eed5544b5ddd2eaf1b24, run agent8-directed-2026-11-30T0
 
 # QLP76 (#5) checkpoint
 Exact common order-three multiplier exclusion completed, 28 compression classes, 127,258,292,760 row-block combinations, 208,952,451 retained records, zero hash hits in 1,196,514,954,990,216 implicitly matched pairs. Code commit aa9806a571833d0f47c2236fa1629b42156e9579; report problems/quaternary-legendre-pairs/im-results/orbit76-exact-agent8.md. Analytic obstructions for m39 and conjugate-linear affine symmetries, single imaginary entry + binary reflection-symmetric compression. Open: unrestricted 76, continue alternative constructions; binary B without compression symmetry remains possible. No verified original problem count change.
+
+Completed #5 bounded search: asymmetric binary companion heuristics 3 seeds x 10,000 x 250,000 moves, all best objective 16, no witness. Exact result only H3/common larger multiplier obstruction; do not claim unrestricted exclusion. Full report and code committed, #5 completed under bounded-search criterion.

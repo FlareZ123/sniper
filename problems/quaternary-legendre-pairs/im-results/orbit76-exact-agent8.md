@@ -15,7 +15,7 @@ Let Xbar_r=sum_t X(r,t), r in Z4. Summing correlations over t gives
 - P_Abar(a)+P_Bbar(a)=-38 for a=1,2,3.
 The DC sums are Gaussian integers with even coordinate-sum parity (76 phases). Their squared norms sum to 2; after swapping and independently multiplying by units, take sum A=0 and sum B=1+i. Each 19-symbol row has odd coordinate-sum parity, so its squared norm is at least 1; hence every row norm squared is at most 109, each four-row energy at most 112.
 
-For subgroup H6 of units modulo 19 acting independently of the Z4 coordinate, each row has form u+6h with u in Q and h a sum of three units. Odd parity gives |h|>=1, thus |u+6h|>=5. Eight such rows need energy at least 200, contradiction. For H9 each row is u+9h with h a sum of two units. Nonzero h has |h|>=sqrt(2), forcing |u+9h|^2>(9sqrt(2)-1)^2-0>116. All h must be zero, then total energy 8, contradiction. H18 contains H6 and H9.
+For subgroup H6 of units modulo 19 acting independently of the Z4 coordinate, each row has form u+6h with u in Q and h a sum of three units. Odd parity gives |h|>=1, thus |u+6h|>=5. Eight such rows need energy at least 200, contradiction. For H9 each row is u+9h with h a sum of two units. Nonzero h has |h|>=sqrt(2), forcing |u+9h|^2 >= (9sqrt(2)-1)^2 >116. All h must be zero, then total energy 8, contradiction. H18 contains H6 and H9.
 
 The other special involution m=39 acts as (r,t)->(-r,t). If a sequence is fixed, its rows 1 and 3 are identical. At shift (2,0) these two rows contribute +38, and the remaining rows contribute at least -38, giving P_X(38)>=0. Both fixed sequences cannot have P_A(38)+P_B(38)=-2. This also applies to different even row reflection centers, since each sequence then has one identical opposite row pair.
 
@@ -103,3 +103,12 @@ Compress x,B to length 19 by summing across the Z4 coordinate. The x compression
 The powers of 3 mod 19 have order 18, with 3^9=-1. Hence Phi_19 is irreducible modulo 3, and reduction of Z[zeta] modulo 3 is F_(3^18), with conjugation the ninth Frobenius power. The real elements a,b reduce into F_(3^9). In this odd-degree field over F3, -1 is nonsquare, so a^2+b^2=0 implies a=b=0 in the residue field. In particular the polynomial for compressed B (degree <=18) is a scalar multiple of Phi_19 modulo 3, so every compressed coefficient is congruent. Their sum is 0 and 19 is nonzero mod 3; all are divisible by 3. Each is in {-4,-2,0,2,4}, so all vanish as integers. Thus b=0 over C and a^2=153, implying sqrt(17) belongs to K, impossible by the odd degree 9.
 
 This excludes all single-imaginary constructions with a symmetric binary companion, even when only its compression is symmetric. It does not exclude arbitrary binary companions. The exact reduction for that broader ansatz is 38 real integer correlation constraints, with one symmetric ternary sequence and one balanced binary sequence. A heuristic search is a separate investigation and does not contribute to the restricted nonexistence proof.
+
+## 9. Asymmetric binary companion: completed heuristic search
+
+The compiled `oneimag.cpp` used three independent seeds 1234567, 1234568, 1234569, each with 10,000 restarts and 250,000 annealing moves per restart (temperature 20 to 0.15). All three runs completed; best objective 16 in each, with observed elapsed seconds 326.25, 329.933, 357.075, respectively. Objective is the sum over shifts 1..38 of ((P_Areal(s)+P_B(s)+2)/4)^2; 0 would be an exact QLP. No witness resulted. These are 7.5 billion attempted moves, not exhaustive enumeration. The arbitrary asymmetric binary-companion class and unrestricted length 76 remain open.
+
+Example best near-pair (seed 1234567; i is imaginary, +/- are real units):
+
+    i-+++++-+-+--+-+++---++-+--++-+++-----------+++-++--+-++---+++-+--+-+-+++++-
+    ++-++--+++--++--+----+-+--+-+++-++----+++-++--+-+-+-+---+----+++++--++-+-++-
