@@ -100,9 +100,9 @@ For k>=12 and 0<=j<=7, write T_j(k)=binom(k,j)binom(7k-48,j). Then
 [
 rac{T_j(k+1)}{T_j(k)}
 =rac{k+1}{k+1-j}
-prod_{i=0}^{j-1}rac{7k-40-i}{7k-48-i}
+prod_{i=0}^{j-1}rac{7k-41-i}{7k-48-i}
 le rac{13}{6}rac{inom{44}{7}}{inom{36}{7}}
-=rac{5660993}{569160}.
+=rac{209456741}{25043040}.
 ]
 Both factors are maximized at k=12,j=7: the first decreases with k and increases with j, while each factor in the product decreases with k and the product increases with j. Thus B_{k+1}/B_k is bounded above by this constant.
 
