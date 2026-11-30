@@ -95,3 +95,66 @@ This is a candidate complete solution of the unrestricted packing direction of [
 ## 7. End-to-end Lean verification
 
 [Full Lean source](full-packing-agent39.lean), checked with supplied Lean 4.36.0-rc2 (commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), Std only. The theorems `DistancePacking.exact_floor_bound` and `DistancePacking.exact_distance_bound` prove (1) and (2) for arbitrary lists over the `OrderedSampling.DiscreteGeodesic` interface, with L>0 and `PackingBound` as hypotheses. These interfaces are satisfied by shortest-path distances of a connected graph and its packing number: every integer intermediate distance on a shortest path is attained, and a pairwise L-separated list has no repeated vertices for L>0. The code checks the full ordered sampling argument, all local inequalities, existence and exchange optimality of the maximum pairing, and the final affine distance bound. It also checks the arbitrary-list stronger ordered certificate, not just the first three arms. All five printed theorems depend only on propext, Classical.choice, Quot.sound, with no sorryAx. The sharpness construction and graph-to-interface correspondence are given in the paper proof. Local SHA256 6fb899e101051c2ec7545081da533887ff999b677a34b4f493810022fc847366; git blob 0a4d0a9523ed253ab7a5ec914ca38b682d61d71a. Earlier [matching-only formalization](matching-packing-agent39.lean) is retained for the abstract combinatorial theorem.
+
+## 8. Exact equality-distance classification (2026-11-30, Agent 39)
+
+**New candidate structural theorem.** For distinct terminals, suppose all pairwise distances have the same residue (s) modulo (L), (0 <=  s<L). Put (F=\sum_{i<j}q_{ij}), (h=floor( r/2)). For (r\ge2), equality (F=Mfloor( r^2/4)) occurs precisely for the following floor matrices (conditional on the graph having packing number (M+1)):
+
+* (r=2h): the labels divide into two groups of size (h), with floor distance zero inside each group and (M) across.
+* (r=2h+1\ge5): (h) labels have coordinate 0, (h) have coordinate (M), and the remaining label has an arbitrary integer coordinate (x in [0,M]). Every floor distance is the absolute coordinate difference.
+* (r=3): there are nonnegative integers (a,b,c) summing to (M), with floor distances (a+b,a+c,b+c).
+
+For equality in the original **unrounded** distance bound (2), the common-residue hypothesis is automatic with (s=k=L-1); the actual distance between each two distinct labels is (Lq_{ij}+k). Moreover every listed equality distance matrix with (s=k) is realizable by a finite connected graph of the required packing number. This classifies terminal distance matrices, not all underlying graph isomorphism types. The proof below uses only Sections 2–4, not the earlier five-terminal finite or stability arguments.
+
+### 8.1. Second-largest four-cycle bound
+
+The common residue makes (q) a pseudometric: for distinct indices the ordinary triangle inequality gives (Lq_{ij}+s <=  L(q_{it}+q_{tj})+2s), hence (q_{ij} <=  q_{it}+q_{tj}) by integrality. Repeated indices are automatic.
+
+For four distinct labels let (A >=  B >=  C) be the three matching sums from Section 3, sorted. We claim the stronger inequality
+
+    A+C <= 2M.                                              (7)
+
+Fix any of the four as root and write (H=h_1+h_2+h_3) for the other three floor depths. The three Gromov values are exactly ((H-A)/2,(H-B)/2,(H-C)/2): each nonroot pair is matched with the opposite root edge. Since the residues tie, Section 2 allows any order. Order the two endpoints of the smallest Gromov edge first, then the remaining label. The first chosen tree edge has that smallest value, and the second chosen edge has the largest of the three (if all tie either choice works). Inequality (4) gives
+(M >=  H-((H-A)/2+(H-C)/2)=(A+C)/2), proving (7).
+This is a bound on the second-largest of the three four-cycle sums, not merely the minimum.
+
+### 8.2. Five-label equality forces a diametral floor pair
+
+Suppose five labels have total (F=6M). For every two-element set (e) of labels define
+
+    w_e = (2M - F(T minus e))/2 >= 0,
+
+where (F) of the complementary triple is its three-edge sum. The triple bound (5) gives nonnegativity. Each edge occurs in exactly three of the ten complementary triples, so (\sum_e w_e=M).
+For a fixed pair (u,v), exactly six two-element sets separate (u,v). In their complementary triples the edge (uv) occurs zero times and each of the other nine edges exactly twice. Therefore
+
+    q_uv = sum_{e separating u,v} w_e.                       (8)
+
+Fix four of the labels and call the omitted label (z). Write (S=\sum_{i !=  z}w_{zi}). The three matchings of the four labels partition their six internal edges into pairs of edges. Let (D_1,D_2,D_3) be the sums of (w) on those three matchings. Thus (S+D_1+D_2+D_3=M). By (8) the matching sum corresponding to (D_i) is (S+2(M-S-D_i)=2M-S-2D_i): a cut containing (z) contributes its weight once to each matching; an internal two-label cut contributes zero to its own matching and twice its weight to each other matching. Sort (D_1 <=  D_2 <=  D_3). The largest and smallest matching sums add to
+
+    4M - 2S - 2(D_1+D_3) = 2M + 2D_2.
+
+By (7), (D_2=0). Thus at most one matching of any four-label subset contains a positive-weight edge. In particular two positive (w)-edges cannot share an endpoint, since any such edges can be extended to four labels and belong to different matchings there. The positive support is a matching of at most two edges. Choose (u,v) to separate every positive edge: one endpoint of each if two are present, one endpoint and an outside label if only one is present, and any pair if none is present. Formula (8) then gives (q_{uv}=M).
+
+### 8.3. All terminal counts and the line reduction
+
+Every upper bound in the maximum-matching sum of Section 4 must be tight in an equality case. For even (r), every matching edge consequently has weight (M). For odd (r\ge5), choose two matching edges together with the unmatched label. Their ten-edge sum is exactly (2M+2M+2M=6M), using the two saturated triple bounds and the saturated cross bound. Section 8.2 supplies a pair (a,b) with (q_{ab}=M) in this subset, hence in the full terminal list.
+
+For any such diametral pair and any remaining label (v), (5) gives (q_{av}+q_{bv} <=  M). Removing (a,b) from the sum loses at most ((r-1)M), precisely the difference of the two sharp bounds. Equality forces (q_{av}+q_{bv}=M) for every (v). Put (x_v=q_{av}), including (x_a=0,x_b=M). For any two labels (v,w) distinct from (a,b), the pseudometric inequality gives (q_{vw} >=  |x_v-x_w|). The three matching sums on (a,b,v,w) are
+
+    M+q_vw, M+x_v-x_w, M+x_w-x_v.
+
+The first is maximal; the smallest is (M-|x_v-x_w|). Applying (7) gives the reverse inequality (q_{vw} <=  |x_v-x_w|). Thus the entire matrix is a line pseudometric (including pairs involving (a,b)).
+
+Sort coordinates (0=x_1 <= ... <=  x_r=M). The exact line-sum identity is
+
+    F = sum_{j=1}^{r-1} j(r-j)(x_{j+1}-x_j).
+
+Since the gaps sum to (M), equality holds exactly when every positive gap is at an index maximizing (j(r-j)). For even (r=2h), the only such index is (h); for odd (r=2h+1) they are (h,h+1). This proves the claimed patterns (also when (M=0), when every coordinate is zero). The case (r=2) is immediate. For (r=3), the perimeter is (2M), so half the three signed triangle expressions gives nonnegative integer arm lengths (a=M-q_{23}, b=M-q_{13}, c=M-q_{12}). They sum to (M). The converse for all patterns follows directly by summing their floor distances.
+
+### 8.4. Realization for the original distance equality
+
+Use the diameter-(k) blocks of Section 5 with as many distinguished vertices as necessary, all mutual distances (k). For the line patterns arrange (M+1) blocks numbered (0,...,M), joined consecutively by single bridges using distinct gateways at each internal block. Place the terminals at distinct distinguished vertices in their coordinate blocks, different from gateways. Between distinct blocks at index difference (d), the terminal distance is (dL+k); within a block it is (k). The blocks cover the graph, so every separated packing has at most (M+1) vertices. Choosing one terminal-to-terminal geodesic across the extreme blocks gives distance (LM+k) and thus (M+1) separated samples. When (M=0) a single block suffices.
+
+For the three-label pattern take one central block with three distinct distinguished vertices, and attach three disjoint chains of respectively (a,b,c) additional blocks, one chain at each distinguished vertex, using single bridges and distinct incoming/outgoing distinguished vertices within each added block. A zero-length chain has its terminal at the associated central distinguished vertex; a positive chain has its terminal at its far distinguished end. Distances are (L(a+b)+k,L(a+c)+k,L(b+c)+k). The total number of blocks is (M+1), hence the packing number is at most that value. A single terminal-to-terminal geodesic need not attain it, but a direct packing does: select one distinguished vertex in the central block and one outgoing distinguished vertex in each additional block, going away from the center. Every selected pair in different blocks has distance at least (L): for a central-to-arm pair the arm's final internal traversal contributes (k), and for two noncentral blocks either one is an ancestor of the other, giving that same final traversal, or both lie on distinct arms and both traverse their own blocks. Each such pair also crosses at least one bridge. Thus the packing number is exactly (M+1). This realizes every listed matrix.
+
+**Scope:** this is a new extension of the existing candidate Q3 packing theorem; no independent review, formalization, or external priority check of the equality classification has yet been obtained. It does not increment the verified original-problem count. In contrast to the earlier diameter-stability argument, the five-label equality step above is a direct consequence of (7) and the elementary cut identity.
