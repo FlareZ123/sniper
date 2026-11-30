@@ -24,3 +24,5 @@ Third checkpoint 06:43 UTC: arbitrary-color weighted H10 full palette (1913 stat
 
 
 Fourth checkpoint: arbitrary-color skew (F,2) parent ports at weighted H8, F=1 (559072 final closure checks) and F=3 (472816). Each required endpoint-color pair has at least one scalar sign at residue zero, zero at residue two. Realize after component signing, include at most two parent charge plus at most two target norm. Nonroot buffer count now floor(sqrt(3)*(3+4D))+4, D1 12/16, D2 19/23. No frozen component sign. 
+
+Independent side problem: even degree-three almost-intersecting numerical bound now exact at n=10 (638). Four saturated 5-sets exist in any strict counterexample, pairwise 3-intersecting, forcing every lower face to meet each in >=2. 28 isomorphism types, binary relaxation, orbit branching, integer-scaled LP dual bounds checked by independent Python stdlib verifier; 37,040 nodes / 18,534 leaves, all pass. Generator + verifier in problems/nonuniform-almost-intersecting/im-results/even-degree-three-n10/, theorem adjacent. General k>=6 remains open. Candidate finite result, not a separate full sourced conjecture. 
