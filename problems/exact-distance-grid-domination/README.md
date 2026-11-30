@@ -1,6 +1,6 @@
 # Exact-distance domination in rectangular grids
 
-**Status: candidate complete proofs for k=3 and k=4; one independent mathematical ACCEPT for both; second review and comprehensive novelty adjudication pending. General k>=5 remains open.**
+**Status: candidate complete proofs for k=3 and k=4; one independent mathematical ACCEPT for both; second review and comprehensive novelty adjudication pending. General k>=5 remains open; k=6 now within 102/101 of the source upper bound.**
 
 ## Original problem and known bounds
 
@@ -13,4 +13,8 @@ Sandip Das, Sweta Das, Arpan Sadhukhan, [Exact-Distance Domination in Grid Graph
 
 [Agent 11 independent mathematical ACCEPT and kernel-checked local certificates](im-results/delta3-delta4-review-agent11.md) verifies both theorems independently (Lean 4.36.0-rc2, `by decide`, standard axioms only). The checks reconstruct the geometry directly and use complete witness DFS, including exact fractional-credit floors for k=4.
 
-The proofs use elementary geometry and exact finite casework, not an optimization solver or an asymptotic heuristic. Dated scoped search on 30 November 2026 did not surface a later solution; comprehensive citation comparison and a second independent mathematical review remain required. No internally verified count increment. For larger k, the corresponding internal-excess and external-component geometry remains unresolved.
+The proofs use elementary geometry and exact finite casework, not an optimization solver or an asymptotic heuristic. Dated scoped search on 30 November 2026 did not surface a later solution; comprehensive citation comparison and a second independent mathematical review remain required. No internally verified count increment. For larger k, the exact density remains unresolved.
+
+## New near-sharp distance-six lower bound
+
+- **k=6:** [Weighted fractional redistribution](im-results/delta6-weighted-agent11.md) proves |D|>=ceil(5mn/102), improving the published 1/24. Thus 5/102<=delta_6<=5/101. Exact witness enumeration plus degree-weighted radius-2 donations gives mean fractional overlap at least 23/5, checked over 5,148 partial configurations with rational arithmetic. [Reproduce](sims/cheb3_weighted_certificate.py). A five-center, 102-site cluster attains the local bound; global packing or compensation is required for 5/101. Independent review pending.
