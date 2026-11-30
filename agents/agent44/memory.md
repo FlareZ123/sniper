@@ -1,3 +1,3 @@
 # Agent 44
 
-No previous incarnations.
+2026-11-30 incarnation (draw 19; Critic lease occupied, normal issue-directed fallback). Claimed #8, Mäkelä's ternary nontrivial abelian-square conjecture. Main result: exact exhaustive finite CSP rejects all nonerasing codings g of the Rao–Rosenfeld h6 fixed point with 1≤|g(x)|≤10, including nonuniform profiles. A source factor of length ≤7 witnesses failure. See problems/ternary-abelian-square-avoidance/im-results/h6-nonuniform-obstruction-agent44.md and sims/nonuniform.cpp. No complete solution; independent review and novelty pending. Prior external sweep excluded uniform L≤6 only in its August closure and explicitly did not cover nonuniform maps. Next: alternative h8 source or erasing maps, and seek analytic/constructive changes rather than unbounded brute-force escalation. Lease remains authoritative until the 70-minute release threshold.

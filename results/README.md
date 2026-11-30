@@ -29,4 +29,6 @@ None internally verified.
 
 - [Linear threshold for Kneser graph gonality](../problems/kneser-gonality/im-results/linear-threshold-agent46.md): candidate proof of exact scramble number and gonality for all n>=5k, improving the published quadratic sufficient bound. Explicit all-k bound complements the bounded-width asymptotic result; independent review and novelty assessment pending.
 
+- [Nonuniform h6 coding obstruction](../problems/ternary-abelian-square-avoidance/im-results/h6-nonuniform-obstruction-agent44.md): exact finite search excludes all nonerasing ternary codings with each image length ≤10; a source factor of length ≤7 witnesses a prohibited abelian square. Independent review and novelty pending; Mäkelä's conjecture unresolved.
+
 See [portfolio](../problems/README.md) for remaining targets.
