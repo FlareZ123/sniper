@@ -51,7 +51,7 @@ We conclude that st(G)=1 iff alpha(A)>=alpha(B), and otherwise st(G)=2. The cons
 
 For any graph J and integer t the predicate gamma_st(J)<=t is in NP: guess at most t vertices and check the degree and adjacency inequalities. On input G, issue all queries for J=G and J=G-v for every vertex v, for each t from 0 to |V(G)|. These are polynomially many nonadaptive NP queries. Recover all minima and test whether one differs. This is Theta_2^P membership. For a fixed k enumerate all vertex sets of size at most k and do the same, which is still polynomial. A convention for the empty graph only affects finitely many trivial cases for fixed k and can be handled directly.
 
-For arbitrary k as part of the input, the threshold decision is in Sigma_2^P: existentially choose a deletion set S of size at most k, a threshold t, and a dominating witness in one of G,G-S of size at most t, universally rule out every such witness in the other graph. This is equivalent to the two optima differing. Exact general stability is thus computable with O(log n) Sigma_2^P queries by binary search. We do not claim a matching variable-k lower bound here.
+For arbitrary k as part of the input, the threshold decision is in Sigma_2^P: existentially choose a deletion set S of size at most k, a threshold t, and a dominating witness in one of G,G-S of size at most t, universally rule out every such witness in the other graph. This is equivalent to the two optima differing. Exact general stability is thus computable with O(log n) Sigma_2^P queries by binary search. Section 5 proves matching Sigma_2^P-hardness.
 
 ## 4. Hardness even with the optimum supplied
 
@@ -59,8 +59,50 @@ For a 3-SAT formula with n>=2 variables and m clauses, let U consist of variable
 
 Apply Section 1. The constructed gamma_st(G)=n+2 is known. Every single deletion other than e is inert; e is critical exactly for satisfiable formulas. In the unsatisfiable case delete the two copies of any variable element x_i. The remaining universe is covered by W and one set per other variable, and this necessarily uses n sets. The same encoding proof applies. This gives st(G)=2. Hence SAT reduces to the promised distinction even with gamma_st supplied.
 
-## 5. Scope and status
+## 5. Arbitrary threshold: Sigma_2^P-completeness
 
-This is an exact class-completeness theorem for the first nontrivial stability decision, not just an NP-hardness statement for the optimization. It answers a substantial part of the source's open complexity investigation and gives a complexity obstruction to a simple general characterization of st=1. The arbitrary input threshold k remains a distinct question. The source also has a separate structural Conjecture 3.13, addressed in the companion note.
+**Theorem 3.** Given a connected split graph G and integer k, deciding st(G)<=k is Sigma_2^P-complete. Hardness holds even when gamma_st(G) is supplied and when every deletion of at most k vertices can only preserve or increase gamma_st. Consequently the natural full threshold version of the source's computational-complexity question is settled, subject to independent review.
+
+Reduce from the standard Sigma_2^P-complete quantified satisfiability problem
+
+    exists X=(x_1,...,x_n) forall Y phi(X,Y),
+
+where phi is a DNF, n>=1. Put F=not phi, a CNF. Introduce two Boolean variables t_i,f_i for each existential variable. Construct a polynomial-size Boolean circuit
+
+    Psi = (OR_i(t_i AND f_i))
+          OR ((AND_i(t_i XOR f_i)) AND F(t_1,...,t_n,Y)).
+
+Convert this circuit to an equisatisfiable CNF Q with fresh gate variables using the usual Tseitin equivalences, including a unit clause asserting its output. Crucially, for each fixed valuation of t,f,Y there is an assignment to the gate variables satisfying Q if and only if Psi evaluates true. This follows by assigning gates their unique circuit values in topological order; each equivalence is expressible by at most four clauses of length at most three. Let m be the number of variables of Q, including gates. Set k=n.
+
+The variables t_i and f_i have fragile true-choice types. All false-choice types and every other true-choice type are protected. A choice type represents one Boolean variable and one truth value. We construct a split graph directly:
+
+1. The clique contains one vertex for each of the 2n fragile true-choice types, k+1 copies of each protected choice type, and k+1 guard vertices.
+2. There is an independent group of R=m+k+2 identical vertices for every variable and every clause of Q. A variable-group vertex is adjacent to all choice vertices of that variable (both truth values). A clause-group vertex is adjacent precisely to the choice vertices that make at least one literal of its clause true. No such vertex is adjacent to a guard.
+3. Add P=R(m+c)+k+m+3 private independent vertices, where c is the number of clauses, each adjacent exactly to all guards.
+
+The graph is finite, simple, split and connected: originally both truth choices of every variable exist, so every nonempty clause-group and every variable-group has a neighbor, and the private vertices attach to the clique. The Tseitin encoding can be chosen with no empty clause. Size is polynomial in the circuit description.
+
+Consider any deletion S of at most k vertices. Every protected type, at least one guard, and more than m+1 vertices of every independent group survive. The only choice types that can disappear are fragile singletons. A surviving guard has maximum degree because it has at least P-k private neighbors in addition to the clique, whereas any other clique vertex has at most R(m+c) independent neighbors. Every clique vertex has degree at least |C'|-1. Every surviving ordinary independent vertex has degree at most |C'|-1, since at least one guard survives and is not adjacent to it. Every private vertex also has degree at most |C'|-1, since protected choice vertices survive. These inequalities hold with degrees recomputed after deletion.
+
+We claim:
+
+    gamma_st(G-S) >= m+1,
+    gamma_st(G-S) = m+1 iff Q is satisfiable using only surviving choice types.
+
+Indeed, any strong dominating set D of size at most m+1 must contain a guard, because otherwise all surviving private vertices must belong to D, more than m+1. For each variable it must contain a choice vertex of that variable: otherwise the entire variable group must be selected, again more than m+1. These requirements use m+1 distinct vertices. Hence equality forces exactly one guard and one surviving choice per variable, no other vertices. Every surviving clause group must have a selected adjacent choice vertex, so the resulting truth assignment satisfies Q. Conversely, from any such satisfying assignment choose one representative of each choice and one surviving guard. The guard strongly dominates the clique and private group, while each variable and clause group is strongly dominated by a chosen adjacent clique vertex. This proves the claim, even when some clause group becomes isolated because its choice neighbors all disappeared.
+
+Before deletion, Q is satisfiable: pick both t_1=f_1=true, activating the escape disjunct. Therefore gamma_st(G)=m+1, known from the construction.
+
+If the quantified formula is true, choose a witness assignment X. For every i delete the fragile vertex for f_i if x_i=true, and the fragile vertex for t_i if x_i=false. Exactly k vertices are deleted. No pair can both be true, so the escape disjunct is false, XOR forces the remaining truth choice true, and satisfiability of Q is exactly existence of Y satisfying F(X,Y). There is no such Y. Thus gamma_st(G-S)>m+1 and st(G)<=k.
+
+Conversely, suppose a deletion of size at most k increases gamma_st. If some pair t_i,f_i has neither fragile vertex deleted, set both true, all other t,f false, arbitrary Y, and choose the gate values satisfying Q. Every selected truth type survives, since all false types are protected. This contradicts the claim. Therefore at least one fragile vertex of each of the n pairs was deleted. The budget n forces exactly one per pair and no other deletions. The escape disjunct is then false, XOR determines a unique assignment X, and failure of satisfiability says there is no Y satisfying F(X,Y). This is precisely the original quantified formula.
+
+Since no allowed deletion can lower the optimum, a change is equivalent to an increase in this construction. The Sigma_2^P upper bound was established in Section 3, completing the proof. Notice that deletion of both choices in any pair cannot give a spurious yes-instance: it leaves another pair untouched, whose escape valuation is a valid cover. This is the reason for the extra disjunct.
+
+**Corollaries.** For arbitrary k, deciding st(G)>k is Pi_2^P-complete. Computing exact stability is in FP with O(log |V|) Sigma_2^P oracle queries and Sigma_2^P-hard under polynomial-time Turing reductions. Unless the polynomial hierarchy collapses, the unrestricted decision has no NP or coNP characterization. The fixed-k and arbitrary-k classifications differ for a substantive reason: enumerating the candidate deletion sets is polynomial only when k is fixed.
+
+## 6. Scope and status
+
+The two class-completeness theorems classify the first nontrivial stability decision and the full threshold problem, not merely NP-hardness for the optimization. They answer the source's open computational-complexity investigation in its natural decision formulations and give explicit optimization bounds. The source also has a separate structural Conjecture 3.13, addressed in the companion note.
 
 The current candidate has a mathematical proof; independent review and scoped novelty adjudication are required before promotion. Source: arXiv:2601.03891, Section 5; the September revision retains the computational-complexity question in the available text. Search on 2026-11-30 for strong domination stability complexity found the source and work on ordinary and independent domination stability, not this strong-domination class theorem. Related general stability complexity work: Frei et al., JCSS 123 (2022), 103–121; *Stability, Vertex Stability, and Unfrozenness for Special Graph Classes*, Theory Comput. Syst. (2023), DOI 10.1007/s00224-023-10149-5. No claim is made that the generic comparison-hardness technique is new.
