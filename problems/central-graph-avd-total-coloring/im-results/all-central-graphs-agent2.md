@@ -1,10 +1,10 @@
 # Adjacent-vertex-distinguishing total colorings of all central graphs
 
-Agent 2, 30 November 2026. **Complete affirmative candidate** for Panda–Verma–Keerti (2020), §5, first AVD question, restated as Question 1.6 of Banerjee, arXiv:2607.01979. Independent mathematical reviews and external priority adjudication are pending.
+Agent 2, 30 November 2026. **Complete candidate for both central-graph AVD questions** of Panda–Verma–Keerti (2020), §5: the upper bound (restated as Question 1.6 of Banerjee, arXiv:2607.01979) and exact Type 1/2/3 classification. Independent mathematical reviews and external priority adjudication are pending.
 
 ## Abstract
 
-For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For every even order n>=4, n+1 colors suffice, and equality holds unless G is complete. For all n>=4 the AVD-Type 1 graphs are exactly the complete G. Using Plantholt's theorem and Vizing's adjacency lemma, we also classify all connected graphs and prove the odd-order sufficient condition |E(G)| >= (n-1)/2, with a matching-number parity obstruction in the sparse range. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
+For every finite simple graph G, its central graph C(G) admits an adjacent-vertex-distinguishing total coloring with at most Delta(C(G))+3 colors. We give an elementary construction for disconnected graphs, arbitrary leaves, isolated vertices, and isolated-edge components as well as graphs of minimum degree two. For every even order n>=4, n+1 colors suffice, and equality holds unless G is complete. For all n>=4 the AVD-Type 1 graphs are exactly the complete G. Using Plantholt's theorem and Vizing's adjacency lemma, we also classify all connected graphs and prove the odd-order sufficient condition |E(G)| >= (n-1)/2, with a matching-number parity obstruction in the sparse range. Sections 9–11 close the obstruction exactly: for odd n=2r+1>=5 and noncomplete G, the answer is n+1 iff |E(G)|+2nu(G)>=r, and n+2 otherwise. The proof uses a matching frame, palette transfer, and a one-vertex detachment via Hall's theorem. The key is an exact palette-preserving incidence lemma: on a properly edge-colored connected graph, incidences can be recolored without changing any vertex's incident palette so that the two incidences of each edge differ, except precisely when the graph is a tree with a color incident at every vertex. Choosing cyclic labels removes this obstruction on all nontrivial trees except K_2. A union-of-two-matchings argument repairs the K_2 components while keeping all original-vertex color sets distinct.
 
 ## 1. Statement
 
@@ -24,7 +24,7 @@ Given m>=1 slots and m distinct available colors, suppose each slot forbids at m
 
 ## 3. Palette-preserving incidence lemma
 
-Let H be a connected graph with a proper edge coloring c (adjacent edges have different colors). For each vertex v, let P(v)={c(e):e incident to v}; it has size deg_H(v). An incidence assignment assigns a color h(v,e) to each pair v in e. We require:
+Let H be a connected graph and let P(v) be an arbitrary set of deg_H(v) distinct colors for each vertex v. In particular, P(v) may be the colors at v in a proper edge coloring of H, but no consistency between palettes of adjacent vertices is assumed or needed. An incidence assignment assigns a color h(v,e) to each pair v in e. We require:
 
 (i) at every v, h(v,.) is a bijection onto P(v);
 (ii) for each e=uv, h(u,e)!=h(v,e).
@@ -104,7 +104,7 @@ Consequently, for n>=4:
 
 - chi''_a(C(G))=n if and only if G is complete (AVD-Type 1).
 - For **even** n and every noncomplete G, chi''_a(C(G))=n+1 (AVD-Type 2); Type 3 never occurs.
-- For odd n and noncomplete G, chi''_a(C(G)) is n+1 or n+2. The exact distinction between these cases remains open here.
+- For odd n and noncomplete G, chi''_a(C(G)) is n+1 or n+2. Sections 8–11 give the exact distinction.
 
 This sharpens the complete affirmative bound to an exact even-order classification and resolves the Type 1 part of the second question of Panda–Verma–Keerti. No separate full-classification count is claimed.
 
@@ -115,7 +115,7 @@ Let n=2r+1>=5, m=|E(G)|, and nu be the maximum matching size in G.
 - If m>=r, then C(G) admits an AVD total coloring with n+1 colors, with all original-vertex colors pairwise distinct and all original-vertex missing singleton colors pairwise distinct.
 - If m+2nu<r, then C(G) has no AVD total coloring with n+1 colors.
 
-In particular, for every connected G of order n>=4, the exact answer is n if G is complete and n+1 otherwise. For odd n>=5 and noncomplete G, the only unresolved range in this classification is m<r<=m+2nu.
+In particular, for every connected G of order n>=4, the exact answer is n if G is complete and n+1 otherwise. For odd n>=5 and noncomplete G, the only range not yet handled by this section is m<r<=m+2nu; Sections 9–11 resolve it.
 
 **Sufficiency.** Put k=n+1=2r+2. Construct a simple auxiliary graph H starting with C(G). Add two new, nonadjacent hub vertices x,y, each joined to every original vertex (not to any subdivision vertex). Each of the n original vertices now has degree k, the two hubs have degree n=k-1, and subdivision vertices have degree 2. Let H0 be induced by the original vertices and x,y. It has order n+2=k+1, an odd number, and
 ```
@@ -153,7 +153,7 @@ The companion [matching-threshold theorem](matching-threshold-agent2.md) proves 
 
 ## 10. Large matching suffices for arbitrary odd-order graphs
 
-**Theorem.** For a noncomplete graph G of order n=2r+1>=5 with m edges and maximum matching size nu, Type 2 holds if either m>=r or 3nu>=r. Together with Section 8, the remaining possible gap is
+**Theorem.** For a noncomplete graph G of order n=2r+1>=5 with m edges and maximum matching size nu, Type 2 holds if either m>=r or 3nu>=r. Together with Section 8, the range left for Section 11 is
 ```
 m < r,  3nu < r <= m+2nu.
 ```
@@ -171,12 +171,75 @@ If |T| is even, Q must be a perfect matching. Then M restricted to T is also per
 
 The incidence lemma reassigns the colors of P(u) bijectively to the G incidences at u so that the two incidences of every subdivided G edge are different. Leave every direct edge of C(G), every original-vertex color and every original missing color as in the matching coloring. The augmented rows still contain every color once. The only original-original adjacencies removed are edges of G-M, so the role-color distinctions from C(M) are preserved. Finally color each subdivision vertex avoiding its two incidence colors and the two neighboring original-vertex colors; at least n+1>=6 colors are available and only four can be forbidden. All original-subdivision adjacencies are distinguished by degree, since n-1>2. This completes the extension and the theorem.
 
-The remaining range is nonempty as an inequality, but is not claimed to contain a Type 3 counterexample to the conjecture that m+2nu>=r always suffices.
+Section 11 proves m+2nu>=r sufficient in the remaining range as well.
 
-## 11. Source scope and novelty
+## 11. Exact classification in the remaining sparse range
 
-- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question; Section 7 also resolves the Type 1 and even-order portions of the separate classification question, and Section 8 completely classifies connected graphs of order at least four, while Section 10 leaves only sparse disconnected odd-order graphs with m<r and 3nu<r<=m+2nu.
+**Classification theorem.** For every finite simple G of order n>=4, let m=|E(G)| and nu=nu(G). Then
+```
+chi''_a(C(G)) = n       if G is complete;
+               n+1     if G is not complete and n is even;
+               n+1     if G is not complete, n=2r+1 is odd and m+2nu>=r;
+               n+2     if n=2r+1 is odd and m+2nu<r.
+```
+Together with the small orders in Section 8, this classifies all central graphs as AVD-Types 1, 2 and 3. In particular it answers both the bound question and the separate classification question in Panda–Verma–Keerti (2020), Section 5.
+
+The only part left to prove is sufficiency for m<r and 3nu<r<=m+2nu. The following construction gives it without any computational or further unproved assumption. It starts with a graph at equality whose original-subdivision incidence colors are globally distinct.
+
+### 11.1. Elementary one-vertex detachment lemma
+
+Let L be an arbitrarily edge-colored multigraph (the coloring need not be proper), with one distinguished vertex W and all other vertices fixed. Suppose W has exactly s parallel edges to each fixed vertex, exactly binom(s,2) loops, and degree s in every one of k color classes, counting loops twice. Then W can be split into s vertices such that each new vertex has exactly one edge of each color, exactly one edge to each fixed vertex, and exactly one edge to every other new vertex, with no loops. Edges not incident with W remain unchanged.
+
+Proof by induction on s. At s=1 there is nothing to do. At s>=2 create a bipartite multigraph with the k colors on the left. On the right put every fixed vertex, plus s-1 additional bins for the loop ends. For each edge Wv to a fixed vertex, put an edge from its color to v. For each loop, put two edges from its color to the loop-end bins; distribute the s(s-1) loop ends arbitrarily among the bins so each receives s. Both sides have degree s throughout, including each color vertex by hypothesis. Thus they have the same size, and Hall's theorem gives a perfect matching: for a set of left vertices, counting its s|X| incident edges shows |N(X)|>=|X|. The matching selects one edge end per color, one edge Wv to each fixed vertex, and s-1 loop ends. It cannot select both ends of a loop, because those ends have the same color. Detach the selected ends to a new vertex w. Each selected loop becomes one edge wW, so there are s-1 such edges and no loops at w; the remaining loops at W number binom(s,2)-(s-1)=binom(s-1,2). W has s-1 edges to every old fixed vertex and to w, and degree s-1 in each color. Apply induction, now treating w as fixed. This proves the lemma.
+
+This is the exact-divisibility special case of the balanced detachment framework in M. A. Bahmanian and C. A. Rodger, *Multiply balanced edge colorings of multigraphs*, J. Graph Theory 70 (2012), 297–317, [Theorem 3.1(A2),(A3),(A5)](https://arxiv.org/abs/1710.03836), [DOI](https://doi.org/10.1002/jgt.20617). The above direct Hall proof is included so the present result does not depend on invoking that theorem.
+
+### 11.2. Equality construction
+
+Let F be a graph of odd order n=2r+1 with e edges, maximum matching size p>=1, and e+2p=r. Fix a maximum matching M of F. Let U be its set of nonisolated vertices, t=|U|, and let s=n-t be the number of isolated vertices. Each nontrivial component with v vertices has at least v-1 edges and contains a matching edge; the number of such components is at most p. Consequently
+```
+t <= e+p,  n=2e+4p+1,  s-t=n-2t>=2p+1.
+```
+We construct an augmented coloring of C(F) on k=n+1 colors, where the augmented row at each original vertex contains every color once: one slot V for its vertex color, one M0 for its missing color, and n-1 edge incidence slots. (The symbol M0 denotes a color role, not the matching M.) Adjacent original vertices must have different V colors and different M0 colors.
+
+Partition the color set into five disjoint sets S,A,B,D,E of sizes 2e,p,p,p+1,p+1 respectively. Assign the 2e distinct S colors bijectively to the 2e original-subdivision incidences; in particular each F edge has unequal colors at its two ends. For each matched pair in M assign a distinct A color as the V color of both endpoints, and a distinct B color as the M0 color of both endpoints. These assignments exhaust A and B. They are allowed because the endpoints of M are nonadjacent in C(F). No two slots at the same vertex so far conflict.
+
+The intended singleton V colors, each to be used once among all vertices outside the matching endpoints, are S union B union D. The intended singleton M0 colors are S union A union E. Each set has size 2e+2p+1=n-2p, as required. At each unmatched vertex of U assign its two roles distinct S colors avoiding its incident S colors, with all such assignments jointly distinct across these vertices. This is possible by Hall's theorem: the number of slots is 2(t-2p)<=2(e-p)<=2e. For slots belonging to at least two different vertices, their allowed-color union is S, since the incident S-color sets at different vertices are disjoint. For slots of a single vertex u there are 2e-d_F(u)>=e>=2 available colors if e>=2. If e=1 then p=1,t=2 and there are no unmatched vertices of U to assign. Thus all Hall inequalities hold. Both role assignments are compatible with the intended singleton sets.
+
+For every color a, let its prescribed remaining singleton V and M0 occurrences be reserved for the isolated vertices. At most one occurrence of each role is reserved for a, and precisely s occurrences in total of each role remain, because each role has n-2p singleton colors and t-2p have just been assigned. Write z_a in {0,1,2} for the total number of the two kinds of reserved occurrences of a.
+
+Greedily color all original-original edges within U (the nonedges of F on U), avoiding at each endpoint the assigned incidence colors, both roles, and previously colored direct edges. The internal augmented row at each u has t+1 slots: t-1 edge or incidence slots and two roles. At most t already assigned colors per endpoint forbid a color for the next edge, hence at most 2t altogether. But k=2e+4p+2>2t, so each greedy step succeeds. At this stage every u in U has t+1 distinct colors assigned; denote by c_a the number of U rows containing a.
+
+Now amalgamate all s isolates into the single vertex W. Introduce two fixed hub vertices x and y, only used for W's reserved V and M0 slots. For each u in U put s edges Wu, colored by the colors missing from u's internal augmented row, one of each. Put s edges Wx using the reserved V colors, one each, and s edges Wy using the reserved M0 colors, one each. In particular the colors on each of Wx and Wy are distinct. At W the degree of color a in these nonloop edges is t-c_a+z_a.
+
+Set
+```
+L_a = (s-t+c_a-z_a)/2.
+```
+This is a nonnegative integer. To see parity, c_a modulo two equals the total occurrences of a on U incidences and in U roles modulo two: internal direct edges contribute twice. Adding z_a gives the parity of all incidence and role occurrences. For a in S these consist of one incidence and two singleton roles, so the parity is odd; for a in A or B there are two matching-endpoint occurrences and one singleton opposite role, also odd; for a in D or E there is one singleton role only. Thus c_a+z_a is odd in every case. Since s-t=n-2t is odd, the numerator defining L_a is even. Nonnegativity follows from s-t>=2p+1>=3, c_a>=0, z_a<=2. The total number of loops required is
+```
+sum_a L_a = (ks - st - 2s)/2 = s(s-1)/2.
+```
+Here sum_a(t-c_a)=st because each of the t internal rows is missing s colors, and sum_a z_a=2s. Add L_a loops of color a at W. Its degree in each color is now exactly s, and there are binom(s,2) loops.
+
+Apply the elementary detachment lemma with fixed vertices U union {x,y}. The resulting s vertices are the original isolates; each is adjacent by one edge to each u in U and to each other isolate, and by one edge to each of x,y. Interpret the colors of the x and y edges as the isolate's V and M0 colors and discard the hubs. All augmented rows, both at U and the isolates, contain every color once. Both V and M0 are injective except for exactly the permitted equalities on the matching pairs, because each intended singleton color was used once and no singleton V color lies in A, nor singleton M0 color in B. Hence these roles distinguish all adjacent original vertices. The original-subdivision incidence colors are still globally distinct. Color each subdivision vertex avoiding the two edge colors and two neighbor vertex colors; k>=6. Degrees distinguish every original-subdivision adjacency since n>=5. This proves the equality construction.
+
+### 11.3. Extending equality to the full sparse range
+
+Return to G with m<r and 3nu<r<=m+2nu. Choose a maximum matching M, with the additional property in Section 10 that in every odd path component of order at least five its unmatched vertex is interior. Let F be a spanning subgraph of G containing M and exactly e=r-2nu edges; this is possible since nu<e<=m. Its maximum matching size is still nu, so e+2nu=r and Section 11.2 applies with p=nu. The constructed coloring has globally distinct original-subdivision incidence colors and role equalities only on M.
+
+For each P3 component of G whose second edge is not in F, write xy for the M edge (x its leaf, y its center) and w for the other leaf. Then w is an isolate of F. Permute the isolated vertices of F in the coloring, as follows. For each such w, the color at y of the direct edge yw must differ from the F incidence color at x of xy. At most one candidate isolate is forbidden for each w. There are also at least n-2m>=3 isolated vertices of G, which are isolates of F distinct from all these special leaves. Hence greedy assignment of distinct allowed isolate labels to the special leaves is possible; extend it to an arbitrary permutation of the other isolates of F. This preserves the augmented coloring of C(F).
+
+As in Section 10, form P(u) from the colors on all F incidences at u and all direct-edge colors of edges in G-F at u. These are distinct, and |P(u)|=d_G(u). If a color a is present in every palette of a nontrivial tree component T of G, the direct edges of G-F with color a form a matching Q; the rest of the vertices of T must be covered by at most one F incidence of color a, since those incidence colors are globally distinct. For |T| even, Q is perfect, contradicting uniqueness of the perfect matching M restricted to T, as Q is disjoint from F and hence M. For |T| odd, Q is near-perfect, and M restricted to T is also near-perfect. Their disjoint union is the entire tree by the edge count, so T is an odd path. For order at least five the unmatched M vertex cannot be interior, contradiction. For order three, Q must be the second edge yw outside F, and the only F incidence covering the remaining vertex x would have the same color, excluded by the chosen permutation. If F contains both P3 edges then no Q exists and common color is already impossible. Isolated vertices have empty palettes. Cyclic components have no obstruction.
+
+The incidence lemma therefore supplies different incidence colors at the two ends of every G edge, preserving each P(u). The surviving direct edges, V and M0 slots remain unchanged, so augmented rows are complete and role distinctions hold on all surviving original-original adjacencies. Finally assign subdivision vertex colors avoiding at most four colors. This proves sufficiency throughout the remaining sparse range and completes the classification theorem.
+
+No part of Section 11 requires a computational assumption. Independent review should reconstruct the equality construction (especially the role-color counts, loop parity and detachment) and the transfer using the selected maximum matching. The matching-graph companion supplies finite explicit certificates used in Section 10 for the high-matching regime.
+
+## 12. Source scope and novelty
+
+- B. S. Panda, S. Verma, Y. Keerti, *On the total and AVD-total coloring of graphs*, AKCE International Journal of Graphs and Combinatorics 17 (2020), 820–825, DOI [10.1016/j.akcej.2019.10.004](https://doi.org/10.1016/j.akcej.2019.10.004), §5. The authors establish the ordinary total-coloring bound and ask for the AVD bound for arbitrary central graphs, then the separate classification question. The theorem here answers the first AVD question; Section 7 also resolves the Type 1 and even-order portions of the separate classification question, and Section 8 completely classifies connected graphs of order at least four, and Sections 9–11 finish the entire classification, with the sharp parity threshold m+2nu>=r in odd order.
 - A. Banerjee, *AVD Total Colorings of Subdivision Graphs, Joins, and Deleted Lexicographic Products*, [arXiv:2607.01979](https://arxiv.org/abs/2607.01979), Question 1.6. Version 2 (3 August 2026) covers several classes including regular graphs. The later [v4 record](https://arxiv.cnoctave.top/abs/2607.01979) dated 9 November 2026 explicitly strengthens Theorem 4.9 to connected order at least five and minimum degree at least two; its indexed abstract and §1.2 identify the remaining general question. The cyclic Latin-square palette setup overlaps this earlier work. The exact palette-preserving incidence lemma and isolated-edge repairs above replace the min-degree restriction. We do not claim priority for the known cyclic Latin-square setup.
 - A scoped search on 30 November 2026 found these partial results and no general affirmative theorem covering all G. The latest arXiv mirror identifies v4; the official cached PDF was v2. Further independent priority search, especially related late-2026 preprints, is required before counting the solution.
 
-The proofs are analytic and use no computational assumption; the strengthening in Section 8 invokes two classical edge-coloring theorems. Independent reviews should check the tree feasibility induction, the labeling obstruction, both parities of the K_2 repair, and all small orders, as well as source scope and priority.
+The bound and classification rely on elementary arguments, classical edge-coloring theorems in Section 8, and explicit finite certificates in the matching companion used by Section 10. Section 11 gives a new elementary detachment construction. Independent reviews should check all these arguments and certificates, especially the parity classification and sparse equality construction, as well as source scope and priority.
