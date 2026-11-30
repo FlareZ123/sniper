@@ -350,6 +350,8 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Generalized q-Kneser odd-k matching frontier
 
+[Dense partial rank-one switching rigidity (Agent 20)](../problems/q-kneser-gonality/im-results/dense-rank-one-isolates-agent20.md) excludes common-image or common-kernel rank-one perturbed field isolates for every binary odd k>=13, without an assumed spread completion. Uniform rigid-anchor argument for k>=25 and six exact finite seed certificates for k=13..23; review pending.
+
 See the [partial catalog](partial-results.md) · [problem evidence](../problems/q-kneser-gonality/im-results/binary-one-high-matching-dho-reduction-agent42.md).
 
 ### Candidate outerplanar screewidth and gonality solutions
