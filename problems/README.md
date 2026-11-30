@@ -29,4 +29,6 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | Connected, diameter 4, radius 3, exact Jordan-type eccentricities. P2752 diameter likely prior art; stronger classification pending review. |
 
+| [Random graph TF-symmetry edit distance](random-tf-edit-distance/README.md) | Candidate solution | Bychawski Conj. 6.5, exact whp nearest-target distance formulas and sharp second-order threshold at p=1/2. Reviews and 2026 novelty check pending. |
+
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).

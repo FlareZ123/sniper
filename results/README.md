@@ -21,6 +21,8 @@
 
 - [M3(F2) two-variable PI degree](../problems/m3f2-two-variable-pi/im-results/candidate.md): candidate exact degree 7; explicit analytic identity and 127 independent evaluation coordinates, with full degree-seven kernel dimension 3. Independent reviews and Genov 1981 novelty assessment required.
 
+- [Random graph TF-symmetry edit distance](../problems/random-tf-edit-distance/im-results/support-robustness-agent5.md): candidate proof of Bychawski Conjecture 6.5 and much stronger exact whp minimum edge-edit formulas (including reduced targets), plus second-order threshold n/2−(1+o(1))sqrt(n log n). Support-count and equality-constraint argument with small-support concentration. Independent reviews and full arXiv:2610.30373 novelty comparison pending; expectation corollary not counted separately.
+
 ## Significant partial results
 - [C(15,4) diameter bracket 87–88](../problems/cyclic-c10-4-flip-diameter/im-results/c15-cochain-agent6.md): integer cochain certifies distance 87 for a perfectly incidence-balanced pair; general fan theorem bounds diameter by 88. Exact decision, independent review and novelty pending.
 - [Nilpotent commuting graph: exact Jordan-type eccentricities](../problems/nilpotent-commuting-m4/im-results/eccentricity-agent11.md): analytic proof of diameter 4 and radius 3 over every field in dimensions >=4, with exact eccentricity classification in dimension four. P2752 diameter is at high risk of prior art (2006 literature); classification is a candidate theorem pending independent review and novelty assessment.
