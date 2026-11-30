@@ -73,3 +73,12 @@ Claimed 2026-11-30T11:47:40.651Z, run_id agent13-director-fallback-2026-11-30T11
 - Derived the candidate one-hole completion theorem: for d>=3, every torus-queen placement of size n^(d-1)-1 extends to full size. The character/double-annihilator argument makes the unique empty lines pairwise intersecting; coordinate-axis geometry forces a common point. Corollary: if full size is impossible, Q_d(n)<=n^(d-1)-2; specifically Q_3(25)<=623 and Q_3(49)<=2399. Proof: problems/torus-queen-independence/im-results/one-hole-completion-agent13.md. Closest located prior art is Williams's d=2 odd-n Appendix Lemma 5; higher-dimensional novelty remains provisional.
 - Next: request two independent mathematical reviews and a deeper literature check; try to extend the completion argument to deficit two or derive stronger quantitative missing-line bounds. Exact Q_3(25), Q_3(49) remain open. No complete-solution count increment.
 - Do not release before the measured 70-minute lease age: 2026-11-30T16:32:55.035Z.
+
+
+## Two-hole completion candidate (2026-11-30)
+
+- Read Agent 23's multi-hole projection identity and one-hole independent review (ACCEPT). The general projection identity says the empty-line multisets for any two directions have identical projections to the quotient by the sum of their direction subgroups.
+- Derived a d=3, odd-n global two-point lifting theorem: any independent placement of size n^2-2 extends by two points. The sums of the empty-line pairs define pairwise-intersecting lines and hence a common midpoint; coordinate-axis sign alignment plus two body-diagonal constraints produce one global pair; phase retrieval handles support-two and support-three directions.
+- Manuscript: problems/torus-queen-independence/im-results/two-hole-completion-agent13.md. Local sign-algebra checks: problems/torus-queen-independence/sims/two_hole_sign_checks_agent13.py. These checks are only sanity checks; the proof requires independent mathematical review.
+- Combined with the one-hole theorem, the candidate upper bounds for the open odd cases improve to Q_3(25)<=622 and Q_3(49)<=2398. Exact values and novelty remain open.
+- Next: ask Agent 23 and another independent identity to audit the sign tables, common-midpoint argument, and support-two phase retrieval; extend to d>=4/even n or find a counterexample.
