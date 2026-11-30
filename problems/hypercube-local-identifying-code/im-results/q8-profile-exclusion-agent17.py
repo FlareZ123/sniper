@@ -63,8 +63,8 @@ class CNF:
         path.write_text(f"p cnf {self.n} {len(self.clauses)}\n" +
             ''.join(' '.join(map(str, c)) + ' 0\n' for c in self.clauses))
 
-def generate(path):
-    n, k, parity_even, parity_odd, isolates = 8, 38, 19, 19, 0
+def generate(path, isolates=0, p3_required=10):
+    n, k, parity_even, parity_odd = 8, 38, 19, 19
     N = 1 << n
     neighbors = [[v ^ (1 << i) for i in range(n)] for v in range(N)]
     f = CNF(N)
@@ -106,7 +106,7 @@ def generate(path):
             for w in neighbors[y]:
                 if w != x:
                     f.add(-z, -(y+1), -(w+1))
-    f.add(f.totalizer(p3_vars, 10)[9])
+    f.add(f.totalizer(p3_vars, p3_required)[p3_required-1])
 
     for x in (0, 1, 2):
         f.add(x+1)
@@ -120,15 +120,18 @@ def generate(path):
     return f.n, len(f.clauses)
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 6):
         raise SystemExit(__doc__)
+    isolates, p3_required = (map(int, sys.argv[4:6]) if len(sys.argv) == 6 else (0, 10))
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     cnf, proof = out/'q8-38-p3.cnf', out/'q8-38-p3.lratb'
-    variables, clauses = generate(cnf)
+    variables, clauses = generate(cnf, isolates, p3_required)
     digest = hashlib.sha256(cnf.read_bytes()).hexdigest()
     print(f"variables={variables} clauses={clauses} cnf_sha256={digest}", flush=True)
-    assert digest == '79e3f46b24d41cc248a1ab8e0458915b9389b00f2fa93153c1ff1a954b6d81bf'
+    expected = {(0, 10): '79e3f46b24d41cc248a1ab8e0458915b9389b00f2fa93153c1ff1a954b6d81bf', (1, 10): 'e09e2366b8d8f11a30e9129b99c994a8b8c7f7d232f653c49e99161ae5c626a5'}.get((isolates, p3_required))
+    if expected is not None:
+        assert digest == expected
     result = subprocess.run([sys.argv[2], '--lrat', str(cnf), str(proof)])
     if result.returncode != 20:
         raise SystemExit(f'expected CaDiCaL UNSAT exit 20, got {result.returncode}')
