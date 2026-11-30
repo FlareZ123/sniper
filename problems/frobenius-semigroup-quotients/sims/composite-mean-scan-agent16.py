@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite corroboration for composite-modulus residue scan results."""
+"""Exact finite checks for composite-modulus residue scan estimates."""
 from fractions import Fraction
 from math import gcd
 import argparse
@@ -7,6 +7,22 @@ import argparse
 
 def phi(n):
     return sum(gcd(k, n) == 1 for k in range(1, n + 1))
+
+
+def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
+def omega(n):
+    count = 0
+    q = 2
+    while q * q <= n:
+        if n % q == 0:
+            count += 1
+            while n % q == 0:
+                n //= q
+        q += 1
+    return count + int(n > 1)
 
 
 def scan_index(p, r):
@@ -26,15 +42,42 @@ def main():
         m = p // 2
         assert max(values[1:-1]) == m, (p, max(values[1:-1]), m)
         assert values[1] == m, (p, values[1], m)
-        D = sum(
-            (Fraction(phi(d), d) for d in range(1, p + 1) if p % d == 0),
-            Fraction(),
-        )
+
+        ds = divisors(p)
+        D = sum((Fraction(phi(d), d) for d in ds), Fraction())
         mean = Fraction(sum(values), p)
         assert mean <= 9 or (mean - 9) ** 2 <= 1088 * p * D, (p, mean, D)
+
+        # Check the local quadratic-root bound on a growing finite sample.
+        root_i = min(16, int(p**0.5))
+        root_factor = 8 ** omega(p)
+        for i in range(root_i + 1):
+            for j in range(i + 1):
+                delta = (i + 1) ** 2 + 4 * (j + 1)
+                roots = sum(
+                    (r * r - (i + 1) * r - (j + 1)) % p == 0
+                    for r in range(p)
+                )
+                assert roots * roots <= root_factor**2 * gcd(delta, p), (
+                    p, i, j, roots, delta
+                )
+
+        # Check the divisor-pair counting lemma for t up to sqrt(p).
+        for t in range(1, min(16, int(p**0.5)) + 1):
+            for d in ds:
+                count = sum(
+                    ((i + 1) ** 2 + 4 * (j + 1)) % d == 0
+                    for i in range(t + 1)
+                    for j in range(i + 1)
+                )
+                assert Fraction(count) <= 16 * (Fraction(t * t, d) + t), (
+                    p, t, d, count
+                )
+
     print(
-        f"PASS: exact residue scans, extremum, and mean-bound inequality "
-        f"for p=3..{args.max_modulus}"
+        f"PASS: exact scans, extremum, mean-bound comparison, sampled "
+        f"quadratic-root bounds, and divisor-pair bounds for "
+        f"p=3..{args.max_modulus}"
     )
 
 
