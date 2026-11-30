@@ -5,7 +5,7 @@ rows=[line.split() for line in (Path(__file__).resolve().parents[1]/'profiles.tx
 rs=[int(row[0]) for row in rows]
 S=[[(p,tuple(d)) for p,*d in (tuple(map(int,x.split(','))) for x in row[1:]) if p<5] for row in rows]
 Z=(0,0,0,0);v=(0,1,0,-1);w=(1,1,0,-1);D=[Z,(-1,1,1,-1),(-1,2,-1,0),(0,1,-2,1)];D=D+ [tuple(-x for x in d) for d in D[1:]]
-F=2;mode=sys.argv[1];M=int(sys.argv[2]) if len(sys.argv)>2 else (5 if mode=='buffer' else 4)
+mode=sys.argv[1];M=int(sys.argv[2]) if len(sys.argv)>2 else (5 if mode=='buffer' else 4);F=int(sys.argv[3]) if mode=='parent' else 2
 @lru_cache(None)
 def trans(state,i):
  c,f,l,d=state;out=set()
@@ -35,7 +35,15 @@ def bounded(c,d,r):
          and tuple(t*x+b*y+g*z for x,y,z in zip(w,D[1],D[2]))==e)
 for r in (0,2):
  groups=[]
- if mode=='buffer':
+ if mode=='parent':
+  U=(0,2,0,-1);vf=tuple(x-(j==F+1) for j,x in enumerate(U,2))
+  for c in (0,1):
+   group=[]
+   for t in ((-1,1) if r==0 else (0,)):
+    p=(c,F,2,tuple(x+(1-2*c)*y+t*z for x,y,z in zip(vf,v,w)))
+    if p in idx:group.append([idx[p]])
+   groups.append(group)
+ elif mode=='buffer':
   for c in (0,1):
    for d in D:
     for t in ((-1,1) if r==0 else ((-2,0,2) if d==Z else (0,))):

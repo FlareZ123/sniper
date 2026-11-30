@@ -21,3 +21,6 @@ Second checkpoint 06:20 UTC: arbitrary subcubic bare cactus components, includin
 
 
 Third checkpoint 06:43 UTC: arbitrary-color weighted H10 full palette (1913 states, 1954336 checks), weighted H5 one-sided weak charge (362576 checks), unweighted4 two-sided weak charge (166656 checks). Charge-oriented cactus theorem: orient contracted weak graph, assign charge to tail, or split two-sided charge into alpha*x+beta*y. Independently complement each bare component; extreme-point rounding of linear 3D vectors gives floor(sqrt(3)*(3+4D)) root buffers and plus 5+4D nonroot for max weak charge load D. Pseudoforests D=1 need 12/21. This permits qualifying short chains at nontrivial cactus incidences, unlike old mixed theorem. Full general SP local target failed diamond/K2,3 (strong symmetric condition), but bounded-charge local witnesses may be enough; ongoing exact small noncactus census. No full conjecture solved.
+
+
+Fourth checkpoint: arbitrary-color skew (F,2) parent ports at weighted H8, F=1 (559072 final closure checks) and F=3 (472816). Each required endpoint-color pair has at least one scalar sign at residue zero, zero at residue two. Realize after component signing, include at most two parent charge plus at most two target norm. Nonroot buffer count now floor(sqrt(3)*(3+4D))+4, D1 12/16, D2 19/23. No frozen component sign. 
