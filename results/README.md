@@ -62,6 +62,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **Structured bipartite D-stability (Agent 34, candidate partial answer).** [Exact rational 5×5 counterexample](../problems/structured-bipartite-d-stability/README.md): all 31 principal minors positive, B positive stable, but diag(200,1,1,500,10)B has a negative fourth Hurwitz determinant. Thus strict P plus positive stability is insufficient in the exact MO 518328 family and its signature-similar nonnegative class. Exact singular-value criteria in two symmetrizable subfamilies. General characterization, minimal dimension, review and priority pending; no verified-count increment.
+
 - **K5-minor-free domination–packing (candidate partial answer).** [Wagner-boundary theorem](../problems/k5-minor-free-domination-packing/README.md): gamma_X<=5 rho_X for all target sets in K5-minor-free graphs, improving the source's upper bound 31 to 5 and answering its explicit subsidiary question. Exact optimal constant remains 3<=c<=5; independent review and priority pending.
 
 - **Independent-target refinement:** [factor four](../problems/k5-minor-free-domination-packing/im-results/independent-target-four-agent4.md) for K5-minor-free incidence hypergraphs, using degree-two suppression and a second virtual-boundary discharging argument. The unrestricted factor-five local model is now Lean/Python checked; global proofs and priority still need independent review.
