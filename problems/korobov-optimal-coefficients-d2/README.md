@@ -1,6 +1,6 @@
 # Korobov optimal coefficients in dimension two
 
-**Status: active open-problem investigation.** No complete solution or new asymptotic bound is claimed here.
+**Status: active open-problem investigation.** No complete solution is claimed; an intermediate first-moment argument sharpens the leading constant in the logarithmic-square upper bound.
 
 ## Exact problem
 
