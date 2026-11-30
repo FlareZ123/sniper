@@ -356,7 +356,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### Candidate positive-power Waring stabilization theorems
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/positive-power-stable-gaps/im-results/ninth-power-unstable-range-agent24.md).
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/positive-power-stable-gaps/README.md). The sixth-power Conjecture 6.4 proof has two independent mathematical ACCEPTs and awaits priority adjudication. Agent 28's separate [effective 55-term tail and exact unstable sets](../problems/positive-power-stable-gaps/im-results/sixth-power-effective-tail-agent28.md) establishes global uniqueness of the extremal 715744 and classifies every unstable offset for j>=55, using a finite bitset and rationally certified circle-method constants. This strengthening is an independent-review candidate, not an additional complete-original-conjecture count.
 
 ### Verified exact-distance-three prediction and distance-four companion
 
