@@ -44,6 +44,28 @@ Then T0 grows exponentially uniformly on I. For every family F of alpha+1 vertic
 
 **Proof of 2.** If a component contains two outsiders, its size exceeds 1.5b by the first argument. Every superset U of size <M has boundary >db for large k, by the same small-set/large-set dichotomy just used, and db>B>=M. Thus the component is admissible. Otherwise there is an outsider retaining b-2 leaves; choose that induced star as E and apply 3. For completeness, a scramble of order >=M exists iff every alpha+1 family contains an admissible connected set: necessity follows by cutting off an egg in a forbidden U (whose complement contains another egg), and sufficiency follows by taking every admissible connected set as an egg. A cut <M separating two such eggs has one side of size <M since M>N/2, impossible. This proves the residual distance constraint. Agent 28's construction proves sn<M when B<M, but when B>=M the new theorem covers only the specified near-star class, not all families. Das–Tran's existing exponential-relative closeness bound does not imply this much smaller absolute T0. The missing global step is to exclude distant obstructions or otherwise prove an admissible component in them.
 
+## Global residual compression: at most about b outsiders, almost all separate
+
+There is a constant mu>0, uniform on I=[2.36,2.40], with the following additional consequence for sufficiently large k. Suppose B>=M and F is an alpha+1 family containing no admissible connected set. Then some full star S satisfies
+
+T0 < t=|F\\S| <= (1+O(exp(-mu k))) alpha/b <= (1+O(exp(-mu k))) b.
+
+Furthermore every outsider loses at least three star neighbors, and all but O(t exp(-mu k)) outsiders are alone among outsiders in their connected component of G[F]. In particular the residual obstruction is a nearly disjoint family of star components, not an arbitrary large subset of the Kneser graph.
+
+Proof. Choose xi>0 below the uniform exponential decay rate of d/N on I, and apply the reviewed small-set sparsity inequality with exponent zeta. For any connected E of size at least (1+exp(-zeta k/2))b, every superset U of size <M has boundary at least db>=B>=M. Indeed if |U|<=N exp(-xi k), then its boundary is at least d|U|(1-exp(-zeta k))>=db for large k; otherwise the spectral gap bound gives >=g |U| alpha/N>db. If E has size >=M there is no permissible U and it is automatically admissible. Thus every component of F has size <(1+exp(-zeta k/2))b.
+
+Since these components are exponentially small as a fraction of N, summing the same sparsity bound over them gives 2e(F)<=d(alpha+1) exp(-zeta k). Das–Tran applies and yields a star S with |F symmetric-difference S|<=N exp(-zeta1 k) for some zeta1>0. Put T=F\\S and D=S\\F, so |D|=t-1. Apply small-set sparsity again to T union D with xi=zeta1, giving e(T,D)<=dt exp(-zeta2 k) for another positive exponent. Because b/d is bounded below uniformly, choose mu>0 small enough that e(T,D)<=bt exp(-2mu k) for large k.
+
+Call an outsider good if it loses at most b exp(-mu k) of its full-star neighbors. By averaging, at most t exp(-mu k) outsiders are not good. Each good outsider retains at least (1-exp(-mu k))b neighbors in S. Two good outsiders in one component would give at least (2-rho-2exp(-mu k))b retained star neighbors, with rho=h/(k+h-1)<0.30; this contradicts the component-size upper bound. Hence all good outsiders belong to different components, and their retained star neighborhoods are disjoint. Counting these neighbors within S gives
+
+alpha >= (1-exp(-mu k))^2 bt,
+
+and consequently t<=alpha/[b(1-exp(-mu k))^2]. Since B>=M implies bd>=M and R=b²/alpha>=1, alpha/b<=b. The strict lower bound t>T0 follows from the local theorem above.
+
+In a component with two or more outsiders, at most one is good, and at least one is bad. The number of good outsiders in such components is therefore at most the number of bad outsiders; in total at most 2t exp(-mu k) outsiders belong to multi-outsider components. Finally if any outsider lost at most two star neighbors, the full star supplies b-2 retained leaves and hence an admissible egg by the exact superset-cut lemma. Thus every outsider loses at least three, whether or not it is good.
+
+This gives an exponential reduction in the absolute edit distance upper bound compared with the first stability estimate: around the transition alpha is asymptotic to b², and only O(b) outsiders need be considered rather than an exponentially small relative fraction of N with unspecified exponent. It does not prove that such obstructions are impossible. A sufficient next lemma is to rule out this near-disjoint-star configuration with T0<t<=(1+o(1))b, |D|=t-1, every outsider losing >=3, and all but exponentially few outsiders in separate components. In particular simply assuming each deleted vertex has at most three outside neighbors is invalid in this larger range; the local common-neighbor counting argument no longer guarantees it.
+
 ## Source scope and novelty (30 November 2026)
 
 The v2 extracted primary text https://borowiecki.dev/pdf/2609.00258 p.22 explicitly gives two clauses: equality above f(k) and strict inequality below it for n>2k. Hence this is not merely a request for any polynomial sufficient bound. The rendered p.22 request failed (cache miss); Das–Tran p.3 was rendered successfully. Canonical v3 abstract and PDF returned cache misses; the 13 November arXiv Combinatorics index https://arxiv.symmetricfunctions.com/date/2026-11-13 reports v3 with unchanged abstract. This does not establish the continued wording of Q6.1.
