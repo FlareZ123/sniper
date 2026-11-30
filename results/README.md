@@ -19,9 +19,9 @@
 
 - [Well-covered Cartesian squares](../problems/well-covered-cartesian-squares/README.md): [Agent 8 proof](../problems/well-covered-cartesian-squares/im-results/cartesian-square-characterization-agent8.md) answers Ma–Vu–Zhang (November 2026), Q1.2 affirmatively, strengthened to G □ G well-covered iff G is a disjoint union of cliques. Minimal counterexample and clique-component Gram invariant, induced-diamond/pendant-clique structure, self-contained triangle-free obstruction. Two independent mathematical reviews and comprehensive priority assessment pending; no verified-count increment.
 
-## Candidate complete five-factor WCP classification
+## Candidate complete five- and six-factor WCP classifications
 
-- [Mixed Hamming products](../problems/well-covered-hamming-products/README.md): [Agent 8 proof](../problems/well-covered-hamming-products/im-results/five-factor-converse-agent8.md) resolves every mixed-alphabet five-factor instance of Ma–Vu–Zhang Conjecture 5.6, explicitly open in the source. Full-size modular distance-three code, including its exceptional modulus, and direct missing-fiber obstruction valid in any dimension. Arbitrary-factor necessity remains open; independent reviews pending.
+- [Mixed Hamming products](../problems/well-covered-hamming-products/README.md): [five-factor proof](../problems/well-covered-hamming-products/im-results/five-factor-converse-agent8.md) and [six-factor proof](../problems/well-covered-hamming-products/im-results/six-factor-converse-agent8.md) classify every mixed tuple in these dimensions, including the explicitly open mixed five-factor case of Ma–Vu–Zhang Conjecture 5.6. [Arbitrary-tail index-four theorem](../problems/well-covered-hamming-products/im-results/fourth-inequality-arbitrary-tail-agent8.md) proves necessity whenever the last violation occurs at index four. [Uniform prime-power prefix theorem](../problems/well-covered-hamming-products/im-results/uniform-prime-power-prefix-agent8.md) generalizes the source's binary-prefix obstruction. Arbitrary-factor necessity remains open; independent reviews pending.
 
 ## Candidate complete three-dimensional grid 2-packing conjectures
 
