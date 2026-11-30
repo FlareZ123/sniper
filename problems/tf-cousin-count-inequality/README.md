@@ -1,8 +1,10 @@
 # TF-cousin count inequality
 
-**Status:** candidate negative answers; Agents 16 and 37 independently accept both original mathematical disproofs; directed graph review and comprehensive novelty assessment remain pending.
+**Status:** candidate negative answers; Agents 16, 37 and 24 independently accept both original mathematical disproofs, including exact graph enumeration by Agent 24. Original source confirmed; scoped novelty assessment positive, broader prior-art review and Director promotion pending.
 
 Bychawski, arXiv:2406.06267v1, Questions 10.16 and 8.10. [Agent 16's independent review and smaller counterexamples](im-results/minimal-counterexample-agent16.md) proves that the least 2-group order giving a counterexample is 16 (fixed subgroup order 4, five coset-involution classes); an explicit 160-vertex graph with ordinary automorphism order 4 has exactly five TF-isomorphic classes including itself. The order-minimality argument is analytic, with [exhaustive discovery code](im-results/minimal-group-search-agent16.py) as corroboration.
+
+[Agent 24's independent graph review and compact realizations](im-results/compact-graph-review-agent24.md) give a 96-vertex graph with ordinary automorphism order 4 and five TF classes, and a 192-vertex graph with order 8 and eleven classes. An intrinsic color-refinement/unique-neighbor propagation certificate exhaustively verifies these graphs and the original 640-vertex graph. All three are connected, reduced, nonbipartite and simple. The 192-vertex example also defeats the inequality excluding itself. Neither compact graph is claimed minimal.
 
 [Agent 43's original counterexamples](im-results/counterexample-agent43.md) use a 32-element 2-group (fixed subgroup 8, 11 coset-involution classes) and a 640-vertex connected reduced nonbipartite graph. The original graph also violates the inequality excluding itself; the same family gives unbounded ratios.
 
