@@ -41,15 +41,14 @@ h(\mathcal S_E)=N-\alpha=\binom{n-1}{k},
 \]
 by the Erdős–Ko–Rado theorem for \(n>2k\).
 
-An egg-cut for this scramble is precisely a 2-restricted edge-cut: after deleting it, at least two components must contain an edge. Write \(\lambda_2(G)\) for the minimum size of such a cut. Thus
+An egg-cut for this scramble is the minimum edge boundary \(|\partial S|\) over partitions \(V(G)=S\sqcup\bar S\) for which both \(G[S]\) and \(G[\bar S]\) contain an edge. This minimum equals the usual 2-restricted edge-connectivity \(\lambda_2(G)\), where every component after deletion must have at least two vertices. Indeed, any 2-restricted cut has components of size at least two, each connected component contains an edge, and grouping one component against the others gives an egg-separating partition with boundary no larger than the cut. Conversely, start from an egg-separating partition. If one side has an isolated vertex \(v\) in its induced subgraph, move \(v\) to the other side: all edges incident to \(v\) were crossing, so the boundary strictly decreases, while the side from which \(v\) moved still contains its original edge. Repeating leaves both induced sides without isolated vertices; deleting their boundary is then a 2-restricted cut. Thus the two minima coincide. It follows that
 \[
 \operatorname{ord}(\mathcal S_E)=
 \min\{N-\alpha,\lambda_2(G)\}.
 \]
-For every \(n>2k\), an adjacent pair \(X,Y\) gives a cut of size \(2d-2\). The complement contains an edge: every vertex outside \(\{X,Y\}\) has at most two neighbors in the pair, while \(d\ge k+1\ge3\). Hence
+For every \(n>2k\), an adjacent pair \(X,Y\) gives a cut of size \(2d-2\). Every vertex outside \(\{X,Y\}\) has at most two neighbors in the pair, while \(d\ge k+1\ge3\); hence after deleting the pair boundary, no vertex in the complement is isolated. This is a valid 2-restricted cut and
 \[
-\lambda_2(KG(n,k))\le 2(d-1). \tag{1}
-\]
+\lambda_2(KG(n,k))\le 2(d-1). \tag{1\]
 
 We prove the matching lower bound in the range needed for the threshold.
 
