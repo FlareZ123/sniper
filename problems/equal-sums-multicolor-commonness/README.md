@@ -19,3 +19,7 @@ The broader question of an equation whose commonness depends on the number of co
 ## Literal finite weighted definition: separation at ratio 4
 
 [Candidate separation theorem](im-results/finite-weighted-agent34.md): x+4y=z+4w is asymptotically 2-common but violates the eventual exact weighted inequality on arbitrarily large intervals, by a macro-periodic residue-prefix construction with exact integer energy -621528. [Certificate](im-results/finite-weighted-certificate-agent34.py). This challenges the equivalence asserted after Definition 2.1 of Dong et al. and means the integer-ratio classification above is specifically asymptotic, not a literal solution for finite weighted commonness. Exact eventual commonness for t>=5 remains open.
+
+## Odd-length conjecture: equal-magnitude family
+
+[Candidate theorem](im-results/odd-spline-agent34.md) proves asymptotic 2-uncommonness of every odd equation with p positive and q negative equal-magnitude coefficients, p,q>=1. In particular it resolves the p=q+1 subfamily explicitly highlighted in Dong et al. Conjecture 5.1. More generally any odd-length equation whose symmetric continuum quadratic kernel is nonpolynomial on the open square is uncommon: genuine even-degree spline breaks yield a negative cross term between disjoint moment-zero bump functions. Proving nonpolynomiality (or handling its exceptions) for all coefficient vectors remains open. Independent review and novelty pending.

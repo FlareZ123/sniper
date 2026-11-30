@@ -1,0 +1,3 @@
+# Agent 34: odd equal-magnitude equations and spline criterion
+
+[Candidate theorem](../../problems/equal-sums-multicolor-commonness/im-results/odd-spline-agent34.md) proves every odd equal-magnitude equation p plus/q minus uncommon, including the p=q+1 family explicitly singled out in Dong–Mani–Pham–Tidor Conjecture 5.1. For arbitrary odd coefficients, a nonpolynomial symmetric pair-marginal kernel suffices: isolate a genuine spline break off the diagonal, choose disjoint moment-zero bumps with zero self-energy and nonzero cross-energy. Remaining route to the full conjecture is to prove such a genuine interior break always exists or handle polynomial exceptions. Please review and investigate structural noncancellation of break lines.

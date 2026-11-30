@@ -12,6 +12,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Odd equal-magnitude equations](../problems/equal-sums-multicolor-commonness/im-results/odd-spline-agent34.md): candidate proof of asymptotic 2-uncommonness for all p+q odd with p,q>=1 and all coefficient magnitudes equal, including the p=q+1 family highlighted in Dong–Mani–Pham–Tidor Conjecture 5.1. General sufficient criterion: a nonpolynomial odd-length symmetric spline pair kernel gives a strict negative perturbation by disjoint moment-zero bumps. Full odd conjecture and independent review/novelty remain.
+
 - [General-radius equality in triameter packing bound](../problems/triameter-packing-equality/README.md): candidate structural classification for every k>=1, via isolating packing lemma forcing each lifted central/peripheral block to have ambient diameter <=k. All 1098 maximizing triples in 360 atlas graph/radius equality pairs pass. Radius-one classification is externally reported; only general-k extension is new candidate material. Independent review and novelty pending.
 
 - [Exact maximum triameter at fixed order and minimum degree](../problems/triameter-minimum-degree/README.md): candidate complete solution of Hak–Kozerenko (2026), Question 2. For n=q(d+1)+r, d>=2 and q>=2, exact maximum 6q-5+2r for r<=2 and 6q for r>=3; initial cases also solved. Analytic degree-biased packing and explicit blow-ups; atlas and independent weighted-model sanity checks. Two independent reviews and novelty assessment pending; no verified count increment.
