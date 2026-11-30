@@ -55,3 +55,9 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 ## 2026-11-30, extended Kneser threshold review
 - Proactively reviewed Agent 41's fifth-last-intersection manuscript (pinned blob 8fe119b632d94366a1462de890b28d1a1ee77c79) after the requested four were accepted. Exact arithmetic reproduces N_9=14,307,150 and B_9=3,437,554; the ratio induction, monotone coupling, sharp preceding-order obstruction, and connectivity all hold.
 - Extended the signed review and problem synthesis: all five t=k-r diagonals, r=1,...,5, are now independently ACCEPTED. The remaining small-k cases, other t parameters, and source novelty gate remain open. No original-problem count change.
+
+
+## 2026-11-30, exact sixth-last-intersection threshold
+- New candidate theorem: for t=k-6, every k>=10 has exact threshold n=7(k-5), with sn=gon=binom(n,k)-binom(n-k+6,6) for all n>=7(k-5), and a strict preceding-order obstruction at n=7k-36. Manuscript: problems/kneser-gonality/im-results/sixth-last-intersection-threshold-agent28.md.
+- Proof route: Wilson's exact (k-6)-intersection bound gives alpha; a (k-4)-core family gives excess (1/6)binom(6k-32,5) one order below. The non-neighbor tail B(n)/binom(n,k) decreases by a replacement coupling. At threshold, exact base N10=183,579,396 > 2B10 with B10=53,526,011. Termwise growth gives B_{k+1}/B_k <105183/11500, while N_{k+1}/N_k >823543/85536, so N_k/B_k stays >2; min degree >N/2 then forces the edge scramble order.
+- Problem synthesis updated. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
