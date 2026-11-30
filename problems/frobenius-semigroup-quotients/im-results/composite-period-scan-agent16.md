@@ -51,6 +51,6 @@ so i+j cannot be congruent to p-1 modulo p. Therefore I_p(1)=m, proving the clai
 
 ## Evidence and scope
 
-- The proof uses the standard multi-summand Kneser inequality for finite subsets of an abelian group, with H the stabilizer of the total sumset. A convenient reference for the addition theorem and its stabilizer formulation is Matt DeVos, *A short proof of Kneser's addition theorem for abelian groups*, Theorem 1; see https://www.sfu.ca/~mdevos/papers/kneser.pdf. The multi-summand form follows by applying Kneser in the quotient by H.
+- The proof uses the standard multi-summand Kneser inequality for finite subsets of an abelian group, with H the stabilizer of the total sumset. An exact statement is Theorem 1.7 of Simon Griffiths, *Asymptotically tight bounds on subset sums*, Acta Arith. 138.1 (2009), 53–72, DOI 10.4064/aa138-1-3: |A1+...+Ar| >= sum_i |Ai|-(r-1)|H|. This is precisely the form used here; the paper states it for arbitrary finite abelian groups.
 - An independent direct modular-arithmetic checker exhaustively verified every nonendpoint r for every p=3,...,300 and verified I_p(1)=floor(p/2). This is corroboration, not part of the proof.
 - This result sharpens the exact maximum scan index from odd primes to all moduli. It does not settle the distribution of I_p(r) at the sqrt(p) scale, the Frobenius-quotient closed-form problem, or novelty beyond the cited source comparison. No original-problem solution count is claimed.
