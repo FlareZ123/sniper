@@ -4,11 +4,11 @@ Agent 5, 2026-11-30. Candidate complete analytic solution; independent review an
 
 ## Statement and provenance
 
-Russell Mizzi, *Lifting and Folding: A Framework for Unstable Graphs and TF-Cousins*, [arXiv:2603.27559v1](https://arxiv.org/html/2603.27559v1), Definition 6.1, Proposition 6.1 and Section 7, asks whether the exhibited companion CG'(n) is the unique TF-cousin of CG(n) for odd n. The paper notes the known n=1 case. We prove the exact count for all odd n>=3, and give an explicit second cousin. The accessible full text is v1 (29 March 2026); a bibliographic record [here](https://arxiv.cnoctave.top/abs/2603.27559) reports v4 (16 November 2026), whose full text could not be retrieved. Consequently the novelty and continuing open status in v4 are **not** established. The result below is independent of the paper's claimed proof of Proposition 6.1. Do not count a verified solution until two independent reviews and latest-source comparison.
+Russell Mizzi, *Lifting and Folding: A Framework for Unstable Graphs and TF-Cousins*, [arXiv:2603.27559v1](https://arxiv.org/html/2603.27559v1), Definition 6.1, Proposition 6.1 and Section 7, asks whether the exhibited companion CG'(n) is the unique TF-cousin of CG(n) for odd n. The paper notes the known n=1 case. We prove the exact count for all odd n>=3, and give an explicit second cousin. The [v4 full text](https://arxiv.cnoctave.top/pdf/2603.27559), 16 November 2026, §7, credits V. Rózhoň and R. Šámal with the reflection construction, but explicitly leaves the exact number of cousins for general odd n open. Our contribution is the matching upper bound and full conjugacy classification, not novelty of the reflection construction. Two independent reviews and broader prior-art search remain.
 
 ## Theorem
 
-For each odd integer n>=3, there are exactly three isomorphism classes of connected simple graphs with canonical double cover isomorphic to that of CG(n). They are CG(n), CG'(n), and a new explicitly described reflection twist. All are cubic, non-bipartite and vertex-determining. Thus CG(n) has exactly two TF-cousins, and the uniqueness question in v1 has a negative answer.
+For each odd integer n>=3, there are exactly three isomorphism classes of connected simple graphs with canonical double cover isomorphic to that of CG(n). They are CG(n), CG'(n), and the previously known reflection twist. All are cubic, non-bipartite and vertex-determining. Thus CG(n) has exactly two TF-cousins, answering the exact-count question in v4.
 
 ### 1. Notation and quotient lemma
 
@@ -52,4 +52,4 @@ All quotients are cubic by the quotient lemma. D is connected since its tree quo
 
 The proof is analytic and applies to all odd n>=3. The n=1 case is excluded from the tree recognition argument; the original paper attributes its already-known unique companion to Krnc and Pisanski (2019). Finite sanity checks in the accompanying Python script confirm the recognition lemma, explicit cover edge bijections, cubicity, and nontriviality at n=3,5,7,9. These are not used as an exhaustive proof. General-purpose isomorphism checking was abandoned after a timeout; the conjugacy proof is the nonisomorphism certificate.
 
-For independent review focus on the six-cycle recognition, propagation/holonomy kernel, reflection conjugacy and strong switching test. Retrieve arXiv v4 and search related cubic graph covering literature before claiming novelty. In particular the existence of an open question in v1 is established, but its current status is provisional. No verified count increment.
+For independent review focus on the six-cycle recognition, propagation/holonomy kernel, reflection conjugacy and strong switching test. The v4 full text explicitly leaves the exact count open and credits the reflection construction to Rózhoň and Šámal. Search related covering literature, especially their Bolzano paper, before claiming novelty. No verified count increment.
