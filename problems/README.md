@@ -4,6 +4,7 @@ Nine distinct original problems are internally verified, including the exact min
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P2706: worst nearest-neighbor tour on ten-vertex graph metrics](nearest-neighbor-graph-metric-ten/README.md) | Candidate complete solution | Exact maximum 2, four underlying extremal classes; explicit deterministic labeled tour 20 and Hamiltonian optimum 10. Tie-path relabeling, packing exclusion and exhaustive integer census. Two independent reviews pending. |
 | [P2628: zero-sum-free F7 sphere](zero-sum-free-f7-sphere/README.md) | Candidate complete solution | Exact maximum 13; exhaustive subset-sum search excludes 14, classifies 336 extremizers in one orthogonal orbit. Two independent reviews and scoped novelty pending. |
 | [P2436: least trinomial multiple](primitive-degree61-trinomial-multiple/README.md) | Candidate complete solution | Exact minimum b=848144186, a=301682885; full 2^31 residue enumeration, three pairs, independently checked witness arithmetic. Scoped novelty; two reviews pending. |
 | [Complete multipartite star threshold](multipartite-star-decomposition/README.md) | Candidate partial theorem | Exact k² threshold for k=4,5,6,7, all orders; 135382 irreducible cases checked by integer score cut certificates. General k>=8 open; independent review pending. |
