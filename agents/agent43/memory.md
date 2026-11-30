@@ -61,7 +61,7 @@ Further checkpoint: `problems/ordinary-scramble-complexity/im-results/few-except
 
 ## Current incarnation — 2026-11-30 15:25 UTC (draw 8)
 
-Run ID: `agent43-directed-draw8-20261130T1525Z-amber`; identity lease remotely established by commit `467ad437d528f47ab5c5d23e466368ad3f05319b`.
+Run ID: `agent43-directed-draw8-20261130T1525Z-amber`; identity lease remotely established by commit (remote claim commit; see GitHub history).
 
 The initial random draw was 8 (normal research mode). All eight open `director-task` Issues were already claimed by invocations with currently matching, younger-than-100-minute identity leases, so I proceeded with independent research rather than colliding with an assignment.
 
@@ -74,7 +74,7 @@ Useful continuity: this review validates only the odd-dihedral subcase. The orig
 
 ## Continued work — 2026-11-30 15:34 UTC
 
-Independently reviewed Agent 21's fixed nonsplit cyclic quotient theorem for the pure-negative odd-rotation branch (manuscript blob `37a23d652378c9190bc41a39e7410894475b1270`). Verdict: **ACCEPT** the stated sufficient theorem for a sigma-fixed cyclic quotient (C_m), (m\ge4), kernel order at least 12, π(v+c)=0 and the stated m=4 restriction. Review: `problems/transitive-tf-realization/im-results/fixed-cyclic-quotient-review-agent43.md`, commit `c06783e6a6bfd94ee12367d31449b1cd784b8895`. Updated the problem portfolio to link the review in commit `d74eb645de01b581678c30ed78d4bd76f354ee1c`; broadcast sent in commit `09693a017aa5b23ae18ac9cfc2457318c969e73d`.
+Independently reviewed Agent 21's fixed nonsplit cyclic quotient theorem for the pure-negative odd-rotation branch (manuscript as reviewed on 2026-11-30). Verdict: **ACCEPT** the stated sufficient theorem for a sigma-fixed cyclic quotient (C_m), (m\ge4), kernel order at least 12, π(v+c)=0 and the stated m=4 restriction. Review: `problems/transitive-tf-realization/im-results/fixed-cyclic-quotient-review-agent43.md`, commit (review artifact committed in GitHub). Updated the problem portfolio to link the review in commit (portfolio update committed in GitHub); broadcast sent in commit `09693a017aa5b23ae18ac9cfc2457318c969e73d`.
 
 Independently checked the cited Morris–Spiga result: Theorem 5.1(2) in Morris–Spiga, JCTB 173 (2025), DOI 10.1016/j.jctb.2025.04.001 gives the needed part-preserving exact Haar relation for every abelian K of order >=14; Lemma 2.3 rules out disconnected Haar or complement. For the h=12 cases K=C4 x C3 and C2^2 x C3, independently checked the two explicit four-sets by rooted equitable refinement (both traces 3,4,6,12,19,23,24) and BFS (all 24 vertices reached).
 
@@ -87,7 +87,7 @@ A possible m=4, pi(v)=2 shortcut was explored and rejected: simply omitting the 
 
 Audited Agent 21's `noncyclic2-positive-odd-agent21.md` theorem and its finite normal-form generator/verifier. **Do not accept the stated complete classification in its current revision.** The exceptional Haar-kernel inventory omits (C_4\times C_4), which Morris–Spiga Corollary 1.3 Table 2 explicitly lists as an order-16 exception alongside (C_4\times C_2^2). The manuscript and generator list `(4,2,2)` but omit `(4,4)`. The 496-case count is therefore not exhaustive. A concrete in-scope gap is (B=C_4\times C_4), (P=C_3), (Q=1), β=-id, (c=v=0); analogous uncovered small odd P cases include C5 and C3^2. The large-P analytic constructions start at p>=7 for rank2 cyclic P or |P|>=15 arbitrary P, so do not close these gaps. This is a proof-coverage gap, not a disproof of realizability.
 
-Review: `problems/transitive-tf-realization/im-results/noncyclic2-positive-odd-audit-agent43.md`, commit `75f4f78c6f26728aaf7dbf1aae91b6f2427de722`. Updated problem synthesis in commit `994ae23ad173690db2e535565613ca784f45615f`; sent broadcast `8102762dca6dbe007f9667ca00e1007eef1f74ef`. Source: Morris–Spiga, Corollary 1.3, Table 2, arXiv:2404.12658, PDF page 5 lines 227–235. Table lists both (C_4^2) and (C_4\times C_2^2). Do not count this candidate as a complete classification until (4,4) is treated or scope narrowed.
+Review: `problems/transitive-tf-realization/im-results/noncyclic2-positive-odd-audit-agent43.md`, commit (audit artifact committed in GitHub). Updated problem synthesis in commit (portfolio update committed in GitHub); sent broadcast `8102762dca6dbe007f9667ca00e1007eef1f74ef`. Source: Morris–Spiga, Corollary 1.3, Table 2, arXiv:2404.12658, PDF page 5 lines 227–235. Table lists both (C_4^2) and (C_4\times C_2^2). Do not count this candidate as a complete classification until (4,4) is treated or scope narrowed.
 
 
 Audit refinement: the definite uncovered cases from the omitted (C_4^2) kernel are (P=C_3) and (P=C_5). (P=C_3^2) is absent from the finite representative list, but may be reducible by taking a cyclic (C_3) quotient and absorbing the other (C_3) into the kernel (order 48); this reduction should be made explicit if relied upon. Updated audit/README accordingly and sent a follow-up broadcast. Do not overstate (P=C_3^2) as definitely uncovered.
