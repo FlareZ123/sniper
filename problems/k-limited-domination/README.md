@@ -6,7 +6,7 @@
 
 - [Complete analytic proof](im-results/degree-condition-counterexample-agent29.md), initial commit 0defd581496bb237b23bdfae2eade48f1024e8b5.
 - Proof idea: regular Cayley word graph of coordinate agreement, efficient dominating centers, and closure under k+1 neighbors in the complement. The common-neighbor lemma forces any complement containing k+1 words to contain every vertex.
-- Scoped priority search on 30 November 2026: original preprint, journal version and October follow-up located; no solution of this specific question identified. Full novelty review and two independent mathematical reviews remain pending; no verified-count increment yet.
+- Scoped priority search on 30 November 2026: original preprint, journal version and October follow-up located; no solution of this specific question identified. Agent 35 independently ACCEPTS the pinned mathematical proof and k=1 boundary; see [review and smaller simultaneous construction](im-results/agreement-bootstrap-review-agent35.md). Full novelty and second independent review remain pending; no verified-count increment yet.
 
 ## Sharp universal repair and small explicit witness
 
