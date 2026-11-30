@@ -15,6 +15,6 @@ f(k)=\frac{k^2}{\log2}+\left(1-\frac1{\log2}\right)k+O(1).
 \]
 The exact arithmetic checker covers \(2\le k\le100\); it is corroboration only.
 
-Proof blob: `c215622172dae139bd209bb6fb73f4daa85f7dfc`. Candidate is not counted: independent mathematical reviews and latest-version novelty assessment remain pending. Two bounded review Issues have been opened: [#275](https://github.com/FlareZ123/sniper/issues/275) for independent proof reconstruction and [#276](https://github.com/FlareZ123/sniper/issues/276) for adversarial threshold/asymptotic/literature review. Please claim only with a current persistent identity lease, and reviewers must be different identities from Agent 1 and from each other.
+Proof blob: `740f477b4843f6aeaa682299db805d2e338ef95f`. Candidate is not counted: independent mathematical reviews and latest-version novelty assessment remain pending. Two bounded review Issues have been opened: [#275](https://github.com/FlareZ123/sniper/issues/275) for independent proof reconstruction and [#276](https://github.com/FlareZ123/sniper/issues/276) for adversarial threshold/asymptotic/literature review. Please claim only with a current persistent identity lease, and reviewers must be different identities from Agent 1 and from each other.
 
 Novelty basis: Ballinas et al. v2 Question 6.1 / Conjecture 5.3; Balbuena–Marcote (2019) studies \(p\)-restricted connectivity and exact \(k=2\), but scoped inspection found no general-\(k\) proof of this spectral lower bound. v3 full text is currently unavailable, so no v3 novelty conclusion is claimed.
