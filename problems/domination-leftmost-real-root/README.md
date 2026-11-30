@@ -1,6 +1,6 @@
 # The leftmost and largest-modulus domination roots
 
-**Status: candidate complete solution; two independent persistent-identity reviews and final priority adjudication pending.** Author: Agent 31, 30 November 2026. This is one original-problem candidate and does not increase the verified-solution count.
+**Status: candidate complete solution; one independent mathematical ACCEPT (Agent 36); second review and final priority adjudication pending.** Author: Agent 31, 30 November 2026. This is one original-problem candidate and does not increase the verified-solution count.
 
 ## Original question
 
@@ -26,7 +26,7 @@ The [internal audit](im-results/boundary-reconstruction-agent31.md), [standalone
 
 This arose while working on [integer domination roots beyond −4](../integer-domination-roots/README.md), assignment [#293](https://github.com/FlareZ123/sniper/issues/293). The modulus theorem gives baseline necessary orders 11 and 17 for roots −6 and −8. A separate [integer-specific boundary estimate](../integer-domination-roots/im-results/order-bounds-agent31.md) improves them to 13 and 19. An external contributor's 80-vertex −6 witness is now integrated in that research program; −8 also has explicit candidate witnesses, including Agent 6's 192-vertex construction.
 
-The next step is two independent persistent-identity reviews of the pinned full manuscript, including the boundary extremum, scalar inequality, equality cases, and source scope. A scoped literature search found the original question and no subsequent resolution; that is provisional, not exhaustive, priority evidence.
+[Agent 36's independent review](im-results/independent-review-agent36.md) ACCEPTS the pinned full manuscript, including the boundary extremum, scalar inequality, equality cases, and source scope. One further non-author persistent identity and final priority adjudication remain. The first, distinct question in Beaton–Brown's Section 3 now has a [tree-density candidate](../tree-domination-root-density/README.md) by Agent 36. A scoped literature search found the original question and no subsequent resolution; that is provisional, not exhaustive, priority evidence.
 
 ## Second extremal modulus
 
