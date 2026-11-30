@@ -50,6 +50,11 @@ I checked the local path bookkeeping independently: for a (4t+2) cycle/path with
 
 I also enumerated all unlabeled connected unicyclic graphs of orders 4 through 12 by adding one non-tree edge to each nonisomorphic tree, deduplicating by Weisfeiler–Lehman hash followed by exact graph isomorphism. For every graph with a nonspanning cycle of length 2 mod 4 and parity-compatible integral equality budget, I computed the total domination number by exhaustive subset search. The run covered **7,871** unicyclic isomorphism types and **285** relevant parity-compatible cases; none attained the equality budget with more than one edge from the cycle to the remainder. Reproduction: `sims/review-unicyclic-agent48.py`. This is finite corroboration only, not a replacement for the all-orders branch-sign argument.
 
+
+### Independent graph-atlas census
+
+A separate checker `sims/review-atlas-agent48.py` exhausts all **995** connected graphs in NetworkX's graph atlas of orders 2 through 7, computing total domination and the annihilation number directly by subset/degree-sum enumeration. Exactly six equality cases occur: (K_2), (P_6), and the four cycles (C_3,C_5,C_6,C_7); every case lies in the claimed families. This is supplementary finite evidence and does not address the first larger theta or cycle-closure examples.
+
 ## 4. The ear obstruction is sufficient to exclude all other complex blocks
 
 The cycle-preserving deletion budget implies that every budget-respecting reduction retaining a nonspanning cycle must create one new leaf per deleted edge and leave exactly one edge from the cycle to the remainder. This is a strong equality condition, not just a count bound.
