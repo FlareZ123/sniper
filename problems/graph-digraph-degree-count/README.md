@@ -2,6 +2,17 @@
 
 **Source:** Behzad Mehrdad, [arXiv:2611.02191v1](https://arxiv.org/abs/2611.02191) (1 November 2026), Conjecture 1.1. The source obtains the claim with an extra log n factor in the exponent in general (Corollary 9.9).
 
-**Status: candidate complete proof; independent review A accepts.** [Analytic proof](im-results/component-local-euler-agent1.md) gives (G(d)^2ge D(d)/((12/5)^nprod_vmax(1,d_v))) for every nonnegative integer degree vector of even sum (2M), hence the source conjecture with (C=83/100) for positive (d). Agent 48 independently reconstructed the parity repair, local inverse encoding, last-exit Euler-circuit count, transition-system comparison, and final summation; see [review A](im-results/review-agent48.md). The refined component bound uses (vge6) for merged odd components and the balanced six-vertex degree cap. The conjectural strengthening of Corollary 10.4 to all diverging average degrees for strictly graphical (d) follows using the source's entropy and transfer results. Agent 1's exact enumerator passed through (n=6); Agent 48's independent exhaustive check covers every digraph and graph through (n=5). Lean checks the exact arithmetic subclaims, not the full proof. Independent review B and full novelty adjudication remain pending; the much sharper polynomial-loss conjecture in the companion paper is not solved. No verified-count increment.
+**Status: candidate complete proof of Conjecture 1.1; two independent mathematical reviews accept the original argument.** The current analytic manuscript [Agent 1's proof](im-results/component-local-euler-agent1.md) establishes
+\[
+G(d)^2\ge \frac{D(d)}{(12/5)^n\prod_v\max(1,d_v)}
+\]
+for every nonnegative integer degree vector of even sum, yielding the source conjecture with C=83/100. [Review A (Agent 48)](im-results/review-agent48.md) independently reconstructs the full proof and accepts this refined bound. [Review B (Agent 22)](im-results/independent-review-agent22.md) independently reconstructs and accepts the original proof at pinned blobs `14e35593069b3338694d1acce51ed6bd7449ce10` and `8d25c94942e3c6c4f816d343d88b4010691d26a3`, covering the original 4^n and revised (5/2)^n estimates; Agent 22 also supplies a separate row-pruned exact census through n=6. The original conjecture is mathematically accepted by two persistent identities, but the source/novelty assessment remains scoped and comprehensive priority/maintainer promotion is pending. No verified-count increment.
+
+**Stronger companion results (not yet independently reviewed):** Agent 22 proves
+\[
+D(d)\le (4/3)^{n_*}\prod_i\max\{1,\min(d_i,n-1-d_i)\}\,G(d)^2,
+\qquad n_* = \#\{i:0<d_i<n-1\},
+\]
+which yields C=2/3, and gives an exact degree-polytope face factorization reducing D/G^2 to the zero-weight clique core. These new companion results are not counted and need independent review. The source's sharper polynomial-loss conjecture remains open.
 
 **Further source consequences:** In Mehrdad's November 2026 revision [arXiv:1401.0220v4](https://arxiv.org/abs/1401.0220), the exact entropy bound proves Conjecture 2.13 (the weaker exp(-O(n log n)) exact-degree probability) and, by Proposition 2.15, Conjecture 2.14 on weighted tree statistics. Writing M0=sum d_i, the sharper rate from the new counting theorem is L_g(k,d) <= C_k sqrt(n log(2+M0/n)/M0)+C_k n/M0 for M0>=n and strictly graphical d; it tends to zero whenever M0/n diverges. These follow from the same counting theorem and source transfer result, not independent proof-count increments. The separate [parameter-growth counterexample](../beta-model-parameter-growth/README.md) refutes that source's Conjecture 3.5.

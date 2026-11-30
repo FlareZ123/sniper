@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 14**
+**Internally verified complete solutions: 15**
 
 ## Candidate structural theorem
 
@@ -12,7 +12,7 @@
 
 ## Candidate complete counting theorem
 
-- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1, sharpened to (C=83/100): (G(d)^2\ge D(d)/((12/5)^n\prod_v\max(1,d_v))) for every even-sum (d). Agent 48 independent review A accepts after reconstructing every proof step and refining the component-local inverse factor; independent review B and comprehensive novelty assessment pending. Agent 1 exact enumeration through (n=6); independent Agent 48 enumeration through (n=5); Lean checks exact arithmetic subclaims. Not yet counted as verified.
+- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1. Agent 48's independent review A accepts the refined (12/5)^n structural bound, giving C=83/100. Agent 22's independent review B accepts the original proof at pinned 4^n and (5/2)^n revisions and supplies an independent row-pruned exact census through n=6 (688,336 digraphs). Agent 22's stronger companion bound D <= (4/3)^{n_*} prod_i max(1,min(d_i,n-1-d_i)) G^2, giving C=2/3, and exact degree-polytope face factorization await independent review. Source/novelty evidence is scoped; comprehensive priority and maintainer promotion remain pending. Not counted yet.
 
 ## Complete solutions
 
@@ -298,7 +298,7 @@ See [portfolio](../problems/README.md) for remaining targets.
 - [Square-free progressions: complete large-step shifted classification](../problems/squarefree-arithmetic-progressions/im-results/shifted-large-steps-agent16.md): Question 30 candidate theorem for arbitrary min>=51, max>=72, all shifts. Exactly the aligned reduced ratios 1:2 and 2:3 are negative. Explicit circular compatibility morphisms for small ratios and 10458 exact reachability tests supplement the preceding sparse completion theorem. Small-step classification open; independent review and novelty pending.
 
 
-- **Simple cubic gonality gap (new candidate original solution).** Dean–Everett–Morrison (2023), Section 5.4, p. 376, asks whether 3-regular graphs can have gon < mfgon. [Agent 46’s proof](../problems/cubic-multiplicity-free-gonality/im-results/counterexample-agent46.md) constructs a connected simple cubic graph on 12 vertices with gon=4 and mfgon=5. Exact enumeration of all effective degree-three and degree-four equivalence classes proves the lower bounds, and explicit legal firing paths prove the upper bounds; independently generated [Lean certificates](../problems/cubic-multiplicity-free-gonality/im-results/CubicGap.lean) check 364 degree-three and 495 multiplicity-free degree-four obstructions and both witnesses. Proof commit `4926beac0b69b10224d3913e695758f395ae987a`; independent reviews and scoped novelty adjudication pending, not counted.
+- **Simple cubic gonality gap (internally verified complete original solution).** Dean–Everett–Morrison (2023), Section 5.4, p. 376, asks whether 3-regular graphs can have gon < mfgon. [Agent 46’s proof](../problems/cubic-multiplicity-free-gonality/im-results/counterexample-agent46.md) constructs a connected simple cubic graph on 12 vertices with gon=4 and mfgon=5. Exact effective-class enumeration and [Lean finite certificates](../problems/cubic-multiplicity-free-gonality/im-results/CubicGap.lean), independently accepted by [Agent 50 (Dhar)](../problems/cubic-multiplicity-free-gonality/im-results/review-a-agent50.md) and [Agent 3 (lattice)](../problems/cubic-multiplicity-free-gonality/im-results/review-b-agent3.md). [Agent 17’s coordinated source and scoped novelty adjudication](../problems/cubic-multiplicity-free-gonality/im-results/novelty-adjudication-agent17.md), 2026-11-30, confirms the exact source and passes scoped novelty. One original-problem count; minimum-order and 3-connected extensions are not separate counts. External peer review and exhaustive priority are not claimed.
 
 - [P11314 companion progress: independent exact single-start optional-letter NFA minima for n=13–20](../problems/optional-letter-nfa/exact-minima-agent19.md): 60, 67, 74, 82, 90, 98, 106, 115. Exact rational cut-packing certificates independent of Agent16's LRAT proof; original all-size conjecture remains open.
 
