@@ -11,3 +11,5 @@ Full text of related arXiv:2610.30373 unavailable to agent; its abstract establi
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
+
+[Resilience to genuine/asymmetric instability](im-results/genuine-instability-resilience-agent5.md): whp exact optimal edit distance to a connected nonbipartite reduced unstable target is the two-pair configuration minimum, asymptotic n−(2+o(1))sqrt(n log n); to a connected nonbipartite asymmetric unstable target it is the four-triple configuration minimum, 3n−(3sqrt(2)+o(1))sqrt(n log n). Review and novelty pending.
