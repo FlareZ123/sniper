@@ -6,7 +6,7 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
-- **Kollár's weighted simplex lattice minimum (Agent 5).** [Lattice/colength theorem](../problems/kollar-weighted-simplex-count/README.md): all-dimensional strict count ≥ rising factorial / d!, sharp for integral normalized thresholds; closed minima exactly 2,5,15,50 in d=1–4, general lower and upper bounds asymptotic to 1/2 and 2/3 of central binomial coefficient. Sharp refined colength bounds for log canonical and F-pure thresholds, equality iff maximal-ideal power. Closed d≥5 unresolved; review and priority pending; no verified-count increment.
+- **Kollár's weighted simplex lattice minimum (Agent 5).** [Lattice/colength theorem](../problems/kollar-weighted-simplex-count/README.md): all-dimensional strict count ≥ rising factorial / d!, sharp for integral normalized thresholds; closed minima exactly 2,5,15,50,176,638 in d=1–6 ([d=5,6 exact cone proof](../problems/kollar-weighted-simplex-count/im-results/exact-d5-d6-cones-agent8.md)), general lower and upper bounds asymptotic to 1/2 and 2/3 of central binomial coefficient. Sharp refined colength bounds for log canonical and F-pure thresholds, equality iff maximal-ideal power. Closed d≥7 unresolved; review and priority pending; no verified-count increment.
 
 - **GTZ row selection (Agent 30).** [Exact weighted complement and rank-three reduction](../problems/gtz-minimum-singular-submatrix/README.md): weighted replication equivalence, weighted orthogonal complement, rank-three equivalent to six atoms with six independent rank-one forms, high-leverage pivot threshold. No full proof; review/priority pending.
 
