@@ -29,13 +29,13 @@ struct Mod192{
  bool operator==(const Mod192&x)const{return a==x.a&&b==x.b&&c==x.c;}
 };
 int main(int argc,char**argv){
- assert(argc==2);std::ifstream f(argv[1]);std::array<std::array<int,N>,N>A{};
+ assert(argc==2||argc==4); V start=argc==4?std::stoull(argv[2]):0,end=argc==4?std::stoull(argv[3]):S;assert(start<end&&end<=S);std::ifstream f(argv[1]);std::array<std::array<int,N>,N>A{};
  for(auto&r:A){std::string s;assert(bool(f>>s)&&s.size()==N);for(int j=0;j<N;j++){assert(s[j]=='+'||s[j]=='-');r[j]=s[j]=='+'?1:-1;}}
  std::string extra;assert(!(f>>extra));for(int i=0;i<K;i++)assert(A[2*i]==A[2*i+1]);
  std::array<std::array<int,N>,ES> extras{};for(unsigned m=0;m<ES;m++)for(int j=0;j<N;j++)for(int k=0;k<E;k++)if(m>>k&1)extras[m][j]+=A[2*K+k][j];
  Mod192 total{};auto begin=std::chrono::steady_clock::now();
  #pragma omp parallel
- {Mod192 local{};int tid=omp_get_thread_num(),nt=omp_get_num_threads();V lo=S*tid/nt,hi=S*(tid+1)/nt,x=lo;
+ {Mod192 local{};int tid=omp_get_thread_num(),nt=omp_get_num_threads();V lo=start+(end-start)*tid/nt,hi=start+(end-start)*(tid+1)/nt,x=lo;
  std::array<int,K> t{};std::array<int,N>sums{};int ones=0;for(int k=0;k<K;k++){t[k]=x%3;x/=3;ones+=t[k]==1;for(int j=0;j<N;j++)sums[j]+=t[k]*A[2*k][j];}
  for(V z=lo;z<hi;z++){
   for(unsigned m=0;m<ES;m++){
@@ -48,8 +48,8 @@ int main(int argc,char**argv){
  #pragma omp critical
  {total.add(local);}
  }
- std::cerr<<"n="<<N<<" groups="<<S*ES<<" seconds="<<std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count()<<"\n";
+ std::cerr<<"n="<<N<<" groups="<<(end-start)*ES<<" seconds="<<std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count()<<"\n";
  std::cout<<"residue limbs high to low: "<<total.c<<" "<<total.b<<" "<<total.a<<"\n";
- Mod192 target{V(1)<<Exp,0,0};if(total==target){std::cout<<"EXACT permanent +2^"<<Exp<<"\n";return 0;}
+ if(argc==4)return 0;Mod192 target{V(1)<<Exp,0,0};if(total==target){std::cout<<"EXACT permanent +2^"<<Exp<<"\n";return 0;}
  target.neg();if(total==target){std::cout<<"EXACT permanent -2^"<<Exp<<"\n";return 0;}std::cout<<"NOT TARGET\n";return 1;
 }
