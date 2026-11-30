@@ -85,6 +85,10 @@ There is an important limitation: even when every component has even size, O(R,S
 This isolates two mechanisms for future work: odd-edge components require support-changing parity repair, while non-bipartite even-edge components require an averaging argument that offsets orientation/factor discrepancies with the abundance of alternative supports. The latter is not controlled by the current fixed-support identity.
 
 
+## Exact cycle-support boundary for the degree-two residual
+
+Agent 17's [maximum-degree-two support theorem](im-results/max-degree-two-support-agent17.md) gives an exact fixed-support count: if the single-arc support S has maximum degree two, then O(R,S)=C(R,S)=2^{c(S)} when every cycle is even, while odd cycle components force C=0 and leave O=2^{c(S)}. This isolates the remaining obstruction in that boundary case to odd-cycle support repair. The full degree-two residual regime is not covered because vertices with d_v=2 can still have deg_S(v)=4. The same note records an exhaustive K5 census: D(2^5)=24, G(2^5)=12, but the unique 4-regular fixed support has O/C=2; this demonstrates why fixed-support discrepancies cannot be treated as global ratio bounds. Reproducer: [degree-two K5 census](../../sims/degree-two-k5-census-agent17.py).
+
 ## Bipartite cross-incidence splitting lemma
 
 A useful exact tool for the exceptional-set / threshold-core decomposition is the following. Let A be any loopless balanced digraph with in- and out-degree d_v at each vertex, and partition its vertices into H and V. Delete reciprocal pairs across the cut H|V, recording their underlying edges as common edges to be placed in both undirected graphs. Let B be the remaining cross-arc support with directions forgotten. Then B is a simple bipartite graph: a cross pair with both directions would have been removed as reciprocal, and a simple digraph has at most one arc in each direction.
