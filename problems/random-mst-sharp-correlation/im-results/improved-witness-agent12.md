@@ -114,7 +114,7 @@ The exact ratio is
 {4831573690261450236194983360788841677454755224334976325333964271807293154511299928512650261025206842720195917293827082746421293752083}
 =1.004965343212991025\ldots.
 ]
-This slightly improves the 271/200 witness above. The symbolic formula is an exact characterization only within this symmetric topology; it is not an upper bound for arbitrary multigraphs.
+This slightly improves the 271/200 witness above. At x=1 (the unweighted simple three-hub graph), the ratio is 13938405/13872419=1.004756632567110321...; the parallel-bundle optimum exceeds it by about 0.0002087106458808245. This is consistent with Schubr's 2026-11-27 exact census that the three-hub graph uniquely maximizes among simple graphs on at most seven vertices: our multiplicity optimization is outside that simple-unweighted census. The symbolic formula is an exact characterization only within this symmetric topology; it is not an upper bound for arbitrary multigraphs.
 
 
 ## Independent forward verification
