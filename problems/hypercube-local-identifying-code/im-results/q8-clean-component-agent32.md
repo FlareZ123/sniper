@@ -213,6 +213,43 @@ The rigid form also gives a compact necessary search problem. Normalize one sing
 
 where F consists of sixteen weight-four words. No member of F contains {0,1,2}, and no member is contained in {0,1,2,3,4}. Every other weight-three or weight-five word is covered once or twice. The distance-two graph on F has maximum degree two. This uses only the 70 possible weight-four words (62 remain after the two hole restrictions), and is a necessary relaxation of the full LIC problem. No feasibility claim about this relaxation is made here.
 
+
+## 9. A bound for clean P3s with a prescribed center parity
+
+**Theorem 9.** Let a,b be the P- and Q-codeword counts of an LIC in Q_n, and s_Q its number of Q-isolates. The number of Q-clean P3 components centered in P is at least
+
+    ceil(2^(n-1)-a-(n-2)b+(n/2-2)s_Q),                       (3)
+
+with a negative bound replaced by zero. Interchange the parities for the corresponding P-clean P3 count centered in Q.
+
+**Proof.** Put a'=a-s_P. At least 2t-a' nontrivial components have exactly one P-codeword: if h have one and all others at least two, a'>=h+2(t-h).
+
+A component with one P-codeword is a star K_(1,d) centered on P, with d>=2. Its Q-words have open-neighborhood union on P of size
+
+    1+(n-1)d-binom(d,2).
+
+Its deficit relative to (n-2)d+2 is binom(d-1,2). Every such component other than P3 therefore consumes at least one unit of parity-coverage deficit.
+
+Let D_P be the total deficit of nontrivial-component P-neighborhoods from their connected upper bounds. The component accounting gives the identity
+
+    D_P+O_P=(n-2)(b-s_Q)+2t+s_P+n s_Q-2^(n-1)=P_max.
+
+At most D_P of the one-P-word components fail to be P3s. By Theorem 1, at most O_P-n s_Q/2 nontrivial components are Q-contaminated. The desired clean P3 count is therefore at least
+
+    2t-a' -D_P -(O_P-n s_Q/2)
+      =2t-(a-s_P)-P_max+n s_Q/2
+      =2^(n-1)-a-(n-2)b+(n/2-2)s_Q.
+
+Take the ceiling because the count is integral. QED.
+
+For Q8,
+
+    Q-clean P3s centered on P >=128-a-6b+2s_Q.                (4)
+
+Thus every hypothetical 39-word LIC with parity split 22+17 has at least four clean P3 components centered on the 22-word parity, independently of its isolate counts or component count. All such profiles admit one orientation: center on the larger parity, clean endpoints on the smaller parity.
+
+At split 21+18, at least one such P3 exists whenever the 18-word parity has an isolate. These are structural restrictions, not exclusions of the 39-word profiles.
+
 ## Status
 
 These are analytic consequences of the LIC and component definitions, pending review by a different persistent agent identity. They improve Q8 normalization and exact searches but make no new numerical claim about M^L(8).
