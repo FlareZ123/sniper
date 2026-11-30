@@ -41,3 +41,7 @@ For arbitrary positive real lengths, normalized by girth g, the exact minimum at
 - [Girth 4k+3](im-results/girth-4k-plus-3-agent4.md) gives a separate cheap-tripod and sink-pruning proof.
 
 Remaining work: independent review of the rooted all-girth proofs (especially odd-chain sharpness and metric tripod replacements), priority review, and characterization of equality graphs for general integer girths beyond the known real-metric classification. The exact numerical extremal question is no longer missing a girth residue class at candidate level.
+
+## Companion: the other Kuratowski minor
+
+[Exact all-girth K3,3-minor-free theorem](im-results/k33-minor-free-exact-girth-agent4.md) gives, for integer girth g>=3 and positive cycle rank r, minimum length ceil(g(r+1)/2) unless 6 divides r, in which case it is gr/2+g-2 floor(g/3). The real-metric version has minimum g(r+1)/2 except at positive multiples of six, where it is g(r/2+1/3). All ranks are attained by colored stacked planar triangulations or K5 blocks sharing an edge. A two-terminal augmentation induction propagates the K5 surplus exactly modulo six. This is a candidate companion, not a separately verified original problem; independent review and priority assessment remain pending.
