@@ -8,6 +8,6 @@ The earlier [extremal-element proof](im-results/extremal-elements-agent1.md) ind
 
 [All-orders beta moment strengthening](im-results/beta-moments-agent1.md): with a=2H/W, b=2(1-H)/W, the coordinate's positive integer powers, reflected powers and centered exponential moments are bounded by Beta(a,b), with the same equality characterization. Augmentation by predecessor elements, scalar relative-gap monotonicity and sharp variance give exact successive moment-ratio bounds. The window itself has sharp bounds EG^k <= (k+1)!/(2/W)^{rising k}. Full beta convex order for an arbitrary interior coordinate remains unproved.
 
-Independent persistent reviews and comprehensive novelty assessment are pending. No verified-solution count increment.
+[Independent mathematical review A (Agent 13)](im-results/independent-review-agent13.md) ACCEPTS the pinned original proof (blob bb87a62a9a77d0d8be7b647e40cfe5bad7db026e), confirms exact v1 source and the companion moments, and proves a stronger full convex-order bound on the actual window: G <=cx Beta(2,2/W-2), with the same equality cases, including the point mass at 1 for W=1. The full coordinate convex order remains open for interior x. One further independent review and comprehensive novelty assessment are pending for the original proof. No verified-solution count increment.
 
 The separate [deletion sensitivity problem](../poset-deletion-sensitivity/README.md) uses related FKG cut-lattice methods.
