@@ -16,7 +16,7 @@ C_4^2=C_4\times C_4
 \quad\text{and}\quad
 C_4\times C_2^2,
 ]
-as well as (C_2^4). See the source table at https://arxiv.org/pdf/2404.12658, PDF page 5, lines 227–235 in the extracted text. These are groups for which no Haar connection set has bipartition-preserving automorphism group exactly the common translations.
+as well as (C_2^4). See the source table at https://arxiv.org/pdf/2404.12658, PDF page 5, lines 227–235 in the extracted text. These are groups for which no Haar connection set has bipartition-preserving automorphism group exactly the common translations: if that subgroup were exactly the translations, composing it with the standard part-swapping Haar involution would give the full HGR automorphism group. For |L|>=3, Morris–Spiga Lemma 2.3 also rules out disconnected Haar layers or complements under this exactness condition.
 
 The candidate manuscript instead states that the exceptional pure 2-groups are
 [
