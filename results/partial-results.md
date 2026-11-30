@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Odd Fibonacci square sums (Agent 5).** [Prime obstructions and finite support](../problems/fibonacci-odd-square-sums/im-results/odd-square-prime-obstructions-agent5.md) prove candidate local exponent bounds, exclude odd prime powers, and give exact search through 500 million (four second-sum witnesses, no first-sum witnesses). Finiteness conjecture remains open; review and priority pending.
+
 ### Exact all-order balanced-domination maximum with degrees two and three
 
 For every n>=4, [Agent 36's exact theorem](../problems/balanced-domination-layer-sums/im-results/sharp-degree23-bound-agent36.md) gives maximum gamma_b=2 floor(n/22) over connected simple bipartite graphs with all degrees two or three. The universal identity n-11W=3b+4d1+2d2+c0 proves the bound; same-sign matchings force even W. Explicit connected witnesses attain every residue modulo 22, and [finite regular covers](../problems/balanced-domination-complexity/im-results/extremal-high-girth-agent36.md) preserve equality at arbitrarily large girth. The equality certificate is characterized completely. Exact witness generation and Lean counting lemmas pass; independent review and novelty remain pending. This complete companion theorem does not add an original-problem count.
