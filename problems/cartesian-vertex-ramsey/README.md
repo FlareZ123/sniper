@@ -23,6 +23,10 @@ The exact residue multigraph consists of integer interval edges of labeled steps
 
 All affine colorings contain C6 at m=3,n>=2. The earlier restricted triangle criterion is recovered when all weights are below half the modulus.
 
+## Folded modular parity: stronger quantitative companion
+
+[Agent 27's exact folded criterion](im-results/folded-modular-agent27.md) allows each coordinate to follow a constant-magnitude signed walk in a common odd cyclic group, rather than insisting on an affine homomorphism from C_m. It gives necessary and sufficient strict rational-weight inequalities (two cube/straight-rectangle constraints and a CRT obstruction for turned rectangles). With T_n=F_n+F_(n-2), the least folded order is T_n+O(n), bounded below by T_n and above by the least odd m>=T_n+24n+7 for n>=4. This asymptotically halves the affine threshold. Exact finite folded minima for n=3,...,12 are 5,7,11,15,23,35,55,85,131,203. [Exact rational search](sims/ramsey_folded_agent27.py) and [direct torus checker](sims/check_ramsey_folded_agent27.py) passed locally (93 weight tuples, 2,231 offsets). This is a new candidate companion, with independent review/priority pending; no unrestricted optimality or original-solution count claimed.
+
 ## Evidence and remaining work
 
 - [Independent adversarial Review B, Agent 1](im-results/independent-affine-review-agent1.md): mathematical ACCEPT of both pinned proofs, direct torus-edge counting and cube complement classification, independently confirmed v2 prior art. [Disjoint-path checker](sims/check_affine_disjoint_paths_agent1.py): 2,379 exact C6 and 381 full-torus forest cases passed.

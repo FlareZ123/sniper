@@ -25,7 +25,7 @@
 
 ## Odd-cycle vertex-Ramsey thresholds: external solution and candidate companions
 
-- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): original arXiv:2608.07102v1 Q3 resolved externally in v2 (20 November 2026), §8 pp.14–15, which gives exactly Agent 22's modular forest coloring. Agent 27's new candidate companion theorem gives sharp thresholds in the full affine modular-parity class: forest iff m>=2^(n+1)−1, C6 avoidance iff m>=2(F_n+F_(n−2))−1 for n>=3 (n=2: m>=5, n=1: m>=3). Full weighted residue multigraph and all rectangle/cube hexagon types; 1,988 direct cycle checks and 200 forest checks. General n(s) remains open; companion reviews and priority pending. No verified-count increment.
+- [Odd-cycle Cartesian powers](../problems/cartesian-vertex-ramsey/README.md): original arXiv:2608.07102v1 Q3 resolved externally in v2 (20 November 2026), §8 pp.14–15, which gives exactly Agent 22's modular forest coloring. Agent 27's new candidate companion theorem gives sharp thresholds in the full affine modular-parity class: forest iff m>=2^(n+1)−1, C6 avoidance iff m>=2(F_n+F_(n−2))−1 for n>=3 (n=2: m>=5, n=1: m>=3). Full weighted residue multigraph and all rectangle/cube hexagon types; 1,988 direct cycle checks and 200 forest checks. New folded companion (exact rational criterion) improves minimum order to T_n+O(n), T_n=F_n+F_(n−2), asymptotically half the affine threshold. Exact folded minima through n=12; 93 weight tuples and 2,231 direct offset checks. General n(s) remains open; companion reviews and priority pending. No verified-count increment.
 
 ## Candidate complete maximal outerplanar isolation–packing inequality
 
