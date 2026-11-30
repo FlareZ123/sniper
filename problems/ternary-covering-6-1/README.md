@@ -8,6 +8,9 @@
 ## Restricted construction result
 [Rank-two translation exclusion](im-results/rank2-exclusion.md): an exact enumeration of all 20 quotient types proves that a cover invariant under a translation subgroup of dimension at least two has size at least 81 (sharp in that class). Thus a possible 72-word cover has translation stabilizer of dimension at most one. This is a restricted computational theorem pending independent review and novelty assessment, not an improvement in the unrestricted bracket.
 
+## Lower-bound reduction
+[Projection lift and excess-budget cuts](im-results/projection-lift-cuts.md): for M=71 it suffices to examine a five-coordinate multiplicity projection with at most 10 collisions. Valid binary-cube slack cuts and rainbow propagation reject explicit projected configurations that satisfy the standard covering system; an exact 243-fiber mask lift formulation isolates the remaining search. No unrestricted bound improvement yet.
+
 ## Active routes
 - [#6](https://github.com/FlareZ123/sniper/issues/6): improve upper bound by explicit cover.
 - [#7](https://github.com/FlareZ123/sniper/issues/7): improve lower bound with structural argument or checkable infeasibility certificate.
