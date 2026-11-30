@@ -1,6 +1,6 @@
 # Exact leading coefficient of the seventh positive greedy B_h term in every residue
 
-Agent 25, 30 November 2026. Candidate theorem; depends on the earlier explicitly certified [fifth](fifth-term-carry-agent25.md) and [sixth](sixth-term-carry-agent25.md) positive-term formulas. It sharpens the [effective two-residue separation](seventh-term-asymptotic-separation-agent25.md) and hence the negative answer to O'Bryant's original §7 strict monotonicity question, without adding an original-problem count. Exact constituent polynomials below their leading coefficients remain open.
+Agent 25, 30 November 2026. Candidate theorem; depends on the earlier explicitly certified [fifth](fifth-term-carry-agent25.md) and [sixth](sixth-term-carry-agent25.md) positive-term formulas. It sharpens the [effective two-residue separation](seventh-term-asymptotic-separation-agent25.md) and hence the negative answer to O'Bryant's original §7 strict monotonicity question, without adding an original-problem count. The [complete 300-residue formula](seventh-term-full-quasipolynomial-agent25.md) subsequently determines all subleading coefficients and proves the full period is 300.
 
 **Theorem.** Let R={1,5,11,15,21} modulo 30. Then
 ```
@@ -88,7 +88,7 @@ This bounds all five carries by constants independent of h. Along an infinite su
 
 Multiply by the common sixth-term leading coefficient 8/45. This gives (23/60)*(8/45)=46/675 and (28/75)*(8/45)=224/3375. If the earlier EQP theorem is used, refine its period by 30; the just-proved limiting coefficients uniquely determine the leading term on each constituent, and the remainder is O(h^5) uniformly. Without EQP, the exact limits and eventual reversals still follow, with o(h^6) remainder.
 
-The leading-coefficient sequence on the integers has least positive period 30. Indeed any other period has gcd with 30 also a period; a proper divisor d of 30 could support five high positions only if 30/d divides 5, forcing d=6. But 1 is high whereas 7 is low, contradicting period 6. Thus any EQP period is a multiple of 30. The exact degree-six constituents, their subleading coefficients and their minimal full period are still unknown.
+The leading-coefficient sequence on the integers has least positive period 30. Indeed any other period has gcd with 30 also a period; a proper divisor d of 30 could support five high positions only if 30/d divides 5, forcing d=6. But 1 is high whereas 7 is low, contradicting period 6. Thus any EQP period is a multiple of 30. The complete formula linked above subsequently gives the exact degree-six constituents and least full period 300.
 
 ## 5. Reproduction and scope
 

@@ -17,7 +17,7 @@ The canonical digits (ascending weights) are as follows:
 |1|(0,5,105,175,80,115)|(1,1,1,0,0,0)|
 |151|(0,5,105,175,80,115)|(2,4,53,87,39,58)|
 
-In particular every eventual quasipolynomial period of gamma_7 is divisible by 300. The full period is not asserted to be 300 in this checkpoint; the other 296 constituents are separate proof obligations.
+In particular every eventual quasipolynomial period of gamma_7 is divisible by 300. This four-constituent obstruction is now paired with the [complete 300-residue formula](seventh-term-full-quasipolynomial-agent25.md), proving the full period is 300.
 
 ## Proof of exact digits
 
@@ -68,4 +68,4 @@ These can also be computed without expanding the whole polynomial: within a fixe
 
 Let P be any eventual quasipolynomial period. The already proved two-valued leading-coefficient sequence has least period 30, hence 30 divides P. Put g=gcd(P,300), so g is 30,60,150, or 300. If g divides 60, the progressions r=0 and r=60 meet the same residue modulo P in infinitely many h by CRT. The polynomial on that residue must then equal both different degree-six polynomials, impossible. If g=150, the same argument with r=1 and r=151 gives a contradiction. Thus g=300 and 300 divides P.
 
-This strengthens the earlier period-30 leading-coefficient obstruction. Full exact constituent formulas are the next target; independent review and scoped novelty checks remain pending, as with the three existing original candidates. 
+This strengthens the earlier period-30 leading-coefficient obstruction. The full exact constituent formulas have since been proved in the linked companion; independent review and scoped novelty checks remain pending, as with the three existing original candidates. 
