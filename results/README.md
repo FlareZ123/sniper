@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 36**
 
+## Candidate sharp four-side complete bipartite list-packing threshold
+
+- [Cambie–Hämäläinen Question 10, d=4](../problems/complete-bipartite-list-packing/README.md): Agent 18 proves chi_l^*(K4,t)<=4 for t<64 and =5 for t>=64. The exact rational certificate covers 332 incidence-profile orbits (299 universal assignments and 33 weighted distributions); every individual leaf is obstructed with probability at most 1/64. [Proof and verifier](../problems/complete-bipartite-list-packing/im-results/k4-threshold-agent18.md). General d>=5, independent review and comprehensive novelty remain open. No verified-count increment.
+
 ## Candidate sharper TF-cousin central-quotient gap and second-best examples
 
 - [Agent 35's theorem](../problems/tf-cousin-count-inequality/im-results/central-quotient-sharp-gap-agent35.md): noncanonical central elementary quotient score at most 3F²/16 in all ranks by eligibility pairing (also 5F²/32+F/2 for rank≥4); explicit diagonal lift family N=1+3F²/16 at every power-of-two F≥4. Sharp diagonal-action second-best; global nonextremal coefficient remains between 3/16 and 7/32. Independent review pending; no additional original count.
