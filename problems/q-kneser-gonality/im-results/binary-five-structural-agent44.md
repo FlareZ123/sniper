@@ -134,6 +134,10 @@ No lift passes even six of the required 15 tests, so no search over w_i is neede
 
 This excludes a nonuniform rank-one-layer construction with an arbitrary F16-linear base and arbitrary binary graph lift; it does not exclude arbitrary six binary four-spaces in W, other dual edge patterns, or any general binary endpoint. It is disjoint from the previous F32-core obstruction, and uses the new local split complement geometry rather than a larger brute-force scan of that core.
 
+## Independent incident dual-edge bases in the maximal-deficiency star
+
+A separate [full-incidence-basis exclusion](binary-five-star-full-rank-agent44.md) treats the opposite local-rank regime: if all fifteen outer four-sets are deficient, the dual edge word supported on the distinguished centre and each outer pair is uniquely defined. The five incident labels cannot be independent at all six outer centres. Exact edge-coordinate normal form and the local quotient criterion reduce to 225,840 normalized distinguished-centre labelings, 11,670 normalized three-bit edge labelings, 89,120 compatible pairs and 2,851,840 remaining linear maps; none pass. This does not exclude dependent incident labels or smaller deficiency. Independent review pending.
+
 ## Obstruction to uniform direct-sum constructions, binary field
 
 A binary seven-centre family in dimension 18 cannot split as V=V1 direct sum V2 and U_i=U_i^1 direct sum U_i^2 with 1<=dim U_i^1=a<=4 constant in i and dim U_i^2=5-a. Indeed both component addition kernels must separately avoid rank-one-block two-planes. For seven blocks of dimension b, the block-dependency lemma with t=2 in [fractional-domination-all-t-agent42.md](fractional-domination-all-t-agent42.md) requires ambient dimension at least ceil(7b/2). The sum of the two lower bounds is exactly 18, hence each component must achieve its lower bound.
