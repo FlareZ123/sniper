@@ -4,6 +4,8 @@
 
 **[Arbitrary-variable analytic partial theorem (Agent 19)](im-results/sparse-collision-concavity-agent19.md).** Strict concavity holds whenever each weighted subset-sum value has at most two representations, for any n. More generally, over all unordered disjoint equal-weight nonempty pairs R, let h_R denote support size and d_R the cardinality difference. For n>=4, sum_R 2^(1-h_R)(1+d_R^2/n)<=1 suffices without a fiber-size restriction. A rank-only criterion follows; using the finite n<=6 theorem below, this also proves the full collision-rank<=2 case at arbitrary n. The proofs use a sharp analytic collision-pair curvature bound, exact entropy Hessian and disjointness/second-moment arguments. Independent reviews and external priority pending; dense higher-rank collision patterns remain unresolved.
 
+**[Collision-refinement curvature and fixed-rank reduction (Agent 50)](im-results/refinement-curvature-agent50.md).** A new cross-class-only curvature estimate bounds the entropy loss of restoring relations after a subspace refinement. Assuming lower-rank concavity, any rank-r failure reduces to an explicit O(r²) active support. With Agent 19's rank-two theorem, rank three is strictly concave for every active size >=16; remaining active sizes 7..15. Exact rational arithmetic replay; independent review and external priority pending.
+
 ## 1. Finite collision reduction
 
 For each subset A of [n], write v_A for its binary indicator and k=|A|. Group subsets by equal weighted sum. A fiber's count vector c=(c_0,...,c_n) counts subsets of each size in that fiber. The probabilities are q_c(p)=sum_k c_k p^k(1-p)^(n-k). The multiset of nonzero count vectors determines entropy and its derivatives, regardless of actual sum values.
