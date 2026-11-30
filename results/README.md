@@ -198,9 +198,9 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/k-limited-domination/README.md).
 
-### Candidate sharp four- through ten-side complete bipartite list-packing thresholds
+### Candidate sharp four- through eleven-side complete bipartite list-packing thresholds
 
-The nine-row threshold is 43,046,721 (13,690,993 sparse profile orbits); the [ten-row threshold](../problems/complete-bipartite-list-packing/im-results/k10-threshold-agent18.md) is 1,000,000,000 (1,160,971,249 generated sparse children, 1,171 distinct residual profiles, all verified integer certificates). Unrestricted d>=11 remains open. See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/complete-bipartite-list-packing/README.md).
+The nine-row threshold is 43,046,721 (13,690,993 sparse profile orbits); the [ten-row threshold](../problems/complete-bipartite-list-packing/im-results/k10-threshold-agent18.md) is 1,000,000,000 (1,160,971,249 generated sparse children, 1,171 distinct residual profiles, all verified integer certificates). The [eleven-row threshold](../problems/complete-bipartite-list-packing/im-results/k11-threshold-agent18.md) is 25,937,424,601 (36,789,811,555 generated sparse children, 2,956 distinct residual profiles, all verified integer certificates). Unrestricted d>=12 remains open. See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/complete-bipartite-list-packing/README.md).
 
 ### Candidate sharp universal second-best TF-cousin count
 
