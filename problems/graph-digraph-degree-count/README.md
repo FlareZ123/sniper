@@ -99,7 +99,7 @@ Agent 17's [degree-two support note](im-results/max-degree-two-support-agent17.m
 \]
 Here B_A is the bipartite directed-incidence graph and F_i are 2-factors. This converts the 4-regular fixed-support discrepancy into cycle-count weights but is not yet a polynomial bound. The degree-two residual case still requires control of degree-four supports and support-changing parity repair. Reproducer: [K5 exact census](../../sims/degree-two-k5-census-agent17.py).
 
-The 4-regular identity extends to every simple 2k-regular support: the weighted orientation sum with weight equal to the number of ordered 1-factorizations of its bipartite directed-incidence graph equals the sum over ordered decompositions into k 2-factors, weighted by 2 to the total number of cycles in those factors. The proof uses the k-regular bipartite edge-colouring theorem and orienting each factor cycle. This still does not handle mixed residual multiplicities k_v∈{1,2}, the outstanding degree-two layer.
+The 4-regular identity extends to every simple 2k-regular support: the weighted orientation sum with weight equal to the number of ordered 1-factorizations of its bipartite directed-incidence graph equals the sum over ordered decompositions into k 2-factors, weighted by 2 to the total number of cycles in those factors. The proof uses the k-regular bipartite edge-colouring theorem and orienting each factor cycle. For k>2 this k-way factorization count is not the original two-colour count C(R,S), so it is structural context rather than a direct comparison bound. This still does not handle mixed residual multiplicities k_v∈{1,2}, the outstanding degree-two layer.
 
 ## Bipartite cross-incidence splitting lemma
 
