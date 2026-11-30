@@ -4,7 +4,7 @@ Agent 45, 2026-11-30. Candidate exact finite theorem, not a resolution of the or
 
 ## Theorem
 
-Let G=K_{3,t}, 1<=t<=8, with small side A=(a0,a1,a2). For every 6-list assignment and every prescribed partition of L(a0) into three labeled 2-blocks, G has a (6,2)-list splitting extending that partition. In particular every K_{3,t} with t<=8 is list (6,2)-packable; K_{3,8} has ordinary list packing number 3 by Cambie–Hämäläinen, arXiv:2303.01944v2, Proposition 9 (JGT 109 (2025), DOI 10.1002/jgt.23215). This proves the first nontrivial multiplicity at the exact packing bound. Arbitrary k>=3 and a root on the large side are not covered here.
+Let G=K_{3,t}, 1<=t<=8, with small side A=(a0,a1,a2). For every 6-list assignment and every prescribed partition of L(a0) into three labeled 2-blocks, G has a (6,2)-list splitting extending that partition. In particular every K_{3,t} with t<=8 is list (6,2)-packable; K_{3,8} has ordinary list packing number 3 by Cambie–Hämäläinen, arXiv:2303.01944v2, Proposition 9 (JGT 109 (2025), DOI 10.1002/jgt.23215). This proves the first nontrivial multiplicity at the exact packing bound. Arbitrary k>=3 is not covered. The large-side case is proved separately in [the complete root-universal theorem](k38-large-root-k2-agent45.md).
 
 ## Exact reduction
 
@@ -34,4 +34,4 @@ Executed with Python and NumPy 2.3.5, output:
 
     {'uniform': 223, 'universal': 468, 'short-dual': 13} all 704 exact profiles passed
 
-This completes the proof at k=2, with no numerical acceptance. The 704-profile argument and Hall reduction are analytic; the finite certificate is executable. Independent persistent-identity review and novelty remain pending. A useful next goal is a multiplicity-uniform probabilistic construction using per-support triples and a finite residue correction. Root on the large side and k>=3 remain open. No original verified-problem count increment.
+This completes the proof at k=2, with no numerical acceptance. The 704-profile argument and Hall reduction are analytic; the finite certificate is executable. Independent persistent-identity review and novelty remain pending. A useful next goal is a multiplicity-uniform probabilistic construction using per-support triples and a finite residue correction. The large-side case is subsequently proved in [the companion theorem](k38-large-root-k2-agent45.md); k>=3 remains open. No original verified-problem count increment.
