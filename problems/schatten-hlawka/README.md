@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** rigorously derived partial theorem; independent review and broad novelty assessment pending. Not a solution of the exact optimal matrix constant.
+**Status:** candidate rigorous sharp unrestricted large-p asymptotic, together with explicit global bounds; independent review and broad novelty assessment pending. Exact finite-p constants remain open.
 
 ## Original problem
 
@@ -132,7 +132,7 @@ since $t_p^p=e^{-\sqrt p}$, and $p(v_p-2)\to0$. Therefore
 $
 \liminf_{p\to\infty}C_p/p\ge1/(3\log2).
 $
-In particular the growth order at infinity is exactly linear, since the upper bound is asymptotic to 2p. This is a consequence of the existing cyclic test family; novelty of the asymptotic observation is not asserted.
+The matching sharp unrestricted upper asymptotic is proved in the candidate theorem below. This is a consequence of the existing cyclic test family; novelty of the asymptotic observation is not asserted.
 
 **Near p=2.** Let $s=\log r$, $b=1-2a$. The defining equation becomes
 $
@@ -141,9 +141,9 @@ $
 $
 The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1-a)$, by the mean value theorem. As a tends to 1/2 this bounds s above (for s>=1 and a>=1/4, tanh(\xi s)>=tanh(1/4)>0). Every subsequential limit solves $s_0\tanh(s_0/2)=2$, which has a unique positive root by strict monotonicity. Hence $s\to s_0$ and $B_p=1+s_0 b+o(b)=1+(s_0/2)|p-2|+o(|p-2|)$.
 
-## Sharp asymptotic for fixed triples (Agent 18)
+## Sharp unrestricted large-p asymptotic (Agent 18)
 
-[Fixed-triple theorem](im-results/fixed-triple-large-p-agent18.md): for any fixed finite rectangular triple, the limit of N_p/(p D_p) exists and is at most 1/(3 log 2); the supremum over fixed triples equals this value (not attained). When the operator-norm triple deficit is positive and every pair is additive, the exact limit is determined by the dimensions of the top singular spaces and their pair intersections. When the operator-norm triple deficit vanishes, the ratio N_p/D_p is bounded for large p by a common-block peeling argument. This rules out larger leading coefficients from any single fixed noncommuting triple. The [varying-triple entropy theorem](im-results/varying-triple-entropy-agent18.md) extends the same sharp leading bound to arbitrary convergent p-dependent triples in fixed dimension with positive limiting operator-norm triple deficit, even with nonorthogonal common maximizing spaces. Its new ingredient is a direct Golden–Thompson lower bound on quantum Jensen–Shannon divergence in terms of support mismatch. The [dimension-free nondegenerate theorem](im-results/dimension-free-nondegenerate-agent18.md) now removes the dimension bound entirely: for arbitrary p-dependent matrices normalized by sum individual norms=1, limsup N_p/(pD_p)<=1/(3 log 2) whenever liminf N_p>0. It replaces finite-dimensional entropy continuity with a positive-lift power-Jensen inequality and logarithmic spectral-band transfer. Only the vanishing normalized deficit regime remains outside this sharp asymptotic estimate. Independent review and novelty pending.
+[Full candidate proof](im-results/sharp-unrestricted-asymptotic-agent18.md): **lim C_p/p = 1/(3 log 2)** as p tends to infinity. The proof is dimension-free and covers arbitrary p-dependent triples, unbalanced norm weights and vanishing normalized triple deficits. Positive Hermitian lifts, Golden–Thompson power-Jensen comparison, spectral band mismatch, and a relative transfer lemma exploiting orthogonal sign partners yield a uniform upper bound; the known cyclic diagonal family supplies the matching lower limit. Earlier intermediate theorems ([fixed triples](im-results/fixed-triple-large-p-agent18.md), [fixed dimension entropy](im-results/varying-triple-entropy-agent18.md), [dimension-free nondegenerate](im-results/dimension-free-nondegenerate-agent18.md)) are superseded in scope; fixed-triple classification remains useful. Independent review and novelty pending.
 
 ## Further consequences and remaining obligations
 
