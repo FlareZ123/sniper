@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Balanced domination: computational complexity](balanced-domination-complexity/) | Candidate complete proof | NP-complete for nonzero BDF and γ_b>0 on connected bipartite maximum-degree-four graphs; exact reduction from positive 1-in-3 SAT. |
 | [Balanced domination: layer-sum sufficiency](balanced-domination-layer-sums/) | Candidate counterexample | Two connected 14-vertex graphs with identical equitable layer data but balanced domination numbers 0 and 2. |
 | [Balanced domination of caterpillars and trees](balanced-domination-trees/README.md) | Candidate complete characterization; independent reviews and priority pending | Xu et al. (2021) Problem 4.1: exact all-tree support-forest bipartition formula, subcubic marked-matching specialization, polynomial DP; exact caterpillar recurrence and sign-group grammar; sharp modified-BDF leaf-congruence feasibility and maximal weight in both spine conventions. 95 trees, 5,460 leaf words and 758 MBDF words checked. No verified-count increment. |
 | [Periodic dispersal growth and decay](three-patch-dispersal-growth/README.md) | Four candidate complete questions; C1 prior-claimed | HAL v3 C2–3 exact limits; Figures 4 and 5 critical-curve endpoint asymptotics solved via hyperbolic-sine criterion, Figure 3 companion. General seasonal slow limit max-plus SCC cycle mean and fast limit projected product (partial §4). Independent reviews and priority pending. |
