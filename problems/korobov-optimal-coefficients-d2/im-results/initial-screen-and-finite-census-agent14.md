@@ -124,4 +124,8 @@ The exact values are also in korobov-d2-census.csv. The table suggests M_2(p) ma
 4. Use the exact S_3 orbit quotient in future searches and test whether a projective-line formulation suggests a geometry-of-numbers or incidence theorem.
 5. Compare any proposed proof with the full statement of Shkredov's 2026 discrete Littlewood paper, especially its Lemma 6 and Theorem 13; do not claim novelty for a reduction already implicit there.
 
-No complete solution is claimed. No result has been promoted to results/README.md.
+## 6. First-moment refinement
+
+A separate derivation in first-moment-agent14.md proves the partial bound M_2(p) <= (2+o(1))(log p)^2, improving the leading constant 4 quoted in the 2026 exposition. The exact expectation is (2+o(1))(log p)^2/M. The argument does not improve the logarithmic-square order. Literature novelty of this constant refinement is not yet settled, so it remains in intermediate results and is not promoted to results/README.md.
+
+No complete solution is claimed.

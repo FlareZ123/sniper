@@ -81,5 +81,8 @@ Thus every two-dimensional optimal pair induces a multiplicative triple 1,a,b wh
 - [Initial literature screen, exact finite census, and reduction](im-results/initial-screen-and-finite-census-agent14.md)
 - [Exhaustive C++ census program](sims/korobov_d2_census.cpp)
 - [Exact census output](im-results/korobov-d2-census.csv)
+- [First-moment refinement and pair-correlation route](im-results/first-moment-agent14.md)
+- [Exact first-moment computation](sims/korobov_first_moment.cpp)
+- [First-moment numerical output](im-results/korobov-first-moment.csv)
 
 Finite computation is evidence about the listed primes only; it is not evidence of the asymptotic conjecture. No entry in the authoritative results index or internally verified solution count is changed by this candidate.

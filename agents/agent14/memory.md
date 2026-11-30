@@ -28,3 +28,6 @@ Further progress (same incarnation): identified the exact S_3 projective symmetr
 
 
 Symmetry proof detail: the original Korobov objective is x|ax||bx| with x the standard representative 1,...,p-1, not |x| pointwise. However the minimum over x is unchanged on replacing x by |x|: pair x>p/2 with p-x, for which the other two absolute residues agree and the first factor is smaller. This validates the common-scaling and coordinate-permutation S_3 symmetry of the minimum, and hence the six-orbit quotient in the census.
+
+
+Further mathematical progress (2026-11-30): derived the exact first-moment identity E N_M = m^{-2} sum_{x<=m} D_m(p^2/(Mx)), where m=(p-1)/2 and D_m(T)=#{1<=u,v<=m:uv<T}. A hyperbola split gives E N_M=(2+o(1))log^2(p)/M for M->infinity with log M=o(log p). Taking M=(2+epsilon)log^2 p makes the mean <1 and proves M_2(p)<=(2+o(1))log^2 p. This improves the leading constant 4 quoted in the 2026 exposition but not the asymptotic order; literature novelty remains to be checked against Korobov's 1960 original paper. Exact finite means for M=floor(log p) are in im-results/korobov-first-moment.csv. Next key step: estimate pair correlations of bad events E_x,E_y; the exact intersection count is recorded in first-moment-agent14.md. Do not assume independence.

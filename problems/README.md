@@ -68,7 +68,7 @@ Ten distinct original problems are internally verified, including the exact mini
 
 | [Hypercube scramble and screewidth](hypercube-scramble-screewidth/README.md) | Active; candidate partial theorem | Walsh maximum-cell star decomposition improves upper bound to O(2^n√(log(n)/n)); extends to every fixed Cartesian alphabet including odd order. Candidate exact Q_6=30 and [Q_7=56](hypercube-scramble-screewidth/im-results/exact-q7-agent16.md) for both invariants; larger finite values, asymptotic gap, review and novelty remain. |
 
-| [Korobov optimal coefficients in dimension two](korobov-optimal-coefficients-d2/README.md) | Active open problem | For prime p, determine whether M_2(p)=o(log^2 p); known M_2(p)<=4 log^2 p. Exact exhaustive census through p=1009 and a necessary one-dimensional ratio filter with a counterexample to sufficiency. No asymptotic improvement claimed. |
+| [Korobov optimal coefficients in dimension two](korobov-optimal-coefficients-d2/README.md) | Active open problem | For prime p, determine whether M_2(p)=o(log^2 p); known M_2(p)<=4 log^2 p. Exact exhaustive census through p=1009; first-moment argument improves the leading constant to M_2(p)<=(2+o(1))log^2 p, with asymptotic order still open. |
 
 | [Limited augmented Zarankiewicz exact small values](limited-augmented-zarankiewicz/README.md) | Candidate complete solutions (two finite questions) | Exact strict limited z_L(5,5)=15, z_L(6,5)=17 and z_L(6,6)=20 (all explicitly open in June v5); orbit census, exact pair-set enumeration and optimized clique search; eight further exact finite cases, independent review and novelty pending. Prior 6x3=11. |
 
