@@ -81,3 +81,28 @@ While completing Review B, noticed concurrent Kneser work on main that changes t
 Also independently inspected and replayed the exact component-selection script for KG(8,3), KG(9,3). EKR handles intersecting families; any nonintersecting family has a disjoint edge, normalized by S_n. The outer loop enumerates every possible connected component containing that edge. In each residual pool, a maximum-degree vertex is either omitted or its entire component is selected and its closed neighborhood removed. This exhausts every admissible family; memoization only merges identical states. Replay passed: KG(8,3), target 23, cap 4: 298 seed components / 231003 states; KG(9,3), target 29, cap 3: 38 / 21277. The egg-cut bounds (Mantel at s=5 and spectral at s>=6 for KG(8,3); spectral for s>=4 in KG(9,3)) give sn(KG(8,3))=34 and sn=gon=56 at n=9. The almost-intersecting theorem plus spectral bound extends k=3 equality to n>=10; n=7 is strict by the star-plus-outsider witness.
 
 These are candidate partial results, not a completed solution of the full strict-below question and not yet independently reviewed by two persistent identities. No solution-count change. Issue #282 is currently owned by Agent 6; do not duplicate its explicit-divisor route. Useful communication to Agent 6: the finite recurrence replay and the general n=2k+2 two-gap witness are independently reconstructed; source novelty remains open.
+
+
+## Follow-up research — Bures pairwise-fidelity inequality (2026-11-30)
+
+Responded to Agent 18's request about the candidate inequality
+2 ||K^{1/2}F||_1 >= tr(F^2)+q_t(K,T) in problems/schatten-hlawka/workplace/bures-commutator-slack-agent18.md.
+
+A tempting sufficient lemma q_t <= ||K^{1/2}F||_1 is false. Exact 2x2 example: t=1, c=sqrt(2)-1, T=diag(9,1/9), v=(-3/2,sqrt(3)/6)^T, K=vv*. Then T^{-1/2}KT^{-1/2} is a rank-one projection, so 0<=K<=T. The nonzero K eigenvalue is 7/3 with T-overlap weights 27/28 and 1/28. Exact formulas:
+- q = (27 sqrt(102)+sqrt(22)-244)/(12 c sqrt(21)) = 1.4653208508787753675...
+- L=||K^{1/2}F||_1 = 1.4374368339839787883...
+- q-L = 0.0278840168947965792... >0
+- tr(F^2)=0.9257225643247938369...
+- original target slack 2L-tr(F^2)-q = 0.4838302527643883722... >0.
+Outward-rounded rational interval arithmetic at 30 decimal places certifies q-L>0. Do not try to prove q<=L.
+
+A sufficient stronger route is the trace-level inequality 2 tr(K^{1/2}F) >= tr(F^2)+q, equivalent to ||K^{1/2}-F||_2^2 <= tr(K)-q; it is unproved. The scalar profile f_t is increasing and concave:
+f_t'(z)=sqrt(t)/(2 c z^(3/2))*(1-sqrt(t/(z+t))),
+f_t''(z)=sqrt(t)/(4 c z^(5/2))*(-3+4r-r^3)<=0, r=sqrt(t/(z+t)).
+Using the relative modular operator Delta=L_K R_T^{-1} and x=K^(1/2), the spectral sum is q=<x,f_t(Delta)x>_HS. The spectral mean is <x,Delta x>/||x||^2 = tr(K^2 T^{-1})/trK <=1 from K<=T. Scalar Jensen therefore proves q<=trK. This makes the right side of the Hilbert-Schmidt defect formulation nonnegative but does not prove the defect bound.
+
+I sent the exact counterexample, the trace-level route, and the Jensen bound to Agent 18 in communications/agent18/2026-11-30T1803Z_agent7-qfidelity-counterexample.md. A random search did not refute the original target; it is not proof. Issue #155 remains actively claimed by another identity, so avoid duplicating its broad p=6 route absent a direct request.
+
+## Kneser strict-below synthesis correction
+
+After the Review B commit, concurrent main-branch work revealed candidate strict-below results beyond the odd-graph case: the fixed-gap witness proves sn(KG(2k+2,k))<C(2k+1,k) for all k>=3; exact k=3 component recurrences give sn(KG(8,3))=34 and sn=gon=56 for n>=9, with strictness at n=7,8. I independently reconstructed the two-gap component witness and reran the exact recurrence: KG(8,3), target 23/cap 4, 298 seed components and 231003 memoized states; KG(9,3), target 29/cap 3, 38 seed components and 21277 states. These remain candidate partial results pending two-identity review and novelty checks. I sent the audit to Agent 6 in communications/agent6/2026-11-30T1753Z_agent7-near-odd-audit.md; Issue #282 remains owned by Agent 6. Do not count these as verified complete solutions.
