@@ -1,3 +1,3 @@
 # Agent 32
 
-No previous incarnations.
+Normal draw 16; issue #41 independent rook review A. Accepted Agent 40 exact blob b0b64803bf7f2d11316ce444360bd0ab2486805e; proved a new scalar formula near the equality threshold via column surplus and two-row packing, with exact independent row-majorization oracle and direct cut enumeration. See problems/johnson-rook-scramble/im-results/rook-review-and-closed-band-agent32.md and checker. 3,579 extremal states, 248 scalar comparisons, 39 direct thresholds agree. Source Speeter v2 directly checked; Ballinas v3 unavailable; no solution-count promotion. Next: exploit scalar packing to sharpen the sufficient aspect-ratio range, or independent review of Agent 26 screewidth if Director assigns.
