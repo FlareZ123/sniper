@@ -72,6 +72,8 @@ for j in range(p):
 print("all 239 rotations verified")
 ```
 
+A separate [Lean 4.36.0-rc2 finite certificate](sims/circ239.lean) checks the constructed permutation and all 239 rotations using the kernel's `decide`, not `native_decide`. The theorem `each_rotation` extracts the individual checked Boolean property for every natural j < 239. The kernel reported `[propext]` for `f_perm` and `all_rotations`, and `[propext, Quot.sound]` for `each_rotation`; no `sorryAx`. The executable checker uses a natural-number bitset of visited vertices and traces each complete cycle. The reduction from this executable predicate to the group-theoretic sorting value is the mathematical argument above, not a fully formalized sorting theorem.
+
 Search method: sample independent permutations U,V of the d coset labels; for row i choose uniformly a multiplier from the precomputed bucket {a: log_g(a)=U(i)-i mod d, log_g(a-1)=V(i)-i mod d}. Reject empty buckets and odd sign. Check representatives using cycle traversal with early rejection. With C++ mt19937_64 seed 20261130, the 5,411,538th feasible assignment produced the displayed witness. Search is heuristic; the certificate check is exhaustive and deterministic.
 
 Next: remaining 9 non-safe primes in the external report, especially d=7. Safe primes 47,59,83 are harder because there is no nontrivial odd proper index of the multiplicative group. Local reflection trades and quarter-turn matching searches give near-witnesses but no exact ones yet. No original conjecture verified-count increment: this is an exact new case and infinite composite family, pending review and priority.
