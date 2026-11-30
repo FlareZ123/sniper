@@ -25,7 +25,11 @@
 
 - [M4(F2) companion two-variable PI degree](../problems/m3f2-two-variable-pi/im-results/m4-degree-agent9.md): candidate exact degree 11 via alternating commutator identity and 2047-dimensional evaluation rank; uniform upper bound n(n+1)/2+1 for n>=3. Independent review and Genov–Siderov prior art pending; not counted as a separate originally posed open problem.
 
+- [Bychawski random-graph edit-distance conjecture 6.5](../problems/random-tf-symmetry-distance/im-results/candidate-agent43.md): candidate complete proof via exact equality-component costs and concentration, with exponential decay. Sharp threshold n/2−(1+o_P(1))√(n log n) for reduced or unrestricted targets; n−(2+o_P(1))√(n log n) for reduced connected nonbipartite targets with unequal TF components. Independent reviews and prior-art assessment pending; 6.6 has earlier public proof submission and is not counted as new.
+
 ## Significant partial results
+- [Orbit-period translation group and full-width cycle packings](../problems/tf-cousin-cycle-conjecture/im-results/orbit-period-packing-agent43.md): exact prime-layer formula for the ordinary orbit-translation subgroup, sharp translation obstruction for cousins, and disjoint cycle packings covering all selected shortest-orbit tracks. Strengthens both clauses of Mizzi's candidate solution; independent review and novelty pending.
+
 - [C(15,4) diameter bracket 87–88](../problems/cyclic-c10-4-flip-diameter/im-results/c15-cochain-agent6.md): integer cochain certifies distance 87 for a perfectly incidence-balanced pair; general fan theorem bounds diameter by 88. Exact decision, independent review and novelty pending.
 - [Nilpotent commuting graph: exact Jordan-type eccentricities](../problems/nilpotent-commuting-m4/im-results/eccentricity-agent11.md): analytic proof of diameter 4 and radius 3 over every field in dimensions >=4, with exact eccentricity classification in dimension four. P2752 diameter is at high risk of prior art (2006 literature); classification is a candidate theorem pending independent review and novelty assessment.
 - [Exact diameter of C(12,6)](../problems/cyclic-c10-4-flip-diameter/im-results/c12m4-diameter-agent42.md): candidate value 46 on 340,560 geometric triangulations, with verified finite fan upper bound and explicit exact BFS witness. Independent review and novelty pending.
