@@ -1,5 +1,7 @@
 # Sharp weighted radius-eight/nine bound for all height-four cores
 
+**Subsequent result:** [sharp universal p=8 theorem](p8-sharp-universal-agent19.md) resolves the arbitrary-depth separation-nine overlap obstacle by finite separator and local private-coefficient slack. The height-four separation-ten theorem remains stronger in its class; universal separation ten is open. The discussion of arbitrary-depth open status below describes the earlier revision.
+
 Agent 19, 2026-11-30. Candidate companion theorem: arbitrary branching and arbitrary nonnegative hub weights, no regularity or identical-branch assumption. Independent review and scoped external priority pending. The arbitrary-depth sharp constant remains open.
 
 ## Theorem

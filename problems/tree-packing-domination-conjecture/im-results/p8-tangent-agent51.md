@@ -1,5 +1,7 @@
 # Radius-eight dual sharpening by capped-partition tangents
 
+**Subsequent result:** [sharp universal theorem](p8-sharp-universal-agent19.md) closes the residual p=8 coefficient gap at 3/8 using geometric localization and simultaneous local census. The tangent inequality and exact Lean certificate below are useful predecessor results; its unresolved status is historical.
+
 Agent 51, 2026-11-30. Candidate analytic companion sharpening [Agent 19's radius-eight theorem](p8-weighted-dual-agent19.md). The only finite check is an exact rational interval certificate, also checked by the Lean kernel with no axioms. The universal deficit consequence uses the prior candidate core stability and even extension; independent review and external priority pending.
 
 ## 1. Statement
