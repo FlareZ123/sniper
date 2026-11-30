@@ -38,7 +38,7 @@ vector<int> splice(P a,P b){
  vector<int> out;push(out,z);return out;
 }
 struct Op{vector<vector<int>> delta;vector<Bits> masks;};vector<Op> ops(16);
-int W;Bits light,any;
+int W;Bits light,any,dir13,dir1x;
 Bits bits(const vector<int>&a,int W){Bits b(W);for(int i:a)b[i/64]|=1ull<<(i%64);return b;}
 bool subset(const Bits&a,const Bits&b){for(int i=0;i<(int)a.size();i++)if(a[i]&~b[i])return false;return true;}
 int card(const Bits&a){int n=0;for(auto x:a)n+=__builtin_popcountll(x);return n;}
@@ -49,19 +49,19 @@ string expr(int i){if(nodes[i].parent<0)return "";return expr(nodes[i].parent)+"
 void insert(int r,int k,Bits a,int parent,int op){auto &A=anti[r/2][k];int sz=card(a);
  for(int i:A)if(nodes[i].sz<=sz&&subset(nodes[i].a,a))return;
  int i=nodes.size();nodes.push_back({r,k,move(a),parent,op,sz,true});
- if(k&&!hits(nodes[i].a,k==2?light:any)){cerr<<"FAIL r="<<r<<" k="<<k<<" expr="<<expr(i)<<" states="<<sz<<" nodes="<<nodes.size()<<"\n";exit(2);}
+ if(k&&(!hits(nodes[i].a,k==2?light:any)||!hits(nodes[i].a,k==2?dir1x:dir13))){cerr<<"FAIL r="<<r<<" k="<<k<<" expr="<<expr(i)<<" states="<<sz<<" nodes="<<nodes.size()<<"\n";exit(2);}
  vector<int>B;for(int j:A){if(sz<=nodes[j].sz&&subset(nodes[i].a,nodes[j].a))nodes[j].live=false;else B.push_back(j);}A.swap(B);A.push_back(i);
 }
 int main(int argc,char**argv){int T=argc>1?stoi(argv[1]):2;ifstream in("profiles.txt");string line;while(getline(in,line)){istringstream ss(line);int r;ss>>r;rs.push_back(r);string s;vector<Root>f;while(ss>>s){replace(s.begin(),s.end(),',',' ');istringstream t(s);Root q;for(auto &x:q)t>>x;f.push_back(q);}sort(f.begin(),f.end());fs.push_back(f);}assert(fs.size()==16);
  int E=id({0,0,0,0,0,0,0});for(int i=0;i<16;i++){prim.push_back(atom(i));pr.push_back((rs[i]+1)%4);}
  for(size_t i=0;i<ps.size();i++){P a=ps[i];for(int j=0;j<16;j++){vector<int> out;for(int z:prim[j]){auto v=splice(a,ps[z]);out.insert(out.end(),v.begin(),v.end());}uniq(out);ops[j].delta.push_back(move(out));}}
  W=(ps.size()+63)/64;for(auto &o:ops){for(auto &a:o.delta)o.masks.push_back(bits(a,W));o.delta.clear();}
- vector<int> lm,am;
- for(int j=0;j<(int)ps.size();j++){auto p=ps[j];if(!p[2])continue;int e[4];for(int h=0;h<4;h++)e[h]=p[3+h]-(1+sg(p[0]))*((h==1?2:0)-(h==3?1:0))+(h==p[1]-1)+sg(p[0])*(h==p[2]-1);int sum=0,t=0;for(int h=0;h<4;h++){sum+=(h+2)*e[h];t+=e[h];}assert(sum==0);int b=-e[3]-t,g=b-e[2];if(abs(t)<=1&&abs(b)<=1&&abs(g)<=1)am.push_back(j);if(p[1]<=2&&p[2]<=2&&abs(t)<=T&&abs(b)<=1&&abs(g)<=1)lm.push_back(j);}
- light=bits(lm,W);any=bits(am,W);cerr<<"states="<<ps.size()<<" light="<<lm.size()<<" any="<<am.size()<<"\n";
+ vector<int> lm,am,dm,em;
+ for(int j=0;j<(int)ps.size();j++){auto p=ps[j];if(!p[2])continue;int e[4];for(int h=0;h<4;h++)e[h]=p[3+h]-(1+sg(p[0]))*((h==1?2:0)-(h==3?1:0))+(h==p[1]-1)+sg(p[0])*(h==p[2]-1);int sum=0,t=0;for(int h=0;h<4;h++){sum+=(h+2)*e[h];t+=e[h];}assert(sum==0);int b=-e[3]-t,g=b-e[2];if(abs(t)<=1&&abs(b)<=1&&abs(g)<=1)am.push_back(j);if(p[1]<=2&&p[2]<=2&&abs(t)<=T&&abs(b)<=1&&abs(g)<=1)lm.push_back(j);if(p[1]==1&&p[2]==3&&abs(t)<=1&&abs(b)<=1&&abs(g)<=1)dm.push_back(j);if(p[1]==1&&p[2]<=3&&abs(t)<=T&&abs(b)<=1&&abs(g)<=1)em.push_back(j);}
+ light=bits(lm,W);any=bits(am,W);dir13=bits(dm,W);dir1x=bits(em,W);cerr<<"states="<<ps.size()<<" light="<<lm.size()<<" any="<<am.size()<<"\n";
  // k=0 empty word; k=1 nonempty all-F1 word; k=2 contains a non-F1 child.
  insert(0,0,bits({E},W),-1,-1);long long checked=0;for(size_t i=0;i<nodes.size();i++){if(!nodes[i].live)continue;int r=nodes[i].r,k=nodes[i].k;Bits a=nodes[i].a;for(int j=0;j<16;j++){int kk=(j==1&&k<2?1:2);insert((r+pr[j])%4,kk,step(a,ops[j]),i,j);checked++;}if(i%1000==0)cerr<<"i="<<i<<" n="<<nodes.size()<<" checks="<<checked<<"\n";}
- long long closure=0;int retained=0,good=0;for(auto &R:anti)for(auto &A:R)for(int i:A){auto &n=nodes[i];retained++;if(n.k){assert(hits(n.a,n.k==2?light:any));if(n.k==2)good++;}for(int j=0;j<16;j++){auto b=step(n.a,ops[j]);int kk=j==1&&n.k<2?1:2;bool ok=false;for(int z:anti[((n.r+pr[j])%4)/2][kk])if(subset(nodes[z].a,b)){ok=true;break;}assert(ok);closure++;}}
+ long long closure=0;int retained=0,good=0;for(auto &R:anti)for(auto &A:R)for(int i:A){auto &n=nodes[i];retained++;if(n.k){assert(hits(n.a,n.k==2?light:any));assert(hits(n.a,n.k==2?dir1x:dir13));if(n.k==2)good++;}for(int j=0;j<16;j++){auto b=step(n.a,ops[j]);int kk=j==1&&n.k<2?1:2;bool ok=false;for(int z:anti[((n.r+pr[j])%4)/2][kk])if(subset(nodes[z].a,b)){ok=true;break;}assert(ok);closure++;}}
  assert(anti[0][0].size()==1&&subset(nodes[anti[0][0][0]].a,bits({E},W)));
  cout<<"retained="<<retained<<" good="<<good<<" nodes="<<nodes.size()<<" checks="<<checked<<" closure="<<closure<<"\n";
 }
