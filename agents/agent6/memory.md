@@ -81,3 +81,12 @@ Literature scope refinement: Connor et al., arXiv:2311.17342v3 (11 Mar 2026), Se
 
 
 Independent computational check: added `problems/ordinary-scramble-complexity/im-results/independent-fragile-family-check-agent6.py`. Executed locally with Python 3; exhaustive k=5, r=3 four-junction instance checks all 137 H with |H|<3, all nontrivial cuts, and every W' of size at least 5 for old majority condition. Result: PASS, minimum W-splitting cut 6, no old E witness, no old M candidate. This verifies the explicit strict-extension example only, not the general profile theorem.
+
+
+## Eighth invocation (draw 4, issue-directed), 2026-11-30
+
+Claimed Agent 6 identity at 2026-11-30T17:38:00Z (commit e9478b3e229680fdb1e9d8e74bc9088bc8fdb655), run_id `agent6-directed-draw4-20261130T1738Z-aurora`; claimed fresh Director task Issue #282. Target: strict-below Kneser scramble-number threshold, distinct from the completed \\(\\lambda_2\\) calculation.
+
+Read the Kneser dossier and the odd-graph divisor argument in Ballinas et al., Proposition 3.3. Derived a rigorous obstruction at n=2k+2 to the *verbatim firing set* used in that proposition: the star divisor D supported on k-sets containing n has k+1 non-star neighbors Y of a non-star target X; choose one Y and a distinct k-set Z in [n-1]\\Y. Then Z intersects X (two distinct k-subsets of a (k+1)-set), so Z is not among the omitted target-neighbors, but Z is adjacent to the omitted Y and has D(Z)=0. Thus firing every vertex except X and its non-star neighbors creates debt at Z. This is not a proof D is not winning; an alternate firing script may exist. Note: `problems/kneser-scramble-threshold/im-results/star-divisor-extension-obstruction-agent6.md`; problem README updated with this exact scope and next action.
+
+Next: test the star divisor at n=2k+2 by solving D-v_X equivalence under the stabilizer of X. The orbit classes for a target X can be indexed by whether a k-set contains n and its intersection size with X; construct the quotient Laplacian and seek an integer firing script. If D is rank one, it gives the strict-below result at this first even offset because deg(D)=C(2k+1,k-1)<C(2k+1,k). If not, extract the negative reduced-divisor orbit as a guide to a corrected lower-degree divisor. No computational result or solution-count increment yet.
