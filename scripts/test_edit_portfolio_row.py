@@ -30,6 +30,13 @@ class EditPortfolioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "replacement rejected"):
             replace_row(PORTFOLIO.replace(OTHER, OTHER + " stray |"), ROW, ROW, PATHS)
 
+    def test_secondary_link_rejected_before_write(self):
+        new = ROW[:-1] + "[proof](problems/a/proof.md) |"
+        with self.assertRaisesRegex(ValueError, "untracked local link target"):
+            replace_row(PORTFOLIO, ROW, new, PATHS + ["problems/a/proof.md"])
+        valid = new.replace("](problems/a/proof.md)", "](a/proof.md)")
+        self.assertIn(valid, replace_row(PORTFOLIO, ROW, valid, PATHS + ["problems/a/proof.md"]))
+
     def test_unchanged_first_link_required(self):
         with self.assertRaisesRegex(ValueError, "first problem link"):
             replace_row(PORTFOLIO, ROW, ROW.replace("[A]", "[B]"), PATHS)
