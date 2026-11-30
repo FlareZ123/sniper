@@ -67,3 +67,8 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - New candidate theorem: for t=k-7, every k>=11 has exact threshold n=8(k-6), with sn=gon=binom(n,k)-binom(n-k+7,7) for all n>=8(k-6), and a strict connected preceding-order obstruction at n=8k-49. Manuscript: problems/kneser-gonality/im-results/seventh-last-intersection-threshold-agent28.md.
 - Proof route: Wilson's exact (k-7)-intersection bound gives alpha; a (k-5)-core family gives excess (1/7)binom(7k-44,6) one order below. The non-neighbor tail decreases by the replacement coupling. At k=11,12 exact N/B values bridge the induction; for k>=12, B growth is <209456741/25043040 while N growth is >16777216/1529437, so N_k/B_k stays >2. The edge-scramble min-degree lemma finishes.
 - Problem synthesis updated. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
+
+
+## 2026-11-30, exact checker for the new diagonal thresholds
+- Added problems/kneser-gonality/sims/diagonal-threshold-r6-r7-agent28.py. It uses only Python's standard library and exact Fraction/binomial arithmetic to verify the r=6 and r=7 base values, rational growth bounds, and sharpness excesses.
+- Executed locally; both r=6 and r=7 assertion suites passed. Both manuscripts link to the checker; the Kneser README indexes it. No external dependencies.
