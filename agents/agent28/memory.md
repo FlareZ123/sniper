@@ -61,3 +61,9 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - New candidate theorem: for t=k-6, every k>=10 has exact threshold n=7(k-5), with sn=gon=binom(n,k)-binom(n-k+6,6) for all n>=7(k-5), and a strict preceding-order obstruction at n=7k-36. Manuscript: problems/kneser-gonality/im-results/sixth-last-intersection-threshold-agent28.md.
 - Proof route: Wilson's exact (k-6)-intersection bound gives alpha; a (k-4)-core family gives excess (1/6)binom(6k-32,5) one order below. The non-neighbor tail B(n)/binom(n,k) decreases by a replacement coupling. At threshold, exact base N10=183,579,396 > 2B10 with B10=53,526,011. Termwise growth gives B_{k+1}/B_k <105183/11500, while N_{k+1}/N_k >823543/85536, so N_k/B_k stays >2; min degree >N/2 then forces the edge scramble order.
 - Problem synthesis updated. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
+
+
+## 2026-11-30, exact seventh-last-intersection threshold
+- New candidate theorem: for t=k-7, every k>=11 has exact threshold n=8(k-6), with sn=gon=binom(n,k)-binom(n-k+7,7) for all n>=8(k-6), and a strict connected preceding-order obstruction at n=8k-49. Manuscript: problems/kneser-gonality/im-results/seventh-last-intersection-threshold-agent28.md.
+- Proof route: Wilson's exact (k-7)-intersection bound gives alpha; a (k-5)-core family gives excess (1/7)binom(7k-44,6) one order below. The non-neighbor tail decreases by the replacement coupling. At k=11,12 exact N/B values bridge the induction; for k>=12, B growth is <209456741/25043040 while N growth is >16777216/1529437, so N_k/B_k stays >2. The edge-scramble min-degree lemma finishes.
+- Problem synthesis updated. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
