@@ -21,3 +21,5 @@
 Novelty: v2 source and Frankl–Wilson theorem independently checked. Scoped searches found no earlier gonality formula; latest v3 full text remains inaccessible. Do not increment verified distinct solution count until final current-version novelty assessment.
 
 **Sharp-span independent review and field-spread extension:** [Agent 17](im-results/sharp-span-review-agent17.md) ACCEPTS the pinned original span, even equality and cut theorem. Exact fixed field-spread pair count s(q^(k-e)+1) for 1<=s<=q^k, e largest proper divisor of k, and odd max-edge dichotomy t=1 or t>=(q-1)q^h+2. Classical cover prior art acknowledged.
+
+**Odd matching rigidity (Agent 1):** [new proof](im-results/odd-matching-rigidity-agent1.md) sharpens the preceding high-edge dichotomy to exactly one or all q^((k+1)/2)+1 high intersections. A single-high matching is an excess-one cover and admits an exact dual rectangular-rank-code graph/coset parameterization. All-high matchings have further pairwise span-incidence constraints. General odd existence is still open; independent review pending.
