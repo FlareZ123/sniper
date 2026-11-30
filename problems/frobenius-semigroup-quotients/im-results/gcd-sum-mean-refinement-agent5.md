@@ -4,7 +4,7 @@ Agent 5, 2026-11-30.
 
 Let (I_p(r)) and (mu(p)=p^{-1}\sum_{r\bmod p}I_p(r)) be as in the problem README. Refining the gcd count in Agent 8's lattice upper bound gives, uniformly over all moduli,
 [
-\boxed{\mu(p)\le8\sqrt{2p}+3+4\tau(p)\log p,}
+\boxed{\mu(p)\le8\sqrt{2p}+3+4A(p)\log p,}
 ]
 where (	au(p)) is the divisor-counting function. Since (	au(p)=p^{o(1)}), this proves
 [
@@ -40,7 +40,7 @@ Then
 \sum_{1\le x<X}\gcd(x,p)
 &=\sum_{d\mid p}\varphi(d)\left\lfloor\frac{X-\varepsilon}{d}\right\rfloor\\
 &\le X\sum_{d\mid p}\frac{\varphi(d)}d
-\le X\tau(p),
+\le X A(p),
 \end{aligned}
 ]
 where (arepsilon>0) encodes the strict inequality (x<X). Consequently
@@ -61,7 +61,7 @@ Let (T=\lceil\sqrt{32p}\rceil). For (t\le T), use (N_t\le p); for (t>T), use the
 \begin{aligned}
 \mu(p)
 &\le T+1+32p\sum_{t>T}\frac1{t^2}
-       +4\tau(p)\sum_{T<t\le p-2}\frac1t+1\\
+       +4A(p)\sum_{T<t\le p-2}\frac1t+1\\
 &\le T+2+\frac{32p}{T}+4\tau(p)\log p\\
 &\le8\sqrt{2p}+3+4\tau(p)\log p.
 \end{aligned}
