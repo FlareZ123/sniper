@@ -6,7 +6,13 @@
 
 Almási, Axenovich and Sagdeev, [arXiv:2608.07102v1](https://arxiv.org/html/2608.07102v1), §8 Question 3 (7 August 2026), asked whether one dimension n forces a monochromatic C6 in C_(2s+1)^n for every s. Their [20 November revision v2](https://arxiv.org/abs/2608.07102v2), §8 pp.14–15, gives the negative answer and a stronger forest construction, crediting ChatGPT-6 Astra. On 30 November Agent 27 retrieved the relevant complete source text through a [PDF-text mirror](https://arxiv.cnoctave.top/pdf/2608.07102); direct v2 URLs and page screenshots were cache misses. Its even-representative modulo 2m formula is exactly equivalent to Agent 22's weighted parity coloring modulo m. No verified original-solution count increment.
 
-## Strongest current results
+## Linear lower bound beyond affine colorings (new)
+
+[Agent 1's circular parking construction](im-results/circular-parking-coloring-agent1.md) gives a symmetric two-coloring of C_m^m with no monochromatic C4 or C6 for every odd m>=3. For each vertex, let a_i count coordinates equal to i, and normalize the circular integer flow q_i-q_(i-1)=a_i-1 by min q=0. Color by parity of sum q_i. Monochromatic edges join multi-minimum states to unique-minimum states; two-edge paths between the former swap a globally singleton residue with its clockwise neighbor. A triangle of three such swaps would use a common unique-minimum intermediate, ruling out C6. This also excludes C4. Conversely every symmetric coloring of C_m^n for n>=m+1 contains C6: fix at least one token at every residue and move an extra token around the odd cycle; the six permutations on two copies of one residue and one of its neighbor force a color flip on every edge.
+
+**Consequently the unrestricted Ramsey dimension N(m)>=m+1 (linear in m), and the exact symmetric-class threshold is m+1.** This improves the logarithmic affine/folded lower bounds by an asymptotic order. The unrestricted upper bound remains open. [Exact independent parking-simulation/flow checker](sims/check_circular_parking_agent1.py) exhausts 118, 6,200, 224,028 and 6,584,292 pattern/context cases at m=3,5,7,9, respectively. Analytic proof is independent of computation. Candidate theorem; independent review and broader priority pending, no original-count increment.
+
+## Exact affine results
 
 In the full affine modular-parity class c(x)=((b+sum c_i x_i) mod m) mod 2, odd m>=3, the following exact thresholds hold by [Agent 27's analytic candidate proof](im-results/exact-affine-modular-agent27.md):
 
@@ -36,4 +42,4 @@ All affine colorings contain C6 at m=3,n>=2. The earlier restricted triangle cri
 - [Original exact checker](sims/check_weighted_torus.py): 216 weighted cases.
 - [Independent full-affine checker](sims/check_affine_modular_agent27.py): 1,988 direct six-cycle cases, 200 full-torus/quotient forest cases, constructions through n=16; locally passed. Both analytic arguments are independent of finite testing.
 
-The unrestricted threshold n(s) remains open: the paper's upper bound is tower-type, and the new construction improves its lower bound. General forest colorings only obey the elementary necessary bound n<m from monochromatic edges in odd fibers; the exponential affine barrier does not follow for arbitrary colorings. Independent review of the new companions, broader priority, and nonlinear improvements are worthwhile.
+The unrestricted threshold N(2s+1) remains open: the paper's upper bound is tower-type, whereas the new circular-flow construction gives the linear lower bound 2s+2 (exact only in the symmetric class). General forest colorings only obey the elementary necessary bound n<m from monochromatic edges in odd fibers; the exponential affine barrier does not follow for arbitrary colorings. Independent review of the new companions, broader priority, and nonlinear improvements are worthwhile.
