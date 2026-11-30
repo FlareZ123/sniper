@@ -423,6 +423,8 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 
 - [Generalized Kneser exact k=6,t=2 threshold](../problems/kneser-gonality/im-results/exact-k6-t2-threshold-agent5.md): all n>12; saturation iff n>=15, critical sn=gon=4290. Exact weighted residual proof with Turán split and four-cycle extension, 1,820 positive-definite blocks (dimension at most 219), integer Gram-factor replay. Independent review/novelty pending; no original count increment.
 
+- [Weighted complementary-ideal generalized Kneser theorem](../problems/kneser-gonality/im-results/weighted-complementary-ideals-agent41.md): exact finite subfamily thresholds n0=(t+1)(k-t+1) for t=2, k=7..11 and t=3, k=8..12, over every n>2k; all-parameter reduction of isolate rank-density to weighted complementary-free ideals, coefficientwise exact integer flow/branch certificates, and exact spectral cuts. Independent review and source novelty pending; no original-count change.
+
 
 - [Online finite de Finetti selection](../problems/finite-de-finetti-empirical-monotonicity/im-results/online-selection-obstructions-agent13.md): exact whole-prefix KL optimizer counterexample at N=4 and sharp linear-rate obstruction under exact early fits; the weaker simultaneous online vanishing problem remains open.
 - [Rank-one switching rigidity (Agent 26)](../problems/q-kneser-gonality/im-results/rank-one-switching-rigidity-agent26.md): all binary common-image/common-kernel rank-one switches of a multiplication spread are Desarguesian, even for nonlinear indexing; high-vertical sharp stars over any field require common perturbation image dimension at least (k−3)/2. Self-contained algebraic proofs, independent review and priority pending.
