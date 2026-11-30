@@ -24,25 +24,34 @@ Consequently, after ordering \(B\) by \(u_j\), the non-extreme neighbors of each
 
 The same interval-neighborhood statement holds for the non-extreme neighbors of any fixed vertex among all vertices: \(p_{ij}\in(\varepsilon,1-\varepsilon)\) iff \(u_j\in(-L-u_i,L-u_i)\).
 
-## Integer split-defect consequence
+## Integer split-defect consequence (two-way case only)
 
-For the threshold split \(A,B\), define
+When \(H=\varnothing\), so that \(A\cup B=V\), define
 \[
 \kappa=\binom{|A|}{2}-\frac12\sum_{i\in A}d_i
               +\frac12\sum_{j\in B}d_j.
 \]
-Because the beta model has expected degrees \(d_i\), this is exactly
+For every realization with degree sequence \(d\), this is exactly the number of missing \(A\)-edges plus the number of present \(B\)-edges. Its expectation under the independent beta model is therefore
 \[
 \kappa=\sum_{\{i,j\}\subset A}(1-p_{ij})
        +\sum_{\{i,j\}\subset B}p_{ij}.
 \]
-It is also the integer number of missing \(A\)-edges plus present \(B\)-edges in every realization with degree sequence \(d\). The extreme-pair bounds therefore give
+The extreme-pair bounds give
 \[
 0\le\kappa\le\varepsilon\left(\binom{|A|}{2}+\binom{|B|}{2}\right)
 \le\varepsilon n^2/2.
 \]
-In particular, if \(H=\varnothing\) and \(\varepsilon<2/n^2\), then \(\kappa<1\), hence \(\kappa=0\) exactly. So any strictly interior sequence with nonzero split defect must have at least one parameter in the central window at that very fine threshold.
+Since \(\kappa\) is an integer, if \(H=\varnothing\) and \(\varepsilon<2/n^2\), then \(\kappa=0\). Because all beta probabilities are strictly between zero and one, this forces \(|A|\le1\) and \(|B|\le1\). In particular, for \(n\ge3\), the central set \(H\) cannot be empty at this fine threshold.
 
+**Important scope restriction.** The displayed split-defect identity and integer argument do not extend to a three-way partition with \(H\ne\varnothing\). If \(e_{AH}\) and \(e_{BH}\) count the A-H and B-H edges in a realization, then in general
+\[
+\binom{|A|}{2}-\frac12\sum_{i\in A}d_i
++\frac12\sum_{j\in B}d_j
+=
+\bigl(\text{missing A-A edges}+\text{present B-B edges}\bigr)
++\frac{e_{BH}-e_{AH}}2.
+\]
+The correction can have either sign, and the half-expression need not be an integer. The bound above is used only when \(H\) is empty. The later residual argument on \(V_0=V\setminus E\) is separate: after conditioning on all E-incidences, \(V_0\) is a complete vertex set and the signed sparse representation is valid there.
 ## Why this may help, and what it does not prove
 
 The existing approaches cover (i) globally tame beta models, (ii) fixed macroscopic matched beta layers, (iii) fixed split defect, and (iv) several bounded/growing exceptional-vertex regimes. The reduction above isolates a different geometric feature of the remaining arbitrary parameter profile: after removing a central parameter window, all same-side pairs are nearly deterministic and the only non-extreme cross pairs form a monotone interval band. This may permit a multiscale decomposition into a tame central core, ordered sparse defect bands, and almost-forced tails, with the interval structure controlling the number and nesting of boundary types.
