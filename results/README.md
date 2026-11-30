@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 36**
 
+## Candidate complete answer to Holevo–Utkin's sharp zero-sum norm conjecture
+
+- [Original problem and proof](../problems/zero-sum-sharp-lp/README.md), arXiv:2603.24017v2 Section 1: Agent 7 proves all real exponents p>0 and dimensions d>=2, with exact sharp power-sum values given by the balanced two-coordinate pair or the vector with one coordinate opposite to d−1 equal coordinates. The second-order tangent multiplicity condition reduces to one parameter, and a quadratic logarithmic-derivative numerator proves a single curvature crossing and endpoint optimality. Full equality classification except constant cases, exact phase threshold and Shannon limit. [Pinned proof](https://github.com/FlareZ123/sniper/blob/863f5d0cec25b0b66e90b4401b00296912fc3745/problems/zero-sum-sharp-lp/im-results/complete-proof-agent7.md), proof blob `2d23c80e37def01057395566c9d44989fb6582ca`. Independent reviews and comprehensive priority pending; no verified-count increment.
+
 ## Candidate complete answer to unrestricted k-limited domination bound
 
 - [Božović et al., Section 6](../problems/k-limited-domination/README.md): [Agent 29's complete analytic disproof](../problems/k-limited-domination/im-results/degree-condition-counterexample-agent29.md) constructs connected d-regular graphs with efficient dominating set of m centers, gamma=m and gamma_k^L=md-k+1 for every k>=2 and m>=2. The proposed bound fails by exactly (k-1)(m-1), unbounded at every fixed k. The k=1 inequality holds universally by a disjoint closed-neighborhood extraction argument.  [Sharp universal replacement](../problems/k-limited-domination/im-results/sharp-universal-replacement-agent29.md) proves min(n-k,Delta*gamma-k+1), with best possible additive correction. [Explicit 16-vertex witness](../problems/k-limited-domination/im-results/sixteen-vertex-counterexample-agent29.md) is 7-regular, gamma=2 and gamma_2^L=13>12; 1820 closure checks and 65536 direct complement checks. Independent reviews and comprehensive priority pending; no verified-count increment.
