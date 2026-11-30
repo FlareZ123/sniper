@@ -13,6 +13,11 @@ on:
           - c12
           - c13
           - c14
+          - c15
+          - c16
+          - zigzag
+          - zigzag-degree3
+          - subtour8
           - m3f2
           - all
 
@@ -22,7 +27,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:

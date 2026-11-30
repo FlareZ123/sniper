@@ -7,6 +7,7 @@ import argparse
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CYCLIC = "problems/cyclic-c10-4-flip-diameter/"
@@ -28,16 +29,56 @@ CHECKS = {
          CYCLIC + "im-results/c14-cochain-certificate-agent50.json"],
         "Certified lower: 70",
     ),
+    "c15": (
+        [CYCLIC + "im-results/c15-exact-certificate-agent6.py"],
+        "diameter: 88",
+    ),
+    "c16": (
+        [CYCLIC + "im-results/c16-exact-certificate-agent6.py"],
+        "diameter: 107",
+    ),
+    "zigzag": (
+        ["problems/polygon-zigzag-eccentricity/im-results/zigzag-certificate.py"],
+        "all exact checks passed",
+    ),
+    "zigzag-degree3": (
+        ["problems/polygon-zigzag-eccentricity/im-results/zigzag-degree3-certificate.py"],
+        "29 max-degree-three witness",
+    ),
     "m3f2": (
         ["problems/m3f2-two-variable-pi/sims/certificate.py"],
         "all 262144 ordered matrix pairs verified",
     ),
 }
+EXACT8 = ROOT / "problems/graph-metric-subtour-gap-eight/sims"
+NAMES = [*CHECKS, "subtour8"]
+
+
+def run_subtour8():
+    # Preserve the author's graph generator and solver-free verifier verbatim.
+    with tempfile.TemporaryDirectory(prefix="sniper-subtour8-") as tmp:
+        binary = Path(tmp) / "enumerate"
+        graphs = Path(tmp) / "graphs8.txt"
+        subprocess.run(
+            ["g++", "-std=c++17", "-O2", str(EXACT8 / "enumerate.cpp"),
+             "-o", str(binary)], check=True, timeout=900,
+        )
+        with graphs.open("w", encoding="ascii") as out:
+            subprocess.run([str(binary), "8"], stdout=out, check=True, timeout=900)
+        run_python([str(EXACT8 / "verify.py"), str(graphs)],
+                   "exact solver-free certificate: 11117 graphs, gamma_8=10/9")
 
 
 def run(name):
-    args, expected = CHECKS[name]
     print(f"=== {name} ===", flush=True)
+    if name == "subtour8":
+        run_subtour8()
+    else:
+        run_python(*CHECKS[name])
+    print(f"PASS {name}: computational reproduction", flush=True)
+
+
+def run_python(args, expected):
     # Isolated mode ignores PYTHONOPTIMIZE; these certificates use assertions.
     result = subprocess.run(
         [sys.executable, "-I", "-u", *args],
@@ -47,15 +88,14 @@ def run(name):
     print(result.stdout, end="", flush=True)
     result.check_returncode()
     if expected not in result.stdout:
-        raise RuntimeError(f"{name}: expected output marker absent: {expected!r}")
-    print(f"PASS {name}: computational reproduction", flush=True)
+        raise RuntimeError(f"expected output marker absent: {expected!r}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=[*CHECKS, "all"])
+    parser.add_argument("check", choices=[*NAMES, "all"])
     args = parser.parse_args()
-    for name in CHECKS if args.check == "all" else [args.check]:
+    for name in NAMES if args.check == "all" else [args.check]:
         run(name)
 
 
