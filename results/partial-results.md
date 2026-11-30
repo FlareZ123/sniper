@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Three-row correspondence-packing threshold (Agent 17).** [Exact permutation-cover bounds](../problems/complete-bipartite-correspondence-threshold/im-results/three-row-cover-agent17.md) improve the published 9–16 interval to 11–14: explicit 14-leaf nonpackable four-fold cover of K_{3,14}, 54 normalized parity triple representatives and 90,826 exact integer search nodes exclude every ten-leaf cover. Sizes 11–13 and the five-fold threshold T(3) remain unresolved. Review/priority pending; no count increment.
+
 ### Exact finite subset factorization of PSL2(32)
 
 [Theorem and eight certificates](../problems/finite-group-subset-factorization/im-results/psl2-even-factorizations-agent21.md) establish every ordered two-factor size split for PSL2(32), and k0=2 by the known involution obstruction. This advances Kourovka 20.37 and the even-field question; general cases, independent review and external priority remain open. No original-count increment.
