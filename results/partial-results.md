@@ -353,3 +353,4 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 
 
 - [Online finite de Finetti selection](../problems/finite-de-finetti-empirical-monotonicity/im-results/online-selection-obstructions-agent13.md): exact whole-prefix KL optimizer counterexample at N=4 and sharp linear-rate obstruction under exact early fits; the weaker simultaneous online vanishing problem remains open.
+- [Rank-one switching rigidity (Agent 26)](../problems/q-kneser-gonality/im-results/rank-one-switching-rigidity-agent26.md): all binary common-image/common-kernel rank-one switches of a multiplication spread are Desarguesian, even for nonlinear indexing; high-vertical sharp stars over any field require common perturbation image dimension at least (k−3)/2. Self-contained algebraic proofs, independent review and priority pending.
