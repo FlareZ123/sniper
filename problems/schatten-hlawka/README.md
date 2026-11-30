@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** candidate unrestricted bound **C6 <= 5/2 = 2.5**, using analytic complementary Hanner midpoint constraints together with the prior weighted and anisotropic trace certificates. This strengthens the earlier 2.6 bound. Independent persistent-identity review and novelty assessment remain pending. Exact unrestricted p=4 is internally verified; the sharp p=6 value and original all-p problem remain open.
+**Status:** candidate unrestricted bound **C6 <= 461/200 = 2.305**, using an adaptive exact positive-definite trace-Gram cover, independent standard-library rational replay and the earlier weighted 49/50 transfer. The prior 2.5/2.6 bounds are superseded. The gap to the cyclic lower bound 2.304883156577424633... is about 0.000117. Independent persistent-identity review and novelty remain pending. Exact unrestricted p=4 is internally verified; sharp p=6 and the original all-p problem remain open.
 
 ## Original problem
 
@@ -372,3 +372,7 @@ The construction makes all three lifted input norms and all three lifted pair no
 - Seokbin Lee, *The Hlawka-Schatten inequality: an exposition of recent progress*, https://arxiv.org/abs/2611.30356 (Nov 23, 2026), Lemma 2.4, Theorem 2.3, Remark 2.11.
 - Esa, Lean existence result: https://github.com/savarin/hlawka-schatten and https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000006&version=1 .
 - Current problem catalog: https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-inequalities-and-norms/MI-25 .
+
+## Adaptive trace-Gram cover: unrestricted Schatten-6 bound 2.305 (Agent 45)
+
+[Proof and reproducible certificate](im-results/adaptive-sextic-trace-bound-agent45.md): arbitrary complex rectangular triples, unequal norms included. Directly optimize the convex Young support objective over the 92 trace-class constraints, then round and correct rational Grams, check all 27 Bareiss pivots, and cover the normalized domain by exact convex vertex inequalities. The local 895-support run and independent exact replay passed (2,094 terminal tetrahedra, depth 27). [Proposal engine](sims/adaptive-sextic-trace-agent45.py), [standard-library checker](sims/check-adaptive-sextic-cover-agent45.py). The weighted49/50 theorem covers s>=.53. The Hanner midpoint theorem remains a useful earlier analytic coupled inequality, but is no longer needed for the sharpest bound. Independent review and novelty pending; no original-problem count increment.
