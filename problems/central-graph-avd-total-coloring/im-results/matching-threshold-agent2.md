@@ -109,4 +109,4 @@ Taking a prefix gives every integer matching size between ceil(r/3) and r. The l
 
 ## 6. Scope
 
-This theorem gives exact Type 2/Type 3 classification for odd-order matching graphs, and shows the constant 2 multiplying the matching number in the general obstruction is best possible: for every m>=1, at n=6m+1 one has an n+1 coloring despite m only (n-1)/6. No further original-problem count is claimed. The general sparse disconnected case with nonmatching components is still open; the mixed-size composition principle can be used to explore it.
+This theorem gives exact Type 2/Type 3 classification for odd-order matching graphs, and shows the constant 2 multiplying the matching number in the general obstruction is best possible: for every m>=1, at n=6m+1 one has an n+1 coloring despite m only (n-1)/6. No further original-problem count is claimed. Section 10 of the [main manuscript](all-central-graphs-agent2.md) uses the globally distinct incidence colors in these block constructions (and selected small-order certificates) to transfer Type 2 to every graph with 3nu>=r. The remaining sparse odd-order classification range is m<r and 3nu<r<=m+2nu.
