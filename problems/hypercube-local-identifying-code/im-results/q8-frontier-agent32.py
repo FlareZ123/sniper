@@ -21,7 +21,16 @@ CASES={
 '19-19-i1-center':(19,19,1,0,7,'center'),
 '19-19-i1-ends':(19,19,0,1,7,'ends'),
 '20-18-i2-ends':(20,18,2,0,4,'ends'),
-'20-18-i2-center':(18,20,0,2,4,'center')}
+'20-18-i2-center':(18,20,0,2,4,'center'),
+'20-18-i2-exception':(20,18,2,0,2,'ends-triple'),
+'20-18-i0-ends':(20,18,0,0,2,'ends'),
+'20-18-i0-center':(18,20,0,0,2,'center'),
+'20-18-i1-ends':(20,18,1,0,3,'ends'),
+'20-18-i1-center':(18,20,0,1,3,'center'),
+'19-19-i0-p3':(19,19,0,0,6,'component'),
+'19-19-i1-p3-even':(19,19,1,0,3,'component'),
+'19-19-i1-p3-odd':(19,19,0,1,3,'component'),
+'19-19-i11-p3':(19,19,1,1,4,'component')}
 def generate(path,a,b,ip,iq,p3,clean):
     n,N=8,256
     ne=[[v^(1<<i)for i in range(n)]for v in range(N)]
@@ -56,11 +65,13 @@ def generate(path,a,b,ip,iq,p3,clean):
         for x in (0,1,2):
             for y in ne[x]:
                 if y not in fixed:f.add(-(y+1))
-        for x in ([1,2]if clean=='ends'else[0]):
+        for x in ([]if clean=='component'else[1,2]if clean.startswith('ends')else[0]):
             for y in ne[x]:
                 for z in ne[y]:
                     if z not in fixed:f.add(-(z+1))
-    for i,j in [(0,1)]+[(i,i+1)for i in range(2,n-1)]:
+    if clean=='ends-triple':f.add(29)
+    swaps=[(0,1)]+([(2,3),(3,4),(5,6),(6,7)]if clean=='ends-triple'else[(i,i+1)for i in range(2,n-1)])
+    for i,j in swaps:
         perm=[1+(v^((1<<i)|(1<<j))if((v>>i)^(v>>j))&1 else v)for v in range(N)]
         f.lex_min(perm)
     f.write(path)

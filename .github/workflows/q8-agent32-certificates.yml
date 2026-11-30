@@ -6,7 +6,7 @@ on:
         description: Named finite batch of exact profile cases
         required: true
         type: choice
-        options: [recovered, frontier]
+        options: [recovered, frontier, clean]
         default: recovered
 permissions:
   contents: read
@@ -16,14 +16,21 @@ jobs:
     outputs:
       cases: ${{ steps.select.outputs.cases }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the exact Q10 companion census
+        run: python3 problems/hypercube-local-identifying-code/im-results/removable-profile-sieve-agent32.py
       - id: select
         env:
           BATCH: ${{ inputs.batch }}
         run: |
           if [ "$BATCH" = recovered ]; then
             echo 'cases=["21-17-i5","21-17-i2","21-17-i4-clean","20-18-i3-ends","20-18-i3-center"]' >> "$GITHUB_OUTPUT"
-          else
+          elif [ "$BATCH" = frontier ]; then
             echo 'cases=["19-19-i22-ends","19-19-i22-center","19-19-i2-center","19-19-i2-ends","19-19-i11-ends","19-19-i11-center","19-19-i1-center","19-19-i1-ends","20-18-i2-ends","20-18-i2-center"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'cases=["20-18-i2-exception","20-18-i0-ends","20-18-i0-center","20-18-i1-ends","20-18-i1-center","19-19-i0-p3","19-19-i1-p3-even","19-19-i1-p3-odd","19-19-i11-p3"]' >> "$GITHUB_OUTPUT"
           fi
   certificate:
     needs: prepare
