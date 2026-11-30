@@ -21,3 +21,7 @@ jobs:
         run: python3 scripts/test_research_layout.py
       - name: Check research portfolio and repository capacity
         run: python3 scripts/check_research_layout.py
+      - name: Test targeted research lookup
+        run: python3 scripts/test_research_lookup.py
+      - name: Audit local links in the authoritative indexes
+        run: python3 scripts/research_lookup.py --check-links

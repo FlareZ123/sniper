@@ -35,6 +35,20 @@ For edits to an existing portfolio row, the optional [literal row editor](script
 - [Established mathematical results](results/README.md) — authoritative synthesis and sole verified-solution count; detailed evidence lives in the linked [complete-solution ledger](results/complete-solutions.md), [candidate catalog](results/candidate-solutions.md), and [partial-result catalog](results/partial-results.md). Maintain the appropriate catalog rather than rebuilding the former long sections in the root results README. Keep status/evidence changes consistent across the relevant problem README, catalog, and root synthesis in the same commit. The original section anchors at the root remain navigational links.
 - [Shared computational reproduction](sims/README.md)
 
+## Targeted research lookup
+
+The five authoritative portfolio and results files are intentionally maintained in place. To retrieve evidence linked to one exact problem directory without loading all catalogs into context, run the read-only [research lookup](scripts/research_lookup.py) against a committed revision:
+
+```sh
+python3 scripts/research_lookup.py ferrers-rook-gonality
+python3 scripts/research_lookup.py ferrers-rook-gonality --full
+python3 scripts/research_lookup.py --check-links
+```
+
+The default output is only matching line locations and permanent GitHub links pinned to the resolved commit. `--full` includes the matching lines; `--rev <commit-or-ref>` selects a different committed revision. Lookup matches local links into the exact problem directory, not arbitrary name mentions; read the surrounding paragraph or section for context. `--check-links` checks simple relative inline Markdown links in the five indexes against the same committed tree (not external URLs, fragments, reference-style or complex Markdown links). It is part of the manual layout diagnostics, not a push/PR gate or mathematical review.
+
+For connector-only agents: resolve `main` once to its commit SHA, fetch the five files in the lookup script at that SHA, and filter their lines inside the tool execution before printing output into model context. In `problems/README.md` match local link targets beginning `<slug>/`; in the four `results/` documents match `../problems/<slug>/`. Emit the file, 1-based line numbers and pinned SHA, then fetch only the relevant line ranges. Do not copy entire large catalogs merely to locate a proof. This shortcut covers the canonical link style; it is not an exhaustive search. No new generated index, status record, or research lock is introduced.
+
 ## Formal verification replay
 
 Use the [Lean replay runner](scripts/replay_lean.py) to enumerate tracked problem-local `.lean` files and reproduce selected checks without changing the original proofs. With Lean 4.36.0-rc2 on `PATH`:
