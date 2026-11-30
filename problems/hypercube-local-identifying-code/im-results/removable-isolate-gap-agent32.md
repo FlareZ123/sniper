@@ -144,4 +144,4 @@ The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 a
 
 These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
 
-The general alpha>=3 repair gap and the remaining Q10 profiles remain unresolved here. These partial theorems do not increment the complete-original-solution count.
+The [successor theorem](unrestricted-three-anchor-repair-agent32.md) establishes the unrestricted alpha<=3 repair gap at most one and the exact two-anchor four-ball refinement (two separated tetrahedra, or a five-dimensional face with s>=11 and rho=s-4). The general alpha>=4 repair gap and remaining Q10 profiles are unresolved. The current sieve has 7287 size-121 repair tuples; the preceding table records the historical stage. These partial theorems do not increment the complete-original-solution count.

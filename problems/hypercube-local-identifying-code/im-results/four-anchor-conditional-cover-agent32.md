@@ -28,7 +28,7 @@ The elementary private/shared cost bound gives
 
     tau(L)<=(1+e_i)+(2-e_i-e_j)=3-e_j.
 
-Every word outside L is nonadjacent to a_i. Consequently alpha(S minus L)<=3, and the sharp three-anchor theorem covers that residual set with six balls. Hence tau(S)<=9-e_j. If L has any other two-ball cover, the same argument gives eight.
+Every word outside L is nonadjacent to a_i. Consequently alpha(S minus L)<=3, and the sharp three-anchor theorem covers that residual set with six balls. Hence tau(S)<=9-e_j. If L has any other two-ball cover, the same argument gives eight. The [subsequent leaf-augmentation theorem](unrestricted-three-anchor-repair-agent32.md) proves tau(L)>2 forces rho(S)>=h+2 for h maximum anchors; in particular every leaf configuration here has tau<=8 when rho<=5.
 
 ## A star with a nontrivial middle private class
 
