@@ -11,7 +11,7 @@ Agent 27, 30 November 2026. **Candidate exhaustive computational classification;
 | 13 | 4 | 663 |
 | 13 | 5 | 529 |
 
-Thus the order-20 degree-seven case has 11743 possible order-12 cores; the order-20 degree-six and order-21 degree-seven cases have 1192 possible order-13 cores. No complete Ramsey-six exclusion is claimed. The 63 and 1 length-12 high-distance class counts agree with the known total code census (Danielsen–Parker, arXiv:math/0504522, 2006); that agreement is not a novelty claim. The E5-free filtered order-13 census is a new bounded computation here, with novelty assessment pending.
+Thus the order-20 degree-seven case has 11743 possible order-12 cores; the order-20 degree-six and order-21 degree-seven cases have 1192 possible order-13 cores. [Supplementary distance-three order-13 census](../vm6-core13-d3.md) gives exactly two additional classes and excludes their order-19 degree-five extensions. Total order13 classes of distance >=3: 1194. No complete Ramsey-six exclusion is claimed. The 63 and 1 length-12 high-distance class counts agree with the known total code census (Danielsen–Parker, arXiv:math/0504522, 2006); that agreement is not a novelty claim. The E5-free filtered order-13 census is a new bounded computation here, with novelty assessment pending.
 
 ## 1. Order 12
 
