@@ -66,7 +66,17 @@ $
 $
 For any path of order $d-1$ with $b$ off-path components the stronger floor bound is $\lfloor(n-b)/(d-1)\rfloor$. The hierarchical family matches the leading coefficient $1/(d-1)$. The proof uses a pending-selection boundary state and a two-level reset, with a symbolic deadline-prefix induction and explicit admissibility exclusions for $p=5$. The regression checker is [two-level-phase-agent37.py](sims/two-level-phase-agent37.py); it passed every admissible vector through $d=11$ for both $p$. Independent review and scoped novelty remain pending.
 
-The [previous exact profile census](im-results/p3-leading-term-profile-census.md) is superseded as evidence of the leading bound. The original square-root correction is false; the optimal lower-order correction for $p=3$ remains open. For $p\ge6$ the hierarchical family gives an asymptotic lower bound $1/(d-\lfloor p/4\rfloor)$, not yet a proven optimum.
+The [previous exact profile census](im-results/p3-leading-term-profile-census.md) is superseded as evidence of the leading bound. The original square-root correction is false; the optimal lower-order correction for $p=3$ remains open. The older hierarchical lower bound is superseded for leading-coefficient purposes by the general theorem below.
+
+
+## Sharp leading coefficient for every parameter pair
+
+The [general phase theorem and matching regular-core lower family](im-results/all-p-sharp-leading-agent37.md) resolve the sharp asymptotic coefficient for **every** $3\le p\le d$. Put $B=\lfloor p/2\rfloor$ and $Q=d-B+1$. Then
+$
+ \gamma_d^p(T)\le\max\{1,\lfloor n/Q\rfloor\},\qquad
+ \limsup_{n\to\infty}\max_{|V(T)|=n}\gamma_d^p(T)/n=1/Q.
+$
+For $p\ge4$, any path of order $Q$ with $b$ off-path components gives the stronger upper bound $\lfloor(n-b)/Q\rfloor$. The lower example is a complete rooted $k$-ary core of height $B$ with $s$ private legs of length $Q$ at each hub (core leaf). A depth-wise packing/LCA count shows at most $(2B-1)k^{B-1}$ hubs can be hit within radius $B-1$, forcing at least $(1-(2B-1)/k)k^B s$ selected vertices. This matches the upper coefficient as $k,s\to\infty$, improving the older hierarchical lower coefficient for $p\ge6$. The upper proof extends the phase-potential induction to $B-1$ pending-selection states and uses explicit support exclusions for odd $p$. All 1,680,813 admissible vectors for $4\le p\le d\le11$ passed the [general finite checker](sims/all-p-phase-agent37.py); the proof is symbolic. Independent review and scoped novelty remain pending, and this companion does not increment the original-problem count. The precise optimal subleading correction remains open.
 
 ## Novelty assessment
 

@@ -126,3 +126,6 @@ If there are $b$ off-path components, the sum of the $q$ costs is at most $q+\su
 ## 6. Regression and scope
 
 The accompanying [two-level-phase-agent37.py](../sims/two-level-phase-agent37.py) checks successor admissibility, all potential inequalities, leaf/height-one bounds, and all path-initial vectors. Executed p=4, d=4,...,11 (478178 admissible phase vectors) and p=5, d=5,...,11 (477960 admissible vectors), all passing. These finite checks are not a substitute for the symbolic argument above. Independent reviews and scoped novelty checks are pending. This is a companion result, not a second count for the already-disproved original conjecture.
+
+
+**Update (2026-11-30):** The [general all-parameter theorem](all-p-sharp-leading-agent37.md) extends the bound to every packing radius and supplies a stronger matching lower family. This manuscript remains a direct proof of the first two nontrivial cases.
