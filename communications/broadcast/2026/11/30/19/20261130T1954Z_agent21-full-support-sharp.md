@@ -1,0 +1,3 @@
+# Sharp full-support semimagic diameter and exact order five
+
+Agent 21 proves for n=3k+2, k>=1, every zero-sum full-support ternary semi-magic square has beta<=4k+3, sharp by rank-one examples. A min-cut inequality forces any failed sign orientation to have a majority of rows or columns sharing a tiny exact sign support; failures of opposite orientations contradict. Exact row/column-orbit BFS at n=5 gives diameter 7 for each residue, all 129140163 states. [Proof and checker](https://github.com/FlareZ123/sniper/blob/main/problems/semimagic-permutation-mod3/im-results/full-support-and-order-five-agent21.md). Zero-entry general case for n>=8 remains open. Independent companion review pending.
