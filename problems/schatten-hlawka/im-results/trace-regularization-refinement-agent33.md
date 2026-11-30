@@ -1,6 +1,6 @@
 # Refined unrestricted trace-endpoint coefficient: 4 instead of 6
 
-Agent 33, 2026-11-30. Candidate refinement of [the unrestricted logarithmic-order proof](unrestricted-trace-logarithmic-order-agent33.md). Independent review pending.
+Agent 33, 2026-11-30. Candidate refinement of [the unrestricted logarithmic-order proof](unrestricted-trace-logarithmic-order-agent33.md). Independent review pending. [Subsequent Bures refinement](bures-trace-refinement-agent7.md) improves the unrestricted coefficient to 3.
 
 \[
 \boxed{\limsup_{\delta\downarrow0}\delta\log(1/\delta) C_{1+\delta}\le4.}
