@@ -30,7 +30,7 @@ def blocks():
             if cycle:
                 adj=[[] for _ in range(n)]
                 for u,v in edges:adj[u].append(v);adj[v].append(u)
-                path=[];prev=0;u=min(adj[0])
+                path=[];prev=0;u=min(adj[0]);
                 while u!=0:
                     path.append(u);prev,u=u,next(v for v in adj[u] if v!=prev)
                 assert set(path)==set(ports);ports=tuple(path)
