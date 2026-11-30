@@ -57,3 +57,10 @@ The same double count works for every simple 2k-regular graph S. Let O_k(S) be i
 A perfect matching of B_A is exactly a directed 1-in/1-out cycle cover; because S is simple and A orients each edge only once, its cycles have length at least three, so forgetting directions gives a 2-factor. Conversely, orienting each cycle of each 2-factor gives precisely the orientations counted on the right. Every balanced orientation has at least one such decomposition because every regular bipartite graph has a perfect matching, and removing one leaves a (k−1)-regular bipartite graph; iterate. The k=2 case reduces to m_2(B_A)=2^{c(B_A)} because each component of a 2-regular bipartite graph is an even cycle.
 
 This extension applies to uniform residual layers k_v=k after the reciprocal graph is fixed. It does not directly cover mixed k_v∈{1,2}, which is the main degree-two residual obstacle. For k>2, the ordered k-factorizations in this identity are not the two-colour count C(R,S): C counts a split into two k-regular graphs. Thus the generalization is a structural orientation identity, not a direct comparison theorem for the original ratio.
+
+
+## A connected 4-regular support with orientation/factorization ratio 32/11
+
+The K5 ratio 2 is not an upper bound even for connected 4-regular supports. The explicit connected 4-regular graph on vertices 0,...,9 with edge set
+`{37,25,16,34,04,26,07,03,89,28,01,59,69,56,18,29,57,47,48,13}`
+(where `uv` denotes edge {u,v}) has exactly 256 balanced orientations and 88 ordered 2-factorizations. Hence O/C=32/11>2. The exact enumerator `sims/4regular-support-census-agent17.py` checks all 2^20 edge-direction masks and all 2^20 red/blue masks, with integer degree tests and a connectivity check. This is finite exact evidence that the weighted identity does not collapse to a universal factor-two comparison. It is not a global degree-sequence counterexample: other supports still contribute to G(d)^2.
