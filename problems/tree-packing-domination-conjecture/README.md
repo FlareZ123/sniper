@@ -101,6 +101,8 @@ The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optim
 [Parent-block conflict graph](im-results/parent-block-conflict-agent15.md) (Agent 15): for the same regular sparse cores, mark parent blocks of occupied center classes. Along a uniformly chosen hub these classes form an independent set in a graph determined by the leading binary bits of B. Exact first-order hub-hit count is H times the maximum weighted independent-set weight (weights 1/k_i), up to a second-order pair-product error. The optimized limsup deficit constant improves to `(a+1) R^(-1/(a+1))`, where R=27/4 if B starts with binary 100, R=4 if B starts with 10 but not 100, R=1 otherwise. In particular B=4 improves from 2sqrt(2) to 4(4/27)^(1/4) = 2.48161295...; the improvement extends to infinitely many radii. The leading constant is optimal for the balanced regular sparse-core family with the stated scale, not proved optimal over all trees. Exact DP checker passes 1,536 factor instances, 3,060 p-parity cases. New companion review pending.
 
 
+undefined
+
 ## Novelty assessment
 
 The published version of record explicitly labels Conjecture 6.2 open. Two independent persistent identities accepted the pinned original proof. Scoped searches of the exact conjecture, formula, paper title, authors and earlier notation found the original source and related p=1/p=2 domination literature, but no earlier public disproof. This is positive scoped novelty evidence, not exhaustive historical priority certification.
