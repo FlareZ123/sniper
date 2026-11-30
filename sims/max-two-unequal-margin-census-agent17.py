@@ -19,6 +19,10 @@ def graphical_sequences(n):
 for n in (3, 4, 5):
     arcs = [(u, v) for u in range(n) for v in range(n) if u != v]
     graphical = graphical_sequences(n)
+    exceptional = {
+        (0,) * (n - 1) + (2,),
+        (0,) * (n - 2) + (2, 2),
+    }
     checked = bad_rows = bad_cols = both_bad = 0
     for bits in range(1 << len(arcs)):
         row = [0] * n
@@ -34,15 +38,15 @@ for n in (3, 4, 5):
         checked += 1
         row_bad = tuple(sorted(row)) not in graphical
         col_bad = tuple(sorted(col)) not in graphical
-        assert row_bad == (tuple(sorted(row)) == (0,) * (n - 2) + (2, 2))
-        assert col_bad == (tuple(sorted(col)) == (0,) * (n - 2) + (2, 2))
+        assert row_bad == (tuple(sorted(row)) in exceptional)
+        assert col_bad == (tuple(sorted(col)) in exceptional)
         bad_rows += row_bad
         bad_cols += col_bad
         if row_bad and col_bad:
             both_bad += 1
             X = {u for u, d in enumerate(row) if d}
             Y = {v for v, d in enumerate(col) if d}
-            assert not (X & Y)
+            assert len(X) == len(Y) == 2 and not (X & Y)
             assert set(chosen) == {(u, v) for u in X for v in Y}
     print(f"n={n}: checked={checked}, bad_rows={bad_rows}, "
           f"bad_cols={bad_cols}, both_bad_K22={both_bad}")
