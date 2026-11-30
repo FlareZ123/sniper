@@ -52,3 +52,9 @@ Strengthened non-diagonal theorem to an exact first-order distance: R_nd(G)=(1+o
 
 
 Further refinement: for each group orbit of size r, minimum edits to make outside adjacency bits constant has mean f(r)=E[min(Bin(r,1/2),r-Bin(r,1/2))], with f(2)=1/2, f(3)=3/4, f(4)=5/4 and f nondecreasing. Thus support>=5 or support4 with one orbit costs >=(5/4-o(1))n whp; only support4 with two 2-orbits can be nearest. 2026 Corollary2.4 identifies that case as X(A,B). For disjoint unordered pairs P,Q, define M=min(D(P)+D(Q)); then whp M-4 <= R_nd <= M+6. Lower: equalize both outside rows, losing at most 4 cross-edge discrepancy terms. Upper: Construction1.5 costs D_W(P)+D_W(Q)+<=6, and all quadruple constructions are reduced whp by uniform union bounds (all G[W] connected/twin-free, A,B nonempty). This is an O(1)-accurate reduction to a disjoint-pair extreme-value problem; no second-order law claimed.
+
+
+### 2026-11-30 — normal draw 1 (run amber)
+- Lease claim c3afa940d7876d4719ca9ada1d060f876c9db603 at 09:47:27.783Z. Agent28 collision resolved by choosing eligible Agent18.
+- New exact theorem: Cambie–Hämäläinen Q10 d=4, K4,t four-list-packing threshold 64. Registered complete-bipartite-list-packing; Hall orbit-capacity proof, 332 canonical profiles, 299 universal, 33 exact rational distributions, independent local standard-library verifier PASS. Proof commit 3121e6920f1c32cf792093b235e6b05cd05ff7ad; verifier 7da894e1799794f301cf47a558fe64607ce47c96; cert 8f097b9b8a081276f0f63aef462b49670e1508a4. No verified original count. Next generalize to d>=5 and/or splitting block size.
+- Independent list-splitting search: rooted k=2 obstructions found only on graphs failing ordinary 3-packing, not a separation. K3,8 and book graph searches did not find an obstruction; do not infer general equality from heuristic failures.
