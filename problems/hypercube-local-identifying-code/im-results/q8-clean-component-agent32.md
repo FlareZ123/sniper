@@ -132,11 +132,11 @@ If y=6, each point lies in at least three triples, and total point incidence is 
 
 The ten weight-three words must be paired among themselves. But their triangles cover 27 pairs with 30 incidences and multiplicity at most two, so exactly three pairs are repeated. Each repeated pair corresponds to exactly one distance-two edge between weight-three words. Their graph has only three edges, too few to match ten vertices. QED.
 
-**Corollary 5.** In Theorem 3's exceptional profile, there is a P3 centered on each parity, and both are clean on both parities.
+**Corollary 5.** In Theorem 3's exceptional profile, there is a P3 centered on each parity, and both are Q-clean.
 
 **Proof.** G(B) is a forest with 18 vertices and nine components. Without a singleton, all nine components would have two vertices, giving the perfect matching excluded by Lemma 4. A singleton component of G(B) corresponds to a nontrivial code component with only one Q-word. By the path-or-square description and absence of K2, this is a P3 centered at that Q-word.
 
-Translate A by the unit word 1. Its holes {1,2} become {0,3}, so the same argument gives a P3 centered on P. All nontrivial components are clean on both parities by Theorem 3. QED.
+Translate A by the unit word 1. Its holes {1,2} become {0,3}, so the same argument gives a P3 centered on P. All nontrivial components are Q-clean because O_P=0. Their P-parts avoid other nontrivial components but may be at distance two from P-isolates. QED.
 
 A search for this profile may therefore normalize a clean P3 centered on either chosen parity and require at least two P3 components. No orientation branch is needed. This is an analytic normalization theorem, not a full exclusion of the profile.
 
@@ -203,9 +203,9 @@ Thus c=1. The full word has every weight-six word as a distance-two neighbor, so
 
 Each weight-six word is already adjacent to the full word and has degree at most two, so e_46<=b. Consequently 1+2b<=h_3<=2. Hence b=0, a=16, and then e_46=0 forces h_3=1. The full word is isolated, and the other hole has weight five, as claimed. QED.
 
-**Corollary 8.** In the exceptional LIC profile of Theorem 3 there are at least four clean P3 components: at least two centered on each parity, with the two centers on each parity forming an antipodal pair.
+**Corollary 8.** In the exceptional LIC profile of Theorem 3 there are at least four Q-clean P3 components: at least two centered on each parity, with the two centers on each parity forming an antipodal pair.
 
-**Proof.** Corollary 5 supplies a singleton in each of G(A),G(B). Lemma 7 supplies its antipodal singleton. A singleton parity part corresponds to a P3 centered on that parity, as in Corollary 5. All nontrivial components are clean on both parities. QED.
+**Proof.** Corollary 5 supplies a singleton in each of G(A),G(B). Lemma 7 supplies its antipodal singleton. A singleton parity part corresponds to a P3 centered on that parity, as in Corollary 5. All nontrivial components are Q-clean; their P-parts may be contaminated by P-isolates. QED.
 
 The rigid form also gives a compact necessary search problem. Normalize one singleton to zero. The two holes are at distance two; since their weights are three and five, their supports are nested. Coordinate permutations therefore normalize them to masks 7 and 31. The selected set is
 
