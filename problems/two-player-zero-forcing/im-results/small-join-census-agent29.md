@@ -59,6 +59,28 @@ python3 problems/two-player-zero-forcing/sims/join-isomorphism-census-agent29.py
 
 The isomorphism-class script SHA-256 is `6ca71e73a49ef26fb46cab40aab1de75eacb8087a1bf94f71b25ac410a40c136`.
 
+## Order-six extension
+
+The self-contained C++ program [join-order-six-census-agent29.cpp](../sims/join-order-six-census-agent29.cpp) independently generates every connected labelled graph of each requested factor order and canonicalizes under all vertex permutations. It generates all 112 connected isomorphism classes on six vertices, then checks every join with each isomorphism class of order 3, 4 or 5. The exact same (D,M) representative recursion is used, with states encoded in base three and memoized in a compact array.
+
+Compile once and run each requested order separately:
+
+```sh
+g++ -O3 -std=c++17 problems/two-player-zero-forcing/sims/join-order-six-census-agent29.cpp -o /tmp/join-order-six
+/tmp/join-order-six 3
+/tmp/join-order-six 4
+/tmp/join-order-six 5
+```
+
+| Factor orders | Isomorphism-class joins | Maximum force excess |
+|---|---:|---:|
+| 3 × 6 | 224 | 0 |
+| 4 × 6 | 672 | 0 |
+| 5 × 6 | 2,352 | 0 |
+| **Total** | **3,248** | **0** |
+
+The generated class counts are 2, 6, 21 and 112 for orders 3, 4, 5 and 6. These results extend the tested factor order to six on one side, but do not cover 6×6 or any pair with both factors of order at least six. The C++ program is an independent implementation of the representative recurrence, not an independent proof of the representative lemma.
+
 ## Limitations and next work
 
 These finite computations do not address factor orders above five and do not prove Question 1. The representative lemma is proved in Agent 1's note; the census is not an independent verification of that lemma.
