@@ -1,12 +1,12 @@
 from collections import Counter, deque
 from itertools import product
 
-# A = C4 x C2 x C7, encoded by 14*c + 7*e + q.
+# A = C4 x E x Q with E=C4 and Q=C7, encoded by 28*c + 7*e + q.
 def idx_a(c, e, q):
-    return (c % 4) * 14 + (e % 2) * 7 + (q % 7)
+    return (c % 4) * 28 + (e % 4) * 7 + (q % 7)
 
 def dec_a(a):
-    return (a // 14, (a // 7) % 2, a % 7)
+    return (a // 28, (a // 7) % 4, a % 7)
 
 def add_a(a, d):
     c, e, q = dec_a(a)
@@ -21,20 +21,24 @@ def alpha_a(a):
     c, e, q = dec_a(a)
     return idx_a(c, e, -q)
 
+def tau_l(l):
+    e, q = divmod(l, 7)
+    return ((-e) % 4) * 7 + q
+
 # H = A semidirect C2, with the nontrivial element acting by inversion.
-# Encode (a, i) by a + 56*i.
+# Encode (a, i) by a + 112*i.
 def mul_h(x, y):
-    i, a = divmod(x, 56)
-    j, d = divmod(y, 56)
-    return add_a(a, d if i == 0 else neg_a(d)) + 56 * ((i + j) % 2)
+    i, a = divmod(x, 112)
+    j, d = divmod(y, 112)
+    return add_a(a, d if i == 0 else neg_a(d)) + 112 * ((i + j) % 2)
 
 def inv_h(x):
-    i, a = divmod(x, 56)
+    i, a = divmod(x, 112)
     return neg_a(a) if i == 0 else x
 
 def sigma_h(x):
-    i, a = divmod(x, 56)
-    return alpha_a(a) + 56 * i
+    i, a = divmod(x, 112)
+    return alpha_a(a) + 112 * i
 
 def refine_bipartite(n, edges, root=0):
     adj = [[] for _ in range(2 * n)]
@@ -55,37 +59,38 @@ def refine_bipartite(n, edges, root=0):
             return new_colors
         colors = new_colors
 
-# Exact Haar seed on L=C2 x C7, encoded by 7*e+q.
+# Exact Haar seed on L=C4 x C7, encoded by 7*e+q.
 S = {0, 1, 2, 7}
-L = range(14)
+L = range(28)
 
 def sub_l(x, y):
-    return (((x // 7) - (y // 7)) % 2) * 7 + ((x % 7 - y % 7) % 7)
+    ex, qx = divmod(x, 7)
+    ey, qy = divmod(y, 7)
+    return ((ex - ey) % 4) * 7 + ((qx - qy) % 7)
 
 l_edges = [(x, y) for x in L for y in L if sub_l(y, x) in S]
-l_colors = refine_bipartite(14, l_edges)
-assert len(set(l_colors)) == 28, "L seed is not exact under rooted refinement"
+l_colors = refine_bipartite(28, l_edges)
+assert len(set(l_colors)) == 56, "L seed is not exact under rooted refinement"
 
-# In A=C4 x L, R={1,2,3}xS, W=({0}xL) union {(1,0)}, F=A\\W.
-R = {
-    idx_a(c, l // 7, l % 7)
-    for c in (1, 2, 3)
-    for l in S
-}
-W = {idx_a(0, e, q) for e, q in product(range(2), range(7))}
+# tau=-alpha_L acts by (e,q) -> (-e,q). Use paired exact layers at C4 coordinates 1 and 3,
+# plus the tau-fixed singleton at coordinate 2.
+R = {idx_a(1, l // 7, l % 7) for l in S}
+R |= {idx_a(3, tau_l(l) // 7, tau_l(l) % 7) for l in S}
+R.add(idx_a(2, 0, 0))
+W = {idx_a(0, e, q) for e, q in product(range(4), range(7))}
 W.add(idx_a(1, 0, 0))
-F = set(range(56)) - W
-T = R | {a + 56 for a in F}
+F = set(range(112)) - W
+T = R | {a + 112 for a in F}
 
 # Verify twisted symmetry and looplessness conditions.
 assert {neg_a(alpha_a(a)) for a in R} == R
 assert {alpha_a(a) for a in F} == F
-D = {mul_h(sigma_h(x), inv_h(x)) for x in range(112)}
+D = {mul_h(sigma_h(x), inv_h(x)) for x in range(224)}
 assert T.isdisjoint(D)
 assert {inv_h(sigma_h(t)) for t in T} == T
 
 # Build the canonical double cover Haar(H,T).
-H = range(112)
+H = range(224)
 edges = []
 for x in H:
     xi = inv_h(x)
@@ -94,14 +99,14 @@ for x in H:
             edges.append((x, y))
 assert len(edges) == len(H) * len(T)
 
-colors = refine_bipartite(112, edges, root=0)
-assert len(set(colors)) == 224, "rooted equitable refinement did not become discrete"
+colors = refine_bipartite(224, edges, root=0)
+assert len(set(colors)) == 448, "rooted equitable refinement did not become discrete"
 
 # Connectedness check for the canonical double cover.
-adj = [[] for _ in range(224)]
+adj = [[] for _ in range(448)]
 for x, y in edges:
-    adj[x].append(112 + y)
-    adj[112 + y].append(x)
+    adj[x].append(224 + y)
+    adj[224 + y].append(x)
 seen = {0}
 queue = deque([0])
 while queue:
@@ -110,12 +115,12 @@ while queue:
         if w not in seen:
             seen.add(w)
             queue.append(w)
-assert len(seen) == 224
+assert len(seen) == 448
 
 print({
-    "H_order": 112,
-    "A_order": 56,
-    "L_order": 14,
+    "H_order": 224,
+    "A_order": 112,
+    "L_order": 28,
     "exact_Haar_seed": sorted(S),
     "R_size": len(R),
     "W_size": len(W),
