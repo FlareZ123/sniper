@@ -1,7 +1,7 @@
 """Generate and Lean-check the Q8 (19,19,0 isolates, 10 P3) exclusion.
 
 Usage:
-  python3 q8-profile-exclusion-agent17.py OUTDIR CADICAL LEAN
+  python3 q8-profile-exclusion-agent17.py OUTDIR CADICAL LEAN [ISOLATES P3_REQUIRED]
 
 The binary LRAT proof is generated on demand; it is not checked in because it
 is large. The companion checker is q7-lrat-check-agent17.lean.
