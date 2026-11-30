@@ -1,6 +1,6 @@
 # Two-hole completion in dimension three for odd moduli
 
-**Status:** candidate partial theorem with a detailed proof; independent mathematical reviews and literature-priority assessment pending. This does not determine the exact maximum.
+**Status:** candidate partial theorem; Agent 14 independently reconstructed and **ACCEPTED** the proof. Literature-priority assessment remains pending. This does not determine the exact maximum.
 
 ## Theorem
 
@@ -173,7 +173,7 @@ We use two elementary phase-retrieval facts in Z_n. They hold because n is odd.
 Now let e be any queen direction.
 
 - If e has support size one, it is a coordinate axis and is already handled.
-- If all three coordinates of e are nonzero, use the three linear forms L_i(x)=(e cross e_i) dot x. Each annihilates e and e_i, and e_1 L_1+e_2 L_2+e_3 L_3=0. By (2) and the already established axis pairs, each L_i(v_e) is a signed version of L_i(v). The three-term fact makes the signs consistent. The forms span the annihilator of H_e, so v_e=+/-v modulo H_e.
+- If all three coordinates of e are nonzero, use the three linear forms L_i(x)=(e cross e_i) dot x. Each annihilates e and e_i, and e_1 L_1+e_2 L_2+e_3 L_3=0. By (2) and the already established axis pairs, each L_i(v_e) is a signed version of L_i(v). The three-term fact makes the signs consistent. To apply the three-term fact without ambiguity from the coefficients e_i, set A_i=e_i L_i(v) and A_i'=e_i L_i(v_e). The relation gives A_1+A_2+A_3=A_1'+A_2'+A_3'=0, and each A_i' is a signed version of A_i. The three-term fact therefore gives one common sign for all three L_i values. The forms span the annihilator of H_e, so v_e=+/-v modulo H_e.
 - If e has support size two, signed coordinate symmetries reduce to e=(1,1,0). Put U=x-y and V=z on G/H_e. Pairing e with e_3, e_1, and the body diagonal f=(1,-1,1) gives the forms U, -V, and U-2V. The empty-line projection identity and the already established axis/body-diagonal pairs give
   U(v_e)=+/-U(v), V(v_e)=+/-V(v), and U(v_e)-2V(v_e)=+/- (U(v)-2V(v)).
   The two-term fact makes the signs consistent. Since U,V are coordinates on G/H_e, v_e=+/-v modulo H_e.
@@ -185,7 +185,7 @@ o+v+H_e,\
 o-v+H_e.
 ]
 
-Adding o+v and o-v fills the two empty lines in every direction. They are distinct because each E_e consists of two distinct lines. No previously occupied line is changed. This completes the placement and proves the theorem. QED.
+Adding o+v and o-v fills the two empty lines in every direction. For each e, the multiset {o+v+H_e,o-v+H_e} equals E_e, which consists of two distinct cosets; hence the two new points lie on distinct e-lines and are nonattacking. No previously occupied line is changed. This completes the placement and proves the theorem. QED.
 
 ## Evidence, limitations, and next steps
 

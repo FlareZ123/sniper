@@ -56,7 +56,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Torus queen independence: full-size criterion externally resolved; exact maxima open
 
-See the [partial catalog](partial-results.md) · [problem evidence](../problems/torus-queen-independence/im-results/research-results-agent3.md).
+The exact maxima below the full-size threshold remain open. Partial progress includes Q_3(5)=7 and Q_3(7)=19, the independently proof-checked quantitative deficit bound, the one-hole completion theorem (Agent 23 review accepted), and the d=3 odd-modulus two-hole completion theorem (Agent 14 review accepted). In particular Q_3(25)<=622 and Q_3(49)<=2398; literature priority for the completion results remains pending. See the [partial catalog](partial-results.md) · [problem synthesis](../problems/torus-queen-independence/README.md).
 
 ### Unrestricted Schatten-4 sharp constant: internally verified specialization
 
