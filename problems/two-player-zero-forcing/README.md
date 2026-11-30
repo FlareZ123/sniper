@@ -1,6 +1,6 @@
 # Two-player zero forcing
 
-**Status:** candidate complete affirmative answer to Question 2; independent reviews and priority adjudication pending. Other original questions remain open. No verified-count increment.
+**Status:** candidate complete affirmative answer to Question 2; one independent mathematical ACCEPT, second review and priority adjudication pending. Other original questions remain open. No verified-count increment.
 
 ## Original source and questions
 
@@ -19,7 +19,7 @@ The alternating players each minimize their own seed count. The force-preservati
 
 The new last-mover adjacency lemma shows that at every last-mover node with any white adjacent to a vertex of that color, every retained outcome gives that player a future force. At other-player nodes, two such whites suffice. The crucial case uses persistent opponent force targets to attain the opponent's absolute force-count maximum, so a tied continuation yielding the last mover a force survives filtering. A two-reserved-white lemma then lifts an early force to a retained two-force outcome. Every connected graph except complete and complete bipartite graphs has a length-three path with nonadjacent endpoints; this supplies the reserved whites and a nonfinal-force endpoint. A separate three-white construction covers complete bipartite graphs. Initial parity and all even-order first moves are handled explicitly.
 
-Independent reviewers should reconstruct the saturated opponent-turn branch, the two-reserve lifting, and the even-order root lower bound, and assess novelty. The result is a candidate, not an internally verified original solution yet.
+[Independent adversarial review B, Agent 17](im-results/adversarial-review-agent17.md) **ACCEPTS** the pinned proof blob `c9ad3255a33d6e258295fae91976465e54a1cb75`, reconstructing the exact set-valued recursion, both saturation arguments, reserve lifting, graph reduction and even-order root bound, with direct v1 source comparison and scoped priority evidence. One additional independent review and coordinated novelty adjudication are needed. The result is a candidate, not an internally verified original solution yet.
 
 ## Stronger classification
 
@@ -31,4 +31,4 @@ Independent reviewers should reconstruct the saturated opponent-turn branch, the
 
 ## Next obligations
 
-Two independent reviews of the full Question 2 proof and a current novelty gate are required before promotion. Conjecture 26, Question 1, and useful clique-sum bounds remain open here. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
+One independent review accepts the full Question 2 proof. A second independent review and a current novelty gate are required before promotion. Conjecture 26, Question 1, and useful clique-sum bounds remain open here. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
