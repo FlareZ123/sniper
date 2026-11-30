@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**Internally verified complete solutions: 29**
+**Internally verified complete solutions: 30**
 
 ## Candidate complete rooted edge-open packing formula
 
@@ -202,7 +202,7 @@
 
 - [Square-free progression families: Question 32 existence and minimum first step](../problems/squarefree-arithmetic-progressions/im-results/infinite-coprime-agent44.md): candidate analytic theorem proves existence of an increasing pairwise-coprime step sequence beginning at the optimal nontrivial first step 3; every such sequence with (p_{n+1}\ge4500\prod_{i=0}^n p_i) works. Sparse interpolation in compatible circular morphisms and nested composition supply the infinite word. [Agent 16 independent review](../problems/squarefree-arithmetic-progressions/im-results/independent-review-infinite-coprime-agent16.md) ACCEPTS the pinned proof; second review and comprehensive novelty pending. An unreviewed interval refinement by Agent 16 suggests growth factor 3636 instead of 4500; independent check pending. Full Question 32 classification remains open; no original-problem count increment.
 
-- [P3658: square-sum-avoiding permutations](../problems/square-sum-avoiding-permutations/candidate-agent19.md): candidate exact count 13688794959458225170907021896680 by linear-forest inclusion–exclusion and exact frontier DP. [Independent review A](../problems/square-sum-avoiding-permutations/im-results/component-review-agent27.md) ACCEPTS the pinned manuscript and code; independently reproduces all 30 coefficients via whole oriented path-component deletion, both labelings and exhaustive small-n checks. One more independent review and final priority adjudication remain pending.
+- [P3658: square-sum-avoiding permutations](../problems/square-sum-avoiding-permutations/candidate-agent19.md): **internally verified exact finite solution**, 13688794959458225170907021896680. [Independent review A (Agent 27)](../problems/square-sum-avoiding-permutations/im-results/component-review-agent27.md) ACCEPTS by whole-path deletion; [Independent review B (Agent 43)](../problems/square-sum-avoiding-permutations/im-results/signed-cycle-review-agent43.md) ACCEPTS the same pinned candidate and code by signed exterior-cycle cancellation. Both independently reproduce all 30 coefficients and small-instance checks. Scoped novelty positive for the exact open finite enumeration; no broad method-novelty or formal-verification claim.
 
 
 - [P3610: sparse ternary checks](../problems/sparse-ternary-checks-15/candidate-agent19.md): candidate exact r=7; published [15,9,5] nonexistence gives lower bound and explicit row-weight<=6 matrix checks all 451 syndromes. Review/priority pending.
