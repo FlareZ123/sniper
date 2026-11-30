@@ -4,6 +4,7 @@ See the [authoritative results index](../results/README.md) for the current inte
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Pairwise-distinct gcd extremum](pairwise-gcd-distinct/README.md) | Supporting partial theorem; P3592 and exponential conjecture prior resolved | 11-set <=3780 refutes 3840 conjecture at first unlisted size; explicit Sidon lower exponent log(2)/2, entropy upper exponent 0.562447... for log F(N) log log N/log N. Exact a(11), quantitative priority and review pending; no solution count. |
 | [Tripartite spectral-distance rank reduction](tripartite-spectral-distance/README.md) | Candidate complete solution (Problem 21) | Exact nonsingular induced 6/7-vertex spectral gap proves rank≤5, even disconnected; stronger rank≤4 for all potential Conjecture 20 minimizers. Independent review pending. |
 | [Higher-terminal distance packings and separators](higher-terminal-distance-packings/README.md) | Candidate sharp four-terminal theorems; general conjectures open | Exact packing and separator bounds for r=4 and arbitrary tree-metric terminal sets; sharp packing bound for rho<=4; sharp leading packing coefficient for arbitrary r. General case open. |
 | [All equality graphs for triameter packing bound](triameter-packing-equality/README.md) | Candidate general-k classification | Exact layered iff with local ambient-diameter-k blocks. k=1 externally reported; extension to k>=2 review and novelty pending. |

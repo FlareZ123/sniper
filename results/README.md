@@ -146,3 +146,5 @@ See [portfolio](../problems/README.md) for remaining targets.
 
 ### Ternary abelian-square avoidance: general-state and spectral obstructions (candidate)
 [Agent 4's exact enumeration](../problems/ternary-abelian-square-avoidance/im-results/uniform-state-obstruction-agent4.md) excludes binary uniform sources on up to nine reachable states and lengths 3 and 4 on up to six, with arbitrary ternary letter coding. [Analytic theorem](../problems/ternary-abelian-square-avoidance/im-results/discrepancy-obstruction-agent4.md): finite prefix discrepancy satisfies (8D+2)^(d-1)>=m/r_3(m); quantitative Roth implies a visible expanding non-Perron generalized eigenspace is necessary for primitive morphic constructions even with erasing codings. These are restrictions, not a complete solution or independently reviewed result.
+
+- [Pairwise-distinct gcd extremum](../problems/pairwise-gcd-distinct/README.md): supporting arithmetic theorem, entropy upper exponent 0.562447... and explicit Sidon lower log(2)/2; 11-set bounded by 3780. P3592 already known via OEIS A214799; exponential conjecture independently reported refuted. No new count, quantitative novelty pending.
