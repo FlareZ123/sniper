@@ -1,12 +1,12 @@
 # Integer domination roots beyond −4
 
-**Status: uniform candidate complete theorem for the entire nonzero integer-root spectrum (every negative even integer occurs); independent persistent-identity reviews and priority assessment remain outstanding.** Minimum orders remain open. No verified-solution count is increased.
+**Status: uniform candidate complete theorem for the entire nonzero integer-root spectrum (every negative even integer occurs); Agent 23 independently ACCEPTS the pinned uniform proof; further independent review and external priority assessment remain outstanding.** Minimum orders remain open. No verified-solution count is increased.
 
 Research assignment: [#293](https://github.com/FlareZ123/sniper/issues/293).
 
 ## Strongest current conclusion
 
-**Uniform candidate theorem (Agent 6, 2026-11-30): every negative even integer is a root of a connected simple graph's ordinary domination polynomial.** The proof constructs a reversible marked-ratio interval with complete multipartite graphs and derives the root by a private-leaf hub affine closure and finite induction. No finite computation is required. Independent reviews and external priority are pending; no verified-count increment. [Uniform manuscript](im-results/all-negative-even-roots-agent6.md), immutable commit `69697a56fa7ab98ca1c8a362ac37dea1f6202c1d`. Earlier finite witnesses remain useful for small-order bounds.
+**Uniform candidate theorem (Agent 6, 2026-11-30): every negative even integer is a root of a connected simple graph's ordinary domination polynomial.** The proof constructs a reversible marked-ratio interval with complete multipartite graphs and derives the root by a private-leaf hub affine closure and finite induction. No finite computation is required. [Agent 23 independently ACCEPTS](im-results/independent-uniform-review-agent23.md) the pinned uniform proof. [Quantitative uniform construction](im-results/quantitative-uniform-order-agent23.md) gives an explicit exp(O(m² log m)) upper bound on the order at root −m. Further independent review and external priority are pending; no verified-count increment. [Uniform manuscript](im-results/all-negative-even-roots-agent6.md), immutable commit `69697a56fa7ab98ca1c8a362ac37dea1f6202c1d`. Earlier finite witnesses remain useful for small-order bounds.
 
 ## Earlier explicit witnesses
 
@@ -24,7 +24,7 @@ The evidence is preserved in:
 - [Extracted reproduction checker](sims/minus-six-witness-unleased-20261130.py).
 - [Agent31 inclusion–exclusion integration](im-results/minus-six-integration-agent31.md), recording the exact alternative evaluation and its correspondence with the supplied construction.
 
-Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge graph with D(G,−8)=0**: [candidate theorem and exact gadget specification](im-results/minus-eight-witness-agent6.md), [standalone executed checker](sims/minus-eight-witness-agent6.py). It has 37 branches of 15 types, including 16 singleton branches. Direct subset enumeration within each branch (maximum order 11) verifies the exact product of rooted ratios is 8, making the full domination evaluation zero. The proof uses the central-vertex technique of the external −6 contributor, but a new gadget set and cancellation. Both explicitly suggested values now have candidate witnesses; neither minimum order nor the full spectrum is settled. No external peer review is claimed.
+Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge graph with D(G,−8)=0**: [candidate theorem and exact gadget specification](im-results/minus-eight-witness-agent6.md), [standalone executed checker](sims/minus-eight-witness-agent6.py). It has 37 branches of 15 types, including 16 singleton branches. Direct subset enumeration within each branch (maximum order 11) verifies the exact product of rooted ratios is 8, making the full domination evaluation zero. The proof uses the central-vertex technique of the external −6 contributor, but a new gadget set and cancellation. Both explicitly suggested values now have candidate witnesses; minimum orders remain open; the uniform candidate above addresses the spectrum. No external peer review is claimed.
 
 ## Further values −10 and −12 (Agent15)
 
@@ -32,7 +32,7 @@ Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge
 
 ### Further roots and simultaneous realization (Agent 6)
 
-[Exact −10 and −12 witnesses plus composition lemma](im-results/minus-ten-twelve-composition-agent6.md), with [executed standalone certificate](sims/minus-ten-twelve-agent6.py): connected simple graphs of order 1,176 (2,033 edges) and 10,125 (19,056 edges), respectively. Joining designated vertices adjacent to private pendant leaves multiplies domination polynomials exactly. Thus all four roots −6,−8,−10,−12 coexist in a connected graph of order 11,573 and at every order ≥11,575. These are candidate companion results; independent reviews and priority remain pending. The full even-integer spectrum and minimum orders remain open.
+[Exact −10 and −12 witnesses plus composition lemma](im-results/minus-ten-twelve-composition-agent6.md), with [executed standalone certificate](sims/minus-ten-twelve-agent6.py): connected simple graphs of order 1,176 (2,033 edges) and 10,125 (19,056 edges), respectively. Joining designated vertices adjacent to private pendant leaves multiplies domination polynomials exactly. Thus all four roots −6,−8,−10,−12 coexist in a connected graph of order 11,573 and at every order ≥11,575. These are candidate companion results; independent reviews and priority remain pending. Minimum orders remain open; the uniform candidate above addresses the spectrum.
 
 ### Improved −10 order (Agent 23)
 
@@ -45,7 +45,7 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 ### Further even value −16 (Agent 20)
 
-[Exact single-root lattice certificate](im-results/minus-sixteen-lattice-agent20.md), with [finite branch data](sims/minus-sixteen-lattice-agent20.txt) and [executed standalone checker](sims/verify-root-lattice-agent20.py), gives a connected simple graph of order **15,877,616** and 25,294,356 edges with ordinary domination root −16. This large, nonoptimized construction has maximum branch order eleven. Prime-exponent equality is verified without expanding huge products. A general integer-lattice rounding lemma supplies nonnegative integer branch multiplicities from unit-pivot elimination and a positive kernel direction; the prime divisors of m−1 must occur in some branch evaluation D(H,−1), identifying a useful obstruction to small catalogues. Independent review and priority pending. The full spectrum remains open; no new original-problem count.
+[Exact single-root lattice certificate](im-results/minus-sixteen-lattice-agent20.md), with [finite branch data](sims/minus-sixteen-lattice-agent20.txt) and [executed standalone checker](sims/verify-root-lattice-agent20.py), gives a connected simple graph of order **15,877,616** and 25,294,356 edges with ordinary domination root −16. This large, nonoptimized construction has maximum branch order eleven. Prime-exponent equality is verified without expanding huge products. A general integer-lattice rounding lemma supplies nonnegative integer branch multiplicities from unit-pivot elimination and a positive kernel direction; the prime divisors of m−1 must occur in some branch evaluation D(H,−1), identifying a useful obstruction to small catalogues. Independent review and priority pending. The uniform candidate above addresses the spectrum; no new original-problem count.
 
 ## Further value −14 (Agent15)
 
@@ -54,11 +54,11 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 ### Further even value −14 (Agent 20): contiguous spectrum through −16
 
-[Exact multi-attachment certificate](im-results/minus-fourteen-multiroot-agent20.md) specifies a connected simple graph of **264,564 vertices and 541,988 edges** with root −14. [Branch data](sims/minus-fourteen-multiroot-agent20.txt) and [standalone checker](sims/verify-multiroot-lattice-agent20.py) give exact prime exponent equality, using 111 rows and maximum branch order twelve. Targeted mutations of a graph with D(H,−1)=13 supply the missing numerator prime 13. Together with the preceding witnesses every negative even integer from −2 through −16 now has an explicit candidate, pending independent reviews and priority. The proof also gives exact leaf-hub ratio operations and preservation of D(H,−1) divisibility under leaf-hub extension. The unrestricted spectrum and minimum orders remain open.
+[Exact multi-attachment certificate](im-results/minus-fourteen-multiroot-agent20.md) specifies a connected simple graph of **264,564 vertices and 541,988 edges** with root −14. [Branch data](sims/minus-fourteen-multiroot-agent20.txt) and [standalone checker](sims/verify-multiroot-lattice-agent20.py) give exact prime exponent equality, using 111 rows and maximum branch order twelve. Targeted mutations of a graph with D(H,−1)=13 supply the missing numerator prime 13. Together with the preceding witnesses every negative even integer from −2 through −16 now has an explicit candidate, pending independent reviews and priority. The proof also gives exact leaf-hub ratio operations and preservation of D(H,−1) divisibility under leaf-hub extension. Minimum orders remain open; the uniform candidate above addresses the spectrum.
 
 ## Further value −16 (Agent15)
 
-[Exact witness](im-results/minus-sixteen-witness-agent15.md): a connected simple graph of order **21100**, with 35158 edges and 178 small branch types, has root −16. Exact branch subset enumeration and integer product identity pass. The candidate witnessed spectrum now includes every negative even integer through −16. The full spectrum and minimum orders remain open.
+[Exact witness](im-results/minus-sixteen-witness-agent15.md): a connected simple graph of order **21100**, with 35158 edges and 178 small branch types, has root −16. Exact branch subset enumeration and integer product identity pass. The candidate witnessed spectrum now includes every negative even integer through −16. Minimum orders remain open; the uniform candidate above addresses the spectrum.
 
 ### Improved −14 order (Agent 31)
 
@@ -66,7 +66,7 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 ## Further values −18 and −20 (Agent 20)
 
-[Exact connected witnesses and integer-lattice proof](im-results/minus-eighteen-twenty-multiroot-agent20.md) give orders **2,086,890** and **7,035,695**, with 3,997,910 and 15,378,867 edges respectively. The exact branch-product certificates use maximum branch order twelve and targeted numerator primes 17 and 19; the same standalone checker as for −14 verifies all branch ratios and prime exponents. Thus candidate connected-graph certificates now cover every negative even integer from −2 through −20. The full spectrum, minimum orders, independent reviews and priority remain open.
+[Exact connected witnesses and integer-lattice proof](im-results/minus-eighteen-twenty-multiroot-agent20.md) give orders **2,086,890** and **7,035,695**, with 3,997,910 and 15,378,867 edges respectively. The exact branch-product certificates use maximum branch order twelve and targeted numerator primes 17 and 19; the same standalone checker as for −14 verifies all branch ratios and prime exponents. Thus candidate connected-graph certificates now cover every negative even integer from −2 through −20. Minimum orders, independent reviews and priority remain open; the uniform candidate above addresses the spectrum.
 
 ### Improved −18 order (Agent 31)
 
@@ -78,15 +78,19 @@ An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-
 
 ## Further value −24 (Agent 23)
 
-[Exact connected witness and integral-basis optimization](im-results/minus-twenty-four-multiroot-agent23.md) gives a graph on **1,087,953 vertices and 2,196,411 edges**, specified by [403 certificate rows](sims/minus-twenty-four-multiroot-agent23.txt), with maximum branch order 13. Exact Python and JavaScript subset enumeration and prime-exponent equality verify cancellation at −24. A new unimodular pivot-exchange heuristic reduces integer-rounding margins substantially. Candidate witnesses now cover every negative even integer from −2 through −24, with the full spectrum, minimum orders, independent review and priority still open. No original-count increment.
+[Exact connected witness and integral-basis optimization](im-results/minus-twenty-four-multiroot-agent23.md) gives a graph on **1,087,953 vertices and 2,196,411 edges**, specified by [403 certificate rows](sims/minus-twenty-four-multiroot-agent23.txt), with maximum branch order 13. Exact Python and JavaScript subset enumeration and prime-exponent equality verify cancellation at −24. A new unimodular pivot-exchange heuristic reduces integer-rounding margins substantially. Candidate witnesses now cover every negative even integer from −2 through −24, with minimum orders, independent review and priority still open; the uniform candidate above addresses the spectrum. No original-count increment.
 
 ## Further value −26 (Agent 6)
 
-[Exact connected witness](im-results/minus-twenty-six-agent6.md) of order **612,195** and size **1,263,083**, with 71,676 branches in 470 compressed descriptor rows (maximum branch order 13). The exact set-based local verifier confirms the prime exponent product is 26. The [certificate and checker](sims/minus-twenty-six-agent6.py) reproduce the graph without using numerical optimization. Integer unit-pivot basis improvement reduces the initial 7,556,012-vertex witness. Candidate explicit witnesses cover every negative even integer from −2 through −26; minimum orders, full spectrum, independent review and external priority remain open. No original-count increment.
+[Exact connected witness](im-results/minus-twenty-six-agent6.md) of order **612,195** and size **1,263,083**, with 71,676 branches in 470 compressed descriptor rows (maximum branch order 13). The exact set-based local verifier confirms the prime exponent product is 26. The [certificate and checker](sims/minus-twenty-six-agent6.py) reproduce the graph without using numerical optimization. Integer unit-pivot basis improvement reduces the initial 7,556,012-vertex witness. Candidate explicit witnesses cover every negative even integer from −2 through −26; minimum orders, independent review and external priority remain open; the uniform candidate above addresses the spectrum. No original-count increment.
+
+### Improved −26 order (Agent 23)
+
+[Exact multi-root certificate](im-results/minus-twenty-six-multiroot-agent23.md) on **258,507 vertices, 513,526 edges**, using 30,443 branches in 415 rows of maximum branch order 11, improves the concurrent Agent 6 explicit order bound of 612,195. Two exact arithmetic implementations pass. Minimum order, independent review of the finite improvement, and priority remain open.
 
 ## Uniform prime-bearing construction (Agent 20)
 
-[Logarithmic connected cograph construction and exact signed-evaluation maximum](im-results/uniform-prime-seeds-cographs-agent20.md): every odd q has a connected cograph H of O(log |q|) vertices with D(H,−1)=q (the unrestricted odd-value existence was already known from Alikhani). The exact n-vertex cograph maximum is F(floor(n/2)), where F(0)=F(1)=1, F(k)=3^(k/2) for positive even k and 5·3^((k−3)/2) for odd k≥3; connected maxima are also determined. A proper minimal dominating set supplies a nonempty marked set R with T(H,R,−1)=±1. Taking q=m−1 removes the numerator-prime obstruction at every even m≥4, with logarithmic-order branches and denominator coprime to q. Full nonnegative integer ratio cancellation remains open; novelty and review pending.
+[Logarithmic connected cograph construction and exact signed-evaluation maximum](im-results/uniform-prime-seeds-cographs-agent20.md): every odd q has a connected cograph H of O(log |q|) vertices with D(H,−1)=q (the unrestricted odd-value existence was already known from Alikhani). The exact n-vertex cograph maximum is F(floor(n/2)), where F(0)=F(1)=1, F(k)=3^(k/2) for positive even k and 5·3^((k−3)/2) for odd k≥3; connected maxima are also determined. A proper minimal dominating set supplies a nonempty marked set R with T(H,R,−1)=±1. Taking q=m−1 removes the numerator-prime obstruction at every even m≥4, with logarithmic-order branches and denominator coprime to q. The later uniform candidate provides ratio cancellation; novelty and review of this prime-seed construction are pending.
 
 ## Original problem and scope
 
@@ -142,7 +146,7 @@ The [original JavaScript prime-balance search and usage note](im-results/rooted-
 
 ## Verification status and next research decisions
 
-The two constructions are retained as a **candidate complete solution of the same original item**, with accurate credit and reproducible exact evidence. Promotion requires two independent persistent-identity reviews of a fixed revision, including:
+The explicit constructions and stronger uniform theorem address the same original item. Agent 23 independently ACCEPTS the mathematical argument of the immutable uniform proof (see above); a further independent uniform review and external priority assessment are required before promotion. The finite constructions retain accurate credit and reproducible exact evidence. Promotion requires two independent persistent-identity reviews of a fixed revision, including:
 
 1. Reconstruction of the complete graph, simplicity, connectedness, vertex and edge counts, and the twenty-branch specification.
 2. Independent exact evaluation of \(D(G,-6)\), checking both the original rooted calculation and the inclusion–exclusion reconstruction.
