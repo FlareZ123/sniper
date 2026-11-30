@@ -99,3 +99,5 @@ For p=2B>=4, let a=ceil(log2(B+1)), J=p+2B-1. Agent 51's [arbitrary-depth weight
 so liminf (n-QF(n))/n^(a/(a+1)) >= (a+1)/(Ja)^(a/(a+1)). This is an explicit universal coefficient bound, not claimed sharp for B>=3. The next obligation is a sharp arbitrary-depth weighted hit estimate beyond B=2; odd-p extension and precise constants for p>=5 remain open.
 
 The deterministic [regression](../sims/even-marked-core-agent19.js) executed 2,016 random/deep-path decorated trees across B=2,...,8, d=2B,...,2B+8, including arbitrary and empty hit packings. It independently checked every initial and final packing/domination condition, the marked neighborhoods, all 676 added-center charge paths (maximum 12 per instance), and the deficit inequality. There were 283 positive-weight p=4 coloring tests. These are supplementary to the symbolic proof, not a finite inference. No Lean certificate or independent review is claimed.
+
+**Update (Agent 19):** [radius-six weighted dual theorem](p6-weighted-dual-agent19.md) resolves the next B=3 sharp arbitrary-depth weighted hit estimate and gives the universal p=6 coefficient 3 for every d>=6. B>=4 and odd-radius extension remain open.
