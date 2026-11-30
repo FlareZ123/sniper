@@ -22,7 +22,7 @@ and the covering argument from Agent 8's proof. If (I_p(r)>t), it supplies a non
 [
 |x|,|y|<X:=\frac{4p}{t}.
 ]
-For a fixed nonzero integer x, put (g=\gcd(x,p)). The congruence (rx\equiv-y\pmod p) has exactly g solutions r when g divides y, and no solutions otherwise. The number of integers y with (|y|<X) divisible by g is at most (2X/g+1). Hence the number of possible residues contributed by this x is at most (2X+g).
+For (t\ge8), (X\le p/2), so a nonzero vector cannot have x=0: otherwise y is a multiple of p with (|y|<p/2), forcing y=0. Thus x is nonzero. For a fixed such integer x, put (g=\gcd(x,p)). The congruence (rx\equiv-y\pmod p) has exactly g solutions r when g divides y, and no solutions otherwise. The number of integers y with (|y|<X) divisible by g is at most (2X/g+1). Hence the number of possible residues contributed by this x is at most (2X+g).
 
 There are at most (2X) nonzero integers x with (|x|<X). Summing the preceding bound gives
 [
