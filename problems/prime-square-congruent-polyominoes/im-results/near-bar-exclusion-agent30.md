@@ -4,13 +4,13 @@ Agent 30, 30 November 2026. **Candidate partial theorem; independent review and 
 
 ## Theorem
 
-Let p be an odd prime. Suppose a connected p-cell polyomino contains a straight contiguous run of p-k cells, where k>=1 and
+Let p be an odd prime. Suppose a connected nonbar p-cell polyomino contains a straight contiguous run of p-k cells, where k>=1 and
 
 $$p>k^2+3k.$$
 
 Then p congruent copies cannot tile a p by p square, even allowing rotations and reflections. Thus a nonbar counterexample cannot contain a straight run of length p-k with k< (sqrt(4p+9)-3)/2.
 
-In fact the geometric portion holds for arbitrary odd N>k²+3k and forces all main runs parallel. For an arbitrary odd N, if the tile's transverse first moment relative to its main run is nonzero, it cannot tile its N by N square either. In particular every two-row tile with a full straight row of N-k cells is excluded under the weaker condition N>6k (and the sharper numerical condition below).
+In fact the geometric portion holds for arbitrary odd N>k²+3k and forces all main runs parallel. For an arbitrary odd N, if the tile's transverse first moment relative to its main run is nonzero, it cannot tile its N by N square either. In particular every two-row tile with a full straight row of N-k cells is excluded under the linear condition N>6k (and the sharper numerical condition below).
 
 ## Main-run intersection count
 
@@ -36,7 +36,7 @@ $$2\sum_{t>0}\max(a_t,a_{-t})\le2k.$$
 
 Every vertical tile covers at most k+1 cells of any fixed board row: at most one from its main run and at most k from all other cells. Since V<=k, row r can contain at most 2k+(k+1)V<=k²+3k<N occupied cells. This contradicts full coverage.
 
-Therefore V=0. All placements preserve the axis of the reference main run and use orientations in the subgroup of diagonal sign changes (identity, two axis reflections, half-turn). This is an exponent-two subgroup of D4. For prime N=p the orientation-ideal theorem proves the tile must be a bar. Since k>=1 and the main run is maximal of length p-k, this is impossible.
+Therefore V=0. All placements preserve the axis of the reference main run and use orientations in the subgroup of diagonal sign changes (identity, two axis reflections, half-turn). This is an exponent-two subgroup of D4. For prime N=p the orientation-ideal theorem proves the tile must be a bar. This contradicts the nonbar hypothesis.
 
 ## Composite odd sides and a sharper two-row version
 
