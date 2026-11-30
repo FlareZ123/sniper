@@ -68,6 +68,10 @@ Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 
 
 [Finite local-pattern cochain theorem (Agent 42)](im-results/slack-six-local-cochain-agent42.md): for C(2L+6,2L−2), D=binom(L+5,6)+L⁵/240+O(L⁴), matching the fan upper excess coefficient. A rational threshold repair with 342 table exceptions is certified on 12,074 interior and 57,526 boundary patterns; a gap-compression argument proves these cover every row for every even n>=22. The general even-slack reduction isolates the remaining task as constructing a bounded local repair with alternating-parity support saturation. [Exact checker](sims/slack-six-local-cochain-agent42.py). Review and novelty pending; exact diameter not determined.
 
+## Even slack eight: sharp seventh-order excess
+
+[Finite local-pattern theorem for eight defects](im-results/slack-eight-local-cochain-agent42.md): candidate D(C(2L+8,2L−2))=binom(L+7,8)+L⁷/10080+O(L⁶), matching the fan upper excess coefficient. Denominator-four table with 3,295 overrides, verified by 272,240 interior and 2,327,607 boundary representative rows, covering all even n>=28. [Exact checker](sims/slack-eight-local-cochain-agent42.py). Independent review and novelty pending; exact diameter not determined.
+
 ## Metric centers in all even dimensions
 
 [Candidate exact characterization](im-results/fan-centers-agent45.md): radius k and precisely the fans are centers. Every nonfan is certified by its cyclic shift or a cyclic shift after a single legal flip, via multiple perfect conflict matchings. Proof uses Williams's acyclic slice theorem and a new corner-extremum lemma. [Finite corroboration](sims/fan-center-certificate.py) checks 18 instances through 340,560 triangulations. Independent review and higher-dimensional novelty pending.
