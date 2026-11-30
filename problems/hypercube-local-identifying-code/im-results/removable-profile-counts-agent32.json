@@ -40,7 +40,7 @@
       "profiles_before": 1706,
       "repair_tuples_before": 12836,
       "profiles_after": 922,
-      "repair_tuples_after": 7736,
+      "repair_tuples_after": 7287,
       "remaining_parities": {
         "61+60": 112,
         "62+59": 167,
@@ -52,5 +52,7 @@
         "68+53": 9
       }
     }
-  ]
+  ],
+  "repair_gap_alpha3": "at most one",
+  "alpha2_tau4": "s=8 with rho=4, or s>=11 with rho=s-4"
 }

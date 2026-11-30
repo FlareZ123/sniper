@@ -52,6 +52,14 @@ def rho_lower(n,s,Omax,alpha,tau):
         # Only an exact C5 permits positive gap; its overlap is >=5*n-10.
         if not(s==5 and tau==3 and Omax>=5*n-10):
             rho=max(rho,tau)
+        # Exact alpha=2,tau=4: two separated tetrahedra or a five-face set.
+        if tau==4:
+            if s!=8 and s<11:
+                return None
+            if s>=11:
+                rho=max(rho,s-4)
+    elif alpha==3:
+        rho=max(rho,tau-1)
     # Universal small-removal theorem: analytic reductions and finite certificates.
     if tau>=5:
         rho=max(rho,4)
@@ -72,6 +80,8 @@ def refine(rows,n,K):
                 for tau_q in range((iq+n-1)//n,cover_q+1):
                     rho_p=rho_lower(n,ip,Q,alpha_p,tau_p)
                     rho_q=rho_lower(n,iq,P,alpha_q,tau_q)
+                    if rho_p is None or rho_q is None:
+                        continue
                     if a+tau_q-rho_p>=K and b+tau_p-rho_q>=K:
                         possible=True
             if possible:
@@ -83,7 +93,7 @@ def refine(rows,n,K):
 expected={
     119:(0,0,0,0),
     120:(242,860,104,342),
-    121:(1706,12836,922,7736),
+    121:(1706,12836,922,7287),
 }
 records=[]
 for k in (119,120,121):
@@ -108,6 +118,8 @@ for k in (119,120,121):
 print(json.dumps({
     'cover_caps':{'1':2,'2':4,'3':6},
     'repair_gap_alpha2':'zero except exact C5',
+    'repair_gap_alpha3':'at most one',
+    'alpha2_tau4':'s=8 with rho=4, or s>=11 with rho=s-4',
     'small_removal_rule':'tau>=5 implies rho>=4',
     'large_ball_rule':'tau>=6 and (J>=7 or (alpha<=3 and J>=6)) imply rho>=5',
     'profiles':records,
