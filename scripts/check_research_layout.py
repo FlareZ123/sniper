@@ -7,6 +7,8 @@ import re
 import subprocess
 import sys
 
+from research_lookup import audit
+
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "| Problem | Status | Current result / next obligation |"
 DIVIDER = re.compile(r"\|(?:\s*:?-{3,}:?\s*\|){3}\s*\Z")
@@ -69,6 +71,11 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
     for directory in sorted(children.get("problems", set()) - seen):
         if f"problems/{directory}" in children:
             warnings.append(f"problems/{directory}: no portfolio row; register or document alias/support status")
+    # Reuse the canonical link parser so working-tree validation catches bad
+    # evidence links as well as the first link of each row. Directory links
+    # and URL-encoded paths are accepted; external links and anchors are not audited.
+    for source, line, target in audit({"problems/README.md": portfolio}, tracked):
+        errors.append(f"{source}:{line}: untracked local link target: {target}")
     return errors, warnings
 
 
