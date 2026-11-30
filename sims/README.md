@@ -22,6 +22,37 @@ version. Each subprocess has a 15-minute limit and runs with Python
 assertions enabled. A failed assertion, missing expected output, nonzero exit
 or timeout fails the run.
 
+## Durable replay reports
+
+The original `reproduce.py` commands remain unchanged. For downloadable,
+machine-readable evidence and a per-check diagnostic log, run the report wrapper
+from the repository root (choose a new output directory):
+
+```sh
+python3 sims/replay_report.py --list
+python3 sims/replay_report.py clebsch --out /tmp/clebsch-replay
+python3 sims/replay_report.py graph-packing --out /tmp/graph-replay --keep-going
+python3 sims/test_replay_report.py
+```
+
+The wrapper uses the original registry, commands, output markers, assertion
+settings and subprocess time limits; it does not introduce a second mathematical
+checker. It records the initial Git revision and tracked working-tree changes,
+Python, scientific package and compiler versions, and selected checks in
+`manifest.json`. Each check has a separate numbered log, status, exit code
+(when available), elapsed time and log SHA-256. The manifest is updated before
+and after each check; an interrupted run may contain `running` and `not-run`
+entries, neither of which is a pass. By default execution stops at the first
+failure. Opt-in `--keep-going` tries later selected checks, but the overall
+command still fails if any selected check did not pass.
+
+The existing manual Actions workflow produces the same report as an artifact
+named `certificate-replay-<run-id>-<attempt>`, including on check failure
+when artifact upload is available. The optional `keep_going` input defaults to
+false. Use a single certificate where possible to avoid unnecessary CI use.
+The manifest is replay evidence, not a hermetic dependency lock or independent
+proof review; a dirty local checkout must be interpreted accordingly.
+
 | Check | Computational scope | Mathematical context |
 |---|---|---|
 | `c10` | Full finite flip-graph enumeration and diameter 21 | [Candidate manuscript](../problems/cyclic-c10-4-flip-diameter/im-results/candidate-proof.md) |

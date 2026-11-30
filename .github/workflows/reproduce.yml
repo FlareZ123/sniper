@@ -36,6 +36,11 @@ on:
           - graph-packing
           - quick
           - all
+      keep_going:
+        description: Continue after a failed check (overall run still fails)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -54,7 +59,18 @@ jobs:
       - name: Reproduce selected certificate
         env:
           CERTIFICATE: ${{ inputs.certificate }}
+          KEEP_GOING: ${{ inputs.keep_going }}
         run: |
           python3 --version
           git rev-parse HEAD
-          python3 -I -u sims/reproduce.py "$CERTIFICATE"
+          args=()
+          if [[ "$KEEP_GOING" == true ]]; then args+=(--keep-going); fi
+          python3 -I -u sims/replay_report.py "$CERTIFICATE" --out "$RUNNER_TEMP/certificate-replay" "${args[@]}"
+      - name: Preserve per-check manifest and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: certificate-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/certificate-replay/
+          if-no-files-found: ignore
+          retention-days: 30
