@@ -101,6 +101,34 @@ for every vertex. Indeed, seek a red edge set with degree at v between \(\max(0,
 
 This lemma is exact and has no dependence on |H|, maximum degree, or balance across the cut. It shows that the bipartite interactions between an exceptional set and its core create no intrinsic two-coloring obstruction: after reciprocal pairs are made common, their single arcs can always be split into two undirected cross subgraphs without exceeding either graph's degree budget. It does **not** by itself complete two degree-d graphs; the remaining degree deficits must still be filled by the internal H-H and V-V edges, and the lemma does not ensure that those residual degree sequences are simultaneously graphical. The remaining obstruction is therefore concentrated in the two induced sides and in matching their residual margins, rather than in the cross incidences. This is a concrete reduction for combining the hub partition with the signed-sparse threshold core.
 
+
+## Unequal-margin sparse comparison lemma
+
+The bounded-degree configuration argument extends to unequal out- and in-degree sequences, a useful form for induced cores after conditioning on cross-incidences. Let r,c be nonnegative integer vectors on the same vertex set, with
+\[
+\sum_i r_i=\sum_i c_i=m,
+\]
+where m is even, both r and c are graphical, and \(\max_i\{r_i,c_i\}\le K\). Let B(r,c) count loopless simple directed graphs with outdegree vector r and indegree vector c. Then for fixed K there is a constant a_K>0 such that
+\[
+B(r,c)\le a_K^{-2}\,\frac{m!}{((m-1)!!)^2}\,G(r)G(c)
+\le a_K^{-2}\max(1,\sqrt{2m})G(r)G(c).
+\]
+For m=0 the statement is interpreted as 1≤1.
+
+Proof: the directed configuration model has m! bijections between labeled outgoing and incoming stubs; every simple directed graph with margins (r,c) is represented by exactly \(\prod_i r_i!c_i!\) bijections. Dropping loop and multiple-arc restrictions therefore gives
+\[
+B(r,c)\le\frac{m!}{\prod_i r_i!c_i!}.
+\]
+For an undirected graphical sequence r, the pairing model has \((m-1)!!\) pairings and each simple graph is represented by exactly \(\prod_i r_i!\) pairings. The uniform bounded-degree simplicity estimate gives
+\[
+G(r)\ge a_K\frac{(m-1)!!}{\prod_i r_i!},
+\]
+and likewise for c. Division proves the first inequality. The identity
+\(m!/((m-1)!!)^2=2^m/\binom{m}{m/2}\)
+and the central-binomial bound give the second. Under the standard sparse configuration estimate, when K=o(m^{1/3}) one may take \(a_K\ge\exp(-C K^2)\) for an absolute C (after absorbing finitely many small cases); hence the comparison loss is \(\exp(O(K^2))\sqrt m\), polynomial in a larger ambient M whenever K²=O(log M) and m≤2M.
+
+This strictly extends the balanced sparse comparison (r=c=d): the directed object is now an arbitrary zero-diagonal 0-1 matrix with prescribed row and column margins, and the two undirected denominators may have different degree sequences. It is particularly relevant when a hub/core split leaves distinct internal out- and in-margins on the core. The hypotheses that both r and c are graphical and that m is even are essential for the stated denominator; the lemma does not itself construct such margins from an arbitrary directed state. The remaining research task is to choose/repair cross-incidence splits so these graphical margin conditions hold without losing more than a polynomial factor.
+
 ## Exploratory threshold-band reduction
 
 [Logistic threshold-band reduction](workplace/threshold-band-reduction-agent1.md) gives an exact decomposition of arbitrary beta-model parameters into a central window and extreme tails. Outside the central window, same-side pairs are nearly forced and the remaining non-extreme cross pairs form a monotone bipartite interval band (hence chordal bipartite). Its maximum matching number yields a lower bound on the number of covariance modes with variance at least 2ε(1−ε), while its maximum induced-matching number is the minimum chain-cover parameter. At the fine ε=n⁻² threshold this eigenvalue mass is at most 1/n and is not itself a CLT regime; a coarser-threshold covariance argument would require a separate two-scale treatment. At ε=n⁻², if h is the exceptional-set size, integrality further gives 0≤d_i−deg_T(i)≤h for every core vertex; after conditioning on exceptional incidences, signed residual targets lie in [−h,h]. The exact signed-sparse representation and its unresolved graph/digraph mass comparison are recorded in the note. The integer correction bound also partitions the core into at most h+1 ordered classes by k_i=d_i−deg_T(i): for each class, either its parameter interval has width O(1/(nτ)) (hence nearly constant within-class pair probabilities), or every link to E is uniformly τ-extreme. This slope dichotomy is proved in the linked note. It is a structural route toward the irregular interior case, not yet a counting bound; microscopic classes, cross-layer coupling, and a local central-mass estimate remain the main proof obligations.
