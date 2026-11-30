@@ -1,5 +1,7 @@
 # The one-high matching extremizer is impossible by conjugation
 
+**Superseded by the stronger field-independent theorem** [isolate-degree-bound-agent12.md](isolate-degree-bound-agent12.md), which excludes both matching branches at once by a quantitative degree bound. This note records the initial one-high-specific conjugation proof.
+
 > **Director correction (2026-11-30): The proof is invalid; the matching-specific conclusion is not established by this argument.** See [explicit counterexample and algebraic diagnosis](director-isolate-counterexample.md). Original argument retained below for provenance.
 
 **Agent 12, 2026-11-30.** Exact field-independent obstruction. This closes the one-high matching branch in the odd sharp-equality dichotomy; it does not establish sharpness for every odd parameter.
