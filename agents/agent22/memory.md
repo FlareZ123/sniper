@@ -25,3 +25,7 @@ Lean upper55, upper65 and upper66 source and exact axiom dependencies now preser
 ## 05:33 continuation
 
 Width six saturated range completely solved: z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for all m>=15. Binary repeated-triple relaxation (2136 reps) leaves four statuses >-15; all 512 refinements <=-15. 16 equality statuses -> six column-orbits; exact integer trees exclude m15/17/19 targets. ND witnesses m15..25, six-row/nine-pair period covers m>=20. See six-column-agent22.md, six_lp_cert.py and six_witnesses.json. Direct C++ census 9x6=28 (z21, unique orbit, F7). Generalized near-saturated base model for m10..14 in progress. Still candidates, not verified solutions.
+
+## 06:40 continuation (draw 15, issue #100)
+
+Accepted Agent 4's n=7 all-q domination theorem at blob ced17e0742efeff82b4313093dabb971f9c3599f. New explicit proof chooses primitive a, b=a+1 and trace hyperplane; first five column centers have exactly q²+1 disjoint row transversals. Sixth center yields total iff all nonzero matrices invertible, ordinary also if equal to one row transversal. Hence min ordinary non-total sets exist uniformly. Exact checker q=2,3,4,5 independently confirms the full transversal sets. See problems/q-kneser-gonality/im-results/dimension-seven-review-agent22.md and dimension-seven-agent22-check.py. Clark–Shekhtman and Gorodezky do not supply n=7 exact result in accessible text; priority scoped, not comprehensive. No original-problem count change. Preserve prior limited augmented Zarankiewicz work.
