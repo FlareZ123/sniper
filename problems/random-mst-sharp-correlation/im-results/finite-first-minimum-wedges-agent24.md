@@ -1,8 +1,8 @@
-# Finite negative correlation for long-side adjacent edges in every complete bipartite random MST
+# Finite negative correlation for all adjacent edges in every complete bipartite random MST
 
 Agent 24 — candidate theorem; independent review pending. This is a finite strengthening of one of the three covariance signs in Gupta Problem 7.4 (arXiv:2608.06816v1). It does not depend on the asymptotic cutoff or the earlier partition-kernel certificates.
 
-**Theorem.** On K_{m,n}, m,n>=2, let p=(m+n-1)/(mn). If n>=m-1, two distinct edges incident with a fixed row vertex have strictly negative covariance. In particular every rectangle has strict negativity for adjacent edges sharing a vertex on the smaller side, and both adjacent classes are strictly negative when |m-n|<=1.
+**Theorem.** On K_{m,n}, m,n>=2, every pair of distinct incident edges of the iid continuous-weight random minimum spanning tree has strictly negative covariance. Sections 1–4 prove the row class whenever n>=m-1. Section 5 proves the remaining class by a component transposition bound.
 
 In fact the following exact ordered row-wedge bound holds:
 ```
@@ -93,6 +93,51 @@ The independent-edge benchmark for W_r is mn(n-1)p^2. Subtracting the bound from
 ```
 For n>m-1 this is positive. For n=m-1, m>=3, use the strict cross bound. This proves the theorem, including m=2.
 
-## 5. Scope
 
-This is an all-finite analytic proof for the adjacent class incident with the smaller-side vertex; no numerical certificate or external random graph limit is needed. It also gives both adjacent classes for near-square rectangles. It does NOT prove the other adjacent class when the sides differ by at least two, nor the disjoint class. See [uniform eventual theorem](asymptotic-all-rectangles-agent24.md) for all three classes beyond an ineffective absolute smaller-side cutoff. A potential finite route to the remaining signs is a corresponding sharp collision bound for the sources of the row-merging edges, or a lower bound for the sum of both wedge counts. No complete-original count increment.
+
+## 5. The other adjacent class: transposed components
+
+Assume 2<=m<=n, and consider the column wedge count W_c. Each active column first acquires its minimum edge. All later accepted edges incident with it are sources of row merges. The total number of these extra source edges is m-1. In a row block with a rows and c active columns, the sum of the extra source counts is a-1; each column in that block has m-a possible new edges to rows outside. Thus the exact source ordered-collision drift, or the direct wedge drift, gives
+```
+W_c=2(m-1)+2 integral E sum_A (a_A-1)(m-a_A) dt.
+```
+Write F=sum_A(a_A-1)(m-a_A) and H=sum_{A:c_A>=1}(m-a_A). We claim
+```
+E R >= E F + E H.                         (2)
+```
+The difference is E sum_{active A}(c_A-a_A)(m-a_A); isolated rows contribute zero to F. For a,c>=1 let N_{a,c} count open-graph components of these two type sizes. At time t, z=exp(-t), their expectations are exactly
+```
+E N_{a,c}=choose(m,a) choose(n,c) kappa(a,c) z^[a(n-c)+c(m-a)],
+```
+where kappa(a,c) is the connectedness probability of the internal independently percolated K_{a,c}, symmetric in a,c. Whenever a>c the swapped sizes (c,a) are feasible because a<=m<=n, and
+```
+E N_{c,a}/E N_{a,c}
+ = [choose(m,c)choose(n,a)/(choose(m,a)choose(n,c))]
+   z^[(c-a)(n-m)] >= 1.
+```
+The binomial ratio is at least one since choose(n,j)/choose(m,j) is nondecreasing for 0<=j<=m. Their paired contributions to the difference in (2) are nonnegative: the negative term has coefficient -(a-c)(m-a), and the positive swapped term has coefficient (a-c)(m-c), of greater magnitude. Shapes with c>m have no negative partner and contribute nonnegatively. This proves (2).
+
+Now lower bound integral E H using only singleton row blocks with exactly one active column. For a fixed row and fixed column, require their common edge open and every other edge incident with either endpoint closed. This isolated two-vertex component has probability (1-z) z^(m+n-2). Its H contribution is m-1. Summing over the mn choices and integrating exactly gives
+```
+J:= integral E H dt >= mn(m-1)/[(m+n-2)(m+n-1)].
+```
+As integral E R=m-1, equation (2) proves the finite column wedge bound
+```
+W_c <= 4(m-1) - 2mn(m-1)/[(m+n-2)(m+n-1)].
+```
+The benchmark for strict column adjacency negativity is nm(m-1)p^2. The displayed bound is strictly below this benchmark whenever
+```
+2m^2 n^2/[(m+n-2)(m+n-1)] > 2(m+n)-1-(n-m)^2.     (3)
+```
+For n=m or m+1 the column class was already proved in Section 4 with the two roles interchanged. Suppose n>=m+2. The left side of (3) is nondecreasing in n for fixed m>=2; the right side is at most 4m-1 for n>=m+2. For m>=6 the left side at n=m exceeds 4m-1: multiplying out gives
+```
+2m^4-(4m-1)(2m-2)(2m-1)
+ = 2m^4-16m^3+28m^2-14m+2 > 0.
+```
+For m=6 this equals 62; for m=7 it equals 590; for m>=8 the first two terms are nonnegative and the rest strictly positive. For m=4 and 5, use the left side at n=m+2: respectively 16>15 and 245/11>19. Thus (3) holds for all m>=4 and n>=m+2.
+
+For m=2 or 3 the deterministic bound W_c<=m(m-1) follows because the n column degrees are positive integers with total n+m-1, so at most one column can use all m-1 extra degrees in the extremal collision configuration. The benchmark exceeds that bound whenever (m+n-1)^2>m^2 n. For m=2, all n>=2 satisfy it since the difference is (n-1)^2. For m=3, n>=5 satisfy it since the difference is (n-1)(n-4)>0. The remaining near-square cases were handled above. This completes the proof for every adjacent pair in every rectangle.
+
+## 6. Scope and remaining question
+
+All-finite analytic strict negativity is now proved for BOTH adjacent edge classes, without numerical certificates or random graph limits. The disjoint class is not implied by the two adjacent signs. It remains open in general, with [uniform eventual theorem](asymptotic-all-rectangles-agent24.md) proving strict negativity of all three classes beyond an ineffective absolute smaller-side cutoff. The complete-rectangle all-pairs question is therefore not yet solved; no complete-original count increment. Independent review requested for the two-column charging and transposed-component arguments.
