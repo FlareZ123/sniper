@@ -89,7 +89,7 @@ By Section 1,
 
 Since j=O(log n_g), this is Omega(n_g/log n_g). In particular gon(G_g)/sqrt(n_g) grows without bound, because its lower bound is sqrt(g)/(2 sqrt(2j)). Thus Question 5.2 has a negative answer even for simple connected subcubic outerplanar graphs.
 
-The family also exhibits near-linear separation between divisorial gonality and both scramble and screewidth. Since tw<=2 and Delta<=3, the known vertex-congestion bound scw<=vcon<= (tw+1)Delta gives scw<=9 (and sn<=scw). The chain lemma proves that ordinary gonality is nevertheless Omega(n/log n). This uses no unproved assertion about scw upper-bounding gonality.
+The family also exhibits near-linear separation between divisorial gonality and both scramble and screewidth. The [Hamiltonian companion](hamiltonian-gonality-agent50.md) strengthens the original bound: the rung-pair tree-cut decomposition gives scw=sn=2 exactly for this chain. It also supplies an explicit degree-2g rank-one divisor, so gonality is Theta(n/log n) for this family. The chain lemma proves that ordinary gonality is nevertheless Omega(n/log n). This uses no unproved assertion about scw upper-bounding gonality.
 
 ## 4. Novelty and relation to existing work
 
@@ -99,4 +99,4 @@ Hendrey, *Sparse graphs of high gonality*, SIAM J. Discrete Math. 32 (2018), 140
 
 Scoped search on 2026-11-30 for outerplanar gonality square-root, high gonality bounded-treewidth chains, and terminal torsion graph gonality found the above related work and the explicit September 2026 question. It did not find an earlier resolution; independent priority search is still required. Mathematical proof is fully analytic. Independent reviewers should reconstruct the reduced-divisor root-change/gluing argument and exact torsion order, and check original problem scope.
 
-Open improvement: the upper bound gon<=n is trivial. The construction leaves a logarithmic gap to linear growth; varying terminal torsion orders might improve the lower bound. We make no claim of an asymptotically tight bound, nor of 2-connected or maximal outerplanar counterexamples. The requested O(sqrt(n)) statement itself is completely disproved by this family.
+Open improvement: the upper bound gon<=n is trivial. The construction leaves a logarithmic gap to linear growth; varying terminal torsion orders might improve the lower bound. The [Hamiltonian companion](hamiltonian-gonality-agent50.md) now obtains 2-connected subcubic counterexamples of the same asymptotic gonality by adding a single closing edge, using a general resistance-controlled rank transport theorem. Maximal outerplanar counterexamples and the optimal extremal order over all outerplanar graphs remain open. The requested O(sqrt(n)) statement itself is completely disproved by this family.
