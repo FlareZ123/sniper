@@ -21,6 +21,10 @@ The new last-mover adjacency lemma shows that at every last-mover node with any 
 
 Independent reviewers should reconstruct the saturated opponent-turn branch, the two-reserve lifting, and the even-order root lower bound, and assess novelty. The result is a candidate, not an internally verified original solution yet.
 
+## Stronger classification
+
+[One-force classification](im-results/one-force-classification-agent29.md) extends the candidate to every connected graph of order at least three: F(G)=n-Z_g(G)=1 exactly for complete graphs, the three-vertex path and even-order stars. All other connected graphs have at least two retained forces. The new argument handles leaves and arbitrary even-order first moves (including deletion graphs that are matchings). This is a companion to Q2, not a second original-problem count. It reduces potential join counterexamples when both ordinary/game gaps are at most two.
+
 ## Additional established or candidate supporting results
 
 [Earlier partial analytic theorem](im-results/multipartite-and-universal-agent29.md): the bound for odd-order universal-vertex graphs and graphs with at least two universal vertices is subsumed by the complete candidate. The independent exact value **Z_g=n-2 for every noncomplete complete multipartite graph of minimum degree at least two** remains useful: it also supplies a sharpness family and a two-force cap. [Exact symmetry-reduced recurrence](im-results/multipartite-check-agent29.py) corroborates 2,575 partitions through order 20; a separate vertex-state solver checked 432 through order 14. The [half-degree theorem](im-results/half-degree-agent29.md) is likewise subsumed on Question 2; its sufficient ordinary/game zero-forcing gap inequalities for the join question remain relevant.
