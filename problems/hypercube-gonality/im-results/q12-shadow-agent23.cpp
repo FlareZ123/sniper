@@ -42,7 +42,7 @@ bool shell_closes(const Face&f,int r){
     return false;
 }
 void first(const Face&f,int r){
-    ++all;Face l0=active_L(f,0);if(excess(l0)>0)return;++active_fit;
+    ++all;Face l0=active_L(f,0);assert(accumulate(l0.begin(),l0.end(),0)>=4*r);if(excess(l0)>0)return;++active_fit;
     if(shell_closes(f,r))return;
     pending.push_back(f);int a=f[1];
     for(int i=2;i<=linkH;i++)if(f[i]){
@@ -141,6 +141,7 @@ void second(const Face& f){
     for(int k=1;k<=3;k++)cout<<' '<<best[k];cout<<'\n';
 }
 }
+#ifndef Q12_SHADOW_LIBRARY
 int main(){
     using namespace newq12;n=12;m=n-1;N=1<<n;d=N/2-1;
     for(int i=0;i<=MAXN;i++)for(int j=0;j<=i;j++)C[i][j]=(j==0||j==i)?1:C[i-1][j-1]+C[i-1][j];
@@ -160,3 +161,4 @@ int main(){
     cout<<"two_fit="<<two_fit<<" two_fail="<<two_fail<<" final_fail="<<final_fail<<'\n';
     assert(all==251075&&active_fit==124574&&pending.size()==52620&&two_fit==10265&&two_fail==1106&&final_fail==153);
 }
+#endif
