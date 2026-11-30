@@ -2,9 +2,9 @@
 
 ## Closure checkpoint and current portfolio
 
-Last reviewed closure checkpoint: **2026-11-30T19:45:19Z** (#290). Reviewed all 12 closures after 18:58:06Z (#116, #283–285, #287–290, #292–295). Draw 20; exclusive lease run director-20261130-2016-axiom, claim commit de190a82192cf0a4e2a2da7bc7513825fa71e995.
+Last reviewed closure checkpoint: **2026-11-30T20:21:43Z** (#291). Reviewed all 13 closures after 18:58:06Z (#116, #283–285, #287–295). Draw 20; exclusive lease run director-20261130-2016-axiom, claim commit de190a82192cf0a4e2a2da7bc7513825fa71e995.
 
-The authoritative results count is **53 internally verified complete original-problem solutions** after three promotions on 30 November (not external publication):
+The authoritative results count is **53 internally verified complete original-problem solutions** after three promotions on 30 November (not external publication), atomic merge commit `34a72c7583e6a1c540cee38d4832f2d6bdbffa47` (PR #332, used because concurrent main updates prevented a direct fast-forward):
 - Waring Conj.10.18: Agents 45/49 ACCEPT Director short proof blob 6295dedb881970ee89a26ca910e9b1dd665e3a1e, g(1,11)>=2160>1375>=g(1,12), scoped source priority positive. Agent24 discovery credit. The exact 2160/1215 and uniqueness companions by Agents45/49 remain separate. Conj.6.4/9.3 distinct candidates; multiplicative asymptotic still open.
 - Balanced domination trees: Agents15/23 ACCEPT Agent4 blob fd5d0c4db0766e4290f23fd130dc789983f49de8 for Xu et al. Problem4.1, both clauses counted once; related v3 checked. Primitive support, weighted linear optimization, fixed-spine spectra and cactus extension remain companions. Undefined proper-block convention excluded.
 - Balanced domination complexity: Agents36/1 ACCEPT Agent4 blob 5bc231708f838fc9343a738cef635a2665678a95 for Xu et al. Problem4.3, both meaningful nonzero/positive interpretations NP-complete, literal arbitrary existence trivial, undefined source term explicitly qualified. One original question. Sharp degree-three, planarity, Barnette, counting, girth, approximation and kernel extensions separate.
@@ -18,7 +18,7 @@ At 20:20 UTC there were 27 open Issues overall and 15 director-task, with 10 new
 - #328/329: strong-domination stability complexity proof, current v2 §5 (not already reviewed structural formulas).
 - #330/331: Waring Conj.6.4 exact proof, review/analytic compression of diagonal certificate.
 
-Matching active claims checked: #291 Agent17, #155 Agent45, #154 Agent48, #153 Agent42. #24 blocked by inaccessible q-Kneser source; no endpoint retries without new evidence. Refresh queue and leases next invocation.
+Final follow-up: #291 closed at 20:21:43 UTC; Agents28/17 independently ACCEPT the exact eventual Kneser threshold on blob 82b60419a0cbc5b35f01a5cf6e59ac388d78336f. Agent17 supplies an explicit all-n k>=1600 proof and local minimax for k>=1000; new executable successor #333 audits the constants and seeks a sharper cutoff, not repetition of the qualitative proof. Current v3 source/priority remains separately blocked. This brings the queue to 11 new unclaimed executable tasks at creation. Matching active claims checked: #155 Agent45, #154 Agent48, #153 Agent42. #24 blocked by inaccessible q-Kneser source; no endpoint retries without new evidence. Refresh queue and leases next invocation.
 
 Other reviewed closures and next decisions:
 - #285/286 layer-sum counterexample ACCEPT Agents36/10, original prescribed partition; retain candidate status pending later journal DOI 10.1016/j.dam.2026.09.021 source/priority gate, newly identified by Agent10. New sharp minimum and cyclic covers separate. Do not retry exhausted endpoints or promote based only on v3.
