@@ -46,3 +46,5 @@ Fifth checkpoint: Bujtás et al. Ann Comb 2026 Problem 2 partial solved by doubl
 - 08:14 UTC: Lean 4.36.0-rc2 kernel certificate for explicit 61-vertex witness: universal lower bound and exact shortest path semantics, only standard axioms. General family and real square-root comparison in manuscript.
 
 - Two-level clustered spiders: exact gamma=1+(b−1)cs, n=1+b+bc(q+s(d−q)), q=floor(p/4), c≥b≥2, p≥4. Disproves conjecture for every fixed p≥4, examples p=d=4 n165 gamma37, p=d=5 n331 gamma61. Only p=3 restricted case remains. 270+2 checks.
+
+- Rooted profile DP discovered a 27-vertex d=p=3 counterexample, generalized analytically to all 3≤p≤d: one hub with s legs length d−1, b hubs length d, star skeleton. Exact gamma=bs+1, n=b+2+(b+1)sd−s. b=s(d+1)−1 gives violation for all s≥2 and fixed radii. 420+10 checks. Source conjecture false at every admissible fixed pair, original count unchanged pending reviews. Leading p=3 density remains open.
