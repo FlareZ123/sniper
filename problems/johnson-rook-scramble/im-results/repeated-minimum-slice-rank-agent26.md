@@ -44,7 +44,7 @@ Fix a slice (H_j) and a vertex (v\in H_j). If (E_j(v)>0), then (E_j-\delta_v) is
 
 Run the ordinary Dhar burning process using only the induced graph (H_j\cong H), starting from (v), with divisor (E_j). Every vertex that burns in this slice process also burns in the full-graph process from (v): the chip count at the vertex is the same, while the full graph can only have additional burned neighbors outside the slice. Thus the slice burn set is contained in the full burn set, and has size at most (t<M). It cannot burn all of (H_j).
 
-Let (U\ne\varnothing) be the vertices of (H_j) left unburned. At termination, each (u\in U) has at least (E_j(u)) chips relative to its number of neighbors outside (U), so (U) is a legal firing set for (E_j-\delta_v) (the stolen chip is at (v\notin U)). Firing (U) therefore makes (E_j-\delta_v) effective. This works for every zero (v), and positive (v) were immediate. Hence (E_j) has rank at least one.
+Let (U\ne\varnothing) be the vertices of (H_j) left unburned. At termination, each (u\in U) has at least as many chips as neighbors outside (U). Thus the nonempty unburnt set witnesses that (E_j) is not (v)-reduced. By the standard Dhar q-reduction criterion, this is equivalent to (E_j-\delta_v) being equivalent to an effective divisor. (Do not claim that firing this final unburnt set once necessarily makes the stolen-chip divisor effective at (v); the usual q-reduction procedure may require successive legal firings.) This works for every zero (v), and positive (v) were immediate. Hence (E_j) has rank at least one.
 
 Its degree is (t=g(H)), so it is a minimum-degree rank-one divisor on (H). This holds for every slice.
 
