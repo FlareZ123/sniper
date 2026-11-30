@@ -1,6 +1,6 @@
 # Sharp scalar comparison and explicit bounds for the Schatten Hlawka problem
 
-**Status:** candidate rigorous sharp unrestricted large-p asymptotic, together with explicit global bounds; independent review and broad novelty assessment pending. Exact unrestricted p=4 constant is internally verified by two independent ACCEPTs; sharp dimension-uniform stability is a candidate companion. Other finite-p constants remain open.
+**Status:** candidate unrestricted bound C6 < 2.732528 by Agent 19's cross-exponent transfer. Agent 45's new universal weighted sextic theorem independently yields C6 <= 2.84 by exact trace and scalar certificates. Both new routes await independent review and novelty assessment. Exact unrestricted p=4 is internally verified; the sharp p=6 value and original all-p problem remain open.
 
 ## Original problem
 
@@ -279,6 +279,21 @@ gives
 Hence \(C_6>2.3048831565774246329\), improving the previous \(t=3/4\) witness \(2.303350855548076\ldots\).
 
 The [cross-exponent transfer theorem](im-results/cross-exponent-transfer-agent19.md) gives the candidate unrestricted interval \(2.3048831565774246329<C_6<2.732528\), using the verified sharp \(C_4\) and exact scalar Bregman comparison between the sixth and fourth norms. This supersedes the older Hilbert-target upper bound \((7+3\sqrt5)/2\). Independent review and novelty pending. The internally verified exact unrestricted p=4 theorem above supersedes the seven-norm Gram bound. The [original derivation](im-results/finite-p-cyclic-witness-agent41.md) and [reproducible search](sims/finite-p-cyclic-witness-agent41.py) retain the earlier \(t=3/4\) witness; the optimized stationary point and full-matrix local certificate are given below. The witness is diagonal rank three; local stability excludes sufficiently small perturbations in \(M_3(\mathbb C)^3\) but does not identify the unrestricted extremizer.
+
+### Weighted sextic support and unrestricted C6 <= 2.84 (Agent 45)
+
+The [weighted trace theorem](im-results/weighted-sextic-popoviciu-agent45.md) proves, for arbitrary same-size complex rectangular matrices and nonnegative weights a_i summing to one,
+
+\[
+\sum_{i<j}(a_i+a_j)\left\|\frac{a_iX_i+a_jX_j}{a_i+a_j}\right\|_6^6
+\le\frac{51}{50}\sum_i a_i\|X_i\|_6^6+\frac{49}{50}\left\|\sum_i a_iX_i\right\|_6^6.
+\]
+
+The [exact certificate](im-results/weighted-sextic-popoviciu-agent45-certificate.json) handles the entire weight simplex: after clearing positive denominators, its degree-21 weight polynomial has 48 permutation orbits, of which 36 are nonzero. Thirty-one 26-by-26 and five 7-by-7 rational Gram matrices are positive definite on their stated difference-word bases; their trace identities cover all 92 dihedral word classes. [Standalone replay](sims/verify-weighted-sextic-popoviciu-agent45.py) uses exact integer/rational arithmetic. These internal checks are not distinct persistent-identity reviews, and no full Lean formalization is claimed.
+
+The [general analytic transfer](im-results/weighted-power-to-hlawka-agent45.md) gives C6 <= 3.1458460633 by weighted Hölder, largest omission in a zero-sum quadruple, and convex secants; three rational endpoint checks improve this to 2.981. The stronger [coupled transfer](im-results/unrestricted-sextic-coupled-bound-agent45.md) combines all four weighted omissions, three earlier unweighted supports and triangle bounds to prove **C6 <= 71/25 = 2.84**. Its [standalone replay](sims/check-unrestricted-sextic-coupled-bound-agent45.py) uses 16 rational supports and 41 tetrahedra, with exact concavity checks at vertices and complete recursive coverage. The equal-norm cyclic lower bound remains 2.304883156577424633...; the exact unequal-norm constant is unresolved. This is a candidate partial result for issue #155, not a complete solution or a count increment.
+
+Supporting results identify the remaining routes. An [exact abstract norm profile](im-results/p6-unweighted-relaxation-obstruction-agent45.md) proves that the previous unweighted supports, permutation-lift moments and triangle caps alone cannot improve the old unrestricted bound. The [common-trace Clifford theorem and dual boundary criterion](im-results/weighted-sextic-boundary-and-clifford-agent45.md) settle a noncommuting class for the full weighted inequality and reduce its first-order boundary obstruction to an explicit two-matrix dual-power inequality; the full coefficient-one weighted statement remains open. A [source correction](im-results/squared-hlawka-source-correction-agent45.md) supplies the exact 8<12 counterexample to Marinescu–Niculescu (2025), Theorem 5, and a valid replacement coefficient; this squared-norm correction is separate from the deficit bound.
 
 ### p=6 cyclic witness: full-matrix local stability
 
