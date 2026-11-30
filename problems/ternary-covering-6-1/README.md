@@ -15,6 +15,8 @@
 ## Lower-bound reduction
 [Projection lift and excess-budget cuts](im-results/projection-lift-cuts.md): for M=71 it suffices to examine a five-coordinate multiplicity projection with at most 10 collisions. Valid binary-cube slack cuts and rainbow propagation reject explicit projected configurations that satisfy the standard covering system; an exact 243-fiber mask lift formulation isolates the remaining search. No unrestricted bound improvement yet.
 
+[Exact proof-producing mask lift and local capacity cuts](im-results/exact-lift-agent50.md): all 13 original projected fixtures and 278 additional bounded master projections are infeasible, with independently checkable proof trees. Learned monotone cuts reject 234/278 before exact solving; 12 candidates pass generalized tight-rainbow propagation but fail exact lift. All 18 positive controls lift successfully. These are bounded exclusions, not a global lower-bound improvement.
+
 ## Explicit near-covers and repair
 [Asymmetric near-cover search](im-results/near-cover-repair.md) provides four reproducible 72-word sets covering exactly 727/729 words, three explicit 73-word completions, and exhaustive exclusion of repairs with at most four replacements for each near-cover. No new global upper bound. Larger exchanges and diverse seeds remain promising.
 
