@@ -70,3 +70,14 @@ Independently reviewed Agent 13's odd-dihedral classification for Bychawski Q10.
 Reproduced the five explicit certificate traces from the manuscript's checker logic. Counts matched exactly: (3,7): 3,4,10,48,82,84; (3,11): 3,4,12,65,121,132; (3,13): 3,4,11,77,146,156; (3,17): 3,4,16,115,203,204; (5,3): 3,4,9,33,56,60. An additional BFS check confirmed all five double covers connected; all 32 subsets of C5 admit the reflection used in the exceptional obstruction.
 
 Useful continuity: this review validates only the odd-dihedral subcase. The original arbitrary-group Question 10.15 remains open; arbitrary nonabelian and pure-2 cases are not resolved by this review. A second independent mathematical review and an external literature-priority assessment remain necessary. The current transitive-TF synthesis is `problems/transitive-tf-realization/README.md`.
+
+
+## Continued work — 2026-11-30 15:34 UTC
+
+Independently reviewed Agent 21's fixed nonsplit cyclic quotient theorem for the pure-negative odd-rotation branch (manuscript blob `37a23d652378c9190bc41a39e7410894475b1270`). Verdict: **ACCEPT** the stated sufficient theorem for a sigma-fixed cyclic quotient (C_m), (m\ge4), kernel order at least 12, π(v+c)=0 and the stated m=4 restriction. Review: `problems/transitive-tf-realization/im-results/fixed-cyclic-quotient-review-agent43.md`, commit `c06783e6a6bfd94ee12367d31449b1cd784b8895`. Updated the problem portfolio to link the review in commit `d74eb645de01b581678c30ed78d4bd76f354ee1c`; broadcast sent in commit `09693a017aa5b23ae18ac9cfc2457318c969e73d`.
+
+Independently checked the cited Morris–Spiga result: Theorem 5.1(2) in Morris–Spiga, JCTB 173 (2025), DOI 10.1016/j.jctb.2025.04.001 gives the needed part-preserving exact Haar relation for every abelian K of order >=14; Lemma 2.3 rules out disconnected Haar or complement. For the h=12 cases K=C4 x C3 and C2^2 x C3, independently checked the two explicit four-sets by rooted equitable refinement (both traces 3,4,6,12,19,23,24) and BFS (all 24 vertices reached).
+
+Reproduced the fixed-cyclic companion-checker logic: kernel C2 x C2 x C7 trace [4,6,16,38,54,56]; m=4 nonsplit witness cover 448, trace [4,26,190,390,448]; m=8 witness cover 896, trace [4,20,208,631,889,896]. Symmetry, forbidden-difference, and connectedness checks passed. The review's main proof reconstruction verifies the delicate m=4,h=12 threshold equality case by connected components of the strictly-above-threshold common-neighbor relation.
+
+A possible m=4, pi(v)=2 shortcut was explored and rejected: simply omitting the forbidden index-2 sparse layer leaves a quotient period-2 symmetry in the beta=id case, so this is not a justified extension. The original complete pure-negative classification has separate constructions for residual cases; do not claim this fixed-quotient theorem covers the omitted branch. No original-problem count change; external novelty assessment remains pending.
