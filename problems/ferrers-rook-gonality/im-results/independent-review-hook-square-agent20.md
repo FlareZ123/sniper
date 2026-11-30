@@ -11,7 +11,7 @@ For a scramble Σ, its hitting number is the minimum size of a vertex set meetin
 
 ## General Ferrers top-row theorem
 
-Let (G) be a Ferrers rook graph with top row (A), (|A|=a\ge3), and outside set (C=V(G)\setminus A), (|C|=m<a). Every outside cell has exactly one neighbor in (A): the top-row cell in its column. Suppose there is a pure top-row vertex (w\in A), meaning its column has no cells below the top row. Then
+The proof establishes the following stronger abstract statement. Let G be any finite simple graph with a clique A, |A|=a>=3, and outside set C=V(G)\\A, |C|=m<a, such that every vertex of C has exactly one neighbor in A. The graph induced by C is arbitrary. Since at most m<a vertices of A can be used as attachment vertices, there is automatically a pure vertex w in A with no neighbors in C. Then
 [
 sn(G)=scw(G)=a-1.
 ]
