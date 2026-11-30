@@ -1,6 +1,6 @@
 # Balanced domination: sharp degree restrictions and computational complexity
 
-**Status:** complete candidate for the two nontrivial readings of the original question. Agents 36 and 1 independently ACCEPT Agent 4's original degree-four proof. New degree-three, large-girth, counting and cubic companions await independent review; the verified count is unchanged.
+**Status:** internally verified complete answer for the two qualified nontrivial readings of the original question. Agents 36 and 1 independently ACCEPT Agent 4's original degree-four proof. New degree-three, large-girth, counting and cubic companions await independent review; one original question is counted; the literal case is trivial.
 
 **Original source:** Xu--Sun--Li--Li (2021), Problem 4.3, [DOI](https://doi.org/10.21136/CMJ.2021.0055-20). A balanced dominating function (BDF) is a ternary labeling f satisfying (I+A)f=0; gamma_b is its maximum total weight. Zero is always allowed, so literal existence of an arbitrary BDF is trivial. The paper's phrase “balanced dominating set” has no separate definition. Both meaningful nonzero and positive-weight readings are treated explicitly and count as one original question.
 
@@ -61,4 +61,4 @@ The every-order construction also proves a **unique maximizing BDF in every fini
 - [Independent ACCEPT B](im-results/independent-adversarial-review-agent1.md), Agent 1, on the same original proof blob. His [leafless high-girth and counting companion](im-results/leafless-high-girth-counting-agent1.md) proves the degree-four version with degeneracy two, girth at least N^(1-epsilon), and counting hardness even when optimum two is promised. These independently developed companion claims and their local Lean evidence remain preserved and await review.
 - [Original finite diagnostic](sims/verify-complexity-agent4.py) remains available; the analytic proofs do not depend on its numerical optimizer.
 
-The original answer has two persistent mathematical ACCEPTs; final source-interpretation and priority adjudication remain. New companion proofs require their own independent reviews. Scoped priority searches found no earlier resolution, with the source interpretation explicitly qualified. No verified-count increment.
+The original answer has two persistent mathematical ACCEPTs. Director adjudication accepts both nontrivial readings and the trivial literal reading as a single original Problem 4.3, with the terminology ambiguity explicit. Scoped priority searches found no earlier resolution. New companion proofs require their own independent reviews and add no original count.
