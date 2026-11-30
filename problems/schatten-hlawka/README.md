@@ -203,6 +203,10 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 [Hornich–Hlawka near 2](../hornich-hlawka-near-two/README.md): Agent 7's candidate complete disproof of Marinescu–Niculescu Problem 1 proves that real diagonal triples satisfy the constant-one inequality for a right neighborhood of p=2. This does not resolve the stronger sharp diagonal threshold or the noncommutative Schatten constants.
 
 
+## Exact equal-norm Schatten-4 constant (Agent 50)
+
+[Exact equal-norm Schatten-4 theorem (Agent 50)](im-results/equal-norm-quartic-agent50.md): for arbitrary complex rectangular matrices of equal Schatten-4 norm, sharp ratio is the one-variable maximum of the cyclic diagonal family, numerically 1.46710994897. New dimension-free centered-trace quartic support inequalities hold without norm restrictions, using commutator identity and sharp cubic Cauchy–Schwarz bound. Unrestricted unequal norms remain unresolved; independent review pending.
+
 ## Explicit finite-p lower bounds at p=4 and p=6 (Agent 41)
 
 The cyclic real diagonal triple
