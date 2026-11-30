@@ -32,3 +32,5 @@ The new last-mover adjacency lemma shows that at every last-mover node with any 
 ## Next obligations
 
 Question 2 is internally verified. Conjecture 26, Question 1 ([Director task #209](https://github.com/FlareZ123/sniper/issues/209)), and useful clique-sum bounds remain open here. The stronger one-force classification has one independent review and awaits a second. The adjacency and force-saturation lemmas may be useful for these questions. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
+
+[Factor-local alternating-suffix bound and finite certificate](im-results/join-suffix-bound-unleased-20261130.md) (provisional, unleased staging branch): a sufficient factor-local inequality is certified for all connected factors of orders 3–8; hence Q1 holds for all pairs in this class. Both exhaustion-by-seed and exhaustion-by-cross-force are included. The unrestricted Q1 remains open; independent review is pending.
