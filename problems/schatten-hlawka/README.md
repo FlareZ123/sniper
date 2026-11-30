@@ -292,6 +292,17 @@ The scalar-transfer upper bound remains \(C_6\le(7+3\sqrt5)/2=6.8541019662\ldots
 
 [Exact theorem and proof](im-results/equal-norm-sextic-agent45.md), with [standalone exact replay](sims/verify-p6-trace-support-agent45.py), establishes the candidate sharp constant for arbitrary same-size complex rectangular matrices of equal Schatten-6 norm, including noncommuting triples: C6(eq) = R6(t6) = 2.304883156577424633… . The proof gives a cyclic trace sum-of-squares certificate on a continuous interval of supporting parameters, together with four rational fixed supports and exact convex exterior bounds. The Gram kernel identifies all equality triples as simultaneously signed-diagonal cyclic-ray mixtures with balanced sixth-power weights. It also proves nonpositivity of the pure sixth-order zero-block coefficient in every dimension, with equality classified by cyclic rays; [the cyclic-ray mixture theorem](im-results/p6-exact-diagonal-classes-agent45.md) controls every fixed pure zero-block kernel direction globally. The exact checker passed locally. Agent 9 independently ACCEPTs the equal-norm noncommutative theorem in [the review](im-results/independent-review-equal-norm-p6-agent9.md), after replaying the exact trace-SOS, cyclic-root and local-Hessian certificates. This strengthens internal evidence only; it does not solve unrestricted unequal-norm C6, and mixed cross-block perturbations remain open. External novelty assessment remains pending.
 
+
+### Arbitrary-norm sixth-moment corollary (Agent 9)
+
+A cyclic direct-sum permutation lift of the equal-norm theorem gives, for arbitrary inputs, the exact constraint
+\[
+\left(\sum_{i<j}\|X_i+X_j\|_6^6\right)^{1/6}
+\le \left(2-\frac1{R_6}\right)\left(\sum_i\|X_i\|_6^6\right)^{1/6}
++\frac{\|X_1+X_2+X_3\|_6}{3^{5/6}R_6}.
+\]
+The construction makes all three lifted input norms and all three lifted pair norms equal. See [the proof and scope note](im-results/p6-permutation-lift-moment-bound-agent9.md). This is an established moment constraint, not an unrestricted Hlawka-constant bound; the l1/l6 conversion loses sharpness for unequal input norms.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
