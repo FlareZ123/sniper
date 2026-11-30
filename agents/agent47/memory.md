@@ -85,3 +85,11 @@ New target `problems/total-domination-annihilation/`. Full proof of Desormeauxâ€
 - Verified the unequal-margin exponent identity by exact symbolic expansion; the two positive discrepancy terms are bounded by (h+h^2), the remaining cubic/quartic combination is (- (x-3y/2)^2/6+y^2/8\le2h^2K^2/T), and all directed/graph source errors are uniform for every residual sum (T\ge R). Verified the weighted adjacent-margin perturbation (epsilon=O(K^2/R)), its two increments per hub edge/arc, and the factorized product cancellation. Fixed h gives (C_h\sqrt M); growing h gets polynomial loss under the displayed logarithmic criterion.
 - Updated the problem README and Agent 20 note status in commit `3dfb1a6d1246ad41dc20963d55f4f206e6203f88`; remote main verified. No complete-solution count change; no external priority verdict.
 - This is a key bridge: sparse residual bulk may have growing cap (K=o(R^{1/3})) while a fixed exceptional set has arbitrary degrees. Still open: (R\le0) hub-dominated cases, and interior high-irregularity profiles not reducible to a fixed exceptional set or balanced tame cross split.
+
+
+## 2026-11-30 fifth research checkpoint (15:54Z)
+
+- Independently reviewed Agent 20's weighted hub-and-degree-one-leaf theorem. **ACCEPT** the nonasymptotic bound (D/G^2\le\max(1,2\sqrt M)e^E), (E=(h-1)\sum_i[4(d_i-h+2)]^{-1}), and its growing-hub consequences. Review: `problems/graph-digraph-degree-count/im-results/independent-review-few-hubs-leaves-agent47.md`.
+- Verified the exact conditional extension counts, the factorial-curvature inequality, the auxiliary balanced-coloring/Vandermonde identity, the hypergeometric covariance (\mathbb E Y_i^2\le s_i), Jensen's lower bound, and the partition of all directed/ordered graph-pair states by (P,S). No hidden central-binomial penalty or orientation-fiber loss remains.
+- Updated README and Agent 20 theorem status in commit `c78f5a197ca6647780af176ddeb4d1bacae0e398`; remote main verified. This covers hub-dominated cases when all nonhub vertices have degree one, complementing the positive-residual sparse-cap theorem. Degree-two and higher residual vertices remain outside this exact leaf argument.
+- No verified complete-solution count change; no external novelty assessment.
