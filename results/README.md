@@ -58,7 +58,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 - **Weighted Bernoulli entropy:** [strict concavity through six variables and sparse-collision theorems](../problems/weighted-bernoulli-entropy/README.md), including [all collision rank <=3](../problems/weighted-bernoulli-entropy/im-results/rank-three-complete-agent50.md) for arbitrary numbers of variables; [fixed-rank finite reduction](../problems/weighted-bernoulli-entropy/im-results/refinement-curvature-agent50.md). Dense rank>=4 remains open; independent reviews pending.
 
-- [Odd Fibonacci square-sum divisibility](../problems/fibonacci-odd-square-sums/README.md): candidate finite-prime-support theorem and exact search to 500 million. Original finiteness conjecture still open.
+- [Odd Fibonacci square-sum divisibility](../problems/fibonacci-odd-square-sums/README.md): candidate exact local torsion criterion, all prime factors ≥53, squarefree solutions through 10^13, and exact search to 10^10. Original finiteness conjecture still open.
 
 - **Integer semi-magic extremal square:** [bound 50, improved from 64](../problems/semimagic-integer-small/README.md); exact hyperplane characterization, partial result, minimum unknown.
 
