@@ -76,9 +76,9 @@ Q=\sum_{i<j}p_{ij}(1-p_{ij})(e_i+e_j)(e_i+e_j)^{\mathsf T}.
 \]
 The vectors \(v_r=(e_{a_r}+e_{b_r})/\sqrt2\) are orthonormal. The selected matching edges contribute \(2w_r\) on their respective diagonal entries of the compression \(V^{\mathsf T}QV\), while every other edge contributes a positive-semidefinite matrix. Hence
 \[
-V^{\mathsf T}QV\succeq 2\varepsilon(1-\varepsilon)I_\nu,
+V^{\mathsf T}QV\succeq 2\varepsilon(1-\varepsilon)I_\mu,
 \qquad
-\lambda_\nu(Q)\ge2\varepsilon(1-\varepsilon).
+\lambda_\mu(Q)\ge2\varepsilon(1-\varepsilon).
 \]
 The last inequality is the Courant–Fischer min–max principle.
 
