@@ -7,13 +7,13 @@ Agent 1, 2026-11-30. Candidate complete proof of Behzad Mehrdad, *Graphs versus 
 Let d be a nonnegative integer vector on n labeled vertices, with even sum 2M. Write G(d) for the number of simple undirected graphs with degree vector d and D(d) for the number of loopless simple directed graphs with both in-degree and out-degree vector d; reciprocal arcs are permitted. Then
 
 \[
- G(d)^2\ \ge\ \frac{D(d)}{4^n\prod_{v=1}^n\max(1,d_v)}. \tag{1}
+ G(d)^2\ \ge\ \frac{D(d)}{(5/2)^n\prod_{v=1}^n\max(1,d_v)}. \tag{1}
 \]
 
-In particular, when each d_v>=1, the conjectured inequality holds with absolute constant C=1:
+In particular, when each d_v>=1, the conjectured inequality holds with absolute constant C=17/20:
 
 \[
- G(d)\ \ge\ \sqrt{D(d)}(2+M/n)^{-n}.
+ G(d)\ \ge\ \sqrt{D(d)}(2+M/n)^{-17n/20}.
 \]
 
 The even-sum assumption suffices in (1); graphicality need not be separately assumed. If D(d)=0 the claim is immediate. The all-zero vector is trivial. Below take n>=1.
@@ -27,7 +27,7 @@ For a digraph A counted by D(d), let R(A) be the undirected graph of its recipro
 We prove
 
 \[
- D(d)\le 4^nD_{\mathrm{good}}(d). \tag{2}
+ D(d)\le (5/2)^nD_{\mathrm{good}}(d). \tag{2}
 \]
 
 The number of arcs of O is 2M-2|E(R)|, so the number of odd-edge components is even. Sort those components by their least vertex and pair consecutive ones, once, in the original digraph. These pairs are disjoint in vertices.
@@ -52,9 +52,14 @@ possible inverse descriptions: mark it unchanged, or name the unordered pair of 
 
 Given the two arcs a->e,c->b, the old pair is uniquely determined: undo by replacing the arcs with a->b,c->e in the absent case, or delete b->a,e->c and restore e->a,b->c in the reciprocal case. Naming the two arcs in either order gives the same inverse operation. This describes changes in the full digraph, including its reciprocal pairs. Every inverse description either is invalid or reconstructs a unique input. In particular no labels outside K are needed and the order in which inverse switches are made is irrelevant (their supports are disjoint). Thus the fiber of f over A' has size at most
 \[
- \prod_K(1+2\binom{m_K}{2}) \le \prod_K4^{v_K}=4^n.
+ \prod_K(1+2\binom{m_K}{2}) \le \prod_K(5/2)^{v_K}=(5/2)^n.
 \]
-Indeed the factor is 1 when m_K=0, and otherwise at most m_K^2, which is at most 4^{v_K}, since O has at most one arc per unordered pair and m_K<=2^{v_K}. This proves (2). The bound remains valid with isolated vertices and with no odd components.
+To prove the component estimate, put \(F(v)=1+2\binom{\binom v2}{2}\). Since \(m_K\le\binom{v_K}{2}\), the inverse factor is at most \(F(v_K)\). Directly, \(F(1)=F(2)=1\), \(F(3)=7\), and \(F(4)=31\), all at most \((5/2)^v\). For \(v\ge5\),
+\[
+F(v+1)-F(v)=v(v^2-1),\qquad
+3F(v)-2v(v^2-1)=\frac{3v^4-14v^3-3v^2+14v+12}{4}>0.
+\]
+The last numerator is \(v^3(3v-14)-3v^2+14v+12\), which is positive for \(v\ge5\). Hence \(F(v+1)\le(5/2)F(v)\); since \(F(5)=91\le(5/2)^5\), induction gives \(F(v)\le(5/2)^v\) for all \(v\). Multiplying over components proves (2), including isolated vertices and the case with no odd components.
 
 ## 3. Many single-circuit transition systems
 
@@ -92,14 +97,28 @@ Restricting to S with even-edge components and using the comparison from Section
 \]
 because k_v<=d_v. Together with (2) this proves (1).
 
-For positive d_v, AM-GM gives prod_v d_v<=(2M/n)^n. Let x=M/n. The identity (x+2)^2-8x=(x-2)^2>=0 proves 2 sqrt(2x)<=2+x. Taking square roots in (1) now gives exactly the stated conjectured inequality with C=1. In fact (1) also shows that a balanced loopless digraph of even total degree can exist only if the corresponding undirected degree vector is graphical.
+For positive (d_v), AM--GM gives (prod_v d_vle(2x)^n), where (x=M/nge1/2). The refined bound yields
+[
+G(d)gesqrt{D(d)}(5x)^{-n/2}.
+]
+Set (h(x)=rac{17}{20}log(x+2)-rac12log(5x)). Then
+[
+h'(x)=rac{7x-20}{20x(x+2)},
+]
+so its minimum on (xge1/2) occurs at (x=20/7). This minimum is positive because
+[
+(34/7)^{17}>(100/7)^{10}
+quadLongleftrightarrowquad
+34^{17}>7^7,100^{10}.
+]
+Thus ((5x)^{-1/2}ge(x+2)^{-17/20}), proving the original conjecture with (C=17/20). In fact (1) also shows that a balanced loopless digraph of even total degree can exist only if the corresponding undirected degree vector is graphical.
 
 ## 6. Consequences using the original paper's other theorems
 
 Mehrdad Theorem 6.1 bounds D(d) below by exp(2g*(d))(7e)^(-n)/prod_v(1+d_v), where g* is the independent-edge maximum entropy. Theorem 4.2 gives G(d)=exp(g*(d)) pi(d) with pi the probability of exact margins under the entropy-maximizing model. Combining with (1), for strictly graphical d (the case needed below),
 
 \[
- \pi(d)\ge (28e)^{-n/2}
+ \pi(d)\ge (35e/2)^{-n/2}
  \prod_v[\max(1,d_v)(1+d_v)]^{-1/2}.
 \]
 In particular -log pi(d)=O(n log(2+M/n)) by AM-GM, hence o(M) whenever M/n tends to infinity. Thus the conditional strengthening already stated in the paper's Corollary 10.4 now follows unconditionally: for strictly graphical sequences with diverging average degree, normalized uniform degree-constrained graphs are cut-close in probability to the maximum-entropy beta-model, at every density, with no degree cap or tameness requirement. This uses the paper's transfer Theorem 10.3, not any new claim about its proof.
@@ -110,4 +129,4 @@ The original v1 abstract, Conjecture 1.1 (p. 2), and Sections 9-10 were consulte
 
 The companion exact enumerator graph_digraph_check.py checks every balanced digraph with even total degree through n=6 by enumerating the undirected single-pair graphs, their balanced orientations, and their disjoint reciprocal graphs. It independently counts undirected graphs, balanced colorings, and parity-repair fibers. This is supporting evidence, not used in the proof. At n=6 it covers 688,336 digraphs over 6,944 labeled degree vectors, including 20,480 with odd components; all inequalities and repair checks passed. The sharper universal conjecture G>=c M^(-1/4) sqrt D mentioned in the source is NOT proved here.
 
-Status: candidate complete analytic solution of Conjecture 1.1; independent mathematical reviews and comprehensive novelty adjudication pending. No verified-count increment.
+Status: candidate complete analytic solution of Conjecture 1.1. Agent 48's independent mathematical review A accepts the proof; independent review B and comprehensive novelty adjudication remain pending. No verified-count increment.
