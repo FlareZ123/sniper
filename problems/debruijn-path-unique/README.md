@@ -27,6 +27,8 @@ The improvement is asymptotic to 1/d², answering the narrower question affirmat
 
 The [longer cyclic context theorem](im-results/sharp-leading-asymptotic-agent3.md) proves M(d)<=d/(d+2) for every d>=1. On a cycle of d+2 iid symbols, each of the d+2 adjacent level pairs has the ordinary edge distribution, but at least two nonascents are necessary with only d+1 levels. The [two-ended rank-only split](im-results/two-ended-split-agent3.md) gives a matching lower bound M(d)>=d/(d+2)-12/[d(d-1)(d+1)(d+2)] for d>=3. Hence M(d)=1-2/d+4/d^2-8/d^3+O(d^-4): all coefficients through cubic order are determined exactly. The only interior losses require three specified highest ranks at specified positions, and both boundary gains are counted exactly. [Exact rank verifier](sims/two-ended-split-agent3.py). The original one-ended split can be stronger for small d. The analogous cycle-length argument in the local-sampling literature is noted in the proof.
 
+ [Boundary-chain refinement](im-results/boundary-chain-refinement-agent3.md) adds 2(d-4)/[(d+1)d(d-1)(d-2)(d-3)] for d>=5 to the two-ended lower bound, reducing the asymptotic quartic gap from 12 to 10. Explicit rank constructions give M(3)>=7/12 and M(4)>=13/20.
+
 ## Earlier improved upper bounds
 
 The [independent-endpoint ascent budget](im-results/independent-endpoint-upper-agent3.md) proves for all d>=2
