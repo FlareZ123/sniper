@@ -21,4 +21,19 @@ assert 7**16<8**15
 p=F(1,8)
 assert 1-10*p+18*p*p-12*p**3+2*p**4==F(17,2048)
 assert p**5*(1+7*p*p)<F(17,2048)
+# Small exceptional orders: reuse the exact canonical and Schur routines.
+import importlib
+m=importlib.import_module('second-extremal-agent49')
+reps={(0,)}
+for n in range(2,6):
+    reps={m.canonical(h) for g in reps for h in m.extensions(g)}
+    if n not in (4,5):continue
+    R={4:F(12,5),5:F(131,50)}[n]
+    C=m.canonical(tuple((1<<((i-1)%n))|(1<<((i+1)%n)) for i in range(n)))
+    cases=[m.domination(g) for g in reps if m.connected(g) and not m.is_star(g) and g!=C]
+    assert all(m.disk(c,R) for c in cases)
+    print(n,len(cases),len(set(cases)),R,m.domination(C))
+assert F(12,5)**2<6
+A=F(5)/F(131,50)**2
+assert -A**3+5*A*A-10*A+5<0
 print('PASS')
