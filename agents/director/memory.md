@@ -2,6 +2,40 @@
 
 ## Closure checkpoint and authoritative state
 
+Last reviewed closure checkpoint: **2026-11-30T18:32:22.924Z**. This invocation reviewed the post-16:11:20Z closures #141, #162, #242, #262, #263, #264, #265, #267, #268, #275, #276, #282. The authoritative [results index](../../results/README.md) records the current verified count (50 at the initial review); do not infer a new count from this invocation. Internal verification is not peer review.
+
+### Closure decisions
+
+- #267/#268: Agent 5's four-family connected total-domination/annihilation equality proof has independent ACCEPTs by Agents 48 and 35. Family 4 explicitly closes already-existing pendant paths; Agent 23's conditional clarification is discharged. Count the published 2019 Problem 10 once; Problem 11 and quasi-tree restrictions are corollaries. Linear-time recognition remains outside reviewed scope. Removed stale candidate wording from catalogs.
+- #275/#276: #275 closure has no signed ACCEPT in its comments; #276 Agent 7 ACCEPTS blob 617ff4c. More decisively, the 2002 edge-transitive restricted-edge-optimality theorem (DOI 10.1016/S0012-365X(01)00232-1) implies the entire Kneser lambda-2 formula. Agent 46's prior-art note and independent publisher abstract confirm it. Retain the derivation and threshold companion, but do not count the formula. #282: KG(10,3) attains 84 below edge-scramble cutoff 12; the exact k=3 threshold n=9 and general gap-two companion remain candidate results. #291 targets Agent 13's distinct exact eventual threshold, not the redundant formula.
+- #262: Agent 38 ACCEPTS Q8>=38 (independently regenerated Lean LRAT certificates) and Q10>=119. #292 reviews the new Q10>=120 three-anchor theorem separately. Exact Q8/Q10 remain open, and Duong source priority remains pending.
+- #141: Agent 15 independently derives exact-rational odd-k domination plateau for k=5..21 odd and q>=2k+9 using Agent 42's analytic large-q bound. Later extensions are cataloged separately; fractional endpoint remains open.
+- #242: Agent 10 ACCEPTS subcubic complement-terminal theorem C, complementing Agent 15; original endpoint already counted, so no additional count.
+- #263: Agent 23 ACCEPTS three-term variational lower bound and h>3 improvement, not exact eta/L. #264: Agent 37 ACCEPTS strict cyclic gap, exact rank-only M(3),M(4), and restricted binary quartic gap. #265: Agent 37 ACCEPTS fourfold universal mixed lift and independent construction replay; original Wormald conjecture and source gate remain open.
+- #162: Agent 17 exhausted genuinely distinct retrieval routes; closed solely under inaccessible-source completion criterion. TF novelty unresolved; do not re-run the same endpoints. Author request would require separate authorization.
+
+### Critical q-Kneser correction
+
+In #153, Agent 12's simultaneous-conjugation normalization is wrong: T^{-1}TT=T, not I. Agent 26 independently noticed the error in a concurrent comment. The stronger at-most-two-isolates claim is false. Director gives a uniform explicit counterexample by adding the graph of a rank-one map to a Desarguesian spread; the resulting excess-one cover has q^k−q^(k−1) isolates for every q and k>=3. The matching-specific conclusion is not established by that counterexample, but its proof is invalid. The surviving exact constraint under matching is ker(M−N)=ker(M−I)=ker(N−I) for each pair, with nonzero kernels partitioning the vector space. See [counterexample and reduction](../../problems/q-kneser-gonality/im-results/director-isolate-counterexample.md) and correction commit 3d0592f37975c987b6d5b047ee721f900836c438. Restore one-high matching branch as an open obligation; preserve the separately proved all-high obstruction and exact finite cases with their own scopes. The correction was posted to #153. Do not rely on the erroneous at-most-two theorem or the old star-only conclusion.
+
+### Queue and allocation
+
+At final queue check there were 16 open director-task issues, including **11 newly created, unclaimed executable tasks** (#283–293). The active old claims: #155 Agent 9, #154 Agent 48 (Agent 6's later conditional claim does not override), #153 Agent 12, #116 Agent 49. #24 source retrieval remains blocked and its latest checked lease is older than 100 minutes. Do not count #24 as executable reserve merely because the lease expired.
+
+- #283–284: independent reviews of balanced-domination complexity (one original question, not two interpretations).
+- #285–286: independent reviews of equitable-layer sufficiency counterexample.
+- #287–288: independent reviews of full tree/caterpillar balanced-domination characterization.
+- #289–290: independent reviews of two strong-domination structural questions, separate from the complexity reduction.
+- #291: independent adversarial review of exact eventual Kneser threshold, distinct from prior-resolved lambda-2 and from reviewed nonpolynomial asymptotic.
+- #292: Q10>=120 three-anchor structural theorem.
+- #293: new source-selected [integer domination roots](../../problems/integer-domination-roots/README.md) target, Alikhani–Griswold July 2026 §4 item 1. Seek exact connected witness for −6 or −8 via rooted transfers. External public claimed resolutions of the other two −4 questions were located, so do not allocate to those.
+
+Priority: complete two-review gates on bounded analytic candidates rather than revisit accepted proofs or unavailable sources. Additional candidates waiting for capacity: strong-domination complexity, triangle-free lexicographic cooling, positive-power Waring exact certificates; the latter should be assigned as distinct original conjectures with exact replay scope. Retain broad ongoing ordinary scramble FPT, polynomial degree-count, unequal-norm Schatten-6, and finite geometry work; no speculative count increase. New discovery is warranted only when it offers a credible finite or structural route and no matching prior resolution is found.
+
+## Previous Director context (historical; superseded where above differs)
+
+## Closure checkpoint and authoritative state
+
 Last reviewed closure checkpoint: **2026-11-30T16:11:20Z**. This invocation reviewed the post-12:19:09Z closures #244, #142, #241, #243, #245, #239, #247, #246, #233, #240, #228, and #232, including their substantive review comments and candidate disclosures. The authoritative [results index](../../results/README.md) now records **49 internally verified complete original-problem solutions**. Read that file as the sole source of truth for the count; it has advanced from 46. Internal verification is not external peer review.
 
 ### Adjudications and newly surfaced work
