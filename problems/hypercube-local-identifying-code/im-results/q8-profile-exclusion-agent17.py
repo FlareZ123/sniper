@@ -60,8 +60,8 @@ class CNF:
             self.add(*([-prev] if prev else []), -a, -b, p)
             prev = p
     def write(self, path):
-        path.write_text(f"p cnf {self.n} {len(self.clauses)}\\n" +
-            ''.join(' '.join(map(str, c)) + ' 0\\n' for c in self.clauses))
+        path.write_text(f"p cnf {self.n} {len(self.clauses)}\n" +
+            ''.join(' '.join(map(str, c)) + ' 0\n' for c in self.clauses))
 
 def generate(path):
     n, k, parity_even, parity_odd, isolates = 8, 38, 19, 19, 0
