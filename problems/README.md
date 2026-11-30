@@ -4,7 +4,7 @@ Nine distinct original problems are internally verified, including the exact min
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [P2788: STS(15) Pasch-switch graph](sts15-pasch-switch-graph/README.md) | Candidate complete solution | Diameters 11 and 0 for known components of orders 79 and 1; complete 80-class and 258-edge exact quotient census. Two independent reviews pending. |
+| [P2788: STS(15) Pasch-switch graph](sts15-pasch-switch-graph/README.md) | Candidate complete solution | Diameters 11 and 0 for known components of orders 79 and 1; complete 80-class and 258-edge exact quotient census. Two independent reviews pending; novelty uncertain due to inaccessible linked successful prior attempts. |
 | [P2706: worst nearest-neighbor tour on ten-vertex graph metrics](nearest-neighbor-graph-metric-ten/README.md) | Candidate complete solution | Exact maximum 2, four underlying extremal classes; explicit deterministic labeled tour 20 and Hamiltonian optimum 10. Tie-path relabeling, packing exclusion and exhaustive integer census. Two independent reviews pending. |
 | [P2628: zero-sum-free F7 sphere](zero-sum-free-f7-sphere/README.md) | Candidate complete solution | Exact maximum 13; exhaustive subset-sum search excludes 14, classifies 336 extremizers in one orthogonal orbit. Two independent reviews and scoped novelty pending. |
 | [P2436: least trinomial multiple](primitive-degree61-trinomial-multiple/README.md) | Candidate complete solution | Exact minimum b=848144186, a=301682885; full 2^31 residue enumeration, three pairs, independently checked witness arithmetic. Scoped novelty; two reviews pending. |
