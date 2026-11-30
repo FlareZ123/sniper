@@ -11,7 +11,7 @@ I_p(r) = min { 0<=i<=p-1 : there is 0<=j<=i
 ```
 Define the arithmetic factor
 ```
-D(p) = sum_{d|p} phi(d)/d = product_{q prime, q|p} (2-1/q).
+D(p) = sum_{d|p} phi(d)/d = product_{q^a || p} (1+a(1-1/q)).
 ```
 Then
 ```
@@ -71,7 +71,7 @@ Cp sum_{t>T} t^(-2) <= Cp/T <= sqrt(Cp).
 ```
 Using T<=sqrt(Cp)+1 proves the stated bound.
 
-The divisor sum factors as D(p)=product_{q|p}(1+phi(q)/q)=product_{q|p}(2-1/q), so D(p)<=2^omega(p)=p^{o(1)}. QED.
+The divisor sum factors multiplicatively as D(p)=product_{q^a || p}(1+a(1-1/q)). Also D(p)<=tau(p)=p^{o(1)}, since each summand phi(d)/d is at most 1. QED.
 
 ## Evidence and scope
 
