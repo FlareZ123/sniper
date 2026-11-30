@@ -4,7 +4,7 @@
 
 ## Candidate structural theorem
 
-- [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): candidate sharp dimension formula floor((n-l+1)^2/4)+l-1 over every field, with matching algebra construction and full equality classification. Strengthens classical Schur bound; P2748 special case is prior art, not an original solution count. Independent review and complete priority comparison pending.
+- [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): sharp bound floor((n-l+1)^2/4)+l-1 and complete equality classification over all fields accepted mathematically by two independent reviewers. Fixed-top bound t(n-l+1-t)+l-1 and equality has one independent accepting review. [Exact finite-field orbit-size formulas](../problems/commuting-nilpotent-index/im-results/normalizer-counts-agent19.md) are new companion candidates. Full prior-art comparison pending, P2748 special case prior art, no original count.
 
 ## Candidate beta-model parameter counterexample
 
