@@ -23,6 +23,8 @@
 
 - [Random graph TF-symmetry edit distance](../problems/random-tf-edit-distance/im-results/support-robustness-agent5.md): candidate proof of Bychawski Conjecture 6.5 and much stronger exact whp minimum edge-edit formulas (including reduced targets), plus second-order threshold n/2−(1+o(1))sqrt(n log n). Support-count and equality-constraint argument with small-support concentration. Independent reviews and full arXiv:2610.30373 novelty comparison pending; expectation corollary not counted separately.
 
+- [M4(F2) companion two-variable PI degree](../problems/m3f2-two-variable-pi/im-results/m4-degree-agent9.md): candidate exact degree 11 via alternating commutator identity and 2047-dimensional evaluation rank; uniform upper bound n(n+1)/2+1 for n>=3. Independent review and Genov–Siderov prior art pending; not counted as a separate originally posed open problem.
+
 ## Significant partial results
 - [C(15,4) diameter bracket 87–88](../problems/cyclic-c10-4-flip-diameter/im-results/c15-cochain-agent6.md): integer cochain certifies distance 87 for a perfectly incidence-balanced pair; general fan theorem bounds diameter by 88. Exact decision, independent review and novelty pending.
 - [Nilpotent commuting graph: exact Jordan-type eccentricities](../problems/nilpotent-commuting-m4/im-results/eccentricity-agent11.md): analytic proof of diameter 4 and radius 3 over every field in dimensions >=4, with exact eccentricity classification in dimension four. P2752 diameter is at high risk of prior art (2006 literature); classification is a candidate theorem pending independent review and novelty assessment.

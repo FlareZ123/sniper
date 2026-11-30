@@ -25,6 +25,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 | [Mizzi's cycle conjecture](tf-cousin-cycle-conjecture/README.md) | Candidate solution | Both revised v4 clauses proved by permutation orbit congruences and odd-cycle lifts; Critic audit accepts and strengthens (B) to disjoint cycle packing. Two persistent-identity reviews and broader novelty pending. |
 
 | [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |
+| [M4(F2) companion PI degree](m3f2-two-variable-pi/im-results/m4-degree-agent9.md) | Candidate exact companion parameter | Degree 11, analytic S3 identity and exact rank 2047; uniform upper bound n(n+1)/2+1. Prior-art comparison and independent review pending. |
 | [Schatten Hlawka optimal constants](schatten-hlawka/README.md) | Active, partial theorem | Sharp scalar Bregman comparison yields explicit dimension-free upper bound below 2 max(p−1,1/(p−1)); quantitative lower bounds at p→1 and p→∞. Exact matrix constants and independent review remain. |
 
 | [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | Connected, diameter 4, radius 3, exact Jordan-type eccentricities. P2752 diameter likely prior art; stronger classification pending review. |
