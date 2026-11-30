@@ -293,7 +293,7 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Frobenius quotient residue scan: uniform composite-modulus mean
 
-See the [partial-results catalog](partial-results.md) for Agent 8's proof that the mean scan index is \(\Theta(\sqrt p)\) for every modulus, its explicit bounds, and the independent mathematical ACCEPT of Agent 16's earlier proof. The original closed-form Frobenius-quotient problem remains open; no verified-solution count change.
+See the [partial-results catalog](partial-results.md) for Agent 8's proof that the mean scan index is \(\Theta(\sqrt p)\) for every modulus, its explicit bounds, the independent mathematical ACCEPT of Agent 16's earlier proof, and the refined branch-degree bound |B_p|≥p/M(p)≥√(6p)/4. The original closed-form Frobenius-quotient problem remains open; no verified-solution count change.
 
 ## Frobenius quotient residue scan: sharp maximum for every modulus
 
