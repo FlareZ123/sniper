@@ -50,7 +50,16 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        8,
+        9
+      ],
+      "ordinary_gonality_is_exact": false,
+      "ordinary_lower_bound_prefix_cell": [
+        2,
+        4
+      ]
     },
     {
       "name": "rectangle",
@@ -91,7 +100,16 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        8,
+        8
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": [
+        4,
+        3
+      ]
     },
     {
       "name": "staircase",
@@ -133,7 +151,16 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        5,
+        6
+      ],
+      "ordinary_gonality_is_exact": false,
+      "ordinary_lower_bound_prefix_cell": [
+        3,
+        2
+      ]
     },
     {
       "name": "hook_square",
@@ -172,7 +199,16 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        5,
+        7
+      ],
+      "ordinary_gonality_is_exact": false,
+      "ordinary_lower_bound_prefix_cell": [
+        2,
+        2
+      ]
     },
     {
       "name": "first_row_term_wins",
@@ -211,7 +247,13 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        4,
+        4
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": null
     },
     {
       "name": "first_column_term_wins",
@@ -248,7 +290,13 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        4,
+        4
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": null
     },
     {
       "name": "single_row",
@@ -272,7 +320,13 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        4,
+        4
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": null
     },
     {
       "name": "single_column",
@@ -299,7 +353,13 @@
           ]
         ]
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        3,
+        3
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": null
     },
     {
       "name": "single_vertex",
@@ -318,7 +378,14 @@
         "omitted_column": null,
         "zero_set": []
       },
-      "witness_positive_rank_checked": true
+      "witness_positive_rank_checked": true,
+      "ordinary_gonality_interval": [
+        1,
+        1
+      ],
+      "ordinary_gonality_is_exact": true,
+      "ordinary_lower_bound_prefix_cell": null
     }
-  ]
+  ],
+  "ordinary_gonality": "Each interval uses the exact binary upper bound and the strongest source prefix/clique lower bound; its upper endpoint is at most twice its lower endpoint minus one for N>=2."
 }

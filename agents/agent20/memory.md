@@ -56,3 +56,9 @@ Agent17 independently ACCEPTED the full arbitrary rectangular-tail theorem at bl
 ## 05:22 UTC: final seven-paper build and durable PDFs
 
 Workflow46358827477 succeeded at source e557de96f543d1abeaf2925b3661ba7ee96cb11b. Seven self-contained PDFs, total37pages, are committed beside their TeX: triameter5, bipartite5, integralmetrics8, Ferrerscounterexample3, rectangulartails4, universalMF6, multipartitestars6. Visual inspection passes; two reference-only spillovers and article abstract pagination fixed. Build metadata and exact PDF hashes are in manuscript-build.json. Rectangular-tail manuscript now acknowledges Agent17 independent acceptance. All broader new theorems retain their actual pending independent-review status.
+
+## 05:25 UTC: two further complete analytic developments
+
+Derived sharp universal comparison mfgon<=2gon-1 (N>=2), with even two-dimensional refinement -2, from a new short half-order corollary gon>=floor(N/2) of the published prefix theorem. Root independently reconstructed source statement and proof. Constant2 is optimal by balanced hook-squares. Formula CLI now returns certified ordinary-gonality intervals in O(rows), exploiting K_lambda_i=(i-1)lambda_i+suffix_i; nine selected existing examples retained identical checked binary divisors and satisfy the certified inequalities. No claim of separate novelty for the half-order corollary; no count.
+
+Completed full minimum linear system for arbitrary H, h>=1, a>=b>=h+3, by c-reduced normalized nonnegative potentials. Every member except D_P has zero potentials on larger arm and H. Smaller-arm total Y allows base D_Q, one R_v for each unattached vertex if a>b, and only two boundary patterns for one possible extra member. Exact count3+(b-1-t)1_(a>b)+epsilon. Internal H edges irrelevant; every H vertex occurs only in D. Root and delegated derivations accept within Agent20; separate persistent review pending. This subsumes h1 counts3/5/6 without enumeration.

@@ -10,6 +10,11 @@ one-based [column, row]. The returned divisor is zero on zero_set and one
 on every other cell. C0 and eligible_arm_terms are null in the complete-
 graph cases where the two-dimensional formula does not apply.
 
+The output also certifies an interval for ordinary gonality. For N>=2,
+the returned binary divisor has degree at most twice ordinary gonality
+minus one; this factor two is asymptotically sharp. The lower endpoint
+uses clique bounds and the published prefix theorem.
+
 The numerical formula uses O(b) arithmetic operations for b input rows.
 Listing the C zero coordinates takes O(b+C) time and O(C) additional space;
 this output cost is unavoidable when coordinates are requested explicitly.
@@ -33,6 +38,19 @@ def multiplicity_free_gonality(row_lengths: Iterable[int]) -> dict[str, Any]:
         raise ValueError("Row lengths must be in nonincreasing order.")
 
     a, b, N = rows[0], len(rows), sum(rows)
+    # In row i, the largest prefix-column bound occurs at x=lambda_i.
+    # Its value is (i-1)*lambda_i + sum_{j>i}lambda_j.
+    prefix = 0
+    ordinary_lower = max(1, a - 1, b - 1)
+    lower_witness = None
+    for i, width in enumerate(rows, start=1):
+        prefix += width
+        row_bound = prefix - i
+        column_bound = (i - 1) * width + N - prefix
+        candidate = min(row_bound, column_bound)
+        if candidate > ordinary_lower:
+            ordinary_lower = candidate
+            lower_witness = [width, i]
     if a == 1 or b == 1:
         singleton = N == 1
         return {
@@ -47,6 +65,9 @@ def multiplicity_free_gonality(row_lengths: Iterable[int]) -> dict[str, Any]:
             "eligible_arm_terms": None,
             "C": 0 if singleton else 1,
             "mfgon": 1 if singleton else N - 1,
+            "ordinary_gonality_interval": [ordinary_lower, ordinary_lower],
+            "ordinary_gonality_is_exact": True,
+            "ordinary_lower_bound_prefix_cell": lower_witness,
             "optimal_divisor": {
                 "construction": (
                     "one_chip_on_the_single_vertex" if singleton
@@ -110,6 +131,9 @@ def multiplicity_free_gonality(row_lengths: Iterable[int]) -> dict[str, Any]:
         },
         "C": C,
         "mfgon": N - C,
+        "ordinary_gonality_interval": [ordinary_lower, N - C],
+        "ordinary_gonality_is_exact": ordinary_lower == N - C,
+        "ordinary_lower_bound_prefix_cell": lower_witness,
         "optimal_divisor": {
             "construction": construction,
             "omitted_row": omitted_row,
