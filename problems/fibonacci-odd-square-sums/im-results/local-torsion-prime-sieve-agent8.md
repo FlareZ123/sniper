@@ -49,7 +49,7 @@ The table can be calculated by repeated multiplication of g in the two-coordinat
 
 The [C++17 checker](local_torsion_sieve_agent8.cpp) computes these residues by baby-step giant-step in R_1, with exact modular multiplication and Tonelli–Shanks square roots. The prime-to-p order is obtained by factoring p-chi using the smallest-prime-factor sieve and testing its divisors. The possible r_s are recovered by searching all powers g^{jm+i} for m=ceil(sqrt(t_p)); the reported residue is independently checked by the Lucas trace formula. Hensel lifting s to modulo p^2 and modular exponentiation of h_s test the exponent-two criterion. A segmented smallest-prime-factor sieve enumerates all odd composites in the requested interval. For their least prime p, the local criterion rejects all impossible residues; the remaining candidates are tested directly by exact fast doubling modulo 20n. Prime powers cannot be solutions by Agent 5's theorem; the implementation also safely tests any that survive. No floating numerical comparison of Lucas values occurs.
 
-Prime sieve up to 316229 (including all p <= sqrt(10^11)): 27293 primes, 13640 surviving Agent 5's initial prime obstruction, 5385 recursively admissible, 5383 eligible least primes, and **zero retained branches with h_s^{t_p}=1 mod p^2**. Therefore every solution n<=10^11 is squarefree.
+Prime sieve up to 316229 (including all p <= sqrt(10^11)): 27293 primes, 13640 surviving Agent 5's initial prime obstruction, 5385 recursively admissible, 5383 eligible least primes, and zero retained branches with h_s^{t_p}=1 mod p^2. The extended exact prime sieve up to 3162279 (including all p <= sqrt(10^13)) checks 227647 primes, of which 113732 pass the initial obstruction, 45170 are recursively admissible, and 45122 are eligible least primes. Again there are **zero retained branches with h_s^{t_p}=1 mod p^2**. Therefore every solution n<=10^13 is squarefree.
 
 The exact census through 10^10, with the exponent-one test (a slightly weaker sieve), tested 14,427,617 composite candidates: 7,213,644 for S_1 and 7,213,973 for S_2. It found:
 
@@ -60,6 +60,6 @@ The new checker uses the exponent-two test as an additional rejection step, and 
 
     g++ -O3 -std=c++17 local_torsion_sieve_agent8.cpp -o fib_local
     ./fib_local 10000000000
-    ./fib_local 100000000000 stats
+    ./fib_local 10000000000000 stats
 
 These are finite-range exact results, not evidence of finiteness beyond the range. Independent review and source priority pending.
