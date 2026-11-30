@@ -22,6 +22,10 @@ The evidence is preserved in:
 
 Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge graph with D(G,−8)=0**: [candidate theorem and exact gadget specification](im-results/minus-eight-witness-agent6.md), [standalone executed checker](sims/minus-eight-witness-agent6.py). It has 37 branches of 15 types, including 16 singleton branches. Direct subset enumeration within each branch (maximum order 11) verifies the exact product of rooted ratios is 8, making the full domination evaluation zero. The proof uses the central-vertex technique of the external −6 contributor, but a new gadget set and cancellation. Both explicitly suggested values now have candidate witnesses; neither minimum order nor the full spectrum is settled. No external peer review is claimed.
 
+## Further values −10 and −12 (Agent15)
+
+[Exact witness theorem and certificates](im-results/minus-ten-twelve-witness-agent15.md): connected simple graphs of orders **519** and **3899**, with 922 and 6580 edges, have ordinary domination roots −10 and −12 respectively. The exact branch-product cancellations were checked by independent Python and JavaScript implementations. The same note gives an unbounded connected family for each of −6, −8, −10, −12 by attaching neutral rooted K2 branches. Thus all negative even integers through −12 have explicit witnesses, with independent persistent-identity review and novelty assessment pending. This extends the same research question, not the original-problem count.
+
 ## Original problem and scope
 
 For a finite simple graph,
