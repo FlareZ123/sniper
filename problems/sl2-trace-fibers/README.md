@@ -52,7 +52,7 @@ It checks that the 32 canonical representatives from the theorem hit exactly all
 
 ## Characteristic-two companion
 
-[Full even-characteristic theorem](im-results/characteristic-two-agent15.md): zero trace fiber has q^m(1+P_m) conjugacy classes; all others singleton, sharp length-four cutoff for m>=2, exact orbit/profile counts. Together with the main odd-characteristic theorem this classifies all finite fields. Independent review pending; no additional original-problem count.
+[Full even-characteristic theorem](im-results/characteristic-two-agent15.md): zero trace fiber has q^m(1+P_m) conjugacy classes; all others singleton, sharp length-four cutoff for m>=2, exact orbit/profile counts. Together with the main odd-characteristic theorem this classifies all finite fields. [Agent 47 independent review A](im-results/characteristic-two-review-agent47.md) accepts the proof; [direct PGL2 census](sims/characteristic-two-census-agent47.py) independently reproduces F2 (m=1..4) and F4 (m=1..3), including the complete zero-fiber representatives. A second independent review remains pending; no additional original-problem count.
 
 ## Independent reviews and all-matrix companion
 
