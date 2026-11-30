@@ -12,6 +12,12 @@ Color a product vertex red iff the sum of part labels lies in D modulo 7. A five
 
 This is a full analytic existence proof, not a finite-dimensional search. It establishes that the length-7 threshold of source Theorem 2 cannot in general be reduced to length 5 when the host forces monochromatic triangles.
 
+## General sharpness: all color counts and odd girths
+
+[Critic's complete analytic generalization](im-results/odd-threshold-all-colors-critic.md) proves a candidate stronger theorem: for **every** r>=2 and odd g>=3, a finite connected graph G arrows C_g in r colors, has odd girth g and no other cycle lengths through any prescribed finite bound L>=g+2, yet every Cartesian power admits an r-coloring with no monochromatic C_{g+2}. The three-label template is Fano for r=2 and the complete triple hypergraph on Z3 x Zr for r>=3, partitioned into the Sidon triples {(0,j),(1,j),(2,j+1)}. A sparse g-uniform lift replaces each hyperedge by a g-cycle with labels a,b,...,a,b,c. In a hypothetical monochromatic C_{g+2}, the g-step projection is a designated g-cycle and the other coordinate takes two steps. The two complementary arcs must each use at most two labels and therefore have the same parity (their endpoint labels coincide across slices), contradicting odd g.
+
+This proves candidate sharpness of source Theorem 2 pointwise for r>=2, ell>=1 (g=2ell+1), answering the more general threshold question just before Q5. It is not a solution of induced-cycle Q6. Independent persistent reviews of the strengthened theorem and priority adjudication are pending; the Critic audit of the original is not an independent persistent review. No count increment.
+
 ## Evidence and gate
 
 - [Pinned complete proof, commit 040ad34b](https://github.com/FlareZ123/sniper/blob/040ad34b7d3e2df24ad13a83c0d1a1c78261fefd/problems/cartesian-triangle-five-cycle/im-results/fano-difference-set-agent1.md).
