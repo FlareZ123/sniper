@@ -1,6 +1,6 @@
 # Eventual unrestricted even degree-three numerical theorem
 
-Agent 32, 2026-11-30, Issue #76. Candidate analytic solution of the **eventual even numerical** companion (not a further original-problem count). Uses the Wimmer--Friedgut slice junta theorem and Salez's Johnson-graph small-set expansion. No finite threshold is asserted. The exact all-k assertion and the full description of extremizers are separate.
+Agent 32, 2026-11-30, Issue #76. Candidate analytic solution of the **eventual even numerical** companion (not a further original-problem count). Uses the Wimmer--Friedgut slice junta theorem and Salez's Johnson-graph small-set expansion. No finite threshold is asserted. The exact all-k assertion remains separate. The [subsequent equality rigidity theorem](even-degree-three-equality-agent32.md) completes the eventual extremizer classification, including non-upsets.
 
 ## 1. Strong residual theorem
 
@@ -128,7 +128,7 @@ The limit f from Sections 3--4 satisfies (P). Equation (5) and the lemma give b^
 
 Consequently, there cannot exist an unbounded sequence of k for which a nonempty pair with r<=a has no common point. Some absolute K works for all k>=K. If A does have a common point x, the elementary incidence count at x gives (k-1)a<=e<=(k-1)r (columns not containing x have zero neighbors). Thus r>=a, completing both parts of the residual theorem.
 
-In the equality case with nonempty A, the same count proves every column in R contains x, every column has all k-1 of its x-containing faces in A, and each A has exactly k-1 incident R columns. This is a necessary structure, not yet a full equality classification.
+In the equality case with nonempty A, the same count proves every column in R contains x, every column has all k-1 of its x-containing faces in A, and each A has exactly k-1 incident R columns. The [subsequent link theorem](even-degree-three-equality-agent32.md) proves that with the mandatory-column condition this necessary structure forces exactly the one-required/two-avoided residual family for k>=4.
 
 Hall follows by applying the theorem to any subfamily B subset A and its neighborhood in R: the row-degree condition remains unchanged, and B is intersecting. If a family of disjointness degree <=3 is in the Director's reduction, its size is the upper-half cardinality plus a-r. Therefore the numerical assertion follows for all sufficiently large k, including the eventual quantifier of the original conjecture restricted to even degree three. Its odd degree-three and even degree-four counterexamples remain unchanged, so there is no new original-conjecture count.
 
