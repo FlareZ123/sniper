@@ -57,6 +57,7 @@ A = sp.cancel(sum(probability for mask, probability in final if mask & 1))
 B = sp.cancel(sum(probability for mask, probability in final if mask & 2))
 J = sp.cancel(sum(probability for mask, probability in final if mask == 3))
 R = sp.cancel(J / (A * B))
+assert sp.cancel(sum(probability for _, probability in final) - 1) == 0
 
 P13 = (
     8*x**13 + 764*x**12 + 33470*x**11 + 891117*x**10
