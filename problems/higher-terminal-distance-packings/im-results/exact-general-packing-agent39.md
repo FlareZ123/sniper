@@ -307,3 +307,83 @@ As in Section 8.3, even r has a matching edge of floor weight M, and odd r>=5 ha
 For pairs involving a,b this is already equality by the complementary identities. The line sum is at most M floor(r^2/4), whereas the actual floor sum equals that number. All individual upper bounds must thus be equalities. Section 8.3's gap identity now gives exactly the balanced endpoint / free median classification for r>=4. The r=2 case is immediate. For r=3, F=2M and the pair bound q<=M imply all three triangle inequalities, since each edge is at most half the perimeter. The same integer tripod representation follows. Repeated labels cause no issue because their floor distance is zero; the sampling and cut arguments are on label indices.
 
 For the original unrounded distance equality the realizations and common residue k in Section 8.4 still apply unchanged. This unrestricted floor equality theorem strictly strengthens Section 8, and makes its common-residue assumption unnecessary for equality; that section is retained as a distinct shorter proof for the tied-residue case. The new prefix-suffix lemma is fully analytic. [Standalone Lean formalization](prefix-suffix-packing-agent39.lean), commit `eef3b8715c97263d735ea996e596082e0b605a2d`, checked locally using Lean 4.36.0-rc2: `prefix_suffix_bound`, `prefix_suffix_relaxed`, `prefix_suffix_metric`, and `diametral_line_cap` all print only propext, Classical.choice, Quot.sound. Exact checked blob `6e25314da67e70adc82ebfd97fc3efc2b6887856` matches the remote file. This proves the prefix/suffix union of separated sample lists and numerical cap, including the case y>j (empty suffix). The five-label cut-support and final equality classification arguments remain analytic, not yet formalized. Independent review and literature priority checks of Sections 8–10 remain pending.
+
+
+## 11. Unrestricted quantitative diameter stability
+
+**Candidate strengthening, Agent 39.** For arbitrary terminal residues and repeated labels, put h=floor(r/2), delta=M floor(r²/4)-F, and c=M-max q_uv. For r>=4,
+
+    h c <= delta                         (r even),
+    h c <= 2 delta                       (r odd).
+
+If r is odd and all pairwise terminal residues agree, Section 9's stronger h c<=delta still applies. No sharpness is claimed for the odd unrestricted constant 2. In particular the five-label bound improves to c<=delta (as opposed to c<=delta/2 with equal residues). This proof is analytic, including the half-integral endpoint case.
+
+### 11.1. Five labels: cycle reduction
+
+Let r=5, and use the nonnegative cut weights from Sections 8–9, with W=M+3delta/2 and Q_uv=q_uv+delta for distinct labels. For a root a, Section 2 gives a tree J on the other four labels with ell_a,J(q)<=M. Adding delta to the ten off-diagonal entries adds 4delta to the root-depth sum and delta/2 to each of the three Gromov terms, so
+
+    ell_a,J(Q)-W <= delta.
+
+As in Section 10.2, this nonnegative loss is a sum over cuts of their weights times (number of components of the side not containing a, minus one). Write I_ab for the total weight not crossing the balanced cut {a,b}; then
+
+    q_ab = W-I_ab-delta = M+delta/2-I_ab,
+    M-q_ab = I_ab-delta/2.
+
+If J is a star with center b, its loss is twice w_ab plus the three weights between the leaves. In particular I_ab<=delta, giving c<=delta/2. If J is a path, its zero-loss edges form a five-cycle (the path plus the two edges from a to the path ends). Its loss equals the sum K of the five chord weights, so K<=delta.
+
+Number this cycle modulo 5 and put e_i=w_{i,i+1}, f_i=w_{i,i+2}, K=sum f_i. The noncrossing weight of the chord pair {i+2,i+4} is
+
+    I_i=e_i+K-f_i-f_{i-1}.
+
+Choose a cyclic rotation with I_0=min_i I_i, and write I=I_0, U=f_1+f_2+f_3. Thus e_0=I-U and every e_i>=I-K+f_i+f_{i-1}.
+
+### 11.2. Two prefix-suffix caps and the integral endpoint
+
+Suppose for contradiction that c>delta. Since both are integers, every I_i>=3delta/2+1, in particular I-K>=delta/2+1. Use the base pair a=2,b=4. Its floor distance j satisfies M-j=I-delta/2.
+
+At root 2 compare terminals 1 and 3. Direct expansion of the cut representation gives
+
+    q_13-|q_21-q_23| = 2 min(e_0+e_2+f_4, e_1+e_3+f_3)-delta.
+
+Section 10.1 bounds the left side by 2(I-delta/2)+2eta, where eta=0 if both compared terminals have q_2v+q_4v>=j, and eta=1 otherwise. (The sufficient hypothesis need only hold at greatest floor depth, so using both is safe.) Hence
+
+    min(e_0+e_2+f_4,e_1+e_3+f_3) <= I+eta.
+
+Using the lower bounds on e_i above, the two expressions minus I are at least I-K+f_4-f_3 and I-K+f_3-f_4, respectively. Consequently
+
+    |f_4-f_3| >= I-K-eta.                                (14)
+
+At root 4 compare terminals 0 and 3. The analogous identity is
+
+    q_03-|q_40-q_43| = 2 min(e_0+e_3+f_0, e_4+e_2+f_1)-delta.
+
+The prefix-suffix cap and the same lower bounds give
+
+    |f_0-f_1| >= I-K-eta',                               (15)
+
+with eta' in {0,1}, defined by the sufficient complement condition for terminals 0 and 3.
+
+Adding (14) and (15), the sum of absolute differences is at most K-f_2. Therefore
+
+    2(I-K) <= K-f_2+eta+eta' <= K+2,
+    I <= 3K/2+1 <= 3delta/2+1.
+
+By the assumed lower bound on I, equality must hold throughout. In particular K=delta, f_2=0, eta=eta'=1, I=3delta/2+1, and each absolute difference is at least delta/2. Also equality in the bound by K-f_2 implies min(f_4,f_3)=min(f_0,f_1)=0.
+
+For the base {2,4}, the complement excess q_2v+q_4v-j equals 2(e_0+f_1+f_2)-delta for v=1, 2(e_0+f_2+f_3)-delta for v=0, and 2U-delta for v=3. Since e_0>=I-K>delta/2, the first two are positive. Thus eta=eta'=1 forces 2U-delta<0. The weak floor triangle inequality gives 2U-delta>=-1. All weights are half-integers and delta is integral, so U=(delta-1)/2. Hence f_1+f_3=(delta-1)/2, and f_0+f_4=(delta+1)/2. The absolute difference inequalities and the zero minimum conditions force f_1=f_3=0: if f_1>0, then f_0=0 and |f_0-f_1|<=U<delta/2, a contradiction, and likewise for f_3. Therefore delta=1, f_0=f_4=1/2, all other f_i=0, and I=5/2, e_0=2.
+
+In this remaining case e_1,e_4>=2 and e_2,e_3>=3/2. The first minimum inequality has right side I+eta=7/2, but its first expression e_0+e_2+f_4 is at least 4. Thus e_1+e_3<=7/2, forcing e_1=2,e_3=3/2. The second minimum inequality similarly forces e_4=2,e_2=3/2. We obtain W=sum e_i+K=10, so M=W-3delta/2=17/2, contradicting integrality of M.
+
+This excludes c>delta and proves the unrestricted five-label stability c<=delta. The argument includes delta=0, although Section 10 already supplies a simpler proof in that case.
+
+### 11.3. All terminal counts and line approximation
+
+The nonnegative matching deficit decomposition in Section 9.3 gives h c<=delta for even r. For odd r>=5 choose the five-label subset consisting of two matched pairs and the unmatched label with deficit at most 2delta/h, as there. The five-label bound c<=delta then implies h c<=2delta.
+
+Taking a maximum-floor pair a,b and x_v=q_av, Section 10.1 now yields for arbitrary residues the uniform approximation
+
+    |x_u-x_v|-1 <= q_uv <= |x_u-x_v|+2c+2,
+
+with c bounded as above. If the floor matrix is a pseudometric, both additive rounding losses disappear (the lower bound is exact and the upper error is 2c). This is an analytic uniform bound, independent of graph size, packing number, and scale L.
+
+The new theorem does not assert that the stronger common-residue odd constant is valid without that assumption, and does not change the original-problem verified count. Independent review is pending.
