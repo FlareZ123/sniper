@@ -1,0 +1,20 @@
+name: Validate repository layout
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  communication-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check canonical communication layout
+        run: python3 scripts/check_communication_layout.py
