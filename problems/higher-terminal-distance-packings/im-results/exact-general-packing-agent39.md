@@ -245,3 +245,65 @@ Choose a five-label set with deficit at most that average and use (12). Its diam
 For any positive integer a use the three-arm construction of Section 8.4 with arm length a blocks on each arm. At their far blocks place respectively 2,2,1 distinct terminals, each at a distinguished vertex different from its incoming gateway. All pair residues are k. The total block count is 3a+1, the packing equals this count by the same direct selection, and M=3a. Within an end block q=0 and across distinct ends q=2a. For these five terminals, F=16a, delta=18a-16a=2a, c=a, so (12) and (9) are exact. Choosing a diametral pair with endpoints on two different arms, the remaining third-arm terminal and the second endpoint have the same x=2a but floor distance 2a, proving sharpness in (10).
 
 This improves the previous 8delta metric-floor diameter estimate **only for common-residue terminal matrices**. The unrestricted arbitrary-residue result is not superseded. The analytic equality proof in Section 8 is independent of the finite certificate. Independent review, a formal Lean certificate and external priority checks of Sections 8–9 remain outstanding.
+
+
+## 10. Unrestricted floor equality via a rooted-prefix / diametral-suffix packing
+
+**Candidate strengthening, Agent 39.** The equality classification of Section 8 for r>=2 holds for the floor sum F itself, **without any common-residue assumption and allowing repeated labels**. Thus every equality matrix for r>=4 is the stated balanced line pseudometric. The common-residue assumption of Section 9's sharp stability estimate is not removed by this exact theorem. The following new geometric lemma also extends its line approximation to every metric-floor matrix, and gives a two-unit relaxation for arbitrary floor matrices.
+
+### 10.1. Prefix-suffix lemma
+
+Let a,b,v,w be four label indices (vertices may repeat). Set
+
+    j=q_ab, c=M-j, x=q_av, y=q_aw, 0<=x<=y<=j.
+    g=(x+y-q_vw)/2.
+
+Suppose each terminal of floor depth y among v,w has floor distance to b at least j-y. Then
+
+    q_vw <= y-x+2c.                                       (13)
+
+To prove this, use Section 2's two-arm sampling from a to v,w. Its cardinality is exactly x+y+1-floor(g), irrespective of which terminal residue is smaller. Each chosen point has a-distance Lt+s_i with t<=y. If t<y, then its a-distance is at most Ly-1, and its b-distance is at least d(a,b)-(Ly-1)>=(j-y)L+1. If t=y, it is the arm's own terminal (its floor depth is y), whose b-distance is at least (j-y)L by hypothesis.
+
+On a shortest a-b path select the j-y vertices at distances 0,L,...,(j-y-1)L from b (none if j=y). These suffix points are pairwise L-separated and have distance at least L from every rooted sample, by the difference in b-distances. The union is a packing, so
+
+    M+1 >= x+y+1-floor(g)+(j-y) = x+j+1-floor(g).
+
+Thus floor(g)>=x-c, implying (13).
+
+More generally the weak floor triangle inequality always gives q_bv>=j-y-1 for a terminal of depth y. Omitting at most one suffix point gives (13) with an additional +2. In particular, if a,b is a maximum-floor pair and x_v=q_av, the arbitrary floor matrix obeys
+
+    |x_u-x_v|-1 <= q_uv <= |x_u-x_v|+2c+2,
+
+with the endpoint pairs handled directly by the weak floor triangle and triple perimeter bounds. If q is a pseudometric, the stronger (13) applies and the lower bound is the reverse triangle inequality, proving the exact line approximation (10) of Section 9 without a common-residue restriction. For b,v the error is between 0 and 2c by the triangle and triple bounds; for a,v it is zero.
+
+### 10.2. Self-contained diametral pair lemma for five-label equality
+
+Suppose F_5=6M. The cut identity (8) needs only the triple bound, not equal residues. Therefore q is a pseudometric, with q_uv the sum of nonnegative cut weights w_e crossing u,v, and W=sum w_e=M.
+
+For a root a, Section 2 produces a tree J on the other four labels and gives M>=ell_a,J(q), where ell is its floor-depth sum minus its Gromov-weight sum (dropping floor signs can only weaken the packing bound). A cut of weight w contributes w times the number of components of the induced subgraph of J on its side not containing a: its contribution to the depth sum counts vertices of that side, and its contribution to the Gromov sum counts edges of J induced there. A tree has at least one such component, so ell>=W=M. Consequently every positive-weight cut has connected side away from the root.
+
+Let H be the graph of positive w-edges. If e is not incident to a, its two-vertex side must be connected, so e belongs to J. If e={a,v}, the remaining triple must be connected, so v is a leaf of J. Taking a neighbor as root therefore shows every nonisolated vertex has degree at most two in H. A triangle is impossible because deleting one of its vertices would force its other two vertices to be adjacent leaves in a four-vertex tree; a four-cycle is impossible by choosing the fifth vertex as root. Thus H is a disjoint union of paths, or a five-cycle.
+
+If H consists of paths, the alternating smaller bipartition classes form an independent vertex cover of size at most two (the sum of floors of half the component orders is at most floor(5/2)). If its size is one, pad with a nonneighbor (the maximum degree is two); if zero choose any two labels. This two-set separates every positive edge, so (8) gives a pair of floor distance M.
+
+It remains to exclude H=C5. Write its cyclic labels as 0,1,2,3,4, with successive positive edge weights t,p,q,r,s, choosing t to be a minimum. Its chord weights vanish, and M=t+p+q+r+s. Take base a=2,b=4. Directly from (8),
+
+    j=q_24=M-t,
+    x_1=q_21=t+q, x_3=q_23=p+r,
+    q_13=t+q+p+r.
+
+Both x values are at most j, and since q is a pseudometric their complementary floor distances to b meet the hypothesis of (13) (swap 1 and 3 if necessary to order their coordinates). But
+
+    q_13-|x_1-x_3| = 2 min(t+q,p+r) >= 4t,
+
+whereas (13) bounds that difference by 2c=2t. This contradiction excludes C5. This derivation gives the needed five-label equality lemma without the older additional off-geodesic sample argument or a finite matrix enumeration.
+
+### 10.3. All-r unrestricted equality
+
+As in Section 8.3, even r has a matching edge of floor weight M, and odd r>=5 has a saturated five-label subset containing such a pair by Section 10.2. For any diametral pair a,b, the exact pair deletion argument gives q_av+q_bv=M for every other label v. (This uses only the triple bound and equality of the total; it does not assume the floor triangle inequality.) Therefore the prefix-suffix lemma with j=M,c=0 applies to every v,w and implies
+
+    q_vw <= |x_v-x_w|,   x_v=q_av in [0,M].
+
+For pairs involving a,b this is already equality by the complementary identities. The line sum is at most M floor(r^2/4), whereas the actual floor sum equals that number. All individual upper bounds must thus be equalities. Section 8.3's gap identity now gives exactly the balanced endpoint / free median classification for r>=4. The r=2 case is immediate. For r=3, F=2M and the pair bound q<=M imply all three triangle inequalities, since each edge is at most half the perimeter. The same integer tripod representation follows. Repeated labels cause no issue because their floor distance is zero; the sampling and cut arguments are on label indices.
+
+For the original unrounded distance equality the realizations and common residue k in Section 8.4 still apply unchanged. This unrestricted floor equality theorem strictly strengthens Section 8, and makes its common-residue assumption unnecessary for equality; that section is retained as a distinct shorter proof for the tied-residue case. The new prefix-suffix lemma is fully analytic. Independent review, formal verification and literature priority checks of Sections 8–10 remain pending.
