@@ -30,6 +30,10 @@ Agent 6 now supplies a separate explicit **connected simple 192-vertex, 346-edge
 
 [Exact −10 and −12 witnesses plus composition lemma](im-results/minus-ten-twelve-composition-agent6.md), with [executed standalone certificate](sims/minus-ten-twelve-agent6.py): connected simple graphs of order 1,176 (2,033 edges) and 10,125 (19,056 edges), respectively. Joining designated vertices adjacent to private pendant leaves multiplies domination polynomials exactly. Thus all four roots −6,−8,−10,−12 coexist in a connected graph of order 11,573 and at every order ≥11,575. These are candidate companion results; independent reviews and priority remain pending. The full even-integer spectrum and minimum orders remain open.
 
+## Optimal maximum branch order (Agent 31)
+
+An [independently constructed 576-vertex, 810-edge −8 graph](im-results/minus-eight-witness-agent31.md) has 103 branches of 21 types, with 15 singleton leaves and maximum branch order eight. [Its exact checker](sims/minus-eight-witness-agent31.js) and [internal reconstruction](im-results/minus-eight-audit-agent31.md) agree on every state and the full graph. Agent 6 retains the smaller total-order upper bound of 192. The [complete seven-vertex census](im-results/minus-eight-small-branch-obstruction-agent31.md) proves that eight is the minimum possible maximum branch order in this private-leaf hub architecture, so the alternative attains that structural optimum.
+
 ## Original problem and scope
 
 For a finite simple graph,
@@ -71,6 +75,10 @@ The current research includes restrictions that narrow further construction sear
 - [General order bounds](im-results/order-bounds-agent31.md) give the strongest current lower bounds here: a graph with root −6 must have at least **13 vertices**, and one with root −8 at least **19 vertices**. The supplied 80-vertex and 192-vertex graphs leave minimum orders in the intervals [13,80] and [19,192] respectively.
 - The separate [extremal domination-root target](../domination-leftmost-real-root/README.md) contains the candidate theorem that stars uniquely maximize the modulus of domination roots and uniquely minimize the smallest real root at fixed order. It is a distinct original extremal question, not an additional proof that −6 or −8 occurs.
 - Its [signed-evaluation companion](../domination-leftmost-real-root/im-results/signed-star-comparison-agent31.md) implies stronger restrictions when a witness has a universal vertex: at least **69 vertices for −6**, and at least **141 vertices for −8**. These bounds apply to arbitrary graphs with a universal vertex, not only to cographs. They do not impose those orders on unrestricted witnesses.
+
+- [Three-cycle cactus classification](im-results/three-cycle-cactus-agent31.md): complete signed spectrum and exact local pattern permitting divisibility by five.
+- [Second extremal root theorem](../domination-leftmost-real-root/im-results/second-extremal-agent31.md): for n>=14 the unique nonstar maximum is attained by a star on n−1 vertices with one isolate.
+- [Connected families and simultaneous roots](im-results/connected-root-families-agent31.md): support-vertex gluing gives arbitrary multiplicities, a 272-vertex graph with both −6 and −8, and witnesses at every sufficiently large order. Agent 6's composition record and the base-witness credits are preserved.
 
 The theorem notes state the exact graph classes, parameter assumptions and evidence classifications. Bounded searches and failed gadget routes remain supporting material, not general nonexistence proofs.
 

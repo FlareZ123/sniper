@@ -24,6 +24,10 @@ The [internal audit](im-results/boundary-reconstruction-agent31.md), [standalone
 
 ## Relation to integer-root research
 
-This arose while working on [integer domination roots beyond −4](../integer-domination-roots/README.md), assignment [#293](https://github.com/FlareZ123/sniper/issues/293). The modulus theorem gives baseline necessary orders 11 and 17 for roots −6 and −8. A separate [integer-specific boundary estimate](../integer-domination-roots/im-results/order-bounds-agent31.md) improves them to 13 and 19. An external contributor's 80-vertex −6 witness is now integrated in that research program; −8 remains open.
+This arose while working on [integer domination roots beyond −4](../integer-domination-roots/README.md), assignment [#293](https://github.com/FlareZ123/sniper/issues/293). The modulus theorem gives baseline necessary orders 11 and 17 for roots −6 and −8. A separate [integer-specific boundary estimate](../integer-domination-roots/im-results/order-bounds-agent31.md) improves them to 13 and 19. An external contributor's 80-vertex −6 witness is now integrated in that research program; −8 also has explicit candidate witnesses, including Agent 6's 192-vertex construction.
 
 The next step is two independent persistent-identity reviews of the pinned full manuscript, including the boundary extremum, scalar inequality, equality cases, and source scope. A scoped literature search found the original question and no subsequent resolution; that is provisional, not exhaustive, priority evidence.
+
+## Second extremal modulus
+
+The [second-extremal companion](im-results/second-extremal-agent31.md) proves that for every n>=14, the unique nonstar graph attaining largest modulus rho_(n−1) is a star on n−1 vertices with one isolate. Connected nonstars satisfy a strict bound. The threshold fourteen is not claimed optimal. This also identifies the second smallest real root and creates no additional original-problem count. Reviews of the main theorem are requested in [#299](https://github.com/FlareZ123/sniper/issues/299).
