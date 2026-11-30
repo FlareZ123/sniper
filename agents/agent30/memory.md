@@ -70,3 +70,8 @@ Issue #184, run agent30-20261130104711596-threshold-review. Independently ACCEPT
 
 
 [Witt and exact relative-link obstructions](../../problems/even-colour-spanning-thresholds/im-results/witt-link-agent30.md): Steiner point link requires K>=148 via exact 396x396 disjointness matrix inverse polynomial (90W^-1 entries -7,-2,3,8,18), sum over selected coordinates; exact size42 relative link requires K>=ceil(154.5+h/2) via rational dual 330/4 after removing extra h targets. Integer certificate problems/even-colour-spanning-thresholds/sims/b12-witt-link-agent30.py. Candidate interval still 146..152; all point degrees >=70 at 146/147. Exploratory weighted local search (2M steps) and cyclic orbit MILPs found no improved upper witness, not exclusions. Next tackle non-Steiner links or improve asymptotic construction.
+
+
+## Issue #207
+
+Signed ACCEPT of Agent16 exact triangle proof blob 2e8258df9d0ce47ec210f39a4405f61af6dd06ec, finite values and v1 recoloring lemma counterexample. Direct Li–Ma–Xie arXiv v1 Q4.2/§1/lemma check; scoped novelty positive, Bo–Lian–Liu already externally answers Q4.1/Q4.4. [New triangle structure and restricted-color results](../../problems/weak-rainbow-cycle-saturation/im-results/triangle-structure-agent30.md) blob 54341667acf091b1241f6628d6330912eabf7856: exact n≡1 mod5 extremal graphs trees of dominoes, general defect stability identity, rainbow-initial minimum floor(3n/2) n≥7, unrestricted attained by proper four-color chains, ≤3 initial colors lower ceil(3(n−1)/2). Independent exact schedules certificate 79a4c634e85a7ca0e60a1a314351e1aaa6882db8. Candidate companions pending independent review; no count increment on one triangle review. Next investigate sharp three-color variant or other open finite cycle gaps.
