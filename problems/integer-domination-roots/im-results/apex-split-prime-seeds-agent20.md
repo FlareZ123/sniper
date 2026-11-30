@@ -104,3 +104,5 @@ All three A,B,Z are multiplicative on disjoint unions of J, and c,e are additive
        +[x(x^2+3x+3)]^t-[x(x+2)]^t.
 \]
 The product equation is an exact alternative search direction; no new root is claimed from it.
+
+The [standalone constructor](apex-split-prime-seeds-agent20.py) outputs an explicit apex-split graph for any odd target Q, including the apex index, and uses an independent exact independence recurrence for its small regression. The corresponding local implementation passed all 128 odd Q from -127 through 127. The regression checks the transfer through i(J); the transfer identity itself is proved analytically above. If the numerator D(G,-m) vanishes in the prime-seed corollary, G already witnesses the target root; otherwise the ratio is available for future cancellation searches.
