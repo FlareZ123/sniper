@@ -31,7 +31,7 @@ When \(H=\varnothing\), so that \(A\cup B=V\), define
 \kappa=\binom{|A|}{2}-\frac12\sum_{i\in A}d_i
               +\frac12\sum_{j\in B}d_j.
 \]
-For every realization with degree sequence \(d\), this is exactly the number of missing \(A\)-edges plus the number of present \(B\)-edges. Its expectation under the independent beta model is therefore
+For every realization with degree sequence \(d\), this is exactly the number of missing \(A\)-edges plus the number of present \(B\)-edges. Under the independent beta model, the expectation of that defect count is the same expression because the expected degrees are \(d_i\):
 \[
 \kappa=\sum_{\{i,j\}\subset A}(1-p_{ij})
        +\sum_{\{i,j\}\subset B}p_{ij}.
