@@ -53,7 +53,11 @@ Executed checks:
 
 The original 61-vertex example is formally certified in Lean; the all-parameter and hierarchical families are supported by self-contained analytic proofs, not inferred from finite computation.
 
-The **p=3 leading-term question** gamma≤n/d remains open; the shortened-hub family refutes the sharper conjectured expression but does not refute n/d for p=3. The optimal asymptotic coefficient for each fixed d,p also remains open. The hierarchical family gives a lower bound 1/(d−floor(p/4)) for p≥4, not a proven optimum.
+The p=3 leading-term question remains open. The exact profile census in [p3-leading-term-profile-census.md](im-results/p3-leading-term-profile-census.md) supports the following sharper candidate, but does not prove it:
+[
+\gamma_d^3(T)\le \max\{1,\lfloor n/d\rfloor\}.
+]
+For p=3, all rooted-tree profiles were exhaustively enumerated through n=30 for d=3,4,5,6,10 and through n=20 for d=7,8,9; no violation of this candidate was found. The shortened-hub family has gamma/n tending to 1/d, so if the candidate is true its leading coefficient is sharp. The original square-root correction is nevertheless false. The optimal asymptotic coefficient for each fixed d,p remains open. For p≥4 the hierarchical family gives a lower bound 1/(d−floor(p/4)), not a proven optimum.
 
 ## Novelty assessment
 
