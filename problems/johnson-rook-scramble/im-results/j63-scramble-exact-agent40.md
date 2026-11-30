@@ -1,6 +1,6 @@
-# Exact scramble numbers and screewidths of J(6,3) through J(9,3), and two gonalities
+# Exact scramble numbers and screewidths of J(6,3) through J(10,3), and two gonalities
 
-Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle four finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
+Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle five finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
 
 ## Theorems
 
@@ -9,10 +9,11 @@ For the Johnson graphs on 3-subsets,
 \operatorname{sn}(J(6,3))=\operatorname{gon}(J(6,3))=16,\qquad
 \operatorname{sn}(J(7,3))=\operatorname{gon}(J(7,3))=28,\qquad
 \operatorname{sn}(J(8,3))=44,\qquad
-\operatorname{sn}(J(9,3))=66.
+\operatorname{sn}(J(9,3))=66,\qquad
+\operatorname{sn}(J(10,3))=95.
 \]
 
-Furthermore, screewidth equals scramble number in all four instances. The first three scramble proofs are analytic; the fourth uses a small exact pair-mask search with an explicit recurrence and reproducible Python checker. The finite configurations used for the upper bounds are explicitly listed below.
+Furthermore, screewidth equals scramble number in all five instances. The first three scramble proofs are analytic; the fourth and fifth use small exact pair-mask searches with explicit recurrences and reproducible Python checkers. The finite configurations used for the upper bounds are explicitly listed below.
 
 ## 1. The value for J(6,3)
 
@@ -317,6 +318,53 @@ The attached standalone exact checker [j93-threshold-agent40.py](../sims/j93-thr
 
 The same star construction gives scw=sn in the earlier finite cases. For J(6,3) and J(7,3), take the displayed independent families of sizes 4 and 7 respectively as singleton leaf bags; the central bags have sizes 16 and 28, and the respective link adhesions 9 and 12 are smaller. For J(8,3), take the four displayed three-vertex components as leaf bags. Their boundary sizes are at most 41 and the central bag has size 44. Hence scw<=sn in each case, and the general sn<=scw inequality gives equality.
 
+## 8. Exact scramble and screewidth of J(10,3)
+
+**Theorem.** sn(J(10,3)) = scw(J(10,3)) = 95.
+
+Let N=120 and d=21. Take as eggs all connected sets of size at least six and every connected five-vertex set having at most five internal edges. Every separating cut has size at least 95. If its smaller side has five vertices, it must itself be an eligible egg, and its boundary is 105-2e >=95. For smaller-side size s between 6 and 16, the elementary inequality |delta(U)|>=s(22-s)>=96 applies. For 17<=s<=60, the Laplacian gap 10 gives |delta(U)|>=10s(1-s/120)>95.
+
+An egg-free set F therefore has components of size at most five; every five-vertex component has at least six internal edges. Conversely these conditions suffice for egg avoidance. We claim its maximum size is 25.
+
+### Explicit lower construction for the avoidance maximum
+
+The following five groups are connected and their pair-support masks are mutually disjoint:
+
+    012 016 026 126 127
+    034 037 047 057 347
+    135 138 158 356 358
+    149 245 249 259 459
+    468 678 679 689 789
+
+Each has five triples and eight internal Johnson edges, so its boundary is 89. They give a 25-vertex egg-free set and a star tree-cut decomposition with a central bag of size 95 and these five leaf bags. All node adhesions vanish and each link adhesion is 89. Hence scw<=95.
+
+### Exhaustive lower-bound certificate
+
+For a component of s<=5 triples, its pair mask M is the union of the three 2-subsets of each triple. Call it efficient if |M|<2s. Two facts, proved by the explicit finite census below, are:
+
+1. Every such connected component satisfies 2s-|M|<=2.
+2. Every efficient component contains all six pairs of some four-point set (a K4 in its mask).
+
+A connected family of s triples uses at most s+2 points: order its triples along a spanning tree, and each next triple introduces at most one new point. It therefore suffices to enumerate all connected families of at most five triples on seven points. Begin with the 35 singletons and iteratively adjoin any adjacent triple; deduplicate sorted families at each step. For each mask retain a family of maximum size. This is safe because the maximum size maximizes 2s-|M|, and containing K4 depends only on the mask. The exact integer enumeration checks both claims; the retained efficient-mask counts by (s,|M|) are (4,6):35; (5,8):630; (5,9):210. This census imposes no egg-cut restriction and thus covers every eligible component.
+
+Suppose now that |F|>=26. Distinct components have disjoint masks, so their total mask size is at most 45. Consequently the sum of their savings 2s-|M| is at least 52-45=7. Each positive saving is at most two, and negative savings do not help, so at least four distinct efficient components exist. Choose a K4 support in each of four of them. These four supports intersect pairwise in at most one point. Their union has size at least 16-6=10; equality on ten points forces all six pairwise intersections to be distinct singletons, no triple intersection, and one private point in each support. Thus their unique orbit under point permutation has representative
+
+    0126, 0347, 1358, 2459.
+
+Write A_i for the six-pair mask of support i; remove these 24 pairs from the complete 45-pair mask, leaving R of size 21. For each anchor i enumerate every eligible connected component with mask contained in R union A_i and containing A_i, retaining maximum size per mask. Keep only efficient masks. The full component-generation recurrence is the same as the seven-point census, but filters each final family by 21s-2e<95; it still extends every connected prefix, even if ineligible. There are exactly 16 anchor options for each i. Any selected efficient component must occur among these options, since distinct components have disjoint masks.
+
+Enumerate also all eligible components supported entirely in R, retaining maximum size per mask. There are 156 such masks. This list includes every possible fifth efficient component; no assumption that exactly four efficient components exist is made.
+
+For an unused-pair mask Q subset R, define B(Q) as the maximum total size of an arbitrary packing of residual component masks contained in Q. Set B(empty)=0. Choose any pair x in Q. Then B(Q) is the maximum of B(Q minus {x}) and s(M)+B(Q minus M) over residual masks M contained in Q and containing x. Every packing either leaves x unused or contains exactly one such M, proving the recurrence. To accelerate it, choose a pair with the fewest eligible masks.
+
+Define C(i,Q) as the maximum obtainable weight from anchors i through 3 followed by arbitrary residual components. The terminal C(4,Q)=B(Q). For i<4, maximize s(M)+C(i+1,Q minus (M minus A_i)) over the i-th anchor options M whose extra pairs M minus A_i are contained in Q. If no option is available, the state is infeasible. The initial state is C(0,R). The recurrence exhausts all pair-disjoint choices and is valid because components with disjoint pair masks have no edges between them in the Johnson graph.
+
+The standalone [integer checker](../sims/j103-threshold-agent40.py), Python 3.10+ with no third-party dependencies, evaluates C(0,R)=25. Local replay: 22,023 anchor states and 73,692 residual states, the seven-point census passes, and all five witness boundaries are 89. Thus any hypothetical F of size at least 26 has four anchors and is bounded above by 25, contradiction. Together with the witness, the avoidance maximum is exactly 25.
+
+The chosen scramble has hitting number 120-25=95 and egg-cut number at least 95. Therefore sn>=95. By the general sn<=scw inequality and the explicit star above, both equal 95. QED (finite exact computational proof).
+
+The K4-anchor reduction is useful beyond this instance: for any J(n,3) threshold where allowed components have at most five vertices, a packing of f triples requires at least ceil((2f-binomial(n,2))/2) distinct efficient components when that quantity is positive. Each contributes a pair-disjoint K4 support. This replaces a search over arbitrary vertex subsets by a small number of anchor-support orbits and residual pair-mask DPs. For n=10 only one four-anchor orbit is needed. This statement does not assume that the same threshold is optimal for n>10.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
@@ -325,4 +373,4 @@ The Johnson-graph eigenvalue formula used in both cut estimates is standard. One
 
 The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-These are four finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. A targeted public-web search on 30 November 2026 did not surface a prior exact value for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
+These are five finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. Targeted public-web searches on 30 November 2026, including a separate J(10,3) scramble/screewidth query, did not surface prior exact values for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
