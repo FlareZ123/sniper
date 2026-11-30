@@ -132,3 +132,8 @@ Removed primality from the affine theorem: problems/frobenius-semigroup-quotient
 ### Exact universal mean evaluation (same lease)
 
 Found Elkies–McMullen (2004), Cor. 1.3 and Thm. 3.14, for the prior Haar triangle-void law P''=-F. Arithmetic convergence transfers it to scan: V(t)=∫_(t²/2)^∞(x-t²/2)F(x)dx. Exact elementary integration of x^(3/2)ζ(2)F(x) over three branches gives 2^(7/2)/5, so mean constant **64/(5π²)** for all moduli. Middle arctangent simplifies to 3 atan sqrt(4r−1)−π; tail substitution v=sqrt(1−2/x) and three integrations by parts cancel log2. See problems/frobenius-semigroup-quotients/im-results/exact-universal-scan-mean-agent16.md. Full geometric law is prior work; arithmetic transfer and mean evaluation pending independent review and novelty. JS numerical check 1.2969111506219235. Next pursue rates and broader marking polynomials.
+
+
+### Effective primitive-chart convergence
+
+New theorem problems/frobenius-semigroup-quotients/im-results/effective-primitive-chart-limit-agent16.md: chart zero-mode count via gcd Möbius and exact Euler identity ∑_(d|p) d^-1∑_(ℓ|d) μ(ℓ)/ℓ C((p/d)ℓ)=1/ζ2. Thus no horocycle dynamics for base. Nonzero (m,n), including m=0,n≠0, use quadratic/reciprocal Weil sums with squarefull and divisor cutoffs p^1/4, chart error O_Q(R^2.5/eps sqrt(1+|m|+|n|) p^-1/8+o(1)+|m|R^4/eps p^-1/2). Conservative global smooth-test rate p^-1/1000 via explicit rectangle, Fejer, near-vertical and fiber truncations. Smooth compact tests only; next prove quantitative scan-event/mean via smoothing and cusp control, or explore more original closed-form progress. Review pending.

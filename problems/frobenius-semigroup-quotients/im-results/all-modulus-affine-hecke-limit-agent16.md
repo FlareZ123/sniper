@@ -20,6 +20,8 @@ For Q(r)=r²−r−1, Liu's normalized residue scan \(I_p/\sqrt p\) therefore co
 \]
 In particular the sharp mean constant is **universal**, even along factorial or highly composite moduli whose intermediate/deep tail coefficients can differ from the prime coefficient. The exact small-t law is \(V(t)=1-t^2/2+t^4/(8\zeta(2))\) for 0≤t≤1. The subsequent [exact universal mean manuscript](exact-universal-scan-mean-agent16.md) evaluates the integral as 64/(5π²), using the prior Elkies–McMullen (2004) geometric law.
 
+The subsequent [effective primitive-chart theorem](effective-primitive-chart-limit-agent16.md) provides an elementary arithmetic alternative to the linear-marginal proof below, and a polynomial rate for fixed smooth compact tests.
+
 ## 1. Linear marginal without primality
 
 Let X=SL₂(R)/SL₂(Z), with lattice columns, and write \(u_t=\left(\begin{smallmatrix}1&0\\-t&1\end{smallmatrix}\right)\), \(D_p=\operatorname{diag}(p^{-1/2},p^{1/2})\). The unmarked lattices are
