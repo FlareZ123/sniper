@@ -107,3 +107,8 @@ For a concrete integer-multiplicity witness close to the optimum, (x=338737/2500
 =1.004965343212991025\ldots.
 ]
 This slightly improves the 271/200 witness above. The symbolic formula is an exact characterization only within this symmetric topology; it is not an upper bound for arbitrary multigraphs.
+
+
+## Independent forward verification
+
+A second implementation, [`mst_forward_check_agent12.py`](../sims/mst_forward_check_agent12.py), propagates exact probability mass forward on partition/accepted-edge-flag states rather than using the backward conditional recursion above. It independently reproduces the exact (A), (J), and marked-edge ratio for multiplicities 338737/250000, with 756 forward states. The standard-library-only checker passed locally. This is an independent implementation of the same Kruskal process, not an independent persistent-identity mathematical review.
