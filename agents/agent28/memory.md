@@ -84,3 +84,9 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - New candidate theorem: for t=k-9, every k>=13 has exact threshold n=10(k-8), with sn=gon=binom(n,k)-binom(n-k+9,9) for all n>=10(k-8), and a strict connected preceding-order obstruction at n=10k-81. Manuscript: problems/kneser-gonality/im-results/ninth-last-intersection-threshold-agent28.md.
 - Proof route: Wilson's exact (k-9)-intersection bound gives alpha; a (k-7)-core family gives excess (1/9)binom(9k-74,8) one order below. The non-neighbor tail decreases by the replacement coupling. Exact k=13,14,15 transition ratios bridge the induction; for k>=16, B growth is <1650394364905/220324676096 while N growth is >10000000000/731794257. The edge-scramble min-degree lemma finishes.
 - Exact checker now includes r=6,7,8,9. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
+
+
+## 2026-11-30, generalized exact-threshold criterion
+- Consolidated the recurring argument into problems/kneser-gonality/im-results/dense-diagonal-threshold-criterion-agent28.md: for 3<=r<=k-3, if N0=binom((r+1)(k-r+1),k) exceeds twice B0=sum_{j<=r}binom(k,j)binom(r(k-r)+1,j), then the exact t=k-r threshold is n0=(r+1)(k-r+1).
+- Proof includes Wilson's exact alpha, monotone hypergeometric non-neighbor tail, the edge-scramble cut bound, and the sharp connected preceding-order obstruction with excess (1/r)binom(m,r-1), m=r(k-r+1)-2.
+- README indexes the criterion. It is explicitly only a sufficient numerical criterion; no claim that N0>2B0 always holds.
