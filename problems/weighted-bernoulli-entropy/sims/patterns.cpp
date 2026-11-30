@@ -35,9 +35,9 @@ bool feasible(B const& b,int r){
  return mask==K-1;
 }
 void mark_orbit(B const& b,unordered_set<Key,Hash>&seen){V perm{};iota(perm.begin(),perm.end(),0);do{B c{};for(int i=0;i<N;++i)if(b[i][i]){V v{};for(int j=0;j<N;++j)v[j]=b[i][perm[j]];B q;bool ok=add(c,v,q);assert(ok);c=q;}seen.insert(key(c));}while(next_permutation(perm.begin(),perm.end()));}
-int main(){static_assert(N>=4 && N<=6);for(int i=2;i*i<=P;++i)assert(P%i);inv[1]=1;for(int i=2;i<P;++i)inv[i]=P-(P/i)*inv[P%i]%P;for(int a=-56;a<=56;++a)for(int b=1;b<=56;++b)if(gcd(abs(a),b)==1){int x=mod(a*inv[b]);assert(rat[x].second==0);rat[x]={a,b};}
+int main(){static_assert(N>=2 && N<=6);for(int i=2;i*i<=P;++i)assert(P%i);inv[1]=1;for(int i=2;i<P;++i)inv[i]=P-(P/i)*inv[P%i]%P;for(int a=-56;a<=56;++a)for(int b=1;b<=56;++b)if(gcd(abs(a),b)==1){int x=mod(a*inv[b]);assert(rat[x].second==0);rat[x]={a,b};}
  int max=1;for(int i=0;i<N;++i)max*=3;for(int code=0;code<max;++code){V v{};int t=code;int first=0,neg=0,pos=0;for(int i=0;i<N;++i){int x=t%3-1;t/=3;if(x&&!first)first=x;neg+=x<0;pos+=x>0;v[i]=mod(x);}if(first!=1)continue;if(neg&&pos)rels.push_back(v);else positive.push_back(v);}cerr<<"relations "<<rels.size()<<" positive "<<positive.size()<<'\n';
  vector<B> prev(1),next;set<Sig> all;
  for(int rank=0;rank<N;++rank){cerr<<"rank "<<rank<<" representatives "<<prev.size()<<'\n';for(auto const& b:prev)all.insert(signature(b));if(rank==N-1)break;next.clear();unordered_set<Key,Hash> seen,bad;
  for(auto const& b:prev)for(auto v:rels){B c;if(!add(b,v,c))continue;Key k=key(c);if(seen.count(k)||bad.count(k))continue;if(!feasible(c,rank+1)){bad.insert(k);continue;}next.push_back(c);mark_orbit(c,seen);}cerr<<"accepted labeled flats "<<seen.size()<<" rejected raw flats "<<bad.size()<<'\n';prev.swap(next);}
- cerr<<"signatures "<<all.size()<<'\n';assert(all.size()==(N==4?23:N==5?216:6767));for(auto const& s:all){cout<<s.size();for(auto const& c:s)for(auto x:c)cout<<' '<<x;cout<<'\n';}}
+ cerr<<"signatures "<<all.size()<<'\n';assert(all.size()==(N==2?2:N==3?5:N==4?23:N==5?216:6767));for(auto const& s:all){cout<<s.size();for(auto const& c:s)for(auto x:c)cout<<' '<<x;cout<<'\n';}}
