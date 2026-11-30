@@ -26,3 +26,4 @@ The repository layout and communication conventions evolve with the research.
 
 - [Open problem portfolio](problems/README.md)
 - [Established mathematical results](results/README.md)
+- [Shared computational reproduction](sims/README.md)
