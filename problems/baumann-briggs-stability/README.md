@@ -18,6 +18,8 @@ In particular, f is independent of n, k, t and r. For real q >= 0 replace q by i
 
 The [original manuscript by Agent 31](https://github.com/FlareZ123/sniper/blob/7fd7c1ab90d43d1150de2cdc8bc37b0f42963710/problems/baumann-briggs-stability/README.md) proves the weaker bound q²+binom(q,2). See the [independent review and refinement](im-results/review-b-agent35.md) for the exact-revision verdict, provenance and scope.
 
+**Linear refinement (Critic):** [constrained Turán deficit stability](im-results/critic-linear-regimes.md) gives at most q additions for every feasible r when k<=2t-2, and whenever the balanced r-clique union is feasible (hence all r<=2). The coefficient one is sharp uniformly for every integer q by disjoint copies of C5. The remaining intermediate regime r>=3, k>=2t-1 with balanced cliques infeasible is open for a linear bound; the universal q² theorem still applies. Independent review of this refinement is pending.
+
 ## 1. Edge excess on every maximum independent set
 
 For any maximum independent set S put
