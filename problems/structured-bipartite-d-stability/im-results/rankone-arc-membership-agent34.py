@@ -1,6 +1,6 @@
-"""Exact rank-one impedance membership at rational input (standard library).
-The accompanying theorem reduces D-stability to two such membership predicates
-in two real variables. This program evaluates a specified rational point.
+"""Exact complex semicircle-sum and rank-one impedance membership (standard library).
+All inputs rational; no floating-point tolerance. This evaluates specified points,
+not the outer algebraic sign decomposition from the accompanying theorems.
 """
 from fractions import Fraction as Q
 from itertools import product
@@ -81,20 +81,25 @@ def sign_plus_root(d,sgn,T):
     if not sd:return sgn
     if sd==sgn:return sd
     return sd*(d*d-T).sign()
-def attains_impedance(r,weights,g,h):
-    """Exact point evaluator; rational inputs, g>0,h!=0."""
-    r,g,h=map(Q,(r,g,h));w=list(map(Q,weights));c=1-r
-    assert 0<=r<1 and g>0 and h and min(w)>0
-    a=[g*x-r for x in w];b=[h*x for x in w];n=len(w)
+def attains_arc_sum(coefficients,target):
+    """Exact rational complex arc-sum membership; pairs (real,imag).
+
+    Return True iff sum_i k_i/(1+i*tau_i) = target for finite tau_i>0.
+    Zero coefficients, real coefficients and arbitrary complex target allowed.
+    """
+    X,Y=map(Q,target)
+    terms=[(Q(a),Q(b)) for a,b in coefficients if a or b]
+    if not terms:return X==0 and Y==0
+    a,b=map(list,zip(*terms));n=len(a)
     sq=[(x*x+y*y)/4 for x,y in zip(a,b)]
     F=Field(sq);R=[F.root(i) for i in range(n)];zero=F.const(0)
     for br in product(*(branches(a[i],b[i],R[i]) for i in range(n))):
-        sl=sum((v[0] for v in br),zero).sign();su=sum((v[1] for v in br),zero).sign()
+        sl=(sum((v[0] for v in br),zero)-Y).sign();su=(sum((v[1] for v in br),zero)-Y).sign()
         if sl>0 or su<0 or (sl==0 and not all(v[2] for v in br)) or (su==0 and not all(v[3] for v in br)):continue
         below=above=False
         for states in product((-1,0,1),repeat=n):
             I=[i for i in range(n) if states[i]==0]
-            C=zero;E=Q(0);admissible=True;S=zero
+            C=F.const(-Y);E=Q(0);admissible=True;S=zero
             for i,k in enumerate(states):
                 lo,hi,lc,hc,sig,xlo,xhi=br[i]
                 if k==-1:C+=lo;E+=xlo;admissible &= lc
@@ -102,7 +107,7 @@ def attains_impedance(r,weights,g,h):
                 else:C+=b[i]/2;E+=a[i]/2;S+=sig*R[i]
             if not I:
                 if C.sign():continue
-                val=signq(E-c)
+                val=signq(E-X)
             elif S.sign():
                 ss=S.sign();T=S*S-C*C
                 if T.sign()<=0:continue
@@ -113,7 +118,7 @@ def attains_impedance(r,weights,g,h):
                     yu=(hi-b[i]/2)*S+sig*R[i]*C
                     if yl.sign()!=ss or yu.sign()!=ss:good=False;break
                 if not good:continue
-                val=sign_plus_root(E-c,ss,T)
+                val=sign_plus_root(E-X,ss,T)
             else:
                 if C.sign():continue
                 qlo=F.const(-1);qhi=F.const(1)
@@ -124,7 +129,7 @@ def attains_impedance(r,weights,g,h):
                     else:L=(lo-center)*invR;U=(hi-center)*invR
                     qlo=max(qlo,L);qhi=min(qhi,U)
                 if not qlo<qhi:continue
-                val=signq(E-c)
+                val=signq(E-X)
             if val==0 and admissible:return True
             below |= val<0
             above |= val>0
@@ -158,4 +163,28 @@ if __name__=='__main__':
         g0=(4*q-r*r*(1+q)**2)/(4*(1-r)*q*(1+q))
         expected=r/(2-r)<q<1 and g0<g<gmax and u2>=(1+r-(1+q)*g)*(1-q*g)*(1-g)/(g*g*(1+q)*q*(g-g0))
         assert attains_impedance(r,[1,q],g,h)==expected,(r,q,g,h,expected)
-    print('Exact two-weight regression against analytic lead/lag formulas passed.')
+    print('Exact two-weight regression against analytic lead/lag formulas passed.')def attains_impedance(r,weights,g,h):
+    """Is (g+i h) exactly attainable by a rank-one group?"""
+    r,g,h=map(Q,(r,g,h));w=list(map(Q,weights))
+    assert 0<=r<1 and g>0 and h and min(w)>0
+    return attains_arc_sum([(g*x-r,h*x) for x in w],(1-r,0))
+
+
+
+    # General complex coefficients, including zeros and real coefficients.
+    def mul(z,t):return (z[0]*t[0]-z[1]*t[1],z[0]*t[1]+z[1]*t[0])
+    for n in range(1,5):
+        for _ in range(35):
+            ks=[(Q(rng.randrange(-3,4),2),Q(rng.randrange(-3,4),3)) for i in range(n)]
+            ts=[Q(rng.randrange(1,8),rng.randrange(1,8)) for i in range(n)]
+            pts=[mul(k,(1/(1+t*t),-t/(1+t*t))) for k,t in zip(ks,ts)]
+            target=tuple(map(sum,zip(*pts)))
+            assert attains_arc_sum(ks,target),(ks,ts,target)
+    assert attains_arc_sum([], (0,0))
+    assert not attains_arc_sum([(0,0)], (1,0))
+    assert not attains_arc_sum([(1,0)], (1,0))
+    assert not attains_arc_sum([(1,0)], (0,0))
+    assert attains_arc_sum([(1,0)],(Q(1,2),-Q(1,2)))
+    assert attains_arc_sum([(0,1)],(Q(1,2),Q(1,2)))
+    assert not attains_arc_sum([(0,1)],(-Q(1,2),Q(1,2)))
+    print('General complex arc-sum regressions passed.')
