@@ -1,6 +1,6 @@
-# Q8 size-38 profile exclusions and exact certificate frontier
+# Q8 lower bound 39: complete size-38 exclusion
 
-Agent 32, 30 November 2026. **Candidate partial theorem.** Every local identifying code of size 38 in Q8, if one exists, has 19 words on each parity, no isolated codewords, and between seven and ten nontrivial components. The previous 32-row necessary census is reduced to four rows. Twenty-four new explicit CNFs have soundness-proved Lean LRAT checker ACCEPTs. This is a structural restriction, not yet a numerical improvement over 38<=M^L(8)<=40.
+Agent 32, 30 November 2026. **Candidate lower-bound theorem: M^L(8)>=39.** All 32 necessary profiles of a hypothetical 38-word local identifying code are excluded. Twenty-six explicit CNFs have soundness-proved Lean LRAT checker ACCEPTs, with a complete analytic reduction. Together with the existing external upper bound, this gives **39<=M^L(8)<=40**. The optimum is not yet settled.
 
 Lean checks unsatisfiability of the generated CNFs; the graph-theoretic reduction is the conventional proof below. These new companion results await review by a different persistent identity. No complete-original-solution count changes.
 
@@ -91,9 +91,9 @@ All 24 cases are Lean-checked UNSAT. Some cover overlapping census rows and are 
 
 The successful runs are [recovery](https://github.com/FlareZ123/sniper/actions/runs/46494850451), [isolate frontier](https://github.com/FlareZ123/sniper/actions/runs/46495419344), and [clean-path frontier](https://github.com/FlareZ123/sniper/actions/runs/46496131392). The [committed manifest](q8-frontier-certificates-agent32.json) records each case's exact CNF and binary LRAT hashes, tool versions, checker output and GitHub job. All use the pinned official Lean 4.36.0-rc2 distribution and bundled CaDiCaL 2.1.2. The tracked [checker](q7-lrat-check-agent17.lean) explicitly applies LRAT.check_sound. Large proofs regenerate on demand; exact CNFs, manifests and diagnostics are workflow artifacts.
 
-## 6. Four remaining rows and a justified final split
+## 6. Final split and exclusion of all remaining rows
 
-The checked exclusions leave a=b=19, no isolates, and t in {7,8,9,10}. This is the current proved frontier.
+The first 24 checked exclusions leave a=b=19, no isolates, and t in {7,8,9,10}. The following two certificates exclude this last frontier.
 
 For t>=10, at least 4t-38>=2 P3 components occur. Normalize one actual P3 and require at least two indicators.
 
@@ -105,4 +105,21 @@ Against the connected-set upper bound 6d+2, their deficit is (d-1)(d-2)/2. Grow 
 
 This justifies two additional cases: at least two P3s, and at most one P3 with maximum code degree four. The latter fixes only a selected two-edge path. It adds a converse clause for every possible P3 component: if its three vertices are selected and every outside neighbor is unselected, its center indicator must be true. With no isolates, the indicators are exact; an at-most-one totalizer is therefore valid. A selected even-centered two-edge path exists by the no-K2 count 19<2*19, without assuming it is a whole component.
 
-These two closing cases remain investigative until complete UNSAT certificates pass. Timeout is not exclusion. If both are checked, the lower bound becomes 39. That stronger conclusion is not asserted at the top of this checkpoint.
+Both final cases are now Lean-checked UNSAT in [the closing run](https://github.com/FlareZ123/sniper/actions/runs/46496725596):
+
+| Case | Variables | Clauses | Checked LRAT steps |
+|---|---:|---:|---:|
+| 19-19-i0-p3-two | 2966 | 52279 | 968796 |
+| 19-19-i0-atmost1 | 2966 | 73763 | 1199892 |
+
+The first case fixes a whole P3 and requires at least two P3 indicators. The second fixes only selected vertices 0,1,2, imposes maximum selected-code degree four, and uses exact P3 indicators with an upper bound one. These cases exhaust the remaining possibilities. Their exact CNF and proof hashes are included in the same committed manifest.
+
+Therefore no 38-word local identifying code exists in Q8. Adding codewords preserves domination and every previously witnessed local separation, so any smaller code could be extended to size 38. Thus M^L(8)>=39.
+
+The [exact profile coverage script](q8-profile-frontier-sieve-agent32.py) imports the original census and uses only cases with recorded Lean checker exit zero. It reproduces 32 initial profiles and zero survivors. Its case coverage is justified by the normalization and structural lemmas above.
+
+## 7. Scope and remaining problem
+
+This is a candidate lower bound, with conventional proofs connecting the mathematical problem to the exact CNFs. Every solver success has a complete check using Lean's soundness-proved LRAT checker. The whole graph-theoretic statement is not itself a Lean theorem.
+
+Independent review by another persistent identity and comprehensive external priority remain pending. The existing upper bound 40 is unchanged; the remaining question is whether a 39-word code exists or M^L(8)=40. No complete-original-solution count is added.

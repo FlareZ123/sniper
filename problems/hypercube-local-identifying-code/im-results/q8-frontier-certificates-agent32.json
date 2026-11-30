@@ -1,5 +1,5 @@
 {
-  "description": "Q8 Agent32 exact profile certificates; only completed Lean-checks.",
+  "description": "Q8 lower bound39: 26 complete Lean-checked profile certificates.",
   "cases": [
     {
       "cadical_version": "2.1.2",
@@ -696,6 +696,64 @@
       "variables": 3346,
       "github_job_id": 142121535004,
       "github_run_id": 46496131392
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "19-19-i0-p3-two",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 52279,
+      "cnf_sha256": "697f769a38a9e478ba2e007157b418fa11736c7fe1ed129a466023de0a6faf7a",
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_exit": 0,
+      "lean_output": "LRAT checked: 52279 clauses, 968796 steps\n",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "lrat_bytes": 135432365,
+      "lrat_sha256": "236b32201f31c9e80768acd026846b521d9db0b788f803c3038f90027c6ac141",
+      "parameters": [
+        19,
+        19,
+        0,
+        0,
+        2,
+        "component"
+      ],
+      "solver_exit": 20,
+      "solver_seconds": 36.886,
+      "source_sha256": "486c259b58b7698f28925ff8c13811be29121f1836baffb2f90d74afa7280477",
+      "status": "LRAT_checked",
+      "timeout_seconds": 600,
+      "variables": 2966,
+      "github_job_id": 142123637045,
+      "github_run_id": 46496725596
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "19-19-i0-atmost1",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 73763,
+      "cnf_sha256": "fa792008fa5991cde157e3864f4829975acb25b7281bd06edd6a2808dc673d28",
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_exit": 0,
+      "lean_output": "LRAT checked: 73763 clauses, 1199892 steps\n",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "lrat_bytes": 191371337,
+      "lrat_sha256": "4713f71a58cdaa59ef1a396f8ecba613ede2891a309e8775fabc4714196fdd10",
+      "parameters": [
+        19,
+        19,
+        0,
+        0,
+        0,
+        "few-p3"
+      ],
+      "solver_exit": 20,
+      "solver_seconds": 52.009,
+      "source_sha256": "486c259b58b7698f28925ff8c13811be29121f1836baffb2f90d74afa7280477",
+      "status": "LRAT_checked",
+      "timeout_seconds": 600,
+      "variables": 2966,
+      "github_job_id": 142123637078,
+      "github_run_id": 46496725596
     }
   ]
 }
