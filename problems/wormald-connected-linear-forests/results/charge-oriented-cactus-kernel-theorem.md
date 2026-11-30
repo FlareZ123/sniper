@@ -4,7 +4,7 @@
 
 ## Statement
 
-Use the sixteen-family block induction and notation of [the long-kernel theorem](four-edge-long-kernel-theorem.md). Each bare component may be an arbitrary cactus or any connected simple subcubic bare graph on at most eleven vertices, by the [exact 33,876-type interface certificate](bounded-charge-small-bare-components-agent12.md). More generally, it may be any connected simple subcubic bare graph with a missing incidence that admits a local weight-two-fragment coloring of relative charge in [-1,1]^3 (coordinates w,d1,d2). The specified-incidence color can always be achieved by global color reversal; no sign-symmetric charge type is needed for this theorem.
+Use the sixteen-family block induction and notation of [the long-kernel theorem](four-edge-long-kernel-theorem.md). Each bare component may be an arbitrary cactus, a [bare block tree with arbitrary cycles and noncycle blocks of order at most five](bounded-charge-bare-block-tree-agent12.md), or any connected simple subcubic bare graph on at most eleven vertices, by the [exact 33,876-type interface certificate](bounded-charge-small-bare-components-agent12.md). More generally, it may be any connected simple subcubic bare graph with a missing incidence that admits a local weight-two-fragment coloring of relative charge in [-1,1]^3 (coordinates w,d1,d2). The specified-incidence color can always be achieved by global color reversal; no sign-symmetric charge type is needed for this theorem.
 
 Ordinary nonbare chains may be any mixture of the following classes:
 
