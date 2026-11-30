@@ -19,6 +19,8 @@ The alternating players each minimize their own number of seeds; force preservat
 
 [Exact symmetry-reduced Python recurrence](im-results/multipartite-check-agent29.py) corroborates all 2,575 noncomplete multipartite partitions with at least three parts through order 20; a separate direct vertex-state solver checked 432 through order 14. No computational premise is needed in the analytic proof. Independent reviews and comprehensive novelty assessment pending.
 
+[Half-degree theorem](im-results/half-degree-agent29.md) extends Question 2 to every connected noncomplete graph with minimum degree at least floor(n/2) (and at least two). The proof for n>=7 uses a three-white final-mover guarantee and a deliberately early first force; smaller orders are included in the source census. The same note records sufficient ordinary/game zero-forcing gap inequalities for the join question.
+
 ## Next proof obligations
 
-The even-order case with exactly one universal vertex, general Question 2, and the join inequality and factor-two conjecture remain open here. Look for last-mover dominating-set certificates, guarantees robust under optimal filtering, and structural descriptions of positions with at most one force. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
+The even-order case with exactly one universal vertex below the half-degree threshold, general Question 2, and the join inequality and factor-two conjecture remain open here. Look for last-mover dominating-set certificates, guarantees robust under optimal filtering, and structural descriptions of positions with at most one force. For computation, a single lexicographic optimal representative per state suffices for Z_g, although it does not recover the entire retained set.
