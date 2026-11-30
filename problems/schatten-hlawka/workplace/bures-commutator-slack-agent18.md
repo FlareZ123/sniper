@@ -70,7 +70,56 @@ b(K,F^2)^2
 ]
 This strictly strengthens the estimate used in the coefficient-3 proof whenever (K,T) do not commute. It is an exact algebraic slack term, not an asymptotic estimate.
 
-## 2. Candidate pairwise relative-fidelity inequality (open)
+## 2. Uniform scalar comparison (proved)
+
+The spectral weights give the exact representation
+[
+\mathcal H_\eta(K,T)
+=\operatorname{tr}K-\operatorname{tr}(K^{1+\eta}T^{-\eta})
+=\sum_{\alpha,\nu}g_\alpha w_{\alpha\nu}
+\bigl(1-(g_\alpha/d_\nu)^\eta\bigr).
+]
+For (t,\eta\downarrow0), (L_t=\log(1/t)), and (\eta L_t\to0), the scalar profile satisfies the dimension-free estimate
+[
+\boxed{
+\operatorname{tr}K-q_t(K,T)
+\le\frac{1+o(1)}{\eta L_t}\mathcal H_\eta(K,T).
+}
+	ag{4}
+]
+The (o(1)) is uniform over (K\le T) and dimension.
+
+**Proof.** Put (h(x)=\sqrt{1+x}-\sqrt x), so (f_t(z)=h(t/z)/h(t)), and (A_t=f_t'(1)=\sqrt t/(2\sqrt{1+t})). Decompose
+[
+1-f_t(z)=A_t(1-z)+R_t(z).
+]
+For fixed (0<\beta<1), uniform upper bounds are:
+- (R_t(z)\le1) for (0<z\le t^\beta);
+- (R_t(z)\le C t^{(1-\beta)/2}) for (t^\beta\le z\le1/2), since (1-f_t(z)=O(\sqrt{t/z}));
+- (R_t(z)\le C\sqrt t(z-1)^2) for (1/2\le z\le2), by the uniform expansion (f_t''(z)=O(\sqrt t)) and (R_t(1)=R_t'(1)=0);
+- (R_t(z)\le A_t(z-1)) for (z\ge2), since (f_t(z)\ge0).
+
+On these same ranges,
+[
+\phi_\eta(z)=1-\eta+\eta z-z^\eta
+\ge
+\begin{cases}
+(\beta-o(1))\eta L_t,&z\le t^\beta,\\
+c\eta,&t^\beta\le z\le1/2,\\
+c\eta(z-1)^2,&1/2\le z\le2,\\
+c\eta(z-1),&z\ge2,
+\end{cases}
+]
+with absolute (c>0). Thus (R_t(z)\le(1+o(1))\phi_\eta(z)/(\eta L_t)) uniformly; the other three range ratios vanish after scaling by (\eta L_t), since (L_t t^{(1-\beta)/2}\to0), (L_t\sqrt t\to0), and (L_tA_t\to0).
+
+Finally, (P=\sum g_\alpha w_{\alpha\nu}(1-g_\alpha/d_\nu)
+=\operatorname{tr}K-\operatorname{tr}(K^2T^{-1})\ge0), and
+[
+\operatorname{tr}K-q_t=A_tP+\sum g_\alpha w_{\alpha\nu}R_t(g_\alpha/d_\nu).
+]
+Since (mathcal H_\eta=\eta P+\sum g_\alpha w_{\alpha\nu}\phi_\eta(g_\alpha/d_\nu)), the tangent term costs only (A_t/\eta=o(1)/(\eta L_t)). This proves (4).
+
+## 3. Candidate pairwise relative-fidelity inequality (open)
 
 Let (g_alpha) and (d_
 u) be eigenvalues of (K) and (T), with orthonormal eigenvectors (u_alpha,e_
@@ -86,7 +135,7 @@ Define the joint spectral comparison
 q_t(K,T)=\sum_{\alpha,\nu}g_\alpha w_{\alpha\nu}
 f_t(g_\alpha/d_\nu).
 ]
-A promising strengthening is
+For the asymptotic application, only (0<t\le1) is needed; no all-(t) statement is proposed. A promising strengthening is
 [
 \boxed{
 2\|K^{1/2}F\|_1
@@ -107,7 +156,7 @@ The experiment `sims/bures-pair-regularization-agent18.py` tests (4) for (K\le T
 ]
 were 1.00000081936, 1.00000570450, 1.00000546846, and 1.00000292829, respectively. A second 2,000-trial run with (t\in[10^{-3},1]) had minima 1.00045550297, 1.00474151475, 1.00338875936, and 1.00207670431. These are floating-point observations only; the tiny margins and near-equality as (t\to0) make the conjecture particularly important to attack adversarially.
 
-## 3. Next proof obligations
+## 4. Next proof obligations
 
 1. Prove (4) or find an explicit counterexample; do not promote the numerical observation to a theorem.
 2. Seek a representation of (q_t) through the relative modular operator (\Delta_{K,T}=L_KR_T^{-1}):
