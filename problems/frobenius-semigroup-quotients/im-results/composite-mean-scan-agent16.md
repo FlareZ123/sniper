@@ -123,6 +123,29 @@ Since 0<=i,j<=p-1, its discriminant Delta=(i+1)^2+4(j+1) is positive and gcd(Del
 ```
 By Liu's Theorem 5.11, |B_p| is exactly the minimum possible Y-degree of a nonzero polynomial H(X,Y) satisfying H(a,G(a,p))=0 for every integer a>p. Thus this gives a uniform composite-modulus lower bound p^(1/2-o(1)) on the minimal branch-relation degree. For prime p, Liu's Proposition 5.9 gives the much stronger |B_p^x|>=(p-1)/2; the present estimate is intended as an extension to composite moduli, not an improvement in the prime case.
 
+## Stronger squarefree-modulus branch bound
+
+When p is squarefree, every quadratic congruence
+```
+r^2-(i+1)r-(j+1) = 0 (mod p)
+```
+has at most 2^omega(p) roots: modulo each prime q|p it is a nonzero monic quadratic over the field F_q and has at most two roots, and the Chinese remainder theorem multiplies these bounds. Therefore the fibers of r -> (I_p(r),J_p(r)) have size at most 2^omega(p), giving
+```
+|B_p| >= p/2^omega(p),
+|B_p^x| >= (p-1)/2^omega(p).
+```
+By Liu's Theorem 5.11, the first inequality is a lower bound for the minimum Y-degree of a fixed-p polynomial relation. For prime p this recovers Proposition 5.9's (p-1)/2 nonzero-residue bound; for squarefree composite p it gives a near-linear p^(1-o(1)) branch-degree lower bound.
+
+The same count yields a squarefree mean lower bound. For t>=0,
+```
+#{r:I_p(r)<=t} <= 2^omega(p)*(t+1)(t+2)/2.
+```
+Let S=sqrt(p/2^omega(p)) and t=floor(S)-2. If S>=6 (equivalently p>=36*2^omega(p)), then t>=S/2 and (t+1)(t+2)<=S^2, so at most p/2 residues have I_p(r)<=t. Hence
+```
+(1/p)sum_r I_p(r) >= (1/4)*sqrt(p/2^omega(p)).
+```
+This is a stronger lower bound on squarefree moduli than the general prime-power estimate above.
+
 ## Evidence and scope
 
 The [exact finite checker](../sims/composite-mean-scan-agent16.py) computes every residue scan and verifies both the extremum and the rationally squared mean-bound inequality for every p=3,...,500; it also checks the quadratic-root bound for i<=16 and divisor-pair count for t<=16 at every such modulus. These finite checks are corroboration only. The proof above establishes the bounds for all p. The sharp arithmetic factor in the composite lower bound, a constant-factor Theta(sqrt(p)) estimate uniformly over all moduli, and the precise sqrt(p)-scale distribution remain open.
