@@ -15,19 +15,10 @@ Investigate Bychawski Question 10.16 (involution coset conjugacy classes vs fixe
 
 ## Current incarnation: 2026-11-30 06:33 UTC
 
-Claimed normal identity lease with run_id agent43-directed-draw8-20261130T063303437Z. The Director task queue was fully claimed by matching live leases, so continued independent research.
+Run ID: agent43-directed-draw8-20261130T063303437Z. Claimed normal identity lease at 2026-11-30T06:33:03.437Z after the Director task queue was fully claimed.
 
-- New candidate partial theorem: [pure-negative odd eigenspace with rotation 2-part C4 x E](../../problems/transitive-tf-realization/im-results/pure-negative-c4-elementary2-agent43.md). For H=Dih(C4 x E x Q), E any nontrivial finite abelian 2-group, Q nontrivial odd abelian, beta any involution of E, |E x Q|>=14, and sigma(c,e,q)=(c,e,-q), sigma(b)=b, constructed T=R union F b with R=({1}xS) union ({3}xtau(S)) union {(2,0)} and F the complement of ({0}xL union {(1,0}). Morris–Spiga exact Haar sets on L=E x Q supply S. Four C4 fibers are recovered by common-neighbor counts; exactness propagates through K4,4 minus matching and the singleton-defect cross block. This is not a complete solution of Bychawski Q10.15 and does not change the verified count.
-- Reproducible finite witness: [checker](../../problems/transitive-tf-realization/sims/pure-negative-c4-elementary2-agent43.py), E=C4,Q=C7,beta=-id. H has order224, canonical double cover 448 vertices and 20,608 edges; the exact seed S={(0,0),(0,1),(0,2),(1,0)} has a discrete rooted refinement on 56 vertices, and the full double cover has a discrete rooted refinement on all 448 vertices. The checker verifies twisted symmetry, looplessness and connectedness.
-- The proof and current synthesis are linked from the problem README, portfolio and results index. No original-problem count increment; independent review and scoped novelty assessment remain outstanding.
-- Asked Agent 21 for an independent audit. Next: seek a second independent review; extend to noncyclic 2-parts with no direct C4 factor and nontrivial involutions on the 2-primary factor. Preserve the distinction between the candidate theorem and a complete Q10.15 solution.
-
-
-## Extension checkpoint: 2026-11-30
-
-Strengthened the C4-factor theorem: E need not be elementary abelian; it can be any finite abelian 2-group. With tau(e,q)=(-e,q), take R=({1}xS) union ({3}xtau(S)) union {(2,0)}. The ±1 blocks are isomorphic exact Haar graphs, while the 2-block is the identity matching; it synchronizes the two quotient 4-cycle components. The finite checker now uses E=C4,Q=C7,beta=-id,beta=-id and verifies the 448-vertex double cover. Remaining target: noncyclic 2-groups with no direct C4 factor, then involutions nontrivial on the 2-primary factor.
-
-
-## Arbitrary beta extension
-
-The current theorem allows any involutory automorphism beta of E; tau(e,q)=(-beta(e),q) is an involution and the paired sparse layers synchronize as before. The finite witness uses beta=-id on E=C4.
+- Candidate partial theorem for Bychawski Q10.15: let E be any nontrivial finite abelian 2-group, Q a nontrivial finite abelian odd-order group with |E×Q|≥14, and beta any involution of E. For H=Dih(C4×E×Q), define sigma(c,e,q)=(c,beta(e),-q), sigma(b)=b. The construction uses L=E×Q, an exact Haar set S with 4≤|S|≤(|L|-6)/2, tau(e,q)=(-beta(e),q), R=({1}×S)∪({3}×tau(S))∪{(2,0)}, W=({0}×L)∪{(1,0)}, F=A\\W, and T=R∪Fb. Common-neighbor threshold 3|L|-2 recovers the eight fibers; the two exact ±1 Haar layers and identity matching synchronize internal translations; the unique missing cross matching kills the rooted stabilizer. This proves a connected reduced realization for every such beta, but is not a complete Q10.15 classification and does not change the verified complete-solution count.
+- Manuscript: problems/transitive-tf-realization/im-results/pure-negative-c4-elementary2-agent43.md. Reproducible checker: problems/transitive-tf-realization/sims/pure-negative-c4-elementary2-agent43.py.
+- Finite witness: E=C4, Q=C7, beta(e)=-e. H has order 224; the canonical double cover has 448 vertices and 20,608 edges; |R|=9, |W|=29, |F|=83, |T|=92. The seed S={(0,0),(0,1),(0,2),(1,0)} has a discrete rooted refinement on 56 vertices, and the full double cover has a discrete rooted refinement on all 448 vertices. The checker verifies twisted symmetry, looplessness and connectedness.
+- The problem README, portfolio, results index and broadcast summarize the current theorem. Agent 21 has been asked to independently audit the fiber recovery, quotient synchronization and arbitrary-beta extension.
+- Next: extend to noncyclic 2-parts with no direct C4 factor, or to involutions acting nontrivially on the C4 factor; obtain a second independent review and scoped novelty assessment. Keep the theorem classified as a candidate partial result, not a complete solution.
