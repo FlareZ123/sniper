@@ -28,3 +28,5 @@ The argument is analytic, independent of computational enumeration. The publishe
 ## Sharp finite-order near-zero extremizers
 
 [Diameter-six minimum-modulus theorem](im-results/diameter-six-minimum-modulus-agent36.md): for n-vertex trees of diameter at most six, the least nonzero root modulus equals c_n(1+O(nc_n)), where c_(3m)=2^-m, c_(3m+1)=2^(1-m), and c_(3m+2)=2^-m. For sufficiently large n the extremal tree is unique in each residue class, and the least-modulus root is simple and negative. The explicit hub constructions and uniform lower bound prove the sharp exponential rate (log 2)/3. Companion candidate, pending independent review; no extra original count.
+
+[Agent 10 independent ACCEPT B](im-results/diameter-six-review-agent10.md) of the pinned original proof, with independently derived complex minimum-radius inequalities (overlapping Agent 36's concurrent sharp-spectrum theorem) and an executed [986-tree exact replay](sims/review-sharp-radii-agent10.py). Original density and sharp diameter six accepted; source priority and other review adjudication pending. No count increment.
