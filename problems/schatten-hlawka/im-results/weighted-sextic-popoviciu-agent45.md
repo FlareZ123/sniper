@@ -22,7 +22,7 @@ This is a weakened weighted Popoviciu inequality, with \(\lambda=49/50\) in the 
 \]
 The stronger assertion \(\lambda=1\) remains unresolved. Scalar positivity alone is not used to infer noncommutative trace positivity.
 
-The [coupled norm-transfer proof](unrestricted-sextic-coupled-bound-agent45.md) combines (1) across all four omissions of a zero-sum quadruple with the existing unweighted sextic trace supports to prove the improved unrestricted bound \(C_6\le2.84\). This upper bound allows arbitrary unequal input norms. The sharp constant and original all-\(p\) problem remain open.
+The [anisotropic norm-transfer proof](unrestricted-sextic-two-support-bound-agent45.md) combines (1) across all four omissions of a zero-sum quadruple with exact unweighted trace supports and two new unequal-coefficient seven-norm inequalities to prove \(C_6\le2.6\). This covers arbitrary unequal input norms. The sharp constant and original all-\(p\) problem remain open.
 
 ## 1. Homogeneous polynomial certificate
 
