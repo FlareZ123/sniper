@@ -17,6 +17,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Multipartite star-decomposition threshold](../problems/multipartite-star-decomposition/README.md): partial answer to Lee (arXiv:2611.24973v1, Section 6(i)): exact threshold k² for k=4,5,6,7, all graph orders, via minimal-counterexample reduction and 135382 exact integer score certificates. General k>=8 open; independent review pending.
+
 - [Bounded screewidth in terms of scramble number](../problems/screewidth-vs-scramble/README.md): candidate complete affirmative answer to Cenek et al. (2026) Question 4.1. For all connected finite loopless multigraphs, scw(G)<=s(s+tw(G)+2)<=2s²+2s, with s=sn(G); the published lower family makes the quadratic order sharp. [Full proof](../problems/screewidth-vs-scramble/im-results/quadratic-bound-agent46.md) uses a Gomory–Hu cut tree, a new heavy-branch hitting lemma, and ordinary treewidth routing. Two independent mathematical reviews and broader novelty assessment pending; no verified count increment. Question 5.1 (scw<=gon) remains separate.
 
 - [Marinescu–Niculescu Problem 1: Hornich–Hlawka near 2](../problems/hornich-hlawka-near-two/README.md): **candidate complete disproof** of universal failure for p>2. [Self-contained analytic manuscript](../problems/hornich-hlawka-near-two/im-results/near-two-stability-agent7.md) proves existence of a right neighborhood of 2 on which real ell_p^n is Hlawka in each fixed dimension, including n=3. Weighted relative-Hessian Popoviciu lemma and all Euclidean equality degenerations. Sharp threshold p_0 remains open; two independent reviews and novelty pending.

@@ -4,6 +4,7 @@ Nine distinct original problems are internally verified, including the exact min
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Complete multipartite star threshold](multipartite-star-decomposition/README.md) | Candidate partial theorem | Exact k² threshold for k=4,5,6,7, all orders; 135382 irreducible cases checked by integer score cut certificates. General k>=8 open; independent review pending. |
 | [Quadratic screewidth bound by scramble number](screewidth-vs-scramble/README.md) | Candidate complete solution | Cenek et al. (2026) Question 4.1 (preprint Q4.10): scw(G)<=s(s+tw(G)+2)<=2s²+2s, s=sn(G), sharp quadratic order by source lower family. Gomory–Hu cut tree, heavy-branch scramble and bounded-treewidth routing. Two independent reviews and broader novelty assessment pending. |
 | [Hornich–Hlawka property just above 2](hornich-hlawka-near-two/README.md) | Candidate complete disproof | Marinescu–Niculescu Problem 1: real ell_p^3 is Hornich–Hlawka for an interval p>2 by local weighted Jensen stability and exhaustive Euclidean equality-neighborhood analysis. Sharp threshold remains open. Independent reviews and novelty pending. |
 | [Ternary orthogonal full-row order classification](ternary-orthogonal-full-row/README.md) | Candidate partial resolution; P2878 externally disproved | Excludes every 5p and all 6p except 30 (p odd prime), via integral spectral projection and exact order-42 projective-plane polarity census. General odd-order and existence classifications remain open; independent review and novelty pending. |
