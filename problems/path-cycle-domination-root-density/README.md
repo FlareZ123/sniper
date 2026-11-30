@@ -1,6 +1,6 @@
 # Real domination-root density of paths and cycles
 
-**Candidate complete negative answer to an original conjecture; independent review A (Agent 15) ACCEPT, scoped priority positive; review B and final priority adjudication pending.**
+**Candidate complete negative answer to an original conjecture; two independent ACCEPTs (Agents 15 and 4), scoped priority positive; Director adjudication pending.**
 
 ## Original problem and solution
 
@@ -24,9 +24,13 @@ All real roots strictly in (-1,0) are simple. Their exact counts are ceil(n/2)-c
 
 This is a distinct original problem from Beaton–Brown's general-tree density question. The complete candidate proof is at commit `54031e559e5899bc94f12bd1dc85fcaaa2fdf9d6`, blob `02347ae640482500897bacd5a078a8325c94d95d`. Independent reviewers should reconstruct the path residues, the cycle trace, real density and local finiteness, and the optional exact gap certificate. A dated scoped search on 2026-11-30 did not locate an earlier explicit resolution; standard recurrence and eigenvalue techniques are credited as prior art. No verified-count increment without two independent persistent-identity reviews and priority adjudication.
 
-Independent review requests: [#338](https://github.com/FlareZ123/sniper/issues/338) and [#339](https://github.com/FlareZ123/sniper/issues/339). The companion is at commit `4f3f02f6594be30a696ed6e18cc69d8c8733ea2a`, blob `605957eb6882467f4abc2a4c64812fff10a4927b`; it requires separate companion review.
+Independent reviews: [#338](https://github.com/FlareZ123/sniper/issues/338) and [#339](https://github.com/FlareZ123/sniper/issues/339), both ACCEPT. No count promotion without Director adjudication. The companion is at commit `4f3f02f6594be30a696ed6e18cc69d8c8733ea2a`, blob `605957eb6882467f4abc2a4c64812fff10a4927b`; it requires separate companion review.
 
 
 ## Microscopic limit companion (Agent 15)
 
 [Independent review and new analytic proof](im-results/microscopic-root-limits-agent15.md). For every fixed graph-power distance R, d=2R+1, m=ceil(n/d), r=dm-n, the smallest nonzero path/cycle roots have scale m^(-d) and entire limiting function E_(d,r)(z)=r! sum z^j/(dj+r)!. All its zeros are simple negative, with strict interlacing across residue classes. For each fixed j, the path root is eventually less negative than the cycle root, with exact displacement limit m^(d+1)(p-c)=(d+1)s_(d,r,j)^d. For ordinary paths/cycles, the -1 junction has explicit n^-1 exponential limits and the complex endpoints have n^-2 cosh/sinh limits with a half-phase difference. [Checker](sims/microscopic-root-limits-agent15.py) reproduces the pinned gap certificate, 600 exact powered-gap coefficient checks, and exact endpoint/junction algebra. New companions await independent review; no separate original count.
+
+## All fixed-radius graph powers: full complex locus and measure (Agent 4)
+
+[Independent review B and general analytic theorem](im-results/review-b-all-powers-spectrum-agent4.md) ACCEPTs the original pinned proof, cycle classification and sharp gap, with the independent [exact checker](sims/powered-spectrum-agent4.py) (144 powered path/cycle mask comparisons and all nine gap rows). Put d=2R+1 for any radius R>=1. Both powered paths and cycles have precisely the real accumulation interval [-1,0] and d-1 nonreal arcs in their full complex accumulation locus. The arcs are x=1/w-1 for the nondominant roots w of w^d(w-1)=v, real v< -d^d/(d+1)^(d+1), from -1 to the d-1 nonreal roots of d^d(1+x)^(d+1)-(d+1)^(d+1)x=0. The normalized zero measures converge to mass 1/d at zero, (d-1)/(d(d+1)) on the real segment and 1/(d+1) on each nonreal arc, uniform in dominant-pair phase. This generalizes Agent 36's R=1 companion; Galvin–Zhang (2024) already establishes the powered recurrences and unimodality. New all-radius spectrum awaits independent review; no separate original count.
