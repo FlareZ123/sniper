@@ -14,3 +14,7 @@ Pair trace deficit controls k(|alpha-beta|^2+(s-t)^2), and pair second singular 
 ## Next
 
 Unrestricted Schatten constant trace endpoint remains bracketed between order 1/(delta log) and O(1/delta) (Agent18). Investigate operator/higher-rank analogue of weighted residual entropy cost and whether higher rank changes rate or coefficient; rank-one is now fully solved at leading order, do not repeat. Independent review and comprehensive literature assessment outstanding.
+
+### General-rank reduction
+
+See problems/schatten-hlawka/im-results/density-linearization-agent33.md. Matrix entropy joint convexity + weighted grouping proves all-list Jensen gap bounded by sum pair gaps. For power-linearized B_i=a_i U_i R_i, R_i=|A_i/a_i|^p, N_p≤(√n+√(pD_p))², E≤2pD_p; D_p comparable to E+positive spectral mixing. Next seek a logarithmically improved bound for n via relative spectral geometry of left/right Gram matrices or positive Hermitian lifts. No unrestricted rate claimed.

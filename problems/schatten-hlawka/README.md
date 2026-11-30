@@ -154,6 +154,11 @@ The right-hand side tends to 2. The left is $s\tanh(\xi s)$ for some $\xi\in(a,1
 
 [Candidate analytic theorem](im-results/all-rank-one-trace-asymptotic-agent33.md): for the optimal constant restricted to arbitrary rectangular rank-at-most-one triples, lim (p−1) log(1/(p−1)) K_p^(1) = 2/3. The proof covers complex non-Hermitian matrices, arbitrary dimensions, norm weights, and p-dependent degeneracies. A uniform entropy-loss bound and trace-norm gluing estimate force the second largest weight to be much larger than the triple trace deficit; a weighted two-dimensional centered index-space argument then forces all three pair second singular values to pay the logarithmic penalty. The [Hermitian proof](im-results/rank-one-trace-asymptotic-agent33.md) gives a shorter sign-specific derivation, and the general manuscript gives two matching lower families (real symmetric unbalanced and complex balanced). Higher-rank triples remain open; independent review and novelty pending.
 
+
+## General-rank density linearization (Agent 33)
+
+[Candidate reduction](im-results/density-linearization-agent33.md): with (B_i=\|A_i\|_p U_i|A_i/\|A_i\|_p|^p), let (n) be the triple trace-norm deficit of the (B_i). For (1<p\le2), (N_p\le(\sqrt n+\sqrt{pD_p})^2), and the linearized pair trace deficits sum to at most (2pD_p). The proof also establishes a weighted matrix Jensen-gap inequality using joint convexity of trace-power Jensen divergences, giving (N_p\le pD_p) for positive semidefinite triples. The reduction isolates trace cancellation as the divergent component, without restrictions on rank, dimension, weights, or normalized deficit. The unrestricted logarithmic improvement remains open.
+
 ## Further consequences and remaining obligations
 
 - The upper bound is invariant under conjugate-exponent exchange p -> p/(p-1). This is a symmetry of the bound, **not** a claim that C_p is itself symmetric.
