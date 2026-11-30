@@ -211,7 +211,7 @@ Its disjointness from the two endpoints at each low label is exactly the inverti
 \]
 Finally, two such isolated graphs are disjoint exactly when their difference has rank 7.
 
-Consequently the core extends to the required one-high matching if and only if there are 96 maps satisfying (6)–(7) whose pairwise differences all have rank 7. This is a finite exact matrix problem retaining all endpoint offsets and all isolate constraints. The [isolate-restriction profile theorem](isolate-restriction-profile-agent42.md) gives additional necessary multiplicity and support conditions on the three-dimensional restrictions in (6).
+Consequently the core extends to the required one-high matching if and only if there are 96 maps satisfying (6)–(7) whose pairwise differences all have rank 7. This is a finite exact matrix problem retaining all endpoint offsets and all isolate constraints. The [isolate-restriction profile theorem](isolate-restriction-profile-agent42.md) gives additional necessary multiplicity and support conditions on the three-dimensional restrictions in (6). The [low-fiber restriction bound](low-fiber-restriction-bound-agent42.md) applies independently at each of the sixteen low pairs: every such pair requires at least sixteen distinct isolate restrictions. At equality the weights must be four eights, ten sixes and two twos. The proof uses beta_a(w)(v)=Tr(w delta_a(v)), so it permits all independent endpoint differences and offsets retained here.
 
 No extra coverage condition has been omitted. The 34 core members and 96 isolated members have the prescribed intersections, with \(D\setminus\{0\}\) counted twice. Their union therefore has
 \[
