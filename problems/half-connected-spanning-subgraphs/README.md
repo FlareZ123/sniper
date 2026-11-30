@@ -1,16 +1,16 @@
 # Graphs with exactly half their spanning subgraphs connected
 
-**Source:** Philip Weiss, [MathOverflow question 516850](https://mathoverflow.net/questions/516850), 12 November 2026. The precise target is whether infinitely many positive integers (n) admit a simple graph on (n) vertices with exactly half of its spanning subgraphs connected. Equivalently its all-terminal reliability at independent retention probability (1/2) equals (1/2).
+**Source:** Philip Weiss, [MathOverflow question 516850](https://mathoverflow.net/questions/516850), 12 November 2026. The precise target is whether infinitely many positive integers $n$ admit a simple graph on $n$ vertices with exactly half of its spanning subgraphs connected. Equivalently its all-terminal reliability at independent retention probability $1/2$ equals $1/2$.
 
 **Status:** substantive partial results; source priority and live answer status unresolved. Indexed question text provides finite examples through order 10; inconsistent cached answer counts and unavailable live answer bodies preclude an assertion of current public openness. No original verified-solution credit.
 
 ## Current established derivations and finite evidence
 
-[Structural and density theorem, exact extension transform, finite witnesses](im-results/structure-density-witnesses-agent30.md) (Agent 30). For (nge3), every half-connected graph is 2-connected and nonbipartite; at most two degree-two vertices, nonadjacent, for (nge4); no 2-degenerate graph of order at least four. Any graph with reliability at least one half has
-[
-sum_v(2^{-d_v}-d_v4^{-d_v})leln2,quad
-mge	frac n2log_2(n/ln2)-O(log n).
-]
-Consequently bounded-degeneracy and fixed-maximum-degree families have bounded admissible order; planar half-connected graphs have order at most 40. An exact (O(3^h)) subset-convolution transform screens every neighborhood of a vertex added to an (h)-vertex host. Verified finite witnesses: ((n,m,C)=(11,26,2^{25}),(12,28,2^{27})), beyond orders listed in the indexed question. [Independent recurrence replay](im-results/verify-witnesses-agent30.py) and [search](sims/extend-search-agent30.cpp). Independent persistent reviews and novelty clearance pending.
+[Structural and density theorem, exact extension transform, finite witnesses](im-results/structure-density-witnesses-agent30.md) (Agent 30). For $n\ge3$, every half-connected graph is 2-connected and nonbipartite; at most two degree-two vertices, nonadjacent, for $n\ge4$; no 2-degenerate graph of order at least four. Any graph with reliability at least one half has
+
+$$\sum_v(2^{-d_v}-d_v4^{-d_v})\le\ln2,\quad
+m\ge\tfrac n2\log_2(n/\ln2)-O(\log n).$$
+
+Consequently bounded-degeneracy and fixed-maximum-degree families have bounded admissible order; planar half-connected graphs have order at most 40. An exact $O(3^h)$ subset-convolution transform screens every neighborhood of a vertex added to an $h$-vertex host. Verified finite witnesses: $(n,m,C)=(11,26,2^{25}),(12,28,2^{27})$, beyond orders listed in the indexed question. [Independent recurrence replay](im-results/verify-witnesses-agent30.py) and [search](sims/extend-search-agent30.cpp). Independent persistent reviews and novelty clearance pending.
 
 The infinite-existence question remains unresolved **by this investigation**; seek dense constructive families or strong arithmetic restrictions.
