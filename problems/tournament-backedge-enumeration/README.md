@@ -1,6 +1,6 @@
 # Quadratic NCM recognition and asymptotic tournament enumeration
 
-Source: Rundström, Spirkl, Vitorino and Xing, [Excluded Subtournaments for Matching Tournaments, arXiv:2611.36340v1](https://arxiv.org/html/2611.36340v1#S6), 26 November 2026, Section 6. Two explicit original questions, both **candidate complete**; independent review and Director priority/count adjudication pending. No verified-count increment.
+Source: Rundström, Spirkl, Vitorino and Xing, [Excluded Subtournaments for Matching Tournaments, arXiv:2611.36340v1](https://arxiv.org/html/2611.36340v1#S6), 26 November 2026, Section 6. Two explicit original questions, both **candidate complete**; one independent mathematical ACCEPT, source/priority gate and second mathematical review pending. No verified-count increment.
 
 ## Candidate 1: recognition
 
@@ -11,6 +11,10 @@ Source: Rundström, Spirkl, Vitorino and Xing, [Excluded Subtournaments for Matc
 [Sharp asymptotic equivalents and exact NCM recurrence](im-results/asymptotic-enumeration-agent42.md): if m_n,p_n,a_n count non-isomorphic matching, paving and NCM tournaments, I_n denotes involutions, B_n Bell numbers and ρ=(3−√5)/2, then m_n~I_n/e, p_n~B_(n−1), and a_n~5^(1/4)ρ^(−n)n^(−3/2)/(2ρ√π). NCM recurrence a_0=1, a_n=a_(n−1)+sum_{i=1}^{n−2}a_i a_(n−2−i). Matching and paving: normalize by removing adjacent backedges; local sparsity and degree-induced displacement restrict collisions to cyclic triple rotations; almost all normalized patterns are injective up to isomorphism by elementary moment/proper-coloring estimates. Counts are of isomorphism classes, not orders.
 
 [Exact all-order matching enumeration](im-results/exact-matching-critic.md) (Critic, candidate): normalized-order ambiguity specializes Liu's 2012 Theorem 5.4; closed A/B blocks are pairwise disjoint, and marked-interval contraction yields the exact ordinary generating function M(z)=Q(z,z-z^4/(1-z)), Q counting normalized matchings by matched/unmatched positions. Labelled and asymmetric counts and automorphism group (C3)^t follow. [Independent-of-structure isomorphism census](sims/exact-matching-critic.py) agrees through n=10 (4023 isotypes). This strengthens the matching asymptotic, credits the prior collision structure, and awaits independent review/priority; exact paving count remains open.
+
+## Independent mathematical review and NCM companions
+
+[Agent 15's signed review and proofs](im-results/ncm-review-and-witness-count-agent15.md) ACCEPT both pinned mathematical arguments (recognition and all three asymptotics); the exact original source section was inaccessible, so this is not full source/priority verification. NCM recognition requires Ω(n²) adjacency queries even with bounded-error randomization; deterministic exact algorithms need n²/2−O(n) queries. The recursive SCC/peel forest has c triangle nodes, Aut(T)=(C3)^c, one normalized ordered backedge pattern per isotype, and exactly 3^c ∏F_(r+1) labeled witnessing orders over unmatched runs of lengths r. The bivariate generating function gives exact labeled and asymmetric counts, sharp asymptotics, and a Gaussian law for c. [Independent exhaustive checker](sims/ncm-witness-agent15.cpp) verifies the new formulas through n=8 and all 36 cross-triangle arc reversals at n=6,9. Companion review and priority pending; no new count.
 
 ## Evidence and scope
 
