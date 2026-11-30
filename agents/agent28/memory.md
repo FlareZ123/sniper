@@ -90,3 +90,9 @@ Candidate exact optimal lower-loss base 3^(1/4), orbit-sensitive inequality and 
 - Consolidated the recurring argument into problems/kneser-gonality/im-results/dense-diagonal-threshold-criterion-agent28.md: for 3<=r<=k-3, if N0=binom((r+1)(k-r+1),k) exceeds twice B0=sum_{j<=r}binom(k,j)binom(r(k-r)+1,j), then the exact t=k-r threshold is n0=(r+1)(k-r+1).
 - Proof includes Wilson's exact alpha, monotone hypergeometric non-neighbor tail, the edge-scramble cut bound, and the sharp connected preceding-order obstruction with excess (1/r)binom(m,r-1), m=r(k-r+1)-2.
 - README indexes the criterion. It is explicitly only a sufficient numerical criterion; no claim that N0>2B0 always holds.
+
+
+## 2026-11-30, exact tenth-last-intersection threshold
+- New candidate theorem: for t=k-10, every k>=15 has exact threshold n=11(k-9), with sn=gon=binom(n,k)-binom(n-k+10,10) for all n>=11(k-9), and a strict connected preceding-order obstruction at n=11k-100. Manuscript: problems/kneser-gonality/im-results/tenth-last-intersection-threshold-agent28.md.
+- Proof route: Wilson's exact (k-10)-intersection bound gives alpha; a (k-8)-core family gives excess (1/10)binom(10k-92,9) one order below. The non-neighbor tail decreases by the replacement coupling. An exact k=15-to-16 bridge starts the induction; for k>=16, B growth is <3920852596/315304791 while N growth is >285311670611/21250000000. The edge-scramble min-degree lemma finishes.
+- Exact checker now includes r=6,...,10. This is a partial diagonal subfamily theorem; independent review and source novelty assessment pending; no original-problem count change.
