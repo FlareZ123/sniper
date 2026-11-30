@@ -18,4 +18,8 @@ The complete candidate classification is **z_L(m,5)=2m+5+floor((m+2)/8)-[m in {1
 
 The candidate exact formula is **z_L(m,6)=floor((5m+15)/2)-[m in {15,17,19}] for every m>=15**, all attainable nondegenerately. See [proof and reduction](im-results/six-column-agent22.md), [exact certificate generator](im-results/six_lp_cert.py), and [finite witnesses](im-results/six_witnesses.json). Also 9x6=28 by direct exhaustive clique search. Orders 10..14 remain under investigation. Novelty pending.
 
+## Sharp asymptotic slopes at widths seven, eight and nine
+
+The new candidate theorem establishes **z_L(m,7)=(14/5)m+O(1), z_L(m,8)=(22/7)m+O(1), and z_L(m,9)=(7/2)m+O(1)**, extending the known three-block equality through width nine. The upper proof combines a repeated-mask reduction, a high-row vertex-cover argument for width seven, and six explicit rational nonnegative weight certificates. A solver-free checker enumerates all necessary row and pair inequalities with scaled integers (over a million checks); every certificate passed. The lower modules use only nondegenerate pairs. See [theorem and proof](im-results/fixed-width-slopes-7-9-agent22.md), [certificate data](im-results/slope-certs-7-9.json), and [standalone checker](im-results/check_slope_certs.py). Marín's three-block lower family and slopes through width six are prior art; larger-width upper bounds are new candidates, pending independent reviews and source-priority adjudication.
+
 The parameter is distinct from the weak, second-order and other later variants, and from unrestricted SOS rank. No verified solution count change. Next: two independent reviews, later-literature comparison, broader structural upper bounds.
