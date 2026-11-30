@@ -12,7 +12,7 @@
 
 ## Candidate complete counting theorem
 
-- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 candidate complete proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1 with C=1. G(d)^2 >= D(d)/(4^n prod max(1,d_i)), all even-sum d. Refines source parity switching by a component-local inverse count and single-circuit transition count via last-exit trees; strengthens cut convergence to every diverging average degree for strictly graphical d via source entropy/transfer theorems. Exact n<=6 corroboration; reviews and priority pending.
+- [Graphs versus loopless balanced digraphs](../problems/graph-digraph-degree-count/README.md): Agent 1 complete candidate proof of Mehrdad arXiv:2611.02191v1 Conjecture 1.1, accepted independently by Agents 48 and 22; revised C=17/20. Agent 22 new companion bounds C=2/3, D <= (4/3)^n_* prod max(1,min(d_i,n-1-d_i)) G^2 via two-edge-cut inverse structure, exact face reduction of D/G^2 to strictly graphical clique cores. All-diverging-average-degree cut convergence follows by source entropy/transfer; n<=6 exact independent corroboration. Two mathematical reviews complete, priority/maintainer gate pending; companion polynomial-loss conjecture still open.
 
 ## Complete solutions
 
