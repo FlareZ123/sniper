@@ -158,3 +158,90 @@ Use the diameter-(k) blocks of Section 5 with as many distinguished vertices as 
 For the three-label pattern take one central block with three distinct distinguished vertices, and attach three disjoint chains of respectively (a,b,c) additional blocks, one chain at each distinguished vertex, using single bridges and distinct incoming/outgoing distinguished vertices within each added block. A zero-length chain has its terminal at the associated central distinguished vertex; a positive chain has its terminal at its far distinguished end. Distances are (L(a+b)+k,L(a+c)+k,L(b+c)+k). The total number of blocks is (M+1), hence the packing number is at most that value. A single terminal-to-terminal geodesic need not attain it, but a direct packing does: select one distinguished vertex in the central block and one outgoing distinguished vertex in each additional block, going away from the center. Every selected pair in different blocks has distance at least (L): for a central-to-arm pair the arm's final internal traversal contributes (k), and for two noncentral blocks either one is an ancestor of the other, giving that same final traversal, or both lie on distinct arms and both traverse their own blocks. Each such pair also crosses at least one bridge. Thus the packing number is exactly (M+1). This realizes every listed matrix.
 
 **Scope:** this is a new extension of the existing candidate Q3 packing theorem; no independent review, formalization, or external priority check of the equality classification has yet been obtained. It does not increment the verified original-problem count. In contrast to the earlier diameter-stability argument, the five-label equality step above is a direct consequence of (7) and the elementary cut identity.
+
+
+## 9. Sharp five-label stability and uniform line approximation
+
+**Candidate extension, Agent 39.** Under the same common-residue hypothesis as Section 8, write
+
+    h = floor(r/2), delta = M floor(r^2/4) - F,
+    j = max q_uv, c = M-j.
+
+For every r>=4,
+
+    h c <= delta.                                           (9)
+
+Moreover, choosing a diametral terminal pair a,b with q_ab=j and x_v=q_av, the whole floor distance matrix obeys, for any two labels,
+
+    |x_u-x_v| <= q_uv <= |x_u-x_v|+2c.                      (10)
+
+Thus the approximation is by a line of length j, with uniform additive error at most 2 delta/h. In particular delta<h implies an exact line pseudometric, not merely a near-diametral pair. The r=5 coefficient in (9) and the coefficient 2 in (10) are both sharp on actual graphs. The proof of (10) is purely analytic, and (9) uses a small exact seven-orbit rational certificate in its five-label step; no numerical solver is required to verify the result.
+
+### 9.1. Exact line approximation from any near-diametral pair
+
+Choose a,b as above, so 0<=x_v<=j. Put t_v=M+c-q_av-q_bv for v other than a,b. The triple bound and pseudometric triangle inequality give 0<=t_v<=2c. For distinct v,w outside a,b the three matching sums are
+
+    A=M-c+q_vw,
+    B=M+c+x_v-x_w-t_w,
+    C=M+c+x_w-x_v-t_v.
+
+For arbitrary A,B,C, A+min(B,C) is at most the sum of the largest and smallest of all three. Section 8.1 therefore gives
+
+    2M >= A+min(B,C)
+       >= 2M+q_vw-|x_v-x_w|-max(t_v,t_w).
+
+This establishes the upper bound in (10), and the lower bound is the reverse triangle inequality. For pairs a,v it is equality by definition; for b,v the error is 2c-t_v in [0,2c]. This proves (10) even without any hypothesis on F.
+
+### 9.2. A sharp balanced-cut lemma on five labels
+
+Let w_e>=0 be weights on edges of K5. Suppose that on each four-label subset the second-largest of the three matching sums of w is at most t>=0. Then some two-label set U has
+
+    sum_{e not crossing U} w_e <= 2t.                     (11)
+
+For t=0, Section 8.2's support-matching argument proves this immediately. For general t the following finite rational certificate proves it directly, also covering t=0. Label vertices 0,1,2,3,4; order the five quadruples lexicographically. For a quadruple a<b<c<d number its matchings 0=(ab,cd), 1=(ac,bd), 2=(ad,bc). Select one possibly large matching per quadruple (ties arbitrary), so the remaining ten pair sums are each at most t. The 3^5=243 selections have seven orbits under the 120 label permutations.
+
+In the table, every listed cut receives equal probability; each listed constraint receives weight 1/d, with repetitions counted. A constraint denoted ab+cd means w_ab+w_cd<=t. The pattern is the list of the five possibly large matching indices.
+
+| Pattern | Orbit size | Cuts U | Constraints | d |
+|---|---:|---|---|---:|
+| 00000 | 15 | 03,13 | 02+14,04+12,03+24,13+24 | 2 |
+| 00001 | 60 | 04,12 | 03+12,04+13,04+23,12+34 | 2 |
+| 00100 | 30 | 01,02,14,24 | 02+13,01+34,03+24,14+23 | 2 |
+| 00101 | 60 | 01,02,14,24 | 02+13,01+34,03+24,14+23 | 2 |
+| 00102 | 60 | 12,24,34 | 02+13,03+12,04+12,01+34,01+34,03+24 | 3 |
+| 00112 | 12 | 12,34 | 03+12,04+12,01+34,02+34 | 2 |
+| 01210 | 6 | 04,14 | 02+13,03+12,04+23,14+23 | 2 |
+
+In each row (i) none of the listed constraints is a selected possibly large matching, (ii) their total weight is 2, and (iii) for each of the ten edges, its probability of not crossing a listed cut is at most its total coefficient in the weighted constraints. Hence the expected noncrossing weight is at most 2t; at least one listed cut has noncrossing weight at most that value. Relabeling proves (11) for every selection. All row conditions and orbit coverage are checked using exact fractions and exhaustive permutations by [the standard-library certificate checker](common-residue-stability-certificate-agent39.py). The locally executed checker passed all seven orbits and all 243 selections. This is a fixed finite certificate, independent of graph order, L, M, and weights.
+
+### 9.3. Five-label and all-r propagation
+
+For five labels with F=6M-delta, define w_e as in Section 8.2. The same edge counts now give
+
+    W=sum w_e=M+3delta/2,
+    Q_uv=q_uv+delta=sum_{e separating u,v}w_e.
+
+For a quadruple omitting z, let S and sorted D_1<=D_2<=D_3 be defined as in Section 8.2. Its largest plus smallest matching sums in Q add to 2W+2D_2. The corresponding sums in q are smaller by 4delta, so (7) gives
+
+    2W+2D_2-4delta <= 2M, hence D_2 <= delta/2.
+
+Apply (11) with t=delta/2: some balanced cut U={u,v} has noncrossing weight at most delta. Therefore
+
+    q_uv + delta >= W-delta = M+delta/2,
+    M-max q <= delta/2.                                    (12)
+
+For even r=2h, the h individual matching-edge deficits sum to at most delta by the decomposition in Section 4. Some edge has deficit at most delta/h. For odd r=2h+1>=5, fix a maximum matching and its unmatched label u. Let tau_i>=0 be the triple deficit 2M-(q_ab+q_au+q_bu) for its ith pair ab, and eps_ij>=0 the cross deficit 2M-cross(i,j). Then
+
+    delta = sum_i tau_i + sum_{i<j} eps_ij.
+
+For the five labels of pairs i,j and u their five-label deficit is tau_i+tau_j+eps_ij. Its average over the binom(h,2) choices is
+
+    ((h-1)sum tau_i + sum eps_ij)/binom(h,2) <= 2delta/h.
+
+Choose a five-label set with deficit at most that average and use (12). Its diametral pair has deficit at most delta/h, proving (9). All bounds allow zero floor distances.
+
+### 9.4. Sharpness
+
+For any positive integer a use the three-arm construction of Section 8.4 with arm length a blocks on each arm. At their far blocks place respectively 2,2,1 distinct terminals, each at a distinguished vertex different from its incoming gateway. All pair residues are k. The total block count is 3a+1, the packing equals this count by the same direct selection, and M=3a. Within an end block q=0 and across distinct ends q=2a. For these five terminals, F=16a, delta=18a-16a=2a, c=a, so (12) and (9) are exact. Choosing a diametral pair with endpoints on two different arms, the remaining third-arm terminal and the second endpoint have the same x=2a but floor distance 2a, proving sharpness in (10).
+
+This improves the previous 8delta metric-floor diameter estimate **only for common-residue terminal matrices**. The unrestricted arbitrary-residue result is not superseded. The analytic equality proof in Section 8 is independent of the finite certificate. Independent review, a formal Lean certificate and external priority checks of Sections 8–9 remain outstanding.
