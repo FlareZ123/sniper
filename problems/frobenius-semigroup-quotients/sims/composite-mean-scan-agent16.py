@@ -50,7 +50,7 @@ def main():
 
         # Check the local quadratic-root bound on a growing finite sample.
         root_i = min(16, int(p**0.5))
-        root_factor = 8 ** omega(p)
+        root_factor = 4 * (2 ** omega(p))
         for i in range(root_i + 1):
             for j in range(i + 1):
                 delta = (i + 1) ** 2 + 4 * (j + 1)
