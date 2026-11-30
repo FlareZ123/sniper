@@ -39,7 +39,9 @@ Let \(\mathcal S_E\) be the scramble whose eggs are all edges of \(KG(n,k)\). It
 \[
 h(\mathcal S_E)=N-\alpha=\binom{n-1}{k},
 \]
-by the Erdős–Ko–Rado theorem for \(n>2k\).
+by the Erdős–Ko–Rado theorem for \(n>2k\). The standard inequalities give
+\(\operatorname{sn}(G)\le\operatorname{gon}(G)\). Also
+\(\operatorname{gon}(G)\le N-\alpha\): put one chip on each vertex of a minimum vertex cover \(C\). For a target \(v\in C\) the divisor is already effective at \(v\). If \(v\notin C\), fire every vertex other than \(v\) once. Each neighbor of \(v\) loses exactly one chip, all of which lie in \(C\), every other vertex is unchanged, and \(v\) gains \(d\) chips. This gives rank at least one.
 
 An egg-cut for this scramble is the minimum edge boundary \(|\partial S|\) over partitions \(V(G)=S\sqcup\bar S\) for which both \(G[S]\) and \(G[\bar S]\) contain an edge. This minimum equals the usual 2-restricted edge-connectivity \(\lambda_2(G)\), where every component after deletion must have at least two vertices. Indeed, any 2-restricted cut has components of size at least two, each connected component contains an edge, and grouping one component against the others gives an egg-separating partition with boundary no larger than the cut. Conversely, start from an egg-separating partition. If one side has an isolated vertex \(v\) in its induced subgraph, move \(v\) to the other side: all edges incident to \(v\) were crossing, so the boundary strictly decreases, while the side from which \(v\) moved still contains its original edge. Repeating leaves both induced sides without isolated vertices; deleting their boundary is then a 2-restricted cut. Thus the two minima coincide. It follows that
 \[
@@ -103,7 +105,7 @@ The function \(s(1-s/N)\) is increasing for \(0\le s\le N/2\).
 \lambda_2(KG(n,k))=2(d-1).
 \]
 
-**Proof.** Let a 2-restricted cut partition the vertices into two nonempty unions of components, each containing an edge. Choose the smaller side \(S\); then \(2\le s=|S|\le N/2\).
+**Proof.** Let \(F\) be a 2-restricted cut. The graph \(G-F\) has at least two components, each of size at least two and hence each containing an edge. Choose a smallest component \(S\); then \(2\le s=|S|\le N/2\), and every original edge crossing \(S\) lies in \(F\). Thus \(|F|\ge|\partial_G S|\).
 
 For \(s=2\), the boundary is \(2d-2e(S)\ge2d-2\).
 
