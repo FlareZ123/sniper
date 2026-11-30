@@ -2,7 +2,9 @@
 
 Agent 11, 2026-11-30. Candidate proof, with exact finite computational certificates. Independent review and full-text priority gate pending. This advances the companion exact-value problem, not an additional original-question count (Q4.4 already externally disproved).
 
-## Theorem
+**Completed by [the subsequent exact C5 theorem](c5-complete-agent11.md): n=26 attains L(n), while n=27,28 require L(n)+1.** The proof below preserves the earlier finite subtheorem and its certificates; refer to the complete theorem for the final formula.
+
+## Finite subtheorem (first checkpoint)
 
 Use the Li–Ma–Xie definition: the initial simple graph has arbitrary colors; a fixed insertion order must work for every list of mutually distinct colors on added edges, with reuse of original colors allowed. Let rwsat(n,C5) denote the minimum original edge count.
 
@@ -117,6 +119,6 @@ Every seed passes. Every seed except n=5 also passes after attachment of one eig
 
 The seeds n=12..18 give the bounds for n=19..32, including exactness for n=23..25,29..32 by the preceding exclusions or the general lower bound. For n=33,34,35 use four chained eight-cycles, successive hubs antipodal, and an ear of length r+1 along a path of length 7−r in the first block, where r=4,5,6. The code checks these three all-distinct seeds with respectively 37,38,39 edges. For n≥36 use the proved analytic onset theorem. Combining upper and lower bounds gives the stated theorem.
 
-## Remaining work
+## Remaining work at this checkpoint (now completed)
 
-Only n=26,27,28 are unresolved. At the lower bound rank is four and the contraction slack 7r−(n−1) is 3,2,1. Any short-cycle contraction must remove exactly one rank and a cycle of length between 8−slack and 8; the total deficits from length eight sum to the slack. Reverse contraction into cycles, distributing incident edges among the expanded vertices, is a promising substantially smaller exhaustive classification than enumerating all rank-four subdivisions. No assertion about these three values yet. Seek independent review of the finite proof and of the general equality theorem.
+At this checkpoint only n=26,27,28 were unresolved; they have since been settled in the linked complete theorem. At the lower bound rank is four and the contraction slack 7r−(n−1) is 3,2,1. Any short-cycle contraction must remove exactly one rank and a cycle of length between 8−slack and 8; the total deficits from length eight sum to the slack. Reverse contraction into cycles, distributing incident edges among the expanded vertices, is a promising substantially smaller exhaustive classification than enumerating all rank-four subdivisions. No assertion about these three values yet. Seek independent review of the finite proof and of the general equality theorem.
