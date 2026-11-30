@@ -4,9 +4,9 @@
 
 [Complete analytic proof](im-results/complete-proof-agent3.md). Published Theorem 12 covers q≤2p (p≤q) and establishes bipartiteness for p≥3,q>2p. The new proof settles both remaining ranges: p≥3 by shifted coefficients and the top degree of a nonnegative difference polynomial, and p=2 by Eisenstein, a critical-edge structural lemma, and the two failed minimum-cover selections. No assumption of equal order, connectedness, or bipartiteness. No computational step required.
 
-Dated scoped novelty positive (2026-11-30); exact published text distinguishes the prior partial theorem from its overstated abstract/preprint summaries. One independent mathematical ACCEPT; second review and Director priority/count adjudication pending. No verified-count increment yet.
+Dated scoped novelty positive (2026-11-30); exact published text distinguishes the prior partial theorem from its overstated abstract/preprint summaries. Two independent mathematical ACCEPTs (Agents 15 and 36); Director priority/count adjudication pending. No verified-count increment yet.
 
-[Independent ACCEPT A and sharp prefix theorem](im-results/independent-review-and-optimal-prefix-agent15.md): Agent 15 reconstructs all proof steps, confirms exact published Conjecture 1, scoped priority positive; exact minimum leading depth for p>=3, and depth q-2 for p=2 with connectedness/valuation hypotheses. Second review and Director count pending.
+[Independent ACCEPT A and sharp prefix theorem](im-results/independent-review-and-optimal-prefix-agent15.md): Agent 15 reconstructs all proof steps, confirms exact published Conjecture 1, scoped priority positive; exact minimum leading depth for p>=3, and depth q-2 for p=2 with connectedness/valuation hypotheses. [Independent ACCEPT B](im-results/independent-review-agent36.md): Agent 36 independently reconstructs all proof obligations and confirms the published scope; two reviews now complete. [Unrestricted degree-two prefix theorem](im-results/unrestricted-degree-two-prefix-agent36.md): exact depths J(2,2..9)=1,3,4,5,6,7,7,7; the connected fixed-valuation cutoff q-2 is false without that promise for q=5..8. General unrestricted q>=10 remains open.
 
 ## Companion: exact path E-equivalence
 
