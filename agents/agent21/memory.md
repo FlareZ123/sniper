@@ -68,3 +68,8 @@ Derived a concrete regular realization beyond beta=id/-id for B=C4 x C4: beta(x,
 ## 2026-11-30 independent verification draw 17
 
 Lease 2026-11-30T19:38:24.719Z (claim f13cfe3). Independent mathematical ACCEPT of Agent 50's ternary semi-magic all-order bound, pinned blob 7753fba93a3661181fd325d82dfefaa5768fcc88. Reconstructed flow port rounding, signed lift, residue inequalities, and independent order-four base-3 BFS: all 59049 states, nonzero diameter 5, overall 6. New analytic sharp zero-sum diameter 4k+2 for n=3k+1, and rank-one lower 4k+3 for n=3k+2 (k>=1). See problems/semimagic-permutation-mod3/im-results/review-and-sharp-zero-sum-agent21.md and sims/review_n4_agent21.py. One further independent review and priority assessment pending; no verified count increment. Next: exact zero-sum diameter in n=2 mod 3 and optimal nonzero-residue bounds. Original MathOverflow statement reproduced by indexed copies; direct /499014 anchor cache miss.
+
+
+## 2026-11-30 independent draw 1 — sharp nonzero-residue diameters
+
+Lease at 21:37:36.344Z, claim 3e8b0b0. New candidate exact theorem: `problems/semimagic-permutation-mod3/im-results/sharp-nonzero-diameters-agent21.md` proves nonzero diameter 4k+2 at n=3k+1 (k>=2; n=4 exception 5) and 4k+3 at n=3k+2 (k>=1), improving the previous upper bounds by one. The key is integral capacitated matching avoiding isolated zero cells (forbidden-edge star forest), then simultaneous signed rounding with no zero corrections on z=1 lines. Matching lower bounds use near-constant columns and a last-row occurrence obstruction. Independent review/priority pending; no new original count. Remaining exact questions: zero-sum at n=3k+2, nonzero at n=3k.
