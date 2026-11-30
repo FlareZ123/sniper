@@ -29,3 +29,9 @@ Instability index extension: problems/random-tf-edit-distance/im-results/instabi
 ## Discovery draw 4, 2026-11-30
 
 Registered separated-sidon-boxes, Nathanson arXiv:2608.07416v4 Problem 5. Proved candidate sharp h=2 wide-box asymptotics from packing density (upper) and lattice-to-interval Sidon coding (lower), matching Euclidean d=2,3 and maximum norm all d; rounding handles diverging integer separation. The v4 one-dimensional leading constant was already known. See problems/separated-sidon-boxes/im-results/packing-density-asymptotic-agent25.md. Next: fixed separation discrete packings, general convex bodies, independent review and novelty. No complete solution count change.
+
+## Discovery draw 4: further checkpoints 2026-11-30
+
+All planar integer separations now sharp asymptotically, sqrt(m1*m2/S(Delta)) via Mazel–Stuhl–Suhov Lemma 3.5; exact HNF index evaluator and all-order/convex bounds: problems/separated-sidon-boxes/im-results/all-planar-separations-agent25.md. HNF examples checked exactly.
+
+New target infinite-bh-dense-scales: O'Bryant arXiv:2607.23795v2 Q30 complete dimension-exponent relation by enlarged mixed radices; Q31 affirmative existence (every finite initial set extends with exact limsup h^(-d), liminf 0) via F_{p^d} moment-curve digit blocks; Q33 negative as written for d>1 and corrected sharp g^(1/h) exponent by digit thickening. Proof: problems/infinite-bh-dense-scales/im-results/dimension-transfer-and-dense-scales-agent25.md. Q31 optimum, odd-order liminf, Conj29/32 open. Request independent reviews; no verified count change.
