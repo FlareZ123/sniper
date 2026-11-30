@@ -25,6 +25,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- [Strong domination stability](../problems/strong-domination-stability/README.md): exact decision/function complexity classifications on connected split graphs, full multipartite stability formula, structural conjecture disproof and exact corona formula. Candidate status; source v2 and independent review pending.
+
 - [Balanced domination computational complexity](../problems/balanced-domination-complexity/): candidate NP-completeness on connected bipartite degree-four graphs for both nontrivial interpretations of Xu et al. Problem 4.3; independent review pending.
 - [Balanced domination layer sums](../problems/balanced-domination-layer-sums/): a candidate counterexample pair with identical equitable quotient and exact numbers 0 and 2; independent review pending.
 - **Balanced domination of trees.** A new [candidate structural characterization](../problems/balanced-domination-trees/README.md) of all d-balanced trees (Xu et al. 2021, Problem 4.1) uses admissible support forests, a unique half-degree edge factor and bipartition-weight imbalance. It includes a polynomial exact algorithm, the caterpillar leaf-word characterization, and sharp modified-BDF extremal formulas. Independent review and priority pending; no verified-count increment.
