@@ -1,0 +1,5 @@
+# Approximately prescribed degree sequences
+
+**Source:** Mehrdad, arXiv:1401.0220v4, Question 1 (§2.8), Assumption 2.5, Theorem 2.8.
+
+**Status: candidate substantial answer.** [Parameter-compression and sparse coupling theorem](im-results/regularized-approximate-degree-agent1.md) removes degree-distribution condition (2.9) and permits every fixed tolerance exponent 1/2<a<1 whenever average degree b satisfies b^(1-a)>>log² n (in particular every polynomial growth rate). In this range the uniform approximate-degree graph couples to the beta model with expected edge symmetric difference o(sum d), implying all fixed weighted tree distances tend to zero. Exact-degree version works whenever b→∞. A strict graphic all-ones sequence disproves literal convergence without any degree-growth hypothesis. Arbitrarily slowly diverging b for approximate degrees and odd total degree are not settled. Uses [graph-digraph count](../graph-digraph-degree-count/README.md) and bypasses the [false logarithmic beta-parameter conjecture](../beta-model-parameter-growth/README.md). Independent review and novelty pending.
