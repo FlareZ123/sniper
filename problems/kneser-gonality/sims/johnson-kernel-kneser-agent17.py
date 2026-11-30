@@ -149,8 +149,7 @@ def shadow(g,L,t):
   for f in range(3):
    den=Q(h*h,k+h-f*h)-s
    if den<=0:counts=None;break
-   m=((h-s)/den).__floor__()
-   counts.append(Q(3*m,3-f))
+   m=((h-s)/den).__floor__();counts.append(Q(3*m,3-f))
   direct=max(counts)/comb(k+s-1,s) if counts is not None else None
   coeff+=min(kk,direct) if direct is not None else kk
   if coeff>=1:return False
