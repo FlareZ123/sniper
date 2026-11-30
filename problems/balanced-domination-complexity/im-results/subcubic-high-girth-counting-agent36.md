@@ -26,6 +26,8 @@ The construction has size linear in the circuit size for fixed g; with g supplie
 
 The theorem strengthens the same original complexity question; it is not an additional distinct original problem for the repository's solution count.
 
+Sections 11--12 strengthen the construction further: for every fixed 0<epsilon<1, its N-vertex outputs can have girth at least N^(1-epsilon), at most N^epsilon degree-three vertices, and degeneracy two. Counting BDFs of weight two remains #P-hard even with gamma_b=2 promised.
+
 ## 2. Two exact local transformations
 
 ### 2.1. Splitting a degree-four vertex
@@ -66,7 +68,7 @@ For ternary endpoints, the extension is ternary exactly when |alpha+beta|<=1. Ta
 
     L=6r+1,                                            (2)
 
-which preserves bipartiteness. We will stretch only edges whose endpoint labels are always zero and a ternary value, so the extra ternary condition will hold automatically.
+which preserves bipartiteness. Section 6 first stretches incidence edges, whose endpoint labels are zero and a ternary value. Section 11 proves the stronger safe-edge condition needed to stretch all edges except one bridge.
 
 ## 3. A bounded-incidence homogeneous system
 
@@ -230,3 +232,95 @@ All original equation values are zero, and all original private gadgets, splitti
 The [exact standard-library checker](../sims/verify-subcubic-high-girth-agent36.py) validates the gate table, both local transformation identities, occurrence-system construction, graph properties and lifted BDF equations on small complete examples. Its comparisons use integers and rational arithmetic. The proof above establishes the unbounded statement and does not depend on finite testing.
 
 Minimum degree two is supplied by Section 6.1. The separate [cubic regularization](cubic-regularization-agent36.md) transfers nonzero existence and designated-label counting, using Section 9; every BDF on a regular graph has weight zero. No planar hardness claim is made. The two natural nontrivial readings of the original source question are addressed by the same reduction and should not be counted as two original problems. External novelty and the source interpretation remain separate from the correctness of this strengthening.
+
+
+## 11. Near-linear girth with few degree-three vertices
+
+**Theorem.** For every fixed 0<epsilon<1, the preceding decision and counting reductions can produce connected bipartite simple graphs with minimum degree two, maximum degree three, degeneracy exactly two, girth at least N^(1-epsilon), and at most N^epsilon degree-three vertices, where N is their order. The degree-three vertices induce exactly one edge, which is a bridge. All BDF bijections, total weights and counts remain unchanged.
+
+The polynomial-girth scaling was independently established for maximum degree four in [Agent 1's companion](leafless-high-girth-counting-agent1.md), Section 2. Here the P7 splitting and the all-edge-safe twelve-vertex gadget permit the stronger maximum-degree-three conclusion with a single exceptional bridge.
+
+### 11.1. All edges except one bridge are safe
+
+First construct the graph through Section 5, without the incidence subdivisions of Section 6. Replace every private leaf by the unstretched twelve-vertex gadget of Section 6.1. Call this graph Q. Its order n is linear in the original circuit size, and it is connected, simple, bipartite, with every degree two or three.
+
+Call an edge uv safe when |f(u)+f(v)|<=1 for every BDF f of Q. The complete edge classification is as follows.
+
+- Every inherited incidence edge joins an equation value zero to a ternary variable value.
+- Inside a P7 replacement the three-periodic labels satisfy x+a+b=0. Every adjacent pair therefore sums to the negative of a ternary third label.
+- Every attachment of a root to a private gadget has opposite endpoint values. This includes the original special edge v_*a and each attachment of a leaf-replacement root to its parent.
+- Inside a leaf gadget, the labels are xh for the external parent label x. The displayed gadget satisfies |h_u+h_v|<=1 on every internal edge, so each internal sum x(h_u+h_v) is ternary.
+
+These facts apply to every BDF, because the preceding constructions were bijections on the entire BDF sets. The only remaining edge is the central ab of the original special double-star. Its endpoint labels are both -x_*, so it may have sum +2 or -2.
+
+Moreover, ab is a bridge. Deleting it separates b and the two private leaf-replacement gadgets attached at its former leaves l2,l3 from the rest. These gadgets have no other external attachments. P7 splitting does not alter this assertion: the centers a,b originally have degree three and are not split. Thus no cycle of Q uses ab.
+
+### 11.2. Stretch every safe edge
+
+Choose L=6r+1 with r>=1 and replace every edge except ab by a path of length L. Section 2.2 gives a unique, weight-preserving ternary extension for every old BDF. Conversely every new BDF contracts to an old one. Denote the result by Q_L.
+
+All degrees remain two or three. A cycle of Q_L contracts to a cycle of Q, and that cycle avoids the bridge ab. Every edge on it was stretched. Since Q is simple and bipartite, each old cycle has at least four edges, so
+
+    girth(Q_L) >= 4L.                              (6)
+
+All new vertices have degree two. The only edge between original vertices is ab, whose endpoints have degree three. Hence the degree-three induced graph consists of that edge and isolated vertices. Every subgraph containing a new internal path vertex has a vertex of degree at most two. Every subgraph containing only original vertices has maximum degree at most one. Thus Q_L is two-degenerate; its minimum degree two makes its degeneracy exactly two.
+
+If m=|E(Q)| and N=|V(Q_L)|, then
+
+    N = n+(m-1)(L-1),
+    L <= N <= 2nL,                                (7)
+
+where the upper bound uses m<=3n/2. At least one edge is stretched, so the lower bound holds. The number of degree-three vertices is at most n.
+
+Fix epsilon and choose an integer c>=1/epsilon. Set
+
+    L=6(2n)^c+1.
+
+This is a valid length and is polynomial in n for fixed epsilon. It satisfies
+
+    L^epsilon >= (2n)^(c epsilon) >= 2n
+                >= (2n)^(1-epsilon).
+
+Using (7),
+
+    N^(1-epsilon) <= (2nL)^(1-epsilon) <= L,
+    number of degree-three vertices <= n <= L^epsilon <= N^epsilon.
+
+Together with (6), these prove the announced promises. The size is O(n^(c+1)), so the reduction remains polynomial-time for every fixed epsilon. The original 0/2 optimum promise and exact weight polynomial (4) are preserved, and the same NP/coNP and counting hardness statements hold on these promised subclasses.
+
+As a supporting exact composition check, the formula E(X0,X0,X1), whose Boolean solution is unique, gives a pre-stretch Q with 332 vertices and 399 edges after twenty-one leaf replacements. Its sole unsafe edge is the central bridge. Stretching every other edge to length seven gives 2,720 vertices, girth at least 28, 134 degree-three vertices inducing one edge, and exactly one BDF of each weight -2,0,+2. The proof above establishes all instances and exponents independently of this check.
+
+## 12. Counting hardness when the optimum is already known to be two
+
+The independent-set encoding and known-optimum counting argument were developed in [Agent 1's companion](leafless-high-girth-counting-agent1.md), Section 3. They transfer through the present subcubic and all-safe-edge constructions exactly as follows.
+
+Given a nonempty finite simple graph F, introduce a Boolean variable X_v for every vertex and a Boolean slack S_e for every edge e=uv. Impose the positive exact-one clauses
+
+    E(X_u,X_v,S_e),
+
+or, in the homogeneous system of Section 3,
+
+    x_u+x_v+s_e=z.                                 (8)
+
+Apply the activation row 2w-z-u_w=0 to every vertex and slack variable w. When z=1, the vertex variables indicate an independent set of F: (8) excludes selecting both endpoints. Every independent set has exactly one slack assignment, s_e=1-x_u-x_v, and the auxiliary u_w are uniquely determined. Thus z=1 solutions are in bijection with the I(F) independent sets of F. Solutions with z=-1 are their negatives; z=0 forces zero.
+
+Rows (8) have precisely the positive three-variable form already handled by the occurrence construction. Their P7 pairing is
+
+    (x_u,-z) | (x_v,s_e),
+
+with pair sums x_u-z and z-x_u, so the ternary extension proof is unchanged. All further leaf replacements and edge stretches preserve the full solution set and weight.
+
+The output H_F therefore satisfies exactly
+
+    #{BDFs of weight +2} = I(F),
+    #{BDFs of weight -2} = I(F),
+    #{BDFs of weight 0}  = 1,
+    #BDF(H_F) = 1+2 I(F).                            (9)
+
+The empty independent set always exists, so gamma_b(H_F)=2 for every input F. The construction works both at any prescribed fixed girth and under every fixed-epsilon promise of Section 11.
+
+Using #P-completeness of independent-set counting under polynomial-time Turing reductions (the source and reduction strength are recorded in Agent 1's Section 3), (9) proves #P-hardness of weight-two BDF counting even when the optimum is promised to equal two. Counting all BDFs has the same hardness, with affine decoding I(F)=(#BDF-1)/2. Both counting functions are in #P because a canonical ternary labeling and its weight are polynomial-time checkable. The F-to-H_F map preserves the weight-two count exactly; the overall hardness assertions here are Turing/metric assertions with the stated source dependency.
+
+On this promised class, counting maximizers is precisely counting weight-two BDFs, so knowing the optimum does not make the counting task easy. This does not require a claim that unrestricted optimum-verification belongs to NP.
+
+These refinements concern the existing complexity question and its counting companions. They do not change the repository's distinct original-problem count.
