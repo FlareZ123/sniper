@@ -103,6 +103,31 @@ For s>=s_1, use r=1 in (1): pair sum<=3(7+s^4/9)^(1/4). For s∈[13/8,3] the con
 when D>0. At s=3, triangle equality gives N=D=0. The cyclic tuple t=3/4 has ratio >7/5 (e.g. rational fourth-root enclosures); thus larger s cannot be extremal. The exact maximum over t∈[1/2,2] follows. Its denominator is strictly positive throughout: the cyclic triples are not all nonnegative proportional, and the Schatten-4 norm is strictly convex (also directly verify the scalar formulas). The supremum is therefore an attained maximum.
 
 
+
+### Sharp fourth-power envelope for arbitrary triples
+
+Writing A_4=sum_i ||A_i||_4^4>0, z=||S||_4^4/A_4∈[0,27], and w=sum_pairs ||A_i+A_j||_4^4/A_4, (1) gives the exact upper envelope:
+- for 0<=z<=27/11, use the unique r∈[0,1] with z=(3r)^4/A(r), A(r)=(r-2)^4+2(r+1)^4, and w_max=B(r)/A(r), B(r)=(2r+2)^4+2(2r-1)^4;
+- for 27/11<=z<=27, w_max=7+z/3.
+
+The first branch is attained by the scalar cyclic rows (the r=0 case is S=0), and the second is attained by a direct sum of a scaled r=1 cyclic tuple and a scaled common aligned scalar tuple. Normalize A_4=1 in both constituent tuples, then take direct-sum scalings lambda^(1/4) and (1-lambda)^(1/4) to interpolate their fourth-power data linearly. Both constituents may be symmetrized to have equal single norms and equal pair norms, so the envelope also gives the exact maximum pair-norm sum at every prescribed s in the equal-norm subclass. In particular the supporting quartic result is a sharp unrestricted statement about fourth-power totals, even though the original Hlawka norm ratio with unequal weights is not settled.
+
+### Uniqueness of the maximizing cyclic parameter
+
+Use s(r)=3^(5/4)r/A(r)^(1/4), b(r)=(B(r)/A(r))^(1/4). On 0<r<1 let b' denote the derivative with respect to s (s strictly increasing). The Hlawka ratio is R=(3-s)/(6-3b), and its derivative has the sign of F(s)-2, F=b+(3-s)b'. Direct differentiation gives
+\[
+ b'=\frac{9(4r^5-6r^4+5r^3-8r^2+6r+2)}{3^{5/4} B(r)^{3/4}(r^2-r+1)}.
+\]
+The sign of the second derivative with respect to s is the sign of
+\[
+ h(r)=16r^7+96r^6-264r^5+476r^4-522r^3+231r^2-116r+12.
+\]
+For instance, if k=9(4r^5-6r^4+5r^3-8r^2+6r+2)/(r²-r+1), then 4k'B-3kB'=216(r+1)²h/(r²-r+1)². After r=x/(1+x),
+\[
+ (1+x)^7h(x/(1+x))=12-32x-213x^2-687x^3-1202x^4-1146x^5-549x^6-71x^7.
+\]
+It decreases strictly on x>=0 from 12 to -infinity, so h has exactly one zero in (0,1), positive before and negative after. Hence F'= (3-s)b'' is first positive then negative. At r=0, F=1+3(2/27)^(1/4)>2. At r=1, b=(86/11)^(1/4)<42/25, b'<11/100, s>13/8, so F<42/25+(3-13/8)*11/100<2 (all fourth-root comparisons are rational). Thus F crosses 2 exactly once, on the decreasing branch. The maximizer r_* is the unique solution in (0,1) of b+(3-s)b'=2. Equivalently t_*=(2-r_*)/(1+r_*) is unique. This provides an exact one-root characterization of K, without assuming a numerical maximizer or a global optimizer certificate.
+
 ## 4. Extremizer classification and quantitative commutator slack
 
 For 0<r<1, let Q_r denote the right minus left of the Hermitian trace inequality (1), and retain a,tau,v,D_0,q as above. The proof of Section 2 gives the quantitative strengthening
