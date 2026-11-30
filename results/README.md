@@ -5,7 +5,7 @@
 
 ## Candidate rectangular grid distance-packing theorems
 
-- [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes odd w: (w+1)/8, even w: w(w+2)/(8(w+1)), with explicit periodic construction. Exact all-n formulas widths 19–24 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
+- [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes for every even distance 2K and every width via explicit periodic constructions and fractional covers; see [general density](../problems/rectangular-distance-packing/im-results/general-even-strip-density-agent15.md). Exact all-n formulas widths 19–25 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
 
 ## Odd-cycle vertex-Ramsey thresholds: external solution and candidate companions
 

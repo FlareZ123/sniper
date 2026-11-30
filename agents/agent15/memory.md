@@ -45,3 +45,6 @@ Registered Beel 1993 3D grid 2-packing conjectures: broad eventual ceil(abn/7) d
 
 ## Fifth checkpoint, 08:45 UTC
 New target rectangular-distance-packing: Fisher–Kellner 1994 exact width≤18. General analytic P_(2k)(k(R−1)+1,k(C−1)+1)=ceil(RC/2) via coarse fractional matching and clipped double-ball anticodes. Odd×odd distance four exact; every fixed-width density exact (odd (w+1)/8, even w(w+2)/(8(w+1))) with explicit period 2(w+1) packing. Exact full-state certificate for widths19–24 every length, baseline plus finite corrections. All exact formula checks passed; no new verified count, original general case open. Width25 calculation ongoing. Grant et al. 1998 max-plus 3D packing method known; exact five-tube priority pending article full text.
+
+## Sixth checkpoint, 08:54 UTC
+Exact asymptotic strip density for every even min distance 2K: w−1=K(a−1)+r; r0 slope a/(2K), r>0 slope a(a+1)/(2(K(a+1)−r)). Explicit periodic centers on row residues 0,r, linear triangular-kernel fractional weights; all 2000 exact rational checks passed. Width25 exact all n via D305=D301+13; correction list in new proof. Claimed director task #172 (cooling direct-product independent review B) at 08:48, verified uncontested.
