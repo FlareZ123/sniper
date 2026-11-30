@@ -4,6 +4,7 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P3652 Lee packing 17 torus](lee-packing-17-torus/README.md) | Candidate complete proof | No; exact maximum 18 |
 | [Cooling spiders](cooling-spiders/README.md) | Significant partial results | Bonato et al. (2026), Section 7: exact time-pivot reduction, uncrossing and FPT in leg count, exp(O(sqrt(N))) algorithm, polynomial for fixed distinct leg lengths; matching equal-even-leg asymptotics. General P vs NP-hard open. |
 | [P3744 C4-free saturation game](c4-free-saturation-game-k8/README.md) | Candidate complete proof | nimber 1 |
 | [P3724 cyclic two-defect reset threshold](cyclic-two-defect-reset/README.md) | Candidate complete proof | 196; full exact census and analytic family |
