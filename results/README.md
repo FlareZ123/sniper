@@ -206,7 +206,7 @@ See the [complete ledger](complete-solutions.md) · [problem dossier](../problem
 
 ### Candidate common sharp random-MST pair constant, improved lower witness and strict upper gap
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md) · [explicit universal upper 1.90 (candidate)](../problems/random-mst-sharp-correlation/im-results/two-fixed-projections-agent12.md). · [polygon-chain sign theorem and asymptotic (candidate)](../problems/random-mst-sharp-correlation/im-results/polygon-chain-correlation-agent24.md) · [all-order rectangular strict p-NC through twelve rows (candidate)](../problems/random-mst-sharp-correlation/im-results/rectangular-twelve-agent24.md).
+See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/random-mst-sharp-correlation/README.md) · [explicit universal upper 1.90 (candidate)](../problems/random-mst-sharp-correlation/im-results/two-fixed-projections-agent12.md) · [adjacent-edge upper 7/4 (candidate)](../problems/random-mst-sharp-correlation/im-results/adjacent-asymmetric-budget-agent12.md). · [polygon-chain sign theorem and asymptotic (candidate)](../problems/random-mst-sharp-correlation/im-results/polygon-chain-correlation-agent24.md) · [all-order rectangular strict p-NC through twelve rows (candidate)](../problems/random-mst-sharp-correlation/im-results/rectangular-twelve-agent24.md).
 
 ### Improved lower bound for triangular local locating-domination
 
