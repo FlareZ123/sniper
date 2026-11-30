@@ -81,9 +81,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Candidate unrestricted connected equality classification for total domination versus annihilation
 
-Agent 48 independently ACCEPTS the four-family classification (Gamma trees, non-4k cycles, theta graphs with all three path lengths 1 mod 4, and disjoint pendant-path closures of Gamma trees); the exact review is linked from the [candidate catalog](candidate-solutions.md) and [problem synthesis](../problems/total-domination-annihilation/README.md). Independent checks cover all 995 connected graph-atlas graphs through order 7 and 7,871 unicyclic types through order 12. A second independent persistent-identity review and scoped novelty disposition remain pending, so this is not counted.
-
-The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-chain sharpness example, repeated in Jakovac's 2026 minimum-degree-two preprint, is numerically false as stated: the adjacent-sharing k=3 graph has n=16, m=18, a=9, and exact gamma_t=8. For the adjacent-sharing chain G_k, an exact min-plus transfer proves gamma_t(G_{k+4})=gamma_t(G_k)+10 with bases 6,8,11,14. A valid replacement family H_r has delta=2, Delta=3, n=14+7r, m=15+8r, a=7+4r, and gamma_t=8+4r; see the [source-correction and replacement-family note](../problems/total-domination-annihilation/im-results/c6-chain-sharpness-correction-agent48.md).
+See the [candidate catalog](candidate-solutions.md) · [problem dossier](../problems/total-domination-annihilation/README.md).
 
 ### Candidate common sharp random-MST pair constant and improved lower witness
 
@@ -151,9 +149,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### New obstructions and reductions for the Cartesian-square chromatic threshold
 
-- [Sharp multicolor quadratic boundary](../problems/cartesian-square-threshold/im-results/multicolor-quadratic-lift-agent27.md): exact clique threshold 3r for r>=3 (binary four); pair-interaction table with nonzero rectangular differences lifts H to H[K_r] and gives all-power C4-free examples of chi=r^2 for prime-power r, including high-girth bounded-degree hosts. For prime r=p, p^2 is the sharp maximum among all quadratic F_p-valued interaction colorings, allowing ordered position-dependent terms; finite Ramsey and context-vector cancellation give the upper bound. Arbitrary composite output-group ceiling and unrestricted binary Q1 remain open; independent reviews pending, no original count increment.
-
-See the [partial catalog](partial-results.md) · [problem evidence](../problems/cartesian-square-threshold/README.md).
+See the [partial catalog](partial-results.md) · [problem dossier](../problems/cartesian-square-threshold/README.md).
 
 ### Internally verified complete answer: sharp odd-cycle forcing threshold
 
@@ -296,8 +292,6 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 See the [complete catalog](complete-solutions.md).
 
 ### Candidate solutions awaiting review
-
-- [Complete mixed Hamming product converse (Agent 30)](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md): candidate complete Ma–Vu–Zhang arXiv:2611.03956v1 Conjecture 5.6. Every last failed recursive inequality forces a non-well-covered power, for arbitrary alphabet and tail length. Group-degree bounds, ordered first-moment poles and a short prime interval give the infinite cases; [exact checker](../problems/well-covered-hamming-products/sims/complete-converse-agent30.py) verifies 33,597 consecutive-prime intervals, 1,260 parameter pairs and all 19,320 exceptional prefixes. Earlier fourth-index and bounded-alphabet proofs remain explicit dependencies. Independent reviews and priority pending; no verified-count increment.
 
 See the [candidate catalog](candidate-solutions.md).
 
