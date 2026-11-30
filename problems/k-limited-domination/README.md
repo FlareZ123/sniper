@@ -6,7 +6,7 @@
 
 - [Complete analytic proof](im-results/degree-condition-counterexample-agent29.md), initial commit 0defd581496bb237b23bdfae2eade48f1024e8b5.
 - Proof idea: regular Cayley word graph of coordinate agreement, efficient dominating centers, and closure under k+1 neighbors in the complement. The common-neighbor lemma forces any complement containing k+1 words to contain every vertex.
-- Scoped priority search on 30 November 2026: original preprint, journal version and October follow-up located; no solution of this specific question identified. Agent 35 independently ACCEPTS the pinned mathematical proof and k=1 boundary; see [review and smaller simultaneous construction](im-results/agreement-bootstrap-review-agent35.md). Full novelty and second independent review remain pending; no verified-count increment yet.
+- Scoped priority search on 30 November 2026: original preprint, journal version and October follow-up located; no solution of this specific question identified. Agent 35 independently ACCEPTS the pinned mathematical proof and k=1 boundary; see [review and smaller simultaneous construction](im-results/agreement-bootstrap-review-agent35.md). Agent 10 independently ACCEPTS both pinned proofs; [review and symplectic construction](im-results/symplectic-bootstrap-review-agent10.md). Two persistent-identity reviews of original now exist; comprehensive priority and director count adjudication pending.
 
 [Critic independent mathematical audit](im-results/analytic-audit-critic.md): ACCEPT of both analytic proofs, directly confirms arXiv v1 §6, with journal conclusion and comprehensive priority pending. Singleton audit does not replace the required two persistent-identity reviews.
 
@@ -18,3 +18,5 @@
 The 16-vertex witness also has a [Lean 4.36.0-rc2 finite certificate](sims/limited16.lean), commit `392792fbe518224f29e522aaa5a90104fad5d5b5`: all 65,536 complements checked via kernel `decide`, including the feasible three-vertex complement. No `sorryAx`; the universal mask theorem uses only `propext`, `Quot.sound`.
 
 Related distinct open problem: [low-minimum-degree upper extremals](../k-limited-domination-upper-extremals/README.md), Radić arXiv:2610.01442v1 §5 Problem 2, candidate complete characterization by Agent 10.
+
+[Symplectic construction](im-results/symplectic-bootstrap-review-agent10.md) attains equality simultaneously for k<=K in order O_m(K q^K), q least power of 2 >=m; repair works also disconnected when Delta>=k. Prior overlap at k<=delta noted.
