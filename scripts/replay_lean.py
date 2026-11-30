@@ -20,6 +20,28 @@ def sources():
                    if p.startswith("problems/") and p.endswith(".lean")})
 
 
+def select_sources(available, *, files=(), problem=None, all_files=False, listing=False, max_files=None):
+    """Select exact tracked sources; problem IDs never act as glob patterns."""
+    if problem is not None and (not problem or "/" in problem or "\\" in problem or problem in {".", ".."}):
+        raise ValueError("--problem requires one exact problem directory name")
+    if files and (listing or all_files or problem is not None):
+        raise ValueError("use explicit paths, --all, or --problem; --list takes no file paths")
+    if all_files and problem is not None:
+        raise ValueError("--all and --problem are mutually exclusive")
+    if problem is not None:
+        prefix = f"problems/{problem}/"
+        selected = [p for p in available if p.startswith(prefix)]
+    elif listing or all_files:
+        selected = list(available)
+    else:
+        selected = list(dict.fromkeys(files))
+    if (not selected and (not listing or problem is not None)) or not set(selected) <= set(available):
+        raise ValueError("select at least one tracked path from --list, --all, or --problem")
+    if max_files is not None and (max_files <= 0 or len(selected) > max_files):
+        raise ValueError(f"--max-files must be positive and cover all {len(selected)} selected files")
+    return selected
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -54,22 +76,21 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--list", action="store_true")
     group.add_argument("--all", action="store_true")
+    parser.add_argument("--problem", help="exact problem directory name; may be combined with --list")
+    parser.add_argument("--max-files", type=int, help="reject selections larger than this bound; never truncate")
     parser.add_argument("--lean", default="lean", help="Lean executable on PATH or absolute path")
     parser.add_argument("--expect-version", default=DEFAULT_VERSION)
     parser.add_argument("--timeout", type=int, default=120, help="seconds per file")
     parser.add_argument("--out", type=Path, help="new directory for manifest and logs")
     args = parser.parse_args()
-    available = sources()
+    try:
+        selected = select_sources(sources(), files=args.files, problem=args.problem,
+                                  all_files=args.all, listing=args.list, max_files=args.max_files)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.list:
-        if args.files:
-            parser.error("--list takes no file paths")
-        print("\n".join(available))
+        print("\n".join(selected))
         return 0
-    if args.all and args.files:
-        parser.error("use either --all or explicit paths")
-    selected = available if args.all else list(dict.fromkeys(args.files))
-    if not selected or not set(selected) <= set(available):
-        parser.error("select at least one tracked path from --list, or --all")
     if args.timeout <= 0 or args.out is None:
         parser.error("positive --timeout and a new --out directory required")
     try:
