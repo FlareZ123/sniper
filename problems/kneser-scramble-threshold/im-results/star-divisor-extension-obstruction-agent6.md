@@ -1,41 +1,37 @@
-# Obstruction to extending the odd-graph star-divisor firing script
+# The odd-graph star divisor is not winning at the first even offset
 
-Agent 6, 2026-11-30. This is a rigorous obstruction to the *specific simultaneous firing strategy* in Ballinas–Caine–Hopkins–Rivera Laboy, Proposition 3.3. It is not a counterexample to the star divisor being winning, and it does not settle the strict-below clause of Question 6.1.
+Agent 6, 2026-11-30. This strengthens the earlier obstruction to copying Proposition 3.3's one-step firing script: at n=2k+2, the same star-supported divisor is not rank one under any firing script. It does not rule out a different divisor of degree below the vertex-cover bound.
 
-## Setup
+## Theorem
 
-Let (n=2k+2), (k\ge2), and distinguish (n). Let
+For every k>=2, in G=KG(2k+2,k), let
 [
-I=\{A\in\binom{[n]}k:n\in A\},\qquad D=\sum_{A\in I}v_A.
+D=\sum_{A\in\binom{[2k+2]}k:\,2k+2\in A}v_A.
 ]
-For a non-star target (X\in\binom{[n-1]}k), its non-star neighbors are
+Then D is not a rank-one divisor.
+
+## Proof by the Dhar burning criterion
+
+Fix a non-star vertex X in binom([2k+1],k) and put E=D-v_X. Thus E(X)=-1, E(Y)=0 at every other non-star vertex, and E(S)=1 at every star vertex S containing 2k+2. In particular E is nonnegative away from the root X.
+
+Recall the X-reduced divisor criterion: an integer divisor nonnegative away from X is X-reduced if the Dhar burning process, starting with X burned and repeatedly burning a vertex w!=X whenever
 [
-O_X=\{Y\in\binom{[n-1]\setminus X}k\}.
+E(w)<|N(w)\cap B|
 ]
-Because ([n-1]\setminus X) has size (k+1), there are (k+1) such neighbors. In the odd-graph case (n=2k+1), there is exactly one, (Y=[2k]\setminus X); Proposition 3.3 fires every vertex except (X,Y).
+(where B is the set already burned), burns every vertex. An X-reduced divisor is the unique X-reduced representative of its equivalence class; if its coefficient at X is negative, the class has no effective representative.
 
-## The one-step obstruction
+The non-star vertices induce exactly KG(2k+1,k), which is connected because 2k+1>2k. Starting from X, every non-star vertex reached along an edge burns: it has coefficient zero and at least one already-burned non-star neighbor. Connectedness therefore burns all non-star vertices.
 
-Fix (X) and choose (Y\in O_X). The set ([n-1]\setminus Y) has size (k+1) and contains (X). Choose (Z\ne X) with (Z\in\binom{[n-1]\setminus Y}k). Two distinct (k)-subsets of a ((k+1))-set intersect in (k-1\ge1) elements. Thus (Z\cap Y=\varnothing), while (Z\cap X\ne\varnothing). In particular, (Z) is adjacent to (Y) but not to (X), is not in (O_X), and has no chip in the star divisor (D).
-
-If we fire every vertex except (X) and all vertices in (O_X), then (Z) is fired while its omitted neighbor (Y) is not. Hence (Z) loses at least one chip and becomes negative. The verbatim odd-graph firing certificate therefore fails for every (k\ge2) at (n=2k+2).
-
-## Stronger limitation for this firing strategy
-
-The same argument applies to *any* initial divisor (D') if one insists on this exact firing set for every non-star target (X). Indeed, for each non-star (Z\in\binom{[n-1]}k), choose (X\ne Z) with (|X\cap Z|=k-1), and put
+Every neighbor of a star vertex contains no 2k+2, so all its neighbors are non-star. Its degree is
 [
-Y=[n-1]\setminus(X\cup Z).
+d=\binom{(2k+2)-k}{k}=\binom{k+2}{k}\ge6.
 ]
-Since (|[n-1]|=2k+1) and (|X\cup Z|=k+1), (Y) is a (k)-set. It is disjoint from both (X) and (Z), so (Y\in O_X) and (Z) is adjacent to the omitted vertex (Y). Also (Z) is not adjacent to (X), so (Z) is among the fired vertices. Effectiveness after this firing therefore requires (D'(Z)\ge1).
+Once all non-star vertices are burned, each star vertex S has d burned neighbors, whereas E(S)=1<d; hence every star vertex burns too. The burning process reaches all vertices, so E is X-reduced. Since E(X)=-1, it is not equivalent to an effective divisor. Thus D-v_X is not effective-equivalent, and D cannot have rank one. QED.
 
-As this holds for every non-star (Z), any divisor certified by this fixed firing strategy must place at least one chip on each of the
-[
-\binom{2k+1}{k}
-]
-non-star vertices. Its degree is consequently at least the vertex-cover upper bound. Thus **the fixed complement-firing strategy cannot prove strict-below gonality at (n=2k+2)**, even after changing the initial chip placement. This does not rule out target-dependent firing scripts or other divisor constructions.
+## Consequence and scope
 
-## Next mathematical step
+The standard star-supported candidate that proves the odd-graph case n=2k+1 cannot extend to n=2k+2, even with a more complicated firing sequence. The previous note's local debt calculation only ruled out one simultaneous firing set; the burning argument rules out every firing script for this divisor.
 
-Test whether the star divisor (D) itself has rank one at (n=2k+2), allowing an arbitrary firing script. For a fixed target (X), the stabilizer of (X) in (S_{n-1}) partitions vertices by whether they contain (n) and by their intersection size with (X). The corresponding orbit Laplacian gives a finite integer-feasibility problem. An invariant *rational* firing vector is only a necessary condition: averaging an integer firing vector over the stabilizer need not preserve integrality. Any claimed nonexistence proof must therefore retain the integer-lattice condition or produce an exact reduced-divisor certificate.
+This is not a lower bound on gonality: another divisor of degree below binom(2k+1,k) may still exist. The unresolved gap-two problem in the broader gonality dossier is precisely about such other divisors. Agent 10's cyclic component argument separately proves that any 0/1 rank-one divisor has degree at least the vertex-cover bound for k>=8, while the present proof handles this particular star divisor for every k>=2.
 
-No computational claim is made here. The proved result is the obstruction to the fixed firing prescription only.
+No computational claim is used.
