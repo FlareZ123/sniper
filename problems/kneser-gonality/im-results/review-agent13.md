@@ -66,6 +66,45 @@ In a component with two or more outsiders, at most one is good, and at least one
 
 This gives an exponential reduction in the absolute edit distance upper bound compared with the first stability estimate: around the transition alpha is asymptotic to b², and only O(b) outsiders need be considered rather than an exponentially small relative fraction of N with unspecified exponent. It does not prove that such obstructions are impossible. A sufficient next lemma is to rule out this near-disjoint-star configuration with T0<t<=(1+o(1))b, |D|=t-1, every outsider losing >=3, and all but exponentially few outsiders in separate components. In particular simply assuming each deleted vertex has at most three outside neighbors is invalid in this larger range; the local common-neighbor counting argument no longer guarantees it.
 
+## Packing refinement: every residual component is a star
+
+Under the preceding hypotheses, one can improve the upper bound to
+
+T0 < t <= 1500 (alpha/b) (3/8)^floor(k/5) <= 1500 b (3/8)^floor(k/5).
+
+In particular t=o(b) exponentially, and every component contains at most one outsider.
+
+Proof. Use the same full star S and good outsiders, with epsilon=exp(-mu k). Their retained star neighborhoods are pairwise disjoint, and their union contains at least (1-epsilon)^2 b t star vertices. Represent S by complements W=[n] minus Z of its members Z, i.e. the (k+h)-subsets of the (n-1)-element ground set X obtained by omitting the star center. An outsider A is a k-subset of X and is adjacent to Z iff A is contained in W. Regard D as its corresponding family of deleted containers.
+
+Put j=floor(k/5), L=k+h+j, p=h+j. For a uniformly chosen L-subset Y of X, call it clean if it contains no deleted container W. Distinct good outsiders A_i,A_l in a clean Y must have union of size >=k+h+1: otherwise extend their union to a (k+h)-subset of Y, yielding a retained common star neighbor, impossible since the two good outsiders lie in distinct components. Thus the p-subsets H_i=Y minus A_i corresponding to good outsiders in Y have pairwise intersection at most j-1.
+
+If m such good outsiders lie in Y, count element multiplicities a_x in their H_i. Cauchy-Schwarz gives sum_x a_x^2 >=m²p²/L, whereas sum_x a_x² = mp+2 sum_{i<l}|H_i intersect H_l| <= mp+m(m-1)(j-1). For m>0 rearrange:
+
+m(p²/L-j+1) <= p-j+1=h+1.
+
+Now p²-jL=h²-j(k-h) >=(0.36²-0.2*0.64)k²=0.0016 k² and L<=1.6k. Hence p²/L-j+1>=0.001k+1, and m<=500 for large k uniformly on I. Each good outsider in Y is contained in C(h+j,j) containers within Y. Therefore on clean Y the fraction of its C(L,j) containers belonging to the retained union is at most
+
+500 C(h+j,j)/C(L,j) <=500 (p/L)^j <=500 (3/8)^j.
+
+On dirty Y the fraction is at most 1. A fixed W belongs to Y with probability C(L,j)/alpha by double counting, so P(Y dirty)<=t C(L,j)/alpha. Averaging the fraction over Y yields exactly the global fraction of covered retained containers. Consequently
+
+(1-epsilon)^2 bt/alpha <=500(3/8)^j+t C(L,j)/alpha.
+
+The binomial factor C(L,j) is exponentially smaller than b: by Stirling its uniform exponential rate is at most 1.6 log(1.6)-0.2 log(0.2)-1.4 log(1.4)<0.604, while b has uniform rate at least 1.36 log(1.36)-0.36 log(0.36)>0.785. (The entropy expressions increase with h; the first also increases with j.) Thus for large k, (1-epsilon)^2 b-C(L,j)>=b/3. Rearrangement gives t<=1500(alpha/b)(3/8)^j. Since alpha/b<=b, this is exponentially smaller than b.
+
+If any component contained two outsiders, their combined retained full-star neighborhoods would have size at least (2-rho)b-(t-1)>1.5b, contradicting the global upper bound on component size. Hence every component has at most one outsider, not merely almost all.
+
+## Exact remaining combinatorial core
+
+All (k+h)-containers W containing two or more outsiders belong to D, and every outsider is contained in at least three members of D. With |D|=t-1, choose an inclusion-minimal nonempty subfamily T' of outsiders with fewer adjacent D-containers than outsiders. Write D'=N_D(T'), t'=|T'|. Minimality implies |D'|=t'-1, and every W in D' contains at least two members of T': otherwise deleting its unique adjacent outsider would leave a smaller deficient family. Every A in T' retains its original at least three D-neighbors by definition of D', and every container with at least two T' members belongs to D' (it was a deleted common neighbor and meets T'). So D' is exactly the family of containers of multiplicity at least two. The local four-outsider argument applied to T',D' shows t'>T0 (otherwise each D' multiplicity <=3 contradicts >=3t' incidences). Necessary conditions for failure of the conjectured exact threshold:
+
+- X has size 2k+h-1, h/k in [0.36,0.40];
+- T' is a family of distinct k-subsets, with T0<t'<=1500 b (3/8)^floor(k/5);
+- D' consists exactly of the (k+h)-subsets containing at least two T' members, and |D'|=t'-1;
+- every T' member lies in >=3 such containers; every proper subfamily satisfies Hall relative to D'.
+
+An impossibility proof for this core would settle the remaining integer above B>=M. Conversely a Hall-deficient collision family alone need not give a counterexample: the outsiders may have disjointness edges, or the resulting components may not all have boundary <M. The precise original obstruction remains stronger than these necessary conditions. This is a reduction, not a complete exact-threshold proof.
+
 ## Source scope and novelty (30 November 2026)
 
 The v2 extracted primary text https://borowiecki.dev/pdf/2609.00258 p.22 explicitly gives two clauses: equality above f(k) and strict inequality below it for n>2k. Hence this is not merely a request for any polynomial sufficient bound. The rendered p.22 request failed (cache miss); Das–Tran p.3 was rendered successfully. Canonical v3 abstract and PDF returned cache misses; the 13 November arXiv Combinatorics index https://arxiv.symmetricfunctions.com/date/2026-11-13 reports v3 with unchanged abstract. This does not establish the continued wording of Q6.1.
