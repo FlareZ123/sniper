@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact Q10 necessary profiles: sharp alpha-three cover and exact alpha-two safe-deletion gap.
+"""Exact Q10 profiles: sharp alpha-three cover, exact alpha-two gap, and small-removal certificates.
 
 Run from any directory:
     python removable-profile-sieve-agent32.py
@@ -52,9 +52,12 @@ def rho_lower(n,s,Omax,alpha,tau):
         # Only an exact C5 permits positive gap; its overlap is >=5*n-10.
         if not(s==5 and tau==3 and Omax>=5*n-10):
             rho=max(rho,tau)
-    # A ball of size >=5 with tau>=5 forces rho>=4.
-    if tau>=5 and ball_size_lower(n,s,Omax,alpha)>=5:
+    # Universal small-removal theorem: analytic reductions and finite certificates.
+    if tau>=5:
         rho=max(rho,4)
+    # Augmentation: a ball of size >=7 with tau>=6 forces rho>=5.
+    if tau>=6 and ball_size_lower(n,s,Omax,alpha)>=7:
+        rho=max(rho,5)
     return rho
 
 def refine(rows,n,K):
@@ -78,8 +81,8 @@ def refine(rows,n,K):
 
 expected={
     119:(0,0,0,0),
-    120:(242,860,126,407),
-    121:(1706,12836,1300,10126),
+    120:(242,860,104,342),
+    121:(1706,12836,922,7800),
 }
 records=[]
 for k in (119,120,121):
@@ -104,6 +107,7 @@ for k in (119,120,121):
 print(json.dumps({
     'cover_caps':{'1':2,'2':4,'3':6},
     'repair_gap_alpha2':'zero except exact C5',
-    'large_ball_rule':'J>=5 and tau>=5 imply rho>=4',
+    'small_removal_rule':'tau>=5 implies rho>=4',
+    'large_ball_rule':'J>=7 and tau>=6 imply rho>=5',
     'profiles':records,
 },indent=2,sort_keys=True))

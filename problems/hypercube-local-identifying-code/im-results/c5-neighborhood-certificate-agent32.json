@@ -1,0 +1,21 @@
+{
+  "configurations": {
+    "type1": {
+      "tested": 4096,
+      "maximum_degree_at_most_three": 1568,
+      "two_vertex_cover": 674,
+      "maximum_ball_at_most_four": 674,
+      "four_ball_cover": 539,
+      "safe_four_set": 135
+    },
+    "type2": {
+      "tested": 61440,
+      "maximum_degree_at_most_three": 3559,
+      "two_vertex_cover": 3559,
+      "maximum_ball_at_most_four": 3384,
+      "four_ball_cover": 2414,
+      "safe_four_set": 970
+    }
+  },
+  "unresolved": 0
+}

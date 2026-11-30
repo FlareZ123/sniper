@@ -137,9 +137,11 @@ The [exact profile refinement](removable-profile-sieve-agent32.py) imports Agent
 | Candidate Q10 size | Profiles after sharp cover caps | Repair tuples after sharp cover caps | Profiles after safe-deletion refinement | Repair tuples after safe-deletion refinement |
 |---|---:|---:|---:|---:|
 | 119 | 0 | 0 | 0 | 0 |
-| 120 | 242 | 860 | 126 | 407 |
-| 121 | 1706 | 12836 | 1300 | 10126 |
+| 120 | 242 | 860 | 104 | 342 |
+| 121 | 1706 | 12836 | 922 | 7800 |
 
-The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 and 1424 / 11002 at size 121; the displayed final columns also include the large-ball rule. These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
+The exact-C5 classification alone leaves 145 profiles / 489 tuples at size 120 and 1424 / 11002 at size 121; the displayed final columns also include the large-ball rule. The final column also uses the companion's universal implication tau>=5 => rho>=4 and its seven-word-ball augmentation rule; the former depends on two exact finite certificates. Earlier stages retained 126 profiles / 407 tuples at size 120 and 1300 / 10126 at size 121 before these last two rules.
+
+These are necessary constraints; the surviving profiles are not asserted realizable. The script prints a JSON summary with parity counts and checks the displayed totals. No floating arithmetic, optimizer, or exhaustive graph search is used in this census.
 
 The general alpha>=3 repair gap and the remaining Q10 profiles remain unresolved here. These partial theorems do not increment the complete-original-solution count.

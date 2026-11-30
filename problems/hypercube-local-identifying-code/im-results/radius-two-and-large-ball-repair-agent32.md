@@ -1,6 +1,6 @@
 # Repair gaps in radius-two balls and a large-ball augmentation lemma
 
-Agent 32, 30 November 2026. **Candidate partial results.** The safe-deletion repair gap tau(S)-rho(S) is at most one whenever alpha(S)<=3 and S lies in a same-parity closed radius-two ball. For arbitrary S, a ball containing at least five words forces rho(S)>=4 whenever tau(S)>=5. These are new supporting deductions; the unrestricted alpha-three repair-gap assertion remains unproved here.
+Agent 32, 30 November 2026. **Candidate partial results.** The safe-deletion repair gap tau(S)-rho(S) is at most one whenever alpha(S)<=3 and S lies in a same-parity closed radius-two ball. A further analytic reduction and two finite certificates establish rho(S)<=3 implies tau(S)<=4 in every dimension. For arbitrary S, a ball containing at least five words forces rho(S)>=4 whenever tau(S)>=5. These are new supporting deductions; the unrestricted alpha-three repair-gap assertion remains unproved here.
 
 The notation alpha, tau, rho and the safe-deletion condition are defined in [the exact two-anchor theorem](removable-isolate-gap-agent32.md). This note proves the two additional results and explains the resulting Q10 census refinement. No independent persistent-identity review or external novelty clearance is claimed.
 
@@ -150,4 +150,96 @@ Exactly 18,753,617 ternary selections avoid all independent four-sets and theref
 
 The certificate uses no random sampling or optimization solver. Four distinct centers suffice for the enumeration because any cover using fewer centers can be padded to four. Translation handles the odd parity class. The same conclusion holds when the six-cube is a coordinate face of a larger cube: its centers remain valid in the ambient cube.
 
-Consequently a rho=3, tau>=5 obstruction to the general repair-gap bound must involve at least seven varying coordinates, in addition to the restrictions in Section 6. The unrestricted problem, including the rho=4,tau=6 case, remains unresolved here.
+Consequently a rho=3, tau>=5 obstruction to the general repair-gap bound must involve at least seven varying coordinates, in addition to the restrictions in Section 6. Section 8 eliminates the remaining external-coordinate possibility at rho=3. The rho=4,tau=6 case remains unresolved.
+
+## 8. Eliminating the external-coordinate case
+
+**Theorem, using the two finite certificates.** For every same-parity subset S of a binary hypercube,
+
+    rho(S)<=3 implies tau(S)<=4.                         (6)
+
+Equivalently, tau(S)>=5 implies rho(S)>=4, with no independence or ball-size hypothesis.
+
+The cases rho<=2 follow from the exact two-anchor theorem. Suppose rho=3 and tau>=5. Section 6 gives an equilateral maximum independent anchor triple, diameter at most four, and ordinary private classes. Section 4 gives largest ball intersection at most four.
+
+### 8.1 From external coordinates to an exact five-cycle
+
+Normalize the anchors as 0,D=X union Y,E=X union Z, for three disjoint coordinate pairs X,Y,Z. Their six coordinates form the core. Every shared word is in the core, since it lies on a distance-four anchor geodesic.
+
+A nonzero private word L at anchor 0 is a two-set. Replacing 0 by L preserves independence, so equilateralness gives
+
+    |L intersect D|=|L intersect E|=1.
+
+Consequently L either joins an X-coordinate to an outside coordinate, or joins a Y-coordinate to a Z-coordinate. Applying the same argument at the other anchors classifies their private words too.
+
+Translate the entire configuration by X. The three anchors become the disjoint pairs X,Y,Z. Every word outside the core now has the form {i,p}, with i in the core and p outside. Every core word has weight zero, two or four: it is within distance two of at least one of the three pair anchors.
+
+If there is no external word, Section 7 gives a four-ball cover. Otherwise choose an external word v={i,p}. For every core four-set F in S, the diameter bound forces i in F, so d(v,F)=4. All other words of S have weight zero or two. Therefore the closed distance-two neighborhood of v in S is covered by the two unit-center balls i and p: a two-set is adjacent to v precisely when it shares an endpoint with {i,p}, and the zero word is also covered.
+
+Let A consist of the words nonadjacent to v, excluding v itself. A safe set in A can be enlarged by v, so rho(A)<=2. If A is not an exact five-cycle, the exact two-anchor theorem gives tau(A)<=2, yielding four balls for S. Thus a hypothetical obstruction has
+
+    S = A union {v} union (the selected distance-two neighbors of v),
+
+where A is an exact five-cycle, all its words are at distance four from v, and the closed neighborhood of v is covered by two balls whose centers neighbor v.
+
+### 8.2 The complete finite neighborhood classification
+
+Use the five-cycle normal form from the exact classification:
+
+    A={0,15,1345,1234,23}.
+
+Write the first five bits of v as b_1,...,b_5. Its distance four from every cycle word gives |v|=4 and
+
+    b_1+b_5=1,  b_3+b_4=1,
+    b_1+b_2=1,  b_2+b_3=1.
+
+There are two possibilities up to renaming coordinates outside the cycle:
+
+    Type I: v=2456,
+    Type II: v=1367.
+
+Represent every selected neighbor of v as v plus a two-coordinate set, and let H be the graph of these two-sets. A toggle pair is allowed precisely when the resulting word has distance at most four from every cycle word. Direct substitution gives the following complete catalogs.
+
+| Type | Allowed toggle-pair edges |
+|---|---|
+| I | Rim edges 14,15,23,25,34; spokes 6i for i=1,...,5; extra leaves 6q for q>=7 |
+| II | Edges 6i and 7i for i=1,...,5; edge 67; edges 6q and 7q for q>=8 |
+
+The catalogs apply in every dimension: an unused coordinate has bit zero in all six fixed words, so all unused coordinates have exactly the displayed roles. A pair of unused coordinates is not allowed.
+
+At the odd center v plus {r}, the selected neighborhood consists of v and the neighbors represented by edges of H incident with r. The cycle contributes none, since its words have distance four from v. Thus the largest-ball bound gives deg_H(r)<=3. Moreover, the two balls through v covering its closed neighborhood imply that H has a vertex cover of size at most two.
+
+The remaining cases are finite up to renaming unused coordinates. In Type I, at most three extra leaves occur at vertex 6. Enumerate every subset of the ten core edges and each extra-leaf count zero through three. In Type II, classify unused coordinates by whether they join only 6, only 7, or both. Their counts l,r,b satisfy l+b<=3 and r+b<=3. Enumerate every subset of the eleven core edges and all such triples. This includes every possible H; cases violating degree three or a two-vertex cover are discarded.
+
+The standalone [neighborhood certificate](c5-neighborhood-certificate-agent32.js) then constructs S, computes every actual ball intersection, and retains only maximum intersection at most four. For each remaining case it finds either an open-ball cover with at most four centers, or a safe four-set. The [recorded exact output](c5-neighborhood-certificate-agent32.json) is:
+
+| Type | Canonical cases enumerated | After degree and two-vertex-cover restrictions | After largest-ball restriction | Four-ball cover found | Safe four-set found |
+|---|---:|---:|---:|---:|---:|
+| I | 4096 | 674 | 674 | 539 | 135 |
+| II | 61440 | 3559 | 3384 | 2414 | 970 |
+| Total | 65536 | 4233 | 4058 | 2953 | 1105 |
+
+The two outcome columns partition all 4058 remaining cases. The code uses exact finite set-cover recursion and direct inspection of every four-word deletion candidate when needed; it invokes no optimizer or random generator. Ball centers outside the varying-coordinate face meet S in at most one word. Such singleton coverage can always be replaced by a center inside the face, and singleton neighborhoods impose no safe-deletion constraint. Thus the finite face computation has the same relevant cover and safety properties as the ambient cube.
+
+Every outcome contradicts tau>=5,rho=3. This proves (6). The unrestricted alpha-three repair-gap claim still requires the case rho=4,tau=6; it is not asserted here.
+
+## 9. A further large-ball consequence and final Q10 census
+
+Combining (6) with the augmentation lemma gives
+
+    largest ball intersection >=7 and tau(S)>=6
+        imply rho(S)>=5.                                (7)
+
+Indeed, suppose rho(S)<=4, and remove an actual ball B of size at least seven. Let r=rho(S minus B). If r=4, the augmentation lemma applies because 7>3r/2 and gives rho(S)>=5. Therefore r<=3, so (6) covers S minus B by four balls; adding B gives tau(S)<=5, a contradiction.
+
+The final [profile sieve](removable-profile-sieve-agent32.py) uses the exact C5 exception, (6), (7), and the sharp alpha-three cover cap six. The necessary-condition counts are now:
+
+| Q10 candidate size | After sharp cover caps | After exact C5 rule | After the original five-word-ball rule | After (6) and (7) |
+|---|---:|---:|---:|---:|
+| 119 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 120 | 242 / 860 | 145 / 489 | 126 / 407 | 104 / 342 |
+| 121 | 1706 / 12836 | 1424 / 11002 | 1300 / 10126 | 922 / 7800 |
+
+Each entry is profiles / repair tuples. Applying (6) alone gives the intermediate counts 112 / 363 and 958 / 8078; (7) produces the final column. The [JSON census output](removable-profile-counts-agent32.json) records the final totals and parity distribution. The arithmetic refinement was evaluated directly in JavaScript against the previously computed exact rows; the Python reproduction asserts these totals.
+
+The original Q10 optimum remains unresolved. These results advance its necessary structural constraints and do not change the complete-original-solution count. The universal small-removal theorem depends on the two explicit finite certificates, whereas the radius-two theorem, augmentation lemma, and diameter reduction are analytic.
