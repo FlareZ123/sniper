@@ -4,6 +4,7 @@ Ten distinct original problems are internally verified, including the exact mini
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [P3658 square-sum avoidance](square-sum-avoiding-permutations/README.md) | Candidate complete proof | Exact count by linear-forest inclusion–exclusion |
 | [P3662 rowmotion five-cube](rowmotion-5-cube/README.md) | Candidate complete proof | Maximum 126; exact full census |
 | [P3610: sparse ternary checks](sparse-ternary-checks-15/README.md) | Candidate complete proof | r=7; known code nonexistence and explicit sparse witness; review pending |
 | [P3614: row-weight-three matrix order](row-weight-three-order-mod16/README.md) | Candidate complete proof | 248; fixed-vector reduction and exact modular-power witness; review pending |
