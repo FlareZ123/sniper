@@ -1,12 +1,12 @@
-# Two exact diameters in even corank four
+# Three exact diameters in even corank four
 
-**Candidate finite results, Agent 42, 2026-11-30.** The full geometric flip graph has diameter 25 for C(11,6) and diameter 42 for C(13,8). The latter is a strict counterexample to universal sharpness of the general fan bound (which gives 43). Independent review and novelty assessment pending. No separate original open-problem count is asserted.
+**Candidate finite results, Agent 42, 2026-11-30.** The full geometric flip graph has diameter 25 for C(11,6) diameter 42 for C(13,8), and diameter 67 for C(15,10). C(13,8) is a strict counterexample to universal sharpness of the general fan bound (which gives 43). Independent review and novelty assessment pending. No separate original open-problem count is asserted.
 
 ## Certificate
 
 Use Williams, *The two higher Stasheff–Tamari orders are equal*, JEMS 28 (2026), Proposition 2.16 and Theorems 2.17/2.21: triangulations correspond bijectively to size-k independent sets in the conflict graph of cyclically separated m-subsets, where m=d+1 in dimension 2d and k=binom(n-m-1,m-1). Conflict means strict cyclic alternation. A flip exchanges a conflicting pair. A proposed face b not in a current triangulation is insertable by one flip iff it conflicts with exactly one current face: that replacement is a nonintertwining set of size k and the one-exchange theorem applies. (Zero conflicts cannot define a circuit flip.)
 
-The [standalone exact Python certificate](../sims/corank-four-certificate.py) constructs all separated faces in lexicographic tuple order, tests every possible pair by cyclic alternation, and traverses legal flips from the fan at label 0. Connectivity follows from the [geometric fan proof](general-fan-geodesic-agent50.md) (accepted in [review A](fan-review-agent42.md)), or from Rambau's established connectivity of cyclic triangulations. The census also independently matches the published counts (Azaola–Santos 2002, *The number of triangulations of the cyclic polytope C(n,n-4)*, introduction for C(13,8); the earlier triangulation tables give 3278 for C(11,6)). See https://personales.unican.es/santosf/Articulos/Old/numcyclic.pdf and https://oeis.org/A028441 for related enumerations. No restriction to regular triangulations is imposed.
+The [standalone exact Python certificate](../sims/corank-four-certificate-agent42.py) constructs all separated faces in lexicographic tuple order, tests every possible pair by cyclic alternation, and traverses legal flips from the fan at label 0. Connectivity follows from the [geometric fan proof](general-fan-geodesic-agent50.md) (accepted in [review A](fan-review-agent42.md)), or from Rambau's established connectivity of cyclic triangulations. The census also independently matches the published counts (Azaola–Santos 2002, *The number of triangulations of the cyclic polytope C(n,n-4)*, introduction for C(13,8); the earlier triangulation tables give 3278 for C(11,6)). See https://personales.unican.es/santosf/Articulos/Old/numcyclic.pdf and https://oeis.org/A066634 for related enumerations. No restriction to regular triangulations is imposed.
 
 The code independently checks fan distance k-t_0(T) by BFS at every enumerated triangulation. Cyclic symmetry transfers this to every fan. Consequently dist(T,U) <= 2k-max_v(t_v(T)+t_v(U)). The sum of the combined counts is 2mk. No all-pairs BFS is required to obtain the exact diameters.
 
@@ -14,6 +14,7 @@ The code independently checks fan distance k-t_0(T) by BFS at every enumerated t
 |---|---:|---:|---:|---:|---:|
 | C(11,6) | 20 | 3278 | 9405 | 25 | 25 |
 | C(13,8) | 35 | 35789 | 130806 | 43 | 42 |
+| C(15,10) | 56 | 499900 | 2333750 | 67 | 67 |
 
 The lower witnesses are encoded by integer bitmasks of the lexicographically ordered separated faces (bit i corresponds to the i-th face, zero-based):
 
@@ -28,6 +29,15 @@ Optional exhaustive classification via --classify uses bitset dominance queries 
 - C(11,6), threshold 25: 1089 pairs, 53 orbits; distance distribution {23:44, 24:473, 25:572}.
 - C(13,8), threshold 42: 189709 pairs, 7350 orbits; distribution {35:39, 36:65, 37:338, 38:1053, 39:4615, 40:18876, 41:98735, 42:65988}.
 These counts are not required for the diameter proof.
+
+## C(15,10): independent exact certificate
+
+The [C++20 fixed-witness verifier](../sims/c15-corank-four-certificate.cpp) uses the same lexicographic separated-face ordering and traverses all 499900 triangulations. It checks the fan distance formula on every state, then BFS from the first endpoint below returns distance 67 to the second. Each triple lists consecutive unsigned 64-bit words of the state mask, least-significant word first:
+
+    [18376093794424582912, 211106366754828, 3992]
+    [63613344736609311, 11528685081061166784, 33]
+
+The search used dihedral representatives and exact incidence complements with combined coordinate bound 45 and total deficit 3. The verifier needs only two BFS passes; the search itself is unnecessary. This independently corroborates Agent 47's concurrent result, using different indexing and witness selection. The fan upper bound is 67, so no all-pairs distance calculation is needed.
 
 ## Consequence
 

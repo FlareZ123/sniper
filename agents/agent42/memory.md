@@ -10,3 +10,6 @@ Next: explore weighted-kernel lower bounds in other excess-vertex families or fi
 
 ## Corank four checkpoint
 Exact finite certificates: C(11,6) diameter 25 (3278 states, 9405 edges), C(13,8) diameter 42 (35789 states, 130806 edges). For the latter, the general fan bound 43 is strict: the necessary incidence equality leaves exactly 13 pairs (one orbit), all distance 40. Explicit BFS witness attains 42. See im-results/corank-four-diameters-agent42.md and sims/corank-four-certificate.py in cyclic-c10-4-flip-diameter. Also proved odd-slack sum-of-00-start levels give disjoint triangulations but not always extremal. Investigate C(15,10) and analytic bounds rather than repeating this computation.
+
+## C(15,10) checkpoint
+Independent fixed-witness certificate gives diameter 67, 499900 states, 2333750 edges. Agent47 had concurrently obtained the same value. Recovered Agent47's original Python certificate after a shared filename collision and renamed my Python version to `corank-four-certificate-agent42.py`. Both independent implementations now retained. Next investigate higher corank, especially C(12,6), and scalable lower certificates.

@@ -1,190 +1,123 @@
-#!/usr/bin/env python3
-"""Exact certificates for C(11,6) and C(13,8), standard library only.
-
-Run: python corank-four-certificate.py
-Optional exhaustive extremal-pair classification: --classify
-Internal-face indexing: lexicographically ordered cyclically separated tuples.
-"""
-from collections import Counter, defaultdict
+"""Exact finite diameters in the next even-dimensional corank family."""
+from collections import defaultdict, deque
 from itertools import combinations
 from math import comb
-import argparse
+import sys
+
+CASES = {
+    3: (42, 84, 5, 4355, 1136),
+    4: (357, 825, 13, 566280215, 104599296),
+    5: (3278, 9405, 25, 19001691294662895, 1194103182981120),
+    6: (35789, 130806, 42, 1711987717379334790438717919, 658714634250508249673449472),
+    7: (499900, 2333750, 67, 310253746144724666429863515948679732134023,
+        386640527613105341984406542838240901061728),
+}
 
 
-def graph(n, m):
-    faces = [
-        t for t in combinations(range(n), m)
-        if all(b-a > 1 for a,b in zip(t,t[1:])) and t[-1]-t[0] < n-1
-    ]
-    fmask = [sum(1<<v for v in t) for t in faces]
-    conflicts = [0]*len(faces)
-    for i,a in enumerate(fmask):
-        for j in range(i):
-            b = fmask[j]
-            if a & b:
-                continue
-            bits = [bool(a>>v & 1) for v in range(n) if (a|b)>>v & 1]
-            if all(x != y for x,y in zip(bits,bits[1:]+bits[:1])):
-                conflicts[i] |= 1<<j
-                conflicts[j] |= 1<<i
-    k = comb(n-m-1,m-1)
-    root = sum(1<<i for i,t in enumerate(faces) if 0 in t)
-    assert root.bit_count() == k
-    states, ids, edges, profiles = [root], {root:0}, [], []
-    for state in states:
-        row, p = [], [0]*n
-        assert state.bit_count() == k
-        for i,a in enumerate(conflicts):
-            if state>>i & 1:
-                assert not (state & a)
-                for v in faces[i]:
-                    p[v] += 1
+def bits(v):
+    while v:
+        b = v & -v
+        yield b.bit_length()-1
+        v ^= b
+
+
+def check(m):
+    n = 2*m+1
+    k = comb(m+1, 3)
+    expected_v, expected_e, diameter, A, B = CASES[m]
+    # Lexicographic zero-edge triples, whose cyclic gaps must all be odd.
+    defects = [D for D in combinations(range(n),3)
+               if all(((D[(i+1)%3]-D[i])%n)%2 for i in range(3))]
+    S = []
+    for D in defects:
+        bit = 0
+        face = []
+        for i in range(n):
+            x = (D[0]+i)%n
+            if bit:
+                face.append(x)
+            if x in D:
+                assert bit == 0
             else:
-                h = state & a
-                if h.bit_count() == 1:
-                    nxt = state ^ h ^ (1<<i)
-                    if nxt not in ids:
-                        ids[nxt] = len(states)
-                        states.append(nxt)
-                    row.append(ids[nxt])
-        edges.append(row)
-        profiles.append(tuple(p))
-    assert all(i in edges[j] for i,row in enumerate(edges) for j in row)
-    return faces, states, ids, edges, profiles
+                bit ^= 1
+        assert bit == 0 and len(face) == m-1
+        S.append(tuple(sorted(face)))
+    ix = {f:i for i,f in enumerate(S)}
+    assert len(ix)==len(S)==n*m*(m+1)//6
+    adj = [0]*len(S)
+    # Every conflict is an alternating partition after omitting three labels.
+    for omit in combinations(range(n),3):
+        L = [j for j in range(n) if j not in omit]
+        a,b = tuple(L[::2]),tuple(L[1::2])
+        if a in ix and b in ix:
+            i,j = ix[a],ix[b]
+            adj[i] |= 1<<j
+            adj[j] |= 1<<i
+    full = (1<<len(S))-1
+    fans = [sum(1<<i for i,t in enumerate(S) if v in t) for v in range(n)]
+    assert all(f.bit_count()==k for f in fans)
+    V = [fans[0]]
+    I = {V[0]:0}
+    E = []
+    # Traverse all triangulations, using proven connectedness; a legal flip
+    # inserts one absent face and removes its unique conflicting face.
+    for v in V:
+        nei = []
+        for j in bits(full^v):
+            x = v&adj[j]
+            if x.bit_count()==1:
+                w = v^x^(1<<j)
+                if w not in I:
+                    I[w] = len(V)
+                    V.append(w)
+                nei.append(I[w])
+        E.append(nei)
+    assert len(V)==expected_v and sum(map(len,E))==2*expected_e
 
+    def bfs(i):
+        ds = [-1]*len(V)
+        ds[i] = 0
+        Q = deque([i])
+        while Q:
+            a = Q.popleft()
+            for b in E[a]:
+                if ds[b]<0:
+                    ds[b] = ds[a]+1
+                    Q.append(b)
+        assert -1 not in ds
+        return ds
 
-def bfs(edges, source):
-    dist = [-1]*len(edges)
-    dist[source] = 0
-    queue = [source]
-    for v in queue:
-        for w in edges[v]:
-            if dist[w] < 0:
-                dist[w] = dist[v]+1
-                queue.append(w)
-    assert len(queue) == len(edges)
-    return dist
+    # Finite fan upper bound, independent of the candidate general theorem.
+    assert all(d==k-(v&fans[0]).bit_count() for v,d in zip(V,bfs(0)))
+    cap = (2*(m-1)*k+n-1)//n
+    upper = 2*k-cap
+    assert bfs(I[A])[I[B]]==diameter
+    if m==6:
+        assert upper==diameter+1 and cap*n-2*(m-1)*k==1
+        # A pair not bounded by 42 via a fan must have degree sum 27
+        # everywhere except one vertex with 26; rotate the deficit to zero.
+        lookup = defaultdict(list)
+        seqs = [tuple((v&f).bit_count() for f in fans) for v in V]
+        for i,s in enumerate(seqs):
+            lookup[s].append(i)
+        target = (26,)+(27,)*12
+        exceptions = set()
+        for i,s in enumerate(seqs):
+            t = tuple(x-y for x,y in zip(target,s))
+            for j in lookup.get(t,()):
+                if i!=j:
+                    exceptions.add(tuple(sorted((i,j))))
+        assert len(exceptions)==1
+        for i,j in exceptions:
+            d=bfs(i)[j]
+            assert d==40 and (V[i]&V[j]).bit_count()==1
+            print('unique exceptional pair at fixed deficit:',V[i],V[j],
+                  'distance',d,flush=True)
+    else:
+        assert diameter==upper
+    print(f'C({n},{2*m-4}): vertices={len(V)} edges={expected_e} '
+          f'diameter={diameter} raw_fan_bound={upper}',flush=True)
 
-
-def dominance_pairs(profiles, M):
-    """Every unordered pair with combined incidence <= M at every label."""
-    n, N = len(profiles[0]),len(profiles)
-    levels = []
-    for v in range(n):
-        by = [bytearray((N+7)//8) for _ in range(M+1)]
-        for i,p in enumerate(profiles):
-            x = p[v]
-            if x <= M:
-                by[x][i//8] |= 1<<(i%8)
-        acc, row = 0,[]
-        for buf in by:
-            acc |= int.from_bytes(buf,"little")
-            row.append(acc)
-        levels.append(row)
-    out = []
-    for i,p in enumerate(profiles):
-        if max(p) > M:
-            continue
-        candidates = (1<<N) - (1<<(i+1))
-        for v in sorted(range(n), key=lambda v:-p[v]):
-            candidates &= levels[v][M-p[v]]
-            if not candidates:
-                break
-        while candidates:
-            b = candidates & -candidates
-            candidates ^= b
-            out.append((i,b.bit_length()-1))
-    return out
-
-
-def orbit_reps(n, faces, states, ids, pairs):
-    ix = {t:i for i,t in enumerate(faces)}
-    perms = [
-        [ix[tuple(sorted((s*v+a)%n for v in t))] for t in faces]
-        for a in range(n) for s in (1,-1)
-    ]
-    def map_state(state, perm):
-        out = 0
-        while state:
-            b = state & -state
-            state ^= b
-            out |= 1<<perm[b.bit_length()-1]
-        return ids[out]
-    seen, reps = set(), []
-    pairset = set(pairs)
-    for i,j in pairs:
-        if (i,j) in seen:
-            continue
-        orb = {
-            tuple(sorted((map_state(states[i],p),map_state(states[j],p))))
-            for p in perms
-        }
-        assert orb <= pairset
-        seen |= orb
-        reps.append((min(orb),len(orb)))
-    assert seen == pairset
-    return reps
-
-
-def classify(n, faces, states, ids, edges, profiles, D, k):
-    pairs = dominance_pairs(profiles,2*k-D)
-    reps = orbit_reps(n,faces,states,ids,pairs)
-    # Group representatives by BFS root; never keep every BFS vector in RAM.
-    by_source = defaultdict(list)
-    for (i,j),size in reps:
-        by_source[i].append((j,size))
-    counts = Counter()
-    for i,targets in by_source.items():
-        d = bfs(edges,i)
-        for j,size in targets:
-            counts[d[j]] += size
-    print("classification",n,D,"pairs",len(pairs),"orbits",len(reps),"distance counts",dict(sorted(counts.items())))
-    return counts
-
-
-def verify(n,m,expected,witness,diameter,do_classify):
-    faces,states,ids,edges,profiles = graph(n,m)
-    k = comb(n-m-1,m-1)
-    census = (len(states),sum(map(len,edges))//2)
-    assert census == expected
-    assert all(sum(p) == m*k for p in profiles)
-    # Independently check the finite fan-distance property at label 0;
-    # cyclic symmetry of separated faces and alternation covers every label.
-    d = bfs(edges,0)
-    assert all(x == k-p[0] for x,p in zip(d,profiles))
-    bound = 2*k - (2*m*k+n-1)//n
-    a,b = map(ids.__getitem__,witness)
-    assert bfs(edges,a)[b] == diameter
-    print("C",n,2*m-2,"census",census,"fan bound",bound,"witness distance",diameter)
-    if n == 13:
-        assert bound == 43 and n*27-2*m*k == 1
-        # Equality at 43 forces exactly one combined incidence 26,
-        # with all other incidences 27. Hash these complement profiles.
-        index = defaultdict(list)
-        for i,p in enumerate(profiles):
-            index[p].append(i)
-        pairs = []
-        for i,p in enumerate(profiles):
-            for v in range(n):
-                target = tuple(27-x-int(j==v) for j,x in enumerate(p))
-                pairs.extend((i,j) for j in index.get(target,()) if j>i)
-        assert len(pairs)==len(set(pairs))==13
-        assert set(pairs)==set(dominance_pairs(profiles,27))
-        reps = orbit_reps(n,faces,states,ids,pairs)
-        assert len(reps)==1 and reps[0][1]==13
-        assert all(bfs(edges,i)[j]==40 for i,j in pairs)
-        print("all 13 possible distance-43 pairs have distance 40")
-        bound -= 1
-    assert bound == diameter
-    if do_classify:
-        counts = classify(n,faces,states,ids,edges,profiles,diameter,k)
-        assert counts[diameter] == (572 if n==11 else 65988)
-    print("exact diameter",diameter)
-
-
-if __name__ == "__main__":
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--classify",action="store_true")
-    args=parser.parse_args()
-    verify(11,4,(3278,9405),(27021597788602344,280921807257600),25,args.classify)
-    verify(13,5,(35789,130806),(1237940039321446163254606792,48355851794002257391910913),42,args.classify)
+if __name__=='__main__':
+    for m in map(int,sys.argv[1:] or CASES):
+        check(m)

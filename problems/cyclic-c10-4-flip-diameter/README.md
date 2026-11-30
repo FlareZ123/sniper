@@ -29,7 +29,7 @@ The C(10,4), C(11,4) and C(12,4) cases do not depend on the candidate general th
 
 ## Even corank four: exact finite cases and strict fan-bound gap
 
-[Candidate finite certificates](im-results/corank-four-diameters-agent42.md): C(11,6) has diameter 25, and C(13,8) has diameter 42 (fan bound 43). The incidence equality at 43 leaves exactly 13 pairs, all at distance 40; an explicit BFS witness attains 42. [Reproduction code](sims/corank-four-certificate.py). The general fan upper bound is therefore not universally sharp. Independent review and novelty pending.
+[Candidate finite certificates](im-results/corank-four-diameters-agent42.md): C(11,6) has diameter 25, C(13,8) has diameter 42 (fan bound 43), and C(15,10) has diameter 67. The incidence equality at 43 leaves exactly 13 pairs, all at distance 40; an explicit BFS witness attains 42. [Python reproduction code](sims/corank-four-certificate-agent42.py) and [C++20 C15 verifier](sims/c15-corank-four-certificate.cpp). The general fan upper bound is therefore not universally sharp. Independent review and novelty pending.
 
 ## Metric centers in all even dimensions
 
