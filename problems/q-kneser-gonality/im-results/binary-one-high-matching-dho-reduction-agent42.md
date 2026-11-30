@@ -135,7 +135,7 @@ For (q=3), this defines an edge-cover orientation on the complete graph of low-p
 
 ## 5. What this does and does not prove
 
-The DHO reduction is rigorous, but it does **not** yet show that the two DHOs have a common universal cover, that the componentwise pairings glue to one global bilinear form, or that a symmetric DDHO is present. In particular, parity theorems for symmetric DDHOs cannot be applied without proving such a gluing/lifting statement.
+The DHO reduction is rigorous, but it does **not** yet show that the two DHOs have a common universal cover, that the componentwise pairings glue to one global bilinear form, or that a symmetric DDHO is present. Dempwolff's universal-cover theorem gives each DHO a unique simply connected cover, but the set bijection \(\Phi\) above has not been shown to be a covering map: in particular, it has not been shown to be linear or to preserve all DHO incidences. Parity theorems for symmetric DDHOs therefore cannot be applied without proving such a gluing/lifting statement.
 
 A promising next step is to determine whether (3), together with the common component labels and the two split structures, forces a global DHO morphism or a common simply connected cover. The rank-three binary case (d=3) is already excluded by Agent 3's exhaustive classification; the first unexcluded binary case is (d=4) ((k=7)). The known classification of rank-four DHOs in dimension seven may therefore be useful, provided the componentwise pairing constraint is retained.
 
@@ -144,5 +144,6 @@ A promising next step is to determine whether (3), together with the common comp
 - P. Dempwolff, *Dimensional doubly dual hyperovals and bent functions*, Innovations in Incidence Geometry 13 (2013), 149–178.
 - A. Betten, P. Dempwolff, and G. Wassermann, *On dual hyperovals of rank 4 over \(\mathbb F_2\)*, Journal of Geometry 108 (2017), 75–98.
 - P. Dempwolff, *Symmetric doubly dual hyperovals have an odd rank*, Designs, Codes and Cryptography 74 (2015), 153–157.
+- P. Dempwolff, *Universal covers of dimensional dual hyperovals*, Discrete Mathematics 338 (2015), 633–636.
 
 The cited DHO results motivate the reduction; no theorem from those papers is used to claim nonexistence here.
