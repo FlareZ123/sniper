@@ -80,7 +80,31 @@ Suppose in the latter case a trace-two row exists. Necessarily |I|=2, and all tr
 
 If the original A has all saturated columns in a given core or container, every subfamily F has the same containment property, since saturation relative to F implies saturation relative to A. The preceding contradictions therefore prove Hall for every subfamily, yielding the stated matching. The two general certificates also work without the intersection hypothesis when their trace and saturation premises are supplied.
 
-## 5. Exact corroboration and remaining question
+## 5. Robust outlier tolerance and a stronger container boundary
+
+The same weights yield quantitative robustness without altering any row inequality.
+
+**Outlier theorem.** Retain either theorem's minimum-trace premise but allow m saturated B-columns to violate the core/container containment premise. Then a positive integer deficiency d=|F|-|B| implies m>=rd+1. In particular at most r exceptional saturated columns are harmless.
+
+Indeed every nonsaturated column has incoming weight <=1, and every saturated column in the prescribed top trace has incoming weight <=1. At the minimum trace there cannot be saturation, since deleting a T-point gives a forbidden lower trace. Every other exceptional saturated column of trace j has incoming weight at most 1+y_{j-1}, by adding back the one discarded predecessor to the nonsaturated bound. Here 0<=y_{j-1}<1/r, strictly because every b_{j-1}>0. Thus d <= sum_{exceptional saturated D} y_{|D intersect T|-1} < m/r if m>0; if m=0, d<=0. The integer assertion follows.
+
+In particular, if a deficient F has at least r saturated columns containing a common r-set C, then it must have at least r+1 additional saturated columns not containing C: the first r columns enforce the minimum trace two by the argument of Section 4, and the outlier theorem applies. This excludes near-clique configurations, not just exact cliques.
+
+**Stronger container boundary.** In Theorem 2 allow rows of trace s-1=h+1 as well, provided that each s-subset of T contains at most s-2 distinct trace-(s-1) patterns of rows in F. This is true, for example, if all minimum-trace rows have the same T-trace. Keep the weights of Section 3 on rows of trace >=s; assign weight 1/r to every edge from a trace-(s-1) row instead. Their row condition is immediate. A column of trace s-1 has no inside-deletion predecessors and receives at most (k-s+1)/r<=1. A column of trace s has at most s-2 actual inside-deletion predecessors, each now of weight 1/r. Its incoming sum is at most
+
+    (k-s)x_s+(s-2)/r
+      = (k-2)/r+(s-1)b_{s-1}
+      = 1-1/r+(s-1)/(rk) < 1,
+
+using the endpoint identity b_{s-1}=1/(rk) and s<=r. Neither trace can be saturated. All higher-trace column checks are unchanged. This proves the extended theorem and the same outlier bound.
+
+Consequently any deficient F having at least r saturated columns contained in a (k+1)-set W has at least r+1 other saturated columns outside W, even when exactly r of the concentrated columns have a two-point common intersection. Indeed every row has trace >=2 on W, and every trace-two row has the same two-point trace (the common intersection of those r saturated columns), if any such row exists. Apply the stronger boundary with h=1, s=3. This also supplies a direct weighting proof of the exceptional top boundary without using equality of the incidence counts. For k=3 the elementary bound from the Director's reduction applies.
+
+**Corollary for small saturation count.** In a Hall-deficient witness with |S|<=2r, no r-element subfamily of S can be a Johnson-graph clique. Every such clique of k-sets is contained in a common-core star or a common-container top (choose two adjacent sets and apply the elementary dichotomy in the Director's k=4 proof, whose set-theoretic argument is independent of k). Either case would leave at most r outliers, contradiction. More generally, each star or top containing at least r members of S leaves at least rd+1 members outside, where d is the Hall deficiency.
+
+The boundary strengthening does not require the mandatory-column condition. It yields an explicit path to more general certificates: control the number of minimum-trace patterns in each next trace, rather than demand their absence.
+
+## 6. Exact corroboration and remaining question
 
 The following Python 3 standard-library replay verifies every row/column capacity inequality with exact rational arithmetic for 3<=k<=80. Analytic proofs above do not depend on the replay.
 
