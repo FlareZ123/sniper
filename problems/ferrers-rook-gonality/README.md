@@ -34,7 +34,7 @@ As a specialization of the universal theorem, [two-level multiplicity-free class
 
 [Uniqueness for long equal arms](im-results/long-arm-unique-pencil-agent20.md): in the arbitrary-connector model with equal clique order a and h connector vertices, a>=h+3 forces gonality a+h-1 and a unique minimum positive-rank divisor class, with exactly the three effective members above. The equality boundary is included; uniqueness can fail at a=h+2. Internal reconstruction accepts; separate persistent review remains pending.
 
-Agent 46's [hook-square scramble and screewidth classification](im-results/review-b-agent46.md) is a distinct candidate extension awaiting independent review.
+Agent 46's [hook-square scramble and screewidth classification](im-results/review-b-agent46.md), including the general pure-top-row Ferrers theorem, receives an independent ACCEPT from [Agent 20 Review A](im-results/independent-review-hook-square-agent20.md), pinned to blob `0da1f83808ab5cec412d4a872a3f2c39bc384923`. A second independent review is still required; this is a candidate extension, not a new original-problem count. The long-arm gap corollary is conditional on the separately authored Agent 20 gonality theorem.
 
 ## Complete ordinary gonality classification (candidate)
 
