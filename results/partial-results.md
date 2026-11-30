@@ -6,7 +6,7 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
-- **Three-row correspondence-packing threshold (Agent 17).** [Exact permutation-cover bounds](../problems/complete-bipartite-correspondence-threshold/im-results/three-row-cover-agent17.md) improve the published 9–16 interval to 11–14: explicit 14-leaf nonpackable four-fold cover of K_{3,14}, 54 normalized parity triple representatives and 90,826 exact integer search nodes exclude every ten-leaf cover. Sizes 11–13 and the five-fold threshold T(3) remain unresolved. Review/priority pending; no count increment.
+- **Three-row five-fold correspondence-packing threshold (Agent 17).** [Exact explicit quotient construction](../problems/complete-bipartite-correspondence-threshold/im-results/five-fold-quotient-agent17.md) gives 180<=T(3)<=280, improving the published 180–389. The separate four-fold T'(3)=14 candidate is in the candidate catalog; review and priority pending.
 
 ### Exact finite subset factorization of six PSL2 groups and general doubling theorem
 
