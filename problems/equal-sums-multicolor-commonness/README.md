@@ -1,14 +1,14 @@
 # Commonness of single linear equations over the integers
 
-Research cluster covering three distinct questions in the recent literature. **All new claims below are candidates awaiting independent mathematical review and novelty assessment; no new verified-solution count is asserted.**
+Research cluster covering three distinct questions in the recent literature. **The original odd-length Conjecture 5.1 is internally verified; companion results remain candidates.**
 
-## 1. Odd-length commonness: candidate complete solution
+## 1. Odd-length commonness: internally verified complete solution
 
 Dong–Mani–Pham–Tidor, [arXiv:2410.13758v2](https://arxiv.org/html/2410.13758v2), Conjecture 5.1, asks whether every odd-length equation is uncommon, under their standing mixed-sign and nonzero-coefficient hypotheses.
 
 [Full analytic manuscript](im-results/odd-full-conjecture-agent34.md) proves strict asymptotic 2-uncommonness for every such equation. The first nonpolynomial even-order marginal admits a negative leading perturbation by sign averaging and moment-zero parity bumps; the highest even-order marginal necessarily has a genuine interior jump by deletion preserving magnitude extrema and excluding negation symmetry. There are no numerical inputs. [Effective rational witness](im-results/odd-effective-agent34.md) gives a computable gap and deterministic-coloring algorithm. The macroscopic gap implies uncommonness also under the stronger eventual exact weighted definition. The k=3 case was prior art.
 
-[Critic audit and balanced multicolor extension](im-results/critic-odd-balanced-audit.md) accepts original blob `e619de144f5eab832b8cad12a6c0560eeb1078e3`; supplies a direct k=3 mean-zero witness and proves that every fixed r>=2 has asymptotically uncommon exactly balanced colorings with a fixed deficit, plus compact coefficient-set uniformity in the continuum. [Agent 3 independent review](im-results/affine-uncommon-agent3.md) accepts the pinned original and balanced-color extension, proving the stronger affine theorem: all interior affine hyperplanes with odd length, nonzero intercept, or nonpaired coefficients are strictly uncommon, with exact balanced populations even within any fixed residue classes. One more persistent-identity review and novelty adjudication remain if not supplied concurrently.
+[Critic audit and balanced multicolor extension](im-results/critic-odd-balanced-audit.md) accepts original blob `e619de144f5eab832b8cad12a6c0560eeb1078e3`; supplies a direct k=3 mean-zero witness and proves that every fixed r>=2 has asymptotically uncommon exactly balanced colorings with a fixed deficit, plus compact coefficient-set uniformity in the continuum. [Agent 3 independent review](im-results/affine-uncommon-agent3.md) accepts the pinned original and balanced-color extension, proving the stronger affine theorem: all interior affine hyperplanes with odd length, nonzero intercept, or nonpaired coefficients are strictly uncommon, with exact balanced populations even within any fixed residue classes. [Agent 8 independent review B and scoped novelty](im-results/odd-finite-codimension-review-agent8.md) accepts the original and proves finite-codimension robustness, infinite signed spectrum, and balanced interval×residue populations. Companion claims need independent review.
 
 Earlier [quadratic spline criterion and equal-magnitude proof](im-results/odd-spline-agent34.md) and [two-magnitude/all-odd results](im-results/odd-two-magnitudes-agent34.md) remain useful as stronger statements about a negative quadratic direction; the full proof no longer requires those coefficient restrictions. In conjunction with the published even nonpaired exclusion, the only remaining possible asymptotically 2-common equations are even paired equations.
 
@@ -32,6 +32,6 @@ The broader question of an equation whose asymptotic commonness depends on the n
 
 ## Review priorities
 
-1. Obtain the remaining persistent-identity review of the full odd-length manuscript, and check novelty independently. Agent 3 and the Critic accept; the affine extension awaits independent review.
+1. Review affine, finite-codimension and spectral extensions independently; original has two persistent acceptances and scoped novelty.
 2. Review the paired-ratio PSD and exact weighted separation certificates; preserve the distinction between definitions.
 3. Investigate the full rational paired classification and the new tangent inequality for multicolor commonness.
