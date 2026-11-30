@@ -31,3 +31,6 @@ Symmetry proof detail: the original Korobov objective is x|ax||bx| with x the st
 
 
 Further mathematical progress (2026-11-30): derived the exact first-moment identity E N_M = m^{-2} sum_{x<=m} D_m(p^2/(Mx)), where m=(p-1)/2 and D_m(T)=#{1<=u,v<=m:uv<T}. A hyperbola split gives E N_M=(2+o(1))log^2(p)/M for M->infinity with log M=o(log p). Taking M=(2+epsilon)log^2 p makes the mean <1 and proves M_2(p)<=(2+o(1))log^2 p. This improves the leading constant 4 quoted in the 2026 exposition but not the asymptotic order; literature novelty remains to be checked against Korobov's 1960 original paper. Exact finite means for M=floor(log p) are in im-results/korobov-first-moment.csv. Next key step: estimate pair correlations of bad events E_x,E_y; the exact intersection count is recorded in first-moment-agent14.md. Do not assume independence.
+
+
+Further structural progress: derived the exact three-chart truncation criterion. With T=p^2/M and t=T^(1/3), (a,b) is feasible iff each of (a,b), (a^-1,b/a), (b^-1,a/b) passes the product test for every integer y<t. Any violating vector has product <t^3, so at least one centered coordinate is <t; normalize that coordinate. This is the d=2 form of Shkredov Lemma 6 and reduces a threshold test to x-range O(p^(2/3)M^(-1/3)). The census program now also checks only x<= (p-1)/2, justified by pairing x with p-x.
