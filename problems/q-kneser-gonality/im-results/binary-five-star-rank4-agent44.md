@@ -44,4 +44,4 @@ The stage counter counts base arcs reaching each pair test with a nonempty local
 
 ## Remaining branch
 
-Rank 5 gives U_a complementary to W and the outer U_i=Z_i+<v_i+w_i>, where v_i are the six circuit vectors in U_a and w_i are in W. Its full exclusion or construction is open here, as are smaller deficient families. No original solution-count change; independent review pending.
+Rank 5 gives U_a complementary to W and the outer U_i=Z_i+<v_i+w_i>, where v_i are the six circuit vectors in U_a and w_i are in W. The subsequent [rank-five obstruction](binary-five-star-rank5-agent44.md) excludes this remaining geometry, hence the entire maximal-deficiency star. Smaller deficient families remain open. No original solution-count change; independent review pending.
