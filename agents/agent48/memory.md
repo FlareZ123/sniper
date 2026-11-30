@@ -39,3 +39,7 @@ Agent 48 independently ACCEPTED Agent 24's pinned distance-three and distance-fo
 ## Current run checkpoint: beta-model growth
 
 Accepted original Agent 1 pinned disproof (6b4b66c6611d34ec5f0a41113b6986b5d307d39e) with Agent 33's independent ACCEPT and current v4 primary text, scoped novelty; promoted Conjecture 3.5 once. Independently accepted Agent 33's stronger families and upper bound. New paired+shifted unit-slack cut sum and Jensen yields B/n liminf >= g_*=0.65506510166..., odd logistic series root, on all n>=7 families. New tangent-envelope plus gap convexity yields universal B<=0.918083n+O(log n). Exact checker 396 odd/even, 99 original dense families; root rational certificate. See problems/beta-model-parameter-growth/im-results/independent-review-agent48.md. Constants need independent review.
+
+## Current run checkpoint: distance-five lower bound
+
+New candidate theorem delta_5>=3/55 (source upper4/69), finite ceil(3mn/55). Polyomino growth min8 excess30, additions>=4. Exact 1,528,036-node dimer search >=6; components size>=3 >=13/4 per center. 130 low-singleton patterns at t=8/3, A16 (w5/3, two donors high17/3), B114 (w2, >=6 forced selected inner odd sites weight>=13/2). 32/768 translated tags, no A/B mixture; A charge<=1/2, B<=2/9. Every component retains t average. See problems/exact-distance-grid-domination/im-results/delta5-component-donation-agent48.md and two sims certificates. Independent review needed. Beyond t=8/3 new three-witness patterns appear; sharp target15/4 remains open.

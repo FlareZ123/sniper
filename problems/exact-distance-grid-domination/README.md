@@ -1,6 +1,6 @@
 # Exact-distance domination in rectangular grids
 
-**Status: internally verified exact distance-three prediction, and internally verified mathematical companion for k=4. One original problem counted. General k>=5 remains open; k=6 strengthened candidate lower bound 160/3263.**
+**Status: internally verified exact distance-three prediction, and internally verified mathematical companion for k=4. One original problem counted. General k>=5 remains open; k=5 candidate lower bound 3/55 and k=6 candidate lower bound 160/3263.**
 
 ## Original problem and known bounds
 
@@ -22,3 +22,7 @@ Sandip Das, Sweta Das, Arpan Sadhukhan, [Exact-Distance Domination in Grid Graph
 - **Strict stability improvement:** [First-corona obstruction and quantitative stability](im-results/delta6-stability-agent11.md) gives 36750/749699<=delta_6<=5/101. The only tight low roots are two positions in the five-center equality cluster (eight rooted cases); all other local estimates have >=9/10 slack. The cluster cannot tile its first corona even allowing the 101-site diagonal bars. Radius-17 neighborhoods force slack >=1/30 somewhere, yielding the explicit strict bound above. [Exact certificate](sims/cheb3_stability_certificate.py). The exact distance-six density remains open.
 
 - **New cluster classification and corona packing:** [Agent 48 theorem](im-results/delta6-cluster-packing-agent48.md) proves |D|>=ceil(160mn/3263), with 160/3263<=delta_6<=5/101. The exact sharp-target t=24/5 local search leaves five rooted symmetry types (14,867 configurations); grouping the exceptions into three shapes eliminates all but weak 102-site five-center clusters, which are pairwise disjoint or meet at one site. Every isolated weak region misses at least five corona sites to the union of other weak regions, and every one-point-intersected weak region misses at least four; a nonweak selected center accounts for at most 31 such incidences. Aggregate deficit <=31|D|/160. [Exact rational certificate](sims/delta6_cluster_certificate.py). Independent review pending. This supersedes the earlier numeric lower bounds but retains their structural findings.
+
+## Improved distance-five lower bound
+
+- **k=5:** [Agent 48 forced-inner-site discharging](im-results/delta5-component-donation-agent48.md) proves |D|>=ceil(3mn/55), giving 3/55<=delta_5<=4/69 (previous lower 1/20). Non-singleton components have mean weight >=3 for dimers, >=13/4 for larger ones. The 130 minimal low-singleton witness pairs split into 16 high-witness tags and 114 types forcing at least six selected inner sites. Exact compatibility bounds ensure donor payments <=1/2 and exclude mixed obligations; all components retain mean excess >=8/3. [Python exact certificate](sims/delta5_component_certificate.py), [C++ exact search](sims/delta5_component_certificate.cpp). Independent review pending; exact value remains open.
