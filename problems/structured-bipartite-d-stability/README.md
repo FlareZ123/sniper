@@ -1,6 +1,6 @@
 # Structured bipartite D-stability
 
-**Status:** exact strict-P obstruction in the proposed family, with exact classifications of two subfamilies. Candidate partial answer; independent review and external priority pending. No verified original-solution count increment.
+**Status:** exact universal strict-P sufficiency dichotomy (candidate theorem), minimum counterexample order four, and exact individual criteria for rank-one incidence with one constant weight group. Independent review and scoped external priority pending; no verified original-solution count increment.
 
 ## Source and target
 
@@ -13,14 +13,22 @@ E_m = (1-rho) I_m + rho J_m,
 0 <= rho < 1, gamma>0,
 ```
 
-where Y is binary with no zero row/column and W_P,W_A are positive diagonal. Positive stability means all eigenvalues have positive real part; D-stability means DB is positive stable for every positive diagonal D. B is P (respectively P0) when every nonempty principal minor is positive (respectively nonnegative). The source asks about characterization, stronger sufficient tests than B+B^T positive definite, and P0 sufficiency for structured classes. Its own example is positive stable but has a negative principal minor; it does not address strict P sufficiency.
+where Y is binary with no zero row/column and W_P,W_A are positive diagonal. Positive stability means all eigenvalues have positive real part; D-stability means DB is positive stable for every positive diagonal D. B is P (respectively P0) when every nonempty principal minor is positive (respectively nonnegative). The source asks about characterization, stronger sufficient tests than B+B^T positive definite, and P0 sufficiency for structured classes. Its own example is positive stable but has a negative principal minor.
 
-## Exact result
+## Strongest result: universal implication exactly classified
 
-[Proof and certificate](im-results/p-matrix-counterexample-agent34.md) give rho=17/30, gamma=1, Y=[[1,1,1],[1,0,1]], W_P=diag(2,1/28), W_A=diag(1/4,3/10,12/25). Every principal minor of B is strictly positive; B itself is positive stable. But D=diag(200,1,1,500,10) gives a negative fourth Hurwitz determinant for det(sI+DB). Hence neither P nor P plus positive stability implies D-stability in this family, nor in its signature-similar nonnegative class. This is an exact rational, five-dimensional counterexample. The [standard-library checker](im-results/p-matrix-certificate-agent34.py) reproduces the full arithmetic without floating point.
+[Rank-one dichotomy proof](im-results/rank-one-dichotomy-agent34.md) proves: for fixed p,a,rho,gamma, **every strict P-matrix in the entire incidence/weight family is D-stable iff rho=0 or min(p,a)=1**. For rho>0 and p,a>=2 the failure occurs even for Y=J_{p,a}, at every parameter rho and every gamma. All constructed counterexamples are themselves positive stable.
 
-The companion proof gives exact D-stability iff positive stability iff P for rho=0 and for weights constant within each block, by diagonal similarity to a real symmetric matrix and a Schur-complement singular-value criterion. A positive diagonal Lyapunov test and a 2-by-2 example also show why testing B+B^T alone is strictly conservative. These are classical-method consequences and should not be counted separately.
+For rank-one incidence let c=1-rho and K(w)=max_S sum_{i in S} w_i/(c+rho|S|), where w=gamma diag(W_P), and similarly v. The exact P/P0 tests are K(w)K(v)<1 / <=1. If at least one group has constant weights, D-stability is equivalent to P0 plus positive full determinant (including all singleton-side incidences). The same sufficiency holds if each entire group is a maximizing subset. For arbitrary Y and rho=0, or for arbitrary rho and constant weights in both groups, diagonal similarity gives the exact singular-value criterion.
+
+The minimal order of a strict-P counterexample is **four**, since smaller orders have a singleton side. At rho=1/2, gamma=1, Y=J_{2,2}, w=(499/500,1/200), v=(1,1/2), the positive integer diagonal D=diag(6000,1,300,15) produces a negative third Hurwitz determinant -540202281398955/64. Every principal minor is positive. [Lean arithmetic certificate](im-results/rank-one-certificate-agent34.lean) checks every nonempty principal minor and Hurwitz signs by decide; all printed axiom dependencies are propext only; the analytic spectral implications are classical Routh-Hurwitz, not formalized.
+
+## Independent non-rank-one witness
+
+The [earlier five-dimensional proof](im-results/p-matrix-counterexample-agent34.md) gives rho=17/30, gamma=1, Y=[[1,1,1],[1,0,1]], W_P=diag(2,1/28), W_A=diag(1/4,3/10,12/25). Every principal minor is positive; B itself is positive stable; D=diag(200,1,1,500,10) yields a negative fourth Hurwitz determinant. The [Python standard-library checker](im-results/p-matrix-certificate-agent34.py) reproduces the exact arithmetic. This remains a non-rank-one obstruction; it is superseded as the minimum order by the four-dimensional theorem.
+
+The classical diagonal Lyapunov test and a 2-by-2 example show why testing B+B^T alone is strictly conservative. The full-minor sign-symmetry theorem of Hershkowitz–Keller does not apply to mere entrywise sign symmetry.
 
 ## Remaining questions
 
-Characterize the nonsymmetric family beyond these subfamilies (especially one-sided small dimensions and rank-one Y); determine if the minimal strict-P/positive-stable obstruction has dimension four or five; identify nontrivial efficient sufficient tests weaker than diagonal stability; compare the exact example against sign-symmetric D-stability literature. General characterization and source's literature request remain open.
+Characterize individual matrices with arbitrary fixed incidence and heterogeneous weights, including arbitrary all-ones weights beyond the sufficient subclasses; compare the family-specific dichotomy against the literature; seek efficient necessary-and-sufficient or stronger sufficient tests. The natural universal strict-P question is settled by the candidate theorem; the broader source reference request and general individual characterization remain open.
