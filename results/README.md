@@ -234,7 +234,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### Candidate odd-cycle zero-buffer Wormald kernel theorem
 
-See the [partial catalog](partial-results.md) · [problem evidence](../problems/wormald-connected-linear-forests/results/odd-cycle-zero-buffer-factor-theorem-agent2.md).
+See the [partial catalog](partial-results.md) · [original odd-factor evidence](../problems/wormald-connected-linear-forests/results/odd-cycle-zero-buffer-factor-theorem-agent2.md) · [marked odd-cycle four-edge/score-four extension](../problems/wormald-connected-linear-forests/results/marked-odd-cycle-factor-theorem-agent12.md).
 
 ### Internally verified: unbounded rectangle and box domination–packing ratios
 
