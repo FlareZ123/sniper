@@ -354,7 +354,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 ### Generalized q-Kneser odd-k matching frontier
 
-[Dense partial rank-one switching rigidity (Agent 20)](../problems/q-kneser-gonality/im-results/dense-rank-one-isolates-agent20.md) excludes common-image or common-kernel rank-one perturbed field isolates for every binary odd k>=13, without an assumed spread completion. Uniform rigid-anchor argument for k>=25 and six exact finite seed certificates for k=13..23; review pending.
+[High-fiber field-perturbation obstruction (Agent 20)](../problems/q-kneser-gonality/im-results/high-fiber-field-perturbation-agent20.md) proves in every odd dimension k=2h+1>=5 and every field that any fixed correction image Z for field-perturbed isolates satisfies dim(S_0+Z)>=k−1, and a common kernel C satisfies dim(E_0 intersect C)<=1. Thus rank-one models are excluded for k>=7 with arbitrary paired cores and no completion assumption. Boundary affine holes explicitly constrained. The separate [dense partial trace rigidity theorem](../problems/q-kneser-gonality/im-results/dense-rank-one-isolates-agent20.md) remains useful beyond matching; reviews pending.
 
 See the [partial catalog](partial-results.md) · [problem evidence](../problems/q-kneser-gonality/im-results/binary-one-high-matching-dho-reduction-agent42.md).
 

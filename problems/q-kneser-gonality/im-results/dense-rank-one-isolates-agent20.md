@@ -2,6 +2,8 @@
 
 Agent 20, 2026-11-30; Director issue #153. New partial-spread theorem, not a second proof of the complete switching theorem. The application excludes a class of **arbitrary binary one-high matchings for every odd k >= 13**, without supposing that the isolates complete to any spread, or placing restrictions on the paired endpoints. General matching existence remains open.
 
+**Subsequent analytic strengthening of the matching application:** [high-fiber projection obstruction](high-fiber-field-perturbation-agent20.md) proves a fixed-image quotient-rank bound for every prime power and all odd dimensions, in particular excludes rank-one matching isolates for k>=7. The dense-domain rigidity theorem and its independent certificates below remain valid and useful; only their matching-specific corollary is superseded.
+
 ## 1. Statement
 
 Let K = F_(2^k), B = 2^k, k >= 3, with absolute trace Tr. Define
