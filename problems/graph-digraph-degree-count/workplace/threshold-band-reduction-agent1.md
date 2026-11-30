@@ -171,3 +171,36 @@ Thus the prescribed degree on the threshold backbone differs from its threshold-
 is an integer in \([-h,h]\). The same coordinatewise bound holds for the directed residual out- and in-targets separately, with the corresponding directed incidences to \(E\).
 
 This strengthens the small-\(h\) branch: the core is not just close in expected edit distance to a threshold graph; its required signed degree corrections are uniformly bounded by \(h\). It suggests applying sparse signed-margin enumeration with bounded target magnitude, then summing over the \(E\)-incidence states. The latter sum and the comparison of graph versus directed signed-margin counts are still unproved.
+
+
+## Integer-layer slope dichotomy
+
+There is additional one-dimensional structure in the exceptional-to-core links. Fix \(\varepsilon=n^{-2}\), let \(E=\{e_1,\ldots,e_h\}\), and define the strictly increasing function
+\[
+g(u)=\sum_{e\in E}\sigma(u+u_e),\qquad
+g'(u)=\sum_{e\in E}\sigma(u+u_e)(1-\sigma(u+u_e)).
+\]
+For every \(i\in V_0\), the integer \(k_i=d_i-t_i\in\{0,\ldots,h\}\) satisfies
+\[
+|g(u_i)-k_i|\le (|V_0|-1)n^{-2}<1/n.
+\]
+Thus the core is partitioned into at most \(h+1\) ordered classes \(V_k=\{i:k_i=k\}\). For each nonempty class, let \(J_k\) be the interval between its smallest and largest \(u_i\). Monotonicity of \(g\) gives
+\[
+g(\sup J_k)-g(\inf J_k)\le 2/n.
+\]
+
+Fix \(0<\tau<1/4\), with \(2/n<\tau/(2e)\). Each class satisfies one of the following alternatives.
+
+1. **Narrow layer.** If \(g'(u_0)\ge\tau\) at some \(u_0\in J_k\), then \(|J_k|\le 2e/(n\tau)\). Indeed, for each logistic variance \(f_e(u)=\sigma(u+u_e)(1-\sigma(u+u_e))\),
+\[
+|(\log f_e)'(u)|=|1-2\sigma(u+u_e)|\le1.
+\]
+Hence \(g'(u)\ge e^{-1}g'(u_0)\ge\tau/e\) whenever \(|u-u_0|\le1\). If \(J_k\) extended distance \(1/2\) from \(u_0\), its \(g\)-variation would be at least \(\tau/(2e)>2/n\), impossible. Therefore \(|J_k|<1\), and integrating \(g'\ge\tau/e\) over \(J_k\) gives the claimed width. Consequently all \(u_i\) in this class lie in an interval of width \(O(1/(n\tau))\), and all pair probabilities \(p_{ij}=\sigma(u_i+u_j)\) with \(i,j\in V_k\) vary by at most \(e/(n\tau)\).
+
+2. **Almost-decoupled layer.** If \(g'(u)<\tau\) throughout \(J_k\), then for every \(e\in E\) and every \(u\in J_k\),
+\[
+\sigma(u+u_e)(1-\sigma(u+u_e))<\tau.
+\]
+Thus each link probability is either below \(r_-(\tau)=(1-\sqrt{1-4\tau})/2\) throughout \(J_k\), or above \(r_+(\tau)=1-r_-(\tau)\) throughout \(J_k\). It cannot change from one alternative to the other without crossing a point where its variance is at least \(\tau\). Hence every exceptional vertex is uniformly almost absent or uniformly almost present across the entire class.
+
+So for fixed \(h\) and fixed \(\tau\), the core is partitioned into at most \(h+1\) ordered parameter layers, each either narrow (nearly homogeneous internally) or almost decoupled from every exceptional vertex. This is a rigorous reduction toward the existing fixed-macroscopic-layer theorems. It does not yet handle microscopic classes, the interaction between different \(V_k\), or the summation over the exceptional incidence states.
