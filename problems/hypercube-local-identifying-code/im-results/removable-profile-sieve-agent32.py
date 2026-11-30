@@ -103,12 +103,34 @@ def rho_lower(n,s,Omax,alpha,tau):
         rho=max(rho,5)
     return rho
 
+def spectral_edge_lower(M):
+    return max(0,(2*M*(3*M-128)+(250 if M%2 else 0)+127)//128)
+
+@lru_cache(None)
+def internal_extra_edges(l,R,n=10):
+    dp=[0]*(R+1)
+    for j in range(3,l+3):
+        dp=[max(dp[r-z]+min(j-2,comb(z+2,2)-1)
+                for z in range(min(r,n-2)+1)) for r in range(R+1)]
+    return dp[R]
+
+@lru_cache(None)
+def spectral_noniso_upper(n,M,t,l,R):
+    if R<0:
+        return -1
+    return M-t+max(internal_extra_edges(l,d,n)+comb(R-d,2)
+                   for d in range(R+1))
+
 def refine(rows,n,K):
     output=[]
     for row in rows:
         i,t,l,ip,iq,a,b,P,Q,op,oq,combos=row
         # Q10 spectral edge bound with no cross-component distance-two pair.
         if n==10:
+            if spectral_edge_lower(b-iq)>spectral_noniso_upper(n,b-iq,t,l,P-op):
+                continue
+            if spectral_edge_lower(a-ip)>spectral_noniso_upper(n,a-ip,t,l,Q-oq):
+                continue
             extra=l*(l+1)//2
             if P<=1 and b*(3*b-128)>64*(b-iq-t+extra):
                 continue
@@ -134,7 +156,7 @@ def refine(rows,n,K):
 expected={
     119:(0,0,0,0),
     120:(242,860,0,0),
-    121:(1706,12836,642,3331),
+    121:(1706,12836,526,2801),
 }
 records=[]
 for k in (119,120,121):
@@ -166,5 +188,6 @@ print(json.dumps({
     'largest_ball_residual_matching':True,
     'q10_four_anchor_rule':'rho<=4 implies tau<=7',
     'q10_spectral_small_overlap':True,
+    'q10_spectral_nonisolates_collision_budget':True,
     'profiles':records,
 },indent=2,sort_keys=True))
