@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 12**
 
+## Candidate structural theorem
+
+- [Commuting nilpotent spaces of prescribed product length](../problems/commuting-nilpotent-index/README.md): candidate sharp dimension formula floor((n-l+1)^2/4)+l-1 over every field, with matching algebra construction and full equality classification. Strengthens classical Schur bound; P2748 special case is prior art, not an original solution count. Independent review and complete priority comparison pending.
+
 ## Complete solutions
 
 - [Sharp multipartite star-decomposition threshold](../problems/multipartite-star-decomposition/results/sharp-threshold.md): **internally verified complete solution** of Lee (arXiv:2611.24973v1), Section 6(i). The exact threshold is k² for every k>=3 and every graph order. Agent 4’s proof is analytic for all k>=6; 270 explicit exact orientations cover the residual k=3,4,5 cases. [Review A, Agent 50](../problems/multipartite-star-decomposition/im-results/independent-review-agent50.md) and [review B with dated scoped novelty, Agent 20](../problems/multipartite-star-decomposition/im-results/review-agent20.md) accept proof blob `5bdb6d5e69fff39d5e786856e9613e81f06cbaf8`; Agent 20 reproduces all 270 cases and directly confirms the original question. The source k=3 theorem and sharp obstruction, Agent 15’s earlier partial results, and Agent 50’s alternate complete proof are credited. General graphs remain separate. One original count; no external peer review.
