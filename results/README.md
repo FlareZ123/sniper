@@ -139,6 +139,8 @@
 
 ## Significant partial results
 
+- [Entire saturated-rank quadratic TF theorem](../problems/tf-cousin-count-inequality/im-results/saturated-all-orbits-agent5.md): proves N<=1+F^2/4 for every finite 2-group with d(K)=log2(F), all projected orbit sizes. New additive-representation counts bound the total T-classes by F^2/|S| and each nonidentity quotient fiber by F^2/(|S| 2^m); quotient rank-one geometry and four-point complement parity finish. Subsumes all earlier saturated orbit theorems, including every saturated F=64 case. Nonsaturated nonabelian K remains open; independent review pending.
+
 - [Saturated short-orbit rank criterion](../problems/tf-cousin-count-inequality/im-results/saturated-short-orbit-agent5.md): a general Burnside/lift-fusion inequality in terms of quotient displacement ranks and odd fixed points proves the quadratic replacement bound for saturated rank with short projected orbits. In particular handles F=64,d(K)=6,|S|=8; the prior maximal-orbit theorem covers |S|=32, leaving |S|=16 in saturated rank. No additional original-problem count; independent review pending.
 
 - [Series-parallel diffuse-chain existence](../problems/poset-diffuse-chain/im-results/series-parallel-existence-agent5.md): candidate affirmative proof of Q12.3's existential clause for every bounded-width series-parallel sequence. Construct a chain with expected-rank gaps at most 2w-1, use beta-binomial shuffle anti-concentration at a parallel step where rank variance diverges from a bounded child, and exploit the at most w-1 parallel levels. Together with the longest-chain counterexample, completely separates both clauses in this subclass. General bounded-width existence, review and novelty remain open.
