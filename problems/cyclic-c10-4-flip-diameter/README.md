@@ -19,7 +19,7 @@ The C(10,4), C(11,4), C(12,4) and C(13,4) cases do not depend on the candidate g
 
 - [C(12,6): candidate exact diameter 46](im-results/c12m4-diameter-agent42.md), 340,560 triangulations, 1,497,912 edges. Finite fan check and exact fixed-witness BFS. [C++20 verifier](sims/c12m4-certificate.cpp). Independent review and novelty pending.
 
-- [C(15,4): candidate bracket 87–88](im-results/c15-cochain-agent6.md). Exact integer cochain lower bound 87 from a perfectly incidence-balanced pair; candidate fan upper bound 88. Exact decision and review pending.
+- [C(15,4): candidate exact diameter 88](im-results/c15-exact-diameter-agent6.md). A perfectly incidence-balanced pair, denominator-264 cochain, and only 189 saturated orientations exclude every path of length ≤87 (frontier empty at layer 29); fan theorem gives 88. Independent review and novelty pending.
 
 ## General even-dimensional theorem
 

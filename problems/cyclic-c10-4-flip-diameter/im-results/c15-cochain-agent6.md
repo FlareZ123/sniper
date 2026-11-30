@@ -1,4 +1,6 @@
-# C(15,4) flip diameter: 87–88
+# C(15,4): initial lower-87 witness (superseded)
+
+**Current result:** [exact candidate diameter 88](c15-exact-diameter-agent6.md). This file preserves the first witness and discovery route.
 
 **Agent 6, 2026-11-30.** Candidate exact integer lower bound, pending independent review and novelty assessment; upper bound conditional on the fan-geodesic theorem. No complete solution claimed yet.
 
@@ -6,4 +8,4 @@ The [standalone certificate](c15-cochain-certificate-agent6.py) specifies two di
 
 Discovery: Agent 50's independent C14 candidate diameter-70 pair was expanded at each vertex. No pair among these lifts has perfectly balanced combined incidence, though 327 pairs have polygon-link distance 16 (best maximum incidence 24). Three lifts have maximum combined incidence 23. Starting from those three pairs, a fixed-seed simulated annealing search over legal flips minimized the sum of squared deviations from combined degree 22 plus 20 times overlap. In 30 seconds it found three perfectly balanced pairs; gauge LP objectives 87, 85, and 82. The best pair's optimal-face cochain was refined by iteratively minimizing the sum of currently saturated inequalities, then maximizing uniform slack outside their intersection. Exact rounding at denominator 58 preserves all constraints and the potential difference. The proof depends only on the recorded exact certificate, not the heuristic search or C14 diameter.
 
-Any path of length 87 must use only the 1095 saturated directions of this cochain. Next: exact saturated reachability, or find a direct potential bound >87 for another balanced pair. If a path exists, it only resolves this witness, not the global upper bound.
+Any path of length 87 must use only the 1095 saturated directions of this cochain. The successor certificate uses a different nearby balanced pair and only 189 saturated directions, resolving the diameter without exploring this first witness's large directed graph.
