@@ -63,6 +63,17 @@ No instance in these ranges lacks both switches. The enumerator is `sims/odd-par
 
 These are exact finite checks, not a proof for arbitrary |C|,|H|.
 
+## Structural form of a hypothetical obstruction
+
+View the adjacency matrix as a bipartite incidence graph with row copies and column copies of the vertices. Fix a row u in C and a row x in H, and write
+\[
+A=N^+(u)\cap C,\quad B=N^+(u)\cap H,\quad
+C'=N^+(x)\cap C,\quad D=N^+(x)\cap H.
+\]
+Absence of Type I says there are no v in A\\C' and y in D\\B, so A subseteq C' or D subseteq B. Absence of Type II says there are no v in C'\\A and y in B\\D, so C' subseteq A or B subseteq D. Combining these conditions gives the following exact restriction for every cross-partition row pair: either A=C', or B=D, or the full out-neighborhoods are nested in the same direction (A subseteq C' and B subseteq D, or C' subseteq A and D subseteq B). The same statement holds for columns by transposition.
+
+Thus a counterexample to the dichotomy would force cross-partition out-neighborhoods and in-neighborhoods to be highly ordered: every C-row/H-row pair must agree on one block or be comparable by full inclusion. The degree-two cap makes each C row and column have at most two neighbors in total. This row/column comparability condition may be a more tractable route to a proof than direct switch counting.
+
 ## Next proof obligation
 
 Prove the two-switch dichotomy, or find a counterexample at larger order. If proved, either switch makes the C-internal arc count even, allowing Agent 17's two-switch repair of the exceptional C-internal margins to apply. The H-internal margins and a polynomial inverse-fiber bound for the combined repair still need separate treatment; this does not yet prove the global D(d)/G(d)^2 comparison.
