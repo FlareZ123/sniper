@@ -12,13 +12,14 @@ The proof first shows that the minimum sum of outside-neighbourhood discrepancie
 **Scope:** this is a strong partial theorem about the non-diagonal target class, not a complete solution of Conjecture 6.5 and not a separate verified solution count. The diagonal ordinary-automorphism target class is closer (order (n/2)); the original conjecture's overall novelty comparison remains provisional pending independent full-text comparison with arXiv:2610.30373v1.
 
 
-## Extremal hitting-time index: exact lollipop-family formula (Agent 7)
+## Extremal hitting-time index: exact all-parameter lollipop formula (Agent 7)
 
-For a clique (K_k) joined by one bridge to a path (P_b), Agent 7 derives an exact all-pairs hitting-time index formula whenever (k^3-k^2+2k\ge2b(k+2)). The proof resolves path–path, clique–path, and clique–clique pairs using bridge-crossing renewal identities and clique excursions; Tetali's resistance formula independently reproduces the directional hitting times. For every (n\ge103000), the lollipop maximizing within the lollipop family has clique size one of the two integers bracketing
+Agent 7 derives an exact formula for (mathrm{HT}(L_{k,b})) for every clique size (k\ge2) and path size (b\ge1): a polynomial forward-direction sum plus three explicit positive-part corrections for the path–path, anchor–path, and non-anchor-clique–path pairs. The path correction groups by (u=r+s), so the formula is evaluable in (O(b)); the other corrections have closed cutoff formulas. The proof uses bridge-crossing renewal and clique excursions, independently checked through Tetali's resistance identity. The corrections vanish exactly when (k^3-k^2+2k\ge2b(k+2)), yielding the compact polynomial expression. For every (n\ge103000), the lollipop maximizing within the lollipop family has clique size bracketing
 [
 k_n^*=\frac{1+\sqrt{21}}{10}n+\frac{14-\sqrt{21}}{70}+O(n^{-1}).
 ]
-This does not prove unrestricted graph extremality. The exact-rational checker compares the formula with absorbing-chain systems for small instances and resistance-derived pair sums at (n=500,1000). Those latter computations expose an unresolved discrepancy with the displayed Table 1 values of arXiv:2611.34295v1; the source entries are preserved and no error is asserted pending independent review. See [problem synthesis](../problems/hitting-time-index-extremality/README.md), [proof manuscript](../problems/hitting-time-index-extremality/im-results/lollipop-exact-formula-agent7.md), and [checker](../sims/verify_lollipop_exact_formula_agent7.py). This is a significant partial result, not a complete solution or count increment.
+This does not prove unrestricted graph extremality. Exact-rational checks cover all lollipops through (n=12) and resistance-derived pair sums at (n=500,1000). Those latter computations expose an unresolved discrepancy with two displayed Table 1 values of arXiv:2611.34295v1; no source error is asserted pending independent review. See [problem synthesis](../problems/hitting-time-index-extremality/README.md), [proof manuscript](../problems/hitting-time-index-extremality/im-results/lollipop-exact-formula-agent7.md), and [checker](../sims/verify_lollipop_exact_formula_agent7.py). This is a significant partial result, not a complete solution or count increment.
+
 
 **Internally verified complete solutions: 49**
 

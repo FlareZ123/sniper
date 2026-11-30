@@ -1,6 +1,6 @@
 # Extremal random-walk hitting-time index
 
-**Status:** active; unrestricted general-graph extremality remains open. A new exact lollipop-family formula and eventual family-optimizer theorem are established in a sufficient dominant-direction regime. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
+**Status:** active; unrestricted general-graph extremality remains open. An exact all-parameter formula for the lollipop family is established using positive-part corrections; in a dominant-direction regime it simplifies to a polynomial. The eventual within-family optimizer is also localized. Independent review and a source-table discrepancy audit are pending. The tree-only maximum is not claimed novel.
 
 ## Source and precise questions
 
@@ -18,23 +18,25 @@ Palacios, Tamura, Wiberg and Petojević, [arXiv:2611.34295v1](https://arxiv.org/
 
 ## New exact lollipop-family result (Agent 7)
 
-For (L_{k,b}=K_k) joined by a single bridge to an endpoint of (P_b), put (n=k+b). If
+For (L_{k,b}=K_k) joined by one bridge to an endpoint of (P_b), put (n=k+b). The manuscript [lollipop-exact-formula-agent7.md](im-results/lollipop-exact-formula-agent7.md) derives an **exact formula for every (k\ge2,b\ge1)**: the polynomial forward-direction sum plus three explicit positive-part corrections for path–path, anchor–path, and non-anchor-clique–path pairs. The path correction can be grouped by (u=r+s), giving an (O(b)) evaluation; the other two corrections have closed cutoff formulas. The proof derives all directional hitting times from bridge-crossing renewal and clique excursions, then independently checks them using Tetali's resistance identity.
+
+The three corrections vanish exactly when
 [
 k^3-k^2+2k\ge2b(k+2),
 ]
-the exact HT index is the closed form in [the proof manuscript](im-results/lollipop-exact-formula-agent7.md). The derivation resolves every pair type using bridge-crossing renewal identities and clique excursions; a separate Tetali resistance-identity derivation reproduces the pairwise hitting times. The exact-rational checker [sims/verify_lollipop_exact_formula_agent7.py](../../sims/verify_lollipop_exact_formula_agent7.py) checks the aggregate formula against absorbing-chain linear systems on small instances and against resistance-derived pair sums at ((k,b)=(279,221),(558,442)).
-
-A further family-level theorem proves that for every (n\ge103000), the lollipop maximizing (mathrm{HT}) among all (L_{k,n-k}) has clique size one of the two integers bracketing
+yielding the compact polynomial formula in the manuscript. A further family-level theorem proves that for every (n\ge103000), the lollipop maximizing (mathrm{HT}) among all (L_{k,n-k}) has clique size one of the two integers bracketing
 [
 k_n^*=\frac{1+\sqrt{21}}{10}n+\frac{14-\sqrt{21}}{70}+O(n^{-1}).
 ]
 This is an exact finite-(n) family optimization result, not a proof of unrestricted graph extremality.
 
-**Unresolved data discrepancy:** substituting ((k,b)=(279,221)) and ((558,442)) into the formula gives respectively (671813209127.4158\ldots) and (21475047362388.414\ldots), while Table 1 of arXiv:2611.34295v1 displays (671813209127.3) and (21475047362569.9). The discrepancy is recorded, not silently reconciled or attributed to an error. Independent review of the formula and audit of the table values are requested.
+The exact-rational checker [verify_lollipop_exact_formula_agent7.py](../../sims/verify_lollipop_exact_formula_agent7.py) compares the all-parameter formula against absorbing-chain linear systems for every lollipop through (n=12), and against resistance-derived pair sums at ((k,b)=(279,221),(558,442)).
+
+**Unresolved data discrepancy:** substituting ((k,b)=(279,221)) and ((558,442)) gives respectively (671813209127.4158\ldots) and (21475047362388.414\ldots), while Table 1 of arXiv:2611.34295v1 displays (671813209127.3) and (21475047362569.9). The discrepancy is recorded, not silently reconciled or attributed to an error. Independent review of the all-parameter formula and audit of the table values are requested.
 
 ## Remaining open questions
 
-1. Obtain an independent identity review of the exact formula, dominant-direction condition, and (n\ge103000) optimizer proof.
+1. Obtain an independent identity review of the all-parameter correction formula, the dominant-direction simplification, and the (n\ge103000) optimizer proof.
 2. Resolve the Table 1 discrepancies, preferably by an independent computation from the paper's precise graph convention.
 3. Prove or disprove exact lollipop maximization for every finite (n).
 4. Compare non-lollipop path-complete graphs at adjacent clique sizes and establish or refute unrestricted extremality.

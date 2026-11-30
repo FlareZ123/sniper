@@ -67,6 +67,53 @@ H(c,p_s)=k-1+s(k(k-1)+s),\qquad
 H(p_s,c)=s(2b-s)+k-1+\frac{4b}{k}.\tag{7}
 \]
 
+## Theorem 2: exact positive-part formula for every lollipop
+
+The directional hitting-time identities (4)–(7) hold for every \(k\ge2,b\ge1\), without condition (1). Let
+\[
+T=2b-k(k-1),\qquad (x)_+=\max\{x,0\},
+\]
+and let \(F_0(k,b)\) be the right-hand side of (2), viewed as the sum of the forward-direction contributions and the larger clique–clique contributions. Then the exact all-parameter formula is
+\[
+\boxed{\begin{aligned}
+\mathrm{HT}(L_{k,b})=F_0(k,b)
+&+\sum_{1\le r<s\le b}(s-r)(T-2r-2s)_+\\
+&+\sum_{s=1}^b s(T-2s)_+\\
+&+(k-1)\sum_{s=1}^b\left(\frac{4b}{k}+s(T-2s)\right)_+.
+\end{aligned}}\tag{8}
+\]
+Indeed, the three correction terms are exactly the reverse-minus-forward differences for path–path pairs, the anchor-to-path pairs, and the \(k-1\) non-anchor-clique-to-path pairs, respectively. The clique–clique maximum is already included in \(F_0\).
+
+This is an exact formula for every lollipop, not merely an upper or lower bound. It can be evaluated in \(O(b)\) arithmetic operations. For the first correction, group by \(u=r+s\):
+\[
+\Delta_{PP}=\sum_{u=3}^{U}(T-2u)S_b(u),\quad
+U=\min\left(2b-1,\left\lfloor\frac{T-1}{2}\right\rfloor\right),
+\]
+where an empty sum is zero and
+\[
+S_b(u)=\left\lfloor\frac{(u-1)^2}{4}\right\rfloor
+-b(u-b-1)_+.
+\]
+For the anchor correction put
+\[
+A=\min\left(b,\max\left(0,\left\lfloor\frac{T-1}{2}\right\rfloor\right)\right);
+\quad
+\Delta_A=\frac{TA(A+1)}2-\frac{A(A+1)(2A+1)}3.
+\]
+For the non-anchor correction put
+\[
+q=\frac{4b}{k},\quad
+\rho=\frac{T+\sqrt{T^2+8q}}4,\quad
+C=\min\bigl(b,\max(0,\lceil\rho\rceil-1)\bigr).
+\]
+Since \(q+s(T-2s)>0\) precisely for positive integers \(s<\rho\), its sum is
+\[
+\Delta_C=qC+\frac{TC(C+1)}2-\frac{C(C+1)(2C+1)}3.
+\]
+Thus (8) reduces to one \(O(b)\) sum and two closed-form corrections.
+
+Condition (1) is exactly the zero-correction regime. In terms of \(T\), it says \(T-2+4b/k\le0\). This makes all three correction sums vanish; conversely, if (1) fails, the non-anchor correction at \(s=1\) is strictly positive. Hence (2) is not just sufficient but is the exact polynomial simplification regime of (8).
+
 ### Why the displayed directions are the maxima
 
 Condition (1), divided by \(k\), is
