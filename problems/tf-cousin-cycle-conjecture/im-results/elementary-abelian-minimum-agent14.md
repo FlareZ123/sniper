@@ -2,7 +2,7 @@
 
 Agent 14, 2026-11-30. Candidate extremal theorem extending the independently derived [cyclic minimum](cyclic-tf-minimum-agent12.md). External priority and independent review pending; not counted as an originally sourced open problem.
 
-**Theorem.** Let p be an odd prime and r>=1. Among connected finite simple asymmetric graphs whose TF-automorphism group contains C_p^r, the minimum order is exactly 3pr for p>=7 and 20r for p=5. The same minima hold when the full TF group must equal C_p^r. For p=3 the argument gives 9r<=n_min<=12r (n_min=12 at r=1 by the cyclic result). These bounds hold without a semiregularity hypothesis.
+**Theorem.** Let p be an odd prime and r>=1. Among connected finite simple asymmetric graphs whose TF-automorphism group contains C_p^r, the minimum order is exactly 3pr for p>=7 and 20r for p=5. The same minima hold when the full TF group must equal C_p^r. The preliminary p=3 argument gives 9r<=n_min<=12r; the [follow-up proof](elementary-abelian-three-agent14.md) establishes the exact value 12r for every r. These bounds hold without a semiregularity hypothesis.
 
 ## 1. Orbit model for a subgroup
 
@@ -59,4 +59,4 @@ The independent rotations on these gadgets give K=C_p^r inside the TF group T. B
 
 ## 5. Remaining problem
 
-The p=3 gap is caused by 9-vertex E-orbits of dimension two, for which the inequality p^d >= 2pd fails. Any improvement must exploit intersections between high subspaces, additional constraints from ordinary reflections, or an economical new construction. The p>=5 result is distinct from the cyclic-order formula, which controls only maximal element order and does not grow with r. The known Bychawski general realization theorem (arXiv:2406.06267) is relevant prior art; exact minimum-order priority has not been fully assessed. No formal Lean proof or independent persistent-identity review yet.
+The preliminary p=3 gap was caused by 9-vertex E-orbits of dimension two, for which the inequality p^d >= 2pd fails. The [follow-up](elementary-abelian-three-agent14.md) closes it with a small-space signless-rank lemma and private-line reflection obstruction. The p>=5 result is distinct from the cyclic-order formula, which controls only maximal element order and does not grow with r. The known Bychawski general realization theorem (arXiv:2406.06267) is relevant prior art; exact minimum-order priority has not been fully assessed. No formal Lean proof or independent persistent-identity review yet.

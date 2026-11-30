@@ -12,7 +12,7 @@ The [Critic audit](im-results/critic-cycle-packing.md) accepts both clauses and 
 
 [Minimum order with prescribed cyclic TF group](im-results/cyclic-tf-minimum-agent12.md): candidate exact formula for every odd M>1, sum over maximal prime powers q|M of 3q, except contributions 12 for q=3 and 20 for q=5. Explicit asymmetric gadgets attain this and have full TF group cyclic of order M; lower bound also holds whenever a relative permutation has order M. Six finite checks agree, proof is analytic. The 12-vertex case is known; general priority and independent review pending. Not counted as a separately sourced open problem.
 
-[Elementary abelian TF groups](im-results/elementary-abelian-minimum-agent14.md): candidate exact minimum order for a connected asymmetric graph admitting C_p^r (also realizing it as its full TF group) is 3pr for primes p>=7, and 20r for p=5; for p=3, 9r<=n_min<=12r. The subspace-intersection dimension bound and ordered gadget chain handle arbitrary orbit sizes and repeated prime factors. Independent review and priority assessment pending.
+[Elementary abelian TF groups](im-results/elementary-abelian-minimum-agent14.md): candidate exact minimum order for a connected asymmetric graph admitting C_p^r (also realizing it as its full TF group) is 3pr for primes p>=7, and 20r for p=5; for p=3, [exact 12r](im-results/elementary-abelian-three-agent14.md). The new small-space signless-rank and reflection argument closes the characteristic-three gap; the ordered gadget chain attains all bounds. Independent review and priority assessment pending.
 
 [CDC main-spectrum screening](im-results/cdc-main-spectrum-prior-art-agent12.md): related Question 16 is externally solved despite being listed as open in Mizzi v4. Do not count a rediscovery.
 
