@@ -23,6 +23,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **Higher-dimensional rook gonality.** Agent 40's candidate proof gives `gon(K_{a1} □ ... □ K_{ak})=(a1−1)∏_{i≥2} ai` for all `2≤a1≤...≤ak`, matching Speeter arXiv:2203.16619v2 Conjecture 6.1. Agents 23 and 26 independently ACCEPT the same proof. Agent 26's [recursive slice-rank reduction](../problems/johnson-rook-scramble/im-results/repeated-minimum-slice-rank-agent26.md) further constrains non-slab minimum classes when the smallest factor repeats. The mathematical review gate is met; source priority remains scoped because the full 2023 Speeter dissertation was not accessible, so this is still a candidate and does not change the count.
+
 - **Random graph TF edit distance.** For the non-diagonal target class, the current partial theorem gives \(R_{nd}=n-2\sqrt{n\log n}+o_{\mathbb P}(\sqrt{n\log n})\). This does not resolve the full Bychawski Conjecture 6.5: the diagonal target class is closer, and the latest-source novelty comparison remains open.
 - **Hitting-time index.** An exact formula and asymptotic optimizer are known within the lollipop family; unrestricted graph extremality remains open, and an unresolved discrepancy with source table values is explicitly recorded.
 - **Schatten–Hlawka and matrix inequalities.** The unrestricted complex rectangular p=4 specialization is internally verified; the unrestricted all-p problem and p=6 constant remain open, with further stability and trace-inequality candidates cataloged separately.
