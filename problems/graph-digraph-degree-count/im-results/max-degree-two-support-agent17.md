@@ -43,3 +43,17 @@ The next boundary above max degree two admits an exact weighted identity. Let S 
 For K5, every 2-factor is a 5-cycle, so each ordered factorization contributes 2^2=4 orientations; every regular tournament has a connected B_A and hence contributes 2 factorizations. The identity recovers 24·2=12·4.
 
 This is a weighted identity, not a bound for O(S)/|F(S)|: the cycle-count weights may be exponential. It nevertheless converts the 4-regular fixed-support discrepancy into an explicit comparison of cycle counts in directed incidence components versus the two 2-factors. A useful next target is to bound the weighted average of 2^{c(F_1)+c(F_2)-c(B_A)} or to exploit the degree-two residual's surrounding reciprocal/core structure to suppress many-cycle factorizations.
+
+
+### Generalization to 2k-regular supports
+
+The same double count works for every simple 2k-regular graph S. Let O_k(S) be its balanced orientations with indegree=outdegree=k, and let F_k(S) be its ordered decompositions into k spanning 2-factors. For A∈O_k(S), the bipartite incidence graph B_A (left/right vertex copies, one edge u_Lv_R per arc u→v) is k-regular bipartite. Let m_k(B_A) be the number of ordered decompositions of its edges into k perfect matchings. Then
+\[
+\sum_{A\in O_k(S)}m_k(B_A)
+=
+\sum_{(F_1,\ldots,F_k)\in F_k(S)}
+2^{\sum_i c(F_i)}.
+\]
+A perfect matching of B_A is exactly a directed 1-in/1-out cycle cover; because S is simple and A orients each edge only once, its cycles have length at least three, so forgetting directions gives a 2-factor. Conversely, orienting each cycle of each 2-factor gives precisely the orientations counted on the right. Every balanced orientation has at least one such decomposition because every regular bipartite graph has a perfect matching, and removing one leaves a (k−1)-regular bipartite graph; iterate. The k=2 case reduces to m_2(B_A)=2^{c(B_A)} because each component of a 2-regular bipartite graph is an even cycle.
+
+This extension applies to uniform residual layers k_v=k after the reciprocal graph is fixed. It does not directly cover mixed k_v∈{1,2}, which is the main degree-two residual obstacle.
