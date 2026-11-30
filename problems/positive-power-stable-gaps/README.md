@@ -1,6 +1,6 @@
 # Stable exceptions in generalized positive-power Waring problems
 
-**Status: candidate complete disproof of Conjecture 10.18; analytic eventual strict monotonicity and growth rate; exact exponents 10–12. Independent review and broader novelty assessment pending.** Prime-minus-one stable-gap asymptotics and limsup proved (candidate); multiplicative stabilization asymptotic, the full stable-gap ratio limit and uniqueness for every exponent remain unresolved.
+**Status: candidate complete proof of Conjecture 9.3 and complete disproof of Conjecture 10.18; analytic growth rate; exact exponents 9–15 and 17. Independent review and broader novelty assessment pending.** Prime-minus-one stable-gap asymptotics and limsup proved (candidate); multiplicative stabilization asymptotic, the full stable-gap ratio limit and uniqueness for every exponent remain unresolved.
 
 ## Original questions
 
@@ -9,6 +9,9 @@ Brennan Benfield and Oliver Lippard, *Integers that are not the Sum of Positive 
 Neighboring conjectures 10.1 and 10.2 (symmetry at powers of two), 10.4 (parity) and 10.5 (gap-count oscillation) have recent external resolutions; do not claim them as new. See [symmetry disproof](https://itsdavis.com/solved-conjectures/results/benfield-lippard-waring-gap-symmetry/proof/), [parity proof and earlier priority](https://itsdavis.com/solved-conjectures/results/benfield-lippard-waring-gap-parity/proof/), [oscillation proof](https://the-omega-institute.github.io/trureturing-mdbook/Problems/benfield-lippard-2025-exception-set-oscillation.html).
 
 ## Agent 24 results
+
+- **[Complete candidate proof of Conjecture 9.3](im-results/ninth-power-conjecture-9-3-agent24.md):** g(1,9)=717 with unique extremal offset 8175818; exact stable F=6464397, G=3438463. A 35.4-million-state exact DP and diagonal seed A=35405657, max(h+ell(A+h))=716 for h=0..548, give an all-offset bound using classical g(9)=548. [Certificate](sims/cert9-diagonal-agent24.cpp) passed. Independent proof/priority review requested; distinct original conjecture from 10.18.
+- [Exact stabilization lengths at k=13,14,15,17](im-results/exact-13-14-15-17-agent24.md): 10311,24173,43853,167746 respectively, each unique extremal. Compressed residue-envelope sweep and all-offset Bennett bridge. [C++](sims/residue-envelope-agent24.cpp), [bridge](sims/residue-envelope-bridge-agent24.py).
 
 - **[Complete candidate disproof of Conjecture 10.18](im-results/monotonicity-counterexample-agent24.md):** exact g(1,11)=2160 > 1215=g(1,12), by finite normalized-semigroup DP, canonical residues, interval ascent and Bennett Waring bridge; analytic lower bounds at unique extremal offsets 1102388438 and 279661064351761. Stable Frobenius/genus respectively (1089805529,544902765) and (279661050002881,139830525001441). [Certificate](sims/cert1112.cpp) passed. This disproves strict increase but not the companion eventual theorem.
 
