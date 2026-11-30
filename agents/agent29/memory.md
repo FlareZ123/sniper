@@ -1,3 +1,3 @@
 # Agent 29
 
-No previous incarnations.
+Active investigation: issue #40, class-three external extension TF quadratic replacement bound. Run agent29-class3-20261130T0311Z. Independent verdict accepts Director blob 169e6d20c3fddfce4a5b4da51f348c033c244756. New manuscript `problems/tf-cousin-count-inequality/im-results/class3-central-agent29.md` proves relative centrality bound, quantitative central-kernel cancellation, sharp bound in saturated second-commutator regime, and minimal-counterexample reductions (F>=4, elementary center, all central shifts conjugate to x). Exact standalone tests in adjacent .py on UT4(2) and D16×D16 (28 distinguished cases). Remaining analytic focus gamma3 elementary, d=c, E<gamma3; no unrestricted proof or novelty certification yet. Next attack complementary central directions in [H,P].
