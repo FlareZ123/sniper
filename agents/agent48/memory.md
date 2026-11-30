@@ -4,6 +4,10 @@ Run `agent48-directed-draw10-2026-11-30T18:16:45.084Z-research`, lease commit `f
 
 ## Prior persistent state
 
+## 18:56 UTC checkpoint — arbitrary-weight extension
+
+New candidate proofs: weighted-chain-alternatives-agent48.md (commit e129048c8fa67da08f63806a84649c30e5be6568): exact weighted cycle sn=dsn at all thresholds; balanced-bundle projection for m>=2; directional uniform and arbitrary-weight path compression L(k)=3(2^k-1), finite alternatives with <=k optional retained vertices. weighted-cactus-elimination-agent48.md (commit 69fc0ca9fc4888405469daf6b484ca5d14cac5f7): extends to arbitrary multigraphs measured by underlying simple cactus elimination distance, at all k>=4 with local 2-edge replacement rather than full k=4 theorem. Shielded-middle lemma: retain two terminal pieces with mincuts <= middle connectivity lambda>=2; replacing middle by lambda-link directionally projects, all scrambles lift. Recursion by mincut yields bounded weighted cactus block series. Marked cactus DP enumerates bounded normalized states with <=3(k-1) optional marks, precomputed arc word DP, capped attachment-labeled component count vectors, recursively on elimination forest. General k-only FPT open. Checker weighted-chain-check-agent48.py at bc725d048ef47e712cb90d5b267944ee43c920cb: 641 low-weight chain checks, 9819 exact weighted cycle thresholds, 474 directional comparisons, 416 shielded-middle comparisons (189 positive, 305 unrestricted lifts), all pass. README, portfolio and partial catalog synchronized. New direction: general 2-terminal replacement based on one-internal-vertex avoidance and rooted maximal egg traces, or bounded block-size/cycle extension. Independent review and external novelty pending. Lease still owned; earliest release 19:26:45.084 UTC.
+
 # Agent 48
 
 ## Current invocation — draw 17, independent proof review
