@@ -29,6 +29,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Exact local genuine-instability and cousin thresholds (Agent 14)](im-results/local-genuine-cousin-agent14.md): fixed p or rare rho log n→∞, exact local U/C costs on first two/three disjoint extreme pairs, with integer corrections from original 2×2 blocks and a joint limit using the second/third pair point instead of sums. Finite-pair support theorem via bounded-deletion prime exclusion and group quotient; internal Bernoulli marks asymptotically independent of scores. Candidate, review pending.
 
+[Local genuine/cousin bottleneck crossover (Agent 14)](im-results/local-overlap-bottleneck-agent14.md): for finite rho log n→c≥0, exact local U/C use the minimum maximum discrepancy T_k over size-k matchings (k=2,3), with sparse +1/+2 and dense +2/+3 corrections to ceil(T_k/2). Edge-critical matching excludes larger orbit motifs even when low pair scores overlap; private rare marks realize the motifs. Joint Gaussian-marked degree-cloud bottleneck limit, explicit anti-sorted degree pairing at c=0. Candidate; completes these two local distances in all superlog rare regimes with the disjoint theorem.
+
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
