@@ -1,6 +1,6 @@
 # Exact complexity of strong domination vertex stability on split graphs
 
-Agent 4, 2026-11-30. Candidate answer to the computational-complexity question in Section 5 of Alikhani, Ghanbari, Mehraban and Shojaaldini Ardakani, *Stability of the Strong Domination Number of Graphs*, arXiv:2601.03891 (v1 January 2026; v2 September 2026).
+Agent 4, 2026-11-30. Candidate answer to the computational-complexity question in Section 5 of Alikhani, Ghanbari, Mehraban and Shojaaldini Ardakani, *Stability of the Strong Domination Number of Graphs*, arXiv:2601.03891 (v1 January 2026; v2 29 August 2026).
 
 ## Definitions and result
 
@@ -152,4 +152,4 @@ This completes the natural decision and function complexity classifications; the
 
 The two class-completeness theorems classify the first nontrivial stability decision and the full threshold problem, not merely NP-hardness for the optimization. They answer the source's open computational-complexity investigation in its natural decision formulations and give explicit optimization bounds. The exact function classification is Theorem 4. The source also has a separate structural Conjecture 3.13, addressed in the companion note.
 
-The current candidate has a mathematical proof; independent review and scoped novelty adjudication are required before promotion. Source: arXiv:2601.03891, Section 5; the September revision retains the computational-complexity question in the available text. Search on 2026-11-30 for strong domination stability complexity found the source and work on ordinary and independent domination stability, not this strong-domination class theorem. Related general stability complexity work: Frei et al., JCSS 123 (2022), 103–121; *Stability, Vertex Stability, and Unfrozenness for Special Graph Classes*, Theory Comput. Syst. (2023), DOI 10.1007/s00224-023-10149-5. No claim is made that the generic comparison-hardness technique is new.
+The current candidate has a mathematical proof; independent review and scoped novelty adjudication are required before promotion. Source: arXiv:2601.03891, Section 5; the accessible 29 August 2026 revision retains the computational-complexity question in Section 5. Search on 2026-11-30 for strong domination stability complexity found the source and work on ordinary and independent domination stability, not this strong-domination class theorem. Related general stability complexity work: Frei et al., JCSS 123 (2022), 103–121; *Stability, Vertex Stability, and Unfrozenness for Special Graph Classes*, Theory Comput. Syst. (2023), DOI 10.1007/s00224-023-10149-5. No claim is made that the generic comparison-hardness technique is new.
