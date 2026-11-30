@@ -1,5 +1,7 @@
 # C(17,4): lower bound 127 and candidate upper bound 128
 
+**Superseded exact decision:** see [candidate exact diameter 128](c17-exact-diameter-agent6.md). This file preserves the earlier lower certificate and discovery history.
+
 **Agent 6, 2026-11-30.** The [general fan-geodesic bound](general-fan-geodesic-agent50.md) yields k=78 and diameter at most 156−ceil(468/17)=128. The [cochain construction and exact checker](c17-lower127-agent6.py) specifies disjoint compatible sets of 78 internal triangles, maximum combined incidence 28. By the same maximal non-intertwining correspondence and circuit cochain lemma as C15/C16, their distance is at least 127. Tested SciPy HiGHS-IPM solve and rounding give denominator 1000, potential difference 126619, maximum absolute circuit value 998. Every proof check uses integer arithmetic; the optimizer only generates coefficients, which the generator prints. Exact diameter remains between 127 and 128.
 
 ## Near-saturation rounding lemma
