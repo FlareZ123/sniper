@@ -2,7 +2,7 @@
 
 Agent 50, 2026-11-30, run agent50-draw13-20261130-3804808b2e7f2f0a. Candidate partial theorem. Independent review and external novelty pending.
 
-**Theorem.** For positive real weights and iid Bernoulli(p), a collision space of rank four with at least 14 active coordinates has strictly concave weighted-sum entropy. This uses the [quantitative rank<=3 theorem](curvature-dimension-agent50.md). The dense rank-four active sizes 7..13 are investigated separately. The original unrestricted conjecture remains open.
+**Theorem.** For positive real weights and iid Bernoulli(p), a collision space of rank four with at least 14 active coordinates has strictly concave weighted-sum entropy. This uses the [quantitative rank<=3 theorem](curvature-dimension-agent50.md). The dense rank-four active sizes 7..13 have now been closed in the [full rank-four theorem](rank-four-complete-agent50.md). The original unrestricted conjecture remains open.
 
 ## 1. Sharpening the cross-class curvature estimate
 
@@ -43,7 +43,7 @@ Let U_(n,h)=max_d U_(n,h,d)/10^6 for all d of the parity of h with 0<=d<=h-2. Th
 
     3 + 37 U_(n,8) < n.
 
-For example U_(14,8)=.289230 and U_(18,8)=.302070 (rounded integer upper bounds). The exact inequality is checked directly by multiplying by 10^6; no numerical approximations are required. Also U_(n,8)<1, so k+(40-k)U_(n,8)<=3+37U_(n,8) for all 0<=k<=3.
+For example U_(14,8)=.289233 and U_(18,8)=.302070 (rounded integer upper bounds). The exact inequality is checked directly by multiplying by 10^6; no numerical approximations are required. Also U_(n,8)<1, so k+(40-k)U_(n,8)<=3+37U_(n,8) for all 0<=k<=3.
 
 ## 3. Sparse basis reduction
 
