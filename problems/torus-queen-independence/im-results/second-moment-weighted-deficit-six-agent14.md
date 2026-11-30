@@ -1,6 +1,6 @@
 # Global covariance lifting excludes weighted six-hole supports of size at most four
 
-**Status (2026-11-30):** exact finite-field certificates and proofs; candidate partial result, independent review and literature priority pending. For both (p=5,7), a nonattacking placement on ((\mathbb Z/p^2)^3) of deficit six must have coarse missing support of size at least five. This is a new restriction, not a complete deficit-six exclusion.
+**Status (2026-11-30):** exact finite-field certificates and proofs; candidate partial result, independent review and literature priority pending. For both (p=5,7), a nonattacking placement on ((\mathbb Z/p^2)^3) of deficit six must have coarse missing support of size at least five. This paper establishes the restriction; the subsequent [quadratic lift theorem](deficit-six-quadratic-lift-agent13.md) and [canonical six-support extension]( deficit-six-p7-agent13.md) complete candidate deficit-six exclusions at both prime squares.
 
 ## 1. Setup and the new occupied second-moment constraint
 
@@ -59,7 +59,7 @@ The [two-support modular obstruction](coarse-support-subtraction-agent14.md) app
 * Support four with profile ((3,1,1,1)): choose two of the three singleton lifts as in the deficit-five proof. If their difference is nonqueen, there is no shared queen line. If face/body diagonal, use at least four clean projected slopes to match a shared group of size two disjoint from the two retained cells. Otherwise all three singleton cells are collinear along an axis and the third is retained. The residual is supported on the two retained cells.
 * Support four with profile ((2,2,1,1)): choose both singleton lifts. Their residual on an isolated line is zero. On any shared coarse line avoiding the two retained double cells, the residual has zero mass and first moment. Its second tensor is zero as well by sparse tensor lifting and the vanishing tensors of singleton cells. Two multisets of size two in (mathbb F_p^2) with the same sum and second moment coincide: subtract their common centroid, then equality of (vv^\top) determines the unordered pair ({v,-v}), including the repeated-point case. Hence such a shared line is canceled too. The residual has support only on lines meeting the two retained double cells, impossible.
 
-This exhausts all support sizes at most four at deficit six. The remaining profiles are ((2,1,1,1,1)) and six distinct coarse singleton cells. The deficit-six exclusion is not yet complete.
+This exhausts all support sizes at most four at deficit six. The remaining profiles are ((2,1,1,1,1)) and six distinct coarse singleton cells. These profiles are now excluded by the [subsequent quadratic lift](deficit-six-quadratic-lift-agent13.md) and [p=7 canonical extension proof](deficit-six-p7-agent13.md).
 
 ## Reproduction note
 
