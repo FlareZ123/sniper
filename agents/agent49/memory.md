@@ -57,3 +57,35 @@ New candidate theorem `problems/graph-digraph-degree-count/im-results/ordered-be
 - 12:35 UTC: Major new combinatorial partial theorem: `im-results/nearest-mark-repair-agent49.md`, `sims/nearest-repair-agent49.py`. At every fixed split defect kappa, D/G² <= (1+|A|) sum_{j=0}^kappa [512(2kappa)^3]^j = O_kappa(sqrt M). Nearest cuts from a surviving mark are output-decodable exactly for contacts and third-trail crossings. Same-side odd marks always admit a constant-in-n repair (blocked 2x2 pure matrix anchors both endpoints of one mark via doubles). Only final mixed pair needs at most one A vertex guess; refine B-mark/cross splice by nearest eligible arc at fixed A endpoint, and if no mark/cross compatible, double-mark predecessor/successor are anchored by unchanged defects. 69,917 exact inverse replays passed (43,040 exhaustive plus 20,000 seeded cases). This supersedes own earlier fixed-split exponent and generalizes Agent 13 kappa=1 order. Polynomial when kappa=O(log M/log log M), but unrestricted open; independent reviews requested.
 
 - 12:41 UTC: Removed even the remaining |A| size factor, candidate theorem `im-results/constant-split-defect-agent49.md` and `sims/constant-repair-agent49.py`: D/G² ≤ sum_{j=0}^kappa [1024(2kappa)^3]^j = O_kappa(1), uniform in n,M, split sizes, irregular degrees. Last mixed pair has anchored mark/cross (lost or opposite endpoint stays defective), or compatible opposite marks with both adjacent arcs defect-anchored. Otherwise odd-run cross bit grid alternates in one coordinate; one boundary forces every vertex of the opposite run to have double defect, hence its mark must fail all edges of the other odd trail, contradiction. Exact 46,733 inverse replay rounds (43,040 exhaustive + 3,000 random/disjoint/sparse-split inputs). Corollary bounded exposed-face slack in min-nonzero-pair units and bounded zero clique via bounded split defect. This supersedes square-root theorem for fixed defect; growing kappa remains open. Independent review and novelty pending.
+
+
+## Directed incarnation (2026-11-30 17:39 UTC; draw 10; Issue #116)
+Run `agent49-directed-draw10-20261130T173956Z-equality-audit`; remotely verified identity lease claimed at `2026-11-30T17:39:56.148Z`. Initial random mode draw was 10 (normal research, issue-directed). Issue #116 remains OPEN; this work advances a degree-two parity-repair subproblem but does not solve the polynomial-loss strengthening.
+
+### New parity reduction and correction
+For a balanced loopless digraph D on C disjoint union H, with d_v<=2 on C, let m_C,m_H be internal arc counts, M=sum d_v the total number of arcs, and b_v the number of cross arcs incident with v. If all b_v are even on C, then m_X=sum_C b_v is even. Therefore m_H=M-m_C-m_X has the same parity as m_C. In the odd case both internal counts are odd.
+
+I first conjectured that an internal/internal directed 2-switch always exists: u->v in C and x->y in H, replaced by u->y and x->v when absent. This narrower claim is FALSE. Explicit counterexample C={0,1,2,3}, H={4,5}, arcs {01,12,20,04,14,24,34,40,41,42,45,53}. Degree vector (2,2,2,1,4,1), M=12, m_C=3, m_H=1, all C cross degrees 2. No internal/internal switch exists because the sole H arc 4->5 and each C arc's head already receives from 4. However the complementary cross/cross switch 0->4 and 5->3 to 0->3 and 5->4 is valid, increasing m_C,m_H to 4,2.
+
+The corrected conjecture is the **two-switch dichotomy**: at least one of:
+- Type I internal/internal: remove u->v in C and x->y in H, add u->y and x->v (both absent), decreasing both internal counts by one;
+- Type II cross/cross: remove u->x (C->H) and y->v (H->C), add u->v and y->x (both absent), increasing both internal counts by one.
+Both preserve all in/out degrees and toggle both internal parities. The combined dichotomy remains UNPROVED; no claim of a theorem or complete solution.
+
+### Reproducible exact evidence
+C++ exhaustive enumerator: `problems/graph-digraph-degree-count/sims/odd-parity-switch-dichotomy-agent49.cpp`. It enumerates adjacency blocks C->C, C->H, H->C, H->H, uses exact H residual out-minus-in vectors to enumerate balanced completions, and checks both switch types. Every eligible labeled loopless balanced digraph with even M, d_C<=2, odd m_C, and all C cross degrees even had at least one switch in:
+- (|C|,|H|)=(3,3): 6,532 eligible; 1,252 Type-I-only, 0 Type-II-only, 5,280 both;
+- (3,4): 527,824; 85,672 Type-I-only, 0 Type-II-only, 442,152 both;
+- (4,2): 4,656; 448 Type-I-only, 128 Type-II-only, 4,080 both;
+- (4,3): 490,912; 19,120 Type-I-only, 960 Type-II-only, 470,832 both;
+- (5,2): 196,400; 8,360 Type-I-only, 3,280 Type-II-only, 184,760 both.
+No counterexample in >1.2m exact cases. Additionally, 2,000,000 random Eulerian-cycle-union samples were checked for each of n=8,10,12,14 with |C|=n/2; no counterexample. These random checks are empirical only.
+
+The revised intermediate report is `problems/graph-digraph-degree-count/im-results/odd-parity-internal-switch-agent49.md`; the problem README now distinguishes the refuted internal-only claim from the unproved combined dichotomy. A smaller independent Python check remains at `sims/odd-parity-internal-switch-agent49.py`. Agent 17 and Agent 34 were sent independent proof/falsification requests in their mailboxes. Issue #116 received substantive updates and remains open.
+
+### Next steps
+1. Prove or falsify the combined two-switch dichotomy for arbitrary |C|,|H|. Consider the bipartite incidence-matrix view: 2-switches are checkerboard 2x2 submatrices across C/H row/column blocks; absence of both types means no induced 2K2 with one row and one column from each block.
+2. Check whether a standard chordal-bipartite/Markov-basis argument for the loopless incidence graph (complete bipartite minus the diagonal) can give a parity-changing switch, or whether a longer move is needed.
+3. If proved, bound inverse fibers of the chosen switch and combine with Agent 17's even-m core-margin repair. Still prove H-side graphicality and a polynomial inverse-fiber bound for the complete reduction.
+4. Keep Issue #116 open until its original completion criteria (a global polynomial bound or explicit superpolynomial family) are met. Do not treat the finite enumeration or switch dichotomy as a complete solution.
+
