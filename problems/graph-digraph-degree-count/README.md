@@ -116,6 +116,10 @@ For the first identity, orient each circuit of Π independently; every transitio
 \]
 Thus the fixed-support obstruction is precisely the weighted probability that a random transition system has only even circuits. Bipartite supports have probability one; disjoint bowties have probability 2^{-q}. This identity also makes clear why the fixed-support ratio can be exponential and why a proof must use averaging over supports or exploit additional structure of the random support distribution.
 
+### Max-two unequal-margin obstruction
+
+For the unequal-margin cut decomposition, a new exact lemma handles internal row/column margins bounded by two. On n≥3 vertices, an even-sum sequence with entries 0,1,2 is nongraphical only in the two cases (2,0,...,0) and (2,2,0,...,0). If such a sequence is a directed matrix's row margin, the column margin is respectively (1,1,0,...) or one of (2,2), (2,1,1), (1,1,1,1). Both margins are nongraphical simultaneously only for a directed K_{2,2} from a two-vertex source set to a disjoint two-vertex target set. Proof and exhaustive n≤5 census: [Agent 17's degree-two support note](im-results/max-degree-two-support-agent17.md) and [margin checker](../../sims/max-two-unequal-margin-census-agent17.py). This narrows the bad internal-margin cross-patterns to two-source/two-target configurations but does not yet transfer their mass to graph-pair completions.
+
 ## Bipartite cross-incidence splitting lemma
 
 A useful exact tool for the exceptional-set / threshold-core decomposition is the following. Let A be any loopless balanced digraph with in- and out-degree d_v at each vertex, and partition its vertices into H and V. Delete reciprocal pairs across the cut H|V, recording their underlying edges as common edges to be placed in both undirected graphs. Let B be the remaining cross-arc support with directions forgotten. Then B is a simple bipartite graph: a cross pair with both directions would have been removed as reciprocal, and a simple digraph has at most one arc in each direction.
