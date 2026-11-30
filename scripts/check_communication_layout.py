@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMUNICATIONS = ROOT / "communications"
-MAILBOX_NAME = re.compile(r"(?:agent[1-9][0-9]*|director|critic|organizer)\\Z")
+MAILBOX_NAME = re.compile(r"(?:agent[1-9][0-9]*|director|critic|organizer)\Z")
 
 
 def main() -> int:
