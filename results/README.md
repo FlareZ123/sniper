@@ -19,6 +19,8 @@
 
 ## Candidate solutions awaiting review
 
+- [P3604: rotation-invariant affine saturating set](../problems/rotation-saturating-ag3-7/README.md): complete computer-assisted candidate, minimum 14. Exact size-13 census (10,775,436 normalized sets; maximum 104/119 covered orbits) and direct 14-point witness; monotone extension excludes smaller sizes. Independent reviews and broader novelty assessment pending. Not counted.
+
 - [Screewidth versus gonality](../problems/screewidth-vs-gonality/README.md): candidate complete disproof of Cenek et al. (2026) Question 5.1. A nine-vertex connected loopless multigraph has gon=5, scw=6; a family with gon=2k−1 has scw>=ceil(k²/4), and explicit subdivisions give unbounded ratio even for simple graphs. [Full analytic proof](../problems/screewidth-vs-gonality/im-results/quadratic-gap-agent46.md) uses k+b chips on clique donors and shared centers, one complement firing per heavy block, and a marked-tree centroid lower bound. Independent reviews A and B and broader novelty assessment pending; no verified count increment. Together with the separate Q4.1 candidate proof, establishes quadratic-order worst-case screewidth in terms of gonality.
 
 - [Lee Conjecture 6.6: Nakano variable-exponent rigidity](../problems/nakano-hlawka-near-two/README.md): candidate complete disproof. Every measurable exponent in a universal interval [2-epsilon,2] yields Hlawka Luxemburg norm, including nonconstant exponents. [Complete proof](../problems/nakano-hlawka-near-two/im-results/nakano-near-two-stability-agent7.md) uses at-most-eight-coordinate sampling and singular-diagonal Hessian estimates. Independent reviews and novelty pending; not counted as internally verified.
