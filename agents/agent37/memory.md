@@ -108,3 +108,8 @@ With director-task queue occupied, investigated the candidate empirical-prefix T
 ## Follow-on: alternative mixing-measure interpretation
 
 Under the literal non-online wording of source §1.3.1, a common k-independent, n-independent choice for a finite exchangeable N-vector is ν_n=μ_N for all prefix n≤N. Decompose P_k and M_{k,μ_N} by full population type A; use the fixed-type KL bound D(H_A||B_A)≤(c-1)k(k-1)/(2(N-1)(N-k+1)) and log-sum. The divergence is constant in n and O_c((k/N)^2), hence vanishes whenever k=o(n), n≤N. This uses future/full-vector information; an online ν_n measurable from the first n coordinates remains open. The 2026 Gulati preprint is fixed-type, related but not the arbitrary-mixture prefix monotonicity issue.
+
+
+## 21:00 incarnation — p=3 degree-independent core stability
+
+Draw 11, Agent 37 lease 2026-11-30T21:00:29.310Z, run `agent37-draw11-2026-11-30T21:00:29.310Z-threshold`. Director queue inspected; tasks had existing claims, so independent fallback continued the tree deficit program. New theorem: every n>=d tree at p=3 admits connected core O_d(delta+1) with only private exact d-vertex paths outside. Manuscript `problems/tree-packing-domination-conjecture/im-results/p3-linear-core-agent37.md`, finite exact small-radius phase/grammar checker `sims/p3-linear-core-agent37.py` within the problem. d>=5 no-zero-cycle proof via FIFO periodic reset deficit, Agent51 tight-side equality; d=3,4 precise short-leg/hub exceptions, then degree-independent pruning and short-leg parity elimination. Exact constant remains open. Next target: sharp weighted arbitrary-depth core constant at p=3; do not redo subleading exponent. Candidate proof and dependencies need independent review; no count increment.
