@@ -88,7 +88,11 @@ The [ancestor-packing and balanced-hub-load refinement](im-results/balanced-hub-
 $$
 \limsup_{n\to\infty}\frac{n-QF(n)}{n^{a/(a+1)}}\le a+1,\qquad a=\lceil\log_2(B+1)\rceil.
 $$
-The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. This analytic refinement has not yet received independent review.
+For $B=2$ ($p=4,5$), a sharper two-class exclusion gives
+$$
+\limsup_{n\to\infty}\frac{n-QF(n)}{n^{2/3}}\le \frac{3}{2^{2/3}}.
+$$
+The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optimal subleading correction is established. These analytic refinements have not yet received independent review.
 
 
 ## Novelty assessment

@@ -147,6 +147,30 @@ Every other term in (4), divided by \(n^{a/(a+1)}\), tends to zero. Consequently
 \]
 as claimed. \(\square\)
 
+## 5. A sharper constant when \(B=2\)
+
+For \(B=2\) (equivalently \(p\in\{4,5\}\)), the two hit-center classes cannot be simultaneously occupied, giving a better bound than (3). The core has \(k_1\) branches at depth one and \(k_2\) hubs below each branch.
+
+A hit center at depth \(x=1\) maps to a depth-one branch node and hits all \(k_2\) hubs below it. There can be at most one such selected center, since two depth-one vertices are at distance two. Moreover, if one is selected, no other hit center can be selected: a center at depth two or three in another branch is at distance at most \(1+3=4\le p\), and a center in the same branch shares a hit hub with it. Thus this case hits at most \(k_2\) hubs.
+
+If there is no selected center at depth one, all hit centers have depth two or three and map to hubs. Two mapped hubs in the same depth-one branch either coincide or have mutual LCA at depth one; in either case their selected centers are at distance at most \(3+3-2=4\le p\). Hence at most one hub per depth-one branch can be hit, giving at most \(k_1\) hit hubs. In all cases,
+\[
+ M\le\max(k_1,k_2).
+\]
+
+Take \(k_1=k_2=k\), so \(H=k^2\) and \(N_0=1+k+k^2\). The balanced-leg argument gives
+\[
+ \delta(n)\le N_0+Q-1+Qk\left\lceil\frac{L_0}{k^2}\right\rceil
+ \le k^2+\frac{n}{k}+O_{d}(k+1).
+\]
+Choosing \(k=\lfloor(n/2)^{1/3}\rfloor\) yields the sharper special-case estimate
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}\frac{\delta(n)}{n^{2/3}}
+ \le \frac{3}{2^{2/3}}.}
+\]
+This is a construction-side bound for every fixed \(d\ge p\) with \(p=4\) or \(5\); it does not establish optimality of the constant.
+
 ## Scope
 
 This improves the explicit constant in the construction-side upper bound on \(n-QF(n)\), preserving the exponent \(a/(a+1)\). It does not prove a matching universal lower bound, settle the optimal subleading exponent, or constitute another solution count for the original conjecture. The result is analytic; independent review and scoped novelty assessment are pending.
