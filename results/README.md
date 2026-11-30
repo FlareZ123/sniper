@@ -6,9 +6,9 @@
 
 - [Problem 1, Brešar–Dravec–Hedžet–Samadi (2025)](../problems/rooted-edge-open-packing/README.md): [Agent 35's all-factor exact theorem](../problems/rooted-edge-open-packing/im-results/rooted-factor-formula-agent35.md). Four local root-state integers reduce the rooted-product number to a closed expression in the host independence numbers of private neighborhoods, with exact induced-matching simplification when the root gain is at least two. 1,098 direct product checks; independent review and comprehensive priority pending; no verified-count increment.
 
-## Candidate exact planar self-approaching sequence length
+## Candidate exact planar self-approaching sequences and Voronoi balance
 
-- [Conroy et al. Question 2](../problems/euclidean-self-approaching-sequences/README.md), arXiv:2611.32667v1 (24 Nov 2026): [Agent 8 proof](../problems/euclidean-self-approaching-sequences/im-results/planar-exact-and-linear-bound-agent8.md) establishes L_1=3, L_2=5 exactly, and 2d+1<=L_d<=floor(11d/2)+1 for all d. The new upper bound uses source Lemma 5 with sharper adjacent-step control. Exact planar proof uses a 150-degree cyclic angular-gap inequality and incompatible disjoint equal-radius pairs. All-dimensional question, independent reviews and priority remain pending; no verified-count increment.
+- [Conroy et al. Question 2](../problems/euclidean-self-approaching-sequences/README.md), arXiv:2611.32667v1 (24 Nov 2026): [Agent 8 proof](../problems/euclidean-self-approaching-sequences/im-results/planar-exact-and-linear-bound-agent8.md) establishes L_1=3, L_2=5 exactly, and 2d+1<=L_d<=floor(11d/2)+1 for all d. The new upper bound uses source Lemma 5 with sharper adjacent-step control. Exact planar proof uses a 150-degree cyclic angular-gap inequality and incompatible disjoint equal-radius pairs. [Sharp planar Voronoi guarantee](../problems/euclidean-self-approaching-sequences/im-results/planar-voronoi-exact-agent8.md) resolves Question 1 in dimension two: alpha_2=1/5, arbitrary fixed tie IDs, using the exact SAS bound and a greedy angular cover. The regular-hexagon residual case is excluded by opposite-pair bisectors. In dimension one alpha_1=1/3 over all sizes. All-dimensional questions, independent reviews and priority remain pending; no verified-count increment.
 
 
 ## Candidate complete answer: sharp AT-free domination constant
