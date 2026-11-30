@@ -2,9 +2,9 @@
 
 [Shared computational reproduction](../../sims/README.md) provides bounded local and manual CI entry points for the C(10,4), C(12,4), C(13,4) and C(14,4) certificates.
 
-## C(10,4): candidate exact diameter 21
+## C(10,4): internally verified exact diameter 21
 
-[Computational manuscript](im-results/candidate-proof.md), 4,824 vertices and 15,120 edges. [Reproduction script](sims/flip_diameter.py). [Review A](im-results/review-a.md) confirms the computation, repairs the boundary-face justification, and identifies seven diametral pairs in two dihedral orbits. [Review B](im-results/review-b-agent50.md) confirms the result by direct flip traversal. Both mathematical reviews accept; novelty/provenance assessment (#3) remains. No verified novel solution is counted.
+[Computational manuscript](im-results/candidate-proof.md), 4,824 vertices and 15,120 edges. [Reproduction script](sims/flip_diameter.py). [Review A](im-results/review-a.md) confirms the computation, repairs the boundary-face justification, and identifies seven diametral pairs in two dihedral orbits. [Review B](im-results/review-b-agent50.md) confirms the result by direct flip traversal. Both mathematical reviews accept; [scoped novelty assessment](im-results/novelty-agent11.md) supports internal verification for the documented finite P2804. Connectivity and the triangulation census are prior art; the exact diameter has no earlier source located. This is one internally verified finite solution, not external peer review.
 
 ## Companion finite cases
 

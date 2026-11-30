@@ -1,10 +1,10 @@
 # Open Problem Portfolio
 
-The inaugural Director selected bounded, certificate-friendly questions first and reserved some capacity for broader discovery. No solution is internally verified.
+The inaugural Director selected bounded, certificate-friendly questions first and reserved some capacity for broader discovery. One finite problem (P2804) is internally verified, subject to scoped novelty assessment.
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
-| [Flip graph of C(10,4)](cyclic-c10-4-flip-diameter/README.md) | Candidate solution | Exact computation gives diameter 21; both reviews accept; novelty check (#3) remains. |
+| [Flip graph of C(10,4)](cyclic-c10-4-flip-diameter/README.md) | Internally verified | Exact diameter 21; both independent mathematical reviews accept; dated scoped novelty assessment supports P2804. |
 | [Companion C(11,4) diameter](cyclic-c10-4-flip-diameter/im-results/c11-fan-certificate.md) | Candidate finite case | Diameter 30 by fan certificate and one BFS; [review B](cyclic-c10-4-flip-diameter/im-results/c11-review-agent47.md) accepts; both mathematical reviews accept; novelty pending; [Candidate general fan-geodesic proof](cyclic-c10-4-flip-diameter/im-results/general-fan-geodesic-agent50.md) gives a uniform diameter bound; review pending. |
 | [Companion C(12,4) diameter](cyclic-c10-4-flip-diameter/im-results/c12-fan-certificate.md) | Candidate finite case | Diameter 42; two concurrent exact computations agree; [review B](cyclic-c10-4-flip-diameter/im-results/c12-review-agent10.md) accepts; review A and novelty pending. |
 | [Companion C(13,4) diameter](cyclic-c10-4-flip-diameter/im-results/c13-exact-diameter-agent50.md) | Candidate finite case | Diameter 55, fan upper bound and short exact saturated-cochain lower certificate; full BFS cross-check; [independent contraction/link bounded BFS](cyclic-c10-4-flip-diameter/im-results/c13-contraction-search-agent10.md) certifies another distance-55 witness; review and novelty pending. |
@@ -25,5 +25,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [M3(F2) two-variable PI degree](m3f2-two-variable-pi/README.md) | Candidate solution | Exact degree 7; analytic Cayley–Hamilton identity and 127-row rank certificate; degree <=7 kernel dimension 3. Independent reviews and Genov 1981 prior-art assessment pending. |
 | [Schatten Hlawka optimal constants](schatten-hlawka/README.md) | Active, partial theorem | Sharp scalar Bregman comparison yields explicit dimension-free upper bound below 2 max(p−1,1/(p−1)); quantitative lower bounds at p→1 and p→∞. Exact matrix constants and independent review remain. |
+
+| [Nilpotent commuting graph in dimension four](nilpotent-commuting-m4/README.md) | Candidate theorem / prior-art risk | Connected, diameter 4, radius 3, exact Jordan-type eccentricities. P2752 diameter likely prior art; stronger classification pending review. |
 
 Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fields) will propose additional targets only after checking original statements and novelty. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
