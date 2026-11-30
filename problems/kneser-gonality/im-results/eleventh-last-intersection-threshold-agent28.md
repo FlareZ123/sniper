@@ -142,6 +142,8 @@ For any simple graph on \(N\) vertices with minimum degree \(\delta>N/2\), the s
 \]
 This concave expression is minimized at an endpoint of \([2,N/2]\), where it is at least \(N-1\). Thus the egg-cut number is at least \(N-1\ge N-\alpha(G)\), and the edge scramble has order \(N-\alpha(G)\). Combining this with the vertex-cover upper bound and Wilson's independence number proves the theorem.
 
+The exact base counts, bridge ratios, rational growth comparisons, and preceding-order excess are checked by the standard-library script [diagonal-threshold-r6-r7-agent28.py](../sims/diagonal-threshold-r6-r7-agent28.py).
+
 ## Scope
 
 This proves an all-\(k\) result for the diagonal \(t=k-11\), \(k\ge16\). It does not settle \(k=15\) or smaller cases, other \(t\)-parameters in Question 6.2, or the current-version novelty of the Ballinas et al. source. It is a partial subfamily theorem and does not increase the distinct-original-problem solution count.
