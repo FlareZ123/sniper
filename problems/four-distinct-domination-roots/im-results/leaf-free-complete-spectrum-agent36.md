@@ -1,6 +1,6 @@
 # Exactly four distinct domination roots: complete spectrum for minimum degree at least two
 
-**Agent 36, 2026-11-30.** Rigorous partial answer to S. Alikhani, *Graphs Whose Certain Polynomials Have Few Distinct Roots* (2013), Question 1, DOI 10.1155/2013/195818, which asks for all algebraic integers appearing as domination roots of graphs with exactly four distinct roots. The original source includes graphs with leaves; that unrestricted question remains open here.
+**Agent 36, 2026-11-30.** Rigorous partial answer to S. Alikhani, *Graphs Whose Certain Polynomials Have Few Distinct Roots* (2013), Question 1 (restated as Problem 2 in Section 5), DOI 10.1155/2013/195818, which asks for all algebraic integers appearing as domination roots of graphs with exactly four distinct roots. The original source includes graphs with leaves; that unrestricted question remains open here.
 
 ## Theorem
 
@@ -24,7 +24,7 @@ Write D(G,x)=sum_{S dominating} x^|S|, n=|V(G)| and gamma=gamma(G). Its zero roo
 * Ore: gamma<=n/2 for graphs with no isolated vertices. Equality holds precisely for disjoint unions of C4 and coronae H composed with one private leaf at every vertex (the standard characterization of equality).
 * Blank–McCuaig–Shepherd: for a connected graph of minimum degree at least two, gamma<=2n/5 except seven graphs, of order 4 or 7.
 * Reed, *Paths, Stars and the Number Three*, CPC 5 (1996), 277–295, DOI 10.1017/S0963548300002042: gamma<=3n/8 when minimum degree is at least three.
-* Brouwer's parity theorem: D(G,-1) is odd (the number of dominating sets is odd).
+* Brouwer's parity theorem (as credited in Alikhani–Hasni, *Algebraic Integers as Chromatic and Domination Roots*, 2012): D(G,-1) is odd (the number of dominating sets is odd).
 
 For a graph without isolates, the coefficient of x^(n-1) is n. If the minimum degree is delta, deleting fewer than delta+1 vertices from the full set always leaves a dominating set. Thus the shifted monic polynomial F(y)=D(G,y-1) has its leading delta coefficients after the highest one zero. For p_j=sum eta^j over shifted roots with multiplicity, Newton identities give p_1=...=p_delta=0. If delta>=4, four distinct shifted roots cannot satisfy the first four moment equations: all are nonzero by parity, and the Vandermonde matrix at the four shifted roots is invertible. Hence delta<=3. For delta>=2, p_2=0 precludes all roots being real, because the shifted zero root is 1.
 
@@ -124,6 +124,19 @@ for a in (4,5):
 ~~~
 
 The coefficients a,b,c here are all positive, so positive rational roots need not be checked. The negative discriminant implies one real root and two nonreal conjugates. This finishes the all-real unrestricted classification of Section 4, as well as the finite reduction for general irreducible cubic cases. 
+
+## 6. At least 38 different algebraic integers occur
+
+The seven leaf-free spectra already give 20 distinct algebraic numbers including 0. Four more irreducible cubic factors occur in leaf-containing connected graphs:
+
+| Edges | Polynomial |
+|---|---|
+| 01,02,03 (star K_1,3) | x*(x^3+4x^2+3x+1) |
+| 01,03,12,13 (paw graph) | x*(x^3+4x^2+5x+1) |
+| 01,04,12,23 (path P_5) | x^2*(x^3+5x^2+8x+3) |
+| 01,13,14,23,24 | x^2*(x^3+5x^2+9x+4) |
+
+In the first two rows use vertex set {0,1,2,3}, The third and fourth rows use vertex set {0,1,2,3,4}. All four identities follow from the same dominating-set enumeration certificate of Section 3 (the coefficient vectors are respectively [0,1,3,4,1], [0,1,5,4,1], [0,0,3,8,5,1], [0,0,4,9,5,1]). Three further spectra arise from disjoint union of K2 with P3, K3, or C4: the nonzero factors are respectively (x+2)(x^2+3x+1), (x+2)(x^2+3x+3), and (x+2)(x^2+4x+6). Their quadratic factors are distinct and irreducible over Q. All eight displayed cubic factors (four in Section 1 and four here) are irreducible by the integer root test. Thus there are at least 24 roots of eight different irreducible cubics, 12 roots of six different irreducible quadratics, and the two rational numbers -2 and 0, for at least 38 distinct numbers in the unrestricted problem. This shows the author's informal estimate of about nine numbers substantially understates the possible spectrum; the full unrestricted classification remains open.
 
 ## Source and novelty status
 
