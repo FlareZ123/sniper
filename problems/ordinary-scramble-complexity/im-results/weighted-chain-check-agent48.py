@@ -184,6 +184,43 @@ def check_directional(seed,trials):
         done+=1;positive+=x
     return done,positive,unrestricted
 
+def check_shield(seed,trials=500):
+    rng=Random(seed); checked=positive=unrestricted=0
+    for _ in range(trials):
+        k=rng.randrange(4,7); n=rng.randrange(k,min(k+2,7))
+        ed=[(u,v,rng.randrange(1,k+1)) for u,v in combinations(range(n),2)
+            if rng.random()<.5]
+        if any(not ({0,1}&c) for c in base_components(n,ed)): continue
+        m=rng.randrange(2,min(k,4)+1); a,b=n,n+1
+        def block(u,v,capacity,nextv):
+            if rng.randrange(2):
+                return [(u,v,capacity)],nextv
+            w=rng.randrange(1,capacity);z=nextv
+            return [(u,v,w),(u,z,capacity-w+rng.randrange(3)),
+                    (z,v,capacity-w)],nextv+1
+        left,nn=block(0,a,m,n+2);right,nn=block(b,1,m,nn)
+        mid=[];start=a;capacity=k
+        rblocks=rng.randrange(1,4)
+        for i in range(rblocks):
+            end=b if i==rblocks-1 else nn
+            if end!=b: nn+=1
+            c=rng.randrange(m,k+1)
+            bb,nn=block(start,end,c,nn);mid+=bb
+            capacity=min(capacity,c);start=end
+            if end==b: break
+        if all(u in (a,b) and v in (a,b) for u,v,w in mid):
+            mid=[(a,nn,capacity),(nn,b,capacity)];nn+=1
+        old=ed+left+mid+right;keep=ed+left+right+[(a,b,capacity)]
+        nr=max(max(u,v) for u,v,w in keep)+1
+        R=(1<<n)-1
+        x=threshold(nn,old,k,retained=R);y=threshold(nr,keep,k,retained=R)
+        assert x==y,(nn,old,keep,k,R,x,y)
+        if threshold(nr,keep,k):
+            assert threshold(nn,old,k),(nn,old,keep,k)
+            unrestricted+=1
+        checked+=1;positive+=x
+    return checked,positive,unrestricted
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--seed",type=int,default=48)
@@ -193,3 +230,4 @@ if __name__=="__main__":
     print("cycles >=4",check_cycles(),flush=True)
     print("cycles 3",check_cycles3(),flush=True)
     print("directional",check_directional(a.seed,a.trials),flush=True)
+    print("shielded middle",check_shield(a.seed),flush=True)
