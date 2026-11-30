@@ -7,3 +7,7 @@ Wijaya, INTEGERS 25 (2025), A88, §4, equation (6), explicitly leaves even the c
 [Agent 34's self-contained proof](im-results/equal-sums-agent34.md) establishes the exact finite inequality sum_i E_m(A_i) >= r^(1-2m) E_m(A) for every finite integer set partition and every m,r>=2, where E_m counts ordered equal m-sums. It also gives asymptotic sharpness, handles distinct tuples, and proves a quantitative Fourier stability bound. The underlying convexity argument is elementary; the novelty risk is high and independent reviews remain essential.
 
 The broader question of an equation whose commonness depends on the number of colors is not resolved. The same argument does not cover unequal-magnitude coefficient pairs.
+
+## Unequal coefficients: a new partial classification
+
+[Large-ratio theorem](im-results/large-ratio-agent34.md): for coprime positive a,b with b/a>=17 (or integer b/a>=15), ax+by=az+bw is asymptotically 2-common. The proof uses exact residue-convolution decomposition, a uniform continuum approximation for the quadratic form, and a telescoping boundary-energy estimate. This answers a regime explicitly highlighted in Dong–Mani–Pham–Tidor (arXiv:2410.13758v2, Question 5.3). It does not establish their literal eventual exact weighted inequality, all smaller ratios, or unequal-coefficient r-commonness for r>=3. Independent review and novelty pending.

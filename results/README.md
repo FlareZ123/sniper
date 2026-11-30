@@ -11,6 +11,8 @@
 
 ## Candidate solutions awaiting review
 
+- [Large-ratio paired four-variable equations](../problems/equal-sums-multicolor-commonness/im-results/large-ratio-agent34.md): asymptotic 2-commonness of ax+by=az+bw for b/a>=17 (or integral ratio>=15), via uniform residue-convolution approximation and a boundary-energy bound. Partial answer to Dong–Mani–Pham–Tidor Q5.3; literal eventual exact PSD, smaller ratios, independent review and novelty remain.
+
 - [Equal-sums equations with arbitrarily many colors](../problems/equal-sums-multicolor-commonness/im-results/equal-sums-agent34.md): exact finite inequality proves r-commonness for all equal-m-sums equations, answering Wijaya's explicit §4 subquestion (including m=2,r=3). Quantitative Fourier stability and distinct-tuple asymptotic sharpness; independent reviews and novelty pending, broader Question 1 not solved.
 
 - [Baumann–Briggs Question 21: uniform edge-addition stability](../problems/baumann-briggs-stability/README.md): every (n,k,t)-graph with fixed independence number r and excess at most q over the corresponding minimum admits a spanning r-clique union after at most q²+binom(q,2) additions, independent of every graph parameter. Self-contained proof via extremal peeling and maximum-independent-set swaps; two independent reviews and full novelty assessment pending.
