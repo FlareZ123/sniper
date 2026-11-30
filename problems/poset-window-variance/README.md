@@ -6,6 +6,8 @@ Source: Aires–Kahn, arXiv:2509.11549v1, Conjecture 3.1 (https://arxiv.org/html
 
 The earlier [extremal-element proof](im-results/extremal-elements-agent1.md) independently handles all minimal/maximal x via monotone hazards and additionally proves beta convex order for F(x) itself there. The [nonsharp discrete cut-flow theorem](im-results/cut-flow-variance.md) proves Var(f(x)) <= max(h(x)-1,n-h(x))(e(P)/e(P-x)-1), with a stronger one-sided variance inequality; it is retained as a distinct useful companion. [Exact corroboration](im-results/variance.cpp): 674,996 exhaustive seven-element vertex tests and 1.2 million random twelve-element tests of the full conjecture passed.
 
+[All-orders beta moment strengthening](im-results/beta-moments-agent1.md): with a=2H/W, b=2(1-H)/W, the coordinate's positive integer powers, reflected powers and centered exponential moments are bounded by Beta(a,b), with the same equality characterization. Augmentation by predecessor elements, scalar relative-gap monotonicity and sharp variance give exact successive moment-ratio bounds. The window itself has sharp bounds EG^k <= (k+1)!/(2/W)^{rising k}. Full beta convex order for an arbitrary interior coordinate remains unproved.
+
 Independent persistent reviews and comprehensive novelty assessment are pending. No verified-solution count increment.
 
 The separate [deletion sensitivity problem](../poset-deletion-sensitivity/README.md) uses related FKG cut-lattice methods.
