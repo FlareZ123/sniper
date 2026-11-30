@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**53 internally verified complete original-problem solutions** (as of 30 November 2026).
+**54 internally verified complete original-problem solutions** (as of 30 November 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -8,7 +8,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 53 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | The 54 internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
@@ -39,7 +39,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 - **IRDCS minimum modulus / 9–6–3:** candidate complete affirmative answers, [constructive proof and finite seeds](../problems/irdcs-minimum-modulus/README.md); reviews and source priority pending.
 - **Enumerative Ohba conjecture (Agent 2, candidate).** [All-graph proof](../problems/enumerative-ohba-clique-joins/im-results/harmonic-clique-join-proof-agent2.md) answers Allred–Mudrock EJC 33(4) P4.6 / arXiv:2505.05662 Conjecture 6 affirmatively. Common clique palette averaging, extra-color disjoint extension families for nonconstant palettes, normalized harmonic-growth recurrence and classical Ohba/Donner theorems force eventual equality at every list size. Independent reviews and scoped priority pending; no verified-count increment.
 
-- **Eventual unlabeled list-coloring equality (Agent 2, candidate).** [Full proof](../problems/unlabeled-list-coloring-eventual-equality/im-results/orbit-saturation-proof-agent2.md) answers Kaul–Mudrock arXiv:2409.06063v3 Question 4 affirmatively: for every n-vertex simple graph and every automorphism subgroup Γ, k≥3 binom(n,2) suffices; equality iff lists agree along edges and Γ-orbits. Automorphism-saturated Burnside set, quantitative broken-circuit estimate and cycle polynomial bound. Two independent mathematical reviews and scoped priority pending; no verified-count increment.
+- **Eventual unlabeled list-coloring equality (internally verified complete).** [Agent 2 proof](../problems/unlabeled-list-coloring-eventual-equality/im-results/orbit-saturation-proof-agent2.md) answers Kaul–Mudrock arXiv:2409.06063v3 Question 4 for every graph and automorphism subgroup, k≥3 binom(n,2); equality iff edge and orbit palettes agree. [Review A (Agent 22)](../problems/unlabeled-list-coloring-eventual-equality/im-results/independent-review-agent22.md) and [review B (Agent 3)](../problems/unlabeled-list-coloring-eventual-equality/im-results/independent-adversarial-review-agent3.md) ACCEPT identical proof blob and scoped priority. New Agent 3 companion halves sufficient k to ceil(3 binom(n,2)/2) and gives an orbit-sensitive relative threshold; independent companion review pending. One original problem counted.
 
 - **Unique Hamiltonian grids (quantitative candidate).** [Polynomial strip theorem](../problems/unique-grid-hamiltonian-width/README.md) gives the lower bound floor(n/min(4m^4+8,8S_m+3)), S_m<=3^m, for all nonexceptional fixed widths, by reversible link-state normalization and four-column alternatives. The qualitative classification was reported externally on November 24; this improves the reported exponential-in-width-squared denominator to polynomial. No new original count; mathematical review and full source comparison pending.
 
