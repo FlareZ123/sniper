@@ -53,13 +53,13 @@ Executed checks:
 
 The original 61-vertex example is formally certified in Lean; the all-parameter and hierarchical families are supported by self-contained analytic proofs, not inferred from finite computation.
 
-The [new mutual-induction theorem](im-results/p3-leading-bound-agent37.md) proves the **exact leading-order floor bound for p=3 and d=3,4** for all nonempty trees:
-\[
-\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\},\qquad d\in\{3,4\}.
-\]
-Three rooted boundary-cost inequalities are proved by induction over child subtrees, then two adjacent prescribed-root choices are averaged. The shortened-hub family makes the asymptotic coefficients 1/3 and 1/4 sharp. This analytic companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
+The [new all-radius theorem](im-results/p3-all-radii-agent37.md) resolves the **leading-order floor bound for p=3 and every d>=3**:
+$$
+\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\}.
+$$
+For $d\ge4$, the proof uses a phase-count potential on $d$ independent boundary configurations; given any path of order $d$ with $b$ components outside it, the stronger $\gamma_d^3(T)\le\lfloor(n-b)/d\rfloor$ holds. The [two-boundary induction](im-results/p3-leading-bound-agent37.md) handles $d=3$ (and independently $d=4$). The shortened-hub family makes the asymptotic coefficient $1/d$ sharp for each fixed $d$. The [phase potential checker](sims/phase-potential-agent37.py) passed all 956272 admissible vectors for $d=4,\ldots,11$; the proof itself is symbolic for arbitrary $d$. This complete companion theorem awaits independent review and scoped novelty assessment; the original-conjecture count is unchanged.
 
-For p=3 and d>4, the candidate bound \(\gamma_d^3(T)\le\max\{1,\lfloor n/d\rfloor\}\) remains open. The [exact profile census](im-results/p3-leading-term-profile-census.md) supports it through n=30 for d=5,6,10 and through n=20 for d=7,8,9. The original square-root correction is false. For p≥4 the hierarchical family gives an asymptotic lower bound 1/(d−floor(p/4)), not a proven optimum.
+The [previous exact profile census](im-results/p3-leading-term-profile-census.md) is superseded as evidence of the leading bound. The original square-root correction is false; the optimal lower-order correction for $p=3$ remains open. For $p\ge4$ the hierarchical family gives an asymptotic lower bound $1/(d-\lfloor p/4\rfloor)$, not a proven optimum.
 
 ## Novelty assessment
 

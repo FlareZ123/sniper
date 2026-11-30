@@ -1,12 +1,12 @@
 # Exact rooted-profile census for the p=3 leading-term question
 
-## Candidate (proved for d=3,4; open for d>4)
+## Candidate (proved for all d>=3)
 
 The shortened-hub family refutes the square-root conjectured bound for every fixed 3≤p≤d. For p=3 it has gamma/n→1/d and does not refute the leading n/d term. A natural sharper candidate is
 [
 \boxed{\gamma_d^3(T)\le \max\{1,\lfloor n/d\rfloor\}}
 ]
-for every tree T of order n and d≥3. If true, it establishes the optimal asymptotic coefficient 1/d for p=3; the shortened-hub family shows that coefficient cannot be improved. The [all-order mutual-induction theorem](p3-leading-bound-agent37.md) establishes this assertion for d=3,4, with optimal asymptotic coefficients 1/3 and 1/4. It remains a conjecture for d>4.
+for every tree T of order n and d≥3. If true, it establishes the optimal asymptotic coefficient 1/d for p=3; the shortened-hub family shows that coefficient cannot be improved. The [all-radius theorem](p3-all-radii-agent37.md) establishes this assertion for every d>=3 with sharp coefficient 1/d. The finite census below is historical discovery evidence.
 
 ## Exact profile method
 
@@ -37,4 +37,4 @@ For d=p=3 the original square-root conjecture is violated at n=27,gamma=7, but t
 
 ## Remaining obligation
 
-The finite search supports, but cannot establish, the p=3 ceiling conjecture. The two-level construction that violates n/d for p≥4 relies on radius-q hub balls with 4q≤p; for p=3 this mechanism collapses at q=0. Increasing the leg radius enough for a branch root to dominate makes distinct hub neighborhoods have cross-diameter 4, allowing multiple packing centers in one branch. The all-order proof is now established for d=3,4; a proof or counterexample to gamma_d^3(T)≤max(1,floor(n/d)) for d>4 is still required. The DP is exact only for its finite order limits.
+The finite search supports, but cannot establish, the p=3 ceiling conjecture. The two-level construction that violates n/d for p≥4 relies on radius-q hub balls with 4q≤p; for p=3 this mechanism collapses at q=0. Increasing the leg radius enough for a branch root to dominate makes distinct hub neighborhoods have cross-diameter 4, allowing multiple packing centers in one branch. The all-order proof is now established for every d>=3; the remaining obligation is independent review and scoped novelty assessment, not an extension of the finite census. The DP is exact only for its finite order limits.

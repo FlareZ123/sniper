@@ -113,3 +113,8 @@ $$
 because $k=\deg(v)+\deg(w)-2\ge d-2$. One of the two rooted optima has size at most $\lfloor n/d\rfloor$. For $n<d$, one center suffices.
 
 Thus the leading floor bound is established for $d=3,4$ and remains open for $d\ge5$. For larger radii the unified $C$ fails already on the singleton; even away from singleton children, low-degree branches can make the displayed $C$ estimate inadequate. The analytic proofs require independent review; this remains a companion theorem with no original-problem-count increment.
+
+
+## Superseding all-radius theorem
+
+The [new phase-potential proof](p3-all-radii-agent37.md) establishes the leading-order bound for every integer d>=3, using this manuscript for d=3 and a different all-order induction for d>=4. The open-radius statements above are historical; all radii are now proved at the companion-theorem level, pending independent review.
