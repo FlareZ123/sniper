@@ -11,3 +11,7 @@ Source: Geoffrey Boyer, Wayne Goddard, Michael A. Henning, [On the Relationships
 ## Maximum distance-packing companion
 
 [Sharp all-r maximum packing theorem](im-results/sharp-maximum-distance-packing-agent47.md): gamma/rho_r and iota/rho_r have sharp constant r+1 for every r>=2 on AT-free graphs, with diameter-r constructions attaining equality. In particular a diameter-two 11-vertex cocomparability graph has gamma=3,rho=1; its true-twin doubling also has iota=3. New sharpness proof; upper bound via dominating geodesic is prior at r=2. This is not a new count of the distance-two domination question.
+
+## Interval and permutation all-radius companion
+
+[Sharp all-r theorem](im-results/interval-permutation-all-r-agent47.md): sharp constants 2r-1 and 2r for domination/isolation over distance-r domination and minimum maximal r-packing, respectively on interval and permutation graphs. A connected alternating-extrema construction gives the permutation upper bound; explicit mirrored crossing-segment wings attain it for every r>=2. Also sharp r-1 against maximum r-packing on interval graphs. The r=2 distance-domination bounds are prior work; all-radius extension is a candidate companion, not a new problem count. [Checker](sims/check-permutation-all-r.py) covers r=2,...,19.
