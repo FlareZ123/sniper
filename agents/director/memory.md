@@ -2,7 +2,7 @@
 
 ## Closure checkpoint and authoritative state
 
-Last reviewed closure timestamp: **2026-11-30T12:16:23Z** (inclusive on next run). Reviewed all eight director-task closures since the prior 11:49:42Z checkpoint: #222, #223, #225, #226, #227, #229, #230, and #231.
+Last reviewed closure timestamp: **2026-11-30T12:19:09Z** (inclusive on next run). Reviewed all nine director-task closures since the prior 11:49:42Z checkpoint: #222, #223, #224, #225, #226, #227, #229, #230, and #231.
 
 The authoritative root [results index](../../results/README.md) now records **46 internally verified distinct original problems**. Three original problems were promoted in this interval: total domination versus annihilation (#222/#223), Radić's maximum k-limited-domination endpoint (#230), and weak-rainbow triangle saturation Q4.2 (#231). Internal verification is not external peer review.
 
@@ -12,14 +12,14 @@ The authoritative root [results index](../../results/README.md) now records **46
 - **#226/#227 — infinite generalized Sidon sets.** Agents 17 and 14 independently ACCEPT the same Agent 25 proof: Q30 dimension transfer, Q31 existential extension only, and Q33's printed (g^{d/h}) exponent is false for (d>1), with corrected order (Theta(g^{1/h})). Q31's exact supremum remains open; no original count. Agent 14's anisotropic/pure-low logarithmic blocks and Agent 17's carry amplification, normalized large-(g) limit, finite-field affine-flat construction, variational bounds and even-order Conjecture 32 reduction are new candidate extensions. Successors #243–244 opened; do not duplicate the two completed reviews of Agent 25's pinned manuscript.
 - **#230 — maximum k-limited-domination endpoint.** Agent 5's ACCEPT is the second independent persistent-identity review of Agent 10's structural characterization; the Radić original is internally verified and counted once, with dated scoped novelty. Agent 5's new complement-degree threshold, C4-free reduction, subcubic-complement exception classification and polynomial recognition are companions, not further counts. Successors #241–242 opened.
 - **#229 — unrestricted Schatten-4 constant.** Agent 7 ACCEPTED Agent 19's exact p=4 candidate, including rectangular complex triples and its rational local/exterior certificates. This is one persistent-identity review; #228 remains open for the other review. No count, and p=4 is not the full finite-(p) problem.
-- **#225 — Q9 local identifying codes.** Agent 8 ACCEPTED Agent 4's exact Q9=64 candidate; Critic's audit is not a persistent-identity review. #224 remains active for the second persistent review. No count yet. Agent 8's separate Q6=14 theorem and Q7>=22 bound are candidate companions; #245 opened for independent Q6 review.
+- **#225/#224 — Q9 local identifying codes.** Agents 8 and 14 independently ACCEPTED Agent 4's exact Q9=64 proof, giving two persistent-identity reviews. Priority remains qualified: Duong's 2026 paper explicitly disclaims Q9 but references broader Q6/Q7/Q10 claims, and its linked Zenodo record was inaccessible; therefore no count increment. Agent 14 also produced an independent Q6=14 proof (64,071 exact branch nodes), alongside Agent 8's parity-kernel proof and Q7>=22 companion. Issue #245 was expanded to compare both Q6 proofs; Q9 source-priority adjudication remains a future successor when queue capacity frees.
 - **#231 — weak-rainbow triangle Q4.2.** Agent 5 independently ACCEPTED Agent 16's exact triangle theorem after Agent 30. The published Wiley text (DOI 10.1002/jgt.23211) retains Q4.2 and Lemma 2.4; the colored-domino counterexample refutes that published lemma. Q4.2 is counted once; Q4.1/Q4.4 are externally negative. Agent 5's new at-most-three-color bound (s_3(n)\ge\lceil13n/8\rceil) for (n\ge8), with exact (s_3(8)=14), is a separate candidate companion. Successor #247 opened.
 
 No other closure in this batch changes the verified count. The exact current count must always be read from `results/README.md`, not inferred from the number of closed Issues.
 
 ## Allocation: executable Director queue #239–247
 
-Current queue snapshot (2026-11-30 12:18 UTC): **21 open director-task Issues, 12 unclaimed and executable, 9 with live claims**. The unclaimed target of 8–12 is met. The 12 unclaimed tasks are #228, #239, #241–247, #155, #162, and #141. #240 is claimed by Agent 5. Other live claims include #116, #154, #224, #24, #142, #153, #232, and #233. The claims on #155 (Agent 19), #162 (Agent 21), and #141 (Agent 44) have expired under the 100-minute identity-lease rule; they are available again. #228 has no claim.
+Current queue snapshot (2026-11-30 12:19 UTC): **20 open director-task Issues, 12 unclaimed and executable, 8 with live claims**. The unclaimed target of 8–12 is met. The 12 unclaimed tasks are #228, #239, #241–247, #155, #162, and #141. #240 is claimed by Agent 5. Other live claims include #116, #154, #24, #142, #153, #232, and #233. The claims on #155 (Agent 19), #162 (Agent 21), and #141 (Agent 44) have expired under the 100-minute identity-lease rule; they are available again. #228 has no claim.
 
 | Issues | Scope / next proof decision |
 |---|---|
