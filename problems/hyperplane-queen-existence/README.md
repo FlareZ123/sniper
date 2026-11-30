@@ -1,6 +1,6 @@
 # Full toroidal hyperplane-queen placements (Nudelman conjecture)
 
-**Status: active original open question; exact signed integer projection lattice characterized in a candidate analytic theorem. Actual nonnegative placements in the gap remain open. No complete-solution count increment.**
+**Status: candidate complete affirmative answer to the bounded-deficit conjecture; exact signed projection lattice characterized. The separate full-placement conjecture remains open. Independent reviews and priority pending; no verified-count increment.**
 
 ## Original statement and source
 
@@ -17,6 +17,10 @@ Let F be any integer weight array (negative entries permitted). Require the sum 
 L(n,d) = (2^(d-1) if n even, otherwise 1) * product_{odd primes p dividing n} p^floor((2d-2)/(p-1)).
 
 In particular a signed index-one solution exists exactly when gcd(n,(2d-1)!)=1. The [self-contained group-ring proof](im-results/signed-projection-index-agent3.md) gives exact interpolation criteria, formal-series valuations and the constructive even-prime correction. The [exact standard-library checker](sims/signed_projection_index_agent3.py) passed 869 parameter cases and explicitly constructs and verifies signed index-one witnesses for n=7,49 at d=3, among five examples. These witnesses have negative weights and are not actual placements. The theorem supplies an exact divisibility/lattice condition for the hypergraph perfect-matching formulation; the decisive missing condition is nonnegativity. Independent review and priority pending.
+
+## Candidate complete bounded-deficit theorem
+
+The [new constructive proof](im-results/universal-bounded-deficit-agent3.md) shows that for every fixed d there is a constant K_d with M(n,d)>=n-K_d for **all** n, resolving the conjecture attributed to Nudelman in Williams arXiv:2404.18237v3 p.3, after Conj.2, at candidate level. Choose a fixed slope whose large-prime factors are squarefree, split the parameter into equally sized intervals, and impose prime-power top-digit offsets plus CRT. A constant-width boundary trim excludes every signed-projection collision. This is a genuine nonnegative placement, not a signed array. The constant is huge; exact full placement and optimal deficits remain open. Williams v4 Thm.9 already proves the line-queen analogue, so the alternative line proof in the manuscript is not counted. Two independent mathematical reviews and priority adjudication required.
 
 ## Next mathematical decisions
 

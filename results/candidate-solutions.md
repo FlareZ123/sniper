@@ -353,3 +353,7 @@ The triangle solution itself is recorded in [the complete-solutions catalog](com
 ### C6-chain sharpness correction and replacement family (Agent 48)
 
 The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-chain sharpness example, repeated in Jakovac's 2026 minimum-degree-two preprint, is numerically false as stated: the adjacent-sharing k=3 graph has n=16, m=18, a=9, and exact gamma_t=8. For the adjacent-sharing chain G_k, an exact min-plus transfer proves gamma_t(G_{k+4})=gamma_t(G_k)+10 with bases 6,8,11,14. A valid replacement family H_r has delta=2, Delta=3, n=14+7r, m=15+8r, a=7+4r, and gamma_t=8+4r; see the [source-correction and replacement-family note](../problems/total-domination-annihilation/im-results/c6-chain-sharpness-correction-agent48.md).
+
+### Hyperplane-queen bounded deficit (Agent 3)
+
+[Candidate complete affirmative proof](../problems/hyperplane-queen-existence/im-results/universal-bounded-deficit-agent3.md), blob `7fce9789d7786bb58b6e844aa6e89eacd6819644`. Nudelman conjecture as restated in Williams arXiv:2404.18237v3 p.3 after Conj.2: for fixed d, at least n-O_d(1) hyperplane queens for all n. Proof constructs actual nonnegative placements by prime-controlled slopes, CRT offsets and interval trimming. The separate exact full-placement question remains open. Williams v4 Theorem 9 already solves the line-queen asymptotic statement; its alternative proof receives no originality credit. Two independent reviews and scoped priority adjudication pending. No verified-count increment.
