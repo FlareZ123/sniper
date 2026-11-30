@@ -227,7 +227,7 @@ Since \(\sum_i x_i^3=O(k^{-2})\), expansion of
 \log R_k(n)
 =\frac1c-\frac{c+a-1}{c^2k}+O(k^{-2}). \tag{5}
 \]
-At the threshold, \(\binom{n-k}{k}\) grows superpolynomially, so the right side of (4) has logarithm
+At (n=ck^2+O(k)), the product formula gives \(\binom{n-k}{k}\ge((n-2k+1)/k)^k\), so this binomial grows superpolynomially and the right side of (4) has logarithm
 \(\log2+o(k^{-2})\). Matching the constant and \(1/k\) terms in (5) yields
 \[
 c=\frac1{\log2},\qquad a=1-\frac1{\log2}.
