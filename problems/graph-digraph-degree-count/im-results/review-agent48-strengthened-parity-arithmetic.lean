@@ -38,14 +38,43 @@ theorem local_poly_base14 : 50 * 3^14 <= 4^14 := by decide
 theorem six_cycle_factor : 1 + 6^2/4 - 6 = 4 := by decide
 
 theorem table_v8 :
-    3*packCut 2 + packCut 1 = 7 /    packCut 3 + packCut 3 + packCut 1 - 2 = 7 /    packCut 4 + packCut 3 - 4 = 6 /    packCut 5 + packCut 2 - 5 = 6 := by decide
+    3*packCut 2 + packCut 1 = 7 /\
+    packCut 3 + packCut 3 + packCut 1 - 2 = 7 /\
+    packCut 4 + packCut 3 - 4 = 6 /\
+    packCut 5 + packCut 2 - 5 = 6 := by decide
 
 theorem table_v9 :
-    2*packCut 4 = 12 /    packCut 5 + packCut 3 - 5 = 8 /    packCut 6 + packCut 2 - 6 = 8 := by decide
+    2*packCut 4 = 12 /\
+    packCut 5 + packCut 3 - 5 = 8 /\
+    packCut 6 + packCut 2 - 6 = 8 := by decide
 
 theorem table_v10 :
-    packCut 6 + packCut 3 = 16 /    packCut 7 + packCut 2 - 7 = 11 := by decide
+    packCut 6 + packCut 3 = 16 /\
+    packCut 7 + packCut 2 - 7 = 11 := by decide
 
 theorem table_v11 : packCut 8 + packCut 2 = 22 := by decide
 theorem table_v12 : packCut 9 + packCut 2 = 27 := by decide
 theorem table_v13 : packCut 10 + packCut 2 = 32 := by decide
+
+/-- Full induction: (v^2+4)/4 <= (4/3)^v for every v >= 14. -/
+theorem local_poly_exponential_bound (v : Nat) (hv : v >= 14) :
+    (v^2+4) * 3^v <= 4^(v+1) := by
+  induction v with
+  | zero => omega
+  | succ v ih =>
+      by_cases hprev : v >= 14
+      · have ihv := ih hprev
+        have hstep := local_poly_growth v (by omega)
+        calc
+          ((v+1)^2+4) * 3^(v+1)
+              = ((v+1)^2+4) * 3^v * 3 := by simp [Nat.pow_succ, Nat.mul_assoc]
+          _ <= (4*(v^2+4)) * 3^v := by
+                have h := Nat.mul_le_mul_right (3^v) hstep
+                simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h
+          _ <= 4 * 4^(v+1) := by
+                have h := Nat.mul_le_mul_left 4 ihv
+                simpa [Nat.mul_assoc] using h
+          _ = 4^(v+2) := by simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      · have hvEq : v = 13 := by omega
+        subst v
+        decide
