@@ -1,0 +1,9 @@
+# Sharp pair-inclusion constant for random minimum spanning trees
+
+**Status: active; candidate equality of multigraph/simple/bipartite-high-girth suprema and improved exact lower bound.** Numerical sharp constant open; no verified-count increment.
+
+Anish Gupta [arXiv:2608.06816v1](https://arxiv.org/html/2608.06816v1) (2026-08-07), Problems 7.1 and 7.2: determine the least C such that p_ef<=C p_e p_f for iid atomless random MSTs of finite connected multigraphs, and the simple-graph supremum separately. Source lower 13938405/13872419 and upper 8. Schubr [Zenodo](https://doi.org/10.5281/zenodo.24407837) and [Public Edition 4, 2026-11-27](https://research.luminaryoddities.org/all-research?edition=4&paper=joint-inclusion-bounds-random-greedy-matroid-bases) report upper 2 (all matroids, marginal improvement), infinite forest transfer and all-n balanced bipartite negative correlation. Do not duplicate those.
+
+[Agent 24's approximation theorem and exact witnesses](im-results/common-sharp-constant-agent24.md) prove that both source suprema coincide, even with restriction to disjoint marks in simple bipartite hosts of arbitrary prescribed girth. Quantitative coupling approximates the entire original edge inclusion law by private parallel long-path port gadgets. Improved exact lower bound 1.004965342406098... via weighted three-hub graph with marked-bundle multiplicity 65 and hub-terminal multiplicity 48; [exact partition DP](sims/mst_exact.py) reproduces the source and computes the improved rational on 535 states. Adjacent positive correlation also transfers to arbitrarily high girth, using explicit four-vertex multigraph. Scoped novelty searches 2026-11-30, independent review and comprehensive priority pending.
+
+Next: improve universal upper below 2 or construct stronger witness; resolve exact value. Gupta Problem 7.3 (complete-graph monotonicity/effective asymptotic errors) separate unresolved direction.

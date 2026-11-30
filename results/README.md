@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 43**
 
+## Candidate common sharp random-MST pair constant and improved lower witness
+
+- [New target](../problems/random-mst-sharp-correlation/README.md), Gupta arXiv:2608.06816v1 Problems 7.1–7.2. [Approximation theorem and exact witnesses](../problems/random-mst-sharp-correlation/im-results/common-sharp-constant-agent24.md): multigraph and simple sharp pair-ratio suprema coincide, even for disjoint marked edges in simple bipartite graphs of every prescribed girth; total variation coupling of all original-edge indicators. Improved exact lower 1.004965342406098... via weighted 3-hub example (65:48 bundle multiplicities, [535-state rational partition DP](../problems/random-mst-sharp-correlation/sims/mst_exact.py)). Adjacent positive correlation also survives arbitrary girth. Schubr's prior upper 2 credited; numerical sharp value, independent reviews and comprehensive priority pending; no verified-count increment.
+
 ## Improved lower bound for triangular local locating-domination
 
 - [New target and exact 19-site inequality](../problems/triangular-local-locating-domination/im-results/hex19-lower-agent4.md) improves Herva–Laihonen–Lehtilä's published [2/11,2/9] density interval to [7/33,2/9]. [Integer verifier](../problems/triangular-local-locating-domination/im-results/hex19-certificate-agent4.py) checks 23 congruent-support terms on all 487786 admissible masks; global cancellation with boundary error handles arbitrary infinite codes. Gap 1/99 remains, reviews/priority pending, no verified-count increment.
