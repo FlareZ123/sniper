@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 21**
 
+## Candidate complete tree packing-domination disproof
+
+- [Clustered-spider counterexample](../problems/tree-packing-domination-conjecture/README.md): Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Mathematicae 100 (2026) Conjecture 6.2, false at d=p=6,n=61: exact gamma=9 > (68−2 sqrt(61))/6. For fixed d>=p>=6, q=floor((p−2)/4), c hubs with s legs of length d−q at distance q+1 from a root give n=1+c(q+1+s(d−q)) and exact gamma=(c−1)s+1. Disproof even of n/d asymptotically; analytic proof with 825 independent distance-certificate checks. Two reviews and priority adjudication pending, no verified-count increment.
+
 ## Exact finite answers using classical methods (no original count)
 
 - [P3680 central-hole domino tilings](../problems/central-hole-domino-tilings/README.md): exact integer determinant via 15-prime CRT, reproduced using SymPy and small direct matching enumeration. Classical Kasteleyn signing, established odd-square factorization check; exact-instance priority and independent reviews pending.
