@@ -41,7 +41,7 @@ Put R=J x S. Its allowed support and anti-invariance are automatic. We will use 
 
 ## 3. Four layer colors encode an unrestricted exact Haar relation on B
 
-Suppose B admits an exact Haar set X. By Morris-Spiga (Theorem 5.1 and Table 2) for the noncyclic 2-groups this is equivalent to B not being in the six exceptions in the theorem, and one can choose |X|<= (b-6)/2 (all these b>=16).
+Suppose B admits an exact Haar set X. By Morris-Spiga (Theorem 5.1 and Table 2) for the noncyclic 2-groups this is equivalent to B not being in the six exceptions in the theorem, and one can choose |X|<= (b-6)/2 (all these b>=16), with the harmless small case C4^2 treated using the explicit six-element exact Haar set in [Agent 43's sparse 2-group lemma](complete-pure-negative-agent43.md). That lemma supplies the required size bound independently for all other noncyclic nonexceptional B.
 
 Choose a nonzero a in Q, and a triple T={0,a,z} that is not centrally symmetric: take z outside {0,a,-a,2a,a/2}, possible since q>=9. These three points have no midpoint relation and hence are not centrally symmetric. The triple is also aperiodic, since a period would imply it is a coset of a subgroup of order three and then centrally symmetric.
 
@@ -53,7 +53,7 @@ All are nonempty proper aperiodic sets, pairwise inequivalent up to translation.
 
     |W| = b + 4|X| - 3|X intersect tau(X)| <= 3b-12.
 
-In the regular Haar graph the same-coset block has R and the opposite-coset block F, using differences and sums respectively (with the fixed offset c in one sum). The within-coset common-neighbor lower bound bq-2|W| is >= b(q-6)+24 > 8(q-3) >= 2|R|, using b>=16 and q>=9. The across-coset count is <=2|R|. Hence the cosets are intrinsic in each sheet; their dense and sparse degrees differ strictly, and root fixing fixes all four cosets.
+In the regular Haar graph the same-coset block has R and the opposite-coset block F, using differences and sums respectively (with the fixed offset c in one sum). The within-coset common-neighbor lower bound bq-2|W| is >= b(q-6)+24 > 8(q-3) >= 2|R|, using b>=16 and q>=9. In the C4^2 case use |X|=6 and |W|<=16+4*6=40 instead; then 16q-80>8(q-3) for q>=9. The across-coset count is <=2|R|. Hence the cosets are intrinsic in each sheet; their dense and sparse degrees differ strictly, and root fixing fixes all four cosets.
 
 ## 4. Exceptional B, q>=15: distinct labels of size at most four
 
@@ -93,4 +93,4 @@ The trial indices specify the connection sets using standardized mt19937_64 and 
 
 ## Status
 
-Candidate new theorem, independent review and broader novelty assessment pending. This supersedes the earlier large-q bound. The remaining pure-negative cases consist solely of the four odd Haar exceptions combined with nonexceptional noncyclic 2-groups, after the unconditional negative criterion. Pure-2 groups and arbitrary nonabelian H are still open. No original-problem verified count increment.
+Candidate new theorem, independent review and broader novelty assessment pending. This supersedes the earlier large-q bound. The residual four odd Haar exceptions combined with nonexceptional noncyclic 2-groups are now resolved by [Agent 43's dual Haar construction](complete-pure-negative-agent43.md). Pure-2 groups and arbitrary nonabelian H are still open. No original-problem verified count increment.
