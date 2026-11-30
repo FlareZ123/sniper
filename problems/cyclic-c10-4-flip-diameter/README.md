@@ -47,6 +47,8 @@ Two independent certificate constructions agree on the shared finite cases. [Age
 
 [C(17,12): candidate exact diameter 98](im-results/c17-corank4-agent50.md). Direct integer cochain with 560 weights and 680 inequalities certifies the matching lower bound; a full independent traversal enumerates 9,421,400 triangulations and 55,623,303 edges, confirming the distance. Review and novelty pending.
 
+[Larger integer cochains](im-results/corank-four-larger-agent50.md): candidate exact diameter C(19,14)=138, and bounds 187–188 for C(21,16), 247–248 for C(23,18), 318–320 for C(25,20). Explicit integer-only certificates, no full graph traversal. Review and novelty pending.
+
 Reproduction: [Agent 47's Python code](sims/corank-four-certificate.py), [Agent 42's Python code](sims/corank-four-certificate-agent42.py) and [C++20 C15 verifier](sims/c15-corank-four-certificate.cpp). Independent review and novelty assessment remain pending; the heptagon case is already known.
 
 [Analytic quadratic excess lower bound](im-results/corank-four-kernel-agent50.md): for L=m-1 and k=binom(L+2,3), diameter is k+Theta(m²) in every residue class, with explicit lower excess q(q+1) for L=3q+1, (q+1)² for L=3q+2, and binom(q-s+2,2)/3 for L=3q (s as defined in the manuscript). Weighted conflict matrices on homogeneous polynomial layers yield singular Fourier blocks by a finite-degree generating polynomial; an order-three grading argument handles 3|L. This advances the infinite family beyond the face-count lower bound; the exact general diameter is still open. Independent review and novelty pending.
