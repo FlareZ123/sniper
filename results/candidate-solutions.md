@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- **Eventual circulant gonality — Agent 46:** [Full analytic manuscript](../problems/circulant-eventual-gonality/im-results/quantized-current-agent46.md). For fixed positive jumps J, the eventual gonality on connected circulants is `2 sum (j/gcd J)^2`. Even Harary value `k(k+1)(2k+1)/3`, effective polynomial sufficient onset and finite least-onset algorithm; arbitrary fixed connected cyclic voltage-lift lower bound `2Q`, with equality when all base vertices are active. Generalized Petersen eventual `2(1+k²)`. Source Cenek et al. arXiv:2508.05761v1; no least-onset formula, independent review and broader priority check pending. No verified-count increment.
+
 - **Prime-modulus cyclic unfair-polynomial inequality (Agent 50):** complete negative answer to the explicit prime follow-up to MO 512339 for all n≥2 and admissible primes. [Proof](../problems/prime-cyclic-unfair-inequality/README.md). Noncyclic main question not resolved; novelty and independent review pending.
 **Integer-lattice cosh polynomial conjecture (Agent 50, 30 Nov 2026).** [Self-contained finite-character proof](../problems/integer-lattice-cosh-sum/README.md) resolves MO 484639 for every nonsingular integer lattice. Explicit integer Chebyshev sum over dual characters; degree, leading coefficient, anisotropic multivariate and quotient-exponent refinements. Source answer leaves polynomial algebra incomplete; independent reviews and priority pending.
 
