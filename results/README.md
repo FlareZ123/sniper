@@ -15,7 +15,7 @@
 
 ## Candidate solutions awaiting review
 
-- [Uniform rational-ratio uncommonness through 3.95](../problems/equal-sums-multicolor-commonness/im-results/frequency-envelope-agent34.md): explicit commensurate frequency chains plus rational Bernstein certificates establish every rational 1<t<=79/20 asymptotically uncommon. Zero-mean quadratic sign exactly reduces to a nonnegative-envelope inequality. Complements known candidate positive range t=4 or t>=4.5; remaining two rational intervals and exact finite weighted classification unresolved.
+- [Uniform rational-ratio uncommonness through 3.95](../problems/equal-sums-multicolor-commonness/im-results/frequency-envelope-agent34.md): explicit commensurate frequency chains plus rational Bernstein certificates establish every rational 1<t<=79/20 asymptotically uncommon. Zero-mean quadratic sign exactly reduces to a nonnegative-envelope inequality. Complements candidate positive range t=4 or t>=4.367 ([sharpened path-matrix proof](../problems/equal-sums-multicolor-commonness/im-results/sharpened-positive-agent34.md)); remaining rational intervals (3.95,4), (4,4.367) and exact finite weighted classification unresolved.
 
 - [Paired-equation continuum and multicolor criterion](../problems/equal-sums-multicolor-commonness/im-results/multicolor-continuum-agent34.md): exact equivalence of asymptotic discrete r-commonness and continuum simplex minimization by Fourier positivity and Fatou; every-color commonness iff a global supporting tangent at the uniform weight. A tangent violation forces uncommonness for every sufficiently large r. Reduction only; unequal-pair tangent inequality and Wijaya's broader question unresolved.
 
