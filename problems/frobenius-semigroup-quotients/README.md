@@ -1,6 +1,6 @@
 # Frobenius numbers of two-generator numerical-semigroup quotients
 
-**Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and branch-degree partial bounds; original general closed-form question unresolved.
+**Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and near-linear branch-complexity bounds; original general closed-form question unresolved.
 
 ## Statement and source
 
@@ -24,9 +24,13 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 - The minimal quasi-polynomial period is exactly p for every p>=2. For odd prime p the maximum scan index on residues other than 0 and -1 is exactly (p-1)/2.
 - [Gap-tail reproduction code](im-results/quotient-floor-sum-agent16.py): 82,500 exact floor-sum tests, 28,167 quotient triples, 153,756 exact gap-tail checks; empirical residue statistics through p=100003.
 
+## Branch complexity: new candidate strengthening
+
+[Fractional root moments and near-linear branch complexity](im-results/branch-complexity-agent8.md) prove |B_p|=p^{1-o(1)} uniformly, with explicit lower bound ≫p/(2^omega(p)(log p)^22). For bounded omega(p), the branch density is bounded away from zero, independently of prime-power exponents; conversely it tends to zero exactly when omega(p) tends to infinity, by the upper bound |B_p|≤60p sqrt(product_{odd q|p}(q+1)/(2q)). Positive liminf of the density is equivalent to eventual boundedness of omega(p). The same manuscript improves the uniform mean liminf constant to 2√2/3 by integrating the early-hit estimate. [Exact local histogram checker](sims/branch-moment-histogram-agent8.py) corroborates 188 prime-power/parity cases and reports selected first-hit branch counts. The new bounds are analytic candidate refinements, not independently reviewed yet; the original problem remains open.
+
 ## Remaining obligations
 
-[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, the sharp mean constant, the full \(\sqrt p\)-scale distribution, sharpness of the local-factor branch bound \(p/M(p)\), and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
+[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, the sharp mean constant, the full \(\sqrt p\)-scale distribution, sharp dependence of branch complexity on omega(p) and prime-power limiting densities, and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
 
 [Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
 \[

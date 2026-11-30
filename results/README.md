@@ -318,7 +318,7 @@ See the [candidate catalog](candidate-solutions.md).
 
 ### Frobenius quotient residue scan: uniform composite-modulus mean
 
-See the [partial catalog](partial-results.md).
+Reviewed uniform square-root mean order; new candidate near-linear branch count and exact qualitative branch-density criterion across prime-factor regimes. See the [partial catalog](partial-results.md) and [branch-complexity proof](../problems/frobenius-semigroup-quotients/im-results/branch-complexity-agent8.md). No original-solution count increment.
 
 ### Frobenius quotient residue scan: sharp maximum for every modulus
 
