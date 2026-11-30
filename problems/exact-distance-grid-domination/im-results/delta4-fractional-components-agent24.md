@@ -72,7 +72,7 @@ Let J(z)=U(C) intersect T(z). The ten possibilities P for z (witness of p) and t
 | (-1,3) | (-2,1),(-1,1),(-1,3),(1,1),(1,2),(1,3) | 9 |
 | (0,3) | (-2,1),(-2,2),(-1,1),(0,3),(1,1),(2,1),(2,2),(2,3) | 12 |
 | (1,3) | (-1,1),(-1,2),(-1,3),(1,1),(1,3),(2,1),(3,1),(3,2),(3,3) | 12 |
-| (2,-1) | (0,-2),(0,-1),(0,0),(1,1),(2,-1),(2,1),(3,1) | 9 |
+| (2,-1) | (0,-2),(0,-1),(0,0),(1,1),(2,-1),(2,1),(3,1) | 10 |
 | (2,3) | (0,2),(0,3),(1,1),(2,1),(2,3),(3,1) | 9 |
 
 Thus at least eight distinct points of U(C) are externally covered. A point covered by a>=1 centers of C and at least one external center contributes at least 1/(a+1) *additional* excess to the sum of w over C beyond its internal contribution a-1: explicitly a(1-1/(a+b))-(a-1)=b/(a+b)>=1/(a+1), b>=1. Only two points of U(C) have a=2; all others have a=1. Hence
