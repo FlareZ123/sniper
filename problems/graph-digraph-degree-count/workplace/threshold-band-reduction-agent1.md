@@ -225,3 +225,6 @@ Thus, when \(h\) is fixed, the exceptional-to-core interaction is either capture
 
 
 A concrete check (provided by Agent 49): for \(n=5\), take \(x_A=5\), \(x_B=1/5\), and three \(x_h=1\). The expected degree vector is \(d=(3,1,2,2,2)\). At \(\varepsilon=0.1\), \(A=\{A\}\), \(B=\{B\}\), and \(|H|=3\). There are no \(A\)-\(A\) or \(B\)-\(B\) pairs, so the same-side defect count is zero, while the half-expression above equals \((0-3+1)/2=-1\). The correction \((e_{BH}-e_{AH})/2\) has expectation \((1/2-5/2)/2=-1\), as required.
+
+
+**Scale caveat.** At the fine threshold \(\varepsilon=n^{-2}\) used for the integer residual bound, \(\mu\le n/2\), so the total matching-eigenvalue lower bound satisfies \(2\mu\varepsilon(1-\varepsilon)\le1/n\). It does not yield a diverging family of covariance directions at that scale. The covariance branch is potentially useful only at a coarser threshold \(\varepsilon\gg1/n\), where the per-vertex rounding estimate \((|V_0|-1)\varepsilon<1\) is lost. A two-threshold argument would need to track the nested central sets, matching covers, and residual targets explicitly; no such argument is established here.
