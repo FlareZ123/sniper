@@ -4,6 +4,7 @@
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Sequential diagnosability of Cartesian graph powers](cartesian-sequential-diagnosability/README.md) | Candidate sharp asymptotic solution | Closes the 2005 hypercube order-of-magnitude gap: delta(H)=Theta_Q(N sqrt(log n/n)) in bidirectional PMC model, via fragmentation and thickened maximum cells. Independent review and novelty pending. |
 | [Lexicographic cooling spectrum](cooling-lexicographic-spectrum/README.md) | Candidate complete solution | Bonato et al. (2026), Section 7: exact connected spectrum {2,3}, {3,4,5}, or [n,floor(3n/2)] for n>=4; excludes proposed top except n=3. Sharp compression/reversal and triangle-claw chains. Unrestricted fixed G gives every integer >=n. 995 graph-atlas checks. Review and novelty pending. |
 | [P3652 Lee packing 17 torus](lee-packing-17-torus/README.md) | Candidate complete proof | No; exact maximum 18 |
 | [Cooling spiders](cooling-spiders/README.md) | Significant partial results | Bonato et al. (2026), Section 7: exact time-pivot reduction, uncrossing and FPT in leg count, exp(O(sqrt(N))) algorithm, polynomial for fixed distinct leg lengths; matching equal-even-leg asymptotics. General P vs NP-hard open. |
