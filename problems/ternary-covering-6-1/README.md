@@ -10,6 +10,8 @@
 
 [Rank-two translation exclusion](im-results/rank2-exclusion.md): an exact enumeration of all 20 quotient types proves that a cover invariant under a translation subgroup of dimension at least two has size at least 81 (sharp in that class). Thus a possible 72-word cover has translation stabilizer of dimension at most one. This is a restricted computational theorem pending independent review and novelty assessment, not an improvement in the unrestricted bracket.
 
+[Low-weight rank-one translation exclusion](im-results/rank1-low-weight-exclusion.md): any 72-word cover invariant under a nonzero translation must have a generator of Hamming weight five or six. Weights one and two reduce to known length-five covering; weight three is excluded by empty-layer capacity; weight four reduces to fourteen exact lift instances and all are infeasible. Restricted theorem, pending independent review; unrestricted bounds unchanged.
+
 ## Lower-bound reduction
 [Projection lift and excess-budget cuts](im-results/projection-lift-cuts.md): for M=71 it suffices to examine a five-coordinate multiplicity projection with at most 10 collisions. Valid binary-cube slack cuts and rainbow propagation reject explicit projected configurations that satisfy the standard covering system; an exact 243-fiber mask lift formulation isolates the remaining search. No unrestricted bound improvement yet.
 
