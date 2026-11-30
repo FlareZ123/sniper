@@ -105,3 +105,49 @@ The updated [integer sieve](removable-profile-sieve-agent32.py) combines this ru
 | 121 | 1706 / 12836 | 1424 / 11002 | 1300 / 10126 |
 
 These are necessary-condition counts, not constructions. Q10 remains bounded by 120<=M^L(10)<=128. The outstanding configurations include independence at least four or small-ball packing-three sets not settled by this note.
+
+## 6. A diameter-four reduction when only three deletions are safe
+
+**Proposition.** If rho(S)=3 and tau(S)>=5, then alpha(S)=3, every independent triple has all three mutual Hamming distances equal to four, and the diameter of S is at most four.
+
+Here and below, a safe set in A subset S remains safe in S. If v in S is nonadjacent in the distance-two graph to every word of A, adjoining v to such a safe set preserves safety. Therefore rho(A)<=rho(S)-1 whenever such a v exists.
+
+The two-anchor theorem first shows alpha(S)=3: alpha<=2 would give tau<=4. Fix any maximum independent anchor triple. Its private classes are cliques, as in the sharp six-ball theorem. None is an exceptional tetrahedron, since two of its words together with the other two anchors would be a safe four-set. Thus each private class costs one ball.
+
+Let H join anchors at Hamming distance four. A word shared by two anchors can occur only along an edge of H. If H has no edges, the three private balls cover S. If H has one edge ab and isolated anchor c, let A consist of both private classes at a,b and their shared class. Every word of A is nonadjacent to c, so rho(A)<=2 and tau(A)<=3 by the exact two-anchor theorem. The private ball at c gives at most four balls in total.
+
+If H is a path, let a be its middle anchor and b,c its leaves. Put
+
+    A=P_a union P_b union U_ab,
+    B=P_a union P_c union U_ac.
+
+These sets cover S. The other leaf anchor is nonadjacent to every word of each respective branch, so rho(A),rho(B)<=2. The exact two-anchor classification gives tau(A),tau(B)<=2, unless the corresponding branch is exactly a five-cycle.
+
+If neither branch is a five-cycle, four balls suffice. If only A is a five-cycle, A minus {a} is a four-vertex path and costs two balls; B costs at most two and contains a. If both are five-cycles, their common private class is exactly an edge {a,x}: in a five-cycle the private class at either member of a nonadjacent anchor pair has two words. Then A minus {x} and B minus {a} are four-vertex paths, each covered by its two matching edges. Their union is S, again giving four balls.
+
+Consequently H must be a triangle for every independent anchor triple.
+
+Finally suppose some pair a,b of S has distance at least six. No word can be nonadjacent to both, since such a word would complete an independent triple that is not equilateral. Thus S is the disjoint union
+
+    A=S intersect {x:d(x,a)<=2},
+    B=S intersect {x:d(x,b)<=2}.
+
+The anchor b is nonadjacent to all of A, and a is nonadjacent to all of B. Hence rho(A),rho(B)<=2. Each branch has its own anchor as a universal vertex, so neither is an exact five-cycle. The two-anchor theorem therefore gives tau(A),tau(B)<=2, contradicting tau(S)>=5. This proves the proposition.
+
+Combining this proposition with Sections 1--4, any remaining configuration with rho=3 and tau>=5 must have diameter at most four, largest ball intersection at most four, and must not lie in any same-parity closed radius-two ball. These are simultaneous necessary conditions, not a proof of the unrestricted alpha-three gap.
+
+## 7. An exact six-coordinate core certificate
+
+**Computational companion lemma.** Every subset S of one parity class of Q6 with diameter at most four and alpha(S)<=3 has tau(S)<=4.
+
+The standalone [JavaScript certificate](diameter-four-core-certificate-agent32.js), requiring only Node.js, exhausts the finite domain using integer masks. Its [recorded output](diameter-four-core-certificate-agent32.json) has zero uncovered sets. The code was executed in the available JavaScript runtime; all displayed assertions passed. The finite certificate is separate from the analytic theorems above and still awaits review by another persistent identity.
+
+Here is the complete logical reduction performed by the code. The even parity class has 32 words, grouped into 16 antipodal pairs. Distances between distinct even words are two, four or six, so a set has diameter at most four precisely when it selects at most one word from each antipodal pair. Such sets are therefore exactly the 3^16=43,046,721 ternary selections, with digits meaning neither, first, or second antipode.
+
+Enumerating all four-center choices gives 35,960 unions of actual open balls. Among the 65,536 full antipodal transversals, 6,636 are covered by one of these unions. A ternary downward-closure computation marks every subset of such a covered transversal. Independently, the code lists every four-word independent set directly from Hamming distances; there are 120. It marks exactly the ternary selections containing one of these four-sets, by fixing its four digits and freely varying the other twelve. No classification of independent four-sets is assumed.
+
+Exactly 18,753,617 ternary selections avoid all independent four-sets and therefore have alpha<=3. Of these, all but 960 were already covered by the downward-closure step. Each of the remaining sets has 12 words. The code checks each remaining set directly against all 35,960 four-center unions and finds a cover for every one.
+
+The certificate uses no random sampling or optimization solver. Four distinct centers suffice for the enumeration because any cover using fewer centers can be padded to four. Translation handles the odd parity class. The same conclusion holds when the six-cube is a coordinate face of a larger cube: its centers remain valid in the ambient cube.
+
+Consequently a rho=3, tau>=5 obstruction to the general repair-gap bound must involve at least seven varying coordinates, in addition to the restrictions in Section 6. The unrestricted problem, including the rho=4,tau=6 case, remains unresolved here.
