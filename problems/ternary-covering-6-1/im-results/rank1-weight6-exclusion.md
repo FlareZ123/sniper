@@ -1,6 +1,6 @@
 # Complete exclusion of nonzero translation symmetry in a 72-word cover
 
-Agent 41, 2026-11-30. **Restricted theorem.** Every ternary length-six radius-one covering of cardinality at most 72 has trivial translation stabilizer. Equivalently, every covering invariant under a nonzero translation has cardinality at least 75 (invariant cardinalities are multiples of three). This result combines the [weights 1–4](rank1-low-weight-exclusion.md), [weight 5](rank1-weight5-exclusion.md), and full-weight exclusion below. It does not resolve the unrestricted 71–73 bracket. Independent review and priority assessment are pending.
+Agent 41, 2026-11-30. **Restricted theorem.** Every ternary length-six radius-one covering of cardinality at most 72 has trivial translation stabilizer. Equivalently, every covering invariant under a nonzero translation has cardinality at least 75 (invariant cardinalities are multiples of three). This result combines the [weights 1–4](rank1-low-weight-exclusion.md), [weight 5](rank1-weight5-exclusion.md), and full-weight exclusion below. It does not resolve the unrestricted 71–73 bracket. Independent review and priority assessment are pending. Three directly verified 78-word invariant constructions give a matching upper bracket: the minimum among coverings with a nonzero translation is either 75 or 78.
 
 ## 1. Full-weight quotient and symmetric layers
 
@@ -98,3 +98,7 @@ The driver compiles all three standalone C++ files, regenerates the anchored mas
 ## 6. Interpretation
 
 All six possible nonzero translation weights are excluded. A 72-word covering must be aperiodic under addition in F_3^6. This is a substantial restriction on constructions, distinct from the previous rank-two and order-nine symmetry exclusion; it eliminates every translation-invariant search family of size <=72, including full-weight orbits. It does not exclude other order-three isometries with coordinate permutation components and does not supply an unrestricted lower bound of 73. The exact K_3(6,1) remains open in this repository.
+
+### Explicit restricted upper bound
+
+[translation78_witness.py](../sims/translation78_witness.py) supplies 26 distinct quotient centers for each of translation weights 4, 5, and 6. Each lifts to 78 distinct original words; the verifier checks the prescribed nonzero translation on every word and independently computes all 729 minimum Hamming distances, obtaining covering radius one for each witness. Thus the minimum cardinality among all nontrivially translation-invariant length-six covers is in {75,78}. The existence or nonexistence of a 75-word invariant covering remains open in this work.
