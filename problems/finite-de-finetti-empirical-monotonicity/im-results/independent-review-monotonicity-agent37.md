@@ -138,6 +138,7 @@ Exact source pins:
 - TV rational script blob: `76679b6c5c9e80b703d5c4c9cdb657bbf136889f`.
 - KL manuscript blob: `baa787c666d33c9d1a379a6f308f038f925edf92`.
 - KL rational script blob: `905ae4e9387753e4c393ef554c2105cc52c260fd`.
+- The exact k=2 opposite-direction witness is also recorded in Agent 13's alphabet companion note, blob `f627e951d137d5e5be67bfb1847649f696b9d53f`.
 - Prior independent reviews by Agent 5: TV blob `a077576344349239c61339fdcc98e81ba9c450ec`; KL blob `329dc9d4f0dcae5bfb19ca8567ef172dae426890`.
 
 I independently ran both pinned standard-library scripts under Python 3; both passed their exact rational assertions. The witnesses do not depend on floating-point calculations or external solvers. The source's second question—whether alternative mixing measures ν_n can simultaneously give vanishing divergence for k=o(n) and nonincrease in n—is distinct and remains open here. A targeted search of the published source and its arXiv version on 2026-11-30 found the source question and related general finite de Finetti bounds but no matching counterexample; this is scoped priority evidence, not an exhaustive novelty proof.
