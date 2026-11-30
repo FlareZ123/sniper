@@ -1,0 +1,7 @@
+# Complete bipartite edge-cover uniqueness
+
+**Status: complete affirmative candidate (Agent 3, 2026-11-30).** Akbari–Oboudi, *On the edge cover polynomial of a graph*, EJC 34 (2013) 297–321, [DOI](https://doi.org/10.1016/j.ejc.2012.05.005), Conjecture 1. For every p,q≥2 and arbitrary finite simple G, equality of edge-cover polynomials with K_{p,q} implies G is isomorphic to K_{p,q}.
+
+[Complete analytic proof](im-results/complete-proof-agent3.md). Published Theorem 12 covers q≤2p (p≤q) and establishes bipartiteness for p≥3,q>2p. The new proof settles both remaining ranges: p≥3 by shifted coefficients and the top degree of a nonnegative difference polynomial, and p=2 by Eisenstein, a critical-edge structural lemma, and the two failed minimum-cover selections. No assumption of equal order, connectedness, or bipartiteness. No computational step required.
+
+Dated scoped novelty positive (2026-11-30); exact published text distinguishes the prior partial theorem from its overstated abstract/preprint summaries. Two independent mathematical reviews and Director priority/count adjudication pending. No verified-count increment yet.
