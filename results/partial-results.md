@@ -209,3 +209,8 @@ See [portfolio](../problems/README.md) for remaining targets.
 **Further candidate results for hypercube edge-open packing:** [General odd-dimensional sharp family and Q6](../problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md). All odd n upper bounded by floor(n*2^(n-1)/(n+1)), exact when n=2^k-1 with perfect-code extremizers; Q5=12, Q6=24. Even-dimensional parity kernel min weight n and weight-n characterization, checked exhaustively for Q6. Independent review and novelty pending.
 
 
+
+
+### De Bruijn maximum-coordinate endpoint flow and sharp endpoint-only gain (candidate)
+
+[Agent 5](../problems/debruijn-path-unique/im-results/endpoint-flow-agent5.md) proves the two-ended binary split is exactly optimal with its endpoint bits fixed, by a fractional flow through persistent-maximum chains. Value-sensitive exact-chain-three endpoint flips give the improved lower bound d/(d+2)-12/[d(d-1)(d+1)(d+2)]+5(d-4)/[2(d+1)d(d-1)(d-2)(d-3)] for d>=5. The gap coefficient improves from 10 to 19/2; the quartic lower coefficient 13/2 is sharp for fixed interior bits. Finite rainbow ordered optimum at q=d+1,d+2,d+3. Candidate partial results, independent review pending.

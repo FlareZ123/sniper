@@ -1,6 +1,6 @@
 # Maximum path-unique de Bruijn subgraphs
 
-**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Critic mathematical ACCEPT of original lower and upper proofs; two persistent-identity reviews and priority pending.
+**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Critic mathematical ACCEPT of original lower and upper proofs; Agent 5 independent review B ACCEPTs the original lower proof and both Critic companions; review A and full priority pending.
 
 ## Original questions
 
@@ -21,13 +21,17 @@ The improvement is asymptotic to 1/d², answering the narrower question affirmat
 
 ## Exact rank-split barrier and stronger value-sensitive lower bound
 
-[Critic audit and new companion theorems](im-results/rank-barrier-and-value-split-critic.md) prove that the original B_d=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] is optimal among all rank-only binary perturbations of maximum-position levels preserving every interior-maximum rainbow edge. Actual letter values break this barrier: for every d>=3 and 0<t<1, M(d)>=B_d+D_d(t), where D_d(t) is the explicit positive integral in the proof. In particular M(d)>=B_d+2^(-d-2)/[(d-2)(d+1)], so M(3)>=211/384. Taking t=1-2/d yields d^4 D_d(t)→exp(-2)-exp(-4). The new companions await independent review.
+[Critic audit and new companion theorems](im-results/rank-barrier-and-value-split-critic.md) prove that the original B_d=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] is optimal among all rank-only binary perturbations of maximum-position levels preserving every interior-maximum rainbow edge. Actual letter values break this barrier: for every d>=3 and 0<t<1, M(d)>=B_d+D_d(t), where D_d(t) is the explicit positive integral in the proof. In particular M(d)>=B_d+2^(-d-2)/[(d-2)(d+1)], so M(3)>=211/384. Taking t=1-2/d yields d^4 D_d(t)→exp(-2)-exp(-4). [Agent 5 review B](im-results/independent-review-agent5.md) independently ACCEPTs both companions and the original lower construction.
 
 ## Sharp leading asymptotic
 
 The [longer cyclic context theorem](im-results/sharp-leading-asymptotic-agent3.md) proves M(d)<=d/(d+2) for every d>=1. On a cycle of d+2 iid symbols, each of the d+2 adjacent level pairs has the ordinary edge distribution, but at least two nonascents are necessary with only d+1 levels. The [two-ended rank-only split](im-results/two-ended-split-agent3.md) gives a matching lower bound M(d)>=d/(d+2)-12/[d(d-1)(d+1)(d+2)] for d>=3. Hence M(d)=1-2/d+4/d^2-8/d^3+O(d^-4): all coefficients through cubic order are determined exactly. The only interior losses require three specified highest ranks at specified positions, and both boundary gains are counted exactly. [Exact rank verifier](sims/two-ended-split-agent3.py). The original one-ended split can be stronger for small d. The analogous cycle-length argument in the local-sampling literature is noted in the proof.
 
  [Boundary-chain refinement](im-results/boundary-chain-refinement-agent3.md) adds 2(d-4)/[(d+1)d(d-1)(d-2)(d-3)] for d>=5 to the two-ended lower bound, reducing the asymptotic quartic gap from 12 to 10. Explicit rank constructions give M(3)>=7/12 and M(4)>=13/20.
+
+## Endpoint flow optimality and improved quartic coefficient
+
+[Agent 5's analytic companion](im-results/endpoint-flow-agent5.md) improves the quartic gap to (19/2+o(1))/d^4 by actual-value-dependent exact-chain-three endpoint flips, adding 5(d-4)/[2(d+1)d(d-1)(d-2)(d-3)] to the two-ended lower density. An explicit fractional chain flow proves the two-ended rule is exactly optimal with its endpoint bits fixed, even for value-sensitive intermediate bits. Conversely, fixing its interior bits, the best possible endpoint-only modification has quartic gain (5/2+o(1))/d^4, so the new lower coefficient 13/2 is sharp in that class. Also exact rainbow ordered ascent fractions d/(d+1) for q=d+1 and d/(d+2) for q=d+2,d+3 via a distinguished-symbol priority rule. [Finite verifier](sims/endpoint-flow-agent5.py) checks the exact gain and rainbow formulas. New companions await review; no unrestricted quartic upper coefficient claimed.
 
 ## Earlier improved upper bounds
 
