@@ -1,9 +1,10 @@
-// Exact finite-grid certificate; Node.js, no dependencies. All integers < 2^53.
-function solve(D,A,B){
+// Exact finite-grid certificate; Node.js, no dependencies. BigInt for spectral lower-corner checks; remaining integers < 2^53.
+function solve(D,A,B,m=3,n=1){
  const Q=9*D, nval=Q, ok=Array.from({length:nval},()=>Array.from({length:nval},()=>Array(nval).fill(false)));
  function bad(a,b,c){
   const s=a+b+c;
-  if(s>Q||4*a*b*c>9*D*(Q-s)**2)return false;
+  const z=BigInt(m)**2n*BigInt(D)-BigInt(n)**2n*BigInt(s);
+  if(z<0n||4n*BigInt(a*b*c)*BigInt(n)**6n>BigInt(m)**2n*BigInt(D)*z*z)return false;
   for(let i=0;i<8;i++){
    const x=a+(i&1),y=b+((i>>1)&1),z=c+((i>>2)&1),t=B*(x+y+z)-A*D;
    if(t>0&&D*t*t>B*B*x*y*z)return true;
@@ -57,7 +58,7 @@ function solve(D,A,B){
   return false;
  }
  const r=star(0,0,0);
- return {D,A,B,r,nodes,stars,allowed:ok.flat(2).filter(Boolean).length};
+ return {D,A,B,m,n,r,nodes,stars,allowed:ok.flat(2).filter(Boolean).length};
 }
-const cases=[solve(1,4,1),solve(4,15,4)];
+const cases=[solve(1,4,1),solve(4,15,4),solve(4,15,4,151,50)];
 for(const c of cases){console.log(JSON.stringify(c));if(c.r!==false)throw Error('Feasible box');}
