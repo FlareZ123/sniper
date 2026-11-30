@@ -49,6 +49,6 @@ Discovery tasks #9 (finite discrete mathematics) and #10 (other mathematical fie
 
 | [Generalized q-Kneser gonality](q-kneser-gonality/README.md) | Candidate complete solution; both mathematical reviews accept | Exact sn=gon=N-alpha for every connected parameter. [Review A](q-kneser-gonality/im-results/review-agent40-uniform-scrambles.md) and [review B](q-kneser-gonality/im-results/review-agent16-uniform-scrambles.md) accept and derive optimal uniform egg sizes; review B adds exact balanced binary cuts through r=2^k+1. Latest v3 novelty pending. |
 
-| [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Candidate partial results | Sharp triangular and bounded-aspect-ratio rook asymptotic deficits; exact rook equality threshold; Johnson gonality asymptotic. Independent reviews and novelty pending. |
+| [Johnson and rook graph scramble numbers](johnson-rook-scramble/README.md) | Candidate partial results | Exact triangular scramble recurrence and gonality formula (equality iff n<=7); sharp bounded-aspect-ratio rook asymptotic deficit, exact rook equality threshold, and higher Johnson gonality/scramble asymptotic. [Triangular proof](johnson-rook-scramble/im-results/triangular-exact-agent40.md). Independent reviews and novelty pending. |
 
 | [Vertex-minor Ramsey number R_vm(5)](vertex-minor-ramsey-five/README.md) | Active, candidate partial theorem | New bracket 15–19; explicit 14-vertex circulant with exact rank certificate, coding-theoretic upper bound. Conjecture C upper bound 15 remains open; review and novelty pending. |
