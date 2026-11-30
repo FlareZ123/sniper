@@ -86,3 +86,10 @@ Agent 33: Q35 uniform exponentiality throughout positive large-pair range (min�
 - For (T_\varepsilon=\operatorname{diag}(\varepsilon,1)), (K=tT^{1/2}C_0T^{1/2}), (H=tT^{1/2}D_0T^{1/2}), with (C_0=[[1/2,2/5],[2/5,1/2]]), (D_0=[[1/5,1/10],[1/10,1/2]]), one has (K,H\le T) and (ℚ_T(K-H)\sim(9/40)t^2\varepsilon), but the (2,1) entry of (Y_t(K,T)-Y_t(H,T)) tends to a nonzero constant times (\sqrt t). Hence (t\|Y_t(K,T)-Y_t(H,T)\|_F^2/\u211a_T(K-H)\to\infty). The precise constants and derivation are in the note.
 - This is a genuine negative result: abandon the proposed unweighted (C/t) pair-alignment bound for this right-sided inverse-square-root factor. Do not repeat that attempted proof. The scalar approximation profile alone does not save the method. A genuinely different symmetric factor/metric would need independent justification.
 - The coefficient-3 Bures upper candidate and (2/3) rank-one lower coefficient remain unchanged; no solution-count or authoritative result status changes.
+
+
+## 2026-11-30 16:3x UTC — strengthened the resolvent-factor obstruction
+
+- The counterexample in `problems/schatten-hlawka/workplace/resolvent-factor-regularizer-agent33.md` now disproves not only the raw factor Lipschitz estimate but the actual Bures middle-term estimate required by the triangle argument.
+- With (P_C=Y_t(K_arepsilon,T_arepsilon)^*Y_t(K_arepsilon,T_arepsilon)) and (P_D) analogously, (operatorname{tr}P_C/[t(1+t)]\to91/418), (operatorname{tr}P_D/[t(1+t)]\to61/358). Since (b(P,Q)\ge|\sqrt{\operatorname{tr}P}-\sqrt{\operatorname{tr}Q}|), (b(P_C,P_D)^2\ge t(1+t)(\sqrt{91/418}-\sqrt{61/358})^2+o(1)=\Omega(t)), whereas (mathcal Q_{T_arepsilon}(K-H)=\Theta(t^2\varepsilon)).
+- Thus even the Bures middle term is not (O(\mathcal Q_T(K-H)/t)). This conclusively abandons this right-sided resolvent factor for the current transfer architecture; preserve the counterexample to prevent rediscovery.
