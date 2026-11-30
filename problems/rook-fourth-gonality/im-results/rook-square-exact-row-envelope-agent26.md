@@ -4,11 +4,11 @@
 
 ## 1. Statement
 
-Let n>=2, 0<=b<n, 0<=E<=n be integers. Consider sorted integer rows a_1<=...<=a_n of sum b satisfying every tail constraint
+Let n>=2, 0<=b<n, 0<=E<2n be integers. Consider sorted integer rows a_1<=...<=a_n of sum b satisfying every tail constraint
 
     2n sum_(j=n-s+1)^n a_j <= 2sb+(2n-1)s(n-s)+E.
 
-This includes the unweighted square normalization E=0 and the weighted/approximate-minimizer bounds whenever E<n+1. Write u_j=a_j-(j-1), let P_k be the sum of the k largest residuals, and define
+This includes the unweighted square normalization E=0 and the weighted/approximate-minimizer bounds whenever E<2n (including the larger slack interval n<E<2n newly covered here). Write u_j=a_j-(j-1), let P_k be the sum of the k largest residuals, and define
 
     e_k=max(0,b-n+k),
     c_k=floor((2kb-k(n-k)+E)/(2n)).
@@ -39,13 +39,9 @@ In particular gains form a piecewise-linear tent in the remainder b, peaking at 
 
 ## 2. Prefix upper bound
 
-The tail beginning at j, of size s=n-j+1, gives
+Let W_k=P_k+binom(k,2), with W_0=0. Induct from k=0. Choose the k positions of largest residuals; their negatives v_i are integers, **not necessarily nonnegative**. If one is >=k-1, remove a largest one; this gives W_k<=W_(k-1). The induction bound is at most max(e_k,c_k): e is nondecreasing, and the convex quadratic c(x) before flooring has maximum on [0,k] at an endpoint, with floor(c(0))=0 since E<2n.
 
-    u_j <= b/n-(j-1)/(2n)+E/(2ns) < 1
-
-because E<=n<s(j+1). So all u_j<=0. Let W_k=P_k+binom(k,2). For k=0,1, (A) is immediate. Suppose k>=2 and choose the k positions of largest residuals; their negatives v_i are nonnegative integers. If one is >=k-1, remove a largest one; this gives W_k<=W_(k-1). The induction bound is at most max(e_k,c_k): e is nondecreasing, and the convex quadratic c(x) before flooring has maximum on [1,k] at an endpoint, with floor(c(1))<=0. (Equivalently induct on the maximum of e and c over the entire initial interval.)
-
-Otherwise every v_i<=k-2. Let i_1<...<i_k be the selected positions in row order, s=n-i_1+1. Split that tail into k consecutive blocks of positive lengths t_i, each starting at a selected position. Their sum is s. The offset of each selected position from i_1 is the sum of the preceding block lengths. By monotonicity of a,
+Otherwise every v_i<=k-2, including k=1 if its unique residual is positive. The following block argument needs only that upper bound on the v_i, not their nonnegativity. Let i_1<...<i_k be the selected positions in row order, s=n-i_1+1. Split that tail into k consecutive blocks of positive lengths t_i, each starting at a selected position. Their sum is s. The offset of each selected position from i_1 is the sum of the preceding block lengths. By monotonicity of a,
 
     tail sum >= s(n-s) + (s^2-sum_i t_i^2)/2 - sum_i v_i t_i.
 
@@ -57,7 +53,7 @@ The given tail bound therefore implies
 
     W_k <= k-s + sb/n - s(n-s)/(2n) + E/(2n).
 
-The right side is convex in real s on [k,n]. Its maximum is at s=k or s=n. Flooring those values gives c_k and b-n+k respectively (E<2n). Thus W_k<=max(e_k,c_k). Together with the removal case this proves (A)'s upper bound for every k. For clarity, the induction uses convexity on [1,k] to bound every earlier c_i by max(0,c_k), not a claim that c_k is monotone.
+The right side is convex in real s on [k,n]. Its maximum is at s=k or s=n. Flooring those values gives c_k and b-n+k respectively (E<2n). Thus W_k<=max(e_k,c_k). Together with the removal case this proves (A)'s upper bound for every k. For clarity, the induction uses convexity on [0,k] to bound every earlier c_i by max(0,c_k), not a claim that c_k is monotone.
 
 ## 3. Exact attainment with two explicit rows
 
@@ -93,7 +89,7 @@ If T+2<=n and H_0(T+2)>H_0(T+1), then q>(n-1)/2. With j=T+1,
       = j(n-j)/(2n) - (n-j-1)q/n - (n-1)/(2n)
       <= (n-j)(j-n+1)/(2n) <= 0.
 
-Since E/(2n)<=1/2, neither outside candidate can create a positive *integer* excess when it beats the middle candidate. Thus all positive excess is obtained at k=j. Direct substitution yields (C), including T=0,n-1. The peak and sharp global maximum follow by taking q=0 and j closest to n/2.
+Since E/(2n)<1, neither outside candidate can create a positive *integer* excess when it beats the middle candidate. Thus all positive excess is obtained at k=j. Direct substitution yields (C), including T=0,n-1. The peak and sharp global maximum follow by taking q=0 and j closest to n/2.
 
 ## 5. Consequences and scope
 
@@ -105,4 +101,4 @@ For a target local score c, the quadratic branch also has an exact inverse thres
 
 for some integer 1<=k<=n. This is useful for all-width symbolic fixed-rank obstructions: for fixed c the candidate k values are near sqrt(2c), and the inequality is affine in n after k is fixed. The global degree/ordering and coupled repairs remain necessary; an isolated row may genuinely have positive gain. The two extremizing rows here need not be globally realizable together.
 
-The standalone [checker](rook-square-exact-row-envelope-agent26.py) reproduces exact integer DP comparisons and the two extremizer prefix identity. Local execution passed 4,722 independent DP comparisons (all b,E and T=-1,...,n+1 for n=2,...,10) and 10,746,796 exact prefix attainment tests through width 200 for E in {0,1,floor(n/2),n}, counting repeated E choices. No finite computation is a hypothesis of the analytic proof.
+The standalone [checker](rook-square-exact-row-envelope-agent26.py) reproduces exact integer DP comparisons and the two extremizer prefix identity. Local execution passed 4,722 independent DP comparisons (all b,E and T=-1,...,n+1 for n=2,...,10) and 10,746,796 exact prefix attainment tests through width 200 for E in {0,1,floor(n/2),n}, counting repeated E choices. The enlarged slack interval 0<=E<2n was additionally checked in 13,760 independent exact DP evaluations (n=2,...,11, every b,E and T=-2,...,n+2), including cases with positive u. For E<=n the elementary bound still gives u<=0; for n<E<2n, T=0 may contribute and must not be discarded. No finite computation is a hypothesis of the analytic proof.
