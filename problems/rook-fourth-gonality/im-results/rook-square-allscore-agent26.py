@@ -13,7 +13,7 @@ NEG=-10**6;INF=10**6
 def bal(w):
  T,b=divmod(w,n);T+=1
  return sum(max(0,T-i+(i>=n-b)) for i in range(n))
-@lru_cache(None)
+@lru_cache(131072)
 def U(w,E=E0):
  assert E>=0
  T,b=divmod(w,n);T+=1; q=max(0,min(n,(n*T+b)//(n-1)))
@@ -84,7 +84,7 @@ def quick(y,k,s,slack,l):
  return max(0,k-I)
 # Pair DP bad[(y,threshold,s,slack)] indexed by global loss.
 bad={}
-@lru_cache(None)
+@lru_cache(32768)
 def values(x,l,y,m):
  D=donor(x,l);vals=[]
  for k,s,t,ok in D.options:
@@ -95,7 +95,7 @@ def values(x,l,y,m):
    if key in bad and not bad[key][m]:g=max(g,k-threshold+1)
   vals.append(g)
  return tuple(vals)
-@lru_cache(None)
+@lru_cache(32768)
 def gain(x,l,y,m):
  if x not in A or l>=A[x]:return 0,0
  D=donor(x,l);v=values(x,l,y,m)
@@ -192,14 +192,14 @@ def negorders(p,neg):
    if c[x] and x>=prev-n:
     c[x]-=1;yield from go(x,r-1,q+(x,));c[x]+=1
  yield from go(p[-1],len(neg),())
-@lru_cache(None)
+@lru_cache(32768)
 def fire_ub(p,i,s,E):
  ds=[x+n*j+s-(n*s if i==j else 0) for j,x in enumerate(p)]
  while max(ds)-min(ds)>n*n:
   j=ds.index(min(ds));ds=[x-n+(n*n if k==j else 0) for k,x in enumerate(ds)]
  ds.sort();w=[x-n*j for j,x in enumerate(ds)];assert max(w)<=sum(ds)//n
  return sum(U(x,E) for x in w)
-@lru_cache(None)
+@lru_cache(8192)
 def firevals(d,p,r,i,l):
  w=p[i];D=donor(w,l);pos=(i-r)%n;delta_num=n*(w+n*pos)-d;v=[]
  for k,s,t,ok in D.options:
@@ -237,6 +237,9 @@ def main():
  Q=pair_queries(fails);fill_bad(Q,maxe-1)
  fails=refine(fails);print('exact pair fails',len(fails),sum(map(len,fails.values())),flush=True)
  pickle.dump((dict(multisets),dict(fails),bad,maxe),open(outbase+'.pair.pkl','wb'))
+ keys={(tuple(sorted(p,reverse=True)),e) for p,e in fails}
+ multisets={key:multisets[key] for key in keys}
+ del orders
  remain=[];cases=0
  for (p,e),losses in fails.items():
   a=tuple(sorted(p,reverse=True))
