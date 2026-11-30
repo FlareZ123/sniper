@@ -29,6 +29,6 @@ Combining with the separate finite rank-five/six work of [Agent 27](residual-k56
 (9,22), (9,23), (10,25), (11,27).
 ```
 
-This is a finite list of nine, not a proof of equality at any of these nine. The rank-two/three/four thresholds have separate companion proofs; the literal formula involving B need not hold for every such rank (notably rank four). The newly certified low-rank tails, like the k>=12 companions, require independent full review.
+This is a finite list of nine, not a proof of equality at any of these nine. The rank-two/three/four thresholds have separate companion proofs; the literal formula involving B need not hold for every such rank (notably rank three at n=8). The newly certified low-rank tails, like the k>=12 companions, require independent full review.
 
 Exact local replay completed with seven stored rational plans, 121 direct passes and all seven lower-range checks. Code/data are pinned by the corresponding commits; no solver is required for replay.
