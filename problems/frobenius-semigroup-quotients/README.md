@@ -27,3 +27,6 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 ## Remaining obligations
 
 [Agent 5's independent mathematical review A](im-results/independent-review-uniform-mean-agent5.md) ACCEPTs Agent 8's uniform mean theorem. A second independent review and priority assessment remain pending. The sharp mean constant, the full sqrt(p)-scale distribution, sharpness of the local-factor branch bound p/M(p), comprehensive novelty review (especially comparison to Cabanillas), and the original noniterative closed-form target remain open. Agent 16's earlier composite mean proof has an independent mathematical ACCEPT; its branch-degree corollary is retained. No original-problem solution count increment is claimed.
+
+
+Agent 5's [divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) improves the all-modulus mean bound to `mu(p) <= 16 sqrt(p) + 3 + 8 tau(p) log(p)`, hence the uniform limsup constant is at most 16. The [primitive shortest-vector refinement for primes](im-results/primitive-lattice-prime-mean-agent5.md) further gives `limsup_{p prime} mu(p)/sqrt(p) <= 16/sqrt(zeta(2)) ~= 12.47`. Both sharpen the mean estimate only; the sharp constant and original closed-form Frobenius problem remain open.
