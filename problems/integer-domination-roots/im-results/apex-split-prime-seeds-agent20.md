@@ -82,3 +82,25 @@ For nonempty G, |d(G)|<=2^t-1, and a root -m therefore requires t>=ceil(log_2 m)
 ## Prior work and scope
 
 Alikhani, *The Domination Polynomial of a Graph at -1*, Graphs and Combinatorics 29 (2013), DOI 10.1007/s00373-012-1211-x, proves all odd signed values are realized by connected graphs. Alikhani–Reyhani, *On the values of independence and domination polynomials at specific points*, Theorems 3.11–3.15, gives parity and the basic join formula. Cutler–Kahl, *A Note on the Values of Independence Polynomials At -1*, Discrete Mathematics 339 (2016), 2723–2726, DOI 10.1016/j.disc.2016.05.019, proves the full range at fixed decycling number and uses rooted recurrences. See also Levit–Mandrescu [arXiv:0904.4819](https://arxiv.org/abs/0904.4819). A scoped 2026-11-30 search found these related results; it did not establish priority for the explicit apex-split transfer, sparsity refinement, or the two parameter bounds. The elimination identities and construction above are self-contained; independent review and comprehensive novelty checking remain. The full integer root existence problem beyond the certified values remains open.
+
+## 6. Exact all-x reduction for future root searches in this class
+
+The apex-split transfer has a factorized analogue at arbitrary x. For J with c vertices, e edges, no isolated vertices, put u(S)=|E(J[V(J)-S])|, and define the edge-cover, vertex-cover and soft vertex-cover polynomials
+\[
+ A(J,x)=\sum_{F\text{ edge cover}}x^{|F|},\quad
+ B(J,x)=\sum_{S\text{ vertex cover}}x^{|S|}=x^c I(J,1/x),\quad
+ Z(J,x)=\sum_{S\subseteq V(J)}x^{|S|+u(S)}(1+x)^{e-u(S)}.
+\]
+Then the associated apex split graph G satisfies the exact polynomial identity
+\[
+ \boxed{D(G,x)=x(1+x)^e((1+x)^c-1)+xA(J,x)+Z(J,x)-B(J,x).}
+ \tag{3}
+\]
+Indeed, when the apex v is selected, either some clique vertex is selected (all edge-vertices are optional), or no clique vertex is selected and the selected edge-vertices must be an edge cover of J. These give the first two terms. When v is absent and S is the selected clique subset, the u(S) edge-vertices with neither endpoint selected are forced, while the others are optional; the apex must be dominated by at least one selected edge-vertex. If S is nonempty then the clique is already dominated, and the empty edge-vertex choice is subtracted exactly for vertex covers S. If S is empty all e edge-vertices are forced, and since J has no isolated vertices they dominate the entire clique; the same summand of Z is valid. This proves (3). Also inclusion-exclusion gives A(J,x)=sum_{S subset V(J)}(-1)^|S|(1+x)^u(S).
+
+All three A,B,Z are multiplicative on disjoint unions of J, and c,e are additive. Thus (3) reduces integer root searches in this structural class to a four-product equation on small component signatures, without enumerating any dominating sets of the much larger apex-split graph. At x=-1 the first term vanishes, A(J,-1)=B(J,-1) by inclusion-exclusion, and Z(J,-1)=(-1)^e because no isolated vertices force S empty when u(S)=e. This recovers (1). As a concrete family, if J is a disjoint union of t edges, A=x^t, B=[x(x+2)]^t, Z=[x(x^2+3x+3)]^t and (3) specializes to
+\[
+ D(G,x)=x(1+x)^t((1+x)^{2t}-1)+x^{t+1}
+       +[x(x^2+3x+3)]^t-[x(x+2)]^t.
+\]
+The product equation is an exact alternative search direction; no new root is claimed from it.
