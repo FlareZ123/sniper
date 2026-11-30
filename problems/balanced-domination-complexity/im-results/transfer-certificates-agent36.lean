@@ -29,13 +29,17 @@ theorem six_edge_path_extend
 
 def trit (i : Fin 3) : Int := (i.val : Int) - 1
 
+local instance fin3ForallDecidable (P : Fin 3 → Prop) [DecidablePred P] :
+    Decidable (∀ i, P i) :=
+  decidable_of_iff (P 0 ∧ P 1 ∧ P 2)
+    (Fin.forall_fin_succ.trans (and_congr_right fun _ => Fin.forall_fin_two)).symm
+
 theorem cubic_port_finite_certificate :
     ∀ a b c d e f g h : Fin 3,
       (-491 * trit a + 613 * trit b - 103 * trit c -
         135 * trit d - 299 * trit e + 221 * trit f -
         11 * trit g + 205 * trit h) % 976 = 0 →
       a = b ∧ a = c ∧ a = d ∧ a = e ∧ a = f ∧ a = g ∧ a = h := by
-  simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
   decide
 
 theorem ternary_is_trit (x : Int) (hx : Ternary x) :
