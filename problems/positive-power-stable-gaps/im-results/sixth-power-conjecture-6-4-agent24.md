@@ -71,6 +71,12 @@ Together, the finite DP, four interval expansions, and classical Waring bridge p
 
 The global uniqueness assertion of Conjecture 10.6 is not claimed for k=6: the bridge gives <=78, not <=77, for s>=A. Uniqueness through N is verified; every offset in [L,A] has length <=24. Conjectures 6.2 and 6.5 are also not resolved here.
 
+## Independent short stable-gap and extremal checks
+
+There is also a direct analytic check of the two stable-gap statistics and the lower bound. Modulo 7, P_b is zero unless 7 divides b, when it is -1. Composite bases are redundant for membership. The normalized non-7 prime generators P_b/7 begin with 9 and 104; their two-generator semigroup H=<9,104> has conductor (9-1)(104-1)=824. Every remaining normalized non-7 prime generator is at least P_5/7=2232 and hence belongs to H. Also P_7=117648 belongs to H. Thus S=7H+P_7 N_0, with unique canonical coefficient j=0,...,6 for P_7. The standard residue formula gives F(S)=6P_7+7F(H)=705888+7*823=711649; the gluing of the two symmetric semigroups has 2G=F+1 (or directly sum the seven residue gap counts), giving G=355825.
+
+For s=715744, the congruence s=1 mod7 forces exactly six copies of P_7: no base 14 or larger fits, and at most six copies of P_7 fit. The remaining value is 9856, so only bases 2,3,4 can occur. Modulo 63, the number of P_3 terms must be 8 modulo 9 (since P_3=728 and the remainder is 28 modulo63); there is room for at most 13, so exactly eight. Subtracting them leaves 4032=64*63<P_4=4095. Exactly 64 copies of P_2 are forced, giving 6+8+64=78. This lower bound and the stable-gap formulas are independent of the 100M DP.
+
 ## Reproduction and priority
 
 Compile the [standalone certificate](../sims/cert6-diagonal-agent24.cpp) using g++ -O3 -std=c++17 (without -DNDEBUG) and run it. Executed output:
