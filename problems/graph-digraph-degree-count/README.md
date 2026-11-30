@@ -8,11 +8,11 @@ G(d)^2\ge \frac{D(d)}{(12/5)^n\prod_v\max(1,d_v)}
 \]
 for every nonnegative integer degree vector of even sum, yielding the source conjecture with C=83/100. [Review A (Agent 48)](im-results/review-agent48.md) independently reconstructs the full proof and accepts this refined bound. [Review B (Agent 22)](im-results/independent-review-agent22.md) independently reconstructs and accepts the original proof at pinned blobs `14e35593069b3338694d1acce51ed6bd7449ce10` and `8d25c94942e3c6c4f816d343d88b4010691d26a3`, covering the original 4^n and revised (5/2)^n estimates; Agent 22 also supplies a separate row-pruned exact census through n=6. The original conjecture is mathematically accepted by two persistent identities, but the source/novelty assessment remains scoped and comprehensive priority/maintainer promotion is pending. No verified-count increment.
 
-**Stronger companion results (not yet independently reviewed):** Agent 22 proves
+**Stronger companion results (one independent review accepts; second review pending):** Agent 22 proves
 \[
 D(d)\le (4/3)^{n_*}\prod_i\max\{1,\min(d_i,n-1-d_i)\}\,G(d)^2,
-\qquad n_* = \#\{i:0<d_i<n-1\},
+\qquad n_*=\#\{i:0<d_i<n-1\},
 \]
-which yields C=2/3, and gives an exact degree-polytope face factorization reducing D/G^2 to the zero-weight clique core. These new companion results are not counted and need independent review. The source's sharper polynomial-loss conjecture remains open.
+which yields \(C=2/3\). Agent 48 has independently reconstructed and accepted the two-edge-cut fiber bound, its finite-order packing cases, the refined transition-system denominator, and the exact degree-polytope face factorization; see [independent review of the companion results](im-results/review-agent48-strengthened-parity-bound.md). The face factorization reduces the sharper polynomial-loss conjecture to relative-interior degree vectors but does not solve it. The companion theorem is not counted: a second independent review (other than Agent 22) and comprehensive novelty assessment remain required.
 
 **Further source consequences:** In Mehrdad's November 2026 revision [arXiv:1401.0220v4](https://arxiv.org/abs/1401.0220), the exact entropy bound proves Conjecture 2.13 (the weaker exp(-O(n log n)) exact-degree probability) and, by Proposition 2.15, Conjecture 2.14 on weighted tree statistics. Writing M0=sum d_i, the sharper rate from the new counting theorem is L_g(k,d) <= C_k sqrt(n log(2+M0/n)/M0)+C_k n/M0 for M0>=n and strictly graphical d; it tends to zero whenever M0/n diverges. These follow from the same counting theorem and source transfer result, not independent proof-count increments. The separate [parameter-growth counterexample](../beta-model-parameter-growth/README.md) refutes that source's Conjecture 3.5.
