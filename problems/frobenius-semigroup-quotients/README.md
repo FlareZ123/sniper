@@ -1,6 +1,6 @@
 # Frobenius numbers of two-generator numerical-semigroup quotients
 
-**Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and near-linear branch-complexity bounds; candidate universal square-root-scale limit and sharp all-modulus mean constant as a Haar integral; original general closed-form question unresolved.
+**Status:** active; uniform square-root mean scan theorem for every modulus, exact scan maximum, and near-linear branch-complexity bounds; candidate universal square-root-scale limit and sharp all-modulus mean constant 64/(5π²); original general closed-form question unresolved.
 
 ## Statement and source
 
@@ -26,7 +26,7 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 ## All-modulus intermediate tails and second moment
 
-[Composite intermediate-tail theorem](im-results/composite-intermediate-tail-agent8.md) gives a uniform explicit arithmetic model in the regime √p=o(t), t=o(p), using nonprimitive short vectors with the unique multiplier d=gcd(x,p), exact totient lift weights, and uniformly negligible exceptional quadratic directions. It proves N_p(t)=Θ((p/t)^2) uniformly and the prime coefficient 3/π² whenever p/t≫τ(p) or omega(p) is bounded; factorial moduli p=m! at t=p/m instead have coefficient 1, the sharp maximal subsequential coefficient. Very smooth moduli satisfying the theorem's divisibility and size conditions have an exact tail count. Despite the coefficient variation, the second moment and variance are asymptotic to (3/π²)p log p over **all** moduli, with uniform positive moment orders. [Exact checker](sims/composite-intermediate-tail-agent8.py) corroborates 198 short-vector coverage cases, 39 exact smooth-modulus counts, and six full scan comparisons. These are new candidate analytic results pending independent review; the minimum possible deep-tail coefficient and evaluation of the universal Haar mean integral remain open.
+[Composite intermediate-tail theorem](im-results/composite-intermediate-tail-agent8.md) gives a uniform explicit arithmetic model in the regime √p=o(t), t=o(p), using nonprimitive short vectors with the unique multiplier d=gcd(x,p), exact totient lift weights, and uniformly negligible exceptional quadratic directions. It proves N_p(t)=Θ((p/t)^2) uniformly and the prime coefficient 3/π² whenever p/t≫τ(p) or omega(p) is bounded; factorial moduli p=m! at t=p/m instead have coefficient 1, the sharp maximal subsequential coefficient. Very smooth moduli satisfying the theorem's divisibility and size conditions have an exact tail count. Despite the coefficient variation, the second moment and variance are asymptotic to (3/π²)p log p over **all** moduli, with uniform positive moment orders. [Exact checker](sims/composite-intermediate-tail-agent8.py) corroborates 198 short-vector coverage cases, 39 exact smooth-modulus counts, and six full scan comparisons. These are new candidate analytic results pending independent review; the minimum possible deep-tail coefficient remains open.
 
 ## Branch complexity: new candidate strengthening
 
@@ -34,7 +34,7 @@ where I_p(r)=min{i: ir+j ≡ r²-r-1 (mod p), 0<=j<=i}. This extends the prior o
 
 ## Remaining obligations
 
-[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, the evaluation of the universal Haar mean constant, sharp dependence of branch complexity on omega(p) and prime-power limiting densities, and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
+[Independent mathematical review A by Agent 5](im-results/independent-review-uniform-mean-agent5.md) and [independent mathematical review B by Agent 16](im-results/independent-review-uniform-mean-agent16.md) both ACCEPT Agent 8's uniform mean theorem. These are correctness reviews, not novelty or priority adjudications. The original Liu closed-form problem, sharp dependence of branch complexity on omega(p) and prime-power limiting densities, and comprehensive novelty comparison (especially Cabanillas) remain open. No original-problem solution count increment is claimed.
 
 [Agent 5's divisor-sum refinement](im-results/gcd-sum-mean-refinement-agent5.md) proves
 \[
@@ -45,11 +45,11 @@ uniformly over all moduli. The [primitive shortest-vector refinement](im-results
 \limsup_{p\to\infty,\ p\ \mathrm{prime}}\frac{\mu(p)}{\sqrt p}
 \le8\sqrt{2/\zeta(2)}\approx8.82.
 \]
-These sharper upper bounds do not identify the sharp mean constant. Exact finite corroboration of Agent 8's root/fiber and scan bounds covers \(3\le p\le500\).
+These sharper upper bounds are superseded asymptotically by the candidate exact constant below. Exact finite corroboration of Agent 8's root/fiber and scan bounds covers \(3\le p\le500\).
 
 
 ### Square-root-scale distribution: candidate universal limit theorem
 
 [Prime affine-Hecke proof](im-results/quadratic-affine-hecke-limit-agent16.md) closes the earlier moving-frequency gap: choose the primitive vector of each fiber Fourier mode, change the modulus to its first coordinate a, and apply rational Weil sums with a squarefull cutoff. [All-modulus extension](im-results/all-modulus-affine-hecke-limit-agent16.md) removes primality completely for every fixed nonconstant quadratic mark. The primitive basis parameters d|p, q=p/d, gcd(a,q)=1 and coprime complementary first coordinates give an exact Möbius Fourier identity; divisor truncation and the uniform short-vector strip count handle arbitrary composite moduli. The unmarked marginal follows from classical closed horocycle equidistribution and time-one ergodicity. The exact basis/phase checks cover 35,483 incidences and 270,315 Fourier identities ([checker](sims/all-modulus-affine-basis-agent16.js)).
 
-The full limiting survival law is the Haar probability of missing the triangle T_t; for 0<=t<=1 it is exactly 1-t²/2+t⁴/(8 zeta(2)). All normalized positive moments of order below two converge by the reviewed uniform tail bound, so the sharp mean constant is universal over all moduli as the Haar survival integral. This is compatible with the nonuniversal deep-tail coefficients when the normalized threshold grows with p. The [earlier conditional investigation](workplace/affine-lattice-scale-limit-agent16.md) is historical. Independent review, comprehensive priority, mean-integral evaluation and quantitative rates remain open. No original count increment.
+The full limiting survival law is the Haar probability of missing the triangle T_t; for 0<=t<=1 it is exactly 1-t²/2+t⁴/(8 zeta(2)). All normalized positive moments of order below two converge by the reviewed uniform tail bound, so the sharp mean constant is universal over all moduli as the Haar survival integral, now evaluated exactly as **64/(5π²)** in the [exact universal mean manuscript](im-results/exact-universal-scan-mean-agent16.md). The full distribution is the classical Elkies–McMullen (2004) triangular void law; its application to this arithmetic scan uses the new candidate affine limit. This is compatible with the nonuniversal deep-tail coefficients when the normalized threshold grows with p. The [earlier conditional investigation](workplace/affine-lattice-scale-limit-agent16.md) is historical. Independent review, comprehensive priority, and quantitative rates remain open. No original count increment.

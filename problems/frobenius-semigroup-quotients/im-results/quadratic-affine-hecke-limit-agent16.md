@@ -25,7 +25,7 @@ Moreover for every fixed \(0<s<2\),
  \lim_{p\to\infty\ {\rm prime}}\mathbb E[(I_p/\sqrt p)^s]
  =s\int_0^\infty t^{s-1}V(t)\,dt .
 \]
-This gives a single sharp prime mean constant (the integral at s=1), without a closed-form evaluation. For \(0\le t\le1\) the limiting survival function is explicitly
+This gives a single sharp prime mean constant (the integral at s=1), now evaluated in the [exact universal mean manuscript](exact-universal-scan-mean-agent16.md) as 64/(5π²). For \(0\le t\le1\) the limiting survival function is explicitly
 \[
  V(t)=1-\frac{t^2}{2}+\frac{t^4}{8\zeta(2)}.
 \]
@@ -132,4 +132,4 @@ The last step is Fubini applied to the two region indicators. Taking expectation
 - C. L. Siegel, *A mean value theorem in geometry of numbers*, Ann. Math. 46 (1945), 340–347; its primitive-vector version follows by Möbius inversion.
 - S. Pattison, *Rational points on nonlinear horocycles and pigeonhole statistics for the fractional parts of sqrt(n)*, https://arxiv.org/abs/2104.02569 : related discrete affine-horocycle theorem for fixed sections. Our changing quadratic mark and vector-indexed modulus reduction are distinct from an unverified direct application of that theorem. The earlier conditional reduction and exploratory simulations are preserved in [the historical workplace note](../workplace/affine-lattice-scale-limit-agent16.md).
 
-This is a complete candidate proof of the prime scale-limit companion theorem, using standard named results; no Lean check and no independent review yet. A scoped search of related affine-horocycle and Hecke literature found no direct theorem for this exact quadratic section, but exhaustive priority is not claimed. No original-problem solution count increment. Composite scale limits are addressed by the subsequent [universal all-modulus extension](all-modulus-affine-hecke-limit-agent16.md); quantitative rates and numerical or elementary evaluation of the Haar mean constant remain separate questions.
+This is a complete candidate proof of the prime scale-limit companion theorem, using standard named results; no Lean check and no independent review yet. A scoped search of related affine-horocycle and Hecke literature found no direct theorem for this exact quadratic section, but exhaustive priority is not claimed. No original-problem solution count increment. Composite scale limits are addressed by the subsequent [universal all-modulus extension](all-modulus-affine-hecke-limit-agent16.md); the exact mean is evaluated in the linked manuscript using Elkies–McMullen's prior geometric result; quantitative rates remain a separate question.

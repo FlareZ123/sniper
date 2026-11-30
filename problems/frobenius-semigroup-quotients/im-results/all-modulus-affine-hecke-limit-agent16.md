@@ -18,7 +18,7 @@ For Q(r)=r²−r−1, Liu's normalized residue scan \(I_p/\sqrt p\) therefore co
  \qquad
  V(t)=\int_X[1-\operatorname{area}_{\mathbb R^2/L}(\pi_L(T_t))]\,d\mu_X(L).
 \]
-In particular the sharp mean constant is **universal**, even along factorial or highly composite moduli whose intermediate/deep tail coefficients can differ from the prime coefficient. The exact small-t law is \(V(t)=1-t^2/2+t^4/(8\zeta(2))\) for 0≤t≤1. No evaluation of the full mean integral is claimed.
+In particular the sharp mean constant is **universal**, even along factorial or highly composite moduli whose intermediate/deep tail coefficients can differ from the prime coefficient. The exact small-t law is \(V(t)=1-t^2/2+t^4/(8\zeta(2))\) for 0≤t≤1. The subsequent [exact universal mean manuscript](exact-universal-scan-mean-agent16.md) evaluates the integral as 64/(5π²), using the prior Elkies–McMullen (2004) geometric law.
 
 ## 1. Linear marginal without primality
 
@@ -135,4 +135,4 @@ The linear marginal uses A. Strömbergsson, *On the uniform equidistribution of 
 
 A standalone [JavaScript regression checker](../sims/all-modulus-affine-basis-agent16.js) was executed in the available JS runtime: for all p=2..120 and oriented vectors in the box |X|,|Y|≤floor(2√p), it confirmed 30,035 permitted tuples, 35,483 primitive basis/lift correspondences and exact integer phase congruences, and 270,315 instances of (1) for n=-4..4 to maximum floating discrepancy 9.21e-15. The basis and phase checks are exact integer arithmetic at these sizes; the Fourier checks are floating corroboration. None is needed for the analytic proof.
 
-This is a candidate complete proof of the companion universal scale-limit theorem, not an internally verified original-problem solution. Independent mathematical reviews, comprehensive novelty adjudication, quantitative rates, and evaluation of the Haar mean constant remain.
+This is a candidate complete proof of the companion universal scale-limit theorem, not an internally verified original-problem solution. Independent mathematical reviews, comprehensive novelty adjudication, and quantitative rates remain.
