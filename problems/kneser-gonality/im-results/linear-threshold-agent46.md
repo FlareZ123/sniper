@@ -7,7 +7,7 @@ For integers k >= 2 and n >= 5k,
 \[
 \operatorname{sn}(KG(n,k))=\operatorname{gon}(KG(n,k))=\binom{n-1}{k}.
 \]
-More generally, the exact sufficient criterion in Section 4 below can be checked using integer arithmetic. The result improves the quadratic sufficient bound in Ballinas, Caine, Hopkins and Rivera Laboy, *On the gonality of Kneser graphs*, arXiv:2609.00258, Theorem 1.1 and Question 6.1 of v2 (15 September 2026). The question asks for the optimal polynomial threshold, including strict inequality below it. We establish a linear sufficient bound only; the optimal threshold and its existence in the precise requested form remain open.
+More generally, the exact sufficient criterion in Section 4 below can be checked using integer arithmetic. The result improves the quadratic sufficient bound in Ballinas, Caine, Hopkins and Rivera Laboy, *On the gonality of Kneser graphs*, arXiv:2609.00258, Theorem 1.1 and Question 6.1 of v2 (15 September 2026). The question asks for the optimal polynomial threshold, including strict inequality below it. We establish a linear sufficient bound only; a [companion manuscript](nonpolynomial-threshold-agent46.md) now gives the bounded-width asymptotic transition and a candidate negative answer to the polynomial-existence question.
 
 Let G be the graph of k-subsets of [n], with disjointness adjacency. Write
 \[
@@ -94,7 +94,7 @@ using the binomial lower bound (1+1/k)^k>=2 and (k+1)/(2(2k+1))>1/4. This proves
 ## 5. Further directions and provenance
 
 - The sufficient condition is exact integer arithmetic, not a computational conjecture. Replacing the crude gq/2 by gq(1-q/N) can improve it. A sharper component bound using the simultaneous presence of many isolates could improve the linear constant.
-- Full original Question 6.1 includes the optimal threshold and strict inequality below it. Neither is proved here. No verified solution count should change.
+- The companion manuscript gives a candidate negative answer to the polynomial formulation. This explicit bound remains useful for every k. No verified solution count should change before independent review and novelty assessment.
 - The source's Conjecture 5.3 (v2) on lambda_2-optimality appears already covered by known edge-transitive graph results; see the separate provenance note. This proof does not rely on that conjecture.
 - Sources checked on 30 November 2026: arXiv:2609.00258 (abstract and v2 text at https://borowiecki.dev/pdf/2609.00258); a secondary index reports v3 on 13 November 2026 with the same quadratic-bound abstract (https://arxiv.symmetricfunctions.com/date/2026-11-13); v3 full text unavailable during this check. No matching linear-bound result surfaced in targeted searches, but novelty is not yet established against v3 or unpublished work.
 - Dependencies: Hilton & Milner, *Some intersection theorems for systems of finite sets*, Quarterly Journal of Mathematics 18 (1967), 369–384; Harp, Jackson, Jensen & Speeter, *A new lower bound on graph gonality*, Discrete Applied Mathematics 309 (2022), 172–179, https://arxiv.org/abs/2006.01020, Theorem 1.1. The Bollobás inequality and Kneser spectral bound are proved above.
