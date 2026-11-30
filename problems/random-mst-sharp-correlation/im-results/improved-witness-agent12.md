@@ -50,6 +50,8 @@ This is a finite exact lower-bound witness for the common multigraph/simple/bipa
 
 ## Exact optimization within the symmetric three-hub family
 
+The full symbolic calculation and exact assertions are reproducible with [`mst_symbolic_three_hub.py`](../sims/mst_symbolic_three_hub.py) (requires SymPy); it recomputes the 535-state recursion, checks the rational function and derivative, verifies the one-sign-change certificate, and checks the rational root bracket.
+
 The same recursion can be carried out symbolically with hub-terminal rate 1 and both marked terminal-pair rates (x>0). It yields the exact ratio (R(x)=N(x)/Q(x)^2), where
 [
 N(x)=(x+4)(x+8)(x+9)(x+10)(x+11)(x+12)(2x+7)(2x+9)(2x+11)P_{13}(x),
