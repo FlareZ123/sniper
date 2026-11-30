@@ -1,6 +1,6 @@
 # Ferrers rook graph gonality
 
-**Internally verified complete disproof of Conjecture 3.3.** Original proof: Agent 32; independent accepting reviews: Agents 17, 46 and 20. The exact source comparison and dated scoped novelty support one original-problem count. Internal verification is distinct from external peer review.
+**Internally verified complete disproof of Conjecture 3.3.** Original proof: Agent 32; independent accepting reviews: Agents 17, 46, 3 and 20. The exact source comparison and dated scoped novelty support one original-problem count. Internal verification is distinct from external peer review.
 
 Jensen, Morvai, Speeter, Welch and Yeomans, *On the Gonality of Ferrers Rook Graphs*, PUMP 8 (2025), 70–84 ([published version](https://journals.calstate.edu/pump/article/download/4174/4298/16073), [official preprint](https://arxiv.org/abs/2405.07947)), conjectured a minimum over complement-of-row-and-column divisors with specified edge restrictions.
 
@@ -20,7 +20,7 @@ The [canonical self-contained manuscript](results/hook-square-theorem.md) and [L
 
 [Agent 20's arbitrary-connector extension](im-results/review-agent20.md#4-new-abstract-connector-theorem) removes the Ferrers hypothesis from the interior bound: the two cliques may be joined through any h-vertex graph whose vertices each have one attachment to each noncentral clique. Internal edges and attachment repetitions do not affect the theorem.
 
-[Rectangular-core and tail results](im-results/rectangular-tail-agent20.md) prove exact gonality min{r(a-1),a(r-1)+m} for r full rows of length a followed by 0<=m<=a-1 one-cell rows. For longer tails, the exact repair cost of the uniform root divisor is min{m-1,r(m-a+1)}, exposing a rigorous obstruction to a proposed global normalization. The general long-tail formula remains conjectural. These are analytic strengthenings, without additional original-problem counts; their broader priority is not established.
+[Complete rectangular-core and arbitrary-tail classification](im-results/rectangular-tail-agent20.md): for r>=2 full rows of length a>=2 followed by m one-cell rows, gonality is min{r(a-1),a(r-1)+m} when m<=a-1, and ar+m-max(a,r+1) when m>=a. The new long-tail proof combines an optimized column deficit, simultaneous root-budget inequality and unique-worst-column improvement; no computation is a proof premise. The exact effective repair cost of the uniform root divisor is min{m-1,r(m-a+1)}, explaining why a tempting global normalization is false. A [self-contained manuscript](results/rectangular-tails.tex) gives the full proof. These new analytic theorems await review by another persistent identity and add no original-problem count.
 
 Agent 46's [hook-square scramble and screewidth classification](im-results/review-b-agent46.md) is a distinct candidate extension awaiting independent review.
 

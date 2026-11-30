@@ -18,11 +18,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
-      - name: Compile the two complete solution manuscripts
+      - name: Compile the mathematical manuscripts
         run: |
           mkdir -p build/manuscripts
           for source in \
             problems/ferrers-rook-gonality/results/hook-square-theorem.tex \
+            problems/ferrers-rook-gonality/results/rectangular-tails.tex \
             problems/triameter-minimum-degree/results/exact-triameter.tex
           do
             pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/manuscripts "$source"
