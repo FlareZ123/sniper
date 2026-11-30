@@ -1,4 +1,5 @@
 import unittest
+from test_edit_portfolio_row import EditPortfolioTests
 from check_research_layout import HEADER, check, pipe_count
 
 DIVIDER = "|---|---|---|"
