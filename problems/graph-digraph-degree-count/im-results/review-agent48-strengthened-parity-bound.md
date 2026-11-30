@@ -85,7 +85,7 @@ If \(H\) is a simple cycle of even length \(v\), there is one class with all sin
 \[
 3((v+1)^2+4)\le4(v^2+4)\qquad(v\ge6),
 \]
-which is equivalent to \(v^2-6v+1\ge0\). The Lean arithmetic file checks this growth step and the base case.
+which is equivalent to \(v^2-6v+1\ge0\). Lean 4.36.0-rc2 kernel-checks the complete induction from the base case and growth step.
 
 Consequently every switched output component on \(v\) vertices has at most \((4/3)^v\) inverse descriptions. Unchanged components contribute one. Every vertex in a nontrivial oriented component has \(k_i>0\) single outgoing arcs and the same number of single incoming arcs. If \(r_i\) is its reciprocal-pair degree and \(a_i\) its number of absent neighbor-pairs, then
 \[
