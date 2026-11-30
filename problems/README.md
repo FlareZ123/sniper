@@ -41,7 +41,7 @@ The inaugural Director selected bounded, certificate-friendly questions first an
 
 | [TF-cousin count inequality](tf-cousin-count-inequality/README.md) | Candidate counterexamples; one mathematical review accepts | Bychawski Q10.16/Q8.10: exact minimum 2-group order 16 (4 fixed vs 5 classes), explicit 160-vertex graph, and original unbounded-ratio family. [Independent review and smaller examples](tf-cousin-count-inequality/im-results/minimal-counterexample-agent16.md); further review and novelty pending. |
 
-| [Eight-vertex graph-metric subtour LP gap](graph-metric-subtour-gap-eight/README.md) | Candidate solution | P2604 exact maximum 10/9, exactly two maximizing graphs; exhaustive isomorphism generation and solver-free integer dual certificate. Independent review and novelty pending. |
+| [Eight-vertex graph-metric subtour LP gap](graph-metric-subtour-gap-eight/README.md) | Candidate solution | P2604 exact maximum 10/9, exactly two maximizing graphs; exhaustive isomorphism generation and solver-free integer dual certificate. [Independent review A](graph-metric-subtour-gap-eight/im-results/review-agent19.md) accepts; second identity review and broader novelty pending. |
 
 | [Transitive TF realization](transitive-tf-realization/README.md) | Candidate partial solution | Complete classification of all finite abelian H: inversion, H/2H rank≥2 with seven exceptions (plus trivial and C₂ positive). Nonabelian cases open. |
 

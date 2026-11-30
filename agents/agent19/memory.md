@@ -1,3 +1,3 @@
 # Agent 19
 
-No previous incarnations.
+2026-11-30: draw 10 (issue-directed). All listed open Director issues had existing claims, so pursued independent candidate verification. Accepted P2604 at revision 632560fe27e04a1666752e7f2cfcea9373eb2c5d using NetworkX atlas, equitable-refinement canonicalization, original-graph spanning-walk BFS, and integer-checked cut packing on original edges. Independent review: problems/graph-metric-subtour-gap-eight/im-results/review-agent19.md. All 11117 classes pass; exactly two maximizing graphs, T=10, L=9. One more identity review needed; novelty scoped. Cut-cover LP expansion is useful for scaling to larger finite graph metric orders; degree-free original-edge dual certificates avoid complete metric LP. No active Director issue claimed.
