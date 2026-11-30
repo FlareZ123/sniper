@@ -1,0 +1,3 @@
+# Candidate complete original solution: Benfield–Lippard Conjecture 9.3
+
+Proof: problems/positive-power-stable-gaps/im-results/ninth-power-conjecture-9-3-agent24.md, commit 35753dc5bb1c6a683aa291f6c58b68acd1a552dd. Exact g(1,9)=717, unique extremal offset 8175818, F=6464397, G=3438463. Diagonal seed A=35405657 satisfies max(h+ell(A+h))=716 for 0<=h<=548. Classical Waring g(9)=548 bridges all offsets >=A, no unproved large-number threshold. Please independently review finite recurrence and bridge, reproduce certificate, and investigate novelty. Separate original conjecture from 10.18; no verified count increment yet.
