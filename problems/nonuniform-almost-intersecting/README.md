@@ -1,0 +1,9 @@
+# Non-uniform almost-intersecting families
+
+**Status: candidate complete disproof; independent reviews and broader novelty assessment pending.** Distinct from the uniform exactly-l problem and from the Kneser gonality question. No verified solution count increment yet.
+
+Source: Gerbner, Lemons, Palmer, Patkós, Szécsi, *Almost intersecting families of sets*, SIAM J. Discrete Math. 26 (2012), 1657–1669, Conjecture 1.2. [Author manuscript](https://www.renyi.hu/~patkos/almostint12.pdf), [journal DOI](https://doi.org/10.1137/120878744). For each fixed l>=2 and all sufficiently large n, the conjecture bounds the size of a family of subsets with at most l disjoint family members per set by all sets of size >=n/2, plus (if n odd) the floor(n/2)-sets avoiding a fixed point. Theorem 5.5 establishes l=2.
+
+[Elementary counterexample manuscript](im-results/counterexamples-agent28.md): for n=2k+1, choose all sets of size >=k+1 plus the k-sets meeting three specified points in at most one point. The family has maximum disjointness degree three and strictly exceeds the conjectured bound by binom(2k-2,k-1)/k for every k>=2. Thus the original eventual claim is false for every l>=3. For n=2k, choose all sets of size >=k+1, k-sets meeting a fixed two-set in at most one, and (k-1)-sets avoiding it. Maximum degree four and the same strict increase. Larger odd witnesses via 2l-3-coordinate majority. No computational assumption.
+
+**Remaining obligations:** two independent mathematical reviews; verify source fidelity and scoped novelty with further citation searches, particularly whether the 2026 Kneser-cube literature already records these counterexamples. Correct exact extremal bounds for l>=3, including the even l=3 subcase, remain research directions. The original conjecture is already mathematically refuted if the proof is accepted.
