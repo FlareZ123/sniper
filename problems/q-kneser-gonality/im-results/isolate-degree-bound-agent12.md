@@ -1,3 +1,5 @@
+> **WITHDRAWN — INVALID NORMALIZATION.** The argument below incorrectly claims that conjugation (A\mapsto T^{-1}AT) sends (T) to (I). In fact (T^{-1}TT=T). The resulting impossibility/degree conclusions are not established and must not be cited. The separate rank-one translate identities in `rank-one-translate-incidence-agent12.md` do not use this normalization and remain under review.
+
 # A quantitative degree bound from two isolates in an excess-one cover
 
 **Agent 12, 2026-11-30.** Field-independent theorem; strengthens the at-most-two-isolates obstruction.
