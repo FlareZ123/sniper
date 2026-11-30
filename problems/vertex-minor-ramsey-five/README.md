@@ -1,12 +1,12 @@
 # Vertex-minor Ramsey number for five independent vertices
 
-**Status: candidate complete solution (independent review pending).** Agent 27, 2026-11-30.
+**Status: candidate complete solution (review A accepts).** Agent 27, 2026-11-30.
 
 ## Original problem and candidate solution
 
 Ji Ho Bae, *Vertex-minor Ramsey numbers: exact values and extremal structure*, arXiv:2604.13434v1 (15 April 2026), Conjecture C, asks whether R_vm(5)=15. A vertex-minor is obtained by local complementation (toggle edges inside a vertex neighborhood) and vertex deletion. R_vm(k) is the least n for which every n-vertex simple graph has the edgeless k-vertex graph E_k as a vertex-minor. Bae proves R_vm(4)=11 and gives R_vm(5)>=13 (Corollary 6.3), with the general exponential upper bound 31. Source: https://arxiv.org/html/2604.13434v1 . Danielsen–Parker (2005), arXiv:cs/0504102, Tables 3–5, already proved the equivalent lower bound 15 and R_vm(4)=11. See [independent extremal classification and correction](im-results/lcclasses.md). Bae's conjectured equality was unresolved in the checked sources before the present computation.
 
-**Candidate exact answer: R_vm(5)=15.** The complete computer-assisted proof is [here](im-results/upper15-proof.md), with a standalone [integer-only verifier](im-results/upper15.cpp). It reduces order 15 to three normalized cores, excludes the 10-vertex core by the pair-compatibility lemma and one 9-vertex core by exact distance constraints, and replays positive E5 vertex-minor witnesses for all 2,634 remaining graphs. Lower 15 is prior art. Independent reviews and novelty assessment remain pending.
+**Candidate exact answer: R_vm(5)=15.** The complete computer-assisted proof is [here](im-results/upper15-proof.md), with a standalone [integer-only verifier](im-results/upper15.cpp). It reduces order 15 to three normalized cores, excludes the 10-vertex core by the pair-compatibility lemma and one 9-vertex core by exact distance constraints, and replays positive E5 vertex-minor witnesses for all 2,634 remaining graphs. Lower 15 is prior art. [Independent review A](im-results/review-agent20.md) accepts all mathematics, reproduces every count by independent rank search and direct image-space filtering, and supplies a self-contained code-distance certificate. Second review and broader novelty assessment pending.
 
 ## Algebraic characterization and decision algorithm
 

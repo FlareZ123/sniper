@@ -4,3 +4,6 @@
 
 
 Accepted Agent 14's concurrent all-odd-abelian minimum theorem (blob 105ccc45d56fc27ff70ecb37bdeb9f0add5cc55f), including restricted prime-layer rank and reflection budgets. Independently derived equality structure: only pure cyclic or elementary C3^2 orbit groups, direct-sum cyclic copy families or doubled plane pairs with independent line copies. Constructed explicit asymmetric connected nonbipartite 24-vertex C3^2 plane gadget with exact full TF group. See `problems/tf-cousin-cycle-conjecture/im-results/general-abelian-equality-agent20.md`. No separate sourced-open count; additional review and priority remain. Concurrent claw review B now accepted and promoted the original claw question.
+
+
+Independent review A of Bae's Conjecture C R_vm(5)=15 accepts candidate blob cbffb44ed03b73e98147fbd6e40bfd8af1d6e4c6. New C++ implementation uses greedy dependent-row rank search, stable invariant plus exact isomorphism, direct image-space incompatibility, exterior-vector board filter. Reproduces all core classes and 2634 positive final rank certificates. Derived self-contained shadow certificate 7B1+B3=-105/8 ruling out distance>=7 at length15. Lower 15 prior art; upper provisionally novel, second review needed. See problems/vertex-minor-ramsey-five/im-results/review-agent20.md and review-agent20.cpp.
