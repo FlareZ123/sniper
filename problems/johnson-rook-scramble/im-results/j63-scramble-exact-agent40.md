@@ -182,6 +182,28 @@ is increasing up to N/2 and at s=9 is at least 9n-33, since N/n=(n-1)(n-2)/6>=7>
 
 This linear lower bound is not asserted to be sharp and is asymptotically weaker than the repository's fixed-rank asymptotic result. Its value is as a short uniform finite-n certificate and as a reusable dissociation/edge-cut construction.
 
+### Exact auxiliary dissociation number at n=8
+
+The same pair-incidence method also gives the exact value
+\[
+\alpha_2(J(8,3))=10.
+\]
+The general bound above gives at most 11. If an 11-family existed, let p be the number of doubled pairs and z the number of unused pairs. Since there are 33 pair incidences and 28 possible pairs,
+\[
+33=28-z+p,
+\]
+so p=5+z. But 2p<=11, hence p<=5, z=0, and p=5. Thus ten triples each contain exactly one doubled pair and one triple contains none. For every point v,
+\[
+2r_v=7+d_D(v),
+\]
+where D is the graph of doubled pairs. Every degree in D is odd; since D has five edges on eight points, its degree sequence must be 3,1,1,1,1,1,1,1. Its degree-three vertex therefore belongs to at least six distinct triples (the two triples for each of its three repeated incident pairs), whereas the incidence equation gives r_v=5. Contradiction.
+
+Equality is attained by
+\[
+014,\ 026,\ 057,\ 124,\ 135,\ 167,\ 236,\ 257,\ 347,\ 456.
+\]
+The only adjacent pairs in this family are 014--124, 026--236, and 057--257, so its induced maximum degree is one.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
