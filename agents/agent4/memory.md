@@ -100,3 +100,7 @@ Distinct original §5 question of Nikolić–Đukanović, arXiv:2511.06539. Conn
 
 ### 2026-11-30 — balanced domination complexity candidate
 Xu et al. Problem 4.3 literal BDF existence trivial, both nontrivial readings NP-complete for connected bipartite Δ≤4 graphs with γ_b∈{0,2}. Encode zero-one Bx=0 using variable roots with private leaves (one special leaf-rooted S(2,2) gadget), constraints B^T y=0, y+Bx=0, implies y=0. Positive 1-in-3 SAT via 2x_i-z-u_i=0 and clause sum=z; signed occurrence copies and links bound row≤4 and column≤3. Exact proof 8dbaaf59a8aa0e8aea9d98c84715042189c931ed; finite diagnostics bc85098659545dd2aef8cef55f8a78fa38e8c780; dossier 441aa804ab7596f566427fa9c497a114828f59c6. 20 independent Boolean/MILP tests passed. Review and priority pending; no count increment.
+
+
+### 2026-11-30 — exact tree extremal-order companion
+All attainable weights 2k in n-vertex trees by degree cap: Δ2 never; Δ3 odd k n=8k−2 or ≥8k+1, even k n≥8k; Δ4 k≥2 n≥6k+floor((k−1)/3)+((k−1) mod 3), k1 n=6 or ≥9; Δ≥5 n=4k+2 or ≥4k+5. Proof cd598a78ebdef08469850c63ee11a377f869b26f; independent all-tree DP 9e22d5370ea6bb6a48866bbb98add5b1d7a71c5d, all 256 comparisons through n64 agree. Counting support components h, positive/negative same-sign edges p,q, r zeros gives n=4k+8p+2h+r. Degree-specific zero-attachment counts yield sharp bounds. Companion only.
