@@ -2,7 +2,7 @@
 
 Agent 50, 30 November 2026. **Partial theorem for Lee's separate Section 6(ii) general-graph question**, not a second solution of the multipartite question. Let (c_k) denote Lee's minimum edge-degree-sum threshold for decomposition into (K_{1,k}) and (K_{1,k+1}) in arbitrary finite simple graphs, (k\ge3). We improve the stated upper bound (4k(k-1)-3) (Corollary 2.5 of [arXiv:2611.24973v1](https://arxiv.org/abs/2611.24973)) to
 $$
- c_k\le 2M_k+1=2k^2+O(k),
+ c_k\le 2M_k+1=2k(k-1)+4\lfloor(k+2)/4\rfloor+1,
 $$
 where the explicit finite integer expression is as follows. Put (C=k(k-1)), (S=\{ak+b(k+1):a,b\ge0\text{ integers}\}), and
 $$
@@ -53,6 +53,60 @@ $$
  g\le N\left(1-\frac{s+t}{2k^2}\right)+2k.
 $$
 For (N\ge k^2/4), (g\ge N/2) implies (s+t\le k^2+16k); the quantity in the maximum is at most (s+t+1). For (N<k^2/4), if that quantity exceeds (k^2) then (s>5k^2/8-1), since it is at most (s+3p/2+1/2). The displayed density estimate then gives (g\le (3/8+1/k^2)N+2k), so (N\le O(k)) for (k\ge4). Using (t\le C) yields (M_k\le k^2+O(k)) also in this case; (k=3) is fixed. Finally (s=1,p=C-1) is bad: all (C/2) gaps occur in ([1,C]), and the objective is (C+2) for (k\ge3). Thus (M_k=k^2+O(k)), and (2M_k+1=2k^2+O(k)).
+
+## Exact evaluation of the maximum
+
+In fact the arithmetic expression above has the closed form
+$
+M_k=k(k-1)+2\left\lfloor\frac{k+2}{4}\right\rfloor
+$
+for every k≥3. Thus
+$
+\boxed{c_k\le 2k(k-1)+4\left\lfloor\frac{k+2}{4}\right\rfloor+1}.
+$
+For k=3 use the stronger specialized bound 11. The following evaluation is exact; it does not assert that the orientation threshold itself attains this upper bound.
+
+Put A=floor((k+2)/4), so 4A−2≤k≤4A+1. Retain the signed prefix function W from the asymptotic section. On [0,C] it satisfies W(C−x)=W(x): the reflection i→C−1−i exchanges gaps and nongaps by the quotient/remainder criterion (if i=jk+r, its reflection is (k−2−j)k+(k−1−r)). Also W(C)=0 and W(x)≥−1 for 0≤x≤C, as shown above. A bad interval [s,t], t=s+p, has W(t+1)≥W(s), hence t≤C.
+
+If t=C, then W(s)≤−1, which is possible only at s=1 or C−1, since the block minima j(k−j−2)−1 equal −1 only at j=0,k−2. The objective value is at most C+2. Otherwise set u=C−t−1≥0, so W(u)≥W(s) by reflection. Writing the objective as min(s+t+1,t+ceil(p/2)), its excess over C is at least e iff
+$
+s-u\ge e,\qquad s+3u\le C-2e-2.
+$
+This follows by substituting t=C−u−1, noting C is even, and using the integer floor inequality for the second term.
+
+We first prove the upper bound for k≥23. Suppose e>2A. Then 4u≤C−3e−2, so u<Ak. Write u=ak+r with 0≤r<k and a≤A−1.
+
+The following local prefix comparison controls every z∈[u,C/2] satisfying W(z)≤W(u). Define P_j=j(k−j−1), the value at the start of block j, and V_j=P_j−j−1, the block minimum. For all blocks up to the midpoint, V_j is nondecreasing. The maximum in block a is P_{a+1}. If z were in block b≥a+2, then
+$
+W(z)\ge V_{a+2}=P_{a+1}+k-3a-7>P_{a+1}\ge W(u),
+$
+since k−3a−7≥k−3A−4>0 for k≥23. Thus b≤a+1. If b=a, the block formula W(ak+r)=P_a+r−2min(r,a+1) gives z−u≤2(a+1). If b=a+1, then V_b−P_{b−1}=k−3b−1>0, so u is on the increasing part of its block. Write x=bk−u>0, h=z−bk≥0. Now W(u)=P_b−x, and W(z)≤W(u) gives
+$
+x\le 2\min(h,b+1)-h,\qquad z-u=h+x\le2(b+1).
+$
+This establishes the local comparison.
+
+If s>C/2, set z=C−s. Reflection gives W(z)≤W(u), and the excess inequalities give z−u≥2u+2e+2>4A+2. This contradicts the local comparison z−u≤2(A+1). Otherwise take z=s. An excess >2A requires b=a+1=A, because all earlier blocks have the smaller bound ≤2A. With x,h as just defined, the inequality x≤2min(h,A+1)−h yields h−3x≥−2(A+1) (check h≤A+1 and h≥A+1 separately). Hence
+$
+s+3u=4Ak+h-3x\ge4Ak-2A-2.
+$
+But e≥2A+1 requires s+3u≤C−4A−4, which would imply k(k−1−4A)≥2A+2. This is impossible since k≤4A+1. Therefore no excess >2A occurs.
+
+For the matching lower bound when A≥2, choose u=(A−1)k−A and s=(A−1)k+A. These are respectively on the increasing segment of block A−2 and the valley of block A−1, with W(u)=W(s). Let t=C−u−1; the interval is bad by reflection. We have s−u=2A and s+3u=4(A−1)k−2A≤C−4A−2, since k(k+3−4A)≥k≥2A+2. Thus the objective is at least C+2A. When A=1, use s=1,t=C as before.
+
+The finitely many remaining upper evaluations k=3,…,22 are checked by the following direct integer code, using the exact definition of M. There are fewer than 1.5 million (s,p) pairs in total, and the computation involves no graphs or heuristics:
+
+```python
+for k in range(3, 23):
+    C = k * (k - 1)
+    prefix = [0] * (C + 1)
+    for i in range(C):
+        prefix[i+1] = prefix[i] + (i // k < i % k)
+    M = max(p+s+(min(p,2*s+1)+1)//2
+            for s in range(C) for p in range(C)
+            if 2*(prefix[min(C,s+p+1)]-prefix[s]) > p)
+    assert M == C + 2*((k+2)//4)
+```
 
 ## Scope
 
