@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Check portfolio rendering and forecast repository-wide Contents API limits."""
+from __future__ import annotations
+
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HEADER = "| Problem | Status | Current result / next obligation |"
+DIVIDER = re.compile(r"\|(?:\s*:?-{3,}:?\s*\|){3}\s*\Z")
+FIRST_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([^()\s]+)\)")
+WARN_AT = 700
+API_LIMIT = 1000
+
+
+def pipe_count(line: str) -> int:
+    """GFM table separators are pipes preceded by an even number of backslashes."""
+    return sum(len(m.group(1)) % 2 == 0 for m in re.finditer(r"(\\*)\|", line))
+
+
+def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    tracked = set(paths)
+    children: dict[str, set[str]] = {}
+    for path in tracked:
+        parts = PurePosixPath(path).parts
+        for i, part in enumerate(parts):
+            parent = "/".join(parts[:i]) or "."
+            children.setdefault(parent, set()).add(part)
+    for parent, entries in sorted(children.items()):
+        n = len(entries)
+        if n >= WARN_AT:
+            level = "at/over API cap" if n >= API_LIMIT else "approaching API cap"
+            warnings.append(f"{parent}: {n} tracked entries ({level} of {API_LIMIT})")
+
+    lines = portfolio.splitlines()
+    headers = [i for i, line in enumerate(lines) if line == HEADER]
+    if len(headers) != 1:
+        return [f"portfolio: expected exactly one canonical header, found {len(headers)}"], warnings
+    h = headers[0]
+    if h + 1 >= len(lines) or not DIVIDER.fullmatch(lines[h + 1]):
+        errors.append(f"portfolio:{h+2}: separator must immediately follow header")
+    row_indices = [i for i in range(h + 1, len(lines)) if lines[i].startswith("|")]
+    seen: set[str] = set()
+    if not row_indices:
+        errors.append("portfolio: missing table rows")
+    else:
+        for i in range(h + 1, row_indices[-1] + 1):
+            row = lines[i]
+            if DIVIDER.fullmatch(row) and i == h + 1:
+                continue
+            if not row.startswith("|") or not row.endswith("|") or pipe_count(row) != 4:
+                errors.append(f"portfolio:{i+1}: expected contiguous three-column table row")
+                continue
+            m = FIRST_LINK.match(row)
+            if not m:
+                errors.append(f"portfolio:{i+1}: missing first problem link")
+                continue
+            target = m.group(1).split("#", 1)[0]
+            parts = PurePosixPath(target).parts
+            if len(parts) < 2 or target.startswith("/") or ".." in parts:
+                errors.append(f"portfolio:{i+1}: expected problem-relative path: {target}")
+                continue
+            if f"problems/{target}" not in tracked:
+                errors.append(f"portfolio:{i+1}: untracked problem link: {target}")
+            seen.add(parts[0])
+    for directory in sorted(children.get("problems", set()) - seen):
+        if f"problems/{directory}" in children:
+            warnings.append(f"problems/{directory}: no portfolio row; register or document alias/support status")
+    return errors, warnings
+
+
+def main() -> int:
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8", "surrogateescape").split("\0")
+    paths = [p for p in paths if p]
+    errors, warnings = check((ROOT / "problems/README.md").read_text(encoding="utf-8"), paths)
+    for warning in warnings:
+        print(f"WARNING: {warning}", file=sys.stderr)
+    for error in errors:
+        print(f"ERROR: {error}", file=sys.stderr)
+    if not errors:
+        print(f"Research layout OK: {len(paths)} tracked paths checked.")
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
