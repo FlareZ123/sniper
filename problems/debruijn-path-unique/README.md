@@ -19,6 +19,14 @@ The improvement is asymptotic to 1/d², answering the narrower question affirmat
 - [Complete elementary argument and scope](im-results/maximum-coordinate-split-agent3.md)
 - [Exact relative-rank verifier](sims/rank_split.py), run for d=3,...,8.
 
+## Improved upper bounds
+
+The [independent-endpoint ascent budget](im-results/independent-endpoint-upper-agent3.md) proves for all d>=2
+
+    M(d) <= min(1-1/d, 1-3/(2d+3)).
+
+In particular M(2)<=1/2 and M(3)<=2/3, improving the source's 5/9 and 11/16. For d>=4 the second term is stronger. The proof uses the deterministic ceiling on nonascents in d or d+1 steps, independence of disjoint windows, and the stationary bound pi_i<=nonascent density on every level. It includes a self-contained finite ordered-partite reduction. Together with the lower construction, the coefficient d(1-M(d)) has liminf >=3/2 and limsup <=2.
+
 ## Remaining work
 
 Exact M(2) and M(d) generally; exact finite gamma(q,d); stronger leading-order large-d density bounds; independent reviews and priority adjudication. This new lower bound is not an exact solution of Problem I.2, and is not included in the internally verified complete-solution count.
