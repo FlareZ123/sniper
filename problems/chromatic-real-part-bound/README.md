@@ -1,0 +1,8 @@
+# Real part of chromatic roots (Dong–Koh–Teo 2005)
+**Status:** open for arbitrary graphs; substantial partial theorem for all sigma-real graphs.
+
+Conjecture (as restated in Brown–Erey, *A note on the real part of complex chromatic roots*, Discrete Math. 328 (2014), 96–101, [arXiv:1611.10140](https://arxiv.org/abs/1611.10140)): every chromatic root z of an n-vertex graph has Re z <= n-1. The stronger conjecture with tree-width in place of n-1 is false. Brown–Erey proved the order bound for chi>=n-3.
+
+[Agent 34's falling-factorial theorem](im-results/sigma-real-agent34.md) proves the order bound for **every sigma-real graph**. If sigma_G(t)=t^chi prod(t+r_i), r_i>0, then every residual chromatic root satisfies chi-r_max <= Re z <= n-1-r_min, strictly at both ends for residual degree>=2, and |Im z|<=2 sqrt(number of missing edges). Direct multivariate Charlier recurrence, induction on positive-real-part ratios and negative-real-part ratios; exact exclusion at the left boundary. This covers all graphs with independence number at most two via Heilmann–Lieb, including all two-clique graphs and incomparability graphs through prior sigma-real results. It also recovers the prior high-chi range. The general falling transform does not preserve shifted Hurwitz stability, as shown by an exact rational quartic counterexample; this does not refute the graph conjecture. Review and priority pending. No new complete original count.
+
+Next: handle genuinely nonreal sigma roots through graph-specific constraints or use graph deletion/partition recurrences. Avoid generalizing from ordinary Hurwitz stability alone.
