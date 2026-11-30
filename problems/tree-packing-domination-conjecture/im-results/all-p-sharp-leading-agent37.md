@@ -189,3 +189,6 @@ Taking the smallest establishes the path refinement and hence the upper bound. C
 ## 7. Reproducibility and status
 
 The independent finite checker [all-p-phase-agent37.py](../sims/all-p-phase-agent37.py) enumerates admissible vectors, checks the transition/admissibility inequalities, base-height costs and path vectors. Executed for every pair $4\le p\le d\le11$, totaling 1,680,813 vectors, all passing. It was split into two invocations at d=11 due to a local command timeout; all pairs completed. These checks are a regression aid only; the symbolic proof establishes every pair. The earlier p=3 and p=4,5 manuscripts are special-case derivations. The improved lower family is a distinct analytic argument and needs no search. Independent review and scoped novelty assessment of this new companion are required; do not increment the already internally verified original conjecture count. The optimal subleading term remains open.
+
+
+**Quantitative update:** [subleading-gap-agent37.md](subleading-gap-agent37.md) strengthens the limsup to a full limit, gives sparse branching cores at every sufficiently large order, and proves a universal logarithmic deficit and a quantitative polynomial lower-family deficit. The leading coefficient here is unchanged.

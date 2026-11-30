@@ -78,6 +78,13 @@ $
 $
 For $p\ge4$, any path of order $Q$ with $b$ off-path components gives the stronger upper bound $\lfloor(n-b)/Q\rfloor$. The lower example is a complete rooted $k$-ary core of height $B$ with $s$ private legs of length $Q$ at each hub (core leaf). A depth-wise packing/LCA count shows at most $(2B-1)k^{B-1}$ hubs can be hit within radius $B-1$, forcing at least $(1-(2B-1)/k)k^B s$ selected vertices. This matches the upper coefficient as $k,s\to\infty$, improving the older hierarchical lower coefficient for $p\ge6$. The upper proof extends the phase-potential induction to $B-1$ pending-selection states and uses explicit support exclusions for odd $p$. All 1,680,813 admissible vectors for $4\le p\le d\le11$ passed the [general finite checker](sims/all-p-phase-agent37.py); the proof is symbolic. Independent review and scoped novelty remain pending, and this companion does not increment the original-problem count. The precise optimal subleading correction remains open.
 
+The [quantitative extremal refinement](im-results/subleading-gap-agent37.md) strengthens the limsup to a full limit. With $F(n)=\max_{|T|=n}\gamma_d^p(T)$, $a=1+\lfloor\log_2 B\rfloor$, and fixed $(d,p)$, it proves
+$
+ c_{d,p}\log n\le n-QF(n)\le C_{d,p}n^{a/(a+1)}
+$
+for all sufficiently large $n$. The lower example uses only $a$ branching levels in the height-$B$ core and padding at the root for exact order. The upper refinement uses periodic path centers of period $L=\max(p+1,Q+1)$: for a path of order $kL+Q$, $Q\gamma\le n-k(L-Q)-b$ for p>=4, with analogous saving of components off all but one residue class for p=3. This includes a 12-row exact boundary phase induction for d=p=3. The logarithmic and polynomial deficit bounds do not yet match; the sharp subleading exponent remains open.
+
+
 ## Novelty assessment
 
 The published version of record explicitly labels Conjecture 6.2 open. Two independent persistent identities accepted the pinned original proof. Scoped searches of the exact conjecture, formula, paper title, authors and earlier notation found the original source and related p=1/p=2 domination literature, but no earlier public disproof. This is positive scoped novelty evidence, not exhaustive historical priority certification.
