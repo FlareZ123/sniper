@@ -1,12 +1,15 @@
 {
-  "status": "Completed case records; pending cases are unresolved and provide no exclusion.",
-  "pending_cases": [
-    "39-20-19-2-0-P-proved-p3",
-    "39-20-19-2-0-Q-proved-p3",
-    "39-20-19-2-1-P-proved-p3",
-    "39-20-19-2-1-Q-proved-p3",
-    "39-21-18-3-0-Q-proved-clean"
-  ],
+  "status": "All 54 cases completed. Only LRAT_checked with lean_exit=0 and solver_exit=20 constitutes a refutation; timeouts are unresolved.",
+  "pending_cases": [],
+  "summary": {
+    "total_cases": 54,
+    "checked": 31,
+    "timeouts": 23,
+    "excluded_groups": 20,
+    "excluded_profiles": 42,
+    "remaining_groups": 16,
+    "remaining_profiles": 33
+  },
   "cases": [
     {
       "cadical_version": "2.1.2",
@@ -309,6 +312,54 @@
     },
     {
       "cadical_version": "2.1.2",
+      "case": "39-20-19-2-0-P-proved-p3",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 52570,
+      "cnf_sha256": "85f7d840ce003a0a90e28ba3f3ebb69ce31b82e602be66d7a829faa7d18ad88d",
+      "elapsed_seconds": 300.006,
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "parameters": [
+        20,
+        19,
+        2,
+        0,
+        1,
+        "component"
+      ],
+      "source_sha256": "555a3805bf686171c7f8da2c2e58418eb618f999fe8b3f336128497e86186e55",
+      "status": "timeout",
+      "timeout_seconds": 300,
+      "variables": 3035,
+      "github_job_id": 142138142202,
+      "github_run_id": 46500822083
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "39-20-19-2-0-Q-proved-p3",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 52570,
+      "cnf_sha256": "4a870adebe62d33d06b4fa3c7afbb6504723b061687efe9d56627b7e5f889ea8",
+      "elapsed_seconds": 300.003,
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "parameters": [
+        19,
+        20,
+        0,
+        2,
+        1,
+        "component"
+      ],
+      "source_sha256": "555a3805bf686171c7f8da2c2e58418eb618f999fe8b3f336128497e86186e55",
+      "status": "timeout",
+      "timeout_seconds": 300,
+      "variables": 3035,
+      "github_job_id": 142138142066,
+      "github_run_id": 46500822083
+    },
+    {
+      "cadical_version": "2.1.2",
       "case": "39-20-19-2-1-P-generic",
       "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
       "clauses": 52673,
@@ -330,6 +381,54 @@
       "variables": 3034,
       "github_job_id": 142130650008,
       "github_run_id": 46498732560
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "39-20-19-2-1-P-proved-p3",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 54733,
+      "cnf_sha256": "3e271273385c7854074440f1716bb67f7ae09ea68c2fe9a62657cc14a390840e",
+      "elapsed_seconds": 300.003,
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "parameters": [
+        20,
+        19,
+        2,
+        1,
+        2,
+        "component"
+      ],
+      "source_sha256": "555a3805bf686171c7f8da2c2e58418eb618f999fe8b3f336128497e86186e55",
+      "status": "timeout",
+      "timeout_seconds": 300,
+      "variables": 3544,
+      "github_job_id": 142138142092,
+      "github_run_id": 46500822083
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "39-20-19-2-1-Q-proved-p3",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 54733,
+      "cnf_sha256": "1381d3519b742d6761b61bc00f9fc609febbc8adb6a8e1dcb1650b203386992e",
+      "elapsed_seconds": 300.008,
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "parameters": [
+        19,
+        20,
+        1,
+        2,
+        2,
+        "component"
+      ],
+      "source_sha256": "555a3805bf686171c7f8da2c2e58418eb618f999fe8b3f336128497e86186e55",
+      "status": "timeout",
+      "timeout_seconds": 300,
+      "variables": 3544,
+      "github_job_id": 142138142107,
+      "github_run_id": 46500822083
     },
     {
       "cadical_version": "2.1.2",
@@ -768,6 +867,30 @@
       "timeout_seconds": 300,
       "variables": 3034,
       "github_job_id": 142138142055,
+      "github_run_id": 46500822083
+    },
+    {
+      "cadical_version": "2.1.2",
+      "case": "39-21-18-3-0-Q-proved-clean",
+      "checker_sha256": "6ab7ba271a3293ca4c8074468ca7ba7dc0f6b5a39375ad7ed9366e83e7887acf",
+      "clauses": 53060,
+      "cnf_sha256": "d1a3efbd012f5d29b86a4ed7a22c0afe77225b217c5780a74f8f386a93fb5c0b",
+      "elapsed_seconds": 300.003,
+      "helper_sha256": "74de9df8307c7baf3680b477a7d59266e1eef9b26abb2aa380feef027e95517b",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "parameters": [
+        18,
+        21,
+        0,
+        3,
+        1,
+        "center"
+      ],
+      "source_sha256": "555a3805bf686171c7f8da2c2e58418eb618f999fe8b3f336128497e86186e55",
+      "status": "timeout",
+      "timeout_seconds": 300,
+      "variables": 3098,
+      "github_job_id": 142138142439,
       "github_run_id": 46500822083
     },
     {
