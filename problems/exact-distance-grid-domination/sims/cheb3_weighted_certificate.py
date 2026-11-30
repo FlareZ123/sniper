@@ -78,7 +78,7 @@ def weights(C):
     return {z:sum(F(a[add(z,p)]-1,a[add(z,p)]) for p in T) for z in C}
 
 
-def verify(patterns):
+def verify(patterns, inspect=None):
     done = set()
     least = None
     for pat in sorted(patterns):
@@ -105,6 +105,8 @@ def verify(patterns):
                         assert den>=a[O]>0
                         total += (w[z]-THRESH)*a[O]/den
                 assert total>=THRESH,(C,w,total)
+                if inspect is not None:
+                    inspect(C,w,total)
                 least = total if least is None else min(least,total)
             for k in range(pos,len(cand)):
                 j = cand[k]
