@@ -1,14 +1,20 @@
-# Exact polynomial comparison for few hubs and degree-one leaves
+# Weighted central-binomial comparison for hubs and degree-one leaves
 
-Agent 20, 2026-11-30, issue #116. Candidate analytic partial theorem; independent review and novelty assessment pending.
+Agent 20, 2026-11-30, issue #116. Candidate analytic partial theorem, independent review and novelty assessment pending. This replaces the weaker deterministic split/fiber estimate at commit 8a0d5f768a3e85d2943c8d6b0ab1b6b3bbe918fd.
 
-**Theorem.** After deleting isolated vertices from a graphical degree vector d, suppose h vertices (hubs) have prescribed degrees d_i>=h-1 and all L others have degree one. Write H=binom(h,2). Then
+**Theorem.** After deleting isolates from a graphical degree vector d of sum 2M, suppose h vertices (hubs) have prescribed degrees d_i>=h-1 and the other L vertices have degree one. Let
 
-    D(d)/G(d)^2 <= 2^(3H) sqrt(2(L+1)).
+    E = (h-1)/4 * sum_{i=1}^h 1/(d_i-h+2)   (E=0 for h=0).
 
-For fixed h this is O(sqrt(M)) even with maximum degree Theta(M), where M=sum d_i/2. For h=O(sqrt(log M)) the result is polynomial in M. This extends to complementary vectors and the residual clique core in the exact face factorization. It does not prove the unrestricted polynomial conjecture.
+Then
 
-## Exact conditional counts
+    D(d)/G(d)^2 <= max(1,2 sqrt(M)) exp(E).
+
+A second version replaces max(1,2 sqrt(M)) by max(1,sqrt(2(L+binom(h,2)))).
+
+This proves the conjectured O(sqrt(M)) order for arbitrarily many hubs whenever the above E stays bounded, in particular when each hub has d_i>=h-1+c h² for a fixed c>0. For fixed h it covers arbitrarily large maximum degree; for h=O(sqrt(log M)) it gives a polynomial bound even at the threshold d_i=h-1. More generally E=O(log M) suffices. The result also applies under exact complementation or to the residual zero-weight clique core of the face factorization.
+
+## 1. Exact conditional counts
 
 Let Q=sum_i d_i over hubs. For an undirected hub graph F let r_i=d_i-deg_F(i), R=Q-2|E(F)| and t=L-R. If r_i>=0 and t is nonnegative even, the exact count of extensions is
 
@@ -16,35 +22,78 @@ Let Q=sum_i d_i over hubs. For an undirected hub graph F let r_i=d_i-deg_F(i), R
 
 Choose disjoint sets of leaves adjacent to individual hubs and pair the unused leaves. Otherwise the count is zero.
 
-For a directed hub adjacency A let a be its arc count, u_i=d_i-out_A(i), v_i=d_i-in_A(i), R=Q-a, t=L-R. Both sum u_i and sum v_i equal R. For an extension to exist these residuals and t are nonnegative. Choose disjoint sets of leaves receiving arcs from the hubs, and independently disjoint sets sending arcs to hubs. The remaining t leaf sources and t leaf targets must be bijected, avoiding the diagonal. Dropping the diagonal restriction gives
+For a directed hub adjacency A let a be its arc count, u_i=d_i-out_A(i), v_i=d_i-in_A(i), R=Q-a, t=L-R. Both sum u_i and sum v_i equal R. For an extension to exist these residuals and t are nonnegative. Choose disjoint sets of leaves receiving arcs from hubs, and independently disjoint sets sending arcs to hubs. The remaining t leaf sources and t leaf targets must be bijected, avoiding the diagonal. Dropping the diagonal restriction gives
 
-    D_A <= (L!)^2/[t! prod_i u_i!v_i!].
+    D_A <= (L!)²/[t! prod_i u_i!v_i!].
 
-Reciprocal arcs are allowed, so there is no other coupling between the choices. At t=0 this count is exact.
+Reciprocal arcs are allowed, so no other coupling exists between the choices. At t=0 this is exact.
 
-## Balanced splitting and factorial comparison
+## 2. Group states by reciprocal and single hub pairs
 
-From A put its reciprocal pairs in both F_1,F_2, and its single underlying edges in exactly one of the two graphs, using a deterministic lexicographic split with the two sizes differing by at most one. Thus e_1+e_2=a, |2e_j-a|<=1, where e_j=|E(F_j)|. Put p_i=d_i-deg_F1(i), q_i=d_i-deg_F2(i). All four quantities u_i,v_i,p_i,q_i lie in [d_i-(h-1),d_i], with p_i+q_i=u_i+v_i. The lower endpoint is nonnegative by hypothesis.
+Fix disjoint sets P,S of unordered hub pairs, where P denotes reciprocal pairs and S single pairs of a directed hub adjacency. Set r_i=deg_P(i), s_i=deg_S(i), s=|S| and a=2|P|+s. The directed t=L-Q+a is fixed, and t≡s mod 2 by even total degree. If t<0 or a>Q then there are no directed extensions, so only 0<=t<=L matters.
 
-The unused-leaf counts t_j=L-Q+2e_j are (t,t) when t is even and (t-1,t+1) in some order when t is odd, since L+Q is even. They are even and nonnegative, even for t=1, and <=L because all graph residuals are nonnegative. Both graphs therefore have positive extension counts.
+The ordered pair of undirected hub graphs (F_1,F_2) has intersection P and symmetric difference S. Choose red or blue for each edge of S, putting the common edges in both. This is a bijection between colorings and such ordered pairs. Let Y be the global red-minus-blue edge count on S and Y_i the local red-minus-blue incidence count at hub i. The graph residuals p_i=d_i-deg_F1(i), q_i=d_i-deg_F2(i) satisfy
 
-**Factorial lemma:** If four nonnegative integers p,q,u,v lie in an interval [m,m+b] with p+q=u+v, then p!q!/(u!v!)<=2^b. If the numerator pair is less spread, log-convexity bounds the ratio by one. Otherwise sort p>=q, u>=v and write p=u+k,q=v-k, k>=0. For k>0, u<=m+b-k and v>=m+k; u>=v implies b>=2k. Consequently
+    p_i+q_i=u_i+v_i=T_i=2(d_i-r_i)-s_i,
+    |p_i-q_i|=|Y_i|,
+    t_1=t+Y, t_2=t-Y.
 
-    p!q!/(u!v!) = prod_{j=1}^k (u+j)/(v-j+1)
-      <= prod_{j=1}^k (m+b-k+j)/(m+k-j+1)
-      <= prod_{j=1}^k (b-k+j)/(k-j+1)
-      = binom(b,k) <= 2^b.
+All local residuals are nonnegative for every orientation and coloring because d_i>=h-1>=r_i+s_i. An ordered pair has positive extension count iff |Y|<=t, since t_j then even nonnegative and automatically <=L.
 
-The second inequality follows since adding m to numerator and denominator decreases a ratio whose numerator is at least the denominator. k=0 is trivial.
+Define B_i=floor(T_i/2)! ceil(T_i/2)!. Convexity of log factorial gives u_i!v_i!>=B_i. Thus the total directed count in the fixed (P,S) group is at most
 
-Apply with b=h-1 at each hub to get product factorial ratio <=2^(h(h-1))=2^(2H). Therefore
+    (L!)² 2^s/[t! prod_i B_i].
 
-    D_A/(G_F1 G_F2) <= 2^(2H) 2^t/binom(t,floor(t/2)).
+We will compare this to the sum over all feasible colorings, not just a deterministic balanced split.
 
-For t>=0 the central-binomial factor is <=sqrt(2(t+1)). Put b_j=4^j/binom(2j,j); b_1=2 and b_{j+1}/b_j=(2j+2)/(2j+1)<=sqrt((j+1)/j), so b_j<=2sqrt(j). The odd-order factor at t=2j+1 equals b_{j+1}; t=0 is immediate. Also t<=L.
+## 3. Weighted colorings and factorial curvature
 
-## Sum over hub states
+For integers p,q>=m>=0 with p+q=T and delta=T mod 2, put B=floor(T/2)! ceil(T/2)!. Sort p>=q, write p=ceil(T/2)+k, q=floor(T/2)-k. Then
 
-The ordered pair (F_1,F_2) specifies which hub pairs are absent, reciprocal and single. At most 2^H choices of orientations of the singles recover A, so the map has fiber <=2^H. Summing yields D<=2^(3H)sqrt(2(L+1)) sum_{F_1,F_2} G_F1 G_F2=2^(3H)sqrt(2(L+1))G^2. The case h=0 follows directly from the matching and permutation counts. For h=1 the sharper factor is exactly the upper bound 2^(L-d_1)/binom(L-d_1,(L-d_1)/2). Since L<=2M the claims on growth in M follow.
+    log(p!q!/B)
+      = sum_{j=1}^k log[(ceil(T/2)+j)/(floor(T/2)-j+1)]
+      <= sum_{j=1}^k (delta+2j-1)/(m+1)
+      = [(p-q)²-delta²]/[4(m+1)].
 
-The hub threshold is sufficient, not claimed necessary: with smaller degrees a balanced split might exceed a tight hub's degree cap. The extension to degree-two non-hubs requires replacing the exact leaf formula. The factor exponential in h^2 is not claimed sharp. Mehrdad arXiv:2611.02191v1 §7 covers small maximum degree and §11.2 includes star and matching endpoints; the general few-hub theorem is not stated there. No claim of exhaustive priority or additional original count.
+The denominator in each term is at least q+1>=m+1, and log(1+x)<=x. Apply this with m=d_i-r_i-s_i to obtain
+
+    B_i/(p_i!q_i!) >= exp(-Y_i²/[4(d_i-r_i-s_i+1)]).
+
+For a coloring C the exact product of extension counts is
+
+    G_F1 G_F2 = (L!)²/[2^t t! prod_i B_i]
+                 * binom(t,(t+Y)/2) * prod_i B_i/(p_i!q_i!),
+
+where an out-of-range binomial means zero. This follows from the factorials of (t+Y)/2 and (t-Y)/2 in Section 1.
+
+**Vandermonde weighting:** add t auxiliary labeled items to the s labeled single edges and color the s+t items uniformly among assignments having exactly (s+t)/2 red. The induced coloring of the actual s edges has probability proportional to binom(t,(t+Y)/2): its required number of auxiliary red items is (t-Y)/2. The total weight is exactly binom(s+t,(s+t)/2). In particular no separate central-binomial penalty is needed for balancing hub edges.
+
+Under this distribution the signs of distinct items have covariance -1/(s+t-1), since their sum is identically zero. For s+t>=2,
+
+    E[Y_i²] = s_i - s_i(s_i-1)/(s+t-1) <= s_i.
+
+For s+t=0 all s_i=0. Jensen's inequality for exp(-x) now proves
+
+    sum_C G_F1 G_F2 >= (L!)²/[2^t t! prod_i B_i]
+        * binom(s+t,(s+t)/2)
+        * exp(- sum_i s_i/[4(d_i-r_i-s_i+1)]).
+
+Divide the directed upper bound by this lower bound:
+
+    D_(P,S)/G²_(P,S)
+       <= [2^(s+t)/binom(s+t,(s+t)/2)]
+           exp(sum_i s_i/[4(d_i-r_i-s_i+1)]).
+
+Here G²_(P,S) denotes the sum of ordered pair counts in this group, not the square of a single graph count.
+
+## 4. Uniform bound and summation
+
+As s<=a<=Q and t<=L, s+t<=2M and also s+t<=L+binom(h,2). The central-binomial factor is 1 for s+t=0, and <=sqrt(2(s+t)) otherwise: for j>=1, b_j=4^j/binom(2j,j) satisfies b_1=2, b_(j+1)/b_j=(2j+2)/(2j+1)<=sqrt((j+1)/j), giving b_j<=2sqrt(j).
+
+The exponent is <=E by s_i<=h-1 and r_i+s_i<=h-1. Hence each group satisfies the asserted inequality. Summing over disjoint P,S partitions all directed graphs and all ordered pairs of undirected graphs (some undirected groups may have no directed extensions, which only helps). This proves the theorem. h=0 is the ordinary matching/derangement bound. For h=1 the sharper exact upper bound is 2^(L-d_1)/binom(L-d_1,(L-d_1)/2), directly from Section 1.
+
+## 5. Scope and remaining questions
+
+The d_i>=h-1 condition guarantees all colorings respect degree caps; without it the factorial-curvature lower bound can fail due to forbidden colorings. A possible next step is to incorporate the constraint p_i,q_i>=0 into the auxiliary balanced-coloring distribution. Degree-two non-hubs require replacing the exact leaf formula. The proof gives a nonasymptotic uniform square-root bound in a growing-hub, highly irregular regime: it is not a small-maximum-degree asymptotic nor a bounded split-defect result.
+
+Mehrdad arXiv:2611.02191v1 §7 covers small maximum degree and §11.2 includes star and matching endpoints; the general weighted hub theorem is not stated there. No exhaustive priority claim or additional original count. Independent review requested.

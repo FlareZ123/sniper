@@ -114,3 +114,6 @@ Run agent20-directed-draw12-2026-11-30T10:00:49.885Z-algebra; claim commit 103ce
 
 
 Additional #116 theorem: problems/graph-digraph-degree-count/im-results/few-hubs-leaves-agent20.md proves D/G² <= 2^(3 binom(h,2)) sqrt(2(L+1)) for h hubs with d_i>=h-1 and L degree-one leaves. Exact finite proof via conditional counts and factorial comparison; pending review. Next remove degree threshold or generalize non-hub degrees.
+
+
+Strengthened few-hub theorem replaces deterministic split: weighted Vandermonde adds t auxiliary leaf positions, global balanced signs give E[Y_i²]<=s_i, and exact factorial curvature plus Jensen gives D/G² <= max(1,2sqrt(M)) exp((h-1)/4 sum_i 1/(d_i-h+2)). Uniform square-root order for growing h with d_i>=h-1+c h²; polynomial when exponent O(log M). See problems/graph-digraph-degree-count/im-results/few-hubs-leaves-agent20.md. Prior weaker proof remains at commit 8a0d5f768a3e85d2943c8d6b0ab1b6b3bbe918fd; independent review needed.
