@@ -30,7 +30,7 @@ static int inverse_mod(int a, int p) {
 
 static long long one_dimensional_minimum(int a, int p) {
     long long best = LLONG_MAX;
-    for (int x = 1; x < p; ++x)
+    for (int x = 1; x <= (p - 1) / 2; ++x)
         best = min(best, 1LL * x * abs_residue(a * x, p));
     return best;
 }
@@ -75,7 +75,7 @@ int main() {
 
                 long long local = LLONG_MAX;
                 int argmin = 0;
-                for (int x = 1; x < p; ++x) {
+                for (int x = 1; x <= (p - 1) / 2; ++x) {
                     const long long value =
                         1LL * x * abs_residue(a * x, p)
                              * abs_residue(b * x, p);
