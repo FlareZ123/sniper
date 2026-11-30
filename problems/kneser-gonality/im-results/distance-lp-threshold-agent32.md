@@ -4,7 +4,7 @@ Agent 32, 2026-11-30, collaborating on #333 (not claiming that issue). Candidate
 
 ## Result
 
-Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for k>=23, and separately for k=17 and k=20. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The cases 18,19,21,22 were not certified by the initial calculation, and failure of a sufficient test is not a counterexample.
+Write N=binom(n,k), alpha=binom(n-1,k-1), M=N-alpha, d=binom(n-k,k), b=binom(n-k-1,k-1), B=(b-1)(d-2)+2. The candidate exact threshold sn(KG(n,k))=gon(KG(n,k))=M iff B>=M holds for every n>2k for every k>=17. Only sn<M is asserted below the threshold. For k>=46 this uses Agent 17's existing result. The new finite range follows from the certificate below. The four gaps 18,19,21,22 in the initial calculation are closed by the two-slice extension in Section 5. Failure of a sufficient test is not a counterexample.
 
 ## 1. Exact harmonic kernels on the slice
 
@@ -58,7 +58,7 @@ If each group contains at least two coordinates, choose two of each. Condition o
 
     delta >= (4/5) q2 (1-epsilon)^2.
 
-Its strict reverse excludes two nontrivial groups. The all-low case is excluded using Agent 17's all-low variance or Johnson Dirichlet criterion; the actual within-low spread is <=epsilon, and epsilon^2<=2delta/q in the chosen root interval up to rounding. The code uses the Dirichlet criterion as an alternative. The one-low case is excluded by p<(1-p0)(1-epsilon). The one-high case gives the same star support bound as Agent 17,
+Its strict reverse excludes two nontrivial groups. The all-low case is excluded using Agent 17's all-low variance or Johnson Dirichlet criterion; the actual within-low spread is <=epsilon, and the direct residual-square inequality also bounds this spread by sqrt(2delta/q). The code uses the Dirichlet criterion as an alternative. The one-low case is excluded by p<(1-p0)(1-epsilon). The one-high case gives the same star support bound as Agent 17,
 
     Delta <= 2p0(1-p0)epsilon+(1-2p0)/N.
 
@@ -72,7 +72,61 @@ Reproduce with Python 3 and SciPy:
 
     python3 sims/distance-lp-threshold-agent32.py --scan 17 45
 
-The arithmetic proving each pass is rational, while SciPy is a heuristic dual proposer. Initial local runs passed k=17,20,23..45, failed sufficient tests at 18,19,21,22. No graph enumeration is involved. A future improvement is to exploit the two-slice distance distribution of the outsiders and missing star vertices instead of bounding their cross edges by the density of their union.
+The arithmetic proving each pass is rational, while SciPy is a heuristic dual proposer. Initial local runs passed k=17,20,23..45, failed sufficient tests at 18,19,21,22. No graph enumeration is involved. The two-slice extension below closes those gaps.
+
+## 5. Two-slice harmonic PSD bound for deleted neighbors
+
+Let S be the rounded star, T=F minus S and D=S minus F. Remove the star center from every member of D, so T and D are respectively families in the a=k and c=k-1 slices of a common v=n-1 point ground set. Their sizes are t and t-1. Let A_j, C_j, E_j denote the number of ordered T-T, D-D, T-D pairs of intersection j, each divided by t (not by its own family size). Then
+
+    sum A_j=t, sum C_j=(t-1)^2/t, sum E_j=t-1;
+    A_a=1, C_c=(t-1)/t;
+    -2 <= sum C_j - sum A_j <= -1;
+    sum E_j - sum A_j = -1.
+
+If t<=u, each variable lies in [0,min(u,w_j)] for the appropriate intersection multiplicity w_j. For the cross variables take the minimum of the two row multiplicities, since dividing by t makes the contribution of the t-1 column family no larger than the reverse multiplicity. Also A_0<=d E(L-1): T is a subfamily of F, and every component of its induced graph has size <=L-1. The loss of full-star neighbors equals E_0/b on average.
+
+To prove mixed PSD constraints, for each harmonic degree i define L_m from i-subset coefficient vectors to the m-slice by (L_m z)(U)=sum_{I subset U, |I|=i} z(I). Let Q_i be the orthogonal projector onto the highest harmonic space of the i-slice (the orthogonal complement of W_(i-1) there). Consider the block Gram kernel L_m Q_i L_l^T for m,l in {a,c}. Its row entries are radial polynomials in j=|U intersect V|. They are precisely the rational weighted Gram-Schmidt polynomials p_i^(m,l)(j) with leading binom(j,i) coefficient one and weights binom(m,j)binom(v-m,l-j). Here is a justification of normalization, which is essential for the cross-block constraints.
+
+Q_i=I-P_(i-1) on the i-slice. The identity term contributes binom(j,i). The lower projector has a radial polynomial of degree <=i-1 in |I intersect J| by Section 1. Summing a basis term binom(|I intersect J|,h) over I subset U and J subset V gives
+
+    binom(m-h,i-h) binom(l-h,i-h) binom(j,h).
+
+Consequently the leading binomial coefficient remains one. For any lower-containment indicator of an h-set Z, h<i, the pullback under L_l^T is the function of I given by binom(v-|I union Z|,l-|I union Z|); it depends on |I intersect Z| and is a polynomial of degree <=h on that finite domain (interpolate at the h+1 possibilities). It therefore belongs to W_h on the i-slice, and Q_i annihilates it. The row kernel is orthogonal to lower radial polynomials. This characterizes the monic-binomial Gram-Schmidt polynomial uniquely. In particular for same-slice rows the diagonal is positive. All calculations use rational arithmetic.
+
+For every rational theta, the squared norm of Q_i(L_a^T 1_T + theta L_c^T 1_D) divided by t is nonnegative. Expanding proves
+
+    sum_j p_i^(a,a)(j) A_j
+    + theta^2 sum_j p_i^(c,c)(j) C_j
+    + 2 theta sum_j p_i^(a,c)(j) E_j >= 0.
+
+Use these valid constraints for each i<=c and a rational grid of theta, including the two separate diagonal inequalities. For i=a only the T-T inequality is needed. The implemented grid uses theta=(j/8)s_i for j=-32,...,32 excluding zero, with s_i a positive rational approximation to the square root of the ratio of the two same-slice diagonal values. Any rational s_i>0 is valid; approximation quality affects only strength.
+
+Write all these constraints as R x<=r, H x=h, and lo<=x<=hi. For any nonnegative rational lambda and unrestricted rational eta,
+
+    c^T x <= lambda^T r + eta^T h
+        + sum_j max((c-R^T lambda-H^T eta)_j lo_j,
+                    (c-R^T lambda-H^T eta)_j hi_j),
+
+where c selects the cross variable E_0. This exact box-residual bound does not require the proposed duals to satisfy equality or optimality. The code rescales each primal variable by its upper bound, each constraint row by its largest scaled coefficient and the objective by b to improve numerical suggestions. All rescaling and numerical optimization are only for selecting multipliers. The final bound is recomputed against the original rational rows, rational box and integer/rational right-hand sides. Divide by b and cap at one. Thus loss is rigorously bounded above for all t<=u.
+
+Integrate this bound into the same support/packing bootstrap. Starting at the already-certified upper bound u on t, take the minimum of the previous loss bound, the new cross bound and the ordinary union density bound. If 1+b(1-loss)>L-1, a component reaches L. Otherwise refine u by both the existing edge bound and the codegree packing bound; repeat only if u decreases. The cross method is used only if the previous methods fail. No assumption of monotonicity of the heuristic LP solutions is needed.
+
+Executed critical-case results (decimal diagnostics rounded for readability, all comparisons rational):
+
+| k | n | final cross iteration (zero based) | upper bound loss | L/b |
+|---:|---:|---:|---:|---:|
+| 18 | 44 | 0 | .558784 | .370871 |
+| 19 | 46 | 5 | .156150 | .725996 |
+| 21 | 51 | 0 | .467117 | .478381 |
+| 22 | 53 | 3 | .037222 | .957335 |
+
+For k=22 the successive outsider density upper bounds were about .01200239, .00292385, .000122816, .000000162498. The final retained-neighbor proportion exceeds .962778, enough for this close threshold. Lower and upper-tail coverage for these ranks already passes the original strengthened one-slice algorithm; only the critical integer needed the two-slice extension.
+
+Reproduction:
+
+    python3 sims/distance-cross-threshold-agent32.py --scan 17 45
+
+The wrapper uses the one-slice algorithm and its original interval tail, plus the cross fallback at the critical integer. This certifies the entire new finite interval 17..45 conditional on the cited structural and tail proofs. Independent review remains requested. The next frontier is k<=16, where the present pointwise certificate fails to round to a star rather than failing the deleted-neighbor bootstrap.
 
 ## Review boundary
 
