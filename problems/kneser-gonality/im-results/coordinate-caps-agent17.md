@@ -35,4 +35,4 @@ If any a_i>=B, the corresponding full-star outsiders number t_actual=N(p(1-k/n)-
 
 [Exact replay](../sims/coordinate-caps-agent17.py) reconstructs the rational PSD records (compressed JSON data only) and checks all nine negative caps and the three conditional positive exclusions. It imports the earlier local-retention replay code, not any optimizer. The same records passed exact local replay.
 
-A useful next step is a stronger Boolean moment / affine-coefficient obstruction exploiting these two-sided bounds. In particular at (9,23), all coefficients have span below .483, close to the joint Johnson/Kneser all-low Dirichlet exclusion threshold (about .465). The cubic Hermite moment envelope, ordinary variance bound, and the currently available Dirichlet criterion do not close this gap. Do not report any of the nine pairs as resolved by this note.
+The stronger [ordered-gap Dirichlet argument](ordered-gap-agent17.md) now combines these two-sided bounds with hypergeometric prefix-sum constraints and proves the three positive-cap pairs (6,16),(9,23),(10,25). The present cap note by itself proves only necessary conditions; six other pairs remain.
