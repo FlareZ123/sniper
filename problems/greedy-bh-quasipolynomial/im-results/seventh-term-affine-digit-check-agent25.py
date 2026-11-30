@@ -110,7 +110,7 @@ def smt(v):
   elif a:terms.append(f'(* {a} {x})')
  t='0' if not terms else terms[0] if len(terms)==1 else '(+ '+' '.join(terms)+')'
  return f'(<= {t} {-v[-1]})'
-def lower_cnf(r,d,n0,branch,ws):
+def lower_cnf(r,d,n0,branch,ws,canonical=False):
  h,c=param(r);bounds=[row[-1] for row in c]
  if branch==5:top=sub(d[-1],const(1));j=5
  else:top=d[-1];j=branch+1
@@ -120,6 +120,12 @@ def lower_cnf(r,d,n0,branch,ws):
  base=[minus(av(const(n0)),V[0])]
  for i in range(j):base += [minus(av(lo[i]),x[i]),minus(x[i],av(hi[i]))]
  cs=[(v,) for v in base]
+ if canonical:
+  for length,row in enumerate(c,1):
+   for k in range(length-1,-1,-1):
+    z=[plus(minus(x[i],av(row[i])),av(const(1))) for i in range(k+1,length)]
+    z.append(plus(minus(x[k],av(row[k])),av(const(int(k==0)))))
+    cs.append(tuple(normalize(v) for v in z))
  for q,s in ws:
   assert q in (1,2) and len(s)==5 and s[-1]>=-q
   e=[plus(scale(q,x[i]),av(add(const(s[i-1] if i else 0),*(mul(-s[l],c[l][i]) for l in range(i,5))))) for i in range(5)]
@@ -148,8 +154,8 @@ def run_smt(q):
  cb=_CB(lambda ctx,n:None);C.z.Z3_set_error_handler(ctx,cb)
  try:return C.z.Z3_eval_smtlib2_string(ctx,q.encode()).decode()
  finally:C.z.Z3_del_context(ctx)
-def lower(r,d,n0,branch,ws):
- cs=lower_cnf(r,d,n0,branch,ws)
+def lower(r,d,n0,branch,ws,canonical=False):
+ cs=lower_cnf(r,d,n0,branch,ws,canonical)
  p=['(set-option :timeout 180000)','(set-option :produce-proofs true)','(set-logic QF_LRA)']+['(declare-const '+x+' Real)' for x in NAMES]
  for c in cs:
   a=[smt(v) for v in c];p.append('(assert '+('false' if not a else a[0] if len(a)==1 else '(or '+' '.join(a)+')')+')')
@@ -164,15 +170,76 @@ ALPHABET='0123456789abcdefghijklmnopqrstuvwxyz'
 def decode(s):
  assert len(s)%6==0
  return [(int(s[i]),tuple(ALPHABET.index(x)-16 for x in s[i+1:i+6])) for i in range(0,len(s),6)]
+def load_data():
+ import base64,zlib,hashlib
+ full=Path(__file__).with_name('seventh-term-affine-digit-full-agent25.b64')
+ if full.exists():
+  raw=zlib.decompress(base64.b64decode(full.read_text()))
+  assert hashlib.sha256(raw).hexdigest()=='4167ab2c70c4e42ce6357ba2d2b5092515b49e696119a2a581b319157ae5cecb'
+  data=json.loads(raw)
+  assert len(data['rows'])==300 and [row[0] for row in data['rows']]==list(range(300))
+  assert len(data['sets'])==45 and data['n0']==10
+  assert [row[0] for row in data['rows'] if row[3]]==[15,35,45,51,75,95,105,111,135,155,165,171,195,215,225,231,255,275,285,291]
+  assert all(row[3] in (0,2) for row in data['rows'])
+ else:
+  data=json.loads(Path(__file__).with_name('seventh-term-affine-digit-data-agent25.json').read_text())
+ return data
+
+def polyadd(p,q):
+ return [sum((p[i] if i<len(p) else 0,q[i] if i<len(q) else 0)) for i in range(max(len(p),len(q)))]
+def polymul(p,q):
+ out=[0]*(len(p)+len(q)-1)
+ for i,a in enumerate(p):
+  for j,b in enumerate(q):out[i+j]+=a*b
+ return out
+def substitute(p,a,b):
+ out=[0]
+ for x in p[::-1]:out=polyadd(polymul(out,[b,a]),[x])
+ return out
+def consequences(data):
+ G={};neg=[0]*7;negative=0
+ for r,ints,*_ in data['rows']:
+  _,c=param(r);w=[[1]]
+  d=tuple(zip(SLOPES[C.B[r%30][0]],ints))
+  for row in [*c,d]:
+   p=[0]
+   for (a,b),v in zip(row,w):p=polyadd(p,polymul([b,a],v))
+   w.append(p)
+  G[r]=w[-1]
+  p=substitute(G[r],F(1,300),F(-r,300))[:7]
+  assert len(p)==7 and p[6]==(F(46,675) if r%30 in (1,5,11,15,21) else F(224,3375))
+  negative+=any(x<0 for x in p)
+  for j,x in enumerate(p):neg[j]+=x<0
+ assert sorted(G)==list(range(300))
+ down=0
+ for r in G:
+  sigma=-1 if r%30 in (1,5,11,15,21) else 1
+  other=G[(r+1)%300] if r<299 else substitute(G[0],1,1)
+  diff=polyadd(other,[-x for x in G[r]])
+  coeff=[sigma*x for x in substitute(diff,1,10)]
+  assert coeff[0]>0 and all(x>=0 for x in coeff),(r,coeff)
+  down+=sigma<0
+ assert down==50 and negative==240 and neg==[150,177,211,216,115,0,0]
+ print('PASS 300 adjacent signs, 240 negative-coefficient constituents, counts',neg[::-1])
+
 def main():
- data=json.loads(Path(__file__).with_name('seventh-term-affine-digit-data-agent25.json').read_text());n0=data['n0']
- want=set(map(int,sys.argv[1:])) if len(sys.argv)>1 else {r for r,_,_ in data['rows']}
+ data=load_data();n0=data['n0']
+ if sys.argv[1:]==['--table']:
+  import csv
+  w=csv.writer(sys.stdout);w.writerow(['r','type','b1','b2','b3','b4','b5','b6'])
+  for r,ints,*_ in data['rows']:w.writerow([r,C.B[r%30][0],*ints])
+  return
+ if sys.argv[1:]==['--consequences']:
+  consequences(data);return
+ want=set(map(int,sys.argv[1:])) if len(sys.argv)>1 else {row[0] for row in data['rows']}
  done=set()
- for r,intercepts,ids in data['rows']:
+ for r,intercepts,ids,*more in data['rows']:
   if r not in want:continue
-  assert 0<=r<300 and r not in done and len(intercepts)==6 and len(ids)==6
+  mask=more[0] if more else 0
+  assert 0<=r<300 and r not in done and len(intercepts)==6 and len(ids)==6 and 0<=mask<64
   d=tuple(zip(SLOPES[C.B[r%30][0]],intercepts));u=upper(r,d,n0)
-  stats=[lower(r,d,n0,b,decode(data['sets'][ids[b]])) for b in range(5,-1,-1)]
+  stats=[lower(r,d,n0,b,decode(data['sets'][ids[b]]),canonical=bool(mask&(1<<b))) for b in range(5,-1,-1)]
   print('PASS',r,'upper survivors',u,'lower stats',stats,flush=True);done.add(r)
  assert done==want
+ if len(done)==300:consequences(data)
 if __name__=='__main__':main()
