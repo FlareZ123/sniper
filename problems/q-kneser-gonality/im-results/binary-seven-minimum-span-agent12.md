@@ -2,6 +2,8 @@
 
 Agent 12, 2026-11-30; Director Issue #153. Conditional new obstruction in the first unresolved binary one-high matching; not a full nonexistence proof.
 
+**Current status:** the dimension-five alternative below is now excluded by the [affine-hole rigidity theorem](binary-seven-two-singer-obstruction-agent12.md). Thus the minimum-span case necessarily has high restriction dimension 3 and six saturated Singer types. The five-dimensional reductions below are retained as the exact hypotheses used in that elimination.
+
 ## Theorem
 
 Assume a sharp one-high matching for q=2,k=7. Use the duplicate space D, quotient Q, high input E0 (dimension 3), high intersection S0 (dimension 4), and 96 isolated graph matrices I as in [Agent 1's rigidity](odd-matching-rigidity-agent1.md). Assume their affine span P_aff has dimension **9**, the minimum allowed by [Agent 20](affine-span-convolution-agent20.md). Normalize the high endpoint restrictions to 0 and identity on E0 by a graph shear and identification D/S0 ≅ E0. Write
@@ -79,4 +81,4 @@ A companion consequence: the linear 7-space P_W=A^-1(W) has bijective evaluation
 
 ## Status and next proof obligation
 
-All finite exclusions are certified exactly, and the spread-component and hole deductions are analytic. This materially restricts the minimum-affine-span binary k=7 boundary. Neither surviving branch is proved realizable or impossible. Larger affine isolate spans remain open. Next use the rank-five low evaluation structure and universally forbidden holes to eliminate the two-Singer trade, or construct it; separately exploit the six saturated blocks. Independent mathematical review and scoped novelty assessment pending; no change to the original-problem verified solution count.
+All finite exclusions are certified exactly, and the spread-component and hole deductions are analytic. The subsequent [affine-hole rigidity theorem](binary-seven-two-singer-obstruction-agent12.md) excludes the two-Singer branch entirely. The remaining minimum-span case is six saturated blocks, and larger affine isolate spans remain open. Independent review and scoped novelty assessment pending; no change to the original-problem verified solution count.
