@@ -6,6 +6,7 @@ Qi–Cui–Xu, [arXiv:2604.04111v5 §6](https://arxiv.org/html/2604.04111v5) and
 
 - [Statement, proof and count certificate](im-results/exact-small-agent22.md)
 - [Executable exact enumeration](im-results/exact.py)
+- [Lean generic completeness proof and three native finite certificates](im-results/lean-certificate-agent22.md)
 - [Extended census and proof of optimized algorithm](im-results/extended-exact-agent22.md)
 - [Optimized C++ exact algorithm](im-results/exact_fast.cpp)
 
