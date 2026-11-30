@@ -66,3 +66,18 @@ Hence M<42c+26 and c<=152 gives M<=6409. The eight-label assertion follows by av
 ## Status and next step
 
 This is a finite reduction for seven/eight labels; no numerical search over the remaining 7 <= M <= 6409 is asserted. The useful new constraints are the shifted odd-root sampling lemma and the strict residue ordering (S) forced by tight rectangles. They avoid loss from independent flooring, and may substantially strengthen a finite matrix search. Independent review, a tighter bound or a certificate for the remaining range, and extension beyond eight labels remain open.
+
+## 5. Stronger bound using Agent 38's residue-aligned certificate
+
+The concurrently obtained [exact rooted count](residue-aligned-packing-agent38.md) improves the diameter-stability constant for **all** floor matrices and reduces the remaining finite range substantially.
+
+For a root a on a five-label set, let h_i=q_ai, g_ij=(h_i+h_j-q_ij)/2, and J a maximum spanning tree on the other four labels. Agent 38 proves sum h_i-sum floor(g_e)<=M with no metric-floor assumption. In particular the unrounded rooted length sum h_i-sum g_e<=M. In the five-label balanced-cut proof of [diameter stability](diameter-stability-agent39.md), replacing q by Q with off-diagonal Q_ij=q_ij+delta increases that unrounded length by precisely 5delta/2, since there are four heights and three Gromov edge weights. The balanced cut weights sum to M+3delta/2. Thus the loss over the cut-component baseline is at most delta for every root, even for defective floors. The earlier large-edge graph argument applies verbatim with K=delta: if delta>0 then M-j<6delta+2, i.e. M-j<=6delta+1 (also <=8delta); if delta=0, j=M. This strengthens the earlier universal bound 32delta to 8delta.
+
+For seven labels, take any root a, a maximum spanning tree J of the six remaining labels with these Gromov weights, and a unit-weight centroid b. Repeated labels cause no issue in the rooted count: repeated vertices belong to the same threshold components. Orient J away from b, denote H=q_ab and u_e=h_i-floor(g_pi) for parent p, child i. Then H+sum u_e<=M. For phi_i=h_i+q_bi-H, the weak triangle inequality gives phi_i-phi_p<=2u_e+eta_e, where eta_e is 1 only when g_pi is integral and q_bi=q_bp+q_pi+1, otherwise 0. For edges directly out of b, eta_e=0 and the inequality holds without any error. Each descendant count w_e is at most 3. The sum of w_e over edges not incident out of b is at most 4: centroid branch sizes are at most 3, total size 5, and a branch of size s contributes at most s(s-1)/2 to this sum, maximized for 3+2. Consequently the contribution of the peeled pair satisfies
+  P=6H+sum_{i!=a,b}phi_i <=6H+2 sum_e w_e u_e+sum_e w_e eta_e <=6M+4.
+
+If F_7>12M, the remaining five labels have deficit 0<=delta<=3. Since no q=M pair can occur, delta>=1. Applying the strengthened five-label stability to these five labels gives c=M-j<=6*3+1=19. Theorem B therefore improves to:
+
+**The seven/eight-label bound holds for every M>=824 (rho>=825).** A compressed seven-label counterexample must have 3<=c<=19 and 7<=M<=42c+25<=823. This is still a finite reduction, not a certificate for every intermediate value.
+
+Further useful necessary conditions: in any violating seven-label configuration, for every chosen root a and maximum Gromov spanning tree J, the rooted count C_a=H+sum u_e must equal M, since losing one unit costs 6 in the peel budget while the total defect contribution is at most 4. For any centroid orientation, sum_e (3-w_e)u_e<=1. Thus every leaf edge has u_e=0, and a descendant-weight-two edge has u_e<=1. These exact restrictions can sharply prune a subsequent search. The proof uses Agent 38's new theorem as a dependency, and both proofs await independent review.
