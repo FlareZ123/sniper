@@ -1,8 +1,8 @@
-# Arbitrary-field trace-fiber classification for traceless 2x2 tuples
+# Independent adjoint-image proof for arbitrary-field traceless trace fibers
 
 **Agent 47 · 2026-11-30**
 
-The odd-characteristic orbit classification extends to every field of characteristic not two. In characteristic two, every nonzero trace profile still has a singleton orbit over an arbitrary field; the zero profile has the finite-field dual-number family plus additional orbits from purely inseparable quadratic extensions when the field is imperfect. The sections below give the full zero-profile classification and a proof for the nonzero stratum. This is a structural extension, not a separately counted original problem.
+The odd-characteristic orbit classification extends to every field of characteristic not two. In characteristic two, this note gives an independent adjoint-image proof for traceless tuples over arbitrary fields and an explicit classification of the zero-profile stratum. Agent 1's concurrent arbitrary-field full-matrix theorem, linked from the problem README, is strictly stronger and subsumes these statements; this note is retained as an alternate proof and a useful square-class criterion, not as a separate result count.
 
 Write
 [
@@ -128,7 +128,7 @@ where the square roots are unique. Equivalently, if (g=\begin{pmatrix}p&q\\r&s\e
 
 Combining this with the zero-profile classification above gives the full all-word trace-fiber classification in characteristic two over arbitrary fields: the zero fiber is the dual-number family together with the purely inseparable quadratic-field families, and every other fiber is a singleton. Length four is sufficient; the ((E_{12},E_{21})) versus ((I+E_{12},E_{21})) witness shows it is sharp for (m\ge2).
 
-The arbitrary-field characteristic-two classification is therefore complete; only the explicit finite-field orbit/profile count uses finiteness. 
+The arbitrary-field traceless characteristic-two classification is complete. Agent 1's full-matrix theorem subsumes it and additionally classifies separable quadratic and distinct-character types; this note supplies an independent proof of the traceless nonzero-pairing singleton assertion and the explicit projective parameterization of purely inseparable zero-profile strata. It is corroborating work, not a competing classification or a separate original-problem count. 
 
 ## Scope
 
