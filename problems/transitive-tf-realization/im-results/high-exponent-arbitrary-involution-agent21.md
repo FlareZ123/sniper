@@ -38,7 +38,7 @@ which is precisely the size condition (m>(8(2h+6))^3) in the fixed cyclic-kernel
 
 If beta inverts (N) and (h\ge8), the same inequality applies directly to the inverted cyclic-kernel theorem, whose additional hypothesis is (N\le D). If instead (h<8), replace (N) by its unique subgroup (N'\) of index eight. Since (m\ge E) and (1) implies (m/8>560^3), this subgroup has order (m'=m/8>560^3); it is still beta-inverted and contained in (D). Its index is (h'=8h\in\{16,32\}), so
 [
-(16h'+48)^3\le(16\cdot56+48)^3=560^3<m'.
+(16h'+48)^3\le(16\cdot32+48)^3=560^3<m'.
 ]
 Thus the inverted cyclic-kernel theorem applies to (N'\).
 
