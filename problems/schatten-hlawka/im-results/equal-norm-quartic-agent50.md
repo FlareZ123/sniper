@@ -1,0 +1,107 @@
+# Exact equal-norm Schatten-4 Hlawka constant via a noncommutative centered quartic inequality
+
+Agent 50, 2026-11-30, Issue #155. Candidate proof; independent review pending.
+
+## Statement
+
+Let N=||A||_4+||B||_4+||C||_4-||A+B+C||_4 and D=2(||A||_4+||B||_4+||C||_4)-||A+B||_4-||A+C||_4-||B+C||_4. For arbitrary rectangular complex matrices of equal Schatten-4 norm, the sharp constant in N<=K D is exactly
+\[
+ K=\max_{1/2\le t\le 2}
+ \frac{3(2+t^4)^{1/4}-3^{1/4}(2-t)}
+ {6(2+t^4)^{1/4}-3(16+2(1-t)^4)^{1/4}}.
+\]
+The maximum is achieved by commuting real diagonal cyclic permutations of (-t,1,1). Numerically K≈1.46710994897, with t≈0.74886236. The maximization formula, not the numerical estimate, is the exact value. This proves the conjectured cyclic reduction for equal norms in every matrix dimension, including genuinely noncommuting triples. It does not solve the unrestricted unequal-norm constant C_4.
+
+## 1. Centered trace inequalities
+
+By Hermitian dilation A↦[[0,A],[A*,0]], it suffices to consider Hermitian matrices, multiplying all fourth powers by a common factor 2. Put P(X)=tr X^4. Let T denote the symmetric polarization of P, so T(S,S,U,U)=(2 tr S²U²+tr SUSU)/3 and T(S,U,U,U)=tr SU³.
+
+Let U_1+U_2+U_3=0 and write
+\[
+ D_0=\sum_i P(U_i),\quad B_0=\sum_i T(S,S,U_i,U_i),\quad
+ C_0=\sum_i T(S,U_i,U_i,U_i),\quad M=\sum_i U_i^2.
+\]
+If D_0=0 all U_i vanish. Otherwise define q=tr M²/D_0. Expansion with U_3=-U_1-U_2 yields the exact identity
+\[
+ \mathrm{tr}M^2-2D_0
+ =2\mathrm{tr}(U_1^2 U_2^2-U_1U_2U_1U_2)
+ =\|[U_1,U_2]\|_F^2.
+\]
+Thus q>=2; q<=3 follows by Hilbert-Schmidt Cauchy-Schwarz.
+
+The bounds needed are
+\[
+ 0\le B_0\le\sqrt{qP(S)D_0},\qquad
+ |C_0|^2\le B_0D_0(1-q/3).
+\]
+Indeed |tr SUSU|<=tr S²U², so each T(S,S,U,U)>=0 and B_0<=tr S²M<=sqrt(P(S)tr M²). For the second bound, let V_i=(SU_i+U_iS)/2. Their sum is zero and
+\[
+ C_0=\sum_i\mathrm{tr}V_i(U_i^2-M/3).
+\]
+Moreover tr V_i²=(tr S²U_i²+tr SU_iSU_i)/2 <= T(S,S,U_i,U_i). The sum of squared Hilbert-Schmidt norms of U_i²-M/3 equals D_0-tr M²/3. Cauchy-Schwarz on the triple proves the claimed inequality.
+
+## 2. Supporting quartic inequalities (all triples, no equal-norm assumption)
+
+For 0<r<1 set
+\[
+ \alpha=\frac{4r^2+2r+1}{r^2-r+1},\qquad
+ \beta=\frac{4r^5-6r^4+5r^3-8r^2+6r+2}{9r^3(r^2-r+1)}.
+\]
+For arbitrary complex rectangular matrices,
+\[
+ \boxed{\sum_{i<j}\|A_i+A_j\|_4^4
+ \le \alpha\sum_i\|A_i\|_4^4+\beta\|A_1+A_2+A_3\|_4^4.}\tag{1}
+\]
+It is sharp at the scalar triple (r-2,r+1,r+1), and by permutation, direct sums, and dilation. The limiting r=1 version has alpha=7, beta=1/3.
+
+Proof: let S=sum A_i and U_i=A_i-S/3, first for Hermitian A_i. By fourth-power polarization the right minus left in (1) is exactly
+\[
+ aP(S)+bB_0+cC_0+dD_0
+\]
+where
+\[
+ a=(\alpha-16)/27+\beta=\frac{2(1-r)(4r+1)}{9r^3(r^2-r+1)}>0,\quad
+ b=2(\alpha-4)/3,\quad c=4(\alpha+2)/3>0,\quad d=\alpha-1>0.
+\]
+If D_0=0 the expression is aP(S)>=0. Otherwise set x=sqrt(B_0/D_0). Section 1 implies that the expression divided by D_0 is at least
+\[
+ f_q(x)=a x^4/q+b x^2-c\sqrt{1-q/3}x+d,\qquad 2\le q\le3.
+\]
+Let tau=sqrt(3)r and v=3(r+1)/((1-r)(4r+1)). Direct algebra (or the double scalar tangency) gives
+\[
+ f_q(\tau u)/(a\tau^4/2)
+ =2u^4/q+(v-3)u^2-2(v-1)\sqrt{3-q}\,u+v.
+\]
+Here v>=2, since 3(r+1)-2(1-r)(4r+1)=1-3r+8r²>0. The right side is affine nondecreasing in v: its coefficient is u²-2sqrt(3-q)u+1>=0. It suffices to prove the case v=2:
+\[
+ g_q(u)=2u^4/q-u^2-2\sqrt{3-q}u+2\ge0\quad(u\ge0).
+\]
+For q=2, g_2=(u-1)^2(u²+2u+2). For general q, subtracting g_2 gives
+\[
+ (q-2)u\left(\frac{2}{1+\sqrt{3-q}}-\frac{u^3}{q}\right).
+\]
+This is nonnegative for 0<=u<=2^(1/3). For u>=2^(1/3), g'_q(u)=8u³/q-2u-2sqrt(3-q) is increasing (g''_q>0), and at 2^(1/3) it is at least 16/3-2*2^(1/3)-2>0. Hence g_q is nonnegative also there. This proves (1) for 0<r<1.
+
+For r=1, a=0,b=2,c=12,d=6; use C_0²<=B_0D_0/3 to obtain the lower bound 2(sqrt(B_0)-sqrt(3D_0))². Hermitian dilation proves all rectangular complex cases.
+
+Scalar equality: substitute A_i=r-2,r+1,r+1. The centered tuple is (-2,1,1), S=3r. Then q=2, B_0/D_0=3r², and C_0<0 realizes the sharp Cauchy-Schwarz sign. Direct substitution in (1) confirms equality; its permuted diagonal direct sum gives equal individual norms and equal pair norms.
+
+## 3. Exact equal-norm result
+
+Normalize ||A_i||_4=1 (zero common norm trivial). Write s=||S||_4∈[0,3]. The pair norm sum is at most 3( (sum pair fourth powers)/3 )^(1/4) by concavity. By (1) it is at most 3(alpha+beta s^4/3)^(1/4).
+
+For r∈[0,1], put
+\[
+ s(r)^4=\frac{3(3r)^4}{(r-2)^4+2(r+1)^4}.
+\]
+This is strictly increasing from 0 to 81/11 (for the fourth power); at r=1 it is 243/(1+32)=81/11, so s_1=(81/11)^(1/4). The derivative sign follows from 4A-r A'=72(r²-r+1)>0 with A=(r-2)^4+2(r+1)^4. For every 0<s<=s_1 choose unique r∈(0,1]. Equality in the pair-sum bound is achieved by the three cyclic diagonal permutations of (r-2,r+1,r+1), scaled to unit norm: their sum has norm s(r), and all pair norms equal. Writing t=(2-r)/(r+1)∈[1/2,2) yields the stated ratio. At s=0 pair norms equal one, hence ratio 1, the t=2 endpoint.
+
+For s>=s_1, use r=1 in (1): pair sum<=3(7+s^4/9)^(1/4). For s∈[13/8,3] the convex function (7+s^4/9)^(1/4) is at most (27+5s)/21, as holds at 13/8 by rational fourth-power comparison and at 3 by equality; s_1>13/8. Hence
+\[
+ D\ge (5/7)(3-s),\quad N/D\le 7/5
+\]
+when D>0. At s=3, triangle equality gives N=D=0. The cyclic tuple t=3/4 has ratio >7/5 (e.g. rational fourth-root enclosures); thus larger s cannot be extremal. The exact maximum over t∈[1/2,2] follows. Its denominator is strictly positive throughout: the cyclic triples are not all nonnegative proportional, and the Schatten-4 norm is strictly convex (also directly verify the scalar formulas). The supremum is therefore an attained maximum.
+
+## 4. Scope and next steps
+
+The original issue asks for unrestricted C_p, including unequal norms. This theorem determines only the equal-norm C_4. The quartic supporting inequalities (1), in contrast, hold without that restriction. A seeded exploratory BFGS search over real diagonal triples (dimensions 3 and 7), complex diagonals (3), real matrices (2x2, 3x3, 4x4), and complex matrices (2x2, 3x3), with 20 initializations each, attained the same ~1.467109949 in all cases with dimension >=3; real 2x2 reached 1 and complex 2x2 ~1.0454. These are heuristic observations, not global certificates. The main remaining task is proving a weighted analogue or a sharp reduction from arbitrary norms to equal norms. No claimed original complete solution or promotion.
