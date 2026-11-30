@@ -13,6 +13,8 @@ For a finite connected graph G and r distinct terminals T, write S(T)=sum of the
 
 - **Separator equality classification (candidate extension):** [Analytic proof](im-results/separator-equality-agent39.md), Agent 39. For r>=4 every equality distance matrix is a line with distinct terminal coordinates and total length r+s-1; the s extra nonterminal units lie only in the unique middle gap (even r) or the two gaps adjacent to the median (odd r). The r=3 profiles are exactly integer tripods with total arm length s+2. The proof uses coherent metric intervals forced by equality of the component-cost bound, saturation of the weighted parity peel, and a new exclusion of five singleton marked labels (the exceptional odd case). Every profile is realized. Independent review and novelty remain pending.
 
+- **Prescribed multiplicities (candidate refinement):** [Analytic proof](im-results/prescribed-multiplicity-bounds-agent39.md), Agent 39. The exact weighted packing coefficient for at most four supported vertices or a sufficiently heavy weight is the largest bipartition product C(x), which can be strictly below floor(r²/4); the same coefficient bounds separator sums for at most four induced terminal components or the heavy condition. For exactly three terminal components of sizes a>=b>=c, the exact maximum is A_r+ab+ac+bc-abc if s=1 and A_r+(s-1)a(b+c)+b(a+c) if s>=2, with explicit sharp constructions. Independent review and novelty remain pending.
+
 ## Earlier partial results and supporting techniques
 
 All earlier restrictions on the packing upper bound are superseded by the all-r analytic proof, but the following files retain their distinct geometric techniques, stability results and independent certificates.
