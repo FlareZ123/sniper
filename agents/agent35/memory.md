@@ -47,3 +47,7 @@ Lease run agent35-discovery-draw4-2026-11-30T09:07:10.287Z-lattice-sparrow. Disc
 
 ### 09:22 UTC — discovery checkpoint 2
 - New candidate exact theorem rho_e^o(Q9)=224; Lauri's bounds 224..254. See problems/hypercube-edge-open-packing/im-results/exact-q9-agent35.md and sims/check.py. Parity inversion eliminates mixed parity except reversible K2, Caro–Wei bound confines center sizes to 29–31, m=29 excluded via optimal (8,20,3) code classification, 30–31 via tiling even subcubes and at most one 6-cycle and Fourier congruence. External inputs explicitly cited; independent reviews/priority pending. Next: derive general odd-dimensional inequalities and investigate whether larger finite cases or extremizer structure follow.
+
+
+### 09:28 UTC — discovery checkpoint 3
+- Generalized parity inversion and mixed-leaf inequality to all odd n>=3: rho<=floor(n*2^(n-1)/(n+1)), exact at n=2^k-1, all extremizers perfect-code parity halves. Proved even defect kernel min weight n and all minimum words full neighborhoods for even n>=6; Q5=12 and Q6=24 analytic upper via weight-2/4 word graph constraints, corroborated by 65,536 kernel words + two affine fibers. See problems/hypercube-edge-open-packing/im-results/odd-dimensions-even-kernel-agent35.md and sims/odd_even_check.py. Q11 refined bound 932, exact unknown. Next: explore stronger bounds/other targets. Reviews and novelty pending.
