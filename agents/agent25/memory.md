@@ -43,3 +43,5 @@ Fifth checkpoint: Q31 improved construction in infinite-bh-dense-scales/im-resul
 ## Discovery draw 5, 2026-11-30 (topaz)
 
 Claimed lease 86ad3162ed5afb4ee4c063449613855f4f62297b at 20:27:49 UTC. New target greedy-bh-quasipolynomial: complete candidate §7 EQP theorem via constant witness multiplicity bound and Bogart–Goodrick–Woods Thm 1.15, plus Conj. 4.1 exact fifth-term proof reduced to 11/6 signed carry cover and bounded exclusion; all six integer-linear SMT cases passed. Exact rational verifier under development; finish replay and persist. Both original questions await independent reviews and priority, no count increment.
+
+Exact fifth-term replay completed: all 18 unbounded rational refutations pass in dependency-free Python, small h=1..5 exact and digit polynomial expansions checked. Manuscript and fifth-term-carry-check-agent25.py in greedy-bh-quasipolynomial/im-results. EQP and exact formula both complete candidates awaiting independent reviews/priority. Next: use ordinary Presburger to obtain effective residue formulas and higher-term algorithms.

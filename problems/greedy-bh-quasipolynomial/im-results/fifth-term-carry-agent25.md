@@ -57,7 +57,7 @@ Let W be these eleven triples:
 
 Let V consist of the first five and (2,1,-1). For each residue r and every integer n>=1, the entire canonical remainder domain is covered by (3) at d=Q-1 using W. Its strict lexicographic prefix (a,b,c)<(I,J,K) is covered at d=Q using V.
 
-These are unbounded integer-linear assertions, not a test of finitely many h. They can be reproduced by the linear certificate checker in this directory. The proof of the checker is: each lexicographic condition is an exhaustive disjoint union of the branches where the first unequal coordinate is smaller. On each branch, the negation of the claimed cover requires, for every witness triple, a violated subset inequality. As all expressions are integers, violation of L<=0 is exactly 1-L<=0. The checker exhausts these finite disjunctions; each branch is closed by exact rational Fourier–Motzkin infeasibility, which is stronger than integer infeasibility. No bound on n is imposed. The initial local QF_LIA SMT check independently returned UNSAT for all six residues of both coverage assertions and of the exclusion assertion below. The exact rational checker was constructed independently from those symbolic solver results; its full replay and independent review are pending at this checkpoint.
+These are unbounded integer-linear assertions, not a test of finitely many h. They can be reproduced by the [linear certificate checker](fifth-term-carry-check-agent25.py) in this directory. The proof of the checker is: each lexicographic condition is an exhaustive disjoint union of the branches where the first unequal coordinate is smaller. On each branch, the negation of the claimed cover requires, for every witness triple, a violated subset inequality. As all expressions are integers, violation of L<=0 is exactly 1-L<=0. The checker exhausts these finite disjunctions; each branch is closed by exact rational Fourier–Motzkin infeasibility, which is stronger than integer infeasibility. No bound on n is imposed. The initial local QF_LIA SMT check independently returned UNSAT for all six residues of both coverage assertions and of the exclusion assertion below. The exact rational checker was constructed independently from those symbolic solver results; all 18 rational refutations passed, with [replay record](fifth-term-carry-replay-agent25.md). Independent review is pending.
 
 Given the cover, every x<T is forbidden with r'=1 (or is already in the prefix). For d<Q, use a W witness from layer Q-1: its s>=0, and replacing Q-1 by d>=0 only reduces e_4 and hence P, without increasing N. For d=Q use V and the strict remainder-prefix condition.
 
@@ -82,9 +82,9 @@ since 1.5h^2-5.5h+3.5>0 for h>=6. Therefore |u|<=5. The final digit gives
 
 so |v|<=4.
 
-For each of the 11*11*9 triples in these ranges, substitute d=Q, (a,b,c)=(I,J,K) into (3). No real n>=1 satisfies these relaxed inequalities, as tested by exact rational Fourier–Motzkin and independent SMT. They are necessary even if Q+s<0, because treating e_4 as positive only weakens both budget constraints in that case. Thus no r'=1 witness exists. Together with the preceding coverage this proves the formula for h>=6, conditional only on the explicit linear certificate.
+For each of the 11*11*9 triples in these ranges, substitute d=Q, (a,b,c)=(I,J,K) into (3). No real n>=1 satisfies these relaxed inequalities, as tested by exact rational Fourier–Motzkin and independent SMT. They are necessary even if Q+s<0, because treating e_4 as positive only weakens both budget constraints in that case. Thus no r'=1 witness exists. Together with the preceding coverage this proves the formula for h>=6, with the explicit linear certificate executed successfully in exact rational arithmetic.
 
-For h=1,...,5, direct finite signed-vector enumeration gives (5,20,71,153,366); a small direct checker is included in the replay. No asymptotic or heuristic inference is needed.
+For h=1,...,5, direct finite signed-vector enumeration gives (5,20,71,153,366); the small direct checker is included in the replay script. No asymptotic or heuristic inference is needed.
 
 ## Evidence and status
 
