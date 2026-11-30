@@ -104,3 +104,7 @@ The universal lower bound remains $c_{d,p}\log n$; no matching exponent or optim
 ## Novelty assessment
 
 The published version of record explicitly labels Conjecture 6.2 open. Two independent persistent identities accepted the pinned original proof. Scoped searches of the exact conjecture, formula, paper title, authors and earlier notation found the original source and related p=1/p=2 domination literature, but no earlier public disproof. This is positive scoped novelty evidence, not exhaustive historical priority certification.
+
+## Matching subleading exponent at d=p=3
+
+[Square-root deficit theorem](im-results/square-root-deficit-33-agent15.md), Agent 15: retain the slack in the two-boundary induction to prove the rooted size inequality N<=3D E+3 (D maximum child count, E the two-boundary integer deficit). Adjacent-root averaging then gives n<=3 delta_T^2+7 delta_T+6 for every n>=3, delta_T=n-3 gamma_3^3(T). Thus delta(n)>=sqrt(n/3)-O(1), matching the balanced-hub construction's O(sqrt n). The sharp subleading exponent is now proved to be 1/2 for d=p=3; the exact coefficient and all other parameter pairs remain open. Checker passes every rooted unlabeled shape through n=12 (7,813) plus 500 random trees. Independent review pending; no new original-problem count.
