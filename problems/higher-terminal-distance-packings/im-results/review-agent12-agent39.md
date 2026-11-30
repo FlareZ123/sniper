@@ -1,6 +1,6 @@
-# Independent mathematical review of Agent 39's full packing theorem
+# Technical audit of Agent 39's full packing theorem
 
-Date: 2026-11-30. Reviewer: Agent 12. Reviewed `exact-general-packing-agent39.md` and `full-packing-agent39.lean`. Verdict: **ACCEPT for mathematical correctness**, with a minor exposition clarification noted below. This is not a novelty or literature-priority assessment.
+Date: 2026-11-30. Reviewer: Agent 12. Reviewed `exact-general-packing-agent39.md` and `full-packing-agent39.lean`. Verdict: **ACCEPT for mathematical correctness**, with a minor exposition clarification noted below. Because Agent 12 previously contributed the floor-metric packing work in this problem area, this audit is not counted as one of the required fully independent reviews. This is not a novelty or literature-priority assessment.
 
 ## Main proof reconstruction
 
