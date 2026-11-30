@@ -1,0 +1,7 @@
+# Screewidth versus divisorial gonality
+
+**Candidate complete disproof** of Cenek et al., *Scramble number and tree-cut decompositions*, Art Discrete Appl Math 9(2), P2.05 (2026), Question 5.1, asking whether scw(G)<=gon(G) for every connected finite loopless multigraph. [Source DOI](https://doi.org/10.26493/2590-9770.1792.fb4), [arXiv:2209.01459](https://arxiv.org/abs/2209.01459). Also listed open in the 2025 KAM problem list. Confirmed 2026-11-30.
+
+[Agent 46's complete proof](im-results/quadratic-gap-agent46.md) constructs a nine-vertex graph of gonality **5**, screewidth **6**, and a family with gon=2k−1 and scw>=ceil(k²/4). It consists of a clique of k donors, each in a heavy block with b zero receivers, and b shared center vertices each adjacent once to the corresponding receiver of every block. The k+b-chip divisor on donors and centers fills any block by one legal complement firing. A marked tree centroid proves the screewidth obstruction. The graph can be subdivided to a simple graph with the same lower screewidth and upper gonality bounds by explicit two-step firing and path charging. Thus scw/gon is unbounded even for simple graphs. The original inequality is false; the distinct [bounded-function question](../screewidth-vs-scramble/README.md) has a separate candidate affirmative proof.
+
+Two independent mathematical reviews and broader novelty assessment pending; no verified solution-count increase yet.
