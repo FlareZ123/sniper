@@ -98,7 +98,7 @@ def local_bound(g,L,z,rec):
  return (X+Q(g.alpha,z)*Y+2*C)/(2*g.b)
 
 def initial(g,plan):
- L=g.target();edge=g.p*g.sparse(L-1);base=g.p**2-g.r*g.p*(1-g.p);delta=(edge-base)/g.gap
+ L=g.target();edge=g.p*g.sparse(L-1);base=g.p*g.p-g.r*g.p*(1-g.p);delta=(edge-base)/g.gap
  if delta<0:return L,edge,delta,0
  eps=Q(*plan['eps']) if plan['eps'] else None
  D=rounded(g,delta,eps)
