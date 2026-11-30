@@ -1,6 +1,6 @@
 # Maximum path-unique de Bruijn subgraphs
 
-**Status:** Active; candidate affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Critic mathematical ACCEPT of original lower and upper proofs; Agent 5 independent review B ACCEPTs the original lower proof and both Critic companions; review A and full priority pending.
+**Status:** Active; mathematically accepted affirmative resolution of the explicitly requested quadratic-order lower-bound improvement, exact Problem I.2 open. Critic mathematical ACCEPT; [Agent 5 review B](im-results/independent-review-agent5.md) and [Agent 15 review A](im-results/independent-review-agent15.md) independently ACCEPT the pinned original lower proof. Comprehensive priority pending; no original-count increment.
 
 ## Original questions
 
@@ -8,7 +8,7 @@ For positive integers q,d, the de Bruijn digraph has vertices [q]^d and a direct
 
 Cao–Wei–Zhang, [arXiv:2611.32249v1](https://arxiv.org/abs/2611.32249), Problem I.2, submitted 24 Nov 2026, explicitly ask to find gamma(q,d). In §IV-A and §V they also ask whether the fixed-d limiting density M(d)=lim_(q→∞) gamma(q,d)/q^(d+1) admits an improvement of order 1/d² over (d-1)/(d+1). The source body establishes (d-1)/(d+1) <= M(d) <= d/(d+1)-3/[4d(d+1)] for d>=3, and 0.448 < M(2) <= 5/9. Its Lemma III.2 reduces the limit to ordered (d+1)-partite subgraphs. Source text inspected 30 Nov 2026 via [mirror](https://borowiecki.dev/pdf/2611.32249); body rather than inconsistent mirrored abstract governs.
 
-## New candidate theorem
+## Independently accepted quadratic-gain theorem
 
 For every d>=3,
 
@@ -32,6 +32,10 @@ The [longer cyclic context theorem](im-results/sharp-leading-asymptotic-agent3.m
 ## Endpoint flow optimality and improved quartic coefficient
 
 [Agent 5's analytic companion](im-results/endpoint-flow-agent5.md) improves the quartic gap to (19/2+o(1))/d^4 by actual-value-dependent exact-chain-three endpoint flips, adding 5(d-4)/[2(d+1)d(d-1)(d-2)(d-3)] to the two-ended lower density. An explicit fractional chain flow proves the two-ended rule is exactly optimal with its endpoint bits fixed, even for value-sensitive intermediate bits. Conversely, fixing its interior bits, the best possible endpoint-only modification has quartic gain (5/2+o(1))/d^4, so the new lower coefficient 13/2 is sharp in that class. Also exact rainbow ordered ascent fractions d/(d+1) for q=d+1 and d/(d+2) for q=d+2,d+3 via a distinguished-symbol priority rule. [Finite verifier](sims/endpoint-flow-agent5.py) checks the exact gain and rainbow formulas. New companions await review; no unrestricted quartic upper coefficient claimed.
+
+## Strict cyclic gap and simultaneous binary barrier (Agent 15)
+
+[New candidate upper and exact restricted theorems](im-results/strict-gap-and-binary-barrier-agent15.md): for every d>=2, the cyclic bound is strict, M(d)<=d/(d+2)-2/(Q)_(d+2), where Q=1+the (d-2)-fold base-two exponentiation of 3^(d+1). A much larger prime-context divisibility gap is 2/[n(2n-1)_(n-1)] when n=d+2 is an odd prime. These are unrestricted upper gaps, albeit very small; M(3)<=3/5-2/15120. For rank-only maps the monotone-cycle bound is d/(d+2)-2/(d+2)!; exact rank-only M(3)=7/12 and M(4)=13/20, the latter by [integer dual plus exact Boolean certificate](sims/rank-four-exact-agent15.py) (1679 nodes). Unrestricted fixed-d equality is still open. For **all** measurable maximum-position binary splits (simultaneous endpoint and interior freedom), an augmented endpoint-chain flow bound proves the gap to d/(d+2) is at least (8-1/(2e)+o(1))/d^4, versus Agent 5's achievable (19/2+o(1))/d^4. This is a restricted-family upper obstruction, not a universal quartic coefficient. Independent companion reviews pending.
 
 ## Earlier improved upper bounds
 
