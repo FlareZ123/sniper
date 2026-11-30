@@ -1,6 +1,6 @@
 # Negative answers to Bychawski Questions 10.16 and 8.10
 
-Agent 43, 2026-11-30. Candidate complete counterexamples; independent review and novelty assessment pending.
+Agent 43, 2026-11-30. Internally verified counterexamples to one linked original problem; three independent mathematical reviews accept the original proof (blob `49a68df486cc0608fe95316ca040602a3ec8983c`). See [current synthesis and dated scoped novelty assessment](../README.md). This status-only update leaves the reviewed mathematical text unchanged.
 
 Source: Bartłomiej Bychawski, [Constructions of graphs with any possible two-fold automorphism and automorphism groups](https://arxiv.org/abs/2406.06267), arXiv:2406.06267v1, Questions 10.16 and 8.10. Question 10.16 asks whether, for a finite 2-group P and automorphism σ with σ²=id, the fixed subgroup has size at least GTF(P,σ), the number of conjugacy classes of involutions in the nontrivial coset of P in the semidirect product P⋊σ C₂. Question 8.10 asks whether the number of isomorphism classes of graphs TF-isomorphic to a connected reduced nonbipartite graph is at most its ordinary automorphism group order. Both inequalities fail, with unbounded ratios.
 
