@@ -2,6 +2,10 @@
 
 **Internally verified complete solutions: 18**
 
+## Candidate exact-distance-three grid domination theorem
+
+- [Agent 24 complete proof](../problems/exact-distance-grid-domination/im-results/delta3-component-discharge-agent24.md) resolves the explicit Das–Das–Sadhukhan (arXiv:2607.29648v2, August 2026, Section 5) prediction delta_3=2/23. New lower bound ceil(2mn/23) for every finite rectangle: partition selected centers into unit-adjacency components, split excess into internal and external terms, classify the only deficient straight triples, and compensate them through forced singleton components. Source periodic construction supplies sharpness. [Exact finite local certificate](../problems/exact-distance-grid-domination/sims/check_delta3_local.py). Two independent reviews and comprehensive novelty adjudication pending; general k>=4 open; no verified-count increment.
+
 ## Candidate outerplanar screewidth and gonality solutions
 
 - [Outerplanar screewidth](../problems/planar-scramble/README.md): affirmative answer to Rivera Laboy (2026) Question 5.1, scw<=ceil(sqrt((tw+1)m)) by edge-owner tree fragmentation; simple outerplanar graphs satisfy scw<=ceil(sqrt(6n-9)), improving the published scramble constant. Also degree-free O(n^(2/3)) screewidth/scramble bound for simple graphs in any fixed excluded-minor family, partial progress on Connor et al. Q7.7. [Agent 50 proof](../problems/planar-scramble/im-results/edge-budget-fragmentation-agent50.md). Independent reviews and novelty pending.
