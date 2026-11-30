@@ -4,11 +4,11 @@
 
 ## Theorem
 
-There exists an absolute \(\eta>0\) such that for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
+With the explicit absolute constant \(\eta=10^{-10}\), for every finite connected multigraph with independent identically distributed atomless edge weights and every distinct pair of edges of positive marginal probabilities,
 \[
 \frac{p_{ef}}{p_ep_f}\le 2-\eta.
 \]
-This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,2-\eta]\). The present proof does not give a numerical value of \(\eta\).
+This is a uniform (not merely pointwise strict) improvement over the factor 2 reported by Schubr for all matroids. In combination with the existing port-gadget theorem and optimized three-hub witness, the common simple/multigraph supremum belongs to \([1.004965343212991146\ldots,1.9999999999]\). Sections 1–6 give the conceptual strict-gap proof; section 7 supplies the explicit constant.
 
 ## 1. Single-pair connection thresholds and near equality
 
@@ -133,8 +133,113 @@ For \(q=1/16\) this says \(225/256\le1/2\), false.
 
 Both cases contradict the hypothetical sequence. Therefore the supremum of all ratios is strictly less than two. Taking any positive gap smaller than the difference proves the theorem. \(\square\)
 
+## 7. Explicit gap: \(\eta=10^{-10}\)
+
+The preceding compactness argument explains the obstruction. The following finite estimates quantify it; all decimal constants in this section are exact terminating rationals.
+
+### Quantitative NBU stability
+
+For any normalized threshold \(U\) of mean one with submultiplicative additive tail \(f(t)=\Pr(U>t)\), let \(g(t)=\int_t^\infty f(v)\,dv\), and \(\delta=1-\mathbb E U^2/2\). Submultiplicativity implies
+\[
+ g(t)=\int_0^\infty f(t+v)\,dv\le f(t)\int_0^\infty f(v)\,dv=f(t).
+\]
+Thus \(h=f-g\ge0\), \(\int_0^\infty h=\delta\), and \(g'=-g-h\) almost everywhere, \(g(0)=1\). Solving the scalar differential equation gives
+\[
+ e^{-t}-\delta\le g(t)\le e^{-t}.
+\]
+In particular \(f(t)\ge e^{-t}-\delta\). For \(0<u\le1\) and \(t\ge u\), monotonicity of f gives
+\[
+ f(t)\le \frac{g(t-u)-g(t)}u\le e^{-t}\frac{e^u-1}u+\delta/u\le e^{-t}+u+\delta/u .
+\]
+Here \((e^u-1)/u\le1+u\) follows from the power series and \(e-2<1\). For \(t<u\), \(f(t)\le1\le e^{-t}+u\). Set \(u=\sqrt{\delta}\) (and use right-continuity if \(\delta=0\)); since \(0\le\delta\le1\), we have the uniform bound
+\[
+ e^{-t}-\delta\le f(t)\le e^{-t}+2\sqrt\delta . \tag{6}
+\]
+
+### Quantitative near equality and scale comparison
+
+Set \(\varepsilon=10^{-10}\), and suppose \(p_{ef}/(p_ep_f)\ge2-\varepsilon\). From (2), \(p_e,p_f\le6\varepsilon\), since \(p_e/6\le1-(1-\varepsilon/2)^2\le\varepsilon\), and symmetrically for f. The deletion sandwich gives \(m_A,m_B\le12\varepsilon\) and \(p_e/m_A\ge1-m_A\), \(p_f/m_B\ge1-m_B\). Write \(U=A/m_A,V=B/m_B\), \(d=49\varepsilon<5\cdot10^{-9}\). Then
+\[
+ \frac{p_{ef}}{m_A m_B}\ge(2-\varepsilon)(1-24\varepsilon)\ge2-d .
+\]
+The usual moment bounds and \(\mathbb E UV\ge p_{ef}/(m_A m_B)\) imply
+\[
+ 1-\mathbb E U^2/2,\ 1-\mathbb E V^2/2\le d,\qquad
+ \mathbb E(U-V)^2\le2d,\qquad
+ \frac{\mathbb E(AB-c)}{m_A m_B}\le d. \tag{7}
+\]
+For the first two bounds, Cauchy–Schwarz gives each second moment at least \((2-d)^2/2\), and for the last use \(\mathbb E UV\le2\). Apply (6) to U and V: their tails are within one-sided errors d below and \(\alpha=0.00015>2\sqrt d\) above the mean-one exponential.
+
+Exchange marks so \(m=m_A\le m_B\), and put \(r=m_A/m_B\). We show \(r>0.99\). The two-time sprinkling estimate of section 3 gives
+\[
+ \Pr(U>1,V>1)\le(e^{-1}+\alpha)(e^{-(1-r)}+\alpha)
+\]
+because the normalized independent extra parameter is \((1-r)/(1-m_A)\ge1-r\). By (7), with \(h_0=0.005\), the same probability is at least
+\[
+ \Pr(U>1+h_0)-\Pr(|U-V|>h_0)
+ \ge e^{-1}(1-h_0)-d-2d/h_0^2
+ >0.995e^{-1}-0.000400005.
+\]
+If \(r\le0.99\), use \(e^{-0.01}\le1-0.01+0.01^2/2\), obtaining the upper bound
+\[
+ (e^{-1}+\alpha)(e^{-0.01}+\alpha)
+ \le0.9902 e^{-1}+0.0001500225.
+\]
+The lower bound exceeds it since \(e^{-1}>1/3\). Thus \(r>0.99\).
+
+### Pair-rank threshold and sprinkling defect
+
+Let \(W=S/m\le U\). In the loop-first case \(S=\min(A,B)\), so \(U-W\le (U-V)_+\) since \(m_B\ge m_A\). In the parallel-first case \((A-S)^2\le AB-c\). If S=1 there is no difference. Therefore by (7)
+\[
+ \mathbb E(U-W)^2\le (2+1/r)d<(2+1/0.99)\,5\cdot10^{-9}< (0.00013)^2.
+\]
+Set \(s=\mathbb E W\). By Cauchy–Schwarz \(1-0.00013<s\le1\). Further,
+\[
+ \mathbb E W^2\ge\mathbb E U^2-\|U-W\|_2\|U+W\|_2
+ \ge 2(1-d)-2\sqrt2\,0.00013.
+\]
+Hence the second-moment deficit of \(W/s\) is at most \(d+\sqrt2\,0.00013<0.0002\).
+
+The threshold S itself has the submultiplicative-tail property: rank two after the union of two independent percolation configurations implies rank two in each configuration. This gives both the product-parameter and additive-tail inequalities exactly as for A,B. Applying (6) to \(W/s\) yields, for \(0\le v\le0.08\),
+\[
+ \Pr(W>v)\ge e^{-v/s}-0.0002
+ \ge e^{-v}-0.00022 .
+\]
+Indeed \(v/s-v\le0.08\cdot0.00013/(1-0.00013)<0.00002\), and the exponential is 1-Lipschitz on the nonnegative axis. The other direction uses \(W\le U\):
+\[
+ \Pr(W>v)\le e^{-v}+\alpha. \tag{8}
+\]
+
+Now fix \(t=0.04,\ x=mt,\ q=1-e^{-t}\). The probability of rank less than two is at most \(q+0.00022<0.04\), by (8) and the elementary bound \(q\le t-t^2/2+t^3/6<0.0393\). For two independent samples at x the probability D of both ranks two and union rank at most one is
+\[
+ D=\Pr(W>t)^2-\Pr(W>2t-mt^2)
+ \le2\alpha+\alpha^2+0.00022<0.000521. \tag{9}
+\]
+For any distinct cross types \(i,j\) of disjoint marks, the two ordered possibilities \((i,j),(j,i)\) imply the event counted by D; thus \(2x_i x_j\le D\). If \(i_*\) is a largest cross-type probability, every other cross type has \(x_j^2\le x_{i_*}x_j\le D/2\), hence \(x_j<0.017\).
+
+### Rank-zero lower bound and final contradiction
+
+Use \(h_1=0.003\). If \(U\le rt-h_1\) and \(|U-V|\le h_1\), both A and B are at most x. Thus the rank-zero probability is at least
+\[
+ \Pr(U\le rt-h_1)-2d/h_1^2
+ \ge 1-e^{-(rt-h_1)}-\alpha-2d/h_1^2
+ >0.0366-0.0366^2/2-0.00015-\frac{10^{-8}}{0.003^2}
+ >0.0346 . \tag{10}
+\]
+For disjoint marks the rank-zero separated partition \(ab|cd\) has probability at most \(\Pr(A\le x)\Pr(B\le x)\) by the cluster exploration argument in section 6. Each marginal connection probability is at most \(q+d<0.04\), by (6) applied at t and rt, respectively. So the all-four-connected probability exceeds \(0.0346-0.04^2=0.033\).
+
+Choose a,b and the third terminal from c,d avoiding \(i_*\), the largest cross type. The probability of a-b connection is at most 0.04 (it requires rank less than two); the two other pair connections each have probability less than \(0.04+0.017=0.057\), since at rank two each can occur only in its particular cross type, and that type is not \(i_*\). Triple connectivity exceeds 0.033. Gladkov (5) now implies
+\[
+ 0.033^2 < 8\cdot0.04\cdot0.057^2 ,
+\]
+where the left side is 0.001089 and the right side is 0.00103968, a contradiction.
+
+For adjacent marks, any pair connectivity requires rank less than two, so all three pair probabilities are below 0.04; triple connectivity equals rank-zero probability and exceeds 0.0346 by (10). The contradiction \(0.0346^2<8\cdot0.04^3\) is even stronger.
+
+This rules out every ratio at least \(2-10^{-10}\), giving the explicit uniform bound claimed. No numerical optimization or unverified floating-point step enters the argument. \(\square\)
+
 ## Scope and next steps
 
-The proof is nonconstructive only in its use of a near-equality sequence and a compactness argument for normalized connection times; the terminal contradiction has a fixed positive margin. Quantifying the NBU stability, asymmetry and synergy defects should give a numerical gap. The graphic terminal partition argument is essential; this does not assert a strict uniform gap for arbitrary matroids. It also does not determine the sharp constant or claim complete resolution of either source problem.
+The explicit constant is very small and not optimized; improving its size remains a meaningful target. The quantitative residual-life stability proof in section 7 may also be reusable elsewhere. The graphic terminal partition argument is essential; this does not assert a strict uniform gap for arbitrary matroids. It also does not determine the sharp constant or claim complete resolution of either source problem.
 
 Sources: Gupta, [arXiv:2608.06816v1](https://arxiv.org/html/2608.06816v1), Lemmas 3.1, 3.3, 3.4 and Problems 7.1–7.2; Gladkov, [arXiv:2408.08457v2](https://arxiv.org/pdf/2408.08457), Theorem 6.2, equation (13) (page numbered 8); Schubr, [Public Edition 4 (2026-11-27)](https://research.luminaryoddities.org/all-research?edition=4&paper=joint-inclusion-bounds-random-greedy-matroid-bases), reports factor two for matroids. A targeted search on 2026-11-30 did not identify an earlier strict universal gap below two for graphic MSTs; this is provisional, not a proof of novelty. Gladkov's theorem is the sole substantial external percolation inequality used.
