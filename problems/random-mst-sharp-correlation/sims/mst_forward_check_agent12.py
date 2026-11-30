@@ -64,6 +64,7 @@ def forward(k, marked_rate, hub_rate):
 if __name__ == "__main__":
     A, B, J, state_count = forward(3, 338737, 250000)
     ratio = J / (A * B)
+    assert sum(mass for _, mass in final) == 1
     assert A == B == F(
         61411297517143580815758178681427865850755043993413352637412354230349071,
         122795459170429935064285641876073266310531207107649741138271979230349071,
