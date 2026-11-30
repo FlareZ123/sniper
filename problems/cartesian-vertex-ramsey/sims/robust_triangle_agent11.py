@@ -180,6 +180,24 @@ def three_good_unions(R4,F3,P,third,admits,compat,output,prefix):
         p = P[a]|P[b]
         return tuple(c for c in F3 if not p&P[c] and admits(t,c))
     pairs = [tuple(map(int,line.split())) for line in open(output)]
+    # If all three parallel good layers have no cross square, every pair
+    # has disjoint P1 and P2. Enumerate the two remaining layers from the
+    # lists compatible with the fixed canonical first layer.
+    by_first = defaultdict(list)
+    for A,B,k in pairs:
+        if k == 0:
+            by_first[A].append(B)
+    A4 = graph(4)[1]
+    total = sum(map(len,by_first.values()))
+    triples = 0
+    for A,Bs in by_first.items():
+        masks = {b:paths(b,A4) for b in Bs}
+        for b,c in combinations(Bs,2):
+            b1,b2 = masks[b]; c1,c2 = masks[c]
+            if not (b1|b2)&(c1|c2):
+                triples += 1
+    print('All-parallel no-square candidates:',total,'compatible triples:',triples)
+    assert total == 289 and triples == 0
     count = 0
     with open(prefix+'-parallel.txt','w') as out:
         for i in range(4):
