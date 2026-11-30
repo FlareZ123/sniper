@@ -252,6 +252,10 @@ Full proof and independent-review ledger; use this for detailed records of inter
 
 Detailed candidate manuscripts, independent-review evidence and unresolved verification obligations; a candidate is not a verified solution.
 
+## Frobenius quotient residue scan: composite-modulus mean upper bound
+
+[Composite mean-scan theorem](../problems/frobenius-semigroup-quotients/im-results/composite-mean-scan-agent16.md) proves the uniform average bound 9+2 sqrt(272 p D(p)), D(p)=sum_{d|p}phi(d)/d<=tau(p)=p^{o(1)}, hence O(p^(1/2+o(1))) for every modulus. It extends the prime square-root upper bound; no matching lower bound is claimed for composite p. Analytic lattice-covering and divisor-sum proof; exact checks through p=500 are corroborative only. No original-problem count increment.
+
 ## Frobenius quotient residue scan: sharp maximum for every modulus
 
 [Composite-modulus theorem](../problems/frobenius-semigroup-quotients/im-results/composite-period-scan-agent16.md) proves that the maximum of Liu's consecutive-generator residue-scan index over all nonendpoint residues is exactly floor(p/2) for every integer p>=3, extending the odd-prime result to composite moduli via Kneser's multi-summand inequality. Equality occurs at r=1. Exact arithmetic replay covers p=3..300. This is a new partial theorem, not a solution of Liu's general closed-form problem; independent review and comprehensive novelty assessment remain pending. No verified-count increment.
