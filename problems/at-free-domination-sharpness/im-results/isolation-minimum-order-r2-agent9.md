@@ -34,3 +34,14 @@ Thus the exact minimum is 19, conditional only on the established dominating-pai
 ## All-radius boundary
 
 For gamma_r=1 and iota=2r+1 the identical dominating-geodesic/private-edge argument gives n>=6r+3. The 6r+7 construction is analytic. The exact radius-two result is consistent with equality at the upper bound for all r, but no claim of that general lower bound is made here.
+
+
+## Proof-producing replay (2026-11-30)
+
+The four radius-two exclusions were independently rerun locally with Debian `libz3.so.4`, Z3 version **4.13.3.0**. All four returned `unsat` (orders 15, 16, 17, 18). The runner now has an optional `--proof-dir DIR` mode:
+
+```sh
+python3 isolation-minimum-order-agent9.py --proof-dir /tmp/isolation-r2-proof
+```
+
+This enables Z3 proof production and writes a compressed copy of each final SMT-LIB input and its corresponding Z3 proof term. In one run, the uncompressed proof-term sizes were 29,667; 154,331; 1,068,273; and 5,499,359 bytes, respectively. Proof terms and generated inputs may vary with solver model choices; the mathematical constraints and four UNSAT outcomes were stable across repeated runs. These are Z3-native proof objects, not standalone LRAT certificates or Lean theorems, and have not yet been checked by an independent proof checker. The candidate classification and verification status are therefore unchanged.

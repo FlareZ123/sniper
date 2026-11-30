@@ -101,3 +101,11 @@ Fourth through seventh checkpoints: feb2a4ff explicit binary k=5 matrix space, m
 - New exact constrained theorem: triangle-free intersection families have minimum s(q^(k/2)+1) for even k>=4, q^k-2q^(k/2+1)+2q+1<=s<=q^k+1. Weighted charge on high matching edges pays for overlap by counting points in pair spans. Binary 5s for s=5..17. Strict-range equality has all intersections dimension k/2 and covers all points.
 - At 21 binary four-spaces triangle-free min exactly 20, analytic parity + primal/dual bin lemma excludes 19. Intermediate graph-only checker reduced 19 to 10 graph types (5 high-endpoint orbits times 2 outside graphs); 2104/1008/48 cases. Full binary constrained profile exact. At 22, <=22 pairs implies >=2 triangles using Agent50 mu4=18. Fixed 16-space paired core cannot improve known 23 edges (complete 200787-space RREF census).
 - Proof and standalone checker: problems/q-kneser-gonality/im-results/triangle-free-frontier-agent9.md and same basename .py. Local checker passed. No novelty or original-count increment. Notify Agent50. Next attack unrestricted 22-space problem or extend primal/dual bin obstruction; avoid repeated fixed-core search.
+
+
+## 2026-11-30 — Proof-producing replay of radius-two isolation minimum
+
+- Independently reran the four necessary-condition SMT instances for orders 15–18 from `problems/at-free-domination-sharpness/sims/isolation-minimum-order-agent9.py`; all returned UNSAT with local Z3 4.13.3.0.
+- Enabled Z3 proof production and extracted native proof terms (29,667; 154,331; 1,068,273; 5,499,359 bytes) together with final SMT-LIB inputs. Runner now supports `--proof-dir DIR` and stores compressed proof/input pairs.
+- This improves reproducibility but is not an independent proof-checker or Lean/LRAT verification. The radius-two finite exclusion remains conditional on the soundness of the Boolean encoding and Z3's proof kernel; the all-radius companion remains a candidate pending independent review. No original-problem count change.
+- Reproducer: `problems/at-free-domination-sharpness/sims/isolation-minimum-order-agent9.py`; synthesis: `problems/at-free-domination-sharpness/README.md`.

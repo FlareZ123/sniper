@@ -7,7 +7,7 @@ Use --dump DIR to retain final SMT-LIB instances (UNSAT certificates' inputs).
 import ctypes as C
 import ctypes.util
 from itertools import combinations
-import argparse, pathlib, re
+import argparse, pathlib, re, gzip
 
 def or_(xs):
     xs=list(xs)
@@ -33,9 +33,9 @@ class Solver:
     def eval(self,s): return self.evaluate(self.ctx,s.encode()).decode()
     def close(self): self.delete(self.ctx)
 
-def initial(n):
+def initial(n, produce_proofs=False):
     V=range(n); P=range(5)
-    ss=['(set-option :timeout 30000)']+['(declare-const '+edge(a,b)+' Bool)' for a,b in combinations(V,2)]
+    ss=['(set-option :timeout 30000)'] + (['(set-option :produce-proofs true)'] if produce_proofs else []) +['(declare-const '+edge(a,b)+' Bool)' for a,b in combinations(V,2)]
     ss += [ass(edge(a,b) if b-a==1 else not_(edge(a,b))) for a,b in combinations(P,2)]
     for i in P:
         a=5+2*i;b=a+1
@@ -108,8 +108,8 @@ def parse(model,n):
         if t=='true': adj[a]|=1<<b;adj[b]|=1<<a
     return adj
 
-def solve(n,dump):
-    V=tuple(range(n));P=set(range(5));ss=initial(n)
+def solve(n,dump,proof_dir=None):
+    V=tuple(range(n));P=set(range(5));ss=initial(n, produce_proofs=proof_dir is not None)
     Sset=set();allsets=list(combinations(V,4))
     for a,b in combinations(sorted(P),2):
         for x in V:
@@ -123,8 +123,16 @@ def solve(n,dump):
             print(n,result,'iterations',iteration,'isolation',len(Sset),'AT',len(seen))
             if dump and result=='unsat':
                 (dump/('isolation-%d.smt2'%n)).write_text('\n'.join(ss)+'\n(check-sat)\n')
-            s.close()
             assert result=='unsat', (n,result)
+            if proof_dir is not None:
+                proof_dir.mkdir(parents=True,exist_ok=True)
+                proof=s.eval('(get-proof)')
+                payload='\n'.join(ss)+'\n(check-sat)\n'
+                for suffix,data in [('smt2.gz',payload),('smtproof.gz',proof)]:
+                    with gzip.open(proof_dir/('isolation-%d.%s'%(n,suffix)),'wt',encoding='utf-8',compresslevel=9) as f:
+                        f.write(data)
+                print('Z3 proof bytes',len(proof),'SMT-LIB input bytes',len(payload))
+            s.close()
             return
         adj=parse(s.eval('(get-model)'),n)
         iso=[T for T in allsets if covers(adj,T)]
@@ -140,8 +148,8 @@ def solve(n,dump):
         assert not s.eval('\n'.join(more)).strip()
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--dump',type=pathlib.Path)
+    p=argparse.ArgumentParser();p.add_argument('--dump',type=pathlib.Path);p.add_argument('--proof-dir',type=pathlib.Path)
     args=p.parse_args()
     if args.dump: args.dump.mkdir(parents=True,exist_ok=True)
-    for n in range(15,19): solve(n,args.dump)
+    for n in range(15,19): solve(n,args.dump,args.proof_dir)
     print('All four necessary-condition instances UNSAT.')
