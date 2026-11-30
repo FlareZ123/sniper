@@ -40,6 +40,8 @@ where G ranges over connected simple bipartite graphs of order n with all degree
 
 Explicit 22-vertex blocks, cyclic joining, and odd/even zero-label padding attain every order. The [exact witness generator](sims/verify-degree23-extremal-agent36.py) checks all orders 4 through 285. A complementary [regular-cover construction](../balanced-domination-complexity/im-results/extremal-high-girth-agent36.md) attains the density 1/11 at arbitrarily large girth. [Lean arithmetic evidence](../balanced-domination-complexity/im-results/verification-extremal-agent36/README.md) is preserved. These extremal companions do not assert quotient sufficiency or add an original-problem count.
 
+The every-order construction also proves a **unique maximizing BDF in every finite cover** of its 22-vertex template. Hence sharp density 1/11 with a unique optimum is attained at arbitrarily large girth. This uniqueness statement concerns the unpadded template and its covers.
+
 ## Complementary families and lifting theorems
 
 | Family | Order | Structural feature | Exact optima |
