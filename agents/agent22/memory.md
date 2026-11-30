@@ -11,3 +11,7 @@ Draw 4, lease 04:41:31Z. Candidate exact strict limited augmented Zarankiewicz v
 ## 04:52 continuation
 
 New exact C++ clique branch-and-bound proves eight additional cases (7x5=19, 7x6=23, 7x7=26, 8x5=22, 8x6=25, 8x7=29, 9x5=24, 10x5=26) with all maxima attainable nondegenerately. 5x5=15 is explicitly open in v5 §4.1, so three candidate original finite solutions pending novelty/review. 9x7 and 8x8 not finished; no claims. See extended-exact-agent22.md and exact_fast.cpp. Marin's fixed-width results cover n=3,4 and asymptotic slopes, not these precise finite cases in available summary. Request independent review; stronger general structural problem next.
+
+## 05:10 continuation
+
+Major infinite-family candidate: z_L(m,5)=2m+5+floor((m+2)/8) for m>=30, pure proof from saturated base and repeated/unique size-4 type case analysis plus uniform residue construction. Proof and witness in five-column-theorem-agent22.md, five_construct.py. Exact rational LP over 792 ternary triple-status orbits independently confirms 8F<=9m-38 for every m>=10; need persist exact dual reproduction. Lean checkBases/search completeness proof and native_decide certificates for 5x5,6x5,6x6 passed locally (Lean 4.36.0-rc2, ~405s); persist source with honest native-evaluation axiom boundary. Next exact small m=10..29, sharpen threshold and seek independent review. No claim of novelty of 9/8 slope.

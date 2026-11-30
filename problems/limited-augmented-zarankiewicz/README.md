@@ -9,4 +9,8 @@ Qi–Cui–Xu, [arXiv:2604.04111v5 §6](https://arxiv.org/html/2604.04111v5) and
 - [Extended census and proof of optimized algorithm](im-results/extended-exact-agent22.md)
 - [Optimized C++ exact algorithm](im-results/exact_fast.cpp)
 
+## Infinite-family theorem
+
+A new candidate purely combinatorial theorem establishes **z_L(m,5)=2m+5+floor((m+2)/8) for every m>=30**, with nondegenerate-only attainment. See [uniform proof](im-results/five-column-theorem-agent22.md) and [explicit construction](im-results/five_construct.py). Independent review and later-literature comparison pending; Marin's fixed-width asymptotic slope is not claimed as new.
+
 The parameter is distinct from the weak, second-order and other later variants, and from unrestricted SOS rank. No verified solution count change. Next: two independent reviews, later-literature comparison, broader structural upper bounds.
