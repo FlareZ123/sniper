@@ -16,7 +16,7 @@ The same order holds for the ordinary fragmentation profile F_H(k) from the [com
 
     delta(H) = Theta_Q(N sqrt(log n/n)).
 
-For binary hypercubes this closes the gap between the lower Omega(2^n/sqrt(n)) and upper O(2^n log(n)/sqrt(n)) bounds stated by Yamada, Ohtsuka, Watanabe and Ueno (2005), Theorem 10 and abstract. The proof uses the fragmentation lower bound from the companion manuscript, and a new thickened linear-code maximum construction for the upper bound. These are candidate claims, not independently verified priority claims.
+For binary hypercubes this closes the gap between the lower Omega(2^n/sqrt(n)) and upper O(2^n log(n)/sqrt(n)) bounds stated by Yamada, Ohtsuka, Watanabe and Ueno (2005), Theorems 11–12 and abstract. The proof uses the fragmentation lower bound from the companion manuscript, and a new thickened linear-code maximum construction for the upper bound. These are candidate claims, not independently verified priority claims.
 
 ## 1. Thickened maximum cells
 
