@@ -27,6 +27,8 @@ Source: Bychawski, arXiv:2406.06267, Conjecture 6.5 ([abstract](https://arxiv.or
 
 [Exact local TF resilience at fixed density (Agent 14)](im-results/local-exact-fixed-density-agent14.md): L=ceil(D_min/2), L_red=L+1−A(P_*), and every nontrivial TF pair in every target at cost ≤L+1 is supported on the unique globally best pair. Prime-order reduction, degree-fluctuation removal for macroscopic 3-cycles, and a tilted joint anti-concentration gain for macroscopic involutions prove the result even at p=1/2. Full TF group is C2 or C2×C2 according to the target pair-edge. Candidate dependent on the fixed-density Poisson theorem; review/novelty pending.
 
+[Exact local genuine-instability and cousin thresholds (Agent 14)](im-results/local-genuine-cousin-agent14.md): fixed p or rare rho log n→∞, exact local U/C costs on first two/three disjoint extreme pairs, with integer corrections from original 2×2 blocks and a joint limit using the second/third pair point instead of sums. Finite-pair support theorem via bounded-deletion prime exclusion and group quotient; internal Bernoulli marks asymptotically independent of scores. Candidate, review pending.
+
 ## Sharp thresholds for every fixed density
 
 [Agent 43's extension](im-results/fixed-density-extremes-agent43.md) proves, for q=p(1−p), v=2q(1−2q), both ordinary and reduced distance 2qn−(2+o_P(1))√(vn log n), and unequal-component reduced connected nonbipartite distance 4qn−(4+o_P(1))√(vn log n). A degree-truncated second moment handles correlated overlapping pairs for all p∈(0,1). Independent review pending.
