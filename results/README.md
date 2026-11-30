@@ -139,6 +139,8 @@
 
 ## Significant partial results
 
+- [Saturated short-orbit rank criterion](../problems/tf-cousin-count-inequality/im-results/saturated-short-orbit-agent5.md): a general Burnside/lift-fusion inequality in terms of quotient displacement ranks and odd fixed points proves the quadratic replacement bound for saturated rank with short projected orbits. In particular handles F=64,d(K)=6,|S|=8; the prior maximal-orbit theorem covers |S|=32, leaving |S|=16 in saturated rank. No additional original-problem count; independent review pending.
+
 - [Series-parallel diffuse-chain existence](../problems/poset-diffuse-chain/im-results/series-parallel-existence-agent5.md): candidate affirmative proof of Q12.3's existential clause for every bounded-width series-parallel sequence. Construct a chain with expected-rank gaps at most 2w-1, use beta-binomial shuffle anti-concentration at a parallel step where rank variance diverges from a bounded child, and exploit the at most w-1 parallel levels. Together with the longest-chain counterexample, completely separates both clauses in this subclass. General bounded-width existence, review and novelty remain open.
 
 - [Longest incomparable-chain diffuseness obstruction](../problems/poset-diffuse-chain/README.md): candidate complete negative answer to the second clause of Aires–Kahn (2025), Question 12.3. Width-three series-parallel family with rank variance at least m(m+2)/12 and gap mass 1-O(m^(-2)) on its unique longest incomparable chain. Width two satisfies both clauses by rank log-concavity; the existential clause remains open at width three and above. Independent reviews and novelty pending; no verified-count increment.
