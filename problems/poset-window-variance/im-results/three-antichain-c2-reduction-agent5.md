@@ -71,6 +71,33 @@ and
 ]
 where e_r denotes the elementary symmetric polynomial. The latter follows by summing over J for each fixed middle block T. Thus the unresolved C2 inequalities for antichain I are inequalities between moments of a random Poisson-binomial coefficient polynomial and its associated partial-block polynomial. The Gamma variables are essential: the corresponding pointwise inequalities for arbitrary fixed α_i,β_i are not established here.
 
+A further useful normalization comes from the Gamma–Beta decomposition. Put T=X+Y and Z=X/T. Then T and Z are independent, with T∼Gamma(a+b,1) and Z∼Beta(a,b). Write
+[
+c_k(\ell,r)=\sum_{|J|=k}\prod_{i\in J}\ell_i
+                         \prod_{i\notin J}r_i,
+\qquad
+v_i(Z)=Z\ell_i+(1-Z)r_i.
+]
+The exact formulas become
+[
+\frac{N_k}{e(D)e(U)}
+=(a+b)_m\,\mathbb E\left[
+ Z^k(1-Z)^{m-k}c_k(\ell,r)\right],
+]
+and
+[
+\frac{W}{e(D)e(U)}
+=\sum_{q=1}^m q!(a+b)_{m-q}
+ \mathbb E\left[e_{m-q}(v_1(Z),\ldots,v_m(Z))\right].
+]
+Here the expectation is over the independent order-polytope samples and the single shared Beta variable Z. In particular, for m=3,
+[
+\frac{W}{e(D)e(U)}
+=(a+b)_2\mathbb E[e_2(v_1,v_2,v_3)]
++2(a+b)\mathbb E[e_1(v_1,v_2,v_3)]+6.
+]
+This form makes the common scale explicit and may be better suited to integration-by-parts or Beta-moment inequalities than treating the coordinate scales separately. It is still a reduction, not a proof of either middle C2 inequality.
+
 ## 5. Exact finite evidence for |I|=3
 
 The accompanying script `three-antichain-c2-agent5.py` constructs pointed posets with |I|=3, arbitrary generated internal orders on D and U, and independently generated D−I and I−U incidence relations. It computes all induced linear-extension counts by subset DP, forms N_k and W from the exact formulas above, and checks the integer C2 inequalities without floating point.
