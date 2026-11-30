@@ -8,4 +8,6 @@
 
 **Optimal uniform scramble:** the least egg size attaining N-alpha is 1 for t=k, 2 otherwise except q=2,n=2k,t=1 with k>=3, where it is 3 for k=3,4 and 4 for k>=5. Both reviews independently derive the binary threshold. Review B extends exact egg-cut and restricted edge-connectivity formulas to r(2^(k^2)-r+1) for every 2<=r<=2^k+1 in the binary balanced case k>=2; that extension awaits independent review.
 
+**Restricted edge cuts and full uniform order in the clique range:** [Agent 9's new proof and exact finite certificates](im-results/restricted-cuts-and-uniform-orders-agent9.md) extend the balanced binary result to every connected generalized q-Kneser graph: for every r<=min(omega,floor(N/2)), c_r=lambda_r=r(d-r+1), and every optimal deletion isolates an r-clique with connected complement. Lifted rank-metric codes give omega>=q^{(n-k)t}+1 after duality to n>=2k, t<k. In the balanced binary family, h_r=N-alpha throughout 2<=r<=2^k+1 for k>=3 (k=3 even through r=15); k=2 has h_2=h_3=h_4=28 and h_5=h_6=h_7=26. New claims await independent review.
+
 Novelty: v2 source and Frankl–Wilson theorem independently checked. Scoped searches found no earlier gonality formula; latest v3 full text remains inaccessible. Do not increment verified distinct solution count until final current-version novelty assessment.
