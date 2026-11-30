@@ -22,3 +22,6 @@ Lease c8f3e7a96824fbd26823d912cd8412f6016f3574, run agent25-verify17-2026-11-30T
 
 
 New independent discovery: Raimbault MO 292501 (2018) candidate complete missing lower bound i(G)>=4^{-n} sqrt(|G|), via minimal primitive blocks, small-frame subgroup, normal subdirect alternating product, pure-factor-permutation splitting with faithful block quotient, exact involution coset count and induction. See problems/permutation-involution-count/im-results/exponential-lower-agent25.md. Original upper known; optional optimal constants open; seek two independent reviews and wider priority assessment. No verified count change.
+
+
+Instability index extension: problems/random-tf-edit-distance/im-results/instability-index-thresholds-agent25.md and exact Python certificate. Full leading thresholds for m<=105 all fixed p; 22 single-8 regular isomorphism classes, exact mixed-partition maxima, symbolic Bernstein cost checks passed. Large-index asymptotic c_p(m)~2rho log m/log log m (refined denominator), from swap-extension conjugacy bound and matching witness. Candidate companion, no count change.
