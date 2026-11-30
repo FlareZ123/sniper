@@ -119,3 +119,34 @@ This is a useful exact dichotomy, not yet a counting theorem:
 - small \(\mu\) leaves a small exceptional vertex set and a nearly deterministic threshold-graph backbone.
 
 A possible route is to combine the threshold graph's split/nested-neighborhood structure with the existing exceptional-hub comparisons, while handling the sparse perturbation by a uniform enumeration estimate. The current proofs do not yet justify multiplying these factors or ignoring the degree constraints across \(E\).
+
+
+## Exact signed-sparse residual representation
+
+The threshold-backbone reduction can be written as an exact sparse Bernoulli model, not merely an edit-distance statement. For \(i,j\in V_0\), put
+\[
+T_{ij}=\mathbf 1_{\{u_i+u_j\ge L\}},\quad
+s_{ij}=1-2T_{ij}\in\{-1,+1\},\quad
+q_{ij}=\min(p_{ij},1-p_{ij})\le\varepsilon.
+\]
+For an undirected edge indicator \(X_{ij}\), define its defect indicator \(Y_{ij}=X_{ij}\) when \(T_{ij}=0\), and \(Y_{ij}=1-X_{ij}\) when \(T_{ij}=1\). Then \(Y_{ij}\) are independent Bernoulli variables with probabilities \(q_{ij}\), and
+\[
+X_{ij}=T_{ij}+s_{ij}Y_{ij}.
+\]
+Let \(t_i=\deg_T(i;V_0)\). Conditional on all edges incident to \(E\), the graph degree constraints on \(V_0\) become the signed sparse degree equations
+\[
+d_i-t_i-\sum_{j\in E}X_{ij}
+=\sum_{j\in V_0\setminus\{i\}}s_{ij}Y_{ij}.
+\]
+
+For the directed model, use the same symmetric template \(T_{ij}=T_{ji}\) on each ordered arc and define \(Y_{ij}\) by flipping \(X_{ij}\) exactly when \(T_{ij}=1\). The directed defects \(Y_{ij}\) are independent Bernoulli(\(q_{ij}\)) variables, with \(q_{ij}=q_{ji}\). Conditional on all arcs incident to \(E\), the residual out- and in-degree equations are
+\[
+d_i-t_i-\sum_{j\in E}X_{ij}
+=\sum_{j\in V_0\setminus\{i\}}s_{ij}Y_{ij},
+\qquad
+d_i-t_i-\sum_{j\in E}X_{ji}
+=\sum_{j\in V_0\setminus\{i\}}s_{ji}Y_{ji}.
+\]
+Thus both central-mass problems reduce, after conditioning on the exceptional set, to the same inhomogeneous sparse defect probabilities \(q_{ij}\le\varepsilon\), but with one signed degree constraint per vertex in the graph model and separate signed out-/in-constraints in the directed model.
+
+This identifies the missing comparison more sharply: prove a polynomial-factor comparison between these two signed sparse central masses, uniformly over the residual integer targets produced by conditioning on \(E\), and then sum over the exceptional-set configurations without losing a superpolynomial factor. Existing sparse enumeration theorems do not apply automatically: signed edge contributions and potentially large residual defect degrees must be handled, and the conditional targets can vary with the exceptional configuration.
