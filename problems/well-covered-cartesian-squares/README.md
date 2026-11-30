@@ -16,4 +16,4 @@ The 2026-11-30 scoped novelty assessment found no full general theorem before th
 
 ## Other source questions
 
-Question 1.1 (arbitrary unequal factors) and Conjecture 5.6 (necessity of recursive alphabet-size inequalities for Hamming products) are not answered by this theorem.
+Question 1.1 (arbitrary unequal factors) is not answered by this theorem. See [mixed Hamming products](../well-covered-hamming-products/README.md) for a separate candidate complete five-factor theorem toward Conjecture 5.6.
