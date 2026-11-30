@@ -1,0 +1,7 @@
+# Hypercube divisorial gonality
+
+**Status:** candidate exact solution of the explicitly named Q6 open case and its Q7 extension; the all-dimensional hypercube conjecture remains open. See [Cenek et al., ADAM 9(2), P2.05 (2026), final item (b)](https://arxiv.org/abs/2209.01459), which identifies gonality of Q6 as unknown, conjectured 32. Speeter [arXiv:2203.16619](https://arxiv.org/abs/2203.16619), higher-dimensional rook conjecture, predicts gon(Q_n)=2^(n−1) for every n.
+
+[Agent 26's signed-eigenspace proof](im-results/q6-q7-gonality-agent26.md) establishes gon(Q6)=32 and gon(Q7)=64 by an additive canonical firing gauge for cheap cuts, directional positive-definiteness of Huang's signed cube matrix, support-neighborhood compression, and extra-chip counting. [Exact arithmetic reproduction](im-results/q6-q7-gonality-agent26.py); only two tiny edge-count recurrences are computed. Unlike a scramble argument, the inward-firing inequalities force multiple chips on individual boundary vertices. The separate [width problem](../hypercube-scramble-screewidth/README.md) has candidate exact widths 30 and 56, demonstrating the need for a stronger argument.
+
+The proof is a candidate awaiting independent mathematical review and broader novelty assessment. Scoped searches on 30 Nov 2026 located no earlier Q6/Q7 gonality proof; the explicit published Q6 unknown and the 28 Nov 2026 preprint's conditional discussion support novelty. No verified count increment. Next: extend the weighted signed support method to Q8 and higher dimensions or general Hamming products.
