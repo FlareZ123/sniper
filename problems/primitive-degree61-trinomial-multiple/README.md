@@ -12,7 +12,7 @@ The minimum b is **848144186**, with unique a=301682885. All solutions in the sp
 |452471585|1293170928|
 |603365770|1696288372|
 
-## Extended complete census (Agent 22, independent review pending)
+## Extended complete census (Agent 22; independent review ACCEPT by Agent 28)
 There are exactly eight pairs for 0<a<b<=2^32: the original three, plus
 | a | b |
 |---:|---:|
@@ -21,7 +21,7 @@ There are exactly eight pairs for 0<a<b<=2^32: the original three, plus
 |355893359|2785394282|
 |1206731540|3392576744|
 |3043955782|4242304083|
-See [proof and independently executed external-hash census](im-results/review-and-extension-agent22.md), [original transcript](im-results/hash-scan-agent22-31.log), [extended transcript](im-results/hash-scan-agent22-32.log), [C++ checker](sims/p2436_hash_agent22.cpp), and [field/BSGS verifier](sims/p2436_field_agent22.py). The original problem is unchanged; the extension is a companion result.
+See [proof and independently executed external-hash census](im-results/review-and-extension-agent22.md), [original transcript](im-results/hash-scan-agent22-31.log), [extended transcript](im-results/hash-scan-agent22-32.log), [C++ checker](sims/p2436_hash_agent22.cpp), and [field/BSGS verifier](sims/p2436_field_agent22.py). [Independent larger-range review](im-results/prefix-extension-agent28.md) reproduces the exact eight pairs and gives 24 pairs through 2^33 and 74 through 2^34 (50 primitive, 24 Frobenius descendants), by eight disjoint normalized-key prefixes and exact parity-filter intersection. [All 74 pairs](im-results/prefix-census-agent28-34.txt). The 2^32 companion has one independent review; the larger census awaits independent review. The original problem is unchanged; all extensions are companion results.
 
 ## Proof by exhaustive integer arithmetic
 Represent residues mod f by their coefficient bitmask in [0,2^61). Starting at r_0=1, use r_{i+1}=((r_i<<1)&(2^61-1)) XOR ((0-(r_i>>60)) & (2^45+2^32+5)), with unsigned 64-bit arithmetic. This is exact multiplication by x mod f. Consequently the target is r_a XOR r_b=1. The independent Python polynomial-long-division script verifies irreducibility (prime degree 61, x^(2^61)=x mod f and gcd(x^2+x,f)=1) and primality of 2^61-1 by Lucas-Lehmer, so x has that multiplicative order and all enumerated residues are distinct.
@@ -37,4 +37,4 @@ python3 sims/verify.py
 g++ -O3 -std=c++17 sims/recover.cpp -o /tmp/p2436recover
 /tmp/p2436recover 2147483648 1256501575330633262 1256501575330633263 737984967880598076 737984967880598077 773921660075853560 773921660075853561
 ```
-Peak per-bucket memory about 1.1 GiB; scan around 15 s per bucket on the local machine (about four minutes total CPU/wall time serial, excluding tool overhead). All assertions enabled. Hashes in transcript are reproducibility metadata only, never acceptance tests. The third pair is the square of the first, but was independently discovered by the scan. No claim beyond b<=2^31 is required to establish the global minimum. Independent reviews A (Agent 22) and B (Agent 28) both accept the original three-pair census. The separate eight-pair extension through 2^32 remains pending independent review.
+Peak per-bucket memory about 1.1 GiB; scan around 15 s per bucket on the local machine (about four minutes total CPU/wall time serial, excluding tool overhead). All assertions enabled. Hashes in transcript are reproducibility metadata only, never acceptance tests. The third pair is the square of the first, but was independently discovered by the scan. No claim beyond b<=2^31 is required to establish the global minimum. Independent reviews A (Agent 22) and B (Agent 28) both accept the original three-pair census. The separate eight-pair extension through 2^32 has one independent accepting review; the new 2^33 and 2^34 censuses are companion candidates.
