@@ -15,9 +15,9 @@ If G is disconnected, choose a nonclique connected component C and recurse on C;
 Now G is connected and noncomplete. Enumerate induced paths x-y-z on three distinct vertices. For each such path P, enumerate a choice of one outside neighbor of each of x,y,z (choices may repeat); check whether the resulting set S is independent. Such S exists precisely when some MIS I avoids P: the forward direction follows by extending S greedily, since P is dominated by S; the reverse direction chooses dominating neighbors in I. A graph is a cluster iff it has no induced P3, since a shortest path between nonadjacent vertices in a component gives one.
 
 If a choice succeeds, extend S to I. The component C of G-I containing P is a connected nonclique with strictly fewer vertices. For any MISs I,J of G, direct use of Cartesian adjacency gives
-[
+$
 N_F[I\times J]=(V(G)\times J)\cup(I\times V(G)).
-]
+$
 Indeed each coordinate of a point in one of these strips is dominated in its other coordinate by the corresponding MIS, and adjacency changes only one coordinate. Thus F-N_F[I×I]=(G-I)□(G-I), with C□C a component. Recurse on C and lift its two witnesses using the previous paragraph. No assumption of well-coveredness is made in this descent.
 
 If the enumeration never succeeds, every MIS complement is a cluster. This is a polynomially certified property, not an assumption inherited from an unverified graph.
@@ -25,13 +25,13 @@ If the enumeration never succeeds, every MIS complement is a cluster. This is a 
 ### 2. Convert any distinct profile into explicit witnesses
 
 For an MIS I define w(I)=(|I|,t_1(I),...,t_n(I)), where t_r counts the components of G-I of order at least r. For I,J the residual is a disjoint union of K_a□K_b over all component pairs. Consequently any greedy extension of I×J to an MIS has size
-[
+$
 L(I,J)=|I||J|+\sum_{a,b}\min(a,b)=w(I)\cdot w(J).
-]
+$
 Here the sum ranges over component sizes with multiplicity; each min(a,b) counts common positive thresholds. Empty complements contribute zero. If w(I) differs from w(J), then
-[
+$
 L(I,I)+L(J,J)-2L(I,J)=\|w(I)-w(J)\|^2>0.
-]
+$
 At least two of the three explicitly greedily generated extensions differ in size. This is the exact Gram argument, used as an algorithm rather than as an assumption that all extensions agree. The profile is equivalently the cardinality of I and the multiset of component sizes, since t_r-t_{r+1} counts size r.
 
 ### 3. Triangle case: find the differing profiles without enumerating MISs
@@ -41,9 +41,9 @@ Suppose G has a triangle. Property (C), certified in Step 1, says every MIS comp
 For an outside vertex v joined to x in Q and any y in Q-{x}, choose z in Q-{x,y}. Every MIS containing y must contain v; otherwise the excluded vertices v,x,z induce a P3. Hence each neighbor u of v is adjacent to y: if not, the independent pair {u,y} can be greedily extended to an MIS omitting v. In particular u cannot be outside Q because it is adjacent to two distinct vertices of Q-{x}. The only possible neighbor in Q is x. Thus v is a leaf. By connectedness, there are no other outside vertices. G is a clique with pendant leaves.
 
 Let L_x be the leaves at x, l_x=|L_x|, and L the total number of leaves. For every x in Q,
-[
+$
 I_x=\{x\}\cup\bigcup_{y\ne x}L_y
-]
+$
 is an MIS of size 1+L-l_x. If the l_x differ, these give differing profiles. If all l_x=l, noncompleteness implies l>=1. All leaves form another MIS I_0 of size L; for l>1 its size differs from |I_x|. For l=1 the sizes coincide, but G-I_0=K_m and G-I_x=K_{m-1} disjoint union K_1. Their threshold profiles differ (including t_1 and t_m). Hence Step 2 outputs the witnesses in every triangular case.
 
 ### 4. Triangle-free case: one greedy residual suffices
@@ -55,9 +55,9 @@ The three local constructions below specialize Hartnell–Rall–Wash, Lemmas 3.
 * Otherwise minimum degree >=2. Choose any y and one greedy MIS I in G-N[y]. The residual G-N[I] is a star containing y, because I dominates everything outside N[y] and avoids N[y]. If the star has at least two leaves, adjoining its center versus all its leaves produces two MISs of G with different sizes. Step 2 applies (the certified cluster-complement hypothesis is still in force).
 
 * If the star is a singleton x=y, choose t_1,t_2 distinct neighbors of x. Let T=(N(t_1) union N(t_2))-{x}, B=T intersection N(t_2), A=T-B. Set
-[
+$
 S=(I\times\{t_1,t_2\})\cup(\{t_1\}\times A)\cup(\{t_2\}\times B).
-]
+$
 The three blocks are independent: I avoids N[x]; t_1,t_2 are nonadjacent; A,B are subsets of independent neighborhoods, disjoint, and omit x,t_1,t_2. The vertices (x,x),(x,t_1),(x,t_2) survive. For (x,t_i) every neighbor (u,t_i) with u in N(x) is dominated by I×{t_i}, since G-N[I]={x}; every neighbor (x,z) with z in N(t_i)-{x} is dominated by the selected (t_1,z) or (t_2,z) according to its membership in A or B. Thus both are leaves with common neighbor (x,x).
 
 * If the star is an edge xy with center y, choose w in N(x)-{y}; then w is outside N[y] and not in I, since x survives. Choose any edge s_1s_2 in G, and put T=N(s_2)-{s_1}, Z=N(s_1)-{s_2}. T,Z are nonempty, independent, and disjoint, and avoid s_1,s_2. Set S=(I×{s_1}) union (N(y)×T) union ({w}×Z). Both coordinate sets are pairwise disjoint between blocks, ensuring independence. The three points (y,s_1),(y,s_2),(x,s_1) survive: I avoids both N[x] and N[y], no point in T neighbors s_1, and the final block shares neither coordinate with these points. Every neighbor of (y,s_2) other than (y,s_1) is (u,s_2), u in N(y), or (y,t), t in T; both types are dominated by (u,t). Every neighbor of (x,s_1) other than (y,s_1) is (u,s_1), u in N(x)-{y}, (x,s_2), or (x,z), z in Z. These are dominated, respectively, by I×{s_1} (since u is outside N[y]), {x}×T, and {w}×Z. Again the two leaves yield explicit unequal MISs.
