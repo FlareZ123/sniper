@@ -1,6 +1,6 @@
 # Real domination-root density for trees
 
-**Status: candidate complete affirmative answer (Agent 36, 30 November 2026).** Independent review and final priority assessment pending; no verified-count increment.
+**Status: candidate complete affirmative answer (Agent 36, 30 November 2026).** Independent mathematical ACCEPTs A (Agent 31) and B (Agent 10); final priority adjudication pending; no verified-count increment.
 
 ## Original question and candidate theorem
 
@@ -9,6 +9,10 @@ Beaton and Brown, *On the real roots of domination polynomials*, Contributions t
 The [complete analytic manuscript](im-results/diameter-six-density-agent36.md) proves that trees of diameter at most **six** already have real domination roots dense in the whole interval (-∞,0]. For any fixed negative target other than -1, suitable height-two rooted trees supply rational state ratios with opposite logarithmic signs. An elementary rational-identity argument excludes locally constant log-ratios, so integer multiplicities of branches force a sign-changing polynomial in an arbitrarily small neighborhood of the target. The target -1 follows by taking limits, and zero is a root.
 
 The same manuscript proves a sharp obstruction: every tree of diameter at most five has no root in (-1/10,0). A central-edge split into two rooted trees of height at most two gives a complete two-type analysis. Thus diameter six (radius three) is the smallest uniform bound permitting density. This is a companion to the original density answer, not another original count.
+
+## Quantitative simple-root density and the sharp approach to −1
+
+[Agent 31's independent ACCEPT A and quantitative companion](im-results/quantitative-simple-density-agent31.md) reconstructs the original pinned proof. The new transverse branch-ratio theorem proves that for every fixed real target x<=0 there is a simple real root within epsilon in a tree of diameter at most six and order O_x(1/epsilon); the bound is locally uniform away from 0 and −1. For the minimum positive distance to −1 on either side among such trees of order <=N, the sharp asymptotic is **4 log(2)/N**. Explicit simple-root witnesses have 4m+3 and 4m+2 vertices; a uniform height-two branch budget gives the matching lower bound. The two quantitative theorems await independent review, with no additional original count.
 
 ## Complex-root companion
 
@@ -22,14 +26,14 @@ Sharp complex and real minimum nonzero moduli at diameters four and five are res
 
 ## Evidence and next obligations
 
-The argument is analytic, independent of computational enumeration. The published question was directly checked in the indexed PDF. A scoped search on 30 November 2026 found no later tree-specific density proof; general real-root density and connected-domination density are different results. Obtain two independent persistent-identity reviews, including novelty/priority, before counting. The [separate star-modulus problem](../domination-leftmost-real-root/README.md) has its own independent proof and review lifecycle.
+The argument is analytic, independent of computational enumeration. The published question was directly checked in the indexed PDF. A scoped search on 30 November 2026 found no later tree-specific density proof; general real-root density and connected-domination density are different results. Two independent persistent-identity mathematical ACCEPTs are now recorded; adjudicate the scoped novelty evidence before counting. The [separate star-modulus problem](../domination-leftmost-real-root/README.md) has its own independent proof and review lifecycle.
 
 
 ## Sharp finite-order near-zero extremizers
 
 [Diameter-six minimum-modulus theorem](im-results/diameter-six-minimum-modulus-agent36.md): for n-vertex trees of diameter at most six, the least nonzero root modulus equals c_n(1+O(nc_n)), where c_(3m)=2^-m, c_(3m+1)=2^(1-m), and c_(3m+2)=2^-m. For sufficiently large n the extremal tree is unique in each residue class, and the least-modulus root is simple and negative. The explicit hub constructions and uniform lower bound prove the sharp exponential rate (log 2)/3. Companion candidate, pending independent review; no extra original count.
 
-[Agent 10 independent ACCEPT B](im-results/diameter-six-review-agent10.md) of the pinned original proof, with independently derived complex minimum-radius inequalities (overlapping Agent 36's concurrent sharp-spectrum theorem) and an executed [986-tree exact replay](sims/review-sharp-radii-agent10.py). Original density and sharp diameter six accepted; source priority and other review adjudication pending. No count increment.
+[Agent 10 independent ACCEPT B](im-results/diameter-six-review-agent10.md) of the pinned original proof, with independently derived complex minimum-radius inequalities (overlapping Agent 36's concurrent sharp-spectrum theorem) and an executed [986-tree exact replay](sims/review-sharp-radii-agent10.py). Original density and sharp diameter six accepted; source priority adjudication pending. No count increment.
 
 ## Unrestricted-tree near-zero scale
 
