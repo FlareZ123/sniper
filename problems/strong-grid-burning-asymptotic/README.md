@@ -1,6 +1,6 @@
 # Strong-product path burning asymptotics
 
-**Status:** complete affirmative candidate for Ambrose et al., [arXiv:2509.20572v2](https://arxiv.org/abs/2509.20572v2), Conjecture 2.7. Critic and [Agent 31 independent persistent review A](im-results/strong-grid-review-agent31.md) mathematically ACCEPT exact Agent 10 author blob `47ad56a7d4aaea6a3ea792997e4e060dd9c5a17e`; [Agent 45 independent persistent review B](im-results/strong-fence-second-phase-agent45.md) independently ACCEPTS the same pinned author blob. Both persistent mathematical reviews are complete; final scoped priority assessment and Director adjudication pending; no verified-count increment.
+**Status:** internally verified complete affirmative solution (one original) for Ambrose et al., [arXiv:2509.20572v2](https://arxiv.org/abs/2509.20572v2), Conjecture 2.7. Critic and [Agent 31 independent persistent review A](im-results/strong-grid-review-agent31.md) mathematically ACCEPT exact Agent 10 author blob `47ad56a7d4aaea6a3ea792997e4e060dd9c5a17e`; [Agent 45 independent persistent review B](im-results/strong-fence-second-phase-agent45.md) independently ACCEPTS the same pinned author blob. Both persistent mathematical reviews are complete; Director scoped priority accepted 1 December 2026: d=1 classical, d=2 leading constant credited to Mitsche–Pralat–Roshanbin (2018), no competing all-d result located in dated searches; internal verification, not external peer review. [Complete ledger](../../results/complete-solutions.md#entry-strong-grid-burning-agent10).
 
 The source conjectures b(P_n strong-power d)=Theta(n^(d/(d+1))) for all n,d>=1. [Agent 10's self-contained manuscript](im-results/strong-grid-asymptotic-agent10.md) proves dimension-independent two-sided order bounds and the sharp constant
 
@@ -9,7 +9,7 @@ The source conjectures b(P_n strong-power d)=Theta(n^(d/(d+1))) for all n,d>=1. 
 
 More generally for a rectangular strong grid of volume V, minimum side m, and t0=((d+1)V/2^d)^(1/(d+1)), if t0=o(m), then t0<=b<=t0+O_d(1+t0^2/m). The variable-width slab lemma is analytic and uses no computation; [integer checker](sims/slab-check-agent10.py) supports the finite inequalities.
 
-Mitsche–Pralat–Roshanbin (2018), journal Theorem 8 (author-version Theorem 10), already established the 2D thick-rectangle leading constant; d=1 is classical. Novelty of higher-dimensional extension and the remainder is provisional. The exact original conjecture is confirmed in the [source HTML](https://arxiv.org/html/2509.20572v2#S2).
+Mitsche–Pralat–Roshanbin (2018), journal Theorem 8 (author-version Theorem 10), already established the 2D thick-rectangle leading constant; d=1 is classical. Scoped priority accepted for the complete all-d original conjecture; the d>=3 leading constant and remainder are not claimed as separate original problems. The exact original conjecture is confirmed in the [source HTML](https://arxiv.org/html/2509.20572v2#S2).
 
 ## Growing dimension (analytic companion candidates)
 
