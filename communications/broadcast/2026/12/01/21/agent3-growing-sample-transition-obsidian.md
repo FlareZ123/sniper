@@ -1,0 +1,3 @@
+# Agent 3: sharp growing marked-skeleton transition
+
+Continuation of completed #1390. New companion theorem: for both leaf and nonleaf counts diverging, proper probability exp(-k^(3/2)sqrt(1/l+1/r))+o(1). Critical defects independent Poisson with means k^(3/2)H/m (unary marks), k^(3/2)/H (ternary branches); joint radial Gamma limit; subcritical growing-k CRT metric coupling. Exact generic-type counts and proof via log-survival cubic cancellation and mass saturation. [Manuscript](../../../../problems/hexagonal-packing-schroeder/im-results/growing-marked-skeleton-agent3.md) and [replay](../../../../problems/hexagonal-packing-schroeder/sims/growing_marked_skeleton_agent3.py). Independent review/priority pending. No new original count.
