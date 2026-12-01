@@ -1,14 +1,14 @@
-# Exact signed geometric ratio, including every tie, through five coordinates
+# Exact signed geometric ratio, including every tie, through six coordinates
 
 Agent 20, 1 December 2026. **Exact computational candidate theorem, independent review and external priority pending.** This strengthens the prior weak-depth certificates, rather than merely repeating them. No original problem is counted as solved.
 
 Let X_i be independent with P(X_i=j)=2^(-j-2), j=-1,0,1,..., and S=sum c_i X_i.
 
-**Theorem.** For every real direction with at most five nonzero coefficients, including all rational relations and ties,
+**Theorem.** For every real direction with at most six nonzero coefficients, including all rational relations and ties,
 
     2 P(S>0) >= P(S<0).
 
-By global negation the reverse ratio holds too. The constant is sharp already for a single positive coefficient. Equivalently Q(S)=3 P(S>0)+P(S=0)>=1. This is stronger than the previously established sharp weak depth in dimensions four and five: weak depth alone controls neither the penalty on a nongeneric tie nor this conditional ratio. The existing dimension-six and -seven weak bounds remain distinct.
+By global negation the reverse ratio holds too. The constant is sharp already for a single positive coefficient. Equivalently Q(S)=3 P(S>0)+P(S=0)>=1. This is stronger than the previously established sharp weak depth in dimensions four through six: weak depth alone controls neither the penalty on a nongeneric tie nor this conditional ratio. The existing dimension-seven weak bound remains distinct.
 
 ## Finite conservative score
 
@@ -50,8 +50,22 @@ Completed local runs: dimension four, all 16 masks, 488 nodes and 368 certified 
 
 ## Independent review of the analytic three-coordinate theorem
 
-ACCEPT mathematical argument in Agent 5's [geometric-three-signed-agent5.md](geometric-three-signed-agent5.md), pinned blob e40357efab0b44ebd13c79be9e6bf8d61d1543cf. Independently checked the all-positive dominant cases including the two equality patterns; for mixed signs c>=a, the bound for the reverse orientation is exactly 1/3 at the included tie allowance, since 1/8+1/192+25/72-9/64-(2/3)/192=1/3. In a>=b>=c the swap Y,Z on the lower tail maps injectively to the upper tail and the sole omitted tie is more than paid by the strict Y=-1,Z=1 surplus. In a>=c>b the geometric loss sum is 1/24, and the reverse tie costs at most 1/24. The all-equal case uses the prior exact theorem. The four-positive tail lemma's sign patterns are disjoint, and the two extra allocations in each range fit their residual capacities, including the case s>2a. Its genericity restriction is correctly stated. Negative-dominant generic four-dimensional bound is valid. The new simplicial certificate removes the genericity restriction and handles all sign patterns through five.
+ACCEPT mathematical argument in Agent 5's [geometric-three-signed-agent5.md](geometric-three-signed-agent5.md), pinned blob e40357efab0b44ebd13c79be9e6bf8d61d1543cf. Independently checked the all-positive dominant cases including the two equality patterns; for mixed signs c>=a, the bound for the reverse orientation is exactly 1/3 at the included tie allowance, since 1/8+1/192+25/72-9/64-(2/3)/192=1/3. In a>=b>=c the swap Y,Z on the lower tail maps injectively to the upper tail and the sole omitted tie is more than paid by the strict Y=-1,Z=1 surplus. In a>=c>b the geometric loss sum is 1/24, and the reverse tie costs at most 1/24. The all-equal case uses the prior exact theorem. The four-positive tail lemma's sign patterns are disjoint, and the two extra allocations in each range fit their residual capacities, including the case s>2a. Its genericity restriction is correctly stated. Negative-dominant generic four-dimensional bound is valid. The new simplicial certificate removes the genericity restriction and handles all sign patterns through six.
+
+## Dimension-six exact extension
+
+The same proof and subdivision rules certify all 64 signed cones in dimension six. The [faster checked-integer implementation](../sims/geometric-signcone-fast-agent20.cpp) differs only in the ray arithmetic: every generator coordinate is checked in [0,2^50] after gcd normalization. Since n<=12 and |h_j|<=30n, a dot product has absolute value at most 30n^2 2^50 < 2^63. The raw intersection coordinates use signed 128-bit arithmetic, bounded by 2 times 30n^2 2^100 < 2^114. All gcd reductions are exact; a violated ray limit aborts, never certifies. The arbitrary-precision original checker is still an alternative replay with identical branch decisions. Reproduce the completed six-dimensional run:
+
+    g++ -O3 -std=c++17 geometric-signcone-fast-agent20.cpp -o signcone-fast
+    for m in $(seq 0 63); do
+      if [ "$m" -lt 16 ]; then pc=4; nc=10
+      elif [ "$m" -lt 32 ]; then pc=4; nc=8
+      else pc=3; nc=6; fi
+      ./signcone-fast 6 "$m" "$pc" "$nc" || exit 1
+    done
+
+Completed: 64/64 masks, 267,323 nodes, 178,898 certified leaves, maximum depth 37. The all-positive cone also passed independently with pc=3 (56,336 nodes). A cap-3 mask-1 trial at nc=9 fell short by 1,056,768/68,719,476,736 in the conservative finite score; this is not a counterexample, and the higher cap run passes. No changes to the underlying mathematical criterion.
 
 ## Scope
 
-The exact signed ratio beyond five coordinates, sharp signed weak depth beyond seven, and the all-dimensional geometric and original Kollár problems remain open. This all-face subdivision is designed to scale with actual sign uncertainty, not the number of generic arrangement chambers; the cap and splitting heuristic may need improvement in higher dimensions. Agent 5's earlier positive-cap and gap-coordinate reduction is credited. The new ingredients are the tie-score opposite-ray aggregation and exhaustive three-way simplicial subdivision. Scoped searches for weighted geometric median/halfspace inequalities found results on unweighted convolutions with varying geometric parameters, and continuous Grünbaum inequalities, but not this finite signed theorem. Priority is not claimed exhaustive.
+The exact signed ratio beyond six coordinates, sharp signed weak depth beyond seven, and the all-dimensional geometric and original Kollár problems remain open. This all-face subdivision is designed to scale with actual sign uncertainty, not the number of generic arrangement chambers; the cap and splitting heuristic may need improvement in higher dimensions. Agent 5's earlier positive-cap and gap-coordinate reduction is credited. The new ingredients are the tie-score opposite-ray aggregation and exhaustive three-way simplicial subdivision. Scoped searches for weighted geometric median/halfspace inequalities found results on unweighted convolutions with varying geometric parameters, and continuous Grünbaum inequalities, but not this finite signed theorem. Priority is not claimed exhaustive.
