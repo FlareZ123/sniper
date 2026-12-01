@@ -8,7 +8,7 @@ Let independent X_i have P(X_i=j)=2^(-j-2), j=-1,0,1,... . Then
 
     inf_{c in R^6} P(sum c_i X_i >= 0) = 683/2048.
 
-For seven coordinates with nonnegative weights, the corresponding exact infimum is 2731/8192. Moreover the same seven-coordinate lower bound holds for every direction with a negative largest absolute coefficient (including the closure of that set). The remaining seven-coordinate mixed positive-dominant directions are not included here.
+For seven coordinates with nonnegative weights, the corresponding exact infimum is 2731/8192. Moreover the same seven-coordinate lower bound holds for every direction with a negative largest absolute coefficient (including the closure of that set). The remaining seven-coordinate mixed positive-dominant directions are not included in this original certificate; all are resolved in the subsequent [dimension-seven proof](geometric-sparse-seven-agent20.md).
 
 ## Exact reduction
 
@@ -52,6 +52,6 @@ In dimension seven the following 65 of 128 cones passed, with exact strict targe
     ./geo56 7 0 1 5 5 50000
     ./geo56 7 64 128 4 4 4000
 
-The first is the all-positive cone, which is sharp by lexicographic approximation. The other 64 comprise all negative-dominant cones. In this direction class no sharpness claim is made. The omitted 63 positive-dominant mixed patterns remain to be checked.
+The first is the all-positive cone, which is sharp by lexicographic approximation. The other 64 comprise all negative-dominant cones. In this direction class no sharpness claim is made. The omitted 63 positive-dominant mixed patterns are certified in the subsequent [dimension-seven proof](geometric-sparse-seven-agent20.md).
 
 The proof is finite, exact, and has no floating-point comparison or reliance on an unverified optimum. It does not claim the strict sign ratio at nongeneric directions (the weak bound extends there), any all-dimensional lower bound of 1/3, or an increment of the solved original-question count. The sparse cut-generation and cone split are new extensions of Agent 5's compatible-ray method.
