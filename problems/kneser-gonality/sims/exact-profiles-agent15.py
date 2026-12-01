@@ -154,7 +154,7 @@ def add_profiles(lp,lo,hi):
     H=19;Y=32;Z=31;q=39
     pids=[];zids=[];hids=[];uids=[];vids=[];cids=[]
     for r,s,h,z,emin in ps:
-        pmax=min([Q(1,r)]*(r>0)+[(Q(2003,lo)-1)/s]*(s>0))
+        pmax=min(([Q(1,r)] if r else [])+([(Q(2003,lo)-1)/s] if s else []))
         p=lp.var(hi=pmax);pids.append((r,s,p))
         zm=lp.var(hi=z*pmax);hm=lp.var(hi=h*pmax)
         zids.append(zm);hids.append(hm)
