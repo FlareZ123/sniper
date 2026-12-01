@@ -128,12 +128,12 @@ For the general strict-overlap case with all three internal lengths positive, ex
     (1-q(X+V-XV))^(-C),
     (1-q(Z+V-ZV))^(-A),
 
-and the two factors (1-qX)^-1,(1-qZ)^-1, with base measure (1-q)^(A+B+C) dq, where A=j+1, B=k+1, C=l+1. The analogous alternating formula is over matchings in a three-partite graph, with coefficient weights
+and the two factors (1-qX)^-1,(1-qZ)^-1, with base measure (1-q)^(A+B+C) dq, where A=j+1, B=k+1, C=l+1. For arbitrary padding ell, add (1-q(X+Z+V-XZ-XV-ZV+XZV))^(-ell) and change the base exponent to A+B+C+ell. The following alternating formula is for ell=0. It is over matchings in a three-partite graph, with coefficient weights
 
     (D-1)_(K) product_e (h_e)_(k_e) /
     product_i (L_i)_(d_i),
 
-where D=A+B+C+2, K=sum k_e, d_i=sum_{e incident i} k_e, L_X=1+B+C, L_Z=1+B+A, L_V=A+C. The two-set permutation proof does not directly extend: directed events sharing a vertex as source and target can both occur. We leave this trivariate kernel positivity open. Neither a proof nor a counterexample for the full opposite-generator class is claimed.
+where D=A+B+C+2, K=sum k_e, d_i=sum_{e incident i} k_e, L_X=1+B+C, L_Z=1+B+A, L_V=A+C. The two-set permutation proof does not directly extend: directed events sharing a vertex as source and target can both occur. The [endpoint-opposite Laplace companion](opposite-bessel-agent1.md) now settles A=C=1, including arbitrary padding and all three positive internal lengths, by an exact positive Bessel-density decomposition. For larger A,C the conditional density can have negative coefficients, so retaining the final averaging is essential to that route. Neither a proof nor a counterexample for the full opposite-generator class is claimed.
 
 Earlier exact diagnostics of 3,000 random opposite-generator boards with both chain lengths 2..34 found no negative linear coefficient (nonexhaustive). A general tree kernel version of (3) also passed 5,500 random tree/length samples, but no universal tree theorem is asserted. In particular termwise positivity of the integrand is false, and conditional alternating sums over paired quota constraints can be negative. The positive beta-permutation certificate above is the rigorous result.
 
