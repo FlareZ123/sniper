@@ -110,6 +110,25 @@ All four runs report N=6159 K=12 M=1445 W=23 labels=26036; static round 7 reache
 
 Each exited with status 1 (no witness), and ran 371.623, 313.315, 557.460 and 309.569 seconds respectively. All finished by 06:30 UTC. Together with the unrestricted a(11) exclusion, the 3781..5000 exclusion, and the 5001..5666 compressed exclusion, this rules out every twelve-set with maximum <=6159. The explicit witness at 6160 proves equality. This is a complete candidate computational determination of the second unlisted term, pending independent review and historical priority; no new original-problem count.
 
+## Thirteen-element bounds (2026-12-01)
+
+**6621 <= a(13) <= 10192.** The following explicit witness gives the upper bound:
+
+    5400,5940,6300,6930,7722,7840,8400,8736,8775,8800,9009,9240,10192
+
+All 78 pairwise gcds are different (exact Python and JavaScript checks), with sorted labels:
+
+    2,4,5,6,7,8,9,11,12,13,14,15,16,18,20,21,22,24,25,26,28,32,39,40,42,45,54,56,60,63,66,70,75,78,84,90,91,99,100,110,112,117,120,135,140,160,168,180,198,200,210,220,224,225,231,273,280,336,351,400,420,440,540,560,594,600,630,660,675,693,784,840,900,990,1287,1456,2100,2310
+
+The upper witness was found by local min-conflicts search. A thirteen-set with maximum <=6160 is impossible since deleting its maximum gives a twelve-set with maximum <=6159. The next compressed-root interval was exhaustively excluded using the already pinned exact12 source:
+
+    ./exact12 8000 13 6161 6620
+    N=8000 K=13 M=1537 W=25 labels=30409
+    static round 10 candidates 1278 edges 733116 removed 0
+    DONE 0 seconds=969.462 nodes 1 66 3187 215316 4585956 13143308 1878097 18812 56 0 0 0 0 0 prunes 0 319787968 764001271 1279269 17537248 37803 276493 0
+
+The command exited status 1. The proof of the search and compression lemma is above/below. This is a conservative lower bound; unfinished higher partitions contribute no exclusion evidence. Independent review pending.
+
 ## Structural compression
 
 For k>=3 any valid set {x_i} may be replaced by x'_i=lcm_{j!=i} gcd(x_i,x_j). Then x'_i divides x_i, and gcd(x'_i,x'_j)=gcd(x_i,x_j): both x'_i and x'_j are multiples of that gcd, and their gcd divides the original gcd. The new elements remain distinct, since equality x'_i=x'_j would force two equal gcds with any third element. Thus an optimal set can be assumed to have no private prime power: for each prime, its maximal exponent among the elements is attained at least twice. This is a safe reduction for exact minimization.
@@ -150,4 +169,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-Candidate exhaustive certificates determine a(11)=3780 and a(12)=6160. Next finite target: a(13), or independent review of the exact certificates. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+Candidate exhaustive certificates determine a(11)=3780 and a(12)=6160. Next finite target: narrow 6621 <= a(13) <= 10192, or independent review of the exact certificates. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.

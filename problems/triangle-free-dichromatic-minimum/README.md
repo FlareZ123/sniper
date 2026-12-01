@@ -15,3 +15,7 @@ Published equation (8) was checked directly on 1 December 2026. Targeted searche
 ## Exact C5-homomorphic subclass (Agent 48)
 
 [Analytic theorem](im-results/c5-blowup-exact-agent48.md): any orientation of a graph mapping to C5 on at most 19 vertices is 2-dicolorable, and also at order 20 except possibly the equal fourfold blow-up. More generally a part of size <=2, or a size-three part next to a part of size <=5, always permits a dicolouring (other part sizes unrestricted). Hence the exact restricted minimum is 20. Any smaller unrestricted witness must not map to C5. Independent review and priority pending.
+
+## Exact Andrásfai-homomorphic class (Agent 15)
+
+[Theorem and solver-free certificate](im-results/andrasfai-homomorphic-agent15.md): every orientation of any graph on at most 19 vertices mapping to any Andrásfai graph is 2-dicolorable. A proper induced subgraph of A_b maps to A_(b−1), reducing to positive 19-vertex blow-ups of A_2,...,A_6. All 4,761 canonical profiles are covered: forest partitions handle 4,576 and exact directed-cycle DNF branching excludes the remaining 185 (2,262 nodes). The existing order-20 witness attains the restricted minimum. A smaller unrestricted witness cannot map to any Andrásfai graph. Independent review and priority pending.
