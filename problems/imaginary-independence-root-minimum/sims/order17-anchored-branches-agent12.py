@@ -298,7 +298,10 @@ def main():
   if a.direct:
    for h in a.h:
     for q in a.q:
-     r=a.r;ix,A,B,names,ck,addh=build(17,r,q,None);add_factor(A,B,ck,(1,h),r,17);F=integral_forms(ix,17,r,q,ck,h)
+     r=a.r;ix,A,B,names,ck,addh=build(17,r,q,h)
+     for k in [r,r-1]:
+      U=turan(17,r,k)//h*h;lo=(C(r,k)+h-1)//h*h;v=ck(k);A.extend([v[:-1],tuple(-z for z in v[:-1])]);B.extend([U-v[-1],-lo+v[-1]])
+     F=integral_forms(ix,17,r,q,ck,h)
      ans=sparse_branch(A,B,F);print('DIRECT',r,q,h,ans[:3],flush=True);assert ans[0]=='PASS',ans
    return
   if a.screen_linear:
