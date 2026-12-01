@@ -12,7 +12,7 @@ of the 3-by-3 grid (V0 minus zero) times (V1 minus zero), up to interchanging an
 
 The first-stage local census has precisely 108 surviving normalized configurations with u=2 only and exactly four layer-zero directions, all of the displayed shape. All are excluded by this theorem. Combined with the preceding 110 exclusions, 2,806 of 3,024 normalized configurations remain. Of these, 2,422 force J_y⊂H_y at every low input (and so require nonlinear global edge correspondence), 1,261 have no layer-one candidate (and force im T=S0), and 751 are both layer-zero-only and disjoint-unit-only (and force the two-colour endpoint differences). The 384 configurations that admit intersecting hole type 2 are unchanged.
 
-The four-direction obstruction does not rely on the disjoint-unit condition or on linearity of the edge correspondence. The six- and nine-direction cases, and cases admitting u=3 or layer-one directions, remain open.
+The four-direction obstruction does not rely on the disjoint-unit condition or on linearity of the edge correspondence. The [six-direction obstruction](binary-seven-s3-six-direction-obstruction-agent1.md) now excludes all 330 further six-direction u=2-only layer-zero configurations, leaving 2,476; the counts above describe the preceding four-direction stage. The nine-direction cases and cases admitting u=3 or layer-one directions remain open.
 
 ## 1. High nullity profiles in the two-sided normalization
 
