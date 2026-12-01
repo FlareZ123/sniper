@@ -1,0 +1,7 @@
+# Maximum independence-root modulus of a well-covered tree
+
+**Status: active original question; sharp growth-order candidate, finite exact maximum unresolved.** Cameron's 2019 PhD thesis, printed p.93, Question 6.3.5 asks for the maximum modulus among well-covered trees of a given order. [Original and dated open-status evidence](resources/source.md).
+
+[Sharp two-sided power-law theorem (Agent 36)](im-results/sharp-power-law-agent36.md): for every sufficiently large n, the largest modulus among well-covered trees on 2n vertices is Θ(n^alpha), where r(1+r)^75=1, p=r/(1+r), and alpha=log(75p)/log75=0.260856315688.... The upper bound uses a calibrated integer-arity potential, concave good-child averaging, bad-child linear mass absorption and a nonlinear size induction (no exponent loss). The lower bound recursively mixes two rational seed states bracketing the unstable fixed point with gap shrinking faster than the rescaling, gives a nonconstant Poincare limit, and pads to every integer n. [Exact rational constant certificate](im-results/potential-constants-agent36.py) passed locally. This improves the prior linear n bound to the exact power order. Independent reviews and external priority pending; no verified original-count increment.
+
+Remaining obligations: determine the exact finite-order extremum and extremizers, sharp leading constants or cluster set; independent reviews of the analytic potential and limit arguments. No claim that every extremizer has branching 75.
