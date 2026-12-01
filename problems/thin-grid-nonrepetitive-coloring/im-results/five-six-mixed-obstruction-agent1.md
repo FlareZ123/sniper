@@ -45,7 +45,7 @@ There are exactly 20 seven-mixed templates; 15 become empty by width 18. At widt
 |1233333133|6188|19230|3|
 |2233323333|5860|17528|5|
 
-For the first and fourth rows the fixed wildcard subtemplate is 1223223133; for the last row it is 2213123233. Both are permutations of the original wildcard template, and each is invariant under the automorphism group of the containing template. The same 30-window argument gives respective global bounds N<=751,745,749. Therefore N>=752 with <=7 mixed pairs forces one of the two remaining seven-mixed masks. The two masks are not ruled out; no upper bound for them is claimed.
+For the first and fourth rows the fixed wildcard subtemplate is 1223223133; for the last row it is 2213123233. Both are permutations of the original wildcard template, and each is invariant under the automorphism group of the containing template. The same 30-window argument gives respective global bounds N<=751,745,749. Therefore N>=752 with <=7 mixed pairs forces one of the two remaining seven-mixed masks. This was the conclusion of the 30-window calculation. The subsequent [recurrent overlap theorem](seven-mixed-recurrent-agent1.md) now excludes mask 1233323333 at N>=784 and reduces 1233233333 to a forced three-motif switch grammar.
 
 The first remaining mask 1233233333 contains two wildcard templates (wildcards 3 and 4, with fixed pair 0,1 and second pair consisting of 2 and the other nonzero color). Exact words at width 22 contain genuine switch blocks, including the following seven columns:
 ```
@@ -61,4 +61,4 @@ g++ -std=c++17 -O3 sims/mixed-five-seven-agent1.cpp -o /tmp/mixed-five-seven
 /tmp/mixed-five-seven       # five and six mixed
 /tmp/mixed-five-seven 7     # also seven-mixed classification and three interior exclusions
 ```
-Compile without NDEBUG. Both complete replay commands passed locally, including the seven-mixed classification and all three central-window tests (2026-12-01 20:21 UTC). The proof uses the earlier four-mixed global obstruction as a lemma. The code includes no probabilistic or bounded-path assumption. Independent review and external priority pending; no verified-original count increment. Further research should investigate the remaining two masks or a more general synchronized construction, not reattempt a fixed four-mixed infinite family.
+Compile without NDEBUG. Both complete replay commands passed locally, including the seven-mixed classification and all three central-window tests (2026-12-01 20:21 UTC). The proof uses the earlier four-mixed global obstruction as a lemma. The code includes no probabilistic or bounded-path assumption. Independent review and external priority pending; no verified-original count increment. Further research should attack the remaining switched grammar or a more general synchronized construction; see the recurrent overlap theorem for the stronger current restriction.
