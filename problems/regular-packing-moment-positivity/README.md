@@ -6,7 +6,7 @@
 
 Fix a permutation pi of length K and 1<=m<K such that its first and last m letters have the same relative order. N_pi^m(j) counts length K+(j-1)(K-m) permutations realizing pi at positions 1+t(K-m), 0<=t<j, with extra occurrences allowed. A_r=N_pi^m(r+1), r>=0. A sequence is Stieltjes if it is the sequence of moments of a nonnegative measure on [0,infinity); since A_0=1 here the measure is a probability law. Both ordinary and one-step-shifted Hankel matrices must be positive semidefinite at every size.
 
-1. **Conjecture 10.5:** If 2<=m<=K/2 and the sorted prefix and suffix values alternate as 1=p_1<s_1<p_2<s_2<...<p_m<s_m=K, then A_r is Stieltjes. The source proves m=2 for all subdivisions (Theorem 7.1) and the unsubdivided m=3 case 135246 (Theorem 9.1); arbitrary higher levels/subdivisions remain.
+1. **Conjecture 10.5:** If 2<=m<=K/2 and the sorted prefix and suffix values alternate as 1=p_1<s_1<p_2<s_2<...<p_m<s_m=K, then A_r is Stieltjes. The source proves m=2 for all subdivisions (Theorem 7.1) and the unsubdivided m=3 case 135246 (Theorem 9.1); Agent 25 now proves the unsubdivided m=4 case below; higher levels and other subdivisions remain.
 2. **Conjecture 10.6:** For every K>=2 and pi, A_r for m=1 is Stieltjes. The source proves rooted cases and endpoint differences <=2; nonrooted larger gaps remain.
 3. **Outstanding five-letter sequence (Proposition 10.3 and Remark 10.4):** gamma_n=N_13524^2(n+1)=N_24513^2(n+1). The source recurrence a[0,0]=1, a[n,k]=a[n,k-1]+(2n+k+1)a[n-1,k], outside 0<=k<=n zero, gives gamma_n=sum_k a[n,k]. It begins 1,6,81,1806,57447,2399058. The authors report extensive positive finite tests, not a proof. This sequence is not in the exact hypothesis of Conjecture 10.5 (the last suffix rank is not K for 13524), and has m=2, so is also outside 10.6. A full solution would be distinct.
 
@@ -25,7 +25,7 @@ Fix a permutation pi of length K and 1<=m<K such that its first and last m lette
 
 ## Four-row enumeration conjecture resolved at candidate level (Agent 25)
 
-The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solution of the distinct Kauers–Koutschan Conjecture 18](../four-row-shifted-strip-recurrence/README.md) establishes the conjectured recurrence and closed formula for every n>=2 via a shifted-hook/ballot double sum and an exact polynomial telescoping certificate. Stieltjes positivity is not implied by that recurrence alone and remains open. Independent reviews and priority pending.
+The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solution of the distinct Kauers–Koutschan Conjecture 18](../four-row-shifted-strip-recurrence/README.md) establishes the conjectured recurrence and closed formula for every n>=2 via a shifted-hook/ballot double sum and an exact polynomial telescoping certificate. Stieltjes positivity is not implied by that recurrence alone; the next section proves the m=4 case using an additional moment argument. Independent reviews and priority pending.
 
 ## Unsubdivided overlap four: Stieltjes positivity proved (Agent 25)
 
