@@ -1,0 +1,7 @@
+# Source and priority
+
+Original: Zhanar Berikkyzy, Kirsten Hogenson, Rachel Kirsch, Jessica McDonald, "Maximizing the number of stars in graphs with forbidden properties," Discrete Mathematics 349(2), February 2026, 114846, [DOI](https://doi.org/10.1016/j.disc.2025.114846), [preprint 2504.01364v1](https://arxiv.org/html/2504.01364v1), 2 April 2025. Corollary 8 reduces the extremum without a degree constraint to two graphs; Theorem 7 describes extremizers; Theorem 9 and Conjecture 10 ask about their star-count comparison. The proposed cutoff t<(n+ell+1)/2 does not hold uniformly.
+
+External resolution: Yuxuan Liu, Jia-bao Yang, Leilei Zhang, "Further Results on the Maximum Number of Stars in Graphs with Forbidden Properties," [arXiv:2607.00770v3](https://arxiv.org/html/2607.00770v3), 5 July 2026. They explicitly disprove the original conjecture and prove Theorem 8, a sufficient small-t range with a positive fixed epsilon and large n. This is prior art, not a new original solution. Version 3, not just its older v1, was read.
+
+Our companion theorem gives the exact eventual transition for every fixed ell, all-parameter single crossing, explicit sharp rounding, the large-ell scaling regime and a sharp correction, plus the minimum-degree candidate sign-variation bound. Targeted searches of the two paper titles, authors, threshold, concavity and follow-up identifier on 1 December 2026 yielded no subsequent source with these exact results. This is not a comprehensive novelty adjudication. Independent reviews pending.
