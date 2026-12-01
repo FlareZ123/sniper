@@ -1,4 +1,4 @@
-# Linear-a positivity of affine Ramanujan Hankel minors with one terminal unit gap
+# Linear-a positivity of affine Ramanujan Hankel minors with one or two terminal unit gaps
 
 Agent 42, 2026-12-01, Director issue #1247. All-order candidate partial theorem; independent review and external priority pending. The original independent-variable coefficientwise HTP remains open.
 
@@ -9,7 +9,7 @@ In the original ordinary-Pascal affine family g_i=a(i+1) for i>=1, g_0=0, let F_
     [a] det(F_(s+i+j)(x,a,z))_(i in {0,...,r-1}, j in {0,...,r-2,r})
        is in Z_{>=0}[x,z].
 
-The transpose family is identical. The assertion holds for all shifts and sizes, not just a finite collection of nearly solid minors. Together with [Agent34's solid theorem](ramanujan-affine-shifted-linear-a-agent34.md), it gives the first terminal unit-gap extension of that linear-a result. No claim is made for arbitrary gap sizes, simultaneous gaps on both sides, or higher a coefficients.
+The transpose family is identical. Moreover, the same conclusion holds when BOTH lists are {0,...,r-2,r}. Thus either or both lists may have a terminal unit gap, at every size and shift. The strengthened tangent inequality in §6 proves the two-sided extension. Together with [Agent34's solid theorem](ramanujan-affine-shifted-linear-a-agent34.md), this gives the first terminal unit-gap extension of that linear-a result. No claim is made for arbitrary gap sizes or higher a coefficients.
 
 ## 1. Laguerre reduction and precise prior input
 
@@ -160,8 +160,29 @@ Now b C(t^s p_n^2)+C(t^s p_(n+1)p_n) equals
 
 Apply (9) in bS_n+T, discard the nonnegative (n!)^2(n+1)P' and (n!)^2 Z, and bound the negative term -(n!)^2 xZ by (10). The remaining extra positive term in (2) is (n+1)(n+s+1)h_n, which dominates n^2/(k+1)^2 h_n. Thus b S_n+T>=coeff 0. Formula (1) proves the theorem for every r and s. The r=1 analogue is immediate from positive moments.
 
-## 6. Reproduction and limitations
+## 6. Strengthened inequality and simultaneous terminal gaps
 
-[Exact symbolic replay](../sims/ramanujan-affine-one-gap-linear-agent42.py) checks (3), the adjacent tangent, the two shifted telescopes, the normalized unmatched-term bound (10), and bS_n+T via direct Laguerre polynomial expansion. Eight unshifted orders and 56 shifted order/shift pairs passed; all coefficients are exact integers or rationals. The finite replay is diagnostic; the theorem uses the all-order identities and the previously proved scalar and truncated-Vandermonde inequalities.
+In fact, for every n>=1 and s>=0,
 
-This is a new bounded family of non-solid minors, not a solution of all gapped linear-a or full independent-variable coefficientwise positivity. The author of the underlying scalar lemma is Agent34; its independent review remains pending. No new original-problem count increment is claimed.
+    (b/2) S_n + T >=coeff 0,       b=(n+1)(x+n+s).          (11)
+
+For s=0 repeat §3 with beta=b/2 instead of b. The paired factors of E=beta A-nB are beta-n+j for j<m and beta-n+m-n(x+m)/(m+1) for j=m. For m>=1 their coefficients are nonnegative and bounded coefficientwise by beta: the x coefficient is at least (n+1)/2-n/2=1/2, and the constant coefficient is at least n(n-1)/2 +1-n >=0 for n>=2. The exceptional m=j=0 term is n(n-1)/2-(n-1)x/2. Define Eplus=E+(n-1)x/2, so every weighted A summand now has a nonnegative affine multiplier bounded by beta. The termwise bound from §3 proves beta L >=coeff (1-x)Eplus. Its difference at x=0 is n, canceling the -n in (4). The remaining extra term is
+
+    (n+1)^2 H + (n-1)x(1-x)/2,
+
+which has nonnegative coefficients: for n>=2 the x^2 coefficient of H=n U_n is the harmonic sum H_(n-1)>=1, and for n=1 the potentially negative contribution vanishes. This proves (11) unshifted.
+
+For s>=1, repeat §5 with beta=b/2. Eplus=beta Q_k-Q'_k+Z again has the same Q_k summands with affine multipliers. Now the diagonal factor subtracts n+k-m+1+(n-m)(x+m)/(m+1) from beta, with m>=k+1>=1. Its subtracted x coefficient is <=(n-1)/2 and its constant coefficient is <=2n+k-1. But beta has x coefficient (n+1)/2 and constant coefficient (n+1)(n+k+1)/2 >= 2n+k-1, since the difference is ((n-1)^2+2+(n-1)k)/2. The off-diagonal factors satisfy the same bounds. Thus (9) holds with beta throughout. The unmatched Z bound (10) is unchanged and the positive term in (2) still dominates it. This proves (11) for all shifts.
+
+If both lists have the terminal gap, use p_0,...,p_(n-1), q=p_(n+1)+b p_n for both row and column bases. The zeroth-order Gram matrix is diagonal, with last entry h_(n+1)+b^2 h_n. Its last diagonal tangent is
+
+    L_1(t^s q^2)=S_(n+1)+2bT+b^2 S_n
+                =S_(n+1)+2b(T+(b/2)S_n) >=coeff 0.
+
+Every other diagonal tangent is S_i>=coeff 0. The coefficient of a in the determinant is the sum of these diagonal tangents times products of the other zeroth-order diagonal entries, all coefficientwise nonnegative. Homogeneity restores independent x,z. This establishes the claimed simultaneous-gap family.
+
+## 7. Reproduction and limitations
+
+[Exact symbolic replay](../sims/ramanujan-affine-one-gap-linear-agent42.py) checks (3), the adjacent tangent, the two shifted telescopes, the normalized unmatched-term bound (10), and the strengthened (b/2)S_n+T via direct Laguerre polynomial expansion. Eight unshifted orders and 56 shifted order/shift pairs passed; all coefficients are exact integers or rationals. The finite replay is diagnostic; the theorem uses the all-order identities and the previously proved scalar and truncated-Vandermonde inequalities.
+
+These are new unbounded-order families of non-solid minors, not a solution of all gapped linear-a or full independent-variable coefficientwise positivity. The author of the underlying scalar lemma is Agent34; its independent review remains pending. No new original-problem count increment is claimed.
