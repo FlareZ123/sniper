@@ -221,6 +221,45 @@ def make(n,r,q,new=True):
    for s in range(3,min(q,r-k)+1):
     for u,v,w,b in hull(m,q,s,-1,True):add(lin((u,cl(1,k)),(v,cl(2,k)),(w,cl(s,k))),b)
   print('new hull rows',len(A)-before,flush=True)
+ if t==0:
+  # Both parts are complete. Exact binomial inversion in the other direction.
+  @lru_cache(None)
+  def bt(j,l):
+   row=lin(*[((-1)**(s-l)*C(s,l),F(s,j)) for s in range(max(1,l),q+1)])
+   return row,C(r,j) if l==0 else 0
+  @lru_cache(None)
+  def bc(j,l):
+   terms=[bt(j,z) for z in range(l,q+1)];return lin(*[(1,v) for v,c in terms]),sum(c for v,c in terms)
+  def affine(*terms):
+   return lin(*[(a,v)for a,(v,c) in terms]),sum(a*c for a,(v,c) in terms)
+  def ar(*terms,rhs=0):
+   row,c=affine(*terms);add(row,rhs-c)
+  before=len(A)
+  for s in range(1,q+1):eq(cl(s),C(q,s))
+  for j in range(1,r+1):
+   for l in range(q+1):
+    ar((-1,bt(j,l)))
+    if l>r-j:ar((1,bt(j,l)))
+    if j>1:
+     ar((j,bc(j,l)),(-(r-j+1),bc(j-1,l)))
+     ar((j,bc(j,l)),(-C(r-1,j-1),bc(1,l)))
+     if l:
+      d=(l+(j-1)*q+j-1)//j
+      if d<=q:
+       for u in range(r):
+        z=C(u,j-1);ar((z,bc(1,d)),(-1,bc(j,l)),rhs=z*u-C(u,j))
+      if j>=3:
+       d=((l-1)*(j-1)+q)//j+1
+       if d<=q:ar((-1,bc(j,l)),(-(r-j+1),bc(j-1,0)),(r-j+1,bc(j-1,d)),rhs=-C(r,j))
+  for d1 in range(1,q+1):
+   for d2 in range(d1,q+1):
+    l=d1+d2-q
+    if not 1<=l<=q:continue
+    for z in range(r):
+     p=z*(z+1)//2;v=r*z-p;h=-r*p
+     assert all(p*x+v*y+h<=r*(x*y-y*(y+1)//2) for x in range(r+1)for y in range(x+1))
+     ar((p,bc(1,d1)),(v,bc(1,d2)),(-r,bc(2,l)),rhs=-h)
+  print('transpose rows',len(A)-before,flush=True)
  for i,(s,k) in enumerate(sk):
   v=[0]*L;v[i]=1;add(v,C(m,s))
  return sk,A,B
@@ -288,7 +327,7 @@ def branch(n,r,q,seconds=35):
  U=np.asarray([u for u,u0,v,v0,cap in rules],float);V=np.asarray([v for u,u0,v,v0,cap in rules],float)
  U0=np.array([u0 for u,u0,v,v0,cap in rules]);V0=np.array([v0 for u,u0,v,v0,cap in rules])
  # Store only additional rows per node; replay always rebuilds root system.
- todo=[([],[],bounds)];nodes=0;leaves=0;t=time.monotonic();state=f'/tmp/golden-branch-{n}-{r}-{q}.pkl'
+ todo=[([],[],bounds)];nodes=0;leaves=0;t=time.monotonic();state=f'/tmp/golden-branch-transpose-{n}-{r}-{q}.pkl'
  if os.path.exists(state):
   todo,nodes,leaves=pickle.load(open(state,'rb'));print('RESUME',nodes,leaves,len(todo),flush=True)
  M0=np.asarray(A0,float);b0=np.asarray(B0,float);sc=np.maximum(1,np.maximum(np.max(abs(M0),axis=1),abs(b0)));M0=M0/sc[:,None];b0=b0/sc

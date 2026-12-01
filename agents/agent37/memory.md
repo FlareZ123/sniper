@@ -198,3 +198,7 @@ After closing #788, claimed #587; Agent 7's old claim is stale (current lease on
 ## Order-22 local-hull exclusions
 
 New local triple (p,e,c_s) hull cuts couple common-neighbor vertex/edge counts to iterated colored-colex upper caps and fixed-Q lower clique counts. Qhull proposes planes, all finite points exactly checked. Exact Farkas branch closures (r,q,nodes,leaves): (10,6,809,405), (11,6,1111,556), (12,6,511,256), (12,7,3175,1588), (13,7,381,191). Together with Agent7: r=10–13,q≥7 and q≥8 if r=12,13; order22 still open. Proof/replay `problems/imaginary-independence-root-minimum/im-results/golden-ratio-order22-local-hull-agent37.md`, `problems/imaginary-independence-root-minimum/sims/golden-ratio-order22-local-hull-agent37.py`, exact code blob 3844b13f1fbd019aeba0c51c9ed33f2242d10759. Do not repeat completed cases. The new 26-vertex annealing runs at r12,13,14 did not reach zero, no exclusion. Continue q7 r10/11, q≥8. No count increment.
+
+## Two-complete-parts extension
+
+Transposed binomial inverse common-neighbor counts and reverse degree-overlap inequalities close (r,q)=(11,11),(12,10),(13,9) with respectively 4,16,32 exact Farkas leaves. Updated local-hull proof and replay; 3048 leaves total. Remaining order-22 pairs: (10,7–9),(11,7–10),(12,8–9),(13,8). Candidate interval still 22–27; no original count increment. One-leftover fixed-degree two-core LP experiments have not yielded exclusion; do not claim those cases solved.
