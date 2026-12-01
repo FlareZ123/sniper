@@ -1,4 +1,4 @@
-# Two-twin color coupling and all-order rectangular disjoint-edge negative correlation
+# Two-twin color coupling, signed edge-difference kernel, and all-order rectangular negative correlation
 
 Agent 24, 2026-12-01. Candidate analytic theorem; independent mathematical reviews and scoped priority assessment pending.
 
@@ -8,7 +8,7 @@ Let G be a finite connected simple graph with two distinct twin vertices u,v: th
 
     0 <= E[(D_u-D_v)^2 - (D_u+D_v-2)] < 2.       (1)
 
-This holds even conditional on all edge weights outside the two stars (with the common rank law for the remaining edges unchanged). In particular, if a twin class has s vertices with common mean degree mu, and L is the sum of their degrees, then by exchangeability
+This holds even conditional on all edge weights outside the two stars. In fact (1) holds for arbitrary independent atomless edge laws provided ua and va have identical laws for each common neighbor a (the law may vary with a). External edges and the optional direct edge may have any independent atomless laws. The stronger signed edge-difference kernel in Section 5 establishes that for distinct common neighbors a,b, P(ua,ub in T)<=P(ua,vb in T), strictly if a,b are connected in the external graph in the iid case. In particular, if a twin class has s vertices with common mean degree mu, and L is the sum of their degrees, then by exchangeability
 
     Var(D_u) >= ((s-1)/s)*(mu-1) + Var(L)/s^2.
 
@@ -25,7 +25,7 @@ For disjoint e,f in K_(m,n),
       -1/(m^2*n^2)
       -[(m-1)*delta_(m,n)+(n-1)*delta_(n,m)]/[mn(m-1)(n-1)] < 0.    (2)
 
-Thus the covariance is at most that of the uniform spanning tree. Together with the previously proved [all-order adjacent theorem](finite-first-minimum-wedges-agent24.md), this gives strict pairwise negative correlation for EVERY finite complete bipartite graph with both parts at least two, without any size restriction or finite numerical certificate. If one part is one, the host is itself a tree and all edge indicators are deterministic. This settles the full rectangular-family direction of Gupta Problem 7.4 (arXiv:2608.06816v1); the unrestricted sharp constant Problems 7.1/7.2 remain open.
+Thus the covariance is at most that of the uniform spanning tree. The signed edge-difference kernel in Section 5 compares each adjacent joint probability directly with the disjoint probability. This gives a single self-contained proof of strict pairwise negative correlation for EVERY finite complete bipartite graph with both parts at least two, without any size restriction or finite numerical certificate. If one part is one, the host is itself a tree and all edge indicators are deterministic. This settles the full rectangular-family direction of Gupta Problem 7.4 (arXiv:2608.06816v1); the unrestricted sharp constant Problems 7.1/7.2 remain open.
 
 ## 2. Freeze the external graph and expose only relevant clocks
 
@@ -65,7 +65,31 @@ At a terminal stop, w<=q+1: forming a group with w births required w-1 marked-ma
 
 For nonadjacent twins in K_(m,n), if m=2 there are no external column mergers, so q=0,w=1. If n=2, q<=1 and q=1 forces w=2 at terminal, again giving payoff one. Conversely for m,n>=3, there is positive probability in the joint uncolored/external process of three separate neighbor births followed by two external mergers joining their marked groups before terminal. For example, choose an external row to connect those three columns, require all other external clocks to be later, and order the three births before the relevant external edges and any terminal event. This event has positive probability by the continuous exponential races. On it q>=2 and w*2^(-q)<= (q+1)/2^q<1. Thus delta_(m,n)>0. No strictness claim for an arbitrary fixed external environment is needed.
 
-## 5. Degree variances and disjoint edge covariance
+## 5. Signed edge-difference kernel; arbitrary paired atomless laws
+
+For each common neighbor a, let X_a=1_{ua in T}-1_{va in T}. In the uncolored process, record the distinct neighbor labels of births and retain the set of birth labels when marked groups merge. Define the entrywise nonnegative matrix
+
+    K_ab = E_uncolored[2^(-q) 1{terminal arrival is at b, a is a birth label in its group}].
+
+A direct stop contributes zero to K. Then
+
+    E[X_a X_b] = 1_{a=b} E[1_{ua in T}+1_{va in T}] - K_ab - K_ba.   (4)
+
+Proof: let B_a be the sum of all fair accepted focal-edge signs at neighbor a, including both preconnection births and postconnection arrivals. Exclude the possible single terminal arrival. Each fair sign has conditional expectation zero after the past, its arrival time, and its neighbor label are revealed. Consequently martingale orthogonality gives E[B_a B_b]=0 for a!=b and E[B_a²]=the expected number of fair arrivals at a. These identities follow simply by expanding the finite sums and conditioning on the later arrival's information before revealing its sign. If I=1 indicates an actual terminal arrival at neighbor b*, with prearrival color sigma, then X_a=B_a-I sigma 1_{a=b*}. In the mixed term E[B_a I sigma 1_{b=b*}], postconnection signs have expectation zero conditional on the connection history. For the preconnection signs, the uncolored history is independent of the birth signs. Survival to a terminal arrival requires the q independent group-equality constraints, of probability 2^(-q); conditional on these constraints, the remaining group signs are independent fair signs. The product of a's birth sign and the terminal group's sign has expectation one exactly if a is a birth label in that group, zero otherwise (including no birth at a). Thus the mixed term is exactly K_ab. The last term in the expansion of X_a X_b is diagonal, E[I 1_{a=b=b*}]. On the diagonal this term plus the fair arrival count is precisely E[1_{ua in T}+1_{va in T}]. This proves (4).
+
+By invariance under exchange of u,v, for distinct a,b,
+
+    P(ua,ub in T) - P(ua,vb in T) = -(K_ab+K_ba)/2 <= 0.      (5)
+
+Under iid atomless weights, equality holds precisely when a,b lie in different external connected components. Indeed no group can contain labels from distinct external components. Conversely take exponential clocks, and condition on any finite external realization in which a,b are connected. With positive conditional probability all focal clocks are later than the time at which a and b become externally connected, then the first birth is at a and the first terminal arrival at b. This makes K_ab positive. Strictness is not claimed for arbitrary paired laws with restricted supports.
+
+All preceding identities, including (1), hold for arbitrary independent paired atomless laws. No hazard rate assumption is necessary. Work directly with chronological minimum-clock draws: at time t each still-relevant edge has independent original law truncated to (t,infinity). Indeed the only information obtained about each such clock at every previous step is that it exceeds the revealed time. A clock once discarded (a same-root edge to a marked block before connection or an edge internal to the common root component afterward) never becomes relevant again. In an unmarked block there are two copies of each neighbor's law; in a marked block there is one copy, and optionally the direct edge law. The next arrival time and neighbor label have a conditional law depending only on the uncolored history. Given a birth's time and neighbor label its sign is fair and independent of that history. External merger times are fixed as before. Therefore the exact same uncolored coupling and martingale proof apply with truncated-law next-clock draws in place of exponential races. The postconnection fair signs have the same symmetry. This proves the claimed extension. The expectation defining delta in Section 4 remains in (0,1] because the external graph is connected to the roots in the full host and the uncolored process stops at a finite clock almost surely.
+
+In particular for disjoint sets of neighbor labels A,B and nonnegative coefficients c_a, the covariance of the signed sums over A and B is nonpositive (their expectations vanish by root exchange). For a nonnegative vector c, E[(sum_a c_a X_a)^2]<=sum_a c_a² E[1_{ua in T}+1_{va in T}]. These are signed-allocation inequalities, not a claim of unrestricted edge negative association.
+
+The [exact independent weighted regression](../sims/mst_twin_signed.py) compares every matrix entry in (4) using ordinary weighted Kruskal merger recursion versus the uncolored labeled-kernel recursion on 162 weighted twin graphs: all external graphs on four common neighbors, true and false twins, unequal rates, and seeded random graphs including external nonneighbors. All rational assertions passed.
+
+## 6. Degree variances and disjoint edge covariance
 
 For a twin class of s vertices, exchangeability gives
 
@@ -84,9 +108,9 @@ The first two terms of each line are exactly the uniform-spanning-tree wedge cou
 
     p_dis = [l(l-1)-W_r-W_c]/[mn(m-1)(n-1)].
 
-Substituting the displayed W expressions and p=l/(mn) gives (2) exactly. Both adjacent signs are proved in the earlier finite first-minimum manuscript. In fact (1) gives a new lower bound on both adjacent joint probabilities relative to UST, while the prior proof gives strict upper bounds by p^2.
+Substituting the displayed W expressions and p=l/(mn) gives (2) exactly. For adjacent ua,ub choose a distinct twin row v. The two edges ua,vb are disjoint, so (5) gives P(ua,ub)<=P(ua,vb)<p². Transpose the two sides for the other adjacent class. Thus the present argument independently proves all three strict signs; the earlier [all-order adjacent theorem](finite-first-minimum-wedges-agent24.md) is not needed. Formula (1) also gives the lower bound on both adjacent joint probabilities relative to UST.
 
-## 6. Evidence, scope and priority
+## 7. Evidence, scope and priority
 
 The proof is analytic, with no numerical assumption or asymptotic approximation. [Exact independent coalescent check](../sims/mst_twin_variance.py) compares the uncolored weighted-payoff recursion against the ordinary full Kruskal merger recursion, including wedge counts, on all 27 unordered rectangles 2<=m<=7, m<=n<=8. It passes exact rational assertions, the boundary equalities, strict corrections for m,n>=3, both adjacent signs, and the disjoint covariance inequality. This is supplementary regression, not the proof.
 
