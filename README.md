@@ -64,6 +64,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Evidence lookup, problem inventory and connector catalog excerpts](docs/research-lookup.md#targeted-research-lookup): find exact problem-local links, immutable proof revisions and bounded excerpts rather than dumping giant catalogs into context.
 
+[Search portfolio rows before the slug is known](docs/research-lookup.md#find-a-problem-before-its-exact-slug-is-known): bounded literal keyword/status discovery and exact row retrieval, with snapshot checks.
+
 ### Targeted connector-only results synthesis
 
 [Root synthesis locator](docs/research-lookup.md#targeted-connector-only-results-synthesis): retrieve bounded, pinned structural entries linked to an exact problem directory.

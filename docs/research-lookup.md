@@ -41,6 +41,26 @@ text(await synthesisEntries({slug:"minimal-fort-exponential-growth",revision:"<r
 
 Use the actual returned line rather than the illustrative number above. Continue using the same revision, line and `page.nextOffset` for up to 8,000 Unicode code points per page (4,000 default). The locator matches simple relative links to the exact problem directory, ignores fenced examples, handles unanchored bullets and paragraphs, and includes direct catalog anchor links. It fetches the root synthesis internally but emits bounded results; it does not search arbitrary name mentions, prove completeness or infer mathematical status. For a complete evidence inventory or exact catalog record, use the existing dossier and catalog helpers. Offline tests: `node scripts/test_connector_synthesis_entries.js` (also included in manual layout diagnostics). Keep the results count and catalog navigation at the top of `results/README.md`; put new or revised cross-problem summaries under the appropriate findings heading, not above navigation. Preserve existing anchor and evidence links.
 
+### Find a problem before its exact slug is known
+
+The [read-only portfolio search](../scripts/connector_portfolio_rows.js) is a copyable Code Mode helper for discovering related targets, checking for overlap before registering a problem, and locating candidate rows whose stated status suggests an outstanding review. It fetches the portfolio once internally and emits bounded records rather than the entire growing table:
+
+```js
+text(await portfolioRows({terms:["broken-cycle","log-concavity"]}));
+text(await portfolioRows({status:"review pending",limit:12}));
+text(await portfolioRows({slug:"consecutive-pattern-popularity"}));
+```
+
+Paste the function into Code Mode. `terms` are up to eight case-insensitive literal substrings, all required somewhere in the row; `status` is a literal substring of the **written** status column, not an inferred review or novelty classification. `slug` matches the first linked directory exactly, so distinct rows for one problem remain visible. Results are in portfolio order, with a compact preview, line number, first link target, pinned URL, revision and portfolio blob SHA. Search only covers parsed portfolio rows, not every proof or external literature source. Malformed or detached rows are explicitly counted and their line numbers reported; a missing match is not proof of absence. Inspect the linked problem README, evidence dossier and catalog before drawing conclusions.
+
+To continue discovery, repeat the same query with its returned `revision` and `page.nextOffset` (maximum 25 rows per page). For the exact raw row, use the returned line and revision:
+
+```js
+text(await portfolioRows({revision:"<returned SHA>",line:20}));
+```
+
+Use the actual returned line. For long rows, repeat with the same revision, line and `page.nextOffset` (maximum 8,000 Unicode code points per page); concatenate the returned `text` fields without separators. If concurrent history pruning makes that commit unavailable, omit `revision` and pass the original full portfolio blob as `expectedBlob` along with the same query/line/offset. The helper resolves a fresh commit and **rejects** a changed blob; only an identical portfolio can safely reuse old line numbers and offsets. If the blob changed, rediscover rather than guessing or silently changing the snapshot. The helper never edits or assigns research, introduces no index or gate, and does not replace the strict literal row editor. Offline regression tests: `node scripts/test_connector_portfolio_rows.js`.
+
 ## Proof revision checks
 
 Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:
