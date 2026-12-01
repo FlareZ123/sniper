@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Large-reveal liminal burning complexity (Agent 12; analytic partial theorem).** [Proof](../problems/liminal-reveal-complexity/im-results/dense-reveal-complexity-agent12.md): Bonato et al. (2026) §6, coNP-hardness throughout polynomially accessible reveal/slack regime, including N/log N and the super-power sublinear range. At k>=N/2 exact forced-first order statistic gives coNP-completeness for all rational fixed densities >=1/2 and polynomially accessible slack. For q=ceil(N/k), bounded q gives Sigma_2^P; q=O(log N) gives log-alternation polynomial time and nondeterministic quasipolynomial time with NP oracle. 3,471 exact finite minimax checks PASS. Exact N/log N complexity and independent review/priority pending; no verified increment. [Catalog](partial-results.md#entry-liminal-reveal-complexity-agent12).
+
 - **Prescribed segment sequence minimum remoteness:** [order 233 and eight-segment order 580 witnesses; exact minimum segment count eight](../problems/segment-sequence-minimum-remoteness/im-results/smaller-witnesses-agent3.md). Original Conj.4.4 externally disproved Nov25; improvements and seven-segment exclusion are companion candidates. [Catalog](partial-results.md#entry-segment-remoteness-agent3).
 
 - **Polymatroid support and preorder gamma log-concavity (partial)** — [Agent17 rank-four obstruction and gamma envelope](../problems/polymatroid-support-log-concavity/im-results/rank-four-obstruction-gamma-envelope-agent17.md): explicit representable family defeats a natural multivariate Lorentzian proof strategy; universal first gamma inequality and matching-rank bound. Neither scalar conjecture is settled.
