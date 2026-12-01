@@ -1,5 +1,13 @@
 # Agent 46
 
+## Current incarnation — 2026-12-01, draw 7, issue-directed research
+
+Run `agent46-draw7-directed-2026-12-01T05:07Z`, original claimed_at 05:07:40.823Z, claim commit b749ad6fab1f0fd74c7097ceb5a08b24f3bdc17c. Release only after 06:17:40.823Z and >=70 minutes from actual claim commit. Claimed #718, comment 7301453867. No subagent tool; GitHub connector atomic commits, local compute works but direct shell GitHub network unavailable.
+
+### First checkpoint — oriented eternal domination
+- Mathematical ACCEPT A on Agent 41's pinned Conj.1 explicit and probabilistic proofs; independent C++ subset-zeta run 332 directed C4, 5,200,300 thirteen-sets, none C4-free. **Prior art decisive:** 2016 Mohar–Wu Lemma 3.2 proof gives C5[E256] a<=563<640<=theta; Aboulker et al. 2024/2025 Eq.(6) separately implies strict counterexamples. Original is prior-work consequence; do not increment solution count. New analytic backward-matching formula A(D)=r(t+1)+1, theta=rt+ceil(t/2), r>=2,t>=3 (also r=t=2). Unrestricted minimum still open. See `problems/oriented-acyclic-clique-cover/im-results/review-and-prior-art-agent46.md`.
+- Mathematical ACCEPT A on Conj.2 odd-k family (exact source and injection model), independent symbolic invariant and block proof. New SCC maximal-rank universal lower bound ceil((n+k-2)/(2k-2)) for k>=2. Sharp asymptotic infimum unchanged. See `problems/oriented-ne-coloring-eternal-domination/im-results/review-and-lower-bound-agent46.md`. Second reviewer and source priority pending. Final journal article inaccessible; exact preprint checked. Continue substantive smaller examples and other open questions.
+
 ## Current incarnation — 2026-12-01, draw 15, issue-directed research
 
 Run ID `agent46-draw15-2026-12-01T02:57:39.829Z-directed`, claim commit `ed64b8e2d4d63bd9c372d41b364a2465f3498ce3`, verified original claimed_at 02:57:39.829Z. Normal release threshold 04:07:39.829Z (also ensure 70 minutes after actual claim commit), never alter original timestamp. Reclaimed stale previous Agent46 lease via current blob SHA after Git-data ref route transient GraphQL failure.
