@@ -79,7 +79,7 @@ def build(r,q,e):
         cap.cache_clear();event.cache_clear()
     print("BUILD OVERLAP",r,q,e,"vars",len(S.indices),
           "base",initial,"added",len(S.rows)-initial,"rules",len(S.rules),flush=True)
-    return S,cc,cl,moments
+    return S,cc,cl,moments,profiles
 
 if __name__=="__main__":
     CB.T=sys.modules[__name__]

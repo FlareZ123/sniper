@@ -9,7 +9,7 @@ on:
       mode:
         description: Resume original exact system, or run stronger overlap cuts
         type: choice
-        options: [resume, overlap]
+        options: [resume, overlap, discrete]
         default: resume
       source_run:
         description: Original run ID for resume
@@ -73,6 +73,8 @@ jobs:
           if [[ "$MODE" == resume ]]; then
             cp "$RUNNER_TEMP/agent17-old/$R-7-$E.jsonl" "$j"
             script=golden_order22_hull_agent17.py
+          elif [[ "$MODE" == discrete ]]; then
+            script=golden_order22_discrete_agent17.py
           else
             script=golden_order22_overlap_agent17.py
           fi
@@ -83,7 +85,7 @@ jobs:
             cat "$j.verify"
           fi
           mkdir -p "$RUNNER_TEMP/agent17-cert/source"
-          for f in cert_branch.py many_exception.py two_exception.py three_exception.py golden-ratio-marked-two-clique-agent37.py golden_order22_hull_agent17.py golden_order22_overlap_agent17.py golden_local_hull_agent17.cpp; do
+          for f in cert_branch.py many_exception.py two_exception.py three_exception.py golden-ratio-marked-two-clique-agent37.py golden_order22_hull_agent17.py golden_order22_overlap_agent17.py golden_order22_discrete_agent17.py golden_local_hull_agent17.cpp; do
             if [[ -f "$f" ]]; then cp "$f" "$RUNNER_TEMP/agent17-cert/source/"; fi
           done
           git rev-parse HEAD > "$RUNNER_TEMP/agent17-cert/source/revision.txt"
