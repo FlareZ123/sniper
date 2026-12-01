@@ -24,6 +24,11 @@ jobs:
       - name: Check research portfolio and repository capacity
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/check_research_layout.py
+      - name: Test literal portfolio editors
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 scripts/test_edit_portfolio_row.py
+          node scripts/test_connector_portfolio_edit.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py

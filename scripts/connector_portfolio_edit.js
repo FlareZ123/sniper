@@ -1,0 +1,72 @@
+// Optional pure Code Mode helper; paste the function into an execution.
+// Fetch the current portfolio at a fresh blob SHA, call editPortfolioRow,
+// verify changed evidence links, then use a non-force ref or blob-SHA update.
+// Omit oldRow for insertion. No network access, writes, status changes or locks.
+
+function editPortfolioRow(portfolio, {oldRow = null, newRow} = {}) {
+  const HEADER = "| Problem | Status | Current result / next obligation |";
+  const DIVIDER = /^\|(?:\s*:?-{3,}:?\s*\|){3}\s*$/;
+  const FIRST_LINK = /^\|\s*\[[^\]]+\]\(([^()\s]+)\)/;
+  const pipes = line => [...line.matchAll(/(\\*)\|/g)].filter(m => m[1].length % 2 === 0).length;
+  function oneRow(value) {
+    if (typeof value !== "string") throw Error("Row must be text");
+    const line = value.replace(/(?:\r\n|\n|\r)$/, "");
+    if (/\r|\n/.test(line) || !line.startsWith("|") || !line.endsWith("|") || pipes(line) !== 4)
+      throw Error("Expected one complete three-column row with exactly four unescaped pipes");
+    const link = FIRST_LINK.exec(line);
+    if (!link) throw Error("Row must begin with a linked problem name");
+    const target = link[1].split(/[?#]/, 1)[0];
+    let decoded;
+    try { decoded = decodeURIComponent(target); } catch { throw Error("Malformed first problem link"); }
+    const parts = decoded.split("/");
+    if (/^(\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(decoded) || parts.length < 2 ||
+        parts.some(p => !p || p === "." || p === "..") || /\\/.test(decoded))
+      throw Error("First link must be problem-relative");
+    return {line, first: link[0]};
+  }
+  function parse(text) {
+    if (typeof text !== "string") throw Error("Portfolio must be text");
+    const pieces = text.split(/(\r\n|\n|\r)/), lines = [];
+    for (let i = 0; i < pieces.length; i += 2)
+      lines.push({line: pieces[i], ending: pieces[i + 1] || ""});
+    const headers = lines.flatMap((x, i) => x.line === HEADER ? [i] : []);
+    if (headers.length !== 1) throw Error("Expected exactly one canonical portfolio header");
+    const h = headers[0], start = h + 2;
+    if (!lines[h+1] || !DIVIDER.test(lines[h+1].line))
+      throw Error("Missing canonical table separator");
+    let end = start;
+    while (end < lines.length && lines[end].line.startsWith("|")) {
+      try { oneRow(lines[end].line); } catch (e) { throw Error(`Portfolio line ${end + 1}: ${e.message}`); }
+      end++;
+    }
+    if (end === start) throw Error("Portfolio has no problem rows");
+    if (lines.slice(end).some(x => x.line.startsWith("|")))
+      throw Error("Detached table row below footer; repair existing table before editing");
+    return {lines, start, end, ending: lines[h+1].ending || "\n"};
+  }
+  const next = oneRow(newRow);
+  const {lines, start, end, ending} = parse(portfolio);
+  const table = lines.slice(start, end);
+  if (oldRow === null) {
+    if (table.some(x => x.line === next.line)) throw Error("Exact row already present");
+    const last = lines[end - 1];
+    if (!last.ending) {
+      last.ending = ending;
+      lines.splice(end, 0, {line:next.line, ending:""});
+    } else {
+      lines.splice(end, 0, {line:next.line, ending});
+    }
+  } else {
+    const old = oneRow(oldRow);
+    if (old.first !== next.first) throw Error("Replacement must preserve the exact first problem link");
+    const matches = table.flatMap((x, i) => x.line === old.line ? [start+i] : []);
+    if (matches.length !== 1) throw Error(`Expected one exact current row, found ${matches.length}; refresh before retrying`);
+    if (old.line !== next.line && table.some(x => x.line === next.line)) throw Error("Replacement would duplicate another row");
+    lines[matches[0]].line = next.line;
+  }
+  const result = lines.map(x => x.line + x.ending).join("");
+  parse(result);
+  return result;
+}
+
+if (typeof module !== 'undefined') module.exports = {editPortfolioRow};
