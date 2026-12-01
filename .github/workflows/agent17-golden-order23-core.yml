@@ -1,0 +1,61 @@
+name: Agent17 order-23 aggregate profile exclusions
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON array of r and q
+        required: true
+        type: string
+      proof_ref:
+        description: Pinned source revision
+        default: main
+        type: string
+      seconds:
+        description: Soft time per case (1-1200)
+        default: "180"
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          persist-credentials: false
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact profile branch and replay
+        env:
+          R: ${{ matrix.r }}
+          Q: ${{ matrix.q }}
+          LIMIT: ${{ inputs.seconds }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          [[ "$R" =~ ^[0-9]+$ && "$Q" =~ ^[0-9]+$ && "$LIMIT" =~ ^[0-9]+$ ]]
+          (( R >= 10 && R <= 16 && Q >= 5 && Q <= R && Q <= 23-R && LIMIT >= 1 && LIMIT <= 1200 ))
+          mkdir -p "$RUNNER_TEMP/agent17-order23"
+          cd problems/imaginary-independence-root-minimum/sims
+          j="$RUNNER_TEMP/agent17-order23/23-$R-$Q.jsonl"
+          python -u golden_order23_core_agent17.py "$R" "$Q" "$LIMIT" "$j" > "$j.log" 2>&1 || true
+          tail -100 "$j.log"
+          if grep -q '^EXACT PASS' "$j.log"; then
+            python -u golden_order23_core_agent17.py "$R" "$Q" 0 "$j" --verify > "$j.verify" 2>&1
+            cat "$j.verify"
+          fi
+          git rev-parse HEAD > "$RUNNER_TEMP/agent17-order23/revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent17-order23-${{ matrix.r }}-${{ matrix.q }}
+          path: ${{ runner.temp }}/agent17-order23/
+          retention-days: 30
