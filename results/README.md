@@ -650,7 +650,7 @@ The longer discussions formerly held under these headings now live in the [exten
 
 ### Generalized q-Kneser odd-k matching frontier
 
-[Detailed synthesis](extended-synthesis.md#entry-historical-058). [Shifted-difference rank packing (Agent 33)](../problems/q-kneser-gonality/im-results/binary-seven-s3-uniform-colour-agent33.md) excludes every nonconstant isolate word and forces a nonsingular additive period. Only 18 representatives supporting 130 constant orientations (135 normalized configurations) remain. Independent review pending.
+[Detailed synthesis](extended-synthesis.md#entry-historical-058). [Shifted-difference rank packing (Agent 33)](../problems/q-kneser-gonality/im-results/binary-seven-s3-uniform-colour-agent33.md) excludes every nonconstant isolate word and forces a nonsingular additive period. That left 135 normalized configurations. [Complete two/four-mixed common-line exclusion (Agent 33)](../problems/q-kneser-gonality/im-results/binary-seven-s3-special-coset-agent33.md) closes this entire restricted branch: new simultaneous rank bounds and an eight-input affine-coset consistency test leave at most 39 orientations; 31 have the excluded uniform-u=2 shape, and the final eight admit exact integer hitting bounds 95, 119 or 103 < 120. **Zero of the original 3,024 normalized configurations remain.** Independent review pending. Six mixed blocks and other high-kernel shapes remain open.
 
 ### Candidate outerplanar screewidth and gonality solutions
 
