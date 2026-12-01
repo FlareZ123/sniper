@@ -14,7 +14,7 @@ For bounded nonnegative w on [0,1] put
 
 These agree exactly with A_n and the proposed compact normalization in #1033 when w(t)=t(1-t), a=b=1,c=3. In particular A_0=B_0=1. Define w_* to be 1 on [0,1/3) and (2/3,1] and 8 on (1/3,2/3), with immaterial values at the interfaces.
 
-**Theorem.** Neither A_n(w_*) nor B_n(w_*) is a Stieltjes moment sequence. The compact sequence already has a negative 2-by-2 leading Hankel determinant. Moreover there exist symmetric polynomial weights, zero at both endpoints, strictly positive inside and strictly increasing on (0,1/2), strictly decreasing on (1/2,1), for which both failures hold. Consequently a proof for the actual quadratic weight must exploit more than symmetry, unimodality, positivity, polynomial regularity, and endpoint vanishing. No conclusion is asserted about the class of concave weights.
+**Theorem.** Neither A_n(w_*) nor B_n(w_*) is a Stieltjes moment sequence. The compact sequence already has a negative 2-by-2 leading Hankel determinant. Moreover there exist symmetric polynomial weights, zero at both endpoints, strictly positive inside and strictly increasing on (0,1/2), strictly decreasing on (1/2,1), for which both failures hold. Consequently a proof for the actual quadratic weight must exploit more than symmetry, unimodality, positivity, polynomial regularity, and endpoint vanishing. For compact moments even concavity is insufficient, as the tent certificate below shows. No raw failure is asserted for concave weights.
 
 ## 1. Exact compact obstruction
 
@@ -97,12 +97,41 @@ By Stirling the coefficients of J_6 are asymptotic to C R0^(-n) n^(-1/2), with C
 
 If A_n(w_*) were the moments of a nonnegative random variable X, then positive radius and monotone convergence in the series for cosh would give E exp(delta sqrt(X))<infinity for some delta>0. The function G(s)=E cos(s sqrt(X)) would consequently be analytic on the strip |Im(s)|<delta, by dominated differentiation on compact substrips. Near t=0, H(t)=G(sqrt(-t)) by the absolutely convergent cosine series. Along the whole negative real axis the latter expression extends analytically around each point, taking the positive square root there. This contradicts the genuine singularity at t0. Therefore A_n(w_*) is not Stieltjes. Unlike the prior two-step wave obstruction, this argument includes the endpoint integration and the full raw factorial multiplier.
 
+
+## 3a. Finite exact raw certificate
+
+The same ordered-coordinate count T_n yields integer-scaled raw moments
+m_n=3^(3n+6) A_n(w_*)=T_n (5n+6)!/(3n+6)!. For each leading Hankel matrix, the change from A to m is positive diagonal congruence by diag(27^i) and common factor 729, hence preserves inertia. Fraction-free symmetric Bareiss elimination, on m_0,...,m_118, gives strictly positive leading determinants of sizes 1,...,59 and a strictly negative leading determinant of size 60. The companion replay checks exact divisibility at every step and these signs; no floating-point arithmetic enters. This finite witness independently proves raw failure and gives a specific finite matrix for the polynomial approximation argument. The analytic negative-axis argument above is independent of the computation.
+
 ## 4. Polynomial profiles with simultaneous failure
 
 By the Stieltjes moment criterion, failure of the raw moment property gives a finite polynomial quadratic form (ordinary or shifted Hankel) of strictly negative value. The compact obstruction is already explicitly finite. Each such value depends continuously on finitely many I_(n+1) under uniformly bounded pointwise-a.e. convergence, by dominated convergence in the ordered simplex.
 
 For m tending to infinity take the Bernstein polynomial of degree m with coefficients w_*(j/m), except set the two endpoint coefficients to zero and choose symmetric values at the jumps. Coefficients form a symmetric nondecreasing-then-nonincreasing sequence, are bounded by 8, and positive except the endpoints. These polynomials converge to w_* at every continuity point in (0,1) (binomial concentration). They vanish at the endpoints and are positive inside. Their derivative is m times the Bernstein sum of consecutive coefficient differences. Pair index j with m-1-j, whose coefficient difference has opposite sign. For t<1/2 and j<(m-1)/2 the lower-index Bernstein basis function strictly exceeds its paired higher-index one; all lower differences are nonnegative and at least one is positive. Thus the derivative is strictly positive there, with the reverse by symmetry. For all sufficiently large m both finite negative forms persist. The proof does not give a small explicit degree for the raw failure.
 
-## 5. Scope
+
+## 5. Stronger compact obstruction: concave tent and strictly concave polynomials
+
+For the symmetric concave tent w_T(t)=2 min(t,1-t), the compact B sequence is already not Hamburger. This rules out even concavity as a sufficient hypothesis for a generic compact-law proof. We do not assert raw failure for this concave family.
+
+Use N=3n+6 ordered uniform coordinates and the same internal anchor ranks R={5,8,...,3n+2}. Conditional on exactly M coordinates in [0,1/2], the rescaled points in the two halves (reflect the right half) are independent ordered samples of sizes M and N-M from the unit interval. The set R is invariant under reflection r->N+1-r, so in each sample of size m the product of weights is the product of the uniform order statistics at ranks in R∩[1,m].
+
+For ordered uniforms U_1<...<U_m, the ratios U_k/U_(k+1), 1<=k<m, and U_m are independent Beta(k,1), k=1,...,m. This follows by the triangular change of variables, whose Jacobian gives density prod k z_k^(k-1). The expected product at the selected ranks is therefore P_n(m)=prod_(k=1)^m k/(k+r(k)), where r(k)=|R∩[1,k]|=min(n,max(0,floor((k-2)/3))). The count M is binomial(N,1/2). Thus
+
+    B_n(w_T)=30/[2^N N(N-1)] sum_(M=0)^N binom(N,M) P_n(M)P_n(N-M).
+
+First four terms are 1, 965/3072, 65775/585728, 1308385/31195136. The exact rational LDL elimination of the order-six ordinary Hankel matrix has first five pivots positive and sixth pivot negative, with numerator
+
+    -16555198380778974545473947995460078569499868924344829150081650438083599566843495899
+
+and positive denominator
+
+    35826519740343695461575951187470119563183395443559729215716774234652451792079345789855334400.
+
+The companion script derives these exact pivots from the formula, rather than relying on a numerical eigenvalue test. This is a finite certificate for a continuous concave weight.
+
+The Bernstein polynomials of w_T are symmetric, vanish at both endpoints, are positive inside, and concave: their second derivatives are nonnegative basis sums multiplied by the nonpositive second differences of the sampled tent values. At least one second difference is strictly negative for every degree >=2, so the second derivative is strictly negative inside. They converge uniformly to the tent (e.g. binomial concentration and uniform continuity), hence by continuity of the order-six determinant it remains strictly negative at all sufficiently large degrees. Therefore even symmetric strictly concave polynomial weights with zero endpoints need not yield compact Stieltjes moments. This further strengthens the method obstruction, but does not disprove the actual quadratic w=t(1-t), nor does it rule out positive raw laws for concave profiles.
+
+## 6. Scope
 
 The analytic proof is self-contained apart from standard linear-ODE continuation, Stirling asymptotics, and the classical Stieltjes criterion. Exact arithmetic replay for compact determinants: [script](../sims/overlap-one-symmetric-profile-obstruction-agent46.py). The actual weight w=t(1-t) is not in this counterexample family. No solution of the original conjecture or issue #1033 is claimed, nor has independent review or external priority been established. The prior [unintegrated two-step obstruction](overlap-one-log-convex-agent50.md) remains valid; this stronger endpoint-integrated obstruction explains why raw factorial amplification alone cannot repair an arbitrary symmetric unimodal third-order profile.
