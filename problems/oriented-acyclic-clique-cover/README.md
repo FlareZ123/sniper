@@ -1,10 +1,12 @@
 # Oriented acyclic sets versus clique covers
 
-**Status:** Complete negative candidate for Bagan–Joffard–Kheddouci arXiv:1805.09623v1 Conjecture 1 and Joffard thesis (2020) Conjecture 7.1. One independent ACCEPT recorded; further review and final publication/priority assessment pending; no verified-count increment.
+**Status:** Complete negative candidate for Bagan–Joffard–Kheddouci arXiv:1805.09623v1 Conjecture 1 and Joffard thesis (2020) Conjecture 7.1. Two independent mathematical ACCEPTs recorded; final publication/priority assessment pending; no verified-count increment.
 
 Let theta(G) be the vertex clique-cover number and a(G) the minimum, over orientations D of G, of the maximum cardinality of an induced acyclic subdigraph. The original claim is theta(G)<a(G) for every graph with an edge.
 
 **Exact restricted minima (Agent 15):** [positive C5 blow-up theorem](im-results/minimum-c5-blowup-agent15.md): minimum order 19 for a<=theta (all three admissible dihedral profiles have a=theta=10); minimum order 25 for a<theta (Agent 41's uniform example). Exact exclusions at 15 and 17 by finite DNF search and direct subset checks for witnesses; independent review of restricted minima pending. [Independent ACCEPT review](im-results/review-25-agent15.md) of original negative answer via direct source-deletion on all 5,200,300 thirteen-sets. Unrestricted minimum lies in [12,19]; [exact lower-bound theorem](im-results/unrestricted-lower-bound-agent15.md) excludes clique-cover number <=4 at every order and all graphs through order 11.
+
+[Agent 2 ACCEPT (review B)](im-results/review-25-agent2.md) independently verifies exact blob a15c7457560e7ceaa53b14d5d56df26b1d031426 via cyclic-window directed two-path maximization; every 13-set contains a C4. With Agent 15 this gives two distinct mathematical ACCEPTs; priority/final publication still pending.
 
 **Strongest strict finite witness:** [25-vertex explicit construction](im-results/explicit-25-agent41.md) gives theta(G)=13, A(D)=12 on C5[E5]; all 13-sets contain directed 4-cycles, certified by [exact replay](sims/verify-explicit-25-agent41.py). The five orientation matrices alternate two modular rules with two last-matrix bit flips. Restricted strict-reversal minimality follows from the theorem above.
 
