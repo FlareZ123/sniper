@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 208
+# Unrestricted optional-letter NFA exact minima through 409
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le208), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 182 previously uncertified values n=27,...,208 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le409), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 383 previously uncertified values n=27,...,409 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -263,6 +263,30 @@ The extended checker verifies all 112 new obstruction parameter tuples and root 
 
 By the same global-minimum deletion induction, a(n)=T(n) through 208, with a(167..195)=20n-903, a(196..207)=21n-1098 and a(208)=3271. The proof does not assume the transition graph is a matching. It is an exact finite verification of abstract profile inequalities, not NFA enumeration. The coarse multibranch capacity system is insufficient at d=23; this is a limitation of that lower-bound certificate, not evidence for a counterexample to the conjecture.
 
+
+### 4.6. Weighted degree-partition decision trees: exact through 409
+
+The split-cover property gives another, non-anchor-based family of simultaneous context pairs. Let H be the residual bipartite graph. Its positive row degrees form a partition of e into at least u positive parts, with sum of the largest u-1 parts at most e-v; its positive column degrees form a partition into at least v parts, with sum of the largest v-1 parts at most e-u. These necessary conditions follow from Section 4.5, and suffice for the finite check below; we need not test which pairs of partitions are jointly graphical.
+
+On the column side take the positive-degree residual columns in any order, with respective positive weights their degrees. Query their bits, calling a one confirmed and a zero rejected. Stop successfully as soon as the total weight of all unconfirmed columns (both rejected and unqueried) is at most u-1. Indeed the union of their neighboring rows has size at most u-1. Since tau(F0)=u, some F in F0 avoids that union. Reading the distinguished label j gives a true reachable context contained in U together with the confirmed columns. Use all confirmed columns as ones and rejected columns as zeros, including the mandatory b ones U. All successful stopping prefixes are mutually incompatible; discard a branch once rejected weight exceeds u-1. By the same argument on the row side, query residual rows, calling zero confirmed and one rejected, and stop successfully when unconfirmed degree weight is at most v-1. The true co-reachable context is contained in S together with the confirmed rows. Add a-1 mandatory zeros from S minus {0}.
+
+If the column decision tree's successful leaves have profiles (x,z) (confirmed ones, rejected zeros) and the row tree's leaves have profiles (y,w) (confirmed zeros, rejected ones), combine every pair into profile
+
+    (b+x+w, a-1+z+y).
+
+Own disjointness and mutual incompatibility hold because row and column variables are disjoint, and the mandatory sets are outside H. Each pair contains a true context pair, so ordering by the first differing assigned bit gives a valid skew system within a label and the contextual argument works across labels. The row-side and column-side choices may independently be either a weighted stopping tree or a first-missing-anchor tree from Section 4.5, with the same mandatory-set counts. Pad the anchor patterns as before. Each of these alternatives supplies its own legitimate augmented code; for a given actual degree pair choose whichever has largest total price.
+
+The finite calculation uses a decreasing-degree query order at d=23,24,25, and at d=26 allows each side independently to choose decreasing order, increasing order, or the multibranch anchor construction. For matching e=u+v-1 keep (3). The [exact degree-partition certificate](check-weighted-capacity-agent16.py) enumerates every admissible positive degree partition on each side, including nongraphical pairs, and counts successful stopping prefixes by an integer recurrence. It specifies sparse rational bonuses as integer multiples of 1/10000 or 1/100000, checks the price recurrence and exact root optimum as in Section 4.4, and verifies that the largest applicable augmented-price sum is at least d-m_j for every tuple and degree pair. No optimization solver is needed for the replay. The actual executed certificate results are:
+
+| d | parameter tuples | degree-pair cases | minimum price slack | root price | last n | T(n) |
+|---:|---:|---:|---:|---:|---:|---:|
+|23|62|696|4603/10000|1513|313|5686|
+|24|84|1383|1203/2000|1826|349|6550|
+|25|115|3397|1957/50000|2175|363|6900|
+|26|143|4873|4659/25000|2538|409|8096|
+
+All 10,349 cases pass with positive slack. By the previous deletion induction this gives a(n)=T(n) through 409, including a(209..313)=23n-1513, a(314..349)=24n-1826, a(350..363)=25n-2175, and a(364..409)=26n-2538. This proof uses only degree partitions, not enumeration of residual graphs or NFAs. At d=27 the tested hybrid degree-partition price optimization did not find a root-optimal certificate; graph-specific context choices may improve it. This is not a counterexample to the original conjecture.
+
 ## 5. Additional exact structural class
 
 If every original prefix family F_i has transversal number equal to its packing number, replace labels in descending order. At step i, its prefix family is unchanged by the preceding replacements of larger labels, so the packing argument of Section 1 applies even if the suffix family has changed. This proves T(n) as a universal lower bound for this class at every n; dually use ascending order if every suffix family has the packing property. In particular if each nonempty transition row for label i is an initial interval of legal destinations [i,q], every reachable set after a nonempty prefix ending i is an interval with left endpoint i (a union of such intervals). Restrictions to cuts below a later label remain intervals; interval hypergraphs have packing number equal to transversal number by the usual earliest-right-endpoint greedy argument. Such automata therefore cannot improve the tree bound at any n. This is a lower bound for the class, not an assertion that the same interval restriction attains T(n).
@@ -271,4 +295,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(209)=23, so the strengthened multi-branch augmented induction currently stops at 208. The next proof obligation is sharpening the arbitrary-residual-graph augmented profiles or finding new capacity certificates for d>=23. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(410)=27, so the weighted degree-partition augmented induction currently stops at 409. The next proof obligation is sharpening the arbitrary-residual-graph context certificates or finding new capacity certificates for d>=27. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
