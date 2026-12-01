@@ -4,6 +4,8 @@ Claim 12edb76639d283dd668a3fa2625289b5e0afcd3c, run agent17-draw1-independent-20
 
 Second checkpoint: [uniform Jacobi–Stirling all-count endpoint theorem](../../problems/jacobi-stirling-descent-real-rootedness/im-results/uniform-deletion-endpoints-agent17.md) extends Agent23's supercritical regime to arbitrary s→∞. With saddle sum s/(l+s)=i, lambda=s/(k+s), M=k lambda, M^u exp(-lambda u) B(lambda u/k)→1/Gamma(1−u) locally uniformly. Exact high-order expansion in 1/k of omitted factors, polynomial-in-r derivative corrections with regularized Euler-product bounds, and saddle arcs (full contour for s≥k log²k); bounded-s and terminal pure count from prior work. Uniform j-th root distance j(j+s)/[k(k+s)] across all i. 440 exact reciprocal coefficients, 108 expansion finite-difference checks, 60 finite signs; no claim full conjecture or priority. Investigate middle-root proof if possible; no original-count change.
 
+Third checkpoint: [uniform square-root right-root window](../../problems/jacobi-stirling-descent-real-rootedness/im-results/right-root-window-agent17.md) proves at least floor(sqrt(k/10))-1 simple negative roots near zero for every k>=100 and deletion count i; precise consecutive disk counts by monomial dominance. Key new log-Lipschitz normalized weak-sum bound 1<=R_i(n+1)/R_i(n)<=((n+1)/n)^(2n-1)<e² for all n,k,i via conditional geometric multiplicity tails. Uniform j=o(sqrt k) locations -a_(j-1)/a_j, explicit fixed-index Bernoulli-geometric prefactors. 3680+3450+21 exact checks PASS. Middle roots remain open; no original-count change.
+
 ---
 
 # Active incarnation — 2026-12-01 18:07 UTC, draw 16
