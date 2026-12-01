@@ -84,3 +84,6 @@ Every graph G with complement in the global class is sigma-real, so Newton yield
 The proof is analytic and combinatorial, not a finite graph enumeration. The [exact replay](../sims/check-simplicial-interface-agent34.py) tests 270 deletion cases from 30 deterministic disjoint-star interiors and different independent nonneighbor sets for the two terminal classes, with exact rational arithmetic; also verifies gluing a K_{1,2} interface with private K2 to C6. All passed. These checks are illustrations, not assumptions of the proof.
 
 Scoped searches on 1 December 2026 located classical sigma-realness, clique-union closure for the original graph and compatibility arguments in Brown--Erey arXiv:1311.6426v2, but no matching representation preserving all terminal-deletion polynomials or the universal three-terminal obstruction. This is not exhaustive novelty evidence. Independent review and external priority remain pending; no verified-solution count increment.
+
+
+**Further extension (same date):** [Local terminal criterion](local-terminal-matching-agent34.md) proves an additional universal obstruction and classifies independent interiors along arbitrary triangle-free interfaces, as well as arbitrary joined modules.
