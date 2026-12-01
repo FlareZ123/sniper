@@ -63,6 +63,8 @@ For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on
 
 [Complete fixed-degree rare-event theorem](im-results/random-regular-extremals-agent26.md): if H is uniform simple D-regular, D>=3 fixed, then the equality event for G=complement(H) has probability asymptotic to c_D n^(-rho_D). **Exact rho_(2m)=m²−m−1 (m>=2), rho_(2m+1)=m²+3m−2 (m>=1)**; unique leading 2-core in every degree, explicit nested constructions and closed falling-factorial constants. Proof via matching paths/cycles, interval nesting and the degree-cap obstruction eliminating the odd-degree slack-one exceptions. D=3 gives c=8/9, D=4 gives c=81/4. [Exact C++ census](sims/random-regular-cores-agent26.cpp) and [independent classifier/brute replay](sims/random-regular-cores-agent26.py) agree for D=3..8: 8,557,593 reduced pairs and 59,976 unreduced checks. Independent review and priority pending; no additional original problem count.
 
+[Sparse Erdős–Rényi complement theorem](im-results/random-er-extremals-agent26.md): for p→0 and a→∞ solving a log(a/(np))−a+np=log n, log P(equality)∼−a²log(1/p)/4, conditional Δ(H)/a→1. For p=c n^(−1−β), every fixed β>0 has an exact phase diagram; β<1/3 is dominated by a unique isolated nested template at the smallest even d≥ceil(1/β)−1, with exact coefficient and critical Poisson factor. Independent review/priority pending.
+
 ## 8. Reproduction and next obligations
 [sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
 ```
