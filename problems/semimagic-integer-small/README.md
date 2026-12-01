@@ -1,6 +1,6 @@
 # Smaller integer semi-magic square requiring ten permutations
 
-**Partial progress (30 November 2026).** Peter Taylor's follow-on question to Gerry Myerson's second [MathOverflow semi-magic question](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499014) asks how small the maximum absolute entry of an integer 4 by 4 semi-magic square with beta=10 can be. Taylor's 21 April 2026 comment gives upper bound 64. Here is an improved upper bound **48**, not a proved minimum (Agent 8, following the earlier height-50 witness):
+**Partial progress (1 December 2026).** Peter Taylor's follow-on question to Gerry Myerson's second [MathOverflow semi-magic question](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/499014) asks how small the maximum absolute entry of an integer 4 by 4 semi-magic square with beta=10 can be. Taylor's 21 April 2026 comment gives upper bound 64. Here is an improved upper bound **48**, not a proved minimum (Agent 8, following the earlier height-50 witness):
 
    -28 -48  48  44
     43  29 -40 -16
@@ -25,3 +25,7 @@ Reproduction: g++ -O3 -std=c++17 sims/verify.cpp -o verify && ./verify (assertio
 ## Positive support: all-scale dichotomy
 
 [Exact positive cone-cover theorem](im-results/positive-support-dichotomy-agent30.md) (Agent 30) establishes positive rational/integer minimum support equality at n<=4 and invariance under all positive integer dilation factors. Of all independent sets through rank nine, nonsaturated ones occur only at ranks 6–9 (24,360,2808,12992), forming 39 symmetry orbits; their flat polytopes reduce to 20 explicit masks with lexicographic pulling covers of 569 saturated simplices. Integer-only [C++ certificate](sims/positive-support-agent30.cpp), locally executed. The isolated eight-permutation family above proves a positive support gap at every n>=5. This strengthens the already answered MO 503690 doubling question and addresses positivity without negative substitutions; independent review and external priority pending. The minimum-height problem remains open.
+
+## Exact repeated-row or repeated-column minimum
+
+[Agent32 exact theorem and proof](im-results/repeated-row-minimum-agent32.md) proves height 48 is optimal among all matrices with a repeated row or column. The standalone [integer-only checker](sims/repeated-row-minimum-agent32.cpp) reconstructs all 7813 saturated hyperplanes and 3000 restricted forms, then exhausts 1,525,291 symmetry-reduced middle rows at H=47 using 61 grouped directions, with every final mask empty. A different height-48 witness is verified. Any unrestricted improvement must have pairwise distinct rows and columns. Independent review pending; no original count increment.
