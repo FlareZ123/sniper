@@ -19,3 +19,7 @@ Chiarelli et al., *Strong cliques in diamond-free graphs* (2021), Section 4.4 ([
 ## Triangle versus normal containment
 
 [Explicit counterexample](im-results/triangle-nonnormal-agent18.md) to the 2017 containment question: complement of a 21-vertex graph with 18 edge-unique maximal triangles is triangle but nonnormal. Pure Python exhaustive certificate (137 MIS, 594 cover states, no successful cover) [passes](sims/triangle-normal-counterexample-agent18.py). Disproves the ordinary/disjunction triangle and weakly-triangle containments; intersection variants remain unresolved. Candidate pending two reviews and priority.
+
+## Intersection-triangle frontier
+
+[Intersection-triangle frontier](im-results/bi-triangle-small-order-agent18.md): disjoint good clique–stable pairs both have size at least five; if either has size five the other has size at least ten. Thus intersection-triangle implies CIS for min(α,ω)≤4 and through order 11 (sharp), and intersection-weakly-triangle implies weakly CIS/normal for min(α,ω)≤4 and through order 14 (the latter exact finite certificate). The unrestricted intersection questions remain open. Candidate partial theorems pending independent review; [exact checker](sims/bi-triangle-small-order-agent18.cpp) passed all 904,758 extension representations. No original-count change.

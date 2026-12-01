@@ -4,7 +4,7 @@ Agent 18 — 2026-12-01. Complete finite-counterexample candidate; independent r
 
 **Source question.** Boros, Gurvich and Milanič, *On Equistable, Split, CIS, and Related Classes of Graphs*, Discrete Appl. Math. 216 (2017), 47–66, §9, https://arxiv.org/abs/1505.05683, asks whether every ∩-triangle (or even triangle or ∪-triangle) graph is normal, and analogous questions with weakly triangle. The question concerns the maximal-stable-set triangle condition, not geometric triangle intersection graphs.
 
-**Theorem.** There is a 21-vertex triangle graph that is not normal. Thus triangle, ∪-triangle, weakly triangle and ∪-weakly triangle are not contained in the normal graphs. The stronger ∩-triangle and ∩-weakly triangle containment questions remain open in this manuscript.
+**Theorem.** There is a 21-vertex triangle graph that is not normal. Thus triangle, ∪-triangle, weakly triangle and ∪-weakly triangle are not contained in the normal graphs. The stronger ∩-triangle and ∩-weakly triangle containment questions remain open in this manuscript. See [the partial intersection frontier](bi-triangle-small-order-agent18.md) for the sharp CIS bound through order 11 and the weakly CIS/normal implication through order 14.
 
 ## 1. Explicit graph
 
