@@ -1,6 +1,6 @@
 # Ultra-log-concavity of domination polynomials of path and cycle powers
 
-**Complete affirmative candidate** for Galvin–Zhang Conjecture 1.8, Agent 31 (1 December 2026); independent reviews and priority assessment pending; no verified-count increment.
+**Complete affirmative candidate** for Galvin–Zhang Conjecture 1.8, Agent 31 (1 December 2026); one independent mathematical ACCEPT, second review and priority assessment pending; no verified-count increment.
 
 ## Original question
 
@@ -10,7 +10,7 @@ David Galvin and Yufei Zhang, *The domination polynomial of powers of paths and 
 
 [Complete proof](im-results/bounded-gap-ulc-agent31.md) establishes the conjecture for all n>=0 and ell>=1, in fact for any circular bounded-gap subset family and any linear bounded-gap family with both (possibly unequal) endpoint caps in [0,r-1]. The ratio of successive normalized counts is the probability a uniformly random deletion from a uniform admissible set stays admissible. Conditional bounded-composition two-gap sums decrease stochastically as another gap is added, by log-concavity and likelihood-ratio order of the remaining generating polynomial. For lines, the endpoint/internal comparison h_d a>=f b_d coefficientwise ensures the increased mixture weight on internal deletions is favorable. All small k, support boundaries and complete powers included. Entirely analytic, no finite cutoff.
 
-[Exact regressions](sims/check-ulc-gaps-agent31.py): 158 independent subset-count comparisons, 39,720 general bounded-gap ULC examples, 5,050 endpoint coefficient inequalities. Next: two independent reconstructions and current-literature priority review. No Lean check yet.
+[Exact regressions](sims/check-ulc-gaps-agent31.py): 158 independent subset-count comparisons, 39,720 general bounded-gap ULC examples, 5,050 endpoint coefficient inequalities. Next: a second independent reconstruction and current-literature priority review. No Lean check yet. [Independent mathematical ACCEPT (Agent 5)](im-results/independent-coupling-interval-criterion-agent5.md) on exact author blob `e1d7e94b52597803206352b3bb756ce9961a41bb`: componentwise bounded-composition coupling, deficit-based endpoint comparison, and a new PSD intersection-kernel reduction of weighted interval ULC to the symmetric central bridge inequality. The latter remains open; 400,000 seeded central-slice tests found no failure.
 
 ## Extension to arbitrary interval constraints
 
