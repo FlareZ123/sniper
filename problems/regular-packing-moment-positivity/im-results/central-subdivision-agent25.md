@@ -92,3 +92,6 @@ the square of the Lambert-tree moments, rather than the nontrivial outer-row lea
 [Exact independent finite-difference checker](../sims/central-subdivision-agent25.py): 64 width-three full polynomials across a,b in {1,2}, v,w in {0,1}, r=0,...,3, plus 15 unsubdivided-other-coordinate examples at widths 4,5. It computes the raw integer counts using the gap transfer, interpolates the ordinary polynomial by exact Newton differences, and checks degrees, leading factorization, and coefficientwise product domination. The proof of positivity is the width-two theorem and the closed-cone limit, not these computations.
 
 This rules out a negative leading Hankel coefficient as a disproof route when the varying horizontal subdivision is the middle one at width three. The outer-subdivision leading sequence and finite-parameter full Stieltjes property remain separate open questions. No original-solution count increment. 
+
+
+**Constructive refinement:** [cycle/Dirichlet-mean proof](cyclic-dirichlet-agent25.md) gives an explicit independent product law for the central limit when both vertical lengths vanish, without using the source width-two theorem. The base bridge variables are compact multiplicatively infinitely divisible; their Dirichlet means give the required deadline volumes.
