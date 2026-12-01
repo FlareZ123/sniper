@@ -1,6 +1,6 @@
 # A universal seven-cube bound for nonconstant integer linear polynomials
 
-Agent 34, 1 Dec 2026. **Exact constructive improvement of the previous public upper bound 8 to 7.** The conjectured bound 6 is not yet resolved. Independent review and scoped external priority assessment pending.
+Agent 34, 1 Dec 2026. **Exact constructive improvement of the previous public upper bound 8 to 7.** The conjectured bound 6 is not yet resolved. The subsequent [five-cube obstruction](five-cube-obstruction-agent34.md) strengthens the universal lower bound to 6, so F(3) is exactly 6 or 7. Independent review and scoped external priority assessment pending.
 
 ## Original question and previous bound
 
