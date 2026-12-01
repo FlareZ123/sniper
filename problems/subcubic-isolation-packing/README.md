@@ -1,0 +1,14 @@
+# Isolation versus packing in connected subcubic graphs
+
+**Original question.** Boyer, Goddard and Henning, [On the Relationships between Domination, Isolation, and Packing](https://arxiv.org/abs/2606.18172v1), §5.2 and §7 (June 2026), ask whether every connected subcubic graph except the Petersen graph satisfies iota(G) <= 2 rho(G), where iota is the minimum isolating-set size and rho is maximum closed-neighborhood packing size. The Petersen graph has iota=3, rho=1. This is separate from Conjecture 10 in the same paper about gamma <= 2 iota.
+
+**Status:** active; unrestricted question remains open. Scoped search through 2026-12-01 UTC found the original question but no subsequent solution. Huh–Kim [2608.15525](https://arxiv.org/abs/2608.15525) disprove a related domination/packing inequality, not this isolation/packing question. Hou–Liu–Wang [2603.23434](https://arxiv.org/abs/2603.23434) prove packing (1,1,2,2)-colorability, which does not by itself ensure the two packing classes isolate all edges.
+
+## Candidate results
+
+- [Residual matching and pairs](im-results/residual-matching-and-pairs-agent37.md): if a maximum packing leaves residual components of order at most three (including triangles), the inequality holds. Matching savings in the residual red/blue graph and alternating port-pair chains, with exact Tutte–Berge bound. Also a universal additive bound iota<=2rho+b(P), with b(P) counting the residual paths of orders 2 or 3 mod 4 and cycles not divisible by 4. In particular b=0 suffices.
+- [Rooted composition](im-results/rooted-composition-agent37.md): an explicit rooted packing/isolation slack invariant is closed under unary/binary bridge connectors; closing two admissible pieces by a bridge proves iota<=2rho. This covers arbitrarily large bridge-tree constructions with admissible leaf pieces, not arbitrary bridge decompositions. [Exact finite checker](im-results/rooted-check-agent37.py) for all rooted connected subcubic atlas graphs through order seven and two Petersen variants.
+
+## Remaining work
+
+Extend the maximum-packing residual argument beyond small components. The local independence bound alone is false for a red C5 and for a red C6 with all antipodal blue edges. Use exchanges of P in the ambient graph. In the rooted approach, prove or refute the invariant for all rooted noncubic subcubic pieces; general internal bridge blocks may have multiple ports. Independent mathematical reviews and wider novelty checks remain necessary. No verified original-solution count increment.
