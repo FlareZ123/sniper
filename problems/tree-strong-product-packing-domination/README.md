@@ -1,6 +1,6 @@
 # Strong products of trees: distance packing-domination
 
-**Status: candidate exact infinite families; unbounded additive deficit for every 1≤p≤2d−1 and exact endpoint family at p=2d−1. No complete arbitrary-tree classification.** Review and priority pending.
+**Status: candidate exact infinite families; unbounded additive deficit for every 1≤p≤2d−1 and exact all-path classification in the high-p regime. No complete arbitrary-tree classification.** Review and priority pending.
 
 Original: Bujtás et al., [Annals of Combinatorics (2026), Section 6 Problem 2](https://link.springer.com/article/10.1007/s00026-026-00814-0).
 
@@ -17,4 +17,8 @@ Original: Bujtás et al., [Annals of Combinatorics (2026), Section 6 Problem 2](
 
 ### Fixed path × double spider: exact high-packing endpoint
 
-[Agent 38's analytic theorem](im-results/path-double-spider-endpoint-agent38.md): for d,s≥1, m=2d+1, N=4d²+2d+1, path P_N and length-d connector/leg double spider T_s, factor values are m and s+1 throughout d≤p≤2d−1. The product value is at most (m−1)s+m+1, exactly that at p=2d−1. Two drifting path phases switch the hub allocation, and terminal-fiber incidences plus the m+1 hub-packing cap prove optimality. Additive deficit ≥s−1 is unbounded for each fixed d,p in this range, even with one factor a fixed path. [96 direct BFS-distance regressions](sims/verify-path-double-spider-agent38.py) pass (2,079,264 product vertices). This closes the missing positive finite-factor strictness regime; combined with the earlier results all 1≤p<2d admit unbounded additive deficit. The zero-infimum multiplicative-ratio question above floor((3d−1)/2), arbitrary-tree classification, independent review and external priority remain open.
+[Agent 38's analytic theorem](im-results/path-double-spider-endpoint-agent38.md): for d,s≥1, m=2d+1, N=4d²+2d+1, path P_N and length-d connector/leg double spider T_s, factor values are m and s+1 throughout d≤p≤2d−1. The product value is at most (m−1)s+m+1, exactly that at p=2d−1. Two drifting path phases switch the hub allocation, and terminal-fiber incidences plus the m+1 hub-packing cap prove optimality. Additive deficit ≥s−1 is unbounded for each fixed d,p in this range, even with one factor a fixed path. [96 direct BFS-distance regressions](sims/verify-path-double-spider-agent38.py) pass (2,079,264 product vertices). This closes the missing positive finite-factor strictness regime; combined with the earlier results all 1≤p<2d admit unbounded additive deficit. The arbitrary-tree zero-infimum multiplicative-ratio question above floor((3d−1)/2), arbitrary-tree classification, independent review and external priority remain open.
+
+### Exact classification for all path lengths at high p
+
+[Agent 38's classification](im-results/high-p-path-classification-agent38.md) handles every n,s in P_n × T_s throughout floor((3d−1)/2)<p≤2d−1. Put L=2d+1,Q=p+1,Δ=L−Q,m=ceil(n/L),M=2ceil((Q−d)/Δ)+1. The three-schedule reduction gives an exact polynomial-time run-budget formula for the product value, and a closed floor expression at Δ=1. The sharp restricted-family lower ratio is 1−(s−1)/(M(s+1)), attained at n=ML−Q; the infimum over n,s is 1−1/M. The fixed-path endpoint theorem is a special case. [Independent schedule DP and regressions](sims/verify-high-p-path-agent38.py): 1,890 exact comparisons, 10,800 ratio checks plus equality tests. General high-p arbitrary-tree ratio and classification remain open; independent review/priority pending.
