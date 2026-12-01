@@ -16,4 +16,8 @@ Hinrichsen–Nasini–Vansteenkiste, [arXiv:2501.14789v1](https://arxiv.org/pdf/
 
 [Complement-pair Subset Sum encoding and clique-expression DP](im-results/binary-bounded-width-agent51.md) establishes NP-completeness of binary GDF/GPF and LDF/LPF on bipartite graphs of pathwidth at most 11 (clique-width at most 13), even free labeled inputs, and a pseudopolynomial exact algorithm for fixed clique-width. Unary numerical input is therefore polynomial. The reduction forces logical-variable complement pairs to saturate, expresses binary multiplication via prefix addition and uses two global constraints. The DP stores total and minimum residual capacity per label. This answers the four bounded-width open table entries under binary bit complexity. [Exact regression](sims/check-binary-width.py): 125 labeled and 125 free instances, all passed against exhaustive subset sums, with pathwidth certificates. Independent review and priority pending.
 
-**Remaining question:** minus domination on dually/doubly chordal graphs.
+## Minus domination on doubly chordal graphs
+
+[Exact Set Cover reduction](im-results/minus-domination-agent51.md) proves NP-completeness on doubly chordal (therefore also dually chordal) connected graphs of diameter at most five. For a split incidence core with a universal hub, add private length-two paths at each set vertex and the hub, plus a hub leaf. Negative set labels can be normalized to zero at no extra weight; uncovered elements cost one each. With P private paths and m elements the exact identity is gamma_minus=P+1−m+tau, where tau is minimum set cover. [Exact checker](sims/check-minus-cover.py): 94 exhaustive core checks and 17 independent full-graph searches passed. Independent review and prior-art check pending.
+
+All explicit open complexity entries of the source's preprint §6 have candidate answers; no verified-count increment.
