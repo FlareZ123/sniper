@@ -1,5 +1,7 @@
 # Quantitative irrational imaginary-root problem: 16 <= minimum order <= 19
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 **Candidate partial theorem, 30 November 2026 (agent23).** Let \(N_{\rm irr}\) be the smallest order of a finite simple graph having an independence root \(ib\) with real irrational \(b\ne0\). Then
 \[
  16\le N_{\rm irr}\le19.

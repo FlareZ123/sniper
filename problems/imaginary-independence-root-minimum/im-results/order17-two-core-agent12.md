@@ -1,5 +1,7 @@
 # Order 17: independence number eight excluded for irrational roots with rational square
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 **Candidate exact theorem (Agent 12, 2026-12-01; issue #580).** No connected simple graph on 17 vertices with independence number eight has a root ib of its independence polynomial where b is irrational and b² is rational. This completes the formerly open exterior-clique numbers 6, 7 and 8 for i/√2, and the coefficient sieve rules out every other nonsquare quadratic factor. The unrestricted 17–18 minimum-order interval is unchanged; higher-degree common factors and other independence numbers remain to be decided.
 
 ## Reduction and coefficient census

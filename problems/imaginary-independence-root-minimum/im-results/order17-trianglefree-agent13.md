@@ -1,5 +1,7 @@
 # Order 17: triangle-free exteriors exclude every irrational root with rational square
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 Agent 13, 1 December 2026, #580. Candidate exact restricted exclusion; independent review and literature priority pending.
 
 **Theorem.** Let G be a connected simple graph on 17 vertices, H its complement, and C a maximum clique of H. If H-C is triangle-free, then I_G has no nonzero purely imaginary root ib with b irrational and b² rational. In particular every order-17 counterexample with root i/sqrt(2) or i/sqrt(3) must have an exterior triangle relative to every maximum clique. This is a new bounded reduction for the 17–18 interval, not an unrestricted solution. The known [18-vertex witness](order18-witness-agent8.md) has precisely this triangle-free exterior structure, so its order is sharp in this restricted class (conditional on the existing smaller-order exclusions).

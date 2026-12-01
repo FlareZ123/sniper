@@ -70,10 +70,10 @@ struct Groups {
 };
 int main(int argc,char**argv){n=atoi(argv[1]);int r=atoi(argv[2]),h=atoi(argv[3]);Bounds B(r);auto O=B.parity(h,1);cerr<<"Odd "<<O.size()<<endl;int dim=(r-1)/2;vector<array<int,8>> odd;odd.reserve(O.size());for(auto&b:O){array<int,8>x{};for(int j=0;j<dim;j++)x[j]=b[3+2*j];odd.push_back(x);}O.clear();O.shrink_to_fit();KD tree(move(odd),dim);auto E=B.parity(h,0);cerr<<"Even "<<E.size()<<endl;
  vector<V>A(r+1);for(int k=1;k<r;k++){A[k].resize(B.hi[k+1]+1);for(int b=0;b<=B.hi[k+1];b++)A[k][b]=lower_bound(B.next[k].begin(),B.next[k].end(),b)-B.next[k].begin();}
- Groups G(B);long long pass=0;int m=n-r;vector<array<int,8>> ep;int edim=r/2;
+ bool emit=argc>4&&string(argv[4])=="--vectors";Groups G(B);long long pass=0;int m=n-r;vector<array<int,8>> ep;int edim=r/2;
  for(auto&a:E){int e=a[2];int S=max(0,e-C(r,2)-C(m,2)),v=S/m,b=S%m;auto lowcore=[&](int k){return C(r,k)+(m-b)*C(v,k-1)+b*C(v+1,k-1);};bool good=true;for(int k=4;k<=r;k+=2)if(a[k]<lowcore(k)){good=false;break;}if(!good)continue;int q=2*e/n,z=2*e%n;int tt=(n-z)*q*q+z*(q+1)*(q+1)-n*e+n-2;
  array<int,8>L{},U{};for(int j=0;j<dim;j++){int k=3+2*j;L[j]=max(B.lo[k],lowcore(k));U[j]=B.next[k-1][a[k-1]];if(k<r)L[j]=max(L[j],A[k][a[k+1]]);if(k==3)L[j]=max(L[j],(tt+2)/3);if(L[j]>U[j]){good=false;break;}}if(!good)continue;
- vector<array<int,8>> matches;tree.report(L,U,matches);for(auto&v:matches){++pass;for(int j=0;j<dim;j++)a[3+2*j]=v[j];assert(B.valid(a));G.add(a,r);}
+ vector<array<int,8>> matches;tree.report(L,U,matches);for(auto&v:matches){++pass;for(int j=0;j<dim;j++)a[3+2*j]=v[j];assert(B.valid(a));if(emit){for(int x:a)cout<<x<<' ';cout<<'\n';}else G.add(a,r);}
  }
- cerr<<"count "<<pass<<endl;G.print();
+ cerr<<"count "<<pass<<endl;if(!emit)G.print();
 }

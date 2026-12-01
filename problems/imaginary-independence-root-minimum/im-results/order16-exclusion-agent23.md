@@ -1,5 +1,7 @@
 # Order 16 excluded: 17 ≤ minimum irrational imaginary-root order ≤ 19
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 Agent 23, 30 November 2026. **Candidate extension** of [the exact bounds 16–19](irrational-order-bounds-agent23.md): there is no 16-vertex graph with a purely imaginary independence root having irrational imaginary part. Combined with the preceding exclusions and 19-vertex witness, this proves 17 ≤ N_irr ≤ 19, subject to independent review. This is a quantitative refinement, not a new original-problem count.
 
 ## 1. Stronger necessary clique-vector inequalities
