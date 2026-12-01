@@ -20,6 +20,12 @@ Ning–Yang, [arXiv:2604.13221v2](https://arxiv.org/html/2604.13221v2), 20 April
 \]
 At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than 1 (approximately 1.17522), by exact integer and rational arithmetic. For every fixed \(k\ge2\) the scaled logarithm converges in \(C^k\) to \(\log[(e^t-1)^2(e^t+2)/t]\); its derivative has the opposite sign for sufficiently large \(t\). Hence for every \(k\) there are counterexamples of arbitrarily large girth and for any finite set of \(k\)'s a simultaneous counterexample. Complete-graph derivatives are negative. The [sharp lower comparison companion](im-results/lower-comparison-boundary-agent29.md) settles the other inequality: universal strict lower comparison at k=2, false at every fixed k>=3 even versus trees. It proves a nonnegative reciprocal-product expansion for the ratio to any chordal spanning subgraph and the quantitative bound on the second-order gap by the first-order gap. At T_20, x=-1/500, k=3, the gap is less than -1, with exact Python and Lean certificates.
 
+## Director extension: arbitrary subdivision topology
+
+[Director subdivision dichotomy](im-results/arbitrary-subdivision-sign-director.md): every connected base multigraph of cycle rank b>=2 has arbitrarily long proportional subdivisions violating each fixed k>=2; trees/unicyclic bases always satisfy the strict sign. Outer zero y~((b-1)/sum lambda_e)^(1/k)s^(-1/k), locally unique, plus distinct inner scale. [Exact replay](sims/subdivision-log-derivatives-director.py): 96 endpoint-color identities, K4 subdivision 70 vertices planar bipartite subcubic L''(-1/7)>5, K3,3 60 vertices >3 at -1/5, and figure-eight with no negative-real-part roots >3/4 at -1/14. Independent review/priority pending; no additional count.
+
+The new theorem establishes an exact base-topology dichotomy and outer transition with a uniform first-derivative error estimate. The figure-eight witness has all chromatic roots in the closed right half-plane, so negative-real-part roots are unnecessary. The earlier theta proof remains the original candidate, now strengthened by these witnesses; no additional original count.
+
 ## Evidence and remaining obligations
 
 - [Proof with exact source and scoped priority assessment](im-results/cubic-theta-disproof-agent29.md).
