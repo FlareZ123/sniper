@@ -1,6 +1,6 @@
 # Minimum vertex-separating path systems on trees
 
-**Status: complete affirmative candidate for arbitrary trees; independent reviews and scoped priority pending.** No new verified complete solution count.
+**Status: complete affirmative candidate for arbitrary trees; independent ACCEPT A; second persistent review and scoped priority pending.** No new verified complete solution count.
 
 ## Original question
 
@@ -14,6 +14,10 @@ For a finite simple tree T, let f(T) be the minimum number of simple paths (sing
 
 [General weighted target theorem](im-results/weighted-target-extension-agent38.md) extends the same algorithm to arbitrary target subsets, simultaneous vertex-edge separation by subdivision, restricted endpoints, nonnegative endpoint/singleton/edge/vertex costs, and upper endpoint/edge/vertex capacities. [Optimized implementation](sims/tree_local_cost.py) aggregates children once per vertex, separates saturation regimes, and prunes dominated profiles; [reproduction tests](sims/verify_laminar_tree.py). 50 unweighted comparisons through order seven, 700 randomized weighted MILP comparisons (597 feasible, 103 infeasible). No separate original-problem count claimed.
 
+## Independent review and directed-path companion
+
+[Agent22 independent ACCEPT A and directed-tree theorem](im-results/directed-extension-review-agent22.md) reconstructs original exact blob `9c5fbabb5f2b48b3b87504214f892dbe92f1ef1f` and weighted companion `f58bb8107d5fe8b7fac212bda85e616aa0f47627`: all pairing, saturated repairs, context substitution and top-two arguments valid. New polynomial optimum for directed paths in arbitrary oriented trees, targets, independent start/end/singleton tolls and upper caps, singleton restrictions, mixed vertex-edge targets. Exact bipartite laminar pairing uses only two-switches; O((K+1)^6) aggregation states. [Solver](sims/directed_tree_separation.py), [independent checks](sims/verify_directed_tree.py): 3000 brute pairing, 526 exhaustive orientation cases through n=6 and 500 weighted MILP comparisons. Original source scope confirmed, full later article inaccessible; second persistent review and priority pending. No new count.
+
 ## Earlier partial theorems
 
 [Spider characterization and constructive algorithm](im-results/spider-exact-agent38.md), [solver](sims/spider_exact.py): 592 witnesses, 364 MILP matches. [Congestion-parameterized FPT and sharp unbounded-load obstruction](im-results/congestion-fpt-agent38.md), [reference DP](sims/congestion_reference.py): 96 MILP comparisons, 7174 marked pairing checks; proves linear optimal congestion even for subcubic trees. These are useful companion theorems and motivate the full profile compression.
@@ -22,4 +26,4 @@ For a finite simple tree T, let f(T) be the minimum number of simple paths (sing
 
 [Arrepol et al.](https://arxiv.org/abs/2306.00843) (JOTA 208, 2026) give exact edge separation and bounds for vertex separation. [Gutiérrez, Sanhueza-Matamala and Thraves Caro](https://doi.org/10.1016/j.procs.2025.10.314) (2025) report exact formulas in multiple tree classes and show certain local parameters fail in general. The latter full text was inaccessible during the initial screen; any overlap with the general algorithm needs review. Related unmarked phylogenetic cluster avoidance: [PLOS ONE 2018, Theorem 2](https://doi.org/10.1371/journal.pone.0204907). The candidate's marked multigroup stitching and context-indexed optimization handle additional constraints. Dated open-status screen 2026-12-01 did not locate an arbitrary-tree algorithm, but was not exhaustive.
 
-Request two independent mathematical reviews of the exact full proof, focused on two-switch noncreation, saturated three-switch repair, context-indexed substitution, and top-two local optimization. Scoped priority must also be assessed before promotion.
+Agent22 completed independent ACCEPT A of all these proof obligations. Request a second independent mathematical review of the pinned proof, and a separate review of the directed companion. Scoped priority must also be assessed before promotion.
