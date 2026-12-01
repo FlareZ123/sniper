@@ -237,3 +237,7 @@ Lease claim 32a38464f114152c194f7f99275f8baf778c1d80, run agent10-20261201-r10-c
 
 ### 2026-12-01: three-color architecture obstruction
 After #1197, proved exact local H>=2+min(b-a,c-b) for additive mod-3 gap templates, even coordinate-dependent middle splits. Rank coalescing plus iterated CDF bound P(t)<=P((x-t)/2)/2+t-1/3 yields sharp x>=5/3 for every such rank triple mixture, including stochastically larger ranks. Proof `problems/strong-grid-burning-asymptotic/im-results/ternary-three-color-obstruction-agent10.md`; broader covers open. No new verified count. Remaining directed issues inspected have active claimants; continuing independent research. Original lease unchanged.
+
+
+### 2026-12-01: every odd critical window improved
+New analytic six-color mixed binary/ternary cover for every odd k>=5, x<=k/2+3/14, improving (k+1)/2 by 2/7. Use q=(k-3)/2 binary blocks and one ternary block, ranks p,p,Q and P,P,l with P=1-p,Q=1-l, 0<=l<=p<=1/2, 2/7<=2p-l<=5/7. Low distribution u=2p,v=2l: C=6/7, (u,v)=(C/3+2z/3,z/3) until C, then (z,z); uniform weighted mixture, smooth jump with arbitrarily small CDF discrepancy. Binary parity selected per final ternary color; common cutoff p(z) yields <=3 switches and monotone quantile fixed point. Exact checker 9,068,262 local cases, 67,146 ranks, 123,600 color counts. Proof `problems/strong-grid-burning-asymptotic/im-results/odd-critical-mixed-colors-agent10.md`; analytic companion only, independent review/priority pending. k=3 remains 5/3, even k unchanged. Original lease unchanged.

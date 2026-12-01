@@ -55,6 +55,8 @@ The [continuum transition theorem](im-results/continuum-fence-agent31.md) determ
 
 [Three-color architecture sharpness](im-results/ternary-three-color-obstruction-agent10.md) proves the exact local condition H>=2+min(b-a,c-b) for sorted capacities a<=b<=c even with arbitrary coordinate-dependent middle splits, and a distributional pairing inequality forces x>=5/3 for every three-color constant-capacity rank template. This is restricted-model sharpness, not a general burning lower bound. Review and priority pending.
 
+[Mixed binary–ternary critical cover](im-results/odd-critical-mixed-colors-agent10.md) improves **every odd k>=5** to limsup B/n<=min(U,1/(2k)+(1/2+3/(14k))lambda), normalized upper slope k/2+3/14 instead of (k+1)/2. Six color streams simultaneously realize complementary binary rank sums 1 and ternary rank sums <=12/7; a single monotone quantile fixed point and at most three coordinate switches cover the mixed product. [Exact diagnostics](sims/odd-critical-mixed-colors-agent10.py): 9,068,262 repair cases, 67,146 rank-stream checks and 123,600 level-color checks. The stronger k=3 slope 5/3 and even-k slope k/2 remain unchanged; independent review and scoped priority pending.
+
 [Complete closed-form strong-fence law](im-results/strong-fence-full-area-agent31.md) proves F(c)=4/(3c) for **every** c>=c_*=3.102933816745575..., closing the last gap using mixed quadruples, two explicit simplex couplings and a concave residual-density decomposition. Exact resultant/Sturm interval certificates; beta=(3alpha/4)^(1/3) already for alpha>=sqrt(3c_*^3/4)=4.733576502741..., with the third algebraic branch above. Complete candidate, independent review and scoped priority pending; no additional count.
 
 
