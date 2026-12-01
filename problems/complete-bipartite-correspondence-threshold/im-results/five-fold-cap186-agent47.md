@@ -65,4 +65,37 @@ The complete local shadow histogram \(A_{j,k}^{=}(S)=|\{d\in J: k_S(d)=k\}|\) ob
 \]
 This is stronger than merely matching each one-sided threshold to the tail of H, because the two orientations must have the same shared-center count. In particular for each k, the symmetric transportation matrix on multiplicity classes r,s>=k must realize the entire vector of local k-marginals within the capacities |J|H. For example, for any disjoint class sets R,T, all mass from R with k>=a must land outside classes <a, and the shared-center mass joining R to T must be identical in both directions. The formulation also includes k=1, ignored in the earlier eight-orbit threshold cuts, and can be extended to all difference orbits by pairing inverse orbits rather than forcing each to be symmetric. For any orbit J the total k=1-or-higher incidence is nontrivial even when no point can share two centers.
 
-These are necessary constraints on actual covers, not sufficient conditions for realizing a global cover. Their separation, column pricing and possible exact exclusion at t=186 remain open; no relaxation feasibility result is claimed here.
+These are necessary constraints on actual covers, not sufficient conditions for realizing a global cover. Their exact feasibility is established below; exclusion at t=186 remains open.
+
+## Exact feasible witness for strengthened transport
+
+The preceding symmetric constraints have now been implemented and are **feasible at t=186**, even with the integer conditional orbit bounds and further exact moment constraints below. The witness is a rational relaxation solution, not a cover.
+
+The implementation uses all 42 nonidentity inverse-merged difference orbits. Write \(s_j=|J_j|\), \(c_j=|B\cap Bd|\) for \(d\in J_j\), \(h_r=|\{p:n(p)=r\}|\), and let \(Y_{ri}\) denote the orbit-averaged number of centers at normalized offsets in point orbit \(O_i\), summed over the points of multiplicity \(r\). Thus the total conditioned center count in \(O_i\) is \(|O_i|Y_{ri}\). Each actual point's integral orbit counts obey the preceding conditional box bounds, and exact LP-dual rounding tightens them for every \(r=1,\ldots,9\). The conditional excess totals obey the same bounds after applying the incidence matrix. The implementation uses these bounds both on averaged Y and to eliminate impossible U entries. The optional audit regenerates every bound with integer-checked dual rounding.
+
+For each j,r the transport row has total \(s_j h_r\); its first endpoint moment in s is the count of incidences at the second point, computed directly by the orbit incidence matrix. Its first moment in k is the count of common centers, obtained by counting the points in \(J_j\) covered by each center of \(B\). The global \(k(k-1)\) moment is exactly the ordered four-cycle count \(Q_j X\), rather than a one-sided inequality; the global \((r-1)(s-1)\) moment is the excess autocorrelation. The local thresholds \(k\ge2\) must match U exactly; the k=0,1 equalities then follow from the row mass and first moment. Each local subset also obeys the conditioned B-orbit counts and excess lower-shadow bounds.
+
+There is an additional support restriction: if two points are in the same anchor row with the same parity of the remaining coordinate, then \(r+s\le14\). Indeed, each center meeting an anchor row covers one point of each parity there; the marginal dual convolution gives row parity excess at most \(2(t-180)=12\). The two distinct points' excesses therefore sum to at most 12. This applies to each of the three anchors by the incidence symmetries.
+
+An exact witness has 1039 positive variables (including 22 actual subsets of B with positive frequencies), denominator of 138 digits, and satisfies all 1479 equality rows, 1801 inequality rows, and variable bounds. The multiplicity histogram, rounded here only for readability, is:
+
+| r | h_r |
+|---:|---:|
+|1|14220.228407|
+|2|35.568018|
+|3|71.675425|
+|4|41.435043|
+|5|8.712267|
+|6|4.420975|
+|7|10.135949|
+|8|3.584959|
+|9|4.238957|
+
+The compact support file stores the active subsystem, actual subsets, and conditional bounds, not a rounded floating solution. The replay performs exact sparse rational elimination and verifies every original constraint and bound by integer arithmetic. Both standard-library replay and the optional bound audit passed locally.
+
+~~~sh
+python3 problems/complete-bipartite-correspondence-threshold/sims/five-fold-transport186-agent47.py
+python3 problems/complete-bipartite-correspondence-threshold/sims/five-fold-transport186-agent47.py --audit-bounds
+~~~
+
+See [checker](../sims/five-fold-transport186-agent47.py) and [fixed support](../sims/five-fold-transport186-support-agent47.b64). The second command uses SciPy/NumPy only to propose the duals; exact arithmetic checks the implied integer bounds. Since the model is feasible, attempting only to optimize or reprice this same relaxation cannot exclude 186. Further restrictions must link local shapes to actual joint endpoint patterns, local integral orbit extensions, or other cover-specific constraints. The unrestricted interval remains \(186\le T(3)\le280\). No independent review of these new results has yet been obtained.
