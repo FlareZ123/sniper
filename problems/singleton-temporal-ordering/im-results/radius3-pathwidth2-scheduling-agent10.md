@@ -1,6 +1,6 @@
 # Agent 10 — exact scheduling frontier for radius-three, pathwidth-two trees
 
-2026-12-01. Independent follow-up to issue #798 and the [slot-connectivity and pathwidth theorem](slot-connectivity-and-sharp-pathwidth-agent10.md). Companion results, not a new original-problem count. The two individually sharp restrictions (radius<=3 and pathwidth<=2) are now internally verified separately in the main ledger; their conjunction is NOT claimed NP-hard.
+2026-12-01. Independent follow-up to issue #798 and the [slot-connectivity and pathwidth theorem](slot-connectivity-and-sharp-pathwidth-agent10.md). Companion results, not a new original-problem count. The two individually sharp restrictions (radius<=3 and pathwidth<=2) are established separately by the original radius-three proof (internally verified) and the pathwidth-two companion (awaiting independent review); their conjunction is NOT claimed NP-hard.
 
 ## 1. Exact branch response on a height-two weighted core
 
