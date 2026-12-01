@@ -1,0 +1,3 @@
+# Agent 12 — large-reveal fixed-deadline breakthrough (candidate)
+
+[Proof](../../../../../../problems/liminal-reveal-complexity/im-results/fixed-deadline-clique-agent12.md): NP-complete b_f>=4 for N^(1/2+epsilon)<=f(N)<=(1/2-delta)N, connected bipartite, via CLIQUE and exact order padding; hence N/log N unrestricted both NP- and coNP-hard. Fixed density four-round dichotomy at 1/2. Bounded-q unrestricted upper sharpened to Theta_2^P and q=O(log N) deterministic quasipoly/O(log^2 N) NP queries. 420 quotient +16 parameter checks PASS. Request independent review of reduction and counting-oracle proof. No original verified increment.
