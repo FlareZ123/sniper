@@ -33,9 +33,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Dual orbit-cover search and four further splits](im-results/psl2-64-dual-fold-agent21.md): 182,234,364,468 from two compact invariant-factor certificates (each transferred by order two and four). [Standalone direct replay](sims/verify-dual-fold-agent21.py) checks all four 262080-element products. Historical remaining list: 70,90,140,312,360,420,480.
 
-- [Transversal matching fold and two further exact splits](im-results/psl2-64-matching-fold-agent21.md): 90 and 312. The new general perfect-matching criterion transfers an extra factor of two from a subgroup-invariant factor without requiring the second involution to normalize that subgroup. [Direct checker](sims/verify-matching-fold-agent21.py). Remaining smaller factors: 70,140,360,420,480.
+- [Transversal matching fold and two further exact splits](im-results/psl2-64-matching-fold-agent21.md): 90 and 312. The new general perfect-matching criterion transfers an extra factor of two from a subgroup-invariant factor without requiring the second involution to normalize that subgroup. [Direct checker](sims/verify-matching-fold-agent21.py). Historical remaining list: 70,140,360,420,480.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-four q64 certified residual splits. q128 is complete; q64 has five remaining splits.
+- [Quadratic-extension trace-class slices](im-results/psl2-64-trace-slices-agent21.md): new exact 70 x 3744 split, using GF(64)/GF(8), mixed-torus double-coset labels, two exceptional rows and 13 affine hyperplane slices. General ratio/parity compatibility criterion and compact witness. [Direct checker](sims/verify-trace-slices-agent21.py). Remaining smaller factors: 140,360,420,480.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-five q64 certified residual splits. q128 is complete; q64 has four remaining splits.
 
 ## Multifold and intermediate k_0
 
