@@ -33,7 +33,7 @@ $$
  \frac{2\log d-\log\log d+o(1)}d\le R_d(g)\le
  (4+o(1))\frac{\log d}{d}.
 $$
-The lower and upper estimates have the same sharp asymptotic order in d. No sharp leading constant is claimed; Section 4 improves the lower constant to 2. The upper estimate is valid for *any prescribed finite g at each d*, not merely for a common fixed g; the required orders may depend arbitrarily on d,g. Thus increasing minimum degree and girth together does not restore a uniform positive linear bound, even within connected regular bipartite graphs. The original source asks only for C4-free bipartite graphs of minimum degree at least 2.
+The rectangle upper coefficient 4 is superseded by the compressed triangular-corner theorem in Section 3.5: R_d(g) <= (2+sqrt(2))[log d-(sqrt(2)-1)log log d+0.7737140023...+o(1)]/d. The lower and upper estimates have the same sharp asymptotic order in d. No sharp leading constant is claimed; Section 4 improves the lower constant to 2. The upper estimate is valid for *any prescribed finite g at each d*, not merely for a common fixed g; the required orders may depend arbitrarily on d,g. Thus increasing minimum degree and girth together does not restore a uniform positive linear bound, even within connected regular bipartite graphs. The original source asks only for C4-free bipartite graphs of minimum degree at least 2.
 
 ## 1. Random priorities: exact expectation
 
@@ -105,6 +105,81 @@ $$
  2\rho_d=\frac4d(\log d-\log\log d+1-\log 2+o(1)).
 $$
 Together with Sections 1 and 4 this proves the sharp degree order. Fixing an arbitrary finite g(d) for each d and selecting N sufficiently large proves the simultaneous growing-degree/girth assertion.
+
+
+## 3.5 Compressed triangular corner: improved constant and second-order term
+
+**Theorem.** For the same infimum R_d(g), uniformly in every prescribed finite g at each sufficiently large d, with natural logs,
+\[
+ R_d(g)\le \frac{2+\sqrt2}{d}\left[\log d-(\sqrt2-1)\log\log d+K+o(1)\right],
+ \tag{3.5}
+\]
+where a=1/sqrt(2), tau=sqrt(2)-1, beta=1-a, s=tau/a, C=2+sqrt(2), and
+\[
+ K=1-\log C+s\log(a/2)-\frac{\beta\log\beta+\tau\log\tau}{a}+s
+   =0.7737140023\ldots.
+\]
+In particular the leading upper coefficient improves from 4 to 2+sqrt(2). This is an upper bound, not a sharp asymptotic for the infimum. We use the sparse regular permutation model of Section 3, not independent entries.
+
+### Corner obstruction and exact probability for one matching
+
+A legal one-side sequence of length k has distinct selected vertices a_1,...,a_k and distinct witnesses b_1,...,b_k, with a_i adjacent to b_i and no edge a_i b_j for i<j. Indeed b_j was undominated by all previous choices. For positive integers x,h,r and k=2x+rh, partition its positions into an initial block of x, r consecutive middle blocks each of h, and a final block of x. Keep the selected vertices in the initial and middle blocks, and keep witnesses in the middle and final blocks. Write the retained row sets A_0,...,A_r and the retained column sets B_1,...,B_{r+1}, with outer sizes |A_0|=|B_{r+1}|=x and all middle sizes h. Each family is internally disjoint. The forbidden cell set consists of all A_i times B_j for i<j, so its exact cardinality is
+\[
+ F=x^2+2xrh+\binom{r}{2}h^2. \tag{3.6}
+\]
+Crucially we retain neither order within any block nor the unused first witnesses and last selected vertices. The forbidden sets of individual rows are nested decreasing in the displayed order.
+
+Let a uniformly random perfect matching be a permutation pi of [N]. For any fixed nested forbidden row sets F_1 superset ... superset F_m, f_i=|F_i|, expose the matching images in this order. Whenever avoidance through row i-1 is possible, their images all lie outside F_i. Thus exactly f_i of the N-i+1 remaining possible images are forbidden, and the conditional probability of avoiding F_i is 1-f_i/(N-i+1), or zero if impossible. It follows that
+\[
+ \Pr(\pi(i)\notin F_i\ \forall i\le m)
+ \le \prod_{i=1}^{m}(1-f_i/N)
+ \le \exp(-\sum_i f_i/N).
+\]
+The exact number of permutations avoiding the nested board is (N-m)! times the product over i=1,...,m of max(0,N-i+1-f_i). This formula also covers impossible boards. Applying the inequality independently to d matchings gives probability at most exp(-dF/N) that a fixed compressed corner occurs in their union.
+
+### First moment and passage to simple high-girth regular graphs
+
+There are exactly (N)_{x+rh}/(x!(h!)^r) possible ordered families of disjoint row sets, and as many column families. Upper bound each by binom(N,x) binom(N,h)^r. Hence the probability of some compressed corner is at most
+\[
+ \exp\left[2x\log(eN/x)+2rh\log(eN/h)-dF/N\right]. \tag{3.7}
+\]
+Fix a fraction 0<alpha<1, an integer r>=1, and positive beta,tau with 2beta+tau=1. Put x=floor(beta alpha N), h=floor(tau alpha N/r), and a=beta+tau. These are positive for sufficiently large N and k<=N. Define
+\[
+ f=\beta^2+2\beta\tau+\frac{\tau^2}{2}(1-1/r),\qquad C_r=\frac{2a}{f}.
+\]
+Then the exponent in (3.7) divided by N tends to
+\[
+ 2\alpha\left[\beta\log\frac{e}{\beta\alpha}
+       +\tau\log\frac{er}{\tau\alpha}\right]-d f\alpha^2.
+\]
+Consequently a sufficient finite condition for R_d(g)<=alpha is
+\[
+ d\alpha>C_r\left[1-\log\alpha+\frac{\tau}{a}\log r
+                  -\frac{\beta\log\beta+\tau\log\tau}{a}\right].
+ \tag{3.8}
+\]
+Indeed the bad-corner event is exponentially unlikely as N tends to infinity at fixed d,r,alpha, whereas connectivity has probability tending to one and exclusion of all cycles of length <=g (including colored parallel-edge cycles) has probability bounded away from zero by Sections 3.2--3.3. No independence of these three events is required. In their simultaneous occurrence every one-side legal sequence has length <k. The maximum legal total sequence is at most 2(k-1), so its ratio is at most (k-1)/N<=alpha. Arbitrarily large such graphs exist. The infimum bound extends to equality in (3.8) by approaching from above, provided the root is <1; its left side minus right side is strictly increasing on alpha>0.
+
+### Optimized asymptotic and second-order correction
+
+For the uncompressed limiting board let a in (1/2,1), tau=2a-1, beta=1-a. Then f_infty=a^2-(2a-1)^2/2=-a^2+2a-1/2. The ratio 2a/f_infty is minimized at a=1/sqrt(2), since f_infty/a=2-a-1/(2a) is maximized there. At this value f_infty=tau=sqrt(2)-1, C_r=C/(1-tau/(2r)), s=tau/a=2-sqrt(2), 1-s=tau. The leading coefficient C=2+sqrt(2) is therefore attainable by this method. The entropy improvement from merging the outer blocks is important: only the middle mass tau, rather than the whole retained mass a, incurs the log r cost.
+
+For d tending to infinity put L=log d, r=ceil(aL/2), and alpha=C(L-tau log L+K+epsilon)/d for any fixed epsilon>0. Then
+\[
+\begin{aligned}
+ \log\alpha&=-L+\log L+\log C+o(1),\\
+ \log r&=\log L+\log(a/2)+o(1),\\
+ C_r/C&=1+s/L+O(L^{-2}).
+\end{aligned}
+\]
+Substitution into the right side of (3.8), divided by C, gives L-tau log L+K+o(1), with K as stated. Thus the strict condition holds for every fixed epsilon>0 eventually. Equivalently, using the unique positive root of (3.8), monotonicity and the same expansion with plus/minus epsilon prove (3.5). These degree asymptotics concern an infimum over arbitrarily large graphs; g can depend arbitrarily on d because the large-N argument is made separately at each fixed d and g.
+
+### Provenance and diagnostics
+
+Izhakian, Janson and Rhodes, [Superboolean rank and the size of the largest triangular submatrix of a random matrix](https://arxiv.org/abs/1109.5503), Proc. AMS 143 (2015), 407--418, DOI 10.1090/S0002-9939-2014-12301-X, Theorem 1.2 and Section 2, already obtain the coefficient 2+sqrt(2) for independent entries of fixed density by an ordered corner argument. Their Problem 1.7 asks about density depending on matrix order. No priority is claimed for the corner idea or the constant in that IID model. The present extension to dependent regular permutation matrices, arbitrary finite prescribed girth, and the explicitly compressed second-order *upper* term uses the nested-board probability and entropy count above. A scoped search on 2026-12-01 did not locate the same sparse regular Grundy theorem; external priority and independent mathematical review remain pending. The arXiv v1 text was available (printed pp. 2--5); screenshot retrieval returned a cache miss. The IID lower-bound theorem does not establish a matching lower bound in the present model.
+
+The standalone [corner checker](../sims/grundy-corner-agent29.py) compares the nested-board product against permutation enumeration on 1,402 boards (all decreasing size lists for N<=6 and fixed-seed samples at N=7,8), checks 900 integer corners including unequal middle sizes against direct cell counts, and numerically checks convergence of the explicit second-order root constant. All tests passed locally. The proof does not depend on these finite diagnostics or on numerical estimates.
+
 
 ## 4. Two-block lower bound: leading constant two, even with 6-cycles
 
@@ -198,10 +273,10 @@ The reserve and rank construction is a randomized polynomial-time algorithm. A d
 
 The [exact two-block checker](../sims/grundy-two-block-agent29.py) enumerates reserved sets locally, integrates priority probabilities exactly where needed, and checks 675 local second-moment retention bounds, 1,860 pair inequalities, and 25,704 complete legal two-block/reverse constructions on cycles and the projective planes of orders 2 and 3. In particular the tests include 6-cycle-rich geometries rather than only trees. All passed. These checks corroborate the proof; they do not establish its asymptotic conclusions.
 
-A scoped search on 2026-12-01 for logarithmic uniquely restricted/semi-induced matching bounds and C4-free regular Grundy total domination surfaced related approximation and matching literature (e.g. Approximating maximum uniquely restricted matchings in bipartite graphs, DOI 10.1016/j.dam.2019.04.024), but no matching two-block negative-association theorem. Priority is provisional. The lower bound's leading constant 2 and the random regular upper constant 4 leave a genuine factor-two gap.
+A scoped search on 2026-12-01 for logarithmic uniquely restricted/semi-induced matching bounds and C4-free regular Grundy total domination surfaced related approximation and matching literature (e.g. Approximating maximum uniquely restricted matchings in bipartite graphs, DOI 10.1016/j.dam.2019.04.024), but no matching two-block negative-association theorem. Priority is provisional. The lower bound's leading constant 2 and the improved regular upper constant 2+sqrt(2) in Section 3.5 leave a genuine gap.
 
 ## Status, scope and remaining questions
 
 - This sharp-order theorem strengthens the original candidate and its irregular high-girth companion: it preserves regularity at every degree and proves a matching universal logarithmic-degree lower bound. The projective-plane construction remains useful for its explicit order exponent and algebraic structure.
 - The upper bound uses a classical balanced-independent-set first moment, and the lower argument is a random-priority use of the C4-free hypothesis. No novelty is asserted for those generic techniques or the matching-cycle moment method. A dated scoped search on 2026-12-01 found Brešar--Henning--Rall (arXiv:1601.07525), the original paper's regular lower estimates of order n/d, and Perkins--Wang (arXiv:2307.13921), the related balanced independent set threshold in random regular bipartite graphs. Searches for the exact combined C4-free logarithmic Grundy-total bound, degree-sharp high-girth theorem and random-priority formula found no matching result; this is provisional, not comprehensive priority certification.
-- The leading constant remains between 2 and 4, and the projective-plane leading constant between 2 and 4 in gamma_gr^t/q^(3/2). Both are distinct from the original question's negative answer. No Lean replay is asserted. The exact lower algorithm and stronger two-block construction have separate regression checkers; the upper argument is fully analytic.
+- The regular leading constant is now bracketed by 2 and 2+sqrt(2), and the projective-plane leading constant remains between 2 and 4 in gamma_gr^t/q^(3/2). Both are distinct from the original question's negative answer. No Lean replay is asserted. The exact lower algorithm and stronger two-block construction have separate regression checkers; the upper argument is fully analytic.
