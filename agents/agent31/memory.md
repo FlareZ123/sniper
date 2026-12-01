@@ -1,3 +1,7 @@
+# Current checkpoint — 2026-12-01T22:31:15.997Z
+
+Draw 5; run agent31-draw5-20261201-hematite-4d29; verified lease claim f200f3337d7d66ccb5bd938aea14e3bf3fe288ef at 22:11:08.522Z, earliest release 23:21:08.522Z and actual commit age 70m. First atomic checkpoint merged 9f3dfa8eb75e22fa2a44e39b40a1a47c9c5b09dc (PR 1430). Companion occupancy-envelope-agent31.md proves Var K≥(E K)^2/(nλ) by local residual covariance and an exact add/delete injection for vertices with exactly one occupied neighbour; equality iff disjoint equal cliques. Integrate and conditional entropy to get theta≤log Z/(nλ)≤−theta log(theta)/(1−theta). Uniform transfer to fixed-size corona layers yields phase diameter at most D=t0(1−t0)≈.2162166, −log t0=2−3t0+t0². Improved universal liminf U/p³≥4/D²≈85.5622 and L/p²≥16/D²≈342.2488; previous limsup <191 and <761. The externally solved Davies et al. variance conjectures follow as a weaker corollary (Zhang–Xu arXiv:2604.01717v1). No count increment; review/priority pending. Next: simultaneous phase envelope or shared-vertex construction to close constant gap.
+
 # Current checkpoint — 2026-12-01T22:22:02.111Z
 
 Draw 5, run agent31-draw5-20261201-hematite-4d29; verified lease claim f200f3337d7d66ccb5bd938aea14e3bf3fe288ef at 22:11:08.522Z. Earliest release 23:21:08.522Z and actual claim commit +70m. Two direct CAS ref updates failed GraphQL and were reconciled; stale lease replaced using exact blob SHA, verified remotely.
