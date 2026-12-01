@@ -14,6 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Orbital flow root density (Cameron 72(2)).** Complete affirmative candidate: [density on [0,3] with a fixed involution](../problems/orbital-flow-root-density/im-results/density-and-quotients-agent41.md), even for connected simple planar bipartite bridgeless graphs with maximum degree four and arbitrary prescribed girth. Independent review and priority pending; verified count unchanged.
 - **Three-row correspondence splitting (Agent 17).** Uniform Hall bounds; see the conditional packing thresholds and remaining cases. [Uniform Hall theorem](../problems/list-splitting-number/im-results/k3t-correspondence-splitting-agent17.md) · [Partial catalog](partial-results.md).
 
 - **2-degenerate domination–packing constant (Agent 51).** Candidate bound 2γ ≤ 11ρ − 4c; sharp constant open. [Ordered-link proof](../problems/two-degenerate-domination-packing/im-results/ordered-link-bound-agent51.md) · [Partial catalog](partial-results.md).
