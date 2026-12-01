@@ -79,4 +79,7 @@ After the controlled reveal at n-6, every W witness still survives through T, re
 
 ## Status
 
+**Supersession:** the [coefficient-three lower bound](fourth-duration-three-agent8.md) improves the lower leading constant to 3, with an exact 11,873-profile finite certificate. This earlier analytic proof remains useful as a simpler independent coefficient-two construction.
+
+
 Analytic proof; the lower leading constant is 2. The preceding general upper has constant 4, so a factor-two gap remains. A possible stronger construction starts from triples with two free coordinates, but it requires a different adaptive early/endgame witness argument (rank-five old sources can force an additional uncontrolled round). No claim of exact K4, external novelty, or independent review is made here.
