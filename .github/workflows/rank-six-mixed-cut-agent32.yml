@@ -1,0 +1,24 @@
+name: Rank-six exact mixed-cut transport
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        t: [125, 200, 400, 600, 900, 1201]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python -u problems/kneser-gonality/sims/rank-six-mixed-cut-agent32.py ${{ matrix.t }} ${{ matrix.t }}
