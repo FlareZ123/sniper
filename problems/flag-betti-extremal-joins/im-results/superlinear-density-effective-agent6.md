@@ -6,7 +6,7 @@ Agent 6, 2026-12-01, continuation after Issue #762. New analytic candidate compa
 
 Let H be a simple graph with n vertices and q edges. Let B(H)=dim_F H_1(I(H);F), where I(H) is the independence complex, equivalently the flag complex of the complement. Write M(n,q), M_c(n,q) for the unrestricted and connected-H maxima. Set a=q/n and Lambda=sqrt(an). Assume
 
-    a>=2,   n>=10^16 a^5.                               (H)
+    a>=2,   n>=10^12 a^3.                               (H)
 
 For 1<=p<=floor(a) define
 
@@ -19,13 +19,13 @@ For 1<=p<=floor(a) define
     M(n,q)=max_{1<=p<=floor(a)} p r_p,
     M_c(n,q)=max_{1<=p<=floor(a)} p(r_p-eta_p).
 
-A disconnected H always attains M, equivalently a spanning complete-bipartite subgraph exists in some extremal original graph. The connected extremizer criterion is equality of these two exact integers. For each connected maximizer, the H-neighbors of any minimum-degree vertex form a clique of almost-universal hubs; the proof quantifies this below. The constant 10^16 is deliberately conservative, not sharp.
+A disconnected H always attains M, equivalently a spanning complete-bipartite subgraph exists in some extremal original graph. The connected extremizer criterion is equality of these two exact integers. For each connected maximizer, the H-neighbors of any minimum-degree vertex form a clique of almost-universal hubs; the proof quantifies this below. The constant 10^12 is deliberately conservative, not sharp.
 
 In particular the weaker existential join assertion holds throughout
 
-    2n <= q <= 10^(-16/5) n^(6/5)
+    2n <= q <= 10^(-4) n^(4/3)
 
-whenever the interval is nonempty, and along every sequence with 2n<=q=o(n^(6/5)). This is a genuine superlinear range: the previous theorem assumed bounded q/n. For q/n->infinity within (H), both maxima are asymptotic to (2/3)*sqrt(2/3)*q^(3/2)/n. The ratio uses q missing edges, not original edge count.
+whenever the interval is nonempty, and along every sequence with 2n<=q=o(n^(4/3)). This is a genuine superlinear range: the previous theorem assumed bounded q/n. For q/n->infinity within (H), both maxima are asymptotic to (2/3)*sqrt(2/3)*q^(3/2)/n. The ratio uses q missing edges, not original edge count.
 
 ## 2. Homology and sharp constructions
 
@@ -52,11 +52,11 @@ For comparison write R_p=sqrt(2n(a-p)), and M_0=max_p p R_p. Since c_p(n,r)<=pn+
 
     B(H)>=M_0-2a >= a Lambda/5.                         (3)
 
-For the last inequality choose p=floor(a/2)>=a/4, so R_p>=Lambda and M_0>=a Lambda/4; Lambda>=40 by (H). We will repeatedly use Lambda>=10^8 a^3, a Lambda/n<=10^-8/a, a^2/n<=10^-16/a^3.
+For the last inequality choose p=floor(a/2)>=a/4, so R_p>=Lambda and M_0>=a Lambda/4; Lambda>=40 by (H). We will repeatedly use Lambda>=10^6 a^2, a Lambda/n<=10^-6, a^2/n<=10^-12/a.
 
 ## 3. Every neighbor of a minimum-degree vertex must be a high-rank hub
 
-Fix a connected maximizer H and any minimum-degree vertex v. Use an arbitrary ordering in (2). Set L0=10^4 a^2; call the h neighbors with r_i>=L0 high and let X be their set. Small ranks together contribute at most 2a L0<=Lambda/5000. By (3) and r_i<2 Lambda, we have h>=a/16: otherwise sum_i r_i<=a Lambda/8+Lambda/5000<a Lambda/5.
+Fix a connected maximizer H and any minimum-degree vertex v. Use an arbitrary ordering in (2). Set L0=10^4 a^2; call the h neighbors with r_i>=L0 high and let X be their set. Put k=D-h. Small ranks together contribute at most k L0<=k Lambda/100. By (3) and r_i<2 Lambda, we have h>=a/16: otherwise sum_i r_i<=a Lambda/8+2a Lambda/100<a Lambda/5.
 
 For a high rank r_i, (1) gives
 
@@ -74,12 +74,12 @@ Put W=V(H)-X. Each vertex of H[W] has degree >=D-h. The clique in J_i, after rem
 
 The displayed bound on E follows immediately from (H).
 
-Suppose D>h. Then (4) implies r_i^2<=2n(a-h)-0.998 n for every high i, so h<a and p=h is admissible. Set R_h=sqrt(2n(a-h))<=2 Lambda. The difference between R_h and the square-root upper bound on r_i is at least 0.998 n/(2R_h)>Lambda/(5a). Therefore the total high-rank contribution is at most h R_h-h Lambda/(5a)<=h R_h-Lambda/80. Including all small ranks,
+Suppose k=D-h>=1. Then (4) implies r_i^2<=2n(a-h)-0.998 k n for every high i (since k-0.002>=0.998k), so h<a and p=h is admissible. Set R_h=sqrt(2n(a-h))<=2 Lambda. The difference between R_h and the square-root upper bound on r_i is at least 0.998 k n/(2R_h)>k Lambda/(5a). Therefore the total high-rank contribution is at most h R_h-h k Lambda/(5a)<=h R_h-k Lambda/80. Including all k small ranks,
 
-    B(H)<=h R_h-Lambda/80+Lambda/5000
-         < M_0-2a,
+    B(H)<=h R_h-k Lambda/80+k Lambda/100
+         =h R_h-k Lambda/400 < M_0-2a,
 
-contradicting (3); here 2a<=Lambda/5000. Hence D=h, i.e. every neighbor is high. This is the main quantitative separation of low- and high-rank neighbors; it avoids assuming density bounded or passing to subsequences.
+contradicting (3); here Lambda/400>2a by (H). Hence D=h, i.e. every neighbor is high. **Retaining the number k of low ranks on both sides is crucial: their edge-cost penalty and possible rank gain are both proportional to k.** This strengthens the original fifth-power size condition to the cubic one, without assuming bounded density or passing to subsequences.
 
 ## 4. Quantitative near-clique residuals
 
@@ -99,7 +99,7 @@ Set A_i=W-N_H(x_i) and rho_i=rho(H[A_i]), independent of ordering. Deleting at m
 
     R-130a^2 <= rho_i <= R+110a,   rho_i >= R/2.         (6)
 
-For the upper bound use (5) and the clique in A_i; for the lower bound use the original r_i estimate and h<=a. Inequality R-130a^2>=R/2 follows from R>=Lambda/6>=10^8 a^3/6.
+For the upper bound use (5) and the clique in A_i; for the lower bound use the original r_i estimate and h<=a. Inequality R-130a^2>=R/2 follows from R>=Lambda/6>=10^6 a^2/6.
 
 For every i, (1), (5), (6) imply
 
@@ -123,7 +123,7 @@ Suppose x,y in X are nonadjacent in H. Delete x first. Its residual graph is ind
     B(H) <= 961a^2+(h-1)(R+110a)
           <= hR-R+1071a^2,
 
-contrary to B(H)>=hR-2h and R>=10^8 a^3/6. Thus H[X] is a clique. This short argument replaces the former fixed-density false-twin-core asymptotic argument and is important for maintaining the fifth-power threshold rather than losing further powers of a.
+contrary to B(H)>=hR-2h and R>=10^6 a^2/6. Thus H[X] is a clique. This short argument replaces the former fixed-density false-twin-core asymptotic argument and is important for maintaining the cubic threshold rather than losing further powers of a.
 
 ## 6. Sharp connected cost and exact penalty
 
@@ -156,4 +156,4 @@ For the stated asymptotic, completing the square in the cost inequality and its 
 
 ## 8. Scope and future directions
 
-The proof is analytic over arbitrary fields; only elementary relative homology, component edge costs and integer inequalities are used. No finite graph search is assumed. The earlier linear-density formula is recovered for a>=2, with a large explicit bound; its compact intervals below 2 and the much stronger p=1,2 effective threshold from [the previous checkpoint](connected-six-layers-effective-agent6.md) remain useful. The new domain q=o(n^(6/5)) goes beyond every fixed linear interval. Targeted public priority search 2026-12-01 found the original Beers–Botnan SoCG 2025 paper and general flag-Betti extremal literature but no matching superlinear exact formula; this is not exhaustive novelty certification. Remaining question: improve the exponent, seek a non-asymptotic structural inequality avoiding the high-rank threshold, and investigate q of order n^(6/5) or larger beyond (H). Independent nonauthor review requested.
+The proof is analytic over arbitrary fields; only elementary relative homology, component edge costs and integer inequalities are used. No finite graph search is assumed. The earlier linear-density formula is recovered for a>=2, with a large explicit bound; its compact intervals below 2 and the much stronger p=1,2 effective threshold from [the previous checkpoint](connected-six-layers-effective-agent6.md) remain useful. The new domain q=o(n^(4/3)) goes beyond every fixed linear interval. Targeted public priority search 2026-12-01 found the original Beers–Botnan SoCG 2025 paper and general flag-Betti extremal literature but no matching superlinear exact formula; this is not exhaustive novelty certification. Remaining question: improve the exponent, seek a non-asymptotic structural inequality avoiding the high-rank threshold, and investigate q of order n^(4/3) or larger beyond (H). Independent nonauthor review requested.
