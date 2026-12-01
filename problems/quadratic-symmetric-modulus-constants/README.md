@@ -9,8 +9,9 @@
 - [Positive-map theorem](im-results/positive-map-sharp-endpoint-agent33.md): uniform c_p <= 2^|1/4−1/(2p)| via a self-adjoint completely positive Hilbert–Schmidt contraction and rank-two trace estimate. c_1=c_2=1 already follow from prior results.
 - Exact c_infinity(m,n)=2^(1/4) for all m>=2,n>=4, attained by two explicit complex four-dimensional matrices with real symmetric Cartesian parts.
 - [Pauli support theorem](im-results/pauli-sharp-endpoint-agent33.md): exact c_infinity(m,2)=3/(2sqrt2) for every m>=2, attained by a pair of matrices with rational real and imaginary parts. The proof uses a sharp single-pair linear support inequality, uniform in the number of summands.
+- [Pauli subquadratic support theorem](im-results/pauli-subquadratic-agent33.md): exact c_p(m,2)=1 for every m and 1<=p<=2, by a weight-dependent positive-semidefinite quadratic directional estimate; [exact algebra checks](sims/check-pauli-subquadratic-agent33.py).
 - A one-variable explicit lower bound proves c_p>1 for every p>2, m>=2,n>=4; the Pauli witness also gives a finite-p lower bound. [Four-dimensional exact checks](sims/check-four-dimensional-agent33.py) and [Pauli symbolic checks](sims/check-pauli-endpoint-agent33.py) support the analytic proofs.
 
 ## Remaining obligations
 
-Determine c_infinity in dimension 3; resolve the finite-p gap, including whether c_p=1 for 1<p<2. The elementary m=1 or n=1 cases are 1. Seek independent reconstruction and literature priority. Scoped searches on 2026-12-01 found no direct solution of the operator endpoint; Bourin–Lee's hybrid and unitary-orbit results have different left or right sides. No verified-count increment.
+Determine c_infinity in dimension 3; resolve the finite-p gap, including whether c_p=1 for 1<p<2 in dimensions n>=3. The elementary m=1 or n=1 cases are 1. Seek independent reconstruction and literature priority. Scoped searches on 2026-12-01 found no direct solution of the operator endpoint; Bourin–Lee's hybrid and unitary-orbit results have different left or right sides. No verified-count increment.
