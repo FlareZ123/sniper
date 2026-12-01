@@ -19,6 +19,8 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Uniform invariant-projective-transversal theorem](im-results/psl2-projective-transversal-agent21.md): for H of order h and nonsplit e=(q+1)/d, an invariant exceptional set of size t<=d with h|(d-t) suffices for exact factor size he when q>16(h+M+1)^2 d^(2M), M=max(1,h,t). Tame Kummer cover realizes arbitrary prescribed colors; includes new mixed-torus, affine, dihedral and subfield families. [Exact independent replay](sims/verify-projective-orbits-agent21.py) of 21 residual splits at q=512,1024,4096. Also q+1 prime implies CFS by the existing Borel criterion (q=256,65536). Candidate partial theorem; reviews/priority pending.
 
+- [Scalar-quotient vector-transversal strengthening](im-results/psl2-vector-transversal-agent21.md): for q even, h=2^r h0=|H|, d|q+1, m|q-1, h0|dm, t=dm mod h <=m, q>64(h+1)^2 (dm)^(2h), exact product X H K, |K|=(q+1)/d. Simultaneous tame color/norm prescription and Sylow-2 residue compensation remove the projective orbit-size condition. Every fixed odd split factor holds for all sufficiently large compatible fields; every fixed subgroup holds along compatible extension progressions. [Exact additional q1024 split 246 x 4364800](sims/verify-vector-transversal-agent21.py). Candidate theorem; review and priority pending.
+
 ## Exact finite cases
 
 - [PSL(2,32) and exact k_0=2](im-results/psl2-even-factorizations-agent21.md): eight explicit reduced certificates plus subgroup criterion. [Data](im-results/certificates-32.json), [direct-product verifier](sims/verify.py).
