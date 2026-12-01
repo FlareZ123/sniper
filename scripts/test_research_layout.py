@@ -1,6 +1,9 @@
 import unittest
 from test_edit_portfolio_row import EditPortfolioTests
-from check_research_layout import HEADER, check, pipe_count
+from check_research_layout import (
+    HEADER, INDEX_WARN_BYTES, PORTFOLIO_ROW_WARN_BYTES, check,
+    index_capacity_warnings, pipe_count,
+)
 
 DIVIDER = "|---|---|---|"
 ROW = r"| [A](a/README.md) | Active | sqrt(\|G\|) |"
@@ -34,6 +37,19 @@ class ResearchLayoutTests(unittest.TestCase):
         errors, _ = check(invalid, paths)
         self.assertEqual(len(errors), 2)
         self.assertTrue(all("problems/problems/a/proof note.md" in e for e in errors))
+
+    def test_index_capacity_counts_utf8_bytes_and_limits_row_output(self):
+        big = "é" * (INDEX_WARN_BYTES // 2)
+        row = "| [A](a/README.md) | Active | " + "é" * PORTFOLIO_ROW_WARN_BYTES + " |"
+        warnings = index_capacity_warnings({
+            "results/README.md": big,
+            "problems/README.md": "\n".join([HEADER, DIVIDER] + [row] * 12),
+        })
+        self.assertIn("409,600 bytes", warnings[0])
+        self.assertIn("12 rows exceed", warnings[1])
+        self.assertEqual(len(warnings), 12)
+        self.assertIn("[A](a/README.md)", warnings[2])
+        self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
 
     def test_capacity_includes_files_and_subdirectories(self):
         paths = PATHS + [f"agents/agent{i}/memory.md" for i in range(699)] + ["agents/README.md"]

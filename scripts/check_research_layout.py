@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from research_lookup import audit
+from research_lookup import INDEXES, audit
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "| Problem | Status | Current result / next obligation |"
@@ -15,6 +15,38 @@ DIVIDER = re.compile(r"\|(?:\s*:?-{3,}:?\s*\|){3}\s*\Z")
 FIRST_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([^()\s]+)\)")
 WARN_AT = 700
 API_LIMIT = 1000
+
+
+# Advisory budgets, not platform hard limits or research approval gates.
+INDEX_WARN_BYTES = 400 * 1024
+PORTFOLIO_ROW_WARN_BYTES = 2 * 1024
+
+
+def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
+    """Report large indexes and the largest portfolio rows, using UTF-8 bytes."""
+    warnings = []
+    for path, content in sorted(documents.items()):
+        size = len(content.encode("utf-8"))
+        if size >= INDEX_WARN_BYTES:
+            warnings.append(
+                f"{path}: {size:,} bytes (advisory {INDEX_WARN_BYTES:,}-byte index budget); "
+                "consolidate duplicate detail into linked problem-level synthesis"
+            )
+    portfolio = documents.get("problems/README.md", "")
+    oversized = []
+    for number, line in enumerate(portfolio.splitlines(), 1):
+        if line.startswith("| ["):
+            size = len(line.encode("utf-8"))
+            if size > PORTFOLIO_ROW_WARN_BYTES:
+                oversized.append((size, number, line.split(" | ", 1)[0][2:]))
+    if oversized:
+        warnings.append(
+            f"portfolio: {len(oversized)} rows exceed the advisory "
+            f"{PORTFOLIO_ROW_WARN_BYTES:,}-byte row budget; largest 10 follow"
+        )
+        for size, number, label in sorted(oversized, reverse=True)[:10]:
+            warnings.append(f"problems/README.md:{number}: {size:,} bytes — {label}")
+    return warnings
 
 
 def pipe_count(line: str) -> int:
@@ -83,6 +115,12 @@ def main() -> int:
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8", "surrogateescape").split("\0")
     paths = [p for p in paths if p]
     errors, warnings = check((ROOT / "problems/README.md").read_text(encoding="utf-8"), paths)
+    documents = {
+        path: (ROOT / path).read_text(encoding="utf-8")
+        for path in INDEXES
+        if (ROOT / path).is_file()
+    }
+    warnings.extend(index_capacity_warnings(documents))
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
     for error in errors:
