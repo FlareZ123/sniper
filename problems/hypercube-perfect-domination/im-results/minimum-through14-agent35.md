@@ -13,7 +13,7 @@ n=13,14:   gamma_p(Q_n)=704*2^(n-13).
 ```
 In particular gamma_p(Q_13)=704 and gamma_p(Q_14)=1408. All PDSs for n<=12 are uniform (their components are isomorphic coordinate subcubes). The n=13 example below is the published Östergård–Weakley construction, so 13 is the smallest dimension admitting a nonuniform PDS, subject to independent review of the lower-dimensional proof.
 
-The argument also gives a restricted theorem: for every n>=13, any PDS whose component codimensions lie in {7,9,13} has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
+The argument also gives a restricted theorem: for every n>=13, any PDS whose component codimensions lie in {7,9,13} has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. Every extremizer has exactly 288 codimension-13 components and 26 codimension-9 components. A PDS in the restricted class that contains a codimension-7 component instead has density at least 13/128. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
 
 The lower-bound proof uses only elementary cube structure, shell counting, mod-2 direction incidence, and two explicit Fourier inequalities. It uses no classification of optimal binary codes, no numerical LP assumption, and no search over cube subsets.
 
@@ -68,20 +68,26 @@ These integer constraints are the same in all dimensions n>=13 if the allowed co
 ```
 so M is a multiple of 32: reduce modulo 64, divide by 2, and use that 7 is odd. Hence M<704 gives M<=672.
 
-### 4.1. A local shell obstruction excludes every r>0
+### 4.1. A stronger shell obstruction excludes codimension 7 at equality
 
-Fix a codimension-7 component C with 64c vertices and use its seven fixed coordinates. For i=0,...,7 let p_i,q_i,v_i count vertices of the three classes U_13,U_9,U_7, respectively, whose fixed-coordinate distance from C is i. Write W_i=p_i+q_i+v_i. Thus v_0=64c, p_0=q_0=0, W_1=W_2=0 by intercomponent distance.
+Fix a codimension-7 component C and let B=|C|=64c. For i=0,...,7 let p_i,q_i,v_i count vertices of the three classes U_13,U_9,U_7, respectively, whose fixed-coordinate distance from C is i. Normalize W_i=(p_i+q_i+v_i)/B and Z_i=(4q_i+6v_i)/B. Thus 0<=Z_i<=6W_i, W_0=1, W_1=W_2=0.
 
-Sum identity (1) over shell i. Internal-coordinate flips contribute n-7 times each class count; fixed-coordinate flips give (8-i)W_(i-1)+(i+1)W_(i+1). Including the diagonal coefficient, we obtain
+Sum identity (1) over shell i. Internal-coordinate flips contribute n-7 times each class count; fixed-coordinate flips give (8-i)W_(i-1)+(i+1)W_(i+1). Including the diagonal coefficient and dividing by B gives
 ```
-7p_i+3q_i+v_i+(8-i)W_(i-1)+(i+1)W_(i+1)=64c*binom(7,i).
+7W_i-Z_i+(8-i)W_(i-1)+(i+1)W_(i+1)=binom(7,i).
 ```
-For i=2 this gives W_3=448c. For i=3 it gives
+Shell 2 gives W_3=7. Write x=W_4, y=W_5, z=W_6, w=W_7. The equations for shells 4,5,7 and the bounds 0<=Z_i<=6W_i imply, respectively,
 ```
-7W_3-4q_3-6v_3+4W_4=2240c,
-4q_3+6v_3=896c+4W_4>=896c.
+x+5y <= 7,
+3x+7y+6z >= 21,
+z+w <= 1.
 ```
-But q_3<=16cs and v_3<=64c(r-1), so 64s+384(r-1)>=896. By (3) this implies 14M>=9472, or M>=676.57...; because M is a multiple of 32, M>=704. This excludes every r>0 with M<704, regardless of component directions.
+Subtracting the first from the second yields x+y>=7-3z. Hence x+y+z+w>=7-2z+w>=5, since z+w<=1. Therefore sum_i W_i>=1+7+5=13. This proves the stronger result
+```
+|U| >= 13*2^(n-7) whenever a codimension-7 component exists
+and every component has codimension in {7,9,13}.
+```
+In particular r>0 is impossible for M<=704. At equality M=704 only s=26,t=288,r=0 is possible, by (3). Thus every extremizer has exactly 288 components of codimension 13 and 26 of codimension 9, in any n>=13; this is a count classification, not a uniqueness theorem up to cube symmetry.
 
 ### 4.2. A dimension-independent parity support bound
 
