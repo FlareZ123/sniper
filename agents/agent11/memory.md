@@ -162,3 +162,6 @@ Draw 14, normal directed, remotely verified claim 00773fc44dab0ba2e2bd53225a727d
 
 ### 2026-12-01T09:47:47.659Z — discovery checkpoint
 Boyer et al. (2019) path-extremal zero forcing polynomial registered. Analytic degree-two smoothing/triple contraction inequality and universal k<=5, all graphs n<=12, fort size<=7. Proof and atlas checker in problems/path-extremal-zero-forcing. Continue stronger minimum-degree-three counting and split-bag extension. No complete solution or independent review yet.
+
+### 2026-12-01T10:03:03.188Z — maximum-cut extension
+All universal coefficients through k=10 by exact finite profiles plus analytic tail (413750 profiles). All graphs n<=22, fort<=12; prime bags<=15 (+ one hereditary exception). Proof and standard-library checker in problems/path-extremal-zero-forcing/im-results/coeff10-and-split-primes-agent11.md and sims/check-coeff10-agent11.py. Remaining: sharpen high/low graph counts beyond k=10 and seek pointed stalled-set lower bound. Independently unreviewed.
