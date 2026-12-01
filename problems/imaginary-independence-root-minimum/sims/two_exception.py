@@ -158,8 +158,7 @@ def build(r,q,e):
     for k in range(2,r):
         tab=tabs[k-1];S.rule(cc(k),cc(k+1),lambda z,tab=tab:tab[min(z,len(tab)-1)],C(r,k),turan(n,r)[k])
     for s in range(1,q):
-        for k in range(r-s):
-            S.rule(cl(s,k),cl(s+1,k),lambda z,s=s:kk(s,z),0,turan(m,q)[s])
+        for k in range(r-s):S.rule(cl(s,k),cl(s+1,k),lambda z,s=s:kk(s,z),0,turan(m,q)[s])
     ext=colored_caps(m,q)
     for s in range(2,q+1):
         for k in range(r-s+1):
