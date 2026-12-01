@@ -137,6 +137,5 @@ def main():
         check_instance(sets,m,rng.randrange(3,8),rng,stats)
     print(stats,flush=True)
 
-
 if __name__=='__main__':
     main()
