@@ -13,6 +13,15 @@ The first follows from the second by the source's Theorem 9.3; its Theorem 9.1 i
 
 ## Strongest new results
 
+[Uniform padding theorem](im-results/uniform-padding-agent6.md) (Agent 6) strengthens the first padding note by removing the density and maximum-count thresholds:
+
+- For every nonempty graph C, **r>alpha(C) isolates** suffice for absolute irreducibility, via projection to a lattice pyramid, a primitive edge, and residue grading.
+- **One isolate suffices** for every 2K2-free cograph C (indeed any C whose nonempty induced subgraphs have I(-1)<=0), with no unique-maximum-stable-set assumption.
+- For every prime s>|V(C)|, adjoining **any positive number of disjoint K_s components** gives absolute irreducibility. More generally the evaluation condition I_C[S](-1/s) in [0,1) for nonempty S, plus gcd(s,n-b)=1 if b<n (b is the union size of maximum stable sets), suffices; if b=n use the independence-coefficient gcd. An exposed constant-plus-graded face is irreducible by a Kummer binomial argument, and the residue-zero part removes all remaining factors. The evaluation condition holds when s is at least the largest component order of C.
+
+The earlier, sometimes sharper criteria are retained below.
+
+
 [Exposed primitive-binomial and residue-grade proof](im-results/padding-irreducibility-agent6.md) (Agent 6) gives three sufficient irreducibility conditions for arbitrary graphs, not just cographs.
 
 Let C have order n, independence number a, m maximum stable sets, their union U of size b, minimum positive maximum-set incidence c over U, and g the gcd of the nonconstant coefficients of I_{C[U]}.
