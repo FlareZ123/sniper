@@ -2,9 +2,11 @@
 // Fetch an immutable base commit and exact blob SHAs first. This helper never retries or rebases.
 // A published result confirms the new commit was reachable from the observed branch head.
 // An unconfirmed result requires explicit reconciliation; never blindly repeat publication.
+// Default targeted tree reads are cached per directory SHA; treeMode:"recursive"
+// is available for broad edits when a complete recursive snapshot fits.
 // The separate identity/role lease protocol remains authoritative.
 
-async function commitResearchFiles({revision, changes, message, branch = "main"} = {}, client = tools) {
+async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted"} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
@@ -15,6 +17,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main"}
   revision = requireSha(revision, "base commit");
   if (typeof branch !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(branch) || branch.includes("..") || branch.split("/").some(s => !s || s.startsWith(".") || s.endsWith(".lock"))) throw new Error("Invalid branch");
   if (typeof message !== "string" || !message.trim()) throw new Error("Commit message required");
+  if (!["targeted","recursive"].includes(treeMode)) throw new Error("treeMode must be targeted or recursive");
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
   const specs = new Map();
   for (const change of changes) {
@@ -46,9 +49,46 @@ async function commitResearchFiles({revision, changes, message, branch = "main"}
   const baseCommit=await getJSON("/git/commits/"+revision);
   if (requireSha(baseCommit.sha,"base response commit")!==revision) throw new Error("Wrong base commit returned");
   const baseTree=requireSha(baseCommit.tree?.sha,"base tree");
-  const snapshot=await getJSON("/git/trees/"+baseTree+"?recursive=1");
-  if (requireSha(snapshot.sha,"snapshot tree")!==baseTree || snapshot.truncated!==false || !Array.isArray(snapshot.tree)) throw new Error("Incomplete or inconsistent tree; no writes attempted");
-  const entries=new Map(snapshot.tree.map(e=>[e.path,e]));
+  // Fetch only touched directory trees by default. This avoids transferring the
+  // entire growing repository tree for a small proof/catalog checkpoint.
+  // Cache by immutable tree SHA, but record entries by full repository path.
+  async function readTree(sha, recursive = false) {
+    const snapshot=await getJSON("/git/trees/"+sha+(recursive?"?recursive=1":""));
+    if (!fullSha(snapshot.sha) || snapshot.sha.toLowerCase()!==sha ||
+        snapshot.truncated!==false || !Array.isArray(snapshot.tree)) {
+      throw new Error("Incomplete or inconsistent tree; no writes attempted: "+sha);
+    }
+    const result=new Map();
+    for (const entry of snapshot.tree) {
+      if (!entry || typeof entry.path!=="string" || !entry.path ||
+          (!recursive && entry.path.includes("/")) || result.has(entry.path) ||
+          !fullSha(entry.sha)) throw new Error("Malformed or duplicate tree entry: "+sha);
+      result.set(entry.path,entry);
+    }
+    return result;
+  }
+  let entries;
+  if (treeMode==="recursive") {
+    entries=await readTree(baseTree,true);
+  } else {
+    entries=new Map();
+    const cache=new Map();
+    async function directory(sha) {
+      if (!cache.has(sha)) cache.set(sha,readTree(sha));
+      return cache.get(sha);
+    }
+    for (const path of specs.keys()) {
+      const parts=path.split("/");
+      let sha=baseTree;
+      for (let n=0;n<parts.length;n++) {
+        const entry=(await directory(sha)).get(parts[n]);
+        if (!entry) break; // absent parent implies absent descendants at this revision
+        entries.set(parts.slice(0,n+1).join("/"),entry);
+        if (n===parts.length-1 || entry.type!=="tree") break;
+        sha=requireSha(entry.sha,"directory tree");
+      }
+    }
+  }
   const elements=[];
   for (const [path,{expectedBlob,content}] of specs) {
     const actual=entries.get(path);

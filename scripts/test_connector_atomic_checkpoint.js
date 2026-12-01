@@ -2,7 +2,13 @@ const {commitResearchFiles} = require('./connector_atomic_checkpoint.js');
 
 async function runAtomicCheckpointTests(commitResearchFiles) {
   const a="a".repeat(40),b="b".repeat(40),c="c".repeat(40),d="d".repeat(40),e="e".repeat(40),f="f".repeat(40),g="1".repeat(40);
-  const files=[{path:"results",type:"tree",mode:"040000",sha:e},{path:"results/old.md",type:"blob",mode:"100644",sha:d},{path:"scripts",type:"tree",mode:"040000",sha:e},{path:"scripts/run",type:"blob",mode:"100755",sha:d},{path:"link",type:"blob",mode:"120000",sha:d}];
+  const h="2".repeat(40);
+  const files=[{path:"results",type:"tree",mode:"040000",sha:e},{path:"results/old.md",type:"blob",mode:"100644",sha:d},{path:"scripts",type:"tree",mode:"040000",sha:h},{path:"scripts/run",type:"blob",mode:"100755",sha:d},{path:"link",type:"blob",mode:"120000",sha:d}];
+  const direct=new Map([
+    [b,files.filter(x=>!x.path.includes("/"))],
+    [e,files.filter(x=>x.path.startsWith("results/")).map(x=>({...x,path:x.path.slice(8)}))],
+    [h,files.filter(x=>x.path.startsWith("scripts/")).map(x=>({...x,path:x.path.slice(8)}))]
+  ]);
   function mock(opts={}){
     let head=opts.head??a;const calls=[];let reads=0;
     const client={
@@ -11,6 +17,11 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
         if(url.includes("/git/refs/heads/")){reads++;if(opts.verifyFailure&&reads>1)throw Error("transport");o={object:{type:"commit",sha:head}}}
         else if(url.endsWith("/git/commits/"+a))o={sha:a,tree:{sha:b}};
         else if(url.endsWith("/git/trees/"+b+"?recursive=1"))o={sha:b,truncated:opts.truncated??false,tree:files};
+        else if(url.includes("/git/trees/")){
+          const sha=url.split("/").pop();
+          if(!direct.has(sha))throw Error("Unexpected tree "+sha);
+          o={sha:opts.wrongTree===sha?g:sha,truncated:opts.truncated===true||opts.truncatedAt===sha,tree:direct.get(sha)};
+        }
         else throw Error("Unexpected URL "+url);
         return {result:{content:JSON.stringify(o)}};
       },
@@ -37,7 +48,8 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     const m=mock(),r=await commitResearchFiles(input,m.client);equal(r.status,"published","publish");
     const tree=m.calls.find(([k])=>k==="tree")[1];equal(tree.base_tree_sha,b,"base tree");equal(tree.tree_elements,[{path:"results/old.md",mode:"100644",type:"blob",content:"exact \\math\n"},{path:"results/new.md",mode:"100644",type:"blob",content:"new proof"}],"atomic contents");
     const commit=m.calls.find(([k])=>k==="commit")[1];equal(commit.parent_sha,a,"parent");equal(commit.tree_sha,c,"tree");
-    const update=m.calls.find(([k])=>k==="update")[1];equal([update.force,update.expected_sha,update.sha],[false,a,f],"non-force CAS");count++;
+    const update=m.calls.find(([k])=>k==="update")[1];equal([update.force,update.expected_sha,update.sha],[false,a,f],"non-force CAS");
+    equal(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()),[b,e],"shared parent read once; unrelated subtree not read");count++;
   }
   {
     const m=mock({head:g}),r=await commitResearchFiles(input,m.client);equal(r.stage,"before-write","stale branch");checkNoWrites(m);count++;
@@ -49,6 +61,21 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     const m=mock(),r=await commitResearchFiles({...input,changes:[{path:"results/old.md",expectedBlob:null,content:"would overwrite"}]},m.client);equal(r.status,"conflict","exclusive create");checkNoWrites(m);count++;
   }
   await expectError(mock({truncated:true}),input,/Incomplete/);
+  await expectError(mock({truncatedAt:e}),input,/Incomplete/);
+  await expectError(mock({wrongTree:e}),input,/Incomplete/);
+  await expectError(mock(),{...input,treeMode:"unknown"},/treeMode/);
+  {
+    const m=mock(),r=await commitResearchFiles({...input,treeMode:"recursive"},m.client);equal(r.status,"published","explicit recursive mode");
+    equal(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()),[b+"?recursive=1"],"one recursive snapshot");count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,changes:[{path:"new/deep/a.md",expectedBlob:null,content:"a"},{path:"new/deep/b.md",expectedBlob:null,content:"b"}]},m.client);
+    equal(r.status,"published","new nested directories");
+    equal(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()),[b],"absent parent stops descent");count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,changes:[{path:"new/deep/a.md",expectedBlob:d,content:"stale"}]},m.client);equal(r.stage,"blob-precondition","absent ancestor conflicts with expected blob");checkNoWrites(m);count++;
+  }
   await expectError(mock(),{...input,changes:[{path:"link",expectedBlob:d,content:"bad"}]},/ordinary tracked/);
   await expectError(mock(),{...input,changes:[{path:"results",expectedBlob:null,content:"bad"}]},/ordinary tracked/);
   await expectError(mock(),{...input,changes:[{path:"results/old.md/sub.md",expectedBlob:null,content:"bad"}]},/ancestor/);
