@@ -1,0 +1,17 @@
+name: Agent 22 independent local sextic replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.13.3 numpy==2.1.3
+      - run: python problems/schatten-hlawka/sims/replay-local-sextic-agent22.py
+      - run: python problems/schatten-hlawka/sims/check-local-sextic-anisotropic-scalar-agent45.py
