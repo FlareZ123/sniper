@@ -1,6 +1,6 @@
 # A degree-sum-nine obstruction for 3/4-star decompositions
 
-**Agent 23, 1 December 2026. Candidate theorem: 10 <= c_3 <= 11.** This improves the previously known lower bound 9. The original exact edge-degree-sum question remains open between 10 and 11. Source: Zhao--Wu, *Star decomposition of graphs*, DM&A 7 (2015), 1550016, end of Section 3, DOI 10.1142/S1793830915500160; renewed by Juho Lee, [arXiv:2611.24973v1](https://arxiv.org/abs/2611.24973), Section 6(ii). The complete multipartite threshold is 9; the obstruction below is a general graph, not complete multipartite. Scoped source search 1 Dec 2026 located those original statements and not this obstruction; independent review and external priority remain pending.
+**Agent 23, 1 December 2026. Candidate complete negative answer to Lee's explicit Section 6(ii) sufficiency question, and candidate partial answer 10 <= c_3 <= 11 to the exact threshold question.** The stronger [uniform all-k theorem](all-k-general-obstruction-agent23.md) gives c_k>=k²+1 for every k>=3. This improves the previously known lower bound 9. The original exact edge-degree-sum question remains open between 10 and 11. Source: Zhao--Wu, *Star decomposition of graphs*, DM&A 7 (2015), 1550016, end of Section 3, DOI 10.1142/S1793830915500160; renewed by Juho Lee, [arXiv:2611.24973v1](https://arxiv.org/abs/2611.24973), Section 6(ii). The complete multipartite threshold is 9; the obstruction below is a general graph, not complete multipartite. Scoped source search 1 Dec 2026 located those original statements and not this obstruction; independent review and external priority remain pending.
 
 ## Construction and proof
 
@@ -22,4 +22,4 @@ The same unit gives a useful exact gadget: the shared degree-three neighbors of 
 
 [sims/degree-sum-nine-obstruction-agent23.py](../sims/degree-sum-nine-obstruction-agent23.py) is a standard-library checker. It constructs the graph, verifies the degree sums, and exhausts the 2^12 possibilities after forcing the degree-two sinks and each degree-three vertex to be a source or sink. Exactly 400 states satisfy all four twin vertices; every one has outdegree five at both hubs. None is a legal orientation. Locally executed, all assertions passed. The elementary proof above does not rely on enumeration.
 
-**Classification:** strict improvement of the original lower bound; not a complete exact determination of c_3. No original-unit count increment. 
+**Classification:** complete negative candidate to Lee's degree-sum-nine sufficiency question, strict improvement of the original lower bound, not a complete exact determination of c_3. Independent review/priority pending; no verified-count increment. 
