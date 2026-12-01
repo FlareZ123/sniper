@@ -101,6 +101,62 @@ For exactly two odd cycles plus E, I_F>=P_(2u-2) by the old deletion-and-joining
 
 The cyclic counting lemma was independently sanity-tested locally on 2,700 random designated-neighbor profiles for v=2,...,10 and j=2,...,v, including noninjective choices; all exact counts obeyed the bound. The proof above, not the finite replay, covers all orders. No complete original conjecture or priority claim; independent review pending.
 
+## 1c. All cubic graphs of oddness at most two (2026-12-01)
+
+**Theorem.** Every finite simple connected cubic graph admitting a spanning 2-factor with at most two odd cycles satisfies the path-extremal zero-forcing conjecture at every coefficient. The number and lengths of even cycles are unrestricted. More generally the same holds for any graph with a spanning factor of exactly two odd cycles and even cycles if a longest even cycle E has degree>=3 at every vertex and extra-neighbor choices satisfying s>h from Section 1b. This includes the earlier noncubic three-cycle theorem.
+
+The key is retaining a constant fraction of *all* independent sets of the other cycles in the cyclic one-pair construction rather than using only their maximum independent sets.
+
+### A uniform same-parity avoidance bound
+
+For an even cycle C_(2v), any two distinct vertices of the same parity are simultaneously absent from at least one sixth of its independent sets of every fixed size k<=v. One vertex alone is absent from fraction 1-k/(2v)>=1/2 by rotation symmetry. Delete it, leaving the odd path P_(2v-1); the other vertex has an even position 2r, with r+s=v and r,s>=1.
+
+Independent sets avoiding the marked vertex are counted by A=P_(2r-1)P_(2s-1); sets containing it are counted by O=tP_(2r-2)P_(2s-2). We show O<=2A coefficientwise. Put k=v-d. If O[k]=0 there is nothing to prove; otherwise its nonzero summands are indexed by i+j=d-1, i,j>=0 and i<r,j<s:
+```
+O_i = binom(r+i,2i+1) binom(s+j,2j+1).
+```
+The two adjacent summands of A[k] are
+```
+A_i     = binom(r+i,2i)   binom(s+j+1,2j+2),
+A_(i+1) = binom(r+i+1,2i+2) binom(s+j,2j).
+```
+Both are positive and direct cancellation gives
+```
+A_i A_(i+1)/O_i^2 =
+ ((2i+1)(r+i+1)/((2i+2)(r-i)))
+ ((2j+1)(s+j+1)/((2j+2)(s-j))) >= 1/4.
+```
+Each bracket is >=1/2. AM-GM implies A_i+A_(i+1)>=O_i. Each A summand is used at most twice, so O[k]<=2A[k]. Thus conditional on avoiding the first vertex, at least one third of the sets avoid the second. Combining with the first deletion proves the one-sixth bound. No asymptotics or correlation theorem is required. Direct exact convolution checks for all v<=100, r=1,...,v-1 and all k passed (338,250 coefficient checks); the displayed proof is all-order.
+
+For an odd cycle of length l, any two vertices are absent from at least fraction 1-2k/l>=1/l at every fixed independent-set size k<=floor(l/2), by the union bound. In distinct cycles each single-vertex avoidance costs at most a factor two, so simultaneous avoidance costs at most four. The same vertex specified twice counts as just one restriction.
+
+### Weighted one-pair transfer
+
+Let E be an even factor cycle of length e, and let the other factor cycles consist of two odd cycles a,b and any number of evens. Put
+```
+gamma=min(1/6,1/a,1/b),  T_e=t^2 P_(e-4)=P_e-C_e.
+```
+For any fixed size vector of independent sets on the other cycles, every admissible rotated one-pair pattern from Section 1b has at least gamma times the total number of independent selections of that size vector as compatible extensions. Indeed, the only forbidden external targets are at most two vertices, and the same-even/opposite-parity case was excluded in the definition of h. The preceding avoidance bounds cover every other case, including equal targets. The cyclic sum still gives at least (s-h)M>=M admissible patterns for each E-size, and each extension is a distinct stalled set with a unique adjacent pair on E. Summing over size vectors therefore proves the coefficientwise bound
+```
+N_G >= (C_e+gamma T_e) C_a C_b product_(other even cycles f) C_f.
+```
+This is strictly stronger than fixing only maximum independent sets; the fraction gamma is uniform in all other even lengths and all coefficients.
+
+Choose E longest among the even cycles, let L be the sum of all even lengths, and note 0<gamma<=1 and gamma ab>=1. All other even cycles can be absorbed into P_e with nonnegative Binet correction because e>=each other length and the path length only increases. They can likewise be merged into C_e by the even-cycle product identity. Consequently
+```
+(C_e+gamma T_e) product_(other f) C_f
+ = (1-gamma) C_e product C_f + gamma P_e product C_f
+ >= (1-gamma) C_L + gamma P_L
+ = C_L+gamma T_L.
+```
+Write a+b=2u, L=2v. If v<=u, C_a C_b C_L>=P_(2u+2v-2) directly. If v>u, its possible deficit is at most t^(2u)P_(2v-2u-2), by Section 1a. The coefficient ab of t^(u-1) in C_a C_b shows gamma C_a C_b T_L >= gamma ab t^(u+1)P_(2v-4) >= t^(u+1)P_(2v-4), which covers that entire deficit by Section 1b. Thus the weighted transfer proves every coefficient, without any prefix assumption.
+
+### Why the longest even cycle always works in connected cubic graphs
+
+If there are no even cycles, there are only the two odd cycles and Section 1 applies. Otherwise choose a longest even cycle E. In a cubic graph its designated extra neighbors are the unique edges of the matching complementary to the 2-factor. Connectedness and the presence of the two odd cycles imply s>=1. If s<e, then h<=s-1 as before. If s=e but h=e, every pair of consecutive vertices has both matching partners in the same other even cycle at opposite parities. By walking around E, all partners must lie in a single other even cycle E'. The matching injects E into E', and maximality of e among even lengths forces |E'|=e. Hence every vertex of E' is matched to E, and the two cycles together form an entire connected component of G, contrary to connectedness and the two odd cycles. Therefore h<e=s also in this case. This proves s>h.
+
+A connected cubic graph has even order, so its number of odd factor cycles is even. The all-even factor class is already covered by Section 1; the preceding argument treats exactly two. This establishes the full oddness-at-most-two class (including snarks of oddness two), not the unrestricted original conjecture. The independent-set threshold and prefix criterion in Section 1a remain exact/sufficient statements about the factor polynomial alone. Independent review and scoped external priority remain pending.
+
 ## 2. All cubic graphs with a triangle factor
 
 Suppose G is cubic and has a spanning triangle factor. Contract each triangle to a vertex; the remaining edges give a cubic loopless multigraph M on m=n/3 vertices, with m even. Any simple cycle of length g in M (parallel edges allowed as length two) lifts to a fort of order 2g in G: in each triangle on the cycle, select the two vertices representing the incident cycle edges. Their matching edges lead to selected vertices in the other triangles on the cycle. Every third vertex of such a triangle has two selected neighbors, and every vertex in an off-cycle triangle has no selected neighbor. Thus the complement is stalled. Two such forts intersect in exactly twice the number of common cycle edges, because the triangle vertices are matching-edge stubs.
