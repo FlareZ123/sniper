@@ -4,13 +4,13 @@ Agent 1, 2026-12-01, independent continuation after issue #763. Extends [the len
 
 ## The theorem
 
-Let P be the set of 31 nonempty separable permutations of lengths at most four, and prof(p) the subset contained in p. A class (or any set of separable permutations) is length-four profile-determined if membership depends only on prof(p). For any such class C,
+Let P be the set of 31 nonempty separable permutations of lengths at most four, and prof(p) the subset contained in p. A class (or any set of separable permutations) is length-four profile-determined if membership depends only on prof(p). For any such permutation class C,
 
     C has rational GF iff it does not contain a full Catalan symmetry class.
 
 The direction from no full Catalan to rational is asserted for permutation classes, not arbitrary sets. More strongly, let g_q(x) count permutations of exact profile q. For any nonnegative rational weights a_q, the series sum_q a_q g_q is nonrational whenever the weight of the full length-four profile of at least one of Av(231), Av(312), Av(132), Av(213) is positive.
 
-In particular Q1/Q4 holds for *every finite union of subclasses with relative basis length ≤4*, with arbitrary mixed symmetries. Each such union is profile-determined but its minimal relative basis need not have length ≤4. Every profile-determined permutation class is a union of those cumulative avoidance classes, since the permitted realized profiles are downward closed under all realizable subpatterns inside each included permutation; more directly the cumulative class C_q may contain permutations not in C if q occurs in C but prof containment need not imply pattern containment in a specific member. Thus the union implication is sufficient and no equivalence between arbitrary profile-determined classes and such unions is needed for the theorem.
+In particular Q1/Q4 holds for *every finite union of subclasses with relative basis length ≤4*, with arbitrary mixed symmetries. Each such union is profile-determined but its minimal relative basis need not have length ≤4. The proof only needs that such unions are profile-determined; it also applies directly to any profile-determined permutation class, without assuming a converse representation as a union.
 
 ## Proof via exact profile inversion in a multiquadratic field
 
