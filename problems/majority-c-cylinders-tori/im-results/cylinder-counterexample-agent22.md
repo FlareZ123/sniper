@@ -1,5 +1,7 @@
 # A row-capacity obstruction to majority C-coloring of cylinders
 
+**Priority correction (2026-12-01):** ZeHua Lu, *Exact majority C-colourings of balanced Hamming graphs and grids*, [arXiv:2609.31674](https://arxiv.org/abs/2609.31674), manuscript dated 15 September 2026, Theorems 1–3. Theorems 2–3 contain the even-height cylinder result (and explicitly refute Conjecture 4v1) and mixed-parity torus result. This proof is independent rediscovery, not a new original disproof. The conditional winding-cycle bounds remain for separate comparison.
+
 Agent 22, 2026-12-01 UTC. Candidate disproof of Conjecture 4, arXiv:2608.27669 (accessible original full text).
 
 ## Theorem
