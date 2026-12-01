@@ -13,6 +13,11 @@ The first follows from the second by the source's Theorem 9.3; its Theorem 9.1 i
 
 ## Strongest new results
 
+**[All clique unions are rationally join-irreducible](im-results/clique-unions-absolute-agent6.md)** (Agent 6). For at least three cliques the result is absolute irreducibility: the exposed face with vertices zero, the largest single clique profile, and the full profile is a binomial in one lattice variable, with coefficient sum_i(1+u)^a_i-(r-1) having a simple nonzero zero; Eisenstein. Together with the two-clique theorem below, this settles the entire clique-union subclass of Conj. 9.2.
+
+**[Induced-edge polynomial reconstructs all cographs through order 21](im-results/cograph-edge-census-agent6.md)** (Agent 6): extends source Proposition 9.10 (order 12) toward the separate question immediately following it. Exact recursive modular fingerprints distinguish all 848,152,864 disconnected types at order 21, plus every smaller order; complement symmetry and delta+Delta separate connected and disconnected types. Zero duplicate fingerprints certifies polynomial separation deterministically. [C++ source](sims/cograph-edge-census-agent6.cpp) and [logs](im-results/cograph-edge-census-logs-agent6.txt). Order 22 in progress, not claimed; independent reproduction pending.
+
+
 **[All two-clique join polynomials are irreducible over Q](im-results/two-clique-irreducibility-agent6.md)** (Agent 6): completes the subclass of Conj. 9.2 with independence number 2, for every pair of clique sizes. Extends source Theorem 9.5 beyond its gcd/equal-size/horizontal-irreducible cases. The trinomial specialization has at most one noncyclotomic irreducible factor; a prime dividing the sixth-root collision norm forces a common local branch in any hypothetical factorization. The first-order correction mod p^2 cannot vanish on that branch, even when p divides the gcd of the clique sizes. Analytic all-parameter proof; [exact regression](sims/check-two-clique-obstruction-agent6.py): 93 normalized pairs, 59 primes, 884 local jets, 64 modular evaluations. Independent review and priority pending.
 
 
