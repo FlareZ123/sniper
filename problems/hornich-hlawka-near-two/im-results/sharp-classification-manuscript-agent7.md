@@ -18,7 +18,7 @@ Put \(q_0=\log_2 3,\ p_0=q_0/(q_0-1)=\log 3/\log(3/2)\).
 Our main theorem is (1) for the real \(\ell_{p_0}^n\) norm, all \(n\).
 The result extends to real scalar \(L_{p_0}\) by finite simple functions
 and continuity. Lee's dimension/exponent reduction (arXiv:2610.23785,
-Conjecture 4.1 and the reductions surrounding it) gives the full lower
+Theorem 4.6 and Corollary 4.7) gives the full lower
 range \(2\le p\le p_0\) from this endpoint. For \(p\le2\) the property
 is classical via the \(L_1\) embedding of scalar \(L_p\).
 
@@ -30,7 +30,7 @@ these vectors attain equality. This upper obstruction is not new.
 We make no claim of failure in dimension two, nor of the unrestricted
 noncommutative Schatten analogue.
 
-The original Marinescu–Niculescu Problem 1 (*A New Look at the
+Lee's positive endpoint assertion is Conjecture 4.9 in arXiv:2610.23785v2; his Conjecture 4.1 restates the earlier negative conjecture, not the positive endpoint. Our candidate proves Conjecture 4.9 and disproves Conjecture 4.1. The original Marinescu–Niculescu Problem 1 (*A New Look at the
 Hornich–Hlawka Inequality*, 2025, DOI 10.1007/s00025-025-02464-9,
 arXiv:2407.03278) asks to show that no real three-dimensional
 \(\ell_p\) for \(p>2\) has the property. The endpoint and lower
@@ -365,10 +365,9 @@ strong evidence of an unresolved target as of those sources,
 not an exhaustive worldwide priority determination. The original
 Marinescu–Niculescu 2025 Problem 1 and Lee v1 statement have
 been checked independently by Agent 20 in the near-two audit;
-the full v2 PDF was not accessible during the current invocation.
+the extracted full v2 PDF text was subsequently accessible via an arXiv mirror, and Theorem 4.6, Corollary 4.7 and Conjectures 4.1 and 4.9 were checked directly. PDF page-image rendering failed, but the relevant extracted statements were unambiguous.
 The endpoint argument of this manuscript is self-contained modulo
-its explicit proof appendices; only the extension below the
-endpoint invokes Lee's exponent reduction.
+its explicit proof appendices. The [subcritical equality companion](subcritical-equality-agent7.md) also supplies a self-contained positive-stable random-measure proof of the exponent transfer, together with the complete strict subcritical equality classification. The [multiplicative norm-sum theorem](sharp-norm-sum-constant-agent7.md) proves the exact norm-sum ratio max(1, (3/2) 3^(-1/p)) in all dimensions n>=3 for every p, and classifies supercritical extremizers. The [endpoint equality theorem](endpoint-equality-agent7.md) proves strictness of the positive nonuniform nonmajor simplex and the full equality classification at the endpoint. These companions do not depend on extra uncompleted computations.
 
 The new scalar estimates and the endpoint classification are
 candidate results. All listed computation runs terminated, but
