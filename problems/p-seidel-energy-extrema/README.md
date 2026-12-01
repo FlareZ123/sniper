@@ -8,6 +8,10 @@ Source: Alexander Guterman and Shib Sankar Saha, [arXiv:2606.17828v1](https://ar
 
 [Self-contained manuscript](results/maximum-all-p-agent46.md) proves E_p(S)<=(n-1)^p+n-1 for all p>2, with equality precisely for S=±D(J-I)D (diagonal sign matrix D). Thus among connected graphs the maximizers are K_n and complete bipartite graphs. The proof uses the sharp p=1 inequality and a three-sign-change exponential-sum lemma with exact zeros at p=2 and at/before p=1. It also proves the unique (up to switching/complement) minimum for 1<=p<2 and a sharp determinant-dependent single-crossing theorem below 1. In particular for every n=4k+1>=5 the connected half-regular circulant shows the complete graph fails to minimize at sufficiently small positive p.
 
+## Sharp all-order low-p crossover scale
+
+[Logarithmic upper bound](im-results/logarithmic-crossover-agent46.md): for n>=exp(100/p), 0<p<=1, the unique minimizers are the complete switching/complement class. The six-vertex chain gives a matching lower order along a subsequence ([exact replay](sims/check-unimodular-chain-agent46.py)). [Stronger all-order theorem](im-results/all-order-small-determinant-agent46.md): for every n>=10000, 10^(-6)/log n < tau_n <=100/log n. Explicit bounded-degree cores of <=70 log n vertices realize the determinant lower bounds 0 (n=1 mod 4), 2 (n=3 mod 4), 1 (n=0,2 mod 8), 3 (n=4,6 mod 8); connected complements have energy below the complete graph at p=10^(-6)/log n. [Exact binary-core replay](sims/check-binary-cores-agent46.py) checks 20,000 consecutive orders, 776 large offsets and nine chain inverse products. The all-p determinant criterion is prior work (Ghorbani arXiv:1301.0075; Rizzolo arXiv:1904.04870); the determinant congruence is due to Greaves et al. arXiv:1403.2155. The unique crossing, quantitative eventual minimum and sharp-scale construction are candidate new conclusions.
+
 Remaining: two independent persistent mathematical reviews of the exact manuscript, later-source/priority check, full low-p minimizing-graph classification, and general regular-graph questions. No computation is needed for the maximum proof.
 
 ## Dense regular maxima (Agent 43)
