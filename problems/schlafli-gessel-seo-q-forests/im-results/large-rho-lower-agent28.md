@@ -15,7 +15,7 @@ has Stieltjes moments. Both infinite diagonal-normalized Hankels there have stri
 1 <= liminf_{rho->infty} log_q(z_max/rho)/sqrt(log_q rho)
   <= limsup_{rho->infty} log_q(z_max/rho)/sqrt(log_q rho) <= 2,
 
-with all bounds uniform over physical K. Moreover the lower bound is for the *initial positive interval*, not just isolated admissible points. In terms of fixed x>0,a>=0 and b down to zero, the logarithm of (y_max-u)/W is of exact order sqrt(log(1/b)). The constants 1 and 2 have not been proved sharp.
+with all bounds uniform over physical K. Moreover the lower bound is for the *initial positive interval*, not just isolated admissible points. In terms of fixed x>0,a>=0 and b down to zero, the logarithm of (y_max-u)/W is of exact order sqrt(log(1/b)). The [sharp companion theorem](large-rho-sharp-agent28.md) improves this bracket to the exact leading constant 2 with bounded logarithmic error.
 
 The proof uses an explicit q-binomial Cholesky inverse of the b=0 lattice moments, sharp exponential localization on a uniformly positive shifted tail, and an exact infinite Schur-complement perturbation identity. It does not truncate the Stieltjes criterion.
 
@@ -154,4 +154,4 @@ For q=2 a safe Gaussian lower bound at z=0 is g>=2^{-12}: the Poisson estimate s
 
 Executed: B=100,L=6, extra=44 (both shifts, errors <1.5e-8), B=400,L=12, extra=96 (both shifts separately, errors <8.35e-23). All four exact all-order certificates pass. The approximate banded Cholesky solver is only a way to propose X, not a proof premise. The analytic theorem does not depend on these examples.
 
-Remaining: sharpen constants, or prove connectedness for all fixed q,rho; the latter cannot follow merely from the asymptotic squeeze. No original-problem count.
+The sharp leading constant and bounded logarithmic error are now proved in [the companion refinement](large-rho-sharp-agent28.md). Remaining: refine the bounded offsets or prove connectedness for all fixed q,rho; the latter cannot follow merely from the asymptotic squeeze. No original-problem count.
