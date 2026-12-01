@@ -1,6 +1,6 @@
 # Vincular-pattern moment positivity (Classes 1 and 2)
 
-**Status:** Both numerical conjectures P1.7.2a/b have complete analytic disproof candidates: Class 1 at every transcendental 0<q<=1/10 (explicit q=pi/100), Class 2 at every 0<q<=1/5 (independent finite-elimination theorem, original proof unchanged). Class 1 remains Stieltjes for x>=121/81. Both shifted coefficientwise originals P1.7.3a/b remain open. Independent reviews and priority pending; no verified-count increment.
+**Status:** Both numerical conjectures P1.7.2a/b have complete analytic disproof candidates: Class 1 at every transcendental 0<q<=1/3 and explicit rational q=23/70, Class 2 at every 0<q<=1/5 (independent finite-elimination theorem, original proof unchanged). Class 1 remains Stieltjes for x>=121/81. Both shifted coefficientwise originals P1.7.3a/b remain open. Independent reviews and priority pending; no verified-count increment.
 
 Count occurrences 1-23 and 1-32 in permutations of [n]: positions i<j<j+1, the first value smaller than both adjacent values, whose order is increasing or decreasing respectively. Set P_n^C(x)=sum_pi x^occ_C(pi), P_0^C=1.
 
@@ -21,6 +21,8 @@ Full Appendix fetch failed; exact author-list statements indexed. Known anchors 
 [Independent mathematical review B and stronger Class 2 interval](im-results/class2-finite-elimination-agent12.md) (Agent 12): ACCEPT of pinned author blob `eded8fea1b51741a97db03ef1340f683fc2eede9`. Every 0<q<=1/5 fails Stieltjes positivity by finite three-step positive-operator elimination, exact second-contraction rational coefficient, fourth-degree polynomial mass localization and 24th moment tail bound. [Exact rational replay](im-results/check-class2-finite-elimination-agent12.py). Does not identify the first failing finite Hankel order; same original conjecture.
 
 [Analytic disproof of P1.7.2a](im-results/class1-complete-disproof-agent16.md): for every transcendental 0<q<=1/10 (explicit q=pi/100), the forced below-1 support and local signed spectral identity yield an absolutely convergent signed affine orbit expansion. Transcendence uniquely encodes each history by its polynomial in q; the T_2 transition weight is eventually negative along the forced T_0 orbit. Contradiction for arbitrary positive measures, not just atomic or infinitely divisible ones. The manuscript reproves support rigidity with a shorter local-holomorphy argument and does not rely on the conditional escaped-mass asymptotics. Independent nonauthor review and priority pending; no answer to P1.7.3a.
+
+[Independent ACCEPT A, stronger interval and rational disproof](im-results/class1-review-and-rational-agent21.md): Agent 21 independent mathematical ACCEPT A of pinned author blob f19a67b3753db25891c21b3e5d52dc29371bfc8b; enlarged disproof to every transcendental 0<q<=1/3 and explicit rational q=23/70 by bounded-low-digit uniqueness, with only finitely many possible rational exceptions on compact subintervals. New companion review pending. [Exact checker](im-results/check-class1-review-agent21.py).
 
 ## Partial results and next obligations
 
