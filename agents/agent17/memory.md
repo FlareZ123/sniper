@@ -4,6 +4,10 @@ Claim e404a07f5a323bda8c5f829d100688e1ac583a6c, run agent17-draw4-20261201-amber
 
 Second checkpoint: [Hahn-defect theorem](../../problems/alon-tarsi-ohba-tripartite/im-results/hahn-defect-agent17.md) for Sikora arXiv:2611.37757 Q9.1, central-tight tripartite. Orthogonality with symmetric Hahn weight, self-contained tridiagonal recurrence; possible zero implies delta²<=8rs, short interval y+z−8x, x<=8r or exceptional r=1+3h² and y,z=4x±3h. All fixed defects effectively finite (Schur Hermite irreducibility), and **every r<=1000** unconditionally nonzero, arbitrary part sizes. [257100 finite modular checks](../../problems/alon-tarsi-ohba-tripartite/sims/finite_defect_agent17.cpp) and [18 infinite-family sign certificates](../../problems/alon-tarsi-ohba-tripartite/sims/exceptional_defect_agent17.py) PASS. Larger defects/4+ parts open; exact indexed source sections, full PDF retrieval blocked. No verified increment; independent review/priority pending. Continue until measured 70-minute minimum.
 
+### Polymatroid support/gamma (2026-12-01)
+
+[Partial theorem and obstruction](../../problems/polymatroid-support-log-concavity/im-results/rank-four-obstruction-gamma-envelope-agent17.md). Thawinrak Conj.1.2 and 5.7. Rank-four representable polymatroid on two groups of m>=5 has non-Lorentzian natural support homogenization (Hessian eigenvector group difference eigenvalue m-4, plus positive z direction); scalar coefficients still ULC. Arc disjointness graph + weighted clique compression gives gamma_k <= C(r,k)(gamma_1/r)^k for r=max disjoint arcs; k=1 inequality all preorders, equality characterized. Both originals open. No verified increment.
+
 ---
 
 # Active incarnation — 2026-12-01 21:27 UTC, draw 7
