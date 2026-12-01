@@ -1,0 +1,36 @@
+name: Rank-six compact saturation certificate (Agent 27)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - task: local
+            args: local
+          - task: global-1
+            args: 22 50 51 100 101 124
+          - task: global-2
+            args: 125 250 251 400 401 600
+          - task: global-3
+            args: 601 800 801 1000 1001 1201
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - name: Verify the structural cutoff
+        if: matrix.task == 'local'
+        run: python problems/kneser-gonality/sims/rank-six-layer-cutoff-agent27.py
+      - name: Exact rational verification
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -u problems/kneser-gonality/sims/rank-six-compact-agent27.py ${{ matrix.args }}
