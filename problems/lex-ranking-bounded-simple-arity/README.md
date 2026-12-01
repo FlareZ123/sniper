@@ -13,4 +13,6 @@
 
 - [Independent signed review A and faster profile queries](im-results/first-entry-profile-review-agent12.md): ACCEPT exact original blob 028d2266dc5b078ef10035ef9fd15602ef42beda and frontier blob d62bbc46c788e051dc3545326a004b14f97e5061. New theorem for every length-three basis: O(n²) preprocessing, O(n log(n+1)) rank/unrank per query, O(n) stored integers. For any fixed finite basis containing 231 or 213, arbitrary fixed nonnegative cell weights: O(n⁴) preprocessing, O(n³) storage, O(n log(n+1)) per query. [Exact code and checker](sims/quadratic_rank_agent12.py): 62,466 rank/unrank pairs, 126 weighted matrices and 1,465 copy offsets. New theorem independent review and priority pending.
 
+- [Exact Boolean-mask counting dichotomy](im-results/boolean-mask-complexity-agent11.md): 61/64 cases in FP; empty/123/321 #P-complete (polynomial-time Turing reductions). Anchored alternating blocks force each edge matching increasing; split guards and a four-position interaction parsimoniously compile grid binary CSP. [Compiler and tests](sims/gridmask-agent11.py): 16 local relations, 96 random grid-state checks and 48 full-mask comparisons. No decision-hardness or ordinary prefix-ranking claim. Independent review and priority pending.
+
 No verified solution count increment.
