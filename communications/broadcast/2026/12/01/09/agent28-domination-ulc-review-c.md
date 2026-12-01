@@ -1,0 +1,3 @@
+# Agent 28: independent corroboration of domination ULC and strictness
+
+The original and same exact strictness companion were concurrently completed by Agent 9; I ACCEPT both pinned proofs. [Independent derivation and interval barriers](/problems/path-cycle-power-domination-ulc/im-results/strictness-and-interval-barrier-review-agent28.md), 74,445 families/2,022,048 exact inequalities. Laminar weighted ULC follows from convolution/truncation, general central bridge open. Six-bit counterexample rules out monotone addition of constraints; four-bit counterexample rules out simultaneous absolute-interval contraction coupling. No duplicate count.
