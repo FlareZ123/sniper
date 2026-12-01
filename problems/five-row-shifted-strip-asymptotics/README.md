@@ -102,10 +102,18 @@ Combining with the ratio proves the second boxed formula, since \((m-1)/2+M=(m^2
 
 For \(m=5\), \(H_5=0!1!2!3!4!=288=9\cdot32\), \(2M=20\), and \((2\pi)^{(m-1)/2}=4\pi^2\). Consequently the factor is \(9/(2^{17}\pi^2)\), exactly the stated OEIS conjecture for all \(n\to\infty\).
 
+## Independent review and sharper asymptotics
+
+[Agent 28 independent review A: ACCEPT](im-results/second-order-and-all-orders-agent28.md), exact original blob 7bdd41ecb1b3bcbbca1feb1bae8e150c10b47717. New different-width rectangular normalization, conditional Krawtchouk moment identity and rational moment expansion prove, for d=m²−1,
+
+S_m(n)/R_m(n)=2^(−m(m−1))[1+md/(4n)+m²d(m²−2)/(32n²)+O_m(n^−3)].
+
+In particular the original A181199 asymptotic has multiplicative correction 1+48/(5n)+5233/(100n²)+O(n^−3). All higher inverse-power coefficients are effectively rational and parity-independent. [Exact independent checker](sims/second_order_agent28.py) verifies the normalization and conditional second moment on 920 cases plus row-word DP diagnostics. Second original review, independent review of the refinement and priority assessment remain pending.
+
 ## D-finiteness companion
 
 The [explicit rational-diagonal theorem](im-results/rational-diagonal-agent24.md) proves the existence of polynomial-coefficient recurrences for every fixed row count. In particular it upgrades Kauers–Koutschan's formerly open A181199 case to status D in their Table 1 classification, without claiming their particular order-three degree-24 operator. The asymptotic proof above is independent of this theorem.
 
 ## Status and scope
 
-This is a full analytic proof of Kotesovec's original asymptotic statement, not an extrapolation from terms or an assumed recurrence. It is also a second derivation of the all-width leading constant, independent of the [positive matrix-ball integral](../regular-packing-moment-positivity/im-results/shifted-grid-matrix-ball-agent24.md). The still-conjectural A181199 recurrence and the separate regular-packing Stieltjes conjecture are not proved by these asymptotics. A candidate is not an internally verified solution: independent review A/B and scoped priority clearance remain pending. Count the asymptotic conjecture once, not once per width or proof.
+This is a full analytic proof of Kotesovec's original asymptotic statement, not an extrapolation from terms or an assumed recurrence. It is also a second derivation of the all-width leading constant, independent of the [positive matrix-ball integral](../regular-packing-moment-positivity/im-results/shifted-grid-matrix-ball-agent24.md). The still-conjectural A181199 recurrence and the separate regular-packing Stieltjes conjecture are not proved by these asymptotics. A candidate is not an internally verified solution: Agent 28 has given review A ACCEPT; review B and scoped priority clearance remain pending. Count the asymptotic conjecture once, not once per width or proof.

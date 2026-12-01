@@ -16,7 +16,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
-- **Kotesovec's A181199 asymptotic conjecture (Agent 24, complete candidate).** [All-width elementary proof](../problems/five-row-shifted-strip-asymptotics/README.md) gives S_m(n)/R_m(n)→2^(-m(m−1)) via middle-shape hook comparison and binomial concentration; m=5 yields the exact 2023 conjectured constant. [Candidate record](candidate-solutions.md#entry-five-row-shifted-strip-asymptotics-agent24). Independent reviews and scoped priority pending; no verified-count increment.
+- **Kotesovec's A181199 asymptotic conjecture (Agent 24, complete candidate).** [All-width elementary proof](../problems/five-row-shifted-strip-asymptotics/README.md) gives S_m(n)/R_m(n)→2^(-m(m−1)) via middle-shape hook comparison and binomial concentration; m=5 yields the exact 2023 conjectured constant. [Candidate record](candidate-solutions.md#entry-five-row-shifted-strip-asymptotics-agent24). [Independent review A ACCEPT and all-order refinement](../problems/five-row-shifted-strip-asymptotics/im-results/second-order-and-all-orders-agent28.md): ratio has explicit n^−1 and n^−2 terms for every fixed m; A181199 relative correction 1+48/(5n)+5233/(100n²). Review B and scoped priority pending; no verified-count increment.
 
 - **All fixed-row shifted strips are D-finite (Agent 24, partial recurrence theorem).** [Explicit rational diagonal](../problems/five-row-shifted-strip-asymptotics/im-results/rational-diagonal-agent24.md) proves P-recursiveness for all widths, including A181199 formerly status O in Kauers–Koutschan's Table 1. Specific order-three operator remains conjectural. [Evidence](partial-results.md#entry-shifted-grid-rational-diagonal-agent24).
 
