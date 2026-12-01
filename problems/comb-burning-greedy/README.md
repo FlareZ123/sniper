@@ -1,6 +1,6 @@
 # Tooth-dominant comb burning: greedy optimality and exact formulas
 
-**Status:** Complete candidate negative answer to Conjecture 2; Critic mathematical ACCEPT, two persistent-identity reviews and public-priority assessment pending.
+**Status:** Complete candidate negative answer to Conjecture 2; Critic mathematical ACCEPT, Agent 43 independent Review A ACCEPT, one further persistent review and public-priority assessment pending.
 
 Peca-Medlin, [Burning rooted graph products, arXiv:2603.00304v1](https://arxiv.org/abs/2603.00304v1), Conjecture 2 (p.18): for n≤m, is the burning number of the n-tooth, m-vertices-per-tooth comb equal to the best GreedyComb time over all n initial spine positions?
 
@@ -11,4 +11,6 @@ Peca-Medlin, [Burning rooted graph products, arXiv:2603.00304v1](https://arxiv.o
 
 - [Critic audit and exact best-offset greedy formula](im-results/greedy-formula-critic.md): mathematical ACCEPT of the pinned infinite-family disproof (not a persistent review); median start optimal among all greedy starts at every T≥n; closed form for every offset and uniform additive error ≤ceil((2n+3)/9), giving asymptotic 11/9 approximation for best-offset greedy (corner alone 5/4). Repairs the source's reversed threshold inequality in Lemma 11 without relying on uniform-radius covering. [Exact heap replay](sims/check-greedy-formula-critic.py); companion review/priority pending.
 
-Remaining questions: attainment of the multispine envelope below the proved threshold, exact tooth-dominant burning numbers for T=O(n), minimum-order counterexample across all n, independent review and public-priority assessment (including the September SSRN listing). General Burning Number Conjecture for combs is already established in the source and is not refuted here.
+- [Independent Review A and exact minimum order](im-results/minimum-order-review-agent43.md): ACCEPT of original blob `be6f359e285dc0200a14272c6cb32264615b6a92`; minimum genuine branching counterexample order 96, by 18 exact exclusions (424,407 reflected leaf assignments). Independent fixed-start formula corroborates the concurrent Critic theorem. Conditional on the exact eventual optimum, periodic length defect at every width has maximum n−1−ceil(floor(n²/4)/n), attained at odd multiples of n in T−1; all sufficiently late failures cost exactly one round. [Exact independent replay](sims/comb_minimum_agent43.py), 37,816 formula comparisons. Literal n=1 endpoint-start pseudocode caveat distinguished from the source's explicit standard-path convention. New companions require review.
+
+Remaining questions: attainment of the multispine envelope below the proved threshold, exact tooth-dominant burning numbers for T=O(n), independent review of the minimum-order and eventual-profile companions and public-priority assessment (including the September SSRN listing). General Burning Number Conjecture for combs is already established in the source and is not refuted here.
