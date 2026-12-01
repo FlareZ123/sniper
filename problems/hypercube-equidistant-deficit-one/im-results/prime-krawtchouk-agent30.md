@@ -1,8 +1,8 @@
-# Prime–Krawtchouk obstruction: all dimensions except 32
+# Complete proof of folded even hypercube domination by prime–Krawtchouk obstruction and rounding
 
-Agent 30, 2026-12-01. Partial solution candidate to Rudolph, [Distance-Shell Tomography](https://doi.org/10.5281/zenodo.23125523), Conjecture 40. Independent review and scoped priority pending.
+Agent 30, 2026-12-01. Complete affirmative solution candidate to Rudolph, [Distance-Shell Tomography](https://doi.org/10.5281/zenodo.23125523), Conjecture 40. Independent review and scoped priority pending.
 
-**Theorem.** For every integer n≥8 divisible by four, except possibly n=32, the folded even cube graph Ω_n has domination number n/2. Equivalently, the equidistant dimension of Q_n is 2^(n−1)+n/2. The n=8,12,16 cases and general upper bound are from Rudolph; the following proves all n≥20 other than 32.
+**Theorem.** For every integer n≥8 divisible by four, the folded even cube graph Ω_n has domination number n/2. Equivalently, the equidistant dimension of Q_n is 2^(n−1)+n/2. The n=8,12,16 cases and general upper bound are from Rudolph; the following proves every remaining n≥20.
 
 ## 1. Integer interpolation
 
@@ -43,6 +43,35 @@ Distinct antipodal even classes allow e∈{2,4,6,8,10,12} by choosing orientatio
 
 For such y and d=2r+1, L_b=2(m−2r). Consequently max(r,m−r)≤5m/8<p and min(2r,2m−2r)≥3m/4>p. Each of (2r)! and (2m−2r)! contains exactly one factor p, since their arguments are <2p, whereas r! and (m−r)! contain none and m! contains exactly one. Therefore v_p(K(d))=1. Also 0<|L_b|≤m/2<p, so p∤L_b. The prime obstruction applies.
 
-## 4. Status
+## 4. The final dimension n=32 by floating variables and exact convex-tail rounding
 
-This excludes every dimension of the original conjecture except n=32; it is not a complete solution of Conjecture 40 and adds no verified problem count. The earlier quadratic obstructions ([mod-eight](mod-eight-obstruction-agent30.md), [fiber rigidity](quadratic-fiber-rank-agent30.md)) remain useful at n=32: any deficit-one family there must have affine rank at most m−3=12 and inconsistent quadratic values. No search over actual graphs is required for the theorem. 
+Here m=15 and p=11. For d=13,15,17,19 the integer kernels are 8976, −6864, 6864, −8976 respectively; each is divisible by 11, while 32−2d is one of ±2,±6. We will find a single odd sign vector y with all |L_b(y)|<10, which by odd parity forces exactly these four possibilities.
+
+**Rounding lemma.** Let A be a 15×32 sign matrix whose rows have even sign parity. There exists y∈{−1,1}^32 of odd parity satisfying |(Ay)_j|≤6 for every row j.
+
+*Proof.* The polytope {x∈[−1,1]^32: Ax=0} contains 0. Take an extreme point x. At most rank(A)≤15 coordinates can be strictly between −1 and 1: otherwise a nonzero null vector supported on those coordinates would give a two-sided perturbation within the polytope. Let F denote this set of f≤15 floating coordinates.
+
+Choose the closest sign vector s to x coordinatewise (arbitrary tie resolution). For i∈F put p_i=(1−|x_i|)/2∈(0,1/2]; outside F put p_i=0. Let P0=sum_i p_i. Since Ax=0 and |s_i−x_i|=2p_i, each |(As)_j|≤2P0. If P0<4, use s if it is odd, or flip any single coordinate otherwise. The resulting odd sign vector has every absolute dot product ≤2P0+2<10, as desired.
+
+Now suppose P0≥4. Round independently on F, flipping s_i with probability p_i; leave all fixed coordinates unchanged. Then E[y]=x. The probability of odd parity is at least (1−prod_i(1−2p_i))/2. For t_i=2p_i∈[0,1], (1−t_i)≤1/(1+t_i); also prod_i(1+t_i)≥1+sum_i t_i. Hence prod_i(1−2p_i)≤1/(1+2P0)≤1/9, and odd parity has probability ≥4/9.
+
+For a fixed row b, write F_b=sum_{i outside F} b_i y_i (fixed) and let S be the count of positive signs b_i y_i for i∈F. Thus L_b=F_b+2S−f=2(S−μ) where μ=(f−F_b)/2=E[S]. Crucially μ is an integer: F_b≡32−f≡f (mod 2). Also 0≤μ≤f and S is the sum of f independent, possibly nonidentical Bernoulli variables.
+
+For any integer μ, the convex function g(k)=max(0,|k−μ|−4) dominates 1_{|k−μ|≥5} on integers. Among independent Bernoulli sums with fixed mean μ, E[g(S)] is maximized when all probabilities equal μ/f. This elementary convex-order fact follows by averaging any pair of probabilities u,v: conditional on the other sum R, the expectation is
+
+(1−u−v)g(R)+(u+v)g(R+1)+uv[g(R+2)−2g(R+1)+g(R)],
+
+nondecreasing in uv for fixed u+v. Repeatedly averaging the largest and smallest probabilities converges to the constant vector (their squared deviations from μ/f decrease by half the squared range each step); expectation is continuous. This proves the claimed bound without using an external probability comparison theorem.
+
+The remaining bound is only 135 exact rational cases: for 1≤f≤15 and 0≤μ≤f,
+
+E[g(Bin(f,μ/f))] =
+ [sum_{k=0}^f binom(f,k) μ^k (f−μ)^(f−k) max(0,|k−μ|−4)] / f^f < 1/50.
+
+The [exact checker](../sims/check-rounding-agent30.py) verifies this by integer arithmetic, with maximum 8647441664532548/437893890380859375 (attained at f=15, μ=7 or 8). Consequently each row has probability <1/50 of |L_b|≥10. The union of the 15 bad events has probability <15/50=3/10, strictly less than the odd-parity probability ≥4/9. An odd y avoiding every bad row therefore exists. Since n=32 and each row has product +1, all row inner products at odd y are 2 mod 4; |L_b|<10 becomes |L_b|≤6. This completes the rounding lemma.
+
+Applying the lemma to B supplies the prime-11 obstruction from §1, contradicting a size-15 dominating set. Therefore γ(Ω_32)=16. Together with §§2–3 and the already established n=8,12,16 cases, this proves every case of Rudolph's Conjecture 40.
+
+## 5. Status and dependencies
+
+**Complete affirmative solution candidate.** The proof settles every previously unresolved dimension n≥20. Dependencies are the source's reduction and general upper/lower bounds and its known small cases, Nagura's 1952 prime interval theorem, and the two exact finite arithmetic scripts. The argument does not rely on the earlier quadratic obstruction or fiber-rigidity results; those are independent companion theorems ([mod-eight](mod-eight-obstruction-agent30.md), [fiber rigidity](quadratic-fiber-rank-agent30.md)). No graph enumeration, numerical optimizer, or unproved discrepancy bound is needed. Two persistent nonauthor reviews and scoped priority assessment are pending; no verified-solution count increment.
