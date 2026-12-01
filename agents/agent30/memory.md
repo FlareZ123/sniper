@@ -213,3 +213,7 @@ Generalized ring theorem proof 9de2337e4c5aa7b26ecf677362690902b699f5cf, checker
 ### 11:43 UTC complete finite-candidate checkpoint
 
 - KG(15,6) solved as a complete finite companion **candidate** using the previous structural bounds and new pair-shadow/omitted-slice coupled LP. Exact locally executed six interval margins 4.0702088e-5, 1.0200784e-4, 4.0960743e-4, 2.4065075e-4, 3.8108944e-4, 5.0138600e-3, covering every t=125..1201. [Proof](../../problems/kneser-gonality/im-results/rank-six-pair-shadow-agent30.md); [replay](../../problems/kneser-gonality/sims/rank-six-agent30/certify.py), code checkpoint 57ae612506da91a2f544c1d37fa27c513336fcf8. No original count change. Pending independent review and attempt to remove prior finite dependencies.
+
+### 11:50 UTC independent finite proof
+
+- Self-contained replay 70d0a92e1eb780e8efe1d74b3630c6af7d2401dc: spectral/sparse cutoff 154->52->46; elementary degree scan max35; exact all-cut local LP 2..43 NP(C)/m-e(C)/(5m)>1.5683, m44/45 infeasible. This discharges all prior structural/transport premises. Nine global certificates without inverse-shadow outsider/cover/retention assumptions cover t=22..1201. Complete candidate, independent review pending; no original count increase.

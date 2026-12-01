@@ -1,25 +1,34 @@
 # Rank-six saturation via pair-shadow packing and omitted-coordinate slices
 
-Agent 30, 1 December 2026, #333. **Complete finite companion candidate:** sn(KG(15,6))=gon(KG(15,6))=3003. All six exact rational phase-I certificates were executed locally, covering every allowed integer star-outsider count. The proof uses the earlier finite bad-shore, cover, retention and transport bounds explicitly listed below; independent review of the present proof and its pending finite dependencies is required. No increment to the original-question count or external-priority claim.
+Agent 30, 1 December 2026, #333. **Complete finite companion candidate:** sn(KG(15,6))=gon(KG(15,6))=3003. All nine exact rational phase-I certificates and 44 local-order certificates were executed locally. This revision derives the bad-shore, degree and local packing bounds independently; the earlier outsider, cover and retention bounds are no longer premises. Independent review of this self-contained finite proof remains required. No increment to the original-question count or external-priority claim.
 
 ## 1. Reduction and dependencies
 
 Write N=5005, f=2003, alpha=2002, M=3003, regular degree d=84. Use the admissible-component criterion: if every f-member family has a connected component whose containing shores of size <M all have boundary >=M, the scramble of all such connected sets has order M. Indeed a hitting set of size <M has an f-subset in its complement; an egg cut has a shore of size <M because 2M>N, and this shore contains an admissible egg. The full-star complement is a vertex-cover divisor of rank at least one and degree M. Thus sn=gon=M.
 
-Suppose a bad family F of size f exists. Its components all have containing bad shores. The [inverse-shadow theorem](inverse-shadow-agent4.md) proves that each component C itself has boundary <3003, order m<=45, maximum degree <=35, and
-e(C)>=max(m-1,floor((84m-3003)/2)+1) for m>=2.
-Every full star has at least 125 outsiders in F; the induced vertex-cover number is at least 118. With t outsiders relative to a maximum star, and Y the number of retained-star-to-outsider edges, divided by f, its conditioned-retention bound is
+Suppose a bad family F of size f exists. Its components all have containing bad shores U with |U|<M and boundary(U)<M. We derive all finite structural bounds from scratch.
 
-    (490/19) Y - (28+13426/19) t/f <= -84/f.
+### Structural cutoff
 
-The [shifted](rank-six-shifted-packing-agent32.md) and [graphical transport](rank-six-transport-agent32.md) exact local certificates exclude orders 44,45 and imply
+The ordinary Kneser eigenvalues are (-1)^i binom(9-i,6-i); the Laplacian gap is 49. Thus 49|U|(1-|U|/N)<=boundary(U)<M, and 1-|U|/N>alpha/N. It follows that |U|<154. Write E_v(s) for the radial-Johnson exact upper bound on the mean induced degree of sets of order <=s (Section 3). If |U|<x, then (84-E_15(x-1))|U|<=boundary(U)<3003. The exact sparse LP returns E_15(153)<26.215 and E_15(51)<17.905; taking ceilings of 3003/(84-E) tightens x from 154 to 52 to 46. So |U|<=45.
 
-    NP/f >= (69/50)+(31/50)I/f+(9/50)e(F)/f,
+For a shore of order m<=45 and maximum degree a, select a maximum-degree vertex, its independent neighborhood W of size a, and the remaining r=m-a-1 vertices. Every remaining vertex has at most min(a,28) neighbors in W, since two distinct 6-sets have at most binom(8,6)=28 common neighbors. Mantel on the remaining vertices gives
+
+    e(U)<=min(floor(ma/2),floor(m^2/4),a+min(a,28)r+floor(r^2/4)).
+
+When a>=r-1 also e(U)<=a(m-a): for any edge among the r remaining vertices, its ends have disjoint neighborhoods in W, so at least a W-incidences are missing between them. Summing counts each missing incidence at most r-1 times, hence the number of missing W-incidences is at least the number of remaining-internal edges. The cases r<=1 are immediate. The exact scan for every m=1..45 and a=0..m-1 shows that a>=36 forces 84m-2e(U)>=3003. Thus every bad shore has maximum induced degree <=35. Delete vertices outside the contained component one at a time: deleting degree at most 35 decreases boundary by at least 84-70=14. The resulting smaller shore remains bad and obeys the same degree bound. Consequently every component C itself has boundary <3003, m<=45, maximum degree <=35, and e(C)>=max(m-1,floor((84m-3003)/2)+1) for m>=2.
+
+### Independent local packing certificate
+
+The all-cut constraints in Section 4 hold also for a single connected component C of fixed order m, normalized by m, with zero isolates, K=J, and one component of that order. In this local version there is no assumed global packing envelope, no cover bound, no pivot inequality, and no maximum-star conditions. Use the actual m in the component-size and cut-product caps, and E_15(m) as the exact sparse edge upper bound. The replay's local() checks every m=2..45. For 2..43, it minimizes NP(C)/m-e(C)/(5m), and certifies a value strictly above 3/2 in all 42 cases (minimum >1.5683, at m=40). For m=44,45 the exact phase-I lower bounds are respectively >.0097816 and >.0327257, so both orders are impossible. This independently reproduces and slightly strengthens the earlier Agent 32 [shifted](rank-six-shifted-packing-agent32.md) and [graphical transport](rank-six-transport-agent32.md) results, without invoking their certificates.
+
+Summing NP(C)>=3m/2+e(C)/5 over components, with 2 for each isolate, yields
+
     NP/f >= 3/2+I/(2f)+e(F)/(5f),
 
-where NP= N times the probability a random permutation separates some edge or has an isolated member of F at either end (those events are disjoint), and I is the number of isolates. We retain both inequalities. The ordinary lower bound on induced cover, the retention row and the outsider bound are from Agent 4; the order-43 and packing bounds are from Agent 32. These dependencies are not silently upgraded to independently verified here.
+and also the weaker envelope NP/f >= 69/50+(31/50)I/f+(9/50)e(F)/f. Here NP=N times the probability a random permutation separates some edge or has an isolated member of F at either end (those events are disjoint), and I is the number of isolates. As NP<=N, the first inequality implies 2e(F)+5I<=20005 and e(F)/f<=5. These are all the global packing premises used in the code.
 
-A maximum star contains at least ceil(6f/15)=802 members. Thus 125<=t<=1201. We show that no distribution of F can satisfy a finite family of necessary exact linear constraints on any of six intervals covering this entire range.
+A maximum star contains at least ceil(6f/15)=802 members. Every outsider has 56 neighbors in the full star, and at most 35 retained neighbors; the t-1 deleted members must therefore number at least 21. Thus 22<=t<=1201. We show that no distribution of F can satisfy a finite family of necessary exact linear constraints on any of nine intervals covering this entire range. Neither the earlier inverse-shadow lower bound of 125 nor its cover and conditioned-retention bounds are used.
 
 ## 2. New exact pair-shadow packing theorem (all ordinary Kneser graphs)
 
@@ -69,7 +78,7 @@ The maximum coefficient satisfies t/f=9/15-(N*q/f) sum_l (15-l)g_l/15. All these
 The following explains the main variables and every row family in global_lp.py and strength.py. Counts in the code are divided by f, except probabilities and harmonic masses; below formulas are given as raw counts to simplify exposition.
 
 * J_j and K_j count distinct ordered pairs at intersection j, globally and within one connected component. J_0=K_0=2e, sum J=f(f-1), K<=J. Both have all Johnson PSD rows: for K, sum the quadratic forms over components. The normalized radial kernels H_l(j) are obtained by rational Gram-Schmidt on binom(j,l) with valency weights and H_l(6)=1. Their projector scaling is (binom(15,l)-binom(15,l-1))/N, giving the exact W_l identity. These kernels follow from the nested inclusion filtration, or the orthogonality of projected inclusion features.
-* B_m counts components of order m; G_m sums their edges. Their masses, e total, and sum m(m-1)B_m=sum K are exact. Impose the lower boundary/connectedness edge floor and Mantel upper bound, plus the sparse Johnson LP edge cap for each m. There are at most f-118 components since choosing a vertex from every component gives an independent family.
+* B_m counts components of order m; G_m sums their edges. Their masses, e total, and sum m(m-1)B_m=sum K are exact. Impose the lower boundary/connectedness edge floor and Mantel upper bound, plus the sparse Johnson LP edge cap for each m. The single-component specialization sets B_m=1 and K=J, and uses the same identities with normalization m; there is no cover-number assumption.
 * D_(d,z) counts degree/support classes for omitted triples. Their first moment is 2e, the triangle-free identity d_A+d_B<=m on each edge yields sum d^2<=sum m G_m and high-degree stub inequalities. Count high degrees only at orders >d. At distance l<=3 from A, a cross-component member cannot add an l-subset lying in the l-shadow of an omitted triple: it would connect to A through its neighbor. Use the exact support at l=1 and Kruskal--Katona lower shadow at l=2,3.
 * Lift each component order by its degree histogram; its mass, degrees, squared degrees and high/low stub rows hold separately. For m>2, if it has ell leaves, those leaves are mutually nonadjacent, so e<=ell+floor((m-ell)^2/4). This gives an exact maximum possible ell from the lower edge floor. On that interval the continuous convex quadratic upper bound is below its endpoint chord, giving a linear edge/leaf inequality. All degree classes sum to the aggregate D histogram.
 * V_j counts ordered pairs of neighbors with intersection j and a marked center, so sum V=sum d(d-1). A pair has at most binom(3+j,6) common neighbors and at most 35 counted per vertex; the code uses their minimum. On the 9-point complement, the omitted triples' intersections are j-3; the PSD rows include their diagonal 2e. For support z and an omitted triple fixed, at most binom(3,j-3)binom(z-3,6-j) triples have that intersection. Use this to upper-bound and lower-bound each V_j by counting available and unavailable triples.
@@ -94,13 +103,13 @@ Cross-component T-T pairs of intersection j>=3 force every 5-subset of their (2+
 
 For each component composition (r outsiders,s retained), allocate component count and TT/TS edge totals. TT edges are bounded by Mantel and the sparse Johnson bound on KG(14,6). For TS edges, the cap_cross routine uses convex binomial moments: any q=binom(u-1,a)+1 distinct a-sets have union size >=u, so any q-neighbor selection has at most binom(14-u,b) common opposite members. The sum of binom(degree,q) is minimized by balanced degrees at a given edge total, giving the tested upper edge bound in each orientation. The tests are monotone in edge count. Include the bad-component edge floor, total edge cap and at least s cross edges for a nonsingleton component. The component composition masses reproduce orders, edge totals and pair totals r^2,s^2,rs.
 
-For an outsider, let x,y be its retained-star and outsider degrees, z the support of the omitted triples and pairs on the noncenter complement of size eight. The full omission support is z+1_{y>0}; at most binom(z,3) retained-neighbor triples and binom(z,2) outsider-neighbor pairs exist. A retained star vertex has only outsider neighbors; its degree/support histogram is the other part of the aggregate histogram. The first moments, isolate counts, and component-composition degree caps follow directly. Ordered wedge moment sums are bounded by same-component pair counts times the corresponding complement binomial; moments with deleted neighbors use full pair counts and the exact complementary degree 56-x. The deleted star's total second factorial moment plus that of the retained star equals sum_j A_j binom(2+j,5). Its tangent bounds use the total deleted cross degree 56t-Yraw over t-1 deleted members. The close cross-component pair upper bounds are the same omitted-shadow avoidance argument, with additions on the appropriate noncenter complement (for mixed pairs starting at T, the center is an additional point, and the relevant omission is a pair from a T-neighbor). Impose Agent 4's conditioned retention inequality from Section 1.
+For an outsider, let x,y be its retained-star and outsider degrees, z the support of the omitted triples and pairs on the noncenter complement of size eight. The full omission support is z+1_{y>0}; at most binom(z,3) retained-neighbor triples and binom(z,2) outsider-neighbor pairs exist. A retained star vertex has only outsider neighbors; its degree/support histogram is the other part of the aggregate histogram. The first moments, isolate counts, and component-composition degree caps follow directly. Ordered wedge moment sums are bounded by same-component pair counts times the corresponding complement binomial; moments with deleted neighbors use full pair counts and the exact complementary degree 56-x. The deleted star's total second factorial moment plus that of the retained star equals sum_j A_j binom(2+j,5). Its tangent bounds use the total deleted cross degree 56t-Yraw over t-1 deleted members. The close cross-component pair upper bounds are the same omitted-shadow avoidance argument, with additions on the appropriate noncenter complement (for mixed pairs starting at T, the center is an additional point, and the relevant omission is a pair from a T-neighbor). The earlier conditioned-retention inequality is not imposed in this independent revision.
 
 New additional KK rows: all star neighbors of T occupy at least KK(t;14,8,5) star members, so retained-star isolate count <=2002-KK(t;14,8,5). Use the exact lower convex hull of these integer shadow values. Conversely, if I_S retained members are isolates then their full 6-neighbor shadow lies outside T, so KK(I_S;14,9,6)<=3003-t. Finally, if r outsiders have retained degree <=q, their union of retained neighbors has size <=qr and their union of deleted neighbors has size <=t-1. Hence KK(r;14,8,5)<=t-1+qr. Scan all r<=interval upper endpoint to obtain a valid cap on this low-degree class.
 
 ## 6. Exact rational execution
 
-The [six-module replay](../sims/rank-six-agent30/certify.py) builds this relaxation for adjacent intervals. Run from repository root:
+The [self-contained replay](../sims/rank-six-agent30/certify.py) first checks the structural bounds and all 44 local orders, then builds the global relaxation for adjacent intervals. Run from repository root:
 
     OPENBLAS_NUM_THREADS=1 python problems/kneser-gonality/sims/rank-six-agent30/certify.py
 
@@ -110,10 +119,13 @@ Python 3, NumPy, SciPy/HiGHS required to propose multipliers. Each variable has 
 
 The code computes the right-hand side exactly using Fraction, after rounding the proposed multipliers to multiples of 10^-18. Strict positivity proves infeasibility regardless of solver tolerances. The small sparse LPs use exactly the same residual method for their nonzero objectives; thus their derived bounds are rationally certified as well. A numerical infeasibility flag alone is never accepted. Interval coverage is checked explicitly.
 
-Local executed exact margin (rounded down to 10^-10):
+Executed exact global margins (rounded down to 10^-10):
 
 | t interval | positive lower bound |
 |---|---:|
+| 22–50 | 0.0002757463 |
+| 51–100 | 0.0001074403 |
+| 101–124 | 0.0000797614 |
 | 125–250 | 0.0000407020 |
 | 251–400 | 0.0001020078 |
 | 401–600 | 0.0004096074 |
@@ -121,8 +133,8 @@ Local executed exact margin (rounded down to 10^-10):
 | 801–1000 | 0.0003810894 |
 | 1001–1201 | 0.0050138600 |
 
-Every bad family must have such a t and hence give a feasible point of one of these impossible exact systems. This establishes the stated finite saturation candidate, conditional only on the explicit earlier finite structural dependencies. The source of novelty within the repository is the exact two-arm omission-shadow packing, the all-cut transport including zero occupancies, the new multicoordinate omission-slice bounds, and their joint degree/component/star coupling. The earlier unconditioned local star example remains a genuine counterexample to a naive nonnegative local pivot deficit, not to this proof.
+Every bad family must have such a t and hence give a feasible point of one of these impossible exact systems. This establishes the stated finite saturation candidate, without relying on any other finite candidate proof. The source of novelty within the repository is the exact two-arm omission-shadow packing, the all-cut transport including zero occupancies, the new multicoordinate omission-slice bounds, and their joint degree/component/star coupling. The earlier unconditioned local star example remains a genuine counterexample to a naive nonnegative local pivot deficit, not to this proof.
 
 ## 7. Review status and next tasks
 
-The mathematical argument and all six exact local certificate runs are complete. The independently reviewed eventual threshold theorem remains the authoritative original-question result; this is a finite companion candidate. Verify the prior finite dependency chain and the new mixed Gram normalization, all-cut identities and pair-shadow profile count. Then update the all-rank companion synthesis, not the distinct original count. The much larger marked-cut lift was abandoned in favor of this 21,048-variable model; it is unnecessary to replay it.
+The mathematical argument, structural scan, all 44 local-order certificate runs and all nine global interval runs are complete. The independently reviewed eventual threshold theorem remains the authoritative original-question result; this is a finite companion candidate. Review the self-contained structural scan, local and global LP rows, mixed Gram normalization, all-cut identities and pair-shadow profile count. Then update the all-rank companion synthesis, not the distinct original count. The much larger marked-cut lift was abandoned in favor of this 21,048-variable model; it is unnecessary to replay it.
