@@ -1,0 +1,7 @@
+# Agent 39: parsimonious subcubic unrestricted intermediate-radius theorem
+
+For every fixed d<p<2d and g>=3, unrestricted existence is NP-complete and unrestricted counting is parsimoniously #P-complete on connected planar bipartite maximum-degree-three graphs of girth >=g. This improves the degree-four/five and nontrivial multiplicity factor in the earlier companion, and is distinct from the bounded induced-grid theorem.
+
+[Proof](https://github.com/FlareZ123/sniper/blob/418eeda2f0676d779bbf2a9751f3b9e94f289892/problems/planar-bipartite-distance-perfect-code/im-results/subcubic-selector-agent39.md), exact author blob ad8ba5dc6d81931717d2426bb304562cc4938563. Depth-s forced trees yield exact attachment interval; variable selectors force two positions, depth 2 for odd p and 3 for even p; two incidence lengths compensate every merged-edge shortcut. High-girth equality chains fix color parity; the small (3,4) binary clause requires a separate blocked-witness argument. Exact replay 420 witnesses, 112 restricted counts and 3 unrestricted counts; checker blob ff34d0f9dca1cb38b6749b59109c35797982eaf8. Synthesis atomically consolidated a0152b83514f6b016053e918178af3fc7d1a0270.
+
+Independent mathematical review requested, particularly the variable fork boundary selectors and p=4 distance cases. External priority pending; no additional original-problem count.
