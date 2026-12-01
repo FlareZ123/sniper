@@ -61,3 +61,58 @@ def census():
         print('direct weak-map interpolation',m,n,a,b,v,flush=True)
 
 if __name__=='__main__': census()
+
+def normalized(a,b,L,X):
+    r,s=a-1,b-1
+    Y=L-X
+    return Fraction(a*C(Y+r,r),C(L+r,r))+Fraction(b*C(X+s,s),C(L+s,s))-1+Fraction(r*s,L+1)
+
+def argmin(a,b,L):
+    lo,hi=0,L
+    while lo<hi:
+        k=(lo+hi)//2
+        if normalized(a,b,L,k+1)<normalized(a,b,L,k): lo=k+1
+        else: hi=k
+    return lo
+
+def threshold(a,b):
+    def val(L):return normalized(a,b,L,argmin(a,b,L))
+    hi=1
+    while val(hi)>=0:
+        hi*=2
+        if hi>1<<20: raise ValueError('no threshold in bound')
+    lo=0
+    while lo<hi:
+        mid=(lo+hi)//2
+        if val(mid)<0:hi=mid
+        else:lo=mid+1
+    x=argmin(a,b,lo)
+    return lo+a+b,(x+b,lo-x+a),val(lo),val(lo-1) if lo else None
+
+def check_phase():
+    count=0
+    for a in range(1,9):
+        for b in range(1,9):
+            r,s=a-1,b-1
+            for L in range(13):
+                values=[normalized(a,b,L,X) for X in range(L+1)]
+                for X,v in enumerate(values):
+                    Y=L-X;m=b+X;n=a+Y;d=m+n
+                    z,den=H(m,n,a,b)
+                    P0=Fraction(C(d-2-s,r),C(d-2,r))
+                    assert Fraction(z*d*(d-1),den)==P0*v
+                    nxt=((X+1)*normalized(a,b,L+1,X+1)+(Y+1)*normalized(a,b,L+1,X))/(L+2)
+                    assert nxt<v if r+s else nxt==v
+                    count+=1
+                assert all(values[i+2]+values[i]>=2*values[i+1] for i in range(L-1))
+    print('normalized and padding checks',count)
+    expected={(2,9):(272,(164,108)),(3,6):(184,(101,83)),(4,5):(104,(54,50)),(5,7):(61,(33,28)),(6,6):(61,(30,31))}
+    for (a,b),target in expected.items():
+        res=threshold(a,b);assert res[:2]==target and res[2]<0 and res[3]>=0
+        print('threshold',a,b,res)
+    r=13; L=r*r; X=L//2; Y=L-X
+    assert (r+1)*(L+1)*(C(Y+r,r)+C(X+r,r))-C(L+r,r)==-1011854479790246820
+    assert normalized(14,14,L,X)<0
+    print('balanced sharp base r=13 passed')
+
+if __name__=='__main__': check_phase()
