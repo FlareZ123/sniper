@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 52
+# Unrestricted optional-letter NFA exact minima through 87
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le52), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all twenty-five previously uncertified values are given by a(n)=11n-116 for 27 through 43, a(44)=369, and a(n)=13n-203 for 45 through 52. This is a purely mathematical proof, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le87), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 61 previously uncertified values n=27,...,87 are exact, with the piecewise-linear formulas in Section 4. This is a purely mathematical proof, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -42,7 +42,7 @@ At each depth, previously chosen prefix cylinders are disjoint; this exact inequ
 
 Splitting a leaf of profile (a,c) adds weight (a+1)(c+2)-1. These weights strictly increase on both child edges of the infinite binary tree, so the n smallest weights form an ancestor-closed internal-node set and achieve the minimum possible total. Thus T(n) is the sum of the n smallest weights, with each (a+1)(c+2)-1 repeated binom(a+c,a) times.
 
-## 4. Deletion induction: all n through 52
+## 4. Deletion induction and prefix-code augmentation: all n through 87
 
 Let Delta(n)=T(n)-T(n-1) be the nth smallest weight, with T(0)=0. Given a valid normalized NFA, deleting label i and identifying cuts i-1 and i yields a valid NFA for n-1 labels: project all retained transitions to the order-preserving merged cuts, and every word omitting i retains an accepting path. No new non-increasing word is possible. Its transition count is at most the old count minus |E_i| (additional coincidences can only help).
 
@@ -100,6 +100,55 @@ Write the rectangle as B_(j+1) x A_(j+1). Its outgoing duplicate gives j-1,j in 
 
 This contradiction establishes a(n)=T(n) when Delta(n)=13. There are eight weights equal to 13 (profiles (0,12) and (1,5), with multiplicities 1 and 6, and (6,0), multiplicity 1), so a(n)=369+13(n-44)=13n-203 for 45<=n<=52. The 25 previously uncertified minima, from 27 through 52, are thus all exact.
 
+### 4.3. Prefix-code augmentation for the eleven- and thirteen-edge obstructions
+
+The one-sided alternative transversals can be combined simultaneously across labels. This removes the need to examine individual deletion collisions at Delta=14 or 15.
+
+Suppose every label is either rectangular or is one of the following genuine local obstructions:
+
+* Type I: m=11, (a,b,u,v)=(2,1,2,2), residual matching of size 3.
+* Type II: m=13, (a,b,u,v)=(2,1,3,2), residual matching of size 4.
+
+Here a,b,u,v retain the meanings of Section 1. By (1), every genuine obstruction of at most 13 edges is of one of these types: the minimum profile gives product 12 and lower bound 11; increasing u to 3 gives product 15 and lower bound 13; every other increase has lower bound at least 14. Equality in (1) holds for each listed type, so the residual graph is the stated matching. In particular row 0 has exactly three destinations (one singleton destination j plus two others); these will form A_j. For rectangular labels let A_j be its destination set, and C_j its source set with 0 removed. For both obstruction types, fix all matching rows r_1,...,r_(u+1), which lie below j and outside {0,j-1}. Every member of F_j avoiding {0,j-1} meets at least two of these rows, by the residual matching argument in Section 1. Therefore {0,j-1} together with any u of the u+1 matching rows hits all of F_j.
+
+For each obstruction j use the following u+1 skew pairs, with the u virtual pairs listed first and the real pair last:
+* Real pair: A_j unchanged, C={j-1,r_1,...,r_u}.
+* For each h=1,...,u, virtual pair: A=A_j union {r_h}; C={j-1} union all matching rows except r_h.
+
+In every pair the sets are disjoint. Within a label, every earlier virtual A contains r_h in every other pair's C, including the real pair. Between labels i<j, the original A_i is the set of destinations reachable from the singleton word i. Its restriction to cuts <j belongs to F_j. Every new C_j together with 0 hits F_j (for a rectangular j its sources necessarily hit every reachable prefix). Since 0 is not in A_i, A_i intersects C_j, hence so does any augmented A_i. Thus the enlarged family of all real and virtual pairs satisfies exactly the ordered skew condition of Section 3, even though a virtual A can contain a cut below its own label. The padded Bollobas argument supplies a binary prefix-free code with all these profiles simultaneously.
+
+Write (x,y)=(|A|,|C|) for these codeword profiles, and let d be either 14 or 15. Give each real codeword reward 6[d-x(y+1)]. Give each Type I virtual word reward 3, and each Type II virtual word reward 4. Type I real profile (3,3) costs 12, whereas the actual label costs 11; its two virtual rewards sum to 6, exactly compensating. Type II real profile (3,4) costs 15, whereas the actual label costs 13; its three virtual rewards sum to 12, again exactly compensating. Consequently the sum of rewards for the enlarged code equals 6(d*n-m), where m is the actual NFA transition count.
+
+We now show that the extra virtual rewards do not increase the maximum possible reward of a prefix-free code. Let M_d(x,y) be the maximum ordinary reward in the subtree of any word of profile (x,y), where ordinary leaves have x>=1 and reward 6[d-x(y+1)], and one may use the empty code. The exact recurrence is
+
+    M_d(x,y) = max(0, L_d(x,y), M_d(x+1,y)+M_d(x,y+1)),
+    L_d(x,y) = 6[d-x(y+1)] if x>=1, and 0 if x=0.
+
+Only finitely many profiles can have positive ordinary reward (except the zero-only path, where splitting eventually gives no positive descendant); this makes the recurrence finite. The augmented reward function M'_d uses the same recurrence, with leaf rewards additionally allowed to be 3 at (4,3) and 4 at (4,4), the Type I and Type II virtual profiles. Everywhere else the permitted leaf rewards are unchanged. Any ancestor of either virtual profile is either in the region dominated coordinatewise by one of (4,2), (3,3), (2,4), or is one of (4,3), (3,4), (4,4). At the latter three profiles M'_d=4 for both d=14 and 15: the ordinary reward is nonpositive, the virtual (4,4) offers 4, its children have zero reward, and the other children of (4,3) and (3,4) have zero reward. At (4,2), (3,3), and (2,4), the following exact comparisons absorb the possible increases:
+
+| d | profile | ordinary leaf reward | augmented split reward |
+|---:|:---:|---:|---:|
+|14|(4,2)|12|4|
+|14|(3,3)|12|8|
+|14|(2,4)|24|16|
+|15|(4,2)|18|4|
+|15|(3,3)|18|8|
+|15|(2,4)|30|22|
+
+For the last column, the unchanged sibling (2,5) has reward 6(d-12), and (5,2) has zero. These evaluations follow directly from the recurrence: descendant costs increase; when the ordinary internal expansion weight (x+1)(y+2)-1 is at least d, splitting a leaf of positive reward cannot improve it (if both child rewards are positive their sum differs from the parent reward by 6[d-(x+1)(y+2)+1], and if at most one is positive its reward cannot exceed the parent). All further expansion weights increase. Thus the augmented recurrence equals the ordinary one on the three boundary profiles, and hence at all ancestors above them, in particular M'_d(0,0)=M_d(0,0).
+
+For completeness, M_d(0,0)=6*sum_{w<d}(d-w), with w the multiset of internal expansion weights of Section 3. Indeed any ordinary prefix code can add the all-zero dummy and suppress unary vertices, decreasing its actual leaf costs without changing the number of real leaves. A full binary tree with n real leaves and one zero-only dummy has reward 6(d*n-cost)=6*sum_internal(d-w); this is maximized by including every node of weight <d and no node of weight >d. Such nodes form an ancestor-closed set, and the full tree exists. Conversely its actual codewords give the maximum. If Delta(n)=d, this maximum is exactly 6[d*n-T(n)]. The enlarged code therefore proves
+
+    6(d*n-m) <= M'_d(0,0) = M_d(0,0) = 6(d*n-T(n)),
+    hence m>=T(n).
+
+Finally use (2). For Delta(n)=14, every interior label of a putative counterexample has at most 12 edges. Rectify all locally non-increasing labels, leaving only Type I. For Delta(n)=15 the same procedure leaves at most Types I and II, since interior labels have at most 13 edges. Both contradict the augmented-code bound just proved. By induction the conjectured minimum is exact through the last weight <=15, namely n=87. Explicitly:
+
+* a(53..68)=14n-255 (16 weights of 14),
+* a(69..87)=15n-323 (19 weights of 15).
+
+Together with the earlier ranges this establishes all 61 previously uncertified values n=27,...,87. No SAT census is required; the augmented capacity check is the six-entry exact table above.
+
 No SAT solver or heuristic assumption is involved. The previous formally checked LRAT lower certificates through 26 and Agent 19's rational proofs through 20 are compatible independent routes.
 
 ## 5. Additional exact structural class
@@ -110,4 +159,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(53)=14, so the strengthened induction stops at 52. Any first counterexample at n=53 can be reduced to rectangular labels and nonrectifiable 11-edge labels with the precise singleton and matching structure of Section 2 and D_j<=2. Exploiting this additional case is the next proof obligation. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(88)=16, so the augmented induction currently stops at 87. Any first counterexample at n=88 has interior label costs at most 14 after deletion and possible additional obstruction profiles. Extending the one-sided augmented-code lemma to these profiles is the next proof obligation. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
