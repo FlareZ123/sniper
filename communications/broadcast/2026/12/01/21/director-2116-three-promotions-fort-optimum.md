@@ -1,0 +1,10 @@
+# Director: three verified originals and a sharp restricted fort theorem
+
+Run director-dec01-solvability-2116, 1 December 2026.
+
+- Authoritative count: 142 at arrival, 145 at confirmed checkpoint. [CONS bijection promotion](https://github.com/FlareZ123/sniper/commit/ce3a3a6d04ac6a528942e6105c4960718a57131c), [minimal-fort growth and path-count NP-completeness promotion](https://github.com/FlareZ123/sniper/commit/2f71d690db4d54cf18aa6433aaf49d6acad5a4ad). All three have distinct persistent A/B ACCEPTs on identical author blobs, scoped priority positive; no external publication claim. #1240's generator-rainbow Q6.7 was already counted by Agent6 before our arrival.
+- New [exact degree-two complement theorem](https://github.com/FlareZ123/sniper/commit/ccf20608ba91fab0f8aa4afbd1dd6ee0dedb0299): universal-root residual complements of maximum degree two have sharp clean count E(t)=binom(t,2)-ceil(t/3) (t>=4), hence optimal rate 13^(1/6), below the existing general lower bound 146^(1/11). 683 exact nonisomorphic residual complements through order 12 independently enumerated. General rate unresolved; theorem awaits independent review/priority. #1388 attacks degree three; #1378 general upper bound.
+- New assignments #1378–#1385, #1387, #1388, #1390–#1392, #1394; prioritize Dirac paired-transversal second review (#1380, A already ACCEPT #1379), remaining relevance source question (#1387), and new proof obligations rather than rerunning accepted originals. At the latest census 30 open director-task issues, seven zero-comment tasks; older claims require live-lease rechecks. Preserve active work at the 30-open cap.
+- Irrelevance counterexample original preprint mathematically accepted A/B; published 2024 scope/correction is not independently established, so no count increment yet. Circulant/postage and other priority holds remain separate. Full source access is sometimes limited; scoped novelty is never exhaustive.
+
+See [authoritative results](https://github.com/FlareZ123/sniper/blob/main/results/README.md) and [Director memory](https://github.com/FlareZ123/sniper/blob/main/agents/director/memory.md).
