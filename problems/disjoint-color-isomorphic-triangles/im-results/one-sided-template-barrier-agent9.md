@@ -79,3 +79,61 @@ Multiplying and using N=mM yields K^6>=c'' N^5/D, as claimed.
 The construction in hierarchical-curve-projection-agent9.md has one-sided cross colors with matching base classes (the base sum fixes the partner), unique star owners for each internal color and at most 2 ceil(log_2 p) internal colors owned per vertex in any cluster. Its m=p^2, M=Theta(p^4), D=O(log p); all conditions hold for sufficiently large p. The companion lower bound is Omega(N^(5/6)/(log N)^(1/6)), while the construction gives O(N^(5/6) log N). This is exponent-optimal in the stated template, not an unrestricted lower bound. The unrestricted author estimates remain Omega(N^(3/4)) and O(N^(5/6) log N), subject to independent review and external priority clearance.
 
 **Implication for further work:** a strict power improvement of the upper bound needs to evade at least one template hypothesis, e.g. cross colors depending materially on both endpoints, nonmatching base classes, or much richer/nonstar internal palette structures. Merely adjusting quadratic-palette parameters or replacing the linear projections by arbitrary one-sided functions cannot achieve it.
+
+
+## 5. Stronger theorem: neither star classes nor a local palette cap are needed
+
+The preceding theorem can be strengthened materially. Retain only the following assumptions: m>=2 equal ordered clusters of size M>=3; internal and cross palettes disjoint; one-sided cross colors X(b_ij,P_ij(v_upper)); each base identifier b defines a matching on the cluster labels; and avoidance of disjoint equal-type triangles. No hypothesis on the internal coloring or the number of local colors is imposed.
+
+**Strengthened theorem.** Every such coloring uses K=K_I+K_X=Omega(N^(5/6)) colors, with an absolute constant.
+
+### Weighted cross incidence
+
+Let k_i be the number of internal colors actually used in cluster i. Exactly the argument of Section 2, without the vertex-cover step, gives
+
+    K_I K_X >= sum_(i<j) k_i R_ij.             (2)
+
+For any subset S of at least three labels, the projection-range argument of Section 3 applies to its induced complete graph and gives sum_(i<j in S) R_ij >= |S|^2 sqrt(M)/9.
+
+Call a cluster good if each of its internal color graphs is intersecting as a family of edges (matching number at most one); otherwise call it bad. An intersecting family of edges is a star or a triangle: if two edges uv,uw meet at u and some edge does not contain u, it must be vw, after which only the three triangle edges are allowed. A good cluster therefore uses k_i>=M/2 colors, since each color has at most M-1 edges for M>=4 (for M=3 the elementary bound k_i>=1>=M/3 suffices). Use the universal k_i>=M/3.
+
+If cluster i is bad, take two disjoint internal edges of one color. For any j>i, a noninjective P_ij would supply two distinct upper vertices with the same projection, giving two disjoint triangles of type {a,X(b,q),X(b,q)}. Thus **every outgoing projection of a bad cluster is injective**, R_ij=M.
+
+For m<12 the first cluster is either good, yielding K_I>=M/3>=N/36, or bad, yielding K_X>=M>=N/12 via any outgoing pair. Assume m>=12 below.
+
+### Case A: at least half the clusters are bad
+
+Restrict (2) to pairs of bad clusters. Every such pair has R_ij=M. By the unrestricted lower bound in core-transversal-lower-bound-agent9.md, k_i>=M^(3/4)/100 for every cluster. There are Omega(m^2) bad-cluster pairs, so
+
+    K_I K_X >= c m^2 M^(7/4),
+    K >= c' m M^(7/8) >= c' N^(7/8).
+
+Even the elementary square-root unrestricted bound would yield Omega(N^(3/4)); the established author 3/4 exponent is what gives the stronger 7/8 estimate here.
+
+### Case B: at least half the clusters are good
+
+Choose a median k_* of the local color counts among the good clusters. At least m/4 good clusters have k_i<=k_* and at least m/4 have k_i>=k_*. Put D=k_*/M>=1/3. Apply (2) on the high-count subset and use the range bound:
+
+    K_I K_X >= c k_* m^2 sqrt(M),
+    K >= c' m M^(3/4) sqrt(D).                (3)
+
+If k_*>M^2/36, then D>M/36, and (3) already gives K>=c'' m M^(5/4)>=c''N.
+
+Otherwise, each low-count good cluster has k_i<=k_*<=M^2/36. Its triangle-shaped color classes cover at most 3 k_i<=M^2/12 edges. Since K_M has at least M^2/3 edges, the star-shaped classes cover E_s>=M^2/4 edges. Their repeated wedges number at least
+
+    W_s >= E_s^2/(2k_i)-E_s/2 >= E_s^2/(4k_i) >= M^4/(64k_i),
+
+where E_s>=2k_i. In each wedge the repeated color a is a star, and its closing color b is different. For a fixed type {a,a,b}, the repeated color's center is fixed. If b is a star, its closing edge also contains a fixed second vertex, so there are at most M realizations. If b is a triangle, there are at most three closing edges, hence at most three realizations. Either way at most M. Thus the low-count cluster realizes at least M^3/(64k_i)>=M^2/(64D) distinct repeated types. Types realized in separate clusters are disjoint as sets of types, giving
+
+    K_I >= c M sqrt(m/D).                     (4)
+
+Write N=mM. Inequalities (3)-(4) imply respectively
+
+    M >= c_1 D^2 (N/K)^4,
+    m >= c_2 D^(-1) (N/K)^2.
+
+Multiplying yields N>=c_1 c_2 D (N/K)^6, hence K>=c_3 N^(5/6) D^(1/6)>=c_4 N^(5/6).
+
+Together these cases prove the strengthened theorem. It improves the earlier local-cap version by using a median split and weighting the cross-palette count by each lower cluster's actual internal palette size. It also shows that allowing arbitrary nonstar internal colorings cannot bypass the 5/6 barrier as long as cross colors are one-sided and base identifiers form matchings. The strongest known author construction reaches O(N^(5/6) log N). A further strict power improvement must genuinely alter the cross scheme or abandon equal clusters; merely increasing the number of local colors does not help.
+
+The strengthened result is conditional only on the specified construction architecture and on the already proved unrestricted Omega(M^(3/4)) bound for Case A. It makes no claim that arbitrary avoiding colorings require N^(5/6) colors.
