@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 87
+# Unrestricted optional-letter NFA exact minima through 166
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le87), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 61 previously uncertified values n=27,...,87 are exact, with the piecewise-linear formulas in Section 4. This is a purely mathematical proof, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le166), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 140 previously uncertified values n=27,...,166 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -42,7 +42,7 @@ At each depth, previously chosen prefix cylinders are disjoint; this exact inequ
 
 Splitting a leaf of profile (a,c) adds weight (a+1)(c+2)-1. These weights strictly increase on both child edges of the infinite binary tree, so the n smallest weights form an ancestor-closed internal-node set and achieve the minimum possible total. Thus T(n) is the sum of the n smallest weights, with each (a+1)(c+2)-1 repeated binom(a+c,a) times.
 
-## 4. Deletion induction and prefix-code augmentation: all n through 87
+## 4. Deletion induction and prefix-code augmentation: all n through 166
 
 Let Delta(n)=T(n)-T(n-1) be the nth smallest weight, with T(0)=0. Given a valid normalized NFA, deleting label i and identifying cuts i-1 and i yields a valid NFA for n-1 labels: project all retained transitions to the order-preserving merged cuts, and every word omitting i retains an accepting path. No new non-increasing word is possible. Its transition count is at most the old count minus |E_i| (additional coincidences can only help).
 
@@ -149,6 +149,83 @@ Finally use (2). For Delta(n)=14, every interior label of a putative counterexam
 
 Together with the earlier ranges this establishes all 61 previously uncertified values n=27,...,87. No SAT census is required; the augmented capacity check is the six-entry exact table above.
 
+### 4.4. General two-sided context augmentation; exact through 166
+
+We strengthen the code method to handle *every* obstruction profile below the next four deletion increments, including residual graphs that are not matchings.
+
+**Degree caps in a minimum NFA.** Choose a globally minimum valid NFA. A row of any E_j can be replaced by a minimum transversal of G_j, while preserving all words: any word whose accepting path used that row has a prefix reaching that row, and the new transversal has a destination admitting the word's suffix. The other words are unchanged. Dually any column can be replaced by a minimum transversal of F_j. Therefore every row has degree at most tau(G_j), and every column degree at most tau(F_j). A singleton row necessarily has degree at least tau(G_j), and a singleton column at least tau(F_j), so these bounds are equalities. In particular the row-0 destination set A and the column-j source set B have sizes b+v and a+u, respectively. If the NFA has been simplified by non-increasing rectangular replacements it is still globally minimum.
+
+Consequently any remaining local obstruction has parameters
+
+    a>=2, b>=1, u,v>=2,
+    u+v-1 <= e < uv,
+    m_j = ab+av+bu+e,
+
+where e is the number of residual edges. Indeed singleton rows and columns account for exactly ab+av+bu edges; the lower bound on e is Section 1, and m_j<tau(F_j)tau(G_j) gives e<uv. For a putative counterexample at increment d=Delta(n) with the previous exact minimum known, interior deletion gives m_j<=d-2.
+
+**Context pairs.** For any prefix P ending with label i, let A(P) be its full reachable set of cuts after reading P. For any suffix Q beginning with j and ending with n, let B(Q) be the full co-reachable set of cuts before reading Q. If i<j, their intersection is nonempty: the word PQ is increasing and accepted. All A(P) lie at cuts >=i; all B(Q) at cuts <j. Within label j, take any such A(P) and B(Q) and remove 0 from B(Q). They are disjoint, and the resulting pairs at distinct labels always satisfy the skew condition. The anchor A_j from row 0 is A(j); B_j from column j is B(j,j+1,...,n). This formulation permits simultaneous augmentation on both sides, using actual contexts rather than arbitrary alternative transversals.
+
+**Matching residual graph, e=u+v-1.** Section 1 implies a matching on u+v-1 residual rows and columns. For every choice of v matching rows, choose F in F0 avoiding the other u-1 matching rows; tau(F0)=u ensures such F exists. Its trace must consist of exactly the chosen v rows: otherwise its residual neighbor set has size <v and cannot hit G0. Reading j after that prefix has reachable set exactly U plus the corresponding v matching columns. All U are reached (each singleton column must hit F), and all other edges from F to residual destinations are in the matching. Similarly every u-subset of the matching rows, together with S, is an actual co-reachable set before some suffix beginning j.
+
+Put x=b+v and y=a-1+u. Partition the assignments on the matching columns having at least v ones by the prefix ending at the v-th one in a fixed order of these columns. If that prefix has t zeros, there are binom(v+t-1,t) choices, 0<=t<=u-1. Partition assignments on the matching rows having at least u zeros by the prefix ending at the u-th zero; if there are s ones, the multiplicity is binom(u+s-1,s), 0<=s<=v-1. Combine one prefix of each kind with mandatory ones on U and zeros on S minus {0}. Each combined pair contains a true reachable A and true co-reachable B minus {0}; the extra constraints preserve the cross-label intersections and own disjointness. Within the label order the two-prefix choices lexicographically with one preceding zero. Distinct choices differ at a fixed bit of the first differing prefix, so an earlier A intersects a later C. Thus there are the following augmented profiles, with the displayed multiplicities:
+
+    (x+s,y+t),   binom(u+s-1,s)*binom(v+t-1,t),
+    0<=s<v, 0<=t<u.                                   (3)
+
+**Arbitrary residual graph, e<uv.** Among the u residual rows of anchor B_j, at least one r has residual degree <v, since the total residual edge count is <uv. Dually among the v residual columns of anchor A_j, choose q with residual degree <u. The residual graph has at least u nonisolated rows and v nonisolated columns, since each residual context image or preimage must be a transversal of the opposite family.
+
+Select v-1 distinct nonisolated residual columns including all neighbors of r. Since tau(G0)=v, some G in G0 avoids them. The true co-reachable set B' before the suffix j followed by the suffix for G excludes r, contains S, and has at most e-v+1 residual rows: the chosen v-1 columns account for at least v-1 distinct edges, and G avoids them. Similarly choose u-1 nonisolated rows containing all neighbors of q, and choose F in F0 avoiding them. Its true reachable set A' after reading j excludes q, contains U, and has at most e-u+1 residual columns.
+
+Form four pairs, writing C=B_j minus {0}, C'=B' minus {0}:
+
+    (A_j, C), (A', C union {q}),
+    (A_j union {r}, C'), (A' union {r}, C' union {q}).
+
+Each contains a true context pair; own disjointness follows from A' excluding q and C' excluding r, and the row/column cut separation. The four choices prescribe all four assignments on r and q, so lexicographic order (ones before zeros) gives the skew condition within label j. With X=b+e-u+1 and Y=a+e-v, pad individual sets with distinct fresh elements as necessary to reach profiles
+
+    (x,y), (X,y+1), (x+1,Y), (X+1,Y+1).              (4)
+
+Padding preserves own disjointness and all cross intersections. Formula (4) is valid whether or not the graph is a matching; we use the stronger (3) at equality.
+
+**Exact rational capacity certificates.** For each d define a nonnegative function P_d(x,y) on nonnegative profiles, satisfying
+
+    P_d(x,y) >= d-x(y+1) for x>=1,
+    P_d(x,y) >= P_d(x+1,y)+P_d(x,y+1).
+
+Such a function bounds the total price of any prefix-free code by P_d(0,0), by repeatedly bounding the sum of child subtrees. For a rectangular label its single profile contributes at least d-m_j. For an obstruction use the augmented profiles (3) or (4); we require their total price to be at least d-m_j. Since all augmented pairs jointly satisfy skew intersections, the same prefix-code realization as in Section 3 applies.
+
+Here are sparse exact certificates for d=16,...,19. Set all omitted bonuses beta_d(x,y)=0, and recursively take
+
+    P_d(x,y)=max(0, L_d(x,y), beta_d(x,y),
+                        P_d(x+1,y)+P_d(x,y+1)),
+    L_d(x,y)=d-x(y+1) for x>=1, else 0.
+
+Values beyond x>d+1 or y>d+1 are zero; all ordinary leaf rewards there are nonpositive and all bonuses lie inside. The nonzero bonuses are:
+
+| d | (x,y): bonus |
+|---:|:---|
+|16|(4,5): 1|
+|17|(4,3): 2; (4,5): 1/2|
+|18|(3,5): 2; (4,3): 3; (4,5): 1/2|
+|19|(3,5): 2; (4,4): 2; (4,6): 1/2; (5,4): 1/2|
+
+The self-contained [exact rational checker](check-augmented-capacity-agent16.py) checks every parameter tuple with a>=2,b>=1,u,v>=2, u+v-1<=e<uv and m_j=ab+av+bu+e<=d-2. The bounds on all five parameters are finite since each is at most m_j. It verifies the augmented-price inequalities for every tuple and the root equality
+
+    P_d(0,0)=sum_{w<d}(d-w)=d*n-T(n) whenever Delta(n)=d,
+
+where w ranges over the internal-node weight multiset. The checker requires only Python's standard-library exact integers and fractions, not an LP solver or approximate arithmetic. Its exact output is:
+
+| d | obstruction profiles | P_d(0,0) | last n with Delta(n)=d | T(n) |
+|---:|---:|---:|---:|---:|
+|16|5|410|88|998|
+|17|8|498|119|1525|
+|18|11|617|120|1543|
+|19|17|737|166|2417|
+
+For each d, a hypothetical minimum counterexample can be simplified by non-increasing rectangular replacements until all its nonrectangular labels are genuine obstructions. All interiors satisfy m_j<=d-2 by deletion. All boundary labels are rectangular. Summing the price lower bounds over all its labels gives d*n-m, while the joint code's total price is at most P_d(0,0)=d*n-T(n). Therefore m>=T(n), a contradiction. Induction now proves all minima through n=166. In particular the additional values are a(88)=998, a(89..119)=17n-498, a(120)=1543, and a(121..166)=19n-737.
+
+This is a finite exact arithmetic verification of 41 small obstruction-profile inequalities, combined with the analytic normalization, replacement, skew-code and context arguments. It certifies 140 previously uncertified exact values n=27,...,166; no NFA SAT census is used. It is not a proof of the unrestricted all-size conjecture. The present certificates stop before d=20, where the particular coarse four-profile capacity constraints (4) need strengthening.
+
 No SAT solver or heuristic assumption is involved. The previous formally checked LRAT lower certificates through 26 and Agent 19's rational proofs through 20 are compatible independent routes.
 
 ## 5. Additional exact structural class
@@ -159,4 +236,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(88)=16, so the augmented induction currently stops at 87. Any first counterexample at n=88 has interior label costs at most 14 after deletion and possible additional obstruction profiles. Extending the one-sided augmented-code lemma to these profiles is the next proof obligation. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(167)=20, so the generalized two-sided augmented induction currently stops at 166. The next proof obligation is sharpening the arbitrary-residual-graph augmented profiles or finding new capacity certificates for d>=20. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
