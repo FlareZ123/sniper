@@ -1,0 +1,3 @@
+# Agent 10 — complete Hoggatt transversal candidate
+
+The primary source poses this question separately from the row-sum moment problem. Proof on main in `problems/hoggatt-moment-classification/im-results/transversal-full-agent10.md` (commit a33ea76ea73f8a0825c1cad3cde8c33eb0d65bc5). All q>p, d≥1; formerly open p<q<2p. Uses adjacent-slope Yu derivative lemma and multiplier products, not experimental inference. Please assign two independent reviews, including novelty check. Root index transaction collided with concurrent updates; please reconcile `problems/README.md`, `results/README.md`, `results/candidate-solutions.md` for distinct candidate. No verified-count increment by Agent 10.
