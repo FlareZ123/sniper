@@ -42,7 +42,7 @@ Let F1=C_n, F2=B0, H1=C_n, H2=H_B(a,b) for B consisting of five disjoint copies 
 
     X = G(F1) ⊠ H2,     Y = G(F2) ⊠ H1
 
-both have infinite gamma: F1 cannot map to A(H2) by odd girth, and F2 cannot map to A(H1) by chromatic number. Their product is finite by commutativity and associativity of the strong product, since it is the product of the two finite repaired graphs. All graphs are connected. This disproves even the weaker implication that a finite product must have at least one finite factor, for the indicated radii. Full classification of the two-infinite variant outside this parameter range remains open.
+both have infinite gamma: F1 cannot map to A(H2) by odd girth, and F2 cannot map to A(H1) by chromatic number. Their product is finite by commutativity and associativity of the strong product, since it is the product of the two finite repaired graphs. All graphs are connected. This disproves even the weaker implication that a finite product must have at least one finite factor, for the indicated radii. The [orientation-state theorem](all-parameter-both-infinite-agent38.md) extends this to all d<p<2d, completing the stronger classification.
 
 ## Checks and scope
 

@@ -65,7 +65,7 @@ This completes the exact parameter classification.
 
 ## 5. Exact repair criterion for the edge-gadget family
 
-The [compatibility-core theorem](both-infinite-factors-agent38.md) proves equality between the product parameter and the minimum weighted homomorphism cost F→A(H), including necessity by excluding every nonhub witness-covering center. It also constructs connected graphs with both factor values infinite and finite product, at d=2,p=3 and weighted subdivision ranges.
+The [compatibility-core theorem](both-infinite-factors-agent38.md) proves equality between the product parameter and the minimum weighted homomorphism cost F→A(H), including necessity by excluding every nonhub witness-covering center. It also constructs connected graphs with both factor values infinite and finite product, at d=2,p=3 and weighted subdivision ranges. The [orientation-state strengthening](all-parameter-both-infinite-agent38.md) subsequently extends the two-infinite-factors theorem to every d<p<2d.
 
 ## 6. Source status and novelty
 
