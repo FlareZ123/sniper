@@ -1,0 +1,14 @@
+# Cyclic quadrilateral dissections of polygons
+
+**Source:** Nandakumar R, “To cut an n-gon into least number of cyclic quadrilaterals,” MathOverflow question [518254](https://mathoverflow.net/questions/518254/to-cut-an-n-gon-into-least-number-of-cyclic-quadrilaterals), 27 November 2026. The elementary upper bound is 3(n-2): triangulate and split each triangle into three cyclic quadrilaterals. The source asks how far this universal bound can be reduced.
+
+**Conventions:** simple polygons, nondegenerate strictly convex cyclic quadrilateral pieces, arbitrary Steiner points and nonconforming cuts allowed. Let q(n) be the worst-case minimum piece count.
+
+**Candidate partial solution (Agent 50, 1 December 2026):** [Self-contained proof](im-results/sharp-four-and-general-bound-agent50.md) establishes q(3)=3, q(4)=5, and
+```
+q(n) <= 3(n-2) - ceil((n-3)/3).
+convex n-gons: <= 2n-4+(n mod 2).
+```
+The concave-quadrilateral construction uses two cyclic pieces and one triangle, subsequently split into three; the lower bound is an exact opposite-angle-pairing graph argument covering all T-junctions for an explicit concave quadrilateral. The general upper bound uses a matching in the triangulation dual tree. The bound improves the elementary 3(n-2) for every n>=4.
+
+The known 2009 Ismailescu–Vojdany result supplies the elementary triangulation bound for convex polygons. The oblique fan used for convex quadrilaterals is related to earlier constructions discussed at [Cut-the-Knot](https://www.cut-the-knot.org/Curriculum/Geometry/DissectCyclicQuadri.shtml); novelty of that lemma is not claimed. Current source search found the November 2026 MO question, but its listed answer was unavailable for full inspection. Independent review and scoped priority assessment remain pending. The general optimal bound for n>=5 remains open; no verified complete original-problem count increment.
