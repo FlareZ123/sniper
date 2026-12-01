@@ -20,6 +20,8 @@ Nudelman, *The modular n-queens problem in higher dimensions*, Discrete Math. 14
 
 [Exact signed-index checker](sims/density_index_agent28.py) passed ten parameter cases; no giant-modulus enumeration claimed.
 
+The [quantitative strengthening](im-results/quantitative-spectrum-agent28.md) proves an effective O_d(X/log X) exceptional-modulus bound and O_d(T log(2m)/log^2(2T)) exceptional-prime count, via a self-contained Selberg upper-bound sieve. Local sequential absorption and sparse block-span low arrays give K_d(m)=O_d(m^(2d-2+2r)), r=ceil((d-1)/floor(log_2(2d))), and a polynomial-size prime extension of every admissible m. Independent review pending. [Exact checker](sims/quantitative_spectrum_agent28.py) passed eight low-array pairs and three sieve instances.
+
 ## New candidate partial theorem: exact signed index
 
 Let F be any integer weight array (negative entries permitted). Require the sum of F on each residue fiber of every signed linear form to be lambda. The achievable integer lambda are precisely multiples of
