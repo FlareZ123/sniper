@@ -16,6 +16,8 @@ The core is admissibly labelable **unless possibly every group is C, both length
 
 Proof below uses no computational lemma. The unrestricted 7/3 bound is not asserted. The exact least planar girth remains open, current candidate interval 9--16; no verified complete-solution count changes.
 
+**Follow-up:** the [density-free companion](short-group-density-free-agent20.md) closes the exceptional common-attachment case and adds larger matching-covered groups. The proof below remains the historical first quantitative extension.
+
 ## 2. Independent reconstruction of the pinned 16/7 proof
 
 Write a bit 1 on an edge when its endpoints have the same vertex label. Each cubic vertex must have exactly one incident 1 and every other vertex at most one. After suppressing paths with internal degree-two vertices, each vertex of the cubic multigraph chooses exactly one incident port. On a length-L thread a bit word has no adjacent ones, and L minus the number of ones modulo 2 equals the XOR of endpoint labels. The first and last bits specify the endpoint selections. Exhausting words for L<=4 gives the following exact relations, with 00 etc. referring to ordered selection bits.
