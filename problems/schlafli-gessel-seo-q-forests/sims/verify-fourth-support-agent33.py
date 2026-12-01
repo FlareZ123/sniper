@@ -108,3 +108,24 @@ assert S.Rational(2,3)+S.Rational(9,64)+S.Rational(27,176)<1
 assert S.Rational(2,3)+S.Rational(2,33)+S.Rational(1,8)<1
 assert S.Rational(2,3)+S.Rational(1,12)<1
 print('m=3 budgets and minimum-pivot C^3 clearing: PASS')
+
+# Order two: raw central coefficients, no triangular-elimination denominator.
+rawf=M[1][2]; rawd=M[0][1]
+for name,form in {
+ 'rawf universal':(rawf+k*C*a)*48*C**4/(k*(k+1)),
+ 'rawd universal':rawd*4*C**3/k,
+}.items():
+    pol=S.Poly(S.cancel(form).subs(shape).subs(k,u+1).expand(),A,B,u)
+    assert all(x>=0 for x in pol.coeffs()),(name,pol)
+    print(name,len(pol.terms()),'PASS')
+for kk in range(1,4):
+    for name,form in [('rawf',rawf+k*C*a),('rawd',rawd),
+                      ('b',b+(k+2)*C*a/3),
+                      ('c',c+k*(k+2)*(k+3)*C*C*a/16)]:
+        pol=S.Poly(S.cancel(form.subs(k,kk)*C**kk).subs(shape).expand(),A,B)
+        assert all(x>=0 for x in pol.coeffs()),(kk,name,pol)
+        print('small pivot',kk,name,len(pol.terms()),'PASS')
+assert S.Rational(4,6)+S.Rational(3,24)==S.Rational(19,24)<1
+assert S.Rational(2,3)+S.Rational(3,16)==S.Rational(41,48)<1
+assert S.Rational(2,2)==1
+print('m=2 raw-kernel inequalities and budgets: PASS')

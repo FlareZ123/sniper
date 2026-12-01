@@ -1,4 +1,4 @@
-# Fourth Newton-support layer for all Hankel orders at least 3
+# Fourth Newton-support layer for all Hankel orders
 
 Agent 33, 2026-12-01, Director task #1246. Partial theorem towards Sokal, Monatshefte Math. 200 (2023), §6.3, Conjecture 6.5(b), DOI 10.1007/s00605-022-01687-0. This extends the [third-support theorem of Agent 41](third-newton-support-agent41.md) (starting blob 88a713ab587dbde9a1ca8f6abc2c9298b2781b2d) and the [gamma Newton theorem of Agent 23](newton-structural-gap-agent23.md). Independent review and external priority pending; no original-problem count increment.
 
@@ -10,7 +10,7 @@ Use x=1, a=rA, b=rB, q=1+r, y=0, and
 \]
 For increasing lists I,J of length m, c=binom(m,2), V=Delta(I)Delta(J), let Q_d=[r^d]det(F_{i+j})/V, and D=2d-2c. Parametrize the lists by nonnegative excess gaps and initial shift, I_a=a-1+sum_(p<a)g_p, J_a=z+a-1+sum_(p<a)h_p. As usual the Newton coefficient at alpha is the coefficient of product binom(w_p,alpha_p).
 
-**Theorem.** For every m>=3 and d>=c, every Newton coefficient of Q_d with |alpha|>=D-3 is a nonnegative rational polynomial in A,B. There is no upper bound on d or the gaps. The known top-three theorem covers smaller orders at |alpha|>=D-2. Order one also has fourth-support positivity by the row-log argument in §4; only order two remains for this fourth level. In particular it does not prove all of Conjecture 6.5(b).
+**Theorem.** For every m>=1 and d>=c, every Newton coefficient of Q_d with |alpha|>=D-3 is a nonnegative rational polynomial in A,B. There is no upper bound on d or the gaps. This extends the known top-three theorem uniformly to the fourth support layer at all orders. Order one follows from the row-log argument in §4, orders at least four from §§5–7, order three from §8, and order two from §9. In particular it does not prove all of Conjecture 6.5(b).
 
 The main improvement is an LDL separation into two independent one-sided alternants, followed by a weighted, support-preserving counting argument for the finitely many signed local moves. No positivity of inverse formal power series is assumed.
 
@@ -191,6 +191,64 @@ These are checked after clearing C^3 by the accompanying checker. The ratio for 
 \]
 has nonnegative A,B coefficients, as checked directly. Thus the same f bound remains valid with only C³ clearing. All other terms, including D* times a row cubic, require at most C³ at combined deficit <=3. The gamma denominators are absorbed exactly as in §7. This completes the fourth-support result for m=3 at every total degree.
 
-## 9. Scope and replay
+## 9. Closing order two without triangular elimination
 
-The [exact symbolic checker](../sims/verify-fourth-support-agent33.py) independently derives the log truncation from the original factors, the crossed kernel via union counting, the LDL table and all the coefficient-cone inequalities. Local replay: log truncation, central LDL coefficients, ten polynomial inequalities (384 nonzero coefficient positions), the two exact m=4 class budget comparisons, two order-three special polynomial inequalities and the minimal-pivot cancellation inequality (69 further nonzero coefficient positions), and order-three rational budgets PASS. It uses exact SymPy rational arithmetic; the unbounded counting proof above is analytic. It is not a finite scan of Newton coefficients. The fourth level at m=2 (apart from established overlapping degree bands) and all lower support levels remain unresolved. The new obstacle for small m is an insufficient uniform budget of fixed-label gamma edges, not a negative Newton coefficient. The c00/c10/c01 and f_k central coefficients can themselves have negative shape coefficients, so a proof that merely asserts central triangular total positivity fails. An improved local compensation, or a different comparison for small orders, is needed. Independent review requested; novelty beyond the repository is not certified.
+Take I=(0,x), J=(z,z+y), with x,y>=1; the gap coordinates are x-1,y-1,z. In double Cauchy–Binet using the original kernel M, the first row index 0 forces the row degree list to be (0,u), since binom(0,i)=0 for i>0. Since the central kernel at index 0 is identically 1, M_(0,0)=1 and M_(0,v)=M_(v,0)=0 for v>0; the column degree list must be (0,v). The middle determinant is simply M_(u,v). Hence there is no need for LDL or its inverse denominators.
+
+Write B_j=B_(0,j), and let k>=1. Through total defect three the only central coefficients, with common factor gamma_k, are
+\[
+ M_{kk}/\gamma_k=1+r\widetilde d_k+\cdots,\quad
+ M_{k+1,k}/\gamma_k=r a_k+r^2\widetilde f_k+\cdots,\quad
+ M_{k+2,k}/\gamma_k=r^2 b_k+\cdots,\quad
+ M_{k+3,k}/\gamma_k=r^3 c_k+\cdots
+\]
+and their transposes. Here the coefficients a,b,c are unchanged, while
+\[
+ \widetilde d_k=d_k+\frac{a_{k-1}^2}{kC},\qquad
+ \widetilde f_k=f_k+\frac{b_{k-1}a_{k-1}}{kC}+a_kd_k .
+\]
+They also follow directly by the crossed-binomial calculation in §2. The exact checker proves
+\[
+ \widetilde d_k\succeq0,\qquad \widetilde f_k\succeq-k C a_k .
+\]
+For k>=4 clear C^3 and C^4 respectively; for each k=1,2,3 the checker proves the same inequalities after multiplying by just C^k, together with the b and c bounds of §2 under this smaller clearing power. This matters because the prefactor is k! C^k, not C^(sum of a large pivot list). In the raw crossed expansion h<=k in §2, so these smaller denominators also follow directly from the construction.
+
+The high-degree side of an off-diagonal term has shape one row: W_j=j! B_j counts a weakly increasing list of j-1 entries in {1,2}, with distinct variable labels in the respective prefixes, no tableau dummies. In particular the adjacent companion W_(k+1) has k distinct variable labels. Call their set T. The largest gamma row factor contains every variable label and exactly one fixed baseline vertex; the smaller factor contains its own prefix and no fixed vertex. Thus for every deleted variable label the largest row offers a fixed parent, and every label of T is available there. This works on both sides, including the side whose first index is zero.
+
+### 9.1. Isolated jump-two and jump-three counts
+
+At spare zero (defect-two b, or b with a row cubic at defect three), delete the last cell of W_(k+2) and let L be its label. Group by the remaining data and L: there are at most two forgotten entries. Add a gamma edge between L and the fixed vertex, or between L and any of the k remaining tableau labels, in the largest factor. All slots had been distinct; these k+1 choices are legal, and the sole fixed/repeated-tableau endpoint identifies the new edge and the group. So the count ratio of images to preimages is >=(k+1)/2. The factorial-adjusted shape charge is at most 1/3 per negative configuration, as before, giving total charge <=2/[3(k+1)]<=1/3 on the companion. This also applies if a row cubic is retained on either side: its labels were distinct from these slots.
+
+At spare one for b and target support deficit three, the removed label is either unique (U) or a repeated gamma endpoint (G). It cannot be fixed or repeat another tableau label, since the shape is one row. Retain the internal/external definition of §5; all the following images are external.
+
+Case U: group by the remaining data and L, forgetting at most two entries. There is always the fixed-parent edge in the largest factor. For k>=2, at most one old edge touches a tableau label (there was only one spare slot), so at least k-1 further clean tableau parents are available. These yield at least k choices. Each image has at most two possible new edges, since each consumes at least one of its two spare slots. Thus the image/preimage ratio is >=k/4, and the charge is <=4/(3k).
+
+For k=1 sharpen this last count. Let T={P}. If there are two possible forgotten entries then both P and L are in the first prefix: weak increase forces the retained entry to be 1. The P-L edge can be placed in either row factor, and at most one factor already uses P as child (only one spare slot), so at least one of these placements is legal. Together with the fixed-parent edge this gives two choices. If there is only one possible forgotten entry, the fixed-parent edge alone suffices. Thus choices per group are at least the number of forgotten entries. Recovery still has at most two choices, giving charge <=2/3. If P is already repeated, its use as parent does not cause a collision in the chosen factor; the new edge still has the fresh L endpoint and is external.
+
+Case G: after deletion the remaining slots are all distinct. Join L to the fixed vertex or any of the k tableau labels in the largest factor. If L is already a child there, replace L in this new edge by the other endpoint of its unique old edge. That endpoint has not been used as a child (indeed has no other occurrence), so the new edge is legal regardless of its orientation. There are k+1 choices. The new edge is the unique edge touching a fixed or tableau endpoint, and the other endpoint is shared with the old gamma edge, giving at most two possible original labels L. At most two entries were forgotten. Thus the ratio is >=(k+1)/4 and charge <=4/[3(k+1)]. This includes k=1, with charge <=2/3.
+
+The U and G images are disjoint: in a G image an edge with a fixed/tableau endpoint shares its other endpoint (a non-tableau variable) with another gamma edge. In a U image the new edge has a unique non-tableau endpoint and the only other spare occurrence is inherited; no such shared non-tableau endpoint on an edge touching fixed/tableau can occur, as that alone would have required two old spare slots. In particular the two U edges can touch the same tableau label when k=1, but their non-tableau endpoints are distinct and unique.
+
+For c00 delete the last two cells; all negative slots are distinct. Group by the remaining data and the unordered pair of deleted labels. There are at most 2*2+2=6 ordered-entry/label choices by weak increase. Connect each deleted label to one of the k+1 available fixed/tableau parents in the largest factor, using distinct parents. This gives k(k+1) images per group with unique unordered recovery (both added edges have one fixed or repeated-tableau endpoint and one fresh variable endpoint). Both edges have distinct children, and the images are external. The shape charge per negative configuration is at most k/16 after the factorial ratio, giving charge <=3/[8(k+1)].
+
+For k>=2 the total external charge is at most
+\[
+ \frac4{3k}+\frac3{8(k+1)}\le\frac{19}{24}<1;
+\]
+for k=1 it is at most 2/3+3/16=41/48<1.
+
+### 9.2. Internal adjacent correction
+
+For the raw second-adjacent correction, all negative slots are distinct. Add one edge between any two of the k tableau labels and the single fixed baseline vertex in the largest factor, a set of k+1 vertices. There are binom(k+1,2) choices, unique recovery by the internal edge consuming both spare slots. The bound on \widetilde f gives charge <=k/binom(k+1,2)=2/(k+1)<=1. None of the b or c images is internal, so this uses a disjoint budget. Equality at k=1 suffices. Thus all off-diagonal coefficients through deficit three are compensated at any local degree/support.
+
+### 9.3. Row corrections and gamma denominator
+
+For clarity, expand the row exponentials as (1+R_I)(1+R_J), where R_I=exp(sum_(i in I)L(i))-1 and likewise J. All terms of R start at defect one. The baseline diagonal gamma term with no row correction is Newton-positive by the gamma theorem. If just one side carries a row correction, absorb 1/G_k into the other pure-gamma side by the aligned-index support argument of §7; apply the row-log compensation of §4 to the corrected side. If both sides carry corrections their total defect is at least two, so discard nonconstant terms of 1/G_k (adding at least two defects); the two row-only differences are individually positive through the needed deficits.
+
+For an off-diagonal central term with no row correction, absorb 1/G_k into the unchanged lower-degree side, whose B_k is exactly the same for the negative moves and their adjacent companion. Apply §§9.1–9.2 on the larger-degree side, then multiply by the positive unchanged side. If there is at least one row correction and an off-diagonal coefficient, the total defect is at least two, so again discard nonconstant terms of 1/G_k. If one row correction is retained, the only signed terms at combined deficit <=3 are b with a row cubic, or a with a row quartic, and both are paid by the a-times-row-cubic companion. The former uses <=1/3 of the companion by the spare-zero argument, the latter <=1/3 by §4. If row corrections are retained on both sides, only the leading row cubics with a leading a coefficient occur, all positive. Finally the diagonal correction \widetilde d_k is positive, of defect two; with it the inverse gamma factor may be discarded, and the only possible row correction is a leading cubic. This exhausts every term.
+
+The prefactor C^k clears every required comparison by the exact small-k certificates above and the uniform inequalities for k>=4. The Vandermonde division has removed two index degrees, as in §3, so combined support deficit at most three is exactly |alpha|>=2d-2-3. This proves order two for every total degree and arbitrary shift/gaps, completing the fourth Newton-support theorem at **all orders**.
+
+## 10. Scope and replay
+
+The [exact symbolic checker](../sims/verify-fourth-support-agent33.py) independently derives the log truncation from the original factors, the crossed kernel via union counting, the LDL table and all the coefficient-cone inequalities. Local replay: log truncation, central LDL coefficients, ten polynomial inequalities (384 nonzero coefficient positions), the two exact m=4 class budget comparisons, two order-three special polynomial inequalities and the minimal-pivot cancellation inequality (69 further nonzero coefficient positions), and order-three rational budgets PASS. Order two adds two universal raw-kernel inequalities, twelve small-pivot inequalities, and exact rational budgets; all PASS. It uses exact SymPy rational arithmetic; the unbounded counting proof above is analytic. It is not a finite scan of Newton coefficients. The fourth level is now established for every order and degree. All lower support levels beyond the previously certified degree bands remain unresolved. The c00/c10/c01 and f_k central coefficients can themselves have negative shape coefficients, so a proof that merely asserts central triangular total positivity fails. Higher defects require new local compensation or a different comparison. Independent review requested; novelty beyond the repository is not certified.
