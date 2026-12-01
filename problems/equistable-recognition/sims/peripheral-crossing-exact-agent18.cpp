@@ -36,7 +36,14 @@ bool anchor(Partial&p,M S,bool comp,bool&change){auto &Y=comp?p.n:p.y;auto &Z=co
 for(M q=t&(t-1);q;q&=q-1){int v=bit(q);if(Z[u]>>v&1)continue;if(S&Y[u]&Y[v])continue;M cand=S&~(Z[u]|Z[v]);if(!cand){if(!p.force(u,v,comp,change))return false;}else if((Y[u]>>v&1)&&pc(cand)==1){int w=bit(cand);if(!p.force(u,w,!comp,change)||!p.force(v,w,!comp,change))return false;}}}return true;}
 bool paths(Partial&p,bool comp,bool&change){auto &Y=comp?p.n:p.y;auto &Z=comp?p.y:p.n;for(int b=0;b<N;++b)for(int c=b+1;c<N;++c){if(Z[b]>>c&1)continue;bool mid=Y[b]>>c&1;M A=Y[b]&Z[c],D=Y[c]&Z[b];M W=Y[b]&Y[c],possible=ALL&~(Z[b]|Z[c]|(1u<<b)|(1u<<c));for(M t=A;t;t&=t-1){int a=bit(t);for(M q=D&~Y[a];q;q&=q-1){int d=bit(q);bool ends=Z[a]>>d&1;if(!mid&&!ends)continue;if(W&Z[a]&Z[d])continue;M cand=possible&~(Y[a]|Y[d]|(1u<<a)|(1u<<d));if(!cand){if(!mid){if(!p.force(b,c,comp,change))return false;}else if(!ends){if(!p.force(a,d,!comp,change))return false;}else return false;}else if(mid&&ends&&pc(cand)==1){int w=bit(cand);if(!p.force(w,b,!comp,change)||!p.force(w,c,!comp,change)||!p.force(w,a,comp,change)||!p.force(w,d,comp,change))return false;}}}}return true;}
 void finish(const Partial&p){++st.complete;G g{p.y};auto h=g.comp();auto C=maximal(g),S=maximal(h);auto GC=goodsets(h,C),GS=goodsets(g,S);if(!cover(g,GS)||!cover(h,GC))return;++st.biweak;bool fulltri=GC.size()==C.size()&&GS.size()==S.size();st.full+=fulltri;for(M c:GC)for(M s:GS)if(!(c&s)&&pc(c|s)>=N-4){++st.shortcut;return;}if(!normalrec(C,S,0)){cerr<<"NONNORMAL ";for(M x:p.y)cerr<<x<<",";cerr<<endl;fail=true;return;}++st.normal;if(fulltri){if(!weakrec(g,GC,GS,{})){cerr<<"FULL NOT WCIS ";for(M x:p.y)cerr<<x<<",";cerr<<endl;fail=true;return;}++st.wcis;}}
-void solve(Partial p,M C,M S,M D,M T){++st.nodes;bool change=true;while(change){change=false;if(!anchor(p,S,false,change)||!anchor(p,C,true,change)||!anchor(p,T,false,change)||!anchor(p,D,true,change)||!paths(p,false,change)||!paths(p,true,change)){++st.prune;return;}}
+// At a disjoint good pair every clique row has >=3 neighbors and every
+// stable column has >=3 nonneighbors, including in an unfinished profile.
+bool degs(Partial&p,M C,M S,bool&change){
+ for(M a=C;a;a&=a-1){int u=bit(a);M poss=S&~p.n[u];if(pc(poss)<3)return false;if(pc(poss)==3)for(M b=poss;b;b&=b-1)if(!p.force(u,bit(b),true,change))return false;}
+ for(M b=S;b;b&=b-1){int v=bit(b);M poss=C&~p.y[v];if(pc(poss)<3)return false;if(pc(poss)==3)for(M a=poss;a;a&=a-1)if(!p.force(v,bit(a),false,change))return false;}
+ return true;
+}
+void solve(Partial p,M C,M S,M D,M T){++st.nodes;bool change=true;while(change){change=false;if((N==19&&pc(C|S)==14&&(!degs(p,C,S,change)||!degs(p,D,T,change)))||!anchor(p,S,false,change)||!anchor(p,C,true,change)||!anchor(p,T,false,change)||!anchor(p,D,true,change)||!paths(p,false,change)||!paths(p,true,change)){++st.prune;return;}}
 int u=-1,v=-1,best=-1;for(int i=0;i<N;++i)for(M q=p.unknown(i)&~full(i+1);q;q&=q-1){int j=bit(q);int k=2*N-pc(p.unknown(i))-pc(p.unknown(j));if(k>best)best=k,u=i,v=j;}if(u<0){finish(p);return;}for(int w=0;w<2&&!fail;++w){Partial z=p;assert(z.put(u,v,w));solve(z,C,S,D,T);}}
 void make_base(Partial&p,const Profile&pr){for(int i=0;i<pr.c+pr.s;++i)for(int j=i+1;j<pr.c+pr.s;++j){bool x=j<pr.c||(i<pr.c&&(pr.col[j-pr.c]>>i&1));assert(p.put(i,j,x));}}
 // First assign the distinguished adjacent overlap row s and column c.
@@ -66,8 +73,21 @@ M permute(M x,const vector<int>&p){M z=0;for(;x;x&=x-1)z|=1u<<p[bit(x)];return z
 int main(int argc,char**argv){
 for(int s=6;s<=N-11;++s)for(auto v:bases(6,s)){profiles.push_back({6,s,v});if(s>6){vector<M>w;for(int i=0;i<6;++i)w.push_back(transpose_col(v,i));sort(w.begin(),w.end());profiles.push_back({s,6,w});}}
 if(N==19)for(auto v:bases(7,7))profiles.push_back({7,7,v});
-int first=argc>1?atoi(argv[1]):0,last=argc>2?atoi(argv[2]):profiles.size();assert(first>=0&&first<=last&&last<=(int)profiles.size());for(int pi=first;pi<last&&!fail;++pi){auto &pr=profiles[pi];int c=pr.c,s=pr.s,cs=c+s;M C=full(c),S=full(cs)^C;Partial base;make_base(base,pr);auto aa=aut(pr);set<tuple<Arr,Arr,M,M>>seen;for(int u=0;u<c&&!fail;++u)for(int v=c;v<cs&&!fail;++v)if(base.val(u,v)==1){M A=base.y[v]&C&~(1u<<u),B=base.n[u]&S;for(M a=A;;a=(a-1)&A){for(M b=B;;b=(b-1)&B){bool canonical=true;for(auto&p:aa){auto x=make_tuple(p[u],p[v],permute(a,p),permute(b,p));if(x<make_tuple(u,v,a,b)){canonical=false;break;}}if(canonical)for(auto&q:profiles){if(q.c+q.s>cs)continue;int x=q.c-1-pc(a),y=q.s-1-pc(b);if(x<3||y<2||x+y>N-cs)continue;vector<int>dr=vec(a),tr=vec(b);dr.push_back(v);tr.push_back(u);int rk=dr.size(),tk=tr.size();for(int j=0;j<x;++j)dr.push_back(cs+j);for(int j=0;j<y;++j)tr.push_back(cs+x+j);embeddings(base,q,dr,tr,rk,tk,C,S,seen);}if(!b)break;}if(!a)break;}}
+int first=argc>1?atoi(argv[1]):0,last=argc>2?atoi(argv[2]):profiles.size();assert(first>=0&&first<=last&&last<=(int)profiles.size());for(int pi=first;pi<last&&!fail;++pi){auto &pr=profiles[pi];int c=pr.c,s=pr.s,cs=c+s;M C=full(c),S=full(cs)^C;Partial base;make_base(base,pr);auto aa=aut(pr);set<tuple<Arr,Arr,M,M>>seen;for(int u=0;u<c&&!fail;++u)for(int v=c;v<cs&&!fail;++v)if(base.val(u,v)==1){M A=base.y[v]&C&~(1u<<u),B=base.n[u]&S;for(M a=A;;a=(a-1)&A){for(M b=B;;b=(b-1)&B){bool canonical=true;for(auto&p:aa){auto x=make_tuple(p[u],p[v],permute(a,p),permute(b,p));if(x<make_tuple(u,v,a,b)){canonical=false;break;}}if(canonical&&N==19&&cs==14){
+ for(auto [d,t]:vector<pair<int,int>>{{6,6},{6,7},{7,6},{6,8},{7,7},{8,6}}){
+  int x=d-1-pc(a),y=t-1-pc(b);if(x<3||y<2||x+y>N-cs)continue;
+  vector<int>dr=vec(a),tr=vec(b);dr.push_back(v);tr.push_back(u);
+  for(int j=0;j<x;++j)dr.push_back(cs+j);
+  for(int j=0;j<y;++j)tr.push_back(cs+x+j);
+  Partial p=base;bool ok=true;
+  for(int i=0;i<d;++i)for(int j=i+1;j<d;++j)if(!p.put(dr[i],dr[j],true))ok=false;
+  for(int i=0;i<t;++i)for(int j=i+1;j<t;++j)if(!p.put(tr[i],tr[j],false))ok=false;
+  if(!ok)continue;M D=mask(dr),T=mask(tr);
+  ++st.profiles;if(!seen.insert({p.y,p.n,D,T}).second)continue;++st.distinct;solve(p,C,S,D,T);
+ }
+}else if(canonical)for(auto&q:profiles){if(q.c+q.s>cs)continue;int x=q.c-1-pc(a),y=q.s-1-pc(b);if(x<3||y<2||x+y>N-cs)continue;vector<int>dr=vec(a),tr=vec(b);dr.push_back(v);tr.push_back(u);int rk=dr.size(),tk=tr.size();for(int j=0;j<x;++j)dr.push_back(cs+j);for(int j=0;j<y;++j)tr.push_back(cs+x+j);embeddings(base,q,dr,tr,rk,tk,C,S,seen);}if(!b)break;}if(!a)break;}}
 cout<<"base "<<pi<<" "<<c<<"+"<<s<<" aut "<<aa.size()<<" profiles "<<st.profiles<<" distinct "<<st.distinct<<" nodes "<<st.nodes<<" prune "<<st.prune<<" complete "<<st.complete<<" biweak "<<st.biweak<<" full "<<st.full<<" normal "<<st.normal<<" wcis "<<st.wcis<<" shortcut "<<st.shortcut<<endl;}
 if(fail)return 1;
 if(N==18&&first==0&&last==(int)profiles.size())assert(profiles.size()==29&&st.profiles==27045&&st.distinct==11969&&st.nodes==12055&&st.prune==12012&&st.complete==0);
+if(N==19&&first==0&&last==(int)profiles.size())assert(profiles.size()==1273&&st.profiles==778034&&st.distinct==490647&&st.nodes==20322731&&st.prune==10406617&&st.complete==72&&st.biweak==72&&st.full==0&&st.normal==72);
 cout<<"PASS"<<endl;}
