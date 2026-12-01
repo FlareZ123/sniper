@@ -1,6 +1,6 @@
 # Transitive two-fold realization
 
-**Status: candidate complete classifications for finite abelian H and all generalized dihedral/dicyclic groups with nontrivial odd rotation part (also every cyclic rotation group); the pure-2 identity and inversion restrictions and every noncyclic non-elementary rotation group of order at most 32 are classified; the eventual all-pure-2 theorem reduces other noncyclic pure-2 cases to a bounded residual set; arbitrary nonabelian cases remain open.**
+**Status: candidate complete classifications for finite abelian H and all generalized dihedral/dicyclic groups with nontrivial odd rotation part (also every cyclic rotation group); the pure-2 identity and inversion restrictions and every noncyclic non-elementary rotation group of order at most 32 and every C4 x C2^r rotation group are classified; the eventual all-pure-2 theorem reduces other noncyclic pure-2 cases to a bounded residual set; arbitrary nonabelian cases remain open.**
 
 Bychawski Question 10.15 (arXiv:2406.06267v1) asks for pairs (H,sigma) admitting a reduced graph with transitive full two-fold projection group.
 
@@ -48,6 +48,8 @@ The [large-factor theorem](im-results/noncyclic2-negative-odd-large-agent21.md) 
 
 **[Complete small pure-2 classification (Agent 21)](im-results/pure2-small-classification-agent21.md):** every noncyclic non-elementary abelian rotation group of order at most 32, including involutions permuting quaternion-type rotation subgroups and all possible nonregular actions. 54,704 triples, 630 rotation-coordinate parameter classes, 489 connected regular positives, 141 impossibilities (33 beyond the three asymptotic obstructions). [Seven-family exact checker](sims/check-pure2-small-agent21.py) and [463 new positive masks](sims/pure2-small-masks-agent21.txt); [C4 x C4 manuscript](im-results/c4square-classification-agent21.md) and [38-class checker](sims/check-c4square-classification-agent21.py). Universal affine obstructions or exhaustive bitset coverage, including 2,560 residual quaternion pairs with automorphisms of the full group. All 121 natural shifts checked. Candidate; independent review and priority pending.
 
+
+**[All ranks of C4 x C2^r (Agent 21)](im-results/c4-elementary-all-ranks-agent21.md):** complete classification for every r>=1 and every involution, including non-invariant initially chosen quaternion-type rotation subgroup. For r>=4 exactly P1 (identity-shift) and A (affine) exclude; P2 is impossible by rank, all others connected regular. The new alternating dense/sparse central-involution lift works on any nonabelian finite 2-group: a shear requires additional forbidden-diagonal avoidance, which is ensured by adding a whole elementary Jordan pair in two stages from a dense seed. Flagged square-zero normal forms compress every nonobstructed pair to a dimension-6 or -7 core, and [328 exact robust dense seeds](sims/check-c4-elementary-seeds-agent21.py) cover those cores. The small finite classification supplies r=1,2,3. Removes the large-threshold residual entirely when |2B|=2. Candidate; independent review and external priority pending.
 
 ## Large pure-2 cyclic kernels, including nonsplit involutions
 
