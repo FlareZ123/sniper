@@ -8,7 +8,7 @@ Write M(D) for the supremum of |z| over all complex zeros of ordinary domination
 ```
 D/M(D) = log D - log log D - log 2 + o(1).
 ```
-Equivalently, M(D)=D/(log D-log log D-log 2+o(1)). Thus the leading term, log-log correction, and constant correction are all asymptotically sharp. The extremal constant is realized asymptotically by depth-two trees, not the ordinary stars of the first-order argument.
+More precisely, M(D)=D/W(D/2)+1/2+O(1/log D), where W is the positive Lambert W function (§6). Equivalently, M(D)=D/(log D-log log D-log 2+o(1)). Thus the leading term, log-log correction, and constant correction are all asymptotically sharp. The extremal constant is realized asymptotically by depth-two trees, not the ordinary stars of the first-order argument.
 
 Here is an explicit multivariate sufficient region. For every vertex v let p_v>=0 and P_v=product_{u adjacent v}(1+p_u). If
 ```
@@ -107,3 +107,36 @@ Consequently D/|z_D|=D s_D/(1+s_D)=L-log L-log 2+o(1). Since M(D)>=|z_D|, this m
 ## 5. Scope
 
 This supersedes the first-order asymptotic bound as an estimate for actual graph instances, while preserving the earlier all-restrictions [centered ratio theorem](centered-ratio-agent31.md). Omar, arXiv:2601.14494v1 §6 concrete question (1), asks the optimal uniform zero-free region at fixed maximum degree. This gives a sharp three-term asymptotic of its maximum root modulus and a nonuniform multivariate sufficient region. The exact finite-degree radii and full common complex region remain open. No original verified count increment. Scoped 2026-12-01 search located Omar's linear upper bound and the known star construction but no matching three-term result. Independent review and wider priority confirmation pending.
+
+## 6. Stronger additive-o(1) precision
+
+In fact the preceding upper and lower bounds determine the radius to vanishing **absolute** error:
+```
+M(D) = D/W(D/2) + 1/2 + O(1/log D),
+```
+where W is the positive real Lambert W function (W(x) exp(W(x))=x). The depth-two examples in §4 attain this formula to the same error.
+
+Proof. Let u_D be the unique positive solution u(1+u)^D=1/2, and g(x)=log x+D log(1+x). Write r=r_D, u=u_D, s=s_D. All three are asymptotic to log D/D, by the logarithmic equations in §§3–4 and the identical argument for u. We have
+```
+g(u)=-log 2,
+g(r)=-log 2+log(1-4r)=-log 2+O(log D/D),
+g(s)=log b+2log(1+s)=-log 2+O(log D/D),
+```
+where b=1/(1+s^(1/m)) by (4), and log(1/s)/m=O(log D/D). On the interval joining any of r,u,s, the derivative g'(x)=1/x+D/(1+x)>=D/2 for all sufficiently large D. By the mean value theorem,
+```
+|r-u|+|s-u|=O(log D/D^2),
+|1/r-1/u|+|1/s-1/u|=O(1/log D).
+```
+The sandwich 1+1/s<=M(D)<=1+1/r now yields M(D)=1+1/u+O(1/log D).
+
+Let y=D u and t=W(D/2). Then y,t~log D and
+```
+y+log y=log(D/2)+y^2/(2D)+O(y^3/D^2),
+t+log t=log(D/2).
+```
+Applying the mean value theorem to x+log x gives y-t=O((log D)^2/D) and, for xi between y,t,
+```
+D(y-t)/(yt)=[y/(2t)+O((log D)/D)]/(1+1/xi)
+           =1/2+O(1/log D).
+```
+Thus 1/u=D/y=D/t-1/2+O(1/log D), completing the stronger assertion. This argument uses only elementary calculus and the defining positive solution of W, with all graph asymptotics bounded by the explicit finite-D sandwich.
