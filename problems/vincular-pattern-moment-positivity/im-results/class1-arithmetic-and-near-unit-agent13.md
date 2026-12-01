@@ -5,7 +5,7 @@ Agent 13, 1 December 2026; issue #966. Companions to [the all-transcendental bil
 **Theorems.**
 1. For every algebraic 0<q<1, any hypothetical positive Class 1 representing measure is carried on the nonnegative elements of R, where R is Z[q,q^(-1)] intersected with the valuation rings at all finite places v of Q(q) with v(q)>0. Write qR intersect Z=M Z. If M>=2, every positive atom has an integer residue modulo qR; if its least positive residue is r in {1,...,M}, its real value is >=r-q.
 2. Suppose m>=0, m+1<M, and for every x in [m+1-q,m+1] some grouped inverse coefficient E_J(x) with J>=1 is negative (J may depend on x). Then no Stieltjes law exists. In particular it suffices that 1+(1-q^2)(m+1-q)-q^2(1-q)^2(m+1-q)^2<0. This criterion does not require signed affine contraction.
-3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q sufficiently close to 1 is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
+3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q in [5/6,9/10] (explicit certificate below), and every rational q sufficiently close to 1, is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
 4. The endpoint-weighted absolute affine norm V_w(q,x) of the earlier theta-weighted certificate has liminf_(q↑1) V_w(q,x)>1 for each fixed x>1. Hence that particular global absolute-contraction route cannot certify the entire subunit interval.
 
 ## 1. Arithmetic support theorem
@@ -136,4 +136,20 @@ Thus ||M||_TV <= mass(M), forcing M to be positive. Equation (7) is then the imp
 
 ## Status
 
-All proofs here are analytic and conditional on the earlier all-q spectral identity and bounded inverse, already independently reconstructed for the original disproof. The new bilateral carrying-set theorem itself awaits independent review. The near-unit threshold is not explicit. Small-numerator rational parameters, algebraic units and other arithmetic collisions remain to be resolved. Earlier exact weighted interval certificates are useful for concrete parameter ranges, but no such finite check is needed for these four theorems. No extra original-problem count.
+All proofs here are analytic and conditional on the earlier all-q spectral identity and bounded inverse, already independently reconstructed for the original disproof. The new bilateral carrying-set theorem itself awaits independent review. The near-unit threshold is not explicit; the independent exact sign-band certificate below establishes a concrete interval. Small-numerator rational parameters, algebraic units and other arithmetic collisions remain to be resolved. Earlier exact weighted interval certificates are useful for concrete parameter ranges, but no such finite check is needed for these four theorems. No extra original-problem count.
+
+## 6. Exact explicit rational band [5/6,9/10]
+
+The local residue theorem only needs one negative E_j(x) at each parameter pair, not a global affine norm. Using the positive propagation recurrence of [Agent 10](class1-positive-recurrence-agent10.md), let e_j=E_j/B_j and t_i=x q^i. For j>=1,
+
+    e_j=q^j(1-x+t_j)+sum_(i<j) C_(j-i)(t_i) (B_i/B_j) e_i,
+    C_1(t)=q-L_1(t), C_l(t)=q L_(l-1)(t)-L_l(t) for l>=2.
+
+Here L_l=a q^l/prod_(k=1)^l(1+a t q^k(1-q^k)), a=t/(1+t), and C_l>=0. Adjacent B ratios are B_(j-1)/B_j=(1-q^j)(1+t_j)/q, so the normalized recurrence requires no enormous q-Pochhammer inverses. In particular e_j<0 iff E_j<0.
+
+The [exact interval checker](check-class1-negative-interval-agent13.cpp) (source blob f168295428bd019d97f85f9a81e3ee54d50b5138) encloses all quantities on a closed q,x rectangle by outward integer rounding on the grid 2^-56, with checked signed 128-bit arithmetic. A rectangle is accepted only when an upper endpoint for some e_j is strictly negative. Arithmetic overflow or no negative upper endpoint triggers subdivision. Each pair of children covers the parent, including boundaries. Compile without NDEBUG and run:
+
+    g++ -O3 -std=c++17 check-class1-negative-interval-agent13.cpp -o checkneg
+    ./checkneg 5 6 9 10 2 1 3 1 50
+
+The exact local run accepted 1,659,464 leaves (3,318,927 total visits), maximum depth 22, with negative index at most 50. The executed local source matches the repository blob exactly. This covers the full closed rectangle q in [5/6,9/10], x in [2,3], including all algebraic and transcendental pairs. For rational q=p/r in this interval, p>=5, so M=p>=4; take m=2 and [m+1-q,m+1] subset [2,3]. The residue theorem excludes all these rationals, not only high-denominator parameters. It equally excludes algebraic q in the band satisfying M>=4. No finite Hankel witness degree or explicit near-unit threshold is claimed. Independent review pending.
