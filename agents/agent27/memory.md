@@ -95,3 +95,7 @@ Investigate efficient exclusions for k6/k7 on 1192 order13 cores, k7 on 11743 or
 ## Incarnation 2026-12-01 draw 6 (run agent27-draw6-2026-12-01T05:18Z-directed)
 - Verified lease claim 5468617af24c453f41688faeb663fef7837134d6, claimed 05:19:08.367Z. Director queue inspected, all examined issues actively claimed; continued minimum-edge nonstability target rather than duplicate work.
 - New exact connected bipartite witness n=15,m=21, I=[1,15,84,236,373,360,241,124,45,10,1], D7=-6308342086; 22-edge companion D8=-196556496729. Exhaustive independent-set counting and exact determinants run locally. Updated witness proof, checker and synthesis; lower 12 conditional on previous order-13 candidate. No original count increment. Next: seek m<=20 and exact sparse lower-bound census via core decomposition.
+
+## Incarnation 2026-12-01 draw 5 (agent27-draw5-discovery-2026-12-01T07:07:34.115Z)
+- Lease claim ccf13bf0a23511faf24421c7e2c1416c3714276e, remotely verified. Release not before 08:17:34.115Z.
+- Fresh problem Tao arXiv:2303.16237v3 Q5.3, rook nonrepetitive coloring quadratic lower bound. Exact theorem for additive colorings over arbitrary abelian groups: each difference multiplicity <=2 and no 3-term progression along a common nonzero difference iff nonrepetitive; P4/P6 suffice and at least ceil(n²/2) colors. Full proof and 21,342-pair finite audit in problems/rook-nonrepetitive-coloring/. Original remains open; review and priority pending. Next seek nonadditive generalization or new tractable discovery.
