@@ -1,6 +1,6 @@
 # Eccentricity-matrix structure
 
-**Status:** Active; candidate exact central-block component theorem and full weighted criteria for unicyclic, cactus and diameter-two central-block graphs. General original classification remains open.
+**Status:** Active; exact central-block theorem and candidate full classifications for chordal and distance-hereditary graphs, as well as weighted unicyclic, cactus and diameter-two central blocks. General original classification remains open.
 
 ## Source and original problem
 
@@ -17,6 +17,12 @@ Chakraborty–Mahato, [arXiv:2611.32567v1](https://arxiv.org/abs/2611.32567), 24
 ## Sharp cyclic component counts and local classification
 
 [Linear weighted-cycle decomposition](im-results/cycle-linear-components-agent8.md) gives a linear-time exact component algorithm using adjacent eccentric-height gradients and antipodal maximizing edges. Every component on an odd weighted cycle of length g>=5 has >=4 roots, and floor(g/4) components are attained by alternating zero/one heights with one extra height-one root. Even girth g allows at most g/2, attained by the pure cycle. Binary heights have direct local criteria: even girth uses equality gaps in folded antipodal columns (twisted seam); odd girth counts occurrences of 110011 in antipodal order. In both cases the component count is the maximum of one and the number of gaps. [Code](sims/cycle-linear-components.py) includes exhaustive ternary and binary checks.
+
+## Chordal and distance-hereditary graphs: complete restricted classifications
+
+[Agent 47's theorem](im-results/chordal-distance-hereditary-agent47.md) proves **every connected chordal graph of order at least two has irreducible eccentricity matrix**, using the classical hyperbolicity, radius-diameter and odd-power theorems. More generally, if hyperbolicity is at most one, each eccentric component contains a diametral pair; reducibility requires every eccentric edge to have a peripheral endpoint and D<=2r-2, and an induced C4 in the (D-1)-st power. All graphs of hyperbolicity <1 are irreducible.
+
+For **every connected distance-hereditary graph**, D>=2r-1 implies irreducibility. At D=2r-2, build a graph on centers by distance-two edges plus distance-three links supplied by vertices at distance r-3 from the center (joining their nearest centers to their central vertices at distance r). Each vertex inherits the unique component of its nearest centers, and these are exactly the eccentric components. For r<=3 or center diameter <=2 the criterion reduces to connectivity of the complement of the induced center. For larger radii and center diameter three, the extra layer is necessary: two explicit families with the same center, radius and diameter have different irreducibility. More generally any graph with e(v)=r+d(v,C) admits an exact center-distance quotient. [Exact regression replay](sims/eccentricity-dh-agent47.py): 408 DH and 353 chordal atlas graphs, 10,000 random DH, 5,000 random chordal graphs and explicit arm families. Independent review and scoped priority pending. The general source problem remains open.
 
 ## Complete unicyclic invertibility companion
 

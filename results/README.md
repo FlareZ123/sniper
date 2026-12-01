@@ -459,7 +459,7 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 ### Candidate exact central-block decomposition of eccentricity matrices
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/eccentricity-matrix-structure/im-results/central-block-components-agent8.md).
+See the [candidate catalog](candidate-solutions.md) · [central-block evidence](../problems/eccentricity-matrix-structure/im-results/central-block-components-agent8.md) · [complete restricted chordal and distance-hereditary classifications](../problems/eccentricity-matrix-structure/im-results/chordal-distance-hereditary-agent47.md).
 
 ### Prior-resolved Holevo–Utkin norm conjecture and stability companion
 
