@@ -39,20 +39,56 @@ To exclude higher-coefficient counterexamples, note that the class together with
 
 [Exact standalone Python checker](../sims/double-star-minimum-agent43.py), executed locally on 1 December 2026, printed 283650 through 60, 18910 at 61, negative/zero/positive [2,0,302558], and both exact weak-map coefficients.
 
-## 4. Sharp fixed-hook asymptotic phase
+## 4. Exact fixed-hook phase, monotone threshold, and sharp large-arm order
 
-**Theorem.** Fix a,b and allow chain lengths to grow with m>=b,n>=a. Up to exchanging a,b, the hook admits negative linear coefficients for arbitrarily large d if and only if (a,b) componentwise dominates one of (2,9), (3,6), (4,5). In each of these three upward regions there is a fixed interior aspect ratio and all sufficiently large approximations to it are negative. Outside the regions, for every fixed shape there is a finite order beyond which all aspect ratios are positive.
+**Theorem.** A fixed double-star shape (a,b), allowing all m>=b,n>=a, admits ANY negative order-polynomial coefficient iff, up to exchange, it componentwise dominates (2,9), (3,6), or (4,5). In each negative shape there is a unique minimum order d0, with a negative linear coefficient at some aspect ratio at every order d>=d0. At order d0 all higher coefficients are nonnegative. At any fixed order the chain-length choices with negative linear coefficient form one integer interval.
 
-Proof. With p=m/d, the exact formula yields uniformly in p in [0,1] as d grows
+### 4.1 Exact positive beta correction
 
-d(d-1)c1 = Q_(a,b)(p)+O_(a,b)(1/d), where Q=a(1-p)^(a-1)+b p^(b-1)-1.
+Set r=a-1,s=b-1,X=m-b,Y=n-a,L=X+Y=d-a-b. All are nonnegative. Normalize the formula in §3 by P0=C(L+r,r)/C(L+r+s,r)>0, the probability of avoiding a fixed s-subset in a uniform r-subset, also equal to C(L+s,s)/C(L+r+s,s). The intersection's single-hit probability divided by P0 is rs/(L+1). Cancellation gives
 
-Uniformity follows from expanding fixed-degree binomial products with p in a bounded interval and denominators with positive leading coefficient; no division by p or 1-p. For a>=2,b>=2 use p=3/5 for (2,9), where 2(2/5)+9(3/5)^8<1, and p=1/2 for (3,6),(4,5), where the corresponding sums are 15/16 and 13/16. The terms k x^(k-1) decrease with k whenever x<k/(k+1), so these witnesses persist throughout their componentwise upward regions. This gives the negative families.
+d(d-1)c1 / P0 = J_L(X),
 
-Assume 2<=a<=b and outside the regions. If a=2 and 3<=b<=8, Q=1-2p+b p^(b-1) is convex; its interior minimum occurs at p*=(2/(b(b-1)))^(1/(b-2)) and equals 1-2p*(b-2)/(b-1). This is strictly positive by the exact inequality b(b-1)^(b-1)>2[2(b-2)]^(b-2), whose differences for b=3,...,8 are 8,76,848,10558,126592,616376. For b=2, Q=1. For a=3, 3<=b<=5, on p<=3/4 the term b p^(b-1) is at least 5p^4; on p>=3/4 it is at least 1. For Q_(3,5) at p=1/2 its value is 1/16, derivative -1/2, and second derivative >=6, yielding the global lower bound 1/24 by completing the square. At p>=3/4 the actual b p^(b-1) is strictly greater than 1 for b=3,4,5. Thus Q has strictly positive minimum in each such case. Uniform convergence proves eventual positivity across all aspect ratios.
+J_L(X)=a C(Y+r,r)/C(L+r,r)+b C(X+s,s)/C(L+s,s)-1+rs/(L+1).
 
-The sole remaining a,b>=2 case is (4,4). Although Q=12(p-1/2)^2 has a zero, its exact finite numerator is strictly positive: with x=m-n, the common-denominator numerator in d(d-1)c1 (denominator C(d-2,3)) is (5d^2-54d+144+(d-4)x^2)/2, positive for d>=8. Finally a=1 gives a single star and the exact formula simplifies to d(d-1)c1=b C(m-1,b-1)/C(d-2,b-1)>0 (and symmetrically for b=1). This completes the phase classification. It is not a claim about all finite sizes outside the regions, except the specified exact cases.
+Let P have beta density with parameters X+1,Y+1 and Q(p)=a(1-p)^r+b p^s-1. From the beta integral E[P^s]=(X+1)_s/(L+2)_s, using rising factorials, and likewise E[(1-P)^r]=(Y+1)_r/(L+2)_r. Taking denominator ratios yields
+
+J_L(X)=E[Q(P)]+(ar E[(1-P)^r]+bs E[P^s]+rs)/(L+1).
+
+This correction is strictly positive when r+s>0; r=s=0 gives J=1. Hence Q>=0 on [0,1] rules out negative c1 at ALL sizes. Conversely the fixed-degree binomial expansion gives d(d-1)c1=Q(m/d)+O_(a,b)(1/d), uniformly for m/d in [0,1], so any negative interior Q yields negative linear coefficients for large approximations to that ratio.
+
+### 4.2 Classification of Q
+
+Assume a<=b by exchanging chains and duality. If a=1, Q=b p^(b-1)>=0. For (2,9), take p=3/5: 2(2/5)+9(3/5)^8<1; for (3,6),(4,5), take p=1/2, giving respective sums 15/16,13/16. The term k x^(k-1) decreases on increasing k when x<k/(k+1), proving all their upward regions negative. The remaining shapes are positive or boundary: a=b=2 gives Q=1; a=2,3<=b<=8 gives convex Q=1-2p+b p^(b-1), with minimum 1-2p*(b-2)/(b-1)>0 at p*=(2/(b(b-1)))^(1/(b-2)). The equivalent integer inequality b(b-1)^(b-1)>2[2(b-2)]^(b-2) has differences 8,76,848,10558,126592,616376 for b=3,...,8. For a=3,3<=b<=5, at p<=3/4 the b term is at least 5p^4; at p>=3/4 it is >1. For Q_(3,5) at 1/2 its value is 1/16, derivative -1/2, and second derivative >=6, giving lower bound 1/24 by completing the square. Finally Q_(4,4)=12(p-1/2)^2>=0. Even here the exact beta correction is strictly positive at finite size; direct expansion also gives positive numerator (5d^2-54d+144+(d-4)(m-n)^2)/2 over C(d-2,3).
+
+### 4.3 Strict padding, convex interval, all-coefficient threshold
+
+Pad X by one with probability (X+1)/(L+2), or Y otherwise. The mixture of beta(X+2,Y+1) and beta(X+1,Y+2) with these probabilities is beta(X+1,Y+1), since the weighted densities are p and 1-p times the original density. Thus all three expectations in the correction identity are unchanged on average, but its positive denominator grows from L+1 to L+2. The average new J is STRICTLY less than old J when r+s>0. At least one integer successor has smaller J, so any nonpositive witness extends by one vertex to a strictly negative witness of the same shape. The minimum J over X is strictly decreasing with L. For fixed L the sequence J_L(X) is convex because the second differences of C(X+s,s) are C(X+s,s-2), or zero for s<2, and likewise for C(L-X+r,r). Hence its negative entries form an interval. Binary search on first differences locates a smallest minimizer; doubling and binary search on L locate the first negative minimum.
+
+Exact threshold/predecessor certificates:
+
+| (a,b) | d0 | minimizing (m,n) | min J at d0 | min J at d0-1 |
+|---|---:|---|---|---|
+| (2,9) | 272 | (164,108) | -714736904/11550224339819 | 532877657/3735574414737 |
+| (3,6) | 184 | (101,83) | -1427/10339219 | 27960/72374533 |
+| (4,5) | 104 | (54,50) | -716/470547 | 3141/3612280 |
+| (5,7) | 61 | (33,28) | -4893/3221075 | 33041/2869685 |
+| (6,6) | 61 | (30,31) | -39/9010 | 300/44149 |
+
+For full coefficientwise positivity below the LINEAR threshold of a fixed shape, note the following closure. Every ideal containing A_m must contain B_a, and is a same-shape hook; if it omits A_m it is a single-column star or disjoint/single chains. Every complementary filter containing B_1 is a same-shape hook, because the removed A-prefix cannot contain the last b A's; otherwise it is a single-row star or disjoint/single chains. Single stars are positive by the beta correction and closed under ideals/filters. Apply the splitting derivative of §3 inductively to this lower/upper ideal-closed class. Below d0 every coefficient is nonnegative; at d0 only the full ideal can contribute a negative constant term to the derivative, so higher coefficients stay nonnegative. Outside the three upward regions the induction works at all sizes. This proves the claimed all-coefficient threshold.
+
+### 4.4 Large arm lengths
+
+The exact J expression requires L+1>rs for negativity, giving d0(a,b)>=ab+1. For balanced a=b=k>=14 this is EXACT: d0(k,k)=k^2+1. Put r=s=k-1,L=r^2,X=floor(L/2),Y=ceil(L/2). Each binomial ratio is <=((Y+r)/(L+r))^r<=2^(-r)(1+1/r)^r. The sum of both terms in J is <2e(r+1)2^(-r)<1/(r^2+1) for r>=14: at r=14 use e<11/4 and the polynomial (r+1)(r^2+1) grows by a factor <2 thereafter. At r=13 the exact signed integer (r+1)(L+1)[C(X+r,r)+C(Y+r,r)]-C(L+r,r)=-1011854479790246820<0. Since the threshold 1-r^2/(L+1)=1/(r^2+1), this proves sharpness. For any fixed a>=3, also d0(a,b)=ab+1 for all sufficiently large b. At L=rs choose Y=ceil(3 log b/log(1+1/r)),X=L-Y. The b-term is at most b(L/(L+s))^Y<=b^(-2), by C(L-Y+s,s)/C(L+s,s)=(L falling Y)/(L+s falling Y). The a-term is O_a((log b/b)^r)=o(1/b) for r>=2. Their sum is eventually below 1/(rs+1).
+
+For a=2 the different sharp asymptotic is d0(2,b)=2b+4 log_2 b+O(1). Put s=b-1,r=1,L=s+h,X=L-Y. Multiplying J<0 by L+1 gives
+
+h+1>2(Y+1)+(L+1)b R(Y), R(Y)=C(L-Y+s,s)/C(L+s,s)=product_(j=0..Y-1)(L-j)/(L+s-j).
+
+For an upper bound choose Y=ceil(2 log_2 b),h=2Y+6. Then h,Y=O(log b) and R=2^(-Y)(1+O((log b)^2/b)), uniformly by multiplying Y factors 1/2+O(log b/b). Thus (L+1)b R<=4 for large b, proving h_min<=4 log_2 b+O(1). At a minimum witness this bound and the positive 2(Y+1) term force h,Y=O(log b). Uniformly there (L+1)b R>=(1/2)b^2 2^(-Y). With z=Y-2 log_2 b the lower bound on the right is 4 log_2 b+2+2z+(1/2)2^(-z), whose last two terms are bounded below over real z. Thus h_min>=4 log_2 b-O(1), and d=2b+1+h proves the asymptotic.
+
+The beta normalization, strict padding, exact convexity, threshold table and r=13 base passed 5824 additional exact rational comparisons. The identities and all-size proofs, not these tests, establish the theorem.
 
 ## 5. Priority and handoff
 
-Independent scoped public search on 1 Dec 2026 for FMP width-two coefficient positivity/counterexamples found the original article and [MathDB record](https://mathdb.com/p/367613/nonnegative-order-polynomial-coefficients-for-width-two-pose); the [separate Davis cylindric proof](https://itsdavis.com/solved-conjectures/results/fmp-cylindric/proof/) expressly excludes width-two and shifted-skew clauses. No previous width-two disproof found. Exact statement verified through arXiv HTML and indexed published text; direct Wiley full-page fetch failed, but the indexed excerpt explicitly contains Conjecture 7.1. This is scoped evidence, not exhaustive priority. The complete original disproof earns mathematical ACCEPT B. The minimum-61 and asymptotic classification are new companion results requiring independent review; unrestricted minimum remains open and no separate original count is asserted.
+Independent scoped public search on 1 Dec 2026 for FMP width-two coefficient positivity/counterexamples found the original article and [MathDB record](https://mathdb.com/p/367613/nonnegative-order-polynomial-coefficients-for-width-two-pose); the [separate Davis cylindric proof](https://itsdavis.com/solved-conjectures/results/fmp-cylindric/proof/) expressly excludes width-two and shifted-skew clauses. No previous width-two disproof found. Exact statement verified through arXiv HTML and indexed published text; direct Wiley full-page fetch failed, but the indexed excerpt explicitly contains Conjecture 7.1. This is scoped evidence, not exhaustive priority. The complete original disproof earns mathematical ACCEPT B. The minimum-61, exact fixed-shape classification, monotone thresholds and arm-growth laws are new companion results requiring independent review; unrestricted minimum remains open and no separate original count is asserted.
