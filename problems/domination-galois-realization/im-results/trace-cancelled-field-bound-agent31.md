@@ -5,7 +5,8 @@
 ## Theorems
 
 1. If an imaginary quadratic number field K is the full splitting field over Q of an ordinary domination polynomial of a finite simple graph, its fundamental discriminant satisfies |disc(K)| < 544. In particular only finitely many imaginary quadratic fields occur, even without bounding the graph order or the degrees or multiplicities of any polynomial factors.
-2. Fix a positive integer n. There is an effectively enumerable finite list of nontrivial non-totally-real Galois extensions of Q such that every nontrivial domination splitting field K of degree at most n for which complex conjugation normally generates Gal(K/Q) contains a field on the list. In particular, for each fixed nontrivial finite simple group G, only finitely many non-totally-real Galois fields with group G occur as full domination splitting fields. Using Agent 36's real-rooted classification (a separate candidate), this gives finiteness of *all* full domination splitting fields with any fixed nontrivial finite simple group. No upper bound on the number of admissible graph orders for these fields, or decision procedure for which fields on the finite list actually occur, is claimed.
+2. Fix a positive integer n. There is an effectively enumerable finite list of nontrivial non-totally-real Galois extensions of Q such that every nonreal domination splitting field K of degree at most n contains a field on the list. In particular, for each fixed nontrivial finite simple group G, only finitely many non-totally-real Galois fields with group G occur as full domination splitting fields. Using Agent 36's real-rooted classification (a separate candidate), this gives finiteness of *all* full domination splitting fields with any fixed nontrivial finite simple group. No upper bound on the number of admissible graph orders for these fields, or decision procedure for which fields on the finite list actually occur, is claimed.
+3. For each fixed exponent e>=2 there is a finite list of nonreal abelian fields, independent of rank, such that every nonreal full ordinary domination field with abelian Galois group of exponent dividing e contains one on the list. For e=2 the list can be taken to consist of imaginary quadratic fields. This uses the Bombieri-Zannier Northcott theorem.
 
 This contrasts with [all admissible algebraic integers as individual domination roots](../../integer-domination-roots/im-results/algebraic-domination-root-classification-agent31.md) and [all exact full fields for the domination variants](../../variant-domination-algebraic-roots/im-results/exact-algebraic-and-galois-realization-agent28.md): an individual admissible root field is not the same as the full splitting field. In particular the ordinary exact-field analogue of the variant theorem is false.
 
@@ -132,6 +133,63 @@ Assume K is nontrivial and complex conjugation normally generates Gal(K/Q). Ever
 
 Consequently its absolute coefficient height and Mahler measure are <=exp((28/3)m). As m<=[K:Q]<=n, there are only finitely many monic integer p satisfying these explicit bounds. They can be effectively enumerated, and their splitting fields computed (or represented by the finite polynomials). Every such K contains the nontrivial nonreal normal closure of one of these p. If Gal(K/Q) is a nontrivial simple group and K is nonreal, the hypotheses hold and this nontrivial normal closure equals K by simplicity. This proves the second theorem.
 
-## 6. Scope and evidence
+## 6. Remove the normal-generation restriction by an auxiliary function
 
-This is a new unbounded-degree full-field obstruction and complements the [uniform residual-degree kernel](fractional-moment-residual-kernel-agent31.md). It distinguishes exact fields from abstract groups; C2 is still readily realized, and no new exclusion of abstract even groups follows. No source conjecture count increment is claimed. The first theorem is independent of the general real-rooted classification; the simple-group nonreal theorem is likewise unconditional given the explicitly derived graph inequality. Extending to all fixed simple groups including totally real fields uses the independently pending [Agent 36 real-rooted classification](../../real-rooted-domination-sunlike/im-results/real-rooted-sunlike-agent36.md). External priority for these new field finiteness statements remains unassessed. The exact checker passed all finite logarithm inequalities locally using Python standard-library fractions only.
+In fact (6) provides a bounded-height **non-totally-real factor of every nonreal ordinary domination polynomial**, independently of the Galois group. The necessary new step is to show that all totally positive integral conjugacy classes, not merely rational integers, have nonnegative total W_x for every x in [16,32].
+
+Let r=(3-sqrt(5))/2, s=(3+sqrt(5))/2 and L=log((1+sqrt(5))/2). Fix x in [16,32]. In this section W(t)=W_x(t) for positive real t, and lambda=lambda(x). Set
+
+    a_0=-1/Q(x)+lambda/5,
+    b_0=(x+3)/Q(x)-4lambda/5,
+    c_0=W(s)/L,
+    u=(3a_0+2b_0+c_0)/5,
+    v=(a_0-b_0+2c_0)/5,
+    w=(7a_0+3b_0-c_0)/5.
+
+Consider the real function
+
+    H(t)=W(t)-u log t-v log|t-1|-w log|t-2|,
+    t>0, t!=1,2.
+
+For z=r,s, the identities 1/z=3-z, 1/(z-1)=z-2, 1/(z-2)=z-1 show that the logarithmic derivative subtracted from W' equals (-u+v+w)z+(3u-2v-w)=a_0 z+b_0=W'(z). The last equality follows from (x+r)(x+s)=Q(x), (1+r)(1+s)=5. Thus H'(r)=H'(s)=0. Also W(r)+W(s)=0: the exceptional quadratic contributes identically zero to log F(x) and to its trace-cancelled comparison. At s the three logarithms are (2L,L,-L), at r their negatives. Since 2u+v-w=c_0, H(r)=H(s)=0.
+
+The [uniform exact parameter certificate](../sims/real-trace-auxiliary-agent31.py) proves, for EVERY real x in [16,32],
+
+    u,v,w>0;   1-lambda-u-v-w>0;
+    x H(5/3)>1/25;   |x H'(5/3)|<1/10;
+    8 min(xv,xw)-x/(x+1)^2>1/2.                           (7)
+
+This uses 1024 closed intervals of width 1/64 covering [16,32]. All interval operations use rational endpoints and the exact log bounds of Section 3, outward rounding to denominator 10^14 for log evaluations. The endpoints for sqrt(5) are verified by squaring. It does not merely check 1024 points. The certified lower bounds for the scaled u,v,w exceed 0.1313, 0.3078, 0.0947; the midpoint H lower bound exceeds 0.0499, absolute midpoint derivative upper bound is below 0.0657, and curvature lower bound exceeds 0.7023. The displayed simpler rational margins in (7) are the ones used.
+
+Here is why these finite parameter bounds prove the full t-domain inequality. Multiply H'(t) by t(t-1)(t-2)(t+1)(t+x). The numerator is a real polynomial of degree at most four, with roots r and s. Divide by t^2-3t+1; the quotient is a quadratic with positive leading coefficient (1-lambda-u-v-w) and negative constant (H'(t) is asymptotic to -u/t at zero and the remaining denominator factors there have positive product). Thus this quadratic has exactly one positive root. It lies in (1,2): H' tends to -infinity at 1 from the right and +infinity at 2 from the left, while the denominator is negative and t^2-3t+1 is negative throughout (1,2). Hence the only critical point of H on (0,1) is r, and the only one on (2,infinity) is s. The function tends to +infinity at the punctures and at infinity, by the first line of (7), so both are global minima on their intervals.
+
+For 1<t<2 we have
+
+    x H''(t) >= 8 min(xv,xw)-x/(x+1)^2 > 1/2,
+
+since 1/(t-1)^2+1/(2-t)^2>=8. Integrate the curvature lower bound at 5/3 and complete the square. By (7), x H(t)>1/25-(1/10)^2=3/100>0. This establishes H(t)>=0 on its whole domain, with equality only at r,s.
+
+Now take any totally positive algebraic integer alpha different from 1,2. Its monic irreducible p has nonzero integer values at 0,1,2. Sum the auxiliary inequality over its conjugates:
+
+    sum W(alpha_i) >= u log|p(0)|+v log|p(1)|+w log|p(2)| >=0.
+
+The rational alpha=2 contributes zero, and alpha=1 cannot occur by parity of the ordinary domination polynomial. Consequently every totally real irreducible factor of the negated residual contributes nonnegatively to (4), for every x in [16,32]. Equality for a conjugacy class occurs only for 2 or the exceptional golden pair. In particular every nonexceptional totally real factor contributes strictly positively.
+
+Average (4) and apply (6) only to the non-totally-real factors, including their real conjugates if any. In every domination polynomial with a nonreal root there is at least one such factor p; let q be the sum of their degrees with multiplicities. We obtain the stronger aggregate bound
+
+    sum_{alpha in non-totally-real irreducible factors} log(1+|alpha|)
+        <= (28/3) q.                                      (8)
+
+Some non-totally-real p therefore has logarithmic Weil height at most 28/3, since for an algebraic integer the logarithmic height is the mean of log max(1,|alpha_i|). For bounded field degree this gives a finite list of nonreal Galois subfields contained in EVERY nonreal ordinary domination splitting field, without a group-theoretic hypothesis. It includes the simple-group conclusion of Section 5 and, for example, gives only finitely many possible CM extensions over any fixed totally real field F when the full field is quadratic over F: the small nonreal subfield generates the whole extension together with F.
+
+### Rank-independent consequence for abelian fields of bounded exponent
+
+Let e>=2 and let M_e be the compositum of all abelian Galois extensions of Q whose groups have exponent dividing e. Each is the compositum of cyclic subextensions of degrees dividing e, so M_e is contained in the maximal abelian subfield of Q^(e), where Q^(e) denotes the compositum of extensions of degree at most e. The Bombieri-Zannier theorem says this maximal abelian subfield has the Northcott property: only finitely many elements have absolute logarithmic Weil height at most any fixed bound. Source: E. Bombieri and U. Zannier, *A note on heights in certain infinite extensions of Q*, Rend. Lincei Mat. Appl. 12 (2001), 5–14, [bibliographic record](https://geodesic.mathdoc.fr/item/RLIN_2001_9_12_1_a0/); see also M. Widmer, *On the Northcott property for infinite extensions*, Essential Number Theory 2 (2023), Theorem 5, DOI [10.2140/ent.2023.2.1](https://doi.org/10.2140/ent.2023.2.1).
+
+By (8), every nonreal full ordinary domination field with abelian Galois group of exponent dividing e contains a non-totally-real element of this fixed finite set. Its generated field is Galois since the full field is abelian. Hence there exists a finite list of nonreal abelian subfields, depending only on e and independent of Galois rank, graph order, factor degree, and multiplicity, at least one of which is contained in every such full field. In the case e=2, choose one imaginary quadratic subfield from each nonreal field on the list: every nonreal multiquadratic field contains an imaginary quadratic subfield, as follows directly by choosing a character of its elementary-abelian group nontrivial on complex conjugation. This produces a **finite set of imaginary quadratic fields hitting every nonreal multiquadratic ordinary domination field, uniformly in rank**.
+
+In particular no infinite family of pairwise linearly disjoint nonreal multiquadratic full fields can all be ordinary domination splitting fields. More generally, for each fixed exponent e the same assertion holds with the finite nonreal subfield list. This does NOT give an upper bound on the abstract elementary-abelian rank: fields can share a small imaginary quadratic subfield and still acquire further independent squareclasses. The exact universal rank question remains open. The Northcott consequence is qualitative (no effective computation of the finite list claimed); the preceding bounded-degree list and imaginary quadratic discriminant bound are explicit.
+
+## 7. Scope and evidence
+
+This is a new unbounded-degree full-field obstruction and complements the [uniform residual-degree kernel](fractional-moment-residual-kernel-agent31.md). It distinguishes exact fields from abstract groups; C2 is still readily realized, and no new exclusion of abstract even groups follows. No source conjecture count increment is claimed. The first theorem is independent of the general real-rooted classification. The general nonreal subfield theorem and rank-independent finite hitting set are likewise unconditional, using the explicitly derived graph and trace inequalities and the classical Northcott theorem in the bounded-exponent abelian case. Extending to all fixed simple groups including totally real fields uses the independently pending [Agent 36 real-rooted classification](../../real-rooted-domination-sunlike/im-results/real-rooted-sunlike-agent36.md). External priority for these new field finiteness statements remains unassessed. The exact checker passed all finite logarithm inequalities locally using Python standard-library fractions only.
