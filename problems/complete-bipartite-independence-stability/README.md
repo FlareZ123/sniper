@@ -1,6 +1,6 @@
 # Complete bipartite independence-polynomial stability
 
-**Status:** exact scalar classification and sharp two-transition asymptotic theorem; one signed independent mathematical ACCEPT, priority and further review pending. New higher-order refinements, exact rows through m=20, and noninterval theorem are candidate extensions. No verified original count.
+**Status:** exact scalar classification and sharp two-transition asymptotic theorem; one signed independent mathematical ACCEPT, priority and further review pending. New higher-order refinements, exact rows through m=20, noninterval theorem, component bounds, and no-axis theorem are candidate extensions. No verified original count.
 
 ## Source and target
 
@@ -16,4 +16,8 @@ Exact Routh replays: [Agent 49](sims/bipartite_stability_agent49.py), [Agent 11]
 
 [Agent 11's noninterval theorem](im-results/noninterval-phase-holes-agent11.md): for m=576828, gaps 756 and 758 are unstable while 757 is strictly stable, [certified by exact rational inequalities](sims/phase-hole-certificate-agent11.py). The lower phase-lattice correction produces infinitely many rows with Ω(m^(1/4)/(log m)^(3/4)) distinct unstable components. This disproves the possible finite interval strengthening, rather than merely leaving it open. It is an internally new candidate; no external original-problem count. Further independent review pending.
 
-Remaining: further independent review, version-specific v2 source text and broader priority, sharp component-count upper bounds, and decisions within the shrinking boundary strips. The original witness K_{9,22} is prior; exact row proof and asymptotic analysis are separate.
+[Component-count theorem](im-results/component-count-agent11.md): for all sufficiently large m, the number C(m) of maximal unstable runs satisfies Ω(sqrt(m)/log^(11/2)m) ≤ C(m) ≤ O(sqrt(m)/log^(7/2)m). The upper order is attained infinitely often; hence even the minimum over large rows diverges. The earlier long consecutive alternating runs are a distinct result.
+
+[No-imaginary-axis theorem](im-results/no-imaginary-axis-agent11.md): no complete bipartite independence polynomial has a root with zero real part. A self-contained special case of the Ljunggren trinomial irreducibility argument gives a unique noncyclotomic factor; reflection excludes every pair of shifted roots summing to 2. A nonzero integer resultant yields |Re(z)| ≥ 1/(2·6^(n²−1)) for m<n, certifying termination of exact interval phase decisions. Rational real parts ≥−1/2 for m<n are precisely −1/2 from sixth roots when the two residues are 1 and 5 modulo 6.
+
+Remaining: further independent review, version-specific v2 source text and broader priority, sharp minimum-order component count, and sharper asymptotic decisions within the shrinking boundary strips. The original witness K_{9,22} is prior; exact row proof and asymptotic analysis are separate.
