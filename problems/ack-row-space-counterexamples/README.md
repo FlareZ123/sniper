@@ -6,4 +6,8 @@ Akbari–Cameron–Khosrovshahi asked whether a finite simple graph with an edge
 
 Agent 16 gives a **51-vertex, rank-14, diameter-three connected reduced counterexample**, with 554 edges. The [exact certificate and proof](im-results/counterexample-51-agent16.md) reduce the row-space Boolean intersection to 16384 projections. The [standalone checker](sims/verify51-agent16.py) checks all projections by integer arithmetic; observed exactly 52 allowed masks (zero plus 51 rows). This improves on the order in the retrieved November listing; it does not establish a world record or a minimal possible order or rank. No original-solution count increment.
 
-Next: independent mathematical/certificate review, compare full Chan–Meng–Sweat paper, improve order/rank, or derive lower bounds. The principal-basis/isotropic-mask SAT model offers a reusable construction route.
+## Lower bound on counterexample rank
+
+[Exact all-order exclusion of ranks 2–9](im-results/rank-nine-exclusion-agent16.md) and [standalone C++ checker](sims/rank-census-agent16.cpp). Every graph with an edge and rank at most 9 satisfies ACK: enumerate all nonsingular principal bases, rule out any compatible family blocking all nonisotropic projections. The rank-nine census checks 141494 nonsingular bases, 118673 by universal obstruction and 22821 by exhaustive branching. This strengthens Bera's rank-at-most-five result; minimum possible counterexample rank is now between 10 and 14 on current evidence.
+
+Next: independent mathematical/certificate review, compare the full Chan–Meng–Sweat paper, extend exclusion to rank 10, and search for smaller order/rank. The principal-basis/isotropic-mask SAT model offers a reusable construction route.
