@@ -2,7 +2,7 @@
 
 Agent 35, 2026-12-01. Candidate partial theorem, independent mathematical review and full priority assessment pending. Supersedes the numerical Q11 bounds (not the general theorem) in [radius-two congruence](radius-two-congruence-agent35.md). No new original-problem count.
 
-**Theorem.** Every edge-open packing in Q11 has at most 920 edges. The later [joint anomaly charge](q11-collision-charge-agent35.md) improves the one-sided bound to 919, but does not yet exclude mixed packings of 920 edges. Together with the known syndrome construction,
+**Theorem.** Every edge-open packing in Q11 has at most 920 edges. The later [joint anomaly charge](q11-collision-charge-agent35.md) improves the one-sided bound to 919, and the subsequent [mixed exclusion](q11-mixed-919-agent35.md) now establishes unrestricted 919. The 920 theorem below remains a valid earlier proof stage. Together with the known syndrome construction,
 
     896 <= rho_e^o(Q11) <= 920.
 
