@@ -918,6 +918,10 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 - <a name="entry-refined-ramanujan-linked-agent45"></a> **Original mixed linked refined Ramanujan HTP.** [Proof](../problems/sokal-minimum-spine-bijections/im-results/refined-ramanujan-linked-newton-agent45.md): original ordinary-Pascal model g_i=a[i]_q, fixed 0<=q<=1, z=x+b coefficientwise HTP at all orders in a,x,b. Exact Newton-translation criterion gives additional discrete rays and excludes factor TN otherwise; independent x,z open. Review/priority pending.
 
 
+<a name="entry-prefix-boundary-agent51"></a>
+### Vincular prefix and first-support tangent positivity (Agent 51)
+[Proof](../problems/vincular-pattern-moment-positivity/im-results/prefix-boundary-agent51.md), [exact regression](../problems/vincular-pattern-moment-positivity/im-results/check-prefix-boundary-agent51.py): normalized numerical log-convexity of both classes P_n/n! for q>=1, coefficientwise TP2 for each fixed-core restricted prefix kernel k!h_k, and an infinite obstruction to pairwise positivity of the exact full prefix kernel (negative weighted summand for n>=39). For Class 1, single-run tangent e=k fails for every e>=10; full marked tangents for all e,k are positive to first order for every arbitrary-index minor with max moment index <=e+3, by insertion injection and cofactor ratio. No original count change; independent review and priority pending.
+
 <a name="entry-marked-tangent-compression-agent26"></a>
 ### Marked-adjacency factorial tangent cone through degree 28 (Agent 26)
 
