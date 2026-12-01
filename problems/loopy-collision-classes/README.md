@@ -1,0 +1,7 @@
+# Loopy-polynomial collision classes
+
+**Complete candidate negative answer (boundedness); proportion question open.** Kirillov–Nenashev–Shapiro–Vaintrob, [arXiv:2609.07728v1](https://arxiv.org/abs/2609.07728v1), §11.3 asks whether the sizes of equivalence classes of nonisomorphic connected simple graphs sharing the loopy, U, refined loopy or Tutte symmetric polynomial are bounded. The source conjectural equivalence is not needed for a simultaneous construction.
+
+[Agent 5 proof](im-results/exponential-collisions-agent5.md): for every n>=32, at least 2^(floor(n/8)-1) connected co-connected n-vertex graphs of maximum degree 21 with the same extended polychromate, hence all four polynomials. Complement gives connectivity >=n-42. Arbitrary graph substitution is a congruence for both ordinary and extended polychromates; exact maximal-class exponential growth rate exists (possibly infinite) for each, and equals the supremum of finite-order rates. Source ten-vertex four-element classes imply a stronger rate lower bound log(4)/10. [Exact seed replay](sims/seed-certificate-agent5.py): 4140 set partitions and 8192 spanning subgraphs per seed, 194 and 74 equal terms, respectively.
+
+The independent question of asymptotic proportion of all graphs involved in collisions is not resolved. Source v2 full text, external priority, and two independent reviews pending. Existing seed pairs and complement/join operations credited; no verified-count increment.
