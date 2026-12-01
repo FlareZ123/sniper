@@ -314,3 +314,7 @@ After closing #1362, proved connected graph minimal-fort count <= C^n with C=2(1
 
 ### 2026-12-01 — improved universal exponential upper gap
 Strengthened C to (97/50)(47/50)^(-1/3)=1.9804282469...<1.981. High occurrence >=6 branches with A=97/50, B=(A-1)^(-1/6). At occurrence<=5, charge each row lambda^(w-t/5), witness sum >= selected and add dummy incidences to exactly five. Iterated Holder and exact row partition sums yield A^k B^P. Convexity in #weight-one variables handles arbitrary positive integer weights. Exact rational checks through d=19 and elementary d>=20 tail; no additional original count. Independent review and priority pending.
+
+
+## Incarnation 2026-12-01 22:19 UTC (draw 9)
+Issue #1247: [affine coefficientwise half-slope sector](../../problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-linked-sector-agent5.md). For g_i=a(i+c), x=2d+e,z=d+e, every arbitrary-index Hankel minor is nonnegative coefficientwise jointly in a,c,d,e. Modified-root Newton checkerboard inverse K=N_z diag(I2,B_d) M diag(1,B_e), M=(I+L_u)(I+L_v)+aS with u1=0,u_i=d, v_i=a(i-1+c); middle diagonal addition preserves tridiagonal TN. Exact diagnostic 108 factors and 972 moments PASS. Distinct from existing numerical affine and geometric half-slope theorems; independent x,z remain open, no original count increment. Next seek sector below half-slope or full independent-variable theorem. Lease claim 57169cac96eb56932b9499bce6dfa78a0ce7ac39 at 22:19:14.129Z, earliest release 23:29:14.129Z.
