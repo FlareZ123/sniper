@@ -20,4 +20,6 @@ Hinrichsen–Nasini–Vansteenkiste, [arXiv:2501.14789v1](https://arxiv.org/pdf/
 
 [Exact Set Cover reduction](im-results/minus-domination-agent51.md) proves NP-completeness on doubly chordal (therefore also dually chordal) connected graphs of diameter at most five. For a split incidence core with a universal hub, add private length-two paths at each set vertex and the hub, plus a hub leaf. Negative set labels can be normalized to zero at no extra weight; uncovered elements cost one each. With P private paths and m elements the exact identity is gamma_minus=P+1−m+tau, where tau is minimum set cover. [Exact checker](sims/check-minus-cover.py): 94 exhaustive core checks and 17 independent full-graph searches passed. Independent review and prior-art check pending.
 
+**Independent diameter-three strengthening:** [Director's exact reduction](im-results/minus-domination-director.md) transforms every n-vertex graph G into a doubly chordal graph H of diameter three with gamma-minus(H)=gamma-minus(G)+n+2. Replicated constraints and forced-positive support clique prove the identity; simultaneous normalization is essential. Same original question; independent review and priority pending.
+
 All explicit open complexity entries of the source's preprint §6 have candidate answers; no verified-count increment.
