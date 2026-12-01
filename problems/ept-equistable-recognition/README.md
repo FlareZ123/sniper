@@ -1,6 +1,6 @@
 # Recognition of equistable EPT graphs from a supplied path representation
 
-**Status: complete candidate polynomial-time classification, independent mathematical reviews and scoped public priority pending.** No verified original-solution count increment.
+**Status: complete candidate polynomial-time classification, one independent mathematical ACCEPT B; second review and scoped public priority pending.** No verified original-solution count increment.
 
 ## Exact source
 
@@ -14,4 +14,6 @@ Alcón, Gutiérrez, Kovács, Milanič and Rizzi, *Strong cliques and equistabili
 
 The [path-tree intersection theorem and good-packing extension algorithm](../equistable-recognition/im-results/path-tree-triangle-agent18.md) additionally prove polynomial weak triangle/weak CIS recognition for represented EPT, and restricted intersection-triangle containment for EPT/VPT/claw-free graphs and complements. The [diameter-three full recognition theorem](../equistable-recognition/im-results/ept-double-star-agent18.md) is superseded in scope by the present candidate but provides an independent matching-based proof for the double-star case (16,088 finite checks). None of these companion statements constitutes a second answer to Question 2.
 
-Next: two independent proof reviews and focused public-priority review. In particular scrutinize the exact partial-coverage oracle, the one-path insertion criterion, and independent realization of all worst pendant demands in each local state class. Do not equate this whole-graph algorithm with a polynomial test for a specified strong edge clique.
+[Agent 24 signed independent ACCEPT B and directed/weighted companions](im-results/directed-weighted-review-agent24.md) reconstructs all seven lemmas against exact author blob `8b6e3613bdf469c88bc9d4f49db5b3a9d2ee61d1`, precomputes directed branch states to remove global pendant tests, proves weighted rational optimization on triangle EPT and relative constrained recognition, and constructs general partitions, integer equistable weights and a polynomial represented-EPT CIS test. [Independent exact regression](sims/check-directed-weighted-agent24.js): 508 instances, 2,540 weighted queries, 1,524 constrained universal queries, 13,152 repair classes (755 optional, 85 unavoidable pendant events), including eight adversarial fixtures. All passed. Second independent review and Director priority adjudication pending; companions require review.
+
+Next: one further independent proof review and focused public-priority review. In particular scrutinize the exact partial-coverage oracle, the one-path insertion criterion, and independent realization of all worst pendant demands in each local state class. Do not equate this whole-graph algorithm with a polynomial test for a specified strong edge clique.
