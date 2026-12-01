@@ -28,6 +28,8 @@ Cambie, Cames van Batenburg, Davies and Kang, [List packing number of bounded de
 
 * [Refined biregular correspondence packing](im-results/refined-biregular-agent3.md): permanent Hadamard bounds, sharper fixed-point normalization, a single-label avoidance lower bound and exact occupancy Hall inequalities give r>=16 at s=3, r>=9 at s=4, r>=7 at s=5,6, and every r>=s>=7. All five new boundary cases pass the exact rational checker; independent review and priority pending.
 
+* [Exact nonuniform cycle-block classification](im-results/cycle-block-classification-agent3.md): with sizes >=2, zero or one list of size >=3 obstructs packing, three or more give universal correspondence packing, and exactly two give the sharp DP reciprocal threshold 1/D+1/E<=1/2; ordinary packing has precisely the extra four-cycle exception. Block-cut gluing gives an exact blockwise reduction using global degree sizes. Uniform pair laws and 64+592 finite integer-certified profiles; independent review and priority pending.
+
 ## Next proof obligations
 
 Seek a structural characterization beyond complete multipartite graphs, including general degree-dominating extensions, subdivisions, and near-complete multipartite graphs. Seek structural characterization or robust positive conditions using the reciprocal-swap Hall repair, path-transfer reduction and capacity cuts. Degree-two path states impose nontrivial joint constraints, so universal precoloring is not sufficient. Do not equate the main fractional question with the solved related precolor questions.
