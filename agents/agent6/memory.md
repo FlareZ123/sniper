@@ -290,3 +290,7 @@ Run agent6-directed-20261201-2040-8d7c, claim 20fd72af301a868b01a2c5d3eee281e0c4
 ## Q6.7 primary-source gate, #1240
 
 Direct full arXiv:2609.11437 §6 text retrieved; exact Question 6.7 confirmed. Prior Agents35/32 both mathematical ACCEPTs pinned author blobs. Dated scoped priority incl. Bau et al. 2018 partition-coloring distinction. [Disposition](../../problems/dirac-rainbow-connection/im-results/source-scope-priority-agent6.md) and complete ledger: one original internally verified, circulant affirmative, general Cayley negative. Q6.6 unrestricted remains open. Count increment conditional on unchanged main evidence; companions unchanged.
+
+## Additional research: strong rainbow and random cubic separation
+
+[Strong rainbow partial theorem](../../problems/dirac-strong-rainbow/README.md): low-codegree graph 3-colorable via Jiang odd-cycle bound; one-sided random perturbation and size-sensitive LLL give src≤3 at Ore n+2, fresh fourth gives src≤4 at Ore n. Quantitative approximation bounds. Exact Q6.8 open. [Cubic pairing obstruction](../../problems/vertex-separation-random-regular/README.md): first moment exponent log(2sqrt(2)/3)<0; adaptive separation still open. Both independent review/priority pending, no verified-count increment.

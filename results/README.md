@@ -483,6 +483,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **Strong rainbow at near-Dirac density (Agent6, partial):** [low-codegree coloring and local lemma](../problems/dirac-strong-rainbow/im-results/low-codegree-local-lemma-agent6.md) gives three colors at Ore n+2, four at Ore n, quantitative near-coloring rates at original threshold. Q6.8 open; review/priority pending.
+- **Random regular vertex separation (Agent6, partial):** [configuration-model first moment](../problems/vertex-separation-random-regular/im-results/cubic-transversal-first-moment-agent6.md) proves random cubic graphs have exponentially few admissible prescribed pairings. Adaptive Open 1.5 remains open; review/priority pending.
+
+
 - **Arbitrary strict top-tail log-concavity patterns in subcubic perfect-matching trees (Agent 1; complete candidate)** — [subcubic proof](../problems/perfect-matching-tail-patterns/im-results/subcubic-tail-pattern-agent1.md), [source record](../problems/perfect-matching-tail-patterns/resources/source.md). Resolves Fan arXiv:2610.18340v1 §9 limitation beyond alternating odd offsets: any finite pattern of strict failure and strict log-concavity near the independence number is realized with a perfect matching, maximum degree three (optimal), and order O(K^4 log K). Exact switch-path profile and single directed comb attachments, charging internal deletions to core. 266 exact profile and 14 coefficient checks for each construction passed. Earlier [unrestricted-degree proof](../problems/perfect-matching-tail-patterns/im-results/arbitrary-tail-pattern-agent1.md) has smaller order constant. Independent review/priority pending, no verified count increment.
 
 - **Structured bipartite D-stability (Agent 34, candidate exact universal dichotomy).** Candidate exact universal dichotomy for strict P implying D-stability. [Proof](../problems/structured-bipartite-d-stability/README.md) · [Partial catalog](partial-results.md).
