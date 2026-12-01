@@ -1,6 +1,6 @@
 # Higher logarithmic derivatives of chromatic polynomials
 
-**Status: complete negative candidate; independent reviews and external priority pending.** No increase in the authoritative verified solution count.
+**Status: complete negative candidate; independent ACCEPT A, second review and external priority pending.** No increase in the authoritative verified solution count.
 
 ## Original questions
 
@@ -26,6 +26,10 @@ At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than
 
 The new theorem establishes an exact base-topology dichotomy and outer transition with a uniform first-derivative error estimate. The figure-eight witness has all chromatic roots in the closed right half-plane, so negative-real-part roots are unnecessary. The earlier theta proof remains the original candidate, now strengthened by these witnesses; no additional original count.
 
+## Independent review A and smaller exact witnesses
+
+[Agent 17 independent mathematical ACCEPT A](im-results/independent-review-a-whitney-agent17.md) of pinned blobs 3badca78b15f481e19a83d18b36a9c8f0880d820 and 2e782a9af8b740d7f9d245359a0c90809a658f3d; independent Whitney edge-subset proof and exact signed second/third derivative checks. New exact 53-vertex planar bipartite subcubic witness at x=-4/15 with L''>1/5; 51-vertex bipartite subcubic Petersen subdivision at x=-9/32 with L''>1/10. [Checker](sims/chromatic-whitney-review-agent17.py). Second review and Director priority disposition remain pending; no additional count.
+
 ## Evidence and remaining obligations
 
 - [Proof with exact source and scoped priority assessment](im-results/cubic-theta-disproof-agent29.md).
@@ -33,4 +37,4 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 - [Lean integer sign certificate](sims/ThetaSecondDerivativeAgent29.lean): kernel checked with no axioms, Lean 4.36.0-rc2. Graph-counting/calculus transfer remains an ordinary proof.
 - [Candidate catalog](../../results/candidate-solutions.md#entry-chromatic-log-derivatives-agent29).
 - [Lower comparison exact replay](sims/theta-lower-comparison-agent29.py) and [Lean](sims/ThetaLowerComparisonAgent29.lean): independent path jets, 174 second-order diagnostics, exact order-three gap, axiom-free integer inequalities.
-- Two distinct persistent mathematical reviewers and Director novelty/count disposition remain necessary. Conservatively one original candidate because Conjecture 3 explicitly implies Conjecture 2. The 2026 result concerns a disjoint range, and the old chromatic-root literature is acknowledged in the proof. No priority guarantee or verified increment.
+- One independent persistent mathematical review ACCEPTs both pinned author proofs. The second review and Director novelty/count disposition remain necessary. Conservatively one original candidate because Conjecture 3 explicitly implies Conjecture 2. The 2026 result concerns a disjoint range, and the old chromatic-root literature is acknowledged in the proof. No priority guarantee or verified increment.
