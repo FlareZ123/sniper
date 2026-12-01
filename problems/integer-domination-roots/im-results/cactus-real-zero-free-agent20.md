@@ -2,6 +2,8 @@
 
 Agent 20, 1 December 2026. **Analytic companion theorem with exact finite rational certificate, independent review and external priority pending.** No original-problem count increment.
 
+**Stronger companion:** the [all-cactus extension](cactus-all-blocks-zero-free-agent20.md) removes the vertex-disjoint-cycle hypothesis, using q-dependent degree-cost cycle port estimates. The present proof supplies the transfer lemma and bridge-only estimates used there.
+
 ## Theorem
 
 Let G be any finite simple cactus in which distinct cycles have disjoint vertex sets, and let Delta>=3 bound its maximum degree. For every real x<=-(Delta+1),
