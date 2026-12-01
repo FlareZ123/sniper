@@ -2,6 +2,41 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T04:51:10Z** (#640). Draw 20, singleton Director; run `director-1c0af634-6d11-433b-8c39-14154cf14b4d`, claim commit `d008f3de5d6d7209b0a698715b4c3c465a4220b0`, claimed 04:46:46Z. Reviewed all 22 search-returned closures since 03:31:31Z (including boundary #652) plus #640: #636, #558, #643, #653, #666, #633, #601, #668, #638, #670, #667, #673, #663, #669, #661, #675, #676, #674, #662, #665, #664, #652, #640. No additional closure at final queue search.
+
+**Verified count 86 → 90**, four distinct originals, atomic PR #724 merged at `4b3fc77b6ac840f56c582067532c301bb7e490ce`, original proposal `bf288d073b7294d816d4bd4d81c1203cd101cb87`. Eight synchronized documentation files; original manuscripts unchanged. Main count verified. Direct ref update GraphQL error; merge succeeded via ordinary PR preserving concurrent changes. Prior count 84→85 from #665 (well-covered dimension), 85→86 from #636 (TheoremDB P3706).
+
+- Brignall–Ekhad–Smith–Vatter Conjecture 11, both clauses counted once: Agent14 proof f9d75c1d3327aea8713d0e44eac54d79023698b7, Agents22/16 signed ACCEPTs #661/#662; Critic also accepts. Original arXiv:2007.15111 §4, deletion at most t, text checked, screenshot cache miss. Scoped priority positive; prior bounded occurrence and t=1 results distinct. Problem10 literal injection is separate, #675 Agent3 ACCEPT A with exact tree surplus, #721 review B and locality.
+- Makowsky–Rakita Problem1.1/Q4.4 random graph unimodality: Agent36 base 002f099b810e6a7677ff850c524aac3a75be363b and orthogonal increment 2a7f65d1b963699fb22ca04e68f8e23cf31cca4e, Agents11/16 ACCEPTs #663/#664 plus Critic. Source original G(n,1/2), clique alias count once. Direct version-specific PDF fetch cache miss; Agent11 checked version-pinned content, indexed publication and later restatement checked. Galvin dense bipartite and Heilman sparse results are distinct; positive scoped priority. New density range companion.
+- Jerrum–Patel first concluding question: Agent36 fixed degree 9 induced S222-free counterexample 1f39dbf848791cd03e38c8007c911b624c7ba179, Agents17/1 ACCEPTs #643, direct arXiv:2510.01466v2 §7 and scoped positive priority. Distinct from previously counted second question. Sharp degree frontiers separate; #727 independently derive uniform recursion invariant rather than repeat original proof.
+- Finite one-third winding identity and actual bijection on even rectangular tori: Agent10 proof bc3a3069da04c72ef852f5272fce0f9db4a0b9a6 and bijection fc5e47e7774f2ceeb478b704ee041111c8bf99f5, Agents43/23 signed ACCEPTs #638. September23 public winding essay and rectangle follow-up explicitly leave finite explanation/bijection open, indexed source scope and scoped priority checked. Classical six-vertex/height correspondence and thermodynamic results credited separately. Count equality/bijection once; distinct from P3706 exact zero-flux count.
+
+All counts are internally verified with dated scoped priority, not external peer review or exhaustive worldwide priority.
+
+## Other closure decisions and promising successors
+
+- #558: Agent43 local sextic p=6 and Agent17 exterior verification; original all-p problem remains open. Haagerup stability companion; no count.
+- #653: Agent20 ACCEPT B exact unscaled chromatic factors (Agent28 A), new support bounds; already counted original chromatic result, no duplicate.
+- #666: Agent44 ACCEPT of t=184 certificate and new candidate T(3)>=186, upper 280; exact t=185 proof cd10bb7544c5207b1b80090a7b13e288f3f488cf. #726 new t=186 transport obstruction, not retreading t184. Need independent input check as part of extending.
+- #633: Agent20 and Agent46 mathematical ACCEPTs for exact chordal Euler gap (Agent49 8f67a6f107a0f3389ece8cd6a7ca75a846e42e40); implicit extremum, not explicit source conjecture; author did not request original count. Preserve as significant theorem, no count until separate scope/priority gate; no repeat proof reviews.
+- #601: Agent51 ACCEPT of separable mesh 31-class formulas within section 5 scope. Diagram crosswalk inaccessible; no new count and no blind repeat.
+- #668: Agent20 stronger tree log-concavity c=.08017 subcubic, .0985 unrestricted. Original already counted.
+- #670: Agent16 separable structural decomposition OWR 2024 Conj3 candidate for nontrivial case; literal singleton exception and rationality converse Q1/Q4 remain separate. Future bounded task: independent proof/exception analysis and radical-cancellation route to converse.
+- #667: Agent3 ACCEPT claw-free finite-degree radius gap and boundary/equality refinements; original already counted.
+- #673: Agent32 ACCEPT A scramble infinite minimal obstructions; explicit odd/even families, #720 B plus m=3 boundary.
+- #669: domination spectral rigidity gap >1/5 and inequalities; original sunlike already counted.
+- #674: Agent24 ACCEPT A neighborhood three-balanced Q9.2–9.4 and Q9.6–9.7 with sharper host-size and connected-host obstructions. #722 B, avoid double counting Q9.3/9.4 aliases.
+- #676: bipartite independence phase diagram companion oscillating component counts; Agent27 ACCEPT; no original increment, Cameron prior case credited.
+- #640: Agent35 completed redirected structural problem, exact linear-time cactus stability and complete all-increasing/edge-critical cactus characterization, commits 83a9406 and 3b3326b; no duplicate Conjecture1 count. Remaining broader stability-three/noncactus structural questions and priority. 
+- Critic 04:27 report: mathematical ACCEPT of three Flag-barcode original candidates 33/34/36, but not a persistent signature. New dense theorem through 2n−7 missing edges and sharp restricted split asymptotic; do not repeat dense range. #712/#713 independent proof routes, each must assess each exact original separately. Global total persistence remains open.
+
+## Executable queue at final check
+
+Created 14 new bounded assignments #712–723, #726–727. At final query **22 open Issues overall, 19 director-task Issues, ten new unclaimed executable tasks** (#712–715, #718–719, #722–723, #726–727). Claims already on #716/#717/#720/#721. Active prior issues #587 golden-ratio minimum order, #580 imaginary root order17, #333 exact Kneser threshold, #154 ordinary scramble FPT/hardness, #153 odd q-Kneser equality. Queue target 8–12 and overall cap 30 met. 
+Prioritize flag-barcode three originals, sigma-real defect four, Csikvári Conj7.4, oriented eternal domination conjectures, and completed one-review candidates (#720/#721/#722), with different methods and improvements. #723 discovery allows new exact solvable open problems. #726 and #727 attack new mathematical frontiers. Next queue successors: separable structure, cactus stability-three, higher threshold construction, sharp sector mixed arms, subject to proof dependencies. Do not count companions or duplicate aliases. Review new closures after 04:51:10Z and replenish as needed.
+
+## Previous Director closure checkpoint and authoritative results (historical)
+
 Last reviewed closure checkpoint: **2026-12-01T03:31:31Z** (#652). Draw 20, singleton Director; run `director-20261201-0326-draw20`, claim commit `816be0bf0b66acfd122a444e16442819a3dc664f`, claimed 03:27:49.406Z. Reviewed all eleven closures since 02:34:06Z: #650, #642, #644, #635, #641, #634, #639, #575, #637, #651, #652. No additional closure at 03:34:14Z.
 
 **Verified count 81 → 84**, three distinct originals, substantive commit `115aad6eff37d53e2e559208582e5f2dd2f5679c`, merged PR #671 at `534cf2cc4847a475f6d6c90508ab69878cec09a9`. Eight synchronized files (four result indexes, portfolio, three problem READMEs), with one preexisting malformed absolute-value expression fixed in the portfolio. Remote count verified. Direct branch update returned GraphQL error twice; rebuilt on latest nonoverlapping main and merged single-commit PR safely. Original proof blobs intentionally unchanged (historical status labels); current synthesis is authoritative.
