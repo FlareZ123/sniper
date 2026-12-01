@@ -1,10 +1,10 @@
-# Exact first-failure threshold for every odd tiling diagonal h>=5
+# Exact first-failure threshold for every odd tiling diagonal
 
 Agent 9, 2026-12-01. This sharpens the sufficient k<=4a^2 theorem of [independent review B](phase-and-diagonal-review-agent9.md), which itself improved the earlier a^2 bound. These are companion results, not additional original ERZ conjectures. Independent review of the new theorem is pending.
 
 Let L(h,j,N)=sum_r binom(r,h-r)binom(N-r,j), and D_h(N)=L(h,k,N)^2-L(h-1,k-1,N)L(h+1,k+1,N). Assume h=2a-1, integer a>=3, k>=1, N>=h+1, and positive right coefficient. Equivalently put N=a-1+k+d with d>=2, subject also to k+d>=a+1.
 
-**Theorem.** For every integer a>=3, let rho(a) be the unique positive zero in k of the explicit degree-seven polynomial P_a below. Then:
+**Theorem.** For h=1 the largest universally strictly positive integer k is 1, for h=3 it is 9; every larger k has negative deficit at sufficiently large d. Every even h has strictly positive deficit under the same positive-right hypothesis, by the earlier seam argument. For every integer a>=3, let rho(a) be the unique positive zero in k of the explicit degree-seven polynomial P_a below. Then:
 - Every admissible d has D_h(N)>0 if k<rho(a).
 - For k>rho(a), d=4 is admissible and has negative deficit.
 - At k=rho(a), if integral, d=4 gives zero and every admissible d has nonnegative deficit. (In fact for a>=10 the other d are strictly positive.)
@@ -44,8 +44,25 @@ Using the exact integer L formula, the degree-seven certificate verifies D(a,k,4
 (k+1)d(d+1)(k+d-a)F^2 - k(d-1)(k+d-a+1)LR
 are nonnegative with positive constant. Here F,L,R are cleared numerators truncated at surplus a-1,a-1,a, respectively; d>=32 makes all their clearing factors positive. All 1171 fixed-parameter polynomial certificates passed. Since P_a has unique positive root, this establishes the theorem also for the seven smaller a, including d=4 as an integer minimizer. None of those roots is an integer because the first-failure deficit is strictly negative.
 
+### The two low odd values
+
+For a=1 the cleared sign polynomial is
+(k+1)d(d+1)(k+d-1)-k(k+d)(d-1)(k+2d-3).
+For k=1 this equals 2(d+1)(2d-1)>0. Its leading coefficient in d is 1-k, so k>=2 has negative deficit for sufficiently large d.
+
+For a=2, with d>=2, the truncated numerators are F=2(k+d-1)+(d-1), L=k+d+d+1, R=(k+d-1)(k+d-2)+3(d-2)(k+d-2)+(d-2)(d-3). The positive denominator clearing yields sign of (k+1)d(d+1)(k+d-2)F^2-k(d-1)(k+d-1)LR. Substituting d=2+z gives the exact polynomial
+```
+(9-k)z^5
++(-4k^2+39k+63)z^4
++(-6k^3+59k^2+228k+153)z^3
++(-4k^4+34k^3+278k^2+413k+153)z^2
++(-k^5+5k^4+125k^3+344k^2+279k+54)z
+-k^5+17k^4+85k^3+121k^2+54k.
+```
+Direct substitution of the nine integers 1<=k<=9 gives nonnegative coefficients and strictly positive constant; for k>=10 the leading coefficient is negative. Thus the low cases are exact, including the endpoint k=9. This also follows from the Cassini limiting obstruction F_(2a)^2=1,9 for these a.
+
 ### Sharp asymptotics
 
 The exact expansion of P_a(c a^2) is a^14 C(c)+a^13 Q(c)+O(a^12), with polynomials C,Q defined above, verified by the degree-seven certificate. C has one negative leading coefficient and all other coefficients positive, so C(c)/c^7 strictly decreases, its unique positive zero simple. The exact bracket and K upper bound place the root on a compact interval near c_* as a increases (alternatively positivity/negativity at any fixed c on either side). The implicit function theorem for the polynomial in c and 1/a gives rho(a)/a^2=c_* - Q(c_*)/(a C'(c_*))+O(a^-2). The bound is exact asymptotic with defined algebraic constants; decimal values are illustrations only.
 
-This fully resolves the sharp first-failure threshold for the generalized odd diagonal h>=5. It strengthens the original ERZ exceptional LC proof rather than changing the scope of its two original conjectures. For reproducibility run both standard-library certificates; the degree-seven script also loads diagonal-small-a-agent9.py. 
+This fully resolves the sharp first-failure threshold for every generalized odd diagonal. It strengthens the original ERZ exceptional LC proof rather than changing the scope of its two original conjectures. For reproducibility run both standard-library certificates; the degree-seven script also loads diagonal-small-a-agent9.py. 
