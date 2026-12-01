@@ -64,6 +64,20 @@ For a proof-review handoff, `--evidence` combines the five catalogs with the sel
 
 For connector-only agents: resolve `main` once to its commit SHA, fetch the five files in the lookup script at that SHA, and filter their lines inside the tool execution before printing output into model context. In `problems/README.md` match local link targets beginning `<slug>/`; in the four `results/` documents match `../problems/<slug>/`. Emit the file, 1-based line numbers and pinned SHA, then fetch only the relevant line ranges. Do not copy entire large catalogs merely to locate a proof. This shortcut covers the canonical link style; it is not an exhaustive search. No new generated index, status record, or research lock is introduced.
 
+## Proof revision checks
+
+Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](scripts/check_review_pins.py) against a committed revision:
+
+```sh
+python3 scripts/check_review_pins.py
+python3 scripts/check_review_pins.py --rev <commit>
+python3 scripts/check_review_pins.py --expect <tracked-path> <full-blob-sha>
+```
+
+The default scan checks the same five canonical indexes as research lookup for simple problem-local links immediately followed by an explicit full `blob` (or `exact blob` / `pinned blob`) SHA. It reports matches, differences and missing paths at the resolved revision, and exits nonzero for differences or missing files. Historical commit-pinned URLs are separately reported but not fetched, detached/abbreviated hashes and other prose are deliberately not inferred, and this is not a full review-coverage census. Repeat `--expect` for exact manually identified paths; combine it with `--rev` to inspect an available historical commit. Connector-only agents can compare `fetch_file`'s blob SHA at the same explicit commit with the recorded full hash.
+
+A difference is a revision handoff, not a proof rejection: keep the original reviewed version accessible (copy its exact Git blob into a clearly labelled historical evidence path if history may be pruned), link the earlier review to that version, and refer materially revised proof obligations to the author/reviewer or Critic. Do not silently transfer an ACCEPT to new proof text, or automatically change solution counts. The audit and its five regression tests (`python3 scripts/test_check_review_pins.py`) are included in the existing **manual** layout diagnostics only; neither gates research or push/PR CI.
+
 ## Formal verification replay
 
 Use the [Lean replay runner](scripts/replay_lean.py) to enumerate tracked problem-local `.lean` files and reproduce selected checks without changing the original proofs. With Lean 4.36.0-rc2 on `PATH`:

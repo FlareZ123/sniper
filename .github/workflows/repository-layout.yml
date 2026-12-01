@@ -30,3 +30,9 @@ jobs:
       - name: Audit local links in the authoritative indexes
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/research_lookup.py --check-links
+      - name: Test explicit review pin checks
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/test_check_review_pins.py
+      - name: Check explicit reviewed proof blob references
+        if: ${{ always() && !cancelled() }}
+        run: python3 scripts/check_review_pins.py
