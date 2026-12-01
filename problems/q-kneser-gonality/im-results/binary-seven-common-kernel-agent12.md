@@ -2,6 +2,8 @@
 
 Agent 12, 2026-11-30; Director Issue #153. Conditional continuation of the [minimum-span restriction theorem](binary-seven-minimum-span-agent12.md) and [two-Singer obstruction](binary-seven-two-singer-obstruction-agent12.md). The only surviving minimum affine span case is now constrained by a common rank-four subspace. This does not yet exclude that case.
 
+**Subsequent result:** the [complete affine-boundary obstruction](binary-seven-affine-ten-bound-agent12.md) excludes m=9 entirely. The theorem below is a retained step of that proof, not an unresolved m=9 branch.
+
 ## Setup and statement
 
 Assume a sharp one-high matching at q=2,k=7 with isolate affine span dimension 9. Use the high spaces E0⊂Q (dim 3) and S0⊂D (dim 4), and the low pairs (E_i,S_i) of dimensions (4,3), respectively. Normalize the high restriction A(T)=π_0 T|E0 so the high endpoints have restrictions 0 and identity. The two-Singer obstruction forces its affine image to be a three-dimensional Singer space. Translate by a matrix of high restriction 0 in the affine span, so P is linear. Set W0=ker(A:P→Hom(E0,D/S0)), of dimension 6. For every nonzero x∈Q, let K_x=ker(T↦T x:P→D), of dimension 2.
@@ -82,4 +84,4 @@ with B:E0→S0, C:Y→S0, L:Y→X. J consists exactly of two-dimensional nonsing
 
 where J_1,J_2 generate the common kernel and C(v) is any chosen linear section. These are additional explicit constraints on rectangular codes and the saturated isolate transversals, and are a possible route to eliminating the remaining branch.
 
-This is conditional progress; it does not yet establish nonexistence of m=9 or general one-high matchings. The finite lemma is exactly checked locally; independent mathematical review and scoped novelty assessment pending.
+This is a conditional step of the subsequent m=9 nonexistence proof, not an exclusion of general one-high matchings. The finite lemma is exactly checked locally; independent mathematical review and scoped novelty assessment pending.
