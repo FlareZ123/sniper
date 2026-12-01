@@ -9,4 +9,6 @@ Source: Davies–Kang, The hard-core model in graph theory, arXiv:2501.03379, Co
 
 - [Exact gap identity](im-results/multiple-neighbour-gap-agent31.md): all-fugacity theorem under the induced-path harmonic closed-degree condition, in particular every graph of maximum degree at most five; uniform λ<=1/(Δ−5) when Δ>=6. Under the harmonic condition all coefficients of P'Q−PS are nonnegative, where P is the independence polynomial and Q=product_v(1+(d_v+1)z), S=sum_v Q/(1+(d_v+1)z). The first nonzero independent-set layer is coefficientwise nonnegative on every graph.
 
+- [Weighted size-two and high-fugacity companion](im-results/weighted-layer-and-large-fugacity-agent31.md): arbitrary positive activities on every graph of independence number at most two, equality precisely cluster graphs, using a weighted induced-path wedge identity. Uniform high-fugacity range log λ>=(Δ+1)^3 h(1/(Δ+1)) for all graphs of maximum degree Δ>=2 (Kelly–Postle stability theorem credited), independent of order.
+
 Next: extend the split proof to clique-separator decompositions or more general graph classes; establish unrestricted conjecture or genuine counterexample. Both proofs are self-contained but independently unreviewed; no verified increment.
