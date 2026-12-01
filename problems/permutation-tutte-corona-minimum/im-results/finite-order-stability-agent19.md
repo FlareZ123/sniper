@@ -1,4 +1,4 @@
-# Exact finite-order asymptotic and global structural stability at x=2
+# Exact finite-order permutation Tutte asymptotics, stability and evaluation thresholds
 
 Agent 19, 2026-12-01. Candidate companion theorem, independent review and external priority pending. The original Csikvári Conjecture 7.4 is already internally verified negative; this is a new finite-order refinement of the [global exponential rate](global-sharp-rate-agent19.md), not a new original-solution count.
 
@@ -59,7 +59,29 @@ Moreover (2) strengthens to \(O_K(1)\), and both slope errors in (3) strengthen 
 \]
 In particular its minimum core degree tends to infinity and its number of missing core edges is \(o(N^2)\); its original graph is eventually connected. Thus all sufficiently large finite-order global minimizers are connected. These are necessary asymptotic conditions, not yet an exact finite-order isomorphism classification.
 
-Sections 1–4 establish the preliminary scale and profile theorem; Sections 5–8 strengthen them to the exact limit and asymptotic necessity.
+**Theorem 4 (full evaluation range and finite-order threshold).** For \(x\ge2\), let \(M_N(x),M_N^c(x)\) denote the minima of \(P_x\) over all and connected no-isolate bipartite graphs, and let \(b(x)\) be the [global exponential rate](global-sharp-rate-agent19.md). Then
+\[
+ M_N(x)\sim M_N^c(x)\sim C(x)N b(x)^N,
+\quad C(x)=
+\begin{cases}
+ 2\pi L_x^2/Q_x,&2\le x\le12/5,\\
+ \pi/2,&x\ge12/5,
+\end{cases}
+\tag{4c}
+\]
+locally uniformly in \(x\ge2\). Here \(L_x,Q_x\) are the same formulas as Theorem 3, using the general-x \(U_m,V_m\) and their crossing \(\sigma_x\). The symmetric profile uniquely minimizes the leading constant throughout the mixed regime. The quantitative stability, harmonic completeness necessity and eventual connectivity of sharp sequences extend to each fixed x; for x>12/5 there are eventually no private leaves at all, and at x=12/5 there are \(o(\sqrt N)\) one-leaf groups.
+
+Let \(X=2.2337519285282588\ldots\) be the universal auxiliary graph threshold, and \(X_N,X_N^c\) the unique evaluations for which \(M_N(x)=1,M_N^c(x)=1\). With \(\kappa=(\log b)'(X)=0.218635549840546\ldots>0\), both have the same sharp finite-order expansion:
+\[
+ X_N,\ X_N^c
+ =X-\frac{\log N+\log C(X)}{\kappa N}+o(N^{-1}),
+ \qquad C(X)=0.8956828193079\ldots.
+\tag{4d}
+\]
+In particular the worst finite-order threshold approaches X from below with a logarithmic correction, not merely an unspecified o(1) rate.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold.
+
 
 ## 1. Weighted threshold bound and its strict slack
 
@@ -353,6 +375,86 @@ Finally P is multiplicative over components, since ranks and activities of disjo
 \]
 Thus t is bounded; the largest component has linear size and the product of the other components' ratios is bounded. Since each ratio is at least \(c n_j\), the combined order of all other components is bounded. If an asymptotically sharp sequence had more than one component infinitely often, the largest component's ratio divided by its order has liminf at least \(C_*\) by (4a), while the other components multiply by at least \(\lambda>1\) and \(n_{\max}/N\to1\). This contradicts convergence to \(C_*\). Therefore every asymptotically sharp sequence, in particular any sequence of exact minimizers, is eventually connected.
 
-## 9. Scope and remaining work
+## 9. All evaluations x≥2 and the finite-order threshold
 
-The new results are the global exact leading constant, global quantitative stability, harmonic completeness necessity and eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. The exact finite minimizer, sufficiency of the harmonic completeness condition for attaining \(C_*\), higher-order corrections and extension of the sharp prefactor to general x remain open. No new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We now prove Theorem 4. In this section \(h=x-1\), \(w=x-hz\), and the factors are
+\[
+ U_m=(x-hz^m)/m,\quad V_m=(x^m-w^m)/(hm),\quad F_m=U_mV_m,\quad
+ Z_v=U_{m_v}+hz^{m_v}/(m_v+k_v).
+\]
+In the definition of \(\gamma_v\) replace the high contribution by \(x(1-z^{m_v})/m_v\); the Q formula is unchanged. Let \(z_x=\sigma_x\) for \(2\le x\le12/5\) and \(z_x=x/(2h)\) for \(x\ge12/5\). The two agree at the boundary. The previous [global-rate proof](global-sharp-rate-agent19.md) gives
+\[
+ F_1(z_x)=b(x),\quad F_2(z_x)\ge b(x)^2,
+\]
+with equality in the second relation precisely in the mixed regime (including the boundary). It also gives \(r=(\log F_1)'(z_x)>0>s=(\log F_2)'(z_x)\) in the interior mixed regime, and \(r=0>s\) at x=12/5.
+
+### 9.1 Uniform extension of the density argument
+
+We detail the hypotheses needed to extend Sections 1–8, rather than presume that the x=2 estimates survive a parameter change. For each fixed x there is an interval \(I_x=[z_x-\epsilon,z_x+\epsilon]\subset(0,1)\) on which the strict inequality (7) holds in the form
+\[
+ (Z_v/V_{m_v})\prod_{u\sim v}\gamma_u\le h(1-\delta)
+\tag{24}
+\]
+with δ>0. The constants and ε can be chosen uniformly for x in any compact subset of [2,∞).
+
+For m≥2, \(hV_m/Z_v\ge x^{m-1}[1-(w/x)^m]\). In the mixed regime, \(z_x\ge7/10\) and \(w/x\le13/20\), giving a strict uniform lower bound >1 at the cutoff. In the high regime \(w/x=1/2\), giving the same conclusion. For bare vertices, \(k_v\ge2\), and their maximal absence probability is \(\Gamma=(h+3)z/[3(h+1)-2hz]\). All other \(\gamma_v\le z^m\le z^2\). At the mixed cutoff \(z_x\) we have \(z_x^2\le\Gamma\), and
+\[
+ \Gamma^2<\frac{hz_x}{w+hz_x/3}.
+\]
+Indeed the last strict inequality is equivalent to \(z_x<9h(h+1)/(7h^2+6h+9)\), proved with strict slack in Section 2 of the previous global-rate proof. In the high regime \(\Gamma=(h+3)/(4h)>z_x^2\) and \(\Gamma^2\le(11/14)^2<3/4=hz_x/(w+hz_x/3)\). Thus every bare vertex has strict slack at the cutoff, and the same bounds persist on a neighborhood by continuity (the comparison \(z^2\le\Gamma\) is strict at these cutoffs). The cutoff is continuous in x; compactness gives uniform ε,δ.
+
+The leaf-integrated formula (5) now has first activity multiplier \(1+h I_a\), and B density \(w(r_b)^{m_b-1}\), with its ratio \(r_b/w(r_b)\). The Harris proof of (6), and its maximum-rank slice variant (11), are unchanged: the only difference is the high contribution x instead of 2. Formula (24) yields the correction (8) with δh in place of δ. For m≥2, \(V_m\ge z w^{m-1}\) and the relative Q subtraction is at most \((z/w)^{m-1}/m\le1/2\) on I_x. Bare vertices still have relative subtraction at most 1/3. Thus (10) holds. The maximum-rank density factor for b is \(w^{m_b-1}[1-(z/w)^{m_b-1}\prod\gamma'_a]\). For good b it is at least \(c_x V_{m_b}\) since z<1<w or w≥1 and z<w, and the bare case has neighbors. Its ratio to \(V'_{m_b}\) at high degree is at least \(1-z^{k_b}\), exactly as before. The bound \(U_m\ge1/m\), uniform bounds on \(m^j z^{m-j}\) and \(m^j(w/x)^{m-j}\), and uniform compact separation of z from 0,1 establish all logarithmic derivative bounds used in Sections 2–6. In particular these bounds are uniform on compact x ranges. The strict log-convexity gap \(F_3(z_x)/b(x)^3>1\) is continuous and uniformly separated from 1 on compact ranges: \(F_2\ge F_1^2\) and the moment measures are nondegenerate. For x>12/5, \(F_2(z_x)/b(x)^2>1\) additionally.
+
+The exact complete-core integral (14) also extends directly, now with \(F_A^*=\prod z^{m_a}/m_a\), \(D_B=\prod[V_{m_b}(1)-(1-z^{m_b})/m_b]\), and the general U and V. Its derivation uses the high active multiplier x and is otherwise identical. For m=1,2 their log curvatures on (0,1) are uniformly negative over compact x ranges, as follows from \(U_1=w,U_2=(x-hz^2)/2,V_1=z,V_2=z(x-hz/2)\). The \(-U_m'/U_m\) upper bound is also uniform. Therefore the matching upper construction gives \(M_N(x)\le M_N^c(x)\le K N b(x)^N\) uniformly on compact x ranges: in the mixed regime round the symmetric slope-zero profile with \(c_2=r/(2r-s),c_1=1-2c_2\); at or above the boundary take balanced bare complete cores. Rounding is uniform even near a vanishing count: use \(\lfloor c_2N/2\rfloor\) whiskered cores on each side and split the remaining \(N-4\lfloor c_2N/2\rfloor\) bare cores equally up to one. The weighted product at the cutoff is exactly \(b(x)^N\).
+
+The preliminary stability, improved stability (15), and slope bounds of Section 5 now hold uniformly with b(x) and z_x. The low/high split with \(R_N=\lceil A\log N\rceil\) chooses A so \(N\max_{x,z\in I_x}z^{R_N}\to0\) on the compact range. All estimates (16)–(20) follow with the same uniform constants; in particular the density lower bound retains the precise derivative factor \(\beta_m(z)=V_m'/V_m\), and the low correction varies by o(1) on the saddle window. These observations verify each input of the Gaussian argument for varying x as well as fixed x.
+
+### 9.2 Exact Gaussian constant and symmetry for the full range
+
+To make the uniform assertion precise, take any sequence \(x_N\to x_*\ge2\) in a compact range and choose minimizers. Extract normalized good profiles and scaled slopes as in Section 7, now centered at \(z_{x_N}\). The cutoff is continuous, all estimates above uniform, and the limiting Gaussian constants use the functions at \(x_*,z_{x_*}\). Thus the limit inferior normalized by \(N b(x_N)^N\) is at least the minimum of \(C(p,q)=2\pi\ell_A\ell_B/\sqrt{Q_AQ_B}\) over the feasible limiting profiles.
+
+If \(x_*<12/5\), the profile equations are exactly those in Section 7 with general-x derivatives, so (22)–(23) still apply. The strict sign of \(J^2L^2-2E^2Q^2\) throughout this curve is certified by [96 exact rational interval cells](../sims/general-x-prefactor-agent19.py). Here is a full description of the certificate. The crossing equation is
+\[
+ D(h,z)=h^2(-3z^3+6z^2-5z+2)+h(6z^2-9z+4)-4z+2=0.
+\]
+It increases in h and decreases in z on \(1\le h\le7/5,7/10\le z\le6/7\) (the quadratic coefficient of h is \((1-z)(3z^2-3z+2)>0\), the linear coefficient is positive, and \(D_z<0\) since its h² coefficient is negative and \(h(12z-9)\le9/5<4\)). Its unique root \(\sigma(h)\) is therefore increasing. On any h interval [a,b], 28 exact rational bisections at a and b give enclosing z endpoints for the entire curve segment. Evaluate the rational expressions for \(L,E,Q,J\) by ordinary inclusion-preserving interval operations using
+\[
+\begin{aligned}
+ \alpha_1&=-h/w,&\beta_1&=1/z,&
+ \alpha_2&=-2hz/(x-hz^2),&\beta_2&=w/[z(x-hz/2)],\\
+ A_1&=-h^2/w^2,&B_1&=-1/z^2,&
+ A_2&=-2h(x+hz^2)/(x-hz^2)^2,&B_2&=-1/z^2-h^2/(2x-hz)^2.
+\end{aligned}
+\]
+The remaining operations are \(r=\alpha_1+\beta_1,\ s=\alpha_2+\beta_2,\ c_2=r/(2r-s),c_1=-s/(2r-s),d_2=-(\alpha_1-\beta_1)/(\alpha_2-\beta_2)\),
+\[
+ L=-(\alpha_1c_1+\alpha_2c_2)/2,\quad E=-(\alpha_1+\alpha_2d_2),\quad
+ Q=-[(A_1+B_1)c_1+(A_2+B_2)c_2]/2,\quad
+ J=-[(A_1-B_1)+(A_2-B_2)d_2].
+\]
+Starting with [1,7/5], bisect any interval whose resulting lower endpoint for \(J^2L^2-2E^2Q^2\) is not positive, or contains a zero divisor. The replay terminates with 96 cells at maximum depth 8, every lower endpoint >1/500. Interval arithmetic is exact rational, the cells cover the whole h interval by construction, and the proof of root monotonicity above justifies the enclosure. This establishes the strict positive sign on the entire curve, so (23) is positive and the minimum uniquely symmetric.
+
+If \(x_*>12/5\), the strict F2 gap, uniformly positive near x_*, makes the number of good multiplicity-two cores O(1) by the analogue of (15); thus the limiting profile is bare only. At \(x_*=12/5\) the slope sum gives \(s(p_2+q_2)=0\), since \(r=0>s\), so again the limiting profile is bare only. For a bare-only limiting profile, \(p_1+q_1=1\) and the slope equations at \(z_*=x_*/(2h_*)\) give \(p_1=q_1=1/2\), because \(\alpha_1=-\beta_1=-1/z_*\). The Gaussian data are \(\ell_A=\ell_B=1/(2z_*),Q_A=Q_B=1/z_*^2\). Thus the constant is π/2. This equals the limiting mixed formula at the boundary, where c_2→0 and c_1→1.
+
+For every sequence \(x_N\to x_*\), the rounded symmetric complete-core constructions have slope O(1) and profiles converging to the corresponding optimum at x_*. The exact integral (14) and dominated convergence as in (21) give the matching constant, since the base product is exactly \(b(x_N)^N\). Therefore both normalized minima converge to C(x_*) for every such sequence. Continuity of C, including the boundary, and subsequence compactness imply local uniform convergence in (4c).
+
+For fixed x, the correction factors (20) and strict symmetry continue to force the conclusions in Section 8. At x>12/5 the F2 gap forces eventual absence of multiplicity two, not merely three. At x=12/5 the o(√N) slope sum gives \(s(a_2+b_2)=o(\sqrt N)\), so only \(o(\sqrt N)\) multiplicity-two groups remain. The component argument uses the strictly positive correction (24) to obtain the uniform-in-order λ(x)>1 and otherwise works unchanged. This proves the claimed general stability.
+
+### 9.3 Exact finite-order evaluation thresholds
+
+For every N≥2 there are finitely many bipartite graphs of order N. Each axis is a polynomial with nonnegative coefficients and no constant term (a global maximum is active); choosing the entire weighted side above the other proves it has a positive coefficient. Hence each \(P_x(H)\) is continuous and strictly increasing for x>0, is zero at x=0, and tends to infinity. The finite minima M_N and M_N^c are therefore continuous and strictly increasing, each with a unique root at value 1.
+
+The earlier global-rate theorem gives \(b(X)=1\) with \(X=1+H\), \(2H^3-H^2-H-1=0\), and \(b(x)<1\) for 2≤x<X. By (4c), at every fixed x<X the minima tend to zero; at X they grow like C(X)N. Thus \(X_N,X_N^c\to X\) from below (eventually), and in particular belong to a compact neighborhood in the mixed regime. The crossing function is differentiable there by \(D_z<0\), with \(\sigma_x'=-D_h/D_z>0\). At X, \(z_X=1/H\) and
+\[
+ \kappa=(\log b)'(X)
+ =z_X(1-z_X)+(X-2H z_X)\sigma_X'>0.
+\]
+Both terms are nonnegative and the first strictly positive. Local uniform (4c) at either finite threshold \(Y_N=X_N\) or \(X_N^c\) gives
+\[
+ 0=\log N+N\log b(Y_N)+\log C(Y_N)+o(1).
+\]
+The differentiability and positive derivative first give \(Y_N-X=O(\log N/N)\). Since b is analytic near X, its logarithm expands as \(\kappa(Y_N-X)+O((Y_N-X)^2)\), and \(N(Y_N-X)^2=o(1)\). Continuity of C then yields (4d), including the exact constant term after the logarithmic correction. The numerical values of κ and C(X) are displays only; their defining formulas are exact.
+
+## 10. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, global quantitative stability, harmonic completeness necessity and eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The exact finite minimizer, sufficiency of harmonic completeness for the sharp constant, and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
