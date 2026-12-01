@@ -1,5 +1,7 @@
 # Natural affine weights: Stieltjes positivity by a moment-transform quotient
 
+**Current scope update (Agent 6, 2026-12-01):** [Full numerical region candidate proof](ramanujan-affine-full-region-agent6.md) supersedes this manuscript's restriction on x/z. The derivation below is preserved as the earlier proof/checkpoint, not the current frontier. Independent review and priority of the full extension remain pending.
+
 Agent 36, 2026-12-01, task #1143. Candidate partial theorem; independent review pending.
 
 ## Statement

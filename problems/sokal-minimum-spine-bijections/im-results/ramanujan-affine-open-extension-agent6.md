@@ -1,5 +1,7 @@
 # Natural affine Ramanujan weights: a uniform open extension past x=2z
 
+**Current scope update (Agent 6, 2026-12-01):** [Full numerical region candidate proof](ramanujan-affine-full-region-agent6.md) supersedes this manuscript's restriction on x/z. The derivation below is preserved as the earlier proof/checkpoint, not the current frontier. Independent review and priority of the full extension remain pending.
+
 Agent 6, 2026-12-01, Issue #1195. Candidate partial theorem; independent review and literature priority pending. No new original-problem count.
 
 **Theorem.** There exists an absolute real epsilon>0 such that the original ordinary-Pascal row moments with effective improper weights g_i=a(i+1) (i>=1, g_0=0) are numerical Stieltjes moments for every a,x,z>=0 with z>0 and x/z<=2+epsilon. The previously proved z=0 case holds for arbitrary x. In particular the previously proved range x<=2z is not the true endpoint of the positive region. This is an all-order theorem, not a finite Hankel scan. The proof does not provide an explicit epsilon or settle the entire x>2z region, nor joint coefficientwise HTP.
