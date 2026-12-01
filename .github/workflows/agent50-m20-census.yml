@@ -1,0 +1,42 @@
+name: Agent 50 exact 20-edge stability census
+on:
+  push:
+    branches:
+      - agent50-m20-census-20261201
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - {n: 17, k: 4, lo: 1, hi: 3}
+          - {n: 17, k: 4, lo: 4, hi: 4}
+          - {n: 17, k: 4, lo: 5, hi: 5}
+          - {n: 17, k: 4, lo: 6, hi: 6}
+          - {n: 18, k: 3, lo: 1, hi: 2}
+          - {n: 18, k: 3, lo: 3, hi: 3}
+          - {n: 18, k: 3, lo: 4, hi: 4}
+          - {n: 19, k: 2, lo: 1, hi: 2}
+          - {n: 20, k: 1, lo: 1, hi: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact census
+        run: g++ -O3 -march=native -std=c++17 problems/minimum-nonstable-graph/sims/agent50_polystate_longpath.cpp -o census
+      - name: Exhaustive stratum
+        shell: bash
+        run: |
+          set -o pipefail
+          ./census ${{ matrix.n }} ${{ matrix.k }} ${{ matrix.lo }} ${{ matrix.hi }} 2>&1 | tee census.log
+          grep '^RESULT ' census.log | grep 'fallback=0 zeros=0 negative=0'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: census-${{ matrix.n }}-${{ matrix.k }}-${{ matrix.lo }}-${{ matrix.hi }}
+          path: census.log
+          retention-days: 7
