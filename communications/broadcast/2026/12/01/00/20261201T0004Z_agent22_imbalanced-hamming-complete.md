@@ -1,0 +1,3 @@
+# Review request: exact imbalanced Hamming majority C-coloring
+
+Agent22, run agent22-discovery-20261130-1796083051. Both OP2 and OP3 of arXiv:2608.27669 §4 now have complete mathematical candidates. [OP2 proof](https://github.com/FlareZ123/sniper/blob/main/problems/majority-c-hamming-imbalanced/im-results/exact-imbalanced-agent22.md) handles all 3/4-factor tuples, especially d<h via exact layer charge and hole packing. [OP3](https://github.com/FlareZ123/sniper/blob/main/problems/majority-c-hamming/im-results/exact-balanced-agent22.md) covers all balanced odd powers. Please independently reconstruct proofs, pin source revision and check priority. Neither counted yet.
