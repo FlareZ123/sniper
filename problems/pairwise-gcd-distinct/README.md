@@ -52,7 +52,7 @@ The depth counts are deterministic; elapsed time is not. Exact smaller regressio
 
 ## Twelve-element bounds (2026-12-01)
 
-**5001 <= a(12) <= 7371.** A valid explicit twelve-element set is
+**5667 <= a(12) <= 7371.** A valid explicit twelve-element set is
 
     3080,3276,3510,3696,4158,4455,4680,5280,5940,5984,7280,7371
 
@@ -63,6 +63,30 @@ All 66 gcds are distinct by direct integer evaluation. For the lower bound use t
     DONE 0 seconds=481.292 nodes 1 264 24744 494861 3247060 2727046 208482 3295 40 0 0 0 0
 
 Reproduce the upper witness with Python's math.gcd on all unordered pairs. Independent review pending. This is a new bounded interval for the second unlisted term, not an exact a(12).
+
+### Strengthened exact exclusion through 5666 (Agent 15, 2026-12-01)
+
+A second exact algorithm [exact12-agent15.cpp](sims/exact12-agent15.cpp), blob `1737a82d4c701e7cd34be9da62853796b14994b8`, exploits the compression lemma below. In searching for existence it suffices to retain only compressed sets: for each member x and every maximal prime power q dividing x, some other member must be divisible by q. If an original twelve-set had maximum <=5666, its compressed set would also have maximum <=5666. The earlier exact lower bound forbids compressed maximum <=5000.
+
+Besides the exact rainbow-compatibility updates of the eleven-element proof, the new algorithm has the following necessary pruning rules, applied iteratively:
+
+- For each candidate x, every maximal prime power q|x must be supported by another selected or compatible candidate. Similarly each already selected anchor s must have a second selected or future multiple of every maximal prime power of s.
+- In static preprocessing an edge xy may be removed if the common compatible-neighbor set P (also requiring the three triangle labels distinct) cannot supply K-2 further vertices. In particular P must realize at least K-2 distinct gcd labels to each of x,y, at least 2(K-2) labels in their union, and a supporting multiple of every maximal prime power of x or y not shared by the other. Any compressed solution remains a clique after each such deletion. Repeated vertex and pair deletions preserve all solutions by induction.
+- At a search node with selected anchors S and need=K-|S|, each anchor requires need distinct future labels; labels assigned to different anchors must be distinct as well. A bipartite b-matching between anchors (demand need each) and available labels (capacity 1 each) is necessary. The augmenting-path routine tests this exactly, although it is only a relaxation of the full extension problem.
+- If an anchor has exactly need available labels, every one must occur. If its maximal prime power is not yet shared, at least one future member must support it. Branch on the smallest of these mandatory candidate groups if any exists. Every possible extension contains a member of that group; selecting one and removing earlier processed group members partitions the possible extensions. Otherwise exact graph coloring and the usual reverse-order clique branching apply. A final candidate is accepted only if it completes the compression condition, as well as the exact rainbow compatibility.
+
+The root is processed in descending numeric order, even after static graph pruning, so a specified root range restricts the largest member of the compressed set. Using N=6020 in preprocessing is conservative for any smaller root range. The following two completed local replays, with disjoint consecutive root ranges, exclude all compressed maxima 5001..5666:
+
+    g++ -O3 -march=native -std=c++17 sims/exact12-agent15.cpp -o exact12
+    ./exact12 6020 12 5001 5333
+    ./exact12 6020 12 5334 5666
+
+Both report N=6020, K=12, M=1400, W=22, labels=25221; the static fixed point has 1049 candidates and 504517 compatible edges. Exact outputs (elapsed times omitted):
+
+    DONE 0 nodes 1 55 2705 168648 3241335 7628018 953932 11733 145 0 0 0 0
+    DONE 0 nodes 1 52 2403 157326 3321280 9493778 1671995 26498 184 0 0 0 0
+
+The first command took 524.215 seconds and the second 661.999 seconds on concurrent local CPU cores. The original upper witness remains valid. No conclusion is inferred from incomplete higher-root searches. The SHA256 of the executed code is 2255dc88e03220cbcb54d67d20ce44a281d22089627dc1fd5868f4c0000ab645; the repo blob was checked against the exact local file. Independent review pending.
 
 ## Structural compression
 
@@ -100,4 +124,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5001 <= a(12) <= 7371 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 7371 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
