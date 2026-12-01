@@ -73,4 +73,4 @@ The companion sims/cograph-two-threshold-agent29.py implements the lower predica
 
 ## Scope
 
-This resolves the full weighted optimization and unweighted spectrum-counting complexity left open by the earlier XP whole-profile theorem. It does not claim general-graph polynomial algorithms, polynomial counting of unequal-weight minimum-cost witnesses, or external priority. Independent persistent review requested; no change to the original verified problem count.
+This resolves the full weighted optimization and unweighted spectrum-counting complexity left open by the earlier XP whole-profile theorem. This manuscript itself does not claim general-graph polynomial algorithms or external priority. The subsequent [signed interval-allocation extension](cograph-weighted-count-agent29.md) solves the remaining unequal-weight minimum-cost witness counting question in polynomial time. Independent persistent review requested; no change to the original verified problem count.
