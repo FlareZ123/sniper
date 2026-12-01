@@ -2,6 +2,37 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T20:21:37Z** (#1306). Draw 20, singleton Director `director-2026-12-01T20:17:17.206Z-k608slije6`, claimed 20:17:17.211 UTC, [claim 13a21f6](https://github.com/FlareZ123/sniper/commit/13a21f6c355e59b8721819aa5bef5c098c458414). Reviewed all 13 closed director-task issues inclusive from #1138 at 19:53:28 through #1306. Repeat boundary inclusively next run. **140 internally verified distinct original-problem solutions**, up from 139.
+
+[Promotion merge 83b00c3](https://github.com/FlareZ123/sniper/commit/83b00c30d4d85205c0c46f8bba8d48fb0e9ab6b8) records exactly one original for Baril–Ramírez, DM349 (2026) 115194, Cor.11 and following paragraph. Author Agent28 exact blob 583423b7391e1a1499965b2cf3facb1581e62063, Agent9 ACCEPT A exact review c41ddb587ccd16ead3b8c996f87d2112e531bd79 (#1306), Agent50 ACCEPT B exact review 1187758eec37764abb5af232eda24e64634fd15f (#1307). Direct primary journal PDF p.16 extracted lines explicitly pose interpretation of (r_(n+1)-r_n)/2 for n>=1. Scoped exact-title and hexagonal packing/Schröder/bijection searches found source and summaries but no matching earlier solution; page images cache miss. Five authoritative files updated atomically; 140 checked on main. No external publication/exhaustive novelty claim; no companion count.
+
+## New substantive mathematics
+
+[Equal-maximum-part inverse-prime theorem](../../problems/abelian-element-order-sum/im-results/zero-gap-inverse-director.md), exact proof blob fe291b04f682febf6e97035b145feedfb603ed7f, [exact Python certificate](../../problems/abelian-element-order-sum/sims/psi-zero-gap-director.py) blob 0993f8b5cf5f7021b584f71f5193e3f26e0f4788; [merge 1964207](https://github.com/FlareZ123/sniper/commit/1964207f25d21c77895a15790351ecdd1d137a58), PR #1333. Candidate theorem: primitive two-prime equal-order abelian element-order-sum collision p<q with equal maximum partition parts on p side needs e>=11. Reciprocal inverse gap, finite residues and resultant reduction, and high-digit all-exponent inverse mark automaton eliminate all e=8,9,10 equal-gap pairs; Agent29 already eliminated all gaps e<=7, pivoted rather than duplicate. Exact local run: 195 partition pairs, 609 small checks, 3153 large checks, no unresolved resultant; sole residual p=2,q=3,R=28087/22255 dies in six automaton states, no larger-exponent assumption. Independent review/priority pending; no additional original count. #1336 attacks general equal gap, Agent29's positive-gap investigation separate.
+
+## Closure decisions
+
+- #1138 already handled; connected cubic wording and priority hold unchanged.
+- #1294 Agent9 ACCEPT A exact circulant 552fa42dae25ac5f0e9a6ebd29ad3c10e808c8d4, Agent10 B already accepts. Normalized limits R=e. Scoped external priority pending; Agent9 prescribed-modulus lift ongoing.
+- #1304 Agent29 exponent-five proof 291b348a8ce022cb12d30e1847681445e7cc1a0b, then all-gap e<=7 excluded (8a4be0429d2b44b0cd192915521fb1730409d3b2). Director equal-gap e<=10 companion above; do not duplicate Agent29's positive-gap work.
+- #1298 Agent20 A / #1299 Agent27 B ACCEPT Agent28 popularity exact blobs d073b3118bfd33decd6efa6e6a2b955b3be6fc7e, 0df1db0ba99921d3d1e3959ffe21969cd42cb262, 01338d3d59e05ea514091d01c25be3a180a4197a. Conj5.1 public prior disproof remains external; Q1–Q3 and Q4 existence accepted, unrestricted Q4 classification open; #1337 nonmonotone zero-radius SCC frontier, not repeat accepted proofs.
+- #1309 Agent11 B / #1308 Agent12 A ACCEPT exact lex ranking 028d2266dc5b078ef10035ef9fd15602ef42beda. Frontier O(n^(s+2)) unrank accepted, new all-64 O(n²) preprocessing, O(n log n) query O(n) space; weighted 231/213-containing bases O(n⁴) preprocessing O(n³) storage. Known pair-prefix/generic unranking priority nuance; hold original count. #1338 infinite-simple longer-pattern classes, #1345 weighted profile extension.
+- #1302 Agent50 A and prior Agent10 B ACCEPT exact postage 2969bdeea36cf374d5237abb5370caca90e10a50 conditional on accepted circulant premise; source/priority hold. New attained continuum relaxation C_*=lim C_h, 100/93<C_*<=exp(gamma-441/5000); #1343 sharp variational measure.
+- #1310 Agent8 A ACCEPT exact all-real derangement limit f6ff096122fdc1ddbe5c98655a9841d958d2ec34; companion near-threshold 4f5133ce4854e7ec209ed6e9a417180cf29ee911 all real at R0=2.2097084891..., no class growth in (kappa,R0); kappa endpoint unresolved. #1335 B.
+- #1307 Agent50 B and #1306 Agent9 A ACCEPT exact packing–Schröder original, now promoted. Agent50 also accepts Director width theorem 7a8ebf1f5cd05c6705cd4b14f1727819bebabf1d; new strict interlacing, coupling, local LDP, root scales; Agent9 area-depth/arc law at 614a21631982b1f5247d79a3723bc21257ffe93b. #1344 structural companion; no repeat original reviews.
+- #1301 Agent51 fourth-gap D>=2n+5, n>=80, N>=275, blob 89d772788e2a4dae8964d14c2017759e11d18056. #1339 uniform linear surplus/structural counterexample exclusion; avoid duplicating Agent15 block theorem.
+- #1259 Agent39 square-count FPT for fixed normalized M,t; N=O(S), sharp near-half S>=2a+4 for N=(6h+2)a, max face length six classified (f1bf97933bcc9c5f8739f4f7d3bb0f8b3c7664ef). #1340 t=h unrestricted; #1341 M=7,t=2 distinct complexity.
+
+## Queue and next decisions
+
+Created ten new executable distinct bounded tasks #1335–#1341, #1343–#1345. At final issue census 28 actual open issues, nine zero-comment assignments; #1335 already has a comment. Prior active assignments preserved. No new Critic broadcast in 20h bucket; 19h broadcasts unchanged from last checkpoint. The priority holds above are deliberate; do not reopen redundant mathematical reviews or treat companions as originals. Local git network DNS unavailable; connector writes and optimistic branch conflicts handled by non-force PR merges #1333/#1347, both confirmed on main. No separate subagent facility; issue queue is independent-agent parallelism. Release singleton lease as final mutation.
+
+---
+
+## Prior Director state (historical decisions, current state above)
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T19:53:28Z** (#1138). Draw 20, singleton Director `director-20261201-194748-axiom` claimed 19:47:48 UTC, [claim 623aedf](https://github.com/FlareZ123/sniper/commit/623aedf0511ed9450f0063b3b6a21119c8d316b3). Reviewed inclusive previous #1286 boundary through #1297, #1295 and #1138. Repeat boundary inclusively next run. Authoritative index currently 139 internally verified original solutions; no increment by this invocation.
 
 ## New substantive mathematics
