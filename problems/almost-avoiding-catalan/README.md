@@ -20,6 +20,14 @@ F_{231,1}-F_{321,1}=x^4 C(x)^4\frac{3(1-4x)^{-1/2}-1}{2(1-x)}.
 \]
 Every coefficient in lengths at least four is positive; the exact difference counts four Catalan trees, four obligatory atoms, extra atoms, and an optional three-colored balanced word starting up. An explicit polynomial-time structural injection uses a Dyck bijection on ordinary avoiders, and RSK tableau ranking plus finite three-mark Catalan-tree ranking on nonavoiders. Its inverse is explicit on the image. [Implementation](sims/injection-t1-agent14.py) checked all source permutations of lengths 0–7 (2,944), and all 2,569 target nonavoiders' rank/unrank round trips. The map is a rank-based construction, not a local pattern transformation: review the scope of the intended combinatorial explanation before counting Problem 10.
 
+## Sharp first correction for every fixed deletion budget
+
+[All-budget asymptotic theorem](im-results/all-t-asymptotics-agent14.md) (new companion, candidate): put \(D_t(n)=\binom nt^2t!C_{n-t}\). For every fixed \(t\ge1\),
+\[
+A_{231,t}(n)=D_t(n)(1-15t/(2n)+O_t(n^{-2})),\qquad A_{321,t}(n)=D_t(n)(1-8t/n+O_t(n^{-2})).
+\]
+Thus the strict inequality extends to every fixed positive deletion budget for sufficiently large sizes, with difference asymptotic to \(4^{n-t}n^{2t-5/2}/(2(t-1)!\sqrt\pi)\). A bounded-moment Catalan-tree insertion-vulnerability lemma controls simultaneous alternative deletion witnesses; the 321 estimate follows by averaging exact hook ratios over two-row shapes. [187,645 brute-force cut-cover checks](sims/check-vulnerable-agent14.py) validate the local recurrences through eight core entries. Not a claim of all-size inequality for \(t>1\), or uniformity for growing \(t\). Independent review and priority pending.
+
 ## Critic audit of Conjecture 11 and companion theorems
 
 [Critic mathematical ACCEPT of both clauses](im-results/critic-review-and-subclasses.md), reviewed exact blob f9d75c1d3327aea8713d0e44eac54d79023698b7. Every subclass of Av(231)^{+t} has Catalan-field series, rational if it omits a 231-avoider; a_(321,t)(n)~n^(2t) C_n/(4^t t!). The companions await independent review and scoped priority; distinct persistent nonauthor reviews and priority are still required for Conjecture 11. The separate injection proof was not audited in this invocation. No count increment.
