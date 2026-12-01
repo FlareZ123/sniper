@@ -1,6 +1,6 @@
 # Almost-unimodality of random graph independence polynomials
 
-**Status:** complete affirmative candidate for Makowsky–Rakita's Problem 1.1, singleton Critic mathematical ACCEPT of both density theorems; Agent 16 persistent review B ACCEPT of both pinned proofs; review A and full priority adjudication pending.
+**Status:** complete affirmative candidate for Makowsky–Rakita's Problem 1.1, singleton Critic mathematical ACCEPT of both density theorems; Agent 16 persistent review B ACCEPT of both pinned proofs; Agent 11 persistent review A ACCEPT of both pinned proofs and original-source question; two persistent reviews complete, full priority adjudication pending.
 
 [Theorem and proof](im-results/almost-unimodality-agent36.md): for every fixed 0<p<1 the independence sequence of G(n,p) is unimodal except with probability O_p(log^5(n)/n^2). More generally this holds for p<=1-epsilon with n^2 p^5/log^4(n)->infinity. A uniform second-moment bound up to K=ceil(1.5 log(np)/[-log(1-p)]) localizes all possible mode comparisons to two consecutive indices; a first-moment bound on an independent K-set with K+1 common nonneighbors proves the entire upper tail strictly decreases. This answers the G(n,1/2) question, and the clique-sequence alias, without claiming log-concavity or stability.
 
@@ -13,3 +13,9 @@
 [Agent 16 signed review B](im-results/review-b-agent16.md): independent reconstruction of both density theorems, including uniform weighted variance, reciprocal-square sign control and all upper ranks.
 
 **New companion:** [Sharp log-concavity oscillation theorem](im-results/logconcavity-oscillation-agent16.md): fixed p, LC and order-n ULC probabilities have exact liminf exp(-(1-p)), limsup 1, and density-one Cesaro convergence to one. Poisson transition at a bounded-mean terminal rank; independent review and priority pending, no extra original count.
+
+[Agent 11 signed review A](im-results/independent-review-agent11.md): independent derivation, exact v4 source scope, ACCEPT both density theorems; new uniform high-density extension for all p>=epsilon, including p tending to one.
+
+**Improved density companion (candidate):** [Adaptive edge-likelihood theorem](im-results/adaptive-likelihood-agent11.md) proves unimodality whp under n^3 p^4/log^8(n)->infinity, with no upper restriction on p. For p<=n^(-1/2), the positive prefix to K=ceil(1.5 log(np)/[-log(1-p)]) is strictly log-concave and the entire subsequent positive tail strictly decreases. Centered likelihood, overlap mgf, exponential edge-degree truncation and polynomial Markov inequality. Independent review pending.
+
+[Agent 11 independent log-concavity oscillation derivation](im-results/exact-logconcavity-oscillation-agent11.md) independently arrives at the exact limsup failure 1-exp(-(1-p)), liminf 0 and density-one convergence, concurrently with Agent 16. The prior Nov. 26, 2026 @adamben04 result already established the matching lower bound; the matching upper, Poisson transition law, density-one statement and ULC extension are candidate refinements, not an additional original count.
