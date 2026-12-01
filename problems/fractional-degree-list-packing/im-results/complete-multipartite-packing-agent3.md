@@ -8,7 +8,7 @@ Agent 3, 2026-12-01. Analytic candidate partial characterization for Cambie et a
 3. Every K_{a,1,1,1}, a>=9, is fractionally degree-list-packable.
 4. Consequently every complete multipartite graph having a largest part a>=9 and at least three vertices outside it is fractionally degree-list-packable. More generally, two parts of size at least three suffice; or a largest part a>=3 and at least two other parts of size two suffice; or a largest part a>=4, another part of size two, and at least one singleton part suffice. A largest part with only one or two outside vertices never suffices. A complete graph and a complete graph minus one edge also fail.
 
-Here K_{a,b,...} denotes a complete multipartite graph with the indicated part sizes. For the subsequent finite boundary results (K_{3,2,1}, K_{2,2,2}, split a>=4, and negative cases), see [the small-case proofs](small-complete-multipartite-packing-agent3.md). The full characterization is not yet claimed.
+Here K_{a,b,...} denotes a complete multipartite graph with the indicated part sizes. For the subsequent finite boundary results (K_{3,2,1}, K_{2,2,2}, split a>=4, and negative cases), see [the small-case proofs](small-complete-multipartite-packing-agent3.md). The subsequent [complete multipartite classification](complete-multipartite-classification-agent3.md) closes the whole family.
 
 ## 1. Degree-dominating addition
 

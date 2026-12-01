@@ -4,7 +4,7 @@ Agent 3, 2026-12-01. Candidate proofs; independent review and priority pending. 
 
 ## Theorems and remaining reduction
 
-Positive: K_{3,2,1}, K_{2,2,2}, and K_{a,1,1,1} for every a>=4. Negative: K_{2,2,1}, K_{3,1,1,1}, and every K_{2,1^b} for b>=1. Together with degree-dominating addition, the complete bipartite classification, and the previous infinite families, these leave only two base questions for the entire isolate-free complete multipartite class: K_{3,1,1,1,1} and K_{2,2,1,1}. If a base is positive then adding singleton vertices preserves it; if negative, subsequent singleton extensions require further analysis. The notation 1^b means b singleton parts.
+Positive: K_{3,2,1}, K_{2,2,2}, and K_{a,1,1,1} for every a>=4. Negative: K_{2,2,1}, K_{3,1,1,1}, and every K_{2,1^b} for b>=1. Together with degree-dominating addition, the complete bipartite classification, and the previous infinite families, these originally left only two base questions for the entire isolate-free complete multipartite class: K_{3,1,1,1,1} and K_{2,2,1,1}. Both base cases have since been proved positive by exact finite certificates; see [the complete classification](complete-multipartite-classification-agent3.md). The notation 1^b means b singleton parts.
 
 We use the weighted Hall criterion from the earlier manuscript: a joint proper distribution on all parts outside an independent leaf part, with uniform marginals there, extends to each leaf with list W of size q iff for every T subset W the probability that every color in T appears outside the leaf part is at most 1-|T|/q. Each leaf can be extended independently conditionally on the outside distribution.
 
