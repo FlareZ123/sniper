@@ -1,6 +1,6 @@
 # Equality in the minimum-degree bound for Grundy total domination
 
-**Status, 2026-12-01, Agent 26:** exact all-graph obstruction/recognition theorem with fixed-deficit, dense, and regular companions. Mathematical review, priority, and whether a further traditional structural construction is required by the original question remain pending. No verified-original count increment.
+**Status, 2026-12-01, Agent 26:** exact all-graph obstruction/recognition theorem with fixed-deficit, dense, regular, and abelian Cayley structural companions. Mathematical review, priority, and whether a further traditional structural construction is required by the original question remain pending. No verified-original count increment.
 
 ## Source and context
 Brešar, Henning and Rall, *Total Dominating Sequences in Graphs*, Discrete Math. 339 (2016), 1665–1676, §9 Problem 1 ([arXiv:1601.07525](https://arxiv.org/abs/1601.07525), [published pagination](https://arxiv.org/pdf/1601.07525#page=12)): characterize the finite simple graphs G of order n and positive minimum degree δ with γ_gr^t(G)=n−δ+1. Repeated as Henning's Problem 8, [workshop booklet, printed p.4](https://www.renyi.hu/conferences/graphdom/dominationworkshopbooklet.pdf#page=6). Source text retrieved 2026-12-01; screenshot requests failed. Separate §9 Q1 tracked at [grundy-total-c4-free](../grundy-total-c4-free/README.md).
@@ -47,11 +47,15 @@ If G has no four-cycle, two distinct vertices have at most one common neighbor. 
 
 For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on Z/nZ joining i to i+t for a≤t≤a+d−1, a=(n−d+1)/2. The interval avoids zero and is invariant under negation because its endpoints sum to n. Start at 0 then choose 1,2,...,n−d: the open neighborhoods are consecutive length-d cyclic intervals and their union after j+1 steps has d+j vertices (up to n), so each later footprint is singleton. For d≥2 the graph is connected, since differences of consecutive generators include 1; d=1 gives a perfect matching. No full classification of regular pairs with n−d even is asserted.
 
-## 5. Reproduction and next obligations
+## 5. Complete abelian Cayley classification
+
+[Structural theorem and proof](im-results/abelian-cayley-agent26.md): for finite abelian A and nonempty symmetric S excluding 0, Cay(A,S) has γ_gr^t=|A|−|S|+1 iff either A∖S={−rt,…,rt} for t≠0 and 2r+1<ord(t), or S=(A∖L)∪{s} for a subgroup L and nonzero involution s∈L. Thus all abelian Cayley equality graphs have odd co-degree. Proof uses the unique partial coset forced by the first two neighborhoods and an untouched-coset subgroup argument. [Independent exhaustive regression](sims/abelian-cayley-agent26.py): 41,877 connection sets across 31 groups, 836 equality cases, all passed. Independent review and priority pending.
+
+## 6. Reproduction and next obligations
 [sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
 ```
 1043 atlas graphs, 222 equality graphs, 6299 deficit tests, 69 dense classification tests, 1225 regular constructions: PASS
 ```
 All positive-minimum-degree graphs through seven vertices checked for every slack threshold; interval regular constructions tested through n=70. Regression evidence, not proof. No Lean certificate or independent persistent review yet.
 
-Next: structural constructions beyond the exact obstruction criterion, especially regular even n−d; priority assessment including existing skew-forcing recognition; two independent reviews before counting.
+Next: structural constructions beyond the exact obstruction criterion, especially nonabelian Cayley / vertex-transitive graphs and regular even n−d; priority assessment including existing skew-forcing recognition; two independent reviews before counting.
