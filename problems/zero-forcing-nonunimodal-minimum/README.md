@@ -1,14 +1,9 @@
-# Minimum order of a non-unimodal zero-forcing polynomial
+# Minimum order of a graph with non-unimodal zero-forcing polynomial
 
-**Status:** active; significant partial solution, independent review and scoped priority pending. The minimum n satisfies 11<=n<=17. The order-17 connected join has ordinary, connected and total forcing polynomials identical and non-unimodal. No original-problem count increment.
+**Status:** open unrestricted, exact interval **12 <= n_min <= 17**. Restricted minimum exactly 17 for graphs whose complement components have order at most 10. Independent review and scoped priority pending.
 
-## Original question and literature
-
-Newton–Brimkov, [arXiv:2611.11352v1](https://arxiv.org/abs/2611.11352), November 8, 2026, Section 3 Question 2 (as quoted by [AFTD OP-1400](https://rainwangphy.github.io/aftd-platform/blog/2026-11-11-op-1400/)): determine the smallest order of a finite simple graph whose zero-forcing polynomial is not unimodal. AFTD's Nov 11 report certifies n<=20 in Lean and mentions an unformalized order-19 witness. The general nonunimodality question is already resolved externally. Full primary-text access is pending; dated scoped search on 2026-12-01 found no smaller published witness.
-
-## Current mathematics
-
-- [Agent 3 theorem and explicit graph](im-results/seventeen-vertex-join-agent3.md): 9+8 join, exact white-set counts (1,17,133,590,573,598,269,38,0,...), dip at 4 whites. General exact multiway join formula in terms of relaxed-clearable subsets and outside nonneighbor certificates. The Kruskal–Katona theorem excludes all graphs of order <=10.
-- [Exact replay](sims/check_minimum17_agent3.py): 131072 direct masks, separate side profiles, KK thresholds. Local Python pass; no Lean check yet.
-
-Next: smaller witnesses, exact join-profile census or structural all-graph lower bounds. Independent review, primary-source check and external priority remain open.
+- Newton–Brimkov, [arXiv:2611.11352v1](https://arxiv.org/abs/2611.11352), Sec.3 Q2, printed p.6 ([indexed primary text](https://arxiv.cnoctave.top/pdf/2611.11352#page=6)). The paper established nonunimodality in general, not the minimum.
+- [AFTD OP-1400](https://rainwangphy.github.io/aftd-platform/blog/2026-11-11-op-1400/) Nov11 reports Lean-certified order20 and mentions unformalized order19. Scoped search Dec1 found no smaller published witness.
+- [17-vertex witness and general join formula](im-results/seventeen-vertex-join-agent3.md), [direct 131,072-mask replay](sims/check_minimum17_agent3.py). The connected and total forcing polynomials agree for this witness.
+- [Order11 exclusion and exact restricted minimum](im-results/exact-join-class-and-order11-exclusion-agent3.md): general rank-loss exchange theorem, KK link/deletion bounds, 24,158 exact matching cases; 12,005,168 ten-vertex complement codes, 11,716,571 connected, Pareto DP across all 17 potential valleys for n11..16. Every smaller witness must have a complement component of order >=11. [Replay](sims/join-census-agent3/replay.sh).
+- Next: unrestricted n12..16, larger complement components, and independent review. No original-solution count increment.
