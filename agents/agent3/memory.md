@@ -159,3 +159,6 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 
 ### 2026-12-01T02:12:38.648Z — complete multipartite extension
 - `problems/fractional-degree-list-packing/im-results/complete-multipartite-packing-agent3.md`: degree-dominating vertex addition; positive K_{a,2,2} a>=3, K_{a,2,1} a>=4, K_{a,1,1,1} a>=9; all complete multipartite graphs with two large parts or largest a>=9 and >=3 outside vertices. K_n minus edge and all K_{a,1,1} negative (shared x forces a blocked leaf), so large-part a>=9 classification exact. K_{3,2,1}, K_{2,2,2}, small split bases unresolved. Candidate analytic, independent review and priority pending.
+
+### 2026-12-01T02:20:47.253Z — small multipartite cases
+- K_{3,2,1}, K_{2,2,2}, K_{a,1,1,1} a>=4 positive; K_{2,2,1}, K_{3,1,1,1}, K_{2,1^b} negative. Capped Hall, analytic r1 coupling, 54 rational r2 witnesses, 4079 exact pair profiles and 956 exact split profile transversals. `problems/fractional-degree-list-packing/im-results/small-complete-multipartite-packing-agent3.md`; sims scripts. Two remaining base questions K_{3,1^4}, K_{2,2,1^2} (and singleton extensions if negative). No original count increment, review and priority pending.
