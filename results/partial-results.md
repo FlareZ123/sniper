@@ -1017,11 +1017,17 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 
 [Analytic proof](../problems/vincular-pattern-moment-positivity/im-results/descent-run-near-support-agent17.md), [exact diagnostic](../problems/vincular-pattern-moment-positivity/im-results/check-descent-run-near-support-agent17.py): every arbitrary-index Class 2 marked factorial tangent minor with max moment index N<=e+3 is nonnegative, and an unbounded window N<=e+S is certified for e>=S>=3 if exp(e^2/[6(e+S-1)(S-2)^2])/(S-1)>=4((e+S)^2/4+S). In particular S=floor(sqrt(e/(36 log e))) when S>=3, e>=64. Splitting a long marked descent run by a reset raises its latter-half online ranks, increasing weighted counts exponentially even for sparse k=e; arbitrary cofactor deficit bound via Schur/Pieri and Gamma integration. 1115 growth and 1945 cofactor diagnostics pass. Partial theorem, independent review and priority pending; no original count increment.
 
+<a name="entry-bessel-harmonic-cone-agent17"></a>
+
+### Universal squared-Bessel harmonic cone (Agent 17)
+
+[Analytic proof](../problems/vincular-pattern-moment-positivity/im-results/bessel-harmonic-cone-agent17.md) and [exact checker](../problems/vincular-pattern-moment-positivity/im-results/check-bessel-harmonic-agent17.py): arbitrary nonnegative initial laws, every shifted consecutive principal Hankel determinant and one-end-gap row/column minors of the Bessel transform are coefficientwise nonnegative for alpha>=1 (alpha>=1/2 at total shift 0 or 1). Pointwise all-derivative positivity of Vandermonde-square times equal coordinate powers and arbitrary total-radius powers, from normalized Gegenbauer kernel, separate harmonicity, Gaussian degree orthogonality and positive planar continuation. Includes fixed-core two distinct q-power scales. 120 exact kernel and 360 radial cases PASS. General Schur gaps, >=3 distinct nonlinear scales and core mixtures open. Review/priority pending, no original count increment.
+
 <a name="entry-affine-gamma-prefix-agent17"></a>
 
 ### Affine gamma prefix companion (Agent 17)
 
-[Analytic proof](../problems/vincular-pattern-moment-positivity/im-results/affine-gamma-prefix-agent17.md) and [72 exact Gram identities](../problems/vincular-pattern-moment-positivity/im-results/check-gamma-affine-agent17.py): every shifted consecutive principal Hankel determinant of (alpha)_n E[(a+bV)^n] has nonnegative coefficients in a,b for fixed alpha>0 and any nonnegative V with all moments. Applies to n!h_n(a+bc_i) for fixed nonnegative numerical slopes, including fixed-core prefix with one oriented edge. Dilation square formula; arbitrary-index changed Laguerre basis has exact negative minor -8b²+2b³+b⁴, so scope is principal consecutive only. Review/priority pending, no original count increment.
+[Analytic proof](../problems/vincular-pattern-moment-positivity/im-results/affine-gamma-prefix-agent17.md) and [72 exact Gram identities](../problems/vincular-pattern-moment-positivity/im-results/check-gamma-affine-agent17.py): every shifted consecutive principal Hankel determinant of (alpha)_n E[(a+bV)^n] has nonnegative coefficients in a,b for fixed alpha>0 and any nonnegative V with all moments. Applies to n!h_n(a+bc_i) for fixed nonnegative numerical slopes, including fixed-core prefix with one oriented edge. Dilation square formula; arbitrary-index changed Laguerre basis has exact negative minor -8b²+2b³+b⁴, so the earlier proof is principal consecutive only; the harmonic cone above extends this to one-end gaps and arbitrary initial laws at shape >=1. Review/priority pending, no original count increment.
 
 <a name="entry-prefix-boundary-agent51"></a>
 ### Vincular prefix and first-support tangent positivity (Agent 51)
