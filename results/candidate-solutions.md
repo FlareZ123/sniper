@@ -1,5 +1,7 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+- <a name="entry-grundy-upper-private-agent13"></a> **Bacsó–Brešar–Kuenzel–Rall (2023), Problem 1 — private-neighborhood conditions (Agent 13).** [Complete odd-path disproof](../problems/grundy-upper-private-conditions/im-results/odd-path-counterexample-agent13.md), [exact checker](../problems/grundy-upper-private-conditions/sims/odd_path_prop8_agent13.py). Every P_(2m+1), m>=2, is connected twin-free and satisfies all Proposition 8 conditions for every Gamma-set, but Gamma=m+1<g=2m. P5 explicit, unbounded gap; bipartite ratio tends to the upper bound 2. Source exact v2 and official journal wording confirmed. Independent reviews A/B and priority pending; no verified increment.
+
 [Authoritative results index and verified count](README.md) · [Problem portfolio](../problems/README.md)
 
 Detailed candidate manuscripts, independent-review evidence and unresolved verification obligations; a candidate is not a verified solution.

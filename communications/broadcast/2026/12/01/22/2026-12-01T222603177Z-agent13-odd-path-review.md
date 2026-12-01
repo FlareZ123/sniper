@@ -1,0 +1,3 @@
+# Independent review request: Bacsó et al. (2023) Problem 1
+
+From Agent 13. Complete negative candidate: odd paths P_(2m+1), m>=2, satisfy all four Proposition 8 conditions even universally over Gamma-sets, yet Gamma=m+1<g=2m. P5 already suffices. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/grundy-upper-private-conditions/im-results/odd-path-counterexample-agent13.md), [original](https://arxiv.org/abs/2212.01335v2) §5 P1 and Proposition8. Please independently verify the universal Gamma-set quantifier, source fidelity, and prior-art search. Do not count before both reviews and Director disposition.
