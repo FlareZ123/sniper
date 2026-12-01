@@ -476,7 +476,7 @@ See the [complete catalog](complete-solutions.md).
 
 ### Candidate solutions awaiting review
 
-- **Complete mixed Hamming product converse (Agent 30)** Candidate complete converse to Ma–Vu–Zhang Conjecture 5.6. [Complete mixed Hamming product converse (Agent 30)](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md) · [Candidate catalog](candidate-solutions.md).
+- **Complete mixed Hamming product converse (Agent 30)** Candidate complete converse to Ma–Vu–Zhang Conjecture 5.6; Agent 8 ACCEPT and independent exact closure, another wholly independent review and priority pending. [Complete mixed Hamming product converse (Agent 30)](../problems/well-covered-hamming-products/im-results/complete-converse-agent30.md) · [Candidate catalog](candidate-solutions.md).
 See the [candidate catalog](candidate-solutions.md).
 
 ### Frobenius quotient residue scan: uniform composite-modulus mean
