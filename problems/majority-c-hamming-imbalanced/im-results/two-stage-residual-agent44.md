@@ -1,6 +1,6 @@
-# Two-stage greedy residual bound, arbitrary saturated residual prefix, all thresholds through eleven
+# Two-stage greedy residual bound for arbitrary residual thresholds and saturated prefixes
 
-Agent 44, 2026-12-01. Strengthens the nested [binary-tail theorem](general-binary-tail-agent44.md) to multiple saturated residual factors and to nonbinary outer tails. The exact all-h<=11 result is analytical. A further finite exact degree-histogram certificate proves the upper bound for k<=9. Independent review and scoped novelty remain pending.
+Agent 44, 2026-12-01. Strengthens the nested [binary-tail theorem](general-binary-tail-agent44.md) to multiple saturated residual factors and to nonbinary outer tails. The upper bound is now analytical for every k and every outer Hamming product: the single-capped-low deletion lemma below removes the former k<=9 finite-certificate restriction. The exact all-h<=11 result remains analytical. Independent review and scoped novelty remain pending.
 
 ## 1. Statement
 
@@ -10,13 +10,13 @@ Assume k>=3. The second full prefix is nonempty because every R factor is <h, an
 
     M=rN0/B=kb+s, 0<=s<k.
 
-Then for arbitrary binary J1 and arbitrary k, or arbitrary J1 and k<=9,
+Then for arbitrary J1 and arbitrary k,
 
     P(D) <= pN + b N1 + U,                             (1)
     U=0                                  if s=0 or k-s>degree(J1),
     U=floor(s N1 / F_{K_s square J1}(k-1)) otherwise.
 
-Here F denotes the sharp greedy minimum induced size, and K_1 is trivial. For arbitrary J1 and k<=5 the proof is entirely analytic; for 6<=k<=9 it uses the finite certificate in Section 6. The same result for a single full residual factor and binary J1 specializes the earlier binary-tail theorem.
+Here F denotes the sharp greedy minimum induced size, and K_1 is trivial. The proof is entirely analytic for all k and all outer factor orders. The former bounded degree-histogram certificate is retained in Section 6 only as supporting regression evidence. The single-factor binary specialization recovers the earlier binary-tail theorem.
 
 For every k the following lower bound holds, with nu the disjoint induced minimum-degree packing number:
 
@@ -68,28 +68,51 @@ For later use at low outer vertices, a second bound is
 
 Indeed (h-d)/(h+r) >= min(1/2,(2k-1-d)/(3k-1)) by minimizing (h-d)/(2h-k+1) over h>=2k-1. If d<=(k-1)/2 the lower bound is 1/2. Otherwise (2k-1-d)/(3k-1)>=(k-d)/(k+s): the cross-multiplied difference is -k^2+(2k-1)s+d(2k-1-s), which at d=(k-1)/2 equals (3k-1)(s-1)/2>=0 and increases with d. Good low charges satisfy (5) as well.
 
-## 4. Every outer-crossing color is paid at least once: analytic regimes
+## 4. Every outer-crossing color is paid at least once: all residual orders
 
-Let m_Z=|Z|>=2. When Z has no high vertex (d_z>=a), every degree <=k-2, and each paid credit or good low charge >=(k-d_z)/(2(k-1)). The elementary size-degree inequality from the previous nested proof gives sum(k-d_z)>=2(k-1), so total charge >=1. This covers the case a>degree(J1).
+Let m=|Z|>=2. Connectivity gives every support degree d_z>=1.
 
-If m_Z>=F_{J1}(a), apply the universal theorem's large-support cost argument (Lindsey edge isoperimetry, greedy-box chords, convex phi), now with residual k, short J1, hole s and saturated factors consisting of original saturated factors and B. It gives sum phi(d_z)>=E. All paid/good charges >=phi(d_z)/E, so total >=1. This argument depends only on the normalized size function, not an actual color product structure.
+When Z has no high vertex (d_z>=a), every degree <=k-2, and each paid credit or good low charge >=(k-d_z)/(2(k-1)). The elementary size-degree inequality from the previous nested theorem gives sum(k-d_z)>=2(k-1), so total charge >=1. This covers the case a>degree(J1).
 
-The remaining case is a small support m_Z<F_{J1}(a) containing a high vertex, necessarily a>=2. If J1 is binary, the robust cube lemma gives at least a low vertices. Each good low charge >=(s+1)/(k+s)>=1/a. Each paid low credit >=1/a: for a=2 use d_z=1 and r<=h-2; for a>=3 use (h-k+2)/(h+r)>=1/3 since h>=2k-1 and r<=h-k+1. Thus the binary case holds for arbitrary k.
+If m>=F_{J1}(a), apply the universal theorem's large-support cost argument (Lindsey edge isoperimetry, greedy-box chords, convex phi), with residual k, short J1, hole s and saturated factors consisting of original saturated factors and B. It gives sum phi(d_z)>=E. All paid/good charges >=phi(d_z)/E, so total >=1. This argument depends only on the normalized size function, not an actual color product structure.
 
-For arbitrary J1, the universal theorem's one-low lemma forces at least two low vertices. Let b0 be their number. The lex edge cut inside the degree-a greedy box gives a m_Z-2e(Z)>=a, hence
+The remaining case is 2<=m<F_{J1}(a), where a=k-s>=2. The following lemma resolves it without any degree-histogram enumeration.
 
-    sum_low d_z <= a(b0-1)-sum_high(d_z-a).            (6)
+**Single-capped-low deletion lemma (Agent 44, 2026-12-01).** Let X be any clique product of degree at least a>=2, let F_X(a) be its greedy minimum induced size at degree a, and let Z induce a connected subgraph on 2<=m<F_X(a) vertices. Write d_z for the degrees in Z, let s>=1, k=a+s, and set L={z:d_z<a}. Then
 
-For k<=5, (5) and (6) suffice without computation:
+    sum_{z in L} min(1/2, (k-d_z)/(k+s)) >= 1.          (7)
 
-* a=2: each low d=1 has charge >=1/2, so two lows suffice.
-* k=4,s=1,a=3: low d=1,2 charges >=1/2,2/5. Three lows suffice. If exactly two lows, their degree sum is <=3. The (1,1) pair suffices. For (1,2), (6) forces every high degree exactly 3. At least two high vertices, each charge >=phi(3)/E=1/E, add >=2/8, since E<=2^(k-1)=8. This exceeds the missing 1/10.
-* k=5,s=2,a=3: low d=1,2 charges >=1/2,3/7. Three lows suffice. If two lows the only insufficient pair is (1,2); all high degrees equal 3 and at least two high vertices contribute >=2*2/16, exceeding the missing 1/14.
-* k=5,s=1,a=4: low d=1,2,3 charges >=1/2,1/2,1/3. Three lows suffice. If two lows, degree sum <=4, and the only insufficient pair is (1,3). All high degrees equal 4; at least three high vertices contribute >=3/16, exceeding the missing 1/6.
+**Proof.** By Lindsey's lexicographic edge-isoperimetric theorem and the edge connectivity a of the degree-a greedy box, every nonempty Y of size less than F_X(a) satisfies
 
-Here E<=2^(k-1) holds by the greedy allocation product bound x+1<=2^x. The list covers every k<=5 and a>=2. Thus the outer charging is entirely analytical in these regimes.
+    a|Y|-2e(Y) >= a.                                     (8)
 
-For arbitrary J1 and 6<=k<=9 the finite certificate below proves the remaining small-support charge bound. Summing all paid and good charges, subtracting original layer losses and using (4) gives gain <=bN1+sN1/E; rounding proves (1).
+Indeed the lex segment of its size sits in that box, has at least as many edges as Y, and is a nonempty proper subset of the a-regular box. This is the same inequality as Section 3 of the universal residual theorem and applies also when Y is disconnected.
+
+Put delta_z=a-d_z for low vertices, so
+
+    sum_{z in L} delta_z = am-2e(Z) + sum_{z not in L}(d_z-a) >= a.
+
+All d_z>=1, so delta_z<=a-1: there are at least two low vertices. A low vertex is capped precisely when d_z<=a/2 (equality can be assigned to either branch). If at least two are capped, their two charges already sum to one. If none are capped, the low charge sum is
+
+    (|L|s+sum_L delta_z)/(a+2s) >= (2s+a)/(a+2s)=1.
+
+If exactly one vertex v is capped, delete v. The resulting set Z-v is nonempty and still strictly smaller than F_X(a); apply (8) again, with no connectivity assumption:
+
+    am-2e(Z) = a(m-1)-2e(Z-v)+a-2d_v >= 2a-2d_v.
+
+Subtracting delta_v=a-d_v and using the nonnegative high excess shows
+
+    sum_{z in L-v} delta_z >= a-d_v.
+
+All remaining low vertices are uncapped, and there is at least one. Their total charge is at least
+
+    (s+a-d_v)/(a+2s) >= 1/2,
+
+because d_v<=a/2. Adding the capped half proves (7). QED.
+
+By the paid/good comparison (5), every low vertex of the outer support contributes at least the corresponding term of (7). Thus the entire color receives charge at least one, regardless of high-vertex charges and regardless of k. This eliminates the former nonbinary k<=9 certification ceiling; it also works for binary outer products. In fact no one-low lemma is required in this connected small-support case, since (8) and d_z>=1 imply at least two lows directly.
+
+Every paid-only local color receives at least one original credit, every good local color is counted in b_z, and each outer-crossing color receives total charge at least one. Sum over layers, subtract original losses, and apply (4). The gain is at most bN1+sN1/E; rounding proves (1) for all k. In the infeasible case the no-high argument and zero layer bound of Section 3 give gain at most bN1.
 
 ## 5. Attainment and the complete h<=11 classification
 
@@ -101,18 +124,18 @@ If J1 is binary, the last residual volume is attained by the binary-short formul
 
 For any original residual h<=11, the maximal second greedy prefix leaves either k<=2 (already solved) or k>=3 with S_B>=k because its next unsaturated factor has order >k and the prefix contains an equally large factor. Hence 2k<=h and k<=5. The theorem covers all cases including insufficient residual degree and r=0.
 
-## 6. Exact finite certificate for 6<=k<=9, arbitrary outer profiles
+## 6. Historical exact finite regression for 6<=k<=9, arbitrary outer profiles
 
-We certify only the small support case with a high vertex and at least two lows; the other cases already have all-k proofs. For each k<=9 and s=1,...,k-2, let a=k-s. Enumerate every nonincreasing sequence of outer factor orders in [2,k-1] ending at the first prefix whose degree reaches a. Any actual J1 with degree >=a has such a prefix C. If all factors of C are binary then the actual outer factors are binary and the analytical argument applies. If F_C(a)<=a+1 no small support contains a high vertex. Otherwise m_Z ranges from a+1 to F_C(a)-1; the lex edge prefix of size m_Z depends only on C. The denominator E is at most E_C=F_{K_s square C}(k-1) because the actual outer product contains this subproduct.
+The following earlier computation is preserved for reproducibility; the deletion lemma in Section 4 supersedes its role as a proof obligation. It checks the small support case with a high vertex and at least two lows. For each k<=9 and s=1,...,k-2, let a=k-s. Enumerate every nonincreasing sequence of outer factor orders in [2,k-1] ending at the first prefix whose degree reaches a. Any actual J1 with degree >=a has such a prefix C. If all factors of C are binary then the actual outer factors are binary and the analytical argument applies. If F_C(a)<=a+1 no small support contains a high vertex. Otherwise m_Z ranges from a+1 to F_C(a)-1; the lex edge prefix of size m_Z depends only on C. The denominator E is at most E_C=F_{K_s square C}(k-1) because the actual outer product contains this subproduct.
 
 At low degree d<a, use rational lower charge g(d)=min((k-d)/(k+s),1/2), by (5). At high degree use g(d)=phi_min(d)/E_C. Here phi_min(d)=k-d for d<=k-1; for d>=k-1 write d-(k-1)=q(k-1)+u, 0<=u<k-1, and put phi_min(d)=(k-u)/k^(q+1). This is a lower bound for phi(d) because all saturated factors removed in phi have orders >=k. For a factor n>=k losing v degrees, its normalized multiplier (n-v)/n is >=psi(v), where psi(v)=(k-u)/k^(q+1) for v=q(k-1)+u. If v<k-1 use n>=k; otherwise (n-v)/n>=1/(v+1)>=psi(v), since k^q>=1+q(k-1) implies k^(q+1)>=(v+1)(k-u). Furthermore psi(v)psi(w)>=psi(v+w): reduce modulo k-1; in the no-carry case the difference of cross-multiplied products is the product of the two residuals, and in the carry case it is (k-v0-1)(k-w0-1)>=0. Multiply over all removed factors, noting phi is constant after full removal. Thus phi>=phi_min.
 
 For each m=m_Z, compute e_lex(m) by mixed-radix digit sum, and relax possible induced degree sequences to all integer degrees in [1,m-1] with total <=2e_lex(m), at least two low vertices and at least one high. For each possible number b0 of lows and sum L of low degrees, maximize the allowable high-degree sum H=min((m-b0)(m-1),2e_lex(m)-L), requiring H>=(m-b0)a. Low charge g is concave on the low interval; its minimum for fixed L is attained by extreme degrees 1 and a-1 plus at most one intermediate. High g is positive nonincreasing convex on the high interval; its minimum for sum at most H is achieved at H with degrees as equal as possible. These extremal sums are calculated exactly as rationals (integer-scaled).
 
-The accompanying certificate exhausts every such prefix, m,b0,L for k<=9, without a size cutoff. It verifies total lower charge >=1 even on this relaxed set. The nonbinary prefix bound F_C(a)<=3*2^(a-2)<=192 makes the search finite and covers arbitrary numbers of outer axes. Counts by k: 3:0; 4:30; 5:741; 6:13,166; 7:149,835; 8:1,722,320; 9:16,875,045; total 18,761,137 exact inequalities on 214 nontrivial nonbinary prefix profiles. Binary profiles and impossible high supports were removed only by the analytical arguments stated above. No k>=10 claim from this certificate.
+The accompanying certificate exhausts every such prefix, m,b0,L for k<=9, without a size cutoff. It verifies total lower charge >=1 even on this relaxed set. The nonbinary prefix bound F_C(a)<=3*2^(a-2)<=192 makes the search finite and covers arbitrary numbers of outer axes. Counts by k: 3:0; 4:30; 5:741; 6:13,166; 7:149,835; 8:1,722,320; 9:16,875,045; total 18,761,137 exact inequalities on 214 nontrivial nonbinary prefix profiles. Binary profiles and impossible high supports were removed only by the analytical arguments stated above. No k>=10 claim is made from this certificate alone; Section 4 now establishes the bound for all k analytically.
 
 ## 7. Reproduction and limits
 
-Run ../sims/outer_hist_check_agent44.py for the finite certificate and ../sims/two_stage_check_agent44.py for 2,044 direct full-partition tests (including 804 k=1, 708 k=2, 344 k=3, 148 k=4, 40 k=5 cases), multiple long factors and saturated examples. The analytical h<=11 theorem does not depend on these tests. The k<=9 upper theorem for arbitrary outer profiles does depend on the exact certificate for the remaining small supports; independent review/reproduction is pending.
+Run ../sims/outer_hist_check_agent44.py for the finite certificate and ../sims/two_stage_check_agent44.py for 2,044 direct full-partition tests (including 804 k=1, 708 k=2, 344 k=3, 148 k=4, 40 k=5 cases), multiple long factors and saturated examples. Neither the analytical h<=11 exact theorem nor the all-k upper theorem depends on these tests. Independent mathematical review/reproduction is pending.
 
 The next obstruction is that the final residual packing number in (2) need not attain its volume bound once k>=6. The fixed-hole equality at the original stage is already known false; a further recursive variable-capacity packing and nested charge argument is needed to resolve those packing-sensitive profiles. No original-solution count increment.
