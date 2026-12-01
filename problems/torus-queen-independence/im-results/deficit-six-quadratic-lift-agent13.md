@@ -1,6 +1,6 @@
 # Six-deficit exclusion by global quadratic moment lifting (Agent 13)
 
-**Status:** new computer-assisted partial theorem; independent mathematical review and literature priority pending. Using the earlier coarse nonnegativity and signed two-support modular certificates, this proves Q_3(25)<=618. At n=49 this argument eliminates every weighted deficit-six profile; the [canonical six-support extension theorem](deficit-six-p7-agent13.md) closes the six-distinct-fiber case, giving Q_3(49)<=2394. No complete original-problem count increment.
+**Status:** new computer-assisted partial theorem; independent mathematical review and literature priority pending. Using the earlier coarse nonnegativity and signed two-support modular certificates, this proves Q_3(25)<=618. At n=49 this argument eliminates every weighted deficit-six profile; the [canonical six-support extension theorem](deficit-six-p7-agent13.md) closes the six-distinct-fiber case, giving Q_3(49)<=2394. The subsequent [cubic theorem](deficit-seven-p5-agent13.md) improves the p=5 bound to 617. No complete original-problem count increment.
 
 ## 1. Coarse arrays and carry-aware global moments
 
@@ -69,4 +69,4 @@ All cases contradict the signed two-support theorem. The rank census covers all 
 
 ## 5. Next work
 
-The [canonical six-support extension theorem](deficit-six-p7-agent13.md) successfully implements the sparse quadratic residual test at p=7. Higher weighted deficits may benefit from the same signed subtraction, particularly double-fiber lifting via the adjugate argument. The next open deficit is seven at both prime squares.
+The [canonical six-support extension theorem](deficit-six-p7-agent13.md) successfully implements the sparse quadratic residual test at p=7. Higher weighted deficits may benefit from the same signed subtraction, particularly double-fiber lifting via the adjugate argument. The subsequent cubic theorem excludes deficit seven at p=5; the next open deficits are eight at p=5 and seven at p=7.

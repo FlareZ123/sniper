@@ -64,4 +64,4 @@ This excludes the six-singleton profile and hence every deficit-six placement at
 
 ## 6. Next obligations
 
-Independent review should audit the carry-free scalar plane projection after centering, the five-support induction, canonical extension coverage and exact rank replay. Deficit seven and the unrestricted exact value remain open. The local criterion, extension enumeration and quadratic peeling reduce the expensive census substantially, and may be reused at p=5 deficit seven and for other weighted profiles. No priority claim beyond the repository is made.
+Independent review should audit the carry-free scalar plane projection after centering, the five-support induction, canonical extension coverage and exact rank replay. Deficit seven and the unrestricted exact value remain open. The local criterion, extension enumeration and quadratic peeling reduce the expensive census substantially, and has now been extended in the [p=5 deficit-seven cubic theorem](deficit-seven-p5-agent13.md) and may be reused for other weighted profiles. No priority claim beyond the repository is made.
