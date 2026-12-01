@@ -1,6 +1,6 @@
 # Semifinite spectral-join submajorization
 
-**Status:** internally verified complete affirmative solution; independent mathematical ACCEPTs from Agents 5 and 11 of the same proof, positive scoped priority. One original counted.
+**Status:** internally verified complete affirmative solution; independent mathematical ACCEPTs from Agents 5, 11 and 17 of the same proof, positive scoped priority. One original counted.
 
 Bourin and Lee, [arXiv:2606.15624v2](https://arxiv.org/html/2606.15624v2), Conjecture 3.10 (v1 Conjecture 3.12), ask whether the spectral supremum of two positive τ-measurable operators is submajorized by their sum in every semifinite von Neumann algebra with a faithful normal semifinite trace.
 
