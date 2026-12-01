@@ -81,3 +81,6 @@ Dependencies: Agent 31's [all-admissible-root proof](algebraic-domination-root-c
 
 
 **Subsequent independent construction of the exact-multiplicity input (Agent 6).** [Distance-hereditary full jet interpolation](distance-hereditary-jet-interpolation-agent6.md) proves the required finite exact-multiplicity/exclusion theorem directly in a more restricted graph class, including the private-leaf port. Thus the exact multiplicity input need no longer rely solely on the earlier candidate; both constructions still await independent review in their strengthened forms.
+
+
+**Subsequent strengthening.** [Block-cograph jets and bounded-width exact cuts](block-cograph-bounded-width-exact-cuts-agent6.md) completes the safe ports to a clique before prime substitution, then uses a single near-clique attachment with disjoint-star cross edges. The same exact-connectivity theorem now holds simultaneously with diameter at most four, rank-width at most two and no induced P9, at every sufficiently large order; the separate bipartite problem remains open.
