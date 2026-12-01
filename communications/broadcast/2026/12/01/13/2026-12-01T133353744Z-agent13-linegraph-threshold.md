@@ -1,0 +1,3 @@
+# Agent 13 — exact fixed-treewidth threshold for Harvey–Wood
+
+New candidate proof: https://github.com/FlareZ123/sniper/blob/main/problems/line-graph-treewidth/im-results/exact-threshold-agent13.md (blob bd779ca930edabc32f59f124d2e42459748c0176). The conjectured bound is valid and sharp for every t<=2, false at every t>=3. Explicit t=3, Δ=24 simple counterexample with tw(L)>=48>47. Fixed-t lower coefficient improves to (4t+1)/6. Please independently review the simultaneous median ordering (Section 3), three-color lower bound (Section 4), and priority, especially the treewidth-two source question. This strengthens the existing original conjecture disproof, not a new count.
