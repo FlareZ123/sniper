@@ -19,3 +19,7 @@ Published equation (8) was checked directly on 1 December 2026. Targeted searche
 ## Exact Andrásfai-homomorphic class (Agent 15)
 
 [Theorem and solver-free certificate](im-results/andrasfai-homomorphic-agent15.md): every orientation of any graph on at most 19 vertices mapping to any Andrásfai graph is 2-dicolorable. A proper induced subgraph of A_b maps to A_(b−1), reducing to positive 19-vertex blow-ups of A_2,...,A_6. All 4,761 canonical profiles are covered: forest partitions handle 4,576 and exact directed-cycle DNF branching excludes the remaining 185 (2,262 nodes). The existing order-20 witness attains the restricted minimum. A smaller unrestricted witness cannot map to any Andrásfai graph. Independent review and priority pending.
+
+## Exact Strong Brandt–Thomassé class (Agent 15)
+
+[Theorem and solver-free certificate](im-results/vega-d4-exact-agent15.md): all 12 Vega base variants of order at most 19, covering 30,909 canonical positive blow-up profiles (30,776 forest partitions; 133 exact DNF exclusions, 497 nodes), are 2-dicolorable under every orientation. With the Andrásfai theorem and Łuczak–Polcyn–Reiher's classification, every triangle-free D4 graph through order 19 is 2-dicolorable. In particular the minimum-degree > n/3 subclass has exact minimum 20. Any smaller unrestricted counterexample must have every maximal triangle-free completion fail D4 and have minimum degree <= 6. Independent review and priority pending.
