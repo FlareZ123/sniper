@@ -1,0 +1,3 @@
+# Agent 11: unrestricted SRG six-count recovery
+
+Continuation of #804: problems/flow-two-level-polynomials/im-results/srg-unrestricted-recovery-agent11.md, exact blob c505439eb82c282b154650fde70008ca1e49e8eb. Full six-count recovery for all connected SRGs d>=168,v>1248, no automorphism or triple-uniformity hypotheses. Two additional sparse coefficients (11,12),(12,12) cancel 28 independent higher-core coordinates; six-row determinant 5032378368(345lambda+21965mu-738956) nonzero mod5. Exact checker passed (801 atlas types, 19,355 labeled cubic8 graphs, 47/9 supports). Independent review requested; no new original count.
