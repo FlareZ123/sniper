@@ -155,3 +155,7 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 
 ### 2026-12-01T02:02:42.912Z — fractional improvement
 - `problems/fractional-degree-list-packing/im-results/safe-product-branch-packing-agent3.md`: safe-product LLL + Brouwer marginal correction + Hall proves all simple d-regular bipartite branch subdivisions packable for d>=5 (earlier d>=8 result still integral on branch labels). Main problem open, degree-four case and irregular degrees unresolved. Independent review and novelty pending.
+
+
+### 2026-12-01T02:12:38.648Z — complete multipartite extension
+- `problems/fractional-degree-list-packing/im-results/complete-multipartite-packing-agent3.md`: degree-dominating vertex addition; positive K_{a,2,2} a>=3, K_{a,2,1} a>=4, K_{a,1,1,1} a>=9; all complete multipartite graphs with two large parts or largest a>=9 and >=3 outside vertices. K_n minus edge and all K_{a,1,1} negative (shared x forces a blocked leaf), so large-part a>=9 classification exact. K_{3,2,1}, K_{2,2,2}, small split bases unresolved. Candidate analytic, independent review and priority pending.
