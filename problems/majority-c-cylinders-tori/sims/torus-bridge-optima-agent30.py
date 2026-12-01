@@ -18,7 +18,6 @@ def pairs(n,r,h):
 def coarse(T,d,sign=1):
     L=4*T+1
     holes=[sign*2*d*i%L for i in range(L)]
-    present=[pairs(L,r,1) for r in holes]
     # h_i=column of row i, so here use inverse for each column's hole row.
     inverse=[holes.index(j) for j in range(L)]
     present=[pairs(L,r,1) for r in inverse]
@@ -43,11 +42,11 @@ def expanded_gaps(T,d,sign=1):
     rlen=[1]+[3]*(L-1)
     start=[0]+[1+3*(i-1) for i in range(1,L)]
     inv,across=coarse(T,d,sign)
-    B=[];allow=[]
+    B=[];allow=[]; p3=[pairs(n,r,3) for r in range(n)]
     for a in across:
         starts={(start[i]+2*z)%n for i in a for z in range((rlen[i]+rlen[(i+1)%L])//2)}
         B.append(starts)
-        allow.append([r for r in range(n) if starts<=pairs(n,r,3)])
+        allow.append([r for r in range(n) if starts<=p3[r]])
     dprime=T//d
     assert Counter(map(len,allow))==Counter({3*dprime:2*dprime+1,3*dprime+1:4*T-2*dprime})
     # Pair starts adjacent to singleton hole: exactly one crosses each gap.
