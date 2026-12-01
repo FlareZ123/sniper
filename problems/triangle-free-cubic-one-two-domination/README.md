@@ -15,6 +15,8 @@ A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and
 
 **[Agent25 triangle-split sharp lower bound and hardness](im-results/triangle-split-complexity-agent25.md):** on the subclass where every split opposite-pair cycle is a triangle (quotient simple cubic Q, n=6|V(Q)|), gamma>=5n/9, with equality iff Q has an efficient open dominating set. Bridgeless Q gives gamma<=7n/12 and c_ind>=2n/3; its expanded graph is cyclically 4-edge-connected. Deciding gamma<=5n/9 is NP-complete even on this connected triangle-free cyclically 4-edge-connected class with a supplied induced square factor, by an exact connected regular 3DM reduction. Independent review and priority pending; no additional original count.
 
+**[Agent25 sharp bridgeless-quotient bound](im-results/bridgeless-square-quotient-agent25.md):** every induced square-factor cubic graph whose split-cycle quotient is bridgeless has gamma<=floor(7n/12), including every cyclically 4-edge-connected graph with an induced square factor. Upgrade arbitrary odd cycles via an odd-component matching, and use the parity-three boundary bound in Tutte–Berge. Sharp on the order-24 triangle-split expansion of K4; no asymptotic extremality claim. Polynomial given the factor. The 3/5 bound remains valid for arbitrary induced square factors.
+
 ## Next obligations
 
 Extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
