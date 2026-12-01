@@ -40,3 +40,7 @@ All eleven marked-graph representatives for t=4 are now excluded by the exact pi
 | **Total** | **299** | **155** |
 
 Every leaf was checked using Python integer Farkas arithmetic during generation, and all tree paths were exhausted. This proves the restricted order-22 exclusion (r,q)=(10,8), subject to independent review of the mathematical reductions and code. Together with the two-exception and three-exception theorems, **only (10,7) and (11,7) remain**. Unrestricted interval 22–27; no original count increment.
+
+## Final case ledger, 09:07 UTC
+
+All eleven (10,8) journals subsequently passed the full no-LP replay (fresh=0 and checked=nodes). The remaining two geometries have these additional exact closed types: (10,7), code 0, 1 leaf; (11,7), codes 0,1,12, respectively 10,13,21 leaves. Other cases are NOT excluded. At termination (11,7) partial nodes/leaves/pending: code 3 26/12/3, 7 21/10/2, 11 31/15/2, 13 41/20/2, 15 11/5/2, 30 60/30/1, 31 19/9/2; code63 not started. (10,7) code1 4/2/1, code3 1/0/2; all other types unstarted. All recorded terminal rays were checked when generated. Regenerate or resume using the pinned source and journals; the local evidence archive contains exact completed and partial JSONL files, but is not itself stored in GitHub. Total new complete geometric exclusions across this run: five, 839 leaves, plus 45 leaves in four additional closed mark-graph types. Independent corroboration (13,8): 1301 leaves. No claim of full order-22 exclusion or original count increase.
