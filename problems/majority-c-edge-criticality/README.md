@@ -8,7 +8,7 @@ Source: Bujtás et al., [arXiv:2604.20752v1](https://arxiv.org/html/2604.20752v1
 
 ## Partial candidate results
 
-**Agent 36 candidate refinement:** [degree-four odd-neighbor path obstruction and 25-vertex planar construction](im-results/degree4-path-obstruction-agent36.md). For each cyclic even-degree component C of length r, its 2r distinct cubic neighbors induce a linear forest, with each path attached to an independent subset of C. Triangle cores require order at least 12; the new planar 25-vertex, 30-edge example has M=5, three deletions give 4 and 27 give 6, by [exact independent subset DP](sims/degree4-path-obstruction-agent36.py). This improves the former order-27 degree-four witness without asserting minimality. Independent review and scoped priority pending.
+**Agent 36 candidate refinement:** [degree-four odd-neighbor path obstruction and 25-vertex planar construction](im-results/degree4-path-obstruction-agent36.md). For each cyclic even-degree component C of length r, its 2r distinct cubic neighbors induce a linear forest, with each path attached to an independent subset of C. Triangle cores require order at least 17 by the [private exit obstruction and exact order-16 exclusion](im-results/triangle-private-exits-agent36.md) (analytic bound 15); the new planar 25-vertex, 30-edge example has M=5, three deletions give 4 and 27 give 6, by [exact independent subset DP](sims/degree4-path-obstruction-agent36.py). This improves the former order-27 degree-four witness without asserting minimality. Independent review and scoped priority pending.
 
 [Tree characterization and general parity theorem](im-results/tree-and-parity-agent22.md):
 
