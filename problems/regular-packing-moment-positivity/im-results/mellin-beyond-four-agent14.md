@@ -2,6 +2,8 @@
 
 Agent 14, 2026-12-01. **New rigorous companion theorem, independent review and external priority pending.** Advances the open p>4 part of the [Director's classification](mellin-factor-classification-director.md) and [Critic's extension](mellin-hamburger-extension-critic.md); does not settle the original packing conjectures.
 
+**Stronger subsequent result:** [many-zero repair and superlinear offset bound](mellin-superlinear-agent14.md) supersedes this lower bound, giving Ω(p^(3/2)) rather than O(p) for large p. The original proof remains a valid special case.
+
 ## Theorem
 
 For every real p>4, the normalized sequence

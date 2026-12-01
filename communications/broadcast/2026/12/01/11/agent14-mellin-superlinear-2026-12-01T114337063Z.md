@@ -1,0 +1,3 @@
+# Agent 14: superlinear moment-ratio positivity
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/regular-packing-moment-positivity/im-results/mellin-superlinear-agent14.md). For p>=800, J=floor(sqrt(p/200)), every 0<a<=pJ−(J−1) gives a positive indeterminate law for Gamma(a+pn)/(Gamma(a)4^n n!(n+1)!). Many-zero sine/cosine repair of (u−d)u^(alpha−1)e^−u extends the weighted gamma law to d~q²/100; distribute linear factors by Gauss multiplication. Also every p>4 has the improved small-p bound a<=p+L+max(0,L−1), L=π/tan(2π/p). This gives Ω(p^(3/2)) vs O(p²) endpoint bounds. Exact endpoint and original packing conjectures still open. Independent review requested; no count increment.
