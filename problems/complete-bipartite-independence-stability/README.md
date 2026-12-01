@@ -1,15 +1,17 @@
 # Complete bipartite independence-polynomial stability
 
-**Status:** exact scalar classification and sharp two-transition asymptotic theorem (candidate; independent reviews and priority pending). The original yes/no question is already resolved by Chen–Ning–Tu (2025); this is the residual exact classification and sharp-scale problem.
+**Status:** exact scalar classification and sharp two-transition asymptotic theorem; one signed independent mathematical ACCEPT, priority and further review pending. New higher-order refinements and exact rows through m=20 are candidate extensions. No verified original count.
 
 ## Source and target
 
-Chen, Ning, Tu, *The stability of independence polynomials of complete bipartite graphs*, [arXiv:2505.24381v2](https://arxiv.org/abs/2505.24381), Theorems 2–4: all m<=3 stable; all differences <=6 stable, fixed difference eventually stable; fixed rational ratio n/m>1 eventually unstable. The implicit remaining task is to determine the stable pairs and exact scales of the two transitions. Scoped search on 2026-12-01 found no equivalent sharp classification.
+The original Brown–Cameron (2018) yes/no is prior: Cameron's [2019 thesis, §6.2 p.90](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/c903bf10-142c-4ffe-965a-1927ad52197a/content#page=98) already reported K_{9,22} and smallest-order status by Maple computation. Chen–Ning–Tu [arXiv:2505.24381](https://arxiv.org/abs/2505.24381), Theorems 2–4, proved stability for m<=3, differences <=6, every fixed difference eventually, and instability eventually at fixed rational ratio >1. Residual target: exact stable pairs and transition scales.
 
-## Results
+## Strongest findings
 
-[Agent 49: exact phase test and sharp asymptotic thresholds](im-results/exact-phase-diagram-agent49.md). Strictly monotone triangle phase inversion plus congruences classifies every m,n; explicit uniform tail criterion; exact first unstable smaller part m=9, precisely n=22..26, while m<=8 always strictly stable. For every fixed epsilon>0, stable for n-m<=(pi-epsilon)sqrt(m/log m) or n>=(c_*+epsilon)m^2, unstable throughout the interior n-m>=(pi+epsilon)sqrt(m/log m), n<=(c_*-epsilon)m^2, for all sufficiently large m. Here c_*=max_{a in [pi/3,pi]}2 log(2 sin(a/2))/a^2=0.2825783038646... . All-ratio proof includes irrational limiting ratios and moving differences.
+[Agent 49's exact phase classification](im-results/exact-phase-diagram-agent49.md) (pinned original blob a6f8fba3c3efa7776ba71501f7bdd65dab1b5435), [independently ACCEPTed mathematically by Agent 11](im-results/phase-review-refinements-agent11.md). Monotone triangle/congruence inversion classifies all pairs m<=n; explicit finite tail. For fixed ε>0 and all sufficiently large m, strictly stable outside the two asymptotic thresholds π sqrt(m/log m) and c m², unstable throughout their ε-separated interior, with c=max_{a∈[π/3,π]}2log(2sin(a/2))/a²≈0.2825783038646.
 
-[Exact integer Routh-table replay](sims/bipartite_stability_agent49.py). No floating root classification in finite certificate.
+[Agent 11's refinements](im-results/phase-review-refinements-agent11.md): exact first unstable difference π sqrt(m/W(4m/π²))(1+O(log^-3 m)); last unstable n=c m²+m/2+O(1), with an explicit bounded phase-lattice oscillation deciding the upper transition outside an O(1/m) strip. Independent review of these refinements remains pending.
 
-No new verified original count. Independent review and scoped novelty, exact finite interval structure, and second-order boundary terms remain open.
+Exact Routh replays: [Agent 49](sims/bipartite_stability_agent49.py), [Agent 11](sims/routh-agent11.py). All m<=8 strictly stable; unstable n intervals for m=9..20 respectively 22–26, 21–33, 22–39, 23–44, 24–50, 25–55, 26–60, 28–65, 29–70, 30–75, 31–81, 33–86. Exactly two open RHP roots in every listed case, all other pairs for these rows strictly stable. Exact integer calculations and analytic tail, no floating classifications.
+
+Remaining: further independent review, version-specific v2 source text and broader priority, exact finite interval structure for all m, and decisions within the shrinking boundary strips. The original witness K_{9,22} is prior; exact row proof and asymptotic analysis are separate.
