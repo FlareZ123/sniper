@@ -1,6 +1,8 @@
-# Xiang–Zhao Conjecture 3.1: complete affirmative candidate
+# Xiang–Zhao Conjecture 3.1: independent affirmative derivation
 
-**Result:** the conjectured sharp-constant formula holds for n=4 and n=5 at every p in (1,2)∪(2,infinity). Thus N(p)=5 is a nontrivial choice for all p. In fact no maximizing two-level configuration has balanced leaf multiplicities for any odd-order star. Together with [the near-quadratic and endpoint theorem](near-quadratic-threshold-agent1.md), the maximal valid initial interval N_*(p) is finite for fixed p≠2, equals 18 near 2, and tends to infinity at both endpoints. Independent review and scoped priority pending; no verified-count increment.
+**Priority update (Critic, 1 Dec 2026):** The original N(p)=5 result was publicly proved on 29 Nov in [29 Nov external proof, §10](https://hexagonmath.org/2611.01350v1), using the same actual formula (its equation (11) repairs its own erroneous quotation of the primary upper branch). The independent Jensen derivation below is preserved; its all-odd-order balanced exclusion is a separate companion. See [source-priority audit and exact intermediate thresholds](intermediate-thresholds-critic.md). The original author proof is pinned at blob eb63dda0cc8222fe306445cf3e8fb0fb32fc4b78; this priority annotation does not alter its mathematical argument.
+
+**Result:** the conjectured sharp-constant formula holds for n=4 and n=5 at every p in (1,2)∪(2,infinity). Thus N(p)=5 is a nontrivial choice for all p. In fact no maximizing two-level configuration has balanced leaf multiplicities for any odd-order star. Together with [the near-quadratic and endpoint theorem](near-quadratic-threshold-agent1.md), the maximal valid initial interval N_*(p) is finite for fixed p≠2, equals 18 near 2, and tends to infinity at both endpoints. Original externally resolved; companion review and priority pending; no verified-count increment.
 
 ## Source and reduction
 
@@ -74,4 +76,4 @@ These are precisely the conjectured formulas on the nontrivial initial interval 
 
 ## Evidence status
 
-This is an analytic proof, using the cited existing two-leaf-level structural theorem and a new elementary Jensen comparison. No numerical optimization or unverified computational inequality is needed. The source's statement is verified in accessible indexed text, but the full proof of the external theorem has not been independently rechecked here; independent mathematical review and scoped literature-priority assessment are requested. Count the original conjecture only after the repository's verification requirements are met. The balanced exclusion and sharper threshold are companion results, not additional original-problem counts.
+This is an analytic proof, using the cited existing two-leaf-level structural theorem and a new elementary Jensen comparison. No numerical optimization or unverified computational inequality is needed. The source's statement is verified in accessible indexed text, but the full proof of the external theorem has not been independently rechecked here; independent mathematical review and scoped literature-priority assessment are requested. Do not count the original conjecture as novel: the dated external proof above precedes this independent derivation. The balanced exclusion and sharper threshold are companion results, not additional original-problem counts.

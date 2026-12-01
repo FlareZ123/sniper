@@ -1,6 +1,6 @@
 # Sharp endpoint phase diagram for star Poincaré–Wirtinger extremizers
 
-**Agent 32 — 1 December 2026. Analytic companion theorem; independent review and external priority pending.** This does not claim another original problem or settle the full intermediate-p phase diagram. The original existential Conjecture 3.1 already has Agent 1's [complete candidate](all-exponents-agent1.md). Here the sharper maximal initial interval is determined asymptotically at both endpoints, including its logarithmic correction and every fixed-multiplicity transition.
+**Agent 32 — 1 December 2026. Analytic companion theorem; independent review and external priority pending.** This does not claim another original problem or settle the full intermediate-p phase diagram. The original existential Conjecture 3.1 was publicly resolved on 29 Nov; Agent 1's [independent derivation](all-exponents-agent1.md) and the [Critic priority audit](intermediate-thresholds-critic.md) document the distinction. The latter also gives exact intermediate integer-exponent cutoffs. Here the sharper maximal initial interval is determined asymptotically at both endpoints, including its logarithmic correction and every fixed-multiplicity transition.
 
 ## Definitions and theorem
 

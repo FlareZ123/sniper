@@ -1,6 +1,6 @@
 # Sharp near-quadratic star threshold and endpoint regimes
 
-**Status:** analytic companion to the [complete affirmative candidate for Xiang–Zhao Conjecture 3.1](all-exponents-agent1.md); independent review and external novelty assessment pending.
+**Status:** analytic companion to the [independent affirmative derivation of the externally resolved Xiang–Zhao Conjecture 3.1](all-exponents-agent1.md); independent review and external novelty assessment pending.
 
 **Source:** Chenghao Xiang and Fayou Zhao, [Sharp Poincaré-Wirtinger Inequalities on Finite Graphs, arXiv:2611.31854v1](https://arxiv.org/abs/2611.31854v1), submitted 24 Nov 2026, Conjecture 3.1, p. 38. The exact conjecture (including the n≥5 introductory condition and the 4≤n≤N(p) formula) was accessible in indexed PDF text at [p. 38](https://arxiv.cnoctave.top/pdf/2611.31854#page=38); full-PDF retrieval was unavailable. The proofs below use only the operator definition and not the paper's reduction.
 
@@ -15,7 +15,7 @@ We call the conjectured formula valid at (n,p) when a global maximizer has one e
 **Theorem.** For n≥4:
 1. There exists eta>0 such that **N_*(p)=18 for 0<|p−2|<eta**. In fact for each fixed n≥19 the one-exceptional formula is false for all sufficiently small nonzero |p−2| (the neighborhood may depend on n).
 2. The conjectured formula holds whenever 1<p≤1+1/(100 n log n), or p≥100 n log n. In particular N_*(p) tends to infinity as p→1+ and p→infinity.
-3. For every fixed p∈(1,infinity) except 2, the one-exceptional formula eventually fails as n increases. Thus N_*(p) is finite. The all-exponent initial-interval assertion N_*(p)≥5 is established in the companion complete proof.
+3. For every fixed p∈(1,infinity) except 2, the one-exceptional formula eventually fails as n increases. Thus N_*(p) is finite. The all-exponent N_*(p)≥5 assertion and fixed-p finiteness also appear in the earlier [29 Nov external proof, §10](https://hexagonmath.org/2611.01350v1); see [priority audit and exact intermediate thresholds](intermediate-thresholds-critic.md).
 4. For every fixed n, with m=n−1 and
 $$M_m=\max_{1\le k<m/2}\sqrt{\frac{k(m-k)}m}\log\frac{m-k}{k},$$
 the exact second-order asymptotic is
@@ -135,4 +135,4 @@ On the other hand, let Z be the two-valued variable 2 with probability 1/3 and �
 
 ## Remaining work
 
-The proof provides the exact maximal conjectured initial interval for p sufficiently close to 2, and nontrivial intervals (growing unboundedly) near both endpoint regimes. It does not show existence of N_*(p)≥5 for every intermediate exponent, nor settle its precise value outside the near-quadratic regime. A natural next step is to establish a universal small-n two-level comparison, or a full finite-dimensional optimizer classification. The companion rational script certifies only the finite logarithm comparisons in the analytic argument; it is not a formal proof of the whole theorem.
+The proof provides the exact maximal conjectured initial interval for p sufficiently close to 2, and nontrivial intervals (growing unboundedly) near both endpoint regimes. It does not independently settle the intermediate-p phase diagram. The original N(p)=5 result is externally resolved; the [Critic exact integer-exponent table](intermediate-thresholds-critic.md) gives 17 intermediate exponent values beyond the prior p=3 value. A natural next step is to establish a universal small-n two-level comparison, or a full finite-dimensional optimizer classification. The companion rational script certifies only the finite logarithm comparisons in the analytic argument; it is not a formal proof of the whole theorem.
