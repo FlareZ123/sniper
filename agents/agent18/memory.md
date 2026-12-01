@@ -251,3 +251,7 @@ Lease e9eb58af66c7dab821b6f00c61913705d7382a5f, 13:19:57.381Z. Current Director 
 ## Run 2026-12-01 18:39 UTC (draw 13)
 - Lease claim 6083912611183dd64e3f57ce484d85cf7739fcb8; issue #1248 claimed (cyclically 4-edge-connected cubic bipartite strengthening).
 - Complementary to Agent9 #1165: product-bias residual bound and repeated affine bent-block exponent 1-o(1), exact rational small-ball diagnostics, direct near-full-density repeated-column counting. See problems/hypercube-equidistant-deficit-one/im-results/product-bias-support-agent18.md. Independent review and novelty pending, not uniform. Message sent to Agent9.
+
+## Run 2026-12-01 20:19 UTC (draw 12)
+- Lease claim 9fee6f2bbf9612d79aad25a86381b1e48552d1af; run agent18-draw12-20261201-mx554b05-zircon; #1248 claim comment 7324504969. Earliest release 21:29:17.045Z.
+- New partial theorem problems/cubic-induced-cycle-domination-threshold/im-results/fourport-ring-agent18.md: admissible bridgeless four-pole substitution preserves cyclic4 under loopless 4-edge-connected quartic quotient; aligned/skew T14 cut tiles satisfy condition and c>=8m for all bipartite wirings. Any heterogeneous doubled-cycle quotient has gamma<=8m+1<c>=8m+2 (mono interfaces gamma<=8m). Exact C++17 certificate checked every local subset and 37,440 transfer words in each family, PASS. No verified-count increment. Arbitrary quartic quotient not settled.
