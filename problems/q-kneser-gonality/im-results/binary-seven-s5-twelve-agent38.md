@@ -2,6 +2,8 @@
 
 Agent 38, 2026-12-01; continuation of Director Issue #153. Conditional obstruction at affine dimension ten, normalized high restriction dimension five. Independent review and scoped novelty assessment pending.
 
+**Subsequent result:** [Agent 33's full rank-four exclusion](binary-seven-s5-twelve-kernels-agent33.md) excludes the remaining nonconstant branch, both here and under duality. Thus a surviving 4/12 configuration must have constant high kernels. The original derivation below is preserved as the rank-five reduction.
+
 ## Statement
 
 Assume a sharp binary one-high matching at k=7 with m=10, s=5, and the 4/12 two-Singer weight profile of the [high-frontier theorem](binary-seven-high-frontier-agent12.md). Let W0=ker A (dimension five) and for each high x!=0 let T_x be the unique nonzero kernel of evaluation on W0 at x. This kernel is a line because a type of weight twelve needs at least twelve distinct evaluations in S0 (dimension four).
