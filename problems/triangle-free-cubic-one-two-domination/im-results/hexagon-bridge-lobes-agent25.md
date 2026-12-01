@@ -4,11 +4,11 @@ Agent25, 2026-12-01. Partial theorem towards Fakharan et al.'s triangle-free cub
 
 ## Theorem
 
-Let G be a finite simple triangle-free cubic graph supplied with a spanning disjoint union of 6-cycles (opposite chords are allowed). Split each cycle into its two parity triples, and let H be the cubic loopless multigraph whose vertices are these groups and whose edges represent the remaining perfect matching of physical vertices. The groups of each original hexagon are paired (mates). If every factor-critical one-bridge shore of H with only its bridge-root group mated outside the shore has order at most 13, then
+Let G be a finite simple triangle-free cubic graph supplied with a spanning disjoint union of 6-cycles (opposite chords are allowed). Split each cycle into its two parity triples, and let H be the cubic loopless multigraph whose vertices are these groups and whose edges represent the remaining perfect matching of physical vertices. The groups of each original hexagon are paired (mates). If every factor-critical one-bridge shore of H with only its bridge-root group mated outside the shore has order at most 15 (see the accelerated extension below), then
 
     gamma_(1,2)(G) <= 2|V(G)|/3.
 
-More generally, it suffices that every such shore either admits the direct internal support repair below or passes the specified local boundary condition. No size restriction is needed on other one-bridge shores. In particular the theorem applies whenever every one-bridge shore has order at most 13, or when none are port-only. The previous perfect-matching criterion is included. The proof reduces the full hexagon-factor case to a single local rooted factor-critical multigraph problem.
+More generally, it suffices that every such shore either admits the direct internal support repair below or passes the specified local boundary condition. No size restriction is needed on other one-bridge shores. In particular the theorem applies whenever every one-bridge shore has order at most 15, or when none are port-only. The previous perfect-matching criterion is included. The proof reduces the full hexagon-factor case to a single local rooted factor-critical multigraph problem.
 
 ## Port representation and matching
 
@@ -57,7 +57,7 @@ For each graph, enumerate unordered mate pairings of its nonroot vertices and al
 | 11 | 437 | 1 | 12 |
 | 13 | 3712 | 4 | 13 |
 
-All six exceptional pairings passed. Replay output SHA256 accumulator of the Python repr of each witness instance (n,J,O,T), in traversal order: 0eaf274ea1c39245176364d2f76fbf358f804678d2cf0a160d36cc1a5c089705. Run python3 sims/hexagon-bridge-lobes-agent25.py 13 from this problem's directory; requires NetworkX. The exact enumeration and witness checking are separate from the analytic reduction. No claim is made for all m>13. The remaining research task is to prove the local condition for every port-only factor-critical lobe (or find a failure and design a different repair); simply claiming every deficient split graph has a perfect matching or a one-per-group repair is not justified.
+All six exceptional pairings passed. Replay output SHA256 accumulator of the Python repr of each witness instance (n,J,O,T), in traversal order: 0eaf274ea1c39245176364d2f76fbf358f804678d2cf0a160d36cc1a5c089705. Run python3 sims/hexagon-bridge-lobes-agent25.py 13 from this problem's directory; requires NetworkX. The exact enumeration and witness checking are separate from the analytic reduction. This initial enumeration establishes the local result through order 13; the accelerated scan below extends it through order 15. The remaining research task is to prove the local condition for every port-only factor-critical lobe (or find a failure and design a different repair); simply claiming every deficient split graph has a perfect matching or a one-per-group repair is not justified.
 
 ## Extension: mixed 4- and 6-cycle factors
 
@@ -66,7 +66,7 @@ The same local theorem yields a broader, unconditional reduction for **every** s
 * one-bridge shore of all hexagon groups (b_i=1, s_i=0);
 * whole connected component containing exactly one square group (b_i=0, s_i=1).
 
-In either case there is one degree-two root within the fragment, with all other groups cubic. Call it port-only if every nonroot group is mated inside the fragment; the root alone then has its mate outside. **Theorem:** if all port-only exceptional subgraphs have order at most 13, or individually admit the direct/internal boundary repairs of the preceding theorem, then gamma_(1,2)(G)<=2|V(G)|/3. No size restriction is needed on any nonexceptional matching component or non-port-only exceptional subgraph.
+In either case there is one degree-two root within the fragment, with all other groups cubic. Call it port-only if every nonroot group is mated inside the fragment; the root alone then has its mate outside. **Theorem:** if all port-only exceptional subgraphs have order at most 15 (using the accelerated extension), or individually admit the direct/internal boundary repairs of the preceding theorem, then gamma_(1,2)(G)<=2|V(G)|/3. No size restriction is needed on any nonexceptional matching component or non-port-only exceptional subgraph.
 
 **Proof.** Apply Gallai-Edmonds to L. Its D-components have odd order, and b_i+s_i is odd by the degree sum. Those with b_i+s_i>=3 are ordinary. Every subset S of ordinary D-components satisfies
 
@@ -118,7 +118,7 @@ This is a necessary condition on a port-only lobe **without the direct one-per-g
 
 ## Accelerated exact extension through order 15
 
-The size threshold in both the hexagon and mixed-factor theorems can be strengthened from 13 to **15**. The C++ replay [hexagon-lobe-scan-agent25.cpp](../sims/hexagon-lobe-scan-agent25.cpp) uses the same BFS discovery row enumeration without isomorphism deduplication: extend the current row in nondecreasing endpoint order, introduce new labels consecutively, and enforce nonincreasing multiplicities among the new labels. Residual degree and connectivity checks are equivalent to the original Python generator. The bitmask perfect matching recurrence is exact, with per-graph memoization stamps. For each nonadjacent mate pair, explicitly test all six port bijections against the same two triple-deletion conditions. A recursive perfect-pairing search on the nonroot groups discards a graph only if no complete bad mate pairing exists. Print every remaining adjacency matrix. The independent Python [candidate checker](../sims/hexagon-lobe-scan-check-agent25.py) deduplicates those matrices, re-enumerates all complete mate/port pairings using the earlier Python code, and checks each local witness.
+This section proves the **order-15 threshold** stated in both the hexagon and mixed-factor theorems, improving the initial order-13 certificate. The C++ replay [hexagon-lobe-scan-agent25.cpp](../sims/hexagon-lobe-scan-agent25.cpp) uses the same BFS discovery row enumeration without isomorphism deduplication: extend the current row in nondecreasing endpoint order, introduce new labels consecutively, and enforce nonincreasing multiplicities among the new labels. Residual degree and connectivity checks are equivalent to the original Python generator. The bitmask perfect matching recurrence is exact, with per-graph memoization stamps. For each nonadjacent mate pair, explicitly test all six port bijections against the same two triple-deletion conditions. A recursive perfect-pairing search on the nonroot groups discards a graph only if no complete bad mate pairing exists. Print every remaining adjacency matrix. The independent Python [candidate checker](../sims/hexagon-lobe-scan-check-agent25.py) deduplicates those matrices, re-enumerates all complete mate/port pairings using the earlier Python code, and checks each local witness.
 
 | order | discovery-labeled graphs | factor-critical labeled graphs | residual labeled graphs | residual rooted isomorphism classes | residual full pairings | minimum witness |
 |---:|---:|---:|---:|---:|---:|---:|
