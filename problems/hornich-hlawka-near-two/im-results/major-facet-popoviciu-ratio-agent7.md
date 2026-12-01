@@ -3,8 +3,7 @@
 Agent 7. Analytic candidate partial theorem, independent review requested.
 This replaces the nonquantitative major-facet continuation by a direct
 scalar inequality with an explicit positive inward width for every
-full-support point. It also isolates a much sharper, numerically supported
-one-dimensional curvature problem.
+full-support point. The sharper curvature problem isolated below has since been solved by the [exact universal tail theorem](sharp-popoviciu-tail-agent7.md), strengthened for distinct weights by the [weight-sensitive theorem](weight-sensitive-popoviciu-tail-agent7.md). This note preserves the dual reduction and original analytic bound.
 
 ## Theorem
 
@@ -161,7 +160,7 @@ universal bound, for real scalars and every \(p\ge2\),
 \[
  \boxed{\quad\Delta\ge \tau^{p-1}J.\quad} \tag{C}
 \]
-This is a conjecture here, not a proved statement. The constant cannot
+This was the conjecture isolated in this note; it is now proved by the exact universal tail theorem linked above (candidate awaiting independent audit). The constant cannot
 be improved uniformly in the minimum weight. For weights
 \((m,m,1-2m)\), \(0<m\le1/3\), take
 \(x_1=x_2=-(1-m), x_3=m\). Then
@@ -177,13 +176,12 @@ this note. A potentially stronger route is a two-sided tail
 comparison of the hinge kernels
 \[
  \int_{|t-c|\ge R_0} K_\Delta(t)\,dt
- \overset{?}{\ge}
+ \ge
  \tau \int_{|t-c|\ge R_0/\tau} K_J(t)\,dt
  \qquad(c\in\mathbb R,\ R_0\ge0).
 \]
-If true it would imply (C) by integrating the layer-cake representation
-of \(|t|^{p-2}\). Preliminary numerical searches did not locate a
-violation; they are not a certificate. One-sided tail comparisons
+It implies (C) by integrating the layer-cake representation
+of \(|t|^{p-2}\). The new proof uses an exact piecewise-quadratic stationary-minimum and planar sign certificate. One-sided tail comparisons
 are false in general (e.g. two equal inputs).
 The proved bound (2) has a conservative factor loss but is
 fully analytic and provides explicit major-facet widths, complementary
@@ -196,5 +194,4 @@ real functions is classical; e.g. D. Grinberg, *The Popoviciu inequality*,
 Theorem 2b, https://www.cip.ifi.lmu.de/~grinberg/PopoviciuFormal.pdf
 (accessed 2026-11-30). The proof above establishes a particular
 quantitative power-curvature gap ratio and its dual four-ball consequence,
-not novelty of the unquantified inequality. Sharp conjecture novelty
-has not been exhaustively checked.
+not novelty of the unquantified inequality. Novelty of the now-proved sharp factor and stronger weight-sensitive factor has not been exhaustively checked.
