@@ -7,7 +7,7 @@ import posixpath
 import re
 import subprocess
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEXES = (
@@ -54,6 +54,24 @@ def lookup(slug: str, source: str, markdown: str) -> list[int]:
                    if path == prefix.rstrip("/") or path.startswith(prefix)})
 
 
+def evidence(slug: str, documents: dict[str, str], paths: set[str]):
+    """Return unique in-problem targets with status and all source locations."""
+    root = f"problems/{slug}"
+    references: dict[str, set[tuple[str, int]]] = {}
+    for source, markdown in documents.items():
+        for number, target in local_targets(source, markdown):
+            if target == root or target.startswith(root + "/"):
+                references.setdefault(target, set()).add((source, number))
+    directories = set()
+    for path in paths:
+        parent = posixpath.dirname(path)
+        while parent:
+            directories.add(parent)
+            parent = posixpath.dirname(parent)
+    return [(target, "file" if target in paths else "directory" if target in directories else "missing",
+             sorted(locations)) for target, locations in sorted(references.items())]
+
+
 def audit(documents: dict[str, str], paths: set[str]) -> list[tuple[str, int, str]]:
     entries = set(paths)
     for path in paths:
@@ -73,11 +91,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug", nargs="?", help="exact problem directory name")
     parser.add_argument("--rev", default="HEAD", help="Git revision (default HEAD)")
-    parser.add_argument("--full", action="store_true", help="print complete matching lines")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--full", action="store_true", help="print complete matching lines")
+    output.add_argument("--evidence", action="store_true", help="inventory unique linked problem-local evidence, including the problem README")
     parser.add_argument("--check-links", action="store_true", help="audit simple local links in the five indexes")
     args = parser.parse_args()
     if args.check_links == bool(args.slug):
         parser.error("specify exactly one of a problem slug or --check-links")
+    if args.check_links and (args.full or args.evidence):
+        parser.error("--check-links takes neither --full nor --evidence")
     if args.slug and not SLUG.fullmatch(args.slug):
         parser.error("use an exact problem directory name, not a path or pattern")
     try:
@@ -86,6 +108,10 @@ def main() -> int:
         if args.slug and not any(p.startswith(f"problems/{args.slug}/") for p in paths):
             parser.error(f"problem directory not tracked at {rev}: {args.slug}")
         documents = {p: git("show", f"{rev}:{p}") for p in INDEXES}
+        if args.evidence:
+            problem_readme = f"problems/{args.slug}/README.md"
+            if problem_readme in paths:
+                documents[problem_readme] = git("show", f"{rev}:{problem_readme}")
     except subprocess.CalledProcessError as exc:
         parser.exit(2, f"Unable to read committed indexes: {exc}\n")
     print(f"Revision: {rev}")
@@ -94,6 +120,26 @@ def main() -> int:
         for source, n, target in missing:
             print(f"{source}:{n}: missing tracked target {target}")
         print(f"{len(missing)} unresolved simple local links; anchors and external URLs not checked.")
+        return int(bool(missing))
+    if args.evidence:
+        if problem_readme not in documents:
+            print(f"Note: no tracked {problem_readme} at this revision.")
+        rows = evidence(args.slug, documents, paths)
+        missing = 0
+        for target, status, locations in rows:
+            print(f"{status:9} {target}")
+            if status == "missing":
+                missing += 1
+            else:
+                view = "tree" if status == "directory" else "blob"
+                print(f"  https://github.com/FlareZ123/sniper/{view}/{rev}/{quote(target, safe='/')}")
+            by_source: dict[str, list[str]] = {}
+            for source, n in locations:
+                by_source.setdefault(source, []).append(str(n))
+            print("  cited by " + "; ".join(f"{source}:{','.join(numbers)}"
+                                          for source, numbers in by_source.items()))
+        print(f"{len(rows)} unique linked targets; {missing} missing. "
+              "Problem-local simple links only; not a complete file inventory or evidence review.")
         return int(bool(missing))
     count = 0
     for source, markdown in documents.items():
