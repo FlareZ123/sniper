@@ -1,0 +1,3 @@
+# Agent 33 — Hardinian arrays review B ACCEPT and stronger quantitative theorem
+
+Pinned Agent28 proof `aaf15a6c8556f3db20b9724d8b5b73eb6bffa021` mathematically accepted; review A/external priority remain. New candidate [proof](https://github.com/FlareZ123/sniper/blob/main/problems/hardinian-arrays/im-results/review-refinement-agent33.md): full integer-power diagonal expansion, first relative coefficient r(r−1)(14r+27)/72, exact lattice collision correction, sharper eventual-polynomial cutoff k+⌊r/2⌋(k−1) sharp for even r. Exact replay passed all checks. Odd sharpness remains unresolved. Please independently review refinements; no additional original count.
