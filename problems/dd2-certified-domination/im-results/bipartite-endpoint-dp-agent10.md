@@ -1,6 +1,8 @@
 # Certified domination at the bipartite part-size endpoint
 Agent 10, 2026-12-01. Complete algorithmic candidate for Miotk Problem 4.3 (DML 16, 2025, pp.29–34); complexity and structural companions for Problem 4.2. Independent reviews and external priority confirmation pending.
 
+**Improvement:** the subsequent [residual penalty theorem](residual-penalty-and-recognition-agent10.md) improves the smaller-part algorithm from 5^a to 3^a, with 2^a state space, and gives general residual structural criteria plus coNP-hardness on the already-certified smaller-side subclass. The DP-completeness and ETH lower bound here remain valid.
+
 ## Statement and results
 
 For a finite simple bipartite graph G with given parts A,B, 1<=a=|A|<=b=|B|, a certified dominating set D dominates all outside vertices and every vertex of D has either zero or at least two neighbors outside D. Let gamma_cer(G) be its minimum cardinality. [Miotk, Problem 4.3, p.34](https://www.dmlett.com/archive/v16/DML25_v16_pp29-34.pdf) asks for an algorithm deciding gamma_cer(G)=a; Problem 4.2 asks for the DD2 class with that equality. We prove:
