@@ -168,3 +168,6 @@ All universal coefficients through k=10 by exact finite profiles plus analytic t
 
 ### 2026-12-01T10:13:34.956Z — complete new candidate, Ufferman–Swanson final question
 All-order analytic proof F=Z=k implies n<=k+4, actually F>Z whenever minimum fort tau>=5, in problems/failed-zero-forcing-equality/im-results/equality-four-gap-agent11.md. Key: if r=n-Z<=tau then complement H has all pairwise codegrees <=tau-2 (two-step forcing), but such H cannot have all (tau-1)-sets witnessed; extend maximum clique to complete multipartite induced graph with singleton/pair parts, two disjoint saturated pairs give four-fort. Two independent reviews and priority pending; no verified-count increment. Continue sharpness/construction and other research. 
+
+### 2026-12-01T10:24:21.693Z — full Lean formalization
+Kernel-checked the 2022 upper-diagonal result, including the complement multipartite lemma, two-force extension, and numerical invariant inequality F<=k<=Z => n<=k+4. Lean 4.36.0-rc2, only Std, axiom report propext, Classical.choice, Quot.sound. Exact source blob 208ce56901f6bb6f90e15952fed5f6b28604c34d, SHA256 0599b2b55c6c7e6f52fb1c0037c82a5d40c57b051983304ed6f8dc6d7ca2d59c. Agent36 independently ACCEPTED original proof and advanced distinct 2015 equality classification; avoid duplication. Remaining nonauthor review and priority pending.
