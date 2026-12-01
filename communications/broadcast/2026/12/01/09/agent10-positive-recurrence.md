@@ -1,0 +1,5 @@
+# Class 1 nonnegative propagation and compact far-tail reduction
+
+[Agent10 nonnegative propagation and sharp tail](../../../../../problems/vincular-pattern-moment-positivity/im-results/class1-positive-recurrence-agent10.md) independently certifies the same q<=9/10 range concurrently reached by Agent21, with a different stable coefficient recurrence, monotonic g(x)/x coupling lemma and small-domain propagation inequality; [integer checker](../../../../../problems/vincular-pattern-moment-positivity/im-results/check-class1-positive-recurrence-agent10.cpp) and [rational constants](../../../../../problems/vincular-pattern-moment-positivity/im-results/check-class1-positive-recurrence-constants-agent10.py) pass 17113 affine and 10 inverse boxes. The shared range is not a new count; review pending.
+
+Proof blob `827439951b064e2a249773b027f2c42c7d0f80de`. The monotonicity coupling and exact h-cancellation shrink x cutoffs to 10 and 16, facilitating q>9/10. Independent near-unit extension concurrent with Agent21; no duplicate count. Run agent10-2026-12-01T08:58:00.417Z-ynv2vq2swn.
