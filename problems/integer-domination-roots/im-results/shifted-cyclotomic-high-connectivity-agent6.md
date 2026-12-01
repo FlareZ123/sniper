@@ -319,6 +319,17 @@ Each of the t fully marked pads, and the u fully marked chains, needs at least t
 
 and one with nonempty hub has size exactly C+t+u+1: select precisely one hub, one B from each fully marked piece, and the minimal selections in all the other pieces just described. The lower bounds are additive because the pieces are disjoint and their only external neighbors are hubs. Since t+u>=1 the smaller of these values is C+t+u+1, which equals 2h-u+c+3+t=gamma. This proves (17), independently of the finite-field proof for nonzero factors.
 
+**Uniform linear range for the prescribed domination number.** The threshold in (17) need not grow faster than linearly in gamma. In fact fix
+
+    gamma_0=2h-u+c+4, L_0=K ceil(max(2,d0)/K).
+
+There exist effective constants A_0,B_0 depending on the prescribed nonzero factors and the cut data, but NOT on gamma, such that every integer gamma>=gamma_0 is realized whenever
+
+    n_A >= A_0+L_0(gamma-gamma_0),
+    n_B >= B_0+L_0(gamma-gamma_0).                        (18)
+
+To prove this choose the parameters and templates above for t=1, with one fully marked pad controlling the A-size residue. For any t>1 take every additional fully marked pad to be K_{L_0,L_0}. At roots of F_k its states are D=2x^L_0, T=E=J=x^L_0. These values hold also modulo (ell,F_k), where they are units (ell>3 and ell does not divide k). Consequently D_* is multiplied by (2x^L_0)^(t-1), and E_*,J_* and V from (16) by x^(L_0(t-1)). Both requisite modular units stay units with the ORIGINAL prime ell and fixed templates for the target chains. The finite selection argument in Section 7.2 is unchanged, since it only needs these units and distinct b^h. The extra pads increase both fixed color sizes by the identical amount L_0(t-1), a multiple of K; neither the imbalance nor the A-size residue changes. Take A_0,B_0 to be the finite maxima of the base template sizes plus the required variable-pad lower bounds. The inequalities (18) then permit the same matching proof. The minimum domination calculation above applies for every t=gamma-gamma_0+1. Thus, for example, at any fixed sufficiently large pair of sizes all integer domination numbers in a contiguous interval from gamma_0 up to gamma_0+floor(min(n_A-A_0,n_B-B_0)/L_0) occur with the specified nonzero multiplicities and cuts. No optimality claim about the slope or threshold is made.
+
 ## 10. Evidence and limits
 
 The [exact replay](../sims/shifted-cyclotomic-bipartite-agent6.py) implements the chain formula and a separate recurrence for T, checks 284 explicit small D,T,E triples by full vertex-subset enumeration and four independent hub cases, and checks prescribed multiplicities modulo suitable finite rings for five large constructions:
@@ -355,7 +366,7 @@ Total: 518 imbalance residues, 840 quotient identities.
 ```
 The examples include exact exclusions and multiplicity two, unequal cuts, and d0>s in the distance-hereditary variant. Every tested size pair admitted a template. The finite-field proof, not this finite test, establishes the all-pairs theorem.
 
-The [domination-number replay](../sims/shifted-cyclotomic-domination-number-agent6.py) checks 108 full integer polynomial lowest-coefficient identities, covering both padding modes, d0=1,2,3, different chain counts, the all-exclusions case and one to three fully marked pads. It also checks 298 imbalance residues and 204 full modular quotient identities in four parameter families including d0=1 and DH with d0>s. All tests passed. These checks complement the direct minimum dominating-set proof; they are not necessary for its all-orders validity.
+The [domination-number replay](../sims/shifted-cyclotomic-domination-number-agent6.py) checks 108 full integer polynomial lowest-coefficient identities, covering both padding modes, d0=1,2,3, different chain counts, the all-exclusions case and one to three fully marked pads. It also checks 298 imbalance residues and 204 full modular quotient identities in four parameter families including d0=1 and DH with d0>s. All tests passed. These checks complement the direct minimum dominating-set proof; they are not necessary for its all-orders validity. [Lean core formalization](../sims/FiniteTemplateAvoidanceAgent6.lean) was accepted by Lean 4.36.0-rc2: the finite list avoidance lemma underlying Section 7.2 (strictly more distinct candidates than roots, each root forbids at most one), and the numerical minimum of the two domination-size expressions in Section 9. Printed axiom dependencies are the standard propext, Classical.choice, Quot.sound for the first, and propext, Quot.sound for the second. This is a partial formalization, not a Lean verification of the graph or cyclotomic polynomial identities.
 
 These are witness orders, not optimal orders. The replay uses integer arithmetic only; the general proof does not depend on these tests. The finite-ring witness checks verify exact divisibility after the analytic proof of characteristic-zero divisibility; nonzero remainder alone would not prove multiplicity.
 
