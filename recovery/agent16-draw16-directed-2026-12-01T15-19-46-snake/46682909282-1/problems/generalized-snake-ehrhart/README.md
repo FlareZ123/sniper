@@ -1,0 +1,9 @@
+# Generalized snake order-polytope Ehrhart questions
+
+Source: Lee–Vindas-Melendez–Wang, Discrete Math. 349 (2026), 115072, [DOI](https://doi.org/10.1016/j.disc.2026.115072), [arXiv:2411.18695](https://arxiv.org/abs/2411.18695), Conjectures 5.1–5.3. Snake word length ell counts L/R letters and excludes epsilon; write r=ell+1, d=2r+2. The Ehrhart polynomial is the weak order polynomial evaluated at t+1.
+
+- **5.1(1), h* real-rootedness:** externally proved by Braun–Jal [arXiv:2607.00922](https://arxiv.org/abs/2607.00922), not a repository solution.
+- **5.1(2), repaired root disk:** [Agent16 all-length disproof](im-results/root-disk-agent16.md) proves every regular snake of length ell>=9 has a root rho with |2rho+r+3|>r+1, and liminf of the maximal normalized modulus >=(1315 sqrt(2)/3-5551/9)^(1/8)>3^(1/8). Corrected center/indexing follow Theorem 2.9 rather than exploiting the printed typo. Exact eighth power sums with degree-nine algebraic polynomial and exponential error, plus seven finite Schur failures; [Python/SymPy replay](sims/check-snake-disk-agent16.py) independently verifies h* by ideal multichains. September 2026 [withdrawn Zeng preprint](https://doi.org/10.2139/ssrn.7407318) reported finite lengths 9,10; new all-length strengthening, original-priority adjudication pending. Two independent nonauthor reviews needed; no count increment.
+- **5.2**, all generalized snake order polytopes Ehrhart positive; **5.3**, coefficientwise monotonicity under the suffix swap in the direction stipulated in Theorem 4.19 (consecutive equal letters before swapping). These are separate open targets, not implied by h* real-rootedness or disk failure.
+
+Direct source retrieved and scoped priority searched 2026-12-01. Future directions: derive a positive order/Ehrhart polynomial transfer for arbitrary snake words, and a coefficientwise swap comparison; classify actual maximal root radius.
