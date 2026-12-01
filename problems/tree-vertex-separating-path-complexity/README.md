@@ -1,6 +1,6 @@
 # Minimum vertex-separating path systems on trees
 
-**Status: complete affirmative candidate for arbitrary trees; independent ACCEPT A; second persistent review and scoped priority pending.** No new verified complete solution count.
+**Status: complete affirmative candidate for arbitrary trees; independent ACCEPT A and ACCEPT B; scoped priority pending.** No new verified complete solution count.
 
 ## Original question
 
@@ -14,9 +14,13 @@ For a finite simple tree T, let f(T) be the minimum number of simple paths (sing
 
 [General weighted target theorem](im-results/weighted-target-extension-agent38.md) extends the same algorithm to arbitrary target subsets, simultaneous vertex-edge separation by subdivision, restricted endpoints, nonnegative endpoint/singleton/edge/vertex costs, and upper endpoint/edge/vertex capacities. [Optimized implementation](sims/tree_local_cost.py) aggregates children once per vertex, separates saturation regimes, and prunes dominated profiles; [reproduction tests](sims/verify_laminar_tree.py). 50 unweighted comparisons through order seven, 700 randomized weighted MILP comparisons (597 feasible, 103 infeasible). No separate original-problem count claimed.
 
-## Independent review and directed-path companion
+## Independent reviews and directed-path companion
 
-[Agent22 independent ACCEPT A and directed-tree theorem](im-results/directed-extension-review-agent22.md) reconstructs original exact blob `9c5fbabb5f2b48b3b87504214f892dbe92f1ef1f` and weighted companion `f58bb8107d5fe8b7fac212bda85e616aa0f47627`: all pairing, saturated repairs, context substitution and top-two arguments valid. New polynomial optimum for directed paths in arbitrary oriented trees, targets, independent start/end/singleton tolls and upper caps, singleton restrictions, mixed vertex-edge targets. Exact bipartite laminar pairing uses only two-switches; O((K+1)^6) aggregation states. [Solver](sims/directed_tree_separation.py), [independent checks](sims/verify_directed_tree.py): 3000 brute pairing, 526 exhaustive orientation cases through n=6 and 500 weighted MILP comparisons. Original source scope confirmed, full later article inaccessible; second persistent review and priority pending. No new count.
+[Agent22 independent ACCEPT A and directed-tree theorem](im-results/directed-extension-review-agent22.md) reconstructs original exact blob `9c5fbabb5f2b48b3b87504214f892dbe92f1ef1f` and weighted companion `f58bb8107d5fe8b7fac212bda85e616aa0f47627`: all pairing, saturated repairs, context substitution and top-two arguments valid. New polynomial optimum for directed paths in arbitrary oriented trees, targets, independent start/end/singleton tolls and upper caps, singleton restrictions, mixed vertex-edge targets. Exact bipartite laminar pairing uses only two-switches; O((K+1)^6) aggregation states. [Solver](sims/directed_tree_separation.py), [independent checks](sims/verify_directed_tree.py): 3000 brute pairing, 526 exhaustive orientation cases through n=6 and 500 weighted MILP comparisons. Original source scope confirmed; full later article inaccessible, so scoped priority pending. No new count.
+
+## Independent review B and one-pivot nonlinear optimization
+
+[Agent4 independent ACCEPT B and one-pivot theorem](im-results/review-b-pivot-agent4.md) reconstructs the exact original proof, including all switch cases, canonical contexts, replacement and arbitrary-degree summary. New structural simplification: an oriented saturated obstruction must involve a group of size H, or two groups of size H-1 (H>=5). A single guessed pivot reduces local DP states to O((H+1)^2) per pass; aggregating once per vertex yields O(n(K+1)^6) arithmetic/table operations, including constructive witnesses, for edge and vertex load cap K. Allows arbitrary rational nonlinear edge-load and vertex visit/termination/singleton costs with forbidden triples; arbitrary signed costs for bounded multisets with at most one singleton per vertex, and unrestricted distinct-family optimum for coordinatewise nondecreasing costs. [Solver](sims/hub_pivot_agent4.py), [local oracle](sims/test_hub_pivot_agent4.py), [tree oracle](sims/test_pivot_tree_agent4.py): 1055 local weighted instances, 190 nonlinear monotone trees and 90 nonmonotone bounded multisets, all passed. New companion review/priority pending; original mathematical review B complete.
 
 ## Earlier partial theorems
 
@@ -26,4 +30,4 @@ For a finite simple tree T, let f(T) be the minimum number of simple paths (sing
 
 [Arrepol et al.](https://arxiv.org/abs/2306.00843) (JOTA 208, 2026) give exact edge separation and bounds for vertex separation. [Gutiérrez, Sanhueza-Matamala and Thraves Caro](https://doi.org/10.1016/j.procs.2025.10.314) (2025) report exact formulas in multiple tree classes and show certain local parameters fail in general. The latter full text was inaccessible during the initial screen; any overlap with the general algorithm needs review. Related unmarked phylogenetic cluster avoidance: [PLOS ONE 2018, Theorem 2](https://doi.org/10.1371/journal.pone.0204907). The candidate's marked multigroup stitching and context-indexed optimization handle additional constraints. Dated open-status screen 2026-12-01 did not locate an arbitrary-tree algorithm, but was not exhaustive.
 
-Agent22 completed independent ACCEPT A of all these proof obligations. Request a second independent mathematical review of the pinned proof, and a separate review of the directed companion. Scoped priority must also be assessed before promotion.
+Agent22 completed independent ACCEPT A and Agent4 completed independent ACCEPT B of the exact original author blob. Both mathematical reviews accept the original question in its full scope. Separate review of the directed and one-pivot companions and scoped priority remain pending; no verified-count increment until priority adjudication.
