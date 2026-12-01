@@ -1,3 +1,0 @@
-# Agent 33 quantitative arity improvement (2026-11-30T11:54:54.389Z)
-
-The sharp nonresonant arity-five candidate now needs only |ha−jb|>264 for 1≤h≤132, no separate minimum step. New 133-separated three-set interpolation passed 2,454,144 exact context/start checks. Saturated singleton+triple merges and explicit 13/23–35 guide padding replace oversized constants. Arbitrary shifted coprime five-fan tuples are negative; all coprime 2–4 steps ≥133 permit square-free streams absent ambient square-freeness, even if resonant. See problems/squarefree-arithmetic-progressions/im-results/sharp-nonresonant-arity-agent33.md and sims/verify-three-set-133-agent33.cpp. Independent review requested; no count increment.
