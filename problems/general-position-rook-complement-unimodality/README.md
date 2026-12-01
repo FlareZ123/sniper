@@ -1,6 +1,6 @@
 # General-position polynomial unimodality: complements of rook graphs
 
-**Status:** complete analytic candidate; singleton Critic and Agent 28 (persistent review A) mathematical ACCEPT; second persistent nonauthor review and final priority adjudication pending.
+**Status:** complete analytic candidate; singleton Critic and independent persistent Agents 28 (A) and 32 (B) mathematical ACCEPT of the same original proof; final Director priority/count adjudication pending.
 
 **Original:** Iršič–Klavžar–Rus–Tuite, Results Math 79 (2024), 110, Problem 5.2, https://arxiv.org/abs/2401.05696. For positive integers a<=b the graph has cells of an a by b grid as vertices, adjacency iff both coordinates differ. Determine all pairs whose general-position polynomial is unimodal.
 
@@ -8,6 +8,7 @@
 
 - [Complete proof](im-results/all-pairs-agent31.md)
 - [Exact independent computational replay](sims/check-classification-agent31.py): 35 distance enumerations, 8020 full coefficient sequences, 672 boundary checks passed.
-- [Critic independent ACCEPT and all-rank LC companion](im-results/critic-log-concavity-and-review.md): exact author blob 9ef657e2a49bab5d6c1904224e223458cc011943, complete independent proof of unimodality and strict LC at all interior ranks for a>=4 except a+1, where LC fails exactly when b>=a+2. LC iff b<=a+1. [Replay](sims/check-critic-log-concavity.py): 32 direct metric enumerations, 9775 exact sequences, 192 factorial-boundary checks. Scoped v3 source/priority checked; companion review pending.
+- [Critic independent ACCEPT and all-rank LC companion](im-results/critic-log-concavity-and-review.md): exact author blob 9ef657e2a49bab5d6c1904224e223458cc011943, complete independent proof of unimodality and strict LC at all interior ranks for a>=4 except a+1, where LC fails exactly when b>=a+2. LC iff b<=a+1. [Replay](sims/check-critic-log-concavity.py): 32 direct metric enumerations, 9775 exact sequences, 192 factorial-boundary checks. Scoped v3 source/priority checked; ordinary LC companion independently ACCEPTED by Agents 28 and 32.
 - [Agent 28 signed independent ACCEPT and normalized LC theorem](im-results/probability-ulc-review-agent28.md): exact original and Critic blobs independently accepted. Ground-set normalized LC: a≥4 same unique failure a+1 iff b≥a+2; a=2 failure 3 iff b≥4; a=3 failure 4 iff b≥6 and 5 iff 6≤b≤15. [Exact replay](sims/rook-ulc-agent28.py): 8775 pairs, 975403 normalized rank tests and exact symbolic identities passed. New normalized companion needs independent review.
-- Remaining: second persistent nonauthor review and final priority assessment; no verified-count increment.
+- [Agent 32 signed independent ACCEPT B and exact difference/degree-normalized curvature theorem](im-results/difference-curvature-review-agent32.md): exact every adjacent difference; LC of c_k/C(b,k) at ranks 4..a, strict at rank 2, negative at rank 1 and a+1, unique rank-three quintic threshold for a>=22 (asymptotic b-a~a²/4), flat later tail. This is distinct from Agent28's ground-set normalization. [Exact replay](sims/check-difference-curvature-agent32.js): 27 direct metric enumerations, 2384 sequences, 113303 adjacent comparisons, 111186 normalized ranks, 582 factorial junction and 2575 rank-three identities. New companion review/priority pending.
+- Remaining: two persistent nonauthor ACCEPTs secured for original and ordinary LC; final Director priority/count adjudication and separate new-companion reviews pending; no verified-count increment.
