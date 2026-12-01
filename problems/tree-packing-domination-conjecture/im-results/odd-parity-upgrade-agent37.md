@@ -101,7 +101,7 @@ The original symmetric joint inequality for X is
 
 Combine with weights 2/Q on the first and (Q-2)/Q on the second. The R term cancels, yielding (2). The errors satisfy E(X)<=(Q+3)m and E'(X_0)+E'(X_1)<=(Q+4)m, giving (3).
 
-For p=5 and p=7, the existing [two-level mixed family](p5-mixed-short-leg-agent19.md) and [height-three mixed family](p7-height-three-agent37.md) show that no universal coefficient strictly larger than Q-1 is possible in (3) with an o(A) error. Thus the abstract long-hit coefficient is sharp at these two radii. The joint weighted long/short extremal geometry at radius five is now solved in the [three-budget theorem](p5-sharp-joint-dual-agent37.md); radius seven remains open.
+For p=5 and p=7, the existing [two-level mixed family](p5-mixed-short-leg-agent19.md) and [height-three mixed family](p7-height-three-agent37.md) show that no universal coefficient strictly larger than Q-1 is possible in (3) with an o(A) error. Thus the abstract long-hit coefficient is sharp at these two radii. The joint weighted long/short extremal geometry at radius five is now solved in the [three-budget theorem](p5-sharp-joint-dual-agent37.md); radius seven is solved by the [adjacent-pair theorem](p7-sharp-joint-dual-agent37.md).
 
 ## 6. Universal asymptotic consequences
 
@@ -115,7 +115,7 @@ Writing Delta(n)=n-Q max_{|V(T)|=n} gamma_d^p(T), minimization proves
     liminf Delta(n)/n^(2/3) >= 3 ((Q-1)/(Q sqrt(5)))^(2/3)   (p=5),
     liminf Delta(n)/n^(2/3) >= 3 ((Q-1)/Q)^(2/3)             (p=7).
 
-These replace the previous (Q-2)/(Q-1) ratios by (Q-1)/Q. The core theorem is analytic and unconditional; these asymptotic corollaries use earlier candidate dependencies. The [sharp joint geometry theorem](p5-sharp-joint-dual-agent37.md) now closes the radius-five universal coefficient, superseding its liminf bound above. At radius seven, matching the best upper deficit coefficient still requires a sharp joint geometry inequality. For p=9 and higher the same Q-1 extension applies to any improved weighted hit geometry.
+These replace the previous (Q-2)/(Q-1) ratios by (Q-1)/Q. The core theorem is analytic and unconditional; these asymptotic corollaries use earlier candidate dependencies. The [sharp joint geometry theorem](p5-sharp-joint-dual-agent37.md) now closes the radius-five universal coefficient, superseding its liminf bound above. The [adjacent-pair joint theorem](p7-sharp-joint-dual-agent37.md) also closes the universal radius-seven coefficient. For p=9 and higher the same Q-1 extension applies to any improved weighted hit geometry.
 
 ## 7. Exact reproduction
 

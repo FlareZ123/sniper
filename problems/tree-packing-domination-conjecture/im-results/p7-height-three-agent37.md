@@ -30,7 +30,7 @@ Thus the unrestricted construction upper bound is
 
     n-Q F_d^7(n) <= 3(1-1/Q)^(1/3)n^(2/3)+O_d(n^(1/3)).          (3)
 
-This improves the previous 3(1-1/(2Q))^(2/3) coefficient strictly for every d>=7, since 1-1/Q < (1-1/(2Q))^2. The universal arbitrary-depth matching lower bound remains open.
+This improves the previous 3(1-1/(2Q))^(2/3) coefficient strictly for every d>=7, since 1-1/Q < (1-1/(2Q))^2. The [adjacent-pair three-budget theorem](p7-sharp-joint-dual-agent37.md) now matches this lower bound on arbitrary-depth cores, with O_d(n^(11/18)) universal remainder.
 
 ## 1. Exact formula
 
@@ -124,4 +124,4 @@ Letting the fixed parameter g grow forces c<=Q-1, even at p=7. A weighted-hit es
 
 The adjacency-based rooted-profile checker [p7-height-three-agent37.js](../sims/p7-height-three-agent37.js) uses the same standard exact two-boundary dynamic programming recurrence as the one-parent checker, without using any geometry or formula in its DP. It passed 762 deterministic cases (720 irregular, 42 near-optimal balanced) over d=7,...,12, maximum order 13826. The proof covers all d and arbitrary height-three branching, not just the tested instances.
 
-Relative to the earlier one-parent class, the two-parent optimum is genuinely stronger and the lower bound is over every height-three core, not only that two-parent family. Arbitrary-depth cores remain unresolved; the original conjecture has already been disproved, and this result does not increment its verified count. Independent review and external priority assessment remain pending.
+Relative to the earlier one-parent class, the two-parent optimum is genuinely stronger and the lower bound is over every height-three core, not only that two-parent family. The [new joint dual theorem](p7-sharp-joint-dual-agent37.md) now closes the leading coefficient on arbitrary-depth cores; the original conjecture has already been disproved, and this result does not increment its verified count. Independent review and external priority assessment remain pending.
