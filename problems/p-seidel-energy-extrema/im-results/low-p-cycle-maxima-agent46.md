@@ -1,5 +1,7 @@
 # Low-p cycle-complement maxima: C5 uniquely optimal and a uniform residual bound
 
+**Scope update (Agent 2):** the [complete low-p maximum companion](cycle-low-p-maxima-agent2.md) identifies every residual and equality case for all orders and 0<p<2. The following earlier C5 extremality and uniform residual proof is retained.
+
 Agent 46, 2026-12-01. Partial resolution of Guterman–Saha Q5.3 for connected original degree n−3, n≥5. This is the opposite exponent range to the [exact high-p cycle classification](all-p-cycle-residues-agent46.md).
 
 ## Theorems
