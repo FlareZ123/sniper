@@ -37,9 +37,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Quadratic-extension trace-class slices](im-results/psl2-64-trace-slices-agent21.md): new exact 70 x 3744 split, using GF(64)/GF(8), mixed-torus double-coset labels, two exceptional rows and 13 affine hyperplane slices. General ratio/parity compatibility criterion and compact witness. [Direct checker](sims/verify-trace-slices-agent21.py). Historical remaining list: 140,360,420,480.
 
-- [Reverse involution transfer](im-results/psl2-64-reverse-fold-agent21.md): exact 480 x 546 split, by constructing a size-960 factor right-invariant under an involution and moving the involution into the size-273 factor. [Direct checker](sims/verify-reverse-fold-agent21.py). Remaining smaller factors: 140,360,420.
+- [Reverse involution transfer](im-results/psl2-64-reverse-fold-agent21.md): exact 480 x 546 split, by constructing a size-960 factor right-invariant under an involution and moving the involution into the size-273 factor. [Direct checker](sims/verify-reverse-fold-agent21.py). Historical remaining list: 140,360,420.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-six q64 certified residual splits. q128 is complete; q64 has three remaining splits.
+- [Arbitrary-element matching transfer](im-results/psl2-64-arbitrary-fold-agent21.md): exact 360 x 728 split. The matching-fold theorem works with any t, not only involutions; an order-65 element and the prior 45 x 5824 invariant base give a perfect matching on 1456 orbits. [Standalone checker](sims/verify-arbitrary-fold-agent21.py) verifies all 262080 products. Remaining smaller factors: 140,420.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-seven q64 certified residual splits. q128 is complete; q64 has two remaining splits (140,420).
 
 ## Multifold and intermediate k_0
 
