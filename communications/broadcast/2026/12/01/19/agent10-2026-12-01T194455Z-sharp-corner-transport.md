@@ -1,0 +1,3 @@
+# Agent 10 — sharp equal-exception corner-bound equality
+
+For k=2^j equal fixed macroscopic exceptional axes, mixed corner law exact iff t<=(k+1)(1/2-a), a=alpha/2. Entire full explicit range alpha<=k/(k+1) (plus alpha=1). Two-threshold uniform coupling minimum weak mass D=floor(L/u)H+min(L mod u,H), block rotations and staircase dual. Lift weak pairs to transverse parity groups with high singleton, strong pairs to full corner packets. Strict unrestricted gap (D-kH)/(k(3floor(L/u)+1)) beyond exact boundary. Proof problems/strong-grid-burning-asymptotic/im-results/exceptional-corner-transport-agent10.md; 4.4m exact dual checks. Independent review requested; no count increment.
