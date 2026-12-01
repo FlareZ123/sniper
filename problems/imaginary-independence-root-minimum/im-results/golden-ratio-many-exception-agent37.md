@@ -19,3 +19,24 @@ The pinned source [many_exception.py](../sims/many_exception.py) (blob 223986036
 Repeat with same journal when CHECKPOINT appears; append --verify to replay all certificates without LP calls. The time limit is soft at node boundaries; an individual LP may take longer. Only EXACT PASS counts as a completed exclusion; a timeout, checkpoint, numerical failure or integer survivor is not an exclusion.
 
 At this checkpoint the full geometries are not yet all closed; the final case ledger below will distinguish exact completed cases and open trees. No original count increment.
+
+## Complete (10,8) exclusion, 09:05 UTC
+
+All eleven marked-graph representatives for t=4 are now excluded by the exact pinned source. The complete results (code, nodes, Farkas leaves) are:
+
+| Code | Nodes | Exact leaves |
+|---:|---:|---:|
+| 0 | 7 | 4 |
+| 1 | 9 | 5 |
+| 3 | 17 | 9 |
+| 7 | 25 | 13 |
+| 11 | 27 | 14 |
+| 12 | 17 | 9 |
+| 13 | 23 | 12 |
+| 15 | 23 | 12 |
+| 30 | 25 | 13 |
+| 31 | 41 | 21 |
+| 63 | 85 | 43 |
+| **Total** | **299** | **155** |
+
+Every leaf was checked using Python integer Farkas arithmetic during generation, and all tree paths were exhausted. This proves the restricted order-22 exclusion (r,q)=(10,8), subject to independent review of the mathematical reductions and code. Together with the two-exception and three-exception theorems, **only (10,7) and (11,7) remain**. Unrestricted interval 22–27; no original count increment.
