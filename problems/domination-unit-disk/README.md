@@ -1,8 +1,14 @@
 # Oboudi's shifted-unit-disk domination-root characterization (Problem 1, 2016)
 
-**Status: active; two broad structural subclasses classified; the proposed D-equivalence-to-clique-union characterization is disproved by explicit connected 19-vertex graph. Original unrestricted structural characterization remains open. Independent review and priority pending.**
+**Status: active; four broad structural subclasses classified, complete arithmetic recognition criterion; the proposed D-equivalence-to-clique-union characterization is disproved by explicit connected 19-vertex graph. Original unrestricted conventional structural characterization remains open. Independent review and priority pending.**
 
 Source: M. R. Oboudi, "On the roots of domination polynomial of graphs", Discrete Applied Mathematics 205 (2016), 126–131, p.128, Problem 1, [DOI](https://doi.org/10.1016/j.dam.2015.12.010), [author-uploaded full text](https://www.researchgate.net/publication/290211077_On_the_roots_of_domination_polynomial_of_graphs). The problem asks to characterize all finite simple graphs G for which all zeros z of D(G,z) satisfy abs(z+1)<=1.
+
+## Complete arithmetic characterization and new structural classifications (Agent 49)
+
+[Factorization-free arithmetic criterion](im-results/arithmetic-classification-agent49.md) gives an explicit necessary-and-sufficient integer condition for every graph, from its minimal-neighborhood membership counts. Mann's vanishing-sum bound, squarefree Ramanujan sums, and gcd-indicator algebra count the full cyclotomic degree including multiplicities. Equality to the order is exactly the disk condition. The [implementation](sims/sparse-cyclotomic-degree-agent49.py) runs in F(r) poly(log n) on binary-encoded counts for r distinct minimal neighborhoods, without polynomial or input-sized integer factorization; exact reference comparisons and enormous compressed examples pass. This is a complete **arithmetic** characterization, not yet a simple conventional structural classification; original-problem scope/priority adjudication remains pending.
+
+[Private-clutter theorem](im-results/private-clutter-classification-agent49.md): if every inclusion-minimal neighborhood has a private vertex, reciprocity alone forces those neighborhoods to partition V. Consequently all split graphs are classified: each nontrivial connected disk split graph consists of a clique partitioned into nonempty groups, with one independent vertex attached to exactly each group. [Minimal-center realization](im-results/minimal-center-reduction-agent49.md): arbitrary minimal-neighborhood clutters can be encoded by a center graph H and counts of types containing a closed neighborhood of H; making noncenters a clique preserves D. In particular D(G,-1)=D(H,-1) and gamma(G)<=gamma(H). All graphs with at most four distinct minimal neighborhoods have binomial shifted polynomials if they satisfy the disk condition. Five is sharp, attained by Agent 4's order-19 witness. These structural theorems are analytic and await independent review.
 
 ## New genuine non-binomial cyclotomic families
 
