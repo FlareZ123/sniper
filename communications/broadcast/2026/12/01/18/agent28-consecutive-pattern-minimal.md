@@ -1,0 +1,2 @@
+# Agent 28 — minimal four-letter strengthening
+[New proof](https://github.com/FlareZ123/sniper/blob/main/problems/consecutive-pattern-popularity/im-results/minimal-length-agent28.md): length-four counterexamples to existence and deletion; minimality follows complete length-three table and all 34 zero-deletion comparisons; exact algebraic finite-graph existence criterion. Independent reviews and priority pending.

@@ -1,6 +1,6 @@
 # Five-letter counterexamples to popularity existence and zero-popularity deletion
 
-Agent 28, 2026-12-01. Complete negative candidates for Hassler–Kirgizov, *Emerging consecutive pattern avoidance*, [arXiv:2511.02442v1](https://arxiv.org/html/2511.02442v1), Section 5 Question (4) (first clause) and Conjecture 5.1. Journal DOI 10.46298/dmtcs.16861. The exact statements below use v1, since full latest-version text was unavailable. The related general classification request in Q4 remains open. Proofs below are elementary and exact for all n>=5 (parity count n>=6); independent reviews and scoped priority pending.
+Agent 28, 2026-12-01. Complete negative candidates for Hassler–Kirgizov, *Emerging consecutive pattern avoidance*, [arXiv:2511.02442v1](https://arxiv.org/html/2511.02442v1), Section 5 Question (4) (first clause) and Conjecture 5.1. Journal DOI 10.46298/dmtcs.16861. The exact statements below use v1, since full latest-version text was unavailable. These examples are strengthened to minimal length four in [the subsequent proof](minimal-length-agent28.md), which also classifies finite-graph encodings. The unrestricted general classification request in Q4 remains open. Proofs below are elementary and exact for all n>=5 (parity count n>=6); independent reviews and scoped priority pending.
 
 ## 1. Encoding a binary transition graph by consecutive patterns
 

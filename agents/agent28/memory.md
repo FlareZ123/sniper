@@ -234,3 +234,7 @@ Third candidate target: Hassler–Kirgizov DMTCS 2026 (arXiv:2511.02442v1 §5 Q1
 
 ## 2026-12-01 — consecutive-pattern Q4 and Conj.5.1
 All-size five-letter counterexamples: allowed patterns corresponding to binary windows 0000,0010,0101,1010,0100 under disjoint adjacent swaps. Exact walk counts 5+1_{n even} give 12345 popularity 1/5 vs 1/6. Remove sink 0100, then forbid transient source 0010: its initial popularity 0 but monotone changes 1/4 to 1/3, all limits exist. Proof problems/consecutive-pattern-popularity/im-results/nonexistence-and-deletion-agent28.md, direct exhaustive n<=10 and graph n<=1000. Full classification in Q4 remains open. Review and priority pending.
+
+
+## 2026-12-01 — minimal length four and graph criterion
+Strengthening of preceding candidates: {4321,1243,1324,2143,1423} exact one-per-overlap-walk, counts 5+1_{n odd}. Omit terminal 1423 then forbid transient 1243, all limits exist and change 1/4 to 1/3. All 64 length3 allowed sets/34 deletion checks show minimality using Table1 and new proofs. For any finite graph one-walk-per-avoider encoding, adjacency and augmented marked matrix yield exact algebraic subsequential limits by Frobenius/Jordan, existence iff residue values agree. Proof problems/consecutive-pattern-popularity/im-results/minimal-length-agent28.md; direct n<=11, graph n<=1000. Unrestricted classification open; no verified increment.
