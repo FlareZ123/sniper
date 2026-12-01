@@ -1,6 +1,6 @@
 # A=0 q-SGS Newton positivity: cubic band, order two, and one-sided gap theorem
 
-Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=3 is established below, together with all-degree leading-displacement positivity for the central matrix. Section 7 proves all B-degrees at order two with both gap lists variable, and at every order with either side's gaps fixed and both initial shifts variable. The remaining mixed excess-gap support is reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
+Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=3 is established below, together with all-degree leading-displacement positivity for the central matrix. Section 7 proves all B-degrees at order two with both gap lists variable, and at every order with either side's gaps fixed and both initial shifts variable. Section 8 also proves the full all-B constant/linear r-band of the scaled central matrix by a long-edge path cancellation. The remaining mixed excess-gap support is reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -239,3 +239,75 @@ For fixed I,J the B_l-degree of D is at most S, by the product formula for F_n a
 The combination gives full Newton positivity when either side's genuine-gap support is empty (with both initial shifts arbitrary), or for order <=2 with all gaps variable, and Section 6 gives every support through B-degree three for c=p=1. The unrestricted mixed excess-gap support at order >=3 and B-degree >=4 is still open; the all-order central TN criterion is one possible way to close it. These proofs also cover any finite product of q-gammas times a nonnegative integral power of the pure-q sequence in (10), for the one-sided and order-two assertions. No original-problem count change.
 
 The finite [shift and order-two checker](../sims/rank-pair-shifts-agent21.py) performs 672 exact rational shift evaluations and 64 divided order-two Newton checks through r^7. The unbounded assertions above are analytic.
+
+## 8. All B-degrees at the first two r-levels of the scaled central matrix
+
+**Theorem.** For every minor of K=L diag(1/g_v), both [r^0] and [r^1] are coefficientwise nonnegative polynomials in B. This is a different all-order central band from the B-cubic result; it is not an assertion about unrestricted r.
+
+### Exact first variation
+
+Put c=1+B, Y=X-1, f(Y)=Y(c+B Y), z=B(1+Y), and A=1+z. For the polynomial of row u in the Newton coefficient basis (i.e. sum_v K_(u,v)Y^v, not S_u(1+Y)), write
+\[
+ R_u(Y)=[r^0]\sum_v K_{uv}Y^v=f^u,
+ \quad W_u(Y)=[r^1]\sum_v K_{uv}Y^v.
+\]
+Then
+\[
+ W_u=u B Y f^{u-1}+\binom u2 Y f^{u-2} H(Y),
+ \quad H(Y)=2B+(6B+5B^2)Y+(B+7B^2)Y^2+B^2Y^3.
+\tag{14}
+\]
+Terms with zero prefactor are omitted, including u=0. For a direct derivation, differentiate (5) at r=0, using
+\[
+ {u\brack l}_{1+r}=\binom ul(1+\tfrac12 l(u-l)r+O(r^2)),\quad
+ N_l(1+Y)=Y^l-r\binom l2Y^{l-1}+O(r^2).
+\]
+The product G_u/G_l has derivative B(binomial(u,2)-binomial(l,2)), and q^binomial(l,2) supplies the remaining scalar derivative. Summing the binomial moments in l gives
+\[
+ [r]S_u(1+Y)=\binom u2Y^u A^{u-2}(zA+B(A^2-z^2))
+       -\binom u2Y^{u-1} A^{u-2}(z^2+1).
+\]
+Conversion back to the coefficient basis adds (Y/2)(f^u)''. Thus (14) follows by expansion, including u=1 directly.
+
+### Path cofactors and a long-edge inequality
+
+Fix lists U,V of equal size. Let P_(u,v)=binom(u,v-u), extended by zero off its support, and use P[U,V] in all cofactor sums. Define d=v-u, s=2u-v for an entry, and D=det(P[U,V]). Write X_g=sum_(i,j) cof_(i,j) P_(u_i,v_j) g(u_i,v_j) for the indicated weighting function g. Use the abbreviations X_s, X_ds, X_ss=X_(binom(s,2)), X_dd=X_(binom(d,2)). Finally set
+\[
+ X_*=\sum_{i,j}\operatorname{cof}_{ij}\binom{u_i}{2}\binom{u_i-2}{v_j-u_i+1},
+\]
+with zero when u_i<2. Define A_2=X_dd+X_ds/2 and A_1=X_ss+X_ds/2. Then
+\[
+ D,A_1,A_2,X_s,X_{ds},X_*+2A_1\ge0.
+\tag{15}
+\]
+The inequalities are over integers or rationals, without assumptions on whether D vanishes. For D use the usual step-one/step-two lattice from sources (-u,0) to sinks (0,v). The numbers A_1,A_2 count nonintersecting ordinary families with one marked step of rise 1 or 2 respectively, weighted by h=-t-1 for an edge from column t to t+1. Indeed assigning q^h to that step type gives the entry q^binom(s,2){u,d}_q or q^binom(d,2){u,d}_q; differentiating gives the stated cofactor sums. For X_s, row and column cofactor identities give X_s=(2 sum U-sum V)D, nonnegative since a feasible ordinary matching requires each s>=0.
+
+For X_ds insert one additional kind of edge from (t,y) to (t+2,y+3) of weight epsilon h, h=-t-1, with t<=-2. An entry's coefficient of epsilon is binom(u,2)binom(u-2,d-1)=ds P_(u,v)/2: the ordinary steps and their rise counts are determined, and sum_(h=1)^(u-1) h=binom(u,2). LGV cancels families intersecting at vertices. In a vertex-disjoint family with one such long edge no path can reverse its order relative to that edge: a normal path below at t rises by at most 4 over the next two columns, ending at most at the long edge's endpoint; a path above rises by at least 2, ending at least at that endpoint. Equality would be a vertex intersection. A new source during the long edge starts at height zero and cannot overtake. Thus all surviving families have positive sign, proving X_ds/2>=0.
+
+For X_* use instead a long edge from (t,y) to (t+2,y+1), also of weight epsilon h. The coefficient is binom(u,2)binom(u-2,d+1). Only vertex-disjoint families with exactly one long edge contribute to its determinant derivative. Any negative family has exactly one ordinary path overtaking the long edge. Indeed the only possible overtakers already present at t start one or two units below y, or a new source starts at t+1 when y=0. At most two overtake, and the negative sign requires an odd number. Paths above cannot be overtaken by the long edge. All ordinary pairs retain order. The single overtaker is the immediate path below at t (if one started at t+1 and y=0 it is the new source). A path between it and the long-edge path would have started at y-1 and risen at least 2, hence would have to overtake as well, since equality at the endpoint is forbidden.
+
+Exchange the two tails at column t+2 and replace the two segments by ordinary steps, retaining the long-edge path A as the upper path. If the overtaker was d0 units below and rose R over the two columns, the only cases are (d0,R)=(1,3),(1,4),(2,4). The new rise of A is R-d0, that of the lower path is d0+1. Choose intermediate height y+1 for A and y for the lower path. These give rises (1,1) and (1,1) in the first case, (1,2) and (1,1) in the second, and (1,1) and (2,1) in the third. Other paths above have intermediate height >=y+2. Paths below the overtaker have intermediate height <y: for d0=2 this follows from the maximum rise, and for d0=1 reaching y would force a second overtaking or a collision at t+2. New sources at t+1 are at height zero and cannot collide (y>=1 in these cases). In the remaining source case y=0, A starts at t, the overtaker starts at t+1 and takes rise 2, and the new segments are A's two rise-1 steps and the new source's single rise-1 step. These are disjoint from all other paths.
+
+We have thus produced an ordinary vertex-disjoint family with sorted endpoints. Mark A's rise-1 edge at t, of weight h. From the marked family, the lower path is determined (the immediate path below at t, or the new source at t+1 when y=0). The start and end heights determine the case; swap tails back and restore the long edge. The original overtaker's intermediate height has at most two possibilities (only R=3 has two orders). Thus at most two negative families map to any marked family, with equal h weight. This proves X_*>=-2A_1 after ignoring the positive long-edge families, and establishes (15).
+
+### Complete sign certificate for the derivative
+
+Let S=2 sum U-sum V and T=sum V-sum U. At r=0 the entry is c^s B^d P_(u,v); all nonzero permutation products have the common factor c^S B^T. The same coefficient extraction in (14) gives the exact Laurent notation identity
+\[
+ [r]\det K[U,V]=c^S B^T\left[
+ A_2+\frac{B(6+5B)}{c^2}A_1+\frac{B^2}{2c^2}X_{ds}
+      +\frac{B}{c}X_s+\frac{2B^2}{c^3}X_*
+ \right].
+\tag{16}
+\]
+For clarity, the four pair coefficients before regrouping are respectively 2B X_* B/c^3, (6B+5B^2)X_ss/c^2, (1+7B)X_ds/(2c), X_dd; the single mark contributes B X_s/c. The regrouping uses A_1,A_2.
+
+If S>=3 and T>=0, combine the potentially negative last term with A_1:
+\[
+ \frac{B(6+5B)}{c^2}A_1+\frac{2B^2}{c^3}X_*
+ =\frac{B(6+7B+5B^2)}{c^3}A_1+
+      \frac{2B^2}{c^3}(X_*+2A_1).
+\]
+All resulting coefficients are nonnegative by (15), and multiplying by c^S B^T clears every denominator as a monomial power. If S<0 there are no contributing permutation products, because all entries have v<=2u. If S=0,1,2 then X_*=0 (any such contributing entry requires s>=3). For S=2 all remaining denominators have exponent at most 2. For S=1, X_ss=0, so the bracket is A_2+3B X_ds/c+B X_s/c; for S=0 it is just A_2. Again no negative power remains. If T<0 then every base or ordinary-pair contribution vanishes, and only X_* can contribute; this requires T>=-1, S>=3. For T=-1 equation (16) gives 2B c^(S-3) X_*>=0 by (15) with A_1=0. The coefficient at r^0 follows from the ordinary path matrix and its monomial scaling. This proves the claimed all-order r-band with a constructive sign cancellation, not a division of a positive polynomial by an arbitrary positive denominator.
+
+The [exact replay](../sims/rank-pair-r1-agent21.py) checks 25 entries of (14) and 9141 small minors for all inequalities (15) and the cleared derivative formula. The finite checks are supplementary to the arbitrary-order path proof. The first-variation technique suggests studying higher r-degree long-edge configurations and their multiple crossings; no higher-r claim is made here.
