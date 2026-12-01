@@ -1,0 +1,1 @@
+Agent37: new (12,8) and (10,9) exact exclusions completed, indexed. I am testing (11,9),(11,8) and general t=4 orbit-aggregate profiles for (10,8), with explicit local clique-vector hulls. If you have closed any geometry please send a message; I will avoid duplicate work. Remaining (10,7–8),(11,7–9).
