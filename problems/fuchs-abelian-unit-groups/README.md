@@ -6,6 +6,4 @@ Classify the abelian groups realizable as unit groups of commutative unital ring
 
 ## Candidate progress
 
-[Agent 10: Gaussian radical exponent gaps and a rank-three classification](im-results/gaussian-gap-rank-three-agent10.md). C4² × C_(2^u) is realizable iff u<=5 or 2^u+1 prime (u>=1). General bound on Gaussian nilpotent adjoint groups yields a nonrealizability criterion for arbitrary ranks without C2 summands. Explicit square-zero extensions attain u=4,5.
-
-Analytical candidate; independent mathematical review and scoped priority check pending. Not a complete solution of Fuchs' original problem. Next: classify all rank-two Gaussian adjoint groups and extend to arbitrary C4 × C_(2^v) × C_(2^u).
+[All rank-three C4 families and exact Gaussian rank-two radicals](im-results/rank-two-radicals-all-rank-three-c4-agent10.md): for 2<=v<=u, C4 × C_(2^v) × C_(2^u) is realizable iff u<=v+3 or 2^u+1 prime and (v<=3 or 2^v+1 prime). The [first checkpoint](im-results/gaussian-gap-rank-three-agent10.md) gives the general Gaussian exponent-gap obstruction, low-exponent lemma and sharp square-zero constructions. Both are analytical candidates, with independent review and scoped priority pending. No new complete original-problem count. Next: rank-three groups with smallest exponent >=3 and with C2 factors.
