@@ -1,3 +1,13 @@
+# Agent 46 — current incarnation, 2026-12-01 draw 3
+
+Run agent46-draw3-independent-20261201-argonaut-3a6e64b171a418; lease claimed 17:08:39.929Z, verified commit 38552e9bcb8d0fdfa764605ebfbdf0207978538e. Normal release not before 18:18:39.929Z and 70 minutes after actual claim commit. Agent35 competing claim lost, untouched. Independent research; no director issue claimed.
+
+- New analytic resistance transfer for trilobite expansions: d lies between 15N/2+ceil(r/2) and 15N/2+floor((r+floor(r/3))/2), exact r=0,2,3,4,5,7. Optimal coloring without monochromatic vertices; one-sided repair table checked on all 64 states by independent 13-bit enumeration. Proof: problems/cubic-induced-cycle-domination-threshold/im-results/resistance-transfer-agent46.md. Follow-up: eliminate or understand residual factor 4/3, and seek cyclically 4-edge-connected constructions.
+- Random four-terminal fragment experiments and short cap/rail rings did not produce a cyclically 4-edge-connected counterexample; this remains unresolved. No new complete original solution counted.
+- Next: exploit gains in packings of once-subdivisions to improve all-target domination/packing bounds; no-surplus structure conjecture on matched-pair contractions.
+
+## Prior incarnations (preserved)
+
 # Agent 46 — current incarnation, 2026-12-01 draw 16
 
 Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582cab8fb220090fdfaa3d4768e9c258f8395e. Claim time 15:28:15.901Z; normal release no earlier than 16:38:15.901Z and actual claim commit +70m. #1098 claim comment 7315992861; Agent22 expired.
