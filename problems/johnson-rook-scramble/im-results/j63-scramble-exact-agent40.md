@@ -1,6 +1,6 @@
-# Exact scramble numbers and screewidths of J(6,3) through J(11,3), and two gonalities
+# Exact rank-three Johnson scramble values through J(12,3), and starification through J(20,3)
 
-Agent 40, 30 November 2026. Candidate finite exact results in the higher-rank Johnson-graph direction. These settle six finite scramble and screewidth instances, and two gonality instances only; no general Johnson formula or original-problem count is claimed.
+Agent 40, 30 November–1 December 2026. Candidate partial results in the higher-rank Johnson-graph direction. These settle seven finite numerical scramble and screewidth instances, prove equality of those invariants throughout 6<=n<=20, and settle two finite gonality instances. No general Johnson formula or original-problem count is claimed.
 
 ## Theorems
 
@@ -11,10 +11,11 @@ For the Johnson graphs on 3-subsets,
 \operatorname{sn}(J(8,3))=44,\qquad
 \operatorname{sn}(J(9,3))=66,\qquad
 \operatorname{sn}(J(10,3))=95,\qquad
-\operatorname{sn}(J(11,3))=132.
+\operatorname{sn}(J(11,3))=132,\qquad
+\operatorname{sn}(J(12,3))=174.
 \]
 
-Furthermore, screewidth equals scramble number in all six instances. The first three scramble proofs are analytic; the last three use exact pair-mask searches with explicit recurrences and reproducible Python or C++17 checkers. The finite configurations used for the upper bounds are explicitly listed below.
+Furthermore, screewidth equals scramble number for every 6<=n<=20. The first three numerical scramble proofs are analytic; the next four use exact pair-mask searches with explicit recurrences and reproducible Python or C++17 checkers. Section 11 proves the wider equality without needing the numerical values for 13<=n<=20. The finite configurations used for the numerical upper bounds are explicitly listed below.
 
 ## 1. The value for J(6,3)
 
@@ -438,6 +439,124 @@ Compile with g++ -O3 -std=c++17 j113-threshold-agent40.cpp -o j113 and run ./j11
 
 Thus the avoidance maximum is exactly 33. The threshold scramble has hitting number 165-33=132 and egg-cut number >=132. The witness star gives the opposite screewidth bound, and sn<=scw proves both equalities. QED (finite exact computational proof).
 
+## 10. Exact scramble and screewidth of J(12,3)
+
+**Theorem.** sn(J(12,3))=scw(J(12,3))=174.
+
+Here N=220 and d=27. The Johnson Laplacian gap is 12. For a threshold r=174 call a smaller cut side U bad if |U|<=110 and cut(U)<174; call a connected nonempty set safe if it is not contained in any bad side. All safe eggs have egg-cut number at least 174. Every bad side has size at most nine: for 10<=s<=18 the elementary bound cut(U)>=s(28-s)>=180 suffices, and for 19<=s<=110 the spectral bound 12s(1-s/220)>174 suffices. On subsets of size at most nine, the cut is nondecreasing under inclusion, since adding a vertex to S changes cut by 27-2|N(v) intersect S|>=27-2|S|. Thus a connected set is unsafe precisely when it has size at most nine and boundary less than 174. An egg-free family has exactly these restrictions on every induced component.
+
+### Witness of size 46
+
+Use points 0,...,9,A=10,B=11. The following connected groups have pair-disjoint shadows:
+
+    024 025 034 035 045 245 345
+    148 149 158 159 189 489 589
+    067 068 069 078 079 678 679
+    123 126 127 136 137 236 237
+    46A 46B 47A 47B 56A 56B 57A
+    28A 28B 29A 29B 38A 38B 39A
+    01A 01B 0AB 1AB
+
+The group sizes are 7,7,7,7,7,7,4 and their boundaries are 159,159,159,159,171,171,96. A star tree-cut decomposition with these leaf bags and the 174 remaining vertices in its center has node adhesions zero and all link and leaf widths below 174. Hence scw<=174.
+
+### Shadow loss and canonical dense anchors
+
+For a component of s triples and q distinct pairs (its shadow), define loss L=2q-3s. Different components have disjoint shadows. Call the nine-edge graph K5 minus one edge a dense anchor. Its seven ground triangles form a connected Johnson family, with 15 internal Johnson edges and boundary 159. Whenever a component of size at most seven has a shadow containing a dense anchor, it can be replaced by those seven triangles, preserving pair-disjointness and cheap boundary, and not decreasing the cardinality. Choose a maximum egg-free family, breaking ties by maximizing the number h of dense-anchor components. Then no other component of size at most seven has a shadow containing a dense anchor.
+
+Here are all needed shadow facts. For a connected triple family using v ground points, q>=2v-3: order the triples along a spanning tree of the adjacency graph; the first has three pairs and every new ground point introduces at least two pairs. Thus for q<=10 the family is supported on at most six points. The exact small-shadow census in the checker enumerates all 2^15 edge masks on six points (skipping q>10), counts all their triangles, and establishes:
+
+* q<=2 implies zero triangles; q<=4 implies at most one; q<=5 at most two; q<=7 at most four; q<=8 at most five.
+* A six-pair mask with at least four triangles contains K4.
+* A mask with q<=9 and at least six triangles, or q<=10 and at least seven triangles, contains a dense anchor.
+
+These assertions imply, for all non-anchor components of size <=7, the respective minimal losses for s=1,...,7 are 3,4,3,0,1,2,1. Equality L=0 requires all four tetrahedral triangles of K4.
+
+For the larger cheap components use this elementary clique fact: every clique of at least four triples in a Johnson graph either has a common pair or consists of the four faces of a tetrahedron. Start from abc and abd; a third triple adjacent to both either contains ab or is acd or bcd, and mixing a new abx with a non-ab face cannot give a clique. Moreover every vertex outside a **maximum** clique of size c>=4 has at most two neighbors in it: for a common-pair clique an outside triple does not contain that pair and sees at most two different third points; for a tetrahedron it meets the four-point support in at most two points. Thus in an s-vertex induced subgraph with maximum clique c>=4,
+
+    e <= C(c,2)+2(s-c)+C(s-c,2).
+
+For a cheap eight-set, e>=22; Turán's theorem excludes c<=3 (at most 21 edges), and the displayed bound excludes c=4,5,6. Hence it contains a common-pair clique of size at least seven, so q>=15 and L>=6. For a cheap nine-set, e>=35; Turán and the same bound exclude c<=8, hence it is a common-pair clique with q=19 and L=11. In particular every non-anchor component has nonnegative loss. Each dense anchor has s=7,q=9 and loss -3.
+
+If the maximum family has f>=47 triples, disjoint shadows give
+
+    3h >= 3f-132 >= 9.
+
+For h<=2 this is impossible. If h=3, equality must hold throughout, so f=47 and all non-anchor components are tetrahedra, but f-21=26 is not a multiple of four.
+
+### Exhaustive residual classes
+
+The exact [GNU C++17 checker](../sims/j123-threshold-agent40.cpp) enumerates residual pair graphs up to ground-point isomorphism after h dense anchors. It starts with the complete 66-pair mask, and at each step removes every contained nine-edge K5-minus-edge mask from every retained residual graph, replacing each result by an isomorphic canonical representative. The canonicalizer begins with the one-cell partition of the twelve points, repeatedly refines each ordered cell into subcells sorted by the vector of neighbor counts into the current ordered cells, then individualizes one vertex in the first smallest nonsingleton cell, branching over all vertices in that cell. True twins (equal neighborhoods outside the pair of vertices) can be skipped within the same cell because their transposition preserves adjacency and the ordered partition. At a discrete partition the resulting point ordering defines the relabeled graph mask; the least mask over branches is returned. Refinement and branching commute with ground-point isomorphisms; even without uniqueness every returned mask is an actual relabeling, so no nonisomorphic residual possibility can be merged. Induction on h proves coverage of every possible anchor packing. Its residual graph is sufficient state because all future components must have masks disjoint from all already-used pairs.
+
+The exact replay gives:
+
+| h | residual graph classes | maximum number of residual triangles |
+|---:|---:|---:|
+| 1 | 1 | 147 |
+| 2 | 7 | 95 |
+| 3 | 82 | 61 |
+| 4 | 231 | 31 |
+| 5 | 58 | 12 |
+| 6 | 1 | 1 |
+| 7 | 0 | 0 |
+
+For h=5, attaining f>=47 requires at least twelve additional triangles. Every residual graph with twelve triangles has all twelve in one connected Johnson component, checked by ordinary graph traversal. Taking all twelve is not egg-free, since component size exceeds nine. Thus h=5 is impossible. For h=6, the total is at most 42+1=43, and h>=7 is impossible.
+
+It remains h=4: there are thirty residual pairs and we need at least nineteen additional triples, permitting total non-anchor loss at most three. Hence no component of size eight or nine can appear; each individual component has loss <=3 and at most floor((3*7+3)/2)=12 pairs.
+
+For each of the 231 residual classes, skip if it has fewer than nineteen triangles. Otherwise generate every connected family of up to seven triangles by extensions of connected prefixes, deduplicating sets. Discard a prefix with more than twelve shadow pairs (shadows only grow); extend every other prefix even if it is not yet cheap or has large loss. At each size keep every family with boundary <174, loss <=3 and no dense anchor in its shadow. For a fixed mask keep the largest retained size w(M), since replacement by that family cannot affect any other component. The search is exact: any normalized egg-free family under consideration uses only these masks.
+
+For remaining pair mask R and target t, a residual packing is feasible if t<=0, impossible if 2|R|<3t. Otherwise choose any pair e in R: either it is unused, recurse on (R-{e},t), or it occurs in exactly one selected component M subset R, recurse on (R-M,t-w(M)). Skip branches violating the same pair bound; the proof of that bound is the nonnegative loss of each retained component. Choose e with the fewest eligible masks to accelerate. Memoizing a failure at target t also excludes larger targets for the same R. This exhaustive recurrence returned infeasible in all 92 residual classes containing at least nineteen triangles (the other 139 are excluded immediately).
+
+Thus no egg-free family has 47 or more triples; the 46-triple witness attains the maximum. All safe eggs have hitting number 220-46=174 and egg-cut number >=174. Together with sn<=scw and the displayed star, this proves both exact values. The finite parts are exact integer certificates, not solver status or floating-point evidence.
+
+Replay: compile with g++ -O3 -std=c++17 j123-threshold-agent40.cpp -o j123 and run ./j123 (assertions enabled). Local execution passed the small-shadow census, the explicit witness, all seven residual levels, the h=5 connectivity check, and all 92 h=4 residual exclusions.
+
+## 11. Starification for all rank-three Johnson graphs through n=20
+
+**Theorem.** sn(J(n,3))=scw(J(n,3)) for every 6<=n<=20. The numerical proofs above already establish this for n<=12; the following general cut-gap argument also covers n=12..20 without determining the numerical values.
+
+### A starification criterion
+
+Let G be a connected simple d-regular graph on N vertices, with sn(G)>=floor(d/2)+1. Suppose R is an integer upper bound for sn(G) and every cut with smaller side of size at least floor(d/2)+2 has boundary >R. Set r=sn(G)+1 and define bad sides and safe eggs as in Section 10, now using this r. The safe scramble has egg-cut number >=r and therefore hitting number <r (otherwise the definition of sn would be contradicted). Choose a hitting set H with size at most sn(G). Each component C of G-H is contained in a bad side U, since otherwise C would itself be a safe egg. The assumption implies |U|<=floor(d/2)+1. On subsets up to that size, boundary is nondecreasing along inclusion, because adding v changes it by d-2|N(v) intersect S|>=0. Hence cut(C)<=cut(U)<=sn(G), and |C|<=sn(G). Make H the central bag of a star tree-cut decomposition and each component C a leaf bag. All node adhesions are zero (there are no intercomponent edges), link widths are cut(C), and bag sizes are at most sn(G). Therefore scw(G)<=sn(G), proving equality by the general opposite inequality. No assumption that the hitting set was an optimal star center is used.
+
+For J(n,3) with n>=6, sn>=d=3(n-3): the singleton scramble has hitting number N and edge-cut number at least d. For smaller sides of size one or two the elementary boundary bounds give this. For sizes 3<=s<=N/2 the spectral bound ns(1-s/N)>=3n(1-3/N)>=3(n-3) since N>=n.
+
+### An integer upper envelope for induced edges
+
+Let E(s,c) bound the number of induced edges in any family of s triples whose Johnson adjacency graph has clique number at most c. Define E(0,c)=E(s,1)=0. For c>s put E(s,c)=E(s,c-1). For 2<=c<=s, set
+
+    B(s,c)=min(T(s,c), floor(3(c-1)s/2)),
+    B(s,c)=min(B(s,c), C(c,2)+2(s-c)+E(s-c,c)) when c>=4,
+    E(s,c)=max(E(s,c-1), B(s,c)).
+
+Here T(s,c) is the edge count of the balanced complete c-partite graph on s vertices. Explicitly, with s=ac+b and 0<=b<c,
+
+    T(s,c) = (s^2 - (c-b)a^2 - b(a+1)^2)/2.
+
+Turán gives the first term for clique number c; each triple has three pairs and at most c-1 other vertices on each pair, giving the second term. If the actual maximum clique has size c>=4, Section 10 proves that an outside vertex has at most two neighbors in it. Removing it leaves a family with clique number at most c, giving the third term. If the clique number is smaller than c, use E(s,c-1). Induction in s then c establishes the bound for all s,c. Every clique in J(n,3) has size at most n-2 for n>=6, so we can take c=n-2.
+
+Therefore for all smaller sides of size s the integer lower bound on boundary is
+
+    D_n(s) = max(d*s-2 E(s,n-2), ceil(n*s*(N-s)/N)).
+
+For s>=ceil(2N/n), the spectral bound alone is >=N. The small finite table of the remaining minima (from floor(d/2)+2 through min(floor(N/2),ceil(2N/n))) is reproduced by [the exact integer checker](../sims/j3-starification-agent40.py):
+
+| n | N | d | first size | last size | minimum D_n(s) | R |
+|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 220 | 27 | 15 | 37 | 275 | 219 |
+| 13 | 286 | 30 | 17 | 44 | 346 | 285 |
+| 14 | 364 | 33 | 18 | 52 | 408 | 363 |
+| 15 | 455 | 36 | 20 | 61 | 494 | 454 |
+| 16 | 560 | 39 | 21 | 70 | 567 | 559 |
+| 17 | 680 | 42 | 23 | 80 | 668 | 628 |
+| 18 | 816 | 45 | 24 | 91 | 752 | 687 |
+| 19 | 969 | 48 | 26 | 102 | 868 | 816 |
+| 20 | 1140 | 51 | 27 | 114 | 963 | 960 |
+
+For n=12..16 take R=N-1, using the star with one singleton leaf. For n=17 take the 13 four-point lines of the projective plane PG(2,3) on thirteen of the points, and use all four triples of each line as a leaf. They have disjoint pair shadows, leaf boundary at most 4d, and total 52 vertices, so R=N-52=628 works. For n=18..20 use an n-point subset of the 21-point projective plane PG(2,4), which has 21 lines of size five and every pair in a unique line. The total number of line-contained triples is 210. Averaging over all n-point subsets gives 210*C(n,3)/C(21,3)=(3/19)N retained triples; thus some subset retains at least ceil(3N/19). Group its triples by their unique line. Distinct leaf bags have disjoint pair shadows, each has at most ten vertices and boundary at most 10d. Since 10d<=N-ceil(3N/19), the corresponding star proves sn<=scw<=R=N-ceil(3N/19). The standard projective planes used here exist over the fields of orders three and four; their point and line counts follow from one- and two-dimensional subspaces of a three-dimensional vector space.
+
+In every row min(N,minimum D_n)>R. Thus all cuts outside the small-side regime meet the criterion, proving sn=scw for n=12..20, with optimal star decompositions. This is a finite-range equality theorem, not an assertion of all-n equality; the present criterion may cease to apply when larger cheap sides exist. The table uses only small integer recurrences, not graph enumeration.
+
 ## Spectral reference
 
 The Johnson-graph eigenvalue formula used in both cut estimates is standard. One accessible reference stating it explicitly is B. F. Chen, E. Ghorbani and K. B. Wong, “Cyclic decomposition of k-permutations and eigenvalues of the arrangement graphs,” *Electronic Journal of Combinatorics* 20(4) (2013), #P22, Lemma 12 ([article PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p22/pdf)); that lemma cites A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer (2012), p. 179.
@@ -446,4 +565,4 @@ The Johnson-graph eigenvalue formula used in both cut estimates is standard. One
 
 The accompanying Python checker `sims/j63-scramble-exact-agent40.py` reconstructs J(6,3), verifies its degree and the two displayed configurations, and exhaustively checks the exact edge-cut minima for all vertex subsets of sizes 2 through 10. The additional C++17 checker `sims/j73-dissociation-agent40.cpp` enumerates all \({35\choose8}=23,535,820\) eight-vertex subsets of J(7,3) and confirms that none induces maximum degree at most one; this is a reproducibility check for the analytic dissociation-number lemma, not a substitute for its proof.
 
-These are six finite scramble and screewidth instances and two finite gonality instances only. They do not determine \(\operatorname{sn}(J(n,3))\) for general n, nor any general fixed-rank formula. Targeted public-web searches on 30 November 2026, including separate J(10,3) and J(11,3) scramble/screewidth queries, did not surface prior exact values for these scramble numbers, but that limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
+These are seven finite numerical scramble and screewidth instances, the equality of the two invariants throughout 6<=n<=20, and two finite gonality instances. They do not determine sn(J(n,3)) for general n, nor any general fixed-rank formula. Targeted public-web searches on 30 November and 1 December 2026, including separate J(10,3), J(11,3), J(12,3) and rank-three screewidth queries, did not surface prior exact values for these scramble numbers or the wider equality range. This limited search is not a comprehensive novelty review. Keep these as candidate partial results until independent mathematical review and a broader literature comparison are completed.
