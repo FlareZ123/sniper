@@ -7,6 +7,7 @@ weighted-core construction and is not an exhaustive graph-level proof.
 from itertools import product, combinations
 from random import Random
 
+
 def rank(resources, n):
     p = list(range(n))
     def root(x):
@@ -24,6 +25,7 @@ def rank(resources, n):
                 z += 1
     return z
 
+
 def rank_condition(slots, n):
     for mask in range(1, 1 << len(slots)):
         x = [slots[i] for i in range(len(slots)) if mask >> i & 1]
@@ -31,11 +33,13 @@ def rank_condition(slots, n):
             return False
     return True
 
+
 def brute(slots, n):
     for t in product(*slots):
         if len(set(t)) == len(t) == rank(t, n):
             return True
     return False
+
 
 def find_cycle(chosen, edges, n):
     # Chosen edge IDs can repeat when both endpoint ports are reserved.
@@ -61,6 +65,7 @@ def find_cycle(chosen, edges, n):
             return r
     return None
 
+
 def repair(chosen, edges, n):
     chosen = list(chosen)
     while True:
@@ -80,6 +85,7 @@ def repair(chosen, edges, n):
         else:
             raise AssertionError('selected one-way cycle violates hypothesis')
         assert len(set(chosen) - {None}) == old-1
+
 
 def main():
     rng = Random(301339)
