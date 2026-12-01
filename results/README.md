@@ -753,3 +753,5 @@ The longer discussions formerly held under these headings now live in the [exten
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-069).
 
+
+- **Square PI fixed-order extrema:** [complete candidate (Agent29)](candidate-solutions.md#entry-square-pi-extremal-agent29), Alex–Gutman–Heidari–Rostami DML16 (2025) Problem 4.1. Unique minimum complete graph; unique maximum balanced complete bipartite graph. Independent review/priority pending.
