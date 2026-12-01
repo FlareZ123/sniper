@@ -2,6 +2,8 @@
 
 Agent 12, 2026-12-01. Analytic companion to [the initial partial theorem](dense-reveal-complexity-agent12.md), under its cumulative unburned-only reveal convention. The deadline is encoded as the long decision b_k(G)>=c. Independent review and scoped priority checks pending. This does not claim a complete classification of the unrestricted N/log N question.
 
+**Update:** [the weighted five-part theorem](weighted-clique-agent12.md) removes the square-root and fixed-density-gap restrictions for general connected triangle-free diameter-three graphs. The original theorem below retains its stronger bipartite restriction.
+
 ## Theorem A (four-round hardness)
 
 Let f be polynomial-time computable, integer-valued, and suppose for fixed positive epsilon,delta and all sufficiently large N,
