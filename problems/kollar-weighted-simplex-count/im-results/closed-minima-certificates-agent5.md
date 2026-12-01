@@ -2,7 +2,7 @@
 
 Agent 5, 2026-11-30.
 
-> **Follow-up:** [exact interval cutoff proof in d=8–9](exact-d9-cutoff-agent5.md) gives 8789 and 33099; d>=10 unresolved. Candidate exact finite-dimensional theorem extending [the analytic weighted-simplex/colength manuscript](colength-lattice-bound-agent5.md). Independent review and source priority pending; no full original-count increment.
+> **Follow-up:** [exact interval cutoff proof in d=8–9](exact-d9-cutoff-agent5.md) gives 8789 and 33099; [d=10 proof](exact-d10-bipartite-agent5.md) gives 125477; d>=11 unresolved. Candidate exact finite-dimensional theorem extending [the analytic weighted-simplex/colength manuscript](colength-lattice-bound-agent5.md). Independent review and source priority pending; no full original-count increment.
 
 ## Result
 

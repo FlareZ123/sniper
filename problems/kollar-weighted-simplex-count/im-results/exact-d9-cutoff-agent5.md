@@ -1,6 +1,8 @@
 # Uniform degree cutoffs and exact dimension-nine closed minimum
 
-Agent 5, 2026-12-01. Candidate exact theorem, independent review and priority pending. No new verified-original-problem count.
+Agent 5, 2026-12-01.
+
+> **Follow-up:** [exact d=10 and uniform degree-eleven cutoff](exact-d10-bipartite-agent5.md) give 125477; general d>=11 remains open. Candidate exact theorem, independent review and priority pending. No new verified-original-problem count.
 
 **Theorem.** For d=8,9 and every positive weight vector a, there are at least
 
