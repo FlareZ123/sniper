@@ -120,7 +120,7 @@ This is increasing in each weight for t>=1, so its minimum is t abc-(ab+ac+bc)/3
 
     t >= max(1, ceil((K_infty(w)/B_0+(ab+ac+bc)/3)/(abc))).
 
-Indeed B(x)>=B_0 t^2[t abc-(ab+ac+bc)/3]>=t^2 K_infty(w)>=K_s(x). This proves the claimed all-dilation theorem. For equal weights x_i=t every order has prefix products t^2 j(p-j), whose sum is t^2 A_p and maximum t^2 m_p. Substituting B(x)=B_0 t^2(t-1) gives (1). The bound on t grows quadratically rather than cubically with p because of the bad-triple count.
+Indeed B(x)>=B_0 t^2[t abc-(ab+ac+bc)/3]>=t^2 K_infty(w)>=K_s(x). This proves the claimed all-dilation theorem. For equal weights x_i=t every order has prefix products t^2 j(p-j), whose sum is t^2 A_p and maximum t^2 m_p. Substituting B(x)=B_0 t^2(t-1) gives (1). The bound on t grows quadratically rather than cubically with p because of the bad-triple count. For equal weights, the subsequent [longest-line matching deficit theorem](linear-component-threshold-agent38.md) strengthens this to a linear sufficient threshold t>=1+ceil(p/2) for p>=20, with rigidity.
 
 ## 6. Reproducibility and status
 
