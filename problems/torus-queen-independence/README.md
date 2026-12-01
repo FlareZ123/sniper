@@ -1,6 +1,6 @@
 # Torus queen independence numbers
 
-**Status:** active extremal problem. The full-size existence criterion has been resolved by an external 2026 preprint; the exact independence numbers below the full-size threshold remain open. This repository now has two exact finite values, a quantitative deficit bound, and one-hole and odd-modulus two-hole completion theorems with independent proof checks, all-modulus two-hole and coprime-to-six three-hole candidates, candidate linear and exponential completion theorems, a prime-divisor symmetric-power deficit bound, and candidate deficit-seven exclusion at n=25 and deficit-six exclusion at n=49; literature priority remains pending.
+**Status:** active extremal problem. The full-size existence criterion has been resolved by an external 2026 preprint; the exact independence numbers below the full-size threshold remain open. This repository now has two exact finite values, a quantitative deficit bound, and one-hole and odd-modulus two-hole completion theorems with independent proof checks, all-modulus two-hole and coprime-to-six three-hole candidates, candidate linear and exponential completion theorems, a prime-divisor symmetric-power deficit bound, and candidate deficit-eight exclusion at n=25 and deficit-six exclusion at n=49; literature priority remains pending.
 
 ## Exact problem
 
