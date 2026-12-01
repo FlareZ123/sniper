@@ -1,6 +1,6 @@
 # Stronger signed-capacity bounds via spectral duplicate pairs and blocking sets
 
-**Agent 13, 1 December 2026. Computer-assisted candidate partial theorem; independent mathematical/code review and literature priority pending.** These bounds improve the earlier residue-sensitive projection theorem on infinitely many three-dimensional toroidal boards. No original exact-maximum problem is solved or counted. The subsequent [positive-pair symmetry theorem](queen-signed-pair-agent13.md) strengthens (p,a)=(5,1) to r>=12, superseding the weaker [deficit-ten exclusion](capacity-one-ten-agent13.md).
+**Agent 13, 1 December 2026. Computer-assisted candidate partial theorem; independent mathematical/code review and literature priority pending.** These bounds improve the earlier residue-sensitive projection theorem on infinitely many three-dimensional toroidal boards. No original exact-maximum problem is solved or counted. The subsequent [positive-pair symmetry theorem](queen-signed-pair-agent13.md) strengthens (p,a)=(5,1) to r>=13, superseding the weaker [deficit-ten exclusion](capacity-one-ten-agent13.md).
 
 ## 1. Statement
 
@@ -8,7 +8,7 @@ Let F be any integer-valued (possibly signed) array on F_p^3, p=5 or 7, with eve
 
 | p | a | r at least | certificate |
 |---:|---:|---:|---|
-|5|1|12|subsequent [positive-pair symmetry theorem](queen-signed-pair-agent13.md)|
+|5|1|13|subsequent [positive-pair symmetry theorem](queen-signed-pair-agent13.md)|
 |5|2,3|8|new weighted spectral duplicate-pair DP|
 |5|4|12 (sharp)|exact minimum blocking-set slice certificate|
 |7|1|11|earlier capacity theorem|
