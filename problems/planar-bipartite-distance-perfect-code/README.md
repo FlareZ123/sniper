@@ -8,4 +8,6 @@ Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), ar
 
 [Connected arbitrary-girth and counting extension](im-results/connected-girth-counting-agent39.md): for every fixed d>=2 and g>=3, NP-completeness and #P-completeness on connected planar bipartite subcubic graphs of girth at least g; assignment-preserving formula preprocessing and 18 exact-cover regressions.
 
+**Cycle-phase classification:** [analytic proof](im-results/cycle-phase-classification-agent39.md) covers every fixed d>=1, 0<=p<=2d and g>=3: NP-complete bounded-cardinality decision and #P-complete counting on 2-connected planar bipartite subcubic graphs of girth at least g; also unbounded perfect-code existence/counting for p=2d. Modular core tiling excludes external centers, even d=1. Parsimonious reductions; 54 bounded-family, 18 unbounded-code and 18 embedded biconnected tests. For p>=2d+1 eccentricity gives polynomial classification. Companion, not a second original-problem count.
+
 Next: two independent proof reviews and dated priority assessment, especially any general distance-code hardness theorem predating the source.
