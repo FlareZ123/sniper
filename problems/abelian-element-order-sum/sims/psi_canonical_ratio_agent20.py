@@ -84,7 +84,7 @@ def rank_supported(p, a, b, orient):
             return False
     return True
 
-def schemas(p, a, b, orient, d):
+def schemas(p, a, b, orient, d, limits=None):
     """Return all terminal schemas: (weight constant, blocks, final height).
     A block (h,n,period,weight) denotes n+period*t full runs, t>=0;
     it contributes weight*t to the difference of the two order exponents.
@@ -93,9 +93,14 @@ def schemas(p, a, b, orient, d):
     assert a > b > 0 and gcd(a,b) == 1
     assert gcd(a*b, p*(p-1)) == 1 and (a-b) % (p-1) == 0
     k = valuation(a-b,p)
-    assert k >= 2 and rank_supported(p,a,b,orient)
+    assert k >= 2
     cx, cy = (b, a) if orient == 'A' else (a, b)
-    B = (k+1)*(ceil_log(p,a+b)+k+2)+d
+    if limits is None:
+        assert rank_supported(p,a,b,orient)
+        K,B = k-1,(k+1)*(ceil_log(p,a+b)+k+2)+d
+    else:
+        K,B = limits
+        assert K>=1 and B>=1
     outpad = d if orient == 'A' else 0
     inpad = d if orient == 'B' else 0
     zmax = max(1,outpad)
@@ -183,7 +188,7 @@ def schemas(p, a, b, orient, d):
                 terminal.append((w+W+t,new,h))
             if h > 1:
                 dfs(r,h-1,w+W,new)
-    dfs(initial,k-1,0,())
+    dfs(initial,K,0,())
     stats = (B,sum(calls.values()),len(states),sum(cycles.values()),len(terminal))
     return terminal,stats
 
