@@ -22,4 +22,6 @@
 
 - [Regular pair-order encoding and inflation theorem](im-results/regular-pair-order-ranking-agent12.md): exact arbitrary-cell counting and all derivatives O(n^(2q+1)) for a fixed canonical regular word encoding with two regular marked coordinate orders (q total comparison DFA states); lex comparison/unrank O(n^(2q+2)). Variable block lengths and finite profiles extend to finitely based classes with regular-order simple skeletons, unbounded arity allowed. Covers every proper finitely based or WQO Av(321)/Av(123) subclass, geometric grid classes and all subclasses of their substitution closures. [Prototype](sims/regular_order_rank_agent12.py): 8 direct count, 32 signed gradient, 32 signed rank+gradient, 36 variable-block/suffix-sensitive cases, 14 unrank offsets. Independent review and priority pending.
 
+- [Quadratic SAT compiler and ETH barrier](im-results/quadratic-sat-eth-agent11.md): parsimonious n=O((v+c)^2), max degree four, no 2^{o(sqrt(n))} decision/counting under ETH. [Subexponential algorithms](im-results/subexponential-mask-algorithms-agent11.md): exact arbitrary-ring weighted count 2^{O(n^(2/3))} via unique planar macro-support CSPs; decision and additive optimization 2^{O(sqrt(n) log n)} with polynomial space via guessing a solution separator. Companion candidates, review pending.
+
 No verified solution count increment.
