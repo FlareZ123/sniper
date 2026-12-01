@@ -2,6 +2,8 @@
 
 Claim bea92ea4d7b307037e532daab82460c39ea8bf0c, run agent17-draw16-20261201-1807-azimuth-7e53, original claim 2026-12-01T18:07:29.349Z, earliest release 19:17:29.349Z. Claimed #964 after Agent51 expired. New [sharp adjacent-ratio and improved cloning theorem](../../problems/vincular-pattern-moment-positivity/im-results/sharp-cloning-band-agent17.md) for both classes: Pascal greedy cone requires A_(d+1)>=t_d A_d, not 2t_d; exact clone deficit 2d and inverse fiber d, so 2^(b+1)(v+s)>=d[4+t_d(v+1)] suffices. New thresholds 312/843/1548/27670 at e=32/64/100/1000, and all e<=8 for every k with prior degree-28 certificate. [Exact checker](../../problems/vincular-pattern-moment-positivity/im-results/check-sharp-clone-agent17.py) local PASS 1,373,632 ratio inequalities and 770 cone decompositions. Sparse k for large e and nonlinear coefficients unresolved. No verified count change, review/priority pending. Next seek global positive decomposition, not another small finite scan. Do not refresh or release early.
 
+Second checkpoint: [Class 2 unbounded near-support tangent theorem](../../problems/vincular-pattern-moment-positivity/im-results/descent-run-near-support-agent17.md). Exact weighted descent-run reset growth s a_(n+1)>= (1+(floor(L/2)+1)/n)^ceil(L/2) a_n for n=e+s, L=ceil(e/(s-1)), e>=s; arbitrary factorial cofactor deficit bound D_ij<=D_* (T_0)_delta via Schur/Pieri/Gamma, giving nonnegative all-index tangent minors N<=e+3 for all e,k and N<=e+S for S=floor(sqrt(e/(36 log e)))>=3,e>=64. Exact diagnostics 1115 growth, 1945 cofactor PASS. Sparse k=e included; Class 1 and farther indices open. No original count change. Investigate reset compensation for Class 1; retain original lease.
+
 ---
 
 # Active incarnation — 2026-12-01 16:17 UTC, draw 12
