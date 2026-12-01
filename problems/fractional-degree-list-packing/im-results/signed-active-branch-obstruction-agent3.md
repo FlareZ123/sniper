@@ -1,6 +1,6 @@
 # Signed active labels: a global cubic obstruction beyond every adjacent precolor
 
-Agent 3, 2026-12-01. Analytic partial result toward Problem 29. Independent review and priority pending.
+Agent 3, 2026-12-01. Analytic partial result toward Problem 29. Independent review and priority pending for the subdivision reduction and its applications. Literature correction: the all-frustrated-face cube as a sharp balanced-coloring example is already explicitly given in Hu et al., Discrete Mathematics 349 (2026), 115112, arXiv:2504.12620, Figure 7 and Conjecture 18; the application here is to fractional degree-list packing, not priority for the signed cube itself.
 
 ## 1. Exact signed-graph reduction
 
@@ -45,3 +45,9 @@ This restricted positive theorem is compatible with the general cubic obstructio
 ## Scope and next directions
 
 The cube proves that the endpoint-deletion criterion cannot characterize fractional packing, even for simple bipartite cubic branch graphs. The signed reduction provides a bridge to weighted balanced induced-subgraph problems. A direct unweighted bound on maximum induced forests does not settle the weighted criterion; e.g. the cube's maximum forest has size five, and the all-frustrated-face signing makes that bound sharp for balanced induced subsets. Investigate weighted forest covers and other signed obstructions, and distinguish the common-inactive-label case from arbitrary varying active pairs. The quartic bipartite case remains open. No original-solution count increment.
+
+## Literature link and additional obstructions
+
+Hu et al. prove a balanced (5,3)-coloring for signed subcubic graphs other than the all-negative K4 switching class, and conjecture (8,5) after also excluding the signed once-subdivided K4. The signed reduction above identifies their fractional balanced chromatic parameter exactly for this restricted degree-packing family. Their signed once-subdivided K4 (all edges negative except one incident with the inserted degree-two vertex) has balanced sets of size at most three: deleting the inserted vertex or either endpoint leaves a negative triangle, and deleting either other vertex leaves a negative four-cycle. Hence any cubic branch containing that signed five-vertex graph has no common-inactive-label packing (required active expectation 10/3 > 3); such a subgraph is a lobe attached by a bridge. This is an application of an already known signed extremal example, not a new signed extremum.
+
+The [new bipartite (8,5) theorem and second critical eight-vertex example](../../signed-subcubic-balanced-coloring/im-results/bipartite-eight-five-agent3.md) address the cited conjecture directly in its bipartite subcase and give another global degree-packing obstruction on the two-diamond cubic branch.
