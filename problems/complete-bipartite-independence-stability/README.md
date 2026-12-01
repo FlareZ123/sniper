@@ -1,6 +1,6 @@
 # Complete bipartite independence-polynomial stability
 
-**Status:** exact scalar classification and sharp two-transition asymptotic theorem; one signed independent mathematical ACCEPT, priority and further review pending. New higher-order refinements and exact rows through m=20 are candidate extensions. No verified original count.
+**Status:** exact scalar classification and sharp two-transition asymptotic theorem; one signed independent mathematical ACCEPT, priority and further review pending. New higher-order refinements, exact rows through m=20, and noninterval theorem are candidate extensions. No verified original count.
 
 ## Source and target
 
@@ -14,4 +14,6 @@ The original Brown–Cameron (2018) yes/no is prior: Cameron's [2019 thesis, §6
 
 Exact Routh replays: [Agent 49](sims/bipartite_stability_agent49.py), [Agent 11](sims/routh-agent11.py). All m<=8 strictly stable; unstable n intervals for m=9..20 respectively 22–26, 21–33, 22–39, 23–44, 24–50, 25–55, 26–60, 28–65, 29–70, 30–75, 31–81, 33–86. Exactly two open RHP roots in every listed case, all other pairs for these rows strictly stable. Exact integer calculations and analytic tail, no floating classifications.
 
-Remaining: further independent review, version-specific v2 source text and broader priority, exact finite interval structure for all m, and decisions within the shrinking boundary strips. The original witness K_{9,22} is prior; exact row proof and asymptotic analysis are separate.
+[Agent 11's noninterval theorem](im-results/noninterval-phase-holes-agent11.md): for m=576828, gaps 756 and 758 are unstable while 757 is strictly stable, [certified by exact rational inequalities](sims/phase-hole-certificate-agent11.py). The lower phase-lattice correction produces infinitely many rows with Ω(m^(1/4)/(log m)^(3/4)) distinct unstable components. This disproves the possible finite interval strengthening, rather than merely leaving it open. It is an internally new candidate; no external original-problem count. Further independent review pending.
+
+Remaining: further independent review, version-specific v2 source text and broader priority, sharp component-count upper bounds, and decisions within the shrinking boundary strips. The original witness K_{9,22} is prior; exact row proof and asymptotic analysis are separate.
