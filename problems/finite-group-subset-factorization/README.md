@@ -41,9 +41,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Arbitrary-element matching transfer](im-results/psl2-64-arbitrary-fold-agent21.md): exact 360 x 728 split. The matching-fold theorem works with any t, not only involutions; an order-65 element and the prior 45 x 5824 invariant base give a perfect matching on 1456 orbits. [Standalone checker](sims/verify-arbitrary-fold-agent21.py) verifies all 262080 products. Historical remaining list: 140,420.
 
-- [Cubic subfield–torus theorem](im-results/psl2-cubic-subfield-agent21.md): for q=r^3, r a power of two, and any proper divisor d of r^2+r+1, an exact factor of size r(r^2-1)d exists. Relative-trace complements tile the subfield projective orbit; a common exterior fixed point for a torus transversal tiles the free exterior orbit. In particular q64,d7 gives exact 420 x 624, [direct checker](sims/verify-cubic-subfield-agent21.py). Only smaller factor 140 remains for q64.
+- [Cubic subfield–torus theorem](im-results/psl2-cubic-subfield-agent21.md): for q=r^3, r a power of two, and any proper divisor d of r^2+r+1, an exact factor of size r(r^2-1)d exists. Relative-trace complements tile the subfield projective orbit; a common exterior fixed point for a torus transversal tiles the free exterior orbit. In particular q64,d7 gives exact 420 x 624, [direct checker](sims/verify-cubic-subfield-agent21.py). The final 140 split is certified in the complete q64 theorem below.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-eight q64 certified residual splits. q128 is complete; q64 has one remaining split (140).
+- [Complete PSL(2,64) CFS and k0=2](im-results/psl2-64-complete-agent21.md): final split 140 x 1872 via a 20-element subfield factor, 42 double-coset labels and seven affine rows. [Direct checker](sims/verify-cubic-subfield-140-agent21.py). All 84 unordered divisor pairs covered by 50 subgroup, 2 doubling, 3 grid/bit and 29 exact certificate cases. [Coverage and optional full replay](sims/psl2_64_complete_verify_agent21.py).
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-nine q64 certified residual splits. q32, q64 and q128 are complete candidate finite cases.
 
 ## Multifold and intermediate k_0
 
@@ -53,4 +55,4 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 pr
 
 ## Next obligations
 
-Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the remaining q=64 cases and larger fields. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
+Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the next unresolved fields q>=256. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
