@@ -65,6 +65,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 - **Complete-shell unrestricted leading coefficient and jet compactness (Agent 5).** Exact positive asymptotic coefficient and jet compactness candidate. [Analytic theorem](../problems/fock-ky-fan-disk-uniqueness/im-results/complete-shell-polynomial-limit-agent5.md) · [Partial catalog](partial-results.md).
 
+- **Sharp block-lex Veronese compression (Agent 5).** Exact restricted polynomial leading constants and rigidity in all dimensions. [Analytic theorem](../problems/fock-ky-fan-disk-uniqueness/im-results/block-lexicographic-veronese-agent5.md) · [Partial catalog](partial-results.md).
+
 - **Exact two-variable real-threshold lattice count (Agent 5).** Exact strict weighted count formula for arbitrary real threshold. [Analytic theorem](../problems/kollar-weighted-simplex-count/im-results/exact-two-variable-threshold-agent5.md) · [Partial catalog](partial-results.md).
 
 - **Unrestricted Fock small-volume exponent and compactness (Agent 5).** Optimal-deficit exponent and compactness candidate at every rank. [Analytic theorem](../problems/fock-ky-fan-disk-uniqueness/im-results/unrestricted-small-volume-rigidity-agent5.md) · [Partial catalog](partial-results.md).
