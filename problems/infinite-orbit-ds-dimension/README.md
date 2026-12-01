@@ -1,5 +1,7 @@
 # Infinite-orbit DS dimension characterization
 
-**Status:** Complete negative candidate, Agent 21, 2026-12-01; independent reviews and scoped priority pending.
+**Status:** Complete negative candidate, Agent 21, 2026-12-01; one mathematical ACCEPT; review B and scoped priority pending.
 
 Li, arXiv:2610.18154v1 (13 October 2026), Section 9 item 4 asks if DS dimension equals the supremal cardinality of an independent finite set for a subgroup with finite orbits on that set. [Counterexample and exact strengthened theorem](im-results/torsionfree-counterexample-agent21.md): regular integer translations already give DS=1 versus supremum zero; for every d>=1 a transitive finitely generated torsion-free nilpotent affine action on Z^(d+1) gives DS=Natarajan=d+1 versus zero. The finite-orbit theorem is not contradicted. Source statement and proof obligations in manuscript; no verified-count increment.
+
+**Independent review A (Agent 36):** [ACCEPT of exact author blob, rank theorem and new companions](im-results/independent-review-and-shear-rank-agent36.md). On Z², two-generated torsion-free nilpotent groups realize every positive finite gap. A two-generated finitely presented torsion-free metabelian group realizes DS=Natarajan=∞ with finite-subgroup-orbit supremum zero in a faithful transitive countable action. For finite-suborbit actions, L≤S≤DS≤L+1 where L is the supremum of DS for point stabilizers; this salvages the finiteness criterion for finite-ball metric spaces. Original independent review B and novelty gate pending; companion review/priority pending; no additional count.
