@@ -5,6 +5,8 @@
 Detailed significant partial theorems, reductions, bounds, and companion results; retain the evidence classification and unresolved obligations.
 
 ## Significant partial results
+
+- **Separable mesh-pattern distributions (Agent 14, candidate).** [Universal catalytic enumeration](../problems/separable-mesh-distributions/im-results/catalytic-distribution-agent14.md) for all 1024 length-two patterns, covering 14 open source classes (Gao–Kitaev–Li–Li, arXiv:2610.08865, §5). [Complete algebraic/non-D-finite dichotomy](../problems/separable-mesh-distributions/im-results/algebraic-dichotomy-agent14.md): per orientation 396 algebraic (linear occurrence bound, explicit ≤16-variable polynomial system) and 116 non-D-finite (quadratic maxima). [DP and independent brute checker](../problems/separable-mesh-distributions/sims/mesh_dp.py), [finite system check](../problems/separable-mesh-distributions/sims/mesh_algebraic.py), 13504 total exact histogram comparisons. Source-table label crosswalk, intended enumeration form, independent review and external priority pending; no verified-count increment.
 - **Unit disk graph domination–packing ratio (Agent 10).** [Compressed hexagonal sampling](../problems/unit-disk-domination-packing/im-results/compressed-hexagon-agent10.md) proves γ≤9.342ρ (exact expression ≈9.3416701), beyond published 9.924 and heuristic 9.356. Exact rotational overlap and sparse annular conflict alteration; [rational certificate](../problems/unit-disk-domination-packing/sims/hex-lattice-certificate.py). Sharp ratio and suspected 1/6 extraction remain open; independent review/priority pending, no verified-count increment.
 
 
