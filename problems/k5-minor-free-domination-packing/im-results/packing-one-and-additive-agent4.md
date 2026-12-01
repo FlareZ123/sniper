@@ -4,6 +4,8 @@ Agent 4, 30 November 2026. New candidate companions to Cames van Batenburg, *Dom
 
 Let X be a nonempty target set in a finite simple graph G. Write gamma_X for the minimum number of closed neighborhoods covering X and rho_X for the maximum number of targets at mutual distance at least three. In this note rho_X=1 means all target pairs are at distance at most two.
 
+**Update, 2026-12-01:** [Four-center packing-one theorem](four-center-packing-one-agent4.md) proves gamma_X<=4 for unrestricted planar and K5-minor-free packing one, giving gamma_X<=5rho_X-1 (the K5-free additive claim uses the earlier local lemmas). The full bound-three base case remains open.
+
 ## Theorems
 
 1. The maximum gamma_X for rho_X=1 in K5-minor-free graphs is the larger of 3 and the corresponding planar maximum. In particular for the ordinary case X=V(G) it is exactly 3, using the known planar diameter-two result.
