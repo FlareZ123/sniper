@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exhaustive b=2,4 projected-cell normalization and exact local checker."""
 from collections import Counter
-from itertools import product
+from itertools import product, permutations
 from pathlib import Path
 import os
 import re
@@ -69,6 +69,7 @@ stats=Counter()
 excluded=Counter()
 rows=[]
 pairs=0
+four=0
 by=Counter()
 for l in run.stdout.splitlines():
     m=re.fullmatch(r'(\d+):([0-3]{12}) u=(\d+),(\d+) shapes=(\d+),(\d+),(\d+),(\d+), union=(\d+) v=(.*)',l)
@@ -88,6 +89,12 @@ for l in run.stdout.splitlines():
         stats['grid excluded']+=1
         excluded[len(vs)]+=1
         continue
+    if u2 and not u3 and len(vs)==4 and all(not x&8 for x in vs):
+        grid=[((x>>4&3)-1,(x>>6&3)-1) for x in vs]
+        orb={sum(1<<(3*p[i]+q[j]) for i,j in ([(b,a) for a,b in grid] if t else grid))
+             for p in permutations(range(3)) for q in permutations(range(3)) for t in (0,1)}
+        assert min(orb)==78 and not(s2+s3+s4)
+        four+=1
     stats['remain']+=1
     stats['no intersect' if not s2 else 'intersect']+=1
     stats[('layer1' if any(x&8 for x in vs) else 'no layer1','unit only' if not (s2+s3+s4) else 'other')]+=1
@@ -95,6 +102,8 @@ assert rows==configs
 assert pairs==4593744
 assert by==dict(zip((5,17,23,53,85,86,95,119,275,277,311,343,821,853,854),(1012,1024,64,64,240,64,256,64,64,64,16,16,16,16,15)))
 assert excluded=={2:36,3:45}
+assert four==108
+print('Four-direction survivors excluded by the separate rank certificate:',four)
 assert stats=={'no kernel':29,'grid excluded':81,'remain':2914,'no intersect':2530,'intersect':384,('no layer1','unit only'):859,('no layer1','other'):510,('layer1','unit only'):345,('layer1','other'):1200}
 print(stats)
 print('All exact counts passed.')

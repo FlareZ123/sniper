@@ -10,6 +10,8 @@ Assume a binary one-high matching at isolate affine dimension m=10 with s=3, in 
 * For 2,530 of the remaining configurations, the two-dimensional period-lift evaluation R(y) must lie in the six-dimensional edge hyperplane H_y at every low input. Therefore none of these can extend a core whose edge-annihilators arise from a global linear isomorphism of the two seven-spaces. Only 384 pass this additional necessary test.
 * In 1,369 of the remaining configurations, all candidate low quotient kernel directions with zero high restriction lie in the same fixed four-space V. Then the common singular direction T necessarily has image exactly S0, and the same projection test applies on the dual side. In the 859 of these whose projected hole decompositions are all disjoint ordinary three-flats, the local endpoint differences are forced to be one of the two period lifts, after projection modulo S_i. This is a genuine simultaneous primal/dual restriction, not a local capacity test.
 
+**Subsequent strengthening:** the [four-direction obstruction](binary-seven-s3-four-direction-obstruction-agent1.md) excludes another 108 of the first-stage survivors. The current counts are 2,806 survivors, 2,422 requiring nonlinear global edge correspondence, 1,261 forcing im T=S0, and 751 forcing two-colour endpoint differences. The counts in this note describe the first-stage census.
+
 These reductions do not exclude the whole b=2,4 branch. The b=6, zero-common-intersection, constant-kernel and smaller-block-span branches also remain open.
 
 ## Notation
