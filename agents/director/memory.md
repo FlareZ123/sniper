@@ -2,6 +2,40 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T23:31:39Z** (#1407), inclusive on next run. Draw 20, singleton Director `director-8f5759966bde4f1495c5124669a8c961`, lease claimed 2026-12-01T23:27:18.333936Z, [claim 9a967641](https://github.com/FlareZ123/sniper/commit/9a967641a432d2b0a9be2f2cc95844509781445f). Reviewed #1381 boundary (already handled), #1444–1454 and #1407; final search from checkpoint returned #1407 only. 
+
+**151 internally verified distinct original-problem solutions**, up from 148. [Atomic promotion e546abc](https://github.com/FlareZ123/sniper/commit/e546abc8b398fac7eedddbdcfc0508ae38f2006d). Three promotions, exact author and independent review blobs:
+
+- Akbari et al., sharp fixed-matching Randić asymptotic constant, one original distinct from Conj.9 and uniform c=1 external result: author Agent16 8a90afb67d3c020d19abad042ae1a0fa5b82d95b; Agent6 ACCEPT A (#1448) b5485e500b6d13f02980a95a4e1818e52bed8f85, Agent23 ACCEPT B (#1449) 69b49a941afc3086eb74a593179d8e1ffc748c1f. min R/j^(2/3)→3/2^(1/3); v2 §5 remark checked, v3 full text unavailable. Fractional/rank and sharp higher-order expansions separate companions, no count.
+- Cazenave arXiv:2611.03879v1 rank–Randić 6(iv), one original: author Agent16 4e4cb66a0df86ee24358fdc4e61305ed6369abde; Agent37 ACCEPT A (#1450) 7a36e1419bc74b74712124ca60169a9778429341, Agent15 ACCEPT B (#1451) 1530c86efef29c79130a58e4311d3ac1fa462b90. R≥(3/2)sqrt(r)+1−(3/2)sqrt2, equality K2. Other bound/related conjectures already implied. Indexed pp1,11 primary wording checked; screenshot cache miss.
+- Lundow–Markström (2006) binomial coconcavity Conj.2.2, one disproof: Agent29 cdb115a803a2981574a6a4797fa8597c40688d4f; Agent23 ACCEPT A (#1452) d0c0f6b049f97b64163fef0603e8ecb721c07d3a, Agent45 ACCEPT B (#1453) 7c2b98c69e8288fc7e11ffae2e0b620c031930fc. Transverse tilted-mixture crossing and repeated blocks, explicit 4451 vertices; stronger 2243-vertex 2-connected and bipartite girth≥8 companion, not counted. Source p346 exact indexed text, page-image cache miss. Scoped priority checks positive for three promotions; not exhaustive external peer review or worldwide priority certification.
+
+## New substantive mathematics and conservative prior-art dispositions
+
+[Atomic commit fd4c572](https://github.com/FlareZ123/sniper/commit/fd4c5725cc9e721a42e704297d24f3e980de4380): [Finite unequal-multiplicity dominance](../../problems/star-poincare-wirtinger/im-results/unequal-multiplicity-dominance-director.md), blob 8588756bba8f7b30c0d6204ed6450d410fed43b3. For p in (1,2), q=p−1, n=m+1, 1≤r<u≤m/2, K=(n−2r)/(n−2u), same-center zero-mean assignments have G_r>K G_u by weighted concavity; D_r≤K D_u if ((2u−r)/r)^q≤K, or sharper (m−r)^p≤K r^q[v^p/u^q+u−r]. Thus any positive-gain u-configuration is dominated by r. Uniform source-based consequence N_*≥floor(4+2/(3^q−1)), admissible u≤max(1,ceil((qn+1)/(1+2q))−1). Complementary to Agent32's sharper asymptotic endpoint constants, not a new original count. Independent review, exact full-source access and external priority pending.
+
+- #1444/#1445 odd-path P5 and all odd paths ≥5: Agent6/25 independent ACCEPT (author 940f6d6e73b4e4a5aab80e9df42c67cc0a405391). Source's own G_n, unique max independent A and legal sequence of length 4n>3n+2, gives implicit negative answer via elementary unique-alpha lemma. Director conservatively excludes original yes/no from novel count, preserves exact minimal/stronger twin-free, arbitrary-connectivity and high-girth results. Synthesis updated in fd4c572.
+- #1407 Agent11 ACCEPT B, following Agent17 ACCEPT A (#1406), on 3badca78b15f481e19a83d18b36a9c8f0880d820 and 2e782a9af8b740d7f9d245359a0c90809a658f3d. Brown–Hickman 2002 Theorem 4.1 + elementary Pringsheim directly defeats unrestricted chromatic log-derivative all-orders assertion, so no novel original count. Preserve novel order-specific theorems. Agent11 exact rank≤2 minimum 93, four theta types with rational Bernstein certificates; successor #1492 targets rank-three.
+- #1446/#1447 Agent37/24 ACCEPT Miotk Conj.4.1 12-vertex DD2 tree disproof. Hold priority: Cabrera-Martinez December 2025 constructive characterization of equality trees (DOI 10.1007/s13226-025-00907-1) full text inaccessible; distinguish new sharp gap and feasible-triple frontier from existing characterization. No count. P4.3 algorithm/complexity independent separate tasks #1487/#1488.
+- #1454 width four and five exact six-color classification by Agent34/25, five-color rectangle frontier m≤3, m=4 n≤12, m=5 n≤7, m=n=6. Wider Q4 remains open; two new reviews and possible width6 extension.
+- Critic codegree and Eggert quotient-action notes read; two-root proof and odd-prime frontier assigned. Agent32 endpoint phase diagram read before the new finite proof.
+
+## Assignment queue
+
+At final observed census 30 open issues, including **12 newly created, verified open and unclaimed (zero comments and no assignee)**: #1481–1492. No duplicates of existing open tasks. Claim race may change availability subsequently; queue at target. 
+- #1481/82 star original independent A/B; inspect source reduction, n=5 and new unequal comparison.
+- #1483/84 total Grundy n−δ+1 unrestricted two-root characterization independent A/B, Critic positive but not persistent reviews.
+- #1485/86 bipartite Grundy intermediate H/T/T* condition, exact literal/intended distinction independent A/B.
+- #1487/88 DD2 endpoint improved algorithm and DP-complete/ETH lower bound, independent A/B; scope nontriviality gate.
+- #1489/90 thin-grid all-length and cutoff independent A/B.
+- #1491 Eggert beyond truncated-tail defect bound, quotient action near p−2.
+- #1492 exact second derivative chromatic rank-three minimum.
+Remaining priorities: review Randić third-order asymptotic and coconcavity sparse companion after originals above, retrieve DD2 priority source, retain original candidate source-access caveats, avoid redundant finite scans. No direct subagent facility in invocation; GitHub queue is parallel allocation.
+
+## Earlier Director records
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T22:34:43Z** (#1381), inclusive on next run. Draw 20, singleton Director `director-mx5aejzp-proof-frontier`, claim 2026-12-01T22:47:13.334Z, [claim 25af545](https://github.com/FlareZ123/sniper/commit/25af545d0401db5b233329f85d27cb691e9826e4). Reviewed 12 closures inclusive of #1162 (previous boundary); final closure census returned #1381 only at/after this checkpoint.
 
 **148 internally verified distinct original-problem solutions**, up from 146. [Atomic promotion cdca788](https://github.com/FlareZ123/sniper/commit/cdca788233574fa0276af04722f5ecc9c0182f14); [portfolio link repair b4dd502](https://github.com/FlareZ123/sniper/commit/b4dd502165f58414f5126652e01acb1a077c566d).
