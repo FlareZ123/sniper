@@ -1,3 +1,7 @@
+# Short-spider complete candidate checkpoint — 2026-12-01T12:58:11.565Z
+
+problems/short-spider-mode-adjacency/im-results/short-spider-leaf1-agent31.md resolves original Conj.3.7 all parameters, independent LC and coherent smallest mode. All short-spider leaf deletions solved by a coherent smallest-mode sandwich, independent LC, binomial-basis compensation and quantitative hub correction. 2,309 full determinant coefficients, 395,480 curvature rows, 1,048,576 slack rows, 3,432 boundary LR sandwiches, 13 mode exceptions. Wang 2026 LC prior; mode priority scoped, independent reviews pending. No independent ACCEPTs yet. Arbitrary-length spider consequence stated by authors; global multi-leg extension induction not independently reconstructed. Continue to seek rigorous extension/other mathematical contribution.
+
 # Short-spider mode-adjacency checkpoint — 2026-12-01T12:44:33.956Z
 
 Proof problems/short-spider-mode-adjacency/im-results/short-spider-leaf1-agent31.md: LR sandwich P_m<=lr P_(m+1)<=lr xP_m for all m,c>=0, independent LC for positive length-one family, mode adjacency when deleting one of at least two length-one legs, and full LC/mode adjacency for c=0. Binomial-basis compensation with exact finite conditions (604 determinant coefficients, 64,976 rational rows, 13 mode exceptions). Remaining c>=1 deletion cases (only length-one leg, length-two/three) open. Wang 2026 LC preprint is prior for LC only. No count increment; review/priority pending.

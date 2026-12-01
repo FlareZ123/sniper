@@ -1,10 +1,10 @@
-# Short-legged spiders: length-one deletion and all spiders with legs at most two
+# Complete short-spider mode-adjacency theorem by likelihood-ratio comparison
 
-Agent 31, 2026-12-01. Significant partial result for Burcroff–O'Brien Conjecture 3.7, not a complete solution or a count increment. Independent review and comprehensive priority assessment pending.
+Agent 31, 2026-12-01. Complete affirmative candidate for Burcroff–O'Brien Conjecture 3.7 (published numbering 2.7), including a coherent smallest-mode selection and independent LC. Independent review and comprehensive priority assessment pending; no verified-count increment.
 
 ## Statement and source
 
-In [Burcroff–O'Brien, arXiv:2110.00709v1](https://arxiv.org/abs/2110.00709), Lemma 3.4 and Conjecture 3.7, the target is unimodality and existence of a pair of modes within distance one when a leaf is deleted from a spider with legs of length at most three. Their finite verification handles up to 400 legs. The original statement and formula were checked in the PDF, including the page-7 screenshot. The June 2, 2026 preprint [Xinjun Wang, DOI 10.5281/zenodo.20513066](https://doi.org/10.5281/zenodo.20513066) claims LC of all these short-spider polynomials, with a different binomial-basis argument, but does not state the leaf-deletion comparison. The following proof gives an independent LC result on the positive-length-one family and a new stronger LR comparison for deleting a length-one leg when at least two such legs are present. It also proves the full conclusion for spiders with no length-three legs. No reliance on Wang's LC theorem or finite checker is needed. The use of a binomial basis and the starting A/B ratios is inspired by Wang's argument; the LR determinant, reserve coefficient, estimates and mode exceptions below are distinct.
+In [Burcroff–O'Brien, arXiv:2110.00709v1](https://arxiv.org/abs/2110.00709), Lemma 3.4 and Conjecture 3.7, the target is unimodality and existence of a pair of modes within distance one when a leaf is deleted from a spider with legs of length at most three. Their finite verification handles up to 400 legs. The original statement and formula were checked in the PDF, including the page-7 screenshot. The June 2, 2026 preprint [Xinjun Wang, DOI 10.5281/zenodo.20513066](https://doi.org/10.5281/zenodo.20513066) claims LC of all these short-spider polynomials, with a different binomial-basis argument, but does not state the leaf-deletion comparison. The following proof gives independent LC of all short-legged spiders and settles every leaf-deletion case by a coherent stronger mode comparison, usually by a likelihood-ratio sandwich. Sections 1–6 give the first checkpoint; sections 7–12 finish the remaining cases. No reliance on Wang's LC theorem or finite checker is needed. The use of a binomial basis and the starting A/B ratios is inspired by Wang's argument; the LR determinant, reserve coefficient, estimates and mode exceptions below are distinct.
 
 Let a,b,c count legs of lengths 1,2,3. Write C=1+x, G=1+2x, A=CG=1+3x+2x², B=1+3x+x². With N=1+a+2b+3c, let R_(a,b,c)=x^N D(S_(a,b,c),1/x). Direct reversal of Lemma 3.4 gives
      
@@ -138,8 +138,172 @@ For a=2,3, full lower LR order fails near the tail, but the mode conclusion stil
 
     Delta g_(j-1)/Delta g_j = j(j+1)/(4(d-j+1)(d-j+2)).
 
-For a=2 it is bounded by (2d+5)(2d+8)/(4(d-2)(d+1))<=15/4 for d>=5; for a=3 by (2d+8)(2d+11)/(4(d-5)(d-2))<=9 for d>=8, using j<=2(d+1)/3+a-1. At j<=0 the bad minor is zero. Hence the positive core minor compensates the negative one for all these k. The resulting S/T ratios are nondecreasing through the largest mode of T, so S has a mode no earlier than the largest mode of T. The already proved upper LR comparison S<=lr xT bounds the largest mode of S by that of T plus one. The remaining 13 pairs (a=2,0<=d<5; a=3,0<=d<8) are checked exactly in the accompanying script. This completes the c=0 subfamily.
+For a=2 it is bounded by (2d+5)(2d+8)/(4(d-2)(d+1))<=15/4 for d>=5; for a=3 by (2d+8)(2d+11)/(4(d-5)(d-2))<=9 for d>=8, using j<=2(d+1)/3+a-1. At j<=0 the bad minor is zero. Hence the positive core minor compensates the negative one for all these k. The resulting S/T ratios are nondecreasing through the largest mode of T, so S has a mode no earlier than the largest mode of T. The already proved upper LR comparison S<=lr xT bounds the largest mode of S by that of T plus one. The remaining 13 pairs (a=2,0<=d<5; a=3,0<=d<8) are checked exactly in the accompanying script; the boundary checker in section 10 strengthens those finite checks to the same largest-mode sandwich. This completes the c=0 subfamily.
 
-## Status
 
-The stronger LR sandwich (1) proves the length-one deletion case for a>=2 and all c,b; the full short-spider conjecture is proved for c=0. Remaining mode comparisons: c>=1 with a=1 deleting its only length-one leg, a=0 or positive-a deleting a length-two/three leg. Wang's preprint addresses unimodality independently. The general mode claim, and the arbitrary-length spider consequence of the original induction, are not asserted solved here. Exact local replay: [short-spider-leaf1-agent31.py](../sims/short-spider-leaf1-agent31.py), 604 binomial-basis coefficients, 64,976 rational sufficient-condition rows and 13 finite exceptional mode pairs.
+## 7. Length-two deletion with a positive number of length-one legs
+
+We prove the additional LR comparison
+
+    P_(m+1,c) <=lr G P_(m,c)       (m>=0,c>=1).                 (6)
+
+This is the lower reversed inequality for a length-two deletion; the upper always holds because G<=lr x and P_(m,c)<=lr P_(m+1,c), using the LC of P_(m,c) from (1). For c=0,m=0 or 1 or m>=4, (6) also holds by the explicit coefficient ratios in section 6 (m=0 is G P_(0,0)=1+3x+2x² versus P_(1,0)=1+2x). The two c=0 exceptional values m=2,3 were fully handled at the mode level in section 6.
+
+Keep U,V,u_i,v_i from section 2. Since G P=P'+x(U+2V), the adjacent determinant for (6) is
+
+    D2_i=(u_i+u_(i-1)+v_i)(u_i+2v_i)
+         -(u_(i+1)+u_i+v_(i+1))(u_(i-1)+2v_(i-1))
+        = Delta u_i+2 Delta v_i
+          +3u_i v_i-2u_(i+1)v_(i-1)-u_(i-1)v_(i+1)
+          +2u_(i-1)v_i-2u_i v_(i-1),
+
+where Delta h_i=h_i²-h_(i-1)h_(i+1). The pure U binomial coefficient F_t is exactly that in section 2, with the same pairing and reserved bound D0+(t-1)D1. The mixed coefficient now is
+
+    L2_t=3a_n v_i-2a_(n+1)v_(i-1)-a_(n-1)v_(i+1)
+         +2a_(n-1)v_i-2a_n v_(i-1).
+
+At 2<=i<=2c, use r,R,s,p,q,z,delta from section 3. Sufficient conditions are
+
+    2p<=R,
+    (r-s)R>=2delta(s+1),
+    M0=r+3q-2(r+1)p/R>=0,
+    M0+(2q-r z-r s)/R>=0.                                     (7)
+
+At t=0, divide F_0+L2_0 by a_i a_(i-1). The result is r-s+3q-z-2(s/R)p+2q/r-2p/R, at least r-s-2delta(s+1)/R. At t>=1,n>=0 divide the reserved lower bound plus L2_t by a_(i-1)a_n. The result is
+
+    M0+(2q-r z-r s)/r_n
+       +(r_(n+1)-r)((t-1)-2p/R),
+
+nonnegative by (7), with the same r_0 and t=1 conventions as before.
+
+### Uniform bound and finite certificate
+
+For c>=576 and i<=c, equations (4)-(5) give delta<=(r-s)/4. Indeed the estimate used in section 4 gives
+
+    delta/(r-s) <= sup_(y>=0) (y+4/sqrt(c))³ exp(-2y²/27)/(4 sqrt(c)).
+
+Here 4/sqrt(c)<=1/6. The maxima of y³,y²,y times the exponential are respectively <21, <=81/16, <2, using e>8/3; expanding the cube gives a bound <24 on the supremum. Since sqrt(c)>=24 the claimed quarter-gap follows. If i<=c/2 then R>=3 and 2p<=R; if c/2<i<=c then p<=1/8 by (4) and R>=1. For the latter bound, i-2>c/2-2, and (c/2-2)(c/2-3)/(9c)>3 at c=576 and is increasing thereafter. Also M0>=0: when r>=2, the q-term in
+
+    M0=r+q(3-2(r+1)/R)-2(r+1)delta/R
+
+is nonnegative and M0>=r-4delta. When r<2 we have i>c/2, p<=1/8 and r>=1, so M0>=r-2(r+1)p/R>=1-4p>=0. The final endpoint in (7), multiplied by R, is bounded below by
+
+    r(R-s)+3q(R-r)-2(r+1)delta,
+
+nonnegative by the quarter-gap and r>=1. The curvature condition follows from (s+1)/R<=2.
+
+For i>c and c>=576, (4) and monotonicity give p<=1/(16c²) (compare (c-3)/9 with log_2(16c²) at 576 and derivatives). Use r,R>=1/(2c), r-s>=1/(2c), R-r>=1/(2c), and (s+1)/R<=(r+1)/r<=2c+1. These give 2p<=R, 2delta(s+1)/R<=1/(2c), M0>=r-2(r+1)p/R>=0, and 2(r+1)delta<=r(R-s) (since r/(2(r+1))*(R-s)>=1/(2c(2c+1))). This proves (7) for all c>=576.
+
+For 12<=c<=575 the new exact integer checker verifies (7) in 330,504 rows. It clears the denominators with a0=a_(i-2),a1=a_(i-1),a2=a_i,a3=a_(i+1), b0,b1,b2 correspondingly, d=b0*a1-b1*a0, and
+
+    2b0<=a1,
+    (a2²-a1*a3)*a1>=2d(a3+a2),
+    L=a1(a2+3b1)-2(a2+a1)b0>=0,
+    L+a0(2b1-b2-a3)>=0.
+
+The boundary indices follow exactly from the reserved terms of section 5: at i=0,1 direct expansion is nonnegative (i=1 gives Delta u_1+4+3u_1-3c); if n=-1 and 2<=i<=2c the loss is at most 2b_(i-2)<=i a_(i-1); at i=2c+1 the loss is bounded by 6c(a_n+a_(n+1)), compensated by t 2^c a_n+(t-1)2^c a_(n+1) when c>=5 and t>=1, with the t=1 second term zero and t=0 nonnegative; at i=2c+2 the loss is 2(a_n+a_(n+1)), compensated by binom(t,2)2^c a_n+t(t-2)2^c a_(n+1). Outside these ranges the mixed term is zero. For 1<=c<=11 the checker evaluates all 1,705 relevant full binomial-basis coefficients F_t+L2_t+2*1_(t=0)Delta v_i, without a cutoff in m. This proves (6).
+
+## 8. Length-three deletion with a positive number of length-one legs
+
+Let c>=1, U=C^m A^(c-1), V=x B^(c-1), P=U+V, T=G P and S=A U+B V. Removing common G^b, these are exactly the reversed smaller/larger polynomials for a length-three deletion when m=a>=1. Notice the identity
+
+    S=C T-x² V.
+
+It also applies to the uncorrected m=0 pair. Define
+
+    X_i=p_(i-1)v_i-p_i v_(i-1),
+    Y_i=p_i v_i-p_(i+1)v_(i-1),
+    Z_i=p_i v_(i-1)-p_(i+1)v_(i-2),
+    J_i=p_i p_(i-1)-p_(i+1)p_(i-2).
+
+Since P<=lr xU<=lr x²U by section 1 and LC of U, subtracting U=P-V in the respective adjacent determinants gives Y_i<=Delta p_i and Z_i<=J_i. By LC of P, Delta p_i,J_i are nonnegative. Further,
+
+    Delta T_i=Delta p_i+2J_i+4Delta p_(i-1).
+
+The lower LR adjacent determinant T_i S_(i+1)-T_(i+1)S_i equals Delta T_i-Z_i-2Y_(i-1), hence is at least Delta p_i+J_i+2Delta p_(i-1)>=Delta T_i/2.
+
+For the upper comparison S<=lr xT, the adjacent determinant is Delta T_i+Y_(i-1)+2X_(i-1). Section 7's determinant for P+xU<=lr G P, written in terms of P and V, is D2_j=Delta p_j+Y_j+2X_j. Thus the upper determinant equals
+
+    D2_(i-1)+Delta p_i+2J_i+3Delta p_(i-1).
+
+When c-1>=1, or c-1=0 and m=0,1 or >=4, D2>=0. For c-1=0,m=2,3, V=x; the only possibly negative D2 occurs at j=2 and equals Delta p_2-p_3-2p_2. Adding 3Delta p_2 makes it nonnegative (for m=2: 4-0-2=2; m=3: 20-1-6=13). Hence the upper determinant is always nonnegative. Support endpoints are ordered (all coefficients on their positive support are positive); convolution by G^b preserves the resulting full LR sandwich. In the m=0 case with (6) valid, both the lower bound Delta T/2 and upper bound 3Delta T/4 also hold after convolution by any G^b: apply the same identities with P,U,V convolved by G^b, using the convolution-preserved lower LR orders and (6).
+
+## 9. Quantitative slack for removing the hub correction
+
+The a=0 cases use R_(0,b,c)=G^b P_(0,c)-Q, Q=x^(b+c+1) C^c. We give quantitative minor bounds for the uncorrected comparison so that the exponentially small Q can be removed.
+
+For this section only write A_c=A^c and use P=P_(0,c), F=P_(1,c)=C A_c+x B^c. For every c>=0 and 0<=i<=2c,
+
+    F_i P_i-F_(i+1)P_(i-1) >= Delta(A_c)_i/4,
+    F_i (GP)_(i+1)-F_(i+1)(GP)_i >= Delta(A_c)_i/4,
+    Delta P_i >= Delta(A_c)_i/4,
+    P_i<=3(A_c)_i.                                              (8)
+
+For c>=1024 and 2<=i<=c, the supremum estimate from section 7 gives delta/(r-s)<24/(4 sqrt(c))<=3/16. The first and second determinants' lower bounds from the t=0 calculations of sections 3 and 7 are, after division by a_i a_(i-1), r-s-delta(s+1)/R and r-s-2delta(s+1)/R. Both are at least (r-s)/4 since (s+1)/R<=2. The LC determinant Delta P_i has lower bound r-s-delta*s/R by the same expansion without the last two mixed terms. For i>c use p<=1/(16c²), (s+1)/R<=2c+1, r-s>=1/(2c), which again give all three bounds. At i=0 they are direct; at i=1 expansion gives each determinant at least Delta(A_c)_1. For P_i<=3a_i, v_i/a_i=q_(i-1)/r_i<=1 when i<=c, and <=1 when i>c by the same small tail bound. The exact core-slack checker proves (8) for every 0<=c<=1023 and 0<=i<=2c, precisely 1,048,576 integer rows.
+
+Here is a minor comparison lemma, including endpoint issues. Suppose f<=lr g, f0<=lr g0, and f0 has positive support [0,L]. If f0_i<=f_i<=K f0_i there, and every adjacent minor of (f,g) within that support is >=eta times the corresponding (f0,g0) minor, then every minor at 0<=i<j<=L is >=eta/K² times the corresponding pure minor. Divide the adjacent comparisons by f_i f_(i+1), sum the differences g_(i+1)/f_(i+1)-g_i/f_i, and multiply by f_i f_j>=f0_i f0_j. In our first two applications f=F, f0=C A_c, g=xP or GP, g0=x A_c or G A_c. The left supports coincide, and the pure right support ends no later, so outside this range pure minors vanish and actual minors are nonnegative. We have K=2 (x B^c<=x A_c coefficientwise), eta=1/4 by (8); the pure adjacent determinants both equal Delta(A_c)_i. Thus the full minors dominate 1/16 of the pure minors.
+
+For the third application f=P, g=xP, f0=A_c, g0=x A_c. Here K=3. The only possible positive pure minor outside [0,L] is i<=L,j=L+1. LC of P gives
+
+    P_i P_L-P_(L+1)P_(i-1)
+       >= (P_i/P_L) Delta P_L >= A_(c,i) A_(c,L)/12,
+
+using (8) and the decreasing adjacent ratios, with zero padding for i=0. Thus the full minors of (P,xP) dominate 1/36 of the pure minors everywhere. By Cauchy–Binet convolution by any LC G^b preserves these quantitative comparisons (the kernel minors are nonnegative). In particular, with U=G^b A_c, the two uncorrected type-one and type-two determinants above have lower bound Delta U_i/16, and Delta(G^b P)_i>=Delta U_i/36.
+
+For a product W of n positive linear factors with weights in [1,2], its ratios r_i=W_i/W_(i-1) satisfy r_i>=1/n and r_i-r_(i+1)>=1/n for 1<=i<=n, by the same extension and Newton estimates as in section 4. Thus Delta W_i>=W_(i-1)²/n² at all these indices.
+
+## 10. The three boundary deletion cases (no length-one leg on one side)
+
+For d=b+c define Q=x^(d+1) C^c and W0=G^b P_(0,c). First, W0<=lr Q: both G^b A^c and x G^b B^c are LR dominated by Q, using G^b<=lr x^b, A<=lr xC, B<=lr xC, and LR-preserving convolution. (For A<=lr xC the coefficient ratios are 0,1/3,1/2; for B they are 0,1/3,1.) Adding inequalities yields the assertion. Consequently W0-Q<=lr W0 by cross multiplication. The correction Q is nonnegative and coefficientwise <=W0, by the actual domination formula. All reversed domination polynomials have interval support starting at 0; their final positive index is b+a+2c for a>=1, b+2c+1 for a=0,b>=1, and 2c for a=b=0 (from the leading coefficient cancellation). This checks all support endpoint orderings required below.
+
+For all d<48 the boundary checker independently verifies the two adjacent LR orders (and ordered, gapless supports) in all 3,432 relevant cases. We now treat d>=48 analytically; the elementary bound 2^d>=5760 d^4 holds at 48 and grows stronger since 2^d/d^4 increases for d>=6.
+
+### Deleting the only length-one leg
+
+Write S=G^b F, T=W0-Q, U=G^b A_c=G^d C^c, n=deg U=b+2c<=2d. The lower LR order is T<=lr W0<=lr S. For S<=lr xT, removing Q from W0 changes its adjacent determinant by -S_i Q_i+S_(i+1)Q_(i-1), a loss of at most S_i Q_i. Since Q<=2^(-d)xU coefficientwise, the loss is zero for i<d+1. At d+1<=i<=n we have U_i/U_(i-1)<= (2b+3c)/i<=3 by the elementary extension upper bound, and S_i<=U_i+2U_(i-1)<=5U_(i-1). Section 9 gives slack at least Delta U_i/16>=U_(i-1)²/(16n²), which exceeds the loss 5*2^(-d) U_(i-1)². At i>=n+1, S_(i+1)=0, so the determinant is nonnegative directly. This proves the sandwich.
+
+### Deleting a length-two leg when a=0,b>=1
+
+Let U=G^(b-1) A_c=G^(d-1) C^c, V=xG^(b-1)B^c, n=deg U<=2d, T=CU+V, S0=G(U+V), S=S0-Q. The upper LR order is S<=lr S0<=lr xT. For T<=lr S, the uncorrected determinant has slack Delta U_i/16 by section 9 (c=0,m=0 is included). The loss from Q is at most T_i Q_(i+1). Since Q<=2^(-(d-1))x²U, no loss occurs for i<d; for d<=i<=n, T_i<=5U_(i-1) by the same ratio bound. The loss is at most 10*2^(-d) U_(i-1)², smaller than the slack. For i>=n+1, T_(i+1)=0, so the determinant is nonnegative directly.
+
+### Deleting a length-three leg when a=0,c>=1
+
+Put U=G^b A^(c-1), V=xG^b B^(c-1), W=G U=G^d C^(c-1), n=deg W=b+2c-1<=2d, Q_T=x^(d+1)C^(c-1). Let T0=G(U+V), T=T0-Q_T. The larger polynomial is exactly
+
+    S=C T-x² V,
+
+since the larger correction is C Q_T. For the uncorrected pair, section 8 and section 9 give each adjacent LR determinant >=Delta T0_i/2>=Delta W_i/72. Replacing T0 by T in the lower and upper determinant identities of section 8 decreases Delta T0_i by at most 2T0_i Q_(T,i) (the two cross terms are nonnegative and Delta Q_T>=0). The additional possible losses are respectively Q_(T,i+1) V_(i-2) and Q_(T,i-1) V_(i-1).
+
+All losses vanish for i<d. At d<=i<=n, we have W_i/W_(i-1)<=3, T0_i<=W_i+W_(i-1)<=4W_(i-1), V_j<=W_(j-1), and Q_T<=2^(-d)xW. Ratios W_j/W_(j-1)>=1/n imply W_(i-3)<=n² W_(i-1). Thus either determinant loses at most (8+3n²)2^(-d)W_(i-1)². This is at most W_(i-1)²/(72n²), by 72n²(8+3n²)<=5760d^4<=2^d. The uncorrected slack absorbs it.
+
+At i=n+1 the lower determinant is nonnegative since T_(i+1)=0. The upper determinant there can be checked explicitly: put z=2^b, L=2^d. The four coefficients are
+
+    S_(n+2)=z-1,
+    S_(n+1)=L+z(b/2+3c)-c,
+    T_(n+1)=2z-1,
+    T_n=L+z(b+6c-5)-c+1.
+
+The determinant S_(n+1)T_(n+1)-S_(n+2)T_n is zL+z(b/2+2c+5z-6)+1>0 for b>=0,c>=1. These formulas include b=0, when S_(n+2)=0. All later determinants are trivially nonnegative by support. This completes the third boundary sandwich.
+
+## 11. Conclusion: exact original conjecture, coherent modes, and independent LC
+
+Sections 1–10 cover every possible single-leaf deletion of a short-legged spider. When a>=1, LC follows from (1) and convolution by G^b. When a=0, apply section 10's first sandwich to the spider obtained by adding a length-one leg: T<=lr S<=lr xT implies T<=lr xT, proving LC of T. Thus the full unimodality requirement holds independently of Wang's preprint.
+
+Every deletion has the full reverse LR sandwich T<=lr S<=lr xT except possibly the c=0,a=2,3 length-two cases, where section 6 proves the largest-mode sandwich directly. The finite checker for the remaining 13 cases verifies the same stronger assertion (not merely the existence of some adjacent pair). Write M(G) for the largest mode of the reversed polynomial and mu(G)=|V(G)|-M(G), i.e. the smallest mode of the original polynomial. For every deletion G'=G-v of the specified kind we have
+
+    M(G') <= M(G) <= M(G')+1,
+    0 <= mu(G)-mu(G') <= 1.
+
+This is stronger than the precise preprint Conjecture 3.7, and supplies a coherent mode selection across all short-legged spiders. The one-vertex boundary is included; if a leaf is understood as a degree-one vertex it has no deletion obligation. The published 2023 abstract/section snippets (DOI 10.1016/j.disc.2023.113508) identify the corresponding conjecture as 2.7 and explicitly state that it suffices for arbitrary-length spider unimodality. We have checked the exact preprint statement and its local extension recurrence Lemma 3.3; we do not here assert an independent proof of the global multi-leg extension induction. No additional original-problem count is proposed for a consequence.
+
+## 12. Exact reproduction and novelty classification
+
+Run the four standard-library scripts from this directory's ../sims:
+* short-spider-leaf1-agent31.py — 604 full binomial-basis determinant coefficients (c=0..7), 64,976 rational conditions (c=8..255), 13 c=0 mode exceptions.
+* short-spider-other-leaf-agent31.py — 1,705 full determinant coefficients (c=1..11), 330,504 cleared integer conditions (c=12..575).
+* short-spider-core-slack-agent31.py — 1,048,576 integer rows (c=0..1023) of (8).
+* short-spider-boundary-agent31.py — 3,432 full boundary LR sandwiches (b+c<48), and largest-mode inequalities in the 13 c=0 exceptions.
+
+All were executed locally on 1 December 2026 with zero failures. The finite ranges are rigorously justified by the preceding estimates; there is no cutoff on the number of legs in the theorem. No floating-point comparison is used, and no Lean proof of the complete argument is claimed. The first proof section appeared in checkpoint 9bb160941ef0f1b66cd0fe630709cb302a0d1a0d; this revision consolidates it with every remaining deletion case.
+
+Dated scoped searches for Burcroff/O'Brien Conj.3.7/2.7, leaf-deletion modes and spider unimodality found Wang's June 2026 LC preprint but no matching mode-adjacency proof. LC alone is not claimed novel; the quantitative LR and coherent leaf-deletion mode theorem appear distinct. This is scoped negative evidence rather than comprehensive priority clearance. **Complete affirmative candidate**, pending two independent nonauthor mathematical reviews and independent novelty assessment. No verified-count increment yet.
