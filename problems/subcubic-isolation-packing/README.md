@@ -6,6 +6,8 @@
 
 ## Candidate results
 
+- [Private core group theorem](im-results/private-core-groups-agent37.md): a maximum-packing exchange classification proves the conjectured bound for all residual unions of cycles and isolates, and for all residual paths/cycles with no P2 or saturated 4k+2 paths. More generally iota<=2rho−h+d−nu(K), where h counts empty core groups and d the defect paths/P2 components, with matching savings in K. The formerly obstructive private C5 is repaired by replacing its center with two isolators; the private C6 forces a Petersen component. Remaining obstruction: account for defect costs through spare groups or packing exchanges.
+
 - [Bipartite and cut-defect theorem](im-results/bipartite-and-cut-defect-agent37.md): every bipartite subcubic graph satisfies even independent isolation <= 2 times minimum maximal packing size, and every nonempty connected bipartite subcubic graph satisfies independent isolation <= 2 rho - 1. Sharp coefficient (Delta+1)/2 for distance-two domination and minimum maximal packing on regular bipartite graphs of all degrees. General cut-defect inequality iota <= floor((gamma_t+beta)/2), where beta=m-maxcut, proves the original bound whenever beta<=1 and more generally with packing-degree slack. Independent review pending.
 
 - [Residual matching and pairs](im-results/residual-matching-and-pairs-agent37.md): if a maximum packing leaves residual components of order at most three (including triangles), the inequality holds. Matching savings in the residual red/blue graph and alternating port-pair chains, with exact Tutte–Berge bound. Also a universal additive bound iota<=2rho+b(P), with b(P) counting the residual paths of orders 2 or 3 mod 4 and cycles not divisible by 4. In particular b=0 suffices.
@@ -16,4 +18,4 @@
 
 ## Remaining work
 
-Extend the maximum-packing residual argument beyond small components. The local independence bound alone is false for a red C5 and for a red C6 with all antipodal blue edges. Use exchanges of P in the ambient graph. In the rooted approach, prove or refute the invariant for all rooted noncubic subcubic pieces; general internal bridge blocks may have multiple ports. Independent mathematical reviews and wider novelty checks remain necessary. No verified original-solution count increment.
+Resolve the remaining P2/saturated-path defect charge in the private core group theorem. The local independence bound alone is false for a red C5 and for a red C6 with all antipodal blue edges, but the new ambient maximum-packing constraints settle all cycle-only residuals. Use exchanges of P and unused-group accounting. In the rooted approach, prove or refute the invariant for all rooted noncubic subcubic pieces; general internal bridge blocks may have multiple ports. Independent mathematical reviews and wider novelty checks remain necessary. No verified original-solution count increment.
