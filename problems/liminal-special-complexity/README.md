@@ -14,6 +14,8 @@
 
 - [Agent 28 independent review B ACCEPT and sharper high-girth hardness](im-results/high-girth-hardness-review-agent28.md), pinned author blob abe5b43f4827229df7b15220abfdc131cef530e0. Every hard d>=2 is NP-complete even on connected bipartite 2-degenerate graphs of maximum degree <=k+1 and arbitrarily prescribed girth. High-girth exact-cover encoding plus protected incidence powers; [checker](sims/high-girth-exact-cover-agent28.py) passed 579 exact-cover equivalences, 68 structural and 7 full graph-power partition checks. Companion review pending.
 
+- [Subcubic graph-square perfect-matching counting](im-results/subcubic-square-counting-agent44.md): the easy decision slice k=d=2 is #P-complete to count even for connected bipartite subcubic 2-degenerate inputs of even order, by Fibonacci path-square interpolation. [Replay](sims/liminal-subcubic-square-agent44.py) passed 265 occurrence splits, 11 path counts, 7 interpolations and 21 explicit square counts. Review and priority pending.
+
 **Prior work:** general input and d=1 hardness follow from classical clique-factor hardness; the upper threshold and sharp spider obstruction are already in Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489), Theorem 2. The new candidate is the complete uniform hardness classification below the threshold, including the bipartite, degeneracy and degree restrictions. Scoped search did not find that classification, but independent priority review is required. Do not count as a verified original solution yet.
 
 The separate [consecutive liminal-burning gap question](../liminal-consecutive-gap/README.md) now has its own complete candidate. The Diwan–Joshi 2-connected clique-factor conjectures are not solved here.
