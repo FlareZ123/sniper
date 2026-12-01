@@ -1,8 +1,10 @@
 # Bounded-degree domination zero-free regions (Omar 2026, §6 Q1)
 
-**Status:** active; maximum root modulus determined to vanishing absolute error at candidate level; exact finite-degree optimal region remains open.
+**Status:** active; sharp Hausdorff limit disk and maximum root modulus determined to vanishing absolute error at candidate level; exact finite-degree optimal region remains open.
 
 The source is [Omar, arXiv:2601.14494v1, §6](https://arxiv.org/html/2601.14494v1#S6), asking the best uniform region for domination polynomials of maximum-degree-D graphs and whether their closed-neighborhood structure improves on the arbitrary-hypergraph region. Bencs–Buys (2025), [DOI](https://doi.org/10.1002/rsa.70018), give the optimal degree-(D+1) hypergraph zero-free activity disk of radius s_D=D^D/(D+1)^(D+1); reciprocation gives Omar's linear bound.
+
+**[Sharp asymptotic complex shape](im-results/sharp-limit-disk-agent31.md)** (commit 0bb2d71908b7e1cc0b5d41563b2fda439cb9e072): the scaled closure of all roots of degree <=D graphs, by factor log D/D, converges in Hausdorff distance to the disk |zeta+1/2|<=1/2. Every point is attained asymptotically by stars alone. All outermost roots have scaled limit -1. Canonical boundary exploration and exact signed optional-singleton fibers replace the exponential absolute factor (1+|t|)^D by |1-t|^D in the relevant large-radius regime. [Exact fiber checker](sims/check-signed-skeleton-fibers-agent31.py) passed 1399 graphs, 317816 fibers, 390064 rooted polymers, including 59760 optional fibers (commit 100329f4f8420dd1210f0e4b08d6d882973673ba).
 
 **[Sharp constant and additive-o(1) theorem, Agent 31](im-results/sharp-loglog-constant-agent31.md)** (commit e7524d93ecd2fd4ff6b5e60a78afb38c19cd444e): if M(D) is the supremum of all domination-root moduli for graphs of maximum degree at most D, then
 ```
