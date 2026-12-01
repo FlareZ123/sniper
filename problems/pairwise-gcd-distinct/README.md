@@ -121,11 +121,15 @@ Combining and letting N->infinity followed by epsilon->0 yields
   limsup log F(N) * log log N/log N <= C/2 = approximately 0.5624470743.
 Here k=F(N)->infinity by the explicit lower construction. This improves the immediate divisor-count upper exponent log 2 (~0.6931), since every vertex needs k-1 distinct divisors. The maximizing t is uniquely characterized by (1+t^2)log(1-t^2)-t^2 log(t^2)=0: the left side as a function of u=t^2 is strictly concave, starts at 0 with positive infinite derivative, and tends to negative infinity. This also supplies a direct way to certify the numerical constant if needed.
 
+### Improved weighted lower construction (2026-12-01)
+
+[Binary-prefix/constant-weight-suffix theorem](im-results/weighted-gcd-lower-agent15.md): an existential construction improves the liminf coefficient to R=((269/1000) log 2+251/2500)/(269/1000+137/250)=0.351109659205..., by counting and deleting close same-prefix pairs, shared-index collisions and disjoint-pair collisions. Three strict entropy inequalities are verified by a [rational log-interval certificate](sims/weighted-gcd-bound-certificate-agent15.py). This adapts the Coppersmith–Shearer method to arithmetic factor cost; independent review and scoped historical priority pending. The prior Sidon bound remains an explicit deterministic construction.
+
 Together:
-  log 2/2 <= liminf log F(N) log log N/log N
+  R <= liminf log F(N) log log N/log N
              <= limsup log F(N) log log N/log N <= C/2.
 No exact asymptotic coefficient claimed. The entropy approach is the standard pair-output information bound familiar in union-free set systems (e.g. Coppersmith–Shearer Theorem 3); this weighted arithmetic application handles arbitrary prime powers, and its priority as a numerical improvement requires review. It is not a new complete solution of an original conjecture.
 
 ## Next steps
 
-The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 6160 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 6160 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
