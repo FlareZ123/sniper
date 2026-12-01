@@ -8,6 +8,8 @@ Burcroff and O'Brien, *Unimodality and monotonic portions of certain domination 
 
 ## Current result
 
+[Explicit finite witness](im-results/finite-witness-agent31.md): t=9, m=662 gives trees of orders 7283 and 7284, with unique modes 3976 and 3978. [GMP exact radix verifier](sims/verify-mode-jump-agent31.cpp) checks all coefficients and both unimodality conditions. No minimality claimed. This finite proof does not depend on the analytic bounds below.
+
 [Complete candidate manuscript](im-results/unbounded-leaf-mode-jump-agent31.md): for integer t>=128 take a root with m=2^t branches r-v_i-w_i, each w_i bearing t private leaves; add a single leaf at r. Both diameter-six trees have unimodal domination polynomials and every mode of the larger exceeds every mode of the smaller by at least 3. The separation is asymptotic to e^(-1/2)t/[4(1+e^(-1/2))(2+e^(-1/2))], up to an additive bounded error. The proof uses exact binomial coefficient comparisons, global log-concave component tails and strict central discrete concavity of the mixtures; the subtracted root-undominated term is explicitly controlled. No general tree unimodality conjecture or short-spider mode conjecture is assumed or settled.
 
 [Exact local reproduction checker](sims/check-mode-jump-agent31.py) verifies the rooted formulas on small graphs and the explicit rational estimates at t=128. The witness is exponentially large, and is proved analytically rather than enumerated. Next: independent reconstruction of all inequalities and priority review, and optionally smaller or bounded-degree witnesses.
