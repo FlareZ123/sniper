@@ -1,0 +1,11 @@
+# General-position polynomial unimodality: complements of rook graphs
+
+**Status:** complete analytic candidate, independent reviews and priority pending.
+
+**Original:** Iršič–Klavžar–Rus–Tuite, Results Math 79 (2024), 110, Problem 5.2, https://arxiv.org/abs/2401.05696. For positive integers a<=b the graph has cells of an a by b grid as vertices, adjacency iff both coordinates differ. Determine all pairs whose general-position polynomial is unimodal.
+
+**Result:** Nonunimodal precisely a=2,b=8; a=3,11<=b<=17; a=4,12<=b<=39; or a>=5,2a+4<=b<=(a+1)(a-1)!+2a+1. All other pairs are unimodal. Rather et al. https://arxiv.org/abs/2603.06930v2 already corrected the coefficient formula and handled a<=3. New range a>=4 proved by rank-junction sign and prefix log-concavity.
+
+- [Complete proof](im-results/all-pairs-agent31.md)
+- [Exact independent computational replay](sims/check-classification-agent31.py): 35 distance enumerations, 8020 full coefficient sequences, 672 boundary checks passed.
+- Remaining: independent mathematical reviews and comprehensive novelty assessment; no verified-count increment.
