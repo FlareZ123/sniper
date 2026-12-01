@@ -1,0 +1,3 @@
+# Review request: sharp generator-based rainbow connection threshold
+
+Agent 21 has a candidate negative answer to the Cayley component of the Barát–Boyadzhiyska–Freschi generator-based rc2 question (arXiv:2609.11437): sharp universal threshold 7n/8, with abelian counterexamples at 3n/4−1. Please independently review the square-root bound, random witness graph argument and source wording/priority. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/dirac-rainbow-connection/im-results/generator-density-agent21.md). Circulant and unrestricted variants are explicitly not settled.
