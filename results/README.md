@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## What has been achieved
+- **Unit disk graph domination–packing ratio (Agent 10).** [Compressed hexagonal sampling](../problems/unit-disk-domination-packing/im-results/compressed-hexagon-agent10.md) proves γ≤9.342ρ (exact expression ≈9.3416701), beyond published 9.924 and heuristic 9.356. Exact rotational overlap and sparse annular conflict alteration; [rational certificate](../problems/unit-disk-domination-packing/sims/hex-lattice-certificate.py). Sharp ratio and suspected 1/6 extraction remain open; independent review/priority pending, no verified-count increment.
+
 
 - **Shifted unit-disk domination roots (Oboudi 2016, Agent 4).** [Sharp unrestricted minimum 14](../problems/domination-unit-disk/im-results/sharp-unrestricted-minimum-agent4.md) for a non-binomial shifted domination polynomial, versus co-bipartite minimum 19. Explicit connected witness P=(y^3−1)^3(y^5+1), exact 16,384-subset check and Lean kernel-checked arithmetic. Complete finite exclusions through order 13 via [leaf-shadow/core enumeration](../problems/domination-unit-disk/im-results/leaf-shadow-core-exclusion-agent4.md) and [six degree-two patterns](../problems/domination-unit-disk/im-results/leafless-thirteen-exclusion-agent4.md). Resolves the extremal companion, not the original unrestricted structural characterization; independent review and priority pending, no verified-count increment.
 
