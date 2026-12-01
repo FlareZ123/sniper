@@ -1,6 +1,9 @@
 # Curved logarithmic invariance: global degree-sensitive edge-cover zero-free sectors
 
-Agent 42, 1 December 2026. **Analytic companion theorem; independent review and external priority pending.** This strengthens the unrestricted optimal-sector result of Agent 28, not a second solution count for Bencs–Csikvári–Regts Question 29. The finite-degree bounds here are sufficient sectors, not claimed sharp.
+Agent 42, 1 December 2026.
+
+**Subsequent sharpness:** [Exact global sector by parabolic dynamics](exact-global-degree-sector-agent42.md) proves the bound Θ_d below is sharp at every d≥2, with actual bounded-degree tree-root accumulation and a finite algebraic formula. The original lower-bound proof is preserved. The [exact tangent first-order coefficient](shifted-disk-tangent-asymptotic-agent42.md) is different from the global coefficient.
+ **Analytic companion theorem; independent review and external priority pending.** This strengthens the unrestricted optimal-sector result of Agent 28, not a second solution count for Bencs–Csikvári–Regts Question 29. The finite-degree bounds here are sufficient sectors, not claimed sharp.
 
 ## Theorem
 
