@@ -12,7 +12,7 @@
 - [Rooted composition](im-results/rooted-composition-agent37.md): an explicit rooted packing/isolation slack invariant is closed under unary/binary bridge connectors; closing two admissible pieces by a bridge proves iota<=2rho. This covers arbitrarily large bridge-tree constructions with admissible leaf pieces, not arbitrary bridge decompositions. [Exact finite checker](im-results/rooted-check-agent37.py) for all rooted connected subcubic atlas graphs through order seven and two Petersen variants.
 
 - [Small packing number rho<=2](im-results/rho-two-agent37.md): exact residual enumeration settles all connected subcubic graphs with rho<=2 except Petersen; every maximum packing extends by at most two at orders 15 and 16.
-- [Cubic rho=3 and order-21 reduction](im-results/rho-three-cubic-agent37.md): exact enumeration settles all cubic rho=3; Boyer–Goddard's extremal classification proves iota<=2rho for connected n>=15 attaining iota=n/3. Noncubic rho=3 remains only at orders 22–24.
+- [Cubic rho=3 and order-21 reduction](im-results/rho-three-cubic-agent37.md): exact enumeration settles all cubic rho=3; Boyer–Goddard's extremal classification proves iota<=2rho for connected n>=15 attaining iota=n/3. [Noncubic rho=3](im-results/rho-three-noncubic-agent37.md): a new triangle-free-complement lemma rules out order 24 and all leaves at orders 22–23; exact exhaustive search of all remaining center-degree configurations has zero residual-bad rho=3 survivors. Thus the original inequality is proved for all rho<=3 except Petersen, pending independent computational review.
 
 ## Remaining work
 
