@@ -12,11 +12,11 @@ The source reports directed values 4,6,10,16,25 at n=2,...,6, with the last two 
 
 | n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Directed | infeasible | 4 | 6 | 8 | 10 | 12 | <=17 | open |
+| Directed | infeasible | 4 | 6 | 8 | 10 | 12 | 15..17 | open |
 | Unoriented | infeasible | infeasible | 7 | 11 | 15 | 18 | 23 | 30 |
 
-The exact directed n=4,5,6 values improve the source incumbents. An exact integer long-segment branching search with primitive-edge completion proves exclusions; the accompanying witness checker is independent of optimization. Unoriented n=6,7,8 exclusions do not even reach primitive-edge completion.
+The exact directed n=4,5,6 values improve the source incumbents. An exact integer long-segment branching search with primitive-edge completion proves exclusions; the accompanying witness checker is independent of optimization. Unoriented n=6,7,8 exclusions do not even reach primitive-edge completion. The [stronger directed search](sims/exact_directed_fast.cpp) excludes B=14 at n=7 using 3,784,389 long nodes and zero primitive-completion calls; f(7) is in [15,17].
 
-The totient-capacity inequality gives liminf f(n)/n^2 >= 205/(24 pi^2)-3/4 and liminf g(n)/n^2 >= 15/(2 pi^2)-1/2 (for feasible sizes). The central-reflection construction has asymptotic densities 6/pi^2 (odd side) and 8/pi^2 (even side); the construction is due to the MO answer, the exact parity count is our companion. Neither general limit nor all-size unoriented feasibility is settled.
+The totient-capacity inequality gives liminf f(n)/n^2 >= 205/(24 pi^2)-3/4 and liminf g(n)/n^2 >= 15/(2 pi^2)-1/2 (for feasible sizes). The central-reflection construction has asymptotic densities 6/pi^2 (odd side) and 8/pi^2 (even side); the construction is due to the MO answer, the exact parity count is our companion. [Farey matching construction](im-results/odd-farey-construction-agent22.md) now gives legal unoriented covers for every odd side n>=3, with g(n)<=(6/pi²+o(1))n² on odd sides. The directed and unoriented limiting densities and general even-size unoriented feasibility remain open.
 
 All new results are candidate partial results, not an internally verified complete original solution. Independent mathematical/algorithmic reviews and scoped priority checks pending.
