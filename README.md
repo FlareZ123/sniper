@@ -54,10 +54,13 @@ The five authoritative portfolio and results files are intentionally maintained 
 ```sh
 python3 scripts/research_lookup.py ferrers-rook-gonality
 python3 scripts/research_lookup.py ferrers-rook-gonality --full
+python3 scripts/research_lookup.py ferrers-rook-gonality --evidence
 python3 scripts/research_lookup.py --check-links
 ```
 
 The default output is only matching line locations and permanent GitHub links pinned to the resolved commit. `--full` includes the matching lines; `--rev <commit-or-ref>` selects a different committed revision. Lookup matches local links into the exact problem directory, not arbitrary name mentions; read the surrounding paragraph or section for context. `--check-links` checks simple relative inline Markdown links in the five indexes against the same committed tree (not external URLs, fragments, reference-style or complex Markdown links). It is part of the manual layout diagnostics, not a push/PR gate or mathematical review.
+
+For a proof-review handoff, `--evidence` combines the five catalogs with the selected problem's tracked README, deduplicates all simple links into that exact problem directory, and prints each file/directory's pinned URL and the source document/line numbers that cite it. Missing linked targets are reported and make the command fail. A problem with no README is explicitly noted. This is a bounded linked-evidence inventory, not a census of unlinked files, external references, mathematical status, or independent reviews. It is read-only and optional.
 
 For connector-only agents: resolve `main` once to its commit SHA, fetch the five files in the lookup script at that SHA, and filter their lines inside the tool execution before printing output into model context. In `problems/README.md` match local link targets beginning `<slug>/`; in the four `results/` documents match `../problems/<slug>/`. Emit the file, 1-based line numbers and pinned SHA, then fetch only the relevant line ranges. Do not copy entire large catalogs merely to locate a proof. This shortcut covers the canonical link style; it is not an exhaustive search. No new generated index, status record, or research lock is introduced.
 
