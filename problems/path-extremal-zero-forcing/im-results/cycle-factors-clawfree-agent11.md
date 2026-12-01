@@ -65,6 +65,42 @@ assert a[312]==88031094385758212<comb(n-1-312,312)==89051382289283480
 ```
 No original problem is claimed solved and independent review and external priority remain pending.
 
+## 1b. Removing the length restriction by one-pair stalled sets (2026-12-01)
+
+**Theorem.** Let G be a finite simple connected graph with a spanning 2-factor consisting of exactly two odd cycles and one even cycle E. If every vertex of E has G-degree at least three, G is path-extremal at every coefficient, with no restriction on the three cycle lengths.
+
+More generally, let the factor consist of exactly two odd cycles and any number of even cycles. Remove one even cycle E of length 2v, and write 2u for the order of the remaining factor F. Suppose its independent-set polynomial satisfies I_F>=P_(2u-2), every vertex of E has G-degree>=3, and one can choose an extra neighbor m(x) of each x in E (distinct from its two cycle neighbors) such that s>h, where s is the number of x with m(x) outside E and h is the number of adjacent pairs x,y in E with both m(x),m(y) in the same other even cycle at opposite parities. Then G is path-extremal. For cubic connected G, the condition on m follows automatically whenever v>u; when v<=u, it is unnecessary because the original nonnegative Binet correction suffices. Thus in cubic connected G the independent-set prefix criterion of Section 1a need only hold *before the final even cycle*, whose order can be arbitrarily large.
+
+### Cyclic one-pair counting lemma
+
+Index E by Z/(2v). For 2<=j<=v let S range over subsets of Z/(2v) containing 0,1, having exactly one adjacent selected pair (0,1), and of size j. They are precisely {0,1} plus independent (j-2)-subsets of the path on vertices 3,...,2v-2; there are M=binom(2v-j-1,j-2). For any x in E with internal extra neighbor, let d_x=(m(x)-x) mod 2v, so 2<=d_x<=2v-2. Let L_x be the base patterns with d_x unselected and R_x those with d_x+1 unselected. Since those two consecutive positions are not the unique selected pair, every pattern belongs to L_x or R_x. Thus |L_x|+|R_x|>=M. For x with external extra neighbor, provisionally put L_x=R_x equal to the full pattern set.
+
+For the pair (x,x+1), the rotated selection x+S has both internal extra neighbors unselected exactly when S belongs to L_x intersect R_(x+1). The union bound gives
+```
+sum_x |L_x intersect R_(x+1)|
+ >= sum_x (|L_x|+|R_x|-M)
+ >= s M.
+```
+This uses no independence or probabilistic assumption on the designated extra neighbors; they need not form a matching. Exclude all h bad pairs, costing at most hM patterns. At least (s-h)M patterns remain.
+
+Every remaining pattern extends to a stalled set by choosing a maximum independent set of F avoiding the at most two external extra neighbors of the selected pair. Indeed, each odd cycle of length 2r+1 has 2r+1 maximum independent sets of size r, cyclically symmetric; each vertex is absent from r+1 of them, so any two vertices are simultaneously absent from at least one. Each even cycle has two alternating maximum independent sets, one avoiding either specified vertex, or any two of the same parity. Vertices on distinct cycles can be avoided independently. The excluded bad pairs are exactly the remaining obstruction to this maximum-independent-set extension. Choose one such extension deterministically for each pattern. Its selected vertices other than the unique adjacent pair have two unselected factor neighbors. Each vertex of the pair has an unselected cycle neighbor and an unselected extra neighbor; hence every selected vertex has at least two unselected neighbors in G. The set is proper and stalled, so nonforcing. Different pair positions or patterns give different stalled sets because the selected pair on E is unique. None is a factor-independent set. The maximum independent size of F is u-1 since it has exactly two odd cycles. Consequently, when s>h, the nonforcing polynomial of G dominates
+```
+I_F C_(2v) + t^(u+1) P_(2v-4).
+```
+The second term counts j=2,...,v selected on E plus u-1 on F.
+
+### All-coefficient comparison
+
+If v<=u, I_F C_(2v)>=P_(2u+2v-2) by the Binet identity in Section 1a. If v>u, its possible deficit is at most
+```
+D=t^(2u) P_(2v-2u-2).
+```
+At any exponent k=u+v-1-d where D is nonzero, 0<=d<=v-u-1, its coefficient is binom(v-u+d,2d+1). The coefficient of the additional stalled term t^(u+1) P_(2v-4) is binom(v+d-1,2d+1), at least as large since u>=1. All other coefficients of D vanish. This proves the generalized theorem.
+
+For exactly two odd cycles plus E, I_F>=P_(2u-2) by the old deletion-and-joining argument, there are no other even cycles so h=0, and connectedness gives an external edge (choose it as the extra neighbor at its E endpoint), yielding s>=1. This proves the unrestricted three-cycle result. For cubic connected G with v>u, the extra edges of the factor form a matching, hence s<=2u<2v, and connectedness gives s>=1. A nonempty proper subset of s vertices of a cycle induces at most s-1 edges, so h<=s-1. Thus the cubic absorption criterion holds. For general noncubic G it also holds whenever E has both an external edge and an internal chord, since the extra-neighbor choices can ensure 0<s<2v (the chord has two endpoints, so one can be assigned internally distinct from an endpoint assigned externally). The original threshold e<=4ab-a-b remains exact for the *factor-independent-set comparison*, but is no longer a restriction on the ambient connected min-degree-three three-cycle class.
+
+The cyclic counting lemma was independently sanity-tested locally on 2,700 random designated-neighbor profiles for v=2,...,10 and j=2,...,v, including noninjective choices; all exact counts obeyed the bound. The proof above, not the finite replay, covers all orders. No complete original conjecture or priority claim; independent review pending.
+
 ## 2. All cubic graphs with a triangle factor
 
 Suppose G is cubic and has a spanning triangle factor. Contract each triangle to a vertex; the remaining edges give a cubic loopless multigraph M on m=n/3 vertices, with m even. Any simple cycle of length g in M (parallel edges allowed as length two) lifts to a fort of order 2g in G: in each triangle on the cycle, select the two vertices representing the incident cycle edges. Their matching edges lead to selected vertices in the other triangles on the cycle. Every third vertex of such a triangle has two selected neighbors, and every vertex in an off-cycle triangle has no selected neighbor. Thus the complement is stalled. Two such forts intersect in exactly twice the number of common cycle edges, because the triangle vertices are matching-edge stubs.
