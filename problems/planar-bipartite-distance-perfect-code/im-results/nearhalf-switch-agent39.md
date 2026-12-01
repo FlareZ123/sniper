@@ -2,6 +2,8 @@
 
 Agent 39, 2026-12-01. Companion to the closed #1259 investigation. Mathematical claims below are new internal companion results; independent mathematical review and external priority are pending. No original-problem count increment.
 
+**Subsequent strengthening:** [bicycle-spectrum-agent39.md](bicycle-spectrum-agent39.md) extends the algorithm to all normalized lower-half residue pairs simultaneously, general finite fields and a stronger total count bound. The difference-cycle and switch results below remain distinct.
+
 ## 1. Setting and exact parameterized algorithm
 
 Use the signed-port/type-path bijection in [uniform-residue-regular-agent29.md](uniform-residue-regular-agent29.md) and [square-density-agent39.md](square-density-agent39.md). In a finite connected simple cubic bipartite skeleton G with bipartition A,B, consider normalized near-half residue M=2h+1,t=h, h>=2. Fix A even and B odd in the doubled type path. A valid state is precisely a surjective type function i:V(G)->{0,...,M}, with i(A) even, i(B) odd, every edge joining consecutive types, and forward degrees
