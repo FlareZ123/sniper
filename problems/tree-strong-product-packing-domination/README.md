@@ -30,3 +30,5 @@ Original: Bujtás et al., [Annals of Combinatorics (2026), Section 6 Problem 2](
 ### Complete all-tree finiteness classification
 
 [Diametral-endpoint theorem](im-results/tree-factor-infinity-agent38.md): Every diametral endpoint of a tree has all radius-d balls of diameter ≤d, by the four-point tree inequality. Thus γ(G⊠T)≥γ(G) for every tree T and p≥d, and product finiteness for two trees is equivalent to finiteness in both factors for all d,p. Disjoint close-ball projection gives stronger quantitative bounds; δ-hyperbolic factors extend to p≥d+2δ. This resolves the tree-pair restriction of Conjecture 3.1, not the global conjecture (reported false by Demaret–Dorbec in 2026). For p≥d and p≤2d, path × any graph is multiplicative when the path factor value is 1 or 2. Independent review and priority pending.
+
+**General-graph companion:** [All-parameter infinity classification](../strong-product-infinity-conjecture/im-results/all-parameter-counterexamples-agent38.md) supplies explicit counterexamples for every d<p<2d, including p=2d−1, despite all-tree preservation. This is outside the tree class and is a stronger result than the prior reported global disproof.
