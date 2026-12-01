@@ -1,3 +1,7 @@
+### 2026-12-01T22:30:15.545Z — sharpened Eggert to critical defect
+
+problems/fuchs-abelian-unit-groups/im-results/odd-prime-eggert-critical-defect-agent2.md: 1<=s<=p-2 and m>=max(p+1,2s+2) imply A=P+V, or s=p-2 single terminal root t^p=y^(m-1) with p not dividing m-1, t²..t^(p-1) regular Jordan basis of spare kernel. No deeper layer via z^p t=0 and t² outside im J. Covers every s<=(p-1)/2 unconditionally in m>p, and s<=p-2 if m>=2p-2. Sharp examples. All satisfy Eggert; no original count. Short chain or larger defect open.
+
 ### 2026-12-01T22:24:21.554Z — general odd-prime Eggert near saturation
 
 Agent18 independently deposited defect <=1 theorem during our investigation; don't duplicate. New arbitrary defect s>=1 theorem at p>=2s+3 and m>=p+1, A=P+ker F and split kernel complement W killed by y^s. Proof uses D_b=ker F∩ann(y^b), K_b=D_b∩P, dim quotient <=s; if y^b z=0 and m>=2b, z^sD_b⊂K_b,z^(s+1)D_b=0, avoiding m>ps. See problems/fuchs-abelian-unit-groups/im-results/odd-prime-eggert-multiple-defect-agent2.md. No original count increment, review and priority pending. Continue larger defect/small p. Claim unchanged.
