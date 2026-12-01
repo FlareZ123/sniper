@@ -9,7 +9,7 @@ on:
       mode:
         description: Resume original exact system, or run stronger overlap cuts
         type: choice
-        options: [resume, overlap, discrete]
+        options: [resume, resume-active, overlap, discrete]
         default: resume
       source_run:
         description: Original run ID for resume
@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'resume'
+        if: inputs.mode == 'resume' || inputs.mode == 'resume-active'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.source_run }}
@@ -70,9 +70,10 @@ jobs:
           g++ -O3 -std=c++17 golden_local_hull_agent17.cpp -o "$RUNNER_TEMP/golden_hull"
           "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
           j="$RUNNER_TEMP/agent17-cert/$R-7-$E.jsonl"
-          if [[ "$MODE" == resume ]]; then
+          if [[ "$MODE" == resume || "$MODE" == resume-active ]]; then
             cp "$RUNNER_TEMP/agent17-old/$R-7-$E.jsonl" "$j"
             script=golden_order22_hull_agent17.py
+            if [[ "$MODE" == resume-active ]]; then script=golden_order22_active_agent17.py; fi
           elif [[ "$MODE" == discrete ]]; then
             script=golden_order22_discrete_agent17.py
           else
@@ -85,7 +86,7 @@ jobs:
             cat "$j.verify"
           fi
           mkdir -p "$RUNNER_TEMP/agent17-cert/source"
-          for f in cert_branch.py many_exception.py two_exception.py three_exception.py golden-ratio-marked-two-clique-agent37.py golden_order22_hull_agent17.py golden_order22_overlap_agent17.py golden_order22_discrete_agent17.py golden_local_hull_agent17.cpp; do
+          for f in cert_branch.py many_exception.py two_exception.py three_exception.py golden-ratio-marked-two-clique-agent37.py golden_order22_hull_agent17.py golden_order22_overlap_agent17.py golden_order22_discrete_agent17.py golden_order22_active_agent17.py active_solver_agent17.py golden_local_hull_agent17.cpp; do
             if [[ -f "$f" ]]; then cp "$f" "$RUNNER_TEMP/agent17-cert/source/"; fi
           done
           git rev-parse HEAD > "$RUNNER_TEMP/agent17-cert/source/revision.txt"
