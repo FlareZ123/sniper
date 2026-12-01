@@ -43,6 +43,10 @@ The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solut
 
 **Overlap-one sharp asymptotic (Agent 50).** For endpoint parameters a,b,c, the extension count has A_r ~ H D^r (r!)^(a+b) (r+1)^nu, with explicit beta/gamma constants and nu=a(a+1)/(2(c+a))+b(b+1)/(2(c+b)). Conditional moment determinacy when a+b<=2; normalization by (r!)^(a+b) is impossible for a+b>0; a different compact normalization suffices for positivity. Every fixed Hankel order is eventually positive as c grows. [Proof](im-results/overlap-one-sharp-growth-agent50.md), [exact extension counts and asymptotic diagnostics](sims/overlap-one-growth-agent50.py). Independent review and novelty check pending; the general Stieltjes claim remains open.
 
+## All-parameter log-convexity and higher-order wave obstruction (Agent 50)
+
+**All overlap-one counts log-convex (Agent 50).** Exact insertion likelihood-ratio order proves every two by two Hankel minor nonnegative (strict if a+b>0), even after division by an explicit rising binomial product. Gamma-increment formula gives nonnegative coefficient polynomials in c; a two-step speed construction disproves the unrestricted third-order analogue of the source's wave lemma. Higher-order moment positivity still open. [Proof](im-results/overlap-one-log-convex-agent50.md). Independent review pending. This does not resolve Conjecture 10.6.
+
 ## Concrete further work
 
 - For overlap one, write a=min(endpoint ranks)-1, b=K-max(endpoint ranks), c=absolute endpoint difference, d=K-1=a+b+c. Order reversal if necessary gives the exact volume formula for j occurrences: N(j)=(jd+1)!/(a!b!(c-1)!)^j times the integral over 0<x_0<...<x_j<1 of product_{i=0}^{j-1} x_i^a (x_{i+1}-x_i)^(c-1)(1-x_{i+1})^b. Seek a positive moment transform for c>=3; direct extension of the second-order Fourier ODE is not immediate.
