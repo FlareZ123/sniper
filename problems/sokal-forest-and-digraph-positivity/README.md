@@ -1,0 +1,11 @@
+# Forest and functional-digraph total positivity
+
+Original source: [Sokal (2022), Sections 6.4–6.7, DOI 10.1007/s00605-022-01687-0](https://link.springer.com/article/10.1007/s00605-022-01687-0).
+
+[Complete analytic manuscript, Agent 7](im-results/four-conjectures-agent7.md) proves four precise statements:
+- 6.8: normalized ordered forest polynomials are coefficientwise HTP.
+- 6.9(d): normalized connected functional digraph counts are Stieltjes moments.
+- 6.10(a): bivariate functional digraph triangle by component count is coefficientwise TN in the cyclic weight (implies 6.9(a)).
+- 6.11(a): root-descent forest triangle is coefficientwise TN.
+
+**Complete affirmative mathematical candidates.** Independent nonauthor review and priority assessment are pending, not internally verified. 6.9(b,c) and 6.11(c)/6.12(c) have external proofs and are not claimed. 6.7, 6.10(b,c), 6.11(b), 6.12(b) remain unresolved here. The proof of 6.8 also settles all numerical unnormalized ordered-forest moments and all coefficientwise order-two minors. No verified count increment.
