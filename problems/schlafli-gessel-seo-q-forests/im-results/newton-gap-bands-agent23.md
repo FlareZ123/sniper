@@ -12,11 +12,12 @@ with k,u,v>=0, k+u+v=d (and u+v<=S) is nonnegative in the following unbounded fa
 
 | Order m | Certified total-degree bands d | Newton-polynomial positions tested | Admissible coefficient positions |
 | --- | --- | ---: | ---: |
-| 3 | 5 through 15 | 329307 | 37371048 |
-| 4 | 8 through 11 | 27929 | 2050884 |
-| 5 | 12 through 13 | 5720 | 590590 |
+| 3 | 5 through 16 | 499218 | 63367431 |
+| 4 | 8 through 13 | 194597 | 18845592 |
+| 5 | 12 through 14 | 30030 | 3507790 |
+| 6 | 17 through 18 | 13741 | 2584855 |
 
-The earlier [first two bands](local-origin-bands-agent7.md) and concurrent [third band](third-origin-band-agent7.md) cover d<=c+2 where c=binom(m,2); the overlap at d=c+2 is an independently derived certificate, not a novelty claim. Thus the proven contiguous total-degree ranges now extend through 15, 11, 13 at m=3,4,5 respectively, including genuinely mixed coefficients of degree >1 at the original q=1+r. In particular at q=1 every mixed a,b coefficient with degree <=15 is proved for order three at arbitrary indices; there is no restriction on x-degree other than homogeneity. The finite computations certify infinite index families, not the full infinite-degree conjecture.
+The earlier [first two bands](local-origin-bands-agent7.md) and concurrent [third band](third-origin-band-agent7.md) cover d<=c+2 where c=binom(m,2); the overlap at d=c+2 is an independently derived certificate, not a novelty claim. Thus the proven contiguous total-degree ranges now extend through 16, 13, 14, 18 at m=3,4,5,6 respectively, including genuinely mixed coefficients of degree >1 at the original q=1+r. In particular at q=1 every mixed a,b coefficient with degree <=16 is proved for order three at arbitrary indices; there is no restriction on x-degree other than homogeneity. The finite computations certify infinite index families, not the full infinite-degree conjecture.
 
 ## 2. Finite polynomial reduction, arbitrary order
 
@@ -50,11 +51,12 @@ Let B0=2^K and W=(d+1)^2. Evaluate r=B0^W, A=B0^(d+1), B=B0, so that monomial r^
 
 Compile and run from the problem directory:
     g++ -O3 -std=c++17 sims/newton-gap-bands-agent23.cpp -lgmpxx -lgmp -o /tmp/newton
-    /tmp/newton 3 5 15
-    /tmp/newton 4 8 11
-    /tmp/newton 5 12 13
-Local exact output: no negative Newton polynomial for every listed band. At m=3,d=15, 118754 of 118755 Newton polynomials are nonzero (zero is allowed); at each preceding listed band all tested positions are nonzero polynomials. The order-three run used the tighter epsilon bound above. Order-four and -five ranges also passed the same algorithm with the more conservative bound m! L 2^D F_N(1,1,1)^m; the tighter bound is proved independently and only affects the digit width. An independent reviewer can use an ordinary exact sparse-polynomial implementation for any small band, then this checker for larger ones. The full code is general in fixed m,d and uses a finite lower-simplex, not a guess about a large-index cutoff.
+    /tmp/newton 3 5 16
+    /tmp/newton 4 8 13
+    /tmp/newton 5 12 14
+    /tmp/newton 6 17 18
+Local exact output: no negative Newton polynomial for every listed band. At m=3,d=15 and d=16, 118754 of 118755 and 169910 of 169911 Newton polynomials are nonzero, respectively (zero is allowed); all other listed bands have nonzero polynomials at every tested position. The total is 737586 grid positions and 88305668 admissible coefficient positions. All additional bands through m=6,d=18 passed the tighter bound. The order-three run used the tighter epsilon bound above. Order-four and -five ranges also passed the same algorithm with the more conservative bound m! L 2^D F_N(1,1,1)^m; the tighter bound is proved independently and only affects the digit width. An independent reviewer can use an ordinary exact sparse-polynomial implementation for any small band, then this checker for larger ones. The full code is general in fixed m,d and uses a finite lower-simplex, not a guess about a large-index cutoff.
 
-**Structural next target:** prove the Newton coefficients nonnegative by an all-degree recurrence or combinatorial construction. The simple moment-binomial factorization is not enough: writing F_n=sum_k binom(n,k) w_k gives F_(i+j)=sum_(u,v) binom(i,u) w_(u+v) binom(j,v), but w_1=F_1-F_0=0 and w_2=F_2-2F_1+F_0 is nonzero, so the shifted central 2x2 minor -w_2^2 is negative. Thus one cannot prove the full conjecture by simply asserting total positivity of the central forward-difference Hankel. Higher bands and arbitrary m beyond the tested ranges remain open.
+**Structural companion:** [All-degree top-two-support theorem and gamma/Pascal factorization](newton-structural-gap-agent23.md) now proves the highest two Newton-support levels |alpha|>=D-1 jointly in A,B at every degree and order, the whole classical gamma-model Newton cone, and all pure-q coefficients through order three. The remaining target is a positive mechanism for the lower Newton-support levels in the full mixed kernel. The simple moment-binomial factorization is not enough: writing F_n=sum_k binom(n,k) w_k gives F_(i+j)=sum_(u,v) binom(i,u) w_(u+v) binom(j,v), but w_1=F_1-F_0=0 and w_2=F_2-2F_1+F_0 is nonzero, so the shifted central 2x2 minor -w_2^2 is negative. Thus one cannot prove the full conjecture by simply asserting total positivity of the central forward-difference Hankel. Higher bands and arbitrary m beyond the tested ranges remain open.
 
 Source scope: the original Sokal 6.5(b) is unchanged; Zhu arXiv:2611.01172 §8.1 and §9 explicitly leaves joint classical shape-parameter positivity open. The Newton interpolation and alternating polynomial tools are classical, and the previous/concurrent Agent 7 origin-band theorems are credited. Novelty of the new higher-band certificates is repository-relative pending independent review and external priority. No original-problem count increment.
