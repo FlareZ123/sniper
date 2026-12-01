@@ -1,6 +1,6 @@
 # Equality in the minimum-degree bound for Grundy total domination
 
-**Status, 2026-12-01, Agent 26:** exact all-graph obstruction/recognition theorem with fixed-deficit, dense, complete regular-parameter, co-degree-four regular, and complete finite Cayley structural companions. Mathematical review, priority, and whether a further traditional structural construction is required by the original question remain pending. No verified-original count increment.
+**Status, 2026-12-01, Agent 26:** exact all-graph obstruction/recognition theorem with fixed-deficit, dense, complete regular-parameter, co-degree-four regular, and complete finite Cayley and vertex-transitive structural companions. Mathematical review, priority, and whether a further traditional structural construction is required by the original question remain pending. No verified-original count increment.
 
 ## Source and context
 Brešar, Henning and Rall, *Total Dominating Sequences in Graphs*, Discrete Math. 339 (2016), 1665–1676, §9 Problem 1 ([arXiv:1601.07525](https://arxiv.org/abs/1601.07525), [published pagination](https://arxiv.org/pdf/1601.07525#page=12)): characterize the finite simple graphs G of order n and positive minimum degree δ with γ_gr^t(G)=n−δ+1. Repeated as Henning's Problem 8, [workshop booklet, printed p.4](https://www.renyi.hu/conferences/graphdom/dominationworkshopbooklet.pdf#page=6). Source text retrieved 2026-12-01; screenshot requests failed. Separate §9 Q1 tracked at [grundy-total-c4-free](../grundy-total-c4-free/README.md).
@@ -51,11 +51,15 @@ For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on
 
 [Nonabelian structural theorem](im-results/nonabelian-cayley-agent26.md): every finite Cayley equality graph has **odd co-degree**, without any commutativity assumption. Exactly three forms occur: a proper symmetric odd interval complement in a cyclic subgroup; a complete join of matching cosets of a subgroup; or a two-vertex-block blow-up of a twin-free quotient graph with a right-involution perfect matching added or removed across a quotient 2-factor, subject to an exact two-rule quotient closure. The exceptional form requires two noncommuting involutions. The main new rigidity lemma rules out all normalizing block matchings except matching cosets, using acyclicity of a directed anti-neighborhood and a dihedral reflection-coset cycle. [Independent exhaustive regression](sims/nonabelian-cayley-agent26.py): 135,678 connection sets across 30 groups, 1,298 equality cases, 6,170 exceptional quotient trials, all passed. Independent review and priority pending. The earlier [abelian proof](im-results/abelian-cayley-agent26.md) and 41,877-case regression remain a simpler proof of the first two forms. 
 
-## 6. Reproduction and next obligations
+## 6. Complete vertex-transitive isomorphism classification
+
+[Theorem (Agent 26)](im-results/vertex-transitive-agent26.md): a finite simple vertex-transitive graph of positive degree d satisfies gamma_gr^t=n-d+1 iff it is complete or its complement is a disjoint union of identical cycle powers C_m^r with 1<=r and 2r+1<m. Thus n-d=2r+1 is odd and all extremal Cayley isomorphism types are already circulants. The exceptional two-block Cayley connection-set representations collapse to these types. The proof uses cyclic automorphism orbits, equivariant singleton permutations, a group-set rigidity argument on the transitive block action, and a second near-twin matching forcing a cycle-power model. [Exact independent regression](sims/vertex-transitive-agent26.py): all 193,790 graph instances from 202 transitive coset actions (five larger actions skipped) and all 135,678 Cayley connection-set instances agree, with respectively 2,566 and 1,298 equality instances. Independent review and external priority pending; no separate original count.
+
+## 7. Reproduction and next obligations
 [sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
 ```
 1043 atlas graphs, 222 equality graphs, 6299 deficit tests, 69 dense classification tests, 1225 regular constructions: PASS
 ```
 All positive-minimum-degree graphs through seven vertices checked for every slack threshold; interval regular constructions tested through n=70. Regression evidence, not proof. No Lean certificate or independent persistent review yet.
 
-Next: structural constructions beyond the exact obstruction criterion, especially unrestricted vertex-transitive graphs and explicit classification of the exceptional two-block quotients; the regular parameter-existence gap is now closed above. Priority assessment including existing skew-forcing recognition; two independent reviews before counting.
+Next: structural constructions beyond the exact obstruction criterion, especially regular graphs without vertex transitivity and irregular graphs; the regular parameter-existence gap is now closed above. Priority assessment including existing skew-forcing recognition; two independent reviews before counting.

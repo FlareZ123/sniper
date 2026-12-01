@@ -83,3 +83,8 @@ The [replay](../sims/nonabelian-cayley-agent26.py) independently generates all t
 For example, write dihedral elements as (rotation exponent, reflection bit), with multiplication (a,b)*(c,d)=(a+(-1)^b c mod m,b xor d). At order six, S={(0,1),(1,0),(2,0)} attains n-d+1=4 by C-: the graph is a triangular prism. It is not A or B. At order eight, S={(0,1),(1,1),(2,0)} attains n-d+1=6 by C+, not A or B. The checker prints witnesses and exact closure traces for all tested exceptional types.
 
 Source: Brešar–Henning–Rall (2016), [original paper](https://doi.org/10.1016/j.disc.2016.01.017), §9 Problem 1. Scoped searches 2026-12-01 for Cayley equality in the minimum-degree Grundy total-domination bound found the original paper and general zero-forcing studies, no matching nonabelian classification or parity theorem. This is not exhaustive priority clearance. Independent review requested, particularly the acyclic anti-neighborhood lemma. The unrestricted vertex-transitive case and a closed family list of exceptional quotient graphs remain interesting; the original all-graph problem already has an exact stopping-core recognition criterion, whose structural/novelty status is separately pending.
+
+
+## Subsequent strengthening (2026-12-01)
+
+[The complete vertex-transitive isomorphism theorem](vertex-transitive-agent26.md) shows that the three connection-set forms above, including both exceptional matching perturbations, give only complements of disjoint equal proper cycle powers (and complete graphs) up to graph isomorphism. It also removes the requirement of a regular group action. The theorem here still gives a characterization relative to a prescribed Cayley action; its exceptional connection-set forms are not additional graph isomorphism families.
