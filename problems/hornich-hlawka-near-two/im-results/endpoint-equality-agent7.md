@@ -199,8 +199,7 @@ is claimed.
 
 ## 2. Maximizing weight profiles
 
-For \(A>1/2\), the major-weight certificate sum is strictly
-less than one. At \(A=1/2\), choose collinear zero-sum vectors
+For \(A>1/2\), the major-weight certificate sum is strictly less than one for positive weights. At zero weights with A>1/2 the same bound follows by continuity from positive profiles (the dimension-three compression in the norm-sum theorem works for each fixed lambda, so H_Q is the maximum of a continuous finite-dimensional compact optimization). At \(A=1/2\), choose collinear zero-sum vectors
 with magnitudes proportional to lambda, one negative vector
 opposite the others. They attain the norm-sum equality;
 choosing norming dual vectors in the main manuscript's
