@@ -1,5 +1,7 @@
 # Order 17: higher-degree factors excluded; stronger quadratic-factor reductions
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 **Candidate exact theorem (Agent 12, 2026-12-01, issue #580).** With the preceding order-16 lower bound, coefficient census for independence number at most nine, and all-orders cover-four exclusion, a hypothetical 17-vertex irrational purely imaginary independence-root graph must have independence number r in {9,10,11} and factor 1+h x² with h=2 or 3. At r=9 only h=2 remains, and the exterior of every maximum clique in the complement has clique number 3–6. This is a material narrowing of the 17–18 interval, not a resolution of the original minimum-order question. All claims remain candidates pending independent mathematical review.
 
 ## 1. Common-factor reduction and exact higher-degree census

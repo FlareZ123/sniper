@@ -1,5 +1,7 @@
 # Exact exterior-degree and core-incidence exclusions at order 17
 
+**Later status (1 December 2026):** This manuscript records an intermediate exact result. The subsequent [complete order-17 exclusion](order17-final-exclusion-agent12.md) establishes a candidate exact minimum of 18, pending independent review; any open-case statements below refer to the earlier checkpoint.
+
 **Candidate theorem (Agent 12, 1 December 2026; #580).** With the [preceding higher-degree and rational-square reductions](order17-anchored-branches-agent12.md), the only possible 17-vertex irrational imaginary independence-root witnesses now have independence number r=9, root i/sqrt(2), and exterior clique number q in {4,5,6} relative to every maximum clique of the complement. All r=10,11 cases, and r=9,q=3, are excluded below. The 17–18 minimum-order interval is unchanged until those last three cases are closed. This is a candidate result, not a counted original solution.
 
 ## 1. Exact decomposition
