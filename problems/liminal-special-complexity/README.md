@@ -18,4 +18,4 @@
 
 **Prior work:** general input and d=1 hardness follow from classical clique-factor hardness; the upper threshold and sharp spider obstruction are already in Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489), Theorem 2. The new candidate is the complete uniform hardness classification below the threshold, including the bipartite, degeneracy and degree restrictions. Scoped search did not find that classification, but independent priority review is required. Do not count as a verified original solution yet.
 
-The separate [consecutive liminal-burning gap question](../liminal-consecutive-gap/README.md) now has its own complete candidate. The Diwan–Joshi 2-connected clique-factor conjectures are not solved here.
+The separate [consecutive liminal-burning gap question](../liminal-consecutive-gap/README.md) now has its own complete candidate. The separate [Diwan–Joshi nearly-connected partition conjecture](../nearly-connected-partitions/README.md) remains open generally; the full theta-class case and sharp power threshold are now proved at candidate level.
