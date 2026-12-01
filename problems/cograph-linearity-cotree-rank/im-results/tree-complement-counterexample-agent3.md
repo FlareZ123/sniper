@@ -28,6 +28,8 @@ The double factorial tree F_h in the 2016 paper has 2h+1 children of type F_(h-1
 
 ## Ancestor graph: exact high linearity
 
+The high-linearity ancestor-graph lower-bound construction and path argument are already in Crespelle–Gambette IWOCA 2009, Theorem 1, <https://webusers.i3s.unice.fr/~ccrespelle/publications/C03_Neighborhood.pdf>. The following direct proof is included for completeness; novelty is sought in the complementary low-linearity encoding and rank-equivalence disproof, not in this lower bound.
+
 The upper bound h+1 is immediate: use one depth-first preorder to encode the descendant subtree of v, including v itself, as an interval. Each proper ancestor is a singleton in one further copy of the order, using at most h extra orders. Pad with {v} if necessary. Thus cl(A_h)<=h+1.
 
 For the lower bound suppose a closed h-line-model exists with orders sigma_1,...,sigma_h (pad a shorter model to h). Construct a root-to-leaf path x_0,...,x_h. Starting at the root x_0, at step t<h restrict each order to the subtree rooted at x_t. Each restricted order has at most two vertices immediately adjacent to x_t in the order. The at most 2h such vertices lie in at most 2h of its b=2h+1 child subtrees. Select x_(t+1) as the root of a child subtree containing none of them.
