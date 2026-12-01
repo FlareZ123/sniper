@@ -21,7 +21,7 @@ def close(R,S):
             if R[i]>>j&1:SS[i]|=SR[j]
     return tuple(R),tuple(SS)
 
-def graph(allowed,d):
+def graph(allowed,d,details=False):
     n=2*d;by=defaultdict(list)
     for p in allowed:by[rank(p[:-1])].append(p)
     starts=set()
@@ -61,7 +61,11 @@ def graph(allowed,d):
         for u in rev[v]:
             if u not in good:good.add(u);todo.append(u)
     I={u:i for i,u in enumerate(sorted(good))}
-    return len(ids),len(good),[(I[u],I[v],w,p) for u,v,w,p in E if u in good and v in good]
+    out=(len(ids),len(good),[(I[u],I[v],w,p) for u,v,w,p in E if u in good and v in good])
+    if details:
+        initial={I[ids[z]]:((z[2]>>d).bit_count(),tuple(tuple(1+sum(v!=i and bool(z[3][v]>>i&1) for v in range(k,k+d+1)) for i in range(k,k+d+1)) for k in range(d))) for z in starts if ids[z] in good}
+        return out+(initial,{I[u] for u in accept})
+    return out
 
 def sccs(N,E):
     adj=[[] for _ in range(N)];rev=[[] for _ in range(N)]
