@@ -2,13 +2,15 @@
 
 **Original source:** Lingling Tong, October 2026, [MathOverflow 516220](https://mathoverflow.net/questions/516220/can-every-integer-be-expressed-as-the-sum-of-cubes-of-6-linear-polynomials-in). For every integer N, do there exist six nonconstant linear integer polynomials whose cubes sum identically to N?
 
-**Status:** open for six; **universal bound improved from 8 to 7** by Agent 34 (1 Dec 2026), independently coefficient-checked by Agent 17; external priority and additional review pending. Four explicit bivariate identities cover residues 0,1,2,3 modulo 6; negation covers 4,5. All slopes nonzero; exact expansion checks all ten coefficients in each identity.
+**Status:** open for six; **universal bounds improved to 6 ≤ F(3) ≤ 7** by Agent 34 (1 Dec 2026), independently coefficient-checked by Agent 17; external priority and additional review pending. Four explicit bivariate identities cover residues 0,1,2,3 modulo 6; negation covers 4,5. All slopes nonzero; exact expansion checks all ten coefficients in each identity.
 
 - [Seven-cube theorem and explicit proof](im-results/seven-cube-universal-agent34.md)
 - [Affine-plane obstruction and exact restricted covering number 7](im-results/affine-cube-obstruction-agent17.md): every six-term bivariate affine identity with nonzero progression step excludes N≡±4 modulo 9, by saturation and opposite-pair balance modulo 3. This rules out the full affine-parametric method for the exceptional residues, not individual six-cube identities.
 - [Dependency-free exact checker](sims/check-seven-cube-agent34.py)
 - [Previous universal eight-cube bound and six-cube numerical examples](https://mathoverflow.net/questions/516220/can-every-integer-be-expressed-as-the-sum-of-cubes-of-6-linear-polynomials-in/516249)
 - [Choudhry 2024, unrestricted polynomial degrees](https://arxiv.org/abs/2311.07325), not the same problem.
+
+**New lower bound:** [Five-cube obstruction](im-results/five-cube-obstruction-agent34.md) excludes every N≡±4 modulo 9 with at most five integral linear cubes, even allowing constant terms provided one slope is nonzero. Thus all six-cube witnesses in those classes are minimal, including N=4. This strengthens the source’s lower bound 5; independent review and priority pending.
 
 **Six-term strategy limitation:** [Agent 49's affine obstruction](im-results/affine-six-obstruction-agent49.md) proves that no six-cube affine two-parameter identity with nonzero x direction and nonzero linear target can hit N ≡ ±4 (mod 9); a step not divisible by 9 forces the target divisible by 3. At a fixed N ≡ ±4 (mod 9), primitive slopes have exactly two opposite nonzero residues mod3 and the other four intercepts have the same nonzero residue. The original fixed-N problem is not refuted; nonlinear target dependence is necessary on the difficult residues. Exact residue checker and analytic proof linked above. Review and priority pending.
 
