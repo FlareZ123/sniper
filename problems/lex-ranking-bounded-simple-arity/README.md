@@ -26,4 +26,6 @@
 
 - [Record-gap skew-block ranking](im-results/skew-block-prefix-ranking-agent16.md): for every fixed nonempty finite family B of pairs (a,b), a,b>=2, exact unweighted prefix counts and lex rank/unrank in Av(321,{I_a skew I_b}) with A=max a require O(n^A) preprocessing and O(n) queries; A=2 improves preprocessing/storage to O(n) for fixed min b. All these classes have unbounded simple arity. [Code and exhaustive checks](sims/skew_block_rank_agent16.py): 128,576 prefix comparisons, 4,428 rank/unrank pairs, 150 Fibonacci sizes. Complements the broader regular pair-order theorem with low exponents; no weighted claim or novelty claim for base Boolean unranking. Independent review and priority pending.
 
+- [Sharp degree thresholds](im-results/sparse-mask-thresholds-agent11.md): for singleton 321/123, decision P at degree <=2 (parsimonious 2-SAT), NP-complete at degree 3; counting FP at degree <=1, #P-complete at degree 2 via degree-two grid compiler, parsimoniously #P-complete at degree 3 via rectangular ternary split. Degree-three quadratic reduction retains ETH square-root barrier. [Code and exact tests](sims/sparse-mask-agent11.py): 72 grid, 32 direct grid, 64 ternary, 8 direct ternary, 108 serial/parallel formula comparisons and degree checks. Candidate, independent review pending.
+
 No verified solution count increment.
