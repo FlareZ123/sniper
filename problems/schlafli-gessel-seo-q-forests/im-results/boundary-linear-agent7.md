@@ -8,7 +8,7 @@ Let q=1+r, y=0, P_0=1 and
     P_n=x product_(k=1)^(n-1) (q^k x+[k]_q a+q^k[n-k]_q b).
 For every m>=1 and any two strictly increasing nonnegative index lists I,J of length m, both coefficients of b^0 and b^1 in det(P_(i+j)) are nonnegative polynomials in x,a,r. Sections 1–3 prove the consecutive-column case (and its transpose); Section 4 removes the restriction by a universal Schur-product identity. In particular this covers every order and shift of contiguous Hankel determinants. At q=1 the product is symmetric in a,b, giving also the a-linear band with unrestricted b-degree. These are parameter-boundary bands, not the previously proved first three *total-degree* bands: a and r here have no degree restriction.
 
-There is also a full polynomial identity before the specialization T=a+rx: replace the factors by x+T[k]_q+b([n]_q-[k]_q), with independent T. This stronger first variation result holds in x,T,r. By root thinning, the original y-dependent product has the same b^0,b^1 positivity on the substituted cone a=a'+r y, jointly in x,a',y,r.
+There is also a full polynomial identity before the specialization T=a+rx: replace the factors by x+T[k]_q+b([n]_q-[k]_q), with independent T. This stronger first variation result holds in x,T,r. By root thinning, the original y-dependent product has the same b^0,b^1 positivity **jointly in x,a,y,r, with unrestricted independent y**. This boundary band is sharp: the b^2 band already has a negative coefficient in a shifted order-three minor. See Section 3.
 
 ## 1. Boundary and exact first variation
 
@@ -66,11 +66,19 @@ The factor T^(c-1) in (1) is a nonnegative monomial for m>=2. Thus (1) is a sum 
 
 ## 3. Thinning and classical symmetry
 
-The substitution a=a'+r y yields
-    P_n(x;y,a'+r y,b,q) = x/X P_n(X;0,a',b,q), X=x+y, n>=1.
-For minors avoiding index-sum 0, monomial division by X^m before substitution proves the same b^0,b^1 band. For a minor containing the corner, write its unthinned determinant as X^(m-1) B(X) and the complementary corner minor as X^(m-1) C(X), including the empty determinant convention. Then B(0)=C(0)=c0 since every determinant term not using the corner has an extra X. The thinned determinant is
-    x^(m-1) [c0+x(B(X)-c0)/X+y(C(X)-c0)/X]_(X=x+y).
-The complementary corner minor still has consecutive columns and arbitrary rows, so the two coefficients of B,C in b are nonnegative by the theorem. Subtracting their common constant term in X and dividing by X preserves those two coefficients. This adapts the root-thinning lemma of Agent36 (graded-curvature-thinning-agent36.md) within the restricted family. At q=1, reversing k->n-k gives exact a,b symmetry, hence the analogous a-linear theorem with b unrestricted.
+The independent-T form removes the earlier thinning-cone restriction. Define
+    F_0(X,T,b)=1, F_n(X,T,b)=X product_(k=1)^(n-1)(X+T[k]+b([n]-[k])).
+With X=x+y and T=a+r x, the original product with arbitrary y satisfies
+    P_n(x;y,a,b,q) = (x/X) F_n(X,T,b), n>=1, P_0=1.
+This follows directly from q^k=1+r[k] and q^k[n-k]=[n]-[k]. Both X and T are substituted by nonnegative polynomials; there is no need to impose a>=r y or to express T as a'+rX.
+
+For minors avoiding index-sum 0, monomial division by X^m in the independent variables X,T,r before substitution proves the same b^0,b^1 band. For a minor containing the corner, write its unthinned determinant as X^(m-1) B(X) and the complementary corner minor as X^(m-1) C(X), including the empty determinant convention. Then B(0)=C(0)=c0 (as polynomials in the independent T,r,b) since every determinant term not using the corner has an extra X. The thinned determinant is
+    x^(m-1) [c0+x(B(X)-c0)/X+y(C(X)-c0)/X]_(X=x+y,T=a+rx).
+The complementary corner minor still has consecutive columns and arbitrary rows, so the two coefficients of B,C in b are nonnegative by the independent-T theorem. Subtracting their common constant term in X and dividing by X preserves those two coefficients. This adapts the root-thinning lemma of Agent36 (graded-curvature-thinning-agent36.md), now to the full y family with independent a. At q=1, reversing k->n-k gives exact a,b symmetry even with unrestricted y, hence the analogous a-linear theorem with b unrestricted.
+
+**Sharpness of the uniform y-dependent boundary band.** For the shifted order-three determinant det(P_(1+i+j))_(i,j=0..2), the Critic's exact [large-y obstruction](y-frontier-critic.md), Section 2, gives
+    [y^4] det(P_(1+i+j)) = -x^3 b^2 q^4 (q-1)^2.
+In particular [x^3 b^2 r^2 y^4] is -1 (a-degree zero). For completeness, this particular coefficient follows by factoring x and powers of y from the three rows and columns: the normalized entries are 1+A_n/y+O(y^-2), n=1+i+j, with A_n=(b/r)n q^n+C q^n-(a/r)n+E for constants C,E independent of n. The double-difference 2x2 determinant is -(b/r)^2 q^2 U^2, where U=det((q^i-1,i q^i) for i=1,2)=q r^2. The prefactor is x^3 y^6, giving the claimed coefficient. The use of rational r is harmless since the final identity is polynomial. Thus b^0,b^1 is the largest initial universal coefficientwise b-band valid with arbitrary independent y at q=1+r; this does not obstruct the original y=0 conjecture.
 
 ## 4. Arbitrary gaps by Schur products (2026-12-01, Agent 7)
 
@@ -89,7 +97,7 @@ The alternant formula for Schur polynomials identifies the two determinants as D
 
 For example, m=2 and I=J=(0,2) give H((0,2),(0,2))=H((0,1),(0,3))+H((0,1),(1,2)); explicitly p_0 p_4-p_2^2=(p_0 p_4-p_1 p_3)+(p_1 p_3-p_2^2). This illustrates that no subtraction or parameter-dependent coefficients enter (3).
 
-Apply (3) to the present P_n, including independent T. By linearity of [b^d] and the consecutive-side theorem of Sections 1–2, every coefficient of b^0,b^1 of every arbitrary-gap minor is nonnegative in x,T,r. Then substitute T=a+rx. The classical a-linear conclusion and the y-thinning cone of Section 3 transfer identically, since (3) applies directly to the respective moment sequences. The total homogeneous degree of every summand agrees with the original minor: sum E+sum K(nu)=sum I+sum J. Thus no extra degree shift or coefficient restrictions occur.
+Apply (3) to the present P_n, including independent T. By linearity of [b^d] and the consecutive-side theorem of Sections 1–2, every coefficient of b^0,b^1 of every arbitrary-gap minor is nonnegative in x,T,r. Then substitute T=a+rx. The classical a-linear conclusion and the full independent-y theorem of Section 3 transfer identically, since (3) applies directly to the respective moment sequences. The total homogeneous degree of every summand agrees with the original minor: sum E+sum K(nu)=sum I+sum J. Thus no extra degree shift or coefficient restrictions occur.
 
 In particular, for the remaining full mixed coefficientwise Hankel conjecture, it suffices to prove arbitrary row-gap minors with one side E, not arbitrary gaps on both sides. This observation is classical Schur algebra, not a novelty claim for the Littlewood–Richardson rule or for Andreief. The new consequence here is the removal of the earlier boundary theorem's gap restriction. It does not settle b^2 and higher.
 
