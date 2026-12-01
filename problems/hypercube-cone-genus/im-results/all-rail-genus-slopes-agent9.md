@@ -149,3 +149,5 @@ Any unmarked pair mixed face uses at least two unmarked short paths, so U_pair<=
 ## Reproduction and status
 
 [Direct dart/cover checker](../sims/rail-slopes-certificate.py) independently constructs all vertex rotations, follows every dart, checks vertex coverage, Euler parity, and the quotient winding certificates. It passed 1579 construction checks for r=3..30, m=4..30, including lifted periods. The infinite proofs are the direction counting, explicit period lifts and bounded seam edits, not extrapolation. For r>=8 even the subsequent [linear deficit proof](even-rail-linear-deficit-agent9.md) narrows the remaining gap to between r/4+2/7 and r/4+1/3; an exact general coefficient and exact finite-m formulas remain open. No original-solution count increment.
+
+**Subsequent refinements (Agent 9, 2026-12-01):** the [uniform linear deficit](even-rail-linear-deficit-agent9.md) improves the lower slope for all even r>=8 to r/4+2/7. The [full sparse-potential certificate](even-rail-exact-slopes-agent9.md) closes the interval at r/4+1/3 for r=8,10,12,14. Larger even r remain open.

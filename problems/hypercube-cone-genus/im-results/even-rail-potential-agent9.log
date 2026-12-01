@@ -1,0 +1,17 @@
+r=8
+GEOMS 264900 LEFT TURN STATES 1569
+SEED states 8722 edges 8722 positive dests 2168
+PASS FULL X potential positive states 10209 relax 12075 scans 61991 cache 159 histogram 7504 2365 272 68 0
+r=10
+GEOMS 1026804 LEFT TURN STATES 7525
+SEED states 69014 edges 69014 positive dests 14790
+PASS FULL X potential positive states 78787 relax 91407 scans 542458 cache 146 histogram 60315 15964 2090 418 0
+r=12
+GEOMS 3197572 LEFT TURN STATES 25885
+SEED states 633710 edges 633710 positive dests 119728
+PASS FULL X potential positive states 758654 relax 860260 scans 5717614 cache 196 histogram 598300 138710 18552 3092 0
+r=14
+GEOMS 8457012 LEFT TURN STATES 69402
+SEED states 6604234 edges 6604234 positive dests 1117946
+PASS FULL X potential positive states 8291995 relax 9237451 scans 67664716 cache 257 histogram 6680189 1398574 186578 26654 0
+Exit status 0 for each.

@@ -13,7 +13,7 @@ Combining this with the earlier explicit period-six upper construction and ordin
     (r/4+2/7)m - 5r/2 <= c_r(m) <= (r/4+1/3)m+17r,
     (11/14)m - 11r/4 - 1 <= c_r(m)-b_r(m) <= (5/6)m+18r.
 
-Thus the previous lower coefficient r/4+1/4 is strictly unattainable asymptotically. The exact even-rail coefficient remains open; this is not a complete solution of all GP(n,k). The proof is purely analytic and does not rely on a finite search.
+Thus the previous lower coefficient r/4+1/4 is strictly unattainable asymptotically. The later [sparse-potential theorem](even-rail-exact-slopes-agent9.md) resolves the exact coefficient for r=8,10,12,14; the uniform analytic bound here remains relevant for larger even r; this is not a complete solution of all GP(n,k). The proof is purely analytic and does not rely on a finite search.
 
 ## 1. Directional face accounting
 
