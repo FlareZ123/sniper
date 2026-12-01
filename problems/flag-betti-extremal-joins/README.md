@@ -7,3 +7,7 @@ For every integer n≥7 and m=binom(n,2)−n, the maximum of β₁ of the clique
 - [Full proof and source comparison](im-results/counterexample-agent25.md)
 - [Exact regression: all 116,280 labeled n=7 complements](sims/check-counterexample-agent25.py)
 - [Published source and scope](resources/source.md)
+
+## Conjecture 34: degree-one total persistence
+
+**Complete negative candidate, separate original problem.** A filtration passing through K_(5,7) achieves 520 at n=12, versus the exact balanced optimum 519. All-field proof gives disproofs also at n=14,16,18 and every n≥20, with an asymptotic gap at least (67589/161243136+o(1))n^4. An exact arbitrary split optimizer follows from two-chain prefix smoothing and is independent of the source's balanced-case optimality theorem. [Proof](im-results/total-persistence-agent25.md); [exact replay](sims/check-total-persistence-agent25.py). No verified-count increment until independent reviews and priority.
