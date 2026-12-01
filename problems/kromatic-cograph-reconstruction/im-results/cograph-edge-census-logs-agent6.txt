@@ -1,0 +1,76 @@
+$ ./cograph_edge_shards 19 17 2 /tmp/cograph-small-shards
+n=2 expected disconnected=1
+n=2 wrote 1 hashes, generation elapsed=0.0395967 sec
+n=2 duplicate hashes=0
+elapsed=0.0421215 sec
+n=3 expected disconnected=2
+n=3 wrote 2 hashes, generation elapsed=0.0201881 sec
+n=3 duplicate hashes=0
+elapsed=0.0219317 sec
+n=4 expected disconnected=5
+n=4 wrote 5 hashes, generation elapsed=0.0182761 sec
+n=4 duplicate hashes=0
+elapsed=0.0197882 sec
+n=5 expected disconnected=12
+n=5 wrote 12 hashes, generation elapsed=0.019844 sec
+n=5 duplicate hashes=0
+n=6 expected disconnected=33
+n=6 wrote 33 hashes, generation elapsed=0.0194057 sec
+n=6 duplicate hashes=0
+n=7 expected disconnected=90
+n=7 wrote 90 hashes, generation elapsed=0.0195427 sec
+n=7 duplicate hashes=0
+n=8 expected disconnected=261
+n=8 wrote 261 hashes, generation elapsed=0.0194833 sec
+n=8 duplicate hashes=0
+n=9 expected disconnected=766
+n=9 wrote 766 hashes, generation elapsed=0.0191056 sec
+n=9 duplicate hashes=0
+n=10 expected disconnected=2312
+n=10 wrote 2312 hashes, generation elapsed=0.0192559 sec
+n=10 duplicate hashes=0
+n=11 expected disconnected=7068
+n=11 wrote 7068 hashes, generation elapsed=0.0225307 sec
+n=11 duplicate hashes=0
+n=12 expected disconnected=21965
+n=12 wrote 21965 hashes, generation elapsed=0.0297885 sec
+n=12 duplicate hashes=0
+n=13 expected disconnected=68954
+n=13 wrote 68954 hashes, generation elapsed=0.0447673 sec
+n=13 duplicate hashes=0
+elapsed=0.0487401 sec
+n=14 expected disconnected=218751
+n=14 wrote 218751 hashes, generation elapsed=0.0934673 sec
+n=14 duplicate hashes=0
+elapsed=0.102768 sec
+n=15 expected disconnected=699534
+n=15 wrote 699534 hashes, generation elapsed=0.27096 sec
+n=15 duplicate hashes=0
+elapsed=0.305202 sec
+n=16 expected disconnected=2253676
+n=16 wrote 2253676 hashes, generation elapsed=1.01312 sec
+n=16 duplicate hashes=0
+elapsed=1.11606 sec
+n=17 expected disconnected=7305788
+n=17 wrote 7305788 hashes, generation elapsed=2.74842 sec
+n=17 duplicate hashes=0
+elapsed=3.10996 sec
+n=18 expected disconnected=23816743
+n=18 wrote 23816743 hashes, generation elapsed=6.94175 sec
+n=18 duplicate hashes=0
+elapsed=8.34529 sec
+n=19 expected disconnected=78023602
+n=19 wrote 78023602 hashes, generation elapsed=28.1885 sec
+n=19 duplicate hashes=0
+elapsed=33.2459 sec
+
+$ ./cograph_edge_shards 21 17 20 /tmp/cograph-shards
+(orders 2--19 enumerated or counted as setup; excerpt of final compared layers)
+n=20 expected disconnected=256738751
+n=20 wrote 256738751 hashes, generation elapsed=101.632 sec
+n=20 duplicate hashes=0
+elapsed=119.766 sec
+n=21 expected disconnected=848152864
+n=21 wrote 848152864 hashes, generation elapsed=366.52 sec
+n=21 duplicate hashes=0
+elapsed=428.817 sec
