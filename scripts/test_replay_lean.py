@@ -1,5 +1,13 @@
-"""Regression tests for exact, bounded Lean replay source selection."""
+"""Regression tests for exact Lean replay selection and durable manifests."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
+from unittest.mock import patch
+
+import replay_lean as runner
 from replay_lean import select_sources
 
 PATHS = ["problems/a/One.lean", "problems/a/im-results/Two.lean",
@@ -42,6 +50,73 @@ class SourceSelectionTests(unittest.TestCase):
                        {"all_files": True, "problem": "a"}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 select_sources(PATHS, **kwargs)
+
+
+class ReplayManifestTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.out = self.root / "out"
+        self.out.mkdir()
+        self.paths = ["problems/a/One.lean", "problems/a/Two.lean", "problems/a/Three.lean"]
+        for source in self.paths:
+            path = self.root / source
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("example : True := True.intro\n", encoding="utf-8")
+        root_patch = patch.object(runner, "ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+
+    def manifest(self):
+        return json.loads((self.out / "manifest.json").read_text(encoding="utf-8"))
+
+    def run_checks(self, paths):
+        return runner.run_replays("fake-lean", paths, self.out, 1, {"selected": paths})
+
+    def test_completed_and_timeout_states(self):
+        def fake_run(args, **kwargs):
+            kwargs["stdout"].write(b"diagnostic\n")
+            if args[-1] == self.paths[2]:
+                raise subprocess.TimeoutExpired(args, 1)
+            return subprocess.CompletedProcess(args, int(args[-1] == self.paths[1]))
+
+        with patch.object(runner.subprocess, "run", side_effect=fake_run):
+            self.assertEqual(self.run_checks(self.paths), 1)
+        results = self.manifest()["results"]
+        self.assertEqual([r["status"] for r in results], ["pass", "fail", "timeout"])
+        self.assertEqual(self.manifest()["schema"], 2)
+        for record in results:
+            self.assertEqual(record["log_sha256"], hashlib.sha256(b"diagnostic\n").hexdigest())
+            self.assertEqual(record["sha256"], runner.digest(self.root / record["source"]))
+
+    def test_interruption_preserves_running_and_not_run(self):
+        def fake_run(args, **kwargs):
+            if args[-1] == self.paths[1]:
+                raise KeyboardInterrupt
+            return subprocess.CompletedProcess(args, 0)
+
+        with patch.object(runner.subprocess, "run", side_effect=fake_run):
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_checks(self.paths)
+        results = self.manifest()["results"]
+        self.assertEqual([r["status"] for r in results], ["pass", "running", "not-run"])
+        self.assertEqual(results[1]["log"], "002.log")
+        self.assertNotIn("log_sha256", results[1])
+
+    def test_source_change_never_passes(self):
+        def fake_run(args, **kwargs):
+            (self.root / args[-1]).write_text("changed", encoding="utf-8")
+            return subprocess.CompletedProcess(args, 0)
+
+        with patch.object(runner.subprocess, "run", side_effect=fake_run):
+            self.assertEqual(self.run_checks(self.paths[:1]), 1)
+        self.assertEqual(self.manifest()["results"][0]["status"], "source-changed")
+
+    def test_all_pass_returns_zero(self):
+        with patch.object(runner.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)):
+            self.assertEqual(self.run_checks(self.paths[:1]), 0)
+        self.assertEqual(self.manifest()["results"][0]["status"], "pass")
 
 
 if __name__ == "__main__":
