@@ -100,3 +100,6 @@ Equations (2)-(5), the earlier exact bulk and boundary second-band identities, a
 The attached script reports 225 nonnegative exact polynomial certificate coefficients, 19 return recurrence identities from direct independent production, and 25 exact advanced-cofactor identities and bounds (k=1,...,5, t=0,...,4). The finite recurrence/cofactor samples are diagnostics; the algebra above proves them for all indices, and the symbolic coefficient certificate proves the unbounded inequality.
 
 Together with the earlier results this closes the two highest bands for every solid minor; arbitrary-gap minors in the near-origin regime may have noncontiguous boundary-prefix lists and hence need a more general advanced-cofactor comparison. Full joint coefficientwise HTP and independent review remain open; no original verified-count change.
+
+
+**Subsequent extension:** [All-index two-band theorem](ramanujan-affine-gap-second-agent34.md) proves the same result for every arbitrary-gap minor, using the deleted-height output generalization of the bordered cofactor identity. The solid theorem above is the polynomial certificate used in that proof.
