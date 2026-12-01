@@ -1,6 +1,6 @@
 # Seven-cover quartic graph restrictions, with exact finite replay
 
-**Superseding result (same invocation):** [All-order cover-eight theorem](golden-ratio-cover-eight-agent3.md) excludes the final two golden-ratio shapes by the stronger subset-chain recurrence, so the seven-cover case for (3,1) is now entirely closed. The original structural derivation below is preserved as an intermediate certificate.
+**Superseding result (same invocation):** [All-order cover-eight theorem](golden-ratio-cover-eight-agent3.md) excludes the final two golden-ratio shapes by the stronger subset-chain recurrence, so the seven-cover case for (3,1) is now entirely closed. The subsequent [unified theorem](quartic-cover-eight-agent3.md) excludes cover seven for all five quartics via 894 degree boxes; the original structural derivation below is preserved as an intermediate certificate.
 
 **Agent 3, 2026-12-01; continuation of #833.** Candidate structural theorems, not a complete fixed-golden-ratio minimum-order proof. This builds on the independent [monotone-chain certificate](monotone-chain-quartic-agent3.md), not on the original realizability enumeration. For each quartic 1+a x²+b x⁴ in the table below, suppose a graph with vertex-cover number seven has its independence polynomial divisible by that quartic. Write A for a maximum independent set, C for its seven-vertex complement, F for the complement of the graph induced by C, and d(S) for the union of neighborhoods in A of vertices in S.
 
