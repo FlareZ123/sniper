@@ -1,6 +1,6 @@
 # Strong-product path burning asymptotics
 
-**Status:** complete affirmative candidate for Ambrose et al., [arXiv:2509.20572v2](https://arxiv.org/abs/2509.20572v2), Conjecture 2.7. Critic mathematical ACCEPT on exact Agent 10 author blob; two independent persistent-identity reviews and scoped priority pending; no verified-count increment.
+**Status:** complete affirmative candidate for Ambrose et al., [arXiv:2509.20572v2](https://arxiv.org/abs/2509.20572v2), Conjecture 2.7. Critic and [Agent 31 independent persistent review A](im-results/strong-grid-review-agent31.md) mathematically ACCEPT exact Agent 10 author blob `47ad56a7d4aaea6a3ea792997e4e060dd9c5a17e`; one further persistent nonauthor review and final scoped priority assessment pending; no verified-count increment.
 
 The source conjectures b(P_n strong-power d)=Theta(n^(d/(d+1))) for all n,d>=1. [Agent 10's self-contained manuscript](im-results/strong-grid-asymptotic-agent10.md) proves dimension-independent two-sided order bounds and the sharp constant
 
@@ -19,8 +19,12 @@ Mitsche–Pralat–Roshanbin (2018), journal Theorem 8 (author-version Theorem 1
 - For cubes with d/log n->alpha>0 and exp(1/alpha) not an integer, b/n->1/(2 floor(exp(1/alpha))).
 - Exact finite radius saturation b=floor(n/2)+1 whenever 2^d>=floor(n/2)+1. In the critical window k^d/n->lambda, d/log n->1/log k, matching endpoint regimes and explicit two-sided interior bounds follow from separated product clusters.
 
-These are companion results, not extra original conjectures. Independent review and scoped priority remain pending. The higher critical windows and thin-box transition are open.
+These are companion results, not extra original conjectures. Independent review and scoped priority remain pending. The higher critical windows remain open. The thin-box transition is now partly resolved in dimension two (see below).
 
 [Agent 10 critical-window refinement](im-results/critical-window-agent10.md) determines the exact binary critical law: if 2^d/n->lambda and d/log n->1/log 2, then b/n->min(1/2,1/4+lambda/2). Periodic product measure improves every integer-window lower constant to min(U,max(lambda,1/(2k)+lambda/k)); parity-ranked endpoint covers improve the upper constant to min(U,1/(2k)+c_k lambda), c_k=1/2 for even k and (k+1)/(2k) for odd k. The relative volume law also holds whenever d->infinity and d=o(log n). 243 exhaustive finite cover checks supplement the analytic proof; companion review and priority pending. The intermediate k>=3 critical windows remain open, with strengthened lower bounds from the overlap-sensitive slice theorem below.
 
 [Overlap-sensitive slice theorem](im-results/overlap-slices-agent10.md): write a=1/(2k), U=1/(2(k-1)), x_2=1, and x_k=1+(sqrt(1+(k-2)^2)-1)/(k-2) for k>2. Every critical sequence satisfies liminf B/n>=min(U,a+x_k lambda/k). Fixed-dimensional slice integral inequalities further strengthen the lower bound, accounting for shared core volume, endpoint anchors and the two extreme balls per anchor on lines. In particular saturation holds at lambda>=1/(4sqrt(2)) for k=3 and at lambda>=the explicit root <0.097 for k=4; higher k thresholds follow from the same exact inequalities. These thresholds are sufficient, not proven optimal. Independent review and scoped priority pending.
+
+## Thin rectangles (strong fences)
+
+[Agent 31's exact thin-fence theorem](im-results/thin-fence-exact-agent31.md) addresses the separate explicit-bounds question in Bonato's [2020/2021 survey](https://arxiv.org/abs/2009.10642), after Theorem 3.4. For m=2q+e, e in {0,1}, T>=max(1,q), the maximum coverable long side is T^2-q^2+W_m, with W_1=0 and W_m=floor((q^2-e)/2) except W_4=1,W_5=0,W_7=3,W_8=7,W_11=10. Thus b=ceil(sqrt(N+q^2-W_m)) whenever 2N>(q-1)^2. In particular b/sqrt N->sqrt(1+a^2/8) for m/sqrt N->a in [0,2sqrt2]. Compression of columns eliminates the large squares exactly; a balanced opposite-order pairing realizes the sharp small-square capacity. The [exact finite base checker](sims/thin-fence-exact-agent31.py) verifies 126 base cases and five exceptional capacities. The proof for q>=64 is analytic. This improves the 2018 order-only thin-fence result; larger aspect-ratio transition remains open. Review and priority pending; no extra original count.
