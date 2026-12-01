@@ -1,0 +1,23 @@
+name: Rank-six exact shifted profile probes (Agent 15)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        t: [125, 150, 200, 300, 400, 600, 900, 1201]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python problems/kneser-gonality/sims/exact-profiles-agent15.py --probe ${{ matrix.t }} ${{ matrix.t }}
