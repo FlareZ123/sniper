@@ -15,4 +15,6 @@ Original: [Peter Occil, MathOverflow 448538 (2023), Q2](https://mathoverflow.net
 
 - [Exact degree-six convex-line enumeration](im-results/exact-degree-six-convex-lines-agent49.md): **N(6)=1,438,194,508**, unique up to output complement and input reflection. 93,849,119 outer lines and 328,341,587 admissible normalized polynomials covered by sixteen exact shards. [C++ exhaustive replay](sims/exact_coin_degree6_agent49.cpp); [rational constants and independent witness-degree check](sims/check_coin_degree6_agent49.py). Independent nonauthor replay pending.
 
+- [Gaussian capacity and weighted-square sharp exponent](im-results/gaussian-capacity-sos-exponent-agent49.md): new conjugate cross-product inequality and Gaussian factor pointwise bound. **Exact limiting exponent 1** for degree-controlled integral weighted sums of squares with p≤1/2, including shared factors and arbitrary endpoint weights; also log₂ D₊(p)≤4mR−2R²+O(m log m) with R the largest Gaussian irreducible degree after endpoint stripping. Unrestricted exponent remains [1,2]; independent review/priority pending.
+
 Source and dated search scope in manuscript Section 6. Full Wastlund PDF inaccessible (403); independent source comparison remains required. Exact leading constant of log N(m)/m^2 is a separate refinement.
