@@ -6,6 +6,8 @@ Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582c
 
 - Second candidate theorem: additive factor two for packing numbers <=3 at girth >=8, arbitrary graphs. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-three-girth-eight-agent46.md. Maximizing triple-blocker count and the length-five incompatibility rule resolve the mixed cases. Remaining girth-eight counterexample requires rho_X>=4. No original count change. Next: use excluded-minor structure and pure-S target expansion.
 
+- Third substantive checkpoint: hereditary girth-eight additive theorem, sharp residual disjoint-O pentagon and suppressed-square alternatives, pure-S Hall expansion reduction with additive caveat. 98-vertex cubical mesh exact obstruction to any <=3 packed-target local reduction; 98+4561+134228 independent sets, 1032 candidate triples all cost >=7; four-set cover 8. Native Lean 4.36.0-rc2 cross-check succeeded. Manuscript problems/k5-minor-free-domination-packing/im-results/girth-eight-residual-and-mesh-obstruction-agent46.md. #1098 bounded completion (new partial extensions and exact obstruction); no full unrestricted answer or count change.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 17
