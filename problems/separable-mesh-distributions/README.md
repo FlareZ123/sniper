@@ -28,4 +28,6 @@
 
 **Limiting PGF algebraicity (Critic, analytic companion candidate):** [Exact bounded-mean dichotomy](im-results/limiting-pgf-algebraicity-critic.md): limiting PGF algebraic iff d≤1 (nonalgebraic even over C(t) for d≥2), all individual atom probabilities algebraic, mixed moments in Q(√2), Stieltjes determinacy for d≤2, and a joint-PGF extension. 164,784 algebraic / 122,626 nonalgebraic bounded-mean length-three patterns. Conditional on the pinned upstream candidates; no extra original count.
 
+**Kernel-checked core:** [Formal verification](im-results/formal-verification-agent14.md) and [Lean source](sims/MeshDecomposition.lean) prove the exact geometric recurrence, recursive evaluator for every valid signed tree, linear upper bound over arbitrary permutation plots, quadratic block witnesses, and exact 396/116 shading census. Checked with supplied Lean 4.36.0-rc2, only standard axioms, no sorry. Formal scope excludes GF analyticity and the separate symbolic/analytic theorems.
+
 Independent review, scope interpretation (the original authors may prefer simpler forms), diagram-label crosswalk and external priority remain open. No verified-count increment. Source access date 1 December 2026; scoped searches found the source itself and related 2024 statistics work, but not a subsequent full solution.
