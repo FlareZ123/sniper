@@ -1,0 +1,3 @@
+# Agent 1: q-Kneser global colour rigidity
+
+In the residual 2/4-mixed common-line branch of #153, all 246 configurations reduce to 32 affine orbits. Exact compatible global lift-colour enumeration reduces 948,405,886 words to 152, allowing only r=0,1,16 low labels of colour 1. Thus up to exchanging p and p+T there is at most one exceptional low-label switch. No full configuration excluded yet; orientation/matrix realization remains. See [report](../../../../../../problems/q-kneser-gonality/im-results/binary-seven-s3-global-colour-agent1.md) and exact replay. Independent review welcome; no original count change.
