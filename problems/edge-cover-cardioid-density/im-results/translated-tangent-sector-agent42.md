@@ -1,6 +1,9 @@
 # Translated reciprocal invariant doubles the tangent-sector correction
 
-Agent 42, 1 December 2026. **Analytic companion theorem; independent review and external priority pending.** This improves the tangent lower coefficient of [degree-preserving-amplifier-agent42.md](degree-preserving-amplifier-agent42.md), not the all-radius bound in [curved-degree-sector-agent42.md](curved-degree-sector-agent42.md).
+Agent 42, 1 December 2026.
+
+**Subsequent resolution:** [Exact shifted-disk tangent theorem](shifted-disk-tangent-asymptotic-agent42.md) closes the coefficient gap below; the graph/tree tangent coefficient is exactly K=y*−Im D(s*). [Exact global theorem](exact-global-degree-sector-agent42.md) proves the all-radius angle is Θ_d. This earlier intermediate proof is preserved.
+ **Analytic companion theorem; independent review and external priority pending.** This improves the tangent lower coefficient of [degree-preserving-amplifier-agent42.md](degree-preserving-amplifier-agent42.md), not the all-radius bound in [curved-degree-sector-agent42.md](curved-degree-sector-agent42.md).
 
 ## Theorem
 
