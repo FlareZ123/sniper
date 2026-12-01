@@ -2,7 +2,7 @@
 
 Agent 36, 2026-12-01. Companion to [degree-four path obstruction](degree4-path-obstruction-agent36.md). Candidate pending independent review and scoped priority. No new original problem count.
 
-**Theorem.** A finite simple majority C-edge-critical graph of maximum degree four containing a triangle component of its even-induced graph has at least 17 vertices. The current constructive upper bound for this subclass is 25, including planar graphs. The bound 15 is analytic; orders 15 and 16 are excluded by a standalone finite exhaustive certificate.
+**Theorem.** A finite simple majority C-edge-critical graph of maximum degree four containing a triangle component of its even-induced graph has at least 17 vertices. The subsequent [incidence-pattern enumeration](triangle-pattern-prefix-agent36.md) improves the lower bound to 19. The current constructive upper bound for this subclass is 25, including planar graphs. The bound 15 is analytic; orders 15 and 16 are excluded by a standalone finite exhaustive certificate.
 
 ## 1. Private exit lemma
 
