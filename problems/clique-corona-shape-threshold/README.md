@@ -11,6 +11,10 @@ For a finite simple base H of order n, attach a private K_p to each vertex, form
 
 [Exact checker](sims/verify-threshold-agent31.py) uses integer recurrence for the large witness and 1252 nonempty graph-atlas graphs for 36,115 interior coefficient and 6,260 unimodality checks.
 
+## Unequal attached cliques
+
+The [private-exchange companion](im-results/heterogeneous-exchange-agent31.md) extends sharp-order thresholds to arbitrary private sizes p_v>=p>=3, without an upper bound on the sizes. It proves log-concavity for n<=2p²−2p−3, unimodality for n<=p³−2p−2, and asymptotically for n<=(4−eps)p² and n<=(2−eps)p³ respectively. The homogeneous counterexamples give matching orders. These constants are not claimed sharp. It credits the externally solved W_2 quasi-regularizability conjecture (Pereyra, arXiv:2605.14076, May 2026).
+
 ## Source and priority
 
 [Hoang–Levit–Mandrescu–Pham 2026](https://doi.org/10.1016/j.disc.2026.115109), [preprint](https://arxiv.org/abs/2409.00827), Problem 4.1 asks for conditions on W_p graphs that ensure unimodality or log-concavity. Clique coronas belong to W_p, so the results address this subclass. The published paper reports previous sufficient unimodality (p+1)(p+2)>=n+1; the new bound is cubic in p rather than quadratic. The join-of-isolates-and-cliques architecture is prior (Baker July 2026 and [McBee, arXiv:2611.01250](https://arxiv.org/abs/2611.01250), publicly released November 2026). The new candidate concerns the growing-p thresholds, not the p=1 construction or the broad original question. Scoped search 2026-12-01 did not retrieve a matching threshold theorem; full-text priority and independent review remain pending. No verified-count increment.
