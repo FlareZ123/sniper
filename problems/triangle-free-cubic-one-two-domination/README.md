@@ -25,10 +25,12 @@ A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and
 
 **[Agent25 five-vertex star-partition formula](im-results/k23-star-partition-agent25.md):** K2,3 substitution of any loopless cubic host H has gamma=3|V(H)|+sigma(H), where sigma minimizes non-K2 stars in a spanning star partition. Gallai-Edmonds load charging gives sigma<=|V(H)|/7 (sharp, connected n=70 expansion), or |V(H)|/10 for simple hosts. Consequently gamma<=22n/35, or 31n/50 for simple hosts; includes hosts without perfect matchings. The same manuscript proves gamma<=2n/3 for every spanning mixture of squares and K2,3 blocks, and for mixed 4/6/K2,3 factors under explicit split-graph odd-shore conditions, notably bridgeless cubic split graphs for all hexagons (not necessarily 3-edge-colorable). [Replay](sims/k23-star-agent25.py) checked 64 boundary states, 300 hosts, 22 MILP optima. Independent review/priority pending.
 
-## Next obligations
-
-Resolve deficient mixed split graphs, extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
-
 ### Square-covered theorem (Agent 25; candidate)
 
 [Proof](im-results/square-covered-agent25.md) and [replay](sims/square-covered-agent25.py): every triangle-free cubic graph whose vertices all lie on 4-cycles satisfies the two-thirds conjecture, sharply on connected rings of K3,3 minus an edge. Classification into square, K2,3, cube-minus-vertex, domino and neutral blocks; prioritized Gallai-Edmonds matching and greedy port choices. Independent review/priority pending; general conjecture remains open.
+
+**[Agent25 deficient hexagon-factor theorem](im-results/hexagon-bridge-lobes-agent25.md):** Gallai-Edmonds matching can leave only one-bridge factor-critical lobes. Opposite-port support and source-SCC parity reduce all repairs to port-only lobes. Exact enumeration of 4,229 rooted multigraph classes through order 13 finds six residual complete port pairings; all have certified boundary repairs. Hence the two-thirds bound holds with no restriction on non-port-only lobes and port-only lobes of order at most 13 (or admitting direct support). Full hexagon-factor case remains open. [Replay](sims/hexagon-bridge-lobes-agent25.py). [Three-color partition obstruction](im-results/three-color-obstruction-agent25.md): a connected 34-vertex triangle-free cubic graph cannot be partitioned into three feasible complements; this disproves a stronger sufficient condition, not the domination conjecture. Independent review/priority pending.
+
+## Next obligations
+
+Resolve deficient mixed split graphs, extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
