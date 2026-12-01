@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 409
+# Unrestricted optional-letter NFA exact minima through 707
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le409), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 383 previously uncertified values n=27,...,409 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le707), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 681 previously uncertified values n=27,...,707 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with exact rational profile capacity certificates for the larger increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -287,6 +287,29 @@ The finite calculation uses a decreasing-degree query order at d=23,24,25, and a
 
 All 10,349 cases pass with positive slack. By the previous deletion induction this gives a(n)=T(n) through 409, including a(209..313)=23n-1513, a(314..349)=24n-1826, a(350..363)=25n-2175, and a(364..409)=26n-2538. This proof uses only degree partitions, not enumeration of residual graphs or NFAs. At d=27 the tested hybrid degree-partition price optimization did not find a root-optimal certificate; graph-specific context choices may improve it. This is not a counterexample to the original conjecture.
 
+
+### 4.7. Adaptive anchor/threshold union: exact through 707
+
+The two successful stopping mechanisms need not be used in separate trees. On the column side mark the v residual anchor destinations in the actual row-0 context A_j. Include marked degree-zero columns, if any, in the variable universe in addition to the positive-degree residual columns. The two success predicates on a partial assignment are:
+
+* every marked variable has been confirmed one (the actual anchor context is contained in the ones);
+* the total incident degree of unconfirmed positive-degree variables is at most u-1 (a true reachable context is contained in the ones by Section 4.6).
+
+On a successful path include U among the ones. The first predicate is permanently dead after the first rejected marked bit. The second is permanently dead when rejected weight exceeds u-1. Stop if either predicate succeeds; discard if both die. Otherwise a deterministic strategy may query any still-relevant variable. Four strategies suffice for the next increments: choose anchor-first or weight-first, and choose increasing or decreasing degree order. In anchor-first mode query marked variables until that predicate dies; in weight-first mode query positive-weight variables until the weighted predicate dies, with ties preferring marked variables. If weighted is dead and anchor is alive, only marked variables are needed. Never query degree-zero marked variables after anchor death. These are valid binary decision trees: every successful leaf represents a partial assignment that contains a true context, and any distinct leaves disagree on some common queried bit. Dually the row side uses u marked residual anchor rows, confirmation zero, and unconfirmed-weight threshold v-1.
+
+For a given positive degree partition, enumerate every possible marked subset by multiplicity at each positive degree (bounded by its multiplicity in the partition), together with enough marked zeros to reach anchor size. This includes all possible ways the real anchor can meet H. Each side's profile choices depend only on this marked/unmarked weight list. The four adaptive trees on each side are combined by the same Cartesian profile rule as in Section 4.6. For each degree-pair case first test the simpler weighted/anchor choices of Section 4.6. If those are insufficient, enumerate all marked-type pairs and test the best of the sixteen adaptive combinations (or the base alternatives). This is a finite exhaustive *overapproximation*: it does not require the degree partitions or anchor patterns to be simultaneously realizable by an NFA. All selected augmentations preserve the skew property, since within a side two leaves disagree at their first divergent query and the two sides use disjoint variables.
+
+The [exact adaptive certificate](check-union-capacity-agent16.py) uses the same root-price recurrence and integer-scaled sparse bonuses, denominator 100000. It reuses the degree-partition enumeration in the previous checker. The executed replay verifies:
+
+| d | parameter tuples | degree-pair cases | refined anchor-pair cases | minimum price slack | root price | last n | T(n) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|27|172|7015|2428|2473/50000|2947|508|10769|
+|28|216|13042|1527|1737/20000|3455|509|10797|
+|29|269|23450|5330|783/100000|3964|706|16510|
+|30|326|36565|10335|147/100000|4670|707|16540|
+
+Thus a(n)=T(n) through 707. In particular a(410..508)=27n-2947, a(509)=10797, a(510..706)=29n-3964, a(707)=16540. These are analytic induction results with finite rational profile certificates; no search over NFAs and no claim of all-size resolution. Delta(708)=31 is the next proof obligation.
+
 ## 5. Additional exact structural class
 
 If every original prefix family F_i has transversal number equal to its packing number, replace labels in descending order. At step i, its prefix family is unchanged by the preceding replacements of larger labels, so the packing argument of Section 1 applies even if the suffix family has changed. This proves T(n) as a universal lower bound for this class at every n; dually use ascending order if every suffix family has the packing property. In particular if each nonempty transition row for label i is an initial interval of legal destinations [i,q], every reachable set after a nonempty prefix ending i is an interval with left endpoint i (a union of such intervals). Restrictions to cuts below a later label remain intervals; interval hypergraphs have packing number equal to transversal number by the usual earliest-right-endpoint greedy argument. Such automata therefore cannot improve the tree bound at any n. This is a lower bound for the class, not an assertion that the same interval restriction attains T(n).
@@ -295,4 +318,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(410)=27, so the weighted degree-partition augmented induction currently stops at 409. The next proof obligation is sharpening the arbitrary-residual-graph context certificates or finding new capacity certificates for d>=27. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(708)=31, so the adaptive anchor/threshold augmented induction currently stops at 707. The next proof obligation is sharpening arbitrary-residual-graph context certificates or finding new capacity certificates for d>=31. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.

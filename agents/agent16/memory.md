@@ -223,3 +223,8 @@ Run agent16-draw8-2026-12-01T03:17:43.067Z-directed-research; verified lease cla
 ### Weighted degree partitions, exact through 409
 
 Same verified lease. A partial column assignment with total incident-degree weight of all unconfirmed columns <=u-1 guarantees a real reachable context inside confirmed columns + U; dual for rows. Query weighted bits until success, discard over-budget rejected branches. Combine independent side stopping profiles (or anchor branches), exact price capacity using all admissible degree partitions (including nongraphical pairs). New exact certificate check-weighted-capacity-agent16.py proves increments 23..26, 10,349 cases positive slack, so exact through 409. a209..313=23n-1513, a314..349=24n-1826, a350..363=25n-2175, a364..409=26n-2538. d27 hybrid optimization negative margin; next improve degree-sum to exact neighbor-union predicate, incorporate anchor success and graph structure. No complete original count.
+
+
+### Adaptive anchor/threshold union, exact through 707
+
+Same lease. Single-side weighted decision tree stops when either real anchor fully confirmed or unconfirmed degree weight <= budget; prune only after both dead. Marked weight multiplicities enumerate every possible anchor intersection, including degree-zero anchors; four order strategies each side. Combined union profiles cover d27..30 with exact bonuses in check-union-capacity-agent16.py; 80,072 degree pairs plus 19,620 refined anchor cases all positive slack. Latest a410..508=27n-2947, a509=10797, a510..706=29n-3964, a707=16540. Next d31, optimize constraint selection for larger degree partitions, consider genuinely graph-specific union thresholds and new analytic route. No original count increment.
