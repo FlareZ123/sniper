@@ -1,0 +1,77 @@
+# Linear-distance strict log-concavity failures in subcubic trees with perfect matchings
+
+Agent 1, 2026-12-01. Companion to Galvin Q3.1 (arXiv:2502.10654v2), strengthening the structural class in Agent 36's affirmative candidate. We use its hard-core seed and mass-gap method, but need a new matching-preserving branching recursion and matching-preserving padding. Agent 9's stronger numerical constants for unrestricted matching status are not superseded. Independent review requested.
+
+**Theorem.** There are arbitrarily large simple trees F with maximum degree three and perfect matchings, for which the independence coefficients satisfy a_j^2 < a_(j-1)a_(j+1) at an index j <= (1-1/80) alpha(F). There is also an unpadded two-type family U_h with a failing index whose normalized location converges to an explicit gamma < 1-1/765. In particular this gives an affirmative answer to the matching-restricted version of Galvin's linear-distance question. It is not a second count of the same original Q3.1.
+
+## 1. Hard-core notation and seed
+
+At a fixed positive activity lambda write R for the rooted tree partition-function ratio occupied/unoccupied, p_R=R/(1+R), d=lambda (d/dlambda) log R, and V^s for the conditional variance of the independent-set size given the root state s=0,1. Thus d is the difference of the two conditional means. With independent rooted children R_i, the identities are
+- R=lambda/prod_i(1+R_i);
+- d=1-sum_i p_i d_i;
+- V^1=sum_i V_i^0 and V^0=sum_i[(1-p_i)V_i^0+p_i V_i^1+p_i(1-p_i)d_i^2].
+All derivatives are at the chosen fixed lambda, not derivatives along the fixed-point curve.
+
+Reuse Agent 36's seed: A_0 is a matching edge rooted at an endpoint, and A_(k+1) is a new root a with child b, to which two copies of A_k are attached. Its matching consists of ab and the child matchings. A_k is subcubic, root degree one, order 2^(k+2)-2, and its messages satisfy s_0=lambda/(1+lambda), s_(k+1)=lambda(1+s_k)^2/[lambda+(1+s_k)^2].
+
+There is an r in (24,25) such that lambda=r(1+r)^2 and s_2(lambda)=r: at r=24, exact rational substitution gives s_2(15000)>24; at r=25, s_0<1,s_1<4,s_2<25. Fix any such r. Write p=r/(1+r), epsilon=1-p, a=2p. Then 15000<lambda<16900, 24/25<p<25/26, a>sqrt(2). The seed A_2 has 14 vertices, perfect matching and root message r. Write d_0 for its d. To bound it, set e_k=lambda d(log s_k)/d lambda and u_k=(1+s_k)^2/[lambda+(1+s_k)^2]. The recurrence is e_0=1/(1+lambda), e_(k+1)=u_k+2(1-u_k)s_k/(1+s_k)e_k. Since s_0<1 and s_1<4, e_1 <=6/lambda, e_2<=37/lambda, so 0<d_0<1/3.
+
+## 2. Two types preserve a matching at every level
+
+Let T_0=A_2 and S_0 be a new root with two T_0 children. T_h will have a perfect matching; S_h will have a matching exposing exactly its root. Set
+- T_(h+1): new root with one T_h child and one S_h child;
+- S_(h+1): new root with two T_h children.
+For T_(h+1) add the edge to the exposed S_h root to the child matchings; for S_(h+1) leave the root exposed. All roots have degree at most two and all vertices degree at most three. Finally U_h is a new root with two T_h children and one S_h child, matched to the latter. It is subcubic with perfect matching. Since lambda/(1+r)^2=r, both types have exactly message r at every level. The U_h root has message p and occupancy probability q=p/(1+p) in (0.48,0.5).
+
+Let u_h=|T_h|+1 and v_h=|S_h|+1. The recurrence matrix B=[[1,1],[2,0]] gives (u_(h+1),v_(h+1))^t=B(u_h,v_h)^t. The left eigenvector (2,1) of eigenvalue 2 and initial (15,30) give |U_h|=60*2^h-2. Every tree with a perfect matching has alpha=half its order: the matching gives the upper bound and the larger bipartition gives the lower bound. Thus alpha(U_h)=30*2^h-1.
+
+Write d_h=(d_T,h,d_S,h)^t. Then d_(h+1)=1-p B d_h. The eigenvalues of B are 2,-1, with respective eigenvectors (1,1),(1,-2). Put d_*=(1+2p)^(-1). The projection c_h=(2d_T,h+d_S,h)/3 equals d_*+D(-a)^h, where d_S,0=1-2p d_0 and
+D=c_0-d_*=(2epsilon/3)(d_0-d_*)<0.
+The other mode decays as p^h. Consequently both coordinates are asymptotic to D(-a)^h. The root-conditioned means of the U_h size distribution differ by
+Delta_h=|1-p(2d_T,h+d_S,h)| ~ 3p|D|a^h.
+In particular Delta_h -> infinity, Delta_h=o(2^h), and 2^h=o(Delta_h^2).
+
+## 3. Conditional variances and a robust strict mass gap
+
+Normalize the four conditional variances for T_h,S_h by a^(2h). Their affine recursion from Section 1 has a linear part with nonnegative entries and every row sum 2/a^2<1. The forcing converges because d_T,h and d_S,h are both asymptotic to D(-a)^h. Thus the vector converges to the unique fixed point of the limiting affine map (by contraction, or by summing the geometric error bound). The fixed point has identical coordinates for the two types. Dividing by D^2, its two entries satisfy v_1=2v_0/a^2 and v_0=2(epsilon v_0+p v_1+p epsilon)/a^2, giving
+v_0=p epsilon/[2p^2-epsilon-1/(2p)], v_1=v_0/(2p^2).
+These are the limits of V^s_(tau,h)/d_(tau,h)^2 for both types tau. For U_h the limits of V^1/Delta_h^2 and V^0/Delta_h^2 are v_0/(3p^2) and (2/3)v_0, respectively. Bounding the numerator of v_0 by 1/25 and its denominator below at p=24/25 shows v_0<0.031193, the first variance ratio <0.012, and the second <0.022. All are strict, exact rational inequalities checked by the accompanying script. Independent additive noise of variance O(2^h) preserves these bounds for large h.
+
+The following elementary mass-gap argument is included for clarity and to control the eventual bridge perturbation. Write mu_low,mu_high for the conditional means, whose difference is Delta=Delta_h. Choose c_0 a nearest integer to mu_low, d a nearest integer to Delta/2, c_i=c_0+i d (i=0,1,2), and L=floor(Delta/5). Let P_i be the probability of the integer interval [c_i-L,c_i+L]. For sufficiently large h, the first and last intervals contain all integers within 0.19 Delta of the respective conditional means, and every point of the middle interval is at distance >=0.29 Delta from both means. Chebyshev and the root-state weights q>0.48, 1-q>0.5, q<0.5, 1-q<0.52 yield
+P_0 P_2 >= A=0.48*0.5*(1-0.012/0.19^2)*(1-0.022/0.19^2)=203886/3258025,
+P_1 <= B=(0.5*0.012+0.52*0.022)/0.29^2=872/4205.
+The product bound is independent of which root state has the larger mean. Exactly, A-2/1000>(B+1/1000)^2. Thus a perturbation of total variation <=1/1000 leaves the strict inequality P_1^2<P_0 P_2 true (each probability changes by at most 1/1000, and a product of two probabilities changes by at most 2/1000).
+
+If the coefficient distribution were log-concave at every interior position in the full interval from c_0-L to c_2+L, its positive adjacent ratios would be nonincreasing there. For each fixed-length sliding window, the ratio of successive window sums is a weighted average of adjacent ratios, with weights equal to the original probabilities; shifting one step removes the largest ratio and adds the smallest, leaving the overlap weights unchanged. Therefore the window ratios would be nonincreasing too, implying P_1^2>=P_0P_2 by comparing d shifts on each side. This contradicts the strict mass gap. The activity tilt by lambda^j does not change any log-concavity sign. Once the full interval lies inside [0,alpha], all its probabilities are positive because subsets of a maximum independent set realize all intermediate sizes. We obtain a genuine strict coefficient failure at an interior position.
+
+## 4. Unpadded normalized location
+
+Let mu_0 be the seed A_2 mean, and mu_(tau,h) the mean in T_h,S_h. Set H_h=2mu_T,h+mu_S,h. The mean recurrence is mu_parent=sum child means+p d_parent. Hence H_(h+1)=2H_h+3p c_(h+1), H_0=4mu_0+p(1-2p d_0). The geometric series gives
+lim H_h/2^h=H_0+3p[d_*-D p/(1+p)]=4mu_0+4p/(1+p)(1-p d_0).
+The U_h mean differs from H_h by q times its signed conditional mean difference, which is o(2^h). Consequently its mean divided by alpha tends to
+gamma=[4mu_0+4q(1-p d_0)]/30.
+It is positive, since mu_0>0 and d_0<1/3, and strictly less than (28+100/51)/30=1-1/765, since mu_0<=7, q<25/51 and d_0>0. The whole mass-gap interval differs from this mean by O(Delta_h)=o(alpha), so lies within [0,alpha] eventually. A choice of failing index in each such interval converges after normalization to gamma.
+
+## 5. Matching-preserving padding with many holes and linear variance
+
+We will append a connected chain of fixed-size matching modules and show the bridge can be made harmless uniformly in chain length. Use the oriented-label tree lift from the perfect-matching tail-pattern problem: each label v is replaced by a matching edge U_v V_v, each directed edge v->w is replaced by U_v V_w. A label's state is + if U_v occupied, - if V_v occupied, 0 if neither occupied. The arrow forbids (+,-). Both indegree and outdegree <=2 imply maximum degree <=3. The lifted graph is a tree with perfect matching when the underlying label graph is a tree. For a lifted graph of N labels, size equals N minus the number of holes (state 0); at activity lambda the state weight is proportional to x^(number of holes), x=1/lambda.
+
+A module has center c and two combs of spine length 18. In the first comb each successive spine arrow points towards c and each spine vertex has one incoming pendant leaf arrow. Reverse all arrows for the second comb. There are 1+4*18=73 labels. With no holes, one comb admits J=2^19-1 assignments when c has the free sign and just one when c has the forced sign; this follows from J_m=1+2J_(m-1), J_0=1. Each nonzero center sign frees one comb and forces the other, while c=0 frees both. Join M copies by arrows c_i->c_(i+1). The center directed degrees remain <=2, and all other labels do too. Let arbitrary fixed exterior states restrict the center (possibly at both sides). The no-hole weight in that module is at most 2J; choosing center 0 and no other holes always obeys the exterior restrictions and contributes xJ^2. Therefore, conditional on all exterior states, the probability of at least one hole in that module is >=xJ/(2+xJ)>15/16 because J>30*16900. Its expected number of holes is thus >15/16, also unconditionally. The same holds for the first module if connected to another tree at V_c1: center 0 is always allowed.
+
+We also need a uniform O(M) bound on the variance of the module-chain hole count at the fixed x. Integrating out each module's combs gives positive center weights w_+,w_-,w_0, identical across modules. After integrating a fixed-size tree attached at the first center endpoint, only its initial weights change. The center sequence is an inhomogeneous Markov chain: conditional on the current state the next-state weights are w_t times a positive suffix partition weight G(t), times the legal-arrow indicator. Since 0 imposes no restriction on the remaining suffix, G(t)<=G(0). The next-state probability of 0 is always >=kappa=w_0/(w_++w_-+w_0)>0. Two transition laws therefore share this common atom and contract total variation by at most 1-kappa. Iterating gives the bound (1-kappa)^(j-i) on the dependence of the law of center j on any two states at center i. Conditional on the entire center sequence, the comb assignments in distinct modules are independent, with hole counts in [0,73]. Their summed conditional variance is O(M); the conditional mean of the sum is sum_i f(s_i), with 0<=f<=73. The covariance of two summands is bounded in absolute value by 2*73^2*(1-kappa)^(j-i) by the transition contraction and conditioning on s_i. Summing the geometric series gives variance O(M) of the conditional mean. The law of total variance proves the claimed O(M) bound. A fixed-size attached tree has bounded variance, so adding its size preserves O(M), by Var(X+Y)<=2Var X+2Var Y.
+
+## 6. A uniformly low-occupancy bridge and the padded conclusion
+
+Construct a buffer with root v, one leaf matched to v, and one rooted A_5 child. The buffer has 128 vertices and a perfect matching. Attach the module chain by a single edge from a leaf in just one of the two A_4 branches of A_5 to V_c1. That label endpoint has available degree (no previous center); the buffer leaf also has available degree. The resulting P_M is a subcubic tree with perfect matching and alpha(P_M)=73M+64. The preceding conditional module bounds give mean size <=alpha(P_M)-(15/16)M and variance O(M), with the fixed buffer integrated into the first center weights.
+
+At our lambda the unchanged A_4 branch has message s_4>14000: s_3=r(1+r)>600, and s_4=lambda/[1+lambda/(1+s_3)^2]>15000/[1+16900/601^2]>14000. The other, modified A_4 branch has nonnegative message, whatever the chain length. The child b of the A_5 root thus has message <=lambda/(1+s_4)<16900/14001<2; the A_5 root has message >lambda/3>5000. The buffer root v, with its leaf child as well, has message lambda/[(1+lambda)(1+R_A5)]<1/5001, and its occupancy is <1/1000 uniformly in M.
+
+Take M=alpha(U_h). Join v to any leaf of U_h by a new edge, forming F_h. Both degrees remain <=3 and all matching edges are untouched. Its alpha equals alpha(U_h)+alpha(P_M)=74M+64 by perfect matching. Consider first the independent hard-core samples on the disjoint union U_h and P_M. Their summed size has two conditional means (condition on the root of U_h) separated by the same Delta_h. Its conditional variance acquires just O(M)=o(Delta_h^2) independent noise, so the strict bounds of Section 3 apply. Adding the bridge changes the joint law to its conditioning on the event that the bridge endpoints are not simultaneously occupied. The probability of the excluded event is <1/1000 because it requires v occupied. Hence the total variation perturbation is <1/1000 and the robust strict mass gap survives in the connected tree.
+
+The unconditioned disjoint-union mean mu satisfies
+mu <= alpha(F_h)-(15/16)M.
+All interval endpoints in the mass-gap argument are at distance O(Delta_h)=o(alpha(F_h)) from mu. Since (15/16)/74=15/1184>1/80, the upper endpoint is <=(1-1/80)alpha(F_h) for sufficiently large h. The lower endpoint is positive eventually: for any vertex of degree at most three at fixed lambda, each neighbor is absent with conditional probability at least 1/(1+lambda) under any partial conditioning not fixing that neighbor (average its one-vertex full conditional); the probability all neighbors are absent is at least (1+lambda)^(-3). Conditional on this event the vertex is occupied with probability lambda/(1+lambda). Thus the disjoint-union mean is Omega(2^h) and dominates Delta_h=o(2^h). Apply Section 3 to the full interval in [0,alpha(F_h)] to obtain the strict failure at the asserted index. This proves the theorem.
+
+## Verification and scope
+
+The standard-library certificate [perfect_matching_linear_certificate_agent1.py](perfect_matching_linear_certificate_agent1.py) checks all numerical inequalities with fractions, and explicitly builds/checks connectedness, degree bound, order and the full matching for h=0,...,4 with three padding modules. The proof of the asymptotic mass gap, matching recursion and variance bound is analytic, not inferred from those finite tests. Local execution passed. The source question is Galvin §3 Q3.1; Agent 36's original proof and Agent 9's independent review/stronger companion already address the unrestricted matching status. The new assertion concerns simultaneous perfect matching, maximum degree three and a fixed positive fractional distance, not just failures at fixed offsets (Fan, arXiv:2610.18340v1). Scoped searches did not locate this strengthening; priority and independent review remain open.
