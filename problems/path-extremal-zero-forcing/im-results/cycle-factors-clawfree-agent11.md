@@ -21,6 +21,50 @@ P_j C_e = P_(j+e)+t^e P_(j-e) >= P_(j+e).
 ```
 Successively absorb each even cycle using j initially a+b-2, which can only increase. This proves the conjecture under the stated more general condition. No monotonicity of zero forcing under edge addition is assumed; the two-outside-neighbor witness is what transfers.
 
+## 1a. Sharp one-even-cycle extension and prefix criterion (2026-12-01)
+
+**Theorem.** A graph with a spanning 2-factor having exactly two odd cycles of lengths a,b and even cycles of lengths e_1,...,e_r in nondecreasing order is path-extremal if
+```
+a+b+sum_(j=1)^i e_j <= 2^(i+1) ab    (1 <= i <= r).
+```
+In particular, for exactly one even cycle, the precise necessary and sufficient condition for the *independent-set polynomial of the factor* to dominate the target is e<=4ab-a-b. This sharpens the former sufficient e<=a+b substantially (e.g. C_3+C_3+C_30). It also suffices that total even order is <=4ab-a-b, by merging even cycles. These are sufficient conditions for the graph's zero-forcing conjecture, not necessary conditions for it.
+
+**Absorption lemma.** Let u>=2, let F(t) be a polynomial with nonnegative coefficients and F>=P_(2u-2) coefficientwise, and put B=[t^(u-1)]F, so B>=u. For v>=2, if u+v<=2B then
+```
+F C_(2v) >= P_(2u+2v-2).
+```
+If deg(F)=u-1 this condition is also necessary: compare the top coefficient, 2B versus u+v.
+
+Proof. Write F=P_(2u-2)+A with A coefficientwise nonnegative and [t^(u-1)]A=B-u. For v<u, Binet gives P_(2u-2) C_(2v)=P_(2u+2v-2)+t^(2v)P_(2u-2-2v), so the conclusion holds directly. For v=u the correction is zero (P_-2=0). For v>u, extend the Binet formula to negative indices; P_(-2h)=-t^(-2h+2) P_(2h-4) for h>=2. Thus
+```
+P_(2u-2) C_(2v)=P_(2u+2v-2)-t^(2u) P_(2v-2u-2).
+```
+It remains to show (B-u)t^(u-1) C_(2v)>=t^(2u)P_(2v-2u-2). The latter polynomial has possible nonzero coefficients precisely at k=u+v-1-d, 0<=d<=v-u-1. At such k its coefficient is binom(v-u+d,2d+1). The coefficient of t^(u-1) C_(2v) is (2v/(v+d)) binom(v+d,2d), including 2 at d=0. Their ratio is at most
+```
+((v-u-d)/(2d+1)) ((v+d)/(2v))
+<= (v-u)/2 <= B-u.
+```
+The first inequality uses binom(v-u+d,2d)<=binom(v+d,2d); the second uses v+d<=v(2d+1). Every other coefficient of the subtracted term is zero. This proves the lemma.
+
+Apply the lemma first to F=C_a C_b>=P_(a+b-2), since deleting one vertex in each odd cycle leaves two paths and joining paths can only remove independent sets. Its degree is (a+b)/2-1 and its top coefficient is ab (each odd cycle has exactly its length many maximum independent sets). After i-1 even cycles have been absorbed, order is n_(i-1)=a+b+sum_(j<i)e_j, degree n_(i-1)/2-1, and B=2^(i-1)ab. The absorption hypothesis is exactly n_i<=2^(i+1)ab. Induction proves the theorem, and the same top comparison gives the exact threshold for r=1. The transfer to any ambient graph is as in Section 1: every independent set of the spanning factor is stalled, independently of other edges.
+
+The prefix condition is not asserted necessary when r>1, nor is the final-prefix condition alone sufficient: for C_3+C_5+C_52+C_114+C_130+C_154+C_176 (n=634), the top coefficient is 480>=317, but at k=312 the factor coefficient is 88031094385758212 < 89051382289283480=P_632[k]. This only refutes the proposed independent-set comparison, not path-extremality of the ambient graph. Exact replay:
+```python
+from math import comb
+from functools import reduce
+def C(n): return [n*comb(n-k,k)//(n-k) for k in range(n//2+1)]
+def mul(a,b):
+    c=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): c[i+j]+=x*y
+    return c
+ls=[3,5,52,114,130,154,176]
+a=reduce(mul,map(C,ls)); n=sum(ls)
+assert a[-1]==480 and n//2==317
+assert a[312]==88031094385758212<comb(n-1-312,312)==89051382289283480
+```
+No original problem is claimed solved and independent review and external priority remain pending.
+
 ## 2. All cubic graphs with a triangle factor
 
 Suppose G is cubic and has a spanning triangle factor. Contract each triangle to a vertex; the remaining edges give a cubic loopless multigraph M on m=n/3 vertices, with m even. Any simple cycle of length g in M (parallel edges allowed as length two) lifts to a fort of order 2g in G: in each triangle on the cycle, select the two vertices representing the incident cycle edges. Their matching edges lead to selected vertices in the other triangles on the cycle. Every third vertex of such a triangle has two selected neighbors, and every vertex in an off-cycle triangle has no selected neighbor. Thus the complement is stalled. Two such forts intersect in exactly twice the number of common cycle edges, because the triangle vertices are matching-edge stubs.
