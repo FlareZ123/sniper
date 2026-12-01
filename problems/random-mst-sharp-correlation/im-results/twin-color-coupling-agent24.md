@@ -110,7 +110,11 @@ The first two terms of each line are exactly the uniform-spanning-tree wedge cou
 
 Substituting the displayed W expressions and p=l/(mn) gives (2) exactly. For adjacent ua,ub choose a distinct twin row v. The two edges ua,vb are disjoint, so (5) gives P(ua,ub)<=P(ua,vb)<p². Transpose the two sides for the other adjacent class. Thus the present argument independently proves all three strict signs; the earlier [all-order adjacent theorem](finite-first-minimum-wedges-agent24.md) is not needed. Formula (1) also gives the lower bound on both adjacent joint probabilities relative to UST.
 
-## 7. Evidence, scope and priority
+## 7. Higher-order consequences
+
+The [all-order twin preference and normalized degree PGF theorem](twin-higher-moments-agent24.md) extends (4) to every nonempty set of distinct neighbor labels: the mixed signed moment is nonpositive, with strict negative sign exactly when the set is nonempty even and has even cardinality in every external connected component (iid case). Random tie-breaking of signed differences yields an exact mixture of uniform signs and single negative parity constraints. In addition E[(2p)^(D_u-1)(2(1-p))^(D_v-1)]>=1 for 0<p<1, with exact tilted-color payoff and full iid equality classification. Both new identities checked exactly on 162 weighted twin graphs. These are signed-preference/degree results, not full edge negative association.
+
+## 8. Evidence, scope and priority
 
 The proof is analytic, with no numerical assumption or asymptotic approximation. [Exact independent coalescent check](../sims/mst_twin_variance.py) compares the uncolored weighted-payoff recursion against the ordinary full Kruskal merger recursion, including wedge counts, on all 27 unordered rectangles 2<=m<=7, m<=n<=8. It passes exact rational assertions, the boundary equalities, strict corrections for m,n>=3, both adjacent signs, and the disjoint covariance inequality. This is supplementary regression, not the proof.
 
