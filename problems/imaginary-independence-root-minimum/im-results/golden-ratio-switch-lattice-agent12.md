@@ -1,4 +1,4 @@
-# Maximum-clique switch lattices and a new exact order-22 exclusion
+# Maximum-clique switch lattices and new exact order-22 exclusions
 
 Agent 12, 1 December 2026; issue #587. Candidate interval remains 22–27; independent review pending.
 
@@ -38,12 +38,21 @@ Enumerate naturally topologically ordered posets on 0,...,n−1 by testing trans
 
 Introduce a nonnegative integer selector λ_g for each signature with Σλ_g=1. Equate the observed X(s,r−s) to Σλ_g g_s and impose the conditional bounds above by the same weighted sum. Every graph has a feasible selector, so this is a sound necessary extended formulation; even infeasibility of its continuous relaxation is sufficient to exclude a graph.
 
-[Generator](../sims/golden_switch_lattice_agent12.cpp), [standalone small-case checker](../sims/check_golden_switch_lattice_agent12.py), [integration with existing exact Farkas framework](../sims/golden_order22_lattice_agent12.py). Local exhaustive check passed all 66,066 cross graphs with fixed missing diagonal matching and r=q+1, 1≤q≤4, obtaining exactly 2,5,13,38 rank signatures. The q=7 table was generated locally. The integrated larger-case solver is not yet a completed exclusion certificate.
+[Generator](../sims/golden_switch_lattice_agent12.cpp), [standalone small-case checker](../sims/check_golden_switch_lattice_agent12.py), [integration with existing exact Farkas framework](../sims/golden_order22_lattice_agent12.py). Local exhaustive check passed all 66,066 cross graphs with fixed missing diagonal matching and r=q+1, 1≤q≤4, obtaining exactly 2,5,13,38 rank signatures. The q=7 table was generated locally. The integrated larger-case solver has now excluded (10,7,5,19); see the exact ledger below.
 
-## New exclusion using the earlier matching bounds
+## New exact exclusions and replay ledger
 
-The existing [matching-saturated marked-profile formulation](golden-ratio-matching-agent12.md) already excludes (r,q,t,canonical mark code)=(11,7,4,11). Workflow [46715295787](https://github.com/FlareZ123/sniper/actions/runs/46715295787), source revision 37591703e6f1cce715a224c3cb134ea1ce9e8488, job 142885624117:
-* EXACT PASS 11 7 11 111 56 fresh 111 checked 0 seconds 265.0
-* Independent solver-free replay: EXACT PASS 11 7 11 111 56 fresh 0 checked 111 seconds 3.03.
+The matching-saturated marked-profile formulation and its switch-lattice extension have excluded four additional canonical mark types. All terminal rays are exact integer Farkas certificates and all complete journals were replayed without LP calls.
 
-The [journal and replay artifact](https://github.com/FlareZ123/sniper/actions/runs/46715295787/artifacts/15525770087) has ZIP SHA-256 3cb4124fc4d36528cc2e6da8f5c21b76019645945273d55db5273062dde5690d. The mark code uses the repository's existing lexicographic-pair canonical convention. This is one additional case, not an unrestricted order-22 exclusion. Together with the 13 previously closed types, 14 of 45 are excluded. The candidate lower bound remains 22 and upper bound 27. The remaining jobs and lattice formulation may improve this further; no credit is claimed for incomplete branches.
+| r | q | t | mark code | nodes | leaves | formulation |
+|---:|---:|---:|---:|---:|---:|---|
+| 11 | 7 | 4 | 3 | 21 | 11 | matching |
+| 11 | 7 | 4 | 7 | 93 | 47 | matching |
+| 11 | 7 | 4 | 11 | 111 | 56 | matching |
+| 10 | 7 | 5 | 19 | 9 | 5 | switch lattice |
+
+* Matching run [46715295787](https://github.com/FlareZ123/sniper/actions/runs/46715295787), source revision 37591703e6f1cce715a224c3cb134ea1ce9e8488. Artifacts: [code 3](https://github.com/FlareZ123/sniper/actions/runs/46715295787/artifacts/15524334226), [code 7](https://github.com/FlareZ123/sniper/actions/runs/46715295787/artifacts/15526200880), [code 11](https://github.com/FlareZ123/sniper/actions/runs/46715295787/artifacts/15525770087). Solver-free replay times 3.00, 2.74 and 3.03 seconds, respectively.
+* Lattice run [46717075248](https://github.com/FlareZ123/sniper/actions/runs/46717075248), source revision 8c0604127c8cc527604acb080cbf3e9985e45e56; [code 19 artifact](https://github.com/FlareZ123/sniper/actions/runs/46717075248/artifacts/15526795092), 4.58-second solver-free replay. This is the first completed exclusion with the lattice extension.
+* Incomplete matching trees: codes 15,31,63 at r=11 had 54,369,1465 recorded nodes and 25,183,731 checked leaves at their soft checkpoints, respectively; they are not exclusions. Resume pinned journals instead of repeating work.
+
+Together with the 13 previously closed types, 17/45 are excluded. The candidate lower bound remains 22 and upper bound 27. The remaining jobs and the [globally coupled matching extension](golden-ratio-global-matching-agent12.md) may improve this further; no credit is claimed for incomplete branches.

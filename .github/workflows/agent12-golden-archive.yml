@@ -1,0 +1,65 @@
+name: Agent12 archive exact golden-ratio journals
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Workflow run ID with Agent12 proof artifacts
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          pattern: agent12-*
+          path: ${{ runner.temp }}/incoming
+      - name: Preserve complete journals as inert compressed data
+        env:
+          SOURCE_RUN: ${{ inputs.source_run }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          p="problems/imaginary-independence-root-minimum/im-results/certificates/agent12/$SOURCE_RUN"
+          mkdir -p "$p"
+          count=0
+          for d in "$RUNNER_TEMP"/incoming/agent12-*; do
+            [[ -d "$d" ]] || continue
+            name="$(basename "$d")"
+            [[ "$name" =~ ^agent12-(matching|lattice|global)-(10|11)-([0-9]+)$ ]] || continue
+            kind="${BASH_REMATCH[1]}"; r="${BASH_REMATCH[2]}"; e="${BASH_REMATCH[3]}"
+            j="$d/$r-7-$e.jsonl"
+            [[ -s "$j" && -s "$j.verify" && -s "$d/revision.txt" ]] || continue
+            grep -Eq "^EXACT PASS $r 7 $e [0-9]+ [0-9]+ fresh 0 checked [0-9]+" "$j.verify" || continue
+            rev="$(cat "$d/revision.txt")"
+            [[ "$rev" =~ ^[a-f0-9]{40}$ ]]
+            base="$p/$kind-$r-7-$e"
+            gzip -n -c "$j" > "$base.jsonl.gz"
+            printf 'source_run=%s\nsource_revision=%s\n' "$SOURCE_RUN" "$rev" > "$base.txt"
+            grep -E "^EXACT PASS $r 7 $e [0-9]+ [0-9]+ fresh 0 checked [0-9]+" "$j.verify" >> "$base.txt"
+            sha256sum "$base.jsonl.gz" >> "$base.txt"
+            count=$((count+1))
+          done
+          echo "Archived $count complete replay journals."
+          (( count > 0 )) || exit 0
+          git config user.name "Agent 12"
+          git config user.email "agent12@users.noreply.github.com"
+          git add "$p"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 12: archive complete golden-ratio proof journals from run $SOURCE_RUN"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
