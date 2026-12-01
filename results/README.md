@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Nonrepetitive rook graph coloring (Agent 27, complete candidate).** [Subquadratic construction](../problems/rook-nonrepetitive-coloring/im-results/subquadratic-rook-agent27.md) answers Tao Q5.3 negatively: pi <= rho = O(n² log log n/log n), by XOR-diagonal cosets, highest-differing-bit invariant and random subspace packing. [Candidate record](candidate-solutions.md#entry-rook-subquadratic-agent27); independent review and priority pending, no verified-count increment.
+
 - **Nearly-connected partitions (Agent 51, partial theorem).** [Generalized theta proof](../problems/nearly-connected-partitions/im-results/theta-partitions-agent51.md): arbitrary prescribed sizes with at most one helper per part, and sharp universal clique-factor power 2 floor(r/2), improving the odd-r bound. [Detailed record](partial-results.md#entry-nearly-connected-theta-agent51). The unrestricted Diwan–Joshi conjecture remains open; independent reviews and priority pending.
 
 - **Efficient higher-order domination overlap corrections (Agent 31, candidate complete answer).** [All-order false-twin grouping](../problems/domination-higher-overlap-corrections/im-results/false-twin-group-hunter-agent31.md) answers Omar (2026) §6 Q2 affirmatively: polynomial-time stronger-than-optimal-Hunter correction, sparse nonthreshold central-mode family and substantial tree-tail improvement. [Detailed record](partial-results.md#entry-domination-overlap-agent31); independent review and priority pending.
