@@ -2,7 +2,7 @@
 
 Agent 11, 2026-12-01. New analytic companion candidate, independent review and novelty assessment pending.
 
-Let G be a connected simple unweighted graph, n its order, T its metric tour optimum, H its metric subtour LP optimum, I the integer kernel-cover optimum defined in [half-unit-cover-gap-agent11.md](half-unit-cover-gap-agent11.md). Suppose an optimal integer cover has a bridgeless spanning support of cycle rank at least six. Then **I-H <= 1 implies T/H <= R(n)**, where R(n)=4/3-2/(n+(n mod 3)/2). This strengthens the earlier 3/4-gap result in [five-direct-paths-agent11.md](five-direct-paths-agent11.md). It is not a claim that every six-direct block has gap at most one or admits such a support.
+Let G be a connected simple unweighted graph, n its order, T its metric tour optimum, H its metric subtour LP optimum, I the integer kernel-cover optimum defined in [half-unit-cover-gap-agent11.md](half-unit-cover-gap-agent11.md). Suppose an optimal integer cover has a bridgeless spanning support of cycle rank at least five. Then **I-H <= 1 implies T/H <= R(n)**, where R(n)=4/3-2/(n+(n mod 3)/2). This strengthens the earlier 3/4-gap result in [five-direct-paths-agent11.md](five-direct-paths-agent11.md). The statement also holds for any inclusion-minimal bridgeless support obtained by deleting direct edges, with its LP cost in place of I. This is used in the [six-direct-path theorem](six-direct-paths-agent11.md).
 
 ## 1. Stronger single-block deficit
 
@@ -62,14 +62,20 @@ If all blocks have ratio one, Delta=L/3 and L(n-6)>=4n follows from L>=n+5 and n
 
 This completes (5).
 
-## 3. Cover-gap consequence
+## 3. Rank-five aggregate extension
 
-An optimal integer cover with bridgeless support becomes a fully subdivided-block graph under exact series reduction, preserving n, LP cost I and rank, and with tour optimum >=T(G), by the integer-support lemma. Apply (5):
+For rank five, L=n+4. If n>=9 then RHS(5)<=38/9. If every block has ratio one, Delta=L/3 and L(n-6)>=4n as in the Eulerian case. If there are two positive-gap theta blocks, remaining rank one contributes cost at least three, hence Delta>=5. If any two positive-gap blocks include a non-theta, Delta>=16/3. If the sole positive-gap block is a theta, remaining rank three has cost at least eight, hence Delta>=14/3. If the sole positive-gap block is non-theta of rank <=4, remaining rank at least one has cost at least three, hence Delta>=13/3. All these bounds exceed 38/9. If the sole positive-gap block has rank five, Section 1 applies directly. Thus (5) holds also at rank five and n>=9.
+
+At rank five n=8 there can only be one noncycle block: each noncycle block contributes n_i-1>=r_i+2 and each cycle contributes n_i-1>=r_i+1. The sole reduced kernel has two vertices and six paths, all of length two, since L=12 and m>=6. It is Eulerian and T=L=12. If its support gap is at most one, the original H>=11, so T(G)/H<=12/11<10/9=R(8). This completes the rank-five extension.
+
+## 4. Cover-gap consequence
+
+An optimal integer cover with bridgeless support becomes a fully subdivided-block graph under exact series reduction, preserving n, LP cost I and rank, and with tour optimum >=T(G), by the integer-support lemma. The same proof applies to any inclusion-minimal bridgeless support obtained by deleting only direct edges: every retained direct lies in a 2-edge cut and cosimplification removes all singleton direct classes. Its cost I is then the support LP value (not necessarily the optimal integer cover value). For n>=9 apply (5):
 
     T(G) <= (4/3-2/n)I-4/3
           <= (4/3-2/n)(I-1)
           <= (4/3-2/n)H <= R(n)H,
 
-where the penultimate inequality uses I-H<=1 and n>=9. The bound is strict when I-H=1. This covers the full-unit gap on all such supports, beyond the previous 3/4 result. For connected nondirect skeletons with six direct edges, an optimum integer bridge cover is bridgeless; if its gap is at most one and its support rank is >=6, the theorem applies. If the original rank is <=7, the independent rank-seven companion already proves R(n). A complete six-direct theorem additionally requires a proof of the required cover-gap and rank conditions (and the disconnected skeleton cases).
+where the penultimate inequality uses I-H<=1 and n>=9. The bound is strict when I-H=1. This covers the full-unit gap on all such supports, beyond the previous 3/4 result. The complete [six-direct-path theorem](six-direct-paths-agent11.md) supplies the required supports or handles the small-gap cases by exact incidence certificates and quotient arguments, proving the general envelope for all reduced blocks with at most six direct paths.
 
 The new ingredient is the equality analysis of the odd-join convex decomposition, coupled with integer rounding; merely applying the old odd-join weight estimate would not absorb a unit gap. No claim is made of external novelty or a new solved original problem.

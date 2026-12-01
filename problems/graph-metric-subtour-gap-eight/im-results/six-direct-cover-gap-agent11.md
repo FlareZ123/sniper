@@ -123,9 +123,9 @@ Finally,
 
 ## Consequence for the research program
 
-The current five-direct-path proof handles all reduced blocks with at most five singleton direct paths. This example shows that a six-direct-path block can have cover gap one even when the kernel is simple, cubic and 3-edge-connected. The high-rank fully-subdivided-support deficit lemma cannot be applied automatically at this gap.
+The original five-direct-path proof handled all reduced blocks with at most five singleton direct paths; the later [six-direct theorem](six-direct-paths-agent11.md) now extends the envelope to six. This example shows that a six-direct-path block can have cover gap one even when the kernel is simple, cubic and 3-edge-connected. The high-rank fully-subdivided-support deficit lemma cannot be applied automatically at this gap.
 
-The next useful direction is therefore not to seek a universal (3/4) cover-gap estimate. Instead, it is to prove that the additional tour deficit forced by a large cover gap compensates for that gap, or to identify a sharper structural condition on the optimal integer support. The present example supplies a small exact test case for any such proposed inequality.
+The [full-unit tour-deficit theorem](unit-cover-gap-agent11.md) now supplies the required stronger structural compensation at rank at least five. Together with the six-link incidence theorem it resolves this restricted boundary, though the unrestricted envelope remains open.
 
 ## Reproduction
 
