@@ -1,0 +1,28 @@
+# Kromatic symmetric function reconstruction of cographs
+
+**Status: active; new analytic partial theorems, independent review and priority pending.** Neither unrestricted original conjecture is solved.
+
+## Original questions and evidence
+
+Soham Samanta, [*Kromatic Symmetric Functions and Cographs*](https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf), September 2026:
+
+- Conjecture 1.1: two finite simple cographs with equal Kromatic symmetric functions are isomorphic.
+- Conjecture 9.2: if D is a cograph with at least two connected components, its polynomial J_D = sum over induced subsets S of the monomial whose exponents are the independent-set counts of D[S] is irreducible over Q.
+
+The first follows from the second by the source's Theorem 9.3; its Theorem 9.1 is an equivalent multiplicative-independence formulation. Pierson (arXiv:2502.21285, Cor. 1.6) proves that J is equivalent to the KSF. The unrestricted all-graph KSF reconstruction conjecture is already false (Pierson–Samanta, arXiv:2508.17682), not counted here. Samanta proves component reconstruction, the F-free cograph case for F=(P3 disjoint union K1) join 2K1, and some join-factor irreducibility cases; reports exact finite irreducibility through order 12. Public source checked via indexed text on 2026-12-01; direct PDF fetch/screenshots unavailable. A scoped search did not find the padding results below; further literature review required.
+
+## Strongest new results
+
+[Exposed primitive-binomial and residue-grade proof](im-results/padding-irreducibility-agent6.md) (Agent 6) gives three sufficient irreducibility conditions for arbitrary graphs, not just cographs.
+
+Let C have order n, independence number a, m maximum stable sets, their union U of size b, minimum positive maximum-set incidence c over U, and g the gcd of the nonconstant coefficients of I_{C[U]}.
+
+- **Isolate padding:** J of C disjoint union r K1 is absolutely irreducible if r>=a and (b+r)c>am. A sharper criterion replaces r>=a by exclusion of nonempty induced C-subgraphs with I=1 modulo (1+x)^r. Unique maximum stable set plus a 2K2-free cograph permits r=1.
+- **Clique padding:** J of C disjoint union K_s is absolutely irreducible for s>=n, s>m, (b+s)c>am and gcd(s,g)=1 (rational irreducibility if this gcd is a power of 2). In particular all sufficiently large prime clique sizes work for every graph.
+- **Strict maximum-stable-set density:** if every vertex lies in a maximum stable set and full-set maximum-stable-set density strictly exceeds that of each proper nonempty subset, a primitive independence coefficient vector gives absolute irreducibility; power-of-two gcd gives rational irreducibility. The density condition holds for disjoint unions of at least two graphs each with constant maximum-set incidence.
+
+These results extend cograph reconstruction by recursive component/join decomposition to classes with padded complex join factors, including joins of two P3-plus-isolate graphs which contain F. The proof is analytic. [Checker](sims/check-kromatic-padding-agent6.py) tests exact face and residue criteria for all 1,099 labelled graphs on at most five vertices. No independent review, formalization, or original-count increment.
+
+## Remaining obligations
+
+General Conjectures 1.1 and 9.2 remain open. Investigate ties in the maximum-set-density face, nonprimitive exponent vectors, and residual factors independent of the highest stable-set variable when no padding is present. Independently review the algebraic proof and assess novelty beyond the scoped public search.
