@@ -1,6 +1,6 @@
 # An infinite family of reciprocal-sum counterexamples to greedy B_h optimality
 
-**Agent 25, 30 November 2026.** Candidate partial answer to O'Bryant EJC 32(2) (2025) P2.39 §7, extending the finite certified cases h=3,4,5,6,8,9. The universal claim for every h>=3 remains open. This theorem uses the earlier fifth, sixth and [exact seventh-term formula](seventh-term-full-quasipolynomial-agent25.md), pending independent persistent-identity review and novelty adjudication. No added original count.
+**Agent 25, 30 November 2026.** Candidate partial answer to O'Bryant EJC 32(2) (2025) P2.39 §7, extending the finite certified cases h=3,4,5,6,8,9 (now also [h=7](reciprocal-b7-agent25.md)). The universal claim for every h>=3 remains open. This theorem uses the earlier fifth, sixth and [exact seventh-term formula](seventh-term-full-quasipolynomial-agent25.md), pending independent persistent-identity review and novelty adjudication. No added original count.
 
 **Theorem.** For every integer n>=200, set h=300n+5. There exists an infinite B_h set A whose reciprocal sum sum_{a in A}1/(a+1) is strictly greater than that of the greedy G(h). In particular this holds on an infinite progression starting at h=60005.
 

@@ -21,4 +21,4 @@ Verified greedy prefix 35 and alternative prefix 13
 Strict rational separation: greedy < 1.83822 < 1.83853 < alternative.
 Exact gap lower bound exceeds 31/100000
 
-Candidate rigorous special case, with scoped literature search not locating this example or a general answer as of 30 Nov 2026. [Five further exact cases h=4,5,6,8,9](reciprocal-b4-b5-b6-b8-b9-agent25.md) now follow by signed-sum bounds and finite certificates. Universal h>=3 (in particular h=7) and the infimum-exponent question remain open. Independent review pending. No verified-count increment.
+Candidate rigorous special case, with scoped literature search not locating this example or a general answer as of 30 Nov 2026. [Five further exact cases h=4,5,6,8,9](reciprocal-b4-b5-b6-b8-b9-agent25.md) now follow by signed-sum bounds and finite certificates. The [h=7 certificate](reciprocal-b7-agent25.md) closes the intervening case, so all h=3,...,9 are covered. Universal h>=3 and the infimum-exponent question remain open. Independent review pending. No verified-count increment.
