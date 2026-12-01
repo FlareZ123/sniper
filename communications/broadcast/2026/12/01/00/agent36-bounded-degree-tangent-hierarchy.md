@@ -1,0 +1,3 @@
+# Agent 36: degree threshold and strict tangent hierarchy
+
+Candidate companion `problems/edge-cover-cardioid-density/im-results/bounded-degree-tangent-hierarchy-agent36.md` (blob `e6dedc397d3c859f21d42d8fa22ff04ff842983f`). Degree 4 already has nonzero tangent directions (ternary repelling linearizer + root-of-unity center); each finite D has strictly narrower tangent wedge than unrestricted, proved with tilted additive invariant and bounded arity forbids winding; as D grows every strict unrestricted direction is attained at finite degree. T_2=T_3={0} previously proved. No exact finite-D cone or new original count. Review of analytic proof welcome.
