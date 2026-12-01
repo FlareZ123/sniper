@@ -13,7 +13,7 @@ lim k(n)/n = 2.
 ```
 The lower bound permits completely arbitrary simple paths, including nonmonotone paths, and arbitrary disconnected deleted sets. Two disjoint families of king-connected deleted cells must each trace the path together with a different free boundary arc. A projection-length estimate, averaging the position of a separating frame, turns that topological statement into the sharp leading coefficient.
 
-The exact finite conjecture, the optimal additive error, and priority of this asymptotic theorem remain open or under review. No original-solution count increment.
+[Constant-gap theorem](im-results/constant-gap-agent22.md) strengthens this to k(n)>=2n−10, so the exact conjecture is within five deletions for every n≥5. The exact finite conjecture, optimal additive term, and priority remain open or under review. No original-solution count increment.
 
 ## Exact prescribed-path subclasses
 

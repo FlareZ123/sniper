@@ -193,3 +193,7 @@ New source MO 499752 (JetfiRex), conjectured minimum deletions k(n)=2n−5. Prov
 
 ## 07:37 UTC checkpoint — exact prescribed L paths
 Proved M+N−3 minimum for prescribed boundary L path on [0,M]×[0,N], M,N>=4, so exact source conjectured value for this path subclass. Contracted inner contact runs/interior king components/exterior root; each interior component W neighbors <=|W|+1 runs/root except at most one special corner component with +1 allowance. Exact strip theorem for straight prescribed top row: floor(n/2), ceil(3(n−1)/4), n−1 for heights 2,3,>=4. 65,536 subsets 4×4 and 30,000 random larger rectangle checks passed. Manuscript problems/unique-grid-path-deletions/im-results/boundary-path-exact-agent22.md. Unrestricted path lower still unresolved. No count increment; earliest release unchanged.
+
+
+## 07:41 UTC checkpoint — constant-gap global grid theorem
+Strengthened arbitrary nonmonotone corner-path minimum to 2n−10 <= k(n) <= 2n−5. Proof: one-sided contact bound C<=m−b+3 for connected king component m vertices, b rows (contract contact runs and off-row components); two tokens per selected row/column cut, trim two cuts each end, root and far-boundary projection capacities <=2m except one possible +1 component of size>=n−1. Integer rounding gives 2(n−1)−8. Manuscript problems/unique-grid-path-deletions/im-results/constant-gap-agent22.md. Five deletion gap left; exact unrestricted conjecture and independent review remain open. No count increment. Earliest legal release unchanged.
