@@ -4,7 +4,7 @@
 
 ## Original question
 
-Burcroff and O'Brien, *Unimodality and monotonic portions of certain domination polynomials*, [arXiv:2110.00709v1](https://arxiv.org/pdf/2110.00709), Question 8.1, p.16 (published Discrete Math. 346 (2023), 113508), ask whether a tree and its leaf-deletion can both have unimodal domination polynomials but no pair of modes within distance one. Exact preprint statement inspected 1 December 2026. Scoped literature search did not find a matching earlier answer. This is separate from the short-spider Conjecture 3.7.
+Burcroff and O'Brien, *Unimodality and monotonic portions of certain domination polynomials*, [arXiv:2110.00709v1](https://arxiv.org/pdf/2110.00709), Question 8.1, p.16 (published Discrete Math. 346 (2023), 113508), ask whether a tree and its leaf-deletion can both have unimodal domination polynomials but no pair of modes within distance one. Exact preprint statement inspected 1 December 2026. Scoped literature search did not find a matching earlier answer. This is separate from the short-spider Conjecture 3.7. Equivalent negation of [Zhang arXiv:2111.00641v2 Conj.4.1](https://arxiv.org/abs/2111.00641), not a separate original problem. Both finite and infinite witnesses refute Zhang's explicit universal assertion.
 
 ## Current result
 
