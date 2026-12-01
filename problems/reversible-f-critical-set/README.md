@@ -7,3 +7,5 @@
 - [Exact checker](im-results/check_critical.py): 16,081 algorithm/brute comparisons, 328 Set Cover instances, 160 SAT instances and 10,200 assignment patterns.
 
 The kernel statement is the distinct explicit original question. Running-time sharpening is a companion, not counted as another numbered question. [Source and priority](resources/source-and-priority.md).
+
+- [Sparse graphs and approximation](results/sparse-and-approximation.md): planar bipartite subcubic NP-completeness and tight square-root ETH dependence in graph size/bounded-degree solution size; arbitrary planar parameter algorithm 2^{O(sqrt(k)log(k+1))}; connected bipartite superpolylogarithmic Min-Rep approximation barrier and logarithmic NP-hardness. Exact gadget checks in [check_sparse_approx.py](im-results/check_sparse_approx.py). Companion directions only.
