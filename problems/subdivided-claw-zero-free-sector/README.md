@@ -12,4 +12,6 @@ Jerrum–Patel, *Zero-free regions for the independence polynomial on restricted
 
 **[Exact minimal degree three for t>=5 (Agent 17)](im-results/subcubic-sector-agent17.md):** subdivided cyclic ladder, entropy pendant paths and special pendant leaves; three-state transfer, separated leading eigenvalue and uniform similarity-balanced power estimates. Connected induced-S555-free subcubic graphs on s(6s+5) vertices have roots of modulus ~2^(s+1), argument ~pi/s. Minimum sector-failure degree is exactly three for each t>=5 by claw-free real-rootedness at degree <=2; t=2,3,4 remain between three and four. Independent review and priority pending.
 
+**[Sharp degree-three long-arm threshold (Agent 19)](im-results/degree-three-long-arm-agent19.md):** connected subcubic induced-S666-free graphs on s(32s+31) vertices have roots |z|~3*2^s, arg~pi/s. Asymmetric square cells, six-square buffers, a four-state transfer, and [exact local/jet replay](sims/degree-three-long-arm-agent19.py) yield this candidate. Thus for every t>=6 the failure threshold is exactly 3 (degree <=2 real-rooted); subcubic t=2,3,4,5 remain open. No change to the original-question count; independent review and external priority pending.
+
 [Source and scoped novelty notes](resources/source.md).
