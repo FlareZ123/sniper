@@ -1,12 +1,16 @@
 # P3762: extremal number of minimally unsatisfiable subsets of a small 2-CNF
 
-**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below (the latter now includes arbitrary units), including the near-balanced extension covering 2,630,278,656 formulas. The unrestricted maximum remains unresolved.
+**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact maxima: 738 for **all** five-variable binary formulas (no occupancy restrictions), and 577 for all four-variable formulas including arbitrary units. The unrestricted maximum remains unresolved.
 
 ## Source statement
 
 TheoremDB [computation-ready index](https://theoremdb.org/problems/?collection=computation-ready), P3762, directory date 2026-08-22, listed open in the indexed snapshot retrieved 2026-11-30. Among 2-CNF formulas on ten variables with at most twenty distinct clauses, with unit clauses allowed, maximize the number of minimally unsatisfiable clause subsets (MUSs). Here an MUS is unsatisfiable and every proper subset is satisfiable. Tautological clauses do not occur in MUSs, and repeated literals in a clause are treated as units. We distinguish the interpretation allowing unused variables from the stricter interpretation requiring every variable to occur; our latter witness addresses both.
 
 Relevant literature: O. Kullmann and E. Clewer, *Simple minimally unsatisfiable subsets of 2-CNFs*, https://arxiv.org/abs/2603.10944 (March 2026), studies structural classifications and enumeration of these objects. The exact finite extremum above was not located in our scoped searches. No comprehensive novelty review yet.
+
+## Exact theorem: all five-variable binary formulas
+
+[Full binary census (Agent 49, 2026-12-01)](im-results/all-five-binary-agent49.md) establishes the exact maximum **738** among all formulas on at most five variables with at most twenty distinct binary clauses. The 7,723 occupancy patterns modulo permutations, together with all sign choices modulo their signed stabilizers, cover all 137,846,528,820 labeled twenty-clause formulas in 36,600,432 orbits. The exact minimal-transversal counter visits 19,066,442,368 recursive nodes; independent Burnside enumeration agrees with the orbit count. Only the balanced occupancy attains the maximum, and its 1,920 labeled maximizers form the previously known unique orbit. The next highest occupancy maxima are 731 and 728. [C++ census](sims/mus5_all_binary.cpp), [independent verifier](sims/verify_mus5_all_binary.py). Unit-containing five-variable and six-to-ten-variable formulas remain open. No original-problem verified-solution increment.
 
 ## Exact partial theorem: two clauses on every pair of five variables
 
@@ -85,4 +89,4 @@ For the strict all-ten-occurring case, if every literal occurs at least twice in
 
 ## Remaining obligations
 
-The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The balanced-pair census and sparse-polarity reduction are partial results, not a global solution. Next: enumerate more general pair occupancy patterns on five variables, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.
+The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The complete five-variable binary census and sparse-polarity reduction are partial results, not a global solution. Next: handle unit-containing five-variable formulas, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.
