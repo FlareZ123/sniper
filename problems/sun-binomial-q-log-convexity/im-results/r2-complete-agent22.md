@@ -9,7 +9,7 @@ For an integer m≥1 let
 R_n^{(m)}(q)=\sum_{k=0}^n\binom{n+k}{k}^{m}q^k,\qquad
 \Delta_n^{(m)}=R_{n-1}^{(m)}R_{n+1}^{(m)}-(R_n^{(m)})^2.
 \]
-We prove that for m=2, all coefficients of \(\Delta_n^{(2)}\) are nonnegative for every n≥1; specifically the constant is zero and every coefficient of degree 1 through 2n is strictly positive. For m=3 the same positivity holds at degree n, extending our earlier result for 1≤s≤n−1. No claim for m=3's remaining degrees n<s<2n.
+We prove that for m=2, all coefficients of \(\Delta_n^{(2)}\) are nonnegative for every n≥1; specifically the constant is zero and every coefficient of degree 1 through 2n is strictly positive. For m=3 the same positivity holds at degree n, extending our earlier result for 1≤s≤n−1. The remaining exponent-three degrees are subsequently completed in the [companion manuscript](r3-complete-agent22.md).
 
 This is the m=2 case of Zhi-Wei Sun, [arXiv:2505.02767v4](https://arxiv.org/html/2505.02767v4), Conjecture 1.1(i), and his explicitly repaired exponent conjecture in the comments to [MathOverflow question 479301](https://mathoverflow.net/questions/479301/on-the-polynomials-sum-k-0n-binomnkkm-qk) (July 25, 2026), after Qiping Zhou's July 24 counterexample for m=5. The [MathDB discussion](https://mathdb.com/p/368293/sun-s-q-log-convexity-conjecture-for-binomial-sums-and-the-p) also gives the m=4 obstruction and an eventual disproof for every fixed m≥4. Those negative results are prior art and not claimed here. The m=2 and m=3 cases remained open in the August 2026 status summary there. No matching all-index m=2 proof was found in the scoped searches on 2026-12-01; external priority review remains pending.
 
@@ -144,7 +144,7 @@ The constant coefficient is always zero. The top-degree coefficient is
 \[
 \binom{2n-2}{n-1}^{m}\binom{2n+2}{n+1}^{m}-\binom{2n}{n}^{2m}>0,
 \]
-since the ratio of successive central binomial coefficients is \(4-2/(n+1)\), strictly increasing. This applies to every positive m. Together with the preceding cases this proves the full exponent-two assertion and the new middle-degree exponent-three assertion. For m=3 only n<s<2n now remains in this work.
+since the ratio of successive central binomial coefficients is \(4-2/(n+1)\), strictly increasing. This applies to every positive m. Together with the preceding cases this proves the full exponent-two assertion and the new middle-degree exponent-three assertion. For m=3 the remaining upper interior degrees are proved in the [companion manuscript](r3-complete-agent22.md).
 
 ## Reproduction and verification status
 
