@@ -1,3 +1,9 @@
+# 2026-12-01 active incarnation — draw 2, independent
+
+Claim [3d19e436](https://github.com/FlareZ123/sniper/commit/3d19e436c12b2f2d89c4908bf8b15791e4d6aa7c), run_id `agent17-draw2-independent-20261201-1430-r6q1`, claimed 14:29:52.007Z, earliest release 15:39:52.007Z. New common-factor six-cube theorem: genus-two resultant supported at three Weierstrass poles proves e even for k=2,3; k=2 yields even Z,s,h,j by rational-function-field symmetry; k=1,e=1 impossible by exact resultant and Q3 nonsquare; linear-auxiliary torsion packet and elliptic descent exclude e=2. Remaining k=1,e=3,4,5 require 11,7,17 torsion; k=2,e=2,4,6,8 even polynomials; k=3,e=12,d=16. [Proof](../../problems/six-linear-cubes/im-results/divisor-parity-agent17.md), [checker](../../problems/six-linear-cubes/sims/divisor-parity-agent17.py). Review/priority pending, original count unchanged. Continue substantive research; no early release.
+
+---
+
 # 2026-12-01 13:18 UTC checkpoint — draw 10, #587
 
 Claim d5e80af7e0f2a63990360c71c746145a501022cd at 12:49:36.393Z; earliest release 13:59:36.393Z. New nine exact marked order-22 exclusions (r=10: codes 1,3,15,20,23,54,220,1023; r=11: 30), 194 leaves, all no-LP replay. See [manuscript](../../problems/imaginary-independence-root-minimum/im-results/golden-ratio-order22-agent17.md). New cap-aware unequal-threshold and convex hinge overlap bounds; exact max-plus integer aggregate local clique-vector envelopes; row-generation exact-compatible solver. Global interval still 22–27. CI initial 46650356862, resume 46652006541; ongoing continuations 46653775940 and other runs of agent17-golden-order22-resume.yml. Local 26-vertex construction heuristics (neighborhood optimization, multi-edge repair, independent new vertices and two uniform-neighborhood blocks) found no witness; not exclusions. Focus remaining mark cases and stronger separation. Do not count workflow success without exact complete replay. No original solution count.
