@@ -91,7 +91,22 @@ In particular the harmonic condition is sufficient as well as necessary, despite
 
 **Theorem 6 (eventual exact core completeness and high-evaluation minimizers).** For every fixed \(x\ge2\), all sufficiently large exact order-N minimizers of \(P_x\) are complete bipartite cores with at most one private leaf at each core vertex. Thus the original unrestricted graph optimization reduces exactly, for large N, to the four nonnegative integer counts \(a_1,a_2,b_1,b_2\) of bare and one-leaf core vertices, with weighted sum N. For every fixed \(x>12/5\), all sufficiently large exact minimizers are the balanced complete bipartite graph \(K_{\lfloor N/2\rfloor,\lceil N/2\rceil}\), uniquely up to isomorphism. The same holds for connected minimizers. The proof compares the harmonic gain from completing the core in a penalty-free integral with exponentially small forbidden-activity losses, and then uses local strict convexity in the bare side sizes.
 
-Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer.
+**Theorem 7 (exact minimizers at the phase boundary).** At \(x=12/5\), for all sufficiently large N the unique minimizing graph up to isomorphism is the complete bipartite core with private-leaf counts given by
+\[
+ (a_1,a_2;b_1,b_2)=
+ \begin{cases}
+ ((N-12)/2,3;(N-12)/2,3),&N\text{ even},\\
+ ((N-15)/2,4;(N-13)/2,3),&N\text{ odd}.
+ \end{cases}
+\]
+Interchanging the two core sides does not change the graph. The same holds for connected minimizers. In both parities,
+\[
+ M_N(12/5)=M_N^c(12/5)=
+ \frac{\pi}{2}N(36/35)^N\left(1-\frac{41}{6N}+O(N^{-2})\right).
+\]
+Thus the exact critical graph is not bare balanced: six or seven private leaves survive at the phase boundary even though their limiting density is zero. This uses the preceding eventual complete-core theorem and a uniform second-order saddle expansion; independent review and external priority are pending.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer. Section 12 gives the exact phase-boundary minimizer.
 
 
 
@@ -694,6 +709,99 @@ Consequently
 \]
 on the whole stated interval for sufficiently large N. This function is symmetric about N/2, so its unique minimizing integer side-size pair in that interval is \(\{\lfloor N/2\rfloor,\lceil N/2\rceil\}\). All sufficiently large exact graph minimizers lie in the interval by their o(√N) slope errors. Thus the balanced complete bipartite graph is the unique exact extremizer up to isomorphism for fixed x>12/5 and sufficiently large N, completing Theorem 6.
 
-## 12. Scope and remaining work
+## 12. Exact finite minimizer at the phase boundary
 
-The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, and the exact balanced complete bipartite extremizer for fixed x>12/5 and large orders. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, and a comparison of harmonic completion gains with exponentially small forbidden-activity losses. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The remaining exact finite problem for \(2\le x\le12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit count rounding/transition classification and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We prove Theorem 7. Fix \(x=12/5\), \(h=7/5\), \(z_*=6/7\), \(w(z)=x-hz\) and \(b=36/35\). This section assumes the preceding structural Theorems 5–6, whose independent review is pending. No new original-problem count is claimed.
+
+By Theorems 5–6 every sequence of exact minimizers eventually has a complete bipartite core with bare counts \(a_1,b_1\) and one-private-leaf counts \(a_2,b_2\). Write
+\[
+ l=a_2+b_2,\quad d=a_2-b_2,\quad p=a_1-b_1,\quad
+ a_1=(N-2l+p)/2,\quad b_1=(N-2l-p)/2 .
+\]
+Then \(l\ge0,\ |d|\le l,\ d\equiv l\pmod2,\ p\equiv N\pmod2\). The previous boundary stability yields \(l=o(\sqrt N)\), and the difference of the two slopes yields \(p=o(\sqrt N)\) since \(d=O(l)\) and \(\alpha_1-\beta_1=-7/3\ne0\). Set \(R=1+l+|p|\).
+
+### 12.1 A uniform expansion for all sub-square-root count perturbations
+
+Let \(J_A=\int_0^1 U_A V'_B\,dz\) be the penalty-free complete-core integral. The first expression in (14) implies
+\[
+ 0\le J_A-T_A\le\int_0^1 F_A^* V'_B\,dz .
+\]
+The lower inequality follows from dropping the B penalties in (5); the upper follows from \(D_B\ge V_B\), because \(V_m(1)-V_m(z)=\int_z^1 w(r)^{m-1}dr\ge\int_z^1r^{m-1}dr\). Uniformly over profiles \(R=o(\sqrt N)\), this difference is \(O(e^{-cN})J_A\). Indeed, on a fixed closed neighborhood of \(z_*\) inside (0,1), \(F_A^*/U_A\) is a product of linearly many ratios \(z^m/(x-hz^m)\) uniformly bounded below 1. Off that neighborhood the strong log concavity of \(U_A V_B\) gives exponential decay relative to its saddle value, since its slope at \(z_*\) is \(o(\sqrt N)\). For the possible \(1/z\) in \(V'_B/V_B\), the same tail bound follows by factoring one V factor from the product before multiplying by \(V'_B/V_B\); its remaining exponent still has linear negative curvature and an \(o(\sqrt N)+O(1)\) slope. The Gaussian neighborhood supplies \(J_A\ge c\sqrt N\,U_A(z_*)V_B(z_*)\). The reverse axis is identical.
+
+Put \(f_0=(\log U_1+\log V_1)/2\) and define
+\[
+ E(z)=\tfrac12\left[p(\log U_1-\log V_1)
+ +l(\log U_2+\log V_2-2\log U_1-2\log V_1)
+ +d(\log U_2-\log V_2)\right].
+\]
+Then \(U_AV_B=\exp(N f_0+E)\), and
+\[
+ V'_B/V_B=N a(z)+B(z),\quad
+ a(z)=\frac{1}{2z},\quad
+ B(z)=(-l-p/2)\frac{V'_1}{V_1}+(l-d)\frac{V'_2}{2V_2}.
+\]
+Denote \(D=E'(z_*)\), \(E_2=E''(z_*)\), \(Q=-f_0''(z_*)=49/36\). The identity \(z w(z)=h[z_*^2-(z-z_*)^2]\) shows \(f_0'(z_*)=f_0'''(z_*)=0\) and \(f_0^{(4)}(z_*)=-2401/216\).
+
+For every sequence \(R=o(\sqrt N)\) we have
+\[
+ \frac{J_A}{\sqrt N\,U_A(z_*)V_B(z_*)\,a(z_*)\sqrt{2\pi/Q}}
+ =1+\frac{K_A}{N}
+ +O\!\left(\frac{R^3}{N^{3/2}}+\frac1{N^2}\right),
+\tag{40}
+\]
+where all coefficients and derivatives on the right are evaluated at \(z_*\), and
+\[
+ K_A=\frac{B}{a}+\frac{a''}{2a Q}
+       +\frac{a'D}{aQ}+\frac{E_2+D^2}{2Q}
+       +\frac{f_0^{(4)}}{8Q^2}.
+\tag{41}
+\]
+For bounded R the error in (40) improves to \(O(N^{-2})\).
+
+Here are details of uniformity, which are important for ruling out divergent count offsets. On a sufficiently small fixed neighborhood \(|z-z_*|\le\epsilon\), write \(t=\sqrt N(z-z_*)\). The even identity for \(f_0\) gives
+\[
+ N(f_0(z)-f_0(z_*))=-Qt^2/2+f_0^{(4)}t^4/(24N)+O(t^6/N^2).
+\]
+The correction to the Gaussian exponent is nonpositive. Taylor's integral remainder for its exponential therefore bounds the error after the quartic term by \(C(t^6+t^8)/N^2\), using \(|t|/\sqrt N\le\epsilon\). All fixed-order derivatives of E on this neighborhood are \(O(R)\). Taylor expand \(\exp(E(z)-E(z_*))\) through degree two in \(z-z_*\); its remainder is bounded by \(C R^3 |t|^3N^{-3/2}\exp(CR|t|/\sqrt N)\). Taylor expand \(a(z)\) through degree two and \(B(z)/N\) through degree zero; the latter's omitted term is at most \(CR|t|/N^{3/2}\). Products of retained terms beyond order \(1/N\) have Gaussian integrals bounded by the same error in (40). Since \(R/\sqrt N=o(1)\), the exponential remainder factor is bounded by \(e^{C|t|}\) for all sufficiently large N and every Gaussian moment used is uniformly finite. Integrate the displayed terms on the symmetric neighborhood; odd terms vanish and replacing Gaussian moments by full-line moments costs exponentially little. The exterior tail is exponentially small by the same strong log-concavity argument above. Using the second and fourth Gaussian moments \(1/Q,3/Q^2\) gives (41). For bounded R expand the smooth factors through cubic order instead: all order \(N^{-3/2}\) terms are odd in t, and all integrated remainders are \(O(N^{-2})\). This proves both estimates without an assumption of bounded offsets in the first estimate.
+
+### 12.2 Exact rational correction and compactness of the minimizing offsets
+
+The logarithmic first and second derivatives at the saddle are
+\[
+\begin{array}{c|rr}
+ &(\log)'&(\log)''\\\hline
+ U_1&-7/6&-49/36\\
+ V_1&7/6&-49/36\\
+ U_2&-7/4&-245/48\\
+ V_2&7/9&-245/162
+\end{array}
+\]
+In particular \(D=-35l/72-7p/6-91d/72\), \(E_2=-1519l/2592-4655d/2592\). The reverse axis replaces \((p,d)\) by \((-p,-d)\). Adding (41) for the two axes and collecting terms gives
+\[
+ K_A+K_B=\frac12+
+ \frac{(12p+13d)^2+25l^2-326l}{144}.
+\tag{42}
+\]
+For reproducibility, the [exact rational jet checker](../sims/boundary-counts-agent19.py) computes these derivatives directly from the polynomial factors via the truncated power series for the logarithm and checks (42) and its minimizing lattice points. Because \(U_1V_1=b\) and \(U_2V_2=b^2\) at the saddle, the two axis bases multiply to \(b^N\). Also \(a(z_*)^2 2\pi/Q=\pi/2\). Multiplying (40), using \(K_A,K_B=O(R^2)\), and the exponentially small penalty differences yields
+\[
+ \frac{P_x(H)}{(\pi/2)Nb^N}
+ =1+\frac{1}{N}\left[\frac12+
+       \frac{(12p+13d)^2+25l^2-326l}{144}\right]
+       +o(R^2/N)
+\tag{43}
+\]
+on every sequence with \(R=o(\sqrt N)\). If R is bounded the remainder is \(O(N^{-2})\).
+
+The quadratic in (42) is coercive on \(|d|\le l\): \(l^2+(p+13d/12)^2\ge c(l^2+p^2)\) for an absolute \(c>0\), by the triangle inequality and \(|d|\le l\). Consequently if R diverges the correction in (43) is positive of order \(R^2/N\), which dominates its remainder. But the bounded-offset profiles below are valid competitors at every sufficiently large order and have a correction of order \(1/N\). Therefore no minimizing sequence has unbounded R, and there is a uniform bounded-offset set containing every minimizer for large N. This is stronger than the \(o(\sqrt N)\) information supplied by Theorem 5. On this finite set (43) with \(O(N^{-2})\) error makes every strict gap in the integer polynomial decisive for all sufficiently large N.
+
+### 12.3 Lattice minimization and exact answer
+
+Minimize \(q=(12p+13d)^2+25l^2-326l\) with the parity and range conditions above. For \(l\le5\) or \(l\ge8\), the univariate part is at least \(-1008\); for \(l=6\) it is \(-1056\), and for \(l=7\) it is \(-1057\).
+
+For even N, \(l=6,d=p=0\) gives \(-1056\), and equality on that row requires \(12p+13d=0\). This forces \(12\mid d\), hence \(d=p=0\). On the \(l=7\) row, d is odd and p even, so \(12p+13d\) is odd; it cannot be \(\pm1\), since \(13d\equiv\pm1\pmod{24}\) implies \(d\equiv\pm13\pmod{24}\), incompatible with \(|d|\le7\). Thus every \(l=7\) competitor is strictly worse.
+
+For odd N and \(l=6\), d is even and p odd, so \(12p+13d=0\) is impossible by the same divisibility argument. On the \(l=7\) row the expression is odd, and equality of its square to one forces \(d=\pm1,p=\mp1\) by reduction modulo 12 and \(|d|\le7\). These two profiles are interchanged by swapping sides, and each gives \(-1056\). Hence the optimal polynomial value is \(-1056\) in both parities, with precisely the count vectors in Theorem 7 up to side exchange. They have positive bare counts for all sufficiently large N, and their complete cores are connected. Equation (43) now gives the claimed coefficient \(1/2-1056/144=-41/6\). No estimate of the first order at which these exact profiles become optimal is asserted.
+
+## 13. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, the exact balanced complete bipartite extremizer for fixed x>12/5, and the parity-specific exact finite minimizer at x=12/5. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, a comparison of harmonic completion gains with exponentially small forbidden-activity losses, and a uniform second-order saddle expansion. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime, and the phase-boundary correction. The remaining exact finite problem for \(2\le x<12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit count rounding classification and moving critical-window transition remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
