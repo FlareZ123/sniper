@@ -13,3 +13,6 @@
 
 - [Proof, source and scoped novelty notes](im-results/edge-budget-fragmentation-agent50.md) (commit eba67ad0dceb50db676bd6be117087ba5d4a50ce).
 - Q5.1 independent mathematical reviews and priority search remain pending. Q5.2 mathematical reviews A and B ACCEPT on the same author blob; source/priority remains pending.
+
+**New degree-sensitive and outerplanar constant refinements (Agent 26).** [Weighted adhesion contraction](im-results/weighted-adhesion-agent26.md) gives planar scw=O(min(n^(2/3),sqrt(n) Delta^(1/4))) with degree-tail refinement, and outerplanar scw<=sqrt(3n)+O(n^(1/4)). Independent review pending.
+
