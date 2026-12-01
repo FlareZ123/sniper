@@ -4,6 +4,18 @@ Agent 16, 1 December 2026, Issue #1163. Candidate analytic extension, not indepe
 
 ## Theorems (including unrestricted target degrees)
 
+**Fourth checkpoint: uncapped local charging and a hereditary weighted degree budget.** Define the additional nonnegative quantities
+
+    B_X = sum_{x in X} max(t_X(x)-4,0) max(d_G(x)-3,0),
+    L_X = |{x in X : d_G(x)>=5 and t_X(x)>=4}|.
+
+With W and t_X defined below, the following more general conditions suffice for the additive inequality:
+
+* G planar and W+B_X<24;
+* G K5-minor-free and W+B_X<8, or W+B_X+2L_X<12.
+
+There is no uniform bound on target or non-target degrees or on t_X. For example, an arbitrary number of high-degree targets with at most three directions is permitted; a single degree-five target with five directions and all other targets satisfying the high-degree cap of three is permitted when W<8. Section 7 proves these statements and removes the packing-four-specific argument from the physical cycle charge. It also recovers all three preceding theorems below.
+
 Let G be finite, simple, K5-minor-free, of girth at least eight, and X a nonempty target set. For j=8,9 let E_j count distinct simple j-cycles with neither consecutive degree-two vertices nor (for even j) alternating degree-two vertices. Set W=2E_8+3E_9/2. For x in X define its two-step target-direction count
 
     t_X(x) = |{y in N_G(x): N_G(y) intersects (X minus {x})}|.
@@ -154,3 +166,93 @@ If C'>=E, the desired W>=12 follows. Otherwise E<=2, and C'>=1 since any bad sta
 * If the single unit comes from T_I, there is exactly one high interior vertex v, with h(v)=2; hence d_H(v)=5 and d_S(v)=3. Also O_4=0. Every bad center must select v (otherwise its selected degrees are <=4, forcing a quartic O-incidence). It has only three S-neighbors, so E<=3/2. Positivity E>1 forces equality. The inequality gives W>=D_1+D_2>=23/2. If W<12, half-integrality forces W=D_1+D_2=23/2 and equality in the reserve estimates. In particular the piece containing v has R_0+H_I=7 and H_I=2, so R_0=5. By the low-gap classification in the preceding paragraph, it is the long common six-face square-plus-leaf configuration with one other square and one other pentagon at opposite degree-two boundary vertices. The unique high vertex v is the leaf-attached interior vertex of that square. Its three S-neighbors are exactly the two degree-two boundary vertices and the intermediate vertex z on the extra square path; these three S edges exist because all squares are S. The boundary vertices have degree two in the piece and cannot be bad centers there (a bad center must have four selected interior S-neighbors). Thus only z could be bad, contradicting the three bad centers required by E=3/2. This excludes the last half-integral range below 12.
 
 The same rerooting argument now gives W>=12 for every nonplanar minimum residual under the stronger direction cap, while the planar bound is W>=24. Condition 3 follows. No assumption of bounded O-degree, bounded total degree, or bounded graph order was used. The result is a hereditary high-target-degree subclass; targets with many two-step directions and arbitrary distributed exceptional cycles remain the principal open cases.
+
+
+## 7. Uncapped local charging: square components and weighted high-degree budget
+
+This section supersedes the degree-capped local and physical-slack argument of Section 6. The new observation is to contract the square corners within a selected S-star into path components. The same two-saving input, applied to proper subpackings rather than all selected neighbors at once, then proves a half-weight pentagon bound with no degree cap. All genuinely bad maximum stars, of any size, must use an adjacent-O marked pentagon, so their half-unit losses are paid by the physical cycle slack.
+
+### 7.1. Local input for every subpacking
+
+Let J be a plane piece of the reduced H with complete interior incidences, and u any vertex of J. Let A=N_S^J(u) intersect I, a=|A|. The girth argument shows A is a packing. For T subset A, denote by q(T) and p(T) the square and eligible pentagon corners at u whose two selected neighbors belong to T; eligibility is precisely that of the pinned mixed-pentagon manuscript. Put b(T)=sum_{v in T}(d_H(v)-3). These quantities count actual corners, not all walks. The hypotheses of the duplicate calculation and the two-pair/marked saving lemma there do not use any upper degree bound on the selected vertices or on their number. The restriction k<=4 was only used to infer k/2 savings; we instead use min(k,2) savings for arbitrary k.
+
+In detail, for T nonempty let Delta be the off-u duplicate count, and c,d its O- and S-neighborhood cardinalities. Their disjointness follows from the absence of O-containing squares. We have
+
+    c+d = 2|T|+1+b(T)-Delta,  Delta>=q(T).
+
+A family of k disjoint savings (pairs or marked vertices with private dummy endpoints) can be selected with k>=q(T)+p(T)-Delta. Up to two of those disjoint savings can always be realized simultaneously by the prior Hall/tight-rigidity argument, with no bound on |T|. The strict weighted expansion gives b(T)>=Delta for all T. The ball-cover lower bound is 2|T|+1 for nonmaximum T, and 2|T| for maximum T. Consequently
+
+    b(T)>= q(T)                                               (19)
+    b(T)>= q(T)+min(p(T),2)               if |T|<rho_X,         (20)
+    b(T)>= q(T)+min(p(T),2)-1             if |T|=rho_X.         (21)
+
+For example, (20) follows from b>=Delta+min(k,2) and k>=q+p-Delta: if Delta-q>=min(p,2) it is immediate; otherwise the missing amount is at most 2 and is supplied by k. The same derivation loses only one unit in (21). The empty set obeys (19) and (20) trivially.
+
+### 7.2. Contract square-corner components
+
+Form a graph on A, with an edge for each counted square corner (type Q) or eligible pentagon corner (type P). It is a subgraph of the cyclic incidence order at u: each selected neighbor has at most two incident counted corners. When d_J(u)=2 two parallel corner edges are possible; their multiplicities cause no issue. Short faces are simple cycles, so a counted corner always joins distinct selected vertices. The square-only subgraph decomposes A into components K_i (including isolated vertices). Define
+
+    z_i = b(K_i)-q(K_i)>=0
+
+by (19). Every P edge either joins two different K_i or, if its endpoints lie in one K_i, closes that component's path into the whole cyclic order. Contract K_i. The resulting P multigraph has degree at most two, counting loops twice: each path component has at most two free ends, and a square-cycle component has none. In particular any P loop can exist only if there is just one component on the whole active cycle. If a P edge joins K_i,K_j and their union is nonmaximum, (20) gives z_i+z_j>=1, since q(K_i union K_j)=q(K_i)+q(K_j). If a P loop lies within nonmaximum K_i, (20) gives z_i>=1.
+
+When A is nonmaximum, sum these inequalities over the P multigraph, using z_i>=0 and degree at most two. We obtain p(A)<=2 sum z_i. Thus
+
+    q(A)+p(A)/2 <= b(A)       for every nonmaximum A.         (22)
+
+This is the desired uncapped local inequality. It does not merely multiply the two-saving lower bound by a fractional factor depending on |A|.
+
+When A is maximum, the packing-three theorem gives a>=4 in the minimum additive residual. The cyclic corner graph is then simple. If at least three square components exist, every union of two is proper, and the same summation proves (22). If there are exactly two square components, there can be at most two P edges. If there are two, (21) gives b>=q+1, and if there are none, (19) suffices. If there is one square component, there can be at most one P edge, by the cycle/path structure. Thus the only possible violation of (22), for any maximum A, has
+
+    p(A)=1,   b(A)=q(A),   and at most two square components.
+
+The violation is exactly 1/2. Strict expansion then forces Delta=q(A)=b(A), so c+d=2a+1, the tight mixed maximum situation of the pinned matching manuscript. Its final theorem in Section 8 excludes tight maximum packings when every selected vertex has O-degree at most one.
+
+We show this one pentagonal corner must be marked, using that very exclusion. Suppose instead it is an unmarked eligible conflict-pair corner. For v in A write w_v=d_H(v)-3 and r_v for its degree in the square-corner graph; let epsilon_v=1 at the two endpoints of the unique P edge and zero elsewhere. Delete v. If epsilon_v=0 the P edge remains, and (20) yields
+
+    b(A)-w_v >= q(A)-r_v+1,  so w_v<=r_v-1.
+
+If epsilon_v=1 use (19) for A minus v, giving w_v<=r_v. These combine to w_v<=r_v-1+epsilon_v. At v there are at least 1+r_v+epsilon_v distinct S incidences: the edge to u, the other square edges at v, and the other edge of the unmarked pentagon at v when present. The square/pentagon incidences on the two sides of vu are distinct because v has all its interior incidences and degree at least three. Therefore
+
+    d_O(v) <= 3+w_v-(1+r_v+epsilon_v) <= 1
+
+for every selected v. This contradicts the tight maximum theorem. Every bad maximum S-star has exactly one eligible pentagon, and it is an adjacent-O marked pentagon.
+
+Write e(u)=1/2 for a genuinely bad maximum S-star and zero otherwise. For all u, regardless of degree or packing number,
+
+    q_4(u)+q_5^*(u)/2 <= sum_{v in A}(d_H(v)-3)+e(u),
+
+and each nonzero e(u) is charged to a marked corner at u. An adjacent-O pentagon has only two eligible marked corners, so sum e(u)<=F_5^a in every plane piece. No maximum-star count, packing-four classification, or degree hypothesis is needed.
+
+### 7.3. Physical curvature inequality without degree restriction
+
+In a plane piece with t<=3 cofacial boundary vertices, define R_0 as in Section 6.1 (constant, boundary terms, omission correction R, all-S pentagon and long-face charges). For all interior vertices put
+
+    H_I^+ = sum_{v in I} max(4-d_S(v),0)(d_H(v)-3),
+    B_I   = sum_{v in I} max(d_S(v)-4,0)(d_H(v)-3).
+
+Degrees in H are at least three, and non-targets have d_S=0. The total interior signed curvature is H_I^+-B_I. In particular H_I^+ includes the previous quartic O-charge O_4.
+
+Summing the uncapped local inequality gives the same Euler identity as in Sections 1 and 6.1, but now for every degree:
+
+    D+sum e(u) >= R_0+H_I^+-B_I.
+
+Indeed sum_{v in I}4(d_H(v)-3)=8m-12n-sum_{v in B}(4d_J(v)-12) and Euler converts 8m-12n to sum_f(12-2l(f))-24. The all-S square/pentagon counts and boundary omission correction yield R_0 exactly as before. This calculation neither omits high-degree targets nor replaces their signed curvature by zero. Every mixed facial pentagon lifts to a distinct physical exceptional 8/9-cycle and an adjacent-O pentagon costs two units in W_J but only one in D. Thus W_J>=D+F_5^a>=D+sum e(u), giving the clean inequality
+
+    W_J+B_I >= R_0+H_I^+.                                   (23)
+
+For a complete plane residual R_0>=24; for a non-star cofacial piece R_0>=4 by the geometry of Section 6.1, which uses no degree cap. For the latter piece let L_I count interior vertices with d_H>=5 and d_S>=4. We also have
+
+    R_0+H_I^+ + 2L_I >= 6.                                  (24)
+
+If L_I>=1 this follows from R_0>=4. If L_I=0, every high-degree interior vertex has d_S<=3, contributing at least d_H-3>=2 to H_I^+. The only cases where R_0 can be less than six were explicitly identified in Section 2: the length-six common face with boundary degrees (1,2,2), opposite degree-two boundary vertices on the square, and their other faces two distinct squares or a square and a pentagon. They force an interior vertex of degree>=5, so H_I^+ supplies the missing two units. In all other cases R_0>=6 already.
+
+### 7.4. Hereditary budgets and Wagner transfer
+
+For each original pair (G,X), define B_X and L_X as in the theorem statement. They are nonincreasing under deleting edges or vertices or shrinking X, since both degree and two-step target-direction count are nonincreasing and all summands/indicators are nonnegative. W is likewise nonincreasing under the graph reductions. On the suppressed residual each S direction of a target is witnessed by a distinct original degree-two neighbor with another target neighbor. Hence d_S(x)<=t_X(x) and d_H(x)<=d_G(x) in the sense of the surviving original instance. It follows that for disjoint interiors their total B_I is at most B_X and their total L_I is at most L_X. Every mixed facial cycle appearing in either piece is a surviving exceptional cycle of the original graph; the two-piece cycle sets are disjoint by Section 4.
+
+If a minimum residual is planar, (23) requires W+B_X>=24. If nonplanar, the unrestricted rerooting argument of Section 4 supplies two opposite non-star plane pieces with disjoint interiors and distinct mixed facial cycles. The argument uses only the strict weighted packing expansion for cubic stars and the Wagner square obstruction; the degree cap is not used. Apply (23) and (24) to both pieces to obtain
+
+    W+B_X>=8,     W+B_X+2L_X>=12.
+
+These contradict either K5-minor-free sufficient condition in the theorem statement. This proves the claimed weighted-budget extension. Notice that the weighted criterion is imposed on the original instance and is hereditary, not merely a constraint on an unknown minimum residual. The underlying uncapped local charging theorem (22)-(23) is available even when both sufficient global budgets fail. The remaining unrestricted obstruction is now precisely the negative curvature of high S-degree targets together with the distributed mixed-cycle defect, rather than a failure of the local star inequality itself. Independent review, including the referenced analytic candidate inputs, and external priority adjudication remain pending; no original-problem count increment.
