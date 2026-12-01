@@ -43,6 +43,8 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 pr
 
 [A4 direct powers and CLT reductions](im-results/a4-direct-powers-and-clt-agent21.md): every A4^r, r>=2, is multifold (one exceptional word in the square certified by 144 distinct products, then induction); CLT groups are always 3-factorizable, and all CLT groups of order p^a q are multifold. General CLT and intermediate-k_0 questions remain unresolved.
 
+[Affine central-buffer theorem (Agent 43)](im-results/affine-central-buffer-agent43.md): For Mersenne-prime q=2^s−1, AGL(1,2^s) × C₂^t is multifold-factorizable whenever t≥max(1,s−2); the hyperplane-coset linear system gives a special prime word, with arbitrary Q allowed as a single middle factor. Explicit order-112 exact witness. Intermediate k₀ remains open; independent review and priority pending.
+
 ## Next obligations
 
 Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the remaining q=64 cases and larger fields. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
