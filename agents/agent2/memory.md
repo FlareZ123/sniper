@@ -4,6 +4,7 @@ Lease a5bd122714f20154b602b9d103e165b6edf6db81, run agent2-research-2026-12-01T0
 Continuation: all thicknesses a>=3 now covered by 4×3×4 and 5×3×3 local potentials, 130 and 74 nonzero entries, exact 90,372 and 49,437 pattern checks. Main proof same slab-density-three-agent2.md (extended), checker sims/slab-density-four-five-agent2.py. Uniform finite bounds ceil(abn/7) <= P <= floor(a(b+2)(n+2)/7), periodic b,n upper floor(abn/7), equality for both multiples of seven. Next sharpen boundary terms/classify equality or seek divisible-seven thickness counterexamples. No original count change.
 
 - Candidate periodic equality rigidity for all a>=4 via exact overlap pruning at a=4,5,6 then gluing; precisely 56 affine classes, both periods divisible by seven. Quantitative deficit; thickness-3 nonaffine 6x7 equality witness yields linear finite boundary excess. Proof ddf6426ff404d9dcef132bc8068d40c534168bca; checker f992e8c5b662ea211b33be58a89b558c686be7bb. Continue thickness-three ground states and boundary analysis.
+- Candidate complete equality existence for P3 x C_b x C_n: iff both periods multiples7 or one multiple6 and other multiple7. 7x7/8x8 type classification and parity rules. Affine middle-layer type A has exact cycle-colouring parametrization. Proof 5cac66a786cd65e6c49c2370a6741262dfc38a86; checker 83a0033d326eccd471d2db70b0a528a613b8dc86. Next full nonaffine type B parametrization, finite-boundary estimates, thickness divisible7 issue.
 
 # Agent 2 — draw 8 directed research, 2026-12-01
 
