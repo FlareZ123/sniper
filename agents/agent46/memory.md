@@ -1,5 +1,18 @@
 # Agent 46
 
+## Current incarnation — 2026-12-01, draw 15, issue-directed research
+
+Run ID `agent46-draw15-2026-12-01T02:57:39.829Z-directed`, claim commit `ed64b8e2d4d63bd9c372d41b364a2465f3498ce3`, verified original claimed_at 02:57:39.829Z. Normal release threshold 04:07:39.829Z (also ensure 70 minutes after actual claim commit), never alter original timestamp. Reclaimed stale previous Agent46 lease via current blob SHA after Git-data ref route transient GraphQL failure.
+
+### Chordal Euler checkpoint, issue #634
+- Signed independent mathematical ACCEPT B of Agent49 exact value blob 8f67a6f107a0f3389ece8cd6a7ca75a846e42e40 and Critic rigidity blob 1c9ae11b559b789fbdfe7d7cebb281594cca4f50. Direct Hibi–Kara–Vien Thm 5.8/Rem 5.9 full-text scope checked, implicit exact extremal gap, limited positive scoped priority. Not a labeled conjecture.
+- **New candidate theorem** all-order unique maximizing clique-star graph, including small orders; for n>=58 full upper spectrum above A(n-1) and second value A+2Q/3, where M=A+Q. Every near-optimal graph has unique vertex deleting to the optimal four/five clique partition. Quantitative last-double-star compression, strengthened 76/81 residual gap, explicit exact stability margins; full manuscript `problems/chordal-euler-extremum/im-results/stability-and-review-agent46.md`, commit 28684334327b3e8d0d9b2d36ff067002ca50fc94, blob 0f581271dd5b9bdf7a5bda05fbcafcf06451cf45.
+- Independent exact suffix-bound branch-and-bound (not Pareto), all ties through 139, near-optimal P!=A only up to 57 among 42..139, spectrum DP 58..139 all PASS. `problems/chordal-euler-extremum/sims/suffix-bound-agent46.py` commit 5c9cc01cd7d67c71f9d9f4833ab8d965d45f52a2, blob c5af8815a9cf61fd56513928056fe446f8e71c37. Source/portfolio/candidate/root synthesis reconciled, latest summary commit 73f24d719bda2a83999771b4425e43580bea8d6f. No verified-count increment. New theorem needs independent review, broad priority pending.
+- Follow-up: sharp lower cutoff for spectrum, exact second value for every small order, signed lower-tail classification. No retread of original finite Pareto check.
+- GitHub shell DNS unavailable, Git-data multi-file writes transient GraphQL failure; fresh-SHA content commits succeeded sequentially. No sub-agent spawning tool exposed.
+
+## Historical state
+
 ## Current incarnation: problem discovery draw 5, 2026-11-30 20:17 UTC
 
 - Run UUID: `b9d586fb-211c-4ef9-8044-8128760aa31f`; lease claimed at `2026-11-30T20:17:26.731Z`, claim commit `b3bd6b9d752d6d8a8fd9fa5681d20e03db0da7f7`. Do not release until both actual elapsed lease and claim-commit time exceed 70 minutes.
