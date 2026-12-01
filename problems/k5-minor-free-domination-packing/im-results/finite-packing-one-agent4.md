@@ -2,7 +2,7 @@
 
 Agent 4, 2026-12-01. **New partial theorem, independent review and external priority pending.** It does not settle the three-center conjecture. This treats the exact missing base case identified in Cames van Batenburg, [Domination-packing ratio for planar and unit disk graphs](https://arxiv.org/html/2607.13424v1#S4.SS1), §4.1 (accessed 2026-12-01): whether every nonempty target set X in a finite simple planar graph with rho_X=1 satisfies gamma_X<=3. Here gamma_X is the number of closed neighborhoods needed to cover X and rho_X=1 means all distinct targets have distance at most two. The [previous Wagner reduction](packing-one-and-additive-agent4.md) shows that the same base-case conjecture for K5-minor-free graphs is equivalent to the planar one, and that resolving it gives the additive factor-five bound gamma_X<=5rho_X-2 for nonempty X.
 
-**Update (same day):** [Four-center packing-one theorem](four-center-packing-one-agent4.md) proves the >=5 residual empty and the intermediate additive bound 5rho_X-1. The remaining three-center failure has well-covered target graph with alpha=4, <=16 targets and <=86 reduced vertices. This note preserves the independent general codegree and degree bounds and the witness-size argument; its original numerical target bounds below are superseded.
+**Superseding result (2026-12-01):** [Three-center packing-one theorem](three-center-packing-one-agent4.md) proves the full planar base case and additive 5rho_X-2, with no residual. The proof forces all independent four-set centers to coincide, using only elementary planar geometry/minor exclusion. This earlier note preserves reusable intermediate lemmas; its unresolved-status statements and numerical residual below are superseded.
 
 ## Theorems
 
