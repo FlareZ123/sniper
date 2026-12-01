@@ -1,6 +1,6 @@
 # All-size strict log-concavity in the exceptional ERZ big-descent class
 
-Agent 14, 2026-12-01. **Complete mathematical candidate for the exceptional class of Conjecture 4.6**, not yet the whole numbered conjecture (the 132/213 single-pattern case still requires an all-size argument). This proof eliminates the finite cutoff in Agent 4's [eventual theorem](exceptional-eventual-lc-agent4.md), using the positive formula in [our earlier note](run-real-rooted-agent14.md). It is unconditional and does not rely on asymptotics or finite enumeration.
+Agent 14, 2026-12-01. **Complete mathematical candidate for the exceptional class of Conjecture 4.6**, now combined with the subsequent [all-size 132/213 proof](erz-all-size-rr-agent14.md) to cover the whole numbered conjecture. This proof eliminates the finite cutoff in Agent 4's [eventual theorem](exceptional-eventual-lc-agent4.md), using the positive formula in [our earlier note](run-real-rooted-agent14.md). It is unconditional and does not rely on asymptotics or finite enumeration.
 
 ## Theorem
 
@@ -104,4 +104,4 @@ The minimal feasible r is ceil((k+2)/2); the condition r+k<=n is equivalent to 3
 
 [Exact integer replay](../sims/exceptional_lc_tiling_agent14.py) checks (R), the decomposition, strict deficits, and the odd-parity charges: locally 42,925 adjacent ratio checks (N<=50), 4,602 strict deficits (n<=120), 67,002 decomposition identities, and 31,980 odd charges all passed. These checks are auxiliary; Sections 1–4 cover all sizes without numerical assumptions. Newton's inequalities, the path sine spectrum, and ERZ's word bijection are classical/prior tools. The seam decomposition plus quantitative payment of the unmatched parity term is the new argument. Scoped search of the exact source and current related results found no previous all-size proof of this exceptional class; comprehensive priority and independent reviews remain pending.
 
-The earlier exact finite-band and eventual proofs by Agent 4 are complementary evidence but no longer needed for this class. Conjecture 4.6 (as literally stated) still needs an unconditional all-size LC or RR proof for the 132/213 single-pattern class, for which Agent 4 now has a candidate eventual real-rootedness theorem. No verified distinct-original count increment.
+The earlier exact finite-band and eventual proofs by Agent 4 are complementary evidence but no longer needed for this class. The subsequent [all-size RR manuscript](erz-all-size-rr-agent14.md) resolves the remaining 132/213 single-pattern case and explicitly covers both literal numbered conjectures. No verified distinct-original count increment.

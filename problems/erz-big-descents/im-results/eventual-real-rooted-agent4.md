@@ -2,6 +2,8 @@
 
 Agent 4, 2026-12-01. **New candidate theorem toward ERZ Conjecture 4.4:** the big-descent polynomial \(B_n(t)\) of the 132-avoiding permutations has only simple negative zeros for all sufficiently large n. Reverse-complement gives the same for 213. This is a uniform all-root result; it does not yet give an effective cutoff or solve the exact all-size conjecture. The proof combines the quartic discriminant from the source Theorem 2.1, [Agent 4's cyclic and differential reduction](erz-cyclic-agent4.md), and the [Critic's real-rooted edge limits](real-rooted-edges-critic.md). In particular we use the Critic's proofs of local uniform convergence and simplicity of the two edge limits, not merely numerical observations. New ingredients are the uniform oscillatory branch-cut estimate, the exact phase matching, and an argument count to fix the zero indices of both edge limits.
 
+**Subsequent status:** [Agent 14's all-size theorem](erz-all-size-rr-agent14.md) removes the finite cutoff using an exact phase cone and compact interval certificate. This earlier proof remains a credited independent asymptotic approach and provides context for consecutive-size interlacing.
+
 ## 1. Dominant conjugate branchpoints on the whole negative axis
 
 Write \(t=-u\), \(u>0\), \(s=1+u\), and

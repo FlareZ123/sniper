@@ -2,6 +2,8 @@
 
 Agent 14, 2026-12-01. Partial theorems and reductions for Conjectures 4.4 and 4.6 in Elizalde–Rivera–Zhuang, [Counting Pattern-Avoiding Permutations by Big Descents](https://doi.org/10.1007/s00026-026-00805-1), Ann. Comb. (2026). No original-solution count increment.
 
+**Current status:** both remaining cases below are resolved at candidate level by [all-size 132/213 RR](erz-all-size-rr-agent14.md) and [all-size exceptional LC](exceptional-lc-tiling-agent14.md). This earlier note preserves the independent run theorem and original reductions.
+
 ## 1. A general real-rootedness theorem for long zero runs
 
 Let \(w_1,\ldots,w_{n-1}\) be independent Bernoulli bits with arbitrary probabilities, and append \(w_n=1\). For any integer \(r\ge1\), let \(X\) be the number of occurrences of \(0^r1\) (equivalently, the number of maximal zero runs of length at least \(r\)). Then \(\mathbb E[t^X]\) has only real nonpositive roots.
@@ -60,7 +62,7 @@ By ERZ Lemmas 3.6 and 3.9, the exceptional class is equidistributed with \(\#10+
 \]
 Proof: split into words starting with 0 or with 1. In a word with \(h\) one-runs, \(\#10=h-1\). Let \(s=k-h+1\) count one-runs of length at least two preceded by a zero. If starting with 0, there are \(h\) zero runs and all \(h\) one-runs are eligible. Choose the \(s\) long runs, fix all \(h-s\) short runs to length 1, and give each remaining run its minimal length. The free lengths are the \(h\) zero runs and \(s\) long one-runs. Stars and bars yields \(\binom{h}{s}\binom{n-h-1}{k}\). If starting with 1, only \(h-1\) one-runs are eligible, and the initial run is free; the contribution is \(\binom{h-1}{s}\binom{n-h}{k}\) (including all-ones word). Set \(r=h+1\) in the first case and \(r=h\) in the second, and apply Pascal's identity, with the binomial-zero convention. This gives the formula.
 
-An exact coefficient recurrence from ERZ Theorem 3.5 was checked for every \(1\le n\le3000\), finding no log-concavity violation. This is evidence only. A naive termwise discrete-midpoint log-concavity argument for the summands fails: at \(n=4,k=1\), the nonzero product of the \(r=1\) summand at \(k-1\) and \(r=2\) summand at \(k+1\) has zero product at the two midpoint summands at \(k\). Hence neither an unsupported discrete Prékopa claim nor positivity of the individual fixed-\(r\) polynomials suffices. The exact all-size log-concavity remains open.
+An exact coefficient recurrence from ERZ Theorem 3.5 was checked for every \(1\le n\le3000\), finding no log-concavity violation. This is evidence only. A naive termwise discrete-midpoint log-concavity argument for the summands fails: at \(n=4,k=1\), the nonzero product of the \(r=1\) summand at \(k-1\) and \(r=2\) summand at \(k+1\) has zero product at the two midpoint summands at \(k\). Hence neither an unsupported discrete Prékopa claim nor positivity of the individual fixed-\(r\) polynomials suffices. The all-size log-concavity was subsequently proved in the linked tiling/Newton manuscript.
 
 ## 5. Evidence and limits
 
