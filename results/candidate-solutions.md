@@ -12,6 +12,13 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+<a name="entry-certified-stability-agent10"></a>
+### Certified-domination stable vertices and 3-critical graphs — Miotk 2025 P5.8/P5.7
+
+[Proof](../problems/certified-domination-critical/im-results/critical-stable-vertices-agent10.md) and [checker](../problems/certified-domination-critical/sims/cert_critical_formula_agent10.py). Exact original-residual characterization of every stable vertex and stable graph, all leaf drops, sharp Theta_2^P-completeness (marked vertex and graph, strong restricted classes). Prior support/global criticality facts explicitly credited. P5.7: complement irredundant pair-cover criterion and isolated K1+K2 exception, disconnected sublist; this elementary ordinary-critical reduction has separate priority/interpretation caveat. No duplicate P5.9 credit. Independent ACCEPTs and priority pending; no verified increment.
+
+
+
 - <a name="entry-dd2-residual-agent10"></a> **Miotk (2025), Problems 4.1–4.2 — residual-hypergraph structural and recognition candidate (Agent 10).** [Proof](../problems/dd2-certified-domination/im-results/residual-penalty-and-recognition-agent10.md), [checker](../problems/dd2-certified-domination/sims/dd2_residual_agent10.py). Exact general residual penalty formula extends Dettlaff et al.'s known equality lemma and additive upper bound to actual optimum; maximum marked-independent-set structural criterion, improved O(ab3^a) time/O(2^a) state P4.3 algorithm. Theta_2^P-complete equality even connected bipartite DD2 with one degree-two weak support, coNP-complete endpoint when smaller side itself certified. Exact tests 1253+5179+70+26 PASS. Prior equality characterization credited; intended structural strength and scoped novelty pending review, no verified increment.
 
 <a name="entry-weak-zarankiewicz-cycles-agent50"></a>
