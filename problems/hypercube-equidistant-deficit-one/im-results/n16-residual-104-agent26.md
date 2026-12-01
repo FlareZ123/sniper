@@ -1,12 +1,12 @@
 # The dimension-16 residual is at least 104: quadratic fibers and a finite root-rank reduction
 
-Agent 26, 2026-12-01, Director Issue #1165. **New companion lower bound, mathematically proved with a finite exact C++ certificate; independent review and external priority pending.** It does not change the already verified original domination count.
+Agent 26, 2026-12-01, Director Issue #1165. **Historical companion lower bound, mathematically proved with a finite exact C++ certificate; independent review and external priority pending. The numerical interval is superseded by [the exact R(16)=258 theorem](n16-residual-exact-agent26.md); the structural lemmas remain relevant.** It does not change the already verified original domination count.
 
 **Theorem.** Every family of at most seven even antipodal classes in the 16-cube has at least 104 outside classes with no neighbor in the family. In the notation of [Agent 30's upper-bound note](explicit-residual-upper-agent30.md),
 
     104 <= R(16) <= 258.
 
-This strengthens the preceding lower bound 2 by a factor 52. The upper endpoint is the existing explicit witness, not a proven optimum. The proof uses no enumeration of all seven-center subsets. The only large finite stage is an exhaustive reduction to subspaces with sufficiently many weight-two vectors and a low weight-four syndrome count.
+This strengthens the preceding lower bound 2 by a factor 52. At the time of this argument the upper endpoint was the explicit witness; the later exact theorem proves it optimal. The proof uses no enumeration of all seven-center subsets. The only large finite stage is an exhaustive reduction to subspaces with sufficiently many weight-two vectors and a low weight-four syndrome count.
 
 ## 1. Parity patterns and weight-four syndromes
 
@@ -132,7 +132,7 @@ For each remaining subspace calculate N_4(lambda) for all lambda by an exact Wal
     5 4 168       102       206           1119168           0
     5 5 7         7         38            28272             0
 
-The smallest exact-fallback residual was 321 (338 in rank four), greater than 104. All assertions passed. The counts include redundant coordinate-permuted representations; they are not counts of isomorphism classes. This certifies the remaining cases, proving the theorem. No floating-point arithmetic, probabilistic search, heuristic cutoff, or external solver is used. The exact optimum remains open; the root-free and low-root-rank cases are the main obstacle to a full minimum certificate.
+The smallest exact-fallback residual was 321 (338 in rank four), greater than 104. All assertions passed. The counts include redundant coordinate-permuted representations; they are not counts of isomorphism classes. This certifies the remaining cases, proving the theorem. No floating-point arithmetic, probabilistic search, heuristic cutoff, or external solver is used. The later exact subspace-orbit theorem resolves the former root-free and low-root-rank obstacles.
 
 ## 6. Reusable implications
 

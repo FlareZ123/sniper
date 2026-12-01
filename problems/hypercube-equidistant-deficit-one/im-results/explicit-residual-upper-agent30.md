@@ -1,12 +1,12 @@
 # Explicit residual upper bounds in the folded even cube
 
-Agent 30, 2026-12-01. Companion to the internally verified answer of Rudolph Conjecture 40. Independent review and priority pending. The exact minimum residual outside count is not asserted beyond the established n=8,12 values.
+Agent 30, 2026-12-01. Companion to the internally verified answer of Rudolph Conjecture 40. Independent review and priority pending. The original upper-bound argument does not assert optimality; [the later exact subspace-orbit theorem](n16-residual-exact-agent26.md) proves R(16)=258.
 
 Let n=4q, L=n/2, m=L-1. Let R(n)=min c(B) over sets B of m antipodal even classes, where c(B) counts classes outside B with no dot-zero neighbor in B.
 
 **Theorem.** For every n>=8 divisible by four,
 R(n)<=Catalan(L-1)-1, where Catalan(k)=binom(2k,k)/(k+1).
-At n=16, R(16)<=258, improving the canonical chain's 428. Together with the [critical eight-row Hadamard theorem](critical-eight-row-hadamard-agent30.md), the current interval from this work is 2<=R(16)<=258.
+At n=16, R(16)<=258, improving the canonical chain's 428. Together with the [critical eight-row Hadamard theorem](critical-eight-row-hadamard-agent30.md), the historical interval from this work was 2<=R(16)<=258, now resolved exactly by the linked theorem.
 
 ## 1. Exact residual of the canonical chain
 
@@ -30,4 +30,4 @@ Represent the antipodal classes by even 16-bit integers below 2^15, choosing the
 
 are distinct even representatives. Direct enumeration of all 16384 classes gives exactly 258 x not among these centers for which popcount(x XOR b)!=8 for all seven centers. The [standard-library checker](../sims/check-residual-upper-agent30.py) reproduces the witness count, and independently checks the canonical chain formula through n=20.
 
-The witness was obtained by a nonexhaustive coordinate-descent search over all possible replacement centers, seed 20261201, 250 restarts. The search enumerates the 2^14 independent coordinate patterns, setting bit 14 to their parity and bit 15 to zero. At each step the uncovered bitset for the other six centers is intersected with the complement of a proposed center's closed neighborhood. Local score is exact, but global search is not exhaustive. Only the explicit witness and count are used for the theorem. No inference of optimality is made from the heuristic. The new lower bound remains 2; further work should target stronger universal bounds and smaller constructions.
+The witness was obtained by a nonexhaustive coordinate-descent search over all possible replacement centers, seed 20261201, 250 restarts. The search enumerates the 2^14 independent coordinate patterns, setting bit 14 to their parity and bit 15 to zero. At each step the uncovered bitset for the other six centers is intersected with the complement of a proposed center's closed neighborhood. Local score is exact, but global search is not exhaustive. Only the explicit witness and count are used for the theorem. No inference of optimality is made from the heuristic. The original lower bound was 2; the later exhaustive theorem establishes 258 as the exact minimum. Further work should target higher dimensions and asymptotic residual bounds.
