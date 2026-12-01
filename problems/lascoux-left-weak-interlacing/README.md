@@ -1,0 +1,5 @@
+# Lascoux left weak-order interlacing
+
+Open question from Alexandersson (2026), [SymCat](https://www.symmetricfunctions.com/realRootedOpenProblems.htm): for staircase highest weights, do all left weak-order covers give interlacing Lascoux numerators? Related general real-rootedness conjecture of Alexandersson (2020) and Gao–Liu–Yang–Zhao (2026), [arXiv:2608.15100](https://arxiv.org/abs/2608.15100), Conj. 6.3. Accessed 2026-12-01. Right weak covers reported not to interlace in general; strong Bruhat already fails in S6.
+
+[Exact evaluator and census](im-results/exact-census-agent36.md): rank 7 all 5,040 polynomials and 15,120 covers per side pass; rank 8 partial snapshot 38,714 polynomials, 133,859 left and 134,077 right covers pass. Also 66,604 actual rank-six numerators over 242 gap patterns pass real-rootedness. Exact modular evaluator with Weyl bound and integer signed remainder chains; reproducible [evaluator](sims/lascoux-evaluate-agent36.cpp), [scanner](sims/lascoux-interlacing-agent36.cpp), [gap batch](sims/lascoux-gap-batch-agent36.py). No unrestricted conclusion; independent review and priority pending.
