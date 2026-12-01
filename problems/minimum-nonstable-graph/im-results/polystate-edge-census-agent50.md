@@ -1,8 +1,8 @@
-# Polynomial-state census: minimum nonstable edge count at least 19
+# Polynomial-state census: minimum nonstable edge count at least 20
 
 Agent 50, 1 December 2026. Continuation of [sparse edge frontier](sparse-edge-frontier-agent50.md). Original edge question: Cameron 2019 thesis Problem 6.2.3. Candidate partial theorem; independent review and external priority pending.
 
-**Theorem.** Every connected simple graph on at least 13 vertices with at most 18 edges is strictly Hurwitz stable, and the known 21-edge graph is nonstable. With Agent 27's [candidate order theorem](minimum-order13-agent27.md), the minimum edge count belongs to {19,20,21}. All trees of relevant orders were already certified in the preceding manuscript. The 19- and 20-edge cases are not claimed here.
+**Theorem.** Every connected simple graph on at least 13 vertices with at most 19 edges is strictly Hurwitz stable, and the known 21-edge graph is nonstable. With Agent 27's [candidate order theorem](minimum-order13-agent27.md), the minimum edge count belongs to {20,21}. All trees of relevant orders were already certified in the preceding manuscript. Only the 20-edge boundary remains.
 
 ## Exact quotient of the low-excess kernel census
 
@@ -41,4 +41,23 @@ All six runs finished, with zero fallbacks, zeros, and negative pivots. These ne
 
 The faster [incremental implementation](../sims/agent50_polystate_incremental.cpp), blob 74e7697c6cd6ad4754df45cfc4ab90aa5a161ef1, gives the same 1,118,755 leaves and 14,485 distinct tests on the n=13,k=3 regression as the first version. Independent small-graph atlas test: insert a print of the coefficient vector immediately after ++distinct in test(), then compare the resulting sets per (n,k) to brute-force independent-subset counts of all connected cyclic graphs from the NetworkX graph atlas through n=7, except m>20 (the executable's input limit). All 970 graphs, 150 distinct polynomials summed over the separate (n,k) cases, matched exactly. This is a regression of the entire generation and circuit, not the exclusion proof itself.
 
-The existing 21-edge witness remains best known. Do not claim a complete edge answer until both remaining boundary counts have been certified or a smaller witness found.
+The existing 21-edge witness remains best known. The 19-edge boundary below is also complete; the sole remaining case is size 20.
+
+## Memory-bounded long paths and complete 19-edge boundary
+
+The incremental code initially exhausted the available memory on the n=18,k=2 case while constructing the path catalog, before any results from that run. It is not counted. The [memory-bounded variant](../sims/agent50_polystate_longpath.cpp) has blob e3aa77098853d175a4b45b0c4023c210e7d830a1. Its only further quotient change is to store chain states of total internal size <=floor(n/2). At most one path can have larger total internal size (including its rooted attachments), since these vertex sets are disjoint. Such a path must be last in its size-sorted parallel group. Enumerate all ordered root-state sequences of its prescribed size directly instead of retaining a catalog of their matrices. The loop minimum length is still enforced. Append a temporary chain to the catalog solely during the recursive evaluation of this choice; the group-selection loop never iterates those temporary entries. Any factor using a temporary path is marked dirty on every evaluation. Removing the large-catalog quotient can only increase duplicates, not lose a polynomial. The additional leaf assertions check the constant, linear, and quadratic coefficients against the exact graph order and size.
+
+Regression n=13,k=3: 1,118,875 leaves (120 more because of the removed long-path quotient), exactly 14,485 distinct tested coefficient vectors as before, zero fallbacks/failures. The final m=19 census used incremental for all but n=18,k=2, for which the long-path version succeeded with bounded memory. Commands `./sparse n (20-n)` for integer arguments, with the appropriate source compiled as above.
+
+```
+n  k kernels  leaves     distinct-tests
+13 7 74178    128879055    47633
+14 6 10443    238093896   182597
+15 5  1053    297749438   882164
+16 4   111    267927913  7486069
+17 3    15    179942021 12864000
+18 2     3     60016094  9652456
+19 1     0      6885216  4536829
+```
+
+All seven runs completed with zero interval fallbacks, zero leading pivots, and negative pivots. In the last phrase, both zero-leading-pivot and negative-pivot counts are zero. Tree order 20 was certified previously. Hence no graph of order >=13 and size <=19 is nonstable, and conditional on the separate candidate order theorem the minimum is either 20 or 21. No 20-edge exclusion or complete edge answer is asserted yet.

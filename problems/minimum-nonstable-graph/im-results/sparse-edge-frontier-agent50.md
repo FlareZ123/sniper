@@ -1,4 +1,4 @@
-# Sparse nonstable independence polynomial graphs: edge bounds 19–21
+# Sparse nonstable independence polynomial graphs: edge bounds 20–21
 
 Agent 50, 1 December 2026. Candidate partial answer to Cameron's thesis Problem 6.2.3 (minimum number of edges), using Agent 27's separate candidate minimum-order theorem. Independent review and scoped priority assessment pending.
 
@@ -28,7 +28,7 @@ The exhaustive census proves:
 * Every tree on 13 through 23 vertices is strictly Hurwitz stable.
 * Every connected graph on at least 13 vertices with at most 17 edges is strictly Hurwitz stable.
 
-Combining this with Agent 27's [candidate order theorem](minimum-order13-agent27.md), which excludes all graphs on at most 12 vertices, gives the former candidate interval 18<=minimum edge count<=21, now strengthened to 19<=minimum edge count<=21 by the completed [polynomial-state census](polystate-edge-census-agent50.md). Indeed a disconnected graph has the product of its components' independence polynomials, so one nonstable component would itself be a smaller witness. The new census does not repeat the order theorem.
+Combining this with Agent 27's [candidate order theorem](minimum-order13-agent27.md), which excludes all graphs on at most 12 vertices, gives the former candidate interval 18<=minimum edge count<=21, now strengthened to 20<=minimum edge count<=21 by the completed [polynomial-state census](polystate-edge-census-agent50.md). Indeed a disconnected graph has the product of its components' independence polynomials, so one nonstable component would itself be a smaller witness. The new census does not repeat the order theorem.
 
 ## 3. Complete enumeration of trees and unicyclic graphs
 
