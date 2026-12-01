@@ -4,7 +4,7 @@ const assert=(condition,label)=>{if(!condition)throw Error(label);};
 async function runTests(assert, catalogEntry){
   const rev="a".repeat(40),sha="b".repeat(40);
   const marker=x=>`<a name="entry-${x}"></a>`;
-  const mock=(content, calls=[])=>({
+  const mock=(content,calls=[])=>({
     mcp__GitHub__fetch_commit:async a=>{calls.push(["commit",a.commit_sha]);return {result:{commit:{sha:rev}}};},
     mcp__GitHub__fetch_file:async a=>{calls.push(["file",a.path,a.ref]);return {result:{content,encoding:"utf-8",sha}};}
   });
@@ -31,7 +31,23 @@ async function runTests(assert, catalogEntry){
     assert(rejected,"reject ambiguous or absent anchor");
   }
   let rejected=false;try{await catalogEntry({catalog:"other",anchor:"entry-one",revision:rev},mock(doc));}catch(e){rejected=true;}assert(rejected,"reject noncatalog paths");
-  return "11 regression checks passed";
+  const searchDoc=["# Catalog","[intro](../problems/exact/intro.md)",`- ${marker("a")} [proof](../problems/exact/proof.md#theorem) [alias](../problems/exact-other/proof.md)`,`  [review](../problems/%65xact/review.md)`,`- ${marker("b")} [other](../problems/exact-other/no.md)`,`- ${marker("c")} [external](https://example.test/problems/exact/no.md)`,`- ${marker("d")} [root](../problems/exact)`,`- ${marker("dupe")} [proof](../problems/exact/dup.md)`,`- ${marker("dupe")} [second](../problems/exact/dup2.md)`,"```md",`- ${marker("fenced")} [hidden](../problems/exact/hidden.md)`,"```", "## Other", "[unanchored](../problems/exact/other.md)","[bad](../problems/%ZZ/file)"].join("\n");
+  calls=[];
+  const search=await catalogEntry({catalog:"candidate",slug:"exact",limit:1},mock(searchDoc,calls));
+  assert(search.page.total===2&&search.entries[0].anchor==="entry-a"&&search.entries[0].matchingLineCount===2&&search.page.nextOffset===1,"exact slug, decoded path, bounded page");
+  assert(search.matchingLineCount===7&&search.unassignedMatchingLineCount===4&&search.ambiguousMatchingAnchorCount===1&&search.ambiguousMatchingAnchors[0]==="entry-dupe","unanchored and duplicate matches reported, not selectable");
+  assert(search.malformedPercentEncodedLinksSkipped===1&&calls.length===2&&calls[1][2]===rev,"malformed link and immutable revision");
+  const next=await catalogEntry({catalog:"candidate",slug:"exact",revision:rev,offset:search.page.nextOffset,limit:1},mock(searchDoc));
+  assert(next.entries[0].anchor==="entry-d"&&next.page.nextOffset===null,"second page and problem-directory link");
+  const exact=await catalogEntry({catalog:"candidate",anchor:search.entries[0].anchor,revision:search.revision},mock(searchDoc));
+  assert(exact.range.startLine===search.entries[0].range.startLine&&exact.range.endLine===search.entries[0].range.endLine,"same discovery and excerpt boundaries");
+  const none=await catalogEntry({catalog:"candidate",slug:"nonexistent",revision:rev},mock(searchDoc));
+  assert(none.page.total===0&&none.matchingLineCount===0,"empty results distinguished from unanchored hits");
+  for(const opts of [{slug:"exact",anchor:"entry-a"},{slug:"../exact"},{slug:"exact",limit:41},{slug:"exact",offset:3}]){
+    let bad=false;try{await catalogEntry({catalog:"candidate",revision:rev,...opts},mock(searchDoc));}catch(e){bad=true;}
+    assert(bad,"reject invalid slug discovery arguments");
+  }
+  return "Existing excerpt tests and 10 new discovery checks passed";
 }
 
 runTests(assert,catalogEntry).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,14 +1,17 @@
-// Read-only connector helper. Paste catalogEntry into Code Mode and call:
+// Read-only connector helper: paste catalogEntry into Code Mode.
 // text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}));
-// Page using the returned revision and nextOffset. Structural excerpt only.
+// Or discover anchors: text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}));
+// Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
-async function catalogEntry({catalog,anchor,revision=null,offset=0,limit=4000}={}, api=tools){
+async function catalogEntry({catalog,anchor,slug,revision=null,offset=0,limit=null}={}, api=tools){
   const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md"};
   const repository="FlareZ123/sniper";
   if(!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial or extended.");
-  if(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor))throw new Error("Use an exact explicit entry-* anchor.");
+  const search=slug!==undefined;
+  if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
   if(revision!==null&&(typeof revision!=="string"||!/^[a-f0-9]{40}$/i.test(revision)))throw new Error("Use a full commit SHA.");
-  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>8000)throw new Error("Use offset >= 0 and limit 1..8000.");
+  limit=limit??(search?20:4000);
+  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(search?40:8000))throw new Error(search?"Use offset >= 0 and limit 1..40 entries.":"Use offset >= 0 and limit 1..8000 code points.");
   const rev=revision||(await api.mcp__GitHub__fetch_commit({repo_full_name:repository,commit_sha:"main"})).result.commit.sha;
   if(!/^[a-f0-9]{40}$/i.test(rev))throw new Error("Invalid resolved revision.");
   const path=paths[catalog];
@@ -23,10 +26,9 @@ async function catalogEntry({catalog,anchor,revision=null,offset=0,limit=4000}={
     if(fence){visible[i]=false;continue;}
     for(const a of lines[i].matchAll(/<a name="(entry-[A-Za-z0-9._-]+)"><\/a>/g))markers.push({anchor:a[1],line:i});
   }
-  const matches=markers.filter(m=>m.anchor===anchor);
-  if(matches.length!==1)throw new Error("Expected one visible exact anchor; found "+matches.length+".");
-  const marker=matches[0];
-  if(markers.filter(m=>m.line===marker.line).length!==1)throw new Error("Multiple anchors share the selected line; inspect manually.");
+  const names=new Map(),positions=new Map();
+  for(const m of markers){names.set(m.anchor,(names.get(m.anchor)||0)+1);positions.set(m.line,(positions.get(m.line)||0)+1);}
+  const unique=m=>names.get(m.anchor)===1&&positions.get(m.line)===1;
   function heading(i){return visible[i]?(lines[i]?.match(/^(#{1,6})[ \t]+/)?.[1].length||0):0;}
   function bullet(i){return visible[i]&&/^[-*+] +\S/.test(lines[i]);}
   function boundary(m){
@@ -39,23 +41,74 @@ async function catalogEntry({catalog,anchor,revision=null,offset=0,limit=4000}={
     if(heading(m.line))return {start:m.line,head:m.line,level:heading(m.line),kind:"inline-heading"};
     return {start:m.line,head:m.line,level:0,kind:bullet(m.line)?"bullet":"paragraph"};
   }
-  const b=boundary(marker);
-  let end=lines.length;
-  for(const other of markers){if(other.line>marker.line){const next=boundary(other).start;end=Math.min(end,next>marker.line?next:other.line);break;}}
-  for(let i=Math.max(marker.line,b.head)+1;i<end;i++){
-    const h=heading(i);
-    if((h&&(!b.level||h<=b.level))||(!b.level&&bullet(i))){end=i;break;}
+  function section(marker){
+    const b=boundary(marker);
+    let end=lines.length;
+    for(const other of markers){if(other.line>marker.line){const next=boundary(other).start;end=Math.min(end,next>marker.line?next:other.line);break;}}
+    for(let i=Math.max(marker.line,b.head)+1;i<end;i++){
+      const h=heading(i);
+      if((h&&(!b.level||h<=b.level))||(!b.level&&bullet(i))){end=i;break;}
+    }
+    while(end>b.start+1&&!lines[end-1].trim())end--;
+    return {b,end};
   }
-  while(end>b.start+1&&!lines[end-1].trim())end--;
-  const section=lines.slice(b.start,end).join("\n");
-  const chars=Array.from(section);
+  function record(marker,b,end){
+    return {anchor:marker.anchor,anchorLine:marker.line+1,
+      url:`https://github.com/${repository}/blob/${rev}/${path}#L${marker.line+1}`,
+      range:{startLine:b.start+1,endLine:end,kind:b.kind,scope:"structural excerpt, not a proof or completeness assertion"}};
+  }
+  if(search){
+    // Match canonical simple relative Markdown links, not arbitrary name mentions.
+    const root="problems/"+slug, linked=[];
+    let malformedPercentEncodedLinksSkipped=0;
+    for(let i=0;i<lines.length;i++){
+      if(!visible[i])continue;
+      let hit=false;
+      for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g)){
+        const raw=m[1];
+        if(/^(#|\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(raw))continue;
+        let relative;
+        try{relative=decodeURIComponent(raw.split("#",1)[0].split("?",1)[0]);}catch{malformedPercentEncodedLinksSkipped++;continue;}
+        const parts=[];
+        for(const piece of ("results/"+relative).split("/")){
+          if(!piece||piece===".")continue;
+          if(piece===".."&&parts.length&&parts[parts.length-1]!=="..")parts.pop();else parts.push(piece);
+        }
+        const target=parts.join("/");
+        if(target===root||target.startsWith(root+"/"))hit=true;
+      }
+      if(hit)linked.push(i);
+    }
+    const rows=[],assigned=new Set(),ambiguous=new Set();
+    for(const marker of markers){
+      const {b,end}=section(marker);
+      const hits=linked.filter(i=>i>=b.start&&i<end);
+      if(!hits.length)continue;
+      if(!unique(marker)){ambiguous.add(marker.anchor);continue;}
+      hits.forEach(i=>assigned.add(i));
+      const title=Array.from(lines[b.head].replace(/<a name="entry-[A-Za-z0-9._-]+"><\/a>/g,"").trim()).slice(0,160).join("");
+      rows.push({...record(marker,b,end),title,matchingLineCount:hits.length,matchingLines:hits.slice(0,8).map(i=>i+1)});
+    }
+    if(offset>rows.length)throw new Error("Offset exceeds entry count.");
+    const unmatched=linked.filter(i=>!assigned.has(i));
+    return {revision:rev,blob:file.sha,path,slug,
+      scope:"simple problem-local links in visible structural catalog sections only; not exhaustive evidence or a review",
+      matchingLineCount:linked.length,unassignedMatchingLineCount:unmatched.length,unassignedMatchingLines:unmatched.slice(0,20).map(i=>i+1),
+      ambiguousMatchingAnchorCount:ambiguous.size,ambiguousMatchingAnchors:[...ambiguous].slice(0,20),malformedPercentEncodedLinksSkipped,
+      page:{offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},entries:rows.slice(offset,offset+limit)};
+  }
+  const matches=markers.filter(m=>m.anchor===anchor);
+  if(matches.length!==1)throw new Error("Expected one visible exact anchor; found "+matches.length+".");
+  const marker=matches[0];
+  if(!unique(marker))throw new Error("Multiple anchors share the selected line; inspect manually.");
+  const {b,end}=section(marker);
+  const excerpt=lines.slice(b.start,end).join("\n");
+  const chars=Array.from(excerpt);
   if(offset>chars.length)throw new Error("Offset exceeds excerpt length.");
   const next=offset+limit<chars.length?offset+limit:null;
   const links=new Set();
   for(let i=b.start;i<end;i++)if(visible[i])for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g))if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis)\.md#entry-[A-Za-z0-9._-]+$/.test(m[1]))links.add(m[1]);
-  return {revision:rev,blob:file.sha,path,anchor,anchorLine:marker.line+1,
-    url:`https://github.com/${repository}/blob/${rev}/${path}#L${marker.line+1}`,
-    range:{startLine:b.start+1,endLine:end,kind:b.kind,scope:"structural excerpt, not a proof or completeness assertion"},
+  return {revision:rev,blob:file.sha,path,...record(marker,b,end),
     catalogLinks:[...links].slice(0,30),catalogLinkCount:links.size,
     page:{offset,limit,totalCodePoints:chars.length,nextOffset:next},
     text:chars.slice(offset,offset+limit).join("")};
