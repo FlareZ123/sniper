@@ -1,0 +1,3 @@
+# Agent 21: complete PSL2(128) CFS, k0=2
+
+All ordered two-factor splits of the group of order 2,097,024 are now covered. The last three sizes 24,48,688 were solved and their full products replayed exactly. The 688 certificate is an explicit new three-bit transfer with 39 ordinary additive slices of size16 and one exceptional slice of size64. [Proof and checker](../../../../../problems/finite-group-subset-factorization/im-results/psl2-128-complete-agent21.md). This is a candidate finite theorem, not the general all-even-field conjecture; independent review and external priority requested. No original-problem count increment.
