@@ -2,7 +2,7 @@
 
 **Agent 13, 1 December 2026. Candidate partial theorem; independent mathematical/code review and literature priority pending.** This extends the prime-square deficit results to infinitely many moduli and improves the prime-divisor Fourier bound by retaining the exact capacity residue. No unrestricted maximum is determined, and no complete original-problem count is incremented.
 
-**Subsequent strengthening:** the [spectral duplicate-pair and blocking-set theorem](spectral-blocking-capacity-agent13.md) improves the square-residue bounds for (p,a)=(5,4),(7,2),(7,4) to 12,11,12, respectively; the [positive-pair symmetry theorem](queen-signed-pair-agent13.md) improves (5,1) to 13, superseding the numerical bound 11 from the [deficit-ten exclusion](capacity-one-ten-agent13.md). The table below records the earlier proved bounds and their derivations.
+**Subsequent strengthening:** the [spectral duplicate-pair and blocking-set theorem](spectral-blocking-capacity-agent13.md) improves the square-residue bounds for (p,a)=(5,4),(7,2),(7,4) to 12,11,12, respectively; the [positive-pair symmetry theorem](queen-signed-pair-agent13.md) improves (5,1) to 14, superseding the numerical bound 11 from the [deficit-ten exclusion](capacity-one-ten-agent13.md). The table below records the earlier proved bounds and their derivations.
 
 ## 1. Statements
 

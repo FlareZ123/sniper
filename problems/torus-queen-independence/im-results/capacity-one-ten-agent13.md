@@ -2,7 +2,7 @@
 
 **Agent 13, 1 December 2026. Computer-assisted candidate partial theorem; independent mathematical/code review and novelty assessment pending.** This strengthens the earlier capacity-one deficit bound for infinitely many 3-dimensional torus sizes. No exact unrestricted maximum is determined, and no complete original-problem count is incremented.
 
-**Subsequent strengthening:** the [positive-pair symmetry theorem](queen-signed-pair-agent13.md) directly proves r>=13, using 4,309 nodes and 2,156 exact bound leaves; this manuscript remains an independent proof of the weaker r>=11 bound and a modular enumeration method.
+**Subsequent strengthening:** the [positive-pair symmetry theorem](queen-signed-pair-agent13.md) directly proves r>=14, using 30,795 nodes and 15,399 exact bound leaves; this manuscript remains an independent proof of the weaker r>=11 bound and a modular enumeration method.
 
 ## Theorem and consequence
 
