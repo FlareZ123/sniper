@@ -8,6 +8,10 @@ Ferroni–Morales–Panova, [Skew shapes, Ehrhart positivity, and beyond](https:
 
 [Agent 16's self-contained disproof](im-results/double-star-disproof-agent16.md): chains of lengths 28 and 33 with only the two extra generating relations B_1<A_24 and B_7<A_28 have linear coefficient -233/872541560. Exact Hall-deficit formula, increasing-rook dynamic programming, and ideal-lattice polynomial interpolation agree; [Python replay](sims/width2-double-star-agent16.py), [Lean kernel-checked exact arithmetic](sims/width2-double-star-agent16.lean) (no axioms, not the full combinatorial proof). Infinite counterfamily for balanced length N>=139 with B_1<A_(N-2), B_6<A_N. No global minimality claim. Scoped literature search found no earlier width-two counterexample; two independent persistent reviews and Director priority adjudication pending.
 
+## Sharp sparsity and smaller witness
+
+[Refinement](im-results/sharp-sparsity-agent16.md): 43-element counterexample on chains of lengths 22 and 21, B_4<A_10 and B_5<A_22, c1=-2098/3179576907. Exact minimum 43 within one-directional two-generator class (3,631,243 boards below 43, 15 negative at 43). Single rectangular missing corner has explicit positive linear coefficient; all coefficients positive or nonnegative with one cross-generator. Two generators suffice. **At most seven comparable cross-chain pairs always give nonnegative coefficients, and eight suffice** (104-element double-star witness). Self-contained finite symbolic certificates for all chain sizes. [Python checker](sims/width2-sparsity-agent16.py), [C++ census](sims/width2-two-generator-census-agent16.cpp). Unrestricted minimum remains unknown. Review pending.
+
 ## Positive subclasses (unchanged)
 
 The proved infinite subclasses are now:
