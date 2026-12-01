@@ -10,6 +10,7 @@
 - Exact c_infinity(m,n)=2^(1/4) for all m>=2,n>=4, attained by two explicit complex four-dimensional matrices with real symmetric Cartesian parts.
 - [Pauli support theorem](im-results/pauli-sharp-endpoint-agent33.md): exact c_infinity(m,2)=3/(2sqrt2) for every m>=2, attained by a pair of matrices with rational real and imaginary parts. The proof uses a sharp single-pair linear support inequality, uniform in the number of summands.
 - [Pauli subquadratic support theorem](im-results/pauli-subquadratic-agent33.md): exact c_p(m,2)=1 for every m and 1<=p<=2, by a weight-dependent positive-semidefinite quadratic directional estimate; [exact algebra checks](sims/check-pauli-subquadratic-agent33.py).
+- [Hermitian-tuple sharpness threshold](im-results/tuple-operator-threshold-agent33.md): for r components and m summands, operator bound min(sqrt(m),r^(1/4)) is attained exactly when n>=m²+m (m<=sqrt(r)) or n>=r+ceil(sqrt(r)) (m>=sqrt(r)), for m,r>=2. Equality-lifting and Schur complements give necessity, explicit orthogonal/Fourier frames give sufficiency. Consequently n=3 has a uniform strict gap below 2^(1/4), even over all m.
 - A one-variable explicit lower bound proves c_p>1 for every p>2, m>=2,n>=4; the Pauli witness also gives a finite-p lower bound. [Four-dimensional exact checks](sims/check-four-dimensional-agent33.py) and [Pauli symbolic checks](sims/check-pauli-endpoint-agent33.py) support the analytic proofs.
 
 ## Remaining obligations
