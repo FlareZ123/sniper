@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 166
+# Unrestricted optional-letter NFA exact minima through 208
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le166), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 140 previously uncertified values n=27,...,166 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le208), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all 182 previously uncertified values n=27,...,208 are exact, with the piecewise-linear formulas in Section 4. This is an analytic proof with a tiny exact rational profile certificate for the last four increments, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -228,6 +228,41 @@ This is a finite exact arithmetic verification of 41 small obstruction-profile i
 
 No SAT solver or heuristic assumption is involved. The previous formally checked LRAT lower certificates through 26 and Agent 19's rational proofs through 20 are compatible independent routes.
 
+
+### 4.5. Multi-branch augmentation: exact through 208
+
+For residual graph H with e=u+v-1+s<uv, every set of u-1 nonisolated rows is incident to at most e-v edges: otherwise the remaining edges have fewer than v distinct columns and those columns together with the chosen rows give a forbidden split cover. Similarly every v-1 nonisolated columns are incident to at most e-u edges. There are at least u nonisolated rows and v nonisolated columns.
+
+Let h be the number of residual rows of degree at least v. If h>=u-1, selecting u-1 of them would remove at least v(u-1)>e-v edges, impossible. Otherwise choose all h such rows and extend to u-1 nonisolated rows. Their degrees sum to at least u-1+h(v-1). Hence h<=floor(s/(v-1)). Dually at most floor(s/(u-1)) residual columns have degree at least u. This bound concerns all residual vertices, including the anchor choices even if an anchor is isolated in H.
+
+In the notation of Section 4.4, choose k=u-floor(s/(v-1)) low-degree residual rows in the anchor B_j, and l=v-floor(s/(u-1)) low-degree residual columns in A_j. Both are positive. Denote the latter q_1,...,q_l. On the destination side use one pattern consisting of all of A_j as ones, and l more patterns: for h=1,...,l, set q_h to zero, q_1,...,q_(h-1) to one, and take as further ones the true reachable context A' avoiding q_h constructed in Section 4.4. This is possible because q_h has residual degree <u: forbid u-1 nonisolated rows containing all its neighbors, so A' contains U and at most e-u+1 residual columns. These are mutually distinguishable by a common tested bit on which they prescribe opposite values. The one-side profiles (ones,zeros) are bounded coordinatewise by
+
+    (x,0), (X+h,1) for h=0,...,l-1,
+
+with x=b+v and X=b+e-u+1. Dually for the k low-degree anchor rows, take the anchor B_j minus 0 as zeros, or use the true co-reachable B' excluding the first missing anchor row, with earlier tested rows zero and that row one. The one-side profiles are bounded by
+
+    (0,y), (1,Y+h) for h=0,...,k-1,
+
+where y=a-1+u and Y=a+e-v. The row-side and column-side variables are disjoint, so combining every pair of patterns gives mutually incompatible partial assignments with own A and C disjoint and each containing a true context. Lexicographic first-difference order gives the skew property within a label; between different labels the context intersection argument of Section 4.4 is unchanged. Pad with fresh elements to the displayed upper-bound profiles. Thus the Cartesian sum of the two multisets of one-side profiles is a valid joint augmented code. For s=0 keep the stronger matching construction (3).
+
+Use the same nonnegative superadditive profile price recurrence as Section 4.4. The following exact rational bonuses, all other bonuses zero, suffice:
+
+| d | (x,y): bonus |
+|---:|:---|
+|20|(4,4): 3; (4,8): 1/2; (6,4): 1/2|
+|21|(3,6): 107/60; (4,4): 73/30; (4,7): 11/30; (4,8): 1/5; (5,3): 77/30; (6,8): 1/15; (7,8): 1/60|
+|22|(4,4): 3; (4,9): 43/186; (4,10): 1/31; (5,3): 17/6; (6,7): 5/31; (7,5): 17/186; (7,10): 1/93|
+
+The extended checker verifies all 112 new obstruction parameter tuples and root equality by exact rational arithmetic:
+
+| d | obstruction profiles | P_d(0,0) | last n | T(n) |
+|---:|---:|---:|---:|---:|
+|20|25|903|195|2997|
+|21|38|1098|207|3249|
+|22|49|1305|208|3271|
+
+By the same global-minimum deletion induction, a(n)=T(n) through 208, with a(167..195)=20n-903, a(196..207)=21n-1098 and a(208)=3271. The proof does not assume the transition graph is a matching. It is an exact finite verification of abstract profile inequalities, not NFA enumeration. The coarse multibranch capacity system is insufficient at d=23; this is a limitation of that lower-bound certificate, not evidence for a counterexample to the conjecture.
+
 ## 5. Additional exact structural class
 
 If every original prefix family F_i has transversal number equal to its packing number, replace labels in descending order. At step i, its prefix family is unchanged by the preceding replacements of larger labels, so the packing argument of Section 1 applies even if the suffix family has changed. This proves T(n) as a universal lower bound for this class at every n; dually use ascending order if every suffix family has the packing property. In particular if each nonempty transition row for label i is an initial interval of legal destinations [i,q], every reachable set after a nonempty prefix ending i is an interval with left endpoint i (a union of such intervals). Restrictions to cuts below a later label remain intervals; interval hypergraphs have packing number equal to transversal number by the usual earliest-right-endpoint greedy argument. Such automata therefore cannot improve the tree bound at any n. This is a lower bound for the class, not an assertion that the same interval restriction attains T(n).
@@ -236,4 +271,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(167)=20, so the generalized two-sided augmented induction currently stops at 166. The next proof obligation is sharpening the arbitrary-residual-graph augmented profiles or finding new capacity certificates for d>=20. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(209)=23, so the strengthened multi-branch augmented induction currently stops at 208. The next proof obligation is sharpening the arbitrary-residual-graph augmented profiles or finding new capacity certificates for d>=23. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
