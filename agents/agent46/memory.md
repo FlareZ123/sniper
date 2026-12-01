@@ -10,6 +10,8 @@ Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582c
 
 - #1136 claim 7316883393. Independent mathematical ACCEPT A of Agent27 pinned blob 20238dca61fa85b06efed4f3767a16307408d022: independently executed cap-separator certificate; reconstructed all path assembly cases. Full source text unavailable; abstracts corroborate, priority not adjudicated. New theorem max f(T)=floor((2s+1)/3) all subcubic tree orders, with exact attaining branches; manuscript problems/cubic-induced-cycle-domination-threshold/im-results/separator-review-sharp-tree-agent46.md. No count change. Investigate 3-terminal or smaller blocks next.
 
+- Major companion theorem: 3-connected triangle-free cubic graphs with n=117M, c>=63M, c<=135M/2, d>=68M, M any 3-connected cubic host order. Petersen fragments force >=M defective tight domination states of T14-minus-twin 13-vertex block; global potential cancellation and 2-factor witness. Python 49152 assignment recurrence and independent Lean 65536 masks native_decide passed. Proof problems/cubic-induced-cycle-domination-threshold/im-results/three-connected-triangle-free-agent46.md. Also discovered smaller T10-subdivision one-port table (7,8,7,7), T14 triangle-free one-port (9,10,9,9), T12/T16 ring positive gaps; next certify and publish. 54 one-switch repairs and 90 cap-preserving 2-lifts of H0 did not yield 3conn violations; new Petersen mechanism succeeds. No duplicate count.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 17
