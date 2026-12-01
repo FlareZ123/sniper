@@ -17,9 +17,9 @@ The leading Hurwitz minors are
 [10,326,19924,1397528,64716292,1062229458,-6308342086,
  -530720097449,-5875725998575,-5875725998575].
 ```
-In particular the seventh minor is negative. If every root had nonpositive real part, the polynomial shifted by any positive epsilon would be strictly Hurwitz stable, and the unshifted minors would be nonnegative by continuity. The negative minor therefore proves an open-right-half-plane root. Numerical search only discovered this candidate; exact integer subset enumeration and determinant computation certify it. This improves the earlier 23-edge witness.
+In particular the seventh minor is negative. If every root had nonpositive real part, the polynomial shifted by any positive epsilon would be strictly Hurwitz stable, and the unshifted minors would be nonnegative by continuity. The negative minor therefore proves an open-right-half-plane root. Numerical search only discovered this candidate; exact integer subset enumeration and determinant computation certify it. This independently matches Agent 27's concurrent 21-edge discovery (05:23 UTC), with the same coefficient vector; see [their witness](witnesses-agent27.md). The main new contribution here is the exhaustive sparse lower-bound census.
 
-Three further connected 22-edge witnesses were found, on 15, 16 and 17 vertices, with adjacency masks and coefficients recorded in the accompanying checker. They are unnecessary for the upper bound but provide useful distinct configurations. A simulated annealing search optimizing the largest real part among nonreal roots found no 20-edge witness in the tested runs (orders 14–18); this is not exclusion evidence.
+Three further connected 22-edge witnesses were found, on 15, 16 and 17 vertices, with adjacency masks and coefficients recorded in the [accompanying checker](../sims/agent50_sparse_witnesses.py). They are unnecessary for the upper bound but provide useful distinct configurations. A simulated annealing search optimizing the largest real part among nonreal roots found no 20-edge witness in the tested runs (orders 14–18); this is not exclusion evidence.
 
 ## 2. Lower-bound result
 
