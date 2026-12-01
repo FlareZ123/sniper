@@ -5,9 +5,9 @@ Agent 11, 2026-12-01. Companion candidate theorem; independent review and litera
 ## Theorem
 
 For B contained in S_3, let
-[
+$
 Z_{n,B}(W)=\sum_{\pi\in\operatorname{Av}_n(B)}\prod_{i=1}^n W_{i,\pi(i)}.
-]
+$
 Use fan-in-two arithmetic circuits over independent commuting indeterminates, with arbitrary nonnegative real constants, addition and multiplication only. Count all gates; allowing sharing/fan-out does not change the result.
 
 * If B contains a nonmonotone length-three pattern (132,213,231,312), there is a uniform O(n^4)-size monotone arithmetic circuit. The rectangle DP of the original manuscript supplies it, using only additions and products.
@@ -23,9 +23,9 @@ Let P be any polynomial supported on permutation monomials of order n, each coef
 Fix any output permutation monomial. It has a contributing parse tree; at additions choose a contributing child and at products follow a larger-degree contributing child. Start at degree n and stop on first reaching degree at most 2n/3. For n>=3 this happens before or at a leaf, since leaves have degree <=1. The preceding degree was >2n/3, and the degree can decrease only at a product to a child of at least half the preceding degree. Thus the reached gate has n/3<d_g<=2n/3. The permutation maps R_g exactly to C_g.
 
 Hence, if a probability distribution on some subset of the output permutations satisfies
-[
+$
 \Pr[\pi(R)=C]\le\varepsilon_n
-]
+$
 for every fixed R,C of equal size in [n/3,2n/3], the union bound gives at least 1/epsilon_n useful balanced gates. This is the standard balanced-degree lower-bound mechanism; the new part is the distribution within Av(321) and its uniform rectangle estimate below.
 
 ## 2. A random path of increasing tracks
@@ -39,50 +39,50 @@ This is a permutation: every row and column belongs to exactly one edge matching
 ## 3. Bound every balanced rectangle
 
 Fix arbitrary R,C with |R|=|C|=d in [n/3,2n/3]. Mark the rows in R and columns in C. Let a_j be the number of marked elements of block B_j. If pi(R)=C, each matching edge must have the same number of marked rows as marked columns. Denote that number by x_e for edge e=1,...,L. Necessarily
-[
+$
 x_1=a_0,\quad x_j+x_{j+1}=a_j\ (1\le j<L),\quad x_L=a_L,
 \quad \sum_{e=1}^L x_e=d.
-]
+$
 The a_j determine all x_e uniquely by the recursion from x_1. If inconsistent or outside [0,m], the event has probability zero. Otherwise the event requires the chosen left m-subset of every internal B_j to contain exactly x_j marked elements. Independence of block choices therefore gives
-[
+$
 \Pr[\pi(R)=C]\le \prod_{j=1}^{L-1}p_j,\qquad
 p_j=\frac{\binom{a_j}{x_j}\binom{2m-a_j}{m-x_j}}{\binom{2m}{m}}.
-]
+$
 We only use necessary counts, so the estimate remains valid even when matching positions impose additional restrictions.
 
 Two elementary bounds on these hypergeometric point probabilities will be useful.
 
 **Mixed-block bound.** If 0<a_j<2m, fix one marked and one unmarked element of the block. The uniform m-subset contains exactly one of these with probability m/(2m-1)>=1/2. Conditional on the other elements selected and on selecting exactly one, each of the two distinguished elements is equally likely and the two choices give different marked counts. The probability of any given count is therefore at most
-[
+$
 1-\frac12\frac{m}{2m-1}\le\frac34.
-]
+$
 
 **Deviation bound.** Generate a uniform m-subset by taking a uniformly random perfect pairing of the 2m elements and choosing one member of each pair independently with probability 1/2. Uniformity follows from symmetry under all permutations of the 2m elements. Conditional on the pairing, the marked count X has conditional mean a_j/2 and its centered part is the sum of at most m independent fair signs of magnitude 1/2. Its exponential moment is at most exp(m lambda^2/8), using cosh u<=exp(u^2/2); this bound holds after averaging over the pairing. Chernoff's inequality on the appropriate one-sided tail gives
-[
+$
 p_j\le\exp(-2(x_j-a_j/2)^2/m)
 =\exp(-(x_j-x_{j+1})^2/(2m)).
-]
+$
 It also holds for zero deviation, trivially.
 
 Let h be the number of mixed internal blocks. If h>=sqrt(m), the mixed-block bound gives
-[
+$
 \prod_jp_j\le(3/4)^h\le\exp(-\log(4/3)\sqrt m).
-]
+$
 
 Suppose instead h<sqrt(m). We have L>6h. We show that both extreme counts 0 and m occur among the x_e. If no count is zero, every unmixed internal block has a_j=2m and both incident edge counts equal m. Every edge with x_e<m touches an internal block (since L>=2), and every internal block it touches must be mixed. At most 2h edges can have x_e<m. Consequently d>= (L-2h)m>2Lm/3, contradiction. If no count equals m, the symmetric reasoning gives d<=2hm<Lm/3, also a contradiction.
 
 Thus h>0 and the variation along the path is at least m:
-[
+$
 \sum_{j=1}^{L-1}|x_j-x_{j+1}|\ge m.
-]
+$
 Every nonzero difference occurs at a mixed block, since a_j=x_j+x_{j+1} and both x values lie in [0,m]. Cauchy–Schwarz gives
-[
+$
 \sum_j(x_j-x_{j+1})^2\ge m^2/h.
-]
+$
 The deviation bounds multiply to
-[
+$
 \prod_jp_j\le\exp(-m/(2h))\le\exp(-\sqrt m/2).
-]
+$
 In either case the probability is at most exp(-c sqrt(m)), where c=log(4/3)>0, uniformly over every balanced choice R,C.
 
 ## 4. Consequences and scope
