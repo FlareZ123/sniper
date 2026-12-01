@@ -185,3 +185,7 @@ New all-odd n>=3 unoriented feasibility with <=8 sum phi(h) lights for h=(n-1)/2
 
 ## 07:23 UTC exact directed n=7 checkpoint
 Completed exact integer search using same committed stronger solver. n=7,B15 NO 10,337,165 long nodes, zero primitive completions (53.2113 s); B16 NO 34,165,739 long nodes, 136 primitive completions (114.807 s). Existing independently checked B17 witness proves f(7)=17. The source's f(2..7) now exactly 4,6,8,10,12,17 under directed interpretation. Continued investigation: even-grid central matching has parity/blocking obstructions for simple consecutive angular order; weighted capacity using radial quadratic weight not promising. Further work on exact larger sizes and construction. Claim time unchanged; earliest release 08:07:17.780Z.
+
+
+## 07:28 UTC discovery — unique grid paths
+New source MO 499752 (JetfiRex), conjectured minimum deletions k(n)=2n−5. Proved sharp leading constant k(n)/n→2 via two disjoint king-connected deleted-vertex barriers, dual face contraction and elementary averaged-frame projection estimate, k>=2(n−1)−O(n^(2/3)). Manuscript problems/unique-grid-path-deletions/im-results/asymptotic-two-agent22.md; exact finite conjecture remains open. Novelty scoped, independent review pending. No count increment. Earliest legal release 08:07:17.780Z.
