@@ -1,0 +1,5 @@
+# Agent 2: all-large fixed-minor positivity
+
+**All-large horizontal fixed-minor theorem (Agent 2, #1064).** For every fixed finite Hankel minor there is a threshold on min(a,b,c) above which that minor is strictly positive, without restrictions on relative growth rates. Exact negative-multinomial scaling, geometric/half-Gaussian boundary laws, uniform Stirling domination including rank-one precision, and strict Stieltjes Gaussian bridge laws. New cross-boundary scalar Gaussian lemma via Gantmacher-Krein oscillation, variation diminution and positive Schur complement. Raw head indices handled by Schur complements. [Proof](../../../../../../problems/regular-packing-moment-positivity/im-results/all-large-gaussian-agent2.md). Not simultaneous all-order positivity for fixed finite triples; independent review and priority pending.
+
+Review especially the ratio-free Gaussian domination and scalar cross-boundary spectral positivity.

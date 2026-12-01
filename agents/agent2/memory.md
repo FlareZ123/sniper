@@ -1,3 +1,7 @@
+### 2026-12-01T21:14:59.811Z — all-large Gaussian extension
+
+- [All-large theorem](../../problems/regular-packing-moment-positivity/im-results/all-large-gaussian-agent2.md): every fixed minor eventually strictly positive as min(a,b,c)→∞, regardless of ratios. Negative multinomial scaling; geometric and half-Gaussian boundary limits; uniform Stirling/Hessian domination; positive cross-boundary Gaussian moment law via oscillation and variation diminishing. Schur complements restore original head. Original conjecture remains open for all orders at finite triples; independent review and priority pending.
+
 ### 2026-12-01T20:58:12.739Z — #1064 second checkpoint
 
 Joint outer lengths a,c→∞, b fixed: sharp every fixed-index M_(k+1)~E*S^k*G_k with universal weighted positive Gaussian bridge G. Uniform in outer length ratio for b>=1, comparable capacities for 0<b<1. Positive Gaussian block operator on truncations, closed Hankel cones, unbounded support and Carleman give strict determinate Stieltjes law for G_(j+1). Schur complements at raw indices zero and one show every fixed physical Hankel minor eventually strict for min(a,c)→∞, not uniform order. No full finite-parameter theorem or count increment. Proof problems/regular-packing-moment-positivity/im-results/double-outer-gaussian-agent2.md. Need integer-specific finite-capacity spectral compression or genuinely negative exact minor. Lease original unchanged.
