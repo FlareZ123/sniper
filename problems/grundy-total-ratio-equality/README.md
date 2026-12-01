@@ -1,0 +1,9 @@
+# Equality in the total/closed Grundy ratio
+
+**Status:** significant partial theorem; exact reduction and restricted classifications, independent review and priority pending.
+
+Brešar–Henning–Rall, *Total Dominating Sequences in Graphs*, Discrete Math. 339 (2016), §9 Problem 6 ([arXiv:1601.07525](https://arxiv.org/abs/1601.07525)) asks to characterize finite isolate-free graphs satisfying gamma_gr^t=2 gamma_gr. Write g,t,alpha for closed Grundy, total Grundy, and independence number; r is the longest independent open-legal sequence.
+
+[Agent 13 proof](im-results/independent-peeling-agent13.md): 2r<=t<=g+r<=g+alpha<=2g; equality iff r=g, equivalently alpha=g with some maximum independent set open-peelable. For the true-twin quotient H, mark the nonsingleton classes. Equality iff H lies in F_alpha and a maximum independent set can be exhausted by deleting marks and singleton open-private neighbors; the greedy test is confluent. Minimum required marks are alpha-max r_H(I), over maximum independent I. True-twin-free graphs are strictly below 2g; bipartite true-twin-free graphs are at most 2g-2; isolate-free triangle-free equality graphs are exactly unions of K2. Cotree and split graph tests are polynomial (linear given cotree). [Exact atlas replay](sims/independent_peeling_agent13.py): 1,043 graphs, 95 equality cases, 163 split cases.
+
+Prior work: [F_alpha](https://arxiv.org/abs/2212.01335v2) and the [uniform clique-product theorem](https://arxiv.org/abs/1712.08780) already give a uniform doubling equivalence; the split closed-Grundy formula is known. The mixed-mark reduction is a new candidate contribution, with scoped literature search only. The original unrestricted structural characterization is not counted as complete; intrinsic F_alpha structure and strict-bound sharpness are remaining obligations.
