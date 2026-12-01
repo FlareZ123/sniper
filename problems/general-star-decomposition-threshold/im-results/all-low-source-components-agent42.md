@@ -28,7 +28,7 @@ The proof below produces low scores 3 or 4 in all cases. These conditions are su
 
 ### Proof
 
-For type 1, use zero slots. An isolated high may be a sink; for minimum H-degree five, use the known [minimum-degree-five orientation theorem](../../multipartite-star-decomposition/im-results/degree-sum-three-agent50.md) inside C.
+For type 1, use zero slots. An isolated high may be a sink; for minimum H-degree five, use the known [minimum-degree-five orientation theorem](../../multipartite-star-decomposition/im-results/minimum-degree-three-agent50.md) inside C.
 
 For type 2, orient all H-edges from the specified class A to the other class. Each vertex of A has legal internal outdegree unless it has H-degree two. Such a vertex has exactly four low neighbors, so allocate one slot using its four incidences (one unit); reversing the assigned edge gives score three. Others require no slot. This covers all even cycles, odd-order paths, and stars with 2, 3, 4 or 6 leaves.
 
