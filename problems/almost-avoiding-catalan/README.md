@@ -2,7 +2,7 @@
 
 **Complete affirmative candidate for Brignall–Ekhad–Smith–Vatter, Conjecture 11 (both clauses).** Not yet independently reviewed; no verified solution count change.
 
-Source: Robert Brignall, Shalosh B. Ekhad, Rebecca Smith, Vincent Vatter, *Almost avoiding permutations*, Discrete Mathematics 309 (2009), 6626–6631, DOI [10.1016/j.disc.2009.06.027](https://doi.org/10.1016/j.disc.2009.06.027), [arXiv:2007.15111v1](https://arxiv.org/abs/2007.15111), §4 Conjecture 11. The authors define (C^{+t}) by deletion of **at most** (t) entries; it is not bounded occurrence count. They conjecture for every fixed (t) that both ordinary generating functions for (\operatorname{Av}(231)^{+t}) and (\operatorname{Av}(321)^{+t}) belong to (\mathbb Q(x,\sqrt{1-4x})) (the source says rational in these two quantities). The earlier (t=1) enumeration is not the new claim. Problem 10 (an explicit length-preserving injection between the two (t=1) classes) remains separate.
+Source: Robert Brignall, Shalosh B. Ekhad, Rebecca Smith, Vincent Vatter, *Almost avoiding permutations*, Discrete Mathematics 309 (2009), 6626–6631, DOI [10.1016/j.disc.2009.06.027](https://doi.org/10.1016/j.disc.2009.06.027), [arXiv:2007.15111v1](https://arxiv.org/abs/2007.15111), §4 Conjecture 11. The authors define $C^{+t}$ by deletion of **at most** $t$ entries; it is not bounded occurrence count. They conjecture for every fixed $t$ that both ordinary generating functions for $\operatorname{Av}(231)^{+t}$ and $\operatorname{Av}(321)^{+t}$ belong to $\mathbb Q(x,\sqrt{1-4x})$ (the source says rational in these two quantities). The earlier $t=1$ enumeration is not the new claim. Problem 10 (an explicit length-preserving injection between the two $t=1$ classes) remains separate.
 
 ## Result
 
