@@ -57,3 +57,19 @@ For the unamplified J* of order 104, the weighted cycle enumeration additionally
 The third explicit selection array (FULL_0) is for H(J*) itself and has total slack 2, so gamma_(1,2)(H(J*))-c_ind(H(J*))=1 by the previously proved positivity. This proves strictness of the general upper bound even on a simple 3-connected bipartite host.
 
 Local exact replay of all three arrays and the strengthened weighted enumeration passed. These exact witnesses strengthen the same companion result; independent review and external priority remain pending.
+
+## 5. Pairing bad cycles further improves the upper bound
+
+Fix any spanning 2-factor D of K, let r(D) be its number of 2-mod-4 cycles, and form a graph Q_D whose vertices are these bad cycles, with adjacency when an edge of the complementary perfect matching joins them. Write nu(Q_D) for its maximum matching size. Then
+
+    gamma_(1,2)(H(K)) - c_ind(H(K)) <= min_D [r(D) - nu(Q_D)].
+
+In particular, if some D has exactly two bad cycles joined by a complementary matching edge, the gap is at most one (and exactly one if rho_4(K)>0).
+
+**Proof.** Take a maximum matching of Q_D, selecting disjoint pairs of bad cycles and one complementary matching edge for each pair. The unpaired bad cycles are handled as in Section 1 with one slack-two F defect each. Good cycles are handled tightly. Consider a chosen pair C1,C2 with complementary matching edge uv, u in A intersect C1 and v in B intersect C2 (reverse the names of the cycles if needed). Choose one of v's two cycle neighbors w in A intersect C2. Change uv from mixed to 11 and vw from a cycle edge to mixed. All other complementary matching edges remain mixed.
+
+On C1 give both cycle edges at u type 00, toggling at every other A-vertex and keeping labels at B-vertices. The other A-vertices are even in number, so this closes consistently. The exceptional u has types 00,00,11, a feasible F state of slack 1. On C2 minus edge vw, a path from w to v, give its first and last edges type 11, toggling at all internal A-vertices and keeping labels at all internal B-vertices. This is possible since the number of internal A-vertices is even. Vertex v now has two type-11 edges (uv and its remaining cycle edge) and one mixed edge vw, so is tight and selected. At w, its remaining cycle edge is 11, its port on vw is 01 (interior bit 0, exterior bit 1), and its original complementary matching edge is mixed in either orientation, determined by the selection of its other bare endpoint. The exact local table gives slack 1 for both patterns 01,01,11 and 01,10,11. Every other A-vertex of the paired cycles has one 00, one 11, one mixed port; every other B-vertex is tight.
+
+Choose each B-bit as its common nonmixed edge label and set the F-bit on each mixed edge opposite its B-bit. These assignments respect every edge, including matching edges linking distinct pairs or other cycles, because every F pattern used allows the resulting mixed orientations. In particular w's moved mixed edge is forced 01 as required, and its original matching edge is unrestricted. Different chosen pairs have disjoint cycle vertex sets, so their changes do not conflict. Each pair costs total slack two, rather than four for two separate exceptional A-vertices. Total slack is at most 2(r(D)-nu(Q_D)), and summing adjusted weights proves the bound. QED.
+
+The accompanying Python checker asserts exact slack 1 for all permutations of the three patterns used here. Local replay of those table entries passed. This is an analytic extension of Section 1; it does not assert that the improved upper bound is always attained.

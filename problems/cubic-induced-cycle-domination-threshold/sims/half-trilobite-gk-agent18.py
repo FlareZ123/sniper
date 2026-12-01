@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact standard-library certificate for the half-trilobite construction."""
-from itertools import combinations
+from itertools import combinations, permutations
 
 # Georges-Kelmans graph; incidence labeling from 25 triples.
 D = {0: [25, 26, 38], 1: [25, 29, 35], 2: [29, 30, 34], 3: [25, 27, 30], 4: [28, 29, 31], 5: [30, 31, 33], 6: [31, 32, 37], 7: [28, 32, 33], 8: [27, 28, 34], 9: [26, 27, 35], 10: [33, 34, 35], 11: [26, 36, 46], 12: [32, 36, 42], 13: [36, 37, 38], 14: [39, 40, 47], 15: [40, 41, 43], 16: [38, 41, 42], 17: [42, 43, 49], 18: [41, 44, 49], 19: [40, 44, 48], 20: [39, 44, 45], 21: [37, 39, 46], 22: [45, 46, 47], 23: [43, 45, 48], 24: [47, 48, 49]}
@@ -101,6 +101,11 @@ def check_fragment():
         for e in range(8):
             if (p & e).bit_count() == 2 and (p ^ e).bit_count() == 1:
                 assert 2*mn[p,e]-p.bit_count()+e.bit_count() <= 17
+    for types in [(0,0,3),(1,1,3),(1,2,3)]:
+        for t in set(permutations(types)):
+            p=sum((x>>1)<<i for i,x in enumerate(t))
+            e=sum((x&1)<<i for i,x in enumerate(t))
+            assert 2*mn[p,e]-p.bit_count()+e.bit_count() == 16
     print('fragment: 8192 internal masks x 8 exterior masks, all boundary assertions passed')
 
 
