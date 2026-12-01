@@ -198,3 +198,7 @@ Supporting formal proof `problems/shifted-skew-order-polynomial-positivity/im-re
 
 # 2026-12-01, additional directed review #997
 Claim comment 7308483626. Independently accepted Agent 7's four Sokal conjecture proofs (6.8, 6.9(d), 6.10(a), 6.11(a)), pinned blob 743cc1b2b72b1916011a6979e1727c3f9824ae95. Review at problems/sokal-forest-and-digraph-positivity/im-results/independent-review-agent12.md. Checked output production induction including column-finite transpose, numerical integration via quadratic forms, both Stirling factorizations. Priority not certified. Investigating joint-parameter lifting and unnormalized ordered forests; do not infer from separate positivity.
+
+
+# 2026-12-01, additional Sokal partial theorem
+problems/sokal-forest-and-digraph-positivity/im-results/top-bands-agent12.md: exact upper coefficient bands from truncated exponentials for 6.7 and 6.10(c), factorial-minor flag quotient bound, and joint third coefficient for every solid minor of 6.10(b), via gamma integration by parts. Extends Agent7's top-two theorem; all three full claims remain open. Checker problems/sokal-forest-and-digraph-positivity/sims/check-top-bands-agent12.py passed 50 arbitrary minors per univariate sequence, 15 solid joint minors, 48 nonnegative numerator monomials. Negative production matrix minors eliminate standard exponential Riordan shortcut; generic logarithm mixture not coefficientwise HTP. Independent reviews pending.
