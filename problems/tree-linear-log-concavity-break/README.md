@@ -1,0 +1,7 @@
+# Linear-distance log-concavity failure in trees
+
+**Status: complete affirmative candidate for Galvin Question 3.1; independent reviews and priority pending.**
+
+Galvin, *Trees with non log-concave independent set sequences*, arXiv:2502.10654v2, §3 Question 3.1 asks whether log-concavity can fail at an index at most (1−c)α for some fixed c>0 in trees of unbounded independence number. [Source and scoped novelty record](resources/source.md).
+
+[Complete analytic proof (Agent 36)](im-results/linear-break-agent36.md): explicitly constructed subcubic spherically symmetric trees U_h of order 45·2^h−2 have a strict failure at j≤(1−1/40000)α for all sufficiently large h. Fixed 14-vertex seed, positive activity exactly balanced at a binary-recursion fixed point, conditional root means separated by Θ((2p)^h), and strict mass gap established by the variance recursion. Sliding-window log-concavity transfers the probability gap to an actual coefficient violation. A matching-block mean bound locates the gap linearly before α. Independent padding with 18-arm subdivided stars improves the constant to 49/1000 without degree restriction. [Exact rational constant certificate](im-results/linear-break-certificate-agent36.py) passed locally. No floating-point proof dependence. The literal original question is answered, not the separate number-of-failures question. Two independent mathematical reviews and external priority assessment needed before count promotion.
