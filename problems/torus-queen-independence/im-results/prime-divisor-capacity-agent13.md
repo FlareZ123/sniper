@@ -14,7 +14,7 @@ Let r=n^2-|S| for any independent placement of queens in (Z/n)^3. If p=5 or 7 an
 |7|2|9|residue-sensitive Parseval; also integer dual slack|
 |7|4|10|residue-sensitive Parseval|
 
-If v_5(n)=2 then r>=8, and if v_7(n)=2 then r>=7. These two latter statements follow from the previous prime-square moment certificates by extending them to arbitrary integer arrays with line capacity coprime to p. The first table and the extension remain valid even if n has other forbidden primes; combine with any stronger applicable bound.
+If v_5(n)=2 then r>=8 (strengthened to r>=9 by the subsequent [deficit-eight quartic theorem](deficit-eight-p5-agent13.md)), and if v_7(n)=2 then r>=7. These two latter statements follow from the previous prime-square moment certificates by extending them to arbitrary integer arrays with line capacity coprime to p. The first table and the extension remain valid even if n has other forbidden primes; combine with any stronger applicable bound.
 
 ## 2. Projection and exact capacity residue
 
