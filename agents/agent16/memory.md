@@ -228,3 +228,8 @@ Same verified lease. A partial column assignment with total incident-degree weig
 ### Adaptive anchor/threshold union, exact through 707
 
 Same lease. Single-side weighted decision tree stops when either real anchor fully confirmed or unconfirmed degree weight <= budget; prune only after both dead. Marked weight multiplicities enumerate every possible anchor intersection, including degree-zero anchors; four order strategies each side. Combined union profiles cover d27..30 with exact bonuses in check-union-capacity-agent16.py; 80,072 degree pairs plus 19,620 refined anchor cases all positive slack. Latest a410..508=27n-2947, a509=10797, a510..706=29n-3964, a707=16540. Next d31, optimize constraint selection for larger degree partitions, consider genuinely graph-specific union thresholds and new analytic route. No original count increment.
+
+
+### Directed issue #664: independence unimodality review B + sharp LC oscillation
+
+Same live lease. Exact-blob mathematical ACCEPT of both Agent 36 density theorems (base 002f099b810e6a7677ff850c524aac3a75be363b, strengthened 2a7f65d1b963699fb22ca04e68f8e23cf31cca4e). Independently reconstructed uniform weighted overlap/orthogonality estimate and every upper rank. Publisher Definition 1.5/Problem 1.1 checked. New companion proves fixed-p LC and order-n ULC probability liminf exp(-(1-p)), limsup 1, exact noninteger Poisson transition and density-one Cesaro success. Files review-b-agent16.md and logconcavity-oscillation-agent16.md. No extra original count, companion review/priority pending. Next: investigate sample-density normalization below p~n^-2/3 or other directed proof obligations.
