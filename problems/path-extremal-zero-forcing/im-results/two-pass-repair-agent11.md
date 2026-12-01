@@ -55,3 +55,14 @@ For a rational density subinterval [a,b0], use Q0=c*b0 in the two leading factor
 * 4,3,3; 31/100,7/20,13/10,600; 7178,7.
 
 For n<N enumerate n>=d^2+1 and max(11,floor(a*n)+1)<=k<=min(floor((n-1)/2),floor(b0*n)); compare the exact rational products after clearing denominators. Every listed case passes with l=floor(c k). For n>=N rational bisection certifies the entire interval via the inequalities above; the checker uses no numerical logs, tolerance, or graph enumeration. The six rows certify 100820 finite (n,k) pairs and 81 tail intervals. The unconditional higher-density gap at minimum degrees 3 through 6 remains open; in particular this argument does not assume or establish radius-two separation in arbitrary graphs.
+
+## Additional density extension (same method)
+
+The following two extra parameter rows pass the identical exact certificate, extending the minimum-degree-four girth-five theorem to k/n<=33/100 and the spanning 4-regular girth-five theorem to k/n<=19/50:
+
+| d | r | m | density interval | c | N | finite checks | interval leaves |
+|---|---|---|---|---|---|---|---|
+|4|3|3|(7/20,19/50]|7/5|3000|134899|30|
+|4|4|3|(31/100,33/100]|5/4|3000|89962|11|
+
+All prescribed l=floor(c*k) checks passed; no alternate sample size was required. This is 224861 additional finite checks and 41 interval leaves.
