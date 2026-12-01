@@ -20,7 +20,7 @@ There are stronger integer-degree conclusions. For w>=3 and odd D>=9 put s=(D-1)
 
     H(w,D) = 3 floor(w/2) s + (w mod 2) floor(2D/3).                  (2)
 
-The same formula holds for D=7 and w>=6. At D=3 and all w>=2 the exact maximum is 2w. At D=5 and w>=4 it is 3w. At w=2 the exact maximum is floor(3D/2) for every D>=2, as previously proved. At w=1 the sharp bound is D. Graphs of maximum degree 1 are matchings up to isolated vertices and have line-graph bag size 1; at D=2 the sharp maximum is 3 for w>=2 (cycles). The remaining small odd cases w=3,D=5 and w=3,4,5,D=7 are not claimed exact here.
+The same formula holds for D=7 and w>=6. At D=3 and all w>=2 the exact maximum is 2w. At D=5 and w>=4 it is 3w. At w=2 the exact maximum is floor(3D/2) for every D>=2, as previously proved. At w=1 the sharp bound is D. Graphs of maximum degree 1 are matchings up to isolated vertices and have line-graph bag size 1; at D=2 the sharp maximum is 3 for w>=2 (cycles). The remaining small odd cases w=3,D=5 and w=3,4,5,D=7 are resolved by the [complete classification and exact certificate](exact-branchwidth-degree-agent13.md), with values 10, 14, 18, 22 respectively.
 
 ## 1. Balanced median assignment in an edge-witness tree
 
