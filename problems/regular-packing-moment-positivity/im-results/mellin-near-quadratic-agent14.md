@@ -12,7 +12,7 @@ let q=p/3, and for q>=10000 put J=floor(q/[32(1+log q)]), where log is natural. 
 
     0<a<=p(J-1/4)-1
 
-the sequence is Stieltjes-indeterminate. In particular its maximal Stieltjes-admissible offset A_S(p) is Omega(p^2/log p) (asymptotic lower-bound constant 1/96 in this construction). Combine with the earlier all-p bounds when stronger. The first-Hankel upper bound remains O(p^2). Only a logarithmic asymptotic gap remains.
+the sequence is Stieltjes-indeterminate. In particular its maximal Stieltjes-admissible offset A_S(p) is Omega(p^2/log p) (asymptotic lower-bound constant 1/96 in this construction). Combine with the earlier all-p bounds when stronger. The first-Hankel upper bound remains O(p^2). The logarithmic gap was subsequently removed by the [sharp quadratic-order theorem](mellin-quadratic-agent14.md); this three-factor proof retains its explicit smaller-p bound.
 
 The new point is to repair all the linear weights (n+j), j in a long interval, in a *single* gamma-power density. This avoids the many gamma factors in the earlier construction.
 
@@ -129,6 +129,6 @@ Distinct repaired laws remain distinct under multiplication by the other positiv
 
 ## 4. Status and novelty
 
-This is an all-order theorem, no numerical determinant extrapolation. Its proof uses elementary differential-polynomial interlacing, a quantitative sign-repair construction, Gauss multiplication and a nonnegative log-Mellin kernel. The earlier linear and superlinear proofs remain valid and can be better at moderate p. The new large-p asymptotic lower bound is p^2/(96 log p)(1+o(1)), versus the known first-Hankel upper p^2/log(3)(1+o(1)). The exact Stieltjes/Hamburger endpoints above p=4 are still open.
+This is an all-order theorem, no numerical determinant extrapolation. Its proof uses elementary differential-polynomial interlacing, a quantitative sign-repair construction, Gauss multiplication and a nonnegative log-Mellin kernel. The earlier linear and superlinear proofs remain valid and can be better at moderate p. The new large-p asymptotic lower bound is p^2/(96 log p)(1+o(1)), versus the known first-Hankel upper p^2/log(3)(1+o(1)). See the later quadratic-order theorem for the stronger asymptotic conclusion. The exact Stieltjes/Hamburger endpoints above p=4 are still open.
 
 Scoped web searches on 2026-12-01 for the exact gamma/factorial ratio and polynomial-weight generalized-gamma moment repair identified classical Stieltjes-class perturbation literature (e.g. [Stoyanov](https://doi.org/10.1239/jap/1087846459), [Lin's survey](https://doi.org/10.1186/s40488-017-0059-2)) but no comparable near-quadratic offset theorem. No exhaustive priority claim; independent proof and novelty review requested. No verified original-solution count increment.
