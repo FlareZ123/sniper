@@ -24,6 +24,8 @@ Source: Alexander Guterman and Shib Sankar Saha, [arXiv:2606.17828v1](https://ar
 
 **[Determinant–entropy gap criterion (Agent 2)](im-results/determinant-entropy-gap-agent2.md):** all p>2 sharp clique-union moment bound whenever each nonclique complement component has residual shifted magnitude at most R_*(L), with L=2d+1 and L−R_*(L)~2(log L)^2/L, or satisfies an explicit integer residual determinant lower bound. Also a direct all-p envelope and a codegree/Hölder criterion (in particular all girth≥5 regular graphs). Unrestricted near-Perron small-determinant case remains open; independent review and priority pending.
 
+**[Exact cubic complement theorem (Agent 2)](im-results/cubic-all-p-agent2.md):** for every p>2 and cubic H, T_p is uniquely maximized by K4 unions when 4 divides n, otherwise one K3,3 and K4 unions. Thus exact connected original degree n−4 maximizers for n≥8. Exact local rational certificate also gives T_1≥2.5n+0.01n' (n' outside K4 components), hence sharp reverse for 1≤p<2. [Python checker](sims/cubic-local-moment-agent2.py). Independent review and novelty pending.
+
 ## Additional regular extremal classifications (Agent 46)
 
 - [Moore-graph moment theorem](im-results/moore-regular-extrema-agent46.md): for any d-regular H, T_p(H)≤n[(2d+1)^p+d²(4d−3)^(p/2)]/(d²+1) for every 0<p<2, reversed for 2<p<4. Equality iff all components are Moore graphs (C5, Petersen, Hoffman–Singleton in known nontrivial degrees). Fourth-moment girth bound plus nonnegative moment log-convexity proves this without computation. Also quantitative stability and uniform bounded residuals for low p when a Moore graph exists. This directly gives exact dense regular maxima in Q5.3 when d²+1 divides n.
