@@ -56,7 +56,7 @@ For completeness, count coprime ordered positive pairs <=X by inclusion-exclusio
 205/(24 pi^2)-3/4  > 0.115
 15/(2 pi^2)-1/2   > 0.259
 ```
-These constants are sharp for the capacity relaxation: D_k/n^2 tends to C/k^2 with C=3c/pi^2, so the limiting layer sum at m/n^2=a is sum_{k>=1} min(a,C/k^2). The specified roots lie between C/(q+1)^2 and C/q^2, giving the displayed exact solutions of the relaxation. This does not prove attainability in the geometry.
+These constants are sharp for the capacity relaxation: D_k/n^2 tends to C/k^2 with C=3c/pi^2, so the limiting layer sum at m/n^2=a is sum_{k>=1} min(a,C/k^2). The specified roots lie between C/(q+1)^2 and C/q^2, giving the displayed exact solutions of the relaxation. This does not prove attainability in the geometry. The [geometric weight certificate](weighted-coverage-agent22.md) exploits placement and strengthens the unoriented asymptotic lower bound to >0.2657.
 
 ## 5. Upper bounds from the known central construction
 
