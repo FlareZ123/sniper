@@ -42,6 +42,9 @@ jobs:
       - name: Test full problem evidence inventory
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_inventory.py
+      - name: Test bounded connector catalog excerpts
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_catalog_entry.js
       - name: Audit local links in the authoritative indexes
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/research_lookup.py --check-links
