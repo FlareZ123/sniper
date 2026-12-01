@@ -83,7 +83,7 @@ These are obtained by direct enumeration of cyclic permutations of lengths 4,6,8
 
 ## 5. Elementary closed forms and a one-dimensional integral formula
 
-Class 12. Put k=pi/2, lambda=1/k, and
+Class 12. The unweighted eigenvalue and eigenfunction here were already obtained by Ehrenborg–Kitaev–Perry (2011, Section 7); we reproduce the short check to evaluate the new weighted popularity integral. Put k=pi/2, lambda=1/k, and
     phi(x,y)=sin(k(y-x)) if x<y, cos(k(x-y)) if x>y.
 On the ascending chamber the integral defining T phi is the integral from x to y of cos(k(y-z)); on the descending chamber it is the sum of the integral from 0 to y of cos(k(y-z)) and from x to 1 of sin(k(z-y)). The two integrals simplify respectively to lambda sin(k(y-x)) and lambda cos(k(x-y)), using cos(k(1-y))=sin(ky). Thus phi is a positive eigenfunction and its eigenvalue is the unique Perron eigenvalue. The class is invariant under reverse-complement, so T*=J T J with Jf(x,y)=f(1-y,1-x); J phi=phi and we may use psi=phi. Its norm squared equals integral_0^1 (1-s)(sin^2(ks)+cos^2(ks))ds=1/2. The 321 numerator is
     integral_{u,v>0,u+v<1} (1-u-v) cos(ku) cos(kv) du dv
