@@ -20,7 +20,7 @@ All nine certificates passed local direct enumeration. The search used coprime s
 
 ## Remaining coverage
 
-For q=128, the subgroup orders q(q-1), 2(q-1), 2(q+1) and the doubled-subgroup theorem leave smaller factors 24,48,96,192,344,381,384,688,762,1376. The multiplicative grid removes 381,384; the [characteristic transfer theorem](psl2-characteristic-transfer-agent21.md) removes 762,1376; the four new finite certificates remove 96,192,344,762. Thus only 24,48,688 remain from these criteria. This is not a proof of CFS for q=128.
+For q=128, the subgroup orders q(q-1), 2(q-1), 2(q+1) and the doubled-subgroup theorem leave smaller factors 24,48,96,192,344,381,384,688,762,1376. The multiplicative grid removes 381,384; the [characteristic transfer theorem](psl2-characteristic-transfer-agent21.md) removes 762,1376; the four new finite certificates remove 96,192,344,762. Thus only 24,48,688 remained from these criteria. All three are now solved in the [complete q128 theorem](psl2-128-complete-agent21.md), which gives CFS and k0=2 for q128.
 
 For q=64, using the Borel, torus normalizers, subfield groups SL2(4), SL2(8) (known small-order CFS), doubling the nonsplit dihedral subgroups and the subfield groups, the full grid, the one-bit grid and the five new certificates, the remaining smaller factors from these criteria are:
 35,40,70,78,80,90,104,105,140,156,160,182,208,210,234,240,273,280,312,360,364,420,468,480.
