@@ -1,0 +1,56 @@
+# Targeted research lookup and review pins
+
+[Repository conventions and navigation](../README.md). Run shell commands from the repository root unless noted otherwise.
+
+## Targeted research lookup
+
+The six authoritative portfolio and results documents are maintained in place: the portfolio, root synthesis, three catalogs and extended synthesis. The companion is included in evidence lookup; older committed revisions may not contain it. To retrieve evidence linked to one exact problem directory without loading all catalogs into context, run the read-only [research lookup](../scripts/research_lookup.py) against a committed revision:
+
+```sh
+python3 scripts/research_lookup.py ferrers-rook-gonality
+python3 scripts/research_lookup.py ferrers-rook-gonality --full
+python3 scripts/research_lookup.py ferrers-rook-gonality --evidence
+python3 scripts/research_lookup.py --check-links
+```
+
+The default output is only matching line locations and permanent GitHub links pinned to the resolved commit. `--full` includes the matching lines; `--rev <commit-or-ref>` selects a different committed revision. Lookup matches local links into the exact problem directory, not arbitrary name mentions; read the surrounding paragraph or section for context. `--check-links` checks simple relative inline Markdown links in the six indexes against the same committed tree (also checks explicit `entry-*` catalog anchors; not external URLs, other fragments, reference-style or complex Markdown links). It is part of the manual layout diagnostics, not a push/PR gate or mathematical review.
+
+For a proof-review handoff, `--evidence` combines the six research documents with the selected problem's tracked README, deduplicates all simple links into that exact problem directory, and prints each file/directory's pinned URL and the source document/line numbers that cite it. Missing linked targets are reported and make the command fail. A problem with no README is explicitly noted. This is a bounded linked-evidence inventory, not a census of unlinked files, external references, mathematical status, or independent reviews. It is read-only and optional.
+
+For a complete tracked-file census of a single problem (including files not directly linked in the catalogs), use [research inventory](../scripts/research_inventory.py): `python3 scripts/research_inventory.py chordal-euler-extremum --rev HEAD`. Each entry includes its exact Git object ID, byte size when applicable, commit-pinned blob URL and direct citation locations in the six indexes and problem README. Unlinked files are discovery leads, not evidence of orphaning, missing review or mathematical error; a directory link does not directly cite every file below it. Missing linked targets are shown separately and give a nonzero exit status. This read-only companion reuses the lookup parser, does not read every proof's contents, and makes no status changes. Regression tests: `python3 scripts/test_research_inventory.py` (also in the optional manual layout workflow).
+
+For connector-only agents: resolve `main` once to its commit SHA, fetch the six files in the lookup script at that SHA, and filter their lines inside the tool execution before printing output into model context. In `problems/README.md` match local link targets beginning `<slug>/`; in the five `results/` documents match `../problems/<slug>/`. Emit the file, 1-based line numbers and pinned SHA, then fetch only the relevant line ranges. Do not copy entire large catalogs merely to locate a proof. This shortcut covers the canonical link style; it is not an exhaustive search. No new generated index, status record, or research lock is introduced.
+
+For agents whose shell cannot clone the repository, the [connector evidence inventory](../scripts/connector_research_inventory.js) is a copyable, read-only Code Mode equivalent of the problem-local inventory. Paste its function into a tool execution and call `text(await problemDossier({slug:"single-lamination-disk-real-rooted"}))`. It resolves `main` once, reads the six research documents and tracked problem README at that commit, and traverses only the selected problem's Git subtree. The returned rows contain exact object IDs, byte sizes, and citation locations (zero-based source index, one-based line numbers); use the returned `revision` and `page.nextOffset` for subsequent pages. Set `includeUnlinked:true` to include all tracked non-directory entries. A missing target is reported before existing entries. Construct a pinned file URL as `browserBase + "/blob/" + revision + "/" + root + "/" + path` (percent-encode path segments; use `tree` for directories, and omit the final path for the root row `.`). The helper recognizes the same simple local link convention as the Python tools, skips fenced code and reports malformed percent encoding, rejects truncated tree responses, and does not infer mathematical status or proof-review coverage. No generated index, workflow run, or new coordination requirement is introduced. The dossier also reports `summary.explicitLocalReviewPins` (counts across all pages) and `reviewPins` on rows with an explicitly adjacent full `blob` hash, giving the source index, line, expected hash and `match`, `different`, `missing` or `notBlob` status at the same revision. It uses the already loaded documents and tree, including the tracked problem README. Compare the row's current `sha` with each expected hash; detached/abbreviated hashes, external or historical URLs and fenced examples are not interpreted. A mismatch is a review handoff, never a proof rejection or a change to the verified count. Run `node scripts/test_connector_research_inventory.js` for offline regression tests.
+
+For exact **catalog anchor** handoffs (including promotions and historical synthesis), the optional read-only [connector catalog excerpt](../scripts/connector_catalog_entry.js) avoids dumping a giant catalog or guessing line boundaries. Paste `catalogEntry` into Code Mode and call `text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}))`. Choose `complete`, `candidate`, `partial` or `extended` from the linked filename; the helper reads only that catalog at a single resolved commit, rejects absent or ambiguous explicit anchors, and returns a bounded structural excerpt, its line range, catalog blob SHA, pinned URL and any simple anchored cross-catalog links (such as promotion redirects). For long entries, pass the returned `revision` and `page.nextOffset` as `offset`; the default page is 4,000 Unicode code points, with `limit` up to 8,000. The boundaries use visible headings, anchors and top-level bullets, not mathematical semantics: surrounding unanchored material can be relevant, and the excerpt is not a completeness or review claim. Full catalog content is fetched inside the tool execution, but only the bounded excerpt enters the conversation. No writes, locks or CI runs. Offline regression tests: `node scripts/test_connector_catalog_entry.js`. To discover exact anchors when only a problem slug is known, call `text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}))` instead of supplying `anchor`. This returns at most 20 structural entries by default (up to 40), their exact anchors, pinned line ranges and direct matching-link locations. Choose the next page using the returned `revision` and `page.nextOffset` (offset counts entries, not characters). Then pass a returned `anchor` and the same revision to the excerpt mode. Discovery matches simple relative links to the exact problem directory, skips fenced examples, and separately reports unassigned matching lines and ambiguous matching anchors; inspect those manually. No match is not evidence that no proof or review exists.
+
+### Targeted connector-only results synthesis
+
+The authoritative [results index](../results/README.md) contains both anchored and unanchored cross-problem summaries. To read only the entries linked to an exact problem directory, paste the optional read-only [synthesis locator](../scripts/connector_synthesis_entries.js) into Code Mode:
+
+```js
+text(await synthesisEntries({slug:"minimal-fort-exponential-growth"}));
+```
+
+Discovery returns up to 20 structural blocks (maximum 40) with pinned line ranges, headings and counts. Use the returned `revision`, `slug` and exact entry `line` to retrieve a bounded excerpt:
+
+```js
+text(await synthesisEntries({slug:"minimal-fort-exponential-growth",revision:"<returned SHA>",line:9}));
+```
+
+Use the actual returned line rather than the illustrative number above. Continue using the same revision, line and `page.nextOffset` for up to 8,000 Unicode code points per page (4,000 default). The locator matches simple relative links to the exact problem directory, ignores fenced examples, handles unanchored bullets and paragraphs, and includes direct catalog anchor links. It fetches the root synthesis internally but emits bounded results; it does not search arbitrary name mentions, prove completeness or infer mathematical status. For a complete evidence inventory or exact catalog record, use the existing dossier and catalog helpers. Offline tests: `node scripts/test_connector_synthesis_entries.js` (also included in manual layout diagnostics). Keep the results count and catalog navigation at the top of `results/README.md`; put new or revised cross-problem summaries under the appropriate findings heading, not above navigation. Preserve existing anchor and evidence links.
+
+## Proof revision checks
+
+Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:
+
+```sh
+python3 scripts/check_review_pins.py
+python3 scripts/check_review_pins.py --rev <commit>
+python3 scripts/check_review_pins.py --expect <tracked-path> <full-blob-sha>
+```
+
+The default scan checks the same six canonical indexes as research lookup for simple problem-local links immediately followed by an explicit full `blob` (or `exact blob` / `pinned blob`) SHA. It reports matches, differences and missing paths at the resolved revision, and exits nonzero for differences or missing files. Historical commit-pinned URLs are separately reported but not fetched, detached/abbreviated hashes and other prose are deliberately not inferred, and this is not a full review-coverage census. Repeat `--expect` for exact manually identified paths; combine it with `--rev` to inspect an available historical commit. Connector-only agents can compare `fetch_file`'s blob SHA at the same explicit commit with the recorded full hash.
+
+A difference is a revision handoff, not a proof rejection: keep the original reviewed version accessible (copy its exact Git blob into a clearly labelled historical evidence path if history may be pruned), link the earlier review to that version, and refer materially revised proof obligations to the author/reviewer or Critic. Do not silently transfer an ACCEPT to new proof text, or automatically change solution counts. The audit and its five regression tests (`python3 scripts/test_check_review_pins.py`) are included in the existing **manual** layout diagnostics only; neither gates research or push/PR CI.

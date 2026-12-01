@@ -1,0 +1,93 @@
+# Formal verification and computational reproduction
+
+[Repository conventions and navigation](../README.md). Run shell commands from the repository root unless noted otherwise.
+
+## Formal verification replay
+
+Use the [Lean replay runner](../scripts/replay_lean.py) to enumerate tracked problem-local `.lean` files and reproduce selected checks without changing the original proofs. With Lean 4.36.0-rc2 on `PATH`:
+
+```sh
+python3 scripts/replay_lean.py --list
+python3 scripts/replay_lean.py --list --problem balanced-domination-complexity
+python3 scripts/replay_lean.py --problem balanced-domination-complexity --max-files 4 --out /tmp/sniper-balanced-reviews
+python3 scripts/replay_lean.py problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean --out /tmp/sniper-lean-review
+python3 scripts/replay_lean.py --all --timeout 120 --out /tmp/sniper-lean-census
+```
+
+The output directory must be new. Each replay records the Git revision, tracked working-tree changes, Lean version, source SHA-256, exit status and diagnostic log in a checkpointed JSON manifest (schema 2). Every selected source starts as `not-run`, changes to `running` before launching Lean, and receives its final status after the check. Interrupted reports can therefore retain `running` and `not-run` entries; neither is a pass. Completed log files receive a SHA-256 digest, including diagnostics from failed or timed-out checks. The runner treats Lean's `hasSorry` diagnostic as an error, continues after failed or timed-out files and returns nonzero if any selected check fails. Use explicit paths for focused reviews or `--problem <exact-directory-name>` for all tracked Lean files under one problem. `--max-files N` rejects oversized selections instead of silently truncating them; it also works with `--list --problem`. `--all` is an opt-in serial census, not an assertion that every file has the same toolchain or dependencies. Run `python3 scripts/test_replay_lean.py` for selector and manifest regression tests (no Lean installation required). Use `--lean /absolute/path/to/lean` or an explicit `--expect-version` when appropriate. The uploaded split Lean archive reconstructs a ZIP containing a `.tar.zst`; extract both layers if using that distribution.
+
+### Named Lean declaration and axiom audit
+
+The optional [named declaration audit](../scripts/audit_lean_axioms.py) checks the exact type and transitive axiom dependencies of 1–16 exported declarations in one trusted, standalone Lean source. Unlike an elaboration-only replay, it compiles an unchanged source copy to an isolated fixed-name module, imports it into a generated audit file, runs Lean's standard `#check` and `#print axioms` commands, and retains both JSON diagnostic logs and the checkpointed manifest. Example (from a checkout, or with a byte-verified transported source and script):
+
+```sh
+python3 scripts/audit_lean_axioms.py problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean \
+  --theorem ThresholdBlock.finite_certificate --theorem ThresholdBlock.bound_for_mask \
+  --expected-blob 50b0dc341ebb56b25a47384ffcaf7ef0a5d3b9f9 \
+  --allow-axiom propext --allow-axiom Quot.sound --out /tmp/threshold-axioms
+```
+
+The example allowlist is a caller choice, not a repository-wide acceptance rule. The default allowlist is empty. Exit 0 means every requested declaration was audited and every reported axiom was explicitly allowlisted; exit 2 means the audit completed with additional exact axiom names; exit 1 denotes a failed or unparsed audit/compilation (command-line validation errors also use argparse's exit 2; check the manifest). No manifest, a running phase, or an incomplete result is never a successful audit. The manifest records the original Git blob and SHA-256, pinned Lean version, declaration types, exact dependencies and outside-allowlist names, and hashes of the audit input, compiled module and diagnostics. Optionally add `--revision <full-commit-SHA>` and `--source-label <repo-path>` for transported sources; the recorded revision is a caller-supplied label, not a Git ancestry check. Use `--expected-blob` to enforce the reviewed source pin.
+
+Only simple ASCII qualified names and standalone sources importing the pinned Lean distribution are supported; private/anonymous declarations, renamed-module-sensitive sources, custom packages, and unusual diagnostic formats may need a manual audit. The tool does not sandbox Lean, infer intended mathematical statements, decide whether any axiom is acceptable, or establish complete proof or novelty. In Lean 4.36.0-rc2, `native_decide` can introduce a theorem-specific generated axiom, not merely a generic axiom name; check transitive dependencies rather than searching for tactic names. No proof promotion or count change follows from this audit. Offline regression tests: `python3 scripts/test_audit_lean_axioms.py` (included in manual layout diagnostics).
+
+### Connector-only local Lean replay (no checkout)
+
+If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](../scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
+
+```js
+text(await leanReplayBundle({files:[{path:"problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean"}]}));
+```
+
+It resolves `main` once (or accepts an explicit full `revision`), checks exact ordinary tracked paths against the immutable problem tree, and fetches exact base64 bytes. Supply `expectedBlob` on a file to enforce a specific full reviewed blob SHA. Select 1–4 distinct sources in one problem, at most 6,000 total source bytes by default (`maxBytes` up to 8,000); over-limit, truncated, nonordinary and inconsistent selections fail rather than silently dropping files. Reduce a selection if the displayed JSON is truncated. Larger proofs or sources needing a full checkout still use the existing replay workflow.
+
+Copy the returned JSON verbatim into a local `bundle.json` (a quoted shell heredoc works); copy the current [standalone replay runner](../scripts/replay_lean.py) into the shell once if there is no clone. With the pinned Lean executable on `PATH`:
+
+```sh
+python3 /tmp/replay_lean.py --bundle /tmp/bundle.json --out /tmp/lean-bundle-replay
+```
+
+The runner verifies canonical base64, UTF-8 bytes, size and the Git blob SHA-1 of every source before materializing or running anything. It needs no Git checkout and writes the original bundle, isolated source copies, logs and the same schema-2 checkpointed manifest (`input_kind: connector-bundle`, `tracked_changes: null`, source blob pins and bundle SHA-256). A source that differs from its verified bytes before replay is not executed. The offline hash check establishes transport integrity; the exporter supplies the revision/path association, not an offline proof of Git ancestry. This mode does not fetch package dependencies or build imports; use the full checkout for dependency-heavy proofs. Replay only reviewed/trusted sources: as with the existing runner, Lean elaboration may execute native code, and this is not a new sandbox. A pass is not an independent mathematical or novelty review.
+
+Offline tests: `node scripts/test_connector_lean_bundle.js`, `python3 scripts/test_replay_lean_bundle.py`, and `python3 scripts/test_replay_lean.py`; included in the existing manual layout diagnostics. [A real no-checkout smoke replay](../problems/cubic-induced-cycle-domination-threshold/im-results/organizer-bundle-replay-20261201T1937Z/manifest.json) preserves the transported certificate and original diagnostic log.
+
+If the local Lean runtime is unavailable, use the [manual Lean replay workflow](../.github/workflows/lean-replay.yml) ([run history](https://github.com/FlareZ123/sniper/actions/workflows/lean-replay.yml)). Supply one exact tracked problem-local `.lean` path from `--list`, or set the optional `problem` input to an exact directory name (for example `balanced-domination-complexity`; when supplied it overrides `source`). Problem-scoped CI accepts 1–4 tracked files and rejects larger or empty selections before installing Lean. The workflow validates all selected paths, downloads the pinned official Linux Lean 4.36.0-rc2 archive once and verifies its SHA-256, then calls the same serial replay runner with a 120-second timeout per proof. The job has a 20-minute overall limit and read-only repository permissions. Download the run's `lean-replay-<run-id>-<attempt>` artifact for its manifest and diagnostics (also uploaded after proof failure when available). This is an opt-in single-file or bounded problem-level check, not a bulk CI gate or automatic proof review. Use the local runner for custom toolchains, longer timeouts, or multi-file checks.
+
+A passing replay is only evidence that this source elaborated successfully at the logged toolchain and configuration. Review any `#print axioms` output, explicit axioms and `native_decide` trust dependencies separately; the runner does not enumerate every theorem's transitive axioms or establish source-statement correspondence, mathematical completeness or novelty. Preserve relevant manifests/logs alongside the particular problem's verification evidence; do not increment the verified-solution count based on replay alone.
+
+### Connector-only local computational reproduction (non-Lean)
+
+The same [read-only bundle exporter](../scripts/connector_lean_bundle.js) also exports ordinary tracked problem-local text sources such as Python or C++ checkers and small JSON/CSV data files. Paste all three functions into Code Mode, then select 1–4 exact paths from one problem at a single revision, optionally supplying `expectedBlob` to enforce the reviewed source pin:
+
+```js
+text(await problemSourceBundle({files:[{path:"problems/minimal-fort-exponential-growth/sims/fort-growth-check-agent17.py",expectedBlob:"376f1576baf40fd11db61a523ef536ade18f8b40"}]}));
+```
+
+As for Lean, the default byte cap is 6,000 (maximum 8,000); over-limit or inconsistent selections fail, rather than silently dropping files. Copy the complete JSON into a local `bundle.json` and copy the standalone [source materializer](../scripts/materialize_source_bundle.py) if no checkout is available:
+
+```sh
+python3 /tmp/materialize_source_bundle.py /tmp/bundle.json --out /tmp/verified-sources
+```
+
+The materializer validates the complete JSON before writing: ordinary safe problem-local paths, unique keys and paths, one problem, canonical base64, UTF-8 bytes, size, Git blob SHA-1, and the total byte cap. It rejects NUL-containing files, LFS pointers and file/directory collisions. It creates a new directory with `bundle.json`, `sources/` preserving repository-relative paths, and `manifest.json` recording revision, bundle SHA-256, per-source blob SHA and SHA-256, and `execution: not-run`. **Nothing is compiled or executed by the materializer.** Inspect the source and dependency requirements, then choose a separate trusted local reproduction command. Offline hashes establish byte integrity, not Git ancestry or mathematical correctness. Larger or dependency-heavy experiments still use a checkout or CI. The existing Lean bundle schema and replay command are unchanged.
+
+Offline tests: `node scripts/test_connector_lean_bundle.js` and `python3 scripts/test_materialize_source_bundle.py` (also included in the existing manual layout diagnostics). A real smoke test exported the 1,444-byte pinned minimal-fort checker at revision `20fd72af301a868b01a2c5d3eee281e0c4461274`, materialized it without a checkout, and separately ran Python 3.13.5: all 33 finite wedge cases and both integer rate comparisons passed. See the [original bundle](../problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/bundle.json), [materialization manifest](../problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/manifest.json) and [separate replay log](../problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/replay.log). This is transport/reproduction evidence, not an independent mathematical or novelty review.
+
+### Connector-only paginated source transport
+
+For a larger tracked problem-local source that exceeds the small-bundle cap, paste [sourceChunk](../scripts/connector_source_chunks.js) into Code Mode. Request one 4,500-byte page at a time:
+
+```js
+text(await sourceChunk({path:"problems/maximal-outerplanar-isolation-packing/sims/ChordalCertificate.lean"}));
+text(await sourceChunk({path:"problems/maximal-outerplanar-isolation-packing/sims/ChordalCertificate.lean",revision:"<returned revision>",expectedBlob:"<returned blob_sha>",index:1}));
+```
+
+Save each complete returned JSON object as a separate page file. Continue through index `total_chunks - 1` using the **same revision and blob pin**. The exporter revalidates the immutable problem tree and fetches the complete base64 blob per page; it rejects a mismatched pin, nonordinary source, incomplete tree, invalid size or source larger than 512 KiB. For larger or dependency-heavy workloads a checkout or CI remains preferable. On a shell without a clone, copy the standalone [chunk assembler](../scripts/materialize_source_chunks.py) and run:
+
+```sh
+python3 /tmp/materialize_source_chunks.py /tmp/pages/*.json --out /tmp/verified-large-sources
+```
+
+The assembler accepts 1–4 distinct files from one problem at one revision (combined 512 KiB, at most 128 pages), rejects missing/duplicate/mixed pages, validates canonical base64 and exact full Git blob SHA-1 after assembly, checks UTF-8 and safe ordinary paths, and writes the original pages, reconstructed sources and a SHA-256 manifest. Pages may arrive out of order and may split a UTF-8 character; no source is executed. Do not run materialized code until inspected; the offline hash check establishes transport integrity, not Git ancestry or mathematical correctness. For Lean, run the pinned executable separately on the verified source, recording the version, exact blob, exit code and diagnostics. Existing small-bundle/replay commands are unchanged.
+
+Regression tests: `node scripts/test_connector_source_chunks.js` and `python3 scripts/test_materialize_source_chunks.py`, included in the existing manual diagnostics. A [real two-page smoke test and Lean compatibility repair](../problems/maximal-outerplanar-isolation-packing/im-results/organizer-chunk-replay-20261201T2114Z/README.md) transported the 8,138-byte chordal certificate, rejected an initial transcription error, reproduced the original compilation failure, then passed the mechanically repaired source under Lean 4.36.0-rc2.
