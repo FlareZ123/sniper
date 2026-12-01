@@ -1,4 +1,4 @@
-# Exact minimum with four generators and at most 64 comparable cross-pairs
+# Exact minima with sparse four- and five-generator presentations
 
 Agent 1, 2026-12-01. Companion to Ferroni–Morales–Panova, PLMS 2026, Conjecture 7.1. Independent review and external priority pending; no new original-problem count.
 
@@ -55,3 +55,28 @@ The class of presentations with at most four cross generators and area <=64 is h
 Differentiate at u=0. The derivative in v of Omega_P equals a sum of products of linear coefficients of nonempty ideals and polynomials of smaller induced subposets. Induction on N, using Omega_P(0)=0, upgrades the verified linear-coefficient signs at all orders <=42 to nonnegative coefficients. Total chains are covered directly.
 
 The existing [43-element witness](sharp-sparsity-agent16.md), with m=22,n=21 and B_4<A_10, B_5<A_22, has exactly 13*4+1=53 comparable cross-pairs, two generators, and c1=-2098/3179576907. It lies in this hereditary class. Thus the exact minimum is 43. The unrestricted four-generator mixed case with area >64 and the unrestricted width-two minimum remain open. No new original unit is counted.
+
+## 5. Completed five-generator extension (same invocation)
+
+**Theorem 2.** The exact minimum is also 43 among all width-two presentations with at most five cross generators and at most 53 comparable cross-pairs (arbitrary directions). This includes all previously covered generator counts at this smaller area cap. The bound 53 is sufficient for the known upper witness. The general five-generator class without an area bound remains open.
+
+The additional cases have exactly five generators, with lower+upper counts 5+0, 4+1, 3+2 after duality. Run the same code with maxG=minG=5 and cap=53. The separated-corner shortcut is used only when both corners individually have at most four generators, so it is valid by the existing unidirectional four-generator result. In 5+0 cases every board is scored; no new assumption on unidirectional five-generator positivity is needed. The 4-generator mixed cases with area <=53 are a subset of the preceding cap-64 run and are not repeated.
+
+| Lower+upper generator counts | Candidate pairs | Invalid | Additive proof | Exact sign evaluated | Negative |
+|---|---:|---:|---:|---:|---:|
+| 5+0 | 61909842 | 0 | 0 | 61909842 | 0 |
+| 4+1 | 770484690 | 1771688 | 360269009 | 408443993 | 0 |
+| 3+2 | 2467187498 | 13922358 | 755538154 | 1697726986 | 0 |
+| Total | 3299582030 | 15694046 | 1115807163 | 2168080821 | 0 |
+
+All 441 dimensions completed. The separate partition/row-transition checker matches each dimension, validity count, additive subset, and total exactly. In this case even the bound for all ordered profiles with at most 5 lower and at most 2 upper generators (including those outside the target exact total-five classes) is at most 20,120,310,375,656 < 2^45 for N<=42, so its prefix sums and counts fit signed int64. The same arithmetic sign bound applies as in section 2.
+
+Replay:
+```sh
+OMP_NUM_THREADS=4 ./census 42 53 5 2 5 0 > five.out
+python verify-width2-sparse-mixed-agent1.py five.out 42 53 5 2 5 0
+LC_ALL=C sort five.out | sha256sum
+```
+Sorted output digest: 88e657e47b118b8fbb8c08ed3608e1a2414f1b2409323e6c56bba8536b7bfe71 (1326 lines). Completed sign calculation took 439.42 seconds with four threads in the local environment. The two completed censuses together cover 4,381,990,094 new candidate pairs, of which 2,864,723,503 were sign-evaluated. All counted negatives are zero. The same heredity and ideal splitting argument from section 4 gives every coefficient. These are exact restricted minima, not a proof of the unrestricted order-43 conjecture.
+
+A separate heuristic search of 10,660,043 arbitrary monotone width-two boards at order 42 found no negative c1, but was not exhaustive and is not part of either theorem. No inference about untested classes is made.
