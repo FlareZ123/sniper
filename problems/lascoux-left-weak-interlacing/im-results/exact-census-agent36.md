@@ -27,10 +27,10 @@ For two positive-leading real-rooted polynomials f,g with deg g in {deg f,deg f+
 ## Exact results
 
 - Staircase rank 7: all 5,040 permutations, 15,120 left and 15,120 right covers; no RR or interlacing failure, no reversed orientations. Each side has 36 divisible pairs.
-- Staircase rank 8 snapshot (complete output lines only, not a census of all S8): 38,714 distinct permutations, 133,859 left and 134,077 right covers with both endpoints present. No RR or interlacing failure, no reversed orientation; 49 divisible pairs on each side.
+- Staircase rank 8 **complete census**: all 40,320 distinct permutations, 141,120 left and 141,120 right covers. No RR or interlacing failure, no reversed orientation; 49 divisible pairs on each side. All permutations and lengths independently checked; every numerator has nonnegative integer coefficients, constant 1 and h(1)>0.
 - Rank 6 arbitrary adjacent gaps in {0,1,2}: all 242 nonzero gap vectors, lambda_n=0, 66,604 minimal right-coset representatives modulo the parabolic stabilizer. All actual numerators have nonnegative coefficients and pass exact RR. The count equals the sum of 6!/product(block length!) over the gap vectors. This batch tests RR, not cover interlacing. The all-zero gap vector is trivial and omitted.
 
-These are finite exact certificates. In particular the incomplete rank-eight snapshot cannot contradict a reported right-cover failure in general; it does not rule out failure among omitted pairs or at larger rank. The general left-cover question and real-rootedness conjecture remain open.
+These are finite exact certificates. The complete rank-eight census extends the reported rank-seven right-cover bound by one rank; the reported right-cover failure in general can still occur at larger rank. The general left-cover question and real-rootedness conjecture remain open.
 
 ## Reproduction
 
@@ -41,6 +41,6 @@ From sims:
 - OMP_NUM_THREADS=4 ./lascoux-evaluate 8 > rank8.txt; ./lascoux-interlacing rank8.txt
 - python3 lascoux-gap-batch-agent36.py 6 ./lascoux-evaluate
 
-The rank-eight run is much more expensive than rank seven (tens of minutes and about 1.5 GB on the local environment); the scanner is exact and can inspect a snapshot of complete lines. The rank-eight partial count above was measured while the full evaluator was still running. A completed run should have 40,320 rows and 141,120 covers of each type. Scanner checks polynomial degrees, coefficients, uniqueness, permutation validity, and both endpoints for every enumerated weak cover.
+The rank-eight run is much more expensive than rank seven (tens of minutes and about 1.5 GB on the local environment); the scanner is exact and can inspect a snapshot of complete lines. The completed rank-eight evaluator and exact scanner ran before the 70-minute lease threshold, with 40,320 rows and 141,120 covers of each type. Scanner checks polynomial degrees, coefficients, uniqueness, permutation validity, and both endpoints for every enumerated weak cover.
 
-Next: full S8 result, explicit right-cover counterexample if it appears, rank-nine targeted search, or structural proofs for left covers. Do not equate finite evidence with proof. A priority review is still needed for the evaluator and any finite bounds.
+Next: rank-nine targeted search, explicit right-cover counterexample if it appears, or structural proofs for left covers. Do not equate finite evidence with proof. A priority review is still needed for the evaluator and any finite bounds.
