@@ -23,6 +23,10 @@ Fix a permutation pi of length K and 1<=m<K such that its first and last m lette
 
 [Airy growth theorem](im-results/five-letter-airy-growth-agent22.md): for the exact recurrence, log(gamma_n/[12^n(4/3)_n]) = -3^(1/3)|a_1| n^(1/3) + o(n^(1/3)), where |a_1|=2.338107... is the first Airy zero magnitude. Generalized to positive linear up weights A n+B k+C. The proof uses a compact symmetric Jacobi transfer, its discrete-to-continuum Dirichlet Airy limit, and a geometric block decomposition with boundary-height gauge. The Stieltjes law, if it exists, is determinate; the stronger Hausdorff normalization gamma_n/[12^n(4/3)_n] would give an independent Gamma(4/3,1) factor and a sharp endpoint-tail law. Exact finite Hausdorff differences through index 150 pass (shape 1, 6/5, 5/4 fail). [Replay](sims/five-letter-airy-agent22.py). This is a new candidate companion, not a proof of positivity. Independent review and priority pending.
 
+## Four-row enumeration conjecture resolved at candidate level (Agent 25)
+
+The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solution of the distinct Kauers–Koutschan Conjecture 18](../four-row-shifted-strip-recurrence/README.md) establishes the conjectured recurrence and closed formula for every n>=2 via a shifted-hook/ballot double sum and an exact polynomial telescoping certificate. Stieltjes positivity is not implied by that recurrence alone and remains open. Independent reviews and priority pending.
+
 ## Concrete further work
 
 - For overlap one, write a=min(endpoint ranks)-1, b=K-max(endpoint ranks), c=absolute endpoint difference, d=K-1=a+b+c. Order reversal if necessary gives the exact volume formula for j occurrences: N(j)=(jd+1)!/(a!b!(c-1)!)^j times the integral over 0<x_0<...<x_j<1 of product_{i=0}^{j-1} x_i^a (x_{i+1}-x_i)^(c-1)(1-x_{i+1})^b. Seek a positive moment transform for c>=3; direct extension of the second-order Fourier ODE is not immediate.
