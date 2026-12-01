@@ -58,3 +58,7 @@ Suppose all nontrivial components are trees. Sum this bound and use tau>=71. The
 The left side exceeds 1287 for every integer 0<=I<=495; the exact minimum excess is 41541/4312 at I=245. Contradiction.
 
 For an arbitrary component the identity instead includes +beta(H_C), the cycle rank of the separated graph. The unresolved step is a sufficiently sharp positive lower bound on this term, or a different cyclic component cost bound. The theorem does not exclude general cyclic obstructions.
+
+## Stronger companion
+
+[Pseudoforest exclusion](pseudoforest-packing-agent11.md) now forces a component of cycle rank at least two (more edges than vertices), via conditioned cycle shadow costs and a global-edge-budget residual certificate.
