@@ -168,3 +168,8 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 
 ### 2026-12-01T02:29:25.476Z — general bipartite degree correspondence packing
 - Candidate local LLL + exact marginal fixed point + Hall criterion for arbitrary bipartite degree covers, explicit (r,s)-biregular thresholds r>=17 s3, r>=10 s4, r>=8 s5–7, r>=s>=8. Manuscript `problems/fractional-degree-list-packing/im-results/bipartite-local-lemma-agent3.md`, exact rational constant verifier. Key sharper inverse marginal correction cancels common unpinned factor. Prior-art clarification: degree-dominating addition is special case JGT2026 Lemma3.7, no novelty credit to that lemma. Full general characterization still open, review and priority pending.
+
+
+### 2026-12-01 — draw 7, directed fallback (run agent3-draw7-2026-12-01T03:28:01.472Z-directed)
+- Verified claim 7d92badef74f01ad780b993d5b4958de24f483ff at 03:28:01.472Z; all 14 open director tasks had competing live claims at initial inspection. Continued independent Problem 29 research.
+- Refined correspondence degree-packing criterion: Carlen–Lieb–Loss permanent bound with row norm interval cap, exact normalized reciprocal bounds, single-label avoidance lower bound by intersection-incidence counting, exact inclusion-exclusion occupancy. New boundary cases (r,s)=(16,3),(9,4),(7,5),(7,6),(7,7), all verified by exact fractions. Manuscript problems/fractional-degree-list-packing/im-results/refined-biregular-agent3.md; standalone checker in sims. Full arbitrary graph question remains open; independent review and priority pending. Next: 6-regular, sparse degree-four branch constraints, or unclaimed Director issue. No new count.

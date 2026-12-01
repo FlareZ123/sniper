@@ -33,7 +33,7 @@ Then every degree correspondence cover admits a fractional packing. In (1) and (
 | 5,6,7 | r>=8 |
 | s>=8 | r>=s |
 
-This extends the complete bipartite theorem to arbitrary underlying bipartite graphs within the stated degree ranges, and gives the stronger correspondence conclusion. No claim is made for all smaller-degree graphs.
+This extends the complete bipartite theorem to arbitrary underlying bipartite graphs within the stated degree ranges, and gives the stronger correspondence conclusion. The [refined criterion](refined-biregular-agent3.md) improves these thresholds to 16, 9, 7, 7 and 7 respectively; the present simpler proof remains useful for all its ranges.
 
 ## Proof of local criterion
 
