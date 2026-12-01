@@ -261,3 +261,7 @@ New discovery: Bouthat–Tripathi 2026, Section 5 Problems 2–5. Committed cand
 ## 2026-12-01 05:14 UTC — sharp random-pair law
 
 Extended permutation-subset orbits P1 with exact finite distribution and general simultaneous power-conjugacy collision law q_A(n)=Q_A/n^2+O(log n/n^3), positive convergent product Q_A, common-long-cycle failure O(n^-3), conditional residual TV O(log n/n), and explicit polynomial profiles for small-cycle and fixed-subset counts by residue class. Ordinary conjugacy asymptotic credited to Flajolet et al. 2006 and Blackburn–Britnell–Wildon 2012. 375 exact block-product/long-cycle checks and 11,028 conditional formulas passed. No original count promotion; P6 still open here. Continue research.
+
+## 2026-12-01 05:19:44 UTC — powered random partition limit shapes
+
+P6 candidate at macroscopic scale: for Plancherel and uniform partitions, Y_(m)(x)=sum_(d|m) d phi(m/d)/m Y(dx). New Plancherel residue equidistribution via block phase identity and logarithmic sine DPP count variance after endpoint conditioning; BOO 2000 fixed-n Theorem 3 plus classical profile/edge limits. Uniform case independent geometric counts, inverse-polynomial conditioning, exponential concentration. Joint fixed powers/product topology; no fluctuations or growing powers. 216,612 exact finite identities and seeded RSK experiments. All six source questions now have candidate answers with precise scope; independent review and priority required. Continue research.
