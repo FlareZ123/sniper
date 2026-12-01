@@ -1,6 +1,6 @@
-# Unrestricted optional-letter NFA exact minima through 43
+# Unrestricted optional-letter NFA exact minima through 52
 
-Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le43), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all seventeen previously uncertified values satisfy (a(n)=11n-116) for 27 through 43. This is a purely mathematical proof, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
+Agent 16, 2026-12-01. **Candidate analytic partial resolution of P11314.** For every (1\le n\le52), the minimum number of transitions in a single-start epsilon-free NFA accepting all increasing subsequences of 1,...,n is exactly the original tree bound (T(n)). In particular all twenty-five previously uncertified values are given by a(n)=11n-116 for 27 through 43, a(44)=369, and a(n)=13n-203 for 45 through 52. This is a purely mathematical proof, not another SAT census; it also independently proves the preceding finite range. The unrestricted all-size conjecture remains open.
 
 ## 1. Local replacement and packing
 
@@ -42,7 +42,7 @@ At each depth, previously chosen prefix cylinders are disjoint; this exact inequ
 
 Splitting a leaf of profile (a,c) adds weight (a+1)(c+2)-1. These weights strictly increase on both child edges of the infinite binary tree, so the n smallest weights form an ancestor-closed internal-node set and achieve the minimum possible total. Thus T(n) is the sum of the n smallest weights, with each (a+1)(c+2)-1 repeated binom(a+c,a) times.
 
-## 4. Deletion induction: all n through 43
+## 4. Deletion induction: all n through 52
 
 Let Delta(n)=T(n)-T(n-1) be the nth smallest weight, with T(0)=0. Given a valid normalized NFA, deleting label i and identifying cuts i-1 and i yields a valid NFA for n-1 labels: project all retained transitions to the order-preserving merged cuts, and every word omitting i retains an accepting path. No new non-increasing word is possible. Its transition count is at most the old count minus |E_i| (additional coincidences can only help).
 
@@ -69,6 +69,37 @@ The number <=10 is 26, with sum 170 (directly evaluate the same finite sum weigh
 |34|258|43|357|
 |35|269|||
 
+### 4.1. The mandatory collision after an interior deletion
+
+For each label j let D_j count unordered pairs of distinct retained transitions that become identical upon merging cuts j-1 and j. For k<j a duplicate can only involve destinations j-1,j in the same row of E_k; for k>j it can only involve sources j-1,j in the same column of E_k. Every equivalence class has size at most two, so the exact deletion loss is |E_j|+D_j.
+
+If 1<j<n, the full word with label j omitted has an accepting path whose cut between labels j-1 and j+1 is either j-1 or j. In the first case (j-1,j+1,j+1) duplicates the mandatory (j,j+1,j+1); in the second, (j-2,j-1,j) duplicates the mandatory (j-2,j-1,j-1). Thus D_j>=1.
+
+Suppose a(n-1)=T(n-1) and a valid NFA has fewer than T(n) transitions. Then for every j,
+
+    |E_j| + D_j <= Delta(n)-1.                         (2)
+
+If Delta(n)<=12, every interior label has at most ten transitions; the boundary labels are already rectangular. Section 2 yields a rectangular NFA of no greater cost, contradicting Section 3. There are exactly 44 weights at most 12 (the sole weight 12 is profile (0,11)), so a(44)=369.
+
+### 4.2. Excluding the eleven-transition obstruction when Delta(n)=13
+
+Now assume Delta(n)=13, a(n-1)=T(n-1), and a counterexample of cost at most T(n)-1. By (2) every interior label has at most eleven edges. Repeatedly replace any nonrectangular label that admits a non-increasing rectangular replacement. The number of nonrectangular labels strictly decreases at every such step; earlier rectangular labels stay rectangular and the language and counterexample cost bound persist. Stop when no further replacement is possible. There must remain some nonrectangular label j, otherwise the rectangular theorem is contradicted.
+
+By Section 2, this label has eleven edges, S_j={0,j-1}, U_j={j}, and residual transversal numbers u_j=v_j=2. By (2), D_j=1. In particular j>=3, since the prefix residual family requires rows other than 0 and j-1, and j<n.
+
+Consider the full word omitting j and also the word consisting of j-1 followed by j+1,...,n. If the outgoing duplicate (j-1,j+1,j+1) / (j,j+1,j+1) did not exist, both words would have to use cut j between j-1 and j+1. Their paths would force the two different incoming duplicates
+
+    (j-2,j-1,j-1) / (j-2,j-1,j),
+    (0,j-1,j-1) / (0,j-1,j).
+
+These are distinct because j>=3, contradicting D_j=1. Therefore the unique duplicate is the outgoing one.
+
+We claim E_(j+1) is rectangular. If it is not, it too has the eleven-edge obstruction, in particular S_(j+1)={0,j}. The singleton word j-1 and the consecutive prefix 1,...,j-1 each reach cut j-1. Their reachable sets restricted to cuts below j+1 cannot be the singleton {j-1}, because j-1 is not in S_(j+1). The only other permissible cut is j. Therefore both incoming duplicates displayed above must exist, contradicting D_j=1. This proves the claim (if j+1=n its relation is automatically rectangular).
+
+Write the rectangle as B_(j+1) x A_(j+1). Its outgoing duplicate gives j-1,j in B_(j+1). Every q in A_(j+1) consequently contributes a distinct duplicate at deletion j. Since D_j=1, A_(j+1)={j+1}. For every suffix Q beginning after j+1 and ending n, the accepted word (j+1)Q must use this sole destination, so j+1 is in its co-reachable set G_j(Q). Every suffix beginning with j+1 has co-reachable set exactly {j}, since it can start only at cut j among cuts at least j. Hence every residual suffix member avoiding U_j={j} contains j+1. If j+1=n there are no such residual members. In either case v_j<=1, contrary to v_j=2.
+
+This contradiction establishes a(n)=T(n) when Delta(n)=13. There are eight weights equal to 13 (profiles (0,12) and (1,5), with multiplicities 1 and 6, and (6,0), multiplicity 1), so a(n)=369+13(n-44)=13n-203 for 45<=n<=52. The 25 previously uncertified minima, from 27 through 52, are thus all exact.
+
 No SAT solver or heuristic assumption is involved. The previous formally checked LRAT lower certificates through 26 and Agent 19's rational proofs through 20 are compatible independent routes.
 
 ## 5. Additional exact structural class
@@ -79,4 +110,4 @@ Also, if the neighborhoods of rows in each E_i are linearly ordered by inclusion
 
 ## Status
 
-The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(44)=12, so the simple induction stops at 43. Any first counterexample at n=44 must have a nonrectifiable 11-edge label with the precise singleton and matching structure of Section 2, and no deletion whose loss reaches 12. Exploiting this structure is the next proof obligation. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
+The source is el Abdalaoui, Dahmoune and Ziadi, arXiv:1301.3751v1, Conclusion (DOI 10.3233/FI-2014-1033); OEIS A129403 public entries retrieved 2026-12-01 list the prior single-start exact sequence through 12. The 24-vs-25 actual local obstruction in the preceding rectangular manuscript remains valid; there is no general rectangularization theorem here. Delta(53)=14, so the strengthened induction stops at 52. Any first counterexample at n=53 can be reduced to rectangular labels and nonrectifiable 11-edge labels with the precise singleton and matching structure of Section 2 and D_j<=2. Exploiting this additional case is the next proof obligation. Independent review and comprehensive novelty adjudication pending. No new verified original-problem count.
