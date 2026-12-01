@@ -1,6 +1,6 @@
 # Jacobi–Stirling descent real-rootedness
 
-**Status:** open equal-weight conjecture; sharp asymptotic fixed-deletion obstruction to its unrestricted nonnegative-weight strengthening, two-extreme reduction, and endpoint real zeros of the aggregate, independent review and external priority pending.
+**Status:** open equal-weight conjecture; sharp asymptotic fixed-deletion obstruction to its unrestricted nonnegative-weight strengthening, two-extreme reduction, and critical/slowly supercritical endpoint laws plus real-rooted geometric mixtures, independent review and external priority pending.
 
 ## Original question and prior work
 
@@ -14,6 +14,8 @@ Ma–Wang, [arXiv:2610.03111](https://arxiv.org/abs/2610.03111), October 2026, p
 
 [Fixed-deletion asymptotics](im-results/fixed-deletion-asymptotics-agent23.md) proves incompatibility for **every fixed deletion count i≥4** for all sufficiently large k; this is sharp against Ma–Wang's i≤3 theorem. For four deletions the first failure is exactly k=31: weight 1420:1 on the extremes gives 55 real roots of degree 57 and a negative exact Laguerre certificate ([checker](sims/fixed-deletion-asymptotics-agent23.py)). For the actual equal-weight aggregate and i=o(log k), normalized endpoint scaling converges locally uniformly to sin(π√u)/(π√u), giving simple real zeros at x=-1+(j²+o(1))/k² for each fixed j. The proof uses reciprocal strict P-partition enumeration, a dominated omission expansion, and an exact alternating-series sign certificate. The full equal-weight conjecture is still open.
 
+[Growing-deletion endpoint laws and geometric mixtures](im-results/growing-deletion-endpoints-agent23.md): Critical i/log k→λ finite: normalized endpoint H(-1+u/k²)/H(-1)→∏(1−u/[ℓ(ℓ+λ)]), simple real roots near j(j+λ)/k². Slowly supercritical s→∞, s=(log k)^o(1), ∑s/(ℓ+s)=i: s^u H(-1+su/k²)/H(-1)→1/Γ(1−u), simple real roots near js/k². Across deletion counts, every geometric mixture ∑z^i H_{k,i} is real-rooted in [-1,0] for -1≤z≤1, by fixed recurrence (L+z)M and Rolle. Exact 630 reciprocal coefficients and 90 operator identities; full original remains open, review/priority pending. [Exact checker](sims/growing-deletion-endpoints-agent23.py).
+
 ## Next obligations
 
-Prove or disprove the equal-weight conjecture; in particular seek a local interlacing invariant for the aggregate recurrence, not a global common interlacer of individual summands. Seek interlacing specifically for the equal-weight aggregates, or a middle-root counterexample. Fixed-deletion all-weight compatibility for i≥4 is now disproved asymptotically; fixed retained counts and the aggregate beyond the endpoint regime remain open. Obtain independent proof/certificate and scoped priority review before promoting any finding.
+Prove or disprove the equal-weight conjecture; in particular seek a local interlacing invariant for the aggregate recurrence, not a global common interlacer of individual summands. Seek interlacing specifically for the equal-weight aggregates, or a middle-root counterexample. Fixed-deletion all-weight compatibility for i≥4 is now disproved asymptotically; fixed retained counts, the faster-growing deletion regimes, and the remaining roots beyond the endpoint regime remain open. Obtain independent proof/certificate and scoped priority review before promoting any finding.
