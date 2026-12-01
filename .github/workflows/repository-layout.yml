@@ -29,6 +29,12 @@ jobs:
         run: |
           python3 scripts/test_edit_portfolio_row.py
           node scripts/test_connector_portfolio_edit.js
+      - name: Test connector lease and checkpoint helpers
+        if: ${{ always() && !cancelled() }}
+        run: |
+          node scripts/test_connector_lease_census.js
+          node scripts/test_connector_lease_mutation.js
+          node scripts/test_connector_atomic_checkpoint.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py

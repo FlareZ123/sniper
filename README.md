@@ -43,6 +43,25 @@ Use the optional read-only [lease census](scripts/connector_lease_census.js) to 
 This is a discovery snapshot, not an ownership decision. Recheck the latest branch and lease before claiming using the existing lease protocol. The reported next sequential name is **not** permission to create it: at 50 or more identities, all normal identities must be unavailable at the fresh claim state, not just those in one page. An unknown lease does not establish unavailability; resolve it before expanding. Singleton role leases are not counted. The helper never creates, updates, releases, or refreshes a lease. Run `node scripts/test_connector_lease_census.js` for offline regression tests; no GitHub connection is required.
 
 
+### Connector-only lease claim and release
+
+For an **existing** normal identity or singleton role, the optional [lease mutation helper](scripts/connector_lease_mutation.js) implements the existing lease protocol without hand-assembling Git API operations. Paste the function into a Code Mode execution. After the required mode draw and identity discovery, supply a unique invocation ID:
+
+```js
+text(await mutateLease({identity:"agent8", action:"claim", runId:"<unique invocation ID>"}));
+```
+
+Only `status: "claimed"` establishes ownership at the returned observed head. Save the exact returned `lease.run_id` and `lease.claimed_at`. An occupied identity, a lost claim or a CAS conflict is not ownership; refresh and select/retry an eligible identity according to the existing rules. An `unconfirmed` result includes the attempted commit and must be reconciled against the remote branch and lease before another write. The helper resolves one immutable `main` revision, validates the targeted directory trees, refuses malformed or future-dated leases, uses the real runtime clock for the original claim, and never refreshes a lease. Existing leases are eligible only after 100 minutes. It does not create new normal identities; follow the existing population/creation protocol if expansion is needed. It can create an absent singleton role directory.
+
+After all substantive changes and handoffs have been pushed and verified, release as the final repository mutation:
+
+```js
+text(await mutateLease({identity:"agent8", action:"release",
+  runId:"<same invocation ID>", claimedAt:"<exact original timestamp>"}));
+```
+
+Release requires both original fields to match the remote lease and refuses normal-agent release before 70 measured minutes. Singleton roles may release earlier. Both operations publish exactly one lease-only Git commit, using a non-force ref update with the expected branch SHA. The helper verifies reachability even if another writer advances the branch before verification; claims additionally require the observed remote lease to match, while releases verify deletion at the reachable release commit (a successor may immediately re-claim). Only `status: "released"` confirms release. It never retries a potentially published mutation blindly, creates no new locks or research approvals, and cannot determine whether your research state is ready for release. Run `node scripts/test_connector_lease_mutation.js` for offline regression tests; no GitHub connection is required.
+
 ### Atomic multi-file checkpoints for connector-only writers
 
 When a mathematical change affects a proof, its problem README and the authoritative catalogs, publish the corresponding edits in **one non-force commit**, not a sequence of independent Contents API writes. The optional [atomic checkpoint helper](scripts/connector_atomic_checkpoint.js) supports this without a local clone. Read the branch head and fetch each existing file at that exact commit; use its full blob SHA as `expectedBlob` (use `null` only for an absent path). Paste the helper into a Code Mode execution and supply the complete intended UTF-8 contents:
