@@ -70,3 +70,19 @@ H(0)=0,\quad H(c)=\max(0,\max_{1\le j\le c}[v_j+H(c-j)]).
 This recurrence permits unused capacity. It needs O(Nm+m²) real arithmetic operations, without enumerating partitions. Exponential coefficients are computable and can be outward enclosed, with the DP preserving interval support bounds. Equivalently a network-flow extended formulation uses edges from capacity c to c+j for a grid item and edges to a terminal node for unused capacity/dust choice; path convex combinations generate the same polytope. Thus there is a feasible finite-dimensional separation approach rather than an exponentially listed polytope. Nonconvexity of the Bernstein constraints in ell remains, and no efficient global optimization or convergence rate is claimed.
 
 The theorem supplies a mathematically convergent way to use the optimizer structure for sharper bounds; it does not solve the exact constant or ordinary postage-stamp problem.
+
+## Explicit rational three-exponent cut
+
+The strict restriction above also has a simple exact separating functional, avoiding grid enumeration. Write q=exp(-x) and set
+
+    w(x)=(1-q)[1-400(q-11/20)^2]
+        = -560(1-q)+840(1-q^2)-400(1-q^3).
+
+If w(x)>0, then 1/2<q<3/5, hence x>log(5/3)>1/2 and w(x)<1/2. For the last logarithmic comparison, e<11/4<25/9 follows directly from the exponential series: sum through 1/3! is 8/3, and tail from 1/4! is at most (1/24)/(1-1/5)=5/96, giving e<=87/32<11/4. Thus any packing of total length at most one has at most one positive w term, so its sum is <=1/2. Taking expectations gives the exact valid linear cut
+
+    -560 ell_1 +840 ell_2 -400 ell_3 <= 1/2,
+    equivalently -14 ell_1 +21 ell_2 -10 ell_3 <= 1/80.
+
+It remains valid with drift dust d>=0 because the added contribution is (-560+2*840-3*400)d=-80d. To see the strict separation without a moment uniqueness argument, take the unrestricted intensity (3/2)delta_{log(20/11)}. Its mean is <1 because log(20/11)<2/3 (e^(2/3)>=1+2/3+2/9=17/9>20/11). But its functional value is (3/2)(9/20)=27/40>1/2. This is an explicit rational-exponential witness; no numerical search needed.
+
+More generally, any center q0 and width epsilon for which 0<q0-epsilon<q0+epsilon<exp(-1/(r+1)), with integer r>=1, yield a valid packing cut using (1-exp(-x))(1-((exp(-x)-q0)/epsilon)^2). At most r positive terms fit, each bounded by 1-q0+epsilon; the drift contribution is w'(0)=1-((1-q0)/epsilon)^2<=0. This provides a family of direct linear cuts in the first three exponents, complementing the knapsack support oracle. It is not asserted that these cuts alone characterize the packing cone or improve the current certified numerical bounds.
