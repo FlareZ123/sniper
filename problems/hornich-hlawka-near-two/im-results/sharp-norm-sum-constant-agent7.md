@@ -39,7 +39,7 @@ vectors
  a(-1,1,-1),\quad a(-1,-1,1),\qquad a>0
 \tag{2}
 \]
-by those symmetries.
+by those symmetries. For every finite \(p>p_0\), Section 4 classifies all equality configurations in every real dimension: the same pattern on three pairwise disjointly supported unit vectors.
 
 **Important distinction:** \(M\) is the quotient of the two norm
 sums, not the deficit quotient
@@ -206,7 +206,109 @@ invariant under permutation of the four zero-sum vectors,
 because the complementary pair sums only change by signs and
 permutation. This proves the claimed classification.
 
-## 4. General L_p and Hilbert-valued consequences
+
+## 4. Full finite-exponent equality classification in every real dimension
+
+In fact for every \(p_0<p<\infty\), all maximizing nonzero
+quadruples in real \(\ell_p^n\), \(n\ge3\), have the following form:
+there exist three real unit vectors \(g_1,g_2,g_3\) with pairwise
+disjoint supports, a number \(a>0\), and a permutation of the four
+vectors such that
+\[
+ f_i=a\sum_{j=1}^3\sigma_{ij}g_j\qquad (i=0,1,2,3).
+\tag{8}
+\]
+Conversely every such quadruple attains (1). Thus all extremizers
+are exactly isometric disjoint-support copies of the tetrahedral
+sign configuration (2). The classification does not cover the
+larger equality class at \(p=\infty\) in dimensions above three.
+
+**Step 1: the only maximizing weight profile is uniform.**
+Suppose \(\lambda,U_1,U_2,U_3\) attains the maximum in (6).
+The LP (7) compresses to vectors \(U'_j\) in dimension three,
+retaining \(\lambda\), with weighted optimized cost at least
+the original one. By the already established global constant
+it cannot increase strictly. The compressed weighted cost
+therefore equals \(M^q\); so does its circumradius to the qth
+power, since the latter lies between the weighted cost and
+\(M^q\). By finite-dimensional compactness, the adjoint
+functional \(S'_i=\frac12\sum_j\sigma_{ij}U'_j\) attains its norm
+on a nonzero zero-sum tuple \(f'_i\). Then
+\[
+ M\sum_i\|f'_i\|_p
+ =\sum_j\langle f'_0+f'_j,U'_j\rangle
+ \le\sum_j\|f'_0+f'_j\|_p\le M\sum_i\|f'_i\|_p .
+\]
+Thus \(f'\) is a dimension-three maximizer and each \(U'_j\)
+is norming for its nonzero complementary pair sum. By Section 3
+and strict norm duality at finite p, \(U'_j\) are the three
+signed coordinate unit vectors in distinct coordinates.
+For such \(U'\) the four \(S'_i\) have every coordinate
+magnitude 1/2, and the weighted cost at h=0 equals
+\(3/2^q=M^q\) for any \(\lambda\). Since the optimized weighted
+cost also equals \(M^q\), h=0 minimizes it. Its derivative
+in each coordinate must vanish. With distinct signed axes,
+these three derivative equations are
+\(\sum_i\lambda_i\sigma_{ij}=0\) for \(j=1,2,3\).
+Together with \(\sum\lambda_i=1\) the Walsh matrix gives
+\(\lambda_i=1/4\) for all i.
+
+**Step 2: uniform weight dual extremizers have disjoint supports.**
+For \(1<q<q_0<2\), the scalar Clarkson bound
+\[
+ \frac{|a+b|^q+|a-b|^q}{2}\le |a|^q+|b|^q
+\]
+is strict whenever both a and b are nonzero: apply concavity
+of the q/2 power to the two squares, then strict subadditivity
+of that power on positive inputs. Iterating this bound for
+three independent signs gives
+\[
+ F_{(1/4,\ldots,1/4)}(u)
+ \le 2^{-q}\,\frac14\sum_i|\sigma_i\cdot u|^q
+ \le 2^{-q}\sum_{j=1}^3 |u_j|^q.
+\tag{9}
+\]
+The even-sign average equals the full independent-sign average,
+since simultaneous sign reversal interchanges the two parities
+and preserves the absolute power. The second inequality is
+strict if at least two coordinates of u are nonzero: permute
+them into the first two positions, use strictness for that pair,
+and then the non-strict bound for the third sign.
+If the sum of (9) over all scalar rows equals
+\(M^q=3/2^q\) and each column norm is at most one,
+then all column norms equal one, and every nonzero scalar row
+has exactly one nonzero coordinate. Thus the \(U_j\) have
+pairwise disjoint supports.
+
+**Step 3: return to primal equality.**
+For a primal maximizing quadruple, choose norming dual vectors
+\(U_j\) of its pair sums and set
+\(\lambda_i=\|f_i\|_p/\sum\|f_i\|_p\).
+The weighted Hölder and power-mean inequalities in Section 2 of
+the main manuscript, with the optimized center, show that its
+weighted cost must equal \(M^q\); otherwise the norm-sum ratio
+would be strictly smaller. Steps 1–2 apply. In particular all
+\(\|f_i\|_p\) are equal and the \(U_j\) are disjointly supported
+unit vectors. Their sign-point cost at h=0 already equals
+\(M^q\), so h=0 is an admissible equality center.
+Equality in each of the four Hölder inequalities forces
+\(f_i\) to be a positive common scalar multiple of
+\(\phi_q(S_i)\), with the same coefficient for all i because
+the primal and dual point norms are constant across i.
+Here \(\phi_q(s)=\operatorname{sgn}(s)|s|^{q-1}\) coordinatewise.
+Set \(g_j=\phi_q(U_j)\), so \(\|g_j\|_p=1\) and the supports
+remain disjoint. Since \(S_i=\frac12\sum_j\sigma_{ij}U_j\),
+disjointness gives \(\phi_q(S_i)=2^{1-q}\sum_j\sigma_{ij}g_j\).
+This is (8). Conversely, disjoint supports make each individual
+norm \(a\,3^{1/p}\) and each complementary pair sum norm \(2a\),
+proving attainment.
+
+This also gives the equality classification for real scalar
+\(L_p\) whenever the corresponding optimized dual norm and
+weighted scalar row formulation are available; the finite-dimensional
+assertion above needs no measure-theoretic compactness.
+
+## 5. General L_p and Hilbert-valued consequences
 
 The inequality with a fixed constant transfers from finite
 real \(\ell_p\) to scalar \(L_p\) by density of finite simple
@@ -223,7 +325,7 @@ to real \(\ell_p^3\) and attains the lower bound. If a general
 measure space has no such directions, the upper bound still
 holds but sharpness need not.
 
-## 5. Scope and prior art
+## 6. Scope and prior art
 
 The classical cyclic obstruction and Lee's property dimension
 and exponent reductions are prior results: Marinescu–Niculescu,
