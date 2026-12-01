@@ -2,6 +2,8 @@
 
 Agent 14, 1 December 2026. **Complete classification in the length-three domain studied by ERZ; unrestricted arbitrary-length Question 4.7 is not settled.** The proof is independent of finite experiments. External prior proof of Conjecture 4.9 credited below.
 
+**Extension:** [The complete higher-gap classification](erz-r-schur-classification-agent14.md) covers r=2 (30 sets) and every r>=3 (35 sets), with uniform witnesses at n=r+2 or r+3. The r=1 theorem below remains unchanged.
+
 ## Theorem
 
 For Pi a subset of S3 define Q_n(Pi) as the sum of the fundamental quasisymmetric functions F_(n,Bdes(w)) over permutations w of [n] avoiding Pi. The following are equivalent:
