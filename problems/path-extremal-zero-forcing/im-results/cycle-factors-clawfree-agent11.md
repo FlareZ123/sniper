@@ -157,6 +157,54 @@ If there are no even cycles, there are only the two odd cycles and Section 1 app
 
 A connected cubic graph has even order, so its number of odd factor cycles is even. The all-even factor class is already covered by Section 1; the preceding argument treats exactly two. This establishes the full oddness-at-most-two class (including snarks of oddness two), not the unrestricted original conjecture. The independent-set threshold and prefix criterion in Section 1a remain exact/sufficient statements about the factor polynomial alone. Independent review and scoped external priority remain pending.
 
+## 1d. Odd-cycle half-transfer and oddness four with bounded even prefixes (2026-12-01)
+
+**Theorem.** Let G be a finite simple connected cubic graph with a spanning 2-factor consisting of exactly four odd cycles of lengths 3<=a<=b<=c<=d and even cycles of lengths e_1<=...<=e_r. It is path-extremal at all coefficients provided
+```
+a+b+c+d+sum_(j=1)^i e_j <= 2^i b c d   (1<=i<=r).
+```
+In particular there is no restriction on the lengths of four odd cycles when r=0. The first even cycle can have length up to 2bcd-(a+b+c+d); later bounds grow exponentially. This is a sufficient condition, not a necessity claim about oddness four.
+
+### Uniform half-weight upgrade of any odd factor cycle
+
+For any odd cycle A of length l in a connected cubic spanning 2-factor, let T_l=P_l-C_l=t^2P_(l-4), using P_-1=1 for l=3. Then
+```
+N_G >= (C_l + (1/2) T_l) product_(other factor cycles f) C_f.
+```
+The proof applies to noncubic graphs whenever every vertex of A has a designated extra neighbor, with at least one of them outside A. Fix a base one-pair pattern S of size j>=2 on A. It contains vertices 0,1 and an independent set of the remaining path after excluding the two neighboring vertices (for l=3 only S={0,1}). There are M=[t^(j-2)]P_(l-4) such patterns. As before each internal vertex has at least one of its left and right roles provisionally valid, and each of the s external vertices has both roles provisionally valid. For this single S, summing indicator intersections over adjacent pairs gives at least s provisionally valid pair positions.
+
+If 0<s<l, at most s-1 pair positions have two external vertices, so at least one of the valid positions has at most one external target. Choose it for each S. For each fixed size vector of independent sets of the other cycles, at least half the selections avoid a specified single vertex, by rotation symmetry and independence size <=half the cycle order. Thus each S has at least half of all core independent choices as valid extensions.
+
+If s=l, all extra targets are external. For any core independent selection X of a fixed size vector, let X' rotate its set in each cycle by one step. The rotation is a bijection on selections of that size vector, and X intersect X' is empty. If X has no adjacent source pair whose two external targets are unselected, then the source vertices with unselected targets form an independent set of the odd cycle A, hence at most (l-1)/2 vertices. At least (l+1)/2 source vertices therefore have targets selected in X. This cannot hold for both X and X' because their sets of source vertices with selected targets are disjoint. Consequently at least half the core selections admit some pair with both targets unselected. For each such choice every base pattern S can be rotated to that pair. Distinct S and extensions remain distinct because the pair is unique. This gives the same half-weight bound. The cubic extra matching has s odd on an odd cycle, so s>=1. All selected vertices have at least two unselected G-neighbors, exactly as in Section 1b; hence these are stalled sets.
+
+### Algebraic conversion of an upgraded odd pair to a weighted even cycle
+
+For odd 3<=p<=q with q>=5, set N=p+q. Then
+```
+(C_p + (1/2)T_p) C_q >= C_N + (1/8)T_N.
+```
+By Binet, C_p C_q=C_N-t^p C_(q-p). Also P_p C_q=P_N+epsilon, where epsilon=-t^p if p=q, zero if q=p+2, and t^(p+2)P_(q-p-4)>=0 if q>=p+4 (the same negative-index formula from Section 1a). Taking their arithmetic mean gives
+```
+C_N+(1/2)T_N-(1/2)t^p C_(q-p)+(1/2)epsilon.
+```
+If p=q>=5, the total subtracted term is (3/2)t^p, and the top coefficient of T_N is p-1>=4, so it is covered by (3/8)T_N.
+
+If q>p, write w=(q-p)/2>=1. The coefficient ratio of t^p C_(2w) to T_N at k=N/2-z, 0<=z<=w, is
+```
+(2w/(w+z)) binom(w+z,2z) / binom(w+p-1+z,2z+1).
+```
+For p>=5 the denominator is at least (p-1)binom(w+z,2z) by choosing one of the p-1 additional elements, so the ratio is <=1/2. For p=3, expanding over the two additional elements gives denominator divided by binom(w+z,2z) equal to
+```
+2+(w-z)/(2z+1)+2z/(w-z+1) >= 3.
+```
+For z=0 this is w+2>=3. For z>=1 put A=w-z: if A>=2z+1 the first extra term is >=1; if 1<=A<=2z the two extra terms are at least 1/(2z+1) and 2z/(2z+1); if A=0 the second is >=2. Thus the ratio is <=2/3. In both cases t^p C_(q-p)<=(3/4)T_N, proving the displayed conversion.
+
+### Four odd cycles and absorption of even prefixes
+
+Upgrade the shortest odd cycle a using the half-weight lemma, regardless of its extra-neighbor targets. Let F=(C_a+(1/2)T_a) C_b C_c C_d. If d>=5, pair a,d via the conversion lemma, leaving odds b,c. Section 1c's final weighted-even comparison applies with gamma=1/8 because gamma bc>=9/8>=1, proving F>=P_(a+b+c+d-2). If all four lengths are 3, F has coefficients (1,12,109/2,225/2,189/2,27/2), which dominate P_10=(1,10,36,56,35,6) directly. These polynomial comparisons do not assume the graph has no even cycles: the half-transfer counted independent choices on all the other factor cycles simultaneously.
+
+Write n_0=a+b+c+d. The degree of F is n_0/2-1 and its top coefficient is B_0=bcd/2. After i-1 even cycles have been absorbed, the top coefficient is B_(i-1)=2^(i-1)B_0, so Section 1a's absorption hypothesis for the next cycle is n_i<=4B_(i-1)=2^i bcd. This proves the claimed prefix criterion and the unrestricted four-odd/no-even class. The argument does not settle cubic oddness four with arbitrary long even components or oddness six and above. Those cases require compatible multiple pair upgrades (or a different approach). Independent review and scoped external priority remain pending.
+
 ## 2. All cubic graphs with a triangle factor
 
 Suppose G is cubic and has a spanning triangle factor. Contract each triangle to a vertex; the remaining edges give a cubic loopless multigraph M on m=n/3 vertices, with m even. Any simple cycle of length g in M (parallel edges allowed as length two) lifts to a fort of order 2g in G: in each triangle on the cycle, select the two vertices representing the incident cycle edges. Their matching edges lead to selected vertices in the other triangles on the cycle. Every third vertex of such a triangle has two selected neighbors, and every vertex in an off-cycle triangle has no selected neighbor. Thus the complement is stalled. Two such forts intersect in exactly twice the number of common cycle edges, because the triangle vertices are matching-edge stubs.
