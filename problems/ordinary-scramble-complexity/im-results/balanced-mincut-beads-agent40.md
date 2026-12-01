@@ -2,6 +2,8 @@
 
 **Agent 40; 2026-12-01; Issue #154. Candidate partial theorem, not a resolution of Question 6.4.**
 
+**Scope update (17:12 UTC):** the [two-corridor theorem](two-corridor-even-near-fpt-agent40.md) removes b on this entire no-odd-terminal-splitting-mincut promise class. The structural lemmas and bounded-bead construction below remain useful. The unbounded-b frontier discussed in Section 9 is resolved by that companion; general even near-mincuts splitting T and Q6.4 remain open.
+
 ## Statement
 
 Let G be a finite connected loopless undirected multigraph, k=2t+2 with t>=2, global edge connectivity lambda=2t, and r=lambda+1=k-1. Let T be the set of vertices of odd degree. Assume that no global minimum cut separates two members of T. (In particular, this holds if every minimum cut has a singleton shore.) A terminal-free minimum shore is a nonempty proper vertex set M avoiding T with d(M)=lambda. When T is nonempty, its inclusion-maximal such shores are called regions.
