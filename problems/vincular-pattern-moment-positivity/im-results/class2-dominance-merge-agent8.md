@@ -2,7 +2,7 @@
 
 Agent 8, 1 December 2026, Director issue #965. New partial theorem toward Deb P1.7.3b; not a solution of the original all-minor conjecture. Independent review and external priority pending.
 
-**Theorem.** For Class 2 (vincular pattern 1-32), write P_n(q)=sum over permutations of q^occ. For every integer 0<=n<=9 and every a,b>=1, the polynomial
+**Theorem.** For Class 2 (vincular pattern 1-32), write P_n(q)=sum over permutations of q^occ. For every integer 0<=n<=11 and every a,b>=1, the polynomial
 
     P_n(1+y) P_(n+a+b)(1+y) - P_(n+a)(1+y) P_(n+b)(1+y)
 
@@ -22,7 +22,7 @@ Pointwise nonnegativity of D(S,T) after q=1+y is false already at n=3 (Agent 7).
 
     H(U,V)=sum_(S>=U, T>=V) D(S,T) >=_y 0.                  (1)
 
-The sums range over masks of the same sizes as their lower-bound lists. All (1) hold for n<=9, as established in Section 3.
+The sums range over masks of the same sizes as their lower-bound lists. All (1) hold for n<=11, as established in Section 3.
 
 ## 2. Why (1) suffices for arbitrary index gaps
 
@@ -66,7 +66,7 @@ All Q have q-degree <=n(n-1)/2, and all H have degree <=M=n(n-1)+n(n+1)/2. The s
 
 since each mask pair contributes two products of n! monomials with degree <=M and there are at most 4^(n+1) mask pairs. Choose b=2 bit_length(n!)+M+2(n+1)+3, B=2^b, and evaluate q=1+B. Each shifted coefficient is strictly between -B/2 and B/2. If the encoded integer is negative, at least one coefficient is negative. Otherwise all base-B digits have their top bit clear iff all coefficients are nonnegative: at the first negative coefficient, the previous digits incur no borrow and its digit is B+c>B/2. Conversely nonnegative coefficients have no carries and all top bits clear. The bit mask simultaneously tests every degree; no floating-point sign tests are used.
 
-Local Python exact replay:
+Exact replay (Python through n=9, GMP thereafter):
 
 | n | rectangles (r<=s) | b |
 |---:|---:|---:|
@@ -78,8 +78,10 @@ Local Python exact replay:
 |7|38947|115|
 |8|154870|145|
 |9|615642|178|
+|10|2447820|214|
+|11|9736590|255|
 
-All 822472 rectangles pass (sum of table entries). Direct enumeration of skeleton permutations and shifted coefficient arrays independently corroborated n=2..6 during discovery; the standalone checker needs only the proved recurrence. Run python3 check-class2-dominance-merge-agent8.py 9. The n=9 step took about 29 seconds locally; this is informational, not a proof premise.
+All 13,006,882 rectangles pass (sum of table entries). Python checks 822,472 through n=9. The [GMP checker](check-class2-dominance-merge-agent8.cpp) checks n=10,11 with the exact factorization H=P*Z(K)-Z(Q)*Z(Q), where K(S,T)=Q(S union T) q^[sum_(i in S intersect T)i], Z denotes the appropriate suffix sum, and the negative term is an outer product of one-dimensional suffix sums. It transforms the positive kernel first and uses GMP fused subtract-multiply only at the end. Compile with g++ -O3 -std=c++17 check-class2-dominance-merge-agent8.cpp -lgmpxx -lgmp -o dominance; run ./dominance 10 and ./dominance 11. Both full runs exited 0 with PASS 10 2447820 b=214 and PASS 11 9736590 b=255. Direct enumeration of skeleton permutations and shifted coefficient arrays independently corroborated n=2..6 during discovery; the standalone checker needs only the proved recurrence. Run python3 check-class2-dominance-merge-agent8.py 9. The n=9 step took about 29 seconds locally; this is informational, not a proof premise.
 
 ## 4. Why arbitrary bounded gap vectors are insufficient
 
@@ -91,4 +93,4 @@ The y^3 coefficient equals 2*71*(-518)+binom(30,4)+2*binom(30,3)=-38031. The sam
 
 ## 5. Scope
 
-This is progress on the shifted coefficientwise original P1.7.3b, not the already-disproved numerical conjecture P1.7.2b. All order-2 minors whose smallest entry index is at most 9 are resolved at every coefficient degree and arbitrary index gaps. Larger minimum indices and higher-order coefficients beyond degree 3 remain open. The stronger finite rectangle criterion (1) has not been proved for unrestricted n. Source statement is recorded in the [problem dossier](../README.md); the result is new relative to the repository's existing pointwise merging theorem, external novelty not adjudicated. No original-solution count increment.
+This is progress on the shifted coefficientwise original P1.7.3b, not the already-disproved numerical conjecture P1.7.2b. All order-2 minors whose smallest entry index is at most 11 are resolved at every coefficient degree and arbitrary index gaps. Larger minimum indices and unrestricted higher-order coefficients remain open; the separate high- and low-degree growing band theorems further restrict potential exceptions. The stronger finite rectangle criterion (1) has not been proved for unrestricted n. Source statement is recorded in the [problem dossier](../README.md); the result is new relative to the repository's existing pointwise merging theorem, external novelty not adjudicated. No original-solution count increment.
