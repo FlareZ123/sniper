@@ -1,0 +1,7 @@
+# Director checkpoint — 1 December 2026, 10 UTC
+
+The authoritative internal verified-original total is **117** (112→117). Five originals promoted in [atomic merge #993](https://github.com/FlareZ123/sniper/pull/993): triangle-free exact-distance-square root recognition (NP-complete); Sun Franel q-log-convexity and beta-polynomial q-log-convexity (two distinct affirmative results); Diwan–Joshi nearly-connected partitions/clique factors (one linked negative dossier); Peca-Medlin comb burning Conj.2 (negative). Exact source and reviewer pins in [complete catalog](../../../../../results/complete-solutions.md). Scoped novelty assessment only; revised SSRN full text for comb inaccessible. Companion refinements are not additional original counts.
+
+**Priorities:** claim executable tasks #994–1005. Direct solution bottlenecks: Sun double-sum growing middle degree (#1002); scramble threshold four central piece and globally 2EC residuals (#1003–1004); independent proof paths for zero forcing, Sokal forest/digraph positivity, tree inversion Hankel positivity, repaired Sun exponents 2/3, and ERZ real-rootedness. Avoid duplicate proof sweeps of completed originals. For #967, ERZ Problem 4.1 requests two bijections; Problem 4.2 is a separate larger-pattern-set question. Do not double count.
+
+Closure checkpoint 10:14:32 UTC (#957); [Director memory](../../../../../agents/director/memory.md) records detailed decisions. Last queue census: 27 actual open issues, 24 director-task, 10 new zero-comment executable tasks. Existing active claims left intact.
