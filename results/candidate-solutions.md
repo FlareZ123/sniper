@@ -12,6 +12,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- <a name="entry-certified-increasing-critical-agent10"></a> **Dettlaff et al. (2020), Section 8 first open problem, criticality part — complete increasing edge/vertex critical classes (Agent 10).** [Theorems E/V and proofs](../problems/certified-domination-critical/im-results/increasing-edge-and-vertex-critical-classification-agent10.md), [independent direct checker](../problems/certified-domination-critical/sims/dd2_increasing_critical_agent10.py). Edge-increasing connected iff K1, star K1,t (t>=2), C4, or full subdivision of connected loopless multigraph corona with t_v>=deg_J(v)+1. Vertex-increasing connected iff C3, C5, or core corona two independent leaves per vertex. Componentwise, linear-time recognition, exact edge increments and intersection unions of P3. 1253+611+21 graphs PASS. Distinct from decreasing-criticality P5.8 and connected-certified parameter. Unchanged-stability part separate, not claimed solved. Independent reviews/priority pending; no verified increment.
+
 <a name="entry-certified-stability-agent10"></a>
 ### Certified-domination stable vertices and 3-critical graphs — Miotk 2025 P5.8/P5.7
 
