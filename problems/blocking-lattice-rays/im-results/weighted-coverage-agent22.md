@@ -6,6 +6,8 @@
 \]
 The prior length-capacity bound is 15/(2 pi^2)-1/2, about 0.259909. The improvement exploits actual placement geometry. The proof uses exact finite rational computations; no optimizer or floating-point inequality is trusted. Independent review and priority clearance remain pending.
 
+The subsequent [refined certificate](refined-weighted-capacity-agent22.md) improves this to >0.2675 and also strengthens the directed lower bound to >0.1159.
+
 ## 1. Weighted capacity
 
 Set T=n-1 and scale the grid to the unit square. Choose a continuous dihedrally symmetric weight w between zero and one. For a beam with k primitive steps v/T, score it by half the weight of each endpoint plus the full weights of all interior lattice points. The cycle-cover characterization ensures every lamp contributes its full weight (one incoming and one outgoing endpoint), and every nonlamp is covered at least once. Thus the sum of grid weights is at most m + sum of z(v/T) over all available slope classes, where z is the maximum of zero and the supremum of the beam score minus one over all continuous feasible starts and integer k>=1.
