@@ -8,7 +8,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 | Catalog | What it contains |
 |---|---|
-| [Complete solutions](complete-solutions.md) | The 63 internally verified complete original-problem solutions, with proof and review records. |
+| [Complete solutions](complete-solutions.md) | Internally verified complete original-problem solutions, with proof and review records. |
 | [Candidates awaiting review](candidate-solutions.md) | Candidate complete answers and extensions whose independent review, source priority, or novelty assessment remains open. |
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
