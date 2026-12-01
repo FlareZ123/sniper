@@ -14,3 +14,5 @@ Bonato, Marbach, Marcoux and Mishura, [arXiv:2505.10727v1](https://arxiv.org/abs
 ## Remaining obligations
 
 Independent mathematical review and scoped priority/current-version review are pending. The initial text and journal-indexed excerpt were accessible, but PDF screenshots failed; the game convention is stated explicitly. General k>=3 constant-additive upper bound and the transition k~c sqrt(n) remain open. No new complete original solution is claimed. The separate consecutive-k gap and hypercube questions are indexed in their own problem directories.
+
+The distinct square-order ordinary-optimal reveal threshold is now bounded linearly in the square root of the order: [square-path threshold theorem](../liminal-square-path-threshold/README.md).
