@@ -23,7 +23,7 @@ The new [Gallai rank-essential deletion theorem](im-results/gallai-rank-essentia
 * [Three-core interlacing](im-results/three-core-interlacing-agent15.md) proves all smaller cores and all four-cores with an isolated vertex.
 * [Universal-core closure](im-results/universal-core-closure-agent41.md) proves the identity Q_new=(x+d)Q+xQ′ and handles every core of maximum degree three.
 * [P4 endpoint-residue proof](im-results/p4-endpoint-residue-agent41.md) handles arbitrary multiplicities analytically, with seven small integer degree cases and a directly checked doubly exceptional quartic.
-* [2K2 endpoint-residue proof](im-results/2k2-endpoint-residue-agent41.md) handles arbitrary multiplicities by uniform inequalities and an [exact 60,232-corner trace-matrix certificate](sims/2k2-endpoint-residue-agent41.py); its two exceptional parameter patterns cannot obstruct every core deletion.
+* [Independent degree-directed 2K2 proof](im-results/2k2-degree-directed-agent31.md) reduces all unbounded multiplicities to 41 parameter tuples and [328 exact characteristic-polynomial corners](sims/2k2-degree-directed-agent31.py), removing the tail cutoff and exception analysis. The original [endpoint-residue proof](im-results/2k2-endpoint-residue-agent41.md) and [60,232-corner certificate](sims/2k2-endpoint-residue-agent41.py) remain available.
 
 These exhaust all four-core types without invoking the complete-cut-set theorem. The new structural reduction requires only Gallai's classical critical-graph bound, not Li's detailed classification or the thesis's M2 numerical estimates. The finite computations are exact polynomial-sign proofs of unbounded families or exhaustive stable base cases, not empirical root sampling.
 
