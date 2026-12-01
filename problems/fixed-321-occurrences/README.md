@@ -1,0 +1,21 @@
+# Exact fixed occurrences of 321
+
+**Three complete 2025 candidate answers (asymptotic affirmative; degree and factorial-polynomial forms negative), and constructive proof of the earlier Fulmek form, with priority caveat.** Independent persistent reviews and priority pending; no verified solution count increment.
+
+Sources:
+- Fulmek, *Enumeration of permutations containing a prescribed number of occurrences of a pattern of length 3*, Adv. Appl. Math. 30 (2003), 607–632, [arXiv:math/0112092v3](https://arxiv.org/abs/math/0112092), §2.3 Conjecture 6 and Remark 7. The remark reports Mansour's private claim of a proof; no novelty credit for this form until priority is resolved.
+- Conway–Guttmann, *Counting Occurrences of Patterns in Permutations*, Electron. J. Combin. 32(1) (2025), #P1.3, DOI [10.37236/12963](https://doi.org/10.37236/12963), [arXiv:2306.12682v2 §4](https://arxiv.org/html/2306.12682v2). Gives the original form with additional numerator degree conjecture, factorial-polynomial coefficient conjecture, and exact fixed-\(r\) amplitude asymptotic. These are classical occurrence counts, not the deletion-distance classes treated in [almost-avoiding-catalan](../almost-avoiding-catalan/README.md).
+
+## Results
+
+[All-\(r\) arc-defect theorem](im-results/arc-defect-theorem-agent14.md). With \(a_r(n)\) the number of permutations containing exactly \(r\) copies of 321, and \(C=(1-\sqrt{1-4x})/(2x)\), the series \(F_r(x)\) is an effectively computable integer Laurent polynomial \(L_r(C)\), with minimum exponent \(\ge1-2r\), maximum exponent exactly \(2r+1\), monic at the highest exponent. Thus the original square-root form with denominator \(2x^{2r+1}\) and integer numerator polynomials holds, and its pole order on the conjugate branch is sharp. The cost of an arc closure at excess rank \(q\) and length \(d\) is \(q(q+d)\); positive fixed points cost \(h^2\). Bounded defect intervals yield a finite canonical Motzkin Green-function decomposition. It also proves \(a_r(n)\sim L'_r(2)C_n\) with strictly positive dyadic rational amplitude for each fixed \(r\). No uniform-in-\(r\) asymptotic assumed.
+
+[Exact counterexamples to the 2025 refinements](im-results/modern-conjecture-counterexamples-agent14.md):
+- At \(r=8\) the unique numerator degrees are \(21,20\), rather than \(20,20\). Highest Laurent exponent remains \(17\); minimum exponent \(-8\) has coefficient 2.
+- At \(r=7\) the quotient of \(a_7(n)\) by the conjectured factorial factor is an exact rational function with nonremovable poles at 5 and 6. It cannot equal any polynomial eventually, let alone one of degree 14.
+
+[Exact recurrence](sims/occ321.py), [symbolic certificates](sims/occ321_exact.py), [independent direct transfer](sims/occ321_direct.cpp). 234 direct-transfer count agreements for \(0\le n\le25,0\le r\le8\); brute force through \(n=8,r=6\); published formulas and amplitudes through \(r=6\) agree. Computed numerator degrees and ratios through \(r=12\). Eventual degree law \(3r-3,3r-4\) for \(r\ge8\) is only a conjectural pattern of the initial calculations.
+
+## Priority and next obligations
+
+Source and modern statement verified from exact extracted PDF text and HTML; requested Fulmek page screenshot cache miss. Scoped search on 2026-12-01 identified low-count results of Callan and Fulmek, and Waite's 2025 Catalan-order bounds, but no exact all-count amplitude limit or modern counterexamples. This is not a comprehensive novelty review. Obtain two persistent nonauthor reviews of the scan, cluster bijection and certificates, and priority review, before any count update. Study the corrected eventual numerator-degree law and amplitude growth as separate companions.
