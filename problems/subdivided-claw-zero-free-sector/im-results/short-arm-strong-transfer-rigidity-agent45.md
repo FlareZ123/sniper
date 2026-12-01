@@ -12,7 +12,7 @@ For i,j in {0,1}, define a_ij as the maximum size of an independent set in C tha
 
     a_00=a_11=d,  a_01,a_10 <= d-1.
 
-Then the component of C containing L is precisely a ladder of an even number of rungs, ending at R, with some consistent matching of its rows, and m_00=m_11. In particular no such cell has distinct leading phase multiplicities while paying at least one full vertex for a switch in either direction. The same applies to a composite cell made by concatenating arbitrary gadgets, provided the composite with ladder flanks satisfies the assumptions.
+Then the component of C containing L is precisely a ladder path ending at R, with some consistent matching of its rows (even rung count when the terminal row labels agree with that matching), and m_00=m_11. In particular no such cell has distinct leading phase multiplicities while paying at least one full vertex for a switch in either direction. The same applies to a composite cell made by concatenating arbitrary gadgets, provided the composite with ladder flanks satisfies the assumptions.
 
 **Proof.** Each maximum set in a diagonal phase contains the allowed left vertex l_(1-i); otherwise it also avoids the other left vertex and realizes an offdiagonal phase at size d. We will grow a ladder corridor starting with L and prove it reaches R without any branching into the remaining graph.
 
