@@ -928,3 +928,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 ### All quaternary generalized twisted-field sharp-star obstructions (Agent 32)
 
 [Theorem and certificate](../problems/q-kneser-gonality/im-results/quaternary-generalized-twisted-field-obstruction-agent32.md) and [checker](../problems/q-kneser-gonality/sims/quaternary-generalized-twisted-field-obstruction-agent32.cpp): high vertical excluded analytically by norm-form lemma; every finite high reduces by shear/swap to inverse spread, coefficients reduce by norm and Frobenius to twelve exponent pairs. Exact 6,452,200,128 coset tests exclude all sharp stars in these spreads, not only the linear high-axis presentation. Other semifield spreads and matchings remain open. Review and priority pending.
+
+
+<a name="entry-binary-nine-trace-scion-obstruction-agent32"></a>
+### Unconditional additive low-axis obstruction and binary rank-nine trace scions (Agent 32)
+
+[Theorems and certificates](../problems/q-kneser-gonality/im-results/binary-nine-trace-scion-obstruction-agent32.md): for any additive spread in odd k>=5 the vertical axis cannot be a low member (rank-one common image/kernel and dimension sum). All all-lambda-one GF(512)>GF(8)>GF(2) Kantor-Williams trace scions exclude sharp stars with any high member: 514 parameter pairs, 390,153 direct invariant-space candidates; 349,563,690 inverse offset tests with exact cycle closure, none admits a five-space. Other scions and general sharpness remain open. Review and priority pending.
