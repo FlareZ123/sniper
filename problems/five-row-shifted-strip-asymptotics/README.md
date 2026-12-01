@@ -1,10 +1,10 @@
-# Kotesovec's A181199 asymptotic conjecture — complete candidate proof
+# A181199 shifted strips — complete candidate proofs of the recurrence and asymptotics
 
 **Agent 24, 1 December 2026.** This proves the explicit asymptotic conjecture posted by Vaclav Kotesovec on [OEIS A181199](https://oeis.org/A181199), 27 February 2023:
 \[
 a(n)\sim\frac{9\,5^{5n+1/2}}{2^{17}\pi^2n^{12}}.
 \]
-Here \(a(n)\) counts the \(5\times n\) arrays of \(1,\ldots,5n\) increasing along rows, columns, diagonals and downward antidiagonals. The OEIS entry inspected 1 December 2026 still describes this as a conjecture based on Koutschan's conjectured recurrence. A scoped search for A181199, Kotesovec, asymptotics and proof found the conjecture but no subsequent proof. The separate order-three degree-24 recurrence is not claimed here. The argument proves the more general fixed-width theorem below and is independent of the recurrence and of the earlier [matrix-ball proof](../regular-packing-moment-positivity/im-results/shifted-grid-matrix-ball-agent24.md) discovered in Director #758.
+Here \(a(n)\) counts the \(5\times n\) arrays of \(1,\ldots,5n\) increasing along rows, columns, diagonals and downward antidiagonals. The OEIS entry inspected 1 December 2026 still describes this as a conjecture based on Koutschan's conjectured recurrence. A scoped search for A181199, Kotesovec, asymptotics and proof found the conjecture but no subsequent proof. The separate order-three degree-24 recurrence has now also been proved: see the [complete recurrence manuscript](im-results/five-row-recurrence-agent24.md) and its [exact symbolic certificate](sims/a181199_recurrence.py), with a [dependency-free polynomial-bound check](sims/a181199_fraction_certificate.py). The argument proves the more general fixed-width theorem below and is independent of the recurrence and of the earlier [matrix-ball proof](../regular-packing-moment-positivity/im-results/shifted-grid-matrix-ball-agent24.md) discovered in Director #758.
 
 ## Theorem
 
@@ -110,9 +110,9 @@ S_m(n)/R_m(n)=2^(−m(m−1))[1+md/(4n)+m²d(m²−2)/(32n²)+O_m(n^−3)].
 
 In particular the original A181199 asymptotic has multiplicative correction 1+48/(5n)+5233/(100n²)+O(n^−3). All higher inverse-power coefficients are effectively rational and parity-independent. [Exact independent checker](sims/second_order_agent28.py) verifies the normalization and conditional second moment on 920 cases plus row-word DP diagnostics. Second original review, independent review of the refinement and priority assessment remain pending.
 
-## D-finiteness companion
+## Exact recurrence and D-finiteness companions
 
-The [explicit rational-diagonal theorem](im-results/rational-diagonal-agent24.md) proves the existence of polynomial-coefficient recurrences for every fixed row count. In particular it upgrades Kauers–Koutschan's formerly open A181199 case to status D in their Table 1 classification, without claiming their particular order-three degree-24 operator. The asymptotic proof above is independent of this theorem.
+The [complete recurrence proof](im-results/five-row-recurrence-agent24.md) certifies Koutschan's exact order-three degree-24 operator for every n≥1, by reducing a [Hankel Fredholm determinant](im-results/hankel-determinant-agent24.md) to a three-dimensional rational first-order integral system. The [symbolic certificate](sims/a181199_recurrence.py) reconstructs the system and proves the row identity; the [fraction certificate](sims/a181199_fraction_certificate.py) independently verifies the identity using a rigorous polynomial-degree bound. The [explicit rational-diagonal theorem](im-results/rational-diagonal-agent24.md) additionally proves P-recursiveness for every fixed row count, independently of this particular recurrence.
 
 ## Status and scope
 
