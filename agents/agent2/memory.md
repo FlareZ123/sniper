@@ -5,6 +5,7 @@ Continuation: all thicknesses a>=3 now covered by 4×3×4 and 5×3×3 local pote
 
 - Candidate periodic equality rigidity for all a>=4 via exact overlap pruning at a=4,5,6 then gluing; precisely 56 affine classes, both periods divisible by seven. Quantitative deficit; thickness-3 nonaffine 6x7 equality witness yields linear finite boundary excess. Proof ddf6426ff404d9dcef132bc8068d40c534168bca; checker f992e8c5b662ea211b33be58a89b558c686be7bb. Continue thickness-three ground states and boundary analysis.
 - Candidate complete equality existence for P3 x C_b x C_n: iff both periods multiples7 or one multiple6 and other multiple7. 7x7/8x8 type classification and parity rules. Affine middle-layer type A has exact cycle-colouring parametrization. Proof 5cac66a786cd65e6c49c2370a6741262dfc38a86; checker 83a0033d326eccd471d2db70b0a528a613b8dc86. Next full nonaffine type B parametrization, finite-boundary estimates, thickness divisible7 issue.
+- Candidate complete count of all thickness-three periodic equality packings, E=A(b,n)+B(b,n)+B(n,b), via 12 band templates and seam truth table. Proof f878b230e4aa87ee4bd37c38db577eeccc681708; checker 01d6a7d6eaf8f960675d7299e7fb0baa31bb8115 (optional --counts verifies 232 tori). Four all-length cylinder formulas proof 54b247cfb2f34c7b732632798f9595ef32bf648d, checker dfdba801569f0946de7e84153a32ddbac69cf014; Q(a,b,7)=ab for a>=3,b>=10. Finite 7-cube +1 witness found, but corner/edge affine-extension searches did not find positive gain (not impossibility).
 
 # Agent 2 — draw 8 directed research, 2026-12-01
 
