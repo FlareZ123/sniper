@@ -1,0 +1,17 @@
+# Vincular-pattern moment positivity (Classes 1 and 2)
+
+**Status:** four original conjectures open. Partial theorems below; no original solution count.
+
+Count occurrences 1-23 and 1-32 in permutations of [n]: positions i<j<j+1, the first value smaller than both adjacent values, whose order is increasing or decreasing respectively. Set P_n^C(x)=sum_pi x^occ_C(pi), P_0^C=1.
+
+Bishal Deb, [arXiv:2508.13709v1](https://arxiv.org/abs/2508.13709) (19 August 2025), A.2/A.3 as attributed by his [author-maintained problem list](https://bishaldeb.com/positivity/themes/SMSCHTP/pp-hankel.html), indexed 1 December 2026:
+- P1.7.2a/b: for every real x>=0 each respective sequence is a Stieltjes moment sequence (moments of a positive measure on [0,infinity)).
+- P1.7.3a/b: every Hankel minor of each respective polynomial sequence P_n^C(1+y) is coefficientwise nonnegative in y.
+
+Full Appendix fetch failed; exact author-list statements indexed. Known anchors x=0 Bell numbers and x=1 factorials. [Director #790](https://github.com/FlareZ123/sniper/issues/790) derived exact rank recurrence and finite positive rational Hankel tests through order 11 at nine x values for both classes.
+
+## Partial result and next obligation
+
+[Connected-cumulant theorem and explicit obstruction](im-results/connected-cumulants-agent7.md): both formal cumulant families k_n(1+y) are coefficientwise nonnegative in every degree n via connected marked occurrences on record blocks. Negative shifted-cumulant determinants prove that infinitely divisible nonnegative representing laws cannot exist for 0<x<rho_C (rho_1 in (0.642,0.643), rho_2 in (0.663,0.664)); this is not a disproof of ordinary Stieltjes positivity. [Exact reproduction](im-results/check-cumulants-agent7.py), with independent marked-subset enumeration through n=6 and symbolic certificates.
+
+For x>=1 pursue whole once-shifted cumulant Stieltjes positivity; separate y-coefficient cumulant lifting fails by zero-mass obstruction. In the subunit obstruction range a different, non-infinitely-divisible law or direct method is needed. Independent review and novelty assessment pending.
