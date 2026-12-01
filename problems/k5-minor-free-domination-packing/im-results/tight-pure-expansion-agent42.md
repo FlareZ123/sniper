@@ -171,8 +171,61 @@ The local packing parameter beta, rather than global rho_X, controls the surplus
 
 The separator lemma and deletion matching bounds are self-contained applications of minimality and the classical Tutte–Berge formula. No novelty is claimed for the standard matching theorem, and priority of this specific minimum-residual formulation and pure-ball application remains to be reviewed.
 
-## 8. Research consequences and scope
+## 8. Mixed S/O-neighborhood expansion and exclusion of tight low-O maxima
+
+Work in the reduced graph H of Agent 32: non-targets in G are independent of degree at least two; degree-two non-targets have been suppressed into S edges between targets, and all other edges are O edges. Every target has degree at least three. In a minimum additive residual let A be any nonempty packing, a=|A|, D=N_S(A), C=N_O(A), d=|D|, c=|C|, P the pure targets in A, p=|P|, i=a-p, and e=c-i. Distinct members of A have disjoint O-neighbor sets by distance-three compatibility, so e=sum over impure selected targets of (d_O(x)-1)>=0. Put
+
+    Z = X intersect union_{v in C} N_G[v],
+    R = D intersect Z, h=|R|,
+    s = c+d-2a.
+
+By Agent 32's strict weighted expansion, s>=1. The closed distance-two target ball B of A is A union D union Z. No pure selected target belongs to Z: an O-neighbor of any other selected target is at distance one from that target and cannot cover a pure selected target, by compatibility. Consequently B minus Z is the disjoint union of P and D minus R. This identity is essential: it counts overlap with already-covered O-branches only once.
+
+**Mixed weighted size theorem.** If A is maximum and c>0, apply (11) to Z (nonempty because it covers all i impure selected targets), using gamma_Z<=c. Since B=X,
+
+    p+d-h+3c >= 4a,
+    s >= p-2e+h.                                        (16)
+
+If A is not maximum, let beta=rho_B and r=beta-a>=1. Equation (14) with the same Z, including Z empty, gives
+
+    p+d-h+3c >= 4a-2r+3,
+    s >= p-2e+h-2r+3.                                   (17)
+
+In particular, when every impure selected target has exactly one O-neighbor (e=0), a maximum packing with an O-neighbor needs at least p+h extra units over 2a, and a nonmaximum packing needs at least p+h-2r+3. This is a linear surplus in the number of pure selected targets, not a pure-only statement. The pure maximum case c=0 remains covered by (12), which gives s>=a-1.
+
+**Mixed conflict-matching theorem.** For the pure subset P, strict pure expansion holds on each nonempty Q subset P, and N_S(Q) lies in D. The two-Hall construction of Section 6 can therefore be used with left side P and right side D. Match P to D by S-midpoints, cover all Z by C, and use singleton centers for the remaining D. Baseline cost is c+d. Each avoided vertex of R saves one center because it is already covered by C. Each avoided conflict edge inside D minus R saves one center by covering its two endpoints together.
+
+Let m=nu(J[D minus R]) and k=h+m. Take m disjoint conflict edges there, and for each vertex v of R introduce a fresh dummy right-side vertex z_v and the edge vz_v. These k edges are disjoint, and the added dummy vertices have no neighbors on the left. The hypotheses of Section 6 remain valid: each pure neighbor set is independent in the auxiliary right-side conflict graph. Avoiding an auxiliary edge saves one real center, whether it is a conflict pair or a marked vertex. Thus
+
+    gamma_B <= c+d-f(k), where f(k)=floor(k/3)+1 for k>0,
+    f(0)=0.                                             (18)
+
+For maximum A this forces k<=3s-1. For nonmaximum A and s>=2 it forces k<=3s-4; for s=1 it forces k=0. The unmatched vertices of the matching in D minus R form a packing of size d-h-2m<=rho_X. Combining gives the independent weighted estimate
+
+    s >= ceil((2a-c+h-rho_X+2)/5),
+
+and for nonmaximum A with s>=2, the numerator can be increased by 6. The estimate can also use beta instead of rho_X, because D minus R lies in B.
+
+**Stronger two-pair avoidance in actual residuals.** Unlike the abstract examples of Section 6, actual pure neighborhoods satisfy the tight rigidity theorem of Section 5. Any two disjoint conflict edges in D have their endpoints simultaneously avoidable by a matching saturating P. If Hall failed after deleting their four endpoints F, then some nonempty Q subset P would satisfy |N_S(Q) intersect F|>=|Q|+2, hence |Q|<=2. The case |Q|=1 is impossible by independence of N_S(x). The case |Q|=2 requires |N_S(Q)|=5 and F subset N_S(Q). But Section 5 says this tight five-vertex neighborhood is a packing, contradicting either conflict edge in F. A triangle in D is likewise avoidable (each pure neighborhood meets it in at most one vertex). Two marked vertices of R are avoidable by strict Hall; and one marked vertex together with the endpoints of a disjoint conflict edge is avoidable because the deleted set has size three and intersects each individual pure neighborhood in at most two vertices.
+
+**Tight mixed maxima.** Suppose A is maximum and s=1. No two savings can be achieved, by (18)'s baseline and the additive reduction. In particular:
+
+* h<=1.
+* If h=1, D minus R must be a packing, by avoiding the marked vertex and any conflict edge together.
+* If h=0, J[D] is triangle-free and has matching number at most one, by the stronger avoidance argument. Such a graph consists of a star (possibly a single edge) and isolated vertices, or is edgeless.
+
+In both cases D has an independent set of size at least d-1, so d<=a+1. As c+d=2a+1, necessarily c>=a, equivalently e>=p. This strengthens the original tight-expansion obstruction with no upper degree restriction.
+
+There is a further exclusion: **if every member of maximum A has O-degree at most one, then s>=2.** Suppose instead s=1. The preceding inequality c>=a and c<=a force c=a, p=e=0, d=a+1. Every selected target has exactly one O-neighbor and at least two S-neighbors.
+
+If h=1, D'=D minus R is a packing of size a, hence maximum. For any x in A choose d_0 in N_S(x) intersect D', which exists because |N_S(x)|>=2. Let c_x be its O-neighbor and Y=(X intersect N_G[c_x]) minus {x}. Every y in Y is compatible with d_0: the simple path y-c_x-x-[S midpoint]-d_0 has length three or four (length three when y=c_x), and a conflicting shortcut would create a cycle of length at most six. The path is simple because d_0 is outside Z and the S midpoint is a non-target of degree two on its specified S segment; it cannot be c_x. Each y has a blocker in maximum packing D', hence in D' minus {d_0}. Assign y to one blocker. Each assigned set together with its blocker is a conflict clique, since Y is a single-center set. The clique-center fact gives one center per blocker. Cover x,d_0 with their S midpoint, the remaining D' and Y with a-1 centers, and all other O-branches with C minus {c_x}. This costs 2a-1 and covers X, a contradiction.
+
+If h=0, J[D] must be a nonempty star plus isolated vertices since d=a+1>rho_X. Let w be its center and choose a leaf v. Then D'=D minus {w} is a maximum packing of size a. Choose x in A with v in N_S(x); such x exists by definition of D. The S-neighbors of any selected target, not only a pure one, are pairwise compatible: the same length-four path argument from Section 2 applies. Therefore w is not an S-neighbor of x. Choose another S-neighbor d_0 distinct from v, necessarily in D'. Every target y in the O-branch Y of x as above is compatible with both d_0 and v by the same girth argument. Each such y has a blocker in D' minus {d_0,v}. Assign it there and cover those a-2 blocker groups, cover x,d_0 by their midpoint, cover w,v by one common center, and retain the other a-1 O-centers. Again the cost is 2a-1, covering X. This contradiction proves the assertion. If a=1 the original packing-one theorem already excludes the residual, so the count a-2 poses no issue.
+
+Thus a maximum packing of O-degree-at-most-one targets satisfies c+d>=2a+2 even when no selected target is pure. The proof uses the actual S/O geometry and whole-branch reassignment, not just abstract Hall expansion. For general maximum A, s=1 requires excess O-incidences e>=max(p,1). The unrestricted girth-eight problem still requires forcing an appropriate packing or eliminating larger surplus.
+
+## 9. Research consequences and scope
 
 The earlier pure expansion only forbids |D|<=2|A|. This theorem establishes a structural restriction at the next value, which is not an integer-gap-only restatement: every pair in the entire tight neighborhood is compatible, including vertices on different S-stars. Thus a tight pure packing A can be replaced by a packing of size 2|A|+1. In a minimum residual, tight pure packings must occupy less than half the maximum packing number. When D itself is pure, applying Section 3 to D further gives |D(D)|>=4|A|+3; in general Agent 32's weighted expansion applies to D in the suppressed residual.
 
-The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to use global planar/Wagner geometry with O-neighbors to force a tight pure neighborhood containing a conflict pair, enough disjoint conflicts at higher slack, or a violation of the stronger local/global size bounds in Section 7. The capacity-three gate W_3>=4rho gives another concrete target for a hereditary upper theorem. The unrestricted inequality and original constant remain open; no solution-count change.
+The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to use global planar/Wagner geometry with O-neighbors to force a tight pure neighborhood containing a conflict pair, enough disjoint conflicts at higher slack, or a violation of the stronger local/global size bounds in Section 7. Section 8 integrates actual O-branches, provides weighted local and maximum expansion, and excludes tight maxima with low O-degree. The capacity-three gate W_3>=4rho gives another concrete target for a hereditary upper theorem. The unrestricted inequality and original constant remain open; no solution-count change.
