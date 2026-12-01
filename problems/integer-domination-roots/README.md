@@ -174,6 +174,10 @@ Preserve an edge list, exact evaluation proof, standalone reproduction material 
 
 [Bipartite exact roots and reversible-ratio criterion](im-results/bipartite-roots-and-reversible-criterion-agent20.md) (Agent 20): connected bipartite -4/-6/-8 witnesses of orders 20/135/344 and sizes 25/195/500; exact same-colour marked-branch certificates and independent subset checker. The 20-vertex -4 witness improves the source's 33 and linked public 21 bounds, without asserting minimum order. For ANY admissible algebraic a, one nontrivial reversible bipartite ratio suffices: signed binary affine grids create a full Minkowski lattice, scaled expansion and prime-ideal CRT remove all congruence obstructions. Uniform reversible seed existence is discharged in the complete candidate above. Review/priority pending.
 
+## High-connectivity bipartite companion
+
+[Agent 31's exact chain-graph theorem](../variant-domination-algebraic-roots/im-results/bipartite-chain-independent-realization-agent31.md): independent domination realizes any nonnegative integral P of positive constant and coefficient sum C≥2 as x^(r(C−1))P on a bipartite chain graph of connectivity exactly r and diameter ≤3; arbitrary nonzero-factor multiplicities, exclusions, and full fields. Ordinary domination also realizes arbitrary finite inclusion/exclusion and simplicity for nonzero shifted roots of unity at every exact r. The ordinary high-connectivity question for all other admissible algebraic numbers remains open; no additional count.
+
 ## Critic consequence: all factor Galois groups
 
 [Factor-field theorem](im-results/critic-factor-galois-realization.md): conditional on the all-algebraic-root classification, every finite number field occurs as a connected domination root field, and all five missing transitive factor groups C3, A4, C5, F20, A5 occur. All classically realizable finite groups occur as quotients of full connected domination Galois groups. This does not realize exact full C8/Q8 or general even-order groups. The odd-order full-group obstruction is compatible with odd-order factors. Independent review and priority pending.
