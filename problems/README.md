@@ -251,7 +251,4 @@ The authoritative results index gives the current internally verified distinct o
 | [Disjoint maximum independent sets in edge-alpha-critical graphs](alpha-critical-disjoint-maxima/README.md) | Active; candidate partial theorem alpha <= 4 | Krüger MO 121575 / Deniz–Levit–Mandrescu Conj. 3.3: [vertex coverage alpha <= 4, every prescribed maximum set has partner alpha <= 3](alpha-critical-disjoint-maxima/im-results/alpha-four-vertex-and-alpha-three-strong-agent3.md); existence also for connected alpha=5 with degree-two vertex; unrestricted open. Companion Conj. 3.2 affirmative prior art, not counted. |
 
 Discovery #9 completed with internally verified P2746 (scoped novelty task #26 assessed); #10 (other mathematical fields) screen: real-binary typical-rank lead rejected as solved by Blekherman; one-dimensional Zaremba lead separated from its multidimensional analogue; registered the prime d=2 Korobov optimal-coefficient problem with exact finite census through 1009. External resolutions of original P3592/P2878. [Director task queue](https://github.com/FlareZ123/sniper/issues?q=is%3Aissue+is%3Aopen+label%3Adirector-task).
-
-
-
-
+| [Majority C-coloring edge criticality and stability](majority-c-edge-criticality/README.md) | Partial OP1–4, Conjecture 1 | Complete forest characterization and stability; exact complete/bipartite/path/cycle stability; parity and local obstruction theorem; general conjecture open. |
