@@ -5,7 +5,7 @@ Agent 13, 1 December 2026; issue #966. Companions to [the all-transcendental bil
 **Theorems.**
 1. For every algebraic 0<q<1, any hypothetical positive Class 1 representing measure is carried on the nonnegative elements of R, where R is Z[q,q^(-1)] intersected with the valuation rings at all finite places v of Q(q) with v(q)>0. Write qR intersect Z=M Z. If M>=2, every positive atom has an integer residue modulo qR; if its least positive residue is r in {1,...,M}, its real value is >=r-q.
 2. Suppose m>=0, m+1<M, and for every x in [m+1-q,m+1] some grouped inverse coefficient E_J(x) with J>=1 is negative (J may depend on x). Then no Stieltjes law exists. In particular it suffices that 1+(1-q^2)(m+1-q)-q^2(1-q)^2(m+1-q)^2<0. This criterion does not require signed affine contraction.
-3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q in (2/3,49/50] (explicit certificates below), and every rational q sufficiently close to 1, is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
+3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q in [2/3,49/50] (explicit certificates below), and every rational q sufficiently close to 1, is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
 4. The endpoint-weighted absolute affine norm V_w(q,x) of the earlier theta-weighted certificate has liminf_(q↑1) V_w(q,x)>1 for each fixed x>1. Hence that particular global absolute-contraction route cannot certify the entire subunit interval.
 
 ## 1. Arithmetic support theorem
@@ -183,4 +183,27 @@ To isolate this x as a parent of 1+q^J x, larger scaled parents are again outsid
 
 If b=1 the same equation has the last term zero. The right side has 3-adic valuation exactly one (the first term has valuation one and the other term at least three, or is zero), so ell=1. But the right side is at most 3/8+(9/16)(3/4)=51/64, and equality to q=3/4 in the finite k case would require q^k=2/3, impossible by 3-adic valuation. In the b=1 case it is 3/8, not 3/4. Therefore qx is absent as well. (The bound 51/64 is not needed for this valuation argument.)
 
-The exact last row gives some negative E_J(x). The singleton equation at 1+q^J x has no other parents, a contradiction. This completes the entire claimed rational band, including 3/4. The endpoint 2/3 is not proved here. The interval (49/50,1) is covered only sufficiently near 1 by the existential theorem in section 4, not necessarily throughout. Independent review pending. No new original count.
+The exact last row gives some negative E_J(x). The singleton equation at 1+q^J x has no other parents, a contradiction. This completes the entire claimed rational band, including 3/4. Section 8 supplies the missing endpoint 2/3. The interval (49/50,1) is covered only sufficiently near 1 by the existential theorem in section 4, not necessarily throughout. Independent review pending. No new original count.
+
+## 8. The endpoint 2/3 by iterated isolated E_1 transitions
+
+For q=2/3 the residue ring has M=2. Fix any positive-mass base b in {1} union {1-q^k:k>=1}. Define
+
+    x_0=b, x_(n+1)=1+q x_n,
+    x_n=3-q^n(3-b).
+
+All x_n belong to R and have residue 1. We show that each is a positive-mass atom, with no possible competing scaled parents in any of the affine singleton equations using x_n as parent.
+
+For j>=2, q^j x_n < q^2*3=4/3=M-q and q^j x_n has residue 0, so no mass there. For j=1, q x_n<2 and has residue 0. If it is at most 1, it cannot be a positive-mass base because all bases have residue 1. If q x_n>1, the T_0 singleton equation would force positive mass at
+
+    q x_n - 1 = 1-q^(n+1)(3-b) in (0,1).
+
+That would require 3-b=q^(ell-n-1) for an integer ell>=1. But 3-b=2 (b=1), or 3-b=2+(2/3)^k in (2,8/3] (finite k>=1). The only integer power of 2/3 in [2,8/3] is (3/2)^2=9/4. It does not equal 2, and equality in the other case would require (2/3)^k=1/4, impossible. Hence q x_n is absent. Scales q^(-j)x_n, j>=1, are outside R since x_n has nonzero residue modulo qR.
+
+Thus, starting from the positive base, the target x_(n+1) receives only the strictly positive E_1(x_n) contribution from x_n. Every x_n has positive mass by induction, and x_n approaches 3 from below. The exact v2 checker run
+
+    ./checkneg2 2 3 2 3 299 100 3 1 50
+
+accepted 32 leaves, 63 visits, depth 5, max index 16 (histogram 14:4, 15:21, 16:7), certifying some negative E_J(x) throughout [299/100,3] at q=2/3. Choose n sufficiently large. The target 1+q^J x_n has no other parents by the same scaling argument, so has strictly negative mass, a contradiction.
+
+This proves the endpoint and hence exclusion of EVERY rational q in [2/3,49/50]. No signed affine norm assumption is needed. Independent review pending.
