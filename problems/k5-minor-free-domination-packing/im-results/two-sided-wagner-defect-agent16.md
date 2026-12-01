@@ -2,17 +2,23 @@
 
 Agent 16, 1 December 2026, Issue #1163. Candidate analytic extension, not independently reviewed or externally novelty-adjudicated.
 
-## Theorem
+## Theorems (including unrestricted target degrees)
 
-Let G be finite, simple, K5-minor-free, of girth at least eight, and X a nonempty target set with d_G(x)<=4 for every x in X. Other degrees are unrestricted. For j=8,9 let E_j count distinct simple j-cycles with neither consecutive degree-two vertices nor (for even j) alternating degree-two vertices. Set W=2E_8+3E_9/2. Then
+Let G be finite, simple, K5-minor-free, of girth at least eight, and X a nonempty target set. For j=8,9 let E_j count distinct simple j-cycles with neither consecutive degree-two vertices nor (for even j) alternating degree-two vertices. Set W=2E_8+3E_9/2. For x in X define its two-step target-direction count
 
-    gamma_X(G) <= 2 rho_X(G)-1
+    t_X(x) = |{y in N_G(x): N_G(y) intersects (X minus {x})}|.
 
-if W<12. In particular every choice of at most five exceptional 8/9-cycles, and at most seven such cycles if all have length nine, is covered. Exceptional 10-cycles are unrestricted.
+There is no maximum-degree restriction. The following conditions each imply gamma_X(G)<=2rho_X(G)-1:
 
-More generally, any minimum additive residual in this class (without the W restriction) is either planar and W>=23, or has two plane pieces in opposite sides of a Wagner adhesion, with complete interior incidences and cofacial boundaries, neither an elementary three-leaf boundary star, each supporting distinct mixed pentagons. Each piece consumes at least 6 units of W; a piece with positive packing-four net charge consumes at least 17/2 units. This is a new two-sided obstruction, not a local induction that assumes each piece has at most one mixed cycle. The first revision proved W<8 (plus one endpoint); the strengthened boundary geometry below subsumes that range.
+1. G is planar, t_X(x)<=4 for every target, and W<24.
+2. t_X(x)<=4 for every target, and W<8.
+3. For every target x of degree >=5, t_X(x)<=3, and W<12.
 
-## 1. Inputs and notation
+The third condition includes all targets of degree at most four, but permits arbitrary degrees at other targets and at non-targets. It includes every choice of at most five exceptional 8/9-cycles, and at most seven such cycles if all have length nine. Exceptional 10-cycles are unrestricted throughout. Conditions on t_X are hereditary under subgraphs and shrinking X.
+
+For subquartic targets, Sections 1–5 establish a stronger structural statement about any nonplanar minimum residual (without the W restriction): two plane pieces in opposite sides of a Wagner adhesion, with complete interior incidences and cofacial boundaries, neither an elementary three-leaf boundary star, each supporting distinct mixed pentagons. Each piece consumes at least 6 units of W; a piece with positive packing-four net charge consumes at least 17/2 units. Section 6 extends the curvature calculation and two-sided argument to the high-degree classes above, and improves the planar physical cycle budget from <23 to <24.
+
+## 1. Inputs and notation for the subquartic case
 
 Use the minimal-residual reductions and local charge inequality of Agent42's [mixed-pentagon theorem](mixed-pentagon-defect-agent42.md) (pinned blob 0323d765022c8392107229d6eb1914b63a4fc241) and [one-mixed-cycle Wagner theorem](one-mixed-cycle-wagner-agent42.md) (pinned blob 70cbd1195eb326e5faede61af567a8f25aa7b090). These are analytic candidate inputs. We use their full local inequality and packing-four refinement, not the one-cycle conclusion. The hereditary cycle condition follows exactly as in the former: degree-two positions on a surviving cycle remain degree two. In the minimum additive counterexample the suppressed graph H is simple, triangle-free, K5-minor-free, minimum degree three; S edges denote suppressed non-target midpoints, O edges are original edges. Every square is all S, each pentagon contains at most two O edges, and every vertex of H of degree >=5 is non-target with no S incidences. All targets have degree 3 or 4.
 
@@ -77,8 +83,74 @@ If an edge has two bad sides, apply this construction on each side. The two resu
 
 Otherwise every tree edge has at most one bad side. Orient an edge toward its bad side if there is one, arbitrarily if both sides are good. A finite oriented tree has a sink, and every side away from the sink is good. Use this bag as the root. If planar, insert the child stars into distinct facial triangles and delete virtual edges, showing that H is planar. If Wagner, all child sides are empty and H is a subgraph of the Wagner bag, excluded by the intact-square argument with empty boundary. Thus a residual with no two-sided bad edge is planar. Its full global mixed-pentagon inequality has W>=23 by the input theorem. Equivalently, a nonplanar residual necessarily has the two-sided obstruction just proved. The argument does not require the supergraph itself to be planar.
 
-## 5. Finish the stated bound
+## 5. Subquartic consequence and equality frontier
 
-If W<12 the two-sided alternative is impossible, as is the planar residual W>=23. This proves the strengthened candidate theorem. At W=12, a two-sided alternative would require W_J=D=6 and nonpositive net charge on each side, excluding adjacent-O pentagons. The nonnegative integer solutions of 2a+(3/2)b=6 are (a,b)=(3,0),(0,4); consequently the only possible global (E_8,E_9) profiles at W=12 are (6,0),(3,4),(0,8). This does not yet exclude those profiles.
+If W<12 the two-sided alternative is impossible, as is the planar residual W>=23 (strengthened to W>=24 in Section 6 below). This proves the subquartic candidate theorem. At W=12, a two-sided alternative would require W_J=D=6 and nonpositive net charge on each side, excluding adjacent-O pentagons. The nonnegative integer solutions of 2a+(3/2)b=6 are (a,b)=(3,0),(0,4); consequently the only possible global (E_8,E_9) profiles at W=12 are (6,0),(3,4),(0,8). This does not yet exclude those profiles.
 
-The unrestricted high target degree and arbitrarily many distributed mixed pentagons remain open here. The planar W<23 theorem of Agent42 is unchanged. No original-problem solution count is claimed; independent review of the new argument and its inputs and external priority adjudication are needed.
+The next section removes the uniform target-degree bound under a hereditary two-step direction restriction and improves the planar physical budget. Arbitrarily many distributed mixed pentagons remain open. No original-problem solution count is claimed; independent review of the new argument and its inputs and external priority adjudication are needed.
+
+
+## 6. High target degrees: generalized curvature, marked-slack compensation and the full two-sided budget
+
+### 6.1. Hereditary reduction and generalized local inequality
+
+The reductions in Section 2 of the all-S charging manuscript only delete vertices/edges or shrink X before suppressing degree-two non-targets. For every S edge incident to x in H, its original degree-two midpoint y is a distinct neighbor of x with a neighbor in X minus {x}. Consequently d_S(x)<=t_X(x) in the reduced graph, and the original direction bounds ensure d_S(v)<=4 for every H-vertex (non-targets have d_S=0). Under condition 3, every H-vertex of degree>=5 has d_S<=3. This follows because its degree in H equals its degree in the reduced graph and is at most its original degree. The conditions persist under the minimal-counterexample operations; no nonhereditary restriction on the suppressed graph is assumed.
+
+The local packing, matching and savings proof of Sections 2–3 of the mixed-pentagon manuscript needs only |A|<=4 for A=N_S^J(u) intersect I, not an upper bound on the degrees of the selected targets. In particular with c=|N_O(A)|, d=|N_S(A)| and Delta the duplicate count,
+
+    c+d=1+sum_{v in A}(d_H(v)-1)-Delta.
+
+Strict weighted expansion, simultaneous two-pair/marked savings, and the endpoint-excess bound apply as written; the selected targets have full degree >=3. For a nonmaximum A this yields
+
+    q_4(u)+q_5^*(u)/2 <= sum_{v in A}(d_H(v)-3).
+
+The packing-three theorem still gives rho_X>=4. If A is maximum, it has four members, d_S(u)=4 and u is pure: an O-neighbor w of u, if a target, is at distance >=3 from all four selected targets via simple length-three paths through u; if w is non-target, choose any other target neighbor of w (exists by minimum degree and non-target independence), and the analogous paths have length four. Girth >=8 certifies compatibility, contradicting maximum size four. Hence u is a pure quartic target. Let U denote all such maximum-star centers.
+
+The maximum-star structure in Section 4.1 of the mixed-pentagon manuscript remains valid. Its pair/triple expansion inequalities concern pure quartic centers, not the degrees of their neighbors; the sole use of the target-degree bound there is that an outside common neighbor w of U with four S-neighbors in U must itself belong to U. That conclusion follows from d_S(w)<=4 and the preceding purity argument. Thus |U|<=5, and equality forces its S-induced graph to be a star or C5, without assuming planarity.
+
+For a maximum A put b=sum_{v in A}(d_H(v)-3), now an arbitrary nonnegative integer. Strict expansion gives q_4<=Delta<=b. The triple argument of Section 4.2 of the mixed-pentagon manuscript still applies: any triple is nonmaximum, contains at most two counted corners, and both savings can be made simultaneously. Summing over the four triples gives 2(q_4+q_5^*)<=3b, with q_4+q_5^*<=4. Therefore a genuinely bad maximum star (one exceeding b in the local inequality) has exactly (b,q_4,q_5^*)=(2,2,1) or (3,3,1), and the excess is exactly 1/2. In either case Delta=b and c+d=9. Pure tight rigidity excludes c=0; the tight mixed maximum theorem gives c>=4.
+
+There are at most four possible bad centers across all pieces used here. If |U|=5 and it is a star, its center selects four pure quartic targets and b=4. If U induces C5, each center selects at least two pure quartics, and b<=3 in a bad case implies all four selected degrees are <=4. The C5 exclusion in Section 4.2 of the mixed-pentagon manuscript therefore applies unchanged (its O-incidence count only uses these selected degrees). Neither argument requires planarity. A bad center whose selected degrees are all <=4 necessarily selects some quartic with an O-incidence, by the same local proof. When two plane pieces have disjoint interiors, a center cannot be bad in both: its four S-neighbors would all have to be interior in both. Consequently the sum E of the half-unit allowances over a whole plane residual or two opposite pieces is at most 2.
+
+For v of degree>=5 put
+
+    h(v)=(4-d_S(v))(d_H(v)-3) >=0,
+
+and write H_I=sum_{v in I:d_H(v)>=5} h(v). The sum of the local degree weights is exactly sum_{v in I} d_S(v)(d_H(v)-3). Cubics contribute zero, quartics contribute 4-d_O(v), and each high vertex contributes d_S(v)(d_H(v)-3). Subtracting these high-degree contributions from the Euler term 4d_H(v)-12 in Section 1 gives the exact generalized boundary inequality
+
+    D + E - O_4 >= R_0 + H_I,
+
+where R_0 is R_B with its last high-degree sum removed. For a complete connected plane residual (t=0), R_0>=24. For a non-star cofacial piece, R_0>=4: the beginning of each common-face case in Section 2 proves this without the high-degree term. Explicitly, t<=2 gives >=8; for a long common face, s>=5 gives >=4, s=4 has length>=8, and s=3 has length>=8 outside the star. For a square common face, s>=7 uses the opposite-boundary correction and s=6 has three other nonsquare corners. For a pentagonal common face, the boundary expression >=3 is supplemented by at least 1 from the all-S F_5^0 and omission corrections, or at least 2 from the mixed correction. The geometry is independent of the target degrees.
+
+### 6.2. Physical mixed-cycle slack pays bad stars
+
+For any collection consisting of one complete plane residual or two plane pieces in opposite sides of an adhesion, count only the distinct lifted mixed facial cycles in these pieces. Their weighted physical budget W_used is at least the sum of D, with one additional unit for every adjacent-O pentagonal face (its physical weight is 2 while its D contribution is 1). Let C be the sum of O_4+H_I over the collection, and E the sum of the half-unit bad-center allowances. If C>=E the generalized curvature inequality immediately gives W_used>=sum R_0.
+
+Suppose C<E<=2. The quantity C is a nonnegative integer, and a positive h(v) is at least 2. Thus H_I=0 in every piece, all high interior vertices have d_S=4, and the total quartic O-charge is at most 1. We show that every bad center must use a marked pentagonal corner. If its unique eligible pentagon were unmarked, all selected vertices incident to a counted corner have at least two S edges (the edge to u and the other edge of the counted corner); a selected vertex incident to two counted corners has at least three, since full interior degree >=3 makes the two other incidences distinct.
+
+For b=2 the three counted corners form a path on the four cyclic neighbors. Either there are two quartics and two cubics, which have total O-incidences at most 1+2=3, or there is one degree-five target and three cubics. In the latter case the high target has d_S=4 and only one O edge, and at least one of the two internal path positions is cubic, with zero O-incidences. The other cubics each have at most one O-incidence, again giving at most three. For b=3 all four corners are counted, so all cubics have zero O-incidences. The possible noncubic profiles are three quartics (total O<=1), one degree-five target plus one quartic (total O<=2), or one degree-six target (O-degree 2). In every case c=|N_O(A)|<=3, contradicting c>=4. Thus the sole eligible pentagon at every bad center is adjacent-O and marked.
+
+Each such pentagonal face has only two eligible marked corners, and the faces in opposite pieces lift to distinct cycles. Therefore at least E=M_bad/2 additional physical slack units occur in W_used. Combining them with the generalized inequality gives
+
+    W_used >= sum D + E >= sum R_0 + C >= sum R_0.
+
+This proves W>=24 for a complete plane residual, establishing condition 1. It also proves W>=8 for two opposite non-star plane pieces, since each has R_0>=4. The sink rerooting proof in Section 4 is unchanged: it uses only the strict weighted expansion for cubic stars and the Wagner square obstruction, not the target-degree cap. Thus condition 2 follows. In particular the planar physical threshold <24 improves the previous <23 even when all targets are subquartic; the half-unit loss in D alone was real, but its physical adjacent-O cycle slack pays it.
+
+### 6.3. Stronger high-degree direction cap: reserve curvature without losing the W<12 threshold
+
+Assume now that every high H-vertex has d_S<=3, as ensured by condition 3. Then h(v)>=2. For each non-star piece define
+
+    T_I=sum_{v in I:d_H(v)>=5} (h(v)-1).
+
+We claim R_0+H_I>=6+T_I, equivalently R_0+number_of_high_interior_vertices>=6. The proof of the six-unit gap in Section 2 shows that R_0>=6 in every case except the long common face F of length six with boundary degrees (1,2,2), the two degree-two boundary vertices opposite on its square, and their other faces either both squares or one square and one pentagon. If both other squares are the same face, its correction already gives 6. If distinct, the leaf-attached interior vertex has four distinct S-neighbors (the two boundary square vertices and the two intermediate vertices on the additional square paths) and degree>=5, impossible under d_S<=3. In the square-plus-pentagon case, R_0>=5 and the leaf-attached interior vertex has degree>=5, as proved in Section 2. This supplies the remaining unit via the high-vertex count, proving the claimed reserve inequality.
+
+In two opposite pieces, let C' be the sum of O_4+T_I and E the sum of the bad allowances. We obtain
+
+    D_1+D_2 >= 12+C'-E.
+
+If C'>=E, the desired W>=12 follows. Otherwise E<=2, and C'>=1 since any bad star selects either a high target (T_I>=1) or a quartic with an O-incidence. Thus C'=1 and E>1. There are two possibilities.
+
+* If the single unit comes from O_4, then T_I=0 in both pieces, so there are no high interior vertices. All bad centers must be marked by the O-incidence argument above. Hence at least E physical slack units supplement D_1+D_2, giving W>=12+C'>12.
+* If the single unit comes from T_I, there is exactly one high interior vertex v, with h(v)=2; hence d_H(v)=5 and d_S(v)=3. Also O_4=0. Every bad center must select v (otherwise its selected degrees are <=4, forcing a quartic O-incidence). It has only three S-neighbors, so E<=3/2. Positivity E>1 forces equality. The inequality gives W>=D_1+D_2>=23/2. If W<12, half-integrality forces W=D_1+D_2=23/2 and equality in the reserve estimates. In particular the piece containing v has R_0+H_I=7 and H_I=2, so R_0=5. By the low-gap classification in the preceding paragraph, it is the long common six-face square-plus-leaf configuration with one other square and one other pentagon at opposite degree-two boundary vertices. The unique high vertex v is the leaf-attached interior vertex of that square. Its three S-neighbors are exactly the two degree-two boundary vertices and the intermediate vertex z on the extra square path; these three S edges exist because all squares are S. The boundary vertices have degree two in the piece and cannot be bad centers there (a bad center must have four selected interior S-neighbors). Thus only z could be bad, contradicting the three bad centers required by E=3/2. This excludes the last half-integral range below 12.
+
+The same rerooting argument now gives W>=12 for every nonplanar minimum residual under the stronger direction cap, while the planar bound is W>=24. Condition 3 follows. No assumption of bounded O-degree, bounded total degree, or bounded graph order was used. The result is a hereditary high-target-degree subclass; targets with many two-step directions and arbitrary distributed exceptional cycles remain the principal open cases.
