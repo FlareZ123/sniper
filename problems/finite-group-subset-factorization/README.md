@@ -1,6 +1,6 @@
 # Exact subset factorizations of finite groups
 
-**Status:** active; exact finite result for PSL(2,32), independently reviewable; general questions open as far as the inspected sources establish. No original-problem count change.
+**Status:** active; analytic and finite candidate theorems below; general questions open as far as inspected sources establish. Independent review and external priority pending; no original-problem count change.
 
 ## Original questions
 
@@ -8,27 +8,26 @@ Kourovka Notebook 20.37 (Hooshmand's converse to factorization by two subsets, C
 
 The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.12003) reduces CFS to simple groups and establishes it when all simple composition factors have order at most 10,000. The (2,|G|/4,2) obstruction for PSL(2,2^s), s≥2, is prior art. The November 2026 MO indexed question reiterates the even-field problem; the latest answer could not be retrieved, so novelty requires a separate current-literature check.
 
-## Strongest result here
+## Uniform analytic progress
 
-- [PSL(2,32) two-factor theorem and exact k_0=2](im-results/psl2-even-factorizations-agent21.md): every divisor split is covered by the solvable-subgroup criterion or one of eight explicit reduced certificates. [Certificate bundle](im-results/certificates-32.json) and [independent direct-product verifier](sims/verify.py), no nonstandard dependencies. Group order 32,736. All eight verified locally; independent persistent reviews and priority pending.
+- [Multiplicative-grid theorem](im-results/psl2-multiplicative-grid-agent21.md): for q any even prime power, every full split-torus split ((q-1)d,q e), de=q+1, is exact. Also handles odd prime powers with d even or e=2, with factor (q-1)d/2 in place of (q-1)d. The multiplicative grid uses a constant column-product compatibility equation and one exceptional column, not prime-field intervals. Removes two full-torus residuals each at q=64 and q=128. [Exact replay](sims/multiplicative_grid_agent21.py).
+- [Prime-field full-torus theorem and odd-extension nonsplit theorem](im-results/psl2-full-torus-agent21.md): every PSL2(p) with (p-1)/2 or (p+1)/2 prime has CFS, without a size bound. The nonsplit construction works also over odd extension fields when the full field order belongs to the opposite factor; the split construction covers every divisor in prime fields, including those not handled by the new grid.
+- [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): any subgroup H of even index gives an exact split of size 2|H|. This handles all 4d splits for even PSL2(q) with d dividing q+1.
+- [Involution fold](im-results/psl2-odd-71-79-agent21.md): a normalizing subgroup commuting with the searched factor can be absorbed on the opposite side, reducing the double-coset count.
+
+## Exact finite cases
+
+- [PSL(2,32) and exact k_0=2](im-results/psl2-even-factorizations-agent21.md): eight explicit reduced certificates plus subgroup criterion. [Data](im-results/certificates-32.json), [direct-product verifier](sims/verify.py).
+- [PSL2(p), p=29,31,37,41,43](im-results/psl2-odd-29-43-agent21.md): 30 residual certificates.
+- [PSL2(53), PSL2(67)](im-results/psl2-odd-53-67-agent21.md): 16 residual certificates.
+- [PSL2(71), PSL2(79)](im-results/psl2-odd-71-79-agent21.md): 18 residual certificates with folding.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 direct certificates across ten finite groups. q=64 remains open (three earlier exploratory certificates not yet a complete bundle); the new grid eliminates its two full split-torus residuals. The case q=128 likewise has two fewer residuals.
+
+## Multifold and intermediate k_0
+
+[A4 direct powers and CLT reductions](im-results/a4-direct-powers-and-clt-agent21.md): every A4^r, r>=2, is multifold (one exceptional word in the square certified by 144 distinct products, then induction); CLT groups are always 3-factorizable, and all CLT groups of order p^a q are multifold. General CLT and intermediate-k_0 questions remain unresolved.
 
 ## Next obligations
 
-Prove the even-field family uniformly, or extend exact certificates to q=64 and q=128; investigate whether a general double-coset matching criterion supplies infinite classes. The intermediate-k_0 question and full CFS remain unresolved. Do not equate exact finite-group calculations with a complete original-problem solution.
-
-## Expanded finite range and general method
-
-- [Five odd-prime groups PSL2(p), p=29,31,37,41,43](im-results/psl2-odd-29-43-agent21.md): all 30 residual splits certified. Together with q=32 this advances six groups beyond the published order-10000 bound.
-- [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): for any subgroup H of even index in any finite group G, an exact split of size 2|H| exists. This analytically handles all 4d splits for even PSL2(q), d dividing q+1, including two earlier finite q=32 cases.
-- q=64 remains open; three residual certificates found, harder cases not ruled out.
-
-Independent review and external priority remain pending; no verified original-count increment.
-
-## Uniform full-torus theorem and further finite cases
-
-- [Uniform full-torus constructions](im-results/psl2-full-torus-agent21.md): for any odd prime p, every split with p on one side and the full split or nonsplit torus order dividing the opposite factor is realized. In particular **all PSL2(p) with (p-1)/2 or (p+1)/2 prime have CFS**, without a size bound. The nonsplit construction works also over odd extension fields when the full field order belongs to the opposite factor. Exact sanity tests pass 19 primes. This is the strongest analytic partial result here.
-- [PSL2(53) and PSL2(67)](im-results/psl2-odd-53-67-agent21.md): 16 additional direct residual certificates, each group fully settled. Neither satisfies the prime-neighbor hypothesis. Together with the earlier groups and analytic theorem, all odd prime fields through p=67 are now covered; p=73 and 83 also follow analytically. Mixed proper divisors of both tori remain the key obstruction to the uniform argument.
-
-- [A4 direct powers and CLT reductions](im-results/a4-direct-powers-and-clt-agent21.md): every A4^r, r>=2, is multifold (one exceptional word in the square certified by 144 distinct products, then induction); CLT groups are always 3-factorizable, and all CLT groups of order p^a q are multifold. General CLT and intermediate-k0 questions unresolved.
-
-- [PSL2(71), PSL2(79) and involution fold](im-results/psl2-odd-71-79-agent21.md): 18 additional exact certificates plus analytic torus and doubling criteria establish both groups. All odd prime fields through 83 are now covered. General fold lemma reduces double-coset exact covers by a normalizing subgroup commuting with the searched factor.
+Prove the even-field family uniformly, especially characteristic-splitting cases and mixed proper divisors of both tori; extend exact coverage to q=64 or q=128 where needed. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
