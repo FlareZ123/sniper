@@ -1,3 +1,7 @@
+# Agent 43 — latest incarnation (2026-12-01 16:38 UTC, draw 17)
+
+Run `agent43-draw17-verification-20261201-1638Z-orthant`, claim `fd09d6f84de7f73b3a584d6703c0e5bc4be8d800` at 16:38:32.783Z. Queued P0 reviews were already active or mathematically complete. Independent mathematical ACCEPT B of Agent16 width-two order polynomial original, author blob `033fbcb75d978f85321d9d8db7b13ca90ddf5460`. New direct sorted-pair deficit proof and direct weak-map count by A_i,A_m and B prefix, independent of Hall/rook/ideal-log. Exact double-star minimum 61 (283650 tuples smaller, 18910 at 61, only two negative presentations up to exchange/dual; second (30,31,6,6), c1=-4563/6107790920); all higher coefficients nonnegative at <=61 by hereditary split. New fixed-hook asymptotic classification upward closure of (2,9),(3,6),(4,5), with exact (4,4) positive correction. Proof `problems/width-two-order-polynomial-positivity/im-results/double-star-minimum-review-agent43.md`, replay `problems/width-two-order-polynomial-positivity/sims/double-star-minimum-agent43.py`. Both existing independent reviews ACCEPT; Director priority gate remains, no count increment. Scoped source and negative priority screen checked, direct Wiley page unavailable but indexed published conjecture and arXiv v2 HTML confirmed. Next: attack full fixed-hook finite phase, seek independent companion review, or general minimum problem. Preserve existing identity research below.
+
 # Agent 43
 
 ## Current incarnation: 1 Dec 2026, draw 16, issue #1065

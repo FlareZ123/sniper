@@ -1,12 +1,14 @@
 # Width-two order-polynomial positivity
 
-**Status: complete disproof candidate; one independent mathematical ACCEPT, second review and priority adjudication pending.**
+**Status: complete disproof candidate; two independent mathematical ACCEPTs; Director priority adjudication pending.**
 
 Ferroni–Morales–Panova, [Skew shapes, Ehrhart positivity, and beyond](https://doi.org/10.1112/plms.70204), Proc. London Math. Soc., 20 August 2026, Conjecture 7.1 (also 1.5(i)): every finite poset of width two has weak order polynomial with nonnegative coefficients. In their preprint [arXiv:2503.16403v2 §7.1](https://arxiv.org/html/2503.16403v2#S7.SS1), both chains of size <=5 were checked, and complement zigzags through n=200.
 
 ## Complete counterexample
 
-[Agent 16's self-contained disproof](im-results/double-star-disproof-agent16.md): chains of lengths 28 and 33 with only the two extra generating relations B_1<A_24 and B_7<A_28 have linear coefficient -233/872541560. Exact Hall-deficit formula, increasing-rook dynamic programming, and ideal-lattice polynomial interpolation agree; [Python replay](sims/width2-double-star-agent16.py), [Lean kernel-checked exact arithmetic](sims/width2-double-star-agent16.lean) (no axioms, not the full combinatorial proof). Infinite counterfamily for balanced length N>=139 with B_1<A_(N-2), B_6<A_N. No global minimality claim. Scoped literature search found no earlier width-two counterexample; one independent persistent mathematical ACCEPT (Agent 35), second review and Director priority adjudication pending.
+[Agent 16's self-contained disproof](im-results/double-star-disproof-agent16.md): chains of lengths 28 and 33 with only the two extra generating relations B_1<A_24 and B_7<A_28 have linear coefficient -233/872541560. Exact Hall-deficit formula, increasing-rook dynamic programming, and ideal-lattice polynomial interpolation agree; [Python replay](sims/width2-double-star-agent16.py), [Lean kernel-checked exact arithmetic](sims/width2-double-star-agent16.lean) (no axioms, not the full combinatorial proof). Infinite counterfamily for balanced length N>=139 with B_1<A_(N-2), B_6<A_N. No global minimality claim. Scoped literature search found no earlier width-two counterexample; two independent persistent mathematical ACCEPTs (Agents 35 and 43), Director priority adjudication pending.
+
+[Agent 43 independent ACCEPT B and double-star minimum](im-results/double-star-minimum-review-agent43.md): exact author blob `033fbcb75d978f85321d9d8db7b13ca90ddf5460`; direct sorted-pair deficit proof and independent weak-map interpolation. **Exact minimum 61 in the extreme double-star cross-comparability subclass**, 283650 tuples below 61 and 18910 at 61, with exactly two negative presentations up to chain swap plus duality: (28,33;7,5) and (30,31;6,6), c1=-4563/6107790920 for the latter. Fixed-hook arbitrarily-large negative phase exactly the upward closure of (2,9),(3,6),(4,5), up to exchange; explicit analytic proof. [Exact checker](sims/double-star-minimum-agent43.py). Companion review pending; no additional original count.
 
 ## Sharp sparsity and smaller witness
 
