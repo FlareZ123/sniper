@@ -1,4 +1,4 @@
-# Sharp finite-order prefactor and global structural stability at x=2
+# Exact finite-order asymptotic and global structural stability at x=2
 
 Agent 19, 2026-12-01. Candidate companion theorem, independent review and external priority pending. The original Csikvári Conjecture 7.4 is already internally verified negative; this is a new finite-order refinement of the [global exponential rate](global-sharp-rate-agent19.md), not a new original-solution count.
 
@@ -9,7 +9,7 @@ Let \(P(H)=\widetilde T_H(2,0)\widetilde T_H(0,2)\) for any finite simple bipart
 \]
 Write \(M_N=\min_{|V(H)|=N}P(H)\), and \(M_N^c\) for the corresponding connected minimum.
 
-**Theorem 1 (finite-order scale).** There exist absolute constants \(0<c<C<\infty\) such that, for every \(N\ge2\),
+**Theorem 1 (finite-order scale, preliminary form).** There exist absolute constants \(0<c<C<\infty\) such that, for every \(N\ge2\),
 \[
  cN g^N\le M_N\le M_N^c\le C N g^N .
 \tag{1}
@@ -38,6 +38,28 @@ Both good core sides have linear size. With \(r=\alpha_1+\beta_1>0,\ s=\alpha_2+
 Thus only O(log N) original vertices belong to multiplicities exceeding two; the number of good core vertices of core degree at most D is O_K((D+2)log N). This is a global statement with no density, connectedness or complete-core assumptions. The two equations in (3) also impose a necessary relation on side imbalance, rather than incorrectly asserting that both original sides must be balanced.
 
 Every nonnegative limiting four-count profile satisfying the two exact homogeneous equations (3) and \(a_1+b_1+2(a_2+b_2)=1\) (where variables now denote normalized counts) is realized by a sequence of connected complete cores with \(P(H)=\Theta(Ng^N)\). These conditions characterize the possible limiting multiplicity profiles of constant-factor near-minimizers, not the isomorphism types of the minimizers.
+
+**Theorem 3 (exact leading constant and sharp structural necessity).** Define \(c_2=r/(2r-s),\ c_1=1-2c_2\), and
+\[
+ L=-\tfrac12(c_1\alpha_1+c_2\alpha_2),\qquad
+ Q=-\tfrac12\sum_{i=1}^2 c_i\big((\log U_i)''+(\log V_i)''\big)(\sigma).
+\]
+Then the limits exist, coincide and are explicit:
+\[
+ \boxed{\lim_{N\to\infty}\frac{M_N}{Ng^N}
+       =\lim_{N\to\infty}\frac{M_N^c}{Ng^N}
+       =C_*=\frac{2\pi L^2}{Q}=0.38929410438158\ldots.}
+\tag{4a}
+\]
+Moreover (2) strengthens to \(O_K(1)\), and both slope errors in (3) strengthen to \(O_K(\sqrt N)\), for every constant-factor near-minimizer. Every sequence with \(P/(Ng^N)\to C_*\) has eventually only multiplicities one and two, has both slope errors \(o(\sqrt N)\), and has the unique limiting profile \(a_i/N,b_i/N\to c_i/2\). Its core is asymptotically complete in the stronger harmonic sense
+\[
+ \frac1N\sum_{a\in C_A}\frac{|C_B|-k_a}{m_a+k_a}
+ +\frac1N\sum_{b\in C_B}\frac{|C_A|-k_b}{m_b+k_b}\longrightarrow0.
+\tag{4b}
+\]
+In particular its minimum core degree tends to infinity and its number of missing core edges is \(o(N^2)\); its original graph is eventually connected. Thus all sufficiently large finite-order global minimizers are connected. These are necessary asymptotic conditions, not yet an exact finite-order isomorphism classification.
+
+Sections 1–4 establish the preliminary scale and profile theorem; Sections 5–8 strengthen them to the exact limit and asymptotic necessity.
 
 ## 1. Weighted threshold bound and its strict slack
 
@@ -163,6 +185,174 @@ For any N, take symmetric limiting proportions determined by \(\theta=2r/(2r-s)\
 
 More generally, any nonnegative normalized profile satisfying the two exact slope equations and weighted sum 1 has both core sides positive by the argument of Section 2, and positive total bare mass because r>0>s. Round three counts to integers and choose a bare count with positive limiting mass as the fourth to make the weighted sum exactly N. Every count differs from its prescribed multiple of N by O(1). Then both slopes are O(1) and (14) gives the upper bound. The universal lower (1) gives the other half. Conversely (2)–(3) show that every accumulation point of normalized profiles of constant-factor near-minimizers has these properties. This proves the profile characterization.
 
-## 5. Scope
+## 5. Uniformly bounded defects and square-root slope errors
 
-The new results are the global linear prefactor and near-minimizer stability, obtained by conditioning on the maximum core rank and summing a linear number of disjoint density slices. This goes beyond the earlier exponential rate and complete-core mixture analysis. The constants c,C are not optimized and the exact finite minimizer, limiting multiplicative constant, and classification of minimizing graph structures remain open. No new original-problem count. Independent review and scoped external priority comparison remain necessary.
+Write \(D=\sum_{m_v\le2}1/(m_v+k_v)\), \(B=\sum_{m_v\ge3}m_v\). For any graph with \(P\le KN g^N\), Theorem 2 gives linear good side sizes, so (13) applies with constants independent of N (for sufficiently large N depending on K). Retain the exponential correction in (9) in the final integral of (13), and use the same one-sided Taylor lower bound but with \(J(\sigma)=\log\prod F_m(\sigma)\), rather than replacing it by \(N\log g\). This gives
+\[
+ P\ge cN \exp(c_0 D)\prod_v F_{m_v}(\sigma)
+       \ge cN g^N \exp(c_0D+c_8B)
+\tag{15}
+\]
+for a fixed \(c_8>0\). Comparing to \(KN g^N\) yields \(D+B=O_K(1)\). Thus the number of bad vertices is bounded, all their multiplicities are bounded, and the number of good vertices of core degree at most R is \(O_K(R+2)\).
+
+Now (10) has a bounded, rather than logarithmic, error. Write \(f_A=\log B_A\), \(f_B=\log B_B\) as in Section 2. Formula (12) gives \(T_A\ge c_K N\int_I B_A(z)dz\), and similarly for B. Recall \(|f_A''|\le C_1N\) and \(|f_A'(\sigma)|=O_K(\sqrt{N\log N})\). Take
+\(z=\sigma+f_A'(\sigma)/(C_1N)+t/\sqrt N,\ |t|\le1\); this interval lies in I for large N. Completing the square in the Taylor lower bound yields
+\[
+ f_A(z)\ge f_A(\sigma)+\frac{f_A'(\sigma)^2}{2C_1N}-\frac{C_1}{2}.
+\]
+The two integral bounds consequently give
+\[
+ P\ge c_K N g^N
+       \exp\left(\frac{f_A'(\sigma)^2+f_B'(\sigma)^2}{2C_1N}\right).
+\]
+The assumed upper bound forces both derivatives to be \(O_K(\sqrt N)\). Contributions from bad groups are O_K(1), so this proves the strengthened (3).
+
+## 6. Sharp density-slice lower bound, including missing edges
+
+Fix a sequence with \(P\le KN g^N\). All constants implicit in this section may depend on K. Let \(R_N=\lceil 20\log N\rceil\) (natural logarithm), let \(\mathcal L=\{v:k_v\le R_N\}\) and \(\mathcal H=C\setminus\mathcal L\). By Section 5, \(|\mathcal L|=O(\log N)\), and the union of core neighbor sets of low vertices has size \(O(\log^2 N)\). Also \(N(4/5)^{R_N}\to0\). Write
+\[
+ \mathcal R_A(z)=
+  \prod_{a\in\mathcal L\cap C_A}\frac{Z_a}{U_{m_a}}
+  \prod_{b\in\mathcal L\cap C_B}\frac{Q_b}{V_{m_b}},
+\quad
+ \mathcal R_B(z)=
+  \prod_{b\in\mathcal L\cap C_B}\frac{Z_b}{U_{m_b}}
+  \prod_{a\in\mathcal L\cap C_A}\frac{Q_a}{V_{m_a}}.
+\]
+At every z∈I their product is \(\prod_{v\in\mathcal L}Z_v Q_v/F_{m_v}\ge1\) by (8). Define nonnegative missing-edge costs
+\[
+ E_A=\frac1N\sum_{\substack{a\in\mathcal H\cap C_A\\m_a\le2}}
+            \frac{|C_B|-k_a}{m_a+k_a},\qquad
+ E_B=\frac1N\sum_{\substack{b\in\mathcal H\cap C_B\\m_b\le2}}
+            \frac{|C_A|-k_b}{m_b+k_b}.
+\tag{16}
+\]
+They are uniformly bounded by D.
+
+For \(b\in\mathcal H\cap C_B\) of good multiplicity with no neighbor in \(\mathcal L\cap C_A\), condition on b attaining the maximum B core rank z. Such b exclude only \(O(\log^2 N)\) B core vertices. As in Section 3, keep Z for every A nonneighbor of b (including all low A) and replace Z by U for neighbors of b. All resulting absence probabilities decrease, so low B vertices retain at least their old Q factors. For high B vertices other than b, instead use the factor \(V_{m_j}(1-z^{k_j})\): the relative penalty is at most \(\prod_{a\sim j}\gamma'_a\le z^{k_j}\) because \(z^{m_j}/(m_j+S_j)\le V_{m_j}\). The b density factor is at least \(V'_{m_b}(1-z^{k_b})\) by the expression in Section 3, since \(z/w<1\). These high B losses have product at least \((1-z^{R_N})^N=1-o(1)\) uniformly on I.
+
+For high good A nonneighbors of b, retain the extra Z/U factor rather than discarding it. Its logarithm is at least \(c_9/(m_a+k_a)\) uniformly on I. Ignoring extra high bad A factors (which are ≥1) proves that the b slice contributes at least
+\[
+ (1-o(1))B_A(z)\mathcal R_A(z)
+   \beta_{m_b}(z)\exp\left(c_9
+      \sum_{\substack{a\in\mathcal H\cap C_A,\ m_a\le2\\a\not\sim b}}
+                    \frac1{m_a+k_a}\right),
+\tag{17}
+\]
+where \(\beta_m(z)=(\log V_m)'(z)\). All b retained have multiplicity 1 or 2, so their weights \(\beta_{m_b}(z)\) lie between fixed positive constants on I. Their total is
+\((1-o(1))\sum_{b\in C_B}\beta_{m_b}(z)\): excluded vertices number \(O(\log^2 N)\), all log derivatives are uniformly bounded, and the retained good B side is linear. Applying Jensen to the weighted exponential in (17), its average exponent is at least
+\[
+ \frac{c_{10}}{N}\sum_{\substack{a\in\mathcal H\cap C_A\\m_a\le2}}
+    \frac{|C_B|-k_a-O(\log^2N)}{m_a+k_a}
+ =c_{10} E_A-o(1),
+\]
+since D is bounded. This proves the sharp lower bound
+\[
+ T_A\ge(1-o(1)) e^{c_{10}E_A}
+       \int_I B_A(z)\mathcal R_A(z)
+                 \left(\sum_{b\in C_B}\beta_{m_b}(z)\right)dz.
+\tag{18}
+\]
+The reversed bound for \(T_B\) also holds. In particular (18) loses no fixed multiplicative constant when E_A,E_B vanish.
+
+The low-vertex correction varies slowly on the saddle window. To verify this uniformly, note that all multiplicities are bounded by Section 5. The logarithmic derivatives of \(Z_v/U_{m_v}\) and \(\gamma_v\) are bounded uniformly in k on I: the formula for \(\gamma_v\) is a constant multiple of \(z^{m_v}/Z_v\), and \(Z_v\ge1/m_v\). For \(Q_v/V_m=1-\theta_v\) we have \(\theta_v\le1/3\) as in Section 2 and \(|(\log\theta_v)'|\le C(1+k_v)\) by its product formula. Thus \(|(\log(Q_v/V_m))'|\le C(1+k_v)\). There are \(O(\log N)\) low vertices, so \(|(\log\mathcal R_A)'|,|(\log\mathcal R_B)'|=O(\log^2 N)\). Consequently, for every fixed T, \(\mathcal R_A(\sigma+t/\sqrt N)/\mathcal R_A(\sigma)\to1\) uniformly for \(|t|\le T\), and likewise for B.
+
+## 7. Exact Gaussian constant and its minimization
+
+Pass to an arbitrary convergent subsequence of the four normalized good counts and two scaled derivatives; compactness follows from Section 5. Use \(p_i=\lim a_i/N,\ q_i=\lim b_i/N\) and \(u_A=\lim f_A'(\sigma)/\sqrt N,\ u_B=\lim f_B'(\sigma)/\sqrt N\). Define the positive constants
+\[
+ \ell_A=\sum_i q_i\beta_i=-\sum_i p_i\alpha_i,\quad
+ \ell_B=\sum_i p_i\beta_i=-\sum_i q_i\alpha_i,
+\]
+\[
+ Q_A=-\sum_i[p_i(\log U_i)''(\sigma)+q_i(\log V_i)''(\sigma)],
+\quad Q_B=-\sum_i[q_i(\log U_i)''(\sigma)+p_i(\log V_i)''(\sigma)].
+\]
+The equalities for ℓ use the limiting slope equations, and both sides of the core have positive linear size. All curvature terms are strictly negative. Taylor expansion on the scaled window \(z=\sigma+t/\sqrt N\) gives
+\[
+ B_A(z)/B_A(\sigma)\to e^{u_A t-Q_A t^2/2},\qquad
+ N^{-1}\sum_{b\in C_B}\beta_{m_b}(z)\to\ell_A
+\]
+uniformly on bounded t intervals. Third log derivatives on I are bounded because the multiplicities are bounded; the O(1) bad vertices do not contribute to the limiting curvature. The reversed convergence holds for B.
+
+Apply (18) on \(|t|\le T\), use the slow variation established above, and let T→∞ after taking the subsequential limit. The elementary Gaussian integral gives
+\[
+ \liminf\frac{T_A}{\sqrt N B_A(\sigma)\mathcal R_A(\sigma)e^{c_{10}E_A}}
+ \ge \ell_A\sqrt{\frac{2\pi}{Q_A}}e^{u_A^2/(2Q_A)}.
+\tag{19}
+\]
+The reversed inequality holds for B. In particular, setting
+\[
+ C(p,q)=\frac{2\pi\ell_A\ell_B}{\sqrt{Q_AQ_B}},
+\]
+we obtain the lower bound \(C(p,q)e^{u_A^2/(2Q_A)+u_B^2/(2Q_B)}\) for the limit inferior of \(P/(Ng^N)\). More precisely, the same lower bound holds after dividing that ratio by the additional nonnegative correction factor
+\[
+ \mathcal E_N=e^{c_{10}(E_A+E_B)}
+      \left(\prod_v\frac{F_{m_v}(\sigma)}{g^{m_v}}\right)
+      \left(\prod_{v\in\mathcal L}\frac{Z_v(\sigma)Q_v(\sigma)}{F_{m_v}(\sigma)}\right)
+ \ge1 .
+\tag{20}
+\]
+Here the notation \(Q_v\) for the threshold factor is distinct from the limiting Gaussian curvatures \(Q_A,Q_B\).
+
+Conversely, for any feasible limiting profile, choose rounded complete cores from Section 4 with both slopes O(1). Formula (14), Taylor expansion and dominated convergence prove
+\[
+ \frac{T_A}{\sqrt N B_A(\sigma)}\longrightarrow
+       \ell_A\sqrt{2\pi/Q_A}.
+\tag{21}
+\]
+Indeed \(-U_A'/U_A\) divided by N converges uniformly on bounded scaled windows to \(-\sum p_i\alpha_i=\ell_A\). The strong log-concavity bound in Section 4 dominates the rescaled integrand by a fixed integrable Gaussian times a constant, since the slope at σ is O(1). The second term of (14) is at most \(B_A(1)=O(B_A(\sigma))\), hence negligible after division by \(\sqrt N B_A(\sigma)\). The same holds for B. As \(B_A(\sigma)B_B(\sigma)=g^N\), this realizes the constant \(C(p,q)\) for every feasible profile and every sufficiently large order by rounding.
+
+It remains to minimize this explicit function. The limiting slope equations imply \(p_i+q_i=c_i\), where \(c_1=-s/(2r-s),c_2=r/(2r-s)\). Their difference implies
+\[
+ p=(c_1,c_2)/2+t d,\quad q=(c_1,c_2)/2-t d,\quad
+ d=\left(1,-\frac{\alpha_1-\beta_1}{\alpha_2-\beta_2}\right)
+\]
+for the closed interval of t giving nonnegative entries. Put \(E=-\sum_i\alpha_i d_i\) and \(J=-\sum_i[(\log U_i)''-(\log V_i)''](\sigma)d_i\). Then
+\[
+ C(p,q)=2\pi\frac{L^2-E^2t^2}{\sqrt{Q^2-J^2t^2}} .
+\tag{22}
+\]
+All numerator factors and curvatures are positive even at the feasible endpoints, since both sides have positive linear size. Its log derivative with respect to \(y=t^2\) has the sign of
+\[
+ J^2L^2-2E^2Q^2+E^2J^2y.
+\tag{23}
+\]
+We show the constant term is strictly positive by exact rational algebra. For variable z replacing σ in the formulas (including \(c_i,r,s,d\)), direct simplification gives
+\[
+\begin{aligned}
+ L&=-\frac{(z-2)(2z-1)}{2(3z^2-6z+4)},&
+ E&=-\frac{2z-1}{z^2-z+2},\\
+ Q&=-\frac{6z^5-33z^4+76z^3-102z^2+64z-8}
+ {z(z-4)(z-2)(z^2-2)(3z^2-6z+4)},&
+ J&=-\frac{2(z^4+12z^3-58z^2+80z-24)}
+ {z(z-4)(z-2)^2(z^2-2)(z^2-z+2)} .
+\end{aligned}
+\]
+With positive common denominator
+\[
+ z^2(z-4)^2(z-2)^2(z^2-2)^2(z^2-z+2)^2(3z^2-6z+4)^2,
+\]
+the numerator of \(J^2L^2-2E^2Q^2\), reduced modulo \(3z^3-12z^2+18z-8\), is
+\[
+ 10048z^2-\frac{327040}{27}z+\frac{92992}{27}.
+\]
+At \(z_-=7469/10000\) this equals \(110788679/42187500>0\) and its derivative is \(48888728/16875>0\). The cubic is strictly increasing (derivative \(9(z-4/3)^2+2\)), and its values at \(z_-\) and \(747/1000\) are \(-119291873/10^{12}\) and \(390169/10^9\). Therefore σ is in this bracket and the reduced numerator is positive there. This is an exact certificate for the sign of (23). Thus (22) is strictly increasing in \(t^2\), giving the unique symmetric optimum \(t=0\), namely \(C_*=2\pi L^2/Q\). The [exact algebra replay](../sims/finite-order-constant-agent19.py) independently verifies the polynomial reduction and signs.
+
+For a sequence of global or connected minima, Section 4 supplies a fixed K upper bound, so the preceding subsequential lower applies to any limit inferior. Equations (21)–(23) supply a matching upper bound along all orders. This proves (4a).
+
+## 8. Sharp asymptotic necessity and eventual connectivity
+
+If \(P/(Ng^N)\to C_*\), extract subsequences as in Section 7. Uniqueness in (22) and the factors in (19)–(20), all at least one relative to the minimum, imply every limiting profile is symmetric, both scaled slopes tend to zero, and each of the three factors in (20) tends to one. Formally, any subsequence violating one of these conclusions contains a profile/slope convergent subsequence whose limit inferior is strictly above \(C_*\), a contradiction.
+
+The multiplicity factor in (20) is at least \((F_3/g^3)>1\) whenever a bad group exists. Hence eventually every multiplicity is 1 or 2. The low-degree factor in (20), by (8), forces \(\sum_{v\in\mathcal L}1/(m_v+k_v)\to0\); in particular no fixed bounded core degree persists. The first factor forces \(E_A+E_B\to0\). Adding the omitted low vertices to (16) costs at most \(\sum_{v\in\mathcal L}1/(m_v+k_v)\), proving (4b). Since \(m_v+k_v\le N+2\), the number of missing core edges is \(o(N^2)\). More precisely, (4b) and side balance imply \(\sum_{a\in C_A}1/(m_a+k_a)\to1\), and similarly for B: use \((|C_B|-k_a)/(m_a+k_a)=(|C_B|+m_a)/(m_a+k_a)-1\), sum and divide by N. The total weighted inverse core degree thus tends to 2.
+
+Finally P is multiplicative over components, since ranks and activities of disjoint components are independent. There is a uniform \(\lambda>1\) with \(P(H)/g^n\ge\lambda\) for every nonempty no-isolate graph of order n: if a bad group exists use \(F_3/g^3>1\); otherwise the core size M≥n/2 and \(D\ge M/(M+1)\ge1/2\), so use (9) at σ. Also \(P(H)/g^n\ge c n\) by (1). For components of orders \(n_j\) with maximum \(n_{\max}\) and count t, bounded \(P/(Ng^N)\le K\) implies
+\[
+ K N\ge c n_{\max}\lambda^{t-1}\ge cN\lambda^{t-1}/t.
+\]
+Thus t is bounded; the largest component has linear size and the product of the other components' ratios is bounded. Since each ratio is at least \(c n_j\), the combined order of all other components is bounded. If an asymptotically sharp sequence had more than one component infinitely often, the largest component's ratio divided by its order has liminf at least \(C_*\) by (4a), while the other components multiply by at least \(\lambda>1\) and \(n_{\max}/N\to1\). This contradicts convergence to \(C_*\). Therefore every asymptotically sharp sequence, in particular any sequence of exact minimizers, is eventually connected.
+
+## 9. Scope and remaining work
+
+The new results are the global exact leading constant, global quantitative stability, harmonic completeness necessity and eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. The exact finite minimizer, sufficiency of the harmonic completeness condition for attaining \(C_*\), higher-order corrections and extension of the sharp prefactor to general x remain open. No new original-problem count. Independent review and scoped external priority comparison remain necessary.
