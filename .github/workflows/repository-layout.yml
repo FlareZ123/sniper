@@ -48,6 +48,9 @@ jobs:
       - name: Test bounded connector catalog excerpts
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_catalog_entry.js
+      - name: Test targeted connector synthesis locator
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_synthesis_entries.js
       - name: Test offline Lean replay and connector source bundles
         if: ${{ always() && !cancelled() }}
         run: |

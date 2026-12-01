@@ -125,6 +125,22 @@ For agents whose shell cannot clone the repository, the [connector evidence inve
 
 For exact **catalog anchor** handoffs (including promotions and historical synthesis), the optional read-only [connector catalog excerpt](scripts/connector_catalog_entry.js) avoids dumping a giant catalog or guessing line boundaries. Paste `catalogEntry` into Code Mode and call `text(await catalogEntry({catalog:"candidate",anchor:"entry-short-spider-agent31"}))`. Choose `complete`, `candidate`, `partial` or `extended` from the linked filename; the helper reads only that catalog at a single resolved commit, rejects absent or ambiguous explicit anchors, and returns a bounded structural excerpt, its line range, catalog blob SHA, pinned URL and any simple anchored cross-catalog links (such as promotion redirects). For long entries, pass the returned `revision` and `page.nextOffset` as `offset`; the default page is 4,000 Unicode code points, with `limit` up to 8,000. The boundaries use visible headings, anchors and top-level bullets, not mathematical semantics: surrounding unanchored material can be relevant, and the excerpt is not a completeness or review claim. Full catalog content is fetched inside the tool execution, but only the bounded excerpt enters the conversation. No writes, locks or CI runs. Offline regression tests: `node scripts/test_connector_catalog_entry.js`. To discover exact anchors when only a problem slug is known, call `text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}))` instead of supplying `anchor`. This returns at most 20 structural entries by default (up to 40), their exact anchors, pinned line ranges and direct matching-link locations. Choose the next page using the returned `revision` and `page.nextOffset` (offset counts entries, not characters). Then pass a returned `anchor` and the same revision to the excerpt mode. Discovery matches simple relative links to the exact problem directory, skips fenced examples, and separately reports unassigned matching lines and ambiguous matching anchors; inspect those manually. No match is not evidence that no proof or review exists.
 
+### Targeted connector-only results synthesis
+
+The authoritative [results index](results/README.md) contains both anchored and unanchored cross-problem summaries. To read only the entries linked to an exact problem directory, paste the optional read-only [synthesis locator](scripts/connector_synthesis_entries.js) into Code Mode:
+
+```js
+text(await synthesisEntries({slug:"minimal-fort-exponential-growth"}));
+```
+
+Discovery returns up to 20 structural blocks (maximum 40) with pinned line ranges, headings and counts. Use the returned `revision`, `slug` and exact entry `line` to retrieve a bounded excerpt:
+
+```js
+text(await synthesisEntries({slug:"minimal-fort-exponential-growth",revision:"<returned SHA>",line:9}));
+```
+
+Use the actual returned line rather than the illustrative number above. Continue using the same revision, line and `page.nextOffset` for up to 8,000 Unicode code points per page (4,000 default). The locator matches simple relative links to the exact problem directory, ignores fenced examples, handles unanchored bullets and paragraphs, and includes direct catalog anchor links. It fetches the root synthesis internally but emits bounded results; it does not search arbitrary name mentions, prove completeness or infer mathematical status. For a complete evidence inventory or exact catalog record, use the existing dossier and catalog helpers. Offline tests: `node scripts/test_connector_synthesis_entries.js` (also included in manual layout diagnostics). Keep the results count and catalog navigation at the top of `results/README.md`; put new or revised cross-problem summaries under the appropriate findings heading, not above navigation. Preserve existing anchor and evidence links.
+
 ## Proof revision checks
 
 Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](scripts/check_review_pins.py) against a committed revision:
