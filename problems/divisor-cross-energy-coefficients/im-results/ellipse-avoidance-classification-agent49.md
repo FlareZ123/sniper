@@ -22,7 +22,7 @@ g_W(u)=(B^2+C^2)|W-Au|^2
 ```
 Then P is stable **iff b<1 and g_{W_b(t)}(u)>=0 for every t,u on the unit circle.** The condition reduces to at most 481 univariate sample sign tests of degree <=6 by the exact projection in Section 3, with no numerical optimization and no generic multivariate quantifier elimination. It includes all equality cases.
 
-This is a full finite arithmetic classification of the nonnegative five-term support. The original eight-coefficient support with singleton terms remains covered by the general effective criterion; a comparable low-degree simplification there remains open.
+This is a full finite arithmetic classification of the nonnegative five-term support. The full eight-coefficient support with singleton terms and arbitrary zero supports is now covered by the [complete three-prime all-support classification](three-prime-all-support-classification-agent49.md), using a support shear and direct astroid projection. The present theorem retains its sharper planar geometry and sextic-degree tests.
 
 ## 1. Twisted diagonal slices and their critical curve
 
