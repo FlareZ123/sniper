@@ -11,7 +11,7 @@ For every nonempty such A, writing a=|A|:
 1. |D(A)| >= 2a+1.
 2. If |D(A)|=2a+1, then D(A) is itself a packing, hence rho_X >= 2a+1.
 3. Consequently, if 2a >= rho_X, then |D(A)| >= 2a+2.
-4. More generally, a pure maximum packing has at least 2rho_X+max(2,ceil((rho_X+2)/5)) distance-two target neighbors (Section 6); this is a linear surplus, not just an integer gap.
+4. A pure maximum packing has at least 3rho_X-1 distance-two target neighbors, and at least 3rho_X+omega(J)-3 when omega(J)>=2 (Section 7). More generally a nonmaximum pure packing with ball packing number beta needs |D|>=5a-2beta+3. The sharp pair-avoidance lemma also gives an independent disjoint-conflict obstruction at every slack (Section 6).
 
 This does not settle the unrestricted girth-eight factor-two problem. It is an additional global necessary condition for a minimum additive residual.
 
@@ -104,8 +104,75 @@ In (7), the tight theorem of Section 5 excludes s=1. In particular any pure maxi
 
 This improves the previous fixed additive gap for large packings to asymptotic expansion factor at least 11/5, with no planarity or degree bound. It also provides a higher-slack reduction criterion: a pure packing with 2a+s neighbors and at least 3s disjoint conflicts cannot occur in a minimum residual, and 3(s-1) suffice before maximum-packing exhaustion. The proof does not rely on computational checks. [Finite diagnostics](../sims/robust_pure_matching_agent42.py) independently calculate maximum matchings for 30 sharp families and 288 seeded strict-Hall instances; they passed locally with NetworkX.
 
-## 7. Research consequences and scope
+## 7. Clique-toughness, deletion matchings and the stronger near-three expansion
+
+There is a separate, stronger large-packing argument using minimality and the Tutte–Berge formula. It does not replace the sharp abstract pair-avoidance lemma or the exact tight-neighborhood structure of Sections 4–6. It substantially improves their numerical surplus for maximum and nearly maximum packings.
+
+### 7.1 General separator inequality
+
+For any target set X in a graph, let J be its conflict graph. Suppose X is a minimum additive counterexample (gamma_X>=2rho_X, while every nonempty proper target subset satisfies the additive bound). This paragraph needs no girth condition. Write n=|X| and rho=alpha(J).
+
+The graph J is connected: otherwise cover its proper components separately using minimality, and their independent sets combine, giving gamma_X<=2rho-2.
+
+For any nonempty Z subset X, let c(J-Z) be the number of nonempty connected components, and let alpha(J-Z) be their total independence number (zero for an empty remainder). Cover Z by gamma_Z centers and each remainder component by its additive cover. Minimality gives
+
+    2rho <= gamma_X <= gamma_Z + 2alpha(J-Z) - c(J-Z),
+
+so
+
+    c(J-Z) + 2(rho-alpha(J-Z)) <= gamma_Z.                  (9)
+
+In particular c(J-Z)<=gamma_Z<=|Z|. Deleting any one-center target set leaves at most one component, and, if the remainder is nonempty, preserves rho. This is stronger than ordinary 1-toughness: the separator is charged by its neighborhood cover number rather than its cardinality. A matching-barrier covering approach appeared in [Agent 41's forced-clique theorem](forced-clique-witness-agent41.md#4-a-matching-barrier-covering-device); (9) makes the general minimum-residual separator principle explicit and applies it to arbitrary pure packing balls below.
+
+### 7.2 Matching consequences and a capacity-three gate
+
+For any graph F, its matching deficiency delta(F)=|V(F)|-2nu(F) equals max_S(o(F-S)-|S|) by Tutte–Berge, where o counts odd components. By (9), for nonempty S the expression for F=J is <=0; for S empty, connectedness gives <=1. Thus J has a perfect or near-perfect matching. Every conflict edge is coverable by one center in the original graph, regardless of girth. Cover matched pairs and the possible unmatched singleton:
+
+    gamma_X <= ceil(n/2), hence n>=4rho-1.                  (10)
+
+Now take any nonempty Z subset X with g=gamma_Z. For every S subset X-Z, (9) applied to Z union S gives
+
+    o(J-Z-S)-|S| <= gamma_(Z union S)-|S| <= g.
+
+Thus delta(J-Z)<=g. Cover Z by g centers, and the rest by pairs and unmatched singletons. This proves
+
+    2rho <= gamma_X <= (n-|Z|+3g)/2,
+    n >= 4rho+|Z|-3gamma_Z.                               (11)
+
+In particular a neighborhood with k targets forces n>=4rho+k-3. For any family of h selected centers whose union Z of target neighborhoods is nonempty, with U=X-Z, one has |U|+3h>=4rho. Thus if X has any covering neighborhood of size >=4, its optimal capacity-three weighted cover W_3 (cost 3 per large neighborhood, 1 per uncovered singleton) satisfies W_3>=4rho: an optimum uses at least one big neighborhood, because adding one to the all-singleton cover strictly lowers cost. A hereditary theorem W_3<=4rho-1 in the large-neighborhood case would therefore eliminate every such minimum residual. This is a necessary-condition reduction, not a proof of the required capacity-three upper bound. Without big neighborhoods, (10)–(11) remain applicable.
+
+At girth >=7 every conflict clique has a common covering center by the unique-midpoint/tree argument of Section 2; consequently the clique number omega(J) equals the maximum number of targets in a closed neighborhood. Equations (10)–(11) imply n>=4rho+max(-1,omega(J)-3). For pure maximum A, X=A union D(A), so
+
+    |D(A)| >= 3rho-1,
+    |D(A)| >= 3rho + max(-1,omega(J)-3).                    (12)
+
+This supersedes the weaker numerical bound (8) for large pure maximum packings, raising the asymptotic necessary expansion factor from 11/5 to 3. Section 6 still provides an independent quantitative obstruction in terms of actual disjoint conflicts, including for small nonmaximum packings.
+
+### 7.3 Local ball version, charging packing excess
+
+Let A be any nonmaximum nonempty packing, a=|A|<rho_X. Put B equal to its closed distance-two target ball and beta=rho_B. Section 2's reduction argument applies to any packing and any B cover, giving gamma_B>=2a+1. Consequently beta>=a+1: if B is proper this follows from minimality; if B=X it follows from a<rho_X. Write r=beta-a>=1.
+
+For every S subset B, covering S and the components of J[B]-S gives
+
+    c(J[B]-S) <= gamma_S + 2r-1.                          (13)
+
+All components are proper subsets of X unless B=X and S is empty; in that one case J is connected and (13) is immediate because r>=1. We take gamma_empty=0.
+
+For arbitrary Z subset B (possibly empty), the same Tutte–Berge argument, using (13) with Z union S, gives delta(J[B]-Z)<=gamma_Z+2r-1. Therefore
+
+    2a+1 <= gamma_B <= (|B|-|Z|+3gamma_Z+2r-1)/2,
+    |B| >= 4a-2r+3+|Z|-3gamma_Z.                         (14)
+
+For pure A, B=A union D(A), so in particular
+
+    |D(A)| >= 3a-2r+3 = 5a-2beta+3.                     (15)
+
+The local packing parameter beta, rather than global rho_X, controls the surplus; a ball with only one additional packing member needs at least 3a+1 neighbors. More generally (14) strengthens (15) by |Z|-3gamma_Z for any cheaply coverable target subset Z of the ball. These estimates are independent of planarity and degree, and (14) is valid for nonpure balls as well.
+
+The separator lemma and deletion matching bounds are self-contained applications of minimality and the classical Tutte–Berge formula. No novelty is claimed for the standard matching theorem, and priority of this specific minimum-residual formulation and pure-ball application remains to be reviewed.
+
+## 8. Research consequences and scope
 
 The earlier pure expansion only forbids |D|<=2|A|. This theorem establishes a structural restriction at the next value, which is not an integer-gap-only restatement: every pair in the entire tight neighborhood is compatible, including vertices on different S-stars. Thus a tight pure packing A can be replaced by a packing of size 2|A|+1. In a minimum residual, tight pure packings must occupy less than half the maximum packing number. When D itself is pure, applying Section 3 to D further gives |D(D)|>=4|A|+3; in general Agent 32's weighted expansion applies to D in the suppressed residual.
 
-The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to force a tight pure neighborhood containing a conflict pair, or enough disjoint conflicts at higher slack using the quantitative Section 6 criterion, from global planar/Wagner geometry with O-neighbors. The unrestricted inequality and original constant remain open; no solution-count change.
+The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to use global planar/Wagner geometry with O-neighbors to force a tight pure neighborhood containing a conflict pair, enough disjoint conflicts at higher slack, or a violation of the stronger local/global size bounds in Section 7. The capacity-three gate W_3>=4rho gives another concrete target for a hereditary upper theorem. The unrestricted inequality and original constant remain open; no solution-count change.
