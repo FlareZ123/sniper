@@ -11,7 +11,7 @@ D=[e for e in I.product((-1,0,1),repeat=3) if next((x for x in e if x),0)==1]
 def line(b,e):return tuple(sorted(vid[tuple((x+t*y)%P for x,y in zip(b,e))] for t in range(P)))
 L=sorted({line(b,e) for b in V for e in D});lc=len(L);assert len(D)==13 and lc==325
 PAIRS=[(1,0,0),(1,1,0),(1,1,1)]
-GOAL=14
+GOAL=13
 ROWS=[tuple((j,1) for j in l) for l in L]+[((j,1),) for j in range(N)]+[((j,-1),) for j in range(N)]
 
 def geometry():
@@ -28,7 +28,7 @@ def geometry():
         for l in orb:
             for j in l:counts[j]+=w
     assert wsum==162 and counts==[66]+[6]*(N-1)
-    # Any nonattacking positive support of size >=14 would contradict this
+    # Any nonattacking positive support of size >=8 would contradict this
     # independent exhaustive bound. Fix one vertex at zero by translation.
     forbid=[0]*N
     for l in L:
@@ -110,11 +110,12 @@ def discover():
     return trees
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--certificates',type=pathlib.Path);ap.add_argument('--replay',type=pathlib.Path);args=ap.parse_args()
+    global GOAL
+    ap=argparse.ArgumentParser();ap.add_argument('--goal',type=int,choices=range(8,15),default=13);ap.add_argument('--certificates',type=pathlib.Path);ap.add_argument('--replay',type=pathlib.Path);args=ap.parse_args();GOAL=args.goal
     geometry()
     trees=json.loads(args.replay.read_text()) if args.replay else discover();assert len(trees)==len(PAIRS)
     for pair,tree in zip(PAIRS,trees):
         cnt=collections.Counter();verify(tree,root(pair),cnt);print('verified',pair,dict(cnt),flush=True)
     if args.certificates:args.certificates.write_text(json.dumps(trees,separators=(',',':'))+'\n')
-    print('PASS: all signed-capacity-one arrays have sum <=13',flush=True)
+    print('PASS: all signed-capacity-one arrays have sum <=',GOAL-1,flush=True)
 if __name__=='__main__':main()
