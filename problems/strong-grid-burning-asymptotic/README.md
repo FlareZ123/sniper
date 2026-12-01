@@ -53,6 +53,8 @@ The [continuum transition theorem](im-results/continuum-fence-agent31.md) determ
 
 [Agent 10 paired three-color rank streams](im-results/ternary-paired-streams-agent10.md) improve the upper slope from 7/4 to **5/3**, giving limsup B/n<=min(1/4,1/6+5lambda/9). Two interleaved nearly equal rank streams and a reverse singleton stream use distinct radii; a point-dependent monotone fixed-point cutoff and at most two coordinate switches cover the full product. Thus saturation is excluded for lambda<3/20 and forced for lambda>=1/(4X), X=(2sqrt(30)-1)/7≈1.42206445. [Exact diagnostics](sims/ternary_paired_streams_agent10.py): 88,573 rank indices, 694,659 repair cases, 4,200 fixed points. Analytic companion, independent review and scoped priority pending. The exact interior is still open.
 
+[Three-color architecture sharpness](im-results/ternary-three-color-obstruction-agent10.md) proves the exact local condition H>=2+min(b-a,c-b) for sorted capacities a<=b<=c even with arbitrary coordinate-dependent middle splits, and a distributional pairing inequality forces x>=5/3 for every three-color constant-capacity rank template. This is restricted-model sharpness, not a general burning lower bound. Review and priority pending.
+
 [Complete closed-form strong-fence law](im-results/strong-fence-full-area-agent31.md) proves F(c)=4/(3c) for **every** c>=c_*=3.102933816745575..., closing the last gap using mixed quadruples, two explicit simplex couplings and a concave residual-density decomposition. Exact resultant/Sturm interval certificates; beta=(3alpha/4)^(1/3) already for alpha>=sqrt(3c_*^3/4)=4.733576502741..., with the third algebraic branch above. Complete candidate, independent review and scoped priority pending; no additional count.
 
 
