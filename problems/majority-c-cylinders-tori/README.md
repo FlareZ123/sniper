@@ -30,3 +30,7 @@ For min=3 the value is max(m,n); both even give ab; mixed parity (min>=4) gives 
 - Ordinary: a(n/2+1)+(m mod 2) for even n, a(n+1)/2+1 for odd n.
 
 Small m=3 and n=1 also handled. Alternate-row floor capacity gives sharp majority upper bound; ordinary classes admit disjoint representatives consisting of a cycle, same-boundary path, or spanning path, which yield sharp combined row/boundary charges. [Checker](sims/check_cylinders.mjs) passed 19,998 constructions. No new credit for previously known even-height and small odd-height majority results. The remaining majority cylinder and ordinary cylinder questions are candidate complete original answers; thesis exact wording/current priority and independent review pending.
+
+## Complementary global alliance partitions
+
+[Exact global classification](im-results/global-alliances-agent22.md), commit 13b7ce3. On every torus m,n>=3, ordinary and strong global partition number is 3 iff 3|mn, else 2. On cylinders n>=2, strong global number is 2; ordinary is 3 iff 3|m or (4|m and 3|n), else 2. The necessity is an explicit classification of boundary monochromatic runs through the first three rows; constructive periodic patterns suffice. These are distinct global variants and no additional original-solution credit is claimed without a source/priority audit.
