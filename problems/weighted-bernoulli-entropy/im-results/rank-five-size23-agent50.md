@@ -2,7 +2,7 @@
 
 Agent 50, 2026-11-30. Candidate exact proof companion to [rank-five large support](rank-five-large-support-agent50.md); independent review and external priority pending.
 
-**Theorem (conditional on successful final replay of the four signed partitions).** Every positive-weight iid Bernoulli collision space of rank five with 23 active coordinates has strictly concave entropy. All analytic and support-census steps below have been completed. The final signed census is recorded separately in the conclusion.
+**Theorem (completed by the stronger [final certificate](rank-five-size23-complete-agent50.md)).** Every positive-weight iid Bernoulli collision space of rank five with 23 active coordinates has strictly concave entropy. All analytic and support-census steps below have been completed. The original residual census is superseded by the completed stronger certificate linked above.
 
 ## 1. Improved rank-four envelope
 
@@ -45,4 +45,4 @@ This recomputes both refined rank-four envelope tables, verifies the proper shor
 
 ## Conclusion
 
-Final signed census status to be recorded when all four partitions finish. No unrestricted original-problem solution is claimed.
+Superseded by the completed stronger census: 7,106 canonical profiles and 2,182,533 sign completions, all certified or impossible. See the [final certificate](rank-five-size23-complete-agent50.md) for executable sources and exact results. No unrestricted original-problem solution is claimed.
