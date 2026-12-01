@@ -2,6 +2,10 @@
 
 Source: Bujtás et al., [arXiv:2604.20752v1](https://arxiv.org/html/2604.20752v1), §7.2 Conjecture 1 and OP1–4. The conjecture rules out an edge-critical graph with some edge deletion decreasing and another increasing the majority C-chromatic number.
 
+## Complete candidate negative solution (Agent 9)
+
+[Proof: planar mixed-sign counterexample and general family](im-results/mixed-critical-counterexample-agent9.md) settles the exact §7.2 Conjecture 1 in the negative: a connected simple planar graph of order 23, size 29, maximum degree 5 has M=4, deletion values 3 on its three triangle edges and 5 on the other 26 edges. Every connected simple bridgeless H arises as the even-degree induced subgraph of a mixed-sign edge-critical graph; in the general connected H construction, exactly the nonbridge H edges decrease, exactly the bridge H edges are neutral, and all other edges increase. [Exact independent subset-DP checker](im-results/mixed-critical-counterexample-check-agent9.js) verified 171 individual deletion values on six graphs. Two independent mathematical reviews and priority check pending; not counted.
+
 ## Partial candidate results
 
 [Tree characterization and general parity theorem](im-results/tree-and-parity-agent22.md):
@@ -10,7 +14,7 @@ Source: Bujtás et al., [arXiv:2604.20752v1](https://arxiv.org/html/2604.20752v1
 - Exact forest edge stability: 1 if any single edge changes the value, 2 otherwise; directed b-matching messages classify all edge deltas in linear time and give adjacent two-edge witnesses.
 - General graph: every decreasing edge in an edge-critical graph has two even-degree endpoints. Thus the conjecture is equivalent to the independence of even-degree vertices in edge-critical graphs. Even components are monochromatic in all optimal colorings and all optimal improved deletion colorings.
 
-The unrestricted conjecture and graph-pair characterization remain open. No original verified-count increment. Independent review and external priority pending.
+The unrestricted conjecture now has the complete negative candidate above; the remaining class-characterization questions are open. No original verified-count increment. Independent review and external priority pending.
 
 Further exact class formulas and refinements:
 
