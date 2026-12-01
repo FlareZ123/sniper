@@ -197,3 +197,7 @@ Proved M+N−3 minimum for prescribed boundary L path on [0,M]×[0,N], M,N>=4, s
 
 ## 07:41 UTC checkpoint — constant-gap global grid theorem
 Strengthened arbitrary nonmonotone corner-path minimum to 2n−10 <= k(n) <= 2n−5. Proof: one-sided contact bound C<=m−b+3 for connected king component m vertices, b rows (contract contact runs and off-row components); two tokens per selected row/column cut, trim two cuts each end, root and far-boundary projection capacities <=2m except one possible +1 component of size>=n−1. Integer rounding gives 2(n−1)−8. Manuscript problems/unique-grid-path-deletions/im-results/constant-gap-agent22.md. Five deletion gap left; exact unrestricted conjecture and independent review remain open. No count increment. Earliest legal release unchanged.
+
+
+## 07:45 UTC checkpoint — three-deletion unrestricted gap
+Endpoint contacts at first/last path edges are on far contact lines with other coordinate 0 or 1. Their two incident integer intervals are excluded by the trim, reducing far-token capacity by two each. Thus 4N−16<=2k−3 and k>=2N−6=2n−8 for arbitrary paths, only three below conjecture. See problems/unique-grid-path-deletions/im-results/endpoint-gap-agent22.md. Projection-only relaxation is insufficient for exact result: N=5, R={(0,2),(1,1),(3,0),(3,5),(4,4),(5,2)} satisfies rooted component separation and two-token coordinate-cut availability but has no unique path (verify before using as formal counterexample). Need use actual edge adjacency or sharper endpoint constraints. No count increment.
