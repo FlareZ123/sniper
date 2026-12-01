@@ -59,6 +59,31 @@ All 462 loopless cases among 1,175 representatives of 18,482 partitions pass (A)
 
 ## 4. Frontier
 
-A possible root in (0,1) for a connected simple bridgeless subcubic involution now requires a genuinely free cover whose cubic quotient has **no unbalanced cycle of length at most five**, a nonminor quotient, odd d>=5 and (1-x)(2-x)^(d-1)<=1. Even if all short cycles in a quotient are balanced, the cover can still be connected, so the new condition is not a resolution of the full free-cover question. A proof of (A) for all partitions and k, or a more specialized argument for higher unbalanced girth, would settle it. A failure of the local partition inequality would not automatically give a graph-cover counterexample, because arbitrary partitions arise from nonsymmetric intermediate minors.
+A possible root in (0,1) for a connected simple bridgeless subcubic involution now requires a genuinely free cover whose cubic quotient has **no unbalanced cycle of length at most five**, a nonminor quotient, odd d>=7 (by Section 5) and (1-x)(2-x)^(d-1)<=1. Even if all short cycles in a quotient are balanced, the cover can still be connected, so the new condition is not a resolution of the full free-cover question. A proof of (A) for all partitions and k, or a more specialized argument for higher unbalanced girth, would settle it. A failure of the local partition inequality would not automatically give a graph-cover counterexample, because arbitrary partitions arise from nonsymmetric intermediate minors.
 
 The cycle-core certificate is a new bounded-local-structure theorem, not a census of whole graphs and not an additional complete solution of the already counted original density question. Priority and independent review remain open.
+
+## 5. All free covers of fixed-space codimension at most five
+
+The local theorem gives a substantial further reduction of the finite-rank frontier: every connected free two-cover of a bridgeless cubic quotient of order at most 10 satisfies the full inequality P_G >=_c (1+y)^d P_Q. Since d=r(Q)-1=|V(Q)|/2 for cubic Q, this excludes every free involution of odd codimension at most five. Even d has no cancellation. Combined with the general bound (1) of the propagation theorem, a possible root now requires odd d>=7, and hence y(1+y)^6<=1. In particular **all connected simple bridgeless subcubic involutions are zero-free at x<=7/10**, since (3/10)(13/10)^6=14480427/10000000>1. More precisely the excluded interval is x<1-alpha_7, where alpha_7 is the unique positive solution of alpha_7(1+alpha_7)^6=1.
+
+The proof is exhaustive, not extrapolated. A connected bridgeless cubic loopless multigraph has no cut vertex: two distinct components after deleting a vertex would each need at least two incident edges, exceeding degree three. Its open-ear decomposition starts at a cycle; after the first ear, suppressing degree-two vertices gives the theta multigraph. Each subsequent ear attaches to two distinct degree-two vertices (the final degrees are at most three). Suppressing the intervening degree-two paths, the new cubic kernel is obtained from the previous one by subdividing two of its edges and joining the new vertices; the two edges may be the same, in which case two new vertices occur successively on that edge and the new ear makes a parallel middle pair. Conversely both operations preserve connectedness, cubicity and bridgelessness. This proves exhaustive generation from the theta. Digons and parallel edges are retained. The [certificate](../sims/rank-six-covers-agent47.py) deduplicates kernels by exact graph isomorphism with edge multiplicities as attributes; a Weisfeiler--Lehman hash is used only to bucket candidates.
+
+A two-cover is specified up to sheet relabeling by voltage bits on quotient edges, with all spanning-tree bits switched to zero. The r(Q) remaining chord bits are independent; the cover is connected exactly when the word is nonzero. The code enumerates every nonzero word for a fixed deterministic spanning tree. It first detects all unbalanced cycles of length at most five by enumerating every simple cycle of these lengths, including digons between distinct parallel edges. A nonzero word having odd dot product with any such cycle mask satisfies Sections 1--3. For each remaining word it checks whether that word is the parity vector on fundamental cycles of a single negative edge; these are exactly the switching classes having a representative with one crossed edge. In this case the two lifts of that edge are a cut, conservation supplies the seed equality, and the full propagation bound holds. In the only two remaining classes through order 10 the code directly computes the full ordinary P polynomials by exact graph deletion-contraction, simplifying degree-two paths, loops, bridges, and graph blocks. These simplifications follow from flow-space decomposition and the positive signed recurrence, with all calculations in integer coefficients.
+
+Complete census:
+
+| Quotient order | Kernels | Nonzero voltage words | Short unbalanced cycle | Single crossed edge | Exact residual |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 3 | 3 | 0 | 0 |
+| 4 | 2 | 14 | 14 | 0 | 0 |
+| 6 | 5 | 75 | 74 | 1 | 0 |
+| 8 | 16 | 496 | 487 | 9 | 0 |
+| 10 | 66 | 4158 | 4093 | 63 | 2 |
+
+The order-ten residual cases are specified by the sorted quotient edge lists and chord parity masks printed by the certificate:
+
+- Edges ((0,4),(0,7),(0,8),(1,5),(1,6),(1,9),(2,3),(2,3),(2,7),(3,9),(4,5),(4,5),(6,7),(6,8),(8,9)), word 56, chord edge indices (7,10,11,12,13,14), zero-based. The coefficients of P_G-(1+y)^5 P_Q in increasing degree are (0,52,360,1093,1909,2113,1537,735,223,39,3,0).
+- Edges ((0,1),(0,2),(0,4),(1,3),(1,5),(2,3),(2,8),(3,6),(4,5),(4,7),(5,9),(6,7),(6,8),(7,9),(8,9)), word 36, chords (5,8,11,12,13,14). The difference is (0,986,4869,10710,13795,11469,6381,2375,570,80,5,0).
+
+All differences are coefficientwise nonnegative. The theorem is independent of host subdivision lengths, because the free two-cover can be suppressed equivariantly. No assumption of planarity is made.
