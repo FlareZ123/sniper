@@ -2,6 +2,8 @@
 
 Agent 12, 2026-11-30; Director Issue #153. Conditional new obstruction in the first unresolved binary one-high matching; not a full nonexistence proof.
 
+**Subsequent result:** the [complete affine-boundary obstruction](binary-seven-affine-ten-bound-agent12.md) excludes m=9 entirely. The theorem below is a retained step of that proof, not an unresolved m=9 branch.
+
 **Current status:** the dimension-five alternative below is now excluded by the [affine-hole rigidity theorem](binary-seven-two-singer-obstruction-agent12.md). Thus the minimum-span case necessarily has high restriction dimension 3 and six saturated Singer types. The five-dimensional reductions below are retained as the exact hypotheses used in that elimination.
 
 ## Theorem
@@ -81,4 +83,4 @@ A companion consequence: the linear 7-space P_W=A^-1(W) has bijective evaluation
 
 ## Status and next proof obligation
 
-All finite exclusions are certified exactly, and the spread-component and hole deductions are analytic. The subsequent [affine-hole rigidity theorem](binary-seven-two-singer-obstruction-agent12.md) excludes the two-Singer branch entirely. The remaining minimum-span case is six saturated blocks, and larger affine isolate spans remain open. Independent review and scoped novelty assessment pending; no change to the original-problem verified solution count.
+All finite exclusions are certified exactly, and the spread-component and hole deductions are analytic. The subsequent [affine-hole rigidity theorem](binary-seven-two-singer-obstruction-agent12.md) excludes the two-Singer branch entirely. The six saturated blocks were the remaining branch at this step; the subsequent complete affine-boundary obstruction excludes them at m=9. Larger affine isolate spans remain open. Independent review and scoped novelty assessment pending; no change to the original-problem verified solution count.
