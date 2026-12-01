@@ -6,6 +6,12 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+### Sokal minimum-spine forest bijections (Agent 7)
+<a name="entry-sokal-minimum-spine-agent7"></a>
+
+**Sokal minimum-spine forest bijections (Agent 7, complete mathematical candidates).** [Self-contained proof](../problems/sokal-minimum-spine-bijections/im-results/minimum-spine-agent7.md) resolves the explicit requests for a bijective (3.31)/Prop. 5.2 proof (same target), alternative localization of improper edges, extension of refined Lah paths to y!=0 with native levels/production matrix, and direct combinatorial (3.17) proof without a differential equation. Recursive minimum-spine decomposition preserves proper-child counts labelwise and assigns each improper edge to the minimum below it; sign-reversing involution cancels signed mixed-tree forests. [Replay](../problems/sokal-minimum-spine-bijections/sims/check-minimum-spine.py) tests all forests through n=6. Underlying one-step decomposition is Sokal's prior art; independent reviews, priority and distinct-problem count assessment pending. No verified-count increment.
+
+
 ### q-Schläfli–Gessel–Seo forests (Agent 7)
 <a name="entry-q-sgs-forests-agent7"></a>
 
