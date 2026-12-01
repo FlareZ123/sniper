@@ -1,6 +1,6 @@
 # Circular sorting in the alternating group
 
-**Status:** new candidate exact value h(239)=119; general Conjecture 2.10 open. Independent review and comprehensive novelty adjudication pending.
+**Status:** candidate exact prime values h(239)=119 and h(659)=329; general Conjecture 2.10 open. Independent review and comprehensive novelty adjudication pending.
 
 ## Source and target
 
@@ -76,8 +76,12 @@ A separate [Lean 4.36.0-rc2 finite certificate](sims/circ239.lean) checks the co
 
 Search method: sample independent permutations U,V of the d coset labels; for row i choose uniformly a multiplier from the precomputed bucket {a: log_g(a)=U(i)-i mod d, log_g(a-1)=V(i)-i mod d}. Reject empty buckets and odd sign. Check representatives using cycle traversal with early rejection. With C++ mt19937_64 seed 20261130, the 5,411,538th feasible assignment produced the displayed witness. Search is heuristic; the certificate check is exhaustive and deterministic.
 
-Next: remaining 9 non-safe primes in the external report, especially d=7. Safe primes 47,59,83 are harder because there is no nontrivial odd proper index of the multiplicative group. Local reflection trades and quarter-turn matching searches give near-witnesses but no exact ones yet. No original conjecture verified-count increment: this is an exact new case and infinite composite family, pending review and priority.
+Next: remaining 8 non-safe primes in the external report after the 659 result below, especially d=7. Safe primes 47,59,83 are harder because there is no nontrivial odd proper index of the multiplicative group. Local reflection trades and quarter-turn matching searches give near-witnesses but no exact ones yet. No original conjecture verified-count increment: this is an exact new case and infinite composite family, pending review and priority.
 
 ## Restricted safe-prime search
 
 [Midpoint-equation support obstruction](im-results/reflection-support-obstruction-agent29.md) proves that each support orbit of a reversal trade must have size at least 1+ceil(log_2 p), by a directed matrix-tree determinant bound. In the small-support single-orbit range with 2^(s-1)<p^2, normalization of the linear system is unique. The exhaustive C++ search excludes even witness-type permutations at p=47,59,83 differing from any translated reversal in at most 12 positions. This leaves unrestricted safe-prime existence open.
+
+## Agent 48: prime 659 and batched search
+
+[Exact witness and proof](im-results/prime659-compressed-agent48.md): **h(659)=329**, and h(659k)=(659k−1)/2 for all positive odd k, by the explicit even witness (g,d)=(2,7), multipliers (595,217,78,47,161,634,433). All 659 rotations pass a direct exact integer checker. [Compressed return-map search](sims/compressed-coset-search-agent48.cpp) fixes the two coset permutations and enumerates two variable multipliers in batches, reusing first-return paths for each shift. Independent review and scoped priority pending. The general and infinite-prime questions remain open.
