@@ -59,7 +59,11 @@ For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on
 
 [Theorem (Agent 26)](im-results/vertex-transitive-agent26.md): a finite simple vertex-transitive graph of positive degree d satisfies gamma_gr^t=n-d+1 iff it is complete or its complement is a disjoint union of identical cycle powers C_m^r with 1<=r and 2r+1<m. Thus n-d=2r+1 is odd and all extremal Cayley isomorphism types are already circulants. The exceptional two-block Cayley connection-set representations collapse to these types. The proof uses cyclic automorphism orbits, equivariant singleton permutations, a group-set rigidity argument on the transitive block action, and a second near-twin matching forcing a cycle-power model. [Exact independent regression](sims/vertex-transitive-agent26.py): all 193,790 graph instances from 202 transitive coset actions (five larger actions skipped) and all 135,678 Cayley connection-set instances agree, with respectively 2,566 and 1,298 equality instances. Independent review and external priority pending; no separate original count.
 
-## 7. Reproduction and next obligations
+## 7. Random regular complement companion
+
+[Fixed-degree rare-event theorem](im-results/random-regular-extremals-agent26.md): if H is uniform simple D-regular, D>=3 fixed, then the equality event for G=complement(H) has probability asymptotic to c_D n^(-rho_D), where rho_D is the minimum excess of the finite saturated-root templates and c_D is the exact sum of configuration-model weights of their distinct leading 2-cores. Exact (rho_D,c_D) at D=3,4 are (2,8/9),(1,81/4); at D=5,6,7,8 the exponents are 8,5,16,11, with rational constants and one leading motif each. All-degree rho_D=D²/4+O(D). [Exact C++ census](sims/random-regular-cores-agent26.cpp) and [independent classifier/brute replay](sims/random-regular-cores-agent26.py), 8,512,593 reduced pairs and 59,976 unreduced checks. Independent review and priority pending; no additional original problem count. The exact parity-dependent exponent formulas are open beyond the checked degrees.
+
+## 8. Reproduction and next obligations
 [sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
 ```
 1043 atlas graphs, 222 equality graphs, 6299 deficit tests, 69 dense classification tests, 1225 regular constructions: PASS
