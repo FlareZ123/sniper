@@ -19,6 +19,24 @@ Use zero for invalid binomial indices and for s>m. In the nonzero range r>=b>=1.
 
 **Proof.** Write T=z(u+D-1) and D=1/(1-T), so D-1=zD(u+D-1). At a nonroot internal skeleton vertex with j>=1 specified skeleton children, there are j+1 ordered slots for unrestricted forests; its contribution is zD^(j+1). At the virtual root with j>=1 skeleton children the contribution is D^(j+1). At a skeleton leaf its entire tree is arbitrary, contributing T (a mark need not be a leaf of the full tree). Off-skeleton trees cannot contain any mark. These independent choices reconstruct the full forest and all marks bijectively. The sum of j over all internal skeleton vertices including the virtual root is s, and there are s-b+1 such vertices. Hence the product is z^(s-b) D^(2s-b+1)T^b, giving the displayed identity by T=(D-1)/D. Let G=D-1=z(1+G)(u+G). Lagrange inversion of (1+G)^P G^b yields the formula: differentiate to get P(1+G)^(P-1)G^b+b(1+G)^P G^(b-1), multiply by (1+G)^r(u+G)^r and extract G^(r-1)u^l/r. Each coefficient comes from choosing l factors u. This proves all cases.
 
+### Aggregate finite law and exact conditional sampler
+
+Summing over all possible skeletons at fixed s,b is particularly simple. Removing the virtual root leaves a plane forest with s vertices and b leaves. Every one of its b leaves must be marked, and any k-b of its s-b internal vertices may be marked; all k marks then receive distinct labels. Conversely every such choice gives a feasible abstract ancestral skeleton. Hence the number of shapes is
+
+    M(s,b;k) = N(s,b) binom(s-b,k-b) k!,
+
+where N(s,b)=binom(s,b)binom(s,b-1)/s. This gives the full finite joint mass
+
+    Pr(S=s,B=b) = M(s,b;k) W(m,l;s,b)/(N(m,l)(m)_k).
+
+It is zero outside 1<=b<=min(k,l), k<=s<=m and the nonzero binomial support. Conditional on S=s,B=b, a uniform plane forest of size s with b leaves, a uniform (k-b)-subset of its internal vertices and a uniform permutation of mark labels generate the exact expanded ancestral skeleton. No rejection or shape-dependent weighting is required at that stage.
+
+At b=k, the count of proper binary contracted shapes with total length s is k! Catalan_(k-1) binom(s-1,2k-2): choose the plane binary shape with ordered labels and an ordered positive composition of s into 2k-1 edge lengths. Thus the exact conditional probability of properness given S=s,B=k is
+
+    Catalan_(k-1) binom(s-1,2k-2)/N(s,k),
+
+provided the conditional event has positive mass. It is zero for s<2k-1. For fixed k this ratio tends to one as s tends to infinity, with error O_k(1/s), since numerator and denominator have the same leading coefficient 1/[k!(k-1)!] in degree 2k-2. Conditional on properness and s, both the labeled plane shape and the positive composition are exactly uniform and mutually independent, not merely asymptotically uniform. This supplies a direct finite precursor to the continuous Dirichlet law.
+
 ## 2. Simultaneous area refinement
 
 Define D(z,u,q) by D=1/[1-zq(u+D(zq,u,q)-1)], with empty forest counted once; this is the uncolored version of the established area series. Let D_h=D(z q^h,u,q), so D_h counts a forest attached to a parent of absolute depth h. For each fixed skeleton R, let j_v count its skeleton children and h_v denote absolute depth. Then the exact series marking total packing area, width, leaves, and the specified joint skeleton is
@@ -73,10 +91,10 @@ These are also asymptotics of moments, not just weak convergence. The one-mark p
     E[A^2]/m^3 -> 5/(6a),
     Var(A)/m^3 -> (5/6-pi/4)/a.
 
-The two-mark tree also gives E[H]/sqrt(m) in unscaled notation = sqrt(pi)/(4sqrt(a)), since E[U]=3sqrt(pi)/(4sqrt(a)) and E[H|U]=U/3. The pairwise graph-tree distance I+J has the same limiting Rayleigh law as a single depth: integrating the joint density over h>=0 and i in [0,v] gives 2a v exp(-a v^2). This yields an explicit joint genealogy and distance law conditional on packing width/kiss, and via the concentration theorem of Agent 9 also for fixed width or fixed kiss (rescale sqrt(m) by sqrt(n) at fixed kiss). All constants above are given in the fixed-m,l normalization.
+The two-mark tree also gives E[H]=sqrt(pi)/(4sqrt(a)) in the limiting scaled notation, since E[U]=3sqrt(pi)/(4sqrt(a)) and E[H|U]=U/3. The pairwise graph-tree distance I+J has the same limiting Rayleigh law as a single depth: integrating the joint density over h>=0 and i in [0,v] gives 2a v exp(-a v^2). This yields an explicit joint genealogy and distance law conditional on packing width/kiss, and via the concentration theorem of Agent 9 also for fixed width or fixed kiss (rescale sqrt(m) by sqrt(n) at fixed kiss). All constants above are given in the fixed-m,l normalization.
 
 ## 6. Reproduction and limits of claim
 
-Run python3 ../sims/check_marked_skeleton_agent5.py 7 . This independently enumerates every ordered k-marked forest for k=1,2,3 through m=7 and checks the formula for each realized labeled shape, leaf count and size. It also checks the exact area polynomial formula against enumeration. Finite tests corroborate, rather than establish, the general proof.
+Run python3 ../sims/check_marked_skeleton_agent5.py 7 . This independently enumerates every ordered k-marked forest for k=1,2,3 through m=7 and checks the formula for each realized labeled shape, leaf count and size. It also checks the exact area polynomial formula against enumeration through m=5. Local replay returned 8076 realized shape/leaf coefficients, with no failures. Finite tests corroborate, rather than establish, the general proof.
 
 The input packing transport and arc formula are from the existing accepted original bijection and Agent 9's companion (the latter's independent review is pending). Our forest theorems are unconditional; packing interpretations depend on these transports. Classical CRT and area constants are not claimed as novel outside the packing setting. A scoped search for reduced-subtree laws confirms their classical status; broader priority for the exact finite leaf-conditioned coefficient and simultaneous area refinement remains open. No original-solution count increment.
