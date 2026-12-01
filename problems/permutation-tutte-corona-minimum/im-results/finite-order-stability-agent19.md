@@ -89,7 +89,10 @@ In particular the worst finite-order threshold approaches X from below with a lo
 
 In particular the harmonic condition is sufficient as well as necessary, despite allowing a vanishing fraction of very low-degree core vertices and very large numbers of missing edges. The proof of sufficiency uses a new upper bound on the maximum-neighbor rank integral: anchor the largest rank among almost-complete vertices, charge an ordered prefix of exceptional vertices to their inverse degrees, and bound the uncovered-side gain by a weighted Hölder inequality. No independence of neighbor maxima is assumed.
 
-Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency.
+**Theorem 6 (eventual exact core completeness and high-evaluation minimizers).** For every fixed \(x\ge2\), all sufficiently large exact order-N minimizers of \(P_x\) are complete bipartite cores with at most one private leaf at each core vertex. Thus the original unrestricted graph optimization reduces exactly, for large N, to the four nonnegative integer counts \(a_1,a_2,b_1,b_2\) of bare and one-leaf core vertices, with weighted sum N. For every fixed \(x>12/5\), all sufficiently large exact minimizers are the balanced complete bipartite graph \(K_{\lfloor N/2\rfloor,\lceil N/2\rceil}\), uniquely up to isomorphism. The same holds for connected minimizers. The proof compares the harmonic gain from completing the core in a penalty-free integral with exponentially small forbidden-activity losses, and then uses local strict convexity in the bare side sizes.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer.
+
 
 
 
@@ -580,6 +583,117 @@ The reverse side has the same proof with A,B interchanged, because (25) is two-s
 
 More generally, (33)–(34) imply that for any feasible limiting profile and convergent scaled slopes u_A,u_B, harmonic completeness and m=1,2 give the same leading Gaussian constant as the complete core with those multiplicities and slopes, whenever the base product equals \(b(x)^N\). The extra saddle-shift factor is \(e^{u_A^2/(2Q_A)+u_B^2/(2Q_B)}\); the sharp lower (19) matches the upper with that factor. No finite-order extremizer claim follows merely from this asymptotic equivalence.
 
-## 11. Scope and remaining work
+## 11. Exact eventual core completeness
 
-The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, including eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. The new upper bound (27)–(33) resolves the harmonic sufficiency question using an ordered exceptional prefix and Hölder control of correlated rank gaps. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The exact finite minimizer and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We strengthen the asymptotic characterization to an exact structural statement. Fix x≥2. Consider any sequence satisfying the sharp conditions of Theorem 5, with at least one missing core edge for each graph in the sequence. Let K be the complete bipartite core on the same core sides with exactly the same private leaves. We show \(P_x(H)>P_x(K)\) for all sufficiently large orders in the sequence. This is a strict comparison, including the case of only one missing edge.
+
+### 11.1 Quantitative gain in the penalty-free integrals
+
+Continue to write \(J_A(H)\) for the integral in (27), and \(J_A(K)=\int_0^1 B_A(z)\sum_b\beta_b(z)\,dz\). Both use the same multiplicities and hence the same B_A. For H, the neighbor maxima are no greater than the global B maximum, so \(J_A(H)\ge J_A(K)\). Theorem 5's upper proof gives \(J_A(H)\le(1+o(1))J_A(K)\) on sharp sequences, since the latter has positive Gaussian leading constant \(\Theta(\sqrt N B_A(z_x))\). The same holds for B.
+
+Define
+\[
+ e_A=\frac1N\sum_{a\in C_A}\frac{B-k_a}{k_a+1},\qquad
+ e_B=\frac1N\sum_{b\in C_B}\frac{A-k_b}{k_b+1}.
+\tag{35}
+\]
+They tend to zero by (4b), and if at least one edge is missing each is at least \(1/[N(N+1)]\).
+
+We claim
+\[
+ J_A(H)\ge J_A(K)(1+c_x e_A),\qquad
+ J_B(H)\ge J_B(K)(1+c_x e_B)
+\tag{36}
+\]
+with a fixed positive c_x for all sufficiently large orders in the sequence. To prove the first inequality, condition on the global B maximum being b at z within \(|z-z_x|\le N^{-1/2}\). All other B ranks are independent under the truncated density. If \(a\not\sim b\), its neighbor maximum M_a is the maximum of k_a of these coordinates. For a fixed small c>0 and \(y=c/(k_a+1)\), the probability \(M_a\le z-y\) is at least 1/2: every truncated CDF at z-y is at least \(1-Cy\) by bounded densities relative to their positive normalization on a fixed neighborhood of the cutoff, and the product is at least \(1-Ck_a y\ge1/2\) by Bernoulli's inequality. On this event, \(U_{m_a}(M_a)/U_{m_a}(z)-1\ge c'/ (k_a+1)\), since \(-U_m'\) is bounded below for m=1,2 on a smaller fixed neighborhood inside (0,1). Choose c so y stays in that neighborhood. Thus the expected relative increase is at least \(c''/(k_a+1)\). Every ratio \(U_m(M_a)/U_m(z)\) is at least one, so the product's increase is at least the sum of its individual increases, without any independence assumption. If \(a\sim b\), its ratio is one.
+
+The max-b density of the complete baseline is \(B_A(z)\beta_b(z)\), with all β bounded below on this saddle window. Summing over b and nonneighbors, the difference between the two integrals is at least
+\[
+ c'''\int_{|z-z_x|\le N^{-1/2}}B_A(z)dz
+                  \sum_a\frac{B-k_a}{k_a+1}.
+\]
+The slope condition and bounded second derivatives give the integral lower bound \(c B_A(z_x)/\sqrt N\), while \(J_A(K)\le C\sqrt N B_A(z_x)\) by the Gaussian estimate. This proves (36). The reversed proof is identical.
+
+### 11.2 Uniform exponential bound for forbidden-activity penalties
+
+Let \(D_A(H)=J_A(H)-T_A(H)\ge0\). In the leaf-integrated expression, \(1-\prod_b(1-q_b I_b)\le\sum_b q_b I_b\le\sum_b I_b\), where \(q_b=(r_b/w(r_b))^{m_b-1}\le1\). Given all B ranks, if I_b occurs then every A neighbor a of b has rank below r_b, and is inactive relative to its core because b itself is a neighbor. Its integrated A weight under this event is \(r_b^{m_a}/m_a\), while the unrestricted integrated weight is \(U_{m_a}(M_a)\ge1/m_a\). The relative loss is therefore at most \(r_b^{m_a}\) for each of the k_b neighbors. Define the nonnegative weight density
+\[
+ W_H(\mathbf r)=\prod_b V_{m_b}'(r_b)\prod_aU_{m_a}(M_a).
+\]
+We have proved the union bound
+\[
+ D_A(H)\le\sum_b\int W_H(\mathbf r)\,r_b^{k_b}\,d\mathbf r.
+\tag{37}
+\]
+
+We show uniformly over b and large orders on the sharp sequence that
+\[
+ \int W_H(\mathbf r)\,r_b^{k_b}\,d\mathbf r
+ \le C_x e^{-c_x k_b}J_A(K).
+\tag{38}
+\]
+Choose constants \(0<\eta<z_x<z_1<z_2<1\). In the anchor decomposition of Section 10, choose η sufficiently small that the total contribution of anchors z<η is at most \(e^{-cN}J_A(K)\), as proved there. For z≥z_1, (33) restricted to this range bounds the total integral by \((1+o(1))\int_{z_1}^1 B_A(z)\sum_b\beta_b(z)\,dz\), also at most \(e^{-c'N}J_A(K)\): strict log-concavity gives an order-N decrease away from the saddle and the slope is o(√N). Since \(k_b\le N\), both exceptional anchor contributions satisfy (38).
+
+On the remaining anchor range \(\eta\le z\le z_1\), if \(r_b\le z_2\), then \(r_b^{k_b}\le z_2^{k_b}\), and the full integral \(J_A(H)\le(1+o(1))J_A(K)\). If \(r_b>z_2\), then b must be in the ordered bad prefix above the good anchor. If its position is j_0, all \(N(S_j)\) for j≥j_0 contain its k_b neighbors. The loss exponent in (28) is at least
+\[
+ c k_b\sum_{j\ge j_0}g_j
+ =c k_b(r_b-z)\ge c k_b(z_2-z_1).
+\]
+Use half this total exponent to pay the tail bound \(e^{-c''k_b}\), and retain the other half when integrating prefix gaps. The proof of (32) then holds with its constant doubled; the geometric sum remains \(1+o(1)\) since \(\sum_{b\in B_1}1/k_b=o(1)\). The uncovered gain bound (31) is unchanged. Therefore the integrated contribution of \(r_b>z_2\) on this anchor range is at most \(C e^{-c'' k_b}J_A(K)\), uniformly even when b is an exceptional low-degree vertex. Combining the ranges proves (38), hence
+\[
+ D_A(H)/J_A(K)\le C_x\sum_b e^{-c_x k_b},\qquad
+ D_B(H)/J_B(K)\le C_x\sum_a e^{-c_x k_a}.
+\tag{39}
+\]
+
+### 11.3 Strict completion improvement
+
+If there is at least one missing edge, the exponential sum on the B side is \(o(e_B)\). Indeed the fully adjacent vertices contribute at most \(N e^{-cA}=o(N^{-2})\), since A is linear. For an incomplete vertex with \(k_b\le A/2\),
+\[
+ \frac{A-k_b}{N(k_b+1)}\ge c/(k_b+1),
+\]
+and its exponential contribution divided by this term is at most \(C(k_b+1)e^{-c k_b}=o(1)\) uniformly, because the minimum core degree tends to infinity. For an incomplete vertex with \(k_b>A/2\), the same ratio is at most \(N(N+1)e^{-cA/2}=o(1)\). Sum the termwise comparisons, and use \(e_B\ge1/[N(N+1)]\) for the fully adjacent contribution. Thus (39) gives \(D_A(H)/J_A(K)=o(e_B)\) and \(D_B(H)/J_B(K)=o(e_A)\).
+
+Combining with (36),
+\[
+ \frac{T_A(H)}{J_A(K)}\ge1+c e_A-o(e_B),\qquad
+ \frac{T_B(H)}{J_B(K)}\ge1+c e_B-o(e_A).
+\]
+As e_A+e_B→0 and is positive, their product is at least \(1+c(e_A+e_B)-o(e_A+e_B)>1\) for all sufficiently large orders. Since \(T_A(K)\le J_A(K)\) and \(T_B(K)\le J_B(K)\), this gives the desired strict inequality \(P_x(H)>P_x(K)\).
+
+Every sequence of exact minimizers is asymptotically sharp by Theorem 4, so if infinitely many orders had an exact minimizer with an incomplete core, we could choose those minimizers as the sequence above, contradicting minimality. The same reasoning applies to connected minimizers because K is connected. Theorem 5 already gives eventual multiplicities at most two and both sides positive. This proves the first assertion of Theorem 6. In particular exact finite optimization for sufficiently large N reduces to the complete-core formula (14) with four integer counts of weighted sum N; there are O(N³) such count vectors, not exponentially many graph structures.
+
+### 11.4 Exact balanced minimizer above the phase boundary
+
+For fixed \(x>12/5\), Theorem 5 excludes all private leaves in sufficiently large exact minimizers. They are thus complete bipartite graphs \(K_{a,b}\), a+b=N, and the two slope errors at \(z_x=x/(2h)\) are o(√N). Since \(\alpha_1=-\beta_1=-1/z_x\), this means \(a-b=o(\sqrt N)\).
+
+We prove strict convexity of the logarithm of their axis product as a function of the continuous side size a on \(|a-N/2|\le\sqrt N\), for large N. The exact bare complete-core formula is
+\[
+ T_A=b\left(\int_0^1 z^{b-1}(x-hz)^a dz-\frac1N\right),\qquad
+ T_B=a\left(\int_0^1 z^{a-1}(x-hz)^b dz-\frac1N\right).
+\]
+This follows also directly from the first split in (14) since \(D_B=V_B\) for all bare vertices. For real \(0<a<N\) define
+\[
+ L(z)=\log((x-hz)/z)>0\quad(0<z<1),\qquad
+ J_N(a)=\int_0^1 z^{N-1}\int_0^{L(z)}e^{at}\,dt\,dz.
+\]
+Then \(aJ_N(a)=\int z^{N-a-1}(x-hz)^a dz-1/N\), so
+\(P_x(K_{a,b})=(ab)^2J_N(a)J_N(b)\) for integer a,b, with the right side defining a positive smooth interpolation on (0,N). Differentiation under the integral is justified locally in a by integrability of \(z^{N-a-1}|\log z|^j\) for j≤2. The second derivative of \(\log J_N(a)\) is the variance of t under the normalized joint density \(z^{N-1}e^{at}\mathbf1_{0<t<L(z)}\).
+
+There is a uniform lower bound \(\operatorname{Var}(t)\ge c_x/N\) on \(|a-N/2|\le\sqrt N\). To see this, the z marginal is proportional to \(z^{N-1}(e^{aL(z)}-1)/a\). Let \(f_a(z)=(N-a-1)\log z+a\log(x-hz)\). Its derivative at \(z_x\) is O(√N), and its second derivative is at most −cN on (0,1) and has magnitude O(N) on a fixed neighborhood of \(z_x\). Hence \(\int e^{f_a(z)}dz\le C e^{f_a(z_x)}/\sqrt N\) by completing the square in the Taylor upper bound. Each interval
+\[
+ [z_x-2/\sqrt N,z_x-1/\sqrt N],\quad
+ [z_x+1/\sqrt N,z_x+2/\sqrt N]
+\]
+has integral at least \(c e^{f_a(z_x)}/\sqrt N\) by the Taylor lower bound. On these intervals L(z) is bounded below by a positive constant because \(L(z_x)=\log h>0\). Thus the subtracted term in the marginal is negligible there, and both intervals have marginal probability at least c'>0 uniformly. Given z in either interval, the conditional truncated exponential t satisfies \(\Pr(t\ge L(z)-1/N)\ge1-e^{-a/N}\ge c''>0\) for large N. Since \(L'(z)=-h/(x-hz)-1/z\) is bounded away from zero negatively on this neighborhood, these two events put t in ranges separated by at least \(c'''/\sqrt N\). The independent-copy variance identity gives the claimed variance lower bound.
+
+Consequently
+\[
+ \frac{d^2}{da^2}\log[(a(N-a))^2J_N(a)J_N(N-a)]
+ =-2/a^2-2/(N-a)^2+(\log J_N)''(a)+(\log J_N)''(N-a)>0
+\]
+on the whole stated interval for sufficiently large N. This function is symmetric about N/2, so its unique minimizing integer side-size pair in that interval is \(\{\lfloor N/2\rfloor,\lceil N/2\rceil\}\). All sufficiently large exact graph minimizers lie in the interval by their o(√N) slope errors. Thus the balanced complete bipartite graph is the unique exact extremizer up to isomorphism for fixed x>12/5 and sufficiently large N, completing Theorem 6.
+
+## 12. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, and the exact balanced complete bipartite extremizer for fixed x>12/5 and large orders. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, and a comparison of harmonic completion gains with exponentially small forbidden-activity losses. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The remaining exact finite problem for \(2\le x\le12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit count rounding/transition classification and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
