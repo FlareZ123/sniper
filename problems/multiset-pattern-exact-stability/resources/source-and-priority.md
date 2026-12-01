@@ -5,4 +5,6 @@
 - R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd edition, exercise 3.166(a): strict order-map enumerator symmetry iff disjoint union of chains. Self-contained proof (using Dilworth) included in the manuscript.
 - Scoped searches for "i-stability" classical patterns and "Problem 6.3" stable patterns did not surface a later all-positive-count classification. This is not exhaustive novelty certification; the Li full manuscript should be reviewed for exact-count consequences, and additional literature searches and independent math review are required.
 
-No increase in verified complete original-problem count. The classical positive-i branch is complete analytically; the original problem is broader.
+- Jelínek, Mansour, Ramírez and Shattuck, *Avoiding a pair of patterns in multisets and compositions*, arXiv:2111.06185, Facts 2.2 and 2.3: strong Ferrers equivalence is preserved under direct-sum suffix and relates increasing/decreasing patterns (Krattenthaler). These imply the sufficiency of the boundary-layered avoidance classification; necessity is the new candidate result. Journal DOI 10.1016/j.aam.2021.102286.
+
+No increase in verified complete original-problem count. The classical branch is complete in the candidate proof (finite exact core computation justified by the polynomial reduction); the original problem is broader.
