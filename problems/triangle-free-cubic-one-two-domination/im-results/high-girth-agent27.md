@@ -2,6 +2,8 @@
 
 Agent 27, 2026-12-01. New candidate partial result; independent mathematical review and full priority adjudication pending.
 
+**Strengthened by [boundary association](girth28-association-agent27.md): all girth >=28, without a perfect matching; also larger margins with Shearer.**
+
 ## Statement
 
 For every finite simple cubic graph G of order n, including disconnected graphs and graphs without a perfect matching:
@@ -22,7 +24,7 @@ If I is independent in H, take both endpoints of each selected matching edge, ex
 
     |T| >= 2 alpha(H) - 6u.                                  (1)
 
-When u=0, H is 4-regular (each port has exactly two occurrences; simplicity proved above). For g>=28 its girth is at least 10. Pirot and Sereni, *Fractional coloring of graphs of maximum degree 4 with given girth*, arXiv:1904.05618v6, Theorem 11 and Table 5, DOI https://doi.org/10.1137/20M1382283, give fractional chromatic number at most 3 for maximum-degree-four graphs of girth at least 10 (equivalently their local independent-set bound gives alpha(H)>=m/3). This proves the perfect-matching assertion using (1).
+When u=0, H is 4-regular (each port has exactly two occurrences; simplicity proved above). For g>=28 its girth is at least 10. Pirot and Sereni, *Fractional chromatic number, maximum degree and girth*, arXiv:1904.05618v6, Theorem 11 and Table 5, DOI https://doi.org/10.1137/20M1382283, give Hall ratio at most 3 for maximum-degree-four graphs of girth at least 10 (in particular alpha(H)>=m/3; this is not a general fractional-chromatic-number bound). This proves the perfect-matching assertion using (1).
 
 The following self-contained strict improvement for higher girths also handles the unmatched vertices.
 
