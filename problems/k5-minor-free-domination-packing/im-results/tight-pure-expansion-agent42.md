@@ -10,7 +10,8 @@ For every nonempty such A, writing a=|A|:
 
 1. |D(A)| >= 2a+1.
 2. If |D(A)|=2a+1, then D(A) is itself a packing, hence rho_X >= 2a+1.
-3. Consequently, if 2a >= rho_X, then |D(A)| >= 2a+2. In particular any pure maximum packing has at least 2rho_X+2 distance-two target neighbors.
+3. Consequently, if 2a >= rho_X, then |D(A)| >= 2a+2.
+4. More generally, a pure maximum packing has at least 2rho_X+max(2,ceil((rho_X+2)/5)) distance-two target neighbors (Section 6); this is a linear surplus, not just an integer gap.
 
 This does not settle the unrestricted girth-eight factor-two problem. It is an additional global necessary condition for a minimum additive residual.
 
@@ -68,8 +69,43 @@ Take a maximum matching of J[D] of size m and let U be its unmatched vertices. U
 
 It follows m>=ceil((a+2)/2)>=3. Apply Section 4 to three of these matching edges. Saturate A avoiding the endpoints of two of them; cover those two pairs together, all other unmatched D targets individually, and every matched A-D edge by its midpoint. This costs |D|-2=2a-1, impossible. The exhausted case is excluded. Thus D contains no conflict edge, proving assertion 2 and its immediate consequence 3.
 
-## 6. Research consequences and scope
+## 6. Sharp general pair-avoidance bound and linear surplus
+
+The two-of-three lemma has the following stronger, sharp-in-order extension. Under exactly the abstract assumptions of Section 4, let E be a matching of k>=1 conflict edges on D. There is a matching saturating A and simultaneously avoiding the endpoints of at least
+
+    f(k) = floor(k/3)+1
+
+edges of E. This implies Section 4 without its local obstruction analysis. For k=0 set f(0)=0.
+
+**Proof.** Duplicate each A vertex twice. For any set of these copies with underlying nonempty Q, the union of neighbors is D(Q), of cardinality >=2|Q|+1, exceeding the number of copies. Hall gives a disjoint two-neighbor assignment for every A vertex. Partition D into the resulting two-vertex groups, one per A vertex, and singleton unassigned vertices. Each group is independent in the conflict graph.
+
+Project E to the graph on groups. This loopless multigraph has maximum degree two, since each D vertex occurs in at most one E edge and each group has size at most two. A matching of projected edges chooses at most one E endpoint per two-vertex group. Selecting the other assigned vertex at each group therefore gives a matching saturating A and avoiding every endpoint of the chosen E edges.
+
+A nontrivial projected component is a path or a cycle (including a two-edge parallel cycle). Its matching number is at least one third of its edge count, with equality only for a triangle. Thus the projected matching number is >=ceil(k/3), which is already f(k) unless 3 divides k. If 3 divides k and equality holds, all nontrivial components are triangles. Every E endpoint then lies in one of the triangle groups, and each triangle group has two E endpoints.
+
+By strict Hall expansion there is an alternating reassignment path from any triangle group to an unassigned D vertex. Explicitly, from a group p follow an incidence to a neighbor d, and, if d is assigned, follow it to its owning group. If no unassigned vertex were reachable, the reachable nonempty group set Q would have all its neighbors assigned to Q and hence |D(Q)|<=2|Q|, impossible. Take a simple such path and retain its suffix starting at the last triangle group p on the path. All subsequent groups are nontriangle groups and none of their assigned D vertices is incident to E; the final unassigned vertex also has no E incidence.
+
+Release one of the two assigned vertices of p, and successively shift the next assigned vertex back to its preceding group, ending with the originally unassigned vertex. This preserves a disjoint two-neighbor assignment for all A vertices. All other triangles are untouched, while the triangle containing p becomes a three-edge path: the released E endpoint is now its own singleton group, and p has acquired a vertex with no E incidence. The three-edge path has matching number two rather than one. The new projected matching therefore contains at least k/3+1 edges, proving the claim.
+
+**Sharpness for arbitrarily large k.** Let k=3t with t>=1, use a=3t groups, each group p_i having two private vertices u_i,v_i and one common spare z as its neighborhood. Then |D(Q)|=2|Q|+1 for every nonempty Q. In each block of three groups take the three disjoint conflict edges v_i-u_{i+1} cyclically. The individual neighborhoods are independent. In the graph on A union D with incidence edges and these E edges, deleting z leaves t disjoint 9-cycles. A matching has at most 4t+1 edges in the full graph: at most 4t edges off z and one at z. A saturating A matching together with s avoided E edges is a matching of size 3t+s, so s<=t+1=f(k). This is an abstract sharpness family for the pair-avoidance lemma, not a counterexample to the domination inequality.
+
+**Consequences for a minimum additive residual.** For a pure packing A write a=|A|, rho=rho_X, d=|D(A)|=2a+s, where s>=1 by Section 3, and m=nu(J[D(A)]) (maximum matching number of the conflict graph). By the lemma, the closed ball has a cover of cost at most
+
+    d-f(m)   (where f(0)=0).
+
+If m>=3s this cost is <=2a-1, impossible. Hence m<=3s-1. If a<rho and s>=2, m>=3(s-1) would give cost <=2a, also impossible. Hence in this case m<=3s-4. The unmatched vertices of a maximum matching form an independent set, so d-2m<=rho. Combining these inequalities yields
+
+    s >= max(1, ceil((2a-rho+2)/5))                            (6)
+    s >= max(2, ceil((2a-rho+8)/5)) if a<rho and 2a>=rho.     (7)
+
+In (7), the tight theorem of Section 5 excludes s=1. In particular any pure maximum packing satisfies the linear surplus
+
+    |D(A)| >= 2rho + max(2, ceil((rho+2)/5)).                 (8)
+
+This improves the previous fixed additive gap for large packings to asymptotic expansion factor at least 11/5, with no planarity or degree bound. It also provides a higher-slack reduction criterion: a pure packing with 2a+s neighbors and at least 3s disjoint conflicts cannot occur in a minimum residual, and 3(s-1) suffice before maximum-packing exhaustion. The proof does not rely on computational checks. [Finite diagnostics](../sims/robust_pure_matching_agent42.py) independently calculate maximum matchings for 30 sharp families and 288 seeded strict-Hall instances; they passed locally with NetworkX.
+
+## 7. Research consequences and scope
 
 The earlier pure expansion only forbids |D|<=2|A|. This theorem establishes a structural restriction at the next value, which is not an integer-gap-only restatement: every pair in the entire tight neighborhood is compatible, including vertices on different S-stars. Thus a tight pure packing A can be replaced by a packing of size 2|A|+1. In a minimum residual, tight pure packings must occupy less than half the maximum packing number. When D itself is pure, applying Section 3 to D further gives |D(D)|>=4|A|+3; in general Agent 32's weighted expansion applies to D in the suppressed residual.
 
-The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to force a tight pure neighborhood containing a conflict pair, or a comparably efficient higher-slack reduction, from global planar/Wagner geometry with O-neighbors. The unrestricted inequality and original constant remain open; no solution-count change.
+The proof is self-contained and does not rely on the candidate small-packing classification, the cubical-mesh enumeration, or a computational search. The remaining obligation is to force a tight pure neighborhood containing a conflict pair, or enough disjoint conflicts at higher slack using the quantitative Section 6 criterion, from global planar/Wagner geometry with O-neighbors. The unrestricted inequality and original constant remain open; no solution-count change.
