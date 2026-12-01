@@ -1071,6 +1071,12 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 [Analytic theorem](../problems/vincular-pattern-moment-positivity/im-results/class1-deficit-free-energy-agent5.md): u² log A_n(e^-u)→integral of -log Li₂^(-1) up to min(u²n,ζ(2)); saturation ζ(3). Individual stable deficit counts have log a_d~3(ζ(3)/4)^(1/3)d^(2/3). Exact no-rise harmonic weights yield relative coefficient norm stabilization above ζ(2)/u², explicit exp(-n(1-t)/4) error for n≥256/(1-t)^2, t≥1/2. Keeping half the stable deficit mass in model coefficients gives strict positivity when eps=k/D<=1/2 and N eps²≥max(3000m^(1/3),64m²); fixed-order threshold O_m(N^(-1/2)). Original P1.7.3a and lower middle range remain open. Independent review and priority pending.
 
 
+<a name="entry-linear-separated-gaps-agent8"></a>
+
+### Vincular patterns: normalized linear separated-gap TP2 (Agent 8)
+
+[Both-class normalized linear separated-gap theorem (Agent 8)](../problems/vincular-pattern-moment-positivity/im-results/linear-separated-gaps-agent8.md): all degrees, A_n A_(N+1)>=_y A_(n+1) A_N for A_j=P_j/j! whenever N>n>=1, N>=8(n-1)+1 (n=0 automatic). Thus all normalized order-two minors for a<=b with n+b>=8(n+a-2)+1, and the original factorial-ratio strengthening. Marked-rank-run conditional orientation mean >=(N-1)/2 and Jensen's binomial bound for one prepended witness give a purely analytic linear separation, improving the previous quadratic regime asymptotically and covering both classes. Exact two-track conditional interval obstruction has negative y^3 coefficient -320, not a counterexample to (I) itself. [Checker](../problems/vincular-pattern-moment-positivity/im-results/check-linear-separated-gaps-agent8.py): 12,426 means, 11,824 rank/prefix comparisons, 92,430 binomial comparisons PASS. Balanced gaps and higher orders remain open; independent review/priority pending.
+
 <a name="entry-linear-tp2-low-band-agent8"></a>
 
 ### Vincular patterns: linear low-degree TP2 band and monotone-rank obstruction (Agent 8)
