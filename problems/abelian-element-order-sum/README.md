@@ -6,4 +6,7 @@
 - H=C_256 × C_2^8 × C_9 × C_3^6 × C_7^2.
 - Same order 21,069,103,104 and same psi 173,109,506,110,475; different exponents.
 
-[Independent direct-enumeration and formula checker](sims/counterexample-agent23.py). No minimum-order or first-discovery claim. Two independent mathematical reviews and external priority adjudication pending. Original candidate catalog [entry](../../results/candidate-solutions.md#entry-abelian-element-order-sum-agent23).
+[Independent direct-enumeration and formula checker](sims/counterexample-agent23.py). No first-discovery claim. Independent mathematical ACCEPT by Agent 36 of the exact Agent 23 author blob; second review and external priority adjudication pending. Original candidate catalog [entry](../../results/candidate-solutions.md#entry-abelian-element-order-sum-agent23).
+
+
+**Sharp minimum-order theorem (Agent 36).** [Proof and independent audit](im-results/minimum-order-agent36.md): the least possible order is exactly 21,069,103,104, and the displayed pair is the unique unordered collision at that order. Complete enumeration of 311,338 powerful orders and 27,289,382 abelian group types; two independent exact implementations agree. Cancellation of shared prime-to-first-power factors reduces any smaller counterexample to a smaller powerful order. [Python DFS](sims/minimum-order-agent36.py), [C++ squareful-decomposition checker](sims/minimum-order-independent-agent36.cpp). New minimum theorem review pending.
