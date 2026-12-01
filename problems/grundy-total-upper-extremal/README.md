@@ -65,6 +65,10 @@ For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on
 
 [Sparse Erdős–Rényi complement theorem](im-results/random-er-extremals-agent26.md): for p→0 and a→∞ solving a log(a/(np))−a+np=log n, log P(equality)∼−a²log(1/p)/4, conditional Δ(H)/a→1. For p=c n^(−1−β), every fixed β>0 has an exact phase diagram; β<1/3 is dominated by a unique isolated nested template at the smallest even d≥ceil(1/β)−1, with exact coefficient and critical Poisson factor. Independent review/priority pending.
 
+## 7a. Sharp complement-codegree companion
+
+**Critic sharp complement-codegree companion:** for c(H)=max common open-neighbor count <=lambda, the exact maximum gamma_gr^t over positive-minimum-degree complements is 2 at lambda=0, lambda+3 at 1,3,5, and lambda+4 otherwise. First-two-row bound, exhaustive arbitrary-order saturation reduction (1,033 labeled graphs, 12,171 states), explicit infinite sharp constructions; [proof](im-results/codegree-critic.md), [Python certificate](sims/codegree-critic.py). Critic mathematical ACCEPT of the central two-root theorem on blob 07fd225f5c9deaaea8cc9a0f52fb8afdf33c7c3e; not a persistent review. Companion review and priority pending; no verified increment.
+
 ## 8. Reproduction and next obligations
 [sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
 ```
