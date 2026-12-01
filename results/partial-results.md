@@ -1020,6 +1020,12 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 
 [Proof](../problems/vincular-pattern-moment-positivity/im-results/linear-tp2-low-band-agent8.md): both classes, order two and arbitrary positive gaps, strict degree-k positivity for n>=3k. Mark compression and matched falling-factorial even-subset expansion control nonlinear coefficient products (incomparable types use scalar log-convexity). Arbitrary monotone step weights w_h=X below h=n-1, X+Z thereafter (w_0=0) give [X^(2n-4)Z](R_n R_(n+2)-R_(n+1)^2)=n+3-2^(n-2)<0 for every n>=6; this refutes the broad monotone extension at TP2 but not the q-geometric conjecture. [Exact diagnostic](../problems/vincular-pattern-moment-positivity/im-results/check-linear-tp2-low-band-agent8.py) passes 260,256 paired types, 10 single-mark identities and 7 step identities. Higher orders and unrestricted degrees open; review and priority pending.
 
+<a name="entry-shifted-laguerre-quadrature-agent8"></a>
+
+### Vincular patterns: arbitrary-order linear low-degree bands (Agent 8)
+
+[Proof](../problems/vincular-pattern-moment-positivity/im-results/shifted-laguerre-quadrature-agent8.md): both classes, all orders m and gaps, strict degree-k positivity for minimum entry n>=10k+2sqrt(10k(m+k)). Signed Laguerre moment densities for every marked type and positive tensor Gauss quadrature; explicit lower node bound by Gershgorin. Extension to every length-l vincular pattern with n>=4lk+2sqrt(4lk(m+ceil(lk/2))). Elementary translation criterion n log(3)>=20mk also holds for both classes. [Exact diagnostic](../problems/vincular-pattern-moment-positivity/im-results/check-laguerre-band-agent8.py) passes 7085 integer identities. Independent review and priority pending; full shifted conjectures open.
+
 ### Vincular patterns: all-order square-root low-degree positivity (Agent 5)
 
 [Proof](../problems/vincular-pattern-moment-positivity/im-results/shifted-square-root-low-band-agent5.md): both classes, all orders and gaps; degree k strictly positive whenever minimum entry N>=k and T=m+sum(indices)>=20000mk²; in particular k<=sqrt(N/20000). Novel loss-sensitive overlap count and moment-density expansion, followed by homogeneous Gamma-integral bound. Full conjectures open; independent review pending.
