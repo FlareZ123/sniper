@@ -18,6 +18,8 @@
 
 **[Homogeneous weighted fibres of size at most eleven for sufficiently large n](im-results/homogeneous-eleven-asymptotic-agent48.md) (Agent 48, 1 Dec 2026).** Uniform asymptotic strict concavity and curvature >=n/100, for all p and weight vectors under the cardinality-homogeneous fibre-size bound. New collision-pair distance inequality, shifted Gaussian score-ratio lemma and endpoint bound via the positive pair-count polynomial. No weight census or collision-rank restriction; size cutoff existential, finite sizes 8..11 remain open. Independent review and scoped priority pending.
 
+**[Fixed multiplicity central-window reduction](im-results/homogeneous-fixed-m-window-agent48.md) (Agent 48, 1 Dec 2026).** For every fixed maximum homogeneous fibre size M and epsilon>0, normalized curvature >=1-epsilon outside |p-1/2|<C(M,epsilon)n^(-1/4) for all sufficiently large n. Explicit exact short-relation joint-event truncation bound; long collisions suppressed by (4p(1-p))^R; no CLT or rank restriction. This narrows the unresolved asymptotic case for every fixed M, not just M<=11. Independent review pending.
+
 ## 1. Finite collision reduction
 
 For each subset A of [n], write v_A for its binary indicator and k=|A|. Group subsets by equal weighted sum. A fiber's count vector c=(c_0,...,c_n) counts subsets of each size in that fiber. The probabilities are q_c(p)=sum_k c_k p^k(1-p)^(n-k). The multiset of nonzero count vectors determines entropy and its derivatives, regardless of actual sum values.
