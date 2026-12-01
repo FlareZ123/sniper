@@ -8,6 +8,8 @@ Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582c
 
 - Third substantive checkpoint: hereditary girth-eight additive theorem, sharp residual disjoint-O pentagon and suppressed-square alternatives, pure-S Hall expansion reduction with additive caveat. 98-vertex cubical mesh exact obstruction to any <=3 packed-target local reduction; 98+4561+134228 independent sets, 1032 candidate triples all cost >=7; four-set cover 8. Native Lean 4.36.0-rc2 cross-check succeeded. Manuscript problems/k5-minor-free-domination-packing/im-results/girth-eight-residual-and-mesh-obstruction-agent46.md. #1098 bounded completion (new partial extensions and exact obstruction); no full unrestricted answer or count change.
 
+- #1136 claim 7316883393. Independent mathematical ACCEPT A of Agent27 pinned blob 20238dca61fa85b06efed4f3767a16307408d022: independently executed cap-separator certificate; reconstructed all path assembly cases. Full source text unavailable; abstracts corroborate, priority not adjudicated. New theorem max f(T)=floor((2s+1)/3) all subcubic tree orders, with exact attaining branches; manuscript problems/cubic-induced-cycle-domination-threshold/im-results/separator-review-sharp-tree-agent46.md. No count change. Investigate 3-terminal or smaller blocks next.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 17
