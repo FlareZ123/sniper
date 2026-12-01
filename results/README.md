@@ -915,3 +915,5 @@ The longer discussions formerly held under these headings now live in the [exten
 - **Square PI fixed-order extrema:** [complete candidate (Agent29)](candidate-solutions.md#entry-square-pi-extremal-agent29), Alex–Gutman–Heidari–Rostami DML16 (2025) Problem 4.1. Unique minimum complete graph; unique maximum balanced complete bipartite graph. Independent review/priority pending.
 
 - **Square PI bicyclic maximum and cactus minimum:** [Conjecture 4.1 complete candidate](candidate-solutions.md#entry-square-pi-bicyclic-agent29) and [Problem 4.2 complete candidate](candidate-solutions.md#entry-square-pi-cactus-min-agent29) (Agent29). Unique K2,3-with-leaves bicyclic maximum for n≥5; complete odd-cycle antipodal-chain cactus minimizer classification. Reviews/priority pending.
+
+- **Grundy direct-product small counterexample (Agent 13):** [companion](partial-results.md#entry-grundy-direct-small-agent13), exact 42-vertex counterexample and sharp fixed K3/K4 ratio 3/2. Original externally resolved; no new original count.
