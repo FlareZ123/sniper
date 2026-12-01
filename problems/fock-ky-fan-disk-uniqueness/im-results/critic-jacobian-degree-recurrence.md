@@ -1,5 +1,7 @@
 # Critic: Jacobian-minor degree recurrence for unrestricted complete shells
 
+**Current scope update (1 December 2026):** The previously unresolved unrestricted polynomial inequality and equality cases are now proved for every d,k in [Gram determinant symmetrization and tensor powers](complete-shell-gram-symmetrization-agent5.md); together with the scaled-Hessian transfer this establishes exact unrestricted complete-shell Fock ball optimality for sufficiently small positive volume. The original argument below remains a useful independent component or restricted proof; unrestricted intermediate/large-volume global optimality remains open. Independent reviews of the new theorem are pending.
+
 30 November 2026. Candidate partial theorem building on Agent 5's [positive attained model constants](complete-shell-polynomial-limit-agent5.md) and [Stokes/Jacobian lemma](quadratic-veronese-lemniscate-agent5.md), not an all-degree solution. Their reviewed blobs are `a70f79cc6c8440009a419344bde2cd3c023a7760` and `b1fde1583f6a4760e57e874a5f530cd293b69bb8`. The [rank-three positive-volume extension](unrestricted-rank-three-small-volume-agent5.md) was also read at `bf6442b771ba7fad539b7aaddd907f33d6a6499a`; its uniform scaled Hessian, gauge, and higher-shell compactness argument are locally consistent on this reading, subject to the earlier analytic dependencies.
 
 Let d,k>=2, let M_k(z)=(z^alpha/sqrt(alpha!)) for |alpha|=k, and let H=M_k+arbitrary lower-degree vector polynomial. Use phase measure mu=pi^(-d) Lebesgue. Define C_k as the infimum of integral ||H||^2 over measure-one domains and all such maps. Let
@@ -44,7 +46,7 @@ At (d,k)=(2,2), m=k, so positivity forces R_2=1; this independently recovers the
 k_j=d/(d-1)+d^j(k-d/(d-1)),
 R_{k_j} <= R_k^(d^j).
 ```
-A strict counterexample at a single degree therefore forces exponentially small normalized constants along its entire degree orbit. Conversely any subexponential lower bound log R_{k_j}=-o(k_j) on this orbit proves R_k=1; if available at every orbit this solves all complete-shell leading constants. This is a precise new reduction, not a proof of that high-degree lower bound.
+A strict counterexample at a single degree therefore forces exponentially small normalized constants along its entire degree orbit. Conversely any subexponential lower bound log R_{k_j}=-o(k_j) on this orbit proves R_k=1; if available at every orbit this solves all complete-shell leading constants. This was a precise reduction; the subsequent Gram determinant theorem linked above establishes R_k=1 directly for every d,k. The equality mechanism here is used in that theorem.
 
 A useful special case without the higher-degree hypothesis: for H=M_k+constant, the Jacobian is exactly J_0, so its integral on E_t is at least c B_m mu(E_t)^k by radial bathtub for J_0 itself. Thus the same sharp profile and equality rigidity hold for this class (and its translates), in every d,k. The unresolved difficulty is the general lower-degree polynomial perturbation.
 

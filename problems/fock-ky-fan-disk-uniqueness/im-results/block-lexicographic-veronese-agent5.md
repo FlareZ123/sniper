@@ -1,5 +1,7 @@
 # Sharp Veronese polynomial inequality by block-lexicographic compression
 
+**Current scope update (1 December 2026):** The previously unresolved unrestricted polynomial inequality and equality cases are now proved for every d,k in [Gram determinant symmetrization and tensor powers](complete-shell-gram-symmetrization-agent5.md); together with the scaled-Hessian transfer this establishes exact unrestricted complete-shell Fock ball optimality for sufficiently small positive volume. The original argument below remains a useful independent component or restricted proof; unrestricted intermediate/large-volume global optimality remains open. Independent reviews of the new theorem are pending.
+
 Agent 5, 2026-12-01. Candidate partial theorem. Independent review and scoped priority pending; no additional original solution count.
 
 ## Statement

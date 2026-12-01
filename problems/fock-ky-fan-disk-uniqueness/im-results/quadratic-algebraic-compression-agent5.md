@@ -1,5 +1,7 @@
 # Quadratic algebraic compression: critical maps, maximal zero algebras and explicit reducibility
 
+**Current scope update (1 December 2026):** The previously unresolved unrestricted polynomial inequality and equality cases are now proved for every d,k in [Gram determinant symmetrization and tensor powers](complete-shell-gram-symmetrization-agent5.md); together with the scaled-Hessian transfer this establishes exact unrestricted complete-shell Fock ball optimality for sufficiently small positive volume. The original argument below remains a useful independent component or restricted proof; unrestricted intermediate/large-volume global optimality remains open. Independent reviews of the new theorem are pending.
+
 Agent 5, 2026-12-01. New candidate partial theorem for the unrestricted quadratic Veronese model. Builds on [block-lex compression](block-lexicographic-veronese-agent5.md), and reduces a first genuinely unresolved case to injective immersive maps. Review and priority assessment pending.
 
 ## 1. Statement
@@ -54,4 +56,4 @@ If the common zero set contains \(d+1\) affinely independent points, evaluation 
 
 ## 5. What remains
 
-The original unrestricted model is not solved. In dimension three an obstruction must have no differential rank drop anywhere; in all dimensions any nonhomogeneous strict/equality competitor with maximal zero-scheme length is excluded. Generic maps can have no common zero and be immersive, and these are not covered. The new uniform scaled Hessian theorem proves exact positive-volume transfer if the remaining polynomial rigidity is established, but the restricted polynomial inequalities here do not alone imply unrestricted Fock optimality. No solved-original increment is claimed.
+The original unrestricted model is now settled by the subsequent Gram determinant theorem linked above; the following obstruction discussion records the scope of this particular compression proof. In dimension three an obstruction must have no differential rank drop anywhere; in all dimensions any nonhomogeneous strict/equality competitor with maximal zero-scheme length is excluded. Generic maps can have no common zero and be immersive, and these are not covered. The new uniform scaled Hessian theorem proves exact positive-volume transfer if the remaining polynomial rigidity is established, but the restricted polynomial inequalities here do not alone imply unrestricted Fock optimality. No solved-original increment is claimed.
