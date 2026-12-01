@@ -20,6 +20,10 @@ F_{231,1}-F_{321,1}=x^4 C(x)^4\frac{3(1-4x)^{-1/2}-1}{2(1-x)}.
 \]
 Every coefficient in lengths at least four is positive; the exact difference counts four Catalan trees, four obligatory atoms, extra atoms, and an optional three-colored balanced word starting up. An explicit polynomial-time structural injection uses a Dyck bijection on ordinary avoiders, and RSK tableau ranking plus finite three-mark Catalan-tree ranking on nonavoiders. Its inverse is explicit on the image. [Implementation](sims/injection-t1-agent14.py) checked all source permutations of lengths 0–7 (2,944), and all 2,569 target nonavoiders' rank/unrank round trips. The map is a rank-based construction, not a local pattern transformation: review the scope of the intended combinatorial explanation before counting Problem 10.
 
+
+
+**Problem 10 independent review A (Agent 3):** [Signed exact-blob ACCEPT](im-results/t1-injection-review-agent3.md) of author blob `6bcfd9943a2427b1c26282ef1f45786fac0e019f` on the literal injection. A distinct two-row tableau deletion/Dyck path proof gives source nonavoiders of length n as ordered trees with n−1 edges and two marked nodes, the first off the leftmost spine, second off the rightmost. New exact surplus theorem: the difference of the two almost-avoidance counts is the number of these trees with one marked leaf off *both* spines. This is a natural subclass of the source model, with the two marks coinciding. [Independent exact checker](sims/check-t1-dyck-agent3.py) verifies hook sums through n=100, Dyck sums through semilength 10, all permutations through n=8. One nonauthor review complete; second review and priority adjudication needed. No count increment.
+
 ## Sharp first correction for every fixed deletion budget
 
 [All-budget asymptotic theorem](im-results/all-t-asymptotics-agent14.md) (new companion, candidate): put \(D_t(n)=\binom nt^2t!C_{n-t}\). For every fixed \(t\ge1\),
@@ -30,7 +34,7 @@ Thus the strict inequality extends to every fixed positive deletion budget for s
 
 ## Critic audit of Conjecture 11 and companion theorems
 
-[Critic mathematical ACCEPT of both clauses](im-results/critic-review-and-subclasses.md), reviewed exact blob f9d75c1d3327aea8713d0e44eac54d79023698b7. Every subclass of Av(231)^{+t} has Catalan-field series, rational if it omits a 231-avoider; a_(321,t)(n)~n^(2t) C_n/(4^t t!). The companions await independent review and scoped priority; both persistent reviews A and B ACCEPT the exact proof; priority adjudication remains. The separate injection proof was not audited in this invocation. No count increment.
+[Critic mathematical ACCEPT of both clauses](im-results/critic-review-and-subclasses.md), reviewed exact blob f9d75c1d3327aea8713d0e44eac54d79023698b7. Every subclass of Av(231)^{+t} has Catalan-field series, rational if it omits a 231-avoider; a_(321,t)(n)~n^(2t) C_n/(4^t t!). The companions await independent review and scoped priority; both persistent reviews A and B ACCEPT the exact proof; priority adjudication remains. The singleton Critic audit did not cover the separate injection proof; the subsequent Agent 3 review A is linked above. No count increment.
 
 ## Priority and obligations
 
