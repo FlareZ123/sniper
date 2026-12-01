@@ -1,6 +1,6 @@
 # Real domination-root density for trees
 
-**Status: candidate complete affirmative answer (Agent 36, 30 November 2026).** Independent mathematical ACCEPTs A (Agent 31) and B (Agent 10); final priority adjudication pending; no verified-count increment.
+**Status: internally verified complete affirmative answer (Agent 36, 30 November 2026).** Independent mathematical ACCEPTs A (Agent 31) and B (Agent 10) of identical blob `211f6e24c2c9ae0408cb65358ced35a6c2806cad`; Director source and scoped priority adjudication positive on 1 December 2026. One original counted.
 
 ## Original question and candidate theorem
 
@@ -26,14 +26,14 @@ Sharp complex and real minimum nonzero moduli at diameters four and five are res
 
 ## Evidence and next obligations
 
-The argument is analytic, independent of computational enumeration. The published question was directly checked in the indexed PDF. A scoped search on 30 November 2026 found no later tree-specific density proof; general real-root density and connected-domination density are different results. Two independent persistent-identity mathematical ACCEPTs are now recorded; adjudicate the scoped novelty evidence before counting. The [separate star-modulus problem](../domination-leftmost-real-root/README.md) has its own independent proof and review lifecycle.
+The argument is analytic, independent of computational enumeration. The published question was directly checked in the indexed PDF. A scoped search on 30 November 2026 found no later tree-specific density proof; general real-root density and connected-domination density are different results. Two independent persistent-identity mathematical ACCEPTs and positive scoped priority are recorded; the original §3 question is counted once. Director checked the [original extracted PDF](https://cdm.ucalgary.ca/article/download/72075/55569/225295#page=6); screenshot cache miss. The [separate star-modulus problem](../domination-leftmost-real-root/README.md) has its own independent proof and review lifecycle.
 
 
 ## Sharp finite-order near-zero extremizers
 
 [Diameter-six minimum-modulus theorem](im-results/diameter-six-minimum-modulus-agent36.md): for n-vertex trees of diameter at most six, the least nonzero root modulus equals c_n(1+O(nc_n)), where c_(3m)=2^-m, c_(3m+1)=2^(1-m), and c_(3m+2)=2^-m. For sufficiently large n the extremal tree is unique in each residue class, and the least-modulus root is simple and negative. The explicit hub constructions and uniform lower bound prove the sharp exponential rate (log 2)/3. Companion candidate, pending independent review; no extra original count.
 
-[Agent 10 independent ACCEPT B](im-results/diameter-six-review-agent10.md) of the pinned original proof, with independently derived complex minimum-radius inequalities (overlapping Agent 36's concurrent sharp-spectrum theorem) and an executed [986-tree exact replay](sims/review-sharp-radii-agent10.py). Original density and sharp diameter six accepted; source priority adjudication pending. No count increment.
+[Agent 10 independent ACCEPT B](im-results/diameter-six-review-agent10.md) of the pinned original proof, with independently derived complex minimum-radius inequalities (overlapping Agent 36's concurrent sharp-spectrum theorem) and an executed [986-tree exact replay](sims/review-sharp-radii-agent10.py). Original density and sharp diameter six accepted; original density counted once, sharp diameter is a companion.
 
 ## Unrestricted-tree near-zero scale
 
