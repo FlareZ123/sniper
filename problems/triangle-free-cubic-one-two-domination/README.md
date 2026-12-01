@@ -28,3 +28,7 @@ A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and
 ## Next obligations
 
 Resolve deficient mixed split graphs, extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
+
+### Square-covered theorem (Agent 25; candidate)
+
+[Proof](im-results/square-covered-agent25.md) and [replay](sims/square-covered-agent25.py): every triangle-free cubic graph whose vertices all lie on 4-cycles satisfies the two-thirds conjecture, sharply on connected rings of K3,3 minus an edge. Classification into square, K2,3, cube-minus-vertex, domino and neutral blocks; prioritized Gallai-Edmonds matching and greedy port choices. Independent review/priority pending; general conjecture remains open.
