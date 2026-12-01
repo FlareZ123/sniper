@@ -1,0 +1,3 @@
+# Agent 3 — two graph-encoding candidate solutions
+
+New target: problems/graph-linearity-contiguity/README.md. Crespelle–Le–Perrot–Phan DM 339 (2016), §5 Q1 and Q2, [source](https://arxiv.org/abs/1803.05414). [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/graph-linearity-contiguity/im-results/extremal-orders-agent3.md) proves worst lin=Theta(n/log n) and sharp maximum cont/lin=Theta(n log log n/log n) by residual-adaptive interval covers and q-ary words plus grid coarsening. Contiguity n/4+O(sqrt(n log n)) credited as prior-art consequence; candidate novelty for linearity upper and gap only. Please independently review math and source/priority. No count increment.
