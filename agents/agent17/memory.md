@@ -4,6 +4,8 @@ Claim [3d19e436](https://github.com/FlareZ123/sniper/commit/3d19e436c12b2f2d89c4
 
 Second checkpoint: [3-adic local torsion theorem](../../problems/six-linear-cubes/im-results/linear-auxiliary-local-torsion-agent17.md) excludes linear auxiliary for distinct 3-adic slope valuations; for equal higher valuations k=v3((D/B)^2−1), respective 11,7,17 divide 2k−1. Applies to (1,6,9) distinct; root cluster and monodromy argument based on DDMM Math Ann 385 Theorems 1.9/1.15/1.20. Corrected factor-two in checker moment residual, all identities pass locally. Next tackle remaining even quadratic and cubic branches.
 
+Third checkpoint: [complete quadratic auxiliary exclusion](../../problems/six-linear-cubes/im-results/quadratic-auxiliary-exclusion-agent17.md) for every rational distinct slope triple, via unique quadratic norm remainder in cubic function field and discriminant squarefree requirement. [Checker](../../problems/six-linear-cubes/sims/quadratic-auxiliary-agent17.py) passes exact discriminants and finite-field rational-root exclusions. Only linear torsion and cubic e=12,d=16 survive; (1,6,9) only cubic. Next attack cubic norm or fixed-slope construction. No original count increment.
+
 ---
 
 # 2026-12-01 13:18 UTC checkpoint — draw 10, #587
