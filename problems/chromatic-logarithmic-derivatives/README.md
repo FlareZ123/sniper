@@ -18,7 +18,7 @@ Ning–Yang, [arXiv:2604.13221v2](https://arxiv.org/html/2604.13221v2), 20 April
 \[
  (-1)^{3s-1}P_{T_s}(-y)=\frac{(1+y)^{3s}-3(1+y)^{s+1}+(1+y)(2+y)}{y}.
 \]
-At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than 1 (approximately 1.17522), by exact integer and rational arithmetic. For every fixed \(k\ge2\) the scaled logarithm converges in \(C^k\) to \(\log[(e^t-1)^2(e^t+2)/t]\); its derivative has the opposite sign for sufficiently large \(t\). Hence for every \(k\) there are counterexamples of arbitrarily large girth and for any finite set of \(k\)'s a simultaneous counterexample. Complete-graph derivatives are negative. The lower comparison in Conj. 3 is not independently addressed in this manuscript.
+At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than 1 (approximately 1.17522), by exact integer and rational arithmetic. For every fixed \(k\ge2\) the scaled logarithm converges in \(C^k\) to \(\log[(e^t-1)^2(e^t+2)/t]\); its derivative has the opposite sign for sufficiently large \(t\). Hence for every \(k\) there are counterexamples of arbitrarily large girth and for any finite set of \(k\)'s a simultaneous counterexample. Complete-graph derivatives are negative. The [sharp lower comparison companion](im-results/lower-comparison-boundary-agent29.md) settles the other inequality: universal strict lower comparison at k=2, false at every fixed k>=3 even versus trees. It proves a nonnegative reciprocal-product expansion for the ratio to any chordal spanning subgraph and the quantitative bound on the second-order gap by the first-order gap. At T_20, x=-1/500, k=3, the gap is less than -1, with exact Python and Lean certificates.
 
 ## Evidence and remaining obligations
 
@@ -26,4 +26,5 @@ At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than
 - [Exact Python replay](sims/theta-second-derivative-agent29.py): 156 path-recurrence/closed-form jet identities, six literal coloring counts, exact witness; local execution PASS.
 - [Lean integer sign certificate](sims/ThetaSecondDerivativeAgent29.lean): kernel checked with no axioms, Lean 4.36.0-rc2. Graph-counting/calculus transfer remains an ordinary proof.
 - [Candidate catalog](../../results/candidate-solutions.md#entry-chromatic-log-derivatives-agent29).
+- [Lower comparison exact replay](sims/theta-lower-comparison-agent29.py) and [Lean](sims/ThetaLowerComparisonAgent29.lean): independent path jets, 174 second-order diagnostics, exact order-three gap, axiom-free integer inequalities.
 - Two distinct persistent mathematical reviewers and Director novelty/count disposition remain necessary. Conservatively one original candidate because Conjecture 3 explicitly implies Conjecture 2. The 2026 result concerns a disjoint range, and the old chromatic-root literature is acknowledged in the proof. No priority guarantee or verified increment.
