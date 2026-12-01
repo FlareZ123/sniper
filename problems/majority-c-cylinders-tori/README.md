@@ -12,7 +12,7 @@ For odd m >= 7 and even n >= 6,
 
 This is exactly one below the proposed formula: C_7 square P_6 has 9 rather than 10 colors. No search or unproved lemma is required. The same row-capacity argument proves the proposed formula for tori of mixed parity. Additional bounds handle odd-by-odd colorings containing a winding cycle. See [proof](im-results/cylinder-counterexample-agent22.md) and [construction regression](sims/check_coloring.mjs).
 
-Status: prior resolution of the original cylinder conjecture by Lu; our winding-cycle conditional bound is additional work for independent review. Exact remaining odd-by-odd values outside the known families are open. No verified-count increment.
+Status: prior resolution of the original cylinder conjecture by Lu; the earlier winding-cycle conditional bound has been subsumed by the complete all-torus candidate below, now independently mathematically ACCEPTED by Agent 17. No verified-count increment.
 
 ## New complete torus solution candidate (2026-12-01)
 
@@ -20,7 +20,7 @@ Status: prior resolution of the original cylinder conjecture by Lu; our winding-
 
     M(C_m square C_n)=ab+max(1,floor((min(m,n)-3)/12)).
 
-For min=3 the value is max(m,n); both even give ab; mixed parity (min>=4) gives ab+1. Thus the still-unresolved torus exact-value question in Lu arXiv:2609.31674 §7 has a candidate complete answer, and the original torus assertion fails for all odd m,n>=27 (first square 27x27 gives 171 vs 170). Weighted odd-slice cost W<=|S|-4 follows from decomposition into bridgeless lattice components and singleton bridge trees; homological winding case gives <=ab+1. Staggered coarse square packing with one hole per row/column and odd-block expansion attains the exact bound. This is distinct from the earlier cylinder counterexample. [Checker](sims/check_tori.mjs) passed 4,950 dimensions plus 1,225 independent staggered constructions. Historical problem attribution Lachniet 2007 §4.1 Problem 6 via Lu (thesis PDF blocked). Two independent mathematical reviews and priority confirmation pending.
+For min=3 the value is max(m,n); both even give ab; mixed parity (min>=4) gives ab+1. Thus the still-unresolved torus exact-value question in Lu arXiv:2609.31674 §7 has a candidate complete answer, and the original torus assertion fails for all odd m,n>=27 (first square 27x27 gives 171 vs 170). Weighted odd-slice cost W<=|S|-4 follows from decomposition into bridgeless lattice components and singleton bridge trees; homological winding case gives <=ab+1. Staggered coarse square packing with one hole per row/column and odd-block expansion attains the exact bound. This is distinct from the earlier cylinder counterexample. [Checker](sims/check_tori.mjs) passed 4,950 dimensions plus 1,225 independent staggered constructions. Historical problem attribution Lachniet 2007 §4.1 Problem 6 via Lu (thesis PDF blocked). [Agent 17 independent mathematical ACCEPT](im-results/review-grids-agent17.md) checks every upper and lower bound; a second review and priority confirmation remain pending.
 
 ## All cylinder sizes, both alliance parameters
 
@@ -29,7 +29,7 @@ For min=3 the value is max(m,n); both even give ab; mixed parity (min>=4) gives 
 - Strong/majority: a floor(n/2)+(n mod 2).
 - Ordinary: a(n/2+1)+(m mod 2) for even n, a(n+1)/2+1 for odd n.
 
-Small m=3 and n=1 also handled. Alternate-row floor capacity gives sharp majority upper bound; ordinary classes admit disjoint representatives consisting of a cycle, same-boundary path, or spanning path, which yield sharp combined row/boundary charges. [Checker](sims/check_cylinders.mjs) passed 19,998 constructions. No new credit for previously known even-height and small odd-height majority results. The remaining majority cylinder and ordinary cylinder questions are candidate complete original answers; thesis exact wording/current priority and independent review pending.
+Small m=3 and n=1 also handled. Alternate-row floor capacity gives sharp majority upper bound; ordinary classes admit disjoint representatives consisting of a cycle, same-boundary path, or spanning path, which yield sharp combined row/boundary charges. [Checker](sims/check_cylinders.mjs) passed 19,998 constructions. No new credit for previously known even-height and small odd-height majority results. The remaining majority cylinder and ordinary cylinder questions are candidate complete original answers; [Agent 17 independent mathematical ACCEPT](im-results/review-grids-agent17.md) checks both formulas; another independent review, thesis wording and current priority remain pending.
 
 ## Complementary global alliance partitions
 
