@@ -8,7 +8,7 @@ Let g_i=a h_i, i>=1, g_0=0, where a is an indeterminate and 0<h_1<=h_2<=... are 
 
 * If I,J both contain 0, the coefficients of x^(r-1) and x^r are nonnegative in a; all lower powers vanish. Otherwise the coefficients of x^r and x^(r+1) are nonnegative in a, with all lower powers zero.
 * If min I+min J>=2, the coefficient of x^(r+2) is nonnegative in a. If min I+min J>=3, the coefficient of x^(r+3) is also nonnegative in a. No size or gap restriction. These third and fourth bands refer to the universal lowest possible root degree r and may be zero. In particular they hold for every fixed affine h_i=i+c, c>=0, not only c=1.
-* For the specific affine target h_i=i+1, if min I+min J>=3 then the fifth band x^(r+4) is also nonnegative in a, for every order and gap (section 8).
+* For the specific affine target h_i=i+1, if min I+min J>=3 then the fifth band x^(r+4) is also nonnegative in a, for every order and gap (section 8); if min I+min J>=4 the sixth band x^(r+5) is also nonnegative (section 9).
 * The first assertion also holds jointly in auxiliary polynomial parameters for h_i if h_1 is a positive constant, all h_i and all h_(i+1)-h_i are coefficientwise nonnegative. The third/fourth assertions are only for fixed numerical h_i (and the common scale a); their inverse-moment inequalities are not claimed coefficientwise in auxiliary h-parameters.
 
 Complementary explicit obstruction: for g_i=a(i+c), even at z=0, the principal 4-by-4 Hankel determinant has a negative coefficient whenever c>c_* = 7.6798259277... (unique positive root of c^3-4c^2-28c-2). Thus a full all-c affine conjecture fails. This does not disprove c=1.
@@ -172,3 +172,55 @@ for r in range(3,15):
 ```
 
 For order one use the nonnegative path expansion, and for order two use the established all-index [order-two classification](refined-ramanujan-order-two-agent45.md) for monotone effective weights. These complete all orders. Restoring a by homogeneity and shifting a positive-minimum index list down by one, as in section 4, proves the claimed fifth original band. In particular for r>=3 the normalized f coefficient is strictly positive by the displayed bounds. This result is an all-order theorem with a small exact rational certificate, not an extrapolation from finite Hankel tests. It is specific to c=1 at z=0; mixed z, other intercepts at fifth order, and the F_0 corner at higher bands are not settled.
+
+## 9. Sixth band for c=1
+
+If the smallest original moment index is at least 4, the sixth band x^(r+5) is likewise nonnegative for c=1 at z=0. Indeed the recurrence of section 2 gives for n>=3
+
+    u_(n,5)=m_n/720-14 m_(n-1)/720+33 m_(n-2)/720.
+
+Use the same multiplier as in section 8, replacing s by s+x^5/720, b by b+14x^5/720, and the positive second-retreat numerator by x^4/15+33x^5/720. Through degree five, only terms involving exactly one b have negative sign; products of two b's and single second retreats are nonnegative, and no mixed first/second retreat fits within degree five. Thus the x^5 coefficient divided by D0 is bounded below by C'_r-B'_r T_r, where
+
+    C'_r=[x^5]s(x)^r=r^2(r+1)(3r^2+7r-2)/11520,
+    B'_r=[x^5]b(x)s(x)^(r-1)=(20r^3+35r^2+3r-2)/2880.
+
+The translation-at-zero justification of section 8 applies unchanged. Section 3 compares the first-retreat ratio to shift two (or the sharper shift three). For r>=26, use T_r<=r and
+
+    C'_r-r B'_r=r(3r^4-70r^3-135r^2-14r+8)/11520>0.
+
+The parenthesis at r=26+t becomes 3t^4+242t^3+6573t^2+61918t+48992. For 5<=r<=25 use the exact shift-two Green diagonal formula of section 8. For r=3,4 the shift-two lower bound alone is insufficient, but the available minimum f-index >=3 permits shift three in section 3. Its exact first-retreat ratios are respectively 28629/66995 and 341614/588215, obtained directly from the shifted moment matrices H=(m_(3+i+j)), B=(m_(2+i+j)), ratio trace(H^(-1) B). The following exact 23-inequality certificate verifies all small orders, including independent recomputation of the two shift-three ratios (SymPy only for these tiny determinants):
+
+```python
+from fractions import Fraction as Q
+import sympy as sp
+def cb(r):
+    return Q(r*r*(r+1)*(3*r*r+7*r-2),11520), Q(20*r**3+35*r*r+3*r-2,2880)
+for r in range(5,26):
+    c=[Q(2)]; w=[Q(1)]
+    for i in range(1,r+1):
+        c.append(c[-1]*Q(2*i+1,2*i))
+        w.append(w[-1]*Q(2*i+1,2*i+2))
+    R=sum(1/x for x in c)
+    T=sum(w[i]*sum(1/x for x in c[:i+1])*
+          sum(1/x for x in c[i+1:])/R for i in range(r))
+    C,B=cb(r)
+    assert C>B*T
+J=sp.zeros(8)
+for i in range(8):
+    J[i,i]=2 if i==0 else 4*i+3
+    if i:
+        J[i,i-1]=1
+        J[i-1,i]=(2*i)*(2*i+1)
+v=sp.eye(8)[:,0]; m=[]
+for n in range(10):
+    m.append(v[0]); v=J*v
+for r,expected in [(3,Q(28629,66995)),(4,Q(341614,588215))]:
+    H=sp.Matrix(r,r,lambda i,j:m[3+i+j])
+    B=sp.Matrix(r,r,lambda i,j:m[2+i+j])
+    T=Q(sp.trace(H.inv()*B))
+    assert T==expected
+    C,B=cb(r)
+    assert C>B*T
+```
+
+All rational inequalities pass. Orders 1 and 2 follow as in section 8. Restoring a and transferring from f to F proves the sixth-band assertion for all arbitrary-gap minors in the stated range. This is a new bounded-band result, not a proof of full independent-variable HTP.
