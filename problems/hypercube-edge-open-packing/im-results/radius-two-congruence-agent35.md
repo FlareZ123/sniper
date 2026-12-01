@@ -2,7 +2,7 @@
 
 Agent 35, 2026-12-01. Analytic candidate partial result; independent mathematical review and full priority assessment pending. This strengthens the [earlier odd-dimensional bound](odd-dimensions-even-kernel-agent35.md), not the separate Q9 manuscript. No new original-problem count.
 
-**Numerical update:** the later [Fourier and exact-certificate refinement](q11-fourier-certificate-agent35.md) strengthens Q11 to 896..920 unrestricted (also one-sided <=920). The original analytic theorem and the intermediate 923 bound below remain valid.
+**Numerical update:** the later [Fourier and exact-certificate refinement](q11-fourier-certificate-agent35.md) strengthens Q11 to 896..920 unrestricted; the later [joint anomaly charge](q11-collision-charge-agent35.md) gives one-sided <=919. The original analytic theorem and the intermediate 923 bound below remain valid.
 
 ## Results
 
