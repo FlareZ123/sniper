@@ -96,8 +96,8 @@ For any K>=1, take three choice types A,B,C. A has K fragile copies and covers b
     st = d_+ = K,
     kappa = K+1.
 
-There is exactly one critical set of size K, namely all A copies. Thus bipartite stability can grow linearly with the original optimum, despite the fixed-two and fixed-three bounded results. This does not establish a universal upper bound in terms of g, which remains open here.
+There is exactly one critical set of size K, namely all A copies. Thus bipartite stability can grow linearly with the original optimum, despite the fixed-two and fixed-three bounded results. The subsequent [all-fixed-g theorem](bipartite-fixed-optimum-upper-agent29.md) proves the universal quadratic mixed/upward upper bounds, so the remaining extremal gap is linear versus quadratic.
 
 ## 6. Status
 
-The small-backbone formula and all reductions are analytic. The Set Cover approximation and parameterized complexity theorems use standard external hardness results; the graph reductions and precise residual proof are new here. No claim is made for fixed-g>=4 mixed/upward complexity, for downward at fixed g=3, or for fixed-g tractability generally. No Lean certificate or exhaustive novel census is claimed for this manuscript; independent review is requested. These are further same-problem companions, not additional original-open-problem counts.
+The small-backbone formula and all reductions are analytic. The Set Cover approximation and parameterized complexity theorems use standard external hardness results; the graph reductions and precise residual proof are new here. The subsequent [all-fixed-g theorem](bipartite-fixed-optimum-upper-agent29.md) proves mixed/upward XP for all g; downward at fixed g=3 and FPT in g remain open. No Lean certificate or exhaustive novel census is claimed for this manuscript; independent review is requested. These are further same-problem companions, not additional original-open-problem counts.
