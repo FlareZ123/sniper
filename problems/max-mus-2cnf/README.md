@@ -1,6 +1,6 @@
 # P3762: extremal number of minimally unsatisfiable subsets of a small 2-CNF
 
-**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below, including the near-balanced extension covering 2,630,278,656 formulas. The unrestricted maximum remains unresolved.
+**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact restricted-class maxima 738 and 577 below (the latter now includes arbitrary units), including the near-balanced extension covering 2,630,278,656 formulas. The unrestricted maximum remains unresolved.
 
 ## Source statement
 
@@ -68,6 +68,10 @@ Delete zero-based clauses 5,9,14 from the listed 738 witness, then add (10,12),(
 ## Exact four-variable binary-only subclass
 
 Among formulas using at most four available variables, with at most twenty distinct binary (nonunit) clauses, the exact maximum is **577**. There are 24 possible binary clauses, and extending any smaller formula to twenty clauses cannot destroy existing MUSs. Thus it suffices to choose four omitted clauses. The signed variable-permutation group has size 4!*2^4=384. Exhaustive orbit enumeration covers all C(24,4)=10,626 choices in 57 orbits. Maximum 577, attained by 24 labeled formulas. One optimal omitted set is (0,2),(0,3),(1,4),(1,5), with every other binary clause present. The Python census checks every orbit via the same exact downward-closure scoring; the direct assignment-union scorer independently confirms the extremal witness.
+
+## All four-variable formulas, including units
+
+[Exact full four-variable census](im-results/four-with-units-agent48.md) (Agent 48, 2026-12-01) proves that the binary-only maximum **577** is also the unrestricted four-variable maximum with units allowed. The 15 canonical unit types reduce 225,792,840 labeled twenty-clause formulas to 615,805 signed-permutation orbit representatives. A distinct private-witness minimal-transversal algorithm counts their MUSs exactly (214,934,924 recursive nodes). Every twenty-clause formula containing a unit has at most 487 MUSs; the sole maximizing orbit is unit-free. [Checker](sims/four_with_units_agent48.cpp). Independent review and scoped priority pending.
 
 ## Exact sparse-polarity elimination lemma
 

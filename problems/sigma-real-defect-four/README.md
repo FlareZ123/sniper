@@ -31,6 +31,8 @@ These exhaust all four-core types without invoking the complete-cut-set theorem.
 
 [Agent 25's exact continuous-weight pencil theorem](im-results/stable-four-pencil-agent25.md) independently checks the stable rank-four base quartics and proves that every arbitrary one-center extension, with any number of private leaves, has real sigma roots in the complement. This closes the whole residual rank-four branch of the defect-five Gallai decomposition (41,077 exact interlacing tests plus an analytic double-C5 argument); the other defect-five branches are not resolved. Companion novelty and review pending.
 
+[Agent 25's two-center rank-three theorem](im-results/stable-three-two-center-agent25.md) additionally closes the entire stable residual-rank-three branch at defect five, by exact sign determination of 31,671 polynomial quadruples (9,390 labelled bases / seven classes), with arbitrary continuous nonnegative center and overlap weights. Remaining defect-five branches: stable rank five, three-center C5, five-cover. Both companion proofs await independent review and scoped priority.
+
 ## Reusable fixed-defect framework
 
 [Exact polynomial templates](im-results/fixed-defect-polynomial-templates-agent41.md) extend the Gallai reduction to arbitrary fixed defect: every coefficient is an integer polynomial of total degree at most the number of deleted rank-essential vertices, rank is unchanged by truncating outside-type counts at that number, and Hermite principal minors give finite polynomial sign descriptions on exact rank cells. This does not claim decidability of general integer-polynomial positivity.
