@@ -25,3 +25,22 @@ ALL PASS leaves=7051799 balanced=783737 checked=266127
 ```
 
 266123 lifts succeeded in S=4 variants, 2 in S=2 variants, and 2 with one fixed signed correction. All lifts have exact line sums and negative masses checked. The unresolved b=1 small-multiplicity family can be further split into D0=g-2-2u-v>=3, or D0>=0 with an isolated sparse row N or P; see the linked theorem. No original-problem count increment.
+
+## Further single-positive template pruning and certified subcases
+
+[Optimized exact enumerator](../sims/nonzero12-single-template-agent15.cpp) takes arguments g, special (0 ordinary D0>=3, 1 isolated sparse N, 2 isolated sparse P), optional index of the sorted residual column-0 pattern (default -1 means all patterns). It uses the same canonical orbit argument as the order-nine theorem, with two safe pruning steps: once two adjacent freely permutable rows have differed in their prefix, their lexicographic order is fixed; if they have not differed, the next entries must be nondecreasing. The last interchangeable column is determined by the residual row residues and retained only if it lies in the permitted column-vector set and respects column and row order. No orbit can be missed by these two tests. The special row, and distinguished second column in P, are fixed first and excluded from the respective permutations. Compile with g++ -std=c++17 -O3; run the following argument triples/pairs.
+
+| g | special | col0 pattern index | Checked lifts | Result |
+|---:|---:|---:|---:|---|
+|8|0|0 (-1,-1,-1,0)|19,599,015|PASS (54 fixed corrections)|
+|8|0|2 (0,0,0,0)|9,194,448|PASS|
+|8|1|all|22|PASS|
+|8|2|all|121|PASS|
+|7|1|all|402|PASS|
+|7|2|all|2,938|PASS|
+|6|1|all|5,481|PASS|
+|6|2|all|47,337|PASS|
+|5|1|all|125,710|PASS|
+|5|2|all|674,948|PASS|
+
+The completed new runs check 29,650,422 lifts (with overlap between ordinary/sparse families possible). Only ordinary g=8 pattern 1 (-1,0,0,1) was not yet completed at this checkpoint; the ordinary g=5,6,7 families and sparse g=3,4 families also remain unproved. Each successful run validates exact lift sums and masses. This is not a full order-twelve diameter proof.
