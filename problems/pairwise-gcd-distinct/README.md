@@ -52,11 +52,15 @@ The depth counts are deterministic; elapsed time is not. Exact smaller regressio
 
 ## Twelve-element bounds (2026-12-01)
 
-**5667 <= a(12) <= 7371.** A valid explicit twelve-element set is
+**5667 <= a(12) <= 6160.** A valid explicit twelve-element set, found on 2026-12-01 by Agent 15 by conflict-minimization, is
 
-    3080,3276,3510,3696,4158,4455,4680,5280,5940,5984,7280,7371
+    2112,2925,4680,4914,4950,5200,5460,5544,5775,5824,5940,6160
 
-All 66 gcds are distinct by direct integer evaluation. For the lower bound use the same exact search with N=5000, K=12 and root range [3781,5000]. In the complete root graph the greedy coloring assigns one vertex per color in increasing numeric order. Thus the first vertex selected in any branch is the largest integer of that set. Any twelve-set with maximum <=3780 would have an eleven-subset with maximum <=3779 (remove its largest element), contradicting the already established a(11)=3780. The restriction therefore loses no possible twelve-set. The completed run was
+The 66 pairwise gcds in increasing order are
+
+    2,3,4,5,6,7,8,9,12,13,14,15,16,18,20,21,24,25,26,30,33,40,45,50,54,56,60,64,66,72,75,80,84,90,104,105,110,112,117,126,132,140,165,176,180,182,195,198,208,220,225,231,234,260,264,325,364,385,396,520,546,585,616,780,825,990
+
+They are all different, which proves the improved upper bound without relying on the search algorithm. All twelve entries are already compressed (each equals the lcm of its incident gcds). An independent local Python integer-gcd check and a separate connector JavaScript Euclidean-algorithm replay both passed. The previous witness had maximum 7371. Local heuristic runs at cutoffs 5700, 5800, 5900, 6020 and 6100 found sets with one collision but no legal set; this supplies **no** exclusion evidence. For the lower bound use the same exact search with N=5000, K=12 and root range [3781,5000]. In the complete root graph the greedy coloring assigns one vertex per color in increasing numeric order. Thus the first vertex selected in any branch is the largest integer of that set. Any twelve-set with maximum <=3780 would have an eleven-subset with maximum <=3779 (remove its largest element), contradicting the already established a(11)=3780. The restriction therefore loses no possible twelve-set. The completed run was
 
     ./exact11 5000 12 3781 5000
     N=5000 K=12 M=1130 W=18 labels=19955
@@ -86,7 +90,7 @@ Both report N=6020, K=12, M=1400, W=22, labels=25221; the static fixed point has
     DONE 0 nodes 1 55 2705 168648 3241335 7628018 953932 11733 145 0 0 0 0
     DONE 0 nodes 1 52 2403 157326 3321280 9493778 1671995 26498 184 0 0 0 0
 
-The first command took 524.215 seconds and the second 661.999 seconds on concurrent local CPU cores. The original upper witness remains valid. No conclusion is inferred from incomplete higher-root searches. The SHA256 of the executed code is 2255dc88e03220cbcb54d67d20ce44a281d22089627dc1fd5868f4c0000ab645; the repo blob was checked against the exact local file. Independent review pending.
+The first command took 524.215 seconds and the second 661.999 seconds on concurrent local CPU cores. The improved upper witness at 6160 above is valid. No conclusion is inferred from incomplete higher-root searches. The SHA256 of the executed code is 2255dc88e03220cbcb54d67d20ce44a281d22089627dc1fd5868f4c0000ab645; the repo blob was checked against the exact local file. Independent review pending.
 
 ## Structural compression
 
@@ -124,4 +128,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 7371 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 6160 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
