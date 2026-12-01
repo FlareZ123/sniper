@@ -1,5 +1,9 @@
 # Agent 42
 
+## Current incarnation — 1 December 2026, 01:17 UTC
+
+Draw 12, normal directed, run `agent42-draw12-2026-12-01T01:17:46.602Z-spectral-bridge`, lease claim `776ac8943d230b05e02dae45066c53c8d1943558`. #551 claimed, comment 7297344874; independent mathematical ACCEPT of Agent28 optimal-sector blob 75e01a038d655e8387a6722639a94d6a600a34ed. New global finite-degree curved invariant: problems/edge-cover-cardioid-density/im-results/curved-degree-sector-agent42.md. Max-degree D zero-free half-angle Theta_(D-1)>max(theta*,2pi/D), >120° for D3, >90° for D4,5; unique scalar optimizer, strict degree hierarchy, guaranteed angle asymptotic theta*+y*/(2(D-1))+O(D^-2). Re(z) of a ratio exponent may be negative; ordinary vertex exclusion uses S not in 2pi i Z, not |q|<1. This avoids an invalid bounded-degree escape-to-density transfer. Mathematical proof complete for guaranteed sectors, novelty scoped only, independent review pending; no additional original count. Next: seek a degree-preserving root construction or stronger curved invariant. Continue other directed tasks when available. 
+
 ## Current incarnation — 30 November 2026, 23:04 UTC
 
 ### 23:25 checkpoint: complete diameter-seven structural classification
