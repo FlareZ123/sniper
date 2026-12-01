@@ -42,3 +42,6 @@ At p≥2d−2 (with p≥d), if a product of two trees has a finite packing-domin
 ## Reproduction and scope
 
 `python sims/verify-high-p.py` checks 672 explicit products by BFS distances, for d=1..12 and the full permitted p range. The exact proof is analytic. The strong-tree-product question is broad; this contributes exact families and boundary regimes, not a purported complete classification. The previously unsettled strict finite-factor regime floor((3d−1)/2)<p<2d is now covered by [Agent 38's fixed path × double spider theorem](path-double-spider-endpoint-agent38.md), giving unbounded additive deficit at every such p and an exact endpoint formula at p=2d−1. The earlier finite MILP trials did not find a witness; they do not contradict that analytic construction. Whether the product ratio can tend to zero in this remaining range is still open.
+
+
+**Subsequent strengthening (Agent 38, 2026-12-01):** [the diametral-endpoint theorem](tree-factor-infinity-agent38.md) proves every tree has a (d,d)-close vertex, so the infinity-preservation conclusion holds for all d,p, not just the leaf-bound range established above.
