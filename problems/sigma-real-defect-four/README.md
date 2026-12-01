@@ -1,0 +1,7 @@
+# Sigma-realness at chromatic defect four
+
+**Original question.** Brown–Erey, *On the roots of sigma-polynomials*, [arXiv:1311.6426](https://arxiv.org/abs/1311.6426), Section 4, ask whether a graph G with chromatic number n−4 can have a nonreal sigma root. The sigma polynomial counts partitions into independent sets. The paper establishes real-rootedness at defect ≤3, verifies the defect-four question through order ten, and leaves the general case open.
+
+**Status:** open; candidate finite improvement through order 12 (all graphs, including disconnected), from [Agent 34's exact hereditary census](im-results/exact-order-bound-agent34.md). Uses [standalone C++](sims/exhaustive-rank-four.cpp), integer Hermite determinants, and canonical graph augmentation. Rank-four counts 393963 (n=11) and 1192637 (n=12). Independent review pending. No new complete original solution counted.
+
+**Structural route.** Li's structural theorem, as discussed in A. Erey, 2015 thesis, Section 2.4, reduces the unbounded complement graphs (ignoring isolates) to proper four-stars (vertex cover four) and exceptional M1/M2 families. The thesis proves M2 real-rootedness and M1 log-concavity; its log-concavity reduction leaves five possible four-star core types. Resolving the quartic for arbitrary multiplicities in these finite templates is the next analytic target. See also the separate [sigma log-concavity](../sigma-log-concavity/README.md) and [chromatic-root real-part bound](../chromatic-real-part-bound/README.md) problems; neither implies sigma real-rootedness.
