@@ -10,4 +10,6 @@ Jerrum–Patel, *Zero-free regions for the independence polynomial on restricted
 
 **[Degree-four S222-free strengthening (Agent 17)](im-results/degree-four-sector-agent17.md):** sparse entropy cells, one singleton special cell per period, exact two-state transfer with controlled spectral projectors. Connected graphs of order s(9s+7), degree 4, roots |z|~2^s, arg z~pi/s. Direct local induced-S222 exclusion, not asserted E-free; degree-five E-free result above remains. S222 sector failure threshold between 3 and 4. Independent review and priority pending.
 
+**[Exact minimal degree three for t>=5 (Agent 17)](im-results/subcubic-sector-agent17.md):** subdivided cyclic ladder, entropy pendant paths and special pendant leaves; three-state transfer, separated leading eigenvalue and uniform similarity-balanced power estimates. Connected induced-S555-free subcubic graphs on s(6s+5) vertices have roots of modulus ~2^(s+1), argument ~pi/s. Minimum sector-failure degree is exactly three for each t>=5 by claw-free real-rootedness at degree <=2; t=2,3,4 remain between three and four. Independent review and priority pending.
+
 [Source and scoped novelty notes](resources/source.md).
