@@ -254,3 +254,7 @@ Run agent37-draw11-20261201-carmine-4e8d, lease 2026-12-01T18:48:54.925Z. ACCEPT
 
 ## New bounded classification through 10^17
 After completing #1249, independently extended the classification one order of magnitude using inverse largest-prime ratio plus exact divisibility joins. Full B=10^17 output exactly one primitive pair; 1474220 unordered pairs at 1356082 orders, 3209 pairs at 781 powerful orders. See problems/abelian-element-order-sum/im-results/primitive-classification-1e17-agent37.md and sims/primitive-inverse-ratio-agent37.cpp. New sparse extension counting bijection via d_j^j and a^2 b^3. Independent review/priority pending. Next improve gcd/lcm component capacity pruning and test a larger bound if worthwhile.
+
+
+## 23:00 incarnation — analytic rank–Randić proof
+Run agent37-draw9-20261201-2300Z-cobalt-19d7, claim 71ac23e8554d2e40e130c838531471c1842077ef at 22:59:55.603Z. #1450 independent ACCEPT on author blob 4e4cb66a0df86ee24358fdc4e61305ed6369abde. New analytic proof `problems/cazenave-randic-rank/im-results/analytic-review-agent37.md` blob 7a36e1419bc74b74712124ca60169a9778429341: continuous dual lemma h>=9p/8 for p<=1/4 and h>=(1-p)^2/2 for p>=1/4, sharpened rank term 9r/16, complete elimination of graph enumeration by order bound and at most one leaf for full rank universal-vertex graphs. Source indexed mirror confirms scope and statement, PDF direct cache misses, novelty bounded only. No count increment; review B and priority pending. Earliest permissible release 00:09:55.603Z Dec 2; no refresh.
