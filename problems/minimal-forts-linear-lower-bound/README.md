@@ -1,0 +1,7 @@
+# Minimal forts: the Cameron–Li n/3 conjecture
+
+**Original question.** Cameron–Li, [arXiv:2512.12874](https://arxiv.org/abs/2512.12874), v3 Section 6, printed p.20 (v1 Conjecture 6.1): every finite simple graph of order n has at least n/3 inclusion-minimal nonempty forts. Trees proved by the authors; [Abiad–Ghasemi Nezhad](https://arxiv.org/abs/2609.11754) extend to block graphs (abstract checked; full text inaccessible). The general question appears open in scoped search. Earlier v1 Conjecture 6.3 asks equality implies Z=n/3.
+
+**Current partial result.** [Twin-module deletion and exact pair-fort equality theorem](im-results/pendant-twin-reduction-agent36.md): for independent false-twin class C of size s>=2 whose common neighborhood is a twin class D of size t>=1, deleting C union D reduces order by s+t while losing at least binom(s,2)+binom(t,2) minimal forts. All graphs whose minimal forts have order <=2 satisfy n/3. In this class exact equality n=3k occurs precisely for k independent twin pairs and k centers, matched diagonal pair-center incidences, arbitrary center edges and acyclic cross-incidence digraph. These have Z=k. [Direct checker](im-results/pair-fort-check-agent36.py) confirms atlas and 4,165 constructive cases. Independent review/priority pending; no verified-count increment.
+
+**Remaining obligation.** Handle graphs with minimal forts of size >=3 after all reducible pendant-twin modules are removed. General equality conjecture also unresolved. 
