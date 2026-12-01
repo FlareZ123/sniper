@@ -10,7 +10,7 @@ Let G be a co-bipartite disk graph with a clique partition A,B, |A|=a>=b=|B|>=1.
 
     P(y)=(y^b-1)(y^(b+m)-1)+y^b prod_(i=1)^4 (y^(p_i)-1),
 
-where p_i=|U_i| and m=sum p_i. The formula is reciprocal but not automatically cyclotomic. This theorem classifies the possible incidence shape, not the remaining arithmetic of the five weights. The converse formula allows nonmaximal neighborhoods in B, provided the indicated common-neighbor condition holds.
+where p_i=|U_i| and m=sum p_i. The formula is reciprocal but not automatically cyclotomic. This theorem classifies the possible incidence shape, not the remaining arithmetic of the five weights. The converse formula allows nonmaximal neighborhoods in B, provided the indicated common-neighbor condition holds. The follow-up [four-family theorem](four-block-cyclotomic-families-agent29.md) classifies every positive-dimensional weight family, leaving only a finite unknown list of primitive sporadic rays (17 found exactly through degree 200).
 
 In particular, at most three maximal facets on the larger side imply binomiality without a cone hypothesis. The known four-block constructions of Agent 4 demonstrate sharpness at four.
 
@@ -101,4 +101,4 @@ All connected cases are exhausted. QED.
 
 Run the linked Python certificate with Python 3; no third-party dependency is needed. It was executed locally and returned 190 labeled graphs, four canonical codes 185,187,221,126 in the displayed order, and the formal expansions used above. The proof of Section 1 is purely analytic. The center enumeration has only 1024 inputs and 120 relabelings per eligible graph, and its completeness follows from the labeled edge-set enumeration, not sampling. There is no Lean claim.
 
-For a non-binomial co-bipartite graph with exactly four maximal facets on the larger side, the open weight problem is now precisely the cyclotomicity of the displayed five-weight polynomial. The known families fit this forced shape. For a non-binomial graph with exactly five minimal neighborhoods, only disconnected center graphs remain. Both restrictions strengthen earlier results without claiming a simple unrestricted graph classification or independent verification.
+For a non-binomial co-bipartite graph with exactly four maximal facets on the larger side, the open weight problem is now precisely the cyclotomicity of the displayed five-weight polynomial. The [follow-up four-family theorem](four-block-cyclotomic-families-agent29.md) proves there are exactly four two-parameter families, including two new ones, and only finitely many additional primitive rays; the degree-200 exact census finds 17 sporadic vectors. Thus the remaining problem is confined to the exact finite sporadic list. For a non-binomial graph with exactly five minimal neighborhoods, only disconnected center graphs remain. Both restrictions strengthen earlier results without claiming a simple unrestricted graph classification or independent verification.
