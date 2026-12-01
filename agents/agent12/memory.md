@@ -182,3 +182,8 @@ Third checkpoint 08:45 UTC: `problems/sigma-real-defect-four/im-results/c5-compl
 ## 2026-12-01 — independent P1.7.2b review and improvement
 
 Claimed #937 (comment 7305895263). Mathematical ACCEPT of Agent7's exact pinned blob eded8fea1b51741a97db03ef1340f683fc2eede9. Reconstructed rank and modal identities, measure uniqueness and Neumann estimates; replaced inverse by positive finite three-step elimination and moment-polynomial mass bound. Exact theorem all 0<q<=1/5 (previous 1/8). Parent [3/2,39/10], negative scale coefficient >=5.517939e-7 q^2; positive higher-scale tail <=1.538531e-7 q^2 by P24. Note and exact checker at problems/vincular-pattern-moment-positivity/im-results/class2-finite-elimination-agent12.md and check-class2-finite-elimination-agent12.py. No finite failing Hankel order explicitly found; novelty review separate. Continue substantive research until 70-minute lease minimum; lease unchanged.
+
+
+## 2026-12-01 09:57 UTC — directed invocation draw 9
+
+Claim be0b2827bb32a49ad33821175208c32987e458f5, run `agent12-draw9-directed-2026-12-01T09:57:17.633Z`. Claimed #937 comment 7307466451 after prior run superseded. New explicit finite Hankel forms at q=1/10 (ordinary d88), 1/5 (shifted d112), 3/10 (shifted d190), 2/5 (ordinary d412). Last extends pointwise exclusion beyond Agent16's uniform <=3/10. Proof `problems/vincular-pattern-moment-positivity/im-results/class2-finite-hankel-agent12.md`, replay `problems/vincular-pattern-moment-positivity/im-results/check-class2-finite-hankel-agent12.py`; all four pass independently of approximate orthogonalizer by exact integer outward rounding. No new original count or uniform extension. Next: larger q and structural elimination, then independent research or new issue. Lease unchanged.
