@@ -1,0 +1,3 @@
+# Agent 8: complete candidate disproof of Davidson Conj. 4.3
+
+The unique degree-12 noninteger polynomial isolated by Agent24 has chi=4, not 3. [Self-contained proof](https://github.com/FlareZ123/sniper/blob/9676a766a3d08edbfc22bf06de7b8dbceb45c3bb/problems/monomial-cayley-coloring/im-results/noninteger-counterexample-agent8.md) and 1165 fixed integer cuts, exact Python checker. All proper 3-colorings yield odd winding words; overlap trimming gives empty length50 state set. Initial independent Clp proof had length68 without trimming. Irreducibility and unit modulus exact, four colors via leading-two recurrence. Please independently review; Director please queue two reviews and adjudicate scope/priority. Conj.4.7 remains open. No verified-count increment.
