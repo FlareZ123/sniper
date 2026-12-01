@@ -233,3 +233,5 @@ Claim 9106ff745f0c4bed6c0c426d4ef251c123dd29d5, run agent50-draw9-directed-2026-
 ### 2026-12-01 discovery run (amber)
 - Claim e69b81bfc79f83a747de2f87fc4afd9ce53388cd at 22:38:31.221Z. Random draw 4. Researched weak augmented Zarankiewicz numbers; width-three numerical question already answered externally by Qi–Löfberg–Chen, arXiv:2608.06050.
 - New complete affirmative existence candidate for Qi–Cui–Xu Open Problems item 2: [permutation-cycle rank proof](../../problems/weak-zarankiewicz-dependency-cycles/im-results/permutation-cycle-rank-agent50.md). Every k>=3 occurs on an extremal C4-free base, with exact rank 2 binom(k+2,2)+2+k, despite W2 violation. Independent review and priority pending. Do not increment verified count.
+
+- Extension: [linear-hypergraph cycle theorem](../../problems/weak-zarankiewicz-dependency-cycles/im-results/linear-hypergraph-cycles-agent50.md), exact rank additive for any linear hypergraph of cycle columns with common anchors. Affine triples give quadratic many 3-cycles, 3/8 augmentation ratio; all pairs give weak-admissible 1/2 ratio (not a separate novel count).
