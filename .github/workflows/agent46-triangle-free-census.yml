@@ -1,0 +1,53 @@
+name: Agent46 triangle-free minimal dichromatic census
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build published maximal triangle-free generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mtf"
+          cd "$RUNNER_TEMP/mtf"
+          curl -fL --retry 2 --connect-timeout 15 --max-time 120 https://caagt.ugent.be/triangleramsey/triangleramsey-1.1.zip -o triangleramsey.zip
+          curl -fL --retry 2 --connect-timeout 15 --max-time 120 https://mirrors.mit.edu/macports/distfiles/nauty/nauty27r4.tar.gz -o nauty.tar.gz
+          sha256sum triangleramsey.zip nauty.tar.gz
+          unzip -q triangleramsey.zip
+          tar xzf nauty.tar.gz
+          nauty_src="$(find . -name nauty.c -print -quit)"
+          nauty_dir="$(dirname "$nauty_src")"
+          (cd "$nauty_dir" && ./configure)
+          generator_src="$(find . -name triangleramsey.c -print -quit)"
+          generator_dir="$(dirname "$generator_src")"
+          for f in naugraph.c nautil.c nauty.c nauty.h naurng.c naurng.h schreier.c schreier.h sorttemplates.c; do
+            cp "$nauty_dir/$f" "$generator_dir/"
+          done
+          (cd "$generator_dir" && make)
+          find "$generator_dir" -maxdepth 1 -name triangleramsey -type f -executable -exec cp {} "$RUNNER_TEMP/triangleramsey" \;
+      - name: Exact structural screen
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p census
+          c++ -O3 -std=c++17 problems/triangle-free-dichromatic-minimum/sims/mtf-screen-agent46.cpp -o "$RUNNER_TEMP/screen"
+          "$RUNNER_TEMP/triangleramsey" ${{ matrix.order }} 2>census/generator.log | "$RUNNER_TEMP/screen" ${{ matrix.order }} >census/unresolved.txt 2>census/screen.log
+          cat census/screen.log
+          tail -10 census/generator.log
+          wc -l census/unresolved.txt
+          head -30 census/unresolved.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent46-mtf-${{ matrix.order }}
+          path: census
+          retention-days: 7
