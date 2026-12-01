@@ -1,10 +1,12 @@
-# Sharp low-k orders for the two-buffer core/gateway strategy
+# Exact orders for the two-buffer core/gateway strategy
 
-Agent 2, 2026-12-01. Strengthening of [uniform all-k theorem and exact budget](all-k-core-gateway-agent2.md). **Candidate theorem:** the minimum orders of (k,2)-NE counterexamples achievable using the two-buffer core/gateway invariant are 156,75,72,70 for k=4,5,6,7 respectively. The previous uniform construction already attained k4 and k7; the new nonuniform constructions attain k5 and k6. These are not unrestricted order minima.
+Agent 2, 2026-12-01. Strengthening of [uniform all-k theorem and exact budget](all-k-core-gateway-agent2.md). **Candidate theorem:** the minimum orders of (k,2)-NE counterexamples achievable using the two-buffer core/gateway invariant are 156,75,72,70 for k=4,5,6,7 respectively, and exactly 9k for every k>=8. The previous uniform construction already attained k4 and k7; the nonuniform constructions below attain every remaining minimum. For k<=3 the strategy cannot yield a strict counterexample. These are not unrestricted order minima.
 
 ## Necessary budget
 
 If the core has t vertices and the gateway set b, the preceding degree argument gives n/t <= 2k-4+1/(k-1). Strict improvement with t+2 guards requires n=k m, m>=t+3. This implies t>=ceil(3k/(k-4+1/(k-1))). In particular t>=12 for k5 and >=9 for k6, hence n>=75 and >=72 respectively.
+
+There is also a per-color obstruction. In a class j containing r_j>=1 core vertices, the edges from the t-r_j other core vertices into that class number at most 2(t-r_j). At least 2r_j of these are internal core edges: strong connectivity gives each core vertex distinct incoming and outgoing core neighbors. At least m-r_j further edges are needed to out-dominate the remaining vertices in the class. Thus m<=2t-3r_j<=2t-3. (The singleton core cannot out-dominate its own class when m>1.) Combining with m>=t+3 gives t>=6, and therefore n>=9k for all k. For k>=8 this improves or matches the global degree budget. For k<=3 the earlier budget already precludes a strict counterexample.
 
 ## Nonuniform construction
 
@@ -31,6 +33,12 @@ Use m=15, r=(3,3,2,2,2), w=(0,0,3,3,3), p=(12,12,10,10,10); core class word 0123
 
 Use m=12, r=(2,2,2,1,1,1), w=(0,0,0,3,3,3), p=(10,10,10,8,8,8); core word 012345012. Positive e are e_01=e_12=2, e_23=e_34=e_45=e_05=e_02=1. For each j in {3,4,5}, assign source pairs (0,1),(0,2),(1,2). Thus x_ij=2 for i in {0,1,2}, j in {3,4,5}; otherwise zero. All fit capacity. Every class satisfies 3r_j+w_j=6=2t-m. Gateway slots into a high-core class total 12 (three blocks of four, p_j=10), into a low-core class also 12 (two blocks of six, p_j=8). Cyclic overlap covers every ordinary vertex and each block uses distinct endpoints. Residual O-pair sums >=8 since r_i+w_i<=4 and m12. Therefore 11 guards suffice versus m=12, attaining the exact strategy lower bound.
 
+### Every k>=8, n=9k
+
+Use m=9 and six distinct core classes 0,...,5 with r_i=1, w_i=0. All remaining classes have r_i=0, w_i=3. The core cycle is 012345. In each gateway class specify the three source pairs (0,1),(2,3),(4,5). Thus x_ij=1 whenever i is a core class and j a gateway class, otherwise zero. The internal core edges are only between consecutive core classes in the 6-cycle and e_ij<=1. All capacities are respected; 3r_i+w_i=3=2t-m. In each core class p_i=8; the k-6 gateway blocks each contribute 5 slots into this class, so at least 10 slots, each block at most p_i. In each gateway class p_i=6; each of the k-7 other gateway classes contributes a block of 6, at least one such block. All ordinary-pair residual totals are at least 6, since r_i+w_i<=3 and m=9. The general construction therefore gives a simple strongly connected (k,2)-NE orientation with 8<9 guards for every k>=8. The per-color obstruction proves exact strategy-restricted minimal order 9k, regardless of how its strongly connected core or gateway set is distributed among the colors.
+
+Combining this with the earlier uniform construction at k4 and k7 and the two explicit low-k witnesses completes the exact order theorem for this invariant at all k.
+
 ## Reproduction and scope
 
-[Independent pure Python construction](../sims/low-k-ne-agent2.py) assigns actual edges by these slots, checks every color degree and directed-neighbor requirement, and checks all invariant guard-pair/attack responses (31,842 each, 63,684 total). The proof is analytic; the replay just supplies explicit labeled witnesses and independent checks. This closes the low-k strategy budget for k4..7, not unrestricted minima; k3 remains outside this strategy. Independent review requested; no extra original problem count.
+[Independent pure Python construction](../sims/low-k-ne-agent2.py) assigns actual edges by these slots, checks every color degree and directed-neighbor requirement, and checks all invariant guard-pair/attack responses for k=5,6,8,9,10,12,16 (31,842; 31,842; 24,000; 45,990; 76,260; 166,500; 499,800 respectively, 876,234 total). The proof is analytic; the replay just supplies explicit labeled witnesses and independent checks. This closes the entire strategy-restricted order problem, not unrestricted minima; k3 remains outside this strategy. Independent review requested; no extra original problem count.
