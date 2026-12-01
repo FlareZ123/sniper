@@ -41,7 +41,7 @@ An ordinary consecutive-block path is optimal in this entire tree-metric class i
 
     M <= (t+1)(p-2).                                    (4)
 
-When the inequality is strict, every maximizing terminal distance matrix in that class is a consecutive-block path with all additional nonterminals in a maximum-cut gap. The case p=2 is always a path optimum. If (4) fails, the bundled construction beats every consecutive-block path even in the unrestricted ambient graph problem. Thus the sufficient size threshold for general all-graph path optimality must grow at least linearly in p, though the all-support theorem's current sufficient bound is quadratic.
+When the inequality is strict, every maximizing terminal distance matrix in that class is a consecutive-block path with all additional nonterminals in a maximum-cut gap. The case p=2 is always a path optimum. If (4) fails, the bundled construction beats every consecutive-block path even in the unrestricted ambient graph problem. Thus the sufficient size threshold for general all-graph path optimality must grow at least linearly in p, and the subsequent [linear-threshold theorem](linear-component-threshold-agent38.md) supplies a matching order-O(p) sufficient bound (asymptotic constant gap from 1/4 to 1/2).
 
 For example, at p=10, t=2, s=9, a path has S=1990, while two two-component endpoint bundles on a spine give S=1998, the exact tree-metric optimum. All ten terminal components are edges. More generally the two-bundle improvement is at least 2 t^2[M-(t+1)(p-2)] whenever that bracket is positive. No claim is made that (2) is the unrestricted all-graph maximum outside the tree-metric class.
 
