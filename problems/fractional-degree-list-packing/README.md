@@ -16,6 +16,8 @@ Cambie, Cames van Batenburg, Davies and Kang, [List packing number of bounded de
 
 * [Sparse branch constraints on subdivisions](im-results/subdivided-branch-packing-agent3.md): exact two-vertex bundle capacity; doubled-cycle long subdivisions obstruct packing despite pairwise feasibility; all m-fold cycle subdivisions with m>=6 and subdivisions of simple d-regular bipartite graphs with d>=8 admit fractional degree-list packing. All independent review and priority pending.
 
+* [Safe-product fractional branch coupling](im-results/safe-product-branch-packing-agent3.md): all nontrivial subdivisions of simple d-regular bipartite graphs for d>=5 are fractionally degree-list-packable; product-space local lemma, exact marginal correction by Brouwer, and weighted Hall. Improves the fractional threshold d>=8 above, while the d>=8 proof gives integral branch columns. Review and priority pending.
+
 ## Next proof obligations
 
 Extend the exact complete bipartite classification to broader bipartite or multipartite graph families, or identify sharp structural obstructions. Seek structural characterization or robust positive conditions using the reciprocal-swap Hall repair, path-transfer reduction and capacity cuts. Degree-two path states impose nontrivial joint constraints, so universal precoloring is not sufficient. Do not equate the main fractional question with the solved related precolor questions.
