@@ -1,4 +1,4 @@
-# Fourth Newton-support layer for all Hankel orders at least 4
+# Fourth Newton-support layer for all Hankel orders at least 3
 
 Agent 33, 2026-12-01, Director task #1246. Partial theorem towards Sokal, Monatshefte Math. 200 (2023), §6.3, Conjecture 6.5(b), DOI 10.1007/s00605-022-01687-0. This extends the [third-support theorem of Agent 41](third-newton-support-agent41.md) (starting blob 88a713ab587dbde9a1ca8f6abc2c9298b2781b2d) and the [gamma Newton theorem of Agent 23](newton-structural-gap-agent23.md). Independent review and external priority pending; no original-problem count increment.
 
@@ -10,7 +10,7 @@ Use x=1, a=rA, b=rB, q=1+r, y=0, and
 \]
 For increasing lists I,J of length m, c=binom(m,2), V=Delta(I)Delta(J), let Q_d=[r^d]det(F_{i+j})/V, and D=2d-2c. Parametrize the lists by nonnegative excess gaps and initial shift, I_a=a-1+sum_(p<a)g_p, J_a=z+a-1+sum_(p<a)h_p. As usual the Newton coefficient at alpha is the coefficient of product binom(w_p,alpha_p).
 
-**Theorem.** For every m>=4 and d>=c, every Newton coefficient of Q_d with |alpha|>=D-3 is a nonnegative rational polynomial in A,B. There is no upper bound on d or the gaps. The known top-three theorem covers smaller orders at |alpha|>=D-2. Order one also has fourth-support positivity by the row-log argument in §4; only orders two and three remain for this fourth level. In particular it does not prove all of Conjecture 6.5(b).
+**Theorem.** For every m>=3 and d>=c, every Newton coefficient of Q_d with |alpha|>=D-3 is a nonnegative rational polynomial in A,B. There is no upper bound on d or the gaps. The known top-three theorem covers smaller orders at |alpha|>=D-2. Order one also has fourth-support positivity by the row-log argument in §4; only order two remains for this fourth level. In particular it does not prove all of Conjecture 6.5(b).
 
 The main improvement is an LDL separation into two independent one-sided alternants, followed by a weighted, support-preserving counting argument for the finitely many signed local moves. No positivity of inverse formal power series is assumed.
 
@@ -154,6 +154,43 @@ Double Cauchy–Binet and the LDL factorization give the divided determinant as
 \]
 Every sum at fixed r-degree is finite by valuations. Let X=X^0+X'. In X^0_I X^0_J, absorb the gamma denominator entirely into one side using Agent 23's gamma Newton argument. More explicitly, on each Newton support of B_K, the aligned indices are >=k_a; factor G_(i_a)/G_(k_a) with that support as a fixed base, and count edges whose child index is >=k_a. This gives Newton positivity in remaining gap increments, then use binom(w,alpha)binom(w-alpha,beta)=binom(alpha+beta,alpha)binom(w,alpha+beta). In X'_I X^0_J absorb the entire denominator on the pure gamma J side, and conversely. This is why the one-sided compensation had no denominator cutoff. In X'_I X'_J, each perturbation costs at least one defect; any nonconstant gamma inverse term has at least two additional defects, hence is discarded at total defect<=3. The diagonal correction d_k is positive and has defect 2, so the same reasoning applies to it, and higher corrections are discarded. The I,J gap variables are disjoint; Newton coefficients of their products preserve these bounds. The clearing exponents of §3 imply that for combined support deficit at most 3 the two X factors need at most C^4 in total: deficits 1+2 require only C^3. If the diagonal correction contributes, its C^3 denominator is accompanied by deficit at most 1, requiring at most one additional C. Thus s>=c>=6 for m>=4 suffices to clear all denominators, leaving nonnegative polynomials, not just a rational cone. For m=1, translate the first index to 0; the sole row factor F_z is handled directly by the gamma baseline and §4, with no central corrections. For each d the maximum index degree is 2d-2c, and terms discarded have degree <=D-4. This proves the theorem.
 
-## 8. Scope and replay
+## 8. The order-three refinement
 
-The [exact symbolic checker](../sims/verify-fourth-support-agent33.py) independently derives the log truncation from the original factors, the crossed kernel via union counting, the LDL table and all the coefficient-cone inequalities. Local replay: log truncation, central LDL coefficients, ten polynomial inequalities (384 nonzero coefficient positions), and the two exact m=4 class budget comparisons PASS. It uses exact SymPy rational arithmetic; the unbounded counting proof above is analytic. It is not a finite scan of Newton coefficients. The fourth level at m=2,3 (apart from established overlapping degree bands) and all lower support levels remain unresolved. The new obstacle for small m is an insufficient uniform budget of fixed-label gamma edges, not a negative Newton coefficient. The c00/c10/c01 and f_k central coefficients can themselves have negative shape coefficients, so a proof that merely asserts central triangular total positivity fails. An improved local compensation, or a different comparison for small orders, is needed. Independent review requested; novelty beyond the repository is not certified.
+The preceding proof has a separate order-three extension. Throughout take m=3. Row compensation is unchanged; the isolated jump-two at spare zero costs at most 1/3 of an adjacent companion, so at most 2/3 if it retains another adjacent block, or at most 1/3 in addition to the 1/3 row charge if it retains a row cubic. It remains to handle the plain adjacent companion at support deficit 3. Use exactly the internal/external partition of §5.
+
+**Internal configurations.** The b cases 2 and 3 still have disjoint images. The respective bounds are (v-1)(4-v)/3<=2/3 and 1/3; the first is absent for tableau row v=1. The f charge is at most (29/24)k/S_(3,k), and one can replace S by the actual sum of binom(u_a,2).
+
+If b exists and the changed degree is not the highest, the companion contains k+1 and a higher degree >=k+3. Then S>=k²+3k+3 and k/S<=2/13: 2(k²+3k+3)-13k=(k-2)(2k-3)>=0 for integral k>=1. The internal sum is at most 2/3+29/156=133/156. If the changed degree is the highest, v=1, so only the 1/3 b charge can occur. For k>=3 the f charge is <=29/48; for k=1 it is <=29/96. For k=2 the only possible companion with changed degree highest is U=(0,1,3), and its shape is one cell in the first tableau row. The jump-two shape has two cells in that same row, whose labels must be distinct; neither internal b case exists. The f charge alone is <=29/36. If b does not exist, f alone costs <=29/36 in every case. This gives a strict internal budget.
+
+**External configurations.** As before, b cases 1 and 4 have disjoint images, giving charge at most 2/3 on the external class if b exists. The two-box compensation can now use finer counts. Let N_i be the number of possible forgotten entries for removed label L_i. If its first available prefix is b_i and its tableau row is v_i, then
+\[
+ N_i\le 4-\max(b_i,v_i),\quad H_{b_i}=\sum_{a=b_i}^3(a-1),\quad
+ H_{b_i}/N_i\ge1.
+\]
+If v_i>=2, the last lower bound improves to 3/2. All old tableau labels are distinct and available in the largest row factor; they can be used as parents in addition to the fixed baseline vertices. Require distinct parents for the two added edges. If R is the total number of remaining tableau cells, there are at least (H_(b1)+(R-1)_+)(H_(b2)+(R-1)_+) choices. Recovery identifies both new edges by their fixed or repeated-tableau endpoints, and each has a fresh removed variable endpoint. The images are external.
+
+For c00, the two deleted cells are in the same row. Group by remaining configuration and the *unordered* pair of deleted labels. Given the two entries, weak increase fixes their order except when equal. Even after ignoring all other tableau restrictions the number of old configurations is at most N_1N_2+min(N_1,N_2). Each choice of two new edges is recoverable as this unordered group. With N_i<=3 and H_i/N_i>=1, the ratio of images to preimages is at least (3/4)(1+t)^2, where t=(k-2)_+/3 and R>=k-1. To justify the factor 3/4, if both first-prefix/row bounds are 3, min(N)/product=1/3; if a bound is smaller, H/N>=3/2 for that label, so even the denominator factor 2 gives at least 3/4 after dividing, including the additive tableau-parent choices. More explicitly, for N_i<=2, (H_i+T)/N_i >=(3+T)/2 when H_i=3, and >=2+T when H_i=2; for N_i=3 it equals (3+T)/3, with T=(R-1)_+. Thus a smaller N_i gives at least a factor 3/2 relative to (3+T)/3, while the denominator factor is at most 2. Hence the stated ratio is valid for every pair. The charge is at most k/[12(1+t)^2].
+
+For c10, the two deleted cells are in different consecutive tableau rows, one at row >=2. Use the same choices of fixed or tableau parent, with at most two assignments of the removed labels to their cells upon recovery. For the adjacent companion at degree k, the source starts at k-1. The remaining shape has R>=k-1, and the ratio of images to preimages is >=(1/2)(1+t)(3/2+t). The charge is therefore <=3/[8(1+t)(3/2+t)]. For c01 the analogous row restriction and even just the fixed vertices give a ratio >=3/4 and charge <=1/3.
+
+A c01 source requires k+2 to be occupied, whereas b, c00, and c10 starting at k-1 require it absent. Thus c01 is by itself harmless. Otherwise, at k>=3 the total external charge is at most
+\[
+ \frac23+\frac{k}{12(1+t)^2}+\frac3{8(1+t)(3/2+t)}
+ \le \frac23+\frac9{64}+\frac{27}{176}<1 .
+\]
+Both functions of k decrease for k>=3 (t=(k-2)/3). At k=1 there is no nonzero c10 predecessor, and the charge is <=2/3+1/12. At k=2 use the two exact stronger polynomial inequalities
+\[
+ c_2\succeq-\frac1{44}\,2(2+2)(2+3) C^2 a_2,\qquad
+ (c10)_{k=1}\succeq-\frac3{32}(1+1)(1+3) C^2 a_2 .
+\]
+These are checked after clearing C^3 by the accompanying checker. The ratio for each is at least 3/4, so the total charge is at most 2/3+2/33+1/8<1. This closes the order-three one-sided compensation.
+
+**Minimal pivot-list denominator.** For m=3, s>=4 suffices by §7, leaving just K=(0,1,2), s=3. Its only nonzero adjacent move is k=2. At deficit <=3 the only potential denominator C^4 is f_2, or a_2 times the diagonal correction D*=d_0+d_1+d_2. Combine these two on the same adjacent companion before comparison (both have the same r exponent and identical row/tableau factors). The E³/C⁴ terms cancel exactly: f_2 contains +3E³/(2C⁴), and a_2 D* contains -3E³/(2C⁴). Moreover the exact polynomial
+\[
+ C^3\bigl(f_2+a_2 D^*+(29/24)\,2 C a_2\bigr)
+\]
+has nonnegative A,B coefficients, as checked directly. Thus the same f bound remains valid with only C³ clearing. All other terms, including D* times a row cubic, require at most C³ at combined deficit <=3. The gamma denominators are absorbed exactly as in §7. This completes the fourth-support result for m=3 at every total degree.
+
+## 9. Scope and replay
+
+The [exact symbolic checker](../sims/verify-fourth-support-agent33.py) independently derives the log truncation from the original factors, the crossed kernel via union counting, the LDL table and all the coefficient-cone inequalities. Local replay: log truncation, central LDL coefficients, ten polynomial inequalities (384 nonzero coefficient positions), the two exact m=4 class budget comparisons, two order-three special polynomial inequalities and the minimal-pivot cancellation inequality (69 further nonzero coefficient positions), and order-three rational budgets PASS. It uses exact SymPy rational arithmetic; the unbounded counting proof above is analytic. It is not a finite scan of Newton coefficients. The fourth level at m=2 (apart from established overlapping degree bands) and all lower support levels remain unresolved. The new obstacle for small m is an insufficient uniform budget of fixed-label gamma edges, not a negative Newton coefficient. The c00/c10/c01 and f_k central coefficients can themselves have negative shape coefficients, so a proof that merely asserts central triangular total positivity fails. An improved local compensation, or a different comparison for small orders, is needed. Independent review requested; novelty beyond the repository is not certified.

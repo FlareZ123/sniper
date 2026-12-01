@@ -89,3 +89,22 @@ for name,v in checks.items():
 assert S.Rational(29,56)+S.Rational(1,3)==S.Rational(143,168)<1
 assert S.Rational(4,9)+max(S.Rational(1,6),S.Rational(2,9))+S.Rational(1,6)==S.Rational(5,6)<1
 print('m=4 class budgets 143/168, 5/6: PASS')
+
+# Order-three special coefficients and minimal pivot list K=(0,1,2).
+special={
+ 'c00 k=2':(c+S.Rational(1,44)*k*(k+2)*(k+3)*C*C*a)*48*C**3/(k*(k+1)*(k+2)*(k+3)),
+ 'c10 k=1':(c10+S.Rational(3,32)*(k+1)*(k+3)*C*C*a1)*48*C**3/((k+1)*(k+2)*(k+3)),
+ 'minimal pivot combined f':(f+(d.subs(k,1)+d.subs(k,2))*a+S.Rational(29,24)*k*C*a)*C**3,
+}
+for name,form in special.items():
+    kk=1 if name=='c10 k=1' else 2
+    pol=S.Poly(S.cancel(form).subs(k,kk).cancel().subs(shape).expand(),A,B)
+    assert all(x>=0 for x in pol.coeffs()),(name,pol)
+    print(name,len(pol.terms()),'PASS')
+assert S.Rational(2,3)+S.Rational(29,156)<1
+assert S.Rational(1,3)+S.Rational(29,48)<1
+assert S.Rational(29,36)<1
+assert S.Rational(2,3)+S.Rational(9,64)+S.Rational(27,176)<1
+assert S.Rational(2,3)+S.Rational(2,33)+S.Rational(1,8)<1
+assert S.Rational(2,3)+S.Rational(1,12)<1
+print('m=3 budgets and minimum-pivot C^3 clearing: PASS')
