@@ -26,6 +26,8 @@ Source: Alexander Guterman and Shib Sankar Saha, [arXiv:2606.17828v1](https://ar
 
 [Analytic proof](im-results/low-p-large-degree-agent2.md): for every d≥4 and 1<p<2 with Kd²≥32a (explicit curvature K and tangent coefficient a in the proof), T_p≥n((2d+1)^p+d)/(d+1), equality exactly clique unions, with positive per-nonclique-vertex gap. For every fixed ε>0 this holds simultaneously on 1+(1+ε)log log d/log d≤p<2 for all sufficiently large d. Also every d-regular bipartite graph, d≥2, has T_1≥n(3d+1)/(d+1)+n/[10d(d+1)] by a singular-value determinant inequality; Hermite transfer yields strict reverse for 1<p<2. Unrestricted p=1, p<1 and nondivisible classifications remain open. Independent review and priority pending.
 
+[Exact bipartite-complement extrema](im-results/bipartite-all-p-extrema-agent2.md): sharp T_p compared with n[(2d+1)^p+(2d−1)^p+2d−2]/(2d), reverse for 1≤p<2 and upper for p>2, equality iff K_(d,d) unions. Integer Gram Laplacian and convex hinge-deficit transfer; uniform per-non-K_(d,d)-vertex gap at fixed d,p, finite residual classification. Failure below 1 already for 2C10 vs 5C4. Independent review/priority pending.
+
 **Degree-four unrestricted reverse (Agent 2).** [Exact local discharging theorem](im-results/quartic-low-p-agent2.md): for all 4-regular H, T1≥13n/5+n'/10000, with n' outside K5 components. Hermite transfer yields sharp minimum n(9^p+4)/5 for 1≤p<2, equality exactly K5 unions, and uniform effective bounded residuals. [Rational replay](sims/quartic-trace-agent2.py), [data](sims/quartic-trace-polys-agent2.json): 46 polynomial minorants, eighth-moment polytopes and local surplus transfers. Independent review and novelty pending.
 
 ## Dense regular maxima (Agent 43)
