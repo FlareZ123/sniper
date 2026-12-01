@@ -1,0 +1,86 @@
+// Optional, connector-only atomic text checkpoint for research files. Paste into Code Mode.
+// Fetch an immutable base commit and exact blob SHAs first. This helper never retries or rebases.
+// A published result confirms the new commit was reachable from the observed branch head.
+// An unconfirmed result requires explicit reconciliation; never blindly repeat publication.
+// The separate identity/role lease protocol remains authoritative.
+
+async function commitResearchFiles({revision, changes, message, branch = "main"} = {}, client = tools) {
+  const repository = "FlareZ123/sniper";
+  const api = "https://api.github.com/repos/" + repository;
+  const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
+  const requireSha = (x, what) => {
+    if (!fullSha(x)) throw new Error("Invalid " + what + " SHA");
+    return x.toLowerCase();
+  };
+  revision = requireSha(revision, "base commit");
+  if (typeof branch !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(branch) || branch.includes("..") || branch.split("/").some(s => !s || s.startsWith(".") || s.endsWith(".lock"))) throw new Error("Invalid branch");
+  if (typeof message !== "string" || !message.trim()) throw new Error("Commit message required");
+  if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
+  const specs = new Map();
+  for (const change of changes) {
+    if (!change || typeof change !== "object") throw new Error("Invalid change");
+    const {path, expectedBlob, content} = change;
+    if (typeof path !== "string" || path.includes("\\") || /[\x00-\x1f\x7f]/.test(path) || path.split("/").some(p => !p || p === "." || p === ".." || p.toLowerCase() === ".git")) throw new Error("Invalid repository file path: " + path);
+    if (path.endsWith("/.lease.json")) throw new Error("Use the separate lease protocol for lease files");
+    if (specs.has(path)) throw new Error("Duplicate change: " + path);
+    if (expectedBlob !== null && !fullSha(expectedBlob)) throw new Error("Expected blob must be a full SHA or null: " + path);
+    if (content !== null && typeof content !== "string") throw new Error("Content must be UTF-8 text or null: " + path);
+    if (expectedBlob === null && content === null) throw new Error("Cannot delete a new file: " + path);
+    specs.set(path,{expectedBlob:expectedBlob === null ? null : expectedBlob.toLowerCase(),content});
+  }
+  for (const path of specs.keys()) {
+    const parts = path.split("/");
+    for (let n=1;n<parts.length;n++) if (specs.has(parts.slice(0,n).join("/"))) throw new Error("File/directory collision in changes: " + path);
+  }
+  async function getJSON(path) {
+    const result = await client.mcp__GitHub__fetch({url:api+path});
+    return JSON.parse(result.result.content);
+  }
+  async function head() {
+    const ref=await getJSON("/git/refs/heads/"+branch.split("/").map(encodeURIComponent).join("/"));
+    if (ref.object?.type !== "commit") throw new Error("Branch is not a commit ref");
+    return requireSha(ref.object.sha,"branch head");
+  }
+  const originalHead=await head();
+  if (originalHead!==revision) return {status:"conflict",revision,head:originalHead,stage:"before-write"};
+  const baseCommit=await getJSON("/git/commits/"+revision);
+  if (requireSha(baseCommit.sha,"base response commit")!==revision) throw new Error("Wrong base commit returned");
+  const baseTree=requireSha(baseCommit.tree?.sha,"base tree");
+  const snapshot=await getJSON("/git/trees/"+baseTree+"?recursive=1");
+  if (requireSha(snapshot.sha,"snapshot tree")!==baseTree || snapshot.truncated!==false || !Array.isArray(snapshot.tree)) throw new Error("Incomplete or inconsistent tree; no writes attempted");
+  const entries=new Map(snapshot.tree.map(e=>[e.path,e]));
+  const elements=[];
+  for (const [path,{expectedBlob,content}] of specs) {
+    const actual=entries.get(path);
+    if (actual && (actual.type!=="blob" || !["100644","100755"].includes(actual.mode))) throw new Error("Only ordinary tracked files may be edited: "+path);
+    if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob,actualBlob:actual?.sha??null};
+    const parts=path.split("/");
+    for(let n=1;n<parts.length;n++){
+      const p=parts.slice(0,n).join("/");
+      if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory ancestor: "+p);
+    }
+    const mode=actual?.mode??"100644";
+    elements.push(content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
+  }
+  const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
+  if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};
+  const commit=requireSha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message,tree_sha:createdTree,parent_sha:revision})).result.sha,"new commit");
+  let updateError=null;
+  try {
+    const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});
+    if(r.result?.success!==true) updateError="Ref update did not report success";
+  }catch(e){updateError=String(e);}
+  // A transport error may arrive after publication. Never blindly retry a write.
+  let observed;
+  try{
+    observed=await head();
+    if(observed===commit)return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
+    if(observed===revision)return {status:updateError?"not-published":"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError};
+    const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:commit,head:observed})).result;
+    if(comparison.status==="ahead" && comparison.behind_by===0 && comparison.ahead_by>0) return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
+    if(comparison.status==="diverged" || comparison.status==="behind")return {status:"conflict",revision,commit,tree:createdTree,head:observed,stage:"publication",updateError};
+    return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,verificationError:"Unexpected comparison status"};
+  }catch(e){return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed??null,updateError,verificationError:String(e)};}
+}
+
+if (typeof module !== "undefined") module.exports = {commitResearchFiles};

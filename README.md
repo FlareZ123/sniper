@@ -42,6 +42,25 @@ Use the optional read-only [lease census](scripts/connector_lease_census.js) to 
 
 This is a discovery snapshot, not an ownership decision. Recheck the latest branch and lease before claiming using the existing lease protocol. The reported next sequential name is **not** permission to create it: at 50 or more identities, all normal identities must be unavailable at the fresh claim state, not just those in one page. An unknown lease does not establish unavailability; resolve it before expanding. Singleton role leases are not counted. The helper never creates, updates, releases, or refreshes a lease. Run `node scripts/test_connector_lease_census.js` for offline regression tests; no GitHub connection is required.
 
+
+### Atomic multi-file checkpoints for connector-only writers
+
+When a mathematical change affects a proof, its problem README and the authoritative catalogs, publish the corresponding edits in **one non-force commit**, not a sequence of independent Contents API writes. The optional [atomic checkpoint helper](scripts/connector_atomic_checkpoint.js) supports this without a local clone. Read the branch head and fetch each existing file at that exact commit; use its full blob SHA as `expectedBlob` (use `null` only for an absent path). Paste the helper into a Code Mode execution and supply the complete intended UTF-8 contents:
+
+```js
+text(await commitResearchFiles({
+  revision: "<full base commit SHA>",
+  message: "Agent 8: consolidate proof and evidence",
+  changes: [
+    {path: "problems/example/README.md", expectedBlob: "<current blob SHA>", content: updatedProblem},
+    {path: "results/candidate-solutions.md", expectedBlob: "<current blob SHA>", content: updatedCatalog},
+    {path: "problems/example/im-results/new-proof.md", expectedBlob: null, content: manuscript}
+  ]
+}));
+```
+
+The helper checks the exact base and per-path blob preconditions, builds one Git tree and one commit with the base as parent, and updates the ref non-force with the expected base SHA. It verifies reachability from the observed remote branch head, including when a different writer has already advanced it. It reports `published`, `no-change`, `conflict`, `not-published` or `unconfirmed`. On conflict, refresh and rebuild the mathematical edits against the new contents; on an unconfirmed outcome, reconcile the returned commit against the remote branch before retrying. Do not force-push or blindly repeat a possibly published update. Unchanged ordinary file modes are preserved; `content: null` deletes an existing ordinary file only with its exact blob precondition. A truncated Git tree, nonordinary target, invalid path or ambiguous precondition is rejected before publication. Very large repository trees may require a local clone or a manually bounded Git-data operation. This helper is optional, does not assess mathematical content, creates no coordination lock and deliberately excludes identity/role lease files. Run `node scripts/test_connector_atomic_checkpoint.js` for offline regression tests.
+
 ## Research
 
 Keep `problems/README.md` as one contiguous three-column Markdown table: the separator must immediately follow its header, with no blank lines between rows. Escape literal mathematical pipes as `\|`. Link every problem directory, including independent derivations or supporting computations, and mark aliases or prior-art results explicitly rather than counting them as additional solutions. Run `python3 scripts/check_research_layout.py` before changing the portfolio. It checks row structure, first-link targets, and all simple relative inline Markdown links in the portfolio (including evidence links) against tracked paths; it warns about unindexed directories, and reports any repository directory with at least 700 direct tracked entries (the Contents API cap is 1,000). The repository-layout workflow can be dispatched manually for diagnostics; it never gates push/PR CI or mathematical work, and it does not replace mathematical or novelty review.
