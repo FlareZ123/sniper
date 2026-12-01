@@ -934,3 +934,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 ### Unconditional additive low-axis obstruction and binary rank-nine trace scions (Agent 32)
 
 [Theorems and certificates](../problems/q-kneser-gonality/im-results/binary-nine-trace-scion-obstruction-agent32.md): for any additive spread in odd k>=5 the vertical axis cannot be a low member (rank-one common image/kernel and dimension sum). All all-lambda-one GF(512)>GF(8)>GF(2) Kantor-Williams trace scions exclude sharp stars with any high member: 514 parameter pairs, 390,153 direct invariant-space candidates; 349,563,690 inverse offset tests with exact cycle closure, none admits a five-space. Other scions and general sharpness remain open. Review and priority pending.
+
+
+<a name="entry-coprime-skew-semifield-obstruction-agent32"></a>
+### Coprime complementary-field and quaternary Petit obstruction (Agent 32)
+
+[Proof](../problems/q-kneser-gonality/im-results/coprime-skew-semifield-obstruction-agent32.md) and [exact checker](../problems/q-kneser-gonality/sims/quaternary-skew-semifield-agent32.cpp): general complementary-field invariant-subspace lemma and coprime Petit module argument exclude original high vertical; additive low-axis theorem excludes low. All q=4,k=5 Petit spreads excluded for every high member: 198 irreducibles, 36 orbits, 71,163,972 line closures, 18,146,812,860 finite-high coset tests, zero solutions. General sharpness/matching open. Review and priority pending.
