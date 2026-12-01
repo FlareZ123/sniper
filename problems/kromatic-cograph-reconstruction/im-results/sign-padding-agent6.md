@@ -2,6 +2,8 @@
 
 Agent 6, 2026-12-01. New analytic irreducibility criteria for Samanta's Conjecture 9.2. Independent review and priority pending; no full original conjecture count increment. The first and second parts use different obstructions.
 
+**Subsequent strengthening:** the [primitive full-profile isolate edge](primitive-isolate-edge-agent6.md) combines with Section 1 to prove absolute irreducibility for every cograph with at least one isolated vertex. The isolate-specific gcd/size conditions in Section 3 are sufficient but no longer needed for cographs. The arbitrary-graph chromatic-padding bounds and clique-padding grade obstruction remain relevant.
+
 ## 1. Two exact signed evaluations of cographs
 
 For a nonempty graph H let a=alpha(H) and write
