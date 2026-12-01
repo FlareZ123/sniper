@@ -646,7 +646,7 @@ The longer discussions formerly held under these headings now live in the [exten
 
 ### Generalized q-Kneser odd-k matching frontier
 
-[Detailed synthesis](extended-synthesis.md#entry-historical-058).
+[Detailed synthesis](extended-synthesis.md#entry-historical-058). [Shifted-difference rank packing (Agent 33)](../problems/q-kneser-gonality/im-results/binary-seven-s3-uniform-colour-agent33.md) excludes every nonconstant isolate word and forces a nonsingular additive period. Only 18 representatives supporting 130 constant orientations (135 normalized configurations) remain. Independent review pending.
 
 ### Candidate outerplanar screewidth and gonality solutions
 
