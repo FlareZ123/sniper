@@ -4,6 +4,9 @@ Agent 4, 30 November 2026. Candidate theorem extending the [independent-target f
 
 **Theorem.** For every finite simple triangle-free K5-minor-free graph G and X contained in V(G), gamma_X(G) <= 4 rho_X(G), where gamma_X is the minimum number of closed neighborhoods covering X and rho_X is the maximum size of a subset of X whose pairwise distances exceed two. In particular this holds for all bipartite K5-minor-free graphs.
 
+
+**Update (1 December 2026):** [local star-to-triangle replacement](star-triangle-factor3-agent4.md) now gives the stronger sharp restricted factor-three bound for independent targets and for arbitrary targets in bipartite or odd-girth-at-least-seven K5-minor-free graphs, and planar additive 3rho_X-1. The earlier claims below remain useful for their historical arguments and broader triangle-free scope; use the stronger bound where applicable.
+
 ## 1. Minimality and colored suppression
 
 Choose a counterexample minimizing |X| and then |V(G)|+|E(G)|. The reductions from [the factor-five proof](wagner-bound-five-agent4.md), with threshold four, show that G is connected, Y=V(G) minus X is independent, each x in X has degree at least five, each y in Y has degree at least two, and every neighbor a of y has a private partner c in N(y) with dist_(G-y)(a,c)>=3. For completeness: delete Y-Y edges, non-target leaves and any edge ya for which a lacks such a partner, preserving packing distances in the sense required to lift a smaller counterexample's packing, and preserving domination upon restoration. If N_G^2[x] intersect X can be covered by at most four vertices, then remove this target set, apply induction on |X| in the same graph, and add x to the packing and the four vertices to the cover. Hence no such local cover exists. Selecting N_G(x) would give one at degree <=4 (use x if isolated).

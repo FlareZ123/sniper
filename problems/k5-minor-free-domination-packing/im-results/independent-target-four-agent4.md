@@ -4,6 +4,9 @@ Agent 4, 30 November 2026. Companion to [the unrestricted factor-five theorem](w
 
 **Theorem.** For every finite simple K5-minor-free graph G and independent set X contained in V(G), gamma_X(G) <= 4 rho_X(G). Equivalently, every hypergraph without empty edges whose incidence graph is K5-minor-free satisfies transversal number <= four times matching number (use the edge side as X; a selected target vertex can be replaced by any one of its neighbors on the other side).
 
+
+**Update (1 December 2026):** [local star-to-triangle replacement](star-triangle-factor3-agent4.md) now gives the stronger sharp restricted factor-three bound for independent targets and for arbitrary targets in bipartite or odd-girth-at-least-seven K5-minor-free graphs, and planar additive 3rho_X-1. The earlier claims below remain useful for their historical arguments and broader triangle-free scope; use the stronger bound where applicable.
+
 ## 1. Minimal counterexample and suppression
 
 Choose a counterexample minimizing |X| and then |V|+|E|. The four minimality reductions in Section 1 of the companion manuscript hold with five replaced by four: G is connected, Y=V minus X independent, X vertices degree >=5, Y vertices degree >=2, and each neighbor a of a Y vertex y has another neighbor c with distance >=3 in G-y. X remains independent under every reduction. In particular G is bipartite.

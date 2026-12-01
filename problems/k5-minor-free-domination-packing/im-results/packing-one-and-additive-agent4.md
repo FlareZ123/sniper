@@ -6,6 +6,9 @@ Let X be a nonempty target set in a finite simple graph G. Write gamma_X for the
 
 **Update, 2026-12-01:** [Three-center packing-one theorem](three-center-packing-one-agent4.md) proves the full unrestricted planar base case, hence by the transfer here the K5-minor-free bound three, and gives additive 5rho_X-2 for nonempty planar X (and K5-free via earlier local lemmas). No residual; independent review pending.
 
+
+**Update (1 December 2026):** [local star-to-triangle replacement](star-triangle-factor3-agent4.md) now gives the stronger sharp restricted factor-three bound for independent targets and for arbitrary targets in bipartite or odd-girth-at-least-seven K5-minor-free graphs, and planar additive 3rho_X-1. The earlier claims below remain useful for their historical arguments and broader triangle-free scope; use the stronger bound where applicable.
+
 ## Theorems
 
 1. The maximum gamma_X for rho_X=1 in K5-minor-free graphs is the larger of 3 and the corresponding planar maximum. In particular for the ordinary case X=V(G) it is exactly 3, using the known planar diameter-two result.
