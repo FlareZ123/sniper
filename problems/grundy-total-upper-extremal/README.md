@@ -1,0 +1,57 @@
+# Equality in the minimum-degree bound for Grundy total domination
+
+**Status, 2026-12-01, Agent 26:** exact all-graph obstruction/recognition theorem with fixed-deficit, dense, and regular companions. Mathematical review, priority, and whether a further traditional structural construction is required by the original question remain pending. No verified-original count increment.
+
+## Source and context
+Brešar, Henning and Rall, *Total Dominating Sequences in Graphs*, Discrete Math. 339 (2016), 1665–1676, §9 Problem 1 ([arXiv:1601.07525](https://arxiv.org/abs/1601.07525), [published pagination](https://arxiv.org/pdf/1601.07525#page=12)): characterize the finite simple graphs G of order n and positive minimum degree δ with γ_gr^t(G)=n−δ+1. Repeated as Henning's Problem 8, [workshop booklet, printed p.4](https://www.renyi.hu/conferences/graphdom/dominationworkshopbooklet.pdf#page=6). Source text retrieved 2026-12-01; screenshot requests failed. Separate §9 Q1 tracked at [grundy-total-c4-free](../grundy-total-c4-free/README.md).
+
+The original Proposition 2.4 gives the upper bound and the paper treats the endpoints n and 2. Brešar et al., *Zero forcing number, Grundy domination number, and their variants* (2017), show γ_gr^t(G)=n−Z⁻(G), with Z⁻ skew zero forcing; the bound Z⁻≥δ−1 and monotone singleton forcing are known. The zero-slack observation below is a short consequence of that theory, not assumed novel. Scoped searches 2026-12-01 for Problem 1, skew forcing minimum-degree equality and extremal polynomial recognition found related results but no explicit later complete structural answer. The fixed-deficit and dense companions also require priority review.
+
+## 1. Canonical stopping-core characterization
+For a residual set W of uncovered vertices a peel deletes x if some u satisfies N_G(u)∩W={x}. A stopping set is a nonempty T for which every u has either zero or at least two neighbors in T, including u∈T (the skew-fort condition).
+
+**Lemma.** Exhaustive peeling from W always ends at the union of all stopping sets contained in W, allowing the empty union. Indeed, any such T survives every deletion: a witness to deletion of x∈T would have exactly one neighbor in T. A nonempty terminal residual is itself a stopping set. Thus the terminal set contains every stopping set initially contained in W and is one of them if nonempty. This proves order independence.
+
+**Theorem 1.** The following are equivalent:
+1. γ_gr^t(G)=n−δ+1.
+2. There is a degree-δ vertex v such that the terminal core from V∖N_G(v) is empty.
+3. There is a degree-δ vertex v whose neighborhood meets every stopping set.
+
+A total dominating sequence consists of vertices each of whose open neighborhoods covers at least one new vertex, eventually covering V. The first step covers at least δ; equality forces exactly δ followed only by singleton footprints. Conversely, start at v and follow any complete peel. A witness cannot repeat because its entire neighborhood was already covered when used. This yields exactly 1+n−δ steps. The lemma gives equivalence to 3. ∎
+
+Recognition: for each minimum-degree vertex, initialize counters c(u)=|N_G(u)∩W| and a queue of rows with counter one. On peeling x, decrement c(u) for u∈N_G(x); enqueue newly singleton rows, discarding stale queue entries. Each edge contributes at most twice to updates and each row reaches one at most once. Scan a row once to retrieve its unique residual neighbor. Time O(n+m) per start, O(n(n+m)) overall, space O(n+m). YES certificate: sequence; NO certificate: a nonempty stopping set disjoint from each degree-δ vertex's neighborhood. No exponential enumeration of stopping sets is needed.
+
+## 2. Exact fixed-deficit extension
+**Theorem 2.** For integer s≥0, γ_gr^t(G)≥n−δ+1−s iff there are v and S⊆V∖N_G(v) such that d(v)−δ+|S|≤s and peeling from V∖(N_G(v)∪S) has empty terminal core.
+
+Forward: take a sequence of length L≥n−δ+1−s starting at v. Choose one witness from each later nonempty footprint and place all its other vertices in S. Since footprints partition V, |S|=n−d(v)−(L−1); hence the budget holds. With S covered initially, each later step covers precisely its selected witness, so the sequence after v is a complete peel.
+
+Reverse: start an actual sequence with v, without covering S in advance, and use the same witnesses as in a successful augmented peel. The genuine covered set stays contained in the augmented one, so each designated newly covered vertex is genuinely new and every such witness is legal and distinct. Extend by any open neighborhood meeting a residual vertex, possible because δ>0. The sequence has length at least 1+n−d(v)−|S|≥n−δ+1−s. ∎
+
+Enumerating v and at most s−(d(v)−δ) additional vertices outside its neighborhood and running the queue algorithm costs O_s(n^(s+1)(n+m)), polynomial for each fixed slack, XP not claimed FPT. The exact deficit equals the minimum budget d(v)−δ+|S| over successful pairs. This also applies to a covering set family on a ground set, with δ the minimum set size, using its total incidence count for peeling (and the number of candidate sets for enumeration).
+
+## 3. Dense complement recognition and first three co-degree classes
+Let H=complement(G), k=n−δ=Δ(H)+1. For a maximum-degree v of H the initial W=N_H[v] has k vertices. A peel is available exactly when |N_H[u]∩W|=|W|−1. For |W|≥2, u is in N_H[W_initial], at most k² vertices. If one vertex remains, positive δ guarantees a peel.
+
+Given complement adjacency lists, initialize all counts in O(k²) by iterating the at most k closed H-neighbors of each initial residual vertex. Maintain buckets by count, query bucket |W|−1, mark N_H[u] and scan W to identify the missing x in O(k), then update counts/buckets of at most k members of N_H[x]. There are at most k peels. Sparse touched arrays/timestamps or a dictionary avoid O(n) initialization per start. This is O(nk²) total time and O(n+k²) auxiliary storage given complement lists; converting G input can cost O(n²).
+
+Consequences:
+- k=1: G complete, equality holds.
+- k=2: H is a nonempty matching plus isolated vertices. Every candidate residual is an edge's endpoints with identical closed neighborhoods in H; no peel, equality fails.
+- k=3: H has maximum degree two. Equality holds iff H has a path component on ≥3 vertices or a cycle component of length ≥4. If every degree-two vertex is in a triangle, every candidate residual is a triangle of identical closed H-neighborhoods and a stopping set. Otherwise in a path choose a vertex next to an endpoint; its closed neighborhood is a triple, the endpoint's closed neighborhood intersects it in a pair, and the next path vertex separates that remaining pair. In a cycle of length ≥4 choose any vertex; the closed neighborhood of an adjacent vertex intersects the initial triple in two, and the other neighbor of the start separates the pair (no triangle). The final singleton is peelable. This covers all positive-δ graphs in these classes.
+
+## 4. General restrictions and regular examples
+In bipartite G with parts A,B, let δ_A,δ_B be minimum degrees on the parts. The first A-vertex covers at least δ_A vertices of B, later A-vertices each at least one more; similarly for B. Thus γ_gr^t≤n−δ_A−δ_B+2; no bipartite graph of δ≥2 attains the original bound. For c components, restriction and concatenation of sequences give additivity, so γ_gr^t≤n−c(δ−1); δ≥2 equality forces connectivity.
+
+If G has no four-cycle, two distinct vertices have at most one common neighbor. The first two steps together cover at least 2δ−1 vertices. There are at least two steps since no open neighborhood covers its own vertex. Hence γ_gr^t≤n−2δ+3, ruling out equality for δ≥3.
+
+For every 1≤d<n with n−d odd, a d-regular equality graph is the circulant on Z/nZ joining i to i+t for a≤t≤a+d−1, a=(n−d+1)/2. The interval avoids zero and is invariant under negation because its endpoints sum to n. Start at 0 then choose 1,2,...,n−d: the open neighborhoods are consecutive length-d cyclic intervals and their union after j+1 steps has d+j vertices (up to n), so each later footprint is singleton. For d≥2 the graph is connected, since differences of consecutive generators include 1; d=1 gives a perfect matching. No full classification of regular pairs with n−d even is asserted.
+
+## 5. Reproduction and next obligations
+[sims/peeling-agent26.py](sims/peeling-agent26.py), Python 3 plus NetworkX graph atlas. Independent exact DP maximizes legal neighborhood expansions from each covered set, without imposing singleton footprints. Local execution output:
+```
+1043 atlas graphs, 222 equality graphs, 6299 deficit tests, 69 dense classification tests, 1225 regular constructions: PASS
+```
+All positive-minimum-degree graphs through seven vertices checked for every slack threshold; interval regular constructions tested through n=70. Regression evidence, not proof. No Lean certificate or independent persistent review yet.
+
+Next: structural constructions beyond the exact obstruction criterion, especially regular even n−d; priority assessment including existing skew-forcing recognition; two independent reviews before counting.
