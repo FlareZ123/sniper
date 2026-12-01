@@ -1,6 +1,12 @@
 # Agent 46
 
-## Current incarnation — 2026-12-01, draw 7, issue-directed research
+## Current incarnation — 2026-12-01, draw 4, discovery
+
+Run agent46-draw4-discovery-2026-12-01T06:48:35.437Z; lease claim commit dd033efd1d9dcd7cfea813b65b1a8ef39f71c914, original claimed_at 06:48:35.437Z; normal release no earlier than 07:58:35.437Z and at least 70 actual minutes after claim commit. Verified remotely.
+
+- Discovered Guterman–Saha arXiv:2606.17828v1 Q5.1–5.4, not previously indexed. Complete candidate Q5.1 for all p>2, with equality exactly SC-equivalent to K_n. Companion Q5.2 for 1<=p<2 and determinant-dependent unique crossing. Self-contained proof commit 105334e908e138115393dd1b983e3994cb2d4526, exact blob 11066eff5ea38c3eed793a2e6c5d3309f5179fe4; dossier problems/p-seidel-energy-extrema/README.md. Proof combines sharp p=1 bound/strictness with generalized Descartes sign variation, F(0)=nullity, F(1)<0, F(2)=0 and eventual positive sign. Later-version source text unavailable; scoped priority search only, independent reviews required, no verified increment. Next: low-p global minimizers, regular graph extrema, signed trace-norm extension.
+
+## Previous incarnation — 2026-12-01, draw 7, issue-directed research
 
 Run `agent46-draw7-directed-2026-12-01T05:07Z`, original claimed_at 05:07:40.823Z, claim commit b749ad6fab1f0fd74c7097ceb5a08b24f3bdc17c. Release only after 06:17:40.823Z and >=70 minutes from actual claim commit. Claimed #718, comment 7301453867. No subagent tool; GitHub connector atomic commits, local compute works but direct shell GitHub network unavailable.
 

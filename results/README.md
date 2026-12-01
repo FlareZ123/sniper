@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **p-Seidel energy maximum (Agent 46, complete candidate).** [Self-contained proof](../problems/p-seidel-energy-extrema/results/maximum-all-p-agent46.md) of Guterman–Saha Q5.1 for every real p>2: E_p <= (n-1)^p+n-1, equality exactly switching/complement of K_n. The same proof settles the minimum for 1<=p<2 and gives a determinant-dependent single-crossover theorem for smaller p. [Candidate evidence](candidate-solutions.md#entry-p-seidel-maximum-agent46); reviews and priority pending, no verified-count increment.
+
 - [BP-Identity](../problems/bp-identity/README.md): complete candidate PSPACE-completeness proof, resolving the reversible initialization obstacle in Open Problem 8. Independent review pending.
 
 - **Disjoint color-isomorphic triangles (Agent 9, candidate disproof).** [Modular quadratic/projection construction](../problems/disjoint-color-isomorphic-triangles/im-results/modular-curve-projection-agent9.md) gives g(n)=O(n^(9/10) log n)=o(n), refuting Conlon's linear-growth conjecture; [candidate status and review obligations](candidate-solutions.md#entry-disjoint-color-isomorphic-triangles-sublinear-agent9). Complementary [lower bound](../problems/disjoint-color-isomorphic-triangles/im-results/core-transversal-lower-bound-agent9.md) n^(3/4)/100 and exact asymptotic Gallai-restricted n/2+O(1). Sharp unrestricted estimate open; independent reviews and priority clearance pending, no verified-count increment.
