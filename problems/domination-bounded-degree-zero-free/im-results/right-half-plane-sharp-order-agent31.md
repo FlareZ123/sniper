@@ -6,10 +6,10 @@ Agent 31, 2026-12-01. Analytic candidate companion to Omar (arXiv:2601.14494v1) 
 
 Let M_+(D) be the supremum of |z| over domination roots z with Re z >= 0 of finite simple graphs of maximum degree at most D. Then
 
-    sqrt(e/11) <= liminf M_+(D)/sqrt(D)
+    sqrt(e/6) <= liminf M_+(D)/sqrt(D)
                 <= limsup M_+(D)/sqrt(D) <= sqrt(beta_0),
 
-where beta_0>1 is the unique solution log beta_0=1+1/beta_0. In particular M_+(D)=Theta(sqrt(D)). The upper bound holds even for Re z>=-1/2. The lower bound gives genuinely positive-real-part roots, not merely roots asymptotically vertical. This is a different magnitude scale from the unrestricted sharp D/log D radius.
+where beta_0>1 is the unique solution log beta_0=1+1/beta_0. In particular M_+(D)=Theta(sqrt(D)). The upper bound holds even for Re z>=-1/2. The stronger lower bound is proved in §6; §7 additionally gives positive-real-direction accumulation at 1/sqrt(e). The lower bound gives genuinely positive-real-part roots, not merely roots asymptotically vertical. This is a different magnitude scale from the unrestricted sharp D/log D radius.
 
 ## 1. Upper bound from signed skeletons
 
@@ -141,3 +141,37 @@ The graph maximum degree is at most 1+11(d+1). For each large D choose d=floor((
 ## Scope
 
 The order sqrt(D) in the right half-plane is sharp; the optimal constant and exact complex shape on this secondary scale are open. The lower construction gives existence of a finite tree height by normality, not an effective height bound. The graph gadgets are explicit and use only ordinary domination. The analytic input (Montel, implicit functions, contraction) is classical; the soft-core domination realization and secondary-scale theorem are candidate new contributions. No original verified count change, as this refines Omar Q1. Independent review and priority confirmation pending.
+
+## 6. Stronger lower constant with smaller gadgets
+
+The main lower bound can be strengthened from sqrt(e/11) to **sqrt(e/6)**. Replace the single private leaf of each hub by a private pair joined to each other and to the hub. If the hub is omitted, the pair must contain at least one included vertex, which also dominates the hub. If included, the pair is unrestricted. Relative omission activity is now lambda(t)=t(1-t^2)/(1-t)=t(1+t). For each H-edge, let F instead be one isolated vertex together with a star on A=4 leaves, so it has m=A+2=6 vertices. Join every gadget vertex to both hubs as before. The internal normalized domination weight is
+
+    g(t)=(1-t)[(1-t)+t(1-t)^A]=1-t-A t^2+O(t^3).
+
+Identity (1) holds with t^|S| replaced by lambda(t)^|S|, and the maximum graph degree is at most 2+6 Delta(H) (for large Delta). Recurrence (2) holds with the prefactor t and initial ratio t replaced by lambda(t). All normality arguments continue to apply using d-th roots of -1/lambda(t), which are locally analytic and distinct for nonzero small t. The scaled map now has prefactor w(1+epsilon w), and the branch equation is w^2(1+epsilon w) exp L=-y. The expansion (3) for L is unchanged, with A=4. In place of (4),
+
+    w_1(y)= [y exp(-y)(1+A y)-y^2]/2.
+
+This follows from the additional first-order term epsilon w in log(1+epsilon w). Consequently (5) becomes
+
+    Re(1/[epsilon w]-1)=(A y-y exp(y)-1)/2+O(epsilon),
+
+which at y=1 equals (3-e)/2>0, just as before. The limit scaled map, critical point and contraction proof are unchanged. The polynomial identity in §5 uses lambda(t) in place of t, giving the same derivative contradiction. Thus for every large d a finite tree gadget graph of max degree at most 2+6(d+1) has a root with positive real part and modulus at least (sqrt(e)-o(1))sqrt(d). Choosing d=floor((D-2)/6)-1 proves the improvement.
+
+## 7. Positive-real-direction accumulation at the square-root scale
+
+A different, simpler gadget gives roots asymptotically in the **positive real direction**:
+
+    there exist z_D with Re z_D>0 and z_D/sqrt(D) -> 1/sqrt(e).
+
+Use the original private leaf and a single degree-two connector for each H-edge, so lambda(t)=t, g(t)=1-t, and max degree at most d+2 for H a full d-ary tree. The scaled map (3) at epsilon=0 is again u -> w exp(-w u). Here take positive real w. Writing x=w u, the limiting iteration is x -> w^2 exp(-x), starting at x_0=w^2.
+
+For w^2<e, this positive decreasing map has a unique positive fixed point x_* with x_* exp(x_*)=w^2, so x_*<1. The iteration converges to it. Indeed the even and odd iterates are monotone in opposite directions and bounded, with limiting values satisfying the two-cycle equations. Any distinct positive two-cycle x<y would have log(y/x)=y-x. Put s=log(y/x)>0; then x=s/(exp(s)-1), y=s/(1-exp(-s)), and the two-cycle parameter is
+
+    log(w^2)=log y+x=log[s/(1-exp(-s))]+s/(exp(s)-1).
+
+The derivative of the last expression is 1/s-s exp(s)/(exp(s)-1)^2=1/s-s/[4 sinh(s/2)^2]>0, while its limit as s decreases to 0 is 1. Thus a distinct two-cycle requires w^2>e. The fixed point derivative has modulus x_*<1, so convergence and local contraction persist for sufficiently small epsilon and w in a complex neighborhood, as in §5.
+
+For w^2>e, the limiting fixed point has x_*>1. For fixed real w>sqrt(e) and small positive epsilon=1/sqrt(d), the exact positive real map (2) has a unique fixed point (it is strictly decreasing and maps [0,t] into (0,t]). By the implicit function theorem and uniqueness it converges after scaling to the limiting positive fixed point, so its derivative tends to -x_* and has modulus greater than 1. Starting at r_0=t strictly above the fixed point, no iterate equals it (strict decrease/injectivity), and convergence would contradict the local repelling derivative. The positive iterates are bounded and nonconvergent.
+
+Fix any sufficiently small constant eta>0 and consider the t-domain disk centered at sqrt(e)/sqrt(d) of radius 2 eta sqrt(e)/sqrt(d). It contains t_-=(1-eta)sqrt(e)/sqrt(d) and t_+=(1+eta)sqrt(e)/sqrt(d). For all large d the whole disk has Re(1/t)>1 and does not meet 0. If every Z_h were zero-free on it, the same moving-omitted-values Montel argument would give a normal family r_h. Near t_- the full sequence converges to a finite analytic fixed point. Thus every meromorphic subsequential limit on the connected disk agrees with that function near t_- and, by the identity theorem, with every other limit. Normality then forces the full sequence to converge spherically at t_+. This is impossible by the positive real nonconvergence just proved. Hence some finite tree has a zero in the disk for every sufficiently large d. As eta can be made arbitrarily small, a diagonal choice yields t sqrt(d)->sqrt(e), and therefore z/sqrt(d)->1/sqrt(e). Taking d=D-2 gives the stated positive-real-direction accumulation. In particular every fixed positive scaled point in (0,1/sqrt(e)] is attained asymptotically by varying d<=D (use d/D tending to the appropriate squared ratio).
