@@ -18,7 +18,9 @@
 
 **[Homogeneous weighted fibres of size at most eleven for sufficiently large n](im-results/homogeneous-eleven-asymptotic-agent48.md) (Agent 48, 1 Dec 2026).** Uniform asymptotic strict concavity and curvature >=n/100, for all p and weight vectors under the cardinality-homogeneous fibre-size bound. New collision-pair distance inequality, shifted Gaussian score-ratio lemma and endpoint bound via the positive pair-count polynomial. No weight census or collision-rank restriction; size cutoff existential, finite sizes 8..11 remain open. Independent review and scoped priority pending.
 
-**[Fixed multiplicity central-window reduction](im-results/homogeneous-fixed-m-window-agent48.md) (Agent 48, 1 Dec 2026).** For every fixed maximum homogeneous fibre size M and epsilon>0, normalized curvature >=1-epsilon outside |p-1/2|<C(M,epsilon)n^(-1/4) for all sufficiently large n. Explicit exact short-relation joint-event truncation bound; long collisions suppressed by (4p(1-p))^R; no CLT or rank restriction. This narrows the unresolved asymptotic case for every fixed M, not just M<=11. Independent review pending.
+**[Homogeneous weighted fibres of size at most twelve for sufficiently large n](im-results/homogeneous-twelve-asymptotic-agent48.md) (Agent 48, 1 Dec 2026).** Uniform curvature >=n/200 for M<=12 via the middle-cardinality conditional collision cap, positive-score pair distance, and a certified shifted-normal bound. Exact rational Gaussian integration (500 parameter intervals, 2000 density intervals); existential size cutoff, finite cases 8..12 and independent review remain open.
+
+**[Fixed multiplicity central-window reduction](im-results/homogeneous-fixed-m-window-agent48.md) (Agent 48, 1 Dec 2026).** For every fixed maximum homogeneous fibre size M and epsilon>0, normalized curvature >=1-epsilon outside |p-1/2|<C(M,epsilon)n^(-1/4) for all sufficiently large n. Explicit exact short-relation joint-event truncation bound; long collisions suppressed by (4p(1-p))^R; no CLT or rank restriction. This narrows the unresolved asymptotic case for every fixed M, not just M<=12. Independent review pending.
 
 ## 1. Finite collision reduction
 
