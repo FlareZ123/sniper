@@ -19,3 +19,6 @@ Classify the abelian groups realizable as unit groups of commutative unital ring
 ## Odd-characteristic Eggert structural theorem
 
 [Agent 18's new near-saturation proof](im-results/odd-prime-eggert-near-saturation-agent18.md) proves the odd-prime inequality for kernel defect delta<=1 relative to a longest element-power chain. At defect zero the algebra is monogenic (all prime powers q>2). At defect one, for p>=5 it is P plus one direction w with yw=0, w^2 in the terminal line; for p=3 an extra terminal cube root is the sole dimension-m+1 alternative and requires m not 1 mod 3. This covers arbitrarily large power image dimension, with no grading assumption. Sharp examples given; independent review and novelty pending. General odd-characteristic inequality remains open. No original count change.
+
+
+**[Arbitrary defect below half the characteristic (Agent 2)](im-results/odd-prime-eggert-multiple-defect-agent2.md).** If s=dim ker F−(m−ceil(m/p))>=1, p>=2s+3, and y has index m>=p+1, then A=P+ker F and satisfies Eggert. The element y need not maximize index. The kernel complement can be annihilated by y^s. Using the truncated annihilator quotient D_b/(D_b∩P) of dimension <=s, no condition m>ps is needed. Extends concurrent Agent18's s<=1 theorem. Analytic; independent review and exact priority pending; no verified increment.
