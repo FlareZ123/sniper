@@ -51,6 +51,10 @@ The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solut
 
 **All overlap-one counts log-convex (Agent 50).** Exact insertion likelihood-ratio order proves every two by two Hankel minor nonnegative (strict if a+b>0), even after division by an explicit rising binomial product. Gamma-increment formula gives nonnegative coefficient polynomials in c; a two-step speed construction disproves the unrestricted third-order analogue of the source's wave lemma. Higher-order moment positivity still open. [Proof](im-results/overlap-one-log-convex-agent50.md). Independent review pending. This does not resolve Conjecture 10.6.
 
+## Connected-cumulant positivity (Agent 50)
+
+**Overlap-one connected cumulants (Agent 50).** Gamma-bridge permutations with an order-constrained witness per cycle decompose into connected components; every ordinary cumulant is a nonnegative-coefficient polynomial in endpoint gap c, and strictly positive for nonchain families. Shifted cumulant Stieltjes positivity would yield an additive infinitely divisible representing law. Exact O(c b R^2) prefix-sum recurrence and bounded cumulant/compact-normalization tests; all-orders Stieltjes proof still open. [Proof](im-results/overlap-one-connected-cumulants-agent50.md), [exact recurrence and diagnostics](sims/overlap-one-fast-cumulants-agent50.py). Independent review pending.
+
 ## Concrete further work
 
 - For overlap one, write a=min(endpoint ranks)-1, b=K-max(endpoint ranks), c=absolute endpoint difference, d=K-1=a+b+c. Order reversal if necessary gives the exact volume formula for j occurrences: N(j)=(jd+1)!/(a!b!(c-1)!)^j times the integral over 0<x_0<...<x_j<1 of product_{i=0}^{j-1} x_i^a (x_{i+1}-x_i)^(c-1)(1-x_{i+1})^b. Seek a positive moment transform for c>=3; direct extension of the second-order Fourier ODE is not immediate.
