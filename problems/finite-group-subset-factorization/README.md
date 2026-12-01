@@ -11,6 +11,7 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 ## Uniform analytic progress
 
 - [Multiplicative-grid theorem](im-results/psl2-multiplicative-grid-agent21.md): for q any even prime power, every full split-torus split ((q-1)d,q e), de=q+1, is exact. Also handles odd prime powers with d even or e=2, with factor (q-1)d/2 in place of (q-1)d. The multiplicative grid uses a constant column-product compatibility equation and one exceptional column, not prime-field intervals. Removes two full-torus residuals each at q=64 and q=128. [Exact replay](sims/multiplicative_grid_agent21.py).
+- [Characteristic-bit transfer](im-results/psl2-characteristic-transfer-agent21.md): for q=2^s and odd d|q+1 with 3<=d<=s, exact sizes (2(q-1)d,(q/2)(q+1)/d). For every odd s>=3, exact (12(q-1),q(q+1)/12), transferring two bits with d=3. Uniform Artin-Schreier norm proof for s>=17 plus six finite rank/mask certificates. [Checker](sims/two_bit_transfer_verify_agent21.py).
 - [Prime-field full-torus theorem and odd-extension nonsplit theorem](im-results/psl2-full-torus-agent21.md): every PSL2(p) with (p-1)/2 or (p+1)/2 prime has CFS, without a size bound. The nonsplit construction works also over odd extension fields when the full field order belongs to the opposite factor; the split construction covers every divisor in prime fields, including those not handled by the new grid.
 - [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): any subgroup H of even index gives an exact split of size 2|H|. This handles all 4d splits for even PSL2(q) with d dividing q+1.
 - [Involution fold](im-results/psl2-odd-71-79-agent21.md): a normalizing subgroup commuting with the searched factor can be absorbed on the opposite side, reducing the double-coset count.
@@ -22,7 +23,9 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 - [PSL2(53), PSL2(67)](im-results/psl2-odd-53-67-agent21.md): 16 residual certificates.
 - [PSL2(71), PSL2(79)](im-results/psl2-odd-71-79-agent21.md): 18 residual certificates with folding.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 direct certificates across ten finite groups. q=64 remains open (three earlier exploratory certificates not yet a complete bundle); the new grid eliminates its two full split-torus residuals. The case q=128 likewise has two fewer residuals.
+- [Nine new q64/q128 exact residual certificates](im-results/psl2-even-64-128-partial-agent21.md): 5 for q=64 and 4 for q=128, independently replayable by direct product enumeration. The grid and bit-transfer theorems plus these certificates leave only 24,48,688 at q=128, and 24 smaller-factor cases at q=64 from the listed criteria.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 direct certificates across ten complete finite cases, plus nine certificates toward q=64 and q=128. Both even cases remain open.
 
 ## Multifold and intermediate k_0
 
@@ -30,4 +33,4 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 di
 
 ## Next obligations
 
-Prove the even-field family uniformly, especially characteristic-splitting cases and mixed proper divisors of both tori; extend exact coverage to q=64 or q=128 where needed. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
+Prove the even-field family uniformly, especially higher bit transfers and mixed proper divisors of both tori; target the three q=128 residuals (24,48,688) and the remaining q=64 cases. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
