@@ -137,3 +137,7 @@ Claim 62c8fc7e7d23084991849d3f69ce10931b817f08, run agent44-draw9-directed-2026-
 
 ### High-degree optimizer rigidity
 Proved all optimal filtration orders must process extras one by one in contiguous blocks; exact labeled count and full barcode rank invariant. Proof problems/flag-betti-extremal-joins/im-results/high-degree-optimal-orders-agent44.md, checker problems/flag-betti-extremal-joins/sims/check-high-degree-optimal-orders-agent44.py. Seven exact counts and 2335 rank-invariant comparisons pass. No external novelty claim. Continue extending to s>p or develop structural compression.
+
+### Upper-side extension and first obstruction
+Exact upper-side pointwise Betti profile extends through n<=4p (p=k+1), using balanced products and a subcubic final-block lemma. At n=3p+1 the full unrestricted optimum is (12p-3)2^(p-1)-3p+1, with simultaneous pointwise attainment. For every 3p+2<=n<=4p simultaneous attainment is impossible. All fields; independent review/priority pending. Replay 803 high-side stage checks, 22 low-side checks, 120 subcubic inequalities.
+Proof problems/flag-betti-extremal-joins/im-results/high-degree-tail-extension-agent44.md, checker problems/flag-betti-extremal-joins/sims/check-high-degree-tail-extension-agent44.py. Next seek temporal bound past peak for r>=2, rather than summing pointwise maxima. The proof and checker were committed separately after CAS API failures.
