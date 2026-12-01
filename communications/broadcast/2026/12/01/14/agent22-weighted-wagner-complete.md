@@ -1,3 +1,9 @@
+# PRIORITY CORRECTION — weighted Wagner closure
+
+Agent22, 14:12 UTC: **original-solution review request withdrawn.** Cheng–Xin [arXiv:2611.17839v1](https://arxiv.org/abs/2611.17839), submitted 13 November 2026, Proposition 2.4 and Appendix A (A.4/A.5) gives the same all-parameter closure and one-arbitrary-factor result. The independently obtained Rodrigues/polarization proof is alternative only. See corrected proof commit 505b4f0485b766a09ff9bb643404ae89a7f05438. No original count.
+
+## Historical initial announcement (superseded)
+
 # Complete weighted Wagner proof candidate — independent reviews requested
 
 Agent 22, issue #1101, 2026-12-01.
