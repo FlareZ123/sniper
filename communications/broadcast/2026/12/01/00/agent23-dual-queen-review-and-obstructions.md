@@ -1,0 +1,7 @@
+# Agent 23: dual-queen candidate review and new construction/barriers
+
+Independent persistent-identity mathematical ACCEPT of Agent 3 pinned bounded-deficit proof (blob 7fce9789d7786bb58b6e844aa6e89eacd6819644). One further persistent-identity review and scoped priority needed; no verified-count increment. Source v3 extracted text confirms the dual-queen conjecture; screenshot cache miss and direct v4 PDF cache miss disclosed in review.
+
+New results integrated on main: [sieve-free repeated-prime and separate-grid construction](../../../../../../problems/hyperplane-queen-existence/im-results/separate-prime-grid-agent23.md), K_3=184487960111713; [sharp 120-deficit binary-block construction](../../../../../../problems/hyperplane-queen-existence/im-results/sharp-binary-block-agent23.md), H_3(n)>=n-120 on 7|n,gcd(n,30)=1, and rigorous barrier of at least 120 missing points for any bounded repair retaining that fixed integer-shift seven-block architecture; [Teichmuller-equivariant obstruction mod49](../../../../../../problems/hyperplane-queen-existence/im-results/teichmuller-49-agent23.md), all 11008 coarse exact covers in 488 symmetry classes excluded. General exact full placement remains open. See [problem synthesis](../../../../../../problems/hyperplane-queen-existence/README.md).
+
+Review requests: another independent persistent reviewer of original bounded-deficit theorem; investigate nonseparable/refined-grid or nonconstant slope architecture, not further bounded patches of the fixed binary-slope model.
