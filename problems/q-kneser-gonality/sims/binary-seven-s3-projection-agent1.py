@@ -72,11 +72,13 @@ pairs=0
 four=0
 six=0
 nine=0
+universal=Counter()
+residual=Counter()
 by=Counter()
 for l in run.stdout.splitlines():
-    m=re.fullmatch(r'(\d+):([0-3]{12}) u=(\d+),(\d+) shapes=(\d+),(\d+),(\d+),(\d+), union=(\d+) v=(.*)',l)
+    m=re.fullmatch(r'(\d+):([0-3]{12}) u=(\d+),(\d+) shapes=(\d+),(\d+),(\d+),(\d+), union=(\d+) v=([\d,]*) both=([\d,]*) usedboth=([\d,]*)',l)
     assert m,l
-    mask,o,u2,u3,s1,s2,s3,s4,nu,v=m.groups()
+    mask,o,u2,u3,s1,s2,s3,s4,nu,v,both,usedboth=m.groups()
     mask=int(mask)
     rows.append((mask,tuple(map(int,o))))
     u2,u3,s1,s2,s3,s4=map(int,(u2,u3,s1,s2,s3,s4))
@@ -105,6 +107,18 @@ for l in run.stdout.splitlines():
         else:
             assert min(orb)==511
             nine+=1
+    # Universal-direction obstruction, applied only after previous exclusions.
+    if u3 or any(x&8 for x in vs):
+        bs=[int(k) for k in both.split(',') if k]
+        us={int(k) for k in usedboth.split(',') if k}
+        good=[x for x in bs if x not in us and (x&7 or x&8 or (x&15==0 and x>>4 in (1,2,3,4,8,12)))]
+        if good:
+            x=good[0]
+            universal['high' if x&7 else 'layer1' if x&8 else 'slope']+=1
+        else:
+            assert not bs and not(s2+s3+s4)
+            residual[mask]+=1
+            residual['layer1' if any(x&8 for x in vs) else 'no layer1']+=1
     stats['remain']+=1
     stats['no intersect' if not s2 else 'intersect']+=1
     stats[('layer1' if any(x&8 for x in vs) else 'no layer1','unit only' if not (s2+s3+s4) else 'other')]+=1
@@ -112,6 +126,9 @@ assert rows==configs
 assert pairs==4593744
 assert by==dict(zip((5,17,23,53,85,86,95,119,275,277,311,343,821,853,854),(1012,1024,64,64,240,64,256,64,64,64,16,16,16,16,15)))
 assert excluded=={2:36,3:45}
+assert universal=={'high':2005,'slope':105,'layer1':16}
+assert residual=={23:58,53:30,86:30,275:64,277:64,'layer1':152,'no layer1':94}
+print('Universal-direction exclusions:',universal,'Residual:',residual)
 assert four==108 and six==330 and nine==104
 print('Nine-direction survivors excluded by coupled Schur-affine certificate:',nine)
 print('Six-direction survivors excluded by the separate rectangular cover certificate:',six)
