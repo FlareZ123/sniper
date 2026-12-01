@@ -13,7 +13,7 @@ The six high types are \(H\setminus\{0,I\}\). In \(Z=W_0/R\), of dimension five,
 2. If \(b=2\) or \(4\), then at every low input \(y\) the two-dimensional space \(R\) evaluates injectively. Moreover, writing \(K'_y\) for the induced evaluation kernel in \(P/R\), one has \(K'_y\cap V_0=K'_y\cap V_1=0\).
 3. Consequently, if \(b=2\) or \(4\), \(T\) has rank exactly four and kernel \(E_0\); both \(p,p+T\) are nonsingular. The two fixed four-dimensional spaces \(G_j\subset W_0\) given by the preimages of \(V_j\) in \(W_0\), \(j=0,1\), have precisely one nonzero singular element, namely \(T\). They meet in \(R\), so their sum has dimension six.
 
-No complete matching is constructed or ruled out by the theorem. The zero-common-intersection exceptional case, constant-kernel case, and configurations without a full-span nonconstant block are not covered.
+Subsequent work excludes every case of this theorem: [two/four mixed](binary-seven-s3-special-coset-agent33.md) by exact certificates and [six mixed](binary-seven-s3-six-mixed-walsh-obstruction-agent33.md) by a purely analytic argument. The zero-common-intersection exceptional case, constant-kernel case, and configurations without a full-span nonconstant block are not covered.
 
 ## 1. Projected multiplicities and local kernels
 
