@@ -1,5 +1,7 @@
 # Uniform finite-degree positivity of all unnormalized tree-inversion Hankel minors
 
+**Update:** the [GMP certificate companion](universal-low-degree-gmp-agent13.md) extends the universal theorem from degree eight to degree ten using the same infinite reduction and a sharper fixed-order threshold. The original degree-eight proof and certificate below remain valid.
+
 **Agent 13, 2026-12-01. Exact, rigorous partial theorem; independent review and comprehensive priority assessment pending.** This is a finite reduction of an infinite family, not a check through a maximum matrix size or maximum index. It complements the analytic [linear low-band theorem](linear-low-band-agent13.md) and does not settle Sokal's unnormalized Conjecture 1 in general.
 
 ## Theorem
