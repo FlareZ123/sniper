@@ -5,7 +5,7 @@ Agent 13, 1 December 2026; issue #966. Companions to [the all-transcendental bil
 **Theorems.**
 1. For every algebraic 0<q<1, any hypothetical positive Class 1 representing measure is carried on the nonnegative elements of R, where R is Z[q,q^(-1)] intersected with the valuation rings at all finite places v of Q(q) with v(q)>0. Write qR intersect Z=M Z. If M>=2, every positive atom has an integer residue modulo qR; if its least positive residue is r in {1,...,M}, its real value is >=r-q.
 2. Suppose m>=0, m+1<M, and for every x in [m+1-q,m+1] some grouped inverse coefficient E_J(x) with J>=1 is negative (J may depend on x). Then no Stieltjes law exists. In particular it suffices that 1+(1-q^2)(m+1-q)-q^2(1-q)^2(m+1-q)^2<0. This criterion does not require signed affine contraction.
-3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q in [5/6,9/10] (explicit certificate below), and every rational q sufficiently close to 1, is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
+3. For each compact K contained in (1,infinity), there exists q_K<1 such that, for every q in (q_K,1) and x in K, some E_J(x) is strictly negative. Consequently **every rational q in (2/3,49/50] (explicit certificates below), and every rational q sufficiently close to 1, is excluded**, as is every algebraic q sufficiently close to 1 with M>=4. (The threshold here is existential, not an explicit certified numerical endpoint.)
 4. The endpoint-weighted absolute affine norm V_w(q,x) of the earlier theta-weighted certificate has liminf_(q↑1) V_w(q,x)>1 for each fixed x>1. Hence that particular global absolute-contraction route cannot certify the entire subunit interval.
 
 ## 1. Arithmetic support theorem
@@ -153,3 +153,34 @@ The [exact interval checker](check-class1-negative-interval-agent13.cpp) (source
     ./checkneg 5 6 9 10 2 1 3 1 50
 
 The exact local run accepted 1,659,464 leaves (3,318,927 total visits), maximum depth 22, with negative index at most 50. The executed local source matches the repository blob exactly. This covers the full closed rectangle q in [5/6,9/10], x in [2,3], including all algebraic and transcendental pairs. For rational q=p/r in this interval, p>=5, so M=p>=4; take m=2 and [m+1-q,m+1] subset [2,3]. The residue theorem excludes all these rationals, not only high-denominator parameters. It equally excludes algebraic q in the band satisfying M>=4. No finite Hankel witness degree or explicit near-unit threshold is claimed. Independent review pending.
+
+## 7. Faster conditional certificates and exclusion of every rational in (2/3,49/50]
+
+A second [exact checker](check-class1-negative-interval-v2-agent13.cpp), tested source blob `ba9b3ec1df6f5bc8f125215b8681f6cd0012de62`, improves the interval recurrence in section 6. To certify existence of a negative coefficient, assume all e_0,...,e_N are nonnegative on a hypothetical point in the rectangle. At each step intersect the enclosure from the positive propagation recurrence with the independent enclosure from
+
+    e_j = 1 - sum_(i<j) L_(j-i)(q^i x) (B_i/B_j) e_i.
+
+If their intersection is empty or has strictly negative upper endpoint, the hypothesis is impossible on that entire rectangle. Otherwise intersect it with [0,infinity) before proceeding. This is valid conditional interval propagation: at any point satisfying the hypothesis the true normalized coefficient belongs to both enclosures and is nonnegative. It does NOT assert that every coefficient before the final index is positive at every point. Arithmetic overflow or a surviving nonnegative hypothesis causes subdivision, with exact outward integer rounding and both closed children covering their parent.
+
+Compile the second checker without NDEBUG and run the following completed exact cases. The eight endpoint integers are numerator/denominator pairs, then the coefficient cap N.
+
+| q interval | x interval | Arguments | Accepted leaves | Visits | Max depth | Max coefficient index |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [2/3,4/5] | [3,4] | `2 3 4 5 3 1 4 1 100` | 692491 | 1384981 | 25 | 25 |
+| [4/5,5/6] | [13/6,3] | `4 5 5 6 13 6 3 1 100` | 291346 | 582691 | 21 | 44 |
+| [9/10,19/20] | [2,3] | `9 10 95 100 2 1 3 1 80` | 225820 | 451639 | 20 | 80 |
+| [19/20,97/100] | [2,3] | `95 100 97 100 2 1 3 1 100` | 84252 | 168503 | 17 | 98 |
+| [97/100,49/50] | [2,3] | `97 100 98 100 2 1 3 1 160` | 63436 | 126871 | 17 | 123 |
+| {3/4} | [47/16,7/2] | `3 4 3 4 47 16 7 2 50` | 175 | 349 | 8 | 24 |
+
+Together with section 6 this covers every rational q=p/r in (2/3,49/50], as follows. On [2/3,4/5], if p>=5, take m=3; the parent b+3 lies in [3,4] and m+1<M=p. On [4/5,5/6], p>=4 and take m=2: b+2 in [3-q,3] is contained in [13/6,3]. For [5/6,49/50] use m=2, x in [2,3]. The only reduced rational points of (2/3,4/5) with numerator less than five are q=3/4. Resolve it by the following direct singleton argument.
+
+**The q=3/4 exception.** Here R=Z[1/4], M=3, and every base b=1 or b=1-q^k is 1 modulo qR=3R. Choose a positive-mass base b. Then b+1 has residue 2 and is a positive-mass atom, by the T_0 singleton equation. Its smaller scaled parents q^i(b+1) for i>=1 have residue 0 and are less than 3-q=9/4, so all are absent. Larger scaled parents q^(-i)(b+1) are outside R. Thus the image y=1+q(b+1) receives only the strictly positive E_1 contribution from b+1; y has residue 1. Its translate x=y+1=2+q(b+1) has residue 2, hence also positive mass, and x is in [47/16,7/2].
+
+To isolate this x as a parent of 1+q^J x, larger scaled parents are again outside R. For i>=2, q^i x<= (9/16)(7/2)=63/32<9/4 and has residue zero, so absent. For i=1, qx=2+z where z=1/16+(9/16)b lies in [13/64,5/8]. Since qx has residue 0 and qx-1 has residue 2, the T_0 singleton equation twice would force positive mass at z in (0,1). This requires z=1-q^ell for an integer ell>=1. If b=1-q^k, then
+
+    q^ell = 3/8+(9/16)q^k.
+
+If b=1 the same equation has the last term zero. The right side has 3-adic valuation exactly one (the first term has valuation one and the other term at least three, or is zero), so ell=1. But the right side is at most 3/8+(9/16)(3/4)=51/64, and equality to q=3/4 in the finite k case would require q^k=2/3, impossible by 3-adic valuation. In the b=1 case it is 3/8, not 3/4. Therefore qx is absent as well. (The bound 51/64 is not needed for this valuation argument.)
+
+The exact last row gives some negative E_J(x). The singleton equation at 1+q^J x has no other parents, a contradiction. This completes the entire claimed rational band, including 3/4. The endpoint 2/3 is not proved here. The interval (49/50,1) is covered only sufficiently near 1 by the existential theorem in section 4, not necessarily throughout. Independent review pending. No new original count.
