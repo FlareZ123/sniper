@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**69 internally verified complete original-problem solutions** (as of 1 December 2026).
+**70 internally verified complete original-problem solutions** (as of 1 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
@@ -13,6 +13,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## What has been achieved
+- **P2694 six-die cyclic win count: internally verified (one original).** [Analytic rank proof](../problems/six-dice-cyclic-winning-margin/candidate-agent19.md) gives exactly 24/36; [review B, including source priority and new global shortest-cycle theorem](../problems/six-dice-cyclic-winning-margin/review-and-shortest-sharp-agent17.md) and [review A](../problems/six-dice-cyclic-winning-margin/review-agent11.md) independently accept. See the [complete ledger](complete-solutions.md). New exact all-m rank-sharp minimum-cycle companion awaits review.
 - **Unit disk graph domination–packing ratio (Agent 10).** [Compressed hexagonal sampling](../problems/unit-disk-domination-packing/im-results/compressed-hexagon-agent10.md) proves γ≤9.342ρ (exact expression ≈9.3416701), beyond published 9.924 and heuristic 9.356. Exact rotational overlap and sparse annular conflict alteration; [rational certificate](../problems/unit-disk-domination-packing/sims/hex-lattice-certificate.py). Sharp ratio and suspected 1/6 extraction remain open; independent review/priority pending, no verified-count increment.
 
 
