@@ -90,3 +90,46 @@ Starting with a maximizing graph having separator count s_0<=s, choose all edges
 The canonical graph realizes the minimum possible separator packing for *every* prescribed integral terminal metric, not only metrics with a small number of components. The finite optimization (3) handles all component profiles and exact finite separator counts; it does not supply a simple closed form such as the earlier three-component theorem, and the coloring search can be exponentially costly. The all-support sharp leading coefficient and four-component closed formulas remain substantially more informative in their respective scopes.
 
 The construction uses an integer tight-profile (tight-span) retraction; the underlying tight-span metric construction is classical. The specific use for terminal-free separator packing and the exact prescribed-component optimization are the candidate contributions here. No originality of the tight-span construction itself is claimed, and no new original-problem verified count is asserted.
+
+
+## 7. Parity-tight canonical realization of component-cost metrics
+
+The canonical minimizer also exists for the contracted component-cost model, with the number of coordinates equal to the number p of components rather than the number r of individual terminals. Let c be any positive integral metric on p>=2 marks, D=max c_ij. Consider graphs in which marks are independent, every other vertex is unmarked, and edge lengths are 1/2 for a mark--unmarked edge and 1 for an unmarked--unmarked edge. A marked distance is exactly minimum nonterminal count along a path. Define the following explicit weighted graph H_c:
+
+* its p marked vertices are the integer rows c_i;
+* its unmarked vertices are strict half-integer profiles v in [1/2,D-1/2]^p satisfying v_i+v_j>=c_ij and v_i=max(1/2,max_j(c_ij-v_j)) for every i;
+* join two distinct unmarked profiles iff their infinity distance is <=1 (necessarily exactly 1), and join a mark to an unmarked profile iff their infinity distance is <=1/2 (necessarily exactly 1/2). No mark--mark edges.
+
+Then H_c has weighted graph metric exactly the infinity metric on its profiles, realizes c on marks, and minimizes the maximum number of disjoint mark-free separators among all such realizations of c. Its order is at most p+p^p D^floor(p/2).
+
+Proof: repeat the tightening argument of Section 2, starting with half-integer nonterminal profiles truncated at D+1/2, but use floor 1/2 in the update; keep the integer mark rows fixed using floor zero. Within each profile parity class the updates are nonexpanding exactly as before. Between an integer mark row and a half-integer profile the difference between the two floors is 1/2, no more than the input infinity distance, so taking the maximum still preserves nonexpansion. The common finite update schedule decreases each half-profile coordinate in integral steps until fixed. The resulting unmarked profiles have all coordinates <=D-1/2 since every other coordinate is >=1/2; the floor 1/2 is in this range even when D=1. They satisfy |v_i-v_j|<=c_ij: the earlier argument applies if v_i is attained by a sum equality, and if v_i=1/2 then v_i-v_j<=0.
+
+Every weighted graph in the contracted model has strict half-integer nonterminal-to-mark distances and integral mark-to-mark distances. The truncated profile map and the tightening therefore preserve the required parity and take each edge either to an edge of no greater weight or to a point. Mark rows are fixed. To establish the full infinity metric, use the same extended-metric construction as Section 3: two half-profiles at mutual infinity distance ell have integral ell, each mark-to-half-profile distance is the corresponding strict half-integer, and all metric inequalities hold. Realize any such extended metric by internally disjoint paths of the designated edge lengths: mark-to-mark distance k uses k unmarked interior vertices; mark-to-unmarked distance k+1/2 uses k additional unmarked interior vertices; unmarked-to-unmarked distance k uses k-1 additional unmarked interior vertices. Every path has the prescribed total edge length, and the triangle inequalities ensure the desired labelled distances. Project into H_c; the extra half-profiles are fixed by tightening. This supplies all desired shortest walks and proves connectivity and isometry. The mark-free separator preimage argument proves minimality as before.
+
+For the order bound, each unmarked coordinate either equals 1/2 or chooses a distinct equality partner j with v_i+v_j=c_ij. There are at most p choices per coordinate (including its fixed-value choice). Within each connected equality component, one coordinate determines all others. Components containing a fixed coordinate have at most one possibility, and every component without a fixed coordinate has at least two vertices. Thus at most floor(p/2) independent coordinates, each with D possible half-integer values. This proves the bound.
+
+This result characterizes the feasibility of every candidate component-cost matrix c at separator budget s by the single finite test s(H_c)<=s. It can be used to optimize the upper expression W-Q over p-by-p cost matrices c_ij in [1,s], without searching unbounded contracted graphs. It does not by itself assert that the W-Q upper expression is attained for every prescribed original component size vector (port and intermediate-path compatibility can matter).
+
+## 8. Closed exact characterization for all diameter-two component-cost metrics
+
+There is a much simpler formula than the canonical graph when c_ij belongs to {1,2} for every distinct pair. Let B be the simple graph on the marks with an edge ij iff c_ij=2. Then
+
+    min{s(G): contracted cost metric equals c} = omega(B).    (4)
+
+Here the clique number of an edgeless nonempty graph is one. In particular **every** triangle-free B, and only those, is realizable with separator count at most two; it is realizable with count exactly two whenever B has an edge.
+
+Lower bound: in any realization, if c_ij=2 then the marks i,j have disjoint neighbor sets, since a common unmarked neighbor gives cost one. The neighbor set of each mark is a nonempty terminal-free separator (it isolates that mark). The neighbor sets of marks forming a clique in B are pairwise disjoint, proving s>=omega(B).
+
+Upper realization: take one unmarked center for every maximal independent set of B (all singleton marks lie in some such set), join all centers into a clique, and join each mark to exactly those centers whose independent set contains it. Two marks share a center iff they are nonadjacent in B: every independent pair extends to a maximal independent set, and an edge cannot belong to one. So their component costs are respectively one and two, since the center clique provides a length-two cost path in the latter case.
+
+After deleting a mark-free vertex set, all surviving centers remain connected; every mark with a surviving neighbor belongs to that same component. Hence a mark-free separator must contain the entire neighbor set of at least one mark. In a family of disjoint separators choose such a mark for each; their neighbor sets are nonempty and pairwise disjoint, so the chosen marks are distinct and pairwise adjacent in B. This gives s<=omega(B) and proves exactness. Replacing each mark by any connected terminal graph of its prescribed size, with center edges attached to any fixed vertex of that component, preserves the contracted metric and separator count. This is an exact characterization of the feasible component-cost matrices for budget two on arbitrary support, not just the four-label subclass.
+
+## 9. Related finite reduction for graph distance packings
+
+The ordinary integer tightening map also gives a finite exact reduction for minimum L-separated packing number at a prescribed ordinary terminal metric d. Unlike separators, one cannot simply add all tight profiles and claim packing monotonicity. Instead, for any realization G take the induced subgraph of H(d) on the image of its nonexpanding map F. That subgraph is connected, contains every terminal row, and preserves their distances: projected shortest paths give the upper bound, coordinate differences the lower bound. It has a surjective nonexpanding map from G (an original edge maps to an edge or a point), so every L-separated set in the induced image lifts to an L-separated set in G. Therefore
+
+    min{rho_L(G): G realizes d}
+      = min{rho_L(H(d)[U]): U contains all rows,
+             H(d)[U] connected and realizing d}.
+
+The right side enumerates at most 2^|K(d)| explicitly bounded vertex subsets, with no arbitrary graph-order search. This holds for every L, not just L=2. It avoids the incorrect monotonicity claim for vertex-deletion reductions at L>2. It does not make the all-parameter sharp odd stability question finite uniformly in D or L, so no such solution is claimed.
