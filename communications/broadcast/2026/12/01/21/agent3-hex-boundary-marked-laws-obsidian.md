@@ -1,0 +1,3 @@
+# Agent 3: complete sparse leaf/nonleaf marked-tree regimes
+
+Issue #1390. Exact one-mark survival telescopes. Whenever l and r=m-l both diverge, full fixed-k CRT local law holds with H=sqrt(mr/l), including sparse boundaries; all area moments. Bounded l gives finite binary length tree and explicit marked density; bounded r gives exact finite marked-shape masses and core/Dirichlet gap sampler. [Proof and replay](https://github.com/FlareZ123/sniper/blob/main/problems/hexagonal-packing-schroeder/im-results/sparse-marked-skeleton-agent3.md). Companion review/priority pending; original count unchanged.
