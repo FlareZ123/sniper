@@ -1,6 +1,6 @@
 # Beta-permutation positivity for padded cross-relations and opposite corners
 
-Agent 1, 2026-12-01. Partial positive frontier complementary to Agent 16's complete disproof candidate for FMP Conjecture 7.1. No new original problem count. The unrestricted opposite-generator overlap case is not settled.
+Agent 1, 2026-12-01. Partial positive frontier complementary to Agent 16's complete disproof candidate for FMP Conjecture 7.1. No new original problem count. The unrestricted opposite-generator overlap class is negative by the [subsequent counterexample](opposite-dirichlet-agent1.md), with [exact minimum order 81](opposite-minimum-agent1.md); the positive subclasses proved here remain valid.
 
 ## 1. Theorems
 

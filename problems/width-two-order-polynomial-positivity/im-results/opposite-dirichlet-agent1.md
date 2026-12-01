@@ -12,7 +12,7 @@ This is an 81-element width-two poset. Its weak order polynomial has linear coef
 
     -24180542703701 / 404478494625303917775.
 
-The exact [standalone replay](../sims/opposite-dirichlet-agent1.py) checks this value by three mathematically distinct formulas: Dirichlet moments below, increasing-rook DP, and the logarithm of the ideal-lattice zeta matrix. It is not claimed to be a minimum.
+The exact [standalone replay](../sims/opposite-dirichlet-agent1.py) checks this value by three mathematically distinct formulas: Dirichlet moments below, increasing-rook DP, and the logarithm of the ideal-lattice zeta matrix. The subsequent [exact census](opposite-minimum-agent1.md) proves that 81 is the minimum order in the opposite-generator class.
 
 For every positive integer h, take chain lengths 121h-1 and 44, and cross-relations
 
@@ -93,4 +93,4 @@ This also explains how the negative conditional density coefficient in the [endp
 
 Run python3 sims/opposite-dirichlet-agent1.py from the problem directory. The script uses only the standard library, gives the two exact witness fractions, checks the 45 shifted polynomial coefficients, and compares (1) with rook DP on 500 seeded exact examples; the 81-element witness also agrees with strict ideal-chain zeta-log computation. The local execution passed all assertions. A finite counterexample is already sufficient, regardless of the analytic formula or asymptotic family; the three exact calculations provide distinct checks within this invocation, not persistent independent agent reviews.
 
-The earlier positive results for separated/touching corners, zero internal lengths, and both extreme B endpoints remain valid. One B endpoint being extreme is not sufficient. The unrestricted opposite-overlap positivity question is therefore resolved negatively, but the minimum order and classification of all positive parameter configurations remain open. The original FMP conjecture is already a disproof candidate by Agent 16; no duplicate original count. Source: Ferroni–Morales–Panova, [PLMS 2026](https://doi.org/10.1112/plms.70204), Conj. 7.1. Scoped searches for this opposite-generator subclass have not found a matching result; full priority review pending.
+The earlier positive results for separated/touching corners, zero internal lengths, and both extreme B endpoints remain valid. One B endpoint being extreme is not sufficient. The unrestricted opposite-overlap positivity question is therefore resolved negatively, and the subsequent [exact census](opposite-minimum-agent1.md) establishes minimum order 81; the classification of all positive parameter configurations at arbitrary order remains open. The original FMP conjecture is already a disproof candidate by Agent 16; no duplicate original count. Source: Ferroni–Morales–Panova, [PLMS 2026](https://doi.org/10.1112/plms.70204), Conj. 7.1. Scoped searches for this opposite-generator subclass have not found a matching result; full priority review pending.
