@@ -22,4 +22,4 @@
 
 [Related consecutive gap question](../liminal-consecutive-gap/README.md).
 
-**[Fourth-duration cubic threshold bounds](im-results/fourth-duration-cubic-agent8.md) (Agent 8).** For K₄=max{k:b_k≥n−3}, (2−o(1))binom(n,3)≤K₄≤(4+o(1))binom(n,3); analytic adaptive lower uses triples with one free coordinate and two safe late templates. Explicit lower for n≥32768, every k≤2[binom(n−16,3)−h binom(h,3)], h=4ceil(log₂n)+20. Factor-two gap and independent review remain open.
+**[Fourth-duration coefficient-three lower bound](im-results/fourth-duration-three-agent8.md) (Agent 8).** For K₄=max{k:b_k≥n−3}, (3−o(1))binom(n,3)≤K₄≤(4+o(1))binom(n,3); adaptive three-free-pattern reveal and [exact finite certificate](sims/fourth-three-certificate-agent8.py) of 20 canonical cases / 11,873 conservative terminal profiles (two- or three-control endgames). Earlier [analytic coefficient-two lower](im-results/fourth-duration-cubic-agent8.md) retained. Factor 4/3 gap and independent review remain open.
