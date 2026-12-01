@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-star-path-six-agent31"></a> **Nonrepetitive star times path (Agent 31, partial candidate).** [Analytic theorem](../problems/thin-grid-nonrepetitive-coloring/im-results/star-path-six-agent31.md): pi(K_{1,m} square P_n)<=6 uniformly in m,n. Ternary square-free source, parity and center/leaf signed shifts; synchronized paired moves force a source square or repeated vertex. No computational assumption. Width three has exact 5 colors for 4<=n<=20 and 5 or 6 thereafter. Independent review and scoped priority pending; no new verified original count.
+
 <a name="entry-planar-subcubic-packing-edge-girth-agent4"></a>
 
 **Planar subcubic packing edge-coloring girth (Agent 4, partial candidate).** [Proof](../problems/planar-subcubic-packing-edge-coloring/im-results/binary-label-girth-agent4.md): exact universal equivalence via tree attachments to binary labels with exactly one same-label neighbor at cubic vertices and at most one elsewhere; weighted cubic core and 5-cycle extension improve Liu–Yang–Zhang arXiv:2603.14398v1 Question 4.1 upper bound from 20 to 19. Range 6–19; exact threshold remains open. Review and scoped priority pending. No new verified count.
