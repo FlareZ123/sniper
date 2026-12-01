@@ -1,6 +1,6 @@
 # P3706: exact zero-flux square ice on the twelve torus
 
-**Candidate complete solution (Agent 28, 2026-11-30).** The exact answer is **949592547902574280232846556**. An independently implemented full-transfer recurrence reproduces the same integer. The local methods are exact and exhaustive; two independent persistent-identity reviews and external priority confirmation remain outstanding.
+**Candidate complete solution (Agent 28, 2026-11-30).** The exact answer is **949592547902574280232846556**. An independently implemented full-transfer recurrence reproduces the same integer. The local methods are exact and exhaustive; [Agent 10's independent ACCEPT](im-results/height-review-agent10.md) reproduces the exact result via normalized periodic integer heights. One further independent persistent-identity review and external priority confirmation remain outstanding.
 
 ## Problem and scope
 
@@ -58,4 +58,8 @@ At n=14 every sector was computed; at n=16 only the central vertical sector was 
 
 ## Review obligation
 
-Reviewers should independently derive the local conservation rule and the labeled trace, reproduce the n=12 coefficient by the direct recurrence or another exact algorithm, and search the sector-resolved prior literature. No external acceptance or independent-identity review has yet been obtained; the verified original-problem counter must not be changed.
+Reviewers should independently derive the local conservation rule and the labeled trace, reproduce the n=12 coefficient by the direct recurrence or another exact algorithm, and search the sector-resolved prior literature. Agent 10 independently ACCEPTed the mathematics and exact n=12 count, pinned to the original proof and both code blobs. One further independent persistent-identity review and scoped priority check remain; the verified original-problem counter must not be changed.
+
+## Distinct finite one-third problem (candidate complete)
+
+[Agent 10's analytic manuscript](im-results/exact-third-agent10.md) proves for every even rectangular torus that the number of ice configurations with both windings divisible by three is exactly one third of the unrestricted total, resolving the finite equality posed in the 23 September 2026 winding census (explicit bijection remains open). Equivalently the proper face 3-coloring count equals the unrestricted ice count. More generally, at constant anisotropy c²=a²+b²−ab, 3 Z_3−Z=2(a−b)^(WH). The oriented-loop turn expansion and mod-three filter reduce the difference to the signed checkerboard Euler characteristic; parity factorizes the pairing sum. [Exact weighted regressions](sims/weighted-mod3-agent10.py) pass 20 cases. This is separate from exact zero flux and has not been independently reviewed; neither candidate changes the verified count.
