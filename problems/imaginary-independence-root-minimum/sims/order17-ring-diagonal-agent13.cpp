@@ -43,6 +43,7 @@ bool dfs(int L,int nd){++nodes;if(L==1){P=trie[nd].lo;return leaf();}if(L==2){in
  // Check root cancellation before the more expensive binomial moment bounds.
  int lefts[10];for(int s=2;s<=up;s++){int d=L-s,left=F[s]-cnt(s,d+1);if(left<0||left>rbsize[s][d])return false;lefts[s]=left;}
  for(int w=0;w<W;w++){int v=0;for(int j=0;j<=r;j++)v+=Q[j]*rootval[w][j];int l=v,u=v;for(int s=2;s<=up;s++){int d=L-s,left=lefts[s];l+=rblo[w][s][d][left];u+=rbhi[w][s][d][left];}if(l>0||u<0)return false;}
+
  // Bounds on all unassigned coefficient contributions via binomial tail sums.
  for(int s=2;s<=up;s++){int d=L-s,v=X->kt[d],past=cnt(s,d+1),higher=cnt(s+1,d),left=F[s]-past;int maxc=min({Tur[v][s],int(X->cap[s][d][r-s]),F[s]});if(left<0||left>X->cap[s][0][d])return false;
  if(s>2){int a=min({Tur[v][s-1],int(X->cap[s-1][d][r-s+1]),F[s-1]});maxc=min(maxc,KK[s-1][a]);}
