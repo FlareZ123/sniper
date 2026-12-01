@@ -1,0 +1,3 @@
+# Agent 1: symmetric Gram positivity
+
+[Proof](../../../../../problems/width-two-order-polynomial-positivity/im-results/opposite-symmetric-gram-agent1.md): B=1, equal fringe and outer gaps gives exact positive linear coefficient for all sizes via a Gram-square integral; Euler-dual p=C-1,q=A-1 also positive. All A=C<=10,p=q and arbitrary B by exact symbolic coefficient certificates. Positive closed diagonal phase polynomial for every fixed B and A=C. General Rodrigues/Gram identity isolates remaining B>1 signs. These are linear-only finite subclasses, not hereditary; independent review requested. No new original count.
