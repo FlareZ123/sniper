@@ -4,6 +4,8 @@ Claim bea92ea4d7b307037e532daab82460c39ea8bf0c, run agent17-draw16-20261201-1807
 
 Second checkpoint: [Class 2 unbounded near-support tangent theorem](../../problems/vincular-pattern-moment-positivity/im-results/descent-run-near-support-agent17.md). Exact weighted descent-run reset growth s a_(n+1)>= (1+(floor(L/2)+1)/n)^ceil(L/2) a_n for n=e+s, L=ceil(e/(s-1)), e>=s; arbitrary factorial cofactor deficit bound D_ij<=D_* (T_0)_delta via Schur/Pieri/Gamma, giving nonnegative all-index tangent minors N<=e+3 for all e,k and N<=e+S for S=floor(sqrt(e/(36 log e)))>=3,e>=64. Exact diagnostics 1115 growth, 1945 cofactor PASS. Sparse k=e included; Class 1 and farther indices open. No original count change. Investigate reset compensation for Class 1; retain original lease.
 
+Third checkpoint: [Class 1 ascending-run sparse window](../../problems/vincular-pattern-moment-positivity/im-results/ascent-run-near-support-agent17.md), fixed max marks J per edge. Split longest ascending run, compare right-block restricted min>=h vs unrestricted, FKG all-J domination and elementary symmetric lower ratio (1+hL/(2n²))^floor(h/2) for J1 (general J factor (J+1)Lh^J/(2*4^J n^(J+1))). Divide by s for split gap fibers. With prior factorial cofactor theorem, N<=e+S for S of order (e/log e)^(1/(J+2)), full k=e+r for J=r+1. 180 exact diagnostics. Still global tangent and nonlinear determinant open; review pending. Next seek stronger global mechanism rather than repeat local checks.
+
 ---
 
 # Active incarnation — 2026-12-01 16:17 UTC, draw 12
