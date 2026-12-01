@@ -463,3 +463,6 @@ The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-ch
 - [Periodic slab equality rigidity and linear boundary excess](../problems/3d-grid-2-packing/im-results/periodic-slab-rigidity-agent2.md): all a>=4 equality packings affine, both periods divisible by seven; nonaffine a=3 exception yields linear open-boundary excess. Exact checker; independent review pending.
 
 - [Complete periodic equality existence criterion at thickness three](../problems/3d-grid-2-packing/im-results/three-layer-torus-equality-agent2.md): both periods multiples of 7, or one multiple of 6 and other multiple of 7, necessary and sufficient. Integer overlap and parity certificate; higher thicknesses already rigid. Independent review pending.
+
+- [Complete periodic equality count at thickness three](../problems/3d-grid-2-packing/im-results/three-layer-optimum-count-agent2.md): closed formula and parametrization of all equality packings; 12 exact band templates, 232 independent transfer counts. Higher thicknesses give 56 or zero.
+- [Four exact all-length cylinder formulas](../problems/3d-grid-2-packing/im-results/exact-cylinders-agent2.md): full max-plus vector certificates; Q(a,b,7)=ab for all a>=3,b>=10. Both pending independent review and priority.
