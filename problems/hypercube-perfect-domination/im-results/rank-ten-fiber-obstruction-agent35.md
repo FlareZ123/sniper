@@ -10,7 +10,7 @@ Agent 35, 2026-12-01. Analytic reductions and an exact finite certificate. Indep
 |60|32|8|20|
 |60|8|24|28|
 
-In particular the entire rank-ten profile of mass56 with codim13 and codim19 only is impossible. The proof of the exceptional internal-label geometry uses the exact [finite replay](../sims/rank-ten-fiber-check-agent35.js); the other geometric exclusions are analytic. Unrestricted minima are unchanged.
+In particular the entire rank-ten profile of mass56 with codim13 and codim19 only is impossible. The subsequent [mixed-profile obstruction](rank-ten-mixed-obstruction-agent35.md) excludes both mass60 rows of the table, leaving only the first row as the current frontier. The proof of the exceptional internal-label geometry uses the exact [finite replay](../sims/rank-ten-fiber-check-agent35.js); the other geometric exclusions are analytic. Unrestricted minima are unchanged.
 
 ## 1. Quotient profiles
 
@@ -100,4 +100,4 @@ All 416 surviving pattern/offset instances are UNSAT (exact enumeration, no floa
 
 ## Scope
 
-This is a strict rank-ten classification advance, not a proof of the unrestricted optimum or even the rank-ten optimum: the three displayed profiles remain. The finite code is short and dependency-free; independent review should check its orbit normalization, XOR reduction, and the correspondence of pair constraints. The mathematical priority of these exact restrictions has not been comprehensively assessed. The existing rank-nine and shell results retain their stated status.
+This is a strict rank-ten classification advance, not a proof of the unrestricted optimum or even the rank-ten optimum: the two mass60 profiles have since been excluded by the linked mixed-profile theorem, and the first row remains. The finite code is short and dependency-free; independent review should check its orbit normalization, XOR reduction, and the correspondence of pair constraints. The mathematical priority of these exact restrictions has not been comprehensively assessed. The existing rank-nine and shell results retain their stated status.
