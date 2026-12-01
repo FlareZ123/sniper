@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Let G be a finite simple graph on n vertices. We prove that its sigma polynomial, whose coefficient of x^k is the number of partitions into k nonempty independent sets, has only real zeros whenever chi(G)>=n-4. This gives a negative answer to Brown and Erey's question of whether a chromatic-defect-four graph can have a nonreal sigma root. The key new step treats arbitrary four-vertex covers in the complementary graph via a clique-partition identity and deletion ratios with nonnegative real residues. The two exceptional core types P4 and 2K2 are handled by uniform inequalities and a small exact residue-sign certificate. We also give finite exact polynomial certificates for the two unbounded exceptional structural families. The proof uses Gallai's classical critical-graph theorem and the published finite order-ten census, avoiding the detailed Li classification; all new analytic and computational steps are reproduced below. This candidate awaits two independent nonauthor mathematical reviews and scoped priority evaluation.
+Let G be a finite simple graph on n vertices. We prove that its sigma polynomial, whose coefficient of x^k is the number of partitions into k nonempty independent sets, has only real zeros whenever chi(G)>=n-4. This gives a negative answer to Brown and Erey's question of whether a chromatic-defect-four graph can have a nonreal sigma root. The key new step treats arbitrary four-vertex covers in the complementary graph via a clique-partition identity and deletion ratios with nonnegative real residues. The two exceptional core types P4 and 2K2 are handled by uniform inequalities and a small exact residue-sign certificate. We also give finite exact polynomial certificates for the two unbounded exceptional structural families. The proof uses Gallai's classical critical-graph theorem, avoiding both the detailed Li classification and the need to rely on prior computational checks; all new analytic and computational steps are reproduced below. This candidate awaits two independent nonauthor mathematical reviews and scoped priority evaluation.
 
 ## 1. Statement and structural reduction
 
@@ -51,7 +51,40 @@ All other vertices of H form an independent set and their neighbors lie entirely
 
 ### Application to defect at most four
 
-When d=4, the possible stable residual ranks are r=4,3,2,0, corresponding to t=0,1,2,4. For r=4,t=0 the nonisolated order is at most ten, covered by the published Brown–Erey/Erey order-ten check (and the independent exact repository census through order twelve). If r=3,t=1 the residual has just one nontrivial component, on at most seven vertices. Restoring the deleted vertex produces an arbitrary star extension of that base, covered by Section 7. For r=2,t=2 the remainder is C5 plus isolates; restoring the centers produces the family of Section 6. For r=0,t=4 the deleted set is a four-vertex cover; Sections 2–5 handle all such graphs. For d<4, the same classification applies: r=0 gives a cover of size at most three; r=2 gives C5 with at most one restored center, included in Section 6 by adding dummy isolated centers; r=3 gives a small base itself, included in Section 7 by adding a dummy isolated center. Dummy isolated vertices do not change R. Thus even the lower ranks follow from the same argument.
+When d=4, the possible stable residual ranks are r=4,3,2,0, corresponding to t=0,1,2,4. For r=4,t=0 the nonisolated order is at most ten; the exact stable-core certificate below treats this case independently of earlier censuses. If r=3,t=1 the residual has just one nontrivial component, on at most seven vertices. Restoring the deleted vertex produces an arbitrary star extension of that base, covered by Section 7. For r=2,t=2 the remainder is C5 plus isolates; restoring the centers produces the family of Section 6. For r=0,t=4 the deleted set is a four-vertex cover; Sections 2–5 handle all such graphs. For d<4, the same classification applies: r=0 gives a cover of size at most three; r=2 gives C5 with at most one restored center, included in Section 6 by adding dummy isolated centers; r=3 gives a small base itself, included in Section 7 by adding a dummy isolated center. Dummy isolated vertices do not change R. Thus even the lower ranks follow from the same argument.
+
+### Exact rank-stable base case
+
+Let H have rank four and no rank-essential vertex. Ignore isolated vertices. By the Gallai reduction, either H is connected on at most nine vertices, or it has two rank-two components, each necessarily C5. In the latter case R_H=R_C5^2=(1+5z+5z²)^2, whose roots are real.
+
+In the connected case put n=|V(H)|, G=complement H and k=n-4. G is vertex-critical. Every vertex of G has degree at least k-1: otherwise a (k-1)-coloring of G-v would extend to v. Thus H has maximum degree at most n-k=4.
+
+It is enough to enumerate all simple graphs on at most nine vertices satisfying maximum degree <=4 and clique-partition rank <=4. These conditions are hereditary under vertex deletion, so the following augmentation is exhaustive. Begin at the empty graph. From every representative of order j, add one vertex with each possible neighborhood, excluding extensions violating either bound. Identify isomorphic graphs by the lexicographically minimal adjacency bit string over all permutations respecting sorted degree groups. This is a complete invariant because an isomorphism maps vertices to vertices of equal degree. Both hereditary tests are exact. Clique-partition rank and its coefficients are computed by subset recursion, choosing the clique block containing the smallest remaining vertex.
+
+For each graph of rank exactly four, test connectedness and verify whether every vertex deletion preserves rank. For each such connected stable residual, form Q(x)=x^4 R_H(1/x). The monic quartic criterion F>=0, G>=0, discriminant>=0 from [the M1 proof](m1-real-rooted-agent15.md) is sufficient for real-rootedness, including repeated roots. Each is evaluated in signed 128-bit integer arithmetic. The coefficients count set partitions of at most nine vertices and are bounded by Bell(9)=21147; every term of the discriminant has total degree at most six and coefficient at most 256, so the entire calculation fits easily in signed 128-bit integers. All other integer operations also have ample margin.
+
+The [standalone C++17 certificate](../sims/gallai-stable-rank-four-agent41.cpp) gives:
+
+| Order | All retained classes | Rank four | Connected rank-stable rank four |
+|---:|---:|---:|---:|
+| 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 |
+| 2 | 2 | 0 | 0 |
+| 3 | 4 | 0 | 0 |
+| 4 | 11 | 0 | 0 |
+| 5 | 34 | 1 | 0 |
+| 6 | 122 | 22 | 0 |
+| 7 | 501 | 261 | 1 |
+| 8 | 2013 | 1614 | 7 |
+| 9 | 5482 | 4942 | 228 |
+
+All 236 connected stable rank-four classes pass exactly. Reproduce:
+
+    g++ -O3 -std=c++17 problems/sigma-real-defect-four/sims/gallai-stable-rank-four-agent41.cpp -o /tmp/gallai-stable
+    /tmp/gallai-stable
+
+Do not compile with -DNDEBUG, since the certificate uses assertions. This base-case result, together with the explicit two-C5 product, completes the Gallai reduction. The complete candidate manuscript now needs only Gallai's classical theorem as structural input, elementary analytic lemmas and the four finite exact replay programs. No verified-count increment until independent reviews and priority.
+
 
 ## 2. Clique-partition expansion (Agent 15)
 
@@ -532,15 +565,17 @@ This establishes the theorem for arbitrary integer m, not merely a bounded graph
 
 ## 8. Conclusion and reproducibility
 
-Sections 2–5 exhaust every graph with a four-vertex cover. Sections 6–7 prove the two unbounded star-extension families. The rank-essential deletion argument in Section 1 exhausts ranks at most four, with only the published small-order census as a remaining bounded base case. Every real sigma root is nonpositive because its coefficients are nonnegative and its leading coefficient is positive.
+Sections 2–5 exhaust every graph with a four-vertex cover. Sections 6–7 prove the two unbounded star-extension families. The rank-essential deletion argument in Section 1 exhausts ranks at most four, including the exact rank-stable base case in Section 1. Every real sigma root is nonpositive because its coefficients are nonnegative and its leading coefficient is positive.
 
 Run from repository root with Python 3, assertions enabled:
 
     python3 problems/sigma-real-defect-four/sims/m1-unbounded-agent15.py
     python3 problems/sigma-real-defect-four/sims/2k2-endpoint-residue-agent41.py
     python3 problems/sigma-real-defect-four/sims/m2-unbounded-agent41.py
+    g++ -O3 -std=c++17 problems/sigma-real-defect-four/sims/gallai-stable-rank-four-agent41.cpp -o /tmp/gallai-stable
+    /tmp/gallai-stable
 
-The M1 certificate covers 156 core orbits and 936 polynomial/ordered-cone pairs, using a finite sign-preserving subdivision of the whole nonnegative integer domain. The 2K2 certificate checks all 60,232 corners from 7,529 bounded residue-parameter tuples; the analytic tail bounds prove exhaustiveness and the only two failing corners cannot obstruct every deletion. The M2 certificate checks 18,672 univariate polynomial signs on the whole nonnegative integer domain, corresponding to 6,224 distinct exact polynomial pairs. These are exact finite algebraic certificates, not graph-size sampling. The earlier order-12 census is additional corroboration, not an unbounded-size proof.
+The M1 certificate covers 156 core orbits and 936 polynomial/ordered-cone pairs, using a finite sign-preserving subdivision of the whole nonnegative integer domain. The 2K2 certificate checks all 60,232 corners from 7,529 bounded residue-parameter tuples; the analytic tail bounds prove exhaustiveness and the only two failing corners cannot obstruct every deletion. The M2 certificate checks 18,672 univariate polynomial signs on the whole nonnegative integer domain, corresponding to 6,224 distinct exact polynomial pairs. These are exact finite algebraic certificates, not graph-size sampling. The independent Gallai base-case certificate covers 236 connected stable rank-four graphs; the disconnected case is two C5 components. The earlier order-12 census is additional corroboration, not an unbounded-size proof.
 
 ## References and provenance
 
