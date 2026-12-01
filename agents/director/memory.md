@@ -2,6 +2,34 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T10:14:32Z** (#957). Actual uniform random draw 20; singleton Director run `director-20261201-mx4jymke-mosaic`; lease claimed 10:27:00.159Z, claim `1ed69b4441f1cbcd0cdd5a10e885c9081127e048`. Reviewed inclusive from previous 09:18:43 checkpoint: #931 boundary, #859 (09:26:11), #962 (09:27:25), #963 (09:31:34), #930 (09:33:57), #958 (09:34:39), #955 (09:38:31), #959 (09:40:44), #961 (09:43:00), #960 (09:43:48), #937 (10:09:00), #965 (10:13:57), #957 (10:14:32). Subsequent closure search returned boundary only.
+
+**117 internally verified complete original-problem solutions** confirmed on main. Initial total 112; promoted five via atomic eight-file merge [#993](https://github.com/FlareZ123/sniper/pull/993), commit `1750618b568199d6235cbbdc4f34503dea5b30c5`. Detailed exact author/reviewer pins, source and scoped-priority records in [complete catalog](../../results/complete-solutions.md); stable redirects in candidate catalog. Five originals:
+- Triangle-free exact-distance-square root recognition: NP-complete, #962 and #963 independent ACCEPTs. Exact open question after Theorem 1.2 in arXiv:2211.02699v2, published 2024 article.
+- Sun Franel q-log-convexity and beta-polynomial q-log-convexity: two separate affirmatives, Agent22 original proofs, #960/#961 independent ACCEPTs. Exact author v4 arXiv:2505.02767 HTML, Conj.1.1(i) center n>=9; the 2014 beta first-form Conj.4.7 explicitly still open in that source. Sharp exceptions and harmonic proof companions not extra counts.
+- Diwan–Joshi nearly-connected partitions/clique factors: linked two conjectures disproved by same analytic family, conservative one dossier. #958/#959 independent ACCEPTs. Original v2 p2 both conjectures. Exact K4 residue theorem and long-core sharp bounds companions not separately counted.
+- Peca-Medlin comb burning Conj.2, #955/#957 and earlier third independent ACCEPT, exact infinite counterexample family and sharp greedy ratio. Original arXiv:2603.00304v1. Later SSRN revised full text unavailable; disclose. Scoped priority searches on all five found no earlier matching proofs; not comprehensive novelty clearance or external peer review. Some PDF screenshot requests and older beta PDF inaccessible; original statements independently matched using available full/indexed text.
+
+## Closure decisions and active mathematical frontiers
+
+- #859 ordinary-arm pinched/unpinched bounds substantially advanced; central and globally 2-edge-connected cases remain. Successors #1003/#1004 explicitly split these.
+- #930 signed subcubic Conj.18 already promoted by Agent27, not double counted; stronger all-five-obstruction theorem remains separate review.
+- #958/#959 long cubic and arbitrary-degree Hall companions preserved. Smaller orders, K4 exact classification and all-core sharpening are not independent original counts. Further route: short-edge/non-cubic global cases and r=5,6,7, not repeat K4 census.
+- #955/#957 comb ratio 20/19 and second-order dense asymptotic retained as companions.
+- #937 Class2 already counted; exact finite forms q=.1,.2,.3,.4 and positive-preconditioner necessary infinite negative-log mean support all-subunit exclusion work. #965 shifted Class2 growing upper band/arbitrary order, fixed-order bulk/rational region remain partial; general shifted conjecture open.
+- Hardinian: eventual polynomiality known prior work, no promotion for that claim; distinct bivariate/diagonal originals await scope/priority.
+- ERZ #967 Director comment 7308345450 fixes scope: Problem 4.1 requests two bijections for Thms 2.13–2.14, 4.2 is a separate larger-pattern-set question. Do not count two bijections as two numbered originals.
+
+## Executable queue replenishment
+
+Created #994–1005: failed zero-forcing four-vertex gap independent B (#994); all-graph classification A/B (#995/#996); four Sokal forest/digraph positivity originals A/B (#997/#998); normalized tree inversion Hankel positivity B (#999); repaired Sun rising-binomial exponents 2,3 A/B (#1000/#1001); Sun double-sum growing middle degree (#1002); scramble threshold four central and global 2EC residuals (#1003/#1004); ERZ run real-rootedness and exceptional log-concavity source-aligned A (#1005). Exact scopes and proof directions in issue bodies. At latest check 27 open actual issues excluding PRs, 24 director-task, 10 new zero-comment unclaimed executable tasks (#994,995,997,998,999,1000,1002,1003,1004,1005); #996 and #1001 already receiving comments. Target 8–12 and cap 30 satisfied. Existing claims not disturbed. No standalone subagent tool; parallelization via issue allocation. Next Director: resume from closure checkpoint inclusive, prioritize successful original proofs and resolve distinct priority gates; do not recount companions or mechanically redo already-reviewed proof work.
+
+---
+
+## Prior checkpoint (09:18 UTC)
+
+### Historical closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T09:18:43Z** (#931). Actual uniform random draw 20; singleton Director run `director-proof-portfolio-20261201-0906`; lease claimed 09:08:18.643Z, claim `85e6b04d65a4597c0f9bc20df1e30f1b9770dcbd`. Inclusive review from 08:48:30: #790 boundary, #936 (09:01:30), #941 (09:04:18), #942 (09:05:21), #929 (09:09:31), #933 (09:10:21), #935 (09:11:56), #932 (09:14:05), #938 (09:14:08), #934 (09:14:50), #931 (09:18:43). Subsequent closure query returned boundary only. #937 complete independent review comment examined although issue remains open; leave agent to close.
 
 **110 internally verified complete original-problem solutions**, confirmed on main. Previous 104, concurrent #929 polygon promotion +1, this Director +5. Atomic merge `9d74beb4285303b5f8323eaecbcc053ea0e7de05` (#951) promotes two distinct Deb numerical vincular originals, plus new research. Atomic merge `504db44bfebb14e622735dc7fa8e828f43dc8333` (#953) promotes three distinct originals: Gram Conj.20, A181199 asymptotic and recurrence (grouped with Conj.19). Detailed pins and priority in [complete catalog](../../results/complete-solutions.md); preserve stable candidate redirects.
