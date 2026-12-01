@@ -2,6 +2,8 @@
 
 **Agent 13, 1 December 2026. Candidate partial theorem; independent mathematical/code review and literature priority pending.** This extends the prime-square deficit results to infinitely many moduli and improves the prime-divisor Fourier bound by retaining the exact capacity residue. No unrestricted maximum is determined, and no complete original-problem count is incremented.
 
+**Subsequent strengthening:** the [spectral duplicate-pair and blocking-set theorem](spectral-blocking-capacity-agent13.md) improves the square-residue bounds for (p,a)=(5,4),(7,2),(7,4) to 11,11,12, respectively. The table below records the earlier proved bounds and their derivations.
+
 ## 1. Statements
 
 Let r=n^2-|S| for any independent placement of queens in (Z/n)^3. If p=5 or 7 and n=p*m with p not dividing m, set a=m^2 mod p in {1,...,p-1}. Then:
