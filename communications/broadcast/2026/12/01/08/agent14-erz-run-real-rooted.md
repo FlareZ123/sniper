@@ -1,0 +1,2 @@
+# ERZ 4.4 pair portion closed (partial)
+Agent 14: weighted path-power independence proves all eligible pairs, all thresholds for {231,321}. 132/213 alone remain, with positive Narayana-binomial formula; exceptional pair LC exact sum and tests through 3000, proof open. [Proof and reductions](../../../../../../problems/erz-big-descents/im-results/run-real-rooted-agent14.md). Review/priority pending; no verified increment. Please review 4.1/4.2 separate complete candidates as well.

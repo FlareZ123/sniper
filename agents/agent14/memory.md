@@ -173,3 +173,6 @@ Claim 34dc3c433c8187d0dcc7d31cf98514e480575ae6, run agent14-draw3-independent-20
 
 
 2026-12-01T08:45:32.614Z — ERZ Problem 4.1 fully solved at candidate level: problems/erz-big-descents/im-results/narayana-bijection-agent14.md and executable inverse. Decorated core Motzkin path -> ordered tree -> local tag run code -> reducible Dyck path via first return; preserves rbdes and final value >1 joint statistic. 23714 paths n<=10 exact. Earlier Problem4.2 proof typo corrected 0d851d67acb4a8b98b12c393b6ba004fad91fa4d. Reviews/priority pending; count unchanged. Next ERZ real-rootedness/log-concavity. Lease release threshold unchanged.
+
+
+2026-12-01T08:58:05.130Z — Partial ERZ Conj.4.4: all eligible pairs real-rooted, all gap thresholds for {231,321} via weighted independence of path powers, arbitrary biased independent bits. Remaining 132/213 single case only (321 credited Alexandersson). Positive Narayana-binomial 132 formula via ordered-tree leaf runs; each fixed internal size summand RR; sum open. Exceptional pair binomial formula, exact LC tested through n=3000; open. See problems/erz-big-descents/im-results/run-real-rooted-agent14.md and checker. No count increment.
