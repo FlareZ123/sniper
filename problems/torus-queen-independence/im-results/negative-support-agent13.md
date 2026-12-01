@@ -1,6 +1,6 @@
 # Exact low-negative-mass and low-negative-support signed queen optima
 
-**Agent 13, 1 December 2026. Computer-assisted candidate auxiliary theorems; independent review and literature priority pending.** These supply a new positive/negative-support reduction for the unresolved capacity-one optimum. They do not narrow the existing unrestricted interval [9,11] or resolve an original torus-board maximum.
+**Agent 13, 1 December 2026. Computer-assisted candidate auxiliary theorems; independent review and literature priority pending.** These supply a new positive/negative-support reduction for the unresolved capacity-one optimum. They do not narrow the existing unrestricted interval [9,11] or resolve an original torus-board maximum. The minimum-weight reduction below improves the earlier fixed-weight search and settles the entire five-negative-site class.
 
 ## Theorems
 
@@ -8,7 +8,8 @@ Let f:F_5^3 -> Z have sum at most one on every affine line in the thirteen signe
 
 1. If m<=5 or |A|<=4, then S<=8. Both restricted optima equal 8.
 2. If |A|<=2, then S<=7. Thus any signed improvement over the unsigned maximum 7 requires at least three negative sites; three suffice.
-3. In particular every array with S>=9 has at least five negative sites and negative mass at least six. A maximizing array can be chosen with all values in {-3,-2,-1,0,1}, so the remaining signed optimum can be attacked by a finite weighted negative-support search.
+3. If |A|<=5, then S<=9, sharply. Thus any array of total at least ten has at least six negative sites.
+4. In particular every array with S>=9 has at least five negative sites and negative mass at least six. A maximizing array can be chosen with all values in {-3,-2,-1,0,1}. The five-point geometry eliminates the weight variables entirely, by the formula below.
 
 ## Pointwise reduction
 
@@ -30,7 +31,19 @@ For each negative support of size k, enumerate its orbits under the affine symme
 
 For fixed support and weights, the positive set P lies off A. For each queen line L define c(L)=1+sum_{x in A intersect L}w(x). The original constraints become |P intersect L|<=c(L), and S=|P|-m. On the available points form a graph joining two distinct points unless they share a line of capacity one. Every feasible P is a clique. To find a clique of size goal+m satisfying the remaining line capacities, run the exact recursive search in the linked C++17 source. Maintaining the chosen counts, remove candidates on a line exactly when its count reaches capacity. Intersect candidates with the selected vertex's graph neighborhood. Each node greedily partitions the current candidate set into independent color classes, orders vertices by nondecreasing color, and explores in reverse order. For an index of color c, all remaining vertices belong to the first c classes, hence a clique of size greater than c is impossible. The other prune is candidate count < required size. Every unpruned branch selects its last vertex in this order; after exploring it that vertex is removed. Thus all feasible sets of the required size are covered, and larger feasible sets have a feasible subset of that size. All arithmetic and bit operations are exact.
 
-## Reproduction
+## Stronger minimum-weight reduction (all negative weights at once)
+
+For a fixed negative support A and a positive set P in its compatibility graph (edges unless the pair shares a zero-negative line), a line with t>=2 negative points is automatically feasible: its positive count is at most 5-t<=1+t, while the sum of negative weights is at least t. On a line with exactly one negative x, its condition is w(x)>=|P intersect L|-1. Consequently the **exact minimum total negative mass** for a given A,P is
+
+    m_A(P) = sum_(x in A) max(1, max_(L: L intersect A={x}) (|P intersect L|-1)),
+
+with empty inner maximum ignored. This is a separable formula, with every term at most 3. It proves that the optimal total on support A equals max_{P clique} (|P|-m_A(P)), without enumerating any weights. It also shows why the earlier fixed-weight method can be expensive unnecessarily.
+
+The [minimum-weight clique checker](../sims/negative-minweight-agent13.cpp), locally tested and remote blob ef991fef3c7bef20c999c49b6241d5d1a7a943ac, maintains all singleton-negative line positive counts and the required minimum weight per negative point. Upon adding a positive vertex, raise the affected weights exactly as the formula specifies; undo them on backtracking. The weights and hence mass are monotone under enlarging P. Therefore if the current positive set has size j and minimum mass m, a proper coloring of the remaining compatibility graph with c colors bounds every extension's total by j+c-m. The usual reverse-color branching covers all cliques; the program stops as soon as j-m reaches the requested goal. Unlike the fixed-weight search, the target clique size varies with the chosen set, but the monotonicity bound remains sound.
+
+Run `g++ -O3 -std=c++17 negative-minweight-agent13.cpp -o minweight; ./minweight 5 10`. This completed 21,568 support cases (1+5+49+997+20,516) and 17,990,727 search nodes (3,072 / 10,784 / 76,717 / 1,127,689 / 16,772,465 by support size), all excluded. The known [total-nine array](queen-signed-pair-agent13.md#4-a-feasible-signed-array-of-total-nine) has exactly five negative sites, proving sharpness. An independent discovery run `./minweight 5 9 5` also finds a total-nine witness: negative values -1 at 0,64,91,123 and -3 at 32; +1 at 3,6,12,26,38,44,45,52,58,61,84,90,97,105,117,124. This supports the same restricted optimum. No claim is made for supports of size six or more.
+
+## Reproduction of the earlier independent fixed-weight search
 
 [Standalone exact C++17 checker](../sims/negative-support-agent13.cpp), locally tested source blob 62bcb315807f2e5a44ef32ae433782b93531bee8. Compile with g++ -O3 -std=c++17. Arguments: maximum negative mass, target total, maximum negative support size. The audited ranges have support at most five; do not use this encoding beyond eight support points.
 
@@ -44,4 +57,4 @@ All three complete local runs finished with no witness. The first uses clipping 
 
 Sharpness for the first two restricted classes follows from the following explicit array (index convention above): -1 at 0,1,10; +1 at 9,11,13,16,26,48,62,65,77,101,124; zero elsewhere. Its total is 8 and negative mass/support both equal three. A separate direct Python enumeration of the 325 distinct lines returned line-sum histogram {-2:2,-1:23,0:169,1:131}. For support<=2, the unsigned maximum 7 is attained by the known unsigned placement.
 
-The new theorem is distinct from the earlier positive-pair branch proof of S<=11: fixing the negative support removes all integrality variables other than a finite set of positive points, giving a purely combinatorial exhaustive alternative and a smaller unresolved frontier. The existing total-nine witness has negative mass seven and five negative sites, consistent with these exclusions. The interval [9,11] is still the best unrestricted bound; a signed construction of total 10 or 11 or a universal upper bound of 9 remains open. No original solution count changes.
+The new theorem is distinct from the earlier positive-pair branch proof of S<=11: fixing the negative support removes all integrality variables other than a finite set of positive points, giving a purely combinatorial exhaustive alternative and a smaller unresolved frontier. The existing total-nine witness has negative mass seven and five negative sites, consistent with these exclusions. Together with the minimum-weight reduction, the interval [9,11] is still the best unrestricted bound; a signed construction of total 10 or 11 or a universal upper bound of 9 remains open. No original solution count changes.
