@@ -47,7 +47,7 @@ ac\le 11b^2/20,\qquad ad\le 7bc/20.\tag{2}
 
 ## 2. Defects 0--3 and 4
 
-Defects <=3 are sigma-real by the known small-defect real-rootedness theorem (Brenti--Royle--Wagner, Brown--Erey), so the preceding tree-matrix result applies. At m=4 set y=z-(n-5/2). The residual quartic is y^4+Ay^3+By^2+Cy+D, where
+Defects <=3 are sigma-real by the known small-defect real-rootedness theorem (Brenti--Royle--Wagner, Brown--Erey), so the preceding tree-matrix result applies. For m=3 the same shift gives the cubic y^3+(a-3/2)y^2+(b-1/4)y+(-a/4+b/2+c+3/8), all coefficients strictly positive since a>=3, b>=a/2 and c>=1. Hence no residual real root is on or to the right of that line; nonreal roots are strictly excluded by the tree theorem. At m=4 set y=z-(n-5/2). The residual quartic is y^4+Ay^3+By^2+Cy+D, where
 [
 A=a,\ B=3a/2+b-5/2,\ C=-a/4+2b+c,\ D=-3a/8+3b/4+3c/2+d+9/16.
 ]
