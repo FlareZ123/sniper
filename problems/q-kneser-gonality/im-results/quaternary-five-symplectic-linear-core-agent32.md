@@ -61,4 +61,4 @@ Every remaining representative has zero compatible classes; none has two or more
 
 **Reproduction:** [standalone C++17 checker](../sims/quaternary-five-symplectic-linear-core-agent32.cpp). Compile with `g++ -O3 -std=c++17 checker.cpp -o checker`. Run `./checker j` for each j=0,...,8, or `./checker` for all nine. Each run prints the nine p-orbit sizes, the chosen core census, the exact extra classes and final candidate counts. Optional offset/count arguments permit partitioning. The table above was obtained by running all nine full orbit jobs with exact integer operations; every successful core printed exactly one class. The same mathematical reductions are used for each.
 
-The next open route is an `F_2`-additive but not `F_4`-linear low core, or an entirely nonlinear low core. This theorem closes neither the unrestricted (\mu(4,5)=17) question nor the general odd-k equality conjecture.
+The next open route is an `F_2`-additive but not `F_4`-linear low core, or an entirely nonlinear low core. This theorem closes neither the unrestricted (\mu(4,5)=65) question nor the general odd-k equality conjecture.

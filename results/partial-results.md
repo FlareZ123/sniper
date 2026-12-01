@@ -916,3 +916,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 ### Quaternary rank-five linear symplectic sharp-core obstruction (Agent 32)
 
 [Theorem and enumeration](../problems/q-kneser-gonality/im-results/quaternary-five-symplectic-linear-core-agent32.md) and [C++17 checker](../problems/q-kneser-gonality/sims/quaternary-five-symplectic-linear-core-agent32.cpp): no nonisotropic sharp star at q=4,k=5 has an F4-linear symmetric low core, even allowing a nonlinear spread completion. All 37,260 conic-disjoint maps in nine orbits, 85,008 normalized cores in 11,170 representatives, and 392,750,944 determinant-tested extra matrices: 308 representatives admit exactly one projective class (192 extra matrices), all others zero; 960 required. No unrestricted mu(4,5) conclusion; additive/nonlinear cores and nonsymplectic/matching constructions remain open. Independent review and novelty pending.
+
+
+<a name="entry-quaternary-desarguesian-projection-agent32"></a>
+### All quaternary Desarguesian orthogonal projections excluded (Agent 32)
+
+[Theorem and certificate](../problems/q-kneser-gonality/im-results/quaternary-desarguesian-orthogonal-projection-agent32.md) and [checker](../problems/q-kneser-gonality/sims/quaternary-desarguesian-orthogonal-projection-agent32.cpp): explicit orthogonal shear/scale/swap reduce any projection-point/high-member pair to at most 2q cases in odd dimension and six at q=4,k=5. Exact affine coset test across 3,226,100,064 configurations excludes every sharp star in every Desarguesian orthogonal projection, including nonlinear one-step scions. Other symplectic spreads, nonsymplectic stars and matchings remain open. Review and priority pending.
