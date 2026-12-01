@@ -91,7 +91,7 @@ Use the [Vandermonde near-diagonal lattice lift](../../odd-cyclic-sum-cover-effi
 \[
  M^{-1}\operatorname{diag}(r_i)M=q\mathrm{Id}+E_M
 \]
-is integral with fixed \(E_M\); its columns lie in the kernel of reduction modulo the \(r_i\) after multiplication by \(M\). The map onto the base group is surjective by rowwise CRT (each first-column-in-the-row coefficient is a unit modulo \(r_i\), as \(r_i\) is coprime to \(\det M\) and here the whole matrix is invertible modulo \(r_i\)). Equivalently, solve each complete system modulo \(r_i\) and CRT the coefficient vector. Reduce any integer solution by the integer kernel matrix, subtracting its product with the coordinatewise floor of its real inverse applied to that solution. The remaining coefficients all lie in \([-C,q+C]\), with \(C\) fixed uniformly over the finitely many \(M\). Thus each set
+is integral with fixed \(E_M\); its columns lie in the kernel of reduction modulo the \(r_i\) after multiplication by \(M\). The map onto the base group is surjective: solve each complete system modulo \(r_i\) (the matrix \(M\) is invertible there), prescribing the required \(i\)-th row value, and combine the coefficient vectors by CRT. Reduce any integer solution by the integer kernel matrix, subtracting its product with the coordinatewise floor of its real inverse applied to that solution. The remaining coefficients all lie in \([-C,q+C]\), with \(C\) fixed uniformly over the finitely many \(M\). Thus each set
 \[
  A_j=\{(a v_j\bmod(r_i),j\bmod w):a\in\mathbb Z\cap[-C,q+C]\}
 \]
