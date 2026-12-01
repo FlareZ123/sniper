@@ -441,9 +441,9 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/telephone-gossip-five-torus/README.md).
 
-### Candidate finite enumeration: winding sectors
+### Candidate finite enumeration and winding-residue theorem
 
-See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/zero-flux-square-ice-torus/README.md).
+P3706 exact zero-flux count has one independent mathematical ACCEPT. A distinct analytic candidate proves the finite one-third identity on every even rectangle, including a weighted extension; not an exact-zero-sector formula. See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/zero-flux-square-ice-torus/README.md).
 
 ### Candidate positive-power Waring stabilization theorems
 
