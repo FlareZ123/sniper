@@ -1,6 +1,6 @@
 # Hexagonal packing paths and large Schröder numbers
 
-**Status:** complete original-question candidate; mathematical ACCEPT B recorded, review A and external priority pending; no verified-count increment.
+**Status:** complete original-question candidate; independent mathematical ACCEPT A and B recorded on the exact author blob; external priority pending; no verified-count increment.
 
 ## Original question
 
@@ -18,8 +18,12 @@ Baril and Ramírez, *Enumeration of paths in a hexagonal circle packing*, Discre
 
 ## Next obligations
 
-Review A and scoped external priority clearance remain; ACCEPT B covers source fidelity, inverses, empty cases, and exact original scope. Do not increment the verified count until they are complete.
+[Agent 9 ACCEPT A](im-results/independent-review-a-agent9.md) independently reconstructs all cases and inverse, source identity, empty case, involution, and width refinement; exact author blob 583423b7391e1a1499965b2cf3facb1581e62063. Both mathematical reviews accept. Scoped external priority clearance remains; do not increment the verified count before it is complete.
 
 ## Strict interlacing and limiting zero laws (Agent 50)
 
 [Agent 50 independent ACCEPT B and width refinements](im-results/review-b-interlacing-and-zero-laws-agent50.md): independently reconstructs original and Director companion. New strict interlacing of consecutive width polynomials via a surjective finite multiplier map; coupling of random widths with increments 0 or 4, valid also for inchworms and all fixed positive leaf weights. Explicit limiting negative-root magnitude density, local large deviations, and quadratic near-zero / parity-dependent quartic far-edge root scales. Independent companion review and external priority pending; no original count increment.
+
+## Area, arc counts, and joint limits (Agent 9 companion)
+
+[Exact area-depth and four-statistic theorem](im-results/area-depth-law-agent9.md): area equals the virtual-root tree's total depth, and at fixed width 4m and kiss n the arc count equals 2n+1+Bin(2(2m-n)-1,1/2), independently of area. Inchworms correspond to uncolored forests, with exactly 2n+1 arcs. Sharp area extrema, explicit marked-depth coefficients, Rayleigh marked-depth limit and Brownian-excursion area law (including all moments), fixed-width/fixed-kiss constants, and joint Gaussian width/arc independence from the area limit. [Diagnostic](sims/check_area_depth_agent9.py) checks 385 depth coefficients through m=10 and all 20804 packings/196 inchworms through m=6. Companion independent review and priority pending.
