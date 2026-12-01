@@ -80,7 +80,17 @@ Let \(X=2.2337519285282588\ldots\) be the universal auxiliary graph threshold, a
 \]
 In particular the worst finite-order threshold approaches X from below with a logarithmic correction, not merely an unspecified o(1) rate.
 
-Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold.
+**Theorem 5 (complete asymptotic characterization).** For any fixed \(x\ge2\), a sequence of no-isolate bipartite graphs of orders \(N\to\infty\) satisfies \(P_x(H)/(C(x)Nb(x)^N)\to1\) if and only if all the following hold:
+
+- Eventually all core multiplicities are 1 or 2 (and only 1 when x>12/5).
+- The normalized four-count profile converges to the unique symmetric optimum \(a_i/N,b_i/N\to c_i(x)/2\) in the mixed regime, or to the balanced bare profile above it.
+- Both axis-specific slope errors at the cutoff \(z_x\) are \(o(\sqrt N)\), as in (3).
+- The two-sided harmonic missing-edge deficiency (4b) tends to zero.
+
+In particular the harmonic condition is sufficient as well as necessary, despite allowing a vanishing fraction of very low-degree core vertices and very large numbers of missing edges. The proof of sufficiency uses a new upper bound on the maximum-neighbor rank integral: anchor the largest rank among almost-complete vertices, charge an ordered prefix of exceptional vertices to their inverse degrees, and bound the uncovered-side gain by a weighted Hölder inequality. No independence of neighbor maxima is assumed.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency.
+
 
 
 ## 1. Weighted threshold bound and its strict slack
@@ -455,6 +465,121 @@ Both terms are nonnegative and the first strictly positive. Local uniform (4c) a
 \]
 The differentiability and positive derivative first give \(Y_N-X=O(\log N/N)\). Since b is analytic near X, its logarithm expands as \(\kappa(Y_N-X)+O((Y_N-X)^2)\), and \(N(Y_N-X)^2=o(1)\). Continuity of C then yields (4d), including the exact constant term after the logarithmic correction. The numerical values of κ and C(X) are displays only; their defining formulas are exact.
 
-## 10. Scope and remaining work
+## 10. Harmonic completeness suffices: maximum-neighbor integral upper bound
 
-The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, global quantitative stability, harmonic completeness necessity and eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The exact finite minimizer, sufficiency of harmonic completeness for the sharp constant, and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We prove Theorem 5. Necessity follows from Sections 8–9. The substantive new task is sufficiency: ordinary edge-density convergence alone need not control a rank integral whose exponential tilt can amplify exceptional low-degree vertices. The following argument uses harmonic, rather than ordinary, degree control.
+
+Fix x≥2. Suppose all core multiplicities are 1 or 2, both core sides have linear size, and the harmonic deficiency (4b) holds. Write \(A=|C_A|, B=|C_B|\). For every core vertex its degree tends to infinity uniformly: if some bounded k persisted, its term \((B-k)/(m+k)/N\) or \((A-k)/(m+k)/N\) would be bounded below by a positive constant. Since \(m\le2\), replacing \(m+k\) by k in (4b) changes the sum by a multiplicative \(1+o(1)\). Equivalently,
+\[
+ \delta_A:=\sum_{a\in C_A}(1/k_a-1/B)=o(1),\qquad
+ \delta_B:=\sum_{b\in C_B}(1/k_b-1/A)=o(1).
+\tag{25}
+\]
+All summands are nonnegative. Let \(\epsilon_N\to0\) slowly enough that \(\delta_B/\epsilon_N\to0\), e.g. \(\epsilon_N=\max(N^{-1/4},\sqrt{\delta_B})\). Partition B core into
+\[
+ B_0=\{b:k_b\ge(1-\epsilon_N)A\},\qquad B_1=C_B\setminus B_0.
+\]
+Then \(\sum_{b\in B_1}1/k_b\le\delta_B/\epsilon_N=o(1)\), and \(|B_1|=o(N)\) since \(k_b\le A\). For any \(b_0\in B_0\),
+\[
+ \sum_{a\not\sim b_0}\frac1{k_a}
+ \le\frac{\epsilon_N A}{B}+\delta_A=o(1)
+\tag{26}
+\]
+uniformly. These estimates use both sides of the harmonic hypothesis.
+
+### 10.1 Dropping forbidden-activity penalties and anchoring a good maximum
+
+In the leaf-integrated expression (5) with general x, drop the nonnegative B penalty brackets (each at most one). Integrate each A rank separately given the B ranks. If \(M_a=\max_{b\sim a}r_b\), its integral equals \(U_{m_a}(M_a)\), because activity relative to core means rank exceeding \(M_a\). Hence
+\[
+ T_A\le J_A:=\int_{[0,1]^{C_B}}
+       \prod_{b\in C_B}V_{m_b}'(r_b)
+       \prod_{a\in C_A}U_{m_a}(M_a)\,d\mathbf r.
+\tag{27}
+\]
+All core degrees are positive for sufficiently large N. We will compare this integral to the exact complete-core expression \(\int U_A V_B'\).
+
+Partition the rank domain by \(b_0\in B_0\) attaining the maximum of the good B ranks, at value \(z=r_{b_0}\), and by the ordered distinct prefix \(b_1,\ldots,b_t\in B_1\) of bad ranks above z, with values \(1\ge r_1\ge\cdots\ge r_t>z\); all other B ranks lie in [0,z]. Ties have zero measure. Put \(S_j=\{b_1,\ldots,b_j\}\), \(r_{t+1}=z\), and \(\ell_a(z)=-(\log U_{m_a})'(z)\ge0\), \(\beta_b(z)=(\log V_{m_b})'(z)>0\). For \(z>0\), both log U and log V are concave. We use their tangent bounds.
+
+If \(a\in N(S_t)\), its first neighbor in the descending prefix determines \(M_a>z\). Its factor relative to \(U_{m_a}(z)\) is at most \(\exp[-\ell_a(z)(M_a-z)]\). Summing the exponents by prefix gaps gives the upper factor
+\[
+ \exp\left[-\sum_{j=1}^t L_z(N(S_j))(r_j-r_{j+1})\right],
+ \qquad L_z(W)=\sum_{a\in W}\ell_a(z).
+\tag{28}
+\]
+Indeed \(M_a-z=\sum_{j\ge j(a)}(r_j-r_{j+1})\), where j(a) is its first prefix neighbor. If a has no prefix neighbor but is adjacent to \(b_0\), then \(M_a=z\), with no change. Every other a belongs to \(W=A\setminus(N(S_t)\cup N(b_0))\) and has \(M_a\le z\); its ratio is bounded by \(\exp[\ell_a(z)(z-M_a)]\).
+
+For the remaining B ranks, conditional on being at most z, the normalized product measure has independent coordinates with CDF \(V_{m_b}(r)/V_{m_b}(z)\). For \(a\in W\) all of its neighbors are among these coordinates. Log-concavity of V yields, for \(0\le y\le z\),
+\[
+ \Pr(z-M_a>y)
+ =\prod_{b\sim a}V_{m_b}(z-y)/V_{m_b}(z)
+ \le e^{-\Lambda_a(z)y},\qquad
+ \Lambda_a(z)=\sum_{b\sim a}\beta_b(z).
+\tag{29}
+\]
+The probability is zero for y>z. Thus each gap is stochastically dominated by an exponential of rate \(\Lambda_a(z)\); the gaps need not be mutually independent. The functions \(\ell_a(z)\) are bounded above on [0,1], and \(\beta_b(z)\) are bounded below by a positive constant on (0,1] for m=1,2. Hence
+\[
+ s_W=\sum_{a\in W}\ell_a(z)/\Lambda_a(z)
+ \le C_x\sum_{a\not\sim b_0}1/k_a=o(1)
+\tag{30}
+\]
+uniformly in z, prefix and anchor. If W is empty or all ℓ vanish, the gain is one. Otherwise, generalized Hölder with exponents \(p_a=s_W\Lambda_a/\ell_a\) (omit zero terms) has \(\sum 1/p_a=1\) and \(p_a\ell_a=s_W\Lambda_a<\Lambda_a\) for large N. Using the exponential marginal bound (29),
+\[
+ \mathbb E\exp\left(\sum_{a\in W}\ell_a(z)(z-M_a)\right)
+ \le\prod_{a\in W}(1-s_W)^{-1/p_a}
+ =(1-s_W)^{-1}=1+o(1).
+\tag{31}
+\]
+This handles all uncovered A vertices uniformly, even if they share neighbor sets.
+
+### 10.2 Integrating the exceptional prefix
+
+Let η>0 be a fixed small number, chosen below. For \(z\ge\eta\), both \(\ell_a(z)\) and \(\beta_b(z)\) for good multiplicities are bounded respectively below by a positive constant and above by a finite constant. The density of each high prefix rank, relative to \(V_{m_b}(z)\), is \(V_{m_b}'(r_j)/V_{m_b}(z)\le\beta_b(z)\), since \(V_m'\) is nonincreasing. Relative to the baseline \(B_A(z)=\prod_aU_{m_a}(z)\prod_bV_{m_b}(z)\), after integrating all low coordinates and applying (31), the anchor density contributes \(\beta_{b_0}(z)\) and the prefix integral contributes at most
+\[
+ (1+o(1))\int_{g_j\ge0,\ \sum g_j\le1-z}
+   \prod_{j=1}^t\beta_{b_j}(z)
+   \exp[-L_z(N(S_j))g_j]\,d\mathbf g .
+\]
+Here \(g_j=r_j-r_{j+1}\) and the triangular transformation has Jacobian 1. Extend to all nonnegative gaps; the resulting product of elementary integrals is at most
+\[
+ (1+o(1))\prod_{j=1}^t
+     \frac{\beta_{b_j}(z)}{L_z(N(S_j))}
+ \le(1+o(1))\prod_{j=1}^t\frac{C_{x,\eta}}{k_{b_j}},
+\tag{32}
+\]
+because \(N(S_j)\supset N(b_j)\) and \(\ell_a(z)\) is bounded below. The error in (31) is a single uniform factor for the entire prefix, not one error per prefix vertex. Summing (32) over all ordered distinct prefixes, including the empty one, gives at most
+\[
+ (1+o(1))\sum_{t\ge0}
+       \left(C_{x,\eta}\sum_{b\in B_1}1/k_b\right)^t=1+o(1)
+\]
+by (25). Thus the contribution from z≥η satisfies
+\[
+ J_A(z\ge\eta)\le(1+o(1))\int_\eta^1 B_A(z)
+                        \sum_{b\in C_B}\beta_b(z)\,dz.
+\tag{33}
+\]
+We have harmlessly included all anchors in the final sum, not only good ones.
+
+For z<η, all good B ranks are below η. The integrand (27) is at most \(\prod_a(x/m_a)\prod_bV'_{m_b}(r_b)\), so integration gives at most \(x^N\eta^{|B_0|}\), using \(V_m(\eta)\le x\eta,V_m(1)\le x\) for m=1,2. Because B0 has linear size and \(B_A(z_x)\ge c_x^N\) with \(c_x>0\) (each factor at the fixed cutoff is positive), choose η small enough that this is exponentially smaller than \(B_A(z_x)\). This choice also ensures η<z_x. Consequently the neglected contribution is \(o(\sqrt N B_A(z_x))\).
+
+This proves a precise upper comparison: under the harmonic hypothesis, (33) plus an exponentially small error holds for any profiles with both core sides linear and m=1,2. It applies without requiring ordinary uniform high degree, and explains why the inverse-degree condition is the correct one.
+
+### 10.3 Gaussian evaluation and equivalence
+
+Now assume the remaining hypotheses of Theorem 5. The symmetric optimal profile gives limiting \(\ell_A,\ell_B,Q_A,Q_B\) as in Section 7 or 9, and the slope errors are \(o(\sqrt N)\). For \(z=z_x+t/\sqrt N\),
+\[
+ B_A(z)/B_A(z_x)\to e^{-Q_A t^2/2},\qquad
+ N^{-1}\sum_{b\in C_B}\beta_b(z)\to\ell_A
+\]
+on bounded t intervals. On [η,1] the latter sum divided by N is bounded, and uniform strict log-concavity of the m=1,2 factors dominates the rescaled integrand by a Gaussian times \(e^{o(1)|t|}\). Dominated convergence in (33) therefore gives
+\[
+ \limsup\frac{T_A}{\sqrt N B_A(z_x)}
+ \le\ell_A\sqrt{2\pi/Q_A}.
+\tag{34}
+\]
+The reverse side has the same proof with A,B interchanged, because (25) is two-sided. The base product is \(B_A(z_x)B_B(z_x)=b(x)^N\): in the mixed regime and at its boundary both m=1 and 2 have equality, while above the boundary only m=1 occurs. Multiplying (34) gives \(\limsup P_x/(Nb(x)^N)\le C(x)\). The universal lower (4c) supplies the opposite limit inferior. Thus all the necessary conditions are sufficient, completing Theorem 5.
+
+More generally, (33)–(34) imply that for any feasible limiting profile and convergent scaled slopes u_A,u_B, harmonic completeness and m=1,2 give the same leading Gaussian constant as the complete core with those multiplicities and slopes, whenever the base product equals \(b(x)^N\). The extra saddle-shift factor is \(e^{u_A^2/(2Q_A)+u_B^2/(2Q_B)}\); the sharp lower (19) matches the upper with that factor. No finite-order extremizer claim follows merely from this asymptotic equivalence.
+
+## 11. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, including eventual connectivity. These extend the earlier exponential rate and complete-core mixture analysis via disjoint largest-rank density slices, the low/high core split, and a sharp Gaussian lower bound matching the exact complete-core integral. The new upper bound (27)–(33) resolves the harmonic sufficiency question using an ordered exceptional prefix and Hölder control of correlated rank gaps. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime. The exact finite minimizer and higher-order asymptotic corrections remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
