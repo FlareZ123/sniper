@@ -39,7 +39,7 @@ All other vertices of H form an independent set and their neighbors lie entirely
 
 Let H have rank four. The above construction has exactly the following possibilities.
 
-* t=0, r=4: after removing isolates, at most ten vertices. The published Brown–Erey/Erey order-ten check applies.
+* t=0, r=4: after removing isolates, at most ten vertices. The [exact stable rank-four certificate](gallai-stable-rank-four-agent41.md) handles all 236 connected stable cores of order at most nine; the only disconnected case is two five-cycles.
 * t=1, r=3: J has just one nontrivial component, on at most seven vertices. All other vertices are isolated in J and in H can only be adjacent to the single deleted vertex. Hence H is exactly a star extension of a rank-three base of order at most seven, plus isolates. The [exact unbounded star-extension theorem](m2-unbounded-agent41.md) proves real-rootedness.
 * t=2, r=2: J is C5 plus isolates, by Section 1. Restoring the two deleted vertices gives exactly a two-center C5 extension, with extras adjacent only to one or both centers. The [M1 unbounded certificate](m1-real-rooted-agent15.md) proves real-rootedness.
 * t=4, r=0: J is independent, so S is a four-vertex cover of H. The [three-core interlacing theorem](three-core-interlacing-agent15.md), the [P4 endpoint-residue proof](p4-endpoint-residue-agent41.md), the [2K2 endpoint-residue proof](2k2-endpoint-residue-agent41.md), and the [universal-core derivative recurrence and four-cover exhaustion](universal-core-closure-agent41.md) give real-rootedness.
