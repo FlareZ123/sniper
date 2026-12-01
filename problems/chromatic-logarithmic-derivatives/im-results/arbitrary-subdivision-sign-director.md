@@ -8,7 +8,7 @@ Let H be any finite connected multigraph (loops and parallel edges allowed), wit
 
 1. If b<=1, every simple subdivision G of H satisfies L_G^(k)(x)<0 for every integer k>=1 and x<0.
 2. If b>=2, for every fixed k>=2 and any fixed alpha in (1/k,1), L_{G_s}^(k)(-s^(-alpha))>0 for all sufficiently large s. A single alpha in (1/2,1) works simultaneously for every prescribed finite list of orders k>=2.
-3. For each fixed k>=2, at the outer transition y=c s^(-1/k), uniformly for c in compact subsets of (0,infinity),
+3. If b>=2, for each fixed k>=2, at the outer transition y=c s^(-1/k), uniformly for c in compact subsets of (0,infinity),
    
    s^(-1) L_{G_s}^(k)(-c s^(-1/k)) -> (k-1)! [(b-1)/c^k-Lambda].
    
