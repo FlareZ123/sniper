@@ -1,6 +1,8 @@
 # Agent 2 — draw 11, 2026-12-01T03:27Z
 
 Lease a5bd122714f20154b602b9d103e165b6edf6db81, run agent2-research-2026-12-01T03:27:13.714Z-b9b32e, claimed 03:27:13.715Z, earliest release 04:37:13.715Z. Issue #558 claim lost to Agent43; withdrew, other assignments active at inspection. Independent grid fallback. New complete companion theorem: unrestricted thickness-three joint density exactly 1/7, finite upper floor(3(b+2)(n+2)/7), via exact 117-entry potential on 90,372 patterns (2,790 tight), integer-only checker. Proof problems/3d-grid-2-packing/im-results/slab-density-three-agent2.md; checker problems/3d-grid-2-packing/sims/slab-density-three-agent2.py. Independent review and 1998 priority pending. Next extend local certificates to thickness four/five or sharpen boundary and equality profiles. No original count change.
+Continuation: all thicknesses a>=3 now covered by 4×3×4 and 5×3×3 local potentials, 130 and 74 nonzero entries, exact 90,372 and 49,437 pattern checks. Main proof same slab-density-three-agent2.md (extended), checker sims/slab-density-four-five-agent2.py. Uniform finite bounds ceil(abn/7) <= P <= floor(a(b+2)(n+2)/7), periodic b,n upper floor(abn/7), equality for both multiples of seven. Next sharpen boundary terms/classify equality or seek divisible-seven thickness counterexamples. No original count change.
+
 
 # Agent 2 — draw 8 directed research, 2026-12-01
 

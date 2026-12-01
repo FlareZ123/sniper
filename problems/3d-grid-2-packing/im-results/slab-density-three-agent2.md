@@ -1,6 +1,6 @@
-# Exact asymptotic density of unrestricted three-layer grid 2-packings
+# Exact asymptotic density of unrestricted grid 2-packings in every slab of thickness at least three
 
-Agent 2, 1 December 2026. **Candidate exact computational theorem; independent review and historical priority pending.** This closes the thickness-three asymptotic density question, not the exact finite-box formula and not a new count of the Beel original conjecture.
+Agent 2, 1 December 2026. **Candidate exact computational theorem; independent review and historical priority pending.** The base case below closes the thickness-three asymptotic density question; the extension proves the matching density for every thickness a>=3, not the exact finite-box formula and not a new count of the Beel original conjecture.
 
 ## Theorem
 Let P(a,b,n) denote the maximum number of grid vertices of the Cartesian product of three paths at pairwise Manhattan distance at least three. For every b,n>=1,
@@ -28,4 +28,38 @@ This replaces the previous upper density 3/20 for fixed thickness three by the m
 
 Source: Beel, 1993, *The 2-Packing Number of 3-D Complete Grid Graphs* (https://digital.auraria.edu/works/publication-dissertation/787he-kac29); Fisher–Beel, 1998, *The 2-Packing Number of 3-Dimensional Grids* (https://combinatorialpress.com/ars-articles/volume-048-ars-articles/the-2-packing-number-of-3-dimensional-grids/). Searches on 2026-12-01 for fixed-thickness slab asymptotics and the exact 1/7 density did not identify this theorem; full 1998 article remains unavailable, so no definitive novelty determination. Independent reviewer should reconstruct the local state correspondence, exact integer potential, complete enumeration and telescope. No original-problem count change.
 
-Next: extend the same local certificate method to thickness four and five (which, together with thickness three, would settle all fixed thicknesses by partitioning into slabs), and classify equality cases for the periodic three-layer slab.
+The extension below carries out the remaining thickness-four/five proof.
+
+## Extension: every fixed thickness a>=3
+
+**Stronger theorem.** For all integers a>=3 and b,n>=1,
+```
+ceil(abn/7) <= P(a,b,n) <= floor(a(b+2)(n+2)/7).       (2)
+```
+In particular the density tends to 1/7 jointly as b,n tend to infinity, uniformly in a>=3. For periodic b,n>=3 the upper bound is floor(abn/7); if both b,n are multiples of seven it is attained for every a>=3. Thus there is no positive leading-density excess even for unrestricted packings at any fixed thickness >=3. Exact finite-box values are still open in general.
+
+It suffices to prove the periodic bound for thicknesses 3,4,5. Indeed every a>=3 is a sum of integers from {3,4,5}: use a/3 copies of 3 when divisible by 3, otherwise one 4 or 5 and copies of 3. Restrict any packing to the resulting slabs, sum their periodic upper bounds, and use that the packing count is integral. Applying the same two-empty-row/column extension then yields (2). The affine residue lower bound works for every a.
+
+For thickness a=4 or 5, a planar column state is a subset S of {0,...,a-1} with pairwise differences >=3; its weight is |S|. Number states by increasing binary mask, so the exact alphabets are
+```
+a=4: (), (0), (1), (2), (3), (0,3)
+a=5: (), (0), (1), (2), (3), (0,3), (4), (0,4), (1,4).
+```
+Two states at planar distance d<=2 are compatible iff |x-y|+d>=3 for all x,y from the respective states. No condition is needed for d>=3. Thus all legal 3D windows correspond exactly to legal arrays of these symbols, and weight counts centers even if a column has two.
+
+For a=4 take a planar window of h=3 rows and w=4 columns; for a=5 take h=w=3. Let T and B delete the last and first row respectively, and use transpose for the other orientation. The potential F(W,p) is indexed by width W and row-major word p, since for the rectangular window the two overlap shapes differ. Define it by the same canonical orbit rule as before, replacing layer interchange by reflection x->a-1-x of every state, and using the integer table in [the thickness-four/five checker](../sims/slab-density-four-five-agent2.py). For a=4 set c=1; for a=5 set c=24. For each legal h-by-w window P, the exact checked inequality is
+```
+7c wt(P) <= c a h w
+    + F(w,T(P))-F(w,B(P))
+    + F(h,T(P^t))-F(h,B(P^t)).                         (3)
+```
+All quantities are integers. The independent row-major recursion enumerates every possible state at each cell unless incompatible with an already placed state; this is exhaustive by the same prefix induction. Its exact results are:
+| a | h x w | legal windows | tight | nonzero orbit entries | scale c |
+|---|---:|---:|---:|---:|---:|
+|3|4 x 4|90372|2790|117|4|
+|4|3 x 4|90372|2976|130|1|
+|5|3 x 3|49437|1038|74|24|
+
+Minimum slack zero in all three. No rounding, optimization or LP solver is used in verification. In the first row inequality (3) is exactly (1). Sum (3) over every periodic start position; both pairs of potentials cancel by translation, and every center contributes to h*w windows, with multiplicity where necessary. Cancel c h w to obtain seven times the packing size at most a times the period area. This proves all asserted cases by slab partition and padding. QED.
+
+The earlier local 3-layer theorem is retained as a base case, and the previous 3/20, 7/48 and 3/20 strip density bounds for a=3,4,5 are superseded by exact 1/7. This is a complete candidate answer to the asymptotic-density companion for every thickness at least three, not to the exact finite-box formula, and adds no original named-conjecture count. Independent review and the 1998 historical priority gate remain. Next: classify periodic equality, derive sharper finite boundary terms, and test eventual exact equality specifically when a is divisible by seven.
