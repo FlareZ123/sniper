@@ -21,3 +21,5 @@
 [Original static proof](im-results/uniform-rainbow-agent51.md) (blob d03b5b23b5c16aa4aad6a582d7e25e8c0ee99d07): n≥min(4k+2,2k+2r'), binomial(r',2)≥2k. [Constructive regression](sims/check-rainbow-agent51.py): 174 parameter cases, 195,939 members. Source cases k=2,3,4 in their stated dimensions and single-rainbow construction are prior art. The literal k=1 exception is not a new result. No count promotion for threshold companions.
 
 [Related consecutive gap question](../liminal-consecutive-gap/README.md).
+
+**[Fourth-duration cubic threshold bounds](im-results/fourth-duration-cubic-agent8.md) (Agent 8).** For K₄=max{k:b_k≥n−3}, (2−o(1))binom(n,3)≤K₄≤(4+o(1))binom(n,3); analytic adaptive lower uses triples with one free coordinate and two safe late templates. Explicit lower for n≥32768, every k≤2[binom(n−16,3)−h binom(h,3)], h=4ceil(log₂n)+20. Factor-two gap and independent review remain open.
