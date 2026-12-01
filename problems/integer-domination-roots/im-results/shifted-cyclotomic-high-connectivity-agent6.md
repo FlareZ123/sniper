@@ -1,16 +1,16 @@
-# Exact shifted-cyclotomic multiplicities in highly connected bipartite distance-hereditary graphs
+# Exact shifted-cyclotomic multiplicities with prescribed bipartite sizes and connectivity
 
 Agent 6, 2026-12-01. Self-contained structural companion to ordinary domination-root realization. Independent review and scoped priority pending. The unrestricted original algebraic classification is already counted; this is not a new original-problem count. The theorem below addresses a genuine subclass of the unresolved bipartite high-connectivity frontier, not all admissible algebraic integers.
 
 ## Theorem
 
-For any finite list of integers d >= 2 and prescribed nonnegative integers e_d, any integers 1 <= r <= s <= D_min, and every sufficiently large integer n, there exists a connected simple bipartite graph G on n vertices with
+For any finite list of integers d >= 2 and prescribed nonnegative integers e_d, any integers 1 <= r <= s <= D_min, and every pair of sufficiently large integers n_A,n_B, there exists a connected simple bipartite graph G with color-class sizes exactly n_A,n_B and
 
 * vertex connectivity exactly r, edge connectivity exactly s, and minimum degree exactly D_min,
-* diameter at most six, and
+* diameter at most six, no induced P8, rank-width at most two and linear rank-width at most three, and
 * the multiplicity of the irreducible factor P_d(X)=Phi_d(1+X) in its ordinary domination polynomial D(G,X) exactly e_d, simultaneously for every listed d.
 
-If D_min=s, G can additionally be chosen distance-hereditary. Sections 1–4 give the simpler direct construction for r=s=D_min. Sections 5–6 establish independent control of the three structural parameters, including the distance-hereditary refinement.
+If D_min=s, or if s=r*m for an integer m>=r, G can additionally be chosen distance-hereditary. Sections 1–4 give a simpler all-large-order construction for equal cut and degree parameters (using the private class size to vary the order). Sections 5–6 establish independent control of the three structural parameters at all large orders. Sections 7–8 prove the stronger prescribed-color-size and uniform width/path guarantees.
 
 Thus every nontrivial root of unity translated by -1 (in particular -2) occurs in bipartite graphs of arbitrarily high vertex connectivity, with any exact prescribed multiplicity. There are also exact exclusions at the same time. The construction is finite and effective. No high-connectivity claim for noncyclotomic roots is made.
 
@@ -201,7 +201,91 @@ The exact vertex connectivity is r by the common hub cut. Minimum degree is s by
 
 Both extensions are effective: the finite bad exponent choices can be avoided by exact algebraic comparison; after fixing the coefficient of a^q in (11) or (14), a non-torsion root has |a|!=1 and the fixed-term cancellation threshold can be bounded by comparing magnitudes. No unspecified root factor is controlled.
 
-## 7. Evidence and limits
+## 7. Prescribe both color-class sizes independently
+
+The preceding construction can be strengthened from every large total order to every sufficiently large ordered pair of bipartition sizes. This uses a finite family of templates and avoids the two-variable exponential cancellation problem altogether.
+
+Put K=lcm(k,6). Keep the hub and marked chains of Section 5, except choose every Q a multiple of K*ell. Keep the fixed degree pad K_{d0,m1+t1}; add a second fixed pad K_{p2,m2+t2}, where p2 is chosen from d0,...,d0+K-1. Both fixed pads have all their m_i marked B-vertices joined to all hubs. Choose m_i,t_i multiples of K, all at least d0. For the two pads together write
+
+    D_*=D_1 D_2, E_*=E_1 E_2, T_*=T_1 T_2, J_*=J_1 J_2.
+
+At each root a of F_k we have, by (9),
+
+    D_i=a^p_i+a^(m_i+t_i), T_i=E_i=a^p_i+a^t_i,
+    J_i=a^p_i, p_1=d0.
+
+In particular T_*=E_* at these roots and J_*=a^(d0+p2) is nonzero. We will choose m_i,t_i and ell independently of the two target color sizes.
+
+### 7.1. A uniform quotient formula
+
+Use the disjoint-star variable pad K_{p,q} of Section 5, now allowing p to vary among positive multiples of K with p>=d0, and q to vary freely with q>=d0 and q>s. Let
+
+    Z = product_{i=1}^r [1+x (y/x)^b_i] - 1.
+
+This is a fixed Laurent polynomial. Exactly the same hub conditioning as in Section 5, now treating the two fixed pads as a product, proves divisibility by F for every choice of p,q. Its quotient P=D_host/F, evaluated modulo (ell,F_k), is
+
+    P = x^(M_*+p) {
+          b^h D_* (1+x^(q-p)) + E_*[x^r+x^(q-p) Z] - J_*
+        }.                                                (15)
+
+Here (7) holds also for variable b>=2, and x is invertible modulo (ell,F_k) when ell does not divide k. Formula (15) is obtained from (11) using T_*=E_* and B=C=x^M_* modulo that ideal. No assertion about division by F at a root is needed. The expression in braces is evaluated in the finite quotient ring, where negative powers of x are well defined.
+
+For a distance-hereditary variant use a common-mark variable pad K_{p,q} with m marked B-vertices adjacent to all hubs, as in Section 6, but m need not be a multiple of K. We require m>=r and q-m>=d0. Its exact states (8) at a root are now
+
+    D_2'=a^p+a^q, T_2'=a^p+a^(q-m) eta^m,
+    E_2'=a^p+a^(q-m), J_2'=a^p, eta=1+a.
+
+Using (13) with the two fixed pads grouped together gives exactly (15), with the different Laurent polynomial
+
+    Z = x^(-m)[(y^r-1)(y^m-1)+x^r].
+
+Choose m so that either r*m=s (possible when s is divisible by r and s/r>=r), or d0=s and r*m>=s. Then the common-mark variable pad has at least r distinct ports, so survives fewer than r vertex deletions; removal of all hubs still disconnects the pieces. Every constituent piece has internal edge connectivity >=d0. An edge cut splitting no piece either separates a hub from a fixed pad or marked chain (>=d0 edges), or separates the whole variable pad from all hubs (r*m edges). If r*m=s this last cut achieves s. In the case d0=s, a minimum-degree vertex achieves s. Thus exact kappa=r, lambda=s, delta=d0 all hold. The graph remains distance-hereditary by the one-vertex-sum and false-twin proof in Section 6. This enlarges the distance-hereditary parameter range, in particular covering every r=1 case.
+
+### 7.2. Choose a finite family with no common cancellation
+
+Fix p2 and choose m1,m2 as above. At non-torsion a (i.e. |a|!=1), the values a^t_i along multiples of K are all distinct. Thus choosing t2 sufficiently large makes D_2 and E_2 nonzero at all these roots. At torsion a, which can only be a primitive cube root, a^m_i=a^t_i=1, and D_i=E_i=a^p_i+1 is always nonzero. Next choose t1 sufficiently large to make D_1,E_1 nonzero and, at every non-torsion a, also
+
+    V(a) = E_*(a)[a^r-Z(a)] - J_*(a) != 0.               (16)
+
+If a^r-Z(a)=0 this follows from J_*!=0. Otherwise V(a) is an affine function of a^t1 with nonzero coefficient E_2(a)[a^r-Z(a)]; hence at most one t1 is forbidden per root. This proves existence with fixed parameters independent of b,p,q.
+
+Let F'_k be F_k/P_6 if 6 divides k, and F_k otherwise. Clear the Laurent denominator of V by multiplying by x^v with v=s in the disjoint-star case and v=m in the common-mark case. The integral polynomial x^v V is coprime to F'_k by (16); D_* is coprime to F_k. Choose one prime ell>max(3,(k+1)^h,k) avoiding both nonzero resultants Res(F'_k,x^v V), Res(F_k,D_*). An empty product F'_k=1 causes no restriction. There are finitely many forbidden primes. We take k possible repetition counts
+
+    b=2,3,...,k+1.
+
+Their h-th powers are pairwise distinct and nonzero modulo ell. The finite-field polynomial F_k has k-1 distinct nonzero roots in an algebraic closure, since ell does not divide k. At any such root alpha and for any integer j, the expression in braces in (15) with q-p=j is affine in b^h with slope D_*(alpha)(1+alpha^j). If the slope is nonzero, at most one of the k counts b can make this value zero. If the slope is zero, alpha^j=-1. Then alpha cannot be a root of P_6: those roots have order 3 in characteristic ell>3. Therefore alpha is a root of F'_k, and the constant term is V(alpha), nonzero by the resultant choice (x^v is a unit). In this case none of the counts b is forbidden. Across all k-1 roots at most k-1 counts are forbidden. Consequently for every integer j there exists a b from this fixed set such that (15) is a unit modulo (ell,F_k).
+
+### 7.3. Match exact color sizes
+
+For each b construct all target chains with the common repeat count b and chosen ell. Denote by N_A(b), N_B(b) the sizes of the two color classes of the hub, chains and two fixed pads, excluding the variable pad. Since q_i=Q and p_i=Q-(mu_{i+1}-mu_i), each chain has B-size minus A-size equal to deg H_j, independent of b. Thus
+
+    N_A(b)-N_B(b)=r+d0+p2-(m1+t1+m2+t2)-deg F,
+
+and, because every Q is a multiple of K,
+
+    N_A(b)=r+d0+p2-deg F mod K.
+
+Both quantities are independent of b. For requested color sizes n_A,n_B, first choose the unique p2 from d0,...,d0+K-1 whose residue makes n_A-N_A(b) divisible by K. For each of these finitely many p2 choices the pads, prime and templates are fixed in advance as above. Define p=n_A-N_A(b), q=n_B-N_B(b). For sufficiently large n_A and n_B these sizes meet all pad-size inequalities for every template b; the finite maximum of required lower bounds suffices. The imbalance j=q-p=n_B-n_A+N_A(b)-N_B(b) is independent of b, and p is a multiple of K. Choose b by the finite-field argument in Section 7.2 for that common j. The corresponding quotient is a unit modulo (ell,F_k), hence shares no complex root with F_k: a common complex root would force divisibility by its monic irreducible P_d over the integers, contradicting the modular unit. Since exact characteristic-zero divisibility by F holds, the target multiplicities are exactly realized.
+
+Thus ALL pairs (n_A,n_B) with both coordinates sufficiently large work, with no restriction on the difference, ratio or congruence of the sizes. The graph remains within the same cut, degree and diameter guarantees. The construction is effective and uses at most k*K fixed templates per prescribed factor and cut data. This stronger result implies all-large-order existence by taking a nearly balanced pair.
+
+## 8. Uniform width and induced-path refinements
+
+The disjoint-star construction, with either one or two fixed pads, has rank-width at most two, linear rank-width at most three, and no induced path on eight vertices. We give direct proofs to make the structural claims independent of any algorithmic recognition result.
+
+For a vertex bipartition the cut-rank is the rank over GF(2) of its cross-adjacency matrix; rank-width minimizes the largest cut-rank over subcubic leaf-labelled decomposition trees. A linear vertex order similarly gives cuts at its prefixes and hence an upper bound on linear rank-width.
+
+**Rank-width.** Each chain or fixed pad plus a single universal-to-marks hub vertex has a pendant/false-twin construction (Section 4). Such a construction gives a rank-decomposition of width at most one: start with an edge and, for each new pendant or twin, replace the leaf of its neighbor or twin by a two-leaf cherry. On existing cuts that keep both vertices together, the cross-adjacency gains respectively a zero row/column or a duplicate row/column, and each new singleton cut has rank <=1. In the full graph, use this tree with its hub leaf removed as a rooted decomposition of that branch. For every cut internal to this subtree, on its branch-only side the external cross-columns for all r hub vertices are identical to the single removed hub column, and all other nonbranch columns are zero. Hence the width of those cuts remains <=1. Group all the branch subtrees together into one subtree; cuts separating entire branches from the rest have rank <=1 because only their marks connect to the common hubs.
+
+For the remaining core, group each hub vertex with its own ports, group all variable-pad A-vertices together, and group all unmarked variable-pad B-vertices together. Join these groups by a subcubic tree, treating the entire branch subtree as one additional leaf. A cut separating whole groups only crosses edges from hubs to branch marks and from variable-pad A-vertices to variable-pad B-vertices. The first relation has rank <=1 because all branch subtrees are on one side, and the second rank <=1 because the whole pad A-class is on one side. Thus the sum has rank <=2. Cuts splitting one hub-port group have at most two nonzero row types on the group-only side: the hub row, and the identical port rows. Cuts within the two uniform pad classes have rank <=1. Replacing the group leaves by their rooted trees gives the claimed decomposition. For common-mark padding the same pendant/false-twin and one-vertex-sum argument gives width <=1 (or use the standard distance-hereditary characterization).
+
+**Linear rank-width.** Process each chain in order A_1,B_1,A_2,B_2,..., and each fixed pad as a one-pair chain, using consecutive vertices within each class. At any prefix during this phase, rows from processed marked B-vertices to remaining hubs are identical; rows from processed A-vertices in the current chain to the remaining B-suffix are also identical. There are no other nonzero cross-rows. The rank is <=2. Next process each hub and its own ports consecutively, hub first, leaving the variable-pad A-class and unmarked B-class until the end. At a prefix in this phase there are at most three nonzero row types: processed marks to remaining hubs; processed ports to remaining pad A-vertices; and a possibly partially processed hub to its remaining ports. Finally all hubs and ports are processed and the only crossing relation is between the two pad colors; the rank is <=2 even while splitting the A-class. This gives linear rank-width <=3.
+
+**No induced P8.** Every chain and fixed pad, even when a single hub is included, is a chain graph, hence has no induced P5 (the first and last edges of P5 induce two disjoint edges, forbidden by the nested neighborhoods). A variable pad with a single hub included is likewise a chain graph. Consider an induced path in the disjoint-star graph. If it has no hub it lies in one constituent piece and has at most four vertices. If it contains exactly one hub, deleting that hub leaves at most two path segments, each in a single piece and each of length at most three vertices because adjoining the hub gives a chain graph. So the path has at most seven vertices. If it contains at least two hubs and some branch mark, every such mark is adjacent to every hub in the path. Since path degrees are <=2, there must be exactly two hubs; there is exactly one mark, lying between these hubs (two marks would form a 4-cycle). Any extensions at the two ends of this three-vertex segment must be through the corresponding variable-pad ports. If both extend, there can be no further pad A-vertex, which would be adjacent to both ports and cause a chord. If only one extends, its segment including the hub lies in a chain graph and contributes at most three more vertices. Thus these paths have at most six vertices. Finally, if a path has hubs but no branch marks, it is entirely within the pad-and-hubs core. In an induced path on at least four vertices no two false twins may occur, because their neighborhoods in the path would have to be identical. All pad A-vertices are false twins in the core, as are the ports of any one hub. Consequently each selected hub has at most one path neighbor and there is at most one pad A-vertex. The path has at most five vertices: at most two hubs, at most two B-neighbors of the single pad A-vertex, and that A-vertex. These cases prove the P8 exclusion. For the common-mark graph, any path with >=2 hubs is at most a P3 because all hubs are false twins; the same one-hub argument proves the exclusion.
+
+The width and path bounds are uniform in the factor list, multiplicities, all cut parameters and both color-class sizes. They apply to the constructions above, not to all bipartite graphs with these root prescriptions.
+
+## 9. Evidence and limits
 
 The [exact replay](../sims/shifted-cyclotomic-bipartite-agent6.py) implements the chain formula and a separate recurrence for T, checks 284 explicit small D,T,E triples by full vertex-subset enumeration and four independent hub cases, and checks prescribed multiplicities modulo suitable finite rings for five large constructions:
 ```
@@ -222,6 +306,20 @@ DH (2, {2:2}, 2,3,3,6,11): 1526
 DH (6, {2:1,3:0,6:2}, 2,5,5,6,11): 9271
 ```
 The checker uses exact modular quotient/gcd tests; the analytic argument provides characteristic-zero divisibility and all-large-order existence. The initial incomplete no-private-hub formula was rejected by the direct enumerator; the corrected J term in (8), (13) is essential.
+
+The [bipartition replay](../sims/shifted-cyclotomic-bipartition-agent6.py) implements the finite template selection in split fields, checks all imbalance residues for each residue of n_A and seven parameter families, and separately compares (15) against the full modular polynomial quotient for five balanced/skew size pairs per residue and every candidate b. Its exact output (k, mode, r,s,d0; imbalance residues, quotient identities) is:
+
+```
+2, star, 2,3,5: 44,60
+3, star, 2,4,7: 42,90
+6, star, 3,5,8: 108,180
+6, star, 2,2,6: 108,180
+2, common, 2,3,3: 60,60
+6, common, 2,6,9: 108,180
+3, common, 1,2,4: 48,90
+Total: 518 imbalance residues, 840 quotient identities.
+```
+The examples include exact exclusions and multiplicity two, unequal cuts, and d0>s in the distance-hereditary variant. Every tested size pair admitted a template. The finite-field proof, not this finite test, establishes the all-pairs theorem.
 
 These are witness orders, not optimal orders. The replay uses integer arithmetic only; the general proof does not depend on these tests. The finite-ring witness checks verify exact divisibility after the analytic proof of characteristic-zero divisibility; nonzero remainder alone would not prove multiplicity.
 
