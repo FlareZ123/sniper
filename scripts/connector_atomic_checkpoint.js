@@ -8,7 +8,7 @@
 // is available for broad edits when a complete recursive snapshot fits.
 // The separate identity/role lease protocol remains authoritative.
 
-async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null} = {}, client = tools) {
+async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
@@ -22,6 +22,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   if (!["targeted","recursive"].includes(treeMode)) throw new Error("treeMode must be targeted or recursive");
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
   if (!Number.isInteger(maxRebases) || maxRebases<0 || maxRebases>2) throw new Error("maxRebases must be 0, 1 or 2");
+  if (onPrepared!==null && typeof onPrepared!=="function") throw new Error("onPrepared must be a synchronous function or null");
   if (readDependencies===null) {
     if (maxRebases>0) throw new Error("Explicit readDependencies required for rebasing (use [] only when no additional dependencies)");
     readDependencies=[];
@@ -139,6 +140,10 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
     if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};
     const commit=requireSha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message,tree_sha:createdTree,parent_sha:revision})).result.sha,"new commit");
+    // Emit the candidate before attempting publication. Connector execution
+    // ceilings can interrupt the final verification and suppress the return.
+    // A caller can print this record and reconcile it in a fresh execution.
+    if (onPrepared!==null) onPrepared({revision,commit,tree:createdTree});
     let updateError=null;
     try {
       const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});

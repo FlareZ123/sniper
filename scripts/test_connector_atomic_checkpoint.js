@@ -187,6 +187,40 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     equal([r.status,r.rebases],["published",0],"reachable commit never retried");
     equal(m.calls.filter(([k])=>k==="update").length,1,"one successful update");count++;
   }
+
+  {
+    const m=mock(),prepared=[];
+    const r=await commitResearchFiles({...input,onPrepared:p=>{
+      assert(m.calls.some(([k])=>k==="commit"),"callback after object creation");
+      assert(!m.calls.some(([k])=>k==="update"),"callback before ref mutation");
+      prepared.push(p);
+    }},m.client);
+    equal(r.status,"published","pre-publication diagnostic");
+    equal(prepared,[{revision:a,commit:f,tree:c}],"candidate reconciliation record");
+    count++;
+  }
+  {
+    const m=movingMock({race:true}),prepared=[];
+    const r=await commitResearchFiles({...guarded,onPrepared:p=>prepared.push(p)},m.client);
+    equal(r.status,"published","rebase candidate diagnostics");
+    equal(prepared.map(p=>[p.revision,p.commit]),[[a,f],[g,m.newCommit2]],"both attempt identifiers emitted");
+    count++;
+  }
+  {
+    const m=mock({sameTree:true}),prepared=[];
+    const r=await commitResearchFiles({...input,onPrepared:p=>prepared.push(p)},m.client);
+    equal([r.status,prepared.length],["no-change",0],"no candidate for unchanged tree");
+    count++;
+  }
+  {
+    const m=mock();
+    let err;
+    try{await commitResearchFiles({...input,onPrepared:()=>{throw Error("diagnostic failed")}},m.client)}catch(e){err=e}
+    assert(String(err).includes("diagnostic failed"),"callback error propagated");
+    assert(!m.calls.some(([k])=>k==="update"),"callback failure stops before ref mutation");
+    count++;
+  }
+  await expectError(mock(),{...input,onPrepared:"not a function"},/onPrepared/);
   return count;
 }
 
