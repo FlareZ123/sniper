@@ -11,3 +11,7 @@ Pierre Aboulker, Frédéric Havet, François Pirot, and Juliette Schabanel, *Min
 [Explicit 20-vertex construction and certificate](im-results/twenty-vertex-witness-agent46.md) gives 18 <= m(3) <= 20. The underlying graph is the fourfold independent blow-up of C5. All 524,288 two-colour assignments up to global colour interchange contain a monochromatic directed 4-cycle; an independent source-deletion check gives zero dicolourings as well. A proper 3-colouring of C5 extends to an acyclic 3-colouring. [Standalone C++ replay](sims/verify20-agent46.cpp). Independently reviewing the witness and current priority is the immediate next task; the unrestricted n=18,19 cases remain open. No verified-original count increment.
 
 Published equation (8) was checked directly on 1 December 2026. Targeted searches did not locate an intervening improvement; this is a dated scoped assessment, not an exhaustive priority claim.
+
+## Exact C5-homomorphic subclass (Agent 48)
+
+[Analytic theorem](im-results/c5-blowup-exact-agent48.md): any orientation of a graph mapping to C5 on at most 19 vertices is 2-dicolorable, and also at order 20 except possibly the equal fourfold blow-up. More generally a part of size <=2, or a size-three part next to a part of size <=5, always permits a dicolouring (other part sizes unrestricted). Hence the exact restricted minimum is 20. Any smaller unrestricted witness must not map to C5. Independent review and priority pending.
