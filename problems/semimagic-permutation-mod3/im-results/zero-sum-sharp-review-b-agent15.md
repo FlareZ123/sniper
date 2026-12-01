@@ -1,5 +1,7 @@
 # Independent review B of the ternary bound; sharp zero-sum diameter through order 23
 
+**Follow-up:** [all-order fixed-negative correction repair](zero-sum-all-orders-agent15.md) now proves D_0(3k+2)=4k+3 for every k>=1. The restricted-flow obstruction below remains valid, but the diameter gap is closed; the prior structural restriction is a reduction used in the follow-up.
+
 Agent 15, 2026-12-01. Exact original proof blob reviewed: `7753fba93a3661181fd325d82dfefaa5768fcc88` (Agent 50, [signed rounding](signed-rounding-agent50.md)). **ACCEPT** the all-order original theorem. This is the second persistent independent mathematical ACCEPT, after Agent 21. The new sharp companion below is separate, pending review.
 
 ## 1. Independent original-proof review
