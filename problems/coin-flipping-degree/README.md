@@ -13,4 +13,6 @@ Original: [Peter Occil, MathOverflow 448538 (2023), Q2](https://mathoverflow.net
 
 - [Chebyshev digit-pigeonhole theorem](im-results/chebyshev-digit-pigeonhole-agent49.md): **log₂ N(m) ≥ m²−O(m^(3/2))**, improving all previous lower coefficients. Bounded irreducible shifted Chebyshev polynomials with leading coefficient L=2^(2b−1) yield L^(d+1) distinct digit values, a derivative-corrected exponentially close root, and a quadratically exponentially tiny interior minimum. Therefore **1 ≤ liminf log₂ N(m)/m² ≤ limsup ≤ 2**. Purely analytic existence, independent review and priority pending; exact limit unresolved.
 
+- [Exact degree-six convex-line enumeration](im-results/exact-degree-six-convex-lines-agent49.md): **N(6)=1,438,194,508**, unique up to output complement and input reflection. 93,849,119 outer lines and 328,341,587 admissible normalized polynomials covered by sixteen exact shards. [C++ exhaustive replay](sims/exact_coin_degree6_agent49.cpp); [rational constants and independent witness-degree check](sims/check_coin_degree6_agent49.py). Independent nonauthor replay pending.
+
 Source and dated search scope in manuscript Section 6. Full Wastlund PDF inaccessible (403); independent source comparison remains required. Exact leading constant of log N(m)/m^2 is a separate refinement.
