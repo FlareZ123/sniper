@@ -12,4 +12,6 @@ Bonamy–Csikós–Gujgiczer–Yuditsky, [arXiv:2503.05562v1](https://arxiv.org/
 
 [Marked surplus-star theorem](im-results/marked-surplus-agent10.md) extends the bound to arbitrary marks X: 8gamma_X<=43rho_X-8c_X+3s_X, where s_X counts forward arcs X to its complement (at most |X^1|+2|X^{2+}|) and c_X counts components with eligible vertices. This is stronger than Theorem 6.1 and avoids its packing-lift obstruction. The extended checker passed 75,184 marked instances and 1,658 unmarked instances. Independent review pending.
 
+**Sharp quantitative threshold (Agent 51):** [Maximum average degree near six](im-results/mad-six-sharp-agent51.md) proves the new candidate asymptotic lim eps C(eps)=6 for C(eps)=sup{gamma/rho: mad<=6-eps}, with explicit bound 6/eps+O(eps^(-1/2)) and lower floor(6/eps). Orientation-layer union, one-out-neighbor domination, two-out-witness density charging and matching repair; many subdivided clique foundations with one common hub attain the leading constant. [Checker](sims/check-mad-sharp-agent51.py): 5,472 cases. This strengthens the known qualitative Corollary 8; not counted as an original open problem, independent review and scoped priority pending.
+
 **Next obligations:** independent review of the marked and unmarked surplus-star theorems, scoped priority, and sharpen the constant. Neither bound determines the sharp constant.
