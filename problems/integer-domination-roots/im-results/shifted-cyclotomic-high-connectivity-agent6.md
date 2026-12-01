@@ -10,7 +10,7 @@ For any finite list of integers d >= 2 and prescribed nonnegative integers e_d, 
 * diameter at most six, no induced P8, rank-width at most two and linear rank-width at most three, and
 * the multiplicity of the irreducible factor P_d(X)=Phi_d(1+X) in its ordinary domination polynomial D(G,X) exactly e_d, simultaneously for every listed d.
 
-If D_min=s, or if s=r*m for an integer m>=r, G can additionally be chosen distance-hereditary. Sections 1–4 give a simpler all-large-order construction for equal cut and degree parameters (using the private class size to vary the order). Sections 5–6 establish independent control of the three structural parameters at all large orders. Sections 7–8 prove the stronger prescribed-color-size and uniform width/path guarantees.
+Moreover, any sufficiently large prescribed domination number gamma can also be attained exactly, with the color-size threshold depending on gamma (Section 9 gives an explicit sufficient bound). If D_min=s, or if s=r*m for an integer m>=r, G can additionally be chosen distance-hereditary. Sections 1–4 give a simpler all-large-order construction for equal cut and degree parameters (using the private class size to vary the order). Sections 5–6 establish independent control of the three structural parameters at all large orders. Sections 7–8 prove the stronger prescribed-color-size and uniform width/path guarantees. Section 9 adds independent exact control of the zero-root multiplicity.
 
 Thus every nontrivial root of unity translated by -1 (in particular -2) occurs in bipartite graphs of arbitrarily high vertex connectivity, with any exact prescribed multiplicity. There are also exact exclusions at the same time. The construction is finite and effective. No high-connectivity claim for noncyclotomic roots is made.
 
@@ -285,7 +285,41 @@ For the remaining core, group each hub vertex with its own ports, group all vari
 
 The width and path bounds are uniform in the factor list, multiplicities, all cut parameters and both color-class sizes. They apply to the constructions above, not to all bipartite graphs with these root prescriptions.
 
-## 9. Evidence and limits
+## 9. Also prescribe the zero-root multiplicity (domination number)
+
+Let gamma be a prescribed integer. For the target F=product H_j, put h=max(1,max e_d), u=0 if F!=1 and u=1 if F=1, and c=1 when d0=1 and c=2 otherwise. The theorem also holds with
+
+    gamma(G) = gamma, for every gamma >= 2h-u+c+4,         (17)
+
+where the threshold for the two color sizes is allowed to depend on gamma. In particular the factor x can be included in the exact prescription with an arbitrary sufficiently large multiplicity. This is a separate strengthening of the all-pairs theorem, not an assertion that smaller values of gamma are impossible.
+
+**Construction and algebra.** In Section 7 replace the auxiliary fixed pad K_{p2,m2+t2} by t=gamma-(2h-u+c+3) fully marked pads K_{a_i,b_i}, i=1,...,t. (The b_i in this paragraph denote pad sizes, not disjoint-star port sizes.) Here t>=1. Every B-vertex of each such pad is a mark adjacent to every hub. Require a_i,b_i>=max(2,d0), with all b_i multiples of K=lcm(k,6). Keep the first fixed degree pad K_{d0,m1+t1}; require m1,t1>=max(2,d0). Require every chain class size >=max(2,d0) and the variable pad sizes p>=max(2,d0), q-s>=max(2,d0) in the disjoint-star case, or q-m>=max(2,d0) in the common-mark case.
+
+The four full/partial/deleted/mark-absent-and-dominated states for a fully marked K_{a_i,b_i} are
+
+    D_i=x^a_i+x^b_i+(y^a_i-1)(y^b_i-1),
+    T_i=x^a_i+y^a_i(y^b_i-1),
+    E_i=J_i=x^a_i.
+
+Indeed when no B is selected, every A is forced selected and covers every B. When some B is selected, all A are covered and A selections arbitrary for T. At any root a of F_k,
+
+    D_i=a^a_i+a^b_i, T_i=E_i=J_i=a^a_i.
+
+Each D_i can be made nonzero simultaneously at all tested roots by choosing b_i sufficiently large among multiples of K: at non-torsion a only one exponent at most is forbidden, and at primitive cube roots D_i=a^a_i+1!=0. Let D_*,T_*,E_*,J_* now be products over the fixed degree pad and the t fully marked pads. They satisfy T_*=E_* at all roots; the product of the fully marked E_i,J_i values is the same nonzero power of a. Thus (15) holds verbatim, and (16) can be enforced at the non-torsion roots by varying t1 after the fully marked pads are fixed: it is again affine in a^t1 with nonzero coefficient unless a^r=Z(a), in which case V=-J_*!=0. The exact characteristic-zero divisibility still comes from the same chain D,T,E,J factors. The same choice of prime and k distinct repeat counts therefore works for every imbalance. For color-size residues, vary a_1 over max(2,d0),...,max(2,d0)+K-1 before fixing the pads. Both N_A-N_B and N_A mod K are independent of b, and N_A mod K shifts by one with a_1, so the exact matching argument of Section 7.3 is unchanged. For sufficiently large ordered size pairs the strengthened pad inequalities all hold.
+
+The additional fully marked pads preserve exact connectivity, minimum degree and diameter: each is internally at least d0-connected and every hub has at least d0 neighbors in it; the same separating cut (all hubs for vertex connectivity, the variable-pad port edges for edge connectivity when applicable) and fixed-degree witness remain. Each new pad with one hub is itself a chain graph, so all width, induced-path and DH proofs continue to hold.
+
+**Exact minimum dominating-set count in vertices.** First suppose F!=1. Every H_j then has at least two monomials with repetitions in its coefficient list. Its marked chain has at least one unmarked B-class of size >=2, and all A-vertices have no external neighbors. Any dominating set must use at least two vertices inside that chain, whether any hubs are chosen or not: choosing just one A leaves an unselected A uncovered, choosing just one B leaves at least one unmarked B uncovered, and choosing none also fails. Selecting one A_1 vertex and one B_t vertex attains two and additionally covers all hubs. If F=1 there is one fully marked chain (H_1=1, L=1); it has universal-to-the-opposite-color vertices A_1 and B_t, all its B-vertices are marked, and all classes have size >=2. It behaves exactly like a fully marked pad in the following count.
+
+The first fixed degree pad requires c internal selected vertices: if d0>=2, the same two-color lower bound applies using at least two unmarked B-vertices; if d0=1, its sole A-vertex dominates the pad and no dominating set can omit all pad vertices. The variable pad requires exactly two internal selected vertices in a minimum construction, even when hubs are selected, since its A-size and unmarked B-size are both >=2. Any one vertex on either side cannot cover the opposite requirement; a selected pair of opposite colors dominates the entire pad. This lower bound does not require the ports to be fully marked.
+
+Each of the t fully marked pads, and the u fully marked chains, needs at least two selected vertices when the hub selection is empty; it needs at least one when a hub is selected (otherwise its A-vertices are uncovered). Both minima are attainable, using an opposite-color pair in the first case, and one B-vertex universal to the A-side in the second. A selected B-vertex in any such piece covers all hubs. There is at least one such piece since t>=1. Consequently a minimum dominating set with empty hub has size exactly
+
+    C+2(t+u), where C=2(h-u)+c+2,
+
+and one with nonempty hub has size exactly C+t+u+1: select precisely one hub, one B from each fully marked piece, and the minimal selections in all the other pieces just described. The lower bounds are additive because the pieces are disjoint and their only external neighbors are hubs. Since t+u>=1 the smaller of these values is C+t+u+1, which equals 2h-u+c+3+t=gamma. This proves (17), independently of the finite-field proof for nonzero factors.
+
+## 10. Evidence and limits
 
 The [exact replay](../sims/shifted-cyclotomic-bipartite-agent6.py) implements the chain formula and a separate recurrence for T, checks 284 explicit small D,T,E triples by full vertex-subset enumeration and four independent hub cases, and checks prescribed multiplicities modulo suitable finite rings for five large constructions:
 ```
@@ -320,6 +354,8 @@ The [bipartition replay](../sims/shifted-cyclotomic-bipartition-agent6.py) imple
 Total: 518 imbalance residues, 840 quotient identities.
 ```
 The examples include exact exclusions and multiplicity two, unequal cuts, and d0>s in the distance-hereditary variant. Every tested size pair admitted a template. The finite-field proof, not this finite test, establishes the all-pairs theorem.
+
+The [domination-number replay](../sims/shifted-cyclotomic-domination-number-agent6.py) checks 108 full integer polynomial lowest-coefficient identities, covering both padding modes, d0=1,2,3, different chain counts, the all-exclusions case and one to three fully marked pads. It also checks 298 imbalance residues and 204 full modular quotient identities in four parameter families including d0=1 and DH with d0>s. All tests passed. These checks complement the direct minimum dominating-set proof; they are not necessary for its all-orders validity.
 
 These are witness orders, not optimal orders. The replay uses integer arithmetic only; the general proof does not depend on these tests. The finite-ring witness checks verify exact divisibility after the analytic proof of characteristic-zero divisibility; nonzero remainder alone would not prove multiplicity.
 
