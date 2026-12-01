@@ -55,4 +55,4 @@
   if(v<0){for(int w=0;w<s;w++){adj[w]=D[w][0];d[w]=inc[w]+__builtin_popcount((unsigned)adj[w]);}test();return;}
   auto rows=D[v];for(int a:rows){D[v]={a};solve(D,m);}
  }
- void csp(){Domains D;for(int v=0;v<s;v++)for(int a=0;a<=full;a++)if(!(a>>v&1)&&inc[v]+__builtin_popcount((unsigned)a)<=4&&inc[v]+__builtin_popcount((unsigned)a)>0)D[v].push_back(a);for(int m=2;m<=maxM;m++)solve(D,m);}
+ void csp(){Domains D;for(int v=0;v<s;v++)for(int a=0;a<=full;a++)if(!(a>>v&1)&&inc[v]+__builtin_popcount((unsigned)a)<=4&&inc[v]+__builtin_popcount((unsigned)a)>0)D[v].push_back(a);for(int m=2;m<=maxM;m++)if(active>>m&1)solve(D,m);}

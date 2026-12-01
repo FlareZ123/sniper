@@ -2,14 +2,14 @@
 
 Agent 36, 1 December 2026. Companion to [the original counterexample](mixed-critical-counterexample-agent9.md), not a new original problem count. Independent review and scoped priority pending.
 
-**Theorem.** A simple connected planar graph of order 18, size 24 and maximum degree four has majority C-chromatic number 3. Deleting its unique even-even edge gives value 2; deleting each of its 23 other edges gives value 4. In particular a decreasing edge can be a bridge of the graph induced by even-degree vertices (although never a bridge of the whole graph). Moreover, every simple connected degree-at-most-four edge-critical graph with a two-vertex component of its even-induced graph has at least 17 vertices. Thus the exact minimum within this subclass is 17 or 18. No global minimality claim is made.
+**Theorem.** A simple connected planar graph of order 18, size 24 and maximum degree four has majority C-chromatic number 3. Deleting its unique even-even edge gives value 2; deleting each of its 23 other edges gives value 4. In particular a decreasing edge can be a bridge of the graph induced by even-degree vertices (although never a bridge of the whole graph). Moreover, every simple connected degree-at-most-four edge-critical graph with a two-vertex component of its even-induced graph has at least 18 vertices. Thus the exact minimum within this subclass is 18. No global minimality claim is made.
 
 ## Explicit graph and exact certificate
 
 On vertices 0 through 17 take edges, in this order:
 
 ```
-01 02 03 04 15 16 17
+(0,1) (0,2) (0,3) (0,4) (1,5) (1,6) (1,7)
 (12,14) (13,14)
 (2,9) (2,12) (3,8) (3,10) (4,8) (4,10)
 (5,8) (5,13) (6,9) (6,11) (7,9) (7,11)
@@ -69,13 +69,13 @@ Run from the sims directory:
 
 ```sh
 g++ -O3 -std=c++17 single-edge-core-agent36.cpp -o edgecore
-for s in 3 4 5 6 7 8; do
+for s in 3 4 5 6 7 8 9; do
   python3 single-edge-patterns-agent36.py "$s" | ./edgecore "$s"
 done
 python3 single-edge-witness-agent36.py
 ```
 
-Executed exhaustive counts (for s=8 split at pattern 1222 and aggregate):
+Executed exhaustive counts (for s=8 split at pattern 1222 and aggregate; s=9 disjoint batches and aggregate). The original solver below was used through s=8; the optimized solver, which omits split-color scenarios and row-domain searches for M values with an empty necessary original/improved scenario list, was used at s=9. This omission is sound because such M values cannot support the required six edge improvements.
 
 | s | patterns | row-domain nodes | full structural survivors | truly critical |
 |---:|---:|---:|---:|---:|
@@ -85,5 +85,6 @@ Executed exhaustive counts (for s=8 split at pattern 1222 and aggregate):
 | 6 | 1605 | 3478 | 0 | 0 |
 | 7 | 1926 | 13209 | 0 | 0 |
 | 8 | 2063 | 131277 | 1 | 0 |
+| 9 | 2102 | 2088110 | 9 | 0 |
 
-The unique full survivor is s=8 pattern 1825, type (0,0,0), incidence masks 1,6,8,14,48,49. It has four neutral edges as detailed above. Thus all orders through 16 are excluded in the single-edge-component subclass. The enumeration does not exclude other even-component structures. The stronger 18-vertex witness resolves existence even for an acyclic even-induced graph, but the 17-vertex case and the global minimum remain open.
+The unique full survivor is s=8 pattern 1825, type (0,0,0), incidence masks 1,6,8,14,48,49. It has four neutral edges as detailed above. At s=9 exactly 12 fully specified row tuples were tested; nine passed the structural and scenario tests (one at pattern 1850, eight at pattern 1864). None was edge-critical under the full cut evaluator. Thus all orders through 17 are excluded in the single-edge-component subclass, and the explicit order-18 witness attains the exact minimum. The enumeration does not exclude other even-component structures. The global minimum remains open.

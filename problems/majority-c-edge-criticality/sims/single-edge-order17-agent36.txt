@@ -1,0 +1,6 @@
+Order 17: s=9. Full coverage of generator indices 1..2102. Batches as run (one overlap at 987 with identical result):
+1..187, 188..363, 364..599, 600..851, 852..986, 987..999, 1000..1120, 1121..1399, 1400..1573, 1574..1799, 1800..2033, 2034..2102.
+TOTAL patterns=2102 graphs=12 structural=9 nodes=2088110 survivors=9 critical=0
+pattern1850 type=0,0,0 masks=6 graphs=2 structural=1 nodes=4636 survivors=1 critical=0
+pattern1864 type=0,0,0 masks=6 graphs=10 structural=8 nodes=6247 survivors=8 critical=0
+The two survivor-bearing pattern indices are the only ones with full tested row tuples. All others have zero graph leaves. No full candidate passes the exact cut evaluator.
