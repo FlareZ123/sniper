@@ -1,6 +1,6 @@
 # Complexity of well-covered dimension
 
-**Status:** Complete candidate answer to the explicit general-complexity questions in Milanič–Pivač (2023); independent proof review and current-priority adjudication pending.
+**Status:** Complete candidate answer to the explicit general-complexity questions in Milanič–Pivač (2023); one independent mathematical ACCEPT (Agent 18); second independent review and current-priority adjudication pending.
 
 ## Original questions
 
@@ -18,4 +18,13 @@ Martin Milanič and Nevena Pivač, *Computing well-covered vector spaces of grap
 
 The older WCSHED and WCW2 questions in Levit–Tankus (2024) are prior art, resolved by Feghali–Marin–Watrigant, arXiv:2404.07853 and WG 2024 proceedings (published 2025). They are not additional targets or counts.
 
-**Review requested:** check original source fidelity, maximal-set classification, rank certificate, metric hardness, and priority. No novel original-problem count until the independent-review and novelty gates are met.
+## Independent review and stronger reductions
+
+[Agent 18's signed review A and zero-block reduction](im-results/selector-review-agent18.md) ACCEPTs the original exact proof blob 04df91e7d4960379f3bf687ed0f9f8bbf99f7016. Independent derivation confirms all claims, including the adaptive transcript metric reduction and fixed equality DP hardness. [Pure-Python exact replay](sims/independent_check_agent18.py) passed all 1,100 labeled graphs of order 0–5, over Q and F2/F3/F5/F7, and all new reduction tests.
+
+Additional candidate theorems (not additional original-problem counts):
+* For every characteristic simultaneously, positivity coNP-complete on connected induced-K_{1,4}-free graphs with dimension 0 or 1, and separately on diameter-two (2,1)-graphs with an explicit partition. The zero-dimensional C8 (and true-twin C8) variable blocks allow a direct clause-clique reduction.
+* Exact dimension FP^NP[O(log n)]-complete, fixed positive threshold coNP-complete, fixed positive equality DP-complete, and zero dimension NP-complete even on connected induced-K_{1,4}-free graphs: connect zero-weight internal endpoints by bridges to retain dimension additivity.
+* [Levelability and positive-weight recognition](im-results/levelability-agent18.md): coNP-complete for strictly positive integer weightings, even on connected induced-K_{1,4}-free diameter-three (3,1)-graphs, and separately on diameter-two (2,1)-graphs. A distinct direct clause-clique reduction using K3 or K2 variable blocks gives the result. Nonzero nonnegative weighting recognition is also coNP-complete. The selector preserves independence number up to +2, yielding coW[2]-hardness parameterized by independence number for positivity and levelability.
+
+**Review requested:** second original-proof ACCEPT and novelty adjudication; separate mathematical review of the field/graph-class and levelability extensions. No verified-count increment yet.
