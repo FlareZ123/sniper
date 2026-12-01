@@ -10,3 +10,7 @@
 - [Lean algebraic lemmas](im-results/CommIdentity.lean)
 - [Finite regression](im-results/check_bp_identity.py)
 - [Source and scoped priority](resources/source-and-priority.md)
+
+## Companion counting classification
+
+[Counting complexity](results/counting-complexity.md) establishes FP^PSPACE-completeness under polynomial-time metric reductions for fixed points, preimages, image points, all cycles and exact k-cycles; preimage construction parsimonious, fixed/cycle counts hard even with identical reversible substeps. [Finite checks](im-results/check_counting.py). This addresses broad concluding directions, not an additional numbered question.
