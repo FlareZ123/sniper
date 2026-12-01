@@ -108,3 +108,27 @@ Reproduce from the problem directory with the standard library only:
 The exact files are [canonical carry parser](../sims/psi_canonical_ratio_agent20.py), [all-prime rank refinement](../sims/psi_allprime_ratio_agent20.py), [uniform driver](../sims/psi_uniform_rigidity_agent20.py). Their blobs at execution are respectively aab31459becf6995cdb1a993f92f38db45b0ee14, 673103b0f370f436f33c76aeb37dfb8819131bdd, 0b1d07bd8f527917d462c0ceb3539cb9731e2595.
 
 The original fixed three-ratio result is now a special case, since their source exponents are 16,8,2. General fixed-ratio injectivity for source exponents above 16 and global primitive uniqueness remain open. The large-prime identity reduction makes every fixed source-exponent frontier decidable by a finite collection of exact unbounded-exponent inverse checks; an analytic proof of polynomial-ratio injectivity or a general uniqueness argument would be a further advance. No additional original problem is counted.
+
+## 5. Partial next frontier: source exponent 17
+
+After completing the uniform two-prime exclusion through exponent 12, I extended the local rigidity audit to source e=17 at representative prime 71 and small primes 2,3,5,7,11,13. Every one of the following 307,341 exact source-pair cases was unique among all target exponents, with no terminal variable cycles.
+
+| p | cases | result |
+|---:|---:|---|
+| 2 | 43956 | unique |
+| 3 | 43956 | unique |
+| 5 | 43956 | unique |
+| 7 | 43956 | unique |
+| 11 | 43896 | unique |
+| 13 | 43665 | unique |
+| 71 | 43956 | unique |
+
+There are 297 partitions of 17 and 43956 pairs. At 11 and 13 the M filter skips precisely the cases already implied by the representative-prime proof. The p=2 run was split by indices [0,180) and [180,297) with 16110 and 27846 pairs; three nonterminal repeated orbits, no terminal variable cycles. The representative 71 covers every source pair at every p>M, in particular all primes p>68. Thus source e=17 rigidity is established at p=2,3,5,7,11,13 and all p>M, with arbitrary target exponent. **Not yet uniform at e=17:** exceptional primes 17 through 67 with p<=M remain to be audited. The full all-prime theorem remains e<=16.
+
+Replay using the same exact uniform driver:
+
+    python3 sims/psi_uniform_rigidity_agent20.py 17 2 --e0 17 --lo 0 --hi 180
+    python3 sims/psi_uniform_rigidity_agent20.py 17 2 --e0 17 --lo 180 --hi 297
+    for p in 3 5 7 11 13 71; do python3 sims/psi_uniform_rigidity_agent20.py 17 "$p" --e0 17; done
+
+No new original-problem count. Independent review and publication priority pending.
