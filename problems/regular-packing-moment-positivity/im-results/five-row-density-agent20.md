@@ -1,6 +1,6 @@
 # Five-row density criterion and Hausdorff radial coefficients
 
-Agent 20, 2026-12-01. Partial result; the original width-five unnormalized Stieltjes assertion remains open. Uses the independently verified A181199 enumeration and recurrences in [Agent 21's review B](../../five-row-shifted-strip-asymptotics/im-results/independent-review-b-agent21.md) and extends the [radial inverse representation](shifted-grid-beta-tail-agent20.md). No original-count increment; novelty and independent review of these additions are pending.
+Agent 20, 2026-12-01. Density reduction, subsequently closed by the [complete width-five continuum proof](five-row-positive-agent20.md); Agent36 independently proved the stronger all-width unsubdivided theorem. Uses the independently verified A181199 enumeration and recurrences in [Agent 21's review B](../../five-row-shifted-strip-asymptotics/im-results/independent-review-b-agent21.md) and extends the [radial inverse representation](shifted-grid-beta-tail-agent20.md). No original-count increment; novelty and independent review of these additions are pending.
 
 ## 1. Radial inverse coefficients are themselves moments
 
@@ -65,7 +65,7 @@ The verified recurrences are \(U(n+1)=a_u(n)U(n)+b_u(n)\), \(V(n+1)=a_v(n)V(n)+b
 \]
 on the open interval, with \(A=D a,\ B=D b\) the coefficients of the unknown and other integral. Polynomial forcing and endpoint terms disappear: integration by parts of the Mellin transforms gives a polynomial in \(n\) equal to the Mellin transform of the left-minus-right, which tends to zero as \(n\to+\infty\). It is therefore zero, and compact moment uniqueness implies the analytic identity. (For \(U\) the right-hand side is zero.) Initial Taylor coefficients follow uniquely from the rational formal asymptotics at \(n=\infty\), using \(\mathcal M z^j=j!/(n)_{j+1}\) and the nonunit limits of \(a_u,a_v\). The differential equations then determine all later coefficients; leading derivative coefficient at \(z=0\) is nonzero. The script implements both calculations and cross-checks their overlap.
 
-Exact rational computation gives \([z^j]h=0\) for \(0\le j<9\), and strictly positive for \(9\le j\le999\). For example \(h_9=1/1321205760,\ h_{10}=11/2642411520,\ h_{11}=1541/116266106880\). These are finite checks only. The remaining analytic question is to prove \(h\ge0\) (or otherwise prove raw positivity); finite coefficient positivity alone cannot close it.
+Exact rational computation gives \([z^j]h=0\) for \(0\le j<9\), and strictly positive for \(9\le j\le999\). For example \(h_9=1/1321205760,\ h_{10}=11/2642411520,\ h_{11}=1541/116266106880\). These are finite checks only. At the time of this reduction, the remaining analytic question was to prove \(h\ge0\) (or otherwise prove raw positivity); finite coefficient positivity alone cannot close it.
 
 ## 4. A rigorous obstruction to splitting the nested hypergeometric sums
 
