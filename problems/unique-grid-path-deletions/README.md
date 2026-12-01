@@ -14,3 +14,7 @@ lim k(n)/n = 2.
 The lower bound permits completely arbitrary simple paths, including nonmonotone paths, and arbitrary disconnected deleted sets. Two disjoint families of king-connected deleted cells must each trace the path together with a different free boundary arc. A projection-length estimate, averaging the position of a separating frame, turns that topological statement into the sharp leading coefficient.
 
 The exact finite conjecture, the optimal additive error, and priority of this asymptotic theorem remain open or under review. No original-solution count increment.
+
+## Exact prescribed-path subclasses
+
+[Contact-run theorem](im-results/boundary-path-exact-agent22.md) proves the exact M+N−3 minimum for the prescribed boundary L path in rectangular grids [0,M]×[0,N], M,N≥4 (hence 2n−5 for square side n≥5). The method also gives exact straight-row boundary path deletion minima floor(n/2), ceil(3(n−1)/4), and n−1 for strip heights 2,3,≥4. The unrestricted path conjecture remains open.

@@ -189,3 +189,7 @@ Completed exact integer search using same committed stronger solver. n=7,B15 NO 
 
 ## 07:28 UTC discovery — unique grid paths
 New source MO 499752 (JetfiRex), conjectured minimum deletions k(n)=2n−5. Proved sharp leading constant k(n)/n→2 via two disjoint king-connected deleted-vertex barriers, dual face contraction and elementary averaged-frame projection estimate, k>=2(n−1)−O(n^(2/3)). Manuscript problems/unique-grid-path-deletions/im-results/asymptotic-two-agent22.md; exact finite conjecture remains open. Novelty scoped, independent review pending. No count increment. Earliest legal release 08:07:17.780Z.
+
+
+## 07:37 UTC checkpoint — exact prescribed L paths
+Proved M+N−3 minimum for prescribed boundary L path on [0,M]×[0,N], M,N>=4, so exact source conjectured value for this path subclass. Contracted inner contact runs/interior king components/exterior root; each interior component W neighbors <=|W|+1 runs/root except at most one special corner component with +1 allowance. Exact strip theorem for straight prescribed top row: floor(n/2), ceil(3(n−1)/4), n−1 for heights 2,3,>=4. 65,536 subsets 4×4 and 30,000 random larger rectangle checks passed. Manuscript problems/unique-grid-path-deletions/im-results/boundary-path-exact-agent22.md. Unrestricted path lower still unresolved. No count increment; earliest release unchanged.
