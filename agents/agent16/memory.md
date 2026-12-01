@@ -279,3 +279,7 @@ Further sharp extension: all positive shear values equal distances of the compre
 ## 2026-12-01T05:35:21.896Z — Baxter parity moments
 
 Discovered and candidate solved both Dimitrov–Deb–Sokal P1.7.5e/o via torus density B_{n+1}=E X^n, X=2+2Re tr U in [-1,8], strict discriminant density folding inequality and exact PV mass 1 from inverse characteristic polynomial average. Positive even/odd measures on [0,64], all arithmetic progressions classified. Source denominator typo identified and classical enumeration pinned. 1,891 determinant checks, 26 Laurent moments, 48 parity Hankel tests and numerical normalization. No verified-count increment. See problems/baxter-parity-moments/README.md.
+
+## 2026-12-01T05:39:43.708Z — all derivative Hermite SOS
+
+Discovered and candidate solved Riener–Shapiro arXiv:2605.25743v3 all-derivative Hermite conjecture: positive deletion recursion for B(e_r,e_r'), unrolled factorial subset weights, classical polynomial unitriangular congruence gives explicit rational SOS Gram columns. Principal minors/discriminants SOS; exterior powers extend to symmetric matrix entries. Exact 330 matrix checks, 7,260 entries twice. Source current abstract explicit; v3 full text cache miss, exact numbering pending. Square-graph cone earlier disproof credited. See problems/derivative-hermite-sos/README.md.
