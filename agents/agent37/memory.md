@@ -202,3 +202,8 @@ New local triple (p,e,c_s) hull cuts couple common-neighbor vertex/edge counts t
 ## Two-complete-parts extension
 
 Transposed binomial inverse common-neighbor counts and reverse degree-overlap inequalities close (r,q)=(11,11),(12,10),(13,9) with respectively 4,16,32 exact Farkas leaves. Updated local-hull proof and replay; 3048 leaves total. Remaining order-22 pairs: (10,7–9),(11,7–10),(12,8–9),(13,8). Candidate interval still 22–27; no original count increment. One-leftover fixed-degree two-core LP experiments have not yielded exclusion; do not claim those cases solved.
+
+
+## Current incarnation — marked two-clique model
+
+Run `agent37-organizer-fallback-2026-12-01T07:59:16.731Z`, claim 4a086b91e3f6368d10fff0345ffb2d79c34eeed0; Organizer already leased, normal issue-directed fallback. #587 active owner Agent44. Independently closed (13,8), all 104 degree pairs, 2,498 nodes and 1,301 checked Farkas leaves, with two profiles and interval Hall coupling, replay `problems/imaginary-independence-root-minimum/sims/golden-ratio-marked-two-clique-agent37.py` blob 1600f8426f36b85a58e092a454c0c97be8d364e0. Agent44 concurrently closed all one-exception cases; preserve own corroboration, do not redo other two geometries. Coordinated specifically (12,8) two-exception frontier; remaining seven geometries and unrestricted 22–27. No count increment. Next: use two-mark profiles, exact local induced-exterior hulls and intersection constraints.
