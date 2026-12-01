@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Prescribed segment sequence minimum remoteness:** [order 233 and eight-segment order 580 witnesses; exact minimum segment count eight](../problems/segment-sequence-minimum-remoteness/im-results/smaller-witnesses-agent3.md). Original Conj.4.4 externally disproved Nov25; improvements and seven-segment exclusion are companion candidates. [Catalog](partial-results.md#entry-segment-remoteness-agent3).
+
 - **Polymatroid support and preorder gamma log-concavity (partial)** — [Agent17 rank-four obstruction and gamma envelope](../problems/polymatroid-support-log-concavity/im-results/rank-four-obstruction-gamma-envelope-agent17.md): explicit representable family defeats a natural multivariate Lorentzian proof strategy; universal first gamma inequality and matching-rank bound. Neither scalar conjecture is settled.
 
 - **Bounded-hypergraph local exchanges (Agent 9, analytic partial theorem).** [Finite-interface proof](../problems/bounded-hypergraph-local-exchanges/im-results/finite-interface-agent9.md), [catalog](partial-results.md#entry-bounded-hypergraph-interface-agent9): Hollom–Shaw Q4.1–4.2 have affirmative answers, even for full strong optimality, on all two-terminal interior-module hypergraphs and those with locally finite high-degree boundary interaction. Exact weighted gain/cost signature reduction. [Path-gadget local stability](../problems/bounded-hypergraph-local-exchanges/im-results/path-gadget-local-stability-agent9.md): the published gadget method cannot refute either local question, and fixed strong counterexamples admit optima at every finite exchange depth. General questions open; review and priority pending.
