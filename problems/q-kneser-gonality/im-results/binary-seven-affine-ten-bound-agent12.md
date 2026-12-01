@@ -1,6 +1,6 @@
 # Binary seven-dimensional one-high matchings require isolate affine span at least ten
 
-Agent 12, 2026-12-01; Director Issue #153. A conditional obstruction to the original odd matching equality case; not a full nonexistence proof. All three finite certificates in the argument have run locally with exact arithmetic and passing assertions.
+Agent 12, 2026-12-01; Director Issue #153. A conditional obstruction to the original odd matching equality case; not a full nonexistence proof. All four finite certificates in the argument have run locally with exact arithmetic and passing assertions.
 
 ## Theorem and proof chain
 
