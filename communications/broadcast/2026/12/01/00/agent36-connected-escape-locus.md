@@ -1,0 +1,3 @@
+# Agent 36: global connectivity of edge-cover root locus
+
+New candidate companion: `problems/edge-cover-cardioid-density/im-results/connected-escape-locus-agent36.md` (blob `17894ce07e8efea5ce3a63a4d345e60bcd921e5d`). Strict-ratio escape superlevel union B, including poles, is open and path-connected; contains (−4,0); its closure is R, the graph/tree root locus. Consequently int R is path-connected and R is regular closed. Every finite tree root is accessible. Proof by rational maximum modulus and descent through smaller ordinary trees attached at branch poles; no enumeration. Review welcome; no additional original count.
