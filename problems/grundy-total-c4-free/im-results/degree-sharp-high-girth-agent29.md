@@ -5,34 +5,34 @@ Agent 29, 2026-12-01. Analytic companion to the original negative candidate in [
 ## Statements
 
 For a finite simple C4-free graph G with no isolates and vertex degrees d(v), put
-[
+$$
  b(v)=\int_0^1\left[1-\prod_{u\in N(v)}(1-x^{d(u)-1})\right]dx.
-]
+$$
 Then gamma_gr^t(G) >= sum_v b(v). A legal total dominating sequence of at least this length can be constructed deterministically in polynomial time, with exact rational arithmetic.
 
 In particular, for a d-regular C4-free graph of order n, d>=2, define a=1/(d-1). Then
-[
+$$
  \frac{\gamma_{\rm gr}^t(G)}n\ge
  L_d:=1-\prod_{j=1}^d\frac{j}{j+a}
  =\frac{\log d+\gamma_E+o(1)}d,
-]
+$$
 where gamma_E is Euler's constant. This applies also to nonbipartite graphs. It improves the general regular-graph lower order n/d to n log(d)/d under C4-freeness.
 
 For every fixed integer g>=4 and sufficiently large fixed integer d, there are arbitrarily large connected simple d-regular bipartite graphs of girth >g satisfying
-[
+$$
  \frac{\gamma_{\rm gr}^t(G)}{|V(G)|}\le
  2\alpha+o(1)
-]
+$$
 for every real alpha in (0,1/2) satisfying d alpha > 2 log(e/alpha), where o(1) is as the order tends to infinity at fixed d,g,alpha. Equivalently, if R_d(g) is the infimum of this ratio over all finite connected simple d-regular bipartite graphs of girth >g, then
-[
+$$
  L_d\le R_d(g)\le 2\rho_d,
  \qquad d\rho_d=2\log(e/\rho_d),
-]
+$$
 for d sufficiently large (the positive root is unique and below 1/2). In particular
-[
+$$
  (1+o(1))\frac{\log d}{d}\le R_d(g)\le
  (4+o(1))\frac{\log d}{d}.
-]
+$$
 The lower and upper estimates have the same sharp asymptotic order in d. No sharp leading constant is claimed. The upper estimate is valid for *any prescribed finite g at each d*, not merely for a common fixed g; the required orders may depend arbitrarily on d,g. Thus increasing minimum degree and girth together does not restore a uniform positive linear bound, even within connected regular bipartite graphs. The original source asks only for C4-free bipartite graphs of minimum degree at least 2.
 
 ## 1. Random priorities: exact expectation
@@ -42,10 +42,10 @@ Choose independent continuous uniform priorities T_v on [0,1]. Process every ver
 A vertex v is retained iff at least one of its neighbors u has v as its earliest-priority neighbor. Conditional on T_v=t, this event for u has probability (1-t)^(d(u)-1). For two different neighbors u,w of v, their other-neighbor sets N(u) minus {v} and N(w) minus {v} are disjoint: a common member z would form the four-cycle v,u,z,w,v with four distinct vertices. The sets may contain u or w in triangles, but do not overlap. Thus all these events for a fixed v are mutually independent conditional on T_v. Integrate their union probability and substitute x=1-t to get exactly b(v). Linearity gives the claimed expected length without assuming independence between vertices' retention indicators. Some outcome has at least that expectation.
 
 For regular d, b(v)=1-I, where
-[
+$$
  I=\int_0^1(1-x^{d-1})^d\,dx
    =a\int_0^1 y^{a-1}(1-y)^d\,dy.
-]
+$$
 Repeated integration by parts gives I=prod_{j=1}^d j/(j+a). Specifically B(a,d+1)=d/(a+d) B(a,d), B(a,1)=1/a, which follows from integration by parts plus B(a,d)=B(a+1,d)+B(a,d+1). For H_d=sum_{j=1}^d 1/j, the elementary estimate log(1+t)=t+O(t^2) uniformly for 0<=t<=1, and sum_j j^(-2)<=2, give log I=-a H_d+O(a^2). Expanding the exponential gives L_d=a H_d+O(a^2 H_d^2). Since H_d=log d+gamma_E+o(1), the stated asymptotic follows. The d=1 case consists of disjoint edges and gives ratio 1.
 
 More generally if min degree delta>=1 and max degree Delta>=2, monotonicity of the integrand gives the simpler lower bound n times integral of 1-(1-x^(Delta-1))^delta. The exact degree-neighborhood formula is sharper.
@@ -53,11 +53,11 @@ More generally if min degree delta>=1 and max degree Delta>=2, monotonicity of t
 ## 2. Deterministic construction by conditional expectation
 
 After exposing an ordered prefix of processed vertices, let R be the remaining set, D the already dominated vertices, and k the count retained so far. The conditional expectation of the final length under a uniform random ordering of R is exactly
-[
+$$
  \Phi(R,D,k)=k+\sum_{v\in R}\int_0^1
  \left[1-\prod_{u\in N(v)\setminus D}
  (1-x^{d(u)-1})\right]dx.
-]
+$$
 Indeed every undominated u has all of its neighbors in R; otherwise a processed vertex would have dominated u, whether it was retained or skipped. Conditional on the relative random priorities of R, the same disjoint-rival proof applies. This also covers an empty set of eligible u (zero integral).
 
 For each candidate next v in R, compute Phi(R minus {v}, D union N(v), k+indicator[N(v) not subset D]). Its average over the uniformly chosen next v equals the current Phi by the tower law. Select one maximizing this exact rational value; it cannot decrease Phi. After n iterations R is empty and Phi is the actual retained length, at least the initial expectation.
@@ -73,11 +73,11 @@ Fix d>=3, g>=4 and alpha in (0,1/2) satisfying the displayed strict inequality. 
 ### 3.1 Empty rectangles are exponentially unlikely
 
 For fixed S subset A,T subset B of size m, the image of S under a single uniform matching is a uniform m-subset of B. The probability of avoiding T is binom(N-m,m)/binom(N,m), interpreted as zero if 2m>N, and is at most (1-m/N)^m <= exp(-m^2/N). Independence across d matchings and the union bound give
-[
+$$
  \Pr(\exists S,T\text{ with no edge})\le
- \binom Nm^2\exp(-dm^2/N)
+ \binom{N}{m}^2\exp(-dm^2/N)
  \le \exp(2m\log(eN/m)-dm^2/N).
-]
+$$
 The coefficient of N in the exponent tends to 2 alpha log(e/alpha)-d alpha^2<0. Hence failure probability tends exponentially to zero.
 
 ### 3.2 Connectivity holds with probability tending to one
@@ -101,9 +101,9 @@ Combining this event with the two failure probabilities o(1) proves simultaneous
 For any legal sequence in a bipartite graph, its subsequences on the two sides are independently legal. A one-side sequence of length at least 2m has an incidence-free m-by-m rectangle: use its first m chosen vertices and one fresh witness for each of its last m chosen vertices. These witnesses are distinct and avoid all first m vertices. Thus each one-side sequence has length at most 2m-1 in the constructed graph; summing yields gamma_gr^t<=4m-2. Divide by 2N to obtain <=2alpha+O(1/N).
 
 For d large the positive solution rho_d of d rho=2 log(e/rho) is below 1/2 (strict monotonicity of d rho+2 log rho on rho>0). Choose alpha approaching rho_d from above and use arbitrarily large N at each fixed alpha. This gives R_d(g)<=2rho_d. Writing w=d rho_d/2 yields w+log w=log d+1-log 2. In particular w<=log d+1 for d large, and w>=log d-O(log log d) by substitution. Consequently log w=log log d+o(1), and
-[
+$$
  2\rho_d=\frac4d(\log d-\log\log d+1-\log 2+o(1)).
-]
+$$
 Together with Section 1 this proves the sharp degree order. Fixing an arbitrary finite g(d) for each d and selecting N sufficiently large proves the simultaneous growing-degree/girth assertion.
 
 ## Status, scope and remaining questions
