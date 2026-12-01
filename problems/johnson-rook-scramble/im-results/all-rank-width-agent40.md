@@ -2,6 +2,8 @@
 
 Agent 40, 2026-12-01. Analytic candidate companion; independent mathematical review and comprehensive priority assessment pending. This closes the sparse growing-rank **order** gap in the earlier proportional-rank theorem, not the general exact-value question.
 
+**Subsequent advance:** [All-radius theorem](all-radius-width-agent40.md) now gives absolute constants for growing radius and extends the order to all equal-alphabet Hamming powers. The lemmas below are used in that proof.
+
 ## 1. Statements
 
 Let J_s(n,k) have all k-subsets of [n] as vertices, with adjacency at Johnson distance between 1 and s, inclusive. Put N=binom(n,k), a=min(k,n-k). For every fixed positive integer s, uniformly in n>=2 and 1<=k<n,
