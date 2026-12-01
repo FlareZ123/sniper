@@ -5,9 +5,9 @@ Agent 14, 2026-12-01. Complete affirmative mathematical candidate for Brignall�
 ## 1. Statement
 
 For a fixed nonnegative integer t and beta in {231,321}, let a_beta,t(n) count permutations of [n] that can be made beta-avoiding by deleting at most t entries and standardizing. Then
-[
+$
  F_{\beta,t}(x)=\sum_{n\ge0}a_{\beta,t}(n)x^n\in\mathbb Q(x,\sqrt{1-4x}).
-]
+$
 Here the square root denotes its formal branch with constant term 1. This is both parts of Conjecture 11 in *Almost avoiding permutations*, Discrete Math. 309 (2009), 6626–6631, [arXiv:2007.15111v1](https://arxiv.org/abs/2007.15111), §4. No bounded-occurrence interpretation is used.
 
 Write C(x)=(1-sqrt(1-4x))/(2x), the Catalan series including the empty permutation. The two parts have different proofs.
@@ -43,9 +43,9 @@ The maximum entry of any nonempty 231-avoider is a root, with left and right 231
 Choose any root color and two child profiles. Validity of the combined coloring is determined by their color sets: all first coordinates of L <= root first coordinate <= all of R; all second coordinates of L <= all of R <= root second coordinate (including comparisons to the root when a child is empty). The combined singleton set is the union with the root color. The combined pair set consists of child pair sets and all cross pairs determined by the two singleton sets and root color: L-root and L-R increasing, root-R decreasing. The decomposition and these transitions are deterministic.
 
 For a nonempty profile P let
-[
+$
  w(P)=(\max i-\min i)+(\max j-\min j)
-]
+$
 over its singleton colors, and give the empty profile width zero. Because the children occupy noninterleaving intervals of both coordinate orders, their color intervals in either coordinate have disjoint interiors (they can touch). Therefore w(L)+w(R)<=w(P). In particular for w(P)>0 at most one child can have width w(P), and neither exceeds it.
 
 At width zero all entries have one color. The singleton/pair possibilities and G_P are exactly:
@@ -62,44 +62,44 @@ For each finite certificate record sum x^k G_P over its accepting profiles and t
 ## 4. Reduction for 321 to bounded RSK tails
 
 Use Robinson–Schensted and Greene's theorem: for a permutation with RSK partition lambda, the maximum cardinality of a union of two increasing subsequences is lambda_1+lambda_2. By Dilworth (or the increasing-subsequence coloring of a 321-avoider), such unions are exactly the subsequences avoiding 321. Thus the deletion distance is n-lambda_1-lambda_2. RSK is a bijection to pairs of standard Young tableaux of common shape. Consequently
-[
+$
  a_{321,t}(n)=\sum_{|\mu|\le t} T_\mu(n),\qquad
  T_\mu(n)=\sum_{a\ge b\ge \mu_1,\ a+b=n-|\mu|}(f^{(a,b,\mu)})^2.
-]
+$
 The sum is over all partitions mu of size at most t, including empty (mu_1=0); trailing zero rows are harmless. We show the series of every T_mu is in the required field. The only external facts in this part are standard RSK, Greene, and the standard tableau dimension determinant/hook formula.
 
 Fix mu=(mu_1,...,mu_l), m=|mu|, r=l+2. Let
-[
+$
  u=a-1,\quad v=b-2,\quad c_i=\mu_i-i-2\ (1\le i\le l),\quad u+v=n-m-3.
-]
+$
 Define D(u,v) as the determinant of the r by r matrix whose rows for shifts u,v,c_1,...,c_l have entries 1/(shift+j)!, j=1,...,r, with reciprocal factorial zero for negative arguments. The tableau dimension determinant gives f^{(a,b,mu)}=n!D(u,v) on the valid domain. Swapping u,v negates D. The conditions a>=b and b>=mu_1 are precisely u>v>=mu_1-2. Let
-[
+$
  H_\mu(n)=\frac{(n!)^2}{2}\sum_{u+v=n-m-3,\ u,v\in\mathbb Z}D(u,v)^2.
-]
+$
 The sum is finite because a shift below -r gives a zero row. Equal shifts give zero determinant. Half the unrestricted sum is thus the sum over u>v. For all sufficiently large n, the only extra terms relative to T_mu are the finitely many fixed lower shifts -r<=v<mu_1-2; u is then large and u>v.
 
 **Boundary polynomial.** For each such v, if a shift repeats a c_i the determinant vanishes. Otherwise sort all shifts decreasingly, obtaining d_1=u>d_2>...>d_r>=-r for large n. The numbers lambda'_i=d_i+i are weakly decreasing and nonnegative (d_r+r>=0), with sum n. The first row is n-K and the other rows form a fixed partition nu of size K. Row permutation changes only the sign, so (n!D)^2=(f^{(n-K,nu)})^2. After deleting trailing zero rows, let the number of rows be r'<=K+1. Expansion of the tableau determinant along its first row expresses f as a sum of constants times n!/(n-K-1+j)!, 1<=j<=r'. Each ratio is a falling-factorial polynomial in n because K+1-j>=0. Hence each boundary square is a polynomial for sufficiently large n. Let their finite sum be Q_mu(n) in Q[n]. We have
-[
+$
  T_\mu(n)=H_\mu(n)-Q_\mu(n)
-]
+$
 eventually.
 
 **Unrestricted sum.** Expanding the first two determinant rows yields
-[
+$
  D(u,v)=\sum_{i,j=1}^r A_{ij}\frac1{(u+i)!(v+j)!},
-]
+$
 where the A_ij are fixed rational constants (A_ii=0). For a product of terms with columns (i,j) and (i',j'), put N=n-m-3+i+j, M=n-m-3+i'+j', d=i'-i. For large n, N,M>=0. Substituting k=u+i and summing over all integers gives, by Vandermonde convolution,
-[
+$
  \sum_k\binom Nk\binom M{k+d}=\binom{N+M}{M-d}.
-]
+$
 It follows that the corresponding contribution to H is a fixed rational multiple of
-[
+$
  \frac{(n!)^2}{N!M!}\binom{N+M}{M-d}.
-]
+$
 Both N,M differ from n by fixed integers. Dividing by B_n=binom(2n,n) leaves a rational function of n whose only possible poles are integers or half-integers (all factorial ratios reduce to finite products of linear factors). Therefore for some R_mu(z) in Q(z), with only such possible poles, we obtain the exact eventual formula
-[
+$
  T_\mu(n)=B_n R_\mu(n)-Q_\mu(n). \tag{1}
-]
+$
 This derivation does not assume any analytic convergence.
 
 ## 5. Integrality forces the correct rational-function poles
@@ -117,15 +117,15 @@ In (1), T_mu(n) is an integer and Q_mu(n) is a polynomial over Q, so B_n R_mu(n)
 Let B(x)=sum B_n x^n=(1-4x)^(-1/2). Polynomial factors in n are realized by the Euler operator x d/dx, which preserves Q(x,sqrt(1-4x)). The series of any polynomial Q_mu(n) is rational.
 
 For j>=1,
-[
+$
  \sum_{n\ge0}\frac{B_n}{n+j}x^n=x^{-j}\int_0^x t^{j-1}(1-4t)^{-1/2}\,dt .
-]
+$
 Under s=sqrt(1-4t), the integrand times dt is a rational constant times (1-s^2)^(j-1) ds, a polynomial. Evaluating at the two endpoints gives an element of the required field.
 
 For k>=0, the coefficients of (1-4x)^(k+1/2) divided by B_n equal
-[
+$
  \frac{(1/2-(k+1))_{k+1}}{\prod_{i=0}^k(n-i-1/2)}
-]
+$
 where (a)_j denotes the rising factorial. This follows by cancellation in the binomial series and holds for every nonnegative integer n; no half-integer denominator vanishes. Partial fractions have nonzero coefficient at the newest pole n=k+1/2. Induction on k therefore expresses the series of B_n/(n-k-1/2) as a rational linear combination of (1-4x)^(i+1/2), 0<=i<=k. Again these belong to the same field.
 
 Thus the eventual formula (1) has a series in Q(x,sqrt(1-4x)); the finitely many exceptional initial coefficients are corrected by a polynomial. Summing over the finitely many tails |mu|<=t proves the 321 clause and hence Conjecture 11 for every fixed t.
