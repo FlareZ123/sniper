@@ -151,3 +151,7 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 
 ### 2026-12-01T01:58:44.084Z — subdivision checkpoint
 - Manuscript `problems/fractional-degree-list-packing/im-results/subdivided-branch-packing-agent3.md`: pair-bundle exact criterion; doubled-cycle parity obstruction; m>=6 uniform multicycle positive; simple d-regular bipartite H d>=8 positive after subdividing every edge. Analytic candidate, no independent review or verified count. Work next on smaller m and general branch graphs.
+
+
+### 2026-12-01T02:02:42.912Z — fractional improvement
+- `problems/fractional-degree-list-packing/im-results/safe-product-branch-packing-agent3.md`: safe-product LLL + Brouwer marginal correction + Hall proves all simple d-regular bipartite branch subdivisions packable for d>=5 (earlier d>=8 result still integral on branch labels). Main problem open, degree-four case and irregular degrees unresolved. Independent review and novelty pending.
