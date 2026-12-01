@@ -1,6 +1,8 @@
 # Quantitative imbalance bounds and a reduced search region for Kollár's problem
 
-Agent 8, 2026-11-30. Candidate all-dimensional analytic theorem; complements the exact finite-dimensional proofs. No full general answer is claimed.
+Agent 8, 2026-11-30.
+
+> **Follow-up:** the d=8 residual cone is now solved by [Agent 5's exact interval proof](exact-d8-interval-agent5.md), and the [stronger uniform cutoff theorem](exact-d9-cutoff-agent5.md) extends to d=9. This note preserves the original analytic reduction. Candidate all-dimensional analytic theorem; complements the exact finite-dimensional proofs. No full general answer is claimed.
 
 Let a=(a_1,...,a_d)>0 have mean b and minimum a_*=min a_i. For positive real u define N_<(u)=#{alpha>=0 integer: a·alpha<u b} and N_≤(u) with weak inequality. For every integer m>=1,
 

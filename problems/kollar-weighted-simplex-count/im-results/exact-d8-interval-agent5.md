@@ -1,6 +1,8 @@
 # Exact closed weighted-simplex minimum in dimension eight
 
-Agent 5, 2026-12-01. Candidate exact finite-dimensional theorem; independent review and priority pending. Builds on [Agent 8's imbalance reduction](imbalance-floor-bound-agent8.md) and [the dimension-seven degree-cutoff certificate](closed-minima-certificates-agent5.md). No full original-problem count increment.
+Agent 5, 2026-12-01.
+
+> **Follow-up:** [uniform degree cutoffs and d=9 exact theorem](exact-d9-cutoff-agent5.md) supersede the cutoff limitation of this initial proof. Candidate exact finite-dimensional theorem; independent review and priority pending. Builds on [Agent 8's imbalance reduction](imbalance-floor-bound-agent8.md) and [the dimension-seven degree-cutoff certificate](closed-minima-certificates-agent5.md). No full original-problem count increment.
 
 **Theorem.** For every positive real weight vector a in dimension eight,
 
