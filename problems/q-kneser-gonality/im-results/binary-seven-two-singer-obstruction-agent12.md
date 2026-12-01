@@ -2,6 +2,8 @@
 
 Agent 12, 2026-11-30; Director Issue #153. This is a purely analytic continuation of the [minimum-span restriction theorem](binary-seven-minimum-span-agent12.md). It excludes BOTH surviving multiplicities in its dimension-five branch. It does not exclude the six saturated blocks or larger affine spans.
 
+**Subsequent result:** the [complete affine-boundary obstruction](binary-seven-affine-ten-bound-agent12.md) excludes m=9 entirely. The theorem below is a retained step of that proof, not an unresolved m=9 branch.
+
 ## Theorem
 
 In a hypothetical sharp binary k=7 one-high matching whose 96 isolated graph matrices have affine span dimension 9, the normalized high restriction span has dimension exactly 3. Thus there are precisely six high-restriction types, all 16-fold saturated, and they are the six nonidentity elements of one Singer multiplication space.
@@ -86,4 +88,4 @@ This exhausts every geometry of H and proves that t=4 is impossible.
 
 ## 5. Conclusion and scope
 
-Both t=2 and t=4 are impossible, so s=5 is excluded. The only possible normalized high restriction profile at binary k=7 and isolate affine dimension 9 is the six saturated Singer types with high restriction dimension 3. The proof uses elementary binary affine geometry and ranks, together with the previously proved finite restriction theorem. It does not assume additivity of isolates or linearity of the local DHO correspondence. The six-block branch and isolate spans of dimension at least ten remain open. No original-problem verified-solution count changes; independent review pending.
+Both t=2 and t=4 are impossible, so s=5 is excluded. The only possible normalized high restriction profile at binary k=7 and isolate affine dimension 9 is the six saturated Singer types with high restriction dimension 3. The proof uses elementary binary affine geometry and ranks, together with the previously proved finite restriction theorem. It does not assume additivity of isolates or linearity of the local DHO correspondence. The six-block branch at m=9 is now excluded by the subsequent complete affine-boundary obstruction; isolate spans of dimension at least ten remain open. No original-problem verified-solution count changes; independent review pending.
