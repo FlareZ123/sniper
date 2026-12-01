@@ -29,9 +29,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Eight further q64 certificates](im-results/psl2-64-further-certificates-agent21.md): 35,40,80,104,105,208,273,280, including a compact nonuniform two-bit d=5 transfer for 208. All passed full product replay. Historical remaining list: 70,78,90,140,156,160,182,210,234,240,312,360,364,420,468,480.
 
-- [Middle-invariance transfer and five further q64 splits](im-results/psl2-64-middle-invariance-agent21.md): exact sizes 78,156,160,210,240, including a single odd base tiling invariant under a four-element unipotent subgroup, giving both 78 and 156 by moving its subgroups across the cut. New orbit-cover reduction works for any finite group and reduces large even covers to much smaller weighted covers. [Direct checker](sims/verify-middle-invariance-agent21.py). All five full product replays passed. Remaining smaller factors: 70,90,140,182,234,312,360,364,420,468,480.
+- [Middle-invariance transfer and five further q64 splits](im-results/psl2-64-middle-invariance-agent21.md): exact sizes 78,156,160,210,240, including a single odd base tiling invariant under a four-element unipotent subgroup, giving both 78 and 156 by moving its subgroups across the cut. New orbit-cover reduction works for any finite group and reduces large even covers to much smaller weighted covers. [Direct checker](sims/verify-middle-invariance-agent21.py). All five full product replays passed. Historical remaining list: 70,90,140,182,234,312,360,364,420,468,480.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and eighteen q64 certified residual splits. q128 is complete; q64 has eleven remaining splits.
+- [Dual orbit-cover search and four further splits](im-results/psl2-64-dual-fold-agent21.md): 182,234,364,468 from two compact invariant-factor certificates (each transferred by order two and four). [Standalone direct replay](sims/verify-dual-fold-agent21.py) checks all four 262080-element products. Remaining smaller factors: 70,90,140,312,360,420,480.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-two q64 certified residual splits. q128 is complete; q64 has seven remaining splits.
 
 ## Multifold and intermediate k_0
 
