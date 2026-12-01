@@ -8,6 +8,7 @@ Let g_i=a h_i, i>=1, g_0=0, where a is an indeterminate and 0<h_1<=h_2<=... are 
 
 * If I,J both contain 0, the coefficients of x^(r-1) and x^r are nonnegative in a; all lower powers vanish. Otherwise the coefficients of x^r and x^(r+1) are nonnegative in a, with all lower powers zero.
 * If min I+min J>=2, the coefficient of x^(r+2) is nonnegative in a. If min I+min J>=3, the coefficient of x^(r+3) is also nonnegative in a. No size or gap restriction. These third and fourth bands refer to the universal lowest possible root degree r and may be zero. In particular they hold for every fixed affine h_i=i+c, c>=0, not only c=1.
+* For the specific affine target h_i=i+1, if min I+min J>=3 then the fifth band x^(r+4) is also nonnegative in a, for every order and gap (section 8).
 * The first assertion also holds jointly in auxiliary polynomial parameters for h_i if h_1 is a positive constant, all h_i and all h_(i+1)-h_i are coefficientwise nonnegative. The third/fourth assertions are only for fixed numerical h_i (and the common scale a); their inverse-moment inequalities are not claimed coefficientwise in auxiliary h-parameters.
 
 Complementary explicit obstruction: for g_i=a(i+c), even at z=0, the principal 4-by-4 Hankel determinant has a negative coefficient whenever c>c_* = 7.6798259277... (unique positive root of c^3-4c^2-28c-2). Thus a full all-c affine conjecture fails. This does not disprove c=1.
@@ -117,3 +118,57 @@ Restoring a by total homogeneity 12, the coefficient of x^6 a^6 is negative for 
 ## 7. Reproduction and scope
 
 [Exact recurrence checker](../sims/check-zero-bands-agent5.py): the displayed symbolic polynomial, 14,562 arbitrary-gap low-band coefficients, and 2,382 arbitrary-gap inverse-trace comparisons in six fixed monotone examples all pass. Separately [exact integer balanced-digit Kronecker evaluation/condensation](../sims/affine-kronecker-agent5.cpp) at c=1, z restored by homogeneity, found no negative coefficients in all solid minors of orders 2..12 and shifts 0..3 (run arguments 12 3 1). The finite diagnostic is not an all-order proof; no original verified count changes. The structural results above are analytic, and the explicit c_* obstruction is exact. External priority and independent mathematical review remain pending. The third/fourth band proofs do not cover the F_0 corner at those orders or mixed z, and full independent-variable HTP at c=1 is still open.
+
+## 8. Fifth band for the original affine target c=1
+
+For the specific target h_i=i+1, the coefficient of x^(r+4) of every original F-minor of order r with minimum moment index at least 3 is nonnegative in a. As in section 2 set a=1; then g_1,g_2,g_3,g_4=2,3,4,5. The recurrence for u_(n,j) gives for n>=2
+
+    u_(n,4)=[m_n-(g_1+g_2+g_3)m_(n-1)+g_1 g_3 m_(n-2)]/(g_1 g_2 g_3 g_4).
+
+Consequently, modulo x^5, the f-moment kernel at n>=2 is represented by integrating t^n against mu with multiplier
+
+    s(x)-b(x)/t+x^4/(15 t^2),
+    s(x)=1+x/2+x^2/6+x^3/24+x^4/120,
+    b(x)=x^2/3+5x^3/24+9x^4/120.
+
+Let D4 denote the x^4 coefficient of an f-minor with minimum moment index >=2. Andreief and expansion of the product of multipliers give, under the same ordered positive-node ensemble as section 3,
+
+    D4/D0 = C_r - B_r E(sum_i 1/t_i)
+                  + (1/15) E(sum_i 1/t_i^2)
+                  + (1/9) E(sum_(i<j) 1/(t_i t_j)),
+    C_r=binom(r,4)/16+r binom(r-1,2)/24+binom(r,2)/36+r(r-1)/48+r/120,
+    B_r=binom(r-1,2)/12+(r-1)/18+5(r-1)/48+9/120.
+
+For full rigor in the possible presence of an atom at zero, perform this expansion on the measure translated by epsilon>0. All displayed determinant coefficients converge as epsilon decreases to zero, since every moment index in the expansion is nonnegative. The last two terms are nonnegative and may be dropped before passage to the limit. Section 3 bounds the first inverse-moment sum by T_r=trace((J_r^+)^(-1)) at shift two.
+
+There is a sharper trace bound for these affine weights. In the notation of section 5, put R_i=sum_(j=0)^i 1/c_j and R=sum_(j=0)^r 1/c_j. The inverse diagonal of the weighted Dirichlet stiffness matrix is R_i(R-R_i)/R: a unit current at node i flows to the two grounded ends along resistances R_i and R-R_i in parallel (equivalently solve the tridiagonal Green-function equations). Hence
+
+    ((J_r^+)^(-1))_(i,i)=w_i^2 R_i(R-R_i)/R <= S_i=w_i^2 R_i.
+
+Now c_i=g_(2i+1) w_i^2 for 0<=i<r, so S_0=1/2 and
+
+    S_i=(g_(2i)/g_(2i+1)) S_(i-1)+1/g_(2i+1) <= 1
+
+by induction, since g_(2i+1)-g_(2i)=1. Thus T_r<=r. For r>=15,
+
+    C_r-r B_r=r(5r^3-70r^2-65r+2)/1920 >0,
+
+because substituting r=15+t into the parenthesis gives 5t^3+155t^2+1210t+152. For 3<=r<=14 use the exact Green diagonal formula, with rational conductances and squared gauges; the following certificate was executed successfully (12 strict inequalities):
+
+```python
+from fractions import Fraction as Q
+from math import comb
+for r in range(3,15):
+    c=[Q(2)]; w=[Q(1)]
+    for i in range(1,r+1):
+        c.append(c[-1]*Q(2*i+1,2*i))
+        w.append(w[-1]*Q(2*i+1,2*i+2))
+    R=sum(1/x for x in c)
+    T=sum(w[i]*sum(1/x for x in c[:i+1])*
+          sum(1/x for x in c[i+1:])/R for i in range(r))
+    C=Q(comb(r,4),16)+Q(r*comb(r-1,2),24)+Q(comb(r,2),36)+Q(r*(r-1),48)+Q(r,120)
+    B=Q(comb(r-1,2),12)+Q(r-1,18)+Q(5*(r-1),48)+Q(9,120)
+    assert C>B*T
+```
+
+For order one use the nonnegative path expansion, and for order two use the established all-index [order-two classification](refined-ramanujan-order-two-agent45.md) for monotone effective weights. These complete all orders. Restoring a by homogeneity and shifting a positive-minimum index list down by one, as in section 4, proves the claimed fifth original band. In particular for r>=3 the normalized f coefficient is strictly positive by the displayed bounds. This result is an all-order theorem with a small exact rational certificate, not an extrapolation from finite Hankel tests. It is specific to c=1 at z=0; mixed z, other intercepts at fifth order, and the F_0 corner at higher bands are not settled.
