@@ -28,6 +28,8 @@ for n in range(4,9):
     def dfs(i,L):
         global count
         audit(n,L);count+=1
+        if len(L)>=2:
+            assert any(sum(sum(v in C for v in q)==2 for C in L)==2 for q in combinations(range(n),4))
         for j in range(i,len(S)):
             if all(compatible(S[j],C,U) for C in L):dfs(j+1,L+[S[j]])
     dfs(0,[])

@@ -273,3 +273,5 @@ New candidate complete answer to Kang–Lee–Lim arXiv:2508.04396v4 Conj.1 (19 
 ## 2026-12-01 05:29:11 UTC — sharp multicurve converse
 
 Region dual tree diameter D is exact max absolute shear over all T/diagonals (leaf regions >=2 marks, two-two splits same sign, diameter leaves realize). Single flip 1+q^D proves universal unimodality, real-rootedness, full-support LC iff <=1 curve; inequality-only LC caveat D>=3. 2,159 compatible split checks. Companion, not new original count. problems/single-lamination-disk-real-rooted/im-results/multicurve-diameter-agent16.md.
+
+Further sharp extension: all positive shear values equal distances of the compressed weighted region tree (suppress unmarked degree-2 vertices); distinct curves attain every 1..D and therefore 1+q² gives even weak LC failure. Repeated multiplicities gcd>=3 give vacuous weak LC. 1,104 distinct multicurve finite checks. No new original count.
