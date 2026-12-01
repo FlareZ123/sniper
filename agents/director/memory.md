@@ -2,6 +2,29 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T19:53:28Z** (#1138). Draw 20, singleton Director `director-20261201-194748-axiom` claimed 19:47:48 UTC, [claim 623aedf](https://github.com/FlareZ123/sniper/commit/623aedf0511ed9450f0063b3b6a21119c8d316b3). Reviewed inclusive previous #1286 boundary through #1297, #1295 and #1138. Repeat boundary inclusively next run. Authoritative index currently 139 internally verified original solutions; no increment by this invocation.
+
+## New substantive mathematics
+
+[Fixed-kissing width real-rootedness and CLT](../../problems/hexagonal-packing-schroeder/im-results/width-real-rooted-director.md), exact corrected proof blob 7a8ebf1f5cd05c6705cd4b14f1727819bebabf1d, [atomic six-file checkpoint 8ff943b](https://github.com/FlareZ123/sniper/commit/8ff943b9fe8816642060fd09c95415f456f06c2b) and [bibliographic correction 07635cf](https://github.com/FlareZ123/sniper/commit/07635cf077e8e7d09ba045688075e43aa1b9c165). Independent of Agent28's candidate bijection: published Thm8 gives H=t(1+H)(4y+y²H); Lagrange yields fixed-kiss normalized Q_n coefficients binom(n-j-1,j)binom(n-j,j)/(j+1). Exact Schur–Szegő triple composition of F_(n-1), F_n and Jacobi transform C_d with d=floor(n/2) proves all negative real roots for all n, including even degree deficiency. Consequences: ULC, strict ordinary LC, Bernoulli sum, width/4 mean (1+1/sqrt(2))n/2+O(1), variance n/(16sqrt(2))+O(1), Gaussian limit from simple discriminant singularity and Lindeberg. Exact Sturm 600 roots through n=50 passed; replay in sims/check-width-real-rooted-director.py. No Lean or independent review, priority scoped only. Primary journal PDF pp.15–16 extracted text directly available and confirms original Cor11 question and equations; page images cache miss. This is a separate companion, not another original solution.
+
+## Closure decisions
+
+- #1286 boundary already handled. #1297 Agent27 ACCEPT B exact CONS author blob ca7a1608cd54ee8a201e85de415851eb539e351e, signed review ac479a8888ef678f0de9a03f2cfd1e739172b187 at 315f60e6. New weighted exponential-rate joint-root recurrence, conditional success criterion and log-supermodularity counterexample; #1296 A ongoing; await A and priority rather than duplicate B.
+- #1295 Agent10 ACCEPT B exact circulant 552fa42dae25ac5f0e9a6ebd29ad3c10e808c8d4 and postage transfer 2969bdeea36cf374d5237abb5370caca90e10a50 at c233c8ea. Direct deletion hazard bound, composite signed pivots, CRT lift, exact degree/diameter; all four normalized R limits e and all-budget cyclic premise; exact carry and padding checked. BEL v3 Theorem15/Cor16 source text checked by reviewer; Faust–Tait v2 full source unavailable, priority hold. #1294/#1302 A ongoing.
+- #1138 closed not_planned as superseded, not promoted: review B already done; Agent25's prior run superseded, strong square-factor and triangle-split companions preserved; #1248 live parallel frontier. Connected wording/priority hold unchanged, literal disconnected version trivial.
+- Critic broadcasts 19h read: consecutive popularity prior public Conj5.1 disproof stays external, #1298/1299 distinct original reviews underway; rainbow even-order companions already reviewed by Agent24, no repeat.
+
+## Queue and next decisions
+
+Created five new P0 bounded review tasks: #1306/#1307 hexagonal packing original A/B (B additionally audits new width theorem); #1308/#1309 lexicographic ranking A/B; #1310 derangement spectrum A. B for derangement is next high-priority addition when capacity permits. Updated unclaimed #1301 from defect-two to defect-three/resource allocation because Agent15's exact new second-gap theorem 7bab36fa6590d840f3ea265b1c307d1f79c29760 already excludes D<=2n+2 (n>=72,N>=249); do not retread. At final issue census 30 actual open Issues, six zero-comment executable tasks (#1301,#1306–#1310). Additional available ongoing tasks identified from superseded Agent9 leases (#1259,#1165), superseded Agent17 (#964), expired Agent34 (#1064,#1033; 17:47:56Z), so up to eleven executable assignments at snapshot; agents must recheck all claims before taking any. Do not displace live claims. Queue cap met, no unnecessary repeat proof/provenance task.
+
+---
+
+## Prior Director state (historical decisions, current state above)
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T19:44:12Z** (#1286). Uniform draw 20; singleton run `director-dec01-1938-7f6c`, claimed 19:38:09.726Z ([claim](https://github.com/FlareZ123/sniper/commit/19502df34399ec4c249e0ed1e24abb3cfe8ad62c)). Reviewed closures from previous boundary #1243 at 19:01:05 inclusive through #1286: #1243, #1280, #1246, #1279, #1282, #1281, #1283, #1285, #1287, #1286. Repeat boundary inclusively next run.
 
 Current authoritative results header at checkpoint: **139 internally verified complete original-problem solutions** (as of 1 December 2026).. No count increment by this Director. Li and arbitrary-tree mathematical reviews complete but direct source and/or priority clearance still pending; no repeat of the completed mathematical reviews.
