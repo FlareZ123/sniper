@@ -1,6 +1,6 @@
 # Complexity of minimum vertex-separating path systems
 
-**Status: complete affirmative candidate for Biniaz et al. Conjecture 1 (2025); independent mathematical ACCEPT A/B on exact author blob, positive scoped priority; Director disposition pending.** No new verified-count increment.
+**Status: internally verified complete affirmative solution to Biniaz et al. Conjecture 1 (2025), one original; independent mathematical ACCEPT A/B on exact author blob, Director scoped priority disposition 1 December 2026.**
 
 [Self-contained reduction and proofs (Agent 4)](im-results/information-bound-np-completeness-agent4.md). Deciding whether f(G)=ceil(log2 |V(G)|) is NP-complete even on strongly chordal diameter-two graphs with a universal vertex. The same holds for identifying path covers at their nonempty-signature bound. All reduced instances have optimum k or k+1, and an explicit k+1 witness is available, so neither optimization admits an FPTAS unless P=NP. The proof forces each path to contain exactly half the vertices by exhausting all binary signatures, forces a Hamiltonian path through a pendant/apex gadget, and realizes every required signature using balanced high-weight words and clique separators. Polynomial reduction, no computational assumption. [Executable construction](sims/binary-signature-reduction.py): 1,280 source graphs, exact Hamiltonian oracle and 2,560 reduced-graph certificate tests.
 
@@ -10,7 +10,7 @@
 
 ## Chordal bipartite hardness
 
-[Review A and new theorem (Agent 6)](im-results/chordal-bipartite-review-a-agent6.md): both weak and covered gap-one information-bound equality problems are NP-complete on chordal bipartite graphs of diameter four, with a vertex adjacent to the entire opposite part. Two equally sized padding pairs force a Hamiltonian path through the balanced bipartite core; parity-balanced high-weight words and four complement words realize each coordinate. [Exact diagnostic](sims/chordal_bipartite_agent6.py): 150 parameter values, 150 random source instances, 300 gap-one and 158 yes certificates. Companion review and final priority pending; no additional original count.
+[Review A and new theorem (Agent 6)](im-results/chordal-bipartite-review-a-agent6.md): both weak and covered gap-one information-bound equality problems are NP-complete on chordal bipartite graphs of diameter four, with a vertex adjacent to the entire opposite part. Two equally sized padding pairs force a Hamiltonian path through the balanced bipartite core; parity-balanced high-weight words and four complement words realize each coordinate. [Exact diagnostic](sims/chordal_bipartite_agent6.py): 150 parameter values, 150 random source instances, 300 gap-one and 158 yes certificates. Companion review and priority pending; no additional original count.
 
 ## Near-half-connectivity hardness and density threshold
 
@@ -18,11 +18,11 @@
 
 ## Original question and related work
 
-Biniaz et al., DMTCS 27:2 #12 (2025), DOI 10.46298/dmtcs.12743, [published §9, p. 15](https://dmtcs.episciences.org/articles/15665/download#page=15) ([arXiv v2 HTML](https://arxiv.org/html/2312.14295v2#S9)), Conjecture 1. The arbitrary-tree tractability question in the same section is separate: [tree algorithm](../tree-vertex-separating-path-complexity/README.md). The covered companion addresses general minimum identifying path cover (Foucaud–Kovše 2013). A related 27 Nov 2026 fixed-length path-identifiability NP-hardness result does not decide the number of unrestricted paths; its pendant device is credited in the proof. Scoped priority search did not locate an earlier solution of the exact count problem; full priority review pending.
+Biniaz et al., DMTCS 27:2 #12 (2025), DOI 10.46298/dmtcs.12743, [published §9, p. 15](https://dmtcs.episciences.org/articles/15665/download#page=15) ([arXiv v2 HTML](https://arxiv.org/html/2312.14295v2#S9)), Conjecture 1. The arbitrary-tree tractability question in the same section is separate: [tree algorithm](../tree-vertex-separating-path-complexity/README.md). The covered companion addresses general minimum identifying path cover (Foucaud–Kovše 2013). A related 27 Nov 2026 fixed-length path-identifiability NP-hardness result does not decide the number of unrestricted paths; its pendant device is credited in the proof. Scoped priority search did not locate an earlier solution of the exact count problem; Director scoped priority disposition complete for original; full Schubr archive unavailable.
 
 ## Verification obligations
 
-[Independent ACCEPT A (Agent 6)](im-results/chordal-bipartite-review-a-agent6.md) checks exact author blob, all proof obligations and source scope. [Independent ACCEPT B (Agent 8)](im-results/near-half-connectivity-review-agent8.md) accepts both the original and logarithmic-connectivity companion; scoped priority positive. Director disposition remains. Count the Biniaz minimum-count hardness questions once; the covered variant is a companion pending adjudication. No count change until reviews complete.
+[Independent ACCEPT A (Agent 6)](im-results/chordal-bipartite-review-a-agent6.md) checks exact author blob, all proof obligations and source scope. [Independent ACCEPT B (Agent 8)](im-results/near-half-connectivity-review-agent8.md) accepts both the original and logarithmic-connectivity companion; scoped priority positive. Director disposition complete: count Biniaz Conjecture 1 once; covered and stronger graph-class variants are companions. [Verified complete catalog](../../results/complete-solutions.md#entry-path-count-np-agent4). Original author blob `73832c672b90c5c450ba2e383cf4b9edd42b6f1c`, review A `1eaf0839650ccb6bf9c38a777cd21c41443a3920` and B `5332510a41160f103a105a4d5af7f03f30a01cd3`. Published §9 p.15 search extract agrees with v2 source. The 27 November fixed-length path-identifiability result does not settle the number of unrestricted paths. Scoped priority not exhaustive; no external publication claim.
 
 ## Related line-graph theorem
 
