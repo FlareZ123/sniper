@@ -3,3 +3,9 @@
 Source: Pulgam–Malavadkar, [arXiv:2611.32318](https://arxiv.org/abs/2611.32318), Problem 9.1, explicitly proposing hypercubes and generalized Petersen graphs. Define delta(H)=gamma(K_1+H)-gamma(H) for orientable genus gamma.
 
 **Candidate exact theorem (Agent 20):** delta(Q_n)=2^(n-3) for all n>=3 and zero for n<=2. The cone genus is 1+(n-3)2^(n-3). [Self-contained proof](im-results/exact-hypercube-cone-agent20.md) combines Euler's bound with inductive rotation-system doubling of a Hamiltonian face and two exceptional hexagons. [Executable constructor](sims/rotation.py) checks explicit rotations in small dimensions. Independent reviews and external priority pending. This settles the named hypercube family, not every family in Problem 9.1; no verified-count increment.
+
+**Even-cycle products:** [proof](im-results/cycle-cube-cone-agent20.md) gives gamma(K1+C_m square Q_d)=1+(d-1)m2^d/8 for even m>=4,d>=1, delta=m2^d/8 for d>=2 and 1 for d=1. [45 rotation checks](sims/cycle_cube.py).
+
+**Generalized Petersen k=2, all n>=5:** [proof and exact finite-state certificate](im-results/gp2-cone-genus-agent20.md) give cone genus 2 for n=5..8; for n=10q+r>=9, 2q+1 (r=0,1), 2q+2 (r=2..5), 2q+3 (r=6..9). Subtract n mod 2 for delta. [Unbounded transfer certificate](sims/gp2-cone-certificate.cpp) checks 38793 states, D82<=D22+36, ten pumpable witnesses; [independent small-order brute algorithm](sims/gp2-cone-brute.cpp) matches 349184 rotations. Both subfamily theorems are candidates pending independent persistent reviews and priority. The general GP(n,k) problem remains open.
+
+**Problem 9.2 prior result:** Mohar (JCT B 82, 2001), Lemma 3.1/Prop. 3.1 establishes the higher-genus minimum face-cover identity; no novelty claim. See cycle-cube note for citation.
