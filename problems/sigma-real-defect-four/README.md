@@ -13,7 +13,7 @@ The new [Gallai rank-essential deletion theorem](im-results/gallai-rank-essentia
 | Residual rank | Complete proof component |
 |---|---|
 | 4 | [Exact stable-core base case](im-results/gallai-stable-rank-four-agent41.md): 236 connected stable cores (order ≤9, maximum degree ≤4), all pass exact quartic tests; disconnected residual is two five-cycles. [C++17 checker](sims/gallai-stable-rank-four-agent41.cpp). |
-| 3 | [Unbounded star-extension theorem](im-results/m2-unbounded-agent41.md): every base on ≤7 vertices of rank ≤3 with an arbitrary new center and any private leaves. [18,672 exact sign certificates](sims/m2-unbounded-agent41.py). |
+| 3 | [Independent stable-three interlacing](im-results/stable-three-interlacing-agent17.md): 9,390 labeled stable bases, seven cubic types, 260 exact residue certificates; arbitrary real leaf weight preserves real-rootedness. [Independent checker](sims/stable-three-interlacing-agent17.py). The broader [unbounded M2 theorem](im-results/m2-unbounded-agent41.md) remains available for arbitrary bases on ≤7 vertices of rank ≤3 ([18,672 sign certificates](sims/m2-unbounded-agent41.py)). |
 | 2 | [Two-center C5 extension](im-results/m1-real-rooted-agent15.md): arbitrary center neighborhoods and unbounded integer private/shared leaves. [156-core certificate](sims/m1-unbounded-agent15.py). |
 | 0 | All vertex covers of size at most four, as below. |
 
