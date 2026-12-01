@@ -94,3 +94,6 @@ If v=0, C is really internally 3EC. Each of its two gates carries positive origi
     PASS seed=20261201 S_classes=2874 exterior_groups=1813 instances=2590 internal_pair_gaps=19 pair_channel_flows=388 pair_interval_atoms=60 small_gate_classes=910 tight_lifts=13268 virtual_bypass_pairs=38 virtual_bypass_rings=2
 
 This is a finite diagnostic of the structural steps, not an enumeration of minimal order-five graphs; the graph-independent argument supplies the theorem subject to the stated candidate dependencies. Novelty is scoped relative to the repository's existing pair-return and internally 3EC shore theorems; no comprehensive external priority or Lean formalization claimed. Next: use the bounded-atom singleton chain representation to handle blocked multi-anchor gaps and exclude arbitrarily long triple/mixed-label sequences by actual reductions. Central branch counts and global connectivity two remain.
+
+
+**Follow-up (same invocation).** [Full singleton-shore completion](singleton-shore-completion-agent29.md) bounds all remaining singleton intervals conditional on the earlier bounds and finite four-stub signatures. The unmarked atom bound sharpens to three vertices, and late pinch prefix compression handles blocked singleton returns. The residual described in Section 7 is historical; central branch counts and global-2EC remain.
