@@ -63,15 +63,9 @@ For p≤d, every maximal p-packing d-dominates the graph, so γ(G) is always fin
 
 This completes the exact parameter classification.
 
-## 5. General repair criterion for the edge-gadget family
+## 5. Exact repair criterion for the edge-gadget family
 
-For any finite nonempty H, define the compatibility graph A(H) whose vertices are all p-packings of H, including the empty set. Join disjoint packings X,Y if X∪Y is a radius-d dominating p-packing in H. For any skeleton F, a graph homomorphism F→A(H) implies that G(F)⊠H has a finite solution. This is an equivalence if solutions are restricted to hub coordinates.
-
-Sufficiency: put centers (u,h) for every hub u and h in its assigned packing X_u. Adjacent hub lists form a valid union, while nonadjacent hub distances ≥Q; coverage follows from property 1.
-
-Necessity requires care because a product solution may use cylinder centers. We give a weaker general result without assuming a canonicalization not proved here: if A(H) is nonbipartite, an odd cycle in A(H) yields an odd skeleton F and thus a counterexample. In particular the singleton packings of H=C_{2Q+1} contain the odd cycle used above. A full necessity statement for arbitrary product solutions would require additional argument; only sufficiency and the explicit examples are claimed. For the subclass of solutions supported on hubs, the equivalence holds exactly (edge witnesses force each union to cover H, packing forces disjointness and separation).
-
-The factor-preservation theorem for tree H remains true, as proved in [the diametral-endpoint manuscript](../../tree-strong-product-packing-domination/im-results/tree-factor-infinity-agent38.md). Indeed a (d,p)-close vertex of H forces A(H) bipartite, since every edge union contains exactly one point in its d-ball, so the two packings differ in whether they intersect it.
+The [compatibility-core theorem](both-infinite-factors-agent38.md) proves equality between the product parameter and the minimum weighted homomorphism cost F→A(H), including necessity by excluding every nonhub witness-covering center. It also constructs connected graphs with both factor values infinite and finite product, at d=2,p=3 and weighted subdivision ranges.
 
 ## 6. Source status and novelty
 
