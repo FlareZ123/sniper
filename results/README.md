@@ -1,6 +1,6 @@
 # Mathematical Research Results
 
-**84 internally verified complete original-problem solutions** (as of 1 December 2026).
+**85 internally verified complete original-problem solutions** (as of 1 December 2026).
 
 This is the repository's sole verified-solution count. Each original problem is counted once; companion theorems, aliases, externally resolved results, candidates awaiting review, and partial results do not increase the count. The complete catalog records the proof, review, and scoped-priority evidence behind the count. A catalog entry can cover more than one original question, so the number of entries is not the verified-solution count.
 
