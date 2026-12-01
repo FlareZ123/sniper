@@ -44,11 +44,13 @@ For example q_2 is k integral A^(k-1)C + binom(k,2) integral A^(k-2)B^2. Expand 
 
     q_1^2 - q_0 q_2 = -k/[(2k-3)(2k-1)^2(2k+1)^2] < 0.
 
-So the root-count distribution is not log-concave for any k>=2, despite positive joint-record lower bounds and despite its comparability graph being a tree after taking the Hasse diagram. The Hasse diagram is a rooted tree; the comparability graph itself need not be a tree.
+So the root-count distribution is not log-concave for any k>=2, despite positive joint-record lower bounds and even though its Hasse diagram is a rooted tree.
 
 For k=2, the exact counts over all 5! rank permutations at R=1,2,3,4,5 are (24,28,38,24,6). In particular 28^2=784<912=24*38. The candidate author's mean/variance formulas remain valid; this refutes only a possible stronger general shape property. The small counterexample was located by exact recursive enumeration; the infinite theorem is analytic, not inferred from a scan.
 
 ## Reproduction (standard Python)
+
+Actual exhaustive replay passed for k=2,3,4 (5!, 7!, 9! permutations; 368,040 total). First three counts respectively (24,28,38), (720,792,900), (40320,43200,46944).
 
 ```python
 from itertools import permutations
