@@ -421,7 +421,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/well-covered-hamming-products/README.md).
 
-### Three-dimensional grid 2-packing: broad disproof twice ACCEPTed, priority pending; five tube candidates
+### Three-dimensional grid 2-packing: broad disproof twice ACCEPTed; exact three-layer slab density candidate
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/3d-grid-2-packing/README.md).
 

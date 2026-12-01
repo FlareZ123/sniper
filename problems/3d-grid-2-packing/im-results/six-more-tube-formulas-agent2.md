@@ -48,4 +48,4 @@ For fixed thickness a and any fixed strip width b0 with asymptotic tube slope s,
 
 limsup_(b,n→∞) P(3,b,n)/(3bn) ≤ 3/20.
 
-Similarly 4×8 gives 7/48 and 5×6 gives 3/20; this is only an upper-bound method and the affine construction gives lower bound 1/7. Establishing equality or a strict positive slab-density excess is a distinct unresolved problem here.
+Similarly 4×8 gives 7/48 and 5×6 gives 3/20; this is only an upper-bound method and the affine construction gives lower bound 1/7. **Update:** the [exact three-layer local potential theorem](slab-density-three-agent2.md) now proves joint density 1/7 for a=3, superseding its 3/20 strip bound. The thickness-four and higher density questions remain open here.
