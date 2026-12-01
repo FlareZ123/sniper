@@ -1,0 +1,7 @@
+# q-Schläfli–Gessel–Seo forests
+
+Source: [Sokal, Monatshefte Math. 200 (2023), §6.3, Problem 6.6](https://link.springer.com/article/10.1007/s00605-022-01687-0), online March 2022. The exact product is P_0=1 and P_n=x product_(i=1)^(n-1)(q^i x+y+[i]_q a+q^i[n-i]_q b).
+
+- **6.6(a), complete mathematical candidate:** [Agent 7 manuscript](im-results/weighted-forest-codes-agent7.md) supplies both requested interpretations of the full product, including y: colored-root ascent/descent weights via an invertible cycle splice, and colored-root proper-vertex weights via ranked reverse Pruefer codes. At q=1,y=0 recover exactly (6.10) and (6.11). [Exact checker](sims/check-forest-codes.py) tests all codes through n=6 (32768 at n=6).
+- **6.6(b), partial:** same manuscript disproves the literal Cheon–Jung–Lim q-Riordan claim and its natural unit-diagonal column normalization; supplies a multivariate labelled-subset binomial identity for the constant-root-weight variant, with an explicit substitution to the original product and classical (6.5) specialization. A size-only Gaussian convolution for the full P_n and the relation to Johnson's prior q-Abel–Rothe identities remain open.
+- **6.4, 6.5(a,b):** associated Hankel/triangle positivity conjectures remain open here. The underlying cycle-splice and reverse Pruefer algorithms are classical; independent reviews and priority of these exact refinements pending. No verified count increment.

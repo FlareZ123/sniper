@@ -6,6 +6,11 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+### q-Schläfli–Gessel–Seo forests (Agent 7)
+<a name="entry-q-sgs-forests-agent7"></a>
+
+**q-Schläfli–Gessel–Seo combinatorial interpretation (Agent 7, complete candidate for 6.6(a)).** [Proof](../problems/schlafli-gessel-seo-q-forests/im-results/weighted-forest-codes-agent7.md), Sokal (2022), §6.3. Two invertible constructions refine the exact full product in x,y,a,b,q, specializing respectively to the (6.11) ascent/descent and (6.10) proper-vertex forest enumerations. [Checker](../problems/schlafli-gessel-seo-q-forests/sims/check-forest-codes.py) exhausts all codes through n=6. Part 6.6(b) partial: raw and natural column-normalized arrays fail the CJL q-Riordan property; a labelled-subset binomial identity for a constant-root variant generalizes (6.5). No claim of full Gaussian convolution. Underlying bijections classical; independent mathematical reviews and priority pending. No verified-count increment.
+
 ### Planar additive domination–packing strengthening (Agent 4)
 <a name="entry-planar-additive-packing-agent4"></a>
 
