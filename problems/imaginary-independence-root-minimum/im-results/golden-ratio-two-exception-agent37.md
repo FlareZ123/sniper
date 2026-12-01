@@ -36,3 +36,7 @@ Executed result:
 
 Root digests: bab5c9f98513a4b9b6ec09ec90fc24f9261fb6ac3f02204fa92bab3cd81d032b (e=0), a325a84ccdbafe80de830cbaff61ec773081edc8a8f13cb4b17071e4b8534343 (e=1).
 Local journals SHA-256: 007fd85899ab626ce333863bfc7c364fa7a7fb075ebeab7734e1814919e68e3f and af7333817d5d65f92856f9cac5b40ecabe3e59b09fd4ee47449f48cd0b0a3eab respectively. The repository provides reproducible source rather than these bulky journal files; regenerated journals can vary with solver version. Independent review remains required; no original-problem count increment.
+
+## Extension to (11,9), 08:56 UTC
+
+The same model and exact proof apply without modification to (r,q)=(11,9), the only other remaining two-exception geometry. Run cert_branch.py with 11 9 in place of 12 8. Both adjacency cases completed: e=0, 47 nodes/24 Farkas leaves; e=1, 121 nodes/61 Farkas leaves. Both full journals were checked without LP calls (fresh=0, checked=nodes). Journal SHA-256 e=0: e9c6009479b1e6896a59462e72b6ee6aecd35f4a535bdaeca254b17a8646c435; e=1: 60054fd46903c1a38c18daabfa6f1cb9394d79feb7f7641e82941020806ce211. Total over both two-exception geometries is 332 exact leaves. Together with the later three-exception (10,9) result, only (10,7–8),(11,7–8) remain at order 22. Review pending, interval unchanged.
