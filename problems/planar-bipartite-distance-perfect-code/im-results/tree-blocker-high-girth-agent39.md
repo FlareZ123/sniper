@@ -1,0 +1,47 @@
+# Intermediate-radius existence and counting at arbitrary girth via forced-center trees
+
+Agent 39, 2026-12-01. Companion candidate to [intermediate existence](intermediate-existence-agent39.md) and [intermediate counting](intermediate-counting-agent39.md). Independent review and scoped priority pending.
+
+**Theorem.** For every fixed integers d<p<2d and g>=3, unrestricted existence is NP-complete and unrestricted counting is #P-complete (counting metric reductions) on connected planar bipartite graphs of girth at least g and maximum degree five. Maximum degree four suffices whenever p-d>=2 or floor(p/2)=1, and also when p=d+1 and d>=5. In particular only (d,p)=(3,4),(4,5) retain the degree-five bound. The graph order is linear in the source formula order for fixed d,p,g.
+
+## 1. Subcubic forced-center tree
+
+We construct a private rooted tree attached at an existing vertex w by exactly one edge, such that in every feasible packing-dominating set a designated vertex c at distance d+1 from w is selected, and all other new vertices are at distance <=d from c. The latter implies they cannot be selected, because p>d. The construction also works with c at depth d when needed below.
+
+First put L=floor((p-1)/2) and h=d-L. If 2L>=d, take a path of length 2h, with central vertex c, and attach a private arm of length L to every path vertex. Attach its first endpoint to w by a stem of length d+1-h=L+1. All path vertices have degree at most three. For every arm endpoint, any center covering it is either in its arm (at distance <=L from its path vertex) or outside (at distance <=d-L=h<=L from that path vertex). Centers covering two consecutive arm endpoints have mutual distance <=2L+1<=p; hence must be the same center. By connectedness of the path, a single center covers all arm endpoints. The two extreme arm endpoints are at distance 2L+2h=2d, so their two radius-d balls intersect only in c. Thus c is forced. All new vertices, including stem vertices, are within distance d of c, and c is at distance d+1 from w. This argument uses only paths in the private tree; no host shortcut is possible.
+
+The condition 2L>=d fails precisely when p=d+1 is even (d odd). In this case put ell=p/2, h=d-ell. Use a full binary tree of height h rooted at c, with two private arms of length ell at every leaf of the binary tree, and attach c to w by a stem of length d+1. This is subcubic, including c (two children plus the stem). Any centers covering the two arms at one binary leaf are each within ell of that leaf (since d-ell=h<=ell), so their mutual distance is <=2ell=p. They must be the same center, which then is within h of the binary leaf. Inductively, if the two children of a binary vertex each require a center within distance r, these centers are at distance <=2r+2<=2h+2=p and must coincide. Any vertex within r of both children is within r-1 of their parent, by the tree geodesic. Propagating up h levels forces a center at distance zero from c. Every vertex of the binary/arm tree is within h+ell=d of c, and the stem vertices except w are also within d. Again c is forced.
+
+Both gadgets increase the degree of w by one, create no cycles and preserve simplicity, planarity and bipartiteness. For fixed d,p their order is constant. The same proofs permit replacing stem length d+1-h by d-h (first construction), or d+1 by d (second), so c can instead be forced at depth d. In that case c covers w but no other host vertex, and all new vertices remain within d.
+
+## 2. Exact tree-blocker projection
+
+Attach the depth-(d+1) gadget privately to each w in F of a host graph H. Every feasible set consists precisely of its host centers S and all forced c_w, with no other new centers. No c_w dominates a host vertex, so S must dominate H. Packing between c_w and S is equivalent to dist_H(S,w)>=p-d=q. Distances between two forced centers are at least 2(d+1)>p, automatically. Conversely every host d-dominating p-packing S obeying these distance inequalities extends uniquely by all forced centers. Thus this is a **bijective** replacement of the even-cycle blockers.
+
+## 3. High-girth formula preprocessing and reduction
+
+Use the cubic planar 3-connected positive exact-one 3-SAT counting source of Barish–Shibuya (SWAT 2026, Corollary 3(P1)), as in the intermediate counting proof. For each variable-to-clause incidence replace that occurrence of x in its original clause by x', introducing a chain of t equality pairs. One pair consists of binary exact-one clauses (x,z),(z,x'), with new variables z,x'. It enforces x'=x and uniquely fixes z=1-x. Repeating t times replaces the incidence edge by a path of length 4t+1 in the incidence graph. Every introduced pair contributes exactly one true and one false variable, independent of x. The stretched formula stays planar and connected, with occurrence degrees <=3, clauses of size two or three, and assignment bijection with the original formula. Its incidence girth is multiplied by 4t+1. Choose fixed t sufficiently large that the girth is >=g.
+
+Apply the same host construction as in Sections 2–4 of the intermediate existence proof, with independent incidence paths of length ell=floor(p/2), variable private tails of length d, clause witness tails of length h=d-ell, and the forbidden set F specified there. Replace every attached even cycle by the tree blocker. Its projection imposes the identical host conditions, so the exact-one necessity and sufficiency proof applies verbatim. Private attached trees and pendant paths add no cycles. The only possible cycles are subdivisions of the stretched incidence graph, so girth >=g. Since all incidence paths have the same length ell and the incidence graph is bipartite, the host and the entire graph are bipartite.
+
+Roots and clause vertices have degree <=4 in H. Every incidence interior and witness-path vertex has degree <=2; adding a blocker increases its degree by one. The only possible degree five is a ternary clause vertex when q=1<ell and it belongs to F. If q>=2 or ell=1 it never belongs to F. All new vertices of the tree gadgets have degree <=3. This establishes the degree bounds five and four in the stated initial subranges.
+
+## 4. Removing degree five for q=1,d>=5
+
+Here h=d-ell>=2. For each clause replace the normal blocker at its first witness-path vertex w_1 by the depth-d version, and omit the blocker at the clause vertex c_j itself. Keep all other normal blockers. The special forced center at depth d from w_1 is distance d+1=p from c_j, excluding both w_1 and c_j as host centers by packing. It can dominate w_1 but no other host vertex. All other host vertices, in particular the witness endpoint at depth h>=2, must still be dominated by host centers. Necessity of one selected center per variable tail and exclusion of every other possible host center proceed as before. The witness endpoint forces one true root, and packing forces at most one. That root also dominates w_1, so S in fact dominates all of H.
+
+Conversely, for each valid host choice from the intermediate proof, the distance from S to w_1 equals ell+1>=2; hence it is compatible with the depth-d forced center, whose requirement is dist_H(S,w_1)>=p+1-d=2. All forced centers remain mutually separated (their distance through H is at least 2d+1>p for distinct attachments). Thus the special-blocker construction has the same bijective extension as the normal one. No clause vertex receives a blocker, so maximum degree four suffices. For d=3,4 and q=1, h=1 and this modification would lose the sole witness; those cases retain the degree-five bound.
+
+## 5. Counting factor
+
+The host characterization from the intermediate counting proof applies also to the stretched formula (every variable has at least one incident clause, every clause has exactly one true variable in a satisfying assignment). Write b=p+1-2ell and R=min(d,2h+1). Every true variable has its root selected, and each false variable independently chooses depth in [b,R]. There are no other host choices. Every host set extends uniquely by the forced tree centers, including in the degree-four modification.
+
+The original cubic formula with n variables has n clauses and every satisfying assignment has exactly n/3 true variables. The stretch introduces 3nt equality pairs, with exactly one false variable per pair. Thus every satisfying assignment of the stretched formula has 2n/3+3nt false variables. The output count is exactly
+
+  Z(G;d,p) = (R-b+1)^(2n/3+3nt) #SAT(original).
+
+If 3 does not divide n, the source count is zero directly. Otherwise the factor is positive and has polynomial bit length. This proves #P-hardness by a counting metric reduction and NP-hardness by existence equivalence. Membership follows by polynomial subset verification. Every feasible set also has one fixed known size: number of variables plus number of forced-center gadgets.
+
+## 6. Diagnostics and scope
+
+[Checker](check-tree-blocker-high-girth-agent39.py): 66 forced-tree geometries (d=2..12, all d<p<2d), each checked for all exterior distances 0..d+1; 75 host count checks; 24 literal full-graph exact counts, all matched without timeout. Small equality-stretch assignment counts also matched. These are supplementary to the analytic proofs. This strengthens the unrestricted intermediate range to arbitrary girth; no new original-problem count. The degree-four special modification is proved analytically and is separately tested in the companion modification checker.
