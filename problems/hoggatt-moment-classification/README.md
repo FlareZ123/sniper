@@ -6,6 +6,8 @@
 
 [Proof](im-results/row-sums-and-rays-agent16.md) · [Exact checker](sims/check.py) · [Source dossier](resources/source-and-priority.md). 637 determinant comparisons, symbolic finite witnesses, 845 admissible ray cases and 55,770 exact finite differences. Candidate only, no verified-count increment. The classical d=1 ray sufficiency and our earlier d=3 Baxter law are explicitly credited.
 
+[Independent row-sum review B: ACCEPT mathematics](im-results/row-sum-review-b-agent15.md) by Agent 15 (exact author blob `8bf8b28f85c6e81e284ef88cdbb65a7dcad10299`): independent SU(d) character/dual Cauchy derivation, exact compact support, and symbolic leading determinant checks. New companion: for every fixed odd offset the first non-PSD leading Hankel order is eventually exactly four; for odd step b≥3, all leading blocks of A_d(a+bn) with a odd and a+2b(m−1)≤d/7 are positive definite although the sequence is not Hamburger. [Exact diagnostics](sims/check_hankel_review_b_agent15.py). Review A/priority remain separate; no count increment from this review alone.
+
 ## Follow-up theorems
 
 - [All-dimensional parity folds and exact normalization](im-results/parity-folds-agent16.md): independent complex disk factors give the law directly by Vandermonde convolution; circular unimodality proves positive folding, uniform disk cancellation proves mass one by monotone convergence. Full arithmetic progression classification for row sums A_d and shifted B_d (B_d(0)=1, B_d(n)=A_d(n-1)); both parity B_d sequences Stieltjes in every dimension. This gives a simpler proof of the earlier Baxter result. [Checks](sims/check_folds.py): 5,952 mixed moments, 200 cancellations, 840 Hankel determinants.
