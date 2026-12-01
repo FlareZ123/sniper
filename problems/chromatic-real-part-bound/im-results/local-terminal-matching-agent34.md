@@ -62,3 +62,6 @@ Attach independent-interior modules satisfying the local neighborhood criterion 
 Thus complements of all such graphs have sigma-real polynomials at unbounded chromatic defect, with normalized Newton inequalities at every rank. The [sharp nonreal chromatic bound](nonreal-sigma-tree-agent34.md) gives Re z<=n-5/2, equality only for two disjoint missing edges; the [all-root theorem](stronger-n-minus-two-agent34.md) gives Re z<=n-2 for noncomplete graphs. These are structural partial results, not solutions of the unrestricted conjectures.
 
 Exact replay: [check-local-terminal-agent34.py](../sims/check-local-terminal-agent34.py), using 439 labelled triangle-free terminal graphs through five terminals, three deterministically sampled allowed neighborhoods per graph and every deletion subset (13,138 exact polynomial comparisons). All pass. The proof, not sampling, establishes the theorem. The criterion for arbitrary non-independent, non-join interiors remains open; minimum occupation coefficients alone do not control the higher coefficients.
+
+
+**Further exact case:** [edge-interior classification](edge-interior-matching-agent34.md) proves the complete criterion for a single interior edge, with a higher occupation-coefficient obstruction not detected by this local test.
