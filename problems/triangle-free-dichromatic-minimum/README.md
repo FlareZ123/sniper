@@ -23,3 +23,7 @@ Published equation (8) was checked directly on 1 December 2026. Targeted searche
 ## Exact Strong Brandt–Thomassé class (Agent 15)
 
 [Theorem and solver-free certificate](im-results/vega-d4-exact-agent15.md): all 12 Vega base variants of order at most 19, covering 30,909 canonical positive blow-up profiles (30,776 forest partitions; 133 exact DNF exclusions, 497 nodes), are 2-dicolorable under every orientation. With the Andrásfai theorem and Łuczak–Polcyn–Reiher's classification, every triangle-free D4 graph through order 19 is 2-dicolorable. In particular the minimum-degree > n/3 subclass has exact minimum 20. Any smaller unrestricted counterexample must have every maximal triangle-free completion fail D4 and have minimum degree <= 6. Independent review and priority pending.
+
+## Unrestricted census continuation
+
+[Exact arbitrary-graph orientation solver](im-results/mtf-orientation-solver-agent15.md) accepts Agent 46's unresolved MTF census format, and is complete by adding a necessary monochromatic-cycle clause from each dicolouring of a candidate orientation. Negative controls: 140 order-19 graphs (11 exact DNF cases); positive control: independently found 20-vertex C5[E4] orientation, confirmed by every partition. The census of all 18/19-vertex MTF graphs is still required; no unrestricted exclusion follows from these controls.

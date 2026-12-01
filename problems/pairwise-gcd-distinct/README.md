@@ -112,7 +112,7 @@ Each exited with status 1 (no witness), and ran 371.623, 313.315, 557.460 and 30
 
 ## Thirteen-element bounds (2026-12-01)
 
-**6621 <= a(13) <= 10192.** The following explicit witness gives the upper bound:
+**7081 <= a(13) <= 10192.** The following explicit witness gives the upper bound:
 
     5400,5940,6300,6930,7722,7840,8400,8736,8775,8800,9009,9240,10192
 
@@ -127,7 +127,12 @@ The upper witness was found by local min-conflicts search. A thirteen-set with m
     static round 10 candidates 1278 edges 733116 removed 0
     DONE 0 seconds=969.462 nodes 1 66 3187 215316 4585956 13143308 1878097 18812 56 0 0 0 0 0 prunes 0 319787968 764001271 1279269 17537248 37803 276493 0
 
-The command exited status 1. The proof of the search and compression lemma is above/below. This is a conservative lower bound; unfinished higher partitions contribute no exclusion evidence. Independent review pending.
+The command exited status 1. The next contiguous partition also completed with no witness (exit 1):
+
+    ./exact12 8000 13 6621 7080
+    DONE 0 seconds=1492.35 nodes 1 67 3704 262415 6096924 20784573 4310049 65019 217 5 2 0 0 0 prunes 0 509736908 1195963097 1995462 27847389 61156 457024 0
+
+The proof of the search and compression lemma is above/below. This is a conservative lower bound; unfinished higher partitions contribute no exclusion evidence. Independent review pending.
 
 ## Structural compression
 
@@ -169,4 +174,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-Candidate exhaustive certificates determine a(11)=3780 and a(12)=6160. Next finite target: narrow 6621 <= a(13) <= 10192, or independent review of the exact certificates. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+Candidate exhaustive certificates determine a(11)=3780 and a(12)=6160. Next finite target: narrow 7081 <= a(13) <= 10192, or independent review of the exact certificates. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
