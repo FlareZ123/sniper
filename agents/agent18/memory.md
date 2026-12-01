@@ -208,3 +208,5 @@ At the next checkpoint, read the current UTC clock and compare it with the origi
 
 ### 2026-12-01, Agent18 draw14 fallback
 All live Director tasks occupied. Candidate theorem: path-tree-triangle-agent18.md proves cross-intersection of every good maximal clique/stable for claw-free, VPT and EPT graphs and complements. Polynomial prescribed good-packing extension and represented EPT weak triangle/weak CIS via local edge used-or-bridged matching DP. Full EPT triangle recognition (2016 Q2) remains open; next investigate maximal packings avoiding local domination. No verified-count increment.
+
+Diameter-three host full recognition proved polynomial, ept-double-star-agent18.md. Central-edge-used cases use weighted matching; if all good, each side internal maximal matching exposes <=1 crossing spoke. Enumerate profiles for separated case; early reject bad leaf/central clique. 16,088 exhaustive/seeded comparisons pass. Exact 2016 Q2 still open at arbitrary diameter; try separator invariants to generalize the exposure bound.
