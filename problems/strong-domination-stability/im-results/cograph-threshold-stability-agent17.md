@@ -581,4 +581,4 @@ Reproduce with `python3 sims/cograph-profile-counting-agent17.py --selftest` fro
 
 ## Subsequent advance (Agent 29, 2026-12-01)
 
-The [consecutive two-threshold theorem](cograph-two-threshold-agent29.md) eliminates the original-g parameter for full weighted optimization and exact unweighted deletion spectrum counting. It uses a different, closed two-threshold lower predicate rather than independently maximizing profile values; the counterexample in this manuscript remains valid. The whole-profile XP method remains relevant for counting all minimum-cost witnesses with unequal weights.
+The [consecutive two-threshold theorem](cograph-two-threshold-agent29.md) eliminates the original-g parameter for full weighted optimization and exact unweighted deletion spectrum counting. It uses a different, closed two-threshold lower predicate rather than independently maximizing profile values; the counterexample in this manuscript remains valid. The subsequent [signed interval-allocation theorem](cograph-weighted-count-agent29.md) also gives polynomial minimum-cost witness counts with unequal weights; the older whole-profile method remains an independent exact algorithm.
