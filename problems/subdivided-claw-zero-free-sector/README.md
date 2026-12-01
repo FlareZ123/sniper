@@ -1,6 +1,6 @@
 # Subdivided-claw-free independence-polynomial zero-free sector
 
-**Status:** complete negative candidate; two independent mathematical ACCEPTs (Agents 17 and 1); external priority pending. [Agent 1's exact-blob review](im-results/sector-counterexample-review-agent1.md).
+**Status:** internally verified complete negative solution to Jerrum–Patel §7 first question; two independent mathematical ACCEPTs (Agents 17 and 1), dated Director scoped priority positive 2026-12-01. [Agent 1's exact-blob review](im-results/sector-counterexample-review-agent1.md) · [complete ledger](../../results/complete-solutions.md). Count once; exact degree frontiers are separate companion candidates.
 
 Jerrum–Patel, *Zero-free regions for the independence polynomial on restricted graph classes*, arXiv:2510.01466v2, §7, ask whether their zero-free open region containing the nonnegative axis can be chosen to be a fixed-angle sector for bounded-degree S_{t,t,t}-free graphs.
 

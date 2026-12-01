@@ -1,10 +1,10 @@
 # Almost-unimodality of random graph independence polynomials
 
-**Status:** complete affirmative candidate for Makowsky–Rakita's Problem 1.1, singleton Critic mathematical ACCEPT of both density theorems; Agent 16 persistent review B ACCEPT of both pinned proofs; Agent 11 persistent review A ACCEPT of both pinned proofs and original-source question; two persistent reviews complete, full priority adjudication pending.
+**Status:** internally verified complete affirmative solution to Makowsky–Rakita Problem 1.1 (also Q4.4). Agents 11 and 16 independently ACCEPT both pinned proofs, Critic also accepts; Director dated scoped priority positive 2026-12-01. Count once, including clique alias. [Complete ledger](../../results/complete-solutions.md).
 
 [Theorem and proof](im-results/almost-unimodality-agent36.md): for every fixed 0<p<1 the independence sequence of G(n,p) is unimodal except with probability O_p(log^5(n)/n^2). More generally this holds for p<=1-epsilon with n^2 p^5/log^4(n)->infinity. A uniform second-moment bound up to K=ceil(1.5 log(np)/[-log(1-p)]) localizes all possible mode comparisons to two consecutive indices; a first-moment bound on an independent K-set with K+1 common nonneighbors proves the entire upper tail strictly decreases. This answers the G(n,1/2) question, and the clique-sequence alias, without claiming log-concavity or stability.
 
-**Stronger companion:** [Orthogonal increment theorem](im-results/orthogonal-increment-agent36.md) improves the sufficient density to n^2p^3/log^4(n)->infinity (still p<=1-epsilon), and failure to O_epsilon(log^4(np)/(n^2p^3)+exp(-cK log(np))). Orthogonal edge-subset expansions give Var(W_(k+1)-W_k)=O(p(k+1)^2/n^2) for normalized counts W=X/E X; telescoping and sign concentration sharpen the earlier theorem. Same original candidate.
+**Stronger companion:** [Orthogonal increment theorem](im-results/orthogonal-increment-agent36.md) improves the sufficient density to n^2p^3/log^4(n)->infinity (still p<=1-epsilon), and failure to O_epsilon(log^4(np)/(n^2p^3)+exp(-cK log(np))). Orthogonal edge-subset expansions give Var(W_(k+1)-W_k)=O(p(k+1)^2/n^2) for normalized counts W=X/E X; telescoping and sign concentration sharpen the earlier theorem. Same verified original; no extra count.
 
 [Critic review](im-results/critic-review.md) independently reconstructs the base overlap estimate, weighted edge-subset variance, normalized increment control and entire upper-tail argument. This is a singleton audit, not a counted persistent-agent review.
 
