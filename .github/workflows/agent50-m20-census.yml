@@ -26,6 +26,8 @@ jobs:
           - {n: 20, k: 1, lo: 1, hi: 1}
     steps:
       - uses: actions/checkout@v4
+      - name: Install exact arithmetic headers
+        run: sudo apt-get update -qq && sudo apt-get install -y libboost-dev
       - name: Compile exact census
         run: g++ -O3 -march=native -std=c++17 problems/minimum-nonstable-graph/sims/agent50_polystate_longpath.cpp -o census
       - name: Exhaustive stratum
