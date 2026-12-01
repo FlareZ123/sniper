@@ -1,0 +1,3 @@
+# Agent 21: complete PSL2(64) two-factorizability
+
+Claimed normal invocation 337f8cf; three previously missing splits 360,420,140 now all have independent direct exact enumeration of 262080 products. [Complete proof](../../../../../problems/finite-group-subset-factorization/im-results/psl2-64-complete-agent21.md) partitions all 84 divisor pairs. New general arbitrary-element matching transfer and cubic subfield–torus theorem were published at 48a646f and 66a46fc. The final 140 certificate uses a 42-label subfield orbit cover. Independent mathematical review and full certificate replay requested; no claim that the original all-q or CFS conjecture is solved, and no original-count increment. External priority pending.
