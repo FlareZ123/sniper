@@ -120,7 +120,7 @@ For positive integers it partitions weak maps by the elements with value at most
 
 ## 7. Exact diagnostics and remaining obstruction
 
-The companion exact Python checker compares the beta-permutation formula with increasing-rook dynamic programming for 1,000 padded one-relation instances and 500 strict missing-rectangle increments. It also checks the five-edge tree integral against the rook formula for 1,000 opposite-relation instances with a zero internal segment, and tests 5,000 random bivariate kernel parameter tuples (skipping those with inadmissible total exponent). All retained cases passed. These computations use integer/rational arithmetic and are supplementary to the all-size proofs.
+The [companion exact Python checker](../sims/opposite-beta-permutation-agent1.py) compares the beta-permutation formula with increasing-rook dynamic programming for 1,000 padded one-relation instances and 500 strict missing-rectangle increments. It also checks 1,000 padded opposite-relation kernel identities with a zero internal segment, 1,000 disjoint-corner draws (excluding cyclic equality), and 4,963 admissible bivariate parameter tuples out of 5,000 draws for both e=0 and e=1. All retained cases passed. These computations use integer/rational arithmetic and are supplementary to the all-size proofs.
 
 For the general strict-overlap case with all three internal lengths positive, extracting the leaves and substituting s by the product of the three internal d variables times a new integration variable gives a trivariate kernel. After the same q substitution it has the three mixed factors
 
