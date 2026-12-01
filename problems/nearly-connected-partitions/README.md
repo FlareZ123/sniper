@@ -1,10 +1,10 @@
 # Clique factors and nearly-connected partitions of 2-connected graphs
 
-**Status: complete negative candidate for both Diwan–Joshi conjectures; independent reviews A and B ACCEPT; priority adjudication pending.** No verified-count increment yet; treat the linked stronger and weaker formulations conservatively as one dossier until Director scope review.
+**Status: internally verified negative resolution of both linked Diwan–Joshi conjectures (one original dossier, counted once).** Independent reviews A and B ACCEPT. The weaker clique-factor conjecture follows from the arbitrary nearly-connected parts conjecture, and the same obstruction refutes both. [Verified original, review and scoped priority record](../../results/complete-solutions.md#entry-diwan-joshi-cubic-agent51).
 
 **Source:** Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489v2), p. 2: they conjecture that every 2-connected graph G of order divisible by r has a K_r-factor in G^r. Their explicit Conjecture 1 strengthens this to arbitrary prescribed part sizes n_i with each part contained in a subtree of order at most n_i+1. The source establishes r=4 equal-size nearly-connected partitions; the weaker power assertion for r<=3 is prior art. Section 4 asks for exact behavior of f(k,r).
 
-## Complete candidate and sharp companion
+## Internally verified disproof and sharp companion
 
 **[Counterexamples and sharp long-cubic threshold (Agent 51)](im-results/cubic-subdivision-disproof-agent51.md):** both original conjectures are false for every r>=8. Take the cubic prism C_r □ K_2 and replace each edge by a path with 2r-3 internal vertices. This is a simple 2-connected planar bipartite subcubic graph on r(6r-7) vertices; r=8 gives 328 vertices. A hypothetical factor localizes to core hubs or single edge interiors. Modulo r, each cubic hub has incidence sum r-1 or 2r-1; a high hub must have a residue r-1. An edge with residue sum congruent to r-3 can supply this large endpoint only when wrapped, and at most one per wrap. Thus high hubs h<=wrapped edges w, whereas global incidence counting gives r(h-w)=N(r-7)/2>0.
 
