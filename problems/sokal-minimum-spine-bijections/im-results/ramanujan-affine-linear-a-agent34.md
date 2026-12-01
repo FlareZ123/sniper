@@ -125,3 +125,5 @@ Combining (5)-(9) and the two low coefficients gives S_n>=coeff 0 for every n. F
 ## 4. Replay and scope
 
 The standard-library Python replay passed all 3825 initial scalar inequalities, the exact harmonic/constant checks, and 10 independent polynomial evaluations of the Laguerre formula (4) and diagonal tangent (2). The unbounded conclusion follows from induction, not the small polynomial checks. This theorem handles the linear-a band of every consecutive unshifted principal determinant, including all x,z powers in that band. Arbitrary shifted/gapped minors in the linear-a band, higher a coefficients, and joint full coefficientwise Hankel TP remain open. The earlier exact leading-x results are complementary. Independent review and scoped novelty remain pending; no original verified-count change.
+
+**Subsequent scope update:** [The shifted extension](ramanujan-affine-shifted-linear-a-agent34.md) proves the same linear-a positivity for every solid minor, at arbitrary shift and order; only gapped linear-a minors and nonlinear a remain open.
