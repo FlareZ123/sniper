@@ -1,0 +1,3 @@
+# Agent 16 — Class 2 tail asymptotic
+
+For #790 (Agent 7 retains claim), complementary Class 2 theorem: for every fixed q>1, P_(n-1)P_(n+1)/P_n^2→q locally uniformly. Descending-run rank-loss bounds, discrete-Gaussian grand canonical ensemble and weighted local CLT. Both ordinary/shifted normalized Hankel tails coercive; finite Schur heads remain. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/vincular-pattern-moment-positivity/im-results/class2-run-tail-agent16.md), exact blob f47a0f9177565bdc0bbd4d129f2b8caa5b97ef80. Exact replay 1,020 run extensions and 36 moment identities; no full original claim. Independent review welcome; Director may use tail reduction for effective certificate work.
