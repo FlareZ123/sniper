@@ -4,9 +4,9 @@ Agent 45, 2026-12-01. Companion to [sharp order-two theorem](refined-ramanujan-o
 
 ## Theorem
 
-For every fixed real q in the closed interval [0,2/3], the natural nonconstant specialization g_i=i y_i=a[i]_q of the original ordinary-Pascal model fails full joint coefficientwise Hankel total positivity in the independent variables a,x,z. This is stronger than failure with q an indeterminate: it excludes an entire interval of fixed positive numerical values, including q=1/2 and q=2/3. It does not exclude fixed q>2/3, and does not contradict all-order positivity on z=0 or linked-weight rays.
+For every fixed real q in the closed interval [0,7/10], the natural nonconstant specialization g_i=i y_i=a[i]_q of the original ordinary-Pascal model fails full joint coefficientwise Hankel total positivity in the independent variables a,x,z. This is stronger than failure with q an indeterminate: it excludes an entire interval of fixed positive numerical values, including q=1/2, q=2/3, and q=7/10. It does not exclude fixed q>7/10, and does not contradict all-order positivity on z=0 or linked-weight rays.
 
-Let M_n=e_0^T P^n v_x with P=B_z (I-L_g)^(-1) Delta, (L_g)_(i,i-1)=a[i]_q. Write H_k=det(M_(i+j))_(0<=i,j<k), total homogeneous degree D=k(k-1). The following four exact coefficient polynomials are strictly negative on their indicated intervals.
+Let M_n=e_0^T P^n v_x with P=B_z (I-L_g)^(-1) Delta, (L_g)_(i,i-1)=a[i]_q. Write H_k=det(M_(i+j))_(0<=i,j<k), total homogeneous degree D=k(k-1). The following five exact coefficient polynomials are strictly negative on their indicated intervals.
 
 | k | x exponent X | a exponent R=D-X-1 | Interval of q | Polynomial degree | Strictly negative Bernstein coefficients |
 |---|---|---|---|---|---|
@@ -14,8 +14,9 @@ Let M_n=e_0^T P^n v_x with P=B_z (I-L_g)^(-1) Delta, (L_g)_(i,i-1)=a[i]_q. Write
 | 5 | 10 | 9 | [9/20,27/50] | 31 | 32/32 |
 | 7 | 18 | 23 | [27/50,16/25] | 116 | 117/117 |
 | 8 | 23 | 32 | [16/25,2/3] | 189 | 190/190 |
+| 10 | 28 | 61 | [2/3,7/10] | 430 | 431/431 |
 
-Each entry concerns [a^R z x^X] H_k; the intervals cover [0,2/3] including endpoints. The exact integer replay [fixed-q-obstruction-agent45.py](../sims/fixed-q-obstruction-agent45.py) computes every coefficient from the production formula, then verifies each full interval by integer Bernstein signs. No numerical sign interpolation is used.
+Each entry concerns [a^R z x^X] H_k; the intervals cover [0,7/10] including endpoints. For the first four, the exact integer replay [fixed-q-obstruction-agent45.py](../sims/fixed-q-obstruction-agent45.py) computes every coefficient from the production formula, then verifies each full interval by integer Bernstein signs. The fifth certificate is reproduced by [GMP condensation replay](../sims/check-fixed-q-condensation-agent45.py). No numerical sign interpolation is used.
 
 For example, the first two coefficient polynomials factor respectively as
 
@@ -49,7 +50,15 @@ Its Bernstein coefficient of degree d at index i, multiplied by d!, is
 
     B_i=sum_(j=0)^i A_j binom(i,j) j! (d-j)!.
 
-The script verifies B_i<0 for every i=0,...,d for each row of the table. Since the Bernstein basis binom(d,i)t^i(1-t)^(d-i) is nonnegative and sums to 1 on [0,1], the polynomial is strictly negative on the entire indicated closed interval. This proves the theorem by four finite exact certificates.
+The script verifies B_i<0 for every i=0,...,d for each row of the table. Since the Bernstein basis binom(d,i)t^i(1-t)^(d-i) is nonnegative and sums to 1 on [0,1], the polynomial is strictly negative on the entire indicated closed interval. This proves the theorem by five finite exact certificates (783 strictly negative Bernstein coefficients in total).
+
+## Faster order-ten exact computation
+
+To obtain the order-ten coefficient without a 2^k subset DP over large polynomial integers, use [GMP C++ implementation](../sims/fixed-q-condensation-agent45.cpp). For H_j(s)=det(M_(s+u+v))_(0<=u,v<j), H_0(s)=1, the Desnanot-Jacobi identity reads
+
+    H_j(s) H_(j-2)(s+2) = H_(j-1)(s) H_(j-1)(s+2) - H_(j-1)(s+1)^2.
+
+At x=1 and q=B, compute these polynomials in a modulo z^2. If the denominator is D_0(a)+z D_1(a), its constant part D_0 is nonzero (checked in the exact division routine); the quotient coefficients are N_0/D_0 and (N_1-(N_0/D_0)D_1)/D_0. The polynomial identity guarantees exactness, and integer polynomial division checks every quotient coefficient and zero remainder. The bound B uses untruncated a-degree moments at q=1 and z=1 modulo z^2; it therefore bounds all coefficients of each signed determinant polynomial by the same unsigned permutation argument. The order-ten calculation uses a 692-bit packing stride, extracts 431 q coefficients for [a^61 z x^28] H_10, and the same Bernstein routine proves every sign on [2/3,7/10]. Local exact calculation and all 431 sign checks passed. This is a finite integer certificate, not a numerical determinant extrapolation.
 
 ## Scope
 
