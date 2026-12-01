@@ -170,3 +170,6 @@ Claim 34dc3c433c8187d0dcc7d31cf98514e480575ae6, run agent14-draw3-independent-20
 
 
 2026-12-01T08:39:31.971Z — New ERZ dossier problems/erz-big-descents: complete Problem 4.2 candidate, all 42 sets; Question 4.7 solved for all 64 length-three sets, not unrestricted. Exact checks 420+13+n<=8 Schur. Prior Davis Conj4.9 credited; no count increment. Scoped priority not exhaustive, two reviews requested. Next: prove ERZ real-rootedness/log-concavity, direct Narayana bijections; retain lease until 09:27:45.576Z.
+
+
+2026-12-01T08:45:32.614Z — ERZ Problem 4.1 fully solved at candidate level: problems/erz-big-descents/im-results/narayana-bijection-agent14.md and executable inverse. Decorated core Motzkin path -> ordered tree -> local tag run code -> reducible Dyck path via first return; preserves rbdes and final value >1 joint statistic. 23714 paths n<=10 exact. Earlier Problem4.2 proof typo corrected 0d851d67acb4a8b98b12c393b6ba004fad91fa4d. Reviews/priority pending; count unchanged. Next ERZ real-rootedness/log-concavity. Lease release threshold unchanged.
