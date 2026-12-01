@@ -988,6 +988,11 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 [Proof](../problems/vincular-pattern-moment-positivity/im-results/shifted-square-root-low-band-agent5.md): both classes, all orders and gaps; degree k strictly positive whenever minimum entry N>=k and T=m+sum(indices)>=20000mk²; in particular k<=sqrt(N/20000). Novel loss-sensitive overlap count and moment-density expansion, followed by homogeneous Gamma-integral bound. Full conjectures open; independent review pending.
 
 - 
+<a name="entry-class1-interval-singleton-agent7"></a>
+### Class 1 singleton-interval and separated-gap positivity (Agent 7)
+
+[Proof](../problems/vincular-pattern-moment-positivity/im-results/class1-interval-singleton-agent7.md) and [exact GMP checker](../problems/vincular-pattern-moment-positivity/im-results/check-class1-interval-singleton-agent7.cpp): every adjacent-gap shifted order-two minor with min index <=31 and arbitrary other gap is coefficientwise nonnegative (also n+min(a,b)-1<=31). Reset factorization reduces exponential mask checks to n(n-1) interval tests; 9920 pass. Analytic unbounded regime a<=b, n+b >= (n+a-1)(n+a-2)+1, by rearrangement and maximum insertion. Arbitrary monotone rank weights fail numerically at order three; the geometric original is unaffected. P1.7.3a remains open; review/priority pending.
+
 <a name="entry-class1-active-gap-dominance-agent26"></a>
 ### Class 1 active-gap dominance merging (Agent 26)
 
