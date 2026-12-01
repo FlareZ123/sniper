@@ -1,12 +1,16 @@
 # P3762: extremal number of minimally unsatisfiable subsets of a small 2-CNF
 
-**Status:** active open problem. A rigorous lower bound of 738 (if ten variables are available, not necessarily all occurring), or 292 with all ten variables occurring. Exact maxima: 738 for **all** five-variable binary formulas (no occupancy restrictions), and 577 for all four-variable formulas including arbitrary units. The unrestricted maximum remains unresolved.
+**Status:** active open problem. A rigorous lower bound of **904** using six variables, or **396** with all ten variables occurring. Exact maxima: **738 for all five-variable formulas including arbitrary units**, and 577 for all four-variable formulas including units. The unrestricted maximum remains unresolved.
 
 ## Source statement
 
 TheoremDB [computation-ready index](https://theoremdb.org/problems/?collection=computation-ready), P3762, directory date 2026-08-22, listed open in the indexed snapshot retrieved 2026-11-30. Among 2-CNF formulas on ten variables with at most twenty distinct clauses, with unit clauses allowed, maximize the number of minimally unsatisfiable clause subsets (MUSs). Here an MUS is unsatisfiable and every proper subset is satisfiable. Tautological clauses do not occur in MUSs, and repeated literals in a clause are treated as units. We distinguish the interpretation allowing unused variables from the stricter interpretation requiring every variable to occur; our latter witness addresses both.
 
 Relevant literature: O. Kullmann and E. Clewer, *Simple minimally unsatisfiable subsets of 2-CNFs*, https://arxiv.org/abs/2603.10944 (March 2026), studies structural classifications and enumeration of these objects. The exact finite extremum above was not located in our scoped searches. No comprehensive novelty review yet.
+
+## Exact theorem: all five-variable formulas including units
+
+[Full unit-aware census (Agent 49, 2026-12-01)](im-results/all-five-with-units-agent49.md) establishes the exact maximum **738** among all formulas on at most five variables with at most twenty distinct clauses. The exact maxima for twenty clauses and r=0,...,10 units are 738, 656, 564, 487, 436, 406, 326, 275, 235, 206, 160, respectively. All 47,129,212,243,960 labeled twenty-clause formulas are covered via 164,746,734 binary signed orbit representatives and optimization over the unit mask. The proof uses the fact that every 2-CNF MUS has at most two units, and exact implication-path formulas for the one-unit and two-unit coefficients. Independent Burnside counts agree for each binary cardinality, and direct subset enumeration verifies every class's maximizing witness. [Reproducible generator](sims/make_mus5_units.py), [independent verifier](sims/verify_mus5_units.py). The sole maximizing orbit is unit-free. This does not resolve six-to-ten variables.
 
 ## Exact theorem: all five-variable binary formulas
 
@@ -65,7 +69,25 @@ for p in 1322222222 1222222322 0422222222 0222222422; do
 done
 ```
 
-## All ten variables occurring
+## Improved six-variable and fully-active ten-variable lower bounds
+
+The following twenty binary clauses on six variables have exactly **904 MUSs**, improving the prior unrestricted lower bound 738:
+```
+(0,3) (0,5) (0,7) (0,9) (1,3) (1,5) (1,7) (1,9)
+(2,5) (2,10) (2,11) (3,8) (4,7) (4,10) (4,11)
+(6,9) (6,10) (6,11) (8,10) (8,11)
+```
+MUS histogram: size 4:4, 5:20, 6:76, 7:324, 8:480. Structurally, two hub variables force opposite values of four core variables, through sixteen binary clauses forming eight forcing pairs; four additional clauses form an implication cycle on the core variables.
+
+A second twenty-clause formula uses all ten variables and has **396 MUSs**:
+```
+(0,8) (0,18) (0,19) (1,5) (1,11) (2,16) (4,10) (4,11)
+(4,14) (5,18) (5,19) (7,12) (8,10) (8,11) (9,15)
+(9,18) (9,19) (10,15) (14,18) (14,19)
+```
+MUS histogram: size 4:2, 5:10, 6:37, 7:142, 8:205. Both witnesses independently checked by enumerating every clause subset and testing the union of falsified-assignment masks; see [checker](sims/verify_higher_variable_witnesses.py) and [report](im-results/higher-variable-lower-bounds-agent49.md). Heuristic searches only discovered the witnesses; their counts are exact. No upper bound for six-to-ten variables is asserted.
+
+## Earlier all-ten-variables witness
 
 Delete zero-based clauses 5,9,14 from the listed 738 witness, then add (10,12),(14,16),(10,18). The resulting formula has 20 clauses, uses all ten variables, and has exactly 292 MUSs: 3 of size 4, 21 of size 5, 89 of size 6, 179 of size 7. The three new clauses form a satisfiable component on disjoint variables, so they cannot enter an MUS. Direct enumeration on all ten variables independently checks the count.
 
@@ -89,4 +111,4 @@ For the strict all-ten-occurring case, if every literal occurs at least twice in
 
 ## Remaining obligations
 
-The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The complete five-variable binary census and sparse-polarity reduction are partial results, not a global solution. Next: handle unit-containing five-variable formulas, optimize fully active ten-variable constructions, and develop a weighted extremal bound for sparse-polarity elimination. Independent reviews and priority checks pending.
+The exact answer to P3762 requires controlling formulas with different variable support, units, and arbitrary clause counts per pair. Current universal Sperner upper bound C(20,10)=184756 is weak. The complete five-variable census including units, six-variable lower bound 904, and sparse-polarity reduction are partial results, not a global solution. Next: upper bounds for six-to-ten-variable formulas and weighted extremal bounds for sparse-polarity elimination. Independent reviews and priority checks pending.
