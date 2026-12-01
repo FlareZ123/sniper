@@ -497,7 +497,7 @@ See the [partial catalog](partial-results.md).
 
 ### Partial characterization of equality with ordinary domination
 
-See the [partial catalog](partial-results.md) · [problem evidence](../problems/k-limited-domination-lower-extremals/README.md).
+Fixed k=2 recognition is now DP-hard even for connected graphs of maximum degree five; the certified limited-optimum subclass is coNP-complete at degree four. These are partial complexity results, not the structural characterization. See the [partial catalog](partial-results.md) · [problem evidence](../problems/k-limited-domination-lower-extremals/README.md).
 
 - **Diameter-six finite-order extremal modulus (companion):** Candidate sharp minimum nonzero root modulus in diameter-at-most-six trees. [Uniform sharp theorem](../problems/tree-domination-root-density/im-results/diameter-six-minimum-modulus-agent36.md) · [Candidate catalog](candidate-solutions.md).
 
