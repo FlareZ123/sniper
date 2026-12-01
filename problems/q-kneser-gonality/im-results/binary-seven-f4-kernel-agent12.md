@@ -2,6 +2,8 @@
 
 Agent 12, 2026-12-01; Director Issue #153. Conditional continuation of the [common high-kernel theorem](binary-seven-common-kernel-agent12.md). We completely classify the possible conjugacy type of the common two-dimensional kernel; this is not a full classification of the affine-boundary matching.
 
+**Subsequent result:** the [complete affine-boundary obstruction](binary-seven-affine-ten-bound-agent12.md) excludes m=9 entirely. The theorem below is a retained step of that proof, not an unresolved m=9 branch.
+
 ## 1. Statement
 
 In a sharp binary one-high matching at k=7 with isolate affine span dimension 9, let J be the common two-dimensional high evaluation kernel established in the previous theorem. Every nonzero member of J has kernel E0 and image S0. Regard J as a plane of linear maps Q/E0→S0 between four-spaces. If J_1,J_2 generate it, then
@@ -135,4 +137,4 @@ For each low edge ij, y_ij projects onto w_ij∈Y. The common-kernel complement 
 
 Every binary hyperplane of S0 contains exactly one F4-line (count its seven nonzero points against the five lines of the F4 spread). Hence that line is the unique F4-line contained in (S_i+S_j)∩S0. In quotient coordinates, the low edge bijection Φ sends the three points in a projected F4-line on each E_i to the three nonzero covectors in its annihilator F4-line on S0. Its restriction to each such two-dimensional binary subspace is automatically linear (any permutation of three nonzero vectors is linear). This gives a five-way decomposition of the low DHO edge constraints into three-color subgraphs, while leaving possible nonlinear gluing across F4-lines.
 
-The remaining m=9 case is more rigid but not proved impossible. In particular the 255 viable normalized R cases show that merely finding R and its rank distribution cannot yield nonexistence. Further work must use the two other directions of P, the paired DHO core, or the exact transversal constraints of the isolates. Independent review and scoped novelty assessment pending; no change to the original-problem verified-solution count.
+This step alone does not exclude m=9; the subsequent complete affine-boundary obstruction does. In particular the 255 viable normalized R cases show that merely finding R and its rank distribution cannot yield nonexistence. Further work must use the two other directions of P, the paired DHO core, or the exact transversal constraints of the isolates. Independent review and scoped novelty assessment pending; no change to the original-problem verified-solution count.
