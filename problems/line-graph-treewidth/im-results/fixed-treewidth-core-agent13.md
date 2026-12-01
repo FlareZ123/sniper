@@ -8,7 +8,7 @@ For every finite loopless multigraph G with at least one edge, maximum degree D,
 
     tw(L(G))+1 <= floor(13D/6).                                    (1)
 
-The bound is attained by connected simple graphs of treewidth exactly 3 for every even D>=4. Thus the exact fixed-treewidth-three asymptotic coefficient is 13/6. The Harvey–Wood conjectured coefficient 2 is not correct, and the precise sharp replacement is now established. For odd D the branchwidth-three exact lower bounds remain applicable; an integer core characterization below reduces the exact finite-degree treewidth-three question to a finite weighted graph optimization.
+The bound is attained by connected simple graphs of treewidth exactly 3 for every even D>=4. Thus the exact fixed-treewidth-three asymptotic coefficient is 13/6. The Harvey–Wood conjectured coefficient 2 is not correct, and the precise sharp replacement is now established. For odd D the integer core characterization below now gives the [exact odd-degree formula](exact-treewidth3-odd-degree-agent13.md), tw(L)+1 <= floor((13D-3)/6) for all odd D>=3, with connected simple attaining graphs; D=1,2 have exact maxima 1,3.
 
 More generally, for t>=2 let K_t be the bipartite graph on root vertices r_0,...,r_t and group vertices g_0,...,g_t with every edge r_i g_j except i=j. Given nonnegative real weights c_ij (c_ii=0), write W_t(c) for the weighted treewidth plus one of its simple line graph, i.e. the minimum maximum *bag weight* when edge-vertex r_i g_j has weight c_ij. Define
 
@@ -118,7 +118,7 @@ For odd D>=3 and t>=2, the same core argument can use the integer virtual home w
 
     tw(L(G))+1 <= max(B_t(D), connector bound) for tw(G)<=t,
 
-and every maximizing matrix is realized as a line-graph minor of a simple graph of degree D and treewidth <=t by the odd-degree channel construction in Section 3 (now capacities <=s, spare degree one). Root degrees equal D. Thus whenever B_t(D) dominates the connector bound, it is the exact finite-degree extremum. For t=3 the four rows are triples of positive integers <=s summing to D=2s+1. The finite optimization is small for fixed D; a closed formula for odd D is not claimed in this checkpoint.
+and every maximizing matrix is realized as a line-graph minor of a simple graph of degree D and treewidth <=t by the odd-degree channel construction in Section 3 (now capacities <=s, spare degree one). Root degrees equal D. Thus whenever B_t(D) dominates the connector bound, it is the exact finite-degree extremum. For t=3 the four rows are triples of positive integers <=s summing to D=2s+1. The [later simultaneous-layout theorem](exact-treewidth3-odd-degree-agent13.md) evaluates this optimization for every odd D>=3: subtract one from each off-diagonal weight, use a core tree with weighted load <=13(D-3)/6 and at most six unweighted core edges per node, and match the rounded upper bound floor((13D-3)/6) by a centroid lower bound. Thus the finite-degree classification at treewidth three is complete (candidate pending independent review).
 
 ## 6. Reproducibility and status
 
