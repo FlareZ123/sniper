@@ -1,0 +1,5 @@
+# Independence-number-four stability
+
+Original source: Brown and Cameron, *On the stability of independence polynomials*, Electronic Journal of Combinatorics 25(1) (2018), P1.46, [DOI](https://doi.org/10.37236/7280), Section 5, Problem 3: characterize stability for graphs of independence number four.
+
+**Candidate complete coefficient characterization; sharp new companion extrema.** See [proof](im-results/quartic-classification-agent27.md). For I(G,x)=1+nx+ex²+tx³+qx⁴, stability (no root of positive real part) is equivalent to net−t²−n²q≥0. Equality has one simple conjugate imaginary pair. Strict inequality in the other direction gives exactly two right-half-plane roots. Equivalently stability is a single explicit upper threshold in the vertex count for fixed clique counts of the complement. The minimum order of a nonstable graph with independence number four is 24, and the minimum size is 270, in both cases uniquely attained by the join of an independent four-set and K20. No independent review yet; standard Routh–Hurwitz characterization is elementary and priority is not asserted. No count increment.
