@@ -319,7 +319,7 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ### Candidate rectangular grid distance-packing theorems
 
-- [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k solved analytically by fractional matching/anticode cover; in particular P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. Exact strip slopes for every even distance 2K and every width via explicit periodic constructions and fractional covers; see [general density](../problems/rectangular-distance-packing/im-results/general-even-strip-density-agent15.md). Exact all-n formulas widths 19–25 via componentwise affine state repeats. Fisher–Kellner (1994) treated widths ≤18. General even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
+- [Rectangular distance packing](../problems/rectangular-distance-packing/README.md): all aligned rectangles at every even distance 2k and all strip slopes proved analytically; P_4(m,n)=ceil((m+1)(n+1)/8) for odd m,n. [Parity compression and polynomial tail](../problems/rectangular-distance-packing/im-results/parity-and-polynomial-tail-agent15.md): any even-distance rectangular packing can be made monochromatic; all distance-four periodic monochromatic maximizers classified; exact affine periods for every width after explicit O(w³) threshold. Exact all-n formulas widths 19–35 via reduced two-column full-state repeats (new widths 26–35). Fisher–Kellner 1994 treated widths ≤18. General finite even-boundary case and scoped priority/independent reviews pending; no verified-count increment.
 
 
 ### Candidate complete five- and six-factor WCP classifications
