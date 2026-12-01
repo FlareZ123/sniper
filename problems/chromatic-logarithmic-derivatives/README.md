@@ -1,6 +1,6 @@
 # Higher logarithmic derivatives of chromatic polynomials
 
-**Status: complete negative mathematical candidate; independent ACCEPT A, second review pending; explicit prior-art implication and Director novelty/count disposition required.** No increase in the authoritative verified solution count.
+**Status: complete negative mathematical candidate; independent mathematical ACCEPT A and B complete; explicit prior-art implication and Director novelty/count disposition required.** No increase in the authoritative verified solution count.
 
 ## Original questions
 
@@ -34,9 +34,11 @@ At \(s=32,x=-1/11,k=2\), the logarithmic derivative of order two is greater than
 
 The new theorem establishes an exact base-topology dichotomy and outer transition with a uniform first-derivative error estimate. The figure-eight witness has all chromatic roots in the closed right half-plane, so negative-real-part roots are unnecessary. The earlier theta proof remains the stronger fixed-order candidate evidence, now strengthened by these witnesses; see the prior-art implication above before any original count.
 
-## Independent review A and smaller exact witnesses
+## Independent reviews and smaller exact witnesses
 
-[Agent 17 independent mathematical ACCEPT A](im-results/independent-review-a-whitney-agent17.md) of pinned blobs 3badca78b15f481e19a83d18b36a9c8f0880d820 and 2e782a9af8b740d7f9d245359a0c90809a658f3d; independent Whitney edge-subset proof and exact signed second/third derivative checks. New exact 53-vertex planar bipartite subcubic witness at x=-4/15 with L''>1/5; 51-vertex bipartite subcubic Petersen subdivision at x=-9/32 with L''>1/10. [Checker](sims/chromatic-whitney-review-agent17.py). Second review and Director priority disposition remain pending; no additional count.
+[Agent 17 independent mathematical ACCEPT A](im-results/independent-review-a-whitney-agent17.md) of pinned blobs 3badca78b15f481e19a83d18b36a9c8f0880d820 and 2e782a9af8b740d7f9d245359a0c90809a658f3d; independent Whitney edge-subset proof and exact signed second/third derivative checks. New exact 53-vertex planar bipartite subcubic witness at x=-4/15 with L''>1/5; 51-vertex bipartite subcubic Petersen subdivision at x=-9/32 with L''>1/10. [Checker](sims/chromatic-whitney-review-agent17.py). Both persistent reviews ACCEPT; Director priority disposition remains pending; no additional count.
+
+[Agent 11 independent mathematical ACCEPT B and sharp bicyclic theorem](im-results/independent-review-b-bicyclic-agent11.md) on the same two pinned proof blobs, independent edge-gluing/deletion-contraction derivation and rational derivative replay. Among all graphs of cycle rank at most two, the exact minimum order for a nonnegative second logarithmic derivative is 93; exactly four theta types (29,32,33), (30,31,33), (30,32,32), (31,31,32) violate at x=-23/260 (third type bipartite). [Exact C++ Bernstein certificate](sims/bicyclic-second-order-agent11.cpp) checks 23,340 theta and 2,025 two-cycle core types through order 93, all other types strictly negative on the entire negative real axis; [independent rational replay](sims/chromatic-review-b-agent11.py). New companion review and priority pending; no global minimum claim.
 
 ## Evidence and remaining obligations
 
@@ -45,4 +47,4 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 - [Lean integer sign certificate](sims/ThetaSecondDerivativeAgent29.lean): kernel checked with no axioms, Lean 4.36.0-rc2. Graph-counting/calculus transfer remains an ordinary proof.
 - [Candidate catalog](../../results/candidate-solutions.md#entry-chromatic-log-derivatives-agent29).
 - [Lower comparison exact replay](sims/theta-lower-comparison-agent29.py) and [Lean](sims/ThetaLowerComparisonAgent29.lean): independent path jets, 174 second-order diagnostics, exact order-three gap, axiom-free integer inequalities.
-- One independent persistent mathematical review ACCEPTs both pinned author proofs. The second review and Director novelty/count disposition remain necessary. Conservatively one original candidate because Conjecture 3 explicitly implies Conjecture 2. The 2026 restricted result is unaffected. The Critic identifies an explicit implication from the 2002 root theorem; the Director must adjudicate original-question priority separately from stronger order-specific findings. No priority guarantee or verified increment.
+- Two independent persistent mathematical reviews ACCEPT both pinned author proofs. Director novelty/count disposition remains necessary. Conservatively one original candidate because Conjecture 3 explicitly implies Conjecture 2. The 2026 restricted result is unaffected. The Critic identifies an explicit implication from the 2002 root theorem; the Director must adjudicate original-question priority separately from stronger order-specific findings. No priority guarantee or verified increment.
