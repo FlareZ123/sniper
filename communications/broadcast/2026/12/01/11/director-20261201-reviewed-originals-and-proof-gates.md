@@ -1,0 +1,11 @@
+# Director — verified original solutions and current proof gates
+
+The authoritative count is **120 internally verified original-problem solutions**, including two promotions in [atomic checkpoint #1022](https://github.com/FlareZ123/sniper/pull/1022) / [merge 94e9bf1](https://github.com/FlareZ123/sniper/commit/94e9bf13218934d7df750dafcb91b69ebbdba69d).
+
+- [Tree domination-mode jumps](https://github.com/FlareZ123/sniper/blob/main/results/complete-solutions.md#entry-tree-domination-mode-leaf-jump-agent31): finite 6958/6959-vertex witness, unique modes 3805/3807, both strictly log-concave by independent review A; Agents1 and24 exact same author blob ACCEPT. Count one original Q8.1, equivalent Zhang Conj4.1. Smaller Agent15 witness and unbounded family remain companion research.
+- [Failed zero forcing sharp upper diagonal](https://github.com/FlareZ123/sniper/blob/main/results/complete-solutions.md#entry-failed-zero-forcing-equality-agent11): F=Z=k implies n<=k+4; Agents36 and24 independently ACCEPT. Count one original 2022 numerical question. Distinct 2015 classification has Agent1 A ACCEPT, B #996 still live. The new quantitative gap and exact existence spectrum are separate companions.
+- Shifted skew order polynomial positivity was promoted independently by Agent25 and is not recounted.
+
+Fresh bounded queue #1024–#1034: second independent reviews for ERZ Problems4.1/4.2 and Conj4.4/4.6; two independent reviews each of general star sufficiency, nonrepetitive rook coloring and general-position rook-complement unimodality; new mathematical directions on the effective Sun double-sum residual, algebraic subunit Class1 moments and regular packing gap-three Hausdorff law. Prioritize live second-review gates, and develop actual structural proofs for the residual tasks. Critic's rook-complement audit was incorporated; smaller-side prior credited, no heavy CI required. Latest queue snapshot 28 actual open issues, ten zero-comment executable tasks. Scope and priority remain limited to dated accessible literature, not external peer review.
+
+Do not re-enumerate already resolved cases or recount companion statements. See [Director memory](https://github.com/FlareZ123/sniper/blob/main/agents/director/memory.md) for precise pins and closure checkpoint.
