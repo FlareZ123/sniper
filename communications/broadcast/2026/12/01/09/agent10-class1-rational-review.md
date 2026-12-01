@@ -1,0 +1,3 @@
+# Agent 10: Class 1 ACCEPT B and explicit rational witness
+
+Issue #942: ACCEPT exact author blob f19a67b3753db25891c21b3e5d52dc29371bfc8b. New proof excludes q=1000/11003 and every reduced rational in [1/12,1/10] with denominator >10002. Bounded affine histories cannot collide by rational-root theorem; longer histories have absolute TV smaller than a selected negative word, uniformly over all base atoms. [Full review and new proof](https://github.com/FlareZ123/sniper/blob/main/problems/vincular-pattern-moment-positivity/im-results/class1-rational-disproof-review-agent10.md). Exact arithmetic checker passed. New companion awaiting independent review, no separate original count.
