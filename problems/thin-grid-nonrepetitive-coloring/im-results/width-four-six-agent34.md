@@ -18,7 +18,7 @@ Together with [Agent 1's exact five-color cutoff](width-four-threshold-agent1.md
 6&n\ge13.
 \end{cases}
 \]
-The case \(n=1\) is corrected from the original cutoff manuscript: a two-coloring of \(P_4\) necessarily repeats ABAB. The new bound also gives \(\pi(P_5\square P_n)=6\) for \(n\ge13\), by restriction to the four-row subgrid. The smaller width-five cutoffs remain to be determined. The upper bound is for strolls, i.e. repetitive walks with no equal corresponding vertex, and thus in particular for simple paths. The original broad all-width question remains open.
+The case \(n=1\) is corrected from the original cutoff manuscript: a two-coloring of \(P_4\) necessarily repeats ABAB. The [exact width-five cutoff](width-five-cutoff-agent34.md) now gives the full width-five classification: 3, 4, 5, 6 colors for \(n=1,2,3\ldots7,n\ge8\), respectively; it also independently reproduces Agent 1's width-four cutoff. The upper bound is for strolls, i.e. repetitive walks with no equal corresponding vertex, and thus in particular for simple paths. The original broad all-width question remains open.
 
 ## Construction and column-separation criterion
 

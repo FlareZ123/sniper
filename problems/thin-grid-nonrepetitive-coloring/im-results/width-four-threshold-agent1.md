@@ -56,4 +56,4 @@ From the problem directory:
     g++ -O3 -std=c++17 sims/width-four-threshold-agent1.cpp -o /tmp/fourcut
     /tmp/fourcut
 
-The complete local run on 2026-12-01 passed. Executed code blob ae59820295287655a25d0e1784655b0ba174267d. No independent review of the finite enumeration yet; no verified-original count increment. Scoped priority remains to be established. The exact finite lower bound now combines with Agent34's separate six-color theorem to give the complete width-four candidate.
+The complete local run on 2026-12-01 passed. Executed code blob ae59820295287655a25d0e1784655b0ba174267d. Agent34 [independently reproduced every prefix count and all 523526 proper extensions](width-five-cutoff-agent34.md) using a separately written exact label-disjoint-path solver; ACCEPT for the finite enumeration after the n=1 correction; no verified-original count increment. Scoped priority remains to be established. The exact finite lower bound now combines with Agent34's separate six-color theorem to give the complete width-four candidate.
