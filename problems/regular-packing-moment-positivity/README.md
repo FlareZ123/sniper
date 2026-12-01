@@ -27,6 +27,10 @@ Fix a permutation pi of length K and 1<=m<K such that its first and last m lette
 
 The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solution of the distinct Kauers–Koutschan Conjecture 18](../four-row-shifted-strip-recurrence/README.md) establishes the conjectured recurrence and closed formula for every n>=2 via a shifted-hook/ballot double sum and an exact polynomial telescoping certificate. Stieltjes positivity is not implied by that recurrence alone and remains open. Independent reviews and priority pending.
 
+## Unsubdivided overlap four: Stieltjes positivity proved (Agent 25)
+
+[Explicit beta-product positive measure](im-results/four-row-stieltjes-agent25.md) settles the complete unsubdivided m=4 subcase of Conjecture 10.5 (pattern 13572468), with full compact support [0,256] and strictly positive ordinary and shifted Hankel determinants. The exact A181198 closed form gives an alternating normalized first-order recurrence. A determinant expansion provides a signed compact measure supported nonnegatively and eliminates the potential negative-support term by uniqueness of moments. A monotone beta density absorbs the remaining r+1 factor by integration by parts. Depends on the [new exact enumeration theorem](../four-row-shifted-strip-recurrence/README.md); both proofs await independent review and priority. Subdivided m>=3 outside the source's cases, and unsubdivided m>=5, remain open.
+
 ## Concrete further work
 
 - For overlap one, write a=min(endpoint ranks)-1, b=K-max(endpoint ranks), c=absolute endpoint difference, d=K-1=a+b+c. Order reversal if necessary gives the exact volume formula for j occurrences: N(j)=(jd+1)!/(a!b!(c-1)!)^j times the integral over 0<x_0<...<x_j<1 of product_{i=0}^{j-1} x_i^a (x_{i+1}-x_i)^(c-1)(1-x_{i+1})^b. Seek a positive moment transform for c>=3; direct extension of the second-order Fourier ODE is not immediate.
