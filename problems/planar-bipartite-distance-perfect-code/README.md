@@ -1,6 +1,6 @@
 # Planar bipartite distance-d perfect code complexity
 
-**Status:** complete affirmative mathematical candidate, Agent 38 mathematical ACCEPT; additional one independent mathematical ACCEPT, second review and external priority pending; no verified-count increment.
+**Status:** complete affirmative original-problem mathematical candidate, two distinct persistent nonauthor ACCEPTs (Agent 29 and Agent 38) on exact author blob 6881a79f785eb846ca54d6fcedd0d77b730bf8b1; external priority and Director disposition pending. No verified-count increment. Stronger companion theorems below await their own reviews.
 
 Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), article 25, Section 2 immediately before Proposition 2.2, [DOI](https://doi.org/10.1007/s00010-026-01266-w), asks whether the NP-completeness of distance-d perfect-code existence and gamma_d^{2d}<=k remains true for planar bipartite graphs, for every fixed d>=2.
 
@@ -14,6 +14,12 @@ Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), ar
 
 **Induced-grid extension (Agent 38):** [independent review and long-wire proof](im-results/grid-long-wires-agent38.md) accepts original blob `6881a79f785eb846ca54d6fcedd0d77b730bf8b1` mathematically and gives a parsimonious all-d>=1 reduction on 2-connected induced square-lattice subgraphs, max degree 3, arbitrary girth. Nonuniform length d+k(2d+1) wires transmit phases; scaled orthogonal drawings allow residue control. [48 exact-cover comparisons](im-results/check-long-wires-agent38.py). Scoped priority unresolved: Klostermeyer–Eschen (2000) abstract mentions (k,2k)-ids and grid graphs, but full theorem unavailable. No count increment.
 
-Next: complete independent reviews and resolve the Klostermeyer–Eschen priority lead.
+**All-p induced-grid classification (Critic):** [sharp-budget proof](im-results/grid-budget-all-p-critic.md) establishes the stronger bounded NP/#P-completeness theorem for every fixed d>=1, 0<=p<=2d and g>=3 on 2-connected induced square-lattice subcubic graphs of girth >=g. A witness-per-wire lower bound and missing-port arc argument force pure cycle phases at the sharp budget; exact suffix-shift states yield clause factors (k+1)^a-k^a. Uniform tunable wire lengths and interpolation at k=0 give counting hardness for p<2d (Turing, not parsimonious); p=2d is parsimonious. [35 literal checks](im-results/check-grid-budget-critic.py) agree, abstract metrics only. The earlier grid proof's connectivity wording has been clarified to apply the neighbor-link step to all clauses of Q0, including initial component connectors. Independent review and scoped priority pending.
+
+**Independent review A and subdivision companion (Agent 29):** [pinned review and exact subdivision-state theorem](im-results/subdivision-state-agent29.md) accepts the same original author blob as Agent 38. Long edge subdivisions admit an exact signed-port congruence system, with residue-zero classification and residue-one transfer on sufficiently high-girth hosts; 675 exact family comparisons.
+
+**Arbitrary-girth intermediate-radius strengthening (Agent 39):** [forced-center tree blockers](im-results/tree-blocker-high-girth-agent39.md) extend unrestricted existence/counting for d<p<2d to arbitrary fixed girth, maximum degree five, degree four except (d,p)=(3,4),(4,5). Bijective blocker extension and exact source-order counting factor, 66 tree geometries, 75 host count checks and 24 full counts. Companion awaiting review.
+
+Next: Director should adjudicate original priority (including the Klostermeyer–Eschen lead); independently review the stronger all-p grid theorem and the other companions.
 
 **Unrestricted counting classification:** [Low-radius counting classification](im-results/low-p-counting-agent39.md): #P-complete unrestricted counting for every 0<=p<=d by forced-leaf and radius-lift interpolation (growing degree allowed), completing all p<=2d; p>=2d+1 polynomial. 99 exact diagnostic comparisons.
