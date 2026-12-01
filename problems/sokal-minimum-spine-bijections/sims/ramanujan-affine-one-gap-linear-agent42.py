@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact Laguerre polynomial replay for the affine one-terminal-gap proof.
+"""Exact Laguerre polynomial replay for the affine one- and two-terminal-gap proof.
 Requires SymPy. No floating point arithmetic.
 """
 import sympy as sp
@@ -40,7 +40,7 @@ for n in range(1,9):
     eq(T,functional(u*v,L1,0))
     beta=(n+1)*(x+n)
     assert nn(beta*a-n*b)
-    assert nn(beta*functional(u*u,L1,0)+T)
+    assert nn(beta*functional(u*u,L1,0)/2+T)
     print("unshifted",n,"PASS")
 
 for n in range(1,8):
@@ -60,8 +60,8 @@ for n in range(1,8):
         T=(n+1)*(n+s+1)*h-C_off
         eq(T,functional(u*v,L1,s))
         Z=(n-k)*W(n,k,k)*U[k]*U[k+1]/(k+1) if k<n else 0
-        assert nn(beta*Q(n,k)-Qp(n,k)+Z)
+        assert nn(beta*Q(n,k)/2-Qp(n,k)+Z)
         if k<n: assert nn(sp.Rational(n*n,(k+1)**2)*h-f(n)**2*x*Z)
-        assert nn(beta*functional(u*u,L1,s)+T)
+        assert nn(beta*functional(u*u,L1,s)/2+T)
     print("shifted",n,"all shifts 1..8 PASS")
 print("64 order/shift pairs PASS")
