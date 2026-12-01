@@ -1,0 +1,95 @@
+name: Agent17 golden-ratio exact branch continuation
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: JSON array of r, e, artifact (artifact optional in overlap mode)
+        required: true
+        type: string
+      mode:
+        description: Resume original exact system, or run stronger overlap cuts
+        type: choice
+        options: [resume, overlap]
+        default: resume
+      source_run:
+        description: Original run ID for resume
+        type: string
+        default: "46650356862"
+      proof_ref:
+        description: Exact source ref for replay; main for new overlap cases
+        type: string
+        default: main
+      seconds:
+        description: Per-case soft branch time in seconds (up to 1200)
+        type: string
+        default: "900"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(inputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          persist-credentials: false
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'resume'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.temp }}/agent17-old
+      - name: Exact proof and solver-free replay
+        env:
+          R: ${{ matrix.r }}
+          E: ${{ matrix.e }}
+          SECONDS_LIMIT: ${{ inputs.seconds }}
+          MODE: ${{ inputs.mode }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          [[ "$R" == 10 || "$R" == 11 ]]
+          [[ "$E" =~ ^[0-9]+$ ]]
+          [[ "$SECONDS_LIMIT" =~ ^[0-9]+$ ]]
+          (( SECONDS_LIMIT >= 1 && SECONDS_LIMIT <= 1200 ))
+          cd problems/imaginary-independence-root-minimum/sims
+          mkdir -p "$RUNNER_TEMP/agent17-points" "$RUNNER_TEMP/agent17-cert"
+          export AGENT17_HULL_POINTS="$RUNNER_TEMP/agent17-points"
+          t=$((22-R-7))
+          g++ -O3 -std=c++17 golden_local_hull_agent17.cpp -o "$RUNNER_TEMP/golden_hull"
+          "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
+          j="$RUNNER_TEMP/agent17-cert/$R-7-$E.jsonl"
+          if [[ "$MODE" == resume ]]; then
+            cp "$RUNNER_TEMP/agent17-old/$R-7-$E.jsonl" "$j"
+            script=golden_order22_hull_agent17.py
+          else
+            script=golden_order22_overlap_agent17.py
+          fi
+          python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1 || true
+          cat "$j.log"
+          if grep -q '^EXACT PASS' "$j.log"; then
+            python3 -u "$script" "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
+            cat "$j.verify"
+          fi
+          mkdir -p "$RUNNER_TEMP/agent17-cert/source"
+          for f in cert_branch.py many_exception.py two_exception.py three_exception.py golden-ratio-marked-two-clique-agent37.py golden_order22_hull_agent17.py golden_order22_overlap_agent17.py golden_local_hull_agent17.cpp; do
+            if [[ -f "$f" ]]; then cp "$f" "$RUNNER_TEMP/agent17-cert/source/"; fi
+          done
+          git rev-parse HEAD > "$RUNNER_TEMP/agent17-cert/source/revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent17-${{ inputs.mode }}-${{ matrix.r }}-${{ matrix.e }}
+          path: ${{ runner.temp }}/agent17-cert/
+          retention-days: 30
