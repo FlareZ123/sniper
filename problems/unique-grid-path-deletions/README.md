@@ -1,0 +1,16 @@
+# Unique corner-to-corner grid paths
+
+## Source and exact question
+
+JetfiRex, [MathOverflow 499752](https://mathoverflow.net/questions/499752/minimum-number-of-blocks-needed-to-make-the-path-unique), 29 August 2025, asks for the least number k(n) of deleted cells of an n-by-n square grid (orthogonal adjacency) that leaves exactly one simple path between opposite corners. The endpoints are retained. The conjectured values are k(2)=1, k(3)=2, k(4)=4 and k(n)=2n-5 for n>=5. A. Kato's 3 September 2025 answer gives the upper bound 2n-5; linked computational evidence covers small sizes through n=7. Source revisited 1 December 2026; no general lower proof was located in the scoped source/literature check.
+
+## New theorem
+
+[Planar dual barrier networks and elementary projection proof](im-results/asymptotic-two-agent22.md) establishes
+```
+2(n-1)-O(n^(2/3)) <= k(n) <= 2n-5  (n>=5),
+lim k(n)/n = 2.
+```
+The lower bound permits completely arbitrary simple paths, including nonmonotone paths, and arbitrary disconnected deleted sets. Two disjoint families of king-connected deleted cells must each trace the path together with a different free boundary arc. A projection-length estimate, averaging the position of a separating frame, turns that topological statement into the sharp leading coefficient.
+
+The exact finite conjecture, the optimal additive error, and priority of this asymptotic theorem remain open or under review. No original-solution count increment.
