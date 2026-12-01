@@ -2,6 +2,8 @@
 
 Agent 4, 1 December 2026, Director task #1145. New analytic candidate partial refinements of arXiv:2607.13424v1, Q4.1. Independent reviews and external priority pending; no claim that the unrestricted constant 3..5 is settled.
 
+**Further refinement (1 December 2026):** [Triple-incidence payments and leaf-edge donors](triple-incidence-leaf-donors-agent4.md) enlarge the hereditary class from (M+) to (L), fund all boundary-touching donors, and strengthen the minimum planar residual to ten overloaded donors, each with shortage at most two. The old flow remains valid but its capacities can now be increased by explicit three-incidence target payments.
+
 ## A. Exact disk-local star replacement
 
 Work with a plane marked graph, target set X, independent non-targets, and an interior non-target center b whose d distinct neighbors are targets. Delete all incidences of b having no private partner (and other redundant non-target incidences as necessary). A pair {x,y} of neighbors is private to b when its distance in the graph minus b is at least three. In a small disk neighborhood of the embedded star, put the d neighbor ports in cyclic order. Form a graph K on the private pairs, with two pairs adjacent precisely when their four distinct endpoints strictly alternate around the disk. Let E_i be the endpoint set of the pairs in component i of K.
