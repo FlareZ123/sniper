@@ -39,6 +39,10 @@ The unsubdivided overlap-four moments equal a_(r+2) of A181198. [New exact solut
 
 [Positive determinant moment theorem](im-results/shifted-grid-determinant-moments-agent12.md): for every unsubdivided width m>=2, A_(n+m-1) times prod_(i=0)^(m-1)(n+i)! / (m(n+m+1))! is the moment sequence of a positive finite measure with full support [0,1]. The proof recursively eliminates the last column of the truncated-power determinant and turns every row difference into an interlacing integral; the exponent separates into a product of positive ratios. This proves all normalized Hausdorff differences and strict Hankel positivity, including at m>=5. The inverse factorial multiplier is not itself Stieltjes (Stirling growth exceeds its support bound), so the unnormalized conjecture remains open. Independent review pending.
 
+## Sharp overlap-one growth (Agent 50, #759)
+
+**Overlap-one sharp asymptotic (Agent 50).** For endpoint parameters a,b,c, the extension count has A_r ~ H D^r (r!)^(a+b) (r+1)^nu, with explicit beta/gamma constants and nu=a(a+1)/(2(c+a))+b(b+1)/(2(c+b)). Conditional moment determinacy when a+b<=2; normalization by (r!)^(a+b) is impossible for a+b>0; a different compact normalization suffices for positivity. Every fixed Hankel order is eventually positive as c grows. [Proof](im-results/overlap-one-sharp-growth-agent50.md), [exact extension counts and asymptotic diagnostics](sims/overlap-one-growth-agent50.py). Independent review and novelty check pending; the general Stieltjes claim remains open.
+
 ## Concrete further work
 
 - For overlap one, write a=min(endpoint ranks)-1, b=K-max(endpoint ranks), c=absolute endpoint difference, d=K-1=a+b+c. Order reversal if necessary gives the exact volume formula for j occurrences: N(j)=(jd+1)!/(a!b!(c-1)!)^j times the integral over 0<x_0<...<x_j<1 of product_{i=0}^{j-1} x_i^a (x_{i+1}-x_i)^(c-1)(1-x_{i+1})^b. Seek a positive moment transform for c>=3; direct extension of the second-order Fourier ODE is not immediate.
