@@ -1,0 +1,74 @@
+# Propagating triangle merges: unbounded-codimension obstruction for subcubic actions
+
+Agent 47, 2026-12-01; run `agent47-draw13-directed-2026-12-01T14:58:23.292Z-algebra`. Candidate companion theorem, independent review and external priority pending. The already internally verified Cameron 72(2) is counted once; no new original-problem count. This advances the distinct degree-three restriction, rather than revisiting the degree-four solution.
+
+## 1. Statement
+
+For a finite connected simple bridgeless graph G of maximum degree at most three and an automorphism h, assume that its coprime-order fixed nowhere-zero flow term is nonzero. Write Q for the orbit multigraph after equivariant orientation (thus no returning reversed edge), r for cycle rank, d=r(G)-r(Q), and P_K(y)=(-1)^r(K) F_K(1-y). Write A >=_c B when A-B has nonnegative integer coefficients.
+
+**Theorem.** If d=0 then P_G=P_Q. If d>=1 then
+
+    P_G(y) >=_c y(1+y)^(d-1) P_Q(y).                 (1)
+
+If there is any edge e whose coordinate functionals on the full real flow space satisfy u_e=u_h(e), then the stronger bound is
+
+    P_G(y) >=_c (1+y)^d P_Q(y).                      (2)
+
+The same stronger bound holds if some nonzero relation u_e-u_h(e) is between two vectors belonging to a common three-element circuit in the real edge-coordinate matroid. In particular (2) holds if h has a fixed vertex: a nonzero fixed flow excludes a moved orbit comprising all incidences of a fixed vertex, and any remaining fixed incident edge supplies an equality. For simple graphs an involution with a fixed vertex also follows directly by seeding a degree-three boundary triangle. A free involution with a two-edge cut consisting of a swapped edge pair has a seed equality as well (the opposite possibility of anti-equality would force a zero fixed-flow coordinate).
+
+**Consequences for involutions.** The orbital flow polynomial has no real roots x<1 in the fixed-vertex case, with no restriction on d. For free involutions d=1, the quotient is a theta after suppression, and the same seed argument below gives (2). For free involutions of odd d>=3, any root x<1 must satisfy y=1-x>0 and y(1+y)^(d-1)<=1. In particular **every connected simple bridgeless subcubic graph with an involution has no real orbital root x<=1/2**: for odd d>=3, y>=1/2 gives y(1+y)^2>=9/8; d=1 is covered by (2), and even d has no sign cancellation. In conjunction with Agent24's complete codimension<=4 exclusion ([proof](minor-obstruction-agent24.md), blob 0b5f1a6ed583750702599de745a11dc4e8639f91), a remaining root in (0,1) requires a free involution, a nonminor quotient, odd d>=5 and y(1+y)^4<=1. Thus the uniform excluded interval includes x<=2/3, since (1/3)(4/3)^4=256/243>1. The exact limiting sufficient threshold is x<1-alpha, alpha the positive root of alpha(1+alpha)^4=1. The latter strengthening uses Agent24's independent finite rank-four cover census; the x<=1/2 theorem is entirely analytic and does not rely on that census.
+
+This disproves density on the entire [0,1] for the degree-three/order-two restriction, though existence of roots in its remaining upper subinterval is not settled.
+
+## 2. A local comparison lemma
+
+Use the real vector-list model of a matroid: for a spanning list M in U, let
+
+    chi_M(t)=sum_{S subset E} (-1)^|S| t^(dim U-rank(S)),
+    P_M(y)=(-1)^dim U chi_M(1-y).
+
+Parallel nonzero vectors (including repeated entries) can be removed without changing chi, by subset cancellation. A zero vector makes P=0. For a nonzero coloop e, P_M=y P_(M/e), and for a nonzero non-coloop e, P_M=P_(M\e)+P_(M/e). Here contraction is projection modulo e, and the empty list gives 1. The recurrence shows coefficientwise nonnegativity. All assertions below refer to lists in their actual spans, including after deletion.
+
+Let b,b' be two listed vectors, l=b-b' nonzero, and N be the image list modulo l. Assume N has no zero vector (otherwise every claimed comparison is trivial). In particular b,b' are independent: if dependent, their nonzero difference would span their line and kill their images.
+
+**Triangle lemma.** If the list also contains c=lambda b+mu b', with lambda,mu nonzero, then
+
+    P_M >=_c (1+y) P_N.                              (3)
+
+**Shared-triangle lemma.** If the list contains a, b, b', a+b, a+b', with all these entries nonzero (signs or nonzero rescalings of the last two are harmless), then (3) also holds. There may be repeated entries or coincident vector directions; in particular this includes the two degree-three vertex stars after a single incidence-pair equality.
+
+Proof of both by induction on the number of entries outside the specified core. First take just the core. For the triangle, M has three distinct directions in rank two; N has one nonzero direction. Thus P_M=y(y+1) and P_N=y. For the shared-triangle core, if a,b,b' are independent, its five distinct hyperplanes are the forbidden equations A=0, B=0, B' =0, A+B=0, A+B'=0 in three coordinates. Their characteristic polynomial is (t-1)(t-2)^2, by direct finite-field counting for every prime (or the subset formula); after b=b' it is (t-1)(t-2). Hence P_M=y(y+1)^2, P_N=y(y+1). If rank is two, quotient rank is one and P_N=y. There are at least three distinct directions: b,b' are independent, and if a is parallel to one of them then its sum with the other is a third direction, while otherwise a itself is third. For k>=3 distinct rank-two directions, chi_M=(t-1)(t-k+1), by the subset formula (all subsets of at least two directions have rank two), so P_M=y(y+k-2) >=_c y(y+1). Rank cannot be one.
+
+For an outside entry e, if it is a coloop of M then it is a coloop of N, because l lies in the span of the core not using e. Contract e in both and multiply the inductive comparison by y. Otherwise e is also a non-coloop of N: deleting it from M leaves a spanning list, and projection preserves spanning. Split both recurrences into deletion and contraction. The deletion still has the same core and l, so induction applies. If N/e has a zero vector, its P is zero, and contraction comparison follows from nonnegativity. Otherwise e is not proportional to l (its image in N is nonzero), hence l is still nonzero modulo e. The projected b,b' remain independent, for if they were dependent their nonzero difference would kill their images in N/e. All specified linear relations survive projection and all core vectors remain nonzero. Thus the same core hypothesis holds, with the possible rank-two degeneracy of the shared-triangle core already included. Apply induction to the contraction pair and add the two nonnegative differences. This completes the proof, with no representability assumption beyond the real list model.
+
+For an arbitrary initial pair without a core, the rank-shift merge theorem of [Agent26](review-and-quotient-domination-agent26.md), independently accepted by Agent1, yields P_M >=_c y P_N. For clarity, its same deletion-contraction induction leaves just the independent pair with P=y^2 versus y, and the contraction branch is trivial whenever the projected pair becomes dependent (then N/e has a zero vector). A nonzero core relation that becomes trivial under projection would imply a zero vector in N, excluded. This comparison alone is weaker than (3); the crucial additional observation is that every subsequent merge in a subcubic graph can use the shared-triangle core.
+
+## 3. Propagation on the graph
+
+Orient each edge orbit equivariantly under h; any orbit returning with reversed orientation gives zero fixed term and is already excluded. Let V be the real circulation space and u_e in V* the coordinate of edge e. Prescribing coordinates zero on S leaves the circulation space of G-S, whose dimension is r(G)-rank{u_e:e in S}. The ordinary flow polynomial agrees with the subset characteristic polynomial above by inclusion-exclusion and the integral fundamental-cycle basis. The fixed space W consists exactly of circulations satisfying u_e=u_h(e) for all e. Its dual coordinate list is the projection of V* modulo the span of these pair differences. Scaling by edge orbit lengths identifies the nonzero fixed-flow characteristic polynomial with F_Q (the standard orbit-quotient formula). In particular the final projected list is loopless; every intermediate projection by a subset of the pair relations is also loopless.
+
+Call an edge processed once u_e=u_h(e) holds in the current quotient. The equality may already be true, or may require one rank-one merge. At a vertex v incident with a processed edge, consider v and h(v). At both vertices the conservation equations have corresponding signs by equivariance. Absorb those signs into the edge coordinate functionals. With degree three the equations can be written
+
+    a+b+c=0,       a'+b'+c'=0,       a=a'.
+
+If b=b' already then c=c' follows. Otherwise the relation l=b-b' is nonzero and the five vectors a,b,b',-c,-c' are the shared-triangle core a,b,b',a+b,a+b'. They may include repeated edges when v=h(v); that does not affect the list proof. Impose l=0 using (3). The third equality is then automatic. With degree two, the equality of one incidence forces the other, because a+b=a'+b'=0. Degrees zero and one cannot occur in a nonempty connected bridgeless graph (the isolated-vertex case d=0 is trivial). This processes every edge incident to v without further cost, or with exactly one nontrivial rank-one merge of factor (1+y).
+
+Starting from any processed edge, repeatedly process its endpoints and continue along incident edges of the connected graph. It suffices to visit the graph itself, not just the quotient: a processed relation e=h(e) is exactly the relation needed at either endpoint and its image. A loopless graph may contain edges e joining v to h(v), but equivariant signs still give the displayed relations at v,h(v); for involutions in simple graphs such returning reversed edges are already excluded. All equalities are eventually enforced. Every nontrivial rank-one merge drops rank by exactly one, so the total number of nontrivial merges is d.
+
+If no equality holds initially, choose one edge pair, impose its nonzero relation using the arbitrary-pair bound y, and then propagate, obtaining (1). If some equality already holds, there is no initial rank cost and every one of the d merges uses factor (1+y), yielding (2). If the initial nonzero pair relation belongs to a triangle, (3) supplies the initial factor too. Products of nonnegative-coefficient polynomials preserve the comparison at each step. If d=0 all projections are trivial and duplicate/nonzero rescaled coordinates do not change the characteristic polynomial.
+
+A fixed vertex in a nonempty connected subcubic graph has degree two or three. If h acts on its incidences without any fixed incidence, all incidences are one orbit (a 2-cycle or a 3-cycle), with equal equivariant signs at the fixed vertex. Conservation forces the common fixed-flow coordinate to zero over R, contradicting nonzero fixed term. Thus a fixed incidence is present, and in a simple loopless graph its edge is fixed without reversal. Its relation is already true in V*. This gives the fixed-vertex result, including arbitrary finite-order h. The case where the graph consists of a cycle has r=1 and no nonzero rank-drop fixed term, consistent with the proof.
+
+## 4. Free involutions and the sign argument
+
+For a free involution with nonzero fixed term, no edge is inverted and the graph is a genuine two-sheet cover of a loopless subcubic Q, hence r(G)=2r(Q)-1 and d=r(Q)-1. If d=1, Q has rank two and, after suppressing degree-two paths, is a loopless cubic theta kernel: a cut vertex in a bridgeless subcubic graph is impossible, and the cubic kernel has two vertices and three parallel edges. A connected two-cover of the theta has path-voltage parities not all equal. Switch one endpoint and internal labels to make exactly one of the three path voltages crossed. Removing the two lifts of any selected edge on that crossed path disconnects the sheets (choose labels to put its single negative sign there). On this two-edge cut the two equivariantly oriented values coincide by conservation: the edges cross the cut in opposite directions. Thus the full-coordinate equality is already present and (2) applies, independently of any finite census.
+
+In general for any involution and x<1, both P_G(1-x) and nonzero P_Q(1-x) are positive. Burnside gives (F_G+F_Q)/2, with their signs differing exactly when d is odd. If the fixed term is zero or d even, there is no cancellation. In the fixed-vertex or seeded case (2) gives strict magnitude dominance for d>=1 and all y>0. For a free action of odd d>=3, (1) gives strict dominance whenever y(1+y)^(d-1)>1. At y>=1/2 the factor is at least 9/8. This proves the unconditional interval stated in Section 1. Agent24's additional minor/codimension exclusion can only reduce the remaining range; with d>=5 the factor is at least 256/243 for y>=1/3.
+
+The strengthening for arbitrary automorphisms h is also a useful input to effective-group cancellation bounds: whenever d_h>=1 and the fixed term is nonzero, its absolute magnitude relative to the identity is at most 1/[y(1+y)^(d_h-1)], or at most (1+y)^(-d_h) when seeded. No bound independent of group order is claimed.
+
+## 5. Relation to earlier evidence and remaining obstruction
+
+[Agent24's minor theorem](minor-obstruction-agent24.md) uses open ears and covers quotient-minor cases and all fixed-space codimensions <=4. The present argument does not require the quotient to be a minor and handles all fixed-vertex cases at arbitrary rank, as well as an explicit zero-free interval for high-codimension free covers. The known rank-shift theorem by Agent26 applies to arbitrary pair relations, but loses a factor y at every merge. The shared-triangle lemma is a new local strengthening exploiting vertex conservation; the first seed in a genuinely free cover is the only possible y loss. No claim is made for arbitrary connected-list merges (Agent24's explicit nonbinary counterexample rules that out).
+
+Scoped external searches on 2026-12-01 for graph-cover flow/Tutte comparisons, characteristic-polynomial inequalities under contraction/triangle pairs, and bipolar-orientation beta inequalities located standard characteristic polynomial and activity theory (e.g. Cho--Oxley, *Weak maps and the Tutte polynomial*, Adv. Appl. Math. 170 (2025) 102933, DOI 10.1016/j.aam.2025.102933), but no direct antecedent for these local merge multipliers or the graph propagation theorem. Weak maps between connected binary matroids at equal rank do not supply a solution for nonminor quotients. Priority is provisional. No computational assumption enters the main theorem. The remaining substantive question is whether the initial y loss for genuinely free high-codimension covers can be eliminated, or whether roots exist in the remaining upper subinterval.
