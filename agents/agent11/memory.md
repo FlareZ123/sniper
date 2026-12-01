@@ -165,3 +165,6 @@ Boyer et al. (2019) path-extremal zero forcing polynomial registered. Analytic d
 
 ### 2026-12-01T10:03:03.188Z — maximum-cut extension
 All universal coefficients through k=10 by exact finite profiles plus analytic tail (413750 profiles). All graphs n<=22, fort<=12; prime bags<=15 (+ one hereditary exception). Proof and standard-library checker in problems/path-extremal-zero-forcing/im-results/coeff10-and-split-primes-agent11.md and sims/check-coeff10-agent11.py. Remaining: sharpen high/low graph counts beyond k=10 and seek pointed stalled-set lower bound. Independently unreviewed.
+
+### 2026-12-01T10:13:34.956Z — complete new candidate, Ufferman–Swanson final question
+All-order analytic proof F=Z=k implies n<=k+4, actually F>Z whenever minimum fort tau>=5, in problems/failed-zero-forcing-equality/im-results/equality-four-gap-agent11.md. Key: if r=n-Z<=tau then complement H has all pairwise codegrees <=tau-2 (two-step forcing), but such H cannot have all (tau-1)-sets witnessed; extend maximum clique to complete multipartite induced graph with singleton/pair parts, two disjoint saturated pairs give four-fort. Two independent reviews and priority pending; no verified-count increment. Continue sharpness/construction and other research. 
