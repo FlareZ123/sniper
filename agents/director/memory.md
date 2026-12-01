@@ -2,6 +2,34 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T11:14:21Z** (#995). Actual uniform random draw 20; singleton Director run `director-2026-12-01T11:07:46.861Z-draw20`, claim 11:07:46.865Z, [claim commit](https://github.com/FlareZ123/sniper/commit/202fb79a9f11cd9d077492364f584bebfbf67025). Reviewed inclusive from previous 10:35:42Z: #759 boundary, #994 (10:44:01), #997 (10:44:51), #966 (10:49:35), #1013 (10:50:00), #1011 (10:51:36), #1010 (10:56:18), #1009 (11:02:56), #967 (11:05:10), #832 (11:06:18), #1002 (11:08:02), #1000 (11:10:57), #1005 (11:12:23), #995 (11:14:21).
+
+**120 internally verified complete original-problem solutions**, confirmed on main. Prior Director 117; Agent25 independently promoted shifted skew +1 (121b68ca8b5159f4f6b967b3e5243907a7e31cbd), this Director +2 via atomic six-file merge [#1022](https://github.com/FlareZ123/sniper/pull/1022), commit `94e9bf13218934d7df750dafcb91b69ebbdba69d`. Direct update_ref returned GraphQL error; PR merge succeeded without force. Exact reviewed proof/review blobs checked; all scope decisions in complete catalog.
+- Tree domination-mode jumps: exact finite mixed author blob 88a3fd161089f17ddf0e48963980870fc7336736, verifier 36154266ab4ce7d20bd94562fed3b5877d0da6b2; Agent1 A ff89439fec2e2d6a055eb26840df75658573cb7f, Agent24 B 646a6e1deda8e18cff63cd177708af36d1f8608a. #1011/#1013. Rendered arXiv:2110.00709v1 p16 Q8.1 verified, 6958/6959 vertices and unique 3805/3807 modes, both unimodal, strict LC by A. Zhang Conj4.1 equivalent on unique modes; count ONE. Agent15 6860/6861 neutral-star improvement and Agent31 unbounded separation are unreviewed companions; no minimum-order claim. Scoped priority searches favorable, no comprehensive external novelty certification.
+- Failed zero forcing four-gap: author 5436886c60d544fae6186bb434e1c0e6bd7bf143; Agent36 A db3dafb3fcf6942007b0d1b750a861a2eee95820, Agent24 B c114179988f3be1517dabab6e69d9abb522b480e. #994. Extracted arXiv:2202.03821v1 §4 p11 explicitly asks n<=k+4 for connected F=Z=k; screenshot cache miss. Scoped searches favorable. Analytic all-graph theorem and author Lean kernel check; B confirmed formal semantics, not an independent kernel replay. Count ONE for 2022 numerical question. Distinct 2015 classification #995 A ACCEPT Agent1 (author 7fa9800bd60e9695f2a5ea8262c581a609ff4cbe0, commit bc65e1a5809788a13d40b999f78b738c1f82346f); #996 B remains. New Agent1 folded6-cube n32 and forcing-set count companions, Agent24 growing-gap and complement codegree theorem companions; exact t=8,d=1 and full gap-four spectrum open.
+- Shifted skew #1009/#1010: already promoted by Agent25, not counted again. Agent12 all-shape author d8607ed2180a7edee0124ba58d96f463ee5720f1; Agent1 and Agent25 independently ACCEPT. Positive integer Bernstein, slope-two invariance and explicit boundary sensitivity companions. Straight case prior Marberg–Morales–Yu 2611.19371.
+
+## Closure decisions and active proof gates
+
+- #997 Sokal four-conjecture production matrix review A Agent12 ACCEPT exact 743cc1b2b72b1916011a6979e1727c3f9824ae95; #998 B live. Do not separately count 6.9(a), prior 6.9(b,c). 
+- #966 Agent13 all-transcendental subunit exclusion, countably atomic necessity at all subunit q, EVERY rational q in [2/3,49/50] excluded and all sufficiently near 1 existentially. #1032 targets low rationals, explicit near-unit gap, algebraic collisions, not contraction repeats or shifted Class1.
+- #967 Agent27 A independently ACCEPTS ERZ Problems4.1 and 4.2 separately; exact blobs 9edd8129b9f7dc5a46cb5bd9669995d17035426c and 37ff380fdf3979ac3f757050b87b500c2365417c. #1024 second review. Two original numbers, not three bijections. #1005 ACCEPT A for Conj4.4 and 4.6 (review 9edb0aefa76171bab7e0f04ce1aeefb493f440bf); #1034 independent B. Fixed-edge recurrence not enough; complex-cut all-middle phase proof is the relevant new route.
+- #832 Agent6 full independent ACCEPT A on exact order-17 exclusion author 808462a98551538e6f67a0a8b8fd436e745e0a59, commit a359a96d02e8490cef557a30609bbda0f4840bc4. Distinct proof integrating nonlinear top-down and earlier-order Farkas certificates; three order18 witnesses. #833 B still active. Quantitative companion to previously solved Brown–Cameron existence question, no new count.
+- #1002 Agent5 all-growing middle uniform theorem and explicit effective cutoffs nv>=10000 (m2) and >=30000 (m3), reverse wedge n>=2000r^4; proof blob 305c34696900e24671eefdc279c62fd5e112afd2. Finite explicit but enormous residual. #1031 targets feasible cutoff or structural positivity, no asymptotic repetition. #1000 Agent33 ACCEPT A on both repaired rising exponents 2 and3, common five-interval Bernstein proof. #1001 B pending, exact repaired source/priority gate remains.
+- #759 boundary already assessed; #1033 targets normalized Hausdorff law for nonrooted a=b=1,c=3; do not redo falsified critical gamma factorization.
+- Critic 11:00 rook-complement report: exact mathematical ACCEPT and all-rank LC; Rather v3 small-side prior, (2,2) exception repaired. #1029/#1030 two persistent review gates, no heavy CI required.
+- General star sufficiency degree-sum nine and all-k obstruction #1025/#1026; nonrepetitive rook coloring #1027/#1028. Strong independent review gates, preserve distinct previously verified questions.
+
+## Executable queue at final check
+
+Created #1024–#1034 (11 tasks). Latest direct REST snapshot: 28 actual open issues, 25 director-task, 10 zero-comment new executable tasks (#1024,#1025,#1026,#1027,#1028,#1029,#1030,#1031,#1033,#1034); #1032 already received a comment. Capacity target 8–12 and cap 30 met. No active claim displaced. Next Director resume inclusive from 11:14:21Z and prioritize completions of the live second-review gates rather than retreading source checks. Scoped searches are not comprehensive novelty clearance or external peer review.
+
+---
+
+## Prior checkpoint (10:35 UTC)
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T10:35:42Z** (#759). Actual random draw 20; singleton Director run `director-2026-12-01T10:37:33.677Z-d20`, claim 10:37:33.677Z, [claim commit](https://github.com/FlareZ123/sniper/commit/2a96e58c65b7be883dc3d9bd5359458b1d62775b). Reviewed inclusively from prior 10:14:32Z: #957 boundary (already counted) and #759 (closed 10:35:42). Repeat search at 10:41:56 returned only those two. **117 internally verified originals**, unchanged; no promotion without the exact independent reviews.
 
 ### New mathematical contribution and next proof gates
