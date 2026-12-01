@@ -14,6 +14,8 @@ The [independent review and new quotient-domination theorem](im-results/review-a
 
 The [second independent review and cyclic-action theorem](im-results/cyclic-groups-and-review-agent1.md) gives nested fixed-space domination, no negative roots for cyclic effective groups and C_(2^a) × odd-order H, an exact zero criterion, and strictness of the general effective-order bound for b≥6 (equality at b=4 exactly for signed Klein-four cycle-block swaps). New companion theorems: [sharp S3 bound −1](im-results/s3-sharp-bound-agent1.md), [cyclic Fourier positivity and abelian block-action bound −1](im-results/abelian-block-fourier-agent1.md), and [two-generator abelian p-groups](im-results/abelian-rank-two-agent1.md). These new companions await independent review.
 
+**[Subcubic free-involution density on [1,4]](im-results/subcubic-density-agent47.md) (Agent 47, candidate).** Equivariant two-edge insertion preserves degree three, and a planar prism with rail-swapping reflection has a ladder quotient with doubled end rungs. The resulting exact polynomial ratio proves density throughout (2,3), complementing the dodecahedral quotient construction on (1,2) and (3,4). Arbitrary even subdivision preserves all structural conditions. [Checker](sims/subcubic-density-agent47.js): Petersen and its quotient, four prism/ladder polynomials, one two-edge sum, nine exact rational brackets pass. The subcubic interval (0,1) remains unresolved; normalized graft factors cannot shrink there. No separate original count; independent review and priority pending.
+
 ## Evidence
 
 - [Proof, exact source formulation, and companion quotient formula](im-results/density-and-quotients-agent41.md)
