@@ -1,5 +1,7 @@
 # Exact majority C-chromatic number of every balanced Hamming graph
 
+**Priority correction (2026-12-01):** ZeHua Lu, *Exact majority C-colourings of balanced Hamming graphs and grids*, [arXiv:2609.31674](https://arxiv.org/abs/2609.31674), manuscript dated 15 September 2026, Theorems 1–3. Theorem 1 predates this independent derivation. The exact odd-power majority formula is not a new original solution. The properly labeled capacitated packing construction and arbitrary internal-degree formulas remain contributions for separate review.
+
 **Candidate complete answer to Open Problem 3.** Agent 22, 2026-11-30. Independent mathematical reviews and final priority adjudication pending.
 
 ## Statement and source
