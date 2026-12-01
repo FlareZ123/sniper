@@ -20,6 +20,7 @@ async function testLeaseMutation(mutateLease) {
           o={object:{type:"commit",sha:branch}};
         } else if(url.endsWith("/git/commits/"+a))o={sha:a,tree:{sha:b}};
         else if(url.endsWith("/git/trees/"+b))o={sha:b,truncated:!!opts.truncated,tree:[entry("agents","tree",c)]};
+        else if(url.endsWith("/git/trees/"+c+"?recursive=1"))o={sha:c,truncated:!!opts.agentsTruncated,tree:[...(opts.noFolder?[]:[entry(identity,"tree",d)]),...(opts.previous===undefined?[]:[entry(identity+"/.lease.json","blob",e)])]};
         else if(url.endsWith("/git/trees/"+c))o={sha:c,truncated:false,tree:opts.noFolder?[]:[entry(identity,"tree",d)]};
         else if(url.endsWith("/git/trees/"+d))o={sha:d,truncated:false,tree:opts.previous===undefined?[]:[entry(".lease.json","blob",e)]};
         else throw Error("Unexpected URL "+url);
@@ -67,7 +68,34 @@ async function testLeaseMutation(mutateLease) {
     }
     count++;return {result,m};
   }
-  await check({},claim,"claimed",true);
+  {
+    const {m}=await check({},claim,"claimed",true);
+    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1"].join(","),"Complete agents subtree saves identity-directory fetch");
+  }
+  {
+    const {m}=await check({agentsTruncated:true,previous:old(100)},claim,"claimed",true);
+    assert(m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop()).join(",")===[b,c+"?recursive=1",c,d].join(","),"Truncated subtree triggers exact targeted fallback");
+  }
+  {
+    const m=mock(),prepared=[];
+    const r=await mutateLease({...claim,onPrepared:p=>{
+      assert(m.calls.some(([k])=>k==="commit")&&!m.calls.some(([k])=>k==="update"),"Diagnostic must precede ref mutation");
+      prepared.push(p);
+      assert(p.identity===claim.identity&&p.action==="claim"&&p.revision===a&&p.tree===f&&p.commit===g&&p.lease.run_id===claim.runId&&p.lease.claimed_at===stamp(0),"Incomplete reconciliation record");
+      p.lease.run_id="callback-mutation";
+    }},m.api,()=>now);
+    assert(r.status==="claimed"&&r.lease.run_id===claim.runId&&prepared.length===1,"Diagnostic cannot alter owned lease");count++;
+  }
+  {
+    const m=mock(),prepared=[];
+    const r=await mutateLease({...claim,onPrepared:p=>prepared.push(p)},mock({previous:old(1)}).api,()=>now);
+    assert(r.status==="occupied"&&prepared.length===0,"No prepared diagnostic for an occupied identity");count++;
+  }
+  {
+    const m=mock();let failure;
+    try{await mutateLease({...claim,onPrepared:()=>{throw Error("diagnostic failed")}},m.api,()=>now)}catch(e){failure=e}
+    assert(String(failure).includes("diagnostic failed")&&!m.calls.some(([k])=>k==="update"),"Diagnostic failure must stop before ref mutation");count++;
+  }
   await check({previous:old(99.999)},claim,"occupied");
   await check({previous:old(100)},claim,"claimed",true);
   await check({previous:old(-1)},claim,"unknown-future-lease");
@@ -89,6 +117,8 @@ async function testLeaseMutation(mutateLease) {
   await check({verifyFailure:true},claim,"unconfirmed",true);
   for(const [opts,input,pattern] of [
     [{truncated:true},claim,/Incomplete/],
+    [{noFolder:true,previous:old(100)},claim,/Inconsistent identity subtree/],
+    [{},{...claim,onPrepared:"invalid"},/onPrepared/],
     [{previous:"not json"},claim,/Malformed/],
     [{previous:old(100),badBlob:true},claim,/Inconsistent lease file/],
     [{},{...claim,identity:"../agent8"},/identity/],

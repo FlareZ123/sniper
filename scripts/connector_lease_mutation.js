@@ -1,7 +1,7 @@
 // Optional Code Mode helper for the existing lease protocol; paste the function into a tool execution.
 // Does not create normal identities or impose new research locks. See README.
 
-async function mutateLease({identity, action, runId, claimedAt} = {}, client = tools, clock = Date.now) {
+async function mutateLease({identity, action, runId, claimedAt, onPrepared = null} = {}, client = tools, clock = Date.now) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const normal = typeof identity === "string" && /^agent[1-9][0-9]*$/.test(identity) && Number.isSafeInteger(Number(identity.slice(5)));
@@ -9,6 +9,7 @@ async function mutateLease({identity, action, runId, claimedAt} = {}, client = t
   if (!normal && !role) throw Error("Require an existing normal identity or a singleton role");
   if (!["claim","release"].includes(action)) throw Error("Require action claim or release");
   if (typeof runId !== "string" || !runId.trim()) throw Error("Require a unique invocation runId");
+  if (onPrepared !== null && typeof onPrepared !== "function") throw Error("onPrepared must be a synchronous function or null");
   const validTime = s => typeof s === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s));
   if (action === "release" && !validTime(claimedAt)) throw Error("Release requires original claimedAt");
   if (action === "claim" && claimedAt !== undefined) throw Error("Claim timestamp is generated from the runtime clock");
@@ -24,12 +25,18 @@ async function mutateLease({identity, action, runId, claimedAt} = {}, client = t
     if (ref.object?.type !== "commit") throw Error("Unexpected main ref");
     return sha(ref.object.sha,"branch");
   }
-  async function readTree(id) {
-    const t = await get("/git/trees/" + id);
-    if (sha(t.sha,"returned tree") !== id || t.truncated !== false || !Array.isArray(t.tree)) throw Error("Incomplete or inconsistent tree");
+  async function readTree(id, recursive = false) {
+    const t = await get("/git/trees/" + id + (recursive ? "?recursive=1" : ""));
+    if (sha(t.sha,"returned tree") !== id || typeof t.truncated !== "boolean" || !Array.isArray(t.tree)) throw Error("Incomplete or inconsistent tree");
+    // A truncated recursive response is not evidence of absence. Discard it
+    // and use the original targeted reads instead.
+    if (t.truncated) {
+      if (recursive) return null;
+      throw Error("Incomplete or inconsistent tree");
+    }
     const result = new Map();
     for (const e of t.tree) {
-      if (!e || typeof e.path !== "string" || !e.path || e.path.includes("/") || result.has(e.path) || !fullSha(e.sha)) throw Error("Invalid tree entry");
+      if (!e || typeof e.path !== "string" || e.path.split("/").some(p => !p || p === "." || p === "..") || (!recursive && e.path.includes("/")) || result.has(e.path) || !fullSha(e.sha)) throw Error("Invalid tree entry");
       result.set(e.path,e);
     }
     return result;
@@ -51,10 +58,23 @@ async function mutateLease({identity, action, runId, claimedAt} = {}, client = t
   if (sha(c.sha,"returned commit") !== revision) throw Error("Inconsistent base commit");
   const baseTree = sha(c.tree?.sha,"base tree");
   const root = await readTree(baseTree);
-  const agents = await readTree(dir(root.get("agents")));
-  const folder = agents.get(identity);
+  const agentsTree = dir(root.get("agents"));
+  // The agents subtree is small relative to the repository. A complete
+  // recursive response saves a serial identity-directory request, which
+  // shortens the claim's CAS window. Never enumerate the full repository.
+  const snapshot = await readTree(agentsTree,true);
+  let folder, entry;
+  if (snapshot !== null) {
+    folder = snapshot.get(identity);
+    if (folder) dir(folder);
+    entry = snapshot.get(identity + "/.lease.json");
+    if (!folder && [...snapshot.keys()].some(p => p.startsWith(identity + "/"))) throw Error("Inconsistent identity subtree");
+  } else {
+    const agents = await readTree(agentsTree);
+    folder = agents.get(identity);
+    entry = folder ? (await readTree(dir(folder))).get(".lease.json") : undefined;
+  }
   if (!folder && normal) return {status:"new-identity-manual",identity,revision};
-  const entry = folder ? (await readTree(dir(folder))).get(".lease.json") : undefined;
   let previous = null;
   if (entry) {
     if (entry.type !== "blob" || !["100644","100755"].includes(entry.mode)) throw Error("Lease is not an ordinary file");
@@ -84,6 +104,9 @@ async function mutateLease({identity, action, runId, claimedAt} = {}, client = t
   const tree = sha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:[element]})).result.sha,"new tree");
   if (tree === baseTree) throw Error("Unexpected unchanged lease tree");
   const commit = sha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message:prefix+": "+action+" lease",tree_sha:tree,parent_sha:revision})).result.sha,"new commit");
+  // Expose an inert reconciliation record before the ref update, in case
+  // the connector interrupts verification or loses the update response.
+  if (onPrepared !== null) onPrepared({identity,action,revision,tree,commit,lease:{...lease}});
   let updateError = null;
   try {
     const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:"main",sha:commit,expected_sha:revision,force:false});

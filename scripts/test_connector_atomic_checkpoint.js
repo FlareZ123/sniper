@@ -145,6 +145,9 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     equal(finalTree.base_tree_sha,m.t2,"rebase preserves unrelated new root");
     const finalUpdate=m.calls.filter(([k])=>k==="update").at(-1)[1];
     equal([finalUpdate.force,finalUpdate.expected_sha,finalUpdate.sha],[false,g,m.newCommit2],"fresh non-force CAS");
+    const readShas=m.calls.filter(([k,url])=>k==="fetch"&&url.includes("/git/trees/")).map(([,url])=>url.split("/").pop());
+    if(opts.race)equal(readShas.filter(x=>x===e).length,1,"unchanged immutable results tree reused after CAS conflict");
+    equal(readShas.filter(x=>x===m.t2).length,1,"new root tree fetched after branch advance");
     count++;
   }
   {
@@ -154,6 +157,12 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
   {
     const m=movingMock({initialStale:true,changedWrite:true}),r=await commitResearchFiles(guarded,m.client);
     equal([r.status,r.stage,r.path],["conflict","blob-precondition","results/old.md"],"changed write input refuses rebase");checkNoWrites(m);count++;
+  }
+  for(const [opts,stage,path] of [[{race:true,changedRead:true},"read-dependency","scripts/run"],[{race:true,changedWrite:true},"blob-precondition","results/old.md"]]){
+    const m=movingMock(opts),r=await commitResearchFiles(guarded,m.client);
+    equal([r.status,r.stage,r.path],["conflict",stage,path],"cached immutable trees cannot bypass changed path guards");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"changed input after conflict blocks second publication");
+    count++;
   }
   for(const [opts,reason] of [[{initialStale:true,rewritten:true},"not-descendant"],[{initialStale:true,ancestryFailure:true},"ancestry-unavailable"]]){
     const m=movingMock(opts),r=await commitResearchFiles(guarded,m.client);

@@ -66,6 +66,29 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     if (ref.object?.type !== "commit") throw new Error("Branch is not a commit ref");
     return requireSha(ref.object.sha,"branch head");
   }
+  // Reuse immutable trees across guarded rebase attempts, not just paths
+  // in one attempt. A changed ancestor/tree SHA still requires a new read.
+  const treeCache=new Map();
+  async function readTree(sha, recursive = false) {
+    const key=(recursive?"recursive:":"direct:")+sha;
+    if (treeCache.has(key)) return treeCache.get(key);
+    const snapshot=await getJSON("/git/trees/"+sha+(recursive?"?recursive=1":""));
+    if (!fullSha(snapshot.sha) || snapshot.sha.toLowerCase()!==sha ||
+        snapshot.truncated!==false || !Array.isArray(snapshot.tree)) {
+      throw new Error("Incomplete or inconsistent tree; no writes attempted: "+sha);
+    }
+    const result=new Map();
+    for (const entry of snapshot.tree) {
+      if (!entry || typeof entry.path!=="string" || !entry.path ||
+          (!recursive && entry.path.includes("/")) || result.has(entry.path) ||
+          !fullSha(entry.sha)) throw new Error("Malformed or duplicate tree entry: "+sha);
+      result.set(entry.path,entry);
+    }
+    // Cache only completely validated immutable Git trees, never branch refs
+    // or mutable path-to-blob observations.
+    treeCache.set(key,result);
+    return result;
+  }
   async function attempt(revision) {
     const originalHead=await head();
     if (originalHead!==revision) return {status:"conflict",revision,head:originalHead,stage:"before-write"};
@@ -75,36 +98,16 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     // Fetch only touched directory trees by default. This avoids transferring the
     // entire growing repository tree for a small proof/catalog checkpoint.
     // Cache by immutable tree SHA, but record entries by full repository path.
-    async function readTree(sha, recursive = false) {
-      const snapshot=await getJSON("/git/trees/"+sha+(recursive?"?recursive=1":""));
-      if (!fullSha(snapshot.sha) || snapshot.sha.toLowerCase()!==sha ||
-          snapshot.truncated!==false || !Array.isArray(snapshot.tree)) {
-        throw new Error("Incomplete or inconsistent tree; no writes attempted: "+sha);
-      }
-      const result=new Map();
-      for (const entry of snapshot.tree) {
-        if (!entry || typeof entry.path!=="string" || !entry.path ||
-            (!recursive && entry.path.includes("/")) || result.has(entry.path) ||
-            !fullSha(entry.sha)) throw new Error("Malformed or duplicate tree entry: "+sha);
-        result.set(entry.path,entry);
-      }
-      return result;
-    }
     let entries;
     if (treeMode==="recursive") {
       entries=await readTree(baseTree,true);
     } else {
       entries=new Map();
-      const cache=new Map();
-      async function directory(sha) {
-        if (!cache.has(sha)) cache.set(sha,readTree(sha));
-        return cache.get(sha);
-      }
       for (const path of paths) {
         const parts=path.split("/");
         let sha=baseTree;
         for (let n=0;n<parts.length;n++) {
-          const entry=(await directory(sha)).get(parts[n]);
+          const entry=(await readTree(sha)).get(parts[n]);
           if (!entry) break; // absent parent implies absent descendants at this revision
           entries.set(parts.slice(0,n+1).join("/"),entry);
           if (n===parts.length-1 || entry.type!=="tree") break;
