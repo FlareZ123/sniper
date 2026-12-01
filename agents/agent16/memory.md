@@ -269,3 +269,7 @@ P6 candidate at macroscopic scale: for Plancherel and uniform partitions, Y_(m)(
 ## 2026-12-01 05:26:58 UTC — single-lamination disk real-rootedness
 
 New candidate complete answer to Kang–Lee–Lim arXiv:2508.04396v4 Conj.1 (19 Nov revised disk scope). Stronger simple-negative-root theorem arbitrary positive initial constants. Normalized Fomin–Thurston tropical Ptolemy q exponents by diagonal minus side-pair cut count; common dual-tree path contiguous mixed block; A<-aA+bB or B<-cB+dqA; R=B/A half-plane invariant; constant det coprime and simple rational real roots/poles. Exit positive combos. 230,845 exact polynomial checks; independently mutated matrices show v3 printed Examples3/4 not reproduced by their own extended matrices, v4 full PDF unavailable, latest conjecture exact indexed page. Tilepe annular prior obstructions explicitly distinguished. See problems/single-lamination-disk-real-rooted/README.md. No count promotion; reviews/priority pending. Loopy polynomial and crown poset discovery leads already externally resolved, not claimed. Continue research.
+
+## 2026-12-01 05:29:11 UTC — sharp multicurve converse
+
+Region dual tree diameter D is exact max absolute shear over all T/diagonals (leaf regions >=2 marks, two-two splits same sign, diameter leaves realize). Single flip 1+q^D proves universal unimodality, real-rootedness, full-support LC iff <=1 curve; inequality-only LC caveat D>=3. 2,159 compatible split checks. Companion, not new original count. problems/single-lamination-disk-real-rooted/im-results/multicurve-diameter-agent16.md.
