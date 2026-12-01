@@ -11,18 +11,22 @@ Let G be simple, 2-connected, order n>=10, other than K_n, K_n^2 and K_n^{n-2}. 
 * For any n>=10: take C4, choose two adjacent edges (sharing a cycle vertex), and add r and s vertices respectively, making each set of added vertices together with the endpoints of its edge a clique, with no other additional edges. Here r,s>=0 and r+s=n-4. The unordered pair {r,s} determines the isomorphism type. There are floor((n-4)/2)+1 types.
 * At n=10 only: the ten further graphs listed below. Each is the join of one universal vertex with a chain of cliques of the stated successive sizes, neighboring cliques sharing exactly one vertex, non-neighboring cliques disjoint. The chain sizes are given up to reversal. Equivalently, the graph6 strings specify the graphs exactly.
 
-| Chain sizes (without universal vertex) | graph6 |
-|---|---|
-| 2,2,2,2,2,2,2,2 | I??XQa_~w |
-| 3,2,2,2,2,3 | I@?MAYo~w |
-| 2,2,2,2,2,2,3 | I@?IKPo~w |
-| 4,2,2,4 | IJ?G[^o~w |
-| 3,2,2,2,4 | IK?GZaM~w |
-| 2,2,2,2,2,4 | IBg?GLF~w |
-| 3,2,2,5 | IN?GW]N~w |
-| 2,2,2,2,5 | IL?GW\N~w |
-| 2,2,2,6 | IWCWw|^~w |
-| 2,2,7 | I`Kxx|~~w |
+The ten chain-size sequences (one universal vertex is added to each) are:
+
+```
+2,2,2,2,2,2,2,2
+3,2,2,2,2,3
+2,2,2,2,2,2,3
+4,2,2,4
+3,2,2,2,4
+2,2,2,2,2,4
+3,2,2,5
+2,2,2,2,5
+2,2,2,6
+2,2,7
+```
+
+The exact graph6 strings are given in Section 7 in matching order after the four infinite-family members.
 
 There are exactly 14 types at order 10 and only the infinite family for n>=11.
 
