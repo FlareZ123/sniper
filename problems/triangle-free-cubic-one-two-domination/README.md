@@ -1,0 +1,13 @@
+# Triangle-free cubic (1,2)-domination
+
+**Status: active; unrestricted question open.** Fakharan et al., Discrete Mathematics 344 (2021), 112546, [DOI](https://doi.org/10.1016/j.disc.2021.112546), ask if every triangle-free cubic graph of order n has gamma_(1,2)<=2n/3. Radić–Tepeh [arXiv:2610.01796v1](https://arxiv.org/abs/2610.01796), conclusion (October 2026), restate the question as open. Their Goldberg family satisfies it; the known unrestricted upper bound is 3n/4. The different induced-cycle comparison conjectures were disproved in [arXiv:2608.17851v2](https://arxiv.org/abs/2608.17851); these are not the target here.
+
+A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and at least one at every vertex outside. Equivalently its complement T satisfies A t - t <= 1 coordinatewise for the binary indicator t.
+
+## Current analytic progress
+
+[Square-factor theorem and proof](im-results/square-factor-agent27.md): every triangle-free cubic graph with a spanning square factor has gamma_(1,2)<=floor(3n/5), via split opposite-port cycles, a one-port upgrade and a weighted Tutte–Berge estimate. Given the factor, construction is polynomial. The same proof gives the original two-thirds bound for bipartite cubic graphs with a spanning mixture of 4- and 6-cycles (more generally when the corresponding split group multigraph is 3-edge-colorable). [Replay](sims/square_factor_agent27.py) passed 2,900 seeded instances of the square-factor construction. Independent proof review and comprehensive novelty adjudication remain pending; no verified original solution count.
+
+## Next obligations
+
+Extend the port construction to arbitrary even cycles, odd cycles of length >=5, and graphs with bridges/no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
