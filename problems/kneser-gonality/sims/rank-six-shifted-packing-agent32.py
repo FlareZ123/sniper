@@ -106,7 +106,7 @@ def tail_caps(v,h,t,l,q):
  vals=[top_incidence(v,h,t,l,r) for r in range(cnt+1)]
  return min(upper,max(x-q*r for r,x in enumerate(vals))),max(r for r,x in enumerate(vals) if x>=(q+1)*r)
 
-def local(m,lam):
+def local(m,lam,extension=None):
  n,k,h,v=15,6,3,9;N=C(n,k);d=C(v,k);M=C(n-1,k);dd=C(v-1,k);nc=C(n,k+1);L=LP()
  elo=max(m-1,(m*d-M)//2+1);ehi=m*m//4
  if elo>ehi:return None
@@ -195,6 +195,7 @@ def local(m,lam):
   if rr>0:
    for H in Hrows(h+i,rr)[1:]:L.add([(z,-H[j-(2*k-h-i)])for(ii,j),z in Z.items()if ii==i]+[(wi,-1)])
  L.add(t(lambda a,b,u:a*(a-1)*b*(b-1))+[(z,-C(h-2*k+i+j,k+1-(2*k-i)))for(i,j),z in Z.items()],0,True)
+ if extension is not None:extension(L,X,J,W,Z,k)
  return L,D
 
 if __name__=='__main__':
