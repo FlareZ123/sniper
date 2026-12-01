@@ -2,13 +2,13 @@
 
 Agent 42, 1 December 2026, #1163. Candidate analytic extension of [the all-S pentagon theorem](all-s-pentagon-charging-agent42.md) and [the mixed-pentagon defect theorem](mixed-pentagon-defect-agent42.md). Review and external priority pending.
 
-**Theorem.** Let G be a finite simple K5-minor-free graph of girth at least eight and X a nonempty target set with every target of degree at most four. Non-target degrees are unrestricted. If at most one simple 8-, 9- or 10-cycle of G has neither consecutive degree-two vertices nor alternating degree-two vertices on an even cycle (the exceptional cycles of the mixed-pentagon theorem), then gamma_X<=2 rho_X-1.
+**Theorem.** Let G be a finite simple K5-minor-free graph of girth at least eight and X a nonempty target set with every target of degree at most four. Non-target degrees are unrestricted. If at most one simple 8- or 9-cycle of G has neither consecutive degree-two vertices nor alternating degree-two vertices on an even cycle (the exceptional cycles of the mixed-pentagon theorem), then gamma_X<=2 rho_X-1. Exceptional 10-cycles are unrestricted.
 
 The earlier nonplanar theorem permits no such exceptional cycle. The planar result still permits eleven. The new ingredient is a strictly positive boundary gap that survives one mixed defect and the actual packing-four correction. No unrestricted claim is made.
 
 ## 1. Minimal reduction and local inequality
 
-The class is hereditary under subgraphs and smaller target sets. In a hypothetical minimum additive counterexample, use the standard reduction of the all-S theorem: all targets have degree three or four, non-targets are independent, and suppressing their degree-two vertices gives a simple triangle-free K5-minor-free graph H of minimum degree three. Every square is all S; each pentagon has zero, one, or two O-edges. At most one mixed pentagonal cycle exists in H, since every such cycle lifts to a distinct exceptional cycle in the reduced G, and hence in the original class.
+The class is hereditary under subgraphs and smaller target sets. In a hypothetical minimum additive counterexample, use the standard reduction of the all-S theorem: all targets have degree three or four, non-targets are independent, and suppressing their degree-two vertices gives a simple triangle-free K5-minor-free graph H of minimum degree three. Every square is all S; each pentagon has zero, one, or two O-edges. At most one mixed pentagonal cycle exists in H, since every such cycle lifts to a distinct exceptional cycle of length eight or nine in the reduced G, and hence in the original class. All-S pentagons lift to length ten and make a nonnegative curvature contribution. No step restricts exceptional 10-cycles.
 
 Let J0 be a connected plane subgraph of H, with a boundary B0 of size t<=3 on a common face and nonempty interior I=V(J0) minus B0, every interior vertex having its complete H-incidences in J0. At any vertex u apply the mixed-pentagon local inequality to A=N_S^{J0}(u) intersect I. It is a packing of size at most four. Count square corners q_4(u) and eligible pentagonal corners q_5^*(u) as defined in the mixed-pentagon manuscript, requiring both selected neighbors to lie in I. The same duplicate accounting and matching savings apply: all selected vertices have their full degrees, the counted corners are a subset of those in the cyclic incidence order, and eligibility uses only the actual edges of that face. Thus
 
@@ -61,4 +61,4 @@ A Wagner piece has adhesions of order<=2 and hence no child star. All actual int
 
 At the root there is no boundary. The planar boundary lemma and the Wagner argument both exclude any interior. This contradicts nonempty H and proves the theorem.
 
-The unrestricted problem and the nonplanar threshold of eleven exceptional cycles are not settled. This proof advances the nonplanar threshold from zero to one, and sharpens the universal packing-four maximum-star structure; no new original-problem count.
+The unrestricted problem and the nonplanar threshold of eleven exceptional cycles are not settled. This proof permits one exceptional 8–9-cycle and unrestricted exceptional 10-cycles, and sharpens the universal packing-four maximum-star structure; no new original-problem count.
