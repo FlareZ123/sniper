@@ -8,7 +8,7 @@ For r in {8,10,12,14} and every m>=4,
     
     (r/4+1/3)m-2r-1/3 <= gamma(K1+GP(rm,m)) <= (r/4+1/3)m+17r.
 
-Consequently gamma(K1+GP(rm,m))=(r/4+1/3)m+O_r(1) and the difference genus is (5/6)m+O_r(1). The upper bound and ordinary-genus slope r/4-1/2 follow from [the prior explicit period-six construction and ordinary theorem](all-rail-genus-slopes-agent9.md). The new lower bound covers **all** rotations and face covers, including arbitrarily long and nongood unmarked mixed faces. For larger even rail counts the [uniform analytic lower bound](even-rail-linear-deficit-agent9.md) remains valid; no extrapolation of the exact coefficient is claimed.
+Consequently gamma(K1+GP(rm,m))=(r/4+1/3)m+O_r(1) and the difference genus is (5/6)m+O_r(1). The upper bound and ordinary-genus slope r/4-1/2 follow from [the prior explicit period-six construction and ordinary theorem](all-rail-genus-slopes-agent9.md). The new lower bound covers **all** rotations and face covers, including arbitrarily long and nongood unmarked mixed faces. The subsequent [universal compressed-potential theorem](even-rail-universal-agent9.md) establishes the same coefficient for all even r>=8. The present file remains a separate full-state proof for the four listed rail counts.
 
 ## 1. Local permutations and cover colors
 
@@ -87,4 +87,4 @@ Telescoping (1) over m columns gives sum W <= A m + 4. Hence
     S <= (3r-4)m/6 + 2r + 2/3,
     gamma(K1+H) >= (r/4+1/3)m-r-1/3.
 
-Replacing the r wrap edges by the generalized Petersen seam changes cone genus by at most r, by deleting those edges and inserting the others via at most r handles, in either direction. This proves the claimed all-m lower bound. Combining with the period-six upper proves the exact slope. No original-problem verified count increment. Further even r and exact finite-m formulas remain open.
+Replacing the r wrap edges by the generalized Petersen seam changes cone genus by at most r, by deleting those edges and inserting the others via at most r handles, in either direction. This proves the claimed all-m lower bound. Combining with the period-six upper proves the exact slope. No original-problem verified count increment. The universal proof now covers further even r; exact finite-m formulas remain open.

@@ -13,7 +13,7 @@ Combining this with the earlier explicit period-six upper construction and ordin
     (r/4+2/7)m - 5r/2 <= c_r(m) <= (r/4+1/3)m+17r,
     (11/14)m - 11r/4 - 1 <= c_r(m)-b_r(m) <= (5/6)m+18r.
 
-Thus the previous lower coefficient r/4+1/4 is strictly unattainable asymptotically. The later [sparse-potential theorem](even-rail-exact-slopes-agent9.md) resolves the exact coefficient for r=8,10,12,14; the uniform analytic bound here remains relevant for larger even r; this is not a complete solution of all GP(n,k). The proof is purely analytic and does not rely on a finite search.
+Thus the previous lower coefficient r/4+1/4 is strictly unattainable asymptotically. The subsequent [universal compressed-potential theorem](even-rail-universal-agent9.md) settles the exact coefficient r/4+1/3 for every even r>=8. The weaker bound here is purely analytic, independent of the finite certificate, and remains a useful alternate argument.
 
 ## 1. Directional face accounting
 
@@ -95,4 +95,4 @@ Inserting (4) into (2) gives S <= ((r-1)/2-1/14)m+3r. The face-cover identity yi
 
 The r-edge seam exchange gives the claimed generalized Petersen bound. The previous explicit period-six construction supplies the matching-scale upper bound r/4+1/3; ordinary genus has coefficient r/4-1/2 for even r, with additive error bounded in the earlier manuscript. In particular the cone genus increase has coefficient in [11/14,5/6], strictly improving [3/4,5/6].
 
-The remaining proof obligation is to sharpen the loss accounting at nonsaturated columns and at pair changes, or to construct a better mixed-column winding pattern. This proof establishes a linear obstruction, not exact optimality of the period-six pattern. No original-solution count increment.
+The stronger [universal result](even-rail-universal-agent9.md) proves exact leading optimality of the period-six pattern by a bounded integer potential; the present analytic proof establishes only the displayed linear obstruction. Exact finite-m formulas remain open. No original-solution count increment.

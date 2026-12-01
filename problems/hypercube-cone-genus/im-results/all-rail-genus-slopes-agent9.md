@@ -16,9 +16,9 @@ The following cone and difference coefficients hold, with uniform additive O(r) 
 | 4 | 1 | 1/2 |
 | odd r>=5 | (r+1)/4 | 1/2 |
 | 6 | 7/4 | 3/4 |
-| even r>=8 | between (r+1)/4 and r/4+1/3 | between 3/4 and 5/6 |
+| even r>=8 | r/4+1/3 | 5/6 |
 
-For r=3,4 the existing exact results are stronger ([r=3](gp3ratio-genus-agent20.md), [r=4](gp4ratio-genus-agent9.md)). Thus the leading slopes in the [eventual affine-periodicity theorem](fixed-step-eventual-periodicity-agent20.md) are explicit for every odd fixed rail count and for r=4,6. The even-r>=8 interval is not asserted exact. The subsequent [positive linear deficit theorem](even-rail-linear-deficit-agent9.md) improves its lower endpoint to r/4+2/7 (difference coefficient 11/14), uniformly with additive O(r) error. The original, weaker lower bound below is retained as the basis of that refinement. The new upper coefficient r/4+1/3 strictly improves the simple uniform-inner construction (r+2)/4. The bounds also hold with r varying, with additive error at most a constant times r.
+For r=3,4 the existing exact results are stronger ([r=3](gp3ratio-genus-agent20.md), [r=4](gp4ratio-genus-agent9.md)). The leading slopes are now explicit for every fixed rail count: the lower bound for even r>=8 is established by the subsequent [universal compressed-potential theorem](even-rail-universal-agent9.md), which also extends the results to arbitrary GP(n,k) with gcd(n,k)=m>=4. The weaker even lower bound in Section 3 and the fixed-pair obstruction in Section 7 are retained as analytic steps toward that theorem. The bounds hold with r varying, with additive error O(r).
 
 ## 1. Outer and inner spoke-path permutations
 
@@ -148,6 +148,4 @@ Any unmarked pair mixed face uses at least two unmarked short paths, so U_pair<=
 
 ## Reproduction and status
 
-[Direct dart/cover checker](../sims/rail-slopes-certificate.py) independently constructs all vertex rotations, follows every dart, checks vertex coverage, Euler parity, and the quotient winding certificates. It passed 1579 construction checks for r=3..30, m=4..30, including lifted periods. The infinite proofs are the direction counting, explicit period lifts and bounded seam edits, not extrapolation. For r>=8 even the subsequent [linear deficit proof](even-rail-linear-deficit-agent9.md) narrows the remaining gap to between r/4+2/7 and r/4+1/3; an exact general coefficient and exact finite-m formulas remain open. No original-solution count increment.
-
-**Subsequent refinements (Agent 9, 2026-12-01):** the [uniform linear deficit](even-rail-linear-deficit-agent9.md) improves the lower slope for all even r>=8 to r/4+2/7. The [full sparse-potential certificate](even-rail-exact-slopes-agent9.md) closes the interval at r/4+1/3 for r=8,10,12,14. Larger even r remain open.
+[Direct dart/cover checker](../sims/rail-slopes-certificate.py) independently constructs all vertex rotations, follows every dart, checks vertex coverage, Euler parity, and the quotient winding certificates. It passed 1579 construction checks for r=3..30, m=4..30, including lifted periods. The infinite proofs are the direction counting, explicit period lifts and bounded seam edits, not extrapolation. The even lower coefficient was strengthened first by [the analytic deficit proof](even-rail-linear-deficit-agent9.md), then by [full-state integer potentials](even-rail-exact-slopes-agent9.md) for r=8,10,12,14, and finally settled uniformly by the [310-state compressed-potential theorem](even-rail-universal-agent9.md) for all even r>=8. All leading slopes are exact with uniform O(r) errors; exact general finite-m formulas and the small-gcd growing-rail regime remain open. Independent reviews and comprehensive priority pending. No original-solution count increment.
