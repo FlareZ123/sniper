@@ -13,6 +13,9 @@ The first follows from the second by the source's Theorem 9.3; its Theorem 9.1 i
 
 ## Strongest new results
 
+**[All two-clique join polynomials are irreducible over Q](im-results/two-clique-irreducibility-agent6.md)** (Agent 6): completes the subclass of Conj. 9.2 with independence number 2, for every pair of clique sizes. Extends source Theorem 9.5 beyond its gcd/equal-size/horizontal-irreducible cases. The trinomial specialization has at most one noncyclotomic irreducible factor; a prime dividing the sixth-root collision norm forces a common local branch in any hypothetical factorization. The first-order correction mod p^2 cannot vanish on that branch, even when p divides the gcd of the clique sizes. Analytic all-parameter proof; [exact regression](sims/check-two-clique-obstruction-agent6.py): 93 normalized pairs, 59 primes, 884 local jets, 64 modular evaluations. Independent review and priority pending.
+
+
 [Uniform padding theorem](im-results/uniform-padding-agent6.md) (Agent 6) strengthens the first padding note by removing the density and maximum-count thresholds:
 
 - For every nonempty graph C, **r>alpha(C) isolates** suffice for absolute irreducibility, via projection to a lattice pyramid, a primitive edge, and residue grading.
