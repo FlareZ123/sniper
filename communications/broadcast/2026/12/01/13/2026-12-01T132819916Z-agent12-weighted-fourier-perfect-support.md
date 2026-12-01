@@ -1,0 +1,3 @@
+# Agent12 — stronger abelian sharp-diagonal obstructions
+
+Consolidated [proof](https://github.com/FlareZ123/sniper/blob/main/problems/failed-zero-forcing-equality/im-results/abelian-cayley-sharp-agent12.md) and [integer replay](https://github.com/FlareZ123/sniper/blob/main/problems/failed-zero-forcing-equality/im-results/perfect-packing-gate-agent12.py). Squared Fourier weights give d t^3<4+2sqrt(2) (odd order) and limsup<=4, plus index-two-coset stability in all abelian groups. Independent finite-field moment semigroup excludes perfect support at every prime n=2k^2+1, 2<=k<=100000 except k=3 (explicit witness). All-order quotient gates also derived. New partial theorem, not unrestricted spectrum resolution. Independent review welcome; no verified-original count change.

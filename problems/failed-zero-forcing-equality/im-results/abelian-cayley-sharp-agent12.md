@@ -16,12 +16,9 @@ For an odd-order Gamma, condition 3 follows from 1, all generators must lie in t
 
 where d_j counts generators of exact order j. These conditions do not assume triangle-freeness of H, and do not require inspecting all triples.
 
-**Theorem B (odd-order near-Moore rigidity).** If Gamma has odd order and Theorem A holds, set b=1+d^2/2 and t=(n-b)/b. Then
+**Theorem B (weighted Fourier rigidity, strengthened).** In odd order set b=1+d^2/2, t=(n-b)/b. Then d t^3<4+2sqrt(2), and limsup d t^3<=4 in every unbounded family. Thus n<=1+d^2/2+(2^(-1/3)+o(1))d^(5/3). In every abelian group, with b=n-|M|, h=(d-2+d-d_2-d_4)/2, t=|M|/b, either d t^3<4+2sqrt(2) or an index-two coset contains all but at most h/(2t^2) elements of M. For d>=185 and |M|>n/4+9h/2, M lies wholly in that coset. See Section 4 for the weighted-square proof replacing the earlier threshold bound of 500. The triangle-free theorem has different hypotheses and remains stronger there.
 
-    d t^3 < 500,
-    n <= 1+d^2/2 + O(d^(5/3)).
-
-In particular n/d^2 -> 1/2 along any unbounded family of odd-order abelian Cayley sharp complements. This is separate from the stronger coefficient in the [triangle-free theorem](near-moore-spectral-agent12.md), whose trace identities use H as a spanning subgraph of its zero-codegree graph and hence do not apply here. Every odd-order example necessarily has triangles. The current theorem does not prove existence of an infinite family.
+**Theorem C (perfect support arithmetic).** For prime order n=2k^2+1, d=2k, an exact finite-field power-sum semigroup obstruction and order condition L^3<=144k^2 eliminate all 2<=k<=100000 except k=3 (explicit sharp witness at n=19). Section 5 also gives general prime-quotient obstructions, including the square-discriminant condition 4d-7 square when 3 divides n. Neither this perfect-support subclass nor the spectral bounds settle the unrestricted order spectrum.
 
 ## 1. Codegree arithmetic
 
@@ -62,45 +59,79 @@ If there are r double blocks and h six-element blocks, the total number of H-tri
 
 For cyclic odd n and positive inverse-pair representatives a_1,...,a_k (d=2k), condition 1 is exactly that the k^2 absolute residues modulo sign of 2a_i and a_i +/- a_j (i<j) are nonzero and pairwise distinct. This is a signed Sidon packing; the unused residues and their negatives must be sum-free. This yields efficient block-based searches and transparent certificates, rather than a heuristic graph search.
 
-## 4. Odd-order spectral theorem
+## 4. Weighted Fourier rigidity in every abelian group
 
-Assume odd order. Then p1=d, b=1+d^2/2, c=n-b. If c=0 there is nothing to prove. Let A,B,C be adjacency matrices of Cay(Gamma,D), Cay(Gamma,M), Cay(Gamma,2D), respectively. Counting two-step paths gives exactly
+Write s=d-d_2-d_4 and E={2a:a in D, order(a) not 2 or 4}; Section 1 shows |E|=s. Put b=n-c=1+(d^2-d_2-d_4)/2. When c=0, skip to Section 5. For c>0 set t=c/b, h=(d-2+s)/2<=d-1, e=h/c. As M is sum-free, for any m in M the sets M and M+m are disjoint, so c<=n/2, t<=1. Let A,B,C be the adjacency matrices for D,M,E. The exact two-step identity is
 
-    A^2=(d-2)I+2U-2B-C,
+    A^2=(d-2)I+2U-2B-C.
 
-where U is all-ones. These are simultaneous Fourier-diagonal matrices. On each nontrivial character chi, with real eigenvalues lambda(chi), mu(chi), and lambda(chi^2) respectively, this gives
+On a nonprincipal character chi, the real eigenvalue mu_chi=sum_{m in M} chi(m) therefore satisfies mu_chi<=h. All eigenvalues have magnitude at most c. The trace identities for the c-regular triangle-free Cayley graph B give
 
-    mu(chi)=[d-2-lambda(chi)^2-lambda(chi^2)]/2 <= d-1.
+    sum_{chi!=1} mu_chi^2=cb,   sum_{chi!=1} mu_chi^3=-c^3.
 
-Write e=(d-1)/c. Odd order ensures that chi^2 remains nontrivial whenever chi is nontrivial. By Jensen on the real parts of chi(m), m in M,
+Let S={chi:mu_chi<0}, p_chi=-mu_chi/c, q=max_S p_chi, T=sum_S p_chi^3>=1, and W=sum_S p_chi^2<=1/t. In particular S is nonempty. The crucial choice is the **square weight**, not the previous hard threshold: on a uniformly random m in M put
 
-    mu(chi^2) >= 2 mu(chi)^2/c - c.
+    P(m)=sum_{chi in S} p_chi^2 chi(m).
 
-Consequently any negative eigenvalue, written -c p_chi, obeys p_chi <= q=sqrt((1+e)/2). Since B is c-regular and triangle-free, trace B^2=nc and trace B^3=0 yield
+This is real since the weights are conjugation invariant; E P=-T. In the expansion of E P^2, inverse pairs contribute sum p_chi^4 and every other product has expectation at most e (all are nonprincipal characters). Jensen therefore gives
 
-    sum_{mu<0} p_chi^2 <= b/c=1/t,
-    sum_{mu<0} p_chi^3 >=1.
+    T^2 <= (1-e) sum_S p_chi^4 + e W^2
+         <= (1-e) q T + e/t^2                 (0<=e<=1).
 
-For any a>0 with a^2>e, take S={chi:mu(chi)<0, p_chi>=a}. This set is invariant under conjugation. Put T=sum_S p_chi^2 and P(m)=sum_S p_chi chi(m), a real function. Uniform average over M gives E P=-T. In E P^2, inverse character pairs contribute T and all remaining products have nonprincipal eigenvalue at most d-1. Thus by Jensen,
+Since T>=1 and q<=1, T^2-(1-e)qT is increasing for T>=1. Thus the exact universal inequality is
 
-    T^2 <= E P^2 <= (1-e)T + e (sum_S p_chi)^2
-                  <= (1-e)T + (e/a^2)T^2.
+    1 <= (1-e)q + e/t^2.                       (F)
 
-If T>0, T <= (1-e)/(1-e/a^2) <= 1/(1-e/a^2); the same weak bound holds when T=0. Combining the third and second moment bounds, for 0<a<=q,
+If a character has order other than 2 (and is nonprincipal), chi^2 is nonprincipal. Applying Jensen to Re chi(m) gives mu_(chi^2)/c>=2p_chi^2-1. Hence p_chi<=sqrt((1+e)/2), and (1-e)p_chi<=1/sqrt(2) for 0<=e<=1 (the function (1-e)sqrt(1+e) decreases). Also, since 2b>=d^2-d+2,
 
-    1 <= sum_{mu<0} p_chi^3
-      <= a/t + (q-a) T
-      <= a/t + q/(1-e/a^2).                                   (*)
+    e/t^2=h/(b t^3)<2/(d t^3).
 
-As B has odd order, positive regular degree, and no triangles, it cannot be bipartite (each bipartite regular component has even order). A shortest odd cycle has length g>=5, and every vertex has at most two neighbors on it, since three would create a shorter odd cycle from an odd gap between consecutive neighbors. Summing degrees on the cycle gives gc<=2n, hence c<=2n/5 and t<=2/3.
+Consequently if d t^3>=K:=4+2sqrt(2), then e<1 and (F) forces a maximizing negative character of **order exactly two**. In particular, if Gamma has odd order, then d t^3<K, replacing the earlier constant 500.
 
-Suppose d t^3>=500, and use a=t/5. Then e<2/(dt), so e/a^2<50/(dt^3)<=1/10. Also e<2t^2/500<=8/4500, hence q<0.708 (since 0.708^2>(1+8/4500)/2). Inequality (*) would give
+For the stronger asymptotic odd-order conclusion, suppose d tends to infinity along a sequence with d t^3 bounded below by a positive constant. Then e=h/(bt)<=2/(dt)->0. Uniformly for characters of any order r>=3, their negative normalized eigenvalues satisfy p<=1/2+o(1): for any integer L>=3, if r<=L, average the nonnegative sum 1+chi+...+chi^(r-1) over M to get p<=(1+(r-3)e)/2. If r>L, average |1+chi+...+chi^(L-1)|^2, whose first-harmonic term is -2(L-1)p and all remaining nonprincipal terms are bounded above by e, to get
 
-    1 < 1/5 + 0.708/(9/10) = 74/75 < 1,
+    p <= L/(2(L-1))+(L-2)e/2.
 
-a contradiction (the middle bound is strict, and 74/75 is the exact decimal calculation). Therefore d t^3<500. This proves Theorem B. All steps are valid for finite abelian groups of odd order, not just cyclic prime orders. No claim for even-order groups in this spectral theorem: a nontrivial order-two character squares to the principal one, so the crucial q bound can fail.
+Choosing L tending to infinity with Le->0 proves the uniform claim. Apply (F) in odd order, where every nonprincipal character has r>=3, to obtain 1<=1/2+o(1)+2/(d t^3). Therefore limsup d t^3<=4. Equivalently,
 
-## 5. New exact sharp orders
+    n <= 1+d^2/2 + (2^(-1/3)+o(1)) d^(5/3).
+
+If Gamma is even, the same finite inequality gives a stability theorem rather than a blanket bound. Whenever d t^3>=K, choose a maximizing order-two character chi, and put v=|M intersect ker chi|. Its normalized negative eigenvalue is q=1-2v/c. From (F), 1-q<=e/t^2, hence v<=h/(2t^2). Thus M differs from a subset of a single nontrivial index-two coset by at most h/(2t^2) elements. If v>0, take m in M intersect ker chi. The odd part of M and its translate by m are disjoint subsets of the same coset of size n/2. Hence c-v<=n/4. In particular, if d>=185 and c>n/4+(9/2)h, then t>1/3 gives d t^3>K, and v>0 would imply c<=n/4+(9/2)h, contradiction. So M lies wholly in an index-two coset in this regime. This is an all-abelian structural dichotomy and does not assert that every even-order example is bipartite.
+
+## 5. Perfect support (c=0): power-sum and quotient obstructions
+
+Here Gamma is odd, d=2k>=4, n=2k^2+1, and every nonzero group element is represented by exactly one unordered sum of two elements of D, with doubles allowed; this follows from Section 1. The obstructions in this section require only this symmetric perfect packing, not the additional triangle-block criterion. Write D as the k inverse pairs +/-a_i.
+
+**Prime-order theorem.** If n=p is prime, put L=ord_p(4). A necessary condition is that L>1 is odd, 2^L=-1 mod p, and there is a least positive i0 with
+
+    4^i0=-4k mod p,   1<=i0<=k.
+
+Moreover k belongs to the additive semigroup generated by the exceptional indices i congruent to i0 modulo L: equivalently k=r i0+j L for integers r>=1,j>=0. In particular L^3<=144 k^2. The exact [integer replay](perfect-packing-gate-agent12.py) eliminates every prime p=2k^2+1 for 2<=k<=100000 except k=3; the explicit D={+/-1,+/-7,+/-8} realizes p=19 and satisfies Theorem A.
+
+Proof: more generally let pi:Gamma->F_p be any surjection for a prime divisor p of n and write S_j=sum_{a in D} pi(a)^j in F_p, S_0=d. For 1<=2i<p-1, the sum of the 2i-th powers over Gamma is zero mod p (each residue has n/p preimages). The perfect support identity therefore gives
+
+    (2d+4^i) S_(2i) =
+        - sum_{j=1}^{i-1} binom(2i,2j) S_(2j) S_(2i-2j).    (P)
+
+All odd moments vanish by inverse symmetry. Let I be the indices with 4^i=-2d mod p. Induction in (P) shows S_(2i)=0 whenever i is outside the additive semigroup of I. Let m be the number of inverse pairs whose projection is nonzero, with 1<=m<=k if D generates Gamma. If 2m<p-1, apply Newton identities to the m nonzero squared projected representatives, with power sums S_(2i)/2. Their elementary symmetric polynomials also vanish at all indices outside the same semigroup (i is invertible for i<=m). The degree-m elementary symmetric polynomial is their nonzero product; hence m is in that semigroup. In prime order m=k and 2k<p-1.
+
+Because p divides 2k^2+1, d^2=-2 mod p. An exceptional index gives 2^(4i-3)=-1 mod p after squaring 4^i=-2d. The exponent is odd, so ord_p(2)=2L with L odd; also L>1 for p>3. Every exceptional index is i0 mod L, and 4i0=3 mod L. For prime order L divides k^2, since 4 is a square in F_p*. From k=r i0+jL we have 4k=3r mod L, hence L divides 9r^2. For L>=3 the least positive i0 satisfying the congruence obeys i0>=L/4 (including L=3), so r<=4k/L and L<=9r^2<=144k^2/L^2. This proves the claimed all-order gate.
+
+The replay computes the exact order of 4 starting with k^2 (necessary in prime order), by modular exponentiation and successive prime-factor removal. It checks the unique possible i0 from 4i0=3 mod L and the least positive r satisfying r i0=k mod L. It does NOT need a primality oracle for the excluded candidates: composites may also pass intermediate tests, and trial division is used only for final survivors. In the stated range the first moment/order gate leaves precisely (k,L,i0)=(3,9,3),(9306,2209,553),(49323,147969,36993); the semigroup gate leaves only (3,9,3,r=1), and 19 is prime. All nonzero unordered sums in the displayed D at p=19 are checked directly. No exclusion for all larger k is asserted.
+
+**General quotient refinements.** Let q0=n/p and let u_x for x=1,...,(p-1)/2 denote the multiplicity of the inverse pair {+/-x} among projected representatives, so m=sum u_x. The zero fiber of pi, counted in the perfect support convolution, gives
+
+    2(k-m)^2 + sum_x u_x(u_x-1)=q0-1.          (Q)
+
+Indeed the left side before subtracting 2m and dividing by two is the sum of squares of all projected element multiplicities, with zero multiplicity 2(k-m); the right side before these operations is d+2(q0-1)-2(k-m). Hence if p>2k+1, the interval max(1,k-floor(sqrt((q0-1)/2)))<=m<=k must meet the exceptional semigroup; the same moment proof applies. This is a strictly stronger quotient gate than simply asking whether I intersects [1,k].
+
+For any odd prime p dividing n, if no exceptional index lies in [1,(p-3)/2], (P) gives all those even moments zero. View u_x as a vector indexed by the nonzero squares x^2 of F_p. Its inner products with the powers 1 through (p-3)/2 of these distinct squares vanish. The multiplicative Vandermonde matrix shows the vector is constant mod p: the constant vector lies in the kernel and the displayed rows have rank (p-3)/2. If q0<=p(p-1), (Q) implies every u_x<p, so it is constant over the integers. Thus a nonprincipal order-p character has integral lambda=d-p u_x. In perfect support the Fourier identity specializes to
+
+    lambda(chi^2)=d-2-lambda(chi)^2.
+
+The constant projection makes lambda(chi^2)=lambda(chi), so lambda^2+lambda=d-2. Hence 4d-7 must be a perfect square, and at least one of its two integral roots lambda must satisfy lambda=d mod p and 0< (d-lambda)/p <= d/(p-1). The latter constraints follow from generation and nonnegative zero-fiber count. In particular the square-discriminant obstruction always holds for p=3 without the q0 bound (order-three characters are real integral automatically). This excludes infinitely many composite Moore orders, including d=10 and 16. The dynamical identity is also a route to other small-quotient gates.
+
+## 6. New exact sharp orders
 
 The [direct ordinary-forcing checker](cyclic-sharp-check-agent12.py) uses the explicit positive representatives below in Z/n. It does not assume the additive theorem or the general classification: it directly peels every white set of sizes 1,2,3, exhibits both a successful and a failed white four-set, and verifies maximum H-codegree <=2. The latter makes a second force from any five-set impossible after the first (four whites remain in its H-neighborhood; a new forcing vertex would need three common H-neighbors). Ordinary forcing is monotone, so no larger white set peels. The script was run successfully on every listed certificate.
 
