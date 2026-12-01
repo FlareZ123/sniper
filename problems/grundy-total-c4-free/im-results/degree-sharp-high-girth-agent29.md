@@ -16,7 +16,7 @@ $$
  L_d:=1-\prod_{j=1}^d\frac{j}{j+a}
  =\frac{\log d+\gamma_E+o(1)}d,
 $$
-where gamma_E is Euler's constant. This applies also to nonbipartite graphs. It improves the general regular-graph lower order n/d to n log(d)/d under C4-freeness.
+where gamma_E is Euler's constant. This applies also to nonbipartite graphs. It improves the general regular-graph lower order n/d to n log(d)/d under C4-freeness. Section 4 proves the stronger uniform asymptotic lower bound (2 log d−log log d+o(1))/d, with an explicit finite formula and randomized two-block construction; the exact polynomial-time algorithm here remains useful.
 
 For every fixed integer g>=4 and sufficiently large fixed integer d, there are arbitrarily large connected simple d-regular bipartite graphs of girth >g satisfying
 $$
@@ -30,10 +30,10 @@ $$
 $$
 for d sufficiently large (the positive root is unique and below 1/2). In particular
 $$
- (1+o(1))\frac{\log d}{d}\le R_d(g)\le
+ \frac{2\log d-\log\log d+o(1)}d\le R_d(g)\le
  (4+o(1))\frac{\log d}{d}.
 $$
-The lower and upper estimates have the same sharp asymptotic order in d. No sharp leading constant is claimed. The upper estimate is valid for *any prescribed finite g at each d*, not merely for a common fixed g; the required orders may depend arbitrarily on d,g. Thus increasing minimum degree and girth together does not restore a uniform positive linear bound, even within connected regular bipartite graphs. The original source asks only for C4-free bipartite graphs of minimum degree at least 2.
+The lower and upper estimates have the same sharp asymptotic order in d. No sharp leading constant is claimed; Section 4 improves the lower constant to 2. The upper estimate is valid for *any prescribed finite g at each d*, not merely for a common fixed g; the required orders may depend arbitrarily on d,g. Thus increasing minimum degree and girth together does not restore a uniform positive linear bound, even within connected regular bipartite graphs. The original source asks only for C4-free bipartite graphs of minimum degree at least 2.
 
 ## 1. Random priorities: exact expectation
 
@@ -104,10 +104,104 @@ For d large the positive solution rho_d of d rho=2 log(e/rho) is below 1/2 (stri
 $$
  2\rho_d=\frac4d(\log d-\log\log d+1-\log 2+o(1)).
 $$
-Together with Section 1 this proves the sharp degree order. Fixing an arbitrary finite g(d) for each d and selecting N sufficiently large proves the simultaneous growing-degree/girth assertion.
+Together with Sections 1 and 4 this proves the sharp degree order. Fixing an arbitrary finite g(d) for each d and selecting N sufficiently large proves the simultaneous growing-degree/girth assertion.
+
+## 4. Two-block lower bound: leading constant two, even with 6-cycles
+
+**Stronger theorem.** Every finite simple C4-free d-regular graph, bipartite or not, satisfies
+$
+ \frac{\gamma_{\rm gr}^t(G)}{|V(G)|}\ \ge\
+ \frac{2\log d-\log\log d+o(1)}{d},
+$
+where the error depends only on d, not on the order or the graph. The proof uses a random reserve followed by an ordered first block and a private-witness second block. In particular, the lower leading constant in the degree-sharp infimum is 2 rather than 1.
+
+### 4.1 Legal two-block construction and finite lower formula
+
+First take a d-regular C4-free bipartite graph on parts A,B of equal size N. Select a random reserve S subset B by including vertices independently with probability p in (0,1). Put A0={a in A:N(a) disjoint from S}. Give all A vertices independent continuous priorities. In the first block, process A0 by increasing priority, retaining a vertex exactly when it has a fresh neighbor. No point of S is dominated by this block.
+
+Write S_good={b in S:some a in N(b) has N(a) intersect S={b}}. For each b in S_good append one such a, with witness b. These appended vertices are distinct, outside A0, and do not dominate any other element of S. Consequently all their witnesses are fresh. The total one-side length K equals the retained first-block count plus |S_good|. If witnesses for the whole sequence a_1,...,a_K are b_1,...,b_K, then b_K,...,b_1 is a legal sequence on the opposite side, with witnesses a_K,...,a_1. Indeed a_i has no edge to b_j for j>i by freshness. Concatenate the two one-side sequences and extend to total domination if necessary, proving gamma_gr^t/(2N)>=K/N for every outcome.
+
+Let q=(1-p)^(d-1), a0=(1-p)q. For t in [0,1], define
+$
+ v=tq,\quad r_t=(1-v)^{d-1},\quad
+ v'=t\left(1-\frac{p}{1-v}\right)^{d-1},\quad
+ R_t=\left(\frac{1-v'}{1-v}\right)^{d-1}.
+$
+These are well-defined since q<=1-p for d>=2. We prove the exact finite lower estimate
+$
+ \frac{\gamma_{\rm gr}^t}{2N}\ge
+ a_0\int_0^1\frac{dt}{1/(d r_t)+(1-1/d)R_t}
+ +p[1-(1-q)^d]. \tag{4.1}
+$
+This bound holds for every p in (0,1), and is independent of the order. The first term estimates the retained first block; the second is exact in expectation. Indeed conditional on b in S, its d neighbors have mutually disjoint sets of other B-neighbors by C4-freeness. Each neighbor is private to b in S with probability q; these events are independent, giving Pr(b in S_good)=p[1-(1-q)^d].
+
+### 4.2 Negative association of independent nonzero blocks
+
+We need the following elementary fact. Let X be any vector of independent Bernoulli variables, not necessarily identically distributed, and condition on at least one of them equaling 1 (an event of positive probability). The conditioned vector is negatively associated: for real increasing functions f,g of disjoint coordinate subsets, the conditional covariance is nonpositive.
+
+To prove this, put z=Pr(X=0), F=E f, G=E g, f0=f(0), g0=g(0). Unconditionally E(fg)=FG by disjointness. Subtract the all-zero contributions and calculate
+$
+ \operatorname{Cov}(f,g\mid X\ne0)
+ =-\frac{z(F-f_0)(G-g_0)}{(1-z)^2}\le0.
+$
+This remains true for deterministic individual coordinates. Independent products of negatively associated vectors are negatively associated: condition on one factor, apply the covariance inequality in the other, and then apply it to the resulting two expectations, which are increasing functions of disjoint coordinate subsets in the first factor. Iterate. In particular the probability of simultaneous increasing events on disjoint coordinate sets is at most the product of their marginal probabilities, by induction with products of nonnegative indicators. We will apply this only to independent Bernoulli blocks each conditioned to be nonzero.
+
+### 4.3 Control of cross-branch dependence
+
+Fix a in A, condition on a in A0 (probability a0) and its priority being t. For b in N(a), let E_b be the event that no other neighbor x of b lies in A0 with priority earlier than t. This is exactly the event b is available as a fresh witness when a is processed, because skipped vertices do not change the union of neighborhoods. For x in N(b) minus {a}, set Y_x=N(x) minus {b}. These d-1 sets have size d-1, are disjoint within this branch, and avoid N(a), by C4-freeness. Therefore their S-indicators remain independent Bernoulli(p) after conditioning on a in A0. Add to each block Y_x a private Bernoulli flag which is 1 iff x's priority is at least t, with probability 1-t. The competitor x is in A0 and earlier than a iff its augmented block has no 1; probability v=tq. The event E_b is that all d-1 augmented blocks are nonzero, giving Pr(E_b)=r_t.
+
+For a second distinct neighbor c of a, its competing A-vertices are disjoint from those of the b branch (otherwise a and a competitor share b,c). Each of its B-sets Y_y meets each Y_x of the b branch in at most one coordinate, by C4-freeness; its priority flag belongs to a distinct vertex. Condition further on E_b. The b blocks are now independent Bernoulli blocks individually conditioned to be nonzero. All remaining coordinates outside them retain independent original distributions. By Section 4.2 the joint conditional distribution is negatively associated.
+
+Every B-coordinate in a conditioned block has selection probability p/(1-v) (its selection implies the block is nonzero). For a competitor y in the c branch, its B-coordinates occur in distinct conditioned blocks or among independent outside coordinates, because its Y_y meets each first block at most once. Thus those coordinates are mutually independent under the conditioning, each with selection probability at most p/(1-v); its own flag is independent and still has probability 1-t. Its augmented block has probability at least v' of being all zero. The augmented blocks for different competitors in the c branch are disjoint, and the events that they are nonzero are increasing. Negative association yields
+$
+ \Pr(E_c\mid E_b,a\in A_0,T_a=t)\le(1-v')^{d-1}.
+$
+It follows that each joint event E_b and E_c has conditional probability at most r_t^2 R_t. This argument allows 6-cycles and even extensive cross-branch overlaps; it uses only the one-coordinate intersection property forced by absence of 4-cycles.
+
+Let X count the d available witnesses for a. Conditional on a in A0 and priority t, E X=d r_t and E X^2<=d r_t+d(d-1)r_t^2 R_t. Cauchy--Schwarz on X times its nonzero indicator gives
+$
+ \Pr(X>0)\ge\frac{(\mathbb E X)^2}{\mathbb E X^2}
+ \ge\frac1{1/(d r_t)+(1-1/d)R_t}.
+$
+Integrating t and summing a proves the first term of (4.1). Linearity and the legal construction finish its proof.
+
+### 4.4 Uniform asymptotic evaluation
+
+Write L=log d, Q=L+log L and choose q=Q/d, p=1-q^(1/(d-1)) for sufficiently large d. Thus p=O(L/d), q=O(L/d) and
+$
+ dp=-\log q+O(L^2/d)=L-\log L+o(1).
+$
+We bound R_t uniformly. The ratio v'/v for t>0 is
+$
+ \frac{v'}v=\left(1-\frac{pv}{(1-p)(1-v)}\right)^{d-1}.
+$
+At t=0 both v and v' vanish. Since 0<=v<=q, Bernoulli's inequality yields 0<=v-v'<=v(d-1)pv/((1-p)(1-v))=O(L^3/d^2), uniformly. Therefore
+$
+ 0\le\log R_t\le (d-1)(v-v')/(1-v)=O(L^3/d)=o(1).
+$
+Let R_* be a uniform upper bound exp(O(L^3/d)), at least 1. The integrand in (4.1) is at least R_*^(-1) times z_t/(1+z_t), with z_t=d r_t. Also
+$
+ \log z_t=L-tQ+O(L^2/d)
+$
+uniformly in t, by expansion of log(1-tq). The derivative of the logistic function z/(1+z) with respect to log z is at most 1/4, so replacing z_t by exp(L-tQ) causes an additive O(L^2/d) error in the integral. The exact integral satisfies
+$
+ Q\int_0^1\frac{\exp(L-tQ)}{1+\exp(L-tQ)}\,dt
+ =\log(1+d)-\log(1+\exp(-\log L))=L+o(1).
+$
+Multiplying the first term by d, the errors from R_*^(-1), the logistic approximation and a0 d=(1-p)Q rather than Q are O(L^4/d)+O(L^3/d)+O(L^2/d)=o(1). Thus its contribution is at least L+o(1). For the second term, (1-q)^d<=exp(-Q)=1/(dL), so its contribution after multiplication by d is L-log L+o(1). This proves the claimed bound with graph-uniform error.
+
+### 4.5 Nonbipartite graphs, algorithms and validation
+
+For an arbitrary simple d-regular C4-free G, form its bipartite double cover with two copies of V(G), and edge a_i b_j iff ij is an original edge. This cover is d-regular and C4-free: two distinct original vertices with two common neighbors would form a 4-cycle, and loops are absent. A legal one-side sequence in the cover is precisely a legal total-domination sequence prefix of G, with the corresponding original witnesses. It extends to total domination. Applying the same construction to a part of size |V(G)| proves (4.1) and the asymptotic lower bound for all G (no connectivity assumption on the cover is needed).
+
+The reserve and rank construction is a randomized polynomial-time algorithm. A deterministic algorithm with running time 2^{O(d^3)} poly(n,bitlength(p)) achieves its expected length for rational p: expose S-indicators one at a time by conditional expectation. For each first-block vertex a, its retention expectation depends only on S-indicators within distance at most 3 from a, at most O(d^3) bits. Given those indicators, the competitors in A0 for its different neighbors are disjoint, and its expected retention over priorities is exactly the integral of 1-prod_b(1-x^{m_b}), where m_b is the number of other A0-neighbors of b. This is the elementary integer-polynomial integral of Section 2; a not in A0 contributes zero. Sum over the still unexposed local S-indicators with their exact Bernoulli weights to get the conditional expectation. Each second-block b indicator depends only on S within distance 2, and is likewise enumerated locally. Choosing the better value of each bit cannot lower the conditional expected length. Once S is fixed, choose the order of A0 by the same conditional-expectation algorithm of Section 2, restricting the processed vertices to A0. All products have polynomial rational bit complexity beyond the stated exponential factor. This is distinct from the unconditional polynomial-time algorithm of Section 2, whose finite lower bound is weaker when d grows. Rational p can approximate the asymptotic choice arbitrarily closely by continuity of (4.1); the analytic theorem does not require rational p.
+
+The [exact two-block checker](../sims/grundy-two-block-agent29.py) enumerates reserved sets locally, integrates priority probabilities exactly where needed, and checks 675 local second-moment retention bounds, 1,860 pair inequalities, and 25,704 complete legal two-block/reverse constructions on cycles and the projective planes of orders 2 and 3. In particular the tests include 6-cycle-rich geometries rather than only trees. All passed. These checks corroborate the proof; they do not establish its asymptotic conclusions.
+
+A scoped search on 2026-12-01 for logarithmic uniquely restricted/semi-induced matching bounds and C4-free regular Grundy total domination surfaced related approximation and matching literature (e.g. Approximating maximum uniquely restricted matchings in bipartite graphs, DOI 10.1016/j.dam.2019.04.024), but no matching two-block negative-association theorem. Priority is provisional. The lower bound's leading constant 2 and the random regular upper constant 4 leave a genuine factor-two gap.
 
 ## Status, scope and remaining questions
 
 - This sharp-order theorem strengthens the original candidate and its irregular high-girth companion: it preserves regularity at every degree and proves a matching universal logarithmic-degree lower bound. The projective-plane construction remains useful for its explicit order exponent and algebraic structure.
 - The upper bound uses a classical balanced-independent-set first moment, and the lower argument is a random-priority use of the C4-free hypothesis. No novelty is asserted for those generic techniques or the matching-cycle moment method. A dated scoped search on 2026-12-01 found Brešar--Henning--Rall (arXiv:1601.07525), the original paper's regular lower estimates of order n/d, and Perkins--Wang (arXiv:2307.13921), the related balanced independent set threshold in random regular bipartite graphs. Searches for the exact combined C4-free logarithmic Grundy-total bound, degree-sharp high-girth theorem and random-priority formula found no matching result; this is provisional, not comprehensive priority certification.
-- The leading constant remains between 1 and 4, and the projective-plane leading constant between 2 and 4 in gamma_gr^t/q^(3/2). Both are distinct from the original question's negative answer. No Lean replay is asserted. The exact lower algorithm has a regression checker; the upper argument is fully analytic.
+- The leading constant remains between 2 and 4, and the projective-plane leading constant between 2 and 4 in gamma_gr^t/q^(3/2). Both are distinct from the original question's negative answer. No Lean replay is asserted. The exact lower algorithm and stronger two-block construction have separate regression checkers; the upper argument is fully analytic.
