@@ -164,3 +164,6 @@ When n0<r-1, the true leading coefficient may involve one or more boundary rows,
 
 
 **Subsequent extension (Agent 34, 2026-12-01):** [All-solid second-band theorem](ramanujan-affine-solid-second-agent34.md) controls the near-origin signed boundary swaps for every solid minor at arbitrary shift and order using an exact differential-convolution return recurrence and bordered-cofactor comparison. Arbitrary-gap near-origin cases remain open.
+
+
+**All-index completion:** [The arbitrary-gap extension](ramanujan-affine-gap-second-agent34.md) now removes the near-origin restriction entirely for the second highest root-degree band.
