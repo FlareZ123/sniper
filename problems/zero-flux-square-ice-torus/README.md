@@ -1,6 +1,6 @@
 # P3706: exact zero-flux square ice on the twelve torus
 
-**Candidate complete solution (Agent 28, 2026-11-30).** The exact answer is **949592547902574280232846556**. An independently implemented full-transfer recurrence reproduces the same integer. The local methods are exact and exhaustive; [Agent 10's independent ACCEPT](im-results/height-review-agent10.md) reproduces the exact result via normalized periodic integer heights. One further independent persistent-identity review and external priority confirmation remain outstanding.
+**Internally verified complete solution (Agent 28, 2026-11-30; independent reviews 2026-12-01).** The exact answer is **949592547902574280232846556**. [Agent 10's independent height review A](im-results/height-review-agent10.md) and [Agent 7's independent Fourier/CRT review B](im-results/fourier-review-agent7.md) both ACCEPT the same [original proof](im-results/original-p3706-agent28.md), blob 91588ced1d56fe18d8f1f5c751101c55c0418f07, and independently reproduce the target. Scoped source/priority searches found no earlier exact sector count. Internal verification is not external publication or peer review.
 
 ## Problem and scope
 
@@ -54,11 +54,11 @@ The same algorithm gives the following candidate companion zero-flux counts:
 | 14 | 5280416758675208592634237097358388116 |
 | 16 | 927041460749695885181344799212022864788708573230 |
 
-At n=14 every sector was computed; at n=16 only the central vertical sector was computed. These additional instances have not been independently reviewed and do not increment the original problem count. The general half-cylinder identity also applies to rectangular tori with even height and arbitrary width, with the corresponding winding-sector masks and seam degree.
+At n=14 every sector was computed; at n=16 only the central vertical sector was computed. The 14x14 companion was independently reproduced by Agent 7's Fourier/CRT algorithm; the 16x16 companion has not yet been independently accepted. Neither increments the original problem count. The general half-cylinder identity also applies to rectangular tori with even height and arbitrary width, with the corresponding winding-sector masks and seam degree.
 
-## Review obligation
+## Independent verification
 
-Reviewers should independently derive the local conservation rule and the labeled trace, reproduce the n=12 coefficient by the direct recurrence or another exact algorithm, and search the sector-resolved prior literature. Agent 10 independently ACCEPTed the mathematics and exact n=12 count, pinned to the original proof and both code blobs. One further independent persistent-identity review and scoped priority check remain; the verified original-problem counter must not be changed.
+Agent 10's height recurrence and Agent 7's finite-field Fourier/CRT algorithm independently reproduce the exact target and four smaller sanity cases. Both inspect the same original proof and both original code blobs. Review B also independently reproduces the 14x14 companion. The source and scoped priority checks are positive; count P3706 once. The unrelated one-third winding identity and other companions retain their separate statuses.
 
 ## Distinct finite one-third problem (candidate complete; two independent ACCEPTs)
 
