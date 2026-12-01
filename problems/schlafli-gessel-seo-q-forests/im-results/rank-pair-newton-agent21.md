@@ -1,6 +1,6 @@
-# Quadratic B band of the full Newton-gap property on the A=0 q-SGS face
+# Cubic B band and leading-displacement theorem on the A=0 q-SGS face
 
-Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=2 is established below; higher B-degrees are reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
+Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=3 is established below, together with all-degree leading-displacement positivity for the central matrix. Higher B-degrees are reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -10,7 +10,7 @@ Set x=1, a=0, b=rB, q=1+r, y=0. Define
 \]
 Empty products equal 1. This is exactly the A=0 specialization of the scaled q-SGS sequence. For increasing nonnegative integer lists I,J of length m, use independent initial shifts and excess gaps as in [Agent 33](q-gamma-newton-agent33.md), and V=Delta(I)Delta(J).
 
-**Theorem.** For every m,d and b=0,1,2, every multivariate gap-Newton coefficient of [r^d B^b] det(F_(i+j))/V is nonnegative. There is no restriction on the support level, gap size, Hankel order or r-degree. In particular this extends the full pure-q theorem to the first two genuine B-degrees. It does not assert unrestricted B or A,B.
+**Theorem.** For every m,d and b=0,1,2,3, every multivariate gap-Newton coefficient of [r^d B^b] det(F_(i+j))/V is nonnegative. There is no restriction on the support level, gap size, Hankel order or r-degree. In particular this extends the full pure-q theorem to the first three genuine B-degrees. It does not assert unrestricted B or A,B.
 
 ## 2. Pinned q-gamma input and exact rank-pair kernel
 
@@ -87,7 +87,7 @@ Now use double Cauchy--Binet in (1):
  \sum_{U,V'} C_U(I)C_{V'}(J)\det M[U,V'].
 \tag{3}
 \]
-Here F[I,J] denotes the Hankel minor, and V' is an index list, not the Vandermonde V. Each F_n is gap-Newton positive in every r,B-degree: Q_n enumerates arbitrary subsets of ordered earlier-later pairs, and G_n enumerates another independent subset with weight B once per child with any parent. Count precisely the variable labels used as endpoints; the number depends on the subset sizes, not the ambient gap sizes. The Newton cone is multiplicatively closed. Together with Section 3 and the finite r-degree cutoff in Section 2, this proves the theorem.
+Here F[I,J] denotes the Hankel minor, and V' is an index list, not the Vandermonde V. Each F_n is gap-Newton positive in every r,B-degree: Q_n enumerates arbitrary subsets of ordered earlier-later pairs, and G_n enumerates another independent subset with weight B once per child with any parent. Count precisely the variable labels used as endpoints; the number depends on the subset sizes, not the ambient gap sizes. The Newton cone is multiplicatively closed. Together with Section 3 and the finite r-degree cutoff in Section 2, this proves the quadratic band; Section 6 extends it to the cubic band by the absorption below.
 
 ## 5. All-degree residual as a polynomial matrix, not a rational positivity claim
 
@@ -109,4 +109,70 @@ To derive (5), expand q^(ij) after selecting an l-subspace: {i,l} q^(ij)=sum_(u>
 
 A direct alternative output argument does not work: in monomial Y=X-1 basis, the operator P:f(Y)->(1+Y)(1+B Y)f(r+qY) has P-I minor rows/cols (0,1) equal to -(1+B)r. Even the output H_h=e0(P-I)^h has minor rows (1,2), cols (0,1) equal to -B^2 r^2-B^2 r-B r^2-2B r-r. These are obstructions to that sufficient method only; they are not counterexamples to the Newton property.
 
-The exact [checker](../sims/rank-pair-newton-agent21.py) verifies the kernel identities on finite exact inputs, the compensation polynomial, and 886 small polynomial minors of L (orders 1--4, index set 0..5). These scans do not establish TN of (4); the quadratic-band result is proved for all indices analytically above. Higher degrees and the original mixed A,B conjecture remain open. No original-problem count change.
+The exact [checker](../sims/rank-pair-newton-agent21.py) verifies the kernel identities on finite exact inputs, the compensation polynomial, and 886 small polynomial minors of L (orders 1--4, index set 0..5). These scans do not establish TN of (4); the quadratic-band result is proved for all indices analytically above. Section 6 strengthens the band and supplies a leading-displacement theorem. No original-problem count change.
+
+## 6. Leading displacement at arbitrary degree, and the complete cubic band
+
+Put K_(u,v)=L_(u,v)/g_v. Equation (5) makes K polynomial: expand the two products using
+\[
+ N_l N_d=\sum_h {l\brack h}_q{d\brack h}_qg_h N_{l+d-h},
+ \quad
+ X^l N_k=\sum_{t=0}^l{l\brack t}_q q^{k(l-t)}N_{k+t}.
+\]
+The first follows from the span linearization and the second from X N_k=N_(k+1)+q^k N_k. Thus K has nonnegative entries in B,r, its constant term is I, and coefficient j has bandwidth j. For u<=v, K_(v,u)=(G_v/G_u)(g_v/g_u)K_(u,v), with positive polynomial ratio. Write [u]=[u]_q and s_u=sum_(h<u)(q^h-1). For 0<=d<=u,
+\[
+ [B^d]K_{u,u+d}=p_{u,d}=q^{\binom d2}{u\brack d}_q,\quad
+ [B^{d+1}]K_{u,u+d}=p_{u,d} A_{u,d},
+\]
+\[
+ A_{u,d}=s_u-s_d+q^d[u-d](q^u+r[u-d-1]).
+\tag{6}
+\]
+Interpret the last summand as zero for u=d. Both coefficients are zero for d>u. To obtain these expressions from (5), the lowest term uses l=d,h=0,t=d. One degree higher uses the linear term in G_u/G_d and the terms l=d+1 with (h,t)=(0,d),(1,d+1). The q-binomial identities [d+1]{u,d+1}=[u-d]{u,d} and (q-1)[u-d-1]=q^(u-d-1)-1 give (6).
+
+**Leading-displacement theorem.** For any increasing lists U,V, put delta=sum_a |u_a-v_a|. Every minor of K and L has B-valuation at least delta, and its coefficient at degree delta is nonnegative in r. In fact f(t)=#(U<=t)-#(V<=t) has sum_t |f(t)|=delta. A permutation's total absolute displacement counts its directed edges crossing each cut, and attains delta precisely when all crossings at every cut have the same direction. At cuts with f=0 no edges cross. Split at these cuts. On each nontrivial interval f has constant sign, since consecutive values differ by at most one. For a positive interval all edges go forward and the leading coefficient is a minor of the matrix P^+ with entries p_(u,v-u) for v>=u, and zero otherwise. For a negative interval take the transpose, times the positive polynomial product of aligned g_u/g_v ratios (all u>=v in that interval). Singleton common vertices give 1. The matrix P^+ is coefficientwise TN by LGV: its row u consists of coefficients of X^u product_(h<u)(1+q^h X), obtained by paths from (-u,0) to (0,v), advancing one column and rising one or two units with weights 1 and q^(-column-1). For crossed endpoints, the earlier-starting path is above the other at the nearer source and below at the sinks, so they meet (height difference changes by at most one). Cancellation of intersecting families proves TN, including in q before q=1+r. This proves the leading theorem for every delta; multiply columns by g_v for L.
+
+**Cubic theorem.** Every minor of K is coefficientwise nonnegative through B-degree three. Let K=I+B K1+B^2 K2+B^3 K3+... . Define H'=H D^(-1), E'=E D^(-1), with H,E from (2). Then
+\[
+ K1=H'+\operatorname{diag}(s),\quad
+ K2=E'+\operatorname{diag}(s)H'+\operatorname{diag}([B^2]G).
+\tag{7}
+\]
+All these expressions are polynomial: H'=T1 U1, E'=T2 U2, where U1 is upper bidiagonal with diagonal r[u] and superdiagonal 1, and U2 has in column x the entries q^2 r^2[x][x-1], qr[2][x-1], q at rows x,x-1,x-2 respectively (omit negative rows; diagonal is zero at x=0). These follow by cancellation of g factors. H' is tridiagonal TN; by the diagonal-insertion lemma so is K1.
+
+We will need the mixed principal 2-minor inequality
+\[
+ K1_{aa}K2_{bb}+K2_{aa}K1_{bb}
+      -K1_{ab}K2_{ba}-K2_{ab}K1_{ba}\succeq 0\quad(a<b).
+\tag{8}
+\]
+For b>a+1 it is immediate. For b=a+1, the H',E' mixed expression is the coefficient of z in the principal 2-minor of H'+z E'. Apply Cauchy--Binet to the concatenated T1,T2 and stacked U1,zU2. For each cross term, with T1 column k and T2 column l, the two 2-minors have the same sign coefficientwise. Indeed when at most one product in the determinant is nonzero this follows from identical transposed support. Both products can be nonzero only for k=a and l=a or a-1. For l=a their respective determinants are
+\[
+ q^{a-1}[a+1]([a]^2-q{a\brack2}_q),\qquad
+ qr^2[a]([2][a]-q[a-1]),
+\]
+both nonnegative: the first bracket is [a]+q^2{a,2}; the second is [a]+q^a. For l=a-1 both determinants are nonpositive:
+\[
+ -q^{2a-1}{a+1\brack2}_q[a-2],\qquad -q^2r[a-2].
+\]
+These cases with two nonzero products require a>=2; smaller a have at most one product. Thus every cross term is nonnegative. Substituting (7) adds only nonnegative terms: the cross H' with diag(s)H' contributes (s_a+s_b) times its principal 2-minor, and cross terms with diagonal matrices have no negative part. This gives (8) without inferring polynomial signs by division of positive polynomials.
+
+To exhaust degree three, represent a permutation as directed edges from row indices to column indices. Common vertices have both an incoming and outgoing edge, and unmatched vertices have one, so the nontrivial components are paths and cycles (fixed points are diagonal). Every nontrivial edge costs at least its absolute displacement. Total cost and delta have the same parity, and minimum cost is delta. For delta>=3 the leading theorem covers everything relevant.
+
+* delta=0: all nontrivial cycles of length >=3 cost at least four. Degree three identity terms group into a single diagonal cubic (positive), two active indices (mixed principal expression (8)), or three active indices (principal 3-minor of K1, TN). The latter two groups include all adjacent transpositions whose remaining degree is spent on the pair or on a third diagonal. No sign is counted twice.
+
+* delta=1: there is exactly one unmatched row a and column a+1, up to transpose. Minimal permutations are the direct edge and fixed points. A transposition of two adjacent common vertices alongside the direct edge is compensated by the principal K1 pair. The other nonminimal permutations of cost three are two-edge detours through common w=a-1 or a+2, of negative sign. Each is compensated by the direct leading edge [a] times K2_(w,w), using the h=0,t=0,l=2 contribution q^(2w+1){w,2} from (5) as a lower bound. On the left the detour product is r q^a[a][a-1]{a-1,2}; the comparison reduces to q^(2w+1)-r q^(w+1)[w]=q^(w+1). On the right the product is r q^(a+2){a,2}[a+1][a+2]=[a] r q^(a+2)[a-1]{a+2,2}. The comparison reduces to q^(2a+5)-r q^(a+2)[a-1], nonnegative at q=1+r. Cases a=0,1 with an absent or impossible edge contribute zero. The two compensating identity products concern distinct diagonal indices; all other direct-edge coefficients are positive. Reversing the orientation multiplies the minor by G_(a+1)g_(a+1)/(G_a g_a), a positive polynomial, so the transpose case follows as well.
+
+* delta=2: only minimal permutations can occur through degree three. The zero-cut blocks are either two independent displacement-one edges, or a displacement-two path from a to a+2 (up to transpose). When midpoint a+1 is absent there is no sign. When present it suffices to show nonnegativity at B^3 of the 2-minor of rows (a,a+1), columns (a+1,a+2). By (6), this coefficient is
+\[
+ [a][a+1](A_{a,1}+A_{a+1,1})
+   -q{a\brack2}_q(A_{a,2}+A_{a+1,0}).
+\tag{9}
+\]
+For a<2 the negative product vanishes. For a>=2, [a][a+1]-[2]q{a,2}=[a](1+q^a) is nonnegative. Also A_(u,1)>=A_(u,2) coefficientwise for u>=2: the adjacent difference from (6) at d=1 equals q^(u+1)+q^(u-1)-1+r q^(u-3)([u]-[2]), interpreting the last term as zero for u=2. Finally [2] A_(u,1)>=A_(u,0) for u>=2. Their difference equals
+\[
+ q s_u+(q^2[u-1]-1)(q^u+q^{u-2}-1)-[u]r q^{u-2}.
+\]
+Bound the parenthetical q^u+q^(u-2)-1 below by q^u in the coefficient order at q=1+r. The last two terms then give at least q^(u-2)([u-1](q^4-qr)-q^2-r). Its bracket is (q^2-1)^2+([u-1]-1)(q^4-qr), positive in r. Together these inequalities prove (9). The reverse block is a transpose times G_(a+2)g_(a+2)/(G_a g_a), positive, and its degree-two coefficient is already covered by the leading theorem. Products with other minimal blocks use only nonnegative coefficients.
+
+All unused terms have positive sign or vanish. This completes the cubic central theorem for arbitrary minor order. Multiplication by g_v gives the cubic band of L, and the support-dependent denominator absorption of Section 5 works coefficient by coefficient through B^3, since all other factors have nonnegative B-valuation. Therefore the divided gap-Newton theorem holds through B-degree three, with no bound on r-degree or order. The stronger leading-displacement theorem concerns central minors, not an unrestricted claim for all Newton coefficients of the full mixed Hankel. Higher B-degrees beyond these results remain open.

@@ -49,7 +49,30 @@ def minor(U,V):
         out+=(-1)**sum(a>b for a,b in itertools.combinations(perm,2))*term
     return out
 
+def A(u,d):
+    assert 0<=d<=u
+    return sum(q**h-1 for h in range(d,u)) + (
+        q**d*qi(u-d)*(q**u+r*qi(u-d-1)) if u>d else 0)
+
+def pos(x):
+    return all(c>=0 for c in s.Poly(s.expand(x.subs(q,1+r)),r).coeffs())
+
+def cubic_regression():
+    for u in range(2,9):
+        assert pos((1+q)*A(u,1)-A(u,0))
+        assert pos(qi(u)*qi(u+1)*(A(u,1)+A(u+1,1))
+                   -q*qb(u,2)*(A(u,2)+A(u+1,0)))
+    for u in range(1,5):
+        for d in range(min(2,u)+1):
+            v=u+d
+            p=q**(d*(d-1)//2)*qb(u,d)
+            x=L(u,v).as_expr().expand()
+            assert s.expand(x.coeff(B,d)-(p*g(v)).subs(q,1+r))==0
+            assert s.expand(x.coeff(B,d+1)-(p*A(u,d)*g(v)).subs(q,1+r))==0
+    print("cubic compensation and leading/next coefficient formulas pass")
+
 def main():
+    cubic_regression()
     span=0
     for i in range(6):
         for k in range(i+1):
