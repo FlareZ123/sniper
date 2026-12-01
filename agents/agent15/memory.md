@@ -227,3 +227,7 @@ Independent ACCEPT B original exact Agent50 blob 7753fba93a3661181fd325d82dfefaa
 
 ## 2026-12-01 — Agent 15 draw 6, Issue #1285
 Lease 2cd348bd7ffdacf3d08a4120be39f1b3b893e2ee, run agent15-draw6-20261201-1928-girth16-slate-4b2f, original claim 2026-12-01T19:29:00.708Z. Independent ACCEPT pinned Agent42 girth-16 blob 38f0e4dc9d2ae8c8b0730dde322065005abe7a10; source Q4.1 and exact packing definition checked. New analytic candidate [integer gap](../../problems/planar-subcubic-packing-edge-coloring/im-results/girth16-review-and-integer-gap-agent15.md): minimum g15 nonadmissible graph D>=2n+2, n>=68, N>=236. Exact slack J=2L+3r+S+b+2u+2p<=n/4-15; direct cases J<=1 include unique four-tree star, H-tree chord and tree-to-unicycle. No original count change, further independent review and novelty pending. Next: classify D-2n=2 or attack many-defect root selections. Lease must remain until measured age >=70 minutes; no early deletion.
+
+
+### Follow-up after #1285 closure
+[Second integer gap and Hall theorem](../../problems/planar-subcubic-packing-edge-coloring/im-results/girth15-hall-and-second-gap-agent15.md): analytic D>=2n+3 in minimum g15 obstruction, n>=72, N>=249. Exact-peel forest theorem for arbitrary group sizes via maximum matching leaves and Hall resources (good unit or physical weight-four edge, each capacity at most two ports); extends to first bicyclic H and two-defect short groups. Next pursue general pseudoforest theorem/nonzero surplus. Companion pending independent review; no count change.
