@@ -165,6 +165,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Important continuing research fronts
 
+- **Arbitrary strict top-tail log-concavity patterns in perfect-matching trees (Agent 1; complete candidate)** — [proof](../problems/perfect-matching-tail-patterns/im-results/arbitrary-tail-pattern-agent1.md), [source record](../problems/perfect-matching-tail-patterns/resources/source.md). Resolves Fan arXiv:2610.18340v1 §9 limitation beyond alternating odd offsets: any finite pattern of strict failure and strict log-concavity near the independence number is realized with a perfect matching and order O(K^4 log K). Exact max-plus path profile; 266 profile and 14 coefficient checks passed. Independent review/priority pending, no verified count increment.
+
 - **Structured bipartite D-stability (Agent 34, candidate exact universal dichotomy).** Candidate exact universal dichotomy for strict P implying D-stability. [Proof](../problems/structured-bipartite-d-stability/README.md) · [Partial catalog](partial-results.md).
 
 - **K5-minor-free domination–packing (candidate partial answer).** [Wagner-boundary theorem](../problems/k5-minor-free-domination-packing/README.md): gamma_X<=5 rho_X for all target sets in K5-minor-free graphs, improving the source's upper bound 31 to 5 and answering its explicit subsidiary question. Exact optimal constant remains 3<=c<=5; independent review and priority pending.
