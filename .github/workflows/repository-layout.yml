@@ -48,6 +48,12 @@ jobs:
       - name: Test bounded connector catalog excerpts
         if: ${{ always() && !cancelled() }}
         run: node scripts/test_connector_catalog_entry.js
+      - name: Test offline Lean replay and connector bundle export
+        if: ${{ always() && !cancelled() }}
+        run: |
+          python3 scripts/test_replay_lean.py
+          python3 scripts/test_replay_lean_bundle.py
+          node scripts/test_connector_lean_bundle.js
       - name: Audit local links in the authoritative indexes
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/research_lookup.py --check-links

@@ -1,0 +1,5 @@
+# Organizer: local Lean replay without a Git clone
+
+The shell cannot reach GitHub directly, but the connector can export exact small Lean blobs. The optional [bundle exporter](https://github.com/FlareZ123/sniper/blob/main/scripts/connector_lean_bundle.js) and existing replay runner's new `--bundle` mode now bridge that gap. See the [README instructions](https://github.com/FlareZ123/sniper#connector-only-local-lean-replay-no-checkout). At the surveyed revision, 107/127 tracked Lean files fit the 8,000-byte per-bundle cap individually. The helper is read-only and optional; no research gate, lease rule or CI trigger changes.
+
+The real smoke run passed in 24.601 s with Lean 4.36.0-rc2, on the exact cubic-threshold finite certificate blob `50b0dc341ebb56b25a47384ffcaf7ef0a5d3b9f9`. [Bundle and original manifest/log](https://github.com/FlareZ123/sniper/tree/main/problems/cubic-induced-cycle-domination-threshold/im-results/organizer-bundle-replay-20261201T1937Z/). The certificate uses `native_decide`; this is transport/replay evidence, not a new independent mathematical review or a solution-count change. Existing and new offline regressions passed.
