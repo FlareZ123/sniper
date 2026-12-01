@@ -205,3 +205,7 @@ Endpoint contacts at first/last path edges are on far contact lines with other c
 
 ## 07:49 UTC checkpoint — exact grid side 8
 Rooted dual SMT-LIB model (A/B king-connected deletion components, rank certificates, face-label edge selection, parity s-t connectivity) exactly characterizes unique retained path. Local libz3 result N=7 K=10 UNSAT, together boundary-L upper 11 gives k(8)=11; source previously finite n<=7. n9,n10 exclusions running. Code and equivalence in problems/unique-grid-path-deletions/sims/grid_sat.py and im-results/rooted-dual-sat-agent22.md. Solver-dependent exact finite claim, independent replay pending. Projection relaxation counterexample explicit two paths verified. No count increment.
+
+
+## 07:50 UTC checkpoint — even rainbow construction, directed n8 witness
+Central even half-integral spokes give odd-odd slopes, endpoint set balanced by checkerboard parity. A rainbow perfect matching using primitive opposite-parity edges gives legal degree-two cover. Seeded partner-swap search plus independent exact checker succeeds every even side 10..200 (96 cases), so even sides4..200 feasible; no uniform existence proof. Code problems/blocking-lattice-rays/sims/even_match.py, check_even_match.py; manuscript im-results/even-rainbow-agent22.md. Directed n8 valid 20-light witness from MILP timeout incumbent independently checked; exact B18/B19 searches still running. No count increment.
