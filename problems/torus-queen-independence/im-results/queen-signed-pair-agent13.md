@@ -52,7 +52,7 @@ Number the points (x,y,z) by 25*x+5*y+z with x,y,z in {0,1,2,3,4}. Put f=+1 at t
 
 Put f(10)=-3 and f(32)=f(54)=f(96)=f(118)=-1. All other entries are zero. The total is 16-7=9. Direct enumeration of all 325 queen lines gives the complete line-sum histogram {1:172, 0:116, -1:28, -3:9}, so every line has sum at most one. A short [standalone checker](../sims/queen-signed-witness-agent13.py) verifies this without any solver. This is a signed-array construction, not a nonattacking queen placement or a lift to an original toroidal board.
 
-The exact maximum signed total is therefore at least 9 and at most 11. The previous binary independence construction alone gave only 7.
+The exact maximum signed total is therefore at least 9 and at most 11. The [new exact negative-support theorem](negative-support-agent13.md) excludes S>=9 for negative mass <=5 or negative support <=4, and proves the sharp restricted optimum 8; any unresolved S>=10 array must have at least five negative sites and mass >=6. The previous binary independence construction alone gave only 7.
 
 ## 5. Remaining questions
 
