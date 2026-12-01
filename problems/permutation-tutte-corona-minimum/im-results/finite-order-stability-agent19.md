@@ -134,7 +134,32 @@ where the minimum is over integer \(l,d,p\) with the parity/range constraints of
 \]
 The error is uniform on compact \(\tau\) intervals. For a fixed \(\tau\), eventual exact minimizers are among the minimizers of this explicit integer quadratic; Section 13 supplies a second-order tie-breaking polynomial. The complete exact negative-\(\tau\) diagram is not asserted. This is a companion candidate conditional on the earlier structural theorems, not a new original-problem count.
 
-Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer. Section 12 gives the exact phase-boundary minimizer. Section 13 proves the complete upper-side finite-size phase diagram.
+**Theorem 9 (interior mixed rounding and arithmetic symmetry breaking).** Fix \(2\le x<12/5\). Use the cutoff \(\sigma_x\), \(c=c_2(x)\), and let \(l=a_2+b_2,\ d=a_2-b_2,\ p=a_1-b_1,\ u=l-Nc\). Define
+\[
+ \gamma=\frac{\alpha_2-\beta_2}{\alpha_1-\beta_1},\qquad e=p+\gamma d.
+\]
+There are explicit constants \(u_*,K_*,B_u,B_e,H\) in Section 14, with \(B_u,B_e,H>0\). Every sufficiently large exact minimizer has \(u,e=O(1)\), \(d=O(\sqrt N)\), and is a complete core. Let
+\[
+ D_{N,\eta}=\min_{\substack{d\equiv\eta\ (2)\\p\equiv N\ (2)}}
+       [B_e(p+\gamma d)^2+H d^2/N]\quad(\eta=0,1).
+\]
+Then the global minimum satisfies the lattice formula
+\[
+ N\log\frac{M_N(x)}{C(x)Nb(x)^N}
+ =K_*+\min_{l\in\mathbb Z}
+ [B_u(l-Nc-u_*)^2+D_{N,l\bmod2}]
+ +O\!\left(N^{-1}+\frac{\max_\eta D_{N,\eta}}{\sqrt N}\right).
+\]
+It also holds for connected minima. If N and the chosen l are both even, every exact minimizer of that leaf total has \(d=p=0\) for large N. For irrational \(\gamma\), \(D_{N,\eta}\to0\), exact optimal l is among the floor and ceiling of \(Nc+u_*\), and is the nearest integer whenever its distance from a rounding tie is bounded away from zero. On mismatched parity subsequences \(|d|,|p|\to\infty\), despite normalized symmetry. If \(\gamma\) is badly approximable, \(|d|=\Theta(N^{1/4})\), \(|e|=\Theta(N^{-1/4})\) on such subsequences; for any algebraic irrational \(\gamma\) the corresponding exponents are \(1/4+o(1),-1/4+o(1)\) by Roth's theorem. For rational \(\gamma=A/B\) in lowest terms, \(d,p=O(1)\) and the first-order rounding cost is \(B_u(l-Nc-u_*)^2+B_e[(BN+Al)\bmod2]^2/B^2\); a second-order nearest-lattice rule within each residue is given in Section 14.
+
+At the original evaluation \(x=2\), with \(\sigma\) as in Theorem 1,
+\[
+ c=2\sigma/3,\quad \gamma=(15\sigma^2-36\sigma+34)/16,\quad
+ u_*=(1464\sigma^2-5592\sigma+8939)/741.
+\]
+Both c and \(\gamma\) are irrational cubics; \(c=0.4979489423\ldots,\ u_*=7.5289634888\ldots\). Consequently the orders N for which every exact minimizing graph has asymmetric core-side counts have natural density \(3/4\); on those orders, except for a density-zero set near rounding ties, the imbalance has scale \(N^{1/4+o(1)}\). The symmetric count profile is uniquely optimal on a complementary density \(1/4\) set. In fact the scale conclusion holds on every mismatched parity subsequence. These are candidate companion results conditional on the preceding structural theorem; exact decisions arbitrarily close to all interior rounding ties are not claimed.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer. Section 12 gives the exact phase-boundary minimizer. Section 13 proves the complete upper-side finite-size phase diagram. Section 14 derives interior integer rounding and arithmetic symmetry breaking.
 
 
 
@@ -950,6 +975,153 @@ Exact substitution into (47)–(48) gives the seven positive values in Theorem 8
 
 Finally, on any fixed \([x_*,X]\), there can be no other transition for all sufficiently large N. Otherwise choose a sequence of counterexamples and pass to a convergent subsequence of x. If its limit is \(>x_*\), the compact structural reduction and strict F2 gap in Section 13.1 force the balanced bare graph. If its limit is \(x_*\) and \(N(x-x_*)\to\infty\), (44) forces the same. In the remaining bounded-window case, the uniform finite set reduction, first-order envelope and unique local crossings just proved give precisely the listed profiles. This contradiction proves the full upper-side phase diagram on every compact evaluation interval. The finite-order leaves-disappearance evaluation is therefore \(x_*+92/(25N)+1272/(125N^2)+O(N^{-3})\) for even N, and \(x_*+148/(25N)+2252/(125N^2)+O(N^{-3})\) for odd N. The proof does not give a numerical order cutoff.
 
-## 14. Scope and remaining work
+## 14. Interior mixed integer rounding and arithmetic symmetry breaking
 
-The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, the exact balanced complete bipartite extremizer for fixed x>12/5, the parity-specific exact finite minimizer at x=12/5, and the complete upper-side moving phase diagram with seven exact transition expansions through order N^-2. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, a comparison of harmonic completion gains with exponentially small forbidden-activity losses, and uniform higher-order saddle expansions. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime, the phase-boundary correction, and the critical-window transition shifts. The remaining exact finite problem for \(2\le x<12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit interior count rounding classification and the full negative-side critical window remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We establish Theorem 9. Fix \(x\in[2,12/5)\), suppress the subscript x on the cutoff \(\sigma\), and use the U,V factors of Section 9. Let \(c=c_2=r/(2r-s)\), \(c_1=1-2c>0\). All logarithmic derivatives below, unless an argument is displayed, are evaluated at \(\sigma\). Set
+\[
+ \alpha_i=(\log U_i)',\quad\beta_i=(\log V_i)',\quad
+ \gamma=(\alpha_2-\beta_2)/(\alpha_1-\beta_1)>0,
+ \quad A=(s-2r)/2,\quad B=(\alpha_1-\beta_1)/2.
+\]
+We use the exact complete-core structural theorem from Section 11, whose independent review is pending. The new argument analyzes the remaining integer counts rather than assuming exact symmetry from the leading constant.
+
+### 14.1 Two transverse offsets and one soft imbalance direction
+
+Write \(l=a_2+b_2,\ d=a_2-b_2,\ p=a_1-b_1,\ u=l-Nc,\ e=p+\gamma d,\ w=d/N\). The two slope errors at the cutoff are \(Au+Be,Au-Be\), so Theorem 5 implies \(u,e=o(\sqrt N)\), \(w=o(1)\). Define
+\[
+ \begin{aligned}
+ f_0(z)&=\tfrac12\sum_{i=1}^2 c_i(\log U_i(z)+\log V_i(z)),\\
+ f_w(z)&=f_0(z)+\tfrac w2[\log U_2-\log V_2-\gamma(\log U_1-\log V_1)](z),\\
+ E(z)&=\tfrac u2[\log U_2+\log V_2-2\log U_1-2\log V_1](z)
+             +\tfrac e2[\log U_1-\log V_1](z),\\
+ a_w(z)&=\tfrac12[(c_1+\gamma w)\beta_1(z)+(c-w)\beta_2(z)],\\
+ b_{u,e}(z)&=(-u-e/2)\beta_1(z)+(u/2)\beta_2(z).
+ \end{aligned}
+\]
+Here \(\beta_i(z)=(\log V_i)'(z)\). Then the penalty-free first axis integral is exactly \(\int e^{N f_w(z)+E(z)}(Na_w(z)+b_{u,e}(z))dz\). The reverse axis changes \(w,e\) to \(-w,-e\). For all sufficiently small \(|w|\), the reference profile defining \(f_w\) has strictly positive multiplicities on both sides, \(f_w'(\sigma)=0\), and its log curvature is uniformly strictly negative on (0,1). As in Section 12.1, the true axis and the penalty-free integral differ by an exponentially small relative error, since both sides have linear size and the slope errors are sub-square-root.
+
+Put \(Q_w=-f_w''(\sigma)>0\), \(D=E'(\sigma)=Au+Be\). The uniform saddle expansion is
+\[
+ \log\frac{P_x}{N b(x)^N C_w}
+ =\frac{\mathcal K(w;u,e)}N+o((1+u^2+e^2)/N),
+ \tag{51}
+\]
+for \(w=o(1),\ u,e=o(\sqrt N)\), where
+\[
+ \begin{aligned}
+ k(w;u,e)={}&\frac{b_{u,e}}{a_w}
+ +\frac{a_w''/a_w+2(a_w'/a_w)D+E''+D^2}{2Q_w}\\
+ &+\frac{f_w'''(a_w'/a_w+D)}{2Q_w^2}
+ +\frac{f_w^{(4)}}{8Q_w^2}+\frac{5(f_w''')^2}{24Q_w^3},\\
+ \mathcal K(w;u,e)={}&k(w;u,e)+k(-w;u,-e),\\
+ C_w={}&2\pi a_w(\sigma)a_{-w}(\sigma)/\sqrt{Q_wQ_{-w}}.
+ \end{aligned}
+\]
+The product of the two saddle bases is \(b(x)^N\) for every count vector, by \(U_2V_2=(U_1V_1)^2\) at \(\sigma\).
+
+For precision, the proof of (51) uses the variable \(t=\sqrt N(z-\sigma)\) and Taylor expansion of the exponent through its fourth derivative. The cubic term contributes \(f_w'''t^3/(6\sqrt N)\), its square contributes \(f_w'''{}^2t^6/(72N)\), and the cross term with the linear amplitude yields \(f_w'''(a_w'/a_w+D)/(2Q_w^2)\). The second, fourth and sixth Gaussian moments yield the displayed coefficients. Uniformity follows as in (40): on a small fixed symmetric neighborhood, the cubic and higher exponent corrections have absolute value at most \(c t^2\) with c smaller than one-quarter of the minimum \(Q_w\), so the exponential Taylor remainders are dominated by Gaussian moments with a slightly smaller rate. Derivatives of E are \(O(R)\), \(R=1+|u|+|e|\), and its Taylor remainder costs \(O(R^3N^{-3/2})\) after integration against a Gaussian times \(e^{CR|t|/\sqrt N}\). Off the neighborhood the strong log concavity and sub-square-root slopes yield an exponentially small tail (remove one V factor to handle its logarithmic derivative). Taking logarithms adds \(O(R^4/N^2)\), both errors \(o(R^2/N)\). For bounded u,e the same expansion through two further even orders gives
+\[
+ \log\frac{P_x}{N b(x)^N C_w}
+ =\frac{\mathcal K(w;u,e)}N+\frac{\mathcal L(w;u,e)}{N^2}+O(N^{-3}),
+ \tag{52}
+\]
+where \(\mathcal L\) is smooth in w,u,e on compact offset ranges and small \(|w|\). To justify the error, expand the centered exponent through degree seven and the smooth amplitude through degree five; all odd integrated powers of \(N^{-1/2}\) vanish, and the next integrated remainders are \(O(N^{-3})\). The positive reference curvatures bound the Gaussian moments uniformly. No formula for \(\mathcal L\) is required below; its smoothness follows directly from the finite derivative and Gaussian moment expressions. These expansions apply to integer graph counts; the smooth coefficients also define their continuous interpolation.
+
+### 14.2 Explicit rounding constants and bounded transverse offsets
+
+Write \(L=a_0(\sigma),\ Q=Q_0,\ F_3=f_0'''(\sigma),F_4=f_0^{(4)}(\sigma)\), and
+\[
+ T=\tfrac12[(\log U_2+\log V_2-2\log U_1-2\log V_1)''],\qquad
+ M=\tfrac12(\gamma\beta_1-\beta_2),\quad
+ Q_1=-\tfrac12[(\log U_2-\log V_2-\gamma(\log U_1-\log V_1))''].
+\]
+Then \(a_w(\sigma)=L+Mw,\ Q_w=Q+Q_1w\), and
+\[
+ \log(C_w/C_0)=H w^2+O(w^4),\qquad
+ H=Q_1^2/(2Q^2)-M^2/L^2>0.
+\]
+The strict sign is exactly (23) in the reparameterization of the zero-slope line by \(w=d/N\), already certified uniformly in Section 9.2. In particular \(C_0=C(x)\).
+
+At w=0 summing the two k terms cancels every odd term in e and gives
+\[
+ \begin{aligned}
+ B_u&=A^2/Q,\qquad B_e=B^2/Q,\\
+ \Lambda&=2(-\beta_1+\beta_2/2)/L+2(a_0'/L)A/Q+T/Q+F_3 A/Q^2,\\
+ K_0&=a_0''/(LQ)+F_3(a_0'/L)/Q^2+F_4/(4Q^2)+5F_3^2/(12Q^3),\\
+ u_*&=-\Lambda/(2B_u),\qquad K_*=K_0-B_u u_*^2,\\
+ \mathcal K(0;u,e)&=K_*+B_u(u-u_*)^2+B_e e^2.
+ \end{aligned}
+ \tag{53}
+\]
+Here \(A,B\ne0\) so \(B_u,B_e>0\). For small w, the quadratic part of \(\mathcal K(w;u,e)\) is
+\((Au+Be)^2/(2Q_w)+(Au-Be)^2/(2Q_{-w})\), uniformly positive definite, and its remaining terms are linear or constant with bounded coefficients. Therefore it is bounded below by \(c(u^2+e^2)-C\). Compare (51) with a rounded profile \(l=Nc+O(1)\), \(d,p=O(1)\) of the required parities, which has log excess over \(C_0Nb^N\) of order \(1/N\). Because \(\log(C_w/C_0)\ge c w^2\) near zero and the error in (51) is \(o((1+u^2+e^2)/N)\), every exact minimizer has \(u,e=O(1)\) and \(Nw^2=O(1)\), i.e. \(d=O(\sqrt N)\). This uniform boundedness follows by contradiction along any sequence of exact minimizers violating the claimed bounds.
+
+### 14.3 The integer lattice metric
+
+The identity \(\mathcal K(-w;u,-e)=\mathcal K(w;u,e)\), and the fact that \(\mathcal K\) has total degree at most two in u,e, give
+\(\partial_w\mathcal K(0;u,e)=J(u)e\) for an affine function J of u. Taylor expansion in w in (52) now yields, uniformly for the minimizing ranges just proved,
+\[
+ N\log\frac{P_x}{C_0 N b(x)^N}
+ =K_*+B_u(u-u_*)^2+B_e e^2+H d^2/N
+ +O(|ed|/N+1/N).
+ \tag{54}
+\]
+In fact the linear w term is \(J(u)ed/N\), with remaining errors \(O(d^2/N^2+d^4/N^3+1/N)=O(1/N)\). Let \(D_{N,\eta}\) be the lattice minimum in Theorem 9. It is attained because its quadratic form in d,p is positive definite for each N, and is bounded above uniformly by choosing bounded offsets of the two required parities. Any metric minimizer has \(d=O(\sqrt N),e=O(1)\); for \(l=Nc+O(1)\) these are valid graph counts for all sufficiently large N because \(c,c_1>0\). Let \(A_N=B_e e^2+H d^2/N\). Since \(|ed|/N\le A_N/(2\sqrt{B_e H N})\), the error in (54) is \(O(A_N/\sqrt N+1/N)\). On the lower side replace \((1-C/\sqrt N)A_N\) by \((1-C/\sqrt N)D_{N,l\bmod2}\); on the upper side choose a lattice minimizer and then a minimizing l. The minimizing l for the lattice formula is itself within a bounded distance of Nc, by positivity of the metric and the available bounded-offset competitors. This proves the claimed formula for the exact global minimum. It also shows that any exact minimizer, compared with a lattice-minimizing profile of its own leaf total, obeys
+\[
+ A_N=O(D_{N,l\bmod2}+N^{-1}).
+ \tag{55}
+\]
+
+If N and l are both even, the feasible \(d=p=0\) has \(A_N=0\). Every exact minimizer of this l in the global minimizing range must in fact equal it. To prove strictness, compare (52) with the zero-imbalance profile of the same u. Multiplying the log difference by \(N^2\), the leading terms are \(N B_e e^2+H d^2+J(u)ed\), with a bounded error for \(d=O(\sqrt N),e=O(1)\). If \(|d|\to\infty\), the positive \(H d^2\) dominates the cross term and bounded error. If d is bounded and e nonzero, pass to a subsequence of the finitely many integer p,d: the positive \(N B_e e^2\) dominates. If \(e=0\) and d is a fixed nonzero integer, the linear w term vanishes, and \(\mathcal L(w;u,0)-\mathcal L(0;u,0)=o(1)\) uniformly for bounded u. The log difference multiplied by \(N^2\) is then \(H d^2+o(1)>0\). The only remaining profile is \(d=p=0\). This handles irrational and rational \(\gamma\), without assuming exact symmetry from the leading Gaussian factor.
+
+### 14.4 Irrational slopes, Diophantine scales, and rounding
+
+Suppose \(\gamma\) is irrational. For each of the four parity combinations, the numbers \(\gamma(\eta+2k)\) modulo 2 form a dense rotation orbit. For any tolerance \(\epsilon>0\) some bounded d,p of those parities give \(|e|<\epsilon\). Let N increase and then let \(\epsilon\downarrow0\); this proves \(D_{N,\eta}\to0\) uniformly over the parity combinations. Equations (54)–(55) give \(e=o(1),d=o(\sqrt N)\). Comparing with the nearest integer to \(Nc+u_*\) yields
+\[
+ (l-Nc-u_*)^2-\operatorname{dist}(Nc+u_*,\mathbb Z)^2=o(1).
+\]
+Thus only floor and ceiling can occur for large N (all other integers have a fixed positive gap in squared distance), and away from a half-integer tie the nearest wins. The minimum expansion is
+\[
+ M_N(x)=C(x)Nb(x)^N
+ \left[1+\frac{K_*+B_u\operatorname{dist}(Nc+u_*,\mathbb Z)^2}{N}
+ +o(N^{-1})\right].
+\]
+If one parity is odd, \(e=0\) is impossible for integer p,d: irrationality implies d=p=0, violating that parity. Thus \(e\to0\) forces \(|d|,|p|\to\infty\) on every such minimizing subsequence.
+
+For the scale statement, first assume \(\gamma\) badly approximable, meaning \(|p+\gamma d|\ge c/|d|\) for every nonzero integer d and integer p. For completeness the parity-restricted inhomogeneous approximation upper bound follows from continued fractions. Choose a convergent denominator \(q_j\le D/3<q_{j+1}\) for large D. Bad approximability gives \(q_{j+1}\le Cq_j\), so \(q_j\ge cD\). The orbit \(k\gamma\bmod1,\ 0\le k<q_j\), is within \(1/q_j\) of the permutation of the uniform grid \(kp_j/q_j\bmod1\), since the convergent error is less than \(1/(q_jq_{j+1})\). Hence for either parity \(\eta\) and either N parity one can choose \(d=\eta+2k\) of size at most D and \(p\equiv N\pmod2\) with \(|p+\gamma d|\le C/D\), by approximating the target \(-(N\bmod2+\gamma\eta)/2\) modulo 1. Taking \(D=N^{1/4}\) yields \(D_{N,\eta}=O(N^{-1/2})\). Equation (55) gives \(|e|=O(N^{-1/4}), |d|=O(N^{1/4})\). On mismatched parity subsequences d is eventually nonzero, so the homogeneous lower bound supplies the reverse inequalities, proving the sharp \(\Theta\) scales. In particular the arithmetic correction in the lattice formula is of order \(N^{-3/2}\) in the log of the minimum when the leaf parity is forced and mismatched.
+
+For algebraic irrational \(\gamma\), use Roth's theorem (K. F. Roth, *Rational approximations to algebraic numbers*, Mathematika 2 (1955), 1–20): for each \(\epsilon>0\), \(|p+\gamma d|\ge c_\epsilon |d|^{-1-\epsilon}\). The convergent upper bound now gives \(q_{j+1}\le C_\epsilon q_j^{1+\epsilon}\). In the preceding grid argument this yields \(|e|\le C_\epsilon D^{-1/(1+\epsilon)}\) with the prescribed parities. Taking \(D=N^{1/4}\) and applying (55) gives, for arbitrarily small \(\epsilon\), \(D_{N,\eta}\le N^{-1/2+O(\epsilon)}\), \(|d|\le N^{1/4+O(\epsilon)}\), and \(|e|\le N^{-1/4+O(\epsilon)}\). The homogeneous lower bound gives matching opposite exponents on mismatched parity subsequences. Thus \(|d|=N^{1/4+o(1)}\), \(|e|=N^{-1/4+o(1)}\); \(|p|\sim\gamma|d|\). The lattice formula in this case has error \(O_\epsilon(N^{-1+\epsilon})\) on its scaled-log left side for every \(\epsilon>0\), and the squared rounding gap of l is \(O_\epsilon(N^{-1/2+\epsilon})\). In particular all orders sufficiently far from a rounding tie on that shrinking scale have the exact nearest-integer l.
+
+### 14.5 Rational slopes and the second-order residue rule
+
+If \(\gamma=A_0/B_0\) is rational in lowest positive terms, \(B_0e=B_0p+A_0d\) ranges over exactly the integers congruent to \(B_0N+A_0l\pmod2\), by Bezout. The minimal \(|e|\) is therefore the stated residue divided by \(B_0\), and a bounded d,p of the given parities realizes it. Compare (54) for an exact minimizer and such a profile of the same l. Any nonminimal \(|e|\) has a fixed positive squared gap, so is eventually excluded. Once e is minimal, choose its sign by side exchange and compare (52) to a bounded representative of that e. If d were unbounded, multiplication by \(N^2\) leaves a positive term \(H d^2+J(u)ed+O(1)\) relative to that representative, impossible. Thus d,p are bounded. The first-order l cost is now the stated rational-residue quadratic, minimized to an error \(O(1/N)\) at the scaled-log level, so a fixed positive gap (or a gap larger than the error) decides the rounding. For fixed l and the minimal signed e, the integer solutions for d form one arithmetic progression modulo \(2B_0\); the simultaneous parity conditions force an even shift in the Bezout solution parameter. The second-order rule is to minimize
+\[
+ H d^2+J(u)e d
+\]
+on this progression, to an \(O(N^{-1})\) error at the \(N^2\)-scaled log comparison, by smoothness of \(\mathcal L\) and (52). Equivalently choose a nearest residue to the explicit center \(-J(u)e/(2H)\), with a strict gap deciding the exact minimizer eventually. This also covers e=0 (choose smallest absolute d). No decision at arbitrarily close second-order ties is claimed.
+
+### 14.6 Exact cubic arithmetic at x=2 and density of asymmetric minimizers
+
+At x=2, reduce the rational expressions in (53) modulo \(3\sigma^3-12\sigma^2+18\sigma-8=0\). The [exact algebra replay](../sims/interior-rounding-agent19.py) uses polynomial inversion and remainders over the rationals, and gives
+\[
+ \begin{aligned}
+ c&=2\sigma/3,\quad \gamma=(15\sigma^2-36\sigma+34)/16,\\
+ u_*&=(1464\sigma^2-5592\sigma+8939)/741,\\
+ B_u&=27(9\sigma^2-28\sigma+22)/608,\quad
+ B_e=3(6\sigma^2-17\sigma+16)/19,\\
+ H&=-9(547\sigma^2+5024\sigma-4510)/92416,\\
+ K_*&=-(1100562579\sigma^2-3304587588\sigma+3306682066)/111280416 .
+ \end{aligned}
+\]
+The respective approximate values of \(B_u,B_e,H,K_*\) are \(0.2712077035,1.0499478134,0.0440464410,-13.0517676049\); the exact formulas govern the proof. Substitution shows
+\[
+ 81c^3-216c^2+216c-64=0,\qquad
+ 64\gamma^3-72\gamma^2+48\gamma-37=0.
+\]
+Both integer cubics are irreducible modulo 5, since neither has a root among 0,1,2,3,4 and the leading coefficients are nonzero. Thus c and \(\gamma\) are irrational algebraic, and the Roth scale conclusion applies.
+
+The sequence \(Nc+u_*\) modulo 2 over even N is equidistributed, by the elementary irrational rotation criterion (the averages of each nonconstant integer Fourier mode are geometric sums divided by their length and tend to zero). The nearest integer is even on half this circle and odd on the other half. Orders within any fixed tolerance of a half-integer tie have density at most twice that tolerance among even orders. Since the exact l is eventually the nearest outside such tolerances, letting them tend to zero proves that the exceptional rounding decisions have density zero. On half of even orders l is therefore even and the exact minimizing profile is symmetric by Section 14.3, uniquely up to isomorphism. On the other half it is odd and every minimizing profile is asymmetric. On odd N symmetry is impossible regardless of l because p is odd. Together these give the natural densities \(1/4\) and \(3/4\) asserted in Theorem 9. All mismatched-parity minimizing subsequences, including any exceptional rounding orders that have mismatched parity, have the proved arithmetic imbalance scale. This is a true finite-size symmetry breaking phenomenon: the limiting profile is symmetric but a positive-density set of exact optimizers must have diverging side count imbalance.
+
+## 15. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, the complete upper-side phase diagram with seven exact transition expansions through order N^-2, and the interior mixed lattice rounding formula with arithmetic symmetry breaking (density 3/4 and imbalance exponent 1/4 at x=2). These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, a comparison of harmonic completion gains with exponentially small forbidden-activity losses, and uniform higher-order saddle expansions. Exact rational certificates verify the symmetric Gaussian minimum, the phase-boundary correction, the seven transition shifts, and the interior cubic constants. The remaining exact finite problem for \(2\le x<12/5\) is reduced to explicit parity-dependent integer lattice optimization with controlled asymptotic error; exact decisions arbitrarily close to rounding ties, and the full negative-side critical window, remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
