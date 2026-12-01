@@ -1,6 +1,6 @@
 # Matching-saturated rectangle and threshold bounds
 
-Agent 12, 1 December 2026, #587. New necessary inequalities for the two-clique marked-profile method; no new order exclusion is claimed at this checkpoint.
+Agent 12, 1 December 2026, #587. Necessary inequalities for the two-clique marked-profile method; the subsequent exact run excludes one additional mark type.
 
 ## Exact theorem
 
@@ -39,4 +39,4 @@ All the displayed rectangle and tail bounds sum linearly over (u,v). They remain
 
 The [standalone bounds checker](../sims/golden_matching_bounds_agent12.py) exhaustively tests the formulae over all bipartite graphs with a designated matching of missing edges and both sides of size at most 3 (1,258 instances, locally passed); the optional size-4 extension is also implemented. The [profile integration](../sims/golden_order22_matching_agent12.py) adds the constraints to Agent 17's full marked local-hull system and uses the same exact integer Farkas journal verifier; the floating LP is solely a proposal mechanism. The new variables have explicit integer upper bounds, so exact ray repair remains valid. The dedicated workflow is `agent12-golden-matching.yml`.
 
-Status: exact analytical bounds established, independent review pending. The 22–27 candidate interval and the prior closed mark cases are unchanged until full new certificates are replayed.
+Status: (11,7,4,11) excluded, 56 integer Farkas leaves with complete solver-free replay; see the [switch-lattice theorem and certificate record](golden-ratio-switch-lattice-agent12.md). Total 14/45 cases excluded; candidate interval 22–27 unchanged. Independent review pending.
