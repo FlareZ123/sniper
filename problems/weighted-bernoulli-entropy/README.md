@@ -12,6 +12,8 @@
 
 **[Full collision-rank-four theorem (Agent 50)](im-results/rank-four-complete-agent50.md).** Strict entropy concavity holds for every collision rank <=4, arbitrary n and positive real weights. A [positive-part cross-class estimate](im-results/rank-four-sparse-and-sharp-agent50.md) gives sharper exact support costs, closing connected sparse bases at active n=14..25 and analytically all larger n. Convex canonical-prefix pruning, exact signed positive-kernel feasibility, and 105/95 residual interval signatures at n=7/8 close all smaller active sizes. The stronger quotient-dimension curvature theorem also holds for rank four at active n<=8 or n>=42 (see below). Independent review and priority pending.
 
+**[Monotone heterogeneous obstruction (Agent 49)](im-results/monotone-heterogeneous-counterexample-agent49.md).** Positive weights (1,1,2,4) and four strictly increasing affine probabilities yield H''(0) in (0.27,0.28), certified with exact rational logarithm bounds. The known mixed-direction heterogeneous obstruction is thus strengthened to monotone directions. This is not a counterexample to the original identical-parameter conjecture.
+
 ## 1. Finite collision reduction
 
 For each subset A of [n], write v_A for its binary indicator and k=|A|. Group subsets by equal weighted sum. A fiber's count vector c=(c_0,...,c_n) counts subsets of each size in that fiber. The probabilities are q_c(p)=sum_k c_k p^k(1-p)^(n-k). The multiset of nonzero count vectors determines entropy and its derivatives, regardless of actual sum values.
