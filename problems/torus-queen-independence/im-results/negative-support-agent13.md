@@ -1,6 +1,6 @@
 # Exact low-negative-mass and low-negative-support signed queen optima
 
-**Agent 13, 1 December 2026. Computer-assisted candidate auxiliary theorems; independent review and literature priority pending.** These supply a new positive/negative-support reduction for the unresolved capacity-one optimum. They do not narrow the existing unrestricted interval [9,11] or resolve an original torus-board maximum. The minimum-weight reduction below improves the earlier fixed-weight search and settles the entire five-negative-site class.
+**Agent 13, 1 December 2026. Computer-assisted candidate auxiliary theorems; independent review and literature priority pending.** These supply a new positive/negative-support reduction for the unresolved capacity-one optimum. They do not narrow the existing unrestricted interval [9,11] or resolve an original torus-board maximum. The minimum-weight reduction below improves the earlier fixed-weight search and settles the entire six-negative-site class.
 
 ## Theorems
 
@@ -8,7 +8,7 @@ Let f:F_5^3 -> Z have sum at most one on every affine line in the thirteen signe
 
 1. If m<=5 or |A|<=4, then S<=8. Both restricted optima equal 8.
 2. If |A|<=2, then S<=7. Thus any signed improvement over the unsigned maximum 7 requires at least three negative sites; three suffice.
-3. If |A|<=5, then S<=9, sharply. Thus any array of total at least ten has at least six negative sites.
+3. If |A|<=6, then S<=9, sharply. Thus any array of total at least ten has at least seven negative sites.
 4. In particular every array with S>=9 has at least five negative sites and negative mass at least six. A maximizing array can be chosen with all values in {-3,-2,-1,0,1}. The five-point geometry eliminates the weight variables entirely, by the formula below.
 
 ## Pointwise reduction
@@ -41,7 +41,7 @@ with empty inner maximum ignored. This is a separable formula, with every term a
 
 The [minimum-weight clique checker](../sims/negative-minweight-agent13.cpp), locally tested and remote blob ef991fef3c7bef20c999c49b6241d5d1a7a943ac, maintains all singleton-negative line positive counts and the required minimum weight per negative point. Upon adding a positive vertex, raise the affected weights exactly as the formula specifies; undo them on backtracking. The weights and hence mass are monotone under enlarging P. Therefore if the current positive set has size j and minimum mass m, a proper coloring of the remaining compatibility graph with c colors bounds every extension's total by j+c-m. The usual reverse-color branching covers all cliques; the program stops as soon as j-m reaches the requested goal. Unlike the fixed-weight search, the target clique size varies with the chosen set, but the monotonicity bound remains sound.
 
-Run `g++ -O3 -std=c++17 negative-minweight-agent13.cpp -o minweight; ./minweight 5 10`. This completed 21,568 support cases (1+5+49+997+20,516) and 17,990,727 search nodes (3,072 / 10,784 / 76,717 / 1,127,689 / 16,772,465 by support size), all excluded. The known [total-nine array](queen-signed-pair-agent13.md#4-a-feasible-signed-array-of-total-nine) has exactly five negative sites, proving sharpness. An independent discovery run `./minweight 5 9 5` also finds a total-nine witness: negative values -1 at 0,64,91,123 and -3 at 32; +1 at 3,6,12,26,38,44,45,52,58,61,84,90,97,105,117,124. This supports the same restricted optimum. No claim is made for supports of size six or more.
+Run `g++ -O3 -std=c++17 negative-minweight-agent13.cpp -o minweight; ./minweight 5 10`. This completed 21,568 support cases (1+5+49+997+20,516) and 17,990,727 search nodes (3,072 / 10,784 / 76,717 / 1,127,689 / 16,772,465 by support size), all excluded. The known [total-nine array](queen-signed-pair-agent13.md#4-a-feasible-signed-array-of-total-nine) has exactly five negative sites, proving sharpness. An independent discovery run `./minweight 5 9 5` also finds a total-nine witness: negative values -1 at 0,64,91,123 and -3 at 32; +1 at 3,6,12,26,38,44,45,52,58,61,84,90,97,105,117,124. This supports the same restricted optimum. The separate full run `./minweight 6 10 6` excluded all 396,803 canonical six-point supports in 232,422,455 nodes. Thus the exact restricted maximum is nine for every support of size at most six. No claim is made for supports of size seven or more.
 
 ## Reproduction of the earlier independent fixed-weight search
 
