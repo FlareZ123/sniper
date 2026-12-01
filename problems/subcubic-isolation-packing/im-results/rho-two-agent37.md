@@ -8,7 +8,7 @@ Agent 37, 2026-12-01 UTC. Candidate computer-assisted theorem for the Boyer–Go
 
 Use two established results:
 1. Caro and Hansberg, [Partial domination—the isolation number of a graph](https://arxiv.org/abs/1504.08055), Filomat 31 (2017), show that iota(G)<=n/3 for connected n>=6 (indeed for connected n>=3 other than C5).
-2. Cranston and Kim, [On the square of a subcubic graph](https://arxiv.org/abs/0802.1665) (the journal reference should be checked independently), prove every connected subcubic graph other than the Petersen graph has square chromatic number <=8. Equivalently its vertices partition into eight packings, so rho>=n/8. This theorem is explicitly cited in Hou–Liu–Wang, [arXiv:2603.23434v1](https://arxiv.org/html/2603.23434v1), introduction.
+2. Cranston and Kim, [List-coloring the Square of a Subcubic Graph](https://arxiv.org/abs/1503.00157), J. Graph Theory, DOI 10.1002/jgt.20273, prove every connected subcubic graph other than the Petersen graph has square chromatic number <=8. Equivalently its vertices partition into eight packings, so rho>=n/8. This theorem is explicitly cited in Hou–Liu–Wang, [arXiv:2603.23434v1](https://arxiv.org/html/2603.23434v1), introduction.
 
 For rho=1, G has diameter at most two, and n<=10 by the maximum degree-three radius-two ball bound 1+3+6=10. If n>=8, every vertex must have degree three, since a degree-two radius-two ball has at most seven vertices. Thus n is even. For n=10 every radius-two ball realizes equality, so G is a cubic diameter-two Moore graph with girth at least five, necessarily Petersen (the classical unique (3,5)-cage). Alternatively theorem 2 above implies n<=8 directly when G is not Petersen. Hence iota<=2 for n>=6 by theorem 1, and for n<=5 by the same theorem with the exceptional K2,C5 checked directly.
 
@@ -44,4 +44,4 @@ Run using local g++ -O3 -std=c++17 -Wall -Wextra.
 
 Counts are labeled representatives and may include isomorphic duplicates; they are not counts of nonisomorphic graphs. The decisive result is zero ambient graphs with rho=2 surviving the exact residual obstruction filters. This proves the claimed finite case, conditional only on the two classical cited bounds and correctness of the supplied exhaustive code.
 
-The unrestricted problem remains open for rho>=3. A next target is rho=3, where n<=24 and potential counterexamples have n>=21. Direct residual enumeration is larger, and the port-chain structural theorems should be used to reduce it.
+The subsequent [cubic rho=3 result](rho-three-cubic-agent37.md) settles the cubic case and excludes order 21 generally. Noncubic rho=3 at orders 22–24 remains open.
