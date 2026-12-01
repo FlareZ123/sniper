@@ -15,4 +15,6 @@
 
 - [Exact Boolean-mask counting dichotomy](im-results/boolean-mask-complexity-agent11.md): 61/64 cases in FP; empty/123/321 #P-complete (polynomial-time Turing reductions). Anchored alternating blocks force each edge matching increasing; split guards and a four-position interaction parsimoniously compile grid binary CSP. [Compiler and tests](sims/gridmask-agent11.py): 16 local relations, 96 random grid-state checks and 48 full-mask comparisons. No decision-hardness or ordinary prefix-ranking claim. Independent review and priority pending.
 
+- [Bounded-slot insertion theorem](im-results/slot-bounded-weighted-ranking-agent12.md): exact arbitrary-cell weighted count, lex comparison and all-cell derivatives in O(n^(2K)) arithmetic for SB(K) ∩ Av(B), or any fixed regular insertion language. Rank count uses O(n^(2K-1)) working elements, derivatives O(n^(2K)); unrank O(n^(2K+1)). Covers infinitely many simples already for K=2. [Self-contained finite-profile code and checker](sims/slot_rank_agent12.py): 114 class-size counts, 96 signed rank triples, 192 gradient matrices, 795 weighted offsets. New longer-pattern companion, independent review/priority pending.
+
 No verified solution count increment.
