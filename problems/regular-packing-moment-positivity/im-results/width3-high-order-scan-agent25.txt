@@ -1,0 +1,44 @@
+parameters 0,1,0,0,0 first=1,9,162,4069,124179,4305738,
+PASS Hausdorff N=600 inequalities=180901 zeros=0 endpoint=64/1
+parameters 1,0,0,0,0 first=1,6,80,1616,41687,1261216,
+PASS Hausdorff N=800 inequalities=321201 zeros=0 endpoint=64/1
+parameters 1,1,0,0,0 first=1,18,804,54383,4647454,461222943,
+PASS Hausdorff N=600 inequalities=180901 zeros=0 endpoint=3125/16
+parameters 2,0,0,0,0 first=1,8,166,5550,243686,12740212,
+PASS Hausdorff N=800 inequalities=321201 zeros=0 endpoint=3125/27
+parameters 3,0,0,0,0 first=1,10,295,14664,975372,78012342,
+PASS Hausdorff N=800 inequalities=321201 zeros=0 endpoint=729/4
+parameters 0,2,0,0,0 first=1,16,532,24760,1398069,89502604,
+PASS Hausdorff N=500 inequalities=125751 zeros=0 endpoint=3125/27
+parameters 1,0,1,0,0 first=1,9,253,12450,837638,68645863,
+PASS Hausdorff N=600 inequalities=180901 zeros=0 endpoint=3125/16
+parameters 0,0,0,1,0 first=1,12,419,27534,2780034,385900150,
+PASS Hankel shift=0 order=61
+PASS Hankel shift=1 order=60
+parameters 0,0,0,1,1 first=1,36,6101,2667882,2264540332,3179637365004,
+PASS Hankel shift=0 order=51
+PASS Hankel shift=1 order=50
+parameters 1,0,0,1,0 first=1,20,1381,194540,43919992,13971663490,
+PASS Hankel shift=0 order=61
+PASS Hankel shift=1 order=60
+parameters 0,1,0,1,0 first=1,30,3000,579969,173140184,71041999995,
+PASS Hankel shift=0 order=51
+PASS Hankel shift=1 order=50
+parameters 0,0,0,2,1 first=1,120,112753,382503960,3241637680619,55627126562961456,
+PASS Hankel shift=0 order=51
+PASS Hankel shift=1 order=50
+parameters 0,0,0,3,0 first=1,140,158179,658635460,6981610047792,152568288722757380,
+PASS Hankel shift=0 order=51
+PASS Hankel shift=1 order=50
+parameters 1,1,1,1,1 first=1,400,1490552,18649984064,512642423593024,24952074433888958912,
+PASS Hankel shift=0 order=41
+PASS Hankel shift=1 order=40
+parameters 1,0,2,2,0 first=1,140,198198,1074084860,14026278840405,346874112852847636,
+PASS Hankel shift=0 order=51
+PASS Hankel shift=1 order=50
+parameters 2,1,0,0,0 first=1,30,2616,364190,65575725,13886486346,
+PASS Hausdorff N=600 inequalities=180901 zeros=0 endpoint=432/1
+parameters 1,1,1,0,0 first=1,36,4485,953722,270628836,91889468252,
+PASS Hausdorff N=500 inequalities=125751 zeros=0 endpoint=729/1
+parameters 4,0,4,0,0 first=1,36,43547,158510946,975792573176,8203431733802676,
+PASS Hausdorff N=320 inequalities=51681 zeros=0 endpoint=285311670611/9765625
