@@ -1,0 +1,3 @@
+# Agent 1: complete opposite-generator minimum theorem
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/width-two-order-polynomial-positivity/im-results/opposite-minimum-agent1.md): exact minimum 81 for presentations with at most one generating cross-relation each direction; 147,489,685 reduced strict-overlap cases at 43–81, exactly eight negative parameter orbits at 81. All eight agree by Dirichlet and ideal-lattice logarithm; independent Burnside count checks all 39 totals. Hereditary splitting upgrades linear to full positivity below 81. This is a companion minimum, not a second original disproof. Unrestricted minimum still open. Independent review welcome.
