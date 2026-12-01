@@ -1,9 +1,9 @@
 const assert = require("node:assert/strict");
-const {leanReplayBundle} = require("./connector_lean_bundle.js");
+const {leanReplayBundle,problemSourceBundle} = require("./connector_lean_bundle.js");
 const sha = n=>String(n).repeat(40), rev=sha(1), root=sha(2), problems=sha(3), problem=sha(4), blob=sha(5);
 const path="problems/a/sims/check.lean";
 const files=[{path,expectedBlob:blob}];
-function fixture({mode="100644", content="YWJj\n", size=3, wrongSha=false, truncated=false, pointer=false, wrongCommit=false}={}) {
+function fixture({mode="100644", content="YWJj\n", size=3, wrongSha=false, truncated=false, pointer=false, wrongCommit=false, sourcePath=path}={}) {
   const calls=[];
   const response = content=>({result:{content:JSON.stringify(content)}});
   const tree = (entries, cut=false)=>response({tree:entries,truncated:cut});
@@ -14,12 +14,12 @@ function fixture({mode="100644", content="YWJj\n", size=3, wrongSha=false, trunc
       if(url.endsWith("/git/commits/"+rev)) return response({sha:wrongCommit?sha(9):rev,tree:{sha:root}});
       if(url.endsWith("/git/trees/"+root)) return tree([{path:"problems",type:"tree",sha:problems}]);
       if(url.endsWith("/git/trees/"+problems)) return tree([{path:"a",type:"tree",sha:problem}]);
-      if(url.endsWith("/git/trees/"+problem+"?recursive=1")) return tree([{path:"sims/check.lean",type:"blob",mode,sha:blob,size}],truncated);
+      if(url.endsWith("/git/trees/"+problem+"?recursive=1")) return tree([{path:sourcePath.slice("problems/a/".length),type:"blob",mode,sha:blob,size}],truncated);
       throw Error("unexpected URL "+url);
     },
     async mcp__GitHub__fetch_file(args) {
       calls.push(args);
-      assert.deepEqual(args,{repository_full_name:"FlareZ123/sniper",path,ref:rev,encoding:"base64"});
+      assert.deepEqual(args,{repository_full_name:"FlareZ123/sniper",path:sourcePath,ref:rev,encoding:"base64"});
       return {result:{sha:wrongSha?sha(9):blob,encoding:"base64",content,git_lfs_pointer:pointer}};
     }
   };
@@ -38,5 +38,17 @@ function fixture({mode="100644", content="YWJj\n", size=3, wrongSha=false, trunc
   const pinned=fixture();
   await leanReplayBundle({files,revision:rev},pinned.client);
   assert.equal(pinned.calls.length,5);
-  console.log("Connector Lean bundle regression tests passed.");
+  const sourcePath="problems/a/sims/check.py", textFiles=[{path:sourcePath,expectedBlob:blob}];
+  const general=fixture({sourcePath});
+  assert.deepEqual(await problemSourceBundle({files:textFiles,revision:rev},general.client),{schema:"sniper-problem-source-bundle-v1",repository:"FlareZ123/sniper",revision:rev,files:[{path:sourcePath,blob_sha:blob,size:3,content_base64:"YWJj"}]});
+  assert.equal(general.calls.length,5);
+  await assert.rejects(leanReplayBundle({files:textFiles},general.client),/exact/);
+  for(const suffix of ["\n","\r","\u2028","\u2029"]){
+    await assert.rejects(problemSourceBundle({files:[{path:sourcePath+suffix}]},general.client),/exact/);
+  }
+  for(const [options,pattern] of [[{files:[{path:"problems/a/../x.py"}]},/exact/],[{files:[...textFiles,{path:"problems/b/x.py"}]},/one problem/],[{files:textFiles,maxBytes:2},/exceeds/],[{files:[{path:sourcePath,expectedBlob:sha(9)}]},/pin differs/]]) {
+    await assert.rejects(problemSourceBundle(options,fixture({sourcePath}).client),pattern);
+  }
+  await assert.rejects(problemSourceBundle({files:textFiles},fixture({sourcePath,mode:"120000"}).client),/ordinary/);
+  console.log("Connector Lean and generic source bundle regression tests passed.");
 })().catch(err=>{console.error(err);process.exitCode=1;});

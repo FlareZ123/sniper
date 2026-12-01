@@ -1,16 +1,18 @@
-// Read-only Code Mode helper. Paste into Code Mode and call:
+// Read-only Code Mode helpers. Paste all three functions into Code Mode.
 // text(await leanReplayBundle({files:[{path:"problems/a/sims/check.lean"}]}));
-// Transfer the returned JSON verbatim, then run replay_lean.py --bundle ...
-async function leanReplayBundle({files, revision = null, maxBytes = 6000} = {}, client = tools) {
+// text(await problemSourceBundle({files:[{path:"problems/a/sims/check.py"}]}));
+// Transfer the JSON verbatim. Lean uses replay_lean.py --bundle;
+// other text uses materialize_source_bundle.py, which never executes sources.
+async function bundleProblemFiles({files, revision = null, maxBytes = 6000} = {}, client = tools, leanOnly = true) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const sha = x => typeof x === "string" && x.length === 40 && /^[0-9a-f]{40}$/.test(x);
-  const valid = x => typeof x === "string" && x.endsWith(".lean") && /^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*\.lean$/.test(x);
-  if (!Array.isArray(files) || files.length < 1 || files.length > 4 || files.some(x => !x || !valid(x.path) || (x.expectedBlob !== undefined && !sha(x.expectedBlob)))) throw new Error("Select 1-4 exact problem-local .lean paths; expectedBlob must be a full lowercase blob SHA.");
+  const valid = x => typeof x === "string" && /^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(x) && (!leanOnly || x.endsWith(".lean"));
+  if (!Array.isArray(files) || files.length < 1 || files.length > 4 || files.some(x => !x || !valid(x.path) || (x.expectedBlob !== undefined && !sha(x.expectedBlob)))) throw new Error("Select 1-4 exact problem-local " + (leanOnly ? ".lean" : "text") + " paths; expectedBlob must be a full lowercase blob SHA.");
   const paths = files.map(x => x.path), slug = paths[0].split("/")[1];
   if (new Set(paths).size !== paths.length || paths.some(p => p.split("/")[1] !== slug)) throw new Error("Use distinct paths from one problem directory.");
   if (revision !== null && !sha(revision)) throw new Error("revision must be a full lowercase commit SHA.");
-  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 8000) throw new Error("maxBytes must be 1..8000; use the existing CI replay for larger sources.");
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 8000) throw new Error("maxBytes must be 1..8000; use a checkout or CI for larger sources.");
   const get = async path => JSON.parse((await client.mcp__GitHub__fetch({url:api+path})).result.content);
   const tree = async (id, recursive = false) => {
     const t = await get("/git/trees/" + id + (recursive ? "?recursive=1" : ""));
@@ -33,7 +35,7 @@ async function leanReplayBundle({files, revision = null, maxBytes = 6000} = {}, 
     if (f.expectedBlob !== undefined && f.expectedBlob!==e.sha) throw new Error("Review pin differs for "+f.path+": "+e.sha);
     return {...e,path:f.path};
   });
-  if (selected.reduce((sum,e)=>sum+e.size,0)>maxBytes) throw new Error("Selection exceeds maxBytes; reduce selection or use existing CI replay.");
+  if (selected.reduce((sum,e)=>sum+e.size,0)>maxBytes) throw new Error("Selection exceeds maxBytes; reduce selection or use a checkout or CI.");
   const output=[];
   for (const e of selected) {
     const f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:e.path,ref:rev,encoding:"base64"})).result;
@@ -42,6 +44,12 @@ async function leanReplayBundle({files, revision = null, maxBytes = 6000} = {}, 
     if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(b) || b.length/4*3-(b.endsWith("==")?2:b.endsWith("=")?1:0)!==e.size) throw new Error("Invalid or truncated base64: "+e.path);
     output.push({path:e.path,blob_sha:e.sha,size:e.size,content_base64:b});
   }
-  return {schema:"sniper-lean-replay-bundle-v1",repository,revision:rev,files:output};
+  return {schema:leanOnly?"sniper-lean-replay-bundle-v1":"sniper-problem-source-bundle-v1",repository,revision:rev,files:output};
 }
-if (typeof module !== "undefined") module.exports = {leanReplayBundle};
+async function leanReplayBundle(options = {}, client = tools) {
+  return bundleProblemFiles(options, client, true);
+}
+async function problemSourceBundle(options = {}, client = tools) {
+  return bundleProblemFiles(options, client, false);
+}
+if (typeof module !== "undefined") module.exports = {leanReplayBundle, problemSourceBundle};

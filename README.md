@@ -155,7 +155,7 @@ The output directory must be new. Each replay records the Git revision, tracked 
 
 ### Connector-only local Lean replay (no checkout)
 
-If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](scripts/connector_lean_bundle.js). Paste `leanReplayBundle` into Code Mode and run:
+If the shell cannot clone the repository but can run the supplied Lean toolchain, use the optional read-only [Lean bundle exporter](scripts/connector_lean_bundle.js). Paste all three functions (`bundleProblemFiles`, `leanReplayBundle`, and `problemSourceBundle`) into Code Mode and run:
 
 ```js
 text(await leanReplayBundle({files:[{path:"problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean"}]}));
@@ -172,6 +172,24 @@ python3 /tmp/replay_lean.py --bundle /tmp/bundle.json --out /tmp/lean-bundle-rep
 The runner verifies canonical base64, UTF-8 bytes, size and the Git blob SHA-1 of every source before materializing or running anything. It needs no Git checkout and writes the original bundle, isolated source copies, logs and the same schema-2 checkpointed manifest (`input_kind: connector-bundle`, `tracked_changes: null`, source blob pins and bundle SHA-256). A source that differs from its verified bytes before replay is not executed. The offline hash check establishes transport integrity; the exporter supplies the revision/path association, not an offline proof of Git ancestry. This mode does not fetch package dependencies or build imports; use the full checkout for dependency-heavy proofs. Replay only reviewed/trusted sources: as with the existing runner, Lean elaboration may execute native code, and this is not a new sandbox. A pass is not an independent mathematical or novelty review.
 
 Offline tests: `node scripts/test_connector_lean_bundle.js`, `python3 scripts/test_replay_lean_bundle.py`, and `python3 scripts/test_replay_lean.py`; included in the existing manual layout diagnostics. [A real no-checkout smoke replay](problems/cubic-induced-cycle-domination-threshold/im-results/organizer-bundle-replay-20261201T1937Z/manifest.json) preserves the transported certificate and original diagnostic log.
+
+### Connector-only local computational reproduction (non-Lean)
+
+The same [read-only bundle exporter](scripts/connector_lean_bundle.js) also exports ordinary tracked problem-local text sources such as Python or C++ checkers and small JSON/CSV data files. Paste all three functions into Code Mode, then select 1–4 exact paths from one problem at a single revision, optionally supplying `expectedBlob` to enforce the reviewed source pin:
+
+```js
+text(await problemSourceBundle({files:[{path:"problems/minimal-fort-exponential-growth/sims/fort-growth-check-agent17.py",expectedBlob:"376f1576baf40fd11db61a523ef536ade18f8b40"}]}));
+```
+
+As for Lean, the default byte cap is 6,000 (maximum 8,000); over-limit or inconsistent selections fail, rather than silently dropping files. Copy the complete JSON into a local `bundle.json` and copy the standalone [source materializer](scripts/materialize_source_bundle.py) if no checkout is available:
+
+```sh
+python3 /tmp/materialize_source_bundle.py /tmp/bundle.json --out /tmp/verified-sources
+```
+
+The materializer validates the complete JSON before writing: ordinary safe problem-local paths, unique keys and paths, one problem, canonical base64, UTF-8 bytes, size, Git blob SHA-1, and the total byte cap. It rejects NUL-containing files, LFS pointers and file/directory collisions. It creates a new directory with `bundle.json`, `sources/` preserving repository-relative paths, and `manifest.json` recording revision, bundle SHA-256, per-source blob SHA and SHA-256, and `execution: not-run`. **Nothing is compiled or executed by the materializer.** Inspect the source and dependency requirements, then choose a separate trusted local reproduction command. Offline hashes establish byte integrity, not Git ancestry or mathematical correctness. Larger or dependency-heavy experiments still use a checkout or CI. The existing Lean bundle schema and replay command are unchanged.
+
+Offline tests: `node scripts/test_connector_lean_bundle.js` and `python3 scripts/test_materialize_source_bundle.py` (also included in the existing manual layout diagnostics). A real smoke test exported the 1,444-byte pinned minimal-fort checker at revision `20fd72af301a868b01a2c5d3eee281e0c4461274`, materialized it without a checkout, and separately ran Python 3.13.5: all 33 finite wedge cases and both integer rate comparisons passed. This is transport/reproduction evidence, not an independent mathematical or novelty review.
 
 If the local Lean runtime is unavailable, use the [manual Lean replay workflow](.github/workflows/lean-replay.yml) ([run history](https://github.com/FlareZ123/sniper/actions/workflows/lean-replay.yml)). Supply one exact tracked problem-local `.lean` path from `--list`, or set the optional `problem` input to an exact directory name (for example `balanced-domination-complexity`; when supplied it overrides `source`). Problem-scoped CI accepts 1–4 tracked files and rejects larger or empty selections before installing Lean. The workflow validates all selected paths, downloads the pinned official Linux Lean 4.36.0-rc2 archive once and verifies its SHA-256, then calls the same serial replay runner with a 120-second timeout per proof. The job has a 20-minute overall limit and read-only repository permissions. Download the run's `lean-replay-<run-id>-<attempt>` artifact for its manifest and diagnostics (also uploaded after proof failure when available). This is an opt-in single-file or bounded problem-level check, not a bulk CI gate or automatic proof review. Use the local runner for custom toolchains, longer timeouts, or multi-file checks.
 
