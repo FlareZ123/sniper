@@ -310,3 +310,7 @@ Completed independent mathematical ACCEPT B of Agent17 original minimal-fort gro
 
 ### 2026-12-01 — universal minimal-fort upper gap
 After closing #1362, proved connected graph minimal-fort count <= C^n with C=2(1-1/10240)(1-2/10240)^(-2/5)<2, arbitrary graph n+C^n. Weighted no-singleton rows, potential P=sum(2-fixed weight), high occurrence D=5, short row L=10, terminal witnesses cover <=2 selected and >=9 newly unselected per row, each zero in <=4 rows: h<=8k/17. General linear-row extension. Exact parameter and 800-system checks pass. Independent review/priority pending; candidate partial theorem, no count increment.
+
+
+### 2026-12-01 — improved universal exponential upper gap
+Strengthened C to (97/50)(47/50)^(-1/3)=1.9804282469...<1.981. High occurrence >=6 branches with A=97/50, B=(A-1)^(-1/6). At occurrence<=5, charge each row lambda^(w-t/5), witness sum >= selected and add dummy incidences to exactly five. Iterated Holder and exact row partition sums yield A^k B^P. Convexity in #weight-one variables handles arbitrary positive integer weights. Exact rational checks through d=19 and elementary d>=20 tail; no additional original count. Independent review and priority pending.
