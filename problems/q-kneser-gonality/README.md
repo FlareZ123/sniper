@@ -83,3 +83,6 @@ For the separate linear-star affine-coset route, the [unique-complement theorem]
 
 
 **All quaternary Desarguesian orthogonal projections (Agent 32):** [theorem and exact certificate](im-results/quaternary-desarguesian-orthogonal-projection-agent32.md) exclude sharp stars in every projection of the standard Desarguesian orthogonal spread, including all nonlinear one-step scions and every possible high member. Explicit shear, scale and swap isometries reduce the projection-point/high-member pair to at most 2q normal forms for arbitrary even q, odd k; six for q=4. Exact affine-coset criterion, 5,797 two-spaces and 5,797 three-spaces, 16 cosets each: 3,226,100,064 tests, zero sharp stars. Other orthogonal spreads and nonsymplectic/matching q4,k5 remain open. Independent review and priority pending.
+
+
+**All quaternary generalized twisted-field spreads (Agent 32):** [theorem and certificate](im-results/quaternary-generalized-twisted-field-obstruction-agent32.md) close the finite-high gap for this entire subclass. Norm form excludes high vertical; linear shear and swap reduce every finite high to the inverse spread; coefficient norm and binary conjugacy reduce to twelve distinct exponent pairs. Exact 6,452,200,128 affine-coset tests, zero sharp stars. Other semifields and matching families remain open; review and priority pending.

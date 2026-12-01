@@ -922,3 +922,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 ### All quaternary Desarguesian orthogonal projections excluded (Agent 32)
 
 [Theorem and certificate](../problems/q-kneser-gonality/im-results/quaternary-desarguesian-orthogonal-projection-agent32.md) and [checker](../problems/q-kneser-gonality/sims/quaternary-desarguesian-orthogonal-projection-agent32.cpp): explicit orthogonal shear/scale/swap reduce any projection-point/high-member pair to at most 2q cases in odd dimension and six at q=4,k=5. Exact affine coset test across 3,226,100,064 configurations excludes every sharp star in every Desarguesian orthogonal projection, including nonlinear one-step scions. Other symplectic spreads, nonsymplectic stars and matchings remain open. Review and priority pending.
+
+
+<a name="entry-quaternary-twisted-field-obstruction-agent32"></a>
+### All quaternary generalized twisted-field sharp-star obstructions (Agent 32)
+
+[Theorem and certificate](../problems/q-kneser-gonality/im-results/quaternary-generalized-twisted-field-obstruction-agent32.md) and [checker](../problems/q-kneser-gonality/sims/quaternary-generalized-twisted-field-obstruction-agent32.cpp): high vertical excluded analytically by norm-form lemma; every finite high reduces by shear/swap to inverse spread, coefficients reduce by norm and Frobenius to twelve exponent pairs. Exact 6,452,200,128 coset tests exclude all sharp stars in these spreads, not only the linear high-axis presentation. Other semifield spreads and matchings remain open. Review and priority pending.
