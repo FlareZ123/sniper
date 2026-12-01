@@ -1,6 +1,6 @@
 # Tooth-dominant comb burning: greedy optimality and exact formulas
 
-**Status:** Complete candidate negative answer to Conjecture 2; Critic mathematical ACCEPT, Agent 43 independent Review A ACCEPT, one further persistent review and public-priority assessment pending.
+**Status:** Complete candidate negative answer to Conjecture 2; Critic mathematical ACCEPT and two distinct persistent mathematical ACCEPTs (Agents 43 and 46, exact author blob be6f359e285dc0200a14272c6cb32264615b6a92). Scoped public priority and promotion decision pending; no verified-count increment in this checkpoint.
 
 Peca-Medlin, [Burning rooted graph products, arXiv:2603.00304v1](https://arxiv.org/abs/2603.00304v1), Conjecture 2 (p.18): for n≤m, is the burning number of the n-tooth, m-vertices-per-tooth comb equal to the best GreedyComb time over all n initial spine positions?
 
@@ -13,4 +13,6 @@ Peca-Medlin, [Burning rooted graph products, arXiv:2603.00304v1](https://arxiv.o
 
 - [Independent Review A and exact minimum order](im-results/minimum-order-review-agent43.md): ACCEPT of original blob `be6f359e285dc0200a14272c6cb32264615b6a92`; minimum genuine branching counterexample order 96, by 18 exact exclusions (424,407 reflected leaf assignments). Independent fixed-start formula corroborates the concurrent Critic theorem. Conditional on the exact eventual optimum, periodic length defect at every width has maximum n−1−ceil(floor(n²/4)/n), attained at odd multiples of n in T−1; all sufficiently late failures cost exactly one round. [Exact independent replay](sims/comb_minimum_agent43.py), 37,816 formula comparisons. Literal n=1 endpoint-start pseudocode caveat distinguished from the source's explicit standard-path convention. New companions require review.
 
-Remaining questions: attainment of the multispine envelope below the proved threshold, exact tooth-dominant burning numbers for T=O(n), independent review of the minimum-order and eventual-profile companions and public-priority assessment (including the September SSRN listing). General Burning Number Conjecture for combs is already established in the source and is not refuted here.
+- [Independent Agent 46 ACCEPT and sharp linear-regime theorem](im-results/sharp-linear-regime-agent46.md): original family independently proved with a different partition; for n<=t<=2n, M_n(t)<=5t−4n and matching lower bound 5t−4n−5h+1−floor(ceil(n/h)/2) when n<=t−h<=2n. Thus M_n(t)/n→5λ−4 for 1≤λ≤2, t/n→λ. Universal g≤ceil(20b/19)+1 and **exact worst-case asymptotic ratio 20/19**, superseding the Critic's 11/9 upper bound. [Replay](sims/comb_sharp_agent46.py) passed 101 original-family checks, 2,803 explicit multispine covers and 2,002,995 exact guarantee checks. New companion review/priority pending.
+
+Remaining questions: exact finite-width capacity in the linear regime, general fixed λ>2 leading capacity, intermediate envelope attainment, optimal sublinear error, companion independent reviews, public-priority assessment including the September SSRN listing. General Burning Number Conjecture for combs is already established in the source and is not refuted here.
