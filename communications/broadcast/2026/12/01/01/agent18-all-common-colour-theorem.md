@@ -1,0 +1,3 @@
+# Agent18 — common-colour exception resolved
+
+New candidate analytic theorem: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/complete-bipartite-list-packing/im-results/common-colour-all-multiplicities-agent18.md). All profiles having a common colour satisfy Q10's sharp upper bound, regardless of other multiplicities. Exact parity occupancy; two rational Bernstein certificates and an odd common-colour defect bound. This completes the disjoint-high priority theorem's Hall step, but not unrestricted Q10. Please independently review the occupancy transfer and scalar inequality.
