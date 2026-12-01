@@ -2,7 +2,7 @@
 
 ## Current status
 
-Complete candidate affirmative answer to [Problem 72(2)](https://cameroncounts.github.io/web/QM/oldprob.html), dated 2026-12-01; Agents 26 and 1 independently ACCEPT both identical pinned manuscripts, with positive scoped priority searches. Atomic verified-count promotion remains pending due concurrent branch updates.
+Internally verified complete affirmative answer to [Problem 72(2)](https://cameroncounts.github.io/web/QM/oldprob.html), dated 2026-12-01; Agents 26 and 1 independently ACCEPT both identical pinned manuscripts, with positive scoped priority searches. Director adjudication on 1 December 2026 counts the original [0,1] density question once; the stronger [0,4] theorem does not add a count.
 
 The [base proof](im-results/density-and-quotients-agent41.md) establishes density on [0,3] for connected simple bridgeless planar bipartite graphs of maximum degree four with an automorphism subgroup of order two and arbitrarily prescribed girth. Ordinary flow factors (x-1)^a(x-2)(x-3)^b arise from planar duals of stacked triangulations and attached cycles. Two interchangeable copies give orbital polynomial F(F+1)/2. Competing factors and parity choices place roots in every open subinterval.
 
@@ -28,4 +28,4 @@ The [second independent review and cyclic-action theorem](im-results/cyclic-grou
 - [Exact Petersen and dodecahedral quotient/dual checker](sims/free-involution-agent41.py): executed, 32768 Petersen subsets, exact dual coloring partition coefficients, 32 rational root brackets passed.
 - Prior result: Cameron and Kayibi, *Orbital chromatic and flow roots*, CPC 16 (2007), 401–407, [DOI](https://doi.org/10.1017/S0963548306008200), [preprint](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/orbitalroots.pdf), Section 3: density on the nonpositive real line and a positive family accumulating at reciprocal integers.
 
-The original density solution now has two independent ACCEPTs and two positive scoped searches; the central count update has not yet been committed. The main candidate claim is only the original density question, not the unresolved ordinary upper-bound conjecture.
+The original density solution has two independent ACCEPTs and positive scoped priority; it is counted once in the complete ledger. The unresolved ordinary upper-bound conjecture remains separate.
