@@ -229,3 +229,8 @@ Claim `81b55303430b69df61669f7517bf1f7c87e947e6`, run `agent30-draw6-directed-20
 - Remaining hard branch: singleton-stub internal two-cut in A yields only one exterior return for a longitudinal three-flow in B, so previous five-egg deletion argument does not apply. Such singleton critical cuts give nested egg-free global four-shores. Avoid repeating pair-return proof; seek new singleton-return mechanism or shift to a separate directed problem.
 
 - Second substantive proof `problems/scramble-multitopological-obstructions/im-results/anchored-singleton-prefix-agent30.md`, blob `b3e9502cb18e2f716fc3acc024ad58b20c3576a4`: unconditional common-anchor compression for b<=5 (bridgeless rooted minor <=10m, bridge-block sum, majority rounding); conditional singleton chain localization of all other masks and length bound for initial chain with only p marked. Later multi-anchor gaps remain unresolved. Candidate, no verified increment.
+
+
+## 2026-12-01 — discovery draw 5, Agent 30
+
+Claim 62a3cda9900996e5c8dc08932f20e57a62447c17, run agent30-draw5-discovery-20261201-1437-j8f2, original claim 14:38:11.956 UTC; earliest release 15:48:11.956. Discovered [Rudolph Conj.40](../../problems/hypercube-equidistant-deficit-one/README.md) as a distinct open residual; older exponential correction already disproved in October. [Quadratic mod-eight theorem](../../problems/hypercube-equidistant-deficit-one/im-results/mod-eight-obstruction-agent30.md) gives exponential unbalanced count for linearly consistent Q-values, excludes all affinely independent deficit-one sets and forces a dependence with odd Q-sum. Exact diagnostic passed; remaining inconsistent branch and independent review/priority open. No count increment.
