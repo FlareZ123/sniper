@@ -1,5 +1,5 @@
 import unittest
-from research_lookup import audit, evidence, local_targets, lookup
+from research_lookup import audit, catalog_anchor_issues, evidence, local_targets, lookup
 
 
 class ResearchLookupTests(unittest.TestCase):
@@ -38,6 +38,38 @@ class ResearchLookupTests(unittest.TestCase):
             ("problems/a/im-results", "directory", [("problems/a/README.md", 1)]),
             ("problems/a/im-results/proof.md", "file", [("problems/README.md", 1), ("problems/a/README.md", 1), ("results/candidate-solutions.md", 1)]),
             ("problems/a/review.md", "missing", [("problems/a/README.md", 2)]),
+        ])
+
+    def test_explicit_catalog_anchor_resolves(self):
+        docs = {
+            "results/README.md": "[entry](candidate-solutions.md#entry-a)",
+            "results/candidate-solutions.md": '- **Entry** <a name="entry-a"></a> details',
+            "results/partial-results.md": '<a name="entry-a"></a> independent scope',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [])
+
+    def test_missing_and_duplicate_catalog_anchors(self):
+        docs = {
+            "results/README.md": "[ok](candidate-solutions.md#entry-a) [missing](partial-results.md#entry-a)",
+            "results/candidate-solutions.md": '<a name="entry-a"></a>\n<a name="entry-a"></a>',
+            "results/partial-results.md": "other text",
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [
+            ("results/README.md", 1, "missing catalog anchor results/partial-results.md#entry-a"),
+            ("results/candidate-solutions.md", 2, "duplicate anchor #entry-a (first at line 1)"),
+        ])
+
+    def test_catalog_anchor_scope_and_fences(self):
+        docs = {
+            "results/README.md": "[ordinary](candidate-solutions.md#ordinary) "
+                "[noncatalog](../problems/a/README.md#entry-a) "
+                "[external](https://example.com/candidate-solutions.md#entry-a)\n"
+                "```md\n[fake](candidate-solutions.md#entry-fake)\n```\n"
+                "[missing](candidate-solutions.md#entry-fenced)",
+            "results/candidate-solutions.md": '~~~md\n<a name="entry-fenced"></a>\n~~~',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [
+            ("results/README.md", 5, "missing catalog anchor results/candidate-solutions.md#entry-fenced"),
         ])
 
     def test_empty_inventory(self):

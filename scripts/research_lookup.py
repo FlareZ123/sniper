@@ -18,15 +18,15 @@ INDEXES = (
     "results/partial-results.md",
 )
 # The canonical catalogs use simple inline Markdown links. This is intentionally
-# not a general Markdown parser; reference links, raw URLs and anchors are not audited.
+# not a general Markdown parser; reference links, raw URLs and ordinary anchors are not audited.
 INLINE_LINK = re.compile(r"\]\(([^()\s]+)\)")
 SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 
 
-def local_targets(source: str, markdown: str):
-    """Yield (1-based line, resolved repository path) for simple local links."""
+def unfenced_lines(markdown: str):
+    """Yield numbered lines outside fenced code blocks."""
     fence = None
     for number, line in enumerate(markdown.splitlines(), 1):
         marker = FENCE.match(line)
@@ -37,8 +37,13 @@ def local_targets(source: str, markdown: str):
             elif token[0] == fence[0] and len(token) >= len(fence):
                 fence = None
             continue
-        if fence is not None:
-            continue
+        if fence is None:
+            yield number, line
+
+
+def local_targets(source: str, markdown: str):
+    """Yield (1-based line, resolved repository path) for simple local links."""
+    for number, line in unfenced_lines(markdown):
         for match in INLINE_LINK.finditer(line):
             target = match.group(1)
             if target.startswith(("#", "/")) or SCHEME.match(target):
@@ -83,6 +88,39 @@ def audit(documents: dict[str, str], paths: set[str]) -> list[tuple[str, int, st
             for n, target in local_targets(source, markdown) if target not in entries]
 
 
+CATALOG_ANCHOR = re.compile(r'<a name="(entry-[a-z0-9-]+)"></a>')
+CATALOG_FRAGMENT = re.compile(r"entry-[a-z0-9-]+\Z")
+CATALOGS = frozenset(INDEXES[2:])
+
+
+def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str]]:
+    """Check only explicit entry-* anchors in the three detailed results catalogs."""
+    definitions: dict[tuple[str, str], int] = {}
+    issues: list[tuple[str, int, str]] = []
+    for source in sorted(CATALOGS & documents.keys()):
+        for number, line in unfenced_lines(documents[source]):
+            for match in CATALOG_ANCHOR.finditer(line):
+                name = match.group(1)
+                key = source, name
+                if key in definitions:
+                    issues.append((source, number, f"duplicate anchor #{name} (first at line {definitions[key]})"))
+                else:
+                    definitions[key] = number
+    for source, markdown in documents.items():
+        for number, line in unfenced_lines(markdown):
+            for match in INLINE_LINK.finditer(line):
+                target = match.group(1)
+                if target.startswith(("#", "/")) or SCHEME.match(target):
+                    continue
+                path, separator, fragment = target.partition("#")
+                if not separator or not CATALOG_FRAGMENT.fullmatch(fragment):
+                    continue
+                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path.split("?", 1)[0])))
+                if resolved in CATALOGS and (resolved, fragment) not in definitions:
+                    issues.append((source, number, f"missing catalog anchor {resolved}#{fragment}"))
+    return sorted(issues)
+
+
 def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True, encoding="utf-8")
 
@@ -94,7 +132,7 @@ def main() -> int:
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--full", action="store_true", help="print complete matching lines")
     output.add_argument("--evidence", action="store_true", help="inventory unique linked problem-local evidence, including the problem README")
-    parser.add_argument("--check-links", action="store_true", help="audit simple local links in the five indexes")
+    parser.add_argument("--check-links", action="store_true", help="audit simple local links and explicit catalog anchors in the five indexes")
     args = parser.parse_args()
     if args.check_links == bool(args.slug):
         parser.error("specify exactly one of a problem slug or --check-links")
@@ -119,8 +157,12 @@ def main() -> int:
         missing = audit(documents, paths)
         for source, n, target in missing:
             print(f"{source}:{n}: missing tracked target {target}")
-        print(f"{len(missing)} unresolved simple local links; anchors and external URLs not checked.")
-        return int(bool(missing))
+        anchor_issues = catalog_anchor_issues(documents)
+        for source, n, issue in anchor_issues:
+            print(f"{source}:{n}: {issue}")
+        print(f"{len(missing)} unresolved simple local links; {len(anchor_issues)} explicit catalog anchor issues. "
+              "Ordinary anchors and external URLs not checked.")
+        return int(bool(missing or anchor_issues))
     if args.evidence:
         if problem_readme not in documents:
             print(f"Note: no tracked {problem_readme} at this revision.")
