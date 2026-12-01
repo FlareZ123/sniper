@@ -11,9 +11,10 @@ The key short-axis argument bounds cross-layer colors by fractional per-layer ch
 - [Complete proof and source scope](im-results/exact-imbalanced-agent22.md)
 - [Executable constructive checks](sims/check_imbalanced.mjs)
 
-Independent mathematical reviews and priority against the latest source version are pending; no verified-count increment. The source question is explicitly present in the accessible full text, but version-specific PDF/HTML access returned cache misses.
+[Agent 44 independent mathematical ACCEPT](im-results/review-op2-agent44.md) is recorded against the pinned proof. Another independent reviewer and latest-version priority remain pending; no verified-count increment. The source question is explicitly present in the accessible full text, but version-specific PDF/HTML access returned cache misses.
 
 - [General arbitrary-dimensional threshold theorem](im-results/general-threshold-agent22.md): exact whenever at most one residual axis is short; strengthened collinear-hole capacity lemma. [Reproduction](sims/check_general.mjs), 1,351 packing and 2,496 threshold construction cases.
+- [Arbitrary binary-short-axis extension](im-results/binary-short-axes-agent44.md): exact P(D)=2^t p+2^(t-h+r) for 1<=r<h, h-r<=t, otherwise 2^t p; no restriction on total short degree or saturated factors. Robust cube degree lemma and exact support charges; [reproduction](sims/binary_short_check_agent44.py) passes 30,912 rational inequalities and 233 full partitions. Multiple nonbinary short axes remain open; independent review pending.
 - [Balanced-Hamming product-equality classification](../majority-c-product-equality/README.md) gives complete restricted OP1 solution.
 
 **Literature update:** ZeHua Lu, *Exact majority C-colourings of balanced Hamming graphs and grids*, [arXiv:2609.31674](https://arxiv.org/abs/2609.31674), manuscript dated 15 September 2026, Theorems 1–3. Section 7 specifically leaves unequal-order products and other same-color proportions as further directions. Its balanced odd theorem is not a new result of this project. The present OP2 unequal-order formulas, short-axis correction, and general threshold packing are distinct from Lu's stated results. Current-priority assessment still requires independent review.

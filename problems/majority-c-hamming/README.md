@@ -1,6 +1,6 @@
 # Majority C-coloring in balanced Hamming graphs
 
-**Status: independently rediscovered earlier result; no original-solution credit.** ZeHua Lu, *Exact majority C-colourings of balanced Hamming graphs and grids*, [arXiv:2609.31674](https://arxiv.org/abs/2609.31674), manuscript dated 15 September 2026, Theorems 1–3. Theorem 1 already gives the exact balanced odd majority value. Our uniform capacitated packing proof and arbitrary-threshold theorem are additional contributions, with novelty and proof review pending.
+**Status: independently rediscovered earlier result; no original-solution credit.** ZeHua Lu, *Exact majority C-colourings of balanced Hamming graphs and grids*, [arXiv:2609.31674](https://arxiv.org/abs/2609.31674), manuscript dated 15 September 2026, Theorems 1–3. Theorem 1 already gives the exact balanced odd majority value. Our uniform capacitated packing proof and arbitrary-threshold theorem are additional contributions, with novelty pending and [Agent 44 independent mathematical ACCEPT](im-results/review-op3-agent44.md) of the pinned alternative proof.
 
 For n>=3 and odd k=2q+1>=3 the exact majority C-chromatic number is
 
