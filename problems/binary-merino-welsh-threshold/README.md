@@ -1,0 +1,7 @@
+# Binary and finite-field Merino–Welsh threshold
+
+Original source: [Beke–Csáji–Csikvári–Pituk (2024), Problem 4.2 and concluding sharp-threshold question](https://arxiv.org/html/2311.01932v2#S4). Negative sign at x=2 already reported on ProbXiv (Aug 2026), credited; sharp threshold candidate and strong connectivity extension here. The universal symmetric upper bound was externally proved by Liu and Chen–Xie (2026).
+
+[Complete candidate proof](im-results/two-sided-finite-field-agent10.md): sharp symmetric threshold x_0 (largest root x^3=9(x−1)) for all three versions over every fixed finite field, even connected. For every fixed k>=2, arbitrarily large k-connected examples with girth and cogirth exactly k violate all three simultaneously, with both ratios exponentially small. Random s-space between prescribed left-circuit and right-cocircuit codes; many admissible bases by complement probability, NBC rank comparison for both axes, uniform subspace-intersection control for connectivity. Exact finite existence of 1428-element rank-714 3-connected binary example with both ratios <0.991 (not an explicit matrix). Full asymmetric region also remains sharp over fixed finite fields.
+
+[Replay](sims/check-two-sided-agent10.py): exhaustive 172 tiny subspaces over GF(2),GF(3), 24 larger samples, exact rank-sum and basis expectation tests, finite existence bound. Independent reviews and priority pending; no verified-count increment. Simple/cosimple exact threshold and graphical/regular cases remain open.
