@@ -5,15 +5,18 @@ struct EComp {int x,y,w,z;}; // z=-1 singleton; w,z are port IDs 0..5, group ID 
 struct Option {int c,e,sx,sy;};
 struct EdgeSearch {
  int s,full,maxM,mixed,pure0,pure1,q; vector<int> masks; vector<EComp> comps; array<int,MAXS> inc{},adj{},d{},col{},same{}; Index original[MAXS],bad[MAXS],improved[MAXS][6];
- long long graphs=0,structural=0,portpass=0,critical=0,pruned=0; array<array<int,6>,MAXS> order{}; int singletonMask=0;bool stop=false;
+ long long graphs=0,structural=0,portpass=0,critical=0,pruned=0; array<array<int,6>,MAXS> order{}; int singletonMask=0,active=0;bool stop=false;
  EdgeSearch(int n,int t,int p0,int p1,vector<int>a):s(n),full((1<<s)-1),maxM((s+1)/2),mixed(t),pure0(p0),pure1(p1),masks(move(a)){
   while((int)masks.size()<s)masks.push_back(0);sort(masks.begin(),masks.end(),[](int a,int b){int x=__builtin_popcount((unsigned)a),y=__builtin_popcount((unsigned)b);return x!=y?x>y:a<b;});
   for(int v=0;v<s;v++)inc[v]=d[v]=__builtin_popcount((unsigned)masks[v]);
   auto exits=[&](int bit){vector<int> x;for(int v=0;v<s;v++)if(masks[v]>>bit&1)x.push_back(v);return x;};int b=0;
   for(int i=0;i<mixed;i++){auto x=exits(b++),y=exits(b++);assert(x.size()==1&&y.size()==1&&x[0]!=y[0]);comps.push_back({x[0],y[0],i,3+i});}
   for(int g=0;g<2;g++){int p=g?pure1:pure0;int w=mixed+3*g;for(int j=0;j<p;j++){auto x=exits(b++);assert(x.size()==2);comps.push_back({x[0],x[1],w,w+1});w+=2;}for(;w<3*(g+1);w++){singletonMask|=1<<b;auto x=exits(b++);assert(x.size()==2);comps.push_back({x[0],x[1],w,-1});}}
-  q=comps.size();parts(0,0,false);parts(0,1,true);
-  for(int m=0;m<=s/2+2;m++){iota(order[m].begin(),order[m].end(),0);sort(order[m].begin(),order[m].end(),[&](int a,int b){return improved[m][a].cases.size()<improved[m][b].cases.size();});original[m].build(s,inc);bad[m].build(s,inc);for(int w=0;w<6;w++)improved[m][w].build(s,inc);}
+  q=comps.size();parts(0,0,false);
+  for(int m=2;m<=maxM;m++){bool ok=!original[m].cases.empty();for(int w=0;w<6;w++)ok &= !improved[m][w].cases.empty();if(ok)active|=1<<m;}
+  if(!active)return;
+  parts(0,1,true);
+  for(int m=0;m<=s/2+2;m++){iota(order[m].begin(),order[m].end(),0);sort(order[m].begin(),order[m].end(),[&](int a,int b){return improved[m][a].cases.size()<improved[m][b].cases.size();});original[m].build(s,inc);bad[m].build(s,inc);if(active>>m&1)for(int w=0;w<6;w++)improved[m][w].build(s,inc);}
  }
  void put(Index &idx,array<int,MAXS> sup){Scenario sc;sc.same=same;for(int v=0;v<s;v++){sc.budget[v]=2*sup[v]-inc[v];int ns=__builtin_popcount((unsigned)same[v])-1;if(sc.budget[v]<-min(4-inc[v],ns)||(!inc[v]&&!ns))return;}idx.cases.push_back(sc);}
  vector<Option> options(EComp e,bool split,int del){int hx=split?e.w/3:0,hy=split?e.z/3:0;int x=col[e.x],y=col[e.y];int cs[4]={hx,hy,x,y};sort(cs,cs+4);int nc=unique(cs,cs+4)-cs;vector<Option> out;
@@ -25,7 +28,7 @@ struct EdgeSearch {
  void parts(int v,int k,bool split){if(v<s){if(k>s/2+1)return;for(int c=0;c<=k+1;c++){col[v]=c;parts(v+1,max(k,c),split);}return;}
   int cnt[MAXS+1]={};for(int w=0;w<s;w++)cnt[col[w]]++;int singles=0;for(int c=split?2:1;c<=k;c++)singles+=(cnt[c]==1);if(singles>(split?0:1))return;
   for(int v=0;v<s;v++){same[v]=0;for(int w=0;w<s;w++)if(col[v]==col[w])same[v]|=1<<w;}
-  if(split){if(k+1<=maxM)generate(k+1,true,-1);return;}
+  if(split){if(k+1<=maxM&&(active>>(k+1)&1))generate(k+1,true,-1);return;}
   if(!singles&&k+1<=s/2+1)generate(k+1,false,-1);if(k>=2&&k<=maxM)for(int w=0;w<6;w++)generate(k,false,w);
  }
  bool structure(){for(int v=0;v<s;v++)if(!d[v])return false;

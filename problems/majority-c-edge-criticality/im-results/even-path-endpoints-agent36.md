@@ -16,4 +16,4 @@ A singleton has distinct exits by simplicity. For a pair p,q with a common exit 
 
 These restrictions do not assert that even-induced paths are impossible. A preliminary template scan of 7,355 hub-resource graphs with an endpoint leaf had no critical example; Theorem 1 now explains that failure for the entire template. A further 450 distinct-port odd-cycle resource assignments with one or two mixed pairs and no endpoint leaves also failed; this is only an exploratory finite family, not a proof about all even-edge cores.
 
-**Subsequent construction:** [18-vertex planar single-edge even core](single-edge-core-agent36.md) shows that the path case is possible, with exactly one decreasing edge. The finite exclusion through order 16 and exact upper bound 18 leave the minimum in that subclass at 17 or 18.
+**Subsequent construction:** [18-vertex planar single-edge even core](single-edge-core-agent36.md) shows that the path case is possible, with exactly one decreasing edge. The finite exclusion through order 17 and upper bound 18 prove the exact minimum in that subclass is 18.
