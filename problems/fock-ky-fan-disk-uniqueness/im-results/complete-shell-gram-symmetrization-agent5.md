@@ -74,7 +74,7 @@ All entries of the finite Gram matrices are continuous under this convergence be
 
     D_n(E) >= D_n(B_V)                                      (4)
 
-for every n and every bounded measurable E. No uniqueness of determinant minimizers is asserted (volume-preserving complex affine changes also preserve these determinants).
+for every n and every bounded measurable E. The subsequent [affine rigidity and capacity companion](gram-determinant-affine-rigidity-and-capacity-agent5.md) proves that the minimizers are exactly complex affine ellipsoids, including the density extension, and deduces the sharp Fekete–Leja volume inequality and logarithmic-growth psh lemniscate theorem.
 
 ## 5. Tensor powers turn (4) into the sharp unrestricted sublevel bound
 
