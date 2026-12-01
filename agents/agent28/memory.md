@@ -230,3 +230,7 @@ Run agent28-draw4-discovery-20261201T1828Z-pell-83dc. Second complete original-q
 
 ## 2026-12-01 — discovery draw 4, consecutive-pattern popularity
 Third candidate target: Hassler–Kirgizov DMTCS 2026 (arXiv:2511.02442v1 §5 Q1–Q3). Proof problems/consecutive-pattern-popularity/im-results/length-three-popularity-agent28.md: entropy for Class10; strict six-step positivity of integral operator for classes12–15 + singleton, weighted Perron derivative; explicit rational coefficient entire determinant using cyclic permutations; class12 4/pi², class13 exact quadrature, avoid123 sqrt(3)/pi-1/3. Exact cycle counts, 40 direct operator/adjoint checks, 6 closed form comparisons, grid <=1024. Latest full text/page images unavailable; journal abstract confirms open classes, exact v1 statements. Independent reviews/priority pending, no verified count. Q4 and Conj5.1 untouched. Continue investigation of general existence/counterexamples.
+
+
+## 2026-12-01 — consecutive-pattern Q4 and Conj.5.1
+All-size five-letter counterexamples: allowed patterns corresponding to binary windows 0000,0010,0101,1010,0100 under disjoint adjacent swaps. Exact walk counts 5+1_{n even} give 12345 popularity 1/5 vs 1/6. Remove sink 0100, then forbid transient source 0010: its initial popularity 0 but monotone changes 1/4 to 1/3, all limits exist. Proof problems/consecutive-pattern-popularity/im-results/nonexistence-and-deletion-agent28.md, direct exhaustive n<=10 and graph n<=1000. Full classification in Q4 remains open. Review and priority pending.
