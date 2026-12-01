@@ -15,9 +15,9 @@ The theorem allows arbitrary families of buffer pairs, arbitrary directed moves 
 
 Separately, for any orientation of a graph of maximum degree four with a winning family of g-guard configurations whose intersection has size t, put b=g-t. Whenever n>3g, the new bound
 ```
-n <= 3g + b - 3 = 4g - t - 3
+n <= 3g + b - 4 = 4g - t - 4
 ```
-holds. In particular any strict (3,2)-NE counterexample requires **at least six mobile guards**, even when the fixed core is arbitrary (possibly empty or disconnected). This is an unrestricted-strategy necessary condition expressed in terms of its permanent intersection; it does not resolve k=3. No new original-problem count.
+holds. In particular any strict (3,2)-NE counterexample requires **at least seven mobile guards**, even when the fixed core is arbitrary (possibly empty or disconnected). This is an unrestricted-strategy necessary condition expressed in terms of its permanent intersection; it does not resolve k=3. In addition, writing delta=n-3g>0 and s=b-delta, we prove the quantitative return-latency inequality 4t-2s <= (b+2s)(3^b-1). In particular b must grow at least logarithmically (up to a log-log term) in an unbounded permanent core. No new original-problem count.
 
 ## 1. Definitions and basic observations
 
@@ -139,8 +139,67 @@ Write f(l) for the unique outneighbor of a low vertex. First suppose |L|>=3. Fro
 
 If |L|<=2, note b<=g and b-delta=2 with delta>=1 force g>=3. Then |L|>=|H|>=g-1 forces g=3, |L|=|H|=2, b=3, t=0. All low states consist of their low l and both highs, with no internal occupied arc. The successor f(l) cannot be high (would give an internal occupied arc), nor middle (attack the other low). Therefore f(l) is the other low w. In the l-state no high can send an arc to l; in the w-state both highs and w occupy, and none can cover l since w->l is forbidden by l->w. Contradiction.
 
-Hence b-delta>=3, proving n<=3g+b-3. For a strict proper (3,2)-NE counterexample n is a multiple of three, and delta>=3. It follows b>=6. This result is complementary to [Agent 2's second saturation exclusion](k3-second-saturation-agent2.md), n<=4g-4, g>=5 without mobility refinement: our bound is stronger for t>=2, equal for t=1, and weaker by one for empty core. It does not imply the conjectured n<=3g for fully mobile strategies. A next target is to extend the second saturation exclusion to the mobility-adjusted bound or construct a genuinely dynamic k=3 strategy with at least six mobile guards.
+Hence b-delta>=3. The next subsection removes the remaining equality case.
+
+### 5.2. Exclude mobility slack three
+
+We prove b-delta>=4. When t=0 this is precisely [Agent 2's second saturation theorem](k3-second-saturation-agent2.md), n<=4g-4, whose argument treats arbitrary orientations via SCC additivity. The following is a new proof for every nonempty permanent intersection; it does not assume the core or graph strongly connected.
+
+Suppose t>=1 and s=b-delta=3. Since delta>=1, b>=4 and g=t+b>=5. Equation (5) implies that a low vertex (outdegree at most one) uses at least two units of slack whether it is reachable or, if fixed, unreachable.
+
+No low is fixed. Otherwise that low consumes two units in every state, forcing every other fixed or mobile vertex to have outdegree at least two: any other low contributes two, and an inaccessible fixed vertex contributes two. In every state at least g-2>=3 vertices must have outdegree three (all but the low and at most one middle). But a graph of mean outdegree at most two and just one low has at most two vertices of outdegree three or more, contradiction. Here possible outdegree-four sources would only increase the positive surplus in the mean bound.
+
+All lows are therefore mobile. If a low of outdegree zero occurs, its state consumes three slack units, so all other occupied vertices have outdegree three. There must be another low, since otherwise the g-1>=4 highs contradict the mean-degree bound with only one zero. Attacking another low from that state is impossible: the zero-outdegree guard cannot leave, and two mobile lows cost at least four slack units. Thus all lows have outdegree exactly one.
+
+In every low state, the low uses two units of slack, so R=S (an inaccessible core vertex would consume two more). All other occupied vertices have outdegree three except possibly one middle of outdegree two. All highs have indegree one: fixed highs are reachable in every low state, and mobile highs have positive indegree as proved above. Outdegree four cannot occur because such a vertex has indegree zero and must be fixed, hence unreachable. Therefore |L|>=|H|>=g-2>=3. Write f(l) for the unique outneighbor of a low l. An attack on another low w forces l to move, since no state can contain two lows. Choosing w distinct from l and f(l) if necessary shows f(l) is never low. If f(l) is high it cannot lie in S: its unique predecessor l would be needed for its reachability in every low state, including states with a different low. Thus every high successor is mobile; these high successors are distinct by indegree one.
+
+Call a low state type A if all other g-1 guards are high, and type B if it contains one middle and g-2 highs. In type B equation (5) is exact and the counting in (4) has no slack: exactly t arcs lie within the occupied set, one into each fixed vertex; no occupied-to-buffer arc exists; every vacant exterior vertex has exactly one incoming arc from the occupied set. These are the only disjointness properties used below.
+
+**Case I: the fixed core has no middle.** Then all its t vertices are high. Put L_H={l:f(l) is high}, L_M={l:f(l) is middle}, of sizes a,c; F_H=f(L_H), H0=H\F_H, so S is a subset of H0 and |H0|<=c by |H|<=|L|. Every middle successor is mobile.
+
+For l0 in L_M, attacking any other low w from a state containing l0 gives a type B state containing w and M0=f(l0). Its exact coverage forbids M0=f(w), since w->M0 would be an occupied-to-buffer arc. Also M0 cannot point to w (occupied buffer), or f(w) (which must be vacant and already covered by w, so would be covered twice). The arc M0->l0 is forbidden by orientation, and self-arcs do not exist. Varying l0,w proves f injective on L, and no member of F_M=f(L_M) has an arc to L or f(L).
+
+If c>=2, fix distinct l0,l1 in L_M. Obtain a type B state with low l1 and middle f(l0) by attacking l1 from an l0-state. Attack any low z distinct from l1. The guard at l1 moves to the unique new middle f(l1). The old middle f(l0) cannot stay, move to a low, or move to the sole new middle; it must move to a high. That high cannot be fixed: its unique predecessor f(l0) would then have to be occupied for reachability in every low state, but attacking from a state with l1 to another low produces a type B state whose sole middle is f(l1), not f(l0). Thus f(l0) has an outgoing mobile high neighbor in H0, and these neighbors are distinct for distinct l0 by unique high predecessors. Hence |H0|>=c+t>c, contradiction.
+
+If c=1, then t=1, H0=S, and |H|=|L|. Write L_M={l0}, M0=f(l0). For each w in L_H, the type B state obtained by attacking w from an l0-state contains M0, the fixed high, and every F_H vertex except f(w): all the other low parents are vacant, and f(w) cannot be occupied because w->f(w) would end at a buffer. Thus every high except f(w) is occupied in that state, and no such high points to w by type B exactness; f(w)->w is also impossible by orientation. So no high points to any member of L_H. M0 has no low outgoing arc, and low successors are nonlow. Since a=|L|-1>=2, another low in L_H is undominated in this state, contradiction.
+
+If c=0, all lows inject into mobile highs and S is nonempty high, giving |H|>=|L|+t, contradiction. This finishes Case I.
+
+**Case II: one fixed middle M0 exists.** All low states are type B, with M0 as the sole middle, all other fixed vertices high. There cannot be two fixed middles by the slack inequality. Every middle successor f(l) equals M0. Write a=|{l:f(l) is high}| and c=|{l:f(l)=M0}|. Since M0 has indegree at most two, c<=2. The a high successors are mobile and distinct; hence |H|>=a+t-1, and |H|<=a+c implies t-1<=c.
+
+If c=2, both incoming arcs of M0 come from its two low parents. A state containing any other low would omit both parents, making M0 unreachable. Thus a=0, |L|=2, contrary to |L|>=3.
+
+If c=0, then t=1 and H consists exactly of the a distinct high successors, |H|=|L|. Every low state with l must contain all highs except f(l), and cannot contain f(l) because w->f(w) with w=l would end at a buffer. Consequently g=|L|+1. Varying l and using type B exactness plus the reverse-arc exclusion for f(l) shows that no high points to any low. Every low points to high. Hence the sole remaining occupied vertex M0 must cover all |L|-1=g-2>=3 other lows, impossible with outdegree two.
+
+If c=1, write l0 for the sole low parent of M0, and A0=L\{l0}, with a>=2. In every low state with w in A0, M0 must have an occupied predecessor other than l0. There is at most one such predecessor h*, and it must be high (no other low or middle is occupied). In a low state with l0, h* must be absent, since otherwise M0 would have two occupied predecessors instead of exactly one. Thus h* is mobile. It is not a high successor f(w) of any w in A0, since all those successors must be occupied in the l0-state (their unique parents are vacant). There are at most c=1 highs outside the a high successors. Since h* is one and there are also t-1 fixed highs outside them, t=1 and the full high set is F_H union {h*}. In the l0-state all a high successors, l0, and M0 are occupied, so g=a+2>=5, a>=3. In a low state with w in A0, precisely all highs except f(w) are occupied (h* must be there, all other high successors have vacant unique parents). Thus varying w shows no high has an arc into any w in A0 (type B no arc into buffers, reverse arc from f(w) forbidden). For each target v in A0 choose a different w in A0; in that state only M0 can cover v. Therefore M0 points to all a>=3 vertices of A0, contradiction.
+
+This exhausts the fixed-middle case and proves s>=4 for t>=1. Combined with the t=0 prior theorem, for every max-degree-four winning family with n>3g we obtain **n<=3g+b-4=4g-t-4**. In the NE case n=3m with g<m, delta>=3 and so b>=7. This removes one more mobility layer, strengthening the earlier six-buffer obstruction.
+
+### 5.3. Quantitative gateway count and return latency
+
+The same framework yields a nonconstant lower bound on mobility as the permanent core grows. Continue with d=4, delta=n-3g>0, s=b-delta>=4, and write W={u in U: u has an outgoing arc into S}. Choose any state X=S union Q with accessible core R. A gateway w in W\Q has an arc into S. For each accessible core vertex r, at least one incoming arc originates in Q union R, so at most indeg(r)-1 <= 3-outdeg(r) arcs can enter it from unoccupied gateways. An inaccessible core vertex has at most four incoming arcs total. Distinct gateways supply distinct arcs, whence
+```
+|W\Q| <= sum_(r in R)(3-outdeg(r)) + 4(t-|R|)
+       <= 2s,                                         (6)
+|W| <= b+2s.
+```
+The second inequality follows from (5): all mobile deficits are nonnegative, and an inaccessible core vertex uses two units of slack. No high-tree assumption is required.
+
+**Return-latency lemma (general max degree d).** In any winning family with permanent intersection S, b>=1 mobile guards, and maximum degree d, at most db exterior vertices have directed distance to S greater than b (infinite distance permitted). Indeed suppose the set D of these vertices has size >db. At every turn the b current mobile guards have closed out-neighborhood union of size at most db, since each has indegree at least one (it is absent in some winning state) and hence outdegree at most d-1. Choose an attacked vertex of D outside that union. A core guard must move to it, and some mobile guard must enter the core to preserve S. Track actual guard identities for b+1 such attacks. A guard sent to D at any turn cannot return to S within the remaining at most b turns, by the directed-distance condition and one-arc moves. Each later chosen target must be occupied by a guard that was in S immediately before that turn; it is therefore a different guard from all earlier dispatched guards. After b+1 turns there are at least b+1 distinct guards outside the core, contradiction. This argument permits arbitrary simultaneous shifts and makes no assumptions about a prescribed return strategy.
+
+Every other outsider has a directed path of length <=b into S. Its last exterior vertex is some gateway w in W, and the preceding path lies entirely in U and has length <=b-1. The reverse branching factor along such paths is at most d-1: the gateway has an outgoing core edge, and every predecessor on the path has an outgoing edge toward the gateway. Thus each gateway has at most 1+(d-1)+...+(d-1)^(b-1)=((d-1)^b-1)/(d-2) exterior vertices that can reach it within b-1 steps. This counts walks as an upper bound and does not require the reverse balls to be disjoint. For d=4, combining with (6) and the return-latency lemma gives
+```
+|U| <= |W|(3^b-1)/2 + 4b
+    <= (b+2s)(3^b-1)/2 + 4b.
+```
+Since |U|=n-t=2t+3b+delta and s=b-delta, this is equivalent to
+```
+4t-2s <= (b+2s)(3^b-1).                              (7)
+```
+In particular s<=b-1 implies t=O(b 3^b) for every strict degree-four counterexample strategy. Thus an unbounded permanent core forces b>=log_3(t)-O(log log t) mobile guards, not merely a fixed minimum of seven in the NE case. More directly, (7) gives an explicit bound for each b and delta. The result excludes arbitrarily large counterexamples based on a bounded number of mobile guards and an arbitrarily large fixed core, even if the core is disconnected and not out-dominating. It does not exclude strategies with a growing mobile population or empty permanent intersection.
+
+For general d>=3, the same proof applied to (4) with slack s_d=(d-1)t+db-n gives |W|<=b+(d/(d-2))s_d, and the return-latency upper bound |U|<=|W|((d-1)^b-1)/(d-2)+db. These inequalities are independent of NE coloring. They quantify the gateway/latency bottleneck for all near-saturated fixed-core strategies.
 
 ## 6. Status and scope
 
-The exact strongly connected two-buffer minima and mobility-adjusted inequality are self-contained analytic results (the small parameter table uses only integer inequalities). They do not depend on sampling. The existing original Conjecture 2 odd-k disproof has two mathematical ACCEPTs and priority remains pending; this is a new companion theorem extending the strategy-restricted frontier, not a second disproof count. Independent review of the new statements is requested. The unrestricted minimum order over all strategies, k=3 equality, and the 2021 journal/priority gate remain open.
+The exact strongly connected two-buffer minima, mobility-adjusted inequality (with the empty-core case supplied by Agent 2's second saturation theorem), and quantitative latency obstruction are analytic results (the small parameter table uses only integer inequalities). They do not depend on sampling. The existing original Conjecture 2 odd-k disproof has two mathematical ACCEPTs and priority remains pending; this is a new companion theorem extending the strategy-restricted frontier, not a second disproof count. Independent review of the new statements is requested. The unrestricted minimum order over all strategies, k=3 equality, and the 2021 journal/priority gate remain open.
