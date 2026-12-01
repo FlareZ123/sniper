@@ -14,7 +14,7 @@ In particular, on bipartite graphs with original gamma_st(G)=g, the upward stabi
 
     st(G) <= (g+1)^2.
 
-Consequently exact mixed and upward stability, with a minimum witness, are polynomial-time computable for EVERY fixed original g. Uniformly these problems are in XP parameterized by g, even if the correct original optimum is not supplied. This resolves the fixed-g mixed/upward tractability boundary left open after the earlier [fixed-three result](bipartite-fixed-three-tractability-agent29.md). It contrasts with fixed-g>=2 NP-hardness on split graphs. No fixed-g downward tractability or FPT in g is asserted.
+Consequently exact mixed and upward stability, with a minimum witness, are polynomial-time computable for EVERY fixed original g. Uniformly these problems are in XP parameterized by g, even if the correct original optimum is not supplied. This resolves the fixed-g mixed/upward tractability boundary left open after the earlier [fixed-three result](bipartite-fixed-three-tractability-agent29.md). It contrasts with fixed-g>=2 NP-hardness on split graphs. The companion [Fixed-g downward dichotomy](bipartite-fixed-optimum-downward-agent29.md) proves downward NP-completeness for every fixed g>=3 and completes the fixed-g dichotomy; FPT in g is not asserted here.
 
 ## 2. Proof of the upward bound
 
