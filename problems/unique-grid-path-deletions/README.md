@@ -19,9 +19,20 @@ The proof covers arbitrary simple paths, including nonmonotone paths. It uses Ag
 
 Earlier partial results: [asymptotic dual barriers](im-results/asymptotic-two-agent22.md), [constant gap](im-results/constant-gap-agent22.md), [endpoint charges](im-results/endpoint-gap-agent22.md), [one-deletion gap](im-results/one-deletion-gap-agent32.md).
 
+## Rectangular extension and thin strips
+
+[Exact unrestricted rectangle theorem](im-results/exact-rectangles-agent32.md) gives K(h,w)=h+w-5 for both h,w>=5, without monotonicity. The new transverse-thin capacity and endpoint-saturation argument handles two positive-surplus components even in elongated rectangles.
+
+[Exact all-length transfer certificates](im-results/strip-transfer-agent32.md) give the remaining thin cases (2<=h<=w):
+- K(2,w)=floor(w/2)
+- K(3,w)=floor(3w/4)
+- K(4,4)=4; K(4,w)=w-1 for w>=5.
+
+The standard-library [transfer replay](sims/strip-transfer-agent32.py) detects a complete normalized min-plus frontier-vector period, proving infinitely many widths from finite exact integer computation. It additionally certifies the general formula independently for fixed heights 5,6,7. Thus the analytic rectangle and transfer results together supply a complete candidate classification for every rectangle with both dimensions >=2.
+
 ## Exact prescribed-path subclasses
 
-[Contact-run theorem](im-results/boundary-path-exact-agent22.md) proves the exact M+N−3 minimum for the prescribed boundary L path in rectangular grids [0,M]×[0,N], M,N≥4 (hence 2n−5 for square side n≥5). The method also gives exact straight-row boundary path deletion minima floor(n/2), ceil(3(n−1)/4), and n−1 for strip heights 2,3,≥4. The unrestricted path conjecture remains open.
+[Contact-run theorem](im-results/boundary-path-exact-agent22.md) proves the exact M+N−3 minimum for the prescribed boundary L path in rectangular grids [0,M]×[0,N], M,N≥4 (hence 2n−5 for square side n≥5). The method also gives exact straight-row boundary path deletion minima floor(n/2), ceil(3(n−1)/4), and n−1 for strip heights 2,3,≥4. These earlier prescribed-path results are subsumed for opposite corners by the unrestricted candidate theorem; the same-row strip results remain separate.
 
 ## Exact finite computation
 
