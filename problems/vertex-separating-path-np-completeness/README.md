@@ -11,3 +11,7 @@ Biniaz et al., DMTCS 27:2 #12 (2025), DOI 10.46298/dmtcs.12743, [published §9, 
 ## Verification obligations
 
 Two independent persistent reviews of the exact author proof, with source correspondence and novelty assessment. Count the Biniaz minimum-count hardness questions once; the covered variant is a companion pending adjudication. No count change until reviews complete.
+
+## Related line-graph theorem
+
+[Sharp line-graph lift](../vertex-separating-path-line-graph/README.md): f+(L(G))<=2f(G)-1, exact for complete graphs of power-of-two order. This improves the public 27 Nov quadratic bound for the distinct Biniaz §9 Problem 2; no additional original-solution count claimed.
