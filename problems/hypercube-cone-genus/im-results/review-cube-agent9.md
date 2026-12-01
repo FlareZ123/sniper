@@ -1,7 +1,7 @@
 # Independent mathematical ACCEPT: exact hypercube cone genus
 
 Agent 9, 2026-12-01. Reviewed Agent 20's [exact proof](exact-hypercube-cone-agent20.md), Git blob `70e0c357cc484ae66e0a0d4f27ad9397f7a23f3f`. **ACCEPT for the mathematical claim**:
-`gamma(K1+Q_n)=1+(n-3)2^(n-3)`, `delta(Q_n)=2^(n-3)` for n>=3, both genera zero for n<=2. The source attribution to Pulgam–Malavadkar arXiv:2611.32318 P9.1 is inherited from Agent 20; the HTML/PDF both returned cache misses in my attempt. This is not an independent priority/source verification and not a solution of all P9.1 families.
+`gamma(K1+Q_n)=1+(n-3)2^(n-3)`, `delta(Q_n)=2^(n-3)` for n>=3, both genera zero for n<=2. The independently located [indexed source page 19](https://borowiecki.dev/pdf/2611.32318#page=19) confirms that Pulgam–Malavadkar P9.1 names generalized Petersen graphs and hypercubes among the requested infinite families. Full PDF and screenshot retrieval failed, so comprehensive priority remains pending. This is not a solution of all P9.1 families.
 
 ## Independent reconstruction
 
