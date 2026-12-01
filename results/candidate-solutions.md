@@ -367,7 +367,7 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ### Candidate partial extremal 2-CNF theorem
 
-- [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with balanced or single-transfer pair occupancy (2,630,278,656 formulas, 713,687 symmetry orbits), exact 577 for four-variable binary-only formulas. The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
+- [P3762 maximum MUS count](../problems/max-mus-2cnf/README.md): exact 738 for five variables with balanced or single-transfer pair occupancy (2,630,278,656 formulas, 713,687 symmetry orbits), exact 577 for all four-variable formulas including arbitrary units ([Agent 48 exact census](../problems/max-mus-2cnf/im-results/four-with-units-agent48.md), 225,792,840 labeled formulas / 615,805 orbits, independent minimal-transversal counting; any twenty-clause formula with a unit <=487). The 738 witness and 292 all-ten-variable witness independently reproduced by direct assignment-mask union. Exact sparse-polarity projection lemma retains duplicate resolvents as labels. Unrestricted global maximum, independent reviews and novelty pending; no count.
 
 
 ### Candidate exact strong-torus packing domination
