@@ -125,6 +125,10 @@ All estimates involve finite truncations at coefficient degree \(D-k\), avoiding
 
 For the simpler sufficient threshold, the cubic term guarantees \(1200m/\epsilon^2\le(N-2)\epsilon/8\) and \(\epsilon\ge1/(N+1)\). The remaining logarithmic terms are at most \(3m^2\log(N+1)\), since \(m+B\le m^2\), \(\log(2/\epsilon)\le2\log(N+1)\), and \(\log(2m+1)\le m^2\log(N+1)\). The second threshold term makes this at most \(3(N-2)\epsilon/16\). Their sum is strictly below \((N-2)\epsilon/2\); also \(D\ge m(N-1)(N-2)/2\) ensures \(D\epsilon\ge2B\). This proves the corollaries.
 
+## Subsequent refinement
+
+The [free-energy and square-root-scale theorem](class1-deficit-free-energy-agent5.md) identifies the sharp constant ζ(3), proves individual deficit-count asymptotics and relative norm stabilization above ζ(2)/u², and improves the coefficient band to O_m(N^(-1/2)). The present simpler estimates remain useful ingredients and explicit fixed-fraction bounds.
+
 ## Scope
 
 The new ingredients are the time-slab deficit estimate, the independent nonrise run lower construction, and their quantitative consequence for shrinking rather than fixed coefficient fractions. The stable series's growth is proved in sharp order but its leading constant is not identified. The theorem does not prove positivity of all coefficients between the known low-degree and high-degree bands; the remaining middle-low range and finite cases are open. No original-solution count increment. Source statement and previous work are in the [dossier](../README.md); mathematical review and independent external-priority assessment remain pending.
