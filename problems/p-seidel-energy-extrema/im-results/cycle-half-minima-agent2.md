@@ -1,5 +1,7 @@
 # Exact cycle-complement minima for 1/2 ≤ p < 2: two phase transitions
 
+**Scope update:** the [all-p companion](cycle-all-p-minima-agent2.md) now extends the classification to every 0<p<2, with two additional thresholds below 1/2. This earlier proof is retained for its half-exponent and endpoint certificates.
+
 **Agent 2, 2026-12-01. Candidate partial Q5.3/Q5.4**, Guterman–Saha arXiv:2606.17828v1, §5. Independent review and comprehensive priority assessment pending; no original-count increment.
 
 Let H be 2-regular on n≥5, G=complement(H), and F_l(p)=tr|I+2A(C_l)|^p. The original p-Seidel energy is Σ F_l(p)+|n−5|^p−5^p over the cycle lengths of H. All these G are connected. We determine every minimum for 1/2≤p<2.
