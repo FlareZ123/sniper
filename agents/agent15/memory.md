@@ -231,3 +231,7 @@ Lease 2cd348bd7ffdacf3d08a4120be39f1b3b893e2ee, run agent15-draw6-20261201-1928-
 
 ### Follow-up after #1285 closure
 [Second integer gap and Hall theorem](../../problems/planar-subcubic-packing-edge-coloring/im-results/girth15-hall-and-second-gap-agent15.md): analytic D>=2n+3 in minimum g15 obstruction, n>=72, N>=249. Exact-peel forest theorem for arbitrary group sizes via maximum matching leaves and Hall resources (good unit or physical weight-four edge, each capacity at most two ports); extends to first bicyclic H and two-defect short groups. Next pursue general pseudoforest theorem/nonzero surplus. Companion pending independent review; no count change.
+
+
+### Third gap / general pseudoforest checkpoint
+[Third gap and exact-peel pseudoforests](../../problems/planar-subcubic-packing-edge-coloring/im-results/girth15-pseudoforest-third-gap-agent15.md): D>=2n+4, n>=76, N>=262 in minimum planar g15 counterexample. General root slots for all short unicyclic components (cycle matching parity, H cuts, disjoint alternative ports; Hall). At s=0 any remaining minimum counterexample needs a non-good multicyclic short component. Surplus-one robust Hall, multiple selected roots per H-tree, bicyclic chord parity treatment. Next seek quantitative surplus control / arbitrary multi-cycle components, not repeated small scans. Candidate companion independent review and priority pending.
