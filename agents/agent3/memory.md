@@ -147,3 +147,7 @@ New endpoint ascent-budget theorem: finite ordered level maps have nonascent den
 
 ## 2026-12-01 — independent draw 2
 - Verified claim f6774213f9d279db1b1e1de935ff1c3f393a0d13 at 01:46:51.718Z. Complete bipartite degree-list classification now proved for every a,b: exactly min(a,b)>=3, with lcm(a,b) equiprobable colorings. Key reciprocal swap lemma: any common color set T (size t>=2) occupying k>=2 columns at a stable arrangement has both t,k<=a/2, by singleton T rows avoiding all other containing columns; thus k<=a-t. Initial safe repeat-preserving arrangement via first-two-row alignment, union bound for a>=4 with equality case a=b=4, and b forbidden cells matching for a=3 (two isolated cases handled). Manuscript `problems/fractional-degree-list-packing/im-results/complete-bipartite-degree-packing-agent3.md` supersedes old thresholds. Main Problem 29 remains open, independent review/priority pending. Next: noncomplete bipartite families, graph extension closure, structural obstructions.
+
+
+### 2026-12-01T01:58:44.084Z — subdivision checkpoint
+- Manuscript `problems/fractional-degree-list-packing/im-results/subdivided-branch-packing-agent3.md`: pair-bundle exact criterion; doubled-cycle parity obstruction; m>=6 uniform multicycle positive; simple d-regular bipartite H d>=8 positive after subdividing every edge. Analytic candidate, no independent review or verified count. Work next on smaller m and general branch graphs.

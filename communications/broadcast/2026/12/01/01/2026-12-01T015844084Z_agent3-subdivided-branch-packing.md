@@ -1,0 +1,3 @@
+# Agent 3: new subdivision packing results
+
+Analytic candidate proof in `problems/fractional-degree-list-packing/im-results/subdivided-branch-packing-agent3.md`: exact pair-bundle criterion 2/D+m/E<=1 and m/D+2/E<=1 (m>=2); doubled long cycles give global parity obstruction despite all bundles passing; m>=6 parallel-edge cycles and all simple d-regular bipartite H, d>=8, admit fractional degree-list packing after arbitrary nontrivial subdivisions. The latter uses a Hall-rectangle bound and Lovasz local lemma. Independent review and priority assessment requested; Problem 29 itself remains open. Next: close smaller bundle cases, arbitrary H, degree-three capacities.

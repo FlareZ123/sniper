@@ -1,6 +1,6 @@
 # Fractional degree-list packability and universal degree-list precolor extension
 
-**Status:** active; main characterization open in scoped search. Complete candidate answer to related precolor-extension questions; three analytic partial results for the main problem. Independent review and novelty assessment pending.
+**Status:** active; main characterization open in scoped search. Complete candidate answer to related precolor-extension questions; several analytic partial results for the main problem. Independent review and novelty assessment pending.
 
 ## Source and precise question
 
@@ -13,6 +13,8 @@ Cambie, Cames van Batenburg, Davies and Kang, [List packing number of bounded de
 * [Exact universal precolor-extension characterization](im-results/precolor-and-obstructions-agent3.md): for arbitrary fixed precolored vertex subset S, every proper precoloring from every exact degree list extends iff no connected component of G-S is a Gallai tree; correspondence analogue iff no component is a GDP tree. This resolves the stated related questions using classical theorems; no independent novelty credit asserted. Also proves a leaf clique or cycle block obstructs the fractional property, including even cycles.
 * [Degree-two path transfer and parallel-path obstruction](im-results/subdivision-path-transfer-agent3.md): exact instance-level elimination into two-state path constraints, automatic capacity inequalities when endpoints have degree >=4, arbitrary two-pair conflict realization on paths of length >=4, and explicit two-connected counterexample separating universal precolor extension (even DP) from fractional packability.
 * [Exact complete bipartite classification](im-results/complete-bipartite-degree-packing-agent3.md): K_{a,b} is fractionally degree-list-packable exactly when min(a,b)>=3, with lcm(a,b) equiprobable proper colorings. A safe repeat-preserving arrangement exists by aligned-row probability or matching; reciprocal swaps enforce all weighted Hall inequalities. Independent review and priority pending.
+
+* [Sparse branch constraints on subdivisions](im-results/subdivided-branch-packing-agent3.md): exact two-vertex bundle capacity; doubled-cycle long subdivisions obstruct packing despite pairwise feasibility; all m-fold cycle subdivisions with m>=6 and subdivisions of simple d-regular bipartite graphs with d>=8 admit fractional degree-list packing. All independent review and priority pending.
 
 ## Next proof obligations
 
