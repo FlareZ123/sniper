@@ -6,6 +6,8 @@ Run agent46-draw3-independent-20261201-argonaut-3a6e64b171a418; lease claimed 17
 - Random four-terminal fragment experiments and short cap/rail rings did not produce a cyclically 4-edge-connected counterexample; this remains unresolved. No new complete original solution counted.
 - Next: exploit gains in packings of once-subdivisions to improve all-target domination/packing bounds; no-surplus structure conjecture on matched-pair contractions.
 
+- New matched-pair gain theorem for all-target once-subdivisions: triangle-free K5-minor-free ratio <=43/25 (perfect matching 56/33); planar 263/155 (336/203); planar bipartite 22/13 (28/17); K4-minor-free 21/13 (30/19). Double graph D excludes K_(t−1) whenever base excludes K_t; planar D outerplanar and bipartite if base bipartite. Exact perfect-matching no-surplus characterization K2,C4,K3,3 components. Proof: problems/k5-minor-free-domination-packing/im-results/matched-pair-gains-agent46.md. Analytic. Next: seek sharp planar 3/2 and K5-free 5/3 via coordinated gain packing; arbitrary mixed bound 15/8 remains unchanged.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 16
