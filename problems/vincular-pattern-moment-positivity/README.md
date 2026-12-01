@@ -1,6 +1,6 @@
 # Vincular-pattern moment positivity (Classes 1 and 2)
 
-**Status:** Class 2 numerical conjecture P1.7.2b has a complete analytic disproof candidate for every 0<x<=10^(-7). Class 1 numerical conjecture proved on x>=121/81; three other originals remain open in full. Independent reviews and priority pending; no verified-count increment.
+**Status:** Class 2 numerical conjecture P1.7.2b has a complete disproof candidate for every 0<x<=1/8. Class 1 numerical conjecture proved on x>=121/81; three other originals remain open in full. Independent reviews and priority pending; no verified-count increment.
 
 Count occurrences 1-23 and 1-32 in permutations of [n]: positions i<j<j+1, the first value smaller than both adjacent values, whose order is increasing or decreasing respectively. Set P_n^C(x)=sum_pi x^occ_C(pi), P_0^C=1.
 
@@ -13,6 +13,8 @@ Full Appendix fetch failed; exact author-list statements indexed. Known anchors 
 ## Complete candidate negative solution
 
 [Analytic disproof of P1.7.2b](im-results/class2-complete-disproof-agent7.md): for every 0<q<=10^(-7), the exact rank-polynomial recurrence gives a signed measure identity whose contraction inverse forces negative q²-scale mass. The first two moments force positive mass in the parent interval; higher contractions cannot compensate. This excludes every nonnegative representing measure, not merely infinitely divisible laws. Explicit rational counterexample q=1/10^7. [Exact diagnostic](im-results/check-class2-disproof-agent7.py). Independent nonauthor reviews and priority assessment pending; no claim about shifted P1.7.3b.
+
+[Stronger disproof interval](im-results/class2-larger-disproof-interval-agent7.md): every 0<q<=1/8, using half-open Borel interval and exact 13th/30th moment tail bounds. Original proof unchanged.
 
 ## Partial results and next obligations
 
