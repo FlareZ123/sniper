@@ -129,9 +129,7 @@ least the original one in (6). Hence
 \(M(\ell_p^n)\le M(\ell_p^3)\).
 For \(n\ge3\) the reverse inequality follows by zero padding.
 This is also the elementary three-row proof behind the more
-general fixed-weight scalar diagonal equivalence. Lee's original
-dimension reduction concerns the Hlawka property; here the
-argument retains the exact multiplicative constant.
+general fixed-weight scalar diagonal equivalence. Lee's original dimension-reduction proof (Theorem 4.3) also implicitly preserves the norm-sum ratio, by fixing the three numerator norms and minimizing the denominator. The dual LP argument here makes that quantitative conclusion explicit.
 
 ## 2. Optimal upper bound from the endpoint
 
@@ -303,10 +301,7 @@ This is (8). Conversely, disjoint supports make each individual
 norm \(a\,3^{1/p}\) and each complementary pair sum norm \(2a\),
 proving attainment.
 
-This also gives the equality classification for real scalar
-\(L_p\) whenever the corresponding optimized dual norm and
-weighted scalar row formulation are available; the finite-dimensional
-assertion above needs no measure-theoretic compactness.
+The equality classification extends to arbitrary real scalar \(L_p\) without measure-theoretic compactness. For norming dual functions U_j of a primal optimizer, the pointwise weighted scalar cost equals M^q as before (a measurable minimizing center is continuous in the scalar row, and bounded by the maximum of the four point values). Approximate the three U_j in L_q by finite simple functions of norms at most one, rescaling on their common finite partition. The weighted quotient norm is Lipschitz in the three U_j, by the triangle inequality in the weighted four-function quotient, so the scalar cost converges to M^q. Compress each approximating triple to dimension three by (7), with the same lambda. Compactness in dimension three gives a convergent subsequence attaining M^q. Step 1 then forces lambda uniform. Steps 2–3 work pointwise and under integration, proving (8) for scalar L_p. For real or complex Hilbert-valued L_p, the Gaussian isometry transfers equality; if two original g_j were nonzero simultaneously on a positive-measure set, their Gaussian images would both be nonzero almost surely there, contrary to scalar disjointness. See Section 4 of [the endpoint equality theorem](endpoint-equality-agent7.md) for the precise argument. Thus (8) classifies all finite-exponent maximizers also in Hilbert-valued L_p.
 
 ## 5. General L_p and Hilbert-valued consequences
 
