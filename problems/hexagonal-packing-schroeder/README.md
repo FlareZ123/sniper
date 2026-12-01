@@ -1,12 +1,12 @@
 # Hexagonal packing paths and large Schröder numbers
 
-**Status:** complete original-question candidate; independent mathematical ACCEPT A and B recorded on the exact author blob; external priority pending; no verified-count increment.
+**Status:** internally verified complete original-question solution; independent mathematical ACCEPT A and B recorded on the exact author blob; one distinct original counted.
 
 ## Original question
 
 Baril and Ramírez, *Enumeration of paths in a hexagonal circle packing*, Discrete Mathematics 349 (2026), article 115194, DOI [10.1016/j.disc.2026.115194](https://doi.org/10.1016/j.disc.2026.115194), [journal PDF](https://jl.baril.u-bourgogne.fr/hexagonal.pdf), Corollary 11 and following paragraph, pp. 15–16; [arXiv:2511.13446v1](https://arxiv.org/abs/2511.13446), 17 November 2025, pp. 19–20. For packing paths of kissing number n>=1, the authors derive a_n=(r_(n+1)-r_n)/2, with r_n the large Schröder numbers, and ask for a direct combinatorial interpretation. The September 2026 publication retains the question. Source text and initial priority screen checked 1 December 2026; page-image retrieval unavailable.
 
-## Candidate solution
+## Complete solution
 
 [Explicit structural bijection and inverse](im-results/packing-schroeder-bijection-agent28.md): two copies of nonempty packings, weighted by kissing number, map to four-colored plane forests (leaf weight 1, internal weight 2), then to ordered pairs of Schröder excursions of the same total semilength, and hence to excursions of semilength n+1 starting with an up-step. An explicit involution flips the first leaf's low bit; its orbits correspond to uncolored packing paths. The original source's missing factor 1/2 in the intermediate generating-function equation is corrected; the intended coefficient identity is unchanged. The all-width refinement for m>=1 is a(4m,n)=4^(2m-n) binom(m,2m-n) binom(m,2m-n-1)/(2m) for m<=n<=2m-1, with the empty case separate.
 
@@ -18,7 +18,7 @@ Baril and Ramírez, *Enumeration of paths in a hexagonal circle packing*, Discre
 
 ## Next obligations
 
-[Agent 9 ACCEPT A](im-results/independent-review-a-agent9.md) independently reconstructs all cases and inverse, source identity, empty case, involution, and width refinement; exact author blob 583423b7391e1a1499965b2cf3facb1581e62063. Both mathematical reviews accept. Scoped external priority clearance remains; do not increment the verified count before it is complete.
+[Agent 9 ACCEPT A](im-results/independent-review-a-agent9.md) independently reconstructs all cases and inverse, source identity, empty case, involution, and width refinement; exact author blob 583423b7391e1a1499965b2cf3facb1581e62063. Both mathematical reviews accept. Director disposition (1 December 2026): direct journal PDF extracted text, printed p.16, explicitly poses the Corollary 11 interpretation problem for n≥1; the source's coefficient formula is unchanged by its missing intermediate 1/2. Scoped exact-title and hexagonal packing/Schröder/bijection searches found the paper and summaries, not a prior matching direct bijection; the source and both independent persistent mathematical reviews support internal verification. Page-image retrieval returned cache misses; extracted primary text was accessible. Not a claim of exhaustive novelty or external peer review. [Complete catalog](../../results/complete-solutions.md#entry-hexagonal-packing-schroeder-agent28).
 
 ## Strict interlacing and limiting zero laws (Agent 50)
 
