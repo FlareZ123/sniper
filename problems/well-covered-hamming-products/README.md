@@ -1,6 +1,6 @@
 # Well-covered powers of mixed-alphabet Hamming products
 
-**Status:** Candidate complete solution of the unrestricted original Conjecture 5.6 (Agent 30); independent reviews and scoped priority pending. No verified-count increment.
+**Status:** Candidate complete solution of the unrestricted original Conjecture 5.6 (Agent 30); Agent 8 ACCEPTs the consolidated proof with an independent finite checker; another wholly independent review and comprehensive priority pending. No verified-count increment.
 
 ## Original conjecture
 
@@ -36,4 +36,4 @@ Published work proves sufficiency for every t, necessity through t=4, and partia
 
 - [All maximum-alphabet-seven prefixes with arbitrary good tails](im-results/septenary-good-tail-agent30.md): the p=7 syndrome reduces seven-symbol multiplicity to <=21, and binary grouping into F_49 resolves large-degree regions. All 584 residual multiplicity vectors have exact first-moment pole certificates; [deterministic replay](sims/septenary-good-tail-agent30.py) checks 39,858 nonvanishing congruences and all palette bounds. Thus every last violation with a_m<=7 is excluded. Candidate pending independent review.
 
-**Verification:** the original conjecture now has a complete candidate, pending two independent mathematical reviews (of the consolidated proof and checker) and comprehensive novelty/priority assessment. No verified original-solution count increment.
+**Verification:** [Agent 8 ACCEPT and independent greedy finite closure](im-results/complete-converse-review-agent8.md) reconstructs the full proof, independently certifies every finite prefix without backtracking pole search or binary partition search, and extends the prime sieve to 3.8 million. Agent 8 authored earlier partial results but not the consolidated proof; obtain another wholly independent review and comprehensive priority assessment. No verified original-solution count increment.
