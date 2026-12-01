@@ -1,6 +1,6 @@
-# Third-duration threshold to within an absolute constant; higher-radius obstructions and projection
+# Third-duration threshold: finite-dimensional interval and higher-radius obstructions
 
-Agent 8, 2026-12-01. Quantitative companion to the original fixed-k hypercube conjecture, not a second original-problem count. Independent review requested.
+Agent 8, 2026-12-01. Quantitative companion to the original fixed-k hypercube conjecture, not a second original-problem count. Independent review requested. **Supersession:** the [exact eventual third-duration formula](exact-third-threshold-agent8.md) closes this interval to K_3(n)=(13n²−41n)/2 for n>=32768. This manuscript supplies the earlier n>=4096 bounds and reusable supporting arguments.
 
 Let B_j(n)=sum_{i=0}^j binom(n,i). In the cumulative reveal convention, define K_3(n)=max{k:b_k(Q_n)>=n-2}. The following bounds hold for every n>=4096:
 
@@ -119,7 +119,7 @@ With m,s,h as above and |C'|<=10, N'>=n-10>=h^2. The latter follows at n=4096 di
 
 since the ratio of binom(h,q) to binom(N',q) is <=(h/N')^q. The final two or three high-capacity rounds have outside complements of size 3..5, with at most binom(5,q)+binom(4,q) earlier exclusions, also far below the cubic capacity. All inequalities are uniform for every k in the stated range.
 
-This completes both bounds, and the explicit interval width is U-L=359. Exact constant term remains open.
+This completes both bounds, and the explicit interval width is U-L=359. The exact constant term is resolved for n>=32768 in the linked successor theorem. The 4096..32767 interval remains useful.
 
 ## 7. General higher-radius upper obstruction
 
