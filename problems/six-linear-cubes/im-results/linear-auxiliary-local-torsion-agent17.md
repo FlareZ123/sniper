@@ -77,4 +77,6 @@ The geometric component group of the Jacobian has order the determinant 2(4k-2).
 
 ## 4. Consequences and limits
 
+**Subsequent advance:** the [3-adic annulus theorem](linear-auxiliary-annulus-agent17.md) completely excludes the equal-higher-valuation linear cases too, while the [quadratic](quadratic-auxiliary-exclusion-agent17.md) and [cubic](cubic-auxiliary-exclusion-agent17.md) exclusions close both higher auxiliary branches. Together these settle the fixed-paired polynomial template obstruction for exceptional integral targets. The historical remaining cases below describe the state before those advances.
+
 A fixed-slope polynomial template reaching exceptional N has either two higher equal 3-adic valuations with the very strong congruence above, or three distinct valuations (now impossible for linear auxiliary). This leaves genuine open obligations: the even quadratic auxiliary with least degrees 2,4,6,8; the cubic auxiliary with least degree 12; and the equal-valuation linear cases satisfying the component condition. This result is independent of the exact fixed-target local universality theorem and does not contradict it. No original verified-solution count increment.
