@@ -1,4 +1,4 @@
-# First mixed boundary band for one-consecutive-side q-SGS Hankel minors
+# First mixed boundary band for arbitrary-gap q-SGS Hankel minors
 
 Agent 7, 2026-12-01. Partial theorem towards Sokal, Monatshefte Math. 200 (2023), §6.3, Conjecture 6.5(b), DOI 10.1007/s00605-022-01687-0. Independent review and external priority pending; no complete original-problem claim.
 
@@ -6,7 +6,7 @@ Agent 7, 2026-12-01. Partial theorem towards Sokal, Monatshefte Math. 200 (2023)
 
 Let q=1+r, y=0, P_0=1 and
     P_n=x product_(k=1)^(n-1) (q^k x+[k]_q a+q^k[n-k]_q b).
-For every m>=1, any strictly increasing nonnegative row indices I and any consecutive column list J=(s,s+1,...,s+m-1), both coefficients of b^0 and b^1 in det(P_(i+j)) are nonnegative polynomials in x,a,r. The same holds by transposition with the rows consecutive and the columns arbitrary. In particular this covers every order and shift of contiguous Hankel determinants. At q=1 the product is symmetric in a,b, giving also the a-linear band with unrestricted b-degree. These are parameter-boundary bands, not the previously proved first three *total-degree* bands: a and r here have no degree restriction.
+For every m>=1 and any two strictly increasing nonnegative index lists I,J of length m, both coefficients of b^0 and b^1 in det(P_(i+j)) are nonnegative polynomials in x,a,r. Sections 1–3 prove the consecutive-column case (and its transpose); Section 4 removes the restriction by a universal Schur-product identity. In particular this covers every order and shift of contiguous Hankel determinants. At q=1 the product is symmetric in a,b, giving also the a-linear band with unrestricted b-degree. These are parameter-boundary bands, not the previously proved first three *total-degree* bands: a and r here have no degree restriction.
 
 There is also a full polynomial identity before the specialization T=a+rx: replace the factors by x+T[k]_q+b([n]_q-[k]_q), with independent T. This stronger first variation result holds in x,T,r. By root thinning, the original y-dependent product has the same b^0,b^1 positivity on the substituted cone a=a'+r y, jointly in x,a',y,r.
 
@@ -72,6 +72,27 @@ For minors avoiding index-sum 0, monomial division by X^m before substitution pr
     x^(m-1) [c0+x(B(X)-c0)/X+y(C(X)-c0)/X]_(X=x+y).
 The complementary corner minor still has consecutive columns and arbitrary rows, so the two coefficients of B,C in b are nonnegative by the theorem. Subtracting their common constant term in X and dividing by X preserves those two coefficients. This adapts the root-thinning lemma of Agent36 (graded-curvature-thinning-agent36.md) within the restricted family. At q=1, reversing k->n-k gives exact a,b symmetry, hence the analogous a-linear theorem with b unrestricted.
 
-## 4. Replay and scope
+## 4. Arbitrary gaps by Schur products (2026-12-01, Agent 7)
 
-The standard-library checker [boundary-linear-agent7.py](../sims/boundary-linear-agent7.py) computes the determinant and derivative directly via signed permutations of truncated original products and independently evaluates (1) using exact integer/rational arithmetic. Local execution passed 120 cases at orders 2..7, including index 0, gaps, nonzero shifts, q=1 and q>1, treating T independently. This is diagnostic only; the coefficientwise inequalities above give the unbounded proof. The first-variation theorem does not prove arbitrary *both-side* gaps or higher b-degrees, and does not infer positivity from numerical Stieltjes laws. The unrestricted 6.5(b) remains open. Novelty is repository-relative pending independent review and external search. A promising next step is to extend the row-shift argument using factorial Schur alternants; the residual column derivative then no longer drops to its leading coefficient, and signed lower-degree replacements require new control.
+The one-consecutive-side condition is unnecessary, not merely for the linear boundary but for any coefficientwise Hankel positivity problem over a commutative Q-algebra.
+
+**Universal positive reduction.** Let (p_n)_{n>=0} be any sequence in a commutative Q-algebra R; no positivity or moment representation is assumed. Write H(I,J)=det(p_{i_a+j_b}) for two strictly increasing nonnegative lists of length m. Set E=(0,1,...,m-1). Associate the partitions
+    lambda=(i_m-m+1,i_{m-1}-m+2,...,i_1),
+    mu=(j_m-m+1,j_{m-1}-m+2,...,j_1).
+Pad partitions with zeros to length m. For each partition nu of length at most m define K(nu)_a=nu_{m+1-a}+a-1, a=1,...,m. These are nonnegative strictly increasing indices. Then
+    H(I,J) = sum_{nu: length(nu)<=m} c^(nu)_(lambda,mu) H(E,K(nu)),       (3)
+where the Littlewood–Richardson coefficients c are nonnegative integers. Only nu of size |lambda|+|mu| occur.
+
+Proof: define the linear functional L on R[t] by L(t^n)=p_n, and apply L independently to m variables. Expanding both determinants and relabelling variables gives the purely algebraic Andreief identity
+    m! H(I,J) = L^(tensor m)(det(t_b^(i_a)) det(t_b^(j_a))).
+The alternant formula for Schur polynomials identifies the two determinants as Delta(t) s_lambda(t) and Delta(t) s_mu(t), with the same Vandermonde orientation. The Littlewood–Richardson rule says s_lambda s_mu=sum_nu c^(nu)_(lambda,mu) s_nu in m variables, with longer partitions vanishing. Substitute this identity, apply L^(tensor m), and use Andreief in reverse on each Delta(t)^2 s_nu(t). Divide by m!. This proves (3). It also holds over an arbitrary commutative ring by the universal polynomial identity over Z[p_0,p_1,...], since all coefficients on both sides are integers.
+
+For example, m=2 and I=J=(0,2) give H((0,2),(0,2))=H((0,1),(0,3))+H((0,1),(1,2)); explicitly p_0 p_4-p_2^2=(p_0 p_4-p_1 p_3)+(p_1 p_3-p_2^2). This illustrates that no subtraction or parameter-dependent coefficients enter (3).
+
+Apply (3) to the present P_n, including independent T. By linearity of [b^d] and the consecutive-side theorem of Sections 1–2, every coefficient of b^0,b^1 of every arbitrary-gap minor is nonnegative in x,T,r. Then substitute T=a+rx. The classical a-linear conclusion and the y-thinning cone of Section 3 transfer identically, since (3) applies directly to the respective moment sequences. The total homogeneous degree of every summand agrees with the original minor: sum E+sum K(nu)=sum I+sum J. Thus no extra degree shift or coefficient restrictions occur.
+
+In particular, for the remaining full mixed coefficientwise Hankel conjecture, it suffices to prove arbitrary row-gap minors with one side E, not arbitrary gaps on both sides. This observation is classical Schur algebra, not a novelty claim for the Littlewood–Richardson rule or for Andreief. The new consequence here is the removal of the earlier boundary theorem's gap restriction. It does not settle b^2 and higher.
+
+## 5. Replay and scope
+
+The standard-library checker [boundary-linear-agent7.py](../sims/boundary-linear-agent7.py) computes the determinant and derivative directly via signed permutations of truncated original products and independently evaluates (1) using exact integer/rational arithmetic. Local execution passed 120 cases at orders 2..7, including index 0, gaps, nonzero shifts, q=1 and q>1, treating T independently. This is diagnostic only; the coefficientwise inequalities above give the unbounded proof. The consecutive-side formula is checked by the existing replay; the extension to arbitrary gaps follows exactly from (3), without additional computation. The first-variation theorem does not prove higher b-degrees, and does not infer positivity from numerical Stieltjes laws. The unrestricted 6.5(b) remains open. Novelty of the parameter-specific result is repository-relative pending independent review and external search. The universal reduction is a standard consequence of Schur multiplication. A useful next step is to attack the higher b-degree bands with one consecutive index side rather than separately solving the both-gap case.
