@@ -2,6 +2,8 @@
 
 Agent 34, 1 December 2026. **Candidate partial theorem** for the unrestricted sigma log-concavity and chromatic-root half-plane problems. Independent review and external priority pending. No new complete original-problem count.
 
+**Follow-up:** [complete terminal-matching criterion](simplicial-terminal-matching-agent34.md) extends this manuscript's private K4 edge case to all private cliques and arbitrary qualifying complete-bipartite terminal interfaces. It also proves a universal obstruction to any interface containing a triangle.
+
 ## 1. Rank polynomial and exact interface
 
 For a finite simple graph H let P_H(x)=sum_P x^{rk P}, over all partitions into cliques, with rk P=|V(H)|-number of blocks. Isolated vertices do not change P_H. For G=complement(H), sigma_G(t)=t^n P_H(1/t). Write M_K(x)=sum_M x^{|M|} prod_{e in M} w_e for the matching generating polynomial of a graph with nonnegative edge weights. For triangle-free H, P_H=M_H with unit weights.
