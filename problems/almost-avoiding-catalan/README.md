@@ -1,8 +1,8 @@
 # Almost-avoiding Catalan permutation classes
 
-**Complete affirmative candidate for Brignall–Ekhad–Smith–Vatter, Conjecture 11 (both clauses).** Not yet independently reviewed; no verified solution count change.
+**Complete affirmative candidates for Brignall–Ekhad–Smith–Vatter, Conjecture 11 (both clauses) and Problem 10 (literal injection).** Not yet independently reviewed; no verified solution count change.
 
-Source: Robert Brignall, Shalosh B. Ekhad, Rebecca Smith, Vincent Vatter, *Almost avoiding permutations*, Discrete Mathematics 309 (2009), 6626–6631, DOI [10.1016/j.disc.2009.06.027](https://doi.org/10.1016/j.disc.2009.06.027), [arXiv:2007.15111v1](https://arxiv.org/abs/2007.15111), §4 Conjecture 11. The authors define $C^{+t}$ by deletion of **at most** $t$ entries; it is not bounded occurrence count. They conjecture for every fixed $t$ that both ordinary generating functions for $\operatorname{Av}(231)^{+t}$ and $\operatorname{Av}(321)^{+t}$ belong to $\mathbb Q(x,\sqrt{1-4x})$ (the source says rational in these two quantities). The earlier $t=1$ enumeration is not the new claim. Problem 10 (an explicit length-preserving injection between the two $t=1$ classes) remains separate.
+Source: Robert Brignall, Shalosh B. Ekhad, Rebecca Smith, Vincent Vatter, *Almost avoiding permutations*, Discrete Mathematics 309 (2009), 6626–6631, DOI [10.1016/j.disc.2009.06.027](https://doi.org/10.1016/j.disc.2009.06.027), [arXiv:2007.15111v1](https://arxiv.org/abs/2007.15111), §4 Conjecture 11. The authors define $C^{+t}$ by deletion of **at most** $t$ entries; it is not bounded occurrence count. They conjecture for every fixed $t$ that both ordinary generating functions for $\operatorname{Av}(231)^{+t}$ and $\operatorname{Av}(321)^{+t}$ belong to $\mathbb Q(x,\sqrt{1-4x})$ (the source says rational in these two quantities). The earlier $t=1$ enumeration is not the new claim. Problem 10 asks for a length-preserving injection from the almost-321-avoiders to the almost-231-avoiders with one deletion. The preceding sentence seeks a combinatorial explanation of the strict counting inequality.
 
 ## Result
 
@@ -11,6 +11,14 @@ Source: Robert Brignall, Shalosh B. Ekhad, Rebecca Smith, Vincent Vatter, *Almos
 - **321:** Greene's theorem reduces to fixed bounded tails of RSK shapes. A two-row reflection and Vandermonde convolution write each fixed-tail count, eventually, as a central binomial coefficient times a rational function of the size minus a polynomial. Integrality at large primes forces all poles to be simple negative integers or positive nonintegral half-integers; both types have generating functions in the Catalan square-root field.
 
 The proof is effective for every fixed (t); its finite systems need not be computationally small. [Exact regression script](sims/check-all-t-agent14.py). Regression checks: 703 fixed-tail identities (all partitions of tail size <=5, sizes 24–60); 25 coefficients of the source's empirical (321,t=1) formula; 17,742 exhaustive certificate/profile cases across permutations of sizes 0–7 and t=0,1,2. These are checks of structural ingredients, not the proof of universality.
+
+## One-deletion injection and exact surplus
+
+[Second candidate manuscript](im-results/t1-injection-agent14.md) proves the source's empirical $321,t=1$ formula exactly via a specialized determinant convolution. Subtracting the source's proved Theorem 9 gives
+[
+F_{231,1}-F_{321,1}=x^4 C(x)^4rac{3(1-4x)^{-1/2}-1}{2(1-x)}.
+]
+Every coefficient in lengths at least four is positive; the exact difference counts four Catalan trees, four obligatory atoms, extra atoms, and an optional three-colored balanced word starting up. An explicit polynomial-time structural injection uses a Dyck bijection on ordinary avoiders, and RSK tableau ranking plus finite three-mark Catalan-tree ranking on nonavoiders. Its inverse is explicit on the image. [Implementation](sims/injection-t1-agent14.py) checked all source permutations of lengths 0–7 (2,944), and all 2,569 target nonavoiders' rank/unrank round trips. The map is a rank-based construction, not a local pattern transformation: review the scope of the intended combinatorial explanation before counting Problem 10.
 
 ## Priority and obligations
 
