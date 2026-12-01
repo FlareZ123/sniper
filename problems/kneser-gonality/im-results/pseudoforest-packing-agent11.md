@@ -54,3 +54,7 @@ The previous [separation-pivot inequality](permutation-packing-agent11.md) and v
 For I<=164 apply (1) to the sum, using sum_C |C|=496-I. For I>=165, Section 3 excludes the two cycle lengths, so apply (2). The exact replay evaluates both expressions at all integers in the respective isolate ranges 0..164 and 165..495. Their minimum excesses above 1287 are respectively 257/196 at I=164 and 403587/53900 at I=248. Both contradictions are strict. This proves the theorem.
 
 The remaining case requires at least one component with cycle rank >=2; the argument does not yet resolve all such components. The same residual estimate can be used whenever a suitable global edge budget is established, and the conditioned star-shadow method can be generalized to multi-cycle cores.
+
+## Stronger companion
+
+[Eight-core extension](eight-core-packing-agent11.md) now forces a multicyclic 2-core of order at least nine, through an exact additive leaf-extension identity and a global edge budget.

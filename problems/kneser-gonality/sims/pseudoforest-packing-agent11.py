@@ -121,6 +121,7 @@ def profiles_check():
         margins=[aa*(496-I)+bb*71+2*I+Q(1287*I,150150)*max(Q(0),Q(7*(I-165),33))-1287 for I in range(lo,hi+1)]
         assert min(margins)==expected>0
         print('margin',min(margins),'at',lo+margins.index(min(margins)),flush=True)
+    return profiles
 def pd(A):
     a=[list(r) for r in A];m=len(a);prev=1
     assert all(a[i][j]==a[j][i] for i in range(m) for j in range(m))
