@@ -32,3 +32,21 @@ For M=3 the conditions hold at t=1. For M=5, f_3=3-f_2=2, impossible. For M>=7, 
 
 ## Evidence
 The direct signed-port CSP replay (check-uniform-cube-threepole-agent8.py) enumerated all local assignments with free boundary stubs, not assuming quotient types or zero residue cosets. Every nonzero c for d=1..20 was compared with the formula, 420 exact cases, all passed. The analytic proof handles all radii. Independent review and scoped novelty remain pending.
+
+## Explicit order-admissible counterexamples for every nonzero residue
+**Theorem.** For any d>=1 and any nonzero c modulo L=2d+1, every even N>=34 is the order of a simple 3-vertex-connected cubic bipartite planar skeleton whose long common-residue-c subdivisions have no perfect distance-d code. In particular at every lower-half order-admissible N>=34 there exist both YES and NO skeletons of the same order and the same residue parameters, by the annular construction.
+
+Use vertex 3-sums, which preserve the asserted graph classes (proof in uniform-residue-counting-agent8.md). Replacing a cubic vertex by a cube three-pole adds six vertices; replacing it by a hexagonal-prism three-pole adds ten. There is a simple 3-connected cubic bipartite planar skeleton at every even order n>=14: for n=0 mod 4 use the prism over C_(n/2); for n=2 mod 4 take a prism of order n-6 and 3-sum a cube at a vertex. The prism of order 12 is also available.
+
+If 2c>L, every planar skeleton already fails by the earlier upper-half theorem. Otherwise use the following local contradictions:
+* 4c<=L: one cube three-pole has empty signature. It adds 6.
+* L/4<c<L/3: use the cube three-pole signature BBB, CAA and permutations. Its alphabet is {-c,L-2c,L-3c}; the mates modulo L are respectively {2c-L,3c-L,4c-L}. The two sets are disjoint except when 7c=2L, in which case their only common mate pair is C-C (all equality tests are direct from the strict interval). If 7c!=2L, put cube patches at two adjacent base vertices, making their common edge impossible; adds 12. If 7c=2L, put cube patches at three vertices forming a length-two path; the middle patch would need C on two ports, impossible; adds 18.
+* L/3<c<L/2: every cube patch exposes the positive pin B=L-2c. Its mate 3c-L is strictly positive in [1,d]. Put cube patches at two distinct neighbors of one untouched base vertex. That vertex must use two positive ports, impossible; adds 12.
+* 3c=L: normalized M=3,t=1. Use instead two hexagonal prism three-poles at two distinct neighbors of an untouched vertex. The prism over C6 with vertex 0 deleted, ordered ports (1,6,5), has at d=1,c=1 the unique signed signature (0,1,0) with one local assignment. (Exact finite certificate below.) By the global zero-gcd-coset theorem, every global state at L=3g,c=g scales to d=1,c=1. Orient each prism patch so a zero port connects to the untouched vertex. That vertex would need two +g ports, impossible; adds 20.
+
+In each case choose a base of order N minus the specified increment. For N>=34 this is even and at least 14; the required local adjacency or path exists in every such base. All cap substitutions preserve simple cubic bipartite planarity and 3-connectivity. The local contradictions exclude every global signed state, hence every code. QED.
+
+The bound 34 is uniform and not asserted optimal. For the individual cases, the construction also works whenever the base order exists (e.g. at 3c=L and admissible N=32, use base order 12). This gives a strict limitation of order-based algorithms, not a decision-hardness proof.
+
+### Finite certificate for the hexagonal prism pin
+Label the two cycles 0,...,5 and 6,...,11, join corresponding vertices i,i+6, delete 0. For every subset S of the eleven remaining vertices compute cov(v)=|N[v] intersection S| internally. Keep exactly those with cov(v)=1 at nonports and cov(v)<=1 at ports. Exhaustive enumeration of the 2048 subsets gives just S={1,5,9}; ports (1,6,5) yield (0,1,0) in signed convention (selected=0, uncovered=+1, otherwise -1). This subset test is precisely the port rule at normalized d=1,c=1. The accompanying checker independently reproduces the enumeration. No use of native_decide or untested search assertions.
