@@ -8,10 +8,11 @@ from scipy.optimize import linprog
 spec=importlib.util.spec_from_file_location('convex',Path(__file__).with_name('golden-eight-convex-agent3.py'))
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 
-def extend(A,b,E,f,cols,atoms,groups,hi,all_thresholds=True,singleton=True):
+def extend(A,b,E,f,cols,atoms,groups,hi,all_thresholds=True,singleton=True,dominance=False):
  old=A.shape[1]; nv=old; U=[]; ub=[]; F=[]; fb=[]; qgroups=[]
  def UB(row,rhs=0):U.append(row);ub.append(rhs)
  def EQ(row,rhs=0):F.append(row);fb.append(rhs)
+ qs={}
  ds={s:[] for s,d in cols}
  for s,d in cols:ds[s].append(d)
  # Each q is a full joint law of T and T-v.  For any fixed T the exclusive
@@ -35,6 +36,7 @@ def extend(A,b,E,f,cols,atoms,groups,hi,all_thresholds=True,singleton=True):
      if (i,a,z) in q:row[q[i,a,z]]=1
     EQ(row)
    qgroups.append(this)
+   qs[t,i]={(a,z):j for (ii,a,z),j in q.items() if ii==i}
   for a in ds[t]:
    row={cols[t,a]:-a}
    for (i,d,z),j in q.items():
@@ -81,6 +83,20 @@ def extend(A,b,E,f,cols,atoms,groups,hi,all_thresholds=True,singleton=True):
       for (j,d,z),k in R.items():
        if j==i and d==a and z>=ell:row[k]=-1
       UB(row)
+ if dominance:
+  # Under deletion of another vertex, the retained marked vertex's exclusive loss increases.
+  for (t,i),qt in qs.items():
+   for j,tj in enumerate(t):
+    if not tj:continue
+    s=list(t);s[j]-=1;s=tuple(s)
+    if s[i]==0:continue
+    if sum(s)==1:
+     for ell in range(1,hi[i]+1):
+      row={k:1 for (a,z),k in qt.items() if a-z>=ell};row.update({cols[s,d]:-1 for d in ds[s] if d>=ell});UB(row)
+     continue
+    qsm=qs[s,i]
+    for ell in range(1,hi[i]+1):
+     row={k:1 for (a,z),k in qt.items() if a-z>=ell};row.update({k:-1 for (a,z),k in qsm.items() if a-z>=ell});UB(row)
  def matrix(rows):
   ii=[];jj=[];dd=[]
   for i,row in enumerate(rows):
