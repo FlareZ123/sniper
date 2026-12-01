@@ -12,6 +12,7 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Multiplicative-grid theorem](im-results/psl2-multiplicative-grid-agent21.md): for q any even prime power, every full split-torus split ((q-1)d,q e), de=q+1, is exact. Also handles odd prime powers with d even or e=2, with factor (q-1)d/2 in place of (q-1)d. The multiplicative grid uses a constant column-product compatibility equation and one exceptional column, not prime-field intervals. Removes two full-torus residuals each at q=64 and q=128. [Exact replay](sims/multiplicative_grid_agent21.py).
 - [Characteristic-bit transfer](im-results/psl2-characteristic-transfer-agent21.md): for q=2^s and odd d|q+1 with 3<=d<=s, exact sizes (2(q-1)d,(q/2)(q+1)/d). For every odd s>=3, exact (12(q-1),q(q+1)/12), transferring two bits with d=3. Uniform Artin-Schreier norm proof for s>=17 plus six finite rank/mask certificates. [Checker](sims/two_bit_transfer_verify_agent21.py).
+- [Uniform higher-bit transfer](im-results/psl2-uniform-higher-bit-transfer-agent21.md): for fixed odd d>=3,r>=1, M=d*2^(r-1)-2, every q=2^s with d|q+1 and s>=d+3M has exact split (2^r*d*(q-1),q*(q+1)/(2^r*d)). Independent Artin-Schreier root equations and a polynomial norm bound ensure common normal and exceptional additive complements. No search needed for the asymptotic range.
 - [Prime-field full-torus theorem and odd-extension nonsplit theorem](im-results/psl2-full-torus-agent21.md): every PSL2(p) with (p-1)/2 or (p+1)/2 prime has CFS, without a size bound. The nonsplit construction works also over odd extension fields when the full field order belongs to the opposite factor; the split construction covers every divisor in prime fields, including those not handled by the new grid.
 - [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): any subgroup H of even index gives an exact split of size 2|H|. This handles all 4d splits for even PSL2(q) with d dividing q+1.
 - [Involution fold](im-results/psl2-odd-71-79-agent21.md): a normalizing subgroup commuting with the searched factor can be absorbed on the opposite side, reducing the double-coset count.
@@ -24,9 +25,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 - [PSL2(71), PSL2(79)](im-results/psl2-odd-71-79-agent21.md): 18 residual certificates with folding.
 
 - [PSL(2,128) complete CFS and k0=2](im-results/psl2-128-complete-agent21.md): all divisors covered; the last three splits 24,48,688 have exact certificates, including a compact three-bit transfer with nonuniform additive slices. [Direct checker](sims/psl2_128_complete_verify_agent21.py).
-- [Nine new q64/q128 exact residual certificates](im-results/psl2-even-64-128-partial-agent21.md): 5 for q=64 and 4 for q=128, independently replayable by direct product enumeration. The grid and bit-transfer theorems plus these certificates left three q=128 cases, now all solved by the complete q128 report; 24 smaller-factor cases remain at q=64 from the listed criteria.
+- [Nine new q64/q128 exact residual certificates](im-results/psl2-even-64-128-partial-agent21.md): 5 for q=64 and 4 for q=128, independently replayable by direct product enumeration. The grid and bit-transfer theorems plus these certificates left three q=128 cases, now all solved by the complete q128 report; the 24 q64 residuals are reduced to 16 by the further certificates below.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and five q64 certificates. q128 is complete; q64 remains open.
+- [Eight further q64 certificates](im-results/psl2-64-further-certificates-agent21.md): 35,40,80,104,105,208,273,280, including a compact nonuniform two-bit d=5 transfer for 208. All passed full product replay. Remaining smaller factors: 70,78,90,140,156,160,182,210,234,240,312,360,364,420,468,480.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and thirteen q64 certificates. q128 is complete; q64 has sixteen remaining splits.
 
 ## Multifold and intermediate k_0
 
@@ -34,4 +37,4 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 pr
 
 ## Next obligations
 
-Prove the even-field family uniformly, especially higher bit transfers and mixed proper divisors of both tori; target the remaining q=64 cases and larger fields; generalize the nonuniform-slice three-bit construction. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
+Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the remaining q=64 cases and larger fields. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.

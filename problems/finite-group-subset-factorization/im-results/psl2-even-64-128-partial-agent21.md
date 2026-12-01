@@ -24,4 +24,4 @@ For q=128, the subgroup orders q(q-1), 2(q-1), 2(q+1) and the doubled-subgroup t
 
 For q=64, using the Borel, torus normalizers, subfield groups SL2(4), SL2(8) (known small-order CFS), doubling the nonsplit dihedral subgroups and the subfield groups, the full grid, the one-bit grid and the five new certificates, the remaining smaller factors from these criteria are:
 35,40,70,78,80,90,104,105,140,156,160,182,208,210,234,240,273,280,312,360,364,420,468,480.
-No impossibility claim is made for any of these.
+[Eight further q64 certificates](psl2-64-further-certificates-agent21.md) remove 35,40,80,104,105,208,273,280; the remaining sixteen are listed there. No impossibility claim is made for any of them.
