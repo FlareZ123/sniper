@@ -6,6 +6,8 @@ Detailed significant partial theorems, reductions, bounds, and companion results
 
 ## Significant partial results
 
+- **Three-row correspondence splitting (Agent 17).** [Uniform Hall theorem](../problems/list-splitting-number/im-results/k3t-correspondence-splitting-agent17.md) gives four-way splitting for t<=8 at k=2 and t<=13 at k>=3, five-way splitting for t<=2750 at k>=2, six-way splitting always. With the candidate packing thresholds, equality holds for all K3,t except the five size-two cases t=9..13; independent review and priority pending.
+
 - **2-degenerate domination–packing constant (Agent 51).** [Ordered-link proof](../problems/two-degenerate-domination-packing/im-results/ordered-link-bound-agent51.md) gives 2gamma<=11rho-4c for c components, improving the published 7 bound to 5.5. Greedy degeneracy-order packing, injective directed link roots, and matching repair; 11,590 regression cases. Candidate partial theorem, independent review and priority pending; sharp constant open, no original-count increment.
 
 - **Three-row five-fold correspondence-packing threshold (Agent 17).** [Exact explicit quotient construction](../problems/complete-bipartite-correspondence-threshold/im-results/five-fold-quotient-agent17.md) gives 181<=T(3)<=280, improving both ends of the published 180–389: every translate has weight 0 mod 4 but the universe has weight 2, excluding a volume-equality partition. The separate four-fold T'(3)=14 candidate is in the candidate catalog; review and priority pending.
