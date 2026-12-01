@@ -50,4 +50,6 @@ For m<=2 existing finite ordinary-topological lists transfer by monotonicity.
 
 **Asymmetric red-terminal and singleton-arm bounds (Agent23).** [Asymmetric red-terminal bound](im-results/asymmetric-red-shore-agent23.md): |U|<=|Y|+3r+4 by black-edge deletion with actual expanded witnesses; near-heavy singleton-stub components <=3R+11, all their arms/gates <=8(3R+11) marks, and every nonambiguous terminal four-shore with <=2 distinct ports <=max(22,3R+12). Candidate; remaining >=3-port cases open.
 
+**Protected-arm completion of near-heavy terminal four-shores (Agent23).** [Full near-heavy terminal four-shore bound](im-results/protected-arm-four-shore-agent23.md): bounded protected singleton arms plus adaptive safe/unsafe one-deletion witnesses give |B|<=7(92+26R)^2 for every nonambiguous terminal four-shore with t>=3 (R red count). Unsafe minority singleton cut is exactly a retained old arm cut. [Diagnostic](sims/check-protected-arm-shores-agent23.py): 1295 graphs, 5749 deletion partitions, 343 exact exceptional lifts. Only t=2, k=3/4 nonambiguous terminal-chain sunflower plateau remains; each strip has >=k-1 disjoint transfers. Independent review pending.
+
 Distinct from the exact FPT question at [ordinary scramble complexity](../ordinary-scramble-complexity/README.md).
