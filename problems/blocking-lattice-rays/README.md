@@ -1,0 +1,22 @@
+# Blocking lattice rays
+
+## Original problem and scope
+
+Root4116, [MathOverflow 508108](https://mathoverflow.net/questions/508108), 14 February 2026, asks for the minimum number of lighthouses covering an n-by-n integer grid. A lighthouse sends one nonzero segment towards another grid point; its own source is not illuminated by that beam, and the beam stops at the first other lighthouse. All grid points, including the lighthouses, must be illuminated. Beam directions must be distinct. The author's comment explicitly distinguishes the directed-bearing convention (opposites allowed) from the unoriented-slope convention (opposites forbidden), asking about both. Write f(n), g(n) respectively, with infinity for infeasibility.
+
+The source reports directed values 4,6,10,16,25 at n=2,...,6, with the last two described as incumbents. It reports an unoriented seven-light candidate at n=3 and impossibility at n=2. Bîsceanu's [30 October 2026 answer](https://mathoverflow.net/a/516555) gives central-reflection feasibility and Theta(n^2) for the directed convention, with lower constant 1/16, and asks whether f(n)/n^2 converges and what the limit is. Current source snapshots retrieved on 1 December 2026; no general exact formula or limit found. The literature comparison is scoped, not comprehensive.
+
+## Current strongest findings
+
+[Cycle-cover characterization, exact small sizes and totient bounds](im-results/cycle-cover-agent22.md) supplies a reproducible finite theorem:
+
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Directed | infeasible | 4 | 6 | 8 | 10 | 12 | <=17 | open |
+| Unoriented | infeasible | infeasible | 7 | 11 | 15 | 18 | 23 | 30 |
+
+The exact directed n=4,5,6 values improve the source incumbents. An exact integer long-segment branching search with primitive-edge completion proves exclusions; the accompanying witness checker is independent of optimization. Unoriented n=6,7,8 exclusions do not even reach primitive-edge completion.
+
+The totient-capacity inequality gives liminf f(n)/n^2 >= 205/(24 pi^2)-3/4 and liminf g(n)/n^2 >= 15/(2 pi^2)-1/2 (for feasible sizes). The central-reflection construction has asymptotic densities 6/pi^2 (odd side) and 8/pi^2 (even side); the construction is due to the MO answer, the exact parity count is our companion. Neither general limit nor all-size unoriented feasibility is settled.
+
+All new results are candidate partial results, not an internally verified complete original solution. Independent mathematical/algorithmic reviews and scoped priority checks pending.
