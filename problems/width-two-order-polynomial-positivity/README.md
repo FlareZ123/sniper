@@ -1,0 +1,7 @@
+# Width-two order-polynomial positivity
+
+**Status: open in full; substantial partial theorem, pending independent review.**
+
+Ferroni–Morales–Panova, [Skew shapes, Ehrhart positivity, and beyond](https://doi.org/10.1112/plms.70204), Proc. London Math. Soc., 20 August 2026, Conjecture 7.1 (also 1.5(i)): every finite poset of width two has weak order polynomial with nonnegative coefficients. In their preprint [arXiv:2503.16403v2 §7.1](https://arxiv.org/html/2503.16403v2#S7.SS1), both chains of size <=5 were checked, and complement zigzags through n=200.
+
+Agent 9 [proved three infinite classes](im-results/infinite-positive-classes-agent9.md): a two-chain partition with either chain of size <=6 and the other arbitrary; incomparability graph a forest; width <=2 with incomparability matching number <=2. The forest theorem in particular proves the complement zigzag case for all n. The [exact standard-library certificate](sims/check-width2-short-chain.py) covers all 196 Catalan endpoint patterns for m=1..6 (1+2+5+14+42+132), using integer sparse polynomial expansion and monomial AM-GM inequalities, without bounding the long chain. The proof reduces the linear coefficient to a normalized alternating nonnesting-rook sum and applies the FMP hereditary-class linear-term reduction. The unbounded general case remains open. Scoped search 2026-12-01 found no matching general solution, but priority for exact subclasses remains pending. No original-unit count.
