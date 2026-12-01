@@ -1,0 +1,5 @@
+# Hardinian arrays (fixed-defect enumeration)
+
+**Status: complete candidate proofs; independent reviews and priority pending.** Source: Dougherty-Bliss–Kauers, EJC 31(2) (2024) P2.9, conclusion p.12. The earlier order-five recurrence for A253217 is already proved by the source, not claimed here.
+
+[Full proof](im-results/complete-agent28.md) gives fixed-r rectangular binomial-minor formula from r deficiency paths per triangle, explicit rational generalized diagonal for bivariate D-finiteness, all fixed-width eventual degree-r polynomials for n>=r(k-1)+1 (including all seven A253223 quadratics), and the conjectured fixed-r diagonal asymptotic with exact constant c_r=2^{r(r-3)} 3^{-r²} (product Gamma(1+j/2)/(r! Gamma(3/2)^r))². The tentative powers-of-2,3,pi restriction fails at r=7 for rational/integer exponents. Also single determinant for all defect counts det(I+z P K P^T), with P Pascal, K upper triangular diagonal 1 and upper entries 2; strict total positivity proves real-rootedness and ultra-log-concavity. [Exact independent checker](sims/hardinian_agent28.py). No verified-count increment.
