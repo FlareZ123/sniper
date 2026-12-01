@@ -95,3 +95,41 @@ each nonnegative. Thus a rank-ratio box can be propagated exactly at its two all
 The independent [positive gamma checker](../sims/schett-positive-gamma-agent23.py) evaluates (15), and compares it exactly with the previously published signed Fourier conversion of the gamma-cone checker. All 44,750 transitions and 936,673 entries for L=0..30,K=1..20 agreed. No roots are estimated numerically. A separate [rank minor checker](../sims/schett-rank-minors-agent23.py) tested 9,563,993 supported minors of orders 2,3,4 for L=1..20,K=1..15, with no negatives. This is only finite evidence for orders 3 and 4; (17) proves order two for all sizes. A minor with a zero main-diagonal entry has no supported permutation term: an inverted supported pair can be uncrossed within the support band, eventually giving a supported main diagonal if any term exists. Hence the supported-diagonal filter omits only zero determinants.
 
 The positive gamma map and monotone rank transfer provide new exact constraints for the actual history sum. They do not prove compatibility or all-size fixed-rank real-rootedness. The earlier explicit incompatibility examples remain valid. Full higher-order total positivity of (16), sharper structural gamma constraints, and the original conjecture remain open.
+## 4. All-order total nonnegativity in three analytic subfamilies
+
+**Theorem.** The gamma matrix (15) is totally nonnegative (TN: every minor of every order is nonnegative) whenever either r=0, or s<=2. This statement concerns the gamma-coordinate transfer for a fixed old rank and fixed new rank. It is not the same as the marginal rank matrix T, nor does it assert that arbitrary sums of different conditional rows preserve real-rootedness.
+
+We use the differential identity (13)--(14) of the uniform theorem. Up to positive diagonal changes of basis and a nonzero common scalar depending only on the two parity classes, the gamma basis at rank h and parity epsilon has trigonometric coordinates
+\[
+ b_{\epsilon,l}^{(h)}(\theta)=(-1)^l\sin^{\epsilon+2l}(\theta/2)\cos^{h-\epsilon-2l}(\theta/2),
+ \qquad 0\le \epsilon+2l\le h.
+\]
+Indeed the Cayley transform takes a homogeneous gamma monomial into a scalar times the corresponding product of powers of (1-w) and (1+w). The factor i^{-n} and the phase e^{-ih theta/2} in Section 8.1 yield exactly the signs (-1)^l up to a common sign. Positive row and column scaling preserves TN.
+
+Write D=d/dtheta. Direct differentiation (with absent indices omitted) gives
+\[
+ \begin{split}
+ -2D b_{0,l}^{(h)}&=(2l)b_{1,l-1}^{(h)}+(h-2l)b_{1,l}^{(h)},\\
+ 2D b_{1,l}^{(h)}&=(2l+1)b_{0,l}^{(h)}+(h-2l-1)b_{0,l+1}^{(h)}.
+ \end{split}
+\]
+Denote these nonnegative bidiagonal matrices by A_0 and A_1 respectively. Rectangular bidiagonal matrices of either displayed orientation are TN: in the determinant expansion any nonzero permutation must match the selected rows to columns in increasing order. The square matrix A_{1-epsilon}A_epsilon representing -4D^2 is thus TN by Cauchy--Binet and is tridiagonal.
+
+We need a simple elementary closure fact. If a square tridiagonal matrix B is TN, then B+cI is TN for all c>=0. For c>0 each leading principal minor of B+cI is positive by expanding in powers of c with principal minors of B as coefficients. Gaussian elimination without pivoting is therefore valid. The tridiagonal structure gives a unit lower bidiagonal and an upper bidiagonal factor, with nonnegative off-diagonals and positive pivots (ratios of leading principal minors). These factors are TN. For c=0 use the hypothesis.
+
+When r=0, the operator is P_s^{(2h)}(4D), where P_s has only simple real roots and parity s. Its nonzero roots are paired as +/-lambda, so after common sign extraction each quadratic factor is represented by 4A_{1-epsilon}A_epsilon+lambda^2 I, a TN matrix by the closure fact. If s is odd the remaining derivative factor is a nonnegative bidiagonal up to the common sign. All factors are TN. The final scalar sign is positive for any nonzero map, since the actual gamma matrix (15) is nonnegative. This proves TN at every s when r=0.
+
+For r>0 put delta=(epsilon0+r) mod 2. Multiplication by sin^r(theta/2) is an embedding E from old rank j to new rank h: up to one common sign it sends column l to row l+floor((epsilon0+r)/2), with unit entry in this basis. In particular E is TN. When s=0 the operator is a nonnegative scalar times E.
+
+For s>=1, set b=a/s, c=2j+2ha/s, and let V be the embedded derivative expression 4(E D_j+bD_h E), acting on the old column space. Here D_j differentiates the old factor only, and D_h differentiates the full embedded product. Formula (13) gives the full operator
+\[
+ P_{s-1}^{(2h+2)}(4D_h)V-c P_{s-2}^{(2h+2)}(4D_h)E .
+\]
+After extracting the common sign of the derivative, V is a positive multiple of a nonnegative bidiagonal map into the opposite parity. To see the entries explicitly, the embedded column has sine exponent J=epsilon0+2l+r and cosine exponent h-J. The two absolute coefficients, apart from the common positive factor 2, are (1+b)J-r and (1+b)(h-J). They are nonnegative because J>=r. The row positions are the same as for the ordinary derivative of the embedded column: if delta=0, rows l+offset-1 and l+offset, and if delta=1, rows l+offset and l+offset+1. Both terms have the same derivative sign convention in that parity. Thus s=1 is TN.
+
+For s=2, use P_1(v)=v and P_0(v)=1. Two derivatives have the negative of the sign of the embedding, so after extracting the common scalar sign, the operator is U+cE where U is the product of two nonnegative bidiagonal matrices (including the positive factor 4). This U is TN. Its submatrix in the consecutive row block aligned with E is square tridiagonal; hence U+cE restricted to this block is TN by the closure fact. Outside this block, the only possible nonzero rows are the immediately adjacent top and bottom rows, each supported only at the first and last column respectively. Any minor involving such a row is zero unless that extreme column is present; if present expand along that row with positive cofactor sign. Repeating reduces to a minor of the aligned square submatrix. Therefore the entire rectangular map is TN. As before nonnegativity of the actual nonzero map fixes the common scalar sign. This completes the proof.
+
+**Consequence.** In the proved subfamilies, successive gamma ratios are ordered by monotone likelihood ratios of the old gamma vector, by exactly the same two-column minor expansion as for T in Section 2. In particular coordinate ratio extrema over a positive input ratio box occur at its two all-lower/all-upper corners whenever the two output coordinates are nonzero. This is an all-size structural constraint on a single conditional transition.
+
+For the other weighted cases r>0,s>=3, the exact [gamma-minor checker](../sims/schett-gamma-minors-agent23.py) evaluated 39,740,768 supported-diagonal minors of orders 3, 4 and 5 for 1<=L<=30, 1<=K<=20 and every feasible rank pair, using integer Bareiss determinants. No negative determinant was found. This is only finite evidence; the filter omits minors with a zero selected main-diagonal entry. General TN of the weighted gamma matrix, and TN of all orders for the rank matrix T, remain open. No original-problem verified count is incremented.
+

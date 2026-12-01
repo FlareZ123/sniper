@@ -160,3 +160,7 @@ Checkpoint (2026-12-01T19:49:09.482Z): NEW all-size h<=12 theorem, problems/mult
 
 ### 2026-12-01, structural follow-up
 Extended the collapsed rank proof to both initial parities, hence all three marginals; proved strict negative-root preservation and auxiliary interlacing via positive-residue differential lemma, also applied to every fixed birth-history slice. Derived subtraction-free gamma transition from even/odd total pair-length series; 44,750 exact transitions / 936,673 entries match Fourier kernel. Proved all-size strict TP2 rank transfer by factorial cross-ratio expansion; monotone likelihood ratios propagate at lower/upper corners. Tested 9,563,993 supported minors through order 4; higher-order TN remains open. See im-results/rank-marginal-agent23.md and gamma-rank-transfer-agent23.md. Original conjecture still open; independent review and external priority pending.
+
+### 2026-12-01, subsequent independent research
+- Proved all-order TN of conditional gamma transfer when no births occur (r=0) or s<=2; factorization into bidiagonal and shifted tridiagonal TN matrices. Exact gamma-minor replay checks 39,740,768 supported-diagonal minors orders 3–5, not full TN proof in general.
+- Certified h<=14 for every n>=65: 18,970 finite Fourier cone states and tail induction from n=1420, see fourteen-rank bridge. Intermediate checks still underway; no new original-problem verified count.
