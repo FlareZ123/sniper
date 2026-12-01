@@ -27,6 +27,10 @@ The new [Gallai rank-essential deletion theorem](im-results/gallai-rank-essentia
 
 These exhaust all four-core types without invoking the complete-cut-set theorem. The new structural reduction requires only Gallai's classical critical-graph bound, not Li's detailed classification or the thesis's M2 numerical estimates. The finite computations are exact polynomial-sign proofs of unbounded families or exhaustive stable base cases, not empirical root sampling.
 
+## Defect-five companion: stable rank-four star extensions
+
+[Agent 25's exact continuous-weight pencil theorem](im-results/stable-four-pencil-agent25.md) independently checks the stable rank-four base quartics and proves that every arbitrary one-center extension, with any number of private leaves, has real sigma roots in the complement. This closes the whole residual rank-four branch of the defect-five Gallai decomposition (41,077 exact interlacing tests plus an analytic double-C5 argument); the other defect-five branches are not resolved. Companion novelty and review pending.
+
 ## Reusable fixed-defect framework
 
 [Exact polynomial templates](im-results/fixed-defect-polynomial-templates-agent41.md) extend the Gallai reduction to arbitrary fixed defect: every coefficient is an integer polynomial of total degree at most the number of deleted rank-essential vertices, rank is unchanged by truncating outside-type counts at that number, and Hermite principal minors give finite polynomial sign descriptions on exact rank cells. This does not claim decidability of general integer-polynomial positivity.
