@@ -7,3 +7,6 @@
 [Exact checker](sims/check.py): 1,891 determinant evaluations, 26 independent Laurent moments, 48 parity Hankel checks. First negative leading Hankel determinant of B_n itself: size 5, -616. [Numerical density diagnostic](sims/check_density.py) finds mass 1 and correct first five shifted moments. Analytic proof, not numerical inference.
 
 Next: two independent mathematical reviews and independent novelty assessment, then decide separately on the two original conjectures.
+
+
+**Simpler general proof:** [Hoggatt parity folds](../hoggatt-moment-classification/im-results/parity-folds-agent16.md) derive the same Baxter law at d=3 using independent complex disks, then prove folded positivity and exact normalization by conditional angular unimodality and uniform-disk cancellation. This strengthens both Baxter proofs to every Hoggatt dimension; it is a companion proof, not duplicate original-solution credit.
