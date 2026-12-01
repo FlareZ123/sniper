@@ -10,6 +10,8 @@ For a finite simple graph G and X contained in V(G), let gamma_X(G) be the small
 
 The source paper [Domination-packing ratio for planar and unit disk graphs, 15 July 2026, §4.1](https://arxiv.org/html/2607.13424v1#S4.SS1) establishes the planar version and asks for the least universal constant for K5-minor-free graphs, with reported bounds 3 and 31, explicitly asking whether the upper bound can be 5. The theorem answers the latter question affirmatively; the precise optimum remains between 3 and 5. The source's planar lower example is also K5-minor-free. The minimal-counterexample reductions and the basic face-charge rule below are adapted from its Lemmas 2.3–2.7. The new ingredients are a boundary-triangle discharging lemma that accommodates virtual separator edges, and its application to a deepest active Wagner bag without assuming the graph itself contains clique separators.
 
+**Additive strengthening (2026-12-01):** [Three-center packing-one theorem](three-center-packing-one-agent4.md) proves the exact missing planar base case, and the [Wagner transfer](packing-one-and-additive-agent4.md) gives it for K5-minor-free graphs. Consequently the same local proof below yields gamma_X<=5rho_X-2 for every nonempty X; the stronger additive claim awaits review of this local proof. The optimum multiplicative constant remains open.
+
 ## 1. Minimal-counterexample constraints
 
 Suppose the theorem fails. Choose (G,X) minimizing |X| and then |V(G)|+|E(G)|. Put Y=V(G) minus X. The counterexample is connected: domination and packing are both additive on components. The trivial graph is not a counterexample, and X is nonempty.
