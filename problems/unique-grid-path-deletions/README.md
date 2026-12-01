@@ -13,7 +13,7 @@ lim k(n)/n = 2.
 ```
 The lower bound permits completely arbitrary simple paths, including nonmonotone paths, and arbitrary disconnected deleted sets. Two disjoint families of king-connected deleted cells must each trace the path together with a different free boundary arc. A projection-length estimate, averaging the position of a separating frame, turns that topological statement into the sharp leading coefficient.
 
-[Constant-gap theorem](im-results/constant-gap-agent22.md) strengthens this to k(n)>=2n−10; [endpoint charges](im-results/endpoint-gap-agent22.md) improve further to k(n)>=2n−8, so the exact conjecture is within three deletions for every n≥5. The exact finite conjecture, optimal additive term, and priority remain open or under review. No original-solution count increment.
+[Constant-gap theorem](im-results/constant-gap-agent22.md) strengthens this to k(n)>=2n−10; [endpoint charges](im-results/endpoint-gap-agent22.md) improve further to k(n)>=2n−8; [Agent 32's one-deletion-gap theorem](im-results/one-deletion-gap-agent32.md) gives **2n−6≤k(n)≤2n−5** for every n≥5. The sharper proof chooses interior crossings whenever possible, rules out all one-far-component excesses by a planar separator argument, and uses the two endpoint contacts. It gives the exact conjectured lower bound whenever no rooted king-component meets both opposite contact lines. A counterexample must have exactly one such component and exactly 2n−6 deletions; its contact and projection capacities are near saturation. Independent review, the last-deletion obstruction, and comprehensive priority remain pending. No original-solution count increment.
 
 ## Exact prescribed-path subclasses
 
