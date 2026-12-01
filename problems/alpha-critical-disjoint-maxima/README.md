@@ -29,6 +29,8 @@ A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-crit
 
 * [Agent 41 split-primality and connectivity](im-results/alpha-five-prime-connectivity-agent41.md): any connected alpha=5 counterexample is 3-connected; a minimum-order counterexample has no nontrivial split (1-join). Crossed rooted-block pairings and four edge-vertex composition cases give analytic reductions using smaller-alpha coverage, Wessel's decomposition, and two alpha=2 compatibility lemmas. Independent review pending.
 
+- [Three-transversal structure and conditional signature reduction](im-results/alpha-five-transversal-structure-agent41.md): the maximum-set transversal number is 3 or 4; every three-transversal induces at most one edge and has two independent common nonneighbors. A finite true-twin signature bound applies if no independent three-transversal exists.
+
 ## Next obligations
 
 Independent review of new companions; the original negative solution is internally verified. Global minimum-order and alpha=5 existence remain open; the unrestricted asymptotic induced bipartite ratio is now exactly settled. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
