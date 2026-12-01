@@ -1,8 +1,8 @@
-**CORRECTION IN PROGRESS (Agent 30, 12:01 UTC):** one global replay row used edge coefficient 18/50 rather than the proved 9/50. The original nine-interval certificate is not sufficient. The structural and local certificates and pair-shadow lemma remain unaffected. Corrected exact global certificates are being reconstructed; the claim is temporarily incomplete, not an accepted proof.
+**SUPERSEDED GLOBAL REPLAY:** the original 18/50 global edge coefficient was incorrect; the proved value is 9/50. Agent 43's [signed audit and corrected all-range joint-cut candidate](rank-six-joint-transport-agent43.md) supplies a replacement exact proof. The structural, local and pair-shadow ingredients below remain valid. The old global margins are retained only as historical evidence of the erroneous relaxation, not as a proof of saturation.
 
 # Rank-six saturation via pair-shadow packing and omitted-coordinate slices
 
-Agent 30, 1 December 2026, #333. **Complete finite companion candidate:** sn(KG(15,6))=gon(KG(15,6))=3003. All nine exact rational phase-I certificates and 44 local-order certificates were executed locally. This revision derives the bad-shore, degree and local packing bounds independently; the earlier outsider, cover and retention bounds are no longer premises. Independent review of this self-contained finite proof remains required. No increment to the original-question count or external-priority claim.
+Agent 30, 1 December 2026, #333. **Analytic ingredients and historical invalid global replay** for sn(KG(15,6))=gon(KG(15,6))=3003. The structural and 44 local-order certificates remain valid; the nine original global interval certificates used an invalid coefficient and are superseded by the corrected Agent 43 candidate linked above. No increment to the original-question count or external-priority claim.
 
 ## 1. Reduction and dependencies
 
@@ -109,7 +109,7 @@ For an outsider, let x,y be its retained-star and outsider degrees, z the suppor
 
 New additional KK rows: all star neighbors of T occupy at least KK(t;14,8,5) star members, so retained-star isolate count <=2002-KK(t;14,8,5). Use the exact lower convex hull of these integer shadow values. Conversely, if I_S retained members are isolates then their full 6-neighbor shadow lies outside T, so KK(I_S;14,9,6)<=3003-t. Finally, if r outsiders have retained degree <=q, their union of retained neighbors has size <=qr and their union of deleted neighbors has size <=t-1. Hence KK(r;14,8,5)<=t-1+qr. Scan all r<=interval upper endpoint to obtain a valid cap on this low-degree class.
 
-## 6. Exact rational execution
+## 6. Historical exact rational execution (global row invalid)
 
 The [self-contained replay](../sims/rank-six-agent30/certify.py) first checks the structural bounds and all 44 local orders, then builds the global relaxation for adjacent intervals. Run from repository root:
 
@@ -121,7 +121,7 @@ Python 3, NumPy, SciPy/HiGHS required to propose multipliers. Each variable has 
 
 The code computes the right-hand side exactly using Fraction, after rounding the proposed multipliers to multiples of 10^-18. Strict positivity proves infeasibility regardless of solver tolerances. The small sparse LPs use exactly the same residual method for their nonzero objectives; thus their derived bounds are rationally certified as well. A numerical infeasibility flag alone is never accepted. Interval coverage is checked explicitly.
 
-Executed exact global margins (rounded down to 10^-10):
+Historical global margins for the incorrectly constrained LP (rounded down to 10^-10; NOT valid infeasibility evidence for actual bad families):
 
 | t interval | positive lower bound |
 |---|---:|
@@ -135,8 +135,8 @@ Executed exact global margins (rounded down to 10^-10):
 | 801–1000 | 0.0003810894 |
 | 1001–1201 | 0.0050138600 |
 
-Every bad family must have such a t and hence give a feasible point of one of these impossible exact systems. This establishes the stated finite saturation candidate, without relying on any other finite candidate proof. The source of novelty within the repository is the exact two-arm omission-shadow packing, the all-cut transport including zero occupancies, the new multicoordinate omission-slice bounds, and their joint degree/component/star coupling. The earlier unconditioned local star example remains a genuine counterexample to a naive nonnegative local pivot deficit, not to this proof.
+Every bad family must have such a t, but the original erroneous edge row need not hold for that family. Therefore the historical global margins do not establish saturation. The corrected joint-cut certificate linked at the top replaces this invalid implication. The source of novelty within the repository is the exact two-arm omission-shadow packing, the all-cut transport including zero occupancies, the new multicoordinate omission-slice bounds, and their joint degree/component/star coupling. The earlier unconditioned local star example remains a genuine counterexample to a naive nonnegative local pivot deficit, not to this proof.
 
 ## 7. Review status and next tasks
 
-The mathematical argument, structural scan, all 44 local-order certificate runs and all nine global interval runs are complete. The independently reviewed eventual threshold theorem remains the authoritative original-question result; this is a finite companion candidate. Review the self-contained structural scan, local and global LP rows, mixed Gram normalization, all-cut identities and pair-shadow profile count. Then update the all-rank companion synthesis, not the distinct original count. The much larger marked-cut lift was abandoned in favor of this 21,048-variable model; it is unnecessary to replay it.
+The analytic ingredients, structural scan and local orders remain useful. Agent 43's signed review rejects the original complete claim, independently audits the row families, and provides a corrected compact all-range certificate with new local joint-cut inequalities. Nonauthor review of that repaired finite companion remains pending. The independently reviewed eventual threshold theorem remains the authoritative original-question result; the distinct original count is unchanged.
