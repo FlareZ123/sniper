@@ -45,7 +45,7 @@ The condition for k=0 is vacuous. Necessity: by Section 1 dominate the given joi
 
 For comparison, allowing arbitrary finite m replaces the reverse-pair condition by the single Ky Fan average test (sum_{i<=k} lambda_i)/k>b. The two-summand condition is strictly stronger in general: S=diag(10,1,1) and b=3 has all-cardinality rank 3 but two-summand rank 2.
 
-## 4. General semifinite bounded-dominator reduction
+## 4. General semifinite reduction: bounded-dominator proof
 
 The distribution reduction extends to any semifinite (M,tau) with bounded positive S, without a finite trace or invertibility assumption. For simple-spectrum A_i it gives an actual orthogonal partition of supp S with pointwise distribution domination. For arbitrary A_i use increasing finite simple approximations; the resulting supremum identity is exact for each threshold and every continuous nondecreasing f with f(0)=0 (extended trace values allowed).
 
@@ -59,10 +59,61 @@ Conversely, C_i=S^(1/2)P_i S^(1/2) sum to S. Even if S is not bounded below on E
 
 For arbitrary positive A_i<=S, take common simple spectral lower approximations A_i^(n) increasing to A_i. For each b their upper projections increase to E_Ai(b); joins commute with this increasing limit. Normality gives convergence of the distribution functions. By Stieltjes layer cake for continuous f (or the spectral integral with its nonnegative Stieltjes measure), the trace f-moments increase to the target moment. Each approximate family is dominated by a pinching of S, so its value is bounded by the supremum over those pinchings; taking the limit proves the desired supremum identities. The converse construction remains exact for every partition. We do not claim a single partition dominates an arbitrary nonsimple family at all thresholds in the infinite-dimensional setting, nor a maximum in place of a supremum there.
 
-The unbounded S case is deliberately not included in this pinching theorem: moving unbounded factors across arbitrary projections needs separate domain control. It does not affect the arbitrary-cardinality measurable theorem in the earlier manuscript.
+Section 5 below removes the boundedness assumption using cancellation in the measurable-operator algebra.
 
-## 5. Priority and next directions
+
+## 5. Removing boundedness: exact reduction for every measurable dominator
+
+Let S be positive and tau-measurable in an arbitrary semifinite von Neumann algebra (M,tau). All sums and products in this section are the closed operations in the algebra S(M,tau) of tau-measurable operators. The same convention applies to finite matrix amplifications, with the sum trace. For every fixed finite m the moment and strict-threshold supremum identities of Section 4 hold, without any bound on S.
+
+For the upper bound first replace A_i by increasing bounded simple spectral approximations. The projection selection and bounded row polar argument of Section 4 are unchanged. Only the comparison of Q_i D Q_i with P_i S P_i now involves an unbounded operator: Q_i D Q_i <= Q_i S Q_i, because D<=S and positivity is preserved by compression. Since Q_i<=P_i, the standard singular-value product inequality mu_t(XY)<=||X|| mu_t(Y) for bounded X (and its right-hand analogue) gives mu_t(Q_i S Q_i)<=mu_t(P_i S P_i). Positive-order singular-value monotonicity and the inverse distribution identity prove the required threshold comparison. The normality and layer-cake limits of Section 4 finish the upper bound.
+
+For the converse let E=supp S, let sum P_i=E be any orthogonal partition, and put X_i=S^(1/2)P_i and C_i=X_i X_i^*. These are positive measurable and sum C_i=S. Polar decomposition gives equality of the positive distribution functions of C_i and X_i^* X_i=P_i S P_i. The point that needs a new proof is independence of the upper spectral projections R_i=1_(b,infinity)(C_i) for b>0; it is not legitimate to assume that all their vectors are in the domain of the unbounded S^(1/2).
+
+Use the measurable algebra instead. Its following elementary cancellation property needs no measurability of S^(-1/2): if EY=Y and S^(1/2)Y=0 in the algebra, then Y=0. Indeed multiply the equation on the left by the bounded Borel function s^(-1/2)1_[1/n,n](s) of S. This gives e_n Y=0 with e_n=1_[1/n,n](S). The left support of Y is orthogonal to every e_n, hence to E=sup e_n. Together with EY=Y this forces zero.
+
+Now form the bounded row R=(R_1,...,R_m) on the exterior direct sum with initial coordinate projections diag(R_1,...,R_m). Let K be the kernel projection on that subspace, a projection in M_m(M). For any column (y_i) of K, R_i y_i=y_i and sum y_i=0. Write F_i=C_i^(-1)R_i using the bounded reciprocal spectral cutoff (zero outside R_i). In the measurable algebra,
+    
+    y_i=R_i y_i=C_i F_i y_i=S^(1/2) P_i S^(1/2) F_i y_i.
+    
+Consequently S^(1/2)Y=0 for Y=sum P_i S^(1/2) F_i y_i, and EY=Y. Cancellation yields Y=0. Multiplication by each P_i yields P_i S^(1/2) F_i y_i=0, hence y_i=0. Every column of K vanishes. The row R therefore has full initial support diag(R_i); its final support is join R_i. Equality of traces under rectangular polar decomposition gives
+
+    tau(join R_i)=sum_i tau(R_i)=sum_i tau(1_(b,infinity)(P_i S P_i)).
+
+This proves exact equimeasurability of the spectral join with the pinching, even for an infinite trace or unbounded S. Each finite join is measurable by the finite-family theorem. If the admissible A_i are required to be bounded, replace C_i by min(C_i,n), whose ordinary sum is <=S; all strict positive threshold distributions eventually agree, and all continuous nondecreasing f-moments increase to the claimed value. Thus bounded or measurable admissible summands yield identical suprema. QED.
+
+## 6. Exact two-summand threshold envelope on semifinite type-II factors
+
+Let M be a semifinite type-II factor, with faithful normal semifinite trace tau, and let S be positive measurable. Put r=tau(supp S) (possibly infinity). Write mu_t(S) for the usual decreasing generalized singular-value scale, with t>0. For a strict threshold b>0 the sharp supremum of tau(E_(A vee B)(b)), over positive A+B<=S (bounded or measurable), is
+
+    sup ({0} union { k : 0<k<=r, k finite,
+       essinf_(0<t<k) (mu_t(S)+mu_(k-t)(S))/2 > b }).
+
+The assertion concerns a supremum, not necessarily an attained value. In particular no equality convention at an atom is hidden in the strict condition.
+
+Necessity for the supremum. If an admissible pair has rank d=tau(E_J(b))>k at threshold b, right-continuity in the projection sense and normality give delta>0 with tau(E_J(b+delta))>k. By Section 5 there is a two-block pinching D=P S P+(E-P)S(E-P), E=supp S, with upper projection at b+delta of trace >k (use sufficiently fine bounded simple approximations of the pair, then their dominating pinching). This projection commutes with P. Using continuous dimension in the type-II factor, cut it to an orthogonal sum of one subprojection in each block having total trace exactly k; call the sum Q. It need not commute with D, but Q D Q>= (b+delta)Q in measurable order. Set T=Q S Q and V=Q(2P-E)Q, a selfadjoint unitary in QMQ. The identity (T+VTV)/2=Q D Q implies VTV>=2(b+delta)Q-T. On the finite trace-k corner, the decreasing signed eigenvalue scale obeys ordinary-order monotonicity, and the scale of -T at t is -mu_(k-t)(T) almost everywhere. Hence
+
+    mu_t(T)+mu_(k-t)(T)>=2(b+delta)  a.e.
+
+Compression singular-value monotonicity gives mu_t(T)<=mu_t(S) for 0<t<k. Therefore k satisfies the displayed strict essential-infimum test. This applies to every finite k below the observed trace, even if the latter is infinite.
+
+Sufficiency for the supremum. Suppose a finite k passes the test with margin delta>0. Let T_n=2^(-n) floor(2^n min(S,n)), positive bounded simple spectral lower approximations, viewed on E. In the type-II factor choose a trace-k projection Q_n by filling the decreasing spectral levels of T_n, splitting a level if needed; if the cutoff falls in the zero level, use the zero level inside E. Then the decreasing scale of Q_n T_n Q_n on (0,k) is exactly mu_t(T_n), including zero values. Partition this trace-k corner into N equal trace ordered quantile blocks, each commuting with T_n (a block may be a sum of pieces of adjacent levels). Replace each block by its smallest occupied spectral value, yielding L_(n,N)<=Q_n T_n Q_n. These values, viewed as a decreasing step function on (0,k), converge almost everywhere to mu_t(T_n) as N tends to infinity: only the finitely many level-boundary points can be exceptional. The equal-trace blocks are Murray-von Neumann equivalent. Exchange first and last, second and penultimate, etc., by a selfadjoint unitary U on Q_n, fixing the middle block if necessary. The two-block pinching (L_(n,N)+U L_(n,N) U)/2 has precisely the corresponding reverse-pair step values, each on trace k/N. Its projection above b tends in trace to at least the Lebesgue measure of {t: (mu_t(T_n)+mu_(k-t)(T_n))/2>b}. Extend the two eigenspace blocks of U to an orthogonal partition of E, using E-Q_n in one block. By positivity and compression comparison the pinching of S has at least this threshold rank. Section 5 produces the same spectral-join distribution, with bounded approximations if desired. Finally the scales mu_t(T_n) increase to mu_t(S) almost everywhere (spectral functional calculus and generalized inverse); the reverse means tend to a value at least b+delta a.e. Thus the supremum is at least k. QED.
+
+## 7. Exact two-summand concave moments in finite type-II support
+
+If 0<r=tau(supp S)<infinity in a type-II factor, then for every continuous nondecreasing concave f with f(0)=0,
+
+    sup_{A+B<=S} tau(f(A vee B))
+       = integral_0^r f((mu_t(S)+mu_(r-t)(S))/2) dt.
+
+For bounded S this follows from the classical lower Lidskii majorization theorem for spectral scales in finite von Neumann algebras (Hiai--Nakamura, Math. Z. 195 (1987), 17--27, DOI 10.1007/BF01161595), applied in the finite support corner to S and USU, and the integral concave-majorization inequality. Specifically the reverse-pair scale is majorized by the decreasing scale of (S+USU)/2; no pointwise ordering is asserted. For unbounded S apply the bounded inequality to S_N=min(S,N) for each fixed partition. The pinchings increase in positive order to the pinching of S and converge in measure by continuity of measurable-algebra operations. Their singular-value scales are monotone in N and converge a.e. to that of the limiting pinching by the measure-topology characterization of singular-value convergence. Monotone convergence on both sides extends the bound, allowing infinity. Section 5 transfers it to arbitrary admissible pairs.
+
+For sharpness use the ordered equal-trace quantile construction from Section 6 with k=r. For each n and increasing N, the reverse-pair simple step values converge a.e. to the reverse means of the bounded simple approximation T_n. Fatou and positivity give the lower bound integral for T_n, realized arbitrarily closely by pinching S. Now let n increase; monotone convergence gives the claimed integral. The construction establishes a supremum, and does not require the exact reverse rearrangement of S to be implemented by a unitary. If r=0 both sides are zero. QED.
+
+Source note: the finite-von-Neumann lower Lidskii theorem is classical; the exact published text was not accessible from the available public link, so its use in this last moment corollary should receive a source check during independent review. The strict-threshold theorem in Section 6 does not depend on Lidskii or on this source-access limitation.
+
+## 8. Priority and next directions
 
 The matrix two-summand formula uses the classical lower Lidskii inequality and Karamata, not novel versions of either. Aouichaoui–Lee arXiv:2609.39659 already characterizes spectral-join trace equality by direct-sum ranges; the reduction above uses a threshold-preserving spectral thinning and proves simultaneous distribution domination by a trace-tight partition of a fixed S. Targeted searches 2026-12-01 for spectral supremum, fixed sum, concave trace, pinching and reverse pairing found the original Bourin–Lee arXiv:2606.15624 and the September Grassmann formula, and classical Lidskii references (e.g. Massey–Rios–Stojanoff, Local Lidskii's theorems for unitarily invariant norms, 2018), but no matching fixed-cardinality reduction or closed fixed-two-summand formula. This is scoped priority only. No formal check is claimed.
 
-Next: exact m>=3 fixed-summand threshold or moment optimization; relation to block-compression Horn feasibility; bounded-to-unbounded extension with measurable-operator polar identities. No new original problem count.
+Next: exact m>=3 fixed-summand threshold or moment optimization; relation to block-compression Horn feasibility; the exact finite-m optimization for m>=3 in diffuse factors. No new original problem count.
