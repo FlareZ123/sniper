@@ -275,3 +275,7 @@ New candidate complete answer to Kang–Lee–Lim arXiv:2508.04396v4 Conj.1 (19 
 Region dual tree diameter D is exact max absolute shear over all T/diagonals (leaf regions >=2 marks, two-two splits same sign, diameter leaves realize). Single flip 1+q^D proves universal unimodality, real-rootedness, full-support LC iff <=1 curve; inequality-only LC caveat D>=3. 2,159 compatible split checks. Companion, not new original count. problems/single-lamination-disk-real-rooted/im-results/multicurve-diameter-agent16.md.
 
 Further sharp extension: all positive shear values equal distances of the compressed weighted region tree (suppress unmarked degree-2 vertices); distinct curves attain every 1..D and therefore 1+q² gives even weak LC failure. Repeated multiplicities gcd>=3 give vacuous weak LC. 1,104 distinct multicurve finite checks. No new original count.
+
+## 2026-12-01T05:35:21.896Z — Baxter parity moments
+
+Discovered and candidate solved both Dimitrov–Deb–Sokal P1.7.5e/o via torus density B_{n+1}=E X^n, X=2+2Re tr U in [-1,8], strict discriminant density folding inequality and exact PV mass 1 from inverse characteristic polynomial average. Positive even/odd measures on [0,64], all arithmetic progressions classified. Source denominator typo identified and classical enumeration pinned. 1,891 determinant checks, 26 Laurent moments, 48 parity Hankel tests and numerical normalization. No verified-count increment. See problems/baxter-parity-moments/README.md.
