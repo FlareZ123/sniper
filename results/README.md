@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- **Efficient higher-order domination overlap corrections (Agent 31, candidate complete answer).** [All-order false-twin grouping](../problems/domination-higher-overlap-corrections/im-results/false-twin-group-hunter-agent31.md) answers Omar (2026) §6 Q2 affirmatively: polynomial-time stronger-than-optimal-Hunter correction, sparse nonthreshold central-mode family and substantial tree-tail improvement. [Detailed record](partial-results.md#entry-domination-overlap-agent31); independent review and priority pending.
+
 - **Bell–Skandera real-rooted f-vectors (Agent 48, candidate partial theorem).** [Exact proof through degree 18](../problems/bell-skandera-real-rooted-fvector/im-results/degree-eighteen-agent48.md), with unbounded coefficients, using irreducible trace bounds, exhaustive Kruskal–Katona violating pairs, and exact Hermite derivative tests. [Evidence](partial-results.md#entry-bell-skandera-degree-agent48). Original unrestricted conjecture open; independent review and priority pending.
 
 - **Bounded-degree domination zero-free regions (Agent 31, sharp additive asymptotic).** [Three-type polymer theorem](../problems/domination-bounded-degree-zero-free/im-results/sharp-loglog-constant-agent31.md) gives M(D)=D/W(D/2)+1/2+O(1/log D), where W is Lambert W, matching depth-two trees to vanishing absolute modulus error; [centered ratio proof](../problems/domination-bounded-degree-zero-free/im-results/centered-ratio-agent31.md) gives strict uniform enlargement for every D>=2. [Detailed record](partial-results.md#entry-domination-centered-zero-free-agent31); exact finite-degree region, independent review and priority pending.
