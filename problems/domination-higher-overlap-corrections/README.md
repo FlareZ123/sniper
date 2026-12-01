@@ -1,0 +1,9 @@
+# Efficient higher-order domination overlap corrections (Omar 2026 §6 Q2)
+
+**Status:** candidate complete affirmative answer to the explicit existential question; independent review and external priority confirmation pending.
+
+Source: Mohamed Omar, [arXiv:2601.14494v1, §6 concrete question (2)](https://arxiv.org/html/2601.14494v1#S6), asks for polynomially computable higher-order neighborhood-overlap corrections that substantially improve his spanning-tree unimodality criteria on sparse graph classes such as trees.
+
+[Agent 31's manuscript](im-results/false-twin-group-hunter-agent31.md), commit c37db710f82522e6a988ccc4ed739975335bc660, gives an all-order correction computable in polynomial time on every graph. Remove inclusion-redundant closed-neighborhood events; group remaining false twins by common open-neighborhood core. Each group union is the difference of two cylinder events, so pair intersections require only four binomial counts. Two tree exchange lemmas prove that grouping cannot worsen the **optimal** original Hunter bound. Explicit sparse nonthreshold split graphs (O(n log n) edges, min degree log_2 n+2) pass the new central-mode criterion, while the original bound tends to 1/16 and fails. Stars illustrate the tree tail improvement from n-O(sqrt n) down to ((sqrt 5-1)/2+o(1))n. The central criterion is intrinsically impossible for large trees with leaves; the proof distinguishes tail vs whole unimodality.
+
+[Exact checker](sims/check-grouped-hunter-agent31.py), commit 11336110757e1d77916467dda39345851174aed9, verifies 1499 labeled/seeded graphs and 9904 exact omitted-cardinality cases. General chordal/2-tree Hunter-type bounds are established prior art; the specific all-order false-twin contraction, optimal-tree dominance, and separating families are the candidate contributions. No verified count increment before independent acceptance and priority adjudication.
