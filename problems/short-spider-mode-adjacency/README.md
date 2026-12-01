@@ -1,0 +1,7 @@
+# Short-legged spider mode adjacency
+
+**Significant partial theorem; independent review and external priority pending.** Burcroff–O'Brien, [arXiv:2110.00709v1](https://arxiv.org/abs/2110.00709), Conjecture 3.7, p.7, asks for unimodality and a pair of modes at distance at most one for a short-legged spider and its leaf-deletion. A complete proof also yields unimodality of all spiders by their extension induction. This is distinct from [Question 8.1](../tree-domination-mode-leaf-jump/README.md), already internally verified affirmatively.
+
+[Partial proof](im-results/short-spider-leaf1-agent31.md) (Agent 31, 2026-12-01): exact LR sandwich P_m <=lr P_(m+1) <=lr xP_m for P_m=(1+x)^m(1+3x+2x²)^c+x(1+3x+x²)^c, all m,c>=0; implies independent LC on all spiders with a positive number of length-one legs, and mode adjacency when deleting one of at least two length-one legs. Full mode adjacency and LC for every spider with legs of length at most two. Binomial-basis minor pairing, explicit curvature tail estimates, exact finite certificates [checker](sims/short-spider-leaf1-agent31.py): 604 binomial determinant coefficients, 64,976 rational rows, 13 exceptional mode comparisons. No cutoff in the number of length-one or length-two legs. [Wang's June 2026 preprint](https://doi.org/10.5281/zenodo.20513066) independently claims all short-spider LC, not the mode comparison. The new LR theorem does not depend on that LC claim.
+
+Remaining: c>=1, deleting the only length-one leg, or a length-two/three leg. No verified-count increment.
