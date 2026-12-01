@@ -6,4 +6,7 @@ For n-vertex path, characterize all maximizers of arithmetic-mean centered ℓ_p
 
 [Agent 1 proof](im-results/reflection-concavity-agent1.md): all p≥2 and all n have unique extremizer up to affine transformation, strictly monotone and reflection antisymmetric, with exact positive scalar shooting characterization. Every graph extremizer for 1<p<2 avoids its arithmetic mean, so all odd paths break reflection antisymmetry throughout that regime. Even paths have unique antisymmetric extremizers near p=1 and near p=2. Odd paths near p=2 from below have exactly two normalized increasing extremizers and exponential central displacement rate log(n+1), with exact leading norm-power gap relation.
 
+
+[Endpoint cut asymptotics](im-results/endpoint-cut-asymptotics-agent1.md): near p=1 on ANY finite connected graph, exactly one local branch per optimal cut, exponential perturbation with exact internal-cut dual ratio rho<1 and unique entropy-maximizing limiting profile and prefactor. Global selection first by cut balance, then rho, then entropy. For paths exactly one increasing extremizer at even n and two at odd n near 1, all increments have explicit exponential rates and prefactors; also exact large-p increment and norm-power expansions.
+
 Remaining: intermediate even-order p<2 and complete characterization of odd-order subquadratic extremizers away from 2. No verified-original increment.
