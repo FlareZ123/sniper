@@ -39,9 +39,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Reverse involution transfer](im-results/psl2-64-reverse-fold-agent21.md): exact 480 x 546 split, by constructing a size-960 factor right-invariant under an involution and moving the involution into the size-273 factor. [Direct checker](sims/verify-reverse-fold-agent21.py). Historical remaining list: 140,360,420.
 
-- [Arbitrary-element matching transfer](im-results/psl2-64-arbitrary-fold-agent21.md): exact 360 x 728 split. The matching-fold theorem works with any t, not only involutions; an order-65 element and the prior 45 x 5824 invariant base give a perfect matching on 1456 orbits. [Standalone checker](sims/verify-arbitrary-fold-agent21.py) verifies all 262080 products. Remaining smaller factors: 140,420.
+- [Arbitrary-element matching transfer](im-results/psl2-64-arbitrary-fold-agent21.md): exact 360 x 728 split. The matching-fold theorem works with any t, not only involutions; an order-65 element and the prior 45 x 5824 invariant base give a perfect matching on 1456 orbits. [Standalone checker](sims/verify-arbitrary-fold-agent21.py) verifies all 262080 products. Historical remaining list: 140,420.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-seven q64 certified residual splits. q128 is complete; q64 has two remaining splits (140,420).
+- [Cubic subfield–torus theorem](im-results/psl2-cubic-subfield-agent21.md): for q=r^3, r a power of two, and any proper divisor d of r^2+r+1, an exact factor of size r(r^2-1)d exists. Relative-trace complements tile the subfield projective orbit; a common exterior fixed point for a torus transversal tiles the free exterior orbit. In particular q64,d7 gives exact 420 x 624, [direct checker](sims/verify-cubic-subfield-agent21.py). Only smaller factor 140 remains for q64.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-eight q64 certified residual splits. q128 is complete; q64 has one remaining split (140).
 
 ## Multifold and intermediate k_0
 
