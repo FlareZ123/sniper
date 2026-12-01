@@ -18,7 +18,7 @@ where d_j counts generators of exact order j. These conditions do not assume tri
 
 **Theorem B (weighted Fourier rigidity, strengthened).** In odd order set b=1+d^2/2, t=(n-b)/b. Then d t^3<4+2sqrt(2), and limsup d t^3<=4 in every unbounded family. Thus n<=1+d^2/2+(2^(-1/3)+o(1))d^(5/3). In every abelian group, with b=n-|M|, h=(d-2+d-d_2-d_4)/2, t=|M|/b, either d t^3<4+2sqrt(2) or an index-two coset contains all but at most h/(2t^2) elements of M. For d>=185 and |M|>n/4+9h/2, M lies wholly in that coset. See Section 4 for the weighted-square proof replacing the earlier threshold bound of 500. The triangle-free theorem has different hypotheses and remains stronger there.
 
-**Theorem C (perfect support arithmetic).** For prime order n=2k^2+1, d=2k, an exact finite-field power-sum semigroup obstruction and order condition L^3<=144k^2 eliminate all 2<=k<=100000 except k=3 (explicit sharp witness at n=19). Section 5 also gives general prime-quotient obstructions, including the square-discriminant condition 4d-7 square when 3 divides n. Neither this perfect-support subclass nor the spectral bounds settle the unrestricted order spectrum.
+**Theorem C (perfect support arithmetic, superseded finite prime cutoff).** The new [complete modular exclusion](perfect-support-modular-agent12.md) proves that in every finite abelian group of order n=1+d²/2 coprime to three, d>=4 and perfect symmetric support force d=6 and n=19 (explicit witness). This includes every prime order. Section 5 retains the earlier exact finite-field semigroup proof and general quotient obstructions, including the square-discriminant condition 4d-7 square when 3 divides n; these are relevant to the remaining order-divisible-by-three subclass. The unrestricted order spectrum remains open.
 
 ## 1. Codegree arithmetic
 
@@ -100,7 +100,7 @@ If Gamma is even, the same finite inequality gives a stability theorem rather th
 
 ## 5. Perfect support (c=0): power-sum and quotient obstructions
 
-Here Gamma is odd, d=2k>=4, n=2k^2+1, and every nonzero group element is represented by exactly one unordered sum of two elements of D, with doubles allowed; this follows from Section 1. The obstructions in this section require only this symmetric perfect packing, not the additional triangle-block criterion. Write D as the k inverse pairs +/-a_i.
+Here Gamma is odd, d=2k>=4, n=2k^2+1, and every nonzero group element is represented by exactly one unordered sum of two elements of D, with doubles allowed; this follows from Section 1. The [new modular theorem](perfect-support-modular-agent12.md) now settles every such order coprime to three, including all prime orders, analytically. The following earlier power-sum derivation is preserved for its general quotient gates and historical finite sieve. The obstructions in this section require only this symmetric perfect packing, not the additional triangle-block criterion. Write D as the k inverse pairs +/-a_i.
 
 **Prime-order theorem.** If n=p is prime, put L=ord_p(4). A necessary condition is that L>1 is odd, 2^L=-1 mod p, and there is a least positive i0 with
 
