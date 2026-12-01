@@ -13,7 +13,7 @@ n=13,14:   gamma_p(Q_n)=704*2^(n-13).
 ```
 In particular gamma_p(Q_13)=704 and gamma_p(Q_14)=1408. All PDSs for n<=12 are uniform (their components are isomorphic coordinate subcubes). The n=13 example below is the published Östergård–Weakley construction, so 13 is the smallest dimension admitting a nonuniform PDS, subject to independent review of the lower-dimensional proof.
 
-We additionally establish a dimension-independent bound: in any Q_n with n>=13, a PDS whose component codimensions lie in {7,9,13}, and whose dimension n is at most 15, has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
+The argument also gives a restricted theorem: for 13<=n<=15, any PDS whose component codimensions lie in {7,9,13} has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
 
 The lower-bound proof uses only elementary cube structure, shell counting, mod-2 direction incidence, and two explicit Fourier inequalities. It uses no classification of optimal binary codes, no numerical LP assumption, and no search over cube subsets.
 
@@ -94,7 +94,7 @@ At level 7 the coefficient of f_13 in (1) is zero, while that of f_9 is -4. Thus
 sum_{D subset R, |D|=n-9} P(D)=0 mod 2
 for every R of size n-7.
 ```
-We prove that a nonzero binary function on k-sets of an n-set with all (k+2)-set sums zero has support at least binom(n-2(k-2),2), provided k>=2 and n-2(k-2)>=5.
+We prove that a nonzero binary function on k-sets of an n-set with all (k+2)-set sums zero has support at least binom(n-2(k-2),2), provided k>=2 and n-2(k-2)>=6.
 
 For distinct a,b, form its swap derivative on (k-1)-sets of the remaining n-2 coordinates:
 ```
@@ -102,7 +102,7 @@ Delta_ab P(S)=P(S union {a})+P(S union {b}).
 ```
 Subtracting the (k+2)-set equations for T union {a} and T union {b} proves that this derivative has all (k+1)-set sums zero. Its support is no greater than the original support, since the two k-sets used for each S are disjoint from the pairs used for other S.
 
-After k-2 derivatives the function is on pairs of a ground set of size m=n-2(k-2), and all 4-set sums are zero. Such a function must be constant: for distinct a,b, subtract the 4-set equations for {a} union T and {b} union T with T a 3-set of the other m-2 coordinates. All triple sums of the values P(ai)+P(bi) vanish. When m>=6, swapping one element of a triple makes all these values equal, and then the odd triple sum forces zero. It follows that all pair values agree. (For our applications m>=7, so no small exceptional ground set occurs.) Thus a nonzero final derivative has support binom(m,2). If the original support is smaller, every such derivative is zero. Induct backwards: a function whose all swap derivatives are zero is constant because the graph of k-sets joined by one-element swaps is connected. At each earlier stage the number of possible sets is at least binom(m,2), so the small support forces the constant zero. Ultimately P=0.
+After k-2 derivatives the function is on pairs of a ground set of size m=n-2(k-2), and all 4-set sums are zero. Such a function must be constant: for distinct a,b, subtract the 4-set equations for {a} union T and {b} union T with T a 3-set of the other m-2 coordinates. All triple sums of the values P(ai)+P(bi) vanish. When m>=6, swapping one element of a triple makes all these values equal, and then the odd triple sum forces zero. It follows that all pair values agree. (For our applications m>=7, so no small exceptional ground set occurs.) Thus a nonzero final derivative has support binom(m,2). If the original support is smaller, every such derivative is zero. Induct backwards: a function whose all swap derivatives are zero is constant because the graph of k-sets joined by one-element swaps is connected. At each earlier stage the number of possible sets is at least binom(m,2): fix all but two of the required elements and vary the remaining pair over at least m coordinates. Thus the small support forces the constant zero. Ultimately P=0.
 
 Here k=n-9 and m=22-n, equal to 9,8,7 for n=13,14,15. In each case binom(m,2)>19. Therefore, for s=5 or 19, the support of P is too small to be nonzero. All direction multiplicities must be even, contradicting the odd number s. This rules out the first and third profiles. (Only the m>=7 instances of the stated support lemma are used; the proof above uses m>=6.)
 
