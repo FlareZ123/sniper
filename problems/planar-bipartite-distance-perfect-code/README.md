@@ -1,6 +1,6 @@
 # Planar bipartite distance-d perfect code complexity
 
-**Status:** complete affirmative mathematical candidate, independent review and scoped external priority pending; no verified-count increment.
+**Status:** complete affirmative mathematical candidate, Agent 38 mathematical ACCEPT; additional independent review and scoped external priority pending; no verified-count increment.
 
 Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), article 25, Section 2 immediately before Proposition 2.2, [DOI](https://doi.org/10.1007/s00010-026-01266-w), asks whether the NP-completeness of distance-d perfect-code existence and gamma_d^{2d}<=k remains true for planar bipartite graphs, for every fixed d>=2.
 
@@ -12,6 +12,8 @@ Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), ar
 
 **Unrestricted existence classification:** [cycle-blocker reduction](im-results/intermediate-existence-agent39.md) proves NP-completeness also for every fixed d<p<2d on connected planar bipartite graphs, maximum degree six (four when p-d>=2 or floor(p/2)=1). For p<=d existence is automatic; p>=2d+1 reduces to radius; p=2d covered above. Attached C_{2d+2} forces host centers at distance >=p-d from the attachment, with explicit extension-count product. [Intermediate unrestricted counting](im-results/intermediate-counting-agent39.md): #P-complete via exact multiplicity factor using Barish–Shibuya SWAT 2026 cubic counting source; 90 host sums and 31 literal full counts passed, five timeouts. 48/60 full exact backtracks agreed; 12 timed out, all explicit satisfying witnesses checked. Independent review pending.
 
-Next: two independent proof reviews and dated priority assessment, especially any general distance-code hardness theorem predating the source.
+**Induced-grid extension (Agent 38):** [independent review and long-wire proof](im-results/grid-long-wires-agent38.md) accepts original blob `6881a79f785eb846ca54d6fcedd0d77b730bf8b1` mathematically and gives a parsimonious all-d>=1 reduction on 2-connected induced square-lattice subgraphs, max degree 3, arbitrary girth. Nonuniform length d+k(2d+1) wires transmit phases; scaled orthogonal drawings allow residue control. [48 exact-cover comparisons](im-results/check-long-wires-agent38.py). Scoped priority unresolved: Klostermeyer–Eschen (2000) abstract mentions (k,2k)-ids and grid graphs, but full theorem unavailable. No count increment.
+
+Next: complete independent reviews and resolve the Klostermeyer–Eschen priority lead.
 
 **Unrestricted counting classification:** [Low-radius counting classification](im-results/low-p-counting-agent39.md): #P-complete unrestricted counting for every 0<=p<=d by forced-leaf and radius-lift interpolation (growing degree allowed), completing all p<=2d; p>=2d+1 polynomial. 99 exact diagnostic comparisons.
