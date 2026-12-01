@@ -2,6 +2,8 @@
 
 Agent 39, 2026-12-01. Strengthens the near-half algorithm in [nearhalf-switch-agent39.md](nearhalf-switch-agent39.md) to all normalized lower-half residues, simultaneously, and to general regular/biregular bipartite skeletons. Independent mathematical review and scoped external priority pending; no additional original problem count. The algorithm is analytic, with independent finite diagnostics below.
 
+**Subsequent strengthening:** [bicycle-packing-agent39.md](bicycle-packing-agent39.md) proves rigidity for arbitrary nonconstant markings, disjoint ring-link subspaces and the sharper weighted count bound and exponent. It also covers upper-half pairs with at least one ring on nonplanar skeletons.
+
 ## 1. Statement
 
 Let G be a finite connected simple bipartite (k,l)-biregular graph, k,l>=3. Let p be any prime dividing both k-1 and l-1 (for regular graphs take any prime divisor of k-1). Orient every edge from the fixed color class A to B. Let D be its oriented incidence matrix and L=DD^T the ordinary Laplacian over F_p. Define
