@@ -16,7 +16,15 @@ INDEXES = (
     "results/complete-solutions.md",
     "results/candidate-solutions.md",
     "results/partial-results.md",
+    "results/extended-synthesis.md",
 )
+
+
+def index_paths(rev: str) -> tuple[str, ...]:
+    """Read the companion when present; keep lookup of pre-split revisions working."""
+    extension = INDEXES[-1]
+    tracked = git("ls-tree", "--name-only", rev, "--", extension).splitlines()
+    return INDEXES if extension in tracked else INDEXES[:-1]
 # The canonical catalogs use simple inline Markdown links. This is intentionally
 # not a general Markdown parser; reference links, raw URLs and ordinary anchors are not audited.
 INLINE_LINK = re.compile(r"\]\(([^()\s]+)\)")
@@ -94,7 +102,7 @@ CATALOGS = frozenset(INDEXES[2:])
 
 
 def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str]]:
-    """Check only explicit entry-* anchors in the three detailed results catalogs."""
+    """Check only explicit entry-* anchors in the detailed results catalogs and extended synthesis."""
     definitions: dict[tuple[str, str], int] = {}
     issues: list[tuple[str, int, str]] = []
     for source in sorted(CATALOGS & documents.keys()):
@@ -132,7 +140,7 @@ def main() -> int:
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--full", action="store_true", help="print complete matching lines")
     output.add_argument("--evidence", action="store_true", help="inventory unique linked problem-local evidence, including the problem README")
-    parser.add_argument("--check-links", action="store_true", help="audit simple local links and explicit catalog anchors in the five indexes")
+    parser.add_argument("--check-links", action="store_true", help="audit simple local links and explicit catalog anchors in the research indexes")
     args = parser.parse_args()
     if args.check_links == bool(args.slug):
         parser.error("specify exactly one of a problem slug or --check-links")
@@ -145,7 +153,7 @@ def main() -> int:
         paths = set(git("ls-tree", "-r", "--name-only", "-z", rev).split("\0")) - {""}
         if args.slug and not any(p.startswith(f"problems/{args.slug}/") for p in paths):
             parser.error(f"problem directory not tracked at {rev}: {args.slug}")
-        documents = {p: git("show", f"{rev}:{p}") for p in INDEXES}
+        documents = {p: git("show", f"{rev}:{p}") for p in index_paths(rev)}
         if args.evidence:
             problem_readme = f"problems/{args.slug}/README.md"
             if problem_readme in paths:

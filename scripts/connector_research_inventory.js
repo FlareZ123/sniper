@@ -28,6 +28,12 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   if (!/^[0-9a-f]{40}$/i.test(rev)) throw new Error("Unexpected branch head.");
   const sources = ["problems/README.md", "results/README.md", "results/complete-solutions.md", "results/candidate-solutions.md", "results/partial-results.md"];
   const [rootTree, documents] = await Promise.all([getTree(rev), Promise.all(sources.map(p=>getDocument(p,rev)))]);
+  // The root link is present from the split revision onward; older revisions lack it.
+  if (documents[1].includes("](extended-synthesis.md")) {
+    const path = "results/extended-synthesis.md";
+    documents.push(await getDocument(path,rev));
+    sources.push(path);
+  }
   const problemsTree = rootTree.find(e=>e.path==="problems" && e.type==="tree");
   if (!problemsTree) throw new Error("No problems directory at " + rev);
   const problem = (await getTree(problemsTree.sha)).find(e=>e.path===slug && e.type==="tree");

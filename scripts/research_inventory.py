@@ -6,7 +6,7 @@ import argparse
 import subprocess
 from urllib.parse import quote
 
-from research_lookup import INDEXES, SLUG, evidence, git
+from research_lookup import SLUG, evidence, git, index_paths
 
 
 def parse_tree(raw: str) -> dict[str, tuple[str, str, int | None]]:
@@ -51,7 +51,7 @@ def main() -> int:
         entries = parse_tree(git("ls-tree", "-r", "-l", "-z", "--full-tree", rev, "--", prefix))
         if not entries:
             parser.error(f"problem directory not tracked at {rev}: {args.slug}")
-        documents = {p: git("show", f"{rev}:{p}") for p in INDEXES}
+        documents = {p: git("show", f"{rev}:{p}") for p in index_paths(rev)}
         readme = prefix + "README.md"
         if readme in entries and entries[readme][0] == "blob":
             documents[readme] = git("show", f"{rev}:{readme}")
@@ -77,7 +77,7 @@ def main() -> int:
         print(f"{status:9} {path}: {format_locations(locations)}")
     print(f"{len(files)} tracked entries; {cited} directly cited; {len(files) - cited} not directly cited; "
           f"{missing} missing linked targets.")
-    print("Only simple local links from the five canonical indexes and this problem README are checked. "
+    print("Only simple local links from the canonical research indexes and this problem README are checked. "
           "Not-cited is not orphaned, unreviewed, or incorrect; directory links do not cite every contained file.")
     return int(bool(missing))
 

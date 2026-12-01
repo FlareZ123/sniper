@@ -1,8 +1,24 @@
 import unittest
-from research_lookup import audit, catalog_anchor_issues, evidence, local_targets, lookup
+from unittest.mock import patch
+from research_lookup import INDEXES, audit, catalog_anchor_issues, evidence, index_paths, local_targets, lookup
 
 
 class ResearchLookupTests(unittest.TestCase):
+    def test_companion_selection_at_old_and_new_revisions(self):
+        with patch("research_lookup.git", return_value=""):
+            self.assertEqual(index_paths("old"), INDEXES[:-1])
+        with patch("research_lookup.git", return_value="results/extended-synthesis.md\n"):
+            self.assertEqual(index_paths("new"), INDEXES)
+
+    def test_companion_links_and_anchors(self):
+        docs = {
+            "results/README.md": "[details](extended-synthesis.md#entry-historical-001)",
+            "results/extended-synthesis.md": '<a name="entry-historical-001"></a> [proof](../problems/a/proof.md)',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [])
+        self.assertEqual(lookup("a", "results/extended-synthesis.md", docs["results/extended-synthesis.md"]), [1])
+        self.assertEqual(audit(docs, {"results/extended-synthesis.md", "problems/a/proof.md"}), [])
+
     def test_exact_slug_and_deduplication(self):
         doc = "\n".join([
             "[a](../problems/a/README.md) [proof](../problems/a/im-results/proof.md#proof)",

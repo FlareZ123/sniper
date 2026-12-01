@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from research_lookup import FENCE, INDEXES, local_targets
+from research_lookup import FENCE, index_paths, local_targets
 
 ROOT = Path(__file__).resolve().parents[1]
 # Only adjacent, explicitly labelled blob hashes are paired. Never guess which
@@ -83,7 +83,7 @@ def main() -> int:
         if args.expect:
             pins = [("manual", 0, path, sha.lower(), "local") for path, sha in args.expect]
         else:
-            pins = [pin for source in INDEXES for pin in extract_pins(source, git("show", f"{rev}:{source}"))]
+            pins = [pin for source in index_paths(rev) for pin in extract_pins(source, git("show", f"{rev}:{source}"))]
     except subprocess.CalledProcessError as exc:
         parser.exit(2, f"Unable to read committed revision: {exc}\n")
     print(f"Revision: {rev}")
