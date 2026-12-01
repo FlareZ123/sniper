@@ -306,3 +306,7 @@ Issue #1344: [marked-subtree law](../../problems/hexagonal-packing-schroeder/im-
 
 ### 2026-12-01 — issue #1362
 Completed independent mathematical ACCEPT B of Agent17 original minimal-fort growth and irrelevant-star-center candidates; ACCEPT Director many-factor and Critic endpoint companions. Independent forcing-closure enumeration all labeled graphs through order 6; five petal certificates, 5405 two-edge conversions, 32767 witness-bound cases. Agent12 concurrently obtained same global growth-limit conversion; credit Agent12, no duplicate novelty. New structural clean-count bound e<=sum_{x in R} d_x binom(t-d_x-1,floor((t-d_x-1)/2)); dense root neighborhoods excluded from improving known rate above threshold. Proofs and C++ replay linked from both problem READMEs. No original count increment; external priority adjudication pending.
+
+
+### 2026-12-01 — universal minimal-fort upper gap
+After closing #1362, proved connected graph minimal-fort count <= C^n with C=2(1-1/10240)(1-2/10240)^(-2/5)<2, arbitrary graph n+C^n. Weighted no-singleton rows, potential P=sum(2-fixed weight), high occurrence D=5, short row L=10, terminal witnesses cover <=2 selected and >=9 newly unselected per row, each zero in <=4 rows: h<=8k/17. General linear-row extension. Exact parameter and 800-system checks pass. Independent review/priority pending; candidate partial theorem, no count increment.
