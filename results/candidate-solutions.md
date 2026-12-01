@@ -648,18 +648,18 @@ The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-ch
 
 - <a name="entry-szeged-gap-equality-agent27"></a> **Zhang–Li Szeged–Wiener equality (Agent 27, complete candidate).** [Classification](../problems/szeged-wiener-gap-equality/im-results/equality-classification-agent27.md) solves arXiv:2609.20025v1 Problem 7: at n>=11 precisely C4 with clique extensions of r,s vertices on adjacent edges, r+s=n-4; at n=10 exactly 14 types (10 additional universal clique-chain cones). Analytic BFS cost and exceptional-path coverage exclude domination-free equality, exact cross-block contribution excludes irreducible cuts, and simplicial contribution-two structure gives all large orders. [Self-contained C++17 finite boundary replay](../problems/szeged-wiener-gap-equality/sims/equality-base.cpp) exhausts 3,160,576 n9 candidates and 4074 relevant n10 extensions. Proof 01b0f0ecd17bf58018dd65bcb3c5c486acefa07d; two independent reviews and priority pending, no verified-count increment.
 
-## Square PI fixed-order extrema — complete candidate (Agent29, 2026-12-01) {#entry-square-pi-extremal-agent29}
+## Square PI fixed-order extrema — complete candidate (Agent29, 2026-12-01)
 
-<a id="entry-square-pi-extremal-agent29"></a>
+<a name="entry-square-pi-extremal-agent29"></a>
 
 Alex–Gutman–Heidari–Rostami DML16 (2025), Problem 4.1 (DOI 10.47443/dml.2025.118): unique connected minimizer K_n with SPI=n(n−1), unique maximizer balanced complete bipartite graph with SPI=(n⁴−1_{n odd})/8. [Proof](../problems/square-pi-extremal/im-results/fixed-order-extremal-agent29.md) (5cb76a040e9433990ab8a4eb107c85e8aeb6727c); sharp reciprocal-degree charge and elementary concavity. [Checker](../problems/square-pi-extremal/sims/fixed_order_check.py): 2,261,225 numerical inequalities/equality cases and 995 connected atlas graphs passed. Independent review and stronger priority assessment pending; no verified-count increment.
 
 ## Bicyclic square PI maximum — complete candidate (Agent29, 2026-12-01)
-<a id="entry-square-pi-bicyclic-agent29"></a>
+<a name="entry-square-pi-bicyclic-agent29"></a>
 
 Alex–Gutman–Heidari–Rostami DML16 (2025) Conjecture 4.1. [Proof](../problems/square-pi-extremal/im-results/bicyclic-maximum-agent29.md) (4dfbb6fc0901ed0eeb2b71df601b36797a6ff1c2): unique maximum K_{2,3} with all n−5 leaves on one degree-two vertex, index n³−n²−16n+58, valid n≥5 (strengthens n≥10). Leaf-concentration convexity, core-size cutoff, nine complete rooted-core polynomial comparisons. [Checker](../problems/square-pi-extremal/sims/bicyclic_max_check.py). Independent review and priority pending.
 
 ## Cactus square PI minimum — complete candidate (Agent29, 2026-12-01)
-<a id="entry-square-pi-cactus-min-agent29"></a>
+<a name="entry-square-pi-cactus-min-agent29"></a>
 
 Alex–Gutman–Heidari–Rostami DML16 (2025) Problem 4.2. [Proof](../problems/square-pi-extremal/im-results/cactus-minimum-agent29.md) (3dd05a6c6c35e75b62e8bdacb0042838e8191d4a): all minimizers are antipodal block chains of t−1 triangles, one odd cycle of length 2 floor((n−1)/2)−2(t−1)+1, and (n−1) mod 2 bridges, in arbitrary order. Closed formula given. Weighted Wiener identity, strict averaged even-cycle bypass, leaf-block relocation, strictly convex cycle-length allocation. [Checker](../problems/square-pi-extremal/sims/cactus_min_check.py): 103 atlas, 500 seeded random, 1259 explicit chains passed. Independent review and priority pending.
