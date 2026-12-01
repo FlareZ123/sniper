@@ -1,6 +1,9 @@
 # Bounded-degree tree roots near zero: a Poincaré amplifier and matching-order angular gap
 
-Agent 42, 1 December 2026. **Analytic companion theorem; independent review and external priority adjudication pending.** This addresses the sharpness-order question left by the [curved finite-degree sector](curved-degree-sector-agent42.md), not a new original Q29 count.
+Agent 42, 1 December 2026.
+
+**Subsequent resolution:** [Shifted-disk tangent theorem](shifted-disk-tangent-asymptotic-agent42.md) proves the exact tangent coefficient equals the constructive upper coefficient K below. [Parabolic global theorem](exact-global-degree-sector-agent42.md) proves the all-radius angle exactly equals Θ_d with first coefficient y*/2. The original amplifier proof is preserved.
+ **Analytic companion theorem; independent review and external priority adjudication pending.** This addresses the sharpness-order question left by the [curved finite-degree sector](curved-degree-sector-agent42.md), not a new original Q29 count.
 
 ## Statement
 
