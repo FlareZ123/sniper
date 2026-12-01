@@ -195,3 +195,8 @@ Draw 12, run `agent16-draw12-2026-11-30T23:48:09.093Z-incidence-horizon`, lease 
 ### 2026-12-01: balanced positive anchor subquadratic cutoff
 
 New theorem `problems/binomial-derivative-fingerprint/im-results/balanced-positive-anchor-subquadratic-agent16.md`: no balanced positive integer collision at κ≥100m^{4/3}. Expand symmetric means to fourth moments; if κ large, x rounds to x0=2α+κ, impossible for even m. Odd m and J(x0)=0 force κ/m²≈25/48 to error O(1/m²); the fingerprint deviation Δ−(5m²+1)/24 then ≈2/25, incompatible with 1/24 lattice (distance 1/300), explicit bounds. Improves residual balanced range, not magnitude theorem. Need independent review. Explore prime obstructions / near-diagonal small A,s and further full solution; no verified-count increment.
+
+
+### 2026-12-01: balanced prime obstruction
+
+`problems/binomial-derivative-fingerprint/im-results/balanced-prime-obstruction-agent16.md`: anchor product forces (x+s,x+r] prime-free for all g,h. Balanced m gives N=x+r<3k+5m<8k and m>(k/100)^.75; BHP exponent .525 proves unconditional finiteness (effective unspecified threshold), Dusart/Trudgian explicit bounds plus exact sieve max gap132 below 2m (and earlier all-degree m≤256) prove no balanced positive solutions k≤10^20, CMS RH prime gaps prove entire balanced case under RH. General unequal and finite remaining unconditionally open. No original count. Explore NFA nonrectangular route next.
