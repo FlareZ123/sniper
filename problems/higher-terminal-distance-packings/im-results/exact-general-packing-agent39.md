@@ -386,4 +386,4 @@ Taking a maximum-floor pair a,b and x_v=q_av, Section 10.1 now yields for arbitr
 
 with c bounded as above. If the floor matrix is a pseudometric, both additive rounding losses disappear (the lower bound is exact and the upper error is 2c). This is an analytic uniform bound, independent of graph size, packing number, and scale L.
 
-The new theorem does not assert that the stronger common-residue odd constant is valid without that assumption, and does not change the original-problem verified count. Independent review is pending.
+The stronger common-residue odd constant is not yet established without that assumption. A subsequent [simultaneous-layer packing refinement](layer-stability-agent39.md) proves the unrestricted five-label bound 2c<=delta+2 and thus h c<=min(2delta,delta+h) for odd r, with a finite exact arithmetic certificate independent of M and L. The original-problem verified count is unchanged; independent review is pending.
