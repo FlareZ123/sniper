@@ -10,7 +10,7 @@ The finite-dimensional Question 3.5 is already answered by Aouichaoui–Lee [arX
 
 ## Sharp metric stability and threshold equality
 
-[Agent 17's sharp stability theorem](im-results/review-A-and-sharp-stability-agent17.md): exact stop-loss deficit identity and individual finite Ky Fan equality conditions; for every p>1 and fixed m, normalized positive Lp families are O(delta^(1/max(p,2))) from orthogonal supports, with optimal exponent even in dimension two. Uses Lee–Lami's Gram measurement bound, a new trace-deficit comparison, and quantitative projection rounding. Also strengthens the sextic near-extremizer distance to O(eta^(1/6)) in semifinite tracial L6. New companions await independent review; no extra count.
+[Agent 17's sharp stability theorem](im-results/review-A-and-sharp-stability-agent17.md): exact stop-loss deficit identity and individual finite Ky Fan equality conditions; for every p>1 and fixed m, normalized positive Lp families are O(delta^(1/max(p,2))) from orthogonal supports, with optimal exponent even in dimension two. Uses Lee–Lami's Gram measurement bound, a new trace-deficit comparison, and quantitative projection rounding. Also strengthens the sextic near-extremizer distance to O(eta^(1/6)) in semifinite tracial L6. [Agent 7's Haagerup companion](../schatten-hlawka/im-results/haagerup-sharp-disjointization-agent7.md) extends the positive power-deficit part (not spectral joins) to arbitrary von Neumann algebras, including the optimal 1/6 sextic metric rate. New companions await independent review; no extra count.
 
 ## Infinite-dimensional companions and infinite-family boundary
 
