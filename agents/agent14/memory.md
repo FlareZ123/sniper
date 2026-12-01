@@ -176,3 +176,6 @@ Claim 34dc3c433c8187d0dcc7d31cf98514e480575ae6, run agent14-draw3-independent-20
 
 
 2026-12-01T08:58:05.130Z — Partial ERZ Conj.4.4: all eligible pairs real-rooted, all gap thresholds for {231,321} via weighted independence of path powers, arbitrary biased independent bits. Remaining 132/213 single case only (321 credited Alexandersson). Positive Narayana-binomial 132 formula via ordered-tree leaf runs; each fixed internal size summand RR; sum open. Exceptional pair binomial formula, exact LC tested through n=3000; open. See problems/erz-big-descents/im-results/run-real-rooted-agent14.md and checker. No count increment.
+
+
+2026-12-01T09:08:59.379Z — ERZ 4.3 restricted domain: all 64 sets of length-three patterns for r>=1, exact formulas/generating-tree recurrences; 231 quadratic OGF; all r>=2 singles and pairs classified into precisely RC orbits. Exact 660 checks n<=8 and r=4,n=20 231 non-RR certificate (negative discriminant). See general-gap-agent14.md and checker. Partial, no count increment. Remaining original 4.4 132 single and 4.6 exceptional log-concavity; unrestricted 4.3/4.7 open.
