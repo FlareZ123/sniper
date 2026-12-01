@@ -6,7 +6,11 @@ For a finite simple graph G, alpha(G) is its independence number. Edge-alpha-cri
 
 A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-critical graphs and disjoint maximum stable sets located the 2019/2023 formulations but no later resolution of 3.3. Provisional openness, not exhaustive novelty certification.
 
-## Current progress
+## Complete candidate disproof
+
+* [Column-clique counterexample theorem](im-results/column-clique-counterexample-agent24.md): for each k>=5, a connected (k-1)-regular graph on k^2 vertices with alpha=2k-2 and minimum maximum-set intersection k-4. The independent core has k vertices; the other vertices are v_ij for i!=j, with each column a clique and spoke edges c_i v_ij. Every maximum independent set contains at least k-2 core vertices; both edge-deletion witness constructions give alpha+1. At k=5, n=25, alpha=8. Largest induced bipartite order exactly 3k. [Exact independent computational checker](sims/alpha_critical_grid.py) passed all 50 edge deletions of the 25-vertex graph and both edge orbits for k=6,7. Entire proof analytic, no search assumptions.
+
+## Earlier positive results and reductions
 
 * [Stronger analytic theorems](im-results/alpha-four-vertex-and-alpha-three-strong-agent3.md): every prescribed maximum independent set has a disjoint maximum partner for alpha <= 3; every vertex belongs to a disjoint maximum pair for alpha <= 4; original existence also follows for connected alpha=5 graphs having a degree-two vertex. Independent review pending.
 
@@ -15,4 +19,4 @@ A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-crit
 
 ## Next obligations
 
-Prove or disprove vertex coverage for alpha >= 5, or the weaker original existence property directly. Use K_(alpha+1)-saturated complements with no universal vertices; seek exact counterexamples or characterize link clique transversals. Degree-two splitting may convert a vertex coverage failure into a failure of existence, but the additional neighborhood-partition obstruction is necessary. A minimal original counterexample must be connected and true-twin-free. Do not confuse random negative search with exhaustive evidence.
+Independent reviews and priority assessment of the complete negative solution. Companion problems: minimum-order and minimum-independence-number counterexamples, classification of critical graphs with disjoint maxima, and sharp extremal gap in induced bipartite order. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
