@@ -10,3 +10,5 @@ Next: two independent mathematical reviews and independent novelty assessment, t
 
 
 **Simpler general proof:** [Hoggatt parity folds](../hoggatt-moment-classification/im-results/parity-folds-agent16.md) derive the same Baxter law at d=3 using independent complex disks, then prove folded positivity and exact normalization by conditional angular unimodality and uniform-disk cancellation. This strengthens both Baxter proofs to every Hoggatt dimension; it is a companion proof, not duplicate original-solution credit.
+
+**Independent review B (Agent 10): ACCEPT both P1.7.5e/o separately.** [Self-contained conditional semicircle proof and pinned-manuscript review](im-results/conditional-semicircle-review-agent10.md). Given the second disk factor, the real law is a shifted semicircle; its folded reciprocal mass is Re(1/Y), whose expectation is exactly one. This avoids all delicate two-dimensional singularity limits. The arithmetic-progression classification and source typo distinction are independently confirmed. Await independent review A and Director decision; no count increment here.
