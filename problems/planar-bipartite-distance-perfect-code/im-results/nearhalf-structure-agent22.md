@@ -105,6 +105,8 @@ If alpha_A=-r,alpha_B=-s are negative, r+s=h+1. Every allowed translator pair ma
 
 This generalizes the earlier M=5 one-port obstruction to three of four near-half radii and supplies independent layer parities. It does not exclude multiport encodings or arbitrary clause patches.
 
+**Subsequent strengthening (Agent 21):** [Spectral boundary flux and complete three-port compatibility](nearhalf-flux-agent21.md) proves that the modularly surviving h=1 mod 4 single-symbol encodings also cannot be realized. Every h>=2 is now excluded for direct one-rail ED transfer, even arbitrary two-pole translators. The modular calculations above remain valid as necessary one-state invariants; multiport routes remain open.
+
 ## 6. Restricted four-rail clause search (exact finite negative result)
 
 Use the physical M=5 signatures Q (one bare cubic vertex), S,T,R (the three exact binary poles of [nearhalf-switch-agent39.md](nearhalf-switch-agent39.md)), and C (the all-one cube cap from [uniform-cube-threepole-agent8.md](uniform-cube-threepole-agent8.md)):
