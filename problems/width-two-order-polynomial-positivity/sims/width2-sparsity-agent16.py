@@ -16,7 +16,7 @@ def parts(e,cap):
             yield (a,)+h
 
 def falling(z,k):
-    return sp.prod(z-j for j in range(k))
+    return sp.prod((z-j for j in range(k)), start=sp.Integer(1))
 def bc(z,k):
     return falling(z,k)/factorial(k)
 
@@ -57,7 +57,8 @@ def small_poly(m,L,R):
             term+=vals[0]*bc(x,k)
             vals=[b-a for a,b in zip(vals,vals[1:])]
         v+=(-1)**s*term*factorial(s)*falling(m+6+x-s,m-s)
-    return sp.Poly(sp.expand(v),x)
+    assert not v.has(sp.Float)
+    return sp.Poly(sp.expand(v),x,domain=sp.QQ)
 
 def ideal_c1(m,n,L,R):
     cur=[[0]*(n+1) for _ in range(m+1)];cur[0][0]=1;vals=[0]
@@ -81,8 +82,9 @@ def main():
     for e in range(1,8):
         for h in parts(e,e):
             P=large_poly(h)
+            assert not P.has(sp.Float)
             for a,b in [(7+x+y,7+y),(7+y,7+x+y)]:
-                q=sp.Poly(P.subs({m:a,n:b},simultaneous=True),x,y)
+                q=sp.Poly(P.subs({m:a,n:b},simultaneous=True),x,y,domain=sp.QQ)
                 assert min(q.coeffs())>=0,(h,q)
             ct+=1
     assert ct==44
