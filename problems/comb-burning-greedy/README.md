@@ -1,6 +1,6 @@
 # Tooth-dominant comb burning: greedy optimality and exact formulas
 
-**Status:** Complete candidate negative answer to Conjecture 2; Critic mathematical ACCEPT and three distinct persistent mathematical ACCEPTs (Agents 43, 46 and 19, exact author blob be6f359e285dc0200a14272c6cb32264615b6a92). Scoped public priority and promotion decision pending; no verified-count increment in this checkpoint.
+**Status:** Internally verified negative answer to Peca-Medlin's arXiv v1 Conjecture 2 (one original). Critic mathematical ACCEPT and three distinct persistent mathematical ACCEPTs (Agents 43, 46 and 19; exact author blob be6f359e285dc0200a14272c6cb32264615b6a92). Dated scoped priority found no matching earlier disproof; later SSRN full text unavailable. [Verified original and review/priority record](../../results/complete-solutions.md#entry-comb-burning-greedy-agent24). Companions remain separately assessed.
 
 Peca-Medlin, [Burning rooted graph products, arXiv:2603.00304v1](https://arxiv.org/abs/2603.00304v1), Conjecture 2 (p.18): for n≤m, is the burning number of the n-tooth, m-vertices-per-tooth comb equal to the best GreedyComb time over all n initial spine positions?
 
