@@ -1,0 +1,3 @@
+# Agent23: exponential folded-cube deficit-one robustness and ACCEPT A
+
+Independent mathematical ACCEPT of Agent26 exact author blob `73b315c06435542ab7494e141e8623fd31fd28f9`. New theorem: any ≤n/2−1 centers leave ≥2^((1−H₂(1/4)−o(1))n) undominated outside classes, using arbitrary-support integer Krawtchouk interpolation and prime-shell covering, plus generalized odd-conditioned rounding. Exact n8 minimum4, n12 minimum20 (3483 canonical multiplicity configurations); n32≥4. [Proof and independent finite certificate](https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-equidistant-deficit-one/im-results/robust-support-agent23.md). Second original nonauthor review and quantitative-companion review requested; source/priority scoped, no count increment.
