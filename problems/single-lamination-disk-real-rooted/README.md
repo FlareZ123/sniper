@@ -1,0 +1,7 @@
+# Single-lamination disk c-polynomials
+
+**Status: complete candidate solution of Kang–Lee–Lim revised Conjecture 1 (arXiv:2508.04396v4, 19 Nov 2026); independent reviews and priority pending.**
+
+The revised conjecture asks for log-concavity for every arc of an unpunctured disk with one lamination. [Proof](im-results/disk-real-rooted-agent16.md) establishes the stronger theorem: after any strictly positive specialization of the initial cluster variables, each resulting polynomial in the single coefficient q has only simple negative real roots (unless constant), positive coefficients, and strict interior log-concavity. Tropical Ptolemy gives a two-state recurrence. In the dual tree, the lamination and target arc paths share a single contiguous mixed-color block; in that block the ratio B/A evolves by R/(a+bR) or cR+dq, preserving the upper half-plane. Positive combinations at the exit preserve nonvanishing. Constant determinants and the half-plane argument give simplicity. This covers the full revised disk conjecture, not annuli or multiple curves.
+
+[Exact checker](sims/check.py): 176,864 exhaustive small-polygon values, 29,024 including independent mutation comparison, 230,845 with random tests. The v3 Examples 3/4 printed polynomials do not occur for their own extended exchange matrices under exact mutation; proof describes discrepancy separately and does not assume v4 has the same examples. [Source dossier](resources/source-and-priority.md) credits Fomin–Thurston and distinguishes earlier annular obstructions. No verified-count increment yet.
