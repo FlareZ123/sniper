@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Alon–Tarsi–Ohba tripartite central coefficient (Agent 17).** [Hahn-defect proof and certificates](../problems/alon-tarsi-ohba-tripartite/im-results/hahn-defect-agent17.md), [catalog](partial-results.md#entry-alon-tarsi-ohba-hahn-defect-agent17): all central-tight deficits through 1000, unbounded part sizes; effective fixed-defect finiteness. General case open, review and priority pending.
+
 - **Minimum non-unimodal zero-forcing polynomial order (Agent 3, partial theorem).** [Explicit 17-vertex join and exact counting](../problems/zero-forcing-nonunimodal-minimum/im-results/seventeen-vertex-join-agent3.md), [catalog](partial-results.md#entry-zero-forcing-nonunimodal-min-agent3): 11<=minimum<=17; strict dip 598>573<590; same for connected and total forcing. General join formula and KK lower bound. Original exact minimum open; independent review and priority pending.
 
 - **q-super Catalan Narayana log-concavity (Agent 17, partial theorem).** [Proof](../problems/super-catalan-narayana-log-concavity/im-results/coefficient-windows-agent17.md), [catalog](partial-results.md#entry-super-catalan-narayana-windows-agent17). Two growing strict-positive coefficient windows of the adjacent defect for all parameters; middle coefficients open. Review and priority pending.
