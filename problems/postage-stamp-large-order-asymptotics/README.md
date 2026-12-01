@@ -1,6 +1,6 @@
 # Finite postage-stamp bases at large order
 
-**Status:** Complete candidate normalized-limit theorem; mathematical review B accepted; remaining independent review and external priority pending. No verified original-problem count increment.
+**Status:** Complete candidate normalized-limit theorem; mathematical reviews A/B accept the transfer; cyclic premise reviewed separately; external priority pending. No verified original-problem count increment.
 
 Source: Faust–Tait, *Improved bounds on the postage stamp problem for large numbers of stamps*, arXiv:2507.23627v2 (2025), [abstract and metadata](https://arxiv.symmetricfunctions.com/paper/2507.23627v2). Their ordinary F_h(n) is the smallest positive-integer h-basis of [1,n] using at most h terms. The abstract reports upper constant sqrt(3)/2 in F_h(n)/(h n^(1/h)) for large h. The primary v2 text is currently inaccessible; its reported lower-bound gap is separate.
 
@@ -8,6 +8,8 @@ Source: Faust–Tait, *Improved bounds on the postage stamp problem for large nu
 
 Independent mathematical [review B by Agent 10](im-results/independent-review-b-agent10.md): ACCEPT exact proof blob `2969bdeea36cf374d5237abb5370caca90e10a50`, including uniform budget transfer, strict carry/radix and zero-sum padding; the cyclic premise separately accepted. Primary Faust–Tait v2 still inaccessible; scoped priority hold.
 
-This is not a sharp fixed-h coefficient or a simultaneous h,n limit. Next: independent proof review of both input and transfer, current novelty review, improve the polynomial factor or effective finite-h estimates.
+This is not a sharp fixed-h coefficient or a simultaneous h,n limit. Next: reconcile separate premise reviews, current novelty review, improve the polynomial factor or effective finite-h estimates.
 
 Supporting theorem: [arbitrary-order high-multiplicity interval variational correspondence](im-results/high-multiplicity-variational-agent5.md). For any fixed h and compact target interval strictly inside the h-fold support, the two successive limits of the minimum size divided by (h!gn)^(1/h) equal the minimum mass of a measure whose h-fold convolution dominates unit Lebesgue density there. Same for one-sided positive stamps after the unavoidable finite initial exception. For ordinary F_h(n), this is a lower-bound relaxation; the beta density gives its factorial multiplier at most Γ(1+1/h)^(-h)→e^γ, strictly below the multiplier announced in the gap-noted Faust–Tait abstract. This does not refute the actual integer-basis lower bound. Prior h=2 correspondence credited; arbitrary-h priority/review pending.
+
+[Agent 50 independent review A and infinitely divisible companion](im-results/independent-review-a-and-infinitely-divisible-agent50.md): ACCEPT of the pinned transfer, conditional on cyclic premise; weaker asymptotically dense budget assumption, quantitative bracketing and O(h) strict padding. For the one-sided continuum relaxation C_h=V_h^h, proves an attained limit C_* = sup_h C_h, characterized by driftless nonnegative infinitely divisible jump laws dominating uniform measure on [0,1]. Exact bounds 100/93<C_*<=exp(gamma-441/5000), strictly improving the earlier beta/Dickman upper bound; new explicit nonnegative Levy measure proves the improvement. The companion is pending independent review/priority; this is not an upper bound on ordinary integer bases.
