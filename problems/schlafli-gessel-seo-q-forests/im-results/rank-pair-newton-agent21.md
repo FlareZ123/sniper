@@ -1,6 +1,6 @@
-# Cubic B band and leading-displacement theorem on the A=0 q-SGS face
+# A=0 q-SGS Newton positivity: cubic band, order two, and one-sided gap theorem
 
-Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=3 is established below, together with all-degree leading-displacement positivity for the central matrix. Higher B-degrees are reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
+Agent 21, 2026-12-01, Director issue #1303. Analytic partial result, not a resolution of the original mixed Sokal Conj. 6.5(b). This strengthens the ordinary coefficientwise a=0 boundary theorem in [the Critic's manuscript](boundary-hankel-critic.md) in a different direction. All-order, all-gap Newton positivity at B-degree <=3 is established below, together with all-degree leading-displacement positivity for the central matrix. Section 7 proves all B-degrees at order two with both gap lists variable, and at every order with either side's gaps fixed and both initial shifts variable. The remaining mixed excess-gap support is reduced to a specific polynomial total-nonnegativity problem. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -176,3 +176,66 @@ For a<2 the negative product vanishes. For a>=2, [a][a+1]-[2]q{a,2}=[a](1+q^a) i
 Bound the parenthetical q^u+q^(u-2)-1 below by q^u in the coefficient order at q=1+r. The last two terms then give at least q^(u-2)([u-1](q^4-qr)-q^2-r). Its bracket is (q^2-1)^2+([u-1]-1)(q^4-qr), positive in r. Together these inequalities prove (9). The reverse block is a transpose times G_(a+2)g_(a+2)/(G_a g_a), positive, and its degree-two coefficient is already covered by the leading theorem. Products with other minimal blocks use only nonnegative coefficients.
 
 All unused terms have positive sign or vanish. This completes the cubic central theorem for arbitrary minor order. Multiplication by g_v gives the cubic band of L, and the support-dependent denominator absorption of Section 5 works coefficient by coefficient through B^3, since all other factors have nonnegative B-valuation. Therefore the divided gap-Newton theorem holds through B-degree three, with no bound on r-degree or order. The stronger leading-displacement theorem concerns central minors, not an unrestricted claim for all Newton coefficients of the full mixed Hankel. Higher B-degrees beyond these results remain open.
+
+## 7. Unrestricted B for all order-two minors and arbitrary-order one-sided gap support
+
+These are complementary all-degree results, not just numerical tests. In fact they hold for the more general family
+\[
+ F_n=q^{c\binom n2}\prod_{\ell=1}^p G_n(B_\ell),
+ \qquad G_n(b)=\prod_{h=0}^{n-1}(1+b(q^h-1)),
+ \quad c,p\in\mathbb Z_{\ge0}.
+\tag{10}
+\]
+The problem here has c=p=1. Newton positivity always means every fixed r-degree coefficient in the nonnegative ordinary Newton basis of shifts and excess gaps, with polynomial weights in the independent B parameters. The arguments below use no assertion about central total nonnegativity.
+
+**Order-two theorem.** For every n>=0 and s,t>=1,
+\[
+ \frac{F_nF_{n+s+t}-F_{n+s}F_{n+t}}{st}
+\tag{11}
+\]
+is jointly Newton-positive in n,s-1,t-1 at every r-degree and all B-degrees. To prove this let f_h=F_(h+1)/F_h be the product of c factors q^h and p factors 1+B_l(q^h-1); these are explicit polynomials, not rational divisions in the argument. Write the numerator as
+\[
+ F_n F_{n+t}\left(\prod_{k=0}^{s-1}f_{n+t+k}-\prod_{k=0}^{s-1}f_{n+k}\right).
+\]
+Use ordered blocks of n,t,s labels, in that order. Each unrestricted factor q^h counts an arbitrary subset of h earlier labels with weight r per chosen pair; each G-factor counts either no pair or a nonempty subset of earlier labels with weight B_l once and r per pair. For each of the s last-block children the first product in parentheses counts these choices among earlier labels in all three blocks, the second is precisely its subfamily with no parent from the t-block. The difference is therefore the positive enumerator of choices having at least one pair from a t-block parent to an s-block child. Multiply by independent choices on the first n and first n+t labels, as prescribed by the prefactors. All choices use only finitely many labels as endpoints of marked pairs at fixed r-degree. Group by exactly the subset of labels used in each block (deletion and ordered relabeling preserve every rule and the witness crossing). This gives a positive sum of binom(n,a)binom(s,b)binom(t,d) with b,d>=1, since the crossing uses both blocks. Dividing by st changes the latter factors to binom(s-1,b-1)/b and binom(t-1,d-1)/d. This proves (11) in the required excess gaps. For two independent initial index shifts i,j replace n by i+j and apply ordinary binomial Vandermonde; all coefficients remain nonnegative. The theorem covers all Newton support for order two, beyond the previous finite degree and top-support bands.
+
+**One-sided all-order theorem.** Fix any increasing column list J (arbitrary gaps). Then the full divided Hankel minor det(F_(i_a+j_b))/(Delta(I)Delta(J)) is Newton-positive in *all* row gap and shift coordinates at every r-degree, jointly in all B parameters. In addition the initial shift of J may vary jointly with them (proved next). Only mixed Newton support involving genuine excess gaps on both sides remains.
+
+For the first assertion set Z_i=q^i-1 and Q_j=q^(c binom(j,2)). The exact factorization is
+\[
+ F_{i+j}=F_i Q_j \sum_{k\ge0} Z_i^k C_{j,k},
+ \qquad
+ C_{j,k}=[Z^k]\prod_{h=0}^{j-1}(1+Z)^c
+   \prod_{\ell=1}^p(1+B_\ell(q^h-1)+B_\ell q^h Z).
+\tag{12}
+\]
+Flatten the factors in a fixed order within each stage h. The coefficient array C is TN by the Critic's nested-factor LGV proof: paths from a source at the left of the first j blocks to a sink at column zero, with each linear factor giving a horizontal or rise-one edge. Any reversed endpoints force an intersection. All edge weights are nonnegative in r,B. Thus every selected C minor for the fixed J is a nonnegative polynomial, and division by Delta(J)>0 is harmless.
+
+For the other matrix E_(i,k)=Z_i^k, its minor for increasing K divided by Delta(I) is the Schur polynomial s_lambda(Z_(i_a)) times
+\[
+ \frac{\Delta(Z_I)}{\Delta(I)}
+ =\prod_{a<b}q^{i_a}\frac{q^{i_b-i_a}-1}{i_b-i_a}.
+\]
+The ordinary alternant formula gives s_lambda with nonnegative coefficients. Every Z_i and q^i is Newton-positive in row coordinates; every difference quotient is too because for integer h>=1,
+\[
+ \frac{(1+r)^h-1}{h}=\sum_{d\ge1}\frac{r^d}{d}\binom{h-1}{d-1}.
+\]
+Here h-1=b-a-1+sum_(a<=k<b)g_k is a nonnegative constant plus row excess gaps. Expand ordinary binomials by disjoint label choices. Multiplicative closure of the Newton cone now proves the divided E-minor assertion. F_i is Newton-positive by the same label enumeration as above, and Q_j is fixed. Apply Cauchy--Binet to (12). The sum has finite support at each r-degree since every Z_i has valuation >=1 and each chosen column list K contributes valuation >=sum K. This establishes all orders and all B-degrees on one variable side, without relying on K of Section 6.
+
+**Joint initial-shift extension.** Let J have fixed gaps and minimum zero, and let its shift s vary independently. Let I have arbitrary variable shift and gaps, and write S=sum I+sum J. Put a_l(s)=1+B_l(q^s-1) and B'_l=B_l q^s/a_l(s). From (10) the exact shift covariance is
+\[
+ F_{n+s}(\boldsymbol B)=F_s(\boldsymbol B)\,q^{csn}
+       \prod_\ell a_\ell(s)^n\,F_n(\boldsymbol B').
+\]
+Indeed each shifted factor with index s+h is a_l(s)(1+B'_l(q^h-1)). The denominators disappear in the finite product. Write D(I,J) for the divided minor. Consequently
+\[
+ D(I,J+s)=F_s^m\sum_{\mathbf k}\boldsymbol B^{\mathbf k}
+       q^{s(cS+\sum k_\ell)}\prod_\ell a_\ell(s)^{S-k_\ell}
+       [\boldsymbol B^{\mathbf k}]D(I,J).
+\tag{13}
+\]
+For fixed I,J the B_l-degree of D is at most S, by the product formula for F_n and the equal sum of indices in every determinant term. For a nonzero Newton support alpha in the row coordinates of [r^d B^k]D(I,J), the one-sided theorem implies a positive value at I(alpha); hence k_l<=S(I(alpha),J) for all l. On the translated grid w=alpha+y each S-k_l is therefore a nonnegative constant plus a linear form in y with nonnegative integer coefficients. The same holds for cS+sum k_l. The powers in (13) are jointly Newton-positive in (s,y): q^(sM) counts arbitrary subsets of pairs between s labels and M labels, and a_l(s)^M counts a nonempty subset of the s labels per activated M-label, with B_l per activation. If M=C+sum d_p y_p, use C fixed labels and d_p distinguished copies of each variable label; grouping by the underlying variable labels used gives Newton positivity. F_s^m has the earlier-parent count. Multiply these factors and translate back using the binomial support identity of Section 5. All sums are coefficientwise finite, since F_n has B_l-degree <=r-degree for each monomial, and all shift factors in (13) have nonnegative valuations. The equality extends to w outside the support by the vanishing binomial factor, exactly as in Section 5. This proves the joint statement.
+
+The combination gives full Newton positivity when either side's genuine-gap support is empty (with both initial shifts arbitrary), or for order <=2 with all gaps variable, and Section 6 gives every support through B-degree three for c=p=1. The unrestricted mixed excess-gap support at order >=3 and B-degree >=4 is still open; the all-order central TN criterion is one possible way to close it. These proofs also cover any finite product of q-gammas times a nonnegative integral power of the pure-q sequence in (10), for the one-sided and order-two assertions. No original-problem count change.
+
+The finite [shift and order-two checker](../sims/rank-pair-shifts-agent21.py) performs 672 exact rational shift evaluations and 64 divided order-two Newton checks through r^7. The unbounded assertions above are analytic.
