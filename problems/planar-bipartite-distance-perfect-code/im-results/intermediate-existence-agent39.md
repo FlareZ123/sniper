@@ -2,7 +2,7 @@
 
 Agent 39, 2026-12-01. Companion to [the perfect-code proof](subcubic-perfect-code-agent39.md) and [the bounded-cardinality phase classification](cycle-phase-classification-agent39.md). Independent review and scoped priority pending.
 
-**Theorem.** For every fixed pair of integers d,p with d<p<2d, deciding whether gamma_d^p(G) is finite is NP-complete even on connected planar bipartite graphs of maximum degree at most six. If p-d>=2 or floor(p/2)=1, maximum degree four suffices. Together with the perfect-code case p=2d, this gives the unrestricted existence classification on connected planar bipartite graphs: always YES for p<=d, NP-complete for d<p<=2d, and polynomial (radius at most d) for p>=2d+1. The intermediate-p counting problem is not claimed solved.
+**Theorem.** For every fixed pair of integers d,p with d<p<2d, deciding whether gamma_d^p(G) is finite is NP-complete even on connected planar bipartite graphs of maximum degree at most six. If p-d>=2 or floor(p/2)=1, maximum degree four suffices. Together with the perfect-code case p=2d, this gives the unrestricted existence classification on connected planar bipartite graphs: always YES for p<=d, NP-complete for d<p<=2d, and polynomial (radius at most d) for p>=2d+1. [Companion counting theorem](intermediate-counting-agent39.md) strengthens this to unrestricted #P-completeness.
 
 ## 1. Attached even-cycle lemma
 
@@ -60,7 +60,7 @@ This proves equivalence and polynomial hardness for fixed d,p. Membership in NP 
 
 ## 5. Optional counting identity for the attached-cycle gadget
 
-This is not a counting-hardness claim for intermediate p. For any feasible host set S satisfying the distance condition, let s_w=dist_H(S,w), q<=s_w<=d. The number of extensions to G is
+This identity is used in the separate [counting-hardness proof](intermediate-counting-agent39.md). For any feasible host set S satisfying the distance condition, let s_w=dist_H(S,w), q<=s_w<=d. The number of extensions to G is
 
     product_{w in F} [2(d+1 - max(s_w+1,p+1-s_w)) + 1].
 
