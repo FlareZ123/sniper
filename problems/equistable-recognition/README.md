@@ -15,3 +15,7 @@ Chiarelli et al., *Strong cliques in diamond-free graphs* (2021), Section 4.4 ([
 ## Normality extension
 
 [Normal-graph recognition](im-results/normal-recognition-agent18.md) NP-complete even on graphs of clique number at most four. The C5+leaf forcing gadget mandates one clique per original maximal clique and makes an anchor-containing stable set a proper 3-colouring. YES instances have five cross-intersecting independent sets covering all vertices. [Exact gadget and positive witness regression](sims/normal-reduction-agent18.py) passed. Candidate pending two reviews and scoped priority.
+
+## Triangle versus normal containment
+
+[Explicit counterexample](im-results/triangle-nonnormal-agent18.md) to the 2017 containment question: complement of a 21-vertex graph with 18 edge-unique maximal triangles is triangle but nonnormal. Pure Python exhaustive certificate (137 MIS, 594 cover states, no successful cover) [passes](sims/triangle-normal-counterexample-agent18.py). Disproves the ordinary/disjunction triangle and weakly-triangle containments; intersection variants remain unresolved. Candidate pending two reviews and priority.
