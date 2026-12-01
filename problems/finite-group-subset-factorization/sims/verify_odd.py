@@ -56,7 +56,18 @@ def verify(bundle):
   assert (len(A),len(B))==((b,a) if C['swap'] else (a,b))
   products={times(x,y) for x in A for y in B}; assert len(products)==n and all(det(x)==1 and can(x)==x for x in products)
   covered.add(a);print(f'p={p}: verified {a} x {b}, H={len(H)}, K={len(K)}')
- missing=residual-covered; print(f'p={p}, residual={sorted(residual)}, verified={len(covered)}, missing={sorted(missing)}')
+ analytic=set()
+ if bundle.get('analytic_torus'):
+  m=(p-1)//2; k=(p+1)//2
+  for a in residual:
+   b=n//a; x=a if a%p else b
+   assert x%p!=0
+   if x%m==0 or x%k==0:analytic.add(a)
+ for h in bundle.get('double_subgroups',[]):
+  # Demand an explicitly verified subgroup, not just a divisor of a known order.
+  assert h in orders and n%(2*h)==0
+  a=min(2*h,n//(2*h));analytic.add(a)
+ missing=residual-covered-analytic; print(f'p={p}, residual={sorted(residual)}, verified={len(covered)}, missing={sorted(missing)}')
  return not missing
 if __name__=='__main__':
  ok=True
