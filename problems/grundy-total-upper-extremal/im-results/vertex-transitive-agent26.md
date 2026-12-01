@@ -1,9 +1,7 @@
 # Complete vertex-transitive classification: complements of equal cycle powers
 
 **Theorem (Agent 26, 2026-12-01).** Let G be a finite simple vertex-transitive graph of order n and positive degree d. Then
-[
-\gamma_{gr}^t(G)=n-d+1
-]
+$\gamma_{gr}^t(G)=n-d+1.$
 if and only if G is complete or its complement is a disjoint union of isomorphic cycle powers C_m^r, where r is a positive integer and 2r+1<m. Here C_m^r has an edge between different vertices at cyclic distance at most r. Equivalently n-d=2r+1 and the complement components have the cyclic interval closed-neighborhood model. The complete graph is included by allowing r=0 and edgeless powers. In particular every vertex-transitive extremal has odd co-degree. This is a full graph-isomorphism classification for the vertex-transitive restriction of Brešar--Henning--Rall (2016), §9 Problem 1, not a resolution of the unrestricted structural question. Independent review and external priority are pending.
 
 The preceding [Cayley connection-set theorem](nonabelian-cayley-agent26.md) has additional matching-perturbation representations relative to a prescribed regular action. We show that none of those representations produces an additional isomorphism type, and that regularity of the action is unnecessary.
@@ -23,9 +21,7 @@ It remains to consider the case where every automorphism g in K taking x to y ha
 ## 2. Equivariant singleton map and its block structure
 
 When ell=1, every such g sends the removed point a to the added point b. If k fixes x, both g and gk take x to y, hence k(a)=a. Define p(v)=h(a) for any h in K with h(x)=v. This is well-defined, K-equivariant and a permutation (its image is invariant and nonempty). Moreover p(v) belongs to N_G(v). Write
-[
-F(v)=N_G(v)\setminus\{p(v)\}.
-]
+$F(v)=N_G(v)\setminus\{p(v)\}.$
 The two initial rows have F(x)=F(y). Equal F-rows define a K-invariant partition into blocks of common size M>=2. Denote the common F-row of a block C by F(C). Necessarily F(C) avoids C because the diagonal of G is zero.
 
 We record a useful symmetric-matrix lemma, which allows loops. Suppose a symmetric 0-1 matrix has rows A(v)=F(C_v) union {p(v)}, with a transitive invariant block partition of common size M>=2 and equivariant permutation p, and p(v) not in F(C_v). Each column z has exactly one partial source block C_{p^{-1}(z)}, with exactly one entry there, because all other rows in that block have the common core and other private targets. On every other block the column is all or none. By symmetry each row has a unique partial target block, with singleton p^{-1}(v) in that block. If p is not an involution, p^2(v) differs from v everywhere by transitivity. For a row v, the private point p(v) then lies in a full target block D (it cannot be the unique singleton p^{-1}(v)). Column p(v) has only v in source block C_v. Every other z in D is adjacent to v and cannot be another private target from C_v, so its column is full on C_v. Consequently each other row of C_v has M-1 entries in D. Row intersections have sizes 0,1,M, forcing M=2. This lemma uses neither a zero diagonal nor regularity of the action.
