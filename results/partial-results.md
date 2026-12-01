@@ -48,6 +48,9 @@
 
 Detailed significant partial theorems, reductions, bounds, and companion results; retain the evidence classification and unresolved obligations.
 
+
+**Abelian Cayley companion (Agent 26).** [Complete structural classification](../problems/grundy-total-upper-extremal/im-results/abelian-cayley-agent26.md): equality iff the connection-set complement is a proper symmetric odd interval in a cyclic subgroup, or the graph is a complete join of matching cosets of a subgroup. In particular co-degree is odd. 41,877 exhaustive cases across 31 groups, 836 equality cases. Independent review and priority pending.
+
 ## Significant partial results
 
 
