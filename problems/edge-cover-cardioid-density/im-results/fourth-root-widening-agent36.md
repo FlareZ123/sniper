@@ -25,7 +25,7 @@ Let theta(r) be the supremum of |arg(z+4)| on the circle |z+4|=r in the closed e
     liminf_{r↓0} (theta(r)−theta_*)/r^(1/4)
         >= 2 A_c/(1+c²)^(5/4) ≈ 0.50447134468 radians.        (T)
 
-Thus the angle tends to its limiting value from above at least at fourth-root scale. In particular an O(r^(1/2)) or O(r) correction at this endpoint is false. This is a lower estimate, not yet a matching upper bound or a full finite-radius characterization.
+Thus the angle tends to its limiting value from above at least at fourth-root scale. In particular an O(r^(1/2)) or O(r) correction at this endpoint is false. This manuscript proves the lower estimate. **The matching upper bound is now proved in [sharp-fourth-root-correction-agent36.md](sharp-fourth-root-correction-agent36.md), yielding the exact first correction.** A full finite-radius characterization is still open.
 
 ## 1. Critical unary trajectory and expansion
 
