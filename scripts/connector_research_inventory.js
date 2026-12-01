@@ -3,7 +3,7 @@
 // Page with the returned revision and nextOffset; use includeUnlinked:true for all tracked non-directory entries.
 // This is an evidence locator, not a proof review or task assignment. No writes or CI runs.
 
-async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false} = {}) {
+async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const root = "problems/" + slug;
@@ -11,7 +11,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   if (revision !== null && (typeof revision !== "string" || !/^[0-9a-f]{40}$/i.test(revision))) throw new Error("revision must be a full commit SHA.");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50 || typeof includeUnlinked !== "boolean") throw new Error("Use offset >= 0, limit 1..50, and a boolean includeUnlinked.");
   async function getJSON(path) {
-    const value = await tools.mcp__GitHub__fetch({url:api+path});
+    const value = await client.mcp__GitHub__fetch({url:api+path});
     return JSON.parse(value.result.content);
   }
   async function getTree(sha, recursive = false) {
@@ -20,7 +20,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     return tree.tree;
   }
   async function getDocument(path, rev) {
-    const value = await tools.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev});
+    const value = await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev});
     if (typeof value.result.content !== "string" || value.result.encoding !== "utf-8" || value.result.git_lfs_pointer) throw new Error("Cannot read text document: " + path);
     return value.result.content;
   }
@@ -57,6 +57,11 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
     return out.join("/");
   }
   const linked = new Map();
+  const pins = new Map();
+  const pinCounts = {match:0,different:0,missing:0,notBlob:0};
+  // Match the explicit adjacent full-blob convention of check_review_pins.py.
+  // Position, not link text or target, associates the hash with its exact link.
+  const PIN = /\]\(([^()\s]+)\)[ \t]*(?:[,;][ \t]*|\([ \t]*)?`?(?:at[ \t]+)?(?:(?:exact|pinned)[ \t]+)?blob[ \t]+`?([0-9a-f]{40})(?![0-9a-f])`?/gi;
   let malformedEncoding = 0;
   const matchingLines = sources.map(()=>new Set());
   for (let i=0;i<documents.length;i++) {
@@ -73,6 +78,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
         continue;
       }
       if (fence) continue;
+      const pinByIndex = new Map(Array.from(line.matchAll(PIN), m=>[m.index,m[2].toLowerCase()]));
       for (const match of line.matchAll(/\]\(([^()\s]+)\)/g)) {
         const raw = match[1];
         if (/^(#|\/|[A-Za-z][A-Za-z0-9+.-]*:)/.test(raw)) continue;
@@ -87,6 +93,14 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
         const refs = linked.get(target);
         if (!refs.has(i)) refs.set(i,new Set());
         refs.get(i).add(j+1);
+        const expected = pinByIndex.get(match.index);
+        if (expected !== undefined) {
+          const e = entries.get(target);
+          const status = !e ? "missing" : e.type !== "blob" ? "notBlob" : e.sha.toLowerCase() === expected ? "match" : "different";
+          pinCounts[status]++;
+          if (!pins.has(target)) pins.set(target,[]);
+          pins.get(target).push({source:i,line:j+1,expected,status});
+        }
       }
     }
   }
@@ -94,14 +108,18 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   if (includeUnlinked) for (const [path,e] of entries) if(e.type!=="tree") selected.add(path);
   const rows = [...selected].map(path=>{
     const e=entries.get(path), refs=linked.get(path)||new Map();
-    return {path:path===root?".":path.slice(root.length+1),kind:e?.type||"missing",sha:e?.sha||null,bytes:e?.size??null,refs:[...refs].map(([i,ns])=>[i,[...ns]])};
+    const row = {path:path===root?".":path.slice(root.length+1),kind:e?.type||"missing",sha:e?.sha||null,bytes:e?.size??null,refs:[...refs].map(([i,ns])=>[i,[...ns]])};
+    if (pins.has(path)) row.reviewPins = pins.get(path);
+    return row;
   }).sort((a,b)=>Number(b.kind==="missing")-Number(a.kind==="missing") || (a.path<b.path?-1:a.path>b.path?1:0));
   return {
     revision:rev,root,
     browserBase:"https://github.com/"+repository,
     readmeIncluded,sources,
-    summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding},
+    summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding,explicitLocalReviewPins:pinCounts},
     page:{includeUnlinked,offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},
     rows:rows.slice(offset,offset+limit)
   };
 }
+
+if (typeof module !== "undefined") module.exports = {problemDossier};
