@@ -12,3 +12,6 @@ The key short-axis argument bounds cross-layer colors by fractional per-layer ch
 - [Executable constructive checks](sims/check_imbalanced.mjs)
 
 Independent mathematical reviews and priority against the latest source version are pending; no verified-count increment. The source question is explicitly present in the accessible full text, but version-specific PDF/HTML access returned cache misses.
+
+- [General arbitrary-dimensional threshold theorem](im-results/general-threshold-agent22.md): exact whenever at most one residual axis is short; strengthened collinear-hole capacity lemma. [Reproduction](sims/check_general.mjs), 1,351 packing and 2,496 threshold construction cases.
+- [Balanced-Hamming product-equality classification](../majority-c-product-equality/README.md) gives complete restricted OP1 solution.
