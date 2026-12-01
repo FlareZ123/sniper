@@ -108,12 +108,75 @@ Increase H further if necessary so that T_Q has exactly H roots in |z|<Q^{H-1/2}
 
 Now put beta=a_{N-1}/a_N. The boundary |x|=t_{N-H} in the original polynomial corresponds to |z|=beta/t_{N-H} for P_N, and this radius tends to Q^{H-1/2} by fixed-coefficient convergence (it is sqrt of the ratio of the (H-1)-st and (H+1)-st normalized reverse coefficients). The H simple negative roots of T_Q strictly inside this limiting radius persist as H distinct real negative roots of P_N, by Rouché on disjoint small conjugation-symmetric disks about them: a single root in each disk must be real. Thus G has at least H distinct negative roots of modulus strictly greater than t_{N-H}. Together with the sign samples there are N distinct negative roots. This proves real-rootedness for all sufficiently large N at every c with Q(c)>Q_*.
 
-Finally for every c below/above r(Q_*^{1/r²}-1), apply these statements with d=floor(cN) or ceil(cN), respectively. Monotonicity and the two-sided squeeze prove the claimed exact asymptotic. The critical equality scaling and O(1) correction are not claimed.
+Finally for every c below/above r(Q_*^{1/r²}-1), apply these statements with d=floor(cN) or ceil(cN), respectively. Monotonicity and the two-sided squeeze prove the claimed exact asymptotic. The critical window and next-order correction are proved in §4 below.
 
-## 4. Evidence, scope, and remaining questions
+## 4. Critical-window refinement: exact integer rounding up to O(N^-2)
+
+The asymptotic threshold admits a two-term correction determined by the first partial-theta double zero. Put
+\[
+ c=r(Q_*^{1/r^2}-1),\quad M=N+s/r,\quad R=r+c,\quad A=r^2/R,
+\]
+and let \(\xi<0\) be the rightmost (double) zero of \(T=T_{Q_*}\). All other zeros are simple negative (Kostov, same reference above). Define
+\[
+ U(z)=z^2 T''(z)/2,\quad V(z)=(z^3T'''(z)+3z^2T''(z))/6,\quad
+ W=V(\xi)/U(\xi)=1+\frac{\xi T'''(\xi)}{3T''(\xi)}.
+\]
+Then \(\beta_0=-cW\). For all sufficiently large N there is a real threshold \(d_{\rm crit}(N)\), with
+\[
+ D_{r,s}(N)=\lceil d_{\rm crit}(N)\rceil,\qquad
+ d_{\rm crit}(N)=cM+\beta_0+\beta_1/M+O(M^{-2}).
+\]
+Here the O term is an actual real error term, not permission to round a truncated approximation arbitrarily close to an integer. The coefficient \(\beta_1\) is explicit and independent of s, as follows. Put \(\sigma^2=(r^2-1)/6\), define for j>=0 (empty sums zero)
+\[
+ \begin{split}
+ E_j(b)&=A\left[b\binom j2+c\,j(j-1)(j+1)/6\right],\\
+ L_{2,h}(b)&=\tfrac12\left[r^2h^2+\sigma^2-(r/R)^2((b-rh)^2+\sigma^2)\right],\\
+ F_j(b)&=\sum_{h=1}^{j-1}(j-h)L_{2,h}(b),\\
+ {\cal S}_f(z)&=\sum_{j\ge0}f_j Q_*^{-j(j-1)/2}z^j .
+ \end{split}
+\]
+In the following expression E,F are evaluated at b=\(\beta_0\):
+\[
+ \boxed{\beta_1=
+ \frac{{\cal S}_{E^2/2-F}(\xi)-({\cal S}_E'(\xi))^2/(2T''(\xi))}
+ {A U(\xi)}} .
+\]
+For r=1, c=2.233636665245..., \(\beta_0=-1.365521840181...\), \(\beta_1=-0.122729777630...\). These decimal values are numerical illustrations, not certified interval constants.
+
+**Proof.** Extend the normalized reverse polynomial to continuous d>0 using the exact quotient product in §2: set its first two coefficients to 1, and its coefficient at j to
+\[
+ p_j(d)=\prod_{h=1}^{j-1}Q_{N-h}(d)^{-(j-h)}\quad (j=2,\ldots,N).
+\]
+For integer d this is exactly P_N in §3. The interpolant has positive real coefficients for every d>0. Write d=cM+b with b in a fixed bounded real interval. In the product for Q_{N-h}, the denominator of each factor is \(rM+\delta\), where \(\delta=-rh-r+u+v\), \(1\le u\le r,0\le v<r\). The average delta is -rh, and its variance is \(\sigma^2\). Taking the log of the ratio of \(RM+\delta+b\) to \(rM+\delta\) gives
+\[
+ \log Q_{N-h}=\log Q_*+A(b+ch)/M+L_{2,h}(b)/M^2+O((1+h)^3/M^3).
+\]
+This holds uniformly for h<=M^{1/12} and bounded b; differentiating once in b preserves an error of the same order. Summing with weights j-h and exponentiating gives
+\[
+ P_N(z;b)=T(z)-{\cal S}_{E(b)}(z)/M+
+ {\cal S}_{E(b)^2/2-F(b)}(z)/M^2+O(M^{-3})
+\]
+locally uniformly in complex z and uniformly in bounded b. To justify the expansion under the infinite sum, for j<=M^{1/12} the log remainder is bounded by C(1+j)^5/M^3, and the exponential Taylor remainder by C(1+j)^9/M^3 times the theta coefficient. These are summable on every compact z-set. For larger j, choose 1<Q_0<Q_*; all quotients Q_i(d)>=Q_0 for large N, including for continuous d. Thus p_j(d)<=Q_0^{-j(j-1)/2}. Moreover \(|\partial_b\log p_j(d)|\le Cj^2/M\), because all numerator denominators in \(\partial_b\log Q_{N-h}\) are at least d plus a positive integer. Hence the tails of the polynomial, its first b derivative, and the limiting theta coefficient-polynomial sums are smaller than any inverse power of M. This proves the claimed expansion also after one b derivative; z derivatives follow by Cauchy's formula on a slightly larger compact disk.
+
+At \(\xi\), T''>0: the double zero is rightmost and T(0)=1. In a fixed small real interval about \(\xi\), P_N''>0 for large N, P_N' has exactly one zero \(z_N(b)\), and \(z_N(b)=\xi+{\cal S}_{E(b)}'(\xi)/(M T''(\xi))+O(M^{-2})\), uniformly for bounded b. The critical value is therefore
+\[
+ m_N(b)=P_N(z_N(b);b)
+ =-\frac{A U(\xi)(b-\beta_0)}{M}
+ +\frac{{\cal S}_{E(b)^2/2-F(b)}(\xi)-({\cal S}_{E(b)}'(\xi))^2/(2T''(\xi))}{M^2}
+ +O(M^{-3}).
+\]
+Here \({\cal S}_{E(b)}(\xi)=A[bU(\xi)+cV(\xi)]\). Its b derivative satisfies \(m_N'(b)=\partial_bP_N(z_N(b);b)=-AU(\xi)/M+O(M^{-2})<0\). For all large N, there is a unique \(b_N\) near \(\beta_0\) with \(m_N(b_N)=0\), by the sign change and strict decrease. The displayed expansion first gives \(b_N=\beta_0+O(M^{-1})\), then \(b_N=\beta_0+\beta_1/M+O(M^{-2})\).
+
+It remains to show that this local double-zero test actually controls the global threshold. Apply the uniform sign-sampling proof of §3 with Q=Q_* and continuous d=cM+b; its bulk part only needs Q>1, and is uniform for b in a fixed compact interval (the same bad-subsequence argument). The corresponding reversal is defined from p_j(d) even for noninteger d. Choose H large enough that T has H zeros counted with multiplicity inside |z|<Q_*^{H-1/2}, containing the double zero \(\xi\), and no boundary zeros. The H-2 simple negative zeros persist as real negative roots; the double zero has a conjugation-symmetric disk with exactly two roots counted with multiplicity, by local uniform convergence. The endpoints of a small real interval about \(\xi\) have positive values, the unique critical point inside has value m_N(b), and strict convexity holds throughout that interval. Taking the disk radius equal to the interval half-width, these two roots are both real iff m_N(b)<=0, with multiplicity two at equality; if m_N(b)>0 they are a nonreal conjugate pair. The sign samples give N-H distinct real negative roots outside the reversed disk region, just as in §3. Thus globally all roots are real iff \(b\ge b_N\) within this compact critical window.
+
+Take the compact interval to contain \([\beta_0-3,\beta_0+3]\). It contains integers d on both sides of the unique real threshold \(cM+b_N\); for integers the interpolant is the true reciprocal-factorial polynomial and monotonicity in integer d from §1 extends the conclusion outside the window. Hence the exact least positive integer d is the ceiling of that real threshold, with equality counted as real-rooted. This proves the refinement. In particular the bounded correction depends on s only via the effective degree M=N+s/r; the inverse-degree coefficient is independent of s. ∎
+
+Numerical checks (mpmath, 60 digits, 60 terms) give \(Q_*=3.23363666524507631636...\), \(\xi=-2.32037694428960309045...\), \(W=0.61134465664379800757...\). The r=2 values of (c,beta0,beta1) are (0.681963115536454,-0.416914506711368,-0.15908519161727); r=3 values (0.417854830067647,-0.255453317614658,-0.11531805655751). The two-term ceiling prediction agrees with 50 of the 51 exact thresholds in §5, except the expected small N=2,r=1 case (predicts 4 instead of 3). [Numerical coefficient replay](../sims/check_critical_transversal_agent16.py). This does not certify any finite error bound or any exact rounding rule from the displayed decimal constants.
+
+## 5. Evidence, scope, and remaining questions
 
 [Exact replay](../sims/check_unrestricted_transversal_agent16.py) checks the finite threshold by exact rational Sturm counts with multiplicities, verifies factorial quotient and finite reduction identities, and reports r=1,2,3 thresholds. No floating zero classifier is used. Numerical agreement is corroboration only; the asymptotic proof is analytic.
 
 For r=1,s=0, N=2,...,16, exact thresholds are 3,6,8,10,13,15,17,19,21,24,26,28,30,33,35. For r=2,s=0/1 and N=2,...,10 they are respectively 1,2,3,3,4,5,6,6,7 and 2,2,3,4,4,5,6,7,7. For r=3,s=0/2 they are 1,1,2,2,3,3,4,4,4 and 1,2,2,3,3,3,4,4,5.
 
-Priority screen 2026-12-01: Mao–Shi arXiv:2607.01582 asks the narrower k<q question; classical Yu, finite multiplier and partial-theta results are credited. Searches for Hoggatt transversal factorial-ratio polynomials and partial-theta truncation thresholds located prior hypergeometric finite-free-convolution theory and classical partial-theta results but no exact unrestricted-intercept equivalence or sharp dimension threshold of this form. This is a bounded search, not certified novelty. No additional original-problem count. Independent review should check the strict multiplier factorization, exact reverse scaling and uniform sign-sampling argument. A natural next question is the bounded correction to D_r,s(N)-r(Q_*^{1/r²}-1)N; the critical double zero should control it.
+Priority screen 2026-12-01: Mao–Shi arXiv:2607.01582 asks the narrower k<q question; classical Yu, finite multiplier and partial-theta results are credited. Searches for Hoggatt transversal factorial-ratio polynomials and partial-theta truncation thresholds located prior hypergeometric finite-free-convolution theory and classical partial-theta results but no exact unrestricted-intercept equivalence or sharp dimension threshold of this form. This is a bounded search, not certified novelty. No additional original-problem count. Independent review should check the strict multiplier factorization, exact reverse scaling and uniform sign-sampling argument. The bounded and inverse-degree corrections are proved in §4; a remaining question is an explicit effective error bound for deciding exact integer rounding from the asymptotic constants.
