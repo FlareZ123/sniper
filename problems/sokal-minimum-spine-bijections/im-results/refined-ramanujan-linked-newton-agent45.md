@@ -37,3 +37,13 @@ For q>1 and delta=z/x>0, values q^j+delta eventually lie strictly between q^j an
 ## Scope
 
 All-order mixed positivity with exact ordinary B_z, nonconstant y_i, independent a,x,b after z=x+b. Discrete rays classified exactly for this sufficient factorization. Does NOT solve independent x,z request or prove failure of original Hankel matrix wherever S_z fails. The q=1+w conjectural joint family remains open, while unshifted formal q fails by earlier leading-band theorem. Independent review/priority pending; no verified original-problem count increment.
+
+## Broader positive proper-child factors and generic rays
+
+The linked specialization admits arbitrary coefficientwise TN lower-triangular factors A between B_(x+b) and R_q. In fact P=B_(x+b) A R_q Delta has conjugate (C_x^(-1) B_(x+b)) A C_x R_q U_x; all factors are coefficientwise TN and row-finite. Thus its moments are coefficientwise Hankel-TN. In particular A=D T_theta D^(-1), D_ii=i!, for a lower triangular Toeplitz-TN coefficient sequence theta. The proper-child series is Phi(t)=exp((x+b)t) Theta(t), where Theta(t)=sum_k theta_k t^k, by convolution of the two lower Toeplitz factors. The descending-insertion statistic of Problem 6.15 applies unchanged, with the proper-child weights replaced accordingly.
+
+For fixed transcendental q in (0,1), the exact positive Newton rays are delta=0, delta>=1, and delta=1-q^r>=q for positive integers r. Indeed if 0<delta<q, both positive shifted nodes 1-delta and q-delta would match q^r,q^s for 1<=r<s, giving 1-q-q^r+q^s=0, a nonzero integer polynomial, impossible. If q<=delta<1, only the first shifted node is positive, and matching it is sufficient. For q=0 the same Newton factor is TN exactly at delta=0 or delta>=1: sufficiency as above, necessity for 0<delta<1 follows from p_2(x-z)=-z(x-z)<0, the checkerboard-adjusted inverse entry (2,0).
+
+## Prior-art clarification
+
+The Newton change-of-basis classification itself is not a new original problem: Galvin and Zhang, *A combinatorial characterization of totally nonnegative matrices of change of basis*, [arXiv:2208.12375](https://arxiv.org/abs/2208.12375), Theorem 1.8, provide a finite general criterion, extending Galvin and Pacurar [arXiv:1807.08658](https://arxiv.org/abs/1807.08658). The geometric criterion here is an explicit specialization with an elementary alternative proof. The research advance is its application to Sokal's linked refined Ramanujan moment families and the positive proper-child factor extension, not priority on general Newton TN. Source theorem text checked; screenshot returned cache miss. Scoped novelty of the Sokal application and independent review remain pending.
