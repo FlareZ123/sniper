@@ -4,6 +4,7 @@ The authoritative results index gives the current internally verified distinct o
 
 | Problem | Status | Current result / next obligation |
 |---|---|---|
+| [Bounded-degree domination zero-free regions](domination-bounded-degree-zero-free/README.md) | Active; strict uniform enlargement candidate | Omar arXiv:2601.14494v1 §6 Q1: [centered ratio theorem](domination-bounded-degree-zero-free/im-results/centered-ratio-agent31.md) proves multivariate disk radius s_D(1+1/[4(D+1)]), s_D=D^D/(D+1)^(D+1), all D>=2, strictly larger than the sharp arbitrary-hypergraph disk. Exact optimal region open; 35,733 restricted states, 224,996 child checks. Review and priority pending. |
 | [BP-Identity](bp-identity/README.md) | Complete candidate | PSPACE-complete, even identical reversible substeps; reviews pending. |
 | [Disjoint color-isomorphic triangles](disjoint-color-isomorphic-triangles/README.md) | Candidate disproof of linear-growth conjecture; sharp order open | Conlon, OWR 1/2026 Q14 p74: [hierarchical curve-projection construction](disjoint-color-isomorphic-triangles/im-results/hierarchical-curve-projection-agent9.md) gives g(n)=O(n^(5/6) log n)=o(n); [lower bound](disjoint-color-isomorphic-triangles/im-results/core-transversal-lower-bound-agent9.md) g(n)>=n^(3/4)/100. Gallai-restricted order n/2+O(1). Independent reviews and novelty pending; no verified-count increment. |
 | [Reversible f-Critical Set](reversible-f-critical-set/README.md) | Complete candidate | No polynomial compression unless NP ⊆ coNP/poly; matching 2^{Θ(k²)} ETH dependence; reviews pending. |
