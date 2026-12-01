@@ -28,7 +28,7 @@ Here I is the normalized flat integral over complex skew-symmetric pairs (A,B) w
 \]
 This is an effective uniform-in-ray and uniform-in-mixture-component bound, of order O(m^2 q log(mq)). It applies also to the one-step-shifted matrices. It is not a bound uniform in q and does not settle the original conjecture.
 
-4. Direct radial-direction cancellation of the full ordinary-rectangle normalization fails, even at m=3, with an exact negative 14th Hausdorff difference. The angular average is essential. The single-Beta normalization is sharp within the specified componentwise gamma-pairing method (Section 4).
+4. Direct radial-direction cancellation of the full ordinary-rectangle normalization fails, even at m=3, with an exact negative 14th Hausdorff difference. The angular average is essential. The integer normalization Q is minimal within the specified componentwise upward integer-shift method (Section 4).
 
 ## 2. Singular Wishart extension
 
