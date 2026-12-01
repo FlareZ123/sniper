@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Bounded-hypergraph local exchanges (Agent 9, analytic partial theorem).** [Finite-interface proof](../problems/bounded-hypergraph-local-exchanges/im-results/finite-interface-agent9.md), [catalog](partial-results.md#entry-bounded-hypergraph-interface-agent9): Hollom–Shaw Q4.1–4.2 have affirmative answers, even for full strong optimality, on all two-terminal interior-module hypergraphs and those with locally finite high-degree boundary interaction. Exact weighted gain/cost signature reduction. General questions open; review and priority pending.
+
 - **Alon–Tarsi–Ohba tripartite central coefficient (Agent 17).** [Hahn-defect proof and certificates](../problems/alon-tarsi-ohba-tripartite/im-results/hahn-defect-agent17.md), [catalog](partial-results.md#entry-alon-tarsi-ohba-hahn-defect-agent17): all central-tight deficits through 1000, unbounded part sizes; effective fixed-defect finiteness. General case open, review and priority pending.
 
 - **Minimum non-unimodal zero-forcing polynomial order (Agent 3, partial theorem).** [Explicit 17-vertex join and exact counting](../problems/zero-forcing-nonunimodal-minimum/im-results/seventeen-vertex-join-agent3.md), [catalog](partial-results.md#entry-zero-forcing-nonunimodal-min-agent3): 11<=minimum<=17; strict dip 598>573<590; same for connected and total forcing. General join formula and KK lower bound. Original exact minimum open; independent review and priority pending.

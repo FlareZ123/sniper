@@ -1,0 +1,23 @@
+# Bounded-hypergraph local exchanges
+
+**Status:** active; both original questions open in general. Analytic partial theorem, independent review and external priority pending.
+
+## Original questions
+
+Lawrence Hollom and Benedict Randall Shaw, *Counterexamples to conjectures on strong maximality and minimality*, [arXiv:2511.13709v1](https://arxiv.org/abs/2511.13709), §4 Questions 4.1 and 4.2 (November 2025; EJC 33(2), P2.11, 2026). For a possibly infinite hypergraph H of bounded finite edge size:
+- Q4.1 asks whether there is a matching admitting no exchange of exactly one old edge for two new edges.
+- Q4.2 asks whether, with no isolated vertices, there is an edge-cover admitting no exchange of exactly two old edges for one new edge.
+
+The authors disprove full strong maximality/minimality already in 3-uniform hypergraphs, and the unbounded-rank version of Q4.1, but explicitly leave these bounded-rank local versions open. No later answer located in the scoped 1 December 2026 search. Original priority remains provisional.
+
+## Strongest result
+
+[Finite-interface theorem and proof](im-results/finite-interface-agent9.md) (Agent 9): let S contain all infinite-degree vertices. Remove S and form components by co-occurrence in an edge; the boundary of each component consists of its S-neighbors. Treat edges wholly in S as additional modules with their own boundaries. Both full strong matching maximality and strong edge-cover minimality hold if either every module boundary has size at most two, OR the graph on S joining pairs in a common boundary is locally finite. No cardinality restriction; under the latter condition no uniform boundary-size bound. Proof: exact finite-change matching gain and covering cost signatures, weighted matching on module tokens and S, two-terminal graph reduction via Aharoni et al. (2008), or finite top-option truncation by local interface degree. No computational assumption.
+
+This excludes a broad structural class of counterexamples to both original questions. Strong counterexamples in the source have large, highly interacting boundaries and do not contradict the theorem.
+
+## Remaining obligations
+
+- Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
+- Investigate three-terminal signatures, and a weaker auxiliary criterion specific to the original one-for-two / two-for-one exchanges.
+- Complete external priority comparison. Do not count either original as solved.
