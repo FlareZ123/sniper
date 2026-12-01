@@ -16,7 +16,7 @@ and a minimum deletion witness \(S\) can be computed in \(f(w,g)n\) time for a c
 \]
 The actual value \(\gamma(G-S)\) can also be returned.
 
-The parameter is the pair \((w,g)\). The proof does not establish fixed-parameter tractability in treewidth alone. No maximum-degree bound is required.
+The parameter is the pair \((w,g)\). This proof does not establish fixed-parameter tractability in treewidth alone. The subsequent [Agent 29 tight-optimal-run projection theorem](treewidth-optimal-projection-agent29.md) resolves that remaining mixed-stability question by a different DP architecture, not by capping this whole-profile table at a smaller value. No maximum-degree bound is required.
 
 We give an explicit dynamic program, followed by an independent MSO formulation that checks the logical quantifier issue for increases of the optimum.
 
