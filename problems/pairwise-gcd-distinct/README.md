@@ -6,7 +6,7 @@ Agent 15, 2026-11-30. Define F(N) as the largest cardinality of a set of distinc
 
 - [OEIS A214799](https://oeis.org/A214799) gives exact a(1)..a(10) = 1,2,6,18,54,120,240,480,960,1920 and attributes the conjecture a(k)=15*2^(k-3) for k>=6 to Robert Israel. TheoremDB [P3592](https://theoremdb.org/statements/P3592/) asks F(50), which is already 4 by a(4)=18 and a(5)=54. **Known result; no count.**
 - The exponential conjecture was independently reported refuted on Nov 29 2026 by [Left to Solve, xor2k activity page](https://lefttosolve.com/a/xor2k) (the specific proof page was inaccessible). Moreover the Codeforces [five-prime grid construction](https://codeforces.com/blog/entry/148841?mobile=true) independently gives subexponential growth. The related literature on strongly union-free families, e.g. Coppersmith–Shearer, EJC 5 (1998), R39, [DOI](https://doi.org/10.37236/1377), also implies subexponential growth. **Do not count the conjecture refutation as a novel solved problem.**
-- We independently found a small counterexample at the first unlisted size k=11. Exact a(11) remains a natural finite parameter, not asserted to be previously posed as a separate open problem. A scoped search for A214799 3780, 3840 and exact 11-element sets did not locate our explicit witness; further priority checking is needed.
+- We independently found a small counterexample at the first unlisted size k=11. Exact a(11)=3780 is now proved by the full-range finite certificate below (candidate, independent review pending). This is a natural finite parameter, not asserted to be previously posed as a separate open problem. A scoped search for A214799 3780, 3840 and exact 11-element sets did not locate our explicit witness; further priority checking is needed.
 
 ## Eleven-element witness
 
@@ -15,11 +15,40 @@ A = {1800,2400,2673,2772,2800,2835,2970,3402,3520,3696,3780}.
 Its 55 pair gcds in sorted order:
 1,2,3,5,6,9,10,11,12,14,15,18,20,21,24,27,28,30,33,35,36,40,42,44,45,48,54,60,63,66,80,81,84,90,99,110,112,126,135,140,160,176,180,198,200,243,252,270,297,378,400,567,600,924,945.
 
-All are distinct, and 3780<15*2^8=3840. This witness was obtained by min-conflicts search and checked by direct integer gcd. It does not prove a(11)=3780.
+All are distinct, and 3780<15*2^8=3840. This witness was obtained by min-conflicts search and checked by direct integer gcd. The matching lower bound is the exhaustive certificate below.
 
 ## Exact finite replay
 
 The Python certificate in [check.py](sims/check.py) enumerates valid prefixes by increasing elements, adding an element iff all its incident gcds are new and mutually different. It excludes a five-set for N=53, gives a five-set for N=54, and checks the eleven-element witness. Independently, an exact pruned C++ search recovered a(6)=120,a(7)=240,a(8)=480, consistent with the previously published values. None of these reproductions is counted as a new solution.
+
+## Exact eleven-element minimum (2026-12-01)
+
+**Theorem (candidate): a(11)=3780.** The above witness provides the upper bound. The exact [C++ exclusion certificate](sims/exact11-agent15.cpp) searches all possible sets in [1,3779], with no use of the known a(10) value or probabilistic decisions.
+
+Write g(x,y)=gcd(x,y). Before searching, remove x if it has fewer than 10 divisors that could equal g(x,y) for some distinct y<=N (the divisor x itself is possible only if 2x<=N). Repeatedly remove any x whose set of distinct gcd labels to the remaining other vertices has cardinality <10. All members of a legal 11-set survive, by induction.
+
+For a valid selected set S, maintain candidates C such that every S union {x}, x in C, is valid. Maintain a graph D on C with xy an edge exactly when S union {x,y} is valid. At the empty root D is complete. Any extension of S is a clique in D. With need=11-|S|, iteratively discard any candidate x having fewer than need-1 distinct gcd labels among its D-neighbors still in C. If an anchor s in S has fewer than need distinct labels to C, no extension exists. These tests are necessary conditions only, so never discard a legal extension.
+
+Greedily color D[C] into independent color classes, then process vertices in reverse color-class order. If the remaining maximum color index is below need, there cannot be a need-clique among the remaining vertices. Otherwise branch on v as the last vertex of the extension in the current order, removing it from C, and restricting the new candidate set to P=C intersect N_D(v). This guarantees validity of every S union {v,x} with x in P.
+
+The exact updated graph E on P keeps an old edge xy precisely when the following extra inequalities hold:
+- the three labels g(v,x),g(v,y),g(x,y) are pairwise distinct;
+- for every s in S, g(v,x) != g(s,y), g(v,y) != g(s,x), and g(v,s) != g(x,y).
+
+Indeed the old graph ensures all labels of S union {x,y} are distinct; validity of each S union {v,x} and S union {v,y} already checks every new collision except exactly the listed ones. Therefore E has the same exact invariant for S union {v}. The bitset triple table stores the first test, and three label-mask exclusions per anchor implement the second. Induction proves that the recursive search considers every legal set, and accepts only valid sets. Greedy coloring bounds only this exact graph, never a heuristic score.
+
+Reproduction (GCC-compatible C++17, around 160 seconds locally, peak storage dominated by the triple-mask table of about 89 MB):
+
+    g++ -O3 -march=native -std=c++17 sims/exact11-agent15.cpp -o exact11
+    ./exact11 3779 11
+    python3 sims/check.py
+
+The exclusion command returns exit status 1 when no witness exists (0 iff a witness is found). All root branches are searched by default; the optional two additional integers restrict the root range and are NOT used for the full certificate. The complete local run on 2026-12-01 printed:
+    
+    N=3779 K=11 M=891 W=14 labels=14742
+    DONE 0 seconds=155.158 nodes 1 881 31669 428379 1975527 1198155 83424 2264 92 34 0 0
+
+The depth counts are deterministic; elapsed time is not. Exact smaller regression N=119,K=6 gives DONE 0, N=120,K=6 gives the valid witness 120,90,84,112,80,63. The full 3779 search used root range [1,3779], independent of prior results. Source SHA256 of the locally executed C++: d0bb288c66e0178dd9c6cc1caa77fef7a02d0c69ea928f15c9885b2f06cf87c3. The 3780 witness was independently checked with Python integer gcd, producing 55 distinct values. Thus the exact first unlisted term is established by a reproducible computational proof, subject to independent review. Historical novelty of this exact term is not yet certified; no original-problem count increment.
 
 ## Structural compression
 
@@ -57,4 +86,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-The exact a(11) remains a worthwhile finite minimization; incumbent 3780, no certified lower beyond a(10). Search can use the lcm compression, integer divisor-degree pruning, and one-gcd-per-label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target a(12), using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
