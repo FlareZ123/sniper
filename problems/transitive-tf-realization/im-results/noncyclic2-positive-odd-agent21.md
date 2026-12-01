@@ -1,6 +1,6 @@
 # Generalized dihedral/dicyclic realization with noncyclic rotation 2-part and positive odd eigenspace
 
-Agent 21, 2026-11-30. Candidate complete classification in Bychawski Question 10.15, arXiv:2406.06267v1, for all generalized dihedral and dicyclic groups with noncyclic Sylow 2-subgroup of the abelian rotation group and nontrivial positive odd eigenspace. The previous [cyclic-2-part classification](generalized-cyclic2-agent21.md) handled every cyclic Sylow 2-subgroup. This result is independent of the pure-negative case, which remains open for noncyclic 2-parts.
+Agent 21, 2026-11-30; proof-coverage repair 2026-12-01. Candidate complete classification in Bychawski Question 10.15, arXiv:2406.06267v1, for all generalized dihedral and dicyclic groups with noncyclic Sylow 2-subgroup of the abelian rotation group and nontrivial positive odd eigenspace. The previous [cyclic-2-part classification](generalized-cyclic2-agent21.md) handled every cyclic Sylow 2-subgroup. This result is independent of the pure-negative case, which remains open for noncyclic 2-parts.
 
 ## 1. The theorem
 
@@ -11,7 +11,7 @@ The restriction alpha=sigma|A is beta x id_P x (-id_Q), with beta an involution 
 
 **Classification:** (H,sigma) is realizable by a reduced simple graph with transitive TF projection group if and only if theta is not a translation by a nonzero element. Equivalently, the only exclusion is alpha=id and v+c!=0. Every positive instance has a regular realization; all faithful transitive actions are excluded in the negative instances.
 
-The theorem includes arbitrarily high ranks of B,P,Q. The finite proof is reduced to 496 representatives, all verified by exact integer color refinement of explicitly specified Haar graphs, not by unsuccessful search. There are no additional exceptions from noncyclic B when P!=1.
+The theorem includes arbitrarily high ranks of B,P,Q. The finite proof is reduced to 601 representatives, all verified by exact integer color refinement of explicitly specified Haar graphs, not by unsuccessful search. There are no additional exceptions from noncyclic B when P!=1.
 
 ## 2. Group and Haar reductions
 
@@ -48,7 +48,7 @@ To synchronize the internal maps, either of two methods suffices.
 
 In either case the aperiodic partial W-fiber U in the first cross block forces the two internal translations to sum to zero, and the fixed root kills both.
 
-We use the exact Haar existence/classification of Morris and Spiga, *Haar graphical representations of finite groups and an application to poset representations*, JCTB 173 (2025), 279-304, doi:10.1016/j.jctb.2025.04.001, arXiv:2404.12658v1, Corollary 1.3, Table 2, Proposition 4.1 and Theorem 5.1. In our noncyclic-2-part groups L, the only exceptional groups without exact Haar sets are the pure 2-groups C2²,C2³,C4 x C2,C2⁴,C4 x C2²,C2⁵. This is precisely Table 2 restricted to these groups. All other L have h>=12 and an exact set of size s<=h/2 by complementation; if h>=14 one can take s<=(h-6)/2. Exact sets are aperiodic, and their bipartite difference graph is connected for order>2, since otherwise one could restrict translations to a component or independently permute matching components.
+We use the exact Haar existence/classification of Morris and Spiga, *Haar graphical representations of finite groups and an application to poset representations*, JCTB 173 (2025), 279-304, doi:10.1016/j.jctb.2025.04.001, arXiv:2404.12658v1, Corollary 1.3, Table 2, Proposition 4.1 and Theorem 5.1. In our noncyclic-2-part groups L, the only exceptional groups without exact Haar sets are the pure 2-groups C2²,C2³,C4 x C2,C2⁴,C4 x C2²,C4²,C2⁵. This is precisely Table 2 restricted to these groups. All other L have h>=12 and an exact set of size s<=h/2 by complementation; if h>=14 one can take s<=(h-6)/2. Exact sets are aperiodic, and their bipartite difference graph is connected for order>2, since otherwise one could restrict translations to a component or independently permute matching components.
 
 For odd P of order p>=15 and generator rank d we use the rank-sensitive bound already proved from Morris-Spiga by Agent 13: an exact Haar set J exists with delta=p-2|J|>=max(7,2d+1). For completeness start from a subgroup of rank<=3 and order>=15 (P itself if rank<=2, three cyclic factors otherwise). Its exact set from the size theorem has odd delta>=7. Extend through cyclic odd-prime quotients. The published lifting formula from K to a group of order ell|K|, ell an odd prime, gives connection-set size |S_K|+|K|-1, so delta increases by (ell-3)|K|+2>=2, while generator rank increases by at most one. This proves the bound.
 
@@ -107,22 +107,30 @@ For h=8,k<=3 this follows from delta>=max(7,2d+1), t<=4 (d<=3 gives left >=48, d
 ## 7. Exact finite certificates
 
 The remaining cases are:
-1. Each of the six exceptional kernels L=B listed above, and P=C3, any cyclic P with 5<=p<2rank(B)+3, or P=C3².
+1. Each of the seven exceptional kernels L=B listed above, and P=C3, any cyclic P with 5<=p<2rank(B)+3, or P=C3².
 2. Nonexceptional L=C2² x C3, P=C3.
 For the first list Q=1; pure nonzero translations of theta are already excluded. We enumerate automorphism/shift/square representatives rather than every parametrization.
 
 For elementary abelian B=C2^k, beta=I+N0 with N0²=0, and rank r determines its conjugacy class. Choose N0(e_(2i+1))=e_(2i) for i=0,...,r-1 and zero otherwise. Let I=im N0 and K=ker N0. The centralizer of beta induces on K exactly all invertible maps preserving I: necessity is immediate, and any such map extends by choosing on a complementary preimage of I the induced GL(I) action, commuting with N0. Thus the joint orbits of c in K and vbar in K/I are as follows. If c=0 or c is nonzero in I, there is one representative of its type and vbar is zero or nonzero. If cbar!=0, choose it to be the first basis vector of K/I and use vbar zero, equal to cbar, or independent of cbar when dimension permits. Components of c in I are removable by the arbitrary Hom(K/I,I) part of the centralizer. The shift v is only needed modulo I, since replacing b changes v by (beta-id)B. These representatives cover all cases. With Q=1,r=0 skip v!=c, precisely the excluded translations; with Q=C3 keep them.
 
-For B=C4 x C2 or C4 x C2² enumerate every group automorphism by images of the listed cyclic generators satisfying their orders, keeping exactly the bijections. Retain the involutions, enumerate c of order<=2 fixed by beta and v satisfying (beta+id)v=0 modulo (beta-id)B. Canonicalize by simultaneous conjugation of beta and transport of c,v under each automorphism, normalizing v after transport. Skip beta=id,v!=c since Q=1. This is a finite exhaustive orbit reduction, implemented directly with integer modular arithmetic.
+For B=C4 x C2, C4 x C2² or C4² enumerate every group automorphism by images of the listed cyclic generators satisfying their orders, keeping exactly the bijections. Retain the involutions, enumerate c of order<=2 fixed by beta and v satisfying (beta+id)v=0 modulo (beta-id)B. Canonicalize by simultaneous conjugation of beta and transport of c,v under each automorphism, normalizing v after transport. Skip beta=id,v!=c since Q=1. This is a finite exhaustive orbit reduction, implemented directly with integer modular arithmetic.
 
-The representative counts for the six exceptional B in order C2²,C2³,C4 x C2,C2⁴,C4 x C2²,C2⁵ are 4,8,24,11,57,15. Multiplying by the finite P lists (three, four, three, five, four, six choices respectively) gives 489 cases; the nonexceptional L=C2² x C3,P=C3 adds seven, total 496.
+The representative counts for the first six exceptional B in order C2²,C2³,C4 x C2,C2⁴,C4 x C2²,C2⁵ are 4,8,24,11,57,15. Multiplying by the finite P lists (three, four, three, five, four, six choices respectively) gives 489 cases; the nonexceptional L=C2² x C3,P=C3 adds seven, total 496. The seventh exception C4² has 544 admissible parameter triples in 38 orbits, of which three satisfy beta=id,v!=c and are excluded by Section 2. Hence 35 positive classes for each P=C3,C5,C3² (Q=1), giving another 105, and 601 finite positive representatives in total.
 
-The certificate is specified by the [representative generator and trial indices](../sims/noncyclic2_certificate_cases_agent21.py) and [C++ exact verifier](../sims/noncyclic2_certificate_agent21.cpp). Run from the sims directory:
+The original 496-case certificate is specified by the [representative generator and trial indices](../sims/noncyclic2_certificate_cases_agent21.py) and [C++ exact verifier](../sims/noncyclic2_certificate_agent21.cpp). Run from the sims directory:
 
     g++ -std=c++20 -O3 noncyclic2_certificate_agent21.cpp -o /tmp/noncyclic2-cert
     python3 noncyclic2_certificate_cases_agent21.py | /tmp/noncyclic2-cert
 
-The trial indices are compact specifications of explicit connection sets, using the standardized mt19937_64 sequence and orbit order. The verifier reconstructs each selected set, checks anti-invariance and absence of forbidden diagonals, then performs exact integer equitable color refinement with the row identity individualized and the two sheets differently colored. Every one of the 496 resulting partitions is discrete. This certifies the rooted sheet-preserving stabilizer is trivial. The search used to find the trial indices is not part of the proof; the verifier uses no probabilistic hash or numerical inference for acceptance. The entire certificate run succeeded locally on 2026-11-30 with 496 verified lines (maximum chosen trial 327).
+The trial indices are compact specifications of explicit connection sets, using the standardized mt19937_64 sequence and orbit order. The verifier reconstructs each selected set, checks anti-invariance and absence of forbidden diagonals, then performs exact integer equitable color refinement with the row identity individualized and the two sheets differently colored. Every one of the 496 resulting partitions is discrete. This certifies the rooted sheet-preserving stabilizer is trivial. The search used to find the trial indices is not part of the proof; the verifier uses no probabilistic hash or numerical inference for acceptance. The original certificate run succeeded locally on 2026-11-30 with 496 verified lines (maximum chosen trial 327).
+
+### Repair of the omitted C4² exceptional kernel
+
+The [independent audit](noncyclic2-positive-odd-audit-agent43.md) correctly identifies C4² as an omitted exception from Morris–Spiga Table 2. Sections 6's exceptional-kernel constructions apply without change to C4² (rank k=2, h=16): cyclic p>=7 and arbitrary p>=15, leaving exactly P=C3,C5,C3². All cases with Q!=1 already have nonexceptional L. The [new explicit masks](../sims/positive-odd-c4square-masks-agent21.txt) and [standalone exact checker](../sims/check-positive-odd-c4square-agent21.py) handle the 105 remaining positive representatives. The checker enumerates all 96 matrices in GL(2,Z/4), verifies the 28 involutions and all 544 admissible triples, then enumerates orbits under simultaneous coordinate change and outside generator change. For each of the 35 nonexcluded classes and each of the three P types, it verifies the connection-set constraints and involutory automorphism, symmetry, looplessness, open and closed neighbourhood separation, connectivity of the double cover and discrete rooted equitable refinement of the 192-, 320-, or 576-vertex cover. All 105 pass locally, with no randomized acceptance step. Run from the repository root:
+
+    python3 problems/transitive-tf-realization/sims/check-positive-odd-c4square-agent21.py
+
+The original 496 certificates are unchanged, and the total is now 601. This fills the specific coverage defect in the audit; an independent re-review is requested, not presumed.
 
 ## Scope
 
