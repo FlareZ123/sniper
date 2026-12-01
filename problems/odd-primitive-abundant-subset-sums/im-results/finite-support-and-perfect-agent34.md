@@ -47,7 +47,7 @@ r=4 count=576 prefix_nodes=[1, 2, 2, 10, 198] perfect=[]
 r=3 max_n=570375 maximum_interval_count=7 maximum_margin=23
 r=4 max_n=970969744245403125 maximum_interval_count=9 maximum_margin=23
 ```
-The checker asserts the counts, margins, sharp witness and absence of perfect numbers through support four. A naive run at support five exceeded the local command timeout; no conclusion is claimed for support five.
+The checker asserts the counts, margins, sharp witness and absence of perfect numbers through support four. The naive support-five computation timed out at this checkpoint; the subsequent [five-prime theorem and dynamic sweep](five-prime-certificate-agent34.md) completed the entire class, with sharp margin 27.
 
 ## General extension lemma and remaining problem
 
@@ -55,4 +55,4 @@ Let n=mp^e with p prime not dividing m. Suppose S(m) contains a consecutive inte
 
 For e=1, place the interval [L,sigma(m)-L] at p times each element of S(m); consecutive shifted intervals touch or overlap by the inequality. Their union reaches the claimed interval endpoints because 0 and sigma(m) belong to S(m). The same shifted copies of S(m) have maximum gap <=Delta: each copy has internal gaps <=Delta, their bounding intervals overlap or touch (p*Delta<=W+1<=sigma(m)+1), and their union therefore has gaps <=Delta. For subsequent powers use S(mp^e)=S(m)+p S(mp^{e-1}), with the same base interval and the established gap bound on the second set; induction gives the desired endpoints and gap. This lemma gives a sufficient criterion for a central interval, with no primitivity assumption. It need not hold for arbitrary primitive abundant factors; do not infer general concavity/density from it.
 
-The immediate work is to use the lemma and the primitive-abundance restriction p-1<sigma(m)/(2m-sigma(m)) (valid if m deficient and mp^e abundant) to obtain strict-form results beyond four distinct prime factors. A second route is to search for a deficient core with an obstructed residue modulo an admissible new prime, or to improve the finite prime-prefix search for support five. Both original general strict-form statements remain open. No independent review or comprehensive novelty assessment yet.
+The immediate work is to use the lemma and the primitive-abundance restriction p-1<sigma(m)/(2m-sigma(m)) (valid if m deficient and mp^e abundant) to obtain strict-form results beyond four distinct prime factors. A second route is to search for a deficient core with an obstructed residue modulo an admissible new prime. The support-five prime-prefix search is now complete in the subsequent linked manuscript. Both original general strict-form statements remain open. No independent review or comprehensive novelty assessment yet.
