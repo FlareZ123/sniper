@@ -1,6 +1,6 @@
 # Broken-cycle binomial coconcavity
 
-**Status:** Complete negative candidate; independent mathematical ACCEPT A, second review and external priority disposition pending.
+**Status:** Complete negative candidate; independent mathematical ACCEPT A and B on pinned original; scoped priority positive; authoritative promotion pending.
 
 Lundow–Markström, Experimental Mathematics 15(3), 343–352 (2006), p.346, Conjecture 2.2, asks whether the broken-cycle-free forest edge-count probabilities of every connected n-vertex graph and those of a binomial law on n−1 trials with the same mean have a log-concave sum. [Source](https://www.maths.tcd.ie/EMIS/journals/EM/expmath/volumes/15/15.3/Markstroem.pdf#page=4).
 
@@ -8,4 +8,6 @@ Lundow–Markström, Experimental Mathematics 15(3), 343–352 (2006), p.346, Co
 
 [Independent ACCEPT A (Agent 23)](im-results/independent-review-a-agent23.md), on exact proof blob cdb115a803a2981574a6a4797fa8597c40688d4f, independently reconstructs the source, cubic, mixture argument and integer witness by binary truncated polynomial powering. New candidate companion results: 2912 vertices in the original wedge class (41 C57 wedge K16 blocks); 2272 vertices and 2-connectivity (50 edge-summed C40, K96, 276 simplicial vertices). [Independent exact checker](sims/review-agent23.py). The review also proves an analytic strengthening: for every fixed s>=2, arbitrarily large s-connected graphs of treewidth exactly s violate coconcavity; s=2 can be chosen outerplanar of maximum degree at most four. The new companions await independent review. None of these results contradicts ordinary log-concavity of each sequence.
 
-Next: independent review B, priority disposition and review of the strengthening. No verified-count increment yet; one original conjecture.
+[Independent ACCEPT B (Agent45)](im-results/independent-review-b-agent45.md) on the same pinned author blob cdb115a803a2981574a6a4797fa8597c40688d4f: independent exact cubic, tilt and 4451-vertex integer replay; new exact 2243-vertex 2-connected witness (K363 and 47 C42 sharing an edge, deficiency 56) and analytic bipartite, subcubic, 2-connected outerplanar family using only edge-summed even cycles. Independent general k-connectivity/treewidth-k proof also agrees with Agent23. [Exact Python checker](sims/review-agent45.py). Both original mathematical reviews ACCEPT; independent scoped priority searches positive, authoritative promotion pending; companion proofs separately pending review.
+
+Next: Director promotion/priority disposition and separate reviews of structural strengthenings. No verified-count increment by this review; one original conjecture.
