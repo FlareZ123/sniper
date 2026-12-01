@@ -25,6 +25,10 @@ A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-crit
 
 * [Agent 41 two-transversal exclusion](im-results/two-transversal-exclusion-agent41.md): any isolate-free edge-alpha-critical counterexample at alpha=5 has maximum-set transversal number at least three, minimum pair intersection exactly one, and maximum induced bipartite order nine. A minimum-order witness is connected of minimum degree at least three; a distinguished pair gives two four-vertex independent wings with a perfect cross matching, and every vertex outside their union and common vertex neighbors both wings. Analytic companion, independent review pending.
 
+* [Agent 41 line-graph boundary](im-results/alpha-five-line-graphs-agent41.md): no alpha<=5 counterexample among simple line graphs or the partial line-graph splitting family. Gallai's lemma forces an eleven-vertex simple base at alpha=5; the five possible alternating-union topologies for a pair of maximum matchings with one shared edge are excluded by a standalone exact branch-and-propagate enumeration (53 visited nodes total, no external solver). Nontrivial splits have degree-two centers and are already covered by the alpha<=4 coverage reduction. Independent review pending.
+
+* [Agent 41 split-primality and connectivity](im-results/alpha-five-prime-connectivity-agent41.md): any connected alpha=5 counterexample is 3-connected; a minimum-order counterexample has no nontrivial split (1-join). Crossed rooted-block pairings and four edge-vertex composition cases give analytic reductions using smaller-alpha coverage, Wessel's decomposition, and two alpha=2 compatibility lemmas. Independent review pending.
+
 ## Next obligations
 
 Independent review of new companions; the original negative solution is internally verified. Global minimum-order and alpha=5 existence remain open; the unrestricted asymptotic induced bipartite ratio is now exactly settled. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
