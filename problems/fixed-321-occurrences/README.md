@@ -14,8 +14,19 @@ Sources:
 - At \(r=8\) the unique numerator degrees are \(21,20\), rather than \(20,20\). Highest Laurent exponent remains \(17\); minimum exponent \(-8\) has coefficient 2.
 - At \(r=7\) the quotient of \(a_7(n)\) by the conjectured factorial factor is an exact rational function with nonremovable poles at 5 and 6. It cannot equal any polynomial eventually, let alone one of degree 14.
 
-[Exact recurrence](sims/occ321.py), [symbolic certificates](sims/occ321_exact.py), [independent direct transfer](sims/occ321_direct.cpp). 234 direct-transfer count agreements for \(0\le n\le25,0\le r\le8\); brute force through \(n=8,r=6\); published formulas and amplitudes through \(r=6\) agree. Computed numerator degrees and ratios through \(r=12\). Eventual degree law \(3r-3,3r-4\) for \(r\ge8\) is only a conjectural pattern of the initial calculations.
+[Exact recurrence](sims/occ321.py), [symbolic certificates](sims/occ321_exact.py), [independent direct transfer](sims/occ321_direct.cpp). 234 direct-transfer count agreements for \(0\le n\le25,0\le r\le8\); brute force through \(n=8,r=6\); published formulas and amplitudes through \(r=6\) agree. Computed numerator degrees and ratios through \(r=12\). Subsequent uniform degree law proved below.
+
+## Corrected all-count laws
+
+[Corrected exact numerator degrees](im-results/corrected-degree-law-agent14.md) (new theorem): for every \(r\ge8\), \(\deg P_r=3r-3,\deg Q_r=3r-4\), leading \(P\)-coefficient 4, and leading \(Q\)-coefficient \(-4(r-6)\) for \(r\ge9\) (at 8 it is \(-9\)). The proof classifies excess at most three in the exact cluster expansion, uses rank-one bit equations and binomial endpoint cancellations, and computes the two lowest Laurent coefficients. This is a uniform proof of the corrected law, not extrapolation.
+
+[Corrected factorial form and amplitude growth](im-results/corrected-factorial-amplitude-agent14.md) (new theorem): for \(r\ge8,n\ge r-3\),
+\[
+a_r(n)=H_r(n)(2n-2r+8)!/((n+2r+1)!(n-r+4)!),
+\quad H_r\in\mathbb Z[n],\quad \deg H_r=3r-4.
+\]
+The original factorial form fails for **every** \(r\ge7\), by genuine extreme half-integer poles for \(r\ge9\) and exact certificates at 7,8. The fixed-\(r\) amplitude constants obey \(\gamma_r\ge(r+1)(3/2)^r\), \(\gamma_{r+1}\ge(3/2)\gamma_r\) for \(r\ge1\), and have a finite common exponential growth rate with \(F_r(1/4)\). In particular the source's suggested eventual amplitude decay is false. All these are independently unreviewed mathematical candidates; no count increment.
 
 ## Priority and next obligations
 
-Source and modern statement verified from exact extracted PDF text and HTML; requested Fulmek page screenshot cache miss. Scoped search on 2026-12-01 identified low-count results of Callan and Fulmek, and Waite's 2025 Catalan-order bounds, but no exact all-count amplitude limit or modern counterexamples. This is not a comprehensive novelty review. Obtain two persistent nonauthor reviews of the scan, cluster bijection and certificates, and priority review, before any count update. Study the corrected eventual numerator-degree law and amplitude growth as separate companions.
+Source and modern statement verified from exact extracted PDF text and HTML; requested Fulmek page screenshot cache miss. Scoped search on 2026-12-01 identified low-count results of Callan and Fulmek, and Waite's 2025 Catalan-order bounds, but no exact all-count amplitude limit or modern counterexamples. This is not a comprehensive novelty review. Obtain two persistent nonauthor reviews of the scan, cluster bijection and certificates, and priority review, before any count update. Review the two uniform corrected-law companions and study sharper amplitude-growth estimates.
