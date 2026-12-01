@@ -67,6 +67,33 @@ so n<=1. Since p is distinct from q, n=1 and the three occurrences join p to q. 
 
 This is an exact structural reduction, not merely a bound on a 2-connected subclass or the length of a marked chain. It permits arbitrary articulations and overlapping eggs at the outset and rules them out under the stated hypotheses.
 
-## 5. Residual and next steps
 
-The main remaining case for singleton-return chains has three or four distinct ports, or (for two ports) actual internal two-cuts. Section 4 relies on choosing a surviving q-component for a one-vertex deletion while preserving all old cut orientations; when an old cheap cut splits both A and B, that component need not meet its selected shore. Thus one cannot apply the exact theorem to arbitrary 1+3 shores by simply ignoring the internal two-cuts. Section 3 still bounds every internally 2-vertex-connected two-port case, with explicit conditional constants. For the other cases, seek a modification of the orientation/witness argument using the nested two-cut profiles and the few attachment marks. Independent review and scoped novelty assessment pending.
+## 5. All singleton 1+3 two-port shores are bounded
+
+The previous argument extends to internal two-cuts once orientations are chosen anew rather than inherited from old eggs.
+
+**Theorem.** Under the same global minimality and terminal-splitting hypotheses, let B have exactly two distinct ports p,q of multiplicity 1,3 respectively. Let Y be the inclusion-maximal p-shore of an internal B two-cut, or the empty set if none exists. Then
+
+    |B| <= |Y|+4.
+
+If Y is empty, the exact order-two conclusion in Section 4 holds. More precisely, if deg_B(q)=2, B-q=Y; otherwise deg_B(q)=3 and B-(Y union {q}) is a forest of order <=3. Since Y is a global far three-shore, the conditional uniform bound is K+4. No 2-vertex-connectivity hypothesis on B is required. The bound relative to Y is unconditional.
+
+**Proof.** As in Section 4, B-q is connected, and B has no internal bridge. Every internal two-cut separates p and q, and its p-shore has precisely the one p attachment, hence global boundary three. Such p-shores are nested: two incomparable ones would have disjoint nonempty port-free differences, both of internal boundary >=3 by global 3EC, contradicting posimodularity (the sum of the two cut capacities is four). Thus Y exists, is connected when nonempty (a two-cut shore of a bridgeless graph cannot have two components), and every internal two-cut occurrence has at least one endpoint in Y. Denote the union of those occurrences by Q.
+
+First suppose deg_B(q)>=3. For an occurrence e outside Q, B-e remains internally bridgeless: any internal bridge of B-e would together with e constitute an internal two-cut of B. Assume also B-q-e connected, and exclude e incident with q when deg_B(q)=3.
+
+In G-e select a shore for every cheap cut. When A is uniform, choose the shore containing A; when B is uniform and A splits, select a shore meeting all old eggs (the cut capacity in G is unchanged). When both A and B split, the internal capacities in A and B-e are >=2 each, hence both equal two and attachment mismatches are zero. The internal capacity in B is two or three. The A stub mask is nontrivial by global 3EC, so the B split separates p and q. Always select its q shore. Its A p-shore is a far global three-shore and has no whole egg. Therefore all A-only eggs meet the selected shore. Moreover the selected B q-shore cannot be the singleton q: that would force deg_(B-e)(q)=2, which was excluded.
+
+Now use exactly the four witness cases of Section 4, with these new orientations. For |X_B|>=2 choose an A-only old egg avoiding X_A and both ports. For X_B empty, enlarge the B part of an old avoiding egg to B in G-e. For X_B={z} with z!=q, choose an old egg avoiding X_A and p, and if it touches B replace its entire B intersection by the component of (B-e)-z containing q. For X_B={q} choose an old egg avoiding X_A and q, and replace a nonempty B intersection by all of B-q-e. All new witnesses preserve the old exterior part and whether they meet B; they meet every selected q shore, and every selected shore with either A or B uniform. In the A-only case they work because no A-only egg is wholly in the far A p-shore. This proves sn(G-e)>=5.
+
+The essential point is that the argument selects q for old cheap cuts splitting both sides as well as newly cheap cuts. It never needs a trimmed q-component to meet an old left orientation. It constructs a different certifying scramble. (In fact an old cheap split with a whole egg on the p side is itself impossible here: every A-only egg would have to meet the far A p-shore and hence cross one of its two internal A boundary edges. Their two endpoints on that shore, together with p,q hitting all B-touching eggs, would be a four-hitter.)
+
+If deg_B(q)>3, some occurrence e at q lies outside Q: all Q occurrences incident q lie in delta_B(Y), of size at most two, because q is outside every p-shore and the other endpoint is in Y. For that e, B-q-e=B-q is connected, contradicting minimality. So deg_B(q)=3 whenever it is >=3. If instead deg_B(q)=2, the p-shore B-q is an internal two-cut shore and is maximal, so B-q=Y and the bound is immediate.
+
+In the degree-three case every occurrence outside Q within B-q must be a bridge of B-q, by the deletion criterion above. Put U=B-(Y union {q}). No occurrence inside U is in Q, so G[U] is a forest. It has no original exterior port, and its boundary is contained in the union of delta_B(Y) (at most two occurrences, zero if Y empty) and the three occurrences at q. If U is nonempty with c components, global 3EC gives
+
+    3|U| <= 2(|U|-c)+5,
+
+hence |U|<=5-2c<=3. This proves |B|<=|Y|+4. If Y empty, the sharper bound of Section 4 follows directly from the tree B-q and degree sum. QED.
+
+The relative bound holds even if the previous candidate K is not yet accepted. Thus the two-distinct-port singleton residual is eliminated in the current conditional framework. The three-/four-port cases and the two-port pair (2+2) with possible articulations still require work. A one-vertex deletion can separate the multiple ports on the triple side, so the two-port witness replacement is not automatically valid there.
