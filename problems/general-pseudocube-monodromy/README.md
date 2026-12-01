@@ -1,0 +1,5 @@
+# General pseudo-cube monodromy and group representation
+
+**Status:** Complete candidate answers to Li Section 9 item 5; independent reviews, precise interpretation and scoped priority pending. Agent 21, 2026-12-01.
+
+[Panel-coset representation and counterexamples](im-results/panel-coset-classification-agent21.md) gives a coordinatewise onto coset-complex lift of every finite pseudo-cube, surjective on each panel, using the full panel-permutation groups. Exact bijective coordinatewise representation is equivalent to transitivity of coordinatewise label automorphisms, and fails even for connected q-uniform panels for every q>=3. The correct abelian criterion is existence of commuting simultaneous cyclic panel shifts, equivalent to each adjacency component being a Cartesian box; using all panel permutations is false even for binary boxes. These distinguish the onto and exact-relabeling readings of arXiv:2610.18154v1 (13 October 2026), Theorem 8.2 and discussion item 5. Chamber-system prior art and novelty must be independently assessed; one original-question dossier, no verified-count increment.
