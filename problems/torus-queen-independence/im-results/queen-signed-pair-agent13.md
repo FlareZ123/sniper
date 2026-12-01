@@ -6,7 +6,7 @@
 
 Every integer array f:F_5^3 -> Z whose sum on every signed queen line is at most 1 has total S<=12. Consequently its signed deficit r=25-S is at least 13. For n=5m with 5 not dividing m and m^2=1 mod 5, the three-dimensional torus queen independence number satisfies Q_3(n)<=n^2-13, by the projection and subtraction in the [earlier capacity theorem](prime-divisor-capacity-agent13.md).
 
-This does not show that S=12 is attainable. All smaller signed deficits are excluded directly; the proof does not depend on the earlier modular certificates.
+A new explicit signed array of total 9 (Section 4) proves that the signed optimum lies in [9,12]. This does not show that S=12 is attainable. All smaller signed deficits are excluded directly; the proof does not depend on the earlier modular certificates.
 
 ## 1. Point bounds and three exhaustive root cases
 
@@ -44,6 +44,16 @@ All discovery and exact verification passed locally, followed by a second solver
 
 The [complete generator and verifier](../sims/queen-signed-pair-agent13.py) needs NumPy/SciPy for the first command only. The local discovery used SciPy 1.17.0 / HiGHS 1.8.0. The output tree can vary with solver versions; the exact verification, not the numerical path or a prescribed count, is the evidence. The full checkpointed discovery finished all 4,309 nodes; a separate standard-library-only verification of the assembled tree checked all 2,156 bound leaves. The exact current verifier source has Git blob 76a5868e0a37036303312a037d65227d3e4bf9cd, matching the locally replayed file. The earlier threshold-14 run (461 nodes, 232 bounds) remains reproducible with --goal 14; the old manuscript and program are preserved at commit c58c64c22e740dce8d0228d571bd0ec8315c553d.
 
-## 4. Remaining questions
+## 4. A feasible signed array of total nine
+
+Number the points (x,y,z) by 25*x+5*y+z with x,y,z in {0,1,2,3,4}. Put f=+1 at the following 16 indices:
+
+    2, 6, 19, 23, 34, 36, 40, 53, 62, 70, 75, 88, 97, 105, 114, 116.
+
+Put f(10)=-3 and f(32)=f(54)=f(96)=f(118)=-1. All other entries are zero. The total is 16-7=9. Direct enumeration of all 325 queen lines gives the complete line-sum histogram {1:172, 0:116, -1:28, -3:9}, so every line has sum at most one. A short [standalone checker](../sims/queen-signed-witness-agent13.py) verifies this without any solver. This is a signed-array construction, not a nonattacking queen placement or a lift to an original toroidal board.
+
+The exact maximum signed total is therefore at least 9 and at most 12. The previous binary independence construction alone gave only 7.
+
+## 5. Remaining questions
 
 The original exact maxima in the sub-full torus-queen problem remain open. No unrestricted maximum or complete solution is counted here. The exact signed-capacity-one optimum may be below 12; a numerical MIP and heuristic search did not settle the next total, so there is no nonexistence or sharpness claim for S=12. The small pair-symmetry branch certificate replaces the much larger modular enumeration as the main route to further small-field signed-capacity improvements. Independent review, archive of the generated JSON, and literature priority remain pending.
