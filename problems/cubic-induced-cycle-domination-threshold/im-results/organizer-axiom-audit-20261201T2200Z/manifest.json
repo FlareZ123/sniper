@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "problems/cubic-induced-cycle-domination-threshold/sims/threshold-block.lean",
+  "source_blob": "50b0dc341ebb56b25a47384ffcaf7ef0a5d3b9f9",
+  "source_sha256": "d969e47d9af4e6143d12110d8e8d2a24f24dd3b21a6247d96375f2f6071935b4",
+  "claimed_revision": "55412c6416edb6106f3342dd39f24989e9e44eff",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "2e6a74958911384ca31eae45e49d1ce0290e6fba404aec7949cf3e7752cbcbf3",
+  "declarations": [
+    "ThresholdBlock.finite_certificate",
+    "ThresholdBlock.bound_for_mask",
+    "ThresholdBlock.cycle_witness",
+    "ThresholdBlock.dom_witnesses"
+  ],
+  "allowed_axioms": [],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-outside-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 19.518,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.321,
+    "log_sha256": "6b86ba0831e752695795d8c45df97a08cbd7d3553f7b56e8de68fecc950a62f4"
+  },
+  "results": [
+    {
+      "declaration": "ThresholdBlock.finite_certificate",
+      "type_diagnostic": "ThresholdBlock.finite_certificate : (List.range (2 ^ 21)).all ThresholdBlock.bound = true",
+      "axioms": [
+        "propext",
+        "ThresholdBlock.finite_certificate._native.native_decide.ax_1_1"
+      ],
+      "outside_allowlist": [
+        "ThresholdBlock.finite_certificate._native.native_decide.ax_1_1",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ThresholdBlock.bound_for_mask",
+      "type_diagnostic": "ThresholdBlock.bound_for_mask : ∀ (s : Nat), s < 2 ^ 21 → ThresholdBlock.bound s = true",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "ThresholdBlock.finite_certificate._native.native_decide.ax_1_1"
+      ],
+      "outside_allowlist": [
+        "Quot.sound",
+        "ThresholdBlock.finite_certificate._native.native_decide.ax_1_1",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ThresholdBlock.cycle_witness",
+      "type_diagnostic": "ThresholdBlock.cycle_witness : ThresholdBlock.good 1750637 = true ∧ ThresholdBlock.size 1750637 = 13",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "ThresholdBlock.dom_witnesses",
+      "type_diagnostic": "ThresholdBlock.dom_witnesses : ThresholdBlock.dom 779701 false = true ∧\n  ThresholdBlock.size 779701 = 13 ∧\n    ThresholdBlock.bit 779701 20 = 0 ∧\n      ThresholdBlock.dom 1750893 false = true ∧\n        ThresholdBlock.size 1750893 = 14 ∧\n          ThresholdBlock.bit 1750893 20 = 1 ∧\n            ThresholdBlock.dom 453557 true = true ∧\n              ThresholdBlock.size 453557 = 13 ∧\n                ThresholdBlock.bit 453557 20 = 0 ∧\n                  ThresholdBlock.dom 1546831 true = true ∧\n                    ThresholdBlock.size 1546831 = 13 ∧ ThresholdBlock.bit 1546831 20 = 1",
+      "axioms": [
+        "propext"
+      ],
+      "outside_allowlist": [
+        "propext"
+      ]
+    }
+  ],
+  "olean_sha256": "02c5bb3056582d622e01b1ed6e58ae9a7171e4c28f0469cdabe52c8aac4c2b82"
+}
