@@ -50,6 +50,20 @@ The exclusion command returns exit status 1 when no witness exists (0 iff a witn
 
 The depth counts are deterministic; elapsed time is not. Exact smaller regression N=119,K=6 gives DONE 0, N=120,K=6 gives the valid witness 120,90,84,112,80,63. The full 3779 search used root range [1,3779], independent of prior results. Source SHA256 of the locally executed C++: d0bb288c66e0178dd9c6cc1caa77fef7a02d0c69ea928f15c9885b2f06cf87c3. The 3780 witness was independently checked with Python integer gcd, producing 55 distinct values. Thus the exact first unlisted term is established by a reproducible computational proof, subject to independent review. Historical novelty of this exact term is not yet certified; no original-problem count increment.
 
+## Twelve-element bounds (2026-12-01)
+
+**5001 <= a(12) <= 7371.** A valid explicit twelve-element set is
+
+    3080,3276,3510,3696,4158,4455,4680,5280,5940,5984,7280,7371
+
+All 66 gcds are distinct by direct integer evaluation. For the lower bound use the same exact search with N=5000, K=12 and root range [3781,5000]. In the complete root graph the greedy coloring assigns one vertex per color in increasing numeric order. Thus the first vertex selected in any branch is the largest integer of that set. Any twelve-set with maximum <=3780 would have an eleven-subset with maximum <=3779 (remove its largest element), contradicting the already established a(11)=3780. The restriction therefore loses no possible twelve-set. The completed run was
+
+    ./exact11 5000 12 3781 5000
+    N=5000 K=12 M=1130 W=18 labels=19955
+    DONE 0 seconds=481.292 nodes 1 264 24744 494861 3247060 2727046 208482 3295 40 0 0 0 0
+
+Reproduce the upper witness with Python's math.gcd on all unordered pairs. Independent review pending. This is a new bounded interval for the second unlisted term, not an exact a(12).
+
 ## Structural compression
 
 For k>=3 any valid set {x_i} may be replaced by x'_i=lcm_{j!=i} gcd(x_i,x_j). Then x'_i divides x_i, and gcd(x'_i,x'_j)=gcd(x_i,x_j): both x'_i and x'_j are multiples of that gcd, and their gcd divides the original gcd. The new elements remain distinct, since equality x'_i=x'_j would force two equal gcds with any third element. Thus an optimal set can be assumed to have no private prime power: for each prime, its maximal exponent among the elements is attained at least twice. This is a safe reduction for exact minimization.
@@ -86,4 +100,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target a(12), using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5001 <= a(12) <= 7371 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the explicit Sidon construction and the weighted entropy upper. Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
