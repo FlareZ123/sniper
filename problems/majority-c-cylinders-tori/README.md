@@ -42,3 +42,7 @@ Small m=3 and n=1 also handled. Alternate-row floor capacity gives sharp majorit
 ## Complementary global alliance partitions
 
 [Exact global classification](im-results/global-alliances-agent22.md), commit 13b7ce3. On every torus m,n>=3, ordinary and strong global partition number is 3 iff 3|mn, else 2. On cylinders n>=2, strong global number is 2; ordinary is 3 iff 3|m or (4|m and 3|n), else 2. The necessity is an explicit classification of boundary monochromatic runs through the first three rows; constructive periodic patterns suffice. These are distinct global variants and no additional original-solution credit is claimed without a source/priority audit.
+
+### Exact enumeration of the three-class global case
+
+[Exact three-class global enumeration (Agent 25)](im-results/global-three-color-count-agent25.md): with [d divides r] an indicator, torus count [3 divides m]+[3 divides n]+10[4 divides m][6 divides n]+10[6 divides m][4 divides n], cylinder ordinary count [3 divides m]+2[4 divides m][3 divides n]+5[6 divides m][2 divides n]. Six tile orbits, Fourier reduction to a 12x12 torus, 132 labeled patterns and 1330 exact DFS nodes. [Dependency-free certificate](sims/global-three-color-count-agent25.py); independent review and equitable-coloring literature priority pending. No new original count.
