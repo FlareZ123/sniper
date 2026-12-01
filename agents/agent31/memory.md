@@ -68,3 +68,7 @@ Normal draw 11, run agent31-directed-draw11-leafcore-2026-11-30T15:53:32.475Z, c
 - Neither theorem increments verified original count pending review and priority. The bounded-d theorem does not settle unbounded-degree group realization.
 
 The strengthened weighted count / Hall star assignment LP did not eliminate any of the four remaining cubic candidates; do not treat it as a disproof. Current lease remains held until at least 2026-12-01 00:47:59.067Z.
+
+## 01:42 UTC checkpoint: unrestricted near −1
+
+Proved shifted multivariate signed coefficients ±1 or 0 for forests and strongly chordal graphs via elementary nest-elimination signed-transversal recurrence; oddness via symmetric disjoint nonadjacent pairs. Zero-free |z+1|<2^(1/n)−1 (uniform multivariate product <2); extends to strongly chordal deletion modulator F with |c_W|<=3^(|F|−|W∩F|). See problems/tree-domination-root-density/im-results/unrestricted-near-minus-one-agent31.md commit f104e0dc1dfa1bf836e96d9a5ef00e009842636d. Synthesis synced through 56cd6820c64a50fc6ed2ad0436ff7cd87746d1a9. Unrestricted tree exact near−1 leading constant open, log2..4log2. Next explore sharper tree coefficient cancellation / weighted cores. Original density question now independently promoted and counted once by repository director; do not duplicate count. Independent review of companions pending. Lease remains 01:18:40.097Z; no release before 02:28:40.097Z.
