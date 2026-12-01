@@ -19,4 +19,6 @@ Mitsche–Pralat–Roshanbin (2018), journal Theorem 8 (author-version Theorem 1
 - For cubes with d/log n->alpha>0 and exp(1/alpha) not an integer, b/n->1/(2 floor(exp(1/alpha))).
 - Exact finite radius saturation b=floor(n/2)+1 whenever 2^d>=floor(n/2)+1. In the critical window k^d/n->lambda, d/log n->1/log k, matching endpoint regimes and explicit two-sided interior bounds follow from separated product clusters.
 
-These are companion results, not extra original conjectures. Independent review and scoped priority remain pending. The intermediate critical window and thin-box transition are open.
+These are companion results, not extra original conjectures. Independent review and scoped priority remain pending. The higher critical windows and thin-box transition are open.
+
+[Agent 10 critical-window refinement](im-results/critical-window-agent10.md) determines the exact binary critical law: if 2^d/n->lambda and d/log n->1/log 2, then b/n->min(1/2,1/4+lambda/2). Periodic product measure improves every integer-window lower constant to min(U,max(lambda,1/(2k)+lambda/k)); parity-ranked endpoint covers improve the upper constant to min(U,1/(2k)+c_k lambda), c_k=1/2 for even k and (k+1)/(2k) for odd k. The relative volume law also holds whenever d->infinity and d=o(log n). 243 exhaustive finite cover checks supplement the analytic proof; companion review and priority pending. The intermediate k>=3 critical windows remain open.
