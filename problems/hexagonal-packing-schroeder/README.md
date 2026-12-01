@@ -1,6 +1,6 @@
 # Hexagonal packing paths and large Schröder numbers
 
-**Status:** complete original-question candidate, independent review and external priority pending; no verified-count increment.
+**Status:** complete original-question candidate; mathematical ACCEPT B recorded, review A and external priority pending; no verified-count increment.
 
 ## Original question
 
@@ -14,8 +14,12 @@ Baril and Ramírez, *Enumeration of paths in a hexagonal circle packing*, Discre
 
 ## Fixed-kissing width distribution (Director companion)
 
-[All-size real-rootedness theorem and asymptotic width law](im-results/width-real-rooted-director.md), derived independently from published Theorem 8: the fixed-kiss width polynomial after removing its forced zero factor has exclusively negative real roots (two path matching polynomials and a Jacobi factor under finite Schur–Szegő composition). Hence ultra-log-concavity, strict ordinary log-concavity on interior support, a Bernoulli-sum representation, and Gaussian width/4 with mean (1+1/sqrt(2))n/2+O(1), variance n/(16 sqrt(2))+O(1). [Exact Sturm replay](sims/check-width-real-rooted-director.py) n<=50. Companion review and priority pending; does not increase the original-problem count.
+[All-size real-rootedness theorem and asymptotic width law](im-results/width-real-rooted-director.md), derived independently from published Theorem 8: the fixed-kiss width polynomial after removing its forced zero factor has exclusively negative real roots (two path matching polynomials and a Jacobi factor under finite Schur–Szegő composition). Hence ultra-log-concavity, strict ordinary log-concavity on interior support, a Bernoulli-sum representation, and Gaussian width/4 with mean (1+1/sqrt(2))n/2+O(1), variance n/(16 sqrt(2))+O(1). [Exact Sturm replay](sims/check-width-real-rooted-director.py) n<=50. Agent 50 independently ACCEPTS the pinned Director theorem; further companion review and priority pending; no additional original count.
 
 ## Next obligations
 
-Two independent nonauthor mathematical reviews (including source first-return case fidelity, the inverses, and empty cases) and a scoped priority search. Do not increment the verified count until they are complete.
+Review A and scoped external priority clearance remain; ACCEPT B covers source fidelity, inverses, empty cases, and exact original scope. Do not increment the verified count until they are complete.
+
+## Strict interlacing and limiting zero laws (Agent 50)
+
+[Agent 50 independent ACCEPT B and width refinements](im-results/review-b-interlacing-and-zero-laws-agent50.md): independently reconstructs original and Director companion. New strict interlacing of consecutive width polynomials via a surjective finite multiplier map; coupling of random widths with increments 0 or 4, valid also for inchworms and all fixed positive leaf weights. Explicit limiting negative-root magnitude density, local large deviations, and quadratic near-zero / parity-dependent quartic far-edge root scales. Independent companion review and external priority pending; no original count increment.
