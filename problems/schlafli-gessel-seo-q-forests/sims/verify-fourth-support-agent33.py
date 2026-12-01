@@ -75,18 +75,17 @@ checks={
  'jump2 occupied':(a*a1-b)*24*C*C/(k*(k+1)*(k+2)),
  'jump3 occupied twice':c11*48*C**3/(k*(k+1)*(k+2)*(k+3)),
  'jump2 bound':(b+(k+2)*C*a/3)*24*C*C/(k*(k+1)*(k+2)),
- 'jump3 00 bound':(c+k*(k+2)*(k+3)*C*C*a/4)*48*C**3/(k*(k+1)*(k+2)*(k+3)),
- 'jump3 10 bound':(c10+(k+1)*(k+3)*C*C*a1/4)*48*C**3/((k+1)*(k+2)*(k+3)),
+ 'jump3 00 bound':(c+k*(k+2)*(k+3)*C*C*a/16)*48*C**3/(k*(k+1)*(k+2)*(k+3)),
+ 'jump3 10 bound':(c10+3*(k+1)*(k+3)*C*C*a1/16)*48*C**3/((k+1)*(k+2)*(k+3)),
  'jump3 01 bound':(c01+(k+2)*(k+3)*C*C*a/4)*48*C**3/(k*(k+1)*(k+2)*(k+3)),
- 'adjacent correction bound':(f+2*k*C*a)*12*C**4/(k*(k+1)),
+ 'adjacent correction bound':(f+S.Rational(29,24)*k*C*a)*12*C**4/(k*(k+1)),
 }
 for name,v in checks.items():
     v=S.cancel(v).subs(shape).subs(k,u+1)
     pol=S.Poly(S.expand(v),A,B,u)
     assert all(x>=0 for x in pol.coeffs()),(name,pol)
     print(name,len(pol.terms()),'PASS')
-for m in [13,14]:
-    eta=S.Rational((m-1)*(m-2),m*m)
-    rem=1-S.Rational(16,3*(m-2))-1/(4*eta)-S.Rational(4,(m-1)**2)
-    assert rem>0 and rem**2>S.Rational(8,comb(m,3))
-    print('m cutoff',m,'PASS', 'margin squared',rem**2-S.Rational(8,comb(m,3)))
+# Refined class budgets at m=4 (all bounds decrease with m).
+assert S.Rational(29,56)+S.Rational(1,3)==S.Rational(143,168)<1
+assert S.Rational(4,9)+max(S.Rational(1,6),S.Rational(2,9))+S.Rational(1,6)==S.Rational(5,6)<1
+print('m=4 class budgets 143/168, 5/6: PASS')
