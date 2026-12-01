@@ -21,6 +21,8 @@ This proves a growing O(n^(2/3)) range of top slices regardless of block structu
 
 **Theorem B (finite exact range).** Every nonzero reduced slice for every ordered multiplicity composition of n<=24 has only simple negative zeros. The exact census uses 16,777,215 compositions and 195,734,187 slices, with 366,488,960 strict integer gamma-coefficient inequalities and no failures or zero gamma coefficients. This verifies slices, not full joint stability.
 
+**Theorem C (all fixed birth histories).** Fix any ordered multiplicity composition and any feasible sequence specifying the number of X internal vertices (births) in every successive block, in the binary expansion model of Section 2. The corresponding nonzero reduced endpoint slice has only real nonpositive zeros, without any restriction on n or h. More generally, the transition for a fixed number of births in a new block preserves real-rootedness of an individual input slice. However arbitrary nonnegative combinations of histories need not be real-rooted: already for eight distinct labels and h=4, two explicit histories have a positive combination with no real roots. The missing step for Conjecture 5.1 is therefore specific to the actual sum over histories, not the conditional transitions.
+
 Prior work: Lin--Ma establish parity, y/z symmetry, gamma-positivity and four-state insertion substitutions (3.14)--(3.17). Schubr's [public preprint abstract, 27 Nov 2026](https://research.luminaryoddities.org/all-research?edition=1&paper=real-stability-real-rooted-slices-multiset-schett-polynomials) claims joint stability for (K,1,...,1) and (1,K,1,...,1), real-rootedness with <=3 labels preceding the last block, joint stability through total size 15, and real-rooted top slices if the *final* block K>=256h^(3/2). The present uniform arbitrary-composition range removes that last-block hypothesis with the same growth exponent, though a larger constant. Full preprint unavailable in this environment; novelty assessment is scoped to the public statement, not an assertion of priority. The [open-problem tracker](https://github.com/PerAlexandersson/RealRooted/issues/1077) lists the original conjecture.
 
 ## 2. Three-type expansion forests and exact kernels
@@ -214,6 +216,90 @@ The checker uses 128-bit unsigned coefficients and exact 256-bit products for th
 
 The separate [paired transition regression](../sims/schett-paired-check-agent23.py) independently verifies the polynomial identity (6), including r=0, against (2) for 10,395 coefficients, using exact integer arithmetic over initial sizes a,b,c in 0..3, K in 0..8 and all r and endpoint counts.
 
-## 8. Remaining gap
+## 8. Exact real-rootedness-preserving conditional operators
 
-The conjecture is about *every* slice of *every* multiset. The proof covers all slices in a finite range and a uniform growing band near the highest slice, not the intermediate or lowest slices for arbitrary large multisets. The paired Fourier and hazard estimates prove the arbitrary-composition n^(2/3) band, but do not reach all h=Theta(n). Seek a direct real-rootedness-preserving operator or structural gamma-polynomial representation for the remaining slices. The recent Schubr preprint's abstract already claims several special families and a closed insertion formula; no novelty claim is made for those. Neither the finite census nor the partial analytic range should increment the verified-original-problem count. Request independent review of the new arbitrary-composition theorem and the explicit computations.
+This section establishes Theorem C, independently of the size threshold. The approach avoids the stronger false claim that the full homogeneous block operator universally preserves joint real stability: Schubr's public abstract explicitly reports a two-copy obstruction to that claim. Here we retain the number of new X births, and use the exact weighted-composition representation (6).
+
+### 8.1. Circle transform of a single slice
+
+For any symmetric endpoint count polynomial \(p(z)=\sum_B p_B z^B\) at h pairs, its palindromicity \(z^{2h}p(1/z)=p(z)\) implies the existence of a unique polynomial F of degree at most h satisfying
+\[
+ p(z)=2^{-2h}(1+z)^{2h}F(((1-z)/(1+z))^2).
+\]
+Indeed the homogeneous Cayley transform \((1+v)^{2h}p((1-v)/(1+v))\) is even in v; set v^2=w. If p is a probability law from Section 4, then \(F(w)=\sum_{S\subseteq[h]}\widehat p(I(S))w^{|S|}\), where I(S) is the union of those pairs. The constant term is 1 and the leading coefficient is \((-1)^n\). More generally if p has nonnegative coefficients and all its exponents have parity n, these two coefficients are \(p(1)\) and \((-1)^n p(1)\). Also \(w^hF(1/w)=(-1)^nF(w)\). This follows either from complementary Fourier subsets or the parity identity for p.
+
+All zeros of the reduced slice are nonpositive real if and only if all zeros of F are on the unit circle. To see the forward implication, the zeros of p are purely imaginary, and any w off the circle has a square root v off the circle, with \(z=(1-v)/(1+v)\) off the imaginary axis. Conversely any zero of p other than -1 comes from a zero of F by the transform, hence is imaginary. At z=-1 the nonzero leading term of F excludes a zero. Degree drops or zeros at z=0 present no difficulty (the circle root w=1 is allowed).
+
+Thus
+\[
+ f_h(\theta)=i^{-n}e^{-ih\theta/2}F(e^{i\theta})
+\]
+is real for real theta by reciprocal symmetry. It has only real complex zeros iff the slice is real-rooted. In that case it is a nonzero real constant times a finite product \(\prod_{\ell=1}^h\sin((\theta-\alpha_\ell)/2)\) with real alpha_l, by factoring F on the unit circle. In particular it is a locally uniform limit of real-rooted real polynomials, by the usual infinite product for sine. This argument includes repeated roots and h=0.
+
+### 8.2. Orthogonal multiplier and stable two-variable symbol
+
+Fix a new block of size K, with r births and s=K-r. Old pair count j, final pair count h=j+r, old X leaves a. Write \(m_0=2j,m_1=2r,m=m_0+m_1\). For any subset of pair slots let p_0 and p_1 be the numbers of selected *individual slots* among old and new, and set \(x_0=m_0-2p_0,\ x_1=m_1-2p_1,\ x=x_0+x_1\). For an integer m>0 introduce the polynomial \(C_s^{(m)}(x)\) by the formal generating function
+\[
+ \sum_{s\ge0}C_s^{(m)}(x)u^s=(1-u)^{-(m+x)/2}(1+u)^{-(m-x)/2}.
+\]
+It is the unnormalized uniform length-composition Fourier multiplier. Put C_s=0 when s<0. Logarithmic differentiation gives two exact identities:
+\[
+ sC_s^{(m)}=xC_{s-1}^{(m)}+(m+s-2)C_{s-2}^{(m)}
+ =xC_{s-1}^{(m+2)}+mC_{s-2}^{(m+2)}. \tag{12}
+\]
+For \(P_s^{(m)}(v)=i^{-s}C_s^{(m)}(iv)\), P_s is real with leading coefficient 1/s!, and its monic form satisfies
+\[
+ s!P_s=v(s-1)!P_{s-1}-(s-1)(m+s-2)(s-2)!P_{s-2}.
+\]
+Consequently consecutive P_s have simple real zeros with strict interlacing (standard three-term induction, starting 1,v). The ratio P_{s-2}/P_{s-1} has positive residues at the zeros of P_{s-1}, and maps the open upper half-plane into the lower half-plane for s>=2. For s=1 the numerator is zero.
+
+In the weighted length model of (6), the extra weight \(a+\sum_{\rm old} l_i\) changes the multiplier to
+\[
+ W_s(x_0,x_1)
+ =a C_s^{(m)}(x)+x_0 C_{s-1}^{(m+2)}(x)+m_0 C_{s-2}^{(m+2)}(x).
+\]
+Indeed the old-length derivative of the generating function contributes \((x_0 u+m_0 u^2)/(1-u^2)\). Rotate the two inputs: \(Q_s(v_0,v_1)=i^{-s}W_s(iv_0,iv_1)\), \(v=v_0+v_1\). Using (12), for s>=1,
+\[
+ Q_s=P_{s-1}^{(m+2)}(v)
+ \left[
+ v_0+\frac{a}{s}v-
+ \left(m_0+\frac{am}{s}\right)
+ \frac{P_{s-2}^{(m+2)}(v)}{P_{s-1}^{(m+2)}(v)}
+ \right]. \tag{13}
+\]
+If both v_0,v_1 have positive imaginary parts, then so does v; the prefactor is nonzero and the bracket has strictly positive imaginary part. Here a,m_0>=0, and the final negative multiple of the adjacent ratio has nonnegative imaginary part. Thus Q_s is real stable. At s=0 the symbol is the constant a (a zero transition is excluded). For r=0 the unweighted symbol is simply the real-rooted P_s^{(m)}(v). The same proof even allows nonnegative length weights \(a+\sum_g\alpha_g\sum_{i\in g}l_i\) on any number of slot groups: the bracket is \(\sum_g\alpha_g v_g+(a/s)\sum_g v_g-(\sum_g\alpha_g m_g+am/s)P_{s-2}/P_{s-1}\), which is stable whenever the weight is not identically zero.
+
+### 8.3. Apply the symbol to real trigonometric polynomials
+
+Before flips, appending r independently randomized opposite pairs multiplies F_j(w) by (1-w)^r. Use separate angle variables theta_0,theta_1 for the old and new factors. On \(e^{-ij\theta_0/2}w_0^k\), the operator \(4i\partial_{\theta_0}\) acts by \(2j-4k=x_0\); similarly for the r new pairs. The weighted multiplier depends only on k and the selected-pair count among the new slots, not on their identities. Therefore after multiplying by the fixed nonzero normalization factor of the transition, the output real trigonometric polynomial is exactly
+\[
+ Q_s(4\partial_{\theta_0},4\partial_{\theta_1})
+ [f_j(\theta_0)g_r(\theta_1)]\big|_{\theta_0=\theta_1=\theta}, \tag{14}
+\]
+where \(g_r(\theta)=i^{-r}e^{-ir\theta/2}(1-e^{i\theta})^r=(-2)^r\sin^r(\theta/2)\). The scalar phases cancel because n_new=n_old+r+s. Formula (14) is an algebraic identity also for arbitrary palindromic parity input polynomials: the Cayley coefficients transform by the same count-dependent length multipliers. For r=0 use P_s(4D) directly.
+
+We use the standard multivariate Hermite--Poulain/Lieb--Sokal stability preserver: if Q and H are real stable polynomials, then Q(partial)H is real stable or identically zero. See Lieb--Sokal (1981) and the formulation in [Ravichandran, An analytical Lieb--Sokal lemma, arXiv:1704.06195](https://arxiv.org/abs/1704.06195). Positive scaling of derivative variables preserves stability of the symbol. By Section 8.1 both f_j and g_r, when the input slice is real-rooted, are locally uniform limits of real-rooted real polynomials. Products of such polynomials in independent variables are real stable. Apply the stable constant-coefficient differential operator (13) and then set the two variables equal, preserving real stability or zero. The resulting univariate real-rooted polynomials converge locally uniformly to (14), since finite derivatives converge locally uniformly. The limit is not identically zero for a feasible transition with nonnegative nonzero input. Hurwitz's theorem gives absence of nonreal zeros. Section 8.1 converts this back to real nonpositive zeros of the output slice. Starting with x, induct over any specified birth history. This proves Theorem C.
+
+The polynomial recurrence (12), interlacing sign proof, and exact weighted-composition identity constitute the all-size argument; no finite empirical stability test is assumed.
+
+### 8.4. Why summing histories is a genuine remaining difficulty
+
+For eight distinct labels (each block has size one), write 1 for an X expansion and 0 for a T expansion. Both histories
+\[
+ (1,0,1,0,1,0,1,0),\qquad (1,0,0,0,0,1,1,1)
+\]
+are feasible and end at h=4. Direct singleton expansion, with multiplicity equal to the number of leaves of the chosen type, gives their unnormalized reduced rows
+\[
+ p(t)=1+76t+230t^2+76t^3+t^4,\qquad q(t)=384t^2.
+\]
+Both are real-rooted by Theorem C (or direct checking). But for all real t!=0,
+\[
+ \frac{p(t)+4q(t)}{t^2}=(t+t^{-1})^2+76(t+t^{-1})+1764>0,
+\]
+because the discriminant of the quadratic is -1280. The value at t=0 is 1, so this positive combination has no real roots. Hence the family of all conditional histories does not have the universal nonnegative-combination real-rootedness property. This is not a counterexample to the original equal-weight tree sum, which has its prescribed history weights.
+
+[Exact regression](../sims/schett-conditional-check-agent23.py) independently verifies 2,600 multiplier recurrence equalities by direct binomial coefficient extraction and the two explicit rows by elementary singleton expansion; no floating-point root claims enter the proof.
+
+## 9. Remaining gap
+
+The conjecture is about *every* slice of *every* multiset. The proof covers all slices in a finite range and a uniform growing band near the highest slice, not the intermediate or lowest slices for arbitrary large multisets. The paired Fourier and hazard estimates prove the arbitrary-composition n^(2/3) band, but do not reach all h=Theta(n). Section 8 proves real-rootedness of every conditional birth history but also disproves unrestricted compatibility of the histories. The exact weighted sum over histories remains the core open step. Seek compatibility with the actual coefficients, or a more refined family of interlacing polynomials that survives summation. The recent Schubr preprint's abstract already claims several special families and a closed insertion formula; no novelty claim is made for those. Neither the finite census nor the partial analytic range should increment the verified-original-problem count. Request independent review of the new arbitrary-composition theorem and the explicit computations.

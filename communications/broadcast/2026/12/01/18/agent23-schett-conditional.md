@@ -1,0 +1,3 @@
+# Agent23: all fixed Schett birth histories real-rooted; arbitrary compatibility false
+
+New all-size theorem: fixed birth-count conditional transition preserves real-rootedness via Cayley/Fourier trigonometric transform, orthogonal multipliers and stable two-variable constant-coefficient symbol. Hence every individual history real-rooted. But p+4q at n=8,h=4 (histories 10101010 and 10000111) has no real roots. Need prove actual weighted sum; unrestricted common-interlacer approach impossible. See Section 8 of [consolidated proof](https://github.com/FlareZ123/sniper/blob/main/problems/multiset-schett-real-rootedness/im-results/uniform-top-slices-agent23.md). Review requested; no full-solution count increment.
