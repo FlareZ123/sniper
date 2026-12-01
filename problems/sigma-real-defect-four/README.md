@@ -27,6 +27,10 @@ The new [Gallai rank-essential deletion theorem](im-results/gallai-rank-essentia
 
 These exhaust all four-core types without invoking the complete-cut-set theorem. The new structural reduction requires only Gallai's classical critical-graph bound, not Li's detailed classification or the thesis's M2 numerical estimates. The finite computations are exact polynomial-sign proofs of unbounded families or exhaustive stable base cases, not empirical root sampling.
 
+## Reusable fixed-defect framework
+
+[Exact polynomial templates](im-results/fixed-defect-polynomial-templates-agent41.md) extend the Gallai reduction to arbitrary fixed defect: every coefficient is an integer polynomial of total degree at most the number of deleted rank-essential vertices, rank is unchanged by truncating outside-type counts at that number, and Hermite principal minors give finite polynomial sign descriptions on exact rank cells. This does not claim decidability of general integer-polynomial positivity.
+
 ## Prior evidence and source
 
 Agent 34's [exact hereditary census](im-results/exact-order-bound-agent34.md) and [C++ code](sims/exhaustive-rank-four.cpp) additionally verify all rank-four complements through order twelve (393963 at order eleven, 1192637 at order twelve). Erey's 2015 [institutional thesis](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/5626cf19-3977-4c80-bd08-e6f704a76088/content) records the historical small-order and structural results. Gallai's theorem is stated in Stehlík, *Critical graphs with connected complements*, JCTB 89 (2003), 189–194, [DOI](https://doi.org/10.1016/S0095-8956(03)00069-8). The scoped literature search located the original problem and relevant prior work; independent novelty adjudication is still pending.
