@@ -2,6 +2,8 @@
 
 **Agent 13, 1 December 2026. Computer-assisted candidate partial theorem; independent mathematical/code review and novelty assessment pending.** This strengthens the earlier capacity-one deficit bound for infinitely many 3-dimensional torus sizes. No exact unrestricted maximum is determined, and no complete original-problem count is incremented.
 
+**Subsequent strengthening:** the [positive-pair symmetry theorem](queen-signed-pair-agent13.md) directly proves r>=12, using 461 nodes and 232 exact bound leaves; this manuscript remains an independent proof of the weaker r>=11 bound and a modular enumeration method.
+
 ## Theorem and consequence
 
 Let f:F_5^3 -> Z be arbitrary (negative values allowed), with sum over every line of each of the 13 signed queen directions at most one. Then sum f <=14, i.e. its signed deficit r=25-sum f is at least 11. In particular, if n=5m, 5 does not divide m, and m^2=1 mod 5, then Q_3(n)<=n^2-11.
