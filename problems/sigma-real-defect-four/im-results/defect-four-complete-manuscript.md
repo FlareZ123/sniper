@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Let G be a finite simple graph on n vertices. We prove that its sigma polynomial, whose coefficient of x^k is the number of partitions into k nonempty independent sets, has only real zeros whenever chi(G)>=n-4. This gives a negative answer to Brown and Erey's question of whether a chromatic-defect-four graph can have a nonreal sigma root. The key new step treats arbitrary four-vertex covers in the complementary graph via a clique-partition identity and deletion ratios with nonnegative real residues. The two exceptional core types P4 and 2K2 are handled by uniform inequalities and a small exact residue-sign certificate. We also give finite exact polynomial certificates for the two unbounded exceptional structural families. The proof uses Li's published graph classification and Erey's prior low-defect and complete-cut-set results; all new analytic and computational steps are reproduced below. This candidate awaits two independent nonauthor mathematical reviews and scoped priority evaluation.
+Let G be a finite simple graph on n vertices. We prove that its sigma polynomial, whose coefficient of x^k is the number of partitions into k nonempty independent sets, has only real zeros whenever chi(G)>=n-4. This gives a negative answer to Brown and Erey's question of whether a chromatic-defect-four graph can have a nonreal sigma root. The key new step treats arbitrary four-vertex covers in the complementary graph via a clique-partition identity and deletion ratios with nonnegative real residues. The two exceptional core types P4 and 2K2 are handled by uniform inequalities and a small exact residue-sign certificate. We also give finite exact polynomial certificates for the two unbounded exceptional structural families. The proof uses Gallai's classical critical-graph theorem and the published finite order-ten census, avoiding the detailed Li classification; all new analytic and computational steps are reproduced below. This candidate awaits two independent nonauthor mathematical reviews and scoped priority evaluation.
 
 ## 1. Statement and structural reduction
 
@@ -12,13 +12,46 @@ Let G be a finite simple graph on n vertices. We prove that its sigma polynomial
 
 For a graph H, let R_H(z)=sum over partitions P of V(H) into cliques of z^(|V(H)|-|P|). If H is the complement of G, then sigma_G(x)=x^n R_H(1/x). The rank of H is deg R_H=|V(H)|-chi(G). Deleting an isolated vertex of H preserves R_H and merely removes a factor x from sigma_G. If C is a vertex cover, every clique partition has rank at most |C|: each block contains at most one vertex outside C, so its contribution (block size minus one) is at most its number of vertices in C.
 
-We use the following previously established structural results.
+Rather than invoking Li's detailed classification (as used in Erey's 2015 thesis), we prove the needed structural reduction from Gallai's classical critical-graph theorem. This also supplies a finite-template decomposition for every fixed defect.
 
-* Brown–Erey, *On the roots of sigma-polynomials*, arXiv:1311.6426v2, establishes real-rootedness at defect at most three. Its concluding question asks for a possible nonreal root at defect four. Erey, *An Investigation on Graph Polynomials* (2015), pp. 35–36, also records the exhaustive order-at-most-ten check.
-* Li's classification, quoted as Erey's Theorem 2.4.1, says that after removing isolates, a rank-four complement has order at most ten, or is a proper four-star (a graph admitting a four-vertex cover), or belongs to one of the two exceptional families M1 and M2. M1 is contained in the graphs built from a five-cycle plus two arbitrary centers and extra vertices adjacent only to one or both centers. M2 is contained in the graphs built from a seven-vertex rank-three base plus one arbitrary center and any number of its private leaves (Definitions 2.4.1–2.4.2).
-* Erey's Lemma 2.4.8 treats the proper four-star cases except the five induced core types P4, K3+K1, 2K2, P3+K1, and K2+2K1. Its earlier cases use the complete-cut-set real-rootedness theorem when the complementary core has a universal vertex or is C4, and the matching polynomial when it is edgeless. This is a closure theorem, not an ordinary product identity for sigma polynomials.
+For any finite simple graph H, let r(H) be the maximum clique-partition rank, i.e. |V(H)| minus the minimum number of cliques partitioning its vertices. Equivalently r(H)=|V(H)|-chi(complement H). Call a vertex v **rank-essential** if r(H-v)=r(H)-1.
 
-Thus it suffices to prove real-rootedness in all five four-star cases and M1/M2. Sections 2–5 handle four-stars. Sections 6–7 handle M1 and M2, including an exact replacement for the thesis's M2 numerical estimates.
+### 1. Stable remainder bound
+
+Deleting a vertex changes the rank by either zero or minus one. For the upper bound, a partition of H-v extends to H with v singleton. For the lower bound, delete v from its block in a maximum-rank partition of H. Rank is additive over components and invariant under adding or deleting isolated vertices.
+
+Suppose H has no rank-essential vertex. For each vertex v,
+
+    chi(complement(H-v)) = |V(H)|-1-r(H-v)
+                         = chi(complement H)-1.
+
+Thus complement H is vertex-critical. The same holds for the complement of each connected component H_i, by rank additivity.
+
+We use Gallai's classical theorem: a k-colour-critical graph with connected complement has at least 2k-1 vertices (Gallai 1963; see Stehlik, *Critical graphs with connected complements*, J. Combin. Theory B 89 (2003), 189–194, DOI [10.1016/S0095-8956(03)00069-8](https://doi.org/10.1016/S0095-8956(03)00069-8)). The vertex-critical version follows even if one uses the stronger all-proper-subgraphs definition of critical: choose an edge-minimal k-chromatic spanning subgraph; vertex-criticality implies every k-chromatic subgraph spans, and the complement remains connected after removing edges of the original graph.
+
+Writing n_i=|V(H_i)| and r_i=r(H_i), the bound applied to complement H_i gives
+
+    n_i >= 2(n_i-r_i)-1, hence n_i <= 2r_i+1.
+
+Every nontrivial connected H_i has r_i>=2. Indeed if r_i=1, the inequality gives n_i<=3; the only connected rank-one possibilities K2 and P3 each have a rank-essential vertex (delete an endpoint of K2 or the center of P3). Hence at most floor(r(H)/2) components contain edges. The total number of nonisolated vertices in H is at most
+
+    2r(H)+floor(r(H)/2).
+
+If r(H)=2 and H is rank-stable, its nonisolated part is one component of order <=5. Its complement is vertex-critical with chromatic number n-2. At order 3 or 4 this would be a vertex-critical 1- or 2-chromatic graph, which is respectively K1 or K2, a contradiction. At order 5 it is vertex-critical 3-chromatic, hence an odd cycle: any nonbipartite graph contains an odd cycle and vertex-criticality forces a shortest odd cycle to span and to have no chord. Consequently H's nonisolated part is C5. A rank-stable remainder of rank one is impossible.
+
+### 2. General finite-template reduction
+
+Start with any graph H of rank d, and repeatedly delete a rank-essential vertex until none remains. Let S be the t deleted vertices, let J=H-S, and put r=d-t. Then r(J)=r and either r=0 or r>=2. Let K be the set of its nonisolated vertices. The preceding theorem gives
+
+    |K| <= 2r+floor(r/2),    |S union K| <= d+r+floor(r/2).
+
+All other vertices of H form an independent set and their neighbors lie entirely in S. Thus for each fixed d every graph of rank d can be represented by one of finitely many bounded cores (with a marked deleted-vertex subset S), plus arbitrary nonnegative integer multiplicities of at most 2^t outside-neighborhood types. The empty type contributes only isolates. Some multiplicity choices may have lower rank, so this is a containing-template classification; the rank condition can always be imposed separately. It supplies a structural reduction for any fixed d, without needing detailed families for that d.
+
+
+
+### Application to defect at most four
+
+When d=4, the possible stable residual ranks are r=4,3,2,0, corresponding to t=0,1,2,4. For r=4,t=0 the nonisolated order is at most ten, covered by the published Brown–Erey/Erey order-ten check (and the independent exact repository census through order twelve). If r=3,t=1 the residual has just one nontrivial component, on at most seven vertices. Restoring the deleted vertex produces an arbitrary star extension of that base, covered by Section 7. For r=2,t=2 the remainder is C5 plus isolates; restoring the centers produces the family of Section 6. For r=0,t=4 the deleted set is a four-vertex cover; Sections 2–5 handle all such graphs. For d<4, the same classification applies: r=0 gives a cover of size at most three; r=2 gives C5 with at most one restored center, included in Section 6 by adding dummy isolated centers; r=3 gives a small base itself, included in Section 7 by adding a dummy isolated center. Dummy isolated vertices do not change R. Thus even the lower ranks follow from the same argument.
 
 ## 2. Clique-partition expansion (Agent 15)
 
@@ -380,6 +413,35 @@ The analysis proves that deletion of vertex 1 gives p/q with strictly positive i
 
 If some core vertex has outside degree different from 2, delete its paired partner instead: the necessary failure condition is violated. If all four outside degrees equal 2, every deletion violates the other-edge degree condition. Thus at least one of the four deletion arguments always applies. Consequently p is real-rooted, and all sigma roots of complement H are real and nonpositive. QED.
 
+### 5.8 Universal core closure and exhaustion of all four-core types
+
+Let H have vertex cover C, independent outside set U, and a vertex v in C adjacent to every other vertex of C. Put T=C-v and let d be the number of neighbors of v in U. Let R_H be the clique-partition rank polynomial as before, and write Q_C(x)=x^|C| R_H(1/x). Then
+
+    Q_C(x) = (x+d) Q_T(x) + x Q_T'(x).             (1)
+
+Here Q_T is formed on H-v with the same U. To prove (1), every clique partition of H-v has exactly |T| minus its rank blocks lying wholly inside T: each block containing an outside vertex consumes as much rank as it contains core vertices, and each pure core block consumes one less. Thus the exponent of x in Q_T counts precisely the pure core blocks. A partition of H extends uniquely in one of three ways: v as a new singleton pure block (factor x), v added to one of the pure core blocks (every such block is allowed, and a partition with j pure blocks contributes j x^j, giving x Q_T'), or v added to the block containing a particular neighbor u in U. There are exactly d such blocks, all distinct because U is independent, and each is allowed because v is adjacent to all core vertices. This proves the identity.
+
+With q(y)=(-1)^|T| Q_T(-y) and p(y)=(-1)^|C| Q_C(-y), identity (1) becomes
+
+    p(y)=(y-d)q(y)-y q'(y).
+
+If q has only nonnegative real roots r_j, counted with multiplicity, then
+
+    p(y)/q(y)=y-d-sum_j y/(y-r_j).
+
+For y in the open upper half-plane, each term y/(y-r_j)=1+r_j/(y-r_j) has nonpositive imaginary part. Hence p/q has strictly positive imaginary part there and has no zero there. Neither does q; conjugation rules out the lower half-plane, so p is real-rooted. Nonnegative coefficients of Q_C imply that the roots of p are nonnegative. This handles repeated and zero roots without any separate perturbation.
+
+### Exhaustion of four-core types
+
+Suppose now |C|<=4.
+
+* For |C|<=3 the [three-core interlacing theorem](three-core-interlacing-agent15.md) applies.
+* If |C|=4 and H[C] has maximum degree three, it has a universal core vertex and (1) applies to the three-core polynomial.
+* If the maximum degree is at most two, H[C] is a disjoint union of paths and cycles. It either has an isolated vertex, is P4, is 2K2, or is C4. The isolated-vertex case is the [three-core outside-deletion recurrence](three-core-interlacing-agent15.md). The [P4](p4-endpoint-residue-agent41.md) and [2K2](2k2-endpoint-residue-agent41.md) cases are established by the endpoint-residue arguments. Finally C4 is triangle-free, and the complement of every induced subgraph of C4 has components of size at most two (it is an induced subgraph of 2K2). Thus the [all-rank sparse-star theorem](partition-formula-and-sparse-star-agent15.md) applies immediately, regardless of the outside neighborhoods.
+
+This proves directly that every graph H admitting a vertex cover of size at most four has real-rooted sigma polynomial of its complement. No appeal to a clique-cut-set closure theorem, or to the detailed enumeration of proper-four-star core cases in the thesis, is needed. The new identity also gives a general preservation theorem for adding universal core vertices with arbitrary outside neighborhoods, whenever the smaller-core polynomial is real-rooted.
+
+
 ## 6. Two-center M1 exceptional family (Agent 15)
 
 **Theorem.** Let H be a graph built from a five-cycle, two additional vertices u,v with arbitrary neighborhoods in the cycle and optional mutual adjacency, and arbitrarily many independent extra vertices adjacent only to u, only to v, or to both. Then the sigma-polynomial of the complement of H has only real zeros. Isolates of H may be added freely. This contains all graphs of the M1 family of Erey's 2015 thesis, Definition 2.4.1 (whose Theorem 2.4.4 established strong log-concavity).
@@ -470,7 +532,7 @@ This establishes the theorem for arbitrary integer m, not merely a bounded graph
 
 ## 8. Conclusion and reproducibility
 
-Sections 3–5 exhaust the five remaining four-star core types in Lemma 2.4.8. Sections 6–7 prove the exceptional families. Li's structural theorem therefore exhausts rank four. Lower ranks follow from Brown–Erey's earlier theorem. Every real sigma root is nonpositive because its coefficients are nonnegative and its leading coefficient is positive.
+Sections 2–5 exhaust every graph with a four-vertex cover. Sections 6–7 prove the two unbounded star-extension families. The rank-essential deletion argument in Section 1 exhausts ranks at most four, with only the published small-order census as a remaining bounded base case. Every real sigma root is nonpositive because its coefficients are nonnegative and its leading coefficient is positive.
 
 Run from repository root with Python 3, assertions enabled:
 
@@ -484,5 +546,6 @@ The M1 certificate covers 156 core orbits and 936 polynomial/ordered-cone pairs,
 
 1. J. I. Brown and A. Erey, *On the roots of sigma-polynomials*, [arXiv:1311.6426](https://arxiv.org/abs/1311.6426), especially the conclusion.
 2. A. Erey, *An Investigation on Graph Polynomials*, PhD thesis, 2015, [institutional PDF](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/5626cf19-3977-4c80-bd08-e6f704a76088/content), Sections 2.3–2.4, Theorems 2.3.7 and 2.4.1, Definitions 2.4.1–2.4.2, Lemma 2.4.8. Li's classification is cited through Theorem 2.4.1.
-3. New proof components are separately maintained in the six source notes: [partition-formula-and-sparse-star-agent15.md](partition-formula-and-sparse-star-agent15.md); [three-core-interlacing-agent15.md](three-core-interlacing-agent15.md); [p4-endpoint-residue-agent41.md](p4-endpoint-residue-agent41.md); [2k2-endpoint-residue-agent41.md](2k2-endpoint-residue-agent41.md); [m1-real-rooted-agent15.md](m1-real-rooted-agent15.md); [m2-unbounded-agent41.md](m2-unbounded-agent41.md). Those component notes and the three executable certificates are the audit trail; this manuscript assembles the complete argument. Dated source search and independent review remain necessary before classifying this as a verified original solution.
+3. M. Stehlik, *Critical graphs with connected complements*, J. Combin. Theory B 89 (2003), 189–194, [DOI](https://doi.org/10.1016/S0095-8956(03)00069-8), states and strengthens Gallai's theorem. The new structural reduction is documented in [Gallai rank-essential deletion](gallai-rank-essential-reduction-agent41.md); the direct four-cover closure is in [universal-core recurrence](universal-core-closure-agent41.md).
+4. New proof components are separately maintained in the six source notes: [partition-formula-and-sparse-star-agent15.md](partition-formula-and-sparse-star-agent15.md); [three-core-interlacing-agent15.md](three-core-interlacing-agent15.md); [p4-endpoint-residue-agent41.md](p4-endpoint-residue-agent41.md); [2k2-endpoint-residue-agent41.md](2k2-endpoint-residue-agent41.md); [m1-real-rooted-agent15.md](m1-real-rooted-agent15.md); [m2-unbounded-agent41.md](m2-unbounded-agent41.md). Those component notes and the three executable certificates are the audit trail; this manuscript assembles the complete argument. Dated source search and independent review remain necessary before classifying this as a verified original solution.
 
