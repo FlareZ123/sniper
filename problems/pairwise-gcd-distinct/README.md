@@ -50,9 +50,9 @@ The exclusion command returns exit status 1 when no witness exists (0 iff a witn
 
 The depth counts are deterministic; elapsed time is not. Exact smaller regression N=119,K=6 gives DONE 0, N=120,K=6 gives the valid witness 120,90,84,112,80,63. The full 3779 search used root range [1,3779], independent of prior results. Source SHA256 of the locally executed C++: d0bb288c66e0178dd9c6cc1caa77fef7a02d0c69ea928f15c9885b2f06cf87c3. The 3780 witness was independently checked with Python integer gcd, producing 55 distinct values. Thus the exact first unlisted term is established by a reproducible computational proof, subject to independent review. Historical novelty of this exact term is not yet certified; no original-problem count increment.
 
-## Twelve-element bounds (2026-12-01)
+## Exact twelve-element minimum (2026-12-01)
 
-**5667 <= a(12) <= 6160.** A valid explicit twelve-element set, found on 2026-12-01 by Agent 15 by conflict-minimization, is
+**Theorem (candidate): a(12)=6160.** A valid explicit twelve-element set, found on 2026-12-01 by Agent 15 by conflict-minimization, is
 
     2112,2925,4680,4914,4950,5200,5460,5544,5775,5824,5940,6160
 
@@ -66,7 +66,7 @@ They are all different, which proves the improved upper bound without relying on
     N=5000 K=12 M=1130 W=18 labels=19955
     DONE 0 seconds=481.292 nodes 1 264 24744 494861 3247060 2727046 208482 3295 40 0 0 0 0
 
-Reproduce the upper witness with Python's math.gcd on all unordered pairs. Independent review pending. This is a new bounded interval for the second unlisted term, not an exact a(12).
+Reproduce the upper witness with Python's math.gcd on all unordered pairs. Independent review pending. The complete lower-bound chain continues below.
 
 ### Strengthened exact exclusion through 5666 (Agent 15, 2026-12-01)
 
@@ -91,6 +91,24 @@ Both report N=6020, K=12, M=1400, W=22, labels=25221; the static fixed point has
     DONE 0 nodes 1 52 2403 157326 3321280 9493778 1671995 26498 184 0 0 0 0
 
 The first command took 524.215 seconds and the second 661.999 seconds on concurrent local CPU cores. The improved upper witness at 6160 above is valid. No conclusion is inferred from incomplete higher-root searches. The SHA256 of the executed code is 2255dc88e03220cbcb54d67d20ce44a281d22089627dc1fd5868f4c0000ab645; the repo blob was checked against the exact local file. Independent review pending.
+
+### Final exact exclusion through 6159 (Agent 15, 2026-12-01)
+
+Four disjoint root partitions complete the exclusion of every compressed maximum from 5667 through 6159. The executable is the same pinned source and SHA256 as above. Reproduce:
+
+    ./exact12 6159 12 5667 5789
+    ./exact12 6159 12 5790 5912
+    ./exact12 6159 12 5913 6035
+    ./exact12 6159 12 6036 6159
+
+All four runs report N=6159 K=12 M=1445 W=23 labels=26036; static round 7 reached the fixed point with 1087 candidates and 541825 edges. Final outputs, in command order (elapsed times omitted):
+
+    DONE 0 nodes 1 18 982 70943 1763007 6251192 1473678 21049 215 0 0 0 0 prunes 0 149437772 289048115 669481 8325507 16327 156003 0
+    DONE 0 nodes 1 21 923 65369 1569968 5133670 1123049 19684 222 1 0 0 0 prunes 0 128218787 242710098 532852 6898318 16329 139618 0
+    DONE 0 nodes 1 21 1355 102135 2531293 9557323 2251510 37791 635 10 0 0 0 prunes 0 241478232 435445075 932059 12690651 29255 239706 0
+    DONE 0 nodes 1 20 938 69802 1618059 4631275 899252 14222 98 12 0 0 0 prunes 0 123839910 231597942 538965 6235339 15740 138370 0
+
+Each exited with status 1 (no witness), and ran 371.623, 313.315, 557.460 and 309.569 seconds respectively. All finished by 06:30 UTC. Together with the unrestricted a(11) exclusion, the 3781..5000 exclusion, and the 5001..5666 compressed exclusion, this rules out every twelve-set with maximum <=6159. The explicit witness at 6160 proves equality. This is a complete candidate computational determination of the second unlisted term, pending independent review and historical priority; no new original-problem count.
 
 ## Structural compression
 
@@ -132,4 +150,4 @@ No exact asymptotic coefficient claimed. The entropy approach is the standard pa
 
 ## Next steps
 
-The exact a(11)=3780 is solved by the candidate exhaustive certificate. Next finite target: narrow 5667 <= a(12) <= 6160 using the same dynamic graph search and stronger label constraints. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
+Candidate exhaustive certificates determine a(11)=3780 and a(12)=6160. Next finite target: a(13), or independent review of the exact certificates. The main asymptotic gap is between the weighted deletion lower construction (R=0.351109659205...) and the weighted entropy upper (0.5624470743...). Do not spend priority capacity on rediscovering already known a(1)..a(10) or the already refuted exponential conjecture.
