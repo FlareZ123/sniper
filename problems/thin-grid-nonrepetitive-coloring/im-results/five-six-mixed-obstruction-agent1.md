@@ -62,3 +62,5 @@ g++ -std=c++17 -O3 sims/mixed-five-seven-agent1.cpp -o /tmp/mixed-five-seven
 /tmp/mixed-five-seven 7     # also seven-mixed classification and three interior exclusions
 ```
 Compile without NDEBUG. Both complete replay commands passed locally, including the seven-mixed classification and all three central-window tests (2026-12-01 20:21 UTC). The proof uses the earlier four-mixed global obstruction as a lemma. The code includes no probabilistic or bounded-path assumption. Independent review and external priority pending; no verified-original count increment. Further research should attack the remaining switched grammar or a more general synchronized construction; see the recurrent overlap theorem for the stronger current restriction.
+
+**Sharpness update:** the [explicit 757-column switched witness](switched-witness-agent1.md) uses exactly seven mixed pairs, so the bound M(N)>=7 for N>=750 is attained for every 750<=N<=757.
