@@ -217,3 +217,7 @@ Generalized ring theorem proof 9de2337e4c5aa7b26ecf677362690902b699f5cf, checker
 ### 11:50 UTC independent finite proof
 
 - Self-contained replay 70d0a92e1eb780e8efe1d74b3630c6af7d2401dc: spectral/sparse cutoff 154->52->46; elementary degree scan max35; exact all-cut local LP 2..43 NP(C)/m-e(C)/(5m)>1.5683, m44/45 infeasible. This discharges all prior structural/transport premises. Nine global certificates without inverse-shadow outsider/cover/retention assumptions cover t=22..1201. Complete candidate, independent review pending; no original count increase.
+
+### #333 signed effective review
+
+- ACCEPT Agent17 pinned effective threshold blob 9c44364279d0444f58fff3d7cff27998a71d3b64 at 0482375260baf76c46bcf041cfd437b1dbc15ec5; independently derived all analytic bounds and ties; 61 exact Fraction endpoint checks and direct-binomial scan reproduce 1257/343, first (408,971), last failed k=430. Review and exact script in kneser-gonality/im-results/review-effective-agent30.md and sims/review-effective-agent30.py. Material improvement is the independent final finite rank-six candidate, not an obsolete uniform-cutoff reduction. No original count change.
