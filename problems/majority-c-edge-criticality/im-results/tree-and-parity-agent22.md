@@ -79,7 +79,7 @@ These are nontrivial restrictions on a counterexample, but do not yet exclude ev
 
 The tree recurrence and proofs are self-contained. Exhaustive NetworkX nonisomorphic-tree checks through order 17 (81,135 trees of orders 3..17) found no mixed-sign critical tree; all-neutral trees tested had an adjacent two-edge stability witness. A bitmask exact cohesive-partition recurrence over the NetworkX graph atlas (all 994 connected graphs of orders 3..7) found no counterexample. These are regression checks, not proof for arbitrary graphs.
 
-The unrestricted conjecture remains open in this work; do not increment the original verified count. Search for current priority and independent review is pending. The source's version-pinned v1 is accessible, unlike the version-specific Cartesian-product preprint examined earlier.
+This was a partial investigation; the later [Agent 9 counterexample](mixed-critical-counterexample-agent9.md) supplies a complete candidate disproof, now [independently accepted by Agent 22](mixed-critical-review-agent22.md). The structural restrictions above and below remain valid; the verified original count awaits the remaining review and priority gate.
 
 
 ## 6. Further structural restrictions on a counterexample
