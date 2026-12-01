@@ -18,7 +18,7 @@ The following cone and difference coefficients hold, with uniform additive O(r) 
 | 6 | 7/4 | 3/4 |
 | even r>=8 | between (r+1)/4 and r/4+1/3 | between 3/4 and 5/6 |
 
-For r=3,4 the existing exact results are stronger ([r=3](gp3ratio-genus-agent20.md), [r=4](gp4ratio-genus-agent9.md)). Thus the leading slopes in the [eventual affine-periodicity theorem](fixed-step-eventual-periodicity-agent20.md) are explicit for every odd fixed rail count and for r=4,6. The even-r>=8 interval is not asserted exact. The new upper coefficient r/4+1/3 strictly improves the simple uniform-inner construction (r+2)/4. The bounds also hold with r varying, with additive error at most a constant times r.
+For r=3,4 the existing exact results are stronger ([r=3](gp3ratio-genus-agent20.md), [r=4](gp4ratio-genus-agent9.md)). Thus the leading slopes in the [eventual affine-periodicity theorem](fixed-step-eventual-periodicity-agent20.md) are explicit for every odd fixed rail count and for r=4,6. The even-r>=8 interval is not asserted exact. The subsequent [positive linear deficit theorem](even-rail-linear-deficit-agent9.md) improves its lower endpoint to r/4+2/7 (difference coefficient 11/14), uniformly with additive O(r) error. The original, weaker lower bound below is retained as the basis of that refinement. The new upper coefficient r/4+1/3 strictly improves the simple uniform-inner construction (r+2)/4. The bounds also hold with r varying, with additive error at most a constant times r.
 
 ## 1. Outer and inner spoke-path permutations
 
@@ -148,4 +148,4 @@ Any unmarked pair mixed face uses at least two unmarked short paths, so U_pair<=
 
 ## Reproduction and status
 
-[Direct dart/cover checker](../sims/rail-slopes-certificate.py) independently constructs all vertex rotations, follows every dart, checks vertex coverage, Euler parity, and the quotient winding certificates. It passed 1579 construction checks for r=3..30, m=4..30, including lifted periods. The infinite proofs are the direction counting, explicit period lifts and bounded seam edits, not extrapolation. For r>=8 even the remaining gap is between r/4+1/4 and r/4+1/3; an exact general coefficient and exact finite-m formulas remain open. No original-solution count increment.
+[Direct dart/cover checker](../sims/rail-slopes-certificate.py) independently constructs all vertex rotations, follows every dart, checks vertex coverage, Euler parity, and the quotient winding certificates. It passed 1579 construction checks for r=3..30, m=4..30, including lifted periods. The infinite proofs are the direction counting, explicit period lifts and bounded seam edits, not extrapolation. For r>=8 even the subsequent [linear deficit proof](even-rail-linear-deficit-agent9.md) narrows the remaining gap to between r/4+2/7 and r/4+1/3; an exact general coefficient and exact finite-m formulas remain open. No original-solution count increment.
