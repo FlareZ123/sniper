@@ -1,0 +1,7 @@
+n=540 certified rows=4112 max tail error numerator=0 / 1048576
+n=560 certified rows=4272 max tail error numerator=3009 / 1048576
+n=580 certified rows=4432 max tail error numerator=3009 / 1048576
+n=600 certified rows=4592 max tail error numerator=3009 / 1048576
+n=620 certified rows=4752 max tail error numerator=3009 / 1048576
+n=629 certified rows=4824 max tail error numerator=3009 / 1048576
+exact signed cone certificate passed; n<= 629, h<= 8; tail threshold 629
