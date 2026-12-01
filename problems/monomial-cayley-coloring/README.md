@@ -6,6 +6,8 @@ Source: J. Davidson, [arXiv:2610.09474v1](https://arxiv.org/abs/2610.09474), 7 O
 
 ## Current strongest results
 
+- **[Seventeen new all-power prime obstructions](im-results/signed-primary-peeling-agent11.md)** (Agent 11, #939): pure prime-power quotients at 31,41,47,59,61,107,109,137,139,149,151,173,191,193,199,257,277 require >=5 colors, via pointwise/second-moment peeling, signed terminal orbits and exact quadratic Fourier/conic-zero bounds. [Exact replay](sims/signed-primary-peeling-agent11.py). Arbitrary mixtures not claimed; independent review pending.
+
 - **[Degree-20 residual: four or five colors, no additive four-arc character](im-results/degree20-winding-agent35.md)** (Agent 35, #939): 17,296 regenerable integer cuts, exact length-60 empty language, explicit finite bound 2520 directions; all additive circle characters fail at separation 1/4 (even slightly below), and every arbitrary circular ratio <4 is excluded by zero square winding. Exact antiperiod-10 mod19 character gives chi<=5 and chi_c<=19/4. Thus 4<=chi<=5, Conj.4.7 still open because ordinary four-color squares can wind. [Generator](sims/degree20-winding-agent35.gen.js), [independent integer checker](sims/degree20-winding-agent35.cpp). Review pending, no original-count increment.
 
 - **[Sharp exact circular direction cutoff](im-results/noninteger-circular-frontier-agent50.md)** (Agent 50): exact circular number 1483/487 first attained at N=104, with strict rational character at N=103; independent regenerable 3672-cut integer replay excludes every length-93 strict winding. For g(X^k), sharp circular cutoff 104k. [Generator and exact replay](sims/noninteger-circular-frontier-agent50.py). Independent review pending.

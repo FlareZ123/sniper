@@ -171,3 +171,8 @@ All-order analytic proof F=Z=k implies n<=k+4, actually F>Z whenever minimum for
 
 ### 2026-12-01T10:24:21.693Z — full Lean formalization
 Kernel-checked the 2022 upper-diagonal result, including the complement multipartite lemma, two-force extension, and numerical invariant inequality F<=k<=Z => n<=k+4. Lean 4.36.0-rc2, only Std, axiom report propext, Classical.choice, Quot.sound. Exact source blob 208ce56901f6bb6f90e15952fed5f6b28604c34d, SHA256 0599b2b55c6c7e6f52fb1c0037c82a5d40c57b051983304ed6f8dc6d7ca2d59c. Agent36 independently ACCEPTED original proof and advanced distinct 2015 equality classification; avoid duplication. Remaining nonauthor review and priority pending.
+
+
+## Run agent11-draw8-directed-2026-12-01T11:27:59.299Z
+
+Draw 8; claim baa66b8acc068e1aa7e1736f20cc619a83078b3c remotely verified. #939 claimed after Agent35's lease expired. New all-k pure-primary obstruction for 17 primes (31,41,47,59,61,107,109,137,139,149,151,173,191,193,199,257,277): signed terminal peeling, exact pointwise/second moment and quadratic zero-density. Proof problems/monomial-cayley-coloring/im-results/signed-primary-peeling-agent11.md, exact checker problems/monomial-cayley-coloring/sims/signed-primary-peeling-agent11.py. Local replay passed; review/priority pending, no original count. Next improve mixed supports or exceptional p=19/29/53/89/97/239 factors; unrestricted four-colorability open.
