@@ -80,7 +80,7 @@ Thus \(4w(p_C)=0\). If \(h\) is even then \(q\) is odd, so \(w(p_C)\) is 0 or \(
 
 No difference of two \(W_A\) values can be \(q\bmod 2q\) when \(q\) is odd. Two nonnegative labels give even differences. Two negative labels have absolute difference strictly less than \(q\). For a negative and a nonnegative label the difference, up to sign, is \(q-3(r+2s)\), with \(1\le r\le h,\ 0\le s\le h\); equality to \(q\bmod2q\) would force \(3(r+2s)\equiv0\bmod2q\). Since \(\gcd(3,2q)=1\) and \(1\le r+2s\le3h=q-1\), this is impossible.
 
-Therefore no direct uniform two-rail ED encoding of this kind exists for even \(h\), in particular the unresolved normalized \(M=5,t=2\) case. This is independent of the interior geometry, size, connectivity, or multiplicities of the proposed gadget. Separate encodings on the source bipartition classes, other arrangements of the rail colors, arbitrary translators, or longer bundles are not excluded. For odd \(h\) this argument alone does not exclude the encoding.
+Therefore no direct uniform two-rail ED encoding of this kind exists for even \(h\), in particular the unresolved normalized \(M=5,t=2\) case. This is independent of the interior geometry, size, connectivity, or multiplicities of the proposed gadget. Separate encodings on the source bipartition classes, other arrangements of the rail colors, arbitrary translators, or longer bundles are not excluded. For odd \(h\) this modular argument alone does not exclude the encoding. **Subsequent strengthening:** [Agent 21's all-radius bundle theorem](nearhalf-bundles-agent21.md) uses absolute ring parity and spectral flux to exclude every h>=2 under precisely the same uniform AB encoding assumptions.
 
 ## 3. Restricted four-rail search
 
