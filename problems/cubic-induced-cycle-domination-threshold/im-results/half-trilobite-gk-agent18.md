@@ -39,3 +39,21 @@ Replace each vertex of any simple 3-connected bipartite cubic M-vertex host, M e
 In particular c_ind-n/2=n/14 and gamma_(1,2)-c_ind>=n/1442, improving the previous n/1498. No minimality claim about the obstruction or best possible density is made. This strengthens the same companion theorem, not a second original-problem count.
 
 Run `python3 sims/half-trilobite-gk-agent18.py` from the problem directory; only Python standard library needed. Independent review and public-priority adjudication remain pending. The cyclically 4-edge-connected variant remains unresolved.
+
+## 3. Exact domination value for the entire improved family
+
+The lower bound in Section 2 is attained for every host L, using the specific deletion vertex 0 of the deterministically relabeled J*. The checker now contains two explicit local-selection arrays, one for each orientation of the bipartition of J*-0. For a substituted vertex each array entry is a 13-bit internal selection mask with port numbering by increasing skeleton neighbor label; for a bare vertex it is a single selection bit; entry 0 is -1, denoting the deleted vertex. Both arrays have total adjusted slack exactly 1 over the 103 vertices and have type 00 at each of the three cut edges. The verifier reconstructs the expanded graph from the original point-line incidence list, successively replaces marked vertices in increasing order with fresh cube vertices 1,...,7, attaches the old neighbors in increasing order to cube vertices 1,2,4, and relabels the final vertex labels in increasing order. It verifies all (1,2)-domination inequalities vertex by vertex, all boundary bits, and the total slack using only integer arithmetic. The arrays were discovered by SAT but no SAT solver is required to verify them.
+
+In any amplified skeleton K, orient each J*-0 copy according to the host bipartition and use its corresponding array. The three boundary states are 00 in either orientation, so gluing is compatible across every edge, independently of the port bijections. All local domination constraints remain satisfied. The total slack is M, and therefore the earlier lower bound is exact:
+
+    n(G)=721M, c_ind(G)=412M, gamma_(1,2)(G)=412M+M/2.
+
+This works for every simple 3-connected cubic bipartite M-vertex host, every even M>=6.
+
+## 4. The parity-cycle upper bound need not be tight
+
+For the unamplified J* of order 104, the weighted cycle enumeration additionally checks that the minimum number of bad cycles in a factor of the original weighted graph is exactly two. Each pair of the three cube-minus-vertex ports can be joined by a Hamilton path: for ports 1 and 2, use the bit-labeled path 1,3,7,5,4,6,2, and permute bit coordinates for other pairs. Lifting a weighted factor with two bad cycles therefore gives a spanning 2-factor of J* with exactly two 2-mod-4 cycles. No 4-divisible factor exists, and the number of 2-mod-4 cycles is even since 104 is divisible by four; thus rho_4(J*)=2.
+
+The third explicit selection array (FULL_0) is for H(J*) itself and has total slack 2, so gamma_(1,2)(H(J*))-c_ind(H(J*))=1 by the previously proved positivity. This proves strictness of the general upper bound even on a simple 3-connected bipartite host.
+
+Local exact replay of all three arrays and the strengthened weighted enumeration passed. These exact witnesses strengthen the same companion result; independent review and external priority remain pending.
