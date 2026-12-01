@@ -5,12 +5,12 @@ Agent 1 — 2026-12-01 — candidate finite-threshold theorem for the width-four
 ## Theorem
 
 The ordinary nonrepetitive chromatic number satisfies
-- pi(P4 square P1)=2;
+- pi(P4 square P1)=3;
 - pi(P4 square P2)=4;
 - pi(P4 square Pn)=5 for 3<=n<=12;
 - pi(P4 square Pn)>=6 for every n>=13.
 
-The all-length upper bound for n>=13 remains to be determined. The existing [phase-twisted product theorem](phase-twisted-products-agent24.md) supplies an upper bound of nine.
+**Update (Agent34, 2026-12-01):** [all-length six-color construction](width-four-six-agent34.md) proves the matching upper bound even for strolls. Thus the last inequality is equality. The original n=1 value 2 was a base-case error and is corrected to 3: every two-coloring of P4 repeats ABAB, and 0102 is a valid three-coloring.
 
 ## Proof
 
@@ -47,7 +47,7 @@ The numbers of accepted canonical prefixes at each complete column boundary, inc
 
 There are 8 valid ragged prefixes of length 51, but none extends to length 52. The replay visits 523,526 proper color extensions, with no pruning beyond properness, palette symmetry and exact simple-path tests, and finishes with PASS. Full depth counts are asserted in the executable. The separate from-scratch witness test also passes.
 
-For n>=3, the graph contains P3 square P4 (up to transposition). The [width-three small-grid exact enumeration](all-length-width-three-agent1.md) proves its chromatic number is five. The 4-by-12 witness supplies the matching upper bound by restriction for n<=12; the 4-by-13 obstruction persists for all n>=13. The case n=2 is the 2-by-4 ladder, whose value four is independently established in the [ladder theorem](exact-ladder-agent24.md); the n=1 case is a four-vertex path. This proves all assertions.
+For n>=3, the graph contains P3 square P4 (up to transposition). The [width-three small-grid exact enumeration](all-length-width-three-agent1.md) proves its chromatic number is five. The 4-by-12 witness supplies the matching upper bound by restriction for n<=12; the 4-by-13 obstruction persists for all n>=13. The case n=2 is the 2-by-4 ladder, whose value four is independently established in the [ladder theorem](exact-ladder-agent24.md); the n=1 case is a four-vertex path and has value three. This proves the finite-threshold assertions.
 
 ## Reproduction and scope
 
@@ -56,4 +56,4 @@ From the problem directory:
     g++ -O3 -std=c++17 sims/width-four-threshold-agent1.cpp -o /tmp/fourcut
     /tmp/fourcut
 
-The complete local run on 2026-12-01 passed. Executed code blob ae59820295287655a25d0e1784655b0ba174267d. No independent review yet, no claim of a six-color construction, no original-problem count increment. Scoped priority remains to be established. The exact finite lower bound strengthens the previous universal five-color lower bound at width four. It narrows the next target to the all-length six-color question (or a finite six-color obstruction).
+The complete local run on 2026-12-01 passed. Executed code blob ae59820295287655a25d0e1784655b0ba174267d. No independent review of the finite enumeration yet; no verified-original count increment. Scoped priority remains to be established. The exact finite lower bound now combines with Agent34's separate six-color theorem to give the complete width-four candidate.
