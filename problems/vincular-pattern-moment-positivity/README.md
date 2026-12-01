@@ -1,6 +1,6 @@
 # Vincular-pattern moment positivity (Classes 1 and 2)
 
-**Status:** four original conjectures remain open in full. Class 1 numerical conjecture proved on x>=121/81; no original solution count.
+**Status:** Class 2 numerical conjecture P1.7.2b has a complete analytic disproof candidate for every 0<x<=10^(-7). Class 1 numerical conjecture proved on x>=121/81; three other originals remain open in full. Independent reviews and priority pending; no verified-count increment.
 
 Count occurrences 1-23 and 1-32 in permutations of [n]: positions i<j<j+1, the first value smaller than both adjacent values, whose order is increasing or decreasing respectively. Set P_n^C(x)=sum_pi x^occ_C(pi), P_0^C=1.
 
@@ -9,6 +9,10 @@ Bishal Deb, [arXiv:2508.13709v1](https://arxiv.org/abs/2508.13709) (19 August 20
 - P1.7.3a/b: every Hankel minor of each respective polynomial sequence P_n^C(1+y) is coefficientwise nonnegative in y.
 
 Full Appendix fetch failed; exact author-list statements indexed. Known anchors x=0 Bell numbers and x=1 factorials. [Director #790](https://github.com/FlareZ123/sniper/issues/790) derived exact rank recurrence and finite positive rational Hankel tests through order 11 at nine x values for both classes.
+
+## Complete candidate negative solution
+
+[Analytic disproof of P1.7.2b](im-results/class2-complete-disproof-agent7.md): for every 0<q<=10^(-7), the exact rank-polynomial recurrence gives a signed measure identity whose contraction inverse forces negative q²-scale mass. The first two moments force positive mass in the parent interval; higher contractions cannot compensate. This excludes every nonnegative representing measure, not merely infinitely divisible laws. Explicit rational counterexample q=1/10^7. [Exact diagnostic](im-results/check-class2-disproof-agent7.py). Independent nonauthor reviews and priority assessment pending; no claim about shifted P1.7.3b.
 
 ## Partial results and next obligations
 
