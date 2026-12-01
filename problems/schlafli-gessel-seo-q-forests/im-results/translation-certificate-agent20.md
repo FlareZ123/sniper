@@ -1,6 +1,6 @@
-# A=0 q-SGS: exact finite-to-infinite translation certificates through the sixth B-band
+# A=0 q-SGS: exact finite-to-infinite translation certificates through the seventh B-band
 
-Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^6 (see Section 6), every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
+Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^7 (see Sections 6--7), every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -113,3 +113,31 @@ Replay:
     ./shiftcert_fast 6 3
 
 Thus every B<=6 coefficient of every K,L minor is nonnegative in r, and the divided q-Pascal lift establishes every A=0 divided-minor gap-Newton coefficient through B^6 with both gap lists arbitrary, all orders and r-degrees. The remaining unrestricted B>=7 problem and original mixed conjecture stay open. The finite translation certificate is a proof at unbounded indices, not a bounded-index scan. Independent review and external priority remain pending.
+
+
+## 7. Seventh-degree theorem: forced cut factors and irreducible active templates
+
+This gives the complete B<=7 band for arbitrary order and gap lists. The new normalization also proves positivity of the quotient after removing every forced downward cut factor for all active minors with delta<=4.
+
+Write U_h=W_(h+1)/W_h=q^h(q^(h+1)-1)(1+B(q^h-1)), a polynomial nonnegative in r,B. In any determinant permutation the counts of forward and backward crossings of cut h differ by f(h). Every lower entry K_ij with i>j contains the product of U_h over j<=h<i. This remains true for active matrices (only aligned diagonal constants were subtracted). Consequently each determinant term is divisible by
+
+    D(I,J) = product_h U_h^max(-f(h),0).
+
+The quotient S(I,J) is a polynomial; the proof is termwise, not an inference from rational positivity. Symmetry gives det A[I,J]/det A[J,I]=prod W_i/prod W_j as a polynomial identity after cross multiplication, and the same W ratio is D(I,J)/D(J,I) since log cut exponent equals -f. Therefore S(I,J)=S(J,I). It suffices to enumerate lexicographically I<=J. Multiplication by D recovers either orientation with nonnegative factors.
+
+For a permutation with total displacement delta+2c, its product of upper entries (replace each lower entry by its transpose) has exponential support d+2p<=2(k-a)-delta-2c at B-degree k-a by Section 3, with p<=k-a-delta-2c. After forced factors have been canceled, exactly c surplus backward cut factors U_h remain: the sum of backward crossings is (delta+2c-T)/2 and the forced count is (delta-T)/2. Their B^a coefficient is a polynomial of degree at most 2c+a in q^n, with no ordinary n dependence. Hence for the normalized active determinant [B^k]S(n),
+
+    d+2p<=2k-delta, p<=k-delta, d>=0.
+
+The annihilator roots are q^d, d=0,...,2k-delta, multiplicities 1+min(k-delta,floor((2k-delta-d)/2)). The recurrence propagation is unchanged.
+
+**Exact additional gap splitting.** The valuation of a permutation product is bounded below by the sum of its entry valuations, using 0 for core diagonals and max(1,|i-j|) elsewhere. Enumerate all permutations with that lower bound <=b by a depth-first assignment, pruning only when the current cost plus the sum of minimum costs of remaining rows exceeds b. If none exist, the template vanishes through B^b. For every balanced cut, mark whether at least one such permutation crosses it. If some balanced cut is never crossed, the determinant factors into its two smaller active blocks modulo B^(b+1): no omitted crossing can contribute in the band, and the block permutation signs multiply. Both blocks have unchanged core status, total displacements adding to delta, and remain within the template generator's bounds (their order minus core count decreases, loosening balanced-gap limits). Their forced cut factors also multiply, so their normalized determinants factor modulo B^(b+1). Apply induction on active order, allowing transpose equivalence for each block. This justifies discarding all split/zero templates before doing any polynomial arithmetic. The enumeration remains exhaustive; absence of a possible crossing is a valuation proof, not sampling.
+
+**Exact arithmetic.** Use the signed-q packing majorant of Section 6. In each term the canceled U_h factors were replaced by positive majorant factors (their constant-in-B majorant is >=1). Removing them cannot increase the term's coefficient norm majorant at any B-degree. Thus the same factorial convolution bound covers S; exact division at the packed base first removes the q monomial and products of q^(h+1)-1 by GMP divisibility checks, then divides the factors 1+B(q^h-1) by triangular series recursion through B^b. This computes the polynomial S, not an approximate quotient. After balanced decoding, a new exact Taylor-peeling test uses P(q)=P(1)+(q-1)Q(q) where the coefficients of Q are the suffix sums of P's coefficients from degree 1 onward. Require P(1)>=0 and repeat until the remaining polynomial has all nonnegative q coefficients (or is constant). This proves r positivity; termination occurs by degree reduction. An initial q-monomial can be stripped as a sufficient test, with a fallback to the full polynomial if the stripped test fails. The earlier exact packed Taylor shift and Taylor peeling establish the same coefficientwise property.
+
+For b=7,D=4 the generator has 20074 transpose-normalized templates, displacement counts 39,159,866,3852,15158. Exact permutation support gives 347534 coefficient-product terms before pruning. Of the templates, 2693 vanish by valuation, 16209 split, and only 1172 require sign certificates (counts by delta 39,89,238,392,414). All irreducible templates pass: max finite index 78, signed-q packing width 256 (bound bit length 231), 65632 direct and 122742 transformed polynomial signs. The deterministic irreducible half-open ranges completed were 0:25,25:50,50:75,75:100,100:125,125:150,150:200,200:225,225:291,291:300,300:325,325:395,395:481,481:534,534:660,660:688,688:737,737:823,823:929,929:1035,1035:1137,1137:1172. Two calls timed out after finishing 224 and 324; subsequent runs resumed at 225 and 325. Early ranges used the exact packed Taylor-shift test, later ones Taylor peeling, with the same determinant and recurrence formulas. The replay below uses the simpler latter test throughout and a shared read-only GMP table with four worker threads.
+
+    g++ -O3 -std=c++17 -pthread shift-certificate-cut-agent20.cpp -lgmpxx -lgmp -o shiftcert_cut
+    ./shiftcert_cut 7 4
+
+Optional third/fourth arguments are half-open irreducible template start/end, fifth is thread count, sixth is a cooperative time budget in seconds after table construction; the completed range is printed and every assigned template is finished before exit. The [cut-normalized checker](../sims/shift-certificate-cut-agent20.cpp) is deterministic in template enumeration. The test verifies every r coefficient exactly, and the recurrence proves every nonnegative translation. Together with the three leading displacement bands for delta>=5, this proves all central K,L minors through B^7, hence full A=0 divided-minor gap-Newton positivity through B^7 at arbitrary orders, both shifts/gap lists and every r-degree. B>=8 and the unrestricted original mixed conjecture remain open; independent review and external priority pending.
