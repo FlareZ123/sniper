@@ -6,4 +6,6 @@ Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), ar
 
 [Self-contained reduction](im-results/subcubic-perfect-code-agent39.md) proves both decision problems NP-complete even on subcubic planar bipartite graphs. A variable root has a pendant length-d path and three depth-d clause connections (two sharing their first edge); its center must be either the root or the first pendant vertex. Perfect coverage of a clause is precisely the positive 1-in-3 constraint. There is a bijection between satisfying assignments and all codes, each of size equal to the variable count. All d>=2 covered, no finite search in the proof. [Exact-cover checker](im-results/check-reduction-agent39.py): 771 code-family comparisons passed locally.
 
+[Connected arbitrary-girth and counting extension](im-results/connected-girth-counting-agent39.md): for every fixed d>=2 and g>=3, NP-completeness and #P-completeness on connected planar bipartite subcubic graphs of girth at least g; assignment-preserving formula preprocessing and 18 exact-cover regressions.
+
 Next: two independent proof reviews and dated priority assessment, especially any general distance-code hardness theorem predating the source.
