@@ -148,5 +148,34 @@ def check_total_hull():
     assert 4**4>3**5
     print('piecewise-linear entropy hull: exact integer comparisons passed')
 
+
+def stability_tests():
+    rigid=tight=conn=0
+    for H in nx.graph_atlas_g():
+        n=len(H);q=H.number_of_edges()
+        bs=bettis(H)
+        comps=[H.subgraph(c) for c in nx.connected_components(H)]
+        def clique(C):
+            return C.number_of_edges()==comb(len(C),2)
+        def star(C):
+            return len(C)>=2 and C.number_of_edges()==len(C)-1 and max(dict(C.degree()).values())==len(C)-1
+        for k,b in enumerate(bs):
+            if k==0 or not b:
+                continue
+            if joint(k,n,q-1)<b:
+                assert len(comps)==k and all(clique(C) for C in comps),(H,k,b)
+                rigid+=1
+            s=q-n+k
+            if s>=0 and n>=2*s+2*k:
+                v=dense_formula(k,s)
+                if b==v and (s==0 or dense_formula(k,s-1)<v):
+                    assert len(comps)==k and all(clique(C) or star(C) for C in comps),(H,k,b)
+                    tight+=1
+                if k>=2 and len(comps)==1:
+                    assert s>=k-1
+                    assert b<=dense_formula(k,s-k//2),(H,k,b)
+                    conn+=1
+    print(f'atlas: {rigid} rank-minimal rigidity, {tight} tight-layer rigidity, {conn} nonzero connected-window cases')
+
 if __name__=='__main__':
-    atlas_tests();verify_joint_formula();witness_tests();check_total_hull()
+    atlas_tests();verify_joint_formula();witness_tests();check_total_hull();stability_tests()
