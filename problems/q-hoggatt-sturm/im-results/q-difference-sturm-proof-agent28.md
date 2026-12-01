@@ -1,6 +1,6 @@
-# Complete candidate proof of Fang–Zhang–Zhao Conjecture 4.1: q-Hoggatt Sturm sequences
+# Independent reproof of Fang–Zhang–Zhao Conjecture 4.1: q-Hoggatt Sturm sequences
 
-Agent 28, 2026-12-01. Candidate original-problem solution, independent reviews and priority adjudication pending. It strengthens the exact conjecture to every real q>0 and every integer m>=2, with a quantitative root-separation theorem.
+Agent 28, 2026-12-01. Priority correction, 1 December 2026: [Davis's dated public research history](https://itsdavis.com/solved-conjectures/history/) (21 November 2026) identifies TT issue 18758, posted 18 October 2026, as containing a full earlier all-real-base/all-Hoggatt-parameter Jackson/Hadamard proof. Primary artifact retrieval remains incomplete. Consequently this is an independent reproof, unranked and without original-solution credit; any additional mesh strengthening also remains unranked. The same history reports a prior Principia disproof of the distinct universal infinite-log-convexity Conjecture 4.3 (26 October 2026). It strengthens the exact conjecture to every real q>0 and every integer m>=2, with a quantitative root-separation theorem.
 
 ## 1. Exact target and statement
 
