@@ -1,0 +1,159 @@
+# Fourth Newton-support layer for all Hankel orders at least 13
+
+Agent 33, 2026-12-01, Director task #1246. Partial theorem towards Sokal, Monatshefte Math. 200 (2023), §6.3, Conjecture 6.5(b), DOI 10.1007/s00605-022-01687-0. This extends the [third-support theorem of Agent 41](third-newton-support-agent41.md) (starting blob 88a713ab587dbde9a1ca8f6abc2c9298b2781b2d) and the [gamma Newton theorem of Agent 23](newton-structural-gap-agent23.md). Independent review and external priority pending; no original-problem count increment.
+
+## 1. Statement
+
+Use x=1, a=rA, b=rB, q=1+r, y=0, and
+\[
+ F_0=1,\quad F_n=\prod_{i=1}^{n-1}((1+A-B)(1+r)^i+B(1+r)^n-A).
+\]
+For increasing lists I,J of length m, c=binom(m,2), V=Delta(I)Delta(J), let Q_d=[r^d]det(F_{i+j})/V, and D=2d-2c. Parametrize the lists by nonnegative excess gaps and initial shift, I_a=a-1+sum_(p<a)g_p, J_a=z+a-1+sum_(p<a)h_p. As usual the Newton coefficient at alpha is the coefficient of product binom(w_p,alpha_p).
+
+**Theorem.** For every m>=13 and d>=c, every Newton coefficient of Q_d with |alpha|>=D-3 is a nonnegative rational polynomial in A,B. There is no upper bound on d or the gaps. The known top-three theorem covers smaller orders at |alpha|>=D-2; this proof does not settle their fourth level. In particular it does not prove all of Conjecture 6.5(b).
+
+The main improvement is an LDL separation into two independent one-sided alternants, followed by a weighted, support-preserving counting argument for the finitely many signed local moves. No positivity of inverse formal power series is assumed.
+
+## 2. Logarithm and triangular kernel
+
+Write C=1+A+B, E=1+A+3B+AB, and put
+\[
+\begin{aligned}
+ Q&=4A^2B+3A^2+4AB^2+12AB+5A+9B^2+5B+2,\\
+ H&=3A^2B+2A^2+3AB^2+11AB+4A+8B^2+6B+2,\\
+ P&=18A^3B+12A^3+30A^2B^2+68A^2B+29A^2+
+ 18AB^3+76AB^2+71AB+23A+36B^3+29B^2+25B+6.
+\end{aligned}
+\]
+Let G_n=product_(h=0)^(n-1)(1+Crh), and L(n)=log F_n-log G_n. A term r^j of index degree h has defect 2j-h. The exact truncation through defect 3 is
+\[
+ L(n)=Er^2\binom n3+Br^2\binom n2-Qr^3\binom n4-Hr^3\binom n3+Pr^4\binom n5+\{\text{defect}\ge4\}.
+\]
+Indeed [r^j]log F_n has degree <=j+1 by summing the formal logarithm of its factors, whose r^j coefficients are (1+A-B)binom(i,j)+Bbinom(n,j). The sum extends polynomially to n=0. Subtract the corresponding gamma log coefficients (-1)^(j-1) C^j sum i^j/j. Expansion for j<=4 gives the displayed expression; j>=5 cannot contribute.
+
+Factor F_(i+j)=F_i F_j times a central kernel
+\[
+ \Gamma(i,j)e^{L(i+j)-L(i)-L(j)},\quad
+ \Gamma(i,j)=\sum_{k\ge0}\binom ik\binom jk\gamma_k,\quad
+ \gamma_k=k!C^k r^k/G_k.
+\]
+Let M be its symmetric bi-binomial coefficient matrix. Every M_uv has valuation at least max(u,v), because each crossed binomial from a log coefficient r^j has each side degree <=j. Its diagonal leading term is gamma_k. Formal symmetric elimination gives M=T D T^t, T unit lower triangular, val T_uk>=u-k, with D_k=gamma_k(1+rd_k+O(r^2)). This follows by induction from the usual elimination formulas: every earlier pivot contribution to M_uk has valuation >=u+k-l for l<k. Through defect 3 the only needed subdiagonals are
+\[
+ T_{k+1,k}=r a_k+r^2 f_k+O(r^3),\quad T_{k+2,k}=r^2 b_k+O(r^3),\quad
+ T_{k+3,k}=r^3 c_k+O(r^4).
+\]
+They vanish at k=0, as does d_0. For k>=1 the formulas are
+\[
+\begin{aligned}
+a_k&=k(k+1)E/(2C),\\
+b_k&=\frac{k(k+1)(k+2)}{24C^2}(12C^2E-4CQ+3(k-1)E^2),\\
+c_k&=\frac{k(k+1)(k+2)(k+3)}{48C^3}
+(-8C^3Q+(12k-6)C^2E^2+2C^2P-4(k-1)CEQ+(k-1)(k-2)E^3),\\
+d_k&=\frac{k}{4C^3}(4BC^2+(k-1)(8C^2E-CQ-E^2)),\\
+f_k&=\frac{k(k+1)}{12C^4}\big(12BC^4-6BC^2E+(24k-12)C^4E-6C^3H
+ -12(k-1)C^3Q-15(k-1)C^2E^2+(k-1)C^2P+4(k-1)CEQ+3(k-1)E^3\big).
+\end{aligned}
+\]
+For independent reproduction, multiply crossed binomials by union counting:
+binom(n,p)binom(n,q)=sum_v binom(v,p)binom(p,p+q-v)binom(n,v).
+In the exponential retain products of at most three positive-defect crossed terms. For a crossed coefficient r^j binom(i,p)binom(j',q), its contribution to M_(k+delta,k)/gamma_k from gamma_(k-h) is its coefficient times
+\[
+ r^{j-h} \frac{\binom{k+\delta}{p}\binom{k}{q}\binom{p}{h+\delta}\binom qh}{C^h(k)_h}
+ \frac{G_k}{G_{k-h}},\quad 0\le h\le\min(q,p-\delta).
+\]
+Omit h>k. The polynomial after cancellation vanishes there because p>=h+delta. Keep the constant and, if defect permits, the first correction Cr(hk-h(h+1)/2) in the last ratio. The LDL correction to the normalized diagonal is -a_(k-1)^2/(kC); to the normalized adjacent second term it is -b_(k-1)a_(k-1)/(kC)-a_k d_k. This derives the table, including the gamma inverse correction that cannot be dropped at defect 3.
+
+For a minor T[U,K], U and K increasing lists of length m, the aligned U must dominate K. Put t=sum U-sum K. Every permutation term has valuation >=t. At t<=3 the leading coefficient splits into blocks: cut after rank i whenever u_i<k_(i+1), giving block triangularity. An unchanged aligned index separates on both sides. A nontrivial indecomposable block of length q has t_block>=q, since each nonfinal u_i>=k_(i+1)>k_i and its final index must also increase. Thus the exhaustive possibilities are:
+- t=1: a_k for the single k -> k+1.
+- t=2: b_k for isolated k -> k+2 (k+1 absent), or a_k a_(k+1)-b_k if k+1 is occupied, or two disjoint adjacent blocks.
+- t=3: k -> k+3 with intermediate occupancy pattern 00,10,01,11 gives respectively c00=c_k, c10=a_k b_(k+1)-c_k, c01=b_k a_(k+2)-c_k, c11=a_k a_(k+1)a_(k+2)-a_k b_(k+1)-b_k a_(k+2)+c_k. Otherwise a two-step block and a disjoint adjacent block, or three adjacent blocks. For t=1 only, the next coefficient f_k is also needed.
+
+Use coefficientwise comparison after clearing positive powers of C. Direct expansion (see checker) gives
+\[
+\begin{gathered}
+ Q\preceq4EC,\quad H\preceq3EC,\quad d_k\succeq0,\quad
+ a_ka_{k+1}-b_k\succeq0,\quad c11\succeq0,\\
+ b_k\succeq-\tfrac13(k+2) C a_k,\quad f_k\succeq-2k C a_k,\\
+ c00\succeq-\tfrac{k}{4}(k+2)(k+3) C^2a_k,\\
+ c10\succeq-\tfrac14(k+1)(k+3) C^2 a_{k+1},\qquad
+ c01\succeq-\tfrac14(k+2)(k+3) C^2a_k .
+\end{gathered}
+\]
+These are polynomial certificates, not evaluations of shape parameters: clear the displayed denominators, divide the common positive integer factors and substitute k=1+u. All resulting polynomial coefficients in A,B,u are nonnegative. For b, the particularly useful improvement over bounding Q alone is Q-3EC=AB(A+B)-3AB-A-7B-1 <= EC. For k=0 no nonzero signed block is charged.
+
+## 3. One-sided reduction, label counting and degree
+
+Fix K with s=sum K and l=s-c. Let B_U(I)=det(binom(i_a,u_b))/Delta(I), and let W_U=(product u!)B_U. By the factorial-Schur formula in the prior proofs, W_U counts SSYT of shape (u_m-m+1,...,u_1) with a label chosen for each cell: in tableau row v, the available set for entry e is the variable prefix of size i_e-(e-1), plus v-1 private fixed dummies. Choices are distinct within each tableau row. This is the factorial-Schur tableau formula with factors i_e-(e-1)+v-j at cell (v,j). Gamma edges in factor G_(i_a) are edges from a later vertex to an earlier one, at most one per child; use a-1 private fixed baseline vertices followed by the variable labels in their prefix order. Row-factor fixed vertices and tableau dummies are distinct. A binomial subset uses that row factor's vertices. Variable labels are shared across prefixes and across different factors on this one side.
+
+For a fixed Newton support, count configurations using exactly its specified variable labels and no other variable labels. Deleting unused labels preserves all nested sets, orders and restrictions, so this is precisely the Newton coefficient before scalar weights and factorial denominators. A configuration with N slots (tableau boxes, edge endpoints and marked subset elements) has spare N-|alpha|, counting fixed occurrences and repetitions of variable labels. If spare=0 all slots are globally distinct variable labels; spare=1 permits exactly one fixed occurrence or one duplicate variable occurrence. Gamma edges each contribute weight C. A tableau with positive support alone implies i_a>=u_a on that support: otherwise the aligned Pascal determinant is zero, contradicting its nonnegative tableau count.
+
+Define
+\[
+ X_K(I)=\left(\prod_a F_{i_a}\right)\sum_U B_U(I)\det T[U,K],\quad
+ X_K^0(I)= B_K(I)\prod_a G_{i_a},\quad X'_K=X_K-X_K^0 .
+\]
+For [r^p], a contribution of defect h has degree at most l+2p-h: a leading minor with t increased boxes costs r^t, hence defect t, and each higher coefficient costs another two defects. Row log subsets have the same defect convention. Terms of defect>=4 cannot affect support >=l+2p-3. In particular X' begins at defect 1. We prove that its Newton coefficients at those supports are nonnegative after multiplication by C^4, for m>=13. The proof compares configuration counts at fixed p and alpha, so it remains valid at arbitrary p and gaps, including absent configurations. It does not impose a finite degree bound.
+
+## 4. Row log compensation through defect 3
+
+For the row exponential write S_j=sum_a binom(i_a,j). Besides positive terms, its truncation has -Qr^3 S_4, -Hr^3 S_3, and -EQr^5 S_3S_4. The positive companions are Er^2 S_3 and (E^2/2)r^4 S_3^2. The gamma factors and tableau can be kept as part of the configurations.
+
+For the negative quartic at defect 2 and target spare 0, replace the distinguished 4-subset by a triple, and add an edge from the removed label to one of the triple labels (oriented later to earlier). There are 12 choices, recoverable by the unique edge touching the triple. Its weight is EC against Q<=4EC.
+
+At target spare 1, the same count is >=9 with unique recovery if there is at most one bad label in the quartet (fixed or repeated outside the gamma factor containing the quartet): choose the removed label among the >=3 fresh labels and the partner among the other three. All are legal because no existing child in that row is one of these quartet labels. If the sole duplicate is between the quartet and an edge in the same row, isolate their five distinct variable labels. There are 20 possible old configurations (choose outside label and its quartet neighbor), and 120 new connected configurations with a triple and two edges on these five labels, covering them all and having different children. For each of ten triples the two outside labels either each attach to the triple (9 ways) or are joined with one of them attached to the triple (6 ways). Of 150 choices, the first type has 10 child collisions (three labels with largest as shared triple child), the second 20 (three labels with largest as shared outside child, two assignments); hence 120. All other data are disjoint from this component, so grouping is unique. This gives ratio 6, enough for Q. The previous simple maps have a local component of size four, this map size five.
+
+For -Hr^3 S_3 (defect 3, spare 0), add an edge between two of the three distinguished labels, keeping the triple. There are three choices, unique recovery by the internal edge, of weight EC against H<=3EC. These images have local component size three, disjoint from the quartic images. At total defect 3 the product -EQ S_3S_4 has all slots distinct. Convert the quartet to a triple plus one edge as in the 12-choice map, with the original triple retained. The unique edge overlapping one of the two triples identifies the replaced one; counting ordered triples gives 24 images, canceling the 1/2 weight in the companion. This pays EQ against E^2 C. All other row terms through defect 3 are positive, including P. This proves positivity of the row-only difference for any fixed tableau. With one central adjacent block, the row log is needed only through defect 2, and the 12-choice map pays its quartic using at most one third of the central-adjacent times row-cubic companion.
+
+## 5. Compensation for isolated jump-two
+
+For each signed isolated b_k use the adjacent companion a_k moving k -> k+1 instead. If there is a second disjoint adjacent block or a row cubic, keep it unchanged. The factorial ratio from changing the upper degree k+2 to k+1 is 1/(k+2); the shape bound in §2 thus says the negative cost per negative configuration is at most 1/3 times the positive configuration weight, with one additional gamma edge in the companion. Remove the last box of the increased tableau row, preserving semistandardness. Denote the removed label by L. Let b be the first variable prefix containing L when it is a variable label. For a group with remaining data and L fixed there are at most m-b+1 forgotten entry choices. Define H_b=sum_(a=b)^m(a-1), so H_b/(m-b+1)=(m+b-2)/2 >=(m-1)/2.
+
+For spare 0, L is a unique variable label. Add an edge joining L to any fixed vertex of a row a>=b. It is legal (L is the later, unused child). There are H_b images per group, and unique recovery by its fixed endpoint, since no other fixed slots occur. Thus N_negative <=2 N_companion/(m-1).
+
+At spare 1, partition into four cases:
+1. L is still unique variable: same map, at most two edges with fixed endpoint can be possible recovery choices (positive spare two). Thus ratio N_negative/N_companion<=4/(m-1).
+2. L is a fixed tableau dummy: all remaining slots distinct variable; add any edge between two fixed baseline vertices of any row. There are binom(m,3) choices, unique recovery by the edge with two fixed endpoints, and at most m(m-1) forgotten (entry,dummy) possibilities. Ratio <=6/(m-2).
+3. L repeats another tableau label: after removal all remaining slots distinct. Add edge L to a fixed vertex as before, unique recovery (the only fixed endpoint), ratio <=2/(m-1).
+4. L repeats a gamma-edge endpoint: after removal all remaining slots distinct. Add the same fixed-endpoint edge in any row a>=b, except if L is already the child of the unique existing edge at that row, instead use that edge's other endpoint as child of the new fixed-endpoint edge. That endpoint has no other occurrence, so is an unused child, and the number of fixed choices is unchanged. From the unique fixed-endpoint edge and the unique old edge sharing its variable endpoint, at most two possibilities for L recover the group. Ratio <=4/(m-1).
+The only other possible kind of repeated slot, a row-cubic mark, is absent here: if a row cubic is present the combined negative defect is already 3 and spare zero. Hence the total ratio at spare one is <=16/(m-2), allowing even complete overlap of the images of the four cases. For the isolated adjacent companion without row marks the charged fraction is <=16/[3(m-2)].
+
+When a disjoint adjacent block is retained, the target defect is 3 with spare zero, and each two-disjoint-adjacent companion has at most two negative sources (extend either of its adjacent shifts). The total charged fraction is <=4/[3(m-1)]. When a row cubic is retained, the target also has spare zero, and the charged fraction of its adjacent-plus-cubic companion is <=2/[3(m-1)], in addition to the one-third row quartic charge of §4. In all these cases the budget is less than one for m>=13.
+
+## 6. Jump-three and adjacent second correction
+
+For c00, use adjacent companion at k -> k+1. For c10, K has local degrees k,k+1, the negative list has k+1,k+3, and the companion k,k+2 (adjacent at k+1). For c01, K has k,k+2, the negative list has k+2,k+3, and the companion k+1,k+2 (adjacent at k). Removing two rightmost boxes (one in each affected row in the singly occupied cases) leaves the smaller valid tableau. All negative slots are distinct variables, since these terms have defect 3. The factorial ratios, from negative to companion denominator, are 1/[(k+2)(k+3)], 1/[(k+1)(k+3)], 1/[(k+2)(k+3)], respectively. The shape inequalities therefore bound negative cost per configuration relative to its companion by k/4,1/4,1/4, with two extra gamma edges in the companion.
+
+For the singly occupied cases, connect each removed label L_i to any fixed vertex of any row containing it. These edges have distinct new children. Group by remaining data and ordered removed labels, forgetting only the two entries; if the labels first occur in prefixes b_i, the number of preimages in a group is <=N_1 N_2 with N_i=m-b_i+1. There are H_(b1) H_(b2) images; from the two fixed endpoints at most two assignments of the removed labels to the boxes recover the groups. Consequently N_companion/N_negative >=(m-1)^2/8, and each charged fraction is <=2/(m-1)^2.
+
+For c00 we also use the existing labels in the shorter tableau row, all distinct variables. If the changed degree has aligned rank a, their number R is k-a+2 >= k-m+2. Either added edge can use a fixed endpoint as above or connect its removed label to any of these R tableau labels in the largest row factor. All endpoints are unused by old edges, and if both choose tableau parents, require different parents (so the two new edges have distinct children regardless of orientation). There are at least (H_(b1)+(R-1)_+)(H_(b2)+(R-1)_+) choices. Recovery identifies the two added edges by their fixed or repeated-tableau endpoints; assignment to the two removed positions has at most two possibilities. Thus
+\[
+ \frac{N_{\rm comp}}{N_{\rm neg}}\ge\frac12\left(\frac{m-1}{2}+\frac{(k-m+1)_+}{m}\right)^2
+ \ge \eta_m k,\qquad \eta_m=(m-1)(m-2)/m^2.
+\]
+For k>=m-1 the last inequality is the arithmetic-geometric mean inequality applied to k/m and (m-1)(m-2)/(2m); for k<m-1 it follows from m^2>=8(m-2). The c00 charged fraction is therefore <=1/(4 eta_m). Each adjacent companion can receive at most one c00 source, at most one c01 source (in fact these two are mutually exclusive), and at most one c10 source starting at the previous degree; the overcounted combined bound is 1/(4 eta_m)+4/(m-1)^2.
+
+For f_k keep the same tableau and add one edge joining any two existing tableau-variable or fixed-baseline vertices in a row factor. None were used by gamma edges (all slots distinct variables before adding). At the aligned changed rank the tableau support implies at least k+1 such vertices; across all factors there are binom(m,3) fixed-only edges. Thus there are at least max(binom(k+1,2),binom(m,3)) choices. Unique recovery is by the one edge with both endpoints already in the tableau or fixed base: it accounts for both spare slots. Since f_k >= -2k C a_k, its charged fraction is at most
+\[
+ 2k/\max(\binom{k+1}{2},\binom m3)\le2\sqrt{2/\binom m3}.
+\]
+
+The total budget of an adjacent companion without row marks is bounded by
+\[
+ \frac{16}{3(m-2)}+\frac1{4\eta_m}+\frac4{(m-1)^2}+2\sqrt{2/\binom m3}<1
+ \quad(m\ge13).
+\]
+Every summand decreases with m, and at m=13 the positive rational remainder after the first three summands has square exceeding 8/binom(13,3) by 541/32617728. All charges are coefficientwise shape comparisons with common scalar C powers; each is a fraction of the same positive weighted count. No assumption of disjoint images between different central negative types is needed. The remaining central types are positive. This exhausts the one-sided truncation and proves the assertion for C^4 X'_K.
+
+## 7. Putting the two sides together
+
+Double Cauchy–Binet and the LDL factorization give the divided determinant as
+\[
+ \sum_K \left(\prod_{k\in K} k! C^k r^k\right)
+ \left(\prod_{k\in K}G_k^{-1}\right)
+ \left(1+r\sum_{k\in K}d_k+O(r^2)\right) X_K(I)X_K(J).
+\]
+Every sum at fixed r-degree is finite by valuations. Let X=X^0+X'. In X^0_I X^0_J, absorb the gamma denominator entirely into one side using Agent 23's gamma Newton argument. More explicitly, on each Newton support of B_K, the aligned indices are >=k_a; factor G_(i_a)/G_(k_a) with that support as a fixed base, and count edges whose child index is >=k_a. This gives Newton positivity in remaining gap increments, then use binom(w,alpha)binom(w-alpha,beta)=binom(alpha+beta,alpha)binom(w,alpha+beta). In X'_I X^0_J absorb the entire denominator on the pure gamma J side, and conversely. This is why the one-sided compensation had no denominator cutoff. In X'_I X'_J, each perturbation costs at least one defect; any nonconstant gamma inverse term has at least two additional defects, hence is discarded at total defect<=3. The diagonal correction d_k is positive and has defect 2, so the same reasoning applies to it, and higher corrections are discarded. The I,J gap variables are disjoint; Newton coefficients of their products preserve these bounds. At m>=13, s>=78, so the prefactor C^s clears even the conservative C^4 for each side and C^3 for the diagonal, leaving a nonnegative polynomial, not just a rational cone. For each d the maximum index degree is 2d-2c, and terms discarded have degree <=D-4. This proves the theorem.
+
+## 8. Scope and replay
+
+The accompanying symbolic checker independently derives the log truncation from the original factors, the crossed kernel via union counting, the LDL table and all the coefficient-cone inequalities. It uses exact SymPy rational arithmetic; the unbounded counting proof above is analytic. It is not a finite scan of Newton coefficients. The fourth level at m<=12 (apart from established overlapping degree bands) and all lower support levels remain unresolved. The new obstacle for small m is an insufficient uniform budget of fixed-label gamma edges, not a negative Newton coefficient. The c00/c10/c01 and f_k central coefficients can themselves have negative shape coefficients, so a proof that merely asserts central triangular total positivity fails. An improved local compensation, or a different comparison for small orders, is needed. Independent review requested; novelty beyond the repository is not certified.
