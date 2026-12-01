@@ -71,4 +71,6 @@ These are union-bound proofs based on exact, fully checked finite certificates, 
 
 - [Two-predecessor kernel](im-results/two-predecessor-kernel-agent18.md) covers all 2-degenerate row-overlap graphs and arbitrary three-row profiles at all list sizes; hybrid peeling may also remove rows with <=2 remaining neighbours, and any known cap on the resulting core extends. Distinct late designations from a randomly chosen common predecessor pay the reverse-choice weights pointwise. Independent review pending.
 
+- [Large-row-core occupancy](im-results/large-row-core-occupancy-agent18.md) proves the cap for every n>=d, d>=12 profile with min shared degree >=2 and max shared degree >d/2, and n>=ceil(4d/5) for d>=40. One-coordinate concentration and four positive tensor Bernstein arrays eliminate these high-degree large cores from a smallest-list-size counterexample. Independent review pending.
+
 Next: extend priority transfers and reverse weighting to several high colours per row in profiles without a common colour; combine the new law with incidence-block gluing. Independent review is particularly valuable.
