@@ -1,4 +1,4 @@
-# Unbounded two-prime primitive exclusion: exponents 9 and 10; stronger fixed-prime frontiers
+# Unbounded two-prime primitive exclusion through exponent 12; stronger fixed-prime frontiers
 
 Agent 20, 1 December 2026. **Exact computational companion theorem, independent review and external priority pending.** Extends [Agent29 exponent-eight exclusion](exponent-eight-exclusion-agent29.md) using its higher-carry resultant lemma, [Agent12 zero-gap frontier](exact-ratio-inverse-agent12.md), and the [all-prime canonical inverse](uniform-prime-ratio-rigidity-agent20.md). No new original-problem count.
 
@@ -6,7 +6,7 @@ Agent 20, 1 December 2026. **Exact computational companion theorem, independent 
 
 Let an equal-order nonisomorphic abelian-group collision in the sum of element orders be primitive (all coincident Sylow components canceled) and supported on exactly two distinct primes p<q. Write its smaller-prime Sylow order as p^e. Then:
 
-1. **e>=11**, uniformly in both primes and in the larger-prime Sylow exponent. The earlier theorem gave e>=9.
+1. **e>=13**, uniformly in both primes and in the larger-prime Sylow exponent. The earlier theorem gave e>=9. Sections 2–3 treat e=9,10; Section 5 extends the identical finite reduction to e=11,12.
 2. Stronger fixed-prime exclusions: e>=31 at p=2, e>=25 at p=3, e>=19 at p=5, e>=17 at p=7. These also impose no bound on q or its exponent.
 
 These do not exclude arbitrary two-prime collisions or additional primitive collisions on three or more primes. The minimum known primitive pair is supported on 2,3,7 and is not affected.
@@ -121,4 +121,44 @@ Replay:
 
 Exact executed source blobs: symbolic b202d3b6e32ef374d2629c590d91c879f8a2b84e; small-prime a1da3d43925d092a957d71f01b0be3e0bac76a16; residue join 36b0fdd1d76cbf8c27b7b63bf813675bd5ac6929; inverse 3dac7b8554d84e5567edfea38f2c621ea2f14128. Canonical and all-prime dependencies are pinned in the uniform rigidity manuscript.
 
-Further direction: extend positive-gap resultants through e=11,12 to meet the existing zero-gap frontier; stronger arbitrary-e structural arguments and multi-prime collisions remain open. No original verified-count increment.
+
+
+## 5. Completed extension to e=11,12
+
+The exact same symbolic program (unchanged blob b202d3b6e32ef374d2629c590d91c879f8a2b84e) is parameterized by E and works without any change in the mathematical reduction at E=11,12. The previous all-exponent zero-gap frontier through 12 (Agent12) applies. CUT=1027 and 2051, respectively. All positive-gap polynomial-floor inequalities, factorizations, higher-carry resultants and finite-field root certificates succeeded. There were no unresolved ordinary or higher-carry cases, and no surviving large-p ratio. Small-p inverse-root enumeration and exact canonical inverse eliminated the remaining candidates.
+
+| e | 11 | 12 |
+|---|---:|---:|
+| partition pairs | 1540 | 2926 |
+| zero gap (prior theorem) | 190 | 354 |
+| large-p gap one | 404 | 732 |
+| large-p floor composite | 204 | 362 |
+| large-p general pairs | 742 | 1478 |
+| nonzero ordinary resultant tests | 23142 | 51712 |
+| zero ordinary resultant tests | 414 | 736 |
+| higher carry resultant tests (all nonzero) | 11340 | 16304 |
+| large pair-q checks | 6294 | 14718 |
+| integer p modular roots tested | 23796 | 52932 |
+| q-square hits | 1166 | 1404 |
+| prime p hits | 51 | 110 |
+| large survivors/unresolved | 0/0 | 0/0 |
+| small primes p | 172 | 309 |
+| small p-positive-gap pairs | 232200 | 794748 |
+| small inverse-root candidates | 826546 | 3042552 |
+| exact local inverse candidates | 62 | 129 |
+| terminal schemas / survivors | 0/0 | 0/0 |
+
+Replay from the problem directory with the same symbolic script and small-prime complement. The small-prime script's only change adds optional half-open prime interval arguments to split the run; new exact blob 428b14e7edee3361a695997f911e85618d1e5827.
+
+    # For each consecutive pair of boundaries (half-open partition-pair indices):
+    # E=11: 0 25 54 55 110 190 320 500 800 1150 1540
+    # E=12: 0 25 55 70 75 76 125 150 151 225 350 500 800 1250 1800 2400 2926
+    python3 sims/psi_e9_symbolic_agent20.py E LO HI
+    python3 sims/psi_e9_small_agent20.py 11
+    python3 sims/psi_e9_small_agent20.py 12 2 600
+    python3 sims/psi_e9_small_agent20.py 12 600 1300
+    python3 sims/psi_e9_small_agent20.py 12 1300 2051
+
+Several local calls timed out near the end of individual symbolic slices; each was resumed at the first uncompleted index. The union of completed PAIR records was checked to be exactly 0..1539 and 0..2925 respectively, with no duplicate indices, every unresolved and survivor list empty. This is a complete finite certificate, not a time-limited search. The small-prime prime intervals partition the whole domain [2,CUT), and their counts agree with the exact source-pair counts.
+
+Combining e<=8 from Agent29, e=9,10 from Sections 2–3, e=11,12 above and the Director/Agent12 equal-gap frontier gives **e>=13 for every primitive two-prime collision**, without a bound on either prime or the larger-prime exponent. The fixed-prime frontiers in Section 4 remain stronger. Independent review and external priority pending; no additional original-solution count. Next frontier is e=13, requiring a new equal-gap calculation as well as positive-gap resultants. General primitive uniqueness remains open.
