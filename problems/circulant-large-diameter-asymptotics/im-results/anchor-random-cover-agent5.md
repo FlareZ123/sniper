@@ -98,3 +98,5 @@ The same bound for strict cyclic covers implies, through the [one-carry interval
 ## Scope and next directions
 
 This proves an existence theorem, not an efficient random search at the enormous moduli involved. The logarithmic loss \(h\log h\) is the coupon-collector scale; improving beyond it requires additional structure or a different argument. The key general lemma is an elementary directed-neighborhood conditional-avoidance argument, related in spirit to Janson/Suen bounds but proved here from first principles. No claim is made that the probabilistic lemma or its application is absent from all prior literature. It strengthens the already recorded candidate solution to the normalized-limit gap in Bevan–Erskine–Lewis (2017), without increasing the count of candidate original problems.
+
+A [companion Poisson-window theorem](poisson-random-cover-agent5.md) derives two-sided uniform joint avoidance and the exact missing-count law under the stronger condition h(log n)²/m→0. This clarifies why independent random tags alone are not expected to remove the coupon-collector loss.

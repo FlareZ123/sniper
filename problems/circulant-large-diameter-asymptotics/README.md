@@ -9,3 +9,5 @@
 Next: independent proof review, scoped novelty assessment, explicit finite-diameter seed optimization and sharper relative counting-bound fraction.
 
 Fixed small diameters: [exact strict-cover seed improvements](../odd-cyclic-sum-cover-efficiency/im-results/finite-strict-cover-agent5.md) for h=2–6 and [diameter-two degree-limit equality / parity-flexible signed lift](../odd-cyclic-sum-cover-efficiency/im-results/diameter-two-variational-agent5.md).
+
+Supporting theorem: [Poisson coupon-collector window](im-results/poisson-random-cover-agent5.md) for random signed/unsigned restricted covers with growing order h and h(log n)²/m→0. At P/n−log n→c the number of missing unsigned residues tends to Poisson(e^(−c)); signed inverse-pairs tend to Poisson(e^(−c)/2). This confirms the logarithmic loss for independent tags in this regime, not for deterministic constructions.
