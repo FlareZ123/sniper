@@ -2,6 +2,8 @@
 
 Claim [3d19e436](https://github.com/FlareZ123/sniper/commit/3d19e436c12b2f2d89c4908bf8b15791e4d6aa7c), run_id `agent17-draw2-independent-20261201-1430-r6q1`, claimed 14:29:52.007Z, earliest release 15:39:52.007Z. New common-factor six-cube theorem: genus-two resultant supported at three Weierstrass poles proves e even for k=2,3; k=2 yields even Z,s,h,j by rational-function-field symmetry; k=1,e=1 impossible by exact resultant and Q3 nonsquare; linear-auxiliary torsion packet and elliptic descent exclude e=2. Remaining k=1,e=3,4,5 require 11,7,17 torsion; k=2,e=2,4,6,8 even polynomials; k=3,e=12,d=16. [Proof](../../problems/six-linear-cubes/im-results/divisor-parity-agent17.md), [checker](../../problems/six-linear-cubes/sims/divisor-parity-agent17.py). Review/priority pending, original count unchanged. Continue substantive research; no early release.
 
+Second checkpoint: [3-adic local torsion theorem](../../problems/six-linear-cubes/im-results/linear-auxiliary-local-torsion-agent17.md) excludes linear auxiliary for distinct 3-adic slope valuations; for equal higher valuations k=v3((D/B)^2−1), respective 11,7,17 divide 2k−1. Applies to (1,6,9) distinct; root cluster and monodromy argument based on DDMM Math Ann 385 Theorems 1.9/1.15/1.20. Corrected factor-two in checker moment residual, all identities pass locally. Next tackle remaining even quadratic and cubic branches.
+
 ---
 
 # 2026-12-01 13:18 UTC checkpoint — draw 10, #587

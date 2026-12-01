@@ -6,7 +6,7 @@ M0=3-p
 M1=(2*p-q-2)/3
 M2=(2*q-p)/3
 M3=-q
-assert S.expand(M3-2*M2+p*M1-q*M0)==(p*p+p*q-8*q)/3
+assert S.expand(M3-2*M2+p*M1-q*M0)==S.expand(2*(p*p+p*q-8*q)/3)
 q=p*p/(8-p)
 M1=(2*p-q-2)/3
 M2=(2*q-p)/3
