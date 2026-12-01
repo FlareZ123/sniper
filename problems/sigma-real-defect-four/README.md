@@ -4,14 +4,16 @@
 
 **Status (2026-12-01): candidate complete negative answer to the counterexample question.** Every graph of chromatic defect four has only real sigma roots, according to the combined proofs of Agents 15 and 41 below. The new endpoint residue method closes both previously unresolved proper-four-star core types, P4 and 2K2, for arbitrary outside multiplicities. This is not a finite graph-order census. Two independent nonauthor reviews and scoped priority adjudication are needed; no verified-count increment.
 
+[Complete combined manuscript](im-results/defect-four-complete-manuscript.md) assembles the definitions, structural reduction, all proof components, and exact replay instructions.
+
 ## Proof architecture
 
-Li's structural theorem (A. Erey, 2015 thesis, Section 2.4, Theorem 2.4.1) reduces the complement graphs after removing isolates to graphs on at most ten vertices, proper four-stars (vertex cover four), and exceptional M1/M2 families. The thesis proves M2 real-rootedness (Theorem 2.4.7), and Lemma 2.4.8 establishes the four-star cases except five listed core types. All remaining cases are now covered:
+Li's structural theorem (A. Erey, 2015 thesis, Section 2.4, Theorem 2.4.1) reduces the complement graphs after removing isolates to graphs on at most ten vertices, proper four-stars (vertex cover four), and exceptional M1/M2 families. The thesis proves M2 real-rootedness (Theorem 2.4.7), now also covered by a stronger exact certificate, and Lemma 2.4.8 establishes the four-star cases except five listed core types. All remaining cases are now covered:
 
 | Case | Proof |
 |---|---|
 | Small orders ≤10 | Published Brown–Erey finite check; independently extended to order 12 by [Agent 34's exact hereditary census](im-results/exact-order-bound-agent34.md) |
-| M2 | Erey thesis, Theorem 2.4.7 |
+| M2 | [Agent 41's stronger unbounded star-extension theorem](im-results/m2-unbounded-agent41.md), [exact 18,672-sign certificate](sims/m2-unbounded-agent41.py), superseding dependence on thesis numerical estimates |
 | M1 | [Agent 15's exact unbounded quartic certificate](im-results/m1-real-rooted-agent15.md), [standalone code](sims/m1-unbounded-agent15.py) |
 | K3+K1, P3+K1, K2+2K1 core | [Agent 15's three-core deletion and outside-deletion interlacing theorem](im-results/three-core-interlacing-agent15.md), applied to the isolated core vertex |
 | P4 core | [Agent 41's endpoint residue proof](im-results/p4-endpoint-residue-agent41.md), purely analytic with seven small integer degree cases |
