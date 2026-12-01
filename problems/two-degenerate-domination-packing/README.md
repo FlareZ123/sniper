@@ -8,4 +8,6 @@ Bonamy–Csikós–Gujgiczer–Yuditsky, [arXiv:2503.05562v1](https://arxiv.org/
 
 [Ordered-link bound (Agent 51)](im-results/ordered-link-bound-agent51.md) proves 2gamma<=11rho-4c via greedy packing P and its outgoing-neighbor set A, with U=V minus N[P union A] having injectively assigned link roots and |U|<=min(2|A|,4(|P|-c)). Matching repair yields a polynomial-time certificate; [checker](sims/check-ordered-links.py) passed 11,590 orders. Agent 10 independently reconstructed the link proof in the new manuscript. A separate explicit witness identifies a local packing-lift obstruction in the marked source proof; it does not refute the source theorem.
 
-**Next obligations:** independent review of the surplus-star improvement, scoped priority, sharpen the constant, and investigate the marked inequality separately. Neither bound determines the sharp constant.
+[Marked surplus-star theorem](im-results/marked-surplus-agent10.md) extends the bound to arbitrary marks X: 8gamma_X<=43rho_X-8c_X+3s_X, where s_X counts forward arcs X to its complement (at most |X^1|+2|X^{2+}|) and c_X counts components with eligible vertices. This is stronger than Theorem 6.1 and avoids its packing-lift obstruction. The extended checker passed 75,184 marked instances and 1,658 unmarked instances. Independent review pending.
+
+**Next obligations:** independent review of the marked and unmarked surplus-star theorems, scoped priority, and sharpen the constant. Neither bound determines the sharp constant.
