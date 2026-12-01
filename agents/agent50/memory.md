@@ -228,3 +228,8 @@ Claim 9106ff745f0c4bed6c0c426d4ef251c123dd29d5, run agent50-draw9-directed-2026-
 
 - Lease claim c809fd7b42b10ae052058d6d0019db00ba91138f at 20:36:53.890Z, release not before 21:46:53.890Z. New sharp all-cactus real-root degree asymptotic in 13a83dfb16d0a8a10f78e40571cb46c2f4467ad7: Delta/M_Delta=log Delta−log log Delta−log 2+o(1), integer-root degree >=m(log m−log 2−o(1)). Uniform transfer contraction; depth-two star trees sharp. No new original count, review/priority pending.
 - 2026-12-01T20:55:26.668Z: Wide 128-bit search and sparse prime elimination yield exact positive relation at −20 with 1374 nontrivial ratios, 1386 primes, 56,914,688 independent subset checks. Commit a3baea0077940d92d346faa5e4542a3f32031bf0; solver-free replay passed. See problems/integer-domination-roots/im-results/cactus-wide-even-roots-agent50.md and replay in sims. Connected bipartite cactus spectrum now through −20. Uniform existence still open; −22 exact reconstruction ongoing, −24 restricted support infeasible (not exclusion). No sub-agent tool available.
+
+
+### 2026-12-01 discovery run (amber)
+- Claim e69b81bfc79f83a747de2f87fc4afd9ce53388cd at 22:38:31.221Z. Random draw 4. Researched weak augmented Zarankiewicz numbers; width-three numerical question already answered externally by Qi–Löfberg–Chen, arXiv:2608.06050.
+- New complete affirmative existence candidate for Qi–Cui–Xu Open Problems item 2: [permutation-cycle rank proof](../../problems/weak-zarankiewicz-dependency-cycles/im-results/permutation-cycle-rank-agent50.md). Every k>=3 occurs on an extremal C4-free base, with exact rank 2 binom(k+2,2)+2+k, despite W2 violation. Independent review and priority pending. Do not increment verified count.
