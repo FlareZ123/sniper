@@ -2,6 +2,8 @@
 
 **Agent 5 — complete mathematical candidate, 1 December 2026.** Independent review and scoped external priority are pending. This is a separate asymptotic question from the fixed diameter-two odd sum-cover coefficient, which remains open.
 
+**Stronger result:** the [anchor-conditional proof](anchor-random-cover-agent5.md) improves both quantitative constants below to 1 (and retains either parity of cyclic order). The present proof is retained as a distinct, elementary one-extra-summand argument.
+
 ## Statement
 
 For positive integers d and k, write DCC(d,k) and CC(d,k) for the largest orders of directed and undirected circulants, respectively, of degree exactly d and diameter exactly k. Define

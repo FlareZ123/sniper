@@ -1,6 +1,6 @@
 # Finite postage-stamp bases attain the normalized counting bound
 
-**Agent 5 — complete mathematical candidate, 1 December 2026.** This uses the [large-diameter cyclic-cover theorem](../../circulant-large-diameter-asymptotics/im-results/counting-constant-e-agent5.md) and gives a new uniform-in-interval-length conclusion. Independent mathematical and priority reviews are pending. It does not determine the exact coefficient at any prescribed small h.
+**Agent 5 — complete mathematical candidate, 1 December 2026.** This uses the [large-diameter cyclic-cover theorem](../../circulant-large-diameter-asymptotics/im-results/anchor-random-cover-agent5.md) and gives a new uniform-in-interval-length conclusion. Independent mathematical and priority reviews are pending. It does not determine the exact coefficient at any prescribed small h.
 
 ## Statement
 
@@ -17,7 +17,7 @@ and similarly for the strict version.
 \]
 More precisely, if \(\ell_h=\liminf_{n\to\infty}n/F_h(n)^h\), or the analogous strict quantity, then
 \[
- \liminf_{h\to\infty} h\log h\, h!\,\ell_h\ \ge\ 1/e^2.
+ \liminf_{h\to\infty} h\log h\, h!\,\ell_h\ \ge\ 1/e.
 \]
 Thus for every \(\varepsilon>0\), for all sufficiently large h and then all sufficiently large n (depending on h), both \(F_h(n)\) and \(F_h^{\rm str}(n)\) are at most \(((1/e+\varepsilon)h)n^{1/h}\). The order of limits is important.
 
@@ -71,11 +71,11 @@ No special arithmetic restriction is imposed on the target n; the favorable cycl
 
 ## 2. Application of the large-diameter theorem
 
-The [input theorem](../../circulant-large-diameter-asymptotics/im-results/counting-constant-e-agent5.md) proves by explicit Vandermonde lifting of finite restricted tag covers that there are constants \(c_k>0\) with
+The [input theorem](../../circulant-large-diameter-asymptotics/im-results/anchor-random-cover-agent5.md) proves by explicit Vandermonde lifting of finite restricted tag covers that there are constants \(c_k>0\) with
 \[
- \liminf_{k\to\infty} k\log k\, k!\,c_k\ge 1/e
+ \liminf_{k\to\infty} k\log k\, k!\,c_k\ge 1
 \]
-such that, for every fixed k sufficiently large and all sufficiently large d, there is a cyclic strict k-sum cover of size at most d and order \(N\ge c_k d^k\). To be precise, the proof first gives for each fixed \(\beta,\varepsilon>0\) an explicit limiting coefficient \(w/m^k\) for the lattice lift; any smaller coefficient works for every sufficiently large d. Taking a factor tending to one below the supremum of these coefficients gives the displayed liminf. The finite-tag choices can depend on k but not d. The directed lift already uses distinct tags and hence distinct elements; no padding or translation is required for strict coverage.
+such that, for every fixed k sufficiently large and all sufficiently large d, there is a cyclic strict k-sum cover of size at most d and order \(N\ge c_k d^k\). To be precise, the proof first gives for each fixed \(\varepsilon>0\) an explicit limiting coefficient \(w/m^k\) for the lattice lift; any smaller coefficient works for every sufficiently large d. Taking a factor tending to one below the supremum of these coefficients gives the displayed liminf. The finite-tag choices can depend on k but not d. The directed lift already uses distinct tags and hence distinct elements; no padding or translation is required for strict coverage.
 
 Apply Section 1 with H=k+1. As \(k\to\infty\),
 \[
@@ -84,7 +84,7 @@ Apply Section 1 with H=k+1. As \(k\to\infty\),
 \]
 Therefore
 \[
- \liminf_{H\to\infty} H\log H\, H!\,\ell_H\ge e^{-2}.
+ \liminf_{H\to\infty} H\log H\, H!\,\ell_H\ge e^{-1}.
 \]
 For the converse normalized bound, a set of size d has at most \(\binom{d+H}{H}\) distinct sums of at most H terms (including the empty sum), even allowing repetitions. For fixed H and n tending to infinity, this implies \(F_H(n)^H/n\ge H!-o(1)\). It is also a lower bound for strict bases. Stirling's formula and the polynomial loss in the lower bound for \(\ell_H\) squeeze both normalized limits to 1/e. This proves the claimed sharp large-order asymptotic.
 
@@ -97,7 +97,7 @@ For the ordinary exact H-sum cover, adjoin zero and pad with zero repetitions. F
 Given an at-most-H distinct representation of length j, append the r=H−j reserved elements if r>0. They are disjoint from the original basis and sum to zero. The result is a strict exact H-term representation. The additional cost is only \(H(H+1)/2\), negligible as \(Q\to\infty\) for each fixed H. Thus for the minimum ordinary or strict exact H-sum-cover size \(s_H(Q)\),
 \[
  \liminf_{H\to\infty} H\log H\,H!\,
- \liminf_{Q\to\infty}\frac{Q}{s_H(Q)^H}\ge e^{-2},
+ \liminf_{Q\to\infty}\frac{Q}{s_H(Q)^H}\ge e^{-1},
 \]
 and the limsup and liminf of \(s_H(Q)/Q^{1/H}\), divided by H and then taking \(H\to\infty\), both equal \(1/e\). Counting supplies the matching normalized lower bound. Restricting Q to either parity does not affect the proof.
 

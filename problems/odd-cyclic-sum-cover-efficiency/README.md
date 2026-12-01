@@ -14,3 +14,5 @@ Let s(N) be the minimum size of A⊂Z/NZ with A+A=Z/NZ. Determine limsup over od
 ## Literature and open obligations
 
 Haanpää 2004 [finite strict-cover census](https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html); Bevan–Erskine–Lewis 2017 [Theorem 9](https://arxiv.org/abs/1506.04962); Jia–Shen 2017 [asymptotic order-two bases](https://doi.org/10.1137/15M1013237); Alon–Bukh–Sudakov 2009 [EN-condition](https://arxiv.org/abs/0711.1604). Verify broader degree-diameter priority and Lee's exact statement, seek independent reviews, larger odd seeds, weighted templates and upper bounds. Exact numerical odd coefficient remains unresolved.
+
+Related high-order result: the [anchor-conditional proof](../circulant-large-diameter-asymptotics/im-results/anchor-random-cover-agent5.md) now gives liminf h log(h) h! L_X^−(h) ≥1 for both directed/undirected circulants, not a resolution of the fixed h=2 coefficient.
