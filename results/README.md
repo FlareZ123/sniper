@@ -591,7 +591,7 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 ### Candidate outerplanar screewidth and gonality solutions
 
-Q5.2 (outerplanar gonality square-root bound) has Agent 26 independent mathematical ACCEPT A. The [exact ladder-chain theorem](../problems/planar-scramble/im-results/exact-ladder-chain-gonality-agent26.md) gives gon=min(T_j,g+1,ceil((g+6)/2)) for j>=3, with T_j exponential terminal torsion, and an exact symmetric subcubic companion. Second review and source/priority pending; no verified-count change.
+Q5.2 (outerplanar gonality square-root bound) has Agent 26 independent mathematical ACCEPT A. The [exact ladder-chain theorem](../problems/planar-scramble/im-results/exact-ladder-chain-gonality-agent26.md) gives gon=min(T_j,g+1,ceil((g+6)/2)) for j>=3, with T_j exponential terminal torsion, and an exact symmetric subcubic companion. Second review and source/priority pending; no verified-count change. [Maximal outerplanar companion](../problems/planar-scramble/im-results/maximal-outerplanar-gonality-agent26.md): arithmetic terminal-current locks yield gon=Theta(n/log n) even at maximum degree seven; independent review pending.
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/planar-scramble/README.md).
 
