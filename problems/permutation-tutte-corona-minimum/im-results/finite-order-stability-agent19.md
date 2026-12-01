@@ -106,7 +106,35 @@ Interchanging the two core sides does not change the graph. The same holds for c
 \]
 Thus the exact critical graph is not bare balanced: six or seven private leaves survive at the phase boundary even though their limiting density is zero. This uses the preceding eventual complete-core theorem and a uniform second-order saddle expansion; independent review and external priority are pending.
 
-Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer. Section 12 gives the exact phase-boundary minimizer.
+**Theorem 8 (complete upper-side finite-size phase diagram).** Fix any \(X>12/5\). For all sufficiently large N, throughout \(12/5\le x\le X\), the exact minimizers (unrestricted and connected) are the following complete cores. Even N has balanced bare and leaf counts, with total leaves \(l=6,4,2,0\) successively as x increases; odd N has \(l=7,5,3,1,0\), with \((d,p)=(1,-1)\) when \(l>0\) and \((0,1)\) when \(l=0\), up to exchange of sides. Adjacent profiles tie at a unique transition, with no other minimizers there. Every transition evaluation has the expansion
+\[
+ x_{N,\mathrm{tr}}=\frac{12}{5}+\frac{\tau}{N}+\frac{\nu}{N^2}+O(N^{-3}).
+\]
+The exact rational pairs \((\tau,\nu)\), in increasing order, are
+
+| Parity | Leaves before → after | \(\tau\) | \(\nu\) |
+|---|---:|---:|---:|
+| even | 6 → 4 | 76/75 | 39724/3375 |
+| even | 4 → 2 | 176/75 | 12803/1125 |
+| even | 2 → 0 | 92/25 | 1272/125 |
+| odd | 7 → 5 | 26/75 | 11841/1000 |
+| odd | 5 → 3 | 42/25 | 106729/9000 |
+| odd | 3 → 1 | 226/75 | 298667/27000 |
+| odd | 1 → 0 | 148/25 | 2252/125 |
+
+More generally for every real \(\tau\) in a compact interval and \(x_N=12/5+\tau/N\), the minimum is
+\[
+ M_N(x_N)=M_N^c(x_N)=\frac{\pi}{2}N b_B(x_N)^N
+ \left[1+\frac{1/2+\min q_\tau/144}{N}+O(N^{-2})\right],
+\quad b_B(x)=\frac{x^2}{4(x-1)},
+\]
+where the minimum is over integer \(l,d,p\) with the parity/range constraints of Section 12, and
+\[
+ q_\tau=(12p+13d)^2+25l^2+(75\tau-326)l.
+\]
+The error is uniform on compact \(\tau\) intervals. For a fixed \(\tau\), eventual exact minimizers are among the minimizers of this explicit integer quadratic; Section 13 supplies a second-order tie-breaking polynomial. The complete exact negative-\(\tau\) diagram is not asserted. This is a companion candidate conditional on the earlier structural theorems, not a new original-problem count.
+
+Sections 1–4 establish the preliminary scale and profile theorem at x=2; Sections 5–8 sharpen it to the exact limit and asymptotic necessity. Section 9 extends the entire argument to general x and obtains the finite-order threshold. Section 10 proves the matching structural sufficiency. Section 11 proves exact eventual core completeness and the high-evaluation finite minimizer. Section 12 gives the exact phase-boundary minimizer. Section 13 proves the complete upper-side finite-size phase diagram.
 
 
 
@@ -802,6 +830,126 @@ For even N, \(l=6,d=p=0\) gives \(-1056\), and equality on that row requires \(1
 
 For odd N and \(l=6\), d is even and p odd, so \(12p+13d=0\) is impossible by the same divisibility argument. On the \(l=7\) row the expression is odd, and equality of its square to one forces \(d=\pm1,p=\mp1\) by reduction modulo 12 and \(|d|\le7\). These two profiles are interchanged by swapping sides, and each gives \(-1056\). Hence the optimal polynomial value is \(-1056\) in both parities, with precisely the count vectors in Theorem 7 up to side exchange. They have positive bare counts for all sufficiently large N, and their complete cores are connected. Equation (43) now gives the claimed coefficient \(1/2-1056/144=-41/6\). No estimate of the first order at which these exact profiles become optimal is asserted.
 
-## 13. Scope and remaining work
+## 13. Moving critical window and all upper-side transitions
 
-The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, the exact balanced complete bipartite extremizer for fixed x>12/5, and the parity-specific exact finite minimizer at x=12/5. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, a comparison of harmonic completion gains with exponentially small forbidden-activity losses, and a uniform second-order saddle expansion. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime, and the phase-boundary correction. The remaining exact finite problem for \(2\le x<12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit count rounding classification and moving critical-window transition remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
+We prove Theorem 8, including the precise location of all transitions for \(x\ge12/5\) in any fixed compact evaluation interval. Write \(x_*=12/5\). The earlier structural theorem is used here with parameters varying in a compact neighborhood; we first justify that usage.
+
+### 13.1 Uniform structural reduction and bounded offsets
+
+Let \(x_N\to x_*\), with \(N(x_N-x_*)\) bounded or \(x_N\ge x_*\). By the locally uniform Theorem 4 every exact minimizer is asymptotically sharp at the moving cutoff \(z_{x_N}\). The estimates in Section 9.1 are uniform on compact x intervals. The subsequence argument in Section 9.2, retaining the nonnegative correction (20), forces eventual absence of multiplicities \(m\ge3\), balanced bare limiting profile, two slope errors \(o(\sqrt N)\), harmonic deficiency tending to zero, and linear core side sizes. In detail the bad-group penalty \(F_3(z_{x_N})/b(x_N)^3\) stays bounded away from 1, any nonzero limiting scaled slope costs a strict Gaussian factor, and the nonneighbor and low-vertex corrections in (20) enforce the two-sided harmonic condition exactly as in Section 8. At the boundary the limiting slope equations force zero limiting one-leaf mass. The proof of Section 11 remains valid for these moving parameters: choose fixed \(\eta,z_1,z_2\) around the limiting saddle, uniform upper/lower bounds for the good U,V factors and derivatives on the same closed saddle neighborhood, and uniform curvature bounds. The Hölder and prefix constants, completion-gain constants in (36) and exponential-loss constants in (38) may thus be fixed over the sequence; the termwise argument (39) requires only the harmonic condition and linear side sizes. This proves eventual exact complete-core structure, also for connected minimizers.
+
+At the moving cutoff the sum of the slopes is \(r(x_N)(N-2l)+s(x_N)l=o(\sqrt N)\), where \(s(x_N)\to-35/36<0\), and \(r=0\) above the boundary while \(r=O(N^{-1})\) in a bounded window below it. The difference of the slopes then gives \(l,p=o(\sqrt N)\). For the moving bare saddle
+\[
+ z_B(x)=x/[2(x-1)],\qquad b_B(x)=x^2/[4(x-1)]
+\]
+the same slope estimates hold: below the boundary with \(N(x_N-x_*)\) bounded, the cutoff and \(z_B\) differ by \(O(N^{-1})\) by the implicit function theorem and the nonzero crossing derivative of Section 9.2. Above it they coincide.
+
+The proof of (40) is uniform for x in a sufficiently small fixed neighborhood of \(x_*\), now centered at \(z_B\), with \(Q=1/z_B^2\) and \(f_0^{(4)}=-6/z_B^4\). For the two axis bases at \(z_B\), their product is \(b_B(x)^N r_B(x)^l\), where
+\[
+ r_B(x)=F_2(z_B)/F_1(z_B)^2=9/4-3/x.
+\]
+The prefactor at this bare saddle is always \(\pi/2\). The logarithm of the normalized product therefore satisfies
+\[
+ \log\frac{P_x(H)}{(\pi/2)N b_B(x)^N}
+ =l\log r_B(x)+\frac{K(x;l,d,p)}N+o(R^2/N),
+\tag{44}
+\]
+uniformly along sequences \(R=1+l+|p|=o(\sqrt N)\) with \(x\to x_*\). The explicit first correction is, with \(q=x/(3x-4)\),
+\[
+ K(x;l,d,p)=\frac12+
+ (p+(q+1/3)d)^2+(q-1/3)^2l^2+(q-2q^2-17/9)l.
+\tag{45}
+\]
+The derivation below also establishes (45) directly. Its quadratic part is uniformly coercive on \(|d|\le l\) near \(x_*\), since \(q-1/3\) stays positive. For bounded \(\tau=N(x-x_*)\) the extra term \(l\log r_B\) has size \(O(l/N)\); for \(x\ge x_*\) it is nonnegative. Comparing (44) with a bounded-offset bare competitor proves that R is uniformly bounded in both situations. In the high-side case with \(N(x-x_*)\to+\infty\), any fixed positive l then pays \(l\log r_B\gg N^{-1}\), impossible in a minimizer. Hence l=0 and (45) reduces to \(1/2+p^2\), which forces the least possible \(|p|\) for large N. If a sequence converges instead to a fixed \(x>x_*\), the same uniform structural proof applies, the strict F2 gap in (20) excludes private leaves, the moving saddle gives \(p=o(\sqrt N)\), and (44) with \(l=d=0\) gives the same boundedness and exact balance. All these arguments apply subsequentially to any compact evaluation interval.
+
+For bounded \(\tau\), \((\log r_B)'(x_*)=25/48\), so the linear term in (44) adds \(75\tau l/144N\) to (42). The boundedness of offsets and the bounded-R error in (40) prove the claimed locally uniform critical-window minimum expansion. Uniformity follows by contradiction along any sequence of \(\tau\)'s in the compact interval; once R is uniformly bounded, all the finitely many candidate expansions have uniform \(O(N^{-2})\) errors. For a fixed \(\tau\) any strict difference in \(q_\tau\) excludes a worse profile eventually.
+
+### 13.2 Exact second-order polynomial
+
+We give a dimensionless computation that also permits tie breaking. Put \(y=(z-z_B)/z_B\) and let \(H(y)=\exp(E(z)-E(z_B))\), where E is as in Section 12 with the general-x factors. The exact factorization near y=0 is
+\[
+ H=(1-y)^{-l+p/2}(1+y)^{-l-p/2}
+ [1-q(2y+y^2)]^{(l+d)/2}
+ [(1+y)(1-y/3)]^{(l-d)/2}.
+\]
+Define
+\[
+ g(y)=H(y)/(1+y),\quad
+ j(y)=2H(y)\left[\frac{-l-p/2}{1+y}
+       +\frac{l-d}{2}\left(\frac1{1+y}-\frac1{3-y}\right)\right].
+\]
+The centered normalized axis integral has Gaussian expansion using \(t=\sqrt N y\), the base exponent \(N\log(1-y^2)/2\), and amplitude \(g(y)+j(y)/N\). The relative coefficients of \(1/N\) and \(1/N^2\) are
+\[
+ k_1=g''(0)/2+j(0)-3/4,\qquad
+ k_2=g^{(4)}(0)/8+j''(0)/2-15g''(0)/8-3j(0)/4+25/32.
+\tag{46}
+\]
+Indeed the exponent after extracting the unit Gaussian is \(-t^4/(4N)-t^6/(6N^2)+O(t^8/N^3)\); the second-order exponential correction contributes \(-15/6+105/32=25/32\) by Gaussian moments. For bounded offsets the error after (46) is \(O(N^{-3})\) uniformly near \(x_*\), also after one x derivative of the normalized integral. To see this, integrate on a fixed symmetric neighborhood in y, expand the smooth factors through degrees five and three respectively, and use the even exponent expansion through \(N^{-2}\) with a Gaussian-integrable polynomial remainder of order \(N^{-3}\). Odd terms integrate to zero. The same bounds apply after x differentiation because the centered exponent is independent of x and the local factors and their x derivatives have bounded derivatives of each required order. The exterior tail and its derivative are exponentially small: removing one V factor controls the possible \(1/z\) in the amplitude, the remaining exponent is strongly concave and loses order N off the neighborhood, and x derivatives of the normalized factors cost at most polynomial factors in N. The difference between the penalty-free and true axis integrals is likewise exponentially small with its first x derivative. For clarity, in (14) the two correction integrals are nonnegative and the second is no larger than the first because \(T_A\le J_A\). The derivative of each is bounded in absolute value by CN times itself: \(F_A^*\) is independent of x, the x log derivatives of the positive V and D factors are bounded, and the difference \(D_B-V_B\) can be written as a sum of telescoping products with the single-factor difference \(D_1-V_1=0,\ D_2-V_2=x(1-z)^2/2\), whose x log derivative is \(1/x\). Thus (46) and the uniform differentiable expansion hold for the true integrals.
+
+Adding \(k_1\) for the two axes (replace \(d,p\) by \(-d,-p\) on the reverse axis) gives (45), directly by differentiating the displayed factors through degree two. In particular
+\[
+ K'_x(x_*;l,d,p)=-\frac{25}{384}(13d^2+12dp+5l^2-12l).
+\tag{47}
+\]
+At \(x_*\), set \(e=12p+13d\). Summing \(k_2-k_1^2/2\) for the two axes yields the following second coefficient of the logarithm:
+\[
+ L_2(l,d,p)=
+ \frac{7225d^2-950del+2464de-31e^2l-72e^2
+       -775l^3+4049l^2-15402l}{10368}.
+\tag{48}
+\]
+This is an exact algebraic identity obtained by the truncated binomial expansions of H in (46). The [rational phase-window checker](../sims/phase-window-agent19.py) independently evaluates the polynomial jets, verifies (45) on a determining grid of degree-two polynomials (including q), verifies (48) on a determining grid for degree at most four, and checks all seven transition shifts below. No numerical quadrature is needed.
+
+Since \((\log r_B)''(x_*)=-1625/2304\), the exact logarithmic expansion at \(x=x_*+\tau/N\) for bounded offsets is
+\[
+ \log\frac{P_x(H)}{(\pi/2)N b_B(x)^N}
+ =\frac{1/2+q_\tau/144}{N}
+ +\frac{L_2+\tau K'_x(x_*)-1625l\tau^2/4608}{N^2}
+ +O(N^{-3}).
+\tag{49}
+\]
+This supplies a second-order tie-breaking polynomial for arbitrary real \(\tau\) in the critical window, including negative values. If the second-order coefficient also ties, (49) alone does not distinguish the tied profiles.
+
+### 13.3 Exact lower envelope on the upper side
+
+For fixed l and N parity \(\epsilon\), the smallest possible \(|e|\) is
+\[
+ m_\epsilon(l)=
+ \begin{cases}
+ 0,&\epsilon=0,\ l\text{ even},\\
+ 1,&\epsilon=1,\ l\text{ odd},\\
+ \max(1,12-l),&\epsilon=0,\ l\text{ odd},\\
+ \max(0,12-l),&\epsilon=1,\ l\text{ even}.
+ \end{cases}
+\tag{50}
+\]
+Indeed \(e\equiv12\epsilon+13d\pmod{24}\), \(d\) has the parity of l, and \(|d|\le l\). This immediately gives (50) by nearest residue to zero. Thus minimize \(m_\epsilon(l)^2+25l^2+(75\tau-326)l\) over nonnegative integers l.
+
+For \(\tau\ge0\), \(l\ge8\) is strictly worse than the optimal boundary l=6 or 7, since its intercept is at least −1008 versus −1056 and its slope in \(\tau\) is greater. When N is even, odd \(l=1,3,5\) has cost strictly above the average of its even neighbors: the square penalty exceeds the quadratic interpolation cost 25. For \(l=7\) this comparison is an equality, but l=8 is already strictly worse than l=6. When N is odd, even \(l=2,4,6\) is strictly above the average of its odd neighbors since \((12-l)^2>26\). Thus only the parity-specific leaf counts listed in Theorem 8 remain. For each of these l the minimizing \((d,p)\) is unique up to side exchange: for even N it is \((0,0)\), for odd N and positive l it is \((1,-1)\), and for odd N and l=0 it is \((0,1)\), by the same divisibility and nearest-residue argument as in Section 12.3.
+
+Equating the remaining affine functions of \(\tau\) gives, in the stated orders, the first-order transition values
+\[
+ 76/75,\ 176/75,\ 92/25;\qquad
+ 26/75,\ 42/25,\ 226/75,\ 148/25.
+\]
+They increase strictly within each parity. Since slopes decrease strictly as l decreases, this ordered intersection list proves the whole lower envelope; at each crossing only the adjacent two profiles attain the minimum.
+
+### 13.4 Exact transitions, their shifts, and exclusion of reentrance
+
+Fix a small disjoint closed neighborhood of each of the seven values \(\tau_0\) in Section 13.3. On that neighborhood, for all sufficiently large N, only the two indicated profiles can be exact minimizers: all other bounded profiles have a uniform first-order gap, and boundedness of the minimizing offsets was already proved. Away from the neighborhoods within bounded \(\tau\ge0\), the unique first-order winner is the unique exact minimizer. For two adjacent profiles with leaf counts \(l_+>l_-\), the logarithm of the ratio of their exact products has x derivative
+\[
+ (l_+-l_-)(\log r_B)'(x)+O(N^{-1})>0
+\]
+on the corresponding window, by the differentiable expansion (46). Hence it has a unique crossing by continuity and the opposite signs on the two ends of the window.
+
+Denote the difference of the second-order coefficients in (49) at \(\tau_0\) by \(\Delta_2\) (larger l minus smaller). The unique root satisfies \(\tau_N=\tau_0+\nu/N+O(N^{-2})\) by (49), with
+\[
+ \nu=-\frac{\Delta_2}{(25/48)(l_+-l_-)}.
+\]
+Exact substitution into (47)–(48) gives the seven positive values in Theorem 8; the second-order differences are respectively \(-9931/810,-12803/1080,-53/5\) and \(-3947/320,-106729/8640,-298667/25920,-563/60\). Thus the larger-leaf profile still wins exactly at each leading-order crossing \(x_*+\tau_0/N\); the actual transition is shifted upwards by order \(N^{-2}\).
+
+Finally, on any fixed \([x_*,X]\), there can be no other transition for all sufficiently large N. Otherwise choose a sequence of counterexamples and pass to a convergent subsequence of x. If its limit is \(>x_*\), the compact structural reduction and strict F2 gap in Section 13.1 force the balanced bare graph. If its limit is \(x_*\) and \(N(x-x_*)\to\infty\), (44) forces the same. In the remaining bounded-window case, the uniform finite set reduction, first-order envelope and unique local crossings just proved give precisely the listed profiles. This contradiction proves the full upper-side phase diagram on every compact evaluation interval. The finite-order leaves-disappearance evaluation is therefore \(x_*+92/(25N)+1272/(125N^2)+O(N^{-3})\) for even N, and \(x_*+148/(25N)+2252/(125N^2)+O(N^{-3})\) for odd N. The proof does not give a numerical order cutoff.
+
+## 14. Scope and remaining work
+
+The new results are the global exact leading constant across all x≥2, locally uniform asymptotics, the sharp finite-order threshold correction, quantitative stability and an if-and-only-if harmonic characterization of all asymptotically minimizing graph sequences, eventual exact complete-core structure, the exact balanced complete bipartite extremizer for fixed x>12/5, the parity-specific exact finite minimizer at x=12/5, and the complete upper-side moving phase diagram with seven exact transition expansions through order N^-2. These extend the earlier exponential rate and complete-core mixture analysis via sharp maximum-rank density slices, the low/high core split, ordered exceptional-prefix integration, a comparison of harmonic completion gains with exponentially small forbidden-activity losses, and uniform higher-order saddle expansions. Exact rational certificates verify the symmetric Gaussian minimum at x=2 and uniformly throughout the mixed regime, the phase-boundary correction, and the critical-window transition shifts. The remaining exact finite problem for \(2\le x<12/5\) is reduced to optimizing four integer multiplicity counts via (14); an explicit interior count rounding classification and the full negative-side critical window remain open. No ordinary matroid threshold claim or new original-problem count. Independent review and scoped external priority comparison remain necessary.
