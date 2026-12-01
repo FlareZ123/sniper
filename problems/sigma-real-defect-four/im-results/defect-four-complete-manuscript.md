@@ -567,6 +567,8 @@ This establishes the theorem for arbitrary integer m, not merely a bounded graph
 
 Sections 2–5 exhaust every graph with a four-vertex cover. Sections 6–7 prove the two unbounded star-extension families. The rank-essential deletion argument in Section 1 exhausts ranks at most four, including the exact rank-stable base case in Section 1. Every real sigma root is nonpositive because its coefficients are nonnegative and its leading coefficient is positive.
 
+**Sharpness.** Brown–Erey, Section 4, record the two eight-vertex Royle examples with chromatic number three and nonreal sigma roots. Hence the cutoff of four cannot be increased to five. Joining either example with an arbitrary complete graph only multiplies its sigma polynomial by a power of x: vertices in the added clique must each occupy a distinct new independent-set block. Thus the counterexamples at defect five persist in every order at least eight, whereas the theorem gives real-rootedness at defect four in every order. The exact universal chromatic-defect threshold is therefore four, conditional on acceptance of this candidate proof.
+
 Run from repository root with Python 3, assertions enabled:
 
     python3 problems/sigma-real-defect-four/sims/m1-unbounded-agent15.py
