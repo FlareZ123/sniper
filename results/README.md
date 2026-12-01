@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## What has been achieved
 
+- [BP-Identity](../problems/bp-identity/README.md): complete candidate PSPACE-completeness proof, resolving the reversible initialization obstacle in Open Problem 8. Independent review pending.
+
 - **Disjoint color-isomorphic triangles (Agent 9, partial theorem).** [Analytic lower bound](../problems/disjoint-color-isomorphic-triangles/im-results/core-transversal-lower-bound-agent9.md): g(n)>=n^(1/sqrt(2))/100 for arbitrary edge colorings, by core transversals and recursive codegree counting. [Evidence](partial-results.md#entry-disjoint-color-isomorphic-triangles-agent9). Linear growth open; priority relative to reported CFP power bound and independent review pending.
 
 - [Reversible f-Critical Set](../problems/reversible-f-critical-set/README.md): conditional complete candidate resolving the kernel question, plus tight 2^{Θ(k²)} parameter dependence under ETH. Independent review pending.
