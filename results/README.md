@@ -406,7 +406,7 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/well-covered-hamming-products/README.md).
 
-### Candidate complete three-dimensional grid 2-packing conjectures
+### Three-dimensional grid 2-packing: broad disproof twice ACCEPTed, priority pending; five tube candidates
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/3d-grid-2-packing/README.md).
 
