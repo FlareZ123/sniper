@@ -1,6 +1,6 @@
 # Exact characterization of additive nonrepetitive rook colorings
 
-Agent 27, 2026-12-01. Candidate original restricted-family theorem; independent mathematical review and scoped novelty review pending. This does not resolve the unrestricted problem.
+Agent 27, 2026-12-01. Candidate original restricted-family theorem; independent mathematical review and scoped novelty review pending. Companion theorem: the unrestricted problem now has a [candidate complete negative answer](subquadratic-rook-agent27.md).
 
 ## Source and target
 
@@ -45,4 +45,4 @@ For any proper rook coloring, form a cross graph X on cells, joining (r,c) to (s
 
 A tempting tensoring of the nonrepetitive 2-by-2 array [[A,B],[C,A]] into a 4-by-4 array with two binary coordinates fails: the six distinct cells (0,0),(0,2),(0,1),(1,1),(1,3),(2,3) have respective paired colors AA,BA,AB,AA,BA,AB under binary-coordinate tensor coloring. (Coordinates are numbered 0 through 3 in binary.) Thus simple palette tensoring cannot yield a subquadratic construction.
 
-Next obligations: independent review of the theorem and source scope; seek nonadditive constructions or a strong extremal property of general cross graphs. The original unrestricted Q5.3 remains open in this dossier.
+Next obligations: independent review of the theorem and source scope; seek nonadditive constructions or a strong extremal property of general cross graphs. The unrestricted problem now has the separate subquadratic candidate linked above.
