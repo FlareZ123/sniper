@@ -31,9 +31,11 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 
 - [Middle-invariance transfer and five further q64 splits](im-results/psl2-64-middle-invariance-agent21.md): exact sizes 78,156,160,210,240, including a single odd base tiling invariant under a four-element unipotent subgroup, giving both 78 and 156 by moving its subgroups across the cut. New orbit-cover reduction works for any finite group and reduces large even covers to much smaller weighted covers. [Direct checker](sims/verify-middle-invariance-agent21.py). All five full product replays passed. Historical remaining list: 70,90,140,182,234,312,360,364,420,468,480.
 
-- [Dual orbit-cover search and four further splits](im-results/psl2-64-dual-fold-agent21.md): 182,234,364,468 from two compact invariant-factor certificates (each transferred by order two and four). [Standalone direct replay](sims/verify-dual-fold-agent21.py) checks all four 262080-element products. Remaining smaller factors: 70,90,140,312,360,420,480.
+- [Dual orbit-cover search and four further splits](im-results/psl2-64-dual-fold-agent21.md): 182,234,364,468 from two compact invariant-factor certificates (each transferred by order two and four). [Standalone direct replay](sims/verify-dual-fold-agent21.py) checks all four 262080-element products. Historical remaining list: 70,90,140,312,360,420,480.
 
-All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-two q64 certified residual splits. q128 is complete; q64 has seven remaining splits.
+- [Transversal matching fold and two further exact splits](im-results/psl2-64-matching-fold-agent21.md): 90 and 312. The new general perfect-matching criterion transfers an extra factor of two from a subgroup-invariant factor without requiring the second involution to normalize that subgroup. [Direct checker](sims/verify-matching-fold-agent21.py). Remaining smaller factors: 70,140,360,420,480.
+
+All odd prime fields through p=83 are covered by analytic or finite proof; 72 prior direct certificates across ten complete finite cases, plus seven q128 certificates (including the analytic three-bit construction) and twenty-four q64 certified residual splits. q128 is complete; q64 has five remaining splits.
 
 ## Multifold and intermediate k_0
 
