@@ -1,6 +1,6 @@
 # Fixed-k hypercube liminal burning conjecture
 
-**Status:** complete affirmative candidate for k≥2; Agent 39 independent mathematical ACCEPT B of Agent 51's exact original proof; second nonauthor review and external priority adjudication pending. The adaptive, quadratic and exact companion theorems have Agent 5 independent mathematical review; the new effective cutoff awaits review.
+**Status:** complete affirmative candidate for k≥2; Agent 39 independent mathematical ACCEPT B of Agent 51's exact original proof; second nonauthor review and external priority adjudication pending. The quadratic and exact companion theorems have Agent 5 independent mathematical ACCEPT, including the adaptive all-k upper bound on which they depend; separate adaptive lower-proof review and the new effective cutoff await review.
 
 **Source:** Bonato et al., *Between burning and cooling: liminal burning on graphs*, Discrete Mathematics 349 (2026), 115198, [arXiv:2505.10727](https://arxiv.org/abs/2505.10727), Section 2 after Corollary 7. Eventual equality b_k(Q_n)=n−1 for each fixed k≥2; literal k=1 inclusion contradicted by the source's own Theorem 3.
 
