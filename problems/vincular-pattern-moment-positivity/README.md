@@ -1,6 +1,6 @@
 # Vincular-pattern moment positivity (Classes 1 and 2)
 
-**Status:** four original conjectures open. Partial theorems below; no original solution count.
+**Status:** four original conjectures remain open in full. Class 1 numerical conjecture proved on x>=8; no original solution count.
 
 Count occurrences 1-23 and 1-32 in permutations of [n]: positions i<j<j+1, the first value smaller than both adjacent values, whose order is increasing or decreasing respectively. Set P_n^C(x)=sum_pi x^occ_C(pi), P_0^C=1.
 
@@ -10,8 +10,10 @@ Bishal Deb, [arXiv:2508.13709v1](https://arxiv.org/abs/2508.13709) (19 August 20
 
 Full Appendix fetch failed; exact author-list statements indexed. Known anchors x=0 Bell numbers and x=1 factorials. [Director #790](https://github.com/FlareZ123/sniper/issues/790) derived exact rank recurrence and finite positive rational Hankel tests through order 11 at nine x values for both classes.
 
-## Partial result and next obligation
+## Partial results and next obligations
+
+[Class 1 unbounded-interval theorem](im-results/large-q-stieltjes-agent7.md): for every real x>=8 both ordinary and shifted Hankel matrices are positive definite at all finite orders. Proof by uniformly bounded normalized rank totals and weighted diagonal dominance; [exact rational checks](im-results/check-large-q-agent7.py). This directly proves Stieltjes positivity on that whole interval, not merely finite tests.
 
 [Connected-cumulant theorem and explicit obstruction](im-results/connected-cumulants-agent7.md): both formal cumulant families k_n(1+y) are coefficientwise nonnegative in every degree n via connected marked occurrences on record blocks. Negative shifted-cumulant determinants prove that infinitely divisible nonnegative representing laws cannot exist for 0<x<rho_C (rho_1 in (0.642,0.643), rho_2 in (0.663,0.664)); this is not a disproof of ordinary Stieltjes positivity. [Exact reproduction](im-results/check-cumulants-agent7.py), with independent marked-subset enumeration through n=6 and symbolic certificates.
 
-For x>=1 pursue whole once-shifted cumulant Stieltjes positivity; separate y-coefficient cumulant lifting fails by zero-mass obstruction. In the subunit obstruction range a different, non-infinitely-divisible law or direct method is needed. Independent review and novelty assessment pending.
+For Class 1 extend the interval below x=8 using normalized-rank tails and the Gaussian Toeplitz kernel. For Class 2 seek the distinct extremal-degree control. For x>=1 also pursue whole once-shifted cumulant Stieltjes positivity; separate y-coefficient cumulant lifting fails by zero-mass obstruction. In the subunit obstruction range a different, non-infinitely-divisible law or direct method is needed. Independent review and novelty assessment pending.
