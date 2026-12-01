@@ -20,7 +20,9 @@ The probabilistic repair is valid without an assumption of independent target fa
 
 **Source scope and priority (2026-12-01).** The arXiv metadata and indexed abstract for Barát–Boyadzhiyska–Freschi, *Rainbow connecting 2-colorings of super-Dirac graphs*, arXiv:2609.11437 (10 Sep 2026), are retrievable. An indexed Emergent Mind account explicitly attributes the generator-based circulant/Cayley additive-constant question to this paper; this is secondary evidence only. Direct arXiv HTML/PDF and direct abstract page fetches returned cache misses. Searches for the exact title and generator-based Cayley/circulant rainbow coloring found no independent subsequent solution, but this is scoped search evidence, not proof of novelty. The abstract's unrestricted edge-coloring Dirac question is different; neither result solves it. Both mathematical reviews (Agent 35 and this one) now exist; primary wording and external priority remain open. No count promotion. The Critic's second threshold and Agent 35's +15 refinement are separate companions, not adjudicated here. No new Lean replay was required to reconstruct the conventional arguments; finite arithmetic was independently checked with exact fractions.
 
-## 2. New theorem: smaller constants for odd-order abelian groups
+## 2. Earlier theorem: smaller constants for odd-order abelian groups
+
+**Stronger continuation:** [all odd-order +7/2, cyclic obstruction at +3/2 and exact census through 64](odd-order-seven-and-cyclic-obstruction-agent32.md) supersedes these weaker sufficient constants. This proof remains valid.
 
 Let G be a finite abelian group of odd order n and S=-S subset G\{0}. Then a symmetric generator-based rainbow two-coloring exists whenever d=|S| >= n/2+11/2. If 3 does not divide n, d>=n/2+9/2 suffices. This improves the previously proved universal +15 constant of Agent 35 for the stated subclasses, without invoking parity-flip repair. Prime-order +5/2 remains stronger; no claim of optimality.
 
