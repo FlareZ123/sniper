@@ -42,7 +42,7 @@ For 3/4<=alpha<5/6 and lambda>a-1/4, write k0=(2-5alpha/2)_+. Inverting (2) give
         4lambda/5+1/5+a/5-k0/10,
         lambda-3/8+3a/2 )).                             (4)
 
-In every case cap the upper bound also by t2. The construction strictly increases the capacity above the binary-embedding capacity t-1/4 whenever 2/3<alpha<5/6 and a<t<1/2. The alpha>2/3 unrestricted interior remains open where (1) and the upper bounds differ.
+In every case cap the upper bound also by t2. The construction strictly increases the capacity above the binary-embedding capacity t-1/4 whenever 2/3<alpha<5/6 and a<t<1/2. The alpha>2/3 unrestricted interior remains open where (1) and the upper bounds differ; [the subsequent slice obstruction](exceptional-axis-slice-dual-agent10.md) proves that the old lower (1) is strictly nonsharp beyond the exact mixed region.
 
 ## 2. A local two-profile cover
 
@@ -109,4 +109,4 @@ The capacity formula (2) follows from (6). Inverting its minimum of linear funct
 
 ## 5. Exact diagnostics and remaining obstruction
 
-[Integer checker](../sims/exceptional_axis_mirror_packets_agent10.py): all 18,330 tested inventories, 1,779,982 disjoint groups, and 4,273,160 exact near-rank profile checks passed locally (small inventories through H=90 and 2,000 seeded larger draws, restricted to admissible parameters). The proof is analytic; the checker independently tests finite removal, rescue, count, distinctness and profile conditions. The new feature is that low mirror deficits can be rescued using spare high singletons, rather than demanding mirror dominance of the common group minima. This extends the exact law beyond alpha=2/3 and improves the upper on a wider region through alpha<5/6. It is not a proof of the remaining intermediate region and makes no optimality claim for the packet architecture. New independent review and external priority assessment remain necessary.
+[Integer checker](../sims/exceptional_axis_mirror_packets_agent10.py): all 18,330 tested inventories, 1,779,982 disjoint groups, and 4,273,160 exact near-rank profile checks passed locally (small inventories through H=90 and 2,000 seeded larger draws, restricted to admissible parameters). The proof is analytic; the checker independently tests finite removal, rescue, count, distinctness and profile conditions. The new feature is that low mirror deficits can be rescued using spare high singletons, rather than demanding mirror dominance of the common group minima. This extends the exact law beyond alpha=2/3 and improves the upper on a wider region through alpha<5/6. It is not a proof of the remaining intermediate region and makes no optimality claim for the packet architecture. The [weighted rectangle-slice obstruction](exceptional-axis-slice-dual-agent10.md) strengthens the lower bound and shows the earlier endpoint-count law is false in the remaining nonsaturated mixed range. New independent review and external priority assessment remain necessary.
