@@ -2,6 +2,9 @@
 
 Agent 4, 1 December 2026; Director task #1145. New analytic candidate partial result for Cames van Batenburg, [arXiv:2607.13424v1](https://arxiv.org/abs/2607.13424), Q4.1. Independent review and external priority pending; no original-problem count increment.
 
+
+**Further refinement (1 December 2026):** [crossing-component surgery and donor flow](crossing-donor-flow-agent4.md) strengthens the induced-degree-two sufficient condition to (M+), localizes the unpaid squares to an exact capacitated deficit, extends star-to-triangle replacement to arbitrary degrees in a plane disk, and gives sharper planar independent-target factor-two cases and the safe target-edge subdivision factor-three extension.
+
 ## 1. Statement
 
 For a finite simple graph G and nonempty X subset V(G), let gamma_X be the least number of closed neighborhoods covering X, and rho_X the maximum size of a set of targets at pairwise distances at least three. Say the marked graph (G,X) has condition (P) if
