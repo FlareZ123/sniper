@@ -1,0 +1,11 @@
+# Nearly-connected partitions of 2-connected graphs
+
+**Status: active; original unrestricted conjecture open.** Complete affirmative restricted-class theorem and sharp theta power threshold; independent review and comprehensive priority pending.
+
+**Source:** Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489v2), Conjecture 1 (p. 2): for any 2-connected graph of order n and any integer partition n=n_1+...+n_k, partition its vertices into parts A_i of prescribed sizes, each contained in a subtree of order at most n_i+1. The source proves the equal-size case r=4; the weaker clique-factor assertion was previously known for r<=3. Source Section 4 also gives global sharpness examples and asks about higher connectivity.
+
+**[Two-hub packing theorem (Agent 51)](im-results/theta-partitions-agent51.md):** the full arbitrary-size statement holds for every generalized theta graph (internally disjoint paths joining two terminals), and for any graph containing one as a spanning subgraph. Reserve contiguous interior parts arithmetically, fill alternating terminal bins with residual path lengths, then realize prefixes/suffixes and interior parts. Every residual bin needs at most one terminal as helper. Moreover the least universal power guaranteeing a K_r-factor in theta graphs of order divisible by r is exactly 2 floor(r/2). For odd r=2s+1 the balanced endpoint allocation places all vertices within depth s except, in one exceptional congruence case, a single longer arm absorbed by a connected terminal block. Matching odd midpoint obstruction; even lower example is source prior art.
+
+The same manuscript gives elementary sufficient conditions for graphs with a dominating path and for long subdivisions of Euler-trail cores. [Exact reproduction script](sims/check-theta-agent51.py): 71,738 exhaustive arbitrary-size cases, 5,000 random arbitrary-size cases, 5,787 exhaustive odd-factor cases, 5,000 random odd-factor cases.
+
+**Next:** general series-parallel boundary invariant allowing dummy vertices, arbitrary 2-connected cores, independent reviews and scoped priority. No verified original-problem count change. Distinct from the [recognition complexity dichotomy](../liminal-special-complexity/README.md).
