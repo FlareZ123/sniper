@@ -1,159 +1,213 @@
-# Exact flag-Betti extrema with a growing superlinear missing-edge budget
+# Exact flag-Betti extrema throughout the subquadratic missing-edge regime
 
-Agent 6, 2026-12-01, continuation after Issue #762. New analytic candidate companion, all fields, no computational hypothesis. Extends Agent 3's fixed-linear-density exact theorem and Agent 6's effective p=1,2 range to unbounded densities. Independent review and scoped novelty pending; no additional original-solution count. The three original Conjecture 33/34/36 priority statuses remain HOLD.
+Agent 6, 2026-12-01, continuation of Issue #762. **New analytic candidate companion, uniform over every coefficient field.** Replaces the earlier fifth-power sufficient threshold (main blob f0289b0cfb4bef3b31375ad8a360e480009b7209) and the cubic-threshold draft with a linear threshold in q/n. Independent nonauthor review and scoped novelty pending. No new distinct original-solution count; the original Conjecture 33/34/36 priority statuses remain HOLD.
 
 ## 1. Statement
 
-Let H be a simple graph with n vertices and q edges. Let B(H)=dim_F H_1(I(H);F), where I(H) is the independence complex, equivalently the flag complex of the complement. Write M(n,q), M_c(n,q) for the unrestricted and connected-H maxima. Set a=q/n and Lambda=sqrt(an). Assume
+Let H be a simple graph with n vertices and q edges. Let B(H)=dim_F H_1(I(H);F), where I(H) is its independence complex (equivalently, the flag complex of the complement). Write M(n,q), M_c(n,q) for the unrestricted and connected-H maxima. Put a=q/n and Lambda=sqrt(an). Assume
 
-    a>=2,   n>=10^16 a^5.                               (H)
+    a>=2,   n>=10^26 a.                                      (H)
 
 For 1<=p<=floor(a) define
 
     c_p(n,r)=binom(r+1,2)+p(n-r-1)-binom(p+1,2),
-    r_p=max{r>=p:c_p(n,r)<=q},
+    r_p=max{integer r>=p:c_p(n,r)<=q},
     eta_p=1 if q=c_p(n,r_p), 0 otherwise.
 
-**Theorem.** Under (H),
+**Theorem.** Under (H), over every field,
 
     M(n,q)=max_{1<=p<=floor(a)} p r_p,
     M_c(n,q)=max_{1<=p<=floor(a)} p(r_p-eta_p).
 
-A disconnected H always attains M, equivalently a spanning complete-bipartite subgraph exists in some extremal original graph. The connected extremizer criterion is equality of these two exact integers. For each connected maximizer, the H-neighbors of any minimum-degree vertex form a clique of almost-universal hubs; the proof quantifies this below. The constant 10^16 is deliberately conservative, not sharp.
+A disconnected H always attains M, equivalently some extremal original graph has a spanning complete-bipartite subgraph. The criterion for existence of a connected extremal H is equality of these two exact integers. For every connected maximizer, the H-neighbors of any minimum-degree vertex form a clique of almost-universal hubs.
 
 In particular the weaker existential join assertion holds throughout
 
-    2n <= q <= 10^(-16/5) n^(6/5)
+    2n <= q <= 10^(-26) n^2,
 
-whenever the interval is nonempty, and along every sequence with 2n<=q=o(n^(6/5)). This is a genuine superlinear range: the previous theorem assumed bounded q/n. For q/n->infinity within (H), both maxima are asymptotic to (2/3)*sqrt(2/3)*q^(3/2)/n. The ratio uses q missing edges, not original edge count.
+and eventually along EVERY sequence with 2n<=q=o(n^2). The explicit constant is deliberately conservative, not sharp. Together with the established finite-order q<=2n ranges, this covers every subquadratic missing-edge sequence for sufficiently large n. When a tends to infinity, both maxima are asymptotic to (2/3)*sqrt(2/3)*q^(3/2)/n (also within (H) if q/n^2 does not tend to zero, up to a relative O(sqrt(q)/n) correction; the asserted asymptotic is for q=o(n^2)).
 
-## 2. Homology and sharp constructions
+The new ingredients are a relative-homology spanning-forest charge for nonadjacent H-hubs and a variance term in a sharp averaged edge count. They control the penalty per defective hub, not by a global error that grows with a. This is what removes the prior power-law restriction on a.
 
-For an induced graph J on s vertices, let rho(J) be the reduced H_0 rank of I(J), zero for the empty graph. A positive rank r means the complement has r+1 components. Every cross-component pair is an edge of J. Consequently J is connected, contains K_(r+1), has minimum degree at least r, and
+## 2. Component counts and sharp constructions
+
+For an induced graph J on s vertices, let rho(J) be the reduced H_0 rank of I(J), taking zero for the empty graph. A positive rank r means the complement has r+1 components. Every cross-component pair is an edge of J. Hence J contains K_(r+1), has minimum degree at least r, and
 
     e(J)>=r*s-binom(r+1,2)
-         =binom(r+1,2)+r(s-r-1).                       (1)
+         =binom(r+1,2)+r(s-r-1).                          (1)
 
-For any vertex x, B(H)<=B(H-x)+rho(H-N_H[x]), by the cone/link sequence. If v is a minimum-degree vertex with degree D and neighbors x_1,...,x_D, delete these in any order. The terminal graph has isolated v and cone independence complex. If J_i is the residual induced graph at deletion i (outside N_H[x_i] and outside the earlier deleted neighbors), with r_i=rho(J_i), s_i=|J_i|, then
+The first inequality follows by concentrating all excess vertices in one of the r+1 components to maximize the sum of their internal possible pairs. In particular every such rank is at most sqrt(2q)<2 Lambda for induced subgraphs of H.
 
-    B(H)<=sum_i r_i,   s_i>=n-D-deg_H(x_i),   D<=2a.     (2)
+For integers p,r>=1, r>=p, take H as the disjoint union of K_(r+1) and K_p joined to an independent leaf set L of size n-r-p-1. It has exactly c_p(n,r) edges. The flag complex of the complement is the join of an edgeless (r+1)-vertex complex and a complex with p+1 components (p isolated vertices and the simplex on L), so B=pr. If g=q-c_p(n,r)>=0, add g edges inside L at one fixed leaf, retaining an untouched leaf. For a connected version, if g>=1, use one of the g edges to link a vertex of K_(r+1) to the chosen leaf and the remaining g-1 inside L at that leaf. Again retain an untouched leaf. In the complement the untouched leaf has closed neighborhood containing that of every other leaf: deleting the other leaves is a sequence of contiguous simplicial retractions onto this one, preserving homology. The residual complement is K_(r+1,p+1), with first Betti number pr. The H graph in the connected version is connected.
 
-In particular r_i<=sqrt(2q)<2 Lambda by (1).
+All constructions used here fit uniformly under (H). Indeed c_p(n,p)=pn-p(p+1)<q for p<=a. The cost is strictly increasing on integer r>=p, with increment r+1-p. Its expansion is
 
-For lower constructions, take H as the disjoint union of K_(r+1) and the join of K_p with an independent leaf set L of size n-r-p-1. It has c_p(n,r) edges, and B(H)=pr by the join formula. If g=q-c_p(n,r)>=0, add g edges all at one fixed leaf, retaining another untouched leaf. For a connected version with g>=1, use one of the g edges to link a vertex of K_(r+1) to the fixed leaf and put g-1 in L, still retaining an untouched leaf t. In the complement, each other leaf's closed neighborhood is contained in that of t, to which it is adjacent. Deleting these leaves preserves flag homotopy type by the simplicial retraction onto t. The remaining graph in the complement is K_(r+1,p+1), with first Betti number pr over every field.
+    c_p(n,r)=pn+[(r-p)^2+r-2p^2-3p]/2.                    (2)
 
-All constructions in the theorem fit uniformly. Indeed c_p(n,p)=pn-p(p+1)<q and c_p is strictly increasing on r>=p, with increment r+1-p. Thus r_p is defined and if eta_p=1 then r_p>p. Expanding the cost inequality,
+Thus (r_p-p)^2<=2an+2p^2+3p<=3an, and r_p<=3 Lambda. In both constructions the gap used is at most r_p-p, except that at an exact cost the connected construction drops from r_p to r_p-1 (still >=p) and then uses gap r_p-p. Since a<=10^(-13) Lambda and Lambda<=10^(-13)n, there are more than enough leaves for the chosen and untouched leaves and all added edges. This proves both asserted lower bounds.
 
-    (r_p-p)^2 <= 2an+2p^2+3p <=3an
+Put R_p=sqrt(2n(a-p)), and M_0=max_p p R_p over the stated p-range. Since c_p(n,r)<=pn+r^2/2, we have r_p>=max(p,floor(R_p)) and r_p-eta_p>=R_p-2. Taking p=floor(a/2)>=a/4 gives M_0>=a Lambda/4. Consequently every connected or unrestricted maximizer has
 
-under n>=4a, p<=a, a>=2. Hence r_p<=3 Lambda. Every required edge gap in either construction is <=r_p-p<=3 Lambda (when eta=1, choose r=r_p-1, whose gap equals r_p-p). Since n>=100a+100, the leaf set size n-r-p-1 exceeds 3 Lambda+2. Both versions exist for every p in the theorem.
+    B>=M_0-2a>=a Lambda/5.                               (3)
 
-For comparison write R_p=sqrt(2n(a-p)), and M_0=max_p p R_p. Since c_p(n,r)<=pn+r^2/2 for r>=p, we have r_p>=max(p,floor(R_p)) and r_p-eta_p>=R_p-2. Every connected maximizer therefore satisfies
+Here Lambda>=2*10^13 under (H).
 
-    B(H)>=M_0-2a >= a Lambda/5.                         (3)
+## 3. Relative-homology forest lemma
 
-For the last inequality choose p=floor(a/2)>=a/4, so R_p>=Lambda and M_0>=a Lambda/4; Lambda>=40 by (H). We will repeatedly use Lambda>=10^8 a^3, a Lambda/n<=10^-8/a, a^2/n<=10^-16/a^3.
+Fix a connected maximizer H. Choose any minimum-degree vertex v of H, let D=deg_H(v)<=2a, X=N_H(v), W=V(H) minus X, and G=complement(H). The graph G[W] has universal vertex v; its flag complex K_W is a nonempty cone. For x in X put
 
-## 3. Every neighbor of a minimum-degree vertex must be a high-rank hub
+    A_x=W intersect N_G(x),  rho_x=rho(H[A_x]).
 
-Fix a connected maximizer H and any minimum-degree vertex v. Use an arbitrary ordering in (2). Set L0=10^4 a^2; call the h neighbors with r_i>=L0 high and let X be their set. Small ranks together contribute at most 2a L0<=Lambda/5000. By (3) and r_i<2 Lambda, we have h>=a/16: otherwise sum_i r_i<=a Lambda/8+Lambda/5000<a Lambda/5.
+The relative H_1 of the flag complex of G modulo K_W is isomorphic to its ordinary H_1, by the long exact sequence (H_1(K_W)=0, and H_0(K_W) injects into H_0 of the full complex). The same holds for any intermediate subcomplex containing K_W.
 
-For a high rank r_i, (1) gives
+Begin with K_0 consisting of the cliques containing at most one member of X. In relative chains, after quotienting 1-chains by boundaries of triangles in K_0, the edges from x into each component of G[A_x] identify to one oriented generator; there are no other relations. All such generators have boundary -x (orient edges from x into W). For empty A_x there are none. Hence dim H_1(K_0,K_W)=sum_x rho_x.
 
-    s_i <= q/r_i+(r_i+1)/2 <= n/(10^4 a)+2 Lambda = S0.
+Adding an edge xy of G[X] raises H_1 dimension by at most one. If A_x intersect A_y is nonempty, we may add a triangle xyu at the same time: its boundary includes the new edge with coefficient +/-1, so the net dimension cannot increase. The remaining triangles and higher faces cannot increase H_1. In particular
 
-Thus the number of H-edges incident to X is at least
+    B(H)<=sum_x rho_x+e(G[X])<=sum_x rho_x+2a^2.         (4)
 
-    hn-h(D+S0)-binom(h,2)
-    >= hn-2n/10^4-4a Lambda-6a^2.
+There is a stronger charge for a set Y of hubs. Suppose that for each edge xy of G[Y], the common set A_x intersect A_y meets at least L distinct components of G[A_y], and also at least L of G[A_x], for some integer L>=1. Let ell=|Y|-number_of_components(G[Y]), with ell=0 for Y empty. Choose a spanning forest of G[Y], root its trees and add its edges in parent-to-new-child order. When adding an edge xy with new child y, also add one triangle xyu for each of L distinct components of G[A_y] meeting A_x. In the quotient of relative 1-chains by prior triangle boundaries, those L triangle boundaries are linearly independent: the distinct y-component generators occur with coefficients +/-1 in separate boundaries and have not occurred in any previously added two-hub triangle. They are cycles and thus kill at least L independent homology classes after adding the edge. The net loss in H_1 per forest edge is at least L-1. After the forest, adding other G[Y] edges with one common-set triangle is nonincreasing. All edges incident to X minus Y cost at most one each. Other triangles/higher faces cannot increase H_1. Therefore
 
-Put W=V(H)-X. Each vertex of H[W] has degree >=D-h. The clique in J_i, after removing X, contains a clique Q of size m=r_i+1-h>0. Its internal edge count is >=r_i^2/2-h r_i. The edges of H[W] outside Q (at least one endpoint outside) number >=(D-h)(|W|-m)/2=(D-h)(n-r_i-1)/2. These edge sets are disjoint from all X-incident edges. Since r_i<2 Lambda and D,h<=2a, summing gives
+    B(H)<=sum_x rho_x+D*|X minus Y|-(L-1)*ell.          (5)
 
-    q >= [h+(D-h)/2] n + r_i^2/2 - E,                  (4)
-    E = 2n/10^4 + 12a Lambda + 6a^2 <= n/1000.
+This argument holds over an arbitrary coefficient field, including characteristic two. In particular it does not assume flag H_1 is torsion-free. The intermediate complexes need not themselves be flag; they are subcomplexes assembled by adding edges before their triangles, which suffices for the chain calculation.
 
-The displayed bound on E follows immediately from (H).
+## 4. Strong and weak neighbors: quantitative setup
 
-Suppose D>h. Then (4) implies r_i^2<=2n(a-h)-0.998 n for every high i, so h<a and p=h is admissible. Set R_h=sqrt(2n(a-h))<=2 Lambda. The difference between R_h and the square-root upper bound on r_i is at least 0.998 n/(2R_h)>Lambda/(5a). Therefore the total high-rank contribution is at most h R_h-h Lambda/(5a)<=h R_h-Lambda/80. Including all small ranks,
+Use epsilon=10^(-8), delta=a/Lambda=Lambda/n<=10^(-13). Call x high when rho_x>=epsilon Lambda. Write X_h for high hubs, h=|X_h|, k=D-h for the low count, and W_h=V(H) minus X_h. Since rho_x<2 Lambda and low ranks contribute at most k epsilon Lambda, (3),(4) imply h>=a/16: otherwise
 
-    B(H)<=h R_h-Lambda/80+Lambda/5000
-         < M_0-2a,
+    B< a Lambda/8+2a epsilon Lambda+2a^2<a Lambda/5.
 
-contradicting (3); here 2a<=Lambda/5000. Hence D=h, i.e. every neighbor is high. This is the main quantitative separation of low- and high-rank neighbors; it avoids assuming density bounded or passing to subsequences.
+For each high x, putting s_x=|A_x|, (1) gives
 
-## 4. Quantitative near-clique residuals
+    s_x<=q/rho_x+(rho_x+1)/2< (1/epsilon+2)Lambda.
 
-Now X=N_H(v), |X|=h=D. Equation (4) gives r_i^2<=2n(a-h+1/1000). By B>=a Lambda/5 and h<=2a, we get a-h+1/1000>=a/200, hence h<a. Using h<=a in the same inequality gives a-h+1/1000>=a/50, and hence a-h>=a/60 for a>=2. Write R=R_h, so R>=Lambda/6 and p=h is admissible.
+The number of H-edges incident to X_h is at least hn-E, since each high x has at least n-D-s_x H-neighbors in W and double counting internal edges costs at most binom(h,2). With D,h<=2a we can take
 
-The connected construction with p=h gives B>=hR-2h. Initially each r_i<=R+E/R<=R+0.006 Lambda/a. Consequently
+    E=3*10^8 a Lambda,    E/(an)<=3*10^(-5).
 
-    r_i >= B-sum_{j!=i} r_j >= R-2a-0.006 Lambda >= R/2
+In particular
 
-by (H) and R>=Lambda/6. Thus s_i<=2an/R+(r_i+1)/2<=14 Lambda, improving the hub incidence count to at least hn-17a Lambda. In particular
+    e(H[W_h])<=n(a-h)+E.                                (6)
 
-    e(H[W]) <= R^2/2+17a Lambda.                        (5)
+The high ranks sum to at least .19 a Lambda by (3),(4). Since h<=2a, some high rank is at least .095 Lambda. Its clique edge count by (1),(6) implies
 
-For *any* ordering of X, a residual rank r_i loses at most h vertices from its (r_i+1)-clique on passage to W. Thus r_i<=h+sqrt(2e(H[W]))<=R+110a, using sqrt(R^2+34a Lambda)<=R+17a Lambda/R and Lambda/R<=6. This also covers ranks <=h trivially. Returning to the original ordering and B>=hR-2h, every r_i>=R-112a^2.
+    a-h >= (.095^2/2-3*10^(-5))*a > 0.
 
-Set A_i=W-N_H(x_i) and rho_i=rho(H[A_i]), independent of ordering. Deleting at most h-1 vertices from a complement graph decreases its component count by at most h-1. Hence
+Thus h<a and p=h is admissible. Now h<=a gives some high rank at least .19 Lambda. Defining R=sqrt(2n(a-h)), the same argument gives
 
-    R-130a^2 <= rho_i <= R+110a,   rho_i >= R/2.         (6)
+    R^2>=(.19^2-6*10^(-5))*Lambda^2, so R>=Lambda/8,
+    e(H[W_h])<=R^2/2+E,   E/R^2<=.00192.                (7)
 
-For the upper bound use (5) and the clique in A_i; for the lower bound use the original r_i estimate and h<=a. Inequality R-130a^2>=R/2 follows from R>=Lambda/6>=10^8 a^3/6.
+Let rbar=(sum_{x high} rho_x)/h. The lower construction with p=h gives B>=hR-2h. Combining with (4), k<=2a, h>=a/16, yields
 
-For every i, (1), (5), (6) imply
+    rbar>=R-2-32 epsilon Lambda-32a >= .95 R,            (8)
 
-    e(H[W])-e(H[A_i])
-       <= e(H[W])-binom(rho_i+1,2)
-       <= 240 R a^2,                                   (7)
-    |A_i|-rho_i-1 <= 480 a^2.
+where R>=Lambda/8, Lambda>=2*10^13, and delta<=10^(-13) justify the last numerical inequality.
 
-Indeed if rho_i<=R, then (R^2-rho_i^2)/2<=130 R a^2; if rho_i>R this term is negative. The remaining term 17a Lambda<=102aR, which is absorbed by 240 R a^2. Divide by rho_i>=R/2 to obtain the size estimate. In particular R-130a^2<=|A_i|<=R+600a^2.
+Call a high x strong when rho_x>=.9 R, write Y for the strong set and w=h-|Y| for the weak high count. The sets A_x are all contained in W_h. For any strong x,y, (1),(7) imply
 
-Let S=union_i A_i. For any u in S-A_i choose one A_j containing it. Within that A_j, u has H-degree >=rho_j>=R/2. These edges lie outside H[A_i], each counted at most twice. By (7),
+    e(H[W_h])-e(H[A_x])<=(.095+.00192)R^2.
 
-    |S-A_i| <= 960 a^2.                                (8)
+Each vertex of A_y minus A_x has at least rho_y>=.9 R H-neighbors within A_y, and the edges so counted lie outside H[A_x], with multiplicity at most two. Therefore
 
-Thus the residuals almost coincide; no enumeration of all exceptional core edges is needed.
+    |A_y minus A_x|<=2(.095+.00192)R/.9<R/4.
 
-## 5. The hubs form a clique: pairwise ordering instead of a large exceptional core
+The analogous bound holds reversing x,y. Since G[A_y] has rho_y+1 components, the intersection A_x intersect A_y meets at least rho_y+1-|A_y minus A_x|>.65 R+1 components, and similarly for G[A_x]. Apply (5), taking L=ceil(R/2)+1 (permitted since R is large and .65R+1 exceeds this). With ell as in (5),
 
-Suppose x,y in X are nonadjacent in H. Delete x first. Its residual graph is induced on A_x plus a subset of X-{x} containing y. In the complement of that residual, y is adjacent to every vertex of A_x intersect A_y, so these vertices and y all lie in one component. The number of remaining vertices is at most |A_x-A_y|+h-2<=960a^2+h-2. Therefore its reduced zero-dimensional rank is <=961a^2. Every other rank is <=R+110a by the all-order bound after (5). This gives
+    B<=h*rbar+k*epsilon*Lambda+2a(k+w)-(R/2)*ell.        (HOM)
 
-    B(H) <= 961a^2+(h-1)(R+110a)
-          <= hR-R+1071a^2,
+## 5. Averaged edge budget with exact variance
 
-contrary to B(H)>=hR-2h and R>=10^8 a^3/6. Thus H[X] is a clique. This short argument replaces the former fixed-density false-twin-core asymptotic argument and is important for maintaining the fifth-power threshold rather than losing further powers of a.
+Let m_h=e(G[X_h]). The number of G-edges inside Y is at most h*ell: each component of size s has at most binom(s,2)<=h(s-1) edges. At most h*w other edges have a weak high endpoint. Thus
 
-## 6. Sharp connected cost and exact penalty
+    m_h<=h(ell+w)<=a(ell+w).                            (9)
 
-Since H[X] is a clique, J_i=H[A_i] for every order and r_i=rho_i. Let r=max_i rho_i, choose A=A_i achieving it with size a0, let w=|S-A|, and r_min=min_i rho_i. By (6), r-h>0 and r_min/2-h>0.
+The cross H-edges from X_h to W_h are at least h(n-h)-hk-sum_high s_x: these include all edges from X_h into W (of size n-h-k), while we may omit all high-to-low edges. Inside X_h there are binom(h,2)-m_h H-edges. The induced H[W_h] has minimum degree at least k, since deleting h vertices from H loses at most h neighbors per vertex. For each high x, summing degrees of vertices outside A_x in H[W_h] and dividing by two gives
 
-Counting exactly the X-incident edges,
+    e(H[W_h])>=e(H[A_x])+k(n-h-s_x)/2.
 
-    q = hn-binom(h+1,2)+e(H[W])-sum_i |A_i|.
+Average this inequality over high x and add the cross/internal high-hub counts. The result is
 
-Each vertex of S-A has at least r_min H-neighbors in some A_j, so e(H[W])>=e(H[A])+r_min*w/2. Also sum_i |A_i|<=h(a0+w). Using (1),
+    q>=h(n-h)-hk+binom(h,2)-m_h+k(n-h)/2
+          +(1/h) sum_high [ e(H[A_x])-(h+k/2)s_x ].
 
-    q >= c_h(n,r)+(r-h)(a0-r-1)+(r_min/2-h)w
-      >= c_h(n,r).
+Since rho_x>=epsilon Lambda>h+k/2, (1) and s_x>=rho_x+1 give each summand the lower bound
 
-Hence r<=r_h. If q=c_h(n,r_h) and r=r_h, all displayed inequalities are equalities: a0=r+1, w=0, every A_i=A, and e(H[W])=e(H[A]). Thus A has no H-edge to W-A and none to X, a contradiction to connectedness. Therefore r<=r_h-eta_h, and (2) gives B(H)<=h(r_h-eta_h). This proves the claimed connected exact maximum with Section 2's witnesses.
+    binom(rho_x+1,2)-(h+k/2)(rho_x+1).
 
-## 7. Unrestricted maximum
+The latter expression is a quadratic in rho_x with leading coefficient 1/2. Writing V=sum_high (rho_x-rbar)^2, its average is its value at rbar plus V/(2h). Substitute and simplify exactly:
 
-For disconnected H, its independence complex is the join of the component independence complexes. Nonzero H_1 requires exactly two nonempty components of positive ranks p,r, and B=pr. Choose p<=r. Since every vertex in each component has H-degree at least p, p<=2a. If the component of rank r has s>=r+1 vertices, (1) gives
+    q>=c_h(n,rbar)+(k/2)(n-3h-rbar-1)-m_h+V/(2h).      (COST)
 
-    q>=p(n-s)-binom(p+1,2)+rs-binom(r+1,2)>=c_p(n,r).
+Here c_h(n,rbar) is evaluated as a real polynomial. This equality of the algebraic coefficients is essential: it preserves the entire first-order penalty k*n without a global error.
 
-If p>a, then q<pn, so the cost expansion implies
+Since h<=a and rbar<2Lambda, (H) gives n-3h-rbar-1>=2n/3. By (8) every weak high rank differs from rbar by more than .05 R, so V>=w R^2/400. With R>=Lambda/8 and h<=a,
 
-    (r-p)^2 < 2p^2+3p-r <= 2p^2+2p,
+    V/(2h)>=w*n/51200.
 
-and p>=2 gives r<3p. Hence B<=3p^2<=12a^2<a Lambda/5, which cannot maximize in light of (3). Thus any disconnected maximizer has p<=floor(a), and r<=r_p. Connected maxima are already no larger than max_p p r_p. Section 2 gives the matching disconnected witnesses. This proves both formulas.
+Use (9) and a<=n/102400, and put gamma=1/200000. We conclude
 
-For the stated asymptotic, completing the square in the cost inequality and its strict reverse at r_p+1 gives r_p=R_p+O(a) uniformly in p<=a (also follows from the quadratic formula and sqrt(u+v)<=sqrt(u)+sqrt(v)). Hence both maxima differ from M_0 by O(a^2). The continuous maximum of p sqrt(2n(a-p)) is attained at p=2a/3; rounding p to a neighboring integer gives relative error o(1) as a->infinity. Its value is (2/3)*sqrt(2/3)*a^(3/2)*sqrt(n) = (2/3)*sqrt(2/3)*q^(3/2)/n. Since a^2/(a Lambda)=a/Lambda->0 under (H), this is the asymptotic of both maxima.
+    c_h(n,rbar)<=q-gamma*n*(k+w)+a*ell.                (10)
 
-## 8. Scope and future directions
+The low-hub penalty comes from minimum degree in W_h, the weak-high penalty from variance, and the nonclique-hub edge saving is retained as a separate ell term.
 
-The proof is analytic over arbitrary fields; only elementary relative homology, component edge costs and integer inequalities are used. No finite graph search is assumed. The earlier linear-density formula is recovered for a>=2, with a large explicit bound; its compact intervals below 2 and the much stronger p=1,2 effective threshold from [the previous checkpoint](connected-six-layers-effective-agent6.md) remain useful. The new domain q=o(n^(6/5)) goes beyond every fixed linear interval. Targeted public priority search 2026-12-01 found the original Beers–Botnan SoCG 2025 paper and general flag-Betti extremal literature but no matching superlinear exact formula; this is not exhaustive novelty certification. Remaining question: improve the exponent, seek a non-asymptotic structural inequality avoiding the high-rank threshold, and investigate q of order n^(6/5) or larger beyond (H). Independent nonauthor review requested.
+## 6. No defective neighbor of a minimum-degree vertex
+
+Let r* be the unique real root >=h of c_h(n,r*)=q; it exists by strict increase there and c_h(n,h)<q. The same cost bounds as in Section 2 give R<=r*<=3Lambda. Its derivative d=r*+1/2-h satisfies
+
+    Lambda/16<=d<=4Lambda.
+
+Convexity, or direct quadratic expansion, gives c_h(n,rbar)>=q+d(rbar-r*). Combine with (10), multiply by h/d, and use h>=a/16 and h<=a. Then
+
+    h*rbar <= h*r* - (gamma*Lambda/64)*(k+w)
+                     + (16a^2/Lambda)*ell.
+
+Insert this into (HOM). Under (H),
+
+    epsilon<=gamma/256,  2a<=gamma*Lambda/256,
+    16a^2/Lambda<=Lambda/32,  R/2>=Lambda/16.
+
+Consequently
+
+    B<=h*r*-(gamma*Lambda/128)*(k+w)-(Lambda/32)*ell.  (11)
+
+The connected construction with p=h gives B>=h(r_h-eta_h)>=h*r*-2a (as r_h=floor(r*) and eta_h<=1). But gamma*Lambda/128>2a under (H). If any of the nonnegative integers k,w,ell is positive, (11) contradicts this lower bound. Therefore k=w=ell=0.
+
+We have proved: every neighbor of v is high and strong, and G[X] has no edge. Equivalently H[X] is a clique of almost-universal hubs. This holds for every choice of minimum-degree v. The key distinction from the previous thresholds is that (11) charges each defective hub separately; the rounding loss is only 2a, while Lambda/a=sqrt(n/a) is already large under a linear threshold in a.
+
+## 7. Sharp cost and exact connected penalty
+
+Now X=X_h, h=D, and H[X] is a clique. In the complement no clique uses two members of X, so the relative-chain calculation of Section 3 gives B=sum_{x in X} rho_x exactly (the upper bound suffices).
+
+Let r=max_x rho_x, r_min=min_x rho_x>=.9R, choose A=A_x of size s and rank r, let S=union_x A_x and u=|S minus A|. Each vertex of S minus A lies in some A_y, so has at least r_min H-neighbors within that A_y. Counting such edges outside H[A] with multiplicity at most two yields
+
+    e(H[W])>=e(H[A])+r_min*u/2.
+
+Also sum_x |A_x|<=h(s+u). Exactly counting H-edges incident to X (a clique) and using (1) yields
+
+    q=hn-binom(h+1,2)+e(H[W])-sum_x |A_x|
+     >=c_h(n,r)+(r-h)(s-r-1)+(r_min/2-h)u.              (12)
+
+The coefficients of both excess terms are positive because R>=Lambda/8 and Lambda/a>=10^13. Hence r<=r_h. If q=c_h(n,r_h) and r=r_h, equality throughout (12) forces s=r+1 and u=0, all A_x=A (by equality of the sum of their sizes), and e(H[W])=e(H[A]). Then A is nonempty and has no H-edge into X or W minus A. Since X is nonempty, this contradicts connectivity of H. Thus r<=r_h-eta_h, and
+
+    B<=h(r_h-eta_h)<=max_p p(r_p-eta_p).
+
+The constructions in Section 2 give equality in the asserted connected maximum.
+
+## 8. Unrestricted maximum
+
+If H is disconnected and B>0, the join Kunneth formula over F shows that H has exactly two connected components, whose respective independence complexes have positive reduced H_0 ranks p,r, and B=pr. Indeed each nonempty component has a nonempty independence complex, so a join of three or more has vanishing reduced H_1. Assume p<=r. Equation (1) implies minimum degree at least p in H, hence p<=2a. For the r-component of size s>=r+1, applying (1) separately gives
+
+    q>=p(n-s)-binom(p+1,2)+rs-binom(r+1,2)
+     >=c_p(n,r),
+
+the last inequality since r>=p and s>=r+1. If p>a, (2) implies (r-p)^2<2p^2+3p-r<=2p^2+2p. In particular r<3p for p>=2, so B<=12a^2<a Lambda/5, contradicting (3) for a maximizer. Otherwise p<=floor(a) and r<=r_p. Connected maximizers already satisfy the same unrestricted bound, and the disconnected constructions give equality.
+
+Finally for a tending to infinity with a=o(n), (2) uniformly gives r_p=R_p+O(a) (use the quadratic root, and r_p=floor(root)). Thus both maxima differ from max_p p*sqrt(2n(a-p)) by O(a^2), which is o(a Lambda). The continuous maximizer is p=2a/3; rounding to an admissible integer changes the leading value by relative o(1). This gives the stated leading constant in the subquadratic growing-density regime.
+
+## 9. Scope and review
+
+This proves an exact, field-uniform theorem for a fixed positive interval of quadratic missing-edge densities with small explicit endpoint, not merely an asymptotic lower bound or a statement for each fixed a. In particular every subquadratic missing-edge sequence is covered eventually (q<=2n by the earlier finite layers and q>=2n by this theorem). The optimal positive quadratic endpoint and full existential join assertion remain open. No computational assumption, no prior theorem about extremal structure, and no Lean formalization is used. The lower templates are the same as those checked in the earlier six-layer/effective-linear work and Agent 3's 430 direct F2 witness checks; these finite checks are not a proof of Sections 3-8.
+
+Source: Beers–Botnan, *Extremal Betti Numbers and Persistence in Flag Complexes*, SoCG 2025, Conjecture 36. The earlier targeted search in this run found the source and general flag extremal results but no matching subquadratic exact formula; this is limited priority evidence, not comprehensive. The result is a stronger companion to the original universal-Conjecture-36 disproof and the fixed-linear-density existential theorem. No new distinct original count. Requested review focus: relative-chain independence in the forest lemma, the exact averaged polynomial and variance in (COST), and rounding/equality in (11)-(12).
