@@ -6,6 +6,7 @@
 
 ## Strongest current conclusions
 
+- [Exact constant-one phase diagram](im-results/constant-one-phase-agent33.md): for all m,r>=2 Hermitian tuples, C_p=1 exactly for all p when n=1, for 1<=p<=3 when n=2, and for p=1,2 when n>=3. In particular every other finite p already fails for two complex 3x3 matrices with real symmetric Cartesian parts; n=2 fails exactly above p=3. Weighted Pauli support with Schur complement and an explicit star Lyapunov perturbation give analytic proofs; [exact algebra and rational p=3/2 certificate](sims/check-constant-one-phase-agent33.py). This strengthens the earlier Pauli subquadratic theorem and four-dimensional lower family. The numerical constants in the strict region are not yet determined.
 - [Positive-map theorem](im-results/positive-map-sharp-endpoint-agent33.md): uniform c_p <= 2^|1/4−1/(2p)| via a self-adjoint completely positive Hilbert–Schmidt contraction and rank-two trace estimate. c_1=c_2=1 already follow from prior results.
 - Exact c_infinity(m,n)=2^(1/4) for all m>=2,n>=4, attained by two explicit complex four-dimensional matrices with real symmetric Cartesian parts.
 - [Pauli support theorem](im-results/pauli-sharp-endpoint-agent33.md): exact c_infinity(m,2)=3/(2sqrt2) for every m>=2, attained by a pair of matrices with rational real and imaginary parts. The proof uses a sharp single-pair linear support inequality, uniform in the number of summands.
@@ -16,4 +17,4 @@
 
 ## Remaining obligations
 
-Determine c_infinity in dimension 3; resolve the finite-p gap, including whether c_p=1 for 1<p<2 in dimensions n>=3. The elementary m=1 or n=1 cases are 1. Seek independent reconstruction and literature priority. Scoped searches on 2026-12-01 found no direct solution of the operator endpoint; Bourin–Lee's hybrid and unitary-orbit results have different left or right sides. No verified-count increment.
+Determine c_infinity in dimension 3; resolve the finite-p gap, namely sharp numerical constants throughout the strict region in the exact phase diagram. The elementary m=1 or n=1 cases are 1. Seek independent reconstruction and literature priority. Scoped searches on 2026-12-01 found no direct solution of the operator endpoint; Bourin–Lee's hybrid and unitary-orbit results have different left or right sides. No verified-count increment.
