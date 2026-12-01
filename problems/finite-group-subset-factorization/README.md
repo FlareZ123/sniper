@@ -17,6 +17,8 @@ The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.
 - [Subgroup-doubling matching theorem](im-results/subgroup-doubling-matching-agent21.md): any subgroup H of even index gives an exact split of size 2|H|. This handles all 4d splits for even PSL2(q) with d dividing q+1.
 - [Involution fold](im-results/psl2-odd-71-79-agent21.md): a normalizing subgroup commuting with the searched factor can be absorbed on the opposite side, reducing the double-coset count.
 
+- [Uniform invariant-projective-transversal theorem](im-results/psl2-projective-transversal-agent21.md): for H of order h and nonsplit e=(q+1)/d, an invariant exceptional set of size t<=d with h|(d-t) suffices for exact factor size he when q>16(h+M+1)^2 d^(2M), M=max(1,h,t). Tame Kummer cover realizes arbitrary prescribed colors; includes new mixed-torus, affine, dihedral and subfield families. [Exact independent replay](sims/verify-projective-orbits-agent21.py) of 21 residual splits at q=512,1024,4096. Also q+1 prime implies CFS by the existing Borel criterion (q=256,65536). Candidate partial theorem; reviews/priority pending.
+
 ## Exact finite cases
 
 - [PSL(2,32) and exact k_0=2](im-results/psl2-even-factorizations-agent21.md): eight explicit reduced certificates plus subgroup criterion. [Data](im-results/certificates-32.json), [direct-product verifier](sims/verify.py).
@@ -55,4 +57,4 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 pr
 
 ## Next obligations
 
-Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the next unresolved fields q>=256. For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.
+Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the remaining unresolved fields q>=512 (q=256 and q=65536 follow from the Borel criterion). For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.

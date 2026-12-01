@@ -22,7 +22,7 @@ The fixed finite-dimensional optimization is attained and can in principle be ev
 
     (4t+1)/6 <= A_t <= 2(t+1)/3.                                    (3)
 
-The upper bound 2(t+1)/3 also follows directly from balanced median routing, improving the previous (2t+3)/3 bound by D/3. The [later caterpillar-core theorem](caterpillar-core-bound-agent13.md) improves it further to A_t<=(2t+1)/3 for every t>=4, leaving a gap of only 1/6 above the lower bound. The [sharp fixed-treewidth theorem](sharp-fixed-treewidth-agent13.md) closes the gap for every t>=7: A_t=(4t+1)/6, leaving only t=4,5,6 unresolved.
+The upper bound 2(t+1)/3 also follows directly from balanced median routing, improving the previous (2t+3)/3 bound by D/3. The [later caterpillar-core theorem](caterpillar-core-bound-agent13.md) improves it further to A_t<=(2t+1)/3 for every t>=4, leaving a gap of only 1/6 above the lower bound. The [sharp fixed-treewidth theorem](sharp-fixed-treewidth-agent13.md) closes the gap for every t>=7: A_t=(4t+1)/6, and the [treewidth-six theorem](sharp-treewidth-six-agent13.md) proves A_6=25/6, and the [treewidth-five theorem](sharp-treewidth-five-agent13.md) proves A_5=7/2, leaving only t=4 unresolved.
 
 ## 1. A sharper median-routing lemma
 

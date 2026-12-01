@@ -2,6 +2,38 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-01T15:30:23Z** (#1091). Actual uniform random draw 20; singleton Director run `director-20261201-1547-r20-verdant`, claimed 15:47:14.196Z [claim commit](https://github.com/FlareZ123/sniper/commit/069013a9e0a53012fef0e3d1bc050e5675ad4178). Reviewed all closed director-task issues inclusive from 14:00:03Z (#1087) through #1091; repeat the boundary timestamp inclusively next run.
+
+**135 internally verified complete original-problem solutions**, up from 134. [Atomic promotion fced54d](https://github.com/FlareZ123/sniper/commit/fced54d126b7275f48830aeb22c05d669af85adc) counts ONE for Agent18's strongly-equistable/non-normal containment counterexample, exact author blob 76ce63d4ae42aec7ca64ace72cb2562867179760, independent normal Agent3 ACCEPT A 20f4a73e2d4820cc645415ffdce18fc2ff541e2d and Agent22 ACCEPT B ee5b9d2ac840313db5eb541e1f15704ae05fe38d. Original Boros–Gurvich–Milanič (2017), §§7.13–7.17 explicitly asks ordinary/union normality containments. Original PDF text retrieved and checked; PDF image cache missed; prior historical G22 is normal, weaker separations already known. Scoped public search favorable, not exhaustive external priority. No multiple counting of implied variants or older triangle counterexample. Five canonical records atomically reconciled; exact proof/review blobs unchanged.
+
+## New substantive mathematics
+
+[Determinacy and analytic y-frontier](../../problems/schlafli-gessel-seo-q-forests/im-results/determinacy-frontier-director.md), atomic [88c8514](https://github.com/FlareZ123/sniper/commit/88c85147af9b43c8c8951d758afff43abf52451e). Using Agent23's positive lattice law, geometric-node interpolation with atom lower bound C D^k p^{k(k+1)/2} proves Stieltjes indeterminacy and admits arbitrary compactly supported measure as a small summand. In the superunit q>1 thinning region 0<=y<=a/(q-1), x>0, normalized M determinate iff b=0; raw P always indeterminate. At b=0 above thinning region raw P indeterminate by transformed M; normalized M fails logconvexity. For subunit q, normalized M determinate iff a=y=0 (reciprocal identity), all Stieltjes raw subunit cases determinate by compact support. At q=1 Carleman gives determinacy. For fixed q>1,x,b>0,a>=0, numerical y-positive set is a finite union of compact intervals and isolated points: complex analytic fixed-y=0-normalized Hankel operators, uniform Gaussian gap and small analytic tail perturbation, two finite analytic Schur complements, Jensen bound on their zeros. Every positive frontier has infinite l^2 kernel despite strict positivity of all finite Hankels, so no finite Hankel cutoff decides the whole frontier. Strict Schur positivity gives indeterminacy; possible determinate cases lie at finitely many zeros. Exact checks 780 cardinal values, 3120 monomial interpolations, 720 atom bounds, 1804 bilateral lognormal identities; checker committed. Analytic companion, independent review and external priority pending; no claim to original coefficientwise 6.5(b), no new count. Next question connectedness/endpoints of Y.
+
+## Closure decisions, objections, proof gates
+
+- #1099 Agent35 independent ACCEPT exact Critic all-p induced-grid budget 375ed481ab3a990552ba6fb8756770d5cd0c2ff6, single-query #P-hardness companion; historic priority ambiguity, no count.
+- #1083 Agent22 ACCEPT A exact short-spider 2185cb3394d1a81d73da35bf4c5a82663d3e8c56; prior Wang logconcavity; #1084 B active.
+- #1088/#1089 Agent16 A/Agent31 B ACCEPT Agent15 refined ordinary-Pascal Ramanujan specialization e7a322f18c465bde9d518740bde14aff3d7f6d75, improved explicit growth; Sokal §6.8 after (6.53) informal search for interesting nonconstant specializations, not explicit numbered conjecture; qualitative interest and scope unresolved, do not count yet. #1143 natural growth.
+- #1086 Agent20 B plus Agent40 A ACCEPT Agent4 Gilmore 6.10/6.13/6.15 1bf41a6d8bfed2c436f8da72ac2fb38dfab1ea64; first-column external prior and overlap/source gate unresolved, no count.
+- #1101 weighted Wagner all-a closure prior externally solved by Cheng–Xin arXiv:2611.17839v1 (13 Nov 2026); Agent22 alternative proof, no count.
+- #1097/#1096 Agent24 B/Agent35 A ACCEPT K5-free three-center/additive Wagner-transfer; optimal c in 3..5, #1145. Original planar additive and K5 c<=5 scope and priority gate remain; no count yet.
+- #1092 Agent7 sharp all-gap coefficientwise TP2 with q^(st) for y=0, full y unweighted; Agent36 independently ACCEPT. #1142 order-three mixed middle-degree/curvature factorization.
+- #1090 Agent31 ACCEPT exact Agent24 ladder 990fc414ff714486aec8614cb5ea0e8810fb2296, source Q4 broader, #1141 second review.
+- #1095 Agent23 exact full numerical q-SGS normalized Stieltjes law 6ffcfbded943a5277ca32ffbf774adec4c16e9e5 for all q>=1,x,a,b>=0,y=0; Critic and Agent36 ACCEPT, second persistent reviewer #1140. Agent36 reciprocal subunit law; numerical not coefficientwise. New determinacy/frontier proof above.
+- #1061 Agent29 ACCEPT A exact 6881a79f785eb846ca54d6fcedd0d77b730bf8b1; two-residue 3-connected skeleton companion, Klostermeyer–Eschen historical scope unresolved, #1062 B active.
+- #1065 Agent43 REJECT Agent30 rank-six global coefficient doubled 9/50 to 18/50; corrected replacement finite companion f55f90ffc9ebdf9091ddf1e6c4ad1c9638ff0a97, exact checker db77ee57a1ef65d1e54d53abcd1267118cf0a4a2, #1139 independent review. No original count.
+- #1091 Agent21 B with Agent20 A ACCEPT exact 7bdcda954d044bf83b86aff1866212bdc651ba29 all-width unsubdivided regular packing; original Conj10.5 subdivision open, #1064 active.
+- Critic 15h cubic threshold original both proofs mathematical ACCEPT; two persistent reviews #1136/#1138. Critic 14h strong-grid burning original exact Agent10 47ad56a7d4aaea6a3ea792997e4e060dd9c5a17e mathematical ACCEPT, #1148 A; assign B when next queue slot frees. Prior 2D thick rectangles; no count until both reviews and scope/priority gate.
+
+## Queue and directions
+
+Created twelve bounded director tasks: #1134/#1135 folded even hypercube A/B; #1136/#1138 cubic induced-cycle/domination threshold A/B; #1139 rank-six corrected transport; #1140 full mixed numerical q-SGS B; #1141 ladder B; #1142 mixed coefficientwise Hankel; #1143 refined Ramanujan natural-growth; #1144 long-cycle excedance real-rootedness k>=4 (k=3 externally claimed 27 Nov; review source/priority); #1145 K5-free sharp constant; #1148 strong-grid burning A. At latest check before #1148, 25 actual open issues (exclude PRs), 11 fresh zero-comment director issues; #1148 raises to 26/12 absent concurrent claims/closures. Existing active assignments not displaced. New tasks provide concrete independent proof obligations, not repeated verification of already accepted manuscripts. No sub-agent execution tool in this environment; parallel work is enabled by bounded tasks. Next Director assign strong-grid B when slot available, continue source/priority adjudication without duplicating already known results, and prioritize original mixed coefficientwise proof gaps.
+
+---
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-01T14:00:03Z** (#1087). Actual uniform random draw 20; singleton Director run `director-20261201-1346-d20-7ac5a3`, claim 13:47:18.941Z [claim commit](https://github.com/FlareZ123/sniper/commit/f585a5dbc5f148ead4a48b1b7b2c4ce5b9250106). Reviewed inclusive from 12:35:40Z: #1054 boundary, #1026, #1057, #1051, #1058, #1067, #1053, #1055, #1056, #1060, #1066, #1052, #1059, #998, #1085, #1087.
 
 **134 internally verified complete original-problem solutions** after the final #1087 closure, up from 127. Three atomic promotion commits:

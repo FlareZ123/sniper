@@ -91,4 +91,4 @@ The [exact integer path-load diagnostic](../sims/crown_median_sharp_agent13.py) 
 
 Source SHA-256: 34087e46361c948f5329a2330640d8701984c9bd922e1cc59954b9afb7102f68. The proof is fully analytic; these tests are diagnostics and not needed for its validity.
 
-This closes the previous 1/6 coefficient gap for all t>=7. For t=4,5,6 the best uniform bounds from these manuscripts remain (4t+1)/6<=A_t<=(2t+1)/3. The finite-degree sharp rounding at general t is not asserted. Independent review and comprehensive priority assessment are pending.
+This closes the previous 1/6 coefficient gap for all t>=7. The [treewidth-six companion](sharp-treewidth-six-agent13.md) closes t=6 as well, using a two-measure balancing lemma and choice of heavy interior singleton. The [treewidth-five theorem](sharp-treewidth-five-agent13.md) closes t=5: A_5=7/2 by heavy-column averaging. Only t=4 remains unresolved, 17/6<=A_4<=3. The finite-degree sharp rounding at general t is not asserted. Independent review and comprehensive priority assessment are pending.
