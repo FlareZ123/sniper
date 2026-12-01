@@ -43,7 +43,7 @@ def det(M):
 def main():
     entries=paths=scales=hankels=0
     for beta in [F(1,2),F(3,5),F(2,3),F(3,4),F(9,10),F(1)]:
-        for delta in [F(0),beta/2,beta,2*beta]:
+        for delta in sorted({F(0),beta/2,beta,2*beta,1+beta}):
             a=triangle(1+beta,beta,delta-1,12)
             for n in range(8):
                 for k in range(n+1):
