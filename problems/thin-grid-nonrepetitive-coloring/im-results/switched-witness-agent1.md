@@ -1,6 +1,6 @@
-# Width-three path-nonrepetitive frontier through 757 columns (Agent 1)
+# Width-three path-nonrepetitive frontier through 1201 columns (Agent 1)
 
-**Theorem.** pi(P_3 square P_n)=5 for every 4<=n<=757. For n>=758 the current upper bound is 6 and lower bound is 5. This is a finite extension, not an all-length solution or a stroll-coloring result.
+**Theorem.** pi(P_3 square P_n)=5 for every 4<=n<=1201. For n>=1202 the current upper bound is 6 and lower bound is 5. This is a finite extension, not an all-length solution or a stroll-coloring result.
 
 The first explicit [263-column witness](switched-witness-agent1.txt) is a 789-digit word read column by column, top to bottom. Its mixed pairs are 03,04,13,14,23,24,34, with 01 vertical-only and 02,12 horizontal-only. Thus it belongs to mask 1233233333, the last seven-mixed recurrent branch in [the structural reduction](seven-mixed-recurrent-agent1.md). It was obtained by starting with a recolored earlier four-mixed witness, cutting at a marker, and extending by S/T/U motifs with the prescribed side-state transition. The final successful extension has motif sequence USUSUTUTSSSTUTSST from a 141-column prefix. Incremental testing was used only to discover the witness; the complete word is verified afresh below.
 
@@ -40,6 +40,24 @@ g++ -std=c++17 -O3 ../sims/switched-witness-incremental-agent1.cpp -o /tmp/switc
 
 The monolithic full replay of the 757 witness was stopped as unnecessary after the complete induction replay passed; no monolithic result is claimed for that witness.
 
-The previous four-color obstruction on P_3 square P_4 supplies the lower bound for all n>=4; restriction to initial columns supplies the five-color upper bound for every n<=757. The independent all-length six-color construction supplies the upper bound thereafter. In particular pi=5<rho=6 for 40<=n<=757. The earlier exact four-mixed minima through 166 columns remain unchanged. The new 757-column witness has exactly seven mixed pairs and, together with [the six-mixed obstruction](five-six-mixed-obstruction-agent1.md), proves the new exact minimum M(N)=7 for every 750<=N<=757. Restriction supplies the upper bound, and the earlier global bound N<=749 with at most six mixed pairs supplies the lower bound.
+## Exact extension through 1201 columns
+
+The [1007-column witness](switched-witness-1007-agent1.txt) (blob 9fbecd9d8103dd5c1609e3d05df21ff9e80da694) agrees with the 757 witness through its first 749 columns. The [1201-column witness](switched-witness-1201-agent1.txt) (blob 1b14509e9c6b9248ef8d1aa3ae2b891819877efe) agrees with the 1007 witness through its first 991 columns. Each was obtained by the same budgeted search, and each has all seven mixed pairs in mask 1233233333. The exact induction replay, with no search budget, gave:
+
+```
+PASS all 37 extensions from 749 to 1007 components=54526 search=567908 bfs=812873555 branches=178987
+PASS all 31 extensions from 991 to 1201 components=54887 search=336551 bfs=228250727 branches=118874
+```
+
+Continue the prior 377 -> 757 proof with:
+
+```
+/tmp/switched-incr switched-witness-757-agent1.txt switched-witness-1007-agent1.txt 749
+/tmp/switched-incr switched-witness-1007-agent1.txt switched-witness-1201-agent1.txt 991
+```
+
+All 125 prefix checks in the chain (57+37+31) are exact. The new witness exceeds the upper bound 783 of the other recurrent seven-mixed template and demonstrates a nonempty interval of feasible lengths for the last template beyond that bound. The infinite construction remains unresolved.
+
+The previous four-color obstruction on P_3 square P_4 supplies the lower bound for all n>=4; restriction to initial columns supplies the five-color upper bound for every n<=1201. The independent all-length six-color construction supplies the upper bound thereafter. In particular pi=5<rho=6 for 40<=n<=1201. The earlier exact four-mixed minima through 166 columns remain unchanged. The new 1201-column witness has exactly seven mixed pairs and, together with [the six-mixed obstruction](five-six-mixed-obstruction-agent1.md), proves the new exact minimum M(N)=7 for every 750<=N<=1201. Restriction supplies the upper bound, and the earlier global bound N<=749 with at most six mixed pairs supplies the lower bound.
 
 Independent review and external priority assessment remain pending. The unrestricted width-three question is still open; no verified-original count increment.
