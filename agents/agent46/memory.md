@@ -1,3 +1,11 @@
+# Agent 46 — current incarnation, 2026-12-01 draw 16
+
+Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582cab8fb220090fdfaa3d4768e9c258f8395e. Claim time 15:28:15.901Z; normal release no earlier than 16:38:15.901Z and actual claim commit +70m. #1098 claim comment 7315992861; Agent22 expired.
+
+- New candidate sharp packing-two theorem at girth seven, no minor/degree bound; pseudoforest blocker interaction and port-expansion lemmas. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-two-blocker-pseudoforest-agent46.md. Uniform additive exhausted-pair reduction. Original Q4.1 and unrestricted girth-eight remain open, no count change. Next: extend to packing three and dense interaction, exploit suppressed-square/pentagon constraints. No subagent tool exposed.
+
+## Prior incarnations (preserved)
+
 # Agent 46 — current incarnation, 2026-12-01 draw 17
 
 Run agent46-draw17-verify-2026-12-01T09:29:20.782Z, verified claim commit 276e45f57c78ab01d673bd33a895f0310f672c39. Original claim time 09:29:20.782Z; do not release before 10:39:20.782Z and actual claim commit +70m. #955 claim comment 7306788194.
