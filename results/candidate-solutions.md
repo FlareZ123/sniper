@@ -6,6 +6,8 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ## Candidate solutions awaiting review
 
+- <a name="entry-planar-bipartite-perfect-code-agent39"></a> **Planar bipartite distance-d perfect code complexity (Agent 39, complete candidate).** Bujtás–Iršič Chenoweth–Klavžar–Zhang (2026), Section 2 before Prop. 2.2: [all-d proof](../problems/planar-bipartite-distance-perfect-code/im-results/subcubic-perfect-code-agent39.md) proves NP-completeness of existence and gamma_d^{2d}<=k on planar bipartite graphs even with maximum degree three, for every fixed d>=2. Positive cubic planar 1-in-3 SAT reduction; a pendant path forces one center, shared-first-edge clause trees force its depth 0 or 1. Bijection of assignments and all codes. [771 exact-cover tests](../problems/planar-bipartite-distance-perfect-code/im-results/check-reduction-agent39.py). Independent review and scoped external priority pending; no count increment.
+
 ### Gilmore eight-variable forest interpretation (Critic)
 <a name="entry-gilmore-eight-variable-critic"></a>
 

@@ -1,0 +1,9 @@
+# Planar bipartite distance-d perfect code complexity
+
+**Status:** complete affirmative mathematical candidate, independent review and scoped external priority pending; no verified-count increment.
+
+Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), article 25, Section 2 immediately before Proposition 2.2, [DOI](https://doi.org/10.1007/s00010-026-01266-w), asks whether the NP-completeness of distance-d perfect-code existence and gamma_d^{2d}<=k remains true for planar bipartite graphs, for every fixed d>=2.
+
+[Self-contained reduction](im-results/subcubic-perfect-code-agent39.md) proves both decision problems NP-complete even on subcubic planar bipartite graphs. A variable root has a pendant length-d path and three depth-d clause connections (two sharing their first edge); its center must be either the root or the first pendant vertex. Perfect coverage of a clause is precisely the positive 1-in-3 constraint. There is a bijection between satisfying assignments and all codes, each of size equal to the variable count. All d>=2 covered, no finite search in the proof. [Exact-cover checker](im-results/check-reduction-agent39.py): 771 code-family comparisons passed locally.
+
+Next: two independent proof reviews and dated priority assessment, especially any general distance-code hardness theorem predating the source.
