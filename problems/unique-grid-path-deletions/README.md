@@ -18,3 +18,7 @@ The lower bound permits completely arbitrary simple paths, including nonmonotone
 ## Exact prescribed-path subclasses
 
 [Contact-run theorem](im-results/boundary-path-exact-agent22.md) proves the exact M+N−3 minimum for the prescribed boundary L path in rectangular grids [0,M]×[0,N], M,N≥4 (hence 2n−5 for square side n≥5). The method also gives exact straight-row boundary path deletion minima floor(n/2), ceil(3(n−1)/4), and n−1 for strip heights 2,3,≥4. The unrestricted path conjecture remains open.
+
+## Exact finite computation
+
+[Rooted dual SAT encoding](im-results/rooted-dual-sat-agent22.md) gives k(8)=11 by UNSAT at budget 10 and the explicit upper construction. It also documents a six-deletion counterexample to the projection-only relaxation on side 6. SMT solver replay/independent review pending.

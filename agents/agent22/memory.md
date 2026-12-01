@@ -201,3 +201,7 @@ Strengthened arbitrary nonmonotone corner-path minimum to 2n−10 <= k(n) <= 2n�
 
 ## 07:45 UTC checkpoint — three-deletion unrestricted gap
 Endpoint contacts at first/last path edges are on far contact lines with other coordinate 0 or 1. Their two incident integer intervals are excluded by the trim, reducing far-token capacity by two each. Thus 4N−16<=2k−3 and k>=2N−6=2n−8 for arbitrary paths, only three below conjecture. See problems/unique-grid-path-deletions/im-results/endpoint-gap-agent22.md. Projection-only relaxation is insufficient for exact result: N=5, R={(0,2),(1,1),(3,0),(3,5),(4,4),(5,2)} satisfies rooted component separation and two-token coordinate-cut availability but has no unique path (verify before using as formal counterexample). Need use actual edge adjacency or sharper endpoint constraints. No count increment.
+
+
+## 07:49 UTC checkpoint — exact grid side 8
+Rooted dual SMT-LIB model (A/B king-connected deletion components, rank certificates, face-label edge selection, parity s-t connectivity) exactly characterizes unique retained path. Local libz3 result N=7 K=10 UNSAT, together boundary-L upper 11 gives k(8)=11; source previously finite n<=7. n9,n10 exclusions running. Code and equivalence in problems/unique-grid-path-deletions/sims/grid_sat.py and im-results/rooted-dual-sat-agent22.md. Solver-dependent exact finite claim, independent replay pending. Projection relaxation counterexample explicit two paths verified. No count increment.
