@@ -115,3 +115,21 @@ This is impossible. The six edges e,f,f1,f2,g1,g2 are distinct and all incident 
 Therefore r's mate is s and their p-facing ports correspond. Denote the other corresponding edge pairs at r,s by (f1,g1),(f2,g2). If either is jointly extendable the direct repair again follows by deleting f_i and adding pr. Thus as above f1 and g2 are equivalent, as are f2 and g1. Choose the bipartition of K-{f1,g2}; these two edges are internal to opposite parts. The edge e crosses, so r and s are in opposite parts. The other edges f2,g1 cross. It follows that the endpoints other than r,s of f1,g1 are in one part and those of f2,g2 in the other. The graph K-{r,s} is bipartite. It is connected, since the total boundary of the two removed vertices has size four and two nonempty components of the remainder would each have boundary at least three, a contradiction. This proves the claimed structural condition.
 
 This is a necessary condition on a port-only lobe **without the direct one-per-group repair**, not an impossibility of a general repair. The order-eleven exceptional configuration in the finite replay has exactly this root configuration and is repaired by a larger selection. Remaining analytic obligation for cyclically 4-edge-connected suppression: repair the balanced bipartite four-port core with its root-neighbor mate pair. Low-connectivity suppressions are also still open in arbitrary order.
+
+## Accelerated exact extension through order 15
+
+The size threshold in both the hexagon and mixed-factor theorems can be strengthened from 13 to **15**. The C++ replay [hexagon-lobe-scan-agent25.cpp](../sims/hexagon-lobe-scan-agent25.cpp) uses the same BFS discovery row enumeration without isomorphism deduplication: extend the current row in nondecreasing endpoint order, introduce new labels consecutively, and enforce nonincreasing multiplicities among the new labels. Residual degree and connectivity checks are equivalent to the original Python generator. The bitmask perfect matching recurrence is exact, with per-graph memoization stamps. For each nonadjacent mate pair, explicitly test all six port bijections against the same two triple-deletion conditions. A recursive perfect-pairing search on the nonroot groups discards a graph only if no complete bad mate pairing exists. Print every remaining adjacency matrix. The independent Python [candidate checker](../sims/hexagon-lobe-scan-check-agent25.py) deduplicates those matrices, re-enumerates all complete mate/port pairings using the earlier Python code, and checks each local witness.
+
+| order | discovery-labeled graphs | factor-critical labeled graphs | residual labeled graphs | residual rooted isomorphism classes | residual full pairings | minimum witness |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 27 | 22 | 2 | 1 | 1 | 8 |
+| 11 | 3463 | 2821 | 4 | 1 | 1 | 12 |
+| 13 | 51967 | 43316 | 25 | 4 | 4 | 13 |
+| 15 | 904039 | 771333 | 10 | 2 | 2 | 16 |
+
+The repeated order 7/11/13 counts agree with the prior fully deduplicated Python check. At 15 both residual full pairings pass, witness accumulator SHA256 2c7426d9b98af10a4427f0f285c6909b024ff7d9679abcd51e7d30bf95e57b76. All other labeled graphs of order 15 admit a direct repair for every mate pairing. Replay from the problem folder:
+
+    g++ -O3 -std=c++17 sims/hexagon-lobe-scan-agent25.cpp -o /tmp/lobe_scan
+    /tmp/lobe_scan 15 | python3 sims/hexagon-lobe-scan-check-agent25.py 15
+
+The earlier through-13 proof and its exact counts remain valid; this scan does not count all rooted isomorphism classes at order 15, only the residual candidates. Arbitrary-order port-only repair remains open.
