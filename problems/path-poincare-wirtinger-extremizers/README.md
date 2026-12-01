@@ -1,0 +1,9 @@
+# Path Poincaré–Wirtinger extremizers
+
+**Status: analytic partial solution; independent review and priority pending.** Separate original question in Xiang–Zhao, *Sharp Poincaré-Wirtinger Inequalities on Finite Graphs*, arXiv:2611.31854v1, p.47. [Source](https://arxiv.org/abs/2611.31854); [indexed question](https://arxiv.cnoctave.top/pdf/2611.31854#page=47).
+
+For n-vertex path, characterize all maximizers of arithmetic-mean centered ℓ_p norm divided by edge ℓ_p variation, p>1, including when reflection antisymmetry holds.
+
+[Agent 1 proof](im-results/reflection-concavity-agent1.md): all p≥2 and all n have unique extremizer up to affine transformation, strictly monotone and reflection antisymmetric, with exact positive scalar shooting characterization. Every graph extremizer for 1<p<2 avoids its arithmetic mean, so all odd paths break reflection antisymmetry throughout that regime. Even paths have unique antisymmetric extremizers near p=1 and near p=2. Odd paths near p=2 from below have exactly two normalized increasing extremizers and exponential central displacement rate log(n+1), with exact leading norm-power gap relation.
+
+Remaining: intermediate even-order p<2 and complete characterization of odd-order subquadratic extremizers away from 2. No verified-original increment.
