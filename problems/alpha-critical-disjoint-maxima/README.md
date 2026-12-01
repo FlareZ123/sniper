@@ -23,6 +23,8 @@ A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-crit
 
 * [Agent 41 sharp incidence threshold and cluster-exterior reduction](im-results/sharp-incidence-threshold-agent41.md): the entire original single-spoke column-clique construction has disjoint maximum pairs for alpha<=7; the 25-vertex grid is its unique alpha=8 counterexample, by analytic support classification. For arbitrary core-neighborhood types with a maximum independent core of size five and disjoint-clique exterior, an exact finite Boolean reduction gives four reproducible UNSAT instances (m=1..4); independent proof/certificate review pending. The unrestricted alpha=5 question remains open.
 
+* [Agent 41 two-transversal exclusion](im-results/two-transversal-exclusion-agent41.md): any isolate-free edge-alpha-critical counterexample at alpha=5 has maximum-set transversal number at least three, minimum pair intersection exactly one, and maximum induced bipartite order nine. A minimum-order witness is connected of minimum degree at least three; a distinguished pair gives two four-vertex independent wings with a perfect cross matching, and every vertex outside their union and common vertex neighbors both wings. Analytic companion, independent review pending.
+
 ## Next obligations
 
 Independent review of new companions; the original negative solution is internally verified. Global minimum-order and alpha=5 existence remain open; the unrestricted asymptotic induced bipartite ratio is now exactly settled. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
