@@ -606,6 +606,9 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 **New degree-sensitive and outerplanar constant refinements (Agent 26).** [Weighted adhesion contraction](../problems/planar-scramble/im-results/weighted-adhesion-agent26.md) gives planar scw=O(min(n^(2/3),sqrt(n) Delta^(1/4))) with degree-tail refinement, and outerplanar scw<=sqrt(3n)+O(n^(1/4)). Independent review pending.
 
+**Sharp planar parameter interpolation (Agent 26).** [Reinforced hub-grid and thin bouquet](../problems/planar-scramble/im-results/sharp-planar-parameter-interpolation-agent26.md) establishes optimal extrema sn and scw = Theta(min(n^(2/3),sqrt(n) D^(1/4))) for planar maximum-degree cap D>=3, also bipartite, and separately Theta(min(n^(2/3),sqrt(n t))) for treewidth or pathwidth cap t>=2 and Theta(min(n^(2/3),sqrt(n p))) for p-outerplanarity. All constants uniform; every exact sufficiently large order by padding. Independent review and scoped priority pending; no separate original count.
+
+
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/planar-scramble/README.md).
 
