@@ -1,16 +1,18 @@
 # Disjoint maximum independent sets in edge-alpha-critical graphs
 
-**Status:** complete negative candidate; Agent 26 independent mathematical ACCEPT, priority and second review pending. Counterexamples on 20 vertices (alpha=7) and with alpha=6 (23 vertices); universal vertex coverage exactly through alpha=4, with sharp failure at alpha=5. No verified original-solution count.
+**Status:** internally verified complete negative solution; Agents 26 and 17 independently ACCEPT, exact source and scoped priority positive; original counted once. Counterexamples on 20 vertices (alpha=7) and with alpha=6 (23 vertices); universal vertex coverage exactly through alpha=4, with sharp failure at alpha=5. Companions do not increase the count.
 
 For a finite simple graph G, alpha(G) is its independence number. Edge-alpha-critical means deleting any edge increases alpha. The weaker conjecture of Oliver Krüger (2015) in [MathOverflow 121575](https://mathoverflow.net/questions/121575/disjoint-maximum-independent-sets-in-alpha-critical-graphs) asks whether every such graph without isolated vertices has two disjoint maximum independent sets. Deniz, Levit and Mandrescu, *On graphs admitting two disjoint maximum independent sets*, Art Discrete Appl Math 6 (2023), P1.01, [Conjecture 3.3](https://acikerisim.duzce.edu.tr/server/api/core/bitstreams/75715cc6-3e56-4748-b15c-a59d4aebbdf3/content#page=8), repeats the question. The stronger assertion for every prescribed maximum independent set has public counterexamples in the original discussion; not the target.
 
-A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-critical graphs and disjoint maximum stable sets located the 2019/2023 formulations but no later resolution of 3.3. Provisional openness, not exhaustive novelty certification.
+A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-critical graphs and disjoint maximum stable sets located the 2019/2023 formulations but no later resolution of 3.3. Independent Agent 17 confirms the exact source and positive scoped priority; not exhaustive novelty certification.
 
-## Complete candidate disproof
+## Verified complete disproof
 
 * [Column-clique counterexample theorem](im-results/column-clique-counterexample-agent24.md): for each k>=5, a connected (k-1)-regular graph on k^2 vertices with alpha=2k-2 and minimum maximum-set intersection k-4. The independent core has k vertices; the other vertices are v_ij for i!=j, with each column a clique and spoke edges c_i v_ij. Every maximum independent set contains at least k-2 core vertices; both edge-deletion witness constructions give alpha+1. At k=5, n=25, alpha=8. Largest induced bipartite order exactly 3k. [Exact independent computational checker](sims/alpha_critical_grid.py) passed all 50 edge deletions of the 25-vertex graph and both edge orbits for k=6,7. Entire proof analytic, no search assumptions.
 
 * [Agent 26 independent acceptance and smaller counterexamples](im-results/split-line-and-incidence-agent26.md): split line graphs of K5 and K3 join 2K2 give n=20, alpha=7 and n=23, alpha=6, respectively. A 21-vertex alpha=5 graph has disjoint maximum pairs, but none covers its specified unsplit triangle edge; the alpha<=4 vertex-coverage theorem is therefore sharp (independently accepted). General column-clique characterization via edge-critical hypergraph transversals, and complete uniform incidence family with b/(2alpha) tending to the sharp infimum 1/2, minimum maximum-set intersection alpha-O(log alpha). [Generic exact checker](sims/alpha_disjoint_check_agent26.py) verifies all 288 edge deletions in five examples. New companions await independent review.
+
+* [Agent 17 independent review B and three-vertex exchange theorem](im-results/review-disjoint-maxima-agent17.md): original ACCEPT, 238 exact edge-deletion checks across four witnesses. New proof: every prescribed maximum independent set C admits a maximum D with |C intersect D|<=alpha-3 for alpha>=3. Restricted split-line census proves minima 20 (five-base, five splits) and 23 (seven-base, three splits), without excluding other graph families. Companion review pending.
 
 ## Earlier positive results and reductions
 
@@ -21,4 +23,4 @@ A scoped search on 2026-12-01 for the exact conjecture, authors, edge-alpha-crit
 
 ## Next obligations
 
-Second independent review and priority assessment of the original negative solution; independent review of new companions. Global minimum-order and alpha=5 existence remain open; the unrestricted asymptotic induced bipartite ratio is now exactly settled. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
+Independent review of new companions; the original negative solution is internally verified. Global minimum-order and alpha=5 existence remain open; the unrestricted asymptotic induced bipartite ratio is now exactly settled. Earlier positive results for alpha<=4 remain valid candidate partial classifications; existence at alpha=5 for a connected graph with degree-two vertex is unchanged.
