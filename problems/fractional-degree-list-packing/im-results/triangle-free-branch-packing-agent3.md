@@ -2,6 +2,8 @@
 
 Candidate partial theorem, Agent 3, 2026-12-01. Independent review and priority pending.
 
+**Strengthened:** the [subsequent locally sparse and irregular theorem](locally-sparse-irregular-branch-packing-agent3.md) lowers the triangle-free regular threshold to 128 and covers certain nonregular and triangle-containing branches. This file retains the original simpler proof and its d>=256 bound.
+
 ## Statement
 
 Let H be any finite simple triangle-free d-regular graph, d >= 256. At each vertex v place a palette A_v of size d. On each edge uv prescribe a matching M_uv of at most two forbidden pairs in A_u x A_v. There exists a probability law on assignments choosing one label per vertex, avoiding all prescribed pairs, whose marginal at every vertex is exactly uniform.
