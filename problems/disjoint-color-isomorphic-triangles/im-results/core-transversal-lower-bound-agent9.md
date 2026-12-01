@@ -92,46 +92,38 @@ This contradicts (5), completing the induction. No limiting or probabilistic ste
 ## 5. Stronger theorem using full triangle avoidance
 
 **Theorem.** For every integer $n\ge2$, full avoidance requires
-$$g(n)\ge n^{5/7}/100.$$
+$g(n)\ge n^{3/4}/100.$
 
 The repeated-color theorem above actually applies to the weaker minimum $f(n)$, where only repeated-color types are forbidden, because its induction uses no rainbow-type condition.
 
 First, the elementary estimate $f(t)\ge\sqrt t/4$ holds for $t\ge2$: by Section 2, each color has at most $3kt+t/2$ edges, counting core-incident edges and the exterior matching. Consequently $t-1\le6k^2+k\le7k^2$, which implies the estimate.
 
-Suppose full avoidance holds and $k<c n^{5/7}$, with $c=1/100$. If $n<16$, this contradicts $k\ge1$; assume $n\ge16$. Call an edge internal if both endpoints belong to the core of its own color. Every other edge is a cross edge or belongs to an exterior matching. The elementary estimate and (2) give
-$$
+Suppose full avoidance holds and $k<c n^{3/4}$, with $c=1/100$. If $n<16$, this contradicts $k\ge1$; assume $n\ge16$. Call an edge internal if both endpoints belong to the core of its own color. Every other edge is a cross edge or belongs to an exterior matching. The elementary estimate and (2) give
+$
 \sum_{a,v\in S_a}\sqrt{d_a(v)}
 \le4\sum_{a,v\in S_a}h_a(v)+\sum_a|S_a|\le15k^2.
-$$
+$
 This includes exterior degree one. The total number of noninternal edges is at most
-$$
+$
 B=15k^2\sqrt n+kn/2
-\le (15c^2+c/2)n^2=0.0065n^2,
-$$
-since $10/7+1/2<2$.
+\le (15c^2+c/2)n^2=0.0065n^2.
+$
 
 Set $R=24k^2/n$, and remove vertices with $r(v)>R$. The surviving vertex set $U$ has size at least $7n/8$, by the total membership bound. The number of triangles of $K_U$ is at least $(3n/4)^3/6=27n^3/384$, since $|U|-2\ge3n/4$ for $n\ge16$. At most $nB$ triangles contain a noninternal edge. Thus there are strictly more than $n^3/16$ triangles with all three edges internal.
 
-Write $I_{ab}=|U\cap S_a\cap S_b|$. This symmetric matrix satisfies
-$$
-\sum_a I_{ab}=\sum_{v\in U\cap S_b}r(v)\le3kR=72k^3/n.
-$$
-For each ordered color triple $(a,b,c)$ choose a three-vertex transversal $T_{abc}$ consisting of one representative triangle of multiset type $\{a,b,c\}$, or the empty set. All triangles of this type meet the transversal. Consider ordered triples $(x,y,z)$ of distinct vertices in $U$ whose edges $xy,yz,zx$ have colors $a,b,c$, respectively, and are all internal. Necessarily
-$$
-x\in U\cap S_a\cap S_c,\quad
-y\in U\cap S_a\cap S_b,\quad
-z\in U\cap S_b\cap S_c.
-$$
-At least one of $x,y,z$ belongs to $T_{abc}$. Fixing that vertex (at most three choices) and bounding each other vertex by its corresponding intersection, the number of ordered triples is at most
-$$3(I_{ab}I_{bc}+I_{ab}I_{ac}+I_{ac}I_{bc}).$$
-This holds also for repeated colors. Summing over the three colors and using symmetry and the row-sum bound bounds the number of ordered triples, hence also the number of unordered all-internal triangles, by
-$$
-9\sum_b\left(\sum_a I_{ab}\right)^2
-\le46656 k^7/n^2
-<46656 c^7 n^3<n^3/16.
-$$
-Contradiction.
+For each unordered multiset of three colors choose a three-vertex transversal $T$ consisting of one representative triangle of that type, or the empty set. All triangles of that type meet $T$. For each all-internal triangle choose a vertex $x$ lying in its type's transversal; let $yz$ be the opposite edge (orient it by an arbitrary fixed vertex order). Fix $y,z$. The color $b$ of $yz$ is fixed. Since $xy$ and $xz$ are internal, their colors $a,c$ respectively belong to the palettes $\{a:y\in S_a\}$ and $\{c:z\in S_c\}$. There are at most $r(y)r(z)$ choices for the ordered pair $(a,c)$. For every such choice, the type $\{a,b,c\}$ is fixed and hence there are at most three possible $x$ in its transversal. This bounds the number of triangles assigned to the edge $yz$ by $3r(y)r(z)$. Summing over unordered pairs in $U$, the number of all-internal triangles is at most
+$
+3\sum_{\{y,z\}\subseteq U}r(y)r(z)
+\le \frac32\left(\sum_{v\in U}r(v)\right)^2
+\le \frac{27}{2} k^4
+< \frac{27}{2}c^4 n^3<n^3/16.
+$
+Contradiction. In fact the deletion of high-membership vertices is unnecessary: the same sum-of-memberships bound works on all vertices. We retained the deletion to emphasize the relation to the repeated-color argument.
+
+### Superseded intermediate overlap count
+
+For comparison, if $I_{ab}=|U\cap S_a\cap S_b|$, the row sums satisfy $\sum_a I_{ab}\le3kR=72k^3/n$. Fixing one of the three vertices in the transversal for type $\{a,b,c\}$ gives at most $3(I_{ab}I_{bc}+I_{ab}I_{ac}+I_{ac}I_{bc})$ ordered all-internal triples; the sum is at most $46656 k^7/n^2$. This gives exponent $5/7$ if $k<n^{5/7}/100$. The opposite-edge count above is strictly stronger and avoids discarding the actual closing-edge color.
 
 ## 6. Status and next obligations
 
-These are self-contained power lower bounds, not a proof of linear growth. The stronger full-avoidance exponent is $5/7=0.714285\ldots$; the weaker-hypothesis exponent is $1/\sqrt2=0.707106\ldots$. The source reports an exponent $1/2+\epsilon$ due to Conlon–Fox–Pham without specifying $\epsilon$; no relative priority claim is justified without comparison. Next directions are improved bounds on triangle-type counts exploiting the geometry of the overlap matrix and internal color degrees, or a construction beating the elementary linear upper bound. Independent reviewers should reconstruct the transversal budget, the elementary and dense graph lemmas, and the two final counts.
+These are self-contained power lower bounds, not a proof of linear growth. The stronger full-avoidance exponent is $3/4$; the weaker-hypothesis exponent is $1/\sqrt2=0.707106\ldots$. The source reports an exponent $1/2+\epsilon$ due to Conlon–Fox–Pham without specifying $\epsilon$; no relative priority claim is justified without comparison. Next directions are improved bounds on triangle-type counts exploiting color-degree structure, or a construction beating the elementary linear upper bound. Independent reviewers should reconstruct the transversal budget, elementary and dense graph lemmas, and two final counts.
