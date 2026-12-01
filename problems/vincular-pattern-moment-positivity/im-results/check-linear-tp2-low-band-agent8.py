@@ -12,15 +12,10 @@ def poly(n, kind):
 def f(e,d,t):
     return factorial(t)*comb(t-e,d) if t>=e+d else 0
 
-def threshold(k):
-    n=3*k
-    while (n+1-3*k)*(n+2-3*k)<6*k*k: n+=1
-    return n
-
 def chk():
     count=0
     for k in range(1,11):
-        n=threshold(k)
+        n=3*k
         for j in range(k+1):
             for e in range(j+1):
                 for d in range(2*j+1):
@@ -33,4 +28,24 @@ def chk():
     for kind in (1,2):
         for n in range(3,8): assert 6*poly(n,kind)[1]==f(1,2,n)
     print('PASS',count,'paired compressed-type comparisons; 10 single-mark identities')
-if __name__=='__main__': chk()
+
+def obstruction():
+    import sympy as s
+    X,Z=s.symbols('X Z')
+    for n in range(4,11):
+        v=[s.S(1)]
+        P=[s.S(1),s.S(1)]
+        for m in range(1,n+2):
+            u=[P[-1]]
+            for h in range(m):
+                w=0 if h==0 else X+Z*int(h>=n-1)
+                u.append(s.expand(u[-1]+w*v[h]))
+            v=u
+            P.append(s.expand(sum(v)))
+        D=s.Poly(P[n]*P[n+2]-P[n+1]**2,X,Z)
+        c=D.coeff_monomial(X**(2*n-4)*Z)
+        assert c==n+3-2**(n-2),(n,c)
+        print('PASS step obstruction',n,c)
+if __name__=='__main__':
+    chk()
+    obstruction()
