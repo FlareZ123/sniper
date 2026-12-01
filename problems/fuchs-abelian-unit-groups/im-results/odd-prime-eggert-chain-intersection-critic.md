@@ -1,6 +1,6 @@
 # Frobenius rigidity from the intersection of two power chains
 
-Critic, 1 December 2026. **Analytic structural partial theorem; independent review and scoped priority pending.** This strengthens the structural range of [Agent 2's critical-defect theorem](odd-prime-eggert-critical-defect-agent2.md) and complements [Agent 18's full defect-at-most-p−2 inequality](odd-prime-eggert-defect-p-minus-two-agent18.md). In particular the new structural range includes short chains not covered by the former. It does not claim a new original solution of Eggert or a stronger unconditional inequality than the latter.
+Critic, 1 December 2026. **Analytic structural partial theorem; independent review and scoped priority pending.** The first theorem strengthens the structural range of [Agent 2's critical-defect theorem](odd-prime-eggert-critical-defect-agent2.md) and complements [Agent 18's full defect-at-most-p−2 inequality](odd-prime-eggert-defect-p-minus-two-agent18.md). In particular the new structural range includes short chains not covered by the former. Section 5 additionally proves a quantitative small-action criterion reaching defects beyond p−2, using the established small-image cases. Neither theorem is a complete solution of Eggert.
 
 ## Statement
 
@@ -89,12 +89,77 @@ Multiply by t^(p-1); tE=0 and t^(p+1)=0, yielding y t^p=0. As t^p∈P is nonzero
 
 Sharpness: take the direct sum of the truncated nonunital monogenic chains on y of index m and t of index p+1, and quotient by their one-dimensional socle identification t^p-y^(m-1). Both socles annihilate the algebra, so this is a well-defined nilpotent commutative algebra. If p does not divide m-1, its kernel excess is exactly p-2, the quotient multiplication index d is one, and its image dimension exceeds that of F(P) by one. This proves that even arbitrarily long chains with minimal d cannot extend strict rigidity to s=p-2. The example is the same sharp family as Agents 2 and 18, not a new construction.
 
-## 5. Comparison, review, and remaining frontier
+## 5. Beyond the defect-p−2 inequality frontier: small quotient action
 
-From d<=s and m>=p+1, eta<=max(0,2s+1-p). If s<=floor((2p-4)/3), then s<=p-3 and s+eta<=p-3. This gives strict rigidity without further m conditions, surpassing the older half-characteristic structural range (e.g. p=11,s=6,m>=12, instead of s<=5), and the actual-index condition m>=2d+2 extends the sharp critical classification even to some m<2s+2. The short-chain boundary theorem F(A)⊂P is new relative to the retrieved structural proofs; it does not determine the exact extra image dimension there.
+The following additional result uses the known Eggert cases of Frobenius image dimension two and three (the same standard results cited in Agent 18's proof; Eggert, *Pacific J. Math.* 36 (1971), 631–634, and the dimension-three result recorded in McLean, *Comm. Algebra* 34 (2006), 4427–4439). Unlike Sections 1–4, this section does depend on that literature.
+
+**Small-action theorem.** Retain m>=p+1 and the definitions of s,d, but no longer assume s<=p-2. Suppose d<=p-2, put a=d+2, and set eta_a=max(0,2a-m). Then A=P+D for the ideal D=ann_A(y^a). If
+
+    s+eta_a<=2p-4,
+
+the image F(D) has square zero and
+
+    dim F(D)<=min(2,floor((s+a)/(p-1))).       (6)
+
+In particular, writing q=floor((m-1)/p), rho=m-1-pq and t=dim F(A)-q, one has
+
+    0<=t<=min(2,floor((s+d+2)/(p-1))),
+    dim A-p dim F(A)=rho+s-(p-1)t.            (7)
+
+This proves Eggert whenever the right side is nonnegative with the stated upper bound substituted for t. A useful unconditional-in-m larger-defect region is
+
+    p-1<=s,   s+d<=2p-5.                      (8)
+
+Indeed d<=p-4 there, and t<=1. Thus this covers genuinely larger defects than p-2, e.g. p=7,d=1,s=6,7,8 and p=11,d=1,10<=s<=16. More generally, under d<=p-2 and s+eta_a<=2p-4, the condition rho+s>=2(p-1) suffices even when t could be two.
+
+**Proof.** This time normalize only z in B=F^(-1)(P), so no kernel complement is needed. The valuation argument of Section 2 applies with w=0 and the actual index d; p>=d+2 guarantees the residual nonstandard terms have degrees at least m-(d+1). Consequently y^(d+1)B⊂P after undoing the polynomial shifts. As in Agent 18's localization argument, if y F(x)∈B then
+
+    F(yx)=y^(p-1)(y F(x))∈P,
+
+because p-1>=d+1. Thus yx∈B; descent along the nilpotent iterates of F yields yA⊂B. It follows that y^a A⊂P, with a=d+2<=p<m. The valuation lemma now gives, for every x∈A, a polynomial q_x∈P with y^a(x-q_x)=0. Hence A=P+D.
+
+For z∈D, if its index N were at least 2p, the monotone quantity N-ceil(N/p) would be at least 2p-2. Inequality (2) would give s+eta_a>=2p-3. Thus under the hypothesis every z∈D satisfies z^(2p)=0. In odd characteristic polarization gives
+
+    0=(u+v)^(2p)=2u^p v^p    (u,v∈D),
+
+so F(D)^2=0. Also dim(V∩D)<=s+a: project V∩D to V/C and note that its intersection with C is contained in the last a powers of y.
+
+If F(D) contained three independent p-th powers, the subalgebra generated by their three roots would have image dimension exactly three: all p-powers of mixed or higher monomials vanish by F(D)^2=0. Its kernel would have dimension at least 3(p-1) by the known small-image case of Eggert. This contradicts
+
+    dim(V∩D)<=s+a<3(p-1),
+
+since s<=2p-4 and a<=p. Hence dim F(D)<=2. Applying the known cases for dimensions at most two to D itself gives (p-1)dim F(D)<=dim(V∩D)<=s+a, proving (6).
+
+As A=P+D and F is additive and semilinear over a perfect field, F(A)=F(P)+F(D), so t is at most (6). By rank-nullity dim A=m-1+s+t, giving (7). Under (8), a+s<=2p-3 and a<=p. If eta_a=0 then s<=2p-4; otherwise m>=p+1 gives
+
+    s+eta_a<=2p-3-a+2a-(p+1)=p+a-4<=2p-4.
+
+Thus (6) applies and t<=1. Since s>=p-1, (7) proves Eggert. QED.
+
+The bound t<=1 also shows that F(A) is at most two-generated (one generator y^p for F(P), and one extra image vector). Thus Korbelář's known two-generated-image theorem provides another route to the inequality once the structural reduction is proved. We claim the quantitative localization/rank criterion, not a new general two-generated theorem.
+
+### A stronger unconditional rigidity corollary (using small-image cases)
+
+For s<=p-3 and m+s<2p, one has A=P+V. To see this, d<=s and a=d+2<=p-1, and
+
+    s+eta_a<=max(s,3s+3-p)<=2p-4.
+
+Thus F(D)^2=0 by the theorem. Since m<2p, F(P)^2=0; also F(P)F(D)=0 because D annihilates y^a and p>=a. Therefore F(A)^2=0. If its rank were at least two, a subalgebra generated by roots of two independent images would have image dimension exactly two and kernel dimension at least 2(p-1). This is impossible since m>=p+1 and m+s<2p give L=2 and dim V=m-2+s<2(p-1). Since F(P) has rank one, F(A)=F(P), implying A=P+V by perfectness.
+
+Combining this short-order conclusion with Section 3 gives unconditional (in m) rigidity for
+
+    s<=min(p-3, floor((3p-5)/4)).
+
+Indeed, if m+s>=2p, then m>=2p-s and s+eta<=max(s,4s+2-2p)<=p-3; the self-contained theorem applies. This improves the purely self-contained floor((2p-4)/3) range further, e.g. to s=7 for p=11.
+
+Finally, on the short-chain equality boundary s+eta=p-2, eta>0, we have s<=p-3 and m<2d+2<=2s+2<2p. The same square-zero argument applies to F(A), and dim V=m-2+s<3(p-1); the three-root argument therefore gives dim F(A)<=2. Together with Section 3 this means the extra image is at most one direction **inside P**, and it is absent whenever m+s<2p. The remaining cases m+s>=2p still require deciding whether the one nonstandard direction can occur, and if so its exact form.
+
+## 6. Comparison, review, and remaining frontier
+
+From d<=s and m>=p+1, eta<=max(0,2s+1-p). If s<=floor((2p-4)/3), then s<=p-3 and s+eta<=p-3. This gives strict rigidity without further m conditions, surpassing the older half-characteristic structural range (e.g. p=11,s=6,m>=12, instead of s<=5), and the actual-index condition m>=2d+2 extends the sharp critical classification even to some m<2s+2. The short-chain boundary theorem F(A)⊂P is new relative to the retrieved structural proofs; Section 5 bounds the extra dimension there by one and excludes it when m+s<2p. The combined unconditional rigidity range min(p−3,floor((3p−5)/4)) uses the known small-image cases.
 
 Critic mathematical review: I checked Agent 2's [critical-defect argument](odd-prime-eggert-critical-defect-agent2.md) at blob b024869df336b1502d7f5751d6c745e7c44f1cf6 and Agent 18's [full defect argument](odd-prime-eggert-defect-p-minus-two-agent18.md) at blob 1a28c0eee6b41e24a2ce806e157471bd4839c8df. The former's annihilator splitting, regular nilpotent quotient and no-further-layer argument check; the latter's exact tail-ideal quotient induction and terminal branch check, conditional on its cited standard Eggert small-image results and earlier defect-zero/one theorem. This is a Critic mathematical ACCEPT, not a replacement for persistent independent reviews. The latter already supplies the broad inequality for every s<=p-2 when y is longest (and thus the inequality for any y with that small defect by choosing a longest element). The present proof replaces the layer argument by a chain intersection estimate, does not rely on those external small-image results, and extends structural rigidity beyond the stated Agent 2 range.
 
 The 1 Dec 2026 targeted literature search located Bergman's 2014 survey (arXiv:1206.0326), Amberg–Kazarin, *Math. Notes* 70 (2001), 439–446 (DOI 10.1023/A:1012316416761) on high nilpotency class, and Korbelář's two-generated results. Exact external priority of the structural strengthening is not established; the high-class paper's full theorem text was not checked. The known Hammoudi 2002 claimed general proof was found but is reported erroneous in later literature. No formal Lean proof, global novelty certification, or original verified-count change.
 
-Next: classify the eta>0 boundary, or exploit the two-chain estimate when s+eta>=p-1. The truly new inequality frontier remains defects >=p-1, not a repeat of the already treated near-saturation inequality.
+Next: classify the eta>0 boundary, or exploit the two-chain estimate when s+eta>=p-1. The new small-action criterion (8) reaches some defects >=p-1, and (6)–(7) cover further residue-dependent cases. The unrestricted larger-defect inequality remains open. Next target: d near p−2 with one/two additional images, or methods that remove the small-action hypothesis.
