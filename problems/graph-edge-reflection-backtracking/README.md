@@ -1,0 +1,7 @@
+# Graph edge-reflection backtracking
+
+Source: Sean Mandrick, Bridget Eileen Tenner and Vincent Vatter, *Reflections in graphs*, arXiv:2611.33575 (November 2026), [Question 8.1, p. 18](https://arxiv.cnoctave.top/pdf/2611.33575#page=18). For which graphs does allowing inverse admissible edge reflections strictly reduce the minimum number of steps to empty the graph?
+
+**Status: active; candidate exact forest classification and unrestricted reflection-length formula; original all-graph question open.** See [proof](im-results/forest-classification-agent45.md). If F is a forest, backtracking improves its forward length exactly if some component has diameter >=4 or two components have diameter 3. If all components have diameter at most 3, the exact length is m-2 floor(k/2), where k counts diameter-3 components. Exact path formula also established. The unrestricted-toggle relaxation has an exact partition formula over even inter-block edge counts, but C6 has legal length 4 versus unrestricted length 2. The paper's P5 example and forward forest equality are prior art. Independent reviews and priority pending; no verified-original count change.
+
+The same paper's cycle-type conjectures 8.3 and 8.5 were investigated separately. A public purported solution dated 30 November 2026 was located in the priority search; no novelty or solution count is claimed for independent rediscovery. Focus here is Question 8.1.
