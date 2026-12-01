@@ -85,7 +85,7 @@ int main(int argc,char**argv){
      for(int qlast=ce(low[m],h);qlast<=fl(high[m],h);qlast++){
       int count=0;if(m==3){int c2=qlast+h*q1;count=(low[2]<=c2&&c2<=high[2]);}
       else{assert(m==4);int l=max(low[2]-h*q1,ce(low[3]-qlast,h)),u=min(high[2]-h*q1,fl(high[3]-qlast,h));count=max(0,u-l+1);}
-      if(count){hits+=count;top.insert(r%2?make_pair(h*qlast,e[r/2]):make_pair(e[r/2],h*qlast));}
+      if(count){hits+=count;top.insert(r%2?make_pair(h*qlast,e[r/2]):make_pair(e[r/2],h*qlast));if(argc>4&&string(argv[4])=="--vectors"&&r==8&&h==2){V o{};o[0]=n;o[1]=c1;o[2]=qlast+h*q1;o[3]=h*qlast;for(int j=0;j<=r;j++)cout<<(j%2?o:e)[j/2]<<" ";cout<<"\n";}}
      }
     }
    }
