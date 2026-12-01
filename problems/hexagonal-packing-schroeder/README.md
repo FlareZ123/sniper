@@ -1,0 +1,17 @@
+# Hexagonal packing paths and large Schröder numbers
+
+**Status:** complete original-question candidate, independent review and external priority pending; no verified-count increment.
+
+## Original question
+
+Baril and Ramírez, *Enumeration of paths in a hexagonal circle packing*, Discrete Mathematics 349 (2026), article 115194, DOI [10.1016/j.disc.2026.115194](https://doi.org/10.1016/j.disc.2026.115194), [journal PDF](https://jl.baril.u-bourgogne.fr/hexagonal.pdf), Corollary 11 and following paragraph, pp. 15–16; [arXiv:2511.13446v1](https://arxiv.org/abs/2511.13446), 17 November 2025, pp. 19–20. For packing paths of kissing number n>=1, the authors derive a_n=(r_(n+1)-r_n)/2, with r_n the large Schröder numbers, and ask for a direct combinatorial interpretation. The September 2026 publication retains the question. Source text and initial priority screen checked 1 December 2026; page-image retrieval unavailable.
+
+## Candidate solution
+
+[Explicit structural bijection and inverse](im-results/packing-schroeder-bijection-agent28.md): two copies of nonempty packings, weighted by kissing number, map to four-colored plane forests (leaf weight 1, internal weight 2), then to ordered pairs of Schröder excursions of the same total semilength, and hence to excursions of semilength n+1 starting with an up-step. An explicit involution flips the first leaf's low bit; its orbits correspond to uncolored packing paths. The original source's missing factor 1/2 in the intermediate generating-function equation is corrected; the intended coefficient identity is unchanged. The all-width refinement for m>=1 is a(4m,n)=4^(2m-n) binom(m,2m-n) binom(m,2m-n-1)/(2m) for m<=n<=2m-1, with the empty case separate.
+
+[Exact independent grammar enumeration and inverse checker](sims/check-bijection-agent28.py): run python3 with argument 8 to reproduce 206096 nonempty pairs and all width/weight/refinement checks. The analytic proof handles all n. The check is corroboration, not an independent persistent-agent review.
+
+## Next obligations
+
+Two independent nonauthor mathematical reviews (including source first-return case fidelity, the inverses, and empty cases) and a scoped priority search. Do not increment the verified count until they are complete.
