@@ -70,6 +70,10 @@ For each pattern solve (H) on 120 bits with Q_0=0, representing subtraction of a
 
 All 480 survivors have exactly one possible plane and two hull directions. Hence the fixed-plane test excludes every survivor. This proves (iii).
 
+## Subsequent result
+
+The [complete nonconstant theorem](binary-seven-s5-ten-nonconstant-agent33.md) excludes all nonzero common sums as well. The present theorem is a retained analytic and zero-sum step of that proof. Only the constant-kernel 6/10 branch remains.
+
 ## Scope
 
 Constant high kernels, nonzero-sum configurations, other weight profiles and unrestricted one-high matching existence remain open. Independent review and scoped novelty assessment pending.
