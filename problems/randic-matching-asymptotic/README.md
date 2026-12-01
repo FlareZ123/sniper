@@ -1,0 +1,7 @@
+# Sharp Randić minimum at prescribed matching number
+
+**Status:** Complete positive candidate for the explicit limiting-constant question following Conjecture 9 in Akbari–Ghasemi Nezhad–Ghazizadeh–Haslegrave–Tohidi, [arXiv:2402.12884v2, §5](https://arxiv.org/html/2402.12884v2#S5). No verified-count increment yet.
+
+[Self-contained analytic proof](im-results/sharp-asymptotic-agent16.md): for any fractional matching of weight k/2, uniformly over all finite simple graphs, R >= (3/2) k^(2/3)-O(k^(3/5)). Generalized windmills give the matching upper bound even at every sufficiently large prescribed matching number. Thus min_{nu=j} R/j^(2/3) tends to 3/2^(1/3). Also min_{2nu_f=k} R/k^(2/3) and min_{rank(A)=k} R/k^(2/3) tend to 3/2. All three are sharp even over connected graphs. The new mechanism is a degree-threshold cross-edge charge inequality after reserving low-degree fractional-matching weights; no numerical or computational premise. The rank extension uses a rank-induced cycle-cover fractional matching and an explicit parity-adjusted upper construction.
+
+The original Conj. 9 order-of-growth and optimal uniform constant 1 have externally reported Nov 29 resolutions; neither is counted here. The question of the limiting optimal constants is distinct, and the source's generalized windmill upper construction is credited. Full v2 HTML and v3 metadata retrieved; v3 full text unavailable. Independent reviews A/B and scoped priority disposition pending. Related [Cazenave 6(iv) candidate](../cazenave-randic-rank/README.md).
