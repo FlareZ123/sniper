@@ -1,0 +1,85 @@
+# A=0 q-SGS: exact finite-to-infinite translation certificates and the full quintic band
+
+Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^5, every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
+
+## 1. Statement
+
+Use the central K,L,W,G,g and N basis of the [displacement theorem](next-displacement-band-agent20.md) (equivalently Agent 21, Section 6); q=1+r and L=K diag(g_v). For equal-length increasing lists I,J, define delta=sum_a |i_a-j_a|. We prove that every B^0,...,B^5 coefficient of every minor of K (and therefore L) has nonnegative r coefficients. The existing three leading displacement bands imply this directly for delta>=3. The new argument certifies all delta<=2 through B^5, and generalizes to a finite certificate problem for any fixed B cutoff and bounded displacement.
+
+All polynomial computations below use exact signed GMP integers; there is no truncation of the r-degree, numerical sampling of r, or finite upper bound on the actual row indices in the theorem.
+
+## 2. Rank-aligned identity expansion and gap splitting
+
+Fix integers b>=0 and D>=0, the B cutoff and the displacement cutoff. K has constant term I and entry B-valuation at least |u-v|. For increasing I,J, define f(t)=#(I<=t)-#(J<=t); delta=sum_t |f(t)|. A common index s has the same rank in I,J if and only if f(s)=0 (equivalently f(s-1)=0). Call common indices with unequal ranks core indices. There are at most delta core indices, because each contributes a different integer cut with nonzero f.
+
+Expand det K by choosing the identity summand at any subset S of the rank-aligned common indices and retaining K_ii-1 on the remaining rank-aligned common diagonal positions. Each chosen identity has positive net cofactor sign: the sum of its row and column ranks is even, and the general complementary-minor sign is the parity of the sum of those ranks over all chosen identities. Thus the expansion is a sum, with no minus signs, of determinants of active matrices with the following entries: K everywhere except that aligned common diagonal entries have 1 subtracted; core common diagonal entries retain K. Deleting equal-rank common indices leaves f and delta unchanged. Every noncore active row contributes at least one B-degree in any permutation (all its possible entries have positive valuation). If an active matrix has order m and c core rows, it vanishes through B^b when m-c>b. Hence only m<=b+D need be considered, with at most D unmatched rows on either side.
+
+Let x<y be consecutive vertices of the union of the active row and column lists, with balanced flow f(x)=0 and gap g=y-x. Any permutation crossing this cut crosses in both directions, so it has at least two entries of displacement >=g. Relative to the universal row baseline m-c, those entries add at least 2(g-1). If
+\[
+ m-c+2(g-1)>b,
+\]
+no crossing term can contribute through B^b. The determinant therefore factors modulo B^(b+1) into the two blocks on either side. Their displacements add to delta; their core status is unchanged because the split cut was balanced. Repeat recursively until every remaining balanced gap has size at most floor((b-m+c)/2)+1 for its own block. Unbalanced gaps satisfy sum g |f(x)|<=D.
+
+For the resulting blocks, translate their smallest index to zero. A finite template is specified by a word of length m+p with p row-only, p column-only, m-p common letters, where p<=min(m,D). Let f be the prefix excess of row-only over column-only letters; core letters are the common ones at f!=0. Enumerate every positive union gap subject to the above balanced bound and total weighted unbalanced gaps <=D. This exhausts every unsplittable block for arbitrary original size and gaps. If all active determinants of these finitely many templates, at **every nonnegative integer translation**, have nonnegative coefficients through B^b, then products across split gaps and the identity expansion prove the same for every K minor with delta<=D. No assumption that K-I is TN is needed.
+
+For (b,D)=(5,2) there are exactly 285 templates, with displacement counts 9,52,224 at 0,1,2. The maximum union offset is 6. The code enumerates all permutations and every B-degree allocation through b using the entry valuation max(1,|i-j|), except degree zero is allowed at a core diagonal; there are 2,744 total coefficient-product terms across templates (including zero or unsupported factors). This is an upper bound on the enumerated support, not a heuristic pruning.
+
+## 3. Exact recurrence for all translations
+
+Fix one active template (I,J,core), and translate every index by n. Write H_k(n) for the coefficient of B^k of its active determinant. Set T=sum(J)-sum(I), constant under common translation. We prove the exponential-polynomial support bound over Q(q):
+\[
+ H_k(n)\in\operatorname{span}_{\mathbb Q(q)}
+ \{n^p q^{dn}: d,p\ge0,\ d+2p\le 2k-T\},
+ \qquad n\ge b.                                             \tag{1}
+\]
+If 2k-T<0 the coefficient is identically zero by displacement. It suffices to establish the corresponding entry bound with T replaced by v-u, then multiply and sum determinant terms.
+
+For u=n+i, v=n+j>=u, let e=v-u. The exact coefficient formula from the Newton row expansion is
+\[
+ K_{u,v}=\sum_{\substack{0\le l\le u,\ 0\le h\le\min(l,u-l)\\t=e+h,\ 0\le t\le l}}
+ B^l q^{\binom l2+(u-h)(l-t)}
+ {u\brack l}_q{l\brack h}_q{u-l\brack h}_q
+ g_h{l\brack t}_q\,G_u/G_l.                               \tag{2}
+\]
+At B^k only l<=k matter. The Gaussian factors with upper indices u,u-l are polynomials in q^n of degrees l,h over Q(q), by the product formula. Even when h>u-l their natural polynomial extension vanishes. The q power contributes degree l-t in q^n. Put c=k-l. The cutoff elementary symmetric sum has the identity
+\[
+ [B^c]G_u/G_l=\sum_{a=0}^c(-1)^{c-a}
+ \binom{u-l-a}{c-a}q^{la+\binom a2}{u-l\brack a}_q.
+\]
+It follows by choosing a of the q^h terms and c-a of the -1 terms from the remaining cutoff positions; n>=b ensures u>=l+c. This term has degree <=a in q^n and <=c-a in n. Thus the combined exponent d and ordinary degree p satisfy d<=l+h+l-t+a=2l-e+a and p<=c-a, giving d+2p<=2k-e. For a lower entry u>v, write e=u-v. The symmetrizer W_u/W_v multiplies the upper entry by a g ratio of degree <=2e in q^n (one q^(ne) monomial and e linear q^n factors), and its B^a cutoff coefficient has degree <=a in q^n, no n polynomial factor. The upper bound at degree k-a is 2(k-a)-e, so the resulting bound is <=2k+e-a<=2k-(v-u). Subtracting the constant identity on an aligned diagonal preserves (1). Products over a permutation have sum of entry displacements v-u equal to T, proving (1).
+
+Let E be the forward shift n->n+1. For D_k=2k-T>=0, the annihilator of (1) is
+\[
+ \prod_{d=0}^{D_k}(E-q^d)^{1+\lfloor(D_k-d)/2\rfloor}.
+\]
+List its roots with multiplicity in increasing d order, lambda_0,...,lambda_(M-1). Define H^(0)(n)=H_k(n+b) and H^(a+1)=(E-lambda_a)H^(a); by (1), H^(M)=0. The exact recurrence
+\[
+ H^{(a)}(n+1)=\lambda_a H^{(a)}(n)+H^{(a+1)}(n)
+\]
+has coefficientwise nonnegative multipliers at q=1+r. Therefore **if all finitely many transformed initial polynomials H^(a)(0), 0<=a<M, are nonnegative in r, all translations n>=b follow by induction on n simultaneously for every a**. Check n=0,...,b-1 directly. The root order is a choice of certificate; nonnegativity of the transformed polynomials is checked, not assumed. This argument makes the finite computation a proof for unbounded indices. No polynomial quotient is used for a sign inference.
+
+## 4. Exact packed arithmetic and reproducible result
+
+The [GMP checker](../sims/shift-certificate-agent20.cpp) implements Sections 2--3 directly. For fixed b,D, determine N from the largest required initial translation and template offset. Compute every needed entry coefficient via (2) and W symmetry, using truncated B polynomials (only through b) and **untruncated** r polynomials evaluated at a packed base. For the bound, first evaluate the same positive entry formulas at q=2, B degree-by-degree. Let A_k be the maximum entry B^k coefficient at q=2 over the finite grid of row/column indices. Since K's entries are nonnegative in r and removing its identity diagonal can only decrease the norm, the absolute coefficient sum of any determinant B^k polynomial is at most
+\[
+ m!\,[B^k](\sum_{j=0}^b A_j B^j)^m .
+\]
+Maximize over m<=b+D and k<=b, then multiply by the product of (1+2^d) over the roots with D_k=2b+D (which includes every root list needed). This bounds the absolute coefficient sum of every intermediate and final transformed polynomial, by the triangle inequality for E-q^d. Call the bound U. Choose width w>=bitlength(U)+2 rounded up to a multiple of 64, evaluate at r=2^w and q=1+2^w. Every coefficient lies strictly inside the balanced digit interval (-2^(w-1),2^(w-1)). Balanced digits thus recover the polynomial uniquely. For a nonnegative packed integer, all standard base digits below 2^(w-1) are equivalent to all balanced digits being nonnegative; negative integers or any top digit bit set signal a failure. The code checks every such bit, not just the sign of the whole evaluation.
+
+Exact output for b=5,D=2:
+- 285 templates, 2,744 coefficient-product terms, max required index 59.
+- Norm bound bit length 1109, packing width 1152.
+- 8,550 direct low-translation polynomial signs.
+- 26,919 transformed initial polynomial signs, 358,358 recurrence arithmetic operations.
+- All pass. The run was split into contiguous template ranges 0:25,25:75,75:110,110:150,150:175,175:200,200:225,225:255,255:285; the 150:190 attempt was stopped by a tool timeout after completing 174, and resumed at 175. Every range was covered. A fresh complete run uses:
+
+    g++ -O3 -std=c++17 shift-certificate-agent20.cpp -lgmpxx -lgmp -o shiftcert
+    ./shiftcert 5 2
+
+Optional third and fourth arguments select a half-open range of the deterministic template enumeration. The checker prints its bound, counts and first exact negative witness if any. This method certifies all r-degrees at once, not only the first 12 or any finite truncation.
+
+## 5. Conclusion and generalization
+
+By Sections 2--4, every K minor with delta<=2 has nonnegative coefficients through B^5. By the three leading displacement bands, the same holds for all delta>=3 (coefficients below delta vanish). Multiply by the positive g column factors to obtain L. The exact divided q-Pascal double-Cauchy--Binet lift and cutoff absorption (Agent 21 Sections 4--5, and the [quartic proof](quartic-rank-pair-agent20.md) Section 6) then prove every two-sided gap-Newton coefficient through B^5 on A=0, at arbitrary Hankel order, all r-degrees and all gaps/shifts.
+
+For a general cutoff b>=3, the same displacement theorem reduces the residual to D=b-3. Sections 2--3 provide an exact finite certificate test for the full band at that b, with no restriction on actual row sizes or order. The test is sufficient, not necessary: a negative active-template transformed polynomial may be compensated in the full identity expansion, or another root order/base shift may succeed. No higher band is asserted until its certificates pass. The unrestricted mathematical question remains open.

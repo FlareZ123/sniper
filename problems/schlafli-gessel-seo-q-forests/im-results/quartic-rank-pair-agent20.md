@@ -115,7 +115,7 @@ This proves all central L-minors coefficientwise nonnegative through B^4 at ever
 
 Use Agent 21's exact identity (3) and Section 5 cutoff absorption, with det M[U,V]=det L[U,V]/prod G_u. The divided q-Pascal minors have nonnegative Newton coefficients and aligned support bounds (Agent 33, Agent 21). Every selected positive Newton term at support alpha is evaluated on the translated grid alpha+y; i_a(alpha)>=u_a, so the G_u factors divide into the row factors G_i before coefficient extraction. Their remaining cutoff products are Newton-positive by the endpoint-label grouping proof, and conversion back to the original coordinates uses binom(w,alpha)binom(w-alpha,beta)=binom(alpha+beta,alpha)binom(w,alpha+beta). All row and cutoff factors have nonnegative B-valuation; only finitely many intermediate lists occur at each fixed r-degree. The central result proved above therefore lifts through B^4 with no restrictions on order, index gaps, Newton support, or r-degree.
 
-The residual in issue #1303 is now degree B>=5 and genuinely mixed excess-gap support at order>=3. The Gram proof suggests a general rank-redistribution compensation problem for higher types of columns, rather than a finite-order Hankel search.
+The residual after this analytic proof was degree B>=5 and genuinely mixed excess-gap support at order>=3. The subsequent [exact all-translation certificate](translation-certificate-agent20.md) proves the full quintic B<=5 band, leaving B>=6. The Gram proof suggests a general rank-redistribution compensation problem for higher types of columns, rather than a finite-order Hankel search.
 
 ## 7. Exact diagnostics and status
 
