@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sharp 75- and 72-vertex NE witnesses at k=5,6 (core/gateway strategy)."""
+"""Sharp NE witnesses at k=5,6 and every k>=8 (core/gateway strategy)."""
 from collections import Counter
 from itertools import combinations
 
@@ -17,6 +17,10 @@ def construct(k):
         m=12;r=[2,2,2,1,1,1];w=[0,0,0,3,3,3]
         word=list(range(6))+[0,1,2]
         gateway_pairs=[[] for _ in range(3)]+[[(0,1),(0,2),(1,2)] for _ in range(3)]
+    elif k>=8:
+        m=9;r=[1]*6+[0]*(k-6);w=[0]*6+[3]*(k-6)
+        word=list(range(6))
+        gateway_pairs=[[] for _ in range(6)]+[[(0,1),(2,3),(4,5)] for _ in range(k-6)]
     else: raise ValueError(k)
     p=[m-r[i]-w[i] for i in range(k)]
     C=lambda i,x:i*m+x
@@ -107,6 +111,6 @@ def check(m,cyc,gate,out,inc):
     return tested
 
 if __name__=='__main__':
-    for k in (5,6):
+    for k in (5,6,8,9,10,12,16):
         m,cyc,gate,out,inc=construct(k)
         print(k,len(out),len(cyc),len(gate),len(cyc)+2,m,check(m,cyc,gate,out,inc))
