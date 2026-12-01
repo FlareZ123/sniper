@@ -90,6 +90,103 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
   for(const [opts,status] of [[{sameTree:true},"no-change"],[{race:true},"conflict"],[{timeout:true},"published"],[{descendant:true},"published"],[{noPublish:true},"not-published"],[{verifyFailure:true},"unconfirmed"],[{descendant:true,compareFailure:true},"unconfirmed"]]){
     const m=mock(opts),r=await commitResearchFiles(input,m.client);equal(r.status,status,JSON.stringify(opts));if(opts.sameTree)assert(!m.calls.some(([k])=>k==="commit"||k==="update"),"No-op created commit");count++;
   }
+
+  // A busy branch advances from a to g, but the result blob and declared
+  // read dependency are unchanged unless explicitly varied in the fixture.
+  function movingMock(opts={}){
+    const t2="3".repeat(40),t3="4".repeat(40),r2="5".repeat(40),
+          changed="6".repeat(40),newTree2="7".repeat(40),newCommit2="8".repeat(40),third="9".repeat(40);
+    let head=opts.initialStale?g:a, attempts=0;
+    const calls=[];
+    const nextRoot=direct.get(b).map(x=>x.path==="scripts"?{...x,sha:t3}:x.path==="results"&&opts.changedWrite?{...x,sha:r2}:x);
+    const trees=new Map([...direct,[t2,nextRoot],[t3,direct.get(h).map(x=>opts.changedRead?{...x,sha:changed}:x)],[r2,direct.get(e).map(x=>({...x,sha:changed}))]]);
+    const client={
+      async mcp__GitHub__fetch({url}){
+        calls.push(["fetch",url]);let o;
+        if(url.includes("/git/refs/heads/"))o={object:{type:"commit",sha:head}};
+        else if(url.endsWith("/git/commits/"+a))o={sha:a,tree:{sha:b}};
+        else if(url.endsWith("/git/commits/"+g))o={sha:g,tree:{sha:t2}};
+        else if(url.includes("/git/trees/")){
+          const sha=url.split("/").pop();
+          if(!trees.has(sha))throw Error("Unexpected tree "+sha);
+          o={sha,truncated:false,tree:trees.get(sha)};
+        } else throw Error("Unexpected URL "+url);
+        return {result:{content:JSON.stringify(o)}};
+      },
+      async mcp__GitHub__create_tree(args){calls.push(["tree",args]);return {result:{sha:args.base_tree_sha===b?c:newTree2}}},
+      async mcp__GitHub__create_commit(args){calls.push(["commit",args]);return {result:{sha:args.parent_sha===a?f:newCommit2}}},
+      async mcp__GitHub__update_ref(args){
+        calls.push(["update",args]);attempts++;
+        if(opts.race && attempts===1){head=g;throw Error("non-fast-forward")}
+        if(opts.raceTwice && attempts===2){head=third;throw Error("second non-fast-forward")}
+        if(opts.denied)throw Error("denied");
+        head=args.sha;
+        return {result:{success:true}};
+      },
+      async mcp__GitHub__compare_commits(args){
+        calls.push(["compare",args]);
+        if(opts.compareFailure && args.base===f)throw Error("publication comparison unavailable");
+        if(args.base===f||args.base===newCommit2)return {result:{status:"diverged",ahead_by:1,behind_by:1}};
+        if(args.base===a&&args.head===g){
+          if(opts.ancestryFailure)throw Error("ancestry unavailable");
+          return {result:opts.rewritten?{status:"diverged",ahead_by:1,behind_by:1}:{status:"ahead",ahead_by:1,behind_by:0}};
+        }
+        throw Error("Unexpected compare");
+      }
+    };
+    return {client,calls,t2,newCommit2};
+  }
+  const guarded={...input,maxRebases:1,readDependencies:[{path:"scripts/run",expectedBlob:d}]};
+  for(const opts of [{initialStale:true},{race:true}]){
+    const m=movingMock(opts),r=await commitResearchFiles(guarded,m.client);
+    equal(r.status,"published","guarded disjoint rebase");
+    equal([r.requestedRevision,r.revision,r.rebases,r.commit],[a,g,1,m.newCommit2],"explicit rebase provenance");
+    const finalTree=m.calls.filter(([k])=>k==="tree").at(-1)[1];
+    equal(finalTree.base_tree_sha,m.t2,"rebase preserves unrelated new root");
+    const finalUpdate=m.calls.filter(([k])=>k==="update").at(-1)[1];
+    equal([finalUpdate.force,finalUpdate.expected_sha,finalUpdate.sha],[false,g,m.newCommit2],"fresh non-force CAS");
+    count++;
+  }
+  {
+    const m=movingMock({initialStale:true,changedRead:true}),r=await commitResearchFiles(guarded,m.client);
+    equal([r.status,r.stage,r.path],["conflict","read-dependency","scripts/run"],"changed read input refuses rebase");checkNoWrites(m);count++;
+  }
+  {
+    const m=movingMock({initialStale:true,changedWrite:true}),r=await commitResearchFiles(guarded,m.client);
+    equal([r.status,r.stage,r.path],["conflict","blob-precondition","results/old.md"],"changed write input refuses rebase");checkNoWrites(m);count++;
+  }
+  for(const [opts,reason] of [[{initialStale:true,rewritten:true},"not-descendant"],[{initialStale:true,ancestryFailure:true},"ancestry-unavailable"]]){
+    const m=movingMock(opts),r=await commitResearchFiles(guarded,m.client);
+    equal([r.status,r.rebaseBlocked],["conflict",reason],"unproved ancestry refuses rebase");checkNoWrites(m);count++;
+  }
+  {
+    const m=movingMock({race:true,compareFailure:true}),r=await commitResearchFiles(guarded,m.client);
+    equal(r.status,"unconfirmed","ambiguous publication never retried");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"only one ref mutation attempt");count++;
+  }
+  {
+    const m=movingMock({race:true,raceTwice:true}),r=await commitResearchFiles(guarded,m.client);
+    equal([r.status,r.stage,r.rebases],["conflict","publication",1],"bounded rebase exhaustion");
+    equal(m.calls.filter(([k])=>k==="update").length,2,"no third ref mutation");count++;
+  }
+  {
+    const m=movingMock({denied:true}),r=await commitResearchFiles(guarded,m.client);
+    equal(r.status,"not-published","denied publication never retried");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"only one denied attempt");count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,readDependencies:[{path:"scripts/absent",expectedBlob:null}]},m.client);
+    equal(r.status,"published","explicit absent read dependency");count++;
+  }
+  await expectError(mock(),{...input,maxRebases:1},/Explicit readDependencies/);
+  await expectError(mock(),{...input,maxRebases:3,readDependencies:[]},/maxRebases/);
+  await expectError(mock(),{...input,readDependencies:[{path:"results/old.md",expectedBlob:d}]},/Duplicate read\/write/);
+  await expectError(mock(),{...input,readDependencies:[{path:"link",expectedBlob:d}]},/ordinary files may be read/);
+  {
+    const m=mock({descendant:true}),r=await commitResearchFiles({...input,maxRebases:2,readDependencies:[]},m.client);
+    equal([r.status,r.rebases],["published",0],"reachable commit never retried");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"one successful update");count++;
+  }
   return count;
 }
 

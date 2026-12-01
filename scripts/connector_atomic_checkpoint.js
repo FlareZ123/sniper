@@ -1,12 +1,14 @@
 // Optional, connector-only atomic text checkpoint for research files. Paste into Code Mode.
-// Fetch an immutable base commit and exact blob SHAs first. This helper never retries or rebases.
+// Fetch an immutable base commit and exact blob SHAs first. Default: no retries.
+// Opt in to at most two guarded rebases across unrelated descendant commits;
+// explicitly enumerate all additional tracked read dependencies (or []).
 // A published result confirms the new commit was reachable from the observed branch head.
 // An unconfirmed result requires explicit reconciliation; never blindly repeat publication.
 // Default targeted tree reads are cached per directory SHA; treeMode:"recursive"
 // is available for broad edits when a complete recursive snapshot fits.
 // The separate identity/role lease protocol remains authoritative.
 
-async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted"} = {}, client = tools) {
+async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
@@ -19,11 +21,20 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   if (typeof message !== "string" || !message.trim()) throw new Error("Commit message required");
   if (!["targeted","recursive"].includes(treeMode)) throw new Error("treeMode must be targeted or recursive");
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
+  if (!Number.isInteger(maxRebases) || maxRebases<0 || maxRebases>2) throw new Error("maxRebases must be 0, 1 or 2");
+  if (readDependencies===null) {
+    if (maxRebases>0) throw new Error("Explicit readDependencies required for rebasing (use [] only when no additional dependencies)");
+    readDependencies=[];
+  }
+  if (!Array.isArray(readDependencies)) throw new Error("readDependencies must be an array");
+  function validatePath(path) {
+    if (typeof path !== "string" || path.includes("\\") || /[\x00-\x1f\x7f]/.test(path) || path.split("/").some(p => !p || p === "." || p === ".." || p.toLowerCase() === ".git")) throw new Error("Invalid repository file path: " + path);
+  }
   const specs = new Map();
   for (const change of changes) {
     if (!change || typeof change !== "object") throw new Error("Invalid change");
     const {path, expectedBlob, content} = change;
-    if (typeof path !== "string" || path.includes("\\") || /[\x00-\x1f\x7f]/.test(path) || path.split("/").some(p => !p || p === "." || p === ".." || p.toLowerCase() === ".git")) throw new Error("Invalid repository file path: " + path);
+    validatePath(path);
     if (path.endsWith("/.lease.json")) throw new Error("Use the separate lease protocol for lease files");
     if (specs.has(path)) throw new Error("Duplicate change: " + path);
     if (expectedBlob !== null && !fullSha(expectedBlob)) throw new Error("Expected blob must be a full SHA or null: " + path);
@@ -35,6 +46,16 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     const parts = path.split("/");
     for (let n=1;n<parts.length;n++) if (specs.has(parts.slice(0,n).join("/"))) throw new Error("File/directory collision in changes: " + path);
   }
+  const guards = new Map();
+  for (const dep of readDependencies) {
+    if (!dep || typeof dep !== "object") throw new Error("Invalid read dependency");
+    const {path,expectedBlob}=dep;
+    validatePath(path);
+    if (specs.has(path) || guards.has(path)) throw new Error("Duplicate read/write dependency: " + path);
+    if (expectedBlob!==null && !fullSha(expectedBlob)) throw new Error("Expected dependency blob must be a full SHA or null: " + path);
+    guards.set(path,expectedBlob===null?null:expectedBlob.toLowerCase());
+  }
+  const paths=[...specs.keys(),...guards.keys()];
   async function getJSON(path) {
     const result = await client.mcp__GitHub__fetch({url:api+path});
     return JSON.parse(result.result.content);
@@ -44,83 +65,117 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     if (ref.object?.type !== "commit") throw new Error("Branch is not a commit ref");
     return requireSha(ref.object.sha,"branch head");
   }
-  const originalHead=await head();
-  if (originalHead!==revision) return {status:"conflict",revision,head:originalHead,stage:"before-write"};
-  const baseCommit=await getJSON("/git/commits/"+revision);
-  if (requireSha(baseCommit.sha,"base response commit")!==revision) throw new Error("Wrong base commit returned");
-  const baseTree=requireSha(baseCommit.tree?.sha,"base tree");
-  // Fetch only touched directory trees by default. This avoids transferring the
-  // entire growing repository tree for a small proof/catalog checkpoint.
-  // Cache by immutable tree SHA, but record entries by full repository path.
-  async function readTree(sha, recursive = false) {
-    const snapshot=await getJSON("/git/trees/"+sha+(recursive?"?recursive=1":""));
-    if (!fullSha(snapshot.sha) || snapshot.sha.toLowerCase()!==sha ||
-        snapshot.truncated!==false || !Array.isArray(snapshot.tree)) {
-      throw new Error("Incomplete or inconsistent tree; no writes attempted: "+sha);
+  async function attempt(revision) {
+    const originalHead=await head();
+    if (originalHead!==revision) return {status:"conflict",revision,head:originalHead,stage:"before-write"};
+    const baseCommit=await getJSON("/git/commits/"+revision);
+    if (requireSha(baseCommit.sha,"base response commit")!==revision) throw new Error("Wrong base commit returned");
+    const baseTree=requireSha(baseCommit.tree?.sha,"base tree");
+    // Fetch only touched directory trees by default. This avoids transferring the
+    // entire growing repository tree for a small proof/catalog checkpoint.
+    // Cache by immutable tree SHA, but record entries by full repository path.
+    async function readTree(sha, recursive = false) {
+      const snapshot=await getJSON("/git/trees/"+sha+(recursive?"?recursive=1":""));
+      if (!fullSha(snapshot.sha) || snapshot.sha.toLowerCase()!==sha ||
+          snapshot.truncated!==false || !Array.isArray(snapshot.tree)) {
+        throw new Error("Incomplete or inconsistent tree; no writes attempted: "+sha);
+      }
+      const result=new Map();
+      for (const entry of snapshot.tree) {
+        if (!entry || typeof entry.path!=="string" || !entry.path ||
+            (!recursive && entry.path.includes("/")) || result.has(entry.path) ||
+            !fullSha(entry.sha)) throw new Error("Malformed or duplicate tree entry: "+sha);
+        result.set(entry.path,entry);
+      }
+      return result;
     }
-    const result=new Map();
-    for (const entry of snapshot.tree) {
-      if (!entry || typeof entry.path!=="string" || !entry.path ||
-          (!recursive && entry.path.includes("/")) || result.has(entry.path) ||
-          !fullSha(entry.sha)) throw new Error("Malformed or duplicate tree entry: "+sha);
-      result.set(entry.path,entry);
-    }
-    return result;
-  }
-  let entries;
-  if (treeMode==="recursive") {
-    entries=await readTree(baseTree,true);
-  } else {
-    entries=new Map();
-    const cache=new Map();
-    async function directory(sha) {
-      if (!cache.has(sha)) cache.set(sha,readTree(sha));
-      return cache.get(sha);
-    }
-    for (const path of specs.keys()) {
-      const parts=path.split("/");
-      let sha=baseTree;
-      for (let n=0;n<parts.length;n++) {
-        const entry=(await directory(sha)).get(parts[n]);
-        if (!entry) break; // absent parent implies absent descendants at this revision
-        entries.set(parts.slice(0,n+1).join("/"),entry);
-        if (n===parts.length-1 || entry.type!=="tree") break;
-        sha=requireSha(entry.sha,"directory tree");
+    let entries;
+    if (treeMode==="recursive") {
+      entries=await readTree(baseTree,true);
+    } else {
+      entries=new Map();
+      const cache=new Map();
+      async function directory(sha) {
+        if (!cache.has(sha)) cache.set(sha,readTree(sha));
+        return cache.get(sha);
+      }
+      for (const path of paths) {
+        const parts=path.split("/");
+        let sha=baseTree;
+        for (let n=0;n<parts.length;n++) {
+          const entry=(await directory(sha)).get(parts[n]);
+          if (!entry) break; // absent parent implies absent descendants at this revision
+          entries.set(parts.slice(0,n+1).join("/"),entry);
+          if (n===parts.length-1 || entry.type!=="tree") break;
+          sha=requireSha(entry.sha,"directory tree");
+        }
       }
     }
-  }
-  const elements=[];
-  for (const [path,{expectedBlob,content}] of specs) {
-    const actual=entries.get(path);
-    if (actual && (actual.type!=="blob" || !["100644","100755"].includes(actual.mode))) throw new Error("Only ordinary tracked files may be edited: "+path);
-    if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob,actualBlob:actual?.sha??null};
-    const parts=path.split("/");
-    for(let n=1;n<parts.length;n++){
-      const p=parts.slice(0,n).join("/");
-      if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory ancestor: "+p);
+    // Guard every declared input, including unchanged proofs and optional lease
+    // blobs. Missing paths are allowed only with an explicit null expectation.
+    for (const [path,expectedBlob] of guards) {
+      const actual=entries.get(path);
+      if (actual && (actual.type!=="blob" || !["100644","100755"].includes(actual.mode))) throw new Error("Only ordinary files may be read dependencies: "+path);
+      const parts=path.split("/");
+      for(let n=1;n<parts.length;n++){
+        const p=parts.slice(0,n).join("/");
+        if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory dependency ancestor: "+p);
+      }
+      if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"read-dependency",path,expectedBlob,actualBlob:actual?.sha??null};
     }
-    const mode=actual?.mode??"100644";
-    elements.push(content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
+    const elements=[];
+    for (const [path,{expectedBlob,content}] of specs) {
+      const actual=entries.get(path);
+      if (actual && (actual.type!=="blob" || !["100644","100755"].includes(actual.mode))) throw new Error("Only ordinary tracked files may be edited: "+path);
+      if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob,actualBlob:actual?.sha??null};
+      const parts=path.split("/");
+      for(let n=1;n<parts.length;n++){
+        const p=parts.slice(0,n).join("/");
+        if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory ancestor: "+p);
+      }
+      const mode=actual?.mode??"100644";
+      elements.push(content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
+    }
+    const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
+    if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};
+    const commit=requireSha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message,tree_sha:createdTree,parent_sha:revision})).result.sha,"new commit");
+    let updateError=null;
+    try {
+      const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});
+      if(r.result?.success!==true) updateError="Ref update did not report success";
+    }catch(e){updateError=String(e);}
+    // A transport error may arrive after publication. Never blindly retry a write.
+    let observed;
+    try{
+      observed=await head();
+      if(observed===commit)return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
+      if(observed===revision)return {status:updateError?"not-published":"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError};
+      const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:commit,head:observed})).result;
+      if(comparison.status==="ahead" && comparison.behind_by===0 && comparison.ahead_by>0) return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
+      if(comparison.status==="diverged" || comparison.status==="behind")return {status:"conflict",revision,commit,tree:createdTree,head:observed,stage:"publication",updateError};
+      return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,verificationError:"Unexpected comparison status"};
+    }catch(e){return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed??null,updateError,verificationError:String(e)};}
   }
-  const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
-  if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};
-  const commit=requireSha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message,tree_sha:createdTree,parent_sha:revision})).result.sha,"new commit");
-  let updateError=null;
-  try {
-    const r=await client.mcp__GitHub__update_ref({repository_full_name:repository,branch_name:branch,sha:commit,force:false,expected_sha:revision});
-    if(r.result?.success!==true) updateError="Ref update did not report success";
-  }catch(e){updateError=String(e);}
-  // A transport error may arrive after publication. Never blindly retry a write.
-  let observed;
-  try{
-    observed=await head();
-    if(observed===commit)return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
-    if(observed===revision)return {status:updateError?"not-published":"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError};
-    const comparison=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base:commit,head:observed})).result;
-    if(comparison.status==="ahead" && comparison.behind_by===0 && comparison.ahead_by>0) return {status:"published",revision,commit,tree:createdTree,head:observed,updateError};
-    if(comparison.status==="diverged" || comparison.status==="behind")return {status:"conflict",revision,commit,tree:createdTree,head:observed,stage:"publication",updateError};
-    return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed,updateError,verificationError:"Unexpected comparison status"};
-  }catch(e){return {status:"unconfirmed",revision,commit,tree:createdTree,head:observed??null,updateError,verificationError:String(e)};}
+  // The caller's exact expectations do not change between attempts. Every
+  // retry uses a freshly observed descendant as parent, rechecks all write
+  // blobs and declared read blobs, and uses the same non-force CAS.
+  // Never retry a published, unconfirmed, denied/no-publication, or
+  // blob-conflict result. A ref conflict must be positively reconciled first.
+  let base=revision, rebases=0;
+  for (;;) {
+    const result=await attempt(base);
+    if (maxRebases>0) Object.assign(result,{requestedRevision:revision,rebases});
+    if (rebases>=maxRebases || result.status!=="conflict" ||
+        !["before-write","publication"].includes(result.stage) ||
+        !result.head || result.head===base) return result;
+    let ancestry;
+    try {
+      ancestry=(await client.mcp__GitHub__compare_commits({repo_full_name:repository,base,head:result.head})).result;
+    } catch(e) {return {...result,rebaseBlocked:"ancestry-unavailable",ancestryError:String(e)};}
+    if (ancestry.status!=="ahead" || ancestry.behind_by!==0 || !Number.isInteger(ancestry.ahead_by) || ancestry.ahead_by<1) return {...result,rebaseBlocked:"not-descendant"};
+    base=result.head;
+    rebases++;
+  }
 }
 
 if (typeof module !== "undefined") module.exports = {commitResearchFiles};
