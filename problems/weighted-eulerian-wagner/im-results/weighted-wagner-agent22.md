@@ -70,17 +70,15 @@ In particular J has degree at most m and J(0)=1. For any polynomial H of degree 
 
 ## 4. Generalized diamond product preserves the interval [-1,0]
 
-Suppose P(t)=c product_(i=1)^m(t+rho_i), Q(t)=d product_(j=1)^n(t+sigma_j), with rho_i,sigma_j in [0,1] and c,d nonzero real. Constants are trivial; normalize c,d positive since scalar signs do not change zero locations.
+In fact a stronger statement holds: if Q has all its zeros in [-1,0] and P is any real-rooted nonzero real polynomial, then D_a(P,Q) is real-rooted (not necessarily interval-rooted). Write P(t)=c product_(i=1)^m(t+rho_i), Q(t)=d product_(j=1)^n(t+sigma_j), with rho_i real, sigma_j in [0,1] and c,d nonzero real. Constants are trivial; normalize c,d positive since scalar signs do not change zero locations.
 
-Take z in the open upper half-plane. Write theta_0=arg(z) and theta_1=arg(z+1), chosen in (0,pi). Then theta_0>theta_1, and every arg(z+r), 0<=r<=1, lies in [theta_1,theta_0]. Choose the square root
+Take z in the open upper half-plane. The quantities
 
-    h = sqrt(|z||z+1|) exp(i(theta_0+theta_1)/2),
+    u_i=1/(z+rho_i),
+    v_j=z(z+1)/(z+sigma_j)
+       = z+1-sigma_j - sigma_j(1-sigma_j)/(z+sigma_j)
 
-so h²=z(z+1). The quantities
-
-    u_i=h/(z+rho_i),    v_j=h/(z+sigma_j)
-
-all have strictly positive real part, since their arguments lie between plus/minus (theta_0-theta_1)/2, whose magnitude is strictly less than pi/2.
+lie respectively in the open lower and upper half-planes. Indeed 1/(z+rho_i) has strictly negative imaginary part. The last displayed expression for v_j has strictly positive imaginary part: Im z>0, and the final term has nonnegative imaginary part since sigma_j(1-sigma_j)>=0 and Im 1/(z+sigma_j)<0.
 
 If e_k denotes the kth elementary symmetric polynomial, differentiating the factorizations gives
 
@@ -93,9 +91,9 @@ Since P(z)Q(z) is nonzero, (1) yields
         = sum_k [k!/(a)_k] e_k(u_1,...,u_m) e_k(v_1,...,v_n).
                                                                     (6)
 
-Apply the classical Grace–Walsh–Szego coincidence theorem to the separately symmetric, separately multi-affine polynomial on the right, first in the m u variables holding v fixed, then in the n v variables holding the collapsed u fixed. The open right half-plane is a convex circular domain, so no full-degree assumption is necessary. It follows that (6) equals K_(m,n)(uv) for some u,v both with strictly positive real part. Their arguments are in (-pi/2,pi/2); hence the argument of their product is strictly between -pi and pi, and uv is not a negative real number. By section 3, K_(m,n)(uv) is nonzero. Thus D_a(P,Q) has no zero in the upper half-plane; because its coefficients are real, it has no nonreal zero at all.
+Apply the classical Grace–Walsh–Szego coincidence theorem to the separately symmetric, separately multi-affine polynomial on the right, first in the m u variables in the open lower half-plane holding v fixed, then in the n v variables in the open upper half-plane holding the collapsed u fixed. Both half-planes are convex circular domains, so no full-degree assumption is necessary. It follows that (6) equals K_(m,n)(uv) for some u in the lower and v in the upper half-plane. Their arguments are respectively in (-pi,0) and (0,pi); hence the sum of their arguments is strictly between -pi and pi, and uv is not a negative real number. By section 3, K_(m,n)(uv) is nonzero. Thus D_a(P,Q) has no zero in the upper half-plane; because its coefficients are real, it has no nonreal zero at all.
 
-For t>0, all derivatives of the normalized factorizations, up to their respective degrees, are positive and t(t+1)>0; the k=0 term is strictly positive, so there is no zero. For t<-1, the sign of P^(k)(t) is (-1)^(m-k) and of Q^(k)(t) is (-1)^(n-k), making every nonzero summand of (1) have sign (-1)^(m+n). Again the k=0 term is nonzero. Thus all roots lie in [-1,0]. At t=0, D_a(P,Q)(0)=P(0)Q(0). This also gives the strict endpoint assertion. The leading coefficient of D_a(P,Q) is cd K_(m,n)(1), nonzero. The theorem follows from (2).
+Now impose also rho_i in [0,1]. For t>0, all derivatives of the normalized factorizations, up to their respective degrees, are positive and t(t+1)>0; the k=0 term is strictly positive, so there is no zero. For t<-1, the sign of P^(k)(t) is (-1)^(m-k) and of Q^(k)(t) is (-1)^(n-k), making every nonzero summand of (1) have sign (-1)^(m+n). Again the k=0 term is nonzero. Thus all roots lie in [-1,0]. At t=0, D_a(P,Q)(0)=P(0)Q(0). This also gives the strict endpoint assertion. The leading coefficient of D_a(P,Q) is cd K_(m,n)(1), nonzero. The theorem follows from (2).
 
 The only invoked zero-preservation theorem is Grace–Walsh–Szego, in its standard convex circular-domain form, e.g. Theorem 4.6 in J. Borcea, P. Brändén, T. M. Liggett, *Negative dependence and the geometry of polynomials*, J. Amer. Math. Soc. 22 (2009), 521–567, DOI 10.1090/S0894-0347-08-00618-8. All its hypotheses were checked explicitly. The kernel result, degree, overlap coefficients, and endpoint statements were proved above; no computer evidence or numerical approximation is required.
 
