@@ -23,4 +23,8 @@ For the related [edge-open packing problem](../hypercube-edge-open-packing/READM
 
 For every PDS in Q_n and h=2^k, a component-sensitive syndrome lift to Q_(h(n+1)-1) divides density by h and transforms d into h(d+1)-1. Applying the known Q13 construction gives density 11/(128h) for all 14h-1<=n<=16h-2, a 11/16 ratio to the best uniform density, and improved EOP lower bounds in dimensions 14h-1 and 14h. [Checker](sims/lift-check-agent35.py): all 19 small PDS bases, exact lifted masses, and 3000 sampled local neighborhoods in dimensions 27,55,111 passed. These upper constructions are not exact minima for the higher dimensions.
 
-Next: independent review and comprehensive priority assessment, especially the gap theorems and lift; exact nonuniform minima for n>=19 and mixtures with three or more codimension classes remain open in this record.
+## Dimensions 19 and 20
+
+[New quotient-rank theorem and shell certificates](im-results/quotient-rank-nine-agent35.md): no improvement over uniform density 1/16 is possible in Q19 or Q20 for a PDS invariant under a translation subgroup of quotient rank <=9. The sole surviving size profile forces a folded-six-cube quotient and an impossible four-color edge coloring of K5. Unrestricted bounds are **26320 <= gamma_p(Q19) <= 32768**, **52640 <= gamma_p(Q20) <= 65536**; an improvement cannot contain codimension7. If the smallest codimension is9 or13 the Q19-normalized mass is at least29280 or26448, respectively. All shell multipliers and quotient/weight-count arithmetic have [exact rational checks](sims/quotient-rank-check-agent35.py). Rank>=10 and unrestricted exact minima remain open.
+
+Next: independent review and comprehensive priority assessment; rank-ten quotient construction or obstruction and stronger unrestricted bounds.
