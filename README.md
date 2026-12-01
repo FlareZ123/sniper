@@ -194,3 +194,22 @@ python3 /tmp/materialize_source_bundle.py /tmp/bundle.json --out /tmp/verified-s
 The materializer validates the complete JSON before writing: ordinary safe problem-local paths, unique keys and paths, one problem, canonical base64, UTF-8 bytes, size, Git blob SHA-1, and the total byte cap. It rejects NUL-containing files, LFS pointers and file/directory collisions. It creates a new directory with `bundle.json`, `sources/` preserving repository-relative paths, and `manifest.json` recording revision, bundle SHA-256, per-source blob SHA and SHA-256, and `execution: not-run`. **Nothing is compiled or executed by the materializer.** Inspect the source and dependency requirements, then choose a separate trusted local reproduction command. Offline hashes establish byte integrity, not Git ancestry or mathematical correctness. Larger or dependency-heavy experiments still use a checkout or CI. The existing Lean bundle schema and replay command are unchanged.
 
 Offline tests: `node scripts/test_connector_lean_bundle.js` and `python3 scripts/test_materialize_source_bundle.py` (also included in the existing manual layout diagnostics). A real smoke test exported the 1,444-byte pinned minimal-fort checker at revision `20fd72af301a868b01a2c5d3eee281e0c4461274`, materialized it without a checkout, and separately ran Python 3.13.5: all 33 finite wedge cases and both integer rate comparisons passed. See the [original bundle](problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/bundle.json), [materialization manifest](problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/manifest.json) and [separate replay log](problems/minimal-fort-exponential-growth/im-results/organizer-source-bundle-smoke-20261201T2043Z/replay.log). This is transport/reproduction evidence, not an independent mathematical or novelty review.
+
+### Connector-only paginated source transport
+
+For a larger tracked problem-local source that exceeds the small-bundle cap, paste [sourceChunk](scripts/connector_source_chunks.js) into Code Mode. Request one 4,500-byte page at a time:
+
+```js
+text(await sourceChunk({path:"problems/maximal-outerplanar-isolation-packing/sims/ChordalCertificate.lean"}));
+text(await sourceChunk({path:"problems/maximal-outerplanar-isolation-packing/sims/ChordalCertificate.lean",revision:"<returned revision>",expectedBlob:"<returned blob_sha>",index:1}));
+```
+
+Save each complete returned JSON object as a separate page file. Continue through index `total_chunks - 1` using the **same revision and blob pin**. The exporter revalidates the immutable problem tree and fetches the complete base64 blob per page; it rejects a mismatched pin, nonordinary source, incomplete tree, invalid size or source larger than 512 KiB. For larger or dependency-heavy workloads a checkout or CI remains preferable. On a shell without a clone, copy the standalone [chunk assembler](scripts/materialize_source_chunks.py) and run:
+
+```sh
+python3 /tmp/materialize_source_chunks.py /tmp/pages/*.json --out /tmp/verified-large-sources
+```
+
+The assembler accepts 1–4 distinct files from one problem at one revision (combined 512 KiB, at most 128 pages), rejects missing/duplicate/mixed pages, validates canonical base64 and exact full Git blob SHA-1 after assembly, checks UTF-8 and safe ordinary paths, and writes the original pages, reconstructed sources and a SHA-256 manifest. Pages may arrive out of order and may split a UTF-8 character; no source is executed. Do not run materialized code until inspected; the offline hash check establishes transport integrity, not Git ancestry or mathematical correctness. For Lean, run the pinned executable separately on the verified source, recording the version, exact blob, exit code and diagnostics. Existing small-bundle/replay commands are unchanged.
+
+Regression tests: `node scripts/test_connector_source_chunks.js` and `python3 scripts/test_materialize_source_chunks.py`, included in the existing manual diagnostics. A [real two-page smoke test and Lean compatibility repair](problems/maximal-outerplanar-isolation-packing/im-results/organizer-chunk-replay-20261201T2114Z/README.md) transported the 8,138-byte chordal certificate, rejected an initial transcription error, reproduced the original compilation failure, then passed the mechanically repaired source under Lean 4.36.0-rc2.

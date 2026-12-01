@@ -1,0 +1,25 @@
+{
+  "schema": "sniper-materialized-source-chunks-v1",
+  "repository": "FlareZ123/sniper",
+  "revision": "e9b8cdea8704e4d523d249ddaa507640c135464b",
+  "files": {
+    "problems/maximal-outerplanar-isolation-packing/sims/ChordalCertificate.lean": {
+      "blob_sha": "84f5d1f15da88f171a536e38cf3ddeb6ab20b824",
+      "size": 8138,
+      "sha256": "e1d8eea787affd14f6f447a5f2c784a8bb53b36287c19adc5d3b702e2b227a82",
+      "chunks": [
+        {
+          "index": 0,
+          "file": "chunks/000.json",
+          "sha256": "b88ae7bcfb568b9efb00bfb30c65a92e6677b51f961a70d07fe6da942c6a234e"
+        },
+        {
+          "index": 1,
+          "file": "chunks/001.json",
+          "sha256": "faf886381f02c4c6eb612dc0f5c096cf879dc8631fa9b669d2322cd160065970"
+        }
+      ]
+    }
+  },
+  "execution": "not-run"
+}

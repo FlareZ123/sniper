@@ -32,13 +32,13 @@ def isoRule (op : Nat) (l r : St) : Option (St × Int) := Id.run do
   let (cs,cp,co) := flags c
   let (ds,dp,do_) := flags d
   if op==0 then
-    if bs!=cs || bp!=cp || (bp && !(bo||co)) || !(ap||dp) then return none
+    if bs != cs || bp != cp || (bp && !(bo||co)) || !(ap||dp) then return none
     return some ((code as_ ap (ao||ds),code ds dp (do_||as_)), -bit bs)
   if op==1 then
-    if as_!=cs || ap!=cp || bs!=ds || bp!=dp then return none
+    if as_ != cs || ap != cp || bs != ds || bp != dp then return none
     return some ((code as_ ap (ao||co),code bs bp (bo||do_)),0)
   let (ts,tp,to_) := if op==2 then flags a else flags b
-  if ts!=cs || tp!=cp || (dp && !do_) then return none
+  if ts != cs || tp != cp || (dp && !do_) then return none
   let u := code ts tp (to_||co)
   return some ((if op==2 then (u,b) else (a,u)), -bit ds)
 
@@ -84,10 +84,10 @@ def merge (T : List Rule) (A B : Profile) : Profile := Id.run do
   return C
 
 def base : Profile := Id.run do
-  let mut A := Array.replicate 32 none
+  let mut A : Profile := Array.replicate 32 none
   for a in [0,1,2] do
     for b in [0,1,2] do
-      if a!=0 || b!=0 then
+      if a != 0 || b != 0 then
         let (as_,ap,ao) := flags a
         let (bs,bp,bo) := flags b
         let k := (code as_ ap (ao||bs),code bs bp (bo||as_))
@@ -115,7 +115,7 @@ def rootGap (A : Profile) : Int := Id.run do
   let mut x : Int := -100
   let mut y : Int := -100
   for (a,b) in states do
-    if a!=2 && b!=2 then
+    if a != 2 && b != 2 then
       if let some i := A[idx (a,b)]! then x := max x (i-bit (a==1)-bit (b==1))
     if let some p := A[16+idx (a,b)]! then y := max y (p+bit (a==0)+bit (b==0))
   return x+y
@@ -143,8 +143,8 @@ def closedUnder (op : Nat) : Bool :=
     let C := merge T A B
     profiles.any fun R => impliesProfile R C
 
-theorem finite_base : baseOK = true := by decide
-theorem finite_terminal : terminalOK = true := by decide
+theorem finite_base : baseOK = true := by decide +kernel
+theorem finite_terminal : terminalOK = true := by decide +kernel
 theorem finite_triangle : closedUnder 0 = true := by native_decide
 theorem finite_parallel : closedUnder 1 = true := by native_decide
 theorem finite_attach_left : closedUnder 2 = true := by native_decide

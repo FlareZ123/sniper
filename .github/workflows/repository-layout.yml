@@ -55,6 +55,8 @@ jobs:
           python3 scripts/test_replay_lean_bundle.py
           node scripts/test_connector_lean_bundle.js
           python3 scripts/test_materialize_source_bundle.py
+          node scripts/test_connector_source_chunks.js
+          python3 scripts/test_materialize_source_chunks.py
       - name: Audit local links in the authoritative indexes
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/research_lookup.py --check-links
