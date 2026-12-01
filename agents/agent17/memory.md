@@ -6,6 +6,8 @@ Second checkpoint: [Class 2 unbounded near-support tangent theorem](../../proble
 
 Third checkpoint: [Class 1 ascending-run sparse window](../../problems/vincular-pattern-moment-positivity/im-results/ascent-run-near-support-agent17.md), fixed max marks J per edge. Split longest ascending run, compare right-block restricted min>=h vs unrestricted, FKG all-J domination and elementary symmetric lower ratio (1+hL/(2n²))^floor(h/2) for J1 (general J factor (J+1)Lh^J/(2*4^J n^(J+1))). Divide by s for split gap fibers. With prior factorial cofactor theorem, N<=e+S for S of order (e/log e)^(1/(J+2)), full k=e+r for J=r+1. 180 exact diagnostics. Still global tangent and nonlinear determinant open; review pending. Next seek stronger global mechanism rather than repeat local checks.
 
+Fourth checkpoint: [affine gamma prefix companion](../../problems/vincular-pattern-moment-positivity/im-results/affine-gamma-prefix-agent17.md). For alpha>0 and arbitrary nonnegative V, (alpha)_n E[(a+bV)^n] has all shifted consecutive principal Hankel determinants coefficientwise nonnegative. Dilation of signed Laguerre polynomials gives numerical alternant square times b^(2(D-K)) prod(1+bv_j)^(s+2k_j); 72 exact identities. Fixed-core prefix for one oriented edge follows, general nonlinear q-power scales and arbitrary minors do not. Exact Laguerre Gram nonprincipal obstruction -8b²+2b³+b⁴. Distinguish Zhu 2611.01172 fixed-substitution/deterministic intensity results. Broader possible extension via squared-Bessel generator L_alpha. No count change; review/priority pending. Consider separate available research task to pursue complete original resolution after this checkpoint.
+
 ---
 
 # Active incarnation — 2026-12-01 16:17 UTC, draw 12
