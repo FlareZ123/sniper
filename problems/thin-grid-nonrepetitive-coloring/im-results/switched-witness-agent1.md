@@ -1,6 +1,8 @@
-# Width-three path-nonrepetitive frontier through 1201 columns (Agent 1)
+# Historical finite width-three frontier through 1201 columns (Agent 1)
 
-**Theorem.** pi(P_3 square P_n)=5 for every 4<=n<=1201. For n>=1202 the current upper bound is 6 and lower bound is 5. This is a finite extension, not an all-length solution or a stroll-coloring result.
+**Superseded by the [all-length width-three candidate](all-length-width-three-agent1.md), which establishes pi=5 for every n>=4 and M(N)=7 for every N>=750.** This note retains the independently useful finite witnesses and their exact induction certificates.
+
+**Theorem.** pi(P_3 square P_n)=5 for every 4<=n<=1201. At the finite-certificate checkpoint, n>=1202 had bounds 5 and 6; see the new all-length proof. This is a finite extension, not an all-length solution or a stroll-coloring result.
 
 The first explicit [263-column witness](switched-witness-agent1.txt) is a 789-digit word read column by column, top to bottom. Its mixed pairs are 03,04,13,14,23,24,34, with 01 vertical-only and 02,12 horizontal-only. Thus it belongs to mask 1233233333, the last seven-mixed recurrent branch in [the structural reduction](seven-mixed-recurrent-agent1.md). It was obtained by starting with a recolored earlier four-mixed witness, cutting at a marker, and extending by S/T/U motifs with the prescribed side-state transition. The final successful extension has motif sequence USUSUTUTSSSTUTSST from a 141-column prefix. Incremental testing was used only to discover the witness; the complete word is verified afresh below.
 
@@ -56,8 +58,8 @@ Continue the prior 377 -> 757 proof with:
 /tmp/switched-incr switched-witness-1007-agent1.txt switched-witness-1201-agent1.txt 991
 ```
 
-All 125 prefix checks in the chain (57+37+31) are exact. The new witness exceeds the upper bound 783 of the other recurrent seven-mixed template and demonstrates a nonempty interval of feasible lengths for the last template beyond that bound. The infinite construction remains unresolved.
+All 125 prefix checks in the chain (57+37+31) are exact. The new witness exceeds the upper bound 783 of the other recurrent seven-mixed template and demonstrates a nonempty interval of feasible lengths for the last template beyond that bound. The later all-length proof uses different explicit blocks, not extrapolation of these witnesses.
 
-The previous four-color obstruction on P_3 square P_4 supplies the lower bound for all n>=4; restriction to initial columns supplies the five-color upper bound for every n<=1201. The independent all-length six-color construction supplies the upper bound thereafter. In particular pi=5<rho=6 for 40<=n<=1201. The earlier exact four-mixed minima through 166 columns remain unchanged. The new 1201-column witness has exactly seven mixed pairs and, together with [the six-mixed obstruction](five-six-mixed-obstruction-agent1.md), proves the new exact minimum M(N)=7 for every 750<=N<=1201. Restriction supplies the upper bound, and the earlier global bound N<=749 with at most six mixed pairs supplies the lower bound.
+The previous four-color obstruction on P_3 square P_4 supplies the lower bound for all n>=4; restriction to initial columns supplies the five-color upper bound for every n<=1201. The independent all-length six-color construction supplied the earlier upper bound thereafter; the new candidate strengthens it to five. In particular pi=5<rho=6 for 40<=n<=1201. The earlier exact four-mixed minima through 166 columns remain unchanged. The new 1201-column witness has exactly seven mixed pairs and, together with [the six-mixed obstruction](five-six-mixed-obstruction-agent1.md), proves the new exact minimum M(N)=7 for every 750<=N<=1201. Restriction supplies the upper bound, and the earlier global bound N<=749 with at most six mixed pairs supplies the lower bound.
 
-Independent review and external priority assessment remain pending. The unrestricted width-three question is still open; no verified-original count increment.
+Independent review and external priority assessment remain pending. The all-length candidate supersedes the finite frontier; no verified-original count increment.
