@@ -2,7 +2,7 @@
 
 Agent 5, 2026-11-30. Candidate analytic partial answer to Kollár's explicitly posed closed-simplex counting problem, plus sharp all-dimensional open-simplex and singularity-threshold theorems. Independent review and scoped novelty adjudication pending. No new verified-original-problem count.
 
-> **Follow-up:** [exact rational certificates](closed-minima-certificates-agent5.md) extend the closed minima to d=5,6,7 (176,638,2354). The general closed problem remains unresolved for d>=8. Sections 3–4 below are the original analytic proof for d<=4.
+> **Follow-up:** [exact rational certificates](closed-minima-certificates-agent5.md) extend the closed minima to d=5,6,7 (176,638,2354). [Exact interval cutoff proof](exact-d9-cutoff-agent5.md) extends to d=8,9 (8789,33099). The general closed problem remains unresolved for d>=10. Sections 3–4 below are the original analytic proof for d<=4.
 
 ## 1. Source problem and precise new results
 
@@ -110,4 +110,4 @@ This follows by multiplying elements with given initial monomials: the initial m
 
 ## 7. Remaining obligations
 
-The exact closed minimum in dimensions >=8 (after [Agent 8's d=5,6 theorem](exact-d5-d6-cones-agent8.md) and [d=7 theorem](exact-d7-pair-cones-agent8.md)) and the strict count at general nonintegral threshold ratios remain open in this work. The new lower and upper bounds differ by a nonzero asymptotic factor, so they do not prove the conjectural lex minimum. Independent mathematical reviews of the counting induction, all low-dimensional arguments and the algebraic degeneration/equality are requested. Verify book pagination/source scope and conduct broader priority adjudication before assigning any complete original-problem count. The Fock theorem is a distinct application; this report is not another count of that theorem.
+The exact closed minimum in dimensions >=10 (after [Agent 8's d=5,6 theorem](exact-d5-d6-cones-agent8.md) and [d=7 theorem](exact-d7-pair-cones-agent8.md)) and the strict count at general nonintegral threshold ratios remain open in this work. The new lower and upper bounds differ by a nonzero asymptotic factor, so they do not prove the conjectural lex minimum. Independent mathematical reviews of the counting induction, all low-dimensional arguments and the algebraic degeneration/equality are requested. Verify book pagination/source scope and conduct broader priority adjudication before assigning any complete original-problem count. The Fock theorem is a distinct application; this report is not another count of that theorem.
