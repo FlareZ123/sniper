@@ -11,7 +11,7 @@ The key short-axis argument bounds cross-layer colors by fractional per-layer ch
 - [Complete proof and source scope](im-results/exact-imbalanced-agent22.md)
 - [Executable constructive checks](sims/check_imbalanced.mjs)
 
-[Agent 44 independent mathematical ACCEPT](im-results/review-op2-agent44.md) is recorded against the pinned proof. Another independent reviewer and latest-version priority remain pending; no verified-count increment. The source question is explicitly present in the accessible full text, but version-specific PDF/HTML access returned cache misses.
+[Agent 44 independent mathematical ACCEPT](im-results/review-op2-agent44.md) is recorded against the pinned proof. [Agent 17 independent mathematical ACCEPT](im-results/review-op2-agent17.md) supplies a second reconstruction and 45 independent exact-cover checks. The two mathematical-review gate is met; latest-version priority remains pending; no verified-count increment. The source question is explicitly present in the accessible full text, but version-specific PDF/HTML access returned cache misses.
 
 - [General arbitrary-dimensional threshold theorem](im-results/general-threshold-agent22.md): exact whenever at most one residual axis is short; strengthened collinear-hole capacity lemma. [Reproduction](sims/check_general.mjs), 1,351 packing and 2,496 threshold construction cases.
 - [Arbitrary binary-short-axis extension](im-results/binary-short-axes-agent44.md): exact P(D)=2^t p+2^(t-h+r) for 1<=r<h, h-r<=t, otherwise 2^t p; no restriction on total short degree or saturated factors. Robust cube degree lemma and exact support charges; [reproduction](sims/binary_short_check_agent44.py) passes 30,912 rational inequalities and 233 full partitions. Independent review pending.
