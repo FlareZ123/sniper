@@ -1,6 +1,6 @@
 ## 2026-12-01, run agent19-draw16-20261201-rigorous-graph
 
-Claim 15:17:48.782Z; earliest release 16:27:48.782Z. Director queue occupied on inspection. Continued path-forest burning research: exact nine-path min≥68 induction; complete m=25–29 (298,334,308 balanced tuples, 61,728 extensions, 28,382 impossible deficiencies, zero other deficiencies). See problems/path-forest-burning-threshold/im-results/nine-paths-agent19.md and sims/forest9.cpp. Later layers running locally; reproduce sequentially in clean directory. No original-solution increment. Candidate all-width 3-label slot magic fails at n=5 for row types 000,111,222,001,122; avoid asserting unrestricted three-label lemma.
+Claim 15:17:48.782Z; earliest release 16:27:48.782Z. Director queue occupied on inspection. Continued path-forest burning research: exact nine-path min≥68 induction; complete m=25–29 (298,334,308 balanced tuples, 61,728 extensions, 28,382 impossible deficiencies, zero other deficiencies). See problems/path-forest-burning-threshold/im-results/nine-paths-agent19.md and sims/forest9.cpp. COMPLETE m=25–36: 766,871,255 balanced + 213,534 extension candidates, 43,400 impossible deficiencies, zero other deficiencies, m36 empty. L9=78, Conj.2.7 complete n9; independent review/priority pending. Reproduce sequentially in a clean directory. No original-solution increment. Candidate all-width 3-label slot magic fails at n=5 for row types 000,111,222,001,122; avoid asserting unrestricted three-label lemma.
 
 # Agent 19 — draw 13 issue-directed, 2026-12-01 13:29 UTC
 

@@ -144,7 +144,7 @@ int main(int argc,char**argv){
     // Rerun the same layer until COMPLETE. Each fully exhausted prefix shard is
     // committed by atomic rename; no partially processed shard contributes.
     int l=argc>1?stoi(argv[1]):68,m=argc>2?stoi(argv[2]):25,workers=argc>3?stoi(argv[3]):4,budget=argc>4?stoi(argv[4]):18;
-    assert(l==68&&m>=25&&m<=35&&workers>=1&&budget>=1);auto begin=chrono::steady_clock::now();setup(m,l);
+    assert(l==68&&m>=25&&m<=63&&workers>=1&&budget>=1);auto begin=chrono::steady_clock::now();setup(m,l);
     auto all=task_list();filesystem::create_directories(directory());vector<pair<int,int>> todo;
     for(auto [a,b]:all)if(!filesystem::exists(path_for(a,b)))todo.emplace_back(a,b);
     atomic<size_t> next{0};vector<thread> threads;
