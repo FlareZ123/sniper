@@ -132,3 +132,7 @@ The minimum category product is0; even allowing t anywhere in [0,8], y.b-t y.e_t
 ## 5. Conclusion and scope
 
 The three integer certificates cover every remaining mixed codim13/15/19 rank-ten profile, in both dimensions (including deletion of an everywhere-free coordinate in Q20). Combined with the preceding mass56 codim13-only exclusion and rank<=9 theorem, only codim15 mass24 plus codim19 mass32 at rank10 can improve uniform density. No complete unrestricted solution, no new original-problem count. The exact [Node replay](../sims/rank-ten-mixed-check-agent35.js) checks all 107 category columns and the three signed RHS inequalities. Independent review should focus on the projected degree/matching identities and source correspondence; no reliance on a floating-point certificate is needed.
+
+## Subsequent refinement
+
+The [codim15 structural theorem](rank-ten-codim15-structure-agent35.md) further excludes all parallel lower components and a mass-16 lower component. The remaining mass56 profile must have three nonparallel mass-eight lower components; high XOR lies in their common direction intersection.
