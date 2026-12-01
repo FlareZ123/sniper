@@ -1,6 +1,6 @@
-# A=0 q-SGS: exact finite-to-infinite translation certificates and the full quintic band
+# A=0 q-SGS: exact finite-to-infinite translation certificates through the sixth B-band
 
-Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^5, every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
+Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^6 (see Section 6), every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -83,3 +83,33 @@ Optional third and fourth arguments select a half-open range of the deterministi
 By Sections 2--4, every K minor with delta<=2 has nonnegative coefficients through B^5. By the three leading displacement bands, the same holds for all delta>=3 (coefficients below delta vanish). Multiply by the positive g column factors to obtain L. The exact divided q-Pascal double-Cauchy--Binet lift and cutoff absorption (Agent 21 Sections 4--5, and the [quartic proof](quartic-rank-pair-agent20.md) Section 6) then prove every two-sided gap-Newton coefficient through B^5 on A=0, at arbitrary Hankel order, all r-degrees and all gaps/shifts.
 
 For a general cutoff b>=3, the same displacement theorem reduces the residual to D=b-3. Sections 2--3 provide an exact finite certificate test for the full band at that b, with no restriction on actual row sizes or order. The test is sufficient, not necessary: a negative active-template transformed polynomial may be compensated in the full identity expansion, or another root order/base shift may succeed. No higher band is asserted until its certificates pass. The unrestricted mathematical question remains open.
+
+
+## 6. Sixth-degree theorem: compressed exponential support and signed-q packing
+
+The full band B<=6 is now proved. The three leading displacement bands leave only delta<=3. The same template generator gives 3174 templates, with displacement counts 18,124,600,2432. Two improvements to Sections 3--4 accelerate the exact certificate.
+
+**Sharper translation support.** Define d_-=(delta-T)/2 and d_+=(delta+T)/2. Each upper entry coefficient at B^j has ordinary n-degree at most j-|v-u|: in (2), l>=|v-u| and the only ordinary n-polynomial factor has degree <=j-l. For a lower entry the extra finite G cutoff contains no ordinary n dependence, and the same bound follows by convolution. For a determinant product at total B-degree k, the sum of absolute permutation displacements is >=delta (monotone matching minimizes L1 transport). Therefore every term has ordinary n-degree <=k-delta. Moreover the g-ratio in each lower entry contains q^{n(u-v)}, and the sum of downward displacements of any permutation is >=d_-. Hence all terms contain q^{nd_-}; the normalized polynomial H_k(n)/q^{nd_-} has no negative exponent of q^n in its exponential representation. Together with (1), this gives
+
+    H_k(n)/q^{nd_-} in span_Q(q) { n^p q^{dn}: 0<=p<=k-delta, d>=0, d+2p<=2k-d_+ }.
+
+For k<delta, H_k=0. Otherwise the annihilator roots are q^d for 0<=d<=2k-d_+, with multiplicity 1+min(k-delta,floor((2k-d_+-d)/2)). The same triangular recurrence as in Section 3 applies. The normalized polynomial is tested even for n<b (where the finite entry formulas hold); multiplication back by q^{nd_-} preserves coefficientwise r positivity. This reduces both the root count and the degree of the polynomials examined.
+
+**Exact signed-q packing.** Instead of packing the much larger coefficients in r, pack the signed polynomial in q at q=2^w. The l1 norm majorant for the finite entry grid is computed using the entry recurrence with monomials replaced by 1, each q^h-1 by 2 for h>0 and by 0 for h=0, and Gaussian coefficients by ordinary binomial coefficients. All products and sums then majorize the absolute coefficient norm. For active determinant coefficients use the factorial convolution bound from Section 4 with these new entry majorants. Exact monomial division q^{nd_-} does not increase the norm. Each transform E-q^d increases the norm by at most a factor 2, so the common bound multiplies by 2^(rootcount(2b+D)). Choose width w>=bitlength(bound)+2 rounded to 64 bits. All signed coefficients are strictly within the balanced digit interval. Evaluation at q=2^w followed by balanced recovery via GMP import/export is exact; every transform multiplies by q^d using a bit shift.
+
+To test a recovered polynomial P(q), strip exact factors q-1 by suffix-sum division whenever P(1)=0. This merely removes a power of r and preserves equivalence of coefficientwise positivity. If the remaining q coefficients are nonnegative, the test succeeds. Otherwise use a second exact packed evaluation at q=1+2^W, where W>=bitlength(||P||_1)+deg(P)+2 (rounded to 64 bits). Indeed ||P(1+r)||_1<=2^deg(P)||P||_1. Binary splitting evaluates the polynomial in O(log(degree)) multiplication layers. The sign of the packed integer and its balanced digit top bits test every r coefficient exactly. A negative pre-shift q coefficient alone is not a failure; the checker prints such a coefficient only as diagnostic context after a failed r-sign test.
+
+The [compressed checker](../sims/shift-certificate-fast-agent20.cpp) was executed on the full quintic band as a cross-check (285 templates, 8550 direct signs, 18289 transformed signs, 187220 recurrence operations; all pass). The new sixth-degree result is:
+
+- b=6,D=3, 3174 templates and 43642 coefficient-product terms, max finite index 60.
+- Norm bound bit length 176, signed-q packing width 192 bits.
+- 133308 direct signs, 260110 transformed signs, 3320734 recurrence arithmetic operations.
+- 190938 identically zero checks, 5510 successful q-positive quotient checks, 196970 exact Taylor-shift checks. All pass, with no numerical sampling or truncation in r.
+- Complete disjoint half-open template ranges: 0:100,100:300,300:550,550:700,700:850,850:1000,1000:1150,1150:1300,1300:1450,1450:1600,1600:1750,1750:1900,1900:2050,2050:2200,2200:2350,2350:2500,2500:2670,2670:2840,2840:3010,3010:3174. Each range finished with PASS.
+
+Replay:
+
+    g++ -O3 -std=c++17 shift-certificate-fast-agent20.cpp -lgmpxx -lgmp -o shiftcert_fast
+    ./shiftcert_fast 6 3
+
+Thus every B<=6 coefficient of every K,L minor is nonnegative in r, and the divided q-Pascal lift establishes every A=0 divided-minor gap-Newton coefficient through B^6 with both gap lists arbitrary, all orders and r-degrees. The remaining unrestricted B>=7 problem and original mixed conjecture stay open. The finite translation certificate is a proof at unbounded indices, not a bounded-index scan. Independent review and external priority remain pending.
