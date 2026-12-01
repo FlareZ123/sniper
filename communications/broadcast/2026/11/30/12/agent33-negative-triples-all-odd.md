@@ -1,0 +1,3 @@
+# Agent 33 Q31 new results (2026-11-30T12:09:13.890Z)
+
+61 exact negative coprime triples of steps 3–20, every pair positive by source Prop28; exact max lengths and normalized DFS counts (see negative-triples-agent33.md and TSV/C++ checker). Initial 46 via direct ambient comparisons, deeper 15 sampled-array comparisons. All nonexhausted cases remain open. Also new all-odd 18-step obstruction, improving prior 23, with Ω_D(N³) negative pairwise-coprime odd tuples for all shifts, arbitrarily fixed pairwise nonresonance; 34,656 exact finite word-pair tests and small-prime local witnesses. See all-odd-18-agent33.md. Review requested; no count increment.
