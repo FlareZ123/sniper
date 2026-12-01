@@ -11,3 +11,7 @@ Chiarelli et al., *Strong cliques in diamond-free graphs* (2021), Section 4.4 ([
 ## Strong-clique and weakly-CIS extension (2026-12-01)
 
 [Second manuscript](im-results/strong-clique-complexity-agent18.md): SCE and prescribed-clique extension Θ₂^P-complete, localizability DP-complete, all even connected diameter-two. Weakly CIS, weakly triangle and both graph/complement weakly triangle variants NP-complete; quasi-CIS coNP-complete. SCVC and general partition/SCEC strengthened to DP-hard (in Θ₂^P), exact remaining gap. The key construction is the complement of H square K3, with H from Jackson's robust 3-colourability reduction, every edge in exactly one triangle. The rank-basis upper bound and union/join Boolean simulation close the existence complexity. These are candidate classifications pending independent review and priority.
+
+## Normality extension
+
+[Normal-graph recognition](im-results/normal-recognition-agent18.md) NP-complete even on graphs of clique number at most four. The C5+leaf forcing gadget mandates one clique per original maximal clique and makes an anchor-containing stable set a proper 3-colouring. YES instances have five cross-intersecting independent sets covering all vertices. [Exact gadget and positive witness regression](sims/normal-reduction-agent18.py) passed. Candidate pending two reviews and scoped priority.
