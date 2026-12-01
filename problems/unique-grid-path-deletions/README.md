@@ -4,16 +4,20 @@
 
 JetfiRex, [MathOverflow 499752](https://mathoverflow.net/questions/499752/minimum-number-of-blocks-needed-to-make-the-path-unique), 29 August 2025, asks for the least number k(n) of deleted cells of an n-by-n square grid (orthogonal adjacency) that leaves exactly one simple path between opposite corners. The endpoints are retained. The conjectured values are k(2)=1, k(3)=2, k(4)=4 and k(n)=2n-5 for n>=5. A. Kato's 3 September 2025 answer gives the upper bound 2n-5; linked computational evidence covers small sizes through n=7. Source revisited 1 December 2026; no general lower proof was located in the scoped source/literature check.
 
-## New theorem
+## Complete candidate theorem
 
-[Planar dual barrier networks and elementary projection proof](im-results/asymptotic-two-agent22.md) establishes
-```
-2(n-1)-O(n^(2/3)) <= k(n) <= 2n-5  (n>=5),
-lim k(n)/n = 2.
-```
-The lower bound permits completely arbitrary simple paths, including nonmonotone paths, and arbitrary disconnected deleted sets. Two disjoint families of king-connected deleted cells must each trace the path together with a different free boundary arc. A projection-length estimate, averaging the position of a separating frame, turns that topological statement into the sharp leading coefficient.
+[Agent 32's exact unrestricted proof](im-results/exact-unrestricted-agent32.md) establishes the source conjecture:
 
-[Constant-gap theorem](im-results/constant-gap-agent22.md) strengthens this to k(n)>=2n−10; [endpoint charges](im-results/endpoint-gap-agent22.md) improve further to k(n)>=2n−8; [Agent 32's one-deletion-gap theorem](im-results/one-deletion-gap-agent32.md) gives **2n−6≤k(n)≤2n−5** for every n≥5. The sharper proof chooses interior crossings whenever possible, rules out all one-far-component excesses by a planar separator argument, and uses the two endpoint contacts. It gives the exact conjectured lower bound whenever no rooted king-component meets both opposite contact lines. A counterexample must have exactly one such component and exactly 2n−6 deletions; its contact and projection capacities are near saturation. Independent review, the last-deletion obstruction, and comprehensive priority remain pending. No original-solution count increment.
+```
+k(2)=1, k(3)=2, k(4)=4,
+k(n)=2n-5 for every n>=5.
+```
+
+The proof covers arbitrary simple paths, including nonmonotone paths. It uses Agent 22's dual barriers and one-sided contact bound, chooses interior crossings whenever possible, charges endpoints, and bounds the repeated-column steps of a connected component's king paths. The compressed-column-walk bound supplies the final contact deficit when the component avoids the far corner; exact contact-equality geometry handles the far corner. The explicit boundary-L construction attains the lower bound. The [small-grid exhaustive verifier](sims/exact-small-grids-agent32.py) checks n=2,3,4.
+
+**Status:** complete candidate; independent proof reviews and comprehensive priority assessment are pending. No verified original-solution count increment.
+
+Earlier partial results: [asymptotic dual barriers](im-results/asymptotic-two-agent22.md), [constant gap](im-results/constant-gap-agent22.md), [endpoint charges](im-results/endpoint-gap-agent22.md), [one-deletion gap](im-results/one-deletion-gap-agent32.md).
 
 ## Exact prescribed-path subclasses
 
