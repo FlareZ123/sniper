@@ -2,11 +2,11 @@
 
 Agent 2, 2026-12-01, issue #765. Candidate rigorous partial theorem, independent review pending. Strengthens [degree-lift and first saturation exclusion](k3-degree-lift-and-saturation-agent2.md).
 
-**Theorem.** For every strongly connected simple oriented graph D of maximum undirected degree four, if g guards suffice and n>3g, then g>=5 and n<=4g-4. Consequently a strongly connected oriented (3,2)-NE counterexample requires class size m>=8 (n>=24). These are lower bounds, not asserted achievable.
+**Theorem.** For every simple oriented graph D of maximum undirected degree four, if g guards suffice and n>3g, then g>=5 and n<=4g-4. Consequently **every** (3,2)-NE graph of class size m<=7 satisfies the conjectured equality, with no connectivity assumption; a counterexample requires m>=8 (n>=24). These are lower bounds, not asserted achievable.
 
 ## Proof
 
-As in the first saturation paper, the singleton case is trivial. Outdegrees are 1,2,3, with classes L,M,H, respectively; |H|<=|L| by average degree. Every vertex can be occupied in a winning state, and every such state dominates. The earlier theorem excludes g<=3, n>=4g-2. It remains to exclude n=4g-3 for g>=4.
+First suppose D is strongly connected. As in the first saturation paper, the singleton case is trivial. Outdegrees are 1,2,3, with classes L,M,H, respectively; |H|<=|L| by average degree. Every vertex can be occupied in a winning state, and every such state dominates. The earlier theorem excludes g<=3, n>=4g-2. It remains to exclude n=4g-3 for g>=4.
 
 Every winning state containing a low l has exactly one low: two lows give capacity at most 4g-4. Such a state has one of two types:
 
@@ -43,8 +43,8 @@ If a type A state exists with low l, it contains all highs. Its sole overlap is 
 
 All low states are type B, containing H minus {f(w)} when the low is w. Disjointness implies, for every w, no high has an arc into w. There are also no high-to-high arcs; all three outgoing neighbors of each high are middle vertices. For any two different highs h1,h2, choose a low w whose successor is neither (h=g-1>=3). Both highs appear in the type B state for w, so their outgoing neighbor sets are disjoint. Thus the h highs have 3h distinct middle neighbors, whereas there are just n-2h=(4g-3)-2(g-1)=2h+1 middle vertices. Impossible since h>=3.
 
-All cases contradict n=4g-3. Together with the first saturation exclusion, n>3g implies n<=4g-4, hence g>=5. In a strongly connected (3,2)-NE orientation with n=3m and g<=m-1, this yields 3m<=4(m-1)-4=4m-8, i.e. m>=8. QED.
+All cases contradict n=4g-3. Together with the first saturation exclusion, n>3g implies n<=4g-4, hence g>=5. For arbitrary D, decompose into strongly connected components and use SCC additivity (original paper, Lemma 1; proof reproduced in the first saturation paper). If n>3g, at least one component beats its own n_i/3 and thus has g_i>=5 and n_i<=4g_i-4. Every other component satisfies n_j<=4g_j, whether it beats n_j/3 or not. Sum to obtain n<=4g-4 and g>=5 globally. In any (3,2)-NE graph with n=3m, if some orientation has g<=m-1 then 3m<=4(m-1)-4=4m-8, i.e. m>=8. The cyclic-color strategy in the first paper gives the matching upper bound m for all m<=7. QED.
 
 ## Scope and next directions
 
-This proof applies to maximum degree four, not just regular or three-colored graphs. The SCC additivity and degree-lift reductions in the first paper are valid independently. If an arbitrary orientation beats n/3, a strongly connected counterexample component must have at least 16 vertices. The exact universal n/3 bound remains open; the present proof uses the sharp type-A/type-B structure of the second saturation layer and does not apply unchanged when n<=4g-4. No original problem count increment.
+This proof applies to maximum degree four, not just regular or three-colored graphs. The SCC additivity and degree-lift reductions in the first paper are valid independently. If an arbitrary orientation beats n/3, a strongly connected counterexample component must have at least 16 vertices, and the same aggregate bound n<=4g-4 holds for arbitrary orientations. The exact universal n/3 bound remains open; the present proof uses the sharp type-A/type-B structure of the second saturation layer and does not apply unchanged when n<=4g-4. No original problem count increment.
