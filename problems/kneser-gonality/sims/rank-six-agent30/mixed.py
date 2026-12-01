@@ -136,6 +136,5 @@ def mixed(L,S,lo,hi):
   j=5-l;L.add([(Cx[j],1),(Cp[j],-1)]+lin(DS,lambda x:-C(5,l)*(C(9,l+1)-(x[1]if l==0 else shadow(x[0],9,3,l+1)))))
  for l in range(1,4):
   j=6-l;L.add([(Cx[j],1),(Cp[j],-1)]+lin(DT,lambda x:-C(6,l)*(C(8,l-1)-shadow(x[1],8,2,l-1))))
- L.add([(Cx[0],Q(490,19)),(T,-(28+Q(13426,19)))],-Q(84,F))
  print('mixed rows',len(L.c),len(L.le),len(L.eq),flush=True)
  return locals()

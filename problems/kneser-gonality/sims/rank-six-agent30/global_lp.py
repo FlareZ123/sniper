@@ -85,14 +85,18 @@ class LP:
   dual=[[(i,Q(round(float(a)*10**18),10**18))for i,a in enumerate(z)if round(float(a)*10**18) and (eq or a<0)] for z,eq in [(res.ineqlin.marginals,False),(res.eqlin.marginals,True)]]
   return res,self.lower(dual)
 
-def base():
+def base(local_order=None):
+ F=2003 if local_order is None else local_order;p=Q(F,N);mmax=43 if local_order is None else local_order
  L=LP()
  # all counts normalized by F, except C_m normalized number of components
- E=L.var('E',hi=5);I=L.var('I',hi=1-Q(118,F))
- L.add([(E,2),(I,5)],Q(20005,F))
- L.add([(E,Q(18,50)),(I,Q(31,50))],Q(N,F)-Q(69,50))
+ if local_order is None:
+  E=L.var('E',hi=5);I=L.var('I',hi=1)
+  L.add([(E,2),(I,5)],Q(20005,F))
+  L.add([(E,Q(18,50)),(I,Q(31,50))],Q(N,F)-Q(69,50))
+ else:
+  m=local_order;E=L.var('E',lo=Q(max(m-1,(84*m-3003)//2+1),m),hi=Q(m,4));I=L.var('I',hi=0)
  J={j:L.var(('J',j),hi=min(F-1,C(k,j)*C(v,k-j)))for j in range(k)}
- K={j:L.var(('K',j),hi=42)for j in range(k)}
+ K={j:L.var(('K',j),hi=42)for j in range(k)} if local_order is None else J
  L.add([(J[0],1),(E,-2)],0,True);L.add([(K[0],1),(E,-2)],0,True)
  L.add([(i,1)for i in J.values()],F-1,True)
  for j in range(k):L.add([(K[j],1),(J[j],-1)])
@@ -105,18 +109,21 @@ def base():
  L.add([(i,1)for i in W.values()],1,True)
  L.bounds[W[0]]=(p,p)
  # component order and edges counts
- B={m:L.var(('m',m),hi=Q(1,m))for m in range(1,44)}
- G={m:L.var(('e_m',m),hi=Q(m,4))for m in range(2,44)}
- L.add([(i,m)for m,i in B.items()],1,True);L.add([(B[1],1),(I,-1)],0,True)
+ if local_order is None:
+  B={m:L.var(('m',m),hi=Q(1,m))for m in range(1,44)}
+  G={m:L.var(('e_m',m),hi=Q(m,4))for m in range(2,44)}
+ else:
+  m=local_order;B={m:L.var(('m',m),lo=Q(1,m),hi=Q(1,m))};G={m:E}
+ L.add([(i,m)for m,i in B.items()],1,True)
+ if local_order is None:L.add([(B[1],1),(I,-1)],0,True)
  L.add([(i,1)for i in G.values()]+[(E,-1)],0,True)
  L.add([(i,m*(m-1))for m,i in B.items()]+[(i,-1)for i in K.values()],0,True)
  for m in G:
   elo=max(m-1,(84*m-3003)//2+1);ehi=m*m//4
   L.add([(B[m],elo),(G[m],-1)]);L.add([(G[m],1),(B[m],-ehi)])
- L.add([(i,1)for i in B.values()],1-Q(118,F))
  # degree support histogram D with d and z support of omitted triples
  D={}
- for d in range(36):
+ for d in range(min(36,mmax)):
   for z in (range(3,10)if d else [0]):
    if not (C(z,3)>=d and z<=3*d):continue
    D[d,z]=L.var(('d',d,z),hi=1)
@@ -124,8 +131,8 @@ def base():
  L.add([(D[0,0],1),(I,-1)],0,True)
  L.add([(i,d)for (d,z),i in D.items()]+[(E,-2)],0,True)
  L.add([(i,d*d)for (d,z),i in D.items()]+[(G[m],-m)for m in G])
- for d in range(1,36):L.add([(i,1)for (a,z),i in D.items()if a>=d]+[(i,-m)for m,i in B.items()if m>d])
- for d in range(1,36):L.add([(i,a)for (a,z),i in D.items()if a>=d]+[(i,-a)for (a,z),i in D.items()if a<=43-d])
+ for d in range(1,min(36,mmax)):L.add([(i,1)for (a,z),i in D.items()if a>=d]+[(i,-m)for m,i in B.items()if m>d])
+ for d in range(1,min(36,mmax)):L.add([(i,a)for (a,z),i in D.items()if a>=d]+[(i,-a)for (a,z),i in D.items()if a<=mmax-d])
  # cross-component close pairs avoid shadow of neighbor complement family
  for l in range(1,4):
   j=k-l
@@ -159,7 +166,7 @@ def base():
  X={}
  for a in range(8):
   for b in range(29):
-   if a*b and a*b>43*43//4:continue
+   if a*b and a*b>mmax*mmax//4:continue
    for u in (range(2,9)if b else [0]):
     if b and not C(u,2)>=b:continue
     for hh in hist(b,u):
@@ -205,8 +212,8 @@ def base():
  NP=L.var('NP+2I',hi=Q(N,F))
  L.add([(NP,1)]+[(i,Q(z,9))for(d,z),i in D.items()]+tg(lambda a,b,u,hh:-Q(7-a,9)-Q(7*(8-u),72)),2,True)
  L.add([(NP,1),(E,Q(2,84))]+tg(lambda a,b,u,hh:-Q(N,nc)*(1-Q(a,7))*(2-Q(b,28)-Q(u,8))),2,True)
- L.add([(NP,-1),(I,Q(1,2)),(E,Q(1,5))],-Q(3,2))
- L.add([(NP,-1),(I,Q(31,50)),(E,Q(9,50))],-Q(69,50))
- # interior-pivot packing
- L.add([(NP,1),(J[1],Q(1,252)),(K[1],-Q(1,252))]+tg(lambda a,b,u,hh:-2*(Q(a*(7-a),54)+Q(b*(8-u),216)))+[(i,-Q(d*(9-z),252))for(d,z),i in D.items()],Q(N,F))
+ if local_order is None:
+  L.add([(NP,-1),(I,Q(1,2)),(E,Q(1,5))],-Q(3,2))
+  L.add([(NP,-1),(I,Q(31,50)),(E,Q(9,50))],-Q(69,50))
+  L.add([(NP,1),(J[1],Q(1,252)),(K[1],-Q(1,252))]+tg(lambda a,b,u,hh:-2*(Q(a*(7-a),54)+Q(b*(8-u),216)))+[(i,-Q(d*(9-z),252))for(d,z),i in D.items()],Q(N,F))
  return L,locals()
