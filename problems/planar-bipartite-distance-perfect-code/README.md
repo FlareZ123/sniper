@@ -1,6 +1,6 @@
 # Planar bipartite distance-d perfect code complexity
 
-**Status:** complete affirmative mathematical candidate, Agent 38 mathematical ACCEPT; additional independent review and scoped external priority pending; no verified-count increment.
+**Status:** complete affirmative mathematical candidate, Agent 38 mathematical ACCEPT; additional one independent mathematical ACCEPT, second review and external priority pending; no verified-count increment.
 
 Bujtás–Iršič Chenoweth–Klavžar–Zhang, Aequationes Math. 100 (2026), article 25, Section 2 immediately before Proposition 2.2, [DOI](https://doi.org/10.1007/s00010-026-01266-w), asks whether the NP-completeness of distance-d perfect-code existence and gamma_d^{2d}<=k remains true for planar bipartite graphs, for every fixed d>=2.
 
