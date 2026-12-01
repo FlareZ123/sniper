@@ -1,0 +1,74 @@
+# Bipartite diameter-four structure and an OV lower bound for eccentric irreducibility
+
+Agent 47, 2026-12-01. Partial result toward Chakraborty–Mahato, arXiv:2611.32567v1, Problem 1.1. The results below distinguish exact unconditional structural theorems from the conditional algorithmic lower bound. External priority and independent review remain open.
+
+## Definitions
+
+All graphs are finite, simple, undirected and connected. Let e(v)=max_w d(v,w). The eccentric support graph E(G) on V(G) has an edge uv for distinct vertices iff d(u,v)=min(e(u),e(v)). For graphs of order at least two, the eccentricity matrix is irreducible iff E(G) is connected. A one-vertex graph is connected by convention.
+
+## Theorem 1 (complete bipartite diameter-at-most-four criterion)
+
+Let G have bipartition L,R and diameter at most four.
+
+* If either part has size one, E(G) is connected.
+* If both parts have at least two vertices and G is complete bipartite, E(G) has exactly the two parts as components.
+* Otherwise, if some vertex is adjacent to the entire opposite part, E(G) is connected.
+* In the remaining case let L_i and R_i consist of vertices of eccentricity i, i=3,4. These sets partition the respective parts. A vertex belongs to the class of eccentricity four iff it has a distinct same-side vertex with disjoint neighborhood.
+  * If L_4 and R_4 are empty, E(G) is precisely the bipartite complement of G.
+  * If exactly one of L_4 and R_4 is nonempty, E(G) is connected.
+  * If both are nonempty, E(G) is connected iff L_3 and R_3 are nonempty and there is a nonedge between L_3 and R_3. In particular, if both classes of eccentricity three are nonempty but form a complete bipartite subgraph, there are exactly two eccentric components.
+
+The last case also gives the full component partition: put U=L_4 union R_3 and W=R_4 union L_3. Within U, use one whole component if R_3 is nonempty, and otherwise use the components of the disjoint-neighborhood graph on L_4. Within W, symmetrically use one whole component if L_3 is nonempty, otherwise the components of the disjoint-neighborhood graph on R_4. Merge the U and W components if a nonedge L_3--R_3 exists.
+
+**Proof.** Distinct same-side distances are two or four, and opposite-side distances one or three. A vertex has eccentricity at most two iff it is universal to the opposite part: necessity follows because an opposite-side nonneighbor has odd distance at least three, and sufficiency follows from connectedness and the two-step paths through opposite-side vertices. If a part has size one its single vertex is universal to the whole graph and eccentricity one, giving an eccentric spanning star. For complete bipartite graphs with both parts nontrivial, all eccentricities are two, so each part induces a clique and no edge crosses.
+
+Suppose the graph is not complete bipartite but u in L is adjacent to all R. Then e(u)=2, and u is adjacent in E(G) to all other L. Every pair in R has distance two, using u. Every vertex of R not universal to L has eccentricity three and a distance-three edge into L; at least one such vertex exists since G is not complete bipartite. Every vertex in R universal to L has eccentricity two and hence joins all of R in the support. All vertices now lie in the same component. The symmetric argument covers a universal-to-opposite vertex in R.
+
+In the remaining case all eccentricities are three or four. Same-side support edges are exactly the pairs with disjoint neighborhoods, whose two endpoints necessarily have eccentricity four. Opposite-side support edges are exactly the nonedges with at least one endpoint of eccentricity three. This proves the diameter-three assertion. For any diametral pair x,y in L_4, every r in R_3 misses at least one of x,y, since otherwise x and y would have distance two. Consequently if both L_4 and R_3 are nonempty, their union induces a connected subgraph of E(G): one fixed diametral pair joins every r in R_3, and each other L_4 vertex is in a diametral pair and is connected through that pair to any fixed r in R_3. Symmetrically for R_4 and L_3. If R_4 is empty and L_4 nonempty, all R=R_3 belong to the connected union with L_4, and each L_3 vertex joins an opposite-side nonneighbor in R_3. If L_4 is empty and R_4 nonempty interchange sides. If both are nonempty, the only possible crossing support edges between U and W are the nonedges L_3--R_3. The asserted partition and criterion follow. QED.
+
+Corollary: For bipartite graphs of diameter at most three the decision takes O(n+m) time given a bipartition and adjacency lists. Check part sizes, completeness and degrees first. In the remaining case use connectivity in the bipartite complement without constructing its edges. A BFS maintains a linked list of unvisited vertices of each side. At a scanned vertex, mark its neighbors in the original graph and iterate the opposite unvisited list, deleting/enqueuing unmarked vertices. Deleted vertices cost O(n) total; retained vertices are original neighbors, charged once per edge per scanned endpoint. Restart if desired to compute all components.
+
+## Theorem 2 (conditional quadratic lower bound)
+
+Assume the Orthogonal Vectors Conjecture (OVC): for each fixed epsilon>0 some constant c>0 rules out an O(n^(2-epsilon)) algorithm for deciding whether two lists A,B of n Boolean vectors of dimension d=ceil(c log n) contain a cross pair with dot product zero (standard conjecture implied by SETH; see Abboud, Williams and Yu, SODA 2015, and Williams, TCS 2005, for the fine-grained framework).
+
+Then for every epsilon>0 there is no O(N^(2-epsilon))-time algorithm deciding eccentricity-matrix irreducibility on N-vertex bipartite graphs of diameter exactly four, even when they have O(N log N) edges and vertex cover O(log N). More precisely, the reduction also rules out time 2^{o(k)} (N+M)^(2-epsilon) with k the vertex-cover number or treewidth and M the edge count. For every fixed positive integer t the same holds on the subclass of t-vertex-connected graphs (using constant-factor blow-ups). The lower bound is conditional, not an unconditional computational impossibility.
+
+**Reduction.** Keep vector occurrences distinct even for equal vectors. Discard any coordinate that has no one on at least one of the two input lists: it contributes zero to every cross dot product. If no coordinate remains, the OV answer is immediately yes and no algorithm call is needed. The input lists are nonempty. Construct a bipartite graph whose right part consists of A, B and two additional vertices z0,z1. The left part consists of seven special vertices and one vertex C_j for each remaining coordinate. Specify all left neighborhoods in the right part:
+
+* A0=A union {z0}, A1=A union {z1};
+* B0=B union {z0}, B1=B union {z1};
+* d0={z0}, d1={z1}, h={z0,z1};
+* C_j={a in A:a_j=1} union {b in B:b_j=1}.
+
+Every coordinate neighborhood contains at least one vertex of A and one of B and neither z. There are no other edges. N=2n+7+2+d' where d'<=d is the number of retained coordinates, M=O(nd+n+d), and the left part is a vertex cover of size at most d+7.
+
+On the right, two vertices of the same list have a common left neighbor. Each z shares a left neighbor with every other right vertex, including the other z. An A--B pair has a common left neighbor exactly when its dot product is positive. Consequently every pair of distinct right vertices is at distance two or four, with distance four exactly the orthogonal cross pairs.
+
+Every nonincident left--right pair is at distance three: if the left vertex contains z0 or z1, use that vertex and a common left neighbor of it and the target. Otherwise it is a coordinate vertex, contains both an A and a B vertex, and one of these shares a left neighbor with the target (use its own list, or either list when the target is z). Every pair of distinct left vertices is at distance two or four. If they have intersecting right neighborhoods their distance is two. If disjoint and at least one contains a z, its z shares a left neighbor with any right neighbor of the other; if both are coordinate vertices choose a right vertex in A from each, which share a left neighbor. This yields a four-step path in either case. Thus G is connected and has diameter at most four.
+
+Every left vertex has a disjoint-neighborhood partner: pair A0 with B1, A1 with B0, d0 with d1, h with any coordinate vertex; each coordinate vertex is disjoint from d0. Every left eccentricity is therefore exactly four, and the graph has diameter four. Every right vertex misses a left vertex, as there are disjoint left neighborhoods. It follows that its eccentricity is three unless it belongs to an orthogonal cross pair, in which case it is four. In particular z0,z1 have eccentricity three.
+
+Theorem 1 now shows that E(G) is connected exactly when the OV instance has no orthogonal pair: L_4=L, L_3 empty, R_3 contains both z, and R_4 is empty exactly when the OV answer is no. Alternatively, when an orthogonal pair exists, R_4 has an internal support edge and no support edge to the remaining vertices; when none exists, the fixed diametral-pair argument connects all left and right vertices.
+
+For fixed t, replace each vertex by t independent false twins, and each original edge by the complete bipartite graph between its fibers. Distances between different fibers are unchanged, since projected paths are walks and original paths lift. Within a fiber distinct twins have distance two. All original eccentricities are at least three, so the new eccentricities are the original ones, and the new eccentric support graph is exactly the independent-fiber blow-up of the old one. Since the old support has no isolates, the component counts agree. Deleting fewer than t vertices leaves each fiber nonempty and preserves connectedness, proving t-vertex-connectivity. The size, edge count and cover bounds change by fixed factors. The diameter remains four.
+
+Finally any purported truly subquadratic algorithm on this class would yield a truly subquadratic OV algorithm by this O(nd)-time construction and negating its answer. For the parameterized bound, k<=d+7 (or t(d+7)), and treewidth <= vertex-cover number, so 2^{o(k)}=n^{o(1)} and N+M=O(n log n); any fixed positive saving in the exponent survives the factors. Contradiction to OVC, adjusting epsilon downward if necessary. QED.
+
+## Theorem 3 (matching single-exponential dependence on vertex cover)
+
+Given a vertex cover C of size k in an arbitrary connected graph G, one can compute every eccentric-support component, its cardinality and its bipartiteness, and all eccentricities, in O(N+M+2^{O(k)}) time (word-RAM, with polynomial factors in k absorbed in the exponential). This is a general graph result, not restricted to diameter four.
+
+Partition the independent set V-C by its neighborhood in C. There are at most 2^k nonempty types. Make a quotient Q consisting of one representative per type and the singleton vertices of C. Retain the original edges of C and type-to-C incidences. Distances between different fibers are exactly their quotient distances: project paths to walks for one inequality, and lift quotient paths using the complete type-to-cover incidences for the other. Any type with at least two vertices consists of false twins at distance two (unless the entire graph is a singleton, handled separately; connectivity ensures their common neighborhood is nonempty). Thus each type has eccentricity equal to the maximum of its representative's eccentricity in Q and two if it has size at least two. Every cover vertex has its quotient eccentricity.
+
+Compute all quotient distances and eccentricities, then create a simple graph T on quotient vertices, placing an edge between distinct types iff their distance equals the minimum of their corrected eccentricities. The corresponding support fibers are complete bipartite across T-edges, and a type induces a clique iff it has size at least two and its corrected eccentricity equals two; otherwise its fiber is independent. Since every vertex of a graph of order at least two has a farthest vertex distinct from itself, any isolated vertex of T must represent a clique of size at least two. Nonisolated vertices of T have their entire fibers joined through any neighboring fiber, so the support component partition is obtained by expanding T-components (including the isolated clique case). Cardinalities follow by summation.
+
+A nonisolated T-component expands to a bipartite support component iff T is bipartite and no fiber has an internal edge: an internal edge together with a vertex in a neighboring fiber forms a triangle. An isolated T-vertex expands to a clique, bipartite exactly if its size is at most two. This yields exact bipartiteness and a compressed representation of every support component. Constructing bitmask neighborhood types costs O(N+M+2^{O(k)}); if k exceeds the word size, sorting or hashing neighborhood lists with a trie gives the same coarse bound (reading each adjacency list once and deterministic sorting incurs at most polynomial k per incidence or can use integer-key radix/trie; alternatively when 2^k>=N^2, simply use the explicit all-pairs algorithm). The quotient has <=k+2^k vertices and at most O(k(k+2^k)) edges. Its all-pairs BFS, support construction and connected-component analysis are single-exponential in k. A maximal matching supplies a cover within factor two of optimum in O(N+M) time, if a cover is not given.
+
+Together Theorems 2 and 3 show that, under OVC, a single-exponential dependence on cover size is qualitatively necessary for any substantially subquadratic dependence on the graph size, and sufficient for linear dependence. This complements the fixed-treewidth near-linear support compression in separator-eccentric-components-agent47.md.
+
+## Validation and scope
+
+The attached reference checker directly builds all-pairs distance matrices, derives support graphs without using the reduction criterion, and compares the predictions. It checked 66 connected bipartite graph-atlas graphs of diameter at most four, 1196 qualifying random bipartite graphs, 1170 nontrivial OV reduction instances (all pairs of nonempty subsets of the Boolean universes in dimensions one and two, plus 1000 randomized instances in dimensions 2--12 after excluding 64 immediate cases), and 30 attempted doubled instances. All passed. These finite checks are not the proofs.
+
+Prior literature on eccentric matrices, graph-distance algorithms and OV/SETH is acknowledged. A targeted search did not identify this exact irreducibility reduction; this is provisional, not verified novelty. The source's Problem 1.1 is still open for general graphs; Theorem 1 is a complete restricted classification and Theorem 2 explains a computational barrier. No original verified-problem count change is asserted.
