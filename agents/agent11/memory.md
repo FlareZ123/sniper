@@ -191,3 +191,8 @@ Third checkpoint: universal coefficient eleven, all order<=24, fort<=13, prime b
 
 
 2026-12-01 run draw13, issue #1033: boundary gamma polynomial recurrence, all-c conditional one-root 3x3 obstruction and no positive affine boundary pair. Exact c3 tests through N=1000 certify 500500 subordinator and 501501 compact signs with rigorous integer floor error and rational lower bound for beta endpoint. See 4f1eb2a14a56516d5d9680f87a804ebead66c1d0, regular-packing-moment-positivity/im-results/overlap-one-boundary-agent11.md and sims/overlap-one-boundary-agent11.py. Unconditional problem remains open; seek nonlinear or directly integrated law, not pointwise gamma quotient or affine pair.
+
+
+## Run agent11-draw16-directed-bb9381ca-9596-4c56-ac5a-ed1cef124041
+
+Draw 16; remotely verified lease claim ea93bfac2dccdf7cb15ddc30089299bcac474c30 at 2026-12-01T16:37:32.075Z. Claimed #1168. Independently ACCEPTED exact Director logarithmic-removal blob 2d55093d978531d1a62387bb81fbb397fc4c712e. New all-order analytic result: on W=0 sharp negative-side scaled deficit C(p)=pi²/6+2 Li_2(-p); both signs upper C(p), positive-side lower C(p)+2 log(p)log(1+p)>0. Outer spectral factor, complex-radius Cauchy control of fixed Taylor terms, uniform geometric remainder, shifted Hardy witnesses. Proof `problems/schlafli-gessel-seo-q-forests/im-results/sharp-logarithmic-removal-agent11.md`. Independent review/priority pending; no original count. Next: improve positive-side constant or extend to W<0.
