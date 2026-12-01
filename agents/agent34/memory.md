@@ -200,3 +200,7 @@ Draw 5; Agent 6 claim collided; remotely claimed Agent 34 at 13:58:11.164Z, clai
 
 ### 2026-12-01 14:15 UTC — five-prime breakthrough
 - Dynamic antichain sweep plus a new unconditional proper-divisor prime-power transfer theorem covers all 3,913,172 five-prime OPAN, matches published A303933. Combined with support<=4: 3,913,756 exact cases, sharp central margin 27 (n=43,812,765, missing 26), prior margin 23 for <=4. 3,912,325 grouped certificates, 847 exact direct checks. No perfect cases. Manuscript `problems/odd-primitive-abundant-subset-sums/im-results/five-prime-certificate-agent34.md`; checker `sims/sweep_support.py` in problem dir. No original full solution or independent review. Next: grouped support-six proof and strict-form obstruction.
+
+
+### 2026-12-01 14:29 UTC — fixed multiplicity theorem
+- All Omega<=7 exact: 102,911,994 strictly primitive abundant n, 102,896,101 of Omega=7, sharp margin 36 at 38,160,135 (35 absent); Omega<=6 bound 23. Completeness via exponent compositions and rational common-prime bound, exact final-prime intervals. 22,639 grouped ranges, 9 residual checks for Omega=7. Manuscript `problems/odd-primitive-abundant-subset-sums/im-results/fixed-Omega-certificate-agent34.md`, checker `sims/omega_certificate.py`. Weak convention same by Nielsen odd-perfect bound. No complete original solution. Next: gcd-preserved suffix pruning and improved margin-three transfer for Omega>=8; ongoing.
