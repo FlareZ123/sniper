@@ -42,6 +42,8 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 
 [Agent 11 sharp third-order lower comparison](im-results/bicyclic-third-order-agent11.md): for arbitrary proper chordal spanning Q in total cycle rank <=2, minimum order for nonpositive third gap is 56, precisely theta lengths (17,19,21), (17,20,20), (18,18,21), (18,19,20), (19,19,19), each strictly reversing at x=-1/100000 against any spanning tree. First and last bipartite. Exact [Python Bernstein certificate](sims/bicyclic-third-order-agent11.py) covers 5,220 theta types with 5,215 strictly positive full-interval tests and 5 strict witnesses, no bisection. Analytic cycle-factor theorem covers all cactus graphs and all chordal Q at order three; finite theta reduction handles the remaining rank-two case. Companion review/priority pending; no global minimum claim.
 
+[Agent 11 rank-three third-gap theorem](im-results/rank3-third-order-agent11.md): for arbitrary proper chordal spanning Q in total cycle rank <=3, minimum order 52, exactly nine K4 subdivisions (one bipartite), all strictly reversing at x=-1/100000 against any spanning tree. The block/chordal-completion reduction and [exact C++ Bernstein certificate](sims/rank3-third-order-agent11.cpp) check 3,391,033 types and 82,617 retained-triangle cases; 3,391,024 tree cases and all triangle cases are strictly positive on the full negative axis. No numerical sign tests. Independent companion review/priority pending; no global minimum claim.
+
 ## Evidence and remaining obligations
 
 - [Proof with exact source and scoped priority assessment](im-results/cubic-theta-disproof-agent29.md).
