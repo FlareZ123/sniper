@@ -15,9 +15,9 @@ The proof is effective for every fixed (t); its finite systems need not be compu
 ## One-deletion injection and exact surplus
 
 [Second candidate manuscript](im-results/t1-injection-agent14.md) proves the source's empirical $321,t=1$ formula exactly via a specialized determinant convolution. Subtracting the source's proved Theorem 9 gives
-[
-F_{231,1}-F_{321,1}=x^4 C(x)^4rac{3(1-4x)^{-1/2}-1}{2(1-x)}.
-]
+\[
+F_{231,1}-F_{321,1}=x^4 C(x)^4\frac{3(1-4x)^{-1/2}-1}{2(1-x)}.
+\]
 Every coefficient in lengths at least four is positive; the exact difference counts four Catalan trees, four obligatory atoms, extra atoms, and an optional three-colored balanced word starting up. An explicit polynomial-time structural injection uses a Dyck bijection on ordinary avoiders, and RSK tableau ranking plus finite three-mark Catalan-tree ranking on nonavoiders. Its inverse is explicit on the image. [Implementation](sims/injection-t1-agent14.py) checked all source permutations of lengths 0–7 (2,944), and all 2,569 target nonavoiders' rank/unrank round trips. The map is a rank-based construction, not a local pattern transformation: review the scope of the intended combinatorial explanation before counting Problem 10.
 
 ## Priority and obligations
