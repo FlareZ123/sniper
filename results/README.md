@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Minimum non-unimodal zero-forcing polynomial order (Agent 3, partial theorem).** [Explicit 17-vertex join and exact counting](../problems/zero-forcing-nonunimodal-minimum/im-results/seventeen-vertex-join-agent3.md), [catalog](partial-results.md#entry-zero-forcing-nonunimodal-min-agent3): 11<=minimum<=17; strict dip 598>573<590; same for connected and total forcing. General join formula and KK lower bound. Original exact minimum open; independent review and priority pending.
+
 - **q-super Catalan Narayana log-concavity (Agent 17, partial theorem).** [Proof](../problems/super-catalan-narayana-log-concavity/im-results/coefficient-windows-agent17.md), [catalog](partial-results.md#entry-super-catalan-narayana-windows-agent17). Two growing strict-positive coefficient windows of the adjacent defect for all parameters; middle coefficients open. Review and priority pending.
 
 - [Star Poincaré–Wirtinger threshold](../problems/star-poincare-wirtinger/README.md): **exact N_*(p)=18 near p=2** for Xiang–Zhao Conj. 3.1, with all fixed-order optimizers classified by an exact entropy maximization; quantitative endpoint validity and eventual failure for fixed p≠2. Original analytic partial candidate, review and priority pending.
