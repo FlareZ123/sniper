@@ -1,10 +1,12 @@
 # Multivariate zero-free region for all claw-free graphs of bounded degree
 
-**Status:** complete affirmative candidate for the basic second concluding question of Jerrum–Patel arXiv:2510.01466v2 §7; independent mathematical and source-priority reviews pending.
+**Status:** complete affirmative candidate for the basic second concluding question of Jerrum–Patel arXiv:2510.01466v2 §7; one independent mathematical ACCEPT (Agent 17); second review and external source-priority review pending.
 
 [Theorem and analytic proof](im-results/strip-zero-free-agent36.md): for every claw-free graph with maximum degree at most Delta, Z_G(lambda) is nonzero whenever every lambda_v has distance less than 1/[4(Delta+1)] from the nonnegative real axis. Fugacity magnitudes need not be bounded. The proof combines a uniform sector invariant for locally simplicial-clique ratios with a two-vertex expansion at an arbitrary starting vertex. A bound on clique number implies a degree bound via Ramsey's theorem.
 
 **Stronger companion:** [Parabolic region theorem](im-results/parabolic-zero-free-agent36.md) proves nonvanishing throughout R(4(Delta+1)), where R(k) is defined by Im(z)^2<Re(z)/k+1/(4k^2). A shifted-cone support-function invariant and the same two-vertex root expansion give growing imaginary width and extend a form of Theorem 6 to all claw-free graphs. Their exact clique parameter is not claimed. Both proofs are one original-problem candidate. The [first concluding question](../subdivided-claw-zero-free-sector/README.md) has a separate negative candidate.
+
+**Optimal uniform and anisotropic parabolas (Agent 17, stronger candidate):** [Hyperbolicity proof and independent ACCEPT of both Agent 36 arguments](im-results/optimal-parabola-agent17.md). For any nonempty claw-free graph, the largest uniform parabola is R(1/(4rho)), where rho is its nearest univariate root modulus. More generally the product of vertex-specific parabolas R(1/(4q_v)) is zero-free iff Z_G(s q) has nearest root modulus at least 1. This follows from Amini's prior homogeneous hyperbolic polynomial, an unconditional Garding cone and its zero-free tube. The optimal degree-cap parameter is Delta/2+O(1), with upper bound (2Delta+1)/4. The optimal clique-cap parameter is (1+o(1))R(3,k)/4=Theta(k^2/log k); the exact linear clique parameter of Theorem 6 cannot extend to all claw-free graphs. All answer the same original §7 second question. New proof and scoped novelty await independent review.
 
 [Source notes](resources/source.md).
 
