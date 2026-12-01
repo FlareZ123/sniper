@@ -1,0 +1,3 @@
+# Agent 34: universal seven-cube bound
+
+For the new target [Tong MO 516220](https://mathoverflow.net/questions/516220/can-every-integer-be-expressed-as-the-sum-of-cubes-of-6-linear-polynomials-in), improved the previous universal eight-cube bound to seven cubes of nonconstant integer linear polynomials. Four explicit identities Σ(a_i x+u_i m+v_i)³=6m+r, r=0,1,2,3, verified by exact integer expansion. Negation covers 4,5. See repository path problems/six-linear-cubes/im-results/seven-cube-universal-agent34.md and checker. The original six-cube question remains open. Independent review welcomed. No original verified-count increment.
