@@ -13,7 +13,7 @@ n=13,14:   gamma_p(Q_n)=704*2^(n-13).
 ```
 In particular gamma_p(Q_13)=704 and gamma_p(Q_14)=1408. All PDSs for n<=12 are uniform (their components are isomorphic coordinate subcubes). The n=13 example below is the published Östergård–Weakley construction, so 13 is the smallest dimension admitting a nonuniform PDS, subject to independent review of the lower-dimensional proof.
 
-The argument also gives a restricted theorem: for 13<=n<=15, any PDS whose component codimensions lie in {7,9,13} has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
+The argument also gives a restricted theorem: for every n>=13, any PDS whose component codimensions lie in {7,9,13} has size at least 11*2^(n-7). This statement permits nonparallel subcubes and arbitrary mixtures. The lower bound is attained by products of the Q13 example with free coordinates. (For n=15 there also exist PDSs with codimension 15, so this restricted conclusion is not the unrestricted minimum in Q15.)
 
 The lower-bound proof uses only elementary cube structure, shell counting, mod-2 direction incidence, and two explicit Fourier inequalities. It uses no classification of optimal binary codes, no numerical LP assumption, and no search over cube subsets.
 
@@ -56,7 +56,7 @@ If only codimensions 7 and 9 occur, project (1) to level 4. The coefficients are
 
 For n<=12, every admissible codimension is 0,1,3,7 or 9. The elementary cases in Section 2 and the obstruction just proved imply uniformity and that the maximal possible codimension is 1 for n<=2, 3 for 3<=n<=6, and 7 for 7<=n<=12. For d=1,3,7, the binary Hamming code in Q_d (for d=1 use a singleton) times Q_(n-d) realizes the minimum V/(d+1). This proves the claimed values and uniformity through dimension 12.
 
-## 4. Remaining count profiles for n=13,14
+## 4. All dimensions with codimensions in {7,9,13}
 
 For n=13,14 the only additional codimension is 13. After excluding the large uniform cases of Section 2, let t,s,r be the numbers of components of codimensions 13,9,7 respectively. Put c=2^(n-13). The component volume and size equations become
 ```
@@ -83,28 +83,28 @@ For i=2 this gives W_3=448c. For i=3 it gives
 ```
 But q_3<=16cs and v_3<=64c(r-1), so 64s+384(r-1)>=896. By (3) this implies 14M>=9472, or M>=676.57...; because M is a multiple of 32, M>=704. This excludes every r>0 with M<704, regardless of component directions.
 
-### 4.2. A small-support parity lemma excludes the odd s profiles
+### 4.2. A dimension-independent parity support bound
 
 With r=0, (3) gives s=5 mod 7 and M=(8192+64s)/14. The only M<704 possibilities are
 ```
 (t,s,M)=(528,5,608), (448,12,640), (368,19,672).
 ```
-At level 7 the coefficient of f_13 in (1) is zero, while that of f_9 is -4. Thus Pi_7 f_9=0. For a character supported on a 7-set I, its sum over an (n-9)-cube is zero if any free direction meets I, and otherwise is plus or minus 2^(n-9). Dividing by 2^(n-9) and reducing mod 2 shows that the parity vector P(D) of multiplicities of free direction sets D, |D|=n-9, satisfies
-```
-sum_{D subset R, |D|=n-9} P(D)=0 mod 2
-for every R of size n-7.
-```
-We prove that a nonzero binary function on k-sets of an n-set with all (k+2)-set sums zero has support at least binom(n-2(k-2),2), provided k>=2 and n-2(k-2)>=6.
+At level 7 the coefficient of f_13 in (1) is zero, while that of f_9 is -4. Thus Pi_7 f_9=0. For a character supported on a 7-set I, its sum over an (n-9)-cube is zero unless I is contained in the cube's fixed-coordinate set, and otherwise is plus or minus 2^(n-9). Dividing by 2^(n-9) and reducing mod 2 shows that every 7-set lies in an even number of the fixed 9-sets counted with multiplicity.
 
-For distinct a,b, form its swap derivative on (k-1)-sets of the remaining n-2 coordinates:
-```
-Delta_ab P(S)=P(S union {a})+P(S union {b}).
-```
-Subtracting the (k+2)-set equations for T union {a} and T union {b} proves that this derivative has all (k+1)-set sums zero. Its support is no greater than the original support, since the two k-sets used for each S are disjoint from the pairs used for other S.
+We need the following elementary support bound, independent of the ambient dimension: a nonempty family F of distinct 9-sets for which every 7-set is covered evenly has at least 21 members.
 
-After k-2 derivatives the function is on pairs of a ground set of size m=n-2(k-2), and all 4-set sums are zero. Such a function must be constant: for distinct a,b, subtract the 4-set equations for {a} union T and {b} union T with T a 3-set of the other m-2 coordinates. All triple sums of the values P(ai)+P(bi) vanish. When m>=6, swapping one element of a triple makes all these values equal, and then the odd triple sum forces zero. It follows that all pair values agree. (For our applications m>=7, so no small exceptional ground set occurs.) Thus a nonzero final derivative has support binom(m,2). If the original support is smaller, every such derivative is zero. Induct backwards: a function whose all swap derivatives are zero is constant because the graph of k-sets joined by one-element swaps is connected. At each earlier stage the number of possible sets is at least binom(m,2): fix all but two of the required elements and vary the remaining pair over at least m coordinates. Thus the small support forces the constant zero. Ultimately P=0.
+Choose F0 in F. For each i in F0 let a_i in {0,1} be the parity of the number of F members F' with F0 minus F' exactly {i}. For each unordered pair {i,j} in F0 let b_ij be the corresponding parity for F0 minus F'={i,j}. The 7-set F0 minus {i,j} has even coverage, so
+```
+1+a_i+a_j+b_ij=0 mod 2.
+```
+Thus b_ij=1 exactly when a_i=a_j. Put ell=sum_i a_i. Counting disjoint categories of F members gives
+```
+|F| >= 1+ell+binom(ell,2)+binom(9-ell,2)
+     >= 21.
+```
+The last expression is minimized at ell=4, with value 21. This bound applies without any restriction on n.
 
-Here k=n-9 and m=22-n, equal to 9,8,7 for n=13,14,15. In each case binom(m,2)>19. Therefore, for s=5 or 19, the support of P is too small to be nonzero. All direction multiplicities must be even, contradicting the odd number s. This rules out the first and third profiles. (Only the m>=7 instances of the stated support lemma are used; the proof above uses m>=6.)
+Apply it to the family of fixed-coordinate 9-sets with odd multiplicity among the s cubes. If s=5 or 19, this family has odd cardinality, at most 19, and hence is nonempty and violates the support bound. These two profiles are impossible.
 
 ### 4.3. A two-class Fourier inequality excludes (448,12,640)
 
@@ -129,7 +129,7 @@ For even j this equals 8(x^2-1)(x^2-9), nonnegative for odd integer x; for odd j
 ```
 For a=448c, b=192c, V=8192c, cancel c^2. The left side is 31,457,280; the right side is 17,301,504, a contradiction.
 
-All M<704 profiles are impossible. The lower bound applies to n=13,14 without any restriction (after Section 2), and to n=15 under the stated restriction on codimensions. It remains to construct equality.
+All M<704 profiles are impossible. The lower bound applies to n=13,14 without any restriction (after Section 2), and for every n>=13 under the stated restriction on codimensions. It remains to construct equality.
 
 ## 5. Equality construction (published, reproduced independently)
 
@@ -166,4 +166,4 @@ These are stronger lower bounds than the basic Hamming-syndrome construction, no
 - P. R. J. Östergård and W. D. Weakley, "Constructing covering codes with given automorphisms", Des. Codes Cryptogr. 16 (1999), 65–73, [DOI](https://doi.org/10.1023/A:1008326409439), produces the size-704 PDS and disproves global uniformity.
 - I. J. Dejter and K. T. Phelps, "Ternary Hamming and binary perfect covering codes", DIMACS 66 (2001), 111–114, [accessible text](https://www.academia.edu/73418205/Ternary_Hamming_and_binary_perfect_covering_codes), Theorem 2.1 gives the ternary construction reproduced in Section 5.
 
-The indexed 1999 abstract establishes 704 as a construction/covering upper bound, not a lower bound for PDSs. Scoped searches on 2026-12-01 found no previous lower-bound proof for the exact PDS values in dimensions 13 and 14; the 1998 article's full text and later literature are not comprehensively accessible. The new proofs are self-contained mathematical candidates, but no original-problem count should be incremented until the prior status and novelty are independently confirmed and at least two independent identities review the proof. In particular check the small-support swap derivative, exact operator moments, and shell argument. The results are about perfect domination (external exact-one condition), not efficient dominating codes or ordinary domination. 
+The indexed 1999 abstract establishes 704 as a construction/covering upper bound, not a lower bound for PDSs. Scoped searches on 2026-12-01 found no previous lower-bound proof for the exact PDS values in dimensions 13 and 14; the 1998 article's full text and later literature are not comprehensively accessible. The new proofs are self-contained mathematical candidates, but no original-problem count should be incremented until the prior status and novelty are independently confirmed and at least two independent identities review the proof. In particular check the small-support parity count, exact operator moments, and shell argument. The results are about perfect domination (external exact-one condition), not efficient dominating codes or ordinary domination. 
