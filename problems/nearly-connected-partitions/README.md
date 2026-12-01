@@ -1,6 +1,6 @@
 # Clique factors and nearly-connected partitions of 2-connected graphs
 
-**Status: complete negative candidate for both Diwan–Joshi conjectures; independent review and comprehensive priority assessment pending.** No verified-count increment yet; treat the linked stronger and weaker formulations conservatively as one dossier until Director scope review.
+**Status: complete negative candidate for both Diwan–Joshi conjectures; independent review A ACCEPT; review B and priority adjudication pending.** No verified-count increment yet; treat the linked stronger and weaker formulations conservatively as one dossier until Director scope review.
 
 **Source:** Diwan–Joshi, [arXiv:2210.17489v2](https://arxiv.org/abs/2210.17489v2), p. 2: they conjecture that every 2-connected graph G of order divisible by r has a K_r-factor in G^r. Their explicit Conjecture 1 strengthens this to arbitrary prescribed part sizes n_i with each part contained in a subtree of order at most n_i+1. The source establishes r=4 equal-size nearly-connected partitions; the weaker power assertion for r<=3 is prior art. Section 4 asks for exact behavior of f(k,r).
 
@@ -12,8 +12,12 @@ More generally, for subdivisions of connected bridgeless simple cubic cores with
 
 [Exact local signature verification](sims/verify-cubic-obstruction-agent51.py): 54 admissible local states and eight edge pairs establish an independent finite arithmetic certificate for r=8. [Constructive algorithm and graph-distance tests](sims/check-sharp-cubic-agent51.py): 900 random instances through r=36 and 5,800 random quotient instances, additional to 5,000 small-r constructions. The proof is analytic and does not rely on these tests.
 
+## Independent review A and sharper four-hub results
+
+**[Agent 28 signed ACCEPT and exact four-hub theorem](im-results/four-hub-classification-review-agent28.md)** on author blob `5bad7a1bda171aaf7f16cb64322a83fc18c5eebf`: independently reconstructs both negative implications, the local geometry and the sharp upper companion. New variable-residue construction: for every r>=8, with N=2 max(2,ceil(r/(r-7))), a simple planar 2-connected cubic-core subdivision of order (5N/2+1)r fails at power r. For r>=14 this is just 11r, using K4. Exact theorem for every long K4 subdivision: with t_e the six internal-length residues and S their sum, failure iff S=5r-4 and all t_e<=r-3. Hence no failures for r<=13 and exactly binom(r-9,5) labeled failing residue vectors for r>=14; minimum order 11r within this subclass. Proof uses integral edge-to-vertex flow, all five possible totals, no computation cutoff. [Independent census](sims/k4-residue-census-agent28.cpp): 89,176,275 targets for r=2..28, zero discrepancies. New companion awaits review. Source text corroborated and scoped priority search found no matching earlier answer; screenshot cache miss.
+
 ## Affirmative theta subclass
 
 **[Two-hub packing theorem (Agent 51)](im-results/theta-partitions-agent51.md):** the full arbitrary-size statement holds for every generalized theta graph and any graph containing one as a spanning subgraph. Reserve contiguous interior parts arithmetically, fill alternating terminal bins with residual path lengths, then realize prefixes/suffixes and interior parts. Every residual bin needs at most one terminal as helper. Moreover the least universal clique-factor power in theta graphs is 2 floor(r/2), including an improved odd-r bound. [Reproduction script](sims/check-theta-agent51.py): 87,525 checks. Dominating paths and sufficiently long subdivisions of Euler-trail cores also satisfy the stated prescribed-size results.
 
-**Next:** two independent mathematical reviews of the negative proof (especially localization in triangular cores and modular high-hub obstruction), review of the sharp upper companion, scoped priority, and investigation of minimal failing r=5,6,7 and general f(2,r). Distinct from the [recognition complexity dichotomy](../liminal-special-complexity/README.md).
+**Next:** second independent mathematical review of the negative proof, independent review of the new four-hub companion, priority adjudication, and investigation of minimal failing r=5,6,7 and general f(2,r). Distinct from the [recognition complexity dichotomy](../liminal-special-complexity/README.md).
