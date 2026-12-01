@@ -15,7 +15,7 @@ Then
 
 For L>=2 the coefficient is sharp for every prescribed positive integer multiplicity vector (also every real weight vector when used as vertex weights), by the two-end diameter-(L-1) block chain construction in [the earlier theorem](prescribed-multiplicity-bounds-agent39.md#13-packing-consequences-and-realizations), with distinct supported vertices. For L=1 the bound still holds, but no sharpness with prescribed distinct support is asserted.
 
-The result is stronger than the uniform coefficient floor(r^2/4) for integer weights when the weights cannot be balanced. It does not claim the general-support conjecture or the analogous six-component separator bound.
+The result is stronger than the uniform coefficient floor(r^2/4) for integer weights when the weights cannot be balanced. Section 5 proves the analogous six-component separator bound. The general-support conjecture remains open.
 
 ## 1. Reduction to a 15-dimensional polytope
 
@@ -90,4 +90,76 @@ Counts are bases in symmetry-reduced branch enumeration, not counts of distinct 
 
 Together with the established <=5 and heavy-weight cases, (1) is now a sharp prescribed-multiplicity packing theorem on at most six supported vertices, not just an integer-weight sampling observation. The reduction to positive vertices plus merging at a zero edge avoids the much larger full polytope vertex census. The proof uses the existing five-label theorem and four-label packing inequality; the new certificate and the Hadamard partition argument are independent of any graph enumeration.
 
-The extension to seven or more supported vertices remains open. The analogous fixed-size separator refinement on six components is not implied by this proof: one would still need an appropriate nonnegative corrected array with the four-cycle bound. No new verified-original-problem count is claimed.
+The extension to seven or more supported vertices remains open. Section 5 establishes the required strict-triple correction and negative-edge merge, transferring the bound to six terminal components. No new verified-original-problem count is claimed.
+
+## 5. Six-component separator transfer (new analytic refinement)
+
+The coefficient C(x) also bounds the separator component-cost expression for at most six supported marked components, for arbitrary positive integer multiplicities x. In the notation of [the all-terminal separator proof](exact-general-separators-agent38.md), let c_ij be the positive integer component-cost metric, s the original disjoint separator count, and tau_ijk the strict-triangle indicator. Then
+
+    W(x)-Q(x) <= s C(x)                                           (2)
+
+for p<=6, where W=sum_{i<j} x_i x_j c_ij and Q=sum_{strict triples} x_i x_j x_k. Consequently, for any terminal set T whose induced subgraph has at most six components of sizes x_i,
+
+    S(T) <= (r^3-r)/6 + s C(x).                                    (3)
+
+The coefficient of s is best possible as s grows for each prescribed component-size vector: use the path construction in [the earlier refinement](prescribed-multiplicity-bounds-agent39.md#2-transfer-to-separator-component-costs), allocating all but the necessary unit gaps to a maximizing bipartition. This is a sharp leading-coefficient theorem, not an assertion of the exact finite-s constant for six components.
+
+### 5.1. A four-cycle bound for the strict-triple-corrected array
+
+This lemma actually works on any number of supported marked labels. Set
+
+    z_ij = c_ij - (1/3) sum_{k distinct from i,j} tau_ijk.
+
+For any four distinct supported labels there is a Hamiltonian four-cycle Gamma with
+
+    sum_{e in Gamma} z_e <= 2s.                                    (4)
+
+To prove this, fix the four labels, and let T_4 be the number of their strict triples. Each strict triple among the four contributes 2/3 to the correction on EVERY Hamiltonian four-cycle, since its three edges include exactly two cycle edges. Contributions from triples with an outside label are nonnegative.
+
+For a root a among the four use the rooted subdominant tree separator count (equation (3) of the all-terminal separator proof). The maximum spanning tree on the three other labels has two edges, say bc and bd after relabeling, and hence
+
+    2s >= 2 N_a
+       = c_ac+c_ad+c_bc+c_bd - epsilon_abc - epsilon_abd,
+
+where epsilon_ijk is 1 if that triangle's integral perimeter is odd and 0 otherwise. Indeed twice ceil(g) equals twice g plus epsilon for each of the two Gromov products. The four displayed distance terms form the Hamiltonian cycle Gamma across {a,b} and {c,d}. The root can be chosen freely; the maximum spanning tree may then be any maximizing tree.
+
+An odd-perimeter triangle must be strict. Moreover the number of odd triangles among the four is even, since every edge occurs twice in the sum of all four perimeters.
+
+* If T_4<=1 there are no odd triangles, so both epsilon terms vanish.
+* If T_4=2 and there are two odd triangles, choose a root belonging to exactly one of them (the two distinct triples have nonempty symmetric difference). At most one epsilon term is then 1. If neither is odd, both terms vanish.
+* If T_4>=3, the two epsilon terms sum to at most 2.
+
+In every case epsilon_abc+epsilon_abd <= (2/3) T_4. Subtract the cycle's strict-triple correction, which is at least (2/3) T_4, to obtain (4). This argument uses the exact half-depth separator count, not the packing floor-sampling lemma.
+
+### 5.2. Nonnegative corrected array
+
+Suppose first every z_ij is nonnegative. Pair and triple bounds from the unit-multiplicity separator theorem give
+
+    c_ij<=s,   c_ij+c_ik+c_jk-tau_ijk<=2s.
+
+Since the correction on the three edges of a strict triple totals at least 1, z has pair bounds z_ij<=s and triangle perimeter bounds <=2s. For every supported subset U of size t, the correction from strict triples internal to U subtracts exactly one per such triple from the edge sum, and all other contributions are nonnegative. The unit-multiplicity all-terminal separator theorem (its inequality W-Q<=floor(t^2/4)s for a restricted support, with s held fixed) therefore gives
+
+    sum_{i<j in U} z_ij <= floor(t^2/4) s.
+
+In particular the normalized array z/s meets P and the requisite four-cycle inequality whenever p=6 (and the earlier five-label polytope when p<=5). Distinct marked components imply s>=1, since deleting all nonterminals separates them. Sections 1–3 thus give
+
+    sum_{i<j} x_i x_j z_ij <= s C(x).
+
+The left side is W - (1/3) sum_{strict triples} (x_i x_j+x_i x_k+x_j x_k), which is at least W-Q because each x_i>=1. This proves (2) in the nonnegative case.
+
+### 5.3. Negative corrected edge: exact twin merge
+
+For p<=5 all z_ij>=0 automatically. For p=6, z_ij<0 is possible only when c_ij=1 and all four triples containing that edge are strict. For every other k, strict triangle inequalities imply |c_ik-c_jk|<1; integrality gives c_ik=c_jk. In particular the strict indicators of triples {i,k,l} and {j,k,l} are equal for distinct k,l outside the pair.
+
+Merge x_i and x_j into a single weight at i and delete j from the support; call the resulting vector x'. Distances and strict triples on the remaining support are inherited from the original metric, and the original s remains the separator bound. Direct expansion gives
+
+    W(x') = W(x)-x_i x_j,
+    Q(x') = Q(x)-x_i x_j (r-x_i-x_j).
+
+Thus W(x')-Q(x') >= W(x)-Q(x), since the other four positive integral weights sum to at least 1. Every cut of the merged weights is a cut of the original weights keeping i and j together, so C(x')<=C(x). The earlier <=5 component theorem now gives (2). This exhausts negative edges without clamping them (which could spoil the six-label sum constraint).
+
+Combine (2) with the terminal-component reduction S<=A_r+W-Q to get (3). No additional enumeration is needed beyond the packing certificate in Section 3.
+
+### Status
+
+The six-support packing and six-component separator bounds are now established as candidate refinements of the sharp all-terminal theorems. Independent review and scoped novelty remain pending; no verified-original-problem count change. General support>=7 remains open. The four-cycle correction lemma is reusable at arbitrary support even though nonnegativity and the weighted polytope theorem need further work there.
