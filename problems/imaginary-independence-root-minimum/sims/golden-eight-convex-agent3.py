@@ -27,11 +27,12 @@ for j,sign in enumerate([-1,1]):
    for h in range(2):basis[2*j+h,s,d]=v[h]
    v=cmul(v,z)
 
-def make_lp(groups,hi,forbid,order_cap,degree_cap,convex=True,N=None,Nmin=None):
+def make_lp(groups,hi,forbid,order_cap,degree_cap,convex=True,N=None,Nmin=None,base=None):
+ base=base or (lambda s:0)
  states=list(product(*(range(m+1) for m in groups)))[1:];good={s:sum(s[i] for i in forbid)<=1 for s in states}
  cols={};nv=0;L={};H={};mult={}
  for s in states:
-  n=sum(s);L[s]=max(2,n+1 if good[s] else 0);H[s]=min(sum(x*y for x,y in zip(s,hi)),N if N is not None else order_cap);m=1
+  n=sum(s);L[s]=max(0,2-base(s),(n+1 if good[s] else 0)-base(s));H[s]=min(sum(x*y for x,y in zip(s,hi)),N if N is not None else order_cap);m=1
   if N is not None and tuple(groups)==s:L[s]=N
   for a,b in zip(groups,s):m*=comb(a,b)
   mult[s]=m
@@ -101,7 +102,7 @@ def make_lp(groups,hi,forbid,order_cap,degree_cap,convex=True,N=None,Nmin=None):
    a={}
    for s in states:
     if not good[s]:continue
-    for d in range(L[s],H[s]+1):a[cols[s,d]]=mult[s]*(times(sign,basis[j,sum(s),d])[0]*10**6//S)
+    for d in range(L[s],H[s]+1):a[cols[s,d]]=mult[s]*(times(sign,basis[j,sum(s),d+base(s)])[0]*10**6//S)
    if slack is not None:a[slack]=-1
    UB(a,-sign*10**6 if j%2==0 else 0)
  def matrix(rows):
