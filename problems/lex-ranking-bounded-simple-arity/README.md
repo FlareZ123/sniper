@@ -9,4 +9,6 @@
 - [Original implementation](sims/rank.py) and [independent checker](sims/check.py): 26,860 prefix counts, 850 rank/unrank round trips, 224 signed weighted matrices, 36 all-cell derivative comparisons, 46 one-pass rank/reverse-unrank tests.
 - [Frontier implementation and brute checker](sims/frontier_unrank_agent11.py): 372 binary-mask totals, 197 unranking checks, 1,152 signed-prefix states, 4,392 derivatives (arities 2 and 4, including zeros and negative weights).
 
+- [Monotone weighted complexity dichotomy](im-results/monotone-weighted-dichotomy-agent11.md): new analytic companion theorem. Exactly 61/64 forbidden sets admit polynomial-size monotone arithmetic circuits for arbitrary independent cell weights; the empty set and singleton 123/321 require exp(Omega(n^(1/3))) gates, via balanced gates and a two-track path distribution. This does not exclude cancellation, Boolean-only or adaptive algorithms, nor obstruct ordinary prefix ranking. Independent review and priority pending.
+
 No verified solution count increment.
