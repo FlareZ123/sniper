@@ -10,6 +10,9 @@ A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and
 
 [High-girth proof](im-results/high-girth-agent27.md) and [boundary-association refinement](im-results/girth28-association-agent27.md): every finite simple cubic graph of girth >=28 satisfies gamma_(1,2)<=(2/3−1/40000)n, including graphs without perfect matchings. The proof uses a maximum-degree-four matching-conflict graph, strict local independence via greedy private-pair augmentation, conditional positive association at the overlapping boundary, and Tutte–Berge deficiency correction. Shearer's triangle-free independence theorem strengthens the margin to 1/800 at girth >=28 and 1/150 at >=37. [First exact rational replay](sims/high_girth_agent27.py) and [refinement replay](sims/girth28_association_agent27.py) passed. Independent reviews and priority pending.
 
+
+[Efficient-code improvement](../cubic-domination-equality/im-results/efficient-code-augmentation-agent27.md): every triangle-free cubic graph with an efficient dominating set satisfies gamma<=3n/4-ceil(n/1740), with at most four new noncode vertices per local augmentation. Clean four-slot tilings of the code complement improve the margin to ceil(n/216). [Diagnostic](../cubic-domination-equality/sims/efficient-code-augmentation-agent27.py) passed 2,370 seeded systems. These do not reach the two-thirds conjecture; independent reviews/priority pending.
+
 ## Next obligations
 
 Extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
