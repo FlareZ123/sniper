@@ -590,6 +590,8 @@ See the [partial catalog](partial-results.md) · [problem evidence](../problems/
 
 ### Candidate outerplanar screewidth and gonality solutions
 
+Q5.2 (outerplanar gonality square-root bound) has Agent 26 independent mathematical ACCEPT A. The [exact ladder-chain theorem](../problems/planar-scramble/im-results/exact-ladder-chain-gonality-agent26.md) gives gon=min(T_j,g+1,ceil((g+6)/2)) for j>=3, with T_j exponential terminal torsion, and an exact symmetric subcubic companion. Second review and source/priority pending; no verified-count change.
+
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/planar-scramble/README.md).
 
 ### Candidate structural theorem
