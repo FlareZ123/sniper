@@ -1,10 +1,12 @@
 # Oriented acyclic sets versus clique covers
 
-**Status:** Complete negative candidate for Bagan–Joffard–Kheddouci arXiv:1805.09623v1 Conjecture 1 and Joffard thesis (2020) Conjecture 7.1. Two nonauthor reviews and final publication/priority assessment pending; no verified-count increment.
+**Status:** Complete negative candidate for Bagan–Joffard–Kheddouci arXiv:1805.09623v1 Conjecture 1 and Joffard thesis (2020) Conjecture 7.1. One independent ACCEPT recorded; further review and final publication/priority assessment pending; no verified-count increment.
 
 Let theta(G) be the vertex clique-cover number and a(G) the minimum, over orientations D of G, of the maximum cardinality of an induced acyclic subdigraph. The original claim is theta(G)<a(G) for every graph with an edge.
 
-**Strongest strict finite witness:** [25-vertex explicit construction](im-results/explicit-25-agent41.md) gives theta(G)=13, A(D)=12 on C5[E5]; all 13-sets contain directed 4-cycles, certified by [exact replay](sims/verify-explicit-25-agent41.py). The five orientation matrices alternate two modular rules with two last-matrix bit flips. No minimal-order claim.
+**Exact restricted minima (Agent 15):** [positive C5 blow-up theorem](im-results/minimum-c5-blowup-agent15.md): minimum order 19 for a<=theta (all three admissible dihedral profiles have a=theta=10); minimum order 25 for a<theta (Agent 41's uniform example). Exact exclusions at 15 and 17 by finite DNF search and direct subset checks for witnesses; independent review of restricted minima pending. [Independent ACCEPT review](im-results/review-25-agent15.md) of original negative answer via direct source-deletion on all 5,200,300 thirteen-sets. Unrestricted minimum not established.
+
+**Strongest strict finite witness:** [25-vertex explicit construction](im-results/explicit-25-agent41.md) gives theta(G)=13, A(D)=12 on C5[E5]; all 13-sets contain directed 4-cycles, certified by [exact replay](sims/verify-explicit-25-agent41.py). The five orientation matrices alternate two modular rules with two last-matrix bit flips. Restricted strict-reversal minimality follows from the theorem above.
 
 **Simpler uniform modular witness:** [30-vertex construction and exact proof](im-results/explicit-30-agent41.md) gives theta(G)=15 and an orientation D with A(D)=14 on the independent six-vertex blow-up of C5. Orient consecutive parts forward when the two within-part labels sum modulo 6 to 0, 1 or 3. Every 15-set contains a directed 4-cycle; [exact six-bit-mask checker](sims/verify-explicit-30-agent41.py) eliminates 1,806 pair-compatible tuples in eleven cyclic size profiles. No minimal-order claim.
 
