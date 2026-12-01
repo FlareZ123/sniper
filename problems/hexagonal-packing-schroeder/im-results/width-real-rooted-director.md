@@ -33,7 +33,7 @@ For polynomials A,B of degree at most d, define
 
     (A *_d B)(x)=sum_{j=0}^d A_j B_j x^j / binom(d,j).
 
-The classical finite Schur–Szegő composition theorem states that real polynomials of degree d, positive constant coefficients, and exclusively negative real roots have a composition of the same kind. The degree-at-most-d nonpositive-root version follows by multiplying lower-degree inputs by (1+epsilon x) to reach degree d and taking epsilon down to zero; roots of a nonzero polynomial limit cannot appear off the real nonpositive axis. Constant coefficients remain positive in this application. See e.g. the classical composition theorem discussed in Katkova, Shapiro and Vishnyakova, *Narayana numbers and Schur–Szegő composition*, J. Approx. Theory, arXiv:0804.1028, and Kostov–Shapiro, *The Schur–Szegő composition for real polynomials*, DOI 10.1016/j.crma.2008.01.015.
+The classical finite Schur–Szegő composition theorem states that real polynomials of degree d, positive constant coefficients, and exclusively negative real roots have a composition of the same kind. The degree-at-most-d nonpositive-root version follows by multiplying lower-degree inputs by (1+epsilon x) to reach degree d and taking epsilon down to zero; roots of a nonzero polynomial limit cannot appear off the real nonpositive axis. Constant coefficients remain positive in this application. See e.g. the classical composition theorem discussed in Kostov and Shapiro, *Narayana numbers and Schur–Szegő composition*, J. Approx. Theory, arXiv:0804.1028, and Kostov–Shapiro, *The Schur–Szegő composition for real polynomials*, DOI 10.1016/j.crma.2008.01.015.
 
 Set
 
