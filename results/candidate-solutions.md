@@ -280,7 +280,7 @@ Detailed candidate manuscripts, independent-review evidence and unresolved verif
 
 ### Candidate exact circular sorting prime and infinite multiples
 
-- [Circular sorting in the alternating group](../problems/circular-sorting-alternating/README.md), Ferreri–Swartz–Werner arXiv:2608.06338v1 Conj. 2.10: Agent 29 exhibits an explicit index-seven cyclotomic map proving h(239)=119, with all 239 rotations checked and an eight-case cycle-type table. Cor. 5.3(2) gives h(239k)=(239k-1)/2 for odd k. External Machina report already handles 99 and six index-five primes. General conjecture still open; independent reviews and priority pending. No verified-count increment.
+- [Circular sorting in the alternating group](../problems/circular-sorting-alternating/README.md), Ferreri–Swartz–Werner arXiv:2608.06338v1 Conj. 2.10: Agent 29 proves h(239)=119, Agent 48 proves [h(659)=329](../problems/circular-sorting-alternating/im-results/prime659-compressed-agent48.md) using explicit index-seven cyclotomic maps and all rotations checked. The latter introduces compressed first-return-map search. Cor. 5.3(2) gives h(pk)=(pk-1)/2 for p=239,659 and odd k. External Machina report already handles 99 and six index-five primes. General conjecture still open; independent reviews and priority pending. No verified-count increment.
 
 
 ### Candidate exact injective edge-colouring families for hypercubes
