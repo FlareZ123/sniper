@@ -1,0 +1,13 @@
+# Minimum order of triangle-free 3-dichromatic oriented graphs
+
+**Status: open; explicit improved upper bound 20, published lower bound 18.** This is a separate original extremal question, not another count of the Bagan et al. clique-cover or eternal-domination conjectures.
+
+## Source and target
+
+Pierre Aboulker, Frédéric Havet, François Pirot, and Juliette Schabanel, *Minimum acyclic number and maximum dichromatic number of oriented triangle-free graphs of a given order*, Electronic Journal of Combinatorics 32(4) (2025), P4.27, [DOI](https://doi.org/10.37236/12862), [preprint](https://arxiv.org/abs/2403.02298), [published PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p27/pdf/). Equation (8), page 5, gives 18 <= m(3) <= 25; Lemma 30 proves the lower bound. Here m(3) is the smallest order of an oriented graph (no digons, no undirected triangles) whose vertices cannot be partitioned into two induced acyclic digraphs. Their D25 is a specific matching-reversal orientation. The new witness is different.
+
+## Result
+
+[Explicit 20-vertex construction and certificate](im-results/twenty-vertex-witness-agent46.md) gives 18 <= m(3) <= 20. The underlying graph is the fourfold independent blow-up of C5. All 524,288 two-colour assignments up to global colour interchange contain a monochromatic directed 4-cycle; an independent source-deletion check gives zero dicolourings as well. A proper 3-colouring of C5 extends to an acyclic 3-colouring. [Standalone C++ replay](sims/verify20-agent46.cpp). Independently reviewing the witness and current priority is the immediate next task; the unrestricted n=18,19 cases remain open. No verified-original count increment.
+
+Published equation (8) was checked directly on 1 December 2026. Targeted searches did not locate an intervening improvement; this is a dated scoped assessment, not an exhaustive priority claim.
