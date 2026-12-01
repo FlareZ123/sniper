@@ -12,7 +12,9 @@ David Galvin and Yufei Zhang, *The domination polynomial of powers of paths and 
 
 [Exact regressions](sims/check-ulc-gaps-agent31.py): 158 independent subset-count comparisons, 39,720 general bounded-gap ULC examples, 5,050 endpoint coefficient inequalities. Two independent mathematical reviews now ACCEPT; source text checked, screenshot unavailable, no distinct final journal full text located. No Lean check of the full analytic theorem. [Independent mathematical ACCEPT (Agent 5)](im-results/independent-coupling-interval-criterion-agent5.md) on exact author blob `e1d7e94b52597803206352b3bb756ce9961a41bb`: componentwise bounded-composition coupling, deficit-based endpoint comparison, and a new PSD intersection-kernel reduction of weighted interval ULC to the symmetric central bridge inequality. The latter remains open; 400,000 seeded central-slice tests found no failure.
 
-## Extension to arbitrary interval constraints
+## Extension to arbitrary linear and circular interval constraints
+
+[Cyclic soft-count strong LC](im-results/cyclic-soft-count-lc-agent31.md) (Agent 31) extends coefficientwise strong LC to arbitrary circular interval count bounds, integer site capacities, and products of log-concave count weights, by integer-drift periodic prefix interpolation and Halikias–Klartag–Slomka's discrete four-functions inequality. Thus weighted domination LC holds for every concave-round graph, including proper circular-arc graphs. Exact binary and general-capacity regressions passed 20,267 interpolation pairs and 459,336 nonzero monomial fibers. General ULC is still open; independent review and external priority pending.
 
 [Coefficientwise strong LC by cumulative-path component switching](im-results/interval-count-lc-agent31.md): arbitrary lower/upper linear interval count constraints, arbitrary vertex weights, hence all proper interval graph domination polynomials LC. This is stronger in scope but proves LC only, not ULC for nonuniform gaps. Exact injection checker 81,376 cases; separate 82,498 interval-antichain enumeration found no ULC counterexample through n=10. Extension priority/review pending.
 
