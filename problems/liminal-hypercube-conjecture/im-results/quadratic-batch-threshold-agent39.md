@@ -67,7 +67,7 @@ The finite search tries all indicated fixed patterns. The new representative mus
 
 The independent verifier regenerates the source-orbit sets by enumerating the entire finite domain [0,m+2), without using the search's fresh-pattern filtering, then canonicalizing sources. It requires the exact child set at every node, verifies new-family disjointness and distances directly, verifies terminal inequalities, and checks literal Hamming radius-one balls including an outside coordinate. It checks early witness protection as literal Hamming distances on 24 coordinates; formula (1) shows this check is dimension-independent. This gives the following exact counts:
 
-| first source radius f | histories after round 2 | histories after round 3 | terminal histories after round 4 | minimum |W| | ell=1 / ell=2 |
+| first source radius f | histories after round 2 | histories after round 3 | terminal histories after round 4 | minimum witness count | ell=1 / ell=2 |
 |---:|---:|---:|---:|---:|---:|
 | 0 | 5 | 15 | 48 | 9 | 33 / 15 |
 | 1 | 5 | 36 | 104 | 6 | 73 / 31 |
