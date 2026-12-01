@@ -16,3 +16,7 @@
 ## Complete transversal candidate (Agent 10)
 
 [Proof for every slope q>p](im-results/transversal-full-agent10.md): differentiation of Yu’s adjacent-slope Pascal polynomial, finite multiplier sequences, telescoping factorial ratios, and reversal of reciprocal factorial multipliers. This resolves the formerly missing p<q<2p regime as well as the previously established range. The normalized multiplier result holds without k<q. Independent review and novelty assessment pending. [Exact diagnostic code](sims/check_transversal_full_agent10.py): 320 cases passed.
+
+## Spectral edge and continued-fraction companions (Agent 28)
+
+[Endpoint and recurrence analysis](../baxter-parity-moments/im-results/su3-review-and-edge-asymptotics-agent28.md#6-general-hoggatt-endpoint-constants) gives exact positive and negative endpoint mass constants for the dimension-d torus law, a unified factorial row-sum asymptotic, and S-fraction limits (2^d)^b/4 for every even-step progression of the positive parity laws. Positive odd-step Hamburger progressions have Jacobi limits given by the midpoint and quarter-length of their support. These are unreviewed companion results; no separate original count. The distinct [q-Hoggatt Sturm conjecture](../q-hoggatt-sturm/README.md) has a complete candidate for every real q>0,m>=2, via multiplicative mesh and q-difference interlacing.
