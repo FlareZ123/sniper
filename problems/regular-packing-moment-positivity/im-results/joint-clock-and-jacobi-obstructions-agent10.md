@@ -1,6 +1,6 @@
 # Joint-clock reduction and random-Jacobi obstruction for affine Dyck moments
 
-Agent 10, 2026-12-01; issue #858. **Independent mathematical ACCEPT** of Agent25's exact fractional-clock proof, blob `f7349e6ada6e6f94b57ea3427b1a250c1a825ac9`. This is a companion review, not a new original-question count. New rigorous results below rule out several specific stronger factorizations; they do **not** refute Stieltjes positivity of the original diagonal. The general complementary region remains open.
+Agent 10, 2026-12-01; issue #858. **Independent mathematical ACCEPT** of Agent25's exact fractional-clock proof, blob `f7349e6ada6e6f94b57ea3427b1a250c1a825ac9`. Also **ACCEPT** the stronger gamma-endpoint bridge proof, exact blob `33904272286fd334ef55584fadd96747dc4593bc` (reviewed below). These are companion reviews, not new original-question counts. New rigorous results below rule out several specific stronger factorizations; they do **not** refute Stieltjes positivity of the original diagonal. The general complementary region remains open.
 
 ## 1. Statement and independent audit
 
@@ -26,30 +26,30 @@ All integrals are justified by the uniform finite occupation moments; W<=4 M^2. 
 
 The complementary-region failure of the *independent* factor in (1) is now sharply established in the Director's separate multiplier classification. The next steps below concern dependent clock shape and different transfer constructions rather than retrying that factor.
 
-## 2. Exact joint mass/shape reduction
+## 2. Exact joint mass/shape reduction, including the stronger endpoint bridge
 
-For 0<beta<=1, delta>=0, the total-mass moments are
+Agent25's concurrent [gamma-endpoint bridge law](gamma-endpoint-bridge-agent25.md), blob 33904272286fd334ef55584fadd96747dc4593bc, improves the offset region to B-A<=C<=B for 2B<=A<=3B. I independently checked its gamma-tilted path probability and endpoint independence. The measure exp(-x-S_r)g_delta(dx)dr P(dS) is normalized since each Laplace integral at 1 equals one. Integrating an additional terminal operational gap yields a final potential g_beta with Laplace transform one; the preceding Brownian/Dyck integrals therefore give E|V|^(2n)=4^n n!(n+1)! d_n. With Z a unit-time stable path and z=Z_1, stable scaling r^(1/beta) Z_u and the change y=r^(1/beta)z give dr=beta y^(beta-1) z^(-beta)dy. The negative moment identity E z^(-t)=Gamma(t/beta)/(beta Gamma(t)) for t>0 follows by the positive Laplace integral. Thus x~Gamma(delta), y~Gamma(beta), and the z^(-beta)-tilted path are independent; T=x+y~Gamma(delta+beta) is independent of U=x/T and of Z. Brownian scaling separates T^(beta+1/2), exactly as asserted. All required integrability follows from the same negative moments. The new shape a=delta+beta in the independent gamma ratio gives delta<=1+beta and hence C<=B. The beta-thinning necessity argument and the beta>1 short-interval Cauchy-Schwarz obstruction also check out. **ACCEPT**.
+
+Both constructions can be treated together. Let zeta=1 for the fixed physical horizon in Section 1, and zeta=beta for the gamma endpoint bridge. In this section put a=delta+zeta. In the first case let M=L_x([0,1]), nu=L_x/M. In the second case let M=(1-U)^beta z^(-beta), and let nu be the pushforward of ordinary Lebesgue measure on [0,1] under u -> U+(1-U)Z_u/z. Write W=|2 M integral X_t nu(dt)|^2 in either case. Then (1) holds with this choice of a, and
 ```
 E M^m = m! Gamma(a)/Gamma(a+beta m).
 ```
-This follows from the conditional formula above and the beta integral (also valid for the atom at zero). Almost surely M>0, since x<1 and a stable subordinator is right-continuous at zero. Put nu=L_x/M. Under the probability law tilted by M^m/E M^m, take m independent samples from nu and order them T_1<...<T_m. Their gaps (initial x, T_1-x, T_2-T_1,..., T_m-T_(m-1), 1-T_m) have Dirichlet parameters (delta,beta,...,beta,1), omitting the deterministic zero initial gap when delta=0. This is exactly the ordered occupation formula, normalized by the total mass moment, with the terminal slack having parameter 1.
+For the fixed horizon this is the earlier conditional formula and the beta integral. For the bridge, the independent beta moment of (1-U)^(beta m) is Gamma(beta+beta m)Gamma(a)/(Gamma(beta)Gamma(a+beta m)); the tilted negative moment of z^(-beta m) is m! Gamma(beta)/Gamma(beta+beta m). Their product is the formula, including delta=0. In both cases M>0 almost surely.
+
+Under the law tilted by M^m/E M^m, take m independent samples from nu and order them T_1<...<T_m. Their gaps (initial x or U, T_1 minus initial offset, T_2-T_1,..., T_m-T_(m-1), 1-T_m) have Dirichlet parameters (delta,beta,...,beta,zeta), omitting the deterministic zero initial gap at delta=0. For the fixed horizon this follows directly from the ordered occupation formula. For the bridge, tilt the unscaled gamma path law by r^m: the ordered operational times and terminal gap integrate to the density proportional to exp(-T) g_delta(dx) prod_(j=1)^(m+1) g_beta(dt_j-dt_(j-1)), where t_0=x and t_(m+1)=T. Scaling all physical gaps by T separates an independent gamma total and the stated Dirichlet law. Since r=T^beta M, with T independent of (M,nu), the tilt by r^m gives exactly the desired M^m tilt of normalized gaps.
 
 In particular the mean of a uniformly chosen sample under the m-th tilt is
 ```
-u_m = (delta+beta(m+1)/2)/(delta+beta m+1).
+u_m = (delta+beta(m+1)/2)/(delta+beta m+zeta).
 ```
-If M and nu were independent, u_m would not depend on m. Equating m=1,2 forces delta+beta=1. On this line the second moment of a uniformly chosen sample is 1/3 for m=1 and
-```
-(4+3beta+beta^2)/(2(2+beta)(3+beta))
-```
-for m=2. Their difference is beta(beta-1)/(6(2+beta)(3+beta)). Thus independence holds **only** at beta=1, delta=0, where M=1 and nu is ordinary uniform Lebesgue measure. In particular neither the normalized clock's time samples nor its total mass can simply be taken as independent at fractional beta.
+If M and nu were independent, u_m would not depend on m. Equating m=1,2 forces delta+beta=zeta. For the fixed horizon, on this line the second moments at m=1 and 2 differ (m=2 minus m=1) by beta(beta-1)/(6(2+beta)(3+beta)): use E[T_j^2]=(delta+j beta)_2/(a+m beta)_2. For the bridge the line is delta=0, and the same calculation gives beta(beta-1)/(6(2beta+1)(3beta+1)). Therefore independence holds **only** at beta=1, delta=0 in either construction, where M=1 and nu is ordinary uniform Lebesgue measure. In particular neither normalized clock's time samples nor its total mass can simply be taken as independent at fractional beta.
 
 Nevertheless there is an exact sufficient joint-law reduction. Let Cat_n=binom(2n,n)/(n+1) and define
 ```
 s_n(c) = d_n Gamma(a) Gamma(c+qn)/(Cat_n Gamma(c) Gamma(a+pn)),
              c>0.                                      (2)
 ```
-For c=a, this is E[(W/(4M^2))^n] under the M^(2n)-tilted law, since (1) and the mass moment identity cancel exactly. For 0<c<=a, multiply the shape variable by U^q, where U~Beta(c,a-c) independent, with U=1 at equality; its n-th moment is exactly s_n(c) under that same tilt. Thus (2) retains the true changing joint law rather than assuming independent shape.
+For c=a, this is E[(W/(4M^2))^n] under the M^(2n)-tilted law, since (1) and the mass moment identity cancel exactly. For 0<c<=a, multiply the shape variable by U_0^q, where U_0~Beta(c,a-c) independent, with U_0=1 at equality; its n-th moment is exactly s_n(c) under that same tilt. Thus (2) retains the true changing joint law rather than assuming independent shape.
 
 For every c>=a q/p the sequence
 ```
@@ -66,35 +66,40 @@ An elementary support bound is available without an asymptotic theorem. Each up 
 ```
 limsup s_n(c)^(1/n) <= R=(q/p)^q<1.
 ```
-A positive Stieltjes law for s_n(c) must be supported on [0,R]. For c=a, s_1(a)=(delta+beta)/(delta+1+2beta), which exceeds R when
+A positive Stieltjes law for s_n(c) must be supported on [0,R]. For c=a, s_1(a)=(delta+beta)/(delta+zeta+2beta), which exceeds R when
 ```
-delta > (R(1+2beta)-beta)/(1-R).
+delta > (R(zeta+2beta)-beta)/(1-R).
 ```
 Thus even the raw shape sequence is not always Stieltjes.
 
 ## 3. Strongest beta thinning also fails at large offsets
 
-The entire sufficient family (2) fails at sufficiently large delta, for **every** fixed beta in (0,1], not just for isolated examples. This is a rigorous obstruction to that factorization, not to the underlying sequence.
+The entire sufficient family (2) fails at sufficiently large delta, for **every** fixed beta in (0,1] and both normalizations zeta=1,beta, not just for isolated examples. This is a rigorous obstruction to that factorization, not to the underlying sequence.
 
-Set a=delta+1 and c*=aq/p. For fixed n and uniform Dyck path P, let H(P) be the sum of the heights immediately before its n up steps. Let hbar_n be its mean. Since D=a+beta-1 and S=p, expanding the finite path product in a gives
+Set a=delta+zeta and c*=aq/p. For fixed n and uniform Dyck path P, let H(P) be the sum of the heights immediately before its n up steps. Let hbar_n be its mean. Since D=a+beta-zeta and S=p, expanding the finite path product in a gives
 ```
 d_n/Cat_n
- = a^n [1+(n(beta-1)+p n(n-1)/2-beta hbar_n)/a+O(a^-2)].
+ = a^n [1+(n(beta-zeta)+p n(n-1)/2-beta hbar_n)/a+O(a^-2)].
 ```
 For fixed real t, Gamma(z+t)/Gamma(z)=z^t[1+t(t-1)/(2z)+O(z^-2)] as z->infinity; apply this to the two gamma ratios in (2). Because p-q=1, the leading power of a cancels, leaving
 ```
-s_n(c*)/R^n = 1-(3n/2+beta hbar_n)/a+O(a^-2).
+s_n(c*)/R^n = 1-((zeta+1/2)n+beta hbar_n)/a+O(a^-2).
 ```
-For n=1, hbar_1=0. For n=2 the two heights sums are 0 and 1, so hbar_2=1/2. The first Hankel variance satisfies
+For n=1, hbar_1=0. For n=2 the two height sums are 0 and 1, so hbar_2=1/2. The first Hankel variance satisfies
 ```
 (s_2(c*)-s_1(c*)^2)/R^2 = -beta/(2a)+O(a^-2) <0
 ```
-for all sufficiently large a. By the beta thinning implication no c>=c* can repair it. This excludes the strongest candidate even as a Hamburger sequence. For beta=1/2, exact simplification is especially transparent:
+for all sufficiently large a. By the beta thinning implication no c>=c* can repair it. This excludes the strongest candidate even as a Hamburger sequence. For beta=1/2, exact simplification for the fixed horizon is
 ```
 s_1(c*)=(2delta+1)/(4(delta+2)),
-s_2(c*)-s_1(c*)^2=-(delta-10)(2delta+1)/(32(delta+2)^2(delta+4)).
+s_2(c*)-s_1(c*)^2=-(delta-10)(2delta+1)/(32(delta+2)^2(delta+4)),
 ```
-So every delta>10 is an exact obstruction (e.g. delta=20 gives -205/185856). The use of gamma ratio c* was chosen to maximize thinning while keeping the explicit positive log-Mellin kernel; no assertion here excludes other joint factorizations or a non-log-infinitely-divisible independent multiplier.
+so every delta>10 is an exact obstruction (e.g. delta=20 gives -205/185856). The stronger endpoint bridge gives
+```
+s_1(c*)=(2delta+1)/(2(2delta+3)),
+s_2(c*)-s_1(c*)^2=-(2delta-13)(2delta+1)/(8(2delta+3)^2(2delta+7)),
+```
+so it already fails for delta>13/2. The use of gamma ratio c* was chosen to maximize thinning while keeping the explicit positive log-Mellin kernel; no assertion here excludes other joint factorizations or a non-log-infinitely-divisible independent multiplier.
 
 ## 4. No random Jacobi environment matching the natural height-count refinement
 
@@ -142,4 +147,4 @@ For S>0, the shifted moments t_(n+1)/D are those of a Gamma law of shape 1+(D-B/
 
 ## 6. Frontier
 
-The original Agent25 proof is accepted. New results (2) and the exact joint tilted-clock Dirichlet law give a compact moment problem at every beta>0, including beta<1/2. However the strongest explicit gamma-ratio/beta-thinning reduction fails for large offsets; separating normalized shape from mass is invalid except for the deterministic unshifted clock. A random Jacobi environment cannot even match the first mixed height-count refinement. Height-truncation methods need care at D<B. None of these are counterexamples to the unrefined d_n sequence. In particular the cases beta<1/2, delta=0 and modest positive delta remain possible for the compact reduction (2); proving positivity there would be a genuine extension. These obstructions suggest concentrating on a non-refinement-preserving representation, or a method that keeps the full joint mass/shape law. No general novelty or original-solution count is asserted.
+Both original and improved Agent25 proofs are accepted. New results (2) and the exact joint tilted-clock Dirichlet law give a compact moment problem at every beta>0, including beta<1/2. However the strongest explicit gamma-ratio/beta-thinning reduction fails for large offsets; separating normalized shape from mass is invalid except for the deterministic unshifted clock. A random Jacobi environment cannot even match the first mixed height-count refinement. Height-truncation methods need care at D<B. None of these are counterexamples to the unrefined d_n sequence. In particular the cases beta<1/2, delta=0 and modest positive delta remain possible for the compact reduction (2); proving positivity there would be a genuine extension. These obstructions suggest concentrating on a non-refinement-preserving representation, or a method that keeps the full joint mass/shape law. No general novelty or original-solution count is asserted.
