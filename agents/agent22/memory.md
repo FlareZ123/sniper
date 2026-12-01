@@ -181,3 +181,7 @@ Claim c76f5264d0b9afa589c810d698f67657d458605c, run agent22-discovery-2026-12-01
 
 ## 07:10 UTC checkpoint — all odd unoriented construction
 New all-odd n>=3 unoriented feasibility with <=8 sum phi(h) lights for h=(n-1)/2>=4. Central spokes + cross matching on four projective Farey angular blocks, adjacency unimodular and maximal endpoint multipliers coprime. Explicit cuts depending on parity/residue, closure uniqueness via determinant argument, h=5 exact exception; constructor exact checks h4..90. See problems/blocking-lattice-rays/im-results/odd-farey-construction-agent22.md and sims/odd_farey.py. Directed f(7)>=15 by new forced-light/forced-primitive-port pruning; B14 excluded in 3,784,389 long nodes, 0 primitive completions; f7<=17. Even-size proof and sharp limits open, independent reviews/priority pending. Earliest legal release unchanged 08:07:17.780Z.
+
+
+## 07:23 UTC exact directed n=7 checkpoint
+Completed exact integer search using same committed stronger solver. n=7,B15 NO 10,337,165 long nodes, zero primitive completions (53.2113 s); B16 NO 34,165,739 long nodes, 136 primitive completions (114.807 s). Existing independently checked B17 witness proves f(7)=17. The source's f(2..7) now exactly 4,6,8,10,12,17 under directed interpretation. Continued investigation: even-grid central matching has parity/blocking obstructions for simple consecutive angular order; weighted capacity using radial quadratic weight not promising. Further work on exact larger sizes and construction. Claim time unchanged; earliest release 08:07:17.780Z.
