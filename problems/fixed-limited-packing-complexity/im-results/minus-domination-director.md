@@ -5,9 +5,9 @@
 ## Theorem
 
 For every nonempty finite simple graph G of order n there is a polynomial-time construction of a connected doubly chordal graph H of diameter at most 3 such that
-[
+$
 \gamma^-(H)=\gamma^-(G)+n+2.
-]
+$
 Here a minus dominating function f:V→{-1,0,1} satisfies f(N[v])≥1 at every vertex, and gamma-minus is the minimum total weight. Since the general decision problem is NP-complete (Dunbar et al., *The algorithmic complexity of minus domination in graphs*, Discrete Applied Mathematics 68 (1996), DOI 10.1016/0166-218X(95)00056-W; also *On complexities of minus domination*, 2016, reports split-graph hardness), the decision problem on doubly chordal graphs of diameter at most three is NP-complete, and hence so is the problem on dually chordal graphs. Membership in NP follows by checking all closed-neighborhood inequalities, and our reduction preserves positive thresholds by the offset.
 
 ## Construction
