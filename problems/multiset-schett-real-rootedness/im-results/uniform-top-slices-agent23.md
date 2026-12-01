@@ -11,17 +11,17 @@ Index slices by h=(n+1-ee)/2, so h=1,2,...,floor((n+1)/2). Let P_{M,h}(t) be the
  q_{h,\epsilon}(B)=2^{-(2h-1)}\binom{2h}{B},\qquad 0\le B\le 2h,\quad B\equiv\epsilon\pmod2.
 \]
 
-**Theorem A (uniform binomial approximation and real-rootedness).** For every composition M, every h>=1 and n>=500000 h^3,
+**Theorem A (uniform binomial approximation and real-rootedness).** For every composition M, every h>=1 and n>=6000 h^(3/2),
 \[
- \left|p_{M,h}(B)/q_{h,\epsilon}(B)-1\right|\le 250000 h^3/n .
+ \left|p_{M,h}(B)/q_{h,\epsilon}(B)-1\right|\le 16000000h^3/n^2.
 \]
-Moreover all zeros of the slice are simple and negative (the degree-zero case is vacuous). Write a root as -tan^2(theta), 0<theta<pi/2. For even n the roots have angles within 200000 h^2/n of (2j-1)pi/(4h), j=1,...,h. For odd n they have angles within 200000 h^2/n of j pi/(2h), j=1,...,h-1. Thus the fixed-h normalized polynomials converge uniformly over *all* multiplicity compositions to the even/odd binomial polynomials. If n>=3000000(h+1)^4, slices h,h+1 strictly interlace.
+Moreover all zeros of the slice are simple and negative (the degree-zero case is vacuous). Write a root as -tan^2(theta), 0<theta<pi/2. For even n the roots have angles within 13000000h^2/n^2 of (2j-1)pi/(4h), j=1,...,h. For odd n they have angles within the same distance of j pi/(2h), j=1,...,h-1. Thus the fixed-h normalized polynomials converge uniformly over *all* multiplicity compositions to the even/odd binomial polynomials. If n>=7000(h+1)^2, slices h,h+1 strictly interlace.
 
-This proves a growing O(n^(1/3)) range of top slices regardless of block structure (and O(n^(1/4)) for consecutive-slice interlacing), including arbitrary mixtures of small blocks. The constants are deliberately crude.
+This proves a growing O(n^(2/3)) range of top slices regardless of block structure (and O(n^(1/2)) for consecutive-slice interlacing), including arbitrary mixtures of small blocks. The constants are deliberately crude. This strengthened proof supersedes the earlier n>=500000h^3 bound at commit 8e7e18fe4b6f0c463b1ea69274e26dc399b3be0d.
 
 **Theorem B (finite exact range).** Every nonzero reduced slice for every ordered multiplicity composition of n<=24 has only simple negative zeros. The exact census uses 16,777,215 compositions and 195,734,187 slices, with 366,488,960 strict integer gamma-coefficient inequalities and no failures or zero gamma coefficients. This verifies slices, not full joint stability.
 
-Prior work: Lin--Ma establish parity, y/z symmetry, gamma-positivity and four-state insertion substitutions (3.14)--(3.17). Schubr's [public preprint abstract, 27 Nov 2026](https://research.luminaryoddities.org/all-research?edition=1&paper=real-stability-real-rooted-slices-multiset-schett-polynomials) claims joint stability for (K,1,...,1) and (1,K,1,...,1), real-rootedness with <=3 labels preceding the last block, joint stability through total size 15, and real-rooted top slices if the *final* block K>=256h^(3/2). The present uniform arbitrary-composition range removes that last-block hypothesis at the expense of a weaker growth exponent. Full preprint unavailable in this environment; novelty assessment is scoped to the public statement, not an assertion of priority. The [open-problem tracker](https://github.com/PerAlexandersson/RealRooted/issues/1077) lists the original conjecture.
+Prior work: Lin--Ma establish parity, y/z symmetry, gamma-positivity and four-state insertion substitutions (3.14)--(3.17). Schubr's [public preprint abstract, 27 Nov 2026](https://research.luminaryoddities.org/all-research?edition=1&paper=real-stability-real-rooted-slices-multiset-schett-polynomials) claims joint stability for (K,1,...,1) and (1,K,1,...,1), real-rootedness with <=3 labels preceding the last block, joint stability through total size 15, and real-rooted top slices if the *final* block K>=256h^(3/2). The present uniform arbitrary-composition range removes that last-block hypothesis with the same growth exponent, though a larger constant. Full preprint unavailable in this environment; novelty assessment is scoped to the public statement, not an assertion of priority. The [open-problem tracker](https://github.com/PerAlexandersson/RealRooted/issues/1077) lists the original conjecture.
 
 ## 2. Three-type expansion forests and exact kernels
 
@@ -87,114 +87,108 @@ Given the output and the marked new X internal vertex, recover the original tree
 \]
 choices per input. Dividing by h proves (5). This is a label-preserving combinatorial injection/counting inequality, not an assumption that all compositions are comparable to the single-block case.
 
-## 4. Fourier control of terminal colors
+## 4. Exact weighted-composition transition and paired Fourier modes
 
-For a uniform tree in slice h, number its 2h terminal threads using an independent uniform permutation. Let V in {0,1}^m, m=2h, be the vector of final Y indicators. Its parity is n mod 2. For any probability measure p on these vectors write
+The decisive simplification is a positive probabilistic representation of each transition conditional on its X-birth count r. Insert a marker q for X expansions in (1), so A=x+qtBC, B=y+tAC, C=z+tAB. Set u=tA, and
 \[
- \widehat p(I)=\mathbb E_p(-1)^{\sum_{i\in I}V_i},\qquad
- E(p)=\sum_{\varnothing\ne I\ne[m]}|\widehat p(I)|.
+ T_y(u)=\frac{y+uz}{1-u^2},\quad T_z(u)=\frac{z+uy}{1-u^2},
+ \quad R=T_yT_z,\quad G=T_y^bT_z^c.
 \]
-The full Walsh l1 norm is 2+E(p), since the empty and full modes are 1 and (-1)^n. Exchangeable symmetrization cannot increase the norm. Uniform parity measure has E=0 and the stated binomial count distribution.
+Then B=T_y(u), C=T_z(u), u=tx+qt^2R(u). For r>=1 the univariate Lagrange--Bürmann formula (around u_0=tx) gives
+\[
+ [q^r]A^aB^bC^c=\frac{t^{2r-a}}{r!}
+ \left(\frac{d}{du}\right)^{r-1}[(u^aG)'R^r]\bigg|_{u=tx}.
+\]
+Put K=r+s and extract t^K. If a+s<r the transition is impossible. Otherwise,
+\[
+ [q^rt^K]A^aB^bC^c=
+ x^{a+s-r}\frac1r\binom{a+s-1}{r-1}
+ [u^s](aG+uG')R^r. \tag{6}
+\]
+Indeed the derivative selects exponent a+s-1, and its coefficient is multiplied by (a+s-1)!/(a+s-r)!/r!. This formula is valid also when a=0, provided the displayed transition is feasible. For r=0, simply evaluate u=tx, giving x^a[u^K]G times x^K.
 
-### 4.1. No-birth block
+The expansion of T_y(u) is y+uz+u^2y+..., and T_z is the same with y,z exchanged. Consequently (6) gives the following exact model for the *endpoint count distribution*. Keep the old 2j ordered terminal bits (a Y bit is 1, Z is 0), append r pairs of opposite bits (1,0), and choose a weak composition (l_1,...,l_m) of s into m=2(j+r) slots with weight
+\[
+ a+\sum_{i=1}^{2j}l_i
+\]
+when r>=1; flip each bit by the parity of its slot length. For r=0 take the uniform weak composition of K into 2j slots. The scalar in (6) and the normalizing constant of the length law do not depend on old colors. A transition of zero total weight is omitted. At the root j=0 the first nonempty block must have r>=1. We may independently randomize the orientation of every new opposite pair, because the length law is invariant under exchanges of new slots; this leaves the distribution of the final number of Y bits unchanged. Iterate without permuting or re-pairing slots. Although this is a distributional representation, not a labeling of the original tree, its count transitions agree exactly with (1). Conditioning on a future sequence of birth counts does not bias the earlier count law: each transition's total count (4) depends only on size and number of births, not on colors.
 
-For r=0, extensions of K greatest-label nodes are the uniform weak compositions (l_1,...,l_m) of K into the m terminal threads. Each bit flips by l_i mod 2. For a subset I with d=min(|I|,m-|I|)>=1, pair d members of I with d of its complement. Condition on pair sums and the other singleton lengths. The signed sum over the allocations in each pair has absolute value <=1 (alternating signs), so
+For a fixed birth history or any mixture ending with the same h pairs, write p for the final probability law of V in {0,1}^(2h), and define
+\[
+ \widehat p(I)=\mathbb E(-1)^{\sum_{i\in I}V_i},\quad
+ E(p)=\sum_{\varnothing\ne I\ne[2h]}|\widehat p(I)|.
+\]
+Its support has parity n mod 2. In particular ||hat p||_1=2+E(p). Appending an independently randomized opposite pair has Fourier transform zero on either singleton and modulus one on the empty or full pair. The subsequent independent parity flips multiply each Fourier coefficient by the length-law characteristic expectation. By induction only subsets which are unions of complete pairs can have nonzero Fourier coefficients. This reduces both the number of modes and the leading degree of the mixing error; in particular each nontrivial subset has at least two slots on either side. Adding r pairs and then flipping increases the Fourier norm by at most 2^r.
+
+### 4.1. Mixing in an arbitrary block
+
+Under a uniform weak composition of s into m slots, for a subset I put d=min(|I|,m-|I|). Pair d selected slots with d unselected slots. After conditioning on each pair sum and the remaining singleton lengths, the signed sum over the allocations in each pair has modulus <=1 by alternation. Therefore
 \[
  \left|\mathbb E(-1)^{\sum_{i\in I}l_i}\right|
- \le \frac{\binom{K+m-d-1}{m-d-1}}{\binom{K+m-1}{m-1}}
- \le \left(\frac{m-1}{K+m-1}\right)^d.
+ \le\frac{\binom{s+m-d-1}{m-d-1}}{\binom{s+m-1}{m-1}}
+ \le\left(\frac{m-1}{s+m-1}\right)^d. \tag{7}
 \]
-For a suffix of no-birth blocks of total length S the independent extensions multiply these bounds. Since prod(1+K/(m-1))>=1+S/(m-1), regardless of the initial distribution,
-\[
- E(p_{\rm final})\le 2((1+\lambda)^m-1),\qquad
- \lambda=(m-1)/(S+m-1). \tag{6}
-\]
-Here one can keep the original numbering until the end; symmetrization only improves the bound.
+Here d=0 is trivial.
 
-### 4.2. Arbitrary block, with births
+For the weight a+sum_old l_i, decompose the law into a positive mixture of the uniform law and laws weighted by a single l_i. In the latter, mark one of the l_i positions, equivalently replace that slot by two lengths with l_i=1+l'_i+l''_i. This is a uniform weak composition of s-1 into m+1 slots, both replacement slots having the same selected status as i. The new min-size d' is >=d and the extra fixed sign is harmless. By (7) the bound becomes (m/(s+m-1))^d when s>=1. At s=0 use bound 1. Hence for any block with r births and terminal count m, the Fourier multiplier has modulus at most (1+L/m)^(-d), where L=s for r=0 and L=max(0,s-1) for r>=1. In a suffix of total length S containing r births, the sum of effective lengths L is >=S-2r.
 
-If r new X expansions occur, the old m_0 threads still have unique continuations, plus 2r newly born threads. Condition on r and block size. Number old X leaves and old terminal threads in any order. The collapsed extension forests depend only on these leaf numbers and their collapsed types, not on their old labels, shapes, or colors; all inserted labels exceed the earlier ones. Thus their distribution is independent of the old bit vector V. Before a final optional random permutation, the new bit vector has the form (V xor U,W), with (U,W) jointly independent of V, W of length 2r. For subsets of old and new bits, Fourier coefficients factor into the old coefficient times an expectation of a sign. Consequently
+Consider a suffix starting with v pairs and ending with h=v+r pairs. For any final mode which is a union of pairs, let k be the number of its selected old pairs. At each block, d>=2min(k,v-k), since those old selected and unselected slots persist. Multiplying the above bounds (using m<=2h) gives
 \[
- 2+E(p_{\rm new})\le 4^r(2+E(p_{\rm old})). \tag{7}
+ \lambda^{2\min(k,v-k)},\qquad
+ \lambda=\frac{1}{1+\max(0,S-2r)/(2h)}.
 \]
-This holds conditional on any fixed future sequence of birth counts too: each count's total extension weight (4) depends only on the prefix size and number of X births, so conditioning on future counts does not bias the earlier uniform tree. The new thread indices may be ordered by a traversal of the collapsed extension, independently of old colors.
+This holds even if some of the new pairs are selected and some are not. Since each old coefficient has modulus <=1, summing over modes gives the useful history-wise bound
+\[
+ ||\widehat p_{\rm final}||_1
+ \le 2^r\sum_{k=0}^v\binom vk\lambda^{2\min(k,v-k)}
+ \le 2^r[2+2((1+\lambda^2)^v-1)]. \tag{8}
+\]
+For a suffix with no births, E<=2((1+lambda^2)^h-1)<=4h lambda^2 whenever h lambda^2<=1. Also for a *single* block (even with births), apply the multiplier bound to all final subsets after the pairs have been appended. This gives E<=4h lambda^2 when h lambda^2<=1, with lambda=1/(1+L/(2h)), independent of the preceding distribution. These estimates apply to arbitrary mixtures of admissible histories by convexity.
 
-### 4.3. A large block even when it contains births
+## 5. Refined late-birth mass bound
 
-Suppose a block of size K ends in slice h, and K>=4096 h^2. Conditional on any fixed previous type counts and the number r of births, the final symmetrized bit distribution satisfies
+Take a prefix of length L>=n/4>=16h, followed by any suffix of blocks of sizes K_i. Compare all final slice-h trees having exactly r>=1 births in the suffix against the trees whose prefix already has h births and whose suffix has no births. The good class is nonempty by the construction in Section 3. From (5) its prefix ratio is
 \[
- E(p_{\rm new})\le 8192h^2/K. \tag{8}
+ N_{\text{prefix},h-r}/N_{\text{prefix},h}\le(1944h^3/L^3)^r.
 \]
-Here are analytic details to avoid an exponential coefficient-error loss.
+The case h-r=0 is impossible for a positive prefix. Fix an admissible suffix birth sequence r_i summing to r, let w_i be the total number of births through block i, and d_i=h-w_i. Define q_i=(2h-1)/(K_i+2h-1). The old X leaf count a_i satisfies a_i+K_i-r_i<=n+1. By (4), dropping its correction factor,
+\[
+ \frac{T_{a_i,w_i-r_i}(r_i,K_i)}{T_{*,h}(0,K_i)}
+ \le \frac{(n+1)^{r_i}}{r_i!}\,
+ q_i^{2d_i}\left(\frac{K_i}{K_i+2w_i-1}\right)^{r_i}. \tag{9}
+\]
+Indeed decreasing the thread count from 2h to 2w_i gives the product of factors j/(K_i+j) for j=2w_i,...,2h-1, each <=q_i; decreasing length K_i by r_i gives factors (K_i-j)/(K_i-j+2w_i-1) each <=K_i/(K_i+2w_i-1). Since w_i>=h-r>=1,
+\[
+ \frac{K_i}{K_i+2w_i-1}\le(2r+1)(1-q_i).
+\]
+Now d_i=sum_{j>i}r_j. Put p_i=(1-q_i)prod_{j<i}q_j, so sum_i p_i<=1 (telescoping). Then
+\[
+ \prod_i q_i^{2d_i}(1-q_i)^{r_i}\le\prod_i p_i^{r_i}.
+\]
+This is the crucial improvement over bounding the number of eligible blocks by the suffix length: summing by the multinomial identity gives sum prod_i p_i^{r_i}/r_i! <=1/r!. Combining with the prefix ratio and n+1<=2n proves that the ratio of the r-birth class to the good class, and hence its probability in the full slice, is <=
+\[
+ \left(\frac{248832h^3}{n^2}\right)^r
+ \frac{(2r+1)^r}{r!}
+ \le A^r,\qquad A=\frac{2500000h^3}{n^2}. \tag{10}
+\]
+We used L>=n/4, r!>=(r/e)^r (from the integral of log), 2r+1<=3r, and e<3. Impossible histories can be included in the upper bound without changing the inequality.
 
-Write m=2h, old terminal counts b,c<=m, final Y count B and Z count C=m-B. In (2) use v=(b+K-B)/2, w=(c+K-C)/2; these are nonnegative integers for the allowed parity of B. d_x=a+K-r is constant; d_y=(K+b+B)/2, d_z=(K+c+C)/2. They are positive, and d_x>=r. Replace v,w in the positive expression (3) by K/2 to obtain D_0>0. The coefficient (2), as a function of B, is a positive common factor times binom(m,B) g(B), where
-\[
- g(B)=g_b(B)g_c(m-B)(D(B)/D_0)\frac{(K/2)^2}{d_y(B)d_z(B)},\quad
- g_b(z)=(2/K)^z\frac{\Gamma((K+b+z)/2+1)}{\Gamma((K+b-z)/2+1)} .
-\]
-For integer B, this is simply the falling-factorial product for binom(d_y,B), and similarly for C. The gamma expression extends analytically to the complex disk |B|<=2m.
+## 6. Uniform theorem, with exponent 3/2
 
-For completeness bound the logarithm on this disk. For |z|<=3m, let T=(K+b)/2+1. The identity
-\[
- \log g_b(z)=z\int_{-1/2}^{1/2}(\psi(T+s z)-\log(K/2))\,ds
-\]
-uses the analytic logarithm of Gamma on the right half-plane. The standard series for digamma gives |psi(T)-log T|<=1/T for real T>0, by integral comparison of the decreasing reciprocal sums (equivalently Euler's limit formula for Gamma). Also psi'(Z)=sum_{k>=0}(Z+k)^(-2), so for Re Z>=K/4, |psi'(Z)|<=16/K^2+4/K<=8/K. Thus
-\[
- |\psi(T+s z)-\log(K/2)|\le 2/K+(m+2)/K+12m/K\le15m/K
-\]
-for m>=2; hence |log g_b(z)|<=45m^2/K. The same holds for g_c. By positivity of (3) the relative change of D from D_0 has modulus at most 4m/K, since |v-K/2|<=1.5m and |w-K/2|<=2m on the disk, and all nonconstant terms in (3) are nonnegative linear combinations of v,w. The relative changes in d_y,d_z from K/2 are at most 3m/K,4m/K. Using |log(1+z)|<=2|z| for |z|<=1/2 gives
-\[
- |\log g(B)|\le128m^2/K,\qquad
- \sup_{|B|\le2m}|g(B)-1|\le256m^2/K
-\]
-when K>=1024m^2=4096h^2. Cauchy's coefficient bound for the power series of g-1 about 0 gives sum |a_i|m^i<=512m^2/K. As a function on the cube, B=sum V_i has Walsh l1 norm m (each bit has norm 1); the norm on functions uses 2^(-m) times the Walsh sum and is submultiplicative. Thus the cube function g(B)-1 has norm at most 512m^2/K. Let u be the uniform parity probability measure and gbar=E_u g(B)>=3/4. The conditional final symmetrized distribution is p=u g/gbar, because the exact kernel is binom(m,B)g(B) on allowed counts. Convolution of Fourier coefficients under multiplication yields
-\[
- \|\widehat p-\widehat u\|_1
- \le 2\|g/gbar-1\|_1
- \le2048m^2/K=8192h^2/K .
-\]
-This is (8). All denominators have positive real part on the disk, and D_0 is positive for any feasible old state: when b+c>0 the K(bv+cw) term is positive at v=w=K/2, and when b+c=0 the only relevant state is the initial single X leaf and r=h>=1. Mixtures over earlier states obey the same bound.
+Suppose n>=6000h^(3/2). Then n>=64h and 2A<=1/2. Read blocks backwards until their total first reaches n/2. Let K be the crossing block, R the total after it (<n/2).
 
-## 5. Late births have small total weight
+If K>=n/4, choose the prefix ending just after that block, hence length >=n/2. Conditional on the prefix slice v=h-r for a suffix history with r births, the crossing block has effective length >=K-v-1>=n/8. The single-block bound from Section 4.1 gives E_prefix<=4v(16h/n)^2<=1024h^3/n^2, so the prefix norm is <=3. Its law is unchanged by conditioning on the suffix birth history, as explained in Section 4. In the good class r=0, subsequent no-birth blocks cannot increase E, so E_good<=1024h^3/n^2. For every bad history r>=1, appending pairs and flipping increases the prefix norm by at most 2^r, so E_bad<=3*2^r.
 
-Take any prefix ending at length L>=n(1-1/(2h)) and a suffix of total length S<=n/(2h). Assume L>=16h. Let the final slice have h births. Compare all trees with exactly r>=1 births in the suffix against the trees whose prefix already has h and whose suffix has no births. From (5),
+If K<n/4, choose the prefix just before the crossing block. Its length is >=n/4, and suffix length S>=n/2. For the good class, (8) gives lambda<=4h/n and E_good<=64h^3/n^2. For each bad history, S-2r>=n/4, so lambda<=8h/n and the bracket in (8) is <=2+4v lambda^2<=3. Hence E_bad<=3*2^r again.
+
+Both choices have prefix length >=n/4. The mass bound (10) and convexity now give
 \[
- N_{\text{prefix},h-r}/N_{\text{prefix},h}
- \le (1944h^3/L^3)^r ,
+ E(p_{M,h})\le1024h^3/n^2+3\sum_{r\ge1}(2A)^r
+ \le1024h^3/n^2+12A<32000000h^3/n^2<1. \tag{11}
 \]
-where a prefix of positive length cannot have zero births. For a block in the suffix with r_i births and K_i total nodes, (4) is at most
-\[
- \frac{(n+1)^{r_i}}{r_i!}\binom{K_i+2h-1}{2h-1}.
-\]
-Indeed the final number of X births in that block is <=h, its T expansions <=K_i, and the correction in (4) is <=1. The binomial displayed is exactly the no-birth factor when the prefix already has h. Sum over all sequences r_i of total r using the multinomial identity sum 1/prod r_i! = ell^r/r!, ell the number of suffix blocks <=S. Thus the ratio of these bad trees to all-good trees is bounded by
-\[
- \frac{A^r}{r!},\qquad A=16000 h^2/n. \tag{9}
-\]
-In fact L>=n/2, (n+1)S<=n^2/h and 1944*8=15552<16000. The ratio is also an upper bound on the bad class's *probability* within the final slice.
+Indeed h^3/n^2<=1/36000000. No induction on h or assumption about a largest block is required.
 
-## 6. Uniform theorem by induction on h
-
-We prove for every composition M and n>=500000 h^3,
-\[
- E(p_{M,h})\le 500000 h^3/n. \tag{10}
-\]
-Read blocks backwards until their total first reaches n/(4h). Let K be the crossing block, R the total after it (<n/(4h)).
-
-If K>=n/(4h), choose the prefix ending just after that block (suffix size R). For the good class (no subsequent births), its prefix has h births. The crossing block is large enough for (8), and subsequent no-birth extensions cannot increase E (the old empty/full modes remain the only forced ones). So E_good<=32768 h^3/n.
-
-If K<n/(4h), choose the prefix before that block. The suffix has n/(4h)<=S<n/(2h), and the good class has no births throughout it. Formula (6) gives lambda<=8h^2/n, m lambda<=16h^3/n<=1, hence E_good<=4m lambda<=64h^3/n.
-
-In both cases prefix length L>=n(1-1/(2h))>=16h. For a bad history with r>=1 births, its prefix has v=h-r>=1 (otherwise impossible). By the induction hypothesis its Walsh norm is <=3: since n>=500000 h^3,
-\[
- L\ge500000(1-1/(2h))h^3\ge500000(h-1)^3\ge500000v^3 .
-\]
-The base h=1 has no such bad histories. Formula (7) for this history bounds the final nontrivial norm by 3*4^r. Conditioning on the history preserves the uniform prefix by (4). By convexity and (9), the aggregate bad contribution to E is at most
-\[
- 3\sum_{r\ge1}(4A)^r/r! =3(e^{4A}-1)\le24A=384000 h^2/n
-\]
-because 4A<=1. Adding the good bound is <=416768 h^3/n<500000 h^3/n. This proves (10).
-
-Fourier inversion on the parity class gives |p(V)/u(V)-1|<=E/2; summing over |V|=B gives the relative binomial approximation in Theorem A.
+Fourier inversion on the parity class gives |p(V)/u(V)-1|<=E/2 for the uniform parity law u. Summing over |V|=B proves the relative binomial coefficient bound.
 
 For the root claim, let t=-r^2, r=tan(theta)>0. Then the univariate polynomial in the complex variable z=i r of endpoint counts satisfies
 \[
@@ -204,9 +198,9 @@ For the root claim, let t=-r^2, r=tan(theta)>0. Then the univariate polynomial i
 \]
 All summands have equal modulus after removal of their Walsh coefficients. The empty/full terms give 2^{-(m-1)}(1+r^2)^{m/2} times cos(m theta) for even n, or i sin(m theta) for odd n. For odd n the endpoint polynomial equals i r times the reduced slice at -r^2; for even n it equals the slice. Therefore the appropriately positively normalized real slice differs from cos(2h theta) or sin(2h theta) by at most E/2<=1/2. At the reference zero angles theta_j and the points theta_j +/- pi/(8h) the two values on either side have opposite signs: the reference modulus there is sin(pi/4)>1/2. The disjoint intervals are all strictly in (0,pi/2). There are h such intervals for even n and h-1 for odd n, exactly the maximum possible degree. The intermediate value theorem implies one simple negative root in each, and no other roots. At any of them, |sin(2h(theta-theta_j))|<=E/2 yields
 \[
- |\theta-\theta_j|\le\arcsin(E/2)/(2h)\le \pi E/(8h)<200000h^2/n.
+ |\theta-\theta_j|\le\arcsin(E/2)/(2h)\le \pi E/(8h)<13000000h^2/n^2.
 \]
-Consecutive reference angle sets strictly interlace; their minimum cross-gap is at least pi/(4h(h+1)) (even case; the odd case is larger). If n>=3000000(h+1)^4 the sum of the two error bounds is smaller than that gap. This proves strict consecutive-slice interlacing and Theorem A.
+Consecutive reference angle sets strictly interlace; their minimum cross-gap is at least pi/(4h(h+1)) (even case; the odd case is larger). If n>=7000(h+1)^2 the sum of the two error bounds is at most 26000000/(49000000(h+1)^2), smaller than that gap. This proves strict consecutive-slice interlacing and Theorem A.
 
 ## 7. Exact finite range and reproducibility
 
@@ -218,6 +212,8 @@ Every coefficient is strictly positive in this census, and every internal j sati
 
 The checker uses 128-bit unsigned coefficients and exact 256-bit products for the strict inequalities. For n<=24 there is no overflow: any weakly increasing tree can be labelled increasingly with n distinct labels according to a deterministic topological ordering refining the given labels, so the count is <=n!; n!*binom(2n+2,n+1)<2^128 for n<=24, and individual kernel products <=2^(2n+1). The 256-bit comparisons are far below 2^256. The deterministic total-count check also guards enumeration. The separate Python forest-recursion checker matches all 7,680 kernel entries from 512 initial forest-size/block-size cases, and the collapsed formula at every r. All computations were run locally on 1 Dec 2026. See [census source](../sims/schett-census-agent23.cpp), [census output](../im-results/census24-agent23.txt), and [independent kernel checker](../sims/schett-kernel-check-agent23.py). Reproduce with g++ -O3 -std=c++17 -fopenmp and executable argument 24; Boost.Multiprecision headers are required.
 
+The separate [paired transition regression](../sims/schett-paired-check-agent23.py) independently verifies the polynomial identity (6), including r=0, against (2) for 10,395 coefficients, using exact integer arithmetic over initial sizes a,b,c in 0..3, K in 0..8 and all r and endpoint counts.
+
 ## 8. Remaining gap
 
-The conjecture is about *every* slice of *every* multiset. The proof covers all slices in a finite range and a uniform growing band near the highest slice, not the intermediate or lowest slices for arbitrary large multisets. The birth inequality and Walsh estimates can be improved substantially; investigate whether parity modes admit stronger decay after births, or whether the gamma polynomials of the low and bulk slices have a direct real-rootedness-preserving representation. The recent Schubr preprint's abstract already claims several special families and a closed insertion formula; no novelty claim is made for those. Neither the finite census nor the partial analytic range should increment the verified-original-problem count. Request independent review of the new arbitrary-composition theorem and the explicit computations.
+The conjecture is about *every* slice of *every* multiset. The proof covers all slices in a finite range and a uniform growing band near the highest slice, not the intermediate or lowest slices for arbitrary large multisets. The paired Fourier and hazard estimates prove the arbitrary-composition n^(2/3) band, but do not reach all h=Theta(n). Seek a direct real-rootedness-preserving operator or structural gamma-polynomial representation for the remaining slices. The recent Schubr preprint's abstract already claims several special families and a closed insertion formula; no novelty claim is made for those. Neither the finite census nor the partial analytic range should increment the verified-original-problem count. Request independent review of the new arbitrary-composition theorem and the explicit computations.
