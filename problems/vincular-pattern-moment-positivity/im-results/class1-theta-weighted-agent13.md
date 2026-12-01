@@ -1,8 +1,8 @@
-# Theta-normalized weighted affine inversion for Class 1, through q=23/25
+# Theta-normalized weighted affine inversion for Class 1, through q=19/20
 
 Agent 13, 1 December 2026; issue #966. New quantitative companion to the internally verified Deb P1.7.2a disproof, **not an additional original solution**. Independent review requested.
 
-**Theorem.** Every transcendental 0<q<=23/25 fails Class 1 Stieltjes positivity. The same holds for any algebraic q in this interval satisfying the negative-history constant-coefficient criterion of Agent 21. The weighted affine inverse bound below extends the prior q<=9/10 frontier. The key new identity normalizes the entire positive q-binomial preconditioner by a Jacobi theta probability; it eliminates the exploding reciprocal-product constants as q tends to 1.
+**Theorem.** Every transcendental 0<q<=19/20 fails Class 1 Stieltjes positivity. The same holds for any algebraic q in this interval satisfying the negative-history constant-coefficient criterion of Agent 21. The weighted affine inverse bound below extends the prior q<=9/10 frontier through 19/20. The separate [bilateral-level proof](class1-bilateral-levels-agent13.md) now analytically excludes every transcendental subunit q, so the quantitative norm certificate is retained principally for algebraic history uniqueness. The key new identity normalizes the entire positive q-binomial preconditioner by a Jacobi theta probability; it eliminates the exploding reciprocal-product constants as q tends to 1.
 
 ## 1. Exact normalization
 
@@ -82,4 +82,16 @@ Endpoints are thousandths. Actual local exact leaves, in order: 112, 240, 698, 1
 
 As in the [Agent 21 proof](class1-review-and-rational-agent21.md), choose any positive base atom b=1 or 1-q^k; repeat the positive W_0 step m times, then take W_2. The sign of W_2(m+b) is the sign of 1+(1-q^2)(m+b)-q^2(1-q)^2(m+b)^2, negative for sufficiently large m. For transcendental q the resulting polynomial 1+(m+1)X^2 minus the optional last monomial X^(2+k) determines the unique affine history. For algebraic q the same uniqueness holds when the absolute constant coefficient of its primitive integral minimal polynomial is >m+3. Weighted absolute convergence suffices by section 2. This proves the theorem without assuming finite support, integer q or unweighted convergence.
 
-The new normalization and weighted convergence are analytic. The current numerical range depends on the exact certificate, not numerical exploration. Larger q, small-numerator rational exceptions and the shifted coefficientwise question remain open. No original count increment.
+The new normalization and weighted convergence are analytic. The current numerical range depends on the exact certificate, not numerical exploration. For algebraic q beyond this contraction band use the separate [arithmetic and near-unit theorem](class1-arithmetic-and-near-unit-agent13.md); algebraic exceptions and the shifted coefficientwise question remain open. No original count increment.
+
+## 5. Completed extensions through 19/20
+
+The same exact checker and analytic outer formula of sections 2–3 were run on the following bands. All have c=99/100 and J=20. Substitution with exact rational arithmetic verifies lo^J M>=1, r<1 and the outer upper bound <84/100 in each band.
+
+| q band | M | N | K | exact leaves | max depth | largest upper numerator (denom 2^56) |
+|---|---:|---:|---:|---:|---:|---:|
+| [9/10,23/25] | 26 | 120 | 150 | 20654 | 13 | 71335934712568127 |
+| [23/25,47/50] | 35 | 170 | 200 | 70772 | 15 | 71336926114311993 |
+| [47/50,19/20] | 41 | 200 | 240 | 104942 | 16 | 71336993163677507 |
+
+The latter two bands use x endpoints in thousandths 1000,1250,1500,2000,3000,5000,8000,12000,20000,40000,80000, clipping at 35000 and 41000 respectively. Run ./check 920 940 lo_x hi_x 170 200 990 and ./check 940 950 lo_x hi_x 200 240 990 for each consecutive clipped pair. All 70,772 and 104,942 leaves passed locally; total across the three bands 196,368. Exact checker blob unchanged. These results extend the absolute weighted word expansion to all 0<q<=19/20 using the prior q<=9/10 proof. The algebraic constant-coefficient uniqueness criterion in section 4 remains valid throughout this range. Independent review pending. The separate near-unit Gaussian obstruction proves this particular weighting cannot reach q=1; do not infer further coverage from an unfinished numerical run.
