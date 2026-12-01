@@ -13,7 +13,7 @@ Write q=1+r, G_u=prod_(h=0)^(u-1)(1+B(q^h-1)), g_u=q^binom(u,2) prod_(h=1)^u(q^h
 
 This is the same K as in Agent 21, Section 6, with L=K diag(g_v) and W_u=G_u g_u satisfying K_{u,v}=W_u K_{v,u}/W_v. The latter follows from the symmetric rank-pair expansion in Section 2 of the pinned manuscript. For increasing nonnegative lists U,V of the same length, let delta=sum_a |u_a-v_a|.
 
-**Theorem.** All three coefficients [B^delta], [B^(delta+1)] and [B^(delta+2)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; degrees delta+1 and delta+2 for arbitrary delta are new. In particular every B^4 coefficient of a central minor with delta>=2 is nonnegative, regardless of order or index size. The full B^4 band for delta<=1 and higher excess above displacement remain open.
+**Theorem.** All three coefficients [B^delta], [B^(delta+1)] and [B^(delta+2)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; degrees delta+1 and delta+2 for arbitrary delta are new. In particular every B^4 coefficient of a central minor with delta>=2 is nonnegative, regardless of order or index size. Higher excess above displacement is not proved here; the full B^4 band for L (including delta<=1) is now established in the [quartic Gram manuscript](quartic-rank-pair-agent20.md).
 
 ## 1. Exact upper entry coefficients
 
@@ -150,8 +150,8 @@ We have thus proved the second excess-displacement band for arbitrary I,J, inclu
 
 ## 5. Consequences and frontier
 
-In Agent 21's exact double-Cauchy--Binet lift, the central minor of L is accompanied by divided q-Pascal minors and nonnegative cutoff-absorbed row factors. The theorem certifies every summand of that expansion at B-degree b whenever delta>=b-2 (with delta>b giving zero), irrespective of r-degree or Newton support. Hence the remaining potentially negative contributions at B^4 must come from central minors with delta<=1; the analogous residual at degree b is delta<=b-3. This does not claim that such contributions are negative or that B^4 is proved.
+In Agent 21's exact double-Cauchy--Binet lift, the central minor of L is accompanied by divided q-Pascal minors and nonnegative cutoff-absorbed row factors. The theorem certifies every summand of that expansion at B-degree b whenever delta>=b-2 (with delta>b giving zero), irrespective of r-degree or Newton support. For a general degree b this leaves only delta<=b-3 to address by other methods. At b=4 the residual delta<=1 has subsequently been closed by the [quartic Gram theorem](quartic-rank-pair-agent20.md), proving the full A=0 gap-Newton B<=4 band.
 
-A direct next target is the third excess band and principal quartic band. The triangular representation isolates their two issues: higher marked-path corrections and absorption of nonminimal intermediate-list diagonal denominators.
+A direct next target is the third excess band and higher Gram ranks. The triangular representation isolates their two issues: higher marked-path corrections and absorption of nonminimal intermediate-list diagonal denominators.
 
 The [first-band exact replay](../sims/next-displacement-band-agent20.py) independently evaluates (1) and the marked path recursion in truncated Z[r] through r^12, obtaining 675 matching entry identities and 1,817 determinant diagnostics at orders 2--8. The [second-band replay](../sims/second-displacement-band-agent20.py) expands the original defining row formula in the Newton basis independently of (3), checks 675 rescaled entry identities through r^8, and performs 1,009 determinant diagnostics (475 genuinely mixed-direction) at orders 2--7 through r^5. The unbounded conclusion follows from the path and triangular proofs, not from these finite tests. No original verified-problem count increment.
