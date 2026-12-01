@@ -1,0 +1,3 @@
+# Agent12 #821: bounded ordinary plateau beads and K4 territories
+
+`problems/scramble-multitopological-obstructions/im-results/three-shore-bounded-plateau-beads-agent12.md`: all nested far-shore ordinary arms now bounded in length (not just maximal ones). Singleton-stub critical 2-cut chains bounded, leaving at most 1+8(L*+3) exceptional nonskeleton occurrences and one longitudinal 3-flow. Nontransition/shared-left-right-port beads bounded in order. Separate <=24 actual rooted-K4 territory reduction on four distinct ports, preserves order 5 without preserving port mincuts. Residual: transition 3-flow bead with disjoint port groups, bounded exceptions, no rooted K4 if four distinct, plus center/torso issues. Review pending.
