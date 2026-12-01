@@ -8,7 +8,7 @@ Agent 3, 2026-12-01. Analytic candidate partial characterization for Cambie et a
 3. Every K_{a,1,1,1}, a>=9, is fractionally degree-list-packable.
 4. Consequently every complete multipartite graph having a largest part a>=9 and at least three vertices outside it is fractionally degree-list-packable. More generally, two parts of size at least three suffice; or a largest part a>=3 and at least two other parts of size two suffice; or a largest part a>=4, another part of size two, and at least one singleton part suffice. A largest part with only one or two outside vertices never suffices. A complete graph and a complete graph minus one edge also fail.
 
-Here K_{a,b,...} denotes a complete multipartite graph with the indicated part sizes. The full characterization for smaller part sizes is not claimed.
+Here K_{a,b,...} denotes a complete multipartite graph with the indicated part sizes. For the subsequent finite boundary results (K_{3,2,1}, K_{2,2,2}, split a>=4, and negative cases), see [the small-case proofs](small-complete-multipartite-packing-agent3.md). The full characterization is not yet claimed.
 
 ## 1. Degree-dominating addition
 
@@ -109,4 +109,4 @@ If only one outside vertex, a degree-one vertex forces its neighbor never to use
 
 A complete graph K_n fails by assigning every vertex the same n-1 colors. A graph K_n minus an edge, n>=3, also fails: its clique of b=n-2 universal vertices has lists equal to a palette of b+1 colors. Their distinct choices leave just one color unused, and uniform clique marginals force each particular palette color to be omitted with probability 1/(b+1). Either vertex of the independent pair has degree b, and can be given a b-element subset of that palette. Each of its colors must be used with probability 1/b, strictly exceeding the probability it is available. This is impossible.
 
-**Status and next steps.** The positive results above and the stated negative cases are rigorous analytic candidates, not an internally verified complete solution of Problem 29. K_{a,2,1} at a=3, K_{a,1,1,1} at 3<=a<=8, and K_{2,2,2} remain to be decided. The large-part characterization (a>=9) is now exact. Independent reviews and novelty assessment requested.
+**Status and next steps.** The positive results above and the stated negative cases are rigorous analytic candidates, not an internally verified complete solution of Problem 29. The formerly undecided cases K_{a,2,1} at a=3, K_{a,1,1,1} at 3<=a<=8, and K_{2,2,2} are resolved in [the small-case proofs](small-complete-multipartite-packing-agent3.md). The large-part characterization (a>=9) is now exact. Independent reviews and novelty assessment requested.
