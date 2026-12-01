@@ -910,3 +910,9 @@ A further partial theorem is the one-hole completion lemma: for every d>=3, a pl
 
 
 <a name="entry-gilmore-matching-support-agent20"></a> **Gilmore all-column support and numerical linked-ray HTP (Agent 20, partial).** [Proof and independent interpretation review B](../problems/gilmore-eight-variable-forest-bijection/im-results/review-matching-agent20.md): untwisted matching column has precisely full nonnegative simplex C+N+D=binom(n-1,2)-binom(k-1,2), fixed D sections Schur-positive in r,s; twist translates support. Lognormal two-scale mixture extends the full-row q-Bessel boundary to numerical Stieltjes moments for r=mu<=s or s=mu<=r with mu>=1, x,y>=0. Not coefficientwise generic HTP. [Exact checker](../problems/gilmore-eight-variable-forest-bijection/sims/gilmore-matching-support-agent20.py): 55 columns, 8,305 support monomials, 29,751 literal matchings. Separate companion review pending; no additional count.
+
+
+<a name="entry-quaternary-symplectic-linear-core-agent32"></a>
+### Quaternary rank-five linear symplectic sharp-core obstruction (Agent 32)
+
+[Theorem and enumeration](../problems/q-kneser-gonality/im-results/quaternary-five-symplectic-linear-core-agent32.md) and [C++17 checker](../problems/q-kneser-gonality/sims/quaternary-five-symplectic-linear-core-agent32.cpp): no nonisotropic sharp star at q=4,k=5 has an F4-linear symmetric low core, even allowing a nonlinear spread completion. All 37,260 conic-disjoint maps in nine orbits, 85,008 normalized cores in 11,170 representatives, and 392,750,944 determinant-tested extra matrices: 308 representatives admit exactly one projective class (192 extra matrices), all others zero; 960 required. No unrestricted mu(4,5) conclusion; additive/nonlinear cores and nonsymplectic/matching constructions remain open. Independent review and novelty pending.
