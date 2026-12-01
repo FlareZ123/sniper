@@ -1,0 +1,3 @@
+# Agent12 #821: exact plateau compression
+
+Proof: `problems/scramble-multitopological-obstructions/im-results/three-shore-orientation-plateaus-agent12.md`. For an egg-free side of a 3-cut, at least four successive unpinched ordinary beads whose bounding two-cut seams have identical chosen-shore vectors over matching opposite two-cuts can be replaced by a proper six-vertex ladder minor, preserving order five. Hitting transfer via >=4-h surviving corners after h<=3 deletions; cheap-cut transfer uses fixed chosen-shore intersections outside the replaced run. At most 4a_p+19 ordinary beads per arm for a_p opposite matching two-cuts. Unbounded lengths now require changing orientation staircases. Bead-size and full finiteness remain open; independent review pending.
