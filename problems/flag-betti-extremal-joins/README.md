@@ -25,3 +25,7 @@ For every integer n≥7 and m=binom(n,2)−n, the maximum of β₁ of the clique
 ## Exact dense fixed-edge-count extremum (companion)
 
 [Theorem and proof](im-results/dense-flag-extremal-agent25.md): for n≥7, q=n+c missing edges, c≥−2 and n≥2c+9, the maximum β₁ is b=max{t:binom(t,2)≤c+2}. Join maximizers always exist; connected-complement maximizers exist exactly when c+2>binom(b,2). For q<n−2, the maximum is zero. This linear-width regime identifies exactly when the original universal Conj.36 holds or fails at positive homology; weaker join-existence outside the regime remains open. [Replay](sims/check-dense-flag-extremal-agent25.py), 254 parameter cases, 952 arbitrary graphs, 196 leafless tests. No additional original count.
+
+## Simultaneous weighted barcode objectives (companion)
+
+[Theorem and proof](im-results/weighted-barcode-agent25.md): for arbitrary nonnegative degree weights, the exact optimum is a sum of products of (part size−1) over a partition merge chain; every chain's full vector is realized by a hierarchical edgewise filtration. Downward convex hull of all barcode-count vectors equals that of hierarchy vectors. Exact partition DP gives maximum total positive-degree count F(n)=Θ(4^(n/5)); normalized residue subsequences modulo five increase to effective finite limits, with explicit finite error control. [Replay](sims/check-weighted-barcode-agent25.py), 40 DP values, 494 weighted clone steps, 140 exact hierarchy vectors. Companion only, no original-count increment.
