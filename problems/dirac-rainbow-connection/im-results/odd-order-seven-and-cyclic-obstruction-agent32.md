@@ -98,3 +98,5 @@ Executed locally in ranges 2; 3..39; 40..56; 57..62; 63; 64 (the combined 57..64
 ## 6. Next proof obligation
 
 Aim at +2 for all cyclic orders, or +5/2 for all odd-order abelian groups (parity rounds +2 to the same odd-degree threshold). The exact rank convex-envelope estimate at e=5 is >1 even for very long target orders, so simply taking L larger cannot settle the next step. Need stronger restricted deficit on B itself, or a structural analysis of the few low-count periodic fibers and simultaneous coloring. The h=5 obstruction proves that a universally smaller constant than +2 in half-integer increments is impossible. The original source full text and external priority remain separate unresolved obligations.
+
+**Subsequent strengthening (same author):** [odd-order +2 (equivalent +5/2)](odd-order-five-agent32.md) now supersedes the +7/2 upper bound, using the 2026 strengthened popular-sumset theorem and subspace-union bound. The lower family and census remain unchanged; even cyclic +2 remains open.
