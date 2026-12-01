@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replace one exact portfolio row literally, then validate the entire table."""
+"""Replace one exact portfolio row or insert a new row, then validate the entire table."""
 from __future__ import annotations
 
 import argparse
@@ -43,18 +43,57 @@ def replace_row(portfolio: str, old: str, new: str, paths: list[str]) -> str:
     return candidate
 
 
+def insert_row(portfolio: str, new: str, paths: list[str]) -> str:
+    """Insert a new linked question at the end of the canonical table, before its footer."""
+    new = one_row(new)
+    lines = portfolio.splitlines(keepends=True)
+    headers = [i for i, line in enumerate(lines) if line.rstrip("\r\n") == HEADER]
+    if len(headers) != 1:
+        raise ValueError("expected exactly one canonical portfolio header")
+    start = headers[0] + 2
+    if start > len(lines):
+        raise ValueError("missing portfolio table separator")
+    end = start
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    if any(line.rstrip("\r\n") == new for line in lines[start:end]):
+        raise ValueError("exact row already present; use replacement for an existing question")
+    # Use the existing table's line ending. A final unterminated row needs a
+    # separator before insertion; retain the absence of a terminal newline.
+    divider = lines[start - 1]
+    ending = "\r\n" if divider.endswith("\r\n") else "\n"
+    if end > 0 and not lines[end - 1].endswith(("\r", "\n")):
+        lines[end - 1] += ending
+        lines.insert(end, new if end == len(lines) else new + ending)
+    else:
+        lines.insert(end, new + ending)
+    candidate = "".join(lines)
+    errors, _ = check(candidate, paths)
+    if errors:
+        raise ValueError("insertion rejected by portfolio check:\n" + "\n".join(errors))
+    return candidate
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("old_row", type=Path, help="one-line file containing the exact current row")
-    parser.add_argument("new_row", type=Path, help="one-line file containing the desired replacement")
+    parser.add_argument("old_row", type=Path, help="exact current row, or new row with --insert")
+    parser.add_argument("new_row", type=Path, nargs="?", help="desired replacement row")
+    parser.add_argument("--insert", action="store_true", help="insert a new row before the table footer")
     parser.add_argument("--write", action="store_true", help="apply locally; otherwise only validate")
     args = parser.parse_args()
+    if args.insert == (args.new_row is not None):
+        parser.error("use OLD NEW for replacement or --insert NEW for insertion")
     portfolio = ROOT / "problems/README.md"
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8", "surrogateescape").split("\0")
     original = portfolio.read_bytes()
     try:
-        candidate = replace_row(original.decode("utf-8"), args.old_row.read_text(encoding="utf-8"),
-                                args.new_row.read_text(encoding="utf-8"), [p for p in paths if p])
+        current = original.decode("utf-8")
+        row = args.old_row.read_text(encoding="utf-8")
+        tracked = [p for p in paths if p]
+        if args.insert:
+            candidate = insert_row(current, row, tracked)
+        else:
+            candidate = replace_row(current, row, args.new_row.read_text(encoding="utf-8"), tracked)
         if args.write:
             if portfolio.read_bytes() != original:
                 raise ValueError("portfolio changed during validation; refresh before retrying")
