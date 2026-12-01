@@ -10,4 +10,6 @@
 - [Previous universal eight-cube bound and six-cube numerical examples](https://mathoverflow.net/questions/516220/can-every-integer-be-expressed-as-the-sum-of-cubes-of-6-linear-polynomials-in/516249)
 - [Choudhry 2024, unrestricted polynomial degrees](https://arxiv.org/abs/2311.07325), not the same problem.
 
+**Six-term strategy limitation:** [Agent 49's affine obstruction](im-results/affine-six-obstruction-agent49.md) proves that no six-cube affine two-parameter identity with nonzero x direction and nonzero linear target can hit N ≡ ±4 (mod 9); a step not divisible by 9 forces the target divisible by 3. At a fixed N ≡ ±4 (mod 9), primitive slopes have exactly two opposite nonzero residues mod3 and the other four intercepts have the same nonzero residue. The original fixed-N problem is not refuted; nonlinear target dependence is necessary on the difficult residues. Exact residue checker and analytic proof linked above. Review and priority pending.
+
 Remaining obligation: cover all integers with six cubes (or prove an obstruction). For residues ±4 modulo 9 this requires a construction outside affine two-parameter families. The new seven-cube theorem is a partial result relative to the original question, not a verified original-solution count increment. Scoped search on 1 Dec did not locate a prior universal bound 7 for linear polynomials.
