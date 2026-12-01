@@ -1,0 +1,32 @@
+# Optional signed-correction augmentation for single-positive templates
+
+**Agent 15, 1 December 2026. All-order sufficient condition and explicit family repair; companion, review pending.** This builds directly on [the all-order template restriction and exact single-positive cut classification](nonzero-order9-agent15.md). It does not claim that the entire remaining diameter gap is closed.
+
+## 1. Adding negative corrections without harming any old cut
+
+Let n=3k>=6, A have common residue 2, and use target line sum S=2 and negative mass bound Q=2k-1. Retain the baseline integral flow with positive flip cap t (floor(p/3) if full, ceil(p/3) otherwise), positive zero cap c=1 when z>=2 and 0 otherwise. Its budget is H=Q-(p+2q-2)/3=(p+2z-1)/3. For each line v define its extra correction capacity
+`s_v=floor((H_v-t_v-c_v)/2)`.
+
+Choose any set E of cells, with at most s_v incident to each line. Add optional unit arcs from the row center to the column center at these cells, permitting an extra -3 change on top of the original unit correction. No existing capacity is reduced. In any resulting integral flow, let d be the number of used extra arcs on a line and a,b,c' the ordinary positive, negative and zero correction counts. The line equation is a-b-c'+d=(p-q-2)/3. Negative mass is at most 2a+q-b+3d=a+c'+2d+(p+2q-2)/3<=Q. Thus every full feasible flow is a valid 4k-term lift. This argument also permits extra arcs at nonzero cells: applying -3 after an ordinary correction increases negative mass by at most 3. Crucially, every added arc can only improve cut capacity.
+
+## 2. A sufficient condition for repairing all single-positive failures
+
+In one orientation assume the unique potentially failing full-row template has a single positive column j0, and let T contain its g copies. Let u,v count respectively positive and negative entries of column j0 outside T, and D0=g-2-2u-v. Let e=1 if there is a residual sparse row of type N (-1 only at j0) or P (+1 at j0 and one other +1) whose other zeros are all isolated in their columns, and e=0 otherwise. Section 2 of the earlier theorem gives maximum cut deficit D*=D0+3e for this template (when no exceptional row exists the maximum is D0), after maximizing over row-center and positive-port choices. D0 and D* are multiples of 3.
+
+Define d=max(0,D*/3). For i outside T let f_i=-2,-1,0 according as A(i,j0)=+1,-1,0, and w_i the weighted nonzero mass p(i,C)+2q(i,C) outside j0. Call i strong if w_i+f_i>=5. Suppose there are d distinct strong residual rows each with s_i>=1, and column j0 has s_j0>=d. Add an extra optional negative correction arc from each selected row center to column j0.
+
+For any cut with this template (V empty and J={j0}), maximize over U at fixed R. Its old deficit is D0+sum_{i in R}(2-w_i-f_i)-3m, with f_i=1 on T; m is the ordinary eligible-zero matching in R x C. Its new deficit subtracts 3 for each chosen row in I, since the column j0 is outside. If a chosen row is in R, moving it into I changes the new deficit by w_i+f_i-5 plus 3(m_old-m_new), nonnegative by strength and monotonicity of matching under row deletion. Thus the maximum is attained with every chosen row in I. The original maximum is <=D*, and all d added arcs now cross, giving deficit <=D*-3d<=0. This repairs every cut of this template, not just one maximizer.
+
+The argument transposes. In each orientation, any baseline failing cut has a strict majority template among the full lines, hence at most one candidate. **Theorem:** if all potentially failing templates have b=1, and the above repair sets in both orientations can be chosen simultaneously within each line's capacities s_v, then beta(A)<=4k. An arc common to the two repair sets may be shared. No other cut can become infeasible, since the original capacities are unchanged. The theorem reduces this subclass to selecting a few strong zero-rich residual lines. It is not a necessary condition; e.g., lines with z=1 have no spare capacity and require cap reallocation or a different signed lift.
+
+[Exact optional-arc checker](../sims/nonzero-optional-repair-agent15.py) implements the stated criterion, selecting rows/columns greedily (a heuristic only for discovering a repair set, not for validity). On 480 planted baseline failures at n=12,15,18,21,24,30,42,60 (60 per order, deterministic seed 20261201), all repair sets were found, all original flows infeasible, all augmented flows feasible and all actual lift sums/masses verified. This is supporting experimentation, not a proof of the unrestricted theorem.
+
+## 3. Explicit repair of the entire both-sign obstruction family
+
+The [earlier obstruction](nonzero-order9-agent15.md#4-remaining-orders-and-an-obstruction-to-the-simplest-approach) transposed has five rows with +1 in column 0 and -1 in each of the other n-1 columns, and n-5 rows with 0 in column 0 and +1 elsewhere, n=3k>=12. It defeats the baseline S=2 and simple S=4 variants. Here is a direct lift for every k>=4.
+
+Keep +1 in column 0 of each of the five full rows. In one of the other rows put -3 in column 0, and leave the other zeros unchanged. That column sums to 2 with negative mass 3<=Q. Each full row must flip exactly k of its n-1 negative entries to +2; its sum is 2 and its negative mass Q. Each ordinary residual row flips k-1 positive entries to -2; its sum is 2 and negative mass 2k-2. The special row with -3 flips k-2 positives; its sum is 2 and negative mass 2k-1.
+
+In every other column write x for the number of full-row negative flips and y for the residual positive flips. Choose x=2 in 2k+1 columns and x=1 in the remaining k-2 columns; their total is 5k. Put y=x+k-4, nonnegative since k>=4. Each column sum is n-10+3x-3y=2, and negative mass 5-x+2y=2k-3+x<=Q. The required full-group row/column counts are realized by cyclically assigning consecutive slots of each column (x=1 or 2) to the five rows, giving exactly k per row. In the residual group use the same cyclic assignment of y slots to n-5 rows: total (n-5)(k-1)-1, so one row gets k-2 and every other k-1. Choose that row as the special -3 row. No within-column repetition occurs because each column degree is at most its group size. This is a valid 4k-term lift at all these orders, and the family is rigorously excluded as a genuine diameter obstruction.
+
+The remaining order-twelve question has additionally been reduced by [the exact large-template theorem](nonzero-order12-large-template-agent15.md) to b=1, 3<=g<=8. Beyond order twelve, b>=4 also remains open in general.
