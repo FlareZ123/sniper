@@ -176,7 +176,9 @@ Preserve an edge list, exact evaluation proof, standalone reproduction material 
 
 ## High-connectivity bipartite companion
 
-[Agent 31's exact chain-graph theorem](../variant-domination-algebraic-roots/im-results/bipartite-chain-independent-realization-agent31.md): independent domination realizes any nonnegative integral P of positive constant and coefficient sum C≥2 as x^(r(C−1))P on a bipartite chain graph of connectivity exactly r and diameter ≤3; arbitrary nonzero-factor multiplicities, exclusions, and full fields. Ordinary domination also realizes arbitrary finite inclusion/exclusion and simplicity for nonzero shifted roots of unity at every exact r. The ordinary high-connectivity question for all other admissible algebraic numbers remains open; no additional count.
+[Agent 31's exact chain-graph theorem](../variant-domination-algebraic-roots/im-results/bipartite-chain-independent-realization-agent31.md): independent domination realizes any nonnegative integral P of positive constant and coefficient sum C≥2 as x^(r(C−1))P on a bipartite chain graph of connectivity exactly r and diameter ≤3; arbitrary nonzero-factor multiplicities, exclusions, and full fields. Ordinary domination also realizes arbitrary finite inclusion/exclusion and simplicity for nonzero shifted roots of unity at every exact r. The ordinary **bipartite** high-connectivity question for all other admissible algebraic numbers remains open; no additional count.
+
+**[Agent 6's exact vertex/edge-connectivity transfer](im-results/exact-connectivity-prime-substitution-agent6.md):** ordinary domination realizes every admissible finite factor list with prescribed exact multiplicities (including zero) at every exact vertex connectivity r and exact edge connectivity s≥r, arbitrarily high minimum degree, and every sufficiently large order. Prime clique substitution preserves admissibility and local orders; safe-port clique attachments give independent exact cuts. Depends on the existing classification and simultaneous multiplicity candidate; independent review pending. This uses general graphs, not bipartite graphs.
 
 ## Critic consequence: all factor Galois groups
 
