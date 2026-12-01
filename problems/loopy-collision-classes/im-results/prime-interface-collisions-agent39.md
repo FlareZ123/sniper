@@ -9,7 +9,7 @@
 3. For n=8k, k≥4, there are at least 2^k/(2k) such prime graphs of maximum degree at most 7, with canonical cyclic rather than path encoding.
 4. Prime graphs with a collision occur with probability at least (1−o(1)) binom(n,8) 2^(−28−5(n−8)) in the uniform labeled random graph G(n,1/2), and the same asymptotic lower bound holds for the fraction of unlabelled connected graphs. This is a lower bound tending to zero, **not** a resolution of the overall proportion question.
 
-The exact finite certificate is [prime-interface-certificate.py](../sims/prime-interface-certificate.py), locally executed with standard-library Python, blob `feae989d39d5332397bf32815dde1b3a2926aafe`. It enumerates restricted-growth strings (4140 partitions of an 8-element set), verifies equality of 1310 distinct terms of the three-cell signatures, verifies nonisomorphism, and exhaustively checks primeness and biconnectivity. The mathematical arguments below establish the infinite claims; no probabilistic or hash-only equality test is used in the certificate.
+The exact finite certificate is [prime-interface-certificate.py](../sims/prime-interface-certificate.py), locally executed with standard-library Python, blob `b24f475d848462c0f6fcdb55505431c4be744284`. It enumerates restricted-growth strings (4140 partitions of an 8-element set), verifies equality of 1310 distinct terms of the three-cell signatures, verifies nonisomorphism, and exhaustively checks primeness and biconnectivity. The mathematical arguments below establish the infinite claims; no probabilistic or hash-only equality test is used in the certificate.
 
 ## 1. Colored substitution lemma
 
