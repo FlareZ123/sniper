@@ -43,7 +43,11 @@ def select_sources(available, *, files=(), problem=None, all_files=False, listin
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def replay(lean, source, out, timeout, index):
@@ -66,8 +70,34 @@ def replay(lean, source, out, timeout, index):
         record["status"] = "timeout"
     except OSError as exc:
         record.update(status="error", error=str(exc))
+    if log.exists():
+        try:
+            record["log_sha256"] = digest(log)
+        except OSError as exc:
+            record.update(status="error", log_error=str(exc))
     record["seconds"] = round(time.monotonic() - start, 3)
     return record
+
+
+def checkpoint(out, manifest):
+    temp = out / "manifest.tmp"
+    temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    temp.replace(out / "manifest.json")
+
+
+def run_replays(lean, selected, out, timeout, manifest):
+    """Persist every selected source's state, including unfinished checks."""
+    manifest["schema"] = 2
+    manifest["results"] = [{"source": source, "status": "not-run"} for source in selected]
+    checkpoint(out, manifest)
+    for index, source in enumerate(selected, 1):
+        manifest["results"][index - 1].update(status="running", log=f"{index:03d}.log")
+        checkpoint(out, manifest)
+        record = replay(lean, source, out, timeout, index)
+        manifest["results"][index - 1] = record
+        checkpoint(out, manifest)
+        print(f"{record['status'].upper()} {source}: {record['seconds']}s ({record['log']})", flush=True)
+    return int(any(r["status"] != "pass" for r in manifest["results"]))
 
 
 def main():
@@ -104,20 +134,8 @@ def main():
     manifest = {"revision": git("rev-parse", "HEAD").decode().strip(),
                 "tracked_changes": git("status", "--porcelain", "--untracked-files=no").decode("utf-8", "replace"),
                 "lean_version": version, "timeout_seconds": args.timeout,
-                "selected": selected, "results": []}
-
-    def checkpoint():
-        temp = out / "manifest.tmp"
-        temp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        temp.replace(out / "manifest.json")
-
-    checkpoint()
-    for index, source in enumerate(selected, 1):
-        record = replay(args.lean, source, out, args.timeout, index)
-        manifest["results"].append(record)
-        checkpoint()
-        print(f"{record['status'].upper()} {source}: {record['seconds']}s ({record['log']})", flush=True)
-    return int(any(r["status"] != "pass" for r in manifest["results"]))
+                "selected": selected}
+    return run_replays(args.lean, selected, out, args.timeout, manifest)
 
 
 if __name__ == "__main__":
