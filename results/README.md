@@ -445,7 +445,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 ### Candidate finite enumeration and winding-residue theorem
 
-P3706 exact zero-flux count has one independent mathematical ACCEPT. A distinct analytic candidate proves the finite one-third identity on every even rectangle, including a weighted extension; not an exact-zero-sector formula. See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/zero-flux-square-ice-torus/README.md).
+P3706 exact zero-flux count has one independent mathematical ACCEPT. A distinct analytic candidate proves the finite one-third identity on every even rectangle, including a weighted extension; not an exact-zero-sector formula. See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/zero-flux-square-ice-torus/README.md). [Explicit constructive bijection](../problems/zero-flux-square-ice-torus/im-results/explicit-bijection-agent10.md) via two sign-reversing involutions, exhaustive 4x4 reverse-path regression (2,970 configurations); same candidate, no polynomial runtime bound.
 
 ### Candidate positive-power Waring stabilization theorems
 
