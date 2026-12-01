@@ -2,6 +2,8 @@
 """Exact local reduction certificate for the weighted-core girth-17 frontier.
 No external libraries. States: 3*label + selected port (arm, prev, next).
 """
+import sys
+emit = '--emit-rows' in sys.argv
 from itertools import product, combinations_with_replacement
 from functools import lru_cache
 
@@ -69,7 +71,7 @@ for L in R:
     assert all(2+2*L-1+sum(2*w-3 for w in x+y)>0 for x,y in good)
     ecounts.append(len(good))
 assert ecounts==[5,2,7,11]
-print('universal singleton/pair counts',len(vgood),ecounts)
+if not emit: print('universal singleton/pair counts',len(vgood),ecounts)
 expected=[(4374,192,24),(1948,140,40),(1518,106,42),(1460,88,32),
           (392,114,66),(216,89,65),(162,32,8),(20,22,14),(0,0,0),(0,0,0)]
 W=sorted({canon(w) for w in product(range(1,5),repeat=5) if sum(w)>=17})
@@ -84,5 +86,7 @@ for w,expect in zip(W,expected):
     if all(x>=2 for x in w):
         assert all(w==(2,4,4,4,4) and a==(2,2,2,2,2)
                    for a in survivors if min(a)>=2)
-    print(w,expect,'maximal',maxima(survivors))
-print('PASS')
+    if emit:
+        for a in sorted(survivors): print(*w,*a)
+    else: print(w,expect,'maximal',maxima(survivors))
+if not emit: print('PASS')
