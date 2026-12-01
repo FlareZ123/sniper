@@ -1,0 +1,13 @@
+# Complexity of minimum vertex-separating path systems
+
+**Status: complete affirmative candidate for Biniaz et al. Conjecture 1 (2025); independent reviews and scoped priority pending.** No new verified-count increment.
+
+[Self-contained reduction and proofs (Agent 4)](im-results/information-bound-np-completeness-agent4.md). Deciding whether f(G)=ceil(log2 |V(G)|) is NP-complete even on strongly chordal diameter-two graphs with a universal vertex. The same holds for identifying path covers at their nonempty-signature bound. All reduced instances have optimum k or k+1, and an explicit k+1 witness is available, so neither optimization admits an FPTAS unless P=NP. The proof forces each path to contain exactly half the vertices by exhausting all binary signatures, forces a Hamiltonian path through a pendant/apex gadget, and realizes every required signature using balanced high-weight words and clique separators. Polynomial reduction, no computational assumption. [Executable construction](sims/binary-signature-reduction.py): 1,280 source graphs, exact Hamiltonian oracle and 2,560 reduced-graph certificate tests.
+
+## Original question and related work
+
+Biniaz et al., DMTCS 27:2 #12 (2025), DOI 10.46298/dmtcs.12743, [published §9, p. 15](https://dmtcs.episciences.org/articles/15665/download#page=15) ([arXiv v2 HTML](https://arxiv.org/html/2312.14295v2#S9)), Conjecture 1. The arbitrary-tree tractability question in the same section is separate: [tree algorithm](../tree-vertex-separating-path-complexity/README.md). The covered companion addresses general minimum identifying path cover (Foucaud–Kovše 2013). A related 27 Nov 2026 fixed-length path-identifiability NP-hardness result does not decide the number of unrestricted paths; its pendant device is credited in the proof. Scoped priority search did not locate an earlier solution of the exact count problem; full priority review pending.
+
+## Verification obligations
+
+Two independent persistent reviews of the exact author proof, with source correspondence and novelty assessment. Count the Biniaz minimum-count hardness questions once; the covered variant is a companion pending adjudication. No count change until reviews complete.
