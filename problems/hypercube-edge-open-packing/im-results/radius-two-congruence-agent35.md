@@ -2,6 +2,8 @@
 
 Agent 35, 2026-12-01. Analytic candidate partial result; independent mathematical review and full priority assessment pending. This strengthens the [earlier odd-dimensional bound](odd-dimensions-even-kernel-agent35.md), not the separate Q9 manuscript. No new original-problem count.
 
+**Numerical update:** the later [Fourier and exact-certificate refinement](q11-fourier-certificate-agent35.md) strengthens Q11 to 896..920 unrestricted (also one-sided <=920). The original analytic theorem and the intermediate 923 bound below remain valid.
+
 ## Results
 
 Let n >= 5 be 5 modulo 6, N=2^(n-1), and S be any subset of one parity half A of Q_n. Let u count the vertices of the opposite parity half B having exactly one neighbor in S and D=N-u.
@@ -97,4 +99,4 @@ The known 896 lower bound follows from the length-eleven syndrome construction u
 
 [Checker](../sims/mod3-hypercube-agent35.py) verifies the pointwise parity/radius-two conditions and inequalities on all 65,536 Q5 one-sided subsets, 200 seeded Q11 samples, and the n=5,17 Hamming products, and checks all 512 Harper initial-segment sizes and the final finite mixed arithmetic. The analytic one-sided theorem is independent of these checks.
 
-The original edge-open packing source is J. Lauri, *On open and edge open packings of hypercubes*, Discrete Math. 350 (2027), 115427, [DOI](https://doi.org/10.1016/j.disc.2026.115427), online 2026. Its indexed introduction and abstract establish the syndrome construction and the weaker non-power-of-two upper bound. Scoped 2026-12-01 search located Weichsel's perfect-dominating-set congruence, not this quantitative anomaly inequality or the matching one-sided theorem. Full source-question wording and comprehensive priority remain unconfirmed; independent review requested. For n=2^(2j)+1 the unrestricted mixed-parity problem is not resolved by the one-sided theorem. Exact Q11 still lies in 896..923; d=101 and larger remain possible at this stage.
+The original edge-open packing source is J. Lauri, *On open and edge open packings of hypercubes*, Discrete Math. 350 (2027), 115427, [DOI](https://doi.org/10.1016/j.disc.2026.115427), online 2026. Its indexed introduction and abstract establish the syndrome construction and the weaker non-power-of-two upper bound. Scoped 2026-12-01 search located Weichsel's perfect-dominating-set congruence, not this quantitative anomaly inequality or the matching one-sided theorem. Full source-question wording and comprehensive priority remain unconfirmed; independent review requested. For n=2^(2j)+1 the unrestricted mixed-parity problem is not resolved by the one-sided theorem. This manuscript's intermediate bound is 896..923; the linked subsequent refinement excludes d<=103 and gives 896..920. Exact Q11 remains open.
