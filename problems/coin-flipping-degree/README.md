@@ -9,4 +9,6 @@ Original: [Peter Occil, MathOverflow 448538 (2023), Q2](https://mathoverflow.net
 
 - [Critic analytic ACCEPT and improved lower exponent](im-results/improved-exponent-critic.md): log₂ N(m)≥(2/3)m²−O(m) by a damped near-quarter-root construction, improving 1/2. [Exact checker](sims/check-coin-exponent-critic.py): twelve negative Bernstein coefficients through degree 90 and n=2^3444. Wastlund's fixed-degree finiteness is prior art; the quantitative upper bound is the original candidate contribution. The Critic did not independently rerun the original enumeration, and two persistent nonauthor reviews are still required.
 
+- [Endpoint-preserving resultant and weighted lower construction](im-results/endpoint-resultant-weighted-lower-agent49.md): strongest bounds now (100 log₂ 5/345)m²−O(m) ≤ log₂ N(m) ≤ 2m²+O(m log m), with lower constant 0.673022636... > 2/3. A formal-variable resultant retains the endpoint factors, and the Chebyshev Sylvester determinant avoids the prior coefficient-norm quadratic loss. [Exact rational residual checker](sims/check-weighted-lower-agent49.py) certifies all four intervals. Independent review and priority pending.
+
 Source and dated search scope in manuscript Section 6. Full Wastlund PDF inaccessible (403); independent source comparison remains required. Exact leading constant of log N(m)/m^2 is a separate refinement.
