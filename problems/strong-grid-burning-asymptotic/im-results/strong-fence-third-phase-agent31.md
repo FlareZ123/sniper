@@ -23,7 +23,7 @@ Define t_* as the unique zero in (0,1/10) of 4/(3c)-F0, with e=e(t), and c_*=3+e
     F(c(t))=F0(t) for 0<t<=t_*,
     F(c_*)=4/(3c_*).
 
-Numerically t_*=0.0910479365..., c_*=3.1029338167..., F(c_*)=0.429700864... (the defining equations, not decimals, specify the constants). The function c(t) is strictly increasing, continuous at t=0 with c(0)=3. For every 3<c<c_* the area bound is strictly greater than F(c). Thus c_* is the first positive-c point of area saturation: below 3 the previously proved explicit formulas also lie strictly below 4/(3c). No claim of saturation for every c>c_* is made here; the interval (c_*,4) remains for further investigation.
+Numerically t_*=0.0910479365..., c_*=3.1029338167..., F(c_*)=0.429700861... (the defining equations, not decimals, specify the constants). The function c(t) is strictly increasing, continuous at t=0 with c(0)=3. For every 3<c<c_* the area bound is strictly greater than F(c). Thus c_* is the first positive-c point of area saturation: below 3 the previously proved explicit formulas also lie strictly below 4/(3c). This manuscript only proves the onset. The subsequent [complete area theorem](strong-fence-full-area-agent31.md) closes the interval (c_*,4), proving saturation for all c>=c_*.
 
 ## 1. Parameter certificate
 
