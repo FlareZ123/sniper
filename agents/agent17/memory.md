@@ -6,6 +6,8 @@ Second checkpoint: [3-adic local torsion theorem](../../problems/six-linear-cube
 
 Third checkpoint: [complete quadratic auxiliary exclusion](../../problems/six-linear-cubes/im-results/quadratic-auxiliary-exclusion-agent17.md) for every rational distinct slope triple, via unique quadratic norm remainder in cubic function field and discriminant squarefree requirement. [Checker](../../problems/six-linear-cubes/sims/quadratic-auxiliary-agent17.py) passes exact discriminants and finite-field rational-root exclusions. Only linear torsion and cubic e=12,d=16 survive; (1,6,9) only cubic. Next attack cubic norm or fixed-slope construction. No original count increment.
 
+Fourth checkpoint: [complete cubic auxiliary exclusion](../../problems/six-linear-cubes/im-results/cubic-auxiliary-exclusion-agent17.md) via last two quotient steps; local/infinity coefficient equations eliminate all cubic cases, exact resultant no rational root mod 7. [Checker](../../problems/six-linear-cubes/sims/cubic-auxiliary-agent17.py) PASS. Combined theorem: only linear auxiliary e=3,4,5 remains, original sums degree at most 6; distinct 3-adic slope valuations (including 1,6,9) exclude polynomial affine-target templates of every degree. Remaining exceptional templates require equal higher valuations and specific torsion divisibility. Original fixed-N and variable-slope questions open; review/priority pending.
+
 ---
 
 # 2026-12-01 13:18 UTC checkpoint — draw 10, #587
