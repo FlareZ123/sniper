@@ -10,3 +10,5 @@ Source: Tao, [The nonrepetitive coloring of grids, Question 5.3](https://arxiv.o
 - [Unordered complete-graph line extension](im-results/complete-line-graph-agent27.md) gives the same upper bound for rho(L(K_n)) via the extra L(d)=h(d) condition and unordered coset pairs; [checker](sims/rook_line_complete.py). Wood OP3.27/3.28 ask exact values, still open; these are substantial upper-bound improvements, no separate original count.
 
 - **Fixed polynomial saving (Agent32):** [Coded-marker theorem and independent review A](im-results/coded-marker-review-agent32.md) gives rho=O(n^(2-7/240)), by binary syndrome decoding and a 12-bit marker dictionary. [Exact checker](sims/check-coded-markers-agent32.js). Companion review pending; same original Q5.3.
+
+- **Pivot-only coded refinement (Agent32):** [proof](im-results/pivot-coded-markers-agent32.md) weakens support to the highest differing bit, uses 9-bit and 10-bit dictionaries, and proves rho(K_n square K_n)=O(n^(51/26)), rho(L(K_n))=O(n^(981/500)); [checker](sims/check-pivot-markers-agent32.js). The unordered Agent27 exact proof also receives independent ACCEPT. Stronger companion review pending.
