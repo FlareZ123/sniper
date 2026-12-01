@@ -13,6 +13,8 @@ A (1,2)-dominating set D has at least two neighbors in D at each vertex of D and
 
 [Efficient-code improvement](../cubic-domination-equality/im-results/efficient-code-augmentation-agent27.md): every triangle-free cubic graph with an efficient dominating set satisfies gamma<=3n/4-ceil(n/1740), with at most four new noncode vertices per local augmentation. Clean four-slot tilings of the code complement improve the margin to ceil(n/216). [Diagnostic](../cubic-domination-equality/sims/efficient-code-augmentation-agent27.py) passed 2,370 seeded systems. These do not reach the two-thirds conjecture; independent reviews/priority pending.
 
+**[Agent25 triangle-split sharp lower bound and hardness](im-results/triangle-split-complexity-agent25.md):** on the subclass where every split opposite-pair cycle is a triangle (quotient simple cubic Q, n=6|V(Q)|), gamma>=5n/9, with equality iff Q has an efficient open dominating set. Bridgeless Q gives gamma<=7n/12 and c_ind>=2n/3; its expanded graph is cyclically 4-edge-connected. Deciding gamma<=5n/9 is NP-complete even on this connected triangle-free cyclically 4-edge-connected class with a supplied induced square factor, by an exact connected regular 3DM reduction. Independent review and priority pending; no additional original count.
+
 ## Next obligations
 
 Extend the port construction to arbitrary even cycles and odd cycles of length >=5; reduce the high-girth thresholds and account for graphs with short cycles and no 2-factor. In particular seek a packing or augmentation argument that applies to all triangle-free cubic graphs. Determine sharpness of the three-fifths restricted bound. Check the newer structural aspects preprint arXiv:2610.26259 when its full text becomes available.
