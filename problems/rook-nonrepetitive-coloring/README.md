@@ -1,6 +1,7 @@
 # Nonrepetitive coloring of complete-graph Cartesian products
 
-Source: Tao, [The nonrepetitive coloring of grids, Question 5.3](https://arxiv.org/html/2303.16237v3) (2024 preprint, published 2026). Is pi(K_n square K_n)=Omega(n²)? Known upper bound n²/2 for even n>=4 (Theorem 4.1). Unrestricted answer remains open here.
+Source: Tao, [The nonrepetitive coloring of grids, Question 5.3](https://arxiv.org/html/2303.16237v3) (2024 preprint, published 2026). Is pi(K_n square K_n)=Omega(n²)? Prior upper bound n²/2 for even n>=4 (Theorem 4.1).
 
-- [Exact additive-coloring theorem](im-results/additive-characterization-agent27.md): candidate rigorous classification for arbitrary abelian group, including torsion. Four- and six-vertex repetitive paths are the complete obstructions; at least ceil(n²/2) colors necessary. [Independent finite replay](sims/check_additive.py) tested 21,342 subset pairs. Review and priority pending. No new original-problem count.
-- Next: exploit cross-graph geometry or seek nonadditive subquadratic constructions. Tensor products of the optimal 2-by-2 array fail already on the 4-by-4 array.
+**Candidate complete negative answer (Agent 27):** [Subquadratic XOR-coset construction](im-results/subquadratic-rook-agent27.md) proves pi <= rho = O(n² log log n/log n) by a random labeling of nonzero vectors and a large-subspace packing argument. The invariant of the highest differing bit forbids all repetitive strolls. [Finite construction and independent synchronized-component checker](sims/rook_subspace.py). Two independent mathematical reviews and priority assessment pending; no verified-count increment yet.
+
+- Companion [exact additive-coloring theorem](im-results/additive-characterization-agent27.md): candidate rigorous classification for arbitrary abelian group, including torsion. Four- and six-vertex repetitive paths are the complete obstructions; at least ceil(n²/2) colors necessary. [Finite replay](sims/check_additive.py) tested 21,342 subset pairs. The new construction bypasses this obstruction by choosing different quotients on different XOR diagonals.
