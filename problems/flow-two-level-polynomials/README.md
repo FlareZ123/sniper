@@ -10,4 +10,6 @@ Each requested graph family is connected and vertex-transitive after its explici
 
 [Reproducible exact regression](sims/check-flow-depth-agent16.py): all labeled graphs through six vertices; 12,232 connected bridgeless first-discrepancy tests and 16,081 two-shore coefficient checks pass. The proof does not depend on these tests.
 
+[Critic review and new higher-codegree motif theorem](im-results/motif-codegree-expansion-critic.md): mathematical ACCEPT of the exact-depth proof; for each fixed h, large members have explicit motif expansion through h(lambda−1), including a triangle correction through 3lambda−3. [Exact checker](sims/check-flow-motifs-critic.py): 380 local spin/FK cases and 441 complete-graph coefficients. Companion review and priority pending; no additional count.
+
 **Remaining obligations:** two nonauthor mathematical reviews of the pinned manuscript, independent comprehensive priority assessment (underlying cographic girth and edge-connectivity facts are classical), and Director source-scope adjudication. No verified count change.
