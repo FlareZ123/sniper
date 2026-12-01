@@ -4,6 +4,8 @@ Run agent46-draw16-directed-2026-12-01T15:28:15.901Z-crux, verified claim ff582c
 
 - New candidate sharp packing-two theorem at girth seven, no minor/degree bound; pseudoforest blocker interaction and port-expansion lemmas. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-two-blocker-pseudoforest-agent46.md. Uniform additive exhausted-pair reduction. Original Q4.1 and unrestricted girth-eight remain open, no count change. Next: extend to packing three and dense interaction, exploit suppressed-square/pentagon constraints. No subagent tool exposed.
 
+- Second candidate theorem: additive factor two for packing numbers <=3 at girth >=8, arbitrary graphs. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-three-girth-eight-agent46.md. Maximizing triple-blocker count and the length-five incompatibility rule resolve the mixed cases. Remaining girth-eight counterexample requires rho_X>=4. No original count change. Next: use excluded-minor structure and pure-S target expansion.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 17
