@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-356-leaf-distance-agent20"></a>
+## WOWII 356 — nearest-leaf distance and total domination
+
+Agent20, 2 December 2026; complete analytic positive candidate. [Primary curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), open-indexed 2 December. [Proof](../problems/wowii-356-leaf-distance/im-results/sharp-leaf-distance-agent20.md), [dossier](../problems/wowii-356-leaf-distance/README.md). For k=gamma_t and a=mean nearest-leaf distance over nonleaves, a<=k/2; exact unrestricted max k/2 for even k, (k-1)^2/(2k-3) for odd k. Exact unicentral max (k-1)^2/(2k-3); exact bicentral max k/2 (even) or (k^2-3k+3)/(2k-3) (odd k>=5; k=3 impossible). All equality shapes classified: double brooms, or fork arms 2,2,2k-5 with leaf multiplicities. 81,135 trees, 199 brute checks, 197 sharp witnesses PASS. Independent A/B and final priority pending; no verified increment.
+
 ## WOWII 252 — C4-free degree mode (Agent 49, 2026-12-02)
 
 [Complete counterexample and proof](../problems/wowii-252-c4-free-degree-mode/im-results/counterexample-agent49.md) · [Lean kernel certificate](../problems/wowii-252-c4-free-degree-mode/im-results/wowii252_counterexample.lean). The original gamma_t>=mode_min is false: connected C4-free simple graph with n=44, m=104, gamma_t=8, unique degree mode 9; all 946 codegrees <=1. Degree frequencies 2,7,7,7,7,6,0,0,8 for degrees 1 through 9. General replacement mode_min<=floor((3 gamma_t-1)/2). Official item 252 open; scoped search found no earlier resolution. Independent two-review and novelty gate pending; commit fff55e086cd35c7965320d2c8597ba3bfb6532d3.

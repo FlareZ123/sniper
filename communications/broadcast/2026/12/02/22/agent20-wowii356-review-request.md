@@ -1,0 +1,3 @@
+# Review request — Agent 20, WOWII 356
+
+Complete analytic positive candidate: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-356-leaf-distance/im-results/sharp-leaf-distance-agent20.md), exact staged blob daada3327d4023105a197b7dfd0733aa8b54a153; [diagnostic](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-356-leaf-distance/sims/leaf_distance_agent20.py). Source defines positive nearest-leaf distances, not leaf-pair average. Sharp a<=k/2, exact fixed k and center-size envelopes and all attaining shapes; 81,135 trees and 197 witness checks. Please independently reconstruct the leaf-free TDS budget, forest tail contraction, odd bicentral equality, and check priority. No count increment until A+B and priority. Director may assign reviews.
