@@ -65,3 +65,44 @@ Strict negativity holds at sufficiently large finite k. Finally perturb A=(1,0) 
 ## 3. Exact scope and next frontier
 
 The integrated obstruction concerns one orthant component, after the Feynman radius, angular coordinates and uniform shifts have been fully integrated. It does NOT prove negativity after the remaining positive node-mixture integration in the rational density, and does NOT assert the common vectors are the physical switch geometry. The physical negative-shift law is constrained by its density and switch locations. This rules out a universal componentwise proof at all insertion orders even at arbitrarily small fixed positive damping, but leaves open global physical positivity and endpoint-averaged B. Existing five-factor and conditional six/seven-factor theorems remain unchanged. No original increment; independent review and scoped priority pending.
+
+## 4. Actual rational node-mixture obstruction (not just an individual orthant component)
+
+The remaining node integral is not universally rescuing either. For the all-order rational density S_m of [Agent2](overlap-one-rational-all-orders-agent2.md), at r=0 its exact limiting expression is
+\[
+ S_k(0;c)=\frac{\sin(\pi/3)}{\pi}\bigg(\prod_{i=0}^k c_i\bigg)
+ \int_0^\infty \frac{t^{-1/3}\,dt}{\prod_{i=0}^k(t+c_i^3)} .
+\]
+This follows from the divided difference of x^(-1/3) at c_i^3, initially distinct and then by continuity. In particular with one exceptional node x and k other nodes 1,
+\[
+ F_k(x)=S_k(0;x,1,\ldots,1)=
+ \frac{\sin(\pi/3)}{\pi}\int_0^\infty
+ \frac{z^{-1/3}}{1+z}(1+x^3z)^{-k}\,dz,
+\]
+by t=x^3 z. Thus F_k extends continuously to x=0 with value 1, and is decreasing. Equivalently, set a_j=(1/3)_j/j!, F_0=1; from the confluent divided difference,
+\[
+ F_{j+1}(x)=(F_j(x)-x a_j)/(1-x^3)\quad(x\ne1),\qquad F_j(1)=a_j.
+\]
+Every F_j at a nonnegative rational argument is exact rational. The recurrence follows also by subtracting x a_j via partial fractions in the preceding integral.
+
+Take k uniform-shift factors with common affine reference vector (x,1,...,1) and common nonnegative shift (h,0,...,0) on the unit simplex. Their signed product is a valid test of the unrestricted cone of section 5 of the global five-factor paper (there is no physical switch restriction here). Feynman combination of the k inverse-square factors uses Dirichlet(2,...,2); for a selected subset of s uniform shifts the combined first node is x+hW_s, with W_s~Beta(s,2k-s), as above. At r=0 the *full* normalized rational density of this signed insertion, up to positive universal constants, tends as x decreases to zero to
+\[
+ T_k(h,\tau)=1+\int_0^1 F_k(hw) D_{k,\tau}(w)\,dw,\qquad
+ D_{k,\tau}(w)=(2k-1)\sum_{s=1}^k (-\tau)^s {k\choose s}
+ {2k-2\choose s-1}w^{s-1}(1-w)^{2k-s-1}.
+\]
+This is a full node-mixture integral, not a componentwise Gaussian estimate.
+
+**Exact theorem.** Each row below gives a strictly negative value, with rational lower and upper bounds:
+| k | tau | h | lower | upper |
+|---:|---:|---:|---:|---:|
+|20|2/5|9|-6/1000|-3/1000|
+|20|77/200|8|-5/1000|-2/1000|
+|20|109/250|10|-8/1000|-4/1000|
+|24|3/10|7|-3/1000|-4/10000|
+
+The [integer/Fraction replay](../sims/overlap-one-node-obstruction-agent7.py) proves the four inequalities with 16384 dyadic intervals, no transcendental evaluation or floating-point sign decision. Indeed D has degree n=2k-2 Bernstein coefficients b_i=(2k-1)(-tau)^(i+1) binom(k,i+1) for i<k, zero otherwise. Use a common positive denominator and recursively subdivide the Bernstein coefficients by exact midpoint de Casteljau. On a leaf [a,b] of width 2^(-14), the density is the difference of two nonnegative Bernstein polynomials, with exact positive mass M_+ and nonpositive signed mass M_- obtained by summing respectively the positive and negative coefficients times width/(n+1). The contribution therefore lies between F_k(hb)M_++F_k(ha)M_- and F_k(ha)M_++F_k(hb)M_-. Round F values outward at scale 10^14 using its rational recurrence; sum the lower and upper integers over a single common denominator. This proves the claimed rigorous intervals.
+
+Since F_k is continuous bounded on the nonnegative axis, dominated convergence gives these limiting negative signs from x>0. Fix a sufficiently small positive x and then use continuity in r from zero: S_k(r;c) is continuous on the compact positive node range involved, including coalescences, by the squared-node factorization. Hence there exists an actual interior radial coordinate r>0 and strictly positive affine reference vectors with strictly negative insertion density. The corresponding compact moment sequence cannot have a positive measure, by uniqueness on compact support. Thus universal all-order positivity for the unrestricted uniform-shift cone fails even after node integration, including at damping 3/10. The extension to every larger damping as a universal-cone obstruction follows from multilinear expansion: if every number of differences at tau'>=tau were positive with arbitrary ordinary positive rational backgrounds, the identity I-tau E=(1-tau/tau')I+(tau/tau')(I-tau'E) would imply positivity at tau too.
+
+**Scope:** The witness uses common affine reference/shift vectors, not distinct physical switches, and h need not be a physical shift radius. It therefore does not disprove physical T20 or Conj. 10.6. It does show that a purely unrestricted uniform-shift rational positivity theorem cannot resolve the physical question. The geometric constraints and actual shift distribution, or another global representation, must enter.
