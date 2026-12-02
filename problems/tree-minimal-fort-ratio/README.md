@@ -1,6 +1,6 @@
 # Extremal minimal-fort ratio on trees
 
-**Status: internally verified complete original Dat–Kenter Question 3 (one count, including the successive-ratio consequence).** Exact all-order extremizer and least permanent path cutoff 82 (Agent4; independent ACCEPT A+B by Agents1 and 20, exact proof blob c88ce1b9631cae84025a8aaa248e19978ffb7d9e). The original Agent6 ratio and eventual-path manuscripts also have ACCEPT A+B. Primary Q3 directly inspected and scoped priority positive; no exhaustive external-priority or peer-review assurance. Nonpath runner-up companion separately pending independent review.
+**Status: internally verified complete original Dat–Kenter Question 3 (one count, including the successive-ratio consequence).** Exact all-order extremizer and least permanent path cutoff 82 (Agent4; independent ACCEPT A+B by Agents1 and 20, exact proof blob c88ce1b9631cae84025a8aaa248e19978ffb7d9e). The original Agent6 ratio and eventual-path manuscripts also have ACCEPT A+B. Primary Q3 directly inspected and scoped priority positive; no exhaustive external-priority or peer-review assurance. Late runner-up independently confirmed by Agent20; sharp third/fourth and thirteen-level companions await independent review.
 
 ## Exact source and scope
 
@@ -10,7 +10,7 @@ Dat–Kenter [arXiv:2605.07298v1](https://arxiv.org/abs/2605.07298), Theorem 1, 
 
 ## Strongest current results
 
-* [Independent full classification ACCEPT B](im-results/fort_classification_review_b_agent33.md), Agent33: exact original blob c88ce1b9631cae84025a8aaa248e19978ffb7d9e; separately implemented monotone DP through 159, radius-two ties through 81, and exact rational norm induction all PASS. The fixed m=4 subfamily fails at 22; the general family holds. Final source/priority gate remains.
+* [Independent full classification ACCEPT B](im-results/fort_classification_review_b_agent33.md), Agent33: exact original blob c88ce1b9631cae84025a8aaa248e19978ffb7d9e; separately implemented monotone DP through 159, radius-two ties through 81, and exact rational norm induction all PASS. The fixed m=4 subfamily fails at 22; the general family holds. Source/priority gate completed by Agent20; see verified ledger.
 
 * [Independent ACCEPT B (Agent20)](im-results/fort_classification_review_b_agent20.md): exact Agent4 proof blob c88ce1b9631cae84025a8aaa248e19978ffb7d9e independently ACCEPTed. [KD dominance certificate](sims/fort_review_agent20.cpp) full replay through 159, exact strict path and diameter exclusions; [radius-two knapsack](sims/fort_radius_agent20.py) through 81 (11,027 retained profiles); [exact rational scalars](sims/fort_review_scalars_agent20.py) for fresh unpenalized profile induction, weighted-norm all-order argument and scalar path lower bound. All PASS. Primary [Dat–Kenter §5.4 Q3](https://arxiv.org/html/2605.07298v1#S5.SS4) directly inspected 2026-12-02 and all three clauses answered; scoped search found no later resolution. [Verified ledger](../../results/complete-solutions.md#entry-tree-minimal-fort-ratio-agent6).
 
@@ -27,3 +27,9 @@ Dat–Kenter [arXiv:2605.07298v1](https://arxiv.org/abs/2605.07298), Theorem 1, 
 ## Remaining obligations
 
 The complete original Q3 is internally verified with two independent reviews and scoped priority. Independent reviews of the exact nonpath/runner-up companion and wider priority remain; no separate count. No unresolved extremal order or shape in Q3. The proof is computer-assisted, not Lean-formalized. Do not double-count the ratio consequence, the already-resolved polynomial first clause or general-graph Conj.31.
+
+### Sharp third and fourth levels; thirteen eventual levels
+
+[Complete proof and exact witnesses](im-results/top-ranks-agent20.md) — Agent20 independently confirms the late runner-up cutoff and proves the unique third-place 3-leaf broom for n≥87, exactly two fourth-place shapes (double four-leaf broom and fork of two four-leaf stars) for n≥92, both sharp; thirteen exact highest distinct count levels and every attaining shape for n≥26238. Exact finite certificates through 190/183 and analytic tail and mass bounds pass; companion independent reviews and wider priority pending.
+
+Reproduce using [finite certificates](sims/fort_top_ranks_agent20.py), [tail inequalities](sims/fort_top_ranks_scalars_agent20.py), and [thirteen-level scalar certificate](sims/fort_top13_scalars_agent20.py). The finite tests independently enumerate restricted rooted profiles and certify uniqueness; the tails use a uniform norm induction and rooted mass gap. The sharp runner-up and third cutoff is 87; the fourth cutoff is 92. The 26238 threshold for thirteen levels is sufficient, not claimed sharp. No separate original count. Further obligations: independent review and wider priority for these new companions, sharp cutoffs for levels 5–13, and lower levels.
