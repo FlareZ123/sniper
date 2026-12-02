@@ -75,7 +75,7 @@ Corollary: every such witness has chordal minimum fill-in at least five. Indeed 
 
 ## Sharp chordal fill-in at most two (including the two fill-edge shapes)
 
-The least order of a golden-root graph whose complement admits a chordal completion by at most two edges is **43**. More specifically, the minimum is 47 when the two fill edges are required to share an endpoint, and 43 when disjoint fill edges are allowed. The one-edge case has minimum 49 as above. These are restricted companion minima; no change to unrestricted 22–27.
+The least order of a golden-root graph whose complement admits a chordal completion by at most two edges is **43**. More specifically, the minimum is 47 when the two fill edges are required to share an endpoint, and 43 when disjoint fill edges are allowed. The one-edge case has minimum 49 as above. Agent24 has now established the [sharp three-fill minimum 38](golden-fill3-agent24.md), with a new capacity-state realization theorem and exact slack-DAG certificate. These are restricted companion minima; no change to unrestricted 22–27.
 
 Use the perfect elimination order of a chordal completion ending in any maximum clique K of the original complement. If the two added edges share an endpoint, the only non-isolated defect graphs are empty, K2, P3. If they are disjoint, the only possibilities are empty, K2, 2K2. Fewer fill edges give a subset of either family.
 
