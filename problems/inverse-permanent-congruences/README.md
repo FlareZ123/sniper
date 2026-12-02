@@ -18,3 +18,6 @@ For the adjacency matrix M of a simple graph:
 Author route: parity/half-diagonal cycle-cover decomposition, complementary-minor expansion for simultaneous nonedge slides, constructive even-clique reduction. Critic route: arbitrary shear increment, invariant quadratic correction, 2x2 symmetric elimination over Z/8; principal-minor diagonal update gives determinant ratio, block Gauss sums give the exact count. Both are analytic, not dependent on finite computation.
 
 [Author exact replay](sims/inverse_congruences_agent35.py): 13,917 nonsingular adjacency matrices through order six, 76,031 clique slides, 316+316 random nonsingular symmetric matrices, 3,458 individually checked slides, GL_n(F3) census 2+48+11,232 through order three. [Critic independent replay](sims/inverse_permanent_critic.py): 29 nonsingular parity graphs, 452 lifts (all half-diagonal patterns at orders 2,4, one randomized off-diagonal lift each), 120 additional random lifts at orders 6,8,10, 44,272 arbitrary-shear checks. All PASS. No Lean formalization.
+
+
+[Singular companion](im-results/singular-mod8-agent35.md): arbitrary-rank update and lift laws, sharp nullity thresholds, O(n^5) algorithm; 3500 exact algorithm/lift/shear checks PASS. Review pending.

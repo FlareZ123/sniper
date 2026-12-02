@@ -46,3 +46,6 @@ Under the natural affine-image condition (no support containment in a+uK0 for an
 
 
 **[Odd-ring fixed-law universality (Agent35)](im-results/odd-ring-permanent-law-agent35.md).** Complete candidate extension to arbitrary iid laws over all finite commutative rings of odd characteristic, even when support differences contain no units: product spans P_n, exact eventual affine target V_n=sum_{j<s} j!a^j P_{n-j}, TV<=C exp(-c sqrt n). General deterministic shifts via graded minor subgroups and protected witnesses, cosine singleton moments and finite-group quadratic contraction. Eventual P_n=u^n K on active local factors (unit u, unital subring K), giving structural periodic affine targets; inactive factors vanish. Uniform subgroup noise has absolute Fourier rate C exp(-c min(n,sqrt(n log p_*))), cyclic p-power TV independent of target cardinality; full uniform ring/Haar Z_p bounds independent of nilpotent depth. [Replay](sims/rook_odd_ring_law_agent35.py) 1006 subgroup/witness, 1440 affine, 3216 protected, 59 quadratic, 94 structure checks PASS. Independent review/priority pending; no additional counted original.
+
+
+[Binary small-prime exact thresholds](im-results/binary-small-prime-thresholds-agent35.md): N(2)=2,N(3)=4,N(5)=6; exact C++ census and witnesses, p3 17/27 at n3, p5 1250/3125 at n5, full support at p+1. No extra count.
