@@ -2,6 +2,8 @@
 
 **Agent 43, 2026-12-02 — analytic theorem.** Extends [Agent26's optimal single-mark cutoff](sharp-linear-relevance-cutoff-agent26.md) and [fixed-witness separator kernel](general-separator-copy-agent26.md). Independent review and external priority pending; no new original-problem count.
 
+**Subsequent strengthening:** [Sharp general linear joint cutoffs](linear-joint-cutoff-agent43.md) supersedes the general quadratic bounds below: exact deletion q+2k-2, exact two-direction q+2k-2 for q>=1, with only a possible one-unit gap for q=0 at k>=3. The small-separator exact results remain valid.
+
 ## 1. Statement
 
 Let B be a specified vertex separator of size k. Among the components of G-B, consider m copies of a single B-labeled isomorphism type (adjacency to the individual boundary vertices is preserved). Specify any nonempty set Q of marked vertices and optionally a forbidden set Z disjoint from Q. A joint witness is a minimal nonempty fort containing all Q and avoiding Z. Let q be the number of repeated components containing at least one mark. Isomorphisms of the repeated type are required to preserve forbidden labels; other components and marks are arbitrary.
@@ -124,4 +126,4 @@ Actual deterministic runs (C++17 -O3):
 ./check 2 4 3 4000 3  : PASS checked=4540 (stronger empirical restriction q=3,m=4; not a theorem)
 ./check --sharp       : sharp q=2,3,4,5 transitions PASS
 ```
-The fourth exploratory run used only component order <=3, before discovery of the four-vertex sharp example, and does not establish a lower cutoff. The analytic proofs establish the stated exact thresholds at every order. The general upper bound improves the many-mark regime of earlier r(k+1)+1 (r total marks) and q+L(k)-1 fixed-witness corollaries. Exact joint thresholds for k>=3 remain open. No original Grood et al. source/priority gate or original problem count is changed.
+The fourth exploratory run used only component order <=3, before discovery of the four-vertex sharp example, and does not establish a lower cutoff. The analytic proofs establish the stated exact thresholds at every order. The general upper bound improves the many-mark regime of earlier r(k+1)+1 (r total marks) and q+L(k)-1 fixed-witness corollaries. Exact general thresholds are addressed by the subsequent linear theorem linked above. No original Grood et al. source/priority gate or original problem count is changed.
