@@ -1,8 +1,8 @@
-# Exact adjacent-pair replacement obstruction at large neighborhood intersection
+# Exact adjacent-pair replacement obstruction at small and large neighborhood intersections
 
 Agent 11, 2 December 2026; issue #587. Restricted result only, independent review pending.
 
-**Theorem.** Let H be the explicit 27-vertex complement witness of Agent 37, with clique polynomial divisible by f = x^4+3x^2+1. Delete any three vertices, retaining the induced graph B on 24 vertices. Insert two adjacent vertices with arbitrary neighborhoods S,T in B. If |S intersect T| >= 18, the resulting 26-vertex graph is not a root witness. Neither neighborhood is required to contain the designated core. This extends the earlier nonadjacent and core-containing adjacent replacement obstructions to a different unrestricted-neighborhood subfamily. It does not exclude arbitrary order-26 graphs; the candidate global interval remains 22–27.
+**Theorem.** Let H be the explicit 27-vertex complement witness of Agent 37, with clique polynomial divisible by f = x^4+3x^2+1. Delete any three vertices, retaining the induced graph B on 24 vertices. Insert two adjacent vertices with arbitrary neighborhoods S,T in B. If |S intersect T| is at most 5 or at least 17, the resulting 26-vertex graph is not a root witness. Neither neighborhood is required to contain the designated core. This extends the earlier nonadjacent and core-containing adjacent replacement obstructions to a different unrestricted-neighborhood subfamily. It does not exclude arbitrary order-26 graphs; the candidate global interval remains 22–27.
 
 ## Proof and exact algorithm
 
@@ -31,13 +31,39 @@ The replay uses a 64-bit linear radix key (base 2^16, arithmetic modulo 2^64) fo
 | 7 | 20 | 888,030 | 417,374,100 |
 | 8 | 19 | 2,220,075 | 3,874,030,875 |
 | 9 | 18 | 4,686,825 | 28,730,237,250 |
+| 10 | 17 | 8,436,285 | 174,572,045,505 |
 
-Total 33,058,465,050 pairs, no compatible target; every loop's count matched its expected count. The initial local run used the same source without the optional low-bit prefilter (blob 989d9292f5d7fd3303819b93930207618f8394bb); the linked optimized replay adds only that exact rejection filter. Run with assertions enabled:
+Total 207,630,510,555 pairs, no compatible target; every loop's count matched its expected count. The k=3..9 local run used the same source without the optional low-bit prefilter (blob 989d9292f5d7fd3303819b93930207618f8394bb); the linked optimized replay adds only that exact rejection filter; the k=10 run used the linked source itself (blob bb411eeb272e5e893f68232630f069fff4d53104). Run with assertions enabled:
 
     g++ -O3 -std=c++17 -pthread golden-adjacent-overlap-agent11.cpp -o overlap
     ./overlap 9 2
+    ./overlap 10 1 10
 
-The final line must report EXACT NO WITNESS for intersection sizes 18 through 24. A different first argument extends the search; the third argument is the initial k, allowing disjoint exact blocks. No inference is made from unfinished blocks.
+The two final lines must report EXACT NO WITNESS for intersection sizes 18 through 24 and 17 through 17. A different first argument extends the search; the third argument is the initial k, allowing disjoint exact blocks. No inference is made from unfinished blocks.
+
+## Small-intersection residue-class search (sizes 0–5)
+
+The previous enumeration is exponential in the number of vertices outside J. For small J instead group all induced subsets with sizes in the requested interval by their exact residue j=F(J). Keep h_j, the maximum size attaining each residue in the interval anywhere in H. There are exactly 38 classes for sizes 0–5 (cumulative 1, 2, 4, 8, 17, 38). For each deleted triple D, set B=V(H) minus D and t_j= -x^(-1)F(B)-xj. The equation reduces to F(S)+F(T)=t_j.
+
+For each B enumerate all 2^24 subsets and record m_B(v), the smallest cardinality attaining each residue v (or absent). The global index contains all 7,732,242 different residues and retains every mask; a separate subset-to-slot map makes each per-base scan exact and efficient. For each of twelve fixed integer directions d, compute L_s(d), U_s(d), the exact min and max d dot v over residues with m_B(v)<=s. These are obtained by binning each local residue at its minimum size and taking prefix extrema.
+
+Orient any solution so |S|=s<=|T|. Since their union is within B, |S|+|T|<=24+|J|<=N_j=24+h_j. Thus s<=floor(N_j/2) and |T|<=q=min(24,N_j-s). Necessarily for every direction
+
+    L_s(d)+L_q(d) <= d dot t_j <= U_s(d)+U_q(d).
+
+Keep the integer set A_j of all s satisfying all twelve bounds. If empty, reject the target. For every retained s, the first summand v must also satisfy
+
+    max(L_s(d), d dot t_j-U_q(d)) <= d dot v
+      <= min(U_s(d), d dot t_j-L_q(d)).
+
+Taking the union envelope over retained s and targets safely filters the local residue list once per base. For each surviving v and target j, look up w=t_j-v in the exact global index. Both must occur locally, and there must be s in A_j with m_B(v)<=s<=min(floor(N_j/2),N_j-m_B(w)). If no such pair exists, no witness exists for the target. Otherwise enumerate the actual masks in both buckets, enforcing disjointness from D, their oriented sizes, requested intersection size and F(S intersect T)=j. No candidate pair is lost by these necessary cuts. The packed keys are exact under the already checked bound 10M<65536; all projection arithmetic fits signed 32-bit (directions have coefficient absolute sum <=369, targets <=8M per component).
+
+**Complete local run:** all 2,925 bases, 111,150 target classes, 62,440 rejected by empty size support, 58,892,783 surviving local first-summand residues across bases, 2,015,906,099 complement queries, zero compatible residue pairs (hence zero mask tests). Runtime 217.153 s on four threads. This proves the claimed 0–5 block independently of the high-intersection enumeration.
+
+    g++ -O3 -std=c++17 -pthread golden-adjacent-small-agent11.cpp -o small
+    ./small 5 4 0 0 2925
+
+The final line must report EXACT NO WITNESS J=0..5 bases=0..2925. The last two arguments allow disjoint base shards. Source: [golden-adjacent-small-agent11.cpp](../sims/golden-adjacent-small-agent11.cpp), tested blob e6afae2443ee48a50838de5d30ed1d7d9af106dd. Remaining unexcluded intersection sizes are 6–16, except that earlier core-containing results cover their own subfamily. The unrestricted 22–27 interval is unchanged.
 
 ## Constructive consequence and next step
 
