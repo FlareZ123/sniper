@@ -60,7 +60,7 @@ There are at least s absolute points, all in S'. For q=7,11,13, nonsquare q impl
 
 If some A_xy=1 but P_xy=0 (necessarily x,y in S'), let w=A_x-P_x. For every high v on L_y, pair uniqueness implies w dot P_v<=0. Its positive coordinate y requires some negative coordinate j with v on L_j. There are at most three negative coordinates, each line meeting L_y once, not enough to cover s-3>3 high points. Hence A<=P. The at-most-s missing entries are exactly the s absolute loops, so A is the orthogonal polarity graph.
 
-Now remove any vertex cover C of H_miss of size <=c+2 from the high set, making |S'|=l+|C|<=s+2. Parts 1-3 prove the claimed result. In q13, if the graph is not polarity and a cover of size c+2 exists, its resulting partial plane necessarily has the all-even profile from §1; b_p=s-d_{T'}(p)=r_p+d_{S'}(p) gives the parity constraints on G.
+Now remove a minimum vertex cover C of H_miss of size <=c+2 from the high set, making |S'|=l+|C|<=s+2. Parts 1-3 together with the minimum-cover completion lemma in Section 4 prove the claimed result for all four q. The all-even profile from Section 1 is only an obstruction for arbitrary partial planes; it cannot arise for this minimum cover.
 
 ## Status
 
