@@ -24,3 +24,7 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 ## Next obligations
 
 Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. General prefixes with three or more distinct types remain open here; pursue their extension graph structure or a practical order-seven exhaustive reduction. No complete-solution count increment.
+
+### Order-seven strengthening
+
+[Exact order-seven theorem](im-results/order7-agent33.md): every 6-by-7 row-Latin array has at least four extendible cells in every specified row; sharp. A symmetry-reduced 3,259,300-task exhaustive certificate ([C++](sims/order7.cpp)) passes. Thus exact minima in orders 3–7 are 3,2,3,3,4. The unrestricted conjecture is computationally established here through order 7, with independent review pending.
