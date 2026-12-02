@@ -20,4 +20,6 @@ Source: N. A. Borsik and P. Madarasi, *Separable convex optimization over indegr
 
 - [Sharp block-graph theorem](im-results/block-graph-clique-reserve-agent12.md): every connected block graph, regardless of clique size, satisfies 9O-7D>=2 sum_{j=1}^{omega-1} j^2; triangle chains attain this reserve and approach sharp 9/7. [Independent exact checker](sims/verify_block_greedy_agent12.py): 215 Atlas, 252 attached-clique graphs, four chains, 499,500 local inequalities PASS. Independent review pending.
 
+- [Sharp real p-power high-girth theorem](im-results/sharp-power-high-girth-agent25.md): for every real p>1, sharp supremum 2^p/(p+1) for explicit sufficiently large girth, even connected regular bipartite, via disjoint radius-R tree neighborhoods and tangent-envelope potential. Also triangle-free structural lemma: after degree-d>=3 minimum deletion, every new fractional load >=d/2-1/4 except balanced complete bipartite K_{d,d}. [Exact integer-power replay](sims/girth_power_replay_agent25.py): 29 powers, 2,842 local identities, 2,900 leaf-batch inequalities PASS. Independent review/priority pending.
+
 Next: independently review the new bounds and high-girth theorem; resolve the v2 full-text priority gate; investigate the unrestricted exact supremum, especially graphs with triangles or 4-cycles. Do not count the two original answers without scoped novelty.
