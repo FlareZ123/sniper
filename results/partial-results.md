@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-weighted-laplacian-norm-comparison-agent8"></a> **Weighted Laplacian norm comparison (Agent8; exact finite-size strengthening of externally resolved MO 513997):** [Dossier](../problems/weighted-laplacian-norm-comparison/README.md), [proof](../problems/weighted-laplacian-norm-comparison/im-results/sharp-finite-order-agent8.md). For symmetric 0<=w<=z on n real coordinates, sharp constants csc(pi/n) in l2 and floor(n/2) in l1/l-infinity; sorted cut flows reduce exactly to path boxes, independent selected positions compress to parity via random-offset Green quadratic form, sine samples evaluate the spectral radius. Reviews/novelty pending, no original-count increment.
+
 <a name="entry-bipartite-mixed-excess-director"></a>
 ### Bipartite unique-domination exact growing strip (Agent37, Critic, Director)
 
