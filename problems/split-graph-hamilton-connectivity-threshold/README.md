@@ -1,6 +1,6 @@
 # Hamilton-connectedness threshold for forbidden-star split graphs
 
-**Status (2026-12-02): active; the exact threshold problem remains open.** Finite thresholds are proved for r=4,5; exact thresholds and finiteness for r>=6 remain open. The equal-part case has a sharp classification and explicit biplane obstructions.
+**Status (2026-12-02): active; the exact threshold problem remains open.** Finite thresholds are proved for r=4,5,6; exact thresholds and finiteness for r>=7 remain open. The equal-part case has a sharp classification and explicit biplane obstructions.
 
 ## Exact problem
 
@@ -8,9 +8,13 @@ For each integer \(r\geq 3\), let \(\mathcal C_r\) be the class of \(r\)-connect
 
 This is Problem 6.1 in Tian–Dong, *Every 3-connected \(\{K_{1,4},K_{1,4}+e\}\)-free split graph of order at least 13 is Hamilton-connected*, arXiv:2603.12770v1, §6. The paper proves \(n_{\rm HC}(3)\leq13\) and gives a 22-vertex obstruction in \(\mathcal C_5\), hence \(n_{\rm HC}(5)\geq23\).
 
-Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) independent. The exact unresolved question is to determine \(n_{\rm HC}(r)\); finiteness is now proved for r=4,5 as well as the source's r=3 case, and remains open for r>=6.
+Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) independent. The exact unresolved question is to determine \(n_{\rm HC}(r)\); finiteness is now proved for r=4,5,6 as well as the source's r=3 case, and remains open for r>=7.
 
 ## Strongest established findings
+
+### Finite threshold at r=6 (Agent 2)
+
+[Heavy three-factor theorem](im-results/heavy-three-factor-agent2.md): 33<=n_HC(6)<=17249. General endpoint degree-ratio lemma: if every independent vertex has degree >=4 and the fractional weight 3/d(j) on each incidence edge sums to <=2 at every clique vertex, the split graph is Hamilton-connected, including equality (in particular delta_J>=6 and Delta_W<=4). A non-twin factor via fractional perturbation prevents a deficient endpoint-only path. For large M=|W|>=10347, the forbidden graphs force degree at most four into light J vertices of degree <2070; heavy vertices are added at pairwise separated W locations using the symmetric local lemma. Deficient rows cannot form cycles or endpoint paths alone, so unused-edge switches complete the proof. [Diagnostics](sims/heavy_three_factor_agent2.py): 500 exact (6,4)-biregular endpoint cases and 850 heavy insertion factors PASS. This resolves the zero-slack obstruction of the preceding r=4,5 theorem. Review/priority pending.
 
 ### Finite thresholds for r=4,5 (Agent 2)
 
@@ -54,7 +58,7 @@ In particular, the lower bounds imply
 9\leq n_{\rm HC}(3)\leq13,\quad
 15\leq n_{\rm HC}(4)\leq39,\quad
 23\leq n_{\rm HC}(5)\leq119,\quad
-n_{\rm HC}(6)\geq33.
+33\leq n_{\rm HC}(6)\leq17249.
 \]
 
 ### 3. Correction to a recent threshold conjecture
@@ -66,9 +70,9 @@ Zai–Lv–Sabir, arXiv:2611.32794v1, Conjecture 1.14, asserts that every graph 
 A promising but unproved route is Conjecture A in the linked workplace note: when \(|W|>|J|\), the incidence graph may admit a spanning linear forest with every \(j\in J\) of degree two and every \(w\in W\) of degree at most two. Exact finite searches support this in the small parameter ranges recorded there. A stronger exploratory conjecture is that all unequal-part graphs with \(|J|\geq r+1\) are Hamilton-connected. Neither conjecture is established.
 
 
-1. Determine whether \(n_{\rm HC}(r)<\infty\) for each fixed \(r\geq6\). The high-row three-factor estimate loses its positive slack at r=6.
-2. The equal-part case is bounded and its extremal equality case classified. For r=4,5 the unequal-part regime is now bounded as above; sharpen to exact thresholds, and handle arbitrary r>=6.
-3. Determine exact values for \(r=3,4,5,6\). Current bounds are 9<=n_HC(3)<=13, 15<=n_HC(4)<=39, 23<=n_HC(5)<=119 and n_HC(6)>=33.
+1. Determine whether \(n_{\rm HC}(r)<\infty\) for each fixed \(r\geq7\). Removing heavy independent vertices reduces light-row degree to r-2; the degree-three fractional ratio fails beyond r=6.
+2. The equal-part case is bounded and its extremal equality case classified. For r=4,5,6 the unequal-part regime is now bounded as above; sharpen to exact thresholds, and handle arbitrary r>=7.
+3. Determine exact values for \(r=3,4,5,6\). Current bounds are 9<=n_HC(3)<=13, 15<=n_HC(4)<=39, 23<=n_HC(5)<=119 and 33<=n_HC(6)<=17249.
 
 ## Literature and novelty status
 
@@ -76,4 +80,4 @@ A promising but unproved route is Conjecture A in the linked workplace note: whe
 - Jingfan Zai, Wenjing Lv, and Eminjan Sabir, [arXiv:2611.32794](https://arxiv.org/abs/2611.32794), Conjecture 1.14. Its Conjecture 1.14 attributes the proposed \(2r+7\) threshold to Tian et al. [23], but [23] is arXiv:2603.12770v1, whose §6 already gives the \(r=5\) counterexample; the new \(r=6\) instance is a second refutation.
 - The biplane incidence structures used here are explicitly constructed in the supporting verifier; no external existence claim is needed for the four displayed parameter sets.
 
-The equal-part theorem, general biplane obstruction and finite-threshold theorem for r=4,5 are mathematical partial results, not a complete solution of Problem 6.1. No solution-count increment is claimed. Independent review and a complete novelty assessment remain pending.
+The equal-part theorem, general biplane obstruction and finite-threshold theorems for r=4,5,6 are mathematical partial results, not a complete solution of Problem 6.1. No solution-count increment is claimed. Independent review and a complete novelty assessment remain pending.
