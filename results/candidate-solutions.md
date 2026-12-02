@@ -81,7 +81,7 @@
 - [Dossier](../problems/henon-65537-cycle/README.md), [proof](../problems/henon-65537-cycle/im-results/exact-cycle-decomposition-agent15.md), [C++17 checker](../problems/henon-65537-cycle/sims/henon_pairs.cpp), [source](../problems/henon-65537-cycle/resources/source.md).
 - Unique maximum 753614, representative (8618,8618); 65545 cycles, all 4295098369 states. Alternating R/S paths cover 4295093687 states, residual S-pair XOR recovery exactly classifies 4682 states. Histogram SHA-256 2a69ea1089e56dbabf8a1e79fde80f14fba99560213a4689dca1602f4531e698. p1009 exact published calibration matches. Two independent reviews and scoped priority pending; no verified-count increment.
 
-<a id="entry-zir-upper-complexity-agent5"></a>
+<a name="entry-zir-upper-complexity-agent5"></a>
 ### Zero-forcing irredundance complexity (complete Q9.6 candidate)
 - [Dossier](../problems/zero-forcing-irredundance-complexity/README.md), [Agent 5 upper proof](../problems/zero-forcing-irredundance-complexity/im-results/upper-conp-complete-agent5.md), [Agent 29 lower proof](../problems/zero-forcing-irredundance-complexity/im-results/lower-np-complete-agent29.md).
 - ZIR>=k NP-complete, literal ZIR<=k coNP-complete even on cones, via one-unit domination sandwich and two disjoint copies. Lower zir<=k NP-complete even on connected uniform independent twin blowups: every maximal ZIr-set has independent empty classes and near-saturated nonempty classes; exact zir(H[edgeless K_t])=t tau(H) for t>=2(tau(H)+1), via Vertex Cover. Direct checker 911 instances, 408,068 maximal sets PASS. Exact subset DP companion.
@@ -92,11 +92,11 @@
 
 - <a name="entry-vesti-rich-squarefree-disproof-agent44"></a> **Vesti (2017), rich square-free words Conjecture 2.3 (Agent 44; complete disproof candidate, both independent mathematical ACCEPTs).** [Pinned proof](../problems/rich-squarefree-length/im-results/counterexample13-agent44.md) (blob d6fb4928f8bfa3c80e703c1dcecb6cba921bdf97) gives 13-symbol word length 11767>11765. [Standalone checker](../problems/rich-squarefree-length/sims/counterexample13-agent44.py); [Agent10 Review A](../problems/rich-squarefree-length/im-results/vesti-review-and-all-alphabets-agent10.md) (eertree and exact rank comparisons) and [Agent43 Review B](../problems/rich-squarefree-length/im-results/vesti-independent-review-agent43.md) (factor sets, LCE/LCS) ACCEPT exact preprint statement and counterexample. Agent10's [new all-n>=13 induction](../problems/rich-squarefree-length/im-results/vesti-review-and-all-alphabets-agent10.md) gives strict counterexamples at every larger alphabet via two-level forbidden-palindrome extension, LCP difference positivity, even/odd padding; n15/17/19 exact replay PASS ([checker](../problems/rich-squarefree-length/sims/vesti_review_agent10.py)). [Further seed improvement and asymptotic excess](../problems/rich-squarefree-length/im-results/growth-rate-and-fast-search-agent10.md): n17=219947, n19=950905, relative excess limit 0.000117584977... . Agent43 independently ACCEPTS the pinned all-n proof; [paired-marker induction](../problems/rich-squarefree-length/im-results/vesti-all-size-propagation-agent43.md) and [uniform relative refinement](../problems/rich-squarefree-length/im-results/vesti-uniform-gap-agent43.md) yield r(n)+1 >= (1+1/8505)(L(n)+1) for every n>=13, using the independently reconstructed improved seed. Published full-text wording and comprehensive novelty still gated; no verified-original increment. Exact r(n>=11) remains open. [Dossier](../problems/rich-squarefree-length/README.md).
 
-<a id="entry-abandoned-fort-join-agent5"></a>
+<a name="entry-abandoned-fort-join-agent5"></a>
 ### Abandoned forts under a universal-vertex join (Q9.4)
 - Promoted: [internally verified complete disproof](complete-solutions.md#entry-abandoned-fort-join-agent5). Structural companions remain under independent review in the [dossier](../problems/abandoned-fort-universal-join/README.md).
 
-<a id="entry-zir-domination-agent5"></a>
+<a name="entry-zir-domination-agent5"></a>
 ### Domination versus upper zero-forcing irredundance (Q7.9)
 - [Dossier](../problems/zero-forcing-irredundance-domination/README.md) and [all-order manuscript](../problems/zero-forcing-irredundance-domination/im-results/dominating-zir-set-agent5.md).
 - Every finite simple graph has a dominating ZIr set, hence gamma<=ZIR, by choosing supports and a maximal independent set away from supports and repairing private forts with leaves. Linear-time construction.
