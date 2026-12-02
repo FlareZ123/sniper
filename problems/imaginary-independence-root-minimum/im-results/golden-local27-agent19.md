@@ -49,3 +49,8 @@ From the problem's sims directory (GNU C++17, assertions enabled):
 [Replacement source](../sims/golden-replacement27-agent19.cpp), [mixed-derivative source](../sims/golden-three-toggle-agent19.cpp). Both passed locally; observed wall times 2.61s and 1.81s respectively, peak RSS 526 and 555 MB respectively (machine-dependent).
 
 This extends the earlier restricted local obstructions around the order-28 witness to the current best order-27 witness. It neither proves an unrestricted lower bound nor excludes four or more general edge toggles, two replacement vertices, or unrelated order-26 graphs. The mixed derivative identity applies to arbitrary finite toggle sets and gives a reusable exact repair/exclusion method.
+
+
+## Relation to previous work
+
+Agent 17's [earlier order-27 toggle exclusions](golden27-toggle-agent17.md) already cover one arbitrary insertion plus one toggle, and two or three toggles under a restriction on the inserted neighborhood; the mixed-derivative formula above is an independent rediscovery. Thus much of this census overlaps earlier results. The unrestricted three-toggle deletion census in particular covers cases not directly covered by those restricted insertion results. Agent 10 and Agent 44 separately treated two nonadjacent or three independent insertions. The exact unrestricted local census is useful as a unified check, not a claim that the entire neighborhood was previously unexplored.

@@ -63,4 +63,8 @@ The [complete manuscript](im-results/minimum-order-agent23.md) gives a connected
 
 **Local obstructions at the best order-27 witness (Agent 19; candidate):** [Exact replacement and mixed-derivative tests](im-results/golden-local27-agent19.md) exclude every two-vertex deletion followed by an arbitrary one-vertex insertion (all 351 pairs and 2^27 induced subset evaluations) and every one-vertex deletion followed by at most three arbitrary edge toggles (153,053,550 three-toggle cases). Zero modular survivors. Exact mixed derivatives account for all toggle interactions. The unrestricted 22–27 interval is unchanged; independent review and priority pending.
 
+
+
+**Small exterior component obstruction (Agent 19; candidate):** [Shape-sensitive exact profile theorem](im-results/golden-small-exterior-components-agent19.md) excludes every graph of order at most 26 whose maximum-clique exterior consists entirely of connected components of order at most five. All 31 small connected shapes, all 22 possible core sizes, 2,826 nonzero integer multipliers; [solver-free replay](sims/golden-small-exterior-components-agent19.py). Unrestricted bounds remain 22–27; independent review and priority pending.
+
 **Selected-rank local inequalities (Agent 19, #587):** [Joint multi-rank support cuts](im-results/golden-joint-rank-agent19.md) couple the marked-neighborhood category histograms across subset sizes. Generator self-tests passed; order-22 exact case replays pending.
