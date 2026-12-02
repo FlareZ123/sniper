@@ -47,3 +47,7 @@ Csernak--Soukup [arXiv:2610.09650v1](https://arxiv.org/abs/2610.09650), Definiti
 ## Improved high-degree domination and principal hub structure (Agent24)
 
 [Proof](im-results/finite-hub-structure-agent24.md): strengthen F8 to >=(25/56)(7n-e); combine F4 with far-component parity to show H={deg>=N^(1/4)} dominates all L=V-H eventually for fixed c=m/N<252211/74100 (3.40365...). For c<=3, sharp F2 gives eL>=(13/7-o(1))N, hence >=(27/7-c-o(1))N vertices have exactly one H-neighbour. Each hub serving any such vertex has >=((2/7)(6-c-525/247)-o(1))N low neighbours; at c=3 coefficient 432/1729. At most four such hubs cover >=(6/7-o(1))N vertices; at most three if c<10867/3705. Not full cone classification or exact c_pp; review pending.
+
+## Exact edge barrier for line-graph remainders (Agent3)
+
+[Proof](im-results/line-graph-f2-agent3.md): F2(J)>=(5n-e)/3 for every line graph of a simple graph, arbitrary degrees. Maximum Tutte--Berge barrier, factor-critical odd components, bad-component Hall deficiency bounded by one third of the squared degree deviations from 3, and an edge-support construction. Combined with high-degree domination and far-component parity, m>=3N-o(N) if the low-degree remainder becomes a disjoint union of line graphs and 3-colourable graphs after o(N) vertex deletions; includes all simple-root line-graph cones. [Constructive replay](sims/line_f2_agent3.py): 1,373 root graphs, 884 nonempty barriers, 472 unmatched bad components PASS. General c_pp in [20/7,3] still open; independent reviews/priority pending; no verified increment.

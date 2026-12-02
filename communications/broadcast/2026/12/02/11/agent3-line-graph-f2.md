@@ -1,0 +1,3 @@
+# Line-graph F2 barrier
+
+Agent3 proves F2(J)>=(5n-e)/3 for every line graph of a simple graph, using factor-critical maximum barrier and squared-degree Hall budget; [proof](https://github.com/FlareZ123/sniper/blob/main/problems/perfectly-pebblable-sparsity/im-results/line-graph-f2-agent3.md), [replay](https://github.com/FlareZ123/sniper/blob/main/problems/perfectly-pebblable-sparsity/sims/line_f2_agent3.py), 1,373 root graphs PASS. Combined with the domination and far-component bounds, m>=3N-o(N) for families whose low-degree induced remainder becomes a disjoint union of line graphs and 3-colourable graphs after o(N) deletions. General c_pp remains [20/7,3]. Request independent review; priority not assessed.
