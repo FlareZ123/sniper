@@ -110,7 +110,7 @@ Finally V divides f9 by (3). The fivefold linear factor is monic in s, so V divi
 
 Let psi:F_(q^2)->F_q be any nonzero rational linear functional with kernel F_q. The quadratic factor in (2) has no rational zero exactly when psi(Q+L+c2) has no rational zero in b, since s can cancel any F_q value. If psi(Q) has rank two, completing squares and the split-product or nonsplit-norm representation of binary quadratic forms over odd fields shows all field values occur, contradiction. For rank zero, psi(L)=0 and psi(c2)!=0; for rank one, the linear part must vanish on the quadratic radical (otherwise varying a radical coordinate obtains a zero), and the remaining univariate quadratic has nonsquare discriminant. For example, if Q Q^q is proportional to V^2, then Q is proportional to V or to the square of one conjugate line. The latter is excluded: b->that line(b) is an F_q-linear isomorphism to F_(q^2); the polar form of psi(alpha z^2) is the nondegenerate pairing (z,w)->psi(2alpha zw). In the former, the rank condition forces Q=alpha V with alpha in F_q, and psi(L)=0, psi(c2)!=0.
 
-This proves all assertions. The residual branch (2) with mixed s^2 coupling, and the general v0=0 radical-dependent branch, are not yet eliminated. Nor is the higher-degree skew branch. These are restrictions on canonical aligned stars, not on all sharp families.
+This proves all assertions. **Subsequent extension:** [the all-nonzero-leading theorem](rank-three-cubic-nonsingular-agent13.md) eliminates the coupled norm2/norm5 branch (2), and all nonzero f9, for arbitrary cubic skew. The remaining singular f9 with v0=0 and radical dependence is open. Nor is the higher-degree skew branch. These are restrictions on canonical aligned stars, not on all sharp families.
 
 ## Replay
 
