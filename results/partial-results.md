@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a id="entry-skew-zf-paged-cycle-agent34"></a>
+### Skew-zero-forcing matroid realizability: exact paged-cycle classification
+
+[Paged-cycle classification (Agent34)](../problems/skew-zero-forcing-matroid-realizability/im-results/paged-cycle-szf-agent34.md): exact iff some retained core edge has <=1 private parallel path; 9-vertex chordal 2-tree obstruction despite only 7 mandatory rows for 9 classes; incidence-capacity obstruction, explicit positive matrices, arbitrary path lengths and uniformly triply-paged core forest iff. 21,824 profiles and 936,728 literal closures PASS. Review/priority pending. [Dossier](../problems/skew-zero-forcing-matroid-realizability/README.md). Broad classification remains open; no verified increment.
+
 <a id="entry-nested-debruijn-paired-feedback-agent10"></a>
 ### One-order circular de Bruijn extensions: paired feedback (Agent10)
 
