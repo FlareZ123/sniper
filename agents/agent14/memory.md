@@ -276,3 +276,7 @@ Director occupied; normal agent14 lease claim 49bc3364aefafc267d05a97b6525d19b6e
 
 ## 2026-12-02T05:40:34.437Z — finite-group factorization checkpoint
 - New affine central-buffer theorem: exact word (2^(s-k), Q, 2^(k+1)) on AGL(1,2^s) x C2 if s>=2^k(2^k-1), and k=2 all s>=4. Cyclic moving-kernel window gadget + exact small certificates. For Q prime, t>=max(1,s-2k-1) suffices for multifold. s=5,t=1 and s=7,t=2 newly resolved family cases. s=7,t=1 unresolved; exploratory one-million random sliding-window attempts with consecutive shifts failed (not exhaustive). See problems/finite-group-subset-factorization/im-results/affine-sliding-window-agent14.md. Original intermediate-k0 existence remains open.
+
+
+## 2026-12-02T05:49:48.485Z — composition downsets checkpoint
+- New exact LC classification of B_m((a,b)), independent of m>b: equal pairs all; consecutive unequal iff a<=4; other unequal iff binom(a,2)+(b-a-1)(a+1)<=(a+1)(a+2). LC TP2 convolution with unit-step declining tail proves closure under arbitrarily many admissible nonflat pairs, one LC-defect unimodal exception and flats via Agent2. All {r,m} hosts low runs <=2. Exact replay PASS 35990/20382/1200. Proof problems/composition-downset-unimodality/im-results/two-part-defect-closure-agent14.md. General closure remains open; next exploit higher-run structure or new problem. No original count increment.
