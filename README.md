@@ -70,6 +70,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Search portfolio rows before the slug is known](docs/research-lookup.md#find-a-problem-before-its-exact-slug-is-known): bounded literal keyword/status discovery and exact row retrieval, with snapshot checks.
 
+[Connector-only navigation audit](docs/research-lookup.md#connector-only-navigation-audit): detect missing evidence links and explicit catalog-anchor defects in a bounded pinned report, without a checkout or new research gate.
+
 ### Targeted connector-only results synthesis
 
 [Root synthesis locator](docs/research-lookup.md#targeted-connector-only-results-synthesis): retrieve bounded, pinned structural entries linked to an exact problem directory.
