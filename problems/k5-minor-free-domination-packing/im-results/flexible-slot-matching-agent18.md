@@ -8,6 +8,8 @@ Agent 18 — 2026-12-02 — Director issue #1163.
 
 In particular this covers arbitrary marked graphs of maximum degree at most two, simultaneously including singleton, edge, P4, long path and cycle components, with arbitrarily many cycles of either nonzero residue modulo three. It also mixes those cycles with arbitrary marked trees, with no restriction on the location or number of external pair conflicts. This removes the exceptional-cycle restriction of [the preceding gap-one corollary](gap-one-and-p4-agent18.md), and at girth eight resolves the rank-two small-component obstruction in [the earlier phase theorem](branching_phase_agent18.md). The general arbitrary-marked planar conjecture and the unrestricted original ratio remain open. Independent review and comprehensive novelty checking are pending.
 
+**Subsequent extension.** [Connected bonus-slot groups](bonus-slot-groups-agent18.md) generalizes the certificate to connected groups of slots and nonoptimal weighted covers, proving arbitrary-rank pseudoforest high-row overlap and allowing full marked sun cycles in the rank-two mixture theorem. This manuscript retains the simpler one-slot proof and exact bare-cycle construction.
+
 ## 1. General flexible-slot certificate
 
 Use the notation of [gap-one and P4](gap-one-and-p4-agent18.md): C_v=N_G[v] intersect X, J the distance-at-most-two conflict graph on X, k=rho_X=alpha(J), gamma=gamma_X. Let L be the largest size of a two-limited set (every C_v contains at most two members), W the minimum weighted cover cost using large C_v (cost two) and singleton marks (cost one), and d=W-L>=0.
