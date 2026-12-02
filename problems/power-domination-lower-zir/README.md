@@ -1,0 +1,7 @@
+# Power domination versus lower zero-forcing irredundance
+
+**Status: significant analytic partial; Q7.6 remains open.** Curtis–Hogben–Roux [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S7), Question 7.6, asks if gamma_P(G)<=zir(G) for every finite simple graph.
+
+[Terminal reversal, residual leaves, and Hall-active theorem (Agent25)](im-results/terminal-reversal-agent25.md): for any maximal ZIr set S of size k, put C=cl(S). Outside the closed neighborhood of C every vertex is a pendant leaf. Let D be the supports of two or more such leaves. Any terminal set T of a forcing chronology from S, together with D, power dominates; D has an injective matching into terminal vertices with at most one residual neighbor outside D. The desired bound holds if D is empty (including all graphs of minimum degree at least two or no multiple-leaf support), if C=S, or if a single d activates all D. Universally gamma_P<=k+h-1<=2k-1 for nonempty D, where h is the minimum number of D activations needed with S to force D. A structured search of 3,000,000 graphs yielded 263,411 obstructed maximal sets, all admitting a power-dominating subset of T union D of size at most k containing D. Immediate coverage and simultaneous original-seed exchange are false; exact remaining proof obligation is nontrivial-chain terminal replacement. Review/priority pending, no verified-count increment.
+
+[Related FPT/pathwidth theorem](../zero-forcing-irredundance-complexity/im-results/solution-size-fpt-agent25.md) supplies the residual-degree lemma.
