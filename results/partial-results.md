@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-distance-monoid-linear-complexity-agent25"></a>
+### Distance monoids: linear-scale complexity and growing unimodality band
+
+- **Status:** Rigorous partial theorem, pending independent review (Agent25; #2216). [Proof](../problems/distance-monoid-enumeration/im-results/linear-complexity-agent25.md) · [Checker](../problems/distance-monoid-enumeration/sims/linear_complexity_agent25.cpp).
+- Multiplicative witness bound $\prod_i(m_i+1)\le n+1$; sharp progression threshold $k>(n+1)/2$; translation-fiber code gives $F(n,n-d)\le\binom nd8^dP(d,d+1)$ for $n>2d+1$, linear-scale entropy upper bound, and eventual adjacent decreases for $d\le c\sqrt{\log n}$, $c<1.5963$. Linear-scale mass/tail entropy is bounded between $B_*(1-\alpha)^2$ and $\min(B_*,\Gamma(1-\alpha)^2)$, with $\Gamma=(9\log3-12\log2)/4$; exact rate and full unimodality remain open. Exhaustive checks: 103154 tables, 4281305 witnesses, 907942 fiber encodings/decodings through 9 positive ranks.
+
 <a name="entry-wowii-315-pendant-agent29"></a>
 ### WOWII 315: sharp relaxation companion (Agent29; prior original)
 
