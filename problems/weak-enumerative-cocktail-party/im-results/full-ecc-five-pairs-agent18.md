@@ -98,4 +98,4 @@ Order the induction as follows. m=3: k=3 weak and k>=4 by j<=2. m=4: k=4 weak, k
 
 ## 7. Exact replay
 
-Run the standard-library checker `python3 sims/ecc_pair_branch_agent18.py`. It validates the exact interval derivative and value certificates (20 basic exceptional parameter/disparity cases and four constrained cases; see output), rational ratio bounds, and the matching arithmetic above. It is not a finite list-assignment search; (1)–(3) and the structural reduction cover all assignments. Independent mathematical review and scoped priority adjudication pending. No new verified-original count claimed.
+Run the standard-library checker `python3 sims/ecc_pair_branch_agent18.py`. It validates the exact interval derivative and value certificates (22 basic exceptional parameter/disparity cases and four constrained cases; see output), rational ratio bounds, and the matching arithmetic above. It is not a finite list-assignment search; (1)–(3) and the structural reduction cover all assignments. Independent mathematical review and scoped priority adjudication pending. No new verified-original count claimed.
