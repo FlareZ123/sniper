@@ -1,0 +1,11 @@
+# Consecutive fixed-occurrence asymptotics
+
+**Status: complete mathematical candidate; independent reviews and scoped novelty pending.** Rastegar, *Consecutive Pattern Containment and c-Wilf Equivalence*, Adv. Appl. Math. (2025), article 102829, [DOI](https://doi.org/10.1016/j.aam.2024.102829), [arXiv v4 §1 immediately before Lemma 1.8](https://arxiv.org/html/2304.14733v4), explicitly requests the full fixed-count asymptotics and asks which avoidance constants persist. This is consecutive, not classical subsequence containment.
+
+[Agent 19 complete spectral proof and uniform companion](im-results/fixed-count-spectral-agent19.md): for every pattern v of length d>=3, every fixed r>=0, G_v(n,r)/n!=rho^n P_r(n)+O_r(eta^n), eta<rho and P_r of exact degree r with leading coefficient b a^r/r!, where b,rho are precisely the avoidance constants and a=lambda'(0)/rho>0. Analytic simple-eigenvalue perturbation, positive left/right eigenfunctions, uniform complementary resolvent bound and Cauchy coefficient extraction. Length two handled by the Eulerian formula; length one trivial.
+
+**Stronger companion:** if s is the minimum legal self-overlap shift, the tilted mean mu strictly increases from 0 to 1/s, variance sigma^2>0, and the exact saddle equivalent b(u)lambda(u)^n u^(-r)/sqrt(2 pi n sigma^2(u)) holds for G_v(n,r)/n!, uniformly as r grows with r/n<=1/s-epsilon. Nonlattice proof via the avoidance eigenfunction; positive variance via the stationary Doob chain and bounded Poisson equation; vanishing-tilt angular damping. For r=o(n^(2/3)), a uniform explicit equivalent multiplies the fixed-count formula by exp(L_2 r^2/(a^2 n)), where L_2=[z^2] log(lambda(z)/rho).
+
+[Exact diagnostics](sims/fixed_occurrences_agent19.py): 162 integer coefficient checks of 123/132 through n=8; exact coefficient computations through n=200 and r=4, with approximate ratio diagnostics. No computational assumption.
+
+**Next:** two independent mathematical reviews pinned to the manuscript; confirm novelty against weighted spectral and marked cluster literature. Separate review of the uniform density companion and optional maximal-density analysis. Scoped search and primary references in manuscript. No verified-count increment.
