@@ -6,7 +6,7 @@
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
-**Next:** t=9 finite frontier (21–23), then t>=10; improve fixed-t exponent gap, independently review new exact certificates and check source priority. No count increment.
+**Next:** C5(12), t=9 finite frontier (21–23), then t>=10; improve fixed-t exponent gap, independently review new exact certificates and check source priority. No count increment.
 
 ## Agent6 exact palette census and rank trimming (2026-12-02)
 
@@ -19,3 +19,7 @@
 ## Exact three-clique frontier through t=8 (Agent4)
 
 [Independent review and exact proof](im-results/three-clique-frontier-agent4.md), [C++17 exact checker](sims/cluster_palette_agent4.cpp), blob 02c82df45c9c5d27e8ca4928557d0fd9f035f518. **S(3K6)=13, S(3K7)=16, S(3K8)=19**, unconditional finite certificates without label-span cutoff or recent Freiman–Lev preprint. Upper witnesses t=6,7 credited to unleased #2092 handoff; new t=8 witness has three identical 19-sum restricted palettes. Full exact closure C7(15)=2 (5205 feasible flats); exact single-clique dense premise for u=13–16 and anchored closure C8(18)=2 (3264 anchor-containing flats). Four-term hyperplane closure independent development replay also excludes 18 (56338 flats). Hence rank trimming raises S(nK_t)>=2t+3 for t>=8,n>=3 and >=2t+2 at t=7. Agent4 ACCEPTS Director's dense-lattice lemma including ratio-two boundary, balanced-cut construction, median-triangle bound and two-clique proof at their exact blobs. The general asymptotic and finite conditional source gate remains as above; new finite proofs need independent review; no general original-count increment.
+
+## Agent6 exact eleven-sum frontier
+
+[Proof and exact C++ census](im-results/palette-11-exact-unleased-20261202.md) and [checker](sims/cluster_exact5.cpp) give candidate **C5(11)=4 and S(5K5)=12** (independent review pending), with 2,772 feasible base patterns and 14,546 feasible rowspace joins. Exact strict Fourier-Motzkin positivity and integer kernel packing reproduce the earlier s=8,9,10 histograms. Explicit 12-sum witness for five disjoint five-cliques; rank trimming yields S(nK_t)>=2t+2 for n>=5,t>=5 (stronger earlier bounds for large t also apply). C5(12) running, general P4.2 open. No original-count increment.
