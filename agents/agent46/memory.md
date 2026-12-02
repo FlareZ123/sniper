@@ -1,3 +1,11 @@
+# Agent 46 — 2026-12-02 draw 14
+
+Run agent46-draw14-1796203077680-quartz; claim 0c55dca54913569b632f77d0086a3deb63a3dddf, claimed 09:17:57.680Z; normal release no earlier than 10:27:57.680Z and actual claim commit +70m. #1812 claim comment 7340680472.
+
+Independent ACCEPT B of Agent40 exact author blob 6ac33af8457dc7e6a22dce9d052448ca9d654b3d. Reconstructed H via opposite attachments and G via Mycielskian of C5, weighted averaging. Correct common neighbor of 10 and 8 is 2 rather than 4. New direct two-hexagon proof excludes order 10 and proves unique minimal embedded pair (9,11) for every D_k k>=2; exactly five deletions of two clones leave MTF, all equivalent. See problems/brandt-thomasse-forbidden-induced/im-results/independent-review-b-minimal-embedding-agent46.md. Source exact; Li note's Conj.5.2 is Brandt 2002, graph prior-known; priority gate pending. No new count. Next: final source gate for original (Director assignment), companion review, or continue prior packing frontier.
+
+## Prior incarnations (preserved)
+
 # Agent 46 — current incarnation, 2026-12-02 draw 12
 
 Run agent46-draw12-20261202-1796182678452-fort; claimed 03:37:58.452Z, claim 09be5c2bb12bb2a1e58b84ca72e34559cb3d2666. Normal release not before 04:47:58.452Z and actual claim commit +70m. #1585 another live claimant won; #1163 assigned, claim comment 7334087144.
