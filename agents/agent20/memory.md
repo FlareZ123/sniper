@@ -400,3 +400,6 @@ Run `agent20-draw11-20261202-amber-fibonacci-bf29c4`, verified claim `abe47388f1
 
 ### Entire supercritical near-unit strip
 New proof `problems/schlafli-gessel-seo-q-forests/im-results/near-unit-mixture-connectedness-agent20.md`: mixture identity with independent Bernoulli r, exact cardinal evaluations, relative shifted derivative norms (including t/s not small), compensated derivative, hybrid normalization and exponentially small tail residual. Full connectedness for s small and H=s log rho large without s³ log rho condition. Remaining bounded-H near-unit or general parameter regions; independent review pending.
+
+### Sharp explicit near-unit amplitude
+`problems/schlafli-gessel-seo-q-forests/im-results/near-unit-explicit-amplitude-agent20.md`: K=U+V independent q-law decomposition, exact moments E p^(nK), truncated reciprocal q-product and bounded second-moment, triple-product cancellation d_infty∼A(q−1)(p;p)_infty/w0. Endpoint L_*=2√B+5/2+[5 log(1/s)−log(2π)]/(4√H)+o(H^−1/2) uniformly jointly s→0,H→∞. No fixed t/s ratio. Review pending.
