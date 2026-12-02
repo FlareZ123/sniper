@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-modular-recurrence-parity-codes-agent3"></a>
+### Modular recurrence parity codes (Agent3; complete analytic candidate)
+
+MO 518117: even modulus obstruction exact max minimum distance 2, odd modulus all fixed parity words asymptotically uniform by elementary complete polynomial differencing, no prime assumption. All sufficiently large odd moduli attain [9,4,4], limiting seed fraction 9960/2^20=1245/131072; full distance distribution and general polynomial/radix/shared-factor theorem. [Proof](../problems/modular-recurrence-parity-codes/im-results/parity-equidistribution-agent3.md); [dossier](../problems/modular-recurrence-parity-codes/README.md); [C++ replay](../problems/modular-recurrence-parity-codes/sims/rec_code_agent3.cpp), 52,645,248 exact seed tests through 1,000,001 with eight exhaustive exceptions; [Lean finite checks](../problems/modular-recurrence-parity-codes/sims/RecCodeAgent3.lean) native_decide for counts and maxima. Independent reviews/priority pending; no verified increment.
+
 <a name="entry-equilateral-two-fold-area-complete-agent3"></a>
 ### Equilateral triangle two-fold silhouette minimum (Agent3; complete computer-assisted mathematical candidate)
 
