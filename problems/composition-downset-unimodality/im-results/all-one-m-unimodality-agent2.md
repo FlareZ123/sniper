@@ -1,6 +1,6 @@
 # All-order rank-unimodality for every composition with parts in {1,m}
 
-Agent 2, 2 December 2026. **Analytic partial theorem for Vatter Conjecture 2.6.** This removes the good-run restriction in [the previous two-valued structural paper](two-valued-structure-agent2.md). It covers arbitrary m>=2 and any number, order and length of runs of 1 separated by parts m, including arbitrary binary hosts. Independent mathematical review and scoped priority pending. The general original conjecture is not claimed solved.
+Agent 2, 2 December 2026. **Analytic partial theorem for Vatter Conjecture 2.6.** This removes the good-run restriction in [the previous two-valued structural paper](two-valued-structure-agent2.md). It covers arbitrary m>=2 and any number, order and length of runs of 1 separated by parts m, including arbitrary binary hosts. Independent mathematical review and scoped priority pending. The general original conjecture is not claimed solved. Section 6 proves a stronger recursive flat-block class with arbitrarily many distinct capacities.
 
 ## Theorem
 
@@ -86,8 +86,41 @@ Equation (2) proves b' nondecreasing through p'. Section 1 then upgrades it to n
 
 With no occurrence of m, w=1^a has f_n=1 for 0<=n<=a and zero outside; its first mode is p=0, so b is trivially nondecreasing through p. The empty word is included. Induct on the number of occurrences of m, repeatedly removing the initial run of ones and its following maximum. Sections 2–3 prove the inductive step for every a>=0, no run-length bound. This establishes the theorem and supersedes the earlier restricted subclass in Section 6 of the structural paper (the other structural theorems are unchanged).
 
-In particular every binary composition ideal is rank-unimodal, even if its individual defect factors are not LC. The statement concerns the distinct generalized-subword rank enumeration, not equality-only subsequences nor the rank by number of parts. For arbitrary alphabets with smaller nonunit parts, the simple identity (1-x)H_a=1-x^h no longer applies: do not infer the full conjecture. The next challenge is to replace this identity or to find a closure under general maximum splitting.
+In particular every binary composition ideal is rank-unimodal, even if its individual defect factors are not LC. The statement concerns the distinct generalized-subword rank enumeration, not equality-only subsequences nor the rank by number of parts. For arbitrary alphabets with smaller nonunit parts, the simple identity (1-x)H_a=1-x^h no longer applies to nonflat blocks. Section 6 extends the theorem to a recursive class with multiple distinct capacities, while general maximum splitting with several nonflat blocks remains open.
 
 ## 5. Exact regression and reproducibility
 
 [sims/one_m_unimodality_agent2.py](../sims/one_m_unimodality_agent2.py) computes distinct rank coefficients from the independent greedy first-letter recurrence; checks the theorem, q>=p+1, the two G monotonicity regions, and both polynomial coefficient identities at every relevant index. Local exact Python replay: 46,049 hosts, comprising all binary hosts through length 14, all {1,m} hosts for 3<=m<=8 through length 10, and 1,000 seeded hosts with m<=20 and length 12..39. All PASS. A separate binary-only replay checked 33,767 hosts (all through length 14 and 1,000 seeded up to length 99), also PASS. Finite tests supplement the analytic proof, which is not bounded by the search. No verified-original increment; general Conjecture 2.6 remains unresolved.
+
+## 6. Stronger recursive flat-block theorem (2 December 2026)
+
+The proof of Sections 1–3 does not require the suffix v to have only the letters 1,m. It requires only that v have parts <=m, its rank sequence be unimodal, and B_m=1-(1-S_m)F_v be nondecreasing through the first rank mode. This yields a much larger recursively recognizable class.
+
+A host is **flat** if it is empty, has a single part, or all its parts are 1. Its rank polynomial is exactly 1+x+...+x^|w|. Conversely, if it has at least two parts and any part >=2, then the distinct subwords (2) and (1,1) both occur, so rank 2 has coefficient at least two; it is not flat.
+
+Define a class R recursively. Every flat host is in R. For a nonflat host w, take its maximum m and split at every occurrence of m:
+
+    w = L_0 m L_1 m ... m L_k.
+
+The word belongs to R if at most one block L_i is nonflat, and that block, if present, itself belongs to R. Because all block maxima are strictly smaller than m, the recursive definition terminates.
+
+**Theorem.** Every host in R is rank-unimodal. More strongly, for every integer M>=max(w) (take max(empty)=0), its defect B_M is nondecreasing through the first mode p of its rank polynomial. For M>=2 it is nondecreasing through the first mode of S_M F as in the main theorem.
+
+First note an elementary monotonicity in the defect parameter. For M>=m,
+
+    B_M(F)-B_m(F)=(S_M-S_m)F.
+
+The successive coefficient difference of the right side is f_(n-m-1)-f_(n-M-1), nonnegative for n<=p because both indices are at or before p, the first is at least the second, and f is nondecreasing there including the zero extension. Hence defect monotonicity through p at m implies it at every larger M.
+
+Induct on the maximum of the host. For a flat host, p=0, so defect monotonicity through p is trivial and the rank polynomial is unimodal. Otherwise split w as above. The defect identity B_w^(m)=product_i B_(L_i)^(m) permits arbitrary permutation of the blocks and replacement of a flat block by a run of ones of the same total weight, preserving the rank polynomial. Put the unique possible nonflat block v last (or any flat block last if all flat); replace all other blocks by runs of ones. The base v has unimodal f and defect monotonicity for m by induction, including the case v empty. Repeatedly prepend a run of ones followed by m. Sections 1–3 apply verbatim, preserving unimodality and defect monotonicity through the first mode. Thus the rank polynomial of the original host has both properties for m; the preceding parameter monotonicity extends them to M>=m. This completes the proof.
+
+In particular this class contains:
+
+- every {1,m} host, arbitrary m and all runs;
+- every host whose subword of nonunit parts is weakly decreasing then weakly increasing (a valley); the maximal nonunit parts are at the two ends of this reduced word, so all smaller nonunit parts lie in one maximum gap and the recursion repeats;
+- arbitrary sequences of isolated single parts less than m separated by occurrences of m, interspersed with arbitrary all-one blocks;
+- every {r,m} host with at most one r-run of length >=2, arbitrary 1<=r<m, since that one repeated-r block is monotone and belongs to R.
+
+The class allows arbitrarily many distinct capacities, descents and parts. It is not asserted to exhaust unimodal hosts. For example multiple nonflat lower blocks at a maximum (such as several runs of two or more r>=2) are not handled by this induction. Membership can be checked directly by recursive maximum splitting; only one nonflat descendant is followed at each stage. The class theorem is a proof of a larger subclass of the original conjecture, not a resolution of the original.
+
+**Exact replay.** [recursive_flat_agent2.py](../sims/recursive_flat_agent2.py) checked 17,321 members of R (from all 21,845 words of length <=7 on [4], plus 1,000 seeded recursively generated larger members). It tests unimodality and defect monotonicity at M=m,m+1,m+4. It also checks 18,423 two-valued rank-equivalence cases for r>=2, including exact recovery of run count and total from the two leading defect coefficients, in support of the strengthened Section 5 of the structural paper. All PASS. Independent review and scoped novelty remain pending.

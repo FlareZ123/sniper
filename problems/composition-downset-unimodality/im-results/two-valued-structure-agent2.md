@@ -62,23 +62,31 @@ so cos(mt)-cos(t)=2 sin^2(t/2)=1-cos(t), giving z^m=1. Then S_m(z)=0, D(z)=1, C(
 
 Thus for a!=m all nonzero root-of-unity roots are simple. For a>=1, B_a has degree m+a and valuation exactly 2; at most gcd(a,m)-1 of its m+a-2 nonzero roots (with multiplicity) are roots of unity when a!=m. Since m+a-2 > gcd(a,m)-1, B_a has a nonzero root off the unit-root set, which cannot occur in any other B_b. Equality of products forces equal multiplicities of every a>=1 with a!=m, by that private root. Cancel these factors. The remaining factors are powers of B_0 by B_m=B_0^2; equality is exactly equality of the stated combined exponent. Conversely that invariant visibly gives equality of products and hence F. This works also for hosts with no high letter, by using their one run. It is a rank-equivalence theorem, not a poset-isomorphism theorem.
 
-## 5. Effective finite reduction for rank equivalence on general fixed {r,m}
+## 5. Complete rank equivalence for all fixed {r,m}, r>=2
 
-Let P=S_r(x), C=S_m(x)-P, D=1-S_m(x). Distinct B_a,B_b can share nonzero roots with P(z)=0 only if S_m(z)=0. Such nonzero roots are simple in each B_a: for a>=1 use the derivative of C+D P^(a+1), since C'=-(m-r)/(1-z) at the common root of S_m and S_r; for a=0 use B_0=S_m. There are at most r-1 of them. At P(z)=1 the expression B_a=1-(a+1)D cannot vanish for two distinct a. For all remaining common roots P is a root of unity distinct from 1, with C,D both nonzero, and |P(z)|=1, |C(z)|=|D(z)|.
+The earlier finite reduction for short-run aliases is superseded by this complete classification (the previous argument is preserved in [the original proof blob](https://github.com/FlareZ123/sniper/blob/6ab44fd94e502b35c4eff9648756c74a9fa84aac/problems/composition-downset-unimodality/im-results/two-valued-structure-agent2.md#5-effective-finite-reduction-for-rank-equivalence-on-general-fixed-rm)).
 
-The latter two conditions admit at most 4rm distinct z. Indeed (z, conjugate(z)) is a complex solution of the two polynomial equations
+**Theorem.** For fixed integers 2<=r<m, two hosts on {r,m} have equal rank polynomials if and only if their full multisets of low-run lengths, including zeros, agree. This is true without assuming equal numbers of high or low letters. Combined with Section 4, it gives the complete rank-equivalence classification on every fixed two-valued alphabet.
 
-    P(z)P(v)-1=0,    C(z)C(v)-D(z)D(v)=0,
+Proof: A=S_r, C=S_m-S_r, D=1-S_m, B_a=A^(a+1)+C H_a. The top degree of B_a is ar+m, with leading coefficient 1 and next coefficient a+1. To see the next coefficient: the top term C A^a contributes a from the second highest coefficient of A^a (valid for r>=2); if m-r>=2 there is also 1 from the second highest term of C. If m-r=1, C is a monomial and instead A^(a+1) contributes 1 at this degree. Terms C A^j for j<a are lower by at least r>=2. For a=0, use B_0=S_m directly.
 
-of total degrees at most 2r and 2m. They have no common curve component: no component of the first polynomial can have constant z, as substituting any fixed z leaves a nonzero polynomial in v. If a common irreducible component projects nonconstantly, its equation has positive degree in v, hence for generic z arbitrarily near zero there is a root v on the component (choose z avoiding finitely many zeros of the leading coefficient). The first equation forces |v| to infinity. But C(z)/D(z) tends to zero while C(v)/D(v) tends to -1, contradicting their product equaling 1 in the second equation. Bezout's degree bound now gives at most 4rm solutions. This bounds the number of possible shared roots, uniformly over a,b.
+Let K be the number of runs (one more than the number of high letters), and N the sum of their lengths. The product B_w is monic of degree rN+mK, with second coefficient N+K. Thus its degree and second coefficient determine both N and K, since m>r. Equality of rank polynomials implies equality of B_w and hence equality of N,K for the two hosts.
 
-At these nonzero shared roots, the excess multiplicity of B_a over one equals the order of vanishing of the logarithmic derivative of C/(D P^(a+1)). Its numerator is
+Now use the exact identity
 
-    C' D P - C D' P - (a+1) C D P',
+    B_a = (D A^(a+1)/(1-A)) * (1 + C/(D A^(a+1))).
 
-a nonzero polynomial of degree at most 2m+r-1 (nonzero since at infinity the logarithmic derivative is asymptotic to -(a+1)r/z). Thus the sum of excess multiplicities over these roots is at most 2m+r-1. The root zero itself has valuation min(a+1,r+1). The total multiplicity of roots of B_a that may be shared is consequently at most 4rm+2m+3r-1. Its degree is ar+m. Whenever ar+m exceeds this bound, B_a has a private root, and its exponent can be recovered uniquely from any product. In particular a>=5m+4 always suffices. For arbitrary fixed r,m, rank-equivalence testing therefore reduces to comparing the long-run multisets and the products (or prime-factor exponent vectors) of a finite collection of polynomials B_0,...,B_(5m+3). This does not claim a closed form for short-run aliases when r>1.
+Cancel the common nonzero rational prefactor (D/(1-A))^K A^(N+K) in an equality of products. Expand the remaining factors as formal power series in y=1/x at infinity. Since C/D tends to -1 and A is monic of degree r,
 
-## 6. New all-order unimodality subclass for {1,m}
+    1 + C/(D A^(a+1)) = 1 - y^(r(a+1)) + O(y^(r(a+1)+1)).
+
+If the run multisets differed, cancel all common factors and choose the smallest remaining run length a on either side. Its multiplicity is positive on exactly one side. The coefficient of y^(r(a+1)) is minus this multiplicity there and zero on the other side, because every larger run begins at strictly higher order, and any cross product begins later. Contradiction. Thus the run multisets are identical. The converse follows from defect factorization. This proof also provides a constructive recovery procedure: recover K,N from top degree and next coefficient, normalize by the common rational prefactor, and repeatedly use the smallest nonconstant power of y to recover the smallest remaining run length and multiplicity, then divide out its factors. It avoids irreducible factorization and any numerical root tests.
+
+When r=1 the top-degree/next-coefficient recovery of K,N fails, precisely allowing the extra B_m=B_0^2 alias; the independent unit-root argument in Section 4 handles this case completely.
+
+## 6. Earlier restricted unimodality argument for {1,m}
+
+**Superseded in scope:** [the full {1,m} theorem and recursive flat-block closure](all-one-m-unimodality-agent2.md) remove the run restriction entirely. This subsection is retained as a distinct LC-factor proof for its narrower subclass.
 
 For r=1, B_a=x^(a+1)+(x^2+...+x^m)(1+x+...+x^a). The exact log-concavity classification for B_a is:
 
@@ -100,4 +108,4 @@ For completeness the convolution property used here: if G is unimodal, its discr
 
 The independent checker [two_value_agent2.py](../sims/two_value_agent2.py) uses exact Python integers, greedy first-letter recurrence and literal distinct-subword sets for small hosts. Executed locally 2 December 2026: 10,743 factorizations, 567 literal-set comparisons, 31,402 exact balancing transfers, 8,188 rank-equivalence cases (both directions on all tested hosts), 287 defect log-concavity tests, 8,098 proved-subclass unimodality checks; all PASS. The analytic proofs, not the finite checks, establish the statements. A separate seeded random screen of 15,000 general hosts of 7–24 parts with maximum allowed part 3,5,10,20,50 using exact 256-bit counts (safe bound 51^24) found no counterexample to unimodality or tail log-concavity. That exploratory negative result is not proof and is not necessary to any theorem here.
 
-Next: prove arbitrary binary rank-unimodality or derive a variation-diminishing recurrence when several long runs occur; determine short-run rank aliases for r>1; compare priority of balancing and equivalence specifically against the generalized-subword literature. General Vatter Conjecture 2.6 is unresolved. No verified original-solution increment.
+Next: extend the now complete {1,m}/recursive-flat unimodality theorem to arbitrary hosts with several nonflat maximum-separated blocks; compare priority of balancing and complete rank equivalence specifically against the generalized-subword literature. The new exact replay checks 18,423 additional rank-equivalence cases for r>=2, including the recovery of K,N from the top coefficients; see [recursive_flat_agent2.py](../sims/recursive_flat_agent2.py). General Vatter Conjecture 2.6 is unresolved. No verified original-solution increment.
