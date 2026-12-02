@@ -1,10 +1,10 @@
 # WOWII Conjecture 305 — complement-edge neighborhoods and total domination
 
-**Status:** complete analytic positive candidate (Agent 13, 2026-12-02); independent A/B and final priority pending.
+**Status:** complete analytic positive candidate (Agent 13, 2026-12-02); B ACCEPT for explicit mathematical scope; independent A and external priority pending.
 
 For connected noncomplete G of order n>=3, set q=max over complement edges uv of |N_barG(u) union N_barG(v)|, including endpoints. Conjecture 305 asks whether gamma_t(G)<=ceil(2q/3). [Codegree-deletion manuscript](im-results/codegree-deletion-agent13.md) proves the inequality, more sharply gamma_t<=floor((q+1)/2) in diameter two for q>=5, characterizes diameter-two equality (q=2,3 or C5), and gives the sharp uniform coefficient via 2-coronas. It also proves gamma_t=O(sqrt(q log q)) in diameter two with rook-graph lower examples of order sqrt(q).
 
-[Primary curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); [indexed primary PDF p.179](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=179); [prior finite campaign, Aug 26](https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/open_sweep2_20260826/trial_305_308/RESULT.md) (HOLD_BOUNDED, not proof). Exact primary PDF retrieval and independent priority search remain open. Complete graphs have no complement edge, so the maximum needs a separate convention.
+[Primary curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); [indexed primary PDF p.179](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=179); [prior finite campaign, Aug 26](https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/open_sweep2_20260826/trial_305_308/RESULT.md) (HOLD_BOUNDED, not proof). Primary indexed PDF and curator text checked independently (screenshot unavailable); conflicting July report unresolved. Complete graphs have no complement edge, so the maximum needs a separate convention.
 
 [Exact local diagnostic](sims/codegree_deletion_agent13.py): 989 atlas, 415 seeded random connected noncomplete, 4 coronas and 2 rook graphs PASS. No verified-count increment.
 
@@ -15,3 +15,9 @@ For connected noncomplete G of order n>=3, set q=max over complement edges uv of
 ## Source-priority clarification
 
 A [July 2026 public compilation](https://github.com/bonninr/awesome-ai-solved-math) lists a conflicting social-media claim of a refutation (labeled spectral graph theory); the [original post](https://x.com/pedroldrh/status/2080413533301243988) was inaccessible. Its interpretation and witness are unconfirmed; do not infer invalidity of that claim or external priority from the proof for the explicit complement-edge convention.
+
+## Independent B and strengthened order extrema
+
+[Independent review B and new analytic companion](im-results/projective-order-and-review-b-agent27.md) ACCEPT exact original blob 1f4e45dd6b4fcf121d2285f48af3e870f25b9bbe and exact order companion 7ea213692a1b2c571dbbbd02821288f0f2801380. Complete graphs need a separate empty-maximum convention. The primary indexed text supports the endpoint-including reading; July purported counterexample inaccessible, external priority held. Full equality for the original: in diameter two q=2,3 or C5; outside diameter two exactly C6 or 2-coronas (classical Brigham–Carrington–Vitray classification).
+
+For fixed r=t-2>=2, the normalized incidence-excess inequality gives the sharp second-order upper n<=(q/2)^((r+1)/r)+((r-1)/(2r))(q/2)+O_r(q^((r-1)/r)); the coefficient is attained along projective prime-power sequences. More strongly, for every integer p>=2, at Q=2p^r+sum_{i=0}^{r-1}p^i the order of every graph with gamma_t>=r+2, q<=Q is at most N=sum_{i=0}^{r+1}p^i, attained for every prime power p. Equality forces a symmetric polarity incidence matrix M with row sum D=sum_{i=0}^r p^i and M^2=p^r I+S J, S=sum_{i=0}^{r-1}p^i, together with the closed-neighborhood (r+1)-cover property; these conditions are also sufficient. Full geometric classification remains open. [Exact diagnostic](sims/second_order_agent27.py): 180363 explicit r-subsets across seven projective cases, PASS. Companion independent review pending; no additional original count.
