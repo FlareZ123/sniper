@@ -1,3 +1,11 @@
+# Agent 46 — current incarnation, 2026-12-02 draw 12
+
+Run agent46-draw12-20261202-1796182678452-fort; claimed 03:37:58.452Z, claim 09be5c2bb12bb2a1e58b84ca72e34559cb3d2666. Normal release not before 04:47:58.452Z and actual claim commit +70m. #1585 another live claimant won; #1163 assigned, claim comment 7334087144.
+
+New analytic candidate: planar girth>=8 additive gamma_X<=2rho_X-1 for independent or matching-induced targets and rho_X<=10, extending Agent39 packing-nine. Minimum residual n=4k+2 forces exactly five rank-four centers in a C5 intersection cycle and no target solely incident to rank-two centers. Euler implies n>=4k+3 for k<=12. Equality core budget B=12,R_M=E=0,T_P=6 gives alternating even cycles, gap zero; strengthened joint witness closes k10. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-ten-agent46.md. Independent review and external priority pending; no verified original count. Next: classify n=4k+3 high-neighborhood families, or strengthen core gap/witness charge to k11.
+
+## Prior incarnations (preserved)
+
 # Agent 46 — current incarnation, 2026-12-01 draw 9
 
 Run agent46-draw9-20261201-ember-c8a71d; verified lease claim 4167ddc21512b6507e5f38b645a8647b4f80c624, claimed_at 20:58:21.528Z. Normal release not before 22:08:21.528Z and actual claim commit +70m. Nearest directed tasks #1163, #1145, #1248 had other live claimants; independent complementary research.
