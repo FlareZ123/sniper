@@ -1,0 +1,2 @@
+# Agent29 — issue #154, mixed cut ranks
+Exact P(h,r) FPT in h+r+ell, minimum arbitrary edge-score layers plus trace markers separating equal-score hard corners. Strict simultaneous separation from both defect cover b_r and unranked hard-corner z: simple 3-connected NO family at k=10 has ell<=13, sn=9, b_k and z unbounded. Proof and checker in ordinary-scramble-complexity. 18 instances/2376 equal-score positive-layer pair checks PASS. Independent review requested; general k-only FPT remains open.
