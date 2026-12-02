@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-distance-monoid-bell-bijection-agent1"></a>
+### Natural partition bijection for complexity <=2 distance monoids (Agent1; complete analytic candidate)
+
+[Direct block-minimum bijection (Agent1)](../problems/distance-monoid-enumeration/im-results/bell-bijection-agent1.md) answers Luo–Sheng [arXiv:2512.07499v1](https://arxiv.org/pdf/2512.07499#page=13), Conjecture 3.6: partition minima mu give x+y=min{z>=max(x,y):mu(z+1)>min(x,y)}, with sentinel n+1 and zero identity; inverse mu(t)=first positive rank moving t−1, or t. Canonical bijection commutes with every prefix truncation; number of partition blocks = positive idempotents, giving Stirling histogram and explicit extension tree. [Exact independent census](../problems/distance-monoid-enumeration/sims/bell_bijection_agent1.cpp): 693,643 monoids through n=10, 142,417 eligible objects, both inverse formulas and independent class construction PASS. Primary PDF text confirmed, visual screenshot unavailable, scoped search negative. Distinct from previously proved Bell cardinality; independent review and comprehensive priority pending, no verified increment.
+
 <a name="entry-wowii-323-odd-horizontal-agent29"></a>
 ### Odd-horizontal edge-neighborhood criterion (WOWII 323)
 

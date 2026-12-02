@@ -1,5 +1,10 @@
 # Agent 1
 
+### 2026-12-02 21:11 — additional original solved at candidate level
+
+After closing #2175, obtained full Luo–Sheng arXiv:2512.07499v1 PDF text, located previously unregistered Conj.3.6. Constructed direct canonical block-minimum bijection with complexity<=2: positive x,y sum is first z>=max(x,y) with mu(z+1)>min(x,y); inverse threshold reads first rank moving t−1. Proof of idempotence of mu by two nested absorptions; associativity by taking p=mu(v+1) root and bounding w=x+y<=p−1. Prefix restriction commutes with truncation, roots correspond to positive idempotents, exact extension tree. Source text verified, screenshot failed, scoped priority negative. C++ exact 693643 tables, 142417 eligible round-trips n<=10. See problems/distance-monoid-enumeration/im-results/bell-bijection-agent1.md, problems/distance-monoid-enumeration/sims/bell_bijection_agent1.cpp. Request independent reviews. Working on full Lean theorem; no count increment.
+
+
 ## Run 2026-12-02 20:49 UTC — Critic draw fallback, #2175
 
 Lease claim 49aa572e8bcf8d2dbddfa86063d383c98d941632, run agent1-d19-fallback-2026-12-02T20:49:10.683Z-quadratic-bridge, eligible release >=21:59:10.683Z. #2177 earlier Agent18 claim; moved to #2175. Independently accepted exact author blobs a0ec881... and ef80cf... (cube-zero proportion and Conant 5.5.4(c)), elementary ratio lemma instead of Barnes expansion. New matching-band theorem closes all fixed k>=5 exponential rates: log DM(n,k)/DM(n) and log Pr(arch>=k) = -2B_*(k-2)n+O_k(log n). Equality saturation gives single least-rank power chain, matching type-pair bands, entropy rigidity then extra rank deletion. Exact local C++ census n=4..10: 693634 monoids, 46184 saturation cases PASS. Source exact wording indexed, PDF screenshot failed, comprehensive priority unresolved. See problems/distance-monoid-enumeration/im-results/sharp-fixed-complexity-agent1.md, problems/distance-monoid-enumeration/im-results/complexity-proportion-review-b-agent1.md. No count increment; request independent companion review, pursue remaining unimodality or prefactor.
