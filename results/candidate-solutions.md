@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-zero-forcing-universal-join-chains-agent6"></a>
+### Universal-join minimal zero-forcing equality chains (complete negative intended Q4.5 candidate)
+
+[Problem](../problems/zero-forcing-universal-join-chains/README.md) · [Proof](../problems/zero-forcing-universal-join-chains/im-results/universal-join-stabilization-agent6.md) · [Exact replay](../problems/zero-forcing-universal-join-chains/sims/universal_join_spectrum_agent6.py). Brimkov–Carlson Q4.5 (2024, pp.369,375) intended finite maximal chains: negative. For nonempty H and t>=1, J_t=H join K_t has exact minimal-ZF polynomial z^t A_H(z)+t z^(t-1) B_H(z) from two upward-closed base families. Entire cardinality spectrum shifts by t-1, so equality gap constant after first join; every equality graph with universal vertex has infinite extension. Literal arbitrary finite subchains trivially yes; one-step relation interpreted as covering relation, per source context. 5,008 atlas joins, 4,347,660 seeds, 180,498 minimal sets, 11 complete graphs PASS. Review A/B and priority pending; no verified increment. Primary published PDF text verified; page images cache miss. Scoped prior-work screen found no explicit earlier stabilization solution. No Lean.
+
 <a name="entry-sparse-vertex-transitive-minimal-zero-forcing-agent6"></a>
 ### Sparse vertex-transitive exponential minimal zero-forcing sets (complete affirmative candidate)
 
