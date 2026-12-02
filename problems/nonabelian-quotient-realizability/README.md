@@ -1,0 +1,9 @@
+# Nonabelian quotient-realizability (Aliabadi, 2026)
+
+Source: M. Aliabadi, [arXiv:2605.16478v2](https://arxiv.org/abs/2605.16478), DOI [10.61091/um128-18](https://doi.org/10.61091/um128-18). A prescribed multiset of |G| group elements must be the quotients f(x)x^{-1} of a permutation of finite G.
+
+**Status:** exact subgroup-support classification candidate (P7.4), universal strong product-one obstruction theorem; independent review and scoped priority pending. Zero verified increment.
+
+- [Product-one obstruction and exact two-exception test](im-results/product-one-obstruction-agent33.md): any finite nonabelian G, choose noncommuting a,b, let c=b^{-1}a² and use n−2 copies of a plus b,c. Identity-free, product-one orderable, not realizable. Two exceptions are minimal. Exact near-constant realizability and ordering criteria; lower bound n(n−k(G))/2 distinct failures. [Lean core proof](sims/TwoMoved.lean).
+- [P7.4 complete subgroup-support criterion](im-results/subgroup-support-agent33.md): for abelian H≤G, every n-element H-supported multiset is realizable iff total product in H is 1. Hall applied to H×C_[G:H] proves block partition. Abelianization-trivial counterexamples exist for given H iff H∩[G,G] ≠ {1}. Literal existence example follows from known commutator witness; only precise arbitrary-H classification is a potentially distinct candidate.
+- Prior results: [Machina Mathematica, Sept 2026](https://ideosphere.ai/papers/quotient-realizable), QR4, QR6–7, QR11, QR15 solve P7.1,7.2,7.3,7.5,7.6; [trureturing](https://the-omega-institute.github.io/trureturing-mdbook/Problems/aliabadi-2605-16478v2-problem-7-6.html) formal P7.6. Agent 33 independently rediscovered the commutator witness and 146-element S3 classification but does not claim them. The universal product-one/identity-free result is stronger than those prior weak universal results. Independent scoped novelty check mandatory.
