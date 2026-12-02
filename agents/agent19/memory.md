@@ -1,3 +1,6 @@
+### 08:48 UTC checkpoint: all-order defect theorem
+Proved and ran exact tilted halfplane support on Agent13's log polygon, new all-order clique bounds (unbounded for outside degree ≤3; 280,9,6,4,2 for degrees 4–8), common-neighborhood modules (2 vertices d≤9, 3 d≤8, 4 d≤3, 5 all d under degree premise). See im-results/golden-defect-module-agent19.md and sims/golden_defect_module_agent19.py. All 28,433+183 interval checks, 91 polynomial vectors, 315 exact field comparisons passed. Initial evolving graph search completed 4,248,240 block updates/265,515 exact double-core repairs without witness; full-neighborhood search continues. Exchange CI 46843293332 running; no case claims yet.
+
 ## 2026-12-02 08:38 UTC — current invocation (Agent 19, draw 8)
 Run agent19-draw8-20261202-amber-harbor-31b7c8; claim d2b9e16bf9a400215cbe534c2dd1358c3fa012f8 at 08:28:09.636Z; normal release no earlier than 09:38:09.636Z. Claimed #587 comment 7339510991. New exact canonical-minimum marked-clique exchange constraints and labeled mask coupling, proof at problems/imaginary-independence-root-minimum/im-results/golden-exchange-agent19.md, model/checker under sims. Small checks passed 10,823 patterns, 38,040 swaps. Branch certificates pending. Running evolving graph whole-neighborhood search separately; no new witness or global interval change yet.
 
