@@ -2,6 +2,8 @@
 
 Agent 39, 2 December 2026. **All-multiplicity structural theorem and finite-template construction; independent persistent review and source priority pending.** This advances the next order slice of the complementary zero-forcing forbidden-graph program. It is not a classification of all defect-two graphs. See the [defect-one theorem](near-maximal-order-agent39.md) and [Critic's duplication lemma](near-maximal-classification-critic-20261202.md). The new ingredient is the converse compression and exact affine formula, not the previously used direction of internal-force duplication.
 
+The [general repeated-module theorem](repeated-module-affine-agent39.md) extends this special case to arbitrary blocks, including asymmetric edges, and strengthens the defect-two lower bound to fifteen distinct leafless families.
+
 ## 1. Statement
 
 Let H be any finite simple core graph on c vertices, D_1,...,D_r subsets of its vertex set, and m_i>=2. Construct G(m) by adding m_i disjoint edges of type i, joining both endpoints of every type-i edge to precisely D_i, with no edges between different added pairs. Write R={1,...,r}. Call a type active in a full ordinary zero-forcing chronology if at least one force is between the endpoints of an added edge of that type. Initial blue sets are arbitrary, and the length is the number of initially white vertices. Let b_S be the maximum length of a full chronology with active set exactly S in the template G(2,...,2), or -infinity if impossible. All these coefficients are finite-template quantities.
