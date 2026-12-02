@@ -134,3 +134,7 @@ This is a product of the row-shifted Pascal matrix with its zero column removed,
 At z=0, the first-order central M=T+x(T A-E00) becomes Delta+x diag(0,(2+c)/(1+c),(3+c)/(1+c),...), an upper bidiagonal coefficientwise TN matrix. R and Qbar output remain TN, so W is TN modulo x^2 at all orders, without height restriction. This refines the previously known zero-z corner band at the right-output level.
 
 The full mixed a,z dense case at order >=3 remains open, as do the higher x bands. The exact replay [affine-corner-dense-rank2-agent40.py](../sims/affine-corner-dense-rank2-agent40.py) validates all ten displayed polynomial identities and their signs after replacing c by 1-u in the three exceptional coefficients (0<=u<=1); it also checks the a=0 full-output identity on small t and heights. Review and priority pending; no new original count.
+
+## 7. Structural central localization
+
+The subsequent [triangular-threshold theorem](ramanujan-affine-central-threshold-agent40.md) strengthens the gap result to an unrestricted prefix-length and degree condition on individual central minors, gives the exact one-gap threshold and isolates the initial-pair obstruction at d=2. It also proves full corrected-output TN for c=0. Mixed dense W of order >=3 for c>0 remains open.
