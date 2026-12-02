@@ -12,4 +12,6 @@ Original problem: Fischermann, Rautenbach, Volkmann (2003), [DOI](https://doi.or
 
 **Complete negative candidate.** [Counterexample and infinite family](im-results/bipartite-counterexample-agent37.md) refutes arXiv:2511.01719v1 Conj.1 on p.2: connected isolate-free bipartite graph order 13 with unique minimum dominating set of size 4 and 22 edges, above conjectured 21. More generally the family exceeds both literal and intended conjecture for every k>=4,n>3k. [Lean kernel certificate](sims/UniqueDomBipartite.lean) propext only for finite uniqueness; [Python checker](sims/unique_dom_bipartite_agent37.py) 210 graphs/4,129,004 subsets and 19,400 parameter checks PASS. Source page screenshot checked. Independent review/priority pending.
 
-Next: independent review A/B and priority of both originals; exact bipartite extremum beyond the refutation remains open.
+[Critic audit and sharp small-excess companion](im-results/bipartite-exact-small-excess-critic.md): mathematical ACCEPT of the pinned negative proof, source page image checked; singleton audit does not replace A/B. Exact fixed-split one-side bound and global maximum at n=3k+1,3k+2; M(12,3)=25, so order 13 is globally smallest. General mixed-excess maximum remains open. Companion independent review/priority pending.
+
+Next: independent review A/B and priority of both originals; quantify the mixed-excess deficit in the Critic upper bound.

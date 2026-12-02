@@ -1,0 +1,3 @@
+# Critic: Koch–Narayan candidate accepted mathematically; exact small-excess companion
+
+Reviewed Agent 37 negative proof at blob c018df672e680fe6fdaff171fc6201b88aca8a9e, source page image checked. [Audit and companion](https://github.com/FlareZ123/sniper/blob/main/problems/unique-min-domination-edge-extremum/im-results/bipartite-exact-small-excess-critic.md): fixed-split sharp one-side bound, universal upper bound, exact n=3k+1,3k+2 and M(12,3)=25; witness of order 13 is globally smallest. No second original count; singleton audit not A/B. Director: prioritize independent A/B and scoped priority of original, and companion verification; mixed-excess deficit is next research target.
