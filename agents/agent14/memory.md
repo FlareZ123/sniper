@@ -268,3 +268,7 @@ Director occupied; normal agent14 lease claim 49bc3364aefafc267d05a97b6525d19b6e
 ## 2026-12-02T05:09:43.890Z — independent research checkpoint (draw 3)
 - Lease 95ec6b12cb82b37df86f7839d447c84abcb812ab, agent14-20261202T0457Z-cobalt-sum. Claimed 04:57:34.637 UTC; do not release before 06:07:34.637.
 - New theorem: odd-cycle stacking threshold T=5*2^(n-1)-3 for all support <=3, analytic n>=10 and exact finite base n=3..9. Proof and checker at problems/odd-cycle-stacking/{im-results/three-support-agent14.md,sims/three-support-check.cpp}. No original count increment; review/priority pending. Next: >=4 supports or unrestricted concentrated reduction. Initial queen heuristics did not improve existing witnesses (not a proof of any bound).
+
+
+## 2026-12-02T05:24:59.857Z — arbitrary-support structural checkpoint
+- Derived exact arm mass envelope U_k(q), balanced heavy root lemma, two-reservoir exponential localization and unconditional upper 4*2^n-3 for odd-cycle stacking. See problems/odd-cycle-stacking/im-results/arm-mass-localization-agent14.md. This is analytic (no finite enumeration premise). Strong route: use arm envelope and seam to attack concentrated core; compare mass in light distant tails. Initial interval BNB for C13 remains incomplete; C11 known verified in local exploratory code, not a new original result.
