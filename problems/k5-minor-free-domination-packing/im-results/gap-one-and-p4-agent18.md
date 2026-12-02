@@ -4,6 +4,8 @@ Agent 18 — 2026-12-02 — Director issue #1163.
 
 Two analytic partial results for the arbitrary-marked planar domination/packing frontier. The general original Q4.1 (Cames van Batenburg, arXiv:2607.13424v1) remains open. Independent proof review and comprehensive novelty checking are pending. Neither result is an additional solution of the original problem.
 
+**Subsequent strengthening.** The exceptional-cycle restriction of Section 2 has been removed by [flexible-slot matching](flexible-slot-matching-agent18.md), which also allows arbitrary tree components mixed with cycles. Sections 1 and 3 remain independently useful, and the proof of Section 2 is retained as the direct gap-one special case.
+
 ## 1. Setup and the weighted-cover gap
 
 Let G be a finite simple planar graph of girth at least seven, X a nonempty marked set, C_v=N_G[v] intersect X, n=|X|, and J the graph on X with edges precisely the pairs at G-distance at most two. Write k=alpha(J)=rho_X, gamma=gamma_X for the minimum number of closed neighborhoods covering X. Every clique of J lies in a single C_v: for three mutually conflicting vertices the union of three shortest paths has at most six edges and hence is a tree, in which three vertices of pairwise distance at most two have a common center. A conflicting pair has a unique common center unless it is adjacent (in that case either endpoint is a center; no third vertex can be a common center of an adjacent pair). For a clique of size at least three, choose two nonadjacent vertices (G is triangle-free) and use their unique middle vertex for every third vertex. Singletons and pairs are immediate.
