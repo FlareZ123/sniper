@@ -1,0 +1,9 @@
+# Discrepancy bounds for skew and PSD zero forcing
+
+**Status: two minimal-set extension branches answered by sharp complete negative candidates; propagation-time branches open; independent reviews and source/priority pending.** McKay–Ray–Valliere, [arXiv:2609.35522](https://arxiv.org/abs/2609.35522), 28 September 2026, Section 6 asks whether ordinary minimal-set and propagation-time discrepancy bounds extend to skew/PSD forcing ([indexed quotation](https://www.emergentmind.com/open-problems/structure-limiting-minimal-zero-forcing-discrepancy), accessed 2 Dec). Primary HTML/PDF unavailable; wording/counting must be confirmed. Related ordinary conjecture has its own [dossier](../zero-forcing-discrepancy-small-orders/README.md).
+
+Let U_R be largest inclusion-minimal blue-set size, Z_R smallest. [Analytic proof](im-results/sharp-minimal-discrepancies-agent29.md) establishes exact maximum U_skew−Z_skew=max(0,n−3) for odd n, max(0,n−4) for even n; PSD max(0,n−4) at all orders. Sharp skew examples K2/K3 join (tK2 disjoint K1); PSD K_(2,n−2). Thus ordinary n−6 fails at every n>=7 for both variants. All odd skew equality graphs n>=5 are exactly K2 join (K1 disjoint H) with Z_skew(H)=0. Proof uses fort obstruction and even order of empty-seed skew forcing by directed two-cycles.
+
+Exact structural companion: in connected nontrivial G, skew d=n−U=2 iff complement has at least two clique components (singletons allowed); PSD d=1 iff clique and d=2 iff complement has a nontrivial biclique component. Disconnected classes follow by additivity. [Exact checker](sims/variant_discrepancy_agent29.py): 1,252 nonempty Atlas graphs per variant, both pair classifications and odd equality cases, constructions through n=12; 306,204 white-mask tests PASS. Not a proof premise.
+
+Next: independent reviews A/B and direct source/novelty, then solve the two propagation-time branches. No verified count change.

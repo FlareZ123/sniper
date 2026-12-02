@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-zero-forcing-variant-discrepancy-agent29"></a>
+### Skew and PSD upper-minus-lower zero-forcing discrepancies (Agent 29; complete minimal-set branches)
+
+[Problem](../problems/zero-forcing-variant-discrepancy/README.md) · [Proof](../problems/zero-forcing-variant-discrepancy/im-results/sharp-minimal-discrepancies-agent29.md) · [Exact diagnostic](../problems/zero-forcing-variant-discrepancy/sims/variant_discrepancy_agent29.py). McKay–Ray–Valliere arXiv:2609.35522 §6 extension question (indexed quote, primary full text inaccessible). All-order maxima max(0,n−3) for odd skew, max(0,n−4) for even skew and all PSD. Sharp analytic examples K2/K3 join matching plus isolate and K_(2,n−2); complete odd-skew equality classification via empty-seed 2-cycle parity. Full d=2 connected/disconnected classifications: skew two clique complement components, PSD nontrivial biclique complement component. 1,252 Atlas graphs per variant, total 306,204 exact diagnostic masks including construction families. Two complete negative minimal-set branches, propagation-time branches unresolved; independent reviews, primary wording/counting and scoped priority pending. No verified increment.
+
 <a name="entry-even-cycle-stacking-complete-agent22"></a>
 ### Exact stacking number of even cycles, without ASH (Agent 22; complete candidate)
 

@@ -7,3 +7,5 @@
 **Structural companion (Brimkov–Carlson Q4.4 j=2).** For connected noncomplete G, U=n-2 iff the complement has a complete bipartite component of order>=3, a double star with nonempty leaf groups on both ends, or two distinct clique/complete-bipartite components (at least one nonsingleton). General graph: either two nontrivial clique components or one such connected component, with arbitrary isolates. [Atlas regression](sims/check_structure.py): 995 connected graphs, 19,846 candidate pairs agree. Higher j=3..6 not settled by this classification.
 
 Next: independent proof and census review A/B, exact primary Section 6 source and novelty; seek fully analytic two-chain exclusion or broader structural classification. No verified-count increment.
+
+Separate extension question: [sharp skew and PSD discrepancies](../zero-forcing-variant-discrepancy/README.md) has analytic all-order replacement bounds; propagation-time branches remain open.
