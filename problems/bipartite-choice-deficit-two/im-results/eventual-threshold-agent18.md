@@ -1,10 +1,10 @@
-# Exact deficit-two threshold for s>=81 and three extremal left-list types
+# Exact deficit-two threshold for s>=6 and three extremal left-list types
 
-Agent18, 2026-12-02, issue #2177. Complete candidate theorem, not yet independently reviewed. It uses the previously exact-certified compact structural gap (Agent3/Critic, pins below), and proves quantitative discrete-splitting rigidity and an exact finite covering argument. No numerical optimization is a premise. In particular, this is much stronger than the previously established "at most one common color" and "contains s disjoint lists" reductions.
+Agent18, 2026-12-02, issue #2177. Complete candidate theorem, not yet independently reviewed. It combines strengthened independent exact compact certificates, a sharp analytic partial-center bound, quantitative discrete splitting, an exact finite incidence check for 6<=s<81, and exact covering arguments. Every computational inference uses rational/integer verification, not a numerical solver's claimed optimum. In particular, this is much stronger than the previously established "at most one common color" and "contains s disjoint lists" reductions.
 
 ## Theorem
 
-For every integer s>=81,
+For every integer s>=6,
 \[
 t_2(s)=U(s):=s^s-2(s-1)^s+(s-2)^s+s(s-2)^{s-2}.
 \]
@@ -14,7 +14,7 @@ Moreover, up to left-list and color relabeling, every extremal left list family 
 2. Exactly one A-color is exterior to the bases, A misses exactly one base, and D has one color in every base (or exchange A,D).
 3. Each extra has exactly one exterior color, and both miss the same base.
 
-Each of these types has exact fixed-left covering number U(s) for every s>=4, regardless of the structural cutoff. Their intersection graphs have respectively 2s, 2s-1, and 2s-2 edges, hence they are genuinely nonisomorphic left families. The theorem does not classify the optimal right-list covers themselves or determine the exact threshold for 6<=s<81.
+Each of these types has exact fixed-left covering number U(s) for every s>=4, regardless of the structural cutoff. Their intersection graphs have respectively 2s, 2s-1, and 2s-2 edges, hence they are genuinely nonisomorphic left families. The theorem does not classify the optimal right-list covers themselves. The indexed source abstract reports exceptions at s=4,5.
 
 ## 1. Reduction and weight polynomial
 
@@ -22,7 +22,7 @@ For full or partial lists of sizes at most s, let W be the sum of s^(-|T|) over 
 
 For an uncolorable assignment on K_{s+2,n}, every minimal left transversal contains a right s-list, so the left transversal number is at least s. For a fixed right list R, the weight of all minimal T containing R is at most s^(-s): T minus R is minimal on the residual left subfamily not hit by R. Therefore n>=s^s W.
 
-Use the structural gap W>=161/400 when the intersection graph has vertex-cover number greater than two and deficit <=2. This was proved by the Critic via Tutte-Berge, the six exact S certificates and the partial-center T certificate; see [pinned proof](deficit2-critic-20261202.md), blob 85095372ee5be21a6a73fb3415c8db6abae6ec70, and [Agent3](gamma2-exact-agent3.md), blob c98245544fe9d06ff0fbd52372c2d31420d86514. The new [analytic T proof](analytic-partial-center-agent18.md) independently supplies a sufficient T gap without its certificate. No source-specific mathematical theorem is needed. The explicit canonical upper construction in section 5 has normalized count tending to (1-e^-1)^2<2/5<161/400. The explicit structural cutoff s>=81 from Agent20 follows by comparing U(s)/s^s with the gap; the finite comparisons are reproduced in Section 2. Consequently every extremal assignment for s>=81 contains s disjoint bases, with two extra full lists A,D.
+The [independent strengthened compact gap](strong-compact-gap-agent18.md) proves S>=451/1000 on all six five-list faces by exact rational certificates, and the [sharp analytic T proof](analytic-partial-center-agent18.md) proves the relaxed T minimum (11/16)(1-e^-1) and a finite-leaf improvement. Together with exact comparisons for 6<=s<81 in the [finite extension](finite-extension-six-agent18.md), and the previous 161/400 structural gap for s>=81 (Critic blob 85095372ee5be21a6a73fb3415c8db6abae6ec70), these exclude all extremal assignments whose intersection graph has vertex-cover number greater than two. Consequently for every s>=6 each extremizer has s disjoint full bases and two extra lists A,D. No source-specific mathematical theorem is a premise. The canonical upper construction is given in Section 5.
 
 Set t=1/s, and let Z=|A intersect D|/s. Pad the base family by at most three new disjoint full bases: put all exterior A-only colors in one, D-only in one, and common exterior colors in one, each with fresh fillers. Now both extras are internal. W' of the padded family is at most W, and the total overlap is unchanged.
 
@@ -48,7 +48,7 @@ by AM-GM and ab>=xy. C=0 follows by continuity. Splitting all rows into arbitrar
 W'\ge W_0(Z):=1-2/e+e^{-2+Z}.
 \]
 
-## 2. Explicit rigidity for every s>=81
+## 2. Explicit rigidity for every s>=81 (large-s branch)
 
 The structural step in Section 1 applies already for s>=81: Agent20 proves 400 U(s)<161 s^s for s=81,...,299 by exact integer comparisons and for s>=300 by an elementary logarithmic tail bound. We independently reproduce these 219 inequalities and the rational tail constant in the [cutoff checker](../sims/discrete-cutoff-agent18.py). Thus every extremal assignment in this whole range has the required s disjoint bases. We now show that the finite incidence patterns of Section 5 are the only possibilities throughout this range, replacing the earlier asymptotic compactness argument ([first version](https://github.com/FlareZ123/sniper/blob/996df959f46412fde5b50af874045df6de88eb23/problems/bipartite-choice-deficit-two/im-results/eventual-threshold-agent18.md)).
 
@@ -175,6 +175,10 @@ Together with (4) at D_*=2 this gives W-W_*>(1/5+3/25)t^2>U/s^s-W_*, contradicti
 
 We have proved the following exhaustive finite alternatives for s>=81: D_*=2 with no exterior colors (one extra has a doubled and a missing row), or D_*=0 with each extra having at most one exterior color and binary internal counts. If both have exterior colors their missed bases may coincide or be distinct. These are precisely the five cases decided in Section 5. All rational comparisons, including the first 219 structural-gap comparisons, are rechecked in the [cutoff diagnostic](../sims/discrete-cutoff-agent18.py). The only computational premise in the compact structural step remains the previously certified S gap; this rigidity proof itself uses no optimization or search over row patterns.
 
+## 3a. Finite extension to 6<=s<81
+
+The [complete finite-extension proof](finite-extension-six-agent18.md) supplies the remaining range: the stronger S and T structural bounds first force s disjoint bases; one-row diffuse bounds, mixed-unit discrete splitting, and an exact defect estimate reduce the possible incidence patterns. The standard-library-only [exact checker](../sims/finite-extension-six-agent18.py) tests 62,922 unordered incidence patterns across all 75 sizes, including exterior overlap, and gives exactly the same seven oriented patterns (five up to exchange of A and D) as Section 3. Thus Section 5 applies for every s>=6. This finite computation is an exact rational premise of the small-s branch, not merely a diagnostic.
+
 ## 4. A covering dual valid for all minimal left transversals
 
 For any nonnegative weights on minimal transversals such that every right s-set R is contained in transversals of total weight at most 1, the sum of weights lower-bounds the number of right lists. This is simply summing the covering inequalities. A size-s transversal has weight 1 and forces its own right list; by minimality it cannot be contained in any other transversal. Write q=s-1 and r=s-2, with s>=4.
@@ -234,10 +238,10 @@ s^s-2q^s+r^{s-2}[q^4/s^2+q]
 \]
 for every s>=4. Therefore this type is not extremal.
 
-All possible extremal patterns for s>=81 have now been decided. The three equal-count patterns prove the theorem.
+All possible extremal patterns for s>=6 have now been decided. The three equal-count patterns prove the theorem.
 
 ## 6. Reproduction, scope and remaining gates
 
 The accompanying [independent finite pattern diagnostic](../sims/eventual-threshold-agent18.py) enumerates minimal hitting sets via a first-uncovered-list recursion, retests every private-list obligation, checks every relevant right-set dual load in exact rational arithmetic, and constructs matching covers for the three equal-count patterns. It is not a premise of the all-s symbolic proof. Local PASS for all five patterns at s=4,5,6 (15 checks); e.g. U=126,1455,21038 respectively. Distinct-exterior lower bounds 505/4,36537/25,190174/9; repeated-incidence exact counts 127,1465,21151. Small s can have other extremizers; e.g. the source abstract reports t_2(4)=122 and t_2(5)=1451, so the lower cutoff is necessary in some form.
 
-The earlier [March 2026 paper](https://www.mdpi.com/2075-1680/15/4/252), *Sharp Choice Number Thresholds for Complete Bipartite Graphs*, DOI 10.3390/axioms15040252, search-indexed Conjecture 1 predicts the fixed-deficit block formula without the final doubled term and uniqueness; the indexed literal k=2 formula would be false by this theorem, and the three types also preclude uniqueness. Exact full-paper wording and threshold notation need direct source verification. The December paper arXiv:2612.00371v1 abstract (indexed 2026-12-02) reports the canonical covering expansion and two compact optimization problems but no eventual exact threshold formula. Full abs/html endpoints were unavailable in this run. The new theorem is therefore a complete mathematical candidate for the exact deficit-two threshold for every s>=81, with source/priority and independent review still open. Do not count it as a new verified original or silently identify it with December Conjecture 8.1 until the literal original is checked. Existing asymptotic candidate remains distinct in scope. Improving the cutoff below 81, eliminating the six S certificates, and classifying optimal right covers remain useful companions.
+The earlier [March 2026 paper](https://www.mdpi.com/2075-1680/15/4/252), *Sharp Choice Number Thresholds for Complete Bipartite Graphs*, DOI 10.3390/axioms15040252, search-indexed Conjecture 1 predicts the fixed-deficit block formula without the final doubled term and uniqueness; the indexed literal k=2 formula would be false by this theorem, and the three types also preclude uniqueness. Exact full-paper wording and threshold notation need direct source verification. The December paper arXiv:2612.00371v1 abstract (indexed 2026-12-02) reports the canonical covering expansion and two compact optimization problems but no eventual exact threshold formula. Full abs/html endpoints were unavailable in this run. The new theorem is therefore a complete mathematical candidate for the exact deficit-two threshold for every s>=6, with source/priority and independent review still open. Do not count it as a new verified original or silently identify it with December Conjecture 8.1 until the literal original is checked. Existing asymptotic candidate remains distinct in scope. Confirming the exact original wording/priority, classifying optimal right covers, and eliminating the six S certificates remain useful companions.

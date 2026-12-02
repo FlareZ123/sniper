@@ -1,67 +1,71 @@
-# Analytic replacement for the partial-center T gap
+# Sharp analytic partial-center bound and finite-leaf improvement
 
-Agent18, 2026-12-02, #2177. Independent new analytic bound Omega_T>=403/1000, sufficient for the outside-two-base structural gap 161/400 and the asymptotic threshold. The existing certificate has stronger numerical bound 407/1000, retained; this proof eliminates the need for the T certificate in the complete threshold argument, not the six S certificates.
+Agent18, 2026-12-02, #2177. This supersedes the earlier 403/1000 analytic lower bound (historical proof at commit 996df959f46412fde5b50af874045df6de88eb23). The relaxed T-domain infimum is exactly (11/16)(1-e^-1), about 0.43458. No moment certificate is required for T. The finite-leaf improvement below gives the required structural gap even at s=6,7,8.
 
-## Partial triangle and exact center contribution
+## 1. Exact marked-triangle expansion
 
-Let three full lists A_1,A_2,A_3 have no common color. Let B be a partial fourth list of normalized size a=1-c, 0<=c<=1, with no genuine private color. Use normalized color masses; rational points are actual list families, and the polynomial inequalities extend to real masses. Let b_i be marked (in B) singleton-support mass on triangle row i, and p_i marked pair-support mass on the two rows other than i. Put p=sum p_i, q=sum b_i=a-p, h=1-p=q+c. Unmarked row sizes are m_i=h-b_i+p_i. Let w be the triangle's minimal transversal weight and v the weight after adjoining B.
+Let three full lists A_1,A_2,A_3 have no common color. All masses are cardinalities divided by s. Let B be a partial fourth list of normalized size a in [0,1], with no genuine private color. Mark the colors in B. Write b_i for the marked singleton-support mass on triangle row i, p_i for the marked pair-support mass on the other two rows, and set p=sum p_i, q=sum b_i=a-p, h=1-p. Thus n_i=h+p_i is the mass on row i before removing marked singletons; m_i=n_i-b_i is its unmarked mass. Let r_i denote unmarked pair mass on the rows opposite i, and u_i=m_i-r_j-r_k be unmarked singleton mass. Write w for the triangle weight and v for the weight with the partial fourth list added.
 
-For two partial lists of row sizes m,n in [0,1] and common mass x the weight is x+(m-x)(n-x). Therefore it is at least
+The exact polynomial for v is
 \[
-f(m,n)=mn-(m+n-1)_+^2/4,
+v=\sum_i b_i[m_jm_k+(1-m_j-m_k)r_i+r_i^2]
++\sum_i p_i(m_i+b_i)+\sum_{i<j}p_ip_j+
+\sum_{i<j}b_i b_j u_k+b_1b_2b_3,
 \]
-which is nondecreasing in each row size (differentiate on either region, or use the minimum over feasible x).
+where j,k opposite i in the first sum and k opposite i,j in the last sum.
+Indeed each minimal transversal has a marked color. With precisely one marked singleton, choose any minimal cover of the two residual unmarked rows; its weight is the two-list polynomial in brackets. With precisely one marked pair, choose one unmarked color on the opposite row. With multiple marked colors, every marked color must have a private triangle row (the center is no longer private); the possibilities are two distinct marked pairs, a marked pair plus opposite singleton, two marked singletons plus the opposite unmarked singleton, or three marked singletons. This proves the exhaustive polynomial, including zero masses.
 
-Partition minimal extended transversals by number of marked colors. With exactly one marked singleton from row i, the rest is any minimal transversal of the two residual unmarked lists, so its contribution is >=b_i f(m_j,m_k). With exactly one marked pair of type p_i, the contribution is p_i m_i. With at least two marked colors, count all covers of the triangle by two marked pairs or a marked pair and opposite singleton; these are minimal. Other nonnegative contributions can be discarded. Thus
+Substitute the expressions for u_i. The coefficient of r_i is b_i(1-n_j-n_k)=b_i(-1+p+p_i). The quadratic r_i^2-(1-p-p_i)r_i is at least -(1-p-p_i)_+^2/4. The terms without r_i from the singleton contributions are exactly prod n_i - prod m_i, and the pair contributions are p-e_2(p_1,p_2,p_3). Hence
 \[
-v\ge \sum_i b_i f(m_j,m_k)+\sum_i p_i(m_i+b_i)+\sum_{i<j}p_i p_j
-\ge \sum_i b_i f(h-b_j,h-b_k)+p-p^2/3.
+v\ge \prod_i n_i-\prod_i m_i+p-e_2-\tfrac14\sum_i b_i(h-p_i)_+^2.
 \]
-Here the pair part equals p-p^2/2+(sum p_i^2)/2, and monotonicity gives the singleton bound. The triangle bound w>=11/16 follows directly from the three-list square identity below. The same identity for partial row sizes m,n,l and singleton masses u,v0,w0 is
+We have prod n_i=h^2+h e_2+e_3, e_2<=p^2/3, e_3>=0, prod m_i<=(1-(a+p)/3)^3 by AM-GM (their sum is 3-a-p), and the square loss is at most (a-p)(1-p)^2/4. Therefore
 \[
-4 W_3=2(mn+ml+nl)-m^2-n^2-l^2+
-(w_0-u-v_0+2uv_0)^2-4u(1-u)v_0(1-v_0).
+v\ge V(p,a):=1-p+p^2-p^3/3-(1-(a+p)/3)^3-(a-p)(1-p)^2/4.
 \]
-This follows by solving the three row-sum equations for pair masses and expanding the minimal covers (two pairs; one pair and opposite singleton; three singletons). For full rows the constant is 3 and the negative term is >=-1/4.
+Expand:
+\[
+V(p,a)=V_0(a)+p(a^2/9-a/6+1/4)+p^2(1/6-5a/36)-5p^3/108,
+\quad V_0(a)=3a/4-a^2/3+a^3/27.
+\]
+The first coefficient is at least 3/16 (complete the square), the second at least 1/36, and p<=1. Thus the difference is nonnegative, strictly positive if p>0. This proves the simple universal bound v>=V_0(a).
 
-## A symmetric cubic bound
+For the unmarked triangle alone the normalized singleton masses U_1,U_2,U_3 determine the pair masses by the three row-sum equations. Expanding its minimal transversals (two distinct pairs, one pair and the opposite singleton, three singletons) gives
+\[
+4w=3+(U_3-U_1-U_2+2U_1U_2)^2-4U_1(1-U_1)U_2(1-U_2).
+\]
+Since 0<=U_i<=1 this implies w>=w_0:=11/16, with equality at all singleton masses 1/2 and all pair masses 1/4.
 
-For q>0 write t_i=b_i/q, sum t_i=1. The elementary Schur inequality of degree three gives 1+9t_1t_2t_3>=4 sum_{i<j} t_i t_j. Consequently
-\[
-q\sum b_i^2-\tfrac14\sum b_i^3+3b_1b_2b_3\ge 5q^3/12.
-\]
-Indeed after division by q^3 the left is 3/4-5e_2/4+9e_3/4 and the difference from 5/12 is (4-15e_2+27e_3)/12 >=(1-3e_2)/12>=0. For q=0 trivial.
+## 2. Sharp diffuse T minimum
 
-In f(h-b_j,h-b_k) the product term is c^2+c(q+b_i)+q b_i+b_j b_k and its subtracted square is (c-p+b_i)_+^2/4. Put u=c+b_i<=h. For p<=1/2,
+On the entire interval [0,1], we claim V_0(a)>=w_0(1-e^-a). The degree-five alternating exponential bound and a<=1 give 1-e^-a<=a-a^2/2+a^3/6-a^4/30. The difference is at least
 \[
-(u-p)_+^2\le (1-p/h)^2 u^2\le (1-p/h)u^2.
+a(1/16+a/96-67a^2/864+11a^3/480).
 \]
-For p<=1/4, the stronger bound (1-p/h)^2<=1-5p/(3h) holds since p/h<=1/3. Use multiplier k=5/3 if p<=1/4 and k=1 if 1/4<=p<=1/2. Then
-\[
-\sum_i b_i f(h-b_j,h-b_k)
-\ge qh(3h/4-q/3)+\frac{k p}{4h}q(c+q/3)^2.
-\]
-In fact the baseline expansion is 3c^2 q/4+cq^2+(c/2)sum b_i^2+q sum b_i^2-(sum b_i^3)/4+3b_1b_2b_3, bounded by 3c^2q/4+7cq^2/6+5q^3/12; the gain uses sum b_i(c+b_i)^2>=q(c+q/3)^2 (Cauchy/Jensen).
+The function a^2(67/864-11a/480) is increasing on [0,1] and its endpoint value 67/864-11/480 is less than 1/16. Thus the claimed inequality is strict for a>0.
 
-Thus v>=L(c,p), where
+In the diffuse T-domain, F=w+(v-w)e^{-(1-a)}. It follows that
 \[
-L(c,p)=p-p^2/3+qh(3h/4-q/3)+k p q(c+q/3)^2/(4h).
+F\ge w_0(1-e^{-(1-a)})+V_0(a)e^{-(1-a)}
+\ge w_0(1-e^{-1}).
 \]
-For p>=1/2 the pair contribution alone is >=5/12 and suffices. For p<=1/2, since q=h-c and (h+2c)^2>=h^2,
-\[
-L(c,p)\ge L(0,p)-c(h^2/12+kph/36)-c^2 h/3,
-\quad L(0,p)=p-p^2/3+5h^3/12+kph^2/36.
-\]
-For p<=1/4, k=5/3: L(0,p)=(-40p^3+89p^2-22p+45)/108. At p=1/7 its value is 415/1029, derivative 4/441; second derivative (89-120p)/54>=1 on [0,1/4]. Hence L(0,p)>=415/1029-8/441^2>403/1000. The loss coefficient h^2/12+kph/36 is <=53/576, since ph<=3/16. For 1/4<=p<=1/2, k=1: L(0,p)=59/147+(7p-1)^2(27-14p)/1764, which is increasing on this interval (differentiate), and at p=1/4 equals 157/384>403/1000. The loss coefficient <=13/144<53/576, using ph<=1/4.
+Equality is possible at the boundary a=0, v=0, with the triangle attaining w_0. Thus the relaxed T-domain minimum is exactly w_0(1-e^-1). A genuinely connected configuration has a>0, so cannot attain equality; diffuse leaf masses can approach the boundary.
 
-Set K=403/1000 and w_min=11/16. For c in [0,1],
-\[
-(53/576)c+c^2/3\le (w_{\min}-K)(c+c^2/2)\le (w_{\min}-K)(e^c-1).
-\]
-The first inequality is linear after division by c>0 and holds at both endpoints: 53/576 <= w_min-K=569/2000, and 245/576 <= (3/2)(569/2000). Therefore
-\[
-F=w+(v-w)e^{-c}=e^{-c}[v+w(e^c-1)]\ge K.
-\]
-For p>=1/2 the same conclusion follows from v>=5/12 and w>=11/16. This includes c=1 (empty center), c=0, zero singleton/pair masses and every boundary; no positivity denominator except h>=1/2 in the first case.
+## 3. Actual center and finitely many leaves
 
-The Critic's private-center elimination is directly valid: if genuine private mass d is discarded, v=v'+d w_miss and w-v'<=w_miss. Thus w+(v-w)e^{-c} >= w+(v'-w)e^{-(c+d)} by 1-e^-d<=d. In the actual triangle-plus-leaves structural case the leaf product is at most e^-c and v<=w. Hence the analytic bound applies without assuming private mass zero in the original family. It replaces the numerical T certificate for the threshold proof (403/1000>161/400>(1-e^-1)^2). The six S faces remain exact-certified, not replaced by this argument.
+In the actual triangle-plus-center-plus-leaves configuration, let the center have internal triangle mass a, genuine private mass d, and overlap masses a_i on the m leaves. All leaves have no other intersections. Thus a+d+sum a_i=1. Let v' be the weight with only the internal part of the center adjoined to the triangle. If w_miss is the weight of triangle transversals missing that internal part, adjoining the private center colors yields exactly v=v'+d w_miss, and w_miss>=w-v' (triangle transversals meeting the internal center are included in v'). Since v'<=w by the weighted list-adjoining inequality, the exact leaf decomposition yields
+\[
+W=w+(v-w)\prod_i(1-a_i)
+\ge w+(v'-w)(1-d)\prod_i(1-a_i).
+\]
+For a family of s+2 left lists, m<=s-2. Pad the m+1 factors (private plus leaves) with factors 1 up to s-1 factors. By AM-GM their product is at most P_s(a)=(1-(1-a)/(s-1))^{s-1}. It is also at most e^{-(1-a)}. With w>=w_0 and v'>=V_0(a),
+\[
+W\ge F_{s-1}(a):=w_0+(V_0(a)-w_0)P_s(a)
+\]
+and W>=w_0(1-e^-1) by Section 2. The finite polynomial is significantly better at small s.
+
+For s=6,7,8 all Bernstein coefficients of F_{s-1}(a)-U(s)/s^s on [0,1] are positive, where U(s)=s^s-2(s-1)^s+(s-2)^s+s(s-2)^{s-2}. The exact rational checker [finite-extension-six-agent18.py](../sims/finite-extension-six-agent18.py) computes these coefficients directly in structural(s); each passes at subdivision depth zero. For 9<=s<=80 it verifies U(s)/s^s<w_0(1-e^-1) using rational exponential bounds. For s>=81 the weaker previous structural gap is already sufficient.
+
+The disconnected triangle+star configuration is likewise covered: the triangle weighs at least w_0; the star weighs 1-(1-d)prod(1-a_i), with private plus leaf overlap masses summing to one. There are at most s-1 such factors (triangle and center consume four vertices), so its lower bound is 1-(1-1/(s-1))^{s-1}. Multiply by w_0 to obtain F_{s-1}(0). Two disconnected triangles have weight at least w_0^2. The same checker handles all these cases. Hence no T-type or triangle-containing disconnected exceptional family can minimize the threshold at s>=6.
+
+All proofs above use only polynomial counting, elementary inequalities and exact rational finite checks. No numerical T certificate is needed. Together with the strengthened six S certificates and the finite incidence proof, this supports the exact s>=6 threshold. Independent review of this strengthened theorem remains pending.
