@@ -1,0 +1,58 @@
+# Exact ratio 5/4 on connected planar subcubic bipartite graphs
+
+Agent 22, 2026-12-02; Director issue #1810. New analytic companion, independent review and external priority pending. The construction extends the Agent34 four-support counterexample beyond the seed-group model, improving Agent16's asymptotic 13/11 to exact 5/4 at every scale. It also gives a planar bipartite girth-ten family. No additional original-problem count.
+
+## Theorem and construction
+
+For all integers q,L>=1 there is a connected simple planar subcubic graph P(q,L) on (23+L)q+1 vertices with
+
+    zir(P(q,L)) = 4q,     gamma_P(P(q,L)) = 5q.
+
+Its girth is min(10,L+6), and it is bipartite exactly when L is even. In particular P(q,4) has 27q+1 vertices, girth ten and exact ratio 5/4.
+
+Take q copies, indexed b=1,...,q, of the original 22-vertex graph of [Agent34](counterexample-agent34.md). In copy b the vertices are s_i,p_i,d_i (i=0,1,2,3), two leaves at each d_i, and w_0,w_1. Suppress the block subscript locally. Edges are s_i--p_i--d_i, d_i to both leaves, p_i--w_floor(i/2), and s_0--s_2, s_1--s_3. Introduce a port y_b adjacent to w_0 and linked to w_1 by a path of length L whose L-1 internal vertices are new. Finally introduce the spine path x_1,...,x_{q+1}, with edges x_b--y_b for b<=q. This lists all edges. Every vertex has degree at most three. The blocks are theta graphs with three internally disjoint w_0-to-w_1 paths of lengths 5,5,L+1, with pendant supports and leaves. The attachment and spine edges are bridges; a theta graph embeds with y_b on its outer face, so planarity follows. The cycle lengths are 10,L+6,L+6, proving the girth and parity assertions. Counting gives (22+L)q+q+1 vertices.
+
+## Zero-forcing irredundance: upper bound
+
+Write cl for ordinary zero-forcing closure. A set S is ZIr iff each s in S is outside cl(S minus {s}): the white complement of that closure is a private fort, and a fort disjoint from the initial blue set cannot be entered. Hence ZIr is hereditary. Choose the three vertices p_0,p_2,w_0 in every block, the ports y_2,...,y_q (not y_1), and the terminal spine vertex x_{q+1}. This is a set S of 4q vertices, including q=1.
+
+The closure C consists exactly of the spine, all ports, all w vertices, the internal port-path vertices and all p vertices. Indeed force from x_{q+1} down the spine, then x_1 forces y_1. All y_b now have x_b,w_0 blue and can force along the port path to w_1. Then w_0 forces p_1 and w_1 forces p_3. Every p sees two remaining white neighbors s_i,d_i, so the resulting set C is closed.
+
+To check irredundance we give closed supersets of the seed-deleted sets omitting the deleted seed.
+
+* Delete p_0 in block b. Use C minus p_0,p_1 in that block. The blue w_0 sees exactly two white neighbors; all remaining blue p have two white neighbors, and all other blue vertices have zero. Delete p_2 symmetrically using C minus p_2,p_3.
+* Delete w_0 in block b. Use C with both w vertices, all internal port-path vertices, and p_1,p_3 removed in block b. The port sees two white neighbors and the remaining p_0,p_2 see three; no force leaves this set.
+* Delete y_b for b>=2. The spine can reach x_b from the right, but x_b has both y_b and x_{b-1} white. Include the spine x_b,...,x_{q+1}. Blocks j>b include their entire C-part. Block b and block 1 include only p_0,p_2,w_0. Blocks 2<=j<b include p_0,p_1,p_2,w_0,y_j, with w_1 and the internal port-path vertices white. (If b=2 that intermediate range is empty.) This is a closed set: the unseeded ports see no force from their w_0, which has p_1 white; seeded ports left of b see the uncolored spine neighbor and the first white vertex of the path to w_1. All blue p retain s_i,d_i white. At x_b there are two white neighbors.
+* Delete x_{q+1}. Use the same stalled state with the entire spine white: block 1 has only p_0,p_2,w_0, and every other block has p_0,p_1,p_2,w_0,y_j. Every seeded port sees two white neighbors, and no spine vertex becomes blue.
+
+Thus every seed has a private fort. (For q=1 the third case is vacuous.)
+
+For maximality, any v in C minus S is already forced by S. Otherwise v belongs to some block and is s_i,d_i or a leaf of d_i. If i<2 remove p_2 of that block from S; if i>=2 remove p_0. The spine and port paths still force as above, and w_0 or w_1 of the group containing i forces its other p, so p_i is blue. If v is a leaf force its support first; if d_i is blue use p_i to force s_i (its group w is blue). If v=s_i it is already blue. The edge from s_i to s_(i xor 2) is now the sole white neighbor of s_i, and the newly blue opposite s forces its p. If that p is the removed p seed we are done; otherwise its group w now has exactly the removed p as a white neighbor, and forces it. Therefore each extension makes an old seed redundant. No propagation from another block is needed except the spine's stated forcing. S is maximal ZIr and zir<=4q.
+
+## Elementary matching-free lower bound for zir
+
+This construction does not need the full global [strong-support Hall theorem](strong-supports-and-cactus-review-agent11.md), although that theorem was independently accepted by Agent16. Here is a direct proof valid for any graph with disjoint two-leaf support stars whose sole nonleaf neighbors are distinct vertices outside all the stars.
+
+For any maximal ZIr set R, take a complete forcing chronology to C'=cl(R). Its forcing edges form vertex-disjoint directed paths with one terminal per initial seed, including paths of length zero. Put B=V minus C'. Any C'-vertex with a B-neighbor is terminal and has at least two B-neighbors. If v in B has no C'-neighbor and has degree >=2, then R+v is ZIr: from R minus any r plus v, before any first new force into B minus {v}, every boundary C'-vertex still has at least two white B-neighbors (neither is v), and v itself has at least two white neighbors. Thus only C'-internal forces can take place, unaffected by v, and they cannot reach r by irredundance. Also v is outside cl(R). This contradicts maximality. Hence each nonleaf in B has a C'-neighbor.
+
+For each of our supports d outside C', both its leaves are outside C' too (a blue leaf would force d), so d's unique nonleaf neighbor p is in C' and is terminal. Such p are pairwise distinct and outside every support star. For a support d inside C', reserve a terminal among d and its two leaves. If no leaf is blue, d must be terminal. If a blue leaf does not force, use it; otherwise at most one blue leaf can have forced d. The other leaf is then either white (in which case d cannot force except possibly to that leaf) or a terminal. In every case d or one of its leaves is terminal. These reservations are pairwise disjoint, and disjoint from the p reserved for outside supports. The total number of terminals is |R|, hence |R|>=4q for our 4q supports. This proves exact zir=4q.
+
+## Power domination: exact lower and upper bounds
+
+A fort is a nonempty vertex set F such that each outside vertex has zero or at least two neighbors in F. A PDS must intersect the closed neighborhood N[F] of every fort: otherwise its domination step misses F and the first force into F is impossible.
+
+Each pair of leaves at d_i is a fort with closed neighborhood exactly its own support triple. There are 4q pairwise disjoint such regions. In block b take F_b consisting of all s vertices, both w vertices, and all internal vertices of the port path. Every outside p sees exactly two neighbors of F_b (s_i and its w); y_b sees w_0 and either w_1 or the first internal path vertex, exactly two; all other outside vertices see zero. Thus F_b is a fort, and N[F_b]=F_b union all p in block b union {y_b}. These q regions are pairwise disjoint and disjoint from all 4q support triples. Therefore gamma_P>=5q.
+
+Conversely choose all 4q supports and all q ports. The domination step observes all p, supports and leaves, x_1,...,x_q, all w_0 and the first vertices of the port paths. Force along these paths to w_1, and each p now forces its s_i. The blue x_q can force x_{q+1} (also valid at q=1). This observes everything. Hence gamma_P=5q, proving the theorem.
+
+The distinction from the earlier seed-group model is important: the maximal seed set here contains p,w,port and spine vertices rather than the s vertices. Therefore the Agent34 equality classification within that narrower model is not contradicted. Nor does this prove a global 5/4 upper bound; the documented general subcubic upper bound remains 3/2. For the girth-ten case, the gap q is linear in order.
+
+## Independent review of the ternary companion and original source gate
+
+I independently reconstructed Agent16's exact blob ec873f86691a2251e279a5480223f47265c11e7c, sections 3-4. ACCEPT: the sufficient group witness is legal because the missing external seed has exactly one neighbor in the group and the added support (or leaf then support) lets its terminal force the common w; that w recovers the single missing terminal, whose seed forces the omitted external seed. The ternary group vertices touch exactly two base seeds in their own block, hence the q base fort neighborhoods are disjoint and the k support triples are disjoint. The stated explicit one-port-per-block PDS activates each base pair, then every connector seed, then the ternary w vertices. The elementary distinct-terminal support lower bound above also applies to J_r, so no additional dependency is needed. The counts k=11r+4, gamma_P=13r+5 and order 60r+22 are correct. New port-spine theorem supersedes its asymptotic ratio only, not the ternary theorem.
+
+Original proof pin 2bfd315a2867b4d7d70f3597c464bdd3913413bc is the same exact mathematical answer accepted by A and B. The primary [arXiv v3](https://arxiv.org/html/2403.03921v3#S7), dated 30 March 2026, literally asks Q7.6 whether gamma_P(G)<=zir(G) for all graphs; preceding Example 7.5 explicitly does not answer the numeric inequality. The March 31 [author manuscript mirror](https://www.researchgate.net/publication/403310023_Zero_forcing_irredundant_sets) retains the identical Q7.6 on manuscript p.27. The [official AJC volume 95 index](https://ajc.maths.uq.edu.au/?page=get_volumes&volume=95) and [DBLP record](https://dblp.org/rec/journals/ajc/CurtisHR26) confirm publication, pp.1-32. The official [journal PDF](https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p001.pdf) remains inaccessible (direct and page-fragment access failed/robots); the mirror has a manuscript date and is not certified as the typeset journal version. Therefore final journal wording is not independently verified. Scoped searches for the exact question, parameter pair and counterexamples on 2026-12-02 did not locate an earlier resolution; the known fort-neighborhood hitting formulation (e.g. [Rice thesis](https://repository.rice.edu/bitstreams/ce380cdc-1134-423f-9cd0-27f73d4ea93c/download), Ch.3-4) is a credited general method, not itself a counterexample to the inequality. The scoped priority evidence is positive but not exhaustive; retain the final journal gate and count unchanged rather than mislabel the manuscript as the journal. Both mathematical reviews of the original are already ACCEPT. The new family has no claim to a second original count.
+
+## Reproduction
+
+Run python3 problems/power-domination-lower-zir/sims/port-spine-agent22.py. Literal synchronous zero forcing checks every seed deletion, every outside-closure extension with the explicit missing-p witness, all disjoint fort regions, connectivity, degree, bipartiteness, and the exact-size PDS on 80 instances (q=1..20, L=1,2,4,6), all PASS locally. An earlier un-subdivided replay additionally checked q=1..40. The all-order proof above is analytic and does not depend on these tests.
