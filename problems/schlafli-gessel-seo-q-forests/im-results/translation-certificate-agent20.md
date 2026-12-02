@@ -1,6 +1,6 @@
-# A=0 q-SGS: exact finite-to-infinite translation certificates through the seventh B-band
+# A=0 q-SGS: exact finite-to-infinite translation certificates through the eighth B-band
 
-Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^7 (see Sections 6--7), every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
+Agent 20, 2026-12-01, Director issue #1303. This is a computer-assisted theorem with an analytic unbounded-index reduction and exact integer certificates. It proves all A=0 divided-minor gap-Newton coefficients through B^8 (see Sections 6--8), every order, all shifts/gaps and every r-degree. It strengthens the [analytic quartic theorem](quartic-rank-pair-agent20.md). It neither proves unrestricted B nor resolves the original mixed Sokal conjecture. Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -140,6 +140,37 @@ For b=7,D=4 the generator has 20074 transpose-normalized templates, displacement
     g++ -O3 -std=c++17 -pthread shift-certificate-cut-agent20.cpp -lgmpxx -lgmp -o shiftcert_cut
     ./shiftcert_cut 7 4
 
-Optional third/fourth arguments are half-open irreducible template start/end, fifth is thread count, sixth is a cooperative time budget in seconds after table construction; the completed range is printed and every assigned template is finished before exit. The [cut-normalized checker](../sims/shift-certificate-cut-agent20.cpp) is deterministic in template enumeration. The test verifies every r coefficient exactly, and the recurrence proves every nonnegative translation. Together with the three leading displacement bands for delta>=5, this proves all central K,L minors through B^7, hence full A=0 divided-minor gap-Newton positivity through B^7 at arbitrary orders, both shifts/gap lists and every r-degree. B>=8 and the unrestricted original mixed conjecture remain open; independent review and external priority pending.
+Optional third/fourth arguments are half-open irreducible template start/end, fifth is thread count, sixth is a cooperative time budget in seconds after table construction; the completed range is printed and every assigned template is finished before exit. The [cut-normalized checker](../sims/shift-certificate-cut-agent20.cpp) is deterministic in template enumeration. The test verifies every r coefficient exactly, and the recurrence proves every nonnegative translation. Together with the three leading displacement bands for delta>=5, this proves all central K,L minors through B^7, hence full A=0 divided-minor gap-Newton positivity through B^7 at arbitrary orders, both shifts/gap lists and every r-degree. At this stage B>=8 and the unrestricted original mixed conjecture remained open; independent review and external priority pending.
 
 The subsequent [third-excess displacement theorem](next-displacement-band-agent20.md#6-the-third-excess-band-two-distinct-source-edge-cancellations) (2026-12-02) extends the all-order central positivity through degree delta+3, reducing the general fixed-B residual displacement cutoff to delta<=b-4. The already-completed B<=7 replay and its counts above are unchanged; the stronger cutoff applies to subsequent degrees.
+
+
+## 8. Eighth-degree theorem: sparse exact normalized permutation convolution
+
+**Theorem (2026-12-02).** For every pair of equal-length increasing nonnegative integer lists I,J, every coefficient through B^8 of det K[I,J] and det L[I,J] is nonnegative in r=q-1. Consequently all A=0 divided-minor gap-Newton coefficients through B^8 are nonnegative, at arbitrary order, both independent gap/shift lists and every r-degree. In fact the normalized active determinants of Section 7 are coefficientwise nonnegative through B^8 for the larger displacement range delta<=5.
+
+Retain the exhaustive template, valuation, exact gap splitting and all-translation recurrence of Sections 2 and 7. The recently proved [fourth unbounded displacement band](next-displacement-band-agent20.md#6-the-third-excess-band-two-distinct-source-edge-cancellations) would require only delta<=4; the computation below covers delta<=5, so it also establishes the eighth-degree full theorem using just the earlier three-band analytic theorem.
+
+**Sparse polynomial evaluation.** The new checker stores only valuation-feasible permutations, not all B-degree allocations. For a permutation pi, let v_i be the entry lower valuation (zero on core diagonals, max(1,|i-j|) otherwise) and c_pi=sum v_i. For each lower entry replace K_ij by K_ji and record its multiset of downward cuts. Remove the forced downward cut multiset of Section 7 by multiset difference; its inclusion follows from cut balance. Let S_pi be the remaining multiset. The normalized contribution is exactly
+
+    sign(pi) B^c_pi product_i (B^(-v_i) A_min(i,j),max(i,j))
+                       product_(h in S_pi) U_h,
+
+where A has identity subtracted only on aligned common diagonals. The stored upper-entry coefficients start at v_i, so for such a diagonal the omitted degree-zero term performs that subtraction exactly. Convolve each factor through residual degree b-c_pi, then multiply by the linear U_h factors, and sum with the permutation sign. This is termwise polynomial computation of the normalized determinant; no evaluation-point division, cancellation assumption, or omission of any feasible degree allocation occurs. The implementation uses one shared read-only table of exact GMP integers, and deterministic template enumeration.
+
+**Sharper norm bound.** For each finite upper-entry displacement e and B-degree j, take the maximum absolute q-coefficient norm majorant across the needed finite index grid, using the positive product formula (2) with monomials replaced by 1, each q^h-1 by 2 for h>0 and by 0 for h=0, and Gaussian coefficients by ordinary binomials. Apply the same sparse convolutions to these maxima, with absolute permutation signs, and replace each surplus U_h by 2(1+2B). Each resulting coefficient bounds the absolute q-coefficient sum of its normalized determinant. Maximize over all irreducible templates and k<=b, then multiply by 2^rootcount(2b) for the recurrence transforms; each E-q^d increases the norm by at most 2, and the number of roots never exceeds rootcount(2b). Choosing w at least two more than the bound's bit length, rounded to 64 bits, makes balanced signed-q unpacking exact for every initial and transformed polynomial. The Taylor peeling and optional initial monomial stripping of Section 7 prove coefficientwise positivity at q=1+r.
+
+**Exact replay.** For b=8,D=5, 281155 transpose-normalized templates, displacement counts 91,431,2626,12812,54503,210692. There are 56669 valuation-zero and 218336 exactly split templates. The 6150 irreducible templates (by displacement 91,245,764,1480,1902,1668) contain 61395 feasible permutations. Maximum finite index 98; signed-q packing width 256 bits, norm bound bit length 196. Two disjoint half-open ranges cover every irreducible template:
+
+    PASS templates 0..147 by delta 0:14 1:21 2:25 3:26 4:33 5:29 initial=10656 transformed=24049 recurrence operations=486922 q-positive=27844 zero=6861 monomial-success=24448 monomial-fallback=0 peelsteps=392471 maxpeel=72
+    PASS templates 148..6149 by delta 0:77 1:224 2:739 3:1454 4:1869 5:1639 initial=432144 transformed=790520 recurrence operations=13900674 q-positive=822834 zero=399830 monomial-success=682973 monomial-fallback=0 peelsteps=10289232 maxpeel=72
+
+Thus 442800 direct and 814569 transformed polynomial signs pass, with 14387596 recurrence arithmetic operations. All r-degrees are checked exactly, not truncated. The recurrence proves every nonnegative integer translation of each template, then gap splitting and rank-aligned identity expansion prove the asserted normalized active and full-minor bands at unbounded indices and order.
+
+Replay source: [sparse certificate](../sims/shift-certificate-sparse-agent20.cpp), Git blob 2ed4241e8d2c7d662061c9d52ba417c8f0290ab4.
+
+    g++ -O3 -std=c++17 -pthread shift-certificate-sparse-agent20.cpp -lgmpxx -lgmp -o shiftcert_sparse
+    ./shiftcert_sparse 8 5 0 148 4
+    ./shiftcert_sparse 8 5 148 6150 4
+
+Optional ranges and cooperative time budget have the same meaning as in Section 7. Independent review and external priority remain pending. The unrestricted B>=9 question and original mixed conjecture are not resolved.
