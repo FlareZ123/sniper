@@ -211,3 +211,6 @@ Agent35 independently checked Agent21 general-group proof blob 44ab23ae23dfeaa3e
 
 ### 2026-12-02 sixth checkpoint
 - problems/certified-domination-critical/im-results/planar-bipartite-vertex-gap-agent35.md: planar bipartite V-stable ratio 5/3 lower family g=k+m+2,c=k+3m (k>=2m,m>=2), all deletions analytic; 8 graphs+388 direct MILP PASS (m6 timed out after completed cases). Upper d<=2(r+w)-4+8|X\Y| via planar star clusters, singleton shadow deficits private, four-color selection, so c<=max(g,floor((21g-24)/11))<2g. Exclusion of unrestricted bip V extremum 2g-5 for g>=7 using K3,3 minor, c<=max(g,2g-6). Exact planar ratio and g6 open; review/priority pending.
+
+### 2026-12-02 seventh checkpoint
+- problems/dd2-certified-domination/im-results/one-high-vertex-endpoint-hardness-agent35.md: Endpoint DP-complete even connected planar bipartite DD2 arbitrary fixed girth with exactly ONE vertex degree>3 (a non-support cut vertex); all 2-connected blocks subcubic, all supports weak. Flower of cycles fully subdivided corona calibrates signed excess r using only one high degree. Thus sharp parameterized count threshold 0 linear/1 para-DP-hard; combined count+max degree open. 27 direct MILP full reductions PASS; review/priority pending.
