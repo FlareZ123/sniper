@@ -58,4 +58,4 @@ The reductions are polynomial, in fact linear in the number of input incidences.
 ```
 PASS guard_deletion_sets=254 formulas=136 graphs=136 max_order=3813 connectivity_tests=8800 lifted_pivotal_certificates=1291 guard_pivotal_certificates=2780
 ```
-The all-order proof, not sampling, establishes the claimed degree, connectivity, and bijection. The external source-priority gate for the original Grood et al. question is unchanged. Open companion targets include hardness at maximum degree below six and unmarked total counting on the exact biregular class.
+The all-order proof, not sampling, establishes the claimed degree, connectivity, and bijection. The external source-priority gate for the original Grood et al. question is unchanged. The unmarked-count gap on this exact biregular class is subsequently resolved in [the interpolation companion](biregular-count-agent43.md); hardness at maximum degree below six remains open.
