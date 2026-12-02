@@ -11,8 +11,10 @@
 
 **Exact almost-stacked class:** [Proof](im-results/almost-stacked-threshold-agent22.md) establishes the matching upper bound in this class and bad examples at every smaller size, including uniqueness up to dihedral symmetry at T-1. [Cost checker](sims/almost_stacked_bounds.py), 349504 binary arm pairs PASS. This proves the literal restricted least universal size, without assuming ASH for arbitrary configurations.
 
+**Three-support extension (Agent 14):** [Proof](im-results/three-support-agent14.md) establishes that every configuration of size at least T with at most three occupied vertices stacks, allowing all three piles to be large. Analytic proof for n>=10 plus [exact finite base](sims/three-support-check.cpp) for 3<=n<=9 (22,903,681 triples; zero failures). Independent review and priority pending. The unrestricted >=4-support case remains open.
+
 **Exact algorithmic companion:** [Last-exit scheduling and cycle/unicyclic algorithm](im-results/last-exit-cycle-algorithm-agent22.md) gives exact move-multiset executability on arbitrary graphs and polynomial-time binary-input stackability/clearability on unicyclic graphs (including maximum root pile). Tree recurrence credited to Fairfax-Ball arXiv:2609.31811. [Cycle implementation](sims/exact_cycle_stackability.py), 10000 seam comparisons and 1676 literal configurations PASS; extension priority/review pending.
 
 **Cactus extension:** [Block algorithm](im-results/cactus-block-algorithm-agent22.md) computes all rooted maximum piles by residue in O(3^q N^4 log(M+1)) arithmetic operations, q odd cycle blocks; polynomial for bipartite cacti. [Implementation](sims/exact_cactus_stackability.py), 6290 exhaustive and 1200 random literal configurations PASS. Independent review/priority pending.
 
-**Next obligation:** Prove every configuration of size 5A-3 stacks (or find a larger obstruction). Develop a reservoir/marked-pebble min-plus DP for more general concentrated configurations. No almost-stacked hypothesis assumed.
+**Next obligation:** Prove every configuration of size 5A-3 with at least four occupied vertices stacks (or find a larger obstruction). Develop a reservoir/marked-pebble min-plus DP for more general concentrated configurations. No almost-stacked hypothesis assumed.
