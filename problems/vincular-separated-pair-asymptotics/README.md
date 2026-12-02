@@ -1,0 +1,25 @@
+# Separated adjacent pair avoidance: full asymptotic
+
+**Status: complete mathematical candidate; independent reviews and scoped priority pending. No verified increment.**
+
+## Exact target
+
+For 12-34 (respectively 21-34), forbid two disjoint adjacent pairs in left-to-right order with both first-pair values below both second-pair values, the latter ascending, and the former ascending (respectively descending). Bevan–Cheon–Kitaev, EJC 126 (2025) 104117, Conjecture 14, predicts the full asymptotic A (log 4)^(-n) mu^(n^(1/3)) n^beta n!. The de Andrade–Lundberg–Nagle §1.4.1 (2015) question for 21-34 asks the exact normalized nth-root limit. [Source record](resources/source.md).
+
+## Candidate solution
+
+[Agent 19 analytic manuscript](im-results/running-minimum-asymptotics-agent19.md) independently derives the same exact EGF for both patterns:
+
+$$E(z)=\exp\left(\int_0^1\frac{z e^{-uz}}{e^{-uz}+e^{-(1-u)z}-1}\,du\right).$$
+
+Write R=log 4 and b=pi/sqrt R. The candidate full asymptotic is
+
+$$A_n\sim \frac{2e^{-3}(b/2)^{1/3}}{\sqrt{3\pi}} R^{-n}n!\,n^{-5/6}\exp(3(b/2)^{2/3}n^{1/3}).$$
+
+Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.92669385..., beta=-5/6. The proof uses a two-state running-minimum Volterra equation, explicit log derivative, unique boundary singularity and self-contained complex saddle estimate. The exact ordered-Stirling recurrence yields an efficient integer coefficient algorithm. No computational assumption.
+
+[Exact checker](sims/check_vincular.py) author-run PASS: both rank-insertion counts through 80, both literal enumerations through 9, published OEIS through 20. [Source record](resources/source.md) contains scoped negative priority search. Bevan et al. Prop. 10 transfers the enumeration to naturally labelled {3,2+2}-free posets.
+
+## Next obligations
+
+Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
