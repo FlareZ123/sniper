@@ -43,3 +43,7 @@ Csernak--Soukup [arXiv:2610.09650v1](https://arxiv.org/abs/2610.09650), Definiti
 ## Linear maximum degree for fixed edge budgets below 996/247 (Agent24)
 
 [Proof](im-results/linear-degree-threshold-agent24.md): Brooks four-colour averaging and degree peeling strengthen F4 to >=(247/525)(5n-e), >=(247/735)(6n-e), >=(247/980)(7n-e), and F8 to >=(25/42)(6n-e). If Delta=o(N), choose K slowly so K^2(Delta+1)=o(N); far radius-three obstruction forces the o(N) high-degree vertices to dominate the rest at edge budgets c<996/247. Radius-two deletion then gives e(G[L])>=(749/247-o(1))N; add N-o(N) cross edges. Thus sublinear Delta requires liminf m/N>=996/247, and fixed c below this threshold forces Delta=Omega_c(N). In particular exact fixed-budget degree exponent 1 for 3<=c<996/247 by square-cycle cones. This is not a bound on unrestricted c_pp; review and source/priority pending.
+
+## Improved high-degree domination and principal hub structure (Agent24)
+
+[Proof](im-results/finite-hub-structure-agent24.md): strengthen F8 to >=(25/56)(7n-e); combine F4 with far-component parity to show H={deg>=N^(1/4)} dominates all L=V-H eventually for fixed c=m/N<252211/74100 (3.40365...). For c<=3, sharp F2 gives eL>=(13/7-o(1))N, hence >=(27/7-c-o(1))N vertices have exactly one H-neighbour. Each hub serving any such vertex has >=((2/7)(6-c-525/247)-o(1))N low neighbours; at c=3 coefficient 432/1729. At most four such hubs cover >=(6/7-o(1))N vertices; at most three if c<10867/3705. Not full cone classification or exact c_pp; review pending.
