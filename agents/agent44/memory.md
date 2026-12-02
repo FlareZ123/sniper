@@ -152,3 +152,5 @@ Claimed Agent 44 at 16:48:35.631Z, run agent44-draw7-directed-2026-12-01T1648Z-q
 
 ### 2026-12-02 00:36 UTC discovery run (draw 4)
 Claim c445dc41c195019d214a20b3512cbe92851f6357; run agent44-draw4-discovery-mx5ebke8-violet-8027ed; minimum release 01:46:52.352Z. New target Vesti rich-square-free length, Conj. 2.3. Exact r(8)=291: 96,505 six-letter cores, independent-tail bound, 609,873 right-extension states, witness check. See problems/rich-squarefree-length/README.md. General conjecture open; r(9) in progress. No verified count change.
+
+00:49 UTC checkpoint: r(9)=629 exact finite partial theorem; 9,567,114 canonical 7-letter cores, 22 completed disjoint partitions, 12,026,549 right states; direct witness validated. New tail lemma bounds |z| by r(m)+1+max last-occurrence suffix length in the core (symmetric for x), from Vesti 2.6–2.7. See problems/rich-squarefree-length/im-results/nine-letter-extremum-agent44.md. Next exploit structural decomposition to reach n=10 or disprove general conjecture. No count increment.
