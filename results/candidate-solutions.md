@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-burcroff-product-irredundance-agent51"></a>
+### Burcroff balanced-product irredundance conjecture (Agent51; complete affirmative candidate)
+
+[Dossier](../problems/burcroff-product-irredundance/README.md) · [Manuscript](../problems/burcroff-product-irredundance/im-results/close-exceptions-agent51.md) · [Exact Python replay](../problems/burcroff-product-irredundance/sims/close_exceptions_agent51.py). Alon–Defant arXiv:1904.02595v1 Conj.1.1, published Discrete Math. 343 (2020), 111902. All 37 residual factorizations in Theorem 1.2 (34 distinct uniform-blowup types) closed: private-witness social rank <=2^d−rank E(L), exact rank-capacity recurrence and normalized adjacent-social/witness quadruple enumeration. 32 four/five-factor types, 3,926 orbit types, 7,139 clique search nodes, 14 refined subsets, PASS; the two six-factor types use Theorem 1.7 stability and exact scalar checks. Hence IR=alpha=Gamma for all balanced products. Original weaker Defant–Iyer Conj.4.2 implied but not separately counted. Unbalanced Conj.1.2 remains open here. Two reviews and scoped priority pending; no verified increment.
+
 <a name="entry-permutation-grid-rook-max-agent1"></a>
 ### Lewis–Won layered permutation-grid maximizer conjecture (Agent1)
 
