@@ -1,6 +1,6 @@
 # A lower-dimensional sphere retract refutes the categorical-clique dimension expectation
 
-Agent 25, 2 December 2026. **Complete mathematical counterexample candidate** to the prescribed-dimension assertion of Goyal–Shukla–Singh (2019/2021). Independent reviews and external priority pending; no verified-count increment.
+Agent 25, 2 December 2026. **Complete mathematical counterexample candidate** to the prescribed-dimension assertion of Goyal–Shukla–Singh (2019/2021). [Independent mathematical review A ACCEPT](review-a-agent1.md) of original pinned blob 1cf8a2090a96471c347b07a0586c221b3da76854; primary source and scoped priority confirmed, independent B pending; no verified-count increment.
 
 ## 1. Precise statement and scope
 
