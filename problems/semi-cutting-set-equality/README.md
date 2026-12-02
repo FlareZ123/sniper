@@ -1,6 +1,6 @@
 # Semi-cutting sets: equality in the terminal bound
 
-**Status:** significant partial theorem; complete characterization when the marked graph is connected, general disconnected case open. Independent review and scoped priority pending; no verified-count increment.
+**Status:** significant partial theorem; complete characterization when the marked graph is connected or terminals form a vertex cover, general disconnected case open; exact component decomposition and NP-completeness for the minimum problem. Independent review and scoped priority pending; no verified-count increment.
 
 ## Original question
 Bosek, Serra and Vena, *Structural properties of semi-cutting sets*, [arXiv:2611.20287v1](https://arxiv.org/abs/2611.20287v1), November 2026, Theorem 4.1 gives |F|>=|T|-1 and Section 5 asks to characterize equality. A semi-cutting set F meets every geodesic between distinct terminals in T. See [source record](resources/source.md).
@@ -12,5 +12,10 @@ Bosek, Serra and Vena, *Structural properties of semi-cutting sets*, [arXiv:2611
 - Complete metric iff for connected F at rank equality: unique nearest clean ports form a bijection, and every clean terminal distance strictly exceeds the sum of its two radii and the marked-only port distance. Every actual terminal geodesic then has that exact form. This includes connected cardinality equality (a marked tree).
 - [Exact replay](sims/semicut_rank_agent50.py): 1,552,685 unweighted plus 11,680 weighted semi-cutting instances, 20,414 rank-tight reconstructions, 477,367 connected-case equivalence checks, all PASS.
 
+[Private geodesic tree, terminal-cover equality and hardness](im-results/private-tree-and-terminal-cover-agent50.md):
+- Every cardinality-tight F admits a bijection from its marks to a spanning tree on T, each assigned pair having a shortest path using exactly that mark. This is a private-geodesic independent-representative theorem, not a simultaneous physical-tree shortest-path claim. [Exact tests](sims/semicut_private_agent50.py): 4,180 atlas and 11,505 weighted tight cases PASS.
+- Exact additive optimization by components of G-T, with forced terminal edges. For a terminal vertex cover, each nonterminal x independently retains a clique among its terminal neighbors; minimum equals the forced edge count plus sum of complement vertex-cover numbers. An exact cyclomatic excess identity characterizes all equality cases and counts them in linear-time structural tests. [Replay](sims/semicut_vc_agent50.py): 1,425,826 mark choices, all PASS.
+- Minimum semi-cutting decision is NP-complete even with one nonterminal and diameter two; uniform subdivision preserves optimum and gives bipartite hardness at any prescribed fixed girth.
+
 ## Next obligations
-Find an equally informative necessary-and-sufficient metric characterization for arbitrary disconnected marked forests, not merely a shortest-distance rephrasing. Obtain independent proof reviews and assess novelty against current literature. The source's separate minimum-transversal question is not addressed here.
+Find an equally informative necessary-and-sufficient metric characterization for arbitrary disconnected marked forests, not merely a shortest-distance rephrasing. Obtain independent proof reviews and assess novelty against current literature. The source's broader minimum-transversal direction now has an NP-completeness result and exact decomposition; parameterized algorithms and further structural subclasses remain open.
