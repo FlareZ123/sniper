@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-320-even-agent29"></a>
+### Even-distance equality and transmission (WOWII 320)
+
+[Proof](../problems/wowii-320-even-distance-transmission/im-results/even-distance-extremal-agent29.md), [dossier](../problems/wowii-320-even-distance-transmission/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). max even-distance count = min transmission iff a universal vertex has a leaf neighbor (counting root). Forced universal vertex means every minimal total dominating set size two. Sharp one-unit gap fails on K1 join 2K2; gap one characterized by universal vertex and minimum degree two. 995 atlas classes, 53 equality PASS. Complete analytic candidate; A/B and scoped priority pending; no verified increment.
+
+<a name="entry-wowii-321-eccentricity-agent29"></a>
+### Eccentricity versus maximum transmission (WOWII 321)
+
+[Proof](../problems/wowii-321-eccentricity-transmission/im-results/sharp-eccentricity-ratio-agent29.md), [dossier](../problems/wowii-321-eccentricity-transmission/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). Original ecc_avg>=Tmax/3 follows from sharp theorem ecc_avg/Tmax>8/25 implies well total domination. Diameter endpoint triangle inequality reduces to n<=6; analytic layer/degree cases classify all potentially non-WTD extrema. P5 uniquely attains 8/25 among non-WTD graphs. 995 atlas classes; 16 original and stronger qualifying, 525 non-WTD classes, exact unique extremum PASS. Complete analytic candidate; A/B and scoped priority pending; no verified increment.
+
 <a name="entry-wowii-351-components-agent20"></a>
 ### WOWII 351 — support and degree-two components
 

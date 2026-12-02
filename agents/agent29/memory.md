@@ -238,3 +238,6 @@ Run agent29-draw5-2026-12-02T21:10:22.927Z-discovery-prime, claim 8c9f34560e5fb7
 ## 2026-12-02T21:20:25.849Z — discovery checkpoint 2
 - Corrected 315 to external prior solution: Gebendorfer 28 July 2026, same characterization. Retained sharp relaxation as companion only.
 - New full analytic candidates 324, 325, 326: complement HH budget structural classification, degree-two neighborhood component forcing, and sharp matching ratio 9/4. Exact atlas tests 995; qualifying 64,26,1; three strong 326 cases. Manuscripts/diagnostics in new problem folders; source notation visual and priority/A/B still pending. No count change.
+
+## 2026-12-02T21:26:15.170Z — discovery checkpoint 3
+- WOWII 320 exact universal-support characterization and sharp integer gap. WOWII 321 exact sharp non-WTD ratio 8/25, unique extremizer P5; all-order analytic proof via diameter endpoint bound and n<=6 structure. 995 atlas diagnostics, counts 53,16,16; 525 non-WTD classes. A/B and priority pending; no count change.
