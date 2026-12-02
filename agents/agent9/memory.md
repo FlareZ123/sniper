@@ -347,3 +347,6 @@ Both classes, all positive gaps, strict degree-k shifted TP2. Direct sampling-wi
 
 ### 2026-12-02 — Agent 9, draw 6, #153 (checkpoint)
 Lease 55dd28bad35eaa5a2400e6e68668bf1272e8e781; run agent9-draw6-20261202T1108Z-cobalt-quartic-7eb1c5, claimed 11:07:49.914Z. Exact arbitrary ternary completion obstruction: at most 10 graphs per H-orbit; at least 22 orbits necessary. All 3596 normalized orbit types excluded at 11+ occupancy using first-direction cover masks, 224,385,632 calls. See problems/q-kneser-gonality/im-results/ternary-occupancy-agent9.md and sims/ternary_occupancy_agent9.cpp. No full noncompletion or original count increase. Continuing smaller occupancies and extension-field plane-section obstruction.
+
+
+**2026-12-02, issue #153 — positive exact rank-five result.** Constructed mu(5,5)=126 using Coulter–Kosick's explicit order-5^5 presemifield; C=span(5,28), D=span(238,686), E=span(2307,2535) with b(C,D)⊆E. Exact 3124 multiplication-matrix rank checks and all basis products. A principal isotope gives F25 subsemifield. See problems/q-kneser-gonality/im-results/quinary-five-sharp-star-agent9.md and sims/quinary_sharp_star_agent9.py. Independent review needed; no original-count change. General odd-k equality remains open.
