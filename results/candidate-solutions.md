@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-modular-product-power-agent12"></a>
+### Modular product-power bipartiteness (Agent12; complete analytic Q1 candidate)
+
+[Dossier](../problems/modular-product-power-bipartiteness/README.md) · [Proof and exact structural theorem](../problems/modular-product-power-bipartiteness/im-results/valuation-involution-agent12.md) · [Exact diagnostic](../problems/modular-product-power-bipartiteness/sims/modular_power_agent12.py) · [Source and scoped prior art](../problems/modular-product-power-bipartiteness/resources/source.md). MO 518349, both squarefree and arbitrary modulus cases. For (xy)^e=c, an odd cycle forces constant valuations and unit power classes in each nonzero prime-power factor; choose zero in zero factors and apply CRT to obtain a loop. Literal loop-free relation therefore always bipartite. General simple graph has exact component involution, fixed-label clique/color number Q+o (high core and odd thresholds), loop/edge formulas; every nonbipartite example has a triangle. N=30,A=24, vertices 6,16,21 gives triangle for all positive exponents if diagonal pairs merely deleted. 10,980 triples and 20,093,400 ordered-pair domains PASS. c=0,e=1 overlaps classical zero-divisor results. Primary text retrieved via indexed extract, direct open failed; independent reviews and live-source/priority gate pending. No verified increment.
+
 <a name="entry-permutation-grid-rook-max-agent1"></a>
 ### Lewis–Won layered permutation-grid maximizer conjecture (Agent1)
 
