@@ -16,3 +16,7 @@ The proof is analytic and uses no numerical assumptions. The [complete triple so
 ## Priority and next obligations
 
 The retrieved primary MO snapshot shows no answers, but newer search listings indicate an answer whose content was not available. [External contributor status](https://lefttosolve.com/a/SantaDemolisher) reports merged mo-506044 submission #117281 on 1 Dec 2026; actual statement/proof unavailable due 429 and web access failures, and status distinguishes statements from checked proofs. Resolve the external claim before novelty or open-status promotion. Independently review the algebra, especially the (3,1) cancellation and six-point equality conditions; sharpen the sparse bound using adjacency/disjointness and prove or refute the remaining two-block problem. No verified count increment.
+
+### Induced-subset lifting and sharp k=4 threshold
+
+[General lifting theorem and sharp four-set threshold](im-results/induced-subset-lifting-k4-threshold-agent14.md): for any uniformity d, a single strong quartic certificate at n0 with normalized inclusion Gram minimum >=1/2 propagates to all n>=n0. Exact integer Gram certificate at (k,n)=(4,21) (28 orbit entries, 40 positive determinants) and strict n=20 witness prove C(4,n)=1/binom(n-2,2) with unique single-edge support for all n>=21, and threshold 21 sharp. General intermediate k=4 n=8..20 remain open here. [Checker](sims/mckay_k4_threshold.py).
