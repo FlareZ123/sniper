@@ -761,7 +761,7 @@ The longer discussions formerly held under these headings now live in the [exten
 
 ### Improved lower bound for triangular local locating-domination
 
-[Detailed synthesis](extended-synthesis.md#entry-historical-013).
+Candidate lower bound 63433/291852 ≈ 0.21734646; upper 2/9. [Detailed synthesis](extended-synthesis.md#entry-historical-013).
 
 ### Candidate complete Q6, Q7 and Q9 local identifying code numbers
 

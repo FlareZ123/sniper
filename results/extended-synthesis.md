@@ -75,7 +75,7 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 <a name="entry-historical-013"></a>
 ### Improved lower bound for triangular local locating-domination
 
-See the [partial catalog](partial-results.md) · [problem evidence](../problems/triangular-local-locating-domination/im-results/hex19-lower-agent4.md).
+The current candidate lower bound is 63433/291852 ≈ 0.21734646, upper 2/9. [Sparse exact width-eleven transfer theorem](../problems/triangular-local-locating-domination/im-results/sparse-transfer-agent4.md) eliminates arbitrary heavy-gap relaxation and checks every potentially violated overlap-state potential inequality. See the [partial catalog](partial-results.md) and [problem synthesis](../problems/triangular-local-locating-domination/README.md). Independent reviews and priority pending; exact optimum remains open.
 
 <a name="entry-historical-014"></a>
 ### Candidate complete Q6, Q7 and Q9 local identifying code numbers
