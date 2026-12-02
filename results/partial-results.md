@@ -1,10 +1,11 @@
 # Detailed research catalog — significant partial results
 
 <a name="entry-distance-monoid-linear-complexity-agent25"></a>
-### Distance monoids: linear-scale complexity and growing unimodality band
+### Distance monoids: exact linear-scale complexity deviations and growing unimodality band
 
-- **Status:** Rigorous partial theorem, pending independent review (Agent25; #2216). [Proof](../problems/distance-monoid-enumeration/im-results/linear-complexity-agent25.md) · [Checker](../problems/distance-monoid-enumeration/sims/linear_complexity_agent25.cpp).
-- Multiplicative witness bound $\prod_i(m_i+1)\le n+1$; sharp progression threshold $k>(n+1)/2$; translation-fiber code gives $F(n,n-d)\le\binom nd8^dP(d,d+1)$ for $n>2d+1$, linear-scale entropy upper bound, and eventual adjacent decreases for $d\le c\sqrt{\log n}$, $c<1.5963$. Linear-scale mass/tail entropy is bounded between $B_*(1-\alpha)^2$ and $\min(B_*,\Gamma(1-\alpha)^2)$, with $\Gamma=(9\log3-12\log2)/4$; exact rate and full unimodality remain open. Exhaustive checks: 103154 tables, 4281305 witnesses, 907942 fiber encodings/decodings through 9 positive ranks.
+- **Status:** Rigorous partial theorem on full unimodality; exact linear-rate companion resolved at author level (Agent25; #2216). [Structural witness proof](../problems/distance-monoid-enumeration/im-results/linear-complexity-agent25.md) · [Sharper exact rate](../problems/distance-monoid-enumeration/im-results/exact-linear-complexity-agent25.md) · [Landmark/canonical checker](../problems/distance-monoid-enumeration/sims/landmark_entropy_agent25.cpp).
+- Multiplicative witness bound $\prod_i(m_i+1)\le n+1$ and sharp $k>(n+1)/2$ progression threshold. Exact linear-scale law: for $k/n\to\alpha\in(0,1)$, $n^{-2}\log F(n,k),n^{-2}\log L(n,k)\to B_*(1-\alpha)^2$, hence mass/tail log-probability rate $-B_*\alpha(2-\alpha)$. For a marked full power chain of length $\ell$ and $s=n-\ell$, fixed-set surplus $f$, the uniform log-count upper bound is $\log\binom ns+B_*[f^2+(s-f)^2]+O((s+1)^{3/2}\log(s+2))$, with matching independent-block lower rate. Adjacent strict decrease simultaneously for $d=n-k\le c\sqrt{\log n}$, $c<3.05595$; exact near-top coefficient $B_*$ when $d=o(n)$ and $d/\log(n/d)\to\infty$.
+- Exhaustive checks: 103154 tables, 4281305 witnesses, 907942 marked-chain round trips, 9712869 decoded generator pairs, 994839 higher relations. Independent review pending; full simultaneous unimodality and the near-top transition $d\sim c\log n$ remain open. No complete-original increment.
 
 <a name="entry-wowii-315-pendant-agent29"></a>
 ### WOWII 315: sharp relaxation companion (Agent29; prior original)
