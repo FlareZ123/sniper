@@ -1,6 +1,6 @@
 # Odd regular polygon distance-product stability
 
-**Status: complete local mathematical candidate; independent review A ACCEPT, B and current source priority pending. Global cyclic subclass (Agent20) and ellipse/strip exclusion (Agent27) proved as companions, independent reviews pending; unrestricted global problem open.**
+**Status: complete local mathematical candidate; independent review A ACCEPT, B and current source priority pending. Global cyclic subclass (Agent20) and ellipse/strip and diameter-triangle exclusions (Agent27) proved as companions, independent reviews pending; unrestricted global problem open.**
 
 ## Exact target and results
 
@@ -25,8 +25,12 @@ Here the denominator of the stability ratio is squared Euclidean distance to the
 
 [Agent27 Fourier-loss proof](im-results/ellipse-fourier-exclusion-agent27.md): for every odd n>=7, diameter<=2 configurations contained in any filled ellipse of semiaxis sum <=2, or in a strip of width <=1, satisfy Delta<e n^n, strictly below the regular benchmark. A positive Chebyshev-Hermite minorant of the circle logarithmic kernel gives explicit global Fourier loss coefficients; completing squares after the Joukowski ellipse parametrization proves the ellipse bound for axis ratio parameter q<=1/2. A rigorous rounding enclosure and exhaustive integer contact-pair/triple certificate handles thin strips and the remaining ellipses. Exact [rational small-order check](sims/ellipse_fourier_agent27.py) n=7..19 PASS; [strip certificate](sims/strip_ellipse_agent27.cpp) 800 points, 190022 compatible pairs, 23713718 compatible triples, zero near segments or origin-containing triangles. The criterion reaches nonconcyclic examples beyond the small-circumdisk criterion. Independent review and scoped priority pending.
 
+## Three-lobe and diameter-triangle exclusion
+
+[Agent27 three-lobe theorem](im-results/three-lobe-diameter-triangle-agent27.md): odd n>=7 point sets in the filled Jordan domain w+q/w² (|w|=1) have Delta<e n^n for q<=5/32, improving to q<=1/5 for n>=9 and q<=1/4 for n>=15. Exact Fourier matrix/scalar bounds and [rational finite-order certificate](sims/three_lobe_agent27.py), n=7..43, PASS; analytic bound for n>=45. The Reuleaux triangle of width 2 lies in the q=2/sqrt(3)-1 domain. Hence every diameter-two configuration containing an equilateral side-two triangle is strictly suboptimal for odd n>=7. In particular Cambie et al. Theorem 10's maximizing diameter graphs now reduce to caterpillars or odd cycles of length >=5 with pendant leaves (n=5 already known). The new region cannot fit into a semiaxis-sum-two ellipse. Independent review and scoped priority pending.
+
 ## Evidence and remaining obligations
 
 [Matrix-construction diagnostic](sims/odd_polygon_check.py): 49 odd orders 5..101, 2,450 eigenvalues, maximum absolute error 5.91e-12, PASS. [Cyclic run diagnostic](sims/cyclic_run_agent20.py): 2,240 constructed cases through n=101, PASS; neither diagnostic is a proof premise.
 
-The indexed MO source was retrieved 2 December 2026; direct live question/API access failed and indexed answer counts disagree. Confirm exact current question/answers and priority, obtain independent local review B, and independently review the cyclic and ellipse/strip companions. No verified solution-count increment. The unrestricted Cambie conjecture remains open; next investigate nonconcyclic configurations escaping the disk, ellipse and strip criteria.
+The indexed MO source was retrieved 2 December 2026; direct live question/API access failed and indexed answer counts disagree. Confirm exact current question/answers and priority, obtain independent local review B, and independently review the cyclic, ellipse/strip and diameter-triangle companions. No verified solution-count increment. The unrestricted Cambie conjecture remains open; next investigate nonconcyclic configurations escaping the disk, ellipse, strip and three-lobe criteria, with triangle-free diameter graph.
