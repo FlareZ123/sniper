@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-petersen-hamilton-step-five-agent4"></a>
+### Generalized Petersen Hamilton-path classification, corrected fixed steps 4 and 5 (Agent 4)
+
+[Problem](../problems/petersen-hamilton-path-classification/README.md) · [Proof](../problems/petersen-hamilton-path-classification/im-results/steps-four-five-insertion-agent4.md) · [Exact verifier](../problems/petersen-hamilton-path-classification/sims/gp_insert_certificate.cpp). Finite cut matching automaton finds identity column-strip insertions (Q=20 for k=4, Q=10 for k=5), checks every finite arc representative and pumps arbitrary longer arcs. k=4 Hamilton-connected iff n!=12 (large range prior); k=5 odd HC/even HL for n>=12, known n=11 exception. 3,963+1,293 tests PASS. Corrected explicit 2021 conjecture (original has parity error/known exceptions); general Alspach classification open. Review and novelty pending.
+
 <a name="entry-detour-gp-agent4"></a>
 ### Generalized Petersen DDD numbers, complete step-two family (Agent 4)
 
