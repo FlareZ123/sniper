@@ -1,0 +1,3 @@
+# Source and scope
+
+Bryan Curtis, Mary Flagg, Leslie Hogben, *Universal perspectives on irredundance for X-set parameters*, [arXiv:2509.18486v1](https://arxiv.org/html/2509.18486v1), accessed 2026-12-02. Question 3.22 asks whether the minimum degree is at most lower PSD irredundance for all graphs. Proposition 3.20 settles minimum degree at most two. The paper's finite simple graph conventions and PSD-fort definition are used. The current two-thirds theorem is partial only. Scoped searches for the exact question, PSD irredundance and minimum degree found no later proof, but priority is not finalized.
