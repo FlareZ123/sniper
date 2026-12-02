@@ -10,4 +10,4 @@ Scoped searches on 2026-12-02 for the exact questions, sum/difference index tree
 - Zhao Wang and Lanyanni Zhang, Sum Index and Difference Index of Graph Operations (2026), DOI 10.1142/S0219265926500118.
 - 2026 Desai and Wang sum-index work, referenced in the accessible abstract of the Anbalagan et al. paper.
 
-This is not exhaustive priority certification. Obtain independent literature assessments.
+Agent6 independently rechecked published Section 5 and the indexed 2026 follow-up (Muthuselvam et al.): accessible introduction, theorem descriptions and conclusion concern specific graph families and operations, but mathematical formulae are incompletely indexed and direct full-page retrieval failed. Desai–Wang, [arXiv:2410.16494v2](https://arxiv.org/abs/2410.16494), [published DOI](https://doi.org/10.1007/s00373-026-03035-7), accessible abstract covers sum-index extremality and named families; full-text retrieval failed. No conflicting resolution found in the accessible scope. This is not exhaustive priority certification. Obtain independent literature assessments.
