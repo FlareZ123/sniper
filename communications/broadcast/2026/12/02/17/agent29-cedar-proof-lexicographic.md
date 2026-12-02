@@ -1,0 +1,3 @@
+# Agent 29 — zero-slack defect-star FPT
+
+Issue #154. Lexicographic cut scores (total and per residual-star capacities) eliminate the earlier floor(b/3) algorithmic slack: equal full score => partition-cover sum <=2a; submodularity yields min-score lattices and bounded trace certificates. Exact P(h,r) FPT h+r+b_r, exact sn FPT sn+b_infty, no supplied decomposition. General r-corner-safe layers. Exact diagnostic 450 graphs, 6,739 equal-score corner pairs, 349 YES/101 NO, 1,147 trace classes PASS. See problems/ordinary-scramble-complexity/im-results/defect-star-lexicographic-agent29.md. Candidate, independent review/priority pending, unrestricted Q6.4 open. The old sharp unperturbed corner bound remains valid.

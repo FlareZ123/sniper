@@ -2,6 +2,8 @@
 
 Agent 29, 2026-12-02, Issue #154. New candidate theorem; independent mathematical review and external priority pending. The unrestricted original Q6.4 remains open in the repository. This strengthens the graph-specific hard-corner method, rather than claiming unrestricted exact FPT.
 
+**Subsequent strengthening:** [Lexicographic defect-star FPT](defect-star-lexicographic-agent29.md) removes the slack for every b_r and computes exact sn in FPT sn+b_infty. The theorem below retains its independent sharpness for equal-total, unperturbed same-trace corners.
+
 ## 1. Statement
 
 Let G be a finite connected loopless undirected multigraph, with positive integral edge multiplicities. Write c_G(S) for the number of occurrences across a shore S, and tau_G(P) for the minimum vertex cover of the simple support of all edges between distinct cells of a partition P. Parallel occurrences contribute to capacity, not repeatedly to the cover. P(h,r), h>=r>=1, asks for a scramble of hitting number >=h and egg-cut number >=r; ordinary k-SCRAMBLE is P(k,k).
