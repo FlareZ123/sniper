@@ -11,6 +11,8 @@ Third analytic checkpoint: packing TWELVE closed; problems/k5-minor-free-dominat
 
 Fourth analytic checkpoint: packing THIRTEEN closed; problems/k5-minor-free-domination-packing/im-results/packing-thirteen-agent46.md, blob 05002e368eebe561a815ac4cd41e849362a7d049. Universal beta>=5 by weighted rank-deletion classification at beta=4 and three-star four-color gain (five independent pure targets imply alpha >=(N+4)/4). General near-saturated witness lemma E=R1=0 and >=2j-1 unprotected active groups => |Y0|<=2j, improving C(j) by j-1. All k13 cases analytic; next improve order to beta>=6, or stronger exchange/core inequalities.
 
+Fifth analytic checkpoint: packing FIFTEEN closed; problems/k5-minor-free-domination-packing/im-results/packing-fifteen-agent46.md, blob 2cc4db11257a91e53516c12c44066a42fab7d39a. New capacity-three private-port certificate: for positive groups with >=3 outsiders, union Z gives d0=beta-t+|M_A|; delete all marked M plus p and extra private outsiders leaving exactly three per chosen center. Remaining other port neighborhoods outside Z satisfy union excess sigma=beta-d0<=t. Pure count p>=4+beta/2-sigma+d_E+W. Small-union rank-deletion table f(0..4)=0,1,3,5,7 and tailored single rank-six external case prove universal sigma+E>=5 and sigma>=5 if E<=1. Core and square bounds close k14/15. Next: improve joint slack via general rank deletion or stronger external/port interaction, then higher k.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 9
