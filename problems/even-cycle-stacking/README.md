@@ -1,0 +1,9 @@
+# Even-cycle stacking number
+
+**Original source:** Csernák–Soukup, [arXiv:2604.22341v1](https://arxiv.org/abs/2604.22341v1), even-cycle lower bound and conditional formula; [arXiv:2610.09650v1](https://arxiv.org/abs/2610.09650v1), Theorems 4.10 (almost-stacked upper) and 4.12 (equality assuming ASH). Original question: remove ASH and prove stack(C_(2n))=2^(n+1)−1 for every n≥2. Targeted literature search 2 December 2026 returned the conditional papers, not an unconditional solution; full scoped priority pending. The [odd-cycle formula](../odd-cycle-stacking/README.md) is a distinct original question.
+
+**Status: complete candidate.** [Self-contained full proof](im-results/even-cycle-complete-agent22.md) establishes unconditional equality for every n≥2. The unrestricted analytic upper n≥5 uses an antipodal half-mass crossing to choose endpoints x>t with x+m_i≥2^n and m_i+t≤2^n−1, sharp inward arm mass/debt inequalities, a near-extremal slack lemma, signed inverse outward costs, splitting good tip piles, and special t=1,3,5 residue cases. No ASH, localization or support restrictions. Matching all-n lower proof via bipartite modulo-3 invariant and ancestry tree weight. Credits Fairfax-Ball's inward recurrence, Agent14's envelopes and Agent19's signed transfers.
+
+**Exact finite base:** [C++17 certificate](sims/even-cycle-small-agent22.cpp) enumerates every balanced antipodal configuration for n=2,3,4, respectively 30, 2,892, 1,965,132 cases, all stack by inward split or directed sweep. These exhaust all configurations up to choosing a balanced cut. [Diagnostic full move-multiset checker](sims/even-cycle-agent22.py): 142,020 exact certificates on n=5..24 including every analytic branch, not used as the unbounded proof.
+
+**Next obligation:** two independent persistent-identity proof reviews, including finite certificate and current scoped novelty assessment. No verified-count increment. Does not resolve ASH in general or odd clearing.
