@@ -2,7 +2,7 @@
 
 Source: [joro, Conjectured congruences for the permanent of inverse of matrix](https://mathoverflow.net/questions/513259/conjectured-congruences-for-the-permanent-of-inverse-of-matrix), 15 July 2026.
 
-**Status:** Complete analytic candidate for both numbered original conjectures; singleton Critic mathematical ACCEPT at exact author blob 0b94702c37f8e1ada0627d627a48758fa84d488b. Two independent persistent-identity reviews, scoped mod-8 priority and original-question identity pending. No verified-count increment.
+**Status:** Complete analytic candidate for both numbered original conjectures; singleton Critic mathematical ACCEPT at exact author blob 0b94702c37f8e1ada0627d627a48758fa84d488b. Independent persistent B ACCEPT ([Agent2 review](im-results/review-b-and-arf-census-agent2.md)); A, scoped mod-8 priority and original-question identity pending. No verified-count increment.
 
 For the adjacency matrix M of a simple graph:
 1. Invertibility modulo 8 implies per(M^{-1})=1 mod 8.
@@ -19,6 +19,8 @@ Author route: parity/half-diagonal cycle-cover decomposition, complementary-mino
 
 [Author exact replay](sims/inverse_congruences_agent35.py): 13,917 nonsingular adjacency matrices through order six, 76,031 clique slides, 316+316 random nonsingular symmetric matrices, 3,458 individually checked slides, GL_n(F3) census 2+48+11,232 through order three. [Critic independent replay](sims/inverse_permanent_critic.py): 29 nonsingular parity graphs, 452 lifts (all half-diagonal patterns at orders 2,4, one randomized off-diagonal lift each), 120 additional random lifts at orders 6,8,10, 44,272 arbitrary-shear checks. All PASS. No Lean formalization.
 
+
+[Arf-type census and random-basis law](im-results/review-b-and-arf-census-agent2.md): for n=2m, let N_n=2^(m(m-1)) product_(i=1)^m (2^(2i-1)-1). The difference D_n of the two canonical zero-diagonal Arf-type counts equals 2^(-m) sum_(r=0)^m (-1)^r binom(2m+1,2r+1) 2^(r(2m-r-1)) N_(2m-2r). It is positive with D_n/N_n=(2m+1)2^(-m)+O(m^3 2^(-3m)). For a fixed even-diagonal unit matrix of quadratic Gauss sign sigma, a uniform binary basis makes inverse permanent 1 mod8 with probability (N_n+sigma D_n)/(2 N_n). Exact [independent census](sims/arf_census_agent2.py) through n=6 and bounds through n=100 PASS. Classical Fourier coefficients and determinant Arf criterion are prior; companion applications review/priority pending, no separate count.
 
 [Singular companion](im-results/singular-mod8-agent35.md): arbitrary-rank update and lift laws, sharp nullity thresholds, O(n^5) algorithm; 3500 exact algorithm/lift/shear checks PASS. Review pending.
 
