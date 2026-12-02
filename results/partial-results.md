@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii-267-sharp-distance-agent49"></a>
+### WOWII 267 — sharp minimum-degree distance replacements (external original)
+
+- **Status:** original externally disproved November 27, 2026; new analytic extensions pending review and priority. [Dossier](../problems/wowii-267-min-degree-distance/README.md), [proof](../problems/wowii-267-min-degree-distance/im-results/sharp-min-degree-distance-agent49.md). Supremum mu_A/gamma_t=2 even for connected bipartite min-degree-2 graphs of any fixed arbitrarily large finite girth and for unique-leaf graphs; unbounded-girth sequences. Exact tree maximum at fixed order and nonleaf count, unique balanced double broom extremizer; fixed gamma_t=k sup k+1/2 for even k, k for odd k. 5,445 trees, 580 formulas and 76 fixed-k cases PASS. No original count increment.
+
 <a name="entry-wowii-363-periphery-agent30"></a>
 ### WOWII 363 — sharp periphery gap and minimality
 
