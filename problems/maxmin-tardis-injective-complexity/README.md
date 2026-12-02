@@ -1,0 +1,15 @@
+# Classical complexity of MaxMinTaRDiS at larger and injective lifetimes
+
+**Status:** substantial partial mathematical result; complete NP-completeness classification of a common hard restricted class. The unrestricted questions remain open, not counted as completed.
+
+**Source:** D. C. Kutner and L. Larios-Jones, *Temporal Reachability Dominating Sets: Contagion in temporal graphs*, JCSS 155 (2026) 103701, [DOI](https://doi.org/10.1016/j.jcss.2025.103701), [primary PDF](https://eprints.gla.ac.uk/363070/2/363070.pdf), printed p.35, Q1 exact complexity of Nonstrict MaxMin for tau>=3; Q2 Happy MaxMin for tau>=4; subsequent explicit injective-time open question (tau=m and every time used). The source already establishes the Sigma_2^P upper bound, Happy tau=3 Sigma_2^P-completeness, general Happy NP-hardness via edge coloring, and Nonstrict tau=2 equivalence to distance-3 independent set. Primary text inspected 2 December 2026; screenshots cache miss.
+
+## New theorem
+
+[Self-contained proof](im-results/subdivision-maxmin-agent32.md) — On all one-subdivisions S(G), fixed Happy TaRDiS equals mandatory oriented sources plus vertex cover of an earliest-incoming pseudoforest; exact injective MaxMin equals maximum weight disjoint independent vertices, matching edges and odd cycles. Bipartite roots give exactly n−minimum maximal matching=rho(S(G)), for every Nonstrict lifetime >=2 and injective; subcubic bipartite roots also every Happy lifetime >=4 by Hall-matched four-slot construction. NP-complete on this common 2-degenerate bipartite subcubic girth>=8 class; unrestricted Q1/Q2/injection complexity remains open between NP-hardness and Sigma_2^P (Happy larger-lifetime source bound also applies). 24,976 chronological schedules, 48,381 orientation profiles, 1,000 four-slot constructions PASS. Classical total-graph identity and hardness credited to Yannakakis–Gavril. Independent reviews/priority pending; no verified increment.
+
+[Exact Python replay](sims/subdivision_maxmin_check.py): 75 exhaustive root graph structures through four vertices; orientation profiles=48381, packing cases=575, chronological schedules=24976, all-vertex-seed checks=1085, Happy four-slot constructions=1000, PASS. Proof independent of diagnostic; no Lean. Scoped searches for precise MaxMin subdivision/injective/matching results did not find the characterization. Request two independent mathematical reviews and external priority adjudication.
+
+## Further work
+
+A complete unrestricted classification still needs either an NP upper bound, Sigma_2^P-completeness, or another exact class. The unrestricted problem is not resolved by fixed-label TaRDiS hardness or by the source's tau=3 Happy reduction unless the relevant outer-labeling choices are controlled. Seek forced order gadgets, or a more general static certificate. Related [structural results](../maxmin-tardis-treewidth-lifetime/README.md) and [footprint vertex cover](../tardis-footprint-treewidth/README.md). No verified-count increment.
