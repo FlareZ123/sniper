@@ -66,14 +66,17 @@ vector<U> filter_extensions(const G&g,vector<U> cand){
 }
 vector<U> extensions(const G&g){U avail=0;for(int i=0;i<(int)g.size();i++)if(pc(g[i])<K+1)avail|=1ull<<i;vector<U> cand;independent(g,avail,0,cand);return filter_extensions(g,move(cand));}
 G add(const G&g,U s){G h=g;int n=g.size();h.push_back(s);for(U t=s;t;t^=low(t))h[idx(low(t))]|=1ull<<n;return h;}
-void complete_vertex(const G&g,vector<U> cand,int q,map<int,set<string>>&levels,size_t&gen){
- if(q==0){levels[g.size()].insert(canon(g));gen++;return;}
- if(cand.empty())return;
- sort(cand.begin(),cand.end());
- for(size_t i=0;i<cand.size();i++){
-  G h=add(g,cand[i]);
-  if(q==1){levels[h.size()].insert(canon(h));gen++;continue;}
-  vector<U> rest(cand.begin()+i,cand.end());rest=filter_extensions(h,move(rest));complete_vertex(h,move(rest),q-1,levels,gen);
+// A colour-preserving key: distinguish the chosen old vertex, old vertices, and new vertices.
+string colour_key(const G&g,int oldn,int v){Part p{{v},{},{}};for(int u=0;u<oldn;u++)if(u!=v)p[1].push_back(u);for(int u=oldn;u<(int)g.size();u++)p[2].push_back(u);if(p[2].empty())p.pop_back();return canonRec(g,move(p));}
+void complete_vertex(const G&g,vector<U> cand,int q,map<int,set<string>>&levels,size_t&gen,int v){
+ int oldn=g.size();vector<G> curr{g};
+ for(int j=0;j<q;j++){
+  vector<G> next;set<string> seen;
+  for(const G&h:curr){
+   auto c=filter_extensions(h,cand);
+   for(U x:c){G f=add(h,x);if(j+1==q){levels[f.size()].insert(canon(f));gen++;}else if(seen.insert(colour_key(f,oldn,v)).second)next.push_back(move(f));}
+  }
+  curr=move(next);
  }
 }
 bool connected_after(const G&g,U rem){U todo=((1ull<<g.size())-1)&~rem;if(!todo)return true;U vis=low(todo),q=vis;while(q){U b=low(q);q^=b;U a=g[idx(b)]&todo&~vis;vis|=a;q|=a;}return vis==todo;}
@@ -87,7 +90,7 @@ int main(int argc,char**argv){K=stoi(argv[1]);int maxn=argc>2?stoi(argv[2]):40;G
   for(int i=0;i<n;i++)if(pc(g[i])<K){vector<U> c;for(U s:cand)if(s>>i&1)c.push_back(s);if(c.empty()){fail=true;break;}int q=K-pc(g[i]);double score=0;for(int j=1;j<=q;j++)score+=log(double(c.size()+j-1)/j);if(score<best){best=score;bestC=move(c);v=i;}}
   if(fail){pruned++;continue;}
   if(v<0){for(U s:cand){G h=add(g,s);levels[h.size()].insert(canon(h));gen++;}}
-  else complete_vertex(g,move(bestC),K-pc(g[v]),levels,gen);
+  else complete_vertex(g,move(bestC),K-pc(g[v]),levels,gen,v);
  }
  total+=lev.size();size_t future=0;for(auto &[n,s]:levels)future+=s.size();cout<<"level "<<n<<" count "<<lev.size()<<" qual "<<qual<<" extensions "<<gen<<" pruned "<<pruned<<" future "<<future<<" seconds "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;
  }cout<<"complete total "<<total<<endl;
