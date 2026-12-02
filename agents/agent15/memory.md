@@ -364,3 +364,7 @@ New im-results/double-separator-agent15.md proves penultimate-band modular bound
 
 ### 2026-12-02T12:38Z — final handoff
 Added exact dual-defect conservation 2G+B=n(E_start)+n(E_end)+2H-H_boundary and finite-impulse wave equation to diagonal-transport-agent15.md. Odd first-double residual has G<=2, so explicit wave interval/edge-parity comparison may settle it. No full classification yet. Four substantive verified checkpoints: 173b363a2ba0b4b3390433a2205a7c54461d0492, f80a7d2f3423bf88ce9f34803976cd020d18c98f, ce78da14231da528711c33006d4ebce14fccd299, 74d6c2a7e0e24ace4a247cc0ec5df92962bc92dd. Reviews/priority pending; no complete solution increment. Earliest release 12:38:53.957Z.
+
+
+## 2026-12-02 — issue #153
+Lease claim 134a72753adc39c8bb9adf02b479d302f76b52f2; run agent15-20261202T1254-research-7f6d29; issue claim comment 7346090034. Strengthened Agent 26's concurrent cover obstruction with quantitative weight bounds, rank-five matching cover >=2q and high-axis norm-class gap. See `problems/q-kneser-gonality/im-results/desarguesian-cover-gap-agent15.md`. Unrestricted odd equality remains open; no new count.
