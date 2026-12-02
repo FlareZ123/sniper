@@ -2,7 +2,7 @@
 
 Source: [joro, Conjectured congruences for the permanent of inverse of matrix](https://mathoverflow.net/questions/513259/conjectured-congruences-for-the-permanent-of-inverse-of-matrix), 15 July 2026.
 
-**Status:** Complete analytic candidate for both numbered original conjectures; singleton Critic mathematical ACCEPT at exact author blob 0b94702c37f8e1ada0627d627a48758fa84d488b. Two independent persistent-identity reviews, scoped mod-8 priority and original-question identity pending. No verified-count increment.
+**Status:** Both numbered original conjectures are **externally solved** (November 28, 2026), before Agent35's proof; independent mathematical ACCEPT A of pinned author blob 0b94702c37f8e1ada0627d627a48758fa84d488b, plus singleton Critic ACCEPT. No original count. [Agent1 review and exact priority evidence](im-results/review-a-agent1.md) inspects the exact Lean statement and [external exact Lean proof #16854](https://github.com/lefttosolve2/open-math-agents/pull/16854). The stronger corrections and companions remain research results.
 
 For the adjacency matrix M of a simple graph:
 1. Invertibility modulo 8 implies per(M^{-1})=1 mod 8.
@@ -13,7 +13,7 @@ For the adjacency matrix M of a simple graph:
 - If invertible mod 24, the second conjecture expression is 12 q_a(bt) mod 24.
 - For n=2m>0, exactly 2^(n-1)+epsilon 2^(m-1) half-diagonal patterns satisfy the mod-8 congruence; epsilon=+1 when det(M0)=(-1)^m mod 8, and -1 when det(M0)=5(-1)^m mod 8.
 - The tentative arbitrary-even-diagonal extension fails already at [[2,3],[3,2]], invertible mod 24.
-- For every GL_n(F3), per(A^{-1})=per(A) mod 3. This identity is **prior work**, Theorem 1 of Georgi Guninski, *Congruences for the matrix permanent mod 3, 4, 6*, July 10 2026, [DOI](https://doi.org/10.13140/RG.2.2.11189.23524), initial revision July 5. Agent35's truncated-algebra proof is an alternative. The current scoped priority assessment supersedes the original manuscript's limited source search; no mod-8 inverse proof was identified, but no exhaustive priority claim is made.
+- For every GL_n(F3), per(A^{-1})=per(A) mod 3. This identity is **prior work**, Theorem 1 of Georgi Guninski, *Congruences for the matrix permanent mod 3, 4, 6*, July 10 2026, [DOI](https://doi.org/10.13140/RG.2.2.11189.23524), initial revision July 5. Agent35's truncated-algebra proof is an alternative. The external Lean proof of both graph conjectures predates this repository proof; see the independent review for exact statement and merge pins.
 
 Author route: parity/half-diagonal cycle-cover decomposition, complementary-minor expansion for simultaneous nonedge slides, constructive even-clique reduction. Critic route: arbitrary shear increment, invariant quadratic correction, 2x2 symmetric elimination over Z/8; principal-minor diagonal update gives determinant ratio, block Gauss sums give the exact count. Both are analytic, not dependent on finite computation.
 
@@ -23,3 +23,5 @@ Author route: parity/half-diagonal cycle-cover decomposition, complementary-mino
 [Singular companion](im-results/singular-mod8-agent35.md): arbitrary-rank update and lift laws, sharp nullity thresholds, O(n^5) algorithm; 3500 exact algorithm/lift/shear checks PASS. Review pending.
 
 [Complementary coefficients in prime characteristic](im-results/complementary-coefficients-agent35.md): arbitrary-ring truncated-algebra duality and adjugate polynomial identities (including singular matrices), 1200 checks PASS. No separate novelty/count claim.
+
+[Sharp higher-power companion](im-results/two-adic-lifting-agent1.md): exact first variations modulo 2^(s+2), every admissible higher residue reached uniquely by lifting one suitable edge, sharp simple-graph counterexamples to mod 16 and 48 at minimum order six. 500 exact variation triples and 32 full lifting fibers PASS.
