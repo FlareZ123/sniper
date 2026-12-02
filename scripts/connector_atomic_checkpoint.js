@@ -6,6 +6,8 @@
 // An unconfirmed result requires explicit reconciliation; never blindly repeat publication.
 // Default targeted tree reads are cached per directory SHA; treeMode:"recursive"
 // is available for broad edits when a complete recursive snapshot fits.
+// A new problem-local reviewed-blob archive may copy a guarded source from the
+// base tree by object ID, without downloading or re-encoding its bytes.
 // The separate identity/role lease protocol remains authoritative.
 
 async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null} = {}, client = tools) {
@@ -34,14 +36,26 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   const specs = new Map();
   for (const change of changes) {
     if (!change || typeof change !== "object") throw new Error("Invalid change");
-    const {path, expectedBlob, content} = change;
+    const {path, expectedBlob, content, archiveFrom} = change;
     validatePath(path);
     if (path.endsWith("/.lease.json")) throw new Error("Use the separate lease protocol for lease files");
     if (specs.has(path)) throw new Error("Duplicate change: " + path);
     if (expectedBlob !== null && !fullSha(expectedBlob)) throw new Error("Expected blob must be a full SHA or null: " + path);
-    if (content !== null && typeof content !== "string") throw new Error("Content must be UTF-8 text or null: " + path);
-    if (expectedBlob === null && content === null) throw new Error("Cannot delete a new file: " + path);
-    specs.set(path,{expectedBlob:expectedBlob === null ? null : expectedBlob.toLowerCase(),content});
+    let archive=null;
+    if (archiveFrom!==undefined) {
+      if (!archiveFrom || typeof archiveFrom!=="object" || content!==undefined || expectedBlob!==null) throw new Error("Archive requires a new path and archiveFrom instead of content: "+path);
+      const source=archiveFrom.path, sourceBlob=requireSha(archiveFrom.expectedBlob,"archive source blob");
+      validatePath(source);
+      const parts=source.split("/");
+      if (parts.length<3 || parts[0]!=="problems" || source.endsWith("/.lease.json") || parts.slice(2,4).join("/")==="im-results/reviewed-blobs") throw new Error("Archive source must be a nonarchive problem-local file");
+      const destination=parts.slice(0,2).join("/")+"/im-results/reviewed-blobs/"+sourceBlob+"/"+parts.slice(2).join("/")+".blob";
+      if (path!==destination) throw new Error("Archive destination must be "+destination);
+      archive={path:source,expectedBlob:sourceBlob};
+    } else {
+      if (content !== null && typeof content !== "string") throw new Error("Content must be UTF-8 text or null: " + path);
+      if (expectedBlob === null && content === null) throw new Error("Cannot delete a new file: " + path);
+    }
+    specs.set(path,{expectedBlob:expectedBlob === null ? null : expectedBlob.toLowerCase(),content,archive});
   }
   for (const path of specs.keys()) {
     const parts = path.split("/");
@@ -55,6 +69,17 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     if (specs.has(path) || guards.has(path)) throw new Error("Duplicate read/write dependency: " + path);
     if (expectedBlob!==null && !fullSha(expectedBlob)) throw new Error("Expected dependency blob must be a full SHA or null: " + path);
     guards.set(path,expectedBlob===null?null:expectedBlob.toLowerCase());
+  }
+  // A copy observes the old source even if the same atomic checkpoint edits
+  // or deletes it. Otherwise automatically guard it as an unchanged input.
+  for (const {archive} of specs.values()) if (archive) {
+    const source=specs.get(archive.path);
+    if (source) {
+      if (source.expectedBlob!==archive.expectedBlob) throw new Error("Archive source disagrees with write precondition: "+archive.path);
+    } else {
+      if (guards.has(archive.path) && guards.get(archive.path)!==archive.expectedBlob) throw new Error("Archive source disagrees with read precondition: "+archive.path);
+      guards.set(archive.path,archive.expectedBlob);
+    }
   }
   const paths=[...specs.keys(),...guards.keys()];
   async function getJSON(path) {
@@ -128,7 +153,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
       if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"read-dependency",path,expectedBlob,actualBlob:actual?.sha??null};
     }
     const elements=[];
-    for (const [path,{expectedBlob,content}] of specs) {
+    for (const [path,{expectedBlob,content,archive}] of specs) {
       const actual=entries.get(path);
       if (actual && (actual.type!=="blob" || !["100644","100755"].includes(actual.mode))) throw new Error("Only ordinary tracked files may be edited: "+path);
       if ((actual?.sha?.toLowerCase()??null)!==expectedBlob) return {status:"conflict",revision,stage:"blob-precondition",path,expectedBlob,actualBlob:actual?.sha??null};
@@ -138,7 +163,11 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
         if(entries.has(p)&&entries.get(p).type!=="tree") throw new Error("Existing non-directory ancestor: "+p);
       }
       const mode=actual?.mode??"100644";
-      elements.push(content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
+      // A reference to the existing Git blob is a byte-for-byte copy.
+      // All archive sources are checked by the write/read preconditions
+      // before tree creation, including source file mode and ancestors.
+      // Use non-executable mode and .blob suffix for archival data.
+      elements.push(archive?{path,mode:"100644",type:"blob",sha:archive.expectedBlob}:content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
     }
     const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
     if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};

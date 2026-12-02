@@ -2,12 +2,21 @@ const {commitResearchFiles} = require('./connector_atomic_checkpoint.js');
 
 async function runAtomicCheckpointTests(commitResearchFiles) {
   const a="a".repeat(40),b="b".repeat(40),c="c".repeat(40),d="d".repeat(40),e="e".repeat(40),f="f".repeat(40),g="1".repeat(40);
-  const h="2".repeat(40);
-  const files=[{path:"results",type:"tree",mode:"040000",sha:e},{path:"results/old.md",type:"blob",mode:"100644",sha:d},{path:"scripts",type:"tree",mode:"040000",sha:h},{path:"scripts/run",type:"blob",mode:"100755",sha:d},{path:"link",type:"blob",mode:"120000",sha:d}];
+  const h="2".repeat(40),pTree="a1".repeat(20),qTree="b1".repeat(20),sTree="c1".repeat(20),pBlob="d1".repeat(20);
+  const proof="problems/example/results/proof.md";
+  const archive="problems/example/im-results/reviewed-blobs/"+pBlob+"/results/proof.md.blob";
+  const files=[{path:"results",type:"tree",mode:"040000",sha:e},{path:"results/old.md",type:"blob",mode:"100644",sha:d},{path:"scripts",type:"tree",mode:"040000",sha:h},{path:"scripts/run",type:"blob",mode:"100755",sha:d},{path:"link",type:"blob",mode:"120000",sha:d},
+    {path:"problems",type:"tree",mode:"040000",sha:pTree},
+    {path:"problems/example",type:"tree",mode:"040000",sha:qTree},
+    {path:"problems/example/results",type:"tree",mode:"040000",sha:sTree},
+    {path:proof,type:"blob",mode:"100755",sha:pBlob}];
   const direct=new Map([
     [b,files.filter(x=>!x.path.includes("/"))],
     [e,files.filter(x=>x.path.startsWith("results/")).map(x=>({...x,path:x.path.slice(8)}))],
-    [h,files.filter(x=>x.path.startsWith("scripts/")).map(x=>({...x,path:x.path.slice(8)}))]
+    [h,files.filter(x=>x.path.startsWith("scripts/")).map(x=>({...x,path:x.path.slice(8)}))],
+    [pTree,[{path:"example",type:"tree",mode:"040000",sha:qTree}]],
+    [qTree,[{path:"results",type:"tree",mode:"040000",sha:sTree}]],
+    [sTree,[{path:"proof.md",type:"blob",mode:"100755",sha:pBlob}]]
   ]);
   function mock(opts={}){
     let head=opts.head??a;const calls=[];let reads=0;
@@ -91,6 +100,36 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     const m=mock(opts),r=await commitResearchFiles(input,m.client);equal(r.status,status,JSON.stringify(opts));if(opts.sameTree)assert(!m.calls.some(([k])=>k==="commit"||k==="update"),"No-op created commit");count++;
   }
 
+  const archiveChange={path:archive,expectedBlob:null,archiveFrom:{path:proof,expectedBlob:pBlob}};
+  {
+    const m=mock(),r=await commitResearchFiles({...input,changes:[{path:proof,expectedBlob:pBlob,content:"revised proof"},archiveChange]},m.client);
+    equal(r.status,"published","archive old proof atomically with edit");
+    equal(m.calls.find(([k])=>k==="tree")[1].tree_elements,[
+      {path:proof,mode:"100755",type:"blob",content:"revised proof"},
+      {path:archive,mode:"100644",type:"blob",sha:pBlob}],"archive references exact old blob and drops executable mode");count++;
+  }
+  for(const treeMode of ["targeted","recursive"]){
+    const m=mock(),r=await commitResearchFiles({...input,treeMode,changes:[archiveChange]},m.client);
+    equal(r.status,"published","copy guarded unchanged source");
+    equal(m.calls.find(([k])=>k==="tree")[1].tree_elements,[{path:archive,mode:"100644",type:"blob",sha:pBlob}],"no byte transport");count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,changes:[{...archiveChange,path:archive.replace(pBlob,d),archiveFrom:{path:proof,expectedBlob:d}}]},m.client);
+    equal([r.status,r.stage,r.path],["conflict","read-dependency",proof],"stale source rejected");checkNoWrites(m);count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,changes:[{path:proof,expectedBlob:pBlob,content:null},archiveChange]},m.client);
+    equal(r.status,"published","archive old source while deleting it");
+    equal(m.calls.find(([k])=>k==="tree")[1].tree_elements,[{path:proof,mode:"100755",type:"blob",sha:null},{path:archive,mode:"100644",type:"blob",sha:pBlob}],"source deletion retains reviewed bytes");count++;
+  }
+  await expectError(mock(),{...input,changes:[{...archiveChange,content:"bad"}]},/instead of content/);
+  await expectError(mock(),{...input,changes:[{...archiveChange,expectedBlob:d}]},/new path/);
+  await expectError(mock(),{...input,changes:[{...archiveChange,path:archive.replace("/example/","/other/")}]},/Archive destination/);
+  await expectError(mock(),{...input,changes:[{...archiveChange,archiveFrom:{path:"results/old.md",expectedBlob:d}}]},/problem-local/);
+  await expectError(mock(),{...input,changes:[{...archiveChange,archiveFrom:{path:archive,expectedBlob:pBlob}}]},/nonarchive/);
+  await expectError(mock(),{...input,changes:[{path:proof,expectedBlob:d,content:"bad"},archiveChange]},/write precondition/);
+  await expectError(mock(),{...input,changes:[archiveChange],readDependencies:[{path:proof,expectedBlob:d}]},/read precondition/);
+
   // A busy branch advances from a to g, but the result blob and declared
   // read dependency are unchanged unless explicitly varied in the fixture.
   function movingMock(opts={}){
@@ -98,8 +137,11 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
           changed="6".repeat(40),newTree2="7".repeat(40),newCommit2="8".repeat(40),third="9".repeat(40);
     let head=opts.initialStale?g:a, attempts=0;
     const calls=[];
-    const nextRoot=direct.get(b).map(x=>x.path==="scripts"?{...x,sha:t3}:x.path==="results"&&opts.changedWrite?{...x,sha:r2}:x);
-    const trees=new Map([...direct,[t2,nextRoot],[t3,direct.get(h).map(x=>opts.changedRead?{...x,sha:changed}:x)],[r2,direct.get(e).map(x=>({...x,sha:changed}))]]);
+    const nextRoot=direct.get(b).map(x=>x.path==="scripts"?{...x,sha:t3}:x.path==="results"&&opts.changedWrite?{...x,sha:r2}:x.path==="problems"&&opts.changedArchive?{...x,sha:"a2".repeat(20)}:x);
+    const trees=new Map([...direct,[t2,nextRoot],[t3,direct.get(h).map(x=>opts.changedRead?{...x,sha:changed}:x)],[r2,direct.get(e).map(x=>({...x,sha:changed}))],
+      ["a2".repeat(20),[{path:"example",type:"tree",mode:"040000",sha:"b2".repeat(20)}]],
+      ["b2".repeat(20),[{path:"results",type:"tree",mode:"040000",sha:"c2".repeat(20)}]],
+      ["c2".repeat(20),[{path:"proof.md",type:"blob",mode:"100755",sha:changed}]]]);
     const client={
       async mcp__GitHub__fetch({url}){
         calls.push(["fetch",url]);let o;
@@ -135,6 +177,15 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
       }
     };
     return {client,calls,t2,newCommit2};
+  }
+  {
+    const m=movingMock({initialStale:true,changedArchive:true}),r=await commitResearchFiles({...input,maxRebases:1,readDependencies:[],changes:[archiveChange]},m.client);
+    equal([r.status,r.stage,r.path],["conflict","read-dependency",proof],"archive source auto-guard survives rebase");checkNoWrites(m);count++;
+  }
+  {
+    const m=movingMock({race:true,changedArchive:true}),r=await commitResearchFiles({...input,maxRebases:1,readDependencies:[],changes:[archiveChange]},m.client);
+    equal([r.status,r.stage,r.path],["conflict","read-dependency",proof],"archive source change after CAS conflict blocks second publication");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"only one ref mutation attempt");count++;
   }
   const guarded={...input,maxRebases:1,readDependencies:[{path:"scripts/run",expectedBlob:d}]};
   for(const opts of [{initialStale:true},{race:true}]){
