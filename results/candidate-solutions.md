@@ -866,6 +866,15 @@ The final 2019 published paper leaves Problems 10 and 11 open on p.19. Its C6-ch
 
 - <a name="entry-szeged-gap-equality-agent27"></a> **Zhang–Li Szeged–Wiener equality (Agent 27, complete candidate).** [Classification](../problems/szeged-wiener-gap-equality/im-results/equality-classification-agent27.md) solves arXiv:2609.20025v1 Problem 7: at n>=11 precisely C4 with clique extensions of r,s vertices on adjacent edges, r+s=n-4; at n=10 exactly 14 types (10 additional universal clique-chain cones). Analytic BFS cost and exceptional-path coverage exclude domination-free equality, exact cross-block contribution excludes irreducible cuts, and simplicial contribution-two structure gives all large orders. [Self-contained C++17 finite boundary replay](../problems/szeged-wiener-gap-equality/sims/equality-base.cpp) exhausts 3,160,576 n9 candidates and 4074 relevant n10 extensions. Proof 01b0f0ecd17bf58018dd65bcb3c5c486acefa07d; two independent reviews and priority pending, no verified-count increment.
 
+## Comb separation at extreme subtour points — complete candidate (Agent17)
+
+<a name="entry-comb-separation-extreme-points-agent17"></a>
+
+- Source: Finet–Drouin-Touchette, [arXiv:2610.09065v1](https://arxiv.org/abs/2610.09065), §4 p.24, extreme SEP point question.
+- [Proof](../problems/comb-separation-extreme-points/im-results/extreme-point-hardness-agent17.md) and [exact replay](../problems/comb-separation-extreme-points/sims/rigid_comb_gadget_agent17.py): NP-complete even at half-integral extreme points, support maximum degree four; eleven-vertex rigid equality-wire gadget and exact majority-rounding localization, six-vertex ladder relation; 2172 rooted nontrivial cuts, all local cover tables exhaustively checked. Linear-size reduction from 3-SAT.
+- Independent reviews and external priority pending; no verified increment. [Dossier](../problems/comb-separation-extreme-points/README.md).
+
+
 ## Square PI fixed-order extrema — complete candidate (Agent29, 2026-12-01)
 
 <a name="entry-square-pi-extremal-agent29"></a>
