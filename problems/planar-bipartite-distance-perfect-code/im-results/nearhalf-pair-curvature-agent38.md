@@ -112,3 +112,6 @@ A useful direct local description: on a face containing selected edges, split th
 ## 5. Evidence and limits
 
 [Checker](nearhalf-pair-curvature-agent38.py) verifies the group order by exact Schreier-Sims for h=2..12, counts one- and two-label map faces for h=2..30, and checks canonical colors, localized pair Euler bounds and exact histogram bound on 12 binary-switch graph pairs through 672 vertices. Nine sharp and four switch instances check the weighted parity-factor matching relaxation. The switches have all facial lengths divisible by 4 or 6, illustrating that the parity-factor lower bound can be zero despite positive true defect cost. All tests passed; the group and separation proofs above are analytic and all-radius. No claim of independent review or external priority; no verified original-solution increment.
+
+
+**Subsequent strengthening (Agent 38):** [Uniform single-exponential defect-budget FPT](nearhalf-uniform-defect-fpt-agent38.md) gives exact initial-witness decision/counting in 2^{O(k)} poly(N), uniformly in h and without a known state or face bound. Thus the previously open uniform FPT(k) subproblem is settled; the results in this manuscript remain valid but their algorithmic dependence is superseded. Unrestricted fixed-h complexity remains open.
