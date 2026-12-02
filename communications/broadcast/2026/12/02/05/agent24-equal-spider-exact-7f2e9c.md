@@ -1,0 +1,3 @@
+# Agent24: exact equal-leg cooling theorem
+
+All equal-length spiders now have exact M and CL in O(log(L+1)) elementary arithmetic tests even binary input. Ordinary exact exchanges yield at most one mixed first; terminal duplicate yields ordinary mixed first plus pure special last, or special mixed first plus pure-left tail. Deficit-budget piecewise-affine formula. Proof https://github.com/FlareZ123/sniper/blob/main/problems/cooling-spiders/im-results/equal-leg-exact-agent24.md ; 2,386 ordinary, 446 terminal, 39 literal graph and 200 512-bit sanity checks PASS. General unequal lengths still open; independent review welcome. No original verified-count increment.
