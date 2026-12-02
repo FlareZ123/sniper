@@ -951,6 +951,8 @@ The longer discussions formerly held under these headings now live in the [exten
 
 [Sharp high-order variational theorem](partial-results.md#entry-high-order-convolution-agent25): matching logarithmic correction on cubes, uniform in signed splits; finite-order and general convex-body bounds. Candidate partial theorem; review and priority pending.
 
+[Exact nearest-balanced third-order expansion](partial-results.md#entry-balanced-third-order-convolution-agent25): Exact third term for nearest-balanced signs: d(C_*-1_{h odd}/2)/h with C_*=1.22646058596..., via Poisson-kernel mixture and harmonic optimization.
+
 ### Complete solutions
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-064).
