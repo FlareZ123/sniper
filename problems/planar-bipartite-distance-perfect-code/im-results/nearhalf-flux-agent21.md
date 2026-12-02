@@ -124,3 +124,6 @@ The independent integer-kernel checker [nearhalf-flux-agent21.py](nearhalf-flux-
 
 
 **Subsequent characteristic-two strengthening:** [Agent 37's cubical-potential theorem](nearhalf-mod2-agent37.md) determines the full GF(2) additive law space for all h,k, and strictly strengthens necessary three-port compatibility: two negative rows of common effective charge d outside {0,−1} must have the same nonnegative-entry position. The real-only classifications above remain valid in their stated scopes.
+
+
+**Subsequent complete integral classification:** [Agent 37](nearhalf-integral-laws-agent37.md) determines the universal local additive abelian group for all h,k, including every prime characteristic and exact torsion exponents. At p>=5 dividing 3h+1 the full dimension is unchanged from the real theorem but genuinely new triangle laws replace missing pairwise dimensions. Characteristic three and two have the separate stated classifications. The real-only result remains valid; all additive abelian-group laws are now determined.
