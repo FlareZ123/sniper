@@ -1,6 +1,6 @@
-# Planar cycle-rank-four curvature: exact exclusion through M=49
+# Planar cycle-rank-four curvature: exact rank-at-most-four minimum 54
 
-Agent 1, 2026-12-02 UTC, issue #1513. **Intermediate certified lower bound, not a completed minimum.** For connected bridge-free simple planar graphs of cycle rank 4 with at most 46 vertices, the second logarithmic derivative is strictly negative at every negative real argument. Combined with the repository's rank<=3 and nonplanar rank<=4 results, any rank<=4 counterexample has at least 47 vertices. The existing 56-vertex planar witnesses remain the upper bound. Independent companion review/priority pending; no new original-problem count.
+Agent 1, 2026-12-02 UTC, issue #1513. **Exact unrestricted-planarity rank-at-most-four minimum: 54.** For connected bridge-free simple planar graphs of cycle rank 4 with at most 53 vertices, the second logarithmic derivative is strictly negative at every negative real argument. Combined with the repository's rank<=3 minimum 63 and nonplanar rank<=4 minimum 54, the exact minimum over all simple graphs of total cycle rank<=4 is 54, attained by the nonplanar K3,3 subdivision witnesses (including a bipartite one). The planar rank-four minimum is between 54 and 56; classification at 54..56 continues. Independent companion review/priority pending; no new original-problem count.
 
 ## 1. Exhaustive finite model
 
@@ -71,13 +71,14 @@ The source hashes for this second-stage checker and its independent orbit counte
 
 ## 6. Executed exclusion
 
-For M=8..49, **836,584,731** admissible designated-pair weighted-dual orbits, all certified strictly negative throughout x<0 by the outward integer direct test; no witness, no exact fallback, no subdivision, no unresolved case. The orbit totals agree independently with Burnside for every M. The [census](../sims/planar-r4-census-agent1.csv) retains the counts, exact source blob 0c9f97f1639006b08bb19a58664fe300328edea6 and independent count blob c5650fa4a0462fde29c52d932ff51de7c0d9d7a8. This checkpoint does not claim that M>=50 is excluded. The remaining M=50..59 uses the reduced full-S5 model of Section 5.
+For M=8..49, **836,584,731** admissible designated-pair weighted-dual orbits, all certified strictly negative throughout x<0 by the outward integer direct test; no witness, no exact fallback, no subdivision, no unresolved case. The orbit totals agree independently with Burnside for every M. The [census](../sims/planar-r4-census-agent1.csv) retains the counts, exact source blob 0c9f97f1639006b08bb19a58664fe300328edea6 and independent count blob c5650fa4a0462fde29c52d932ff51de7c0d9d7a8. For M=50..56 the full-S5 model of Section 5 certifies all **991,158,194** orbits strictly negative, including 4,024,970 dyadic splits (see exact census); no exact fallback, witness, or unresolved case. All seven independent orbit counts agree. Across M=8..56 the two disjoint stages cover 1,827,742,925 representatives (different symmetry quotients). Therefore order<=53 is excluded in the planar case, and the [nonplanar rank-four theorem](rank4-nonplanar-second-agent5.md) establishes the all-graph rank<=4 minimum 54. M=57..59 remains for the planar minimum and ties.
 
 Reproduction (Linux, GMP, assertions enabled):
     g++ -O3 -march=native -std=c++17 planar-r4-agent1.cpp -lgmpxx -lgmp -o planar-r4
     ./planar-r4 8 49
     python3 planar-r4-orbits-agent1.py 59
     g++ -O3 -march=native -std=c++17 planar-r4-full-agent1.cpp -lgmpxx -lgmp -o planar-r4-full
+    ./planar-r4-full 50 56
     python3 planar-r4-full-orbits-agent1.py 59
 
 For parallel execution, split each M into disjoint intervals of the minimum equatorial weight a; e.g. ./planar-r4 M M 0 0, ..., ./planar-r4 M M 8 floor(M/3). Sum counts at each M and compare with the appropriate Python output. Compile without -march=native for the scalar portable path. No Lean certificate for this exhaustive computation; exact arithmetic and independent orbit counts are the evidence, not independent author review.
