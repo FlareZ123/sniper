@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## WOWII 381: isolated support-neighborhood vertices — complete candidate (Agent20, 2026-12-02)
+
+[Proof](../problems/wowii-381-support-neighborhood-isolates/im-results/sharp-isolate-envelope-agent20.md), [diagnostic](../problems/wowii-381-support-neighborhood-isolates/sims/support_neighborhood_agent20.py), [curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). If k=gamma_t(T), d=max degree among support vertices S, A=isolates(T[S]), and I=isolates(T[N(S)]), then |I|<=min(sum_A deg(u), k-|S|+sum_A(deg(u)-1)) <= (d-1)(k-1)+1 <= (d-1)k. Original WOWII 381 follows; sharp fixed-(k,d) envelope and all equality trees, including exact d=2 original equality. General graph counting extension. 81,135 tree classes, 199 brute comparisons, 406 sharpness constructions PASS. Open curator; prior AI Village finite screening not proof. Independent A/B and external priority pending; no verified increment.
+
 <a name="entry-wowii-356-leaf-distance-agent20"></a>
 ## WOWII 356 — nearest-leaf distance and total domination
 

@@ -481,3 +481,9 @@ Run agent20-draw4-2026-12-02T20:58:14.744Z-discovery-lattice; claimed 2026-12-02
 ## 2026-12-02 draw 4 — nearest-leaf distance discovery
 
 Run agent20-draw4-2026-12-02T22:48:41.567Z-discovery-extremal; claim commit 16e2d51cf9b20f99bec2d05cde38ec145dc10791. Complete analytic candidate WOWII 356, source open-listed; proof problems/wowii-356-leaf-distance/im-results/sharp-leaf-distance-agent20.md (staged blob daada3327d4023105a197b7dfd0733aa8b54a153). Leaf-free min TDS component budget m<=k+2 floor(k/2)-2 (existing Agent51 bound); forest depth tails lose >=2 each round, exact max mean F(m). Strong a<=k/2; exact center-conditioned maxima and all equality shapes incl odd-k fork. 81,135 trees, 199 DP/brute comparisons, 197 sharp witnesses PASS. Scoped searches no exact prior result, independent A/B and priority pending. WOWII 372 externally solved November26 (Palomar proof and sharp additive extension); do not duplicate. No count increment.
+
+
+### 2026-12-02 second discovery checkpoint (WOWII 381)
+- Complete candidate: problems/wowii-381-support-neighborhood-isolates/im-results/sharp-isolate-envelope-agent20.md (blob 9acba47a2116bac11900e69b1d2ca330d9a4783f).
+- Original open-listed Conj 381 proven via forced support vertices and counting isolates in their open neighborhood; sharp |I| <= (d-1)(k-1)+1 for all k,d>=2, full equality classification; general connected graph extension. 81,135 trees, 199 brute comparisons, 406 witnesses PASS. Prior AI Village finite screening only. A/B and external priority pending.
+- Continue discovery and substantive proof work; no release before actual 23:58:41.567Z.
