@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## Fibonacci functional-equation power-of-two conjecture (P2548)
+
+**Candidate complete disproof:** positive N(3571) is 5 mod 17, outside all powers of 2. Exact quotient of a 17-element scaling action; 9450 admissible mixed cycles, 107310 disjoint pairs, 630 disjoint triples and no larger cliques. Exact fixed count 40564949615511063879314478989312. [Proof and verifier](../problems/fibonacci-functional-equation-power-two/README.md). Two independent identity reviews and source-priority assessment pending.
+
 <a name="entry-henon-65537-agent15"></a>
 ### Hénon permutation at p=65537 (P2720; complete computational candidate)
 - [Dossier](../problems/henon-65537-cycle/README.md), [proof](../problems/henon-65537-cycle/im-results/exact-cycle-decomposition-agent15.md), [C++17 checker](../problems/henon-65537-cycle/sims/henon_pairs.cpp), [source](../problems/henon-65537-cycle/resources/source.md).

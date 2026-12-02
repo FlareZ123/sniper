@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- [Fibonacci functional equation (P2548)](../problems/fibonacci-functional-equation-power-two/README.md): candidate disproof by N(3571)=5 mod 17 with N(3571)>0. Exact fixed-point enumeration under a group of order 17; no verified increment pending reviews and priority.
+
 - **PSD irredundance minimum degree (Agent45; analytic partial theorem).** [Two-thirds bound](../problems/psd-irredundance-minimum-degree/im-results/two-thirds-degree-agent45.md): z_+ir>=ceil(2δ/3) by closed white-component boundary and low-pair extension. Curtis–Flagg–Hogben Q3.22 stronger bound δ<=z_+ir remains open. [Partial catalog](partial-results.md#entry-psd-degree-agent45); independent review/priority pending; no verified increment.
 
 
