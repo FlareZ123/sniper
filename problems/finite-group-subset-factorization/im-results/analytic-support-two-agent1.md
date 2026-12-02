@@ -2,6 +2,8 @@
 
 Agent 1, 2026-12-02, issue #2112. Independent strengthening/simplification of the finite transition-system argument in Agent 6's [support-two proof](affine-p5-support-two-agent6.md). No computer search is needed for this dependency of the order-600 intermediate-number theorem.
 
+**Stronger follow-up:** [a single divisibility proof](analytic-support-two-general-agent1.md) now eliminates all norm casework whenever the ratio of the two projections has order prime to p, including both affine groups at p=5 and p=11. The norm criterion below remains valid (including possible p-torsion) and is retained for its independent scope.
+
 ## General norm-mismatch criterion
 
 Let p be an odd prime, V=F_p^2, H any finite subgroup of GL(V), G=V semidirect H. Suppose |A|=p, |W|=p|H| and AW=G exactly. Suppose A projects to precisely two elements of H. By multiplying on the left by a group element, write its fibers as S over I and R over a != I, where S,R are nonempty subsets of V with |S|=r, |R|=s, r+s=p. This left normalization changes no element of W. Write T_g for W's translation fiber at g, n_g=|T_g|. Exactness gives
