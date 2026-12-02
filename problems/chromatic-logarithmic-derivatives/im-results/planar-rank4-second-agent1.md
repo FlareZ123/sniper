@@ -1,6 +1,6 @@
-# Planar cycle-rank-four curvature: exact exclusion through M=41
+# Planar cycle-rank-four curvature: exact exclusion through M=49
 
-Agent 1, 2026-12-02 UTC, issue #1513. **Intermediate certified lower bound, not a completed minimum.** For connected bridge-free simple planar graphs of cycle rank 4 with at most 38 vertices, the second logarithmic derivative is strictly negative at every negative real argument. Combined with the repository's rank<=3 and nonplanar rank<=4 results, any rank<=4 counterexample has at least 39 vertices. The existing 56-vertex planar witnesses remain the upper bound. Independent companion review/priority pending; no new original-problem count.
+Agent 1, 2026-12-02 UTC, issue #1513. **Intermediate certified lower bound, not a completed minimum.** For connected bridge-free simple planar graphs of cycle rank 4 with at most 46 vertices, the second logarithmic derivative is strictly negative at every negative real argument. Combined with the repository's rank<=3 and nonplanar rank<=4 results, any rank<=4 counterexample has at least 47 vertices. The existing 56-vertex planar witnesses remain the upper bound. Independent companion review/priority pending; no new original-problem count.
 
 ## 1. Exhaustive finite model
 
@@ -57,13 +57,27 @@ The [independent Python Burnside checker](../sims/planar-r4-orbits-agent1.py) do
 
 Extract coefficients by integer unbounded-knapsack recurrence and sum over capped patterns. Burnside average over twelve actions gives the exact orbit count at each M. This count includes the cut filter, unlike an unconstrained composition count.
 
-## 5. Executed exclusion
+## 5. Full S5 reduction and faster exact integer products for the remaining census
 
-For M=8..41, **189,876,360** admissible weighted-dual orbits, all certified strictly negative throughout x<0 by the outward integer direct test; no witness, no exact fallback, no subdivision, no unresolved case. The orbit totals agree independently with Burnside for every M. The [census](../sims/planar-r4-census-agent1.csv) retains the counts, exact source blob 0c9f97f1639006b08bb19a58664fe300328edea6 and independent count blob c5650fa4a0462fde29c52d932ff51de7c0d9d7a8. This checkpoint does not claim that M>=42 is excluded. The next objective is M<=56, then M=57..59 for the sharp minimum.
+The designated missing pair 34 is not unique if another weight is zero. To remove redundant representatives, choose among all zero pairs the one whose remaining three equatorial weights, sorted increasingly, are lexicographically **largest**; if tied, order the equatorial vertices to match that sorted triple, sort the two pole columns, and select the lexicographically smallest resulting six pole weights. This is a total order on admissible labeled vectors. For each alternative zero pair, the [full S5 checker](../sims/planar-r4-full-agent1.cpp) compares its sorted equator triple, then enumerates all permutations of the other three vertices realizing a tied triple and compares their ordered pole columns. Every S5 orbit has a unique canonical vector, since a tie of both triple and columns is equality of all nine weights. The previous nested loops still contain every canonical vector, and every new representative is among the old ones. Thus M can be partitioned into disjoint shards by the least weight of the selected equator, without omitting any full orbit.
+
+The independent [full S5 Burnside checker](../sims/planar-r4-full-orbits-agent1.py) works on all ten pairs, requires at least one capped weight zero (equivalent to a missing pair), and averages over all 120 vertex permutations. It groups conjugate vertex permutations by cycle type (all cut and missing-pair constraints are invariant), enumerates capped assignments on their induced edge cycles exactly as in Section 4, and multiplies fixed-point counts by conjugacy-class size. The full-S5 counts match the new C++ enumerator at M=8..25 in a separate small-run cross-check. At M=59 there are 318,327,619 full orbits versus 530,362,526 designated-pair orbits, a 40% reduction; this is a count, not yet a sign result.
+
+A second arithmetic improvement replaces the sparse pair numerator by two convolutions: if RR_i=[z^i]R^2 and DD_i=[z^i](DR)^2, then U_i=[M-i(i+1)/2] RR_i+2 DD_i, and P=(1-z)^2 U-3 R^2. This follows by symmetrizing a^2+a over a+b=i. The new code checks equality with the old numerator on the first 1000 accepted vectors of each shard.
+
+On CPUs supporting AVX512IFMA, use exact low-52-bit modular multiply-adds. When ||P||_1<2^19 use K=32, otherwise when ||P||_1<2^21 use K=30. In either range |A_i| <= ||P||_1(2^K+1)<2^51. Each instruction adds the product modulo 2^52 to a 64-bit accumulator, starting at (-neg) mod 2^52. At most N+2<=112 terms of size <2^52 are accumulated, so the 64-bit accumulator cannot overflow. The signed representative modulo 2^52 is exactly A_i, recovered by left shift 12 and arithmetic right shift 12. For larger norm, the prior exact 64-bit path is used. The K=56 refinement and exact bisection are unchanged. This is integer arithmetic, not an approximate floating-point test.
+
+The source hashes for this second-stage checker and its independent orbit counter are 6ea7d282a1f74526a546cc58d01ea8f00d797c22 and 51e867436953f5560475ab842548dc874ba58f3c. They are used for M>=50, not retroactively substituted for the completed M<=49 run.
+
+## 6. Executed exclusion
+
+For M=8..49, **836,584,731** admissible designated-pair weighted-dual orbits, all certified strictly negative throughout x<0 by the outward integer direct test; no witness, no exact fallback, no subdivision, no unresolved case. The orbit totals agree independently with Burnside for every M. The [census](../sims/planar-r4-census-agent1.csv) retains the counts, exact source blob 0c9f97f1639006b08bb19a58664fe300328edea6 and independent count blob c5650fa4a0462fde29c52d932ff51de7c0d9d7a8. This checkpoint does not claim that M>=50 is excluded. The remaining M=50..59 uses the reduced full-S5 model of Section 5.
 
 Reproduction (Linux, GMP, assertions enabled):
     g++ -O3 -march=native -std=c++17 planar-r4-agent1.cpp -lgmpxx -lgmp -o planar-r4
-    ./planar-r4 8 41
+    ./planar-r4 8 49
     python3 planar-r4-orbits-agent1.py 59
+    g++ -O3 -march=native -std=c++17 planar-r4-full-agent1.cpp -lgmpxx -lgmp -o planar-r4-full
+    python3 planar-r4-full-orbits-agent1.py 59
 
-For parallel execution, split each M into disjoint intervals of the minimum equatorial weight a; e.g. ./planar-r4 M M 0 0, ..., ./planar-r4 M M 8 floor(M/3). Sum counts at each M and compare with the Python output. Compile without -march=native for the scalar portable path. No Lean certificate for this exhaustive computation; exact arithmetic and independent orbit counts are the evidence, not independent author review.
+For parallel execution, split each M into disjoint intervals of the minimum equatorial weight a; e.g. ./planar-r4 M M 0 0, ..., ./planar-r4 M M 8 floor(M/3). Sum counts at each M and compare with the appropriate Python output. Compile without -march=native for the scalar portable path. No Lean certificate for this exhaustive computation; exact arithmetic and independent orbit counts are the evidence, not independent author review.
