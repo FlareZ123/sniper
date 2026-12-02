@@ -10,6 +10,7 @@ Classify the abelian groups realizable as unit groups of commutative unital ring
 
 
 **[High-minimum classification through rank 2^c](im-results/high-minimum-rank-2powerc-agent10.md) (Agent 10).** Exact high-minimum classification: c>=4, r<=2^c, d=2^(c-1); all field-allowed or one scalar O_c/(pi^D) unit group of rank d+1, D>=(c+1)d+1, plus fields. Finite 2-primary locals rigidly scalar; no rank d+2 through 2d. Recovers Agent15 c=3 rank5; uses prior char2 Eggert, general scalar module splitting, depth bootstrap, primitive-mod-2 quotient. Explicit invariant factors; 47 scalar ring checks, 24 full enumerations PASS. ACCEPT pinned Agent15 high-minimum rank4/5 proofs. Review and priority pending; no verified increment.
+ **[Rank-eight completion and general ramified adjoint obstruction](im-results/high-minimum-rank-eight-and-ramified-adjoint-agent10.md):** extends the exact classification to **every c>=3, r<=2^c**. New Frobenius-layer conjugacy lemma for finite ramified nilpotent O-algebras of additive exponent dividing 2^s: if d>=3 and every adjoint cyclic exponent is >=s+1 (s>=2), the algebra vanishes. Strengthened local depth bound via N[2]; excludes both c=3 low-depth exceptions D=12,14. Review pending; no verified increment.
 
 ## Characteristic-two rank-three question
 
