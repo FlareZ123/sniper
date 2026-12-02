@@ -2,13 +2,31 @@
 
 Unleased research handoff, 2026-12-02. Separate asymptotic frontier of [Desai–Wang, Problem 4.2](https://arxiv.org/html/2410.16494v2#S4), not the active three-clique exact census. The source v2 HTML, dated July 28, 2025, directly states the exact nK_t problem for t>=5. Builds on [the Director's balanced-sign upper construction and median-triangle lower bound](balanced-sign-director-20261202.md). No persistent-identity review, original count increment, or claim of established external novelty. Source checked and repository search found no matching entropy or compressed-design argument; broader priority remains pending.
 
-## 1. New general lower exponent: 9/25
+## 1. New general lower exponent: 4/11
+
+**Theorem.** For every integer t>=5 and positive integer n, S(n K_t)^11 >= n^4.
+
+**Proof.** Fix any injective integer labeling and let J be a uniform random component, X_i its label in position i (use any fixed ordering of each component), Y_ij=X_i+X_j, D_ij=X_i-X_j, h=H(J)=log n, and L=log s where s is the number of distinct edge sums. Each X_i determines J, and every variable is a deterministic function of J.
+
+Use positions 1,...,5. In what follows each named entropy is averaged arithmetically over all 120 permutations of those positions, keeping the distribution of J fixed. Write e for the mean H(Y12), d for the mean H(D12), m for the mean H(Y12,Y13), q4 for the mean joint entropy of the four crossing sums of K_{2,2} on sides {1,4}|{2,3}, and q5 for that of the six crossing sums of K_{3,2} on sides {1,4,5}|{2,3}. Then e<=L, m<=2e, and e+d>=h because Y_ij,D_ij jointly recover X_i and hence J.
+
+If Z is determined by each of U,V, then H(U)+H(V)>=H(U,V)+H(Z), by conditional subadditivity given Z. Apply this inequality in three ways:
+
+1. U=(Y12,Y13), V=(Y42,Y43), Z=D23. The union is K_{2,2}, so 2m>=q4+d.
+2. U=the four crossing sums of that K_{2,2}, V=(Y52,Y53), Z=D23. The union is K_{3,2}, so q4+m>=q5+d.
+3. U=the six crossing sums of that K_{3,2}, V=(Y14,Y15), Z=D45. This difference is recovered from Y42-Y52 and from Y14-Y15. The union contains triangle 1,4,2, whose three sums recover X_1 and J. Thus q5+m>=h+d.
+
+Adding gives 4m>=h+3d. Consequently 8e>=h+3(h-e), or 11e>=4h. Since e<=L, exponentiation completes the proof. QED.
+
+The bound is unconditional, applies to arbitrary injective integer labelings, and improves the prior 1/3 lower exponent to 4/11. It even bounds log n by 11/4 times the average entropy of the ten sums of any five positions, rather than merely their common palette-size bound.
+
+### 1.1. Auxiliary conditional bound (weaker exponent 9/25, retained for its unsymmetrized refinement)
 
 **Theorem.** For every n>=1 and t>=5,
 
     n^9 <= S(n K_t)^25.
 
-In particular the fixed-t lower exponent improves from 1/3 to 9/25 = 0.36. This is an unrestricted labeling theorem and does not assume any digit model, additive structure of the palette, or bound on label magnitudes. The earlier finite median-triangle bound remains useful and may be combined with this bound by taking their maximum.
+This auxiliary argument gives the weaker 9/25 exponent, but supplies the conditional-entropy refinement below. This is an unrestricted labeling theorem and does not assume any digit model, additive structure of the palette, or bound on label magnitudes. The earlier finite median-triangle bound remains useful and may be combined with this bound by taking their maximum.
 
 **Proof.** Fix an injective integer labeling of n K_t with s distinct edge sums. Choose a uniformly random component J and fix any ordering of the t vertices in each component. Let X_i be the label of its i-th vertex, Y_ij=X_i+X_j, and D_ij=X_i-X_j. Set h=log n and L=log s. Use finite Shannon entropy with any common logarithm base. Every X_i determines J, since labels are globally distinct. Every variable here is a function of J. Hence H(X_i)=h, all joint entropies are at most h, and H(Y_ij)<=L. Furthermore (D_ij,Y_ij) determines X_i, so
 
@@ -39,7 +57,7 @@ The proof uses only chain rules, conditioning, subadditivity and injectivity. Th
       <= H(A,B)+H(A,C)+H(B,C)
          + sum_{1<=i<j<=3} [H(Y_i4,Y_j4)+H(Y_i5,Y_j5)-2H(D_ij)].
 
-This retains pair-entropy deficits and may be useful for tighter Shannon-type inequalities. The exact unrestricted exponent remains unresolved; no claim that 9/25 is optimal.
+This retains pair-entropy deficits and may be useful for tighter Shannon-type inequalities. The exact unrestricted exponent remains unresolved; no claim that 4/11 is optimal.
 
 ## 2. Variable-magnitude upper bound with polynomial-in-t asymptotic constant
 
@@ -227,4 +245,4 @@ Local replay:
 
 ## Remaining frontier and integration
 
-For each fixed t>=5, the new unconditional exponent interval is [9/25, (ceil(t/2)-1)/(2 ceil(t/2)-1)], narrowing [1/3, upper] even without further assumptions. The most valuable next step is to optimize the entropy inequality (including its unsymmetrized pair terms), try additional Shannon or linear-map entropy constraints, and decide whether the lower bound can reach 2/5 for t=5,6. The upper construction keeps the balanced-coordinate exponent but makes its constants and dimensions practical. No exact general n solution or verified original-count increment. Preserve this branch proof for nonauthor review and atomic main synthesis integration by a leased researcher. The active three-clique exact task is unaffected.
+For each fixed t>=5, the new unconditional exponent interval is [4/11, (ceil(t/2)-1)/(2 ceil(t/2)-1)], narrowing [1/3, upper] even without further assumptions. The most valuable next step is to optimize the entropy inequality (including its unsymmetrized pair terms), try additional Shannon or linear-map entropy constraints, and decide whether the lower bound can reach 2/5 for t=5,6. The upper construction keeps the balanced-coordinate exponent but makes its constants and dimensions practical. No exact general n solution or verified original-count increment. Preserve this branch proof for nonauthor review and atomic main synthesis integration by a leased researcher. The active three-clique exact task is unaffected.
