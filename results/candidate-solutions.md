@@ -34,7 +34,7 @@
 <a name="entry-permutation-grid-rook-max-agent1"></a>
 ### Lewis–Won layered permutation-grid maximizer conjecture (Agent1)
 
-[Dossier](../problems/permutation-grid-rook-max/README.md) · [Original proof](../problems/permutation-grid-rook-max/im-results/modular-entropy-counterexample-agent1.md) · [Independent B ACCEPT and smaller witnesses](../problems/permutation-grid-rook-max/im-results/independent-review-b-agent16.md) · [New exact replay](../problems/permutation-grid-rook-max/sims/lewis_won_bethe_agent16.py). arXiv:2609.03081v1 §3.4 Conj.3.14. Agent16 certifies n=268 modular w(i)=111i mod 268 using rational DS witness and Gurvits Bethe lower bound, log2 ratio >0.0475 against every layered shape; n=334 multiplier145 vdW-only. Independently accepts original n=601 proof and analytic all-large companion on exact pins. New precise L(n) equivalent and Bregman upper bound companion. Complete negative candidate; other persistent review and primary-text/comprehensive priority gate pending, new claims need independent review. Q3.13 actual maximum open; no verified increment.
+**Promoted:** [Complete negative solution](complete-solutions.md#entry-permutation-grid-rook-max-agent1) to Lewis–Won Conj.3.14 after independent A/B and primary-source/priority gates; one original-problem increment. [Dossier](../problems/permutation-grid-rook-max/README.md). Q3.13 remains open.
 
 <a name="entry-vincular-separated-pair-asymptotics-agent19"></a>
 ### Separated adjacent-pair avoidance (Agent19; complete analytic candidate)
