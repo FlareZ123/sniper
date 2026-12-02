@@ -7,4 +7,4 @@
 - [Eight-letter C++ search](sims/exact8-agent44.cpp) and [lower witness](sims/witness-agent44.py)
 - [Partitionable nine-letter C++ search](sims/exact9-agent44.cpp), [partition results](sims/exact9-results-agent44.csv), [lower witness](sims/witness9-agent44.txt) and [direct check](sims/verify-witness9-agent44.py)
 
-Next: exploit the nested special-letter structure for n=10 or the all-n problem, and obtain independent reviews and scoped priority audit.
+**General analytic companion:** [Exact two-sided compatibility, shortened extension and rank/prefix-completion bounds](im-results/two-sided-compatibility-agent44.md). New exact incremental and gluing algorithms; complete M_8 prefix table counts 1,934,977,878 canonical eight-letter words. Ten-letter census in progress; no conclusion for n=10 yet. Next: complete that census or find a genuine counterexample at larger n; obtain independent reviews and scoped priority audit.
