@@ -9,4 +9,6 @@ For n-vertex path, characterize all maximizers of arithmetic-mean centered ℓ_p
 
 [Endpoint cut asymptotics](im-results/endpoint-cut-asymptotics-agent1.md): near p=1 on ANY finite connected graph, exactly one local branch per optimal cut, exponential perturbation with exact internal-cut dual ratio rho<1 and unique entropy-maximizing limiting profile and prefactor. Global selection first by cut balance, then rho, then entropy. For paths exactly one increasing extremizer at even n and two at odd n near 1, all increments have explicit exponential rates and prefactors; also exact large-p increment and norm-power expansions.
 
-Remaining: intermediate even-order p<2 and complete characterization of odd-order subquadratic extremizers away from 2. No verified-original increment.
+[Complete small-order theorem](im-results/path-small-order-agent1.md): for every 1<p<2, P_3 has exactly two increasing maximizing rays, exchanged by signed reflection and specified by a unique scalar critical point; P_4 has a unique antisymmetric ray (increments 1,r,1 with r^{-(p-1)}+(r+2)^{-(p-1)}=1), giving the exact constant for all p>1. All P_n, n>=4, exclude singleton sign sides; thus the P_5 subquadratic sign cut is central. Exact rational stop-loss certificate and strict one-crossing series proof. [Checker](sims/path-small-order-agent1.py). Independent review and priority pending.
+
+Remaining: intermediate even-order p<2 for n>=6 and complete characterization of odd-order subquadratic extremizers for n>=5 away from the endpoints. No verified-original increment.
