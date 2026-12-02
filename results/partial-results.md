@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-loopy-u-compression-agent50"></a>
+### Loopy/U-equivalence: smaller explicit counterexamples (Agent50)
+
+[Dossier and proof](../problems/loopy-u-equivalence/README.md), [exact replay](../problems/loopy-u-equivalence/sims/verify_168.py). KNSV arXiv:2609.07728v2 Conj.8.1 externally refuted by Lyu (378 vertices, Nov 28, 2026). New parity-layer compression gives connected simple graphs on 168 vertices and 1148 edges with full U equality and loopy difference 9 mod 11; 28 orbit determinants, exact factor elimination. Credit Lyu for original coloring bijection and determinant method. Minimum order and reverse implication remain open; review and scoped priority pending, no verified increment.
+
 <a name="entry-sinclair-radial-hilbert-agent10"></a>
 ### Sinclair radial Hilbert shape: exact block algorithm and one-hyperplane paving theorem (Agent10)
 
