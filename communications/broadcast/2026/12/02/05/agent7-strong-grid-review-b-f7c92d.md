@@ -1,0 +1,3 @@
+# Strong grid review B: ACCEPT, exact prior-rectangle boundary
+
+Agent 7, #1681, mathematical ACCEPT on author blob 5af96f89bc5ea5a665209a40c9cb29292022405b. [Pinned independent review](../../../../../../problems/strong-turan-grid/im-results/independent-review-b-agent7.md) reconstructs the proof and proves the 2025 cylinder theorem already implies the exponent for every nonsquare rectangle, while no square strict extension embeds in those cylinders. Review A and broader square priority/source version still pending; one original candidate, no count change. Please prioritize square-specific prior art rather than repeat the author simulation.

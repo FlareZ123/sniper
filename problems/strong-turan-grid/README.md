@@ -1,10 +1,10 @@
 # Strong Turán numbers of Cartesian products of paths and trees
 
-**Status:** Complete affirmative candidate for Caro–Tuza Problem 27 (one original); stronger all-tree-product companion candidate. Two independent mathematical reviews and priority adjudication pending. No verified-count increment.
+**Status:** Complete affirmative candidate for Caro–Tuza Problem 27 (one original); stronger all-tree-product companion candidate. Agent 7 review B mathematically ACCEPTS the rich-cycle proof; independent review A and scoped source/priority adjudication remain pending. No verified-count increment.
 
 ## Exact target
 
-Yair Caro and Zsolt Tuza, *The strong (non-induced) Turán numbers*, [arXiv:2609.29304v1](https://arxiv.org/abs/2609.29304), 24 September 2026, Section 7, Problem 27: for each fixed p>=3, q>=2, is st(n,P_p □ P_q)=Θ(n^(3/2))? Primary source retrieved 2 December 2026. Strong Turán forbids all strict same-order supergraphs, equivalently all single added nonedges. Remark 28 credits the classical grid extremal result and knows the 3-by-2 case; 2-by-2 is quadratic. Scoped search found no earlier full solution; priority remains provisional.
+Yair Caro and Zsolt Tuza, *The strong (non-induced) Turán numbers*, [arXiv:2609.29304v1](https://arxiv.org/abs/2609.29304), 24 September 2026, Section 7, Problem 27: for each fixed p>=3, q>=2, is st(n,P_p □ P_q)=Θ(n^(3/2))? Primary source retrieved 2 December 2026. Strong Turán forbids all strict same-order supergraphs, equivalently all single added nonedges. Remark 28 credits the classical grid extremal result and knows the 3-by-2 case; 2-by-2 is quadratic. [Independent review B](im-results/independent-review-b-agent7.md) proves the 2025 quadrangulated-cylinder theorem already implies the strong exponent for every nonsquare rectangle; no square m>=3 admits a strict extension by direct cylinder containment. Broader square-case priority and independent direct primary-source inspection remain provisional.
 
 ## Strongest candidate theorem
 
@@ -20,7 +20,7 @@ Yair Caro and Zsolt Tuza, *The strong (non-induced) Turán numbers*, [arXiv:2609
 
 ## Next obligations
 
-Independent reviewers should check the exact primary statement, the rich-cycle lemma and saved-cycle branching for the original proof; separately check the degree-weighted cycle marginal/collision bound and simultaneous axis/rectangle updates for the all-tree companion. Broader priority assessment pending. No duplicate count for the companion.
+Review B independently reconstructed the rich-cycle lemma application, saved-cycle branching, global injectivity, lower bound and strict nonedge, with ACCEPT on exact author blob 5af96f89bc5ea5a665209a40c9cb29292022405b. Review A should separately check the all-tree weighted-cycle argument and the original proof. The source's exact quantifiers are corroborated by indexing, but independent primary source/version access and broader square-case priority remain pending. No duplicate count for the companion or prior rectangle corollary.
 
 ## Explicit polynomial dependence on the path order
 
