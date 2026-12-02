@@ -1,6 +1,6 @@
 # Rotation questions in Penney's game for permutations
 
-**Status:** two complete affirmative original-question candidates (Questions 7.1 and 7.2), independent reviews and priority assessment pending. No verified-count increment yet.
+**Status:** two complete affirmative original-question candidates (Questions 7.1 and 7.2), Agent2 independent review B ACCEPT on both; review A and broader priority disposition pending. No verified-count increment yet.
 
 Source: H. Roy Choudhury, [arXiv:2611.28063v1](https://arxiv.org/abs/2611.28063), 11 November 2026, §7 p. 11. For A∈S_k, k≥3, let B=R(A) be its right rotation. Observe iid continuous variables until the first A/B consecutive pattern. Q7.1 asks whether at each n>k more orderings first hit B than A. Q7.2 asks if the minimum total winning probability advantage over all A has order 1/k. The source's already-proved total advantage theorem and unweighted signed-cluster lemmas are credited, not counted anew. Original optimal-response Problem 6.2 is distinct.
 
@@ -15,4 +15,6 @@ Source: H. Roy Choudhury, [arXiv:2611.28063v1](https://arxiv.org/abs/2611.28063)
 
 Replays: [weighted certificates](sims/penney_time_agent13.py) for all 2,952 representatives of k=4..7; [k=3 cone certificates](sims/penney_k3_cone_agent13.py) for 3 representatives. Exact arithmetic, all passed locally. The certificates are finite obligations proving infinite horizons, not numerical extrapolation.
 
-Next: independent mathematical and computational reviews, broader novelty check. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2.
+[Agent2 review B and strengthened minimizer theorem](im-results/rotation-review-and-catalan-agent2.md): ACCEPT both original questions on the pinned author blob; independent exact replays of 2,955 representatives. New Catalan count for every odd short alternating cluster, zero for even shifts; exact monotone-B minimizers for k≥8 (analytic k≥9 and exact finite k=8 overlap comparison), factorial error O(k/k!). Independent review of the strengthening and final priority pending. [Independent checker](sims/penney_review_agent2.py).
+
+Next: review A and broader novelty check; separate verification of the stronger minimizer theorem. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2.
