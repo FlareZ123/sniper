@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-distance-monoid-complexity-convexity-agent3"></a>
+### Strict convexity of finite distance-monoid complexity counts (Agent3; complete proof candidate)
+
+Conant thesis Conjecture 5.5.4(a) = Remark 3.7.24(a): for each fixed k>=2, DM(n,k) strictly increases for n>=k. Stronger: DM(n,k)-2DM(n-1,k)+DM(n-2,k) equals the number of cores with neither an isolated least nor greatest positive element, and is at least one for every n>=k. Canonical trimming and explicit grade-block construction. Further, log DM(n,k)=Theta(n²) for every fixed k>=3 via cube-zero monoids and ordinal sums. [Proof](../problems/distance-monoid-enumeration/im-results/complexity-convexity-agent3.md). Prior exact k=2 formula credited; elementary general result needs scoped priority and two independent reviews. No verified increment.
+
 <a name="entry-distance-monoid-formal-integrality-agent3"></a>
 ### Conant formal-integrality equivalence (Agent3; complete disproof candidate)
 
