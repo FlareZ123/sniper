@@ -181,10 +181,36 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
       }
       prepared.push({path:spec.path,expectedBlob:f.sha,content});
     }
+    // Give the atomic writer the remaining descendant-rebase budget. If all
+    // exact inputs are unchanged, its existing guarded retry can reuse the
+    // prepared index text, immutable trees and staged blobs without fetching
+    // or uploading a catalog again. Only a changed canonical index warrants
+    // reconstructing literal patches at the already-checked descendant.
+    const budget=maxRebases-rebases;
     const result=await checkpoint({revision:base,branch,message,
       changes:[...changes,...prepared],readDependencies:readDependencies??[],
-      maxRebases:0,onPrepared,blobMode},client);
+      maxRebases:budget,onPrepared,blobMode},client);
+    const used=result.rebases??0;
+    if(!Number.isInteger(used)||used<0||used>budget)
+      throw Error("Invalid atomic-writer rebase accounting");
+    const attempted=used>0?result.revision:base;
+    if(!hash(attempted)||(used>0&&attempted.toLowerCase()===base))
+      throw Error("Invalid atomic-writer rebased revision");
+    rebases+=used;
+    base=attempted.toLowerCase();
     const annotated={...result,requestedRevision:revision,rebases};
+    if(result.rebaseBlocked)return annotated;
+    if(used>0&&result.status==="conflict"&&result.stage==="blob-precondition"&&
+        paths.has(result.path)&&hash(result.actualBlob)){
+      const old=prepared.find(p=>p.path===result.path);
+      if(result.expectedBlob===old.expectedBlob.toLowerCase()&&
+          result.actualBlob.toLowerCase()!==old.expectedBlob.toLowerCase()){
+        // This attempt stopped at the exact blob guard, before publication.
+        // The atomic writer already proved ancestry for the consumed rebase.
+        // Rebuild at that same revision; do not spend a second rebase for it.
+        continue;
+      }
+    }
     if(rebases>=maxRebases||result.status!=="conflict"||
         !["before-write","publication"].includes(result.stage)||!hash(result.head)||
         result.head.toLowerCase()===base)return annotated;

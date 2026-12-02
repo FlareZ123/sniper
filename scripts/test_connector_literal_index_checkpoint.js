@@ -2,6 +2,7 @@
 const {applyLiteralIndexPatches,commitLiteralIndexCheckpoint}=require('./connector_literal_index_checkpoint.js');
 const {editPortfolioRow}=require('./connector_portfolio_edit.js');
 const {canonicalIndexReader,gitTextBlobIdentity}=require('./connector_index_snapshot.js');
+const {commitResearchFiles}=require('./connector_atomic_checkpoint.js');
 
 async function runLiteralIndexTests(apply, commit, portfolioEditor) {
   let n=0;
@@ -215,7 +216,124 @@ async function runBlobIndexTests(commit, indexReader, identity) {
   return n;
 }
 
+async function runAtomicWriterReuseTests(commit, writer, identity) {
+  let n=0;
+  const check=(ok,msg)=>{if(!ok)throw Error("Atomic reuse: "+msg);n++;};
+  const H=c=>c.repeat(40);
+  const R=H("a"),S=H("b"),T=H("c"), roots=[H("1"),H("2"),H("3")],
+    dirs=[H("4"),H("5"),H("6")], trees=[H("7"),H("8"),H("9")],
+    candidates=[H("d"),H("e"),H("f")];
+  const path="results/partial-results.md", proof="proof.md";
+  const before="old π\n",after="new π\n";
+  const original="x".repeat(600000)+"\n"+before+"end\n";
+  const proofId=identity("unchanged proof\n").sha;
+  const changedProof=identity("changed proof\n").sha;
+  function fixture({indexChanged=false,relevantChanged=false,dependencyChanged=false,strictChanged=false,
+    secondRace=false,rewritten=false,uncertain=false,missing=false}={}){
+    const remote=relevantChanged?original.replace(before,"different π\n"):
+      indexChanged?"remote unrelated\n"+original:original;
+    const texts=[original,remote,remote], ids=texts.map(identity);
+    const revs=[R,S,T];
+    let head=R, attempts=0;
+    const counts={reads:0,uploads:0,updates:0,compares:0};
+    const published=[];
+    const data={};
+    for(let i=0;i<3;i++){
+      data[revs[i]]={sha:revs[i],tree:{sha:roots[i]}};
+      data[roots[i]]={sha:roots[i],truncated:false,tree:[
+        {path:"results",type:"tree",mode:"040000",sha:dirs[i]},
+        {path:proof,type:"blob",mode:"100644",sha:i>0&&(dependencyChanged||strictChanged)?changedProof:proofId}]};
+      data[dirs[i]]={sha:dirs[i],truncated:false,tree:i>0&&missing?[]:[
+        {path:"partial-results.md",type:"blob",mode:"100644",...ids[i]}]};
+    }
+    const blobs=new Map();
+    const client={
+      async mcp__GitHub__fetch({url}){
+        if(url.includes("/git/refs/heads/")){
+          if(uncertain&&attempts>0)throw Error("verification transport error");
+          return {result:{content:JSON.stringify({object:{type:"commit",sha:head}})}};
+        }
+        const obj=data[url.split("/").pop()];
+        if(!obj)throw Error("Unexpected immutable fetch "+url);
+        return {result:{content:JSON.stringify(obj)}};
+      },
+      async mcp__GitHub__fetch_file({ref,path:p}){
+        counts.reads++;
+        const i=revs.indexOf(ref);
+        if(i<0||p!==path||i>0&&missing)throw Error("Unexpected index read");
+        return {result:{content:texts[i],encoding:"utf-8",sha:ids[i].sha}};
+      },
+      async mcp__GitHub__create_blob({content,encoding}){
+        check(encoding==="utf-8","staged UTF-8");
+        counts.uploads++;
+        const sha=identity(content).sha;blobs.set(sha,content);
+        return {result:{sha}};
+      },
+      async mcp__GitHub__create_tree({base_tree_sha,tree_elements}){
+        const i=roots.indexOf(base_tree_sha);
+        check(i>=0,"correct base tree");
+        const e=tree_elements.find(e=>e.path===path);
+        check(e&&e.type==="blob"&&blobs.get(e.sha)===texts[i].replace(before,after),"exact patched staged content");
+        published.push({base:revs[i],text:blobs.get(e.sha)});
+        return {result:{sha:trees[i]}};
+      },
+      async mcp__GitHub__create_commit({parent_sha,tree_sha}){
+        const i=revs.indexOf(parent_sha);
+        check(i>=0&&tree_sha===trees[i],"matching parent/tree");
+        return {result:{sha:candidates[i]}};
+      },
+      async mcp__GitHub__update_ref({sha,force,expected_sha}){
+        check(force===false&&expected_sha===head,"non-force CAS");
+        counts.updates++;attempts++;
+        if(attempts===1){head=S;throw Error("non-fast-forward");}
+        if(secondRace&&attempts===2){head=T;throw Error("second non-fast-forward");}
+        head=sha;return {result:{success:true}};
+      },
+      async mcp__GitHub__compare_commits({base,head:h}){
+        counts.compares++;
+        if(candidates.includes(base))return {result:{status:"diverged",ahead_by:1,behind_by:1}};
+        if((base===R&&h===S)||(base===S&&h===T))
+          return {result:rewritten?{status:"diverged",ahead_by:1,behind_by:1}:{status:"ahead",ahead_by:1,behind_by:0}};
+        throw Error("Unexpected ancestry comparison "+base+" "+h);
+      }
+    };
+    return {client,counts,published,remote,ids};
+  }
+  async function run(options={},budget=1){
+    const f=fixture(options);
+    const args={revision:R,message:"test",indexPatches:[{path,expectedBlob:f.ids[0].sha,
+      patches:[{before,after}],guards:["end\n"]}],maxRebases:budget,blobMode:"staged",
+      readDependencies:options.dependencyChanged?[{path:proof,expectedBlob:proofId}]:[],
+      changes:options.strictChanged?[{path:proof,expectedBlob:proofId,content:"replacement\n"}]:[]};
+    return {...f,result:await commit(args,f.client,writer)};
+  }
+  let f=await run();
+  check(f.result.status==="published"&&f.result.rebases===1&&f.result.revision===S,"unchanged descendant published");
+  check(f.counts.reads===1&&f.counts.uploads===1&&f.counts.updates===2,"unchanged large index downloaded and staged once");
+  f=await run({indexChanged:true});
+  check(f.result.status==="published"&&f.result.rebases===1&&f.result.revision===S,"changed index rebuilt at same consumed descendant");
+  check(f.counts.reads===2&&f.counts.uploads===2&&f.counts.updates===2&&f.published.at(-1).text===f.remote.replace(before,after),"concurrent disjoint text retained");
+  f=await run({relevantChanged:true});
+  check(f.result.status==="conflict"&&f.result.stage==="literal-index-precondition"&&f.result.rebases===1&&f.counts.updates===1,"changed literal guard never published");
+  f=await run({dependencyChanged:true});
+  check(f.result.status==="conflict"&&f.result.stage==="read-dependency"&&f.counts.reads===1&&f.counts.updates===1,"strict read guard never relaxed");
+  f=await run({strictChanged:true});
+  check(f.result.status==="conflict"&&f.result.stage==="blob-precondition"&&f.result.path===proof&&f.counts.reads===1&&f.counts.updates===1,"strict non-index write never rebuilt");
+  f=await run({missing:true});
+  check(f.result.status==="conflict"&&f.result.stage==="blob-precondition"&&f.result.actualBlob===null&&f.counts.reads===1,"deleted index not recreated");
+  f=await run({rewritten:true});
+  check(f.result.rebaseBlocked==="not-descendant"&&f.counts.compares===2&&f.counts.updates===1,"non-descendant not compared or retried again");
+  f=await run({uncertain:true});
+  check(f.result.status==="unconfirmed"&&f.counts.updates===1&&f.counts.reads===1,"ambiguous publication never retried");
+  f=await run({indexChanged:true,secondRace:true},1);
+  check(f.result.status==="conflict"&&f.result.rebases===1&&f.counts.updates===2,"shared rebase budget exhausted after second race");
+  f=await run({indexChanged:true,secondRace:true},2);
+  check(f.result.status==="published"&&f.result.rebases===2&&f.result.revision===T&&f.counts.reads===2&&f.counts.uploads===2&&f.counts.updates===3,"remaining rebase reused after rebuilding changed index");
+  return n;
+}
+
 runLiteralIndexTests(applyLiteralIndexPatches,commitLiteralIndexCheckpoint,editPortfolioRow)
   .then(async n=>n+await runRegistrationTests(commitLiteralIndexCheckpoint,editPortfolioRow))
   .then(async n=>n+await runBlobIndexTests(commitLiteralIndexCheckpoint,canonicalIndexReader,gitTextBlobIdentity))
+  .then(async n=>n+await runAtomicWriterReuseTests(commitLiteralIndexCheckpoint,commitResearchFiles,gitTextBlobIdentity))
   .then(n=>console.log(n+' tests passed')).catch(e=>{console.error(e);process.exitCode=1;});
