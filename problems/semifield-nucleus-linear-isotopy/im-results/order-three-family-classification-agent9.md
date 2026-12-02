@@ -15,7 +15,7 @@ where u=(x,y,z), v=(X,Y,Z). Thus B is a symmetric F-bilinear product on K^3. An 
 
 1. B has no zero divisors iff a != 0 and H=(P^(sigma^2) P^sigma P)^(-1) has irreducible cubic characteristic polynomial over F.
 2. Every such B has a unital strong isotope with nucleus and middle nucleus both F.
-3. Its strong-isotopy class under F-linear input maps is determined completely by the orbit of [h] in K*/F* under [h]->[h^s], where h is any eigenvalue of H. Every nonidentity coset occurs.
+3. Its strong-isotopy class under F-linear input maps is determined completely by the orbit of [h] in K*/F* under [h]->[h^s], where h is any eigenvalue of H. Every nonidentity coset occurs, already with b=c=0.
 4. Its strong-isotopy class under arbitrary prime-field-linear input maps is determined completely by the orbit under [h]->[h^p]. Every orbit occurs.
 
 In particular let v=s^2+s+1. The numbers of classes within this family are
@@ -73,23 +73,17 @@ Conversely suppose their eigenvalue triples have this relation. Every F* scalar 
 
 Choose the numbering so tau(z)_i=z_(i-1)^sigma. Write R=(r0,r1,r2). Set z0=1, z1=r1 z0^sigma, z2=r2 z1^sigma. The norm identity supplies r0 z2^sigma=z0. Then R=Z tau(Z)^(-1), so A0=Z A' Z^(-1). This proves sufficiency without any appeal to a classification of semilinear groups. It proves part 3 except realization.
 
-## 4. Every nonidentity coset occurs in the special matrix family
+## 4. Canonical representatives: b=c=0 suffice
 
-Take any h in K* minus F*. On a basis e0,e1,e2 define the sigma-semilinear A by A e0=e1, A e1=e2, A e2=h e0. Then H has eigenvalues h,h^s,h^(s^2), so A is irreducible. We show that every such irreducible A can be represented projectively by P^(-1) sigma with the prescribed special form.
+There is a particularly simple realization of every class. Set b=c=0 and take any a in K* minus F*. Then the special matrix P is monomial. On the standard coordinate basis the product P^(sigma^2) P^sigma P is diagonal with entries
 
-Let D=A^(-1), with companion tau=sigma^(-1). For any nonzero w the vectors w,Dw,D^2w form a basis, since otherwise the span up to the first dependence is a nonzero proper invariant subspace. Write
+    -a^s a^(s^2), -a a^s, -a a^(s^2).
 
-    D^3w = f0 w + f1 Dw + f2 D^2w,    f0 != 0.
+Its inverse has eigenvalues h,h^s,h^(s^2), where
 
-We may scale D by d in K*: this changes f0 to Norm(d) f0. Because Norm maps onto F*, and the odd-degree extension K/F preserves square classes of F*, arrange that -f0 is a square in K. The equation a a^tau=-f0 has a nonzero solution: gcd(1+s^2,s^3-1)=2, so the image of this power map is exactly the squares. Choose b by b^tau=-f2 and c=-f1/a^tau. Put
+    h = -1/(a^s a^(s^2)) = -a/Norm_(K/F)(a).
 
-    v1=w, v2=-Dw, v3=(D v2+b v2)/a.
-
-These form a basis. Direct substitution yields
-
-    D v1=-v2, D v2=-b v2+a v3, D v3=a v1-c v2.
-
-Thus D has coefficient matrix of the prescribed shape with companion tau. Its inverse has the form P^(-1) sigma with P the sigma conjugate of that coefficient matrix. Changing basis and projectively scaling has changed [h] only by the allowed equivalences. This realizes every nonidentity coset, including the two order-three cosets when s=1 mod 3.
+Thus [h]=[a] in K*/F*. Since a is not in F, the eigenvalues have irreducible cubic characteristic polynomial over F. By part 1 the product is division, and by part 3 every product in the family is F-linearly strongly isotopic to one of these b=c=0 products. Choosing a single representative of each nonidentity coset orbit gives a complete, irredundant list. This includes the two order-three cosets when s=1 mod 3.
 
 ## 5. Middle nucleus and arbitrary prime-field-linear isotopies
 
