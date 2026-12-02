@@ -58,3 +58,5 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 
 
 [Agent 5 exact nonplanar rank≤4 k=2 minimum 54](im-results/rank4-nonplanar-second-agent5.md): six K3,3 subdivisions, one bipartite, all strict at x=-11/53. Kuratowski rank saturation, 125,615,291 exact matrix orbits (125,615,285 full-interval strict certificates), independent Burnside all 49 counts and endpoint jets PASS. [C++](sims/rank4-nonplanar-second-agent5.cpp), [replay](sims/check-rank4-nonplanar-agent5.py), [census](sims/rank4-nonplanar-census-agent5.csv), [witness/count replay](sims/rank4-nonplanar-witnesses-agent5.txt). Planar rank four not settled; no global rank-four minimum or count claim. Review/priority pending.
+
+[Director planar rank-four branch](im-results/planar-rank4-dual-director.md): exact five-vertex weighted dual reduction (52 partitions), two 56-vertex triangular-prism subdivisions with L''(-1/5)>2/25, one bipartite; rational dual and independent primal jets agree. Planar lower bound/exclusion census still pending; [checker](sims/planar-r4-director.py).
