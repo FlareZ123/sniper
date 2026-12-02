@@ -113,9 +113,9 @@ def facevalid(w):
  for t,c,s in w:b^=INV[t,c,s]
  return not b
 
-def testcounts():
+def testcounts(skeleton_iter=None, expected=None):
  stats=C.Counter();sur=[]
- for ii,es,fs,mp,side,eopts in skeletons():
+ for ii,es,fs,mp,side,eopts in (skeletons() if skeleton_iter is None else skeleton_iter):
   bi=[i for i,(x,y,z) in enumerate(eopts) if any(t=='D' for t,c in z)]
   weight=sum(weights[t] for x,y,z in eopts for t,c in z if t!='F')
   choices=[]
@@ -180,7 +180,7 @@ def testcounts():
        sur.append((ii,es,fs,mp,side,ps,tuple(bits),tuple(groups),tuple(ks),tuple(tuple(z) for z in w2)))
   print('processed',ii,'stats',stats,flush=True)
  print('stats',stats,'survivors',len(sur),flush=True)
- assert stats==C.Counter(lengths=708,secondflux=6232,fluxbudget=444,parityside=3978)
+ if expected is not None:assert stats==expected
  return sur
 
 def seqword(w,k):
@@ -335,7 +335,7 @@ def theta_scores():
 if __name__=='__main__':
  check_height_laws();theta_scores()
  assert sum(1 for _ in skeletons())==28
- s=testcounts();assert len(s)==3978
+ s=testcounts(expected=C.Counter(lengths=708,secondflux=6232,fluxbudget=444,parityside=3978));assert len(s)==3978
  a=testwords(s);assert len(a)==8
  assert not testheights(a)
  print('PASS: no connected 4-T component with all faces T-free')
