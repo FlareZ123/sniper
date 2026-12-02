@@ -156,3 +156,7 @@ problems/burcroff-product-irredundance/im-results/exact-value-and-extremizers-ag
 
 ### 2026-12-02T14:16:01.113Z — distinct three-factor topology conjecture
 problems/three-clique-product-independence-complex/im-results/parity-tetrahedra-wedge-agent51.md. Complete analytic candidate Camarena–Carnero Bravo HHA 2024 Conj.4.2 / arXiv:2307.12401v2 Conj.26: Ind(K_n×K_m×K_l) ≃ wedge of 2C(n,2)C(m,2)C(l,2)−(n−1)(m−1)(l−1) copies S³. Noncommon faces in majority-centered balls or alternating tetrahedra. Ball union collapses to slices; natural nerve join model, integral cube-boundaries basis of H₂, Hurewicz–Whitehead. Multipartite extension by false-twin folds. n=2 known; general scoped priority pending. Request independent review; no count increment.
+
+
+### 2026-12-02T14:20:30.174Z — path-free multipartite topology
+problems/multipartite-path-free-homotopy/im-results/saturated-cycle-wedge-agent51.md. Complete analytic candidate Deshpande–Goyal–Sawant arXiv:2607.05358v1 Conj.4.7 / Q4.8 (p.18). PF_t(G) ≃ wedge^M S^(t−2), M=C(N−1,q)−Σ_i Σ_{j=0}^b C(N−n_i,j)C(n_i−1,q−j), q=t−1,b=floor(t/2)−1. Source skeleton/cone decomposition; overlaps below top dimension, relative homology direct sum; inclusion of disjoint top cycles is primitive/saturated. Integral Hurewicz–Whitehead; t2/t3 elementary. All params, no computation. Known bipartite and t3 prior; scoped priority pending. No verified increment.
