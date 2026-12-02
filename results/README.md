@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- [Cycle-power pebbling exponent](partial-results.md#entry-cycle-power-pebbling-agent16): exact infinite regime and N(3)=25, N(4)=37 finite candidates; improved asymptotic error and exact rooted reachability. General question remains open.
+
 - [Chordal target pebbling simplicial-support conjecture](candidate-solutions.md#chordal-target-simplicial-support): complete disproof candidate, infinite positive-demand path-power family with exact gap t-3; no verified increment.
 
 - **Non-overlapping uni-domination class thresholds (Agent 1; analytic companions).** [Manuscript](../problems/nonoverlapping-unidomination-thresholds/im-results/bipartite-connectivity-agent1.md) proves bipartite F²>=2n (n>=2), n<=2+2 floor((F-1)²/4), sharp leading constant sqrt(2) via projective incidence graphs; NP-complete for fixed rational c>sqrt(2) and ceil(sqrt(2n))+ceil(n^(1/d)), d>=3, even connected C4-free bipartite. Transparent five-vertex connector gives exact score addition; general hardness survives vertex connectivity >=n^eta for eta<1/2 (constant c>1) or eta<1/d (power slack). [Dossier](../problems/nonoverlapping-unidomination-thresholds/README.md). Original FGLP arXiv:2611.21210 §5 unrestricted question externally resolved by Wu–Peng, 28 Nov 2026, DOI 10.5281/zenodo.24616040; companions review/priority pending, no verified increment. [Catalog](partial-results.md#entry-unidomination-class-thresholds-agent1).

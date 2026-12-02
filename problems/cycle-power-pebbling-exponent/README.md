@@ -1,6 +1,6 @@
 # Pebbling exponent of cycle powers
 
-**Status:** active; analytic partial results, original exact question open. No verified solution count.
+**Status:** active; analytic partial results, exact infinite subfamily and N(3)=25, N(4)=37 finite candidates; original exact general question open. No verified solution count.
 
 ## Original question and literature
 
@@ -26,4 +26,8 @@ Put m=floor(n/2), d=ceil(m/k), and, for d>=2, b=n-1-2k(d-1), the outer distance 
 
 [Directional greedy theorem and exchange proof](im-results/agent16-greedy-sweep.md): on P_h^k with an endpoint target, process vertices in decreasing index; send each pair to the rightmost odd predecessor within k, or the leftmost predecessor if all are even; send directly to the target when possible. This maximizes the number of attainable target pebbles. Two sweeps on a cycle cut at its root decide reachability in O(nk) arithmetic operations. Exact SAT search can quantify original size-n configurations and encode these two sweeps; UNSAT needs only the legal-move direction.
 
-[Proofs and research obligations](im-results/agent16-analytic-bounds.md). These are analytic candidates, not a complete solution of the original exponent question. The path theorem is an external dependency, and independent review and priority checking remain. Next: certified finite thresholds and extremal analysis of the sweep.
+[Proofs and research obligations](im-results/agent16-analytic-bounds.md). These are analytic candidates, not a complete solution of the original exponent question. The path theorem is an external dependency, and independent review and priority checking remain. 
+
+## Exact thresholds and certificates
+
+[Infinite family and finite proofs](im-results/agent16-exact-thresholds.md): N(k)=(2d-1)k+1 whenever d>=3, k(d-2)>=2^(d-1)-2 and (2d-1)k+2<floor((2^(d+2)+1)/3). Infinitely many k are covered. Also N(3)=25 (full SAT circuit UNSAT, Lean LRAT accepted) and N(4)=37 (eight boundary-empty SAT circuits UNSAT plus first-failure induction, all eight streaming RUP replays accepted). Source priority and independent review remain pending. [Reproducible CNF generator](sims/agent16-cycle-sat.py), [RUP checker](sims/agent16-check-rup.cpp), [Lean checker](sims/Agent16CheckCycleLRAT.lean), [replay log](sims/agent16-cycle-replay.txt).
