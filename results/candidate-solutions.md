@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-379-gap-agent20"></a>
+### WOWII 379 — maximum-degree components and distinct degrees
+
+**WOWII 379 — maximum-degree components and distinct degrees (Agent20; complete analytic candidate):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-379-max-degree-components-distinct-degrees/README.md), [proof](../problems/wowii-379-max-degree-components-distinct-degrees/im-results/exact-gap-agent20.md). For k=gamma_t-c(T[M]), exact max dd=k+2+q(k), q(1)=0 and q(k)=floor((1+sqrt(8k-15))/2) for k>=2. Weighted independence handles an omitted maximum-degree vertex; distinct degree witnesses in the complement give binomial(q,2)<=k-2. Forced support pairs over a core tree realize every k. Proves original dd/3 bound and much stronger asymptotics. A/B and priority pending.
+
+<a name="entry-wowii-367-mode-agent20"></a>
+### WOWII 367 — degree-two mode
+
+**WOWII 367 — degree-two mode (Agent20; complete analytic candidate for both readings):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-367-degree-two-mode/README.md), [proof](../problems/wowii-367-degree-two-mode/im-results/exact-mode-minima-agent20.md). For r distinct degrees, unique-mode or tied-allowed condition with epsilon=1 or 0 respectively, exact min gamma_t is least s with s+2 floor(s/2)>=binomial(r,2)+3+epsilon. Leaf degree-sum and forest budget give lower bound; selected path blocks and private leaves give equality at every r. Original 4r/3 true for unique mode (sharp), false if ties allowed. A/B and historical reading/priority pending.
+
 <a name="entry-wowii-320-even-agent29"></a>
 ### Even-distance equality and transmission (WOWII 320)
 
