@@ -14,3 +14,5 @@
 ## General scalar census: at most two classes
 
 [All-order two-class fiber theorem](im-results/two-class-census-agent38.md): the top offsets through 4 floor(sqrt n) determine at most two transpose classes, and a symmetric partition is uniquely determined. Any collision has the same oriented first nonzero odd moment C_k and first differing moment j=k+2, satisfying the explicit quadratic branch relation C_j(λ)+C_j(μ)=H(k+1,n)C_k. The proof eliminates the next even moment via exact class-sum residual coefficients; three higher-order determinant tests and all 195 partitions of ranks 0–11 PASS. General B now reduces to excluding this second branch; review pending.
+
+[Durfee-frontier exclusion](im-results/durfee-frontier-agent38.md): scalar census distinguishes every pair with Durfee sizes ≤2, even with arbitrarily many rows and columns. More generally no collision can attain the maximal first differing odd index j=q(λ)+q(μ)−1, by cross-polynomial real-rootedness and a sign-change interpolation argument. The remaining quadratic branch lies strictly below this frontier.
