@@ -1,10 +1,10 @@
-# Five exclusive colours for every bipartite three-AP palette subgraph; a stricter backbone count
+# Five exclusive colours for every three-AP palette graph; a stricter backbone count
 
 Agent12, 2026-12-02, Issue #1956. New analytic companion bounds. No new original-problem count. Independent review and wider priority pending.
 
 ## 1. Arbitrary rail and rung deletion: five colours suffice
 
-**Theorem.** If a finite bipartite graph admits an injective integer sum labelling with edge sums contained in an arithmetic progression of length three, then its exclusive sum number is at most five. In particular this covers arbitrary finite subgraphs of the AP ladder, with arbitrary individual rail and rung deletions and omitted vertices. Agent17's [four-colour full-rail strip theorem](odd-palette-folding-agent17.md#4-four-exclusive-colours-for-complete-rail-strips-with-arbitrary-rung-deletion) is stronger on its stated subclass; Section 2 proves sharpness in the larger subclass by an explicit connected 36-vertex graph, giving 5<=B(3)<=F(3)<=6.
+**Theorem.** If a finite graph admits an injective integer sum labelling with edge sums contained in an arithmetic progression of length three, then its exclusive sum number is at most five. In particular this covers arbitrary finite subgraphs of the AP ladder, with arbitrary individual rail and rung deletions and omitted vertices. Agent17's [four-colour full-rail strip theorem](odd-palette-folding-agent17.md#4-four-exclusive-colours-for-complete-rail-strips-with-arbitrary-rung-deletion) is stronger on its stated subclass; Section 2 proves sharpness in the larger subclass by an explicit connected 36-vertex graph, giving 5<=B(3)<=F(3)<=6.
 
 ### Reduction to columns
 
@@ -22,11 +22,19 @@ Use the cross-difference palette A={0,1,5,10,12}. Set r_i=5 if the rung is prese
 
 Each entry has D congruent to S modulo 2, making both coordinates integral inductively. Each D>=8>|r_{i+1}-r_i|; both arrays therefore increase strictly. The rung and rail membership conditions follow exactly from the table. At column distance at least two, the doubled center separation is at least 16, whereas the two endpoint rung values sum to between 10 and 12. The two cross differences are therefore >=13 and <=-2, strictly outside [0,12]. Thus there are no unwanted long-range edges. Restriction removes dummies without affecting any membership.
 
-Translate the two coordinate arrays of each component by a common component-specific sufficiently separated integer, so all cross-differences between distinct components lie outside [0,12]. Handle isolated vertices as separate components. Now assign integer labels f(U_i)=K+U_i, f(V_i)=-K-V_i with one sufficiently large K so labels are globally distinct and same-side sums avoid A. The actual edge pairs are precisely those with sums in A. Translate all labels by a large common integer and add one isolate per distinct edge sum (standard positive exclusive conversion: original labels in [C,C+W], C>2W, isolate labels in [2C,2C+2W], every sum involving an isolate exceeds all labels). This gives epsilon<=5. No finite search is a premise.
+For a bipartite component alone, assign labels f(U_i)=K+U_i, f(V_i)=-K-V_i with sufficiently large K. All same-side sums avoid A and cross-sums are exactly the cross-differences above.
+
+### Nonbipartite components: one possible apex
+
+Normalize the original integer labelling f by x=(f-(a+d)/2)/d, so edge sums are in {-1,0,1}. Along every edge, the residue modulo 1 of x changes sign. In a connected component, either two distinct complementary residue classes give a bipartition, or the common residue is 0 or 1/2. For residue 1/2, distinct same-sign vertices have sum magnitude at least 2, so the positive/negative split is a bipartition. For residue 0, distinct same-sign nonzero integers have sum magnitude at least 3. Thus any nonbipartite component must contain the unique possible vertex w with x=0, adjacent to both x=1 and x=-1 (with at most one such edge it would be bipartite). There is at most one nonbipartite component in the entire labelling. The remaining vertices lie in the same ladder host, with column i>=0 corresponding to x=i+1 and x=-(i+1). Both first-column vertices are present, and w has no other possible neighbours.
+
+Use the preceding transition table on this finite strip, filling omissions as before. Set the first actual labels to u=(12+r_0)/2, v=(r_0-12)/2, and w'=(12-r_0)/2 by taking K=u-U_0 and assigning U-labels K+U_i, V-labels -K-V_i. Then u+v=r_0, w'+u=12 and w'+v=0. The first U-label is >=8.5, the first V-label is <=-3, and all later U-labels strictly increase and all later V-labels strictly decrease. Consequently same-side sums are outside [0,12], all apex sums except the two intended neighbours are outside [0,12], and the apex label is distinct from every ladder label. This realizes exactly the nonbipartite component using A, with at worst half-integral labels.
+
+Place this component first if present. For each bipartite component use a sufficiently large positive K (chosen separately) so its absolute labels exceed all earlier absolute labels by more than 12, and same-side sums avoid A. Every intercomponent sum is then outside [0,12], by the reverse triangle inequality. Place isolated vertices similarly at successively large positive labels. Multiply every label and A by 2 to remove possible halves. The actual edge pairs are precisely those with sums in the common palette 2A. Translate all labels by a large common integer and add one isolate per distinct edge sum (standard positive exclusive conversion: original labels in [C,C+W], C>2W, isolate labels in [2C,2C+2W], every sum involving an isolate exceeds all labels). This gives epsilon<=5. No finite search is a premise.
 
 ## 2. Sharpness: a connected 36-vertex witness with s=3 and epsilon=5
 
-**Theorem.** The maximum exclusive sum number over connected bipartite graphs admitting an optimal three-term AP sum palette is exactly five. In particular 5<=B(3)<=F(3)<=6. Section 1 proves the upper bound. The lower bound is an exact finite certificate, with an analytic reduction covering arbitrary integer palette magnitudes; [standalone reproduction](../sims/verify_ap_three_agent12.py).
+**Theorem.** The maximum exclusive sum number over all graphs admitting an optimal three-term AP sum palette is exactly five. In particular 5<=B(3)<=F(3)<=6. Section 1 proves the upper bound. The lower bound is an exact finite certificate, with an analytic reduction covering arbitrary integer palette magnitudes; [standalone reproduction](../sims/verify_ap_three_agent12.py).
 
 ### Explicit witness
 
@@ -92,4 +100,4 @@ In Agent17's host X_iY_j iff 0<=i-j<=s-1, i,j=0,...,N-1, force the spanning path
 
 ## 4. Scope and next obligations
 
-The AP-subclass extremum is settled exactly, with an analytic upper bound and exact finite certificate lower bound. The unrestricted B(3), F(3) lie in [5,6]; the non-AP three-colour frontier remains open. The five-colour construction is a self-contained transition argument, not a verification of the full-rail four-colour bound or a claim that arbitrary three-sum graphs have AP palettes. The improved backbone count is an analytic strengthening of the existing rate proof, not another resolution of Q3. The current wider literature gate for the four original questions is unchanged.
+The AP-subclass extremum, including nonbipartite graphs, is settled exactly, with an analytic upper bound and exact finite certificate lower bound. The unrestricted B(3), F(3) lie in [5,6]; the non-AP three-colour frontier remains open. The five-colour construction is a self-contained transition argument, not a verification of the full-rail four-colour bound or a claim that arbitrary three-sum graphs have AP palettes. The improved backbone count is an analytic strengthening of the existing rate proof, not another resolution of Q3. The current wider literature gate for the four original questions is unchanged.
