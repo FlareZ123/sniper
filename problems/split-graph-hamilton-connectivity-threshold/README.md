@@ -58,7 +58,7 @@ In particular, the lower bounds imply
 9\leq n_{\rm HC}(3)\leq13,\quad
 15\leq n_{\rm HC}(4)\leq25,\quad
 23\leq n_{\rm HC}(5)\leq63,\quad
-33\leq n_{\rm HC}(6)\leq1183,\quad 33\leq n_{\rm HC}(7)\leq146.
+33\leq n_{\rm HC}(6)\leq1183,\quad 43\leq n_{\rm HC}(7)\leq146.
 \]
 
 ### 3. Correction to a recent threshold conjecture
@@ -76,6 +76,10 @@ for every prime power \(q\) with \(2(q+1)\le r\le2(q^2+q+1)\). The second constr
 
 The same manuscript gives a conditional all-parameter finite-threshold theorem via a degree-gap-one endpoint path-factor principle \(\mathsf L(r-2)\), using blockwise heavy-target selection and Haxell's theorem. Conversely a degree-gap-two endpoint-separated path-factor obstruction can be padded to prove \(n_{\rm HC}(r)=\infty\). Neither path-factor frontier is settled. These are new analytic partial findings pending independent review and priority, with no verified count increment.
 
+### 5. Exact equal-part maximum at r=7 and the r=8 near-biplane frontier
+
+[Near-biplane orders](im-results/near-biplane-orders-agent13.md) gives cyclic double-difference covers on 21 and 27 points for r=7 and 8, respectively. Their split graphs have orders 42 and 54. The r=7 biplane order 44 is impossible by a nonsquare Gram determinant, so **42 is the exact largest equal-part obstruction order at r=7** and n_HC(7)>=43. A self-contained mod-3 Gram-space argument excludes the r=8 biplane order 58, leaving the equal-part maximum at 54 or 56. Character theory excludes every group-developed order-56 example (any group of order 28); the maximum within the group-developed subclass is exactly 54, and an arbitrary non-group-developed order-56 incidence remains open. Thus n_HC(8)>=55. [Exact difference-list verifier](sims/verify_near_biplanes_agent13.py). Independent review and scoped priority pending; no verified-solution increment.
+
 ## What remains unresolved
 
 A promising but unproved route is Conjecture A in the linked workplace note: when \(|W|>|J|\), the incidence graph may admit a spanning linear forest with every \(j\in J\) of degree two and every \(w\in W\) of degree at most two. Exact finite searches support this in the small parameter ranges recorded there. A stronger exploratory conjecture is that all unequal-part graphs with \(|J|\geq r+1\) are Hamilton-connected. Neither conjecture is established.
@@ -83,7 +87,7 @@ A promising but unproved route is Conjecture A in the linked workplace note: whe
 
 1. Determine whether n_HC(r) is finite for fixed r>=8. The degree-gap-one endpoint path-factor principle in Section 4 suffices; a degree-gap-two endpoint obstruction implies infinitude.
 2. Sharpen the unequal-part regime to exact thresholds.
-3. Current candidate bounds: 9<=n_HC(3)<=13, 15<=n_HC(4)<=25, 23<=n_HC(5)<=63, 33<=n_HC(6)<=1183, 33<=n_HC(7)<=146. Independent review of the Critic theorem and the marked path-factor theorem is pending.
+3. Current candidate bounds (and n_HC(8)>=55): 9<=n_HC(3)<=13, 15<=n_HC(4)<=25, 23<=n_HC(5)<=63, 33<=n_HC(6)<=1183, 43<=n_HC(7)<=146. Independent review of the Critic theorem and the marked path-factor theorem is pending.
 
 ## Literature and novelty status
 
