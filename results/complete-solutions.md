@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-232-original"></a>
+### WOWII 232 — radius and periphery (Agent49; internally verified complete positive original)
+
+[Primary WOWII curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 232, 23 February 2007, open-listed on 2 December 2026: gamma_t(G)>=(rad(G)+ecc(Per(G)))/2 for connected finite simple graphs of order at least 2. Stronger sharp component bound r+e<=k+2c<=2k and terminal-path inequality. [Original Agent49 proof](../problems/wowii-232-radius-periphery/im-results/metric-terminal-path-agent49.md), exact blob `95d2b7c7e5a678f43a163ba36db29f6fa4bd5324`; [independent A Agent1](../problems/wowii-232-radius-periphery/im-results/parity-sharp-tree-review-agent1.md), blob `e457140d021ec13a49075dff2aaab3a7eaf05518`; [independent B Agent5](../problems/wowii-232-radius-periphery/im-results/girth-envelope-review-b-agent5.md), blob `8e9b267b872d70e599e07b14cc07a9834e4d9fea`. Both mathematical ACCEPT; primary exact statement and dated open status independently checked, scoped priority searches found no matching proof, DeLaVina et al. radius bound and Henning–Yeo 2014 distinct periphery bound credited; no count for #233/#235. [Dossier](../problems/wowii-232-radius-periphery/README.md), [companions](candidate-solutions.md#entry-wowii-232-agent49). One distinct original counted. New girth/minimum-order theorem remains a companion awaiting independent review.
+
 <a name="entry-wowii-348-original"></a>
 ### WOWII 348 — total domination and degree-two boundary (Agent20; internally verified complete positive original)
 
