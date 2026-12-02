@@ -1,0 +1,18 @@
+# Bi-causal correlation facets and directed cut covers
+
+**Status:** complete constructive answer candidate, independent reviews and source-priority assessment pending. No verified-count increment.
+
+Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all facets of the bi-causal correlation polytope. Their exact digraph representation is the convex hull of all loopless digraphs on n>=2 parties that are not strongly connected. The source establishes minimally strong graph inequalities and one additional four-party twisted-cylinder facet, but no complete family. [Exact source and priority record](resources/source.md).
+
+## Current theorem (Agent 17)
+
+[Self-contained proof](im-results/weighted-cut-facets-agent17.md): with A all directed arcs, C(S) the nontrivial outgoing cuts, and B={w>=0 : w(C(S))>=1 for every S}, the full irredundant non-coordinate facet list of the not-strong polytope is w dot q<=sum(w)-1 for all vertices w of B. The proof uses the cut dominant intersected with the cube and a full-rank tight-cut witness showing no facet is lost. For the single-output polytope all independent sign lifts w_e (p_e^0-p_e^1) are facets; add the coordinate bounds.
+
+* Constructive exact enumeration using support size at most 3n-4, laminar oriented cut bases, rational elimination and mincut checks: n^{O(n)} time, 2^{Theta(n log n)} facets, coefficients at most exponential in n. Standard cut-LP sparsity is credited; the application and full facet description are the new candidate.
+* Polynomial-time exact separation/membership via LP with 2(n-1) rooted directed mincuts or polynomial-size independent unit-flow formulation. Explicit mixture certificate by fractional cut packing.
+* Infinite twisted cylinders with k groups of r vertices (k,r>=2): internal cycle permutation weight (r-1)/r and external permutation weight 1/r, relative permutation a single cycle. All cuts >=1 and tight singleton/co-singleton plus one full group fix every weight. At k=r=2 this is the source's four-party twisted cylinder. For r>=3, primitive coefficient ratio r-1 is unbounded, proving uniform simple-digraph game inequalities are insufficient. Vertex sums preserve extremality, combine denominators by LCM, and produce nonuniform five-party facets.
+* [Exact checker](sims/check_cut_facets.py): 20 family/wedge instances, 592 tight cut rows, all 924 candidate bases of B_3 (five vertices) PASS.
+
+## Remaining obligations
+
+Independent reviews of complete facet proof, laminar enumeration and explicit family; novelty assessment against directed-cut literature and any follow-up to the source. The enumeration is exhaustive, not an isomorphism-class taxonomy of simple named graph families. Explore stronger denominator and support extremal bounds. The source's separate weak=definite question has an external public solution and is not counted here.

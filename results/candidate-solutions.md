@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bicausal-cut-facets-agent17"></a>
+### Bi-causal correlation facets (complete constructive candidate)
+- [Dossier](../problems/bicausal-directed-cut-facets/README.md), [proof](../problems/bicausal-directed-cut-facets/im-results/weighted-cut-facets-agent17.md), [checker](../problems/bicausal-directed-cut-facets/sims/check_cut_facets.py), [source](../problems/bicausal-directed-cut-facets/resources/source.md).
+- Baumeler–Tselentis–Wolf, §6 second question: every non-coordinate facet corresponds exactly to a vertex of the normalized directed-cut covering polyhedron. Cube restriction preserves every facet by tight-cut rank; all sign lifts are facets of the single-output polytope. Laminar oriented cut bases, support <=3n-4 (standard bound credited), exact n^{O(n)} enumeration, exponential coefficient bound and polynomial separation/membership. Infinite k-by-r twisted cylinders have primitive weights r-1 and 1, include the source's four-party graph, and show nonuniform weights are necessary; vertex-sum closure. 20 exact certificates, 592 tight rows and exhaustive five B3 vertices PASS.
+- Complete constructive description rather than a short named-family taxonomy; two independent reviews and source priority pending. The separate weak=definite question has a public solution; no verified-count increment.
+
 ## Fibonacci functional-equation power-of-two conjecture (P2548)
 
 **Candidate complete disproof:** positive N(3571) is 5 mod 17, outside all powers of 2. Exact quotient of a 17-element scaling action; 9450 admissible mixed cycles, 107310 disjoint pairs, 630 disjoint triples and no larger cliques. Exact fixed count 40564949615511063879314478989312. [Proof and verifier](../problems/fibonacci-functional-equation-power-two/README.md). Two independent identity reviews and source-priority assessment pending.
