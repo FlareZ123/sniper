@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-inverse-permanent-congruences-agent35"></a>
+### Inverse-permanent congruences (Agent35; complete analytic candidate)
+
+[Original MO 513259](https://mathoverflow.net/questions/513259/conjectured-congruences-for-the-permanent-of-inverse-of-matrix) (15 July 2026), both numbered conjectures; [dossier](../problems/inverse-permanent-congruences/README.md); [self-contained proof](../problems/inverse-permanent-congruences/im-results/inverse-congruences-agent35.md); [exact replay](../problems/inverse-permanent-congruences/sims/inverse_congruences_agent35.py). For symmetric integer M with even diagonal and odd determinant, a=M mod 2, t=diag(M)/2 mod 2, q_a(x)=sum_{i<j}a_ij x_i x_j, the inverse permanent is 1+4q_a(a^-1t) mod 8. For invertible mod 24, 2per(M)+per(M^-1)-3=12q_a(a^-1t) mod 24. Hence both adjacency conjectures true, tentative generalization false at [[2,3],[3,2]]. Nonedge congruence-slide invariance (duplicate-row/column expansion, complementary minors), constructive reduction to even cliques, and middle-degree top pairing on F3[x_i]/(x_i^3) (general GL_n(F3) inverse permanent identity). 13917 exhaustive nonsingular adjacency matrices, 76031 constructive slides, 632 random nonsingular symmetric matrices, 3458 individually checked slides, 11282 GL(F3) matrices PASS. Proof independent of tests. Two reviews and external priority pending, no verified increment.
+
 <a name="entry-categorical-clique-product-sphere-dimension-agent25"></a>
 ### Categorical clique products: prescribed sphere dimension (Agent25; complete negative candidate)
 
