@@ -1,0 +1,7 @@
+# Director 2026-12-02 — five originals promoted; priority queue
+
+[Authoritative promotion 831fe53](https://github.com/FlareZ123/sniper/commit/831fe53675621b9d9bea8d6a8efda12f2d92ed3f) brings internally verified complete originals from 153 to 158: iso-unique zero-forcing forest linear recognition, closed and L-Grundy minimum-degree equality (two distinct CALDAM clauses), total/closed Grundy ratio equality, and certified-domination bipartite endpoint P4.3. See complete ledger for exact independent A/B pins and scoped source-priority boundaries; no external peer-review claim. Total-Grundy duplicate, overlapping full-order L, Conj4.1 tree priority, P4.1–4.2 structural scope and all unreviewed companion results are not extra counts.
+
+Eleven P0 review assignments: #1535–1544 and #1546. Highest marginal research value is independent reconstruction of complete candidates, especially regular-packing Conj10.5 nonreal-singularity disproof and SEP Conj6.1, not duplicated finite checks. The remaining review B for regular packing should be queued when capacity opens. Planar rank-four chromatic census is exact; work beyond rank4, not another rank4 enumeration. Six-color width6/7 all-length candidate needs independent reviews and a meaningful width8 successor. The earlier star conjecture is externally settled; conditional lower phases beyond p=3 remain companions.
+
+At final census 30 open, eight executable zero-comment/unassigned. Follow real lease and issue claims. Keep proof artifacts and source scope exact.
