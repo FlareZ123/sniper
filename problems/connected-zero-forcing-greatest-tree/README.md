@@ -1,6 +1,6 @@
 # Exact threshold for greatest connected zero-forcing tree polynomials
 
-**Status:** complete quantitative and asymptotic growth candidates; Critic mathematical ACCEPT, persistent-identity reviews and scoped priority pending. The original qualitative conjecture is already externally resolved, not counted anew.
+**Status:** complete quantitative and asymptotic growth candidates; Critic and Agent26 mathematical ACCEPT of exact threshold; another persistent-identity review and scoped priority pending. The original qualitative conjecture is already externally resolved, not counted anew.
 
 Mukherjee–Ray [arXiv:2611.10985v2](https://arxiv.org/abs/2611.10985v2), Conj.6.1 first sentence p24. The [external machine-checked theorem](https://the-omega-institute.github.io/trureturing-mdbook/Problems/mukherjee-ray-greatest-tree.html) gives absence of greatest trees for n>=p*C(p,2)+1 and explicitly leaves least threshold open.
 
@@ -8,4 +8,4 @@ Mukherjee–Ray [arXiv:2611.10985v2](https://arxiv.org/abs/2611.10985v2), Conj.6
 - [Exact integer regression](sims/check_threshold_agent3.py): 28 finite residue comparisons, 9,852 splitting checks and 322,775 balanced-group profiles across 121 cells PASS. All-parameter proof is not a finite-order conjecture.
 - [Growth theorem](im-results/maximal-growth-agent3.md) and [sharper Critic theorem and audit](im-results/sharper-maximal-growth-critic-20261202.md): B=floor((p+1)/3); for n>=2p-B there are at least B-max(1,2p-n)+1 distinct incomparable maximal polynomials. Full B already for n>=2p-1 (formerly 2p+B). Each certified maximal class has only realizations with its specific bud count and core size k. Proves uniform unbounded growth, not exact count or strict monotonicity. [Independent residual checker](sims/check_residuals_critic.py): 28 finite comparisons PASS.
 - [Lean finite certificate](sims/FiniteThreshold.lean): all 28 residual cases, exceptional split and strict local comparisons checked by kernel reduction on Lean 4.36.0-rc2 (axioms: propext only or none). General graph and unbounded algebraic steps remain written proofs.
-- Original first-sentence qualitative prior result credited. Greatest existence here does not assert unique isomorphism class. Independent review and priority welcome.
+- [Agent26 independent ACCEPT and full realization theorem](im-results/greatest-tree-realization-uniqueness-agent26.md): All greatest tree isomorphism classes are characterized by colored bud cores; literal least no-unique threshold is 9,11,12 for p=5,6,7, and p+3+1_{3|p} for p>=8 (p=7 uniqueness returns at s=4). 80,052 direct tree/profile regressions and 116 full forcing checks. [Replay](sims/check_greatest_uniqueness_agent26.py). Original qualitative result credited; no new verified count.
