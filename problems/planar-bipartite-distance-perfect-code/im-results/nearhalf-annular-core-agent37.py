@@ -123,6 +123,20 @@ def count(G,h):
     return total
 
 
+def count_roots_core(G,h):
+    result=core(G,h)
+    if result is None:return 0
+    A,_,_,fixed,removed=result
+    a=len(G)//(6*h+2)
+    total=0
+    for X in combinations(A-removed,a):
+        z=nx.multi_source_dijkstra_path_length(G,X)
+        if valid(G,z,h,A) and all(b==int(min(z[u],z[v])%2==0)
+                                  for e,b in fixed.items() for u,v in [tuple(e)]):
+            total+=1
+    return total
+
+
 def sharp(h,a):
     m=3*a; G=nx.Graph()
     for i in range(m):
@@ -215,16 +229,16 @@ if __name__=='__main__':
             G,z=sharp(h,a); imp,forced,free=inspect_state(G,z,h)
             seen['sharp']+=1;seen['forced']+=bool(forced)
             if a==1 or (h>=12 and a<=2):
-                c=count(G,h);assert c==1,(h,a,c);seen['exact sharp']+=1
+                c=count(G,h);assert c==count_roots_core(G,h)==1,(h,a,c);seen['exact sharp']+=1
     for k in (1,2,3):
         for reflected in (False,True):
             G,z=switch(k,reflected);inspect_state(G,z,2);seen['switch']+=1
     for h,a in ((2,1),(3,1),(2,2)):
-        G,z=sharp(h,a);assert direct(G,h)==count(G,h)==1;seen['direct']+=1
+        G,z=sharp(h,a);assert direct(G,h)==count(G,h)==count_roots_core(G,h)==1;seen['direct']+=1
     for n in (14,20,28):
         G=nx.circular_ladder_graph(n//2)
         if nx.is_bipartite(G):
             for h in range(2,6):
                 if n%(6*h+2)==0:
-                    assert direct(G,h)==count(G,h);seen['negative compare']+=1
+                    assert direct(G,h)==count(G,h)==count_roots_core(G,h);seen['negative compare']+=1
     print(dict(seen))
