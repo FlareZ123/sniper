@@ -80,6 +80,80 @@ async function runLiteralIndexTests(apply, commit, portfolioEditor) {
 }
 
 
+async function runRegistrationTests(commit, editor) {
+  let n=0;
+  const check=(v,m)=>{if(!v)throw Error("Registration test failed: "+m);n++;};
+  const rejects=async(fn,part)=>{try{await fn();}catch(e){check(String(e).includes(part),part);return;}throw Error("Expected rejection: "+part);};
+  const R="a".repeat(40),S="b".repeat(40),B="c".repeat(40),D="d".repeat(40);
+  const header="| Problem | Status | Current result / next obligation |\r\n| --- | --- | --- |\r\n";
+  const a="| [A](a/README.md) | active | old |", b="| [B](b/README.md) | proposed | distinct |";
+  const c="| [C](c/README.md) | proposed | evidence $& and \\|x\\| |";
+  const footer="\r\nCurrent footer.\r\n";
+  const original=header+a+"\r\n"+footer;
+  const remote=header+a+"\r\n"+b+"\r\n"+footer;
+  const path="problems/README.md", newPath="problems/c/README.md";
+  const registration={slug:"c",newRow:c};
+  const spec={path,expectedBlob:B,registrations:[registration],guardRows:[a]};
+  const change={path:newPath,expectedBlob:null,content:"# C\n\nExact problem and evidence.\n"};
+  const opts={revision:R,message:"register C",indexPatches:[spec],changes:[change],readDependencies:[],maxRebases:1};
+  const mock=(later=remote,initial=original)=>({
+    async mcp__GitHub__fetch_file({ref}){return{result:{content:ref===R?initial:later,encoding:"utf-8",sha:ref===R?B:D}};},
+    async mcp__GitHub__compare_commits(){return{result:{status:"ahead",ahead_by:1,behind_by:0}};}
+  });
+  const calls=[];
+  const result=await commit(opts,mock(),async args=>{
+    calls.push(args);
+    return calls.length===1?{status:"conflict",stage:"before-write",head:S}:{status:"published",revision:S};
+  },editor);
+  check(result.status==="published"&&result.rebases===1&&calls.length===2,"retry across a different registration");
+  check(calls[0].changes.find(x=>x.path===path).content===header+a+"\r\n"+c+"\r\n"+footer,"insert before footer with exact CRLF and mathematical text");
+  check(calls[1].changes.find(x=>x.path===path).content===header+a+"\r\n"+b+"\r\n"+c+"\r\n"+footer,"preserve concurrent registration");
+  check(calls[1].changes.find(x=>x.path===path).expectedBlob===D&&calls[1].changes.find(x=>x.path===newPath).expectedBlob===null,"fresh index pin and strict new README pin");
+  for(const other of [
+    "| [Alternative C](c/README.md) | active | competing registration |",
+    "| [Alternative C](c/results/proof.md#section) | active | same directory |",
+    "| [Alternative C](%63/README.md) | active | encoded slug |",
+    c
+  ]){
+    let writes=0;
+    const r=await commit(opts,mock(header+a+"\r\n"+other+"\r\n"+footer),async()=>{
+      writes++;return{status:"conflict",stage:"publication",head:S};
+    },editor);
+    check(r.stage==="literal-index-precondition"&&writes===1,"same-slug conflict on retry: "+other);
+  }
+  let writes=0;
+  const stale=await commit(opts,mock(remote.replace(a,a.replace("old","changed"))),async()=>{
+    writes++;return{status:"conflict",stage:"before-write",head:S};
+  },editor);
+  check(stale.stage==="literal-index-precondition"&&writes===1,"unchanged related portfolio guard enforced");
+  const noWrite=async()=>{throw Error("unexpected writer call");};
+  const already=await commit(opts,mock(remote,header+a+"\r\n"+c+"\r\n"+footer),noWrite,editor);
+  check(already.stage==="literal-index-precondition","reject duplicate in original snapshot");
+  const wrong=await commit({...opts,indexPatches:[{...spec,registrations:[{slug:"c",newRow:c.replace("c/README.md","d/README.md")}]}]},mock(),noWrite,editor);
+  check(wrong.stage==="literal-index-precondition"&&wrong.error.includes("exactly"),"reject mismatched canonical first link");
+  await rejects(()=>commit({...opts,changes:[]},mock(),noWrite,editor),"new problem README");
+  await rejects(()=>commit({...opts,changes:[{...change,expectedBlob:B}]},mock(),noWrite,editor),"new problem README");
+  await rejects(()=>commit({...opts,changes:[{...change,content:" "}]},mock(),noWrite,editor),"new problem README");
+  await rejects(()=>commit({...opts,indexPatches:[{...spec,registrations:[registration,registration]}]},mock(),noWrite,editor),"unique exact slug");
+  await rejects(()=>commit({...opts,indexPatches:[{...spec,registrations:[{slug:"../c",newRow:c}]}]},mock(),noWrite,editor),"unique exact slug");
+  await rejects(()=>commit({...opts,indexPatches:[{...spec,guardRows:undefined}]},mock(),noWrite,editor),"explicit guardRows");
+  await rejects(()=>commit({...opts,indexPatches:[{path:"results/candidate-solutions.md",expectedBlob:B,registrations:[registration],guards:[]}]},mock(),noWrite,editor),"literal patches");
+  const d="| [D](d/README.md) | proposed | distinct |", a2=a.replace("old","new");
+  const mixed=await commit({...opts,indexPatches:[{...spec,guardRows:[],rows:[{oldRow:a,newRow:a2}],registrations:[registration,{slug:"d",newRow:d}]}],
+    changes:[change,{path:"problems/d/README.md",expectedBlob:null,content:"# D\n"}]},mock(),async args=>{
+    check(args.changes.find(x=>x.path===path).content===header+a2+"\r\n"+c+"\r\n"+d+"\r\n"+footer,"replacement and multiple registrations in one atomic checkpoint");
+    return{status:"published"};
+  },editor);
+  check(mixed.status==="published","mixed operation published");
+  writes=0;
+  const dep=await commit(opts,mock(),async()=>{writes++;return{status:"conflict",stage:"blob-precondition",path:newPath,head:S};},editor);
+  check(dep.stage==="blob-precondition"&&writes===1,"competing new README creation does not retry");
+  writes=0;
+  const unknown=await commit(opts,mock(),async()=>{writes++;return{status:"unconfirmed",head:S};},editor);
+  check(unknown.status==="unconfirmed"&&writes===1,"ambiguous publication never retried");
+  return n;
+}
+
 async function runBlobIndexTests(commit, indexReader, identity) {
   let n=0;
   const check=(v,m)=>{if(!v)throw Error("Blob-mode test failed: "+m);n++;};
@@ -134,5 +208,6 @@ async function runBlobIndexTests(commit, indexReader, identity) {
 }
 
 runLiteralIndexTests(applyLiteralIndexPatches,commitLiteralIndexCheckpoint,editPortfolioRow)
+  .then(async n=>n+await runRegistrationTests(commitLiteralIndexCheckpoint,editPortfolioRow))
   .then(async n=>n+await runBlobIndexTests(commitLiteralIndexCheckpoint,canonicalIndexReader,gitTextBlobIdentity))
   .then(n=>console.log(n+' tests passed')).catch(e=>{console.error(e);process.exitCode=1;});

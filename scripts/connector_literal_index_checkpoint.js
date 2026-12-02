@@ -1,5 +1,6 @@
 // Optional exact-line index edits with bounded, guarded checkpoint retry.
 // Paste with commitResearchFiles and, for portfolio row edits, editPortfolioRow.
+// For new distinct-slug registrations, the same checkpoint must create each problem README.
 // For indexReadMode:"blob", also paste connector_index_snapshot.js.
 // The existing checkpoint remains the sole writer; no locks or approvals.
 
@@ -63,6 +64,28 @@ function applyLiteralIndexPatches(source, {patches, guards = []} = {}) {
   return result;
 }
 
+// The existing editor validates the full table and preserves unrelated bytes.
+// A registration is narrower than its ordinary insertion mode: a different
+// row/link text for the same decoded first-link directory still conflicts.
+function insertNewProblemRow(source, {slug,newRow}, editor) {
+  const firstLink = /^\|\s*\[[^\]]+\]\(([^()\s]+)\)/;
+  if (firstLink.exec(newRow)?.[1] !== slug + "/README.md")
+    throw Error("Registration first link must be exactly "+slug+"/README.md");
+  // Validate source/new row before examining table boundaries; ordinary
+  // insertion also rejects a byte-identical duplicate.
+  const next=editor(source,{newRow});
+  const lines=source.split(/\r\n|\n|\r/);
+  const h=lines.indexOf("| Problem | Status | Current result / next obligation |");
+  if(h<0)throw Error("Canonical portfolio header not found");
+  for(let i=h+2;i<lines.length&&lines[i].startsWith("|");i++){
+    const raw=firstLink.exec(lines[i])?.[1];
+    if(!raw)throw Error("Invalid existing portfolio first link");
+    const directory=decodeURIComponent(raw.split(/[?#]/,1)[0]).split("/")[0];
+    if(directory===slug)throw Error("Problem directory already registered: "+slug);
+  }
+  return next;
+}
+
 async function commitLiteralIndexCheckpoint({
   revision,message,indexPatches,changes=[],readDependencies=null,maxRebases=0,
   branch="main",onPrepared=null,indexReadMode="contents"
@@ -86,20 +109,34 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
       throw Error("Each index patch needs a unique canonical path and original full blob SHA");
     paths.add(spec.path);
     if(spec.path==="problems/README.md"){
-      if(typeof portfolioEditor!=="function"||!Array.isArray(spec.rows)||!spec.rows.length||
-          spec.patches!==undefined||spec.guards!==undefined||
+      const rows=spec.rows===undefined?[]:spec.rows, registrations=spec.registrations===undefined?[]:spec.registrations;
+      if(typeof portfolioEditor!=="function"||!Array.isArray(rows)||!Array.isArray(registrations)||
+          (!rows.length&&!registrations.length)||spec.patches!==undefined||spec.guards!==undefined||
           (spec.guardRows!==undefined&&!Array.isArray(spec.guardRows))||
           (maxRebases>0&&!Array.isArray(spec.guardRows)))
-        throw Error("Portfolio requires editPortfolioRow, nonempty rows and explicit guardRows for retry");
+        throw Error("Portfolio requires editPortfolioRow, nonempty rows or registrations, and explicit guardRows for retry");
       const seen=new Set();
-      for(const row of spec.rows){
+      for(const row of rows){
         if(!row||typeof row.oldRow!=="string"||typeof row.newRow!=="string")
           throw Error("Portfolio supports exact existing row replacement only");
         const old=row.oldRow.replace(/(?:\r\n|\n|\r)$/,""), next=row.newRow.replace(/(?:\r\n|\n|\r)$/,"");
         if(old===next||seen.has(old))throw Error("Duplicate or no-op portfolio row edit");
         seen.add(old);
       }
-    } else if(spec.rows!==undefined||spec.guardRows!==undefined||
+      const slugs=new Set();
+      for(const registration of registrations){
+        if(!registration||typeof registration.slug!=="string"||
+            !/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(registration.slug)||
+            typeof registration.newRow!=="string"||slugs.has(registration.slug))
+          throw Error("Each registration needs a unique exact slug and complete newRow");
+        const slug=registration.slug, target="problems/"+slug+"/README.md";
+        const matches=changes.filter(c=>c?.path===target);
+        if(matches.length!==1||matches[0].expectedBlob!==null||
+            typeof matches[0].content!=="string"||!matches[0].content.trim())
+          throw Error("Registration requires a new problem README in changes: "+target);
+        slugs.add(slug);
+      }
+    } else if(spec.rows!==undefined||spec.registrations!==undefined||spec.guardRows!==undefined||
         (maxRebases>0&&!Array.isArray(spec.guards)))
       throw Error("Use literal patches and explicit guards for results-index retry");
   }
@@ -126,13 +163,15 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
         if(spec.path==="problems/README.md"){
           // Every old row must exist in the original snapshot, not be manufactured
           // by an earlier patch. Then apply the existing full-table validator.
-          for(const row of spec.rows) portfolioEditor(f.content,row);
+          for(const row of spec.rows??[]) portfolioEditor(f.content,row);
           for(const g of spec.guardRows??[]) {
             if(typeof g!=="string")throw Error("Portfolio guard row must be exact text");
             portfolioEditor(f.content,{oldRow:g,newRow:g});
           }
           content=f.content;
-          for(const row of spec.rows) content=portfolioEditor(content,row);
+          for(const row of spec.rows??[]) content=portfolioEditor(content,row);
+          for(const registration of spec.registrations??[])
+            content=insertNewProblemRow(content,registration,portfolioEditor);
           for(const g of spec.guardRows??[]) portfolioEditor(content,{oldRow:g,newRow:g});
         } else content=applyLiteralIndexPatches(f.content,spec);
       }catch(e){
