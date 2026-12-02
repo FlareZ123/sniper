@@ -60,6 +60,8 @@ jobs:
       - name: Prepare exact quotient and lift cores
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libboost-dev
           python3 -m pip install networkx==3.6.1
           cd problems/chromatic-logarithmic-derivatives/sims
           python3 rank5_quotient_prepare_agent6.py cores4.txt
