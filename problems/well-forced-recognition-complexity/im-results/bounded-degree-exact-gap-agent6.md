@@ -8,7 +8,7 @@ For every fixed integer g>=5, WELL-FORCED is coNP-complete on exactly 2-connecte
 
     UZ(G)-Z(G) = 1 if Phi is satisfiable, and 0 otherwise.
 
-Thus the previous high-degree-center frontier is resolved at maximum degree six by the sharper triangle-padded 3-coloring construction in Section 8; the Boolean construction below already resolves it at seven. Moreover for each prescribed connectivity k>=3, the theorem holds with minimum degree and vertex connectivity exactly k and maximum degree at most 5 ceil(k/2) (Section 8). The earlier Boolean construction gives 7 ceil(k/2) (Section 6). No degree 3--5 claim is made at connectivity two.
+Thus the previous high-degree-center frontier is resolved at maximum degree six by the sharper triangle-padded 3-coloring construction in Section 8; the Boolean construction below already resolves it at seven. Moreover for each prescribed connectivity k>=3, the theorem holds with minimum degree and vertex connectivity exactly k and maximum degree at most 5 ceil(k/2) (Section 8). The earlier Boolean construction gives 7 ceil(k/2) (Section 6). No degree 3--5 claim is made at connectivity two. The subsequent [split-clause companion](split-clause-sparse-skew-agent6.md) sharpens the prescribed-connectivity bound to 4 ceil(k/2) with the one-unit gap or 3 ceil(k/2) with a two-unit gap, and establishes subcubic high-girth skew recognition hardness.
 
 The key is to retain the SAT rail stopping clutter directly, rather than compare marked relevance through a star, and arrange the **transpose** stopping clutter to be exactly pair paths in a tree. Both minimal seed spectra then follow.
 
