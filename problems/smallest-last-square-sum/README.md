@@ -18,4 +18,6 @@ Source: N. A. Borsik and P. Madarasi, *Separable convex optimization over indegr
 
 - [Director triangle-free upper bound](im-results/triangle-free-potential-director.md): D<=208O/151 for every triangle-free graph, including arbitrary 4-cycles. Quarter-unit child-load lemma with exact K_{d,d} exception, rational three-slope envelope and square-cycle credit. [Exact diagnostic](sims/trianglefree_square_sum_director.py): 222 graphs, 3,081 connected-core batches PASS. All-order analytic proof, independent review and priority pending; triangle-free supremum in [4/3,208/151].
 
+- [Sharp block-graph theorem](im-results/block-graph-clique-reserve-agent12.md): every connected block graph, regardless of clique size, satisfies 9O-7D>=2 sum_{j=1}^{omega-1} j^2; triangle chains attain this reserve and approach sharp 9/7. [Independent exact checker](sims/verify_block_greedy_agent12.py): 215 Atlas, 252 attached-clique graphs, four chains, 499,500 local inequalities PASS. Independent review pending.
+
 Next: independently review the new bounds and high-girth theorem; resolve the v2 full-text priority gate; investigate the unrestricted exact supremum, especially graphs with triangles or 4-cycles. Do not count the two original answers without scoped novelty.
