@@ -46,3 +46,27 @@ The graph pays c+1 double-target rounds in its slow schedule, unlike the nested 
 ## Diagnostics
 
 [Exact checker](../sims/skew_fixed_one_sharp_agent5.py) independently computes synchronous row targets and the entire displayed trace for 538 triples: all a,b=2..8 and c=0..7, and all optimized T=5..150. All PASS. Analytic proof, not finite extrapolation. Independent review and scoped novelty remain open.
+
+## Every prescribed seed number: nested central-path extension
+
+The factor 4 is actually sharp for **each fixed integer k>=1**. For every fixed k there are connected graphs with k minimum seeds, unbounded pt, and
+```
+4k pt - 6k - 6 <= PT-pt <= 4k pt + 1.
+```
+For k=1 the preceding stronger additive constant 6 is available.
+
+Take the [asymmetric nested construction](skew-nested-fourfront-agent5.md), Section 7, with m=k blocks, and additionally replace the last block's central edge 2--12 by a path with 2c internal vertices. The same integer skew matrix assigns weight +1 along the new path; extend every former kernel vector by zeros there. Both central endpoints were zero, so all m independent kernel vectors persist. The connected order is n=11m+2+2 sum_i(a_i+b_i)+2c.
+
+The exact slow trace from all 9_i is unchanged outside the central expansion. As in the singleton theorem, when 3_m becomes blue, the central path starts its two opposite parity waves for c rounds, followed by simultaneous endpoints 2_m,12_m; all earlier blocks remain waiting. Only then do the nested return lists begin. Thus the slow time is exactly n-m-1-c, with c+1 double-target rounds. Since the slow set succeeds, k=m by the nullity certificate.
+
+For the fast schedule from all 0_i, fix T>=7 and choose a_i<=T-5, b_i<=T-3, c<=T-7. The earlier deadlines still hold for all p and q waves, and 3_i,5_i,1_i,8_i are blue by rounds 2,3,4,5. The central even wave descending from 12 starts by round3, and the central odd wave from 2 starts by round5 (after 1_m blue). Hence 2_m by c+3 and 12_m by c+5, including c=0. All row1 deadlines now give 11_i by max(a_i+2,c+4) in the last block and by a_i+2 elsewhere. Thus 7_i by max(a_i+3,c+5) in the last block and by a_i+3 elsewhere; these are <=T-2. Row3 can force10_i by T-1, since q1,5,8, the next 7 or last-block central endpoints are blue by T-2. Row4 forces9_i by T. All targets are blue by T.
+
+Choose all a_i=T-5, b_i=T-3, and c=T-7. Then
+```
+n=(4T-5)m+2+2(T-7)=(4m+2)T-5m-12,
+L_s=n-m-1-c=(4m+1)T-6m-6,
+pt<=T,  PT-pt>=4mT-6m-6>=4k pt-6k-6.
+```
+The universal matching-slack theorem implies (4k+1)pt+1>=PT>=L_s, so pt tends to infinity for fixed k and T increasing. Therefore the supremal asymptotic ratio (PT-pt)/(k pt) is exactly 4 for **every** fixed k, resolving the full fixed-k version of coefficient sharpness.
+
+[Prescribed-k checker](../sims/skew_fixed_k_sharp_agent5.py): 376 exact nested central-path schedule/kernel certificates PASS, including heterogeneous lengths and optimized families with m=1..8, T=7,8,12,20,40. These are diagnostics, not proof premises. Independent review and scoped priority pending.
