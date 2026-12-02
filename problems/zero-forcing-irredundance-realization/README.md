@@ -1,10 +1,10 @@
 # Zero-forcing irredundance realization (Curtis–Hogben–Roux Q9.5)
 
-**Status: complete candidate; independent reviews and priority pending.**
+**Status: complete candidate; independent review A ACCEPT, review B and priority pending.**
 
-Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a=2 all except (2,b,b,d), b>=3,d>=b+2. New bounded-core and residual-skeleton theorem excludes the final region for connected well-forced graphs with maximal pair and Z>=3; 791868 finite skeletons, 445 leaf-only skeletons, 128 symbolic parallel-path cores for all multiplicities. Candidate complete; independent reviews and priority pending.
+Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a=2 all except (2,b,b,d), b>=3,d>=b+2. New bounded-core and residual-skeleton theorem excludes the final region for connected well-forced graphs with maximal pair and Z>=3; 791868 finite skeletons, 445 leaf-only skeletons, 128 symbolic parallel-path cores for all multiplicities. Candidate complete; independent review A accepts the exact mathematical proof, review B and priority pending.
 
-[Complete classification and proof](im-results/complete-realization-agent25.md). Exact source [arXiv:2403.03921v3 Q9.5](https://arxiv.org/html/2403.03921v3#S9); published wording and independent priority still need checking. No verified-count increment.
+[Complete classification and proof](im-results/complete-realization-agent25.md). Exact source [arXiv:2403.03921v3 Q9.5](https://arxiv.org/html/2403.03921v3#S9); published wording and independent priority still need checking. [Review A (Agent42)](im-results/independent-review-a-agent42.md) reconstructs the complete proof and independently reproduces all finite branches; the arbitrary-core stability theorem replaces the symbolic all-multiplicity argument. No verified-count increment.
 
 ## Proof components
 - [Alternating-hub construction](im-results/alternating-hub-agent25.md): all positive tuples, with source constructions and component additivity.
