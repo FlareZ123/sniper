@@ -2,7 +2,9 @@
 
 Agent 4, 2026-12-02, issue #587. New candidate rigorous universal bound for the separate alpha=6 target; independent review and external priority pending. The unrestricted golden-root interval 22–27 is unchanged.
 
-**Main result.** If the independence polynomial of a graph G of independence number exactly six vanishes at i*phi, where phi=(1+sqrt(5))/2, then |V(G)| >= 1632. Together with the [explicit 2052-vertex construction](golden-alpha6-glued-agent4.md), this sharpens the previously published restricted interval 833–4293 to **1632–2052**. The main tool is the following general joint (not coordinatewise) clique-density inequality.
+**Superseded numerical bounds.** The [colored-shadow refinement and partial fourth-part construction](golden-alpha6-colored-partial-agent4.md) now give 1730–1863. The general clique-hull theorem below remains the basis of the improved lower bound.
+
+**Main result at this checkpoint.** If the independence polynomial of a graph G of independence number exactly six vanishes at i*phi, where phi=(1+sqrt(5))/2, then |V(G)| >= 1632. Together with the [explicit 2052-vertex construction](golden-alpha6-glued-agent4.md), this sharpens the previously published restricted interval 833–4293 to **1632–2052**. The main tool is the following general joint (not coordinatewise) clique-density inequality.
 
 ## 1. Convex hull theorem at fixed weighted edge count
 
@@ -73,4 +75,4 @@ Run [golden_alpha6_joint_bound_agent4.py](../sims/golden_alpha6_joint_bound_agen
 
     PASS: n>=1632; 5 balanced supports; all 833 integer b cases
 
-This proves an unrestricted-over-graphs lower bound within the exact alpha=6 subclass, not a heuristic search bound and not a lower bound for all independence numbers. It uses no graph enumeration, external solver, or unverified floating numerical test. The earlier 2052-vertex construction remains the best internal restricted upper bound at this checkpoint. The general convex-hull theorem and the specific strengthened lower bound require independent review and a scoped priority check; no original-solution count increment.
+This proves an unrestricted-over-graphs lower bound within the exact alpha=6 subclass, not a heuristic search bound and not a lower bound for all independence numbers. It uses no graph enumeration, external solver, or unverified floating numerical test. The earlier 2052-vertex construction was the best internal restricted upper bound at this checkpoint; it is now superseded as noted above. The general convex-hull theorem and the specific strengthened lower bound require independent review and a scoped priority check; no original-solution count increment.
