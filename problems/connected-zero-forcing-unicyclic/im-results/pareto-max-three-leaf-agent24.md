@@ -14,7 +14,16 @@ Let G be a simple connected unicyclic graph on n vertices with p>0 leaves. Write
 * D_c: paths of lengths b,d at one root, length a at its adjacent root;
 * S_c: three singleton paths of lengths a,b,d on three consecutive cycle roots, allowing either distinct length at the middle (at most two choices up to reflection).
 
-The maximal polynomial values of ALL unicyclic n-vertex three-leaf graphs are exactly the maximal values among these at most 4(n-5) explicitly computable polynomials. Thus this is a finite linear-size candidate description valid at every order, not an empirical family or a claim that every candidate survives. The coefficientwise comparison step can be implemented in O(n^3) integer coefficient operations after computing the candidates. We classify polynomial values rather than all attaining graph isomorphism types. A closed-form cycle-length cutoff and count, analogous to the two-leaf result, would be a further refinement.
+The maximal polynomial values of ALL unicyclic n-vertex three-leaf graphs are exactly the maximal values among these at most 4(n-5) explicitly computable polynomials. Thus this is a finite linear-size candidate description valid at every order, not an empirical family or a claim that every candidate survives. The coefficientwise comparison step can be implemented in O(n^3) integer coefficient operations after computing the candidates. We classify polynomial values rather than all attaining graph isomorphism types. For n>=10 the surviving templates are exactly the following, with 3<=c<=n-3 throughout:
+
+| Template | Survives iff |
+|---|---|
+| F_c | c>=ceil((n+6)/4) |
+| D_c | c>=ceil((n+7)/4) |
+| S_c^0 (shortest middle path) | c>=ceil((n+10)/4), or c=3 |
+| S_c^1 (longest middle path, distinct length) | c>=ceil((n+13)/4) and 3 does not divide n-c |
+
+The listed polynomials are distinct and pairwise incomparable. At n=6,7,8,9 the lists are respectively (F3,D3,S3), (F4,D4,S3,S4), (F5,D5,S3,S5), (F5,F6,D6,S3,S5^0,S6). In particular if n=4k+r>=10 (0<=r<=3), the number of maximal polynomials is respectively 11k-16, 11k-13, 11k-10, 11k-8 for r=0,1,2,3. We classify polynomial values rather than all attaining graph isomorphism types.
 
 ## 1. Suffix rule and general reduction
 
@@ -83,6 +92,100 @@ Use R>=xX and K U_k>=1+x^(k+1)Q. The remaining 1+KD-V is nonnegative and nonzero
 
 ## 5. Exact computation and scope
 
-For each candidate compute F by the suffix-mask formula: for every subset of marked roots, multiply its parent factors A or B and the finite gap-count polynomial. The latter is defined by the exact linear-interval rule, with no simulation or asymptotic assumption. Alternatively F_c=(1+sum_{m=1}^{c-2}(c-m)x^m)(product of three U_(l-1)+sum_i x^l_i product_(j!=i)U_(l_j-1)); D_c and S_c use the reverse formulas above. These give O(n^2) coefficient operations per candidate by direct convolution, and O(n^3) pairwise comparison across O(n) candidates. As the candidates are realizable and upward-cofinal, the maximal elements among them are exactly the global maximal polynomial values. This proves the theorem.
+For each candidate compute F by the suffix-mask formula: for every subset of marked roots, multiply its parent factors A or B and the finite gap-count polynomial. The latter is defined by the exact linear-interval rule, with no simulation or asymptotic assumption. Alternatively F_c=(1+sum_{m=1}^{c-2}(c-m)x^m)(product of three U_(l-1)+sum_i x^l_i product_(j!=i)U_(l_j-1)); D_c and S_c use the reverse formulas above. These give O(n^2) coefficient operations per candidate by direct convolution, and O(n^3) pairwise comparison across O(n) candidates. As the candidates are realizable and upward-cofinal, the maximal elements among them are exactly the global maximal polynomial values. This proves the candidate reduction; Section 6 determines exactly which candidates survive.
 
 The dependency-free polynomial code in [replay](../sims/pareto_max_three_leaf_agent24.py) and NetworkX direct-forcing diagnostics checked 7,722 path-placement comparisons through n=15 (also exact reversed formula identities), all 14 three-leaf unicyclic atlas graphs, and 243 seeded random three-leaf graphs at n<=11 by direct subset/forcing enumeration. All passed locally. The first 20 exact frontier counts for n=6..25 are 3,4,4,6,12,14,17,20,23,25,28,31,34,36,39,42,45,47,50,53. These are diagnostics, not the proof. The all-p shallow reduction is rigorous but does not yet classify all p>=4 maximal polynomial values into a linear-size list; for four or more distinct roots, the all-full-mask compensation argument needs a new multiroot inequality. Further work should test whether satellites are always unnecessary and whether occupied roots can always be made consecutive. Neither is asserted here.
+
+## 6. Closed-form cutoffs and exact frontier size
+
+All notation from Sections 2–4 is retained. Reverse all three types at degree n-2 for comparisons across types; this adds a factor x^2 to the natural F reversal and x to the natural D reversal. At fixed n write s=n-c=3q+r, r=0,1,2, with balanced lengths a<=b<=d. For D use a as the singleton. For S^0 use a shortest middle length, and for S^1 a longest middle length (when distinct). Increasing c by one decreases the total arm length by one.
+
+### Within F
+
+In the natural reversal at n-4 let A=U_(a-1), B=U_(b-1), Z=xAB+A+B. When d is decreased by one, set E=U_(d-2), Wnew=EZ+AB, Wold-Wnew=x^(d-1)Z. Thus
+
+Frev(c+1)-Frev(c) = x^(c-2)(c-1+x)Wnew - x^(d-1)H_c Z.
+
+If d>=c-1, the coefficientwise inequality (c-1+x)E >= x^(d-c+1)H_c follows from the supports, the bound c-1 on the nonfinal coefficients of H_c, and its final coefficient 1. This gives strict dominance (the coefficient for one white vertex increases). If d<=c-2, there is a strict loss at reversed degree d-1<c-2. At that degree H_c does not change on any further cycle increase, while balanced arms shrink coordinatewise and the arm factor is monotone. No larger cycle can dominate. A smaller cycle cannot dominate either: its one-white coefficient is c+2, strictly increasing with c. Hence the within-type cutoff is d<=c-2, i.e. s<=3c-6.
+
+### Within D
+
+Use the natural reversal from Section 3, (J_c U_t+K)W-U_(a-1)-U_(b-1), where t is the shortest singleton, a,b are the fork lengths in this formula only, and W=(U_a U_b-1)/x. The balanced successor for s divisible by three shrinks the singleton t=q; otherwise shrink the longest fork b=d. In the latter case the change is
+
+x^(c-2)[(c-2+x)U_t+1]Wnew - x^(b-1)[(J_c U_t+K)U_a-1].
+
+For b>=c-1 set k=b-c+1. Since Wnew=U_a U_(b-2)+U_(a-1), the inequalities (c-2+x)U_(b-2)>=x^k J_c and U_(b-2)>=x^k K give dominance, strict in the one-white coefficient. If b<=c-2 the loss at degree b-1 is strict and lies below c-2. For the singleton shrink the change is
+
+W {x^(c-2)[(c-2+x)U_(t-1)+1]-x^t J_c}.
+
+This is nonnegative for t>=c-2 by comparing the coefficients and supports of (c-2+x)U_(t-1) and x^(t-c+2)J_c; otherwise the loss at degree t is strict. The fixed-cycle D expression is nondecreasing in every arm length, by the same formulas without cycle growth. Consequently a strict loss below c-2 cannot be recovered by any further cycle growth, since the cycle-dependent factors are unchanged through that degree. The one-white coefficient c+1 excludes smaller cycles. These two cases give precisely s<=3c-7.
+
+### Within S
+
+For c>=4 write the Section 4 formula with A=U_a, B=U_b, D=U_d in outer-middle-outer order. Exchanging a shorter middle length q with an outer length q+1, the other outer factor being D, changes S^0 to S^1 by
+
+x^(q+1)[Q(D-1)-V].
+
+This has a negative coefficient at q+1 and a positive coefficient at q+3 for c>=5 (since Q and D-1 both contain x). Thus different middle choices at surviving cycle lengths are incomparable. Shrinking an outer length a changes the polynomial by a loss x^a L_outer, where L_outer=RBD+KB+Q+XD has constant 2. Shrinking a middle length b loses x^b L_mid, where L_mid=RAD+K(A+D)-V has constant zero and a positive linear coefficient. Both L factors are coefficientwise nonnegative.
+
+At the new lengths the cycle increase gives x^(c-2)C, with
+
+C=(c-3+x)ABD+B(A+D)+AD-1-(A-1)(D-1)/x.
+
+The identity AD-(A-1)(D-1)/x=U_(a+d) will be useful. For an outer shrink of old length a>=c-2 (and a>=2), write k=a-c+2, so the new factor is A=U_(a-1). The coefficientwise bounds (c-3+x)A>=x^k R and A>=x^k K handle the first two summands of the loss x^k L_outer. The residual U_(a+d-1)-1=x^(a-1)D+U_(a-2)-1 covers x^k XD and x^k Q, except a possible constant 1 at k=0, supplied by the unused BD. Thus this shrink dominates.
+
+For a middle shrink of old length b>=c-3 with b>=2, let k=b-c+3; now B=U_(b-1), and the unchanged balanced outer lengths a,d satisfy a,d>=b-1. We need C>=x^k L_mid/x. In fact
+
+L_mid/x=(R/x)AD+Q(A+D)+U_(a-1)+U_(d-1)-1.
+
+Here (c-3+x)B>=x^k R/x, with a surplus of at least 1 in the constant term (if k=0 then c>=5; if k>=1 the shifted right side has zero constant). Also B>=x^k Q. The surplus AD covers x^k(U_(a-1)+U_(d-1)-1): k<=min(a,d), all interior coefficients of AD are at least 2, and the endpoints require at most 1. The unused U_(a+d)-1 is nonnegative. Both dominance moves are strict by the increase in the one-white coefficient.
+
+Now S^0 with q>=c-3 is eliminated: when r=0 shrink the middle, otherwise shrink a longer outer path. S^1 with q>=c-4 is eliminated by shrinking its middle q+1 to obtain S^0 at the next cycle. These moves are used only when s>3. Conversely for S^0 with q<=c-4 the losses to any balanced successor at c+1 are at degrees below c-2: for r=0 the loss to S^0 is at q+1, and to S^1 at q; for r=1 the outer shrink loses at q+1; for r=2 the outer shrink loses at q+1 and the additional exchange to S^1 also loses there. For S^1 with q<=c-5, when r=1 the middle shrink loses at q+2, and when r=2 the middle shrink to S^0 loses at q+2 or the outer shrink to S^1 loses at q+1. For any further cycle increase the shorter balanced lengths, at their chosen middle position, can be augmented coordinatewise to a balanced triple of total s-1 (with that position either shortest or longest, or equal). Fixed-cycle monotonicity and the fact that cycle changes affect no degree below c-2 prove non-dominance by all larger cycles. Smaller cycles have smaller one-white coefficient c. The exceptional c=3 singleton template has coefficient 7 in common reversed degree 1, whereas every S with c>=4 has 6 there, every D has 2 and F has 0. Hence S3 always survives, and cannot dominate any template of larger one-white coefficient. This gives S^0 cutoff s<=3c-10 and S^1 cutoff s<=3c-13, except the triangle and the final s=3 which is covered by the stated rules for n>=10. Small orders are treated exactly below.
+
+### Cross-type comparisons
+
+F cannot dominate D or S, and D cannot dominate S, by the common-reversal degrees 0 and 1. In the other direction the one-white coefficients require c'>=c+1 for D_c' versus F_c, c'>=c+2 for S_c' versus F_c, and c'>=c+1 for S_c' versus D_c.
+
+For the surviving F use witness index j=c-1, so j>=d+1. For D use j=c-2>=q+1>=d. Work at common reversal n-2 and set J=(1-x)^(-2), K=(1-x)^(-1), H=J+K as formal series. Writing A,B,D for U_a,U_b,U_d with a shortest, the F witness coefficient agrees with
+
+H(ABD-A-B-D+2),
+
+because the multiplied factor starts at degree 2. The D witness agrees with
+
+J(ABD-A)+K(BD-1)-B-D+2,
+
+because the J and K multipliers have zero constant. A competitor D is bounded coefficientwise by replacing its finite J_c',K_c' with these series. A competitor S agrees at the witness with the infinite-cycle expression (cycle changes start at c'-2):
+
+J A'B'D'-K A'B'D'+K[B'(A'+D')+A'+D'-2]-V B',
+
+where B' is the middle. Drop the final negative term for an upper bound. By fixed-cycle arm monotonicity, lengths of a more distant competitor can be increased to the balanced total s-1 for FD and DS, or s-2 for FS; one of the two middle choices suffices for S. Thus it suffices to compare the displayed F or D coefficient with these upper bounds at those shorter totals.
+
+Here is a finite arithmetic certificate with an all-order argument. Denote the triple products by P and P', and let j0=d+1 for FD, FS, or q+1 for DS. For q>=5, the coefficient differences are increasing for j>=j0. Indeed for a single balanced shrink of a longest length d, P-P'=x^d U_u U_v with u,v>=q; for two shrinks P-P' contains this polynomial coefficientwise. At index l=j+1, the prefix coefficient [x^l]K(x^d U_u U_v) plus [x^l]P' for one shrink counts every pair in [0,u]x[0,v] with sum <=l, by separating sums <=l-d from sums >l-d. The same lower bound holds with P instead, including the two-shrink case. This count is at least binom(q+2,2).
+
+For FD the increment of the difference from index j to l is
+
+[x^l]K(P-P') + [x^l](P-B'D') - (s-a'),
+
+where a' is the shorter singleton. It is at least binom(q+2,2)-(q+2)-(2q+3)>0. For FS the increment is at least the face-prefix count plus [x^l]P minus s+1, since [x^l](P'-B'(A'+D'))>=0 for l>d (expand B'[(A'-1)(D'-1)-1]); hence at least binom(q+2,2)-3q-3>0. For DS the increment is at least the face-prefix count plus [x^l]P' minus (q+1)-2(q+2), dropping the nonnegative fork-pair contribution. This is at least binom(q+2,2)-3q-5>0. These bounds use [x^l]U_i U_j<=q+2, lengths <=q+1, and l greater than all individual lengths.
+
+It remains to certify positivity at j0. Use the exact identity
+
+[x^j](1-x)^(-h) product_i U_(l_i)
+= sum_(T subset of {1,...,k}) (-1)^|T| binom(j-sum_(i in T)(l_i+1)+k+h-1,k+h-1),
+
+where k is the number of factors and the binomial is zero if j-sum_(i in T)(l_i+1)<0. For fixed r and middle choice, q>=5 and j0=q+1 or q+2, every term involving two upper cutoffs vanishes; the other cutoff terms are constant in q, and the uncut quartic triple J terms cancel. Thus each difference at j0 is a polynomial of degree at most 3 in q. Its Newton forward-difference coefficients at q=5 are as follows (a tuple means coefficients in the basis binom(q-5,i), i=0,1,2,3):
+
+| r | FD | FS middle shortest | FS middle longest | DS middle shortest | DS middle longest |
+|---|---|---|---|---|---|
+| 0 | (2,11,6,1) | (26,29,13,2) | (25,29,13,2) | (22,18,7,1) | (21,18,7,1) |
+| 1 | (17,17,7,1) | (61,42,15,2) | (59,42,15,2) | (18,18,7,1) | (18,18,7,1) |
+| 2 | (15,17,7,1) | (55,42,15,2) | (55,42,15,2) | (17,18,7,1) | (17,18,7,1) |
+
+All are positive for q>=5, including the base coefficient. For q<=4 the same binomial formula gives a bounded finite certificate: check j0<=j<=s+1 (only shorter totals >=3 are relevant); after s+1 the differences are affine in j with positive slope, checked by the next coefficient. The only pairs (n,c) with a nonpositive upper-bound witness are:
+* FD: (8,4),(9,4),(10,4),(12,5),(13,5),(14,5),(16,6),(17,6),(18,6).
+* FS: (9,4),(10,4),(13,5),(14,5).
+* DS: (8,4),(9,4),(9,5),(11,5),(12,5),(13,5),(16,6),(17,6).
+
+All are at n<=18. For these bounded orders and the small-order edge cases, directly comparing all finite template vectors using the formulas in Sections 2–4 gives precisely the lists in the statement. The finite comparisons, Newton table, and affine slopes are reproducible in [exact certificate](../sims/pareto_max_three_leaf_cutoffs_agent24.py) (standard library only). In addition it checks the exact frontier sets and counts for every n from 6 to 100. Only the finite n<=18 check and finite base arithmetic are used for the proof, not the larger diagnostic range.
+
+Counting the cutoffs, including the one exceptional triangle and excluding the duplicate equal-length S choice, gives the stated four residue-class formulas. Within-type and cross-type comparisons prove all listed values distinct and incomparable. This strengthens the finite candidate reduction to a closed-form frontier.
