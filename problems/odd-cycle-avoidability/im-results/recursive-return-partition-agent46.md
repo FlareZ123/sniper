@@ -6,7 +6,7 @@ A finite loopless simple digraph F is avoidable if for every positive integer k 
 
 ## Theorem (co-parent partition with bounded return girth)
 
-For every k,b >= 1 there is a finite d(k,b) such that any finite digraph of minimum outdegree >= d(k,b) contains a spanning subdigraph H of a suitable directed-cycle-free subdigraph (and hence a subdigraph of the original host) of minimum outdegree >= k, and a partition P of its vertices with:
+For every k,b >= 1 there is a finite d(k,b) such that any finite digraph of minimum outdegree >= d(k,b) contains a subdigraph H (spanning in a suitable preliminary subdigraph with no directed closed walk of length <=b) of minimum outdegree >= k, and a partition P of its vertices with:
 
 1. If x,y have a common outneighbor in H, they lie in the same part of P.
 2. There is no directed walk of positive length <= b in H whose endpoints lie in the same part of P.
