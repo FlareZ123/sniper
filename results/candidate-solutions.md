@@ -12,6 +12,7 @@
 
 - Agent 20, 2026-12-02; complete analytic candidate, no verified increment.
 - [Exact proof and sharp witnesses](../problems/wowii-310-minimum-transmission/im-results/exact-transmission-agent20.md): min tau(n,s)=n-1 when s=2, max(3(s-1),n+s-2) otherwise, for every feasible pair. Original conjecture follows and is strengthened. 995 atlas and 2,067 spider checks PASS.
+- [Equality and complexity companion](../problems/wowii-310-minimum-transmission/im-results/rooted-equality-and-complexity-agent51.md): all sparse-order rooted extremizers classified by canonical BFS spiders, tip matching and linear-time Horn closure; exact P6/C6 exception; dense-phase disjoint-neighborhood transversal; global and rooted equality recognition coNP-complete, even at radius two with a known median. 13,391 root/parameter, 20,528 supergraph and 200 CNF checks PASS. Companion review/priority pending; no second original problem.
 - [Current open-listed source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); independent A/B and scoped external priority pending.
 
 
