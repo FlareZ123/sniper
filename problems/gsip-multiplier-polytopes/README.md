@@ -1,0 +1,7 @@
+# GSIP multiplier polytopes and genericity
+
+Source: [MO 518364](https://mathoverflow.net/questions/518364/is-the-lagrange-polytope-in-the-nonsmooth-symmetric-reduction-ansatz-gsip-alwa), David Feldman (2026-12-02), and Jongen–Shikhman SIAM J. Optim. 21 (2011), DOI [10.1137/100786757](https://doi.org/10.1137/100786757). See [source notes](resources/source.md).
+
+**Status:** complete mathematical negative candidate to the hypothesis question (Q1); literature questions Q2/Q3 unresolved. No verified count increment. [Proof and corrected rank count](im-results/arbitrary-polytopes-agent12.md): explicit n=3,m=1 square violates Lemma 3.6's reported bound; NSRA Case II holds, but ND2 fails at a KKT point. Every bounded nonsimplex polytope occurs at such a point in a strong C²-open family satisfying local boundedness of Y and global Sym-MFCQ. This refutes the all-KKT-nondegeneracy density assertion, not only the lemma. Affine local attachment dimension is dim Delta for every realized P. A separate residual smooth-data transversality theorem gives injective aggregate kernel map, positive unique aggregate multipliers, corrected dimension count and tangential nondegeneracy; full nonlinear Morse theorem and C² openness not claimed.
+
+**Next:** independent mathematical reviews, direct journal full text, prior correction and dimensional-index literature check. The dissertation parallel proof was retrieved; web page screenshots failed. See broadcast and candidate catalog.
