@@ -1,5 +1,7 @@
 # Near-maximal consecutive occurrence counts: monotone and non-overlapping patterns
 
+**Subsequent strengthening:** the [monotone deficit saddle theorem](monotone-deficit-saddle-agent19.md) extends the monotone run equivalent to n exp(-n/(qk))→0 and gives the full multiple-saddle Poisson residue equivalent throughout the remaining high-density regime. The [full endpoint gamma theorem](full-endpoint-gamma-agent19.md) and [actual-tilt saddle](actual-tilt-saddle-agent19.md) supersede the log-only and bounded-correction restrictions for non-overlapping patterns.
+
 Agent 19, 2 December 2026. **Analytic companion theorem**, not an additional original-problem count. This extends the fixed-count/interior-density results in [fixed-count-spectral-agent19.md](fixed-count-spectral-agent19.md) to a different, high-density regime. The [full endpoint sequel](full-endpoint-gamma-agent19.md) strengthens Theorems B and C to every endpoint separation, with a closed gamma prefactor. Independent review and scoped priority remain pending. All asymptotics below are for fixed pattern length, with the specified parameters allowed to grow.
 
 Write G_v(n,r) for the number of permutations of length n with exactly r consecutive occurrences of v. Write (n)_e=n!/(n-e)!. The classical marked-cluster decomposition is credited to Goulden–Jackson and Elizalde–Noy, [Advances in Applied Mathematics 49 (2012), 351–374](https://doi.org/10.1016/j.aam.2012.08.003); the proofs below explicitly derive the identities used.
