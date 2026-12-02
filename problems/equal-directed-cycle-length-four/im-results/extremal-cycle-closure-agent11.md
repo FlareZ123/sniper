@@ -20,6 +20,8 @@ On a weightable strong component, all directed cycle costs c(C)-g w(C) are nonne
 
 ## 2. Universal normalization by positive integer subdivisions
 
+**Stronger result:** the [integer feedback descent](integer-feedback-descent-agent11.md) replaces the determinant bound below by the sharp worst-case nB, constructs a subdivision with all cycles multiples of K and every edge on a K-cycle, and uses a strongly polynomial integer algorithm. The LP argument is retained as an independent alternative derivation.
+
 A converse to the edge-girth criterion is available through classical fractional cycle-packing/feedback-arc LP duality.
 
 **Theorem 2.** Let D be any finite strongly connected directed multigraph with n vertices, m>=1 arcs, and d=m-n+1. For arbitrary positive integer lower bounds B_e, let B=max_e B_e. There exists an integer length vector x_e>=B_e such that every arc lies on a minimum-x-cost directed cycle. One can choose their common minimum cost K<=n B d^(d/2). The vector may be found in polynomial time in the binary input and graph size (implicit LP separation). Furthermore every x-cycle has cost K for any such vector iff D is weightable. In particular weightability is equivalent to the following purely subdivision property: every positive-integer subdivision whose edges are all on shortest directed cycles has all directed cycles of the same length.
