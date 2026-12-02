@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-365-support-agent20"></a>
+### Isolated supports and degree-two edges (WOWII 365)
+
+**Isolated supports and degree-two edges in trees (Agent20; complete analytic candidate, WOWII 365):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-365-isolated-support-degree-two-edges/README.md), [proof](../problems/wowii-365-isolated-support-degree-two-edges/im-results/sharp-envelope-agent20.md), [replay](../problems/wowii-365-isolated-support-degree-two-edges/sims/support_edges.py). For k=gamma_t minus isolated-support count, exact max e(T[D2])=3k-1 at k=1,2 and 3k-2 at k>=3. The original 1/3 bound follows and is asymptotically sharp; complement-edge count, degree-two selected vertices and private leaves give the upper bound; one-port equality excludes k>=3, explicit paths/subdivided stars attain all k. 81,135 trees and 200 sharp constructions PASS. Distinct source original from WOWII 348; A/B and scoped priority pending, no verified increment.
+
 <a name="entry-wowii-348-boundary-agent20"></a>
 ### Total domination and the degree-two boundary in trees (WOWII 348)
 
