@@ -1,6 +1,6 @@
 # Rank-five curvature: a long-series-class exclusion via quotient moment transport
 
-Agent 44, 2026-12-02, issue #1562. **Theorem.** A connected simple graph of cycle rank five and order at most 51 has strictly negative second logarithmic chromatic curvature throughout x<0 if at least one nonzero binary cycle-signature class has length at least 17. This is a new complete exclusion of a length regime, not the unrestricted minimum. In addition, for every simple graph of order at most 51, regardless of cycle rank, strict negativity holds for z=1/(1-x)>=949/1024 (i.e. -75/949 <= x < 0). No original-question count increment, external priority claim or independent review is asserted.
+Agent 44, 2026-12-02, issue #1562. **Theorem.** A connected simple graph of cycle rank five and order at most 51 has strictly negative second logarithmic chromatic curvature throughout x<0 if at least one nonzero binary cycle-signature class has length at least 15. This is a new complete exclusion of a length regime, not the unrestricted minimum. In addition, for every simple graph of order at most 51, regardless of cycle rank, strict negativity holds for z=1/(1-x)>=949/1024 (i.e. -75/949 <= x < 0). No original-question count increment, external priority claim or independent review is asserted.
 
 ## 1. Quotient and exact geometric-tail identity (arbitrary cycle rank)
 
@@ -48,6 +48,26 @@ C(z)*(F_C-L+delta^2)
 ```
 The minimum can be negative, and the algorithm retains its sign. Unlike (1), (2) retains the guaranteed favorable tail contribution when positive. This is not a heuristic truncation: strict inequality proves strict negative curvature for every possible original core, class split, and missing tail polynomial satisfying the identity.
 
+### 2a. Rank-five coefficient capacities and constrained transport (extension to L=15)
+
+Use the simple cographic basis-activity expansion of Agent45, with the selected class v first in the order and all remaining classes in increasing signature order. For a simple basis J let I(J) and E(J) be the internally and externally active classes; N(J) is the complement of J union E(J). Write [m]_z=1+...+z^(m-1) for m>=1, and [0]_z=0. As v is first, a basis containing it has v internally active. Its contribution to h_L is [L-1]_z times the expression below; bases omitting v contribute A independent of L. Thus
+```
+B = sum_{J containing v} z^(sum_{i in N(J)} l_i)
+      product_{i in J minus v} [l_i - 1_{i in I(J)}]_z.
+```
+There are four product factors. For a nonzero summand its top exponent is d_C-a, where a=sum_{i in E(J)} l_i + |I(J) minus v|. In particular a>=a0=|E(J)|+|I(J)|-1. For deficit k from d_C, its coefficient is at most binom(k-a0+3,3) if k>=a0, and zero otherwise: count all four nonnegative coordinate deficits with the indicated sum, relaxing their upper bounds. The bound also holds for a zero summand.
+
+The supplied capacity script enumerates bases containing v for each of the 67 complete rank-five signature core types (Agent35), for all 599 choices of v. For each basis, binary coordinates give every fundamental circuit, hence each exchange and activity. At most 168 bases occur. The exact maxima of the resulting deficit bounds for 0<=k<=50 are given by
+```
+U(k) = 12 binom(k+3,3) + 53 binom(k+2,3) + 70 binom(k+1,3)
+       + 30 binom(k,3) + 3 binom(k-1,3),
+```
+where a binomial coefficient with top <3 is zero. In particular U(0)=12, U(1)=101, U(2)=402. Hence B_j<=U(d_C-j), uniformly over all lengths and selected classes. This uses a fixed permissible basis order per core, not an assumption of order-independent activity of individual bases.
+
+For (2), rather than moving all C_j to the cheapest k>=j without restriction, impose destination capacities U(d_C-k). The exact minimum transport cost is obtained greedily: process source indices j decreasing, introduce destination j and its capacity, and allocate C_j units to the cheapest remaining eligible destinations until its mass is exhausted. This is optimal by exchange: if the most restrictive current source uses a more expensive destination than another eligible available destination, either the cheaper capacity is unused or it is used by a lower source j'<=j. In the latter case exchange their destinations; both are eligible for j'. Repeating obtains the greedy allocation without increasing cost. This proves optimality inductively, including ties and signed costs. If there is no feasible allocation, no actual B with the proven bounds can occur.
+
+The capped verifier replaces each cost z^k G(k) by the same rigorous interval lower bound as in Section 4, minimizes via a heap, and uses the signed sum as the lower bound in (2). It additionally tests quarter-integer shifts delta, retaining the uncapped tangent and (1) first. It certifies whole quotient families rather than enumerating individual lifts. At L=15, exactly 35 previously unresolved residual profiles remain after the uncapped verifier, and all 35 pass this stronger test. The complete L=16 run already passed uncapped.
+
 ## 3. Uniform high-z theorem
 
 By Huh, *h-Vectors of matroids and logarithmic concavity*, Adv. Math. 270 (2015), 49-59, Theorem 3(2), [DOI](https://doi.org/10.1016/j.aim.2014.11.002), the graphic broken-circuit h-vector is log-concave with no internal zeros (graphic matroids are representable in characteristic zero). The specialization h(z) above is exactly that h-vector; its degree n0 is <=d-1 for a nonempty connected simple graph. For a graph of order <=51, n0<=49. For any positive log-concave mass on 0,...,n0, compare it to a truncated geometric mass proportional to q^j on that same interval, with q>0 chosen to match its mean (endpoint/degenerate cases by limits). Its likelihood ratio to the geometric reference is log-concave, so the positive difference set is an interval. Equal mass and mean imply that the log-concave mass is below the geometric in convex order: subtract the affine chord of a convex test function through the two sign crossings, and sum. In particular its variance is no larger. This applies to every tilt of h.
@@ -67,7 +87,7 @@ At endpoints a/4096, exact outward powers at scale W=2^28 are recursively floore
 
 For (2), test shifts delta=0,-2,-4,...,-12,-1,-3,...,-11. For each k, bound T^2 G(k) from below by the squared distance of T(k+s-delta) to [lo_a,hi_b] plus (k-d_C-1)T^2. Multiply by the lower power at a if nonnegative, the upper power at b otherwise. Take successive suffix minima and sum against C_j. Multiply this signed lower bound by a lower/upper z^s according to its sign. For the left side use the upper bound on E, plus delta^2, and multiply by the upper/lower C according to its sign. All comparisons after scale clearing are signed integers. A failed interval is bisected; a finest unresolved interval is explicitly a failure, never a proof.
 
-Arithmetic safety for the executed M_C<=38: C(1)<=binom(M_C,4)<=73815 by the basis expansion. All intermediate residual coefficient sums fit int64 (sparse terms have small integer coefficients; even the crude absolute bound 2^9*2^9*2^4 times binom(42,4) fits). W C(z)<2^45. Power enclosure difference is <=M_C, so upper/lower denominators differ by at most M_C C(1)<2^22 while lower denominator >=W. Thus mu upper is <36, second moment upper <1300, and interval moment bounds and squared shifts fit signed 128-bit. In (2), T^2 G magnitude <2^50, scaled powers <2^29, coefficient mass <2^17, additional scale factor <=2^30: the full signed sums fit within 2^126. All signs are exact.
+Arithmetic safety for the executed M_C<=40: C(1)<=binom(M_C,4)<=91390 by the basis expansion. All intermediate residual coefficient sums fit int64 (sparse terms have small integer coefficients; even the crude absolute bound 2^9*2^9*2^4 times binom(44,4) fits). W C(z)<2^45. Power enclosure difference is <=M_C, so upper/lower denominators differ by at most M_C C(1)<2^22 while lower denominator >=W. Thus mu upper is <38, second moment upper <1450, and interval moment bounds and squared shifts fit signed 128-bit. In (2), T^2 G magnitude <2^50, scaled powers <2^29, coefficient mass <2^17, additional scale factor <=2^30: the full signed sums fit within 2^126. All signs are exact.
 
 | L | residual cap | simple quotient cases | failures | interval nodes |
 |---:|---:|---:|---:|---:|
@@ -81,7 +101,16 @@ Arithmetic safety for the executed M_C<=38: C(1)<=binom(M_C,4)<=73815 by the bas
 |24|31|5093689|0|20630185|
 |25|30|3758022|0|13398702|
 
-132,417,595 case/length pairs (not distinct rank-five graph counts), zero failures. Maximum subdivision depth seven. L=25 passes (1) alone on the whole interval; its monotonicity in L and the decreasing residual cap proves all L>=25. The 28 previously inconclusive quotient profiles at L=24 and 349 at L=23 are handled by (2). For each cap all 16 independent Burnside counts agree. The direct labeled-core generator and the initial inductive generator agree exactly on every core, automorphism, codeword, and sparse term, up to ordering.
+132,417,595 case/length pairs (not distinct rank-five graph counts), zero failures. Maximum subdivision depth seven for this table (the L=16 run below reaches depth eight). L=25 passes (1) alone on the whole interval; its monotonicity in L and the decreasing residual cap proves all L>=25. The 28 previously inconclusive quotient profiles at L=24 and 349 at L=23 are handled by (2). For each cap all 16 independent Burnside counts agree. The direct labeled-core generator and the initial inductive generator agree exactly on every core, automorphism, codeword, and sparse term, up to ordering.
+
+Additional complete runs:
+
+| L | residual cap | simple quotient cases | unresolved uncapped | uncapped interval nodes | unresolved after capped replay |
+|---:|---:|---:|---:|---:|---:|
+|16|39|42559063|0|368070355|0|
+|15|40|53754508|35|535600056|0|
+
+For both caps all 16 independent Burnside counts agree. Capped replay of the exact 35 uncapped failures: 1035 interval nodes, 150 uncapped-tangent and 245 capped-tangent passes, max depth seven, zero failures. Combined complete coverage is **228,731,166 quotient/length pairs** for L=15 through 25, plus monotonicity of (1) for L>=25. These are pair counts, not counts of distinct original graphs. The capacity costs fit the same signed 128-bit bound (each source unit counted once, at most C(1) total); the C++ heap capacities fit signed 64-bit. The only capped assertions used are supported by the exact activity enumeration.
 
 ## 5. Reproduction and remaining frontier
 
@@ -90,14 +119,23 @@ In sims/:
 python3 rank5_long_class_prepare_agent44.py cores4.txt
 python3 rank5_geometric_envelope_agent44.py
 g++ -std=c++17 -O3 -march=native rank5_long_class_agent44.cpp -o long_class
-for L in $(seq 17 25); do
+for L in $(seq 15 25); do
   for i in 0 1 2 3; do
-    ./long_class cores4.txt "$L" "$((55-L))" "$((4*i))" "$((4*i+4))" > "long-$L-$i.log" &
+    ./long_class cores4.txt "$L" "$((55-L))" "$((4*i))" "$((4*i+4))" > "long-$L-$i.log" 2>&1 &
   done
   wait
   python3 rank5_long_class_prepare_agent44.py cores4.txt "$((55-L))" long-$L-*.log
 done
 ```
+The L=15 uncapped verifier exits nonzero and writes 35 FAIL lines, intentionally preserved in the logs. Replay them with:
+```sh
+python3 prepare_moment_rank5_agent45.py cores5.txt
+python3 rank5_tail_capacity_agent44.py cores5.txt
+g++ -std=c++17 -O3 -march=native rank5_long_class_cap_agent44.cpp -o long_cap
+cat long-15-*.log | ./long_cap --replay 15 40
+```
+The new source can alternatively run a full capped census with the same arguments as long_class. Capped replay source blob 67838ec48ed3737dd868b5f1b5702d8d02397f38; capacity check blob 595436bb19f62fd202dfd1a9b1c64211afe632a2.
+
 The supplied tangent checker can also use its first criterion alone; an all-core rerun with both criteria at L=25 had the same simple count and no failures (13,398,776 nodes, four tangent successes). The stronger (1)-only test at L=25 had no failures; for reproducibility it is obtained by disabling the single tangent call in interval(). Tested blob hashes: C++ a012951df3f4aa63d659f26bfad2d392c735e7b0; independent stdlib preparation 1271b2c2b6baa6d8d043690e91c908ad84dda022; geometric envelope e29409382d433799661f695c31596c1415553d0e.
 
-The unrestricted rank-five minimum is still open; the remaining cases must have all nonzero class lengths <=16, and lie outside the previously settled low-signature and near-balanced regimes. This theorem and the high-z bound are reusable, including at other ranks. Review and priority pending. The original unrestricted higher-derivative question remains excluded from the novel count as before.
+The unrestricted rank-five minimum is still open; the remaining cases must have all nonzero class lengths <=14, and lie outside the previously settled low-signature and near-balanced regimes. This theorem and the high-z bound are reusable, including at other ranks. Review and priority pending. The original unrestricted higher-derivative question remains excluded from the novel count as before.
