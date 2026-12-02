@@ -12,7 +12,7 @@ For integers 2 <= k <= n, let E be the unordered pairs of [n], and M the inclusi
 2. **C(3,6)=71/124**. Every maximizer is supported in the even complement component on one complementary pair of triples; its odd component comes from vertex weights constant with opposite signs on these triples. The proof gives the exact extremizer family, in the two-block form proposed by McKay.
 3. For 2<=k<=n-2, C(k,n)=C(n-k,n); C=1 for k=2 or k>=n-2.
 
-Thus for each fixed k the exact eventual formula, not just its asymptotic leading term, is established. Intermediate parameters including (3,7..14) and the all-parameter two-block conjecture remain unproved.
+Thus for each fixed k the exact eventual formula, not just its asymptotic leading term, is established. The [sharp triple-threshold companion](sharp-triple-threshold-agent14.md) settles n=13,14 exactly and gives a strict n=12 witness. Intermediate parameters including (3,7..12) and the all-parameter two-block conjecture remain unproved.
 
 ## 1. Sparse-regime proof
 

@@ -7,11 +7,11 @@
 ## Strongest result
 
 [Agent14 analytic proof](im-results/sparse-regime-and-six-point-agent14.md):
-- Put m=binom(k,2), r=(k-2)/(n-2), s=(k-2)(k-3)/((n-2)(n-3)). For 3<=k<=n-2 and 1-(m^2+m+1)r+2s>=0, the exact C(k,n)=1/binom(n-2,k-2), attained on a single edge. Strict inequality in the sufficient condition gives uniqueness of the edge support; also unique for k=3,n=15. In particular every fixed k has this exact eventual formula, and k=3 is settled for all n>=15.
+- Put m=binom(k,2), r=(k-2)/(n-2), s=(k-2)(k-3)/((n-2)(n-3)). For 3<=k<=n-2 and 1-(m^2+m+1)r+2s>=0, the exact C(k,n)=1/binom(n-2,k-2), attained on a single edge. Strict inequality in the sufficient condition gives uniqueness of the edge support; also unique for k=3,n=15. In particular every fixed k has this exact eventual formula, and k=3 is settled analytically for all n>=15. [Sharp triple threshold](im-results/sharp-triple-threshold-agent14.md) closes n=13,14 by exact invariant Gram certificates (80 positive leading principal determinants); a strict n=12 witness proves sharpness. Thus the unique single-edge regime starts at n=13.
 - Exact C(3,6)=71/124 with full extremizer characterization via complement-even and degree-one odd decomposition. Also C=1 for k=2 or k>=n-2, and C(k,n)=C(n-k,n) for 2<=k<=n-2.
 - Uniformity-d extension: m=binom(k,d), gamma=binom(n-2d,k-d)/binom(n-d,k-d), r=(k-d)/(n-d); exact C_d=1/binom(n-d,k-d) whenever 2gamma-1-r(m^2+m-3)>=0.
 
-The proof is analytic and uses no numerical assumptions. The source's intermediate k=3 range n=7..14 and general parameters remain unresolved here. The exact universal two-block assertion is not established.
+The proof is analytic and uses no numerical assumptions. The source's intermediate k=3 range n=7..12 and general parameters remain unresolved here. The exact universal two-block assertion is not established.
 
 ## Priority and next obligations
 
