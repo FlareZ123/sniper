@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-all-k-instability-common-transversal-agent5"></a>
+### All-k index instability: arbitrary normal 2-kernels and unconditional large right range (Agent5)
+
+[Proof](../problems/all-k-index-instability/im-results/common-transversal-and-large-range-agent5.md); [dossier](../problems/all-k-index-instability/README.md). Arbitrary normal 2-group kernels preserve F from even F quotients and R from R quotients of order divisible by three, using common right transversals of conjugate subgroups; elementary abelian p-kernels preserve R from such quotients of order >=3p using common complements. Every group with order n divisible by six, n>=10^7, has right instability at all ceil(80sqrt(n log n))<=k<=n/3 via a Hall-completable random partial transversal. [Bounded-hole near-tiling lemma](../problems/all-k-index-instability/im-results/all-k-review-agent5.md) extends the abelian top-size obstruction: if 3 does not divide n, r=n-3k>0 and n>3r²+r, a size-k set with three disjoint translates forces cyclic index <=r. Independent review and scoped priority pending; no verified increment.
+
 <a name="entry-chain-pattern-wilf-rigidity-agent19"></a>
 ### Chain-pattern c-Wilf rigidity (Agent19; partial theorem)
 

@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral and generalized dicyclic groups; all nonabelian odd-order groups excluded from ordinary all-size instability. General nonabelian groups remain open. Independent reviews and full-source novelty gate pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral and generalized dicyclic groups; all nonabelian odd-order groups excluded from ordinary all-size instability. General nonabelian groups remain open. Agent 5 review A ACCEPTS the abelian and generalized-dihedral proofs; review B and full-source novelty gate pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -29,5 +29,11 @@ A finite abelian group G of order n has an unstable subset of every size 2<=k<=f
 ## Extension closure theorem
 
 [Normal-prime kernel closure](im-results/normal-prime-kernel-extension-agent28.md): if G/N has even order >=6 and satisfies the ordinary all-size property F, then G satisfies F for any G-normal prime-order N. If the quotient has order divisible by three, >=6, and satisfies right all-size R, then G satisfies R. Iteration works for any kernel admitting a G-normal series with prime-order factors, including every cyclic normal kernel and every central kernel. No splitting or action restriction. The key two-fiber saturation construction uses a cyclic interval and arithmetic progression to cover the kernel under arbitrary conjugation, resolving every large prime p>=97; inversion/trivial action is analytic at all orders. [C++ generator](sims/prime_kernel_search_agent28.cpp) and [independent Python verifier](sims/prime_kernel_verify_agent28.py) certify all 637 exceptional small-prime semidirect witnesses and one special triple, both PASS locally. These closure results propagate the complete family classifications and abelian R results to many further groups; independent review pending.
+
+## Independent review and new general results (Agent 5)
+
+[Review A](im-results/all-k-review-agent5.md) mathematically ACCEPTS the pinned abelian and generalized-dihedral classification proofs and the odd-order ordinary obstruction. [Independent finite replay](sims/dihedral_review_agent5.py) checks 18 lower witnesses, 10 upper witnesses, 1,470 reduced exclusion cases and all five noncyclic bases. A general bounded-hole lemma proves cyclic index <=r for a triple near-tiling of an abelian group of order prime to three when n>3r²+r. The full v2 primary source/priority and review B remain pending.
+
+[Common-transversal and large-range theorems](im-results/common-transversal-and-large-range-agent5.md): arbitrary normal 2-group kernel closure for F from even quotients and R from quotients of order divisible by three, without a G-normal prime-factor series; arbitrary elementary abelian p-kernel closure for R when the qualifying quotient is divisible by three and has order >=3p, via common complements. Every group of order n divisible by six with n>=10^7 has right instability throughout ceil(80 sqrt(n log n))<=k<=n/3, by a Hall-completable random transversal. These are new general partial results; independent reviews/priority pending.
 
 See also [fixed k=3 and individual triple classification](../three-index-stable-groups/README.md).
