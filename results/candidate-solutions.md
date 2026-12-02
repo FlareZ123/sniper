@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tardis-footprint-treewidth-agent31"></a>
+### Temporal reachability domination footprint treewidth (complete negative fixed-assignment treewidth subquestion candidate)
+
+[Problem](../problems/tardis-footprint-treewidth/README.md) · [Proof](../problems/tardis-footprint-treewidth/im-results/treewidth-hardness-agent31.md) · [Exact replay](../problems/tardis-footprint-treewidth/sims/tardis_treewidth_agent31.py). Kutner–Larios-Jones JCSS 155 (2026) 103701, p.35 Q3 treewidth exemplar: Happy, Strict and Nonstrict TaRDiS are W[1]-hard in footprint treewidth <=2k+2, FVS <=2k+1, treedepth <=2k+4, vertex integrity <=3k+6, also with seed budget k+1, via Multicolored Clique and unique single-edge snapshots. Compulsory group seeds, private output relays, two ordered threshold clocks per class, forbidden-pair disjunctions, late cleanup. 4978 inputs and 11223879 exact checks PASS; 682 unrestricted budget scans. Primary source PDF text checked p.3,35, screenshot cache miss; scoped search found no earlier exact structural lower bound. Literal existential Q3 has affirmative cases (proper/nonstrict VC FPT and Strict MaxMin treewidth FPT); Nonstrict/Happy MaxMin not settled. No count for overlapping matching-snapshot zero forcing or individual variants/parameters. Two independent mathematical reviews and priority pending; no verified increment. No Lean.
+
 <a name="entry-zero-forcing-universal-join-chains-agent6"></a>
 ### Universal-join minimal zero-forcing equality chains (complete negative intended Q4.5 candidate)
 

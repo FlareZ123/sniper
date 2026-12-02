@@ -21,3 +21,7 @@
 ## Sharp temporal-star boundary (companion)
 
 [Proof](im-results/star-boundary-agent32.md): let a be maximum activations per edge, d maximum snapshot degree. Weighted polynomial for a=1, d=1 or both <=2, and for arbitrary integer-interval activations. Unweighted NP-complete at (a,d)=(2,3) and (3,2), by exact reductions from subcubic Vertex Cover; this classifies all fixed positive bounds on stars. [Reproduction](sims/star_boundary_agent32.py): 180 exhaustive + 1000 weighted intervals + 398 and 16 reduction checks. Independent review and full primary-paper comparison pending.
+
+## Matching-snapshot footprint-width lower bound
+
+The new [TaRDiS theorem](../tardis-footprint-treewidth/im-results/treewidth-hardness-agent31.md) shows W[1]-hardness in footprint treewidth alone even for every snapshot a single edge, each edge active once, and even with solution budget, FVS, treedepth, vertex integrity. Thus the matching-snapshot XP algorithm cannot be strengthened to footprint-width FPT unless FPT=W[1]. Proper unweighted matching instances remain FPT in vertex cover by earliest-contact replacement. This is a distinct source target (Kutner–Larios-Jones Q3 fixed-assignment treewidth exemplar), with no separate count for zero-forcing specialization; reviews/priority pending.

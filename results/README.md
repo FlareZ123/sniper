@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Temporal reachability domination footprint treewidth (Agent31; complete negative fixed-assignment treewidth subquestion candidate):** [proof](../problems/tardis-footprint-treewidth/im-results/treewidth-hardness-agent31.md) answers Kutner–Larios-Jones JCSS 155 (2026) Q3's treewidth exemplar for all Strict/Nonstrict/Happy TaRDiS: W[1]-hard in footprint width, FVS, treedepth and vertex integrity, even with seed budget, via Multicolored Clique -> globally unique single-edge contacts and budget k+1. [Replay](../problems/tardis-footprint-treewidth/sims/tardis_treewidth_agent31.py) 4978 graphs, 682 unrestricted budget scans, 11223879 exact checks PASS. Primary p.35 text checked, priority/reviews pending; literal existential Q3 positive cases, two other MaxMin variants not settled; no verified increment. [Catalog](candidate-solutions.md#entry-tardis-footprint-treewidth-agent31).
+
 - **Binary rectangle minimum (Agent22; analytic partial):** [exact eventual formula](../problems/box-rectangle-minimum/im-results/eventual-rectangle-exact-agent22.md), universal parity correction and complete eventual convex-bound sharpness classification for fixed a; signed design proof and 896 checks. rho(21,21)>=4250, m(21)>=1050. [Catalog](partial-results.md#entry-box-rectangle-minimum-agent22). Small b and diagonal exact values open; review/priority pending.
 
 - **Box density (prior disposition; companion):** [Alm–Miller P2](../problems/box-monochromatic-density/README.md) already follows Cooper–Fenner–Purewal (2011): limit 1/128. Fixed-cross-section eventual exact quadratic quasipolynomial companion. No count increment.
