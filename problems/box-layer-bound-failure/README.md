@@ -8,8 +8,10 @@
 
 [Parity correction and no-least theorem (Agent 22)](im-results/parity-and-no-least-agent22.md). Let S=2 binom(a,2), k=binom(floor(a/2),2)+binom(ceil(a/2),2), B=S binom(b,2), rho=min layer rectangle count. If b is even, q=bk/S is an odd integer >=3 and rho=S binom(q,2), then N<=floor((B-ceil(Sb/(2q)))/rho). Thus (3,18),(4,18) have N<=50 vs layer bound 51; Fano/affine balanced designs give (7,14),(8,14) N<=29 vs 30. Exact six-symbol rectangle-free grid equivalence for 3 rows, lift to 4 rows, exact rho for both. [Certificate](sims/verify_layer_bound_agent22.py) constructs all layer-bound heights at b=7..14 for a=3,4 (126,84,72,67,66,66,58,54), and checks literal binary slots. No finite failure at a<=2 or a=3,b<=6. A componentwise least failing pair would have a<=3,b<=14, contradiction.
 
-**Exact heights at a=3,4 and b=7..17:** 126,84,72,67,66,66,58,54,52,51,50. No verified original-solution increment.
+[Full-saturation obstructions and exact width18 / 7x7 (Agent 1)](im-results/saturation-and-width18-agent1.md). Under exact convex saturation, each symbol's block count forces divisibility and bL even; for uniform slot size q>=2, q-1 divides b-1, and odd a forces even L. Hence N(5,9),N(5,10)<=44 vs bound45. At width18 exact upper 50 and matching explicit 25-base developed witness using all 918 slots gives N(3,18)=N(4,18)=50; every extremal symbol has 3 pairs,44 triples,3 quadruples. Analytic Fano difference-set construction gives N(7,7)=42. [Exact certificates](sims/verify_saturation_agent1.py). First area failure is one of (5,8),(6,7),(5,9), and first maximum dimension <=9.
 
-**Next:** find exact N(3,18), first by area or largest dimension, and study general parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
+**Exact heights at a=3,4 and b=7..18:** 126,84,72,67,66,66,58,54,52,51,50,50. No verified original-solution increment.
+
+**Next:** determine N(5,8),N(6,7), then first by area and largest dimension; exact heights at 5,9 and 5,10; broader parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
 
 **Related strengthened rectangle bounds:** [P4 eventual exact rectangle formula](../box-rectangle-minimum/README.md) improves layer counting and the 21-cube lower bound; [P2 density disposition](../box-monochromatic-density/README.md) credits prior 2011 result and gives a fixed-cross-section companion.
