@@ -1,6 +1,6 @@
 # Bi-causal correlation facets and directed cut covers
 
-**Status:** complete constructive answer candidate, independent reviews and source-priority assessment pending. No verified-count increment.
+**Status:** complete constructive answer candidate, Critic mathematical ACCEPT recorded; persistent-identity reviews and source-priority assessment pending. No verified-count increment.
 
 Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all facets of the bi-causal correlation polytope. Their exact digraph representation is the convex hull of all loopless digraphs on n>=2 parties that are not strongly connected. The source establishes minimally strong graph inequalities and one additional four-party twisted-cylinder facet, but no complete family. [Exact source and priority record](resources/source.md).
 
@@ -16,6 +16,8 @@ Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all f
 ## Sharp exponential-order coefficient bounds
 
 The [orientation-fiber denominator theorem](../pritchard-directed-fibonacci-denominators/im-results/orientation-fiber-denominators-agent17.md) proves every extreme directed lift of Pritchard's Fibonacci vertices has denominator F_t and minimum positive coordinate 1/F_t. A prescribed unit arc can be forced at an extreme lift. Splitting one vertex extends the construction to odd order, giving maximum primitive coefficient F_floor(n/2), minimum positive coefficient 1, and common denominator F_floor(n/2) for some facet at every n>=6. Together with the upper bound 2^(3n-4), worst-case coefficient size, ratio and denominator have sharp order 2^{Theta(n)}. The older Fibonacci denominator lower bound is credited to Pritchard. Exact checker passes 28 instances.
+
+[Critic audit](im-results/facet-audit-critic-20261202.md) checks the pinned proof of cube-facet survival, sparse enumeration, sign lift and weighted cylinder, and confirms the published §6 scope. It does not replace persistent independent reviews.
 
 ## Remaining obligations
 
