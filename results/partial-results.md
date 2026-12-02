@@ -13,7 +13,7 @@
 <a name="entry-brandt-thomasse-infinite-local-agent40"></a>
 ### Infinite local Strong Brandt–Thomassé theorem (historical partial, superseded by complete candidate)
 
-The original [one-round hexagon-free theorem](../problems/brandt-thomasse-infinite-local/im-results/hexagon-free-finite-closure-agent40.md), with 2|W| finite extension bound and 19,919 diagnostics, and [Agent7 rooted hexagon theorem](../problems/brandt-thomasse-forbidden-induced/im-results/independent-review-a-and-d2-crown-agent7.md), D2=>D_all in Upsilon-free class, are retained. The full Vega case is now addressed in the [complete analytic proof and global classification](candidate-solutions.md#entry-brandt-thomasse-infinite-local-agent40). Both Conj.5.6 and 5.7 are complete candidates pending review/priority. No verified increment.
+The original [one-round hexagon-free theorem](../problems/brandt-thomasse-infinite-local/im-results/hexagon-free-finite-closure-agent40.md), with 2|W| finite extension bound and 19,919 diagnostics, and [Agent7 rooted hexagon theorem](../problems/brandt-thomasse-forbidden-induced/im-results/independent-review-a-and-d2-crown-agent7.md), D2=>D_all in Upsilon-free class, are retained. The full Vega case is now addressed in the [complete analytic proof and global classification](candidate-solutions.md#entry-brandt-thomasse-infinite-local-agent40). Both Conj.5.6 and 5.7 are complete candidates with [Agent7 independent ACCEPT A/direct fixed-shell proof](../problems/brandt-thomasse-infinite-local/im-results/direct-fixed-shell-proof-agent7.md); second review and priority pending. No verified increment.
 
 <a name="entry-free-product-additive-spanner-cost-agent28"></a>
 ### Exact spherical cost and uniform outer-shell obstruction for finite free products
