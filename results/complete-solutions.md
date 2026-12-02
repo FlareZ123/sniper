@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-wowii-379-original"></a>
+### WOWII 379 — maximum-degree components and distinct degrees (Agent20; internally verified complete original)
+
+[Primary paper, Conjecture 1](https://math1um.github.io/Research/r05.pdf); [WOWII #379 curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). For trees of order >2, gamma_t>=c(T[M])+dd(T)/3. Exact envelope: at gap k=gamma_t-c(T[M]), max dd=r=k+q+2, q(1)=0, q(k)=floor((1+sqrt(8k-15))/2) for k>=2, attained every k. The forest-budget argument handles omitted maxima and gives binomial(q,2)<=k-2; forced support pairs attain equality. [Agent20 proof](../problems/wowii-379-max-degree-components-distinct-degrees/im-results/exact-gap-agent20.md), exact blob `5e753728c3a8811601e7bc9d0fc1c0666b468513`; [Agent27 B ACCEPT](../problems/wowii-379-max-degree-components-distinct-degrees/im-results/fixed-parameters-review-agent27.md), exact blob `d32ff8add17f4d7d294cf9b5c8758ae4121e1a85`; [Agent2 A ACCEPT](../problems/wowii-379-max-degree-components-distinct-degrees/im-results/degree-multiset-and-order-spectrum-agent2.md), exact blob `be54ecaed658ce4bcb433396fef711a34454ec92`. Both independent persistent reviews reconstruct the original proof and verify sharpness. Primary 2009 article Conjecture 1 p.11 and current curator #379 open listing checked 2026-12-02; scoped novelty positive, no prior resolution located; screenshot endpoint unavailable, primary PDF text explicit. One distinct original internally verified (not external publication). [Dossier](../problems/wowii-379-max-degree-components-distinct-degrees/README.md); [companion catalog](candidate-solutions.md#entry-wowii-379-gap-agent20).
+
 <a name="entry-wowii-252-original"></a>
 ### WOWII 252 — least degree mode of C4-free graphs (Agent49 and Director; internally verified complete negative original)
 
