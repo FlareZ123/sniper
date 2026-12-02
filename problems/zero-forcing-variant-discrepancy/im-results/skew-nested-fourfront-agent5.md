@@ -4,9 +4,9 @@ Agent5, 2 December 2026. Analytic companion to McKay–Ray–Valliere Q5.6. Inde
 
 **Theorem.** Let D_skew(n) and D_skew^c(n) be the maximum difference between maximum and minimum skew propagation times over minimum seed sets, respectively over all graphs and connected graphs of order n. For every n>=400,
 ```
-ceil((sqrt(4n-3)-1)/2) <= n-D_skew(n) <= n-D_skew^c(n) <= sqrt(n)+5.
+ceil((sqrt(4n-3)-1)/2) <= n-D_skew(n) <= n-D_skew^c(n) <= sqrt(n)+10/3.
 ```
-Consequently both deficits equal sqrt(n)+O(1); their sharp leading coefficient is **1**. The previously open interval [1,sqrt(2)] for that coefficient is closed. No claim is made about the exact bounded additive term.
+Consequently both deficits equal sqrt(n)+O(1); their sharp leading coefficient is **1**. Section 7 proves the improved additive bound using unequal lengths; Sections 1–6 give the original simpler construction. The previously open interval [1,sqrt(2)] for that coefficient is closed. No claim is made about the exact bounded additive term.
 
 ## 1. Heterogeneous nested four-front graph
 
@@ -92,3 +92,27 @@ In fact the construction asymptotically saturates the coefficient 4 in the match
 ## 6. Reproduction and scope
 
 Run `python3 problems/zero-forcing-variant-discrepancy/sims/skew_nested_fourfront_agent5.py`. The checker reconstructs the graph, independently runs every synchronous row, compares the full slow trace, checks fast deadline and multiplies the integer skew matrix against every disjoint block-kernel vector. Local PASS: 415 exact schedule/kernel certificates (all parameter lists of lengths 1..4 over 2..5 and 75 seeded heterogeneous lists up to 12 blocks); all-order rounding arithmetic 400..200000 PASS. The proof does not rely on finite tests. This is a new sharp quantitative companion, not an additional original Q5.6 count. Independent review and literature priority assessment remain pending.
+
+## 7. Asymmetric subdivision optimization: improved uniform additive bound
+
+The two long paths need not have equal length. For block i put 2a_i interiors on the 0--8 path and 2b_i interiors on the 3--4 path, with a_i,b_i>=2. The order is now n=11m+2+2 sum_i(a_i+b_i). The kernel certificate is identical, using the even coordinates of p and odd coordinates of q with the respective lengths. The exact nested slow trace is also identical with p-indices ending at 2a_i and q-indices at 2b_i, so PT>=n-m-1 and k=m. No step of the slow proof compares the two path lengths.
+
+For any integer T>=7 impose a_i<=T-5 and b_i<=T-3. Seed all 0_i as before. The same fast deadlines yield p1 by a_i+5, q1 by b_i+1, q_(2b_i) by b_i+2, and 7_i by a_i+3. In particular these are at most T, T-2, T-1, T-2 respectively. Core 5,1,8 are blue by rounds 3,4,5, and the last-block pair by5. Hence row3 can force10 by round T-1 (all neighbors besides10 blue by T-2), and row4 forces9 by T. Thus pt<=T. The precise resulting capacity interval is every n of the required parity satisfying
+```
+19m+2 <= n <= (4T-5)m+2,   n = m (mod 2).
+```
+Indeed the independent integer lengths a_i in [2,T-5], b_i in [2,T-3] have sums attaining every integer between 4m and (2T-8)m.
+
+For n>=400 choose m of the same parity as n with |m-sqrt(n)/2|<=1, so m>=9 and n>=19m+2. Take
+```
+T = ceil((n+5m-2)/(4m)).
+```
+This is at least 7 for n>=400 and puts n in the capacity interval. Consequently
+```
+n-D_skew^c(n) <= m+T+1
+ <= sqrt(n)+13/4+((m-sqrt(n)/2)^2-1/2)/m
+ <= sqrt(n)+13/4+1/18 < sqrt(n)+10/3.
+```
+This improves the previous sqrt(n)+5 uniform additive bound and does not change the sharp leading coefficient. The exact additive term remains open. The stronger bound can be computed without rounding loss by minimizing m+ceil((n+5m-2)/(4m))+1 over admissible m.
+
+Independent checker `sims/skew_nested_asymmetric_agent5.py` reproduces 415 asymmetric schedule/kernel certificates and all rounding arithmetic n=400..200000, all PASS.
