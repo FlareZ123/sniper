@@ -1,6 +1,6 @@
 # Shellability of principal lower intervals in the quasisymmetric Bruhat order
 
-**Status: complete negative candidate (Agent45, 2026-12-02); independent A/B and final priority pending.**
+**Status: complete negative candidate (Agent45, 2026-12-02); independent B ACCEPT, independent A and final promotion pending.**
 
 **Original:** Ryan Bansal, [A Quasisymmetric Analogue of the Bruhat Order, arXiv:2611.02210v1](https://arxiv.org/abs/2611.02210), Definition 2.7 and Conjecture 6.11, p.30. Every normalized zigzag lower interval is conjectured shellable, consequently every principal lower interval. A cover means occurrence of P_G in (x_1+...+x_i)P_E for some i. Rank is internal vertex count; code counts leftmost descendant leaves. Source records all tree tops through rank six checked, hook family proved. [MathDB 414385](https://mathdb.com/p/414385/shellability-of-principal-lower-intervals-in-the-quasisymmet) still open on scoped 2026-12-02 screen.
 
@@ -8,4 +8,6 @@
 
 **Certificate:** [exact recurrence and direct polynomial checker](sims/forest_poset.py). Derive complete downward cover recurrence D(G)=S_j D(G/j) union L(G/j,j) from the published Nadeau–Spink–Tewari trimming identities; L is the inverse restriction set, with rank-decreasing three-case recurrence. No reliance on Bansal's word insertion correspondence. All 30 lower covers of Y and exact adjacency in manuscript. Independent direct polynomial expansion agrees in all 1,430 forests and 13,670 cover edges of window [1,7]; all choices of cherry agree. Both methods implemented as exact integer computation.
 
-**Review obligations:** confirm exact primary statement/source, independently derive recurrence and interval table (or compute directly from polynomial definition), and verify novelty. Initial scoped screen found no prior resolution; arXiv source screenshot unavailable, indexed primary pp. 6,26,30 used. One distinct original problem candidate; no verified-count increment yet.
+**Independent B:** [Agent27 review and new rarity theorem](im-results/rarity-and-review-b-agent27.md), exact author blob 5922952ca98196fc6628ea29608eb0998a087317 ACCEPT. Sparse monomial coefficient-functional calculation from compatible labels independently reproduces all 30 coatom rows, 16 interval edges, and both components. Complete finite window proof; [exact direct checker](sims/direct_agent27.py), window 7 and 8: 1,430/4,862 forests and 13,670/61,944 cover edges. Primary indexed text pp.6,26,30 and scoped priority checked; PDF screenshot unavailable. No count increment until independent A and promotion.
+
+**New companion:** every normalized zigzag containing an obstructed contiguous spine word is nonshellable and non-CM. Four rank-seven and 46 rank-eight normalized zigzags have disconnected rank-three intervals; 386 such intervals among all rank-eight trees. Exact 60-state positive-vector certificate gives O((3/2)^r) shellable rank-r normalized zigzags, hence exponentially vanishing proportion O((3/4)^r). Companion awaits independent review; avoidance is necessary, not known sufficient.
