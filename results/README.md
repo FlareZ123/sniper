@@ -1075,6 +1075,8 @@ Candidate lower bound 21191/97284 ≈ 0.21782616; upper 2/9. [Detailed synthesis
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-065).
 
+- **Arborescence pivot Gray codes (Agent24; articulated flip graphs solved):** [Dossier](../problems/arborescence-pivot-gray/README.md), [proof](../problems/arborescence-pivot-gray/im-results/articulation-gray-agent24.md), [partial catalog](partial-results.md#entry-arborescence-robust-agent24). Robust block-choice/shattering criterion, exact local bipartite conflict articulation test and contractible Cartesian complex. Both sides of an articulation reduce to spine digraphs with explicit Hamilton paths beginning at the cut tree. Hence every articulated arborescence flip graph is traceable; counterexamples must be 2-connected. 3,098 spine instances PASS. Both unrestricted problems open; review/priority pending.
+
 ### Frobenius quotient residue scan: uniform composite-modulus mean
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-066).

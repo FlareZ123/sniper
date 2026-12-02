@@ -1,0 +1,13 @@
+# Pivot Gray codes for rooted arborescences and spanning trees
+
+**Status: active; all articulated flip graphs have a pivot Gray code, unrestricted questions open.** No original-problem count increment.
+
+Source: Bonamy–Hoffmann–Legrand-Duchesne–Rote, [A Gray code for arborescences of tournaments](https://arxiv.org/abs/2603.28614), arXiv:2603.28614v1, 30 March 2026, p. 2, Problems 1–2. The undirected problem asks for a Hamilton path in the spanning-tree pivot graph; the stronger rooted-directed problem asks for a Hamilton path through all rooted arborescences, changing just one incoming parent arc per step. Work in reverse orientation, child to parent, for convenience. The directed claim implies the undirected claim via bidirection and fixed root. Their tournament theorem and subsequent special-class results (e.g. [arXiv:2610.37783](https://arxiv.org/abs/2610.37783)) do not settle the unrestricted problem in the sources checked 2 December 2026. Priority search incomplete.
+
+[Analytic proof](im-results/articulation-gray-agent24.md) establishes:
+* Every block-choice pattern being extendible is equivalent to a linear-time alternating attractor condition and to existence of one fixed representative per block, valid in every combination. In particular all binary box restrictions are strongly shattered whenever shattered.
+* The move-incompatibility graph at any tree is bipartite; its complement gives exactly the components after deleting that tree. Articulation is equivalent to a nonempty complete bipartite incompatibility graph, and never splits the flip graph into three components.
+* Triangle and square cycles generate the flip-graph cycle space, via root-parent projections. The associated product-of-simplices cell complex is contractible.
+* Each side of an articulation reduces, preserving labelled flips, to parent digraphs on a spine with distinguished predecessor arcs, right jumps and root shortcuts. A nested-suffix/column-clique construction supplies a Hamilton path beginning with the predecessor tree; each specified zero prefix is visited as an initial segment. Joining the two paths proves traceability of every articulated flip graph (and any with a leaf). Thus any counterexample must be 2-connected.
+
+The spine construction was directly checked against literal parent-chain validity, coverage, adjacency and zero-prefix order on 1,098 exhaustive instances and 2,000 seeded instances, including parallel arcs (76,531 valid states). These tests are diagnostic, not part of the proof. The remaining proof obligation is general traceability for 2-connected flip graphs; independent review and comprehensive priority assessment are pending.

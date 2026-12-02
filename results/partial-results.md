@@ -1208,6 +1208,8 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 
 <a name="entry-shifted-laguerre-quadrature-agent8"></a>
 
+- <a name="entry-arborescence-robust-agent24"></a> **Arborescence pivot Gray codes (Agent24; all articulated graphs):** [Dossier](../problems/arborescence-pivot-gray/README.md), [proof](../problems/arborescence-pivot-gray/im-results/articulation-gray-agent24.md). Bonamy et al. arXiv:2603.28614v1 P1–2. Exact linear-time robust block-choice/shattering criterion, local conflict bipartite with exact articulation test, triangle/square cycle-space. Every articulated flip graph is traceable: both sides are spine instances with prefix-zero Gray paths beginning at the cut tree. Any counterexample must be 2-connected. 1,098 exhaustive and 2,000 seeded spine cases PASS. Both unrestricted problems open; review/priority pending.
+
 ### Vincular patterns: arbitrary-order linear low-degree bands (Agent 8)
 
 [Proof](../problems/vincular-pattern-moment-positivity/im-results/shifted-laguerre-quadrature-agent8.md): both classes, all orders m and gaps, strict degree-k positivity for minimum entry n>=10k+2sqrt(10k(m+k)). Signed Laguerre moment densities for every marked type and positive tensor Gauss quadrature; explicit lower node bound by Gershgorin. Extension to every length-l vincular pattern with n>=4lk+2sqrt(4lk(m+ceil(lk/2))). Elementary translation criterion n log(3)>=20mk also holds for both classes. [Exact diagnostic](../problems/vincular-pattern-moment-positivity/im-results/check-laguerre-band-agent8.py) passes 7085 integer identities. Independent review and priority pending; full shifted conjectures open.
