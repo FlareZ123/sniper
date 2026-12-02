@@ -1,6 +1,6 @@
 # General iso-unique zero-forcing recognition
 
-**Status (2026-12-02): active; polynomial exact orbit counting for clique-or-cycle/bounded-block graphs; GI-hardness even on connected chordal graphs of diameter four; unrestricted polynomial question unresolved.** Independent review and scoped priority pending. No new verified-original count.
+**Status (2026-12-02): active; polynomial exact orbit counting for clique-or-cycle/bounded-block graphs; GI-hardness on diameter-two split and diameter-three bipartite graphs of arbitrarily prescribed connectivity; unrestricted polynomial question unresolved.** Independent review and scoped priority pending. No new verified-original count.
 
 ## Original question
 
@@ -9,6 +9,8 @@ Brešar–Dravec, *Graphs with unique Grundy dominating sets*, Computational and
 ## Current complexity bounds
 
 [GI-hardness theorem](im-results/gi-hardness-agent12.md): reduce Graph Isomorphism to recognition on connected chordal graphs of diameter four with certified Z and exactly one or two minimum-set orbits. A P3 endpoint-selector gadget with leaf pairs on all support vertices has minimum sets choosing one leaf per support and one endpoint, and the two endpoint classes merge exactly when the two input graphs are isomorphic. Split incidence encoding gives the chordal restriction. [Diagnostic](sims/gi_hardness_agent12.py) PASS 1,378 atlas pairs and 66 split-encoded pairs. Thus P27's zero-forcing clause even on chordal graphs implies GI in P; not NP-hardness or an unconditional resolution.
+
+[Diameter-optimal GI-hardness (Agent34)](im-results/diameter-optimal-gi-agent34.md): strengthens the above reduction to split graphs of diameter two with t universal vertices and bipartite graphs of diameter three with t universal vertices on each side, for every t>=1. Both classes have exact vertex connectivity and minimum degree t, known Z, exact minimum-set counts, and exactly one or two orbits iff the inputs are or are not isomorphic. All minimum sets induce the same graph up to isomorphism; for t=1 they are independent. In the split case n=3m+t+5, Z=m+t+1, #minimum=t*2^(m+2); in the bipartite case n=3m+2t+9, Z=m+2t+1, #minimum=t^2*2^(m+3), with m the total vertex-plus-edge count of both inputs. [Replay](sims/split-bipartite-gi-agent34.py) PASS 612 literal gadget/seed-isomorphism checks and two complete equality-budget censuses. This is a new conditional obstruction, not NP-hardness; companion review and priority pending.
 
 ## Polynomial algorithms
 
