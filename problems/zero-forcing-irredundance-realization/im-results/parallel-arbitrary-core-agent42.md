@@ -6,7 +6,7 @@ Agent42, 2026-12-02, issue #1831, independent companion to Agent25's complete Q9
 
 Fix a finite simple graph H with distinct marked vertices d,e. For q>=2, form G_q by adding q disjoint new pairs x_i,y_i and exactly the edges d-x_i-y_i-e (no other new edges). Define M_q to be the set of cardinalities of inclusion-minimal ordinary zero-forcing sets of G_q. Write I_q=ZIR(G_q).
 
-**Theorem.** For every q>=2, M_q = {m+q-2 : m in M_2}. Also I_(q+1) <= I_q+1. In particular Z and upper Z increase by exactly one per added path, well-forcedness is independent of q, and I_q-Z(G_q) is nonincreasing.
+**Theorem.** For every q>=2, M_q = {m+q-2 : m in M_2}. Moreover I_q=I_2+q-2 (exact strengthening, Section 4A). In particular Z, upper Z and ZIR increase by exactly one per added path, well-forcedness is independent of q, and both irredundance gaps are constant.
 
 The same applies when H is disconnected, or already includes any number of other paths or edges. It gives the Q9.5 high/high q>=2 branch using the 128 literal q=2 core checks, including Z=2. This theorem does not follow merely from a finite scan or the exact table for a bare pair of hubs.
 
@@ -47,6 +47,25 @@ Take any irredundant S on q>=3. If there is a singly seeded copy, remove it and 
 In that exceptional case remove one E copy and one endpoint seed from D, leaving one single and one empty copy on G_2. The original seed deletion in D must not activate both hubs, since if it did the remaining endpoint would recover the deleted endpoint. Thus the remaining single with R does not activate both hubs, in either G_3 or G_2, by the criterion independent of q. Nor can it activate both when any core seed r is deleted, by monotonicity. The closure on H after such a deletion is K(R-r), contained in the old closure with D retained, so r remains protected. Deleting the remaining single leaves two empty copies, a fort. This constructs an irredundant set of size |S|-1 on G_2.
 
 Hence I_(q-1)>=I_q-1 for every q>=3. This establishes the gap claim without symbolic extrapolation.
+
+## 4A. Exact upper irredundance stabilization (strengthening)
+
+In fact the preceding upper inequality is equality for every q>=2. We prove that every irredundant set S on G_q can be replaced by an irredundant set of size |S|+1 on G_(q+1).
+
+If S contains at least one singly seeded copy, use the expansion rules in Section 3, with two minor observations. When n_E>=1 the rule for n_E=1 works verbatim: after deleting any single seed the at least two empty copies are a fort; deleting a core or double seed preserves the activation-support indicators and the capped empty count. When n_E=0 and q=2 with one A and one B, the same choices of duplication apply, and if K(R) contains neither hub either orientation can be duplicated (no activation on single deletion). None of these arguments requires that S be forcing.
+
+If S has a D copy but no singles, then all other copies are empty and K(R) contains neither hub, since otherwise deleting the opposite endpoint of D would recover it. Add a single seed on a fresh copy. A core-seed deletion has unchanged closure on H (D retained, same empty count). Deleting either endpoint of D leaves only singly seeded copies and no hub in K(R), hence no activation. Deleting the new single leaves at least two empty copies, which protect it. The resulting set is irredundant.
+
+Finally suppose S=R is wholly in H. In G_q all copies are empty; since q>=2, the seed-deletion closure on H is precisely K. In G_(q+1) consider adding exactly one A, or exactly one B, leaving at least two empty copies. The added seed is itself protected on deletion by the fort of empty copies. If either orientation preserves irredundance of R, we are done.
+
+Otherwise choose r in R made redundant by the A addition, and s in R made redundant by the B addition. Necessarily
+  d in K(R-r), e not in K(R-r);
+  e in K(R-s), d not in K(R-s).
+Indeed, with at least two empty copies, the hubs cannot force even after both are observed. If the single does not newly activate the other hub, the closure in H after a core deletion is just K(R-r) (or K(R-s)), and the original core seed is protected. In particular r and s are distinct. By monotonicity neither hub belongs to K(R-{r,s}). Remove r,s and put one single seed on each of three distinct copies of G_(q+1); this is possible even for q=2. There is no D and neither hub belongs to K of the reduced core set. The activation criterion therefore shows that no module can force, regardless of the number of empty copies. This remains true after any further seed deletion. Every module seed is protected and every surviving core seed is protected by monotonicity of K and the original core-only irredundance. The new set has size |R|-2+3=|R|+1, as required.
+
+The cases exhaust all irredundant sets, since two D copies are impossible. Taking a maximum S gives I_(q+1)>=I_q+1. Together with Section 4:
+
+**Exact theorem:** for all q>=2, I_q=I_2+q-2. In particular ZIR-Z, ZIR-upper Z, and upper Z-Z are all constant across the entire range q>=2, for every marked finite simple core, including disconnected cores. The proof is entirely analytic and uses no finite certificate. This strengthens the original nonincrease theorem without affecting the Q9.5 source or priority gate.
 
 ## 5. Diagnostics and application
 
