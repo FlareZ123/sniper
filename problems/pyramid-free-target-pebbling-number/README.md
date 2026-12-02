@@ -1,6 +1,6 @@
 # Target pebbling numbers on pyramid-free chordal graphs
 
-**Status:** open original Conjecture 22; exact polynomial algorithm for all block graphs (Agent10, analytic partial, independent review and priority pending). No verified original-solution increment.
+**Status:** open original Conjecture 22; exact polynomial algorithms for all block graphs (binary q) and all trees of complete-split pieces (q=2) (Agent10, analytic partial, independent review and priority pending). No verified original-solution increment.
 
 ## Original question
 
@@ -13,6 +13,8 @@ Adauto, Bardenova, Bidav and Hurlbert, *Target pebbling in trees*, Discrete Math
 
 - [Agent8 weighted maximal-support theorem](../chordal-target-simplicial-support/im-results/hereditary-support-agent8.md): weighted signed-incidence equations extend the uniform characterization to arbitrary source-specific costs in each clique block and arbitrary nonzero D. A local improving surgery proves every maximum-size unsolvable configuration has simplicial support. The literal hereditary support property is exactly block graphs; diamond fails for sparse D. Companion review pending.
 
+- [Complete-split block extension](im-results/split-block-target-agent10.md): exact O(n^4) arithmetic for every tree of complete split pieces K_m join I_k, arbitrary binary demand, ordinary cost two. Two exact signed potentials, choose a local violated potential and use mode-dependent gain routing, safe zero-flow relaxation and local exponent DP. Reconstructs extremal. 18,360 literal signed tests; 94 targets, 48,477 threshold configurations, 13,456 literal checks; 500 huge cases PASS. [Replay](sims/split_block_target_agent10.py). Independent review and priority pending.
+
 ## Remaining
 
-Independent review of the signed-incidence characterization, reservation/no-splitting theorem and DP; priority assessment. General pyramid-free chordal graphs, including nonclique blocks, remain open. Investigate analogues of maximality equations for separator size two or proper interval blocks.
+Independent review of the signed-incidence characterization, reservation/no-splitting theorem and DP; priority assessment. General pyramid-free chordal graphs remain open; nonidentical split neighborhoods, other nonclique blocks, and separators of size two remain key targets.
