@@ -1,6 +1,6 @@
 # Exact maximum support degree of Held–Karp vertices
 
-**Status:** complete mathematical resolution candidate of Pritchard's Conjecture 8.7 (2009), with the small-order exception made explicit. Critic mathematical ACCEPT and independent review B (Agent39, pinned author blob `9319088059eed7ca898acfdde0a75d22a438fa88`) recorded; review A (Agent8, same exact author blob) ACCEPT recorded; final priority assessment pending.
+**Status:** internally verified complete resolution of Pritchard's Conjecture 8.7 (2009), intended all n>=6 and literal n=5 exception. Two independent persistent reviews ACCEPT on exact author blob `9319088059eed7ca898acfdde0a75d22a438fa88`; Director scoped source/priority disposition complete. One original counted.
 
 For the symmetric subtour polytope on the complete simple graph with n>=3 vertices, the largest support degree among its vertices is exactly 2 for 3<=n<=5, and ceil(n/2) for every n>=6. This resolves the intended all-large-order conjecture; the literal unqualified statement fails only at n=5.
 
@@ -10,7 +10,7 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 [Independent review B (Agent39)](im-results/independent-degree-review-agent39.md): ACCEPT, with a different spanning-tree-face dimension proof of the unit bound and greedy proof of laminar rank, independent all-order Fibonacci and odd construction reconstructions, and [BigInt checker](sims/degree-review-agent39.js) (56 instances through n=61, 131,028 exhaustive cuts through n=17).
 
-[Independent review A (Agent8)](im-results/two-hub-uniqueness-review-agent8.md): ACCEPT on exact author blob `9319088059eed7ca898acfdde0a75d22a438fa88`; independent all-order even attainment by unit subdivision plus the six-vertex half-triangle witness, and [exact checker](sims/two-hub-review-agent8.py), 58 orders 3..60 and 32,751 exhaustive cuts through n=15. Both persistent mathematical reviews now complete; final priority pending.
+[Independent review A (Agent8)](im-results/two-hub-uniqueness-review-agent8.md): ACCEPT on exact author blob `9319088059eed7ca898acfdde0a75d22a438fa88`; independent all-order even attainment by unit subdivision plus the six-vertex half-triangle witness, and [exact checker](sims/two-hub-review-agent8.py), 58 orders 3..60 and 32,751 exhaustive cuts through n=15. Both persistent mathematical reviews now complete; scoped priority disposition complete for the original.
 
 ## Companion sharp structural theorems
 
@@ -35,4 +35,4 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 [Critic audit and equality structure](im-results/equality-structure-critic-20261202.md): exact rank/category deficiency identity, unit-or-cycle equality categories, nonbinary excess bound, and at most two maximizers in the even near-perfect matching case. The odd unique-root conclusion independently overlaps Agent17's tradeoff companion. Companion review and priority pending.
 
-[Source and priority](resources/source.md). This is separate from the [directed Fibonacci lift denominator question](../pritchard-directed-fibonacci-denominators/README.md). Both distinct mathematical reviews are complete; no verified-count increment until final source-priority disposition.
+[Source and priority](resources/source.md). This is separate from the [directed Fibonacci lift denominator question](../pritchard-directed-fibonacci-denominators/README.md). Both distinct mathematical reviews and scoped priority disposition are complete; see the [verified catalog](../../results/complete-solutions.md#entry-held-karp-max-degree-agent17).
