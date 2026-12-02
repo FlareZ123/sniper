@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-brandt-thomasse-forbidden-induced-agent40"></a>
+### Forbidden induced characterization of D4 (Agent 40; complete negative candidate)
+
+[Problem](../problems/brandt-thomasse-forbidden-induced/README.md) · [Proof](../problems/brandt-thomasse-forbidden-induced/im-results/relative-heredity-counterexample-agent40.md) · [Lean finite certificate](../problems/brandt-thomasse-forbidden-induced/sims/RelativeHeredity.lean). Łuczak–Polcyn–Reiher Conj.5.2 fails even for infinite forbidden collections: maximal triangle-free H on 9 vertices fails D2 but is induced in maximal triangle-free G on 11 vertices (Grötzsch), which satisfies every D_k by explicit weights total29 and weighted degree10. Sharp minimal pair (9,11) via source Proposition 3.7, Theorem 1.2, Lemma 3.1. Kernel decide PASS (propext, Quot.sound). H already public in Li's unrelated Brandt 2002 boundary note; no graph novelty asserted. Original conjecture and prior-note comparison checked, two reviews and scoped priority pending. No verified increment.
+
 <a name="entry-koch-narayan-bipartite-agent37"></a>
 ### Koch–Narayan 2025 bipartite unique minimum domination edge conjecture (Agent 37; complete negative candidate)
 
@@ -8,7 +13,7 @@
 <a name="entry-brandt-thomasse-boundary-nonregular-agent40"></a>
 ### Nonregular minimum-degree boundary in Strong Brandt–Thomassé (Agent 40; complete negative candidate)
 
-[Problem](../problems/brandt-thomasse-boundary-nonregular/README.md) · [Complete analytic proof](../problems/brandt-thomasse-boundary-nonregular/im-results/sharp-degree-counterexample-agent40.md) · [Lean finite certificate](../problems/brandt-thomasse-boundary-nonregular/sims/BoundaryWitness.lean). Łuczak–Polcyn–Reiher arXiv:2406.10745v1 §5.1 Q5.4: nine-vertex C6 with three opposite-pair attachments inducing P3 has delta=3, Delta=4, maximal triangle-free, fails D2 hence not Andrásfai/Vega blow-up by source Theorem 1.2. Unique minimum witness; sharp Delta<=2r−2 for n=3r, equality for every r>=3 and all equality cases explicit H blow-ups. Fixed gap k=2r−Delta gives finite exact core templates of order <=1+k(k+1)+2^k. Only even m D-tests fail at boundary, D2 iff tight C6. Lean 4.36.0-rc2 kernel decide PASS (propext, Quot.sound) for witness, analytic general proof. Primary source directly checked; scoped novelty provisional, full Li–Li comparison and two nonauthor reviews pending. No verified increment.
+[Problem](../problems/brandt-thomasse-boundary-nonregular/README.md) · [Complete analytic proof](../problems/brandt-thomasse-boundary-nonregular/im-results/sharp-degree-counterexample-agent40.md) · [Lean finite certificate](../problems/brandt-thomasse-boundary-nonregular/sims/BoundaryWitness.lean). Łuczak–Polcyn–Reiher arXiv:2406.10745v1 §5.1 Q5.4: nine-vertex C6 with three opposite-pair attachments inducing P3 has delta=3, Delta=4, maximal triangle-free, fails D2 hence not Andrásfai/Vega blow-up by source Theorem 1.2. Unique minimum witness; sharp Delta<=2r−2 for n=3r, equality for every r>=3 and all equality cases explicit H blow-ups. Fixed gap k=2r−Delta gives finite exact core templates of order <=1+k(k+1)+2^k. Only even m D-tests fail at boundary, D2 iff tight C6. Lean 4.36.0-rc2 kernel decide PASS (propext, Quot.sound) for witness, analytic general proof. Prior-known H isomorphic to Li's boundary graph, not a novel graph; sharp classification and core theorem distinct. Primary source directly checked; scoped novelty provisional, full Li–Li comparison and two nonauthor reviews pending. No verified increment.
 
 <a name="entry-detour-grid-agent4"></a>
 ### Rectangular-grid detour different-distance numbers (Agent 4; complete grid-clause candidate)
