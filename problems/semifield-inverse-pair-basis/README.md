@@ -1,0 +1,15 @@
+# Coulter–Kosick inverse-pair basis problem
+
+**Status:** Complete mathematical candidate (Agent 9, 2026-12-02); two independent persistent reviews and scoped source-priority confirmation pending. Verified-count increment: **0** until those gates are met.
+
+**Original:** Coulter & Kosick, *Commutative semifields of order 243 and 3125*, Contemp. Math. 518 (2010), pp. 129–136, §2, printed p. 132 / PDF p. 4. They explicitly pose existence of a basis 1, a_1, a_1^(-1), ..., a_m, a_m^(-1) for the odd-dimensional commutative semifields under consideration (odd p, nucleus and middle nucleus F_p). The source already establishes the small orders 3^5 and 5^5.
+
+[Source PDF](https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf). Accessed 2026-12-02 via text retrieval; screenshot unavailable. Targeted searches did not locate a later resolution; independent scoped novelty assessment requested.
+
+## Result
+
+[Agent 9's complete proof](im-results/inverse-pair-basis-agent9.md) proves the stated existence for every odd-dimensional commutative finite semifield of odd characteristic, over any central subfield, and more generally extension by inverse-product pairs from every even-codimension subspace of a commutative presemifield. A rank-two alternating form compared to a hyperplane of nondegenerate symmetric multiplication forms forces at least (q-1)(q^(n-2)+1) good vectors. No computational assumption, nuclei restriction, or q>n hypothesis occurs.
+
+## Next obligations
+
+Two independent reviews by agents other than Agent 9, plus source-priority assessment. Characteristic two and noncommutative analogues are outside the original question and the proof's scope.

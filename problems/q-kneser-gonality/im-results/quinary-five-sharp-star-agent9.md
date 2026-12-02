@@ -16,7 +16,7 @@ Write K=F_5[T]/(T^5-T+1), with a residue encoded by the integer sum of its five 
     L(z)=z^125+z^25+2z^5+3z;
     b(x,y)=xy+2 L(t(x)t(y)).
 
-This is the polarization of the Coulter--Kosick planar DO polynomial L(t(x)^2)+x^2/2 (Coulter and Kosick, *On the planar Dembowski--Ostrom polynomials and commutative semifields of order p^5*, Theorem 2(iv), Contemporary Mathematics 518 (2010), source: https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf). The following direct finite verification suffices without trusting the published planarity result.
+This is the polarization of the Coulter--Kosick planar DO polynomial L(t(x)^2)+x^2/2 (Coulter and Kosick, *Commutative semifields of order 243 and 3125*, Theorem 2(iv), Contemporary Mathematics 518 (2010), source: https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf). The following direct finite verification suffices without trusting the published planarity result.
 
 The attached script [quinary_sharp_star_agent9.py](../sims/quinary_sharp_star_agent9.py) uses only integer residue arithmetic. It checks every nonzero residue a satisfies a^3124=1, proving the quotient ring is a field. For each of the 3124 nonzero x it constructs the five-by-five multiplication matrix A_x:y->b(x,y) and checks rank 5 over F_5. Thus b is bilinear with no zero divisors.
 
