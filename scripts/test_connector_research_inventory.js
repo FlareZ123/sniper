@@ -69,6 +69,25 @@ async function runTests(problemDossier) {
   for(const key of Object.keys(counts)) assert(counts[key]===synthesis.summary.explicitLocalReviewPins[key]+catalogs.summary.explicitLocalReviewPins[key],"partitioned pin count differs: "+key);
   assert(synthesis.rows.find(r=>r.path==="a b.md").refs.length===0,"catalog-only citation leaked into synthesis");
   assert(synthesis.revision===catalogs.revision&&synthesis.revision===result.revision,"snapshot changed");
+  // Each individual source costs only its document plus the three pinned tree reads.
+  const individualScopes=["portfolio","root","complete","candidate","partial","extended","current","local"];
+  const individual=[];
+  for(const scope of individualScopes){
+    const start=reads;
+    const d=await problemDossier({slug:"demo",revision:rev,scope,includeUnlinked:true},mock);
+    assert(d.sources.length===1&&d.scope===scope&&reads-start===4,"single-source scope read unexpected documents: "+scope);
+    assert(d.readmeIncluded===(scope==="local"),"single-source local README coverage ambiguous");
+    individual.push(d);
+  }
+  assert(sorted(individual.flatMap(d=>d.sources))===sorted([...result.sources]),"single-source partition differs");
+  assert(sorted(individual.flatMap(refs))===sorted(refs(result)),"single-source citations differ");
+  assert(sorted(individual.flatMap(pins))===sorted(pins(result)),"single-source pins differ");
+  for(const key of Object.keys(counts)) assert(counts[key]===individual.reduce((n,d)=>n+d.summary.explicitLocalReviewPins[key],0),"single-source pin count differs: "+key);
+  const old=trees[sub+"?recursive=1"];
+  trees[sub+"?recursive=1"]=old.filter(e=>e.path!=="README.md");
+  const absent=await problemDossier({slug:"demo",revision:rev,scope:"local"},mock);
+  assert(!absent.problemReadmeTracked&&!absent.readmeIncluded&&absent.sources.length===0,"missing local README must be explicit");
+  trees[sub+"?recursive=1"]=old;
   let rejected=false; const prior=reads;
   try {await problemDossier({slug:"demo",scope:"unknown"},mock)} catch(e) {rejected=/scope/.test(String(e))}
   assert(rejected&&reads===prior,"invalid scope must fail before any repository reads");

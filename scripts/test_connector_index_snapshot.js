@@ -31,7 +31,7 @@ async function testCanonicalIndexSnapshot(api) {
         else if(url.endsWith("/git/trees/"+root)) data={sha:root,truncated,tree:[{path:"results",type:"tree",mode:"040000",sha:dir}]};
         else if(url.endsWith("/git/trees/"+dir)) {
           const e={path:"README.md",type:"blob",mode,sha:id.sha,size};
-          data={sha:wrongTree?root:dir,truncated:false,tree:duplicate?[e,e]:[e]};
+          data={sha:wrongTree?root:dir,truncated:false,tree:duplicate?[e,e]:[e,{...e,path:"candidate-solutions.md"},{...e,path:"partial-results.md"}]};
         } else throw Error("Unexpected fixture URL "+url);
         return {result:{content:JSON.stringify(data)}};
       },
@@ -71,6 +71,32 @@ async function testCanonicalIndexSnapshot(api) {
   check((await adapter.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path,ref:revision,start_line:1})).result.content==="passthrough","line-range passthrough");
   check((await adapter.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path:"README.md",ref:revision})).result.content==="passthrough","noncanonical passthrough");
   check(!("mcp__GitHub__create_tree" in adapter),"adapter is read only");
+  // Three concurrent full index reads share the same commit, root and results tree.
+  const batchFixture=fixture(), batch=canonicalIndexReader(batchFixture);
+  const read=(reader,path)=>reader.mcp__GitHub__fetch_file({repository_full_name:"FlareZ123/sniper",path,ref:revision});
+  const names=[path,"results/candidate-solutions.md","results/partial-results.md"];
+  const values=await Promise.all(names.map(p=>read(batch,p)));
+  check(values.every(v=>v.result.sha===id.sha&&v.result.content===content),"batch retains independent blob checks");
+  check(batchFixture.calls.filter(c=>c.includes("/git/")).length===3,"shared immutable metadata fetched only once");
+  check(batchFixture.calls.filter(c=>c.startsWith("blob:")).length===3,"blob text not cached");
+  await read(batch,path);
+  check(batchFixture.calls.filter(c=>c.includes("/git/")).length===3&&batchFixture.calls.filter(c=>c.startsWith("blob:")).length===4,"later read reuses metadata but verifies blob again");
+  const headURL="https://api.github.com/repos/FlareZ123/sniper/git/ref/heads/main";
+  await batch.mcp__GitHub__fetch({url:headURL});
+  await batch.mcp__GitHub__fetch({url:headURL});
+  check(batchFixture.calls.filter(c=>c===headURL).length===2,"mutable head is never cached");
+  // A transient incomplete tree must not poison later calls on the adapter.
+  const retryFixture=fixture(), original=retryFixture.mcp__GitHub__fetch;
+  let bad=true;
+  retryFixture.mcp__GitHub__fetch=async args=>{
+    const v=await original(args);
+    if(bad&&args.url.endsWith("/git/trees/"+dir)){bad=false;return {result:{content:JSON.stringify({sha:dir,truncated:true,tree:[]})}};}
+    return v;
+  };
+  const retry=canonicalIndexReader(retryFixture);
+  await rejects(()=>read(retry,path),/Incomplete or inconsistent/);
+  check((await read(retry,path)).result.sha===id.sha,"incomplete metadata can be retried");
+  check(retryFixture.calls.filter(c=>c.endsWith("/git/trees/"+dir)).length===2,"failed cache entry evicted");
   return checks;
 }
 

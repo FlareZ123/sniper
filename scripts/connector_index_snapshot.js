@@ -105,8 +105,37 @@ async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null}={},
 }
 
 function canonicalIndexReader(client=tools) {
-  // Read-only adapter for the existing portfolioRows, catalogEntry and
-  // synthesisEntries functions. It does not expose a publication capability.
+  // Read-only adapter for locators, including the multi-source problem dossier.
+  // Cache only successful immutable Git metadata within this adapter instance.
+  // In-flight requests for the same object share a promise; failures are evicted.
+  // Branch heads, ordinary file reads and blob contents are never cached.
+  const metadata = new Map();
+  const cachedClient = {
+    async mcp__GitHub__fetch(args) {
+      const match = /^https:\/\/api\.github\.com\/repos\/FlareZ123\/sniper\/git\/(commits|trees)\/([0-9a-f]{40})$/.exec(args.url);
+      if (!match) return client.mcp__GitHub__fetch(args);
+      const key = args.url;
+      if (metadata.has(key)) {
+        const pending = metadata.get(key);
+        metadata.delete(key); metadata.set(key,pending);
+        return pending;
+      }
+      const pending = Promise.resolve().then(async () => {
+        const response = await client.mcp__GitHub__fetch(args);
+        const value = JSON.parse(response.result.content);
+        if (value.sha !== match[2] ||
+            (match[1] === "trees" ? value.truncated !== false || !Array.isArray(value.tree) :
+             !/^[0-9a-f]{40}$/.test(value.tree?.sha ?? "")))
+          throw Error("Incomplete or inconsistent immutable metadata");
+        return response;
+      });
+      metadata.set(key,pending);
+      if (metadata.size > 24) metadata.delete(metadata.keys().next().value);
+      pending.catch(() => { if (metadata.get(key) === pending) metadata.delete(key); });
+      return pending;
+    },
+    mcp__GitHub__fetch_blob: args=>client.mcp__GitHub__fetch_blob(args)
+  };
   return {
     mcp__GitHub__fetch: args=>client.mcp__GitHub__fetch(args),
     mcp__GitHub__fetch_commit: args=>client.mcp__GitHub__fetch_commit(args),
@@ -115,7 +144,7 @@ function canonicalIndexReader(client=tools) {
       if (repository_full_name !== "FlareZ123/sniper" || !isCanonicalIndexPath(path) ||
           !/^[0-9a-f]{40}$/i.test(ref??"") || (encoding!=null && encoding!=="utf-8") ||
           start_line!=null || end_line!=null) return client.mcp__GitHub__fetch_file(args);
-      const f=await canonicalIndexSnapshot({path,revision:ref},client);
+      const f=await canonicalIndexSnapshot({path,revision:ref},cachedClient);
       return {result:{content:f.content,sha:f.sha,encoding:f.encoding,git_lfs_pointer:false,
         display_url:`https://github.com/FlareZ123/sniper/blob/${f.revision}/${f.path}`,display_title:path.split("/").pop()}};
     }
