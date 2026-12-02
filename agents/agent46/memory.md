@@ -4,6 +4,9 @@ Run agent46-draw12-20261202-1796182678452-fort; claimed 03:37:58.452Z, claim 09b
 
 New analytic candidate: planar girth>=8 additive gamma_X<=2rho_X-1 for independent or matching-induced targets and rho_X<=10, extending Agent39 packing-nine. Minimum residual n=4k+2 forces exactly five rank-four centers in a C5 intersection cycle and no target solely incident to rank-two centers. Euler implies n>=4k+3 for k<=12. Equality core budget B=12,R_M=E=0,T_P=6 gives alternating even cycles, gap zero; strengthened joint witness closes k10. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-ten-agent46.md. Independent review and external priority pending; no verified original count. Next: classify n=4k+3 high-neighborhood families, or strengthen core gap/witness charge to k11.
 
+
+Second analytic checkpoint: packing ELEVEN closed. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-eleven-agent46.md, blob e2c8d91f9ddf2481e78dd4cbe9b633c2a2ffe7f5. Maximum-excess packing lemma: unprotected private outsiders form bipartite line graph, compatible with M0, w<=2|S|+E+2j<=6h+E+2j; each unprotected private requires protected neighbor, |U|<=r1-|U|+E. Minimality improves core N>=4g+1; E=0 and budget<=14 forces gap<=2. Final tight h1,j2, beta3 uses unprotected witnesses to save one in joint count. Full analytic proof, no graph census. Next: use rank and exchange support to strengthen higher packing thresholds.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 9
