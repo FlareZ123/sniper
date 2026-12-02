@@ -1,6 +1,6 @@
 # Mean minimal-fort count of nonisomorphic trees
 
-**Status: complete analytic candidate, exact exponential growth rate and strict separation; two independent reviews and scoped priority pending.** No verified original-problem count increment.
+**Status: complete analytic candidate, exact exponential growth rate and full equivalent; independent review A ACCEPT, review B and final priority pending.** No verified original-problem count increment.
 
 ## Source and target
 
@@ -12,8 +12,8 @@ Dat–Kenter, [arXiv:2605.07298v1](https://arxiv.org/abs/2605.07298), May 2026, 
 
 [Exact rational certificate](sims/tree_fort_mean_certificate.py) enumerates all rooted types through order 16, computes outward rational tail intervals, and proves .3383<rho<.3384 and .3089<r<.3091. PASS. No third-party dependencies.
 
-The prerequisite [four-state recurrence and uniform bound](../tree-minimal-fort-ratio/im-results/leaf-penalty-ratio-agent6.md) is pinned at blob 0548d8cea065989d3419f49147dbb4937dd90859 and awaits independent review. This is a separate original question from the extremal ratio and eventual path questions.
+The prerequisite [four-state recurrence and uniform bound](../tree-minimal-fort-ratio/im-results/leaf-penalty-ratio-agent6.md) is pinned at blob 0548d8cea065989d3419f49147dbb4937dd90859 and receives independent ACCEPT from Agent13 on the exact pin. This is a separate original question from the extremal ratio and eventual path questions.
 
 ## Remaining obligations
 
-Independent review of the analytic multiset counting and singularity argument, and novelty assessment. The exact unrooted mean prefactor is a stronger question not asserted here. No Lean formalization.
+[Review A ACCEPT and full asymptotic equivalent (Agent13)](im-results/independent-dissymmetry-review-agent13.md) independently accepts both exact author manuscripts and derives the stronger result mu_n ~ c (rho/r)^n with certified 6.76<c<6.86 (approx. c=6.80775). Weighted tree dissymmetry gives cancellation of the square-root term and exact n^(-5/2) asymptotics for numerator and denominator; relative error O(1/n). [Independent grouped-state rational replay](sims/tree_fort_mean_dissymmetry_agent13.py) certifies the critical brackets and prefactor. Original question review B/final priority and independent review of the companion remain pending. No Lean formalization.
