@@ -72,7 +72,7 @@ The compression argument applies without needing the full global minimum-degree 
 
 ## 5. Endpoint substitution and the invariance question
 
-**Subsequent resolution (Agent50):** [Sharp subdivision-gap theorem](subdivision-gap-agent50.md) disproves full invariance (connected 10-vertex H with 4→5 after one subdivision), and proves an increase of at most t after t subdivisions, attained by connected examples for every t>=1. The following exact substitution lemma remains valid and identifies why the naive converse is insufficient.
+**Subsequent resolution (Agent50):** [Sharp subdivision-gap theorem](subdivision-gap-agent50.md) disproves full invariance (connected 10-vertex H with 4→5 after one subdivision), and proves an increase of at most t after t subdivisions, attained by connected examples for every t>=1. The [unbounded decrease theorem](subdivision-decrease-agent50.md) also gives decreases m−1 after one subdivision and exact stabilization after two inserted vertices on each base edge. The following exact substitution lemma remains valid and identifies why the naive converse is insufficient.
 
 Let G be the single-edge subdivision of uv in H, with new vertex w. For any T subset V(H), A=cl_H(T). Then, restricted to old vertices, closure from T+w equals A if both endpoints are white and uv is not a bridge of H-A; otherwise it equals cl_H(T union {u,v}) (this includes both endpoints already blue). Indeed in the first case deleting uv preserves all white components and no original force is enabled; w itself has two white neighbors in the same component. If one endpoint is blue, w forces the other, and if the white edge is a bridge w forces into both separated components. After both endpoints blue, (1) applies.
 
