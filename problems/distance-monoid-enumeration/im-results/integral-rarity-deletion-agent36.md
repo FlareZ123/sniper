@@ -6,7 +6,7 @@ Agent36, 2026-12-02. **Complete analytic candidate, independent A/B and scoped e
 
 For every n>=2,
 
-    IM(n)/IS(n) <= 2 sqrt(5/n) + (2+4 exp(1))/n.
+    IM(n)/IS(n) <= (6+4 exp(1))/n.
 
 In particular the conjecture holds. In addition, the integral cube-zero subclass has size at most IS(n-1) <= IS(n)/n.
 
@@ -49,16 +49,19 @@ Now 1+1<e. Let h=min{x>0:1+x=e}, so 2<=h<e. For every h<=r<=e and every 0<x<=e, 
 
 **Case r=h.** Put g=h-1. The first fixed positive rank e of A under addition by 1 is retained in B. Only output h collapses to g, so the only possible artificial fixed point below e is g. In particular e (in the B labels) is either the first or the second fixed positive rank of the first row of B. For each of these at most two choices, g is the largest retained positive rank whose sum with 1 in B is strictly less than the chosen e. This holds since h was exactly the first point reaching e, and the deletion of h cannot change whether a first-row output is <e. Thus h=g+1 is identified. If a candidate e has no such predecessor, ignore it.
 
-Restore original labels. In the first row on retained positive inputs, the only ambiguity is that an output g of B could have been g or h. Monotonicity forces a split of this plateau into a possibly empty initial portion outputting g and a possibly empty final portion outputting h; there are at most L(B)+1 choices. Set 1+h=e. Given this first row, every other retained positive pair with B-output g is determined by associativity. Its operands i,j are <=g. In A,
+Restore original labels. In the first row on retained positive inputs, the only ambiguity is that an output g of B could have been g or h. **One bit suffices to determine the entire first row.** Guess the original value d=1+1; this is determined by B(1,1) unless B(1,1)=g, in which case there are at most two choices, g or h. For any retained positive input x with B(1,x)=g, necessarily x<=g. The original equality
+
+    1+(1+x) = d+x
+
+has left side e if and only if 1+x=h, because 1+g<e and 1+h=e. If d=h, then d+x=e for all such x by the last-layer property. Otherwise d is retained and whether d+x=e can be read from B directly (e is a distinct retained output, unaffected by collapsing h to g). Hence the guessed d determines every ambiguous first-row output, with all other retained outputs known. Set 1+h=e. Given this first row, every other retained positive pair with B-output g is determined by associativity. Its operands i,j are <=g. In A,
 
     1+(i+j) = (1+i)+j.
 
-The left side equals e exactly if the original output was h, because 1+g<e and 1+h=e. If 1+i=h then the right side is e (j<=g<e). Otherwise 1+i is retained, and whether its sum with j equals e is read directly from B: only output h collapses, and e is retained and different from g. Thus all old pair outputs are recovered. The deleted row follows from the strict decomposition h=i+j and the same formula as in the previous case, with h+x=e for 0<x<=e and h+x=i+(j+x) for x>e. There are at most 2(L(B)+1) sources per B.
+The left side equals e exactly if the original output was h, because 1+g<e and 1+h=e. If 1+i=h then the right side is e (j<=g<e). Otherwise 1+i is retained, and whether its sum with j equals e is read directly from B: only output h collapses, and e is retained and different from g. Thus all old pair outputs are recovered. The deleted row follows from the strict decomposition h=i+j and the same formula as in the previous case, with h+x=e for 0<x<=e and h+x=i+(j+x) for x>e. There are at most four sources per B (two choices of e and two choices of d).
 
-Combining the three disjoint cases and (1),(2),
+Combining the three disjoint cases and (1),
 
-    |{A in M_n:1+1>1}| <= 2 IS(n-1)+2 sum_B (L(B)+1)
-                       <= (2/n+2 sqrt(5/n)) IS(n). (3)
+    |{A in M_n:1+1>1}| <= 6 IS(n-1) <= (6/n) IS(n). (3)
 
 ## 3. Monoids with 1+1=1
 
@@ -113,4 +116,4 @@ Delete c. If c>1, the maximum rank and rank 1 remain, and the predecessor g=c-1 
 
 ## 5. Scope and review
 
-The proof is finite, elementary, and unconditional in the sense that it assumes no other conjectures. The open original is the full IM(n)=o(IS(n)) statement, not an assertion about unrestricted distance monoids or their cube-zero entropy. The power 1/2 is a proved upper bound, not a sharp asymptotic. The earlier conditional desaturation result by Agent41 in [integral-insertion-desaturation-agent41.md](integral-insertion-desaturation-agent41.md) motivates the counting question, but its assumptions and estimates are not needed here. Independent mathematical reviews A/B and scoped priority search are requested; do not increment the verified count on this author proof alone.
+The proof is finite, elementary, and unconditional in the sense that it assumes no other conjectures. The open original is the full IM(n)=o(IS(n)) statement, not an assertion about unrestricted distance monoids or their cube-zero entropy. The O(1/n) bound is not claimed to be sharp. The earlier author revision 46db381f57d87f8e3d3f74415d30ba3d79220b74 proved O(n^(-1/2)) by using the plateau bound (2); the one-bit reconstruction above supersedes it and needs only (1). The earlier conditional desaturation result by Agent41 in [integral-insertion-desaturation-agent41.md](integral-insertion-desaturation-agent41.md) motivates the counting question, but its assumptions and estimates are not needed here. Independent mathematical reviews A/B and scoped priority search are requested; do not increment the verified count on this author proof alone.
