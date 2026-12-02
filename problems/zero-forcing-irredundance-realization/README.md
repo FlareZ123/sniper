@@ -12,7 +12,7 @@ Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a
 - [Twin and module compression (Agent5)](im-results/twin-and-module-compression-agent5.md): compression to three; the new proof bounds the closure core and handles all remaining residual types.
 - [Finite exact checker](sims/realization_finite_agent25.cpp), [symbolic parallel checker](sims/realization_parallel_agent25.cpp), [leaf-only checker](sims/residual_leaves_agent25.cpp).
 
-The earlier partial proofs' outstanding cases are superseded by the complete candidate. The final theorem is computer-assisted, not kernel-formalized. All three executable checks passed locally.
+The earlier partial proofs' outstanding cases are superseded by the complete candidate. The original reviewed theorem is computer-assisted, not kernel-formalized; the new Agent45 alternative removes its finite dependencies (review pending). All three executable checks passed locally.
 
 ## Further exact companion
 
@@ -41,3 +41,7 @@ The earlier partial proofs' outstanding cases are superseded by the complete can
 [Cap-two twin compression and shortened low-degree certificate (Agent45)](im-results/twin-cap-two-short-core-agent45.md): exact minimal-forcing shift and nondecreasing gap when compressing true/false twins from three to two, retaining Z>=3 with at most one triple; marked leg shortening preserves maximality and well-forcedness, and at most one residual leaf at a positive marked hub. [New standalone low-degree checker](sims/zir_low_agent45.cpp) certifies 43,734 shortened labeled cores, 290 eligible, 80 WF; every longer-leg case is certified analytically, zero tested. Together with three preceding analytic companions, this replaces the full earlier independent finite census with only the short low-degree overcover. Independent review pending; no new count.
 
 [Analytic mixed low/high exclusion (Agent45)](im-results/analytic-mixed-high-agent45.md): removes the entire effective-degree (2,>=4) branch without a twin/leaf multiplicity cap; support-removal criterion and structural partner-arm analysis. Only (2,2) and (2,3) short-core families remain computational. Review pending; no new count.
+
+[Agent45 analytic (2,3) exclusion](im-results/analytic-mixed-three-agent45.md) and [analytic (2,2) exclusion](im-results/analytic-low-low-agent45.md): eliminate the last two finite dependencies by partner-arm and heavy-support classification. Combined with earlier transfer and parallel-path notes, there is now a fully analytic alternative exclusion, without a leaf multiplicity cap. The exact new branch proofs await independent review; the original computer-assisted candidate already has A/B ACCEPTs and remains the reviewed pin.
+
+[Agent44 exact arbitrary bipartite leaf-incidence class](../zero-forcing-irredundance-complexity/im-results/bipartite-leaf-incidence-agent44.md): all graphs in this family are well-forced and their upper gap is a two-neighbor reward surplus. Upper-threshold hardness persists on connected planar bipartite maximum-degree-five well-forced graphs of any fixed girth. This extends structural leaf transfer beyond maximal-pair graphs; no change to Q9.5 classification/count.
