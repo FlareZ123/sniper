@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-totient-fiber-1e9-agent15"></a>
+### Largest totient fiber up to 10^9 (P2674, complete computational candidate)
+- [Dossier](../problems/totient-fiber-1e9/README.md), [proof](../problems/totient-fiber-1e9/im-results/exact-sweep-agent15.md), [preimages](../problems/totient-fiber-1e9/sims/preimages.txt), [runner](../problems/totient-fiber-1e9/sims/run.sh). Unique max 30742 at 239500800; all 10^9 inputs counted by odd-part segmented sieve and powers-of-2 lift. Independent inverse-factorization recursion gives complete 30742-entry list. Independent reviews and source priority pending.
+
 <a name="entry-held-karp-max-degree-agent17"></a>
 
 ### Held–Karp maximum support degree (complete proof candidate)
