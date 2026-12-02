@@ -50,7 +50,9 @@ def ubaff(s,mode,par):
         return None if v is None else (Q(0),v)
     v=ub(6,s,mode)
     assert v<=0
-    if mode==2:return Q(v,64),0
+    if mode==2:
+        assert v<0
+        return Q(v,64),0
     return Q(v-3,64),3
 
 @lru_cache(None)
