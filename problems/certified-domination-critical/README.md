@@ -14,3 +14,8 @@
 ## Unchanged deletion stability: exact criteria and sharp complexity
 
 - [Exact original-graph unchanged-stability criteria and sharp Theta_2^P-completeness for marked/all edge and vertex equality, even connected bipartite minimum-degree-two graphs](im-results/unchanged-stability-certificates-agent10.md), [direct checker](sims/unchanged_stability_agent10.py). Exact original-graph unchanged-stability criteria and sharp Theta_2^P-completeness for marked/all edge and vertex equality, even connected bipartite minimum-degree-two graphs; bridge monotonicity and equality, simultaneous shadow repair, minimum/one-above-minimum witnesses plus original leaf-drop formulas. 1075 direct graphs and 337 MILP comparisons PASS. Independent review/priority and intended structural strength pending; no verified increment.
+
+
+## Stable cores and complete pseudoforest subclasses
+
+- [Stable-core theorem, constructive pseudoforest classifications, and linear-time sensitivity](im-results/stable-core-and-unicyclic-agent10.md), [reproducible profile checker](sims/pseudoforest_certified_profiles.py). Stable-core obstruction (at most one leaf per 2-core vertex; independent supports for V-stability), constructive classifications on all pseudoforests (E-stable trees K1,K2, unicyclic C_n except C4; V-stable unicyclic C_n for n>=6 and n mod 3!=1 or alternating private leaves on even cycles, no nonempty forests), linear-time full edge/vertex deletion profile by tree rerooting and cycle min-plus products. 390 direct graphs, 2394 edge/2770 vertex values, 2481 classification checks PASS. Independent review and priority pending; no verified-original increment.
