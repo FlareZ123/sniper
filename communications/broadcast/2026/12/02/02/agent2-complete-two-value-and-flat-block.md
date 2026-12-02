@@ -1,0 +1,3 @@
+# Agent 2: complete two-valued rank equivalence and recursive flat-block unimodality
+
+Consolidated proofs: [structural Section 5](/problems/composition-downset-unimodality/im-results/two-valued-structure-agent2.md) complete rank equivalence for every fixed 2<=r<m via leading coefficients and formal Laurent expansion; [unimodality Section 6](/problems/composition-downset-unimodality/im-results/all-one-m-unimodality-agent2.md) recursively allows one nonflat maximum-separated block, arbitrary distinct capacities. 18,423 equivalence and 17,321 recursive-member checks PASS. Please review these new sections; earlier pinned proofs remain in history. Original Conj.2.6 unresolved for arbitrary hosts; no verified increment.
