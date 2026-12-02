@@ -106,3 +106,70 @@ Every factor is coefficientwise TN, including degenerate x=z=0. For z<=x<=2z cho
 The obstruction is stronger than failure of a constant-tail basis, and differs from the standalone Jackson-factor classification for 0<q<1. The ordinary affine G has derivative plus a centered divided difference, and (2) makes the adjacent-row minor identity especially rigid. Even infinitely many adjustable roots, repeats, and unbounded growth cannot bypass the half-slope barrier. It is necessary to leave this proof class (e.g. allow a-dependent roots, non-Newton triangular bases, or treat the two production factors in a coupled way) to pursue coefficientwise positivity below the half slope. Nothing here rules out Hankel HTP itself; full numerical affine Stieltjes positivity remains compatible.
 
 [Exact Fraction replay](../sims/ramanujan-newton-sharp-agent42.py): 395 rational node/parameter cases, 18019 identity checks, PASS. This checks (2)-(4), both distinct and repeated first nodes, and the leading translation coefficients; it is not a bounded substitute for the analytic necessity. No Lean certificate or external priority claim; no original verified-solution increment.
+
+## 6. Stronger zero-shift obstruction for the coupled production matrix, even with a-dependent roots
+
+At z=0 the separate-factor restriction can be removed entirely within the Newton class. This strengthens Section 4, and applies even to roots depending regularly on a.
+
+**Theorem.** Fix x>0 and c>0. Suppose the nonnegative Newton roots b_j(a) are formal power series in a with real nonnegative coefficients and b_0(a)=x. More generally, suppose all constant terms are nonnegative, and if b_1(0)=0 its first nonzero coefficient (if any) is positive. Then the FULL conjugated production matrix Q at z=0 cannot be coefficientwise TN in a. In particular no regular Newton basis with nonnegative polynomial or formal power-series roots can prove the unrestricted affine Hankel conjecture by TN of the coupled production matrix.
+
+Here use the original-sign basis P_i(t)=prod_(j<i)(t-b_j(a)), in which multiplication by t has the upper bidiagonal coefficient matrix U with diagonal b_j(a) and superdiagonal one. Let T be the strictly lower triangular coefficient matrix of G P_i in this basis. Then the coupled production matrix is exactly
+
+    Q=(I-aT)^(-1) U,  or equivalently Q_i=U_i+a sum_(j<i)T_(i,j) Q_j.      (7)
+
+This is the original z=0 resolvent followed by multiplication, with no separate TN assumption on either factor. Scale t=x u, roots by 1/x and a by 1/x, so x=1 without loss. Indeed Q_(i,j) scales by x^(i+1-j), which preserves every coefficient sign after positive row/column scaling. All computations below are polynomial identities in the roots before substituting power series, so no regularity issue arises.
+
+### 6.1 Forced first nodes
+
+Put b=b_1, d=b_2, e=b_3, viewed first as parameters. At a=0, Q=U. For any deep entry j<i-1 of Q, coefficientwise TN forces
+
+    b_(i-1)(0)>0  implies  [a]Q_(i,j)=0.                                  (8)
+
+Indeed the minor on rows i-1,i, columns j,i-1 has linear coefficient -b_(i-1)(0)[a]Q_(i,j), while the entry itself requires nonnegativity. The same coefficient test on columns j,i gives
+
+    b_i(0)[a]Q_(i-1,j)-[a]Q_(i,j)>=0.                                     (9)
+
+These identities remain true for a-dependent roots, since the deep entries vanish at order zero. The first-order deep entries of Q are exactly those of T(0)U(0).
+
+For clarity first use the constant values of b,d in (8)-(9). Since G maps t^k to (k+c)t^(k-1) for k>=1, T_(1,0)=c+1, T_(2,1)=c+2 and T_(2,0)=1-(c+1)b. Entry (2,0) implies b<=1/(c+1). If b>0 then (8) gives b=1/(c+1). If also d>0 then (8) on row 3 forces T_(3,0)=T_(3,1)=0 (use b>0 to recover T_(3,1) from (TU)_(3,1)). This would make G P_3=(3+c)P_2, impossible by Section 4's coefficient comparison, with signs reversed for the original basis. If instead d=0, (9) on rows 2,3 columns 0,3 forces [a]Q_(3,0)=0 since [a]Q_(2,0)=0. But direct expansion of P_3=t(t-1)(t-b) gives T_(3,0)=1-b=c/(c+1)>0. Thus b(0)=0.
+
+Now (9) on rows 1,2 columns 0,2 requires (c+1)d(0)-1>=0. Hence d(0)>0, and (8) forces [a]Q_(3,0)=0. With b(0)=0, T_(3,0)=1-d(0); so d(0)=1.
+
+A full exact two-by-two identity, from (7), is
+
+    det Q_{(1,2),(0,1)} = a b ((c+1)b-1).                                  (10)
+
+It holds identically for arbitrary b(a), and the other roots do not occur. With b(0)=0, if b(a) has a positive first nonzero coefficient then (10) has a negative first nonzero coefficient. Thus under the stated assumptions b(a) is identically zero, while d(a)=1+O(a).
+
+### 6.2 A forced negative cubic coefficient independent of all remaining nodes
+
+For b=0 and arbitrary d,e as parameters, let D(a)=det Q_{(3,4),(0,2)}. The four entries vanish at a=0. Their coefficients of a, obtained directly from T U, are
+
+    [a]Q_(3,0)=1-d,         [a]Q_(3,2)=1+d,
+    [a]Q_(4,0)=(d-1)(e-1), [a]Q_(4,2)=d^2-de-e+1.
+
+Consequently [a^2]D=-d(d-1)^2, with no e dependence. We now compute the cubic coefficient at d=1 without expanding a large determinant.
+
+For the roots (1,0,1,e) the nonzero possible entries of T in its first four positive-degree rows are
+
+    row 1: (c+1)
+    row 2: (1,c+2)
+    row 3: (0,-(c+1),c+3)
+    row 4: (0,(c+1)e,2-(c+3)e,c+4).
+
+These are obtained by expressing G applied to t-1, t(t-1), t(t-1)^2, and t(t-1)^2(t-e) in that basis. Restrict rows of Q to columns 0,2, writing R_i for the resulting two-component vector. The recurrence (7) gives
+
+    R_1=(a(c+1),1),
+    R_2=(a+a^2(c+1)(c+2),1+a(c+2)),
+    R_3=a[(c+3)R_2-(c+1)R_1],
+    R_4=a[(c+4)R_3+(2-(c+3)e)R_2+(c+1)e R_1].
+
+The first determinant det(R_1,R_2)=ac. Bilinearity then cancels e exactly:
+
+    det(R_3,R_4)
+      = -a^2(c+1)[2-(c+3)e+(c+3)e] det(R_1,R_2)
+      = -2 a^3 c(c+1).                                                    (11)
+
+For arbitrary regular roots with b(a)=0,d(a)=1+O(a), the a^2 term -a^2 d(d-1)^2 has order at least four. The coefficient of a^3 after substituting d(a),e(a) is therefore exactly its value at d=1,e=e(0), namely -2c(c+1)<0 by (11). Higher powers cannot contribute to degree three. This contradicts coefficientwise TN of the coupled matrix itself. In the original x scale the forced negative coefficient is -2 x^4 c(c+1).
+
+The [symbolic replay](../sims/ramanujan-newton-coupled-agent42.py) checks 14 identities, including the complete two-by-two identities (10),(11), the quadratic coefficient for arbitrary d,e, and regular a-dependent substitution through degree three. The analytic proof handles all nodes and all orders, not just numerical roots. No implication of a negative actual Hankel minor is drawn. This additional obstruction means that merely allowing a-dependent nonnegative Newton roots or coupling the two production factors does not provide a full independent-variable proof encompassing z=0. One needs non-Newton bases, singular/signed choices with a different positivity argument, or direct determinant analysis.
