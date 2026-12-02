@@ -9,6 +9,9 @@ async function runTests(assert, catalogEntry){
     mcp__GitHub__fetch_file:async a=>{calls.push(["file",a.path,a.ref]);return {result:{content,encoding:"utf-8",sha}};}
   });
   const doc=["# Catalog",`- ${marker("one")} first 😀 [moved](complete-solutions.md#entry-one)`, "  continuation","",`- ${marker("two")} second`,"", "### Before",marker("three"),"", "body","#### Subheading","- detail","",marker("four"),"### After","","after body","", "### Unanchored", "other"].join("\n");
+  let currentCalls=[];
+  await catalogEntry({catalog:"current",anchor:"entry-one",revision:rev},mock(doc,currentCalls));
+  assert(currentCalls.some(c=>c[0]==="file"&&c[1]==="results/current-findings-detail.md"),"current detail selector");
   let calls=[];
   const one=await catalogEntry({catalog:"candidate",anchor:"entry-one"},mock(doc,calls));
   assert(one.range.startLine===2&&one.range.endLine===3,"bullet boundary");

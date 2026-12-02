@@ -61,7 +61,7 @@ async function synthesisEntries({slug,revision=null,expectedBlob=null,line=null,
     for(const match of s.matchAll(/\]\(([^()\s]+)\)/g)){
       const raw=match[1],t=relativeTarget(raw);
       if(t===target||t?.startsWith(target+"/"))hit=true;
-      if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis)\.md#entry-[A-Za-z0-9._-]+$/.test(raw))block.links.add(raw);
+      if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis|current-findings-detail)\.md#entry-[A-Za-z0-9._-]+$/.test(raw))block.links.add(raw);
     }
     if(hit)block.matches.push(i+1);
   }

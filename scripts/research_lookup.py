@@ -17,14 +17,15 @@ INDEXES = (
     "results/candidate-solutions.md",
     "results/partial-results.md",
     "results/extended-synthesis.md",
+    "results/current-findings-detail.md",
 )
 
 
 def index_paths(rev: str) -> tuple[str, ...]:
     """Read the companion when present; keep lookup of pre-split revisions working."""
-    extension = INDEXES[-1]
-    tracked = git("ls-tree", "--name-only", rev, "--", extension).splitlines()
-    return INDEXES if extension in tracked else INDEXES[:-1]
+    companions = INDEXES[5:]
+    tracked = set(git("ls-tree", "--name-only", rev, "--", *companions).splitlines())
+    return INDEXES[:5] + tuple(p for p in companions if p in tracked)
 # The canonical catalogs use simple inline Markdown links. This is intentionally
 # not a general Markdown parser; reference links, raw URLs and ordinary anchors are not audited.
 INLINE_LINK = re.compile(r"\]\(([^()\s]+)\)")

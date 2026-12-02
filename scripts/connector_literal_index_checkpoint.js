@@ -69,7 +69,7 @@ async function commitLiteralIndexCheckpoint({
 portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null) {
   const repository="FlareZ123/sniper";
   const allowed=new Set(["results/README.md","results/complete-solutions.md",
-    "results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md",
+    "results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md","results/current-findings-detail.md",
     "problems/README.md"]);
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
   if(!hash(revision)||typeof message!=="string"||!message.trim())throw Error("Full base revision and message required");

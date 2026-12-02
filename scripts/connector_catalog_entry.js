@@ -4,9 +4,9 @@
 // Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
 async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null}={}, api=tools){
-  const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md"};
+  const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const repository="FlareZ123/sniper";
-  if(!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial or extended.");
+  if(!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial, extended or current.");
   const search=slug!==undefined;
   if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
@@ -114,7 +114,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
   if(offset>chars.length)throw new Error("Offset exceeds excerpt length.");
   const next=offset+limit<chars.length?offset+limit:null;
   const links=new Set();
-  for(let i=b.start;i<end;i++)if(visible[i])for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g))if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis)\.md#entry-[A-Za-z0-9._-]+$/.test(m[1]))links.add(m[1]);
+  for(let i=b.start;i<end;i++)if(visible[i])for(const m of lines[i].matchAll(/\]\(([^()\s]+)\)/g))if(/^(?:complete-solutions|candidate-solutions|partial-results|extended-synthesis|current-findings-detail)\.md#entry-[A-Za-z0-9._-]+$/.test(m[1]))links.add(m[1]);
   return {revision:rev,blob:file.sha,path,...record(marker,b,end),
     catalogLinks:[...links].slice(0,30),catalogLinkCount:links.size,
     page:{offset,limit,totalCodePoints:chars.length,nextOffset:next},

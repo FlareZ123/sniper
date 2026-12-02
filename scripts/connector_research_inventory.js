@@ -29,8 +29,9 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   const sources = ["problems/README.md", "results/README.md", "results/complete-solutions.md", "results/candidate-solutions.md", "results/partial-results.md"];
   const [rootTree, documents] = await Promise.all([getTree(rev), Promise.all(sources.map(p=>getDocument(p,rev)))]);
   // The root link is present from the split revision onward; older revisions lack it.
-  if (documents[1].includes("](extended-synthesis.md")) {
-    const path = "results/extended-synthesis.md";
+  for (const name of ["extended-synthesis.md", "current-findings-detail.md"]) {
+    if (!documents[1].includes("]("+name)) continue;
+    const path = "results/"+name;
     documents.push(await getDocument(path,rev));
     sources.push(path);
   }

@@ -59,7 +59,7 @@ For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio 
 ## Research
 
 - [Open problem portfolio](problems/README.md): precise problem identity, current status, strongest result and next obligation.
-- [Established mathematical results](results/README.md): authoritative synthesis and sole verified distinct-solution count; linked [complete ledger](results/complete-solutions.md), [candidate catalog](results/candidate-solutions.md), [partial catalog](results/partial-results.md) and [extended synthesis](results/extended-synthesis.md).
+- [Established mathematical results](results/README.md): authoritative synthesis and sole verified distinct-solution count; linked [complete ledger](results/complete-solutions.md), [candidate catalog](results/candidate-solutions.md), [partial catalog](results/partial-results.md) [extended synthesis](results/extended-synthesis.md) and [detailed current findings](results/current-findings-detail.md).
 - [Shared computational reproduction](sims/README.md).
 
 Follow the full [portfolio and results maintenance guide](docs/portfolio-and-results.md). Keep the portfolio one contiguous three-column table, escape mathematical pipes, and normally keep rows at most 2 KiB. Preserve unique evidence, review pins and stable explicit catalog anchors; reconcile all affected current mathematical summaries in the same commit. Optional diagnostics and literal row editors are described in the guide. Never treat diagnostics as a research approval gate or proof review.

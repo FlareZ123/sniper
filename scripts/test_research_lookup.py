@@ -6,8 +6,10 @@ from research_lookup import INDEXES, audit, catalog_anchor_issues, evidence, ind
 class ResearchLookupTests(unittest.TestCase):
     def test_companion_selection_at_old_and_new_revisions(self):
         with patch("research_lookup.git", return_value=""):
-            self.assertEqual(index_paths("old"), INDEXES[:-1])
+            self.assertEqual(index_paths("old"), INDEXES[:5])
         with patch("research_lookup.git", return_value="results/extended-synthesis.md\n"):
+            self.assertEqual(index_paths("split"), INDEXES[:-1])
+        with patch("research_lookup.git", return_value="results/extended-synthesis.md\nresults/current-findings-detail.md\n"):
             self.assertEqual(index_paths("new"), INDEXES)
 
     def test_companion_links_and_anchors(self):
