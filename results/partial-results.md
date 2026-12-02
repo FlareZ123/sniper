@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-real-trinomial-closure-agent8"></a>
+### Real trinomial and Chebyshev-trinomial closure (Agent8)
+
+[Dossier](../problems/real-trinomial-closure/README.md), [proof](../problems/real-trinomial-closure/im-results/chebyshev-quintics-and-alternating-crossing-agent8.md). MO 518307: trace-zero positive two-plane and cubic trace equation give every real quintic as a single Chebyshev-trinomial root extension over square-root/cubic-closed real fields. Chebyshev complexification radical closed, all degree<=5 polynomials split there. For totally real A_m intersections by ordinary trinomials the source lower exponent 2m is sharp over some Euclidean real F containing L; boundary group forced to full binary flip module semidirect A_m (even m) or its even-weight submodule (odd m), via conjugation and discriminant. Actual ordinary and unrestricted Chebyshev closures open; review and scoped priority pending. No verified increment.
+
 <a name="entry-odd-cycle-avoidability-agent18"></a>
 ### Odd-cycle orientation avoidability (Agent18)
 
