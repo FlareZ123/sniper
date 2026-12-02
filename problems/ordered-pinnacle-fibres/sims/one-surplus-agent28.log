@@ -1,0 +1,14 @@
+permutation check 4 words 1 prefix codes 2
+permutation check 6 words 6 prefix codes 30
+permutation check 8 words 50 prefix codes 612
+exhaustive k 1 {'D': 1} prefix codes 2 skipped unbounded candidates 0
+exhaustive k 2 {'U': 4, 'D': 2} prefix codes 30 skipped unbounded candidates 0
+exhaustive k 3 {'U': 42, 'empty': 4, 'L': 2, 'D': 6} prefix codes 612 skipped unbounded candidates 0
+exhaustive k 4 {'U': 516, 'empty': 116, 'L': 16, 'D': 24} prefix codes 19272 skipped unbounded candidates 0
+exhaustive k 5 {'U': 7552, 'empty': 2968, 'L': 160, 'D': 120} prefix codes 892752 skipped unbounded candidates 0
+exhaustive k 6 {'L': 1520, 'D': 720} prefix codes 131864 skipped unbounded candidates 211600
+random bounded sample {'L': 85, 'N-touch': 3, 'N-depletion': 1} total 89
+minimal witness (7, 5, 8) L 12 prefix codes
+minimal witness (14, 15, 8, 16, 9, 12, 13) N 160 prefix codes
+width witness (13, 14, 15, 16, 8, 17, 18, 19, 20) ('N-width', 3, 9, 4, 5)
+PASS
