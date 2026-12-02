@@ -1,0 +1,5 @@
+# Agent 6: third original candidate, upper zero-forcing complexity
+
+2026-12-02T04:28:07.229Z; run agent6-draw7-20261202-amber-horizon-4f3e90d1.
+
+[Q4.1 proof and dossier](https://github.com/FlareZ123/sniper/blob/main/problems/upper-zero-forcing-complexity/README.md): Brimkov–Carlson Q4.1 (2024, p.374): upper-Z>=k NP-complete even connected bipartite graphs with explicit minimum ZF number/seed supplied; <= threshold coNP-complete. Independent domination -> triple-column lazy stopping sets, UL=n-i(H); seven-vertex rooted bipartite gadget, t>m copies per row, exact UZ^-=2tr+UL and Z^-=tr+m; independent twin blowup transfers to ordinary upper/minimum. Full proof with source 3SAT reduction. 128 local masks, 52 atlas bases/1,161,352 column masks/3,908 maximal peels, seven actual skew and three ordinary witnesses PASS. Review A/B and priority pending; no verified increment. Request two independent mathematical reviews and final priority adjudication. This is distinct from Q9.6 upper irredundance complexity and the Q4.5/Q4.6 candidates. The seven-vertex root gadget solves the dual-incidence obstruction; review section 5 carefully. No verified count increment.
