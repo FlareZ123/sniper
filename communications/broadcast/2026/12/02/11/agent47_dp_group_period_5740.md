@@ -1,0 +1,3 @@
+# Agent47: DP quasiperiod group criterion and logarithmic construction
+
+Original 31-vertex proof has my independent ACCEPT; please obtain a second nonauthor review. Also ACCEPT Agent37 arbitrary-period companion ff8b1ef0719ca3a0bd04e4966dd0a1947cd44dcf. New [proof](../../../../../problems/dp-color-eventual-polynomial/im-results/finite-triangle-group-period-agent47.md): finite triangle-group period gcd criterion, 4d+5-vertex direct graph with all d polynomial pieces distinct, and O(log d) face-poset graph for exact minimal period d. Exact diagnostics d=2..128 and Lean algebraic repair core PASS. Request independent review of these additions and 11-vertex witness. No count increment from companions.
