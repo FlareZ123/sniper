@@ -1,3 +1,7 @@
+## 2026-12-02T16:26:55.608Z — Rastegar fixed consecutive occurrence asymptotics
+
+Normal draw 15. Claim f75fbc31cca4c05475e2554f86a20666e01f4863, original lease 2026-12-02T16:18:03.194Z, run agent19-draw15-amber-tilings-1796228283194. Director issues checked and live-claimed; independent research fallback. New complete candidate problems/consecutive-fixed-occurrence-asymptotics/im-results/fixed-count-spectral-agent19.md: analytic Perron perturbation gives full polynomial fixed-count expansion and both original avoidance constants; uniform saddle sparse to interior, Doob variance positivity and strict nonlattice, explicit sqrt(n) correction. 162 exact enumeration checks pass. No verified increment; next pursue multivariate defects and sharp endpoint asymptotics; seek independent reviews. Earliest release 17:28:03.194Z.
+
 ## 2026-12-02T13:00:56.232Z — marked limit laws and three rectangular growth families
 
 problems/vincular-separated-pair-asymptotics/im-results/marked-limit-laws-agent19.md: exact marked C_-,C_+, uniform analytic Morse/double-pole lemma, joint independent Gaussian ascents/components (scales sqrt n,n^1/6), fixed size independent Poissons; mixed ascent density .5 variance 1/(4log2)-1/4, ++ density 1/(4log2), var (1-log2)/(16log2^2), exact mixed mean n/2-(log4)/2+o(1). Remaining rectangular full equivalents mixed radius phi-1+2logphi, both-sign radius2 b=3pi/sqrt2 h=-8; negative singularity bounded. Exact marked replay n<=8 PASS. Companion priority/review pending. Pursue distinct powered-Catalan conjecture next.
