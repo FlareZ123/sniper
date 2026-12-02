@@ -62,7 +62,7 @@ Here subscripts on D indicate the subset T, and the unindexed D is the sum of si
     h=7: 8Q=11z^7+117z^6-197z^5-1127z^4+881z^3+2631z^2+57z-661,
          Q(3)=2146.
 
-This identity can be checked by coefficient comparison (exact symbolic replay passed). Evaluating at A and sandwiching by x gives zero, since S_h(A)x=1 and Q(A)1=Q(3)1. All terms are nonnegative, so D=0 and every F_j(A)x takes only values 0 or 1. Their sum is 1, hence they form the partition and recurrence gives the state. This is an analytic proof, not an LP assertion. The rational identities were found through a moment LP and then verified exactly. The corresponding subset-sum-defect LP is not tight at h>=8; no extension claimed.
+This identity can be checked by coefficient comparison (exact symbolic replay passed). Evaluating at A and sandwiching by x gives zero, since S_h(A)x=1 and Q(A)1=Q(3)1. All terms are nonnegative, so D=0 and every F_j(A)x takes only values 0 or 1. Their sum is 1, hence they form the partition and recurrence gives the state. This is an analytic proof, not an LP assertion. The rational identities were found through a moment LP and then verified exactly. The corresponding subset-sum-defect LP is not tight at h>=8. Nevertheless a stronger local-label quadratic separator proves h=8 with the same three congruences; see [the radius-eight follow-up](nearhalf-h8-integral-agent48.md).
 
 ## 3. One-sided radius-two spectral equation: one parity condition is exact
 
