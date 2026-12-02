@@ -1,6 +1,6 @@
-# A=0 q-SGS: four leading displacement bands of the central kernel
+# A=0 q-SGS: five leading displacement bands of the central kernel
 
-Agent 20, 2026-12-01, Director issue #1303. This strengthens the leading-displacement theorem in [Agent 21's manuscript](rank-pair-newton-agent21.md) (input blob d260d4d38a9319f583620fbde1acce32d4d7db76). The 2026-12-02 extension in Section 6 proves the fourth (third-excess) band by two source-edge cancellations. This is an all-order polynomial sign theorem, not a resolution of the full two-sided gap-Newton conjecture or the original mixed Sokal conjecture. Independent review and external priority remain pending.
+Agent 20, 2026-12-01, Director issue #1303. This strengthens the leading-displacement theorem in [Agent 21's manuscript](rank-pair-newton-agent21.md) (input blob d260d4d38a9319f583620fbde1acce32d4d7db76). The 2026-12-02 extensions in Sections 6--7 prove the fourth and fifth bands by source-edge and triangular-denominator cancellations. This is an all-order polynomial sign theorem, not a resolution of the full two-sided gap-Newton conjecture or the original mixed Sokal conjecture. Independent review and external priority remain pending.
 
 ## Statement
 
@@ -13,7 +13,7 @@ Write q=1+r, G_u=prod_(h=0)^(u-1)(1+B(q^h-1)), g_u=q^binom(u,2) prod_(h=1)^u(q^h
 
 This is the same K as in Agent 21, Section 6, with L=K diag(g_v) and W_u=G_u g_u satisfying K_{u,v}=W_u K_{v,u}/W_v. The latter follows from the symmetric rank-pair expansion in Section 2 of the pinned manuscript. For increasing nonnegative lists U,V of the same length, let delta=sum_a |u_a-v_a|.
 
-**Theorem.** All four coefficients [B^delta], [B^(delta+1)], [B^(delta+2)] and [B^(delta+3)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; the next two bands are proved in Sections 1--4 and the new third-excess band in Section 6. Every B^b coefficient with delta>=b-3 is therefore nonnegative, regardless of order or index size. Higher excess above displacement remains open in general; the complete fixed-degree bands are treated in the [quartic Gram](quartic-rank-pair-agent20.md) and [translation certificate](translation-certificate-agent20.md) manuscripts.
+**Theorem.** All five coefficients [B^delta], [B^(delta+1)], [B^(delta+2)], [B^(delta+3)] and [B^(delta+4)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; the next two bands are proved in Sections 1--4 and the third- and fourth-excess bands in Sections 6--7. Every B^b coefficient with delta>=b-4 is therefore nonnegative, regardless of order or index size. Higher excess above displacement remains open in general; the complete fixed-degree bands are treated in the [quartic Gram](quartic-rank-pair-agent20.md) and [translation certificate](translation-certificate-agent20.md) manuscripts.
 
 ## 1. Exact upper entry coefficients
 
@@ -288,3 +288,141 @@ The old initial two rise-two weights were each q^(h-1). Hence the negative resid
 This is **exactly** the special-edge coefficient reserved in the H=M summand. Thus every such negative term is canceled with equal polynomial weight, without reusing any compensation from Section 6.2. The factors R_M(0) agree. All other terms at total excess three, and all lower bands, are nonnegative. Lists with e>=2 start at delta+4 and cannot enter. Equations (7) and (10) now prove the theorem for every minor of K; multiply by the nonnegative g column factors for L.
 
 The [replay](../sims/third-displacement-agent20.py) proves the four independent-symbol identities and checks the two injections on small index families (1,880 negative length-three families and 2,059 denominator-residue pairs, all distinct valid images). The injections and weight identities above establish the unbounded path argument. The new all-order cutoff is delta<=b-4 for the remaining B^b coefficient, rather than delta<=b-3. This materially shrinks the residual finite-to-infinite template problem for every fixed b and, unlike a fixed-B computation, adds a whole unbounded displacement band. The full unrestricted A=0 and original mixed conjectures remain open; independent review and external priority pending.
+
+
+## 7. The fourth excess band: two-source compensation and blocked-source absorption
+
+**Theorem (2026-12-02, Agent 20).** At arbitrary order and displacement, every coefficient through B^(delta+4) of every central K or L minor is nonnegative in r=q-1. Thus the general remaining displacement cutoff for a fixed B^b band is delta<=b-5. This is an analytic all-index result; Section 7.1 uses one fixed rational polynomial identity verified exactly in independent symbols. No finite-index inference is used.
+
+### 7.1 The exact fourth-order triangular entry identity
+
+Retain the upper network of Section 6, and add an ordinary source edge of length/rise four with weight B^4 c_4(u), where
+
+    c_j(u)=q^(ju-j(j+1)/2) {u choose j}_q.
+
+Use distinct special source edges of lengths two and three with total weights (display their two degrees as separately labelled edges)
+
+    length 2: B^3 zeta_u - B^4 zeta_u chi_u,
+    length 3: B^4 eta_u,
+    zeta_u=q^(4u-7)(q^u-1)[u-1],
+    chi_u=q^(2u-6)[4]-q^(u-4)[2]-1,
+    eta_u=q^(5u-12)(q^u-1)[u-1][u-2].
+
+An edge of length j is present only for u>=j. The seemingly Laurent expression zeta_u chi_u is a polynomial even at u=2,3; at u=2 chi_u=q. Write A for the new path matrix (now with one signed edge type), T_(u,v)=B^(v-u)A_(u,v) for u<=v, zero below, and D_u=T_(u,u). Define the same symmetric triangular kernel (6). Then
+
+    K_(u,v)-mathcal K_(u,v)=O(B^(|v-u|+5)).                 (11)
+
+Here is a compact independent-symbol certificate of (11). Use X_k,Y_k,R,E,Q,b from Section 6.1, now allowing k=4; set U=az=q^u. Put
+
+    x=U/q^2 b(U/q^2),       y=U/q^2 b(z/q^2),       w=U/q^2 b(U/q),
+    x2=U^2/q^5 Q(U/q^2,2),  y2=U^2/q^5 Q(z/q^2,2),  w2=U^2/q^5 Q(U/q,2),
+    A0=U^2/q^3-1,
+    c1=x+y-w,
+    c2=x2+y2-w2-c1 A0+xy-w(x+y)+w^2,
+    E_j=E(a^2 z,z/q^2,s-2,j),  j=1,2,
+    R2=r^2 a^4 z^2/q Q(U/q^2,2) product_(j=0)^3 b(z/q^j)/(b(aq)b(aq^2)),
+    Z2=r(q+1)U^4/q^7 Q(z,2),
+    Z3=r(q+1)(q^2+q+1)U^5/q^12 Q(z,3),
+    chi=U^2/q^6 b(q^4)-U/q^4 b(q^2)-1.
+
+The required rational identity in the four *independent* symbols q,a,z,s is
+
+    X_4 = Y_4 + Z2(E_1-chi) + Z3 + R(E_2+E_1 c1+c2) + R2.    (12)
+
+Multiply the difference by 24 q^64 product_(j=1)^4(aq^j-1) [product_(j=1)^4(q^j-1)]^4. The [exact algebra replay](../sims/fourth-displacement-agent20.py) adds the 28 term numerators in Q[q,a,z,s], by exact polynomial cancellation and coefficient comparison; the sum is identically zero. This is a fixed symbolic identity, not an interpolation or numerical parameter test.
+
+For clarity, the right side is exactly the fourth-excess coefficient of the triangular kernel divided by p_(u,v). Its h=u term is Y_4 plus the three special-edge contributions, by the Gaussian cancellation in Section 6.1. The h=u-1 term has leading normalized weight R. Set h=u-1. In its ratio T_(h,u) T_(h,v)/D_h times W_u/W_h, the ordinary cutoff product of the assigned path h->u, together with the factor a_h of W_u/W_h, cancels the diagonal ordinary cutoff product. The remaining cutoff is product_(t=v)^(2h-1)a_t, with coefficients E_j. Relative to the ordinary cutoff product, the first two source coefficients of the three upper entries (h,u),(h,v),(h,h) are respectively x, y, w and x2-x A0, y2-y A0, w2-w A0, since the first source edge omits the highest cutoff mark a_(2h-1). Dividing the two numerator series by the diagonal gives c1,c2 exactly. For h=u-2 only the leading coefficient is needed. The ratio p_(u-2,u)p_(u-2,v)/p_(u,v) times W_u/W_(u-2) at B=0 equals R2, by the Gaussian factorial formula; all other h cost at least six excess degrees. In particular R and R2 vanish respectively when s<2 and s<4 by their factors, precisely the missing intermediate paths. All Gaussian factors with j>s vanish, as in Section 6.1; the row zero and out-of-support cases are immediate. The exact identities through degree three were already verified there, so (12) proves (11) in the upper half, and W symmetry proves it in the lower half. Each determinant product has absolute displacement at least delta. Consequently it suffices to prove the new triangular kernel's minors through B^(delta+4).
+
+### 7.2 Ordinary long-edge signs through degree four
+
+In this subsection ignore all special edges. Expand ordinary rise-one weights into unmarked/marked edges, and use LGV over the polynomial ring. Through degree four at most one source edge has length at least three. As in Section 6.2 it cannot overtake an earlier source; for length three only the next source one column later can overtake it. That source must take two rise-two steps. The same length-two plus length-one replacement of Section 6.2 is injective and has nonnegative weight surplus; any extra degree-one mark must be on an unaffected path or an unaffected tail, and is carried along unchanged. Thus all ordinary length-three negative families are compensated by families with exactly one ordinary length-two edge, a length-one edge on the next source, and at most one additional mark. Their images identify the inverse uniquely even if another source has a length-one edge, since the required sources are consecutive.
+
+For an ordinary length-four edge starting at (t,0), t=-u, the only possible overtaker is again the next source (t+1,0). At column t+4 its height w is 5 or 6: either two rise-two and one rise-one steps, or three rise-two steps. A source at t+2 has height at most four and cannot equal the long edge's endpoint, hence its height is at most three. Other later sources are lower. Earlier paths are strictly above both designated paths at column t+4: they start above the overtaker and ordinary increments cannot reverse order without meeting. Hence at t+3 an earlier path has height at least four, and at least five when w=6.
+
+Replace the first long edge by an ordinary length-two edge to (t+2,2), then increments (1,2) if w=5 and (2,2) if w=6, reaching (t+4,w). The overtaking path instead uses a length-two edge from (t+1,0) to (t+3,2), then a rise-two edge to (t+4,4). Exchange the two tails at column t+4. If there is a source at t+2, it ends this window at height at most three. Canonicalize its prefix to (1,2) if its height is three (the only alternative is (2,1)); leave its (1,1) prefix unchanged when height is two. All other paths are unchanged. At t+2 earlier paths have height at least three, and other later sources are at height zero; at t+3 the two new designated paths have heights 3 or 4 and 2, the source at t+2 has height at most one, the source at t+3 has height zero, and earlier paths are above the new highest designated height by the preceding bound. Thus the image is vertex-disjoint. From t+4 onward all vertices are preserved, and all endpoints are sorted. The only possible coalescences of preimages are the three overtaker prefixes for w=5, and the two canonicalized prefixes of the source at t+2. No other information is lost. Image families contain exactly two ordinary length-two source edges on consecutive sources, so they are disjoint from all length-three compensation images.
+
+The weight comparison is explicit. Write C={u choose 2}_q {u-1 choose 2}_q and Q4={u choose 4}_q. For w=6 the new two-source local weight is q^(7u-19) C, while the old two-source local weight is q^(7u-19) Q4. If the third path has height three, its two old prefixes have total weight [2] times its new prefix weight (the earlier double has weight q times the later one). Thus even summing all preimages costs at most q^(7u-19)[2] Q4 times the common third-path weight. For w=5 the new two-source weight is q^(6u-16) C. The sum of the three old two-source weights is q^(6u-17)[3] Q4; the same possible third-path multiplicity [2] applies. Both inequalities follow from
+
+    C >= {u choose 2}_q {u-2 choose 2}_q = {4 choose 2}_q Q4
+    {4 choose 2}_q >= [2],
+    q {4 choose 2}_q - [2][3]
+        = (q^3-1)+(q^4-q)+(q^5-q^2) >= 0  at q=1+r.
+
+The first inequalities even hold coefficientwise in q by Gaussian Pascal. For w=5 the last displayed polynomial is nonnegative in r. These comparisons cover the case of absent third source as well. This proves every ordinary upper minor nonnegative through degree four. In a product of two upper minors the same compensation applies: at most one side can have a length-three or length-four edge through total degree four. It uses no special edges or special-edge families.
+
+### 7.3 Organizing the second-order triangular denominator
+
+Use Cauchy--Binet (7). With M_a=min(i_a,j_a), H<=M aligned, and deficit e=sum(M_a-h_a), pull out B^(delta+2e). Assign each position to an equal-column side at H=M (I in ties). Cancel all assigned equal pivots as in Section 6.3. For e=0 this removes every diagonal denominator. For e=1 at position p let m=M_p and h=m-1; the list is admissible only when h>=0 and h is not another entry of M. Every other denominator cancels and R_H=R_M U_h, with U_h=W_(h+1)/W_h. If h=0 the assigned path h->m is unsupported and the summand vanishes. For e=2 only degree zero of the residual product matters, with diagonal constants one and ordinary leading path matrices, so all these terms are nonnegative. Higher deficits cannot contribute.
+
+For e=1 we need the two upper minors through residual degree two, and they contain no special or long edges of length >=3. A length-two source edge can be expanded into its two consecutive rise-one edges without creating a collision: at its skipped column every earlier path has height at least two, and any later source there has height zero; this also works when two length-two source edges occur. Hence every surviving family is sorted and is uniquely an unmarked ordinary disjoint path family plus choices of initial source edges and ordinary marks. For an ordinary path from (-h,0) to (0,v), let L be the length of its initial consecutive rise-one run. Its ordinary rise-one mark product P_(h,v)=product_(t=v)^(2h-1)a_t is independent of the actual path, by the exponent observation in Section 6.1. Relative to this ordinary cutoff product, allowing the two ordinary source edges gives the factor through degree two
+
+    F_h(L)=1+B eps_1 c+B^2(eps_2 b-eps_1 c A0),
+    c=q^(h-1)[h], b=q^(2h-3){h choose 2}_q,
+    A0=q^(2h-1)-1, eps_j=1_{L>=j}.
+
+This follows because a source edge of length j replaces precisely the first j ordinary unit steps, whose exponents are 2h-j,...,2h-1; all remaining choices are ordinary. The diagonal D_h is P_(h,h) F_h(h) through degree two. Write ell and j for the initial rise-one lengths of the designated paths on the assigned and unassigned sides respectively. The assigned path h->m has exactly one rise-two step; its cutoff is P_(h,h)/a_h. Thus a_h in U_h cancels the entire diagonal ordinary cutoff, and the local factor for this pair of unmarked families is, after the common B^(delta+2) R_M extraction,
+
+    U_h(0) times their unmarked q^double weights times
+    P_(h,v) F_h(ell) F_h(j) / F_h(h).                       (13)
+
+All unaffected path weights can be carried along as polynomial nonnegative factors through the degrees needed. In particular they are independent of this local quotient. The two designated paths have first/only rise-two step at positions ell+1 and j+1; the rest of the unassigned path may have additional rise-two steps.
+
+Let t1=1_{ell>=1}+1_{j>=1}, t2=1_{ell>=2}+1_{j>=2}. The quotient in (13) has constant one, linear coefficient (t1-1)c, and quadratic coefficient
+
+    (t2-1)b + (1-t1)c A0
+        + (1-t1+1_{ell>=1}1_{j>=1})c^2.                   (14)
+
+When t1=2, the unassigned path starts with a unit step, so P_(h,v) contains a_(2h-1)=1+B A0. Its linear factor cancels the negative -c A0 in (14) exactly; all other ordinary marks remain nonnegative. When t1=1, the linear coefficient and the A0,c^2 terms vanish. Therefore, except for the case ell=j=0, the sole negative residual through degree two is -b for (ell,j)=(1,0),(0,1),(1,1). For t1=0 the quotient is 1-B c+B^2(c^2+c A0-b). We now absorb these residuals and the signed special source edges in e=0 simultaneously.
+
+### 7.4 Unblocked special length-two edges and the two zero-start paths
+
+In an e=0 pair of sorted path families (with assigned pivots removed), a special length-two edge of source m>=2 on its unassigned side corresponds to an ordinary path beginning with two unit steps. Write h=m-1. First suppose h is not in M (unblocked).
+
+There is an exact bijection between these base families with the marked position p and e=1 unmarked pairs at deficit p with ell=j=0. In the forward direction from e=1 move both designated sources from -h to -m, replace their first double by two unit steps, and remove the now all-unit equal pivot on the assigned side. On the other side the first two unit steps can be compressed into the special length-two edge. This is Section 6.3's map. Conversely insert the unique all-unit pivot at m on the assigned side, expand the special edge on the unassigned side, and compress the first two unit steps of both paths into a double at source h. The equality pivot is disjoint from every other ordinary sorted path: earlier sources remain strictly above its unit-rise line; later sources with smaller endpoints remain strictly below (their height minus the unit-rise line is nondecreasing). The source h is free because h is not in M, and all other vertices after the first double are preserved. This proves surjectivity as well as injectivity. It also covers residual families of different sizes on the two sides. All assigned pivot removals are the same except at p.
+
+For each matched pair, factor out the same unassigned cutoff P_(h,v), unchanged other-path weights and R_M, and the same tail q-weights. Its local e=1 constant weight is C=U_h(0) q^(2h-2); its special e=0 weight is zeta_m=C c. In the special length-two term the remaining ordinary cutoff is exactly P_(h,v), since m=h+1. Including the signs and excess degrees, the combined local series through degree four is
+
+    B^2 C (1-B c+B^2(c^2+c A0-b))
+       + B^3 zeta_m - B^4 zeta_m chi_m
+       = B^2 C + B^4 C q^(2h-4){h choose 2}_q.              (15)
+
+The exact identities are
+
+    c+A0-chi_m = q^(h-3)[h-1],
+    c(c+A0-chi_m)-b=q^(2h-4){h choose 2}_q.
+
+They follow by summing geometric series and [h][h-1]=[2]{h choose 2}_q, and are also checked in the independent-symbol replay. The apparent negative q exponents at h=1 multiply zero, and at h=2 the final expressions are polynomial. The common factors are nonnegative. Thus both the third- and fourth-degree signed special length-two weights are absorbed, leaving the explicit positive fourth-degree reserve in (15).
+
+The (ell,j)=(1,0) residue of (14) maps injectively to this reserve: interchange the first two increments on the assigned path from (1,2) to (2,1). The assigned path is still sorted and disjoint; at the first new vertex, earlier sources start at least two columns before -h, hence have height at least three, and later sources cannot meet height two there. All later vertices and the other path are unchanged. The q-weight of the original assigned double is 1/q times that of the new one. Since b/q=q^(2h-4){h choose 2}_q, its negative magnitude equals the fourth-degree reserve in (15). The inverse is uniquely determined by the two initial increments, and no reserve is used twice. This argument needs h>=2; otherwise b=0 and the case is absent.
+
+For (ell,j)=(0,1) or (1,1), move both sources to m as before, replacing the first double by two unit steps; the assigned path becomes the unique equal pivot and is removed. The unassigned path's initial single followed by its first double becomes three consecutive unit steps from -m; compress these into the special length-three edge. All vertices beyond its endpoint are unchanged. The inserted unit prefix is disjoint: earlier sources are at least one column before -m and are strictly higher along this prefix, and later sources cannot overtake it before its end since h is absent and their maximum rise from t+2 to t+3 is two. The resulting family is sorted. There are at most two preimages of each such special length-three family, specified by ell=0 or 1; the unassigned path's original prefix is fixed. With the common tail weights omitted their total negative magnitude is bounded by
+
+    (q^(5h-6)+q^(5h-7))(q^(h+1)-1){h choose 2}_q
+       = eta_m.
+
+Indeed U_h(0)=q^h(q^(h+1)-1), the assigned and unassigned double weights are q^(h-1-ell), q^(h-2), and b=q^(2h-3){h choose 2}_q. This uses exactly the positive special length-three edge weight at m. These families have h absent from M, so no length-three inversion at this source is possible. Any unused weight is positive.
+
+### 7.5 Blocked special length-two edges and special length-three inversions
+
+Now consider an e=0 sorted special length-two base family with source m and h=m-1 *in* M. There is no deficit-one intermediate list at m. Nevertheless a different exact local compensation is available.
+
+Let p be the position of m, and let p-1 be the position of h (they are consecutive integers). On the assigned side for p, its column is m, so the preceding column, at position p-1, is exactly h: it lies between h and m-1. The h source is retained in exactly one of the two residual minors. If it is retained on that assigned side it has equal endpoint h and hence starts with a unit step. Otherwise it is retained on the same side as the special edge at m. It then also starts with a unit step, since a double from source h would meet the special length-two endpoint at height two. The same statement holds after expanding the special edge into its two ordinary unit steps; this expansion creates no collisions by the length-two observation above.
+
+In this base family mark the special edge at m with its B^3 weight zeta_m, and on the retained h path choose either (i) the ordinary length-one source mark of weight c=q^(h-1)[h], or (ii) the ordinary rise-one mark of weight A0=q^(2h-1)-1 on its first step. These are distinct degree-four positive families with the same unmarked weights. Their combined surplus after absorbing the negative special length-two B^4 weight is exactly
+
+    zeta_m(c+A0-chi_m)=zeta_m q^(h-3)[h-1].                (16)
+
+This is polynomial nonnegative, including h=1,2 as noted above. Each reserve is attached to one special source m and its uniquely determined retained h path, so no degree-four family with one special length-two mark is used for two different blocked sources.
+
+Finally a special length-three edge at m can cause a negative family only when the next source h=m-1 is on the same residual side and takes two doubles, exactly as for ordinary length three. In particular h belongs to M, i.e. the source is blocked. Apply Section 6.2's path exchange but use the special length-two edge at m and an initial unit step at h. In the resulting sorted base family the two following steps (at column t+2) are doubles. The old negative weight, with the common tail weights omitted, is eta_m q^(2m-5). The surplus (16) multiplied by the two new double weights is
+
+    zeta_m q^(h-3)[h-1] q^(2m-6)
+      = eta_m q^(2m-5),
+
+an exact identity. Thus the negative special length-three family is paid by the blocked-source reserve. The inverse is unique from m, h and the two double steps; any reserve not used is nonnegative. Special length-three sorted families with blocked h need not be used, and unblocked ones were allocated only in Section 7.4. The ordinary long-edge compensations of Section 7.2 use neither special length-two nor special length-three edges, so there is no overlap.
+
+### 7.6 Exhaustion and result
+
+All e=0 contributions through degree four either have only ordinary marks/edges (Section 7.2), one signed special length-two or one special length-three edge (Sections 7.4--7.5), or the positive accompanying degree-one marks on unaffected paths. No two special edges, or a special edge and an ordinary long edge of length >=2, can occur within the degree budget. At e=1, (13)--(14) enumerate every potentially negative contribution; (15) absorbs the two-zero-start case and the (1,0) residue, and the unblocked special length-three edge absorbs (0,1),(1,1). Other coefficients in these summands are nonnegative. At e=2 only the positive leading path weights occur. This accounts for every determinant term after LGV, pivot cancellation and Cauchy--Binet, with each compensating weight used at most once. The common R_M factors and unaffected polynomial path weights are nonnegative in the degree ranges where they are carried, and all degree-four reserves are used only with their constant factors. Hence all coefficients of the triangular kernel minors through B^(delta+4) are nonnegative in r. By (11) the same holds for K, and multiplying by the positive g columns proves L.
+
+The [replay](../sims/fourth-displacement-agent20.py) verifies the generic rational identity, the local scalar identities, the finite local long-four path configurations, and the blocked/unblocked denominator maps on small families. The replay passes 4,158 negative long-four local families with 1,496 positive images (maximum six preimages), 456 unblocked special-two/zero-start bijections, 373 (1,0) reserve injections, 245+245 special-three preimage maps, and 158 blocked-source checks. These are independent diagnostics of the formulas and the explicit all-index maps, not a bounded-index proof. The result strengthens the fixed-degree residual cutoff to delta<=b-5 for B^b. Together with the full B<=8 theorem in [translation certificate](translation-certificate-agent20.md), this advances the all-order two-sided A=0 Newton problem but does not settle unrestricted B or the original mixed conjecture. Independent review and external priority remain pending.

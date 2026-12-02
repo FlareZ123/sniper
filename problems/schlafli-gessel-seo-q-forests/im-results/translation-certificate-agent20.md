@@ -174,3 +174,5 @@ Replay source: [sparse certificate](../sims/shift-certificate-sparse-agent20.cpp
     ./shiftcert_sparse 8 5 148 6150 4
 
 Optional ranges and cooperative time budget have the same meaning as in Section 7. Independent review and external priority remain pending. The unrestricted B>=9 question and original mixed conjecture are not resolved.
+
+The subsequent [fifth displacement band](next-displacement-band-agent20.md#7-the-fourth-excess-band-two-source-compensation-and-blocked-source-absorption) (2026-12-02) extends the all-order central positivity through delta+4, by signed source-edge and second-order denominator cancellation. The residual cutoff for future full B^b computations is now delta<=b-5 (so only delta<=4 is needed for B9); the completed B8 replay and its stronger normalized active range delta<=5 remain unchanged.
