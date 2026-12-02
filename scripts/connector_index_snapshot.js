@@ -1,0 +1,125 @@
+// Optional read-only Code Mode helper for canonical index text, including large blobs.
+// Paste the four functions together; see docs/research-lookup.md.
+// Do not print the entire returned content; use it in a bounded locator.
+
+function isCanonicalIndexPath(path) {
+  return typeof path === "string" && [
+    "problems/README.md", "results/README.md", "results/complete-solutions.md",
+    "results/candidate-solutions.md", "results/partial-results.md",
+    "results/extended-synthesis.md", "results/current-findings-detail.md"
+  ].includes(path);
+}
+
+function gitTextBlobIdentity(content) {
+  if (typeof content !== "string") throw Error("Expected UTF-8 text");
+  const maxBytes = 4 * 1024 * 1024;
+  if (content.length > maxBytes) throw Error("Index exceeds 4 MiB safety bound");
+  let size = 0;
+  for (const ch of content) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0xd800 && cp <= 0xdfff) throw Error("Unpaired surrogate in decoded text");
+    size += cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;
+  }
+  if (size > maxBytes) throw Error("Index exceeds 4 MiB safety bound");
+  // SHA-1 over exactly the Git object header followed by the UTF-8 bytes.
+  // This is a Git object identity check, not a cryptographic security claim.
+  const header = "blob " + size + "\0", length = header.length + size;
+  const bytes = new Uint8Array(Math.ceil((length + 9) / 64) * 64);
+  let p = 0;
+  for (const ch of header) bytes[p++] = ch.charCodeAt(0);
+  for (const ch of content) {
+    const cp = ch.codePointAt(0);
+    if (cp < 0x80) bytes[p++] = cp;
+    else if (cp < 0x800) {
+      bytes[p++] = 0xc0 | (cp >>> 6);
+      bytes[p++] = 0x80 | (cp & 63);
+    } else if (cp < 0x10000) {
+      bytes[p++] = 0xe0 | (cp >>> 12);
+      bytes[p++] = 0x80 | ((cp >>> 6) & 63);
+      bytes[p++] = 0x80 | (cp & 63);
+    } else {
+      bytes[p++] = 0xf0 | (cp >>> 18);
+      bytes[p++] = 0x80 | ((cp >>> 12) & 63);
+      bytes[p++] = 0x80 | ((cp >>> 6) & 63);
+      bytes[p++] = 0x80 | (cp & 63);
+    }
+  }
+  bytes[length] = 0x80;
+  const view = new DataView(bytes.buffer);
+  view.setUint32(bytes.length - 8, Math.floor(length * 8 / 2**32), false);
+  view.setUint32(bytes.length - 4, (length * 8) >>> 0, false);
+  const rol = (x, n) => ((x << n) | (x >>> (32 - n))) >>> 0;
+  const w = new Uint32Array(80);
+  const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+  for (let block = 0; block < bytes.length; block += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(block + 4*i, false);
+    for (let i = 16; i < 80; i++) w[i] = rol(w[i-3] ^ w[i-8] ^ w[i-14] ^ w[i-16], 1);
+    let [a,b,c,d,e] = h;
+    for (let i = 0; i < 80; i++) {
+      let f, k;
+      if (i < 20) { f = (b & c) | (~b & d); k = 0x5a827999; }
+      else if (i < 40) { f = b ^ c ^ d; k = 0x6ed9eba1; }
+      else if (i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8f1bbcdc; }
+      else { f = b ^ c ^ d; k = 0xca62c1d6; }
+      const t = (rol(a,5) + (f >>> 0) + e + k + w[i]) >>> 0;
+      e=d; d=c; c=rol(b,30); b=a; a=t;
+    }
+    [a,b,c,d,e].forEach((v,i) => { h[i] = (h[i]+v) >>> 0; });
+  }
+  return {size, sha: h.map(v => v.toString(16).padStart(8,"0")).join("")};
+}
+
+async function canonicalIndexSnapshot({path,revision=null,expectedBlob=null}={},client=tools) {
+  const repository = "FlareZ123/sniper", api = "https://api.github.com/repos/" + repository;
+  const shaOK = s => typeof s === "string" && /^[0-9a-f]{40}$/i.test(s);
+  if (!isCanonicalIndexPath(path)) throw Error("Use an exact canonical portfolio/results index path");
+  if ((revision !== null && !shaOK(revision)) || (expectedBlob !== null && !shaOK(expectedBlob)))
+    throw Error("Use full immutable commit and blob SHAs");
+  const get = async suffix => JSON.parse((await client.mcp__GitHub__fetch({url:api+suffix})).result.content);
+  const rev = (revision ?? (await get("/git/ref/heads/main")).object?.sha)?.toLowerCase();
+  if (!shaOK(rev)) throw Error("Invalid branch revision");
+  const c = await get("/git/commits/"+rev);
+  if (c.sha !== rev || !shaOK(c.tree?.sha)) throw Error("Unexpected commit response");
+  async function entry(treeSha,name) {
+    const t = await get("/git/trees/"+treeSha);
+    if (t.sha !== treeSha || t.truncated !== false || !Array.isArray(t.tree)) throw Error("Incomplete or inconsistent tree");
+    const hits=t.tree.filter(e=>e.path===name);
+    if (hits.length!==1 || !shaOK(hits[0].sha)) throw Error("Missing or ambiguous tracked entry: "+name);
+    return hits[0];
+  }
+  const [dir,name] = path.split("/");
+  const parent = await entry(c.tree.sha,dir);
+  if (parent.type !== "tree" || parent.mode !== "040000") throw Error("Canonical index parent is not a directory");
+  const blob = await entry(parent.sha,name);
+  if (blob.type !== "blob" || !["100644","100755"].includes(blob.mode) || !Number.isSafeInteger(blob.size) || blob.size < 0)
+    throw Error("Index is not an ordinary tracked blob");
+  if (expectedBlob !== null && blob.sha !== expectedBlob.toLowerCase()) throw Error("Index blob changed; rerun discovery");
+  if (blob.size > 4*1024*1024) throw Error("Index exceeds 4 MiB safety bound; use a checkout or compact the index");
+  const result = await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:blob.sha});
+  const content = result.result?.content;
+  if (typeof content !== "string" || content.includes("\0") || content.startsWith("version https://git-lfs.github.com/spec/v1"))
+    throw Error("Not ordinary UTF-8 index text");
+  const identity=gitTextBlobIdentity(content);
+  if (identity.size!==blob.size || identity.sha!==blob.sha) throw Error("Blob size or Git object hash mismatch; do not use partial/altered text");
+  return {path, revision:rev, sha:blob.sha, size:blob.size, encoding:"utf-8", content};
+}
+
+function canonicalIndexReader(client=tools) {
+  // Read-only adapter for the existing portfolioRows, catalogEntry and
+  // synthesisEntries functions. It does not expose a publication capability.
+  return {
+    mcp__GitHub__fetch: args=>client.mcp__GitHub__fetch(args),
+    mcp__GitHub__fetch_commit: args=>client.mcp__GitHub__fetch_commit(args),
+    async mcp__GitHub__fetch_file(args) {
+      const {repository_full_name,path,ref,encoding,start_line,end_line}=args;
+      if (repository_full_name !== "FlareZ123/sniper" || !isCanonicalIndexPath(path) ||
+          !/^[0-9a-f]{40}$/i.test(ref??"") || (encoding!=null && encoding!=="utf-8") ||
+          start_line!=null || end_line!=null) return client.mcp__GitHub__fetch_file(args);
+      const f=await canonicalIndexSnapshot({path,revision:ref},client);
+      return {result:{content:f.content,sha:f.sha,encoding:f.encoding,git_lfs_pointer:false,
+        display_url:`https://github.com/FlareZ123/sniper/blob/${f.revision}/${f.path}`,display_title:path.split("/").pop()}};
+    }
+  };
+}
+
+if (typeof module !== "undefined") module.exports = {isCanonicalIndexPath,gitTextBlobIdentity,canonicalIndexSnapshot,canonicalIndexReader};

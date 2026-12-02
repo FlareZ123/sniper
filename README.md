@@ -74,6 +74,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Root synthesis locator](docs/research-lookup.md#targeted-connector-only-results-synthesis): retrieve bounded, pinned structural entries linked to an exact problem directory.
 
+[Large canonical index reads by immutable Git blob](docs/research-lookup.md#large-canonical-index-reads-by-immutable-git-blob): hash-check large portfolio and catalog text without depending on the Contents API inline-text response; use bounded existing locators.
+
 ## Proof revision checks
 
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.

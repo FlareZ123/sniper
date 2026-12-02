@@ -90,3 +90,27 @@ The default scan checks the same six canonical indexes as research lookup for si
 A difference is a revision handoff, not a proof rejection: keep the original reviewed version accessible (copy its exact Git blob into a clearly labelled historical evidence path if history may be pruned), link the earlier review to that version, and refer materially revised proof obligations to the author/reviewer or Critic. Do not silently transfer an ACCEPT to new proof text, or automatically change solution counts. For a planned revision of a currently tracked proof, the [atomic reviewed-blob archive operation](coordination.md#preserve-exact-reviewed-proof-bytes-in-an-atomic-checkpoint) preserves its exact old Git object and links in the same checkpoint without connector text transport. The archived path is evidence, not a new proof or a transfer of an ACCEPT to revised text. The audit and its five regression tests (`python3 scripts/test_check_review_pins.py`) are included in the existing **manual** layout diagnostics only; neither gates research or push/PR CI.
 
 The `current` selector of `catalogEntry` reads `results/current-findings-detail.md` at the requested revision. Root synthesis lookup reports its `entry-current-*` links; problem dossier, local lookup and explicit pin/link checks include the companion when present. It contains detailed continuations, not new catalog counts.
+
+## Large canonical index reads by immutable Git blob
+
+The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.
+
+For connector-only bounded lookup, paste the four functions from `scripts/connector_index_snapshot.js` **and the existing locator function** into the same Code Mode execution. Pass its read-only adapter as the locator's optional client:
+
+```js
+const client = canonicalIndexReader(tools);
+text(await portfolioRows({terms:["zero forcing"],limit:8},client));
+// Alternatively:
+// text(await catalogEntry({catalog:"partial",slug:"skew-zero-forcing-matroid-realizability"},client));
+// text(await synthesisEntries({slug:"skew-zero-forcing-matroid-realizability"},client));
+```
+
+Continue with the original locator's revision/blob and offset fields. If history pruning removes the revision, restart discovery or use its exact-blob continuation rules; never mix different blob versions. For an exact read into a local variable inside Code Mode (for example to prepare a literal edit using the existing checkpoint protocol), use:
+
+```js
+const f = await canonicalIndexSnapshot({path:"results/partial-results.md"});
+text({revision:f.revision,blob:f.sha,bytes:f.size});
+// f.content is the hash-checked full text. Do not text(f.content).
+```
+
+This helper is a read path, not a new index, proof review, write method or permission gate. Use the existing guarded non-force checkpoint for all changes; do not write from a stale or partially fetched index. Git Blob access avoids the Contents API's inline-text limitation, but the connector may impose its own response/transport limit. On such a failure, use a checkout or compact duplicated synthesis while retaining stable anchors, evidence and review pins. The 4 MiB bound is an application safety cap, not a guarantee of connector capacity. Offline regression checks: `node scripts/test_connector_index_snapshot.js`. The Organizer exercised the reader against a live 767,254-byte partial-results blob and obtained exact agreement with a pinned Contents read; a live >1 MiB transfer has not yet been established.
