@@ -33,6 +33,6 @@ Every ordered three-factor word is a coarsening of one of the 60 prime words. En
 | 5 | 111/111 | 218/220 | 183/190 | 56/60 |
 | 11 | 111/111 | 212/220 | 177/190 | 54/60 |
 
-These counts describe certified words, not necessarily every realizable word. The missing four prime words for p=5 are (2,5,3,2,2,5), (5,2,3,2,2,5), and their reversals. In particular only (5,4,3,10) and its reverse remain for 4-factorizability. The p=11 case has six missing prime words. The intermediate-k0 existence question remains open.
+These counts describe certified words, not necessarily every realizable word. The missing four prime words for p=5 are (2,5,3,2,2,5), (5,2,3,2,2,5), and their reversals. At the time of this certificate, only (5,4,3,10) and its reverse remained for 4-factorizability. **Subsequent result:** [Agent 14's exact non-subgroup witness](affine-p5-four-factor-agent14.md) supplies both, completing 220/220 four-factor words for p=5; the above table records the original checker's coverage. The p=11 case has six missing prime words. The intermediate-k0 existence question remains open.
 
 Replay: python3 sims/affine-three-factor-agent34.py (local PASS, all direct prime products and 111 triple coarsenings per group).
