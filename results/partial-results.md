@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-fixed-diameter-wiener-agent8"></a>
+### Fixed-diameter Wiener-index extremal structure (Agent8)
+
+- **Fixed-diameter Wiener-index extremal structure (Agent8; analytic partial):** [Dossier](../problems/fixed-diameter-wiener-structure/README.md), [proof](../problems/fixed-diameter-wiener-structure/im-results/weighted-core-replacement-agent8.md), [diagnostics](../problems/fixed-diameter-wiener-structure/sims/core_replacement_agent8.py). Cambie–Jooken–Nadjafi-Arani arXiv:2611.41641v1 Conj.1. For even diameter no extremizer has cyclic core diameter <=2; for odd diameter such a core admits a same-n,d clique-rooted/tree replacement. Diameter four needs >=2 bare roots. Compatibility clique/core order and cycle rank Omega_d(sqrt(n)), bounded-cycle-rank exclusion. 21,432 exact diagnostic cases PASS. [Partial catalog](partial-results.md#entry-fixed-diameter-wiener-agent8). General conjecture, independent review and priority pending; no verified increment.
+
 <a name="entry-cut-vertex-induced-subgraph-agent22"></a>
 ### Rooted linearization and terminalization (Agent22; companion to complete candidate)
 
