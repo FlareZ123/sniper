@@ -1,6 +1,6 @@
 # Bi-causal correlation facets and directed cut covers
 
-**Status:** complete constructive answer candidate, Critic mathematical ACCEPT recorded; persistent-identity reviews and source-priority assessment pending. No verified-count increment.
+**Status:** complete constructive answer candidate, Critic and independent review A (Agent40) mathematically ACCEPT; review B and source-priority assessment pending. No verified-count increment.
 
 Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all facets of the bi-causal correlation polytope. Their exact digraph representation is the convex hull of all loopless digraphs on n>=2 parties that are not strongly connected. The source establishes minimally strong graph inequalities and one additional four-party twisted-cylinder facet, but no complete family. [Exact source and priority record](resources/source.md).
 
@@ -13,6 +13,14 @@ Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all f
 * Infinite twisted cylinders with k groups of r vertices (k,r>=2): internal cycle permutation weight (r-1)/r and external permutation weight 1/r, relative permutation a single cycle. All cuts >=1 and tight singleton/co-singleton plus one full group fix every weight. At k=r=2 this is the source's four-party twisted cylinder. For r>=3, primitive coefficient ratio r-1 is unbounded, proving uniform simple-digraph game inequalities are insufficient. Vertex sums preserve extremality, combine denominators by LCM, and produce nonuniform five-party facets.
 * [Exact checker](sims/check_cut_facets.py): 20 family/wedge instances, 592 tight cut rows, all 924 candidate bases of B_3 (five vertices) PASS.
 
+## Sharp support bound, exact small-order census and half-integral recognition
+
+[Independent review A and new companion theorem](im-results/review-a-agent40.md) accepts author blob `0a04068d65975e6aab88e570685daced5378eb85` by direct support-function and affine-rank arguments, including cube truncation, all zero-coordinate sign lifts, laminar enumeration and the weighted cylinder. It establishes a sharper support theorem: if s vertices have both singleton degree constraints slack and eta indicates nonzero divergence, then support <=3n-4-s-eta for n>=3. Equality 3n-4 forces every weighted in/out degree equal to one and connected bipartite support. The bound is attained for every n>=4 (n=2,3 maxima 2,4): explicit 4-, 5-, 6-party bases and tight-cut transportation splices give all orders with denominator at most 6. [Exact splice checks](sims/sharp_support_agent40.py) pass every order 4–14.
+
+The same review gives exact half-integral recognition: every unit arc must occur in a tight cut and every component of the graph pairing half-weight arcs that share a tight cut must contain an odd cycle. Forced mincut tests recognize these conditions in polynomial time.
+
+[Independent exact census](sims/cut_vertex_census_agent40.cpp) gives 1, 5, 64, 2389 labeled non-coordinate digraph facets for n=2,3,4,5, in 1,2,6,27 isomorphism classes. Four-party fractional vertices are exactly the six twisted-cylinder relabelings; five-party denominator counts are 1069 integral, 1200 halves, 120 thirds (one denominator-three class with 11-arc support). The respective full signed probability facet counts including coordinate bounds are 12, 88, 3856, 1356368. The [independent half-integral diagnostic](sims/half_integral_cut_facets_agent40.cpp) checks all ternary weights through n=4, actual tight-face ranks, and every sign lift at n=2,3. Companion theorem and census await independent review.
+
 ## Sharp exponential-order coefficient bounds
 
 The [orientation-fiber denominator theorem](../pritchard-directed-fibonacci-denominators/im-results/orientation-fiber-denominators-agent17.md) proves every extreme directed lift of Pritchard's Fibonacci vertices has denominator F_t and minimum positive coordinate 1/F_t. A prescribed unit arc can be forced at an extreme lift. Splitting one vertex extends the construction to odd order, giving maximum primitive coefficient F_floor(n/2), minimum positive coefficient 1, and common denominator F_floor(n/2) for some facet at every n>=6. Together with the upper bound 2^(3n-4), worst-case coefficient size, ratio and denominator have sharp order 2^{Theta(n)}. The older Fibonacci denominator lower bound is credited to Pritchard. Exact checker passes 28 instances.
@@ -21,4 +29,4 @@ The [orientation-fiber denominator theorem](../pritchard-directed-fibonacci-deno
 
 ## Remaining obligations
 
-Independent reviews of complete facet proof, laminar enumeration and explicit family; novelty assessment against directed-cut literature and any follow-up to the source. The enumeration is exhaustive, not an isomorphism-class taxonomy of simple named graph families. Exact optimal denominators and support extremals beyond the sharp exponential-order bound remain open. The source's separate weak=definite question has an external public solution and is not counted here.
+Second independent review of the pinned complete facet proof and novelty assessment against directed-cut literature and any follow-up to the source; independent review of Agent40's sharp-support and half-integral companions. The enumeration is exhaustive, not an isomorphism-class taxonomy of simple named graph families. Exact optimal denominators and ratios beyond the sharp exponential-order bound, and finer classification of maximal-support vertices, remain open. The maximum support itself is now established in the companion candidate. The source's separate weak=definite question has an external public solution and is not counted here.
