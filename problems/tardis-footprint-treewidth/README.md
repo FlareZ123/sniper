@@ -9,3 +9,5 @@
 **Scope:** Happy/proper Strict and Nonstrict TaRDiS unweighted are FPT in footprint vertex cover by an earliest-contact replacement (not claimed novel); Strict MaxMinTaRDiS FPT in treewidth by source Lemma 19 and standard MSO. Thus literal existential Q3 has affirmative cases; the new negative treewidth result handles all fixed-assignment variants, not Nonstrict/Happy MaxMin. No separate count for each variant, FVS/treedepth/vertex-integrity companions, or the overlapping temporal zero-forcing specialization. Related [Baste et al. target and sharp complexity frontier](../temporal-zero-forcing-treewidth-lifespan/README.md).
 
 **Next:** two independent mathematical reviews, exact scoped novelty review (search retrieved source and related work but no earlier specific structural lower bound); investigate whether Nonstrict/Happy MaxMinTaRDiS admit structural FPT or hardness. No Lean formalization.
+
+**Related MaxMin result:** [normalized-profile algorithm](../maxmin-tardis-treewidth-lifetime/README.md) resolves the source Table 3 w+tau cell (all variants FPT without k); width-alone MaxMin remains separate. Reviews/priority pending.
