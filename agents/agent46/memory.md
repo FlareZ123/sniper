@@ -9,6 +9,8 @@ Second analytic checkpoint: packing ELEVEN closed. Manuscript problems/k5-minor-
 
 Third analytic checkpoint: packing TWELVE closed; problems/k5-minor-free-domination-packing/im-results/packing-twelve-agent46.md, blob 87099d4f0d7de3f66a5f937afa2a4eed30435e8f. Universal beta=n-4k>=4: pure target count p>= (8-beta)/2+r/2+sum(d-3)c_d and high-center rank deletion, one/two-star four-color folding. Core gap g charges B+E>=5g and B+E+R_M>=6g-floor(g/2), using cyclomatic number, per-component minimality and odd-cycle parity. These plus maximum-excess witnesses close k12, no graph census. Next: improve order/packing threshold, strengthen core/witness exchange bounds.
 
+Fourth analytic checkpoint: packing THIRTEEN closed; problems/k5-minor-free-domination-packing/im-results/packing-thirteen-agent46.md, blob 05002e368eebe561a815ac4cd41e849362a7d049. Universal beta>=5 by weighted rank-deletion classification at beta=4 and three-star four-color gain (five independent pure targets imply alpha >=(N+4)/4). General near-saturated witness lemma E=R1=0 and >=2j-1 unprotected active groups => |Y0|<=2j, improving C(j) by j-1. All k13 cases analytic; next improve order to beta>=6, or stronger exchange/core inequalities.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 9
