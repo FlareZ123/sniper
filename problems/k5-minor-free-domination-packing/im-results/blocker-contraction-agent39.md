@@ -1,6 +1,6 @@
-# Maximum-packing contraction, triple-blocker exchanges and the planar packing-eight theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-nine theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–10 prove a complete additive bound for packing number at most eight in the planar independent/matching-induced case.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–11 prove a complete additive bound for packing number at most nine in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -10,7 +10,7 @@ If G is planar, for **every** maximum packing P, a triple blocker (a target outs
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
 
-**Packing-eight theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=8, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least nine. The proofs in sections 6–10 are analytic, with no finite graph search or degree bound.
+**Packing-nine theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=9, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least ten. The proofs in sections 6–11 are analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -465,6 +465,37 @@ For z=0 with E<=2 this is impossible. If z=0,E>=3, the budget and h>=1 force E=3
 
 This proves gamma_X<=2rho_X-1 for every planar girth-eight graph with independent or matching-induced targets and packing number at most EIGHT. The proof uses the Four Color Theorem, strict planar triangle-free independence, Tutte–Berge and elementary structural arguments; no finite graph search or degree cap. In particular (29)–(34) are general improvements to the minimum-residual constraints.
 
-## 11. Scope and future use
+## 11. One-target deletion obstruction and complete planar packing-nine theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-eight theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+First strengthen (31) by another unit. If n=4k+1, the center rank bound (29) allows degrees at most four. If every center has degree <=3, strict planar rank-three independence (30) contradicts alpha=k. Otherwise consider the degree-four centers. Any two of them must have a common target: if their target neighborhoods were disjoint, their union Z would have |Z|=8 and gamma_Z<=2, so the strengthened matching inequality in section 1 would give n>=4k+8-6=4k+2. All the degree-four centers therefore have pairwise intersecting target neighborhoods. Applying the same girth-eight common-center clique fact with the two bipartition sides exchanged, these centers share a single target x (for just one center take any of its targets). Delete x from X. All surviving center neighborhoods have size <=3, and the remaining conflict graph is planar with no edge shared by distinct triangles, as in section 10. Its order is 4k, hence (30) gives alpha>(4k)/4=k, again impossible. This proves
+
+    n>=4k+2,    m+r1>=3k+2.                           (36)
+
+Thus the original Euler budget (12) now gives h+mu+R+2E+T_P+L/2<=2k-10 for all maximum packings. When l>0 the joint witness bound (22) gives the sharpened inequalities (since 2m+w+r1=(m+w)+(m+r1)>=6k+2)
+
+    h+h_Q+R_1+E+L/2 <= k-10                 (j=0),
+    h+h_Q+R_1+E+L/2 <= k+j-11               (j>=1).    (37)
+
+The cyclic-core argument of section 10 also yields
+
+    R_M+2T_P<=11 implies alpha(M0)>=theta(M0)-2>=k-2. (38)
+
+Indeed the simplicial-peeled induced core F has at most eleven vertices by (33). If its gap g=theta-alpha>=3, (32) implies theta<=|V(F)|-2g<=5 and alpha<=2. As proved in section 10, a diamond-free induced conflict graph of independence number <=2 has gap <=1 (use strict triangle-free independence or the maximal-clique argument). Contradiction.
+
+Now suppose there is a planar independent-target minimum additive counterexample of packing number k<=9; section 10 gives k=9. Choose a maximum packing with a triple blocker, h>=1. Equation (2) gives 9<=m<=20. By (36), m+r1>=29. If l=0 then r1=s<=9, forcing m=20,s=9,z=0. Here E=0 from (2) (the base double/triple charge is at least 41 out of 42), and the original budget gives h+mu_A+R+T_P<=8. Hence r2-mu_A>=m-h-mu_A>=12+R+T_P. Yet (14)–(15) give r2-mu_A<=s+R_1/2=9+R_1/2, impossible.
+
+Let l>0. We have
+
+    h+mu_A+z+R+2E+T_P<=8,    s+2z<=m-9.
+
+Combining with r2>=m-h and (14)–(15) gives
+
+    1-5z+T_P+R_M+R_1/2+E(2-E)/2<=0.                 (39)
+
+If z=0,E<=2, this is impossible. If z=0,E>=3, the budget and h>=1 force E=3, T_P+R<=1, hence R_M+2T_P<=2. For z=1,E<=2, (39) gives T_P+R_M<=4, so R_M+2T_P<=8. For z=1,E>=3, the budget forces E=3, h=1, R=T_P=0. Finally z>=2 directly gives T_P+R<=5, so R_M+2T_P<=10. In every remaining case (38) therefore supplies an unmarked independent Q with q>=7, i.e. j<=2. Applying (37) at k=9 gives h<=0 (indeed a negative bound when j=0 or 1), contrary to the triple blocker.
+
+This completes the additive theorem through packing number NINE for planar independent or matching-induced targets of girth at least eight. No finite graph search or degree cap is used. The order obstruction (36), joint witness refinement (37), and gap bound (38) remain valid for arbitrary k.
+
+## 12. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-nine theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
