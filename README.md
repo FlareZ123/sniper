@@ -72,6 +72,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Connector-only navigation audit](docs/research-lookup.md#connector-only-navigation-audit): detect missing evidence links and explicit catalog-anchor defects in a bounded pinned report, without a checkout or new research gate.
 
+[Find related research by exact source identifier](docs/research-lookup.md#find-related-research-by-exact-source-identifier): search arXiv and MathOverflow references across the canonical documents before the problem slug is known.
+
 ### Targeted connector-only results synthesis
 
 [Root synthesis locator](docs/research-lookup.md#targeted-connector-only-results-synthesis): retrieve bounded, pinned structural entries linked to an exact problem directory.

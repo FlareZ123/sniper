@@ -94,6 +94,19 @@ The default reads the complete recursive Git tree once. If a tree is too large o
 
 This uses the simple inline link convention of `research_lookup.py --check-links`. It does not check external URLs, ordinary heading fragments, reference-style or complex Markdown links. Fix unambiguous navigation defects with literal guarded edits and preserve mathematical text, proof pins and counts; escalate ambiguous evidence to the appropriate researcher or Critic. Offline regression: `node scripts/test_connector_navigation_audit.js` (also in the manual repository-layout diagnostics).
 
+## Find related research by exact source identifier
+
+Before registering a new problem or checking source priority, use the optional read-only [connector source-reference lookup](../scripts/connector_source_reference_lookup.js) when the paper or MathOverflow question is known but the problem slug is not. Paste `sourceReferenceLookup` into Code Mode:
+
+```js
+text(await sourceReferenceLookup({source:"arXiv:2404.05963",scope:"all"}));
+// Or: text(await sourceReferenceLookup({source:"MO 515847",scope:"candidate"}));
+```
+
+The default `scope:"portfolio"` reads only the portfolio; choose `root`, `complete`, `candidate`, `partial`, `extended`, `current` or `all` to scan further at the same immutable revision. The helper accepts modern/legacy arXiv IDs, versioned IDs, arXiv abs/pdf/html URLs, explicit `MO` or `MathOverflow` question references and question URLs. It groups arXiv versions of the same identifier, rejects ambiguous bare MathOverflow numbers, and matches explicit references with identifier boundaries, not arbitrary numerical substrings. The results contain bounded matching-line previews, exact document/blob/line locations, linked problem slugs on each line and any explicit entry anchor on that line. Same-line slugs are navigation leads, not attribution or an equivalence decision. Reuse the returned `revision`, source and scope with `page.nextOffset` for another page (up to 40 matches). To read a full matching line in bounded Unicode pages, reuse its `document` and `line` with that revision, source and scope; excerpt mode reads only that document. Failed/absent documents fail the requested scan rather than implying absence. If history has been pruned, restart discovery; for large canonical indexes pass the existing `canonicalIndexReader(tools)` adapter as the second argument. No new index or write operation is needed.
+
+Live example: at commit `0d0224ce2796a9ed5c02baa89867a511038a1c77`, arXiv:2404.05963 appears in five matching lines across the seven canonical documents, linking both `tree-minimal-fort-ratio` and `minimal-fort-exponential-growth`. The source paper contains multiple questions; one source identifier does not mean one mathematical target. This read-only lookup is intentionally limited to explicit mentions in the selected indexes; implicit references, external sources, local dossiers and complex link forms may be missed. No match is not evidence of novelty or absence. Follow with the existing portfolio/dossier lookup and actual source statements before making a research or counting decision. Offline regression: `node scripts/test_connector_source_reference_lookup.js` (also in the optional manual layout diagnostics).
+
 ## Proof revision checks
 
 Independent review applies to the actual proof and certificate blobs inspected, not automatically to later contents at the same path. Use the read-only [explicit review-pin audit](../scripts/check_review_pins.py) against a committed revision:

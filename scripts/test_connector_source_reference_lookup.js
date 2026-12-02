@@ -1,0 +1,47 @@
+const {sourceReferenceLookup}=require("./connector_source_reference_lookup.js");
+
+async function runTests(lookup){
+  const ok=(v,m)=>{if(!v)throw Error("Test failed: "+m);};
+  const rejects=async(f,m)=>{let hit=false;try{await f()}catch{hit=true;}ok(hit,m);};
+  const rev="a".repeat(40),sha="b".repeat(40);
+  const portfolio=[
+    "| [P](p/README.md) | arXiv:2404.05963v1 | [MO 515847](https://mathoverflow.net/questions/515847) |",
+    "arXiv:2404.059630 arXiv:2404.05963v12x arXiv:2404.05963.1 2404.05963",
+    "https://arxiv.org/pdf/2404.05963v3.pdf and arXiv 2404.05963.",
+    "~~~js","arXiv:2404.05963v9","~~~",
+    "MO 5158470 and AMO 515847 and https://mathoverflow.net/questions/5158470",
+    "MathOverflow question #515847, [two](p2/README.md), [external](https://example.com/p3/README.md)",
+    "arXiv:math.CO/0601234v2 and arXiv:math.CO/06012340",
+    "🧮".repeat(300)+" [P](p/README.md) arXiv:2404.05963v2 "+ "β".repeat(300)
+  ].join("\r\n");
+  const result="## Other question\n- <a name=\"entry-x\"></a> [X](../problems/x/README.md) arXiv:2404.05963v4\nMO #515847 [alias](../problems/y/README.md)";
+  let reads=[];
+  const mock={
+    mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({object:{sha:rev}})}}),
+    mcp__GitHub__fetch_file:async args=>{reads.push(args);return {result:{content:args.path==="problems/README.md"?portfolio:result,encoding:"utf-8",sha}};}
+  };
+  const a=await lookup({source:"https://arxiv.org/abs/2404.05963v2",limit:2},mock);
+  ok(a.page.total===3&&a.page.nextOffset===2&&a.matches[0].line===1&&a.matches[1].line===3,"exact arXiv boundary, version grouping, fences, pagination");
+  ok(a.matches[0].linkedSlugs.join()==="p"&&a.matches[1].referenceCount===2,"links and occurrence counts");
+  const b=await lookup({source:"2404.05963",revision:rev,offset:2},mock);
+  ok(b.matches.length===1&&b.matches[0].line===10&&b.matches[0].preview.includes("arXiv:2404.05963v2"),"Unicode centered preview and stable page");
+  const c=await lookup({source:"arXiv:2404.05963",revision:rev,document:"portfolio",line:10,limit:10},mock);
+  const d=await lookup({source:"arXiv:2404.05963",revision:rev,document:"portfolio",line:10,offset:c.page.nextOffset,limit:8000},mock);
+  ok(c.text+d.text===portfolio.split("\r\n")[9]&&c.page.totalCodePoints===Array.from(c.text+d.text).length&&d.page.nextOffset===null,"lossless Unicode excerpt");
+  const m=await lookup({source:"https://mathoverflow.net/q/515847/123",scope:"portfolio"},mock);
+  ok(m.page.total===2&&m.matches[0].referenceCount===2&&m.matches[1].linkedSlugs.join()==="p2","MO explicit forms, numeric boundaries, external links excluded");
+  const l=await lookup({source:"arXiv:math.CO/0601234v1"},mock);
+  ok(l.page.total===1&&l.matches[0].referenceCount===1,"legacy arXiv case-insensitive identifier and boundary");
+  reads=[];
+  const r=await lookup({source:"arXiv:2404.05963",scope:"candidate",revision:rev},mock);
+  ok(r.matches.length===1&&r.matches[0].lineAnchors[0]==="entry-x"&&r.matches[0].linkedSlugs[0]==="x"&&reads.length===1&&reads[0].ref===rev,"single pinned source and anchor");
+  const all=await lookup({source:"MO 515847",scope:"all",revision:rev,limit:40},mock);
+  ok(all.coverage.length===7&&all.page.total===8,"all-source coverage and stable ordering");
+  await rejects(()=>lookup({source:"515847"},mock),"ambiguous number rejected");
+  await rejects(()=>lookup({source:"MO 515847",offset:1},mock),"unpinned pagination rejected");
+  await rejects(()=>lookup({source:"MO 515847",revision:rev,line:2,document:"portfolio"},mock),"nonmatching excerpt rejected");
+  await rejects(()=>lookup({source:"MO 515847",scope:"all",revision:rev},{...mock,mcp__GitHub__fetch_file:async()=>{throw Error("missing");}}),"failed document never reported as absence");
+  return "PASS: exact source matching, version/ID boundaries, fences, relative paths, pinned pages, Unicode reconstruction, coverage and failure behavior";
+}
+
+runTests(sourceReferenceLookup).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
