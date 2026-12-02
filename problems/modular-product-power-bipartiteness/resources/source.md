@@ -1,0 +1,9 @@
+# Source and scope
+
+Original: joro, MathOverflow question 518349, "Non-bipartite graphs with edges (u,v) such that (uv)^D-w=0 and w^D2+A=0 modulo N", https://mathoverflow.net/questions/518349/non-bipartite-graphs-with-edges-u-v-such-that-uvd-w-0-and-wd-2a-0 .
+
+Retrieved 2026-12-02 via indexed primary-source text; the trending-question listing at retrieval reported zero answers. The direct full-page open failed, so live answer count, exact posting time, and subsequent edits remain unconfirmed. The retrieved Q1 asks existence of a nonbipartite graph on Z/NZ in the squarefree and general N cases, explicitly assuming J has no loops (u1,u1). It also explicitly notes that eliminating w gives (uv)^(D D2)=-A. This record paraphrases the source rather than substituting a stronger conjecture. The related earlier question with additive equation u^D+v^D=0 and unit restriction is different and not counted here.
+
+Our proof answers both subclauses negatively under the literal no-loop condition. If the author meant that diagonal pairs are simply ignored, the exact simple-graph formula and explicit squarefree triangle instead answer positively. One question record, not two original counts.
+
+Scoped searches on 2026-12-02 found known zero-divisor-graph coloring results in the c=0,e=1 specialization: Pradeep Singh and Vijay Kumar Bhat, "Zero-divisor graphs of finite commutative rings: a survey", Surveys in Mathematics and its Applications 15 (2020), 371–397, https://www.utgjiu.ro/math/sma/v15/p15_14.pdf (Lemma 25, cited Corollary 4.3; see also https://www.maths.tcd.ie/EMIS/journals/SMA/v15/a15_14.html). No later resolution of this exact MO question was located in the scoped indexed results. This is not an exhaustive priority assessment. Review direct live source and existing product-congruence graph literature independently before any count promotion.
