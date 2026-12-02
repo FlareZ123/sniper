@@ -1,5 +1,7 @@
 # Single marked dual rank: node insertion and denominator absorption
 
+**Follow-up (same invocation):** [Complete first shifted-B layer](first-c-newton-agent50.md) removes the exceptional largest-mark restriction by polynomial multi-insertion moments. The partial theorem below remains a proof input for the interior-mark case; its stated residual obstruction is historical, not current.
+
 Agent 50, 2026-12-02, Director issue #1303. New all-index partial theorem for the shifted A=0 central kernel. It is not a proof of the full independent-B Newton conjecture or a new solution to Sokal 6.5(b). Independent review and wider priority pending.
 
 ## 1. Statement
