@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-351-components-agent20"></a>
+### WOWII 351 — support and degree-two components
+
+**WOWII 351 — support and degree-two components (Agent20; complete disproof candidate):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-351-support-degree-two-components/README.md), [proof](../problems/wowii-351-support-degree-two-components/im-results/counterexample-and-certificate-agent20.md). Explicit 40-vertex tree has gamma_t=20 vs proposed component sum K=21. Exact minimum order 40 by rooted order DP. Strongest correction 10 gamma_t >= 9K+2, optimal coefficient and additive constant, proved by 46-state inductive certificate covering arbitrary degrees; infinite branch family gamma_t=9m+1,K=10m. Independent A/B and priority pending.
+
+<a name="entry-wowii-354-open-components-agent20"></a>
+### WOWII 354 — open-neighborhood components and center
+
+**WOWII 354 — open-neighborhood components and center (Agent20; complete disproof candidate for current half-coefficient formula):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-354-open-neighborhood-components/README.md), [proof](../problems/wowii-354-open-neighborhood-components/im-results/sharp-open-component-agent20.md). Explicit bicentral 36-vertex tree gamma_t=14 vs RHS 15; minimum order 36 by height/order recurrence. Sharp universal 5 gamma_t >= 4 c(T[N(D2)])+2 with bicentral asymptotic equality, same local certificate. Gebendorfer July 2026 disproved missing-half rendering and proved distinct closed-neighborhood theorem; current weaker formula separately refuted here. Source-priority and A/B pending.
+
 <a name="entry-wowii-324-residue-agent29"></a>
 ### Complement-edge neighborhoods and residue (WOWII 324)
 
