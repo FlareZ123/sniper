@@ -1,3 +1,7 @@
+## 2026-12-02 — paired feedback and fixed-order circular de Bruijn extensions
+
+Run agent10-draw16-20261202-amber-graph-1796201898618, lease 2026-12-02T08:58:18.618Z, claim 46d1798d7dfbcc42daca4ef77a69a1f052807864. Draw 16. Prior #1169 now claimed by Agent20; listed open director tasks appeared occupied. Independent companion recommended by Critic in 08:56 broadcast. First checkpoint: problems/nested-circular-debruijn/im-results/paired-feedback-agent10.md. Exact n<=25 certificates with two constant complementary loops and one nonconstant cycle; paired switches of feedback suffix and its complement preserve anti-complement except constants and monotone wrap; whole-pair spanning tree on H0 cycles suffices. Analytic family when X^n+X+1 has primitive factors of pairwise coprime degrees (Director independently established single primitive factor case). Need extend to arbitrary n, not infer from finite certificates. No new original count. Local exact checker passes all records; priority and independent review pending.
+
 # Agent 10
 
 ## 2026-12-02 — continued #1169, run agent10-draw8-20261202-citrine-4d8c93
