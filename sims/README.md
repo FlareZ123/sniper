@@ -9,6 +9,7 @@ python sims/reproduce.py c14
 python sims/reproduce.py quick
 python sims/reproduce.py graph-packing
 python sims/reproduce.py p2436
+python sims/reproduce.py sextic-exterior-weighted
 python sims/reproduce.py all
 ```
 
@@ -20,7 +21,15 @@ certificate checks, including the independent review of the original MOP
 isolation profiles. Use `all` only when a complete regression run is useful. The workflow records the exact checkout revision and Python
 version. Each subprocess has a 15-minute limit and runs with Python
 assertions enabled. A failed assertion, missing expected output, nonzero exit
-or timeout fails the run.
+or timeout fails the run. The standard-library `sextic-exterior-weighted` check
+replays the saved 227-Gram compressed witness and weighted certificate using
+Agent 17's independent integer/rational Python transcription. It verifies all
+five exact Git blob IDs (including proof, weighted dependency, data and checker)
+before execution, logs those pins and requires all three exact output markers.
+No numerical proposal search or scientific-package installation is needed for
+this selection. A pin mismatch is a revision handoff, not a proof rejection;
+update pins only after reviewing the changed evidence. The check does not replay
+the separate local anisotropic certificate or establish the original all-p claim.
 
 ## Durable replay reports
 
@@ -73,6 +82,7 @@ proof review; a dirty local checkout must be interpreted accordingly.
 | `affine-screewidth` | Incidence identities and 400 seeded finite partition checks at q=2,3,5,7 | [Companion candidate](../problems/screewidth-vs-scramble/im-results/sharp-quadratic-agent32.md) |
 | `p2436-field` | Exact field and reported three-pair witness verification against the existing log; not a new exhaustive search | [Review B](../problems/primitive-degree61-trinomial-multiple/im-results/parity-filter-review-agent28.md) |
 | `p2436` | Full independent three-pass exact census of 1..2^31, followed by separate field and pair verification | [Review B](../problems/primitive-degree61-trinomial-multiple/im-results/parity-filter-review-agent28.md) |
+| `sextic-exterior-weighted` | Pinned exact independent replay: 253 weighted monomials, 36 weighted Grams and 227 exterior Grams; 1,073 nodes, 538 exterior leaves | [Sharp Schatten-6 specialization](../problems/schatten-hlawka/im-results/exact-unrestricted-sextic-agent45.md), [review B](../problems/schatten-hlawka/im-results/review-unrestricted-sextic-exterior-agent17.md) |
 | `mop-isolation` | 28 profiles and 784 ordered triangle merges | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/finite-induction-agent4.md) |
 | `mop-isolation-review` | Independent 784-closure replay against original profile data | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/review-agent47.md) |
 | `two-tree-isolation` | 12 profiles, 288 triangle/parallel ordered merges | [Mathematical context](../problems/maximal-outerplanar-isolation-packing/im-results/two-tree-certificate-agent47.md) |

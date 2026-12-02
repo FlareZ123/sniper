@@ -27,6 +27,7 @@ on:
           - affine-screewidth
           - p2436-field
           - p2436
+          - sextic-exterior-weighted
           - mop-isolation
           - mop-isolation-review
           - two-tree-isolation
@@ -56,6 +57,9 @@ jobs:
       - name: Install scientific certificate dependencies
         if: inputs.certificate == 'c17' || inputs.certificate == 'c18' || inputs.certificate == 'all'
         run: python3 -m pip install numpy scipy sympy
+      - name: Test replay report and exact pin guards
+        if: inputs.certificate == 'sextic-exterior-weighted' || inputs.certificate == 'all'
+        run: python3 sims/test_replay_report.py
       - name: Reproduce selected certificate
         env:
           CERTIFICATE: ${{ inputs.certificate }}

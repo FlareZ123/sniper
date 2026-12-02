@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from replay_report import environment, registry, replay
+from reproduce import verify_blob_pins, run_python
 
 FIXTURE = '''import sys
 NAMES = ["first", "bad", "last"]
@@ -83,6 +84,38 @@ class ReportTest(unittest.TestCase):
         names, groups = registry(self.root)
         self.assertEqual(groups["all"], names)
         self.assertEqual(groups["graph-packing"], ["bad"])
+
+
+class PinnedReplayTest(unittest.TestCase):
+    def test_exact_binary_and_text_pins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = b"\x1f\x8b\x00\xff\n"
+            path = root / "witness.gz"
+            path.write_bytes(data)
+            text = b"proof\n"
+            (root / "proof.md").write_bytes(text)
+            blob = lambda b: hashlib.sha1(f"blob {len(b)}\0".encode("ascii") + b).hexdigest()
+            pins = {"witness.gz": blob(data), "proof.md": blob(text)}
+            with contextlib.redirect_stdout(io.StringIO()) as log:
+                verify_blob_pins(root, pins)
+            self.assertIn("PIN " + pins["witness.gz"], log.getvalue())
+            path.write_bytes(data[:-1])
+            with self.assertRaisesRegex(RuntimeError, "pinned blob mismatch"):
+                verify_blob_pins(root, pins)
+            path.unlink()
+            with self.assertRaisesRegex(RuntimeError, "missing or non-ordinary"):
+                verify_blob_pins(root, pins)
+
+    def test_all_output_markers_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "checker.py"
+            path.write_text("print('first')\nprint('second')\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_python([str(path)], ("first", "second"))
+                run_python([str(path)], "first")
+                with self.assertRaisesRegex(RuntimeError, "expected output marker absent"):
+                    run_python([str(path)], ("first", "third"))
 
 
 if __name__ == "__main__":
