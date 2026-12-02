@@ -59,6 +59,9 @@ Zai–Lv–Sabir, arXiv:2611.32794v1, Conjecture 1.14, asserts that every graph 
 
 ## What remains unresolved
 
+A promising but unproved route is Conjecture A in the linked workplace note: when \(|W|>|J|\), the incidence graph may admit a spanning linear forest with every \(j\in J\) of degree two and every \(w\in W\) of degree at most two. Exact finite searches support this in the small parameter ranges recorded there. A stronger exploratory conjecture is that all unequal-part graphs with \(|J|\geq r+1\) are Hamilton-connected. Neither conjecture is established.
+
+
 1. Determine whether \(n_{\rm HC}(r)<\infty\) for each fixed \(r\geq4\).
 2. The equal-part case is now bounded and its extremal equality case is classified. The main remaining obstruction is the unequal-part regime \(|W|>|J|\).
 3. Find upper bounds for \(n_{\rm HC}(r)\), or construct arbitrarily large non-Hamilton-connected graphs in some \(\mathcal C_r\).
