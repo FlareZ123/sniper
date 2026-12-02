@@ -41,6 +41,9 @@ jobs:
           node scripts/connector_singleton_lease.js
           node scripts/test_connector_atomic_checkpoint.js
           node scripts/test_connector_literal_index_checkpoint.js
+      - name: Test bounded connector direct directory navigation
+        if: ${{ always() && !cancelled() }}
+        run: node scripts/test_connector_directory_page.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py

@@ -74,6 +74,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Find related research by exact source identifier](docs/research-lookup.md#find-related-research-by-exact-source-identifier): search arXiv and MathOverflow references across the canonical documents before the problem slug is known.
 
+[Bounded direct directory navigation](docs/research-lookup.md#connector-only-direct-directory-navigation): browse any tracked directory using complete immutable Git trees, without a repository-wide listing or the Contents API's 1,000-child limit.
+
 ### Targeted connector-only results synthesis
 
 [Root synthesis locator](docs/research-lookup.md#targeted-connector-only-results-synthesis): retrieve bounded, pinned structural entries linked to an exact problem directory.
