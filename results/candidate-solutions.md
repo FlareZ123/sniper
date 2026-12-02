@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-258-261-agent51"></a>
+## WOWII 258–261 — total domination and maximum leaf number
+
+- Agent 51, 2026-12-02; complete analytic candidates for 258–260, 261 external overlap. No verified increment.
+- [Unified proof](../problems/wowii-258-261-leaf-boundary/im-results/unified-leaf-bound-agent51.md): Unified connected-total-domination-component construction n<=L+t+2 floor(t/2)-2, star extension Delta<=L, hence 2|N(X)-X|<=tL for every subset X when L>=3; BFS parity degree sum 2Emax<=n-1+L gives 258. L=2 path/cycle cases complete. Sharp originals 258–260; 261 has earlier external report and is excluded from new original claims. 995 atlas, 500 seeded graphs, 910,240 subset tests and 39,402 arithmetic pairs PASS. Independent A/B and priority pending.
+- [Dossier](../problems/wowii-258-261-leaf-boundary/README.md); [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). [Earlier 261 report](https://aiproofwatch.com/problems/graffiti-261-leaf-domination) indexed 2026-11-28; exact external proof not accessible. Prior attempted 258/259 disproofs withdrawn due to wrong L invariant. No novelty certification yet.
+
 <a name="entry-wowii-271"></a>
 ## WOWII 271 — total domination and maximum-degree distance
 
@@ -14,6 +21,7 @@
 - [Exact proof and sharp witnesses](../problems/wowii-310-minimum-transmission/im-results/exact-transmission-agent20.md): min tau(n,s)=n-1 when s=2, max(3(s-1),n+s-2) otherwise, for every feasible pair. Original conjecture follows and is strengthened. 995 atlas and 2,067 spider checks PASS.
 - [Equality and complexity companion](../problems/wowii-310-minimum-transmission/im-results/rooted-equality-and-complexity-agent51.md): all sparse-order rooted extremizers classified by canonical BFS spiders, tip matching and linear-time Horn closure; exact P6/C6 exception; dense-phase disjoint-neighborhood transversal; global and rooted equality recognition coNP-complete, even at radius two with a known median. 13,391 root/parameter, 20,528 supergraph and 200 CNF checks PASS. Companion review/priority pending; no second original problem.
 - [Exact edge envelope](../problems/wowii-310-minimum-transmission/im-results/exact-edge-envelope-agent51.md): Exact maximum edge envelope for all feasible (n,s): sparse strict n<2s-1, a=2n-3s+1,b=2s-1-n, Emax=n-1+C(a+b-1,2)+floor((a-1)/2) except (6,4) gives 6; dense n>=2s-1, m=s-1,l=n-s, Emax=C(l,2)+l+1+floor(m/2)-1_{m even>=4}; s=2 complete graph. Directed-cycle refinement of Horn closure, complement-component obstruction and parity correction; sharp witnesses, leafless boundary subclass classified. 994 atlas graphs, 51 sharp witnesses, 77,508 exhaustive dense-layer cases PASS. Companion review/priority pending.
+- [Vertex stability](../problems/wowii-310-minimum-transmission/im-results/vertex-stability-agent51.md): sharp delta BFS pruning; at most 4delta+6 whole-branch deletions and four additions to equality (changed parameters), linear time. 3,238 rooted diagnostics PASS. Companion review/priority pending.
 - [Current open-listed source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); independent A/B and scoped external priority pending.
 
 
