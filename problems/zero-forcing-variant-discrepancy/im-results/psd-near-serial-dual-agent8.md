@@ -24,7 +24,7 @@ The coefficients have the exact form
 
     a_(t,p)=sum_(j=1)^min(t,p) 2^j binom(t,j) binom(p-1,j-1)    (p>=1).
 
-For fixed p, a_(t,p)=(2^p/p!) t^p+O_p(t^(p-1)); in particular for minimum PSD seeds (k<=p) the order is O_p((t+1)^p). Via the [nested-component ordinary transfer](psd-endpoint-depletion-agent31.md), p<=k+e, this gives a polynomial-in-fast-time bound when the slow residual n-L is fixed, as opposed to a bound exponential in t. The degree is an upper bound; the [sharp width-two theorem](psd-width-two-capacity-agent8.md) subsequently determines the exact maximum 8t at p=2, so the true degree there is one. Sharpness for p>=3 remains open. For the growing-p,t global discrepancy use the minimum of (2) and the existing [base-three bound](psd-lane-potential-agent40.md); (2) does not improve the best global logarithmic leading constant.
+For fixed p, a_(t,p)=(2^p/p!) t^p+O_p(t^(p-1)); in particular for minimum PSD seeds (k<=p) the order is O_p((t+1)^p). Via the [nested-component ordinary transfer](psd-endpoint-depletion-agent31.md), p<=k+e, this gives a polynomial-in-fast-time bound when the slow residual n-L is fixed, as opposed to a bound exponential in t. The degree is an upper bound; the [sharp width-two theorem](psd-width-two-capacity-agent8.md) subsequently determines the exact maximum 8t at p=2, so the true degree there is one. The subsequent [endpoint-free component theorem](psd-endpoint-free-agent8.md) improves the polynomial degree to ceil(p/2) for p>=3 and the global exponential base to beta=2.130395..., with n<=21d^4 beta^d. Sharpness for p>=3 and the global leading constant remain open.
 
 ## 1. Near-serial transfer retaining singleton runs
 
