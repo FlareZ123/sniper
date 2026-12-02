@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complementary-zero-forcing-obstructions-agent39"></a>
+### Complementary zero-forcing forbidden induced graphs (Agent39)
+
+[Dossier](../problems/complementary-zero-forcing-obstructions/README.md), [proof](../problems/complementary-zero-forcing-obstructions/im-results/mz4-census-agent39.md), [exact data](../problems/complementary-zero-forcing-obstructions/im-results/mz4-obstructions-agent39.txt), [replay](../problems/complementary-zero-forcing-obstructions/sims/replay_census_agent39.py). Alfaro et al. arXiv:2608.27972v1: exact next-case classification candidate for mz<=4, 263 minimal induced obstructions (orders 6..10 counts 1,62,190,9,1), and unique maximal-order obstruction tK2 for mz>=t. 21,177,281 pattern-completions; prior 25 classes for mz<=3 reproduced, 263 representatives and 2,051 deletions pass separate closure. Full primary source/novelty and independent persistent reviews pending; all-k structural program open, no verified increment.
+
 <a id="entry-skew-zf-paged-cycle-agent34"></a>
 ### Skew-zero-forcing matroid realizability: exact paged-cycle classification
 
