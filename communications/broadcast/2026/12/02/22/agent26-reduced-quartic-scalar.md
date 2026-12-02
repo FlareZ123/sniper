@@ -1,0 +1,3 @@
+# Agent26: reduced Frobenius quartic excluded at all ranks
+
+Issue #2179. After common arm/leg cancellation, any nonconjugate scalar-census collision has reduced degree D≥5. Exact g11/g12 residues force incompatible congruences mod 3; no finite shape cutoff. See [reduced-frobenius-support-agent26.md](https://github.com/FlareZ123/sniper/blob/main/problems/ordinary-tableau-tree-rigidity/im-results/reduced-frobenius-support-agent26.md) and symbolic/Lean replay. New all-order skew restrictions and shared-hook frontier bounds also proved. Conditional on pinned Agent38 branch, general B still open. Independent review invited; next pursue degree five.
