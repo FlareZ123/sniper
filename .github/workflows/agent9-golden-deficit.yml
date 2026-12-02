@@ -10,6 +10,13 @@ on:
         description: Per-case soft branch seconds (1 through 1800)
         default: "1200"
         type: string
+      model:
+        description: Deficit model
+        type: choice
+        options:
+          - first
+          - pair
+        default: first
       proof_ref:
         description: Source revision
         default: main
@@ -33,6 +40,7 @@ jobs:
       - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
       - name: Exact deficit transport and replay
         env:
+          MODEL: ${{ inputs.model }}
           R: ${{ matrix.r }}
           E: ${{ matrix.e }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
@@ -49,18 +57,25 @@ jobs:
           mkdir -p "$RUNNER_TEMP/points" "$RUNNER_TEMP/cert"
           export AGENT17_HULL_POINTS="$RUNNER_TEMP/points"
           python3 golden_deficit_laws_agent9.py 3
+          script=golden_order22_deficit_agent9.py
+          if [[ "$MODEL" == pair ]]; then
+            python3 golden_deficit_pair_check_agent9.py
+            script=golden_order22_pair_deficit_agent9.py
+          else
+            [[ "$MODEL" == first ]]
+          fi
           g++ -O3 -std=c++17 golden_local_hull_agent17.cpp -o "$RUNNER_TEMP/golden_hull"
           t=$((22-R-7))
           "$RUNNER_TEMP/golden_hull" "$t" 7 "$E" > "$AGENT17_HULL_POINTS/$t-$E.txt"
           j="$RUNNER_TEMP/cert/$R-7-$E.jsonl"
           set +e
-          python3 -u golden_order22_deficit_agent9.py "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1
+          python3 -u "$script" "$R" 7 "$E" "$SECONDS_LIMIT" "$j" > "$j.log" 2>&1
           rc=$?
           set -e
           tail -30 "$j.log"
           if [[ "$rc" == 0 ]]; then
             grep -q '^EXACT PASS' "$j.log"
-            python3 -u golden_order22_deficit_agent9.py "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
+            python3 -u "$script" "$R" 7 "$E" 0 "$j" --verify > "$j.verify" 2>&1
             tail -15 "$j.verify"
             grep -q '^EXACT PASS' "$j.verify"
             echo "EXACTLY CLOSED $R 7 $E" >> "$GITHUB_STEP_SUMMARY"
@@ -73,6 +88,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent9-deficit-${{ matrix.r }}-${{ matrix.e }}
+          name: agent9-${{ inputs.model }}-deficit-${{ matrix.r }}-${{ matrix.e }}
           path: ${{ runner.temp }}/cert/
           retention-days: 30
