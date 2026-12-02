@@ -18,7 +18,9 @@ In particular, the full Eggert inequality holds whenever R^2 is nonzero and R co
     d >= 3r-s+1+(n-a)+(rho-g).
 Without the condition on N intersect R_E, still d>=3r-s+1: equality in the earlier bound d>=3r-s would force n=a and hence the missing condition. In particular for s=2 this excludes d=3r-2 for every regular multiplication pencil (generic scalar radical equal to common radical) with R^2 subset Ann A, or every such pencil whose nonzero scalar members all have rank >=3 on R/Z.
 
-**D. A non-cube-zero-image rank-two case.** Suppose dim R^2=2 and R^3!=0. Then R^3 is a line, R^4=0, and ker(F|R) is a hyperplane D of R. If D^2=0, then d>=3r-1. Thus the worst correction of two cannot occur even in this class with F(R)!=0.
+**D. A non-cube-zero-image rank-two case.** Suppose dim R^2=2 and R^3!=0. Then R^3 is a line, R^4=0, and ker(F|R) is a hyperplane D of R. If D^2=0, then d>=3r-1 by Section 6, strengthened to the full d>=3r by Theorem E in Section 8. 
+
+**E. Ambient ninth-power obstruction.** If S is an ideal of a commutative nilpotent ambient algebra B, F(S)^2=0 and dim S<=3dim F(S)+1, then any b in B with b^2 in S has b^9=0. The proof uses the slack-one flat product radical and a unital algebra whose square-zero locus is a line.
 
 The full rank-one-square theorem is already proved in Section 8 of the coisotropic manuscript; the present results advance the s>=2 frontier but do not claim its complete resolution.
 
@@ -92,4 +94,46 @@ Assume D^2=0. If d<3r-1 then the earlier bound (s=2,t=0) forces d=3r-2. Let S=F^
 
 ## 7. Frontier
 
-The isotropic bound is strict without extra hypotheses on generic scalar radical, and covers all common square-zero hyperplane cases. The saturation argument applies for larger s but requires the scalar-radical and regular-isotropic conditions; it excludes the worst correction, not necessarily every remaining one. Slack-one square-zero structure gives a useful new obstruction to induction by codimension-one ideals. Remaining rank-two problems include the last deficit-one case for regular pencils, singular pencils with additional generic scalar radical, and non-cube-zero images with D^2!=0. The proof of the complete rank-one-square case should be independently reviewed before any verified status; no original verified solution-count increment.
+The isotropic bound is strict without extra hypotheses on generic scalar radical, and covers all common square-zero hyperplane cases. The saturation argument applies for larger s but requires the scalar-radical and regular-isotropic conditions; it excludes the worst correction, not necessarily every remaining one. Slack-one square-zero structure gives a useful new obstruction to induction by codimension-one ideals. Remaining rank-two problems include the last deficit-one case for regular pencils, singular pencils with additional generic scalar radical, and non-cube-zero images with D^2!=0. Section 8 closes the deficit-one case of Theorem D. The proof of the complete rank-one-square case should be independently reviewed before any verified status; no original verified solution-count increment.
+
+
+## 8. Ambient ninth-power obstruction at square-zero slack one
+
+**Theorem E.** Let S be a finite-dimensional commutative associative nilpotent algebra over a perfect field of characteristic three, and let S be an ideal of a commutative associative nilpotent ambient algebra B over the same field. Write D=F(S), r_S=dim D. If D^2=0 and dim S<=3r_S+1, then
+
+    b in B, b^2 in S  ==>  b^9=0.
+
+Consequently, in Theorem D above, when dim R^2=2, R^3!=0 and (ker(F|R))^2=0, the full Eggert inequality d>=3r holds.
+
+Proof. Suppose b^2=v in S and b^9!=0. Then b^9=b v^4 lies in B S^4, so Theorem B excludes equality and the cases with B S^4=0. Apply its slack-one nonzero-action case to S, using its own generic functional lambda and not that of the ambient algebra. In the notation of Section 4, we have N=Ann S contained in D, K=S^2, rho=g=h+1 where h=r_S-a and a=dim Ann S, and S0=F^{-1}(Ann S) satisfies (S0_E)^2 subset P. Extend to an algebraically closed field Omega containing E. No generic detector is used over Omega.
+
+Write beta(x,y)=class of xy in V=K/P, for x,y in S_Omega. Products span V. The form H on V is nondegenerate, and the flatness identities follow from associativity. The geometric square-zero locus of beta is exactly S0_Omega: one inclusion is the preceding slack-one conclusion. Conversely, if x^2 lies in P, then xS lies in K (D^2=0), so H(x^3,S)=0, whence x^3 lies in N=Ann S. All ground subspace identities survive scalar extension. In particular S0 has codimension h. In the rest of the proof all vector spaces are extended to Omega unless an actual ground product is specified.
+
+Let L={x: beta(x,S)=0}, the common product radical. It is contained in S0 and preserved by ambient multiplication, since beta(cx,y)=M_c beta(x,y) for c in B and M_c acts on V. Choose e with beta(e,-) of maximal rank, write T=ker beta(e,-) and I=im beta(e,-). The rank-minor argument in Section 2 yields beta(T,S) subset I, and flatness puts it in I^perp. Hence H(beta(t,t),beta(x,y))=H(beta(t,x),beta(t,y))=0 for t in T. Products span V, so beta(t,t)=0 and T subset S0. Thus the maximal rank is either h or h+1.
+
+If it is h, T=S0 for every maximal-rank e. Such e constitute a nonempty Zariski-open set, so beta(S0,S)=0 identically and L=S0. On X=S/L the induced beta is square-zero-free. Ambient multiplication by any c induces a nilpotent operator T_c on X, satisfying beta(T_c x,T_c x)=beta(T_c^2 x,x). If T_c!=0, choose x with T_c^2 x=0 and T_c x!=0, contradiction. Thus all T_c=0, so all M_c=0 because beta spans V. But lambda(b^9)=H(M_b beta(v,v),beta(v,v)) is nonzero: b^9 is a nonzero ground element of S and lambda is generic. Therefore this rank case is impossible.
+
+The remaining maximal rank is h+1, so I=V and beta(T,S)=0. Thus T=L and dim X=dim V=h+1. The square-zero locus of beta on X is the line J=S0/L. Normalize the bilinear product by the isomorphism beta(e,-): X -> V. This gives a commutative associative unital algebra (X,*) with nondegenerate invariant form, exactly as in Section 2; associativity here uses flatness, not square-zero-freeness. Under this isomorphism beta(x,y) corresponds to x*y. Every ambient operator T_c on X corresponds to M_c on V (apply beta(e,-)) and commutes with normalized multiplication, since beta(cx,y)=M_c beta(x,y). Consequently T_c is multiplication in X by the nilpotent element t_c=T_c(e), and t_{cd}=t_c*t_d. For every s in S, sx belongs to S^2=K subset S0 for x in S. Therefore t_s belongs to J.
+
+We need the following elementary structure fact. A finite-dimensional commutative associative unital algebra over an algebraically closed field of characteristic different from two, whose square-zero elements form a line J, has precisely one nonreduced local factor, either Omega[epsilon]/(epsilon^2) or Omega[epsilon]/(epsilon^3); all other factors are Omega. Indeed each nonreduced local factor has a nonzero square-zero radical element. If the unique nonzero maximal ideal m has nilpotence index q>=4, then m^{ceil(q/2)} is square-zero and has dimension at least q-ceil(q/2)>=2, by strictness of the nonzero powers. So q<=3. For q=2, m=J is one-dimensional. For q=3, m^2=J; multiplication induces a scalar quadratic form on m/m^2. If its dimension is >=2, algebraic closure provides a nonzero square-zero direction outside m^2, contradiction. Thus m/m^2 has dimension one, and m is generated by a lift epsilon with epsilon^2!=0, epsilon^3=0. In both cases the nilradical annihilates J. This proves the fact, including the assertion that every nilpotent element with square zero is in J.
+
+Apply the fact to X. Write t=t_b. For any s in S, t_s is in J and hence t*t_s=0. Thus M_b M_s=0 and
+
+    lambda(b^9 s)=H(M_b M_s beta(v,v),beta(v,v))=0.
+
+The equality for each fixed ground s shows b^9 annihilates S (generic linear independence of lambda's parameters over the ground field), so b^3 belongs to S0. In X this means t*v belongs to J. If t^2!=0, the nonreduced local factor is the cubic truncation and the epsilon coefficient of t is nonzero. The condition t*v in J=(epsilon^2) then forces the local scalar part of v to be zero. It follows that t*v^2=0 (all reduced-factor coordinates of t are zero), which would give M_b beta(v,v)=0, contrary to lambda(b^9)!=0. Therefore t^2=0 and t is a nonzero element of J. Since v=b^2 belongs to S, M_v=M_b^2=0. Each M_s is a scalar multiple c_s M_b, because t_s is a scalar multiple of t. For each s in S,
+
+    c_s lambda(b^9) = lambda(s v^4)
+                     = H(M_v beta(s,v),beta(v,v)) = 0.
+
+Hence every internal M_s is zero. Then lambda(S^5)=0, by H(M_s beta(x,y),beta(z,w))=lambda(sxyzw), and on fixed ground products this gives S^5=0.
+
+Now b^8=v^4 belongs to Ann S, which is contained in D. Choose a ground c in S with c^3=b^8, using perfectness. Since c is in S0, c^2 lies in P. Also bc belongs to S and (bc)^3=b^3 c^3=0, since b^3 belongs to S and c^3 annihilates S. Thus bc belongs to K and
+
+    lambda(b^9)=lambda(b c^3)=H(c^2,bc)=0,
+
+contradiction. This proves Theorem E. The same final pairing shows, more generally, that in the slack-one nonzero-action case every ambient b with b^3 in S annihilates Ann S, whether or not b^2 belongs to S.
+
+For the consequence, retain the notation of Section 6. If dim A<3r, take S=F^{-1}(ker(F|R)), an ideal of codimension one. Its image D has square zero and dimension r-1, and dim S<=3(r-1)+1. Pick ground b in A with b^3 outside ker(F|R); then b^9!=0 and b^2 belongs to S since b^6 belongs to R^2 subset ker(F|R). Theorem E is contradictory. Thus d>=3r, closing this rank-two non-cube-zero-image subcase at all image ranks. No assumption on grading, generating rank, or regular multiplication pencils is needed.
+
+Remaining s=2 cases include cube-zero image with no square-zero hyperplane, and R^3!=0 with (ker(F|R))^2!=0. The near-equality normalization above gives a possible method for these cases, but no claim is made here beyond the stated theorems.
