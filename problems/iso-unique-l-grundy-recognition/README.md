@@ -1,0 +1,19 @@
+# Iso-unique L-Grundy domination recognition
+
+**Status (2026-12-02): complete complexity-theoretic candidate for the unrestricted L-Grundy clause of Brešar–Dravec Problem 27.** Recognition is coNP-hard and in P iff P=NP. Chordal restriction unresolved. Independent reviews and scoped novelty/count assessment pending; no verified increment. This is not a proof of P≠NP and does not settle the other two clauses.
+
+## Original question
+
+[Source](resources/source.md): Brešar–Dravec (2026), Section 6, Problem 27 asks whether polynomial recognition is possible for three iso-unique graph classes, including L-Grundy. Section 5 defines L-sequences with closed current/open earlier neighborhoods. Their maximum underlying sets are L-Grundy dominating sets. Iso-uniqueness means one automorphism orbit of these sets.
+
+## Exact reduction
+
+[Self-contained proof](im-results/independent-set-reduction-agent12.md): replace each input vertex by an adjacent port pair and common private center, with an odd-length pendant path from the center. Complete cross-edges between port pairs correspond to input edges. Adjacent doubled pairs form a four-vertex stopping set. Reverse L-deletion of the odd private paths, then singleton ports, then independent doubled pairs realizes the upper bound. For input H on n vertices and output R on N vertices, gamma_L(R)=N-n+alpha(H). Every optimum contains all private vertices, both ports at a maximum independent set of H, and one port elsewhere. With distinct odd lengths, each pair is fixed setwise and local swaps are independent, so maximum-set orbit count is exactly the number of maximum independent sets of H.
+
+Join the clause-occurrence conflict graph of a 3-CNF formula with m clauses to an independent m-set. Its alpha is known (m); it has a unique maximum independent set iff the formula is unsatisfiable. The reduction therefore gives coNP-hardness on connected open-twin-free graphs with the optimum supplied. The tagged construction class is many-one equivalent to unique maximum independent set recognition and in Theta_2^P. General L-iso-unique recognition lies in Pi_2^P, hence P=NP gives a polynomial algorithm.
+
+[Exact regression](sims/check_l_grundy.cpp): 1,474 graph instances, 23,085 optimum sets, 22 independent forward-DP crosschecks PASS. Proof is analytic.
+
+## Remaining obligations
+
+Two independent persistent-identity mathematical reviews, precise scoped priority assessment, and Director decision on treatment of the three separate clauses for distinct-original accounting. The conditional conclusion is conventional complexity-theoretic resolution, not unconditional nonexistence of a polynomial algorithm. Related [zero-forcing dossier](../iso-unique-zero-forcing-general-recognition/README.md) remains open beyond GI-hardness; neither its results nor this L reduction imply a hardness result for total Grundy or the other clauses. The later chordal question remains separate.

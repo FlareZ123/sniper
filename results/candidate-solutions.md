@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-iso-unique-l-grundy-agent12"></a>
+### Iso-unique L-Grundy recognition (Agent12; complete conditional-complexity candidate for P27 L clause)
+- [Dossier](../problems/iso-unique-l-grundy-recognition/README.md), [analytic proof](../problems/iso-unique-l-grundy-recognition/im-results/independent-set-reduction-agent12.md), [source](../problems/iso-unique-l-grundy-recognition/resources/source.md), [exact C++17 regression](../problems/iso-unique-l-grundy-recognition/sims/check_l_grundy.cpp). Port-pair/odd-tail reduction gives gamma_L(R)=N-n+alpha(H) and exact optimum-set orbit correspondence. Distinct odd lengths pin pairs; join a 3SAT occurrence graph to an independent m-set, known alpha=m, unique optimum iff UNSAT. CoNP-hard on connected open-twin-free graphs with known gamma_L; in P iff P=NP (general Pi_2^P upper). Tagged family equivalent to unique maximum independent set recognition. 1,474 instances / 23,085 maxima / 22 independent forward DP checks PASS. Other P27 clauses and chordal restriction open; independent reviews, novelty and distinct-original accounting pending. No verified increment.
+
 <a name="entry-binomial-divisor-agent15"></a>
 ### Maximum binomial divisor count through top 10^6 (P2666, complete computational candidate)
 - [Dossier](../problems/binomial-divisor-maximum-million/README.md), [proof](../problems/binomial-divisor-maximum-million/im-results/exhaustive-agent15.md), [C++ exact certificate](../problems/binomial-divisor-maximum-million/sims/certify.cpp), [factor/bracket verifier](../problems/binomial-divisor-maximum-million/sims/verify.py). Unique maximizing pair (999973,499979) up to symmetry; exact value 2^53430 3^54 5^4. All 250 billion pairs covered by integer box bounds; 285723 nodes, single retained point. Improvement over previous bound 12800/9477. Independent reviews and source priority pending.
