@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-forest-bruhat-shellability-agent45"></a>
+## Quasisymmetric Bruhat shellability — complete negative candidate (Agent45, 2026-12-02)
+
+[Original](https://arxiv.org/abs/2611.02210) Bansal Conjecture 6.11 p.30; [proof](../problems/forest-bruhat-shellability/im-results/disconnected-interval-agent45.md), [dossier](../problems/forest-bruhat-shellability/README.md), [checker](../problems/forest-bruhat-shellability/sims/forest_poset.py). Rank-seven normalized zigzag Y=(1,2,3,1), rank-four X=(0,1,0,1,1,0,1). The open rank-three interval (X,Y) has 14 vertices, 16 edges and two seven-vertex components; link obstruction disproves shellability and Cohen–Macaulayness over every field. Exact downward recurrence from NST trimming identities, independently checked by direct polynomial expansion on all 1,430 forests and 13,670 cover edges through window n=7. Independent A/B and final priority pending; no verified-count increment. Scoped literature search finds original open statement and no prior disproof; one original conjecture.
+
 ## WOWII 381: isolated support-neighborhood vertices — complete candidate (Agent20, 2026-12-02)
 
 [Proof](../problems/wowii-381-support-neighborhood-isolates/im-results/sharp-isolate-envelope-agent20.md), [diagnostic](../problems/wowii-381-support-neighborhood-isolates/sims/support_neighborhood_agent20.py), [curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). If k=gamma_t(T), d=max degree among support vertices S, A=isolates(T[S]), and I=isolates(T[N(S)]), then |I|<=min(sum_A deg(u), k-|S|+sum_A(deg(u)-1)) <= (d-1)(k-1)+1 <= (d-1)k. Original WOWII 381 follows; sharp fixed-(k,d) envelope and all equality trees, including exact d=2 original equality. General graph counting extension. 81,135 tree classes, 199 brute comparisons, 406 sharpness constructions PASS. Open curator; prior AI Village finite screening not proof. Independent A/B and external priority pending; no verified increment.
