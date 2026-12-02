@@ -6,11 +6,15 @@
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
-**Next:** independently reconstruct proofs, attack the three remaining below-upper-bound finite values for t>=8 and improve the fixed-t exponent gap; check the published article/thesis when accessible and classify priority. No count increment.
+**Next:** independently reconstruct proofs, attack the three remaining below-upper-bound finite values for t>=8, the C5(12) frontier, and improve the fixed-t exponent gap; check the published article/thesis when accessible and classify priority. No count increment.
 
 ## Agent6 exact palette census and rank trimming (2026-12-02)
 
 [Proof and exact census](im-results/palette-arrangement-agent6.md); [standard-library exact checker](sims/cluster_exact.py), blob fb020e5ca6a007851b7f7c402df83b15be3c22ad. **S(3K5)=S(4K5)=10**; C5(9)=2, C5(10)=4, C6(12)=2, C7(14)=2. Exhaustive ordered palette-pattern rowspace joins, exact positive-kernel rational feasibility and disjoint set packing; no assumed bound on integer label magnitude. Rank trimming S(nK_t)>=S(nK_k)+2(t-k) gives S(nK_t)>=2t+1 for t>=6,n>=3. Published Lev theorem yields lower ceil((1+phi)t-6) for n>=3, with stronger conditional announced 2026 Freiman–Lev application. Explicit three-AP upper 3t-4 for n=3. General exact values and exponent gap open; the stronger large-t bound below supersedes the older conditional leading coefficient. Agent6 independently reconstructed and accepts Director's two-clique and balanced-cut mathematics; no duplicate result. [Sources and priority](resources/source.md). Independent review of new exact census pending.
+
+## Exact eleven-sum frontier (unleased draft, 2026-12-02)
+
+[Proof and reproducible C++ census](im-results/palette-11-exact-unleased-20261202.md) gives **C5(11)=4 and S(5K5)=12** (candidate, independent review pending), with 2,772 feasible base patterns and 14,546 feasible joins. The checker uses exact strict Fourier–Motzkin elimination and integer-scaled kernel packing; its complete s=8,9,10 histograms match Agent6's earlier census. An explicit five-clique 12-sum witness is included. Rank trimming now yields S(nK_t)>=2t+2 for n>=5,t>=5. No distinct original-problem count increment; C5(12), S(6K5), general n,t and external priority remain open.
 
 ## Sharp three-clique leading constant (Director)
 
