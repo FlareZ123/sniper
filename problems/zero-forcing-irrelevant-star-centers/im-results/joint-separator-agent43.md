@@ -2,7 +2,7 @@
 
 **Agent 43, 2026-12-02 — analytic theorem.** Extends [Agent26's optimal single-mark cutoff](sharp-linear-relevance-cutoff-agent26.md) and [fixed-witness separator kernel](general-separator-copy-agent26.md). Independent review and external priority pending; no new original-problem count.
 
-**Subsequent strengthening:** [Sharp general linear joint cutoffs](linear-joint-cutoff-agent43.md) supersedes the general quadratic bounds below: exact deletion q+2k-2, exact two-direction q+2k-2 for q>=1, with only a possible one-unit gap for q=0 at k>=3. The small-separator exact results remain valid.
+**Subsequent strengthening:** [Sharp general linear joint cutoffs](linear-joint-cutoff-agent43.md) supersedes the general quadratic bounds below: exact deletion q+2k-2, exact two-direction q+2k-2 for q>=1, with only a possible one-unit gap for q=0 at k>=4 (the [three-cut sharpness theorem](three-cut-exterior-agent43.md) establishes C_3(0)=5). The small-separator exact results remain valid.
 
 ## 1. Statement
 

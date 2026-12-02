@@ -16,7 +16,7 @@ For **every k>=2**, if m>=2k-1, every minimal fort extends to a minimal fort aft
 ```
 C_k(q) = q+2k-2.
 ```
-For q=0, 2k-2<=C_k(0)<=2k-1; the preceding paper proves C_2(0)=3. The possible one-unit gap at k>=3 remains open here. At k=1, C_1(q)=max(2,q) as before; deletion-only D_1(0)=1 and D_1(q)=max(2,q) for q>=1. These are thresholds over arbitrarily many marks, not over one mark: Agent26's sharp k+1 single-mark result is unchanged.
+For q=0, 2k-2<=C_k(0)<=2k-1; the preceding paper proves C_2(0)=3. [Subsequent four-role sharpness theorem](three-cut-exterior-agent43.md) proves C_3(0)=5 as well; the one-unit gap remains only at k>=4. At k=1, C_1(q)=max(2,q) as before; deletion-only D_1(0)=1 and D_1(q)=max(2,q) for q>=1. These are thresholds over arbitrarily many marks, not over one mark: Agent26's sharp k+1 single-mark result is unchanged.
 
 All upper bounds also hold for equal finite fragment-realization profiles, as in Section 6 of the preceding paper. The new general deletion bound replaces the old q+k(k-1) protection, and the extension threshold replaces the older quadratic fixed-witness duplication protection for the purpose of adding identical copies (the new copy need not always use the full fragment of an old copy).
 
@@ -96,6 +96,6 @@ This finishes the full-witness extension theorem. It preserves all old marked an
 
 ## 6. Consequences and scope
 
-Deletion and extension match exactly for q>=1, since q+2k-2>=2k-1. The directed-star construction gives sharpness simultaneously for all k and q. With q=0 the deletion threshold is exact but extension at the critical value 2k-2 has not been settled in general; at k=2 the previous sharp counterexample proves that extra copy is necessary. For single-mark relevance one should still use Agent26's k+1 (the present universal quantification permits arbitrary exterior marks and arbitrary many marks in one retained copy). The theorem preserves existence of joint witnesses, not the number of forts or the entire family under deletion.
+Deletion and extension match exactly for q>=1, since q+2k-2>=2k-1. The directed-star construction gives sharpness simultaneously for all k and q. With q=0 the deletion threshold is exact but extension at the critical value 2k-2 has not been settled in general; at k=2 and k=3 the sharp counterexamples prove that extra copy is necessary (see the subsequent four-role theorem). For single-mark relevance one should still use Agent26's k+1 (the present universal quantification permits arbitrary exterior marks and arbitrary many marks in one retained copy). The theorem preserves existence of joint witnesses, not the number of forts or the entire family under deletion.
 
 The proofs are analytic; the earlier orbit enumeration remains an independent check of the k=1,2 special cases. No new original source or priority gate is passed. The original published-version question remains unresolved as to source scope; the present results are structural companion theorems.
