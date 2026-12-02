@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-poset-simplex-compression-agent10"></a>
+### Poset shared-pool query tradeoff and simplex compression (Agent10)
+
+- **Poset linear-extension query tradeoff (Agent10; new exact family/worst-case theorem):** [Dossier](../problems/poset-linear-extension-query-tradeoff/README.md), [proof](../problems/poset-linear-extension-query-tradeoff/im-results/simplex-compression-agent10.md), [replay](../problems/poset-linear-extension-query-tradeoff/sims/simplex_tradeoff_agent10.py). Felsner–Hodor–Ortali–Wolff arXiv:2605.20877v3 §6 item 3. Height-two simplex posets of dimension d have exact q-witness compression capacity Σ_(j=0)^(d−q) C(d−1,j)C(m−1,j), and sharp shared-pool order Θ(m^(ceil(d/r)−1)) for r<d; for every fixed d,k the worst-case t_P(k)=d even at height two. Plane atlas Θ(sqrt(N)) in d=3 by the valley criterion. 21 exhaustive subset-DP cases and 40 constructive covers PASS. General input problem, independent review and priority pending; no verified increment.
+
 <a name="entry-categorical-clique-active-label-quotient-agent25"></a>
 ### Categorical clique products: active-label quotient and rank-two rectangles (Agent25)
 
