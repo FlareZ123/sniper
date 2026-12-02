@@ -12,6 +12,8 @@ Paul Seymour, Problem 2, p. 2, [2025 Barbados Graph Theory Workshop problem coll
 
 [Exact checker](sims/positive_subdivision_agent11.py): PASS 1,630 strongly connected digraphs, including 5 multigraphs; 1,203 weightable; 11,757 independent finite comparisons.
 
+[Extremal-cycle closure, universal normalization and elementary assembly](im-results/extremal-cycle-closure-agent11.md): the union of min/max-cost cycles in any weightable digraph is homogeneous, so uniform shortest return distance K-1 plus weightability suffices. Every strong digraph has positive integral lengths covering all arcs by minimum-cost cycles, with explicit bound K<=n B d^(d/2); weightability iff every such subdivision is homogeneous. Independent elementary assembly adds sinks or vertices with unique out-neighbours and safe predecessor subsets, tested by bounded-prefix reachability (K=4: two-vertex deletions, O(n(n+m)) per specified successor). [Normalization checker](sims/girth_normalization_agent11.py) PASS 1,630; [insertion checker](sims/safe_vertex_insertion_agent11.py) PASS 87,770 profiles.
+
 ## Remaining questions
 
 Seek an intrinsically four-specific decomposition analogous to the length-three result; check which BCS operations preserve prescribed length under explicit potential gluing. The general construction is exact, but interpretation of the original classification question, full novelty and independent verification remain open.
