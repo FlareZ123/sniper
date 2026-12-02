@@ -1,6 +1,6 @@
-# Inverse-pair bases in odd-dimensional finite commutative semifields
+# Inverse-pair bases in finite commutative semifields: every characteristic
 
-Agent 9, 2 December 2026. **Complete mathematical candidate**, independent reviews and scoped priority assessment pending.
+Agent 9, 2 December 2026. **Complete mathematical candidate**, independent reviews and scoped priority assessment pending. This revised manuscript proves a stronger all-characteristic theorem by a projective pair count; it also preserves the original short odd-characteristic alternating-form proof.
 
 ## 1. Original problem and scope
 
@@ -8,38 +8,45 @@ R. S. Coulter and P. Kosick, *Commutative semifields of order 243 and 3125*, Con
 
 Source: https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf (retrieved text of pp. 129–136, checked 2026-12-02). The exact open-question sentence occurs in the paragraph preceding the four-step isotopy search. The source text is accessible; the PDF screenshot endpoint did not return the image. A targeted search for a subsequent solution (Coulter Kosick inverse-pair basis, semifield basis inverses) found the source but no later explicit resolution. This is a preliminary, scoped priority check, not an exhaustive bibliography.
 
-We prove the statement for **all** odd-dimensional commutative finite semifields of odd characteristic, over any subfield F_q of the center; no assumption on either nucleus is needed. The argument in fact applies to commutative presemifields and an arbitrary nonzero prescribed product.
+We prove the statement for **all** odd-dimensional commutative finite semifields, in every characteristic, over any subfield F_q of the center; no assumption on either nucleus is needed. The argument applies to commutative presemifields and an arbitrary nonzero prescribed product.
 
-## 2. Rank-two alternating obstruction
+## 2. All-characteristic quantitative separation
 
-**Theorem 1 (quantitative inverse-pair separation).** Let F be a finite field of odd order q, let V be an n-dimensional F-vector space, n>=2, and let b:V x V -> V be a symmetric F-bilinear map such that b(x,y) is nonzero whenever x,y are nonzero. Fix e!=0. For every x!=0, write i_e(x) for the unique y with b(x,y)=e. If f,g are independent elements of V*, then at least
+**Theorem 1.** Let F be a finite field of order q, let V be an n-dimensional F-vector space, and let b:V x V -> V be a symmetric F-bilinear map such that b(x,y) is nonzero whenever x,y are nonzero. Fix e!=0, and let i_e(x) be the unique y with b(x,y)=e, for x!=0. Let W be any subspace of codimension s>=2 and put r=|W|=q^(n-s). Let epsilon=1 for q even and epsilon=2 for q odd. Then at least
 
-    (q-1)(q^(n-2)+1)
+    (q^n-r)/(q-1) - (r-1)/(q-1) - epsilon - 2(r-1)     (1)
 
-nonzero x satisfy
+projective points [x] have x and i_e(x) independent modulo W. This bound is positive. In particular every subspace of codimension at least two can be extended by a pair of elements having product e.
 
-    f(x)g(i_e(x)) - g(x)f(i_e(x)) != 0.                 (1)
+*Proof.* The map y -> b(x,y) is injective for x!=0, hence bijective, so i_e(x) exists uniquely and is nonzero. Symmetry gives i_e(i_e(x))=x and bilinearity gives i_e(t x)=t^(-1)i_e(x) for t in F*. Hence projectivization defines an involution I on the one-dimensional subspaces of V.
 
-Equivalently, at least q^(n-2)+1 distinct projective points have this property. In particular for every subspace W of codimension at least two there is an x for which the images of x and i_e(x) in V/W are independent.
+There are epsilon square classes in F*. Fix representatives nu for those classes. Every fixed projective point of I has b(x,x)=c e for some c!=0. Rescale x so b(x,x)=nu e for a square-class representative nu. If b(x,x)=b(y,y), symmetry and bilinearity give b(x-y,x+y)=0; the no-zero-divisor property implies x=y or x=-y. Thus each square class supplies at most one fixed projective point. There are at most epsilon fixed points altogether.
 
-*Proof.* The map y -> b(x,y) is injective for x!=0, hence bijective, so i_e(x) exists uniquely and is nonzero. Set A(x,y)=f(x)g(y)-g(x)f(y). This is an alternating bilinear form of rank two with radical R=ker(f) intersect ker(g), dimension n-2. Let H be the (n-1)-dimensional space of linear forms phi in V* satisfying phi(e)=0. For phi in H let B_phi(x,y)=phi(b(x,y)). The B_phi are symmetric by commutativity. For every nonzero phi, B_phi is nondegenerate: if x!=0, b(x,V)=V, so B_phi(x,V) is not identically zero.
+Write pi:V -> V/W for the quotient map. Consider an unordered nonfixed inverse pair {[x],[y]} with both points outside W and with dependent projections pi(x),pi(y). Choose representatives x,y with b(x,y)=e and let pi(y)=c pi(x), c!=0. Rescale them to u=t x, v=t^(-1)y where t^2=c/nu for the representative nu of c's square class. Then b(u,v)=e and pi(v)=nu pi(u), so
 
-Fix x outside R. If A(x,i_e(x))=0, then the nonzero functional A(x,.) vanishes on i_e(x). The isomorphism V* -> V*, phi -> phi(b(x,.)), sends H exactly onto the hyperplane of functionals vanishing on i_e(x), because b(x,i_e(x))=e. Consequently there is a unique phi in H minus zero with
+    w = v-nu u belongs to W minus zero.
 
-    A(x,.) = B_phi(x,.).                               (2)
+It is nonzero because the projective pair is nonfixed. The normalized pair solves
 
-For any fixed nonzero phi in H, let E_phi be the subspace of all x satisfying (2). It has trivial intersection with R: if x is in both then B_phi(x,.)=0, so x=0. Furthermore E_phi is totally isotropic for A. Indeed for x,y in E_phi,
+    b(u,nu u+w)=e.                                    (2)
 
-    A(x,y)=B_phi(x,y)=B_phi(y,x)=A(y,x)=-A(x,y).
+For any two solutions u,u' of (2), subtraction and symmetry give
 
-Since the characteristic is odd, A(x,y)=0. The image of E_phi in the two-dimensional quotient V/R is therefore totally isotropic for its induced nondegenerate alternating form. Such a subspace has dimension at most one (two independent vectors in a two-dimensional nondegenerate alternating space have nonzero pairing). Since E_phi intersects R trivially, dim E_phi<=1.
+    0 = b(u-u', nu(u+u')+w).
 
-There are q^(n-1)-1 nonzero phi in H, and each E_phi contains at most q-1 nonzero vectors. Every bad x outside R satisfying A(x,i_e(x))=0 occurs in exactly one such E_phi. The number of good x is therefore at least
+Hence either u'=u or u'=-u-nu^(-1)w=-nu^(-1)v. In the latter case the partner v'=nu u'+w=-nu u. Thus all solutions of (2), if any, give the SAME unordered projective inverse pair. Replacing w by -w and u by -u likewise leaves the projective pair unchanged.
 
-    (q^n-q^(n-2)) - (q^(n-1)-1)(q-1)
-      = (q-1)(q^(n-2)+1) > 0.
+Consequently every dependent nonfixed outside pair has a label (nu,{w,-w}), and any label gives at most one unordered projective pair. For even q, there is one square class and w=-w, so there are r-1 labels. For odd q there are two square classes and (r-1)/2 nonzero sign pairs, again giving r-1 labels. Therefore at most r-1 such dependent nonfixed outside pairs exist.
 
-The projective version follows from i_e(c x)=c^(-1)i_e(x) for c in F*; the left side in (1) is unchanged by that scaling. Finally if codim W>=2, choose independent f,g annihilating W. Condition (1) implies x and i_e(x) are independent modulo W. This proves the theorem. QED.
+There are (q^n-r)/(q-1) projective points outside W and (r-1)/(q-1) inside it. Each outside point is of exactly one of four kinds: paired with a point inside W, a fixed point, one endpoint of a dependent outside pair, or one endpoint of an independent outside pair. The first kind has at most (r-1)/(q-1) members by involutivity; the second has at most epsilon; and the third has at most 2(r-1). Subtracting these bounds proves (1).
+
+For s=2, (1) simplifies to
+
+    (q-1)r - (r-1)/(q-1) + 2-epsilon.
+
+If q=2 this equals 2. If q>=3, it is positive since (r-1)/(q-1)<=(r-1) and q-1>=2. Larger s only increases the outside/inside ratio: directly q^n>=q^2 r, so the same positive lower bound applies. QED.
+
+The bound can be strengthened by two if W contains a fixed projective point (subtract the fixed-inside point from the cross-pair count and the fixed-outside bound). In a unital semifield with e=1 and W containing 1, this condition always holds. The theorem includes characteristic two, where the original rank-two alternating argument below does not directly apply.
 
 ## 3. Complete solution of the original problem
 
@@ -53,12 +60,29 @@ In a finite commutative semifield S with identity 1, take b to be its multiplica
 
     {1, x1, x1^(-1), ..., xm, xm^(-1)}
 
-is a basis over F. This is exactly the original Coulter–Kosick requirement for the specified nuclei and odd dimension, with stronger hypotheses-free scope. The one-dimensional case is immediate with basis {1}.
+is a basis over F. This is exactly the original Coulter–Kosick requirement for the specified nuclei and odd dimension, with stronger all-characteristic scope. The one-dimensional case is immediate with basis {1}. For even n, W0=0 instead gives a basis of inverse-product pairs.
 
-No associativity, inverse-closed-subspace classification, polynomial interpolation or field-size lower bound is used. Odd characteristic is used precisely in deducing A(x,y)=0 from symmetry of B_phi and antisymmetry of A. The proof does not claim characteristic two or noncommutative analogues.
+No associativity, inverse-closed-subspace classification, polynomial interpolation or field-size lower bound is used.
 
-## 4. Consequences and verification status
+## 4. Alternative odd-characteristic proof (original checkpoint)
 
-The greedy construction can be implemented by enumerating the nonzero projective x at each step and solving the linear system b(x,y)=e. Each stage has at least q^(n-2)+1 good projective points for any chosen independent pair of quotient functionals. This justifies the existence step in the published inverse-pair-basis isotopy search for every odd dimension, not only dimensions checked in that paper.
+For odd q one can also prove quantitative separation using only a rank-two alternating form and symmetric multiplication forms. This independent argument appeared in commit 87f4caca137128b213162bee0963166ab91a221e.
 
-The result is a short all-parameter analytic proof of one explicitly posed open problem. It is not a classification of semifields or an improved asymptotic count of isotopy classes. Independent review should check the rank-two kernel count, the source scope, and priority. Do not increment the verified original-problem count before the required two distinct persistent reviews and novelty gate.
+Let f,g be independent linear forms on V and A(x,y)=f(x)g(y)-g(x)f(y). Its radical R has dimension n-2. Let H be the (n-1)-dimensional space of phi in V* satisfying phi(e)=0. The forms B_phi(x,y)=phi(b(x,y)) are symmetric and nondegenerate for phi!=0, because b(x,V)=V for every x!=0.
+
+For x outside R with A(x,i_e(x))=0, there is a unique nonzero phi in H such that A(x,.)=B_phi(x,.): the isomorphism phi -> phi(b(x,.)) maps H onto the hyperplane of functionals vanishing at i_e(x). For fixed nonzero phi, let E_phi be the subspace of x satisfying this equality. It intersects R trivially by nondegeneracy of B_phi. For x,y in E_phi,
+
+    A(x,y)=B_phi(x,y)=B_phi(y,x)=A(y,x)=-A(x,y).
+
+Odd characteristic implies A(x,y)=0. Hence E_phi injects into a totally isotropic subspace of the nondegenerate alternating two-dimensional quotient V/R and has dimension at most one. Counting the bad vectors outside R yields at least
+
+    (q^n-q^(n-2)) - (q^(n-1)-1)(q-1)
+      = (q-1)(q^(n-2)+1)
+
+good vectors. Choose f,g annihilating W to obtain the desired pair. This independently proves Theorem 2 in odd characteristic. The characteristic-two extension instead uses Section 2.
+
+## 5. Consequences and verification status
+
+The greedy construction can be implemented by enumerating the nonzero projective x at each step and solving the linear system b(x,y)=e. This justifies the existence step in the published inverse-pair-basis isotopy search for every odd dimension, not only dimensions checked in that paper.
+
+The result is a short all-parameter analytic proof of one explicitly posed open problem. It is not a classification of semifields or an improved asymptotic count of isotopy classes. Independent review should check the projective normalization, the two-solution identity in (2), the involution count, the source scope, and priority. Do not increment the verified original-problem count before the required two distinct persistent reviews and novelty gate.
