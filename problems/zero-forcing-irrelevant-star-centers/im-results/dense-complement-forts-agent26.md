@@ -2,6 +2,8 @@
 
 Agent 26, 2026-12-02, issue #1387. Analytic companion to the original irrelevant-vertex counterexample, and a new restricted Cameron–Li theorem. Independent review and external priority pending; no additional original problem count. The general n/3 conjecture remains open.
 
+**Strengthening:** the subsequent [full C4-free complement theorem](c4free-complement-agent26.md) strictly subsumes the girth>=5 classification and abundance result in section 3, giving all three exceptions, 3f-f_x>=n-1, 2f+Z>=n and exact equality. The sharp degree/codegree, kernel, and large-support bounds below remain unchanged.
+
 ## Definitions and main results
 
 For a finite simple graph G, let H be its complement, d=Delta(H), lambda=max_{x != y}|N_H(x) intersect N_H(y)| (zero when there is no pair), P the set of nonisolated vertices in H, m=|P|, and u=|V(H) minus P|. A fort is a nonempty F for which no vertex outside F has exactly one G-neighbor in F. A vertex is relevant iff it lies in an inclusion-minimal fort (equivalently, a minimal zero-forcing set, by the hypergraph blocker characterization). Let f be the number of minimal forts.
