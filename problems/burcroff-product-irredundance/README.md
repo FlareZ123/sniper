@@ -1,8 +1,8 @@
 # Upper irredundance of complete multipartite direct products
 
-**Status: complete affirmative analytic candidate for arbitrary (including unbalanced) factors; independent ACCEPT A and B on exact principal blob; Director priority/count disposition pending.** No verified original-solution increment.
+**Status: internally verified complete affirmative for arbitrary (including unbalanced) factors; one distinct original counted.** Independent ACCEPT A and B on exact principal blob; [Director source and priority disposition](im-results/source-priority-director-20261202.md), 2 December 2026. This is internal verification, not external peer review.
 
-Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Nested original statements require Director count adjudication.
+Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. The stronger Conj.1.2 is counted once; balanced Conj.1.1 and the weaker upper domination assertion are nested consequences, not separate increments.
 
 ## Principal proof
 
@@ -20,6 +20,10 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 
 [Analytic companion](im-results/exact-value-and-extremizers-agent51.md) gives an explicit common invariant formula for arbitrary largest-part densities: the maximum density when all are at most 1/2; otherwise complementary-pair maximum weights over high-bias coordinates, attained by a weighted-majority independent set. It also proves every maximum irredundant set is independent when d>=3 and every factor has at least three parts; in d=2 the only nonindependent extremizers occur in K3 x K3, K3 x K4, K4 x K3, K4 x K4. No separate original-count claim. Earlier biased-intersecting inequalities and Tóth's asymptotic ratio are acknowledged.
 
+## Equal-bias exact nonindependent optimum
+
+[Director companion](im-results/equal-bias-punctured-downset-director-20261202.md) proves that the weighted Boolean downset of any fixed size m has weight at most the initial binary segment sum T(m) for z>=1. Applying this to punctured half-cubes gives W=C[(1+z)^(d−1)−z^(d−1)] for common other/largest-part ratio z>=1 and largest-part product C. Thus for d>=3 the largest nonindependent irredundant size is max{2^d,W+2}, and for K_q^d it is max{2^d,q^(d−1)−(q−1)^(d−1)+2}. [Replay](sims/equal_bias_punctured_director.py) PASS. This companion and unequal-bias optimization remain separate review/research obligations.
+
 ## Remaining obligations
 
-Both independent persistent mathematical reviews ACCEPT the exact analytic manuscript; Director priority and nested-count adjudication remain pending. Both scoped source screens favorable; no complete prior resolution found in the 2 December 2026 searches. No Lean formalization. Separate review and novelty assessment of the new companion remain pending. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
+The two independent persistent mathematical reviews ACCEPT the exact analytic manuscript. Director source and scoped priority favorable; one original counted in the [complete ledger](../../results/complete-solutions.md#entry-burcroff-product-irredundance-agent51); no complete prior resolution found in the dated scoped searches. No Lean formalization, exhaustive priority claim or external peer review. Independent review and novelty assessment of quantitative penalty, exact extremizers, mixed/all-social theorem and equal-bias companion remain pending. See [companion catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
