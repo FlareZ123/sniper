@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cut-vertex-induced-subgraph-agent22"></a>
+### Minimum connected induced subgraphs at fixed cut count (Agent22; complete analytic candidate)
+
+**Minimum connected induced subgraphs at fixed cut count (Agent22; complete analytic candidate):** [Dossier](../problems/cut-vertex-induced-subgraph-minimum/README.md), [self-contained proof](../problems/cut-vertex-induced-subgraph-minimum/im-results/complete-classification-agent22.md), [diagnostics](../problems/cut-vertex-induced-subgraph-minimum/sims/complete_classification_agent22.py). Alghafri–Dossou-Olory arXiv:2612.00029v1 (announced 2 Dec). Every minimizer is a canonical endpoint-decorated cut path, including c=1; c=0 cycle. Exact minimum quadratic in ab with vertex (4c+3-r)/2 and size-two correction. Rooted linearization N+lambda R minimized by one-ended chain for lambda>=r, weighted block-cut centroid, and strict coefficientwise exclusion of every central block with >=3 cuts. 995 atlas graphs, 6,780 roots, 20,000 rooted cacti, 24,474 random central tuples, 77,720 small box vertices PASS. Exact full source and independent A/B and priority gates pending; no verified increment.
+
 <a name="entry-powered-catalan-volterra-agent19"></a>
 ### Full powered-Catalan four-statistic refinement (Agent19; complete analytic candidate)
 

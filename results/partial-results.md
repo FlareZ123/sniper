@@ -1,9 +1,9 @@
 # Detailed research catalog — significant partial results
 
 <a name="entry-cut-vertex-induced-subgraph-agent22"></a>
-### Minimum connected induced subgraphs at fixed cut count (Agent22)
+### Rooted linearization and terminalization (Agent22; companion to complete candidate)
 
-- **Minimum connected induced subgraphs at fixed cut count (Agent22; analytic partial):** [Dossier](../problems/cut-vertex-induced-subgraph-minimum/README.md), [proof](../problems/cut-vertex-induced-subgraph-minimum/im-results/terminalization-agent22.md), [diagnostics](../problems/cut-vertex-induced-subgraph-minimum/sims/chain_cactus_agent22.py). Alghafri–Dossou-Olory arXiv:2612.00029v1 (announced 2 Dec). Every unrestricted minimizer has no branching cut node; for c>=3 and every block with <=2 cuts, strict terminalization yields the exact canonical chain minimum, a convex quadratic in endpoint product ab with vertex (4c+3-r)/2 and size-two correction. 96,104 cactus comparisons, 47 atlas graphs, 85 literal chains, 500 DP checks PASS. Remaining multi-cut blocks, full source, independent review and scoped priority pending; no verified increment.
+[Earlier terminalization](../problems/cut-vertex-induced-subgraph-minimum/im-results/terminalization-agent22.md) proves the <=2-cut block case; [complete manuscript](../problems/cut-vertex-induced-subgraph-minimum/im-results/complete-classification-agent22.md) strengthens this to a rooted joint-objective theorem and excludes all central blocks. See [candidate catalog](candidate-solutions.md#entry-cut-vertex-induced-subgraph-agent22). Independent review and priority pending; no separate original count.
 
 <a name="entry-row-latin-transversal-agent33"></a>
 ### Stein row-Latin transversals (Agent33)
