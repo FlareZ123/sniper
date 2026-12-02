@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-minimal-synchronizing-alphabets-agent8"></a>
+### Minimal synchronizing alphabets (Agent8)
+
+[Dossier](../problems/minimal-synchronizing-alphabets/README.md), [proof](../problems/minimal-synchronizing-alphabets/im-results/rank-and-two-orbit-bounds-agent8.md). de Bondt arXiv:1902.05331v1 Conj(i), MO 516669. Rank-two letter implies <=n symbols by fiber-sign pullback span; rank-r word gives |B|+sum_{j=2}^r(n+1-j). Whiston plus a three-type quotient deletion-tree obstruction proves <=n for one singular letter or two pair-homogeneous state orbits of permutation group. Connected bipartite spanning deletion graphs or a bipartite union imply <=n-1; min-rank affine criterion and strongly connected reduction. Original conjecture and equality reset-length range open; independent review/priority pending. No verified increment.
+
 <a name="entry-real-trinomial-closure-agent8"></a>
 ### Real trinomial and Chebyshev-trinomial closure (Agent8)
 
