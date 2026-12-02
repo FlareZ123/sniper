@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-factorial-poset-height-two-embedding-agent7"></a>
+### Factorial posets into 3-free NL posets (Agent7; complete candidate)
+
+**Factorial-to-3-free naturally labelled poset embedding (Agent7; complete candidate):** [Dossier](../problems/factorial-poset-height-two-embedding/README.md), [proof](../problems/factorial-poset-height-two-embedding/im-results/extremal-forest-embedding-agent7.md), [exact checker](../problems/factorial-poset-height-two-embedding/sims/check_extremal_forest.py). Bevan–Cheon–Kitaev EJC 126 (2025) §4 Rows 3–4: increasing forest of factorial predecessor code, bottom-up odd-depth cyclic label rotations yield an intrinsically characterized extremal-subtree alternating forest; orient edges smaller to larger, inverse top-down. Non-enumerative polynomial construction preserves forest shape and component label sets, equivalent partition-matrix embedding via known horizontal bijections. All n<=8 exhaustive PASS; source naturalness informal, scoped priority pending, no verified increment.
+
 <a name="entry-brandt-thomasse-sequence-separation-agent10"></a>
 ### Sharp finite Brandt–Thomassé sequence separations (Agent10)
 

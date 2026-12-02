@@ -1,0 +1,6 @@
+# Source and scope
+
+- D. Bevan, G.-S. Cheon, S. Kitaev, On naturally labelled posets and permutations avoiding 12–34, EJC 126 (2025) 104117, doi:10.1016/j.ejc.2024.104117. [Journal full text](https://www.sciencedirect.com/science/article/pii/S0195669824002026), [arXiv:2311.08023v2 HTML](https://arxiv.org/html/2311.08023v2), §4 Fig.13 Rows 3–4 highlighted question explicitly requests factorial-to-3-free embedding and partition-matrix-to-M0-avoiding matrix embedding. Proposition 2 identifies the latter target with 3-free NL poset matrices, up to orientation convention. Read 2026-12-02. Source gives no extra formal naturalness conditions.
+- [June 2025 Kitaev lecture abstract](https://en.sdu.edu.cn/info/1158/8534.htm) describes the hierarchy and open embedding questions.
+- Claesson–Dukes–Kubitzke, JCTA 118 (2011) 1624–1637, doi:10.1016/j.jcta.2011.02.001, Theorem 3, inversion sequence/partition matrix bijection. Dukes–Jelínek–Kubitzke, EJC 18 (2011) P44 doi:10.37236/531, composition matrices/factorial posets.
+- Scoped searches dated 2026-12-02 found Postnikov intransitive trees JCTA 79 (1997) 360–366, Stanley EC1 §§1.5–1.6 increasing/min-max trees, Dugan et al. tiered trees JCTA 2018, but no matching later solution. These antecedents are acknowledged; scoped negative evidence is not a novelty certification. Independent priority review pending.
