@@ -317,6 +317,125 @@ def main_connected():
         total['base_vertex_deletions']+=b;total['ordinary_closures']+=c;total['weighted_expansions']+=d
     print(dict(total),'PASS (all-literal padded, prescribed connectivity)')
 
+
+def triangle_pad(n, edges):
+    E={tuple(sorted(e)) for e in edges}
+    assert all(0<=a<b<n for a,b in E)
+    assert n>=1
+    for a in range(n):
+        u,v=n+2*a,n+2*a+1
+        E.update(((a,u),(a,v),(u,v)))
+    return 3*n, sorted(E)
+
+
+def make_color(n, edges):
+    # All vertices belong to triangles, all rails therefore occur.
+    E=set(edges)
+    assert all(any(tuple(sorted((u,w))) in E for u,w in combinations(
+                   [b if a==i else a for a,b in edges if i in (a,b)],2))
+               for i in range(n))
+    clauses=[(a,b,c) for a,b in edges for c in range(3)]
+    m=len(clauses)
+    rows=[];N=0
+    def col():
+        nonlocal N
+        k=N;N+=1;return k
+    def row(*cs):
+        assert len(set(cs))==len(cs)
+        k=len(rows);rows.append(set(cs));return k
+    X=[col() for _ in range(m+2*n)]
+    Xeq=[row(a,b) for a,b in zip(X,X[1:])]
+    roots={(i,c):col() for i in range(n) for c in range(3)}
+    rails={l:{c} for l,c in roots.items()};tail=dict(roots)
+    for i in range(n):
+        row(X[m+2*i],roots[i,0],roots[i,2])
+        row(X[m+2*i+1],roots[i,1],roots[i,2])
+    Q=[];blocks=[]
+    for j,(u,v,c) in enumerate(clauses):
+        cs=[X[j]];local=[]
+        for l in ((u,c),(v,c)):
+            h,a,b=col(),col(),col();rails[l].update((h,a,b))
+            row(tail[l],h);row(h,a);local.append(row(a,b));tail[l]=h
+            cs.extend((a,b))
+        q=row(*cs);Q.append(q);blocks.append(set(local)|{q})
+    cols=[{j for j,r in enumerate(rows) if i in r} for i in range(N)]
+    assert all(2<=len(c)<=3 for c in cols)
+    assert all(2<=len(r)<=5 for r in rows)
+    P=[set().union(*(rails[i,c] for c in range(3))) for i in range(n)]
+    # Exact proper coloring enumeration with early edge checks.
+    neighbors=[set() for _ in range(n)]
+    for a,b in edges:neighbors[a].add(b);neighbors[b].add(a)
+    order=sorted(range(n),key=lambda i:-len(neighbors[i]));color=[-1]*n;good=[]
+    def dfs(k):
+        if k==n:
+            good.append(tuple(color));return
+        i=order[k]
+        for c in range(3):
+            if any(color[j]==c for j in neighbors[i]):continue
+            color[i]=c;dfs(k+1);color[i]=-1
+    dfs(0)
+    for a in good:
+        P.append(set(X).union(*(rails[i,c] for i in range(n) for c in range(3) if c!=a[i])))
+    T=[blocks[i]|blocks[j]|set(Xeq[i:j]) for i,j in combinations(range(m),2)]
+    return rows,cols,roots,X,Q,P,T,good
+
+
+def check_color(n,E,full_clutter=True,subdiv=False):
+    n,E=triangle_pad(n,E)
+    rows,cols,roots,X,Q,P,T,good=make_color(n,E)
+    nodes=0
+    if full_clutter:
+        nodes=check_clutter(len(cols),rows,P)+check_clutter(len(rows),cols,T)
+    else:
+        # For larger coloring sets, replay validity and explicit seed witnesses;
+        # completeness is the analytic proof, not this reduced diagnostic.
+        for F in P:assert all(len(F&r)!=1 for r in rows)
+        for F in T:assert all(len(F&c)!=1 for c in cols)
+    deletion_tests=0;seed_tests=0;expansions=0
+    for expand in ([False,True] if subdiv else [False]):
+        rr,nn=subdivide(rows,len(cols),1) if expand else (rows,len(cols))
+        H=incidence(rr,nn);assert min(map(len,H))==2
+        for a in range(len(H)):
+            assert connected_after_deletion(H,a);deletion_tests+=1
+        for k in (2,3,4,5):
+            G,cls=weighted_graph(rr,nn,k)
+            assert min(map(len,G))==k
+            # k=2: row twins and singleton columns; k>=3: largest base degree 5.
+            assert max(map(len,G))<=(6 if k==2 else 5*((k+1)//2))
+            base=set().union(*(c-{min(c)} for c in cls))
+            A={roots[i,0] for i in range(n)}|{nn+j for j in Q[:-1]}
+            S=base|set().union(*(cls[j] for j in A))
+            assert len(S)==len(base)+n+len(Q)-1;seed_tests+=check_seed(G,S)
+            if good:
+                A={roots[i,c] for i,c in enumerate(good[0])}|{nn+j for j in Q[:-1]}|{X[0]}
+                S=base|set().union(*(cls[j] for j in A))
+                assert len(S)==len(base)+n+len(Q);seed_tests+=check_seed(G,S)
+            expansions+=1
+    return nodes,deletion_tests,seed_tests,expansions,len(good)
+
+
+def main_color():
+    # Selected small graphs and fixed-seed larger cases.
+    # Keep exhaustive CSP diagnostics bounded; K4 and K5 are unsatisfiable.
+    cases=[(1,[]),(2,[]),(2,[(0,1)]),(3,[(0,1),(1,2),(0,2)]),
+           (3,[(0,1),(1,2)]),(4,list(combinations(range(4),2))),
+           (5,list(combinations(range(5),2)))]
+    rng=Random(2026120208)
+    for i in range(3):
+        n=rng.randint(2,5)
+        E=[e for e in combinations(range(n),2) if rng.random()<0.5]
+        cases.append((n,E))
+    total=Counter()
+    for j,(n,E) in enumerate(cases):
+        full=(n<=2 or j==5)
+        a,b,c,d,e=check_color(n,E,full_clutter=full,subdiv=(j==0))
+        total['graphs']+=1;total['full_clutter_cases']+=full
+        total['csp_nodes']+=a;total['base_vertex_deletions']+=b
+        total['ordinary_closures']+=c;total['weighted_expansions']+=d
+        total['proper_colorings']+=e;total['colorable']+=bool(e)
+    print(dict(total),'PASS (triangle-padded degree-six reduction)')
+
 if __name__=='__main__':
     main()
     main_connected()
+    main_color()
