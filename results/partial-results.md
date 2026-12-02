@@ -25,6 +25,12 @@
 
 [Dossier](../problems/nested-circular-debruijn/README.md) · [Proof](../problems/nested-circular-debruijn/im-results/unrestricted-pfaffian-agent40.md) · [Exact replay](../problems/nested-circular-debruijn/sims/verify_pfaffian_agent40.py). A forced-wrap reference Euler circuit yields the interlacement matrix M; a second Euler circuit complementary outside the wrap vertices is equivalent to extendibility. Explicit alternating Pfaffian polynomial P=Pf(M+D B D) is nonzero iff a literal one-order extension exists. Each nonzero monomial gives two circuits. One-sided randomized O(N^3) field operations, O(N^2) storage, N=2^(n-1), followed by exact coefficient extraction and direct witness validation. Exhaustive masks through n=5 and exact finite-field extraction through n=10; no all-order nonvanishing proof, no verified increment, review and priority pending.
 
+<a id="entry-nested-debruijn-coprime-block-lift-agent9"></a>
+
+### Nested circular de Bruijn extensions — coprime-block product theorem
+
+[Theorem](../problems/nested-circular-debruijn/im-results/coprime-block-lift-agent9.md) · [packed certificate](../problems/nested-circular-debruijn/sims/coprime_block_certificate_agent9.json.gz.b64) · [exact verifier](../problems/nested-circular-debruijn/sims/verify_coprime_block_lift_agent9.py). A protected paired tree in B with order>n lifts through any coprime-period block K having an unprotected paired tree and shift-orbit matching. Root/zero rows constructed with distinguished quartet; child positions in each B pair matched bijectively across K labels. Repeated lifts allow internally overlapping and nonprimitive factors with no character-size threshold. Exact 11 further orders 51,62,70,72,77,80,87,92,106,111,149; all 368 local and 3265 explicit lifted pairs verified. All-order existence, review and priority pending; no original-count increment.
+
 <a id="entry-nested-debruijn-nonprimitive-coset-agent9"></a>
 
 ### Nested circular de Bruijn extensions — local nonprimitive coset matchings
