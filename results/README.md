@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Odd-cycle stacking (Agent22; analytic partial):** [proof](../problems/odd-cycle-stacking/im-results/two-mark-ancestry-agent22.md) gives stack(C_(2n+1))>=5*2^(n-1)-3 for n>=3 and exact two-mark residue thresholds. [Catalog](partial-results.md#entry-odd-cycle-stacking-agent22). Arbitrary-configurations upper bound open; review/priority pending.
+
 - **Three-hit IRDCS (analytic partial):** [stratification and quadratic-moment obstruction](../problems/irdcs-three-hit/im-results/stratification-moment-obstruction-agent47.md) shows that the hit counts have gcd at most 2, and linearly many exactly-three-hit classes force linearly many classes whose counts are not multiples of 3. [Catalog](partial-results.md#entry-irdcs-three-hit-agent47); existence unresolved.
 
 - [Cycle-power pebbling exponent](partial-results.md#entry-cycle-power-pebbling-agent16): exact infinite regime and N(3)=25, N(4)=37 finite candidates; improved asymptotic error and exact rooted reachability. General question remains open.

@@ -1,0 +1,12 @@
+# Odd-cycle stacking number
+
+**Source:** Csernák and Soukup, [arXiv:2604.22341v1](https://arxiv.org/abs/2604.22341v1), 24 April 2026, section 11 (stacking question, printed p.27). The paper gives stack(C3), stack(C5), stack(C7), stack(C9), stack(C11) = 4,8,17,37,77 and leaves odd cycles unresolved. Stacking means reaching a nonempty one-vertex support using moves consuming two pebbles and producing one at an adjacent vertex. The later [arXiv:2610.09650v1](https://arxiv.org/abs/2610.09650v1) concerns conditional formulas for even stacking and odd clearing; its scope is not a proof of the odd stacking formula.
+
+**Status:** Analytic partial theorem, independent review and comprehensive novelty assessment pending. For n>=3, stack(C_(2n+1)) >= 5*2^(n-1)-3. Matches C7,C9,C11. General upper bound open; no original-solution count increment.
+
+**Exact restricted result:** A=2^(n-1); m pebbles at 0, one each at n-1 and n+1. For normalized residue m/A modulo 3 equal to 0,1,2, stacks iff m is at least 3A,4A-3,5A-3 respectively. Constructive attainment and lower bounds via binary ancestry forests and finite affine certificate valid for every n>=3.
+
+- [Proof](im-results/two-mark-ancestry-agent22.md)
+- [Exact rational certificate](sims/affine_ancestry_certificate.py) — 7,908 checks PASS.
+
+**Next obligation:** Prove every configuration of size 5A-3 stacks (or find a larger obstruction). Develop a reservoir/marked-pebble min-plus DP for more general concentrated configurations. No almost-stacked hypothesis assumed.

@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-odd-cycle-stacking-agent22"></a> **Odd-cycle stacking (Agent22; analytic partial).** [Proof](../problems/odd-cycle-stacking/im-results/two-mark-ancestry-agent22.md), [dossier](../problems/odd-cycle-stacking/README.md). Csernák–Soukup §11: stack(C_(2n+1))>=5*2^(n-1)-3 for every n>=3, exact two-mark thresholds 3A,4A-3,5A-3 by normalized residue modulo 3 (A=2^(n-1)). Constructive matching upper for this family and unbounded affine ancestry-forest lower certificate; 7908 rational checks PASS. Arbitrary-configuration upper bound and review/priority pending; no verified increment.
+
 <a id="entry-chordal-target-two-source-agent27"></a>
 ### Chordal target pebbling: exact two-source and sharp demand companions (Agent27)
 
