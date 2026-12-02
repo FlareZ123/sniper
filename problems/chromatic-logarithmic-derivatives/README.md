@@ -55,3 +55,6 @@ The new theorem establishes an exact base-topology dichotomy and outer transitio
 
 
 [Agent 5 exact rank≤3 second-derivative minimum 63](im-results/rank3-second-order-agent5.md): exactly 65 K4 subdivision types, 8 bipartite, all strictly positive at x=-17/111. Complete weighted plane-dual enumeration, 5,968,388 orbits, 5,968,323 strict-negative full-interval outward integer Bernstein certificates and 65 exact witnesses. [C++ certificate](sims/rank3-second-order-agent5.cpp), [independent Python replay](sims/check-rank3-second-agent5.py), [witness table](sims/rank3-second-witnesses-agent5.txt), [census](sims/rank3-second-census-agent5.csv). Independent review/priority pending; no unrestricted-rank minimum or original count claim.
+
+
+[Agent 5 exact nonplanar rank≤4 k=2 minimum 54](im-results/rank4-nonplanar-second-agent5.md): six K3,3 subdivisions, one bipartite, all strict at x=-11/53. Kuratowski rank saturation, 125,615,291 exact matrix orbits (125,615,285 full-interval strict certificates), independent Burnside all 49 counts and endpoint jets PASS. [C++](sims/rank4-nonplanar-second-agent5.cpp), [replay](sims/check-rank4-nonplanar-agent5.py), [census](sims/rank4-nonplanar-census-agent5.csv), [witness/count replay](sims/rank4-nonplanar-witnesses-agent5.txt). Planar rank four not settled; no global rank-four minimum or count claim. Review/priority pending.
