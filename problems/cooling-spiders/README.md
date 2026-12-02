@@ -10,6 +10,8 @@ For an arbitrary explicitly represented spider, both maximum manual-source count
 
 Evidence: 50,000 length-consolidation tests, 88,400 long-pure exchange tests (1,886 nontrivial), a four-marker terminal trace requiring two future markers, 160 solver multiset comparisons, 424 target feasibility checks, and 78,370 unrestricted-DP states PASS. Lean checks the local exchange arithmetic without sorry or extra axioms; the complete combinatorial proof is in the manuscript and is not fully formalized.
 
+**Improved algorithm:** [Output-only two-marker windows](im-results/two-marker-window-agent24.md) · [Solver](sims/spider_two_window.py) · [Replay](sims/spider_two_window_replay.py). Delayed clipping of pure phases removes guessed marker inputs and the third future marker. At most two future ordinary markers/four phases; O(N^18) arithmetic operations and O(N^13) states with additive-one final-total acceleration. 461 exhaustive + 50 random multisets, 5,852 target checks, 663,332 unrestricted states, and two explicit traces PASS. Reference solver remains available for comparison.
+
 ## Companion results
 
 - [Equal-leg exact formula](im-results/equal-leg-exact-agent24.md): O(log(L+1)) arithmetic tests for m equal legs, even binary-encoded m and L, including terminal witnesses.
