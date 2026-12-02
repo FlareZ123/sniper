@@ -1,6 +1,6 @@
-# A=0 q-SGS: three leading displacement bands of the central kernel
+# A=0 q-SGS: four leading displacement bands of the central kernel
 
-Agent 20, 2026-12-01, Director issue #1303. This strengthens the leading-displacement theorem in [Agent 21's manuscript](rank-pair-newton-agent21.md) (input blob d260d4d38a9319f583620fbde1acce32d4d7db76). It is an all-order polynomial sign theorem, not a resolution of the full two-sided gap-Newton conjecture or the original mixed Sokal conjecture. Independent review and external priority remain pending.
+Agent 20, 2026-12-01, Director issue #1303. This strengthens the leading-displacement theorem in [Agent 21's manuscript](rank-pair-newton-agent21.md) (input blob d260d4d38a9319f583620fbde1acce32d4d7db76). The 2026-12-02 extension in Section 6 proves the fourth (third-excess) band by two source-edge cancellations. This is an all-order polynomial sign theorem, not a resolution of the full two-sided gap-Newton conjecture or the original mixed Sokal conjecture. Independent review and external priority remain pending.
 
 ## Statement
 
@@ -13,7 +13,7 @@ Write q=1+r, G_u=prod_(h=0)^(u-1)(1+B(q^h-1)), g_u=q^binom(u,2) prod_(h=1)^u(q^h
 
 This is the same K as in Agent 21, Section 6, with L=K diag(g_v) and W_u=G_u g_u satisfying K_{u,v}=W_u K_{v,u}/W_v. The latter follows from the symmetric rank-pair expansion in Section 2 of the pinned manuscript. For increasing nonnegative lists U,V of the same length, let delta=sum_a |u_a-v_a|.
 
-**Theorem.** All three coefficients [B^delta], [B^(delta+1)] and [B^(delta+2)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; degrees delta+1 and delta+2 for arbitrary delta are new. In particular every B^4 coefficient of a central minor with delta>=2 is nonnegative, regardless of order or index size. Higher excess above displacement is not proved here; the full B^4 band for L (including delta<=1) is now established in the [quartic Gram manuscript](quartic-rank-pair-agent20.md).
+**Theorem.** All four coefficients [B^delta], [B^(delta+1)], [B^(delta+2)] and [B^(delta+3)] det K[U,V] belong to Z_{>=0}[r], and every lower B-degree vanishes. The same holds for det L[U,V]. The degree-delta statement is Agent 21's existing theorem; the next two bands are proved in Sections 1--4 and the new third-excess band in Section 6. Every B^b coefficient with delta>=b-3 is therefore nonnegative, regardless of order or index size. Higher excess above displacement remains open in general; the complete fixed-degree bands are treated in the [quartic Gram](quartic-rank-pair-agent20.md) and [translation certificate](translation-certificate-agent20.md) manuscripts.
 
 ## 1. Exact upper entry coefficients
 
@@ -152,6 +152,139 @@ We have thus proved the second excess-displacement band for arbitrary I,J, inclu
 
 In Agent 21's exact double-Cauchy--Binet lift, the central minor of L is accompanied by divided q-Pascal minors and nonnegative cutoff-absorbed row factors. The theorem certifies every summand of that expansion at B-degree b whenever delta>=b-2 (with delta>b giving zero), irrespective of r-degree or Newton support. For a general degree b this leaves only delta<=b-3 to address by other methods. At b=4 the residual delta<=1 has subsequently been closed by the [quartic Gram theorem](quartic-rank-pair-agent20.md), proving the full A=0 gap-Newton B<=4 band.
 
-A direct next target is the third excess band and higher Gram ranks. The triangular representation isolates their two issues: higher marked-path corrections and absorption of nonminimal intermediate-list diagonal denominators.
+Section 6 now closes the third excess band, by higher marked-path corrections and exact absorption of the first nonminimal intermediate-list diagonal denominator. The next target is the fourth excess band and higher Gram ranks.
 
 The [first-band exact replay](../sims/next-displacement-band-agent20.py) independently evaluates (1) and the marked path recursion in truncated Z[r] through r^12, obtaining 675 matching entry identities and 1,817 determinant diagnostics at orders 2--8. The [second-band replay](../sims/second-displacement-band-agent20.py) expands the original defining row formula in the Newton basis independently of (3), checks 675 rescaled entry identities through r^8, and performs 1,009 determinant diagnostics (475 genuinely mixed-direction) at orders 2--7 through r^5. The unbounded conclusion follows from the path and triangular proofs, not from these finite tests. No original verified-problem count increment.
+
+## 6. The third excess band: two distinct source-edge cancellations
+
+**2026-12-02 theorem (Agent 20).** At arbitrary order, every minor of K and L is nonnegative coefficientwise in r through its fourth potentially nonzero B-band, i.e. B^delta,...,B^(delta+3). There is no restriction on delta or on the indices. The new band is proved here by an explicit upper network and a weight-preserving cancellation of the first potentially negative triangular denominator. It is not a finite-index test.
+
+### 6.1 Upper network and the exact third-order identity
+
+Use the notation of Sections 1--4, and write a_h=1+B(q^h-1), [n]=[n]_q. In the ordinary path network from (-u,0) to (0,v), give rise-one edges from (-h-1,y) to (-h,y+1) weight a_(2h+y+1), and rise-two edges weight q^h. At each source (-u,0), allow three additional source edges of lengths j=1,2,3 (for u>=j), to (-u+j,j), with respective weights
+\[
+ B^j q^{ju-j(j+1)/2}{u\brack j}_q.
+\]
+There is one more *distinct*, specially labelled length-two source edge of weight
+\[
+ B^3\zeta_u,\qquad
+ \zeta_u=(q-1)[2]_q q^{4u-7}{u\brack2}_q
+        =q^{4u-7}(q^u-1)[u-1]_q.                          \tag{8}
+\]
+It is allowed for u>=2. All edge weights are polynomials with nonnegative r,B coefficients. Every step has positive rise, so a path uses at most one source edge. Let A be the path matrix, T_(u,v)=B^(v-u) A_(u,v) for u<=v (zero below the diagonal), and D_u=T_(u,u)=A_(u,u). Its support is u<=v<=2u, and D_u has constant term one.
+
+Set d=v-u, s=2u-v=u-d and p=p_(u,v). In any ordinary part of a path, the local rise-one weights have exponents v,v+1,...,v+s-j-1, since 2h+y+1-v counts the number of later rise-one steps. Gaussian factorial cancellation gives {u choose j}_q p_(u-j,v-j)=p {s choose j}_q. Consequently, through degree three,
+\[
+ A_{u,v}/p\equiv
+ \sum_{j=0}^3 B^j q^{ju-j(j+1)/2}{s\brack j}_q
+         \prod_{h=v}^{2u-j-1}a_h
+ +B^3(q-1)[2]_q q^{4u-7}{s\brack2}_q
+ \pmod{B^4}.                                             \tag{9}
+\]
+Only j<=s contributes; empty products and the empty path have their usual meanings. This formula is an identity of rational functions, but the path definition itself is polynomial.
+
+Define \(\mathcal K\) exactly as in (6) using this new T. We claim the stronger entry identity
+\[
+ K_{u,v}-\mathcal K_{u,v}=O(B^{|v-u|+4}).                  \tag{10}
+\]
+For u<=v, the k=u term of (6) is T_(u,v). Only k=u-1 can contribute below degree v-u+4. Its coefficient at degree v-u+2, divided by p, is
+\[
+ R=(q-1)q^{u+d-1}\frac{[u-1][s][s-1]}{[d+1]} .
+\]
+This follows from p_(u-1,u)p_(u-1,v)/p=q^d[u-1][s][s-1]/([u][d+1]) and the constant ratio W_u/W_(u-1)=q^(u-1)(q^u-1). The next coefficient is R times
+\[
+ C=q^{u-1}+[u-2](q^u+q^{u-2})
+       +[s-2](q^v+q^{u-2})
+       -[u-1](q^{u-1}+q^{u-2})-(s-2).
+\]
+Indeed the linear factor of W_u/W_(u-1) is q^(u-1)-1, the normalized first variations of the two T entries are given by (1), and the inverse D_(u-1) subtracts its first variation. For s<2 this entire intermediate contribution is zero by support; for u<2 it is also zero.
+
+Here is an explicit finite *symbolic* algebra certificate for (10), valid for all u,d, not a scan of numerical parameters. Use independent symbols q,a,z,s, with a=q^d,z=q^s on specialization. Define
+\[
+ \mathcal Q(P,j)=\prod_{i=0}^{j-1}(Pq^{-i}-1)/(q^{i+1}-1),
+ \quad b(P)=(P-1)/(q-1),
+\]
+\[
+ E(P,L,N,k)=\sum_{t=0}^k(-1)^{k-t}\binom{N-t}{k-t}
+                 P^t q^{\binom t2}\mathcal Q(L,t),
+ \quad R_j=\prod_{i=0}^{j-1}(zq^{-i}-1)/(a q^{i+1}-1).
+\]
+When P=q^c,L=q^N, E is the B^k coefficient of the cutoff product from c to c+N-1: expand every q^h-1, choose the t positive q^h factors and k-t remaining minus signs, and use the Gaussian elementary-symmetric identity. In the direct upper entry formula of Section 1 put l=d+j. Dividing by p, its coefficient at B^(d+k) is
+\[
+ X_k=\sum_{j=0}^k\sum_{h=0}^j
+ a^j q^{\binom j2}(az/q^h)^{j-h} R_j
+ \mathcal Q(aq^j,h)\mathcal Q(z/q^j,h)g_h
+ \mathcal Q(aq^j,j-h) E(aq^j,z/q^j,s-j,k-j).
+\]
+This follows by cancelling {u choose d+j}_q/{u choose d}_q=R_j and using t=d+h in the original Newton row formula. The source-edge sum in (9) contributes
+\[
+ Y_k=\sum_{j=0}^k(az)^j q^{-j(j+1)/2}\mathcal Q(z,j)
+                  E(a^2z,z/q^j,s-j,k-j).
+\]
+In these independent symbols R=(q-1)a^2z q^(-1)b(az/q)b(z)b(z/q)/b(aq) and
+\[
+ C=az/q+b(az/q^2)(az+az/q^2)+b(z/q^2)(a^2z+az/q^2)
+      -b(az/q)(az/q+az/q^2)-(s-2).
+\]
+The following four rational polynomial identities give all needed coefficients:
+\[
+ X_0=Y_0,\quad X_1=Y_1,\quad X_2=Y_2+R,\quad
+ X_3=Y_3+RC+(q-1)(q+1)(az)^4q^{-7}\mathcal Q(z,2).
+\]
+For an explicit reproducible coefficient verification, multiply each difference by
+\[
+ 6q^{32}\prod_{j=1}^3(aq^j-1)
+              \left(\prod_{j=1}^3(q^j-1)\right)^3 .
+\]
+Expand ordinary binomials of degree at most three, perform exact rational polynomial arithmetic in the four *independent* symbols, and compare the numerator coefficients with zero. The [small exact algebra replay](../sims/third-displacement-agent20.py) implements these displayed sums and checks that all four numerators are identically zero. This is a fixed rational identity check and involves neither an index cutoff nor an r-degree truncation. All terms with j>s vanish via R_j or Q(z,j); those with h>s-j vanish via Q(z/q^j,h) when j<=s. For s=0,1 the correction R and special edge vanish, so the same identities apply. Row zero and v>2u also follow from support. No denominator sign inference is made; (9) and the symmetric factorization provide polynomial/series identities. Symmetry with W gives (10) also below the diagonal. In any determinant product the total absolute displacement is at least delta, hence (10) implies equality of the two determinants through B^(delta+3).
+
+### 6.2 Upper path signs through the third excess
+
+Use the Lindstrom--Gessel--Viennot cancellation on a finite subnetwork containing the selected sources and sinks. Expand rise-one weights into unmarked edges and marked edges of degree one; all additional source edges have their displayed B-degrees. In a vertex-disjoint family of total B-degree<=3 there is at most one edge of length>=2. Ordinary pairs cannot reverse height order without meeting, since the height difference changes by at most one at each column.
+
+For a long edge from (t,0) to (t+j,j), an earlier source is strictly above at t and rises at least j during this interval, so cannot be overtaken. A later source starting at t+d, 1<=d<j, reaches height at most 2(j-d) at t+j. For j=2 this is at most j, with equality forbidden by disjointness. For j=3 the only possible overtake is the source at t+1, taking two rise-two edges and reaching height four. A source at t+2 reaches at most two. Thus any negative family through degree three has exactly one inverted pair: the length-three source edge at t=-u, and the next source t+1 with two rise-two steps. Its other edges are unmarked.
+
+Replace those initial segments and exchange their tails at column t+3. The earlier path uses the ordinary additional length-two source edge to (t+2,2), then a rise-two edge to (t+3,4). The later path uses the length-one source mark to (t+2,1), then a rise-two edge to (t+3,3). At t+2 earlier paths have height at least three, and a new source there is at zero; all other paths at t+3 avoid the same two endpoint vertices. At the intervening column t+1 the length-two edge skips the column, so there is no new collision. The resulting paths are disjoint and sorted. The image is injective: the unique ordinary length-two edge and the unique length-one source mark identify the two consecutive sources and the tails to swap back. The two local weights, after omitting the common B^3, are
+\[
+ q^{5u-11}{u\brack3}_q,\qquad
+ q^{5u-11}{u\brack2}_q[u-1].
+\]
+The latter dominates the former coefficientwise because
+\[
+ {u\brack2}_q[u-1]-{u\brack3}_q
+ =([3]-1){u\brack3}_q+q^{u-2}{u\brack2}_q .
+\]
+This proves every minor of A nonnegative through B^3. Crucially, the compensation uses only the *ordinary* length-two edge with degree two, never the specially labelled edge (8). Thus the degree-three contribution from every family with the special edge is available separately as a positive sum of sorted families. The same holds for products of upper minors: with one special edge all other paths in both factors are unmarked.
+
+### 6.3 Exact cancellation of the first uncancelled triangular denominator
+
+Apply (7) to the new T. Put M_a=min(i_a,j_a), an increasing list. For H contributing, h_a<=M_a for every a, by upper triangular support. Let e=sum(M_a-h_a). Pull the factor B^(delta+2e) out of the two T determinants. After this extraction the summand is
+\[
+ R_H(B)\det A[H,I]\det A[H,J]/\prod_aD_{h_a},
+ \qquad R_H(B)=\prod_a W_{i_a}/W_{h_a}.
+\]
+It has polynomial nonnegative W ratios. Only e=0 or e=1 matters through the fourth band. Assign each position a in M to one of the two sides at which M_a equals the column (use I in a tie). At an aligned equality the upper triangular determinant factors into its diagonal entry and the determinant with that row/column removed: the matrix is block upper triangular, with the equality pivot a singleton diagonal block. These cancellations can be performed simultaneously at all assigned pivots.
+
+For H=M, every denominator cancels exactly, giving R_M times the product of the two residual A minors after removing assigned pivots. By Section 6.2 this is nonnegative through degree three, and the contribution from special-edge families can be reserved. For H with e=1 there is one position p with h_p=M_p-1=h, all others equal. If this list is not increasing it does not contribute. Cancel every other assigned pivot exactly as for M. Only D_h remains. Also R_H=R_M U_h where
+\[
+ U_h=W_{h+1}/W_h=q^h(q^{h+1}-1)(1+B(q^h-1)).
+\]
+The two residual minors have the common source h, at its aligned rank, and the originally assigned side has endpoint m=h+1. The other side has endpoint at least m. At e=1 we need only the constant and linear coefficients of the displayed summand. All constant terms are nonnegative. At linear order the ordinary path model with degree-one edge marks gives a sum over pairs of sorted unmarked path families. The denominator contributes the subtraction
+\[
+ [B]D_h=\sum_{t=h}^{2h-1}(q^t-1)+q^{h-1}[h]
+\]
+for h>=1 (D_0=1). There is no h=0 path ending at m=1, so that case is zero.
+
+For each pair of families, the path from h to m on the assigned side has exactly one rise-two step; its ordinary local marks have exponents m,...,2h-1. Together with the linear factor q^h-1 of U_h, these cancel the entire ordinary-mark portion of [B]D_h **pathwise**. If either designated path starts with a rise-one edge, its source mark of weight q^(h-1)[h] cancels the rest. All unused marks are nonnegative. Thus the sole possible negative residue is one negative contribution of magnitude q^(h-1)[h] times the unmarked pair's weight and the constant q^h(q^(h+1)-1) of U_h, for each pair in which BOTH designated paths start with a rise-two step. The nonnegative factor R_M may be handled coefficientwise; only its constant enters these residues.
+
+For such a pair, move each designated source from -h to -m=-h-1 and replace its initial rise-two step by two rise-one steps. The new vertex (-h,1) cannot collide with any other path: any earlier source starts at or before -h-2 and has height at least two there, and any later source starts after -h. The initial new source is free because H was obtained by decreasing just this one entry of the strictly increasing list M. All later vertices are unchanged. On the assigned side the path is now the unique all-rise-one path from m to m (its old sole rise-two step was the first); remove it, precisely the equality pivot removed in the H=M summand. On the other side replace the first two rise-one steps by the special length-two edge (8), keeping its tail. This is a valid sorted disjoint family in the other residual minor, with exactly the reserved special mark. All other paths on both sides are unchanged. The mapping is injective: the special source m determines p and h, and the assigned side is fixed by M; reinsert its unique equal-pivot path, reverse both initial segments, and recover the original pair. It remains injective across all e=1 intermediate lists.
+
+The old initial two rise-two weights were each q^(h-1). Hence the negative residue relative to the remaining unmarked edges has magnitude
+\[
+ q^h(q^{h+1}-1)\,q^{h-1}[h]\,q^{2h-2}
+ =q^{4h-3}(q^{h+1}-1)[h]=\zeta_m .
+\]
+This is **exactly** the special-edge coefficient reserved in the H=M summand. Thus every such negative term is canceled with equal polynomial weight, without reusing any compensation from Section 6.2. The factors R_M(0) agree. All other terms at total excess three, and all lower bands, are nonnegative. Lists with e>=2 start at delta+4 and cannot enter. Equations (7) and (10) now prove the theorem for every minor of K; multiply by the nonnegative g column factors for L.
+
+The [replay](../sims/third-displacement-agent20.py) proves the four independent-symbol identities and checks the two injections on small index families (1,880 negative length-three families and 2,059 denominator-residue pairs, all distinct valid images). The injections and weight identities above establish the unbounded path argument. The new all-order cutoff is delta<=b-4 for the remaining B^b coefficient, rather than delta<=b-3. This materially shrinks the residual finite-to-infinite template problem for every fixed b and, unlike a fixed-B computation, adds a whole unbounded displacement band. The full unrestricted A=0 and original mixed conjectures remain open; independent review and external priority pending.
