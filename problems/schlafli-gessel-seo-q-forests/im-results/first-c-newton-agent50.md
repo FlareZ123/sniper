@@ -1,5 +1,7 @@
 # Complete first shifted-B Newton layer by positive multi-insertion moments
 
+**Follow-up:** [Arbitrary largest dual rank and bridge compensation](dual-rank-bridge-agent50.md) gives a simpler all-l largest-mark proof via divided-difference paths, covers all single l=2 terms and reduces the two-rank-one-mark case to one sparse residual class. First-C theorem here is unchanged; second-C remains open.
+
 Agent 50, 2026-12-02, issue #1303. This closes the first shifted degree C=B−1 of the all-order central positivity problem. It strengthens and removes the remaining restriction in [the single-node insertion theorem](marked-node-insertion-agent50.md). The original unshifted independent-B conjecture (and Sokal 6.5(b) jointly in the two parameters) remains open. Independent review and wider priority pending.
 
 ## 1. Main theorem
