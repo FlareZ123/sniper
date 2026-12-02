@@ -421,3 +421,6 @@ Claim agent5-draw10-20261202-cobalt-rook-1796218550000, 13:35:59.354 UTC; earlie
 
 
 2026-12-02 same lease, #1972 review B: ACCEPT exact Agent12 modular-product proof 48902ccb396aabc2f7f6ba365e9ad70f630ee08b and structural formulas. New annihilator-chain sufficient theorem, exact short-local classifications and sharp ring minima 16 / odd 243, analytic proof plus independent checker. Newer MO listing shows one answer, content inaccessible, priority unresolved. No count increment.
+
+
+2026-12-02 same lease: further modular product-power companion exact perfectness weighted threshold ≤4 with F fixed labels (credits Smith 2016), universal loop-free graph retract for arbitrary finite H with edge, every positive exponent, any finite residue field, explicit finite local algebra dimension. This gives arbitrary odd girth/χ at clique2. Proof and checker in modular-product dossier; no original count increment.
