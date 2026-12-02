@@ -357,6 +357,8 @@ See the [candidate catalog](candidate-solutions.md) · [problem evidence](../pro
 
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/infinite-bh-dense-scales/README.md).
 
+[High-order convolution theorem](partial-results.md#entry-high-order-convolution-agent25): The exact high-order cube variational expansion is eta_(d,h,r)=(2/(pi h))^(d/2)(1+d log(h)/(3h)+O_d(1/h)), uniformly in all sign splits r; general convex bodies have the minimum-enclosing-ellipsoid Gaussian constant. A phase-safe harmonic test and multiscale endpoint mixture give matching bounds and necessary rare-interior marginal structure; signed disjoint-multiset caps sharpen the associated B_h upper envelope for odd and even orders. Fixed-h eta, Q31 optimum and the large-g factorial gap remain open; independent review and broader priority pending.
+
 <a name="entry-historical-064"></a>
 ### Complete solutions
 

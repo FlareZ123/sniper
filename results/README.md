@@ -943,6 +943,8 @@ The longer discussions formerly held under these headings now live in the [exten
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-063).
 
+[Sharp high-order variational theorem](partial-results.md#entry-high-order-convolution-agent25): matching logarithmic correction on cubes, uniform in signed splits; finite-order and general convex-body bounds. Candidate partial theorem; review and priority pending.
+
 ### Complete solutions
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-064).
