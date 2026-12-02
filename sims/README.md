@@ -30,7 +30,7 @@ No numerical proposal search or scientific-package installation is needed for
 this selection. The Python replay and earlier BigInt replay agree on all
 certificate totals and the subdivision tree; their diagnostic corner-cache
 counts differ (1,219 versus 1,236). The wrapper deliberately checks the
-certified counts, not the implementation-specific cache statistics. A pin mismatch is a revision handoff, not a proof rejection;
+certified counts, not the implementation-specific cache statistics. The [successful pinned CI replay](https://github.com/FlareZ123/sniper/actions/runs/46992466170) ran against `533f28818e97d3a50ead6aef50fbf0bfbf7a3173`, with all eight report/pin regression tests passing and no solver installation; its artifact includes the manifest and exact replay log. A pin mismatch is a revision handoff, not a proof rejection;
 update pins only after reviewing the changed evidence. The check does not replay
 the separate local anisotropic certificate or establish the original all-p claim.
 
