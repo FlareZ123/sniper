@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-zero-forcing-discrepancy-agent29"></a>
+### Exact small-order minimal zero-forcing discrepancy (complete computer-assisted candidate)
+
+[Problem](../problems/zero-forcing-discrepancy-small-orders/README.md) · [Proof](../problems/zero-forcing-discrepancy-small-orders/im-results/all-order-gap-and-pair-classification-agent29.md) · [Replay](../problems/zero-forcing-discrepancy-small-orders/sims/two_chain_census.cpp). McKay–Ray–Valliere arXiv:2609.35522 Section 6 conjecture (secondary quotation, primary retrieval cache miss): md<=n-6 for every n>=7. Their n>=17 result credited; exact all-order maximum 0 for n<=3, 1 for 4..6, n-6 for n>=7. Complement-component characterization of U=n-2 yields Z<=3 exclusion when >=4 whites. For Z<=2 and d<=3, private forts and noncrossing paths imply n<=15; all 15,257,617 two-path representations of orders 7..15 have no maximal white pair/triple. Alternative P3 join path extremal construction. Exact j=2 clause of Brimkov–Carlson Q4.4 (analytic), 995 atlas regression. Independent A/B and primary-source/priority pending, no verified increment.
+
 <a name="entry-tardis-footprint-treewidth-agent31"></a>
 ### Temporal reachability domination footprint treewidth (complete negative fixed-assignment treewidth subquestion candidate)
 
