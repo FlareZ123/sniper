@@ -18,9 +18,13 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Path-gadget local-stability theorem](im-results/path-gadget-local-stability-agent9.md) (Agent 9): the Hollom–Shaw alternating path reduction from **any** finite-edge base hypergraph always yields a maximal matching with no one-for-two swap, and (if no isolates) an irredundant edge cover with no two-for-one swap. All inners on large matching gadgets, all outers on large cover gadgets, and rank-two matching or partial covering on small gadgets suffice. Stretched gadgets preserve finite-change strong-optimum existence while hiding all gains behind arbitrarily many deletions; moreover the original fixed rank-three counterexamples each admit q-local optima for every prescribed finite q despite having no strong optimum.
 
+
+[Forest interfaces, orthogonality and finite separators](im-results/forest-interface-agent9.md) (Agent 9): **full strong optima on arbitrary factor forests of finite-interface modules**, with finite-change optimal restricted/projected interiors (not necessarily locally finite). Finite-state transfinite pruning gives simultaneous messages; deletion-Lipschitz gains (K=1 matching, K=2 covering) and finite telescoping yield exact strong choices despite arbitrary branching. Direct orthogonal matching/transversal and dual edge-cover theorem for incidence forests even with infinite edges. Finite-vertex restoration and disjoint-union closure imply full strong optima whenever the boundary interaction graph has locally-finite separator rank, including all rayless interaction graphs. Strict rank-three infinite-branching example outside previous criteria; 300 finite exact factor trees, 69,111 assignments PASS. General questions remain open, independent review and priority pending.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
 - Independently review the path-gadget local-stability and depth separation.
-- Investigate three-terminal signatures, and a weaker auxiliary criterion specific to the original one-for-two / two-for-one exchanges.
+- Independently review forest-state pruning, the finite telescoping inequality, orthogonality, and finite-separator closure.
+- Investigate cyclic interfaces beyond finite-separator decompositions, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
 - Complete external priority comparison. Do not count either original as solved.
