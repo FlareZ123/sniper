@@ -86,3 +86,25 @@ For adjacent fill edges, N=46: exact support separates 42 clique sizes. The rema
 Explicit adjacent witness: take K of size 12, an anchor A adjacent to core vertices 0,...,7, and all other vertices independent. Attach 9 vertices to {A,8} plus the first a core vertices, with (a,count)=(0,5),(6,4). Attach 25 vertices to {A,8,9} plus the first a core vertices, with (a,count)=(0,20),(3,1),(5,3),(6,1). Add A--8 and A--9 for a chordal completion, eliminating attachments, A, K. Clique coefficients are [1,47,215,501,970,1313,1274,930,523,222,66,12,1], exactly divisible by f.
 
 Explicit disjoint witness: K of size 13; A adjacent to core 0,...,7; B adjacent to {A,8} and core 0,...,6. All further vertices independent. Three attach to core 0,...,3. Six attach to {A,8} plus first a core vertices with (a,count)=(0,3),(2,1),(4,1),(7,1). Nineteen attach to {A,B,7,8} plus first a core vertices with (a,count)=(0,13),(1,1),(2,1),(5,1),(6,3). Add A--8 and B--7 for chordal completion; eliminate the independent attachments, B, A, K. Clique coefficients [1,43,234,657,1353,2133,2455,2121,1413,732,286,78,13,1] are exactly divisible by f. This complement has minimum fill-in exactly two, since one-edge completion would contradict the order-49 lower bound.
+
+## Hall-augmented exact exclusion: cap three through order 33
+
+The cap-three lower bound improves to **34**. In the positional relaxation, if there are t>=3 exterior vertices, for k=1,2,3 at least k of them must satisfy tau<k (namely the last k). Encode these three simultaneous Hall constraints by nonnegative integral surplus variables y_k and the equations sum_{tau<k} c_{a,F} - y_k = k. Adjoin these rows to the four residue coordinates, obtaining a seven-dimensional exact column system with target (h,1,2,3), column cost 1 for an exterior vertex and 0 for each surplus. Every feasible profile has total cost t and every individual variable, including each surplus, is at most t.
+
+The [replay](../sims/golden-ratio-hall-three-agent12.py) supplies seven independent columns for each remaining clique size. Their inverse coordinate matrix B gives exact nonnegative slacks s_i=cost_i - cost_piv dot B V_i. Check these inequalities rationally for every column. Any solution has sum s_i c_i=t-cost_piv dot B target. Multiply by a common denominator and divide by the gcd to obtain an integer nonnegative slack budget S. Enumerate all positive-slack count combinations summing to S (using unbounded suffix subset-sum bitsets and the bound t on counts), then enumerate any nonpivot zero-slack counts. Pivot multiplicities are uniquely forced, so only nonnegative integral residual coordinates can survive.
+
+For speed, when there are no nonpivot zero-slack columns, let q_{ij} be the j-th coordinate of B V_i multiplied by the common integer denominator L. At a search state with remaining positive slack b and residual scaled target z, the remaining nonpivot contribution in coordinate j lies between b min(0,min_i q_{ij}/w_i) and b max(0,max_i q_{ij}/w_i), where w_i is the positive integer slack weight and i ranges over the remaining columns. It must also belong to [z_j-tL,z_j]. Intersection is necessary, so disjoint intervals prune rigorously by cross multiplication. Likewise z_j must be divisible by gcd(L,{q_{ij}: i remaining}). These two tests use integer arithmetic, and are not used in cases with additional zero-slack columns.
+
+At N=33, 26 clique sizes are separated by explicit integer support directions. The remaining seven are eliminated by the [exact C++17 engine](../sims/golden-ratio-hall-enum-agent12.cpp), with the following completed replay counts:
+
+| r | Recursive nodes | Residual slack leaves | Integral profiles |
+|---:|---:|---:|---:|
+| 11 | 8,021,591 | 1,479,608 | 0 |
+| 12 | 122 | 0 | 0 |
+| 13 | 0 | 0 | 0 |
+| 14 | 217,631,919 | 764 | 0 |
+| 15 | 2,337,063 | 4 | 0 |
+| 16 | 1,530 | 1 | 0 |
+| 17 | 0 | 0 | 0 |
+
+All 33 cases passed locally, with no numerical optimization in the replay. Padding gives the bound for smaller orders. This is a new cap-three exclusion beyond the N=32 four-dimensional half-sum result; it does not change the unrestricted interval.
