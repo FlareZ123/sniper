@@ -124,3 +124,12 @@ The two subtracted terms are each at most \(\theta\,\rho[q_+,q_+]\) by (6) becau
 on the interior whenever the other factors are nonzero positive mixtures. This proves the theorem, including the pure second physical insertion. For the coefficient of \(\epsilon^2\) in the transfer for \(Q+\epsilon q\), sum over all pairs of switch positions and insertion orders; the mass bound from the Volterra series is summable with the extra factor \(\binom m2\). Restore interval length by scaling.
 
 The argument does not assert arbitrary repeated physical factors are positive: applying (6) when another factor is already a signed difference would be invalid. The next proof gate is three and higher physical insertions, or a full positive resummation of the remaining signed series. Original Conj.10.6 and endpoint-averaged \(B\) remain open; no original-problem counter increment.
+
+
+## 6. Consequence: substantially larger full physical positivity region
+
+Combine the global positivity of the second insertion with the [first-insertion and integrated-tail estimate](overlap-one-physical-local-and-cubic-obstruction-agent2.md). Use its notation \(d=\min(u,L-v),\ell=v-u,\delta=\ell-r,\tau=\delta/d,W=I\delta\), and \(H_1\ge c(\tau)I\). Now \(H_2\ge0\), so only \(m\ge3\) need be bounded in absolute value. With \(J=5I/(8\sqrt3)<3I/8\), the absolute tail is at most \(J^3\delta^2/[12(1-J\delta/12)]\) whenever \(W<32\); the successive ratio is bounded by \(J\delta/12\). Dividing by \(I\) gives the sufficient criterion
+\[
+ c(\tau)>\frac{9W^2}{2048(1-W/32)} .
+\]
+As in the earlier theorem, \(c\) decreases on the ranges below and the right side increases in \(W\). For \(\ell\le9d/5\), all radial coordinates satisfy \(\tau\le9/5,\ W\le81/35\); the exact difference at these maxima is \(359531/2052949710>0\). For arbitrary \(\ell\), if \(\delta\le5d/4\) then \(\tau\le5/4,\ W<5/2\), and the difference at the maxima is \(2379691/667936640>0\). Thus the entire physical transfer has a positive law for **\(\ell\le9d/5\)** (improving \(3d/4\)), and every interior interval has positive signed radial density on the terminal layer **\(\ell-r\le5d/4\)** (improving \(3d/8\)). Both include the free positive atom as appropriate. These are sufficient regions; global long-interval positivity still requires further work.
