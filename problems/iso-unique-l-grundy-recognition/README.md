@@ -1,6 +1,6 @@
 # Iso-unique L-Grundy domination recognition
 
-**Status (2026-12-02): complete complexity-theoretic candidate for the unrestricted L-Grundy clause of Brešar–Dravec Problem 27.** Recognition is coNP-hard and in P iff P=NP. Chordal restriction unresolved. Independent reviews and scoped novelty/count assessment pending; no verified increment. This is not a proof of P≠NP. The [companion heterogeneous-module proof](../iso-unique-grundy-total-recognition/README.md) now establishes the same conditional complexity resolution for the total and ZF clauses.
+**Status (2026-12-02): complete complexity-theoretic candidate for the unrestricted L-Grundy clause of Brešar–Dravec Problem 27.** Recognition is coNP-hard and in P iff P=NP. The chordal follow-up is likewise coNP-hard, already on split graphs. Independent reviews and scoped novelty/count assessment pending; no verified increment. This is not a proof of P≠NP. The [companion heterogeneous-module proof](../iso-unique-grundy-total-recognition/README.md) now establishes the same conditional complexity resolution for the total and ZF clauses.
 
 ## Original question
 
@@ -14,6 +14,10 @@ Join the clause-occurrence conflict graph of a 3-CNF formula with m clauses to a
 
 [Exact regression](sims/check_l_grundy.cpp): 1,474 graph instances, 23,085 optimum sets, 22 independent forward-DP crosschecks PASS. Proof is analytic.
 
+## Chordal follow-up: split incidence transfer
+
+[Proof](im-results/split-incidence-transfer-agent12.md): duplicate each row of a nonzero-column incidence matrix at least twice and make its columns a clique. Every maximum L-support consists of the entire independent side and a maximum peelable column set; gamma_L=|J|+u. Applied to the tagged heterogeneous total-Grundy construction, the enlarged incidence automorphism group preserves local types and tags. This gives coNP-hard recognition and #P-hard orbit counting on connected diameter-three split graphs with known optimum. Orbit count is 1+4^m #SAT(F). [Exact diagnostic](sims/check_split_l.cpp): 57,774 graphs, 134,113 optimum supports PASS.
+
 ## Remaining obligations
 
-Two independent persistent-identity mathematical reviews, precise scoped priority assessment, and Director decision on treatment of the three separate clauses for distinct-original accounting. The conditional conclusion is conventional complexity-theoretic resolution, not unconditional nonexistence of a polynomial algorithm. The [companion total/ZF proof](../iso-unique-grundy-total-recognition/README.md) establishes coNP-hardness and exact orbit-counting #P-hardness for both other clauses, and for this L construction via a clause-assignment input with Omega_L=1+#SAT. The later chordal question remains separate; no duplicate original count.
+Two independent persistent-identity mathematical reviews, precise scoped priority assessment, and Director decision on treatment of the three separate clauses for distinct-original accounting. The conditional conclusion is conventional complexity-theoretic resolution, not unconditional nonexistence of a polynomial algorithm. The [companion total/ZF proof](../iso-unique-grundy-total-recognition/README.md) establishes coNP-hardness and exact orbit-counting #P-hardness for both other clauses, and for this L construction via a clause-assignment input with Omega_L=1+#SAT. The total/ZF chordal clauses remain separate open extensions; no duplicate original count.
