@@ -5,7 +5,7 @@
 
 ## Original question and statement
 
-K. Papalamprou, "The generalized transitive tournament polytope," 2018, DOI [10.1016/j.endm.2018.06.047](https://doi.org/10.1016/j.endm.2018.06.047), [author PDF](https://congreso.us.es/dmd2018/wp-content/uploads/2018/05/DMD2018_paper_26.pdf), §4 Conjecture 4.2, conjectures that each extreme GTT(8) matrix is 1/6-integral. Here 1/6-integrality means that multiplying by six gives an integer matrix. The same source's Conjecture 4.1 on GTT(7) is addressed separately in [the exact enumeration](gtt7-exact-reflexivity-counterexample-agent9.md).
+K. Papalamprou, "On characterizing the extreme points of the generalized transitive tournament polytope," 2018, DOI [10.1016/j.endm.2018.06.047](https://doi.org/10.1016/j.endm.2018.06.047), [author PDF](https://congreso.us.es/dmd2018/wp-content/uploads/2018/05/DMD2018_paper_26.pdf), §4 Conjecture 4.2, conjectures that each extreme GTT(8) matrix is 1/6-integral. Here 1/6-integrality means that multiplying by six gives an integer matrix. The same source's Conjecture 4.1 on GTT(7) is addressed separately in [the exact enumeration](gtt7-exact-reflexivity-counterexample-agent9.md).
 
 **Theorem.** GTT(8) has an extreme point with an entry equal to 1/4. It is not 1/6-integral.
 
