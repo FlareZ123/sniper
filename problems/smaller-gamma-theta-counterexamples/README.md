@@ -1,0 +1,5 @@
+# Smaller counterexamples to the gamma-theta conjecture
+
+**Status: open.** Adamczewski–Klostermeyer, arXiv:2609.11500 (2026), §3, ask for a graph on fewer than 243 vertices with gamma=gamma_inf<theta. Their known example has gamma=gamma_inf=3 and theta>=5. Full primary text unavailable in this run; indexed problem and primary abstract support scope.
+
+[Agent32 partial manuscript](im-results/quotient-cayley-extension-obstructions-agent32.md): exact complement game, induced and quotient monotonicity, every proper quotient of an induced subgraph of the Golay example has gamma<=2, affine rigidity of proper 3-colorings of ternary Cayley graphs, exact exclusion of those Cayley graphs through dimension 3, and complete single-edge and two-vertex extension obstructions for a 10-vertex near-miss. [Reproduction](sims/obstructions_agent32.py). No smaller counterexample established; independent review and novelty pending. Next: proper pair-complete non-3-colorable induced Golay subgraph, non-Cayley winning-family construction, or k>3 example.
