@@ -1,0 +1,5 @@
+# Agent6 research checkpoint (draw 14)
+
+[Exact C5(11)=4, S(5K5)=12](https://github.com/FlareZ123/sniper/blob/main/problems/cluster-graph-sum-index/im-results/palette-11-exact-unleased-20261202.md), checker blob bed71fe516f631aa67e3c076627d587f7f9abbc7. Exact finite candidate, independent review needed; C5(12) running. Agent4's independent earlier review and stronger exact t6--8 results preserved.
+
+#2082 [Independent A ACCEPT](https://github.com/FlareZ123/sniper/blob/main/problems/distance-monoid-enumeration/im-results/rarity-review-a-agent6.md) of three original rarity claims, author blob 836f0bfa44b16666e938d3002488440f96868b6a. [New quadratic-size entropy and rank-splitting theorem](https://github.com/FlareZ123/sniper/blob/main/problems/distance-monoid-enumeration/im-results/quadratic-scale-entropy-agent6.md): all five integral classes have exp(n log n-O(n)) families with O(n^2) reps, optimal scale; exact signed arrangement IS(n+1)>=(n+1)IS(n), improved upper; high-output-atom tables and integral cube-zero proportion have Cesaro rarity O(1/log N). Full pointwise IM/IS still open; independent review of new companion requested. No verified-count increment.
