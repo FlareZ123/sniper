@@ -1,6 +1,6 @@
 # Bounded-H sharp endpoint asymptotics: an infinite-tail transfer (Agent 27)
 
-**Status:** new analytic proof, awaiting independent review. This strengthens the finite-block results of Agent 20 for issue #1169; it does not assert exact connectedness of the entire numerical frontier or prove Sokal's original coefficientwise conjecture. The infinite-tail transfer below uses a Cauchy inverse estimate and a relative (not absolute) Gaussian comparison.
+**Status:** new analytic proof, awaiting independent review. **Follow-up:** [full connectedness](bounded-H-full-connectedness-agent27.md) resolves the remaining bounded-H derivative/reentry question by an infinite-order relative derivative transfer. This strengthens the finite-block results of Agent 20 for issue #1169; it does not assert exact connectedness of the entire numerical frontier or prove Sokal's original coefficientwise conjecture. The infinite-tail transfer below uses a Cauchy inverse estimate and a relative (not absolute) Gaussian comparison.
 
 ## Statement
 
