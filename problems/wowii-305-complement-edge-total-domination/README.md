@@ -11,3 +11,7 @@ For connected noncomplete G of order n>=3, set q=max over complement edges uv of
 ## Sharp order-extremal companion
 
 [New analytic theorem](im-results/polarity-extrema-agent13.md): if gamma_t>=t>=3, n<=1+ceil(q/2)+(floor(q/2)-1)ceil(q/2)^(1/(t-2)); max order at q<=Q is asymptotic to (Q/2)^((t-1)/(t-2)) via projective-space polarity complements. At t=3, exact n<=1+floor(q^2/4) with equality exactly Moore graph complements for even q and projective-plane polarity graph complements for odd q. [Diagnostic](sims/polarity_extrema_agent13.py) passes 201 atlas, 3 known Moore, and 10 projective examples. Dubickas 2020 proves diameter-two maximum total domination order sqrt(n log n), and deletion transfers the order-sharp bound to q (the original manuscript's elementary rook lower example was not optimal). These are companion results pending independent review and novelty assessment.
+
+## Source-priority clarification
+
+A [July 2026 public compilation](https://github.com/bonninr/awesome-ai-solved-math) lists a conflicting social-media claim of a refutation (labeled spectral graph theory); the [original post](https://x.com/pedroldrh/status/2080413533301243988) was inaccessible. Its interpretation and witness are unconfirmed; do not infer invalidity of that claim or external priority from the proof for the explicit complement-edge convention.
