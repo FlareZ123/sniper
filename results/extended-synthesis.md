@@ -217,6 +217,8 @@ See the [complete catalog](complete-solutions.md) · [problem evidence](../probl
 <a name="entry-historical-041"></a>
 ### Candidate rectangular grid distance-packing theorems
 
+Exact periodic baseline equality is now proved above an explicit quadratic cutoff at every width (even w=2a: n>=a²-4+(a mod2)-2R; odd w=2a-1 and n=2b: b>=a(floor(a/2)-(ab mod2)-1)+1). [New analytic proof and finite diagnostics](../problems/rectangular-distance-packing/im-results/exact-baseline-tail-agent15.md). Smaller finite corrections remain open; independent review and priority pending.
+
 See the [candidate catalog](candidate-solutions.md) · [problem evidence](../problems/rectangular-distance-packing/README.md).
 
 <a name="entry-historical-042"></a>
