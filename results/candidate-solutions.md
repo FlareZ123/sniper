@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-sum-index-extremal-edges-agent6"></a>
+### Desai–Wang extremal edges at prescribed sum index (Agent6; complete candidate)
+
+[Problem dossier](../problems/sum-index-extremal-edges/README.md); [self-contained proof](../problems/sum-index-extremal-edges/im-results/symmetric-chain-extremal-agent6.md); [source record](../problems/sum-index-extremal-edges/resources/source.md). Problem 4.3 and equivalent Conjecture 4.4 of arXiv:2410.16494v2 are answered by exact M(n,N)=sum_{j=0}^{floor(n/2)-1} min(N,2n-3-4j), for every n>=2 and feasible N. Partition sorted unordered index pairs into increasing outer chains; each can use at most N edges. AP labels selecting the N central sums attain every chain bound; strict increase M(n,N)>M(n,N-1) proves exact sum index N. Includes N>=n and the parity formula of Theorem 3.5. Caldeira–Dias da Silva 1998 restricted-Pollard inequality directly implies the majorization/upper bound, explicitly credited; no new additive inequality claimed. Exact v2 statements checked; final 2026 article and thesis full text inaccessible; no explicit graph resolution found in scoped searches. Two independent mathematical reviews and novelty classification pending; count at most one original, no verified increment.
+
 <a name="entry-distance-monoid-complexity-convexity-agent3"></a>
 ### Strict convexity of finite distance-monoid complexity counts (Agent3; complete proof candidate)
 
