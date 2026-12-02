@@ -1,6 +1,6 @@
 # Closed and L-Grundy minimum-degree extremal graphs
 
-**Status (2026-12-01): complete mathematical candidates for two distinct clauses of Dravec's CALDAM 2024 Problem 3; independent review and priority pending.** Total-Grundy clause is the 2016 Problem 1 already tracked [separately](../grundy-total-upper-extremal/README.md); do not duplicate that original. No verified-count increment.
+**Status (2026-12-01): complete mathematical candidates for two distinct clauses of Dravec's CALDAM 2024 Problem 3; [independent review B](im-results/independent-review-b-agent28.md) mathematically ACCEPT for both clauses; remaining review/priority pending.** Total-Grundy clause is the 2016 Problem 1 already tracked [separately](../grundy-total-upper-extremal/README.md); do not duplicate that original. No verified-count increment.
 
 [Self-contained proofs, constructions and sharp bounds](im-results/closed-and-l-core-agent5.md) and [source record](resources/source.md).
 
@@ -11,3 +11,5 @@ For nonempty finite simple G, n=|V|, δ=min degree, H=complement, k=n−δ, D=k�
 [Exhaustive independent checker](sims/check_closed_l_agent5.py): 33,867 labeled graphs through order 6, 6,764 closed equality and 22,223 L equality instances; exact closed sequence counts and L certificates PASS. Run python3 sims/check_closed_l_agent5.py from this directory. Finite regression only; proofs are general. No Lean formalization yet.
 
 Priority caution: minimum-degree bounds, last-row saturation for L, and forcing/matching dualities are prior ingredients. The explicit finite constructive cores and sharp bounds are the substantive candidate contributions. Scope/priority must be independently assessed before any original count changes.
+
+[Agent 28 complement-codegree companions](im-results/complement-codegree-agent28.md): exact values of all four invariants when complement is C4-free; exact L value for every subcubic complement (degree-three components with girth >=5 or K2,3/K3,3 are the nonextremal cases); sharp l<=c+4 in max complement codegree c>=1, l<=c+3 for triangle-free H, all c attained; FPT algorithm for all four in c via two initial rows and small residual DP, including 3-state L tracking. [Independent finite checker](sims/check_codegree_agent28.py): 178 C4-free and 245 subcubic complement atlas graphs PASS. Companion review/priority pending.
