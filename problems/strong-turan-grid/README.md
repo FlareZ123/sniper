@@ -21,3 +21,7 @@ Yair Caro and Zsolt Tuza, *The strong (non-induced) Turán numbers*, [arXiv:2609
 ## Next obligations
 
 Independent reviewers should check the exact primary statement, the rich-cycle lemma and saved-cycle branching for the original proof; separately check the degree-weighted cycle marginal/collision bound and simultaneous axis/rectangle updates for the all-tree companion. Broader priority assessment pending. No duplicate count for the companion.
+
+## Explicit polynomial dependence on the path order
+
+[Weighted richness pruning](im-results/weighted-rich-cycle-pruning-agent13.md) gives ex(n,H)<=sqrt(binom(L,2)+L(h-1)) n^(3/2) for any sequential even-cycle-flip H with seed L and order h. For the original tree–path construction take h=tq and L=q+1 or q+2, obtaining absolute O(q sqrt(t)) rather than only fixed-q dependence. Independent proof/priority review pending; no duplicate count.

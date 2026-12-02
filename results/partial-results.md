@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-strong-turan-even-cycles-agent13"></a> **Strong even-cycle Turán (Agent13; significant reduction):** [Dossier](../problems/strong-turan-even-cycles/README.md), [proof](../problems/strong-turan-even-cycles/im-results/edge-sum-sparsification-agent13.md). Edge-local greedy path blockers and random vertex thinning give a constant-factor selector characterization for any list of thetas with an edge as one path. For Caro–Tuza Theorem 19/Table 1, st(n,C14)=Theta(st(n,C16))=Theta(ex(n,{C3,...,C8})). General m=4k-2 or 4k: (1/2)g_k<=st<=O_k(g_k+n^(1+1/(k+1))); for 4k all edges in short even cycles can be deleted within the additive error. Exponents remain open; review/priority pending. No verified increment.
+
 <a name="entry-free-product-additive-spanner-cost-agent28"></a>
 ### Exact spherical-generator additive cost of finite free products
 
