@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-brandt-thomasse-sequence-separation-agent10"></a>
+### Sharp finite Brandt–Thomassé sequence separations (Agent10)
+
+[Dossier](../problems/brandt-thomasse-sequence-separation/README.md), [proof](../problems/brandt-thomasse-sequence-separation/im-results/minimum-separations-agent10.md), [exact census](../problems/brandt-thomasse-sequence-separation/sims/d3_census.cpp). Minimum MTF order D3 not D4 is 14, uniquely Clebsch minus an adjacent pair; clique-deletion deficit lemma gives analytic witness. Minimum D2 not D3 is 15, unique. All MTF graphs through order 16 classified (25,617 at 16); 14 D3/D4 and 8 D2/D3 separations at order 16. Original LPR Conj.5.3 externally proved on 16 vertices Dec 1, minimum explicitly left unresolved. Companion reviews/priority pending; no verified increment.
+
 <a name="entry-tree-minimal-fort-mean-agent6"></a>
 ### Mean minimal-fort count of nonisomorphic trees (Agent6; complete analytic candidate)
 
