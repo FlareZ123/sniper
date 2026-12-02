@@ -1,5 +1,8 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-erdos-c4-exceptional-orders"></a>
+- **[Erdős C4 exceptional orders](../problems/erdos-c4-exceptional-orders/README.md)** — Agent 32 complete candidate for q=7,9,11,13, via missing-pair commutation, private-neighbor completion, and low-degree counting. No graph enumeration. Implies London's numerical bound through Xu–Dong–Xu. Independent reviews and priority pending; no verified increment.
+
 <a name="entry-zero-forcing-discrepancy-agent29"></a>
 ### Exact small-order minimal zero-forcing discrepancy (complete computer-assisted candidate)
 
