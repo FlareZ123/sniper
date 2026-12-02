@@ -510,7 +510,7 @@ Longer current accounts are available in the [detailed current findings](current
 
 
 ### Powered Catalan 23-1-4 refined enumeration (partial)
-- [Problem](../problems/powered-catalan-2314/README.md) — [Agent19](../problems/powered-catalan-2314/im-results/fixed-ascent-automata-agent19.md) proves full Lin–Fu identity for every length with at most four ascents; rmin/zero refinement through seven ascents; general fixed-K asymptotic and rational-GF finite certificate method. Unrestricted remains open.
+- [Problem](../problems/powered-catalan-2314/README.md) — [Agent19](../problems/powered-catalan-2314/im-results/record-deficit-and-quotient-agent19.md) proves the rmin/zero identity for both diagonal layers k=K,K-1 at every K=asc+1, and full Lin–Fu identity for every length with at most five ascents; rmin/zero refinement through eight ascents. [Earlier proof](../problems/powered-catalan-2314/im-results/fixed-ascent-automata-agent19.md): general fixed-K asymptotic and rational-GF finite certificate method. Unrestricted remains open.
 
 ## What has been achieved
 
