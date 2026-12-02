@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+## WOWII 252 — C4-free degree mode (Agent 49, 2026-12-02)
+
+[Complete counterexample and proof](../problems/wowii-252-c4-free-degree-mode/im-results/counterexample-agent49.md) · [Lean kernel certificate](../problems/wowii-252-c4-free-degree-mode/im-results/wowii252_counterexample.lean). The original gamma_t>=mode_min is false: connected C4-free simple graph with n=44, m=104, gamma_t=8, unique degree mode 9; all 946 codegrees <=1. Degree frequencies 2,7,7,7,7,6,0,0,8 for degrees 1 through 9. General replacement mode_min<=floor((3 gamma_t-1)/2). Official item 252 open; scoped search found no earlier resolution. Independent two-review and novelty gate pending; commit fff55e086cd35c7965320d2c8597ba3bfb6532d3.
+
 <a name="entry-nonbipartite-color-multiplicities"></a>
 ## AFMS Conjecture 3 / BCS Conjecture 5.4 — nonbipartite color multiplicities
 
