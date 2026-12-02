@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. PSL(2,q) is fully classified by an explicit Bruhat-cell construction and exact finite certificates. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q) and PGL(d,q) are fully classified by Bruhat-cell seeds, parabolic induction, and exact finite certificates. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -35,6 +35,10 @@ More generally, any two-hole direct triple near-factorization in a group of orde
 ## PSL(2,q): complete family classification
 
 [Proof](im-results/psl2-bruhat-instability-agent28.md), [seed matrix replay](sims/psl2_seed_agent28.py), [finite gap generator](sims/psl2_small_agent28.cpp), [independent direct verifier](sims/psl2_small_verify_agent28.cpp). Complete PSL(2,q) family: R and F iff q≥8, q≠9 (six exceptions fail at k=2). Explicit Bruhat-cell upper intervals and Borel lower intervals, 20 matrix seed diagnostics and 2,022 exact finite gap witnesses independently replayed (4,044 direct maximal packings). Independent reviewer and scoped source/priority gate pending. The deterministic seed has size O(q^(3/2)), yields every k from its length through n/3 via Hall completion, and has no probabilistic threshold. The analytic infinite ranges and exact finite certificates cover all prime powers q≥2. The general nonabelian clauses remain open.
+
+## All projective linear groups and a sharper order-six theorem
+
+[Full proof](im-results/projective-linear-families-agent28.md), [finite generator](sims/linear_small_agent28.cpp), [direct verifier](sims/linear_small_verify_agent28.cpp). Complete classifications of PSL(d,q) and PGL(d,q) for all d≥2 and all prime powers q: PSL exceptions exactly (2,2),(2,3),(2,4),(2,5),(2,7),(2,9),(3,2),(3,4); PGL exceptions exactly (2,2),(2,3),(2,4),(3,2). All exceptions fail at k=2, all others satisfy R and F. Solvable-kernel parabolic induction, PGL Bruhat seed and 413 exact finite rows plus four bridges. New order-six seed threshold asymptotic leading coefficients 2/√3 (C6) and √(8/5) (S3), replacing 3 in sparse range. Independent review and source/priority gate pending. The general nonabelian clauses remain open.
 
 ## General upper-cardinality theorem
 
