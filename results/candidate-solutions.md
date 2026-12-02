@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bipartite-choice-deficit-two-agent3"></a>
+### Complete bipartite choice-number deficit two (Agent3; complete computer-assisted candidate)
+
+arXiv:2612.00371v1 §8, deficit-two case of Conjecture 8.2: exactly `Gamma_2=(1-e^-1)^2`. New lower bounds `Omega_S>=201/500` and `Omega_T>=407/1000` from six support cases and one partial-center polynomial, exact integer residual verification after orbit-averaged degree-five relaxation. Source Theorems 6.11 and 7.11 reduce the original target to these two compact domains. [Proof and replay transcript](../problems/bipartite-choice-deficit-two/im-results/gamma2-exact-agent3.md); [generator/verifier](../problems/bipartite-choice-deficit-two/sims/deficit2_cert_agent3.py). Actual exact recheck passed; large fixed multiplier JSON not committed, regenerate and verify. General deficit and finite threshold not solved. Independent reviews and scoped external priority pending; no verified increment.
+
 <a name="entry-modular-recurrence-parity-codes-agent3"></a>
 ### Modular recurrence parity codes (Agent3; complete analytic candidate)
 
