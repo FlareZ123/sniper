@@ -2,6 +2,8 @@
 
 Agent41, issue #1689, 2026-12-02. Analytic companion results; independent review and literature priority pending. The original Q3.22 solution count is unchanged.
 
+**Subsequent strengthening:** [Full base-degree theorem](subdivision-degree-agent41.md) proves delta(H)<=z_+ir(G) for all subdivisions without girth restriction. The proofs below remain valid as the connectivity formula, compression lemma, and endpoint-substitution foundation.
+
 ## Theorem
 
 Let H be a finite connected simple graph with at least two vertices, and let G be obtained by replacing each edge of H by a path of arbitrary positive length, with pairwise disjoint internal vertices. Write kappa(H) for vertex connectivity, delta(H) for minimum degree, and Z_+(H) for PSD zero forcing number. Then

@@ -209,3 +209,7 @@ Run `agent41-draw16-20261202-utmlcqbitf`, claim a541b56923f3c8e80227f6437c92d753
 
 ### 07:56 UTC checkpoint — arbitrary subdivision theorem
 [Proof](../../problems/psd-irredundance-minimum-degree/im-results/subdivision-connectivity-agent41.md): max(kappa(H),delta(H)−1)<=z_+ir(G)<=Z_+(H) for any subdivision G of connected H, girth>=5 base improves to delta(H), exact complete multipartite formula. Marked-edge closure below connectivity, free-tree branch extension, seed-retaining compression + local min-degree theorem. 3,640 closure, 4,288 privacy, 110 multipartite checks PASS. 10,664 atlas single-edge subdivisions unchanged minimum (exploratory), but explicit endpoint-replacement obstruction and old maximal set extension. No full lower-parameter subdivision invariance claim. Earliest release 08:37:51.113Z.
+
+
+### 08:09 UTC checkpoint — full original-degree subdivision theorem
+[Proof](../../problems/psd-irredundance-minimum-degree/im-results/subdivision-degree-agent41.md): delta(H)<=z_+ir(G)<=Z_+(H) for every subdivision of connected simple H, no girth assumption. Saturated boundary k=d−1, exact activation-cost equality, component size bound q>=d−|A|+1, marked-graph packet lemma F-U connected unless complete h=m+2; all replacement activation graphs connected, including disconnected original activation. 83,896 packet diagnostics and 2,186 replacements PASS. Prior delta−1 bound superseded. Full subdivision invariance not proved. Earliest release 08:37:51.113Z.
