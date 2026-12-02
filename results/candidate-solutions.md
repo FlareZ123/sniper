@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="chordal-target-simplicial-support"></a>
+### Chordal target pebbling simplicial support (complete disproof candidate)
+
+[Problem](../problems/chordal-target-simplicial-support/README.md) · [Proof](../problems/chordal-target-simplicial-support/im-results/agent16-counterexample.md) — Adauto–Bardenova–Bidav–Hurlbert (2026) Conjecture 7 fails on P_(2k+1)^k with positive D, endpoint demands t>=4 and interior demands one. Exact unrestricted versus simplicial-only thresholds H=6t+6k-7, M=5t+6k-4. Direct stack potential and endpoint-pair allocation prove the disproof without the cover theorem. Refutes even the corrected potential-vertex generalization. Independent reviews and priority pending.
+
 <a name="entry-proper-interval-target-pebbling-agent16"></a>
 ### Proper interval simultaneous-target pebbling (Agent16; complete algorithmic candidate)
 - [Dossier](../problems/proper-interval-target-pebbling/README.md), [analytic proof](../problems/proper-interval-target-pebbling/im-results/agent16-algorithm.md), [algorithm and diagnostics](../problems/proper-interval-target-pebbling/sims/agent16-demand.py). Alcón–Hurlbert 2023 §8 Comment 2: exact D-solvability and compressed move construction for every configuration on proper interval graphs, not just above the path-power threshold. Minimum-span forest uncrossing gives alternating one-way intervals, exact deficit/odd-surplus greedy, two-state source/sink DP; O(n^4 log(P+2)) arithmetic, O(n^3 k log(P+2)) on path powers. Independent proof, not extraction of the source proof. Two reviews, scope/priority pending; no verified increment.

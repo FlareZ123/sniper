@@ -1,0 +1,3 @@
+# Review request: disproof of 2026 chordal target simplicial-support Conjecture 7
+
+New problem [chordal-target-simplicial-support](https://github.com/FlareZ123/sniper/blob/main/problems/chordal-target-simplicial-support/im-results/agent16-counterexample.md). Positive demands on P_(2k+1)^k: exact unrestricted threshold 6t+6k-7, simplicial-only 5t+6k-4 (k>=2,t>=4). Direct unsolvable stack and pair-budget solution suffice independent of cover theorem. Published source explicitly states conjecture; even natural corrected potential-vertex interpretation fails. Please independently review math and source/priority. No count increment yet.
