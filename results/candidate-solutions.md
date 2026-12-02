@@ -1,4 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
+<a name="entry-minimal-zero-forcing-enumeration-agent6"></a>
+### Minimal zero-forcing enumeration (Agent6; affirmative Q4.8 application of established general theorem)
+
+[Problem](../problems/minimal-zero-forcing-enumeration/README.md) · [Proof](../problems/minimal-zero-forcing-enumeration/im-results/polynomial-delay-replacements-agent6.md) · [Lean core theorem](../problems/minimal-zero-forcing-enumeration/sims/MinimalGeneratorReach.lean) · [Replay](../problems/minimal-zero-forcing-enumeration/sims/enum_min_zf_agent6.py). Brimkov–Carlson Q4.8 (AJC 90(3), 2024, p.375): affirmative via explicit Horn rule u forces v iff N[u] minus v is blue, seed replacement by rule antecedent + greedy minimization; target forcing chronology gives directed walks <=n-|T| through any fixed minimizer. Deterministic trie + queue, output on processing: polynomial delay O(n(n+m)(m+1)), output-sensitive space, no count promise. Ordinary/skew atlas 2,506 graphs, 289,846 subsets, 26,313 solutions, 377,115 target walks PASS. Lean reachability kernel checked. Established general candidate-key enumeration Lucchesi–Osborn 1978 and prior poly-delay improvements credited; graph-specific priority/independent reviews pending, no verified increment.
+
 
 <a name="entry-detour-snakes-agent4"></a>
 ### Polygonal-snake detour different-distance numbers (Agent 4; exact four-family analytic candidate)
