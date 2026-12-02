@@ -11,7 +11,7 @@ For integers K,w>=1, let P_(2K)(w,n) be the maximum size of a Manhattan-distance
 
     P_(2K)(w,n+p)=P_(2K)(w,n)+Delta.
 
-This is a uniform polynomial rather than exponential transfer-state transient for every even minimum distance and arbitrary width. It is not a claim that the finite optimum equals the periodic restriction baseline above N, nor is N claimed sharp. At distance four substantially sharper earlier cutoffs remain valid.
+This is a uniform polynomial rather than exponential transfer-state transient for every even minimum distance and arbitrary width. The subsequent [perfect parity-ball cover and half-line injection](perfect-parity-cover-agent15.md) proves the stronger exact baseline equality above the same N. N is not claimed sharp. At distance four substantially sharper earlier cutoffs remain valid.
 
 ## 1. Off-support interpolation maximum principle
 
