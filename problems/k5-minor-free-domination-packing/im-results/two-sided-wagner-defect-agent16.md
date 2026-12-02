@@ -4,6 +4,18 @@ Agent 16, 1 December 2026, Issue #1163. Candidate analytic extension, not indepe
 
 ## Theorems (including unrestricted target degrees)
 
+**Fifth checkpoint: short-cycle link budget (stronger than the weighted degree budget).** For a target x form two simple graphs on its neighbors: A_8(x) joins y,z if a simple 8-cycle through x uses xy,xz and contains targets at every even position starting at x; A_short(x) joins y,z if a simple cycle of length 8,9,10 through x uses xy,xz. Let
+
+    Q_X = sum_{x in X} (1_{a five-cycle in A_short(x) has at least four edges in A_8(x)}
+                        + 1_{A_8(x) contains a five-cycle}).
+
+The two indicators are monotone under subgraphs and shrinking X. With the previous exceptional-cycle weight W, the following suffice, with no restriction on degrees or directions:
+
+* G planar and W+Q_X<24;
+* G K5-minor-free and W+Q_X<12.
+
+Section 8 proves this by capping each selected neighbor's capacity by its actual weighted degree in the cyclic corner graph. Negative curvature is then possible only at pure quintic residual vertices with four square faces plus a pentagon, or five square faces. Even the troublesome cofacial boundary case supplies positive curvature from the actual incidence cap. In particular every graph for which Q_X=0 satisfies the earlier subquartic W<12 threshold, with arbitrary degrees. Since Q_X<=B_X, both criteria improve the preceding fourth-checkpoint criteria.
+
 **Fourth checkpoint: uncapped local charging and a hereditary weighted degree budget.** Define the additional nonnegative quantities
 
     B_X = sum_{x in X} max(t_X(x)-4,0) max(d_G(x)-3,0),
@@ -256,3 +268,68 @@ If a minimum residual is planar, (23) requires W+B_X>=24. If nonplanar, the unre
     W+B_X>=8,     W+B_X+2L_X>=12.
 
 These contradict either K5-minor-free sufficient condition in the theorem statement. This proves the claimed weighted-budget extension. Notice that the weighted criterion is imposed on the original instance and is hereditary, not merely a constraint on an unknown minimum residual. The underlying uncapped local charging theorem (22)-(23) is available even when both sufficient global budgets fail. The remaining unrestricted obstruction is now precisely the negative curvature of high S-degree targets together with the distributed mixed-cycle defect, rather than a failure of the local star inequality itself. Independent review, including the referenced analytic candidate inputs, and external priority adjudication remain pending; no original-problem count increment.
+
+
+## 8. Actual-incidence truncation: only square-heavy pure quintics cost curvature
+
+### 8.1. Truncating the local weights
+
+Retain the complete setup and uncapped local inequality of Section 7, with A the selected interior S-neighbors at u, b(v)=d_H(v)-3, square-corner edges of weight 1 and eligible pentagon-corner edges of weight 1/2. For v in A let ell(u,v) be the total weight of counted corner edges incident to v in this local multigraph. The cyclic order gives ell(u,v)<=2, regardless of the total degree at u.
+
+Put R={v in A: b(v)>ell(u,v)} and T=A minus R. If R is nonempty, T is nonmaximum, so (22) bounds the total corner weight within T by sum_{v in T} b(v). The other corner edges have at least one endpoint in R and total weight at most sum_{v in R} ell(u,v), counting an edge with two endpoints in R twice if necessary. If R is empty use the previous uncapped inequality, including its half-unit marked exception. Consequently
+
+    q_4(u)+q_5^*(u)/2 <= sum_{v in A} min(b(v),ell(u,v)) + e(u).   (25)
+
+Here e(u) is zero except for genuinely bad maximum stars, and can be taken zero whenever R is nonempty. Every nonzero e(u) still belongs to a marked pentagonal corner. Thus in any piece sum e(u)<=F_5^a, independently of all degrees.
+
+For an interior vertex v define
+
+    T(v)=sum_{u in N_S^J(v)} min(d_H(v)-3,ell(u,v)),
+    K(v)=4(d_H(v)-3)-T(v).
+
+Since each interior S-incidence has its center in J, summing (25) over u yields exactly sum_{v in I} T(v) on the right, plus marked allowance. The Euler calculation of (23) is unchanged, with the new signed curvature:
+
+    W_J >= R_0 + sum_{v in I} K(v).                             (26)
+
+The physical mixed-cycle slack pays every e(u) just as in Section 7.
+
+### 8.2. Classifying all negative curvature
+
+Let f_4(v), f_5(v) be the numbers of incident facial corners of lengths four and five at v. For each such square face, v can occur as a selected neighbor in the local corner graphs at its two face-neighbors, at weight at most 1 each. For a pentagon these contributions have weight at most 1/2 each. Longer faces give no contribution. Thus
+
+    T(v) <= min(d_S(v)(d_H(v)-3), 2d_S(v), 2f_4(v)+f_5(v)).       (27)
+
+For d=3 the first term is zero, for d=4 it is at most 4, and for d>=6 the second term is at most 2d<=4(d-3). For d=5 and d_S<=4 the second term is at most 8=4(d-3). Therefore K(v)<0 implies that v is a pure quintic target (d_H=d_S=5).
+
+At a pure quintic, f_4+f_5<=5. If f_4<=3 then 2f_4+f_5<=8 and K(v)>=0. If f_4=4 and f_5=0 then K(v)>=0 as well. If f_4=4 and f_5=1 then K(v)>=-1. If all five faces are squares then K(v)>=-2. These are the only cases of negative curvature. In particular degrees six and above have no negative curvature even when all their directions are S.
+
+### 8.3. Hereditary cycle-link certificate on the original graph
+
+For every original target x let A_8(x), A_short(x) and Q_X be as in the theorem statement. Edges of A_8 are not required to pass through original degree-two vertices: only the alternating four target positions matter. This is necessary because minimal-residual reductions can create degree-two midpoints. Both link graphs and the indicators defining Q_X are nonincreasing under deleting graph edges/vertices and shrinking X.
+
+Let v be a surviving pure quintic target of negative curvature in a plane piece J. Its five S-edges in H have distinct degree-two non-target midpoints in the reduced graph, all distinct neighbors y_1,...,y_5 of v in the original graph, indexed cyclically at v. Each square face at v corresponds to an A_8(v) edge y_i y_{i+1}: its lifted 8-cycle uses those directions and has four alternating surviving targets. Each incident pentagon lifts to a simple cycle of length 8,9,10 and so contributes the corresponding A_short(v) edge. All these facial cycles survive as original graph cycles. The five link vertices are distinct, so four squares plus a pentagon certify a five-cycle in A_short with at least four A_8 edges; five squares certify a five-cycle in A_8 and hence both indicators. By Section 8.2 the negative curvature magnitude at v is bounded by the sum of those two original indicators. For disjoint interior sets of one or more pieces, summing negative curvature therefore costs at most Q_X.
+
+For comparison, a five-cycle with at least four A_8 edges has five distinct link vertices, each incident to an A_8 edge (four consecutive edges in a five-cycle cover all five vertices). Each such neighbor direction has another target neighbor along its alternating 8-cycle. Thus t_X(x)>=5 whenever its first Q_X indicator is positive. Its two-indicator contribution is at most two, while (t_X(x)-4)_+(d_G(x)-3)_+>=2. Hence Q_X<=B_X, including for arbitrarily large degrees.
+
+### 8.4. Six-unit cofacial gap without any degree cap or extra L_X penalty
+
+For a non-star piece with t<=3 cofacial boundary vertices, R_0>=4. We need R_0 plus nonnegative curvature at least six. The geometry in Section 2 identifies every possible R_0<6 case: common face of length six with boundary degrees (1,2,2), the two degree-two boundary vertices opposite on its square, and their other incident faces either two distinct squares or one square and one pentagon. In either case the leaf-attached interior square vertex v has degree at least five (the two boundary square vertices, two distinct extra path neighbors, and the boundary leaf).
+
+At this v, the actual incidence cap improves on 2d_S(v). The incidence to the boundary leaf contributes zero to T(v), because that leaf has no square or pentagon corner in J (or the edge is O and contributes zero anyway). Each incidence to one of the opposite degree-two boundary vertices contributes at most one: its common length-six face contributes zero, and its other corner has weight at most one. These three incidences are distinct. All remaining incidences contribute at most two each. Thus
+
+    T(v)<=0+1+1+2(d_H(v)-3)=2d_H(v)-4,
+    K(v)>=4(d_H(v)-3)-(2d_H(v)-4)=2d_H(v)-8>=2.
+
+This is positive curvature, not just cancellation of a negative term. Consequently every non-star piece satisfies
+
+    R_0 + sum_{v in I} max(K(v),0) >= 6.                       (28)
+
+The same argument covers high vertices with arbitrarily many S incidences and supplies the needed margin even when their coarse degree-only curvature is zero or negative. No L_X term is required.
+
+### 8.5. Final weighted-link theorem
+
+Suppose a minimum additive residual exists in the hereditary class under consideration. If planar, apply (26) with no boundary, R_0>=24, and pay negative curvature with Q_X as in Section 8.3. This forces W+Q_X>=24. If nonplanar, the same Wagner rerooting as Section 4 gives two opposite non-star plane pieces. Their interior sets are disjoint, and their lifted mixed facial cycles are distinct because their intersection lies in an adhesion of size at most three. Apply (26) and (28) to each, and sum. Their combined negative curvature is at most Q_X and their W_J charges at most W, so W+Q_X>=12. This proves the claimed sufficient conditions on original graphs.
+
+The stronger link condition is not a restriction on an unknown reduced instance. It is defined by short cycles and original targets and hence preserved by every minimality reduction. In particular it allows arbitrarily high target directions even on arbitrarily many short cycles, provided the indicated four-square five-cycle pattern is absent at each target. All earlier degree-capped and weighted-degree theorems follow: Q_X<=B_X, and the stronger original high-degree direction cap implies Q_X=0.
+
+What remains for unrestricted girth eight is the treatment of the distributed mixed-cycle defect and the actual square-heavy pure quintics. This latter obstruction is much narrower than arbitrary large S-degree; the local bound itself is now exact up to marked physical slack. The result remains a candidate analytic contribution, using pinned prior candidate inputs. Independent review and external priority adjudication are needed; no original-problem count change.
