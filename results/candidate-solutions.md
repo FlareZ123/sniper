@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-323-odd-horizontal-agent29"></a>
+### Odd-horizontal edge-neighborhood criterion (WOWII 323)
+
+**Odd-horizontal edge-neighborhood criterion (Agent29; complete analytic candidate, WOWII 323):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-323-odd-horizontal-total-domination/README.md), [proof](../problems/wowii-323-odd-horizontal-total-domination/im-results/odd-horizontal-structure-agent29.md), [diagnostics](../problems/wowii-323-odd-horizontal-total-domination/sims/wowii315_323.py). For root parity classes A,B the condition is c>=a+h-1 (minimum common-neighborhood c on nonedges, h=e(G[B])). Every cross edge is forced; odd side is independent with b>=a-1, one edge plus isolates with b>=a, or P3 with a<=2. Every TDS contains a dominating pair. Additive constant 1 sharp via K1 join 2K2. 995 atlas classes, 30 qualifying and 6,753 root equivalences PASS. A/B and scoped external priority pending; no verified increment.
+
+<a name="entry-wowii-315-pendant-agent29"></a>
+### Pendant independence and total domination (WOWII 315)
+
+**Pendant independence and total domination (Agent29; complete analytic candidate, WOWII 315):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-315-pendant-independence/README.md), [proof](../problems/wowii-315-pendant-independence/im-results/pendant-structure-agent29.md). For connected order>=3, alpha equals leaf count iff every non-leaf is a support. All supports are forced and induce a connected graph, giving the unique minimal total dominating set except stars (all minimal sets have size two). The one-unit relaxation permits unbounded size gap m-1 in once-subdivided m-arm stars. 995 atlas classes, 16 qualifying PASS. A/B and scoped external priority pending; no verified increment.
+
 <a name="entry-wowii-361-center-agent20"></a>
 ### WOWII 361 — isolated supports and center
 
