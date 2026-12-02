@@ -1,0 +1,9 @@
+# Categorical products of complete graphs: prescribed sphere dimension
+
+**Status:** Complete negative mathematical candidate for the general fixed-dimension expectation; two independent reviews and priority pending. The weaker mixed-dimension wedge question remains open. Four-factor case not decided.
+
+Goyal–Shukla–Singh, *Homotopy Type of Independence Complexes of Certain Families of Graphs*, [arXiv:1905.06926v1 p.6](https://arxiv.org/pdf/1905.06926#page=6), Remark 3 and following discussion; published CDM 16(3) (2021), p.80, Remark 3.6, [DOI](https://doi.org/10.55016/ojs/cdm.v16i3.71284). The expected homotopy type for r≥3 is a wedge of spheres of dimension 2^(r−1)−1. The separately stated [three-factor conjecture](../three-clique-product-independence-complex/README.md) is true and internally verified, not counted again here.
+
+[Complete counterexample and general theorem](im-results/matching-retract-agent25.md): G=K3^5 has a simplicial retract onto S^12 (13 matched pairs with one side maximal independent), and onto S^15 (binary subcube). Its integral reduced homology in both dimensions contains split Z. For r≥5 with at least five factors of size ≥3 and all others ≥2, two distinct sphere dimensions 13·2^(r−5)−1 and 2^(r−1)−1 are split summands. Tensor-determinant span closure proves the sharp upper homotopy dimension 2^(r−1)−1 for every nontrivial product.
+
+[Exact Python replay](sims/matching-retract-agent25.py): 243 words, 29,403 pairwise retraction checks PASS. [Lean 4.36 certificate](sims/MatchingRetract.lean): all four finite propositions kernel-checked with by decide, only cross matching uses propext. No full topology formalization claimed. Primary arXiv printed p.6 screenshot and indexed published p.80 confirm the statement; scoped literature search found no general counterexample, pending independent priority. No verified count change.

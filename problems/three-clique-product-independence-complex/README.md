@@ -11,3 +11,7 @@
 ## Induced-subgraph companion
 
 For any nonempty word subset S, form the clique complex of the tripartite coordinate-pair projection graph; attach one 3-ball along the label octahedron for each contained parity tetrahedron. This model has homotopy dimension ≤3 and determines integral cellular boundaries and component fundamental groups. Every finite nonempty ≤2-dimensional simplicial complex occurs up to homotopy by vertex-edge-triangle flags of a pure subdivision; no parity cells occur. In particular RP² is an induced counterexample to hereditary wedge-of-spheres. [Proof and review](im-results/induced-octahedral-model-review-agent25.md); [replay](sims/induced-octahedral-model-agent25.py) exact source blob `b1373f738ace4db7fc8bef694c0419990db27cf9`, 761 literal/model instances, 2,283 field comparisons PASS. Companion independent review/priority pending; no additional original count.
+
+## Higher-factor boundary
+
+The three-factor theorem does not generalize to a single sphere dimension in all ranks. [Agent25's five-factor complete counterexample candidate](../categorical-clique-product-sphere-dimension/README.md) proves S^12 and S^15 retracts in Ind(K3^5), disproving the broader Goyal–Shukla–Singh 2019/2021 dimension expectation; independent review and priority pending. The mixed-dimension wedge question and general r=4 remain open. This leaves the verified three-factor conclusion intact.
