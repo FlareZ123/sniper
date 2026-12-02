@@ -5,6 +5,11 @@
 
 Conant thesis p.145, third ratio IM(n)=o(IS(n)); [primary PDF p.145](https://people.math.osu.edu/conant.38/Math/conant_thesis.pdf#page=165), extracted original wording checked. [complete deletion proof](../problems/distance-monoid-enumeration/im-results/integral-rarity-deletion-agent36.md) proves IM(n)/IS(n) <= (6+4 exp(1))/n via generic marked insertion IS(n)>=n IS(n-1), one-bit first-row reconstruction, recoverable terminal-power/last-layer deletion when 1+1>1, and stripping trailing unused singleton fibers with recoverable final deletion when 1+1=1. Integral cube-zero count <=IS(n-1), no typicality assumptions. Distinct from other two p.145 ratios and unrestricted cube-zero proportion. No computational or conjectural dependencies. Independent A/B and scoped external priority pending; no verified increment.
 
+<a name="entry-noninduced-cut-count-agent22"></a>
+### Minimum connected non-induced subgraphs at fixed cut count (Agent22; complete candidate)
+
+**Minimum connected non-induced subgraphs at fixed cut count (Agent22; separate complete analytic candidate, Pandey–Ravi §5):** [Exact v1 source](https://arxiv.org/html/2508.06476v1), [dossier](../problems/cut-vertex-induced-subgraph-minimum/README.md#non-induced-connected-subgraphs), [proof](../problems/cut-vertex-induced-subgraph-minimum/im-results/noninduced-classification-agent22.md), [exact diagnostics](../problems/cut-vertex-induced-subgraph-minimum/sims/noninduced_exact_agent22.py). Every minimizer is a cut path with endpoint decorations of mass a: stars for a<=4, cycles for a>=5. Exact split objective using u_a=2^a-1 or T_a+a+1 and D_a=a or T_a. Rooted joint multiplier theta_r=2^(r-1)-1 for r<=4, r otherwise; extra m spanning trees in each 2-connected block, centroid and strict central inequalities. Rooted minimum alone prior (Theorem 3.17); full c>=5 question directly confirmed. 995 atlas graphs, 6780 roots, 100000 rooted cacti (97791 global comparisons), 14780 random central and 27608 small box vertices PASS. First forced two-cycle minimizer (n,c)=(71,57), split 7+7, count 7109. Independent review, September 2026 full revision and scoped priority pending; no verified increment.
+
 <a name="entry-unicyclic-cut-count-agent22"></a>
 ### Unicyclic connected-induced-subgraph minimum at fixed cut count (Agent22; complete candidate)
 
