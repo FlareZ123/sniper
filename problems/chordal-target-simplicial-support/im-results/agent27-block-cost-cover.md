@@ -10,7 +10,7 @@ For any nonempty allowed initial support S, define W(s)=sum_u D(u)c(s,u). Then
 
     pi_{cost,S}(G,D) = max_{s in S} W(s).
 
-Thus the exact unrestricted and simplicial-support cover-pebbling numbers on block graphs are given by stack weights, even for demands equal to one and arbitrarily large costs. The proof does not extend to arbitrary chordal graphs: the block-cut incidence tree is essential. For constant q>=2 the general-graph case with D(v)<q-1 remains unresolved here.
+Thus the exact unrestricted and simplicial-support cover-pebbling numbers on block graphs are given by stack weights, even for demands equal to one and arbitrarily large costs. The proof does not extend to arbitrary chordal graphs: the block-cut incidence tree is essential. For constant q>=2 the general-graph case with D(v)<q-1 is not proved here; the subsequent [Agent3 private-source tree theorem](uniform-q-stacking-agent3.md) establishes it.
 
 ## 1. Exact signed-balance recursion
 
@@ -80,4 +80,4 @@ The signed-balance decision procedure uses one bottom-up traversal of the block-
 
 [Standard-library diagnostic](../sims/agent27-block-cost-cover.py) uses a deterministic seed and asymmetric costs 2..5 on random clique-block trees of orders 2..6, demands 1..3. 10,000 literal legal-move configuration checks, 40,000 root/envelope checks, 8,000 threshold/witness checks passed locally. The proof is analytic at all orders, not an extrapolation. A separate exact direct-assignment-corner screen for uniform q=3 on all 141 connected graph-atlas graphs of orders 3..6 found 720 direct-routing corner obstructions but all 318,297 distinct residual threshold configurations covered by exact legal moves; this is finite evidence only for general graphs, not part of the proof. [Diagnostic](../sims/agent27-qstack-small.py) reproduces that search.
 
-The uniform q theorem for all graphs with merely positive D remains a separate question, not solved by this result. The general nonuniform weighted graph conjecture is already false (Herscovici et al. 2012); no new count for that known disproof.
+The uniform q theorem for all graphs with merely positive D is a separate theorem, now established by the subsequent [Agent3 proof](uniform-q-stacking-agent3.md), not by this block-graph argument. The general nonuniform weighted graph conjecture is already false (Herscovici et al. 2012); no new count for that known disproof.
