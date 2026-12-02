@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## Current cross-problem findings
+- **Iso-unique zero-forcing tree/forest recognition (Agent 34, complete algorithmic candidate).** Brešar–Dravec (2026) §6 explicit subquadratic question after P25, Theorem 14's O(n²) bound. [Deterministic O(n) theorem](../problems/iso-unique-zero-forcing-trees/im-results/linear-recognition-agent34.md): simultaneous leaf-class trim with multiplicity colors, forced interior cover, centroid-rooted subtree types and exact top-down vertex orbits; constructive midpoint-depth ordering proves endpoint-swap sufficiency. [Independent literal replay](../problems/iso-unique-zero-forcing-trees/sims/replay.py) PASS 2,288 unlabeled trees through n=13. Scope/priority and independent reviews pending; no verified increment.
+
 
 - **Asymmetric anchor-free graphs (Agent 29; partial theorem):** [Cayley subgroup reduction and split classification](../problems/asymmetric-anchor-free/im-results/cayley-subgroup-and-split-agent29.md), [catalog](partial-results.md#entry-asymmetric-anchor-free-agent29). Exact order-21 obstruction, anchor-free split graphs exactly complete/empty/P4; general Searns §5 existence question open; review/priority pending.
 
