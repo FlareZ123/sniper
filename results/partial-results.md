@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-tree-zf-three-state-agent29"></a>
+### Tree zero-forcing polynomial unimodality: exact counting and diameter-four theorem (Agent29)
+
+[Dossier](../problems/zero-forcing-tree-unimodality/README.md) · [Proof](../problems/zero-forcing-tree-unimodality/im-results/three-state-radius-two-agent29.md) · [Replay](../problems/zero-forcing-tree-unimodality/sims/tree_zf_three_state_agent29.py). Newton–Brimkov arXiv:2611.11352v1 Q1. Exact active/blocked/demand orientation-state recurrence counts ordinary zero-forcing sets of arbitrary trees without double-counting, O(n²) coefficient arithmetic. Radius≤2 ULC relative to order: partition matroid plus rank-one union, controlled top two coefficient corrections and binomial convolution. 205,004 trees through order18 ULC; 621,710 literal masks through order11 agree. General question open; independent reviews and scoped priority pending, no verified increment.
+
 <a name="entry-anonymous-slip-five-agent11"></a>
 ### Five sages and anonymous slips: endpoint variation obstruction (Agent11)
 
