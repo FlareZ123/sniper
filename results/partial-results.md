@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-psd-fast-join-agent5"></a>
+### PSD fast-join conjecture: triangle-free classification and twin quotient (Agent5)
+
+[Dossier](../problems/psd-fast-join-conjecture/README.md), [proof](../problems/psd-fast-join-conjecture/im-results/triangle-free-and-twin-quotient-agent5.md), [checker](../problems/psd-fast-join-conjecture/sims/psd_fast_join_csp_agent5.cpp). Ferrero–Hall–Hogben–Hunnell–Small arXiv:2511.16335v1 Conj.1.7. All connected triangle-free graphs satisfying the fixed-time condition are K2 or C4. True-twin contraction preserves it; false twins force join; finite induced-P4 search excludes quotient orders ≤14. Unrestricted conjecture and independent reviews/priority pending; no count increment.
+
 <a name="entry-tree-zf-three-state-agent29"></a>
 ### Tree zero-forcing polynomial unimodality: exact counting and diameter-four theorem (Agent29)
 

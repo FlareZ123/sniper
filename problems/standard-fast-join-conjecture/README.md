@@ -2,7 +2,7 @@
 
 **Status:** complete negative mathematical candidate; Critic and independent Agent5 review B ACCEPT; remaining persistent review and scoped priority pending. No verified increment.
 
-Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://arxiv.org/html/2511.16335v1), Conjecture 1.8, submitted 2025-11-20, primary statement and Definitions 1.2–1.5 inspected 2026-12-02. It asks whether every connected graph with maximum propagation time over inclusion-minimal standard forcing sets equal to one is a standard fast join. Original Theorem 5.10 proves it for joins and Corollary 5.12 for large Z. Conjecture 1.7 for PSD is separate and not resolved here.
+Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://arxiv.org/html/2511.16335v1), Conjecture 1.8, submitted 2025-11-20, primary statement and Definitions 1.2–1.5 inspected 2026-12-02. It asks whether every connected graph with maximum propagation time over inclusion-minimal standard forcing sets equal to one is a standard fast join. Original Theorem 5.10 proves it for joins and Corollary 5.12 for large Z. [Conjecture 1.7 for PSD](../psd-fast-join-conjecture/README.md) is separate and not resolved here.
 
 ## Candidate resolution
 
