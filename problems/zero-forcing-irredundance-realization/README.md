@@ -8,7 +8,7 @@ Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a
 
 ## Proof components
 - [Alternating-hub construction](im-results/alternating-hub-agent25.md): all positive tuples, with source constructions and component additivity.
-- [Residual-leaf reduction](im-results/residual-leaf-path-core-agent25.md): core minus boundary is a path, double-leaf deletion, 445 exact skeletons.
+- [Analytic residual-leaf classification (Agent45)](im-results/analytic-residual-leaf-gap-agent45.md): replaces the 445-case census with a direct proof. With two boundary hubs the remaining core is empty or one short path and ZIR=Z; with one boundary hub the exact gap is one only for a 4-cycle or diamond core, otherwise zero. [Original residual-leaf reduction and diagnostic](im-results/residual-leaf-path-core-agent25.md) retained.
 - [Twin and module compression (Agent5)](im-results/twin-and-module-compression-agent5.md): compression to three; the new proof bounds the closure core and handles all remaining residual types.
 - [Finite exact checker](sims/realization_finite_agent25.cpp), [symbolic parallel checker](sims/realization_parallel_agent25.cpp), [leaf-only checker](sims/residual_leaves_agent25.cpp).
 
