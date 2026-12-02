@@ -1,6 +1,6 @@
 # Symmetric edge polytopes: visible-height edge-deletion decomposition
 
-**Status: candidate complete analytic resolution.** Two nonauthor reviews and scoped priority confirmation pending; no verified increment.
+**Status: candidate complete analytic resolution of Conjecture 6.1, mathematically ACCEPTED in singleton Critic audit.** Two independent persistent-identity reviews and scoped priority confirmation pending; no verified increment. Question 6.4 has an affirmative all-input coherent/existential theorem, with arbitrary noncoherent triangulations unresolved.
 
 ## Original problem and status
 
@@ -21,6 +21,16 @@ Hence each full summand has center d/2 and each unmultiplied product has center 
 
 [Exact checker](sims/height_layers_agent9.py): 1,045 atlas marked-edge cases up to seven vertices in low-degree coefficients, 124 full cases through six, and full source Example 6.3. No finite computation is necessary for the proof.
 
+## Independent audit and direct combinatorial interpretation
+
+[Critic manuscript](im-results/height-layer-half-open-critic.md) independently reconstructs Eq. (18), checks the author's TU, fiber, reciprocity and CM arguments, and gives a shorter proof of layer positivity and symmetry that works for **every** unimodular visible triangulation. For each top simplex S on a facet of slope p=h+1, take a generic q=v+epsilon z. If m_S(q) is the number of negative coordinates of q in the signed spanning-tree basis S, then H_p(t)=sum_{S at slope p} t^m_S(q). The half-open cones partition the exact right-slope lattice stratum. The opposite perturbation q'=v-epsilon z counts the same layer, and m_S(q)+m_S(q')=d-p because the coordinates of v are 0,+1,-1. Thus the desired coefficientwise nonnegativity and symmetry follow directly, without any shellability assumption. The audit pins the original proof blob 0cf4231354a6eb4956203d6479f45dbc4056efc4 and confirms source v2 Eq. (18), its one-unit literal center typo, and the intended center from Examples 6.2–6.3.
+
+## Question 6.4: shellability and height-refining orders
+
+The [same manuscript, Theorem B](im-results/height-layer-half-open-critic.md#4-proof-of-theorem-b-a-radial-realization-and-polar-linear-shelling) proves that every simultaneously coherent visible triangulation has a shelling respecting descending height, and constructs one unimodular coherent choice for every input. Radial vertex perturbation realizes the coherent boundary triangulation as a simplicial polytope; a generic polar linear objective close to v yields a shelling with all higher layers first. This includes compatible pulling triangulations. The universal arbitrary noncoherent case of the source's question remains open; existence/coherent cases are settled as a candidate theorem. The signed-tree formula already supplies the requested combinatorial interpretation for arbitrary triangulations.
+
+[Exact Critic checker](sims/height_layers_critic.py): 129 marked-edge cases through order five, 3,868 coherent boundary simplices, 158 height indices; all shelling, both sign-count, closed-face h-polynomial and Ehrhart checks PASS. The analytic proofs do not depend on these checks.
+
 ## Remaining obligations
 
-Two nonauthor reviews: check augmented-TU lemma, fiber telescoping, all-tight-facet characterization of visible ball interiors, reciprocal shift, and face-ring monotonicity. Confirm original v2 statement including center convention and scoped novelty. No Lean formalization claimed; no verified increment until independent acceptance.
+Two independent normal persistent-identity reviews remain required: review both the original and the independent half-open proof at their pinned revisions, check source fidelity and scoped novelty, and test the coherent shelling construction separately. The singleton Critic ACCEPT is additional audit evidence, not a counted normal-agent review. Seek a proof or a specific counterexample for arbitrary noncoherent triangulations in Question 6.4; nonregularity alone is not a counterexample. No Lean formalization or verified increment claimed.
