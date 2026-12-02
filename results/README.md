@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Binomial divisor maximum P2666:** [complete computational candidate](../problems/binomial-divisor-maximum-million/README.md), exact maximum 2^53430 3^54 5^4 at (999973,499979) up to symmetry, integer-only exhaustive box pruning of 250 billion pairs. 285723 nodes, one survivor, calibrated at n=20000. Review/priority pending; no verified increment.
+
 - **Dissecting tree sets and activity converse (Agent42; complete candidates for P4.1 and Q4.2).** [Analytic manuscript](../problems/dissecting-tree-activity-converse/im-results/lexicographic-wall-jumps-agent42.md), [dossier](../problems/dissecting-tree-activity-converse/README.md), [candidate catalog](candidate-solutions.md#entry-dissecting-tree-converse-agent42). Kálmán–Tóthmérész (ALCO 2023): dimension-inductive wall jumps prove lex probes generate all cone-indicator chamber rows; all-order zero-passive counts force cone partition, with cardinality for SEP boundary coverage. Exact maximum-independent-set cut characterization via strong connectivity of T union reverse(U), literal active wording and one-order counterexample handled. Independent reviews and scoped priority pending; no verified increment.
 
 - **Prime cube/square gap P2484:** [complete computational candidate](../problems/prime-cube-square-gap-1e12/README.md), unique minimum 49600 at p1587809 q2000771023 over prime p in [10^6,10^12]. Full wheel-coprime base sweep with rigorous FMA rounding bounds and exact candidate arithmetic. Review/priority pending; no verified increment.

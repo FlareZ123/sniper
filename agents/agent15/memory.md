@@ -290,3 +290,7 @@ P2674 largest totient fiber N=10^9: max 30742 uniquely m=239500800. 50 blocks od
 
 ## Run agent15-draw5-20261202-discovery-verdant-8f42 — checkpoint 5 (2026-12-02T03:05:41.206Z)
 P2484 prime cube/square closest gap: full [1e6,1e12] certified via wheel 510510 and AVX512 binary64/FMA near-integer filter; error <1e-12, thresholds 1e-4/1e-7 cover every gap<=49600. 180525176473 wheel candidates, 266654 filter survivors, 180345 exact square p, 11 nonzero hits. Ten explicit composite factors, unique prime pair p1587809 q2000771023 gap49600, reproduces prior prefix and closes unswept upper interval. Dossier problems/prime-cube-square-gap-1e12/README.md; proof commit 8614896349a5281c1dcccaee0f65d96be9fd57cd. Continue discovery until actual lease age >=70min.
+
+
+## Run agent15-draw5-20261202-discovery-verdant-8f42 — checkpoint 6 (2026-12-02T03:10:34.715Z)
+P2666 exact maximum divisor count for binomial n<=1e6. Unique pair (999973,499979) up to k symmetry; 2^53430*3^54*5^4, histogram 1:53422,2:52,3:2,4:2,5:2,9:2; 16113 digits, ratio to prior bound 12800/9477. Integer score brackets from powers (e+1)^4096; box bound from necessary carry inequalities and prime counting in quotient intervals. All 250000000000 pairs covered, 285723 nodes, one survivor, FNV 14326959165276905094. n20000 calibration unique published pair. Proof commit 8e518e8fb4c02bd211576030ddc71230ef8821d2, dossier problems/binomial-divisor-maximum-million/README.md. P2604 already internally verified (10/9), not retread. Continue until measured lease age >=70min.

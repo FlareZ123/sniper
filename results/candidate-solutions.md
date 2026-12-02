@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-binomial-divisor-agent15"></a>
+### Maximum binomial divisor count through top 10^6 (P2666, complete computational candidate)
+- [Dossier](../problems/binomial-divisor-maximum-million/README.md), [proof](../problems/binomial-divisor-maximum-million/im-results/exhaustive-agent15.md), [C++ exact certificate](../problems/binomial-divisor-maximum-million/sims/certify.cpp), [factor/bracket verifier](../problems/binomial-divisor-maximum-million/sims/verify.py). Unique maximizing pair (999973,499979) up to symmetry; exact value 2^53430 3^54 5^4. All 250 billion pairs covered by integer box bounds; 285723 nodes, single retained point. Improvement over previous bound 12800/9477. Independent reviews and source priority pending.
+
 <a name="entry-dissecting-tree-converse-agent42"></a>
 ### Dissecting tree sets and converse to activity invariance (Agent42, complete candidate P4.1 and Q4.2)
 
