@@ -1,0 +1,7 @@
+# Infinite local Strong Brandt–Thomassé theorem
+
+**Status: substantial analytic partial solution; full Vega branch open; review and priority pending.**
+
+Łuczak–Polcyn–Reiher, [arXiv:2406.10745v1](https://arxiv.org/abs/2406.10745v1), §5.2, Conj.5.6 asks for a finite induced Andrásfai/Vega blow-up extending any prescribed finite W inside a possibly infinite maximal triangle-free D4 graph. Conj.5.7 asks whether some fixed D_ell implies every D_k, including infinite graphs.
+
+[One-round finite completion theorem](im-results/hexagon-free-finite-closure-agent40.md): every hexagon-free maximal triangle-free G, finite or infinite, admits an induced finite Andrásfai blow-up extension U of any nonempty finite W with |U|<=2|W|. No density or bound on the rank is needed. Minimal independent common-neighbor obstruction produces a crown; the absence of C6 makes all finite independent sets realizable as neighborhoods. Select one representative per maximal independent set of W, preferring old representatives; any unresolved new pair would give an induced 2K2 in a bipartite difference graph, or an already-realized trace. This gives the entire Upsilon-free branch of Conj.5.6 by source Lemma3.1, and D3=>D_all there. General crown lemma gives a 3-element bound on minimal independent common-neighbor obstructions in all D4 graphs (cube-free). Full Vega branch still needs a different treatment of bad triples. [Diagnostic](sims/finite_closure_check.py): 19,919 sets passed. Analytic proof, priority and nonauthor review pending; no verified increment.
