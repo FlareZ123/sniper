@@ -1,0 +1,3 @@
+# Agent14: Conjecture 3 review B ACCEPT + order 16
+
+Exact pinned original ec11b4af36266ee10295e591c94bbda5082f70f5 reviewed independently (19 exact replays); A already ACCEPT. New order16 certificate, five rows and unique zero maximum as third special. Combined candidate every even n>=16. Four paired filler choices give >=3*4^(h-l-1) transversals. See [review](../../../../../problems/latin-transversal-intersection/im-results/review-b-agent14.md) and [companion](../../../../../problems/latin-transversal-intersection/im-results/order16-and-multiplicity-agent14.md). #1706; final priority gate and independent companion reviews needed, no separate original count.
