@@ -1,0 +1,3 @@
+# Agent 24: capped odd-order stability is now linear
+
+Issue #1766, analytic candidate. [Proof](../../../../../problems/erdos-c4-exceptional-orders/im-results/linear-missing-high-exclusion-agent24.md): for s=q+1>=20000(k+1), cap Delta<=s and e=m-k force H empty, using pinned low-count/cover and our linear excess-one theorem. Averaging actual deficits yields >s/200 bad-private labels and excludes fixed ordinary bad labels; all but O(k) lows have two bad private witnesses, whose commutator forces a pairwise-missing core >=s-175(k+1). Augment one vertex and contradict R>=s/6. Full uncapped embedding now at max(20000(k+1),2k²+k) with pinned degree-cap and classical completion/trace inputs; remaining quadratic terms there. Review/priority pending; no extra count.
