@@ -5,7 +5,7 @@ async function runTests(assert, catalogEntry){
   const rev="a".repeat(40),sha="b".repeat(40);
   const marker=x=>`<a name="entry-${x}"></a>`;
   const mock=(content,calls=[])=>({
-    mcp__GitHub__fetch_commit:async a=>{calls.push(["commit",a.commit_sha]);return {result:{commit:{sha:rev}}};},
+    mcp__GitHub__fetch:async a=>{assert(a.url==="https://api.github.com/repos/FlareZ123/sniper/git/ref/heads/main","exact lightweight main ref endpoint");calls.push(["ref",a.url]);return {result:{content:JSON.stringify({object:{sha:rev}})}};},
     mcp__GitHub__fetch_file:async a=>{calls.push(["file",a.path,a.ref]);return {result:{content,encoding:"utf-8",sha}};}
   });
   const doc=["# Catalog",`- ${marker("one")} first 😀 [moved](complete-solutions.md#entry-one)`, "  continuation","",`- ${marker("two")} second`,"", "### Before",marker("three"),"", "body","#### Subheading","- detail","",marker("four"),"### After","","after body","", "### Unanchored", "other"].join("\n");
@@ -16,7 +16,8 @@ async function runTests(assert, catalogEntry){
   const one=await catalogEntry({catalog:"candidate",anchor:"entry-one"},mock(doc,calls));
   assert(one.range.startLine===2&&one.range.endLine===3,"bullet boundary");
   assert(one.catalogLinks[0]==="complete-solutions.md#entry-one","redirect link");
-  assert(calls.length===2&&calls[1][2]===rev,"immutable read");
+  assert(calls.length===2&&calls[0][0]==="ref"&&calls[1][2]===rev,"fresh main ref then immutable read");
+  assert(currentCalls.length===1&&currentCalls[0][0]==="file","explicit revision avoids head lookup");
   const three=await catalogEntry({catalog:"candidate",anchor:"entry-three",revision:rev},mock(doc,calls));
   assert(three.range.startLine===7&&three.range.endLine===12&&three.text.includes("- detail"),"heading before and nested subsection");
   const four=await catalogEntry({catalog:"extended",anchor:"entry-four",revision:rev},mock(doc));
@@ -52,7 +53,7 @@ async function runTests(assert, catalogEntry){
   }
   const nextRev="c".repeat(40);
   let headReads=0;
-  const recovery={mcp__GitHub__fetch_commit:async()=>({result:{commit:{sha:++headReads===1?rev:nextRev}}}),mcp__GitHub__fetch_file:async a=>{if(a.ref===rev)throw Error("NOT_FOUND: pruned");return {result:{content:doc,encoding:"utf-8",sha}};}};
+  const recovery={mcp__GitHub__fetch:async a=>{assert(a.url==="https://api.github.com/repos/FlareZ123/sniper/git/ref/heads/main","retry uses ref endpoint");return {result:{content:JSON.stringify({object:{sha:++headReads===1?rev:nextRev}})}};},mcp__GitHub__fetch_file:async a=>{if(a.ref===rev)throw Error("NOT_FOUND: pruned");return {result:{content:doc,encoding:"utf-8",sha}};}};
   const resumed=await catalogEntry({catalog:"candidate",anchor:"entry-one",expectedBlob:sha,offset:7,limit:8},recovery);
   assert(resumed.revision===nextRev&&resumed.text===Array.from(one.text).slice(7,15).join("")&&headReads===2,"fresh head retry and identical blob resume");
   for(const opts of [{expectedBlob:"d".repeat(40),offset:7},{offset:7},{revision:rev,expectedBlob:sha,offset:7}]){

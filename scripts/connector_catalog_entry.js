@@ -17,7 +17,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
   const path=paths[catalog];
   let rev,file;
   for(let attempt=0;attempt<(revision===null?3:1);attempt++){
-    rev=revision??(await api.mcp__GitHub__fetch_commit({repo_full_name:repository,commit_sha:"main"})).result.commit.sha;
+    rev=revision??JSON.parse((await api.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object?.sha;
     if(!hash(rev))throw new Error("Invalid resolved revision.");
     try{file=(await api.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;break;}
     catch(e){if(revision!==null||attempt===2||!/404|NOT_FOUND|No commit found/i.test(String(e)))throw e;}
