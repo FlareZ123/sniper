@@ -112,3 +112,19 @@ The remaining cases include one zero-vertical double-hole separator when p=k-1, 
 ## 5. Reproduction
 
 [The exact checker](../sims/diagonal-transport-agent15.py) enumerates legal central transitions directly and explores zero-hole continuations. For a=3,...,13 and h=1,2,3 it tests both the generalized length bound and the stronger alternating-hole streak claim, including the reflected claim. It also checks the terminal h=2 residual widths 8,9,10 exhaustively. The general local theorem is entirely analytic. No verified original-problem count increment; independent review and priority pending.
+
+## 6. Dual-defect conservation and finite-impulse reduction
+
+For a single time direction define P_j(s)=E_j(s)+O_j(s-1), Q_j(s)=E_j(s)+O_(j-1)(s-1). Subtracting the row and dual equations gives P_(j+1)(s+1)=P_j(s)+g_j(s)-h_(j+1)(s) and Q_j(s+1)=Q_(j+1)(s)+g_j(s)-h_j(s). The boundary rules are P_0(s+1)=1-Q_0(s)-h_0(s) and Q_(a-1)(s+1)=1-P_(a-1)(s)-h_(a-1)(s). The cyclic word P in increasing row order followed by 1-Q in decreasing row order therefore rotates, with signed g/h transfers; it always contains a ones.
+
+For L columns with zero exterior vertical masks, let H be total holes, H_boundary holes in the two endpoint rows, B=sum(O_0+O_d), G=total dual slack over all L+1 interfaces, and n(E)=a-1-2|E|+E_0+E_(a-1). Then
+\[
+2G+B=n(E(0))+n(E(L))+2H-H_{\rm boundary}.
+\]
+Indeed the row sums give 2 sum|O|+2 sum|E|=aL-H+|E(0)|+|E(L)|. The dual sums give G=(a-1)(L+1)-2 sum|O|-2 sum|E|+sum endpoint bits. The boundary row sums give sum endpoint bits=L-H_boundary/2+(endpoint bits at times 0 and L)/2-B/2. Substitute. In particular the odd-height first-double multi-defect residual, a hole-free run with at most five total adjacent zero pairs at the two ends, has G<=2.
+
+Writing A for the edge-position path adjacency matrix and v_s for the vertical incidence vector, the exact hole-free wave equation is v_(s+1)=Av_s-v_(s-1)-g_s-g_(s+1). Let F_0=I,F_1=A,F_(i+1)=AF_i-F_(i-1). From v_(-1)=v_L=0, unrolling gives
+\[
+F_L v_0=\sum_{s=0}^{L-1}F_{L-1-s}(g_s+g_{s+1}).
+\]
+For i<=a-2 the columns of F_i are the single-defect wave matchings at time i, since a full wave has zero dual slack and satisfies the same recurrence. Thus the remaining two-seed classification can be reduced to at most two slack impulses, comparing explicit interval endpoints and parity support. This is a proved identity and a prospective route, not a proof of the remaining modular bound.
