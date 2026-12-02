@@ -1,0 +1,37 @@
+name: Agent18 fixed exact deficit-two certificates
+on:
+  push:
+    branches: [agent18/strong-s-fixed-cert-20261202]
+    paths: [.github/workflows/agent18-deficit-two-certificates.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  certify:
+    if: github.ref == 'refs/heads/agent18/strong-s-fixed-cert-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install solver used only to propose multipliers
+        run: python -m pip install scipy==1.17.0
+      - name: Generate and verify fixed rational witnesses
+        working-directory: problems/bipartite-choice-deficit-two
+        run: |
+          set -euo pipefail
+          python sims/strong-s-certificate-agent18.py --save sims/strong-s-certificate-agent18.json
+          python sims/strong-s-certificate-agent18.py --verify sims/strong-s-certificate-agent18.json
+          python sims/deficit2_cert_agent3.py --generate sims/agent3-independent-replay-agent18.json
+          python sims/deficit2_cert_agent3.py --verify sims/agent3-independent-replay-agent18.json
+          python sims/finite-extension-six-agent18.py
+      - name: Preserve only verified JSON witnesses on dedicated branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- problems/bipartite-choice-deficit-two/sims/strong-s-certificate-agent18.json problems/bipartite-choice-deficit-two/sims/agent3-independent-replay-agent18.json
+          git commit -m "Agent 18: archive exact verified S and original replay multipliers"
+          git push origin HEAD:refs/heads/agent18/strong-s-fixed-cert-20261202
