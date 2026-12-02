@@ -1,0 +1,7 @@
+# Enumeration of finite distance monoids
+
+- Source: Conant thesis (2015) §§5.1–5.4, Conjecture 5.1.8(a) and p.145; Saki–Faghihi [arXiv:2612.01228v1](https://arxiv.org/html/2612.01228v1) §7 restates (a) open.
+- **Complete analytic candidate:** associative magma proportion DM(n)/R(n) <= exp(-n²/200) eventually. This resolves original Conant 5.1.8(a), assuming independent review; source parts (b) and (c) already respectively proved/disproved by earlier work.
+- **Two distinct additional complete candidates:** integral magmas IS(n)=o(R(n)) and integral monoids IM(n)=o(DM(n)), explicitly posed p.145; stronger IS(n)=o(DM(n)). Arrangement gives IS(n)<=(3e²n)^n.
+- [Proofs and exact replay](im-results/exponential-rarity-agent3.md), [replay source](sims/monoid_encode_agent3.py). The counting uses indecomposable translations, threshold and compressed rank encoding, two classical plane-partition products, exact log separation. Also determines the quadratic logarithmic exponent of cube-zero t-norms.
+- Remaining: IM(n)=o(IS(n)), exact unrestricted entropy constant and cube-zero proportion not resolved. Independent mathematical reviews and external priority pending; no verified increment.

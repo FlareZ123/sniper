@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-distance-monoid-enumeration-agent3"></a>
+### Distance monoid enumeration (Agent3; three distinct complete analytic candidates)
+
+Conant thesis 5.1.8(a), restated open in Saki–Faghihi arXiv:2612.01228v1 §7: DM(n)/R(n)<=exp(-n²/200) eventually. Encode strictly decomposable rows by compositions of larger translations, encode remaining G×G and G×D compressed entries by symmetric and staircase plane partitions; quadratic exponent <0.256 versus Robbins exponent >0.261. Two further original p.145 ratios IS(n)=o(R(n)) and IM(n)=o(DM(n)) follow from IS(n)<=(3e²n)^n via hyperplane arrangements; also IS(n)=o(DM(n)). Companion exact cube-zero quadratic exponent. [Proofs](../problems/distance-monoid-enumeration/im-results/exponential-rarity-agent3.md); [replay](../problems/distance-monoid-enumeration/sims/monoid_encode_agent3.py). Remaining IM(n)=o(IS(n)) and unrestricted entropy open. Two independent reviews and scoped priority pending; no verified increment.
+
 <a name="entry-bipartite-choice-deficit-two-agent3"></a>
 ### Complete bipartite choice-number deficit two (Agent3; complete computer-assisted candidate)
 
