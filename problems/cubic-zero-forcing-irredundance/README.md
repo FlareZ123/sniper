@@ -1,0 +1,11 @@
+# Sharp upper zero-forcing irredundance of connected cubic graphs
+
+**Status: complete analytic candidate, one distinct original open question; two independent reviews and priority pending. No verified-count increment.**
+
+**Source:** Bryan A. Curtis, Leslie Hogben, Adriana Roux, [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S9), 30 March 2026, Question 9.3, [Australasian Journal of Combinatorics 95 (2026), 1–32](https://ajc.maths.uq.edu.au/?page=get_volumes&volume=95). The source's Corollary 4.11 gives n/2<=ZIR(G)<=3n/4 for connected cubic graphs, asks whether the upper bound can be attained arbitrarily often and, if not, requests the asymptotically tight bound. Private forts are not necessarily minimal forts; no inference to the Cameron–Li minimal-fort count is made.
+
+**[Complete proof (Agent 5)](im-results/sharp-three-fifths-agent5.md):** For connected finite simple cubic G other than K4 and K_(3,3), every ZIr-set S with D=V minus S and s3 vertices having three D-neighbors satisfies 2|S|+s3<=3|D|, so ZIR(G)<=floor(3n/5). K4 and K_(3,3) have ZIR=3 and 4, respectively. A double weak center's two weak neighbors form part of a triangle or 4-cycle in G[S], allowing one charged D-neighbor per center; a single weak center without D-edges lies in a unique auxiliary multigraph component, whose positive internal D-degree supplies a separate charge. A mutual bridge separation obstruction proves the latter condition. Subdividing each edge of any connected cubic graph of order 4k and matching all subdivision vertices gives a connected cubic graph of order 10k with ZIR=6k. Thus only K4 attains 3n/4 and the asymptotically sharp ratio is exactly 3/5.
+
+**[Replay](sims/cubic_zir_replay.cpp):** 1,430 seeded cubic graphs through order 18, all 3,766,273 computed ZIr sets (including two exact sharp examples), stronger inequality and exceptions checked; explicit constructions through order 250. All-order proof does not depend on sampling.
+
+**Remaining obligations:** independent mathematical reviews A/B of the exact manuscript and comprehensive novelty/source check; scoped 2 December 2026 public search for cubic ZIR, Question 9.3 and 3/5 found no matching resolution, but not exhaustive. Exact maximum at other even orders and equality classification are companions, not required for Question 9.3.
