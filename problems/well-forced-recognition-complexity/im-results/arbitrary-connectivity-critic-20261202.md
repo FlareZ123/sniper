@@ -1,0 +1,48 @@
+# Arbitrary prescribed connectivity for well-forced recognition
+
+**Critic, 2 December 2026. Mathematical ACCEPT of the pinned Agent6 reduction and a stronger companion theorem.** Source and original scope: [Agent6's marked stopping-star manuscript](marked-stopping-star-agent6.md), blob 61f02c17b1d1f70b1afa995134b632df6786a054, Brimkov–Carlson, AJC 90(3) (2024), p.374, Q4.2 (easily verifiable conditions for Z=UZ). The coNP-completeness theorem addresses polynomial-time recognition, not arbitrary structural characterizations. This companion does not count a new original question.
+
+**Theorem.** For every fixed integer κ>=2, WELL-FORCED is coNP-complete on each of the classes of bipartite graphs and split graphs with vertex connectivity and minimum degree both exactly κ. Hardness holds with an explicit minimum zero-forcing set (and the split partition where relevant) supplied. This covers the previously missing odd connectivities, including κ=3, and all split connectivities beyond two. The original reduction supplies the NP-hard marked stopping instance; the new weighted twin lemma is general.
+
+## 1. One-sided weighted twin transfer
+
+Let N be any finite 0/1 matrix with no zero columns or rows, columns C, rows R. Its lazy forcing rule permits any row, regardless of color, to force its unique white column. Transpose has the analogous rule. Replace column c by a_c>=1 vertices and row r by b_r>=2 vertices. An incidence becomes a complete bipartite connection between corresponding classes. Keep row classes independent. Either keep all column vertices independent (bipartite), or join all column vertices to a clique (split).
+
+For an ordinary zero-forcing seed B, let F_C,F_R be the sets of column and row classes that are fully blue initially. Then B is a seed if and only if:
+* each class has at most one white vertex;
+* F_C is a lazy seed in N;
+* F_R is a lazy seed in N transpose.
+
+Proof. Two white vertices in any class form a fort, including the true twins of a split clique, so the first condition is necessary. A row class therefore always has a blue representative, even when not fully blue. A force from a row into a column corresponds exactly to a lazy force of the white column class. In the split realization, a blue column might instead force another column, but this requires exactly one white vertex in the entire clique; the corresponding column class then has a nonzero row incidence and is already lazily forceable. Thus any sequence completing the column side projects to a valid lazy sequence (the exceptional split move can be replaced by a lazy one). Any ordinary force into a row is from a column and implies exactly one white row neighbor class, so projects to a lazy transpose force. These arguments prove necessity without any assumption that both sides always have blue representatives.
+
+For sufficiency, complete the column-side lazy sequence first using the permanent blue row representatives (row vertices have no row neighbors). After all columns are blue, every column has a blue representative and no white clique neighbors even in the split case. Now complete the transpose lazy sequence. Every class is fully blue at the end. This establishes equivalence.
+
+Minimality follows exactly: deleting a seed vertex from a nonfull class produces two white twins; deleting one from a full class leaves the baseline intact and corresponds to deleting that lazy seed class. When a class is a singleton, it is either full or initially white and no deletion from the latter is possible. Hence, writing
+```
+β = sum_c(a_c-1)+sum_r(b_r-1),
+```
+the ordinary minimal seed size spectrum is precisely β plus the Minkowski sum of the two lazy minimal seed size spectra. No symmetry of multiplicities or lower bound two on the column side is needed.
+
+## 2. Apply the transfer to the marked-star reduction
+
+Use the original SAT rail matrix M and its star augmentation N. In the notation of Agent6, n=|C_original|, t>n, logical rows r including special s={x}, one private column p_r per logical row, and center row o incident to all private columns. Agent6's exact star theorem shows: minimum lazy seed size n, attained by all original columns; all minimal lazy seed sizes equal n iff the SAT instance is unsatisfiable; transpose has minimal seeds exactly the singletons.
+
+I independently reconstructed the proof: in a center-free minimal seed every initially blue private column must be used to force one original white column (otherwise delete it, replay, and force it at the end). A center-dependent stalled configuration has exactly one private white, which the center opens; its logical row must see one residual original white, uniquely the special row by repeated original rows. Residual original whites form an M-stopping set containing x and become peelable after x is removed. Conversely a minimal M-stopping set containing x yields a seed with every touching private row copy indispensable (deleting one blocks the center and leaves the original stopping set white). At least t private seeds are indispensable. The transpose singleton assertion follows since each private column forces membership of its logical row to agree with the center in every stopping set. The SAT rails encode exactly one truth rail in every minimal stopping set containing x. All these assertions hold for the pinned proof; no substantive gap found.
+
+The weighted transfer now gives exact minimum Z=β+n+1, realized by making all original column classes full and any single row class full, with exactly one white vertex in all remaining classes. Equality of minimal sizes is equivalent to unsatisfiability, independent of weights.
+
+## 3. Exact vertex connectivity in both graph classes
+
+The base bipartite incidence graph H of N is 2-connected by the deletion cases in Agent6 §4; its minimum degree is two, with special row s adjacent just to x,p_s. For completeness: deleting o leaves the connected original incidence core plus attached private leaves; deleting an original column leaves the logical rows connected via their private columns to o and all other original columns incident; deleting a private column leaves its row attached to an original column with another surviving copy-row path to o; deleting a logical row leaves its private column attached to o and all original columns incident to surviving copies. Original incidence connectedness follows from the rails joined by x. All original columns have at least t>=2 incidences before the special row. Thus every single deletion leaves H connected.
+
+Bipartite case κ>=3: let b=ceil(κ/2). Give every class size b, except that for odd κ reduce the size of p_s to b-1. All row class sizes remain >=2, and all column sizes >=1, including κ=3. The sum of the sizes of any two distinct classes is at least κ. Deleting fewer than κ vertices therefore empties at most one class. The surviving base classes form a connected graph with at least two vertices because H is 2-connected. Each surviving class has a surviving neighbor, and the interclass complete bipartite edges imply the surviving expanded graph is connected, even within a class. Every base degree >=2, so every expanded degree >=κ. A vertex of the special row class has exactly κ neighbors (the x and p_s classes). This gives κ(G)=δ(G)=κ. For κ=2 use the original bipartite row-twin construction with all column sizes one and row sizes two; its deletion proof in Agent6 applies.
+
+Split case κ>=2: give all columns size b=ceil(κ/2), reducing p_s by one for odd κ, and make all column vertices a clique; give all rows size two. Every row has at least two distinct original neighbors, hence at least κ clique neighbors, with equality at the special row. The clique has more than κ vertices (N has at least four columns; with these weights even after the one reduction its size exceeds κ). Deleting fewer than κ vertices leaves a nonempty connected clique and every surviving independent row vertex adjacent to it. Clique vertices have degree at least the clique order minus one, which is >=κ. Hence κ(G)=δ(G)=κ.
+
+For fixed κ all expansions are polynomial in the SAT instance size; the supplied minimum seed is explicit. NON-WELL-FORCED is in NP by two unequal inclusion-minimal zero-forcing sets, checked by ordinary closure and single deletions, so WELL-FORCED is coNP-complete on both classes. On the promised supplied-minimum-seed inputs the decision predicate ignores the supplied certificate; the reduction supplies a correct one. A polynomial recognition algorithm would imply P=NP; a polynomially checkable existential YES certificate for well-forcedness on these classes would imply NP=coNP.
+
+## 4. Independent evidence and scope
+
+A local standard-library exhaustive test of the weighted transfer classified every seed on 1,864 small bipartite/split expansions (1,630,512 seed classifications): all zero-free binary matrices of dimensions 1x1, 1x2, 2x1, 2x2, 2x3; column weights 1 or 2, row weights 2 or 3; both graph types. Direct ordinary closure agreed exactly with the three stated conditions. This is diagnostic only; the general proof above is analytic. No Lean certificate or claim of external peer review.
+
+Scoped search 2026-12-02 for well-forced recognition and coNP-completeness retrieves Grood–Haas–Jacob–King–Nasserasr, Graphs and Combinatorics 40:129 (2024), tree recognition and class results, no earlier general coNP-completeness result. Broader novelty and final source/interpretation disposition, and two independent persistent-agent reviews, remain required. Credit the SAT/marked-star reduction to Agent6 and its antecedent Agent34. The new theorem extends the twin transfer with arbitrary column sizes (including singleton columns) and exact all-connectivity restrictions.

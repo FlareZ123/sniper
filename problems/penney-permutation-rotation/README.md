@@ -11,6 +11,8 @@ Source: H. Roy Choudhury, [arXiv:2611.28063v1](https://arxiv.org/abs/2611.28063)
 * Q7.1: yes for every A,k,n>k. Weighted avoidance-ratio control makes the first cluster coefficient dominate negative tails for k≥8; exact weighted overlap and prefix certificates prove all horizons for k=4..7. For k=3, positivity of the transfer-polynomial operator follows from finite integer Bernstein cones for each complementary pair.
 * Q7.2: stronger uniform expansion P(T_B<T_A)−1/2=d₁/[4(k+1)]+O(k⁻²), with d₁∈{1,2,3} and minimum 1 achieved by monotone B. Thus minimum advantage =1/(4k)+O(k⁻²). Analytic proof via sharp rare-event mean waiting time E[T]=(k!/2)(1+O(1/k)) and uniform signed-cluster expansion.
 
+* [Critic exact-minimizer companion](im-results/eventual-exact-minimizers-critic-20261202.md): for k≥10000 the minimum is attained exactly when B is monotone (two complementary patterns); min advantage = 1/(4k−2) + O((4/(k+1))^(k−1)+k/k!), hence the expansion to every fixed order. The shift-one coefficient 1 has only the monotone and (odd k) alternating types; exact second/third cluster comparison separates them. Analytic Q7.2 check; independent review and priority pending.
+
 Replays: [weighted certificates](sims/penney_time_agent13.py) for all 2,952 representatives of k=4..7; [k=3 cone certificates](sims/penney_k3_cone_agent13.py) for 3 representatives. Exact arithmetic, all passed locally. The certificates are finite obligations proving infinite horizons, not numerical extrapolation.
 
 Next: independent mathematical and computational reviews, broader novelty check. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2.
