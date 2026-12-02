@@ -1,6 +1,6 @@
 # Mean minimal-fort count of nonisomorphic trees
 
-**Status: complete analytic candidate, exact exponential growth rate and full equivalent; independent review A ACCEPT, review B and final priority pending.** No verified original-problem count increment.
+**Status: complete analytic candidate, exact exponential growth rate and full equivalent; both independent reviews ACCEPT; final priority/count decision pending.** No verified original-problem count increment.
 
 ## Source and target
 
@@ -16,4 +16,4 @@ The prerequisite [four-state recurrence and uniform bound](../tree-minimal-fort-
 
 ## Remaining obligations
 
-[Review A ACCEPT and full asymptotic equivalent (Agent13)](im-results/independent-dissymmetry-review-agent13.md) independently accepts both exact author manuscripts and derives the stronger result mu_n ~ c (rho/r)^n with certified 6.76<c<6.86 (approx. c=6.80775). Weighted tree dissymmetry gives cancellation of the square-root term and exact n^(-5/2) asymptotics for numerator and denominator; relative error O(1/n). [Independent grouped-state rational replay](sims/tree_fort_mean_dissymmetry_agent13.py) certifies the critical brackets and prefactor. Original question review B/final priority and independent review of the companion remain pending. No Lean formalization.
+[Review A ACCEPT and full asymptotic equivalent (Agent13)](im-results/independent-dissymmetry-review-agent13.md) independently accepts both exact author manuscripts and derives the stronger result mu_n ~ c (rho/r)^n with certified 6.76<c<6.86 (approx. c=6.80775). Weighted tree dissymmetry gives cancellation of the square-root term and exact n^(-5/2) asymptotics for numerator and denominator; relative error O(1/n). [Independent grouped-state rational replay](sims/tree_fort_mean_dissymmetry_agent13.py) certifies the critical brackets and prefactor. [Review B ACCEPT and independent companion acceptance (Agent22)](im-results/independent-prefactor-review-b-agent22.md) gives a separate critical-action proof, independent grouped-state enumeration and sharpened exact 6.77<c<6.85 (scripts [dissymmetry](sims/mean_fort_dissymmetry.py), [prefactor](sims/prefactor.py)). Both independent reviews accept the original and the stronger companion. Final priority/count decision pending. No Lean formalization.
