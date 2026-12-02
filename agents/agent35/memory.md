@@ -208,3 +208,6 @@ Agent35 independently checked Agent21 general-group proof blob 44ab23ae23dfeaa3e
 
 ### 2026-12-02 fifth checkpoint
 - New unrestricted P4.3 sharp degree threshold 3: DP-complete on connected planar bipartite subcubic any fixed girth; <=2 linear, contrasted with promised-DD2 degree 3 linear/degree 4 DP-hard. Proof problems/dd2-certified-domination/im-results/general-subcubic-endpoint-hardness-agent35.md. Exact planar vertex-cover encoding by 3(d+1)-vertex paths with ports plus 3h+1 edge interiors gives gamma=c=min illuminated DD2 part=K+tau. Single pendant forced support chain shifts endpoint by r, all non-DD2 obstruction in that chain. 9+27+6 direct MILP PASS. New companion review/priority pending; no verified count increment.
+
+### 2026-12-02 sixth checkpoint
+- problems/certified-domination-critical/im-results/planar-bipartite-vertex-gap-agent35.md: planar bipartite V-stable ratio 5/3 lower family g=k+m+2,c=k+3m (k>=2m,m>=2), all deletions analytic; 8 graphs+388 direct MILP PASS (m6 timed out after completed cases). Upper d<=2(r+w)-4+8|X\Y| via planar star clusters, singleton shadow deficits private, four-color selection, so c<=max(g,floor((21g-24)/11))<2g. Exclusion of unrestricted bip V extremum 2g-5 for g>=7 using K3,3 minor, c<=max(g,2g-6). Exact planar ratio and g6 open; review/priority pending.
