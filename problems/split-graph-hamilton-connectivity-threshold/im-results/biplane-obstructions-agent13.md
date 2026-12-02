@@ -59,7 +59,7 @@ Here \(m-1=r(r-1)/2\). If \(r\equiv2\) or \(3\pmod4\), then \(m-1\) is odd, so e
 
 ## 3. Biplane obstruction theorem
 
-A symmetric \(2-(v,r,2)\) design has \(v\) points and \(v\) blocks, each block has size \(r\), each point lies in \(r\) blocks, and every pair of points lies in exactly two blocks. The design identity gives
+A symmetric \(2-(v,r,2)\) design has \(v\) points and \(v\) blocks, each block has size \(r\), each point lies in \(r\) blocks, and every pair of points lies in exactly two blocks. Counting pairs of points other than a fixed point within the (r) blocks through it gives (r(r-1)=2(v-1)), hence
 \[
 v-1=\frac{r(r-1)}2,\qquad v=\frac{r(r-1)}2+1.
 \]
@@ -70,7 +70,7 @@ n_{\rm HC}(r)\geq 2v+1=r(r-1)+3
 \]
 whenever such a biplane exists.
 
-**Construction.** Let \(W\) be the point set and \(J\) the block set. Make \(W\) a clique, make \(J\) independent, and join \(w\in W\) to \(j\in J\) precisely when point \(w\) belongs to block \(j\).
+**Construction.** Let \(W\) be the point set and \(J\) the block set. Make \(W\) a clique, make \(J\) independent, and join \(w\in W\) to \(j\in J\) precisely when point \(w\) belongs to block \(j\). Since (v\geq r+1), every clique containing a block-vertex has at most (r+1\leq v) vertices, so (W) is a maximum clique.
 
 **Connectivity.** Every \(j\in J\) has degree \(r\), and \(v\geq r+1\) for \(r\geq3\). After deleting fewer than \(r\) vertices, at least one vertex of \(W\) remains and every remaining \(j\) retains at least one neighbour in \(W\). The remaining clique \(W\) connects the whole graph. Deleting the \(r\) neighbours of any fixed \(j\) isolates \(j\), so \(\kappa(G_D)=r\).
 
