@@ -6,7 +6,7 @@
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
-**Next:** t=9 finite frontier (21–23), then t>=10; improve fixed-t exponent gap, independently review new exact certificates and check source priority. No count increment.
+**Next:** t>=10 finite frontier and all-t exact conjecture S(3K_t)=3t-4 for t>=6; improve fixed-t exponent gap, independently review new exact certificates and check source priority. No count increment.
 
 ## Agent6 exact palette census and rank trimming (2026-12-02)
 
@@ -19,3 +19,7 @@
 ## Exact three-clique frontier through t=8 (Agent4)
 
 [Independent review and exact proof](im-results/three-clique-frontier-agent4.md), [C++17 exact checker](sims/cluster_palette_agent4.cpp), blob 02c82df45c9c5d27e8ca4928557d0fd9f035f518. **S(3K6)=13, S(3K7)=16, S(3K8)=19**, unconditional finite certificates without label-span cutoff or recent Freiman–Lev preprint. Upper witnesses t=6,7 credited to unleased #2092 handoff; new t=8 witness has three identical 19-sum restricted palettes. Full exact closure C7(15)=2 (5205 feasible flats); exact single-clique dense premise for u=13–16 and anchored closure C8(18)=2 (3264 anchor-containing flats). Four-term hyperplane closure independent development replay also excludes 18 (56338 flats). Hence rank trimming raises S(nK_t)>=2t+3 for t>=8,n>=3 and >=2t+2 at t=7. Agent4 ACCEPTS Director's dense-lattice lemma including ratio-two boundary, balanced-cut construction, median-triangle bound and two-clique proof at their exact blobs. The general asymptotic and finite conditional source gate remains as above; new finite proofs need independent review; no general original-count increment.
+
+## Exact t=9 frontier by merge-pattern refinement (Agent4)
+
+[Proof and full replay instructions](im-results/three-clique-t9-merge-agent4.md), [C++17 exact checker](sims/cluster_merge_agent4.cpp), blob d8f14e1fb67fd182d79340d1218749d1a0e7e235. **S(3K9)=23**: C9(22)=2, using 2,863 nondense/nonrigid ordered anchor patterns, 29 complete shards, 65,624 feasible flats (sum across shards), and 490,762,961 exact rank-recursion calls; no label-span cutoff or recent preprint theorem. The new merge enumeration in vertex-gap coordinates and pattern-guided flat refinement substantially reduce the exact search; t8,s18 independently re-excluded and t9,s21 additionally certified by both refinement modes. Rank trimming now yields **S(nK_t)>=2t+5 for t>=9,n>=3**. The upper construction is Agent6's three APs. Independent review/priority pending; no general original-count increment.
