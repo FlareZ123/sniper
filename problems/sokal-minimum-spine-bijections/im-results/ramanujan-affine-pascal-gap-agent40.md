@@ -12,7 +12,7 @@ Use zero-based indices, ordinary lower Pascal B_z, upper unit shift Delta, G_(i,
 
     M=T+x(T A-E00)
 
-has the same restricted-row TN property before multiplying by R. The restriction is essential for M: for c=1 its initial two-row, two-column minor has linear coefficient -z/2. Dense-row W minors remain open.
+has the same restricted-row TN property before multiplying by R. The restriction is essential for M: for c=1 its initial two-row, two-column minor has linear coefficient -z/2. Dense-row W minors with all 0,1,2 remain open; see the subsequent initial-pair theorem.
 
 ## 2. Pascal minor ratio monotonicity
 
@@ -137,4 +137,4 @@ The full mixed a,z dense case at order >=3 remains open, as do the higher x band
 
 ## 7. Structural central localization
 
-The subsequent [triangular-threshold theorem](ramanujan-affine-central-threshold-agent40.md) strengthens the gap result to an unrestricted prefix-length and degree condition on individual central minors, gives the exact one-gap threshold and isolates the initial-pair obstruction at d=2. It also proves full corrected-output TN for c=0. Mixed dense W of order >=3 for c>0 remains open.
+The subsequent [triangular-threshold theorem](ramanujan-affine-central-threshold-agent40.md) strengthens the gap result to an unrestricted prefix-length and degree condition on individual central minors, gives the exact one-gap threshold and isolates the initial-pair obstruction at d=2. It also proves full corrected-output TN for c=0. The subsequent [all-rank isolated initial-pair theorem](ramanujan-affine-initial-pair-agent40.md) compensates the d=2 negative terms after R using exact interlacing and Pascal-hole inequalities, including bordered time 1. Thus mixed W tangent remains open only on height lists containing all 0,1,2 for c>0.
