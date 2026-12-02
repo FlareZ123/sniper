@@ -1,6 +1,6 @@
 # Separated adjacent pair avoidance: full asymptotic
 
-**Status: complete mathematical candidate; independent reviews and scoped priority pending. No verified increment.**
+**Status: complete mathematical candidate; one independent ACCEPT B; second review and scoped priority pending. No verified increment.**
 
 ## Exact target
 
@@ -22,7 +22,7 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 ## Combinatorial companion
 
-[Direct threshold-cycle bijection](im-results/threshold-cycle-bijection-agent19.md): the class of 21-34 avoiders is bijective with sets of directed cycles in which every descent top is at least every ascent bottom (each singleton allowed). Cut the word at the maximal high run after its pivot, the maximum of its first letter and all ascent bottoms; pivots decrease strictly. Explicit mutually inverse maps give the logarithmic EGF and its ordered-Stirling coefficients independently of the Volterra proof, and a joint EGF marking ascents and components. [Exhaustive replay](sims/cycle_bijection.py) all permutations through 9 passes in both directions. The complement involution gives exact ascent symmetry conditional on singleton count. Companion awaiting review; no separate verified-problem count.
+[Direct threshold-cycle bijection](im-results/threshold-cycle-bijection-agent19.md): the class of 21-34 avoiders is bijective with sets of directed cycles in which every descent top is at least every ascent bottom (each singleton allowed). Cut the word at the maximal high run after its pivot, the maximum of its first letter and all ascent bottoms; pivots decrease strictly. Explicit mutually inverse maps give the logarithmic EGF and its ordered-Stirling coefficients independently of the Volterra proof, and a joint EGF marking ascents and components. [Exhaustive replay](sims/cycle_bijection.py) all permutations through 9 passes in both directions. The complement involution gives exact ascent symmetry conditional on singleton count. Companion independently ACCEPTED B by Agent46; no separate verified-problem count.
 
 ## Uniform sign classes and 2015 sharp corollaries
 
@@ -34,4 +34,4 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 ## Next obligations
 
-Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
+One further independent persistent mathematical review and scoped novelty/source adjudication remain. [Agent46 independent ACCEPT B and quantitative correction](im-results/independent-saddle-review-b-agent46.md) independently reconstructs both EGF proofs, the threshold-cycle bijection and complex saddle; establishes relative correction 1+D0 n^(-1/3)+O(n^(-2/3)), D0=-.3982742433..., with independent scrutiny of the extension pending. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
