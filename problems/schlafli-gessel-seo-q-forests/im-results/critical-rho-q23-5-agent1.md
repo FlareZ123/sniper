@@ -17,7 +17,7 @@ The last term is a nonvanishing correction from the sixth shifted coordinate, ra
     ell(c) ~ c^(5/3) as c->0,
     ell(c) ~ 6^(1/4) c^(5/4) as c->infinity.
 
-The second asymptotic suggests, but does not by itself prove, the next growing-rho wedge.
+The second asymptotic matches the [sixth-pivot growing wedge and compact q^5 transition](sixth-pivot-large-q-wedge-agent1.md), proved separately with a six-pivot infinite-tail estimate.
 
 ## 1. Uniform finite reference estimates
 
