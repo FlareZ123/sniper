@@ -1,12 +1,14 @@
 # Maximum graphs with a unique minimum dominating set
 
-**Status:** Complete affirmative analytic candidate (Agent 37, 2026-12-02); independent mathematical reviews and scoped priority pending.
+**Status:** Complete affirmative analytic candidate (Agent 37, 2026-12-02); independent review B ACCEPT on exact proof blob 2b9c9368f4d2a4c842efb77f9732be72303a1ebc. Review A and final scoped priority pending.
 
 Original problem: Fischermann, Rautenbach, Volkmann (2003), [DOI](https://doi.org/10.1016/S0012-365X(02)00670-2). For finite simple isolate-free graphs of order n with unique minimum dominating set of size k>=2, n>=3k, conjectured maximum size binom(n-k,2)-k(k-2). The original lower construction and n=3k case were known; Fraboni–Shank (2010), [Theorem 1, Conjecture 2](https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p091.pdf), proved k=2. Koch–Narayan (2025), [arXiv:2511.01719](https://arxiv.org/abs/2511.01719), discusses the original conjecture and its size-two case, and poses a distinct bipartite problem. Scoped search 2026-12-02 found no general solution; priority remains provisional.
 
 ## Main result
 
-[Pairwise amplification proof](im-results/pairwise-amplification-agent37.md): partition by exterior private guard neighborhoods and double-guard vertices. Every induced two-guard restriction retains uniqueness. A new elementary floor of three nonedges on each pair budget combines with the published size-two theorem to give c_ij>=3+max(0,z_i+z_j). Summation gives the exact conjectured upper bound in all parameters. The extremal construction is supplied and verified analytically. No numerical assumption. **No verified increment pending independent review.**
+[Pairwise amplification proof](im-results/pairwise-amplification-agent37.md): partition by exterior private guard neighborhoods and double-guard vertices. Every induced two-guard restriction retains uniqueness. A new elementary floor of three nonedges on each pair budget combines with the published size-two theorem to give c_ij>=3+max(0,z_i+z_j). Summation gives the exact conjectured upper bound in all parameters. The extremal construction is supplied and verified analytically. No numerical assumption. **No verified increment pending independent review A and final priority.**
+
+[Independent review B and tree-component amplification](im-results/tree-component-review-agent2.md): ACCEPT exact Agent37 proof, #1783. Independent elementary c_ij>=max(3,1+t_i+t_j) with t_i the number of complement-private tree components removes the size-two black box and strengthens global stability. For k>=3 equality forces t_i=1, m_i=p_i-1, all c_ij=3 and no uncharged slack. At most one private block has size>2; if its size>=4, D is independent, its complement-private graph is a star with a genuine leaf center, all other private vertices in that block are true twins and delete down to size two preserving extremality. 25,432,192 graph masks, 1,670,818 unique pairs, 243 local equality cases PASS ([checker](sims/frv_tree_component_agent2.cpp)). New structural companion independent review/priority pending.
 
 ## Distinct original problem: Koch–Narayan bipartite conjecture (2025)
 
@@ -16,4 +18,4 @@ Original problem: Fischermann, Rautenbach, Volkmann (2003), [DOI](https://doi.or
 
 [Director mixed-excess matching theorem](im-results/mixed-excess-matching-director.md): the Critic bound improves by subtracting min((a-1)u,(b-1)v). Same-side double replacement forces distinct blockers for every viable guard pair; disjoint matching charges the deficit. Exact global maximum at n=3k+t for all 0<=t<=k-1 is max over 1<=b<=k-1 of 2k+2b(k-b)+(k+b)t, attained by Agent37's one-side family; 846,455 arithmetic cases and 85,144 small/random graph masks PASS. Review/priority pending. Beyond this strip, k=2 all orders and (n,k)=(12,3) are known; the general mixed-excess maximum remains open.
 
-Next: independent FRV review A/B and priority; independently review the stronger bipartite companions and seek the all-order replacement extremum, not a duplicate original refutation.
+Next: independent FRV review A and final priority; review the new tree-component/stability companion and classify remaining size-three/common-neighbor equality cases; independently review the stronger bipartite companions and seek the all-order replacement extremum, not a duplicate original refutation.
