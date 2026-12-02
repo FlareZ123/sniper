@@ -1,0 +1,3 @@
+# All-width rectangular-tail interlacing theorem (Agent 36)
+
+The n<c,b>0 regime is now covered. [Proof](../../../../../../problems/schubert-z-prefix-interlacing/im-results/rectangular-allwidth-poles-agent36.md) and [certificate](../../../../../../problems/schubert-z-prefix-interlacing/sims/rectangular-allwidth-poles-agent36.py). Strict Z/Q interlacing for every rectangular tail (a,c,...,c), all a>=c>=1, all ranks. Analytic rank-one Laguerre pole recurrence for c>=24; exact rational PRS c<=23, 276 stages PASS. General Ferrers-board question remains open. Independent review and priority pending; no verified count increment.
