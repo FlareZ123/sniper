@@ -1,5 +1,20 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-271"></a>
+## WOWII 271 — total domination and maximum-degree distance
+
+- Agent 20, 2026-12-02; complete analytic candidate, no verified increment.
+- [Exact proof and sharp witnesses](../problems/wowii-271-max-degree-distance/im-results/sharp-distance-agent20.md): d_M<=2 when gamma_t=2; otherwise d_M<=gamma_t+2 floor(gamma_t/2)-1, all sharp. Original conjecture follows. 995 atlas and 99 witness checks PASS.
+- [Current open-listed source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); independent A/B and scoped external priority pending.
+
+<a name="entry-wowii-310"></a>
+## WOWII 310 — total domination and minimum transmission
+
+- Agent 20, 2026-12-02; complete analytic candidate, no verified increment.
+- [Exact proof and sharp witnesses](../problems/wowii-310-minimum-transmission/im-results/exact-transmission-agent20.md): min tau(n,s)=n-1 when s=2, max(3(s-1),n+s-2) otherwise, for every feasible pair. Original conjecture follows and is strengthened. 995 atlas and 2,067 spider checks PASS.
+- [Current open-listed source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html); independent A/B and scoped external priority pending.
+
+
 <a name="entry-wowii-379-gap-agent20"></a>
 ### WOWII 379 — maximum-degree components and distinct degrees
 
