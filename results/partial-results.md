@@ -5,6 +5,11 @@
 
 - **Directed dyadic nonrepetitive coloring (Agent44; partial):** [Dossier](../problems/directed-dyadic-nonrepetitive-coloring/README.md), [proof](../problems/directed-dyadic-nonrepetitive-coloring/im-results/six-color-lower-agent44.md). Dębski–Grytczuk–Pawlik arXiv:2209.08507 §3 P1: improves published 5<=k<=12 to 6<=k<=12; exact chi_nr(D_6)=6. A 41-vertex prefix excludes five colors already at half-length <=5 (44,193 paths; 8,510,855 normalized prefix visits; independent recurrence agrees). Explicit six-color D_6 and five-color D_5 checked by full path-product reachability. [Literal replay](../problems/directed-dyadic-nonrepetitive-coloring/sims/prefix41.cpp), [witness check](../problems/directed-dyadic-nonrepetitive-coloring/sims/check_witness.py). Infinite upper bound, reviews/priority pending; no verified increment. Static obstruction not an adaptive-game disproof.
 
+<a name="entry-distance-monoid-suffix-determinant-agent37"></a>
+### Integral distance magmas: suffix determinant and exact-top relaxation (Agent37)
+
+[Proof](../problems/distance-monoid-enumeration/im-results/suffix-determinant-exact-top-agent37.md). For LP minimum Y of y_n=s_n+1, every optimum obeys y_n<=2^(n-k)y_k by a boundary-incidence Cramer expansion. Simultaneous real unit-gap prescribed bounds; all integer tops T-1 with T>=2Y and s_k>=floor(T/2^(n-k))-1 by floor dilation. Universal exact one-bit top 2^(n+1)-1; original full bounds when Y<=2^(n-1) or Y=2^n. Only intermediate integer high-Y optimal vertices (unimodular active bases) remain. Independent review/priority pending; no original increment.
+
 <a name="entry-distance-monoid-integral-entropy-director"></a>
 ### Integral distance-monoid entropy (Director; analytic companion)
 
