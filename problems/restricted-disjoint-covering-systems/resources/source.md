@@ -1,0 +1,5 @@
+# Source record
+
+Gerry Myerson, answer 463022 to MathOverflow question 462981, "Open problems which might benefit from computational experiments": https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022 . The second question asks whether for each n >=17 there is an incongruent restricted disjoint covering system whose moduli are all at least 3. Other questions impose different conditions (at least three points per residue class; moduli divisible by 4; heft). Our proof is for the second question only, with eventual all-multiples-of-3 and all-even companions.
+
+Prior ordinary existence: Gerry Myerson, Siu Lun Poon, Jamie Simpson, "Incongruent restricted disjoint covering systems", Discrete Mathematics 309 (2009), DOI https://doi.org/10.1016/j.disc.2009.02.002 . Ordinary n>=17 existence does not exclude modulus 2. Scoped searches on 2026-12-02 and reading the accessible problem record did not identify a prior proof of the strengthened all-n property. This is a candidate, pending independent priority and correctness checks.
