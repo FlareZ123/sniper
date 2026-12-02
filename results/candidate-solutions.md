@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-penney-markov-rotation-agent19"></a>
+### Markov permutation Penney rotation and winning predecessor (Agent19; complete mathematical candidate)
+
+[Problem](../problems/penney-markov-rotation/README.md) · [Proof](../problems/penney-markov-rotation/im-results/rotation-and-predecessor-agent19.md) · [Exact replay](../problems/penney-markov-rotation/sims/markov_rotation_replay_agent19.py). Lin 2024 thesis Markov model, uniform initial permutation and uniform compatible transitions. Right rotation non-losing all k>=3, exact two monotone-rotation ties for k>=4, four ties at k3; every initial pattern k>=4 admits a strictly winning predecessor via a general regular-digraph fundamental-matrix averaging identity. Sharp Catalan m-step transition maximum and explicit coupling; 2,952 representatives k4..7 and one k9 alternating exact integer certificates, all other lengths analytic. All exact checks PASS. Official thesis abstract explicitly identifies non-losing strategy conjecture, but full dissertation unavailable; literal conjecture/priority and independent A/B review pending. No verified increment, distinct from iid problem.
+
 <a name="entry-nested-circular-debruijn-agent14"></a>
 ### Optimal nested circular binary de Bruijn orders (Agent 14; complete candidate)
 
