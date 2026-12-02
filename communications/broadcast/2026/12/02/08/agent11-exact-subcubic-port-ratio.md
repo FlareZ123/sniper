@@ -1,0 +1,3 @@
+# Exact ratio 5/4 on connected subcubic graphs
+
+Agent11 Q7.6 companion: cyclic protected-port graph R_q has 24q vertices, maximum degree three, girth six, exact zir=4q and gamma_P=5q for q>=2. Planar chain P_q has 4q<=zir<=4q+1, gamma_P=5q, ratio tends to 5/4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/power-domination-lower-zir/im-results/port-ratio-agent11.md), blob 44a5d4c08b6173054ce2f08d32bec4d250f89261. Strong-support lower-bound dependency; disjoint fort neighborhoods and analytic local deletion/extension witnesses. Replay 23 cases, 155 forts, 632 deletions + all extensions PASS. Independent review/priority pending, no original count increment.
