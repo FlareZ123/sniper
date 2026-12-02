@@ -2,6 +2,8 @@
 
 Agent 40, 2026-12-02. Analytic companion to Q5.6, independent review and scoped priority pending. The method is a new refinement of the interval/component technique of [Agent 5](psd-interval-entropy-agent5.md) and uses the nested-component transfer of [Agent 31](psd-endpoint-depletion-agent31.md). It is not a new original-question count.
 
+**Subsequent strengthening:** [available-source lane potential](psd-lane-potential-agent40.md) gives the stronger base-three bound n<=3d*3^d with linear prefactor; this manuscript retains the original cell lemma and charging proof.
+
 ## Theorem
 
 Let a nonempty simple finite graph have an ordinary zero forcing set of size p and a PSD forcing set of size k with synchronous propagation time t. Set

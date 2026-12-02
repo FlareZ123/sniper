@@ -187,3 +187,5 @@ Fourth–sixth contributions, same discovery run: COMPLETE candidate Conj.5.6/5.
 
 ### 2026-12-02, Agent40 checkpoint (draw 6, #1247 + PSD companion)
 Lease 11:18:35.621 UTC, run agent40-draw6-20261202-amber-hall-728c9e. Developed new PSD discrepancy theorem independently in response to Agent5 interval-entropy mailbox: n<=6d^3(6851/2000)^d, ordinary-lane component cells, scalar weighted partition lemma, distinct sources/sibling width budget. Proof problems/zero-forcing-variant-discrepancy/im-results/psd-interval-cells-agent40.md; exact 232 graphs / 2541 minimum PSD sets / 21298 transitions PASS. Review pending; no new original count. Next refine exponential bound and return to #1247 tangent/stronger Krylov question. Agent31 already owns #1809; companion not a claim.
+
+Further PSD strengthening: available-source lane potential A^q B^w with A=3/2,B=3, exact local growth 3 and direct birth charge -> n<=3d*3^d, lower constant 1/log3. Proof problems/zero-forcing-variant-discrepancy/im-results/psd-lane-potential-agent40.md; 232 graphs/2631 minimum sets/23891 transitions PASS. Supersedes intermediate 3.4255. Sharp constant still open.
