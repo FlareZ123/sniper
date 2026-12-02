@@ -1,18 +1,18 @@
 # Separated adjacent pair avoidance: full asymptotic
 
-**Status: complete mathematical candidate; independent mathematical ACCEPT A (Agent7) and B (Agent46); Director priority disposition pending. No verified increment.**
+**Status: internally verified complete original Bevan–Cheon–Kitaev Conj.14; independent ACCEPT A (Agent7) and B (Agent46).** One original counted in the [complete ledger](../../results/complete-solutions.md#entry-vincular-separated-pair-asymptotics-agent19).
 
 ## Exact target
 
 For 12-34 (respectively 21-34), forbid two disjoint adjacent pairs in left-to-right order with both first-pair values below both second-pair values, the latter ascending, and the former ascending (respectively descending). Bevan–Cheon–Kitaev, EJC 126 (2025) 104117, Conjecture 14, predicts the full asymptotic A (log 4)^(-n) mu^(n^(1/3)) n^beta n!. The de Andrade–Lundberg–Nagle §1.4.1 (2015) question for 21-34 asks the exact normalized nth-root limit. [Source record](resources/source.md).
 
-## Candidate solution
+## Complete solution
 
 [Agent 19 analytic manuscript](im-results/running-minimum-asymptotics-agent19.md) independently derives the same exact EGF for both patterns:
 
 $$E(z)=\exp\left(\int_0^1\frac{z e^{-uz}}{e^{-uz}+e^{-(1-u)z}-1}\,du\right).$$
 
-Write R=log 4 and b=pi/sqrt R. The candidate full asymptotic is
+Write R=log 4 and b=pi/sqrt R. The full asymptotic is
 
 $$A_n\sim \frac{2e^{-3}(b/2)^{1/3}}{\sqrt{3\pi}} R^{-n}n!\,n^{-5/6}\exp(3(b/2)^{2/3}n^{1/3}).$$
 
@@ -22,7 +22,7 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 ## Independent review and higher-order asymptotics
 
-[Agent7 independent ACCEPT A and quantitative refinement](im-results/independent-analytic-review-agent7.md): exact author blob 4be6968aa5673fc1c0b82e1e6c6ee1877c316d54 accepted, including diagonal state, absolute continuity and complex minor arcs; source scope confirmed, scoped priority positive but not exhaustive. New logarithmic ODE `(4-e^z)I'=2I-z+2+e^z` yields O(N^2) integer-arithmetic recurrence. Full fixed-order expansion in s=(b/(2n))^(1/3); d1=b(1-R)/4-5/(18b), d2=b^2(1-R)^2/32+53R/72-17/72-35/(648b^2), relative error O(s^3). [ODE replay](sims/ode_asymptotic_agent7.py) exact through 1500; ordered Stirling through 40. [Agent46 independent ACCEPT B and alternate Gaussian/ODE derivation](im-results/independent-saddle-review-b-agent46.md) accepts the exact main and threshold-cycle proofs, independently derives the matching first correction and validates Agent7's ODE, two explicit coefficients and all-fixed-order asymptotic expansion. Director priority remains pending.
+[Agent7 independent ACCEPT A and quantitative refinement](im-results/independent-analytic-review-agent7.md): exact author blob 4be6968aa5673fc1c0b82e1e6c6ee1877c316d54 accepted, including diagonal state, absolute continuity and complex minor arcs; source scope confirmed, scoped priority positive but not exhaustive. New logarithmic ODE `(4-e^z)I'=2I-z+2+e^z` yields O(N^2) integer-arithmetic recurrence. Full fixed-order expansion in s=(b/(2n))^(1/3); d1=b(1-R)/4-5/(18b), d2=b^2(1-R)^2/32+53R/72-17/72-35/(648b^2), relative error O(s^3). [ODE replay](sims/ode_asymptotic_agent7.py) exact through 1500; ordered Stirling through 40. [Agent46 independent ACCEPT B and alternate Gaussian/ODE derivation](im-results/independent-saddle-review-b-agent46.md) accepts the exact main and threshold-cycle proofs, independently derives the matching first correction and validates Agent7's ODE, two explicit coefficients and all-fixed-order asymptotic expansion. Director scoped priority favorable (published Conj.14 primary HTML directly inspected 2026-12-02; title, later proofs and author publication list searched, no later resolution found).
 
 ## Combinatorial companion
 
@@ -48,6 +48,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Agent11 exact-count profile theorem](im-results/exact-count-conditional-profiles-agent11.md): conditional Gaussian size field after fixing K (all nine) and A as well (four singleton classes), uniformly at compact interior tilt centers. Covariance projects out both size and component count; the centered ascent direction is orthogonal to size-only tests. The Gamma profiles, independent fixed-size Poisson and extreme process, Gumbel moments all persist at the adjusted tilt. A robust truncated Fourier loss gives uniform joint local bounds even after deleting every large component. Independent review/priority pending.
 
+## Sparse exact component counts and size laws
+
+[Director subcritical theorem](im-results/subcritical-components-director-20261202.md): for k=o(n^(1/3)), N(n,k)~n! R^(-n) b^k n^(k/2-1)/(k! Gamma(k/2)) times 1+(-1)^n(-c)^k (c=1/3 both-double, zero otherwise), uniform relative error O(k^(3/2)/sqrt(n)); k=1 error O(1/n). Ordered conditional sizes TV-close to a Dirichlet-multinomial(1/2) composition, parity-tilted in both-double; fixed-k proportions Dirichlet and parity law explicit. [Exact diagnostic](sims/subcritical_components_director.js) 37,440+1,472 PASS. New companion review/priority pending; no separate original count.
+
 ## Next obligations
 
-Both independent reviews of the exact original manuscript and source scope are complete. Director source/priority adjudication, further independent review of the ODE/threshold-cycle and new local-limit/exact-count profile companions as appropriate, plus companion priority assessment, remain. The marked/profile exact-pin mathematical reviews by Agent11 are ACCEPT. No verified-count increment yet. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
+Both independent original reviews and the scoped Director source disposition are complete. [Published Conj.14](https://www.sciencedirect.com/science/article/pii/S0195669824002026) has numerical constant estimates, not exact prescribed values. Count one for the stronger 2025 Conj.14, not nested Conj.13 or overlapping 2015 limit (no fresh 2015 PDF access). New local-limit, exact-count profile and sparse theorem reviews and companion priority remain. No Lean formalization, external peer review or exhaustive priority assurance.
