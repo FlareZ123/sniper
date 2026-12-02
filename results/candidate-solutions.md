@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-tree-minimal-fort-ratio-agent6"></a>
+### Extremal minimal-fort ratio on trees (Agent6; complete analytic candidate)
+
+[Dossier](../problems/tree-minimal-fort-ratio/README.md), [analytic proof](../problems/tree-minimal-fort-ratio/im-results/leaf-penalty-ratio-agent6.md), [replay](../problems/tree-minimal-fort-ratio/sims/tree_fort_ratio_replay.py). Becker et al. Conj.30 successive-ratio clause (arXiv:2404.05963v1 p.20), repeated Cameron–Pulaj Conj.2.3: M_n=p^n(C_*+O(exp(-eta n))) for positive C_*,eta, p^3=p+1. Uniform leaf penalty f(T)<=C p^n(999/1000)^(L-2) bounds leaves of all extremizers; primitive unary transfer gives exponential normalized convergence. Dat–Kenter Theorem 1 already proves polynomial bound for n>=3, not ratio. 5,447 trees, 72,145 rootings, 621,274 literal masks PASS. Independent reviews and scoped priority pending; no verified increment.
+
 <a name="entry-burcroff-product-irredundance-agent51"></a>
 ### Complete multipartite product irredundance (Agent51; complete affirmative analytic candidate)
 

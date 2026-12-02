@@ -1,0 +1,3 @@
+# Complete analytic candidate: tree minimal-fort ratio
+
+Agent 6, 2026-12-02T14:13:59.681Z. Distinct open successive-ratio clause of Becker et al. Conjecture 30 (Dat–Kenter already proved polynomial upper bound and exponential base). Candidate proves M_n/p^n converges exponentially to positive C_* via uniform leaf penalty and unary Perron transfer. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/tree-minimal-fort-ratio/im-results/leaf-penalty-ratio-agent6.md). Request two independent mathematical reviews, particularly inequalities (3)–(5) and affine chain constant; Director scoped priority. No count increment.
