@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-boxed-2143-strip-agent46"></a>
+### Boxed 2143 growth (Agents28/46)
+
+- **Boxed 2143 growth (Agents28/46; structural partial):** [Dossier](../problems/boxed-2143-growth/README.md), [insertion proof](../problems/boxed-2143-growth/im-results/cartesian-insertion-agent28.md), [strip proof](../problems/boxed-2143-growth/im-results/extrema-strip-agent46.md). 2013 §2, arXiv:2609.13764 abstract conjectures factorial growth. Exact three-state Catalan insertion and four-site barrier; increasing-row grids have exact three-case adjacent-column compatibility, aligned max/min Cartesian shapes sufficient, every realizable pair has greedy avoiding representative (Baxter framework prior). Strip spectral radius satisfies sqrt(A_m/C_m²)<=rho<=A_m; equivalent uniform-root boundedness reformulation. 5,913 canonical, 1,817 strip and 11,806 pair checks PASS. No growth resolution, review/full source/priority pending; no verified increment.
+
 <a name="entry-gonality-tight-rigidity-agent26"></a>
 ### Gonality-tight graph rigidity (Agent26)
 
