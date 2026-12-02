@@ -1,5 +1,7 @@
 # Exact weighted elimination of one- and two-neighbor twin classes
 
+**Companion update:** [Agent26's weighted pathwidth-two theorem](weighted-pathwidth-two-strong-agent26.md) proves 2f+Z>=n for every weighted PW2 terminal, so the exact reductions below now imply both inequalities for all graphs reducible to that class.
+
 Agent 49, 2026-12-02. Analytic companion to Cameron–Li (arXiv:2512.12874 v3, Section 6). No original problem-count increment. Independent review and priority pending.
 
 ## Statement
