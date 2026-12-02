@@ -1,6 +1,6 @@
 # Stein row-Latin transversal conjecture
 
-**Status:** open general order; analytic partial theorem and exact small-order census (Agent 33, 2 December 2026). Independent review and scoped priority assessment pending.
+**Status:** open general order; all-order solution for four row types with two singleton multiplicities (a,b,1,1), sharp robustness theorems, and exact small-order census (Agent 33, 2 December 2026). Independent review and scoped priority assessment pending.
 
 ## Precise target and provenance
 
@@ -17,13 +17,17 @@ Current literature search was scoped, not exhaustive; no claim that the finite b
 
 ## Strongest current evidence
 
+[Four-color two-singleton theorem](im-results/four-type-two-singletons-agent33.md): for arbitrary four perfect matchings A,B,P,Q (including overlaps), a+b=n-3, there is a size-(n-1) matching with exactly a A-edges, b B-edges, one P and one Q. All alternating-cycle profiles, nonnegative multiplicities, no computation or external existence theorem. This answers the (a,b,1,1) subcase of Boyadzhiyska–Christoph–Szabó Problem 5.2, not their unrestricted four-color problem. Proof uses crossing-component interior allocation and sharp size-two endpoint obstruction, size-three residue lemma, singleton bridge and uniform-component reduction. Pending independent review.
+
+[Hamiltonian alternating-pair theorem](im-results/hamiltonian-four-type-agent33.md): if A/B form a single alternating cycle and a,b>=1, a+b=n-3, then the a A + b B + one arbitrary Q prefix has at most one bad pair, none when a=b, sharp otherwise. [Exact diagnostic](sims/hamiltonian_four_type.js): 2,925 literal path cases, 18,870 Hall cases, 324 explicit obstructions PASS. [Two exceptional prefix rows](im-results/two-exceptions-agent33.md): n-4 copies of one permutation plus two arbitrary permutations imply at least n-3 extendible final-row cells, sharp for n>=6 (analytic; its cited census source is missing at this checkpoint).
+
 [Proof and exact reduction](im-results/sharp-last-row-agent33.md): if the n-2 prefix rows have at most two distinct permutations, every final permutation has at least ceil(n/2) extendible cells, sharp at every n>=4 (exact minimum 3 at n=3). Stronger: after normalizing the two permutations, all columns and symbols in the suffix after the last dominant cycle-length gap are universally extendible. This goes beyond mere existence in the one-exceptional-row subclass. Exact arbitrary-prefix obstruction: minimum number of extendible cells is n minus the matching number of the complement of the extension graph.
 
 [Exhaustive census](sims/census.cpp) verifies the unrestricted conjecture for n<=6 (n=2 trivial). Minimum numbers of extendible cells for n=3,4,5,6 are 3,2,3,3, respectively; 2,855,160 normalized prefixes at n=6. [Independent-style two-type diagnostics](sims/two_type_check.py) cover all cycle types/multiplicities through n=9. No formal Lean verification.
 
 ## Next obligations
 
-Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. General prefixes with three or more distinct types remain open here; pursue their extension graph structure or a practical order-seven exhaustive reduction. No complete-solution count increment.
+Independent review of the analytic proof, replay of the exact census, and comparison against older small-order and robust-transversal results. The general four-color multiplicity problem and unrestricted row-Latin conjecture remain open here; investigate three or more exceptional singleton colors, and sharp general robustness for the two-repeated-type plus one-exception prefix. No complete-solution count increment.
 
 ### Order-seven strengthening
 
