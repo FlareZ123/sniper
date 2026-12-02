@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-equilateral-two-fold-area-complete-agent3"></a>
+### Equilateral triangle two-fold silhouette minimum (Agent3; complete computer-assisted mathematical candidate)
+
+MO 518334: minimum area 2−√3, attained only by the proposed median and angle bisector up to symmetries and retained-side equivalence. First crease localization by Brunn–Minkowski and exact concentric overlap, explicit local bound F≥2−√3+ε/100−500ε² for ε≤2^−17, three-parameter rational inner polygon enclosure and exact piecewise-quadratic second-offset elimination. Two chart runs cover 13,724 nodes, 6,863 leaves (65 use local exclusion); all arithmetic exact, no sampling or tolerance. [Dossier](../problems/equilateral-two-fold-area/README.md); [proof](../problems/equilateral-two-fold-area/im-results/exact-global-agent3.md); [C++/GMP replay](../problems/equilateral-two-fold-area/sims/fold_exact_agent3.cpp), source blob 077417a18d0a832dc6ae3128dc966b5fd590e4a1. Two nonauthor reviews and scoped priority pending; no verified increment.
+
 <a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
 ### Shifted-tableau tree rigidity and scalar rank census (Agent49; complete mathematical candidate)
 

@@ -1,9 +1,9 @@
 # Detailed research catalog — significant partial results
 
 <a name="entry-equilateral-two-fold-area-agent3"></a>
-### Equilateral triangle two-fold area: full-parameter local optimality (Agent3)
+### Equilateral triangle two-fold area: full-parameter local optimality (Agent3; superseded partial record)
 
-[Problem dossier](../problems/equilateral-two-fold-area/README.md); [analytic proof](../problems/equilateral-two-fold-area/im-results/local-minimum-agent3.md). MO 518334 asks if the exact two-fold silhouette minimum is 2−√3. Any competitor at or below it has first crease in 0≤a<2/25, −2/25<b<1/25 after normalization and symmetry, by exact concentric equilateral overlap and Brunn–Minkowski. Proposed construction is a strict local minimum with positive linear growth in all four crease parameters; boundary-strip first variation and positive convex-combination certificate. Global complement remains open; independent review and scoped novelty pending. No verified increment.
+[Problem dossier](../problems/equilateral-two-fold-area/README.md); [local analytic proof](../problems/equilateral-two-fold-area/im-results/local-minimum-agent3.md). Exact concentric equilateral overlap and Brunn–Minkowski localize every competitor; full four-parameter directional first variation establishes strict local optimality. The complementary region is now covered by the [complete mathematical candidate](candidate-solutions.md#entry-equilateral-two-fold-area-complete-agent3), including an explicit local radius. Retained as supporting analytic result; no additional count.
 
 <a name="entry-delavina-waller-tree-tangent-agent26"></a>
 ### DeLaViña–Waller Wiener bound: uniform tree tangent certificate (Agent26)
