@@ -136,8 +136,8 @@ def main():
                 assert x==0,(U,V,'infeasible nonzero');zero+=1;continue
             target,cap=f
             # Digit recovery of the complete truncated window; no floating point.
-            upto=max(d for d,_ in target.values())+1
-            seen={}; nextc={}
+            upto=max(d for d,_ in target.values())+2
+            seen={}; nextc={}; next2={}
             for i,c in enumerate(digits(x,width,stride*(upto+1))):
                 d,b=divmod(i,stride)
                 if b not in target:
@@ -148,8 +148,10 @@ def main():
                     if d==d0:assert c==a,(U,V,b,d,c,a,'leading');seen[b]=1
                     if d==d0+1:
                         assert c>=0,(U,V,b,d,c,'first excess');nextc[b]=1
-            assert len(seen)==len(target)
+                    if d==d0+2:
+                        assert c>=0,(U,V,b,d,c,'second excess');next2[b]=1
+            assert len(seen)==len(target)==len(nextc)==len(next2)
             slices+=len(seen);high+=len(nextc)
-    print(f'PASS {cases} minors, {zero} infeasible, {slices} exact lowest-r slices, {high} all-B next coefficients; width={width}, stride={stride}, seed={args.seed}')
+    print(f'PASS {cases} minors, {zero} infeasible, {slices} exact lowest-r slices, {high} all-B first- and second-excess coefficients each; width={width}, stride={stride}, seed={args.seed}')
 
 if __name__=='__main__':main()
