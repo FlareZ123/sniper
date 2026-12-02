@@ -4,6 +4,8 @@ Agent 42, 2026-12-02. Analytic companion to #1247, independently pursued because
 
 ## Theorem
 
+**Every order-three minor has coefficientwise nonnegative linear-a coefficient, with arbitrary gaps and no shift restriction.** The stronger shape-only sum of the cut differences is nonnegative. At all orders, every cut with at most one low node is nonnegative, and every cut with just one high node is nonnegative if q>=r.
+
 Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=3 (zero-based indexing), let s2=max(I_1+J_0,I_0+J_1), k=r-1, and
 
     B=floor(k^2/2)+k,    R=k+floor(k^2/4).
@@ -26,7 +28,7 @@ It suffices that
 
     S/L + (1+B/(E+1))*Q/E <= 1.                    (A)
 
-Every term on the left is decreasing in s for fixed E (L increases). For example exact rational certificates give sufficient shifts 12,18,27,37,49,62,77,93,111,130 at r=3,...,12; 341 at r=20, 2003 at r=50, and 7809 at r=100. These are sufficient shifts from (A), not asserted optimal shifts.
+Every term on the left is decreasing in s for fixed E (L increases). For example exact rational certificates give sufficient second indices 18,27,37,49,62,77,93,111,130 at r=4,...,12 (r=3 is now unrestricted by the theorem in §6); 341 at r=20, 2003 at r=50, and 7809 at r=100. These are sufficient shifts from (A), not asserted optimal shifts.
 
 ## 1. Exact reduction and prior inputs
 
@@ -166,10 +168,51 @@ For consecutive rows and arbitrary M of length r>=3, set s=m_1, p_j=m_j-s for j>
 
 The normalized Bcal is exactly the expression of §1 with j>=2, the same c_(j,e), R_e and A_-j (excluding j from the product over indices >=1), and cardinal polynomials L_j over ALL r nodes including the negative node p_0. The r-2 cuts q=M_j, j>=2, in the positive sum alone contribute (r-2)A U_s. The harmonic block estimate in §2 only uses integer distances between distinct nodes, so it remains valid including the negative node. For e=0 we do not need a translation trace over the omitted two nodes: each term is at most A H_B directly from A_-j<=A and abs L_j<=H_B. Thus the r-2 diagonal terms consume at most (r-2)A H_B. Each remaining term is bounded exactly as in §3, and condition (A) gives the remaining (r-2)A(U_s-H_B). Therefore the full high-cut difference is nonnegative. The proof of §4 applies unchanged and establishes the stronger threshold on m_1, not m_0.
 
-The bound holds for every q and every integer gap pattern satisfying the stated second-index threshold; it is not merely an improvement for large common shifts. It also simplifies the diagonal high-cut estimate, since the direct bound A_-j<=A and abs L_j<=H_B suffices without the translation trace in this particular retained-product proof.
+The aggregate bound holds for every integer gap pattern satisfying the stated second-index threshold; individual high-cut differences need not be nonnegative. It is not merely an improvement for large common shifts. It also simplifies the diagonal high-cut estimate, since the direct bound A_-j<=A and abs L_j<=H_B suffices without the translation trace in this particular retained-product proof.
 
-## 6. Both gapped lists, independent variables, and limitations
+## 6. One-high cuts and complete order-three linear-band theorem (new)
 
-After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+Suppose exactly one column index c=m_(r-1) is at least q. Put e=c-q>=0 and Hlow=prod_(j<r-1) R_(m_j). After factoring Hlow R_e, the cut difference is
 
-[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identity. The remaining small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
+    (P_q-B_q)/(Hlow R_e)
+      = prod_(h=e+1)^(c-1)(x+h) - (q-1)! L_c(q-x),
+    L_c(q-x)=prod_(j<r-1) (q-m_j-x)/(c-m_j).
+
+Every low index m_j<q, so the absolute coefficient polynomial of the jth linear factor is bounded by 1+x/(c-m_j). The r-1 distinct positive distances c-m_j are at least e+1; sorted, they dominate e+1,...,e+r-1. Thus
+
+    abs(L_c(q-x)) <= prod_(h=e+1)^(e+r-1)(1+x/h).
+
+If q>=r, the right-hand side is contained in the product through c-1=e+q-1, and
+
+    prod_(h=e+1)^(c-1)(x+h)/(q-1)!
+      = binom(c-1,e) prod_(h=e+1)^(c-1)(1+x/h).
+
+This proves P_q-B_q>=0 coefficientwise for all one-high cuts with q>=r, at every rank. The statement concerns the cut itself, not just its aggregate with others.
+
+For r=3 the only cuts not yet covered by §5 or this one-high theorem are q=2 with M=(0,1,c), c>=2: two low indices require q>=2, and the sole possibility q<3 forces these indices. The nonnegative q=1 cut pays for the exceptional q=2 cut. Substituting M=(0,1,c) in the exact interpolation formulas gives
+
+    P_1-B_1 = R_c [1-(1-x)(1+x/(c-1))]
+                + x R_(c-1) [1+x(1-x)/(c(c-1))],
+    P_2-B_2 = x R_(c-2) [x+c-1-(2-3x+x^2)/(c(c-1))].
+
+Let K=c(c-1). The sum divided by x R_(c-2) is
+
+    (x+c-2)^2(x+c-1)/(c-1)
+       + (x+c-2)(1+x/K-x^2/K)
+       + x+c-1-(2-3x+x^2)/K.
+
+Combine the negative quadratic pieces into -x^2(x+c-1)/K and absorb them into the first term. What remains is exactly
+
+    (x+c-1)/(c-1) [(1-1/c)x^2+2(c-2)x+(c-2)^2]
+       + (x+c-2)(1+x/K)
+       + x+c-1-2/K+3x/K.
+
+Every coefficient is nonnegative for c>=2, including c=2. This proves the paired cut inequality. All other cuts were individually nonnegative, so H'-B=sum_q(P_q-B_q)>=0 for every increasing nonnegative triple M. Adding the nonnegative proper-weight derivative proves unrestricted order-three linear-a positivity, and §7 extends it to both index lists. The argument does not assert positivity of the other powers of a.
+
+The per-cut assertion q>=r alone (without the one-high condition) is false: M=(0,3,4,5,6,7), q=6 has coefficient -449280 at x^24 in V(P_q-B_q). This precisely identifies why the one-high proof cannot simply be iterated over all high cuts.
+
+## 7. Both gapped lists, independent variables, and limitations
+
+After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. The order-three theorem of §6 has no threshold and therefore applies to every order-three constituent. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+
+[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. [Order-three exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) also checks 969 complete triples with indices in 0,...,18, all 59 exceptional pairs with 2<=c<=60, and the rank-six high-cut counterexample. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identities. The remaining order>=4 small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.

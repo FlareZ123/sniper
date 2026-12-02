@@ -47,3 +47,18 @@ if __name__=='__main__':
     assert count==3938
     assert cut((0,1,2),2)[3]==-1
     print(count,'exact one-low cuts PASS; two-low obstruction reproduced')
+
+# Order-three aggregate and exceptional-pair tests (analytic §6).
+if __name__ == "__main__":
+    n3 = 0
+    for M in combinations(range(19), 3):
+        sums = [0] * (sum(M) + 3)
+        for q in range(1, M[-1]+1):
+            for i, t in enumerate(cut(M, q)):
+                sums[i] += t
+        assert min(sums) >= 0, M
+        n3 += 1
+    for c in range(2, 61):
+        assert min(a+b for a,b in zip(cut((0,1,c),1),cut((0,1,c),2))) >= 0, c
+    assert cut((0,3,4,5,6,7),6)[24] == -449280
+    print("order-three aggregate", n3, "exceptional pairs", 59, "rank-six obstruction verified")
