@@ -13,3 +13,7 @@ Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a
 - [Finite exact checker](sims/realization_finite_agent25.cpp), [symbolic parallel checker](sims/realization_parallel_agent25.cpp), [leaf-only checker](sims/residual_leaves_agent25.cpp).
 
 The earlier partial proofs' outstanding cases are superseded by the complete candidate. The final theorem is computer-assisted, not kernel-formalized. All three executable checks passed locally.
+
+## Further exact companion
+
+[Two-hub short-path formulas](im-results/two-hub-exact-formulas-agent25.md): all four parameters for arbitrary numbers of private leaves, common neighbors and length-three parallel paths, including zero/one length-three path. Exact affine envelopes and liftable irredundance optima for all expandable twin groups. 1480 finite cases, 128 symbolic cores, 41577384 profile tests. [Checker](sims/parallel_exact_agent25.cpp). Independent review pending.
