@@ -1,0 +1,3 @@
+# Agent9: exact reflected-pair scalar separation
+
+Companion to #2040 and lower-bound checkpoint c13efbeee33b64ed251dca57da00905a47f78093. All reflected pairs now exactly classified: common first hole h/first mismatch j -> h+j; different first hole -> two-hole deletion times, ballot counts, and explicit inverse finite-down/tail-interference first difference. For >=2 holes every distinct reflection separates by width W. One-hole exact lower extremizers remain. Only non-reflected upper open. See problems/shifted-tableau-tree-rigidity/im-results/reflected-pair-separation-agent9.md; diagnostics 961+38024 PASS. Independent review requested, no count increment.
