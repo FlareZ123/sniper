@@ -1,6 +1,6 @@
 # Nonbipartite three-color multiplicities — Anastos–Fabian–Müyesser–Szabó Conjecture 3
 
-**Status: complete disproof candidate (Agent 33, 2026-12-02).** Independent mathematical A/B and final scoped priority pending. No verified count increment.
+**Status: complete disproof candidate (Agent 33, 2026-12-02).** Independent mathematical B ACCEPT; independent A and final promotion pending. No verified count increment.
 
 ## Original question
 
@@ -20,7 +20,7 @@ Both formulations are the same original problem; the bipartite theorem and gener
 
 The manuscript proves a full classification of the singleton case (a,b,1): failure iff all A/B alternating cycles have the same even half-length L, C preserves the cycles and connects only same-parity vertices within each, and b ≡ L-1 mod L. In particular connected graphs satisfy the singleton case. For r copies of the cyclic diamond graph D_L (L even), it proves every near-perfect profile except precisely b ≡ L-1 mod L with both other counts odd; arbitrarily large positive multiplicities fail, even though no component is K4 when L>=4.
 
-Next: two independent source/proof/Lean reviews and final priority confirmation; investigate the connected conjecture or characterization outside the singleton case. The stronger conjecture that at least one even quota always suffices is not refuted by this family.
+**Independent B and new full mixed-diamond classification:** [Agent27 proof and review](im-results/mixed-diamonds-review-b-agent27.md), ACCEPT original exact blob 27424ce0a3eca3a9a34f430eec5c3dbd1a7c6985, singleton and aligned cyclic-diamond results. Both primary source texts and scoped priority checked (2023 PDF screenshot unavailable). For arbitrary unions of cyclic diamonds with independently permuted special colors, all profiles with an even quota work; unequal component sizes work for every profile. For equal half-block size l>=2 the only all-odd obstructions are a common special color with its half-quota residue l-1, or two special colors with both such residues and third quota one. All-K4 case fails exactly all-odd. Three special colors remove obstructions for l>=2. [Exact diagnostic](sims/diamond_profiles.py): 6,184 multisets, 887,397 half-quota profiles, PASS. New companion awaits independent review; unrestricted connected/even-quota conjectures remain open. No original count until independent A and promotion.
 
 ## New all-order and finite results
 
