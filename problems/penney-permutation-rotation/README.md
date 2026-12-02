@@ -44,3 +44,5 @@ Replays: [weighted certificates](sims/penney_time_agent13.py) for all 2,952 repr
 Next: independent review of the new all-horizon first-player minimax companion and remaining small-length review of the full conditional best-reply companion; broader Q7.2 priority resolution if the dated external proof becomes available. The primary-source rotation PDF text was retrieved through indexed mirrors; direct PDF screenshot cache miss. The Elizalde–Lin full HTML source is accessible.
 
 **Distinct Markov model:** [separate dossier](../penney-markov-rotation/README.md), all-length non-losing rotation and strictly winning predecessor theorem; literal Lin thesis conjecture/source and reviews pending. This uses a different probability model and does not change the iid results.
+
+**Distinct waiting-time converse:** [new dossier](../penney-waiting-time-wilf/README.md), nonoverlap converse through k=400 and all-length arithmetic reduction; unrestricted question remains open.
