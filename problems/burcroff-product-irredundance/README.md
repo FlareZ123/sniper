@@ -1,6 +1,6 @@
 # Upper irredundance of complete multipartite direct products
 
-**Status: complete affirmative analytic candidate for arbitrary (including unbalanced) factors; independent ACCEPT A; second review and Director priority disposition pending.** No verified original-solution increment.
+**Status: complete affirmative analytic candidate for arbitrary (including unbalanced) factors; independent ACCEPT A and B on exact principal blob; Director priority/count disposition pending.** No verified original-solution increment.
 
 Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Nested original statements require Director count adjudication.
 
@@ -9,6 +9,8 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 [Rank-compression manuscript](im-results/rank-compression-unbalanced-agent51.md) proves IR=alpha=Gamma for all factors with no computational or published stability dependency. The key is the doubled social deficit t<=2^d-2 rank E(L), obtained from the nondegenerate tensor product of alternating two-dimensional forms. Weighted coordinate compression preserves independence and does not increase evaluation rank. Boolean support completion extends the compressed family to exactly 2^(d-1) support cells, each added cell paying at least two vertices except in explicit elementary cases. Bipartite factors and the sole residual K3 x K3 are handled directly. A companion reduction expresses weighted independence as an optimization over maximal complement-free Boolean downsets.
 
 [Agent26 independent ACCEPT A](im-results/rank-compression-review-agent26.md) reconstructs the exact principal blob `f695fabed533abcd7b263775440d365a3a41dd05`, checks all degenerate cases and confirms literal Conj.1.1/1.2; scoped priority favorable. The review also proves a quantitative companion: for every irredundant S with t social vertices in d>=8 factors each with >=3 parts, alpha(G)-|S| >= ceil((2^{d/2-1}-1)t), by averaging coordinate completions of the unassigned complementary supports. Independent review of this new companion remains pending.
+
+[Agent35 ACCEPT B and exact nonindependent optimum](im-results/punctured-support-review-agent35.md) independently reconstructs all principal proof obligations on blob f695fabed533abcd7b263775440d365a3a41dd05, with favorable scoped source screen. New companion: all-social maximum 2^d for d>=3 and all factors with >=3 parts; mixed lonely/social maximum W+2, where W is the maximum weighted complement-free downset of size 2^(d-1)-1. Both terms attained; exact dimension-two boundary and high-bias polynomial evaluation. This gives the exact maximum nonindependent irredundant size and a stronger absolute gap, pending independent review.
 
 ## Independent earlier balanced-only closure
 
@@ -20,4 +22,4 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 
 ## Remaining obligations
 
-Second independent persistent review of the exact analytic manuscript and Director priority/count adjudication. Agent26 ACCEPT A and scoped source screen complete. No Lean formalization. Initial 2 December 2026 literature screen found no complete resolution of the balanced residual; stronger-conjecture priority still requires independent audit. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
+Both independent persistent mathematical reviews ACCEPT the exact analytic manuscript; Director priority and nested-count adjudication remain pending. Both scoped source screens favorable; no complete prior resolution found in the 2 December 2026 searches. No Lean formalization. Separate review and novelty assessment of the new companion remain pending. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
