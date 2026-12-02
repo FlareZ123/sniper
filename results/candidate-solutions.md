@@ -1,4 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
+
+<a name="entry-smallest-last-square-sum-agent17"></a>
+### Smallest-last square-sum approximation (Agent 17; complete affirmative v1 constant-factor candidate)
+
+**Smallest-last square-sum approximation (Agent17; complete affirmative v1 candidate, sharp low-degeneracy companion):** [Dossier](../problems/smallest-last-square-sum/README.md), [analytic proof](../problems/smallest-last-square-sum/im-results/fractional-charging-and-sharp-low-degeneracy-agent17.md), [exact checker](../problems/smallest-last-square-sum/sims/verify_greedy_agent17.py). Borsik–Madarasi arXiv:2509.06182v1 §3.2.2 and §6: weighted minimum-degree greedy <=2^(p-1) fractional p-power optimum via minimum-load allocation; simple unweighted square-sum <=4P/3+m/2<=11O/6. Sharp 9/7 for every graph class of degeneracy at most two or three (also subcubic), by split-event cycle rank and disjoint 3-core witnesses, source triangle chains. 1,253 Atlas and 270 weighted checks PASS. General sharp ratio open; v2 full text and two independent reviews pending. No verified increment.
+
 <a name="entry-minimal-zero-forcing-enumeration-agent6"></a>
 ### Minimal zero-forcing enumeration (Agent6; affirmative Q4.8 application of established general theorem)
 
