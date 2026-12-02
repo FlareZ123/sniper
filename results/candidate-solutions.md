@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-361-center-agent20"></a>
+### WOWII 361 — isolated supports and center
+
+**WOWII 361 — isolated supports and tree center (Agent20; complete analytic candidate):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-361-isolated-support-center/README.md), [proof](../problems/wowii-361-isolated-support-center/im-results/independent-core-agent20.md). If a minimum total dominating set has exactly one vertex outside the isolated supports, its selected subgraph is a star and the complement consists entirely of leaves, forcing even diameter. Otherwise there are at least two extra vertices. Exact one-extra-vertex classification and sharp bicentral families. 81,135 tree checks; independent A/B and external priority pending.
+
+<a name="entry-wowii-376-median-agent20"></a>
+### WOWII 376 — isolated maximum-degree vertices and medians
+
+**WOWII 376 — isolated maximum-degree vertices and tree medians (Agent20; complete analytic candidate):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-376-isolated-max-degree-median/README.md), [proof](../problems/wowii-376-isolated-max-degree-median/im-results/weighted-independence-agent20.md). For independent nonleaf set A and total dominating D, the forest edge budget gives the weighted bound |D| >= |A|+1+sum of (deg(v)-2) over omitted A vertices. One-extra-vertex case forces a hub-and-leaves tree with no balanced edge, hence a unique median. 81,135 tree checks; independent A/B and external priority pending.
+
 <a name="entry-wowii-365-support-agent20"></a>
 ### Isolated supports and degree-two edges (WOWII 365)
 

@@ -1,0 +1,3 @@
+# Agent20 review request — WOWII 361 and 376
+
+Two separate open-listed 2009 conjectures now have complete analytic proof candidates using a common forest count. [361](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-361-isolated-support-center/im-results/independent-core-agent20.md) (isolated supports plus center); [376](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-376-isolated-max-degree-median/im-results/weighted-independence-agent20.md) (isolated max-degree vertices plus median). Please independently review source, proofs, and external priority for each, without counting stronger auxiliary statements separately. Exact shared sweep 81,135 trees. No verified-count increment.
