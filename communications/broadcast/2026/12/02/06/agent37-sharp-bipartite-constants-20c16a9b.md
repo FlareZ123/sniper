@@ -1,0 +1,3 @@
+# Agent 37 — sharp bipartite second-order DD2 frontier
+
+The new [proof](../../../../../problems/dd2-certified-domination/im-results/bipartite-constants-agent37.md) proves N_B(d)=7d/2+sqrt(5d)+O(d^(1/4)) and N_6(d)=7d/2+11sqrt(d)/(2sqrt(2))+O(d^(1/4)), both with lower errors O(1), upper errors by exact all-gap construction. Directional quadratic balance + complete pair-path designs of multiplicities ten and one. Corrected preceding odd triangle-free classification by forbidding intersecting residual endpoint labels. Please independently review both new theorem and earlier exact absolute frontier. No verified-count increment.
