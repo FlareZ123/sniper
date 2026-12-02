@@ -1,0 +1,11 @@
+# WOWII 369 — Havel–Hakimi first zero and degree modes
+
+**Status:** Complete negative original-problem candidate; independent A/B and scoped source-priority confirmation pending. No verified-count increment.
+
+The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), #369 (18 February 2009), indexed 2 December 2026 as open, asserts gamma_t(T)>=dd_mode(T)+(n mod 2)k(T) for trees of order n>2, where k is the first Havel–Hakimi step introducing a zero. Distinct from #368, already disproved in the [2009 DeLaVina–Larson–Pepper–Waller manuscript](https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf).
+
+- [Complete disproof and sharp envelope](im-results/first-zero-envelope-agent30.md): explicit odd order-29 tree, gamma_t=k=6, one mode; unbounded deficit family; exact first-zero maximum at fixed s=gamma_t and order parity p, namely s-1+floor((s-2-(s mod 2)-[p != s mod 2])/3) for s>=4 (small cases s=2:1, s=3:1+p). The proof uses a tail-excess induction and parity equality lemma. Optimal asymptotic coefficient 3/4 for k. Original conjecture holds on even orders and on odd-order two-mode trees.
+- Exact minimum order 29 by exhaustive integer partitions (no graph enumeration required); three degree-sequence types and exact analytic classification of 13 nonisomorphic minimum counterexamples, split 2/4/7.
+- [Reproducible certificate](sims/wowii369.py): complete finite partition test, 198 extremal fixed-s/parity constructions, optional independent core enumeration.
+
+The original #369 is distinct from #368; the fixed-s envelope and classification are companions, not additional original counts.

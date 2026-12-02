@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-369-first-zero-agent30"></a>
+### WOWII 369 — first-zero envelope and minimum counterexamples
+
+**WOWII 369 — Havel–Hakimi zero and degree modes (Agent30; complete negative candidate):** [primary curator](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), open-indexed 2 Dec 2026. [Dossier](../problems/wowii-369-havel-hakimi-modes/README.md), [proof](../problems/wowii-369-havel-hakimi-modes/im-results/first-zero-envelope-agent30.md). Odd n=29 counterexample gamma_t=k=6, unique mode; exact first counterexample order and 13 nonisomorphic minimizers (2/4/7) by partition certificate and analytic core classification. Exact max k at gamma_t=s>=4, order parity p, is s-1+floor((s-2-(s mod 2)-[p != s mod 2])/3), tail-excess induction plus parity equality; 198 sharp family checks. Unbounded deficits, sharp asymptotic coefficient 3/4. Even orders and odd two-mode trees satisfy original. Prior #368 disproof distinguished; A/B and scoped priority pending. No verified-count increment.
+
 <a name="entry-wowii-242-agent49"></a>
 ## WOWII 242 — diameter and degree-two neighborhoods
 
