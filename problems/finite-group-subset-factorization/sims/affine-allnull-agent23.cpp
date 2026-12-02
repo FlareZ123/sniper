@@ -1,0 +1,29 @@
+#define main prior_main
+#include "affine_review_agent23.cpp"
+#undef main
+// Independent replacement route: no affine-nullity-one exclusion, no Fourier
+// norm or binary reconstruction enumeration. Uniform partners are covered directly.
+struct F {bool unit;int rank, support; W a;};
+Z gcdz(Z a,Z b){if(a<0)a=-a;if(b<0)b=-b;while(b){Z t=a%b;a=b;b=t;}return a;}
+// P(W)=(24J+u k^T)/5; integrality, entry bounds and the exact
+// Frobenius norm yield a very small necessary rank-one filter.
+bool rankone_norm(const R&r){assert(r.piv.size()==24&&r.free.size()==1);array<Z,25> u{};u[r.free[0]]=r.det;for(int i=23;i>=0;i--){int j=r.piv[i];Z z=0;for(int k=j+1;k<25;k++)z+=r.a[i][k]*u[k];assert(z%r.a[i][j]==0);u[j]=-z/r.a[i][j];}Z d=0;for(Z z:u)d=gcdz(d,z);int v[25],norm=0;for(int i=0;i<25;i++){Z z=u[i]/d;if(z<-24||z>24)return false;v[i]=(int)z;norm+=v[i]*v[i];}int a=mod(v[0]);if(!a||!norm||60000%norm)return false;for(int x:v)if(mod(x)!=a)return false;int c=inverse(a,5),N=60000/norm;vector<int> dom;for(int k=-24;k<=24;k++)if(mod(k)==c&&all_of(v,v+25,[&](int x){return x*k>=-24&&x*k<=96;}))dom.push_back(k);set<pair<int,int>> D{{0,0}};for(int i=0;i<25;i++){set<pair<int,int>> D2;for(auto [s,q]:D)for(int k:dom)if(q+k*k<=N)D2.insert({s+k,q+k*k});D=move(D2);}return D.count({0,N});}
+vector<F> allfull(){vector<F> out;map<tuple<int,int,int>,int> counts;
+ for(W h:orbs){int support=set<int>(h.begin(),h.end()).size();if(support<3)continue;A25 reg{};for(int a:h)for(int j=0;j<24;j++)reg[hm[a][j]][j]++;bool unit=elim(reg,24).piv.size()==24;int j=1;while(h[j]==0)j++;vector<int> k;for(int i=1;i<5;i++)if(i!=j)k.push_back(i);
+ for(int a=0;a<25;a++)for(int b=0;b<25;b++)for(int c=0;c<25;c++){W v{};v[k[0]]=a;v[k[1]]=b;v[k[2]]=c;bool ok=1;for(int t:v)if(t){ok=t/5?t/5==1:t%5==1;break;}if(!ok)continue;for(int x=0;x<5;x++)for(int y=0;y<x;y++)if(h[x]==h[y]&&v[x]==v[y])ok=0;if(!ok)continue;for(int x=0;x<5;x++)for(int y=0;y<x;y++)for(int z=0;z<y;z++)if(h[x]==h[y]&&h[y]==h[z]&&!mod((v[x]/5-v[z]/5)*(v[y]%5-v[z]%5)-(v[y]/5-v[z]/5)*(v[x]%5-v[z]%5)))ok=0;if(!ok)continue;
+ W w;A25 m{};for(int i=0;i<5;i++){w[i]=25*h[i]+v[i];for(int x=0;x<25;x++)m[pm[w[i]][x]][x]++;}if(full2(m)||fullp(m,3)||fullp(m,7)||fullp(m,11))continue;auto r=elim(m,25);int rank=r.piv.size();if(rank==25||!sol(m,3125)||!directions(r))continue;if(rank==24&&!rankone_norm(r))continue;out.push_back({unit,rank,support,w});counts[{unit,rank,support}]++;}}
+ for(auto [k,n]:counts){auto [u,r,s]=k;cerr<<"FULL "<<u<<' '<<r<<' '<<s<<' '<<n<<'\n';}cerr<<"TOTAL "<<out.size()<<'\n';return out;}
+void print(F f){cout<<f.unit<<' '<<f.rank<<' '<<f.support;for(int a:f.a)cout<<' '<<a;cout<<'\n';}
+vector<F> read(){vector<F> v;F f;while(cin>>f.unit>>f.rank>>f.support){for(int&a:f.a)cin>>a;assert(cin);v.push_back(f);}return v;}
+// All covers in a uniform middle: require one placement per projection, and
+// check the complete left and reversed-right partners at every leaf.
+struct Uniform {S s; W A,E;long long leaves=0,bad=0,nodes=0;Uniform(W a,W e):s(2,-1),A(a),E(e){for(int m=0;m<600;m++){bool seen[600]={},ok=1;for(int a:A)for(int b:E){int x=gm[gm[a][m]][b];if(seen[x])ok=0;seen[x]=1;s.p[m].push_back(x);}if(!ok)s.p[m].clear();}s.build();}
+ bool classified(){S w(1,-1),z(1,-1);for(int m:s.chosen){for(int e:E)w.chosen.push_back(gm[m][e]);for(int a:A)z.chosen.push_back(gi[gm[a][m]]);}return w.shape()||z.shape();}
+ void dfs(){nodes++;if(s.chosen.size()==24){leaves++;if(!classified())bad++;return;}int best=-1,n=601;bool proj=false;for(int h=0;h<24;h++)if(!s.cnt[h]&&s.avail[h]<n){best=h;n=s.avail[h];proj=true;if(!n)return;}if(n>1)for(int x=0;x<600;x++)if(!s.covered[x]&&s.deg[x]<n){best=x;n=s.deg[x];proj=false;if(n<=1)break;}if(!n)return;assert(best>=0);vector<int> options;if(proj){for(int m=25*best;m<25*best+25;m++)if(s.active[m])options.push_back(m);}else for(int m:s.inc[best])if(s.active[m])options.push_back(m);for(int m:options){int k=s.select(m);for(int z=25*(m/25);z<25*(m/25)+25;z++)s.ban(z);dfs();s.undo(k);}}
+};
+int main(int argc,char**argv){init();string mode=argv[1];if(mode=="census"){for(F f:allfull())print(f);return 0;}auto all=read();int lo=atoi(argv[2]),hi=atoi(argv[3]);if(mode=="screen-unit"||mode=="screen-injective"){vector<F> v;for(F f:all)if(mode=="screen-unit"?f.unit:f.support==5)v.push_back(f);assert(0<=lo&&lo<=hi&&hi<=(int)v.size());long long cap=argc>4?atoll(argv[4]):200000,found=0,capped=0,nodes=0,leaves=0;for(int i=lo;i<hi;i++){F f=v[i];S s(1,cap);for(int w=0;w<600;w++)for(int a:f.a)s.p[w].push_back(gm[a][w]);s.build();int k=s.select(0);s.dfs();s.undo(k);nodes+=s.nodes;leaves+=s.leaves;if(s.stop){found+=s.bad>0;capped+=!s.bad;print(f);}}cerr<<mode<<" "<<lo<<' '<<hi<<" NODES "<<nodes<<" LEAVES "<<leaves<<" FOUND "<<found<<" CAPPED "<<capped<<'\n';return 0;}
+ ifstream file(argv[4]);assert(file);vector<F> left;F f;while(file>>f.unit>>f.rank>>f.support){for(int&a:f.a)file>>a;assert(file);left.push_back(f);}assert(0<=lo&&lo<=hi&&hi<=(int)left.size());long long pairs=0,nodes=0,leaves=0,bad=0;
+ if(mode=="pair-uniform"){for(int i=lo;i<hi;i++)for(F r:all)for(int k=1;k<5;k++){W e;for(int j=0;j<5;j++)e[j]=gi[scale(r.a[j],k)];Uniform u(left[i].a,e);u.dfs();nodes+=u.nodes;leaves+=u.leaves;bad+=u.bad;pairs++;}}
+ else{assert(mode=="pair-nonuniform");for(int i=lo;i<hi;i++)for(F r:all)for(int k=1;k<5;k++){W A=left[i].a,B;for(int j=0;j<5;j++)B[j]=gi[scale(r.a[j],k)];S s(2,-1);s.prune=1;fill(s.res,s.res+24,5);for(int h=0;h<24;h++)for(int a:A)s.q[h][hm[a/25][h]]++;for(int m=0;m<600;m++){bool seen[600]={},ok=1;for(int a:A)for(int b:B){int x=gm[gm[a][m]][b];if(seen[x])ok=0;seen[x]=1;s.p[m].push_back(x);}if(!ok)s.p[m].clear();}s.build();s.dfs();nodes+=s.nodes;leaves+=s.leaves;bad+=s.bad;pairs++;}}
+ cerr<<mode<<" "<<lo<<' '<<hi<<" PAIRS "<<pairs<<" NODES "<<nodes<<" LEAVES "<<leaves<<" BAD "<<bad<<'\n';assert(!bad);
+}
