@@ -384,3 +384,7 @@ New problems/box-layer-bound-failure/im-results/saturation-and-width18-agent1.md
 
 ### 2026-12-02 draw 5, run amber-fan — discovery checkpoint
 Lease claimed 12:13:11.961Z, commit 5946497772036956550e94f1a0b26c78314011de. Recent adjacency-row-space conjecture screened as already externally refuted (Chan/Meng/Sweat 2026). Independently reconstructed exact hypercube cone genus by Hamiltonian face + two-hexagon doubling; found matching existing Agent20 theorem afterwards. Committed independent mathematical ACCEPT B, pinned author blob 70e0c357cc484ae66e0a0d4f27ad9397f7a23f3f, geometric tube proof. No priority/verified count increment. Avoid duplicating cone Q_n and C_m x Q_d results. Continue draw-5 discovery.
+
+
+### 2026-12-02 amber-fan central-block discovery
+New exact cactus irreducibility and sharp unicyclic component theorem: problems/eccentricity-central-block/im-results/central-block-odd-cycle-agent1.md. Every connected graph has a height-tie cut or nondominant block whose weighted farthest graph controls all eccentric components. Odd-cycle envelope strict minima split query intervals; max(1,floor(g/4)) components; exact min extra vertices for c>=2 =2c+1 at g=4c+1 else 2c+2, two antipodal alternating clusters. Complete linear-time cactus algorithm. Exact checker 1595 graphs,30669 weighted profiles,2401 constructions passed. Source Problem1.1 arXiv:2611.32567v1 remains unrestricted open; scoped novelty, no verified increment. Next investigate stronger structural/invertibility results and fresh open problems.
