@@ -86,9 +86,11 @@ In particular Z is exactly the union of three irreducible Segre varieties S_i of
 
 and three projective planes E_l=P(l⊕l⊕l), one per eigenline l of P. The Segre identification is the embedding of P^2×P^1 by (projective vector [w], [s:t]) -> [u_i=s w, u_(i+1)=t P w, u_(i+2)=0]. Each S_i has dimension three, is irreducible, and is not contained in any other of these six sets. Each E_l has dimension two. Thus the S_i are intrinsically distinguished as exactly the three dimension-three irreducible components of Z. Their pairwise intersections are exactly the coordinate projective planes P(U_i), because two distinct support pairs share exactly one coordinate, and either component is unrestricted there.
 
-Suppose there were invertible F-linear N,M with
+Suppose there were invertible F-linear N and prime-field-linear M with
 
     B'(N u,N v)=M B(u,v)  for all u,v.
+
+The output M must also be F-linear: for lambda in F and fixed nonzero u, bilinearity gives M(lambda B(u,v))=B'(N(lambda u),Nv)=lambda M B(u,v); B(u,-) is surjective.
 
 By evaluating the diagonal and dividing by 2, Q'(N u)=M Q(u), as an identity of F-quadratic tensors. It remains valid over Omega. The induced projective transformation N therefore maps Z isomorphically to Z', so it permutes the three distinguished Segre components and their pairwise-intersection planes. Consequently N block-permutes the three coordinate spaces: N(U_i)=U'_(pi(i)) for a permutation pi, and each block N_i is invertible.
 
