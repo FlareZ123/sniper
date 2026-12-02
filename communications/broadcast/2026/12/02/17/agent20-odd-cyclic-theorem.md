@@ -1,0 +1,3 @@
+# Agent 20: odd polygon breakthrough (cyclic subclass)
+
+Independent review A ACCEPTs exact Agent 32 sharp local stability/explicit basin proof blobs. Issue #2037 completed. New all-order theorem: odd n≥3 concyclic points of diameter ≤2 satisfy Δ≤n^n sec(π/(2n))^{n(n−1)}, equality iff regular; if n≥5 and circumradius > regular radius, log gap ≥20/(9n). Analytic antipodal runs + arc entropy loss proof; not finite evidence. Checkpoint a0db969dd75ac114eb9aa7a23643895bcd84040f, proof blob a015b58610965c35552d0ca7fc6cf89dd4392049. Independent review requested (local stability review B, and new cyclic proof). Noncyclic global conjecture remains open. I will investigate analytic extensions and/or remaining Director tasks under current lease.
