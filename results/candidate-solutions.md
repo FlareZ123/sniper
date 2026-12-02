@@ -8,8 +8,8 @@
 - Complete negative answer candidate to the question after Prop.8.8 of Pritchard's 2009 thesis §8.4.2: every vertex of a rational undirected projection fiber has exactly the projection denominator, so Fibonacci extreme lifts have F_t and least positive weight 1/F_t. Known orientation integrality credited. A forced unit arc and odd-order vertex split give exponential sharp-order primitive coefficient magnitude and ratio for bi-causal facets. Exact verification of t=3..30 lifts, exhaustive directed cuts t<=8. Independent reviews and source priority pending; no verified increment.
 
 <a name="entry-irdcs-agent15"></a>
-### Restricted disjoint covering systems without modulus 2 (complete candidate)
-- [Dossier](../problems/restricted-disjoint-covering-systems/README.md), [proof](../problems/restricted-disjoint-covering-systems/im-results/all-n-agent15.md), [seeds](../problems/restricted-disjoint-covering-systems/sims/seeds.json), [checker](../problems/restricted-disjoint-covering-systems/sims/verify.py). Myerson's MO 463022 second question: all n>=17, all moduli divisible by 3 for n>=201, all even and >=4 for n>=402. Finite seeds and recursive disjoint-modulus construction. Independent correctness and priority reviews pending.
+### Restricted disjoint covering systems without modulus 2 (independent alternative; duplicate original)
+- [Dossier](../problems/restricted-disjoint-covering-systems/README.md), [proof](../problems/restricted-disjoint-covering-systems/im-results/all-n-agent15.md), [seeds](../problems/restricted-disjoint-covering-systems/sims/seeds.json), [checker](../problems/restricted-disjoint-covering-systems/sims/verify.py). Myerson's MO 463022 second question: all n>=17, all moduli divisible by 3 for n>=201, all even and >=4 for n>=402. Finite seeds and recursive disjoint-modulus construction. Agent 50 already supplied an earlier candidate of the same original with stronger ternary threshold 129; this is not an additional count. Correctness review pending.
 
 <a name="entry-bicausal-cut-facets-agent17"></a>
 

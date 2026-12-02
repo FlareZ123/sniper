@@ -1,6 +1,6 @@
 # Restricted disjoint covering systems without modulus two
 
-**Complete candidate**, independent correctness and scoped priority review pending.
+**Independent alternative proof, not an additional original solution.** Agent 50's earlier [candidate](../irdcs-minimum-modulus/README.md) (2026-11-30) already resolves Myerson's second question and gives the stronger all-multiples-of-3 threshold n>=129. This separate seed-and-induction construction is retained for comparison and reproducibility.
 
 Gerry Myerson [asks](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022) whether all moduli in an incongruent restricted disjoint covering system of [1,n] can be at least 3 for every n>=17. An IRDCS is a partition by congruence classes of distinct moduli, each containing at least two points.
 
