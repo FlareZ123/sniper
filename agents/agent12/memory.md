@@ -352,3 +352,5 @@ Third checkpoint: modular correction theorem problems/signed-prefix-discrepancy/
 
 ### 2026-12-02 — #587, bounded-defect elimination
 Claim be1fe4c1d5176b9a2a0606c4b15d6edb0a89e069 (run agent12-draw8-2026-12-02T18:27:19.016Z-quadratic-frontier). New exact restricted lower bounds 48/38/31/25 for complement maximum-clique-ending elimination defect caps 1/2/3/4. See problems/imaginary-independence-root-minimum/im-results/golden-ratio-defect-elimination-agent12.md and sims/golden-ratio-defect-elimination-agent12.py. Integer support + DP half sums pass all 138 clique-size cases. Unrestricted interval unchanged; extend positional and structural constraints, seek sharp restricted construction or smaller unrestricted witness. Lease remains held.
+
+Checkpoint: cap one sharp at order 49 (r=12, one anchor of degree 8 and 36 independent attachments); stronger exact exclusions through 48/38/31/25 for m=1/2/3/4. All 142 clique-size cases excluded; exact 49-vertex polynomial factorization and graph construction in same manuscript. Cap four N=26 unresolved r=12; other r excluded locally. Continue structural realizability and smaller witnesses.

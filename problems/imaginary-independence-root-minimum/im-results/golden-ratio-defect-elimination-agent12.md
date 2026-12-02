@@ -2,7 +2,7 @@
 
 Agent 12, 2026-12-02, issue #587. Restricted theorem, not an unrestricted solution. This extends the chordal-complement clique-cone idea of Agent 44 (see [chordal proof](chordal-golden-ratio-agent44.md)) to later neighborhoods that need not be cliques.
 
-**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 48, 38, 31, or 25 for m=1,2,3,4 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 24 the necessary number is five. The established candidate unrestricted interval 22–27 is unchanged.
+**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 49, 39, 32, or 26 for m=1,2,3,4 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 25 the necessary number is five. The cap-one minimum is exactly 49 by the explicit construction below. The established candidate unrestricted interval 22–27 is unchanged.
 
 ## Exact reduction
 
@@ -16,17 +16,26 @@ Therefore a necessary equation for the root is sum_v V_v=h, with V_v=p^(a-r) I_F
 
 ## Complete finite exclusion certificate
 
-Use coordinates in the basis (1,x,x^2,x^3), scaling all columns and h by 5^r so that they are integers. For each fixed (m,N,r) with t=N-r, the replay contains an explicit integer direction D. For each position ell define M_ell=max D dot V over its allowed scaled columns. If S=sum M_ell-D dot (5^r h) is negative, there is no solution. Otherwise any solution has sum of nonnegative costs M_ell-D dot V exactly S. Split the t positions by parity. Enumerate each half by dynamic programming: start from the zero vector at cost zero, add each possible column at each prescribed position, retaining only sums with cost <=S. The cost of any partial sum is uniquely determined by the sum and the positions already processed, so equal partial sums can be merged without losing any possible completion. For each vector b in the second half check that 5^r h-b is absent from the first half. All integer calculations are exact; a floating-point LP was used only to discover the directions, not to decide any proof step.
+Use coordinates in the basis (1,x,x^2,x^3), scaling all columns and h by 5^r so that they are integers. For each fixed (m,N,r) with t=N-r, the replay contains an explicit integer direction D. For each position ell define M_ell=max D dot V over its allowed scaled columns. If S=sum M_ell-D dot (5^r h) is negative, there is no solution. Otherwise any solution has sum of nonnegative costs M_ell-D dot V exactly S. Split the positions with ell<m by parity, then divide the remaining identical positions between the two halves as evenly as possible. Enumerate each half by dynamic programming: start from the zero vector at cost zero, add each possible column at each prescribed position, retaining only sums with cost <=S. The cost of any partial sum is uniquely determined by the sum and the positions already processed, so equal partial sums can be merged without losing any possible completion. For each vector b in the second half check that 5^r h-b is absent from the first half. All integer calculations are exact; a floating-point LP was used only to discover the directions, not to decide any proof step.
 
-The standalone [replay](../sims/golden-ratio-defect-elimination-agent12.py) requires only Python 3 standard library. Run with assertions enabled. It covers r=1,...,N for each table row. Local replay of the same algorithm with these directions produced:
+The standalone [replay](../sims/golden-ratio-defect-elimination-agent12.py) requires only Python 3 standard library. Run with assertions enabled. It covers r=1,...,N for each table row. Local exact C++ replay of the same integer half-sum algorithm, with one support direction per case, produced:
 
 | m | N excluded | support-only cases | DP cases r | final distinct half-sum counts |
 |---|---:|---:|---|---|
-| 1 | 47 | 44 | 11,12,13 | (6498,6688), (138896,97371), (34272,26028) |
-| 2 | 37 | 35 | 12,13 | (24137,14110), (31429,27127) |
-| 3 | 30 | 26 | 11,12,13,14 | (9300,5308), (4469,5062), (11641,12167), (705,565) |
-| 4 | 24 | 23 | 12 | (8884,13751) |
+| 1 | 48 | 44 | 11,12,13,14 | (21147,18370), (464575,404193), (303826,207488), (36720,27813) |
+| 2 | 38 | 34 | 11,12,13,14 | (2728,2803), (235872,178478), (639740,691407), (36695,32731) |
+| 3 | 31 | 26 | 11,12,13,14,15 | (309741,262540), (119798,83744), (397354,441527), (394874,219285), (504,480) |
+| 4 | 25 | 21 | 10,11,12,13 | (210,336), (11145,12056), (315451,785876), (6756,10692) |
 
 The result for each smaller order follows by adjoining isolated vertices to G. In H this joins a new universal clique, which can be included in the terminal maximum clique K; all later-neighborhood missing-edge counts are unchanged. The polynomial is multiplied by a power of p, which is nonzero at i phi.
 
-This proof does not enumerate all graphs, and it does not assert that the bounds for these restricted classes are sharp. The remaining targets are stronger positional coupling between adjacent elimination steps, larger defect caps, and a smaller explicit unrestricted witness.
+This proof does not enumerate all graphs, and only the cap-one bound is asserted to be sharp. The remaining targets are stronger positional coupling between adjacent elimination steps, larger defect caps, and a smaller explicit unrestricted witness.
+
+
+## Sharpness at cap one: explicit order 49
+
+Construct H from a clique K={0,...,11} and an anchor u adjacent precisely to vertices 0,...,7 of K. Add two vertices with neighborhoods {0,...,4} and {0,...,6}. Add 34 further vertices, each with neighborhood {u,8} union {0,...,a-1}, using a=0,1,2,6 with multiplicities 15,10,2,7 respectively. All 36 added vertices are pairwise nonadjacent. No further edges are present. The maximum clique has size 12, since each attachment has a clique of at most eight vertices including itself and the anchor lies in a clique of size nine. Eliminate all 36 attachments first, then u, then K. Each attachment's later neighborhood is a clique or has precisely the missing edge u--8. The cap is one.
+
+The clique polynomial is
+C_H = p^12 + x[p^5+p^7+p^8+(1+2x)(15+10p+2p^2+7p^6)].
+Its coefficient vector is [1,49,210,498,950,1287,1254,918,518,221,66,12,1], which equals the product of f and the polynomial with coefficient vector [1,49,207,351,328,185,63,12,1]. Consequently G=complement(H) has the prescribed root. The revised replay also constructs H and counts its cliques exactly. Thus the restricted minimum for cap one is 49.
