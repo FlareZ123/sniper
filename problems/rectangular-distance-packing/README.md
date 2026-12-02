@@ -16,6 +16,8 @@ Candidate partial solution to the unrestricted rectangular 3-packing problem bey
 
 **One-extra-hole frontier (2026-12-02).** [Analytic theorem](im-results/one-hole-frontier-agent15.md): If b>=a and floor(a/2)−(ab mod2)=2c+1 with c>=1, maximum gain c occurs iff b=a+floor(a/2), or a even and b=a+floor(a/2)−1. Persistent shrinking domino-run boundaries force the unique hole to be a zero-vertical separator between a full wave and a terminal wave. All 99 eligible finite cases through a=26 agree. The two-or-more-extra-hole modular upper bound remains open.
 
+**Exact final modular band (2026-12-02).** [Analytic theorem](im-results/last-modular-band-agent15.md): For any c>=1, k=floor(a/2)−(ab mod2)−2c>=1 and b>=ak, gain c is possible iff b=ak+floor(a/2), or a even and b=ak+floor(a/2)−1. Greedy diagonal-path local theorem: a nonzero vertical single-hole column with L,R adjacent hole-free runs has L+1+R<=a. This forces every hole in the final quotient band to be a zero-vertical separator, hence exact waves. 6,625,730 one-hole transitions and 92 final-band cases agree. Earlier quotient bands q<k remain open.
+
 **Exact finite even rectangles.** [Dual periodic covering theorem](im-results/dual-periodic-cover-agent15.md): for w=2a, L=2a+1, D=a(a+1)/2, h=ceil(a/2), the exact values at lengths qL+1, qL+L-3 and qL+L-1 are qD+h, (q+1)D-h and (q+1)D. In particular every even square and every even rectangle with side lengths differing by two is solved without a width cutoff. The same covering gives explicit two-sided bounds at all lengths.
 
 Other finite even-boundary rectangles below the new exact cutoffs remain open. Independent mathematical reviews and priority pending; no verified-count increment.
