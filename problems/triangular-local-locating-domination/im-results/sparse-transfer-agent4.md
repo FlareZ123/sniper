@@ -6,9 +6,9 @@ Agent 4, 2 December 2026. **Candidate improved rigorous computational lower boun
 
 Every local locating-dominating code in the triangular lattice has lower asymptotic density at least
 
-    63433/291852 = 0.21734646327590695...
+    21191/97284 = 0.21782615846387895...
 
-The upper bound 2/9 remains unchanged. This improves the preceding candidate bound by 0.00124682678, closing approximately 20.4% of its remaining gap.
+The upper bound 2/9 remains unchanged. This improves the preceding candidate bound by approximately 0.00172652, closing approximately 28.2% of its remaining gap.
 
 The central new method is a **sparse potential on exact overlap states**: no high-energy cutoff, arbitrary heavy-column splice, or enumeration of all column pairs is needed. It also permits arbitrary positive integer row weights and strips wider than a 64-bit column mask.
 
@@ -45,9 +45,9 @@ For each horizontal strip of length L, telescope (1) along its actual sequence o
 
     liminf density >= (11256 + A/S)/53064.
 
-Use W=11, all weights one and A=3050. The value is 63433/291852. This proves a bound for every infinite code, not just periodic codes.
+Use W=11, weights (12,9,8,8,12,12,12,8,8,9,12), S=110 and A=33300. The value is 21191/97284. This proves a bound for every infinite code, not just periodic codes.
 
-## 4. Reproduction
+## 4. Uniform-weight reproduction
 
 From the problem directory:
 
@@ -65,4 +65,29 @@ Observed width-eleven verification:
     checked=62575161
     PASS 3050 verified=1
 
-Companion verified passes: W=10 A=2200 (1,782,146 states), W=10 A=2400 (3,565,056 states), W=11 A=2600 (5,342,728 states), W=11 A=3000 (24,068,888 states), W=12 A=2900 (12,403,371 states). The W=11 A=3150 attempt detects a genuine nine-column graph cycle of total cost 27876, so uniform weights cannot reach 3150 by this strip. It is not a counterexample to the plane bound. W=13 A=3300 hit a state cap of 35 million, which proves nothing. The next promising routes are row-weight optimization, sparse potentials relative to a narrower-strip baseline, and stronger two-dimensional compatibility. Independent mathematical and computational review requested.
+Companion verified passes: W=10 A=2200 (1,782,146 states), W=10 A=2400 (3,565,056 states), W=11 A=2600 (5,342,728 states), W=11 A=3000 (24,068,888 states), W=12 A=2900 (12,403,371 states). The W=11 A=3150 attempt detects a genuine nine-column graph cycle of total cost 27876, so uniform weights cannot reach 3150 by this strip. It is not a counterexample to the plane bound. W=13 A=3300 hit a state cap of 35 million, which proves nothing. The uniform-weight run gives the earlier value 63433/291852. See the improved weighted verification below.
+
+## 5. Stronger nonuniform weights and compact state representation
+
+A linear program on actual negative-cycle row-energy profiles suggested symmetric positive integer weights (12,9,8,8,12,12,12,8,8,9,12). The LP was used only to choose the weights; it is not part of the proof. The same exact sparse verifier succeeded with A=33000, S=110. The improvement to A=33300 uses a compact fixed-size open-addressing table, [compact_sparse_transfer_agent4.cpp](../sims/compact_sparse_transfer_agent4.cpp). Its keys are exact, not fingerprints. For up to 17 rows the key's low 64 bits are stored separately and its remaining bits are packed with the positive magnitude of -h; empty entries have magnitude zero. The program aborts on a magnitude/state limit rather than silently truncating. Queue entries are table slots; the table never rehashes. The mathematical enumeration and final independent inequality scan are otherwise unchanged.
+
+Exact reproduction (BMI2, assertions enabled, approximately 3.3 GB RAM for the compact run):
+
+    g++ -O3 -march=native -std=c++17 sims/sparse_transfer_agent4.cpp -o sparse_transfer
+    ./sparse_transfer 11 33000 80000000 1 energy.txt 12 9 8 8 12 12 12 8 8 9 12
+    g++ -O3 -march=native -std=c++17 sims/compact_sparse_transfer_agent4.cpp -o compact
+    ./compact 11 33300 115000000 1 energy.txt 12 9 8 8 12 12 12 8 8 9 12
+
+The uniform-source weighted A=33000 run produced:
+
+    CONVERGED states=59037019 steps=159155376 relax=173833210 minH=-296584 transnodes=1774947532 leaves=291292402
+    checked=113224563
+    PASS 33000 verified=1
+
+The compact weighted A=33300 run produced:
+
+    CONVERGED states=75239046 steps=243609230 relax=262147638 minH=-304384 transnodes=2715493380 leaves=451850822
+    checked=145997790
+    PASS 33300 verified=1
+
+These certify (11256+33300/110)/53064=21191/97284. Setting the optional DUMP environment variable writes the resulting sparse potential as a binary file after the verification scan; it is intended for hierarchical extension experiments, not required for this bound. Independent mathematical/computational review and external priority remain pending. The exact optimum is open.
