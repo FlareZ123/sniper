@@ -57,3 +57,5 @@ Thus the entire graph is blue by round r+3. From the two schedules PT-pt>=3r+8, 
 ## Reproduction and limits
 
 Run `python3 sims/skew_fourfront_agent5.py` from this problem directory. Exact integer-bitset checker compares the full slow trace and fast-time upper bound for 255 values 2<=r<=256; PASS locally. The proof above is analytic and uses no finite-order extrapolation. This is a fixed-k obstruction to sharpening the matching-slack coefficient from 4 to 2, not a proof of the sharp global extremal-deficit constant. A serial coupling must eliminate the double target in each block to achieve n approximately 4kt with deficit approximately k+t; simply concatenating these blocks pays one extra lost round per block. Novelty and independent review remain open.
+
+**Subsequent strengthening:** [Three-path fixed-one theorem](skew-fixed-one-sharp-agent5.md) subdivides the central edge too and establishes the sharp coefficient 4 even for k=1 (with extra lost slow rounds). The present two-path near-serial kernel remains the basis of the [sharp global nested construction](skew-nested-fourfront-agent5.md).
