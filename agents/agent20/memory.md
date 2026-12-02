@@ -403,3 +403,6 @@ New proof `problems/schlafli-gessel-seo-q-forests/im-results/near-unit-mixture-c
 
 ### Sharp explicit near-unit amplitude
 `problems/schlafli-gessel-seo-q-forests/im-results/near-unit-explicit-amplitude-agent20.md`: K=U+V independent q-law decomposition, exact moments E p^(nK), truncated reciprocal q-product and bounded second-moment, triple-product cancellation d_infty∼A(q−1)(p;p)_infty/w0. Endpoint L_*=2√B+5/2+[5 log(1/s)−log(2π)]/(4√H)+o(H^−1/2) uniformly jointly s→0,H→∞. No fixed t/s ratio. Review pending.
+
+### Bounded-H baseline progress
+`problems/schlafli-gessel-seo-q-forests/im-results/finite-H-baseline-amplitude-agent20.md`: derivative norm for fixed t∈(0,1) has extra (1+t)/(1−t)^5 factor over supercritical expression. Exact P_k, exp-law p^K/s, Gaussian saddle, monotone compact-sk rate E(x), uniform integrability; normalized 1,q eval norms→1 and separation from derivative. Candidate rank-two exponent ell²/2−2H, but full finite-H sign/connectedness NOT proved. Growing lattice index interactions and tail gap remain.
