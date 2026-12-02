@@ -9,3 +9,7 @@ The [primary WOWII list](https://www.uhd.edu/academics/sciences/mathematics-stat
 - [Reproducible certificate](sims/wowii369.py): complete finite partition test, 198 extremal fixed-s/parity constructions, optional independent core enumeration.
 
 The original #369 is distinct from #368; the fixed-s envelope and classification are companions, not additional original counts.
+
+## Constructive degree-sequence companion
+
+[Degree-sequence realization companion](im-results/degree-sequence-realization-agent30.md): exact minimum total domination over realizations of any tree degree sequence by two tail inequalities and constructive forest contraction; sharp 15/14 asymptotic gap ratio over parity degree-sum lower bound and exact finite worst gap formula. 35,470 sequence +1,000 seeded construction/DP checks, 199 worst-gap witnesses. Earlier #368 minimum order also 29 with the same 13 minimizers; both parities certified. Review/priority pending, no additional original count.
