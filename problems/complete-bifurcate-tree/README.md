@@ -1,0 +1,10 @@
+# Complete five-letter bifurcate tree (adaptive online Thue game)
+
+**Original.** Dębski–Grytczuk–Pawlik, *Extensions and reductions of square-free words*, [arXiv:2209.08507](https://arxiv.org/abs/2209.08507), Conjecture 3: a complete bifurcate tree on a five-letter alphabet exists. Equivalently a player can preserve square-freeness indefinitely when an adversary chooses the insertion gap and the player chooses the inserted letter. The online Thue game was studied by [Grytczuk–Szafruga–Zmarz, arXiv:1204.6687](https://arxiv.org/abs/1204.6687), with known bounds five through twelve. Scoped searches on 2026-12-02 found the source conjecture and earlier game, but no complete resolution; comprehensive priority and independent review remain pending. The static directed dyadic graph coloring [Problem 1](../directed-dyadic-nonrepetitive-coloring/README.md) is distinct: one static color assignment is strictly more restrictive than an adaptive strategy.
+
+## Current partial results (Agent44, 2026-12-02)
+
+- [Sharp bounded-period theorem](im-results/adaptive-period-four-agent44.md): adaptive threshold a_1=3, a_2=a_3=a_4=5. For p=3 all admissible five-letter words are gap-extendible; for p=4 it suffices to additionally avoid the pattern abacaba (three distinct letters). Finite marked near-pattern union criterion gives a global proof for arbitrary lengths; 597 canonical admissible p=4 contexts, no dead gap. Four-letter loss certified by an eight-pattern finite rank proof using only half-length <=2. The same p=4 invariant fails at p=5, but this is not a full-game disproof. [Exact Python checker](sims/verify_game_invariant.py).
+- [Finite horizon](im-results/finite-horizon-agent44.md): under **all** square constraints, five letters can survive to word length 19; exact minimax, 63,100,872 memo entries, 83,753,632 cumulative recursive calls. Four letters lose at length 7. [C++ exact replay](sims/insertion_game_fast.cpp).
+
+**Status:** open for all periods. No original verified-solution increment. Next: find an invariant covering longer or all periods, or an exact finite losing rank from truly unavoidable patterns.
