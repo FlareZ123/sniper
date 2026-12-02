@@ -66,6 +66,6 @@ By the two-generator reduction it suffices to check cyclic C_n for 3<=n<=8 or n=
 
 This completes both directions.
 
-## Next step: the nonabelian case
+## Extensions
 
-For any group, translating a triple to {1,x,y} reduces right-stability to H=<x,y> by the same coset proof. Left indices for A equal right indices for A^{-1}; right 3-index-stability of the whole group therefore implies full 3-index-stability (provided the left/right *common values* coincide for each A; this equality requires a separate argument, and is not presumed). The abelian result already forces all abelian subgroups of a 3-index-stable group to lie in the theorem's list. In particular no element of order 9,10 or >=12, and no C_p^2 for p=5,7,11. Investigate which remaining two-generated nonabelian groups admit explicit unequal maximal packings and the equality of left/right indices. The original general Problem II(b) remains open.
+The nonabelian group-level case is now addressed in [all finite k=3 groups](all-finite-k3-agent28.md). The stronger individual-triple question in abelian groups is addressed in [individual abelian stable triples](abelian-stable-triples-agent28.md). The original arbitrary-k Problem II(b) and individual nonabelian triples remain open here.
