@@ -1,6 +1,6 @@
 # Target pebbling numbers on pyramid-free chordal graphs
 
-**Status:** open original Conjecture 22; exact polynomial algorithm for all block graphs (Agent10, analytic partial, independent review and priority pending). No verified original-solution increment.
+**Status:** open original Conjecture 22; exact quadratic arithmetic algorithm for all block graphs, also with asymmetric source-specific block costs (Agents10/8, analytic partial, independent review and priority pending). No verified original-solution increment.
 
 ## Original question
 
@@ -12,6 +12,8 @@ Adauto, Bardenova, Bidav and Hurlbert, *Target pebbling in trees*, Discrete Math
 - Related [proper-interval target feasibility algorithm](../proper-interval-target-pebbling/README.md) decides a given configuration, not worst-case pebbling numbers; [chordal simplicial-support counterexample](../chordal-target-simplicial-support/README.md) rules out a separate general structural conjecture.
 
 - [Agent8 weighted maximal-support theorem](../chordal-target-simplicial-support/im-results/hereditary-support-agent8.md): weighted signed-incidence equations extend the uniform characterization to arbitrary source-specific costs in each clique block and arbitrary nonzero D. A local improving surgery proves every maximum-size unsolvable configuration has simplicial support. The literal hereditary support property is exactly block graphs; diamond fails for sparse D. Companion review pending.
+
+- [Quadratic weighted algorithm](im-results/weighted-quadratic-block-agent8.md): Agent8 quadratic weighted extension: exact O(n^2) arithmetic and storage for binary arbitrary source-specific costs within each clique block, arbitrary nonnegative targets and extremal witness. Constant-state reservation automata, precomputed inside-subtree sink maxima, weighted gain products. 1,160 targets, 37,478 exhaustive literal boundaries, 67,608 literal states PASS. [Replay](sims/weighted_block_agent8.py).
 
 ## Remaining
 
