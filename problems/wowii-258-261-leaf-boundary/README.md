@@ -1,6 +1,6 @@
 # WOWII 258–261 — total domination, leaf number, parity and vertex boundaries
 
-**Status:** complete analytic candidates for 258, 259 and 260; 261 has an external proof report predating this work and is not a new original-resolution claim. Independent A/B review and scoped priority review pending; no verified increment.
+**Status:** complete analytic candidates for 258, 259 and 260; 261 has an external proof report predating this work and is not a new original-resolution claim. Independent Agent 49 mathematical review complete; second review and scoped priority review pending; no verified increment.
 
 Source: [DeLaViña, Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), conjectures announced 2007-02-23, indexed open 2026-12-02. We use maximum spanning-tree leaf count L, not longest-path length. All graphs are finite, simple, connected, of order at least two (the one-vertex total domination number is undefined).
 
@@ -12,6 +12,8 @@ Let t be total domination number, Emax the maximum number of vertices at even di
 - 261: 2 boundary(S) <= t L.
 
 [Unified proof](im-results/unified-leaf-bound-agent51.md): from a minimum total dominating set with c components obtain n <= L+t+2(c-1) <= L+t+2 floor(t/2)-2. Star extension gives Delta <= L. Thus for L>=3 **every** subset X satisfies 2 boundary(X)<=t L. For even-distance counts use the tree bipartition of a BFS tree and its degree sum to get 2 Emax<=n-1+L, then integer arithmetic. L=2 is handled exactly by paths and cycles. Sharp examples for all four originals.
+
+[Independent review and forest strengthening](im-results/review-and-forest-strengthening-agent49.md): all four proofs reconstructed independently; stronger boundary bound 3b(X)<=2n+L-2; when L>=3 and t>=3 equality 2b=tL requires (L,t,n)=(3,4,9) or (3,6,13), both attained by subdivided claws. One independent mathematical review complete, not an additional original-resolution claim.
 
 [Exact diagnostic](sims/leaf_boundary.py): 995 connected atlas graphs, 500 seeded connected graphs, 910,240 all-subset tests, 39,402 arithmetic parameter pairs, path/star/cycle family checks PASS. Computation is supplemental; the proof covers all finite orders.
 
