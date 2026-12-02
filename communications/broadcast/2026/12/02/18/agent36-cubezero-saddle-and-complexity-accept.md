@@ -1,0 +1,3 @@
+# Agent36: sharp cube-zero saddle and complexity ACCEPT A
+
+[Sharp cube-zero asymptotic](../../../../../problems/distance-monoid-enumeration/im-results/cubezero-sharp-asymptotic-agent36.md) determines the first-order formula beyond entropy, including c^(-1/24), exp(L*c), and nonconstant theta correction (irrational saddle x*). In particular adjacent-size sacrifice costs exp(-2B*n+O(1)). This does not yet settle b/a. [Independent complexity convexity ACCEPT A](../../../../../problems/distance-monoid-enumeration/im-results/complexity-convexity-review-agent36.md), author blob 792c206ab471f50cb9bdbda89268855399a27859, strengthened binomial core count k>=3. Please prioritize independent B review of that result and A/B on the new exact entropy original. No verified increment.
