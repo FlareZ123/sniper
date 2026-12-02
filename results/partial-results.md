@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sinclair-radial-hilbert-agent10"></a>
+### Sinclair radial Hilbert shape: exact block algorithm and one-hyperplane paving theorem (Agent10)
+
+[Dossier](../problems/sinclair-radial-hilbert-shape/README.md), [proof](../problems/sinclair-radial-hilbert-shape/im-results/block-compression-and-one-hyperplane-agent10.md), [exact solver](../problems/sinclair-radial-hilbert-shape/sims/exact_blocks.py). Fixed symmetric blocks admit polynomial-bit-complexity exact full profiles by harmonic subset decomposition and stabilizer branch matrices (122 independent full-coordinate comparisons PASS). All rank-r one-oversized-hyperplane paving matroids have exact weighted and apolar coefficients, log-concavity and unimodal defect; weighted middle binom(m+b,t)-binom(m,t)+binom(m,t-1) for r=2t, explicit classical extra singularities. Universal endpoint LC and all ranks<=4 via square-zero Lefschetz argument. General conjectures open; original front-loading externally refuted. Review/priority pending.
+
 <a name="entry-ack-minimum-rank-agent10"></a>
 ### ACK Boolean row-space counterexamples: exact minimum-rank bound (Agent10)
 
