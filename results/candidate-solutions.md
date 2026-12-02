@@ -14,7 +14,10 @@
 ### Abandoned forts under a universal-vertex join (Q9.4)
 - [Dossier](../problems/abandoned-fort-universal-join/README.md) and [explicit counterexample](../problems/abandoned-fort-universal-join/im-results/universal-join-counterexample-agent5.md).
 - H connected of order 7 and minimum degree 2 abandons a fort; its cone has ZIR=5 and a unique upper ZIr-set which is zero forcing, hence abandons no fort. Standalone exact exhaustive finite proof.
-- Two independent reviews and priority pending; no verified-count increment. Source arXiv:2403.03921v3, Question 9.4.
+- second independent review and priority pending; no verified-count increment. Source arXiv:2403.03921v3, Question 9.4.
+- [Agent22 ACCEPT A and structural companions](../problems/abandoned-fort-universal-join/im-results/independent-review-and-join-classification-agent22.md): Agent22 ACCEPT A on pinned Agent5 blob `9c02eb453a363ce473d3c7f07f23996bd30566a4`: analytic infinite family H_r (r>=2), ZIR(H_r)=r+1 abandoning, cone ZIR=r+3 unique forcing upper; H_r 2-connected and cone 3-connected. Exhaustive all-labeled census through 7 proves minimum base order 7, precisely three isomorphism classes (1890 labeled). Exact characterization on I_r vee F joins; regular examples I_(2m-1) vee mK2 for m>=3 with unbounded connectivity. General cone-loss criterion and twin-class obstruction. Source exact HTML v3 Q9.4 confirmed. New companions pending review, review B and priority disposition outstanding, no verified-count increment.
+- [Exhaustive labeled checker](../problems/abandoned-fort-universal-join/sims/fort-census-agent22.cpp).
+
 
 <a id="entry-zir-domination-agent5"></a>
 ### Domination versus upper zero-forcing irredundance (Q7.9)
