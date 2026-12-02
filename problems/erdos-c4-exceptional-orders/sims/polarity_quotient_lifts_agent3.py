@@ -85,6 +85,28 @@ def triangle_classes(adj,loops,signs):
                 loop_triangle_classes=sorted(((len(v),int(sum(signs[i] for i in v))) for v in groups.values()),reverse=True))
 
 
+def loop_parity_nullity(adj, loops, component=None):
+    if component is None:
+        component={x:i for i,x in enumerate(loops)}
+    k=len(set(component.values()))
+    piv={}
+    for i,row in enumerate(adj):
+        x=0
+        for j in row:
+            if j in component:
+                x ^= 1 << component[j]
+        if i in component:
+            x ^= 1 << component[i]
+        while x:
+            p=x.bit_length()-1
+            if p in piv:
+                x ^= piv[p]
+            else:
+                piv[p]=x
+                break
+    return k-len(piv)
+
+
 def analyze(r,kind,skip_elimination=False):
     start=time.monotonic()
     adj,colors,loops,signs,fixed_abs,a0,a1,nfixed=chart(r,kind)
@@ -98,8 +120,11 @@ def analyze(r,kind,skip_elimination=False):
                 if v in unseen: unseen.remove(v); todo.append(v)
         comps.append(comp)
     out=dict(r=r,kind=kind,n_orbits=n,n_fixed=nfixed,loops=len(loops),a_original=a0,a_twist=a1,loop_components=len(comps),loop_component_sizes=sorted(map(len,comps),reverse=True)[:30])
-    out.update(triangle_classes(adj,loops,signs))
+    comp={i:k for k,c in enumerate(comps) for i in c}
+    out.update(loop_parity_nullity=loop_parity_nullity(adj,loops),
+               collapsed_loop_parity_nullity=loop_parity_nullity(adj,loops,comp))
     if skip_elimination: return out
+    out.update(triangle_classes(adj,loops,signs))
     # Gauge fix a spanning forest: flip at a vertex relabels its two points.
     visited=set(); tree=set()
     for root in range(n):
