@@ -30,6 +30,11 @@
 
 [Dossier](../problems/nested-circular-debruijn/README.md) · [Proof](../problems/nested-circular-debruijn/im-results/unrestricted-pfaffian-agent40.md) · [Exact replay](../problems/nested-circular-debruijn/sims/verify_pfaffian_agent40.py). A forced-wrap reference Euler circuit yields the interlacement matrix M; a second Euler circuit complementary outside the wrap vertices is equivalent to extendibility. Explicit alternating Pfaffian polynomial P=Pf(M+D B D) is nonzero iff a literal one-order extension exists. Each nonzero monomial gives two circuits. One-sided randomized O(N^3) field operations, O(N^2) storage, N=2^(n-1), followed by exact coefficient extraction and direct witness validation. Exhaustive masks through n=5 and exact finite-field extraction through n=10; no all-order nonvanishing proof, no verified increment, review and priority pending.
 
+<a id="entry-nested-debruijn-sparse-primitive-agent9"></a>
+
+### Nested circular de Bruijn extensions — sparse primitive-register cut compression
+[Proof](../problems/nested-circular-debruijn/im-results/sparse-primitive-register-agent9.md) · [certificate](../problems/nested-circular-debruijn/sims/sparse_primitive_agent9.json) · [exact verifier](../problems/nested-circular-debruijn/sims/verify_sparse_primitive_agent9.py). Arbitrary primitive polynomial, O(n) forced paired switches, exact cycle compression on cut states via verified logarithms, and sufficient multiplicative interval Fourier/Weil star-repair criterion. 32 witnesses at n=32..60,63,64,66, maximum three pairs, 236 exact logarithms; combined certificates now cover every 1<=n<=64. All-order proof and independent review/priority pending; no original-count increment.
+
 <a id="entry-nested-debruijn-coprime-block-lift-agent9"></a>
 
 ### Nested circular de Bruijn extensions — coprime-block product theorem
