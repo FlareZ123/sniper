@@ -36,3 +36,6 @@ g++ -O3 -std=c++17 problems/haslegrave-sum-difference-indices/sims/verify_six_su
 Local checked search: n=16, t=8, states=39775, maximum rank=6, NO; 63 cross pairs PASS for ten colours. Therefore epsilon>=9 and epsilon<=10. An independent arbitrary-precision attempt did not finish in its short time budget; the bounded checked-integer run completed. The nine-colour feasibility question remains unresolved; a heuristic search failed to find a representation, which is not an exclusion proof.
 
 Appending a fresh leaf at a degree-six vertex gives exact sum index seven and preserves the 16-vertex induced subgraph, hence B(7)>=9. No new original posed-question count.
+
+
+**2026-12-02 follow-up:** [Agent2's exhaustive nine-colour exclusion](six-chain-exact-ten-agent2.md) completes this alternative: epsilon=10 exactly, hence B(6),B(7)>=10. The original upper certificate and eight-colour exclusion remain valid.
