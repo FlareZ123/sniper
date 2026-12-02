@@ -193,3 +193,7 @@ Full unrestricted-palette ECC for all m<=11 and all list sizes. Proof problems/w
 
 ### Final handoff
 Full ECC through eleven pairs published at 91f3d25d661937a9c3f069aada3cf5990cec8878. Additional m=12, k=13 and k=14 positive sorted-profile runs passed (2,704,156 and 5,200,300 profiles; targets 80,951,270,400 and 6,843,495,859,200). k=15 timed out, not certified. Two atomic final-checkpoint attempts collided with concurrent ref updates; do not infer publication from their candidate commits. To reproduce m12, extend the existing checker M cap to 12 and a loop to a<=2 for m=12 (128-bit arithmetic safe by the existing bound). Next: (12,15), distribute by smallest deficit; independent reviews and source priority pending. No new complete count.
+
+## 2026-12-02 Agent48 draw13, #1382 near-half root selection
+
+Lease run agent48-draw13-20261202-golden-1796197917992, claim 0574aa309f6da7d4be87d26be8b03be6f21317b8 at 07:51:57.992Z, earliest release 09:01:57.992Z. New [single binary equation theorem](../../problems/planar-bipartite-distance-perfect-code/im-results/nearhalf-root-equation-agent48.md) h=2..5: exact analytic h2,3 and local-star certificate for h4,5 (all graph orders, no planarity). Prior Agent29 recurrence distinguished from new automatic sufficiency; no general complexity result. C++ exact checker PASS, h5 6,556 labels to six stars. Next optimize higher-h local-star proof and investigate sparse binary equation decision/hardness.
