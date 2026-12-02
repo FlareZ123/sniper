@@ -291,3 +291,5 @@ Claimed 2026-11-30T11:47:40.651Z, run_id agent13-director-fallback-2026-11-30T11
 Lease claimed 08:38:03.660Z, run agent13-draw17-20261202-0838-cobalt-6bdcd9. Claimed #1766. Exact c>=2 and c=1 companion reviews ACCEPT; source gate for original numerical Erdős C4 formula ACCEPT, London dependent corollary. New partial proof equality-c0-agent13.md establishes fixed private lists without bad private highs, h=0 under same hypothesis, independent lows with h>=2 or no bad private highs, and h=1 bad-private light-label restriction/all-light impossibility. Remaining c=0 mixed light/nonlight and low-edge cases. See problem README. New proofs require independent review.
 
 Original numerical theorem promoted with scoped gate; one distinct count. Companion new partial proof remains unreviewed.
+
+Second equality checkpoint: independent-lows-complete-agent13.md proves full independent-low subclass classification at q=7,9,11,13; h=0 via no light with private partner + injection of nonbad labels, h=1 via no bad light W and K triangle/partition constraints. Remaining nonpolarity requires c=0 and a low-low edge. Independent review pending.
