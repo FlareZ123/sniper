@@ -10,6 +10,10 @@ Let c_p(m,n) be the optimal ratio ||sum A_i||_p / ||sum |A_i|||_p for m complex 
 
 The earlier [explicit trace-endpoint bound](im-results/near-one-rank-gap-agent7.md) remains a quantitative companion for 1<p<=1+10^-6: uniform rank-one second-order coefficient <=15625/70688, fixed rational real witness >0.2222946646678. [Exact rational checker](sims/check-near-one-agent7.py). Its qualitative gap is subsumed by the all-p proof.
 
+## Critic audit and quantitative dimension gaps
+
+[Critic ACCEPT and finite dual certificate](im-results/quantitative-augmentation-critic-20261202.md) independently establishes the central augmentation lemma at the pinned Agent 7 proof revision. For normalized B,Z and a singular effect, let delta be the squared distance of Z B^(1/2)v from the image of the effect's range. The explicit augmentation gain is at least (1/2)[delta/(2(3m-2)(m+2)^2)]^(p/(p-1)). Recursive positive bounds hold for every adjacent dimension gap. For m=2 and a rank-one maximizing spectral ratio x_p, an explicit delta_p gives c_p(2,3)-D_{p,2} >= (1/2)(delta_p/128)^(p/(p-1)), even for real 3x3 matrices versus complex rank-one pairs. In particular liminf as p approaches 2 from below of (2-p) log(gap) >= -4 log(1+sqrt(2)). This is a lower bound, not a sharp asymptotic. The Critic audit is not one of the two persistent-identity reviews; the quantitative extension also awaits review.
+
 Next: two independent mathematical reviews at pinned proof revision, full-source priority assessment, then Director disposition. Mathematically the next open obligations are exact c_p(m), rates of dimension convergence, and quantitative rank gaps near p=2.
 
 
