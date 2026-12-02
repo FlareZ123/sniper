@@ -84,3 +84,16 @@ for r in range(2,6):
    I=tuple(range(r));J=tuple(s+gap*j for j in range(r));assert coefdet(I,J,d)>0,(r,s,d,gap)
    count+=1
 print('uniform-band checks',count,flush=True)
+
+# Hermite sign-region theorem at r=64, minimal admissible shift.
+cert=old=0
+for k in range(1,14):
+ for eps in (0,1):
+  d=2*k+eps;s=k+eps
+  if 64*(2*s-2*k+1)>=3*d*(d-1):old+=1;continue
+  D=prod(2*s-2*j-1 for j in range(k))
+  assert (4*2**eps)**8*(d-1)**(8*k)*2**d < (4**k*D)**8
+  cert+=1
+assert (cert,old)==(21,5)
+assert 4*9**14<10**14
+print('Hermite sign-region exact small-case inequalities',cert,'prior',old)

@@ -6,7 +6,9 @@
 
 Take the natural affine effective weights g_i=a(i+1) and z=0. Let D be the F-Hankel minor for arbitrary strictly increasing nonnegative row and column index lists I,J of length r. Put m=I_0+J_0. Assume m>=1, so that D=x^r times an f-minor, where f_n=F_(n+1)/x. Set s=m-1.
 
-For every integer d>=2, let kmax=floor(d/2). If
+**Stronger large-order theorem:** for every r>=64, every d>=2 and every s>=ceil(d/2), the coefficient of x^(r+d) in D is strictly positive at a=1 (nonnegative in a by homogeneity). In other words all normalized f-bands through d=2s are positive, with no additional order/degree inequality. Section 5 proves this using the real zeros of Hermite polynomials.
+
+For every integer d>=2, let kmax=floor(d/2). For arbitrary orders, if
 
     s >= ceil(d/2),  and
     r(2s-2kmax+1) >= 3d(d-1),
@@ -127,8 +129,59 @@ Now C_d=E[U^d]/d!, with U the sum of r independent uniform [0,1] variables, as f
 
 Put theta=2d(d-1)/(rL). The normalized negative contribution is bounded by sum_(k odd>=1) theta^k/k!, which is at most 18/25 when theta<=2/3: its initial term is <=2/3 and successive odd terms have ratio <=(2/3)^2/6=2/27. Thus the x^d coefficient is at least (7/25)D0 C_d>0 under rL>=3d(d-1). This proves the claimed positive coefficient for f-minors. The original minor equals x^r times an f-minor after subtracting one from a positive-minimum index list. Restoring a by homogeneity establishes the theorem.
 
-## 5. Exact diagnostics and remaining limitations
+## 5. Hermite sign-region argument: all bands d<=2s at orders r>=64
 
-[Exact Python replay](../sims/ramanujan-zero-uniform-bands-agent16.py) checks 256 integral coefficient identities through j=30, 1651 direct row/multiplier identities, 390 inverse-power determinant inequalities (orders 2..6, shifts 1..8, three gap patterns, powers up to 4), and 72 full determinant coefficient tests for d=2..10 at admissible shifts and orders 2..5. All passed. These checks are independent of the analytic arguments and are not an extrapolation to unbounded order.
+The preceding proof discarded positive even inverse-degree terms independently of their cancellation with the negative terms. A better argument bounds only the region where the entire signed coefficient is negative.
 
-The uniform theorem leaves smaller shifts/order for high d, the F_0 corner beyond known low bands, and mixed positive z open. The spectral estimate is exact and may support stronger root-degree ranges using Hermite polynomial cancellations rather than discarding all even inverse-degree contributions.
+In the product integral from section 1 let u_i be independent uniform [0,1] variables, independent of the node ensemble. Define
+
+    U=sum_i (1-u_i), Q=sum_i (1-u_i^2)/t_i <= p1=sum_i 1/t_i,
+    d=2k+epsilon, epsilon in {0,1}.
+
+The x^d coefficient divided by D0 is E[H_d(U,Q)]/d!, where H_d is the monic probabilists' Hermite polynomial with variance parameter Q, defined by exp(Ux-Qx^2/2). For Q=1 the recurrence H_(j+1)(U,1)=U H_j(U,1)-j H_(j-1)(U,1) identifies H_d as the characteristic polynomial of the symmetric d-by-d Jacobi matrix with off-diagonal sqrt(j), j=1,...,d-1. Thus its roots are real, symmetric in sign, with a zero root when d is odd. The squared positive roots lambda_l satisfy
+
+    0<lambda_l<=Lambda=4(d-1), sum_(l=1)^k lambda_l=d(d-1)/2.
+
+The bound follows from the maximum row sum of the Jacobi matrix; the sum follows from half the trace of its square. Homogeneity gives
+
+    H_d(U,Q)=U^epsilon prod_(l=1)^k (U^2-lambda_l Q).
+
+If H_d(U,Q)<0, at least one factor is negative, so U^2<=Lambda Q and every absolute factor is at most Lambda Q. Since 0<=U<=r, the negative contribution to the expectation is at most
+
+    N = r^epsilon Lambda^k E[p1^k]
+      <= r^(k+epsilon) [4(d-1)]^k / D_(s,k),
+    D_(s,k)=prod_(j=0)^(k-1)(2s-2j-1).
+
+There is a uniformly large positive region: U>=r/2 has probability at least 1/2 by symmetry, and p1<=2r/(2s-1) has probability at least 1/2 by Markov's inequality and section 3. The two events are independent, hence their intersection has probability at least 1/4. On this intersection, set
+
+    eta=32(d-1)/(r(2s-1)) <= 32/r <= 1/2
+
+using s>=ceil(d/2) and r>=64. Then every t_l=lambda_l Q/U^2 lies in [0,eta], and sum_l t_l/eta <= sum_l lambda_l/Lambda=d/8. Concavity of log(1-t) on [0,eta] gives log(1-t_l)>=(t_l/eta)log(1-eta), so
+
+    prod_l (1-t_l) >= (1-eta)^(d/8) >= 2^(-d/8).
+
+Thus the positive contribution is at least P=(1/4)(r/2)^d 2^(-d/8), and it suffices to show
+
+    N/P <= 4*2^epsilon [16(d-1)/r]^k 2^(d/8) / D_(s,k) < 1.    (3)
+
+The bound improves as r or s increases, so use r=64 and s=k+epsilon. For k>=14, D_(s,k)>=(2k-1)!! (2k+1)^epsilon, and the concavity of log on each interval [j-1,j] yields
+
+    log((2k-1)!!) = sum_(j=1)^k log(2j-1)
+        >= integral_0^k log(2v) dv = k log(2k)-k.
+
+Hence (2k-1)!!>=(2k/e)^k>(2k/3)^k. As (d-1)/4<=k/2, inequality (3) is bounded above by
+
+    4 (3/4)^k 2^(k/4) [2*2^(1/8)/(2k+1)]^epsilon
+       <= 4 (9/10)^k < 1  (k>=14),
+
+where 2^(1/4)<6/5 and 2*2^(1/8)<3. The remaining 1<=k<=13 are exact finite inequalities: the five pairs (k,epsilon)=(1,0),(1,1),(2,0),(2,1),(3,1) already satisfy section 4's criterion at r=64,s=k+epsilon. For the other 21 pairs, raising (3) at these parameters to the eighth power reduces it to the integer inequality
+
+    (4*2^epsilon)^8 (d-1)^(8k) 2^d < (4^k D_(s,k))^8.
+
+The [replay](../sims/ramanujan-zero-uniform-bands-agent16.py) checks all 21 explicitly. This proves E H_d(U,Q)>0 at every order r>=64 and every shift s>=ceil(d/2), all gaps. Unlike section 4, no degree/order relation beyond the basic moment-multiplier validity condition remains. The theorem is unbounded both in order and in d.
+
+## 6. Exact diagnostics and remaining limitations
+
+[Exact Python replay](../sims/ramanujan-zero-uniform-bands-agent16.py) checks 256 integral coefficient identities through j=30, 1651 direct row/multiplier identities, 390 inverse-power determinant inequalities (orders 2..6, shifts 1..8, three gap patterns, powers up to 4), and 72 full determinant coefficient tests for d=2..10 at admissible shifts and orders 2..5, as well as the 21 exact integer inequalities in section 5 (and the five complementary small cases). All passed. These checks are independent of the analytic arguments and are not an extrapolation to unbounded order.
+
+The uniform theorems leave d>2s, smaller orders at low shifts for high d, the F_0 corner beyond known low bands, and mixed positive z open. The spectral estimate and Hermite sign-region method may support still stronger ranges or companion measures.
