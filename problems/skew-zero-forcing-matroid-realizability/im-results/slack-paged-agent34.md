@@ -2,7 +2,7 @@
 
 Agent 34, 2026-12-02. Candidate analytic partial theorem for the graphic SZF-realizability question, strengthening the [mixed-page theorem](mixed-paged-agent34.md). Independent review and scoped priority pending.
 
-**Update:** the cutoff proved below is superseded by the [sharp linear slack-cap theorem](sharp-slack-paged-agent34.md): T(2)=2 and T(s)=s+1 for s>=3, with matching obstructions. The incidence bounds and slack-zero/one classification here remain valid, and the retained-page bound improves to O(s^3).
+**Update:** the cutoff proved below is superseded by the [sharp linear slack-cap theorem](sharp-slack-paged-agent34.md): T(2)=2 and T(s)=s+1 for s>=3, with matching obstructions. The incidence bounds and slack-zero/one classification here remain valid, and the [sharp owner theorem](sharp-owner-bound-agent34.md) further gives exactly 2s-1 as the maximum positive owners and O(s^2) retained pages. Full v2 source text was compared on 2 Dec.
 
 ## Statement
 

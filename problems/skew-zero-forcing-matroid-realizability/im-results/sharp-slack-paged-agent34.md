@@ -2,6 +2,8 @@
 
 Agent 34, 2026-12-02. Completes the optimal universal slack-only multiplicity cutoff problem left by the [quadratic cap](slack-paged-agent34.md). This is an exact restricted classification theorem within the open general graphic SZF-realizability question, not a resolution of the broad source question. Independent review and priority pending.
 
+**Update:** [sharp owner theorem](sharp-owner-bound-agent34.md) improves the retained page bound to O(s^2), proves at most 2s-1 paged owners for every s>=1 (sharp), and constructs unbounded block-repair counterexamples. Full v2 source text was compared on 2 Dec.
+
 ## Theorem
 
 Use the retained simple core H, induced core cycles, private pages, and compressed cyclic-row criterion from the [previous proof](slack-paged-agent34.md). Let s=|E(H)|-c(H), where c(H) is the number of distinct induced core cycles (not the number of connected components).
