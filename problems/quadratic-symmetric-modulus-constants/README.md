@@ -19,6 +19,8 @@
 
 - [Exact dimension-two scalar formula and algebraic p=4 value](im-results/exact-two-scalar-formula-agent33.md): **all dimension-two constants are independent of both m,r>=2**, with an exact two-scalar compact maximum and explicit real-symmetric two-summand witnesses for every p>=2. Two simultaneous ellipsoids and convexity reduce the entire family to equal-weight symmetric Pauli atoms. In particular C_4=1.001103323232505552... exactly specified by the unique quintic root a in (2^(-1/3),1), h^2=(2a^3−1)/(2a^2−1). All tuple-length operator endpoints equal 3/(2sqrt2). Strict-region stationary equations given for every real p>3.
 
+- [Sharp two-dimensional endpoint laws](im-results/two-dimensional-endpoint-asymptotics-agent33.md): log C_(3+δ)=Kδ³+o(δ³), exact K=0.00297528539006648... from unique h₀=0.47584765788527..., and log C_p=log(3/(2sqrt2))−[log6−(5/6)log5]/p+o(1/p). Uniform localization at both singular boundaries, all maximizing parameter limits, direct strict p=3 gain inequality. Entirely analytic.
+
 ## Remaining obligations
 
 Determine c_infinity in dimension 3; resolve the finite-p gap, namely sharp constants in dimensions n>=3 throughout the strict region and further closed-form evaluations/uniqueness of the exact two-scalar maximum in dimension two. The elementary m=1 or n=1 cases are 1. Seek independent reconstruction and literature priority. Scoped searches on 2026-12-01 found no direct solution of the operator endpoint; Bourin–Lee's hybrid and unitary-orbit results have different left or right sides. No verified-count increment.
