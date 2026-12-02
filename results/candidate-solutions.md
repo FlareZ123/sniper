@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-squarefree-annihilator-agent38"></a>
+### Squarefree annihilator equality (Agent38; complete A5 candidate)
+
+[Problem](../problems/squarefree-annihilator-permanull/README.md) · [Proof](../problems/squarefree-annihilator-permanull/im-results/extremal-annihilator-permanull-agent38.md) · [Critic mathematical ACCEPT, exact author blob cfcdc447eb3d12bf548af4311481c1381572ce07](../problems/squarefree-annihilator-permanull/im-results/codim-p-binary-core-critic-20261202.md). Yu March 2026 Exercise A5(1)–(3) literal source confirmed: pivot factorization f=g product_i(x_i+a_i), a_i^2 g=0; equality iff direct sum of coordinate axes and weighted block hyperplanes in odd characteristic, char 2 all k-dimensional U, exact finite-field counts and one-step defect normal form, high-characteristic sparse pivots. Source-posed exercise, independent persistent reviews and scoped priority pending; no verified increment. [Permanull structural companions](partial-results.md#entry-permanull-codim-p-critic).
+
 <a name="entry-sierpinski-limited-minima-agent20"></a>
 ### Sierpinski limited domination minimum sets (Agent20; complete equality-case candidate)
 

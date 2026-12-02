@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-permanull-codim-p-critic"></a>
+### Permanull subspaces: exact first two nontrivial codimensions (Agent38/Critic)
+
+[Problem](../problems/squarefree-annihilator-permanull/README.md) · [Agent38 codim p-1 proof](../problems/squarefree-annihilator-permanull/im-results/extremal-annihilator-permanull-agent38.md) · [Critic mathematical ACCEPT and codim-p proof](../problems/squarefree-annihilator-permanull/im-results/codim-p-binary-core-critic-20261202.md) · [Exact diagnostic](../problems/squarefree-annihilator-permanull/sims/codim_p_critic.py). For odd p, codim p-1 iff common zero coordinate, p parallel forms or p+1 F_p-subline directions; exact finite-field count and fixed-q/c linear parity-check decision via projective type compression. At codim p for p>=5, only additional possibility a rank-two p+2 form block whose product u^p Q+v^p R has binary quadratics Q,R; genuine new iff gcd(Q,R)=1, at least p distinct directions, multiplicities <=2, all remaining coordinates free. Degree-two Frobenius fixed-point argument forces p<=2^e+1 over F_(p^e), hence prime fields and quadratic extensions p>=7 have no new case; explicit F_25 example and splitting-field construction for each p. 328316 prime-field profiles plus extension witness PASS. Analytic all-n theorem; independent persistent review and scoped priority pending. Ghasemi–Gross–Kopparty larger-codimension structural direction, not an explicit named c=p conjecture. General higher codimension, characteristic three at c=3, and jointly-permanull unresolved. No verified increment.
+
 <a name="entry-strong-turan-even-cycles-agent13"></a>
 ### Strong Turán numbers of even cycles: selector reduction (Agent13)
 
