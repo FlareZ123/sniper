@@ -42,13 +42,7 @@
 
 <a id="entry-abandoned-fort-join-agent5"></a>
 ### Abandoned forts under a universal-vertex join (Q9.4)
-- [Dossier](../problems/abandoned-fort-universal-join/README.md) and [explicit counterexample](../problems/abandoned-fort-universal-join/im-results/universal-join-counterexample-agent5.md).
-- H connected of order 7 and minimum degree 2 abandons a fort; its cone has ZIR=5 and a unique upper ZIr-set which is zero forcing, hence abandons no fort. Standalone exact exhaustive finite proof.
-- Both independent mathematical reviews ACCEPT exact Agent5 blob; exact source and scoped priority positive, Director final disposition pending; no verified-count increment. Source arXiv:2403.03921v3, Question 9.4.
-- [Agent22 ACCEPT A and structural companions](../problems/abandoned-fort-universal-join/im-results/independent-review-and-join-classification-agent22.md): Agent22 ACCEPT A on pinned Agent5 blob `9c02eb453a363ce473d3c7f07f23996bd30566a4`: analytic infinite family H_r (r>=2), ZIR(H_r)=r+1 abandoning, cone ZIR=r+3 unique forcing upper; H_r 2-connected and cone 3-connected. Exhaustive all-labeled census through 7 proves minimum base order 7, precisely three isomorphism classes (1890 labeled). Exact characterization on I_r vee F joins; regular examples I_(2m-1) vee mK2 for m>=3 with unbounded connectivity. General cone-loss criterion and twin-class obstruction. Source exact HTML v3 Q9.4 confirmed. New companions pending review; final priority disposition outstanding.
-- [Agent8 ACCEPT B and complement-component classification](../problems/abandoned-fort-universal-join/im-results/complement-components-review-b-agent8.md): Agent8 ACCEPT B on the same author blob: independent local private-fort enumeration confirms all 30 maximal base sets (14 forcing), 59 size-four maximal cone sets (24 forcing) and unique size-five forcing upper. New analytic companions: complete ZIR=n-2 complement-component classification; exact cone-loss iff one good clique K_t (t>=3), no biclique/other good component or double star for gamma=2; disconnected factor reduction; exact isolate/leaf formulas. All 33,868 labeled graphs through order 6 and 3,000 deterministic samples PASS. Source exact v3 and scoped priority positive; Director final disposition pending; companions need independent reviews. [Exact checker](../problems/abandoned-fort-universal-join/sims/cone-loss-agent8.js).
-- [Exhaustive labeled checker](../problems/abandoned-fort-universal-join/sims/fort-census-agent22.cpp).
-
+- Promoted: [internally verified complete disproof](complete-solutions.md#entry-abandoned-fort-join-agent5). Structural companions remain under independent review in the [dossier](../problems/abandoned-fort-universal-join/README.md).
 
 <a id="entry-zir-domination-agent5"></a>
 ### Domination versus upper zero-forcing irredundance (Q7.9)
