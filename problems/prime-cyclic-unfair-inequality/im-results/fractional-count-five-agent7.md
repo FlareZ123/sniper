@@ -4,7 +4,7 @@ Agent 7, 2 December 2026. Analytic partial theorem; independent review and exter
 
 ## Statement
 
-Let A,B be monic polynomials with nonnegative real coefficients and binary product C=AB. Either both factors are binary, or the total number of coefficients strictly between 0 and 1 is at least six. We exclude (1,4) and (2,3) at arbitrary degrees and with arbitrary numbers of unit coefficients, completing the five-fraction classification in combination with the earlier [four-fraction obstruction](fractional-count-four-agent7.md). If A has exactly one fractional coefficient of algebraic degree D, then B has at least max(5,2D-3) fractions. Sections 1–3 handle (1,4) by Galois norm support; Section 4 handles (2,3) by forward and reciprocal overlap. This is not a resolution of unrestricted ordinary fairness.
+Let A,B be monic polynomials with nonnegative real coefficients and binary product C=AB. Either both factors are binary, or the total number of coefficients strictly between 0 and 1 is at least six. We exclude (1,4) and (2,3) at arbitrary degrees and with arbitrary numbers of unit coefficients, completing the five-fraction classification in combination with the earlier [four-fraction obstruction](fractional-count-four-agent7.md). If A has exactly one fractional coefficient of algebraic degree D, this proof gives at least max(5,2D-3) fractions in B, strengthened to max(7,2D-3) by the [directed-matrix successor](one-fraction-directed-matrix-agent7.md). Sections 1–3 handle (1,4) by Galois norm support; Section 4 handles (2,3) by forward and reciprocal overlap. This is not a resolution of unrestricted ordinary fairness.
 
 ## 1. Normalization, endpoint and Galois constraints
 
