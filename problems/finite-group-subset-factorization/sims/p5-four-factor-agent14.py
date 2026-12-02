@@ -43,3 +43,16 @@ for j,h in enumerate(H):
  vals=[(P[mm(h,H[k])]+mv(h,v)[0])%p for k,v in zip(ks,w) if mm(h,H[k]) in P]
  assert sorted(vals)==list(range(5))
  print(j,''.join(map(str,vals)))
+# Refine the same witness: B=B1 B2, D=D1 D2, without changing ABCD.
+B1=[((0,0),I),((3,0),H[9])]
+B2=[((0,0),I),((0,0),H[1])]
+D1=[((0,1),H[9]),((0,0),H[7]),((4,2),H[2]),((2,1),H[8]),((0,0),H[4])]
+D2=[((0,0),I),((1,3),H[19])]
+assert {mul(b,c) for b,c in product(B1,B2)}==set(B)
+assert {mul(b,c) for b,c in product(D1,D2)}==set(D)
+S={((0,0),I)}
+for F in (A,B1,B2,C,D1,D2):
+ T={mul(s,f) for s in S for f in F};assert len(T)==len(S)*len(F)
+ S=T
+assert S==G
+print('PASS: refined prime word',tuple(map(len,(A,B1,B2,C,D1,D2))))

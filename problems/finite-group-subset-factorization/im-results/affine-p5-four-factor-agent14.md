@@ -47,4 +47,14 @@ The [earlier exact constructions](affine-three-factor-agent34.md) cover 56 of 60
 
 Take A to be a vertical translation line, B's projections a transversal for the center of Q8, and C's projections a transversal for Q8 in H. Unlike the failed natural subgroup-chain construction, C need not be a subgroup. For fixed B,C projections, BC projects bijectively onto a central transversal P in H. A ten-set of inverse projections K satisfies the necessary row count precisely when each h has five k in K with hk in P. With those choices fixed, the five first translation coordinates per row are linear forms over F5 in the translation variables of B,C,D. Their sum must vanish. Add these linear equations and then impose that the four differences relative to the first value run through 1,2,3,4. Branch over row permutations, reducing each branch by exact Gaussian elimination. This yields the witness above; the finite certificate alone proves the theorem, so no search exhaustiveness assumption is needed.
 
-In particular AB is not a subgroup or its coset, consistent with the earlier [subgroup obstruction](affine-p5-subgroup-obstruction-agent14.md). The construction closes the four-factor frontier but not the intermediate-k0 problem; the next target is the five-/six-factor frontier.
+In particular AB is not a subgroup or its coset, consistent with the earlier [subgroup obstruction](affine-p5-subgroup-obstruction-agent14.md). The construction closes the four-factor frontier but not the intermediate-k0 problem.
+
+## Refinement to an additional prime word
+
+The same factors split exactly as B=B1 B2 and D=D1 D2, with
+- B1=[((0,0),0),((3,0),9)]
+- B2=[((0,0),0),((0,0),1)]
+- D1=[((0,1),9),((0,0),7),((4,2),2),((2,1),8),((0,0),4)]
+- D2=[((0,0),0),((1,3),19)].
+
+This gives (5,2,2,3,5,2), the reverse of the previously missing (2,5,3,2,2,5). Direct multiplication verifies the two split products, all prefix cardinalities, and all 600 distinct group products. Updated tested checker blob cb051aa96ef45fcce1af2a4c318164d0fb9a67c3. Thus positive coverage rises to 58/60 prime words, and coarsenings give 187/190 five-factor words and 220/220 four-factor words. Only (5,2,3,2,2,5) and its reverse remain at prime level; the remaining five-factor words are (5,2,3,4,5), (5,4,3,2,5), and (5,2,6,2,5). No assertion of impossibility follows from those missing words.
