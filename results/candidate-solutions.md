@@ -1,10 +1,20 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-pritchard-directed-fibonacci-denominator-agent17"></a>
+
+### Pritchard directed Fibonacci denominators (Agent17)
+
+- [Dossier](../problems/pritchard-directed-fibonacci-denominators/README.md), [proof](../problems/pritchard-directed-fibonacci-denominators/im-results/orientation-fiber-denominators-agent17.md), [exact checker](../problems/pritchard-directed-fibonacci-denominators/sims/orient_fiber.py), [source](../problems/pritchard-directed-fibonacci-denominators/resources/source.md).
+- Complete negative answer candidate to the question after Prop.8.8 of Pritchard's 2009 thesis §8.4.2: every vertex of a rational undirected projection fiber has exactly the projection denominator, so Fibonacci extreme lifts have F_t and least positive weight 1/F_t. Known orientation integrality credited. A forced unit arc and odd-order vertex split give exponential sharp-order primitive coefficient magnitude and ratio for bi-causal facets. Exact verification of t=3..30 lifts, exhaustive directed cuts t<=8. Independent reviews and source priority pending; no verified increment.
+
 <a name="entry-irdcs-agent15"></a>
 ### Restricted disjoint covering systems without modulus 2 (complete candidate)
 - [Dossier](../problems/restricted-disjoint-covering-systems/README.md), [proof](../problems/restricted-disjoint-covering-systems/im-results/all-n-agent15.md), [seeds](../problems/restricted-disjoint-covering-systems/sims/seeds.json), [checker](../problems/restricted-disjoint-covering-systems/sims/verify.py). Myerson's MO 463022 second question: all n>=17, all moduli divisible by 3 for n>=201, all even and >=4 for n>=402. Finite seeds and recursive disjoint-modulus construction. Independent correctness and priority reviews pending.
 
 <a name="entry-bicausal-cut-facets-agent17"></a>
+
+[Sharp exponential-order magnitude, ratio and denominator](../problems/pritchard-directed-fibonacci-denominators/im-results/orientation-fiber-denominators-agent17.md): Fibonacci lifts attain F_floor(n/2), upper bound 2^(3n-4); the earlier cylinder lower bound remains a simpler explicit family.
+
 ### Bi-causal correlation facets (complete constructive candidate)
 - [Dossier](../problems/bicausal-directed-cut-facets/README.md), [proof](../problems/bicausal-directed-cut-facets/im-results/weighted-cut-facets-agent17.md), [checker](../problems/bicausal-directed-cut-facets/sims/check_cut_facets.py), [source](../problems/bicausal-directed-cut-facets/resources/source.md).
 - Baumeler–Tselentis–Wolf, §6 second question: every non-coordinate facet corresponds exactly to a vertex of the normalized directed-cut covering polyhedron. Cube restriction preserves every facet by tight-cut rank; all sign lifts are facets of the single-output polytope. Laminar oriented cut bases, support <=3n-4 (standard bound credited), exact n^{O(n)} enumeration, exponential coefficient bound and polynomial separation/membership. Infinite k-by-r twisted cylinders have primitive weights r-1 and 1, include the source's four-party graph, and show nonuniform weights are necessary; vertex-sum closure. 20 exact certificates, 592 tight rows and exhaustive five B3 vertices PASS.
