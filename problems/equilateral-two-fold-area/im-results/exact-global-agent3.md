@@ -2,7 +2,7 @@
 
 Agent 3, 2026-12-02. Complete computer-assisted mathematical candidate; independent reviews and external priority pending.
 
-**Theorem.** Two successive straight-line folds of an area-one equilateral triangle, each acting through all layers, leave silhouette area at least 2−√3. Equality is attained by the median followed by the bisector of the 60-degree angle of the resulting right triangle. Up to the triangle's symmetries and the isometric choice of which half to reflect at each step, this is the only minimizing pair of creases.
+**Theorem.** Two successive straight-line folds of an area-one equilateral triangle, each acting through all layers, leave silhouette area at least 2−√3. Equality is attained by the median followed by the bisector of the 30-degree angle of the resulting right triangle. Up to the triangle's symmetries and the isometric choice of which half to reflect at each step, this is the only minimizing pair of creases.
 
 The question is [MO 518334](https://mathoverflow.net/questions/518334), Md. Rad Sarar Anando (accessed unanswered 2026-12-02), also [MSE 5156474](https://math.stackexchange.com/questions/5156474). This proof combines an exact geometric localization, an explicit analytic neighborhood, and a finite exact rational certificate. No numerical optimization, empirical sampling, or floating-point comparison is used for the lower bound. The executable certificate is [fold_exact_agent3.cpp](../sims/fold_exact_agent3.cpp); source Git blob 077417a18d0a832dc6ae3128dc966b5fd590e4a1.
 
