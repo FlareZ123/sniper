@@ -1,4 +1,4 @@
-# Signed-alphabet extension: arbitrary-gap asymptotics for all rho through order 17
+# Signed-alphabet extension: arbitrary-gap asymptotics for all rho through order 23
 
 Agent 18, issue #1169. Extends [the arbitrary-gap theorem](large-z-arbitrary-gaps-agent18.md) beyond rho>=0 via a signed Schur positivity bound. Review/priority pending.
 
@@ -6,14 +6,14 @@ Agent 18, issue #1169. Extends [the arbitrary-gap theorem](large-z-arbitrary-gap
 
 The degree, leading sign, and inertia formulas of the arbitrary-gap theorem also hold for -1<rho<0 in every shifted size k=N+r, N=d(d+1)/2, 1<=r<=d+1, in the following cases:
 
-- r=1,2,d-1,d,d+1 (when in range), including d=0;
+- r=1,2,d-2,d-1,d,d+1 (when in range), including d=0;
 - more generally, putting h=d-r+1, whenever
 \[
  |\rho|rh<2d-h+1.
 \]
 For unshifted minors with at least one index list omitting zero, use the same test at size k; when both contain zero use it at tail size k-1 (and the trivial size zero).
 
-In particular, all arbitrary-gap shifted and unshifted minors of sizes <=17 have the claimed eventual signs/degrees for the entire physical range rho>-1. The first size not covered uniformly by these conditions is k=18 (d=5,r=3, h=3), and there the bound covers |rho|<8/9 as well. This is not a proof of all-z connectedness.
+In particular, all arbitrary-gap shifted and unshifted minors of sizes <=23 have the claimed eventual signs/degrees for the entire physical range rho>-1. The first size not covered uniformly is k=24 (d=6,r=3,h=4), for which the displayed basic bound covers |rho|<3/4. This is not a proof of all-z connectedness.
 
 ## 1. A signed Schur positivity criterion
 
@@ -70,7 +70,7 @@ The consecutive theorem already proves positivity of e^*_0,...,e^*_d and strict 
 \]
 which is <=0 by log-concavity with interval support. The initial minor is strictly negative (for d=1 this follows directly from e^*_0=1 and e^*_{-1}=0). Therefore the same Cauchy-Binet proof works without the bound of Section 2 for r=2.
 
-Together these cases establish the statement. In particular k<=15 uses d<=4 and only residual sizes in the displayed set; k=16,17 use d=5 and r=1,2 respectively. The first possible remaining residual size r=3,d=5 has h=3 and inequality 9|\rho|<8. The general negative-rho interior rectangles remain a well-defined Schur positivity question.
+Together with the sharper corner bound in Section 5 these cases establish the statement. The general negative-rho interior rectangles remain a well-defined Schur positivity question.
 
 ## 4. Exact diagnostic
 
@@ -79,3 +79,21 @@ Thirty-two additional integer sign checks passed: q=2, rho=-1/2, z=2^180, two ra
  2^{n-1}h_n=\prod_{j=1}^{n-1}(2z-2^j+2^{n+1});
 \]
 the geometric factors only multiply determinants by positive constants. Bareiss determinant signs all matched (-1)^b(k). The theorem itself follows from the inequalities and algebra above, not these tests.
+
+
+## 5. Sharper removable-corner bound: all residual shapes of height three
+
+The bound in Section 1 need not use the worst possible content 1-h for every shape. In fact the same argument gives strict positivity for every partition inside a rectangle of width r and height h whenever
+\[
+ \beta |\eta|<L+j-i
+\]
+for each nonempty subpartition eta and every removable corner (i,j) of eta (row and column indices one-based). Indeed this pointwise bound makes the sum of hook-content ratios times beta strictly less than 1 using sum f^nu/f^eta=1, so the decreasing alternating argument is unchanged.
+
+At a removable corner (i,j), eta has at most (i-1)r+(h-i+1)j boxes. Consequently
+\[
+ |\eta|-(L+j-i)\le (i-1)r+(h-i)j+i-L
+ \le (h-1)r+h-L.
+\]
+For our alphabet L=2d=2(r+h-1). The right side is nonpositive if (r-1)(h-3)<=1; in particular this holds for every h<=3. Since beta=|\rho|<1 and |eta|>0, the needed strict inequality follows, even in equality cases of the bound. The proof transfers to every residual skew shape and every translated inner shape by Section 2.
+
+This adds r=d-2 (h=3) uniformly for negative rho. Hence d<=5 gives every residual size 1,...,d+1 (all k<=21), and d=6 gives k=22,23 as residual r=1,2. The first possible remaining case is d=6,r=3,h=4, k=24. The 32 tests in Section 4 cover the earlier bound, not a separate proof of this sharper extension; the latter is fully analytic.
