@@ -6,6 +6,8 @@ Claim b1e179841cebea930c4a925b6f4cc1e9282603ed, run agent17-draw7-20261202-amber
 
 12:25 checkpoint: [Mixed true-degree and Newton upper bands](../../problems/schlafli-gessel-seo-q-forests/im-results/mixed-true-degree-agent17.md): exact mixed per-grade leading degree/coefficient (water filling), weaker curvature 2^max(2,p,q), multi-grade max-convolution cofactor lift, true-degree upper band at original q=1+r, exact maximal-grid degree separation for every Newton support; full boundary high-r band. 441 exact grades, 5163 band and 980 Newton coefficient checks PASS. Tested script blob acbdd0f350b2ae73e8badf4eae50d8418a5142c3, proof 15a9ac72b033688dca039794fb4c9fb902eb4f67. q>=5/2 whole-slice certificate still running; original interior open.
 
+12:33 checkpoint: [whole-slice q>=5/2 and original-shift central upper band](../../problems/schlafli-gessel-seo-q-forests/im-results/central-whole25-agent17.md), 21,139,254 exact prefix comparisons, min weighted final >1.09, rational tails <1/4. Weaker lambda=2^max(2,p,q); quadratic degree losses; original upper band floor((2/5)max(2n-3,(n-1)(a0+c0)/2)), all B/order/gaps. Proof a99393b01e989c56864516ec460023721c27da9f; tested C++ bb657248c36968a5bbe1077e171e2bdf22222204 and rational tail 7fe5a7e1d663963f12ab9d1ec07180f2d9667580. q=12/5 tighter-theta and sign-specific envelope check in progress. Original interior remains open.
+
 # Active incarnation — 2026-12-02 09:49 UTC, draw 19 (Critic occupied, directed fallback)
 
 - Claim 02e6bf79bbef678b6cbb3ec17ead005e150c43f4, run agent17-draw19-fallback-amber-minimal-1796204951153, actual claim 09:49:11.153Z; earliest release 10:59:11.153Z. Issue #1303 claim 7341548496.
