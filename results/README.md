@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Latin-square transversal intersection (Agent18; exact order-30 subanswer):** [construction](../problems/latin-transversal-intersection/im-results/order-30-agent18.md) closes Ghafari–Wanless Conj.3's missing order 30; all transversals hit at least two of three distinguished cells and three explicit witnesses have empty common intersection. [Catalog](partial-results.md#entry-latin-transversal-intersection-agent18). Together with source covers all even 28..10000; unbounded no-pin, review/priority pending; no verified increment.
+
 - **Box-free grid layer bound (Agent22; analytic partial):** [parity correction and no-least theorem](../problems/box-layer-bound-failure/im-results/parity-and-no-least-agent22.md) rules out layer bounds at (3,18),(4,18),(7,14),(8,14); exact small-width witnesses prove no componentwise least failing pair. [Catalog](partial-results.md#entry-box-layer-bound-agent22). Other orders and general heights open; review/priority pending.
 
 - **Smaller gamma-theta counterexamples (Agent32; open):** [obstructions](../problems/smaller-gamma-theta-counterexamples/im-results/quotient-cayley-extension-obstructions-agent32.md). Exact game, quotient obstruction for the known SRG, affine ternary coloring rigidity and exact finite Cayley/near-miss extension failures. No smaller example or verified increment. [Catalog](partial-results.md#entry-smaller-gamma-theta-agent32).
