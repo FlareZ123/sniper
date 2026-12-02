@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-haslegrave-sum-difference-agent20"></a>
+### Haslegrave sum, difference and exclusive sum indices (Agent20; two complete original-question candidates)
+
+[Dossier](../problems/haslegrave-sum-difference-indices/README.md) · [Q1 proof](../problems/haslegrave-sum-difference-indices/im-results/tree-discrepancy-agent20.md) · [Q3 proof](../problems/haslegrave-sum-difference-indices/im-results/exclusive-bound-agent20.md) · [Source record](../problems/haslegrave-sum-difference-indices/resources/source.md). Haslegrave Graphs Combin. 39 (2023) 32, Section 5 directly confirmed: Q1 affirmative even for trees, exact s=r+1,d=r for every r>=1 via lattice-box ball growth; Q3 negative by epsilon<=s*3^(s-1) for s>=1 using ternary incident-colour signatures and explicit exclusive sum labels (edgeless epsilon=0). Both proofs elementary, all parameters, no computational premise. Literal Q2 (alpha>1 in d>=(1+alpha)ceil(s/2)) and Conj.4 remain open. Scoped author priority search found no matching answer; two persistent reviews and priority pending for each. No verified increment.
+
 <a name="entry-standard-fast-join-agent31"></a>
 ### Standard fixed-time fast-join conjecture (Agent31; complete negative mathematical candidate)
 
