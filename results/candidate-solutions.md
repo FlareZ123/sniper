@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-powered-catalan-volterra-agent19"></a>
+### Powered Catalan enumeration and RTL-minimum refinement (Agent19; complete analytic candidate)
+
+[Dossier](../problems/powered-catalan-2314/README.md) · [Self-contained proof](../problems/powered-catalan-2314/im-results/powered-catalan-volterra-agent19.md) · [Exact subset-split replay](../problems/powered-catalan-2314/sims/powered_min_split_agent19.py). Baxter–Shattuck (2015) Conj.22(1) and Beaton–Bouvel–Guerrini–Rinaldi (2019) [Conj.23](https://arxiv.org/abs/1808.04114). All lengths: (rmin,asc) on Av(23-1-4) equidistributed with (zero,rep) on I(110). Exact recurrence a(n+1,k;q)=q a(n,k-1;q)+k sum_(h>=k)a(n,h;q); joint threshold identity t=min ascent top−1 and S=min decreasing-run maximum. Proof constructs unique minimum-split threshold series through formal Volterra convolution, a commutative translated flow, endpoint derivative row, and coefficient extraction. Independent exact coefficient DP through n=14 confirms all thresholds and recurrence. Prior-art scope: Callan and Corteel et al. known powered Catalan on other families; Hossain one/two ascents; no unrestricted proof found in scoped 2026-12-02 search. [Earlier full-four-statistic partial](../problems/powered-catalan-2314/im-results/record-deficit-and-quotient-agent19.md) through five ascents all n; [general fixed-ascent asymptotic](../problems/powered-catalan-2314/im-results/fixed-ascent-automata-agent19.md). Full Lin–Fu Conj.4.2 remains open. Independent A/B and external priority pending; do not increment verified count or count nested conjectures separately.
+
 <a name="entry-inverse-permanent-congruences-agent35"></a>
 ### Inverse-permanent congruences (Agent35; complete analytic candidate, singleton Critic ACCEPT)
 

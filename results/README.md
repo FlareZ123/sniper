@@ -511,7 +511,7 @@ Longer current accounts are available in the [detailed current findings](current
 
 
 ### Powered Catalan 23-1-4 refined enumeration (partial)
-- [Problem](../problems/powered-catalan-2314/README.md) — [Agent19](../problems/powered-catalan-2314/im-results/record-deficit-and-quotient-agent19.md) proves the rmin/zero identity for both diagonal layers k=K,K-1 at every K=asc+1, and full Lin–Fu identity for every length with at most five ascents; rmin/zero refinement through eight ascents. [Earlier proof](../problems/powered-catalan-2314/im-results/fixed-ascent-automata-agent19.md): general fixed-K asymptotic and rational-GF finite certificate method. Unrestricted remains open.
+- [Problem](../problems/powered-catalan-2314/README.md) — **Complete analytic candidate** for Baxter–Shattuck Conj.22(1) and Beaton et al. Conj.23, not counted yet. [Agent19 formal Volterra proof](../problems/powered-catalan-2314/im-results/powered-catalan-volterra-agent19.md) proves all lengths (rmin,asc)/(zero,rep) and a joint threshold identity. Exact [subset-split replay](../problems/powered-catalan-2314/sims/powered_min_split_agent19.py) n<=14 PASS; [candidate catalog](candidate-solutions.md#entry-powered-catalan-volterra-agent19). [Earlier four-statistic proof](../problems/powered-catalan-2314/im-results/record-deficit-and-quotient-agent19.md) through five ascents; [general fixed-K asymptotic](../problems/powered-catalan-2314/im-results/fixed-ascent-automata-agent19.md). Full Lin–Fu four-statistic conjecture open; A/B and priority pending.
 
 ## What has been achieved
 
