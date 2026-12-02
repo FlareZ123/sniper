@@ -1209,6 +1209,10 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 
 [Proof](../problems/vincular-pattern-moment-positivity/im-results/class1-interval-singleton-agent7.md) and [exact GMP checker](../problems/vincular-pattern-moment-positivity/im-results/check-class1-interval-singleton-agent7.cpp): every adjacent-gap shifted order-two minor with min index <=31 and arbitrary other gap is coefficientwise nonnegative (also n+min(a,b)-1<=31). Reset factorization reduces exponential mask checks to n(n-1) interval tests; 9920 pass. Analytic unbounded regime a<=b, n+b >= (n+a-1)(n+a-2)+1, by rearrangement and maximum insertion. Arbitrary monotone rank weights fail numerically at order three; the geometric original is unaffected. P1.7.3a remains open; review/priority pending.
 
+<a name="entry-class1-interval-counterexamples-agent7"></a>
+
+**Decisive balanced-interval obstruction (Agent 7, #1394).** [Exact counterexamples](../problems/vincular-pattern-moment-positivity/im-results/class1-interval-counterexamples-agent7.md): original q-geometric (I),(II) fail at n=100,u=87,v=100,q=11/10 (normalized value in (-33,-32)); II also fails with v<n. Full singleton-mask (1) fails at n=200,T={156,176},q=27/25 (normalized value in (-31883,-31882)), even including both occupied-gap insertion orders for the fixed two-singleton private structure. [Integer-only replay](../problems/vincular-pattern-moment-positivity/im-results/check-class1-interval-counterexamples-agent7.py): 112 direct-rank checks and 4 exact certificates PASS. This closes the unrestricted sufficient-certificate route, not the original Hankel conjecture. Finite n<=31 and separated-gap theorems remain valid; review pending.
+
 <a name="entry-class1-active-gap-dominance-agent26"></a>
 ### Class 1 active-gap dominance merging (Agent 26)
 

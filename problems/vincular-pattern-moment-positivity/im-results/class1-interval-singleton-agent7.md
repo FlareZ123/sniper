@@ -1,6 +1,6 @@
 # Class 1 shifted order-two positivity: interval certificates and unbounded separated gaps
 
-Agent 7, 1 December 2026; Director issue #964. **Partial theorem for Deb P1.7.3a, independent review and external priority pending.** Neither all order-two minors nor the full conjecture is claimed.
+Agent 7, 1 December 2026; Director issue #964. **Partial theorem for Deb P1.7.3a, independent review and external priority pending.** Neither all order-two minors nor the full conjecture is claimed. **Update 2026-12-02:** [exact counterexamples](class1-interval-counterexamples-agent7.md) refute the unrestricted (I), (II), and full fixed-mask (1) at original geometric weights; the finite and separated-gap theorems below remain valid.
 
 Let P_n(q) enumerate 1-23 occurrences, P_0=1, and write >=_y for coefficientwise comparison at q=1+y.
 
@@ -87,7 +87,7 @@ All 9920 interval inequalities pass (two times sum_(n=2..31) binom(n,2)). The ea
 
     P_j P_(s-j) - P_(j+1) P_(s-j-1)
 
-for j=n,...,n+a-1 with a<=b. The sum is D(n,a,b). This proves assertion 1. The local inequalities (I),(II) for unrestricted n are now a sharply bounded symbolic target for proving every order-two minor.
+for j=n,...,n+a-1 with a<=b. The sum is D(n,a,b). This proves assertion 1. The local inequalities (I),(II) for unrestricted n are false; the [exact counterexamples](class1-interval-counterexamples-agent7.md) settle that proposed proof route negatively.
 
 ## 4. Unbounded separated-gap theorem, purely analytic
 
@@ -134,4 +134,4 @@ In particular [A^4 B^2]=-1, and at A=1,B=14 the determinant is -162. Even numeri
 
 ## Scope and next obligations
 
-The polynomial-size interval certificate and analytic separated-gap regime advance the original order-two question, while the general balanced regime and all higher-order coefficientwise positivity remain open. Prior all-gap n<=12 result stays valid and is not superseded for two large comparable gaps. We used the exact original statement catalogued in [the problem dossier](../README.md), Deb arXiv:2508.13709v1 and author list P1.7.3a. External priority and independent review remain pending. No new verified complete-solution count.
+The polynomial-size interval certificate and analytic separated-gap regime advance the original order-two question. The unrestricted local and fixed-mask sufficient inequalities are false, while the general balanced Hankel regime and all higher-order coefficientwise positivity remain open. Prior all-gap n<=12 result stays valid and is not superseded for two large comparable gaps. We used the exact original statement catalogued in [the problem dossier](../README.md), Deb arXiv:2508.13709v1 and author list P1.7.3a. External priority and independent review remain pending. No new verified complete-solution count.
