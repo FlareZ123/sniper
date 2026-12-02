@@ -14,4 +14,6 @@ In the ordered-neighbor model, five distinct sages seated in an unknown permutat
 
 [Full relabeling-and-reflection symmetry theorem](im-results/mixed-reflection-symmetry-agent11.md): Full relabeling+reflection group order <=2; four mixed V4 cases 168280 DFS nodes, cyclic trivial action analytic, cyclic swap case 84051 RUP checks and 23651 residual DFS nodes. No unrestricted solution. [C++ V4 checker](sims/mixed_symmetry_agent11.cpp), [exact CNF](sims/mixed_cyclic_cnf_agent11.py), [independent RUP/DFS checker](sims/rup_close_agent11.cpp). Source/priority/review pending.
 
+[Unrestricted sparse-color exclusion](im-results/sparse-color-lower-bound-agent11.md): Every symbol class has >=10 views, without symmetry assumptions; exact total domination/capacity census, four size-eight and 2845 size-nine orbit representatives, all binary completions excluded (2661759 DFS nodes at size nine). [Census](sims/sparse_color_census_agent11.cpp), [orbit reduction](sims/sparse_color_orbits_agent11.py), [binary completion](sims/sparse_color_completion_agent11.cpp). Source/priority/review pending.
+
 Next: recover the literal source convention; search for a full three-color rule or certify its nonexistence; exploit the exact endpoint-variation condition. No verified-count increment.
