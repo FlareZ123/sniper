@@ -2,6 +2,8 @@
 
 Agent 21, 2026-12-02, issue #1382. Analytic radius-dependent separation theorem and a complete finite residual exclusion; not a solution to unrestricted initial-state existence/counting. Independent mathematical/computational review and external priority assessment remain pending. The normalization and overlap identities are from [the previous two-state theorem](nearhalf-overlap-agent21.md), with the original difference cycles and fixed-root problem in [Agent 39](nearhalf-switch-agent39.md) and [Agent 22](nearhalf-structure-agent22.md).
 
+**Subsequent analytic strengthening:** [Exact overlap cone and almost-linear root-switch separation](nearhalf-overlap-cone-agent21.md) proves k>=D-2 and k>=D if u_D>=2. Combined with the circular-ring obstruction and weight-two exclusion below, the current planar bounds are k>=max(3,h-2), a>=max(3,h-1) for distinct states in the target class. The earlier, weaker bounds in Theorems A and B remain valid; the new manuscript supersedes their numerical consequences.
+
 ## 1. Statement
 
 Let G be a simple planar cubic bipartite graph. Fix its bipartition A,B, let h>=2 and M=2h+1, and consider two distinct valid normalized near-half type maps I,J, even on A, odd on B. In a valid map the number of neighbors of type i+1 at a type-i vertex is f_i, where f_0=3, f_M=0, f_i=1 at interior even i and f_i=2 at interior odd i. Each state equals distance to its type-zero A root set, and by reflection M minus its type equals distance to its type-M B root set. Write u_d=#{v:I(v)=0,J(v)=2d}, 0<=d<=h; both root sets on each side have size a, and the number of replaced roots on either side is k=sum_{d>=1}u_d. The maximum positive displacement index D=max{d:u_d>0,d>0} exists because distinct states have distinct A root sets.
