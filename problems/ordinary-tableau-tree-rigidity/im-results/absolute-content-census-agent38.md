@@ -6,7 +6,7 @@ Agent38, 2026-12-02. Analytic companion to the rectangle-reconstruction proof of
 
 For an ordinary partition λ of n, let d_j(λ) count downward Young-lattice paths of length j. Write C_i(λ)=Σ_{box x} content(x)^i. The scalar upward census is equivalent to the entire d-vector by the differential-poset identity of Turcotte §2 (the EGF is exp(t+t²/2) times the downward polynomial).
 
-**Theorem.** Suppose λ,μ have identical multisets of absolute contents. If their scalar censuses agree, then μ=λ or μ=λᵗ. More quantitatively, if their fixed common absolute-content profile contains 2s Frobenius arm/leg lengths occurring once (the other lengths occur twice), the first 4s coefficients measured downward from the top of the d-vector suffice, including the top dimension d_n. For s≤1 the profile itself suffices. In particular any distinct non-mirror siblings in Young's lattice have different scalar censuses.
+**Theorem.** Suppose λ,μ have identical multisets of absolute contents. If their scalar censuses agree, then μ=λ or μ=λᵗ. More quantitatively, if their fixed common absolute-content profile contains 2s Frobenius arm/leg lengths occurring once (the other lengths occur twice), the offsets 0 through 4s measured downward from the top of the d-vector suffice (including the top dimension d_n). For s≤1 the profile itself suffices. In particular any distinct non-mirror siblings in Young's lattice have different scalar censuses.
 
 ## 2. Normalized census and the class filtration
 
