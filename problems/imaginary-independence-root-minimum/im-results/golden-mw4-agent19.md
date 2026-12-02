@@ -82,3 +82,37 @@ budget 28 found 0 calls 3549 divs 181353 checks 2326230 giant 2435 ptests 137821
 ```
 
 This supersedes the order-26 bound: every graph of modular width at most four with root i*phi has order at least 29. The existing unrestricted 27-vertex witness necessarily uses a larger prime quotient. No unrestricted lower bound improvement or original problem count follows.
+
+## All quotients of order at most six with recursive MW4 modules
+
+**Second extension (separate restricted theorem).** Suppose H is obtained by substitution into an arbitrary quotient graph Q on at most six vertices, and every substituted nonempty module belongs to the recursive MW4 class. There is no zero clique residue at total order <=26. Consequently the complementary independence-root statement holds for this class also. In contrast to the earlier [bounded-module theorem](golden-module-exclusions-agent19.md), the substituted modules here may have arbitrary orders up to the total budget. We rely on that earlier exact theorem for the case in which all modules have order <=10; its full reproduction instructions and source pins are given in the linked manuscript.
+
+For completeness, choose a minimum-order zero witness in this larger class, if any. Every substituted module can be assumed minimum-order for its MW4 residue, by replacement. A quotient of order <=4 yields an MW4 expression (every graph of order <=4 admits union/join/P4 decomposition), already excluded. Hence k=5 or 6. If all the modules have order <=10 the earlier bounded-module theorem excludes them. Otherwise a largest module u has size >=11. Fix it as quotient vertex 0, and label all other vertices arbitrarily. Their total order s is <=15, and every fixed module therefore has order at most 12 for k=5, or 11 for k=6. They are in the exact minimum-order library above.
+
+The rooted quotient enumeration scans all 2^(k(k-1)/2) labeled adjacency codes, marking their full orbits under permutations fixing 0; there is one representative of every rooted isomorphism class. It verifies all codes are covered. This produces 90 rooted types at k=5 and 544 at k=6, including every prime and nonprime quotient and every possible choice of omitted largest vertex. For each type precompute the cliques S of Q-0 and those contained in the neighborhood of 0. For the fixed module residues A_i, write Y_i=A_i-1 and define
+```
+r = sum_{S clique in Q-0} product_{i in S} Y_i
+d = sum_{S clique in Q[N(0)]} product_{i in S} Y_i.
+```
+Both sums include the empty clique. The full clique polynomial residue, by separating cliques that meet module 0, is r+(u-1)d. If d is nonzero, the unique candidate is u=(d-r)/d. If d=0 but r!=0 there is no candidate; if both vanish, any module, including a singleton, makes a genuine smaller zero witness in the class. The program treats this degenerate branch explicitly.
+
+Enumerate every ordered positive size tuple for the k-1 fixed modules with s<=15 and s+max_i size_i<=26, then the Cartesian product of their minimum-order residue layers. This includes every possible minimum witness with omitted largest size >=11. The omitted budget is 26-s. For each fixed tuple, compute all products of Y_i in the finite field once, by subset recursion; for each rooted quotient sum just its clique products to get the corresponding r,d. If d=0 and r!=0 in the field the full equation is impossible; otherwise when d is nonzero in the field and the omitted budget <=18, reject only if its unique field quotient is absent from the allowable library layers. No field quotient filter for a giant omitted module. For every survivor compute all products and the two sums in R, solve the exact integral equation, and test the resulting residue in the library or by the proven target-directed MW4 recursion. The nonzero-target recursion is complete for minimum-order MW4 expressions: their subexpressions are minimum-order too, and none can be zero at these orders by the preceding MW4 exclusion. Thus forbidding zero joins loses no relevant expression.
+
+All fixed-module products and clique sums have total order <=15; the coefficient bounds above ensure signed 64-bit safety, and division uses the wider 256-bit routine. The 60,000,049 field is used only as a necessary filter. No probabilistic primality, unchecked collisions or floating-point acceptance enters the proof.
+
+Source: [golden-mw4-rooted-agent19.cpp](../sims/golden-mw4-rooted-agent19.cpp), exact tested blob 6fea381744add76a09961cc5a6b37a4c472d71ba. The source includes the same MW4 library and exact recursive target solver.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra golden-mw4-rooted-agent19.cpp -o rooted
+./rooted 5 6
+```
+
+Actual output (counters cumulative over the two runs; exit 0; wall 168.76 seconds; peak RSS 1,306,456 KiB):
+```
+rooted k 5 quotient classes 90
+ROOTED k 5 found 0 tuples 3112927 tests 280163430 modular_survivors 196128 exact_zero_den 0 exact_divisions 196128 integral 25115 recursive_calls 8344
+rooted k 6 quotient classes 544
+ROOTED k 6 found 0 tuples 6043759 tests 1874536038 modular_survivors 1250785 exact_zero_den 0 exact_divisions 1250785 integral 72040 recursive_calls 18261
+```
+
+The two restricted theorems are therefore: minimum order at least 29 in recursive MW4, and at least 27 in the class with a single outer quotient of order <=6 over MW4 modules. This does **not** exclude all recursive modular-width-six graphs: nested prime five- or six-vertex nodes inside the substituted modules are not covered. The unrestricted 22–27 candidate interval is unchanged. Independent review of both this computation and the small-module dependency remains required.
