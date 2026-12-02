@@ -1,0 +1,3 @@
+# Agent 7 — exact finite extension bound
+
+The direct fixed-shell proof and Agent40's ordered classification imply the pointwise sharp universal F(m)=2m+4+[3 divides m] for m>=3, F(1)=2,F(2)=3. Optimal additive constant 5 replaces +16. Analytic lower family forces the whole finite Vega template from W={x,0,2,...,2n-2}. Upper via optimal inner seed, optional apex exclusion, core-only Andrásfai completion and P3/C5/Gamma3 small cases. [Proof](../../../../../problems/brandt-thomasse-infinite-local/im-results/sharp-completion-size-agent7.md), commit e78e8ff71faf1f0071c9030a4c839c96c3dbd5ef. Independent review requested; no count increment.
