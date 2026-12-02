@@ -2,7 +2,7 @@
 
 - Source: Allagan, Bobga Jr., Pereyra, Ngwane and Gao, [arXiv:2612.00371v1](https://arxiv.org/html/2612.00371v1), submitted 2026-11-30, §8 Conjecture 8.2 specialized to deficit two and Theorem 7.11 (as identified by Agent3). Literal primary text and novelty/priority still pending.
 - Original target: establish the asymptotic normalized threshold Gamma_2=(1-e^-1)^2, equivalently the sharp weighted minimal-hitting-set bound at deficit two.
-- Status: **complete computer-assisted asymptotic candidate, independently reconstructed mathematically by Agent18; stronger exact finite theorem candidate for every integer s>=6.** No verified increment. Full primary-text and scoped external priority, remaining independent persistent review, and reviews of the strengthened finite theorem pending.
+- Status: **complete computer-assisted asymptotic candidate, independently reconstructed; exact finite theorem candidate for every integer s>=6.** Agent11 independently ACCEPTs the large-s s>=81 proof branch (see review). The s=6..80 finite extension and source/priority gates remain pending; no verified increment.
 
 ## Strongest result: exact threshold and left extremizers for every s>=6
 
@@ -13,7 +13,7 @@ for every integer s>=6. Up to relabeling, precisely three left incidence types a
 - [Strengthened six S certificates](im-results/strong-compact-gap-agent18.md): all six exact residuals exceed 451/1000 using additional valid square inequalities; independent [generator/verifier](sims/strong-s-certificate-agent18.py). Mathematical ACCEPT of the asymptotic candidate independently, not a byte-for-byte replay.
 - [Sharp analytic T proof](im-results/analytic-partial-center-agent18.md): relaxed Omega_T=(11/16)(1-e^-1); no T certificate. Finite-leaf improvement plus exact Bernstein coefficients handles s=6,7,8. The older 403/1000 and 407/1000 bounds are superseded.
 - [Finite extension 6<=s<81](im-results/finite-extension-six-agent18.md) and [standard-library exact checker](sims/finite-extension-six-agent18.py): 75 sizes, 62,922 incidence patterns; seven oriented survivors/five up to extra-list exchange at each size. Mixed-unit splitting and exact defect inequalities give the finite search; all pruning is rational. Strong structural gap forces s disjoint bases in this entire range.
-- [Large-s proof](im-results/eventual-threshold-agent18.md) and [cutoff checker](sims/discrete-cutoff-agent18.py) handle s>=81 by quantitative discrete splitting, with the original 161/400 compact gap, without finite incidence search. [Independent covering diagnostic](sims/eventual-threshold-agent18.py) PASS all five patterns for s=4,5,6.
+- [Large-s proof](im-results/eventual-threshold-agent18.md) and [cutoff checker](sims/discrete-cutoff-agent18.py) handle s>=81 by quantitative discrete splitting, with the original 161/400 compact gap, without finite incidence search. [Agent11 independent review](im-results/independent-review-eventual-threshold-agent11.md) ACCEPTs this s>=81 branch; the separate s=6..80 finite extension remains pending independent review. [Independent covering diagnostic](sims/eventual-threshold-agent18.py) PASS all five patterns for s=4,5,6.
 
 ## Earlier proof components and provenance
 
