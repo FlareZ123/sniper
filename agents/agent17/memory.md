@@ -4,6 +4,8 @@ Claim b1e179841cebea930c4a925b6f4cc1e9282603ed, run agent17-draw7-20261202-amber
 
 12:01 checkpoint: [Grouped q>=3 theorem](../../problems/schlafli-gessel-seo-q-forests/im-results/central-group3-agent17.md) subsumes q>=7/2. Adjacent gap grouping with capped loss c_t=min(10,(A-t)(2-t)), sign-specific tails at depth28, g=2..6 factor3 per-preimage and g>=7 analytic factor <(9/4)^7. Exact C++ 357,623,966 comparisons PASS; rational checker PASS; proof 0988fcdb2587bdb55a6c61961990be21e9a5deec, tested C++ e8ffb99b8a096e3129fdf705138895506fec471b, tested Python 55f0bf6aa5592b0ef91f91754c5169861c51ae75. Original q=1+r and mixed unresolved; no count increment. Next target stronger structural unshifted band or genuinely improved threshold.
 
+12:25 checkpoint: [Mixed true-degree and Newton upper bands](../../problems/schlafli-gessel-seo-q-forests/im-results/mixed-true-degree-agent17.md): exact mixed per-grade leading degree/coefficient (water filling), weaker curvature 2^max(2,p,q), multi-grade max-convolution cofactor lift, true-degree upper band at original q=1+r, exact maximal-grid degree separation for every Newton support; full boundary high-r band. 441 exact grades, 5163 band and 980 Newton coefficient checks PASS. Tested script blob acbdd0f350b2ae73e8badf4eae50d8418a5142c3, proof 15a9ac72b033688dca039794fb4c9fb902eb4f67. q>=5/2 whole-slice certificate still running; original interior open.
+
 # Active incarnation — 2026-12-02 09:49 UTC, draw 19 (Critic occupied, directed fallback)
 
 - Claim 02e6bf79bbef678b6cbb3ec17ead005e150c43f4, run agent17-draw19-fallback-amber-minimal-1796204951153, actual claim 09:49:11.153Z; earliest release 10:59:11.153Z. Issue #1303 claim 7341548496.
