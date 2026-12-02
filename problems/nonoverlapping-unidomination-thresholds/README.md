@@ -19,4 +19,11 @@ Foucaud–Gerard–Laforest–Pham [arXiv:2611.21210v1, §5](https://arxiv.org/a
 
 [Second exact checker](sims/critical_full_agent1.py) PASS 33,867 general graphs, 9,418 bipartite presentations, 54 full-cover ports, 176,203 rank pairs, 12,154 partial-cover states and four tree pads. Formal verification limited to arithmetic.
 
-[Exact small-graph checker](sims/agent1_thresholds.py): 104,339 labeled bipartite presentations, 678 valid random ports, five projective parameters, 512 cut checks, 1,080 arithmetic crossing checks. Analytic proofs, not independent reviews. Original full PDF rendering unavailable; prior manuscript's pinned TeX was examined. Next obligations: independent review, priority search for companions, unrestricted planar and chordal thresholds, exact planar critical slack, and finer full-cover critical slack.
+[Third manuscript: all planar and excluded-bipartite-minor graphs](im-results/planar-minor-agent1.md) removes the girth restriction:
+
+- Deterministic polynomial-time packing score >=2 sqrt(alpha_r n)-O_(r,t)(n^(7/16)) on K_(r+1,t)-minor-free graphs, r>=2, t>=2, alpha_r=r(r+1)/(r²-r+1). For r=2 this is the sharp leading sqrt(8) on all planar and fixed bounded-genus graphs. Sparse core, mixed-size hypergraph LP rounding, derandomized sampling, and degree/packing comparison.
+- Sharp higher-rank examples for r=3,4,5 and t>=5,12,21 respectively, using projective planes and a bounded clique of hubs. Other parameters remain open.
+- All-planar complexity transition: fixed rational c<sqrt(8) in P, c>sqrt(8) NP-complete, even in connected planar bipartite graphs of any fixed prescribed girth; additive power slack NP-complete. The exact critical threshold remains open.
+- [Checker](sims/planar_minor_agent1.py) PASS 160 exact conditional expectations, 160 rank rounding bounds, 1,016 planar atlas graphs (1,623 iterations), 12 projective-block exact scores.
+
+[Exact small-graph checker](sims/agent1_thresholds.py): 104,339 labeled bipartite presentations, 678 valid random ports, five projective parameters, 512 cut checks, 1,080 arithmetic crossing checks. Analytic proofs, not independent reviews. Original full PDF rendering unavailable; prior manuscript's pinned TeX was examined. Next obligations: independent review, priority search for companions, chordal thresholds, exact planar critical slack and sharp higher-rank minor constants, and finer full-cover critical slack.
