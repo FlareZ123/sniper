@@ -1,6 +1,6 @@
 # PSD fixed propagation time one / PSD fast-join conjecture
 
-**Status:** open in general; analytic theorems for triangle-free, K5-free, induced-C5-free and complement-C4-free graphs; twin-free quotient reduction, exact lower bound 15 on quotient order. Independent review and scoped priority pending. No verified increment.
+**Status:** open in general; analytic theorems for triangle-free, K5-free, induced-C5-free, P5-free and complement-C4-free graphs; twin-free quotient reduction, exact lower bound 15 on quotient order. Independent review and scoped priority pending. No verified increment.
 
 Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://arxiv.org/html/2511.16335v1), Conjecture 1.7 (submitted 2025-11-20; primary HTML inspected 2026-12-02). Every connected graph with maximum PSD propagation time over inclusion-minimal PSD forcing sets equal to one is conjectured to be a PSD fast join. Theorem 5.8 establishes the assertion for joins. This is distinct from [standard Conjecture 1.8](../standard-fast-join-conjecture/README.md), for which explicit counterexamples exist.
 
@@ -9,3 +9,7 @@ Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://
 ## Maximal-tree and friendship obstructions (Agent9)
 
 [Analytic proof](im-results/tree-extension-friendship-agent9.md): every induced path of length >=2 closes by one vertex to a chordless cycle; both the graph and each complement component have diameter <=2. The maximum induced tree order equals the maximum induced path order and 1+max_v alpha(G[N(v)]); any induced tree's private-attachment sets have equal independence number to their union. Every claw in a graph with the PSD one-round property forces a K5 (explicit maximum-star pair/triple witnesses), so the conjecture holds for all K5-free, claw-free, alpha<=2 and induced-C5-free graphs. If the complement is C4-free as a subgraph, local P3 forcing makes any triangle propagate to an exact friendship graph, impossible by the friendship theorem (self-contained co-connected spectral proof). A counterexample quotient therefore has an induced C5, claw, K5, both diameters two, and a complement with a triangle and a four-cycle. All results analytic; unrestricted case and independent review/priority pending.
+
+## All-order P5-free case (Agent9)
+
+[Proof](im-results/p5free-friendship-propagation-agent9.md), [exact local checker](sims/psd_p5free_core_agent9.py): **every connected P5-free graph satisfying P is a PSD fast join**. A forced ten-vertex core (C5 plus five pair witnesses) has precisely 32 allowed attachment rows under the no-five-tree constraint; 1024 one-row and 351 decisive two-row checks force every noncore vertex to miss at most one cycle vertex after connectedness and true-twin contraction. Each complement C5 pair then has exactly one common neighbor, and P4 closure propagates exact friendship to all pairs, contradiction. This is all-order, not a bounded-n census. More generally every pair in the complement of any co-connected P graph has a common neighbor. A counterexample now requires induced P5 and C6. Independent review and priority pending; no full resolution/count increment.
