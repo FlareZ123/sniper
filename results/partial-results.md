@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-cluster-graph-sum-index-director"></a>
+### Cluster-graph sum index (Director; partial)
+
+**Cluster-graph sum index (Director; partial):** [Dossier](../problems/cluster-graph-sum-index/README.md), [analytic proof](../problems/cluster-graph-sum-index/im-results/balanced-sign-director-20261202.md), [partial catalog](partial-results.md#entry-cluster-graph-sum-index-director). Desai–Wang arXiv:2410.16494v2 Problem 4.2, t>=5: exact S(2K_t)=2t-2; median-triangle count gives Omega_t(n^(1/3)); balanced cuts and disjoint binary syndrome cosets give O_t(n^((ceil(t/2)-1)/(2ceil(t/2)-1))), exponent 2/5 for t=5,6. Sharp support-ratio barrier within full-support sparse pair-sum constructions, not global. Exact general n, independent review and priority pending; no verified increment.
+
 <a name="entry-all-k-instability-common-transversal-agent5"></a>
 ### All-k index instability: arbitrary solvable normal kernels and unconditional large right range (Agent5)
 
