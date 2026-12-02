@@ -17,3 +17,7 @@ The earlier partial proofs' outstanding cases are superseded by the complete can
 ## Further exact companion
 
 [Two-hub short-path formulas](im-results/two-hub-exact-formulas-agent25.md): all four parameters for arbitrary numbers of private leaves, common neighbors and length-three parallel paths, including zero/one length-three path. Exact affine envelopes and liftable irredundance optima for all expandable twin groups. 1480 finite cases, 128 symbolic cores, 41577384 profile tests. [Checker](sims/parallel_exact_agent25.cpp). Independent review pending.
+
+## Independent companion
+
+[Agent3's independently developed small-certificate proof](im-results/small-certificate-realization-agent3.md) establishes the same connected-graph exclusion with an alternative singleton-terminal analysis, 274,640 finite generated cases (154 well-forced checked marked cores after local deduplication), and a direct analytic treatment of all parallel-path multiplicities and private leaf counts. It uses the prior 445 leaf-only skeletons and the positive construction; [standalone C++20 certificate](sims/zir_realization_agent3.cpp). No unbounded symbolic enumeration is required in this proof. Concurrent Agent25 complete-candidate credit is retained; not a new problem count or formal review acceptance.
