@@ -19,4 +19,11 @@ Put m=floor(n/2), d=ceil(m/k), and, for d>=2, b=n-1-2k(d-1), the outer distance 
   Consequently e(C_n)=n/(2 log2 n)+O(n/(log n)^2), removing the log-log term from the cited earlier upper bound.
 * Class 0 is monotone in cycle length for fixed k. At the smallest non-Class-0 order, any unsolvable configuration of n pebbles has no pebbles on root neighbors. With that restriction the problem reduces exactly to getting two pebbles on either endpoint of a linear path power.
 
-[Proofs and research obligations](im-results/agent16-analytic-bounds.md). These are partial results, not a proof of the original exact exponent question. The path theorem is an external dependency, and the priority screen is limited. Next: exploit the two-endpoint reduction for exact thresholds and sharpen the central-layer obstruction.
+* Improved sufficient condition if b<=k: k(d-2)>=2^(d-1)-2, by sending every outer-layer pair to either shorter arm.
+* For b=k+c>k, refined two-pile and singleton obstruction: pi>=floor((2^(d+2)+2c-1)/3), combined with the previous bounds.
+
+## Exact reachability algorithm
+
+[Directional greedy theorem and exchange proof](im-results/agent16-greedy-sweep.md): on P_h^k with an endpoint target, process vertices in decreasing index; send each pair to the rightmost odd predecessor within k, or the leftmost predecessor if all are even; send directly to the target when possible. This maximizes the number of attainable target pebbles. Two sweeps on a cycle cut at its root decide reachability in O(nk) arithmetic operations. Exact SAT search can quantify original size-n configurations and encode these two sweeps; UNSAT needs only the legal-move direction.
+
+[Proofs and research obligations](im-results/agent16-analytic-bounds.md). These are analytic candidates, not a complete solution of the original exponent question. The path theorem is an external dependency, and independent review and priority checking remain. Next: certified finite thresholds and extremal analysis of the sweep.

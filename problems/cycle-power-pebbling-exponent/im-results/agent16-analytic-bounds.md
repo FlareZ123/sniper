@@ -47,6 +47,29 @@ Suppose n is the first non-Class-0 order, and C is an unsolvable configuration o
 
 In a configuration with all root neighbors empty, retain the interval k,...,n-k, with endpoints initially empty. A solution exists iff two pebbles can be placed at either endpoint in the induced linear path power. One direction is immediate. For the other, consider a solution and stop when any root neighbor first has two pebbles. Up to that moment no root neighbor could source a move. Remove moves into the other boundary vertices; these only consume pebbles and never source moves. The two arrivals at the chosen neighbor can be redirected to k (if on the left) or n-k (if on the right): each source outside the root neighborhood adjacent to that neighbor is also adjacent to the nearest retained endpoint. All prior moves among non-neighbors have linear range <=k. The resulting legal prefix solves the endpoint instance. This reduction allows finite certification by forbidding consumption patterns of explicit legal solutions, and suggests a two-terminal path-power problem as a route to the exact exponent.
 
+
+## 5. Improved sufficient condition in the short outer-layer case
+
+Suppose d>=2 and b<=k. Let A and R be the two arms of L=k(d-1) vertices, excluding the root and the outer layer B. Every vertex of B is adjacent to both the last vertex of A and the last vertex of R. Put P=sum_{v in B} floor(C(v)/2). Independently for each arm we may send all P pairs to its last vertex. Its rooted path power has diameter d-1 and maximum size of an unsolvable configuration
+```
+U=max(L,2^(d-1)+k-2)
+```
+by the same exact path-power theorem (also for d=2, where U=k). Unsolvability implies |C_A|+P<=U and |C_R|+P<=U. Since |C_B|<=2P+b, adding gives
+```
+pi(C_n^k) <= 2U+b+1 = max(n,2^d+2k+b-3).
+```
+In particular C_n^k is Class 0 if k(d-2)>=2^(d-1)-2. This removes one exponential factor from the earlier split-arm condition for b<=k.
+
+## 6. Strengthened two-stack obstruction
+
+Suppose b=k+c>k and 1<=c<=2^d-1. Let a=L+1 and z=L+b. Put positive piles p,q on a,z respectively and one pebble on every other vertex of the two disjoint exclusive sets [a,a+c-1] and [z-c+1,z]. All other counts are zero. In the linear path power aimed at the boundary u=k, the first exclusive set has distance d-1, the second has distance d. Truncate the pair-layer potential of section 1 at distance d: at all distances >=d use floor(C(v)/2); at smaller distances use 2^(d-1-dist) C(v). This is still nonincreasing by the identical edge calculation. Its initial value is p+c-1+floor(q/2). At the other boundary the roles reverse. Two pebbles at either boundary need potential >=2^d. Thus it suffices to choose p+floor(q/2)<=A and q+floor(p/2)<=A with A=2^d-c. For A>=1, the maximum p+q is floor((4A+2)/3): the upper bound follows by adding the two inequalities and using floor(x/2)>=(x-1)/2. For attainability write S=floor((4A+2)/3), and choose positive p,q summing to S, both >=2(S-A)-1 (possible since 2[2(S-A)-1]<=S and S>=2); these inequalities imply the required conditions. The first-failure boundary reduction applies to this configuration with empty root neighbors regardless of minimality (only the reduction itself is needed).
+
+The resulting unsolvable configuration has S+2c-2 pebbles, proving
+```
+pi(C_n^k) >= floor((2^(d+2)+2c-1)/3).
+```
+This sharpens the two-stack bound of section 2; retain the maximum with n and the pair-layer bound. When c>=2^d the displayed numerical lower bound is dominated by n and is unnecessary.
+
 ## Evidence and limits
 
 Source: Pachter–Snevily–Voxman (1995), Question 3, p. 78; Hurlbert (2017), Thm. 14; Alcón–Hurlbert (2023), Thm. 6. Links in the problem README. Preliminary current search did not locate a general exact answer. The derivations above are analytic, not Lean-checked; the path theorem is a cited dependency. The exact question remains open here, and no solution-count promotion is requested.
