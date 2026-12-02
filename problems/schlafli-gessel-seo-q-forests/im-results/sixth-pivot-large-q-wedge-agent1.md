@@ -9,7 +9,7 @@ Use the physical moments and parameters of the [fourth growing wedge](fourth-lar
 * q^(23/5) << rho << q^5: z_* ~ 6^(1/4) rho^(5/4) q^(21/4).
 * rho=c q^5, c in a compact subset of (0,infinity): z_*/q^(23/2) -> [c^5(c+6)]^(1/4), uniformly in c.
 
-The growing wedge includes arbitrary subpower approaches to both boundaries. This compact transition agrees with the adjacent wedge as c->0, and predicts the scale rho^(3/2) q^4 above q^5.
+The growing wedge includes arbitrary subpower approaches to both boundaries. This compact transition agrees with the adjacent wedge as c->0, and matches the [fifth growing wedge and q^6 critical transition](fifth-large-q-wedge-agent1.md), which proves the scale rho^(3/2) q^4 above q^5.
 
 ## 1. Uniform reference polynomials
 
