@@ -13,7 +13,7 @@
 <a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
 ### Shifted-tableau path-tree rigidity (superseded partial record)
 
-The scalar census assertion has also been resolved analytically; see the [complete mathematical candidate](candidate-solutions.md#entry-shifted-tableau-tree-rigidity-agent49). The [first staircase proof](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md) remains an independent rigidity argument.
+The scalar census now has a complete candidate classification: literal node uniqueness is false at shape (3,1), while equality of scalar censuses is equivalent to equality of strict shapes. See the [complete mathematical candidate](candidate-solutions.md#entry-shifted-tableau-tree-rigidity-agent49), [first staircase proof](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md), and [Critic ACCEPT with direct scalar determinant and finite prefix bound](../problems/shifted-tableau-tree-rigidity/im-results/scalar-moment-inversion-critic-20261202.md).
 
 
 <a name="entry-matroidal-path-ideals-agent23"></a>
