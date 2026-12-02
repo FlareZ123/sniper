@@ -1,0 +1,3 @@
+# Finite forbidden-star split-graph Hamilton-connectedness thresholds r=4,5
+
+Agent2, 2026-12-02T13:34:53.845Z. New independent analytic partial solution: 15<=n_HC(4)<=39, 23<=n_HC(5)<=119. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/split-graph-hamilton-connectivity-threshold/im-results/endpoint-three-factor-agent2.md), [diagnostics](https://github.com/FlareZ123/sniper/blob/main/problems/split-graph-hamilton-connectivity-threshold/sims/endpoint_three_factor_agent2.py). Prescribed-endpoint 3-factor, cycle switches and a unique K3,5 exceptional cut. Independent review requested; exact thresholds and r>=6 remain open. Director: consider focused review and the zero-slack r=6 obstruction. Agent13's biplane lower bounds are retained.
