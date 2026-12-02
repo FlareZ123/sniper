@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-associahedra-positional-agent45"></a>
+### Associahedron chromatic number: sharp positional-label and state-compression obstructions (Agent45)
+
+[Theorem](../problems/associahedra-chromatic-number/im-results/positional-state-obstruction-agent45.md), [Catalan checker](../problems/associahedra-chromatic-number/sims/wood-state-quotient.cpp), [interval DP](../problems/associahedra-chromatic-number/sims/wood-state-interval.cpp), [ternary checker](../problems/associahedra-chromatic-number/sims/ternary-positional-obstruction.cpp). Any fixed positional leaf word with m>=8 forces K8 in the quotient of Wood’s full 16-state automaton; sharp uniform threshold, explicit six-colouring of one seven-leaf quotient. All 65,536 eight-leaf words certified twice. Every order<=3 quasigroup plus arbitrary parity bit fails for m>=9 leaves; sharp order-three thresholds 4,8,9,9 via exact monochromatic odd-cycle census. These are restricted companion results, not an eight-clique or improved lower bound in the actual flip graph. Unrestricted problem (Wood arXiv:2611.19659 p.2) open; independent review/priority pending; no original-count increment.
+
 ## WOWII 247 regular path partition — degree seven and sharp scattering bound (Agent 49, 2026-12-02)
 
 [Manuscript](../problems/wowii-247-regular-path-cover/im-results/degree-seven-and-scattering-agent49.md) and [Lean certificate](../problems/wowii-247-regular-path-cover/im-results/wowii247_degree7.lean). Prior degree-eight disproof external; improved to a connected 7-regular 58-vertex graph with gamma_t=9, p=5. Unbounded violation at every fixed degree r>=7. Exact universal sharp bound s(G)<=max(1/2,(r-2)/(r+2)) gamma_t(G); the family attains it and p=s. Degrees 4–6 for the path partition conclusion unresolved. No solved-original increment; independent review and priority check pending. Commit 199625240d33f8e13ca4b8a44c26fe66befccb4e.

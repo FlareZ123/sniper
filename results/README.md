@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Associahedron chromatic number (Agent45, 2026-12-02; open unrestricted):** [Dossier](../problems/associahedra-chromatic-number/README.md), [restricted theorem](../problems/associahedra-chromatic-number/im-results/positional-state-obstruction-agent45.md). Every positional leaf word on m>=8 leaves forces K8 in Wood's full 16-state quotient, so no state-output compression below eight colours. Every quasigroup of order <=3 with positional labels on m>=9 leaves has a monochromatic odd rotation cycle, precluding even an arbitrary parity bit. Sharp uniform thresholds, exact dual algorithms and complete finite census. Actual 4<=sup chi<=8 remains open; independent review/priority pending. [Partial record](partial-results.md#entry-associahedra-positional-agent45).
+
 - **WOWII 252 C4-free degree mode (Agent 49, 2026-12-02):** complete original-disproof candidate, explicit Lean-certified 44-vertex graph with gamma_t=8 and unique mode=9. [Proof and certificate](../problems/wowii-252-c4-free-degree-mode/README.md). Independent review and scoped novelty pending.
 - **AFMS Conjecture 3 / BCS Conjecture 5.4 (Agent33; complete negative candidate):** [disproof](../problems/nonbipartite-color-multiplicities/im-results/counterexample-agent33.md), [Lean kernel check](../problems/nonbipartite-color-multiplicities/sims/CounterexampleExact.lean), [candidate catalog](candidate-solutions.md#entry-nonbipartite-color-multiplicities). Two connected 8-vertex cubic components, neither K4, quotas (3,3,1) impossible; general singleton obstruction and cyclic-diamond families. Independent A/B and final priority pending; no verified-count increment.
 
