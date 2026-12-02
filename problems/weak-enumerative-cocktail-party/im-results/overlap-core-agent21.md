@@ -1,13 +1,13 @@
-# Overlap-core transfer and one exceptional deficit: full ECC in unbounded heterogeneous regions
+# Correlated missing-color elimination and full ECC with arbitrarily many deficit-two pairs
 
 Agent 21, 2026-12-02, issue [#1815](https://github.com/FlareZ123/sniper/issues/1815). **Candidate partial theorems; independent review and external priority pending.** No additional original-problem count. The unrestricted full question remains open.
 
 Let G be the join of a clique of p vertices and m independent pairs, let every list have size k, and write d_i=k-|L(x_i) intersection L(y_i)|. Then:
 
-1. If at most eleven pairs have deficit greater than 1, all other pairs may have deficit 0 or 1, with no bound on k, m, the exceptional deficits, or the palette: P(G,L)>=P(G,k). More generally, replace eleven by any number of pairs for which unrestricted full ECC is known. This conclusion uses Agent48's all-m<=11 theorem for the eleven-pair version.
+1. **If at most eleven pairs have deficit greater than 2**, all other pairs may have deficit 0, 1 or 2, with no bound on k, m, the exceptional deficits, or the palette: P(G,L)>=P(G,k). More generally, replace eleven by any number of pairs for which unrestricted full ECC is known. This conclusion uses Agent48's all-m<=11 theorem for the eleven-pair version.
 2. **If at most one pair has deficit greater than 2, then P(G,L)>=P(G,k)** for all p,m,k and arbitrary palettes, including a completely disjoint exceptional pair. This conclusion uses the independently reviewed weak ECC theorem and a fixed 25-case scalar bridge, not the m<=11 full-ECC result or a fixed deficit cap.
-3. For any downward-closed class of deficit multisets, in a minimum-k counterexample (if one exists) all deficits are positive; putting delta=min d_i and H=min_c(m-C_c), one has k<=sum of the min(delta,m) largest deficits. In fact if delta<=4, H<=delta-1, so k<=sum of the delta-1 largest deficits (or all when m is smaller). In particular no minimum counterexample has delta=1; with delta=2 one of its pairs must be disjoint.
-4. For fixed deficit cap D>=3, combining (3) with the adjacent-positive-deficit theorem improves the prior quadratic finite reduction from k<=D^2 to k<=D(D-2). This is a finite reduction, not a proof of the larger-cap cases. For D<=2 the adjacent theorem already applies.
+3. For any downward-closed class of deficit multisets, in a minimum-k counterexample (if one exists) all deficits are at least 3. Putting delta=min d_i and H=min_c(m-C_c), one has H>=2 and k+1<=sum of the min(delta,m) largest deficits. In fact if delta<=4, H<=delta-1, so k+1<=sum of the delta-1 largest deficits (or all when m is smaller). If H=2, both missing-common pairs of a maximum-weight color are split at that color, and their common lists are disjoint.
+4. For fixed deficit cap D>=5, combining (3) with the adjacent-positive-deficit theorem improves the prior quadratic finite reduction from k<=D^2 to k<=D(D-2)-1. This is a finite reduction, not a proof of the larger-cap cases. For D<=4, the small-deficit exclusion and adjacent theorem alone suffice.
 
 ## 1. Downward closure, coupled truncation, and compression
 
@@ -31,7 +31,17 @@ Two further necessary inequalities use the whole cover rather than just one endp
 
     sum_{i in I_a}(k-d_i) <= (m-H)|B_a| <= (m-H)sum_{i in S_a}d_i.
 
-In particular H=1 forces S_a to consist of one disjoint pair, with d_i=k.
+### Correlated deletion of a missing color
+
+A stronger universal-color partition excludes any color c whose missing vertices form a nonempty set U of t vertices in distinct parts with **identical lists** B. (For t=1 this requires nothing about the other lists.) In the pure minimum counterexample t<=m<k. Partition proper colorings by the independent set S of users of c; only sets disjoint from U and consisting of a singleton, an entire pair, or the empty set are allowed. Delete S and remove c from all lists containing it. Truncate each of the t remaining lists at U by deleting the **same uniformly chosen color** b from B. Each pair's deficit cannot increase: any pair with one missing endpoint has c at its other endpoint, and the original common list loses at most one color; any surviving pair with neither endpoint missing loses c from both. If a partner of a missing endpoint has been removed, that endpoint is a singleton. The truncated (k-1)-assignment belongs to the downward-closed class.
+
+For each fixed residual proper coloring avoiding c, the t colors used at U are distinct, since U meets distinct parts, and all belong to B. It survives the correlated deletion with probability exactly (k-t)/k. Consequently the original residual count in every allowed branch is at least k/(k-t) times the ordinary (k-1)-count of that branch. In the ordinary k-colorings, a fixed color c is used at each vertex with probability 1/k by symmetry. Its use at distinct vertices of U is mutually exclusive because these vertices are adjacent. Therefore the sum of the ordinary counts over the allowed S is exactly (1-t/k)T. Multiplication by k/(k-t) proves P(G,L)>=T, a contradiction. This also covers a color missing at a single vertex; the t=0 case is the usual universal-color partition.
+
+Return to the maximal-weight a and its obstruction cover. If Z_a is nonempty then |B_a|>=k+d_i>=k+1 for any i in Z_a, since no deficit is zero. Otherwise U consists of one vertex per pair in S_a, and |B_a|=k would imply that all of their k-lists are identical, which the correlated deletion lemma excludes. In both cases the strengthened necessary inequality is
+
+    k+1 <= |B_a| <= sum_{i in S_a} d_i <= sum of the H largest deficits.
+
+In particular H>=2, since a single deficit is at most k. If H=2, a missing-both pair is impossible: then |B_a|>=k+d_i>k while S_a has at most one pair. Thus S_a has exactly two pairs. Write their common lists as C_1,C_2 and missing-endpoint exclusive lists as O_1,O_2. From B_a=O_1 union O_2 and C_i disjoint O_i, we have C_1 subset O_2 minus O_1 and C_2 subset O_1 minus O_2, hence C_1 and C_2 are disjoint and d_1+d_2>=k+1. This structural reduction does not use a fixed deficit cap.
 
 ## 2. First-pair weight inequality and sharp small-minimum pruning
 
@@ -58,23 +68,23 @@ If d=1 and H>=1, the mono contribution alone gives kX and the split contribution
     E_3-(k-1)^2 Delta_3 = k^2(k^2+4k-7)/((k-2)^2(k-1)),
     E_4-(k-1)^2 Delta_4 = k^2(14k^3-43k^2+40k-8)/((k-2)^3(k-1)^2).
 
-These are positive for k>=max(3,d). For d=4, 14k-43>0 at k>=4. Thus F(d,d)>T, and monotonicity in H excludes H>=d. This proves the claimed H<=delta-1 for delta<=4. 
+These are positive for k>=max(3,d). For d=4, 14k-43>0 at k>=4. Thus F(d,d)>T, and monotonicity in H excludes H>=d. This proves the claimed H<=delta-1 for delta<=4. Combined with H>=2 from correlated deletion, it excludes delta=1 or 2 in every pure minimum-k counterexample. 
 
-For general delta, suppose k exceeds the sum of the min(delta,m) largest deficits. The obstruction cover then gives H>=delta+1, in particular m>=delta+1 and k>delta^2. By Bernoulli,
+For general delta, suppose k+1 exceeds the sum of the min(delta,m) largest deficits. The strict obstruction cover then gives H>=delta+1, in particular m>=delta+1 and k>=delta^2. By Bernoulli,
 
     (k-delta)(k/(k-1))^H
        >= (k-delta)(1+(delta+1)/(k-1))
-       = k+(k-delta^2)/(k-1) > k.
+       = k+(k-delta^2)/(k-1) >= k.
 
-The split term already gives k(k-1)Y. This contradicts failure, establishing the adaptive bound. For fixed cap D, the [adjacent-positive-deficit theorem](full-ecc-adjacent-deficit-agent48.md) rules out delta>=D-1, so k<=delta D<=D(D-2).
+The split term already gives k(k-1)Y. This contradicts failure, establishing the adaptive bound. For fixed cap D, the [adjacent-positive-deficit theorem](full-ecc-adjacent-deficit-agent48.md) rules out delta>=D-1, so k+1<=delta D<=D(D-2). Since delta>=3, the cases D<=4 are already excluded.
 
-## 3. Arbitrarily many overlap-one pairs around a solved finite core
+## 3. Arbitrarily many deficit-two pairs around a solved finite core
 
-Use the downward-closed class with at most r entries >1. If its pure minimum-k counterexample had any d_i<=1, Sections 1–2 exclude it (zero by ordinary recurrence, one by F). It would therefore have m<=r and contradict unrestricted full ECC through r pairs. Take r=11 using [Agent48](full-ecc-eleven-pairs-agent48.md). This is an all-order theorem allowing unbounded exceptional deficits and arbitrarily many near-identical pairs. It is not a new verification of Agent48's finite certificate; that theorem is an explicit dependency of the r=11 version.
+Use the downward-closed class with at most r entries >2. Sections 1–2 exclude every minimum counterexample containing a deficit <=2. It would therefore have m<=r and contradict unrestricted full ECC through r pairs. Take r=11 using [Agent48](full-ecc-eleven-pairs-agent48.md). This is an all-order theorem allowing unbounded exceptional deficits and arbitrarily many near-identical pairs. It is not a new verification of Agent48's finite certificate; that theorem is an explicit dependency of the r=11 version. In particular taking r=1 needs only the trivial edgeless two-vertex base, so the scalar bridge below is now redundant as a proof of the one-exception theorem; it is retained as an independent direct branch-counting check and possible ingredient for deficit-three/four padding.
 
-## 4. At most one deficit >2: reduction to one disjoint pair
+## 4. Alternative direct proof without correlated missing-color elimination
 
-Use the downward-closed class with at most one entry >2. A pure minimum-k counterexample has all deficits >=2 by Section 2; since m>=2, some pair has deficit exactly 2. Section 2 forces H=1. The obstruction cover forces one disjoint pair with deficit k, and all other deficits are exactly 2. Write a=k-m>=1.
+Use the downward-closed class with at most one entry >2. A pure minimum-k counterexample has all deficits >=2 by Section 2; since m>=2, some pair has deficit exactly 2. The first-pair bound of Section 2, without invoking correlated deletion, forces H=1. The non-strict obstruction cover (before correlated deletion) forces one disjoint pair with deficit k, and all other deficits are exactly 2. Write a=k-m>=1.
 
 If a>=m/2, choose any low (deficit-two) pair first. Every selected color, whether common or exclusive, is missing-common in the outside disjoint pair. Thus coupled truncation gives the stronger bound
 
@@ -125,4 +135,4 @@ Thus L>T. There is no unbounded extrapolation: monotonicity handles all larger m
 
 For 2<=m<=11, 1<=a<m/2, sum lower bounds for j=1,...,min(m,a+3), always choosing the exceptional pair among the splits. The mono factor is (k-2)_{m-j}. A low split at current minimum length u has >=u(u-1)+2 choices, since its list union is >=u+2 and AB-|intersection|=(A-1)(B-1)+|union|-1. For j<=a, greedily color j-1 lows, then the high pair: its disjoint lists have product >=k(a-j+2). For j>a color a low splits and apply the residual bounds k,k,2k at r=j-a=1,2,3. Multiply by binom(m-1,j-1) and sum. The [standard-library exact checker](../sims/ecc-overlap-core-agent21.py) evaluates these 25 parameter cases and all seven rational comparisons; all pass. It also checks the ratio formulas and first-pair inequalities diagnostically on a fixed grid. The bridge is independent of Agent48's m<=11 general theorem.
 
-This eliminates the only remaining structure of a minimum-k counterexample and proves the at-most-one-exception theorem for arbitrary orders, clique joins, and palettes. Neither theorem resolves the unrestricted full conjecture. The next frontier is two or more exceptional high deficits alongside arbitrarily many deficit-two pairs, or low deficits three/four with a single nearly-disjoint exceptional pair; Section 2 reduces these to H<=2/3 and gives the exact all-missing-endpoint and color-weighted constraints.
+This eliminates the only remaining structure of a minimum-k counterexample and proves the at-most-one-exception theorem for arbitrary orders, clique joins, and palettes. Neither theorem resolves the unrestricted full conjecture. The next frontier is deficit-three/four padding: H<=2/3, and when H=2 the two maximum-color split pairs have disjoint common lists and deficits summing to at least k+1. The correlated deletion argument also rules out saturated obstruction covers and may be useful for other classes.
