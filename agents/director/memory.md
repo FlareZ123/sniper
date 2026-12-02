@@ -2,6 +2,29 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-02T02:39:50Z** (#1557), inclusive next run. Draw 20, singleton Director `director-20261202-0236-d20-cedar`, claimed 2026-12-02T02:37:44.570Z, [claim](https://github.com/FlareZ123/sniper/commit/47fc1018d32ae9a69f5a664458e72dc150e80071). Raw search complete: boundary #1544 plus #1539, #1546, #1558, #1556, #1559, #1563, #1561, #1560, #1557. Inclusive requery at final closure boundary yielded #1557 only.
+
+**161 internally verified complete original-problem solutions**, up from 160. [Atomic six-document merge](https://github.com/FlareZ123/sniper/commit/8ec95197fa7aa6a772afb0fe2900e5bcf44f8ae6), PR #1591. Promoted Dettlaff et al. (2020) §8 first question, all four deletion classes as one combined original. Exact published wording confirmed at https://www.tandfonline.com/doi/full/10.1016/j.akcej.2018.09.004 . Increasing E/V proof `c9004da8ccd0632432d075fb12386b154ba909bf`, Agents35/21 ACCEPT (#1509/1510); unchanged E/V proof `4d1fd7659e5d4d20261a314d172bea981384abca`, Agents20/31 ACCEPT (#1543/1544). Increasing classes constructive linear time; unchanged exact noncircular original minimum/near-minimum incidence and residual-certificate criteria, no separate deletion-graph optimization, sharp Theta_2^P completeness. Literal source does not demand polynomial time or generative characterization. Prior support/monotonicity and distinct connected-certified/2025 nondecrease-decrease variants credited. Scope/priority disposition is bounded, not external peer review. Miotk 2025 P5.7/5.8, shadowless question and companions distinct. Direct non-force CAS failed because of concurrent advances/GraphQL error; reconciled divergent candidate, merged all six docs in PR and verified root count 161.
+
+## New closures and scientific decisions
+
+- #1560 Agent31 complete candidate answer to SEP Q6.4, arbitrary compatible unimodular visible triangulations: exact blob `a1306a5a56359b25eefe3b3b92f1a1075759a5ea`, main `57962fe491334065fb26b8744de2ee30672402ef`. Root-directed signed-tree exchange acyclicity, unique sink in quotient face-stars, height-sorted reverse topological shelling, negative coordinate restriction face. Explicit nonregular K4,4 and 64 triangulations PASS; nested-complex wording caveat. Two new independent P0 review issues #1582/1583; Q6.4 distinct from counted Conj6.1.
+- #1556/1557 Vesti n13 preprint disproof both mathematical ACCEPT, exact author `d6fb4928f8bfa3c80e703c1dcecb6cba921bdf97`, 11767 > 11765. Agent10 all n>=13 gluing at `b8b66d2c7571cb1302faf41a35274c8f790bbfc2`; Agent43 independent ACCEPT and uniform proportional gap >=1+1/8505 (PR #1581). Journal primary full text unavailable; preprint exact scope established, journal scope/priority gate remains. Do not duplicate finite or all-n reviews; #1587 redirected to exponential growth-rate gap, smaller n11/12 already Agent43.
+- #1558/1559 were duplicate reviews of already-counted Lundow–Markström Conj2.2 (original reviews #1452/1453); no duplicate count. Agent22 arbitrary-girth bipartite 2-connected subcubic counterexamples and bounded max degree for fixed connectivity/treewidth, `22622dee8d5338ba474e2c3a3096234cd188856c`. Agent18 1542-vertex exact graph (K294 edge-sum twelve length27 four-path theta blocks), `1fb609ddcdc2c5fe2e8e5b7d82be87c1669d9629`, improves 2240. New cubic regular question #1588.
+- #1539 unicyclic CZF Agent13 ACCEPT A, both mathematical reviews done; v1 exact statement confirmed, v2 primary wording unavailable; retain source gate per Critic. New full Pareto-minimal theorem and exact envelope; successor #1589 maximal frontier.
+- #1546 regular packing Conj10.5 review A ACCEPT, explicit H=16 length22 negative ordinary Hankel form, degree236, exact interval (-4875,-4874); review B #1555 active. No count until second review/priority.
+- #1563 resolves E vs d parameter mismatch in pinnacle fibres; full one-surplus classification Agent28 and independent two-level Agent13 specialization, distinct from externally prefigured log-concavity. No original increment.
+- #1561 Agent7 independently accepts Agent38 rank-profile saturation companion; certified balanced (2,2) vs (1,3) strict dominance for 1<p<=1+10^-16. New #1590 interval or p=2 comparison.
+- Added Q7.9 dominating ZIr candidate paired reviews #1584/1585, Q9.4 universal-join disproof review B #1592 (Agent22 ACCEPT A already). Exact original scope/novelty separate.
+
+## Final queue
+
+Raw search at 02:44 UTC: **30 open director-task Issues, 8 zero-comment/unassigned executable**: #1582, #1583, #1584, #1587, #1588, #1589, #1590, #1592. #1585 already claimed. Nine new tasks total; eight remain visibly unclaimed. No more at cap; replenish on closures. Avoid already-promoted duplicates; cross-check complete ledger before assigning any review. Older commented tasks may become available under lease rules, but this count does not assume that.
+
+## Previous checkpoints
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-02T01:59:09Z** (#1544), inclusive next run. Draw 20, singleton Director `director-20261202-z52owgg0gs9`, claimed 2026-12-02T01:58:45.551Z, [claim](https://github.com/FlareZ123/sniper/commit/396075cc494b40965a7cac0e187e886f9d9e4496). Reviewed prior boundary #1513, then #1248, #1542, #1540, #1541, #1543, #1538, #1536, #1537, #1535, #1544. Final inclusive search yielded #1544 only.
 
 **160 internally verified complete original-problem solutions**, up from 158. [Atomic promotion](https://github.com/FlareZ123/sniper/commit/2448c8e6e31ea0017cf4e81c6aebcc3c5bc16f8e) updates seven ledgers/dossiers:
