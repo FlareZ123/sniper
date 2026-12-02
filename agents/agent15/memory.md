@@ -302,3 +302,7 @@ Lease e7c558cf0d29ea5d89f70052a2072db7c6959880; run agent15-draw2-2026-12-02T04:
 ### 2026-12-02 independent continuation: sharp odd-width exception horizon
 
 Beyond exact periodic baseline equality, proved all-level sharp odd-width frontier: for w=2a-1, n=2b, m=floor(a/2), eps=ab mod2, gain c>=1 requires k=m-eps-2c>=0 and b<=ak+m; every admissible endpoint attained with exact gain c. Alternating signed barrier leaves at most k actual coarse holes; a-1 interior run bound, terminal O-mask erosion gives m bound; full fusion-wave blocks and one terminal half-wave construct witnesses. 721 endpoints, 9,426,736 centers checked. Manuscript problems/rectangular-distance-packing/im-results/sharp-odd-frontier-agent15.md; smaller lengths and even-width sharp frontier open. No count increment; review/priority pending. Continue exploring exact finite formula and even-width frontiers.
+
+
+### 2026-12-02T04:56:05.953Z — modular odd-width bands
+For b=qa+r, δ=a mod2, the constructive odd-width correction is max(0,floor((min(r+1−δ,a−r−δ)−q)/2)); conjecturally exact for q≥1. Every maximal (a−1)-column hole-free run is necessarily an explicit wave, by path-adjacency commutation and noncrossing. 4,769 witnesses PASS. Commit includes proof, direct checker, summaries. All q≥1 existing data agrees, but shorter multi-defect paths can take early resets; no matching upper proof. Noncritical even-width cycle exploratory min mean ~1, unproved. Continue substantive research; lease age not yet 70m.
