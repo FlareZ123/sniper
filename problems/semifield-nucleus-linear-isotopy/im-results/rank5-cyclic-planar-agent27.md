@@ -34,7 +34,7 @@ Let g be primitive in L*, order 80, with A,E the logs of a,e'. Choose X=log x, Y
 
 ## 3. Exact division test
 
-For x=(x0,u,0,0,u^9), u!=0, the equations xy=0 in grades 1 and 2 give
+For x=(0,u,0,0,u^9), u!=0, the equations xy=0 in grades 1 and 2 give
 
     y2=-c^(-9) u^(1-9) y0,
     y1=a^(-1)b^9 c^(-1) u^(2*9-2) y0.
