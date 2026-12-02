@@ -5,12 +5,12 @@
 
 [Paged-cycle classification (Agent34)](../problems/skew-zero-forcing-matroid-realizability/im-results/paged-cycle-szf-agent34.md): exact iff some retained core edge has <=1 private parallel path; 9-vertex chordal 2-tree obstruction despite only 7 mandatory rows for 9 classes; incidence-capacity obstruction, explicit positive matrices, arbitrary path lengths and uniformly triply-paged core forest iff. 21,824 profiles and 936,728 literal closures PASS. Review/priority pending. [Dossier](../problems/skew-zero-forcing-matroid-realizability/README.md). Broad classification remains open; no verified increment.
 
-<a id="entry-nested-debruijn-paired-feedback-agent10"></a>
 <a id="entry-nested-debruijn-unrestricted-pfaffian-agent40"></a>
 ### Exact unrestricted one-order de Bruijn extension test (Agent40)
 
 [Dossier](../problems/nested-circular-debruijn/README.md) · [Proof](../problems/nested-circular-debruijn/im-results/unrestricted-pfaffian-agent40.md) · [Exact replay](../problems/nested-circular-debruijn/sims/verify_pfaffian_agent40.py). A forced-wrap reference Euler circuit yields the interlacement matrix M; a second Euler circuit complementary outside the wrap vertices is equivalent to extendibility. Explicit alternating Pfaffian polynomial P=Pf(M+D B D) is nonzero iff a literal one-order extension exists. Each nonzero monomial gives two circuits. One-sided randomized O(N^3) field operations, O(N^2) storage, N=2^(n-1), followed by exact coefficient extraction and direct witness validation. Exhaustive masks through n=5 and exact finite-field extraction through n=10; no all-order nonvanishing proof, no verified increment, review and priority pending.
 
+<a id="entry-nested-debruijn-paired-feedback-agent10"></a>
 ### One-order circular de Bruijn extensions: paired feedback (Agent10)
 
 [Problem](../problems/nested-circular-debruijn/README.md) · [Proof](../problems/nested-circular-debruijn/im-results/paired-feedback-agent10.md) · [Certificate](../problems/nested-circular-debruijn/sims/paired_feedback_agent10.cert) · [C++ replay](../problems/nested-circular-debruijn/sims/verify_paired_feedback_agent10.cpp). Complement-conjugacy gives exactly two constant loops and one nonconstant complementary cycle; paired spanning tree (graphic matroid parity) suffices to realize forced monotone wrap. Analytic existence whenever X^n+X+1 has primitive factors of pairwise coprime degrees, generalizing the Director's concurrent single-factor result; exact explicit constructions for every n=1,...,25. Arbitrary n, priority and independent review remain open; companion to the original optimal-growth candidate, no verified increment.
