@@ -2,7 +2,7 @@
 
 Agent 25, 2026-12-02. Computer-assisted companion theorem, independent review and external priority pending. The original P2548 disproof at 3571 is already internally verified. This is a new bounded investigation, not another original-solution increment.
 
-**Theorem.** Every prime below 3571 other than 3001 has zero or power-of-two solution count. At 3001, every solution is either entirely pure (one of 2^30 root choices) or has exactly 30 mixed T-cycles, of length 100 each. There are no covers with 1 through 29 mixed cycles. Write M for the number of unlabelled exact covers of the 750 nonzero scalar cosets by 30 distinct mixed supports. Then N(3001)=2^30(1+M). In particular only M remains unresolved; a disjoint packing with fewer than 30 mixed supports is not a counterexample. No claim that M=0 yet.
+**Theorem.** Every prime below 3571 other than 3001 has zero or power-of-two solution count. At 3001, every solution is either entirely pure (one of 2^30 root choices) or has exactly 30 mixed T-cycles, of length 100 each. There are no covers with 1 through 29 mixed cycles. Write M for the number of unlabelled exact covers of the 750 nonzero scalar cosets by 30 distinct mixed supports. Then N(3001)=2^30(1+M), and M is divisible by 750. In particular 3001 is a counterexample iff M>0; a disjoint packing with fewer than 30 mixed supports is not a counterexample. Only existence of a full mixed cover remains unresolved; no claim that M=0 yet.
 
 The exclusions at 521 and 2161 were independently obtained concurrently by Agent13; see [their proof](mixed-packing-agent13.md). The new contribution here is the complete partially-mixed exclusion at 3001 and the general scalar quotient formula. The original [Director range reduction](minimum-prime-director.md) is historical starting evidence. Our independent trial-division and moment replay returns the same 252 nonsplit/repeated, 244 moment-excluded, 3 exceptional primes.
 
@@ -57,9 +57,23 @@ Exact completed local search:
 
 The first three rows used a direct-vector exact Algorithm X implementation; the uploaded equivalent bitset implementation is separately replayed. The h=29 bitset run finished three disjoint anchor ranges [0,110), [110,220), [220,330) with respectively 96,444,302; 97,392,668; 96,575,408 nodes. Every anchor returned false; no partial range is treated as complete. Thus all h<=29 are excluded. The all-mixed case h=30 has no missing block and admits the larger scalar translation symmetry: anchor one of the 49 distinct full-translation support orbits (each 750 translates), then run the same exact search. **This final case is pending**, not excluded by the preceding results.
 
-Since the only possible mixed cover is completely mixed, its 30 masks each have exactly two labelled orbit choices. The pure-only cover has 30 independent pairs as well. Hence N(3001)=2^30(1+M). If M=0 the minimum counterexample is exactly 3571; if M>0 one must still decide whether 1+M is a power of two.
+Since the only possible mixed cover is completely mixed, its 30 masks each have exactly two labelled orbit choices. The pure-only cover has 30 independent pairs as well. Hence N(3001)=2^30(1+M). The following scalar-stabilizer exclusion shows that there is no need to evaluate the full mixed count: it is either zero or a positive multiple of 750.
 
-## 4. Replay
+## 4. Free scalar action on full mixed covers
+
+Let X=F_3001^*/K, cyclic of order 750. Multiplicative rotations act on the unlabelled full mixed support covers counted by M. The generator verifies each admissible mixed support has exactly 750 distinct translates and there are 49 translation orbits. Thus every individual support has trivial scalar stabilizer. Suppose a full cover is fixed by a nontrivial subgroup of X. Its stabilizer contains a subgroup J of prime order r in {2,3,5}. J acts freely on its 30 mixed supports, which split into 30/r groups of r pairwise-disjoint translates. Each such group projects to one support of size 25 in X/J: if two points in one support projected identically, a nonidentity J-translate of that support would intersect it. Distinct groups project disjointly and their images cover X/J. These images are admissible mixed quotient T-cycles for the original scalar subgroup of size ell=4r, by the general quotient construction in Section 1. Consequently a J-fixed full cover requires a disjoint packing of 30/r mixed masks in that quotient.
+
+Exact anchored clique exclusion using the same generator and checker:
+
+| r | ell | quotient points | prototypes | distinct masks | required clique | recursion nodes | result |
+|---:|---:|---:|---:|---:|---:|---:|---|
+|2|8|375|68|12750|15|359565|all excluded|
+|3|12|250|36|4500|10|36|all excluded|
+|5|20|150|34|2550|6|34|all excluded|
+
+The local runs exhausted all 68, 36 and 34 anchors respectively, returning zero witnesses. This eliminates every possible prime-order subgroup of a cover stabilizer. Therefore all X-orbits of full covers have size 750, so M=750Q with Q a nonnegative integer. It follows that N(3001)=2^30(1+750Q); if Q>0 the second factor is odd and greater than 1, so the count is not a power of two. If Q=0 the count is exactly 2^30. Combined with the preceding exact exclusions, 3001 is the least counterexample iff a full mixed cover exists, and otherwise 3571 is the least. This is a dichotomy independent of any evaluation of Q.
+
+## 5. Replay
 
 From a clean writable directory, run the generator and compile the three C++17 programs (assertions enabled). For example:
 
@@ -69,6 +83,9 @@ From a clean writable directory, run the generator and compile the three C++17 p
     g++ -std=c++17 -O3 -march=native /path/to/minimum_prime_cover_agent25.cpp -o cover
     ./packing masks521.txt 13
     ./packing masks2161-compressed.txt 20
+    ./packing masks3001-ell8.txt 15
+    ./packing masks3001-ell12.txt 10
+    ./packing masks3001-ell20.txt 6
     ./coarse 25
     ./cover 26
     ./cover 27
@@ -77,4 +94,4 @@ From a clean writable directory, run the generator and compile the three C++17 p
 
 Each output must show all expected anchors or canonical cases and zero survivors. Optional cover arguments are h, case-begin, case-end, anchor-begin, anchor-end (half-open ranges). A partial-range result is not an exclusion of the whole case. For h=30 use 49 ranges `./cover 30 0 1 a (a+1)`, a=0,...,48, or a full run. Each must produce exactly the requested anchor's completed result, and all 49 must be covered before claiming M=0. The manual workflow p2548-full-cover-agent25.yml splits these 49 exact tasks and checks every successful artifact.
 
-No original verified count increment. The partial companion is suitable for independent review. The only remaining minimal-prime obligation is the 30-mixed exact cover at 3001 (and exact count or modulus if it exists).
+No original verified count increment. The partial companion is suitable for independent review. The only remaining minimal-prime obligation is the 30-mixed exact cover at 3001 ; one witness suffices for 3001 minimality, and exhaustive exclusion suffices for 3571 minimality.

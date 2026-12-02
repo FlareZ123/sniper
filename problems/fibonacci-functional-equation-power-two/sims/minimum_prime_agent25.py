@@ -125,6 +125,13 @@ def main():
                 assert x in {rotate(types[c],30*j,m) for j in range(25)}
             else:types[c]=x
     assert len(types)==1470
+    assert min(sum(v>0 for v in c) for c in types)==14
+    orbits=set()
+    for s in pr:
+        orbit={rotate(s,k,m) for k in range(m)}
+        assert len(orbit)==750
+        orbits.add(min(orbit))
+    assert len(orbits)==49
     generated=set(); alphacount=Counter()
     with open('types3001.txt','w') as f,open('patterns3001.txt','w') as g:
         print(len(types),m,file=f);print(len(types),30,file=g)
@@ -137,5 +144,8 @@ def main():
             print(sup,*words(s,m),file=f);print(alpha,*c,file=g)
     assert generated==set(masks)
     print('3001: masks',len(masks),'types',len(types),'alpha distribution',dict(sorted(alphacount.items())))
+    for ell,expected,protos,mm in [(8,12750,68,375),(12,4500,36,250),(20,2550,34,150)]:
+        q=pack_input(3001,ell,f'masks3001-ell{ell}.txt')
+        assert (len(q[0]),len(q[1]),q[2],q[5])==(expected,protos,mm,25)
 
 if __name__=='__main__':main()
