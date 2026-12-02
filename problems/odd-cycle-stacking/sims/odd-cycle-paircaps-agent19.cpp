@@ -69,4 +69,4 @@ bool dfs(Box b,int depth){nodes++;if(nodes%1000000==0)cerr<<"nodes "<<nodes<<" d
  assert(v>=0);int mid=b.l[v]==0?0:(b.l[v]+b.u[v])/2;
  Box x=b;x.u[v]=mid;if(!dfs(x,depth+1))return false;b.l[v]=mid+1;return dfs(b,depth+1);
 }
-int main(int argc,char**argv){n=atoi(argv[1]);N=2*n+1;assert(N<=MAXN&&N<=19);T=5*(1<<n)/2-3;if(argc>2)T=atoi(argv[2]);S=1LL<<(2*(N-1));Box b;for(int j=0;j<N;j++)b.u[j]=T;b.l[0]=(T+N-1)/N;if(argc>4){b.l[0]=atoi(argv[3]);b.u[0]=atoi(argv[4]);}bool pass=dfs(b,0);cout<<"n "<<n<<" T "<<T<<" pass "<<pass<<" nodes "<<nodes<<" prop "<<propFail<<" affine "<<affPass<<" exact "<<exactPass<<" fail "<<exactFail<<endl;return !pass;}
+int main(int argc,char**argv){n=atoi(argv[1]);N=2*n+1;assert(N<=MAXN&&N<=25);T=5*(1<<n)/2-3;if(argc>2)T=atoi(argv[2]);S=1LL<<(2*n);Box b;for(int j=0;j<N;j++)b.u[j]=T;b.l[0]=(T+N-1)/N;if(argc>4){b.l[0]=atoi(argv[3]);b.u[0]=atoi(argv[4]);}bool pass=dfs(b,0);cout<<"n "<<n<<" T "<<T<<" pass "<<pass<<" nodes "<<nodes<<" prop "<<propFail<<" affine "<<affPass<<" exact "<<exactPass<<" fail "<<exactFail<<endl;return !pass;}
