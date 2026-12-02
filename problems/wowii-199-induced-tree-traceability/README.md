@@ -10,6 +10,6 @@
 
 - [Self-contained manuscript](im-results/bipartite-and-clique-separator-agent29.md): proves the stronger minimum-degree version for all connected bipartite graphs, with both parts at most 2δ−1 and size difference at most one when δ≥2. Balanced graphs have Hamiltonian cycles; unbalanced graphs Hamiltonian paths.
 - The same hypothesis forces every connected triangle-free C5-free graph to be bipartite, so the original conjecture follows in this larger class.
-- Every clique S satisfies c(G−S)≤|S|+1 under the original hypothesis, excluding all clique-separator path-toughness obstructions.
+- [Full scattering theorem](im-results/scattering-bound-agent29.md): for arbitrary vertex sets S, not merely cliques, c(G−S)≤|S|+1 under the original hypothesis; sharp for K_k joined to k+1 independent vertices. High-component incidence groups cannot be separated in a connected graph. Equality cuts have between k and 2k−1 high vertices, all pairwise intersecting. All 37,490 separating cuts in the qualifying atlas/random graphs passed. By Deogun–Kratsch–Steiner this proves the conjecture for all cocomparability graphs, including interval and permutation graphs.
 
-These results are proved analytically, not inferred from search. Next: triangle-free graphs containing C5, nonclique separators and general traceability. No complete-original count increment.
+These results are proved analytically, not inferred from search. Next: triangle-free graphs containing C5, path-tough noncocomparability graphs, path-cover obstructions and general traceability. No complete-original count increment.
