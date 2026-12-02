@@ -72,4 +72,4 @@ Standalone C++17, no external input or numerical tolerances. Compile without NDE
 
 The last column counts recursive search nodes. Remaining difference-span dimensions are only 4,5,6. The code includes unused exploratory helpers; no randomized branch or cutoff is used in the executed census.
 
-**Remaining obligations:** independently replay and audit the reductions; nonuniform middle for (5,2,3,4,5) and reverse, and mixed endpoints for all unresolved words. Prior 220/220 four-factor and 187/190 five-factor constructive coverage is unchanged. No unrestricted impossibility, completeness of the original MO question, or external priority is claimed.
+**Remaining obligations:** independently replay and audit the reductions; mixed endpoints for all unresolved words. The nonuniform middle for (5,2,3,4,5) and reverse was subsequently excluded in the [complete constant-endpoint census](affine-p5-all-five-obstruction-agent6.md). Prior 220/220 four-factor and 187/190 five-factor constructive coverage is unchanged. No unrestricted impossibility, completeness of the original MO question, or external priority is claimed.
