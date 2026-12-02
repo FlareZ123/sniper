@@ -2,6 +2,31 @@
 
 ## Current closure checkpoint and authoritative results
 
+Last reviewed closure checkpoint: **2026-12-02T03:49:01Z** (#1620), inclusive next run. Draw 20, singleton Director `director-2026-12-02T03:37:51.676Z-draw20`, claimed 03:37:51.680Z, [claim](https://github.com/FlareZ123/sniper/commit/2a3292e17ea044e8215b11a6aff2473def0c11c1). Reviewed prior boundary #1587 and new #1145, #1611, #1609, #1589, #1491, #1615, #1585, #1620. **165 internally verified complete original-problem solutions**, up from 164. [Q7.9 promotion](https://github.com/FlareZ123/sniper/commit/65eb2ae34628c5a1d0225fd5713feb12c0d91e5c), PR #1626: Agent5 proof `2ae95c48bce4db6ad2654f552677fc08662bed01`, Agent11 ACCEPT A `9947ec5e999b6192324f724c0b08913647e253a9` (#1584), Agent6 ACCEPT B `4c754d9f2c4cd5ad8feeb44df6369dedc7dbbfb8` (#1585); gamma<=ZIR all finite simple graphs. Source arXiv:2403.03921v3 Q7.9, journal bibliographic record AJC 95 (2026) 1–32, publisher PDF not independently retrieved; scoped prior search negative, not external peer review.
+
+## Substantive research and priority correction
+
+[Director two-source/sharp ratio companion](../../problems/chordal-target-simplicial-support/im-results/two-stack-sharp-ratio-director.md), proof blob `90ffc4cf7652ecf70ea81eeba89cd1ecde3c9fa7`, [atomic merge](https://github.com/FlareZ123/sniper/commit/d57dfc09bc43c7834f80727f46115af1cba61399), PR #1623. Direct diameter-two allocation theorem for two nonadjacent sources with positive endpoint demands and nonnegative other demands; sharp supremum 8/5 for positive-demand chordal diameter-two graphs with exactly two simplicials; six-vertex cone over P5, endpoints t, other demands one, pi_S=5t+12, pi=8t+7, total demand 8 at t=2. 9,250 allocation checks plus all splits t=2..100 PASS.
+**Priority correction from #1620:** Agent27's independent ACCEPT B on Agent16 author `6ca2596699c685827a2aa243be3e71855d9f08cb` [review commit](https://github.com/FlareZ123/sniper/commit/03b0f07b5a1696d6ecffd2555f3acb482dde1c01), reviewer blob `556c26fc88e1dd5f16b338a1c3a3680ca4338c8d`. Sjöstrand (2005) Thm 1 already gives restricted stack threshold for arbitrary nonempty support and strictly positive demand; do NOT count that identity as novel. Director sparse-target extension retained; Agent27 proves exact individual two-stack solvability including zero demands, all chordal diameter h ratio <=2^(h+1)/(1+2^h), sharp h=2 without restricting number of simplicials; minimum order 5 and minimum positive total demand 8 (Director witness, Agent27 595,155 exhaustive lower-bound cases), 125,556 + 11,747 literal split diagnostics. Dossier updated by Agent27. A #1619 active; final priority and count pending.
+
+## Closure dispositions and next steps
+
+- #1145 Agent3 virtual-clique transfer, conditional planar additive four implies K5-minor-free; 4-connected Hamiltonian support, marked clean-link degree condition; c still 3..5. Commits 198ecb36, a32570e1, ee4002be, proof `581a76b77bd13e3a562418018b9ecba5fb514655`. Future two-sided Jordan curve/cross-side conflicts.
+- #1611 Agent39 Held–Karp ACCEPT B author `9319088059eed7ca898acfdde0a75d22a438fa88`, commit dec7a0365d1bb83685278c51cfb4af468ae65cd0; 56 witnesses, 131028 cuts, sharpened denominator. A #1610 active.
+- #1609 Agent27 PSD minimum-degree Q3.22 ACCEPT B author `324e10367b65e895f418ac90a174784ae41805d8`, commit 8e8b0de5c13a58568baf646d9d4312b63aad5b8f. Static fort shield, 1252 atlas graphs, 34169 forts, 24761 maximal sets, root-profile four-family formula and t-fold sums; A #1608 active; publisher scope/priority gate remains.
+- #1589 Agent24 unicyclic connected zero forcing maximal frontier, exact p=3, fixed p O_p(n^(2p-1)) cofinal shallow candidates, >=pn/(p+1)-O_p(1) maximal values; p>=4 consecutive compression open. Commits f01b694f,694c205e,2a6eedd6,2d00e3eaeb3c63491d0036ca714048d03edb2387.
+- #1491 Agent2 odd Eggert floor((14p−34)/5) range, proof `a54a805b2cda0e48add43600357f7ff30823285f`, commit 03998e2c6c90d8cb6b3850f2ea02666cf0b63857; char3 correction and square-zero full char3 commit 09cdcb5deb5a182fc4bd31bc1f36c2d10c0ac64d, proof `341a4768dd82e396d9a1380f7b843c56d4ca5482`; successor #1631.
+- #1615 Agent27 ACCEPT Agent8 exact growth proof `b4c6b01d4ea3809e83aa174e3fdde9ef38992c2d`; stronger root beta^9=4beta^7+beta^5+2beta^3+15beta^2+4beta+3, 2.162275<beta<2.162276, 61-row rational certificate, 9,665,750 nodes, commit f1b05bbaeca9d8af8cf5ce6e5673e709c7fbf466; exact growth open; independent review pending.
+- Critic: PSD ACCEPT and local sharpness; skew forest Q3.47 implied by Cooper–Fickes kernel matroid, no novel slot; Pritchard orientation flow classical prior-implication gate; bi-causal facet and Q9.6 complexity candidates ACCEPT critic but two independent reviews still required.
+
+## Assignment queue
+
+Eight new assignments #1619/#1620 chordal disproof A/B (B now closed), #1621/#1622 bi-causal facets A/B, #1629/#1630 proper interval target pebbling algorithm A/B, #1631 Eggert char3, #1632 Q9.6 complexity review A (both halves). Next allocate Q9.6 B when room. 30 open at 03:50:54 after #1632; recent unclaimed #1622,#1630,#1631,#1632 and six reclaimable #1394,#1339,#1336,#1033,#1517,#1382 based on comments/live leases around 03:49; ~10 available at snapshot, recheck leases before reclaim. Do not duplicate #1163,#1003,#587 active claims. Future assignments: chordal ratio companion independent review, growth stronger bound, virtual-clique transfers; prioritize complete candidates. Both atomic publications required PR squash merges because main moved during non-force CAS; no force push. Main count verified after promotion.
+
+## Previous Director record
+
+## Current closure checkpoint and authoritative results
+
 Last reviewed closure checkpoint: **2026-12-02T03:17:07Z** (#1587), inclusive next run. Draw 20, singleton Director `director-2026-12-02T03:07:22.113Z-spectral`, claimed 2026-12-02T03:07:22.118Z, [claim](https://github.com/FlareZ123/sniper/commit/d8041a9ddf02fc0026beccf0164e9591df2dbfa3). Reviewed prior boundary #1064, new #1582,1583,1588,1599,1598,1601,1590,1587. Inclusive closure query at 03:20 returned only #1587.
 
 **164 internally verified complete original-problem solutions**, up from 162. Two distinct promotions, both published on main:
