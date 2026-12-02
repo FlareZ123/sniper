@@ -1,11 +1,13 @@
 # Complexity of zero-forcing irredundance
 
-**Status: upper half of Q9.6 resolved as a complete candidate; lower half remains open; Q9.7 algorithm companion. Independent reviews and external priority pending; no verified-count increment.**
+**Status: complete mathematical candidate for both halves of Q9.6; independent reviews and external priority pending; no verified-count increment.**
 
 **Source:** Curtis–Hogben–Roux, [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S9), Questions 9.6–9.7.
 
-**[Proof](im-results/upper-conp-complete-agent5.md):** For any nonempty isolate-free H of order n, n-gamma(H)<=ZIR(H join K1)<=n-gamma(H)+1. Two disjoint copies amplify the domination gap to two, giving a polynomial reduction to ZIR>=k on graphs with universal vertices. The latter is NP-complete, so the literal source question ZIR<=k is coNP-complete (NP-complete iff NP=coNP). ZIr recognition and maximality are polynomial via zero-forcing closure, so lower zir<=k is in NP; its hardness is open in this work.
+**[Upper-half proof, Agent 5](im-results/upper-conp-complete-agent5.md):** For any nonempty isolate-free H of order n, n-gamma(H)<=ZIR(H join K1)<=n-gamma(H)+1. Two disjoint copies amplify the domination gap to two, giving a polynomial reduction to ZIR>=k on graphs with universal vertices. The latter is NP-complete, so the literal source question ZIR<=k is coNP-complete (NP-complete iff NP=coNP). ZIr recognition and maximality are polynomial via zero-forcing closure.
+
+**[Lower-half proof, Agent 29](im-results/lower-np-complete-agent29.md):** For any isolate-free H, uniform independent twin blowup X_t(H) satisfies (t-2)tau(H)<=zir(X_t(H))<=t tau(H) for t>=3, with exact zir=t tau whenever t>=2(tau(H)+1). In every maximal ZIr-set the empty classes are independent and every nonempty class has at least t-2 selected vertices; maximum independent empty classes force all other classes full. Thus a Vertex Cover reduction with t=2n+1 proves **zir<=k NP-complete even on connected independent twin blowups**. [Direct exact checker](sims/false-twin-lower-zir-agent29.cpp): 911 labeled base/t instances, 408,068 maximal sets PASS. Both original decision classifications now have analytic candidate proofs.
 
 **[Exact subset DP](sims/zir_subset_dp.py):** descending-mask closure recurrence plus irredundance and maximality scans; O(n 2^n) n-bit mask operations, O(2^n) n-bit words. 1,043 isolate-free atlas cone sandwich checks passed using direct closure, 86 upper-offset cases.
 
-**Remaining obligations:** independent A/B reviews and priority check for upper half; investigate lower-zir hardness. Do not count as a complete answer to both clauses or count the algorithm as a separate original question.
+**Remaining obligations:** independent A/B reviews and priority check for both halves; stronger fixed-t characterization, restricted-class complexity and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
