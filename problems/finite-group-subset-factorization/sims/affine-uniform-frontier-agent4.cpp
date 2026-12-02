@@ -14,7 +14,7 @@ vector<EP> census(){vector<EP> R;long long high=0,injective=0;for(int o=0;o<(int
 // 1: common left transversal direction; 2: fixed right line; 3: TH; 0: none.
 int shape(const vector<int>&W){assert(W.size()==120);bool points[24][25]={};int sizes[24]={};for(int w:W){assert(!points[w/25][w%25]);points[w/25][w%25]=true;sizes[w/25]++;}for(int h=0;h<24;h++)assert(sizes[h]==5);
  for(int d=0;d<6;d++){bool ok=true;for(int h=0;h<24&&ok;h++){int mask=0;for(int v=0;v<25;v++)if(points[h][v])mask|=1<<dirs[d][v];ok=mask==31;}if(ok)return 1;}
- for(int d=0;d<6;d++){bool ok=true;for(int h=0;h<24&&ok;h++){int mask=0;int hi=gi[25*h]/25;for(int v=0;v<25;v++)if(points[h][v]){int x=perm[hi][0][v];mask|=1<<dirs[d][x];}ok=__builtin_popcount((unsigned)mask)==1;}if(ok)return 2;}
+ for(int d=0;d<6;d++){bool ok=true;for(int h=0;h<24&&ok;h++){int mask=0;int hi=gi[25*h]/25;for(int v=0;v<25;v++)if(points[h][v])mask|=1<<dirs[d][perm[hi][0][v]];ok=__builtin_popcount((unsigned)mask)==1;}if(ok)return 2;}
  for(int x=0;x<25;x++){unsigned mask[24]={};for(int w:W)mask[w/25]|=1u<<perm[w/25][w%25][x];bool ok=true;for(int h=1;h<24;h++)ok&=mask[h]==mask[0];if(ok)return 3;}return 0;}
 struct Cover{
  int out[N][5],inc[N][5],incc[N]={};vector<int> conflict[N];bool avail[N],covered[N];int degree[N],nproj[24],aproj[24];vector<int> chosen,undo;long long nodes=0,sols=0;int shapes[4]={};
