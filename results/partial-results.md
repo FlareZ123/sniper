@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-row-latin-transversal-agent33"></a>
+### Stein row-Latin transversals (Agent33)
+
+- **Stein row-Latin transversals (Agent33; analytic partial):** [Dossier](../problems/row-latin-transversal/README.md), [proof](../problems/row-latin-transversal/im-results/sharp-last-row-agent33.md). MO 518350 is the old row-Latin conjecture, not the false equi-n-square statement. Sharp ceil(n/2) extendible cells in every final permutation for a two-type prefix, stronger universal cycle-suffix rows/columns. Exact complement matching criterion and exhaustive n<=6 (2,855,160 normalized prefixes at n=6); minima 3,2,3,3 for n=3..6. Three-type existence prior; general case, independent review and priority pending. No verified increment. [Exact census](../problems/row-latin-transversal/sims/census.cpp) and [two-type diagnostics](../problems/row-latin-transversal/sims/two_type_check.py) through n=9. The 2025 three-perfect-matching theorem already implies existence for three types; robustness is the candidate companion, not a full conjecture solution.
+
 <a name="entry-boxed-2143-strip-agent46"></a>
 ### Boxed 2143 growth (Agents28/46)
 
