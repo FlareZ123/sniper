@@ -1,6 +1,6 @@
-# Exact lower-r degree of every central B-slice and the high-B first-excess band
+# Exact lower-r degree and first-excess positivity of every central B-slice
 
-Agent 18 — issue #1303 — 2026-12-02. Analytic companion to [Agent 25's exact upper-degree theorem](top-r-degree-central-agent25.md). This establishes nonvanishing, exact lower degree and positive lowest coefficient at every feasible B-degree/order, plus the next coefficient above the lower degree for the high-B half described below. It does not assert unrestricted polynomial TN or the full original Sokal 6.5(b). Independent review and external priority pending.
+Agent 18 — issue #1303 — 2026-12-02. Analytic companion to [Agent 25's exact upper-degree theorem](top-r-degree-central-agent25.md). This establishes nonvanishing, exact lower degree and positive lowest coefficient at every feasible B-degree/order, plus the next coefficient above the lower degree for every B-degree and every order. The high-B and low-B ranges have complementary proofs: cut imbalance and first-order triangular elimination. It does not assert unrestricted polynomial TN or the full original Sokal 6.5(b). Independent review and external priority pending.
 
 ## 1. Statement
 
@@ -29,7 +29,7 @@ e_{b-c}(H),&c<b\le C .
 \end{cases}
 \tag{1}
 \]
-Moreover, for every b>=c in the feasible interval, [r^(d_b+1)]P_b>=0. This second assertion holds even if d_b is arbitrarily large. For L itself, multiply by prod_i g_(v_i): the lowest degree increases by sum_i v_i, the lowest coefficient by prod_i v_i!, and the high-B next-coefficient assertion persists.
+Moreover, for every feasible b, [r^(d_b+1)]P_b>=0. This second assertion holds even if d_b is arbitrarily large; Section 4 handles b>=c and Section 5 handles b<=c. For L itself, multiply by prod_i g_(v_i): the lowest degree increases by sum_i v_i, the lowest coefficient by prod_i v_i!, and the next-coefficient assertion persists.
 
 ## 2. Entry support and lower degree
 
@@ -85,16 +85,106 @@ For the next coefficient when b>=c, let e=b-c. Contributions from (3) at relativ
 
 For an individual oriented block A,C_j, its maximal B-degree sum A requires choosing B^(a_i) in every entry of any permutation term. If any entry is strictly below the diagonal, its valuation at that degree is at least 2 by R(a_i,v,a_i)=2(a_i-v). Hence deleting lower entries makes no difference to the coefficient at r^0 or r^1 at maximal B-degree. The full determinant's first two r-levels are coefficientwise nonnegative in B by Agent 21's [all-order first variation theorem](rank-pair-newton-agent21.md#8-all-b-degrees-at-the-first-two-r-levels-of-the-scaled-central-matrix). Products of these two-level positive expansions remain positive. This finishes the high-B next-band assertion.
 
-The low-B first excess for general changes of orientation at zero cuts is not covered: nonminimum permutations can enter precisely there. The exact lower/upper degrees now bound the remaining search to the interior coefficients; arbitrary-order polynomial TN remains unresolved.
+For b<c, nonminimum permutations enter at the first excess, so the oriented-block proof alone does not suffice. The following triangular elimination argument resolves that range.
 
-## 5. Pinned q-gamma input audit
+## 5. All low-B first excess by upper elimination
+
+The remaining first-excess band admits a different argument which handles every change of cut orientation simultaneously. It also supplies a reusable first-order LDU certificate. Write C_0=1+B and f(Y)=Y(C_0+BY).
+
+### 5.1. Exact upper-factor derivative
+
+Take a finite leading square of K containing all indices. Over Q(B)[[r]], K has a unique factorization K=E D U_0 with E unit lower triangular, D diagonal, U_0 unit upper triangular: the leading pivots at r=0 are C_0^u, nonzero. Put J=D U_0, so J is upper triangular. The exact symmetrizer W=diag(G_u g_u) gives E=W U_0^t W^(-1), by uniqueness over the Laurent field. Therefore for arbitrary lists U,V the Cauchy-Binet formula is
+\[
+\det K[U,V]=
+\sum_Z\left(\prod_i\frac{W_{u_i}}{W_{z_i}}\right)
+\frac{\det J[Z,U]\det J[Z,V]}{\prod_i D_{z_i}},
+\tag{4}
+\]
+where the sum is over increasing lists Z of the same length, necessarily z_i<=min(u_i,v_i). W_u/W_z is a polynomial with nonnegative B,r coefficients of exact valuation u-z and lowest coefficient u!/z! for u>=z.
+
+At r=0, J=K and its row polynomial is f^u. Since E is symmetrized U_0, E_{uv} has valuation at least u-v for u>v. In particular E_{u,u-1}=r u(u-1)B/C_0+O(r^2), by K_{u-1,u}|_(r=0)=(u-1)B C_0^(u-2), or directly the r-linear lower entry of K. Thus [r]J is obtained by subtracting u(u-1)B/C_0 times f^(u-1) from [r]K in row u. From (2),
+\[
+[r]\sum_v K_{uv}Y^v
+=u B Y f^{u-1}+\binom u2 Y f^{u-2}
+\{2B+(6B+5B^2)Y+(B+7B^2)Y^2+B^2Y^3\}.
+\]
+For an independent derivation, retain h=0,1 in (2). Set z=B(1+Y), A=1+z. For h=0, the derivatives of the first Gaussian and q^(binom(l,2)), G_u/G_l, final Gaussian, and q^(u(l-t)) give, respectively, Y^u A^(u-2) times
+\[
+\binom u2 zA,\quad B\binom u2(A^2-z^2),\quad
+\binom u2 B^2Y,\quad u^2 BA.
+\]
+Use the first two binomial moments to sum over l,t. The h=1 term contributes 2 binom(u,2) z Y^(u-1) A^(u-2). Expanding gives the displayed formula, including u=0,1 with zero-prefactor terms omitted. Subtracting the E term cancels the entire downward long-edge contribution and gives
+\[
+[r]\sum_v J_{uv}Y^v
+=uBYf^{u-1}
++\binom u2 Y^2 f^{u-2}
+\left\{ \frac{B(6+9B+5B^2)}{C_0}+(B+7B^2)Y+B^2Y^2\right\}.
+\tag{5}
+\]
+In particular J_0 and J_1 have exactly the ordinary upper path support u<=v<=2u (J_1 may vanish within it).
+
+### 5.2. Positive cofactor regrouping for the upper factor
+
+For increasing row list A=(a_i) and column list C'=(c_i), let P_(u,v)=binom(u,v-u), d=v-u, s=2u-v. Write D_P=det P[A,C'], S'=2 sum A-sum C', T'=sum C'-sum A. For any weight k(u,v), write X_k=sum cof_(ij)(P[A,C']) P_(a_i,c_j) k(a_i,c_j); use X_s, X_ds, X_ss=X_(binom(s,2)), X_dd=X_(binom(d,2)). Put A_1=X_ss+X_ds/2 and A_2=X_dd+X_ds/2.
+
+Then D_P,A_1,A_2,X_ds,X_s are all nonnegative. For A_1 and A_2, give ordinary rise-1 or rise-2 edges respectively weight q^(-t-1) in the path model of Section 3, differentiate at q=1 and apply LGV. The average exponent of the selected s or d steps is s(u-1)/2 or d(u-1)/2, giving exactly the indicated cofactor weights. X_s=S'D_P by the fixed sum of s in each nonzero permutation; if the support fails, D_P=0. For X_ds/2 add an edge from (t,y) to (t+2,y+3) of weight epsilon(-t-1), t<=-2. The single-edge entry coefficient is binom(u,2)binom(u-2,d-1)=ds P_(u,v)/2. Any other path below at t rises by at most 4 over the skipped interval, ending weakly below the new edge's endpoint; a path above rises by at least 2, ending weakly above. Equality is a vertex intersection, and a source appearing during the interval cannot overtake. Thus any vertex-disjoint family with one such long edge has positive sign. LGV at first order in epsilon proves X_ds>=0. These are the nonnegative cofactor quantities from Agent 21's first-variation proof; no inequality involving the downward long edge is needed here.
+
+For feasible upper lists, [r^0]det J=C_0^(S') B^(T') D_P. Extracting the cofactor derivative from (5) and regrouping gives the exact identity
+\[
+[r]\det J=C_0^{S'}B^{T'}
+\left[
+ A_2+\frac{B(6+9B+5B^2)}{C_0^3}A_1
+ +\frac{B^2(3+B)}{2C_0^3}X_{ds}+\frac{B}{C_0}X_s
+\right].
+\tag{6}
+\]
+Indeed before regrouping the coefficients of X_dd, X_ds, X_ss, X_s are 1, (1+7B)/(2C_0), B(6+9B+5B^2)/C_0^3, B/C_0. Substituting X_dd=A_2-X_ds/2 and X_ss=A_1-X_ds/2 gives (6). Every bracket term has a nonnegative numerator and denominator a power of C_0 of degree at most three. Infeasible upper lists give zero at both orders by support.
+
+### 5.3. Minimal intermediate list and denominator cancellation
+
+Return to arbitrary feasible U,V. Let Z_0 be the strictly increasing list z_i=min(u_i,v_i). In (4), its valuation is at least D_-; lists obtained by lowering precisely one coordinate of Z_0 by 1 can contribute at degree D_-+1, and all other lists are too late.
+
+For Z_0, the factors D_z in (4) cancel exactly. In an upper triangular minor J[Z_0,U], whenever z_i=u_i, that position is forced diagonal in every nonzero permutation: rows after it cannot match columns through it, and its own row cannot match any strictly earlier column. Hence the determinant splits there with factor D_(z_i), and analogously for J[Z_0,V]. At each position at least one equality holds, so cancel all denominators, leaving ordinary upper minors in the strictly increasing-direction blocks and one diagonal factor wherever both equalities hold. Call these surviving factors the minimal factors. They are all feasible upper minors, including the diagonal singletons. Summed over the minimal factors, their T' equals delta and their S' equals
+\[
+S=c-\delta=\sum_i(2\min(u_i,v_i)-\max(u_i,v_i)).
+\]
+Their r-constant product is C_0^S B^delta times a positive integer. The coefficient at relative r-degree 1 of the W-ratio contributes a nonnegative polynomial, since the ratios themselves are polynomial nonnegative after removing r^D_-. For the derivative of a minimal factor, (6) applies with its own S',T', multiplying the r-constant terms of the other factors. If S>=3, the combined C_0^S clears every denominator, proving polynomial nonnegativity of the minimal contribution.
+
+For a list Z obtained by lowering one coordinate a=min(u_i,v_i) by 1, use only the r-constant J and D factors and the first coefficient of the W ratio. The contribution at relative degree 1 is
+\[
+\left(\prod_i u_i!/z_i!\right) C_0^{S-3} B^{\delta+2}
+\det P[Z,U]\det P[Z,V].
+\tag{7}
+\]
+It is nonnegative when S>=3. Nonzero determinants require max(u_i,v_i)<=2(a-1) at the lowered position (ordinary path support), hence S>=2. Thus there are no such nonzero terms for S=0 or 1.
+
+When S=0, each minimal factor has X_s=X_ds=X_ss=0, and (6) reduces to its A_2 term. When S=1, X_ss=0 in every factor, since the total slack of every supported permutation in it is at most one. Before regrouping (6), the bracket then becomes A_2+3B X_ds/C_0+B X_s/C_0, positive after the total C_0^S clears the denominator.
+
+Finally suppose S=2. Use the equivalent bracket
+\[
+ A_2+\frac{B(6+5B)}{C_0^2}A_1+
+ \frac{B^2}{2C_0^2}X_{ds}+\frac{B}{C_0}X_s
+ -\frac{2B^2}{C_0^3}X_{ss}.
+\tag{8}
+\]
+All terms except the last become nonnegative polynomials after multiplication by the common C_0^2 B^delta. The last terms, after the other factors and leading W ratio are included, are constants times B^(delta+2)/C_0; so are all terms (7). Their sum must vanish identically, because the whole coefficient [r^(D_-+1)]det K is a polynomial in B by (2), and C_0=1+B cannot divide a nonzero constant times B^(delta+2). Thus the sole possible denominator cancels exactly, leaving a nonnegative polynomial. This argument uses polynomiality only for a single explicitly isolated monomial numerator, not a general inference that subtraction-free rational polynomials are nonnegative.
+
+We have proved the stronger aggregate statement
+\[
+[r^{D_-+1}]\det K[U,V]\in\mathbb Z_{\ge0}[B]
+\]
+for every feasible pair of lists. It is the desired next coefficient for all b<=c. For b>c, Section 4 already proves the next coefficient at the shifted valuation d_b. Together these establish the all-B assertion in Section 1. Both lowest coefficients for L inherit positivity from the positive column factors. Full higher interior positivity remains open.
+
+The key new mechanism is first-order triangular elimination followed by a minimal-index Cauchy-Binet expansion: diagonal equality cancels all pivot denominators in the lowest intermediate list; the next lists need only base path minors. This avoids explicit compensation between opposite orientations at zero cuts.
+
+## 6. Pinned q-gamma input audit
 
 I independently checked the mathematical mechanism of [Agent 33's q-gamma theorem](q-gamma-newton-agent33.md), blob 48d661a5b557615a30ea751865b07f67558d20d8. The q-Pascal production matrix has diagonal q^k and superdiagonal one, so its difference from identity is nonnegative bidiagonal TN; the output e0(P-I)^u is TN by induction via simultaneous row shift and Cauchy-Binet, with valuation at least u-k in entry (u,k). Ordinary divided Pascal minors are factorial-Schur polynomials divided by positive factorials: the tableau factors in a row are counts of distinct choices from nested prefix label sets, with fixed dummy labels. Sorting by used variable labels yields nonnegative gap-Newton coefficients. Expanding P^n by the binomial theorem gives the same property for divided q-Pascal minors. The Newton interpolation of prod_(h<j)(1-B+Bq^h X) in N_k(X)=prod_(h<k)(X-q^h) has coefficients {j choose k}_q B^k q^binom(k,2) G_j/G_k, checked by the multiplication recurrence and q-Pascal identity. At X=q^i, N_k=g_k{i choose k}_q. For each nonzero Newton support of a divided Pascal minor, the aligned inequalities i_a>=k_a at its support point follow from triangularity and coefficientwise nonnegativity. The G_k denominator cancels against the row product after shifting the grid to that support; expanding the remaining earlier-parent choices by used labels and shifting back preserves Newton positivity. This independently supports the q-gamma boundary theorem, not the unrestricted product central-kernel conjecture; no external novelty adjudication.
 
-## 6. Reproduction
+## 7. Reproduction
 
 The dependency-free [exact replay](../sims/central-lower-agent18.py) uses signed Kronecker packing of (2), a factorial/entry coefficient-norm bound, and exact integer determinants of the binomial path matrices. Run:
 
-    python3 sims/central-lower-agent18.py --n 6 --order 4 --sample 50
+    python3 sims/central-lower-agent18.py --n 6 --order 4 --sample 100
 
-Result: PASS 590 minors, 351 infeasible, 1,468 exact lowest-r slices, 470 high-B next coefficients; width=218, stride=25, seed=181303. The check is supplemental; the unbounded statements use the cut decomposition and path proof above. No original-problem count change.
+Result: PASS 690 minors, 409 infeasible, 1,871 exact lowest-r slices, 1,871 all-B next coefficients; width=218, stride=25, seed=181303. The check is supplemental; the unbounded statements use the cut decomposition, path proof and triangular-elimination certificate above. No original-problem count change.

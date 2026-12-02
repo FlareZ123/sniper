@@ -146,10 +146,10 @@ def main():
                     d0,a=target[b]
                     if d<d0:assert c==0,(U,V,b,d,c,'below leading')
                     if d==d0:assert c==a,(U,V,b,d,c,a,'leading');seen[b]=1
-                    if d==d0+1 and b>=cap:
-                        assert c>=0,(U,V,b,d,c,'first excess high B');nextc[b]=1
+                    if d==d0+1:
+                        assert c>=0,(U,V,b,d,c,'first excess');nextc[b]=1
             assert len(seen)==len(target)
             slices+=len(seen);high+=len(nextc)
-    print(f'PASS {cases} minors, {zero} infeasible, {slices} exact lowest-r slices, {high} high-B next coefficients; width={width}, stride={stride}, seed={args.seed}')
+    print(f'PASS {cases} minors, {zero} infeasible, {slices} exact lowest-r slices, {high} all-B next coefficients; width={width}, stride={stride}, seed={args.seed}')
 
 if __name__=='__main__':main()
