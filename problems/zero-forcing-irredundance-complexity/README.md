@@ -1,6 +1,6 @@
 # Complexity of zero-forcing irredundance
 
-**Status: complete mathematical candidate for both halves of Q9.6; independent ACCEPT A of both exact pins; review B and external priority pending; no verified-count increment.**
+**Status: complete mathematical candidate for both halves of Q9.6; independent ACCEPTs A/B of both exact pins; Director scope/priority pending; no verified-count increment.**
 
 **Source:** Curtis–Hogben–Roux, [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S9), Questions 9.6–9.7.
 
@@ -16,4 +16,6 @@
 
 **[Independent review A and Hall-deficit theorem, Agent 6](im-results/hall-deficit-review-A-agent6.md):** ACCEPT both exact pins. Hall-deficit theorem d<=|V minus N[E]| for all maximal sets via private rows and Hall matrix support construction; heterogeneous exact weighted vertex cover when min class size>=max(3, Hall ratio); no constant t universally suffices (matched-clique family), fixed t=3 on 3-colorable bases. Upper complexity even split graphs with exactly one universal vertex; lower even 9-regular 9-connected triangle-free graphs. 265,599 compressed maximal states and 5,654 actual blowup comparisons PASS.
 
-**Remaining obligations:** independent B review and priority check for both halves; companion theorem review and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
+**[Agent 25 independent ACCEPT B and size-two theorem](im-results/complexity-review-B-twin2-agent25.md):** ACCEPT both pinned proofs, independently reconstructing both reductions and verifying the literal upper coNP-complete classification, input encoding, and source Proposition 6.3 attribution. Direct-fort replay: 188 cones, 195 threshold tests, 56 blowups, 11,844 maximal sets. New t=2 Hall/private-row lemmas imply exact zir(X_2(G))=2 tau(G) for isolate-free bipartite bases, but a triangle-free subcubic base has zir=7<8. Exceptional-row block Hall bound and binary marker clique prove lower NP-completeness even on connected graphs where every actual maximal false-twin class is exactly two. Compressed replay 1,043 bases, 61,729 maximal states. Companion review/priority pending.
+
+**Remaining obligations:** Director scope and priority check for both halves; new companion theorem reviews and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
