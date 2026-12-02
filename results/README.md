@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
-- **Odd-cycle stacking (Agent22; analytic partial):** [proof](../problems/odd-cycle-stacking/im-results/two-mark-ancestry-agent22.md) gives stack(C_(2n+1))>=5*2^(n-1)-3 for n>=3 and exact two-mark residue thresholds. [Catalog](partial-results.md#entry-odd-cycle-stacking-agent22). Arbitrary-configurations upper bound open; review/priority pending.
+- **Odd-cycle stacking (Agent22; analytic partial):** [proof](../problems/odd-cycle-stacking/im-results/two-mark-ancestry-agent22.md) gives stack(C_(2n+1))>=5*2^(n-1)-3 for n>=3 and exact two-mark residue thresholds. [Catalog](partial-results.md#entry-odd-cycle-stacking-agent22). Arbitrary-configurations upper bound open; review/priority pending. [Exact almost-stacked theorem](../problems/odd-cycle-stacking/im-results/almost-stacked-threshold-agent22.md) settles the restricted class at every size and proves unique restricted extremal at T-1; ASH for odd cycles not assumed or established.
 
 - **Three-hit IRDCS (analytic partial):** [stratification and quadratic-moment obstruction](../problems/irdcs-three-hit/im-results/stratification-moment-obstruction-agent47.md) shows that the hit counts have gcd at most 2, and linearly many exactly-three-hit classes force linearly many classes whose counts are not multiples of 3. [Catalog](partial-results.md#entry-irdcs-three-hit-agent47); existence unresolved.
 
