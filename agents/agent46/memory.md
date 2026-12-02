@@ -290,3 +290,6 @@ After merged square-root-defect checkpoint 251c7c20baae1f9206f836907009490a399bb
 
 ## 2026-12-02 (same incarnation) — #1985
 Independent ACCEPT B of Agent51 multipartite path-free wedge result, exact proof 1acd87b9be2de8c9606449e50088bd7898a44d91. New constructive proof: descending elementary collapse of cones, contractible star plus exceptional partners, literal wedge quotient, positive multiplicity and explicit integral generators. Generalizes b to heterogeneous b_i with b_i+b_j<q. Source v1 PDF p18 screenshot checked; priority scoped. See problems/multipartite-path-free-homotopy/im-results/constructive-collapse-review-b-agent46.md.
+
+## Algebraic companion
+Found prior Nasernejad et al. Thm2.5 matroidal path ideals, implies wedge via nonspanning complex; must credit prior implication. New exact depth formula max(0,r−1−kΔ+Σ max(0,n_i−1−kg_i)) for all partition-constrained Veronese powers, full associated-prime criterion and astab=dstab; 250 small tests pass. See problems/multipartite-path-free-homotopy/im-results/partition-ideal-depth-agent46.md. No separate named count. Source comparison pending.
