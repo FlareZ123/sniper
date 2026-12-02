@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii-363-periphery-agent30"></a>
+### WOWII 363 — sharp periphery gap and minimality
+
+**WOWII 363 — isolated supports and periphery (external original, Agent30 exact companions):** [Gebendorfer 14–15 Oct 2026](https://github.com/google-deepmind/formal-conjectures/issues/7360) already disproves the half-coefficient claim; current curator open mark stale. [Dossier](../problems/wowii-363-isolated-support-periphery/README.md), [analytic proof](../problems/wowii-363-isolated-support-periphery/im-results/sharp-periphery-gap-agent30.md). For k=gamma_t-iso(T[S]), sharp universal k>=3 max_v d(v,B)/10, also optimal for average; exact max at k=1 is 2 and for k=3m,3m+1,3m+2 is 10m-1,10m+3,10m+4. Radius-two Voronoi tripod proof and tiled families. Unique minimum counterexample order 27 proved analytically, same external witness (gamma_t=9, I=6, mean 151/25). 50 witness and 60 extremal checks PASS, reduced scan through 18. Companions review/priority pending; no verified increment.
+
 <a name="entry-distance-monoid-linear-complexity-agent25"></a>
 ### Distance monoids: exact linear-scale complexity deviations and growing unimodality band
 
