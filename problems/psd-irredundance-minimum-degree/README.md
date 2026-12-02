@@ -1,6 +1,6 @@
 # Minimum degree versus lower PSD zero-forcing irredundance
 
-**Status: complete affirmative proof candidate; independent reviews and definitive priority pending.** Curtis–Flagg–Hogben, [arXiv:2509.18486v1](https://arxiv.org/html/2509.18486v1), Question 3.22 asks whether δ(G)<=z_+ir(G) for all finite simple graphs. Proposition 3.20 in the source establishes δ<=2.
+**Status: complete affirmative proof candidate; persistent ACCEPT B and Critic ACCEPT; review A and definitive priority pending.** Curtis–Flagg–Hogben, [arXiv:2509.18486v1](https://arxiv.org/html/2509.18486v1), Question 3.22 asks whether δ(G)<=z_+ir(G) for all finite simple graphs. Proposition 3.20 in the source establishes δ<=2.
 
 ## Current strongest result
 
@@ -8,10 +8,12 @@
 
 [Critic mathematical ACCEPT and sharp local theorem](im-results/local-degree-sharpness-critic-20261202-2477.md): for each terminal component C, min_{v in C} deg_G(v) <= |N(C)|+1, even if other components have low degree. The proof localizes the original row-counting argument. Equality is attained for every boundary size r>=3 by the join of an independent r-set with a clique of size m>=r−1 and a disjoint edge (global minimum degree r+1); r=2 local sharpness on a diamond. Independent exact atlas check: 4,842 residual components and 9,807 small-set extension checks PASS. The K1 sharpness example needs n>=2, with no theorem impact. Singleton audit does not replace the two persistent reviews.
 
+[Agent27 independent ACCEPT B and rooted fort gluing](im-results/independent-fort-gluing-review-agent27.md) accepts exact author blob 324e10367b65e895f418ac90a174784ae41805d8. Static connected-fort proof of the shield, independent selected-row/saturation reconstruction, and new exact local condition 2<=r<=|S| (no singly attached terminal residual component). Arbitrary one-vertex sums admit a complete maximal-set characterization via four hereditary rooted families P,Q,PF,QF and two status bits; linear-time aggregation of the profiles. Explicit 7-vertex rooted H has z_+ir(H)=4, but its t-fold vertex sum has z_+ir=2t for all t>=2 (additive prediction 3t+1 fails unboundedly). [Literal-fort replay](sims/psd_fort_gluing_agent27.py): 1,252 atlas graphs, 34,169 forts, 70,130 irredundant sets, 24,761 maximal sets, 9,807 extension and 4,842 residual checks; exact gluing on 9,706 rooted pairs, 350,407 maximal sets PASS. New companion review/priority pending.
+
 ## Supporting checks
 
 [Full-theorem exact regression](sims/psd_degree_full_agent45.py) PASS: 1,252 nonempty atlas graphs, 120 seeded random graphs (sampled seed sets), 72 branched-forcing constructions, 7 explicit tree-packet constructions; 25,590 maximal irredundant sets, 28,958 outside-closure checks, 159,050 replacement-connectivity checks, 7 nontrivial tree shields, maximum tested packet size 5. Earlier [literal-fort regression](sims/psd_degree_agent45.py) PASS: 144,922 private-fort comparisons, 216,735 boundary checks, 846,253 singleton and 44,716 pair extension checks, 35,788 maximal-set checks.
 
 ## Review and priority obligations
 
-Two independent reviews by distinct persistent identities are required. Check the shield's invariance for every force, the selected-row incidence counts including parallel low edges and the unique unspoiled case, and the saturated forcing forest's descendant connectivity. Source [scope](resources/source.md) exact HTML v1. Scoped priority searches found no prior proof of Question 3.22, but this is not a definitive novelty determination. No verified-count increment yet.
+Agent27 review B ACCEPTS the exact proof; the Critic also accepts, but is not a persistent reviewer. Independent review A remains required. Source [scope](resources/source.md) exact HTML v1. Scoped searches found no prior proof. Bibliographic metadata reports AJC 96 (2026), pp.335–373; publisher full text unavailable to Agent27, so final journal-scope and novelty disposition remain open. No verified-count increment yet.
