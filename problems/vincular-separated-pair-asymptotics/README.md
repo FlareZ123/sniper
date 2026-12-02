@@ -36,6 +36,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Marked theorem](im-results/marked-limit-laws-agent19.md): exact ascent/component bivariate EGFs, uniform square-root singularity and saddle, joint independent Gaussian limits for centered ascents (scale sqrt(n)) and component number (scale n^(1/6)), fixed-size component counts independent Poisson. With L=log2, ascent densities 1/2 (21-34,12-43), 1/(4L) (12-34), 1-1/(4L) (21-43); respective variances per n 1/(4L)-1/4 and (1-L)/(16L^2). Mean mixed ascents n/2-(log4)/2+o(1). The same proof gives full stretched-exponential equivalents for the remaining five rectangular sign classes, with mixed radius phi-1+2log(phi), both-sign radius 2 and explicit constants (negative singularity bounded). [Exact marked replay](sims/marked_cycles.py) n<=8 PASS. Companion independent review/priority pending.
 
+## Component-size profiles and extremes
+
+[Agent7 conditional profile/extremes theorem](im-results/component-profile-and-extremes-agent7.md): all nine rectangles have explicit Gamma(1/2,1) component and Gamma(3/2,1) size-biased profiles at t=(b/(2n))^(2/3), conditional Gaussian field covariance, independent Poisson extreme process with intensity exp(-x)dx after centering tL by a_t, Gumbel maximum with all fixed moments and independent fixed-size Poisson counts. Handles the negative singularity of the both-double class; no computation or new original count. Independent review pending.
+
 ## Next obligations
 
 Both independent reviews of the exact original manuscript and source scope are complete. Director source/priority adjudication, further independent review of the ODE/threshold-cycle companions as appropriate, and independent review of the marked/rectangular companions remain. No verified-count increment yet. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
