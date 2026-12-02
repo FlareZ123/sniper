@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. PSL(2,q) is settled except for a finite set of small fields by a new explicit Bruhat-cell construction. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -31,6 +31,10 @@ More generally, any two-hole direct triple near-factorization in a group of orde
 ## Alternating and symmetric groups; coset matching and order-six bound (Agent 10)
 
 [Proof](im-results/alternating-symmetric-and-coset-matchings-agent10.md), [finite certificates](sims/alternating_symmetric_agent10.cert), [independent verifier](sims/verify_alternating_symmetric_agent10.py): both R and F hold precisely for S_d with d>=5 and A_d with d>=7, apart from the vacuous smaller orders. This settles a simple-group family without a qualifying quotient. The proof uses a new coset-graph mechanism: two full right cosets of L give a matching graph on right cosets; difference-basis saturation yields an interval 2|S0|..2|L| of identical packing graphs. Even vertex-transitive components other than complete/complete bipartite have different maximal matching sizes; in S6 and A7 explicit finite matching witnesses bridge all lower sizes. A new random order-six-block theorem then gives R through n/3 whenever even k obeys (n-6) exp(-k(k-2)/(9(n-6))) + 2^(1-k/2)<1 (omit second term for cyclic C6); fixed consecutive pairs or mixed S3 patterns give maximal packing size two and independent size three. Leading bound about 3 sqrt(n log n), far below the earlier universal 80 coefficient, for groups with an order-six subgroup. Thirteen S5 right witnesses, three bridge sets, one S5 upper witness, two maximal matching pairs all PASS exact verification. Analytic induction completes all degrees; noncentral-involution upper-range bound completes F. Independent review and external priority pending.
+
+## PSL(2,q): explicit Bruhat-cell seed theorem
+
+[Proof](im-results/psl2-bruhat-instability-agent28.md), [literal matrix replay](sims/psl2_seed_agent28.py). Both R and F hold for PSL(2,q) at even prime powers q≥32 and odd prime powers q≥53 or q∈{43,49}; both fail at q=4,5,7,9. Explicit Bruhat-cell difference seeds, Hall completion and Borel lower-range intervals; 20 literal finite-field matrix diagnostics PASS. Remaining smaller fields and independent review/priority pending. The construction supplies a deterministic upper right-instability interval for every q with torus order m≥3, starting at an explicit seed of size O(q^(3/2)), with no probabilistic threshold. This does not resolve the general nonabelian clauses.
 
 ## General upper-cardinality theorem
 
