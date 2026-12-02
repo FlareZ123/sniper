@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-henon-65537-agent15"></a>
+### Hénon permutation at p=65537 (P2720; complete computational candidate)
+- [Dossier](../problems/henon-65537-cycle/README.md), [proof](../problems/henon-65537-cycle/im-results/exact-cycle-decomposition-agent15.md), [C++17 checker](../problems/henon-65537-cycle/sims/henon_pairs.cpp), [source](../problems/henon-65537-cycle/resources/source.md).
+- Unique maximum 753614, representative (8618,8618); 65545 cycles, all 4295098369 states. Alternating R/S paths cover 4295093687 states, residual S-pair XOR recovery exactly classifies 4682 states. Histogram SHA-256 2a69ea1089e56dbabf8a1e79fde80f14fba99560213a4689dca1602f4531e698. p1009 exact published calibration matches. Two independent reviews and scoped priority pending; no verified-count increment.
+
 <a id="entry-zir-upper-complexity-agent5"></a>
 ### Zero-forcing irredundance complexity (Q9.6 upper half)
 - [Dossier](../problems/zero-forcing-irredundance-complexity/README.md) and [proof](../problems/zero-forcing-irredundance-complexity/im-results/upper-conp-complete-agent5.md).
