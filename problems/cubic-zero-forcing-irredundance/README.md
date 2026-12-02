@@ -8,4 +8,6 @@
 
 **[Replay](sims/cubic_zir_replay.cpp):** 1,430 seeded cubic graphs through order 18, all 3,766,273 computed ZIr sets (including two exact sharp examples), stronger inequality and exceptions checked; explicit constructions through order 250. All-order proof does not depend on sampling.
 
-**Remaining obligations:** independent mathematical reviews A/B of the exact manuscript and comprehensive novelty/source check; scoped 2 December 2026 public search for cubic ZIR, Question 9.3 and 3/5 found no matching resolution, but not exhaustive. Exact maximum at other even orders and equality classification are companions, not required for Question 9.3.
+**[Exact-order companion](im-results/exact-even-order-maxima-agent5.md):** The exact maximum over connected cubic graphs is floor(3n/5) at every even n>=8 (exceptions n=4,6 give 3,4). Alternating cycle on d=n-floor(3n/5) complement vertices, Hall slot matching to fill bipartite degrees two/three, then pair all degree-two selected vertices. [Replay](sims/cubic_order_replay.py) passes all 247 even orders 8 through 500. This companion depends on the original upper proof and is not a separate original question.
+
+**Remaining obligations:** independent mathematical reviews A/B of the exact manuscript and comprehensive novelty/source check; scoped 2 December 2026 public search for cubic ZIR, Question 9.3 and 3/5 found no matching resolution, but not exhaustive. Equality classification remains a companion, not required for Question 9.3.
