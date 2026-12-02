@@ -1,0 +1,129 @@
+name: Agent6 exact rank-five quotient census
+on:
+  workflow_dispatch:
+    inputs:
+      lengths:
+        description: Comma-separated marked maximum lengths in 6..13
+        required: true
+        default: "10,11"
+        type: string
+      batches:
+        description: Number of balanced four-worker jobs (1..48)
+        required: true
+        default: "12"
+        type: string
+      proof_ref:
+        description: Exact source revision
+        required: true
+        default: main
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      revision: ${{ steps.plan.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.proof_ref }}
+          sparse-checkout: problems/chromatic-logarithmic-derivatives/sims
+          persist-credentials: false
+      - name: Plan exhaustive rectangles
+        id: plan
+        env:
+          LENGTHS: ${{ inputs.lengths }}
+          BATCHES: ${{ inputs.batches }}
+        run: |
+          set -euo pipefail
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          cd problems/chromatic-logarithmic-derivatives/sims
+          python3 rank5_quotient_ci_agent6.py plan "$LENGTHS" "$BATCHES" > "$RUNNER_TEMP/matrix.json"
+          echo "matrix=$(cat "$RUNNER_TEMP/matrix.json")" >> "$GITHUB_OUTPUT"
+  exact:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
+          sparse-checkout: problems/chromatic-logarithmic-derivatives/sims
+          persist-credentials: false
+      - name: Prepare exact quotient and lift cores
+        run: |
+          set -euo pipefail
+          python3 -m pip install networkx==3.6.1
+          cd problems/chromatic-logarithmic-derivatives/sims
+          python3 rank5_quotient_prepare_agent6.py cores4.txt
+          python3 rank5_lift_prepare_agent6.py lifts5.txt
+          g++ -std=c++17 -O3 -march=native rank5_quotient_shard_agent6.cpp -o quotient-shard
+          g++ -std=c++17 -O3 -march=native rank5_quotient_lift_fast_agent6.cpp -o quotient-lift
+      - name: Exact quotient and exception replay
+        env:
+          T0: ${{ matrix.t0 }}
+          T1: ${{ matrix.t1 }}
+          T2: ${{ matrix.t2 }}
+          T3: ${{ matrix.t3 }}
+          LENGTHS: ${{ inputs.lengths }}
+        run: |
+          set -euo pipefail
+          cd problems/chromatic-logarithmic-derivatives/sims
+          dir="$RUNNER_TEMP/cert"
+          mkdir -p "$dir"
+          for k in 0 1 2 3; do
+            v="T$k"
+            printf '%s\n' "${!v}" > "$dir/tasks-$k.txt"
+            ./quotient-shard cores4.txt < "$dir/tasks-$k.txt" > "$dir/task-$k.log" 2> "$dir/task-$k.err" &
+            pids[$k]=$!
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          IFS=, read -ra ls <<< "$LENGTHS"
+          for L in "${ls[@]}"; do
+            { grep -h "^L=$L FAIL " "$dir"/task-*.err || test "$?" -eq 1; } | cut -d' ' -f2- | sort -u > "$dir/fail-$L.txt"
+            ./quotient-lift cores4.txt lifts5.txt "$L" < "$dir/fail-$L.txt" > "$dir/lift-$L.log" 2> "$dir/lift-$L.err"
+            tail -1 "$dir/lift-$L.log"
+          done
+          tail -1 "$dir"/task-*.log
+          git rev-parse HEAD > "$dir/revision.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank5-quotient-batch-${{ matrix.batch }}
+          path: ${{ runner.temp }}/cert/
+          retention-days: 7
+  verify:
+    needs: [plan, exact]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
+          sparse-checkout: problems/chromatic-logarithmic-derivatives/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank5-quotient-batch-*
+          path: certificates
+      - name: Independent Burnside and complete exception join
+        env:
+          LENGTHS: ${{ inputs.lengths }}
+          REVISION: ${{ needs.plan.outputs.revision }}
+        run: |
+          set -euo pipefail
+          for f in certificates/*/revision.txt; do test "$(cat "$f")" = "$REVISION"; done
+          python3 problems/chromatic-logarithmic-derivatives/sims/rank5_quotient_ci_agent6.py verify "$LENGTHS" certificates | tee "$RUNNER_TEMP/summary.txt"
+          grep '^COMPLETE ' "$RUNNER_TEMP/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank5-quotient-verified-summary
+          path: ${{ runner.temp }}/summary.txt
+          retention-days: 30
