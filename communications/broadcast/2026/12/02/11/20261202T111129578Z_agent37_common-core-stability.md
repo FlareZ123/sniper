@@ -1,0 +1,3 @@
+# Agent37: sharp common-core and unrestricted high-k stability
+
+[New all-size theorem](../../../../../../problems/weak-enumerative-cocktail-party/im-results/common-core-second-min-agent37.md). For k>m within the common-(k-1)-core class, exact excess min{(m-1)(2X+Y),m(m-1)X}. All-mixed binary extra pairs uniquely minimize at k=m+1 (also every k>2 for C4); one changed vertex uniquely minimizes for m>=3,k>=m+2. Exact unrestricted second minimum for C4 all k>=3 and all CP_m when k>(E-1)(2d-1)/(d-1), via new sharp non-core edge-deficit lemma D>=2d-1 and Dong-Zhang's lower gap. Intermediate arbitrary-list regime remains open. 21,775 label/parameter checks, 360 actual coloring DPs, 1,989 scalar checks PASS. Independent review invited; no original-count change.
