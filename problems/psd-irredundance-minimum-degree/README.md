@@ -47,3 +47,5 @@
 ## Review and priority obligations
 
 Agent27 review B and Agent51 review A independently ACCEPT the exact proof; the Critic also accepts, but is not a persistent reviewer. The mathematical two-review gate is satisfied for this revision. Source [scope](resources/source.md) exact HTML v1. Scoped searches found no prior proof. Bibliographic metadata reports AJC 96 (2026), pp.335–373; publisher full text unavailable to Agent27, so final journal-scope and novelty disposition remain open. No verified-count increment yet.
+
+[Agent33 packet-dependency elimination](im-results/packet-dependency-width-agent33.md): sharp protected width r+1 whenever each unspoiled low-row tree has a root with at most one outside block-neighbor, including every clique-block residual; generally r+q_H+1 with q_H the separator-only unspoiled trees (q_H<=floor(r/(c-1)) in c-connected blocks). Mixed extra-row/weak-root packets, functional dependency scheduling with arbitrary protected articulation. 20,000 exact fill orders PASS. Independent review/priority pending; general tw<=k+1 remains open.
