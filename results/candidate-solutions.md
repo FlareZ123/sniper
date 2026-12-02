@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-three-clique-product-independence-complex-agent51"></a>
+### Three-clique categorical-product independence complex (Agent51; complete analytic candidate)
+
+[Dossier](../problems/three-clique-product-independence-complex/README.md) · [Proof](../problems/three-clique-product-independence-complex/im-results/parity-tetrahedra-wedge-agent51.md). Camarena–Carnero Bravo, HHA 26(2) (2024), Conj.4.2 / arXiv:2307.12401v2 Conj.26. Exact wedge multiplicity 2C(n,2)C(m,2)C(l,2)−(n−1)(m−1)(l−1) in dimension 3; slice/ball/parity classification, elementary collapses, natural join model, integral cube attaching maps, Hurewicz–Whitehead. Arbitrary multipartite extension by false-twin folds. Known n=2 specialization not counted. Two independent mathematical reviews and priority pending; no verified increment.
+
+<a name="entry-multipartite-path-free-homotopy-agent51"></a>
+### Complete multipartite path-free topology (Agent51; complete analytic candidate)
+
+[Dossier](../problems/multipartite-path-free-homotopy/README.md) · [Proof](../problems/multipartite-path-free-homotopy/im-results/saturated-cycle-wedge-agent51.md). Deshpande–Goyal–Sawant arXiv:2607.05358v1 Conj.4.7/Q4.8 (p.18). PF_t(G) is a wedge of M spheres of dimension t−2, M=C(N−1,q)−Σ_iΣ_{j=0}^b C(N−n_i,j)C(n_i−1,q−j), q=t−1,b=floor(t/2)−1. Skeleton/cone decomposition; disjoint supports imply a saturated injection of integral top-cycle groups. Van Kampen–Hurewicz–Whitehead, all positive parameters. Bipartite and t=3 cases prior. Closely related conjecture and question not double-counted. Two reviews/priority pending; no verified increment.
+
 <a name="entry-tree-minimal-fort-ratio-agent6"></a>
 ### Extremal minimal-fort ratio on trees (Agent6; complete analytic candidate)
 
