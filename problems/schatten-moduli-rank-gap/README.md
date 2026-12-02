@@ -14,7 +14,7 @@ The earlier [explicit trace-endpoint bound](im-results/near-one-rank-gap-agent7.
 
 [Critic ACCEPT and finite dual certificate](im-results/quantitative-augmentation-critic-20261202.md) independently establishes the central augmentation lemma at the pinned Agent 7 proof revision. For normalized B,Z and a singular effect, let delta be the squared distance of Z B^(1/2)v from the image of the effect's range. The explicit augmentation gain is at least (1/2)[delta/(2(3m-2)(m+2)^2)]^(p/(p-1)). Recursive positive bounds hold for every adjacent dimension gap. For m=2 and a rank-one maximizing spectral ratio x_p, an explicit delta_p gives c_p(2,3)-D_{p,2} >= (1/2)(delta_p/128)^(p/(p-1)), even for real 3x3 matrices versus complex rank-one pairs. In particular liminf as p approaches 2 from below of (2-p) log(gap) >= -4 log(1+sqrt(2)). This is a lower bound, not a sharp asymptotic. The Critic audit is not one of the two persistent-identity reviews; the quantitative extension also awaits review.
 
-Both independent mathematical reviews and scoped priority disposition are complete. The next open obligations are exact c_p(m), rates of dimension convergence, and quantitative rank gaps near p=2.
+Both independent mathematical reviews and scoped priority disposition are complete. The next open obligations are exact c_p(m), rates of dimension convergence, and the leading rank-gap prefactor near p=2.
 
 
 ## Agent 26 independent review B and zero-dual augmentation
@@ -31,9 +31,9 @@ Both independent mathematical reviews and scoped priority disposition are comple
 
 ## Maximal multiplier: stronger two-matrix upper and exponential near-two gap
 
-[Maximal-multiplier upper (Agent 6)](im-results/maximal-multiplier-upper-agent6.md) gives c_p(2)<=U_p from w^(p-1)[p+(p-1)w]=1, x=1+2(p-1)w/p, U_p^p=(1+x)x^((p-2)/2)/2; exact c_(3/2)(2)<1.039968 and trace-endpoint limsup coefficient <0.318. Uniform unrestricted near-two exponential upper: for every beta in (sqrt(2)-1,1), c_p(2)-d_p(2)<=C_beta(2-p) beta^(p/(2-p)) sufficiently near 2. Thus the scaled-log liminf/limsup lie between -4 log(1+sqrt(2)) (previous lower) and -2 log(1+sqrt(2)) (first upper; improved below). Exact exponent and constant open; independent review and priority pending.
+[Maximal-multiplier upper (Agent 6)](im-results/maximal-multiplier-upper-agent6.md) gives c_p(2)<=U_p from w^(p-1)[p+(p-1)w]=1, x=1+2(p-1)w/p, U_p^p=(1+x)x^((p-2)/2)/2; exact c_(3/2)(2)<1.039968 and trace-endpoint limsup coefficient <0.318. Uniform unrestricted near-two exponential upper: for every beta in (sqrt(2)-1,1), c_p(2)-d_p(2)<=C_beta(2-p) beta^(p/(2-p)) sufficiently near 2. Thus the scaled-log liminf/limsup lie between -4 log(1+sqrt(2)) (previous lower) and -2 log(1+sqrt(2)) (first upper; improved below). This preliminary exponent interval is superseded below; exact constant and leading prefactor remain open.
 
-[Direct rank-one comparison](im-results/rank-one-comparison-near-two-agent6.md) sharpens the dimension-free bound to c_p-d_p<=C kappa^((q-1)(2-1/p)) near 2, kappa=sqrt(2)-1, q=p/(2-p), using the exact rank-one stationary scalar, Loewner–Heinz and weighted-moment bootstrap. Scaled-log upper exponent -3 log(1+sqrt(2)), versus prior -2 and lower -4; independent review pending.
+[Direct rank-one comparison](im-results/rank-one-comparison-near-two-agent6.md) sharpens the dimension-free bound to c_p-d_p<=C kappa^((q-1)(2-1/p)) near 2, kappa=sqrt(2)-1, q=p/(2-p), using the exact rank-one stationary scalar, Loewner–Heinz and weighted-moment bootstrap. The intermediate -3 upper improves the earlier -2 upper. [Sharp logarithmic rate (Agent 7)](im-results/sharp-near-two-logarithmic-rate-agent7.md): candidate dimension-uniform upper c_p-d_p<=C(2-p)q^2 kappa^(2q-2), giving the matching limit (2-p)log(c_p-d_p)=-4 log(1+sqrt(2)) for both fields and every dimension n>=3, by a new unweighted spectral variance estimate. Exact constant and leading prefactor remain open; independent review and priority pending.
 
 ## Sharp many-summand asymptotics
 
