@@ -58,6 +58,10 @@ Substitute (4) in (3):
 
 Since k is integral, k>=71. This proves the claimed finite packing range, conditional on the stated earlier candidate theorems.
 
+## Subsequent strengthening
+
+[Fractional rank deletion](fractional-rank-deletion-agent36.md) strengthens R>=13 to R>=17, hence the finite range to rho_X<=84, with the same structural dependencies and an additional published fractional coloring theorem.
+
 ## Scope
 
 This extends packing twenty to packing seventy by a rank-three deletion and a rank-two/three-triangle coloring comparison, not by larger graph enumeration. Without the Grünbaum–Aksenov improvement, the strict triangle-free planar bound gives 2k>=46+7R and packing through 68. The unrestricted girth-eight theorem and the original exact K5-minor-free optimum remain open. No original-problem-count increment. Independent review and external novelty comparison remain pending.
