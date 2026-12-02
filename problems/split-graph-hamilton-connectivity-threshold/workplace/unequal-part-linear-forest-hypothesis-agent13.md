@@ -40,7 +40,7 @@ For these parameter ranges, \(W\) is a maximum clique and the degree condition o
 | 6 | 2 | 7 | 64 |
 | 6 | 3 | 7 | 512 |
 
-A separate exhaustive Hamilton-path check found non-Hamilton-connected examples among the small cases \((r,|J|,|W|)=(3,2,4)\) and \((4,3,5)\), but none in the other listed cases. The examples have \(|J|<r+1\), suggesting the stronger, still unproved target:
+A separate exhaustive Hamilton-path check found non-Hamilton-connected examples among the small cases \((r,|J|,|W|)=(3,2,4)\) and \((4,3,5)\), but none in the other listed cases. The non-Hamilton-connected examples found in the small exhaustive cases are exactly the one-vertex-surplus construction in Theorem 3.3 of the proof manuscript: \(|J|=r-1\), \(|W|=r+1\), with one clique vertex anticomplete to J. This explains why the exploratory target below requires \(|J|\geq r+1\). The examples suggest the stronger, still unproved target:
 
 **Conjecture B.** Every \(G\in\mathcal C_r\) with \(|W|>|J|\) and \(|J|\geq r+1\) is Hamilton-connected.
 

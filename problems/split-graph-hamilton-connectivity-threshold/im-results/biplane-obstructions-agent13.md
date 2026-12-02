@@ -104,6 +104,20 @@ Every cut has capacity at least \(2|J|\). Max-flow/min-cut gives a flow of value
 
 **Interpretation.** This does not yet prove Hamilton-connectedness: cycles must still be broken, path components must be joined using clique edges, and the endpoints must be prescribed. It does reduce the general incidence problem to a path-cycle factor with no branching. The strict Hall lemma also gives an ordinary matching saturating \(J\) whenever \(|W|>|J|\).
 
+
+**Theorem 3.3 (one-vertex-surplus obstruction).** For every \(r\geq3\), there is a graph \(G\in\mathcal C_r\) with \(|W|=r+1\), \(|J|=r-1\), and \(|V(G)|=2r\) that is not Hamilton-connected. In particular,
+\[
+n_{\rm HC}(r)\geq2r+1\qquad(r\geq3).
+\]
+
+**Construction and proof.** Let \(C\) be a clique of size \(r\), add one more clique vertex \(z\), and let \(J\) be an independent set of size \(r-1\). Join every vertex of \(J\) to every vertex of \(C\), and leave \(z\) anticomplete to \(J\).
+
+The graph is \(r\)-connected: deleting fewer than \(r\) vertices leaves a vertex of \(C\), and every remaining vertex of \(J\) is adjacent to every vertex of \(C\). Deleting all of \(C\) disconnects \(J\) from \(z\), so the connectivity is exactly \(r\).
+
+For forbidden-subgraph freeness, a centre in \(J\) has a clique neighbourhood. A centre \(z\) also has a clique neighbourhood. A centre \(c\in C\) has exactly \(r-1\) neighbours in \(J\). Any set of \(r+1\) leaves therefore contains at least two vertices of \(C\cup\{z\}\); if it contains at least three, those clique leaves already induce at least three edges. If it contains exactly two, at most one can be \(z\), so the other is in \(C\setminus\{c\}\) and is adjacent to all \(r-1\) selected \(J\)-leaves. Together with the edge between the two clique leaves, this gives at least \(r\geq3\) leaf-edges. Thus the leaves never induce zero or exactly one edge, excluding both forbidden graphs.
+
+Finally, choose two vertices of \(C\) as endpoints of a proposed Hamilton path. Every vertex of \(J\) is internal and contributes two path-edges to \(C\), for a total of \(2(r-1)=2r-2\) incidences. The sum of path-degrees over \(C\) is also \(2r-2\), because the two endpoints lie in \(C\). Hence every path-incidence at \(C\) is already used by a \(J\)-\(C\) edge, leaving no path-edge from \(C\) to another clique vertex. But \(z\) is internal and has no neighbours in \(J\), so both of its path-edges must go to \(C\), a contradiction. \(\square\)
+
 ## 4. Biplane obstruction theorem
 
 A symmetric \(2-(v,r,2)\) design has \(v\) points and \(v\) blocks, each block has size \(r\), each point lies in \(r\) blocks, and every pair of points lies in exactly two blocks. Counting pairs of points other than a fixed point within the (r) blocks through it gives (r(r-1)=2(v-1)), hence
