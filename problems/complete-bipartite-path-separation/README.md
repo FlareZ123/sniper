@@ -1,4 +1,4 @@
-# Complete bipartite vertex-separating path systems
+# Complete multipartite vertex-separating path and tree systems
 
 **Status:** complete exact all-pair candidate, for both weak separation and covered separation; independent mathematical reviews and priority assessment pending. No new original-problem count.
 
@@ -15,6 +15,10 @@ L,H are explicit binomial sums of lightest/heaviest membership words (exclude ze
 The earlier additive-one estimate q<=f_e<=q+1 is now sharp exactly: q+1 occurs only when k=2^s-1 (s>=2), a=2^(k-1)-(binom(k,(k+1)/2)+1)/2, b=2^k-e-a. All other pairs attain q. No unresolved one-bit gap remains in this candidate.
 
 [Exact constructive replay](sims/exact_bipartite_agent4.py), blob `4810bb11a330ab6baf7f691bd60f6d1b154d7f83`: 35 independent exhaustive tiny-cube comparisons, 1,416 constructive certificates, 1,339 formula rejections, 8,599 signed-layer initial states and 21,988 decreasing repairs. The all-parameter proof is analytic, not inferred from finite experiments.
+
+## Complete multipartite extension and sharp independence bound
+
+[New path/tree theorem](im-results/exact-multipartite-agent4.md): if n is the order and b the largest independent part, then the path number equals the information bound when b<=n/2 and otherwise equals that of K_(n-b,b), with the exact criterion above. The tree-system number is always the information bound. For arbitrary graphs this gives the exact minimum path number over all graphs of prescribed n and independence number b<n, attained by every complete multipartite graph with those parameters; the saturated maximum independence number is 2^(k-1)+floor(binomial(k,ceil(k/2))/2)-e. The balanced path and all tree constructions use complementary membership-word pairs and are independent of the earlier signed-layer proof; the dominant-part path assertion depends on it. [Standalone replay](sims/multipartite_agent4.py): 106 exact tiny-cube comparisons, 102,078 balanced-path and 116,392 tree certificates. New companion review/priority pending; no original-problem count.
 
 ## Earlier companion conclusions
 
