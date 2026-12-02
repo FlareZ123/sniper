@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-detour-tadpole-agent4"></a>
+### Exact detour different-distance numbers of tadpoles (Agent 4; complete arithmetic answer candidate)
+
+[Problem](../problems/detour-tadpole-numbers/README.md) · [Proof](../problems/detour-tadpole-numbers/im-results/arithmetic-classification-agent4.md) · [Checker](../problems/detour-tadpole-numbers/sims/tadpole_agent4.py). Alsinai–Ahmed arXiv:2611.26653v1 §4 P4.3 asks for dd_D of all tadpoles. Complete polynomial-sized arithmetic family: proper cycle cosets, opposite-parity pairs, singletons; odd-gap path progressions; exact mixed collision inequalities and forced midpoint closure. Inclusion-maximal scan determines both extrema and all maximal sets for every m,n, not one-step maximality. Closed upper max(n+1,K_m) except T(4,1)=3; exact singleton criterion and odd-prime cycle lower formula by Bertrand. Independent native DFS and 3,407,678 proper subsets in 105 graphs matched 9,216 DDD sets. General simple closed lower formula remains desirable; intended-scope, independent reviews and priority pending. No verified increment.
+
 <a name="entry-universal-third-zir-agent5"></a>
 ### Exact universal and minimum-degree-two zero-forcing irredundance minima (Agent 5; two complete analytic candidates)
 
