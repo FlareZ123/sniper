@@ -1,6 +1,6 @@
-# Maximum-packing contraction, triple-blocker exchanges and the planar packing-seven theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-eight theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–9 prove a complete additive bound for packing number at most seven in the planar independent/matching-induced case.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–10 prove a complete additive bound for packing number at most eight in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -10,7 +10,7 @@ If G is planar, for **every** maximum packing P, a triple blocker (a target outs
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
 
-**Packing-seven theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=7, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least eight. The proofs in sections 6–9 are analytic, with no finite graph search or degree bound.
+**Packing-eight theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=8, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least nine. The proofs in sections 6–10 are analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -405,6 +405,66 @@ The parenthesis is nonnegative and even, and D even. If h=1, it follows that R=1
 
 All k=7 cases are excluded. This proves the additive planar independent/matching-induced target theorem up to packing number SEVEN, by analytic arguments (using strict planar triangle-free independence and the Strong Perfect Graph Theorem), with no finite graph search. The joint witness inequality (22)–(23) and odd-hole budget (25) also apply at larger k.
 
-## 10. Scope and future use
+## 10. Strict rank-three planar independence, cyclic core, and complete packing-eight theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-seven theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+### A stronger minimum-residual order
+
+In the strengthened matching inequality of section 1 take Z to be the target neighborhood of a center c (a nonempty clique), so gamma_Z=1. It gives
+
+    deg_G(c) <= n-4k+3.                               (29)
+
+In particular if n=4k-1, all center degrees are <=2. The conflict graph is then a triangle-free planar minor, and strict independence gives alpha>= (n+1)/3=4k/3>k, impossible.
+
+We next show directly that every nonempty simple planar graph J with no two distinct triangles sharing an edge has
+
+    alpha(J) >= (|V(J)|+1)/4.                         (30)
+
+Such a graph has a vertex of degree <=4. Otherwise, in any connected component, facial triangles use disjoint edges (a component is not itself a triangle under minimum degree >=5), so f3<=|E(J)|/3. All other faces have length >=4. Euler yields |E(J)|<=12(|V(J)|-2)/5, contradicting minimum degree >=5. The same argument applies componentwise.
+
+Fix a vertex v of degree <=4 and a plane embedding. The graph on its neighbors is a matching plus isolates, since any two edges sharing an endpoint there would create triangles sharing an edge incident with v. When degree <=2, any four-coloring of J-v leaves at least two colors available for v. At degree three, choose two nonadjacent neighbors, join them by an edge along the deleted star, and contract that new edge in the plane graph. A four-coloring of the quotient pulls back to J-v with those two neighbors the same color. At degree four, in cyclic order a,b,c,d, at least one of the two noncrossing pairings {(a,b),(c,d)} and {(b,c),(d,a)} consists of two nonedges: an existing edge in each pairing would share an endpoint, contrary to the matching property. Draw the two noncrossing joining edges in the deleted star's neighborhood and contract them. The resulting plane graph (suppress parallel edges) has a proper four-coloring by the Four Color Theorem. Pull it back to J-v; no original edge is contracted because the paired vertices were nonadjacent. Again v sees at most two colors. In all cases v may belong to BOTH of two available independent color classes, so the four resulting independent sets have total cardinality |V(J)|+1. This proves (30).
+
+If n=4k, (29) gives maximum center degree three. Replace each degree-three star of the bipartite incidence graph by a triangle drawn within its star neighborhood, and suppress degree-two centers. This realizes the conflict graph as a simple planar graph. All its triangles come from common covering centers, and two distinct triangles cannot share an edge because the center is unique for each pair and has at most three targets. Inequality (30) contradicts alpha=k. We conclude that every reduced minimum planar independent-target residual has
+
+    n>=4k+1,   m+r1>=3k+1.                            (31)
+
+Consequently the right-side budget in (12), after removing m+r1, strengthens to 2k-9, even when l=0. When l>0 the joint bound (23) also strengthens by one, since m+w>=3k and m+r1>=3k+1.
+
+### Clique-cover gap and the cyclic core
+
+The following two facts give a quantitative alternative to the perfectness test (26). For ANY induced conflict graph F of independent targets in a planar girth-eight graph, write N=|V(F)|, theta=theta(F), alpha=alpha(F). Then
+
+    theta-alpha <= floor((N-theta)/2).                (32)
+
+To prove it, greedily remove vertex-disjoint triangles until the remaining graph H is triangle-free. If t triangles were removed, theta(F)<=t+theta(H), alpha(F)>=alpha(H), and N-theta(F)>=2t+|V(H)|-theta(H). H is a triangle-free planar minor of G: every center has at most two H-target neighbors. For such an H, theta(H)=|V(H)|-nu(H), where nu is matching number, and tau(H)<=3nu(H)/2 (tau=vertex cover number). For completeness, choose a Tutte–Berge barrier S with nu=|S|+sum_C floor(|C|/2) over the components of H-S. Cover S and take minimum vertex covers of the components. Strict planar triangle-free independence gives |C|-alpha(C)<=3 floor(|C|/2)/2: check orders 1,3,5,7 and use (|C|+1)/3 for all larger odd orders and all even orders. Summing proves the claimed tau bound (also proved in Agent41's strict-coloring note, section 2). Thus theta(H)-alpha(H)=tau(H)-nu(H)<=nu(H)/2. It follows that theta(F)-alpha(F)<=t+nu(H)/2<=(N-theta(F))/2, proving (32).
+
+Now peel simplicial vertices of J[M0]: whenever a vertex v has a clique closed neighborhood, remove that entire closed neighborhood and repeat. Both alpha and theta decrease by exactly one. For alpha, an independent set uses at most one vertex in that clique, and any packing of the remainder can add v. For theta, one clique covers the removed neighborhood, and a clique in an optimal original cover containing v is entirely in the removed neighborhood. Consequently the gap theta-alpha is unchanged. Let F be the final induced core (possibly empty).
+
+Every target in F meets at least two centers each having at least two F-target neighbors, else its neighborhood in F would be a clique. No chosen port meets F. Write h_F=sum_{t in F}(b(t)-2), and count incidences with nonchosen ports which meet at least two F-targets. A port of degree d has at most d-1 such neighbors, and when d-1>=2 this is at most 2(d-2). Therefore these incidences total at most 2T_P. Each t in F has at most 1+R_t-(b(t)-2) external incidences. Summing its at-least-two conflict-center incidences yields
+
+    |V(F)|+h_F <= R_M+2T_P.                           (33)
+
+If R_M+2T_P<=8, then |V(F)|<=8. Such a diamond-free induced conflict graph cannot have gap >=2. Indeed (32) would imply theta(F)<=|V(F)|-4<=4 and alpha(F)<=2. For alpha<=2, if F is triangle-free, strict independence gives order <=5 (unless empty), and (32) or the matching bound gives gap <=1. If F contains a triangle, take a maximal clique K of size >=3. Any vertex outside K has at most one neighbor in K, since two neighbors and a nonneighbor in K would form a diamond. If two outside vertices were nonadjacent, some vertex of K would be nonadjacent to both, making an independent triple. Thus the outside vertices form a clique, theta<=2, again no gap >=2. The cases alpha=0,1 are trivial. We obtain the general implication
+
+    R_M+2T_P<=8  implies  alpha(M0)>=theta(M0)-1>=k-1. (34)
+
+Unlike (26), this uses only clique-cover and triangle-free independence/matching bounds, not perfect graph theory.
+
+### Packing eight
+
+Suppose a minimum planar independent-target counterexample has k<=8. Section 9 forces k=8. Choose a maximum packing with a triple blocker, so h>=1, and (2) gives 8<=m<=17. From (31) m+r1>=25. If l=0, r1=s<=8, so necessarily m=17,s=8,z=0. Equation (2) gives E=0, and (12) gives h+mu_A+R+T_P<=7. Hence r2-mu_A>=m-h-mu_A>=10+R+T_P. But (14)–(15) give r2-mu_A<=s+R_1/2=8+R_1/2, impossible.
+
+Thus l>0. Equations (12), (13), and (31) give
+
+    h+mu_A+z+R+2E+T_P<=7,    s+2z<=m-8.
+
+Using r2>=m-h and (14)–(15), as in (27), gives
+
+    1-4z+T_P+R_M+R_1/2+E(2-E)/2<=0.                 (35)
+
+For z=0 with E<=2 this is impossible. If z=0,E>=3, the budget and h>=1 force E=3,h=1,R=T_P=0, so (34) applies. For z=1 the budget gives E<=2, hence (35) forces T_P+R_M<=3 and R_M+2T_P<=6. For z>=2 the budget gives T_P+R<=4, so R_M+2T_P<=8. Thus in every possible case (34) supplies an unmarked independent Q of size at least seven. Applying (23) with k=8, l>0 and j=0 or 1 forces h<=0, contrary to h>=1.
+
+This proves gamma_X<=2rho_X-1 for every planar girth-eight graph with independent or matching-induced targets and packing number at most EIGHT. The proof uses the Four Color Theorem, strict planar triangle-free independence, Tutte–Berge and elementary structural arguments; no finite graph search or degree cap. In particular (29)–(34) are general improvements to the minimum-residual constraints.
+
+## 11. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-eight theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
