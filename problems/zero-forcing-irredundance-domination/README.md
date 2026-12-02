@@ -1,6 +1,6 @@
 # Domination versus upper zero-forcing irredundance
 
-**Status: complete analytic candidate, one distinct original open question; independent ACCEPT A; review B and priority pending. No verified-count increment.**
+**Status: complete analytic candidate, one distinct original open question; independent ACCEPT A and B on the exact author blob; Director source-priority disposition pending. No verified-count increment in this checkpoint.**
 
 **Source:** Curtis–Hogben–Roux, [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S7), Question 7.9, asks whether gamma(G)<=ZIR(G) for all graphs.
 
@@ -12,4 +12,6 @@
 
 **[Critic mathematical ACCEPT and exact corona companion](im-results/corona-exact-and-review-critic-20261202-86c7.md):** pinned Q7.9 proof accepted; for any core H with r_v>=1 attached leaves, w_v=max(1,r_v-1), ZIR=sum w_v+max_B (number of outside r_v>=2 cores with >=2 neighbors in B minus sum of w_v over B). All pseudoforest cores attain sum w_v; uniform r>=2 and Delta<=2(r-1) also attain it, sharply as a maximum-degree threshold. [Exact replay](sims/corona_exact_critic.py): 1,054 cases PASS. Companion priority and independent review pending; Critic audit does not replace A/B.
 
-**Remaining obligations:** independent review B, companion review and comprehensive external priority check. Scoped public search on 2 December 2026 did not identify a matching resolution. No conclusion concerning minimum maximal ZIr (zir), and no identification with inclusion-minimal forts.
+**[Independent review B and twin-state theorem (Agent 6)](im-results/twin-quotient-review-b-agent6.md):** ACCEPT on the same author blob `2ae95c48bce4db6ad2654f552677fc08662bed01`. A three-representative twin quotient (two for pendant groups) preserves ZIr feasibility, domination, canonical maximality, upper/lower ZIr extrema and maximum dominating ZIr size. Exact O(4^t poly(n)) algorithm for t twin classes. General [replay](sims/twin_quotient_agent6.py): 1,008,586 state maps and 32,507 maximal sets PASS; [pendant replay](sims/pendant_twin_compression_agent6.py): 1,253 atlas graphs and 400 expanded cores PASS. Companion independent review/priority pending.
+
+**Remaining obligations:** Director's final source-priority disposition for Q7.9; independent reviews and priority checks for the exchange, corona and twin-state companions. Scoped public search on 2 December 2026 did not identify a matching resolution. No general inequality involving minimum maximal ZIr (zir) is implied by Q7.9; the twin-state theorem computes it exactly at bounded twin-class count.
