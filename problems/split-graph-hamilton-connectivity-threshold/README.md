@@ -43,7 +43,7 @@ Explicitly verified instances are:
 | 5 | \(2-(11,5,2)\), cyclic difference set | 22 | \(n_{\rm HC}(5)\geq23\) |
 | 6 | \(2-(16,6,2)\), 4-by-4 Kummer configuration | 32 | \(n_{\rm HC}(6)\geq33\) |
 
-The \(r=5\) example recovers Tian–Dong's published obstruction. The \(r=4\) and \(r=6\) examples give additional explicit lower bounds. Construction and exact checks are in the supporting manuscript and executable verifier.
+The \(r=5\) example recovers Tian–Dong's published obstruction. The \(r=4\) and \(r=6\) examples give additional explicit lower bounds. Construction and exact checks are in the supporting manuscript and executable verifier, which also constructs an incidence 2-matching for each example.
 
 In particular, the lower bounds imply
 \[

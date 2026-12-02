@@ -74,13 +74,74 @@ def verify_forbidden_induced_subgraphs(r, points, blocks):
             )
 
 
+
+def find_two_matching(points, blocks):
+    """Return a 2-matching saturating every block-vertex by integral max-flow."""
+    n, m = len(blocks), len(points)
+    source, j0, w0, sink = 0, 1, 1 + n, 1 + n + m
+    size = sink + 1
+    residual = [[0] * size for _ in range(size)]
+
+    for j in range(n):
+        residual[source][j0 + j] = 2
+    for j, block in enumerate(blocks):
+        for w, point in enumerate(points):
+            if point in block:
+                residual[j0 + j][w0 + w] = 1
+    for w in range(m):
+        residual[w0 + w][sink] = 2
+
+    value = 0
+    while True:
+        parent = [-1] * size
+        parent[source] = source
+        queue = [source]
+        for u in queue:
+            for v, capacity in enumerate(residual[u]):
+                if capacity > 0 and parent[v] == -1:
+                    parent[v] = u
+                    queue.append(v)
+                    if v == sink:
+                        break
+            if parent[sink] != -1:
+                break
+        if parent[sink] == -1:
+            break
+
+        amount, v = 10**9, sink
+        while v != source:
+            u = parent[v]
+            amount = min(amount, residual[u][v])
+            v = u
+        v = sink
+        while v != source:
+            u = parent[v]
+            residual[u][v] -= amount
+            residual[v][u] += amount
+            v = u
+        value += amount
+
+    chosen = {
+        (j, w)
+        for j, block in enumerate(blocks)
+        for w, point in enumerate(points)
+        if point in block and residual[j0 + j][w0 + w] == 0
+    }
+    assert value == 2 * n
+    assert all(sum(jj == j for jj, _ in chosen) == 2 for j in range(n))
+    assert all(sum(ww == w for _, ww in chosen) <= 2 for w in range(m))
+    return chosen
+
+
 def main():
     for r, points, blocks in designs():
         verify_biplane(r, points, blocks)
         verify_forbidden_induced_subgraphs(r, points, blocks)
+        factor = find_two_matching(points, blocks)
         v = len(points)
         print(
             f"r={r}: biplane 2-({v},{r},2) PASS; "
+            f"incidence 2-matching PASS ({len(factor)} edges); "
             f"split-graph order={2*v}; "
             f"not Hamilton-connected (two W endpoints); "
             f"n_HC(r)>={2*v+1}"

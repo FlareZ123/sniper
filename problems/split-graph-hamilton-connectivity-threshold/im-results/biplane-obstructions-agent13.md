@@ -159,7 +159,7 @@ B_{ij}=\{(i,k):k\neq j\}\cup\{(k,j):k\neq i\}.
 \]
 These are the six other points in the same row or column of a \(4\times4\) array. The resulting 32-vertex graph lies in \(\mathcal C_6\), is not Hamilton-connected, and gives \(n_{\rm HC}(6)\geq33\).
 
-The script checks each design's parameters and exhaustively checks every candidate leaf set at every clique-centre for the two forbidden induced subgraphs.
+The script checks each design's parameters, exhaustively checks every candidate leaf set at every clique-centre for the two forbidden induced subgraphs, and constructs an integral incidence 2-matching by max-flow.
 
 ## 6. Refutation of the \(2r+7\) threshold conjecture
 
