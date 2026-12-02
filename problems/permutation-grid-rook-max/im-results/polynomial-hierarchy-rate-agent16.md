@@ -61,3 +61,11 @@ For any positive delta, the expression on the right of (3) is at most its maximu
 ## 4. Implications and limitations
 
 The improvement is from two independent ideas: preserve marginal entropy when repairing rare tied cells, and use a correlated-sign buffer with a much larger usable joint-sign mass. It applies to the actual global finite minima, with no regularity or uniqueness assumption and no numerical hypothesis. It also bounds their tie masses: (3) and nonnegativity imply delta <=exp(K_q/k_q)(m/2)^(-1/k_q). The proof does not determine the minimizer or exact C; no new verified-original count. Independent review and priority pending.
+
+## 5. Endpoint exponent with a logarithmic loss
+
+The estimates also give the uniform refinement
+
+    J*-j_m = O(m^(-1/7) (log m)^(8/7)).
+
+Indeed let L=log(m/2) and choose epsilon=1/L in section 2 for sufficiently large m. Then q=q_epsilon=1/2-O(1/L) and the correlated-sign buffer reference satisfies J_ref<=2 log L+O(1). For the latter bound, the initial partial density is bounded by 1/(2 epsilon^2), so its relative entropy is at most 2 log(1/epsilon); the first uniform repair has scale loss O(epsilon), buffer masses O(epsilon) and cross-flow mass O(epsilon), whose combined positive entropy costs are O(epsilon log(1/epsilon)). The constants in these estimates do not depend on m. The conditions d<=q/e and epsilon<1/10 eventually hold. Consequently the k_q and K_q in section 3 satisfy k_q=7+O(1/L), K_q<=8 log L+O(1). Applying the maximum bound after (3) at these parameters, L/k_q=L/7+O(1), and (K_q-k_q)/k_q<=(8/7)log L+O(1). This proves the claimed endpoint rate, without assuming that any optimizer has a density or that the minimizing finite table is unique. The tie mass itself has the same upper order by (3). Independent review pending.
