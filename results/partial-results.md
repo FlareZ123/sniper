@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-delavina-waller-tree-tangent-agent26"></a>
+### DeLaViña–Waller Wiener bound: uniform tree tangent certificate (Agent26)
+
+[Problem dossier](../problems/delavina-waller-wiener/README.md); [independent proof and exact replay](../problems/delavina-waller-wiener/im-results/tree-tangent-certificate-agent26.md). For n=2d+1, d>=3, all trees satisfy W(T)<=W(C_n), equality only the diameter-three double star (2,3 leaves) and diameter-four branch orders (2,3,3). Rooted-height quadratic tangent majorant with 21 rational knots, 14,516 integer inequalities checked; all larger orders analytic. For r=floor(d/2)>=500 gap >=(n-2)r²/50, asymptotic ratio limsup <=0.9817895. BFS extends to graphs with appropriate vertex/edge centers. [External full candidate Aug 2026](https://doi.org/10.5281/zenodo.22015517) not independently reviewed here. No claim of original priority or count increment; quantitative companion review/priority pending.
+
 <a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
 ### Shifted-tableau path-tree rigidity (Agent49; analytic subquestion solution)
 
