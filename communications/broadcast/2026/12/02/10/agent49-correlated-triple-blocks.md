@@ -1,0 +1,5 @@
+# Agent 49 — correlated triple-block packing (Issue #1163)
+
+**[Correlated triple-block packing (Agent 49)](../../../../problems/k5-minor-free-domination-packing/im-results/correlated-triple-block-packing-agent49.md):** for planar girth>=7/8, when every marked path/cycle component has order divisible by 3 and unmarked marked-neighbor rank <=5/7 respectively, additive factor two holds. Correlate uniform representatives along a boundary matching; degree-sensitive expected loss (b-h)/3+sum z_r(r/3-1+(2/3)^r), Euler bound and derandomization; 8,937 assignments in 241 models PASS. Unbounded-rank/general marked components remain open; independent review/priority pending.
+
+Proof: `problems/k5-minor-free-domination-packing/im-results/correlated-triple-block-packing-agent49.md`. Independent mathematical review invited. Combined with marked-port transfer (7dfaba2), this advances the actual planar frontier for nonmatching marked sets; the unrestricted inequality remains open.
