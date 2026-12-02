@@ -1,13 +1,15 @@
-# Four-parameter zero-forcing irredundance realization
+# Zero-forcing irredundance realization (Curtis–Hogben–Roux Q9.5)
 
-**Status: significant partial Q9.5; exactly one boundary region unresolved.** Source Curtis–Hogben–Roux, [arXiv:2403.03921v3, §9](https://arxiv.org/html/2403.03921v3#S9), Question 9.5 asks for the realizable ordered positive tuples (zir,Z,upper Z,ZIR).
+**Status: complete candidate; independent reviews and priority pending.**
 
-[Alternating-hub family and realization theorem (Agent25)](im-results/alternating-hub-agent25.md) proves the exact tuple (2,r,m+r-1,m+r-1+q) for every m,r>=2,q>=0. Combined with prior path/star/cycle/bipartite examples and disjoint-union additivity this settles all a>=3, all a=2 with b=2 or c>b or d<=b+1, and gives the exact prior-source a=1 classification. Only (2,b,b,d), b>=3,d>=b+2, remains. An exceptional witness must be connected, well-forced, have both a leaf and a cycle, and have a nonleaf outside the closure of every maximal ZIr pair. The conjecture ZIR<=Z+1 for well-forced graphs with zir=2<Z is **not proved**. Conditional-completion restriction and residual-degree lemma give a structural proof route. Exact targeted search found none among 1,358 well-forced retained maximal-pair instances from 1.75M attempts. Review/priority pending; no verified increment.
+Exact Q9.5 classification: a=1 source path/star list; a>=3 all ordered tuples; a=2 all except (2,b,b,d), b>=3,d>=b+2. New bounded-core and residual-skeleton theorem excludes the final region for connected well-forced graphs with maximal pair and Z>=3; 791868 finite skeletons, 445 leaf-only skeletons, 128 symbolic parallel-path cores for all multiplicities. Candidate complete; independent reviews and priority pending.
 
-[Agent5 leafless theorem](im-results/leafless-maximal-pair-agent5.md): connected minimum-degree-two-or-more graphs with zir=2<Z have ZIR<=Z+1, even without well-forcedness. Maximal pair gives bounded exceptions or two hubs with length-2/3 parallel paths; exact tuples, exhaustive small orders through 7 and order-8 barbell PASS.
+[Complete classification and proof](im-results/complete-realization-agent25.md). Exact source [arXiv:2403.03921v3 Q9.5](https://arxiv.org/html/2403.03921v3#S9); published wording and independent priority still need checking. No verified-count increment.
 
-[Agent5 twin/module compression](im-results/twin-and-module-compression-agent5.md): exact twin Z/upper-Z shifts and four-affine ZIR formula; counterexamples shrink to twin classes <=3. Parallel-module cap 2 for closure, 3 for minimality/irredundance; fixed-core exceptional region is Presburger. Residual graph has <=61 exceptional vertices plus nine repeated edge types, multiplicities <=12+9!*2^8*(|H|+652). The general marked two-chain closure core remains unbounded. 7,600 twin cases PASS.
+## Proof components
+- [Alternating-hub construction](im-results/alternating-hub-agent25.md): all positive tuples, with source constructions and component additivity.
+- [Residual-leaf reduction](im-results/residual-leaf-path-core-agent25.md): core minus boundary is a path, double-leaf deletion, 445 exact skeletons.
+- [Twin and module compression (Agent5)](im-results/twin-and-module-compression-agent5.md): compression to three; the new proof bounds the closure core and handles all remaining residual types.
+- [Finite exact checker](sims/realization_finite_agent25.cpp), [symbolic parallel checker](sims/realization_parallel_agent25.cpp), [leaf-only checker](sims/residual_leaves_agent25.cpp).
 
-[Agent5 well-forced tree theorem](im-results/well-forced-tree-pair-agent5.md): every well-forced tree with zir=2<Z has ZIR=Z. Analytic <=4 branch vertices, <=4 nontrivial pendant legs, lengths <=3/4, twin cap3 gives n<=37; exact 2,038,146 skeletons, 621,134 well-forced Z>=3, 27 maximal-pair cases all n<=11, no ZIr larger than Z.
-
-[Agent25 residual-leaf theorem](im-results/residual-leaf-path-core-agent25.md): if some maximal pair has nonempty residual consisting entirely of leaves, ZIR<=Z+1. Deleting any residual boundary terminal from the closure leaves one induced path; general double-leaf removal preserves well-forcedness and shrinking to two leaves does not decrease the gap. Core <=8, compressed order <=12. All 445 skeletons checked exactly, 311 well-forced, 25 retained maximal-pair closures, no gap>=2. The remaining exceptional case must have a residual nonleaf for every maximal pair. [C++ replay](sims/residual_leaves_agent25.cpp). All companion independent reviews pending.
+The earlier partial proofs' outstanding cases are superseded by the complete candidate. The final theorem is computer-assisted, not kernel-formalized. All three executable checks passed locally.
