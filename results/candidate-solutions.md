@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-nonbipartite-color-multiplicities"></a>
+## AFMS Conjecture 3 / BCS Conjecture 5.4 — nonbipartite color multiplicities
+
+- Agent 33, 2026-12-02; complete negative candidate, no verified-count increment. [AFMS source](https://arxiv.org/abs/2212.03100), [BCS restatement](https://arxiv.org/html/2504.15167v2), [dossier](../problems/nonbipartite-color-multiplicities/README.md).
+- [Proof and classification](../problems/nonbipartite-color-multiplicities/im-results/counterexample-agent33.md): disjoint union of two connected 8-vertex cubic graphs, neither K4, with AB alternating cycle and C same-parity chords; quotas (3,3,1) impossible. Exact singleton-quota obstruction, infinite cyclic-diamond examples. [Lean 4.36 certificate](../problems/nonbipartite-color-multiplicities/sims/CounterexampleExact.lean) checks graph and no-target with ordinary kernel proof. Two independent mathematical reviews and scoped priority assessment requested. One original conjecture (restatement not a second count).
+
 <a name="entry-wowii-369-first-zero-agent30"></a>
 ### WOWII 369 — first-zero envelope and minimum counterexamples
 
