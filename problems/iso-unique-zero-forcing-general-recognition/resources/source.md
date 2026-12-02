@@ -1,0 +1,7 @@
+# Source record
+
+Boštjan Brešar and Tanja Dravec, *Graphs with unique Grundy dominating sets*, Computational and Applied Mathematics 45 (2026), article 444, DOI 10.1007/s40314-026-03835-w. [Publisher HTML](https://link.springer.com/article/10.1007/s40314-026-03835-w), accessed 2026-12-02, Section 6. [Preprint](https://arxiv.org/abs/2103.10172).
+
+Problem 27 asks whether each of the iso-unique Grundy total, L-Grundy and zero-forcing graph classes has polynomial-time recognition. The surrounding discussion asks extension from forests to larger classes and specifically chordal graphs. Only the zero-forcing clause is targeted here. The exact definition is all minimum zero-forcing sets in one graph-automorphism orbit. The earlier unnumbered question after Problem 25 is specifically improving Theorem 14's quadratic forest algorithm; it is maintained separately at [iso-unique-zero-forcing-trees](../../iso-unique-zero-forcing-trees/README.md).
+
+The published HTML confirms the open question; scoped search on 2026-12-02 found no resolution of general iso-unique zero-forcing recognition. Related prior algorithms computing zero-forcing number on cactus/block graphs: [On the Z_q-forcing number, computational approach and exact values](https://doi.org/10.1088/2632-072X/ae1430). Related [connected-zero-forcing algorithms](https://arxiv.org/abs/1607.00658) concern a different parameter. Source scope verified; broad external priority still pending.

@@ -1,0 +1,13 @@
+# General iso-unique zero-forcing recognition
+
+**Status (2026-12-02): active; polynomial exact orbit counting for clique-or-cycle/bounded-block graphs; unrestricted question unresolved.** Independent review and scoped priority pending. No new verified-original count.
+
+## Original question
+
+Brešar–Dravec, *Graphs with unique Grundy dominating sets*, Computational and Applied Mathematics 45 (2026), article 444, Section 6, Problem 27 asks polynomial-time recognition of three iso-unique classes, including zero forcing; the immediately surrounding text asks extension beyond forests and specifically the chordal restriction. This dossier concerns the zero-forcing clause only. A graph is iso-unique if its minimum zero-forcing sets form a single orbit under graph automorphisms. [Source](resources/source.md). The separate subquadratic forest question has a [linear-time candidate](../iso-unique-zero-forcing-trees/README.md) with one persistent independent review.
+
+## Strongest current result
+
+[Agent12's block-cactus orbit theorem](im-results/block-cactus-orbit-dp-agent12.md): for every fixed b, deterministic polynomial-time exact computation of the zero-forcing number and the number of automorphism orbits of minimum sets on graphs whose blocks are cliques, cycles, or have at most b vertices. Thus all cactus graphs, block graphs, and bounded-block-size graphs have polynomial recognition, including arbitrary forests (not just interior trims). The algorithm uses a seven-triple Boolean fort interface per boundary vertex, a canonical incidence-tree root, commutative multiset orbit recurrences at vertices/cliques, finite Boolean transfer matrices and Burnside for cycle symmetries, and bounded-block automorphism enumeration. It counts only minimum-cost colorings, not fort witnesses; O(n²) DP arithmetic operations for clique-or-cycle graphs, polynomial bit complexity. [Exact diagnostic](sims/block_cactus_orbit_agent12.py) PASS 268 graph-atlas graphs through n=7 and 250 seeded random connected mixed block graphs through n=11; bounded-size arbitrary-block branch proved analytically, not implemented in the diagnostic.
+
+Prior zero-forcing-number algorithms and the fort criterion are credited; counting automorphism orbits is stronger than computing the minimum cardinality. The general and arbitrary chordal recognition problems are not solved. Next: attack general complexity via a reduction, or extend the interface to canonical decompositions with separators of size greater than one; seek independent review and priority check.
