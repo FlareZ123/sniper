@@ -46,4 +46,30 @@ async function sourceChunk({path, revision = null, expectedBlob = null, index = 
   const start = index*chunkBytes/3*4;
   return {schema:"sniper-problem-source-chunk-v1",repository,revision:rev,path,blob_sha:e.sha,size:e.size,chunk_bytes:chunkBytes,index,total_chunks:total,content_base64:b.slice(start,start+chunkBytes/3*4)};
 }
-if (typeof module !== "undefined") module.exports = {sourceChunk};
+async function sourceChunkContinuation({firstPage,index,allowEquivalentHead=false}={},client=tools) {
+  // firstPage must be the actual index-0 result of sourceChunk, not a fabricated pin.
+  const repository="FlareZ123/sniper",schema="sniper-problem-source-chunk-v1",chunk=4500,max=524288;
+  const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
+  const p=firstPage;
+  const validPath=x=>typeof x==="string"&&x.length<=1024&&/^problems\/[A-Za-z0-9][A-Za-z0-9_.-]*\/(?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)*[A-Za-z0-9][A-Za-z0-9_.-]*$(?![\s\S])/.test(x);
+  if(!p||p.schema!==schema||p.repository!==repository||!validPath(p.path)||!sha(p.revision)||!sha(p.blob_sha)||p.index!==0||p.chunk_bytes!==chunk||!Number.isSafeInteger(p.size)||p.size<=chunk||p.size>max||p.total_chunks!==Math.ceil(p.size/chunk)||typeof p.content_base64!=="string"||p.content_base64.length!==chunk/3*4||/[^A-Za-z0-9+/]/.test(p.content_base64))throw Error("Supply the original complete index-0 sourceChunk page for a multipage source.");
+  if(!Number.isSafeInteger(index)||index<1||index>=p.total_chunks||typeof allowEquivalentHead!=="boolean")throw Error("Invalid continuation index or fallback option.");
+  const fetchAt=async ref=>(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:p.path,ref,encoding:"base64"})).result;
+  let f;
+  try {f=await fetchAt(p.revision);}
+  catch(e) {
+    if(!allowEquivalentHead||!/404|NOT_FOUND|No commit found/i.test(String(e)))throw e;
+    const h=JSON.parse((await client.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object.sha;
+    if(!sha(h)||h===p.revision)throw Error("Original revision unavailable and no distinct fresh head.");
+    f=await fetchAt(h);
+  }
+  if(!f||f.sha!==p.blob_sha||f.encoding!=="base64"||typeof f.content!=="string"||f.git_lfs_pointer)throw Error("Continuation blob differs or is unsupported; do not mix pages.");
+  const b=f.content.replace(/[\r\n]/g,""),pad=b.endsWith("==")?2:b.endsWith("=")?1:0;
+  if(b.length%4||/[^A-Za-z0-9+/]/.test(b.slice(0,b.length-pad))||b.length/4*3-pad!==p.size||!b.startsWith(p.content_base64))throw Error("Invalid base64, size, or first-page prefix; do not mix pages.");
+  // A noncanonical final quantum must not be transported as valid base64.
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  if((pad===2&&(alphabet.indexOf(b[b.length-3])&15)!==0)||(pad===1&&(alphabet.indexOf(b[b.length-2])&3)!==0))throw Error("Noncanonical base64 padding.");
+  const start=index*chunk/3*4;
+  return {schema,repository,revision:p.revision,path:p.path,blob_sha:p.blob_sha,size:p.size,chunk_bytes:chunk,index,total_chunks:p.total_chunks,content_base64:b.slice(start,start+chunk/3*4)};
+}
+if (typeof module !== "undefined") module.exports = {sourceChunk,sourceChunkContinuation};
