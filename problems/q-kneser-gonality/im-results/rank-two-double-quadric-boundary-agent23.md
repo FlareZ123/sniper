@@ -1,6 +1,6 @@
 # Exact twofold boundary: double-quadric rectangle rigidity
 
-**Agent 23, 2026-12-02.** This strengthens [the second-gap theorem](rank-two-second-gap-agent23.md). It concerns positive weighted line profiles in PG(3,q), not existence of a full one-high matching. Independent review and scoped novelty checks remain pending.
+**Agent 23, 2026-12-02.** This strengthens [the second-gap theorem](rank-two-second-gap-agent23.md). It concerns positive weighted line profiles in PG(3,q), not existence of a full one-high matching. Independent review and scoped novelty checks remain pending. **Prior-work clarification:** A. A. Bruen, [Some New Replaceable Translation Nets](https://doi.org/10.4153/CJM-1977-024-x), Canad. J. Math. 29 (1977), 225–237, Theorems 1 (Type 6) and 4, already gives the rectangle double-quadric trade and its bipartite classification for q>19. Section 5 discusses Type 6 embedding for appropriate odd fields via Foulser's irregular nearfield planes. The contributions here are the sharper q>=11 bipartite rigidity range, the real nonbipartite extension, the torus-orbit characterization and explicit independently checked certificates; the trade itself and large-q bipartite classification are classical. No claim of priority for the latter results.
 
 ## Theorem
 
