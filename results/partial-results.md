@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-common-tiling-circuit-agent34"></a>
+### Higher-dimensional common tiling — arbitrary one-relation domino systems (Agent34)
+
+[Proof](../problems/higher-dimensional-common-tiling/im-results/one-relation-domino-agent34.md), [dossier](../problems/higher-dimensional-common-tiling/README.md), [integer checker](../problems/higher-dimensional-common-tiling/sims/verify_circuit_agent34.py). Keevash–Lim arXiv:2611.33154v1 Conjecture 8.1. Every domino family whose steps have at most one rational relation has a common finite figure. For a circuit with k steps and primitive relation coefficients a_i, its size is (4^k−2^(k+1)) product_i abs(a_i), and it tiles by AP lengths dividing 2 abs(a_i) along each step. The construction uses the quotient of {0,1,3,4}^k by diagonal translation, deleting the constant class; ten line-fiber supports prove exact tileability in every rank, then exact coset representatives lift arbitrary coefficients. Direct-sum extension and injective-box AP regime; globally aligned 2-cube barrier. General AP lengths and overlapping relations remain open; independent review and priority pending. No original-count increment.
+
 <a name="entry-reciprocal-tangent-monomials-agent34"></a>
 ### Missing reciprocal tangent monomials — author partial theorem
 
