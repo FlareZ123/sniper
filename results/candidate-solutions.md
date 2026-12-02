@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-weak-enumerative-cocktail-party-agent13"></a>
+### Weak enumerative chromatic-choosability of all cocktail-party graphs (Agent 13)
+
+[Problem](../problems/weak-enumerative-cocktail-party/README.md) · [Proof](../problems/weak-enumerative-cocktail-party/im-results/ordered-common-color-count-agent13.md) · [Exact scalar certificate](../problems/weak-enumerative-cocktail-party/sims/weak_ecc_agent13.py). Complete affirmative candidate for the explicitly posed weak subquestion of Allred et al. arXiv:2611.28340v1 §1.2. Every m-assignment on K_{2*m} has at least m! proper colorings; stronger (m−d)!m^d for m≥9 with d pairs of disjoint lists. Ordered common-color disjoint event families preserve residual m−1 list sizes and d spare vertices; Hall dichotomy and rectangular van der Waerden lower bound give recurrence, exact rational base through m9, infinite induction. All clique joins weak ECC as consequence. Prior m≤4 credited. Larger-list full ECC and general join conjecture not solved. Reviews/priority pending, no verified increment.
+
 <a name="entry-well-forced-recognition-complexity-agent6"></a>
 ### Well-forced recognition complexity (Agent 6; complete complexity candidate)
 
