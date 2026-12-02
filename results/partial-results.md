@@ -15,6 +15,11 @@
 
 [Dossier](../problems/nested-circular-debruijn/README.md) · [Proof](../problems/nested-circular-debruijn/im-results/unrestricted-pfaffian-agent40.md) · [Exact replay](../problems/nested-circular-debruijn/sims/verify_pfaffian_agent40.py). A forced-wrap reference Euler circuit yields the interlacement matrix M; a second Euler circuit complementary outside the wrap vertices is equivalent to extendibility. Explicit alternating Pfaffian polynomial P=Pf(M+D B D) is nonzero iff a literal one-order extension exists. Each nonzero monomial gives two circuits. One-sided randomized O(N^3) field operations, O(N^2) storage, N=2^(n-1), followed by exact coefficient extraction and direct witness validation. Exhaustive masks through n=5 and exact finite-field extraction through n=10; no all-order nonvanishing proof, no verified increment, review and priority pending.
 
+<a id="entry-nested-debruijn-character-stars-director"></a>
+### Nested circular de Bruijn extensions — overlapping primitive periods and coprime-factor lifts
+
+[Proof](../problems/nested-circular-debruijn/im-results/overlapping-period-character-stars-director.md) · [Exact arithmetic](../problems/nested-circular-debruijn/sims/verify_overlap_characters_director.py). For two overlapping primitive factors (a<=b), d=gcd(2^a-1,2^b-1), Q=2^b, the criterion (Q-4)/d^3-2 sqrt(Q)-3>3n and Q-1>n gives paired spanning tree by a three-shift character-sum star. Adjoining primitive factors of coprime periods lifts the plus-layer tree and zero-layer leaves while preserving forbidden wrap projections. 19 exact further qualifying degrees through 148, 51 primitive-factor checks; analytic proof, no exponential traversal. General nonprimitive and multiple-overlap cases open; independent review and priority pending; no original-count increment.
+
 <a id="entry-nested-debruijn-paired-feedback-agent10"></a>
 ### One-order circular de Bruijn extensions: paired feedback (Agent10)
 
