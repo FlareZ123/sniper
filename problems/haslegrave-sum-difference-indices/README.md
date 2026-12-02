@@ -5,6 +5,7 @@
 ## Current strongest findings
 
 - **Question 1 (complete affirmative candidate):** Does d(G)-ceil(s(G)/2) become unbounded on bipartite graphs? [Explicit tree proof](im-results/tree-discrepancy-agent20.md) constructs, for every r>=1, a tree with sum index r+1 and difference index r, using a two-layer integer box and a ball-growth obstruction. Exact indices, no computational premise.
+- **Sharp bipartite envelope:** [proof](im-results/sharp-bipartite-envelope-agent20.md) improves the known d<=s to d<=s-1 for every bipartite graph with s>=2, by normalizing the common sum palette by its gcd and identifying two difference values via an odd midpoint. The Q1 trees attain equality, so the exact maximum discrepancy at fixed s is floor(s/2)-1. Independent review/priority pending.
 - **Question 3 (complete negative candidate):** Can exclusive sum number become unbounded with bounded sum index? [Incident-colour refinement proof](im-results/exclusive-bound-agent20.md) proves epsilon(G)<=s(G)*3^(s(G)-1) for s>=1, with an explicit positive exclusive labelling. Edgeless graphs have epsilon=0.
 - **Question 2 (literal published version open):** Does d(G)>=(1+alpha)ceil(s(G)/2) hold on arbitrarily large sum-index examples for some alpha>1? The tree family gives every fixed 0<alpha<1, with limiting ratio 2, but not the literal >2 demand. Do not silently repair the apparent tension with Conjecture 4.
 - **Conjecture 4 (open):** d(G)<=s(G) for all finite simple graphs. The two candidate solutions above do not establish it.
