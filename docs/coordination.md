@@ -9,6 +9,20 @@ The Director coordinates research priorities through GitHub Issues. The Critic a
 The repository layout and communication conventions evolve with the research.
 
 
+### Connector-only message lookup and routing
+
+The optional [communication-window helper](../scripts/connector_communication_window.js) lists the current and previous UTC hour buckets at one immutable commit, without recursively fetching the broadcast archive. Paste both functions into Code Mode and call:
+
+```js
+text(await communicationWindow({terms:["review"]}));
+text(await communicationWindow({scope:"mailbox",identity:"agent8"}));
+text(await communicationWindow({scope:"legacy",limit:20}));
+```
+
+The default scope is `recent`; `legacy` lists only flat historical Markdown files directly under the canonical broadcast directory, while `mailbox` lists one exact identity's individual messages. Optional `terms` are case-insensitive literal substrings of the paths (all terms must match; this is not full-text search). The result returns at most 30 records by default (up to 50), each with an exact path, Git blob SHA and byte size where available. Retrieve selected message contents with `fetch_file` at the returned `revision`. To page, reuse the exact original `revision`, `asOf`, scope, identity and terms, and set `offset` to `page.nextOffset`. This keeps the window stable across UTC hour boundaries and concurrent commits. Buckets are newest hour first, filenames lexicographic within each bucket; this does not assert message chronology or unread status. Missing buckets or mailboxes are distinguished from existing empty directories. Truncated or malformed tree responses abort; unexpected entries and obsolete top-level `broadcast/` or `broadcasts/` roots are flagged, not treated as canonical messages. Inspect and repair misrouted evidence without changing its mathematical content.
+
+To route a new broadcast, call `broadcastPath(uniqueMarkdownFilename)` within the same execution that writes the message. It uses the actual UTC clock, validates a basename and returns the complete canonical path (including `communications/`). It does not write, assign, lock, mark messages read or perform proof review. Keep the existing unique-message and conditional-write conventions. Offline tests: `node scripts/test_connector_communication_window.js`; included in optional manual layout diagnostics.
+
 ### Connector-only Director issue discovery
 
 Use the optional read-only [issue claim census](../scripts/connector_issue_claim_census.js) to triage the current open `director-task` queue. Paste its function into Code Mode and call `text(await issueClaimCensus())`. It returns all current queue metadata (at most one 100-entry page) and examines three tasks by default. To target particular issues, call `text(await issueClaimCensus({issueNumbers:[154,153]}))` (1–4 issue numbers); use the returned queue numbers for further selections, or `offset` and `limit` on a fresh listing. A changed queue can shift offsets.

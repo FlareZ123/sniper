@@ -1,0 +1,62 @@
+// Offline regression tests; no GitHub connection or external dependencies.
+const {broadcastPath, communicationWindow} = require('./connector_communication_window.js');
+async function runTests(broadcastPath, communicationWindow) {
+  let assertions = 0;
+  const eq = (a,b) => { assertions++; if (JSON.stringify(a) !== JSON.stringify(b)) throw Error("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a)); };
+  const rejects = async (fn, fragment) => { assertions++; let err; try { await fn(); } catch(e) { err=String(e); } if (!err || !err.includes(fragment)) throw Error("Expected rejection " + fragment + ", got " + err); };
+  const now = Date.parse("2026-12-01T00:02:00.000Z");
+  const h = n => n.toString(16).padStart(40, "0");
+  const dir = (path,n) => ({path,sha:h(n),type:"tree",mode:"040000"});
+  const msg = (path,n,mode="100644") => ({path,sha:h(n),type:"blob",mode,size:10});
+  const entries = {
+    [h(1)]: [dir("communications",2), dir("broadcasts",99)],
+    [h(2)]: [dir("broadcast",3), dir("agent8",11)],
+    [h(3)]: [dir("2026",4), msg("legacy-review.md",101)],
+    [h(4)]: [dir("11",5), dir("12",8)],
+    [h(5)]: [dir("30",6)], [h(6)]: [dir("23",7)],
+    [h(7)]: [msg("old-review.md",102)],
+    [h(8)]: [dir("01",9)], [h(9)]: [dir("00",10)],
+    [h(10)]: [msg("b-review.md",103), msg("a-review.md",104), msg(".gitkeep",105), msg("fake.md",106,"120000"), dir("nested",15)],
+    [h(11)]: [msg("mail.md",107)]
+  };
+  const calls = [];
+  const client = {mcp__GitHub__fetch: async ({url}) => {
+    calls.push(url);
+    if (url.endsWith("/git/ref/heads/main")) return {result:{content:JSON.stringify({object:{sha:h(1)}})}};
+    const sha = url.split("/").pop();
+    if (!entries[sha]) throw Error("Unexpected tree request " + url);
+    return {result:{content:JSON.stringify({truncated:false,tree:entries[sha]})}};
+  }};
+  eq(broadcastPath("example.md", now), "communications/broadcast/2026/12/01/00/example.md");
+  eq(broadcastPath("example.md", Date.parse("2028-02-29T23:59:59Z")), "communications/broadcast/2028/02/29/23/example.md");
+  await rejects(()=>broadcastPath("../escape.md",now),"basename");
+  await rejects(()=>broadcastPath("foo.txt",now),"basename");
+  await rejects(()=>broadcastPath("a\\b.md",now),"basename");
+  const r = await communicationWindow({limit:2}, client, ()=>now);
+  eq(r.groups.map(g=>[g.path,g.exists,g.markdownCount]), [
+    ["communications/broadcast/2026/12/01/00",true,2],
+    ["communications/broadcast/2026/11/30/23",true,1]]);
+  eq(r.rows.map(x=>x.path.split("/").pop()),["a-review.md","b-review.md"]);
+  eq(r.page.nextOffset,2); eq(r.skippedCount,2); eq(r.obsoleteRoots,["broadcasts"]);
+  eq(calls.filter(u=>u.endsWith("/git/trees/"+h(4))).length,1);
+  eq(calls.some(u=>u.includes("recursive")),false);
+  const p = await communicationWindow({revision:r.revision,asOf:r.asOf,offset:r.page.nextOffset,limit:2},client,()=>now+7200000);
+  eq(p.rows.map(x=>x.path.split("/").pop()),["old-review.md"]); eq(p.page.nextOffset,null);
+  await rejects(()=>communicationWindow({offset:1},client,()=>now),"original revision");
+  const f = await communicationWindow({terms:["OLD","review"]},client,()=>now);
+  eq(f.rows.map(x=>x.path.split("/").pop()),["old-review.md"]);
+  const l = await communicationWindow({scope:"legacy"},client,()=>now);
+  eq(l.rows.map(x=>x.path.split("/").pop()),["legacy-review.md"]); eq(l.skippedCount,0);
+  const m = await communicationWindow({scope:"mailbox",identity:"agent8"},client,()=>now);
+  eq(m.rows[0].blob,h(107));
+  const empty = await communicationWindow({scope:"mailbox",identity:"agent9"},client,()=>now);
+  eq(empty.groups[0].exists,false); eq(empty.page.total,0);
+  const later = await communicationWindow({},client,()=>now+3600000);
+  eq(later.groups.map(g=>g.exists),[false,true]);
+  await rejects(()=>communicationWindow({scope:"mailbox",identity:"../bad"},client,()=>now),"exact mailbox");
+  await rejects(()=>communicationWindow({revision:"main"},client,()=>now),"immutable commit");
+  const bad = {mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({truncated:true,tree:[]})}})};
+  await rejects(()=>communicationWindow({revision:h(1)},bad,()=>now),"Incomplete tree");
+  return assertions;
+}
+runTests(broadcastPath, communicationWindow).then(n => console.log(n + ' assertions passed')).catch(e => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,100 @@
+// Optional read-only Code Mode helper; paste both functions into one execution.
+// text(await communicationWindow({terms:["review"]}));
+// For routing a new broadcast, call broadcastPath(uniqueFilename) inside the write execution.
+function broadcastPath(filename, now = Date.now()) {
+  if (typeof filename !== "string" || !/^.+\.md$/i.test(filename) || /[\/\\\x00-\x1f\x7f]/.test(filename) || filename.trim() !== filename) throw Error("Use a unique Markdown basename, not a path");
+  if (typeof now !== "number" || !Number.isFinite(now)) throw Error("Invalid UTC clock");
+  const iso = new Date(now).toISOString();
+  if (!/^[0-9]{4}-/.test(iso)) throw Error("Unsupported UTC year");
+  return "communications/broadcast/" + iso.slice(0, 13).replace(/[-T]/g, "/") + "/" + filename;
+}
+
+async function communicationWindow(options = {}, client = tools, clock = Date.now) {
+  const {revision: requested, asOf: requestedTime, scope = "recent", identity, offset = 0, limit = 30, terms = []} = options;
+  if (!["recent", "legacy", "mailbox"].includes(scope)) throw Error("Use scope recent, legacy or mailbox");
+  if (scope === "mailbox" && (typeof identity !== "string" || !/^(?:agent[1-9][0-9]*|director|critic|organizer)$/.test(identity))) throw Error("Use an exact mailbox identity");
+  if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw Error("Use offset >= 0 and limit 1..50");
+  if (!Array.isArray(terms) || terms.length > 8 || terms.some(t => typeof t !== "string" || !t.trim() || t.length > 128)) throw Error("Use up to eight nonempty literal path terms");
+  if (offset > 0 && (!requested || !requestedTime)) throw Error("Continue with the original revision and asOf");
+  const now = requestedTime === undefined ? clock() : Date.parse(requestedTime);
+  if (!Number.isFinite(now)) throw Error("Invalid asOf or clock");
+  const asOf = new Date(now).toISOString();
+  if (requestedTime !== undefined && requestedTime !== asOf) throw Error("Use the exact returned UTC asOf");
+  const repo = "FlareZ123/sniper", api = "https://api.github.com/repos/" + repo;
+  const shaOK = s => typeof s === "string" && /^[0-9a-f]{40}$/i.test(s);
+  const get = async suffix => JSON.parse((await client.mcp__GitHub__fetch({url: api + suffix})).result.content);
+  const revision = requested ?? (await get("/git/ref/heads/main")).object.sha;
+  if (!shaOK(revision)) throw Error("Use a full immutable commit SHA");
+  const cache = new Map();
+  async function tree(sha) {
+    if (!shaOK(sha)) throw Error("Invalid tree object ID");
+    if (!cache.has(sha)) {
+      const t = await get("/git/trees/" + sha);
+      if (t.truncated !== false || !Array.isArray(t.tree)) throw Error("Incomplete tree; do not infer missing messages");
+      const entries = new Map();
+      for (const e of t.tree) {
+        if (typeof e.path !== "string" || !e.path || e.path.includes("/") || entries.has(e.path) || !shaOK(e.sha)) throw Error("Malformed direct tree entry");
+        entries.set(e.path, e);
+      }
+      cache.set(sha, entries);
+    }
+    return cache.get(sha);
+  }
+  async function descend(parent, name) {
+    if (!parent || !parent.has(name)) return null;
+    const e = parent.get(name);
+    if (e.type !== "tree") throw Error("Expected directory at " + name);
+    return tree(e.sha);
+  }
+  const root = await tree(revision);
+  const obsoleteRoots = ["broadcast", "broadcasts"].filter(p => root.has(p));
+  const comm = await descend(root, "communications");
+  if (!comm) throw Error("Missing canonical communications directory");
+  const selected = [], groups = [], skipped = [];
+  let skippedCount = 0;
+  function collect(dir, path, ignoreDirectories = false) {
+    const group = {path, exists: dir !== null, markdownCount: 0};
+    groups.push(group);
+    if (!dir) return;
+    const messages = [];
+    for (const e of dir.values()) {
+      if (ignoreDirectories && e.type === "tree") continue;
+      const ordinary = e.type === "blob" && ["100644", "100755"].includes(e.mode);
+      if (ordinary && e.path === ".gitkeep") continue;
+      if (!ordinary || !/\.md$/i.test(e.path)) {
+        skippedCount++;
+        if (skipped.length < 10) skipped.push(path + "/" + e.path);
+        continue;
+      }
+      group.markdownCount++;
+      messages.push({path: path + "/" + e.path, blob: e.sha, bytes: e.size ?? null});
+    }
+    messages.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+    const needles = terms.map(t => t.toLowerCase());
+    selected.push(...messages.filter(m => needles.every(t => m.path.toLowerCase().includes(t))));
+  }
+  if (scope === "mailbox") {
+    collect(await descend(comm, identity), "communications/" + identity);
+  } else {
+    const broadcast = await descend(comm, "broadcast");
+    if (!broadcast) throw Error("Missing canonical broadcast directory");
+    if (scope === "legacy") {
+      collect(broadcast, "communications/broadcast", true);
+    } else {
+      for (const instant of [now, now - 3600000]) {
+        const path = broadcastPath("placeholder.md", instant).split("/").slice(0, -1).join("/");
+        let dir = broadcast;
+        for (const part of path.split("/").slice(2)) dir = await descend(dir, part);
+        collect(dir, path);
+      }
+    }
+  }
+  if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
+  return {revision, asOf, scope, ...(scope === "mailbox" ? {identity} : {}), terms, groups, obsoleteRoots,
+    skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
+      nextOffset: offset + limit < selected.length ? offset + limit : null},
+    rows: selected.slice(offset, offset + limit),
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy and mailboxes are separate scopes. Missing buckets are explicit; obsolete roots and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+}
+
+if (typeof module !== "undefined") module.exports = {broadcastPath, communicationWindow};
