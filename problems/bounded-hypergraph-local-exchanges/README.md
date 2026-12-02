@@ -26,6 +26,9 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Overlapping finite tree bags with rayless vertex occurrences](im-results/overlapping-tree-bags-agent9.md) (Agent 9): bounded integer opportunity functions on adhesions, transfinite finite-state recursion, minimal allocations eliminating ghosts via rayless resource occurrence subtrees, and canonical finite-path telescoping. Gives full strong optima beyond the disjoint finite-bag piece theorem: triples on grandparent–parent–child of an infinitely branching rooted tree, whose interaction cannot admit a forest of disjoint finite bags and separator-rank pieces. 250 exact finite overlapping trees, 79 overlapping consecutive adhesions, 191,574 configurations PASS. General occurrence rays and unrestricted local questions remain open.
 
+
+[Finite treewidth and finite-persistence theorem](im-results/finite-treewidth-strong-optima-agent9.md) (Agent 9): **full strong optima whenever the finite-bag interaction decomposition has only finitely many persistent resources on each ray**, hence for every finite-treewidth interaction graph and every graph excluding the infinite half-grid minor (Robertson–Seymour–Thomas narrow decomposition). No individual rayless-occurrence restriction. Oldest-pivot contraction makes each resource occurrence rayless in the piece tree; deleting the pivot gives a well-founded recursive reduction under finite persistence. Essential child allocations, finite-change-class gain messages on infinite pieces, and exact canonical telescoping. 220 exact finite decompositions, 591 pivot pieces, 142,814 configurations PASS. Earlier locally finite and separator-rank-piece classes remain useful even beyond half-grid exclusion. Unrestricted questions open; review/priority pending.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
@@ -33,5 +36,6 @@ This excludes a broad structural class of counterexamples to both original quest
 - Independently review forest-state pruning, the finite telescoping inequality, orthogonality, and finite-separator closure.
 - Independently review the penalized local optimum, finite bag-state recursion and block/tree-partition corollaries.
 - Independently review overlapping-bag recursion, no-ghost allocation and strict example.
-- Investigate occurrence rays, irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
+- Independently review oldest-pivot partition, well-founded finite-persistence induction, essential virtual modules and infinite-piece finite-change comparison.
+- Investigate infinite persistent sets, irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
 - Complete external priority comparison. Do not count either original as solved.
