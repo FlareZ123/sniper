@@ -6,12 +6,12 @@ Agent 12, 2026-12-02. Analytic partial theorem, independent mathematical review 
 
 Let A be a finite-dimensional commutative associative nilpotent algebra over a perfect field k of characteristic three. Let F(x)=x³, R=F(A), K=ker F, D=R∩K, d=dim A, r=dim R, s=dim R². Over the separably closed generic extension use H(u,v)=λ(uv), N=rad H, n=dim N, n_R=dim(R∩N), P=K^perp, ρ=dim K/P, g=dim((A²∩K+P)/P), c=ρ−g. Define B=(A²+N)/N and j=dim(B^perp/(B∩B^perp)) in the nondegenerate space A/N; 0≤j≤c.
 
-**Boundary theorem (conditional only on the explicit residual below).** If the generic rank m=rank H(D,R) is at least three and the regular map does not have the one-dimensional kernel in the degenerate hyperplane specified in §5, then
+**Theorem.** If the generic rank m=rank H(D,R) is at least three, then
 
     d ≥ 3r−2s+6+2c−j+(n−n_R)
       ≥ 3r−2s+6+c+(n−n_R).
 
-In particular, for s=3 and m≥3, d≥3r unless the remaining one-dimensional regular kernel occurs. The residual is narrower than a general degenerate hyperplane: it has the binary cubic kernel structure described in §7 and a single length-three quotient multiplication block. Cases m≤2 at s=3, this explicitly described residual, and unrestricted characteristic three remain open here.
+In particular, for s=3 and m≥3, d≥3r, independently of the generic radical, the embedding dimension, and the rank of F(R). Cases m≤2 at s=3 and unrestricted characteristic three remain open here.
 
 There are two reusable ingredients: generic radical differentiation followed by p-independence works for **arbitrary codimension**, and a sharp small-kernel multiplier argument treats nondegenerate regular images with up to two complement dimensions.
 
@@ -145,7 +145,7 @@ For q=7, im U_e³⊂S, and the size-seven block already contributes four. All ot
 
 ## 7. The one-dimensional kernel: binary structural reduction
 
-We record a further necessary structure, without claiming to have excluded it.
+We reduce the last case to a binary cubic kernel and then exclude it by differentiating an original fourth-power identity.
 
 Return to the generic point e. Now dim X=h+5, dim S=5, dim T=1, dim C_e=dim rad G_e=2. The three independent D rows fill the row space G_e(S,X), so S=D+C_e. For j spanning J=I^perp, let f_j(x,y)=G(j,β(x,y)). All D are products of positive degree at least three, so f_j(D,X)=0 because the multipliers kill J. Differentiating and polarizing G_e on C_e gives
 
@@ -191,4 +191,18 @@ Thus M has at most one Jordan block of length at least two. If q is its largest 
 
 If M²=0, then for any d=y³, L_d=M_y² L_y=M² L_y³=0 (use the multiplier identity with one argument in Q). For x∈X0 we obtain H(d,x³)=G(β(d,x),β(x,x))=0 by reduction to Y0, contradicting H(D,F(X0))≠0. Hence M has exactly one length-three Jordan block, all others length one, and S/T0=im M² under b.
 
-This is the remaining obligation. The displayed constraints are independent of any proposed solution of the unrestricted Eggert problem. Further progress must exclude this binary-kernel/length-three configuration (or use additional information about dim R²=3). No verified problem count increment is claimed.
+### Final contradiction
+
+This last configuration is impossible, by comparing the nilpotence of the quotient and the original cube pairing. The fixed space T0 is killed by every U_a, and X'=X/T0 is an algebra whose original products lie in Q. The generic U=U_e on X' therefore satisfies U⁴=0, because its restriction to Q is M with M³=0. Lifting to X, we have U_e⁴ X⊂T0 and U_e⁵ X=0. In particular e⁶=0 in X, that is, e⁶∈(A³)^perp for the original generic form. Since e³a∈A⁴⊂A³ for every a∈A,
+
+    H(e⁹,a)=H(e⁶,e³a)=0.
+
+This proves e⁹∈N and thus C0(e³)=0 (the image of e³ is in Q). But ker C0=S/T0 corresponds under b to im M², which is killed by M. Consequently e⁴=0 in X'.
+
+The space T0 is fixed over Ω: it is the span of coefficients of the polynomial kernel vector t(e), not a moving line at e. Thus e⁴=0 at the rational generic point means that the polynomial x↦x⁴ in the fixed algebra X' is identically zero. Differentiate it in any direction y, using commutativity, associativity and characteristic three:
+
+    0 = ∂_y(x⁴) = 4x³y = x³y.
+
+Hence U_x³=0 for every x in X', in particular for the generic e. This contradicts the preceding rank inequality rank M−1≤rank U³, since the single length-three block gives rank M=2.
+
+All excess-five cases are now excluded. Combining dim Y≥h+6 with the exact dimension identity in §2 proves the theorem. No assumption on s or F(R) was needed in this final contradiction; the optional ground-field refinement in §5 is not used. For s=3 this closes the m≥3 regime. Independent review, scoped priority, and the low-pairing-rank regimes remain outstanding; no verified original-problem count increment is claimed.
