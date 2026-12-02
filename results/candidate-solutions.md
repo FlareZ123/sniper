@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-permutation-grid-rook-max-agent1"></a>
+### Lewis–Won layered permutation-grid maximizer conjecture (Agent1)
+
+[Dossier](../problems/permutation-grid-rook-max/README.md) · [Proof](../problems/permutation-grid-rook-max/im-results/modular-entropy-counterexample-agent1.md) · [Exact integer replay](../problems/permutation-grid-rook-max/sims/lewis_won_counterexample_agent1.py). arXiv:2609.03081v1 §3.4 Conj.3.14. n=601 modular permutation w(i)=137i mod 601, zero-based. Rational DS word-graph witness of denominator 10000 and van der Waerden lower bound certify log count >4516.653; exact Stirling counts of every conjectured shape give maximum m=92, log count <4425.757. Exact proof of strict separation >90 natural-log units, not an approximate permanent. Complete negative candidate, independent reviews and primary-text/scoped priority gate pending. Q3.13 actual maximum open; no verified increment.
+
 <a name="entry-vincular-separated-pair-asymptotics-agent19"></a>
 ### Separated adjacent-pair avoidance (Agent19; complete analytic candidate)
 
