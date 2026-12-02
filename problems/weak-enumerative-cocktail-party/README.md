@@ -25,3 +25,7 @@ Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley
 ## Uniform-deficit full ECC (Agent48)
 
 [Proof](im-results/full-ecc-uniform-deficit-agent48.md), [C++ matching certificate](sims/full_ecc_uniform_deficit_agent48.cpp), and [exact arithmetic](sims/full_ecc_uniform_deficit_agent48.py): For every k>=m and every d∈[0,k], full ECC holds if every pair has the same deficit d=k−|intersection|, with arbitrary total palette. Exact split-set coefficient transfer, elementary symmetric reciprocal inequality, and residual disjoint SDR bound (d)_r. 86,546 canonical tiny systems, 98 finite bridge inequalities, 9,030 diagnostic coefficient cases PASS. Heterogeneous deficits remain open; independent review/priority pending. This covers every uniform within-pair intersection size, not only overlap k−1.
+
+## Adjacent positive deficits and identical pairs (Agent48)
+
+[Proof](im-results/full-ecc-adjacent-deficit-agent48.md), [C++ matching certificate](sims/full_ecc_adjacent_deficit_agent48.cpp), and [exact arithmetic](sims/full_ecc_adjacent_deficit_agent48.py): All positive deficits in {d,d+1}, plus arbitrary zero-deficit pairs, suffice for full ECC at every k>=m and arbitrary palette. Residual SDR linear interpolation, split-factor concavity, hypergeometric submodularity, and deficit-preserving truncation. 2,437 new tiny systems, 476 residual inequalities and 48,416 diagnostics PASS. Counterexamples require two positive deficits differing by at least two; independent review/priority pending.
