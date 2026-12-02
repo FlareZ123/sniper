@@ -4,7 +4,7 @@
 
 ## Original question
 
-Brešar–Dravec, *Graphs with unique Grundy dominating sets*, Computational and Applied Mathematics 45 (2026), article 444, Section 6, Problem 27 asks polynomial-time recognition of three iso-unique classes, including zero forcing; the immediately surrounding text asks extension beyond forests and specifically the chordal restriction. This dossier concerns the zero-forcing clause only. A graph is iso-unique if its minimum zero-forcing sets form a single orbit under graph automorphisms. [Source](resources/source.md). The separate subquadratic forest question has a [linear-time candidate](../iso-unique-zero-forcing-trees/README.md) with one persistent independent review.
+Brešar–Dravec, *Graphs with unique Grundy dominating sets*, Computational and Applied Mathematics 45 (2026), article 444, Section 6, Problem 27 asks polynomial-time recognition of three iso-unique classes, including zero forcing; the immediately surrounding text asks extension beyond forests and specifically the chordal restriction. This dossier concerns the zero-forcing clause only. A graph is iso-unique if its minimum zero-forcing sets form a single orbit under graph automorphisms. [Source](resources/source.md). The separate subquadratic forest question has an [internally verified linear-time theorem](../iso-unique-zero-forcing-trees/README.md) with both persistent reviews and scoped priority complete.
 
 ## Current complexity bounds
 
