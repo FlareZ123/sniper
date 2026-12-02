@@ -21,3 +21,9 @@ Both formulations are the same original problem; the bipartite theorem and gener
 The manuscript proves a full classification of the singleton case (a,b,1): failure iff all A/B alternating cycles have the same even half-length L, C preserves the cycles and connects only same-parity vertices within each, and b ≡ L-1 mod L. In particular connected graphs satisfy the singleton case. For r copies of the cyclic diamond graph D_L (L even), it proves every near-perfect profile except precisely b ≡ L-1 mod L with both other counts odd; arbitrarily large positive multiplicities fail, even though no component is K4 when L>=4.
 
 Next: two independent source/proof/Lean reviews and final priority confirmation; investigate the connected conjecture or characterization outside the singleton case. The stronger conjecture that at least one even quota always suffices is not refuted by this family.
+
+## New all-order and finite results
+
+[Quota-two theorem](im-results/two-quota-agent33.md): any three disjoint perfect matchings admit every near-perfect profile with a quota equal to two. The two-hole monotone switching lemma is the main new device; invariant-cycle and crossing cases finish the proof. Thus connected counterexamples require all quotas at least three, and even-quota counterexamples require all quotas at least three and an even quota at least four. Independent review pending.
+
+[Exact census](im-results/exact-census-agent33.md), [C++17 source](sims/nonbipartite_census.cpp): all normalized disjoint triples through n=10 (20 vertices), 2,765,327,297 cases. Only 81 non-K4 failing sorted profiles, all n=8, (3,3,1), AB half-lengths (4,4), as predicted by the singleton theorem. The 16-vertex example is minimum order, and connected/even-quota versions hold through 20 vertices. Independent reproduction pending; neither stronger conjecture proved generally.

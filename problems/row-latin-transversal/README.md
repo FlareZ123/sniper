@@ -34,3 +34,7 @@ Independent review of the analytic proof, replay of the exact census, and compar
 ### Order-seven strengthening
 
 [Exact order-seven theorem](im-results/order7-agent33.md): every 6-by-7 row-Latin array has at least four extendible cells in every specified row; sharp. A symmetry-reduced 3,259,300-task exhaustive certificate ([C++](sims/order7.cpp)) passes. Thus exact minima in orders 3–7 are 3,2,3,3,4. The unrestricted conjecture is computationally established here through order 7, with independent review pending.
+
+### Exact three-type robustness through order ten
+
+[All positive three-type prefixes](im-results/three-type-robust-census-agent33.md), [C++17 source](sims/three_type_robust.cpp): all cycle profiles, all Q permutations, all sorted positive quota triples for n=5–10, totaling 808,414,680 normalized cases. Every prefix has at least ceil(n/2) universal columns and symbols, hence at least that many extendible cells in any last row. Bound attained in each tested order; analytic upper-bound constructions for every n>=5 with c=1. The general lower bound is conjectural. This proves existence for every row-Latin rectangle with at most four distinct row types and at least one singleton through n=10, beyond the all-order two-singleton theorem. Independent reproduction pending.
