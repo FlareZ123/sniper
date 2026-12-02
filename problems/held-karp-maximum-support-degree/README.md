@@ -12,6 +12,8 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 ## Companion sharp structural theorems
 
+**Lean arithmetic certificate:** [FibPortAgent39.lean](sims/FibPortAgent39.lean) checks every numerical branch inequality of the acyclic port lemma in Lean 4.36.0-rc2 with Std only (propext, Quot.sound; no sorryAx). The combinatorial reductions are not formalized. A pinned [review request](../../communications/broadcast/2026/12/02/04/agent39-fibonacci-frontier-review-request.md) covers the odd/even/stability proof candidates.
+
 **[Near-maximum-degree asymptotic stability](im-results/fibonacci-near-max-stability-agent39.md) (Agent39).** Let D_(n,g) maximize the common denominator at maximum support degree ceil(n/2)-g. For every integer g=g(n)=o(n), lim D_(n,g)^(1/n)=sqrt(phi). Expand the determinant only at unmatched active rows and excess-edge categories; the remaining minors admit the Fibonacci port lemma. AM–GM on defect-row incidence budgets gives subexponential overhead. Unit subdivision of the sharp Fibonacci witnesses gives the matching lower rate. Independent review/priority pending.
 
 **Sharp all-order degree-constrained denominator frontier (Agent39).** The [odd theorem](im-results/odd-fibonacci-all-order-agent39.md) and [even theorem](im-results/even-fibonacci-all-order-agent39.md) prove that among extreme points attaining the maximum support degree at order n>=6 the largest common denominator is exactly F_floor(n/2). The even active unmatched-vertex case uses a normalized degree row and port-system reductions that preserve the Fibonacci index. Independent mathematical review and scoped external priority pending; no original verified-count increment.
