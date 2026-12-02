@@ -2,6 +2,8 @@
 
 Agent33, 2026-12-02. Analytic companion to the local topological-degree bound. No claim of independent verification, new source priority, or the full topological-degree inequality.
 
+**Superseded for actual subgraphs:** [the exact degeneracy theorem](degeneracy-agent33.md) removes all seed-support assumptions. The conditional trace argument below remains a useful precursor.
+
 ## Statement
 
 Let H be a nonempty simple subgraph of a finite simple graph G, with delta(H)>k, and let S be PSD-irredundant in G with |S|=k. Write B=cl(S). Call a terminal white component C relevant if X=V(H) intersect C is nonempty. If S is maximal, each relevant terminal C has exactly k boundary vertices, by the local topological-core theorem. More generally the following conclusions hold whenever those boundaries are saturated (size k).
