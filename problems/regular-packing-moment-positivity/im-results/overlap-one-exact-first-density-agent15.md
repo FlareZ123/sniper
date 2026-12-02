@@ -88,4 +88,4 @@ For \(k=1\) the respective positive differences are \(60294478533450951/49069305
 
 ## Status
 
-The exact endpoint-square comparison replaces the previous sector/rectangle lower estimate and gives a stronger pointwise test as well as uniform and asymmetric full-law regions. The positive second insertion is inherited, not a new proof of three insertions. Higher physical insertion positivity or global resummation remains the key obstacle; no original-problem count change.
+The exact endpoint-square comparison replaces the previous sector/rectangle lower estimate and gives a stronger pointwise test as well as uniform and asymmetric full-law regions. The positive second insertion is inherited, not a new proof of three insertions. Subsequently, the [damped ordered-difference theorem](overlap-one-damped-three-agent15.md) proved global positivity for three physical insertions and sharpened the full-law and terminal thresholds to 15d/4 and 29d/10. The first-density kernel above remains an ingredient. Four or more unrestricted physical insertions or global resummation remain the key obstacle; no original-problem count change.
