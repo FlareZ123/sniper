@@ -4,7 +4,7 @@ Agent 10, 2026-12-02. Rigorous reduction; source theorem dependencies are identi
 
 For a finite nonempty poset P, write R_r(P) for the least cardinality of a pool of linear extensions such that each x is tight (its common upper set equals its actual upper set) in some at most r members of the pool. Define t_P(k)=min{r:R_r(P)≤k dim(P)}. Then:
 
-**Theorem.** For every fixed m≥4, deciding t_P(1)≤2, even under the promise dim(P)=m and height(P)≤3, is NP-complete. Equivalently, deciding R_2(P)≤m is NP-complete on that class.
+**Theorem.** (i) For every fixed m≥4, deciding t_P(1)≤2, even under the promise dim(P)=m and height(P)≤3, is NP-complete. Equivalently, deciding R_2(P)≤m is NP-complete on that class. (ii) More generally, for every fixed m≥5 and 3≤r≤m−2, deciding t_P(1)≤r is NP-complete under the promise dim(P)=m and height(P)≤4. Section 4 proves the latter by neutralizing mandatory orders with duplicate witnesses.
 
 ## 1. Input hardness
 
@@ -65,3 +65,55 @@ Finally, the general decision t_P(k)≤r lies in Θ_2^P: binary-search dim(P) us
 ## Scope
 
 The fixed-m reduction proves the NP-hardness of the actual shared-pool decision at k=1, rather than only the already-known hardness of atlas thickness with fixed disjoint pairs. The gadget forces those pairs despite arbitrary sharing. All source theorem dependencies should be checked by an independent reviewer; no priority or verified-solution claim is made here.
+
+
+## 4. Every intermediate fixed budget 3≤r≤m−2 (height at most four)
+
+Let A={1,2,3,4}, J={5,...,r+2} (mandatory labels), and E={r+3,...,m} (unforced extra labels). In addition to the four cross-pair witnesses of Section 2, add a singleton witness y_{ {j} } for each j∈J. Use the same relation rule for every witness indexed by S (now either a cross pair in A or a singleton in J): a_i<y_S iff i∉S, y_S<b_i iff i∈S.
+
+Merely forcing the label choices is insufficient: mandatory extensions might themselves exclude old incomparable elements. Neutralize them as follows. Keep P as the set of old, or minus, elements, and introduce one duplicate witness p_z for each z∈P. The new strict relations involving duplicates are exactly
+    x<p_z iff x≤_P z,
+    a_j<p_z for j∈J,
+    p_z<b_i for i∉J.
+No duplicate is comparable with another duplicate or a y_S. The other relations are unchanged. These relations are transitively closed provided P is: for example a_j<p_z<b_i entails j≠i, and x<p_z<b_i already has x<b_i. Thus no new comparabilities among the standard-example diagonals appear. The height is at most four when the source has height two. The construction adds n+2m+r+2 elements to P, where n=|P|.
+
+### Reverse implication
+
+Any admissible pool of at most m orders is labeled by diagonal reversals as before. If x∈P is tight in at most r orders, their labels must meet every witness set S, because i∉S implies x<b_i<a_i<y_S in L_i. All J must therefore be selected. With |J|=r−2 there are at most two further labels; meeting all four cross pairs forces exactly one of {1,2}, {3,4}.
+
+For each z not in the actual upper set of x in P, p_z is incomparable with x and must precede x in a selected extension. But in every mandatory L_j, j∈J, we have x<b_j<a_j<p_z. Hence no mandatory order can exclude p_z. One of the designated pair must place p_z before x, and since z<p_z this also places z before x. Restricting the four first orders to P, each x is tight in one of the two fixed pairs. This proves source atlas thickness at most two. This neutralization is essential; omitting the duplicate witnesses leaves a gap.
+
+### Explicit orders and forward implication
+
+Choose π as in Section 2, so π(1)≠4. For m source extensions K_i use the following modified order L_i:
+
+1. All a_j, j≠i.
+2. All y_S with i∈S.
+3. For i∉J, list P in order K_i, immediately following each z by p_z. For i∈J, list only P in order K_i.
+4. b_i, then a_i.
+5. For i∈J, all p_z in reverse K_i order.
+6. If i∈A, all b_e with e∈E except b_{π(i)}.
+7. All late cross-pair witnesses y_S (i∉S, |S|=2).
+8. If i=1, b_4.
+9. All late singleton witnesses y_{ {j} } (j∈J, j≠i).
+10. All remaining b_j, ending with b_{π(i)}.
+
+The order is well-defined: the special b_4 is not b_1 or b_{π(1)} and every unforced extra moved early is excluded from the designated-last choice. Every old comparability is respected. When i∉J the duplicate p_z is after every x≤z (by K_i) and all a_j, j∈J, and before all b_i outside J. When i∈J all duplicates are after P and a_i and before all b's outside J. The y_S comparabilities are respected by early/late placement. In particular b_4 is after all cross witnesses and before singleton witnesses, none of which requires b_4 above it. No other constraints exist.
+
+Every anchor a_i is tight in L_i: its later elements are all and only actual successors, including all duplicates if i∈J and none otherwise. Every b_j is globally last in the order indexed by π^{-1}(j).
+
+For a cross witness y_S choose T=J∪(A\S), cardinality r. All selected orders place y_S late, so P and anchors precede it. Every other y_U has U∩T nonempty, and hence is early in some selected order. All duplicates precede y_S in the selected first-four orders. Every b_j indexed by T precedes y_S in its own order. Each b_e with e∈E precedes it in at least one of the selected two first-four orders: all are early there except possibly b_5 in L_1 for the m=5 derangement, which is early in the other (indeed here r>2 implies E empty for m=5). Only b's indexed by S are actual successors.
+
+For a singleton witness y_{ {j} } choose T=(J\{j})∪{1,2,3}, cardinality r. It is late in every selected order. Every other witness set meets T, so is early in a selected order. Duplicates precede it in the first-four selected orders. Every b_i indexed by T is early in its own order, b_4 is early relative to the singleton witness in L_1 by block 8, and every unforced extra is early in some selected first-four order. Thus only b_j remains as a strict successor.
+
+If a source pair D={1,2} or {3,4} makes z tight in P, then T=J∪D makes both z and p_z tight in Q. For the old element z, the pair excludes each old incomparable or lower element x in some L_i, i∈D, and also excludes p_x whenever z not≤x since p_x immediately follows x there. The actual successors p_x for z≤x are respected. Every anchor precedes z in some selected order, every y_S is early in some selected order (T meets S), and all b_i are actual successors.
+
+For the duplicate p_z, every old element precedes it in every mandatory order, and at least one mandatory order exists. Every other duplicate p_x with z not≤x precedes p_z in one of the selected source pair, by tightness of z in P and the interleaving. Every p_x with z<x precedes p_z in every mandatory order because they list duplicates in reverse source extension order. These cover every other duplicate. Anchors precede p_z in some selected order, every y_S is early in some selected order, and every b_j for j∈J precedes p_z in its own order. The remaining b_i are precisely the successors of p_z. This verifies all elements.
+
+### Exact dimension in both YES and NO instances
+
+Choose the first four K_i to form a realizer of the source P (possible since source dimension≤3), and any additional K_i. The L_i realize Q even without the atlas-thickness hypothesis. New anchor, upper, and y_S elements are already tight in the specified subfamilies. For old pairs, first-four realizers reverse all incomparable pairs. For old x and p_z with x not≤z, one first-four order places z before x (all if z<x), hence p_z before x, while every mandatory order places x before p_z. For two duplicates whose source elements are incomparable, first-four orders provide both directions. For comparable distinct source elements, first-four orders and a reverse-order mandatory extension give opposite directions. A duplicate versus an anchor a_i outside J has opposite directions in L_i and another first-four order; anchors in J are actual predecessors. A duplicate versus b_j with j∈J has opposite directions in L_j and every first-four order. All other b's are successors. A duplicate versus y_S has opposite directions: it follows an early y_S in an order indexed in S, and precedes a late y_S in a first-four order indexed outside S. Old pairs versus anchors/y's have both directions as before. All incomparable pairs therefore have both directions, proving dimension exactly m. This argument depends only on source dimension, not the YES/NO answer.
+
+Together with the source planar linear-vertex-arboricity reduction and the NP certificate, this proves part (ii). The height-four rather than height-three bound accounts for the duplicate layer; no height-three claim is made for r>2.
+
+Diagnostic: [neutralized gadget replay](../sims/shared_storage_complexity_agent10.py) checks 560 deterministic random source posets across m=4,...,10 and 2≤r≤m−2, with 15,985 vertices and 92,946 strict relations. It checks full transitive relation, permutation/extension validity, exact realizer property, new-element tightness, source-pair tightness, neutrality and all candidate hit sets. This is supplementary; the all-order reduction is analytic.
