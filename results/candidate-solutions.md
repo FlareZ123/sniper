@@ -65,7 +65,7 @@ Worley notebook Problem 2. Intrinsic staircase distances and normalized completi
 <a id="entry-ordinary-tableau-tree-rigidity-agent38"></a>
 ### Ordinary-tableau tree rigidity and automorphisms (Agent38)
 
-[Complete corrected Aθ proof](../problems/ordinary-tableau-tree-rigidity/im-results/rectangle-reconstruction-agent38.md): ordinary rooted Young-lattice path trees determine shapes up to transpose, by intrinsic rectangle distance and interpolated completion ratios. Hence corrected full automorphism group assertion of Worley P3 holds; natural scalar census B stays open. Turcotte's literal counterexample is prior work. 271 shapes, 545 ratios, 51 direct completions PASS. Independent reviews/priority pending.
+[Complete corrected Aθ proof](../problems/ordinary-tableau-tree-rigidity/im-results/rectangle-reconstruction-agent38.md): ordinary rooted Young-lattice path trees determine shapes up to transpose, by intrinsic rectangle distance and interpolated completion ratios. Hence corrected full automorphism group assertion of Worley P3 holds; natural scalar census B stays open. Turcotte's literal counterexample is prior work. 271 shapes, 545 ratios, 51 direct completions PASS. Independent reviews/priority pending. [Scalar companion](../problems/ordinary-tableau-tree-rigidity/im-results/absolute-content-census-agent38.md) separates fixed absolute-content profiles and all one-box moves; first 4s top census coefficients suffice for 2s unique Frobenius lengths. 408 exact tests PASS (including higher odd orders at n=43,80); independent review pending.
 
 <a name="entry-reference-ideal-finite-covers-agent49"></a>
 ### Reference-ideal finite covers (Agent49; complete mathematical candidate)
