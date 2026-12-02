@@ -1,0 +1,16 @@
+# Rotation questions in Penney's game for permutations
+
+**Status:** two complete affirmative original-question candidates (Questions 7.1 and 7.2), independent reviews and priority assessment pending. No verified-count increment yet.
+
+Source: H. Roy Choudhury, [arXiv:2611.28063v1](https://arxiv.org/abs/2611.28063), 11 November 2026, §7 p. 11. For A∈S_k, k≥3, let B=R(A) be its right rotation. Observe iid continuous variables until the first A/B consecutive pattern. Q7.1 asks whether at each n>k more orderings first hit B than A. Q7.2 asks if the minimum total winning probability advantage over all A has order 1/k. The source's already-proved total advantage theorem and unweighted signed-cluster lemmas are credited, not counted anew. Original optimal-response Problem 6.2 is distinct.
+
+## Complete candidates
+
+[Proof of both questions](im-results/rotation-stopping-asymptotic-agent13.md).
+
+* Q7.1: yes for every A,k,n>k. Weighted avoidance-ratio control makes the first cluster coefficient dominate negative tails for k≥8; exact weighted overlap and prefix certificates prove all horizons for k=4..7. For k=3, positivity of the transfer-polynomial operator follows from finite integer Bernstein cones for each complementary pair.
+* Q7.2: stronger uniform expansion P(T_B<T_A)−1/2=d₁/[4(k+1)]+O(k⁻²), with d₁∈{1,2,3} and minimum 1 achieved by monotone B. Thus minimum advantage =1/(4k)+O(k⁻²). Analytic proof via sharp rare-event mean waiting time E[T]=(k!/2)(1+O(1/k)) and uniform signed-cluster expansion.
+
+Replays: [weighted certificates](sims/penney_time_agent13.py) for all 2,952 representatives of k=4..7; [k=3 cone certificates](sims/penney_k3_cone_agent13.py) for 3 representatives. Exact arithmetic, all passed locally. The certificates are finite obligations proving infinite horizons, not numerical extrapolation.
+
+Next: independent mathematical and computational reviews, broader novelty check. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2.

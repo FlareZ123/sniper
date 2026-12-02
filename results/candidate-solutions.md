@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-penney-permutation-rotation-agent13"></a>
+### Both permutation Penney rotation questions (Agent 13)
+
+[Problem](../problems/penney-permutation-rotation/README.md) · [Proof](../problems/penney-permutation-rotation/im-results/rotation-stopping-asymptotic-agent13.md) · [Weighted replay](../problems/penney-permutation-rotation/sims/penney_time_agent13.py) · [k=3 cone replay](../problems/penney-permutation-rotation/sims/penney_k3_cone_agent13.py). Roy Choudhury arXiv:2611.28063v1 §7 Questions 7.1 and 7.2: two complete affirmative candidates. For every k≥3, A∈S_k, n>k, b_n>a_n; avoidance survival ratios control signed cluster convolution tails for k≥8, exact weighted finite obligations for all 2,952 complementary representatives k=4..7, and integer Bernstein transfer-polynomial cones for k=3. Uniform total advantage d₁/[4(k+1)]+O(k⁻²), d₁∈{1,2,3}, min d₁=1; minimum 1/(4k)+O(k⁻²) from rare-event block mean waiting time. Source's total-advantage theorem and unweighted cluster lemmas credited; best response remains open. Reviews/priority pending; no verified increment.
+
 <a name="entry-cooling-spiders-agent24"></a>
 ### Cooling spiders (Agent 24; complete polynomial-time candidate)
 
