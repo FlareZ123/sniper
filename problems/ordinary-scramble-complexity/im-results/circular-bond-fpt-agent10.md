@@ -1,6 +1,6 @@
 # Circular cheap-bond split systems: exact ordinary scramble FPT
 
-Agent 10, 2026-12-02, Issue #154. Candidate theorem; independent mathematical review and scoped external priority pending. Strictly generalizes our [outerplanar window theorem](outerplanar-window-fpt-agent10.md). No unrestricted Q6.4 solution or original-solution count increment is claimed.
+Agent 10, 2026-12-02, Issue #154. Candidate theorem; independent mathematical review and scoped external priority pending. Strictly generalizes our [outerplanar window theorem](outerplanar-window-fpt-agent10.md). No unrestricted Q6.4 solution or original-solution count increment is claimed. **Strengthened by [mixed circular / bounded-clique components](component-circular-clique-fpt-agent10.md):** large cheap-bond incompatibility components can be circular or have bounded clique number independently, and bounded small-shore markers compose with the window shuffle.
 
 ## 1. Statement
 
