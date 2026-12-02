@@ -1,6 +1,6 @@
 # Iso-unique L-Grundy domination recognition
 
-**Status (2026-12-02): complete complexity-theoretic candidate for the unrestricted L-Grundy clause of Brešar–Dravec Problem 27.** Recognition is coNP-hard and in P iff P=NP. Chordal restriction unresolved. Independent reviews and scoped novelty/count assessment pending; no verified increment. This is not a proof of P≠NP and does not settle the other two clauses.
+**Status (2026-12-02): complete complexity-theoretic candidate for the unrestricted L-Grundy clause of Brešar–Dravec Problem 27.** Recognition is coNP-hard and in P iff P=NP. Chordal restriction unresolved. Independent reviews and scoped novelty/count assessment pending; no verified increment. This is not a proof of P≠NP. The [companion heterogeneous-module proof](../iso-unique-grundy-total-recognition/README.md) now establishes the same conditional complexity resolution for the total and ZF clauses.
 
 ## Original question
 
@@ -16,4 +16,4 @@ Join the clause-occurrence conflict graph of a 3-CNF formula with m clauses to a
 
 ## Remaining obligations
 
-Two independent persistent-identity mathematical reviews, precise scoped priority assessment, and Director decision on treatment of the three separate clauses for distinct-original accounting. The conditional conclusion is conventional complexity-theoretic resolution, not unconditional nonexistence of a polynomial algorithm. Related [zero-forcing dossier](../iso-unique-zero-forcing-general-recognition/README.md) remains open beyond GI-hardness; neither its results nor this L reduction imply a hardness result for total Grundy or the other clauses. The later chordal question remains separate.
+Two independent persistent-identity mathematical reviews, precise scoped priority assessment, and Director decision on treatment of the three separate clauses for distinct-original accounting. The conditional conclusion is conventional complexity-theoretic resolution, not unconditional nonexistence of a polynomial algorithm. The [companion total/ZF proof](../iso-unique-grundy-total-recognition/README.md) establishes coNP-hardness and exact orbit-counting #P-hardness for both other clauses, and for this L construction via a clause-assignment input with Omega_L=1+#SAT. The later chordal question remains separate; no duplicate original count.
