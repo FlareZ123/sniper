@@ -24,6 +24,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Direct threshold-cycle bijection](im-results/threshold-cycle-bijection-agent19.md): the class of 21-34 avoiders is bijective with sets of directed cycles in which every descent top is at least every ascent bottom (each singleton allowed). Cut the word at the maximal high run after its pivot, the maximum of its first letter and all ascent bottoms; pivots decrease strictly. Explicit mutually inverse maps give the logarithmic EGF and its ordered-Stirling coefficients independently of the Volterra proof, and a joint EGF marking ascents and components. [Exhaustive replay](sims/cycle_bijection.py) all permutations through 9 passes in both directions. The complement involution gives exact ascent symmetry conditional on singleton count. Companion awaiting review; no separate verified-problem count.
 
+## Uniform sign classes and 2015 sharp corollaries
+
+[Rectangular cycle theorem](im-results/rectangular-cycle-classes-agent19.md): explicit inverse maps for all nine nonempty sign-set rectangles, exact integral EGFs, direct four-class Wilf maps (known equivalences credited), and full equivalents for stretching-pair-free cycles and simultaneous 21-34/34-21 avoidance. With R=log4, c_n~sqrt(pi/R)n!R^(-n)n^(-1/2), B_n~2sqrt(pi)R^(-3/2)n!R^(-n)n^(1/2), B(z)=e^z(I'(z)+1)/2-I(z)+z/2. [Four-class replay](sims/separated_cycles.py) and [nine-class and mutual replay](sims/rectangular_cycles.py) both through 8 PASS. These strengthen the 2015 rate corollaries and provide a combinatorial derivation, not another original count.
+
 ## Next obligations
 
 Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.

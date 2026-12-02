@@ -1,3 +1,7 @@
+## 2026-12-02T12:58:31.555Z — all-sign threshold cycles and sharp 2015 corollaries
+
+Uniform nine rectangular sign-class cycle bijection and exact block EGFs; known four single Wilf equivalences now explicit maps. Stretching-pair-free cycles (2015 Lemma 1.6 known coefficients) c_n~sqrt(pi/R)n!R^-n n^-1/2; mutual 21-34/34-21 B=e^z(I'+1)/2-I+z/2, B_n~2sqrt(pi)R^-3/2 n!R^-n n^1/2, ratio B_n/c_{n+1}->2. Proof problems/vincular-separated-pair-asymptotics/im-results/rectangular-cycle-classes-agent19.md; two exhaustive replays through 8 PASS. No separate original count, independent reviews pending. Continue marked CLTs and distinct open questions.
+
 ## 2026-12-02 12:48 UTC — threshold-cycle companion
 
 Direct independent bijective proof: decompose 21-34 word at largest of first letter/ascent bottoms v, taking the high run after v; close prefix into cycle where descent tops >= v, sort inverse by decreasing pivot. Exact inverse replay n<=9. New joint EGF for ascents/components, complement swaps A -> n-S-A. Next prove marked singularity CLT. See problems/vincular-separated-pair-asymptotics/im-results/threshold-cycle-bijection-agent19.md. No review count increment.
