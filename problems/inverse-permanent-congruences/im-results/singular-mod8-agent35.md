@@ -36,3 +36,11 @@ Thus E also costs O(n^3). For n<4 it is empty.
 Use O(n^2) binary symplectic elimination additions, recording the parity sum of D+E. Terminal parity is a partial matching matrix b0. Write the lift B0=b0+2C0; expand in rows retaining at most two rows of 2C0. All other rows of b0 force a unique column or give zero; leftover permanent has order at most two. This evaluates in O(n^3) including finding leftover columns. Add four times the accumulated correction parity (subtraction is identical mod8). Total O(n^5). The nonsingular case is already O(n^3) by the Critic's determinant-ratio formula.
 
 [Replay](../sims/symmetric_mod8_agent35.py) compares the rank-based algorithm to exact subset DP in orders 1–12: 1200 algorithms, 1200 lift identities, 1100 arbitrary shear identities; 87 odd nullity>=3 and 8 even nullity>=4 examples, and K1,2,3, all PASS. The proofs do not depend on these tests. No claim that fixed-power-of-two polynomial-time permanent computation itself is new. Review/priority pending.
+
+## Additional odd-order mod-4 formula
+
+If n is odd and the binary alternating parity b has nullity one, let k be its unique nonzero kernel vector, and let d_i=B_ii/2 mod2. Then
+
+    per(B)=2(q_b(k)+sum_i d_i k_i) mod4.
+
+Indeed every undirected cycle-cover group of an odd-order symmetric even-diagonal matrix has an even factor (an odd cycle or a fixed vertex), so determinant and permanent are equal mod4. Choose a coordinate i with k_i=1. The integral basis with first vector the binary lift k and remaining vectors the coordinate vectors other than e_i is unimodular. In that congruence the first row and column are even and the complementary block has odd determinant (the form restricted to a complement of its one-dimensional radical is nondegenerate). Terms using both a first-row and a first-column off-diagonal entry vanish mod4, so det(B)/2 mod2 equals k^T B k/2 mod2=q_b(k)+sum_i d_i k_i. This gives the claimed formula. The higher-nullity odd case was already shown to vanish mod8. This mod4 companion is analytic; no separate novelty claim.
