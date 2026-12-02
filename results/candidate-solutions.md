@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-sierpinski-limited-minima-agent20"></a>
+### Sierpinski limited domination minimum sets (Agent20; complete equality-case candidate)
+
+[Dossier](../problems/sierpinski-limited-minima/README.md) · [Complete proof](../problems/sierpinski-limited-minima/im-results/all-minima-agent20.md) · [recurrence replay](../problems/sierpinski-limited-minima/sims/sierpinski_minima.py) · [literal exhaustive scan](../problems/sierpinski-limited-minima/sims/sierpinski_literal.cpp). Bozovic arXiv:2610.01584v1 Conj12 minimum value is already externally formally proved; its Trureturing research page explicitly lists all-minimum-set classification as open (accessed Dec 2 2026). Every minimum k>=2 corresponds to an edge subset of S(n-1,m) with degree m-k including optional extreme stubs. At k=1, exact two-level A/B classification: B groups choose outgoing edges in their induced coarser graph with no reciprocals, A groups choose a matching allowing monomers only at full-B links and unmatched extreme stubs. Empty minima iff k=1,m>=3,n>=3; S(3,3) has exactly two. Four-state and degree-factor symmetric recurrences count all minima, with N(n,3,2)=2^((3^(n-2)+3)/2) for n>=2; N(n,2,1)=2. 29 direct checks and all 2^27 subsets of S(3,3) PASS. Independent A/B review and novelty assessment pending; no verified increment.
+
 <a name="entry-penney-markov-rotation-agent19"></a>
 ### Markov permutation Penney rotation and winning predecessor (Agent19; complete mathematical candidate)
 

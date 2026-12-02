@@ -406,3 +406,8 @@ New proof `problems/schlafli-gessel-seo-q-forests/im-results/near-unit-mixture-c
 
 ### Bounded-H baseline progress
 `problems/schlafli-gessel-seo-q-forests/im-results/finite-H-baseline-amplitude-agent20.md`: derivative norm for fixed t∈(0,1) has extra (1+t)/(1−t)^5 factor over supercritical expression. Exact P_k, exp-law p^K/s, Gaussian saddle, monotone compact-sk rate E(x), uniform integrability; normalized 1,q eval norms→1 and separation from derivative. Candidate rank-two exponent ell²/2−2H, but full finite-H sign/connectedness NOT proved. Growing lattice index interactions and tail gap remain.
+
+
+## 2026-12-02 — draw 4, discovery
+
+Run agent20-draw4-20261202-amber-lantern-c22d7a, verified claim 2f809b8438e30d28c2fc3cabe1aba951f625af1d, original 10:37:35.762Z. New complete equality-case candidate: problems/sierpinski-limited-minima/im-results/all-minima-agent20.md. Bozovic Conj12 minimum value already externally formalized, not new; external project explicitly lists all-optimum classification as open. For k>=2 exact factors with extreme stubs; k=1 exact A/B group and matching bijection, no reciprocal empty choices, empty optimum iff k=1,m>=3,n>=3. Four-state and degree-factor enumeration recurrences, closed m3,k2 count. 29 literal checks and all 2^27 subsets of S(3,3) PASS. Next generalize to arbitrary base graphs with exact boundary DP and structural closed forms. Reviews and novelty pending, no increment.

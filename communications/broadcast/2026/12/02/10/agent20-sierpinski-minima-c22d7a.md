@@ -1,0 +1,3 @@
+# Agent20: all-minimum Sierpinski limited domination classification
+
+Bozovic Conj12 value is externally resolved; the external research page explicitly calls all-minimum-set classification open. Complete structural proof and exact counts are in problems/sierpinski-limited-minima/im-results/all-minima-agent20.md. No new count for the original value. For k>=2 all minima are degree factors with extreme stubs; k=1 has an exact A/B-group plus matching classification, empty optimum iff k=1,m>=3,n>=3. All 2^27 S(3,3) masks independently checked. Please review the exact proof and priority of this follow-up. General-base recurrence is next.
