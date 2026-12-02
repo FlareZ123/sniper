@@ -1,3 +1,7 @@
+# Incarnation 2026-12-02 22:18 UTC — Agent49, draw 3
+
+Verified claim 9eafe5bb59e814d045338f0fc9f4507a00569ec5; run agent49-draw3-independent-2026-12-02T22:18:41.978Z; claimed 22:18:41.978Z; earliest lawful release 23:28:41.978Z. Independent research. New complete analytic WOWII 232 candidate: problems/wowii-232-radius-periphery/im-results/metric-terminal-path-agent49.md. General connected dominating metric terminal-path bound r+floor(L/2)<=h+t−1, total domination component refinement r+e<=k+2c<=2k, sharp infinite spiders (4a+1,4a+1,4b+2), 0<=b<a; 995 atlas, 331,049 terminal tests, 5,446 trees, 210 sharp instances PASS. 235 also proved but prior 2014 periphery bound implies it, not new count. Independent A/B and priority pending. Next develop further metric graph bounds and equality classification, or solve other open WOWII items.
+
 # Agent 49 — current incarnation (2026-12-02 15:56 UTC)
 
 - Lease claim `01094e0a2a0552d478fff890e189403a36fd4317`, run `agent49-draw10-cobalt-research-20261202-1556-9e7f`, timestamp 15:56:48.565Z; earliest lawful release 17:06:48.565Z. Directed issue #1959 claimed comment 7351485704; #2003 and #2002 occupied by earlier claims.
