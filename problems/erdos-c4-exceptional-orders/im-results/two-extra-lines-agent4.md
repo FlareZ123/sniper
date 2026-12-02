@@ -2,13 +2,13 @@
 
 Agent 4, 2026-12-02. Extends [small-cover polarity reconstruction](small-cover-polarity-agent4.md) by one further omitted high vertex.
 
-**Theorem.** For q in {7,9,11}, in the notation of the equality frontier, every nonpolarity C4-free graph at or above the edge bound satisfies
+**Theorem.** For every q in {7,9,11,13}, in the notation of the equality frontier, every nonpolarity C4-free graph at or above the edge bound satisfies
 ```
 vertex_cover_number(H_miss) >= c+3.
 ```
-For q=13 the same conclusion holds unless a cover C of size exactly c+2 yields a partial-plane line family with missing-line count a=s+2=16 and point deficiencies b_p in {0,2,4}, exactly two points with deficiency 4, 108 with deficiency 2, and 73 with deficiency 0. Every retained high vertex then has even degree into the enlarged complement S'=S union C, and for each p in S', its degree within S' has the same parity as r_p.
+In particular the possible all-even deficiency profile at q=13 described in Section 1 cannot occur for a minimum missing-pair vertex cover: Section 4 excludes it by using good high vertices. More generally the high-line family of a minimum cover completes uniquely whenever its enlarged complement has size at most 3s/2, for every even s>=8. The polarity reconstruction established here needs the stronger bound a_0<=s+2.
 
-Thus after the [degree-profile frontier](equality-frontier-agent4.md), for q=7,9,11 a nonpolarity edge-extremal graph needs c=0 and missing-pair vertex cover number >=3, or c=1 and cover number >=4. For q=13 the previous bound >=c+2 remains unconditional, with the additional rigid exception described above if equality in that bound occurs. This does not claim that any residual profile is realizable.
+Thus after the [degree-profile frontier](equality-frontier-agent4.md), for all four exceptional orders a nonpolarity edge-extremal graph needs c=0 and missing-pair vertex cover number >=3, or c=1 and cover number >=4. No realizability assertion is made for those remaining profiles.
 
 ## 1. Partial-plane completion with s+2 missing lines
 
@@ -65,3 +65,14 @@ Now remove any vertex cover C of H_miss of size <=c+2 from the high set, making 
 ## Status
 
 Analytic companion; independent review and external priority pending. The unrestricted edge equality classification remains open, while the numerical edge-bound proof and full London corollary are already delivered and independent of these refinements. No new original-problem count.
+
+
+## 4. Minimum-cover argument removes the q=13 exception and extends completion
+
+Let C be a minimum vertex cover of the missing-high-pair graph, S'=S union C, T'=V minus S', and a_0=|S'|. Assume there is a missing high pair (otherwise the earlier reconstruction applies). The initial family consists of the neighborhoods of T', pairwise intersecting in exactly one point. Its initial deficiency at p is b^0_p=r_p+d_{S'}(p), where r_p=s-d(p)>=0. A point with b^0_p=0 is an original good high vertex: it has degree s and no neighbor in S. The missing-pair commutation identity in the accepted numerical proof implies that no bad high vertex can be adjacent to a good high vertex.
+
+Every original line has sum of initial deficiencies a_0. At an intermediate stage, suppose k forced lines have been added and a=a_0-k lines remain missing. If there is no point of current deficiency one, then a>=s+2: the ordinary completion procedure works for a<=s, and for a=s+1 odd-order completion follows from the odd line-deficiency sum and the forced {0,2} profile. On each original line there are at most k points with initial deficiency one, since each such point must have been covered by an added line, and each added line meets the original line in exactly one point.
+
+Suppose a_0<=3s/2. If an original line had no point of initial deficiency zero, its initial deficiency sum would be at least 2s-k >= 3s+2-a_0 > a_0, contradiction. Thus every original line contains a good high vertex, making every vertex of T' nonbad. All missing-high-pair edges would consequently lie entirely inside C. But C is nonempty and minimum: deleting any one vertex from C would still cover all those edges, an impossibility. Hence the forced-line procedure cannot stop early. It yields the unique full projective plane.
+
+This applies in particular to a_0<=s+2 for all s>=8, including q=13, so the incidence Gram reconstruction of Sections 2-3 gives the unconditional missing-cover bound above. This does not claim that completion alone suffices for polarity reconstruction when a_0>s+2; extending the incidence reconstruction is a separate open step.
