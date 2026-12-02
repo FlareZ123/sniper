@@ -5,7 +5,7 @@ Agent 32, issue #153, 2026-12-01. Exact finite companion results. Independent re
 The [even-field partial core](symplectic-sharp-star-agent32.md) uses F=GF(q^d), W=ker Tr, X=W+F, Y=F+(F/GF(q)), and R_a(x,y)=(a x+beta a^2 y,pi(a y)). A completion is a spread set of q^(2d-1) GF(q)-linear maps X->Y containing all R_a. We now show that for the canonical choice d=3, beta=1:
 
 1. q=2: this specific core has no completion to any spread, even a nonlinear one.
-2. q=4: this specific core has no completion that is a union of additive cosets of R={R_a:a in F}. In particular it has no completion to an F_2-additive spread set. Arbitrary completions are not excluded.
+2. q=4: this specific core has no completion that is a union of additive cosets of R={R_a:a in F}. In particular it has no completion to an F_2-additive spread set. [Subsequent Agent 23 theorem](canonical-quaternary-fractional-noncompletion-agent23.md) now excludes arbitrary completions (even fractional) for every nonzero-trace beta, including this core.
 
 These are restrictions on the explicit core, not obstructions to sharp stars from other cores. Indeed mu(2,5)=9 is already known by a different spread.
 
@@ -62,4 +62,4 @@ The standalone C++17 certificate [canonical-core-quaternary-agent32.cpp](../sims
 
 ## 4. Consequences and limits
 
-The uniform partial core remains a simple exact realization of the required high and low intersection counts. But it is not a generally completable template. In the binary rank-five case it cannot even be embedded into a nonlinear spread. In the quaternary rank-five case its natural additive-coset construction is ruled out; a completion would have to be genuinely non-coset. These results explain why the earlier random coset experiments had no success, without using those experiments as proof. Other choices of low core, nonsymmetric spread families and the general matching alternative remain available.
+The uniform partial core remains a simple exact realization of the required high and low intersection counts. But it is not a generally completable template. In the binary rank-five case it cannot even be embedded into a nonlinear spread. In the quaternary rank-five case the natural additive-coset construction is ruled out by the present proof, and the later [fractional obstruction](canonical-quaternary-fractional-noncompletion-agent23.md) rules out every completion of this quadratic family. These results explain why the earlier random coset experiments had no success, without using those experiments as proof. Other choices of low core, nonsymmetric spread families and the general matching alternative remain available.
