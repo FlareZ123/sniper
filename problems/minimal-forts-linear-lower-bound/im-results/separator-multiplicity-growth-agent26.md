@@ -12,7 +12,7 @@ In particular marked fort counts on retained vertices are nondecreasing. In any 
 
 **Theorem B (affine zero forcing).** For m>2k,
   Z(G_m)-Z(G_{m-1})=Z(H).
-Consequently Z(G_m)=Z(G_{2k})+(m-2k)Z(H) for m>=2k. This is a universal upper bound. [Subsequent exact witnesses](../../zero-forcing-irrelevant-star-centers/im-results/finite-signature-counting-agent26.md#4-sharpness-of-the-2k-affine-cutoff-at-k2) prove sharpness for k=1,2 and lower bound four for k=3.
+Consequently Z(G_m)=Z(G_{2k})+(m-2k)Z(H) for m>=2k. This is a universal upper bound, and [the all-k analytic sharpness theorem](../../zero-forcing-irrelevant-star-centers/im-results/sharp-affine-cutoff-all-k-agent26.md) proves it is optimal for every k>=1.
 
 **Theorem C (nonisomorphic components).** There is an explicit finite boundary-profile equivalence of components, independent of their orders, such that if H_1,...,H_m have the same profile then any H_j can be deleted under the following conclusions, writing G'=G-H_j:
 * m>L(k): f(G)-f(G') >= f(H_j)+(m-2)d(H_j), and every retained vertex has the same relevance in G and G'.

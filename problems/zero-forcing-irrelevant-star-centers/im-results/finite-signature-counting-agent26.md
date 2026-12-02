@@ -62,7 +62,7 @@ Keep their exact factors (a_i x)^n_i/n_i!, and for neutral signatures use the ca
 
 ## 4. Sharpness of the 2k affine cutoff at k=2
 
-The growth theorem's universal affine-Z cutoff 2k cannot be improved at k=2. Here is a concrete family of tree components, with all labels zero-based and edges undirected.
+The growth theorem's universal affine-Z cutoff 2k cannot be improved at k=2. [Subsequent analytic construction](sharp-affine-cutoff-all-k-agent26.md) proves sharpness for every k, superseding the bounded-k sharpness question; these exact finite witnesses remain useful diagnostics. Here is a concrete family of tree components, with all labels zero-based and edges undirected.
 
 Let H have six vertices 0,...,5, edges
   01, 02, 23, 24, 35.
@@ -71,7 +71,7 @@ Its zero forcing number is 2. Boundary B={b0,b1} induces one edge. In every copy
   Z(G_m):  3  4  5  6  8 10 12 14
 The first four values are directly enumerated using the previous orbit enumerator (at m=4, 3,065,920 representatives, all seed subsets accounted for up to identical-copy permutations). The following exact Q-record DP independently obtains all eight values. The previous all-order theorem establishes the affine formula Z(G_m)=2m-2 for every m>=4. Since Z(G_4)-Z(G_3)=1 rather than 2, no universal cutoff below 4 works at k=2. Together with the theorem this proves the sharp cutoff is 4 for k=2. At k=1 the star shows sharp cutoff 2.
 
-A second example at k=3 uses H edges 01,12,03,24,05, B edges b1b2 only, and the three port sets {1}, {0,1,3}, {1,3,5}. Local Z=2. Exact values m=1..8: 4,5,6,7,9,11,13,15. Thus the universal k=3 cutoff is at least 4 and at most 6; no claim to determine it exactly.
+A second example at k=3 uses H edges 01,12,03,24,05, B edges b1b2 only, and the three port sets {1}, {0,1,3}, {1,3,5}. Local Z=2. Exact values m=1..8: 4,5,6,7,9,11,13,15. Thus this witness alone gave the k=3 range 4..6; the subsequent analytic construction establishes the sharp cutoff 6.
 
 The DP is an exact finite verification, not heuristic search. For each local seed subset compute the Q record bitmask separately for every U subset B. For fixed U, records are (c,n). The product of signatures takes all pairs of records, adds c coordinatewise capped at two, ORs n, and takes the union; this is exactly all feasible choices of W in the disjoint components. Keep the minimum seed cost for each aggregate signature after m products, starting from the empty aggregate. For every boundary seed subset test whether any nonempty fort record with U disjoint from those seeds satisfies all outside-B conditions; the absence of one is equivalent to forcing. Minimize aggregate plus boundary seed costs. This gives exact Z including all local subsets, without any pruning assumptions. The k=2 computation uses a third isolated boundary vertex for a uniform implementation and subtracts its necessary single seed. For k=2 there are 25 realized local signatures and 25,116,151,159 aggregate signatures at m=1..4, remaining 159 through m=8. For k=3 there are 30 local and 30,296,966,1513,1684,1691,1691,1691 aggregate signatures. Thus the exhaustive finite certificate is small.
 
