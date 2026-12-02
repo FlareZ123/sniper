@@ -7,7 +7,7 @@ import argparse, collections, json, time
 import numpy as np
 
 
-def chart(r, kind):
+def chart(r, kind, verify_determinant=False):
     q = r*r
     delta = next(x for x in range(2,r) if pow(x,(r-1)//2,r) == r-1)
     nums = np.arange(q, dtype=np.int64)
@@ -49,6 +49,20 @@ def chart(r, kind):
     assert a0==q+1
     if kind=='baer': assert a1==r**3+1
     if kind=='homology': assert a1==q+1
+    if verify_determinant and kind=='baer':
+        normals=np.cross(pts[reps]%r,pts[reps]//r)%r
+        det=normals@normals.T%r
+        assert np.all(det[H]!=0)
+        ns=np.array([i!=0 and pow(i,(r-1)//2,r)==r-1 for i in range(r)])
+        flip=ns[det] ^ ((r%4==3)&~D)
+        switched=(D^flip)&H
+        S=2*switched.astype(np.int64)-H.astype(np.int64)
+        for i,row in enumerate(adj):
+            v=S[i,row]@S[row,:]
+            assert v[i]==q and np.count_nonzero(v)==1,(r,i)
+        a2=fixed_abs+2*int(np.trace(switched));a3=a0+a1-a2
+        assert sorted([a0,a1,a2,a3])==[q+1,(r**3+r+2)//2,(r**3+2*q-r+2)//2,r**3+1]
+        print(r, 'determinant-switch counts',sorted([a0,a1,a2,a3]),flush=True)
     return adj,colors,loops,signs,fixed_abs,a0,a1,len(fixed)
 
 
@@ -107,9 +121,9 @@ def loop_parity_nullity(adj, loops, component=None):
     return k-len(piv)
 
 
-def analyze(r,kind,skip_elimination=False):
+def analyze(r,kind,skip_elimination=False,verify_determinant=False):
     start=time.monotonic()
-    adj,colors,loops,signs,fixed_abs,a0,a1,nfixed=chart(r,kind)
+    adj,colors,loops,signs,fixed_abs,a0,a1,nfixed=chart(r,kind,verify_determinant)
     n=len(adj); loopset=set(loops)
     unseen=loopset.copy(); comps=[]
     while unseen:
@@ -197,8 +211,8 @@ def analyze(r,kind,skip_elimination=False):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('r',nargs='+',type=int);p.add_argument('--kind',choices=['baer','homology','both'],default='both');p.add_argument('--skip-elimination',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('r',nargs='+',type=int);p.add_argument('--kind',choices=['baer','homology','both'],default='both');p.add_argument('--skip-elimination',action='store_true');p.add_argument('--determinant',action='store_true');a=p.parse_args()
     for r in a.r:
         if r<3 or r%2==0 or any(r%d==0 for d in range(3,int(r**0.5)+1,2)):p.error('r must be an odd prime')
         for kind in (['baer','homology'] if a.kind=='both' else [a.kind]):
-            print(json.dumps(analyze(r,kind,a.skip_elimination)),flush=True)
+            print(json.dumps(analyze(r,kind,a.skip_elimination,a.determinant)),flush=True)
