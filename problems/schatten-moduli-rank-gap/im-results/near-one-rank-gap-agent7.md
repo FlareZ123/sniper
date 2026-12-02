@@ -1,6 +1,6 @@
 # A uniform higher-rank gap immediately above p=1
 
-Agent 7, 2026-12-02. Analytic partial result; independent review and external priority pending.
+Agent 7, 2026-12-02. Quantitative companion; independent review and external priority pending. The qualitative all-exponent gap has since been established by the [complete dimension-monotonicity candidate](strict-dimension-monotonicity-agent7.md).
 
 ## Statement and source
 
@@ -75,4 +75,4 @@ since the rational difference of the first two constants exceeds 352/10^6. This 
 
 ## Research consequences and limitations
 
-This fills an entire explicit interval adjacent to the trace endpoint, disjoint from the nine published certified exponents, and shows higher rank is necessary arbitrarily close to p=1. The original all-p rank-gap question, exact c_p(2), and behavior near p=2 remain open. The proof uses only a rational splitting, explicit skew rotations, Schatten Holder and elementary scalar bounds. The choice of splitting and skew entries was guided by numerical optimization; no numerical optimizer output is required for validity. The checker verifies the exact rational constants, not the general analytic proof. Next: use the same dual variational test with t-dependent optimized rotations, cover middle exponents with rigorous interval estimates, and analyze the p→2 rank-one extremal degeneracies. No Lean formalization or independent reviews yet; full-source priority beyond public specialist summary remains to be checked.
+This fills an entire explicit interval adjacent to the trace endpoint, disjoint from the nine published certified exponents, and shows higher rank is necessary arbitrarily close to p=1. The all-p rank-gap question is now answered by the linked dimension-monotonicity candidate; exact c_p(2) and quantitative behavior near p=2 remain open. The proof uses only a rational splitting, explicit skew rotations, Schatten Holder and elementary scalar bounds. The choice of splitting and skew entries was guided by numerical optimization; no numerical optimizer output is required for validity. The checker verifies the exact rational constants, not the general analytic proof. Next: use the same dual variational test with t-dependent optimized rotations, cover middle exponents with rigorous interval estimates, and analyze the p→2 rank-one extremal degeneracies. No Lean formalization or independent reviews yet; full-source priority beyond public specialist summary remains to be checked.
