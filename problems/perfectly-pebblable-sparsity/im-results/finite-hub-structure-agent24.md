@@ -90,3 +90,15 @@ For c<=3, the ratio is at most (8/7)/(432/1729)=1976/432<5, so |H*|<=4 for suffi
 ## Scope and next step
 
 The thresholds and counts are sufficient constraints, not claimed sharp. In particular the few-hub conclusion only covers the stated fraction of vertices, not all. It reduces near-optimal-edge candidate structures to a bounded number of principal hubs and relatively few multiple-hub low vertices. A further obstruction or a sharper F2 inequality is needed to settle c_pp=3.
+
+## 4. General finite-hub approximation corollary
+
+The same ball argument works for every r in L, not just single-hub vertices. Set U_r equal to the union of N(h) intersect L over h in N(r) intersect H. The set T=L intersect B_2(r) satisfies U_r subset T and |T minus U_r|=O(K^2) uniformly. The edge-removal bound and F4 calculation in section 3 did not use uniqueness of the high neighbour. Thus
+
+    |U_r| >= (lambda(c)-o(1))N    for every r in L.
+
+In particular, for each fixed positive integer k, every r in L with at most k high neighbours has a neighbour h in H with degree_L(h)>=(lambda(c)/k-o(1))N. The number of hubs meeting this degree threshold is at most (c-13/7+o(1))k/lambda(c), because their low degrees sum to at most e_HL. Low vertices with more than k high neighbours each consume at least k units of the cross excess q; there are at most q/k such vertices. Consequently a bounded set of high-degree hubs dominates at least
+
+    [1-(c-20/7)/k-o(1)]N
+
+vertices, with at most (c-13/7+o(1))k/lambda(c) hubs. At c=3 this yields at most nine hubs dominating >=13/14-o(1) of all vertices (k=2), or at most thirteen dominating >=20/21-o(1) (k=3). More generally, for every fixed eta>0 a set of O(1/eta) hubs dominates a 1-eta fraction for sufficiently large N. This is a finite approximation to the high-degree dominating set, not a proof of a bounded exact domination number.
