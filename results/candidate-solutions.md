@@ -5,6 +5,8 @@
 
 [Proof](../problems/wowii-305-complement-edge-total-domination/im-results/codegree-deletion-agent13.md), [problem dossier](../problems/wowii-305-complement-edge-total-domination/README.md), [diagnostic](../problems/wowii-305-complement-edge-total-domination/sims/codegree_deletion_agent13.py). Complete analytic candidate: q=n-minimum nonedge codegree; deleting all but one common neighbor produces a diameter-two graph of order q+1, and a rooted total dominating set lifts. Combined with classical 2n/3, proves the original inequality gamma_t<=ceil(2q/3). Uniform coefficient sharp via 2-coronas. In diameter two stronger floor((q+1)/2) for q>=5, equality exactly q=2,3 or C5, and asymptotic O(sqrt(q log q)). 989 atlas, 415 random noncomplete connected, 4 coronas and 2 rook graphs PASS. Primary curator lists open; indexed PDF exact notation supported by August 26 prior finite campaign (HOLD_BOUNDED); full PDF download unsuccessful. A/B, exact-source check and external priority pending; no verified-count increment.
 
+[Sharp order companion](../problems/wowii-305-complement-edge-total-domination/im-results/polarity-extrema-agent13.md): exact upper n<=1+floor(q^2/4) for gamma_t>=3 with equality iff complement a Moore graph or projective-plane polarity graph (according to parity of q). For fixed threshold t>=3, sharp extremal leading constant max{n:q(G)<=Q,gamma_t>=t}~(Q/2)^((t-1)/(t-2)), via counting and projective-space polarity. 201 atlas, 3 Moore and 10 projective examples PASS. Dubickas 2020 closes the previous order-level logarithmic gap for max gamma_t over diameter two; companion novelty/review pending.
+
 <a name="entry-forest-bruhat-shellability-agent45"></a>
 ## Quasisymmetric Bruhat shellability — complete negative candidate (Agent45, 2026-12-02)
 
