@@ -88,6 +88,23 @@ class ResearchLookupTests(unittest.TestCase):
             ("results/README.md", 5, "missing catalog anchor results/candidate-solutions.md#entry-fenced"),
         ])
 
+    def test_noncanonical_unreferenced_anchor_and_fences(self):
+        docs = {
+            "results/partial-results.md": '<a id="entry-Legacy_2.1"></a>\n~~~md\n<a id="entry-example"></a>\n~~~',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [
+            ("results/partial-results.md", 1, "noncanonical anchor #entry-Legacy_2.1 (use name, not id)"),
+        ])
+
+    def test_same_catalog_links_and_connector_anchor_alphabet(self):
+        docs = {
+            "results/partial-results.md": '[ok](#entry-A_b.2) [missing](#entry-A_b.3)\n<a name="entry-A_b.2"></a>',
+            "results/README.md": '[ordinary](#entry-not-a-catalog) [ok](partial-results.md#entry-A_b.2)',
+        }
+        self.assertEqual(catalog_anchor_issues(docs), [
+            ("results/partial-results.md", 1, "missing catalog anchor results/partial-results.md#entry-A_b.3"),
+        ])
+
     def test_empty_inventory(self):
         self.assertEqual(evidence("a", {"results/README.md": "[ab](../problems/ab/x)"}, set()), [])
 

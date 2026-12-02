@@ -96,8 +96,9 @@ def audit(documents: dict[str, str], paths: set[str]) -> list[tuple[str, int, st
             for n, target in local_targets(source, markdown) if target not in entries]
 
 
-CATALOG_ANCHOR = re.compile(r'<a name="(entry-[a-z0-9-]+)"></a>')
-CATALOG_FRAGMENT = re.compile(r"entry-[a-z0-9-]+\Z")
+CATALOG_ANCHOR = re.compile(r'<a name="(entry-[A-Za-z0-9._-]+)"></a>')
+NONCANONICAL_ANCHOR = re.compile(r'<a id="(entry-[A-Za-z0-9._-]+)"></a>')
+CATALOG_FRAGMENT = re.compile(r"entry-[A-Za-z0-9._-]+\Z")
 CATALOGS = frozenset(INDEXES[2:])
 
 
@@ -107,6 +108,8 @@ def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str
     issues: list[tuple[str, int, str]] = []
     for source in sorted(CATALOGS & documents.keys()):
         for number, line in unfenced_lines(documents[source]):
+            for match in NONCANONICAL_ANCHOR.finditer(line):
+                issues.append((source, number, f'noncanonical anchor #{match.group(1)} (use name, not id)'))
             for match in CATALOG_ANCHOR.finditer(line):
                 name = match.group(1)
                 key = source, name
@@ -118,12 +121,13 @@ def catalog_anchor_issues(documents: dict[str, str]) -> list[tuple[str, int, str
         for number, line in unfenced_lines(markdown):
             for match in INLINE_LINK.finditer(line):
                 target = match.group(1)
-                if target.startswith(("#", "/")) or SCHEME.match(target):
+                if target.startswith("/") or SCHEME.match(target):
                     continue
                 path, separator, fragment = target.partition("#")
                 if not separator or not CATALOG_FRAGMENT.fullmatch(fragment):
                     continue
-                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path.split("?", 1)[0])))
+                resolved = (posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(path.split("?", 1)[0])))
+                            if path else source)
                 if resolved in CATALOGS and (resolved, fragment) not in definitions:
                     issues.append((source, number, f"missing catalog anchor {resolved}#{fragment}"))
     return sorted(issues)
