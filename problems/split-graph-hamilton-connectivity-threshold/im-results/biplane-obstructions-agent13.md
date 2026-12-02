@@ -57,14 +57,61 @@ Its eigenvalues are \(r^2\) once and \(r-2\) with multiplicity \(m-1\), so
 \]
 Here \(m-1=r(r-1)/2\). If \(r\equiv2\) or \(3\pmod4\), then \(m-1\) is odd, so equality requires \(r-2\) to be a perfect square. For example, \(r=7\) cannot attain equality, since \(r-2=5\) is not a square. This is only a necessary condition, not a classification of biplane parameters.
 
-## 3. Biplane obstruction theorem
+
+## 3. Unequal-part expansion and an incidence 2-matching
+
+**Lemma 3.1 (strict Hall expansion).** If \(G\in\mathcal C_r\) has \(|W|>|J|\), then every nonempty \(S\subseteq J\) satisfies
+\[
+|N_W(S)|\geq |S|+1.
+\]
+
+**Proof.** If every \(w\in W\) has \(d_J(w)\leq r-1\), then
+\[
+r|S|\leq e(S,N_W(S))\leq(r-1)|N_W(S)|,
+\]
+which gives the claim. Otherwise choose \(w_0\in W\) with \(d_J(w_0)=r\). Suppose \(|N_W(S)|\leq|S|\). Since every \(j\in S\) has degree at least \(r\) and every \(w\in W\) has degree into \(J\) at most \(r\),
+\[
+r|S|\leq e(S,N_W(S))\leq r|N_W(S)|\leq r|S|.
+\]
+All inequalities are equalities. Thus \(|N_W(S)|=|S|\), and every \(w\in N_W(S)\) has all its \(r\) neighbours in \(S\). Since \(|W|>|J|\geq|S|\), choose \(w'\in W\setminus N_W(S)\). For any \(w\in N_W(S)\), the vertices of \(N_J(w)\) lie in \(S\), while \(w'\) has no neighbour in \(S\). Hence \(w,w'\) have no common neighbour in \(J\), and \(\{w,w'\}\cup N_J(w)\) induces \(K_{1,r+1}\), a contradiction. \(\square\)
+
+**Theorem 3.2 (incidence 2-matching).** For every \(G\in\mathcal C_r\), the bipartite incidence graph between \(J\) and \(W\) has a subgraph \(F\) such that
+\[
+d_F(j)=2\quad(j\in J),\qquad d_F(w)\leq2\quad(w\in W).
+\]
+Thus the selected incidence edges form a vertex-disjoint union of paths and cycles that covers every vertex of \(J\).
+
+**Proof.** The \(r\)-connectivity gives \(d_B(j)\geq r\) for every \(j\in J\). The forbidden induced \(K_{1,r+1}\), together with independence of \(J\), gives \(d_B(w)\leq r\) for every \(w\in W\).
+
+Build a flow network with an arc \(s\to j\) of capacity \(2\) for each \(j\in J\), an arc \(j\to w\) of capacity \(1\) for each incidence edge, and an arc \(w\to t\) of capacity \(2\) for each \(w\in W\). Consider a cut whose source side contains \(S\subseteq J\) and \(T\subseteq W\). Its capacity is
+\[
+2(|J|-|S|)+e_B(S,W\setminus T)+2|T|.
+\]
+It is enough to show \(e_B(S,W\setminus T)+2|T|\geq2|S|\). Put \(q=|T\cap N_W(S)|\). If \(q\geq|S|\), this follows from \(2|T|\geq2q\). If \(q<|S|\), then
+\[
+e_B(S,W\setminus T)
+=e_B(S,N_W(S))-e_B(S,T)
+\geq r|S|-rq,
+\]
+because each vertex of \(S\) has degree at least \(r\), while each vertex of \(T\cap N_W(S)\) has total degree at most \(r\). Therefore
+\[
+e_B(S,W\setminus T)+2|T|
+\geq r(|S|-q)+2q
+=2|S|+(r-2)(|S|-q)
+\geq2|S|.
+\]
+Every cut has capacity at least \(2|J|\). Max-flow/min-cut gives a flow of value \(2|J|\); integral capacities give an integral maximum flow. Its unit-flow incidence arcs form the required \(F\). Since every \(j\) has degree exactly two in \(F\) and every \(w\) has degree at most two, every component is a path or a cycle (with unused \(W\)-vertices isolated). \(\square\)
+
+**Interpretation.** This does not yet prove Hamilton-connectedness: cycles must still be broken, path components must be joined using clique edges, and the endpoints must be prescribed. It does reduce the general incidence problem to a path-cycle factor with no branching. The strict Hall lemma also gives an ordinary matching saturating \(J\) whenever \(|W|>|J|\).
+
+## 4. Biplane obstruction theorem
 
 A symmetric \(2-(v,r,2)\) design has \(v\) points and \(v\) blocks, each block has size \(r\), each point lies in \(r\) blocks, and every pair of points lies in exactly two blocks. Counting pairs of points other than a fixed point within the (r) blocks through it gives (r(r-1)=2(v-1)), hence
 \[
 v-1=\frac{r(r-1)}2,\qquad v=\frac{r(r-1)}2+1.
 \]
 
-**Theorem 3.1.** Every symmetric \(2-(v,r,2)\) design gives a graph \(G_D\in\mathcal C_r\) of order \(2v\) that is not Hamilton-connected. Consequently,
+**Theorem 4.1.** Every symmetric \(2-(v,r,2)\) design gives a graph \(G_D\in\mathcal C_r\) of order \(2v\) that is not Hamilton-connected. Consequently,
 \[
 n_{\rm HC}(r)\geq 2v+1=r(r-1)+3
 \]
@@ -84,7 +131,7 @@ Thus no set of \(r+1\) neighbours of \(w\) induces zero or exactly one edge. Nei
 
 **Failure of Hamilton-connectedness.** Choose any two vertices of \(W\) as proposed endpoints of a Hamilton path. Every vertex of \(J\) is internal, since \(J\) is independent, and hence contributes two path-edges to \(W\). The path would therefore have \(2v\) incidences at vertices of \(W\). But the sum of path-degrees over \(W\) is \(2v-2\), since the two endpoints lie in \(W\). This is impossible. Hence \(G_D\) is not Hamilton-connected. \(\square\)
 
-## 4. Explicit designs and lower bounds
+## 5. Explicit designs and lower bounds
 
 The executable verifier constructs and checks four examples.
 
@@ -114,7 +161,7 @@ These are the six other points in the same row or column of a \(4\times4\) array
 
 The script checks each design's parameters and exhaustively checks every candidate leaf set at every clique-centre for the two forbidden induced subgraphs.
 
-## 5. Refutation of the \(2r+7\) threshold conjecture
+## 6. Refutation of the \(2r+7\) threshold conjecture
 
 Zai, Lv, and Sabir, arXiv:2611.32794v1, Conjecture 1.14 (attributed there to Tian et al. [23]), proposed that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected. Their reference [23] is Tian–Dong, arXiv:2603.12770v1, whose §6 already supplies the 22-vertex \(r=5\) counterexample. The assertion is therefore false:
 - \(r=5\): Tian–Dong's 22-vertex graph is in \(\mathcal C_5\), and \(22\geq2\cdot5+7=17\).
@@ -122,6 +169,6 @@ Zai, Lv, and Sabir, arXiv:2611.32794v1, Conjecture 1.14 (attributed there to Tia
 
 The original threshold problem—whether some larger \(n_{\rm HC}(r)\) exists and what its value is—remains open.
 
-## 6. Next proof obligations
+## 7. Next proof obligations
 
 The equal-part case \(|W|=|J|\) is now bounded and its equality structure is completely identified. The central remaining task is to understand non-Hamilton-connected graphs with \(|W|>|J|\). A productive next route is to adapt the I-cover framework of Tian–Dong, replacing their \(r=3\) forbidden-subgraph lemmas by \(r\)-dependent incidence and path-cover constraints. The present result does not yet bound that unequal-part regime.

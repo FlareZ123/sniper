@@ -310,3 +310,5 @@ Fourth equality checkpoint: nonbad-private-complete-agent13.md excludes all nonb
 - Remaining main obstacle: non-Hamilton-connected graphs with \(|W|>|J|\); no proof of finiteness of \(n_{\rm HC}(r)\) for \(r\geq4\). No complete solution or verified-solution count increment.
 - Files: problems/split-graph-hamilton-connectivity-threshold/README.md, im-results/biplane-obstructions-agent13.md, sims/verify_biplane_obstructions_agent13.py; portfolio row and results/README.md/results/partial-results.md updated.
 - Next: independently review the biplane construction and investigate the unequal-part regime, preferably by generalizing the I-cover method in Tian–Dong §4–5.
+
+- Additional structural reduction: proved strict Hall expansion \(|N_W(S)|\geq|S|+1\) for every nonempty \(S\subseteq J\) whenever \(|W|>|J|\). Also proved by max-flow/min-cut that the incidence graph of every \(G\in\mathcal C_r\) has a 2-matching saturating \(J\) with \(W\)-degree at most two; its components are paths and cycles. This is not yet a Hamilton path: cycle elimination, component joining, and prescribed endpoints remain open.

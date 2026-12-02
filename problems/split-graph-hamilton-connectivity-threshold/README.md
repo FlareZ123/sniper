@@ -12,6 +12,11 @@ Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) 
 
 ## Strongest established findings
 
+### 2. Unequal-part expansion and an incidence 2-matching
+
+If \(|W|>|J|\), every nonempty \(S\subseteq J\) satisfies \(|N_W(S)|\geq|S|+1\). Also, for every \(G\in\mathcal C_r\), its bipartite incidence graph has a subgraph \(F\) with \(d_F(j)=2\) for every \(j\in J\) and \(d_F(w)\leq2\) for every \(w\in W\). The latter follows from a max-flow/min-cut argument using only \(\delta(J)\geq r\) and \(\Delta_W(J)\leq r\). Thus every independent-side vertex can be covered by a path-cycle factor with no branching. The remaining Hamilton-connectedness obstacle is to eliminate cycles, join the path components, and prescribe the endpoints. Full proofs are in the supporting manuscript.
+
+
 ### 1. Sharp bound for equal-sized parts
 
 If \(G\in\mathcal C_r\) and \(|W|=|J|=m\), then
