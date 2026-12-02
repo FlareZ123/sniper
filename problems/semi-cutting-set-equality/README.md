@@ -1,6 +1,6 @@
 # Semi-cutting sets: equality in the terminal bound
 
-**Status:** significant partial theorem; complete characterization when the marked graph is connected or terminals form a vertex cover, general disconnected case open; exact component decomposition and NP-completeness for the minimum problem. Independent review and scoped priority pending; no verified-count increment.
+**Status:** significant partial theorem; complete characterization when the marked graph is connected or terminals form a vertex cover or all terminal distances equal three, general disconnected case open; exact component decomposition and sharp NP/APX-completeness for the minimum problem. Independent review and scoped priority pending; no verified-count increment.
 
 ## Original question
 Bosek, Serra and Vena, *Structural properties of semi-cutting sets*, [arXiv:2611.20287v1](https://arxiv.org/abs/2611.20287v1), November 2026, Theorem 4.1 gives |F|>=|T|-1 and Section 5 asks to characterize equality. A semi-cutting set F meets every geodesic between distinct terminals in T. See [source record](resources/source.md).
@@ -21,6 +21,11 @@ Bosek, Serra and Vena, *Structural properties of semi-cutting sets*, [arXiv:2611
 - Every marked component at rank equality is strictly geodesically convex, including cyclic components: every geodesic between its ports uses only its marked edges, and terminal geodesics cannot exit/reenter a component. [Convexity replay](sims/semicut_convex_agent50.py): 34,939 positive cases PASS.
 - At cardinality equality there exists a **single physical separating witness tree** whose terminal adjacency path for each marked edge is itself an original geodesic. Consistent port-root assignment, vertex-disjoint rooted geodesic attachments and an incidence tree on terminals and marked components follow. [Realized-tree replay](sims/semicut_realized_tree_agent50.py): 22,360 cases PASS. This strengthens the earlier private-pair theorem, not the disproved simultaneous all-pair claim.
 - Explicit counterexamples exclude a prescribed-geodesic realized tree, a fixed labelled tree with all geodesic supports crossing its fundamental cuts, and the proposed connectivity closure for subsets of private mark supports.
+
+[Three-terminal complexity and exact distance-three equality](im-results/three-terminal-complexity-agent50.md):
+- If all terminal distances are three, disjoint terminal neighbor sets define a partite middle-edge graph J; minimum semi-cutting equals its vertex-cover number, and every tight set has at most one middle mark. All tight sets can be enumerated in polynomial time, at most k+binom(k,2) (sharp). [Replay](sims/semicut_three_agent50.py): 4,975 exact partite instances and 71 subdivision identities PASS.
+- NP/APX-complete already for exactly three terminals with mutual distance three, sharp because k=2 is DAG min-cut, and fixed k with distances at most two is polynomial. APX-hard even diameter<=5 and nonterminal degree<=4, 4/3 approximation for equidistant three terminals. Uniform subdivision preserves optimum for arbitrary fixed girth in bipartite graphs.
+- A [six-vertex weighted counterexample](workplace/hereditary-tree-counterexample-agent50.md) shows that even some strict distance improvement cannot always be realized using only the marks on the unique path of any private-labelled terminal tree.
 
 ## Next obligations
 Find an equally informative necessary-and-sufficient metric characterization for arbitrary disconnected marked forests, not merely a shortest-distance rephrasing. Obtain independent proof reviews and assess novelty against current literature. The source's broader minimum-transversal direction now has an NP-completeness result and exact decomposition; parameterized algorithms and further structural subclasses remain open.
