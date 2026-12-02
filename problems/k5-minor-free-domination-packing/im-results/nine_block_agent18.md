@@ -22,7 +22,7 @@ In particular, writing Gamma=sum over marked components C of ceil(|C|/3), we alw
 
 ## 2. Consequences
 
-**Full unbounded-rank divisible-three class with no marked P3 component.** If every marked path has order divisible by three and at least six, and every marked cycle has order divisible by three, then
+**Unbounded-rank divisible-three class (basic phase proof; see full mixture extension below).** If every marked path has order divisible by three and at least six, and every marked cycle has order divisible by three, then
 
     gamma_X <= 2rho_X-1.
 
@@ -30,7 +30,7 @@ In fact, writing m=n/3 and choosing any partition into six- and nine-blocks, let
 
     rho_X >= m/2 + b9/18 + 4c9/9 + 8/9.                  (3)
 
-Thus the restriction on the external rank (seven in the previous uniform-cap theorem) and the reduced-degree hypothesis D_3<=m from the earlier unbounded-rank theorem both disappear in this class. For example, arbitrarily many high-rank external centers are allowed, and marks may have no external port at all. The bound also allows s isolated marked P3 components: add one three-block per such component, use m=n/3 including them, and subtract s/6 from the right side of (3). Therefore mixtures satisfy the additive inequality whenever b9+8c9-3s+16>0. The previously established pure disjoint-P3 theorem is separate and is not superseded by this sufficient condition.
+Thus the restriction on the external rank (seven in the previous uniform-cap theorem) and the reduced-degree hypothesis D_3<=m from the earlier unbounded-rank theorem both disappear in this class. For example, arbitrarily many high-rank external centers are allowed, and marks may have no external port at all. The bound also allows s isolated marked P3 components: add one three-block per such component, use m=n/3 including them, and subtract s/6 from the right side of (3). Therefore mixtures satisfy the additive inequality whenever b9+8c9-3s+16>0. The previously established pure disjoint-P3 theorem is separate. The later [mixed adaptive matching proof](mixed_nine_phase_agent18.md) removes this mixture restriction entirely and allows arbitrary star components of order at least three.
 
 **Arbitrary large nondivisible marked components.** The same additive inequality holds with arbitrary external ranks when every marked component satisfies one of the following order conditions:
 
@@ -88,4 +88,4 @@ Insert (4)-(5) to obtain (2). Every ordinary block with one local bad center has
 
 The companion exact finite diagnostic is [nine_block_agent18.py](../sims/nine_block_agent18.py). It independently evaluates the phase choices and deletion budgets on small plane girth-eight models, including the double-bad nine-path, external centers meeting several blocks or twice within one block, and cyclic closure. Its finite results are not premises of the theorem.
 
-Remaining frontier: the block inequality does not by itself absorb arbitrarily many marked P3 paths, singleton/edge paths, or all short nondivisible components mixed with long ones. The pure star and short-forest proofs address different subclasses. General arbitrary marked trees and the original unrestricted problem remain open. No external-priority assertion or independent review is claimed for this new result.
+Remaining frontier: the block inequality alone does not absorb arbitrarily many marked P3 paths, but [mixed adaptive matching](mixed_nine_phase_agent18.md) now resolves all divisible-three path/cycle mixtures with arbitrary stars of order at least three. Singleton/edge paths and general short nondivisible components mixed with long ones remain open. The short-forest proof addresses a different subclass. General arbitrary marked trees and the original unrestricted problem remain open. No external-priority assertion or independent review is claimed for this new result.
