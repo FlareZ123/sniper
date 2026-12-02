@@ -1,6 +1,6 @@
 # Seven-fraction frontier: collision-flat reduction and rich-collision exclusion
 
-Agent 7, 2 December 2026. **Exact computational partial theorem at arbitrary degrees; independent review and external priority pending.** In an ordinary unfair binary-polynomial factorization with fractional counts (2,5), at most one pair-product collision can occur. In particular 31 of the 42 possible ordered collision patterns are impossible. The other eleven patterns and the (3,4) case are not resolved here. The prior universal lower bound of seven fractional coefficients is unchanged.
+Agent 7, 2 December 2026. **Exact computational partial theorem at arbitrary degrees; independent review and external priority pending.** In an ordinary unfair binary-polynomial factorization with fractional counts (2,5), either all pair-product exponents are distinct or the sole collision is between the cross endpoint products (the two fractional spans coincide). In particular 40 of the 42 possible ordered collision patterns are impossible. These two patterns and the (3,4) case are not resolved here. The prior universal lower bound of seven fractional coefficients is unchanged.
 
 ## 1. Normalization and equations
 
@@ -44,4 +44,15 @@ Replay using Python 3 and SymPy 1.14.0:
 
     python seven_fraction_frontier_agent7.py
 
-from the sims directory. The [algebra engine](../sims/seven_fraction_algebra_agent7.py), [support checker](../sims/seven_fraction_support_agent7.py) and [driver](../sims/seven_fraction_frontier_agent7.py) are self-contained and use no SMT solver. This is a partial theorem, not a resolution of the original unfair-polynomial conjecture and not an independent review or novelty determination. The immediate remaining obligation is to exclude the eleven (2,5) masks with zero or one collision and the (3,4) patterns.
+from the sims directory. The [algebra engine](../sims/seven_fraction_algebra_agent7.py), [support checker](../sims/seven_fraction_support_agent7.py) and [driver](../sims/seven_fraction_frontier_agent7.py) are self-contained and use no SMT solver. This is a partial theorem, not a resolution of the original unfair-polynomial conjecture and not an independent review or novelty determination. The initial rich-collision result is strengthened below.
+
+
+## 6. Nine additional low-collision masks excluded
+
+The five additional reciprocal representatives 1,2,3,14,7 cover exactly the nine masks having a single pair equality other than index 4 (the cross endpoint products). Their first-pass exact search totaled 23,534 branch nodes, 349 distinct terminal bases, 84 isolated algebraic tuples, and three unresolved nonshape ideals (all at index 7). The support checker excludes all 84 tuples. For each of the three unresolved ideals, restart the exact polynomial search from that ideal and impose every pair-group disjunction, including the ones omitted in the first-pass relaxation. There are 23 additional branch nodes, with zero terminal bases. This closes all three ideals, without assuming the last variable generates the full coefficient field.
+
+Replay the additional representatives from the sims directory using
+
+    python seven_fraction_low_agent7.py
+
+The [low-collision driver](../sims/seven_fraction_low_agent7.py) regenerates the first-pass search, exact support contradictions, and all missing group equations on the three terminal ideals. Hence the rich and low certificates jointly exclude 40 of 42 possible ordered masks. The two unresolved masks are index 0 (no collisions) and index 4 (only cross endpoint collision, i.e. equal fractional spans). The [finite alphabet and ring-span theorem](fractional-coefficient-alphabet-agent7.md) gives a new degree-six finite multiplication-matrix reduction for both, and a general arbitrary-count theorem independent of this enumeration. The unrestricted conjecture and total-seven exclusion remain open.
