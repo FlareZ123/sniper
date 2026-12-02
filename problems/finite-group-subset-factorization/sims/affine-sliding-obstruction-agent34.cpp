@@ -79,8 +79,11 @@ bool search(int h,int id,int x,int b){
 int main(int argc,char**argv){
  if(argc!=2)return 2;init();ifstream in(argv[1]);
  int rows[3],ci=0,maxext=0,allmaxdur=0;long long alle=0,allnodes=0;
- while(in>>rows[0]>>rows[1]>>rows[2]){
-  for(int j=0;j<Q;j++){if(!(in>>L[j]))return 2;assert(0<=L[j]&&L[j]<8);}
+ vector<array<int,Q>> cases;
+ while(in>>rows[0]>>rows[1]>>rows[2]){array<int,Q> a;for(int j=0;j<Q;j++){if(!(in>>a[j]))return 2;assert(0<=a[j]&&a[j]<8);}cases.push_back(a);}
+ assert(cases.size()==93);
+ for(int stride:{1,3,5,7,9,11,13,15,19,21,23,27,29,31,43,47,55,63})for(auto&a:cases){
+  for(int j=0;j<Q;j++)L[j]=a[(j*stride)%Q];
   int ext=mixed();if(ext<0){cout<<"mixed survivor case "<<ci<<"\n";return 1;}maxext=max(maxext,ext);
   for(auto&v:edges)v.clear();enodes=ecount=0;maxdur=0;too_long=false;
   for(int h=0;h<Q;h++)for(int i=0;i<5040;i++)gen(h,i,0,P[i]);
@@ -92,7 +95,7 @@ int main(int argc,char**argv){
   }
   alle+=ecount;allnodes+=enodes;allmaxdur=max(allmaxdur,maxdur);ci++;
  }
- assert(ci==93);
- cout<<"NO CYCLE in "<<ci<<" row-space orbits; mixed extinction <= "<<maxext
+ assert(ci==1674);
+ cout<<"NO CYCLE in "<<ci<<" projection/generator pairs; mixed extinction <= "<<maxext
      <<"; excursion max duration "<<allmaxdur<<"; "<<alle<<" excursion edges, "<<allnodes<<" generator nodes\n";
 }
