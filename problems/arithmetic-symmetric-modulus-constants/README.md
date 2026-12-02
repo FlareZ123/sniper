@@ -19,4 +19,6 @@ The exact universal upper reduction uses the positive block weighted nuclear nor
 
 [Sharp endpoint laws in n=2](im-results/endpoint-laws-agent33.md): log a_(1+delta)~W(e^-1)^2 delta²/2 (coefficient .03877125078757..., all maximizing y->.56437658856...), and log a_p=log(sqrt(6sqrt3-9))-H(1/sqrt3)/p+o(1/p) (binary entropy .51570673646...), with exact optimizer shift limits. Uniform trial-dual localization at p=1, analytic expansions. 
 
-Next: prove outer parameter uniqueness, and sharp finite-p higher-dimensional constants. The original all-parameter problem remains open.
+[Unique scalar root and extremizer rigidity](im-results/unique-root-rigidity-agent33.md): for all finite p>1 the outer maximum is unique, a strictly increasing scalar equation F_s(q)=1 gives the exact constant, q_p is analytic and strictly increasing in p, and every nonzero summand in any extremizing family has rank one; complete isotropic-frame classification.
+
+Next: determine sharp finite-p higher-dimensional constants. The original all-parameter problem remains open.
