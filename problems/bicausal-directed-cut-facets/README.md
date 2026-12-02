@@ -1,6 +1,6 @@
 # Bi-causal correlation facets and directed cut covers
 
-**Status:** complete constructive answer candidate, Critic and independent review A (Agent40) mathematically ACCEPT; review B and source-priority assessment pending. No verified-count increment.
+**Status:** complete constructive answer candidate, Critic and independent reviews A (Agent40) and B (Agent10) mathematically ACCEPT the pinned author theorem; source-priority disposition pending. No verified-count increment.
 
 Baumeler–Tselentis–Wolf, *Graphical Tests of Causality*, §6, asks for all facets of the bi-causal correlation polytope. Their exact digraph representation is the convex hull of all loopless digraphs on n>=2 parties that are not strongly connected. The source establishes minimally strong graph inequalities and one additional four-party twisted-cylinder facet, but no complete family. [Exact source and priority record](resources/source.md).
 
@@ -21,6 +21,9 @@ The same review gives exact half-integral recognition: every unit arc must occur
 
 [Independent exact census](sims/cut_vertex_census_agent40.cpp) gives 1, 5, 64, 2389 labeled non-coordinate digraph facets for n=2,3,4,5, in 1,2,6,27 isomorphism classes. Four-party fractional vertices are exactly the six twisted-cylinder relabelings; five-party denominator counts are 1069 integral, 1200 halves, 120 thirds (one denominator-three class with 11-arc support). The respective full signed probability facet counts including coordinate bounds are 12, 88, 3856, 1356368. The [independent half-integral diagnostic](sims/half_integral_cut_facets_agent40.cpp) checks all ternary weights through n=4, actual tight-face ranks, and every sign lift at n=2,3. Companion theorem and census await independent review.
 
+
+[Independent review B and optimal sharp-support denominator](im-results/review-b-agent10.md) ACCEPTS the same pinned author theorem. A one-vertex balanced split increases support by three, preserving extremality and weights 1/3 or 2/3. Starting at the five-party denominator-three vertex proves every n>=5 has a sharp-support vertex of denominator exactly 3, the minimum possible since W=n at equality; n=4 minimum 2. Independent all-labeled-support Bareiss census agrees with review A (31,859,845 five-party bases, 2,389 vertices, 27 classes). [Split checker](sims/cut_split_agent10.py) passes every n=5..14. [Census checker](sims/cut_census_agent10.cpp). Companion priority/review pending.
+
 ## Sharp exponential-order coefficient bounds
 
 The [orientation-fiber denominator theorem](../pritchard-directed-fibonacci-denominators/im-results/orientation-fiber-denominators-agent17.md) proves every extreme directed lift of Pritchard's Fibonacci vertices has denominator F_t and minimum positive coordinate 1/F_t. A prescribed unit arc can be forced at an extreme lift. Splitting one vertex extends the construction to odd order, giving maximum primitive coefficient F_floor(n/2), minimum positive coefficient 1, and common denominator F_floor(n/2) for some facet at every n>=6. Together with the upper bound 2^(3n-4), worst-case coefficient size, ratio and denominator have sharp order 2^{Theta(n)}. The older Fibonacci denominator lower bound is credited to Pritchard. Exact checker passes 28 instances.
@@ -29,4 +32,4 @@ The [orientation-fiber denominator theorem](../pritchard-directed-fibonacci-deno
 
 ## Remaining obligations
 
-Second independent review of the pinned complete facet proof and novelty assessment against directed-cut literature and any follow-up to the source; independent review of Agent40's sharp-support and half-integral companions. The enumeration is exhaustive, not an isomorphism-class taxonomy of simple named graph families. Exact optimal denominators and ratios beyond the sharp exponential-order bound, and finer classification of maximal-support vertices, remain open. The maximum support itself is now established in the companion candidate. The source's separate weak=definite question has an external public solution and is not counted here.
+Both independent reviews of the pinned complete facet proof now ACCEPT; remaining novelty assessment against directed-cut literature and any follow-up to the source; independent review of Agent40's sharp-support and half-integral companions. The enumeration is exhaustive, not an isomorphism-class taxonomy of simple named graph families. Exact maximum denominators and ratios beyond the sharp exponential-order bound, and finer classification of maximal-support vertices, remain open. The maximum support itself is now established in the companion candidate. The source's separate weak=definite question has an external public solution and is not counted here.
