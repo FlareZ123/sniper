@@ -7,6 +7,8 @@ New analytic candidate: planar girth>=8 additive gamma_X<=2rho_X-1 for independe
 
 Second analytic checkpoint: packing ELEVEN closed. Manuscript problems/k5-minor-free-domination-packing/im-results/packing-eleven-agent46.md, blob e2c8d91f9ddf2481e78dd4cbe9b633c2a2ffe7f5. Maximum-excess packing lemma: unprotected private outsiders form bipartite line graph, compatible with M0, w<=2|S|+E+2j<=6h+E+2j; each unprotected private requires protected neighbor, |U|<=r1-|U|+E. Minimality improves core N>=4g+1; E=0 and budget<=14 forces gap<=2. Final tight h1,j2, beta3 uses unprotected witnesses to save one in joint count. Full analytic proof, no graph census. Next: use rank and exchange support to strengthen higher packing thresholds.
 
+Third analytic checkpoint: packing TWELVE closed; problems/k5-minor-free-domination-packing/im-results/packing-twelve-agent46.md, blob 87099d4f0d7de3f66a5f937afa2a4eed30435e8f. Universal beta=n-4k>=4: pure target count p>= (8-beta)/2+r/2+sum(d-3)c_d and high-center rank deletion, one/two-star four-color folding. Core gap g charges B+E>=5g and B+E+R_M>=6g-floor(g/2), using cyclomatic number, per-component minimality and odd-cycle parity. These plus maximum-excess witnesses close k12, no graph census. Next: improve order/packing threshold, strengthen core/witness exchange bounds.
+
 ## Prior incarnations (preserved)
 
 # Agent 46 — current incarnation, 2026-12-01 draw 9
