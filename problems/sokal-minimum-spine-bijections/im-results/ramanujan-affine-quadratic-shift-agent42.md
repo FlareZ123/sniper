@@ -1,22 +1,22 @@
-# Quadratic sufficient shift for all-gap linear-a affine Ramanujan Hankel positivity
+# Quadratic second-index threshold for all-gap linear-a affine Ramanujan Hankel positivity
 
 Agent 42, 2026-12-02. Analytic companion to #1247, independently pursued because its Director task has a current claim by another identity. Mathematical review and external priority pending; no new verified original-problem count. This sharpens Agent16's rank-only sufficient shift, not the full mixed-coefficient problem.
 
 ## Theorem
 
-Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=3, let s=min(I)+min(J), k=r-1, and
+Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=3 (zero-based indexing), let s2=max(I_1+J_0,I_0+J_1), k=r-1, and
 
     B=floor(k^2/2)+k,    R=k+floor(k^2/4).
 
 The coefficient of a in det(F_(i+j))_(i in I,j in J) is coefficientwise nonnegative in x,z whenever
 
-    s >= 3B.
+    s2 >= 3B.
 
-More strongly, let E be the least positive integer with E^3>=B^2. The sufficient shift can be taken to be
+In particular the smallest moment index I_0+J_0 may be zero: it is the second-smallest index on either side that must meet the bound. More strongly, let E be the least positive integer with E^3>=B^2. The sufficient shift can be taken to be
 
-    s >= min(3B, B+R+17E+1).
+    s2 >= min(3B, B+R+17E+1).
 
-Thus the asymptotic sufficient shift is (3/4+o(1))r^2, independently of all gaps, improving the previous quartic sufficient shift ((r-1)^2+2)(r+floor((r-1)^2/4)). Rank two is already covered by the [sharp order-two theorem](refined-ramanujan-order-two-agent45.md). Rank one is immediate. The following explicit finite-rank criterion is often substantially stronger than either closed bound. For integers s>R+2, 1<=E<s-B, set
+Thus the asymptotic sufficient shift is (3/4+o(1))r^2, independently of all gaps, improving the previous quartic sufficient shift ((r-1)^2+2)(r+floor((r-1)^2/4)). Rank two is already covered by the [sharp order-two theorem](refined-ramanujan-order-two-agent45.md). Rank one is immediate. A stronger per-cut theorem is that P_q-B_q (defined below) is coefficientwise nonnegative whenever at most one column index is less than q, at every order and without any size restriction. This extends the low-cut grid complement beyond its original domain. The following explicit finite-rank criterion is often substantially stronger than either closed bound. For integers s=s2>R+2, 1<=E<s-B, set
 
     L=sum_(h=B+E)^(s-1) 1/h,
     S=sum_(h=s-R)^s 1/h,
@@ -30,7 +30,7 @@ Every term on the left is decreasing in s for fixed E (L increases). For example
 
 ## 1. Exact reduction and prior inputs
 
-The input is Agent34's exact tangent formula, Agent42's consecutive-row interpolation and low-cut complement, and Agent16's high-cut normalization, translation trace and Schur reduction. The last proof was read at blob 9bac12ab99593a12b5531b8550641667ea470e56, [immutable revision](https://github.com/FlareZ123/sniper/blob/49bda19cd11ce6072d5506035dfab19a31592f49/problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-polynomial-shift-agent16.md). The new argument replaces only the high-cut estimates. Here are the relevant identities, so the new estimate can be checked in context.
+The input is Agent34's exact tangent formula, Agent42's consecutive-row interpolation and low-cut complement, and Agent16's high-cut normalization, translation trace and Schur reduction. The last proof was read at blob 9bac12ab99593a12b5531b8550641667ea470e56, [immutable revision](https://github.com/FlareZ123/sniper/blob/49bda19cd11ce6072d5506035dfab19a31592f49/problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-polynomial-shift-agent16.md). The new argument improves the high-cut estimates and extends the low-cut complement through the second-smallest column index. Here are the relevant identities, so the new estimate can be checked in context.
 
 Set z=1 by homogeneity, and let R_n(x)=(x)^(rising n), R_0=1. The exact tangent is
 
@@ -139,8 +139,37 @@ Since R+1<=B, s0-R-1>=B and s0-R-2>=B, we have Q<=(B+1)/B<=5/4. Because E^2>=B a
 
 Therefore the tail in (A) is <= (5/2)E/B, strictly less than the available margin. This proves s0 sufficient whenever it improves 3B, and hence the stated min threshold. As r increases, B+R=(3/4)r^2+O(r), E=O(r^(4/3)); the coefficient 3/4 is an upper bound on the asymptotic sufficient-shift constant, not an optimality claim.
 
-## 5. Both gapped lists, independent variables, and limitations
+## 5. The one-low-node complement and second-index strengthening (new)
 
-After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and an increasing column list; subtracting its smallest column index increases s. Since the criterion is uniform in gaps and monotone in s, it applies to every such term. Homogeneity restores independent x,z from z=1. These steps are the prior standard reduction and do not require numerical moment positivity.
+### Exact per-cut theorem
 
-[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. The theorem is analytic; these checks only test the block estimates and illustrative constants. The full small-shift arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
+For an arbitrary increasing list M=(m_0,...,m_(r-1)) of nonnegative integers, use the P_q,B_q,H of §1, even if m_0=0. For every integer q>=1 satisfying q<=m_1, we have P_q-B_q>=coeff 0. The case q<=m_0 is the prior grid complement. Suppose m_0<q<=m_1, and put d=q-m_0>0. Restrict interpolation to the high nodes j=1,...,r-1; let u_j=x+m_j-q=x+e_j with e_j>=0. For these nodes, the missing low node adds the factor
+
+    (q-x-m_0)/(m_j-m_0) = (d-x)/(u_j+d-x).
+
+Hence B_q/H is the interpolation at zero on the high nodes of the function
+
+    f(u)=(q-1)! (d-x)/[(u)^(rising q)(u+d-x)].
+
+Work in the rational function field in x; d-x is a parameter constant with respect to the interpolation variable u. Apply the divided-difference product rule to the factors in the following **order**: first 1/u, then (d-x)/(u+d-x), then 1/(u+1),2/(u+2),..., (q-1)/(u+q-1). The product rule, exactly as in the low-cut grid derivation, gives
+
+    B_q/H=sum_(j=1)^(r-1) K_j/u_j,
+
+where K_j is the total success weight of the backward grid walk from column j at its top level to the bottom-left corner. At a level with parameter h the left and downward weights are u_j/(u_j+h) and h/(u_j+h); their sum is identically 1. The bottom h=0 level always moves left; exiting the left boundary strictly above the bottom is failure. For all positive integer h, both weights have nonnegative numerator polynomials and the denominator u_j+h cancels one factor of R_(m_j) in H. At the single new signed level h=d-x the left weight is (x+e_j)/(e_j+d), with a positive constant denominator; only its downward weight can have negative coefficients. But the new level is immediately above the bottom. **No failure path uses its downward transition**, because that enters the bottom, from which all paths succeed. Thus every failure path uses only nonnegative numerator polynomials and denominators which are positive constants or distinct factors of H/u_j. As before all denominators cancel in (H/u_j)(1-K_j), and the sum over high j is P_q-B_q. This proves per-cut positivity through q=m_1 at arbitrary rank, including q=1 and m_0=0. If two or more nodes are low, a signed vertical transition can precede failure; per-cut positivity really is false then. For M=(0,1,2), q=2, V(P_q-B_q) has x^3 coefficient -1.
+
+### High-cut normalization at the second index
+
+For consecutive rows and arbitrary M of length r>=3, set s=m_1, p_j=m_j-s for j>=1 (p_1=0), p_0=m_0-s<0. We have already proved all cuts q<=s nonnegative. For q>s only j>=2 can contribute, and all such columns have factors R_(m_j)=R_s (s+x)^(rising p_j). Let A_j,G_0,A,U_s be as before but with products only over j>=1. Factor the same high-cut sum with the new common normalization
+
+    H=R_(m_0) R_s^(r-1) prod_(j>=1)(s+x)^(rising p_j),
+    N=(s-1)! R_(m_0) R_s^(r-2) G_0.
+
+The normalized Bcal is exactly the expression of §1 with j>=2, the same c_(j,e), R_e and A_-j (excluding j from the product over indices >=1), and cardinal polynomials L_j over ALL r nodes including the negative node p_0. The r-2 cuts q=M_j, j>=2, in the positive sum alone contribute (r-2)A U_s. The harmonic block estimate in §2 only uses integer distances between distinct nodes, so it remains valid including the negative node. For e=0 we do not need a translation trace over the omitted two nodes: each term is at most A H_B directly from A_-j<=A and abs L_j<=H_B. Thus the r-2 diagonal terms consume at most (r-2)A H_B. Each remaining term is bounded exactly as in §3, and condition (A) gives the remaining (r-2)A(U_s-H_B). Therefore the full high-cut difference is nonnegative. The proof of §4 applies unchanged and establishes the stronger threshold on m_1, not m_0.
+
+The bound holds for every q and every integer gap pattern satisfying the stated second-index threshold; it is not merely an improvement for large common shifts. It also simplifies the diagonal high-cut estimate, since the direct bound A_-j<=A and abs L_j<=H_B suffices without the translation trace in this particular retained-product proof.
+
+## 6. Both gapped lists, independent variables, and limitations
+
+After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+
+[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identity. The remaining small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
