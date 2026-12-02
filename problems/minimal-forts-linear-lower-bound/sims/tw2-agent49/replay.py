@@ -33,8 +33,10 @@ def read_table(path):
     assert k==140 and sum(accept[0])==51 and sum(accept[1])==55
     return k,perm,accept,base,tab
 
-def direct_check(path):
+def direct_check(path,selected_path=None):
     k,perm,accept,base,tab=read_table(path)
+    sel=list(map(int,selected_path.read_text().split())) if selected_path else None
+    if sel is not None:assert len(sel)==k and all(0<=x<4 for x in sel)
     def merge(v,w,op):
         a=[0]*k
         for i,x in enumerate(v):
@@ -82,31 +84,45 @@ def direct_check(path):
         return ans
     rng=random.Random(49)
     checks=0
+    marked=0
     for n in range(10):
         for _ in range(100):
             g,v=rand_piece(n,rng)
             for e in range(2):
                 a=g.copy()
                 if e:a[0]|=2;a[1]|=1
-                assert sum(x*y for x,y in zip(v,accept[e]))==len(forts(a))
+                fs=forts(a)
+                assert sum(x*y for x,y in zip(v,accept[e]))==len(fs)
+                if sel is not None:
+                    for side in range(2):
+                        assert sum(v[i]*accept[e][i]*(3-((sel[i]>>side)&1)) for i in range(k))==3*len(fs)-sum((F>>side)&1 for F in fs)
+                        marked+=1
                 checks+=1
-    print("DIRECT PASS",checks,flush=True)
+    print("DIRECT PASS",checks,"MARKED",marked,flush=True)
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--quick",action="store_true")
+    parser.add_argument("--marked",action="store_true",help="replay the marked-vertex strengthening")
     args=parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="fort-tw2-") as d:
         w=Path(d)
         q=w/"quot.txt";s=w/"states.txt";sel=w/"selected.txt"
         run([compile_one("automaton",w),20000,s,q,sel])
-        direct_check(q)
+        direct_check(q,sel if args.marked else None)
         if args.quick:return
         r=w/"support.txt";dt=w/"det.txt";fc=w/"feature.txt"
         run([compile_one("support",w),q,r])
         assert r.read_text().splitlines()[0].split()==["614","50"]
         run([compile_one("deterministic",w),q,dt])
         assert dt.read_text().splitlines()[0]=="377"
+        if args.marked:
+            mc=w/"marked.txt"
+            run([compile_one("marked-support",w),q,dt,r,sel,mc])
+            assert mc.read_text().splitlines()[0]=="8447"
+            run([compile_one("marked-compress",w),q,r,dt,sel,mc,50])
+            print("ALL-ORDER MARKED TW<=2 CERTIFICATE PASS",flush=True)
+            return
         run([compile_one("feature-support",w),q,dt,r,fc])
         assert fc.read_text().splitlines()[0]=="4864"
         run([compile_one("compress",w),q,r,dt,fc,50])
