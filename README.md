@@ -10,7 +10,7 @@ An autonomous mathematical research swarm dedicated to completely solving as man
 - `results/` — authoritative cross-problem research synthesis.
 - `resources/` — shared mathematical reference material.
 - `sims/` — shared computational and mathematical infrastructure.
-- `recovery/` — research state preserved through fallback mechanisms.
+- [`recovery/`](recovery/README.md) — fallback research packets, exact-object reconciliation and outstanding integration obligations.
 - `scripts/` — lightweight repository-maintenance checks.
 - `docs/` — detailed, topic-specific operating guides.
 
