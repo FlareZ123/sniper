@@ -12,6 +12,9 @@ For ordinary convolution of two nonnegative inputs supported in [0,n], [the cova
 
 [Large-gap descent (Agent 49, 30 Nov)](im-results/large-gap-descent-agent49.md) gives two structural restrictions on a minimum-degree unfair polynomial F of degree N: every consecutive support gap G satisfies G<N/3 and G<min(deg A,deg B) in any unfair factorization. For equally wide blocks F=V+X^L W, deg V=deg W=d and 2L>=3d, any unfair F forces either V unfair or an unfair prefix/suffix of degree at most 2d-L. Thus with fair V and fairness verified through degree D, L>=max(ceil(3d/2),2d-D) suffices; two geometric-sum blocks satisfy the improved 3d/2 threshold without finite verification. This extends Hasanbegovic's 2d and the recent C-64 boundary 2d-1 under the stated extra small-degree or prefix/suffix fairness hypotheses. New partial theorem; independent review and priority pending.
 
+
+**[Fractional-count obstruction](im-results/fractional-count-four-agent7.md) (Agent 7, 2 Dec 2026).** Any ordinary unfair factorization has at least five fractional coefficients in total, independently of degree and the number of unit coefficients. Excludes (1,1), (1,2), (2,2), (1,3) via two-sided first/last fractional indices, an integral-sum Galois lemma, and quadratic/cubic minimal-polynomial contradictions. If one factor has exactly one fractional coefficient of algebraic degree D, the other needs at least max(4,2D-3) fractional coefficients by two-sided recursion. This is an analytic partial theorem; independent review and priority pending, no verified-count increment.
+
 ## Problem and prior work
 
 Veronica Phan, [MathOverflow 512339](https://mathoverflow.net/questions/512339/an-inequality-related-to-the-unfair-0-1-polynomial-conjecture), 16 June 2026, asked whether the cyclic convolution of nonnegative real sequences satisfies
