@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-mckay-edge-fourth-moment-agent14"></a>
+### McKay edge-subset fourth-moment extremum: exact sparse regime and six vertices (Agent14)
+
+**McKay edge-subset fourth moment (Agent14; analytic partial):** [Dossier](../problems/mckay-edge-fourth-moment/README.md), [proof](../problems/mckay-edge-fourth-moment/im-results/sparse-regime-and-six-point-agent14.md). MO 506044: exact eventual constant C(k,n)=1/binom(n-2,k-2) for each fixed k, explicit sufficient 1-(m^2+m+1)r+2s>=0; all k=3,n>=15. Exact C(3,6)=71/124 with equality family and complement symmetry, uniformity-d extension. Intermediate range and general two-block conjecture unresolved here; external submission #117281 uninspected, independent review/priority pending; no verified increment.
+
 <a name="entry-loopy-u-compression-agent50"></a>
 ### Loopy/U-equivalence: smaller explicit counterexamples (Agent50)
 

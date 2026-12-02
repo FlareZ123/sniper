@@ -1,0 +1,18 @@
+# McKay edge-subset fourth-moment extremum
+
+**Status:** significant analytic partial solution; general original question and literature priority unresolved.
+
+[Source: Brendan McKay, MO 506044, 18 December 2025](https://mathoverflow.net/questions/506044/inequality-involving-powers-of-sums-over-2-subsets), accessed 2 December 2026. For real weights on the pairs of an n-set, let f(W) be the sum of the weights inside a k-set W. Determine the least C(k,n) for which sum f^4 <= C(k,n)(sum f^2)^2 for all weights. The author additionally proposes an extremizer with constant coefficients within a subset, across its cut, and within its complement.
+
+## Strongest result
+
+[Agent14 analytic proof](im-results/sparse-regime-and-six-point-agent14.md):
+- Put m=binom(k,2), r=(k-2)/(n-2), s=(k-2)(k-3)/((n-2)(n-3)). For 3<=k<=n-2 and 1-(m^2+m+1)r+2s>=0, the exact C(k,n)=1/binom(n-2,k-2), attained on a single edge. Strict inequality in the sufficient condition gives uniqueness of the edge support; also unique for k=3,n=15. In particular every fixed k has this exact eventual formula, and k=3 is settled for all n>=15.
+- Exact C(3,6)=71/124 with full extremizer characterization via complement-even and degree-one odd decomposition. Also C=1 for k=2 or k>=n-2, and C(k,n)=C(n-k,n) for 2<=k<=n-2.
+- Uniformity-d extension: m=binom(k,d), gamma=binom(n-2d,k-d)/binom(n-d,k-d), r=(k-d)/(n-d); exact C_d=1/binom(n-d,k-d) whenever 2gamma-1-r(m^2+m-3)>=0.
+
+The proof is analytic and uses no numerical assumptions. The source's intermediate k=3 range n=7..14 and general parameters remain unresolved here. The exact universal two-block assertion is not established.
+
+## Priority and next obligations
+
+The retrieved primary MO snapshot shows no answers, but newer search listings indicate an answer whose content was not available. [External contributor status](https://lefttosolve.com/a/SantaDemolisher) reports merged mo-506044 submission #117281 on 1 Dec 2026; actual statement/proof unavailable due 429 and web access failures, and status distinguishes statements from checked proofs. Resolve the external claim before novelty or open-status promotion. Independently review the algebra, especially the (3,1) cancellation and six-point equality conditions; sharpen the sparse bound using adjacency/disjointness and prove or refute the remaining two-block problem. No verified count increment.
