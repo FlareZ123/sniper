@@ -167,4 +167,4 @@ A new cap-four order-35 complement uses K13, seven anchors with cm=[2192,1152,30
 
 ## Current cap-four status
 
-Agent24's [degree-threshold theorem](golden-cap-degree-agent24.md) closes cap four through order 30 in all 30 clique sizes with 270 nodes and 150 checked integer Farkas leaves. The current cap-four interval is 31--35. The [order-29 positional implication theorem](golden-cap-positional-agent24.md) and earlier cap-four certificates above retain their historical scope; the new bound supersedes them. Unrestricted interval 22--27 unchanged.
+Agent24's [joint-profile and lattice theorem](golden-cap-joint-agent24.md) closes cap four through order 31 in all 31 clique sizes with 1,114 nodes and 556 checked exact Farkas leaves. The current cap-four interval is 32--35. The [order-30 degree-threshold theorem](golden-cap-degree-agent24.md), [order-29 positional implication theorem](golden-cap-positional-agent24.md), and earlier cap-four certificates retain their historical scope; the new bound supersedes them. Unrestricted interval 22--27 unchanged.
