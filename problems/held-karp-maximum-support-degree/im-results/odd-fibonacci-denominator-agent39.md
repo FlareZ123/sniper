@@ -70,3 +70,7 @@ Therefore D<=8 and the odd Fibonacci vertex attains 8. This gives D_odd(t)=F_t f
 - Earlier finite denominator data: Pritchard, Remark 8.6; modern data caveat: Cook–Hougardy–Petrich (2026), [arXiv:2603.12995](https://arxiv.org/abs/2603.12995). No claim that small-order maxima are unprecedented.
 
 The degree-specific reduction and improved general odd lower bound follow from known machinery and the newly proved degree/matching theorem. Exact finite proof for n=11,13 uses the independent sharper denominator bound and matching-first rank normal form. Independent review and scoped priority assessment pending. [Subsequent path-count theorem and general exact relaxation](fibonacci-path-bound-agent39.md) extend D_odd(t)=F_t through t=8 and prove the all-order Fibonacci bound under the stated binary unique-parent hypotheses. The unrestricted Fibonacci-frontier question remains open here.
+
+## Subsequent all-order resolution
+
+The [all-order Fibonacci theorem](odd-fibonacci-all-order-agent39.md) supersedes the finite cutoff and the binary unique-parent restriction: D_odd(t)=F_t for every t>=3. Its acyclic two-port matching argument handles repeated parents, half-weight ties and all cycle arities. The present arguments remain independent diagnostics and the source of the sharp split witnesses.

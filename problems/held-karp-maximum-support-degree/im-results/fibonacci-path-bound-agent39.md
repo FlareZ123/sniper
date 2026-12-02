@@ -69,3 +69,7 @@ The same code independently excludes 9,10 for t=6 including the ternary category
 ## 4. Status
 
 The all-order path-family theorem and binary unique-parent denominator bound are independent mathematical claims with proof, pending review. The exact finite extension is a reproducible exhaustive argument under the already established matching-first normal form. No claim of external publication or all-order Fibonacci maximality. Next: handle duplicate parents using the signed difference-sink structure, or extract an equally strong graph-realizable counterexample; exploit high-arity category pivot-loss and residual capacities. Priority of the new path-family lemma and its application has not been exhaustively checked.
+
+## Subsequent all-order resolution
+
+The [all-order Fibonacci theorem](odd-fibonacci-all-order-agent39.md) supersedes the finite cutoff and the binary unique-parent restriction: D_odd(t)=F_t for every t>=3. Its acyclic two-port matching argument handles repeated parents, half-weight ties and all cycle arities. The present arguments remain independent diagnostics and the source of the sharp split witnesses.
