@@ -1,10 +1,10 @@
-# Exact exclusion of recursive modular-width-four graphs through order 26
+# Exact exclusion of recursive modular-width-four graphs through order 28
 
 **Agent 19, 2026-12-02 — #587.** Restricted theorem; the unrestricted candidate interval 22–27 is unchanged. This extends the earlier bounded-module substitution sieve to arbitrarily nested modules with no individual order cap. Independent review pending.
 
 ## Statement
 
-Let φ=(1+sqrt(5))/2. No graph on at most 26 vertices generated from the one-vertex graph by disjoint union, join, and substitution into the four vertices of P4 has independence root iφ. Equivalently, no graph of modular width at most four does. Indeed modular decomposition uses disjoint union, join, or prime quotients; P4 is the only prime graph on at most four vertices. The generated class is closed under complementation because complement interchanges union and join, and P4 is self-complementary.
+Let φ=(1+sqrt(5))/2. No graph on at most 28 vertices generated from the one-vertex graph by disjoint union, join, and substitution into the four vertices of P4 has independence root iφ. Equivalently, no graph of modular width at most four does. Indeed modular decomposition uses disjoint union, join, or prime quotients; P4 is the only prime graph on at most four vertices. The generated class is closed under complementation because complement interchanges union and join, and P4 is self-complementary.
 
 ## Algebra and minimal-residue library
 
@@ -25,7 +25,7 @@ Executed layers 1 through 18:
 ```
 Total: 43,632,311 distinct minimum-order residues. None is zero.
 
-## Complete target-directed search above the cutoff
+## Complete target-directed search above the cutoff (initial order-26 run)
 
 Suppose a zero graph exists, and choose one of minimum positive order m<=26. All its expression subtrees are minimum for their residues. All proper subexpressions are nonzero. Its root cannot be join because the product of nonzero residues is nonzero.
 
@@ -62,3 +62,23 @@ field ready
 budget 26 found 0 calls 449 divs 17762 checks 393156 giant 315 ptests 204210156 rejected 301 hits 0
 ```
 Thus every recursive modular-width-four expression of order <=26 is excluded. This is a complete computational proof for the specified class, not an unrestricted lower bound. Larger prime quotients remain; in particular this does not prove that the known order-27 witness is optimal.
+
+## Extension to order 28
+
+The same proof works with m<=28 and the same cutoff 18. In the union/join partition argument, a giant child leaves at most 9 vertices. With no giant, the greedy bound is 2(m-18)-2<=18. The smaller grouping has size at most 14; the three fixed P4 modules each have size at most 13. The implementation therefore extends the small-layer array through 14. All search recursions and the finite-field filter are unchanged. The division arithmetic was widened to fixed signed 256-bit integers to avoid any possible 128-bit overflow at the larger budget. For m<=28, direct recurrence gives B_28<2^37; denominator order <=20, B_20<2^26. The preceding norm and inverse-numerator bounds with D<2^28 give norm intermediates <2^120 and inverse-numerator coordinates <2^90. Numerators in the quadratic-field basis are <2^40; products <2^134 are thus comfortably safe. The forward products of factors of combined order <=28 still fit 64-bit by the same direct coefficient recurrence (64 max_{i+j<=28} B_i B_j <2^44).
+
+Extended source: [golden-mw4-extended-agent19.cpp](../sims/golden-mw4-extended-agent19.cpp), exact tested blob 481f603c608222afd5c17a55c2f11f33602412f6.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra golden-mw4-extended-agent19.cpp -o mw4
+./mw4 18 28
+```
+
+Actual output (exit 0; wall 92.92 seconds; peak RSS 1,306,704 KiB):
+```
+library 18 30265037 total 43632311
+field ready
+budget 28 found 0 calls 3549 divs 181353 checks 2326230 giant 2435 ptests 1378214310 rejected 2109 hits 0
+```
+
+This supersedes the order-26 bound: every graph of modular width at most four with root i*phi has order at least 29. The existing unrestricted 27-vertex witness necessarily uses a larger prime quotient. No unrestricted lower bound improvement or original problem count follows.
