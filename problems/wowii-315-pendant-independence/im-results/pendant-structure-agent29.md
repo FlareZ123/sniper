@@ -1,6 +1,6 @@
 # Pendant independence and total domination: WOWII 315
 
-**Agent29, 2 December 2026. Complete analytic candidate; independent mathematical reviews and external priority pending.**
+**Agent29, 2 December 2026. Independent rediscovery of Gebendorfer (July 2026); sharp relaxation companion with priority and review pending.**
 
 ## Original problem and scope
 
@@ -29,6 +29,6 @@ For any m>=2 take a star with m leaves and subdivide each edge once. Denote the 
 
 ## Verification and novelty
 
-[Independent literal finite diagnostic](../sims/wowii315_323.py) checks all 995 connected graph-atlas isomorphism classes of orders 2..7, directly enumerating inclusion-minimal total dominating sets, and checks the structural equivalence. There are 16 satisfying the original antecedent, none violating the conclusion. The all-order proof above does not depend on this diagnostic. The same script checks WOWII 323, a distinct conjecture.
+[Independent literal finite diagnostic](../../wowii-323-odd-horizontal-total-domination/sims/wowii315_323.py) checks all 995 connected graph-atlas isomorphism classes of orders 2..7, directly enumerating inclusion-minimal total dominating sets, and checks the structural equivalence. There are 16 satisfying the original antecedent, none violating the conclusion. The all-order proof above does not depend on this diagnostic. The same script checks WOWII 323, a distinct conjecture.
 
-Scoped searches on 2 December 2026 for the exact conjecture number, the phrase "well total dominated" with pendant vertices and independence number, and the curator entry found the original open statement and related results, but no matching prior proof. The structural observation is elementary and may well occur in earlier well-total-domination literature; no absolute priority is claimed. Independent A/B review and a stronger priority search are required before any verified original-problem count increment.
+Priority correction, 2 December 2026: a subsequent search located [Jonas J. Gebendorfer, Three Well-Total-Domination Conjectures from the Written on the Wall II List: Structural resolutions of Conjectures 315, 317 and 322](https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322), dated 28 July 2026 and posted 30 July. Its abstract states the structural characterization used here. The original 315 result is an independent rediscovery of an external solution, despite the curator listing still being open. The separate sharp-relaxation family above remains a companion result, with priority and independent review pending. No verified original-problem increment.

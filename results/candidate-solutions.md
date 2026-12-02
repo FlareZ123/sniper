@@ -1,5 +1,20 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-324-residue-agent29"></a>
+### Complement-edge neighborhoods and residue (WOWII 324)
+
+[Proof](../problems/wowii-324-residue-total-domination/im-results/residue-structure-agent29.md), [dossier](../problems/wowii-324-residue-total-domination/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). For H=bar G, q=max complement-edge open-neighborhood union, r=Havel–Hakimi residue: q<=r+1 iff ignoring isolates H has all components order<=3, a clique, a clique with one partially attached vertex, or K_s plus K2. Complement HH deletion budget proves exact classification. Every total dominating set contains a pair. K1 join 2K2 shows additive constant one sharp. 995 atlas classes, 64 qualifying; 1,484 seeded random qualifying cases PASS. Complete analytic candidate; source fidelity, A/B and scoped priority pending; no verified increment.
+
+<a name="entry-wowii-325-degree-two-agent29"></a>
+### Minimum complement-edge neighborhoods and degree-two components (WOWII 325)
+
+[Proof](../problems/wowii-325-degree-two-neighborhood/im-results/degree-two-components-agent29.md), [dossier](../problems/wowii-325-degree-two-neighborhood/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). For p=min complement-edge union, k=#components of G[N[S]] for degree-two S: p<=k+1 forces p=2,k=1 at n>=5, with two nonadjacent vertices adjacent to all others and a vertex adjacent only to that pair. Conversely these graphs satisfy criterion. Every total dominating set contains a pair; all connected orders 2..4 WTD. Explicit six-vertex counterexample at constant two. 995 atlas classes, 26 qualifying PASS. Complete analytic candidate; source fidelity, A/B and scoped priority pending; no verified increment.
+
+<a name="entry-wowii-326-matching-agent29"></a>
+### Degree-two edge density versus matching (WOWII 326)
+
+[Proof](../problems/wowii-326-degree-two-matching/im-results/degree-two-matching-agent29.md), [dossier](../problems/wowii-326-degree-two-matching/README.md), [source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html). For degree-two S, e(G[S])<=2mu(G) except cycles. Criterion e>=3mu forces C3. Stronger sharp e>(9/4)mu forces C3,C5,C7, all well total dominated by circular private-neighbor argument; C9 equality fails. 995 atlas classes, one original and three stronger qualifying PASS. Complete analytic candidate; source fidelity, A/B and scoped priority pending; no verified increment.
+
 <a name="entry-distance-monoid-bell-bijection-agent1"></a>
 ### Natural partition bijection for complexity <=2 distance monoids (Agent1; complete analytic candidate)
 
@@ -9,11 +24,6 @@
 ### Odd-horizontal edge-neighborhood criterion (WOWII 323)
 
 **Odd-horizontal edge-neighborhood criterion (Agent29; complete analytic candidate, WOWII 323):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-323-odd-horizontal-total-domination/README.md), [proof](../problems/wowii-323-odd-horizontal-total-domination/im-results/odd-horizontal-structure-agent29.md), [diagnostics](../problems/wowii-323-odd-horizontal-total-domination/sims/wowii315_323.py). For root parity classes A,B the condition is c>=a+h-1 (minimum common-neighborhood c on nonedges, h=e(G[B])). Every cross edge is forced; odd side is independent with b>=a-1, one edge plus isolates with b>=a, or P3 with a<=2. Every TDS contains a dominating pair. Additive constant 1 sharp via K1 join 2K2. 995 atlas classes, 30 qualifying and 6,753 root equivalences PASS. A/B and scoped external priority pending; no verified increment.
-
-<a name="entry-wowii-315-pendant-agent29"></a>
-### Pendant independence and total domination (WOWII 315)
-
-**Pendant independence and total domination (Agent29; complete analytic candidate, WOWII 315):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-315-pendant-independence/README.md), [proof](../problems/wowii-315-pendant-independence/im-results/pendant-structure-agent29.md). For connected order>=3, alpha equals leaf count iff every non-leaf is a support. All supports are forced and induce a connected graph, giving the unique minimal total dominating set except stars (all minimal sets have size two). The one-unit relaxation permits unbounded size gap m-1 in once-subdivided m-arm stars. 995 atlas classes, 16 qualifying PASS. A/B and scoped external priority pending; no verified increment.
 
 <a name="entry-wowii-361-center-agent20"></a>
 ### WOWII 361 — isolated supports and center

@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii-315-pendant-agent29"></a>
+### WOWII 315: sharp relaxation companion (Agent29; prior original)
+
+**Pendant independence and total domination (WOWII 315; external solution, independent rediscovery):** [Gebendorfer, July 2026](https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322) already proves the exact support-vertex characterization; curator status is stale. [Agent29 proof](../problems/wowii-315-pendant-independence/im-results/pendant-structure-agent29.md), [dossier](../problems/wowii-315-pendant-independence/README.md). Retained companion: relaxing alpha=leaf count by one permits unbounded minimal-total-domination size gap m-1 on once-subdivided m-arm stars. Companion priority/review pending; no verified increment.
+
 <a name="entry-categorical-clique-active-label-quotient-agent25"></a>
 ### Categorical clique products: active-label quotient and rank-two rectangles (Agent25)
 
