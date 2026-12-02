@@ -9,4 +9,6 @@
 - At d=5 unrestricted coefficients fail: an explicit cyclic difference family on 49 roots and 196 children gives an intersection-closed family of 2158 sets, with root deficits -14 and child deficits -1 for the chosen 245 residual domains. A small strictly positive perturbation preserves failure. **These coefficients are not shown to factor, so this does not refute the original conjecture.** This is a sharp limit on coefficient-independent arguments.
 - [Exact replay](sims/frankl_residual_check.py): all pair intersections and 245 section profiles, 2067 small-family checks PASS.
 
-Direct current source answers unavailable; novelty and independent review pending. Next attack the multiplicative weights at d=5. No complete-original count increment.
+- [Factorized size-five theorem](im-results/factorized-five-core-reduction-agent32.md): Factorized d=5 holds except possibly 4–6 strict children of one parent, every other core singleton. Analytic normalized-trace bounds plus 22 exact integer certificates (49,208,914 inequalities). [Standalone exact certificates](sims/residual5_certificates.cpp). The 245-element example cannot be a counterexample to the original for any factorized weights.
+
+Direct current source answers unavailable; novelty and independent review pending. Next attack the three common-parent structures at d=5. No complete-original count increment.
