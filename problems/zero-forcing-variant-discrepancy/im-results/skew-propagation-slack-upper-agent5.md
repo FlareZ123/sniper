@@ -8,7 +8,7 @@ Consequently the maximum skew propagation discrepancy D_skew(n) over all n-verte
 D_skew(n) <= n-ceil((sqrt(4n-3)-1)/2)  (n>=1).
 Together with the independent connected serial clique-module construction giving D_skew(n)>=n-sqrt(2n)-O(1) at every n>=50, this proves the asymptotically correct order of the deficit:
 n-D_skew(n)=Theta(sqrt(n)).
-The leading constant is not settled: current asymptotic bounds are between 1 and sqrt(2). The same square-root order holds when restricted to connected graphs.
+The later [nested four-front construction](skew-nested-fourfront-agent5.md) closes the leading constant at 1 for both connected and unrestricted graphs, proving deficits sqrt(n)+O(1), and shows the factor 4 in this theorem is optimal.
 
 ## General row-peeling lemma
 
@@ -43,7 +43,7 @@ For skew forcing m=n, choose fastest and slowest minimum sets. Besides the new b
 n-d=Delta<=4kt+1<=(k+t)^2+1<=d^2+1.
 Therefore d>=ceil((sqrt(4n-3)-1)/2). If t=0 then all vertices must be seeds and Delta=0; the same inequality holds directly. Empty seed sets likewise have zero discrepancy.
 
-[Serial clique-module family](skew-serial-clique-modules-agent5.md) yields connected examples for every n>=50 with deficit at most sqrt(2n)+O(1), so the lower and upper deficit bounds have the same order. No claim that either leading constant is optimal. The lower proof is distinct from this upper-bound argument.
+[Serial clique-module family](skew-serial-clique-modules-agent5.md) yields connected examples for every n>=50 with deficit at most sqrt(2n)+O(1), so the lower and upper deficit bounds have the same order. That earlier lower family is superseded asymptotically by the [nested four-front theorem](skew-nested-fourfront-agent5.md), which gives the sharp coefficient 1. Both lower proofs are distinct from this upper-bound argument.
 
 ## Diagnostic evidence and novelty scope
 
