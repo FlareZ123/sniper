@@ -1,6 +1,6 @@
-# Maximum-packing contraction, triple-blocker exchanges and the planar packing-six theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-seven theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–8 prove a complete additive bound for packing number at most six in the planar independent/matching-induced case.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–9 prove a complete additive bound for packing number at most seven in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -10,7 +10,7 @@ If G is planar, for **every** maximum packing P, a triple blocker (a target outs
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
 
-**Packing-six theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=6, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least seven. The proofs in sections 6–8 are analytic, with no finite graph search or degree bound.
+**Packing-seven theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=7, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least eight. The proofs in sections 6–9 are analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -319,6 +319,92 @@ If h=2, (18) gives mu_A=R=0. The high ranks are either one rank-four or two trip
 
 All cases at k=6 are excluded. Along with sections 6–7, this proves the planar additive bound for independent or matching-induced targets and packing number at most SIX, without degree assumptions or finite graph search. The new general constraints (11)–(16) are potentially useful beyond this threshold.
 
-## 9. Scope and future use
+## 9. Joint private/core witness bound and complete planar packing-seven theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-six theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+We give a joint witness inequality, stronger than (17), and an odd-hole budget that turns the remaining low-k analysis into a short calculation.
+
+### Joint witnesses for an arbitrary unmarked packing
+
+Fix the chosen ports and capped outside private witness set W of section 7, and let Q be ANY independent subset of M0. Write q=|Q|, j=k-q, h_Q=sum_{t in Q}(b(t)-2), and R_Q=sum_{t in Q}(deg(t)-3). Set Y=W union (M0 minus Q), a disjoint union. The number of Y members conflicted with Q at external centers is at most e_Q+E_Q: each such center meets at most one Q member and has at most deg(c)-1 other targets. The number conflicted through nonchosen ports is at most T_{P,Q}, the excess of those nonchosen ports touching Q, since each includes its packing vertex and a Q member and hence has at most deg(c)-2 other targets. No chosen port touches Q, and W has no port other than its chosen private port. Here E_Q and T_{P,Q} sum excess only over centers touching Q.
+
+Let Y0 be the Y members compatible with Q. Its packing number is at most j. If j=0 it is empty. For j>=1, delete at most E-E_Q+T_P-T_{P,Q} members of Y0 to ensure that every center has at most two neighbors in what remains: for any center with more than two remaining neighbors delete the surplus, charging to that center's excess, and iterate. No chosen port needs deletion (at most two W witnesses, no M0); a nonchosen port meets no W, and the number of excess neighbors is at most its original degree minus two; external centers are equally bounded. Centers touching Q have no Y0 neighbors and cost nothing. The remaining conflict graph is a planar triangle-free minor of G, obtained by suppressing the degree-two centers and discarding the other irrelevant vertices and edges. A triangle would lift to a 6-cycle, as each center meets at most two targets. Use the classical Steinberg–Tovey strict independence bound for nonempty triangle-free planar graphs (alpha>= (n+1)/3; see also [Agent41's strict-coloring note](strict-coloring-mixed-subdivision-agent41.md), section 1). The retained set therefore has size <=3j-1; the same bound holds for an empty retained set when j>=1.
+
+It follows that
+
+    w+|M0|-q <= e_Q+E+T_P + C(j),
+    C(0)=0, C(j)=3j-1 for j>=1.
+
+Since e_Q=q+R_Q-h_Q, |M0|>=m-mu, and R_Q<=R_M,
+
+    m+w <= 2q+mu+R_M-h_Q+E+T_P+C(j).                (21)
+
+Substitute the exact original budget (12) to obtain the especially useful form
+
+    2m+w+r1+h+h_Q+R_1+E+L/2 <= 5k-8+2q+C(j).       (22)
+
+If l>0, m+w>=3k and r1>=w, so (22) implies
+
+    h+h_Q+R_1+E+L/2 <= k-8                  (j=0),
+    h+h_Q+R_1+E+L/2 <= k+j-9                (j>=1).   (23)
+
+If l=0, w=r1 and m+w>=3k-1, and the two right sides increase by two. This is a joint cover/packing obstruction for arbitrary k. In particular with l>0 and h>=1, a k<=8 residual cannot have an unmarked independent set of k-1 or more; at k=7 it cannot have one of size five or more.
+
+For use when q=k, there is a stronger version of (15). Every one of the s single-private outsiders is conflicted with Q externally, so at least s of their 2s+R_S external incidences are at centers touching Q. For a center c touching Q, d_S(c)=u<=1+E and u-1<=deg(c)-2, giving binom(u,2)<= (1+E)(deg(c)-2)/2. At centers not touching Q, use the earlier estimate (15) on the at most s+R_S remaining incidences. Summing yields
+
+    N_S <= (s+R_S)/2+(2+E)E/2                         (24)
+
+when an unmarked maximum packing Q exists.
+
+### Odd-hole budget
+
+The conflict graph on M0 is diamond-free: two triangles sharing an edge must share its unique common covering center by girth eight, so their other vertices also conflict. Every induced cycle of length d>=4 in that graph lifts to a simple incidence cycle of length 2d with distinct centers, since a center used twice would create a chord. Such a cycle uses no chosen port. If it uses u nonchosen ports, each of these has at least two M0 neighbors in addition to its packing vertex, hence u<=T_P. At each cycle target t the two cycle incidences consist of port and external incidences, and its total number of external neighbors is 1+R_t-(b(t)-2), where R_t=deg(t)-3. Summing around the cycle gives
+
+    d+sum_{cycle t}(b(t)-2) <= R_M+2u <= R_M+2T_P.     (25)
+
+In particular if R_M+2T_P<=4, there is no odd hole (induced odd cycle of length at least five). There is also no odd antihole of length at least seven: the complement of any such cycle contains a diamond (take two consecutive cycle vertices and two nonconsecutive common neighbors in the complement). An antihole of length five is a hole. By the Strong Perfect Graph Theorem (Chudnovsky–Robertson–Seymour–Thomas, Annals of Mathematics 164 (2006), 51–229), the complement of J[M0] is perfect. Therefore its chromatic number equals its clique number, i.e.
+
+    R_M+2T_P<=4  implies  alpha(M0)=theta(M0)>=k.      (26)
+
+Only this small-budget consequence is needed; no claim that the full conflict graph is perfect is made.
+
+### Packing seven: large private cluster
+
+Suppose a minimum planar independent-target additive counterexample has k<=7; by section 8, k=7. Choose a maximum packing with a triple blocker, so h>=1. Equation (2) gives 7<=m<=14. First let l>0. Equations (12)–(13) give
+
+    h+mu_A+z+R+2E+T_P <=6,   s+2z<=m-7.
+
+Combine with (14)–(15) and r2>=m-h, retaining T_P, to get
+
+    1-3z+T_P+R_M+R_1/2+E(2-E)/2<=0.                 (27)
+
+When z=0, the budget gives E<=2, so (27) is impossible. When z=1, also E<=2; then T_P+R_M<=2 by (27), so (26) provides an unmarked maximum packing, impossible by (23). If z>=3, the original budget gives T_P+R<=2 because h>=1, again implying (26) and contradiction.
+
+Only z=2 remains. To avoid (26) we require R_M+2T_P>=5, while h+mu_A+2+R+2E+T_P<=6. These force h=1, mu_A=E=0, and either T_P=2,R=R_M=1 or T_P=3,R=0. In particular the high-rank corner count is three (one triple). Now (16) gives f4<=0+1+3=4, whereas
+
+    2f4=3(m+1)+R+D-30.
+
+As m>=7+2z=11, this forces m=11 (m>=12 would give 2f4>=9). Then s+4<=m-7=4 gives s=0,l=5,w=10. Since D is even, the displayed identity also forces R even; thus T_P=3,R=0.
+
+Choose the two empty-group ports to mark two DISTINCT M targets; this is possible because each empty packing vertex has at least three incident ports of degree >=2, and different ports at a packing vertex have disjoint outside-target sets. The active marks are unchanged. Consequently |M0|<=9, theta(M0)>=7. Such a graph has an independent set of at least six. Indeed order <=8 and theta>=7 allow at most one saving over singletons, giving an edgeless or star graph and alpha>=7. At order nine a triangle leaves six mutually nonconflicting vertices (any outside edge would give three savings). If triangle-free, a maximum matching has at most two edges, and its unmatched vertices are independent. If the matching has two edges, at least one endpoint of a matched edge has no neighbor among the unmatched vertices: otherwise that edge either has distinct unmatched neighbors at its endpoints, giving an augmenting path, or a common unmatched neighbor, giving a triangle. Add such an endpoint to the five unmatched vertices. Matching size <=1 is even easier. This proves alpha>=6. But (23) is impossible for j<=1 with h>=1 and k=7. (The stronger j<=2 exclusion also holds.) Thus the l>0 case is fully excluded.
+
+### Packing seven: no large private cluster
+
+If l=0, then r1=w=s<=7 and m+s>=20 by (3). Since m<=14, the only possibilities (m,s,z) are (13,7,0), (14,7,0), (14,6,1). Put B=27-m-s, so the exact original budget gives h+mu_A+z+R+2E+T_P<=B.
+
+For z=0 combine (14)–(15) with r2>=m-h as before:
+
+    T_P+R_M+R_1/2+E(2-E)/2 <= s-m+B.                (28)
+
+If m=14,s=7, B=6 and the right side is -1. Here E=0 from the contracted charge (2), which has only one unit of slack or less because of the triple. Contradiction. If m=13,s=7, B=7 and the right side is 1. Equation (2) gives E<=1. Thus T_P+R_M<=1, and (26) gives an unmarked maximum packing Q. Now replace (15) by (24) in the derivation of (28); the new right side is s/2-m+B=3.5-13+7=-2.5. Contradiction since E<=1.
+
+Finally m=14,s=6,z=1,B=7. The charge (2) allows only doubles and triples, with h=r3=1 or 2 and E=0. The exact corner identity is
+
+    R+D+(m+2h-2f4)=30-2m-h=2-h.
+
+The parenthesis is nonnegative and even, and D even. If h=1, it follows that R=1, D=0 and f4=8. Then (16) forces mu_A>=5, but h+mu_A+z+R<=7 would force mu_A<=4. If h=2, all three nonnegative terms on the left vanish and f4=9. Equation (16) gives mu_A>=3, so the original budget forces T_P<=1; R=0. Again (26) gives an unmarked maximum packing Q. With l=0, j=0, the adjusted bound (23) says h<=k-6=1, contradicting h=2.
+
+All k=7 cases are excluded. This proves the additive planar independent/matching-induced target theorem up to packing number SEVEN, by analytic arguments (using strict planar triangle-free independence and the Strong Perfect Graph Theorem), with no finite graph search. The joint witness inequality (22)–(23) and odd-hole budget (25) also apply at larger k.
+
+## 10. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-seven theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
