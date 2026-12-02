@@ -14,6 +14,7 @@ def coords(B):
   if v in X:return None
   X.update({a^v:w|(1<<i) for a,w in list(X.items())})
  return X
+
 def basis(S):
  B=[];X={0:0}
  for v in S:
@@ -21,12 +22,16 @@ def basis(S):
    B.append(v);X=coords(B)
    if len(B)==4:return B,X
  return None,None
+
 def normalize(S):
  B,X=basis(S)
  return tuple(sorted(X[v] for v in S)) if B else None
+
 def code(S):
  return [sum(((a&v).bit_count()%2)<<j for j,v in enumerate(S)) for a in range(16)]
+
 def invariant(S):return len(S),tuple(sorted(x.bit_count() for x in code(S)))
+
 def maps(S,R):
  if invariant(S)!=invariant(R):return
  B,X=basis(S);ind=[X[v] for v in S];target=set(R)
