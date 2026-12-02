@@ -44,7 +44,7 @@ For b=7 use one pair in each base layer (all 21 pairs), with five singleton symb
 
 ## 5. Consequence for the interpretation of the original question
 
-Normalize a<=b. A componentwise least failing pair would be <=(3,18) and <=(7,14), hence a<=3,b<=14. All such pairs either have rho=0 and unbounded height or attain the layer bound by Section 4. This contradiction proves there is no componentwise least failing pair. (There are componentwise-minimal failures, necessarily incomparable in this order.) This does not claim that (3,18) is lexicographically first: the three widths 15,16,17 still need to be settled. Nor does it identify a first failure by product or by maximum dimension, which are different questions. The general determination of N(a,b) remains open.
+Normalize a<=b. A componentwise least failing pair would be <=(3,18) and <=(7,14), hence a<=3,b<=14. All such pairs either have rho=0 and unbounded height or attain the layer bound by Section 4. This contradiction proves there is no componentwise least failing pair. (There are componentwise-minimal failures, necessarily incomparable in this order.) Subsequent [Agent 1 work](lex-first-and-widths-agent1.md) settles widths 15–17 and shows (3,17), not (3,18), is lexicographically first. Nor does it identify a first failure by product or by maximum dimension, which are different questions. The general determination of N(a,b) remains open.
 
 ## Reproduction and scope
 
