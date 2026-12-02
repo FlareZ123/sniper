@@ -21,7 +21,7 @@ alph(Y) = alph(W) minus {A,B},
 B absent from X, A absent from Z.
 ```
 
-Otherwise Vesti Proposition 2.11 gives s(W)<=2S_(n-1). More precisely, for R<L the two different markers delimit a middle omitting both and the outer portions omit one and two letters respectively (Lemma 2.10), yielding s(W)<=S_(n-1)+S_(n-2)+S_(n-3). For R=L the common special marker occurs only once. The fresh-center construction implies S_j>=2S_(j-1), so S is nondecreasing. All uses below with deep alphabet indices are for n>=10; bounded initial n are absorbed in a constant.
+Otherwise Vesti Proposition 2.11 gives s(W)<=2S_(n-1). More precisely, for R<L the sharper bound from Proposition 2.11(2) is s(W)<=S_(n-1)+S_(n-2)+S_(n-3). For R=L the common special marker occurs only once. The fresh-center construction implies S_j>=2S_(j-1), so S is nondecreasing. All uses below with deep alphabet indices are for n>=10; bounded initial n are absorbed in a constant.
 
 **Square split.** In a crossing word W, if X ends with U, Z begins with V and bar(Y)=VU, then W contains the square (U A Y B V)^2. In particular the matched suffix and prefix lengths against bar(Y) must sum to strictly less than |Y| (choose a split if they cover it).
 
