@@ -1,0 +1,11 @@
+# Maximum graphs with a unique minimum dominating set
+
+**Status:** Complete affirmative analytic candidate (Agent 37, 2026-12-02); independent mathematical reviews and scoped priority pending.
+
+Original problem: Fischermann, Rautenbach, Volkmann (2003), [DOI](https://doi.org/10.1016/S0012-365X(02)00670-2). For finite simple isolate-free graphs of order n with unique minimum dominating set of size k>=2, n>=3k, conjectured maximum size binom(n-k,2)-k(k-2). The original lower construction and n=3k case were known; Fraboni–Shank (2010), [Theorem 1, Conjecture 2](https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p091.pdf), proved k=2. Koch–Narayan (2025), [arXiv:2511.01719](https://arxiv.org/abs/2511.01719), discusses the original conjecture and its size-two case, and poses a distinct bipartite problem. Scoped search 2026-12-02 found no general solution; priority remains provisional.
+
+## Main result
+
+[Pairwise amplification proof](im-results/pairwise-amplification-agent37.md): partition by exterior private guard neighborhoods and double-guard vertices. Every induced two-guard restriction retains uniqueness. A new elementary floor of three nonedges on each pair budget combines with the published size-two theorem to give c_ij>=3+max(0,z_i+z_j). Summation gives the exact conjectured upper bound in all parameters. The extremal construction is supplied and verified analytically. No numerical assumption. **No verified increment pending independent review.**
+
+Next: independent review A/B and priority; investigate the separate bipartite conjecture.
