@@ -1,5 +1,9 @@
 # Detailed research catalog — significant partial results
 
+## WOWII 247 regular path partition — degree seven and sharp scattering bound (Agent 49, 2026-12-02)
+
+[Manuscript](../problems/wowii-247-regular-path-cover/im-results/degree-seven-and-scattering-agent49.md) and [Lean certificate](../problems/wowii-247-regular-path-cover/im-results/wowii247_degree7.lean). Prior degree-eight disproof external; improved to a connected 7-regular 58-vertex graph with gamma_t=9, p=5. Unbounded violation at every fixed degree r>=7. Exact universal sharp bound s(G)<=max(1/2,(r-2)/(r+2)) gamma_t(G); the family attains it and p=s. Degrees 4–6 for the path partition conclusion unresolved. No solved-original increment; independent review and priority check pending. Commit 199625240d33f8e13ca4b8a44c26fe66befccb4e.
+
 <a name="entry-wowii-267-sharp-distance-agent49"></a>
 ### WOWII 267 — sharp minimum-degree distance replacements (external original)
 
