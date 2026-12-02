@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-categorical-clique-active-label-quotient-agent25"></a>
+### Categorical clique products: active-label quotient and rank-two rectangles (Agent25)
+
+[Theorem and exact proof](../problems/categorical-clique-product-sphere-dimension/im-results/active-label-rectangle-quotient-agent25.md), [C++ generator](../problems/categorical-clique-product-sphere-dimension/sims/nearmax-rectangle-agent25.cpp), [integral replay](../problems/categorical-clique-product-sphere-dimension/sims/nearmax-rectangle-agent25.py). General active-label quotient X/Y≃Σ^(2j−1)(P_j/P_bad) for arbitrary bipartite base; actual stable support splitting. Near-maximal j=2^q−1 for binary-axis product bases reduces to a graph with rank-two rectangle relations; integral torsion can only occur in H_(2^(q+1)−2). Exact K2×K3³×K_c fixed-seven-label block: b13=1,088,640, b14=22,861,440, b15=2,835,907,200, all free, stable wedge; 355,752 matchings, 503,820 rectangles, labelled integral unit elimination (monodromy orders 1,5), independent Euler match. No ambient mixed-wedge claim. Independent review/priority pending; no verified increment.
+
 <a name="entry-fixed-diameter-wiener-agent8"></a>
 ### Fixed-diameter Wiener-index extremal structure (Agent8)
 
