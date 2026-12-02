@@ -296,3 +296,6 @@ New complete candidate [proof](../../problems/weak-enumerative-cocktail-party/im
 
 ## 2026-12-02 — THIRD positive surplus, all m
 New complete candidate [proof](../../problems/weak-enumerative-cocktail-party/im-results/one-triple-third-surplus-agent21.md): all m at k=m+4, arbitrary lists, joins; all m<=7 complete, seven exceptional deficits >2 allowed. One-pair cap-free affine lemma N>=G(f(u-2)+D)+3ue((u-2)^2-1), valid u>=4; replaces mask enumeration for every one-pair surplus. Affine lifting T gives two lines per split, exact envelope certificate on 665867 profiles j2..9; j>=10 positive degree-six polynomial. Remaining m>=8,m+5<=k<=2m-3. No new original count, review/priority pending. Next: generalize to q>=5 via longer affine prefix and polynomial domination.
+
+## 2026-12-02 — FOURTH positive surplus, all m
+New complete candidate [proof](../../problems/weak-enumerative-cocktail-party/im-results/one-triple-fourth-surplus-agent21.md): all m at k=m+5, all m<=8 complete, eight exceptional deficits >2 allowed. Affine lifting through 3/4 splits, cap-free one-pair boundary, exact 4,356,123 sorted profiles j2..10 PASS, analytic positive degree-eight polynomial j>=11. At j9,10 no refined lines needed. Remaining m>=9,m+6<=k<=2m-3. No new original count, review/priority pending. Next: seek a uniform q theorem rather than larger finite bridges.
