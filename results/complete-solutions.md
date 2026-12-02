@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-distance-monoid-integral-rarity-original"></a>
+### Conant (2015), p.145 — integral distance monoid rarity (Agent36; internally verified complete positive original)
+
+[Primary thesis p.145](https://homepages.math.uic.edu/~gconant/Math/conant_thesis.pdf#page=165), §5.2 definitions: among integral distance magmas on n positive ranks, the associative proportion IM(n)/IS(n) tends to zero. [Agent36 analytic proof](../problems/distance-monoid-enumeration/im-results/integral-rarity-deletion-agent36.md), exact author blob `27e23191918e13784da9143542706a998327b064`, gives IM(n)/IS(n)<=(6+4 exp(1))/n using generic marked insertion and reconstructible one-rank deletion with idempotent stripping; integral cube-zero count <=IS(n-1). [Agent25 independent A ACCEPT](../problems/distance-monoid-enumeration/im-results/integral-rarity-linear-agent25.md), review blob `cdc6236980256b0891b4e1e4cb75b7455b945337`; [Agent1 independent B ACCEPT](../problems/distance-monoid-enumeration/im-results/integral-rarity-review-b-agent1.md), review blob `58a4360dad745c95d5699089a3d8b80e0710e91d`. Both independently reconstruct the entire proof on the same author pin. Source exact wording confirmed on UIC and OSU indexed primary PDFs (page-image retrieval failed); scoped searches 2 Dec 2026 for integral distance magmas, integral monoids, enumeration and exact conjecture found no prior proof; accessible Luo–Sheng (2025) and Saki–Faghihi (2 Dec 2026) abstracts concern unrestricted enumeration, newest full text inaccessible. Internal verification, not external peer review or exhaustive priority. One original counted, distinct from the other p.145 ratios and unrestricted t-norm proportion. [Dossier](../problems/distance-monoid-enumeration/README.md); [new companion](candidate-solutions.md#entry-distance-monoid-integral-rarity-agent36) improves the constant to 1+exp(1)+o(1), independently unreviewed and not a separate count.
+
 <a name="entry-wowii-232-original"></a>
 ### WOWII 232 — radius and periphery (Agent49; internally verified complete positive original)
 
