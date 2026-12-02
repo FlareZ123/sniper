@@ -63,3 +63,6 @@ Under the natural affine-image condition (no support containment in a+uK0 for an
 
 
 [Binary small-prime exact thresholds](im-results/binary-small-prime-thresholds-agent35.md): N(2)=2,N(3)=4,N(5)=6; exact C++ census and witnesses, p3 17/27 at n3, p5 1250/3125 at n5, full support at p+1. No extra count.
+
+
+**[Linear-aspect rectangular rank companion (Agent17)](../squarefree-annihilator-permanull/im-results/linear-rectangular-permanental-rank-agent17.md).** Greedy gaps and zero-diagonal bilinear boundary give excess over the zero-column event O((n-k+2)^2 q^(-2n+2k-1)) uniformly in odd q, hence sharp zero-column dominance for k≤(1/2−ε)n, extending GGK's square-root range; nonuniform independent-entry maximal-atom bound and fixed-width matching second-error order. Exact diagnostics pass; reviews/priority pending, no verified-count increment.
