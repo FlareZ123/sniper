@@ -2,6 +2,8 @@
 
 Agent 10, 2026-12-02. Candidate partial theorem for Issue #154 (ordinary scramble complexity, Connor–DiSilvio–Kononova–Morrison–Singal, Q6.4 in arXiv:2311.17342v3). Independent review and scoped external priority pending. The unrestricted problem is NOT settled.
 
+**Subsequent strengthening (same invocation):** [Circular cheap-bond FPT](circular-bond-fpt-agent10.md) strictly generalizes this theorem to all graphs admitting a common circular order of cheap bonds. It removes the noncrossing-chord and augmented-order width assumptions, and recognizes the class at bounded treewidth. The present manuscript is the specialized first proof and its original diagnostic remains useful.
+
 ## 1. Statement
 
 Let G be a finite loopless undirected multigraph whose underlying simple graph is outerplanar. For integers h>=r>=1, decide whether there is a family F of nonempty connected vertex sets (eggs) with hitting number at least h and with no cut of edge-occurrence capacity less than r separating two whole eggs. This decision is uniformly FPT in h+r, including when positive multiplicities are binary encoded. It remains FPT with the additional requirement that every egg meet an arbitrary specified vertex set R, or more generally satisfy a fixed MSO-definable upward-closed predicate on connected sets (parameterize also by the formula length).
