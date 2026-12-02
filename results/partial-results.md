@@ -53,7 +53,12 @@
 <a name="entry-nested-debruijn-sparse-primitive-agent9"></a>
 
 ### Nested circular de Bruijn extensions — sparse primitive-register cut compression
-[Proof](../problems/nested-circular-debruijn/im-results/sparse-primitive-register-agent9.md) · [certificate](../problems/nested-circular-debruijn/sims/sparse_primitive_agent9.json) · [exact verifier](../problems/nested-circular-debruijn/sims/verify_sparse_primitive_agent9.py). Arbitrary primitive polynomial, O(n) forced paired switches, exact cycle compression on cut states via verified logarithms, and sufficient multiplicative interval Fourier/Weil star-repair criterion. 32 witnesses at n=32..60,63,64,66, maximum three pairs, 236 exact logarithms; combined certificates now cover every 1<=n<=64. All-order proof and independent review/priority pending; no original-count increment.
+[Proof](../problems/nested-circular-debruijn/im-results/sparse-primitive-register-agent9.md) · [certificate](../problems/nested-circular-debruijn/sims/sparse_primitive_agent9.json) · [exact verifier](../problems/nested-circular-debruijn/sims/verify_sparse_primitive_agent9.py). Arbitrary primitive polynomial, O(n) forced paired switches, exact cycle compression on cut states via verified logarithms, and sufficient multiplicative interval Fourier/Weil star-repair criterion. 32 witnesses at n=32..60,63,64,66, maximum three pairs, 236 exact logarithms; that checkpoint covered every 1<=n<=64; see the balanced-overlap lift for the newer consecutive range through 84. All-order proof and independent review/priority pending; no original-count increment.
+
+<a name="entry-nested-debruijn-balanced-overlap-agent29"></a>
+### Nested circular de Bruijn extensions — balanced overlapping primitive-factor lift
+
+[Proof](../problems/nested-circular-debruijn/im-results/balanced-overlap-lift-agent29.md) · [arithmetic check](../problems/nested-circular-debruijn/sims/verify_balanced_overlap_agent29.py) · [sparse certificate](../problems/nested-circular-debruijn/sims/sparse_primitive_agent29.json). Protected block tree lifts through a primitive field when paired child orbit-period gcds agree, with three-shift character bound and automatic root-row wrap avoidance. Analytic n=83 (primitive degrees 2,14,26,41). 14 exact sparse-register witnesses from 65 to82, 16 forced and 9 repair pairs, 114 verified logs. Combined consecutive range **1<=n<=84**. All-order existence and independent review/priority pending; no original-count increment.
 
 <a name="entry-nested-debruijn-coprime-block-lift-agent9"></a>
 
