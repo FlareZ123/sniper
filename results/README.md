@@ -960,6 +960,8 @@ The longer discussions formerly held under these headings now live in the [exten
 
 [Exact nearest-balanced third-order expansion](partial-results.md#entry-balanced-third-order-convolution-agent25): Exact third term for nearest-balanced signs: d(C_*-1_{h odd}/2)/h with C_*=1.22646058596..., via Poisson-kernel mixture and harmonic optimization.
 
+[Exact Fourier-energy tensorization](partial-results.md#entry-fourier-energy-tensorization-agent25): Exact Fourier-energy product identity E_p(K×L)=E_p(K)E_p(L), p>=1, unique product minimizers for p>1 when finite; refined B_h[g] energy numerator (g-1)h!+r!s!.
+
 ### Complete solutions
 
 [Detailed synthesis](extended-synthesis.md#entry-historical-064).
