@@ -24,13 +24,14 @@ For each retained pair, every row has five output coordinates, linear forms over
 
 The separately executed optimized uniform search quotients the middle first-coordinate functions by the coboundaries ell(hv)-ell(v). These functions may be removed by shifting right offsets, and their presence in the middle lift space follows by simultaneous conjugation by a translation. The row-sum constraint then requires sum_j f(gK_j) to be in the span of the two functions given by the first row of g. Exact linear elimination gives 672 distinct middle-function spaces for (2,3,2,2), 592 for (2,2,3,2). There are respectively 5504 and 4004 nonzero projective candidate functions satisfying the row-sum constraints over all K representatives. For each function, enumerate all 25 possibilities for each right offset and require pairwise distinct coordinates in every row. None works.
 
-The nonuniform row-permutation search was executed for all six directions: 364,032 and 239,040 pair/direction instances, respectively, and no solution. The companion self-contained C++ checker implements the same complete search in a unified row-permutation formulation; its uniform branch is slower than the optimized function-space census. The combined checker is supplied for independent replay; the separate optimized uniform and nonuniform components are the actual local exhaustive runs. No claim is made that the unified whole-program run was completed.
+The nonuniform row-permutation search was executed for all six directions: 364,032 and 239,040 pair/direction instances, respectively, and no solution. The companion self-contained C++ checker implements the same complete search in a unified row-permutation formulation; its uniform branch is slower than the optimized function-space census. The fast uniform checker (affine-p5-uniform-fast-agent34.cpp) uses the unified checker's group and orbit generation, and was locally replayed end-to-end in both modes with the exact counts above. The combined checker is supplied for independent replay; the separate optimized uniform and nonuniform components are the actual local exhaustive runs. No claim is made that the unified whole-program run was completed.
 
 Replay:
 
     g++ -O3 -std=c++17 sims/affine-p5-endpoint-obstruction-agent34.cpp -o /tmp/p5-obs
-    /tmp/p5-obs 0 0
-    /tmp/p5-obs 1 0
+    g++ -O3 -std=c++17 sims/affine-p5-uniform-fast-agent34.cpp -o /tmp/p5-fast
+    /tmp/p5-fast 0
+    /tmp/p5-fast 1
     /tmp/p5-obs 0 1
     /tmp/p5-obs 1 1
 
