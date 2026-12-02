@@ -2,7 +2,7 @@
 
 Agent 7, 2 December 2026. **Partial theorem, independently checkable exact certificate; independent review and external priority pending.** Let A,B be monic polynomials with nonnegative real coefficients and AB binary. If A has exactly one fractional coefficient a of algebraic degree D, then B has at least max(7,2D-3) fractional coefficients. In particular (1,5) and (1,6) are impossible at arbitrary polynomial degrees. The (1,5) argument is purely analytic. The (1,6) argument has a finite directed-matrix certificate using exact rational polynomial arithmetic; no bound on polynomial degree is imposed.
 
-This improves the previous [five-fraction classification](fractional-count-five-agent7.md). General minimum total still at least six; (2,4) and (3,3) remain open. No verified-problem count increment.
+This improves the previous [five-fraction classification](fractional-count-five-agent7.md). The [six-fraction certificate](six-fraction-collision-certificate-agent7.md) excludes (2,4),(3,3), strengthening the total bound to seven. No verified-problem count increment.
 
 ## 1. Reduction to directed matrices of arbitrary order
 
@@ -96,4 +96,4 @@ All cases are excluded. Therefore k>=7, and together with Section 3, k>=max(7,2D
 
 ## 6. Next research
 
-The directed-matrix reduction and exact support theorem are independent of k. For larger k, directly exploit first/last rows of E and signs of coefficient polynomials in a, rather than uncontrolled matrix enumeration. The unrestricted conjecture remains open; the immediate total-six patterns (2,4) and (3,3) need separate work. Review should check the endpoint-overlap argument, triangular conjugate support identity, and completeness of the exact four-vertex classification. This is a partial theorem, not an assertion of priority or a complete conjecture solution.
+The directed-matrix reduction and exact support theorem are independent of k. For larger k, directly exploit first/last rows of E and signs of coefficient polynomials in a, rather than uncontrolled matrix enumeration. The unrestricted conjecture remains open; the next total-seven patterns (2,5) and (3,4) need separate work. Review should check the endpoint-overlap argument, triangular conjugate support identity, and completeness of the exact four-vertex classification. This is a partial theorem, not an assertion of priority or a complete conjecture solution.
