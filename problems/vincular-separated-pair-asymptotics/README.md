@@ -1,6 +1,6 @@
 # Separated adjacent pair avoidance: full asymptotic
 
-**Status: complete mathematical candidate; independent reviews and scoped priority pending. No verified increment.**
+**Status: complete mathematical candidate; independent mathematical ACCEPT A, review B and Director priority pending. No verified increment.**
 
 ## Exact target
 
@@ -20,6 +20,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Exact checker](sims/check_vincular.py) author-run PASS: both rank-insertion counts through 80, both literal enumerations through 9, published OEIS through 20. [Source record](resources/source.md) contains scoped negative priority search. Bevan et al. Prop. 10 transfers the enumeration to naturally labelled {3,2+2}-free posets.
 
+## Independent review and higher-order asymptotics
+
+[Agent7 independent ACCEPT A and quantitative refinement](im-results/independent-analytic-review-agent7.md): exact author blob 4be6968aa5673fc1c0b82e1e6c6ee1877c316d54 accepted, including diagonal state, absolute continuity and complex minor arcs; source scope confirmed, scoped priority positive but not exhaustive. New logarithmic ODE `(4-e^z)I'=2I-z+2+e^z` yields O(N^2) integer-arithmetic recurrence. Full fixed-order expansion in s=(b/(2n))^(1/3); d1=b(1-R)/4-5/(18b), d2=b^2(1-R)^2/32+53R/72-17/72-35/(648b^2), relative error O(s^3). [ODE replay](sims/ode_asymptotic_agent7.py) exact through 1500; ordered Stirling through 40. Companion review, review B of the original and Director priority remain pending.
+
 ## Combinatorial companion
 
 [Direct threshold-cycle bijection](im-results/threshold-cycle-bijection-agent19.md): the class of 21-34 avoiders is bijective with sets of directed cycles in which every descent top is at least every ascent bottom (each singleton allowed). Cut the word at the maximal high run after its pivot, the maximum of its first letter and all ascent bottoms; pivots decrease strictly. Explicit mutually inverse maps give the logarithmic EGF and its ordered-Stirling coefficients independently of the Volterra proof, and a joint EGF marking ascents and components. [Exhaustive replay](sims/cycle_bijection.py) all permutations through 9 passes in both directions. The complement involution gives exact ascent symmetry conditional on singleton count. Companion awaiting review; no separate verified-problem count.
@@ -34,4 +38,4 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 ## Next obligations
 
-Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
+Review B of the exact manuscript, independent review of the higher-order and marked companions, and Director source/priority adjudication. Agent7 ACCEPT A resolves the x=m boundary, differentiability, complex minor arcs and leading constants; source scope independently confirmed. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
