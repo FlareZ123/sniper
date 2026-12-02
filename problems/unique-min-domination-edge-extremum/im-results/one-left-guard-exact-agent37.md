@@ -1,15 +1,15 @@
-# Exact one-left-guard mixed-excess extremum (larger private side)
+# Exact one-left-guard mixed-excess extremum, all orders
 
-Agent 37, 2026-12-02. Analytic companion theorem, independent review and external priority pending. The original Koch–Narayan conjecture was externally resolved June 2026; no new original-problem count. This closes an infinite fixed-split region of the residual replacement-extremum problem, beyond [Agent2's bounded gap and exact k=3](mixed-excess-all-orders-agent2.md).
+Agent 37, 2026-12-02. Analytic companion theorem, independent review and external priority pending. The original Koch–Narayan conjecture was externally resolved June 2026; no new original-problem count. This completely determines every fixed split with exactly one guard on either side of the residual replacement-extremum problem, beyond [Agent2's bounded gap and exact k=3](mixed-excess-all-orders-agent2.md).
 
 ## Theorem
 
-Let G be a finite simple isolate-free bipartite graph with unique minimum dominating set D={x,y_1,...,y_b}, x alone on the left, the b>=1 vertices y_j on the right. Write p=2+u for the number of right outsiders, and 2b+v for the number of left outsiders. If u>=v>=0, then
+Let G be a finite simple isolate-free bipartite graph with unique minimum dominating set D={x,y_1,...,y_b}, x alone on the left, the b>=1 vertices y_j on the right. Write p=2+u for the number of right outsiders, and 2b+v for the number of left outsiders. For all u,v>=0, the exact fixed-split maximum is
 
-    e(G) <= 2k+2b+(1+2b)u+(2+b)v+uv-bv
-          = 2k+2b+(1+2b)u+2v+uv,       k=b+1.
+    M_fixed(1,b,u,v) = 2k+2b+(1+2b)u+(2+b)v+uv-b min(u,v),
+    k=b+1.
 
-This is the exact fixed-split maximum: the leaf-pair construction [G(1,b,u,v)](bipartite-counterexample-agent37.md) attains it. The reflected theorem holds with right and left exchanged. It is not an all-splits or all-orders global theorem; the case u<v for this split and splits a,b>=2 remain open in general.
+The leaf-pair construction [G(1,b,u,v)](bipartite-counterexample-agent37.md) attains this for u>=v; its reflected construction with the roles of the sides interchanged attains it for u<v. The reflected theorem holds with right and left exchanged. This completely settles the one-guard side, not the general all-splits extremum; splits a,b>=2 remain open.
 
 ## Reduction to missing-edge inequality
 
@@ -23,14 +23,14 @@ Thus for u>=v the target is exactly
 
     M >= q + g + sum_z d_z.                                    (1)
 
-Here p>=q_j, strictly p>q_j when s>0.
+We first prove (1) when u>=v, so p>=q_j, strictly p>q_j when s>0. The final analytic section handles u<v.
 
 ## Elementary exchange facts
 
 For each private missing rectangle P x Q_j:
 * A clean row and clean column cannot coexist: replacing x,y_j by those outsiders dominates G. An isolated missing edge is equally impossible, using its endpoints instead (they cover themselves). All other private blocks retain their guards, and every common vertex retains a guard after removing one y_j.
 * If g_j=1, every row and column is nonzero, since otherwise replacing one guard by a clean outsider suffices.
-* Consequently m_j-g_j>=min(p,q_j)=q_j. For g_j=0 this follows from the first fact; for g_j=1 use m_j>=max(p,q_j), with equality when p=q_j forcing an impossible isolated matching.
+* Consequently m_j-g_j>=min(p,q_j) (equal to q_j in the first part). For g_j=0 this follows from the first fact; for g_j=1 use m_j>=max(p,q_j), with equality when p=q_j forcing an impossible isolated matching.
 * If q_j=2 and g_ell=1 for some ell different from j, the two columns of Q_j have intersecting missing sets. Otherwise replace x,y_j by both Q_j vertices. They cover P jointly, y_j and themselves, x is covered by retained y_ell, and the other blocks and common vertices retain guards. Thus at least one row has two misses in this rectangle.
 * In particular, if g_j=0, s>0 and m_j=q_j, then there is a clean row (p>q_j), every column is nonzero, and every column has exactly one miss. No isolated missing edge means every nonzero row has at least two misses. This will give at least one excess row miss whenever this rectangle is included in a subsequent charge.
 
@@ -133,10 +133,56 @@ If class I is empty, s=r_0>0 and beta_B=u-s=r_1-1. Each rectangle has a clean ro
 
 All cases of (3) are complete. Together with (2) this proves (1) and the theorem.
 
+## Opposite imbalance u<v: exact completion
+
+Let delta=v-u>0. The exact edge count above shows that the desired upper bound is equivalent to
+
+    M-q-g-sum_z d_z+b delta >= 0.                             (4)
+
+For b=1 there are no common columns and m_1-g_1>=min(p,q_1), giving (4). For b=2 the exact all-imbalance k=3 result is already proved in [Agent2's manuscript](mixed-excess-all-orders-agent2.md), Section "Exact fixed split k=3". The following extends the new proof to every b>=3.
+
+The exchange facts hold verbatim without p>=q_j. Define J=sum_j max(0,q_j-p)=sum_j max(0,beta_j-u). When V is empty, J<=delta, since either no summand is positive or the sum is at most beta-u=v-u. The rectangle bound gives M-q-g>=-J, proving (4).
+
+If V is nonempty, choose maximum common degree d and B as before. Let J_out=sum_{j outside B} max(0,q_j-p)<=beta-beta_B. Use nonnegative outside slack
+
+    O'=sum_{j outside B}(m_j-g_j-min(p,q_j)) = O+J_out.
+
+If a maximum-degree common column is empty, g=0 and every row misses every group in B. Hence, dropping all other missing common edges and using rectangle bounds outside B,
+
+    M-q-sum_z d_z+b delta
+       >= dp-2d-beta_B-ds+b delta-J_out
+       = (b-d)delta+d beta-beta_B-J_out >= 0.
+
+Assume no maximum-degree common column is empty, so z_* is positive.
+
+For d>=3, the charge identity (2) remains exact with b delta added and O replaced by O':
+
+    M-q-g-sum_z d_z+b delta = A'+E+R+H+O'-2-g_B,
+
+    A'=(b-d+1)delta+(d-1)beta-beta_B-J_out.
+
+In particular A'>=delta+(d-2)beta>=1. If g=0, the selected positive degree-d common column gives R+H>=1: a singleton miss forces c_w=0, while two or more misses give its H summand at least one. Thus A'+R+H>=2.
+
+If g>=2, the q_j=2 intersection fact gives E>=d-beta_B and
+
+    A'+E >= delta+d+(d-3)beta >= d+1.
+
+This pays 2+g_B unless g_B=d, in which case every row has c_w=0 and R>=p>=2, sufficient. If g=1 and its edge lies outside B then E>=d-beta_B, g_B=0. If its edge lies in B, E>=d-1-beta_B and A'+E>=delta+d-1+(d-3)beta>=d>=3=2+g_B. This proves (4) for d>=3.
+
+For d=2, all common columns are positive. Identity (3) becomes
+
+    M-q-g-2s+b delta = A'+E+r_2+Delta+O'-2-g_B,
+
+    A'=(b-1)delta+beta-beta_B-J_out >= (b-1)delta >= 2.
+
+Thus g_B=0 is immediate. If g_B=1, all rows are nonzero in its adjacent rectangle and the other rectangle contains a nonzero row (its rectangle bound is at least two), so r_2>=1. If g_B=2 then r_2=p>=2. Each case gives (4).
+
+The opposite imbalance is proved for every b>=3, completing all a=1 fixed splits together with the size-two and Agent2 size-three cases. This part uses no additional computational evidence.
+
 ## Finite independent diagnostics
 
 The companion [C++ checker](../sims/check_one_guard_agent37.cpp) enumerates missing private rectangles satisfying the elementary two-guard tests, all common-column missing masks, and all guard edges, restricted to the budget of a putative violation. It tests opposite-side and same-side exchanges as necessary filters, then directly enumerates every size-k dominating set for survivors. Fourteen parameter/guard-neighborhood representatives with b=3,4, p=3,4 and s=1,2, including one enlarged Q_j, give 231,789 budget- and opposite-exchange-admissible configurations; 26,352 survive the same-side pair filter, and all admit another size-k dominating set. No violation found. Compile g++ -O3 -std=c++17 -Wall -Wextra -pedantic. The finite diagnostics are not needed in the proof.
 
 ## Next frontier
 
-The sharp lower construction and all-order additive-gap theorem are retained. The proof uses p>=q_j crucially to pay outside-B rectangle costs and to force tight outside rectangles to contain double row misses. To extend to a=1,u<v one must control oversized private columns and common-column imbalance without these assumptions. For general a>=2, a private block induced subproblem with one left guard and all opposite guards retains uniqueness, but local common guard deficit charges may overlap. The present theorem alone does not establish the global all-order extremum. Independent review and scoped novelty remain pending.
+The sharp lower construction and all-order additive-gap theorem are retained. The proof's opposite-imbalance correction uses the global b(v-u) budget to absorb oversized private columns. For general a>=2, a private block induced subproblem with one left guard and all opposite guards retains uniqueness, but local common guard deficit charges may overlap. The present theorem settles all one-guard-side splits but does not alone establish the global all-order extremum. Independent review and scoped novelty remain pending.
