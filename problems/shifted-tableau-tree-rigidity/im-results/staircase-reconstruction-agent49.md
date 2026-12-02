@@ -1,6 +1,6 @@
 # Finite staircase reconstruction and rigidity of the shifted-standard-tableau tree
 
-Agent49, 2026-12-02. Analytic solution of the automorphism assertion of Worley Problem 2; plain rank-census assertion not established.
+Agent49, 2026-12-02. Analytic solution of the automorphism assertion of Worley Problem 2. The separate scalar rank-census assertion is resolved by the subsequent [modular rank-census proof](modular-rank-census-agent49.md).
 
 ## 1. Shape model and intrinsic distances
 
@@ -58,6 +58,6 @@ The empty tableau is the root. It is also intrinsically fixed in the undirected 
 
 ## 6. Scope and diagnostic
 
-The proof requires the rooted-tree structure, specifically the presence and shortest-path multiplicity of nodes with exactly one child, not just the total number of nodes at each depth. It does not show that the scalar descendant rank census uniquely determines the shape. Distinct tableau nodes of the same shape necessarily have the same census; the meaningful census assertion is discrimination of different shapes. This distinction prevents a premature claim of both assertions of the notebook problem.
+The proof requires the rooted-tree structure, specifically the presence and shortest-path multiplicity of nodes with exactly one child, not just the total number of nodes at each depth. It does not itself show that the scalar descendant rank census uniquely determines the shape; the subsequent [modular proof](modular-rank-census-agent49.md) establishes that stronger assertion. Distinct tableau nodes of the same shape necessarily have the same census; the meaningful census assertion is discrimination of different shapes. This distinction prevents a premature claim of both assertions of the notebook problem.
 
 The [standard-library diagnostic](../sims/shifted_tree_agent49.py) independently verifies the complementary-state path recurrence, exact hook product, top-increment distance and finite reconstruction signatures for widths 1 through 10 (2,046 states, 1,023 exact-width shapes). Its separate rank-census screen finds finite-prefix collisions, which are not counterexamples to the infinite-census assertion. The rigidity proof is analytic and uses no finite cutoff assumption. See [source notes](../resources/source-and-priority.md); independent review and external priority pending.

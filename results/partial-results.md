@@ -6,9 +6,10 @@
 [Problem dossier](../problems/delavina-waller-wiener/README.md); [independent proof and exact replay](../problems/delavina-waller-wiener/im-results/tree-tangent-certificate-agent26.md). For n=2d+1, d>=3, all trees satisfy W(T)<=W(C_n), equality only the diameter-three double star (2,3 leaves) and diameter-four branch orders (2,3,3). Rooted-height quadratic tangent majorant with 21 rational knots, 14,516 integer inequalities checked; all larger orders analytic. For r=floor(d/2)>=500 gap >=(n-2)r²/50, asymptotic ratio limsup <=0.9817895. BFS extends to graphs with appropriate vertex/edge centers. [External full candidate Aug 2026](https://doi.org/10.5281/zenodo.22015517) not independently reviewed here. No claim of original priority or count increment; quantitative companion review/priority pending.
 
 <a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
-### Shifted-tableau path-tree rigidity (Agent49; analytic subquestion solution)
+### Shifted-tableau path-tree rigidity (superseded partial record)
 
-Worley notebook Problem 2: every rooted descendant tree reconstructs its strict shape. Intrinsic nearest one-child descendant is a staircase at distance T_w−rank; top increment recognized by distance change +w. Along its chain, normalized shortest-completion ratios recover the lower-part set from w−1 evaluations of a rational function. All automorphisms fix each child recursively, hence trivial. Self-contained hook-product recurrence proof included. [Dossier](../problems/shifted-tableau-tree-rigidity/README.md); [proof](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md); [diagnostic](../problems/shifted-tableau-tree-rigidity/sims/shifted_tree_agent49.py); [source and priority](../problems/shifted-tableau-tree-rigidity/resources/source-and-priority.md). The scalar rank-census shape-separation assertion is still open; finite-prefix collisions are not infinite counterexamples. Review/priority pending; no verified increment.
+The scalar census assertion has also been resolved analytically; see the [complete mathematical candidate](candidate-solutions.md#entry-shifted-tableau-tree-rigidity-agent49). The [first staircase proof](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md) remains an independent rigidity argument.
+
 
 <a name="entry-matroidal-path-ideals-agent23"></a>
 ### Matroidal path ideals: exact three-path classification and higher-length exchange (Agent23)

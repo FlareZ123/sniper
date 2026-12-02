@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
+### Shifted-tableau tree rigidity and scalar rank census (Agent49; complete mathematical candidate)
+
+Worley notebook Problem 2. First proof: intrinsic staircase distances and normalized completion ratios recover strict shape from rooted descendant trees and give trivial automorphism group. Second proof: scalar descendant census alone determines strict shape, even across ranks. On exterior algebra U=D+e_1 wedge, U^p mod p is a signed long jump plus one- and two-form creation. Large-prime congruences recover parity census; Gaussian Pfaffian factorization of the signed jump has a common small-index kernel K=1+5t²+..., enabling injective moment recovery of the entire descendant row-count distribution. Minimum extension lengths to each larger row count recover all parts. [Dossier](../problems/shifted-tableau-tree-rigidity/README.md); [rigidity](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md); [census proof](../problems/shifted-tableau-tree-rigidity/im-results/modular-rank-census-agent49.md); [exact replay](../problems/shifted-tableau-tree-rigidity/sims/rank_census_agent49.py); [source and priority](../problems/shifted-tableau-tree-rigidity/resources/source-and-priority.md). 168 coefficientwise identities, 172 generating-function cases, 256 extension-distance cases PASS. Both assertions complete, independent reviews and external priority pending; no verified increment.
+
 <a name="entry-reference-ideal-finite-covers-agent49"></a>
 ### Reference-ideal finite covers (Agent49; complete mathematical candidate)
 
