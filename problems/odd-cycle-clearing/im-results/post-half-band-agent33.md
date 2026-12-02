@@ -4,7 +4,7 @@ Agent 33, 2026-12-02. Structural companion to the odd-cycle clearing theorem, no
 
 ## Theorem
 
-Let n>=8, A=2^(n-1), B=2A, N=2n+1, T=6A-2. For every integer 0<=j<=A/16, at mass U=T-(A+j)=5A-2-j the nonclearable configurations are exactly the following disjoint families (indices modulo N).
+Let n>=8, A=2^(n-1), B=2A, N=2n+1, T=6A-2. For every integer 0<=j<=floor(A/3), at mass U=T-(A+j)=5A-2-j the nonclearable configurations are exactly the following disjoint families (indices modulo N).
 
 * Pure-stack descendants: descendants of the stack 6A-3 at a root r by A+j-1 legal moves. Equivalently, for some r, V_r=sum_v 2^dist(r,v) c_v <=6A-3 and V_r=0 mod 3.
 * Four-singleton descendants: descendants by j legal moves of the stack 5A-6 at r together with singleton piles at r+n-1,r+n,r+n+1,r+n+2. This is the previously established endpoint seed.
@@ -16,7 +16,7 @@ Write f(e)=[z^e](1-z^3)^(-1) product_(i>=1)(1-z^(2^i-1))^(-2), with f(e)=0 for n
 
     N ( f(A+j-1) + f(j) + 2 f(j-2) ).
 
-Combined with Agent19's result, the pure-stack characterization holds for 1<=d<A, and this theorem classifies every subsequent layer through d=17A/16 for n>=8. No assumption of stacking or ASH. The proof uses a constant-size exact rational flow exclusion for the new seed, not a scan of finite cycle orders.
+Combined with Agent19's result, the pure-stack characterization holds for 1<=d<A, and this theorem classifies every subsequent layer through d=A+floor(A/3) for n>=8. No assumption of stacking or ASH. The proof uses a constant-size exact rational flow exclusion for the new seed, not a scan of finite cycle orders.
 
 ## 1. Signed-arm toolkit and balanced root
 
@@ -28,11 +28,11 @@ Choose a root carrying x>=4 with both n-arm masses m_i at most
 
 maximizing x among those roots. Such a root exists: if at least two heavy vertices (pile >=4), apply the weighted semicircle balance lemma of the cited manuscript to the heavy vertices, and the light mass is <=3(N-2). If only one heavy vertex, each arm has mass <=3n. At least one heavy vertex exists since U>3N. The opposite-tip reroot argument gives t_i<=x for the two tip piles: if a tip has pile y>x, reroot there; one arm mass is unchanged and the other is decreased by y-x. Define h=U-cap-B. Here
 
-    h >= A/2 - 3n + 1/2 - j/2 >= 36,
-    cap >= 2A+2j,
+    h >= A/2 - 3n + 1/2 - j/2 >= A/3 - 3n + 1/2,
+    h >= 20 (integer),
     x+m_i >= 2A+h.
 
-The inequalities hold at n=8,A=128,j<=8 and improve thereafter. For each interior (length n-1), put q_i=m_i-t_i, w_i=sum_(l=1..n-1) 2^l c_(i,l), p_i=w_i-q_i. Then q_i<=p_i and w_i<=2p_i. Denote the normalized alternating residue around the root by s: the signs at the two tips are both +1. Thus s=(-1)^n V_r mod 3. Every move off the seam preserves s and every move across it decreases s by 1. The recipes sending pebbles to a final adjacent pair (u,v) with u+v=s mod 3 and u-v!=0 mod 3 clear if their signed root cost K<=x+2, since K=x mod 3 and hence K<=x. The surplus multiple of three is consumed by first-edge augmentation on an outward arm. The cited last-exit criterion ensures the whole move-count certificate is executable; a nonzero-difference adjacent pair clears by its edge invariant.
+The inequalities hold at n=8,A=128,j<=42 and improve thereafter. For each interior (length n-1), put q_i=m_i-t_i, w_i=sum_(l=1..n-1) 2^l c_(i,l), p_i=w_i-q_i. Then q_i<=p_i and w_i<=2p_i. Denote the normalized alternating residue around the root by s: the signs at the two tips are both +1. Thus s=(-1)^n V_r mod 3. Every move off the seam preserves s and every move across it decreases s by 1. The recipes sending pebbles to a final adjacent pair (u,v) with u+v=s mod 3 and u-v!=0 mod 3 clear if their signed root cost K<=x+2, since K=x mod 3 and hence K<=x. The surplus multiple of three is consumed by first-edge augmentation on an outward arm. The cited last-exit criterion ensures the whole move-count certificate is executable; a nonzero-difference adjacent pair clears by its edge invariant.
 
 We will also need a sharp penalty inequality for the short inward debt D_i on each interior:
 
@@ -58,16 +58,21 @@ If a tip is >=10, use the legal normalization of the cited manuscript: send at m
 
 Let D_i now denote the debts of these contracted length-(n-1) arms. If a single positive debt prevents the inward certificate, D_i>=x>=4 and the first inward bound gives L_i>=h+2. Hence t'_i>=11. The sharper bound gives m_i-L_i<=A-2+floor((3-D_i)/2), so m_i<=A+4 and x>=A+h-4. But G^n(11)=3-A, so D_i<=A-3, contradiction.
 
-If two positive debts prevent clearing, their sum is >=x, and the first inward bound gives L_1+L_2>=A+2-j. Consequently t_1+t_2>=2A-2j-5, x>=A-j-2, and the larger normalized tip t'_l>=A-j-8>=3A/4. The recurrence gives G^n(3A/4)=-13, so D_l<=13. (In the positive regime G(v)+2=floor((v+2)/2); the n-3 iterates reach 1, then -1,-5,-13.) Denote the smaller normalized tip by t'_s.
+If two positive debts prevent clearing, their sum is >=x, and the first inward bound gives L_1+L_2>=A+2-j. Consequently t_1+t_2>=2A-2j-5, x>=A-j-2, and the larger normalized tip t'_l>=A-j-8>=A/2. The recurrence gives G^n(A/2)=-21 and G^n(A)=-9 (use G(v)+2=floor((v+2)/2) in the positive regime, then the low affine recurrence). Thus D_l<=21. Denote the smaller normalized tip by t'_s; its original tip was <=t'_s+6, so
 
-* If t'_s>=18, G^n(18)=3-3A/4 gives sum <=3A/4+10 < A-j-2.
-* If 11<=t'_s<=17, its original tip was <=t'_s+6, so x>=2A-2j-11-t'_s>=15A/8-28. The debt sum <=A+10 is smaller.
-* If 6<=t'_s<=10, the same lower bound on x is >=15A/8-21; G^n(6)=3-3A/2 gives sum <=3A/2+10, again smaller.
-* If t'_s<=5 it must be the receiver (otherwise both original tips <=11, contradicting their sum bound). Its loss is <=5. The first inward bound gives x-D_s>=h+2-L_s>=h-3>13.
+    x>=2A-2j-11-t'_s,
+    t'_l>=2A-2j-17-t'_s.
+
+* If t'_s>=32, G^n(32)=3-3A/8 gives sum <=3A/8+18 < 2A/3-2 <= x.
+* If 18<=t'_s<=31, x>=4A/3-42, and G^n(18)=3-3A/4 gives debt sum <=3A/4+18 < x.
+* If 11<=t'_s<=17, t'_l>=4A/3-34>=A, so D_l<=9. The other debt is <=A-3 and their sum <=A+6 <4A/3-28<=x.
+* If t'_s<=10, t'_l>=4A/3-27>=A, so D_l<=9. On the good values 0,2,4,5,6,7,8,9,10, the maximum of t'-F(t') (with empty tip interpreted as zero) is 6. Hence L_s<=t'_s+6-F(t'_s)<=12. The first inward bound gives x-D_s>=h+2-L_s>=10>9.
+
+All strict comparisons hold for A>=128.
 
 Thus normalization clears every large-tip case. A successful small-tip normalization (both original tips <=9) also clears: each L_i<=9, the one-positive-debt margin is h+2-9>0, the two-positive-debt margin A+2-j-18>0. No positive debts is immediate.
 
-The cited 165-state table of legal tip moves and compressions has just 17 exceptional triples (ordered t_1>=t_2, residue s). Of these the 13 cheap two-term recipes in Section 5 of that manuscript still work: two high terms have combined q+cost<=2B=4A<=U+2-t_1-t_2; one high term pays the other low term by x+q_i>=2A+h-9; two low terms cost <=6<=x+2. The (1,1,2) sweep also clears, its two-high margin B-1-(A+j)=A-1-j>0, with the one-high and low cases unchanged by h>=36. Exactly three exception triples remain: (0,0,0),(1,1,1),(1,0,1). We treat them below.
+The cited 165-state table of legal tip moves and compressions has just 17 exceptional triples (ordered t_1>=t_2, residue s). Of these the 13 cheap two-term recipes in Section 5 of that manuscript still work: two high terms have combined q+cost<=2B=4A<=U+2-t_1-t_2; one high term pays the other low term by x+q_i>=2A+h-9; two low terms cost <=6<=x+2. The (1,1,2) sweep also clears, its two-high margin B-1-(A+j)=A-1-j>0, with the one-high and low cases unchanged by h>=20. Exactly three exception triples remain: (0,0,0),(1,1,1),(1,0,1). We treat them below.
 
 ## 3. Empty tips, residue zero
 
@@ -82,7 +87,7 @@ We show P straight. At depth l, 1<=l<=n-1, a non-high straight suffix candidate 
     p_2 >= (1-2^(-l)) W_>=l
         >= 2A-2^l-2A/2^l+1.
 
-For 2<=l<=n-2 the last expression is >=3A/2-3>A+j-1 (convexity of u+2A/u on [4,A/2]). If l=1, then w_2>=2A-2 and 2p_2-w_2<=2j; the total weight at depths >=2 is <=2(2p_2-w_2)<=4j. In particular there is no depth-(n-1) pebble. Thus no earlier suffix candidate is low, so the recurrence at l=1 has input <=1 and actual cost <=3, contradicting P high. If l=n-1, the suffix has exactly one deepest singleton and near penalty alpha_2<=j. Starting from I(1)=2 the next cost is I(1)=2, then the remaining costs are (A-W_near,>=l)/2^(l-1)>=4 by the same small-penalty argument as (3). Hence P=A-w_near and P+q_2=A+1-alpha_2. Since p_1>=p_2>=A-1, (4) would give K+q_1+q_2<=4A+2<5A+1-j, impossible. These alternatives exhaust all possible non-high straight suffixes. Therefore P=2A-w_2. From (4),
+For 2<=l<=n-2 the last expression is >=3A/2-3>A+j-1 (convexity of u+2A/u on [4,A/2]). If l=1, then w_2>=2A-2. A depth-(n-1) pebble would contribute weight A and penalty A-1, and all other nonroot weight costs at least half as much in penalty. Thus p_2>=A-1+(w_2-A)/2>=3A/2-2>A+j-1, impossible. No earlier suffix candidate is low, so the recurrence at l=1 has input <=1 and actual cost <=3, contradicting P high. If l=n-1, the suffix has exactly one deepest singleton and near penalty alpha_2<=j. Starting from I(1)=2 the next cost is I(1)=2, then the remaining straight candidates are (A-W_near,>=l)/2^(l-1). A non-high such candidate would require alpha_2>=(1-2^(-l))(A-2^l)=A-2^l-A/2^l+1>=A/2-1 for 1<=l<=n-2, by convexity on 2<=2^l<=A/2. This contradicts alpha_2<=j<=A/3. Hence P=A-w_near and P+q_2=A+1-alpha_2. Since p_1>=p_2>=A-1, (4) would give K+q_1+q_2<=4A+2<5A+1-j, impossible. These alternatives exhaust all possible non-high straight suffixes. Therefore P=2A-w_2. From (4),
 
     p_1+p_2<=A+j-1.
 
@@ -96,13 +101,13 @@ Order p_1>=p_2. Try the final pair (3,1), R=C_1(2), D=short inward debt of inter
     p_2<=p_1<=A+j-1,
     D+q_2 >= A-1-j+p_1.
 
-By (1), 2p_2-p_1>=A-1-j, and thus p_2>=A-1-j. The slack in (1) is <=2j, so q_2<=2j+1. If its deepest occupied depth were <=n-2, then D+q_2<=A+2j-2<2A-2-2j, contradicting the displayed lower bound. Therefore it has a singleton at depth n-1, with alpha_2<=j as in (2). Formula (2) gives p_1+alpha_2<=A-1+j.
+By (1), 2p_2-p_1>=A-1-j, and thus p_2>=A-1-j. The failed recipe already has D>=4. If its deepest occupied depth were <=n-2, the positive-debt inward mass bound gives D+q_2<=A-2, contradicting D+q_2>=2A-2-2j>A-2. Therefore it has a singleton at depth n-1, with alpha_2<=j as in (2). Formula (2) gives p_1+alpha_2<=A-1+j.
 
 Now swap the roles: use outward C_2(2), short inward debt D_1, and target (1,3). Formula (3) gives C_2(2)+q_2=3A+1-alpha_2. If this also fails, then
 
     D_1+q_1>=2A-2-j+alpha_2.
 
-From (1), the slack for arm 1 is <=3j-alpha_2, so q_1<=3j+1. If its deepest occupied depth were <=n-2, then D_1+q_1<=A+3j-2<2A-2-j, impossible. It too has a singleton at depth n-1 with alpha_1<=j. Formula (2) now gives alpha_1+alpha_2<=j-alpha_2+alpha_2=j directly from the swapped lower bound: 2A-2-alpha_1>=2A-2-j+alpha_2.
+Since q_1<=p_1<=A+j-1<2A-2-j, D_1 must be positive. If its deepest occupied depth were <=n-2, the positive-debt inward mass bound gives D_1+q_1<=A-2, impossible. It too has a singleton at depth n-1 with alpha_1<=j. Formula (2) now gives alpha_1+alpha_2<=j directly from the swapped lower bound: 2A-2-alpha_1>=2A-2-j+alpha_2.
 
 Thus the far pattern is the four consecutive singletons. The rest has mass 5A-6-j and weight 5A-6-j+alpha_1+alpha_2<=5A-6. Its residue agrees with that of 5A-6: the far pattern weighs 6A=0 mod 3 and s=1=(-1)^n(5A-6) mod 3. This is exactly the four-seed descendant condition.
 
@@ -119,12 +124,20 @@ The alternative target pair (1,3) uses S=C_2(3), E=short inward debt of interior
     K'<=2y-2A+4j-2p_1+4D-q_1,
     y>=2q_2-w_2/2>=A-2j+2+2p_1-2D.             (6)
 
-First suppose D<=0. Then y>=4. Reroot at y: the new arm masses are m_2-y+1<=cap and x+q_1. If the latter exceeds cap>=2A+2j the first bound of (6) implies K'<x, impossible. Otherwise y is an admissible heavy root, so y<=x. Combining K'>=x+3>=y+3 with both cost bounds yields
+First suppose D<=0. A direct penalty argument removes the earlier adjacent-root comparison entirely. Since K'=6A-w_2+E>=x+3 and x+q_1+q_2=5A-3-j, we have
 
-    p_1+q_1-3D<=3j-3,
-    x<=2A+2j-q_1+2D-3.
+    p_2<=A+j+q_1+E<=A+j+2p_1.
 
-Since x+q_1+q_2=5A-3-j, q_2>=3A-3j-2D. Therefore S<=6j+4D, E<=2p_1-q_1<=6j, K'<=12j. But the second bound of (6) and K'>=y+3 imply y>=2A-4j+2p_1-4D+q_1+3>=2A-4j+3. This contradicts K'>=y+3 since 16j<=A<2A+6. This excludes D<=0.
+But p_2>=q_2>=2A-j+p_1-D by (5), so p_1+D>=A-2j. The last bound of (6) improves to
+
+    y>=3A-6j+2-4D>=A+2
+
+because j<=A/3 and D<=0. The inward tail beyond y has length n-2 and debt at most A-3. Thus the effective near-root input is >=y-A+3>=5; for positive input F(s)>= (s-3)/2. Consequently D<= (A-y)/2. Substituting into the improved y bound gives
+
+    y>=3A-6j+2-2(A-y)=A-6j+2+2y,
+    y<=6j-A-2<=A-2,
+
+contradicting y>=A+2. No enlarged balance cap and no reroot is needed. This is the key additional rigidity for the larger band.
 
 If D>0, failure of the first recipe implies
 
@@ -137,7 +150,7 @@ We claim every nonempty inward suffix of interior 2 has negative message, and it
 
     q_2+D <= a(M+3)+b(3-M)-6.
 
-If M=0 this is <=3A/2. If M=1 and a<=A/4, the convex function 4a+2A/a-6 on [2,A/4] has maximum A+2. Both contradict q_2+D>=2A-j. The only other power-of-two case is M=1,a=A/2,b=2; then the final near-root pile must be zero for negative message, so D=1. This gives q_2>=2A-j-1>A+3j, already excluded. Hence all suffixes are negative. The deepest pile is a singleton because F(c)<0 for positive c only at c=1. Iterating the low recurrence gives exactly D+q_2=2A-2-alpha_2, where alpha_2 is the penalty of the remaining interior pebbles. The failed first recipe now gives
+If M=0 this is <=3A/2. If M=1 and a<=A/4, the convex function 4a+2A/a-6 on [2,A/4] has maximum A+2. Both contradict q_2+D>=2A-j. The only other power-of-two case is M=1,a=A/2,b=2; then the final near-root pile must be zero for negative message, so D=1. The first failure gives q_2>=2A-j+p_1-1, whereas the threshold for the second recipe is <=A+1+j+2p_1. Their difference is at least A-2j-p_1-2>=A-3j>=0, since p_1<=j-2. Thus the second recipe clears after all. Hence all suffixes are negative. The deepest pile is a singleton because F(c)<0 for positive c only at c=1. Iterating the low recurrence gives exactly D+q_2=2A-2-alpha_2, where alpha_2 is the penalty of the remaining interior pebbles. The failed first recipe now gives
 
     p_1+alpha_2<=j-2.
 
@@ -182,10 +195,19 @@ Thus the new seed is nonclearable for every n>=7 (our classification uses n>=8).
 
 ## 7. Descendants, uniqueness and exact count
 
-A legal descendant of a nonclearable configuration is nonclearable. We verify the converse descriptions used above. For a pure stack of size M=6A-3, if U=M-e and V_r<=M, V_r=M mod 3, first compress the stack to V_r by the legal net-three edge compression, then distribute outwards along distance-monotone paths. This costs V_r-U moves after compression, hence e altogether. The same procedure constructs the near-root part of either far-pattern seed from x0=5A-6, using V_near<=x0 and congruence. It never needs a far vertex since a nonroot pile costs penalty at least 2^l-1, and the relevant near penalty is <=j<=A/16.
+A legal descendant of a nonclearable configuration is nonclearable. We verify the converse descriptions used above. For a pure stack of size M=6A-3, if U=M-e and V_r<=M, V_r=M mod 3, first compress the stack to V_r by the legal net-three edge compression, then distribute outwards along distance-monotone paths. This costs V_r-U moves after compression, hence e altogether. The same procedure constructs the near-root part of either far-pattern seed from x0=5A-6, using V_near<=x0 and congruence. It never needs a far vertex since a nonroot pile costs penalty at least 2^l-1, and the relevant near penalty is <=j<=A/3.
 
-Conversely, no sequence of <=j moves from either far-pattern seed can interact with its far singletons. Before a first interaction they are frozen, and to first reach an occupied far vertex from the root (or to create a movable pile adjacent to it) requires at least A-1 moves: reaching depth n-1 from the stack needs 2^(n-1)-1 moves; moving into it from adjacent depth n-2 needs the same, by pebble ancestry or a geometric weight on the used path. Since j<=A/16<A-1, the far pattern is unchanged. Before that interaction no move reaches the seam. The near weight is nonincreasing and its residue fixed, giving exactly the stated near criterion. Likewise pure-stack descendants by A+j-1 moves cannot use the seam: a first seam crossing needs at least 2^(n+1)-1 moves from the stack. The geometric distance weight and modulo three invariant thus give the pure-stack criterion.
+Conversely, no sequence of <=j moves from either far-pattern seed can interact with its far singletons. Before a first interaction they are frozen, and to first reach an occupied far vertex from the root requires at least A-1 moves: a pebble at depth n-1 from the stack needs 2^(n-1)-1 moves, by its binary ancestry tree. Since j<=A/3<A-1, the far pattern is unchanged. Before that interaction no move reaches the seam. The near weight is nonincreasing and its residue fixed, giving exactly the stated near criterion. Likewise pure-stack descendants by A+j-1 moves cannot use the seam: a first seam crossing needs at least 2^(n+1)-1 moves from the stack. The geometric distance weight and modulo three invariant thus give the pure-stack criterion.
 
 In the pure family the mass off root is at most A+j-1; in the four- and two-seed families it is at most 4+j and 2+(j-2), respectively. These are strictly less than U/2. So the root is unique, the seed types are disjoint (pure descendants cannot have a depth-n singleton), and the reflected two-singleton patterns are distinct. At deficit e from each initial stack or near-stack, the two piles per depth l contribute independently to the penalty via (2^l-1); any unused penalty is a multiple of three, counted by (1-z^3)^(-1). The root mass is then uniquely determined and positive. The far families have 1 or 2 patterns per root. This proves the claimed coefficient formula and exhausts all configurations in the theorem range.
+
+## 8. Independent diagnostic replay
+
+The proof above is analytic apart from the stated fixed tip table and uniform seed exclusion. As a separate diagnostic, [signed-balance replay](../sims/odd-clearing-post-half-diagnostic-agent33.py) independently evaluates the recipes on seeded random and targeted configurations, including exact descendants of all three seed types, near misses, concentrated two-reservoir configurations, general sparse/dense configurations, and exceptional tip patterns. Each successful recipe is audited for exact directed integer balances, last-exit reachability from every occupied or active vertex, and the final adjacent-pair or stack invariant. Its obstruction classification is evaluated independently at the unique dominant root by the seed weights.
+
+    python3 odd-clearing-post-half-diagnostic-agent33.py --trials 10000 --max-n 20
+    post-half signed-balance diagnostic 130000 {'obstruction': 42579, 'single-zero': 6481, 'small-good': 26971, 'large-good': 21301, 'empty-both': 10684, 'cheap': 16460, 'sweep': 2274, 'double-one': 3250} {'pure': 15552, 'four': 17813, 'two': 9214} PASS
+
+Tested script blob e991420905f1cb22a26370c6813c0f45cd4caca3. Every non-obstruction produced a certificate and all classified obstructions were exactly in the three weight families. Samples are not relied upon for completeness. The previous A/16 version is strictly superseded by this A/3 version.
 
 Independent review of this extension and its uniform certificate is requested. The original clearing-number candidate already has both independent mathematical ACCEPTs; external priority is a separate pending gate. This structural theorem does not increment the original-problem count.
