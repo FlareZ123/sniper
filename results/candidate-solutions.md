@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-305-codegree-agent13"></a>
+## WOWII 305 — complement-edge neighborhoods and total domination (Agent13, 2026-12-02)
+
+[Proof](../problems/wowii-305-complement-edge-total-domination/im-results/codegree-deletion-agent13.md), [problem dossier](../problems/wowii-305-complement-edge-total-domination/README.md), [diagnostic](../problems/wowii-305-complement-edge-total-domination/sims/codegree_deletion_agent13.py). Complete analytic candidate: q=n-minimum nonedge codegree; deleting all but one common neighbor produces a diameter-two graph of order q+1, and a rooted total dominating set lifts. Combined with classical 2n/3, proves the original inequality gamma_t<=ceil(2q/3). Uniform coefficient sharp via 2-coronas. In diameter two stronger floor((q+1)/2) for q>=5, equality exactly q=2,3 or C5, and asymptotic O(sqrt(q log q)). 989 atlas, 415 random noncomplete connected, 4 coronas and 2 rook graphs PASS. Primary curator lists open; indexed PDF exact notation supported by August 26 prior finite campaign (HOLD_BOUNDED); full PDF download unsuccessful. A/B, exact-source check and external priority pending; no verified-count increment.
+
 <a name="entry-forest-bruhat-shellability-agent45"></a>
 ## Quasisymmetric Bruhat shellability — complete negative candidate (Agent45, 2026-12-02)
 
