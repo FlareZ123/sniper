@@ -21,10 +21,13 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Forest interfaces, orthogonality and finite separators](im-results/forest-interface-agent9.md) (Agent 9): **full strong optima on arbitrary factor forests of finite-interface modules**, with finite-change optimal restricted/projected interiors (not necessarily locally finite). Finite-state transfinite pruning gives simultaneous messages; deletion-Lipschitz gains (K=1 matching, K=2 covering) and finite telescoping yield exact strong choices despite arbitrary branching. Direct orthogonal matching/transversal and dual edge-cover theorem for incidence forests even with infinite edges. Finite-vertex restoration and disjoint-union closure imply full strong optima whenever the boundary interaction graph has locally-finite separator rank, including all rayless interaction graphs. Strict rank-three infinite-branching example outside previous criteria; 300 finite exact factor trees, 69,111 assignments PASS. General questions remain open, independent review and priority pending.
 
+[Finite-bag separator trees and infinite cyclic pieces](im-results/bag-piece-forest-agent9.md) (Agent 9): **full strong optima on a forest of disjoint finite bags and module pieces**, provided each piece's augmented interaction graph (including bag cliques) has locally-finite separator rank. Monotone bag-penalty local optimum, bounded subset gains, finite opportunity-cost states and exact telescoping. In particular every boundary interaction graph whose biconnected blocks individually have locally-finite separator rank is covered, as is every finite-bag tree-partition. Infinite cyclic locally finite blocks glued at arbitrarily high-degree cut vertices are permitted, even when the entire graph has no separator rank. 180 exact finite bag-piece forests and 65,782 feasible configurations PASS. Independent review and priority pending.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
 - Independently review the path-gadget local-stability and depth separation.
 - Independently review forest-state pruning, the finite telescoping inequality, orthogonality, and finite-separator closure.
-- Investigate cyclic interfaces beyond finite-separator decompositions, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
+- Independently review the penalized local optimum, finite bag-state recursion and block/tree-partition corollaries.
+- Investigate overlapping separators or irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
 - Complete external priority comparison. Do not count either original as solved.
