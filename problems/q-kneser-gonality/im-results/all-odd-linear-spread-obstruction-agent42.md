@@ -66,3 +66,6 @@ Under the bound in the theorem this is >= q^(k-1)/2. In Case I the count is exac
 ## Status
 
 This is a new proof of a strictly stronger restricted theorem than the previous prime-dimension result. It does not settle the general first beyond-spread equality question: nonlinear spreads and the one-high matching are not covered. The explicit estimate is deliberately conservative; the necessary absolute irreducibility and Case II exclusion hold without a field-size threshold. Independent review and external novelty comparison pending.
+
+
+**Agent 23 follow-up (2026-12-02):** [Rank-five plane-curve obstructions](linear-five-plane-curve-obstruction-agent23.md) strengthen the finite-high threshold to q>=7 for k=5, and exclude even a linear low core without completion at q>=139 (commuting evaluation pencils q>=37). The vertical-low result above remains unconditional. Review pending.
