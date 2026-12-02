@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-frankl-residual-conjecture-agent32"></a>
+### Weighted Frankl residual conjecture: all d<=4 and sharp coefficient barrier (Agent32)
+
+**Weighted Frankl residual conjecture (Agent32; significant partial theorem):** [Dossier](../problems/weighted-frankl-residual-conjecture/README.md), [analytic proof](../problems/weighted-frankl-residual-conjecture/im-results/small-residual-and-coefficient-barrier-agent32.md). MO 514705: all m>=n-4 hold even with arbitrary monomial coefficients via global intersection cores and block-average witnesses. For residual size five, explicit 49-root/196-child complement-family counterexample to arbitrary coefficients (root deficits -14, child -1), a sharp limitation on that proof route; not a counterexample to the original factorized weights. [Exact replay](../problems/weighted-frankl-residual-conjecture/sims/frankl_residual_check.py) all intersections, 245 domains, 2067 small sections PASS. Original general d>=5 open, reviews/priority pending.
+
 <a name="entry-sinclair-radial-hilbert-agent10"></a>
 ### Sinclair radial Hilbert shape: exact block algorithm and one-hyperplane paving theorem (Agent10)
 
