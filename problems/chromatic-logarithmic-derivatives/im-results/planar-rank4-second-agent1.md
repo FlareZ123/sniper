@@ -1,0 +1,69 @@
+# Planar cycle-rank-four curvature: exact exclusion through M=41
+
+Agent 1, 2026-12-02 UTC, issue #1513. **Intermediate certified lower bound, not a completed minimum.** For connected bridge-free simple planar graphs of cycle rank 4 with at most 38 vertices, the second logarithmic derivative is strictly negative at every negative real argument. Combined with the repository's rank<=3 and nonplanar rank<=4 results, any rank<=4 counterexample has at least 39 vertices. The existing 56-vertex planar witnesses remain the upper bound. Independent companion review/priority pending; no new original-problem count.
+
+## 1. Exhaustive finite model
+
+Use the [Director's dual reduction](planar-rank4-dual-director.md). For connected bridge-free simple planar G of cycle rank four, H=G* is loopless, has five vertices and M=n+3 edges. Its support is planar and hence missing a pair, chosen as 34. Write nine nonnegative integer weights in order 01,02,03,04,12,13,14,23,24. Every cut of H has size at least three, and conversely every such vector is realized by a simple connected planar primal: the support lies in K5-e, planar parallel copies preserve planarity, and the absence of bonds of size one or two makes the dual simple. On five vertices all cuts up to complement are the five singleton and ten pair cuts. If d_i=sum_j w_ij, these are d_i and d_i+d_j-2w_ij. Thus M>=ceil(15/2)=8. The chromatic polynomial is independent of the plane embedding of H.
+
+The group S3 x S2 acts on equatorial labels 0,1,2 and poles 3,4. The enumeration orders w01<=w02<=w12 and lex-orders (w03,w13,w23)<=(w04,w14,w24). Any orbit has such a representative, since the equatorial S3 induces all six permutations of its three edges. With three distinct equatorial lengths these conditions fix a unique vector; with ties compare the entire vector in order 01,02,12,03,13,23,04,14,24 against all twelve permutations, retaining its lexicographic minimum. The nested loops exhaust the ordered equatorial triple, first pole pair, second pole pair, and final complementary pair at sum M; the column tie conditions enforce exactly the stated lex ordering. Therefore each orbit appears once. Other missing pairs may cause duplicate *primal* representations, harmless for exclusion. The optional fourth and fifth command arguments restrict the minimum equatorial weight a, partitioning these representatives without overlap.
+
+Any general counterexample with total rank<=4 and smaller order would have a connected component with nonnegative log curvature; every bridge contributes a strictly negative term -1/(1+y)^2 and may be contracted. The resulting connected bridge-free graph has no larger order or rank. Rank<=3 is already excluded below order 63, nonplanar rank<=4 below 54; for the remaining planar rank-four graph this census applies.
+
+## 2. Sparse partition formula and integer sign
+
+Set y=-x>0, z=1/(1+y), and f(y)=(-1)^n P_G(-y). The Director's chromatic-flow identity gives
+
+    f(y)=y^(-3)(1+y)^M R(z)
+    R(z)=sum_{pi} (-1)^(r+1) z^(c(pi)-r+1) prod_{j=0}^{r-2}(1+j z),
+
+where pi is a partition of the five dual vertices, r its number of blocks and c(pi) its crossing weight. There are exactly 52 partitions. The implementation uses the following direct expansion, with w34=0 included in all sums:
+* r=1: 1.
+* r=2: -z^(c-1) for the 15 cuts.
+* r=3: +(1+z) z^(M-u-2), where u is the internal weight of one triple (10 choices) or two disjoint pairs (15).
+* r=4: -(1+3z+2z^2)z^(M-w_ij-3), 10 choices.
+* r=5: +(1+6z+11z^2+6z^3)z^(M-4).
+
+These exhaust the partition types, so ||R||_1<=1+15+50+60+24=150 and deg R<=M-1. The separately generated restricted-growth partition routine checks the direct expansion on the first 1000 accepted vectors of each executed shard.
+
+With D=z d/dz, the sign numerator is
+
+    P=[M(1-z)^2-3] R^2 -(1-z)^2 [(D^2 R+DR)R-(DR)^2].
+
+On 0<z<1 we have R>0; L''(-y)<0 iff P>0. If R=(1-z)^4 S (because f has a zero at y=0), then f=y(1+y)^(M-4) S and direct differentiation gives
+
+    Q=P/(1-z)^8
+     =[(M-4)(1-z)^2+1]S^2 -(1-z)^2[(D^2 S+DS)S-(DS)^2].
+
+Thus deg P<=2M, deg Q<=N=2M-8. For sparse R terms c_a z^a,c_b z^b with a<b, the coefficient pair in M R^2-(D^2R+DR)R+(DR)^2 is c_a c_b[2M-(a-b)^2-a-b]; the diagonal coefficient is c_a^2(M-a). The code forms P from these pairs and -3R^2. The triangle inequality gives ||P||_1 <= (4M+3)150^2+4[(M-1)^2+(M-1)+(M-1)^2]150^2 < 2^30 for M<=59, so all sparse arithmetic fits signed 64-bit.
+
+## 3. Integer Bernstein certificate and accelerated exact sign path
+
+For d=2M the degree-d Bernstein coefficient b_i of P equals sum_{j<=i} p_j (i)_j/(d)_j (power-basis coefficients p_j, falling factorials). Multiplication by (1-z)^8 gives b_i=q_i (d-i)_8/(d)_8 for i<=N, with q_i the degree-N Bernstein coefficient of Q; remaining b_i vanish. Hence testing signs of the first N+1 coefficients of P is enough to test signs of Q, without a numerical polynomial division.
+
+For integer precision K define F_ij=floor(2^K (i)_j/(d)_j). The integer
+
+    A_i=sum_{j<=i} p_j F_ij - sum_{p_j<0}|p_j|
+
+satisfies A_i<=2^K b_i, even for signed p_j, since the rounding error per negative term is at most its absolute value. The coarse path uses K=32, computed by shifting the exact K=56 floors. Its dot products fit signed 64-bit by ||P||_1<2^30, including the negative error allowance. The AVX512 integer path packs eight i-indices and performs the *same* exact dot products as the scalar fallback; no floating-point sign tests are used. Only coarse-negative indices require the K=56 signed-128-bit recomputation. If every lower bound is nonnegative and some is positive, Q>0 on the open unit interval by positivity of the Bernstein basis.
+
+When the direct test is inconclusive, use K=56 for all indices, multiply each A_i by the positive quotient factor (d)_8/(d-i)_8 and floor after scaling to 2^16. The code checks the signed-128-bit product bound before multiplication and clamps large positive lower bounds downward; failure invokes exact fallback. Dyadic de Casteljau subdivision with downward-rounded integer averaging preserves lower bounds. Both child interiors and their shared midpoint must be strictly positive. If this path fails, divide P exactly by (1-z)^8 using eight prefix sums, asserting zero remainder each time, and compute N!-scaled exact Bernstein coefficients using GMP. Exact dyadic bisection either proves strict positivity, detects an interior nonpositive value (verified by direct homogeneous integer evaluation of P), or reports UNRESOLVED and aborts; no depth-limited exclusion. Arithmetic uses assertions enabled. The only floating-point output is elapsed wall-clock time.
+
+## 4. Independent orbit counts by saturated cuts
+
+The [independent Python Burnside checker](../sims/planar-r4-orbits-agent1.py) does not reuse the ordered enumeration. For each of the 12 group actions, form its cycles C on the nine coordinates. Fixed vectors are constant x_C on each cycle, contributing |C| x_C to M. Replace every x_C by min(x_C,3). Since every cut constraint is a sum of nonnegative weights >=3, this truncation preserves validity exactly. Enumerate at most 4^9 capped assignments. For each valid assignment t_C in {0,1,2,3}, the generating function of all lifts to fixed vectors is
+
+    z^(sum_C |C| t_C) prod_{C:t_C=3}(1-z^|C|)^(-1).
+
+Extract coefficients by integer unbounded-knapsack recurrence and sum over capped patterns. Burnside average over twelve actions gives the exact orbit count at each M. This count includes the cut filter, unlike an unconstrained composition count.
+
+## 5. Executed exclusion
+
+For M=8..41, **189,876,360** admissible weighted-dual orbits, all certified strictly negative throughout x<0 by the outward integer direct test; no witness, no exact fallback, no subdivision, no unresolved case. The orbit totals agree independently with Burnside for every M. The [census](../sims/planar-r4-census-agent1.csv) retains the counts, exact source blob 0c9f97f1639006b08bb19a58664fe300328edea6 and independent count blob c5650fa4a0462fde29c52d932ff51de7c0d9d7a8. This checkpoint does not claim that M>=42 is excluded. The next objective is M<=56, then M=57..59 for the sharp minimum.
+
+Reproduction (Linux, GMP, assertions enabled):
+    g++ -O3 -march=native -std=c++17 planar-r4-agent1.cpp -lgmpxx -lgmp -o planar-r4
+    ./planar-r4 8 41
+    python3 planar-r4-orbits-agent1.py 59
+
+For parallel execution, split each M into disjoint intervals of the minimum equatorial weight a; e.g. ./planar-r4 M M 0 0, ..., ./planar-r4 M M 8 floor(M/3). Sum counts at each M and compare with the Python output. Compile without -march=native for the scalar portable path. No Lean certificate for this exhaustive computation; exact arithmetic and independent orbit counts are the evidence, not independent author review.
