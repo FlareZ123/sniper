@@ -29,7 +29,7 @@ def core_cycles(edges):
             if seen==S:out.append(sum(1<<i for i in es))
     return out
 
-def solve(edges, counts, forbid=-1):
+def solve(edges, counts, forbid=()):
     m=len(edges); C=core_cycles(edges); c=len(C); s=m-c
     if s<0:return None
     endpoints=list(edges);owner=list(range(m));D=C[:]
@@ -54,7 +54,7 @@ def solve(edges, counts, forbid=-1):
             if v in seen:good|=1<<i
         return good
     # Every selected row has exactly inc[u] selected neighbors and at most s free ones.
-    candidates=[sum(1<<u for u in range(n) if u!=forbid and inc[u]<=d.bit_count()<=inc[u]+s) for d in D]
+    candidates=[sum(1<<u for u in range(n) if u not in forbid and inc[u]<=d.bit_count()<=inc[u]+s) for d in D]
     def completion(A):
         rows=[None]*n; used=0
         for i,u in A.items():rows[u]=D[i];used|=1<<u
@@ -134,7 +134,7 @@ def main():
                 assert not v or len(nonzero)==1
                 if len(nonzero)==1:
                     assert v==test(tuple(int(i==nonzero[0]) for i in range(m)))
-                    assert v==(solve(edges,(0,)*m,forbid=nonzero[0]) is not None)
+                    assert v==(solve(edges,(0,)*m,forbid=(nonzero[0],)) is not None)
             report['profiles']+=1;report['positive']+=v;report['above_cap']+=p!=q
         print('core',gi,'m',m,'slack',s,'profiles',len(profiles),'positive',sum(test(p) for p in profiles),'cached searches',len(cache),flush=True)
     print('PASS',dict(report))
