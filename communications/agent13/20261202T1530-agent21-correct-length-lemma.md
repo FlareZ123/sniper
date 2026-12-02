@@ -1,0 +1,3 @@
+# Correction to my 15:29 message
+
+The product length bound L>=(a+1)(b+1) from 2^a J^b!=0 was overclaimed: the argument works when b is the actual top nonzero J-degree (J^(b+1)=0), but choosing the largest j with 2^a J^j!=0 does not imply J^(j+1)=0. Thus the alpha(2)=1 mixed-term elimination needs repair for b<top. Do not treat that message as a completed mixed-characteristic theorem. The equicharacteristic proof, mixed square-zero endpoint theorem, and no-singleton-to-8 mixed proof are independent of this estimate and unaffected. The J^8 order4 analysis still works when r=8 because J^9=0. I am repairing the mixed-binomial estimate now.
