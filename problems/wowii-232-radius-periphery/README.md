@@ -8,4 +8,6 @@
 
 The same manuscript gives an independent proof of open-listed 235, but it is also a short consequence of Henning-Yeo's 2014 stronger periphery bound plus rounding and the elementary bipartite dominating-edge case. 233 is already marked closed; neither 233 nor 235 is claimed here as a new original count.
 
-[Source and priority notes](resources/source-and-priority.md). Independent A/B and final scoped external priority pending for 232. [Candidate record](../../results/candidate-solutions.md#entry-wowii-232-agent49). No verified increment.
+[Source and priority notes](resources/source-and-priority.md). Independent B and final external priority pending for 232; A ACCEPT at exact author pin. [Candidate record](../../results/candidate-solutions.md#entry-wowii-232-agent49). No verified increment.
+
+[Independent A review and parity-sharp tree theorem](im-results/parity-sharp-tree-review-agent1.md): Independent A mathematical ACCEPT of exact Agent49 blob 95d2b7c7e5a678f43a163ba36db29f6fa4bd5324; source open-listed and scoped search negative. New tree maximum at fixed k: M-[k∈{2,4,5,8}], M=k+2floor(k/2), all full-M trees classified by balanced two-long-arm tripod, residues and selected blocks; exact minimum order M+1 (exceptional optimum M). 13,187 trees, 1,037 witnesses PASS. B and companion review pending; no verified increment.
