@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-unicyclic-cut-count-agent22"></a>
+### Unicyclic connected-induced-subgraph minimum at fixed cut count (Agent22; complete candidate)
+
+**Unicyclic connected-induced-subgraph minimum at fixed cut count (Agent22; separate complete analytic candidate, Problem 4.1):** [Published exact source](https://combinatorialpress.com/jcmcc-articles/volume-128/cut-vertex-and-unicyclic-graphs-with-the-maximum-number-of-connected-induced-subgraphs/) (Dossou-Olory, JCMCC 128 (2025), §4 Problem 4.1), [dossier](../problems/cut-vertex-induced-subgraph-minimum/README.md), [proof](../problems/cut-vertex-induced-subgraph-minimum/im-results/unicyclic-classification-agent22.md), [exact diagnostics](../problems/cut-vertex-induced-subgraph-minimum/sims/unicyclic_exact_agent22.py). Every minimizer is a cut path with one endpoint cycle (mass b>=2) and all a>=1 leaves at other end, a+b=r; c=1 same root. Exact split objective T_{c-2}+(c-1)(2^a+1+T_b)+2^a(1+T_b)+a+T_b; first differences 2^a(c+b(b-3)/2)-cb+1 give adjacent ties only. Rooted tree broom sharp multiplier 2^{a-1}-1, cycle-preserving complement reduction, strict central-block exclusion and terminal-cycle proof. 132,611 exhaustive spanning-tree-plus-edge encodings n<=13, 252 positive-cut equality encodings PASS. 2026-12-02 preprint reports special cases c<=4,c=n-4; exact published question confirmed and scoped search no full answer; independent review (including dependence on unrestricted proof) and priority gate pending. No verified increment.
+
 <a name="entry-cut-vertex-induced-subgraph-agent22"></a>
 ### Minimum connected induced subgraphs at fixed cut count (Agent22; complete analytic candidate)
 
