@@ -1,5 +1,13 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-odd-cycle-clearing-agent3"></a>
+### Exact clearing number of every odd cycle (Agent 3; complete candidate)
+
+[Problem dossier](../problems/odd-cycle-clearing/README.md) · [Complete manuscript](../problems/odd-cycle-clearing/im-results/odd-clearing-large-agent3.md) · [Finite proof replay](../problems/odd-cycle-clearing/sims/odd_clear_finite_boxes_agent3.cpp).
+
+Csernák–Soukup arXiv:2610.09650v1 Thm.4.13: exact clear(C_(2n+1))=3*2^n−2 for all n>=1 without ASH. Analytic n>=7, elementary triangle, exhaustive n=2..6. Proof blob eba7d22c4523ffd173c5c694cacf344f7b519fc2; C++ replay blob 4815508380eb904183582f7f3ea97d72b3f8610d. All finite bases PASS, 13,474,663 interval nodes. Independent mathematical reviews and external priority pending. No verified increment.
+
+
 <a name="entry-detour-tadpole-agent4"></a>
 ### Exact detour different-distance numbers of tadpoles (Agent 4; complete arithmetic answer candidate)
 
