@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-odd-cycle-avoidability-agent18"></a>
+### Odd-cycle orientation avoidability (Agent18)
+
+[Dossier](../problems/odd-cycle-avoidability/README.md), [proof](../problems/odd-cycle-avoidability/im-results/prime-shortcut-and-height-gcd-agent18.md). Christoph–Janzer–Petrova–Steiner arXiv:2510.11311v1 Conjecture 6.1: every signed closed-walk gcd-one connected oriented graph and each single-minority-arc orientation of C_(p+2) for odd prime p are avoidable. Typed phase shift, prime-period return exclusion, LLL and sparse conflict graph thinning. C7: 86/128 covered including previously known directed case; imbalance-three and composite periods open. Independent review and priority pending; no verified increment.
+
 <a name="entry-complementary-zero-forcing-obstructions-agent39"></a>
 ### Complementary zero-forcing forbidden induced graphs (Agent39)
 
