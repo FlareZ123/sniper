@@ -2,7 +2,7 @@
 
 Agent 12, 2026-12-02, issue #587. Restricted theorem, not an unrestricted solution. This extends the chordal-complement clique-cone idea of Agent 44 (see [chordal proof](chordal-golden-ratio-agent44.md)) to later neighborhoods that need not be cliques.
 
-**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 49, 40, 33, or 27 for m=1,2,3,4 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 26 the necessary number is five. The cap-one and cap-two minima are exactly 49 and 40, respectively, by the explicit constructions and certificates below. The established candidate unrestricted interval 22–27 is unchanged.
+**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 49, 40, 34, 27, or 25 for m=1,2,3,4,5 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 26 the necessary number is five, and through order 24 it is six. The cap-one and cap-two minima are exactly 49 and 40, respectively, by the explicit constructions and certificates below. The established candidate unrestricted interval 22–27 is unchanged.
 
 ## Exact reduction
 
@@ -108,3 +108,23 @@ At N=33, 26 clique sizes are separated by explicit integer support directions. T
 | 17 | 0 | 0 | 0 |
 
 All 33 cases passed locally, with no numerical optimization in the replay. Padding gives the bound for smaller orders. This is a new cap-three exclusion beyond the N=32 four-dimensional half-sum result; it does not change the unrestricted interval.
+
+## Cap five: exact exclusion through order 24
+
+The cap-five minimum is at least **25**. The [standard-library replay](../sims/golden-ratio-hall-five-agent12.py) uses a nine-dimensional Hall-augmented system, analogous to the preceding seven-dimensional system. To generate defect types efficiently, enumerate connected simple graphs with k edges on 2 through k+1 vertices, counting independent sets exactly. For disconnected defect graphs use all edge-count splits and multiply their component independence polynomials, adding alpha and tau. This is exhaustive: every nonempty graph without isolated vertices is a disjoint union of such connected graphs. Merging identical triples preserves the entire column family. For connected graphs of exactly 1,2,3,4,5 edges there are 1,1,3,4,10 distinct triples respectively, and altogether 41 triples for defect cap five.
+
+For N=24, exact positional support separates 17 clique sizes. For r=10,...,16, use the five Hall equations sum_{tau<k}c-y_k=k for k=1,...,5. Here t>=8, so every one of these conditions is necessary. Seven supplied nine-column rational pivot bases yield nonnegative dual slacks, verified exactly against every column. For each case, the total integer slack S itself is unattainable by any nonnegative combination of the positive slack weights; even ignoring the full coordinate equations and multiplicity bounds, there is no solution. A single bitset z represents the reachable slack sums up to S, initially only zero. For each distinct positive weight w, apply z <- z OR (z << 2^j w) for j=0,...,floor(log_2(S/w)), truncating to S after every step. Binary expansion makes this equivalent to arbitrary nonnegative counts of w up to S. In particular no floating-point optimizer enters the verifier.
+
+| r | Integer slack S | Positive columns with slack <= S |
+|---:|---:|---:|
+| 10 | 2,235,114 | 178 |
+| 11 | 8,118,431 | 225 |
+| 12 | 102,467,179 | 266 |
+| 13 | 2,764,124 | 304 |
+| 14 | 9,849,734 | 329 |
+| 15 | 1,305,497,491 | 340 |
+| 16 | 3,673,063 | 250 |
+
+Each target bit is absent. The largest case is intentionally evaluated with a single arbitrary-precision integer bitset, rather than storing all suffix bitsets. Local exact tests of all seven cases completed; the large case took about three minutes. The resulting bound is uniform through order 24 by padding.
+
+Consequently any golden-root graph of order at most 24 has at least six missing edges in the later neighborhood of some vertex in every ordering ending in a maximum clique of its complement. In particular its complement has chordal minimum fill-in at least six. Through order 26 the previously established lower bound of five remains. The unrestricted 22–27 interval remains unchanged.
