@@ -1,6 +1,6 @@
-# Maximum-packing contraction and a two-private-swap triple-blocker theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-four theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Section 6 proves a complete additive bound for packing number at most four in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -9,6 +9,8 @@ Let G be a finite simple K5-minor-free graph of girth at least eight and X a non
 If G is planar, for **every** maximum packing P, a triple blocker (a target outside the packing at distance two from at least three packing members) already exists or can be created by replacing at most two members of P with distinct private targets. Each private replacement is a maximum packing exchange. Moreover every maximum packing P has at least five targets outside P with precisely one blocker in P. This is a global restriction with no cap on target or center degrees.
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
+
+**Packing-four theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=4, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least five. The proof in section 6 is analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -102,6 +104,59 @@ This proof covers all cases: a private outside target gives section 3, otherwise
 
 The statement about target-minimality is important: existence of a single maximum packing of rank two in an arbitrary graph does not imply the additive bound. A genuinely hereditary sufficient condition is rank at most two for every maximum packing of every induced target subset (distances measured in the original host). Under this hypothesis the minimum counterexample cannot exist.
 
-## 6. Scope and future use
+## 6. Complete planar packing-four theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. No unrestricted factor-two solution or original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+We prove the stated additive inequality for rho_X<=4. Use section 5's exact subdivision to reduce matching-induced targets to independent targets. If the bound fails, choose a target-minimal planar independent-target counterexample with packing number k<=4, which is legitimate since taking a target subset cannot increase its packing number. Reduce the incidence graph as in section 1. Its parameters satisfy (1)-(3) and the private-cluster matching inequality of section 4.
+
+Choose a maximum packing P with a triple blocker, guaranteed by section 3. Let M be the set of outside targets with at least two blockers; write m=|M|. Each private cluster U_p has a one-center cover. Covering the m remaining targets individually gives gamma_X<=k+m; hence m>=k. For k<=2 a triple blocker is impossible. If k=3, multiply (2) by 3: every multiply blocked target costs at least two units, and a triple costs at least three. Since m>=3, the charge is at least seven, whereas 6k-12=6. This excludes k=3. Thus k=4.
+
+By (2), each multiply blocked target costs at least two units in a total budget 12, and at least one costs at least three. Consequently
+
+    4 <= m <= 5.                                      (4)
+
+Let r1 be the number of outside private targets. The matching estimate (3) gives r1=n-k-m>=6. Thus there is at least one large private cluster (size >=3): otherwise the four clusters have at most four outside private targets. With z,s,l as in section 4, its strengthened matching estimate gives
+
+    m + 4 + s + 2l >=16,
+    r1 >= s + 2l >=12-m.                               (5)
+
+In particular r1>=8 when m=4 and r1>=7 when m=5. Because z+s+l=4, (5) also forces z=0. Thus every private cluster has a nonempty outside part, and its one-center cover is the port common to p and all its private targets. Choose these four private ports once and let a multiply blocked target be *marked* if it is covered by one of them.
+
+We use the following local observation. If a target t in M is not marked, then any conflict of t with an outside private target u in U_p is possible only when p is not in B(t), and only via an external center. Indeed if p is in B(t), their different p-ports give a length-four path through p; a common center would create a cycle of length at most six. If p is not a blocker of t, their common center cannot be the private p-port, and u has no other port. Further, for any p not in B(t), t conflicts with at most one member of U_p: two such members together with t would form a conflict triangle, whose unique common center must be the private p-port (by the girth-eight clique fact); then t would also be blocked by p. Consequently an unmarked t can conflict with at most 4-b(t) outside private targets.
+
+### Case m=4
+
+The four private ports already cover all private clusters. If any target of M is marked, or if any two targets of M conflict, the remaining targets can be covered in at most three additional centers, contradicting gamma_X>=8. Hence M itself is a maximum packing Q, all of its members unmarked. By maximality every outside private target has a conflict with some member of Q. The observation gives
+
+    r1 <= sum_{t in M}(4-b(t)) <= 2+2+2+1 = 7,
+
+since every b(t)>=2 and at least one b(t)>=3. This contradicts r1>=8 in (5).
+
+### Case m=5
+
+The conflict graph induced on M has neither a triangle nor two vertex-disjoint edges: either would cover all five targets in at most three centers (a conflict triangle has a common covering center). It cannot be edgeless because k=4. A nonempty triangle-free graph with matching number one consists of a star and isolated vertices: any two distinct edges intersect, and if they share endpoint v, every other edge must contain v or join their two other endpoints, the latter forming a triangle. Thus removing a suitable star center v leaves an independent set Q=M-{v} of size four.
+
+At most one member of M is marked, since two marked targets would leave only three requiring additional centers. If there is a marked target t, every conflict edge in M must contain t: a conflict edge disjoint from t together with the private-port cover of t would save two centers, again giving at most seven. We may therefore take v=t in this case. In all cases Q is a maximum packing of four unmarked multiply blocked targets. Every outside private target conflicts with some member of Q, and by the local observation all such conflicts go through external centers.
+
+We now keep the degree slack in the Euler charge, rather than only the simplified inequality (2). Let R_M=sum_{t in M}(deg_G(t)-3), R_1=sum_{t private outside P}(deg_G(t)-3). These are nonnegative. No rank-four target is possible when m=5: its six-unit charge plus the other four two-unit charges would exceed 12. Thus r2+r3=5 with r3>=1. In the proof of (2) we have h(t)<=1 for b(t)=2 and h(t)<=3 for b(t)=3. Substituting these into three times (1) gives
+
+    2r2 + 3r3 + R_M + R_1 + 3E + D <=12.
+
+In particular E=0 (all external centers have degree exactly two), and R_M<=2-r3<=1. Each t in M has precisely deg_G(t)-b(t) external neighbors, so the total number of incidences from M to external centers is
+
+    sum_{t in M}(deg_G(t)-b(t)) = r2+R_M
+      <= (5-r3)+(2-r3) <=5.
+
+Since Q is unmarked and external centers have degree two, each private target conflicted with Q needs an external incidence from Q whose other endpoint is that private target. One incidence can serve at most one such private target. Hence r1<=5, contradicting (5), which requires at least seven.
+
+Both possible values of m are impossible. This proves gamma_X<=2rho_X-1 for every nonempty planar girth-eight independent or matching-induced target set of packing number at most four.
+
+**Useful general strengthening of the charge.** For later larger-packing arguments, write e_M=sum_{t in M}(deg_G(t)-b(t)) and a(t)=deg_G(t)-b(t). At a multiply blocked target with b=2 the scaled corner charge is at least 1+a(t). For b>=3 it is at least 3(b-2)+a(t), with one additional unit if a(t)>0 (then h(t)<=b-1). Thus
+
+    r2 + 3 sum_{i>=3}(i-2)r_i + e_M + R_1 + 3E + D
+      + |{t in M:b(t)>=3 and a(t)>0}| <=6k-12.          (6)
+
+For any maximum packing Q contained in M and consisting only of unmarked targets, the private-target observation generalizes to r1<=sum_{t in Q}(k-b(t)). Also r1<=e_M+E: every external center adjacent to Q has at most one Q neighbor, so it can cover at most deg(c)-1 private targets by Q-conflicts; sum this bound over such centers, using their Q-incidences and the total external excess E. These two global inequalities can be combined with (6) even when external degrees are not bounded.
+
+## 7. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-four theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
