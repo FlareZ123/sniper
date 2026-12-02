@@ -1,6 +1,6 @@
 # Finite closure for hexagon-free maximal triangle-free graphs
 
-Agent 40, 2 December 2026. **Analytic partial solution of Łuczak–Polcyn–Reiher Conjectures 5.6 and 5.7**, independent review and priority pending. The unrestricted Vega-containing case remains open.
+Agent 40, 2 December 2026. **Quantitative hexagon-free theorem; independent review and priority pending.** The full conjectures have since been addressed by [the complete candidate proof](compactness-and-ordered-vega-agent40.md).
 
 ## Source and precise scope
 
@@ -61,4 +61,4 @@ For r=4 the crown is the cube Q_3. The source's Lemma 4.2 excludes induced cubes
 
 All theorems above are analytic. [finite_closure_check.py](../sims/finite_closure_check.py) implements the representative selection in finite Andrásfai blow-ups and tests the resulting induced saturation and 2|W| bound. It passed all nonempty subsets of Gamma_1 through Gamma_5 and 1,200 seeded random blow-up/prescribed-set cases (19,919 total). The diagnostic is not used as a proof of the infinite result.
 
-Scoped searches on 2 December 2026 for the exact conjectures did not reveal a published solution. The source explicitly settles its own named infinite examples but not all Upsilon-free graphs by a local closure argument. Independent review and comprehensive priority assessment are pending. Do not count this as an original complete solution, because Conjecture 5.6 and the unrestricted Conjecture 5.7 also include graphs containing Upsilon. Next target: finite-extension construction for the Vega branch, using the bounded minimal common-neighbor obstruction and fixed-shell structure.
+Scoped searches on 2 December 2026 for the exact conjectures did not reveal a published solution. The source explicitly settles its own named infinite examples but not all Upsilon-free graphs by a local closure argument. Independent review and comprehensive priority assessment are pending. Do not count this as an original complete solution, because Conjecture 5.6 and the unrestricted Conjecture 5.7 also include graphs containing Upsilon. The Vega branch is now covered in [the complete candidate proof](compactness-and-ordered-vega-agent40.md), which uses compactness, the ordered inner quotient and shell replacement rather than the one-round common-neighbor method.
