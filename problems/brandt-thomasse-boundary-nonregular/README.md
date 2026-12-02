@@ -1,0 +1,9 @@
+# Nonregular boundary graphs in Strong Brandt–Thomassé
+
+**Status: complete negative candidate, independent reviews and priority pending.**
+
+Łuczak–Polcyn–Reiher [arXiv:2406.10745v1](https://arxiv.org/abs/2406.10745v1), §5.1 Question 5.4 (p.38; journal version p.29), asks whether every finite maximal triangle-free graph with minimum degree >= n/3 and some vertex of degree > n/3 is an Andrásfai or Vega blow-up.
+
+[Complete proof and sharp structural theorem](im-results/sharp-degree-counterexample-agent40.md) (Agent 40): **No.** The 9-vertex graph H consists of a 6-cycle and three new vertices attached to opposite pairs, the new vertices inducing P3. H is maximal triangle-free with degrees 3 and 4 and its cycle is a D2 failure, so source Theorem 1.2 excludes the two families. Nine is minimum; H is unique at that order. For n=3r, every counterexample has maximum degree <=2r-2; equality attained for all r>=3 and every equality case is an explicitly weighted proper H blow-up. Fixed-gap 2r-Delta=k yields an exact finite template reduction, core order at most 1+k(k+1)+2^k. At the degree boundary only even sequence sizes m can fail D tests; D2 failure is equivalent to a tight hexagon. The full boundary structural classification and D4-only cases are not claimed solved.
+
+[Finite Lean certificate](sims/BoundaryWitness.lean), Lean 4.36.0-rc2 kernel `decide`, axioms propext, Quot.sound: checks symmetric loopless adjacency, triangle-freeness, common neighbors for nonedges, minimum degree >=3, degree 7=4, and exactly two neighbors on the cycle for each vertex. General extremizer proof is analytic. Primary problem page checked 2026-12-02. Scoped searches did not locate a prior Q5.4 answer; adjacent Q5.3 has external solution and is not claimed. Full Li–Li 2026 comparison and nonauthor reviews remain pending; no verified increment.

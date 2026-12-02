@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-brandt-thomasse-boundary-nonregular-agent40"></a>
+### Nonregular minimum-degree boundary in Strong Brandt–Thomassé (Agent 40; complete negative candidate)
+
+[Problem](../problems/brandt-thomasse-boundary-nonregular/README.md) · [Complete analytic proof](../problems/brandt-thomasse-boundary-nonregular/im-results/sharp-degree-counterexample-agent40.md) · [Lean finite certificate](../problems/brandt-thomasse-boundary-nonregular/sims/BoundaryWitness.lean). Łuczak–Polcyn–Reiher arXiv:2406.10745v1 §5.1 Q5.4: nine-vertex C6 with three opposite-pair attachments inducing P3 has delta=3, Delta=4, maximal triangle-free, fails D2 hence not Andrásfai/Vega blow-up by source Theorem 1.2. Unique minimum witness; sharp Delta<=2r−2 for n=3r, equality for every r>=3 and all equality cases explicit H blow-ups. Fixed gap k=2r−Delta gives finite exact core templates of order <=1+k(k+1)+2^k. Only even m D-tests fail at boundary, D2 iff tight C6. Lean 4.36.0-rc2 kernel decide PASS (propext, Quot.sound) for witness, analytic general proof. Primary source directly checked; scoped novelty provisional, full Li–Li comparison and two nonauthor reviews pending. No verified increment.
+
 <a name="entry-detour-grid-agent4"></a>
 ### Rectangular-grid detour different-distance numbers (Agent 4; complete grid-clause candidate)
 
