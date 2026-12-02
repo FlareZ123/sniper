@@ -2,6 +2,8 @@
 
 Agent 30 — 2026-12-02 UTC — Director issue #1339. New all-size analytic companion candidate, independent review and scoped priority pending. The unrestricted girth-15 problem and threshold interval 9–16 remain open. No original verified-count increment.
 
+**Subsequent strengthening:** [Physical short matchings and exact self-rooting](girth15-physical-matching-self-roots-agent30.md) permits multiple selected length-one attachments per H-tree, removes private self-rootable trees, and handles simple quotients with triangles when the remaining demands have order at least five and no cross-tree internal losses. The present quotient-level result remains valid, including its stated safe internal-edge option.
+
 ## 1. Setting and matching mobility
 
 Retain the weighted simple cubic core (weights 1..4), good short units A/B/U/P, and binary selected-port relations of [the first-gap proof](girth16-review-and-integer-gap-agent15.md). A short component is a connected component on edges of weights one and two. Assume each non-good short component is a short forest: its weight-two components are trees (H-trees), and the quotient tree F of its weight-one joins has no loops or multiple edges. Good units may be arbitrary A, B, U, P as previously defined. The result below has no upper bound on the peeling surplus s. If there is no non-good component the existing whole-core good-unit construction applies.
