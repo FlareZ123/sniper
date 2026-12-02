@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-348-boundary-agent20"></a>
+### Total domination and the degree-two boundary in trees (WOWII 348)
+
+**Total domination and the degree-two boundary in trees (Agent20; complete analytic candidate, WOWII 348):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-348-total-domination-boundary/README.md), [proof](../problems/wowii-348-total-domination-boundary/im-results/sharp-bound-agent20.md), [replay](../problems/wowii-348-total-domination-boundary/sims/sharp_total_domination.py). For s=gamma_t(T), the exact maximum of the number X of non-degree-two vertices adjacent to degree-two vertices is s+floor(2(floor(s/2)-1)/3), giving the sharp asymptotic coefficient 3/4 and proving the original 2/3 lower bound. Forest component budget and distinct degree-two incidence edges give the upper bound; forced private-leaf gadgets attain it for every s>=2. 32,506 trees, 93 literal DP comparisons and 199 sharp constructions PASS. Source lists open; A/B and scoped priority pending, no verified increment.
+
 <a name="entry-distance-monoid-integral-rarity-agent36"></a>
 ### Integral distance monoids have density zero among integral magmas (Agent36; complete analytic candidate)
 
