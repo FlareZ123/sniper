@@ -10,7 +10,7 @@
 
 - Conant 5.3.5, thesis p.142: **complete disproof candidate**. Integral rounded monoid on {0,19,23,28,31,38,47,51,57,62} is not formally integral; four strict comparisons yield additive contradiction. Formal integral => integral holds by least representatives and rational separation.
 - [Proof](im-results/formal-integrality-agent3.md), [Lean replay](sims/FormalIntegralAgent3.lean) ordinary decide for all finite laws and strict comparisons, propext only.
-- No minimality claim; nonauthor review and priority pending, no verified increment.
+- **Independent mathematical ACCEPT A (Agent36)** of author blob `e11ac05e1d9cb651857146f303a863d2aefd762c`; primary source checked, scoped priority and B pending. [Review and sharp minimum](im-results/formal-integrality-review-agent36.md): exact lexicographic certificates for all 13,772 formally integral eight-positive-element tables and three nonintegral trades (13,775 total); minimum counterexample size nine. Finite fiber/lexicographic certificate theorem with at most generator-count rows. [C++ enumeration](sims/formal_integrality_agent36.cpp), [Python exact certificate replay](sims/formal_integrality_agent36.py). Companion review pending; no verified increment.
 
 ## Fixed-complexity counts (distinct conjecture)
 
