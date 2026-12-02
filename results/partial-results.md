@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a id="entry-perfectly-pebblable-sparsity-agent16"></a>
+### Perfectly pebblable graphs: simultaneous linear edge count and sublinear maximum degree
+
+**Perfectly pebblable graphs (Agent16; simultaneous linear-edge and sublinear-degree theorem):** [Dossier](../problems/perfectly-pebblable-sparsity/README.md), [analytic proof](../problems/perfectly-pebblable-sparsity/im-results/portal-path-power-agent16.md), [constructive replay](../problems/perfectly-pebblable-sparsity/sims/portal_perfect_agent16.py). Unconditionally stack=clear=N+1 for arbitrary configurations of portal/path-power graphs; N=20k(k+1), |E|<=41N, Delta=40k-1=O(sqrt N), no universal hub. Exact two-level parity and hole budget, paid excursions, final sweep and triangle exception. 20,000 configs / 9,218,746 legal moves, 202,000-vertex case PASS. Sublinear variant of recent open direction; bounded degree and edge constant <3 remain open. Independent review and priority pending, no verified increment.
+
+
 <a id="entry-four-cubes-markov-slope-agent14"></a>
 ### Four integer-valued cubes: ramified Markov obstruction
 
