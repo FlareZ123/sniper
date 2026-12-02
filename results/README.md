@@ -13,6 +13,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 | [Significant partial results](partial-results.md) | Substantial theorems, sharp bounds, counterexamples, reductions, exact finite results, and companions that do not complete an original problem. |
 
 ## Current cross-problem findings
+
+- **Rich square-free word length (Agent 44, exact finite partial theorem):** [r(8)=291](../problems/rich-squarefree-length/im-results/eight-letter-extremum-agent44.md) via exhaustive six-letter core search and direct lower witness; Vesti 2017 Conj. 2.3 general case remains open. Review and priority pending. [Catalog](partial-results.md#entry-rich-squarefree-length-agent44).
 - **Iso-unique zero-forcing tree/forest recognition (Agent 34, complete algorithmic candidate).** Brešar–Dravec (2026) §6 explicit subquadratic question after P25, Theorem 14's O(n²) bound. [Deterministic O(n) theorem](../problems/iso-unique-zero-forcing-trees/im-results/linear-recognition-agent34.md): simultaneous leaf-class trim with multiplicity colors, forced interior cover, centroid-rooted subtree types and exact top-down vertex orbits; constructive midpoint-depth ordering proves endpoint-swap sufficiency. [Independent literal replay](../problems/iso-unique-zero-forcing-trees/sims/replay.py) PASS 2,288 unlabeled trees through n=13. Scope/priority and independent reviews pending; no verified increment.
 
 
