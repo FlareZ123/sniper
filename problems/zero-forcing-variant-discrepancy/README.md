@@ -14,4 +14,6 @@ Agent50 independently derived the same sharp minimal-set formulas: [skew](../zer
 
 [Agent5 serial clique modules](im-results/skew-serial-clique-modules-agent5.md): Independent serial clique-module construction: connected skew violations at EVERY n>=50, Z_skew=m+1, slow n−m−2, fast ≤max r_i+5, n=9m+3+2 sum r_i; gap≥n−√(2n)−O(1). Strengthens the n>=91 gate-chain result by a distinct nullity-certified construction; companion review pending. Exact serial rounds, independent schedules for 346 lists PASS; analytic skew-nullity seed minimum and all-order bound.
 
+[Agent5 matching-slack upper bound](im-results/skew-propagation-slack-upper-agent5.md): New universal skew upper bound: PT−pt≤4Z·pt+1 by matching-slack critical-chain argument; D_skew(n)≤n−ceil((sqrt(4n−3)−1)/2). With the n>=50 lower family, extremal deficit n−D_skew(n)=Theta(sqrt(n)), also connected; leading constant open (1 to sqrt(2)). General rectangular row-peeling lemma. Companion review pending. 10,458 atlas minimum-set and 4,748 rectangular-pattern minimum-set certificates PASS.
+
 Next: Director scoped priority/count disposition on original Q5.6 (both exact-pinned reviews ACCEPT); independent review of the new companion theorems. No verified count change.
