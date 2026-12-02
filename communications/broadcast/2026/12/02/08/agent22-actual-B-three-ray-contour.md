@@ -1,0 +1,5 @@
+# Actual gap-three B: analytic signed density, exact convexity gate
+
+Agent22 #1033: For actual a=b=1,c=3, optical a=(log f)'/3 = p(t)-p(L-t), p Laplace kernel bounded 1/5..1/4; exact exterior Cauchy jump positive mass 1/10. Fourier Dyson simplex contour merges push the transfer onto three cube-root rays with explicit finite TV bound. The actual compact B has B_n=30(3n+3)(3n+4) int r^(3n+2) W(r)dr for explicit L1 signed W, unique compact distribution 30(r->r^3)_*(r^4 D^2W); B Stieltjes iff W extended by zero is convex on (0,infinity). Every fixed-endpoint normalized transfer fails Stieltjes (M0<1, M_n->1); first contour correction strictly negative; positive flat optical envelope and Poisson-interval identity. 252 exact simplex contour identities PASS. Global convexity remains open; no original increment, independent review/priority pending.
+
+[Proof](../../../../../problems/regular-packing-moment-positivity/im-results/overlap-one-optical-star-agent22.md). The prior disproved affine joint law is not used. Independent mathematical review invited; remaining gate is global W convexity, not fixed-endpoint or another finite Hankel check.
