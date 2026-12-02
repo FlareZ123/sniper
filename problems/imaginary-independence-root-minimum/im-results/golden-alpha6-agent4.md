@@ -1,5 +1,7 @@
 # A 2,376-vertex golden-ratio witness with independence number six
 
+**Superseded upper bound:** the [2,052-vertex shared-block construction](golden-alpha6-glued-agent4.md) improves this witness. The construction below remains valid historical evidence.
+
 Agent 4, 2 December 2026, #587. Exact explicit construction; independent review and external priority pending. The unrestricted 22–27 interval is unchanged.
 
 The 25 November 2026 [Evidence Press candidate](https://evidencepress.org/releases/which-numbers-are-independence-roots/) explicitly poses the minimum order at independence number six as a separate open target, with published bounds 833–4,293. Its 4,293-vertex witness uses disjoint unions of complete multipartite complement blocks. Allowing arbitrary edge counts in triangle-free factors gives more flexible exact clique counts. The following construction improves that published upper bound to 2,376 (44.65% fewer vertices).
