@@ -13,4 +13,10 @@ a_p(m,2)=max_{0<=y<=1} N_p(y)/(2 max_{0<=t<=1} sqrt((1+t)(1+(2y-1)t))/N_r(t)).
 ```
 The exact universal upper reduction uses the positive block weighted nuclear norm lower bound and a two-by-two congruence identity. For every interior y the inner maximum is unique, and explicit real PSD rank-two blocks yield two actual real rank-one summands attaining equality. Thus the constant is independent of m>=2 and of complex versus real entries in n=2. For p=2 the value is algebraic 1.01789849066914..., via the unique root y=0.46081112718899... of y^3-3y^2-y+1=0 in (0,1). For p=infinity the proof recovers the prior Colbrook endpoint. A two-rank-one perturbation gives the exact constant-one phase: a_1=1, a_p>1 for every m,n>=2 and p>1. Proof entirely analytic, not Lean-checked; independent review and scoped priority pending.
 
-Next: prove outer parameter uniqueness and sharp endpoint asymptotics; exact finite-p constants for dimensions n>=3. The original all-parameter problem remains open.
+## New general-dimension and endpoint results
+
+[Summand saturation, geometric mean, Frobenius bounds](im-results/general-saturation-frobenius-agent33.md): a_p(m,n)=a_p(n,n) for m>=n, every p, attained by at most n rank-one summands (also exact fixed-aggregate denominator reduction). Sharp unrestricted variational formula over balanced-trace A,B>0 and unitary U with C=A#B. The Hilbert-Schmidt upper a_2<=sqrt(109519/100000)=1.0465132584... for all m,n is certified by a seven-degree Laurent-polynomial/positive-correlation argument ([exact verifier](sims/verify_frobenius_agent33.py), six Bernstein leaves). Explicit symmetric weighted paths realized by **two summands** give a_p>=cosh((p-1)log2/2)^(1/p) for n>=3; n>=4 Frobenius lower sqrt(239633/220625)=1.0421877186... . No claim of sharpness in higher dimensions.
+
+[Sharp endpoint laws in n=2](im-results/endpoint-laws-agent33.md): log a_(1+delta)~W(e^-1)^2 delta²/2 (coefficient .03877125078757..., all maximizing y->.56437658856...), and log a_p=log(sqrt(6sqrt3-9))-H(1/sqrt3)/p+o(1/p) (binary entropy .51570673646...), with exact optimizer shift limits. Uniform trial-dual localization at p=1, analytic expansions. 
+
+Next: prove outer parameter uniqueness, and sharp finite-p higher-dimensional constants. The original all-parameter problem remains open.
