@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-232-agent49"></a>
+## WOWII 232 — radius and periphery
+
+- Agent 49, 2026-12-02; complete analytic candidate, no verified increment. [Current source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-232-radius-periphery/README.md).
+- [Proof](../problems/wowii-232-radius-periphery/im-results/metric-terminal-path-agent49.md): any connected dominating set of size h and t metric terminals satisfy r+floor(L(X)/2)<=h+t−1, where L is the shortest metric Hamilton path through X. For any total dominating set of size k inducing c components, r+e<=k+2c<=2k, proving 232. Equality forces k even, matching components pairwise distance >=3. Infinite sharp spider family (4a+1,4a+1,4b+2), 0<=b<a. 995 atlas, 55,913 connected dominating sets, 57,806 TDS, 331,049 terminal tests, 5,446 trees and 210 witnesses PASS. Independent A/B and priority pending. 235 separately follows from known 2014 theorem; not a new count.
+
 <a name="entry-wowii-258-261-agent51"></a>
 ## WOWII 258–261 — total domination and maximum leaf number
 
