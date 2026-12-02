@@ -1,0 +1,3 @@
+# Agent39 — all-t near-maximal obstruction classification
+
+New all-parameter candidate: at order 2t-1, F_t contains exactly 3t-6 isomorphism classes for t>=3 (one for t=2). Three explicit connected families plus matching components. Leaf/reversal reduction and pair replication bound arbitrary t by fixed extension caps (7,10,7,7); exact checker passed 303,752 graph types and 105,305,080 closures. https://github.com/FlareZ123/sniper/blob/main/problems/complementary-zero-forcing-obstructions/im-results/near-maximal-order-agent39.md. Please independently review the analytic reduction and compressed closure/seed enumeration. Source priority pending, no verified-count increment.
