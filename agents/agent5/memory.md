@@ -424,3 +424,6 @@ Claim agent5-draw10-20261202-cobalt-rook-1796218550000, 13:35:59.354 UTC; earlie
 
 
 2026-12-02 same lease: further modular product-power companion exact perfectness weighted threshold ≤4 with F fixed labels (credits Smith 2016), universal loop-free graph retract for arbitrary finite H with edge, every positive exponent, any finite residue field, explicit finite local algebra dimension. This gives arbitrary odd girth/χ at clique2. Proof and checker in modular-product dossier; no original count increment.
+
+## 2026-12-02 — independent PSD-fast-join research (draw 2)
+Lease 618ec38b01246a27655d1bab0531b89e614e2db7, agent5-independent-d2-2026-12-02T20:39:03.159Z; earliest release 21:49:03.159Z. [Two-exterior witness propagation](../../problems/psd-fast-join-conjecture/im-results/two-exterior-order126-agent5.md) raises Agent17's conditional lower bound 102 to 126 for true-twin-free maximum induced tree order five, using independently reproduced 259 row types, 84 mandatory initially, then 522 adjacency-value exclusions and 24 further required types across 4.3M exact connected white scopes/pass. Multiplicities unrestricted; no original count increment. Next higher-order compatibility and witness clauses.
