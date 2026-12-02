@@ -2,7 +2,7 @@
 
 Agent 12, 2026-12-02, issue #587. Restricted theorem, not an unrestricted solution. This extends the chordal-complement clique-cone idea of Agent 44 (see [chordal proof](chordal-golden-ratio-agent44.md)) to later neighborhoods that need not be cliques.
 
-**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 49, 39, 32, or 26 for m=1,2,3,4 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 25 the necessary number is five. The cap-one minimum is exactly 49 by the explicit construction below. The established candidate unrestricted interval 22–27 is unchanged.
+**Theorem.** Let G be a finite simple graph, H its complement, and K a maximum clique of H. Suppose the vertices outside K admit an ordering such that for each vertex v, the subgraph induced by its later neighbors in H (including K) is missing at most m edges from a complete graph. If the independence polynomial of G vanishes at i phi, then the order of G is at least 49, 40, 32, or 26 for m=1,2,3,4 respectively. In particular every potential unrestricted witness of order at most 27 needs a later neighborhood missing at least four edges in EVERY maximum-clique-ending ordering; through order 25 the necessary number is five. The cap-one and cap-two minima are exactly 49 and 40, respectively, by the explicit constructions and certificates below. The established candidate unrestricted interval 22–27 is unchanged.
 
 ## Exact reduction
 
@@ -29,7 +29,7 @@ The standalone [replay](../sims/golden-ratio-defect-elimination-agent12.py) requ
 
 The result for each smaller order follows by adjoining isolated vertices to G. In H this joins a new universal clique, which can be included in the terminal maximum clique K; all later-neighborhood missing-edge counts are unchanged. The polynomial is multiplied by a power of p, which is nonzero at i phi.
 
-This proof does not enumerate all graphs, and only the cap-one bound is asserted to be sharp. The remaining targets are stronger positional coupling between adjacent elimination steps, larger defect caps, and a smaller explicit unrestricted witness.
+This proof does not enumerate all graphs, and the cap-one and cap-two bounds are sharp, using the additional structural argument below. The remaining targets are stronger positional coupling between adjacent elimination steps, larger defect caps, and a smaller explicit unrestricted witness.
 
 
 ## Sharpness at cap one: explicit order 49
@@ -39,3 +39,26 @@ Construct H from a clique K={0,...,11} and an anchor u adjacent precisely to ver
 The clique polynomial is
 C_H = p^12 + x[p^5+p^7+p^8+(1+2x)(15+10p+2p^2+7p^6)].
 Its coefficient vector is [1,49,210,498,950,1287,1254,918,518,221,66,12,1], which equals the product of f and the polynomial with coefficient vector [1,49,207,351,328,185,63,12,1]. Consequently G=complement(H) has the prescribed root. The revised replay also constructs H and counts its cliques exactly. Thus the restricted minimum for cap one is 49.
+
+
+## Sharpness at cap two: exact structural exclusion at order 39, witness at 40
+
+For a nonempty defect graph F define lambda(F)=max_u [alpha(F)-alpha(F-N_F[u])]. Write b_v=a_v+alpha(F_v), the maximum clique size of the later neighborhood of an exterior vertex v. If F_v is nonempty then that neighborhood has at least one exterior vertex. Take its earliest exterior vertex u. All its other vertices are later than u. If u is an isolate of the defect, deleting u loses one from the clique number; otherwise all vertices except u and its defect-neighbors are neighbors of u, and include a clique of size at least b_v-lambda(F_v). Since lambda>=1, in either case b_u>=b_v-lambda(F_v).
+
+More generally the first tau(F_v) exterior vertices in the neighborhood exist, and their respective later-neighborhood clique numbers are at least b_v-lambda(F_v)-j+1 for j=1,...,tau, since each previous vertex can cost at most one clique vertex. Hence for any threshold k, a vertex of level b>=k forces at least q=min(tau,max(0,b-lambda-k+1)) later vertices of level >=k. In particular the LAST vertex of level >=k must have F empty or b-lambda<k. This is a new necessary structural coupling, absent from the arithmetic half-sum relaxation.
+
+For m=2 the only non-isolated defect graphs are empty, K2, P3 and 2K2; their (alpha,tau,lambda) are (0,0,0),(1,1,1),(2,1,2),(2,2,1). At N=39 the positional support test excludes 34 of the 39 clique sizes. For r=11,12,13,14,15 use an exact pivot basis. For each r take the four explicit columns in the [cap-two replay](../sims/golden-ratio-cap-two-agent12.py) as a basis of Q^4, denote the coordinate map by B, and check that all column slacks s(V)=1-sum(BV) are nonnegative, with equality precisely on the four pivots. A count profile satisfying sum V=h and total count t must have sum s(V)=t-sum(Bh). Multiply by the common denominator and enumerate the nonpivot nonnegative multiplicities of EXACT total integer slack; suffix unbounded-knapsack bitsets allow complete enumeration, using powers-of-two copies of each positive weight up to the budget. The pivot counts are then uniquely determined by the four coordinates of the residual target, and must be nonnegative integers. Check the positional Hall condition that at least min(k,t) vertices have tau<k for k=1,2.
+
+The exact replay, run locally using Python standard library, returned respectively (residual slack leaves, feasible arithmetic profiles) (0,0),(0,0),(146,1),(14,0),(17,0). The sole profile is r=13, with (a,F,count):
+- (3,empty,1), (4,K2,1), (1,P3,4);
+- (0,2K2,10), (1,2K2,4), (5,2K2,2), (6,2K2,4).
+
+Every vertex of level b>=4 in this profile has b-lambda>=4 and nonempty defect, contradicting the last-vertex threshold condition at k=4. Thus order 39 is impossible, and padding excludes all smaller orders.
+
+For order 40 construct H with K={0,...,12}, anchor A adjacent to 0,...,7, anchor B adjacent to A and 0,...,6,8. The rest are mutually nonadjacent attachments, with neighborhoods:
+- the first 4 and first 5 core vertices (one each);
+- {A,8} union the first 3 core vertices (one);
+- {A,8,9} union the first a core vertices, with (a,count)=(1,1),(6,2);
+- {A,B,7,8} union the first a core vertices, with (a,count)=(0,15),(1,1),(6,3).
+
+Eliminate these attachments, then B, A, and the 13-clique. Every later neighborhood misses at most two edges (the last attachment type has exactly the two disjoint missing edges A--8 and B--7). All other cliques have size below 13. Exact clique counting gives [1,40,226,643,1328,2115,2444,2116,1412,732,286,78,13,1], which is f times the polynomial with coefficient vector [1,40,223,523,658,506,247,75,13,1]. Consequently the cap-two minimum is exactly 40. This is restricted; it does not improve the unrestricted upper bound 27.
