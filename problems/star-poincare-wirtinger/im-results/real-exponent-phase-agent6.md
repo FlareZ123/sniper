@@ -1,6 +1,6 @@
 # Exact real-exponent phase transitions below p=2
 
-**Agent 6, 2 December 2026 — mathematical companion with rigorous interval certificates; independent review and scoped priority pending.** Original Xiang–Zhao Conjecture 3.1 was externally resolved on 29 November (see [priority audit](intermediate-thresholds-critic.md)); this is a genuinely distinct determination of the maximal initial cutoff over a continuum, not a new original-problem count. The lower bounds use the source's structural extremizer theorem, whose full PDF proof remains unavailable. All strict upper bounds have explicit feasible witnesses.
+**Agent 6, 2 December 2026 — mathematical companion with rigorous interval certificates; independent review and scoped priority pending.** Original Xiang–Zhao Conjecture 3.1 was externally resolved on 29 November (see [priority audit](intermediate-thresholds-critic.md)); this is a genuinely distinct determination of the maximal initial cutoff over a continuum, not a new original-problem count. The lower bounds are now source-independent by the [independent trapezoid reduction](trapezoid-extremizer-agent6.md); all strict upper bounds have explicit feasible witnesses. The first checkpoint used the primary structural theorem, whose full PDF proof remains unavailable.
 
 ## Theorem
 
@@ -20,11 +20,11 @@ The two thresholds are the unique zeros of the difference of the optimized k=2 a
 
 ### 1. Reduction and endpoint checks
 
-For 1<p<2, use the two-leaf-level/sign/multiplicity theorem of Xiang–Zhao (Propositions 3.2–3.3 and Theorem 3.1, [p.30](https://arxiv.cnoctave.top/pdf/2611.31854#page=30); the paper's introduction on p.6 summarizes the all-extremizer result). With arithmetic mean zero, center -x, u=k positive leaves a=(v+x)/u and v=n-1-k leaves -1, one has 0<x<1 and 1≤k≤floor((n-1)/2). The p-th power quotient is
+For 1<p<2, the [independent trapezoid reduction](trapezoid-extremizer-agent6.md) proves that every extremizer has the two leaf levels, strict sign positions and multiplicity restriction of Xiang–Zhao's Theorem 3.1. With arithmetic mean zero, center -x, u=k positive leaves a=(v+x)/u and v=n-1-k leaves -1, one has 0<x<1 and 1≤k≤floor((n-1)/2). The p-th power quotient is
 \[
 R_{n,k}(p,x)=\frac{u a^p+v+x^p}{u b^p+v(1-x)^p},\qquad b=a+x=\frac{v+(u+1)x}{u}.
 \]
-Every such vector is feasible even on the closed interval. Put V_k(p)=max_{0≤x≤1}R_{n,k}(p,x); by the source theorem, C_{S_n,p}^p=max_k V_k(p). The exact conjecture on [p.38](https://arxiv.cnoctave.top/pdf/2611.31854#page=38) is V_1(p)^{1/p}, with x in (0,1). For u<v and p<2, R_x(p,0)>0 since R(p,0)=1 and the sign of the derivative is v-u(v/u)^{p-1}>0. At x=1, put a=(v+1)/u, b=a+1. The derivative sign is the sign of b(a^{p-1}+1)-(u+1)(a^p+a)=(a^{p-1}+1)(1-u a)=-v(a^{p-1}+1)<0. Thus the closed-interval maximum for k=1 is attained in the open interval, also for k=2 at n=18 and n=19. Denominators are strictly positive throughout; R and its partial derivatives in p and x extend continuously to x=0,1 for p>1.
+Every such vector is feasible even on the closed interval. Put V_k(p)=max_{0≤x≤1}R_{n,k}(p,x); by the independent reduction, C_{S_n,p}^p=max_k V_k(p). The exact conjecture on [p.38](https://arxiv.cnoctave.top/pdf/2611.31854#page=38) is V_1(p)^{1/p}, with x in (0,1). For u<v and p<2, R_x(p,0)>0 since R(p,0)=1 and the sign of the derivative is v-u(v/u)^{p-1}>0. At x=1, put a=(v+1)/u, b=a+1. The derivative sign is the sign of b(a^{p-1}+1)-(u+1)(a^p+a)=(a^{p-1}+1)(1-u a)=-v(a^{p-1}+1)<0. Thus the closed-interval maximum for k=1 is attained in the open interval, also for k=2 at n=18 and n=19. Denominators are strictly positive throughout; R and its partial derivatives in p and x extend continuously to x=0,1 for p>1.
 
 ### 2. Finite, rigorous continuum comparisons
 
@@ -80,4 +80,4 @@ Both fixed choices lie in the same windows valid throughout the p interval. This
 
 ### Reproduction and limits
 
-Run python3 sims/star_continuum_agent6.py from the problem directory without -O. Default mode reproduces the complete phase theorem; --plateau LOW HIGH N tests other closed intervals strictly away from 2 using the same fail-closed method. Replay on Python 3 passed all 59 continuum comparisons and all eight derivative localizations on 2 December 2026. A full real-p phase diagram beyond this range, a source-independent proof of the relevant two-level theorem, and independent review of these new certificates remain open. No Lean formalization or new verified original count. 
+Run python3 sims/star_continuum_agent6.py from the problem directory without -O. Default mode reproduces the complete phase theorem; --plateau LOW HIGH N tests other closed intervals strictly away from 2 using the same fail-closed method. Replay on Python 3 passed all 59 continuum comparisons and all eight derivative localizations on 2 December 2026. A full real-p phase diagram beyond this range, and independent review of the analytic reduction and these new certificates remain open. No Lean formalization or new verified original count. 
