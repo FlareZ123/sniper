@@ -1,3 +1,7 @@
+## Further checkpoint — sharp replacements for previously disproved WOWII 267
+
+New extension candidate problems/wowii-267-min-degree-distance/im-results/sharp-min-degree-distance-agent49.md. No original count (external 14-vertex disproof November 27). For every fixed girth g>=5, sup mu_A/gamma_t=2 even connected bipartite min-degree exactly 2; two random hypergraph incidence clusters with superlinear edge count, different scales, connected by long path. Also unique-leaf version, girth tending to infinity. Exact leaf-mean extremal tree formula at fixed n,h, equality balanced double broom; fixed-k sharp sup k+1/2 even, k odd. 5,445-tree exact checks, 580 formulas and 76 sharp witnesses PASS. Pending independent review/scoped priority.
+
 ## Further checkpoint 22:33 UTC — second complete candidate
 
 New original WOWII 242: problems/wowii-242-degree-two-diameter/im-results/diameter-charging-agent49.md. Sharp stronger theorem D+c(T[N[D2]])<=2gamma_t(T), diameter-path gap injection into off-path nonleaves and selected-component excess. Infinite equality families q=t+1,D=5t+7,k=3t+4. Exact 32,507-tree DP and resource injection (3,385 gap charges, one double charge), 153 sharp cases PASS. 241 external stronger open-packing prior art; no count. 267 has external 14-vertex disproof (November 27); investigating sharp replacements in arbitrary high girth and trees rather than claiming novel disproof.
