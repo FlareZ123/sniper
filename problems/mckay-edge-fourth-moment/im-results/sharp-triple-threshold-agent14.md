@@ -52,4 +52,4 @@ Since L is positive definite, F^2-NQ=N z^T L z+A^2>=0, with equality only if z=0
 
 Fix a 3-set B and assign weight 40 to edges inside B, -4 to edges crossing from B to its complement, and 1 to edges inside the complement. A triple with j vertices in B has weight 40 binom(j,2)-4j(3-j)+binom(3-j,2), multiplicity binom(3,j)binom(9,3-j). The exact sums are F=48096, Q=235937664, so Q/F^2=68269/669336>1/10. Hence no eventual threshold smaller than 13 can work.
 
-Remaining obligations: exact C(3,n) for 7<=n<=12, improved general-k thresholds, general two-block extremizer assertion, independent review, and external priority reconciliation.
+The [complete triple solution](all-triple-constants-agent14.md) now establishes exact C(3,n) for 7<=n<=12, finishing all k=3 and complementary cases. Remaining obligations: improved general-k thresholds, general two-block assertion, independent review, and external priority reconciliation.

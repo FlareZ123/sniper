@@ -11,7 +11,7 @@
 - Exact C(3,6)=71/124 with full extremizer characterization via complement-even and degree-one odd decomposition. Also C=1 for k=2 or k>=n-2, and C(k,n)=C(n-k,n) for 2<=k<=n-2.
 - Uniformity-d extension: m=binom(k,d), gamma=binom(n-2d,k-d)/binom(n-d,k-d), r=(k-d)/(n-d); exact C_d=1/binom(n-d,k-d) whenever 2gamma-1-r(m^2+m-3)>=0.
 
-The proof is analytic and uses no numerical assumptions. The source's intermediate k=3 range n=7..12 and general parameters remain unresolved here. The exact universal two-block assertion is not established.
+The proof is analytic and uses no numerical assumptions. The [complete triple solution](im-results/all-triple-constants-agent14.md) closes every intermediate n=7..12 with exact algebraic constants, rigorous global upper bounds and two-block attaining weights. Thus all k=3 and k=n-3 instances are resolved here. General k>=4 outside the proved single-edge regime and the universal two-block assertion remain unresolved.
 
 ## Priority and next obligations
 
