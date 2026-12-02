@@ -8,4 +8,9 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 [Exact checker](sims/degree.py): 76 even/odd instances through n=81, all degree/mincut/rank checks PASS, exhaustive cuts through n=17. The computation supports but does not replace the all-order proof.
 
+## Companion sharp structural theorems
+
+- [Directed Held–Karp extrema](im-results/directed-degree-agent17.md): for n>=4 exact maximum one-sided support degree n-2, total support degree n, and simultaneous minimum floor(n/2). Contracting each unit arc preserves extremality, giving the stronger total-degree bound n-L with L unit arcs at nonintegral points. Explicit all-order sharp witnesses; 114 exact checks through n=60, exhaustive through n=12. Improves the earlier 2k+5-vertex simultaneous construction to optimal 2k vertices. Prior one-sided construction credited.
+- [Degree–denominator tradeoff](im-results/degree-denominator-tradeoff-agent17.md): for a symmetric vertex with maximum support degree m, common denominator D<=2^(n-1-m), by eliminating laminar category pivots and root-neighbor unit columns before Hadamard. This gives sharp exponential growth order globally (Fibonacci lower bound) and a refined bound for high degree. In odd-order extremizers, the high-degree root is unique and the unit edges perfectly match all other vertices.
+
 [Source and priority](resources/source.md). This is separate from the [directed Fibonacci lift denominator question](../pritchard-directed-fibonacci-denominators/README.md). No verified-count increment until independent reviews and source-priority assessment.

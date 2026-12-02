@@ -14,6 +14,9 @@
 
 <a name="entry-held-karp-max-degree-agent17"></a>
 
+[Directed sharp companion](../problems/held-karp-maximum-support-degree/im-results/directed-degree-agent17.md): n-2 one-sided, n total and floor(n/2) simultaneous maximum, exact constructions and 114 finite checks. [Degree–denominator tradeoff](../problems/held-karp-maximum-support-degree/im-results/degree-denominator-tradeoff-agent17.md) D<=2^(n-1-m) and unique odd extremal root. These are companion theorems, not separate verified original-problem counts.
+
+
 ### Held–Karp maximum support degree (complete proof candidate)
 
 - [Dossier](../problems/held-karp-maximum-support-degree/README.md), [proof](../problems/held-karp-maximum-support-degree/im-results/max-support-degree-agent17.md), [checker](../problems/held-karp-maximum-support-degree/sims/degree.py), [source](../problems/held-karp-maximum-support-degree/resources/source.md).
