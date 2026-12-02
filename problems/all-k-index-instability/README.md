@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral groups; all nonabelian odd-order groups excluded from ordinary all-size instability. General nonabelian groups remain open. Independent reviews and full-source novelty gate pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral and generalized dicyclic groups; all nonabelian odd-order groups excluded from ordinary all-size instability. General nonabelian groups remain open. Independent reviews and full-source novelty gate pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -17,6 +17,10 @@ A finite abelian group G of order n has an unstable subset of every size 2<=k<=f
 ## Generalized-dihedral nonabelian clauses
 
 [Complete family classification](im-results/generalized-dihedral-all-k-agent28.md) and [standalone finite certificate](sims/dihedral_all_k_agent28.py). Let G=Dih(H), H finite abelian, m=exp(H)>2. Right instability at every 2<=k<=floor(|G|/3) holds iff H is cyclic m>=6 other than 7, or 3 divides m and m>3, or H=C2 x C_m with even m>=8, m=2 mod3. Ordinary four-subindex instability at every 2<=k<=|G|/2 holds iff m=9 or m>=11, or m is 6,8,10 and H is noncyclic. In ordinary dihedral groups these reduce to m=6 or m>=8 for right, and m=9 or m>=11 for ordinary. Direct two-row packing graphs, one-hole near-tilings, quotient fibers and asymmetric S,T with S+T=H and full same-row differences prove all infinite cases. Certificate: 18 lower-range witnesses, 30,465 normalized subsets proving three exact exceptions, 10 small higher-range witnesses, five noncyclic base groups; all passed. Moreover any noncyclic odd-order group is stable at size (|G|-1)/2 by the cycle-length bound on two disjoint translates. These results do not settle the full nonabelian classifications.
+
+## Generalized-dicyclic nonabelian clauses
+
+[Complete family classification](im-results/generalized-dicyclic-all-k-agent28.md), [finite base certificate](sims/generalized_dicyclic_all_k_agent28.py). Let G=Dic(H,z), H finite abelian of exponent >2, z a nonzero involution, x²=z and x acting on H by inversion. Ordinary all-size instability iff exp(H)≥6 and |H|≥12. Right all-size instability iff 3 divides |H|, or H=C_{2m} with m≥5,m=2 mod3, or H=C_d×C2 with z generating the displayed second factor, d even≥8,d=2 mod3. In usual Dic_m of order 4m, ordinary iff m≥6, right iff m≥3 and m not 1 mod3. Key advances: a cyclotomic determinant obstruction rules out all one-hole triple near-factorizations of nonabelian generalized dicyclic groups; two extra lifts over an asymmetric triple partition in H/<z> produce ordinary instability at every |H|/2+2≤k≤|H|; abelian quotient decomposition and prime-kernel lifts cover all lower sizes. Seven explicit base checks passed. Independent review and complete priority gate pending; no general nonabelian resolution claimed.
 
 ## General upper-cardinality theorem
 
