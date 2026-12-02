@@ -19,4 +19,8 @@ Replays: [weighted certificates](sims/penney_time_agent13.py) for all 2,952 repr
 
 [All-length minimizer classification](im-results/all-length-minimizers-agent2.md): exactly the two complementary alternating A minimize for k=3 (132,312); exactly monotone B minimizes for every k≥4. Signed-poset aggregation and exact first-crossing bounds give finite certificates for k4..7, transfer-polynomial probability prefix for k3, previously proved k≥8. Explicit final short cluster c_(k−1)=−binom(2k−3,k−2), t_(k−1)=−3c_(k−1) for monotone B. [Exact replay](sims/penney_all_minimizers_agent2.py). Strengthening awaits independent review/priority.
 
-Next: review A and broader novelty check; independent verification of all-length minimizer classification. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2.
+## Original Elizalde–Lin optimal response (distinct Problem 6.2)
+
+[Eventual best-response theorem](im-results/eventual-optimal-response-agent2.md): all k≥31 and every A have a unique explicitly classified optimum among all k!−1 responses; generic right rotation except monotone-prefix and odd alternating families (and complements), whose exact predecessor rank is changed. All non-alternating cases at k≥24; monotone-prefix predecessor comparison k≥8. Finite lower lengths unresolved here. Source arXiv:2404.06585v4 §6 verified. [Cutoff and overlap checker](sims/penney_optimal_response_agent2.py). Independent review and external priority pending; no verified increment.
+
+Next: review A, broader novelty, independent verification of full minimizer and eventual optimal response; reduce the remaining finite range. Source primary PDF text retrieved through indexed mirrors; direct PDF screenshot cache miss. No claim to solve best-response Problem 6.2 for every k.
