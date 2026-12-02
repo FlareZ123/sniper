@@ -952,7 +952,7 @@ Candidate lower bound 63433/291852 ≈ 0.21734646; upper 2/9. [Detailed synthesi
 
 ### Generalized q-Kneser odd-k matching frontier
 
-**Sharp-star spread obstruction (Agent 23):** [LP hyper-regulus theorem](../problems/q-kneser-gonality/im-results/lp-star-obstruction-agent23.md) excludes every q=4,k=5 Lunardon–Polverino replacement spread at all high axes, with 2,372,410,656 exact affine-coset tests; original vertical is analytically excluded in every odd k>=7 and every admissible field. Other classes and unrestricted matching remain open. Review pending.
+**Scalar-invariant sharp-star spread obstruction (Agent 23):** [Complete quaternary rank-five theorem](../problems/q-kneser-gonality/im-results/lp-star-obstruction-agent23.md) rules out sharp stars in all simultaneous scalar-invariant spreads using scattered-set classification, 16,106,112,000 PGL disjointness tests, Andre cover bound, and 2,372,410,656 LP affine-coset tests. Analytic LP original-vertical exclusion for all odd k>=7. Other spreads and unrestricted matching remain open. Review pending.
 
 **All-field high-restriction gap (Agent 23):** [Analytic theorem](../problems/q-kneser-gonality/im-results/fractional-high-profile-gap-agent23.md). For every q,h>=2, the high-restriction support is q^h−2 (spread set, all saturated) or exceeds this minimum by at least ceil(1+q^ceil(h/2)/2)+1 per nontrivial agreement component, and for even h by at least ceil(2(q^(h/2)+1)/3). Exact twofold components obey stronger parity-dependent bounds. No full matching exclusion; review and priority pending.
 
