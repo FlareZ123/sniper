@@ -27,14 +27,14 @@ def rank(rows):
  return k
 L=lin(lambda a,w:M[a][w],3,[1,3]);J=lin(lambda a,w:M[a][w],3,B)[1:,:]
 for co,images,l,quad,sub in [
- ([1,6,14,10],[1,3,9],x+z,-(x*x+x*y+x*z+y*z+z*z),-z),
- ([1,9,17,6],[1,6,9],x-y-z,x*x-x*z-y*y+y*z+z*z,y+z)]:
+ ([1,6,14,10],[1,3,9],x-y-z,-x*x+x*y-x*z-y*z+z*z,y+z),
+ ([1,9,17,6],[1,6,9],x+y-z,x*x+x*y+x*z+y*z+z*z,-y+z)]:
  H={}
  for a,b in zip(co,c.basis):
   f=c.kt({e:M[v][a] for e,v in b.items()},3)
   for e,v in f.items(): H[e]=(H.get(e,0)+v)%3
  assert {e:v for e,v in H.items() if v}==c.ln(c.ll(images),4)
- P=lin(lambda b,w:field_F(co,pow(b,9),w),3,B)
+ P=lin(lambda b,w:field_F(co,b,w),3,B)
  g=mod(P.det())
  assert g==mod(l*quad) and mod(quad.subs(x,sub),[y,z])!=0
  F=P.subs({x:x**3,y:y**3,z:z**3},simultaneous=True)

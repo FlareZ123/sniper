@@ -41,37 +41,33 @@ Let M=[U,T;B,V] be any compatible additional graph. B must be invertible: for ev
 
 Its degree-nine top part is -g(a)^3, where g=det P. Its degree-eight part is, up to sign, E(a)=tr(B^-1 C(a)), with C=J_a adj(F_a) L_a, since only the quadratic term -L_a B^-1 J_a can combine with two cubic terms to give degree eight. Compatibility requires f to have no F_q zero.
 
-For the first tuple,
+For the first tuple, direct basis evaluation (P(e_i)=F_{e_i}) yields
 
-    P = [[2z,y+2z,2x+y+2z],
-         [y+z,x+z,2x+y+2z],
-         [2x,2z,2x+2z]],
-    g = -(x+z)(x^2+xy+xz+yz+z^2).
+    P = [[2z,y,2x+2y+2z],
+         [y+2z,x+2y+2z,2x+2y+2z],
+         [2x+y+2z,2z,2x+y+z]],
+    g = (x-y-z)(-x^2+xy-xz-yz+z^2).
 
-The linear factor l=x+z is simple. The leading-form lemma forces E to vanish on x=-z. On that plane the four entries C00,C01,C10,C11 are the following binary degree-eight forms (all coefficients mod 3):
+The linear factor l=x-y-z is simple, since the quotient restricts to -z^2 on x=y+z. On this plane, the coefficient matrix of the four entries C00,C01,C10,C11 at monomials z^8,yz^7,y^2z^6,y^3z^5 is
 
-    y^6 z^2 + y^4 z^4 - y^3 z^5 + y^2 z^6 + y z^7 + z^8
-    y^7 z - y^5 z^3 - y^3 z^5 + y^2 z^6 - z^8
-    y^7 z + y^6 z^2 - y^5 z^3 + y^3 z^5
-    y^8 + y^7 z - y^5 z^3 + y^4 z^4 - y^3 z^5.
+    [[1,0,0,0],[0,2,2,0],[0,0,0,1],[1,0,2,0]].
 
-They are linearly independent: the coefficients of y^8,y^4 z^4,z^8,y^6 z^2 in a vanishing combination successively force the coefficients of C11,C00,C01,C10 to vanish. Thus B^-1=0, contradiction.
+Its determinant is 2 in F_3. Thus E cannot vanish on the plane for any nonzero B^-1.
 
 For the second tuple,
 
-    P = [[x+2y+2z,2x+y+z,0],
-         [2y+z,x+2y+2z,z],
-         [2x+y+2z,2y,x+2y+z]],
-    g = (x-y-z)(x^2-xz-y^2+yz+z^2).
+    P = [[x+y+2z,2x+2y+z,0],
+         [2y,x+y+2z,z],
+         [2x+2y+2z,2y+2z,x+y+z]],
+    g = (x+y-z)(x^2+xy+xz+yz+z^2).
 
-Again the linear factor l=x-y-z is simple. On x=y+z, the entries of C in the same order are
+The linear factor l=x+y-z is simple (the quotient restricts to -yz on x=-y+z). The restriction coefficient matrix at z^8,yz^7,y^2z^6,y^4z^4 is
 
-    y^8 - y^6 z^2 - y^5 z^3 + y^4 z^4 - y^3 z^5 - y^2 z^6 + z^8
-    -y^7 z + y^6 z^2 + y^4 z^4 + y^3 z^5 + y z^7 - z^8
-    y^8 - y^6 z^2 + y^5 z^3 - y^3 z^5 - y^2 z^6 - y z^7
-    -y^7 z + y^6 z^2 - y^4 z^4 + y^3 z^5 + y z^7.
+    [[2,1,1,2],[1,0,0,2],[0,0,2,0],[0,0,1,2]].
 
-The coefficients of y^8,z^8,y^7 z,y^5 z^3 in a combination with coefficients (alpha,beta,gamma,delta) give alpha+gamma=0, alpha-beta=0, beta+delta=0, -alpha+gamma=0. Again all coefficients vanish in characteristic 3. Thus this second core also admits no compatible graph. QED.
+Again its determinant is 2. Both cores are excluded by the leading-form lemma.
+
+Correction (08:43 UTC): these are the coordinatewise-cubing pencils, evaluated at the basis elements themselves, not inverse field cubes. Both corrected restriction ranks are four. The earlier displayed pencils were misconverted; the conclusion is unchanged after exact recomputation.
 
 The bound 272949 is ceil(20*9^(13/3)) and exceeds 16*8^2*7^2, so the point-count hypothesis applies to every possible factor of f. In particular, both cores are maximal as graph families for all e coprime to 12 with e>=13.
 

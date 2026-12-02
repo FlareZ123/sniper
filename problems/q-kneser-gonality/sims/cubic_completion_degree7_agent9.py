@@ -163,7 +163,7 @@ def null(U):
  for i,j in enumerate(free):out[i,j]=1;out[i,piv]=-R[:r,j]%3
  return out
 L=s.Matrix([[x,2*z],[y,x+z],[z,y]]);J=s.Matrix([[y,x+z,y+2*z],[z,y,x+z]])
-l=x-y+z
+l=x+y+z
 def mixed2(A,B):return sum((1 if sum(p[i]>p[j] for i in range(3) for j in range(i+1,3))%2==0 else -1)*sum(A[k,p[k]]*B[(k+1)%3,p[(k+1)%3]]*B[(k+2)%3,p[(k+2)%3]] for k in range(3)) for p in it.permutations(range(3)))
 for first in [6,9,20]:
  data=results[first] if first!=20 else rational_results
@@ -194,7 +194,7 @@ for id in range(len(data['kind'])):
  P=s.Matrix(3,3,lambda i,j:sum(int(mat[k,i,j])*vv[k] for k in range(3)));assert pol(P.det())==pol(g)
  F=P.subs({v:v**3 for v in vv},simultaneous=True);h,rem=pol(g).div(pol(l));assert rem.is_zero;h=h.as_expr();H6=pol(h**3).as_expr()
  # f8 in span of l^3 * arbitrary quintic plus l^2 H6; retrieve kernel and a coefficient A.
- basis8=[l**3*x**a*y**b*z**c for a,b,c in mon[5]]+[l**2*H6];D8=np.array([coeff(f,8) for f in basis8]).T;n=D8.shape[1];rr,piv,R=rref(np.column_stack((D8,E)));assert piv[:n]==list(range(n));rows=R[n:rr,n:];V=null(rows);assert V.shape==(2,4)
+ basis8=[l**3*x**a*y**b*z**c for a,b,c in mon[5]]+[l**2*H6];D8=np.array([coeff(f,8) for f in basis8]).T;n=D8.shape[1];rr,piv,R=rref(np.column_stack((D8,E)));assert piv[:n]==list(range(n));rows=R[n:rr,n:];V=null(rows);assert V.shape==(1,4)
  def fromb(b):return s.Matrix(2,2,list(map(int,b))).T
  def quadratic(b):
   Q2=L*fromb(b)*J;fb8=pol(s.trace(F.adjugate()*Q2)).as_expr()
@@ -211,7 +211,6 @@ for id in range(len(data['kind'])):
  for a,b,c in mon[4]:cols.append(coeff(l**3*x**a*y**b*z**c,7))
  cols.append(coeff(l*H6,7));X=np.array(cols,dtype=int).T
  # Projected coefficients s^2,st,t^2.
- a=quadratic(V[0]);c=quadratic(V[1]);b=(quadratic((V[0]+V[1])%3)-a-c)%3;Z=np.column_stack((a,b,c))
- Y=null(X.T)@Z%3;r,piv,R7=rref(Y);assert (r==3) or (r==2 and R7[:r].tolist()==[[1,0,0],[0,1,1]])
- print('separate cubic',id,'degree7 rank',r,'rows',R7[:r].tolist(),'PASS')
+ a=quadratic(V[0]);Y=null(X.T)@a%3;assert Y.any()
+ print('separate cubic',id,'one-dimensional kernel excluded PASS')
 print("All 59049 representative skew pencils excluded PASS")

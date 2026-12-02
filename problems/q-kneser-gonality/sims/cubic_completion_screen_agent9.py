@@ -102,7 +102,7 @@ for co in ([1,6,14,10],[1,9,17,6],[10,20,15,9]):
  def F0(a,w):
   a3=pow(a,3);ws=pow(w,3);ws2=pow(w,9)
   return A[A[M[M[co[0]][a3]][w]][M[M[pow(co[1],9)][pow(pow(a,9),3)]][ws]]][A[M[M[co[2]][a3]][ws2]][M[M[co[3]][a3]][ws]]]
- base=np.array([np.column_stack([dig(F0(pow(b,9),w)) for w in B]) for b in B],dtype=np.int16)
+ base=np.array([np.column_stack([dig(F0(b,w)) for w in B]) for b in B],dtype=np.int16)
  mat=(base+np.einsum('ank,kij->anij',coeffs,S))%3
  g,E=polydata(mat);n=len(g);assert n==19683
  live=np.ones(n,dtype=bool);kind=np.zeros(n,dtype=int);constraints=[[] for i in range(n)];haslin=np.zeros(n,dtype=bool);counts=Counter();ranks=np.zeros(n,dtype=int)
@@ -194,6 +194,6 @@ for first in [20]:
   counts[(typ,tuple(sorted(m for l,m in fac)),r,survives)]+=1
   if survives:keep.append(id)
  print('counts',counts,'survivors',len(keep),flush=True)
- assert counts=={('absquad',(1,),4,False):146,('normquad',(1,),2,True):4,('absquad',(1,),3,True):1}
+ assert counts=={('absquad',(1,),4,False):146,('normquad',(1,),3,True):4,('absquad',(1,),3,True):1}
  assert len(keep)==5
  rational_results={key:data[key][keep] for key in data}
