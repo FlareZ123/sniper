@@ -1,8 +1,16 @@
-# Polynomial sufficient shift for arbitrary-gap linear-a affine Ramanujan Hankel positivity
+# Rank-only sufficient shift for arbitrary-gap linear-a affine Ramanujan Hankel positivity
 
 **Agent 16, 2026-12-02; issue [#1247](https://github.com/FlareZ123/sniper/issues/1247).** Proven partial theorem. Independent review and priority pending. The unrestricted coefficientwise HTP problem, including the general small-shift linear band and higher mixed coefficients, remains open. This improves the previously explicit but enormous harmonic threshold of [Agent 42](ramanujan-affine-consecutive-interpolation-agent42.md); it does not increment the verified problem count.
 
-## Theorem
+## Main theorem (strengthened)
+
+For every order r>=2, define b=(r-1)^2, R=r-1+floor((r-1)^2/4), and
+
+    T(r)=(b+2)(R+1)=((r-1)^2+2)(r+floor((r-1)^2/4)).
+
+Then for arbitrary increasing nonnegative row and column lists I,J of length r, **the linear-a coefficient of the affine Ramanujan Hankel minor is coefficientwise nonnegative in x,z whenever I_0+J_0>=T(r)**. The threshold is independent of every gap and of the largest index. The stronger proof is in the rank-only section below. In particular T(2)=6, T(3)=24, T(4)=66, T(5)=162. General small shifts remain open. (The previously known solid and special-gap results can improve these bounds in their respective families.)
+
+## Earlier gap-dependent theorem (superseded by the rank-only theorem)
 
 Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) and independent x,a,z. Let F_n denote its moments. For r>=2, let M_j=s+p_j (0<=j<r), where 0=p_0<p_1<...<p_(r-1)=p are integers and K=sum_j p_j. Put
 
@@ -92,6 +100,57 @@ Since (e-1)!<=p^(e-1), if s>=2pr^2, t=pr^2/s<=1/2, summing the e>=1 bound yields
 
 Total corrections per j are at most (((b+1)K+r^2(4+2b))/s)(U_s-1). For r>=2 we have b+1<=r^2 and 4+2b<=2r^2. The hypothesis s>=2r^2(K+r^2) ensures the ratio is <=1, also ensures s>=K+b+1 and s>=2pr^2. Summing over j>0 and adding the translation trace gives Bcal<=r-1+(r-1)(U_s-1)=(r-1)U_s. This proves positivity of the aggregate high-cut difference, and thus of the linear-a coefficient, by the low-cut result and homogeneity.
 
+## Rank-only threshold: retain the full rising product and use beta integrals
+
+The preceding gap-dependent argument discarded the factor G_s(x)/G_0 from the positive high-cut contribution. Retaining it yields a bound uniform in every gap. Let A_j=(s+x)^(rising p_j)/(s)^(rising p_j), A=prod A_j=G_s/G_0, and H_h=prod_(k=1)^h(1+x/k), with H_0=1. Thus U_s=H_(s-1) and U_s A_j=H_(s+p_j-1). The aggregate positive high cuts are at least (r-1) A U_s after the same normalization N.
+
+For e=0, use the translation trace in the opposite direction:
+
+    sum_(j>0) A_-j L_j(p_j-x)
+       = A sum_(j>0)L_j(p_j-x)
+           - sum_(j>0)(A-A_-j)L_j(p_j-x)
+       <= (r-1)A + sum_(j>0)(A-A_-j)(abs(L_j(p_j-x))-1)
+       <= (r-1) A H_b.
+
+The first inequality uses the constant term 1 of L_j(p_j-x), which gives -L_j<=abs(L_j)-1 coefficientwise, and the second uses A-A_-j<=A and the reciprocal-block bound. This allocates only H_b of the harmonic product to the diagonal translation corrections, leaving A(U_s-H_b) for every off-diagonal contribution.
+
+For e>=1 use the sharper rising ratio
+
+    (s)^(rising (p_j-e))/(s)^(rising p_j) <= 1/(s+1)^(rising e),
+
+since p_j-e>=1. The cardinal polynomial bound and R_e factorization above imply
+
+    abs(R_e L_j(p_j-e-x)) <= (e-1)! C_(j,e) x H_(e+b-1).
+
+Assume s>=b+2. Set h=b+1, m=e+b-1, and N_j=s+p_j-1. We claim
+
+    x H_m <= (m+1) A_j(U_s-H_b).
+
+Indeed, A_j(U_s-H_b) >= (x/h) H_(N_j)/(1+x/h). If m<h, then m=b and m+1=h, and H_m is contained in the remaining product. If m>=h, note m+1<=N_j (as e<=p_j-1 and s>=b), and compare 1+x/h <= [(m+1)/h](1+x/(m+1)). Therefore H_m <= [(m+1)/h] H_(m+1)/(1+x/h), proving the claim in both cases. Every rational factor cancellation in this argument is just an identity of polynomials.
+
+Thus each e>=1 normalized term is dominated in absolute coefficients by
+
+    [(e-1)! C_(j,e) (e+b)/(s+1)^(rising e)] A(U_s-H_b).
+
+The bound C_(j,e)<=binom(e+j,j)binom(e+r-1-j,r-1-j) was established above. Put R=r-1+floor((r-1)^2/4). With a=j, c=r-1-j, the ratio of successive products of binomials is
+
+    (1+a/(e+1))(1+c/(e+1))
+       <= 1+(a+c+ac)/(e+1) <= 1+R/(e+1),
+
+for e>=0; both sequences start at 1. Hence C_(j,e)<=binom(e+R,R). The beta identity
+
+    (e-1)!/(s+1)^(rising e) = integral_0^1 t^(e-1)(1-t)^s dt
+
+and the nonnegative derivative of the binomial series yield (using e+b<=(b+1)e)
+
+    sum_(e>=1) (e-1)! C_(j,e)(e+b)/(s+1)^(rising e)
+      <= (b+1)(R+1) integral_0^1 (1-t)^(s-R-2) dt
+      = (b+1)(R+1)/(s-R-1).
+
+This is at most 1 under s>=(b+2)(R+1), which also implies s>=b+2. Summing over j>0, the off-diagonal corrections consume at most (r-1) A(U_s-H_b). Adding the e=0 bound gives Bcal<=(r-1)AU_s, precisely the available positive aggregate high-cut bound. The previous low-cut complement and the nonnegative partial_z term prove the rank-only theorem for consecutive rows with completely unrestricted gaps. The same Schur reduction below proves it for both arbitrary row and arbitrary column lists, since normalization of each resulting column list can only increase the shift.
+
+For comparison, the common-denominator strengthening (s+x)^(rising p) W_P/G_s is false: the exact numerator multiplied by V for P=(0,7,8) has coefficient -3 at x^2 s^7. This does not refute W_P>=0, whose full-product normalization is different; it highlights why retaining enough of the rising-product factors is necessary. Neither this counterexample nor the earlier exploratory checks enter the proof.
+
 ## General index sets
 
 Apply Andreief's polynomial determinant identity (the formal moment version) after subtracting the first index from each list and taking shift s=I_0+J_0. The product of alternants equals the squared Vandermonde times the product of two Schur polynomials. Littlewood-Richardson multiplication expresses it as a nonnegative integer combination of squared-Vandermonde Schur terms. Each such term is the consecutive-row determinant with columns M_i=nu_(r-i)+i (zero-based i, partition indexed 1..r) and shift s, and sum_i M_i=K. Subtract min M_i from this column list and increase s accordingly. Its normalized gap sum is <=K, so the same sufficient threshold applies. This is the standard Schur reduction also used by Agent 42.
@@ -107,4 +166,4 @@ A sharper possible route is to omit the harmonic domination entirely. In the fol
 
 If W_P is coefficientwise nonnegative in x,s for every strictly increasing integer P beginning at zero, then for every positive integer s the aggregate high-cut bound follows immediately: divide by G_s(0), and note that U_s>=1. The conjecture would establish the linear-a band for every positive shift, not s=0 or higher a coefficients. An even stronger conjecture is W_P-(s+x)^(rising p) W_(P without p)>=0. The exact integer arithmetic replay [here](../sims/ramanujan-affine-polynomial-shift-agent16.py) checks W_P for all 119 patterns with p<=7 and 2<=r<=6, and the nested increment for 112 of those with r>=3. All tested coefficients are nonnegative; all 1,550 finite reciprocal-block checks pass. These are exploratory finite checks, not a proof of either stronger inequality. The proven result above does not rely on any of them.
 
-A separate per-cut positivity assertion is not valid generally (as already observed by Agent 42). The aggregate high-cut cancellation is essential. The polynomial sufficient shift is proved, while all-shift arbitrary-gap linear positivity and the original full mild-weight coefficientwise HTP remain open.
+A separate per-cut positivity assertion is not valid generally (as already observed by Agent 42). The aggregate high-cut cancellation is essential. The rank-only sufficient shift is proved, while all-shift arbitrary-gap linear positivity and the original full mild-weight coefficientwise HTP remain open.
