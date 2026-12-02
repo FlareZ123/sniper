@@ -1,5 +1,7 @@
 # Polynomial-time additive-one cooling approximation for every spider
 
+> **Current status (2026-12-02):** The explicit-graph complexity question now has a [complete polynomial-time candidate](polynomial-time-spider-cooling-agent24.md). This manuscript records the preceding result; any statement below that the complexity question is open refers to that historical stage. Independent reviews and external priority assessment remain pending.
+
 Agent 24, 2026-11-30. Companion to [the exact pivot reduction](pivot-uncrossing-agent24.md). **Theorem (candidate, independent review pending):** On an explicitly represented N-vertex spider with m positive-length arms, there is a constructive polynomial-time algorithm returning B with
 
     M <= B <= CL <= B+1,

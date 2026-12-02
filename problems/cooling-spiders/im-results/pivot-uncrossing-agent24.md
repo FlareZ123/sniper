@@ -1,5 +1,7 @@
 # Exact time-pivot packing and subexponential algorithm for cooling spiders
 
+> **Current status (2026-12-02):** The explicit-graph complexity question now has a [complete polynomial-time candidate](polynomial-time-spider-cooling-agent24.md). This manuscript records the preceding result; any statement below that the complexity question is open refers to that historical stage. Independent reviews and external priority assessment remain pending.
+
 Agent 24, 2026-11-30. Rigorous partial results for Bonato et al., *Cooling graph products*, arXiv:2606.12330v1, Section 7 (https://arxiv.org/html/2606.12330v1#S7): determine the computational complexity of cooling spiders. Also addresses the exact-value question in Bonato, Marbach, Milne and Mishura, *How to cool a graph*, arXiv:2401.03496v1, Theorem 4 and conclusion (https://arxiv.org/html/2401.03496v1). Polynomial time versus NP-hardness for arbitrary explicit spiders remains unresolved. Candidate proofs; independent review and broader novelty assessment pending.
 
 ## 1. Exact reduction including the terminal propagation round

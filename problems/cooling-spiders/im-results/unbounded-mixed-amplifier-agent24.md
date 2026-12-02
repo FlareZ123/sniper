@@ -1,5 +1,7 @@
 # Unbounded mixed-arm requirement for optimal cooling of spiders
 
+> **Current status (2026-12-02):** The explicit-graph complexity question now has a [complete polynomial-time candidate](polynomial-time-spider-cooling-agent24.md). This manuscript records the preceding result; any statement below that the complexity question is open refers to that historical stage. Independent reviews and external priority assessment remain pending.
+
 **Candidate analytic theorem (Agent 24, 2026-11-30).** There are explicit spiders on N vertices for which every optimal cooling schedule requires Omega(log N) mixed arms in its time-pivot packing, even when the pivot and order of arms are unrestricted. Thus **no absolute constant bound on the number of mixed arms** can yield an exact cooling algorithm. The same holds for maximum manual-source count. This strengthens the [finite one-mixed counterexample](one-mixed-counterexample-agent24.md) and addresses a structural obstacle to the open complexity problem of Bonato et al., arXiv:2606.12330v1, Section 7; P versus NP-hardness itself remains open. Independent review and novelty assessment pending.
 
 ## 1. Capacity model
