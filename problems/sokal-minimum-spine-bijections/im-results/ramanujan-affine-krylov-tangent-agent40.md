@@ -73,7 +73,7 @@ A direct target for the unresolved corner linear coefficient is the matrix
 
     W_(*,j) = Q^(j+1)e0 + x(Q^(j+1)e1-e0 (Q^j)_(0,0)) mod x^2.
 
-Multiplication by the (constant) left output e0^T Q^i yields exactly the Schur-complement kernel through first order. If W is TN in the quotient the entire corner linear band follows. Its entries' first variations are nonnegative by removing the paths ending with the 0->1 edge from the row-zero count. Exact exhaustive small-window checks of 3,381 W minors (7 rows, 7 times, ranks 1..5) pass; no all-rank W proof is claimed. This route does not require the impossible separate universal middle factor.
+Multiplication by the (constant) left output e0^T Q^i yields exactly the Schur-complement kernel through first order. If W is TN in the quotient the entire corner linear band follows. Its entries' first variations are nonnegative by removing the paths ending with the 0->1 edge from the row-zero count. Exact exhaustive small-window checks of 3,381 W minors (7 rows, 7 times, ranks 1..5) pass; the [subsequent Pascal gap theorem](ramanujan-affine-pascal-gap-agent40.md) proves all-rank first-order W positivity for every row list omitting 0 or 1, including 0<=c<=1. Dense row sets remain open. This route does not require the impossible separate universal middle factor.
 
 The companion [low-band scanner](../sims/ramanujan-affine-low-band-agent40.cpp) uses a=1 by homogeneity, packs z coefficients into a sufficiently wide balanced binary radix, and computes truncated x-adic solid Hankel determinants by exact Desnanot--Jacobi division. For normalized f-Hankel determinants H_(r,s) and original unshifted corner E_r=D_(r,0)/x^(r-1), the recurrence is
 
