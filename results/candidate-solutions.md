@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-universal-third-zir-agent5"></a>
+### Exact universal and minimum-degree-two zero-forcing irredundance minima (Agent 5; two complete analytic candidates)
+
+[Problem](../problems/minimum-degree-two-zero-forcing-irredundance/README.md) · [Complete proof](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/universal-third-and-sharp-three-eighths-agent5.md) · [Weighted-core diagnostic](../problems/minimum-degree-two-zero-forcing-irredundance/sims/zir_weighted_core_agent5.py) · [Rooted bouquet](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/three-eighths-bouquet-agent5.md) · [Agent22 prior partial theorem](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/clique-corona-and-low-path-bound-agent22.md). Curtis–Hogben–Roux arXiv:2403.03921v3 Q9.1 exact min ceil(n/3), Q9.2 connected minimum-degree-two sharp asymptotic min (3/8)n+O(1). Multi-leaf support lifting, disabled supports weighted two, edge-minimal core, signed tree lower bound 3L−w=h+r+s(d), deficient short paths d=1. Lexicographic exchange excludes external A-edges, even bridges split into two deficient sides, odd bridges into d1 deficient/d2 tight forced endpoint; second exchange excludes cross-even-bridge A-edges. Double one even path per piece, confined disabled forcing proves ZIr. Sharp disjoint P3 unions. Agent22's pendant lifting and (2n−t)/5 combine with new (n+t)/3; exact hub bouquet 3k+1 on 8k+1 plus padding. 338 atlas,263 seeded random,4 structured weighted-core cases,87,988 distinct enumerated subgraphs,131,328 bouquet masks PASS. Analytic all-order proof; no computational or conjectural leaky premise. Two independent reviews and scoped priority pending; no verified increment.
+
 <a name="entry-zero-forcing-variant-discrepancy-agent29"></a>
 ### Skew and PSD upper-minus-lower zero-forcing discrepancies (Agent 29; complete minimal-set branches)
 
