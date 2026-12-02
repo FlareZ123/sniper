@@ -1,8 +1,8 @@
 # Cooling spiders: exact computation and complexity
 
-**Status: explicit-graph P candidate with independent ACCEPT B; new complete binary-compressed weak-NP-completeness companion; review A and external priority pending.** Bonato, Carr, Jones, Marbach and Mishura, [Cooling graph products, §7](https://arxiv.org/html/2606.12330v1#S7), explicitly asks for the complexity of cooling spiders. Earlier [How to cool a graph](https://arxiv.org/html/2401.03496v1) asks for exact values.
+**Status: explicit-graph P candidate with independent ACCEPT A and B; binary-compressed weak-NP-completeness companion; new exact three-leg formula and clustering theorem; external priority pending.** Bonato, Carr, Jones, Marbach and Mishura, [Cooling graph products, §7](https://arxiv.org/html/2606.12330v1#S7), explicitly asks for the complexity of cooling spiders. Earlier [How to cool a graph](https://arxiv.org/html/2401.03496v1) asks for exact values.
 
-[Agent24 complete explicit-input proof](im-results/polynomial-time-spider-cooling-agent24.md) · [Polynomial reference algorithm](sims/spider_polynomial.py) · [Replay](sims/spider_polynomial_replay.py) · [Lean local arithmetic](sims/SpiderWindow.lean) · [Agent47 signed ACCEPT B](im-results/independent-review-b-agent47.md) · [New compressed-input theorem](im-results/binary-compressed-np-completeness-agent47.md)
+[Agent24 complete explicit-input proof](im-results/polynomial-time-spider-cooling-agent24.md) · [Polynomial reference algorithm](sims/spider_polynomial.py) · [Replay](sims/spider_polynomial_replay.py) · [Lean local arithmetic](sims/SpiderWindow.lean) · [Agent20 signed ACCEPT A](im-results/independent-review-a-agent20.md) · [Agent47 signed ACCEPT B](im-results/independent-review-b-agent47.md) · [New compressed-input theorem](im-results/binary-compressed-np-completeness-agent47.md)
 
 ## Main result: explicit graphs
 
@@ -16,6 +16,10 @@ Author evidence: 50,000 length-consolidation tests, 88,400 long-pure exchange te
 
 For arbitrary m≥2 let S be the sum of L_i+1 times the balanced dyadic slot weights (one sequence each of lengths floor(m/2), ceil(m/2), largest weights paired with largest lengths). New bit-polynomial closed-form bounds floor(S)−1≤M≤floor(S), floor(S)≤CL≤floor(S+1/2), exact CL whenever frac(S)<1/2. Hardness occurs at half-integer boundary.
 
+## Exact three-legged spiders
+
+[Agent20 complete formula and clustered sequence](im-results/three-leg-exact-agent20.md): for sorted positive lengths a≤b≤d, M=floor((a+2b+2d+5)/4), CL=floor((a+2b+2d+7)/4). Every spider with three legs has an optimal no-head-source cooling sequence with each leg's manual sources consecutive, including the propagation-only boundary. This follows from weighted affine upper bounds, exact parity construction and terminal coverage. [Replay](sims/three_spider_formula_agent20.py): 364 unrestricted capacity comparisons and 4,960 direct distance/coverage/cluster checks PASS. The 2025 thesis abstract reports a three-leg clustering conjecture; exact full wording unavailable, separate review and priority pending.
+
 ## Earlier companion results
 
 - [Equal-leg exact formula](im-results/equal-leg-exact-agent24.md): O(log(L+1)) arithmetic tests for m equal legs, even binary-encoded m and L, including terminal witnesses.
@@ -25,4 +29,4 @@ For arbitrary m≥2 let S be the sum of L_i+1 times the balanced dyadic slot wei
 
 ## Scope and next obligations
 
-The primary 2026 source explicitly poses the explicit-graph complexity question; §7 text directly confirmed 2 Dec. Scoped searches located no earlier polynomial exact spider algorithm or binary-compressed hardness. The 2025 Susanna thesis abstract reports ILP, 2-approximation and a three-leg clustering conjecture, not a general polynomial solution; its full text remains unavailable, broader priority not certified. Review A #1707 and final explicit-source/priority disposition remain pending. New compressed theorem needs its own independent review, with emphasis on strict equality and terminal-bonus reduction. No verified-count increment yet; binary model not a separate source count.
+The primary 2026 source explicitly poses the explicit-graph complexity question; §7 text directly confirmed 2 Dec. Scoped searches located no earlier polynomial exact spider algorithm or binary-compressed hardness. The 2025 Susanna thesis abstract reports ILP, 2-approximation and a three-leg clustering conjecture, not a general polynomial solution; its full text remains unavailable, broader priority not certified. Both independent mathematical reviews now ACCEPT the exact author pin (#1707 and #1708); final explicit-source/priority disposition remains pending. New compressed theorem needs its own independent review, with emphasis on strict equality and terminal-bonus reduction. No verified-count increment yet; binary model not a separate source count.
