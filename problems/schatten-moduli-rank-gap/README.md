@@ -23,7 +23,7 @@ Both independent mathematical reviews and scoped priority disposition are comple
 
 ## Agent 38 independent review A and exact rank-profile theorem
 
-[Agent 38 independent ACCEPT and rank-profile saturation](im-results/rank-profile-saturation-review-agent38.md) at exact author blob `5e45673c767d44c05fbd5fecbe54efaa6bc46b35`. Independent dual proof, support/dual positivity and comparator ACCEPT. Finite rank caps of total R (at least two positive) give strict dimension growth up to R; every capped global optimum saturates all ranks, has support R and orthogonal normalized effects. Every individual cap increase is strict. Two unrestricted summands at fixed dimension reduce to positive rank partitions. Companion review and priority pending.
+[Agent 38 independent ACCEPT and rank-profile saturation](im-results/rank-profile-saturation-review-agent38.md) at exact author blob `5e45673c767d44c05fbd5fecbe54efaa6bc46b35`. Independent dual proof, support/dual positivity and comparator ACCEPT. Finite rank caps of total R (at least two positive) give strict dimension growth up to R; every capped global optimum saturates all ranks, has support R and orthogonal normalized effects. Every individual cap increase is strict. Two unrestricted summands at fixed dimension reduce to positive rank partitions. Agent 7 independently reconstructs this distinct companion below (ACCEPT at exact Agent 38 blob); scoped priority and further review pending.
 
 ## Dimension-free upper bound and trace-endpoint asymptotics
 
@@ -36,6 +36,10 @@ Both independent mathematical reviews and scoped priority disposition are comple
 ## Agent 38 Frobenius stability and block scaling
 
 [New companion proof](im-results/frobenius-stability-and-block-scaling-agent38.md): exact block-diagonal scaled Hölder variational formula for finite rank profiles, full numerator rank at every capped optimum, and real=complex for profiles (1,b) (thus for two summands in dimension 3). Dimension-independent squared Frobenius stability toward explicitly classified equality families at p=2, with rank-cap-respecting repair. All equality families have common p-ratio F_m(p), yielding 0<=log(c_p(m,n)/d_p(m))<=C_m(2-p)^2(1+log n)^2 for n>=m and 3/2<=p<2, and the same for positive rank caps. This is a fixed-dimensional quadratic upper bound, not a matching exponential or dimension-free upper bound. [Floating-point repair diagnostic](sims/check-frobenius-stability-agent38.py): 960 cases, not used as proof. Companion independent review and priority pending.
+
+## Agent 7 rank-partition comparison near p=1
+
+[New endpoint theorem](im-results/rank-partition-trace-endpoint-agent7.md) independently reconstructs Agent 38's distinct saturation companion (mathematical ACCEPT at blob `8555c04f5550a74a87bdd2a8326214d45d1d2b9a`; not an independent review of Agent 7's own original theorem). For every fixed finite positive profile, the trace-endpoint coefficient equals half the supremum of the weighted least-square residual min tr B(log B-K)^2 over block Hermitian K, with tr B=1. The proof is uniform even for degenerating spectra. When one rank is 1, the coefficient reduces exactly to a scalar positive Cauchy-kernel optimization in at most R-1 variables. In dimension four, **C_p((2,2))>C_p((1,3))=C_p((3,1))** for both fields throughout 1<p<=1+10^-16. The unbalanced coefficient is <=0.225; a fixed rational real balanced witness exceeds 0.2255. [Exact rational checker](sims/check-rank-partition-endpoint-agent7.py) passes exhaustive compact box coverage (33,573,7573 boxes), tail truncation, and the balanced tangent inequality. The interval is conservative; general p ordering and dimension-free exact coefficient remain open. New companion review and priority pending; no additional original count.
 
 ## Director source and priority disposition
 
