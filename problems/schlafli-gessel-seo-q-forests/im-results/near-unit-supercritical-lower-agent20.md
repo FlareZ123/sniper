@@ -152,6 +152,30 @@ Let S be the exact Schur complement of the actual positive tail D. Complete the 
 
 The tail inverse costs at most exp(C/s)=exp(o(R)), hence S>=(1-o(1))S0>0 uniformly over head vectors. Positive tail, finite positive Schur complement and bounded off-diagonal blocks imply strict coercivity of the full operator (block triangular congruence with bounded inverse). Both shifted tests hold, proving the Stieltjes assertion for every z in the range, including the initial small-z region. All comparisons are of infinite operators; the finite-block relative estimate is not a surrogate finite Hankel test.
 
+## 5. Quantitative narrowing of the entire possible transition
+
+The same estimates give a stronger uniform additive window. There are absolute D,H_0,s_0>0 such that for every 0<s<=s_0 and H=s log rho>=H_0, uniformly in K,
+
+    0<=z<=rho exp(2 sqrt(H)-D(s+H^(-1/2))) is strictly Stieltjes,
+    z>=rho exp(2 sqrt(H)+D(s+H^(-1/2))) is non-Stieltjes.
+
+Thus the logarithms of BOTH endpoints (and all possible reentrant boundaries) differ from 2 sqrt(H) by at most D(s+H^(-1/2)). In particular the entire uncertain interval in the variable log(z/rho) shrinks to zero in the joint supercritical near-unit limit. This is strictly sharper than a relative leading-constant squeeze.
+
+Here are the quantitative margins. Set J=1/s+sqrt(H); all logarithms hidden in Z_N and the tail inverse cost are bounded by C J for ell<=2 sqrt(B), since sN=O(J), log(N+2)=O(J), with absolute constants (fix c=2 in the estimates preceding the final margin). Also R=H/s, so J/R tends uniformly to zero as H grows with s<=1. If x=s ell<=2 sqrt(H)-D(s+H^(-1/2)), then
+
+    R-s ell^2/4=(2 sqrt(H)-x)(2 sqrt(H)+x)/(4s)
+               >= (D/2)(sqrt(H)+1/s)=(D/2)J.
+
+Consequently both terms in (5), and the finite E_N v^N output bound, are at most exp(-(D/2-C)J) relative to their baseline energies; choose D large enough to dominate the tail inverse cost as well. The high-high and low-far estimates remain exp(-theta R+O(J)) and exp(-3R+O(J)), and hence also dominate the inverse cost for large H. The truncation estimate is unchanged. The small-z region already proved separately handles z=0. Taking H_0 large guarantees the lower endpoint is positive and the inequalities hold uniformly, not only along a particular sequence.
+
+For the upper half use the cardinal-corrected polynomial in the companion note with k=floor((2 sqrt(H)+D(s+H^(-1/2)))/s). Here L>=k, sk->infinity as H grows, and the error Z in its estimates is bounded by exp(C J), for H large depending only on the chosen fixed D. More explicitly k=O(sqrt(H)/s), sk<=3 sqrt(H) for H sufficiently large, and log(k+2)<=C J, so C can be chosen independently of D after taking H large. The margin
+
+    sk^2/2-2R >= 2(D-1)sqrt(H)+2D/s
+
+follows from sk>=2 sqrt(H)+D(s+H^(-1/2))-s. Thus T_0/W<=exp(-c J) for D large enough; T_1 and T_2 are smaller still. The exact root-ratio sum for j<=k/2 is dominated by a geometric series with rate exp(-sk/4), hence tends uniformly to zero with H; the large-j part costs exp(C/s) but gains exp(-sk^2/4+O(sk)), which dominates since H is large. The remaining linear and higher-order errors cost exp(-R+C J), again small. Hence the negative value -W+o(W) persists for the entire upper range, without imposing an upper bound on L or t/s. Increase H_0 as needed.
+
+The constants are not optimized numerically. This quantitative window will serve as the starting region for studying rank-two crossing as q decreases to one; in particular if s^3 log rho is large it confines L=log_q(z/rho) to a bounded neighborhood of 2 sqrt(B).
+
 ## Scope
 
-Together with the companion upper proof this yields a sharp asymptotic leading constant on both the first and maximal feasible frontiers as s->0, s log rho->infinity, uniform over the physical K range. The fixed-q connectedness theorem cannot directly establish this because its constants need q>=q0>1. We do not infer connectedness from the squeeze; it confines every possible nontrivial reentry to a relative o(sqrt(H)) window in log(z/rho). The finite positive-H crossover, sharper offsets and the sign of a possible boundary crossing remain open. No original-problem count. Independent review and external priority pending.
+Together with the companion upper proof this yields a sharp asymptotic leading constant on both the first and maximal feasible frontiers as s->0, s log rho->infinity, uniform over the physical K range. The fixed-q connectedness theorem cannot directly establish this because its constants need q>=q0>1. We do not infer connectedness from the squeeze; the quantitative result above confines every possible nontrivial reentry to an absolute O(s+H^(-1/2)) window in log(z/rho). The finite positive-H crossover, sharper offsets and the sign of a possible boundary crossing remain open. No original-problem count. Independent review and external priority pending.

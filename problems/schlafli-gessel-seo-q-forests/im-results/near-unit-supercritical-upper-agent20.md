@@ -111,4 +111,4 @@ Combining the leading orders gives the strict negative value -W+o(W) for all z i
 
 ## Status
 
-Upper half of the sharp leading-constant problem in the near-unit joint regime H=(log q)(log rho)->infinity, not full connectedness. The lower half requires uniform infinite-tail control as the Gaussian gap vanishes; that is the next target. Analytic proof, no numerical determinant extrapolation. Review and priority pending; no new original-problem count.
+Upper half of the sharp leading-constant problem in the near-unit joint regime H=(log q)(log rho)->infinity, not full connectedness. The [matching lower theorem and quantitative window](near-unit-supercritical-lower-agent20.md) now give both endpoints 2 sqrt(H)+O(s+H^(-1/2)) in log(z/rho). Analytic proof, no numerical determinant extrapolation. Review and priority pending; no new original-problem count.
