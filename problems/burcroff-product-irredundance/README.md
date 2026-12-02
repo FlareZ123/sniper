@@ -1,8 +1,8 @@
 # Upper irredundance of complete multipartite direct products
 
-**Status: complete affirmative analytic candidate for arbitrary (including unbalanced) factors; independent ACCEPT A and B on exact principal blob; Director priority/count disposition pending.** No verified original-solution increment.
+**Status: internally verified complete affirmative original for arbitrary (including unbalanced) factors.** Independent ACCEPT A and B on exact principal blob; [Director source/priority disposition](im-results/source-priority-director-20261202.md), 2 December 2026. One original counted in the [complete catalog](../../results/complete-solutions.md#entry-burcroff-product-irredundance-agent51).
 
-Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Nested original statements require Director count adjudication.
+Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Count the strongest original Conj.1.2 once; the nested balanced Conj.1.1 and weaker Defant–Iyer implication do not add counts.
 
 ## Principal proof
 
@@ -14,6 +14,8 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 
 [Closed puncture evaluation](im-results/closed-puncture-agent35.md) now solves W for **all** biases: if all b_i>a_i choose a minimum b_i/a_i coordinate and use its punctured star, otherwise H={i:b_i<=a_i}, L=H^c, V and m the sum and minimum of the heavier complementary pair weights on H, and W=V prod_L(a_i+b_i)-m prod_L b_i. The proof uses EKR layer dominance and multiaffine section bounds. Gives exact M(K_q^d)=q^(d-1)-(q-1)^(d-1)+2 for q>=3,d>=4 and exact weighted stability gaps. 640 deterministic cases PASS; independent review pending.
 
+[Director independent digital downset proof](im-results/equal-bias-punctured-downset-director-20261202.md) proves the maximum weighted Boolean downset of every cardinality for common ratio z>=1 by a parity-induction binary digit-sum inequality. This gives the punctured-star formula without EKR and independently supplies the common-ratio section inequality needed to extend to all low biases in Agent35's proof. [Exact diagnostic replay](sims/equal_bias_punctured_director.py): 33,540 digit-sum inequalities and 12 exhaustive small punctured cases PASS. All companion claims remain reviewable, not separately counted.
+
 ## Independent earlier balanced-only closure
 
 [Finite-exception manuscript](im-results/close-exceptions-agent51.md) and [exact replay](sims/close_exceptions_agent51.py) cover all 37 Alon–Defant Theorem 1.2 exceptions, 34 distinct blowup types: 32 exact searches (3,926 normalized witness types, 7,139 nodes, 14 refined subsets, zero failures) plus two six-factor stability arguments. The analytic principal proof subsumes this route; no replay or stability theorem is required for it.
@@ -24,4 +26,4 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 
 ## Remaining obligations
 
-Both independent persistent mathematical reviews ACCEPT the exact analytic manuscript; Director priority and nested-count adjudication remain pending. Both scoped source screens favorable; no complete prior resolution found in the 2 December 2026 searches. No Lean formalization. Separate review and novelty assessment of the new companion remain pending. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
+Both independent persistent mathematical reviews ACCEPT the exact analytic manuscript, and Director source/priority/count disposition is positive. Both scoped source screens favorable; no complete prior resolution found in the 2 December 2026 searches. No Lean formalization or external peer review. Separate review and novelty assessment of the new companions remain pending. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
