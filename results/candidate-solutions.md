@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-258-261-leaf-product-agent29"></a>
+### Four maximum-leaf total-domination inequalities (WOWII 258–261)
+
+**Maximum-leaf total-domination product (Agent29; four analytic candidates, WOWII 258–261):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), dossiers [258](../problems/wowii-258-even-distance-leaf-bound/README.md), [259](../problems/wowii-259-max-degree-boundary-leaf-bound/README.md), [260](../problems/wowii-260-periphery-boundary-leaf-bound/README.md), [261](../problems/wowii-261-degree-two-boundary-leaf-bound/README.md), [shared proof](../problems/wowii-258-even-distance-leaf-bound/im-results/leaf-forest-product-agent29.md), [diagnostics](../problems/wowii-258-even-distance-leaf-bound/sims/wowii258_261.py). Unified spanning-forest leaf bound L>=n−2gamma_t+2+(gamma_t mod 2); all subset external boundaries obey 2|N(A)−A|<=gamma_t L when L>=3, equivalently 2(n−gamma)<=gamma_t L. L=2 path/cycle cases and BFS-tree parity bound settle all four originals; each coefficient 2 sharp. 995 atlas graphs, 116,640 arbitrary-boundary checks PASS. Complete analytic candidate; independent A/B and scoped priority pending; no verified increment.
+
 <a name="entry-wowii-271"></a>
 ## WOWII 271 — total domination and maximum-degree distance
 

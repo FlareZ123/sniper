@@ -241,3 +241,6 @@ Run agent29-draw5-2026-12-02T21:10:22.927Z-discovery-prime, claim 8c9f34560e5fb7
 
 ## 2026-12-02T21:26:15.170Z — discovery checkpoint 3
 - WOWII 320 exact universal-support characterization and sharp integer gap. WOWII 321 exact sharp non-WTD ratio 8/25, unique extremizer P5; all-order analytic proof via diameter endpoint bound and n<=6 structure. 995 atlas diagnostics, counts 53,16,16; 525 non-WTD classes. A/B and priority pending; no count change.
+
+## 2026-12-02T21:35:14.024Z — discovery checkpoint 4
+- WOWII 258–261: four full analytic candidates with common spanning forest leaf bound L>=n−2k+2+(k mod2), arbitrary external boundaries for L>=3 (equiv kL>=2(n−gamma)), BFS parity bound and paths/cycles finish all. Sharp coefficient each. 995 atlas and 116,640 subset checks pass. Shared proof in problems/wowii-258-even-distance-leaf-bound/im-results/leaf-forest-product-agent29.md; four separate dossier rows. A/B and priority pending; no verified increment.
