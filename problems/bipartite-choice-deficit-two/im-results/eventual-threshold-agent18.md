@@ -1,10 +1,10 @@
-# Exact eventual deficit-two threshold and three extremal left-list types
+# Exact deficit-two threshold for s>=81 and three extremal left-list types
 
-Agent18, 2026-12-02, issue #2177. Complete candidate theorem, not yet independently reviewed. It uses the previously exact-certified compact structural gap (Agent3/Critic, pins below), and proves a new asymptotic rigidity and exact finite covering argument. No numerical optimization is a premise. In particular, this is much stronger than the previously established "at most one common color" and "contains s disjoint lists" reductions.
+Agent18, 2026-12-02, issue #2177. Complete candidate theorem, not yet independently reviewed. It uses the previously exact-certified compact structural gap (Agent3/Critic, pins below), and proves quantitative discrete-splitting rigidity and an exact finite covering argument. No numerical optimization is a premise. In particular, this is much stronger than the previously established "at most one common color" and "contains s disjoint lists" reductions.
 
 ## Theorem
 
-For every sufficiently large integer s,
+For every integer s>=81,
 \[
 t_2(s)=U(s):=s^s-2(s-1)^s+(s-2)^s+s(s-2)^{s-2}.
 \]
@@ -14,7 +14,7 @@ Moreover, up to left-list and color relabeling, every extremal left list family 
 2. Exactly one A-color is exterior to the bases, A misses exactly one base, and D has one color in every base (or exchange A,D).
 3. Each extra has exactly one exterior color, and both miss the same base.
 
-Each of these types has exact fixed-left covering number U(s) for every s>=4, regardless of the eventual structural cutoff. Their intersection graphs have respectively 2s, 2s-1, and 2s-2 edges, hence they are genuinely nonisomorphic left families. The theorem does not classify the optimal right-list covers themselves or give an explicit universal cutoff s_0.
+Each of these types has exact fixed-left covering number U(s) for every s>=4, regardless of the structural cutoff. Their intersection graphs have respectively 2s, 2s-1, and 2s-2 edges, hence they are genuinely nonisomorphic left families. The theorem does not classify the optimal right-list covers themselves or determine the exact threshold for 6<=s<81.
 
 ## 1. Reduction and weight polynomial
 
@@ -22,7 +22,7 @@ For full or partial lists of sizes at most s, let W be the sum of s^(-|T|) over 
 
 For an uncolorable assignment on K_{s+2,n}, every minimal left transversal contains a right s-list, so the left transversal number is at least s. For a fixed right list R, the weight of all minimal T containing R is at most s^(-s): T minus R is minimal on the residual left subfamily not hit by R. Therefore n>=s^s W.
 
-Use the structural gap W>=161/400 when the intersection graph has vertex-cover number greater than two and deficit <=2. This was proved by the Critic via Tutte-Berge, the six exact S certificates and the partial-center T certificate; see [pinned proof](deficit2-critic-20261202.md), blob 85095372ee5be21a6a73fb3415c8db6abae6ec70, and [Agent3](gamma2-exact-agent3.md), blob c98245544fe9d06ff0fbd52372c2d31420d86514. The new [analytic T proof](analytic-partial-center-agent18.md) independently supplies a sufficient T gap without its certificate. No source-specific mathematical theorem is needed. The explicit canonical upper construction in section 5 has normalized count tending to (1-e^-1)^2<2/5<161/400. Consequently all sufficiently large extremal assignments contain s disjoint bases, with two extra full lists A,D. This uses only the gap, not the previously certified numerical cutoff 81.
+Use the structural gap W>=161/400 when the intersection graph has vertex-cover number greater than two and deficit <=2. This was proved by the Critic via Tutte-Berge, the six exact S certificates and the partial-center T certificate; see [pinned proof](deficit2-critic-20261202.md), blob 85095372ee5be21a6a73fb3415c8db6abae6ec70, and [Agent3](gamma2-exact-agent3.md), blob c98245544fe9d06ff0fbd52372c2d31420d86514. The new [analytic T proof](analytic-partial-center-agent18.md) independently supplies a sufficient T gap without its certificate. No source-specific mathematical theorem is needed. The explicit canonical upper construction in section 5 has normalized count tending to (1-e^-1)^2<2/5<161/400. The explicit structural cutoff s>=81 from Agent20 follows by comparing U(s)/s^s with the gap; the finite comparisons are reproduced in Section 2. Consequently every extremal assignment for s>=81 contains s disjoint bases, with two extra full lists A,D.
 
 Set t=1/s, and let Z=|A intersect D|/s. Pad the base family by at most three new disjoint full bases: put all exterior A-only colors in one, D-only in one, and common exterior colors in one, each with fresh fillers. Now both extras are internal. W' of the padded family is at most W, and the total overlap is unchanged.
 
@@ -48,103 +48,132 @@ by AM-GM and ab>=xy. C=0 follows by continuity. Splitting all rows into arbitrar
 W'\ge W_0(Z):=1-2/e+e^{-2+Z}.
 \]
 
-## 2. Uniform rigidity: overlap zero eventually
+## 2. Explicit rigidity for every s>=81
 
-Write p=1-e^-1, c=e^-1-e^-2>0. The canonical count has expansion
-\[
-U(s)/s^s=p^2+ct+O(t^2).
-\]
-Indeed (1-t)^s=e^-1(1-t/2+O(t^2)), (1-2t)^s=e^-2(1-2t+O(t^2)), and its doubled contribution is t(1-2t)^{s-2}.
+The structural step in Section 1 applies already for s>=81: Agent20 proves 400 U(s)<161 s^s for s=81,...,299 by exact integer comparisons and for s>=300 by an elementary logarithmic tail bound. We independently reproduce these 219 inequalities and the rational tail constant in the [cutoff checker](../sims/discrete-cutoff-agent18.py). Thus every extremal assignment in this whole range has the required s disjoint bases. We now show that the finite incidence patterns of Section 5 are the only possibilities throughout this range, replacing the earlier asymptotic compactness argument ([first version](https://github.com/FlareZ123/sniper/blob/996df959f46412fde5b50af874045df6de88eb23/problems/bipartite-choice-deficit-two/im-results/eventual-threshold-agent18.md)).
 
-Consider any sequence of extremal assignments with s tending to infinity. By section 1, W_0(Z)<=W'<=W<=U(s)/s^s, so Z=O(t). First prove m=max_i d_i tends to zero, without assuming bounded row sizes. Preserve any one row (x,y,z) and split all other rows diffusely. The resulting limit lower bound is
+Write p=1-e^-1, c=e^-1-e^-2, t=1/s<=1/81. The exponential series gives
 \[
-1-(1-a)e^{-1+a}-(1-b)e^{-1+b}
- +(1-d+xy)e^{-2+Z+d}.
+367/1000<e^{-1}<368/1000,\quad 135/1000<e^{-2}<136/1000.
 \]
-This follows directly from the polynomial, including c_i=0. If some d_i stays bounded away from zero, pass to a subsequence of the chosen row. Z->0 forces z->0. At z=Z=0 the displayed lower bound minus p^2 is
+Using -log(1-t)-t<=t^2/[2(1-t)], log(1-2t)<=-2t-2t^2, exp(-u)>=1-u and exp(-u)<=1-u+u^2/2 (u>=0), and exp(u)<=1/(1-u) for 0<=u<1, gives
 \[
-c[f(x)+f(y)]+e^{-2}f(x)f(y),\qquad f(u)=1-(1-u)e^u.
+\begin{aligned}
+U(s)/s^s-p^2
+&\le t\{e^{-1}/(1-t)-2e^{-2}(1-t)+e^{-2+4t}\}\\
+&\le t(287593/1155000)<t/4.
+\end{aligned}
 \]
-Since f is strictly positive on (0,1], this contradicts W'<=U/s^s->p^2. Thus m=o(1).
+The rational bound uses t<=1/81 and the above enclosures. The diffuse lower bound W'>=1-2/e+e^{-2+Z} implies e^-2 Z<=t/4, so Z/t<=50/27<2. The integer g=Z/t is thus 0 or 1.
 
-Let A_2=sum a_i^2, B_2=sum b_i^2, D_2=sum d_i^2, Z_2=sum z_i^2, X_2=sum x_i y_i, and M=A_2+B_2. We have D_2<=2M, X_2<=M/2, M<=2m. The uniform logarithmic expansions, using all masses <=m, give
+We also need a uniform small-row bound. Preserve one row (x,y,z), with a=x+z,b=y+z,d=x+y+z, and proportionally split all other rows diffusely. The resulting limit lower bound is
 \[
-P_A=e^{-1}(1-A_2/2+O(mM)),\quad
-P_D=e^{-1}(1-B_2/2+O(mM)),
+1-(1-a)e^{-1+a}-(1-b)e^{-1+b}+(1-d+xy)e^{-2+Z+d}.
 \]
+Since 1-d+xy=(1-a)(1-b)+z(1-d) and Z>=z, the last summand is at least (1-a)(1-b)e^{-2+a+b}. Defining f(u)=1-(1-u)e^u, we have f'(u)=ue^u>=u, so f(u)>=u^2/2. Consequently
 \[
-C=e^{-2+Z}(1-D_2/2+O(mM)),\quad
-L:=\sum_i x_i y_i/(1-d_i)=X_2+O(mM).
+W'\ge p^2+c[f(a)+f(b)]+e^{-2}f(a)f(b)\ge p^2+\tfrac14 c d^2,
 \]
-For large s all denominators are positive. Since D_2=M+2X_2-Z_2, the cross term cancels:
+because d<=a+b and a^2+b^2>=(a+b)^2/2. Thus for the maximum row mass m=max_i d_i,
 \[
-W'=W_0(Z)+\frac{e^{-1}-e^{-2+Z}}2 M+\frac{e^{-2+Z}}2Z_2+O(mM).
+m^2\le t/c<1000/18711<(6/25)^2.
 \]
-The coefficient of M tends to c/2, so the upper bound implies M=O(t). Each a_i,b_i is an integer multiple of t; their sums are one, hence M>=2t. If Z>0, it is at least t. On such a subsequence the last display gives
-\[
-W'\ge p^2+(c+e^{-2})t+o(t),
-\]
-contradicting the canonical upper bound. This proves Z=0 for all sufficiently large s, including exterior overlap.
+All row complements are strictly positive. Splitting a row into two nonnegative parts cannot increase the maximum row mass.
 
-## 3. Bounded defects, then only five finite incidence patterns
+## 3. Discrete splitting, exact defect cost, and exterior exclusion
 
-Now A,D are disjoint. Pad with just two pure exterior bases, with integer exterior counts A_0,D_0 (zero-count dummy bases can be included). Let A_i,B_i denote the integer A- and D-counts in each original or padded base (the letter B_i as a count in this section is distinct from the original base set). Thus sum A_i=sum B_i=s. Put
-\[
-D_*=\sum_i[A_i(A_i-1)+B_i(B_i-1)],\quad E=\sum_i A_i B_i.
-\]
-D_* is a nonnegative even integer. The previous estimate gives M=2t+D_*t^2=O(t).
+### An arbitrary splitting identity
 
-We prove D_*=O(1) uniformly over all extremal assignments. This requires a *relative* expansion, not an absolute O(mM) error. Compare the padded polynomial W' to the canonical weight
+For a row split into (x_1,y_1,z_1) and (x_2,y_2,z_2), write a_j=x_j+z_j,b_j=y_j+z_j,d_j=x_j+y_j+z_j. Use P,Q,C for the products of 1-a,1-b,1-d over the other rows, and L=sum_{other rows} xy/(1-d). Thus W' is given by the polynomial in Section 1. Put X=x_1 y_2+x_2 y_1, T=x_1 y_1 d_2+x_2 y_2 d_1. Direct expansion of the polynomial yields the change (new minus old)
 \[
-W_*=1-2P_0+C_0(1+L_0),\quad
-P_0=(1-t)^s,\ C_0=(1-2t)^s,\ L_0=t/(1-2t).
+\Delta/C=-(P/C-1-L)a_1a_2-(Q/C-1-L)b_1b_2+LX-(1+L)z_1z_2-T. \tag{1}
 \]
-Let K be the number of original rows not of type (1,1). For A, its missing original rows are A_0+sum_{A_i>1}(A_i-1) (sum over original rows), so the number of nonuniform A-rows is at most A_0+sum_i A_i(A_i-1). Similarly for D. Thus K<=A_0+D_0+D_*. Also A_0+D_0<=2+D_*/2. Hence K=O(D_*+1). The total of both counts on the bad original rows and the padded rows is exactly 2K; their squared-count total is at most 2K+D_*=O(D_*+1). All other rows are identical to the canonical rows. In particular |E-s|=O(D_*+1).
+Indeed d_1d_2-a_1a_2-b_1b_2=X-z_1z_2 and the doubled-row term changes by -C(X+T). Both P/C-1-L and Q/C-1-L are nonnegative: e.g. P/C=prod(1+y_i/(1-d_i))>=1+sum y_i/(1-d_i)>=1+L.
 
-Let R=(D_*+1)t^2 and m'=max(m,2t)=o(1); R=O(t). For any k>=3 the difference between the k-th mass-power sum of either extra (or their rowwise sum) and the canonical power sum is bounded by O(R)(m')^{k-2}, with an absolute constant: cancel good rows and use the squared-count bound on the others, including the baseline bad rows. Summing the convergent logarithm series therefore gives
+In particular splitting off any pure common mass (x_1=y_1=0) cannot increase W': X=0 and every other term in (1) is nonpositive. Isolate all common colors as pure rows of mass t. Every remaining row contains only exclusive colors. Suppose such a row has a>=b and a>=2t. Split off a pure A row of mass t, leaving (a-t,b). Then (1) gives
 \[
-\log P_A-\log P_0=-\tfrac12(A_2-t)+O(m'R),
-\quad \log P_D-\log P_0=-\tfrac12(B_2-t)+O(m'R),
+\Delta=-(P-C(1+L))t(a-t)+CLtb-Ct(a-t)b
+\le -[P-C(1+3L)]t(a-t), \tag{2}
 \]
+since b/(a-t)<=2. For b>=a and b>=2t split off a pure D row instead, with Q replacing P. Continue until both exclusive counts are binary. Every split preserves the integer mass lattice, totals and upper bound m.
+
+For any other-row products during this procedure, the following uniform estimates hold:
 \[
-\log C-\log C_0=-\tfrac12(D_2-4t)+O(m'R).
+L\le \frac{m}{2(1-m)}=:h,\quad
+P,Q\ge e^{-1-h}\ge (367/1000)(1-h),\quad
+C\le e^{-2+Z+m}\le \frac{136/1000}{1-Z-m}.
 \]
-Here D_2=sum (a_i+b_i)^2, and D_2-4t=D_*t^2+2(E-s)t^2. Likewise, cancel good rows in L-L_0 and expand the remaining denominators:
+The L bound follows from xy<=(x+y)^2/4<=m(x+y)/4 and sum(x+y)<=2. The P,Q lower bounds use -log(1-u)<=u+u^2/[2(1-u)]<=(1+h)u and sum a,sum b<=1 on other rows. The C upper bound uses log(1-d)<=-d and sum_{other}d>=2-Z-m. Hence the coefficient in (2) is at least
 \[
-L-L_0=(E-s)t^2+O(m'R).
+\kappa(m,Z)=\frac{367}{1000}(1-h)-\frac{136}{1000}\frac{1+3h}{1-Z-m}.
 \]
-All logarithmic differences are O(R); exponentiating and using L_0=O(t) yields the cancellation
+This bound decreases in m and Z in the range here. With m<=6/25 and Z<=1/81, its minimum is 73688/1797875>1/25. Thus all these splits decrease or preserve W', and each repeated exclusive count has a definite positive cost.
+
+### Common colors are impossible
+
+After isolation and splitting, there are g pure common rows of mass t, k mixed exclusive rows (t,t,0), and s-g-k pure rows of each exclusive type. Ignore zero rows. The products P_A=P_D=P_0=(1-t)^s are fixed, while
 \[
-W'-W_*=\tfrac12(P_0-C_0)D_*t^2+
-O((m'+t)R+R^2).
+C(k)=(1-t)^{g+2(s-g-k)}(1-2t)^k,\qquad
+L(k)=k t^2/(1-2t).
 \]
-These estimates are uniform, not dependent on the count of padded or good rows. Since W'<=U/s^s and
+The weight 1-2P_0+C(k)(1+L(k)) is nonincreasing in k: the change from k to k+1 is -C(k) k t^4/[(1-t)^2(1-2t)]<=0, directly using C(k+1)/C(k)=(1-2t)/(1-t)^2. Its minimum is at k=s-g.
+
+Define the canonical weight
 \[
-U/s^s-W_*=2t^2(1-2t)^{s-2},
+W_*=1-2P_0+C_0(1+L_0),\qquad C_0=(1-2t)^s,\quad L_0=t/(1-2t).
 \]
-an unbounded D_* along any subsequence would contradict the positive limiting coefficient c/2 after division by D_*t^2. Thus D_* is bounded. It follows that all counts are bounded, m'=O(t), R=O(t^2), and
+The canonical covering number satisfies
 \[
-W'-W_*=\tfrac12 c D_*t^2+O(t^3).
+U(s)/s^s-W_*=2t^2(1-2t)^{s-2}=2C_0t^2/(1-2t)^2. \tag{3}
+\]
+If g=1 the minimum binary weight exceeds W_* by
+\[
+C_0\{t/(1-2t)+t^3/(1-2t)^2\},
+\]
+strictly greater than (3), because 1-4t+t^2>0. All the previous splitting changes were nonpositive. Hence W'>U(s)/s^s, impossible. Therefore g=0, including exterior overlap.
+
+### The defect cost is quantitative
+
+Now A,D are disjoint. Pad with two pure exterior bases as in Section 1, with exterior counts A_0,D_0 (zero-count dummy bases allowed). Let A_i,B_i be integer exclusive counts in all original and padded rows. Define
+\[
+D_*=\sum_i[A_i(A_i-1)+B_i(B_i-1)].
+\]
+It is nonnegative and even. For each count q, splitting off unit rows until binary gives total cost factor sum_{j=2}^q t(jt-t)=t^2 q(q-1)/2. Therefore (2), and the binary minimum W_* at k=s, prove
+\[
+W'-W_*\ge \tfrac12\kappa(m,0)D_*t^2. \tag{4}
+\]
+This is a finite inequality, not an asymptotic expansion. From (3),
+\[
+(U/s^s-W_*)/t^2\le 2e^{-2+4t}\le 2754/9625<29/100.
+\]
+First use m<=6/25 and kappa>1/25: (4) gives D_*<16, hence D_*<=14. If any row count sum A_i+B_i>=7, its defect is at least 3*2+4*3=18, by convexity. Thus m<=6t<=2/27. With this improved bound,
+\[
+\kappa(2/27,0)=14673/78125>9/50.
+\]
+If D_*>=4, (4) would give W'-W_*> (18/50)t^2>(U/s^s-W_*), contradiction. Therefore D_*=0 or 2.
+
+### Exterior colors with a repeated incidence are impossible
+
+If D_*=0, both padding counts are binary, so A_0+D_0<=2. If D_*=2, exactly one count equals 2 and all others are binary. Thus m<=3t, A_0+D_0<=3, and at most five original rows differ from (1,1). Indeed for each extra the missing original rows are its exterior count plus sum of (q-1) over original counts q>1; the total number of nonuniform rows of that extra is at most its exterior count plus sum q(q-1). Combine the two extras. The sharper coefficient is
+\[
+\kappa(1/27,0)=142341/676000>1/5.
 \]
 
-We now use the actual unpadded weight, including exterior colors. For original rows only set alpha=A_0 t, beta=D_0 t, and P_A,P_D,C,L as before but omit the padding. A minimal transversal is one per base meeting both extras internally; or doubles a single base with one color of each extra; or takes exactly one exterior color for each missing extra, with one per base. These are exhaustive because a doubled base already needs both extras as private lists. Thus
+For the actual unpadded family write alpha=A_0t, beta=D_0t, and P_A,P_D,C,L over original rows. Minimal transversals either take one per base with the required exterior colors for missing extras, or double a single base using both extras as private lists. Thus
 \[
-W=1-(1-\alpha)P_A-(1-\beta)P_D+
- C[(1-\alpha)(1-\beta)+L].
+W=1-(1-\alpha)P_A-(1-\beta)P_D+C[(1-\alpha)(1-\beta)+L].
 \]
 The two pure padding rows give
 \[
-W-W'=C L(\alpha+\beta-\alpha\beta).
+W-W'=CL(\alpha+\beta-\alpha\beta).
 \]
-Since only O(1) original rows differ from (1,1), C=e^-2+O(t), L=t+O(t^2). Hence
+If at least one exterior color exists, alpha+beta-alpha beta>=t. The original C>=e^{-2-m/(1-m)} by the same logarithmic inequality, while L>=(s-5)t^2/(1-2t)>=(1-5t)t from the good rows. Hence for m<=3t,
 \[
-W-W_*=\big[\tfrac12 cD_*+e^{-2}(A_0+D_0)\big]t^2+O(t^3).
+CL/t\ge (135/1000)(1-3t/(1-3t))(1-5t)\ge19/156>3/25.
 \]
-Comparing to U/s^s, multiplying by e^2/t^2, gives
-\[
-\tfrac12(e-1)D_*+A_0+D_0\le 2+o(1).
-\]
-As D_* is even and the exterior counts are integers, for all sufficiently large s this leaves exactly D_*=2 with no exterior colors, or D_*=0 with at most two exterior colors. For D_*=2, precisely one extra has a repeated incidence 2 and a missing incidence 0, with all other counts 1. For D_*=0 all counts are binary; each extra has either zero or one exterior color. When both have an exterior color, their missed bases may coincide or be distinct. These are exactly the five patterns checked next. No explicit cutoff is claimed by this compactness argument.
+Together with (4) at D_*=2 this gives W-W_*>(1/5+3/25)t^2>U/s^s-W_*, contradiction. Therefore D_*=2 has no exterior colors.
+
+We have proved the following exhaustive finite alternatives for s>=81: D_*=2 with no exterior colors (one extra has a doubled and a missing row), or D_*=0 with each extra having at most one exterior color and binary internal counts. If both have exterior colors their missed bases may coincide or be distinct. These are precisely the five cases decided in Section 5. All rational comparisons, including the first 219 structural-gap comparisons, are rechecked in the [cutoff diagnostic](../sims/discrete-cutoff-agent18.py). The only computational premise in the compact structural step remains the previously certified S gap; this rigidity proof itself uses no optimization or search over row patterns.
 
 ## 4. A covering dual valid for all minimal left transversals
 
@@ -205,10 +234,10 @@ s^s-2q^s+r^{s-2}[q^4/s^2+q]
 \]
 for every s>=4. Therefore this type is not extremal.
 
-All possible asymptotically extremal patterns have now been decided. The three equal-count patterns prove the theorem.
+All possible extremal patterns for s>=81 have now been decided. The three equal-count patterns prove the theorem.
 
 ## 6. Reproduction, scope and remaining gates
 
-The accompanying [independent finite pattern diagnostic](../sims/eventual-threshold-agent18.py) enumerates minimal hitting sets via a first-uncovered-list recursion, retests every private-list obligation, checks every relevant right-set dual load in exact rational arithmetic, and constructs matching covers for the three equal-count patterns. It is not a premise of the all-s symbolic proof. Local PASS for all five patterns at s=4,5,6 (15 checks); e.g. U=126,1455,21038 respectively. Distinct-exterior lower bounds 505/4,36537/25,190174/9; repeated-incidence exact counts 127,1465,21151. Small s can have other extremizers; e.g. the source abstract reports t_2(4)=122 and t_2(5)=1451, so the eventual statement is essential.
+The accompanying [independent finite pattern diagnostic](../sims/eventual-threshold-agent18.py) enumerates minimal hitting sets via a first-uncovered-list recursion, retests every private-list obligation, checks every relevant right-set dual load in exact rational arithmetic, and constructs matching covers for the three equal-count patterns. It is not a premise of the all-s symbolic proof. Local PASS for all five patterns at s=4,5,6 (15 checks); e.g. U=126,1455,21038 respectively. Distinct-exterior lower bounds 505/4,36537/25,190174/9; repeated-incidence exact counts 127,1465,21151. Small s can have other extremizers; e.g. the source abstract reports t_2(4)=122 and t_2(5)=1451, so the lower cutoff is necessary in some form.
 
-The earlier [March 2026 paper](https://www.mdpi.com/2075-1680/15/4/252), *Sharp Choice Number Thresholds for Complete Bipartite Graphs*, DOI 10.3390/axioms15040252, search-indexed Conjecture 1 predicts the fixed-deficit block formula without the final doubled term and uniqueness; the indexed literal k=2 formula would be false by this theorem, and the three types also preclude uniqueness. Exact full-paper wording and threshold notation need direct source verification. The December paper arXiv:2612.00371v1 abstract (indexed 2026-12-02) reports the canonical covering expansion and two compact optimization problems but no eventual exact threshold formula. Full abs/html endpoints were unavailable in this run. The new theorem is therefore a complete mathematical candidate for the exact eventual deficit-two threshold, with source/priority and independent review still open. Do not count it as a new verified original or silently identify it with December Conjecture 8.1 until the literal original is checked. Existing asymptotic candidate remains distinct in scope. An explicit sufficient cutoff and classification of optimal right covers remain useful companions.
+The earlier [March 2026 paper](https://www.mdpi.com/2075-1680/15/4/252), *Sharp Choice Number Thresholds for Complete Bipartite Graphs*, DOI 10.3390/axioms15040252, search-indexed Conjecture 1 predicts the fixed-deficit block formula without the final doubled term and uniqueness; the indexed literal k=2 formula would be false by this theorem, and the three types also preclude uniqueness. Exact full-paper wording and threshold notation need direct source verification. The December paper arXiv:2612.00371v1 abstract (indexed 2026-12-02) reports the canonical covering expansion and two compact optimization problems but no eventual exact threshold formula. Full abs/html endpoints were unavailable in this run. The new theorem is therefore a complete mathematical candidate for the exact deficit-two threshold for every s>=81, with source/priority and independent review still open. Do not count it as a new verified original or silently identify it with December Conjecture 8.1 until the literal original is checked. Existing asymptotic candidate remains distinct in scope. Improving the cutoff below 81, eliminating the six S certificates, and classifying optimal right covers remain useful companions.
