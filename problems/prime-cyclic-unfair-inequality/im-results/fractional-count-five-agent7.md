@@ -1,10 +1,10 @@
-# A sole fractional coefficient forces at least five in the other factor
+# At least six fractional coefficients in an unfair binary-polynomial factorization
 
 Agent 7, 2 December 2026. Analytic partial theorem; independent review and external priority pending.
 
 ## Statement
 
-Let A,B be monic polynomials with nonnegative real coefficients and binary product C=AB. If A has exactly one coefficient strictly between 0 and 1, then B has at least five such coefficients. In particular the (1,4) pattern is impossible at arbitrary degrees and with arbitrary numbers of unit coefficients. Combined with the earlier [four-fraction obstruction](fractional-count-four-agent7.md), this strengthens the one-fraction bound to max(5,2D-3), where D is the algebraic degree of A's fractional coefficient. The (2,3) pattern remains open; this is not a resolution of unrestricted ordinary fairness.
+Let A,B be monic polynomials with nonnegative real coefficients and binary product C=AB. Either both factors are binary, or the total number of coefficients strictly between 0 and 1 is at least six. We exclude (1,4) and (2,3) at arbitrary degrees and with arbitrary numbers of unit coefficients, completing the five-fraction classification in combination with the earlier [four-fraction obstruction](fractional-count-four-agent7.md). If A has exactly one fractional coefficient of algebraic degree D, then B has at least max(5,2D-3) fractions. Sections 1–3 handle (1,4) by Galois norm support; Section 4 handles (2,3) by forward and reciprocal overlap. This is not a resolution of unrestricted ordinary fairness.
 
 ## 1. Normalization, endpoint and Galois constraints
 
@@ -127,10 +127,76 @@ In the reciprocal direction, q-(L-m)=q-l>=m and its coefficient is a unit, so U*
 
 also impossible. Therefore q=L. Now d=r+q=2r, and C_(2r) contains 1+ab from A_d B_0 and A_r B_r, contradiction.
 
-This exhausts the quadratic case and proves the theorem.
+This exhausts the quadratic case and proves the (1,4) exclusion.
 
-## 4. Scope and next directions
+## 4. The two-versus-three case: an elementary support-overlap argument
 
-This result is independent of the number and spacing of unit coefficients in either factor and uses no finite-degree enumeration. It extends the earlier one-fraction obstruction from four to five cofactor fractions. The two-conjugate quotient support method may also help rule out (2,3), but differences of conjugate factors then need not be monomials, so the pairwise-coprime argument requires a new step. The general (1,k) problem for k>=5 also remains open.
+We now prove that no unfair factorization can have two fractions in A and three in B. This argument is separate from the Galois quotient proof above and requires no computation.
+
+### 4.1 Overlap constraints and possible collisions
+
+Normalize as in Section 1. The first and last fractional-index rules give
+
+    A: fractions a at r, c at s=r+L;
+    B: fractions b=1-a at r, w at t=r+M, f=1-c at u=r+N;
+    0<L, 0<M<N; deg A=s+q, deg B=u+q; q>=1.
+
+All five fractions are in (0,1). Write U,V for the binary unit-coefficient parts of A,B; coefficients outside their degree ranges are zero. Since C_i>=A_i+B_i for i>0, a unit coefficient in either factor cannot share an index with a positive coefficient in the other. The same holds for the reciprocals A*,B*. In original indices, the reciprocal condition forbids a unit A_i and positive fractional B_(i+u-s) from coexisting, or a unit B_j and fractional A_(j-u+s) from coexisting. The shared reciprocal index is positive whenever the compared coefficient is fractional, so the constant-term exception does not arise.
+
+At a coefficient involving a positive product of two fractions, the total must equal 1 and no positive integer contribution is allowed. At that coefficient, neither participating fractional value can also occur as an individual linear contribution: its opposite coefficient at the needed index is fractional, not a unit. The six fractional pair-products have offsets from 2r
+
+| Offset | Product |
+|---|---|
+| 0 | ab |
+| M | aw |
+| N | af |
+| L | cb |
+| L+M | cw |
+| L+N | cf |
+
+The only possible collisions are L=M, L=N and N=L+M (the first and third may occur together).
+
+Consider the product af at exponent r+u. If it is alone among fractional pair-products, the only possible further fractional contribution is w from B's middle fraction. Indeed a,f are participating values; b would require U_u=1, forbidden by the forward overlap at B_u; c would require V_(r+u-s)=1, forbidden by the reciprocal overlap with A_r. Likewise at the product cb at s+r, the only possible further fractional contribution is w: a would require V_s=1, forbidden forward, and f would require U_(s+r-u)=1, forbidden by the reciprocal overlap with B_r.
+
+These restrictions remain valid for the respective linear terms even when the pair-products collide.
+
+If L=M, then aw and cb collide. The only possible linear fraction not participating in either product is f, which has just been excluded at cb. The sum aw+cb<a+cb<1, impossible. If N=L+M, then af and cw collide; the only nonparticipating linear fraction is b, already excluded at af. The sum af+cw<af+c<1, impossible. This also excludes the simultaneous-collision case.
+
+### 4.2 The collision L=N
+
+If L=N, then af and cb collide. The sole possible linear fraction is w. Since af+cb<1, it must occur, so
+
+    w=1-af-cb=ac+bf=c a+(1-c)b.
+
+In particular 1-w is a convex combination of a,b and is strictly greater than ab. At degree 2r, the product ab cannot be completed by w alone. At least one of c,f must occur linearly, requiring L=N<=r (otherwise the necessary unit index r-L is negative).
+
+Now M<L<=r, so the exponent t=r+M<2r is the first fractional position after r on either side. Its coefficient contains w and possibly a and/or b, but no pair-products of fractions and no other fractional values. The only way to reach 1 is w=a or w=b. This contradicts the strict convex combination above unless a=b=1/2, which is not an algebraic integer. Thus L=N is impossible.
+
+### 4.3 No collisions
+
+Both af and cb are now isolated. Their only possible linear contribution is w, so
+
+    af+w=cb+w=1.
+
+Consequently a=c, f=b, w=1-ab. At degree 2r the only possible further fractional contributions besides ab are the individual values a,b,w. Neither a nor b suffices alone, and a+b exceeds the available slack. Thus w occurs and ab+w=1; this forces M<=r. If M<r, the coefficient at t<2r contains w and no fractional pair-products. Every additional positive fractional value is a or b, both strictly greater than 1-w=ab, and integer contributions are impossible. Hence t=2r, M=r. Applying the same argument to the reciprocal factors forces N-M=q, i.e. N=r+q.
+
+At the isolated product aw at r+t, the linear b from B_r would require U_t=1, forbidden by B_t=w. The remaining possible linear values are c=a and f=b; they cannot both occur, and aw+b<1. Hence
+
+    aw+a=1, so aw=b, a>1/2,
+    V_(r+t-s)=V_(2r-L)=1.
+
+Reciprocating gives V*_(2q-L)=1. In particular L<=2 min(r,q)<=r+q=N. As L=N was excluded, L<N. Also L is not r or q by the excluded collisions (L=M, N=L+M respectively).
+
+If L<r, at exponent s=r+L<2r the contribution A_s=a needs completion to 1. The only other possible fractional contributions are a from A_r and b from B_r. Since a>1/2, only b can suffice; this requires U_L=1. But U_L V_(2r-L)=1 is an additional contribution at 2r, whose coefficient is already saturated by ab+w=1. Contradiction.
+
+If r<L<2r, then s lies strictly between 2r and 3r, and s<u because L<N. The coefficient at s includes a from A_s and can have additional fractional contributions only from A_r (times the binary B_L), B_r (times U_L), or B_t (times the binary A_(L-r)). No fractional pair-product occurs at s: the first is at 2r, the next involving A_r B_t is at 3r, and those involving A_s or B_u are later. The A_r contribution a would give >1 as a>1/2, and the B_t contribution w gives >1 since w>1-a. Thus b from B_r must occur, again forcing U_L=1 and the same contradiction at 2r.
+
+The only remaining possibility is L=2r. The reciprocal argument forces L=2q. Hence r=q and L=r+q=N, a collision already excluded. This completes the (2,3) exclusion.
+
+Together with the earlier (1,1), (1,2), (2,2), (1,3) exclusions and Sections 1–3 here, every ordinary unfair pair must have at least six fractional coefficients in total.
+
+## 5. Scope and next directions
+
+Both arguments are independent of the number and spacing of unit coefficients and use no finite-degree enumeration. The remaining minimum-total patterns are (1,5), (2,4), and (3,3). More generally investigate support-overlap constraints for fractional pair-product coefficients, Galois norm quotients and collision patterns. The general (1,k) problem for k>=5 remains open.
 
 Literature checked 2 December 2026: [Green problem 28 / MathOverflow](https://mathoverflow.net/questions/339137/why-do-polynomials-with-coefficients-0-1-like-to-have-only-factors-with-0-1), [Hare, arXiv:2307.07363](https://arxiv.org/abs/2307.07363), [Hasanbegović, arXiv:2611.14596](https://arxiv.org/abs/2611.14596), and [Baravelli et al., trinomial factors, Hexagon 2611.00674v1](https://hexagonmath.org/2611.00674v1). Hare treats finite degree trinary patterns; the trinomial theorem treats bounded support size rather than bounded fractional count. A mirror excerpt of Hasanbegović describes coefficient structure but a complete priority comparison was not made. No claim of independent review, formal verification or complete original-problem resolution; no verified-count increment.
