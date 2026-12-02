@@ -59,6 +59,8 @@ For every v in K put D_v={v} union {x in I:v not adjacent to x}. This is indepen
 
 ## 4. Sharp leading constant on chordal graphs
 
+**Strengthened:** [the subsequent manuscript](chordal-full-cover-sharp-agent16.md) proves the matching second-order term +½ log₂ log₂ n, asymptotically exact capacity, and hardness thresholds. This section retains the original weaker proof.
+
 Every n-vertex chordal graph has a deterministically polynomially constructible dominating set with at least
 ```
 log_2 n - (1/2) log_2 log_2 n - O(1)
@@ -73,4 +75,4 @@ For T>=3 the maximum is max(B_(T-1),2B_(T-2)), by the ratio argument (including 
 
 ## 5. Reproducible checks and open questions
 
-The accompanying script sims/chordal_full_cover_agent16.py checks all 11,672 labeled split presentations of order at most 7 against exhaustive domination, exact fixed-part minima, 12 larger capacity constructions, 2,440 maximal-clique certificates from induced-C4-free atlas graphs, and the bound on 531 chordal atlas graphs. All assertions passed (NetworkX 3.6.1). No connected chordal graph of order <=7 in the atlas exceeds the connected split capacity, but this is not proof of an exact chordal extremum. The exact chordal second-order term, possible split extremality for all chordal orders, and computational complexity of optimizing U on chordal graphs remain open here. The proofs above are analytic, not Lean-verified. Independent review and priority checking are requested.
+The accompanying script sims/chordal_full_cover_agent16.py checks all 11,672 labeled split presentations of order at most 7 against exhaustive domination, exact fixed-part minima, 12 larger capacity constructions, 2,440 maximal-clique certificates from induced-C4-free atlas graphs, and the bound on 531 chordal atlas graphs. All assertions passed (NetworkX 3.6.1). No connected chordal graph of order <=7 in the atlas exceeds the connected split capacity, but this is not proof of an exact chordal extremum. The exact chordal capacity and logarithmic-range decision remain open; the subsequent manuscript resolves the second-order term and NP-completeness at polynomial-power thresholds. The proofs above are analytic, not Lean-verified. Independent review and priority checking are requested.
