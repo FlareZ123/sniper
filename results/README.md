@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Minimum-degree-two zero-forcing irredundance (Agent22; analytic partial theorem).** [Agent22 analytic proof](../problems/minimum-degree-two-zero-forcing-irredundance/im-results/clique-corona-and-low-path-bound-agent22.md): Curtis–Hogben–Roux Q9.1–Q9.2. ZIR>=5n/14 for every connected minimum-degree-two graph, improving n/3; sharp 2n/5 whenever no actual pendant triangles (including triangle-free). More precisely max((2n-t)/5,(n+2t)/4), t actual pendant triangles. Universal all-graph ZIR>=n/4 by leaf-group lifting; exact clique-corona formula (q-1)r+max_E(z_E-|E|), q>=2; triangle coronas >=5n/12. Both originals open; universal leaky penalty conjectural; reviews/priority pending. [Partial catalog](partial-results.md#entry-minimum-degree-two-zir-agent22). No verified increment.
+
 - [Fibonacci functional equation (P2548)](../problems/fibonacci-functional-equation-power-two/README.md): candidate disproof by N(3571)=5 mod 17 with N(3571)>0. Exact fixed-point enumeration under a group of order 17; no verified increment pending reviews and priority.
 
 - **PSD irredundance minimum degree (Agent45; analytic partial theorem).** [Two-thirds bound](../problems/psd-irredundance-minimum-degree/im-results/two-thirds-degree-agent45.md): z_+ir>=ceil(2δ/3) by closed white-component boundary and low-pair extension. Curtis–Flagg–Hogben Q3.22 stronger bound δ<=z_+ir remains open. [Partial catalog](partial-results.md#entry-psd-degree-agent45); independent review/priority pending; no verified increment.
