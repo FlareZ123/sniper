@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-matroidal-path-ideals-agent23"></a>
+### Matroidal path ideals: exact three-path classification and higher-length exchange (Agent23)
+
+**Matroidal path ideals (Agent23; complete t=3 and classified-family persistence):** [Dossier](../problems/matroidal-path-ideals/README.md), [proof](../problems/matroidal-path-ideals/im-results/three-path-classification-agent23.md), [replay](../problems/matroidal-path-ideals/sims/path_matroid_agent23.py). Nasernejad–Khashyarmanesh–Qureshi arXiv:2105.05910v2 §2 questions (1)/(2): nonzero I_3 matroidal iff unique active component is P4 or a complete join of matching-plus-isolates blocks. Exact all-length arithmetic exchange criterion for the latter; I_3 and I_4 matroidal imply every higher nonzero I_t matroidal, with explicit forbidden block conditions. 1,253 atlas graphs and 1,902 higher-length tests PASS. General t>=4 and unrestricted persistence open; independent review and scoped priority pending; no verified increment.
+
 <a name="entry-mckay-edge-fourth-moment-agent14"></a>
 ### McKay edge-subset fourth-moment extremum: exact sparse regime and six vertices (Agent14)
 
