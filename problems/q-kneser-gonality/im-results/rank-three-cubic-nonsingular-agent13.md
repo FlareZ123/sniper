@@ -12,7 +12,7 @@ with V, G, e, b, s and Schur D as in the [preceding theorem](rank-three-radical-
 
 * Every nonzero v0 is obstructed even if f9 is identically zero.
 * Every nonzero f9 is obstructed, for arbitrary v0,v1,v2,v3.
-* When v0=0 and f9 is nonzero, the extension weight is <=2q^4 or <=q^3(q+1), unless the core is maximal. The residual identically singular f9 with v0=0 and radical-dependent k3 remains open.
+* When v0=0 and f9 is nonzero, the extension weight is <=2q^4 or <=q^3(q+1), unless the core is maximal. The residual identically singular f9 with v0=0 and radical-dependent k3 is closed in the subsequent [full degree-three theorem](rank-three-cubic-singular-agent13.md).
 
 In particular no nonsingular-leading canonical degree-three skew offset completes, even fractionally. This is not a classification of all sharp stars or a solution of unrestricted odd equality.
 
@@ -111,4 +111,4 @@ Combining subbranches 4b and 4c gives weight <=2q^4, strictly below q^3(q^2-1). 
 
 ## 5. Replay and remaining frontier
 
-The accompanying [exact symbolic replay](../sims/rank-three-cubic-nonsingular-agent13.py) checks the f8 coefficients, B-dependent rank-one evaluation factor, and orbit arithmetic (PASS locally). The degree-three specialization uses only coprime finite-field extensions. No statistical or computational assumption enters the proof. The remaining singular case f9=0 with v0=0 and genuinely radical-dependent k3, higher-degree skew, small fields, nonmonomial twists and unrestricted equality remain open.
+The accompanying [exact symbolic replay](../sims/rank-three-cubic-nonsingular-agent13.py) checks the f8 coefficients, B-dependent rank-one evaluation factor, and orbit arithmetic (PASS locally). The degree-three specialization uses only coprime finite-field extensions. No statistical or computational assumption enters the proof. The subsequent [full degree-three theorem](rank-three-cubic-singular-agent13.md) also closes the singular f9=0 case with v0=0 and genuinely radical-dependent k3. Higher-degree skew, small fields, nonmonomial twists and unrestricted equality remain open.
