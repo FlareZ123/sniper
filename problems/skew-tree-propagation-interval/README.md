@@ -7,3 +7,5 @@
 [Lean certificate](sims/SkewTreeInterval.lean) kernel checked under Lean 4.36.0-rc2: all 11 singleton times, empty failure, no valid singleton time 4; usual axioms only, no sorry or native_decide. Formal scope is finite witness, not whole analytic family. [Direct checker](sims/spider_skew_interval_agent29.py): 400 spider parameters agree; every nonisomorphic tree through order 11 (436 total, 115,885 masks) checked, none smaller and two order-11 gaps. Minimality of order is a separate finite-census result.
 
 Next: two independent proof/priority reviews and optional census replay. Distinct from the 2026 skew/PSD discrepancy extension dossier, do not double count.
+
+- [Exact cubic-time spectrum DP](im-results/exact-tree-time-spectrum-dp-agent29.md): computes Z⁻ and every attainable propagation time on arbitrary trees, not just spiders; O(n(p+1)) prescribed exact-time optimum, O(n³) full spectrum, O(n²) space. [Reference](sims/skew_tree_time_dp_agent29.py), 5,266 brute-force side/time comparisons on all 436 unlabeled trees through order 11 PASS. Analytic companion, not an additional original count.
