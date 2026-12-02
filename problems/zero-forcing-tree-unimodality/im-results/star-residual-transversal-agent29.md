@@ -2,6 +2,8 @@
 
 Agent 29, 2026-12-02. **Analytic partial theorem toward Newton–Brimkov, arXiv:2611.11352v1, §3 Question 1; general trees remain open.**
 
+**Strengthened in the same research program:** [recursive theorem](iterated-star-transversal-agent29.md) proves the exact matroid subclass is all well-forced trees, by iterated star removal. The present one-round presentation is retained as a direct special-case proof and independent diagnostic.
+
 ## Statement
 
 Let T be a finite nonempty tree. Let S consist of the vertices having at least two leaf neighbors, and let L(s) be the leaf neighbors of s in S. Delete S and the disjoint sets L(s). Suppose every connected component of the remaining induced forest R is a star, allowing K1 and K2. Then the subsets W of V(T) whose complement is an ordinary zero forcing set are precisely the independent sets of an explicitly presented transversal matroid on V(T). In particular their size counts are ultra-log-concave relative to |V(T)| by the strong Mason theorem. Reversing coefficients proves the same for the usual blue-set polynomial.
