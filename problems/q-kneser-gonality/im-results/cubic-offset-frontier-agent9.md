@@ -21,7 +21,7 @@ For q>=Q(d) and either even d or monomial twist pi(t)=b t^(q^j), b!=0, with odd 
        = c^2 Tr(t^-1 F_t^(2)(pi(t)^-1)),                  (2)
 
   with nonzero right-hand slope. Thus deleting the constant, linear and cubic parts preserves the core collision conditions.
-* In characteristic 3, (1) forces the analogous **pure cubic** increment identity with c^3 and F^(3). No simultaneous nonzero linear and cubic slope polynomials are possible, even with arbitrary basepoints. The pure cubic is impossible for all monomial twists with d>=4, and for genuine opposite-two-term inverse twists with even d>=6. This excludes every linear-twist paired core of degree <=3 for d>=6 in large characteristic-three fields, since odd d and other twists were already excluded by the endpoint-difference theorem. At d=4, the genuine two-term twist remains open.
+* In characteristic 3, (1) forces the analogous **pure cubic** increment identity with c^3 and F^(3). No simultaneous nonzero linear and cubic slope polynomials are possible, even with arbitrary basepoints. The pure cubic is impossible for all monomial twists with d>=4, and for genuine opposite-two-term inverse twists with every even d>=4 (the d=4 proof uses the pure-line identity). This excludes every linear-twist paired core of degree <=3 in sufficiently large characteristic-three fields, since odd d and other twists were already excluded by the endpoint-difference theorem.
 * If the characteristic is not 3 and q=1 mod 3, the first two conclusions hold for every d and invertible pi, without the parity/monomial assumption.
 
 The exceptional monomial case d=3 in characteristic 3 is **genuinely possible** at the partial-star level, even for arbitrarily large fields: Section 7 constructs q^3 mutually nonsingular-difference maps of the necessary low form for every q=3^e with gcd(e,12)=1. This is a new infinite family of degree-three partial star cores, not full spreads. In particular one cannot extend the previous large-field bilinear obstruction to all cubic stars in characteristic three. The example uses an injective quartic norm instead of an anisotropic bilinear slope. Mixed cubics at d=3 are not classified here (except for q=1 mod 3 in characteristic not 3).
@@ -122,9 +122,55 @@ Dividing P_3 by N, the monomials of H have support >=d-2, since each monomial of
 
 Let d=2m and pi^-1(t)=a t^(q^r)+b t^(q^(r+m)), a,b!=0. In split coordinates, after cyclically reindexing one set of coordinates, the change y=pi(x) is a direct product of invertible two-by-two blocks on opposite coordinate pairs, with every entry in each block nonzero. This follows by inverting the corresponding blocks of pi^-1. P_3 has both J(x) and J(y) factors, so it contains every pair-zero flat in either system and has order at least two on the m common flats where a whole block is zero.
 
-Since d even, the same cyclic vertex-cover argument as above says H contains no pair-zero flat in either system. Thus G contains all of them and has order at least two on every common block-zero flat. Total degree d=2m implies every monomial of G has degree exactly two in each block. Let u_j be the product of the two x coordinates in block j, and v_j the product of the two y coordinates there. In the tensor product of m binary-quadratic spaces, G lies in the span of elementary tensors with at least m-1 factors equal to u_j: otherwise a monomial with pure squares in two different blocks would violate a cross-block pair-zero flat. In y coordinates it lies in the corresponding span with at least m-1 factors equal to v_j. Each u_j,v_j is linearly independent since the two-by-two block has all entries nonzero. Extend these two vectors to a basis of the block's quadratic space. For m>=3 the two tensor spans have disjoint basis supports, since 2(m-1)>m. Hence G=0, contradiction. This proves the claimed exclusion; m=2 is genuinely not covered by this argument.
+Since d even, the same cyclic vertex-cover argument as above says H contains no pair-zero flat in either system. Thus G contains all of them and has order at least two on every common block-zero flat. Total degree d=2m implies every monomial of G has degree exactly two in each block. Let u_j be the product of the two x coordinates in block j, and v_j the product of the two y coordinates there. In the tensor product of m binary-quadratic spaces, G lies in the span of elementary tensors with at least m-1 factors equal to u_j: otherwise a monomial with pure squares in two different blocks would violate a cross-block pair-zero flat. In y coordinates it lies in the corresponding span with at least m-1 factors equal to v_j. Each u_j,v_j is linearly independent since the two-by-two block has all entries nonzero. Extend these two vectors to a basis of the block's quadratic space. For m>=3 the two tensor spans have disjoint basis supports, since 2(m-1)>m. Hence G=0, contradiction. This proves the exclusion for m>=3. The m=2 case requires the additional pure-line identity, handled next.
 
 For the paired-core consequence use Agent 21's prior twist classification (q>=d), which leaves only monomial or genuine opposite-two-term inverse twists and even d. The odd-characteristic-three exclusions here do not assume any isolate completion.
+
+### 6.3. Completing the genuine two-term case d=4 using the pure-line identity
+
+Let m=2 in Section 6.2. Write the two opposite-coordinate blocks as A and B, and write
+
+    u=x_0 x_2,   u'=y_0 y_2,
+    v=x_1 x_3,   v'=y_1 y_3,
+
+after the same cyclic reindexing of y. Within each block the two product forms are independent and coprime: both y-linear factors are genuinely mixed and distinct. The intersection of the two tensor spans in Section 6.2 is exactly the span of u v' and u' v (use a block basis containing both product forms). Consequently
+
+    G=c u v' + c' u' v,
+
+with c,c' both nonzero, since F_q-Frobenius exchanges these two tensors up to nonzero scalars. Here H is an anisotropic F_q-irreducible quintic. It must split into five conjugate absolute linear factors in the large-field range (five is prime).
+
+We now use the additional pure-cubic increment identity from Sections 4-5, not just anisotropy of P_3. In independent split coordinates of the label a, write the homogeneous cubic offset coefficients C_ij(a) so that
+
+    S(t,a)=Tr(t^-1 F_a^(3)(pi(t)^-1))
+          = sum_(i,j) C_ij(a)/(x_i y_j).
+
+The coefficient of c in the line increment is zero for every a,t!=0; taking the homogeneous degree-two part in a isolates the cubic term. After clearing N(t)N(pi(t)), this is a polynomial identity by interpolation (degree at most 2d-1 in t and two in a). Hence over the algebraic closure, with independent x and label coordinates a,
+
+    sum_(i,j,r) x_r (partial C_ij / partial a_r)/(x_i y_j)=0.       (4)
+
+Give x variables a bidegree by the two blocks; the y-linear forms lie in the same blocks. In (4) the bidegree (-2,1) consists exclusively of terms with i,j in A and r in B. Indeed both A denominators give (-2,0), and multiplying the numerator by a B variable gives (-2,1); mixed or B denominators cannot give that bidegree. Since the B variables are independent, for each r in B we obtain
+
+    sum_(i,j in A) (partial C_ij / partial a_r)/(x_i y_j)=0.
+
+Multiply by u u' and define
+
+    D_A(x_A,a)=sum_(i,j in A) (u/x_i)(u'/y_j) C_ij(a).
+
+Then D_A has degree two in x_A, cubic degree in a, and its derivatives in both B label variables vanish identically. In characteristic three its part with all three label degrees in B (set a_A=0) therefore has only pure cubes in a_B. The component of P_3=N(t)N(pi(t)) S(t,t) of block bidegree (2,7) is exactly
+
+    v v' D_A(x_A,0,x_B),
+
+since cross-block denominators already have x_A degree at least three after norm clearing, and denominators both in B at least four. In particular the coefficients in its degree-two A polynomial after dividing by v v' are homogeneous pure cubes in x_B.
+
+On the other hand G has bidegree (2,2). Let H_0(x_B) be the component of H of bidegree (0,5). Then the same component of P_3=GH is G H_0. Comparing yields
+
+    (c u v' + c' u' v) H_0 = v v' D_A(x_A,0,x_B).
+
+Since u,u' are independent, apply two constant dual linear functionals on the binary quadratic space in A, extracting respectively their coefficients. This gives v|H_0 and v'|H_0, with H_0/v and H_0/v' both pure cubes in x_B (nonzero scalar factors do not matter over the algebraic closure). Since v and v' are coprime, H_0=v v' h for a homogeneous linear h. But v' h cannot be a nonzero pure cube: v' is a product of two distinct linear forms, whereas every binary homogeneous pure cube in characteristic three over the algebraic closure is the cube of a single linear form. Thus H_0=0.
+
+Therefore H vanishes on the block-zero flat x_A=0. Some absolute linear factor vanishes on that flat. It is fixed up to scalar by Frobenius^5, which shifts the four split coordinate indices by five, and thus also vanishes on the opposite block-zero flat x_B=0. A linear form vanishing on both complementary two-spaces is zero, contradiction.
+
+This closes d=4 with genuine two-term inverse twist, without an additivity assumption on the cubic label polynomial. Combined with Section 6.1 and the prior endpoint-difference classification, **every** field-coded paired core with an invertible linear twist and label-polynomial degree <=3 is impossible in sufficiently large odd characteristic, for all d>=3. The d=3 pure cubic *star* exception below is not paired, because the alternating endpoint condition for odd d is already impossible.
 
 ## 7. Infinite characteristic-three cubic star core in d=3
 
@@ -168,4 +214,4 @@ At q=3 the checker independently verifies all 26 nonzero slope identities and in
 
 ## 8. Scope and next directions
 
-The genuine two-term twist in d=4, general nonmonomial star codes, d=3 mixed cubics, higher-degree label dependence and nonlinear twists are not settled. The strongest immediate constructive question is full completion of the norm-quartic core, particularly one compatible with scalar extension. The character-three obstruction is a large-field theorem only; it does not contradict small-field paired constructions. Independent mathematical review and scoped external priority comparison remain pending.
+General nonmonomial star codes, d=3 mixed cubics, higher-degree label dependence and nonlinear twists are not settled. The strongest immediate constructive question is full completion of the norm-quartic core, particularly one compatible with scalar extension. The character-three obstruction is a large-field theorem only; it does not contradict small-field paired constructions. Independent mathematical review and scoped external priority comparison remain pending.
