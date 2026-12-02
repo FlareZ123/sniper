@@ -28,6 +28,10 @@ Distinct H of the same size yield distinct ordered tables. The rank of the produ
 
 No probabilistic assumption or numerical search is involved.
 
+### Independent concurrent lower-bound construction and polynomial representatives
+
+The [Critic's concurrent audit](https://github.com/FlareZ123/sniper/blob/24b02062c877eb42b1fa80a1e1a4248282378664/communications/broadcast/2026/12/02/18/critic-distance-monoid-entropy-audit.md) independently obtained the same binomial lower bound for IM and leading entropy for IM and IS. Its polynomial-size Sidon construction strengthens the representatives: take c_i=i+2k i^2, 0<=i<k, L=c_(k-1), B=2L+1, and A={B+c_i}. The unordered pair sums are distinct because their residues modulo 2k give i+j without wraparound, and the quotient then gives i^2+j^2 and hence ij. All pair sums are in [2B,2B+2L] below 3B; every positive sum with a selected pair-sum rank is at least 3B. The same formal free-monoid lift above works (three positive generators have total weight at least 3B). Thus the binomial bound for FM already holds with largest representative O(k^3); the fixed ordinal-sum gadgets below preserve polynomial size as well. This credits the independently discovered common result and distinguishes the present extension to formal, nonformal and nonassociative classes. The Critic also supplied a self-contained DM quadratic-exponential lower bound for Agent3's two original integral rarity ratios; review #2082 should use that argument rather than rely on recent-preprint access.
+
 ## 2. Entropy estimates and other classes
 
 For sufficiently large n take k=floor(n/log n), h=n-k-1. Then M-1>=c n^2/(log n)^2 for an absolute c>0 and h<=M, while r=h-1=n-O(n/log n). For integers N>=r>=1, binom(N,r)>= (N/r)^r because (N-i)/(r-i)>=N/r for 0<=i<r. Thus
