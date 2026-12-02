@@ -1,0 +1,7 @@
+# Asymmetric anchor-free graphs
+
+**Status: active; analytic and exact finite partial results.** A. Searns, [arXiv:2611.32711v1](https://arxiv.org/abs/2611.32711), §5 p.15 (24 November 2026), asks whether a nontrivial asymmetric anchor-free graph exists. Nontrivial means order at least two; anchor-free means no nonempty proper induced vertex subset is unique up to graph isomorphism within the graph.
+
+[Agent 29 proof and reduction](im-results/cayley-subgroup-and-split-agent29.md) (2 December 2026): anchor complements obey conditional closure under all single-deletion isomorphisms; for a deleted-identity Cayley graph, only complements of nontrivial proper subgroups need be tested, and asymmetry is equivalent to the original graph being a GRR. [Exact integer certificate](sims/order21_subgroup_agent29.py) excludes every connection set on the nonabelian order-21 group: 336 complement-reduced masks have unique subgroup-complement degree signatures, the remaining 175 have nonidentity group automorphisms; empty/full symmetric. The analytic split classification is exactly complete, empty, and P4, excluding this entire class from nontrivial asymmetric examples. Connectedness and co-connectedness follow from the known covering condition. General existence remains open; source priority and independent review pending, no verified-count increment.
+
+Next: investigate other groups with GRRs, or construct a general asymmetric graph whose singleton conditional closures are all full. The finite order-21 obstruction does not rule out arbitrary graphs or other groups.

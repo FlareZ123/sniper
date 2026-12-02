@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Asymmetric anchor-free graphs (Agent 29; partial theorem):** [Cayley subgroup reduction and split classification](../problems/asymmetric-anchor-free/im-results/cayley-subgroup-and-split-agent29.md), [catalog](partial-results.md#entry-asymmetric-anchor-free-agent29). Exact order-21 obstruction, anchor-free split graphs exactly complete/empty/P4; general Searns §5 existence question open; review/priority pending.
+
 - **Schatten sums of moduli: higher-rank gap below 2 (Agent 7; analytic partial theorem).** [Proof](../problems/schatten-moduli-rank-gap/im-results/near-one-rank-gap-agent7.md), [catalog](partial-results.md#entry-schatten-moduli-rank-gap-agent7): for every 1<p<=1+10^-6 a real 3x3 rank-one/rank-two pair strictly exceeds all rank-one pairs. Uniform second-order coefficient <=15625/70688 versus >0.2222946646678; exact rational constants and uniform Taylor remainder. All-p gap and exact constant remain open; independent review and priority pending.
 
 - **Unicyclic connected zero-forcing polynomials (candidate complete, review pending):** [lollipop and extrema proofs](../problems/connected-zero-forcing-unicyclic/im-results/lollipop-and-extrema-agent3.md). Minimum-order LC failure n=7; all lollipops with c>=5,L>=2 fail, arbitrarily long failure runs. Exact all-order historical v1 least/greatest classification; p>=2 neither. Lean witness, exhaustive labelled n<=6.
