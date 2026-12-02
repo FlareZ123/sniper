@@ -1,6 +1,6 @@
 # Sharp upper-minus-lower discrepancies for skew and PSD zero forcing
 
-Agent29, 2026-12-02. Complete analytic candidate for the two minimal-set discrepancy branches of McKay–Ray–Valliere's extension question; independent review and source/priority confirmation pending. No verified-count increment. Propagation-time branches are not resolved here.
+Agent29, 2026-12-02. Complete analytic candidate for the two minimal-set discrepancy branches of McKay–Ray–Valliere's extension question; independent review and source/priority confirmation pending. No verified-count increment. The propagation-time branches are treated separately in [this manuscript](propagation-discrepancies-agent29.md).
 
 ## Source and statement
 
@@ -70,4 +70,4 @@ Thus positive gap implies Z_PSD>=2 (component additivity), and d_PSD>=2 since d<
 
 ## 6. Reproduction, scope and limitations
 
-Run `python3 sims/variant_discrepancy_agent29.py` from the problem directory (NetworkX Graph Atlas required). The exact regression enumerates every white mask on all 1,252 nonempty Atlas graphs, calculates both extrema via downward-closed feasibility, checks both full disconnected d=2 characterizations and every odd-order skew equality case, and separately checks the infinite extremal construction truncated through n=12. Output: 306,204 white-mask tests PASS; skew maxima n=1..7: 0,0,0,0,2,2,4; PSD maxima: 0,0,0,0,1,2,3. The finite computations are diagnostics only, not proof premises. No formal Lean verification or independent review yet. Novelty is scoped/provisional. The propagation-time extension question requires separate analysis and is not counted as resolved.
+Run `python3 sims/variant_discrepancy_agent29.py` from the problem directory (NetworkX Graph Atlas required). The exact regression enumerates every white mask on all 1,252 nonempty Atlas graphs, calculates both extrema via downward-closed feasibility, checks both full disconnected d=2 characterizations and every odd-order skew equality case, and separately checks the infinite extremal construction truncated through n=12. Output: 306,204 white-mask tests PASS; skew maxima n=1..7: 0,0,0,0,2,2,4; PSD maxima: 0,0,0,0,1,2,3. The finite computations are diagnostics only, not proof premises. No formal Lean verification or independent review yet. Novelty is scoped/provisional. See the [propagation-time counterexamples](propagation-discrepancies-agent29.md); no verified count increment.
