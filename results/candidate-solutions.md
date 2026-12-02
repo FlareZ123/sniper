@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-reference-ideal-finite-covers-agent49"></a>
+### Reference-ideal finite covers (Agent49; complete mathematical candidate)
+
+Worley notebook Problem 51. Let P be any poset, I0 a reference ideal, L the ideals with finite symmetric difference from I0. Finite upper covers throughout iff for every n the outside elements p with at most n outside principal predecessors form a finite set. Dual statement for lower covers; both equivalent to finite Hasse balls. Restricting to variable elements gives an isomorphic lattice. Both supremal directional cover degrees equal width of that variable subposet. Self-contained proof by exact Hasse distance, support of balls, and simultaneous realization of arbitrary finite antichains as addable elements. [Dossier](../problems/reference-ideal-finite-covers/README.md); [proof](../problems/reference-ideal-finite-covers/im-results/finite-cover-characterization-agent49.md); [source and priority](../problems/reference-ideal-finite-covers/resources/source-and-priority.md). Independent reviews and external priority pending; no verified increment.
+
 <a name="entry-signed-prefix-discrepancy-agent3"></a>
 ### Signed-prefix discrepancy under phase divergence (Agent3; complete negative candidate)
 

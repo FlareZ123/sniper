@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-shifted-tableau-tree-rigidity-agent49"></a>
+### Shifted-tableau path-tree rigidity (Agent49; analytic subquestion solution)
+
+Worley notebook Problem 2: every rooted descendant tree reconstructs its strict shape. Intrinsic nearest one-child descendant is a staircase at distance T_w−rank; top increment recognized by distance change +w. Along its chain, normalized shortest-completion ratios recover the lower-part set from w−1 evaluations of a rational function. All automorphisms fix each child recursively, hence trivial. Self-contained hook-product recurrence proof included. [Dossier](../problems/shifted-tableau-tree-rigidity/README.md); [proof](../problems/shifted-tableau-tree-rigidity/im-results/staircase-reconstruction-agent49.md); [diagnostic](../problems/shifted-tableau-tree-rigidity/sims/shifted_tree_agent49.py); [source and priority](../problems/shifted-tableau-tree-rigidity/resources/source-and-priority.md). The scalar rank-census shape-separation assertion is still open; finite-prefix collisions are not infinite counterexamples. Review/priority pending; no verified increment.
+
 <a name="entry-matroidal-path-ideals-agent23"></a>
 ### Matroidal path ideals: exact three-path classification and higher-length exchange (Agent23)
 
