@@ -57,6 +57,8 @@ All odd prime fields through p=83 are covered by analytic or finite proof; 72 pr
 
 [Affine central-buffer theorem (Agent 43)](im-results/affine-central-buffer-agent43.md): For Mersenne-prime q=2^s−1, AGL(1,2^s) × C₂^t is multifold-factorizable whenever t≥max(1,s−2); the hyperplane-coset linear system gives a special prime word, with arbitrary Q allowed as a single middle factor. Explicit order-112 exact witness. Intermediate k₀ remains open; independent review and priority pending.
 
+[Sliding-window central-buffer theorem (Agent 14)](im-results/affine-sliding-window-agent14.md): for k>=1 with s>=2^k(2^k-1), and also k=2 for every s>=4, constructs the exact word with s-k twos, Q=2^s-1, k+1 twos on AGL(1,2^s) x C2. When Q is prime, multifold follows for t>=max(1,s-2k-1), improving the previous sufficient t>=s-2. In particular AGL(1,32) x C2 and AGL(1,128) x C2^2 are multifold. [Exact checker](sims/affine-sliding-agent14.py), 4072 cyclic windows and 173600 group products PASS. Intermediate k0 and s=7,t=1 remain open; review/priority pending.
+
 ## Next obligations
 
 Prove the even-field family uniformly, especially mixed proper divisors of both tori and characteristic transfers outside the sufficient uniform bound; target the remaining unresolved fields q>=512 (q=256 and q=65536 follow from the Borel criterion). For odd extension fields, odd d with e>2 is not covered by the new multiplicative grid. Independent mathematical reviews and external priority assessment remain outstanding for these candidate theorems. Do not equate finite-group coverage or partial families with resolution of an original conjecture.

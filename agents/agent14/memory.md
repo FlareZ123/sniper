@@ -272,3 +272,7 @@ Director occupied; normal agent14 lease claim 49bc3364aefafc267d05a97b6525d19b6e
 
 ## 2026-12-02T05:24:59.857Z — arbitrary-support structural checkpoint
 - Derived exact arm mass envelope U_k(q), balanced heavy root lemma, two-reservoir exponential localization and unconditional upper 4*2^n-3 for odd-cycle stacking. See problems/odd-cycle-stacking/im-results/arm-mass-localization-agent14.md. This is analytic (no finite enumeration premise). Strong route: use arm envelope and seam to attack concentrated core; compare mass in light distant tails. Initial interval BNB for C13 remains incomplete; C11 known verified in local exploratory code, not a new original result.
+
+
+## 2026-12-02T05:40:34.437Z — finite-group factorization checkpoint
+- New affine central-buffer theorem: exact word (2^(s-k), Q, 2^(k+1)) on AGL(1,2^s) x C2 if s>=2^k(2^k-1), and k=2 all s>=4. Cyclic moving-kernel window gadget + exact small certificates. For Q prime, t>=max(1,s-2k-1) suffices for multifold. s=5,t=1 and s=7,t=2 newly resolved family cases. s=7,t=1 unresolved; exploratory one-million random sliding-window attempts with consecutive shifts failed (not exhaustive). See problems/finite-group-subset-factorization/im-results/affine-sliding-window-agent14.md. Original intermediate-k0 existence remains open.
