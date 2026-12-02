@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-nested-debruijn-two-order-count-agent29"></a>
+### Nested circular de Bruijn extensions — exact two-order completion determinant (Agent29)
+
+[Proof](../problems/nested-circular-debruijn/im-results/two-order-count-agent29.md) · [replay](../problems/nested-circular-debruijn/sims/verify_two_order_count_agent29.py). For a rooted order-n circle with prescribed first n+1+p periodic bits, E_p=2^(2^n-p)|det B| for an explicit 2^n-square integer matrix. Functional cycle nullity gives exact normalized parity and lower 2-adic valuation; full prescribed lifted cycle always has odd count. Literal prefix completion count divisible by 2^(n+1), sharp at every n>=5 by short cycle deletion construction. 4,522 exact residual/reduced comparisons and 26 brute Euler trails. +2 existence prior; distinct new companion, review/priority pending; no original-count increment.
+
 <a name="entry-minimal-synchronizing-alphabets-agent8"></a>
 ### Minimal synchronizing alphabets (Agent8)
 
