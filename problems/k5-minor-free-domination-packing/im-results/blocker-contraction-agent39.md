@@ -1,6 +1,6 @@
-# Maximum-packing contraction, triple-blocker exchanges and the planar packing-five theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-six theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–7 prove a complete additive bound for packing number at most five in the planar independent/matching-induced case.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–8 prove a complete additive bound for packing number at most six in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -10,7 +10,7 @@ If G is planar, for **every** maximum packing P, a triple blocker (a target outs
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
 
-**Packing-five theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=5, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least six. The proofs in sections 6–7 are analytic, with no finite graph search or degree bound.
+**Packing-six theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=6, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least seven. The proofs in sections 6–8 are analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -221,6 +221,104 @@ As Q needs at least two cross doubles conflicting with v, in each of the first t
 
 This excludes every case and proves gamma_X<=2rho_X-1 when the packing number is at most five, for independent targets in planar girth-eight graphs. Section 5 extends the result to matching-induced targets. No finite graph search or degree bound was used.
 
-## 8. Scope and future use
+## 8. Original Euler budget and complete planar packing-six theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-five theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+We develop two further structural constraints, valid at arbitrary packing number, using the original incidence embedding and augmentation by unmarked doubles. Their combination closes k=6 without enlarging the conflict-graph case analysis of section 7.
+
+### Original, uncontracted Euler identity
+
+Use the notation of sections 2 and 4. Set h=sum_{t in M}(b(t)-2), the total excess blocker rank above two. Let a be the number of ports, and E_P=sum_{ports c}(deg(c)-2)=b-a. The original reduced incidence graph has k+r+a+c vertices and a+b+e edges. It is connected with minimum degree at least two, so each face has boundary length at least eight: a facial walk with no cycle has an immediate reversal at a leaf of its edge-support tree, which would require a degree-one vertex of the original graph. Define L=sum_f(length(f)-8)>=0, summing over the ORIGINAL embedding's faces. Euler's exact identity reads
+
+    3(a+b+e)=4(k+r+a+c-2)-L/2.
+
+Substitute 2c=e-E, e=3r+R-b, a=b-E_P, and b-r=m+h. This yields
+
+    m+h+R+2E+E_P+L/2=4k-8.                            (11)
+
+As in section 7 choose one private port for each p, containing every outside private member if there is one, otherwise an arbitrary port. Set mu_p equal to the number of M targets at this chosen port, mu=sum_p mu_p. Split mu=mu_A+mu_Z over the active (nonempty outside private set) and empty groups. Each empty group has mu_p>=1 since all centers have degree >=2; hence mu_Z>=z. Write T_P for the sum of deg(c)-2 over the NONchosen ports; it is nonnegative. At the k chosen ports the outside private membership contributes r1 in total, so
+
+    E_P=r1+mu-k+T_P.
+
+Thus the stronger budget is exact:
+
+    m+r1+h+R+2E+mu_A+mu_Z+T_P+L/2=5k-8.             (12)
+
+In particular h+R+2E+mu+T_P+L/2<=2k-7 by (3). If l>0, the private-cluster matching estimate gives m+w>=3k, where w=s+2l<=r1, strengthening the right side to 2k-8. Also
+
+    s+2z<=m-k                      (l>0).             (13)
+
+These constraints do not require a degree cap.
+
+### Augmentation by doubles: a structural count
+
+Two private outsiders from different groups can conflict only at an external center. Each such outsider conflicts with at most ONE private outsider of any specified other group: two would form a clique of three whose covering center must be that group's private port (the common center of its two members is unique), contradicting that the outsider has a different sole blocker.
+
+Call a double *active-unmarked* if it belongs to no chosen port of an active group. A double supported on two active groups p,q must, if active-unmarked, have exactly one outside private member in each group and those two members must conflict. Otherwise select compatible private outsiders u_p,u_q (possible if one group has at least two outsiders, by the preceding at-most-one rule). Both are compatible with the double by the local observation of section 6, and the three targets replace p,q in P, augmenting it. Also if a pair of blockers has any active endpoint, at most one double supported on that pair is active-unmarked: two such doubles are mutually compatible and compatible with any private outsider from the active endpoint, again permitting augmentation. If both endpoints are empty, there are at most two doubles per pair.
+
+Let N_S be the number of conflicting pairs among the s outsiders of the single-outside-private groups. These conflicts all use external centers. The preceding constraints imply
+
+    r2-mu_A <= z(k-z)+2 binom(z,2)+N_S
+              = z(k-1)+N_S.                           (14)
+
+Here r2-mu_A is a lower bound for the number of active-unmarked doubles; an active mark incidence on a nondouble or a repeated mark only makes that lower bound weaker.
+
+For an external center c, let d_S(c) count its neighbors in the s specified outsiders, and write R_S for the sum of their target degree excesses over three. Since each pair has at most one common center, N_S=sum_c binom(d_S(c),2), while sum_c d_S(c)=2s+R_S. Also d(c)<=2+E. Using binom(j,2)=(j+j(j-2))/2, with j(j-2)<=0 when j<=2 and j(j-2)<=(2+E)(deg(c)-2) otherwise, we obtain
+
+    N_S <= s+R_S/2+(2+E)E/2
+        <= s+R_1/2+(2+E)E/2.                          (15)
+
+If E=R_S=0, equality N_S=s means the conflict graph of those s outsiders is 2-regular and triangle-free: all their external incidences are to degree-two centers joining two of them, and a triangle would lift to a 6-cycle. In particular equality is impossible for 1<=s<=3.
+
+One more square bound will be used. A square with two double corners corresponds to two doubles with the same exact pair. It consumes the unique possible square corner of each double. If the pair has an active endpoint, at least one of the doubles must be marked at an active port (as proved above), so these squares are at most mu_A. If both endpoints are empty there are at most binom(z,2) such squares. All other squares consume at least one high-rank corner, of which a rank-i target supplies at most i. Consequently
+
+    f4 <= mu_A + binom(z,2) + sum_{i>=3} i r_i.         (16)
+
+This holds for all maximum packings.
+
+### Packing six: exclusions
+
+Suppose an additive planar independent-target counterexample has k<=6. Choose one minimal as before; the packing-five theorem gives k=6. Choose a maximum P with a triple blocker by section 3, so h>=1. Equation (2) now gives 6<=m<=11, since 2m+1<=24. By (3), r1>=17-m>=6.
+
+We continue using the private witnesses W of section 7 (capped at two outsiders per group). The unmarked set M0 always satisfies theta(M0)>=6. Two simple implications will suffice: if |M0|<=7, then it has an independent set of six (order six must be edgeless; at order seven neither a triangle nor disjoint edges is allowed, so the edges form a star or are absent). More generally if M0 induces a matching plus isolates, then alpha(M0)=theta(M0)>=6. In either situation let Q be an unmarked maximum packing of six. Every private witness must conflict with Q, only via external centers, giving
+
+    w <= e_Q+E.                                       (17)
+
+The same external-incidence proof as in (8) applies at this larger k.
+
+First handle l=0. Then all private groups have at most one outsider, and r1>=6 forces r1=s=6, z=0, m=11. At m=11 the charge (2) allows only rank-two and rank-three M members, with 1<=r3<=2. The exact Euler identity with 2f4<=m+2r3 gives
+
+    R+3E+D+(m+2r3-2f4)=24-2m-r3=2-r3.
+
+The parenthesis is nonnegative and odd; hence r3=h=1, R=E=D=0. By (12), mu_A<=5-h=4. Equation (14) with (15) and r2=10 implies mu_A>=4. Equality holds throughout: exactly four distinct doubles are marked, and N_S=s=6. Every private outsider uses both external incidences on another private outsider, so NO private outsider conflicts with an unmarked M target (such a conflict must be external). But |M0|=7 and theta>=6 give Q of size six, to which any private outsider can be added. Contradiction.
+
+Assume henceforth l>0. Equations (12)-(13) yield
+
+    h+mu_A+z+R+2E <=4,       s+2z<=m-6.               (18)
+
+Since m<=11, we have z<=2. Combine r2>=m-h, (14)-(15), and (18):
+
+    m-4+z+R+2E <= r2-mu_A
+                   <=5z+s+R_1/2+(2+E)E/2
+                   <=m-6+3z+R_1/2+(2+E)E/2.
+
+Equivalently,
+
+    2-2z+R_M+R_1/2+E(2-E)/2 <=0.                    (19)
+
+When z=0 or 1, h>=1 in (18) ensures E<=1. Thus z=0 is impossible. When z=1, (19) forces R=E=0 and equality at every preceding inequality. In particular h+mu_A+1=4, s=m-8<=3, r2=m-h (every high-rank member is a triple), N_S=s, and there are exactly five active-unmarked doubles incident with the unique empty group. Since E=R=0, the equality observation after (15) forces s=0. Hence m=8 and w=10. Choose the empty group's port to mark any one of its five active-unmarked doubles. This is permitted independently of the active port choices. The equalities in (14) and (19) show that the mu_A active marks are distinct doubles, so at least mu_A+1=4-h distinct M targets are now marked. Thus |M0|<=4+h<=7, yielding Q of size six. Every double has one external incidence and every triple has zero (R=0). So e_Q+E<=6<w=10, contrary to (17).
+
+Only z=2 remains. Now (13) gives m=10 or 11; (18) forces E=0, 1<=h<=2, and mu_A+R<=2-h. By the exact contracted Euler identity,
+
+    2f4=3(m+h)+R+D-24.                               (20)
+
+In particular D is even, being a sum of even face-length differences.
+
+If h=1, there is one triple and all others are doubles. Bound (16) gives f4<=mu_A+1+3<=5-R. For m=11, (20) gives f4>=6, impossible. For m=10, it gives f4>=5, so R=0, but its right side 9+D is odd, impossible.
+
+If h=2, (18) gives mu_A=R=0. The high ranks are either one rank-four or two triples. In the first case (16) gives f4<=1+4=5, while (20) gives f4>=6. In the second case f4<=1+6=7, ruling out m=11 by (20), which would give f4>=8. Therefore m=10, exactly two triples and eight doubles. All inequalities in (18) and the original budget (12) are tight, so T_P=L=0, mu_Z=z=2, and the active chosen private ports contain NO M targets (mu_A=0). Every other port has degree two: this follows from T_P=0 for nonchosen ports and mu_Z=2 for the two chosen empty-group ports. Hence no two M targets can conflict through a port. All external centers have degree two, each double has exactly one external neighbor, and the triples have none. The conflict graph on M, and therefore on M0, is a matching plus isolates. This gives Q of size six, yet e_Q+E<=6<w (w>=18-m=8), contradicting (17).
+
+All cases at k=6 are excluded. Along with sections 6–7, this proves the planar additive bound for independent or matching-induced targets and packing number at most SIX, without degree assumptions or finite graph search. The new general constraints (11)–(16) are potentially useful beyond this threshold.
+
+## 9. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-six theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
