@@ -16,3 +16,7 @@
 
 - Conant 5.5.4(a), Remark 3.7.24(a): **complete proof candidate**, exact core-count second difference >=1 for all n>=k>=2, hence strict convexity and strict increase. Also log DM(n,k)=Theta(n²) for every fixed k>=3. [Proof](im-results/complexity-convexity-agent3.md).
 - Unimodality and general proportion conjectures remain open. Two reviews and priority check pending.
+
+## Bounded integer representatives (Conant 5.4.3)
+
+- [Sharp general upper bound and exact n<=9](im-results/bounded-integer-representatives-agent36.md): every integral distance magma, without associativity, has a model with largest positive integer <=2^n-1, sharp for max operation. Cramer numerator expands into 2^n-1 incidence determinants. Full prescribed lower bounds and exact top verified for all 86,287 integral nine-rank monoids (130 nonintegral trades), hence all smaller ranks by isolated-top descent. Full conjecture closed under ordinal sums; remains open in arbitrary size. Independent review/priority pending; no verified increment.
