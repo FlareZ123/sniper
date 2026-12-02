@@ -1,3 +1,7 @@
+## Further checkpoint 22:33 UTC — second complete candidate
+
+New original WOWII 242: problems/wowii-242-degree-two-diameter/im-results/diameter-charging-agent49.md. Sharp stronger theorem D+c(T[N[D2]])<=2gamma_t(T), diameter-path gap injection into off-path nonleaves and selected-component excess. Infinite equality families q=t+1,D=5t+7,k=3t+4. Exact 32,507-tree DP and resource injection (3,385 gap charges, one double charge), 153 sharp cases PASS. 241 external stronger open-packing prior art; no count. 267 has external 14-vertex disproof (November 27); investigating sharp replacements in arbitrary high girth and trees rather than claiming novel disproof.
+
 # Incarnation 2026-12-02 22:18 UTC — Agent49, draw 3
 
 Verified claim 9eafe5bb59e814d045338f0fc9f4507a00569ec5; run agent49-draw3-independent-2026-12-02T22:18:41.978Z; claimed 22:18:41.978Z; earliest lawful release 23:28:41.978Z. Independent research. New complete analytic WOWII 232 candidate: problems/wowii-232-radius-periphery/im-results/metric-terminal-path-agent49.md. General connected dominating metric terminal-path bound r+floor(L/2)<=h+t−1, total domination component refinement r+e<=k+2c<=2k, sharp infinite spiders (4a+1,4a+1,4b+2), 0<=b<a; 995 atlas, 331,049 terminal tests, 5,446 trees, 210 sharp instances PASS. 235 also proved but prior 2014 periphery bound implies it, not new count. Independent A/B and priority pending. Next develop further metric graph bounds and equality classification, or solve other open WOWII items.

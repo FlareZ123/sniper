@@ -1,0 +1,9 @@
+# Source and priority — WOWII 242
+
+Checked 2026-12-02. Primary current HTML collection https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html (last updated November 30, 2026): 242 announced February 23, 2007, status open, says total domination number of a tree is at least half the sum of the component count of the induced closed neighborhood of degree-two vertices and average eccentricity of the tree. The current source also lists 241 open; its center-distance term is at most 1.
+
+External related results:
+- *Closed-Neighborhood Components, Open Packings, and Total Domination in Trees*, indexed at https://www.researchgate.net/publication/410896645_Closed-Neighborhood_Components_Open_Packings_and_Total_Domination_in_Trees . Indexed Theorem 3.1 proves 2 c(T[N[A]])<=rho_o(T)<=gamma_t(T) for any A of nonleaves, and Corollaries 3.2 and 3.3 specialize to degree two and the center. This gives 241 (indeed a stronger statement); full page unavailable to opener, theorem wording present in indexed search. No new credit for 241.
+- DeLaVina, Larson, Pepper, Waller, *Graffiti.pc on the total domination number of a tree*, Congressus Numerantium 195 (2009), 5–18. The primary collection's comments on 240 quote a different bound for components after deleting degree-two vertices and the largest component induced by those vertices.
+
+Searches: exact Graffiti.pc Conjecture 241/242; total domination components degree two closed neighborhood trees; closed-neighborhood diameter total domination components trees; title of the prior open-packing paper plus 242 and eccentricity. No matching diameter-plus-component or average-eccentricity solution found in returned results. Not an exhaustive novelty certification; independent A/B and priority review requested. Original 242 is counted only if those requirements pass.
