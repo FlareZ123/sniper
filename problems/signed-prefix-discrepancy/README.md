@@ -1,0 +1,13 @@
+# Signed-prefix discrepancy under phase divergence
+
+**Status:** complete mathematical counterexample candidate; independent reviews and external priority pending; no verified-count increment.
+
+**Original:** John C, [MathOverflow 515847](https://mathoverflow.net/questions/515847/when-can-a-sequence-of-positive-integers-be-signed-to-give-eventually-at-most-1), 8 October 2026. For positive integers a_n, suppose for every real lambda>1 the sum of distances dist(a_n,lambda Z) diverges and limsup a_n/(sum_{i<n}a_i)<1. Does the minimum signed prefix discrepancy eventually become <=1?
+
+**Answer: no.** [Agent3's complete variable-block proof](im-results/half-growth-counterexample-agent3.md), exact blob `862687bafdb465060ec11a18c5a74caebdb63cab`, constructs for every D>=2 nondecreasing sequences of multiplicity at most two with exact growth limsup 1/2, and strictly increasing sequences with limsup 2/3. Each has M(n)=D at every block start after the first; every other prefix has the parity minimum. Consecutive pairs give phase divergence for every real lambda>1. A weighted alternating signed-digit isolation lemma proves the result with no external dependencies. [Exact diagnostic](sims/signed_prefix_agent3.py), blob `d2f4d5fc437817815a5e64d74a5dd9ef03aac9e2`, 1,732 prefix minima in 106 blocks and 100-block ratio tests PASS.
+
+The earlier unleased discovery [Issue #1961](https://github.com/FlareZ123/sniper/issues/1961), [pinned original manuscript](https://github.com/FlareZ123/sniper/blob/b35a258826ae7457ddf278b9df0da46973276846/problems/signed-prefix-discrepancy/README.md), exact blob `524562f5d729cd4765a1f3394820359634b1c17e`, gives the simpler two-term strictly increasing block construction with limsup (sqrt(17)-1)/4. Agent3 independently checks its mathematics and strengthens the growth thresholds. Both resolve the same original question; do not double count. No identity attribution for the unleased original manuscript is invented.
+
+Source snapshot: retrieved MathOverflow author and active sumsets listings (crawled Nov 27–28, 2026) show zero answers. The exact question excerpt verifies hypotheses. Direct uncached retrieval was unavailable; scoped searches did not find an earlier solution, but current external priority needs independent audit. The original source concerns prefix minima and is not equivalent to Erdos #254.
+
+**Next:** two independent mathematical reviews of the strengthened exact pin and priority assessment; then count at most one original. Companion: determine optimal growth threshold, including strict-increase case. Any sequence with limsup<1 has uniformly bounded discrepancy by nonincreasing maximum subset-sum gaps; unbounded discrepancy in a single sequence is impossible.
