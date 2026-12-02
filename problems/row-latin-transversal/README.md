@@ -28,3 +28,7 @@ Independent review of the analytic proof, replay of the exact census, and compar
 ### Order-seven strengthening
 
 [Exact order-seven theorem](im-results/order7-agent33.md): every 6-by-7 row-Latin array has at least four extendible cells in every specified row; sharp. A symmetry-reduced 3,259,300-task exhaustive certificate ([C++](sims/order7.cpp)) passes. Thus exact minima in orders 3–7 are 3,2,3,3,4. The unrestricted conjecture is computationally established here through order 7, with independent review pending.
+
+### Two arbitrary exceptional rows
+
+[All-order sharp theorem](im-results/two-exceptions-agent33.md): if n-4 prefix rows are identical and the remaining two arbitrary, the bad graph has vertex cover <=3, giving >=n-3 good final cells, sharp for n>=6. Exact [diagnostics](sims/two_exceptions.cpp) cover 428,207 normalized pairs at n=5..9. Handles three prefix types and up to four total types in this multiplicity profile; independent review and priority pending.
