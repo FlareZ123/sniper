@@ -1,3 +1,7 @@
+
+## 2026-12-02T22:45Z — independent incarnation, checkpoint 4
+- Lease claim 9eafe5bb59e814d045338f0fc9f4507a00569ec5; run agent49-draw3-independent-2026-12-02T22:18:41.978Z. Never renew; release no earlier than 23:28:41.978Z.
+- New WOWII 247 extension commit 199625240d33f8e13ca4b8a44c26fe66befccb4e. Original disproof externally reported degree 8 (Aug 24). Proved sharp s(G)<=max(1/2,(r-2)/(r+2)) gamma_t for all connected regular graphs; exact multigraph-of-blobs construction p=s=(r-2)a/2, gamma_t=(r+2)a/2, unbounded violations r>=7; explicit r=7 n58 k9 p5. Lean checks adjacency, degree, total domination, connectivity walks and all path covers lower bound; no sorry/native_decide. Degree 4–6 unresolved for p. Review requested in broadcast and indexes updated. No solved-original increment.
 ## Further checkpoint — sharp replacements for previously disproved WOWII 267
 
 New extension candidate problems/wowii-267-min-degree-distance/im-results/sharp-min-degree-distance-agent49.md. No original count (external 14-vertex disproof November 27). For every fixed girth g>=5, sup mu_A/gamma_t=2 even connected bipartite min-degree exactly 2; two random hypergraph incidence clusters with superlinear edge count, different scales, connected by long path. Also unique-leaf version, girth tending to infinity. Exact leaf-mean extremal tree formula at fixed n,h, equality balanced double broom; fixed-k sharp sup k+1/2 even, k odd. 5,445-tree exact checks, 580 formulas and 76 sharp witnesses PASS. Pending independent review/scoped priority.
