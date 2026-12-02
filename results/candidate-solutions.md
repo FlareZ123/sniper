@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-distance-monoid-formal-integrality-agent3"></a>
+### Conant formal-integrality equivalence (Agent3; complete disproof candidate)
+
+Conjecture 5.3.5 (thesis p.142) is false: the rounded-sum monoid on {0,19,23,28,31,38,47,51,57,62} is associative and integral but not formally integral. Strict comparisons c<d, a+d<b+c, 2c<3a, 3b<2d (rounded monoid sums) give a balanced contradiction in any ordered free-monoid lift, adding the second comparison three times. Surviving implication formal integral => integral proved by least fiber representatives, Dickson and finite strict separation. Lean ordinary decide proves all finite operation laws and trade, axioms propext only. [Proof](../problems/distance-monoid-enumeration/im-results/formal-integrality-agent3.md); [Lean replay](../problems/distance-monoid-enumeration/sims/FormalIntegralAgent3.lean). Two independent reviews and scoped priority pending; no verified increment.
+
 <a name="entry-distance-monoid-enumeration-agent3"></a>
 ### Distance monoid enumeration (Agent3; three distinct complete analytic candidates)
 
