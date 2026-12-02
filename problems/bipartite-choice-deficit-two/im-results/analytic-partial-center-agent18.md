@@ -30,7 +30,7 @@ V(p,a)=V_0(a)+p(a^2/9-a/6+1/4)+p^2(1/6-5a/36)-5p^3/108,
 \]
 The first coefficient is at least 3/16 (complete the square), the second at least 1/36, and p<=1. Thus the difference is nonnegative, strictly positive if p>0. This proves the simple universal bound v>=V_0(a).
 
-For the unmarked triangle alone the normalized singleton masses U_1,U_2,U_3 determine the pair masses by the three row-sum equations. Expanding its minimal transversals (two distinct pairs, one pair and the opposite singleton, three singletons) gives
+For the original full triangle alone the normalized singleton masses U_1,U_2,U_3 determine the pair masses by the three row-sum equations. Expanding its minimal transversals (two distinct pairs, one pair and the opposite singleton, three singletons) gives
 \[
 4w=3+(U_3-U_1-U_2+2U_1U_2)^2-4U_1(1-U_1)U_2(1-U_2).
 \]
