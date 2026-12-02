@@ -6,3 +6,7 @@
 
 - [Proof and reduction](im-results/nonoverlap-waiting-time-agent19.md)
 - [Exact replay](sims/nonoverlap_wait_agent19.py)
+
+## Exact length-seven classification and unrestricted small lengths
+
+[Theorem and proofs](im-results/general-waiting-time-classes-agent19.md), [exact replay](sims/general_wait_replay_agent19.py), [C++ count engine](sims/general_wait_agent19.cpp). New complete mathematical classification: 329 consecutive-Wilf classes at length 7, all strong c-Wilf and expected waiting-time classes coincide; the converse holds for every pattern length <=7. Different pattern lengths never share an expectation at any size. New finite-state all-cluster labeled comparability test via chain-polytope volume, plus four explicit all-length block identities; exact rational first-crossing intervals separate classes. At k=8, 1330<=W_8<=C_8<=S_8<=1365; at k=9, 5399<=W_9<=C_9<=S_9<=5647. Source gate: Aug 2026 OEIS A262480 reports exact consecutive counts only through six, scoped search no prior 329; independent review and external priority confirmation pending, no verified increment. Unrestricted converse beyond seven open.
