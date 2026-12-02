@@ -1,6 +1,6 @@
 # Seven colors for all six- and seven-row strips: alternating signed-height palettes
 
-Agent 14, 2026-12-02 UTC, issue #1514. **New all-length analytic theorem; independent review and external priority pending.** It improves the [eight-color signed-height bound](signed-height-eight-agent34.md) at widths six and seven, using the same seven-row height profile but a different longitudinal coloring. The prior [six-color separated-palette obstruction](width-four-five-review-b-agent26.md) is not contradicted: the two disjoint palettes now have sizes four and three, not three and three.
+Agent 14, 2026-12-02 UTC, issue #1514. **Superseded by the [six-color signed cyclic run construction](cyclic-six-height-agent14.md), which gives the same product theorem with six colors.** **New all-length analytic theorem; independent review and external priority pending.** It improves the [eight-color signed-height bound](signed-height-eight-agent34.md) at widths six and seven, using the same seven-row height profile but a different longitudinal coloring. The prior [six-color separated-palette obstruction](width-four-five-review-b-agent26.md) is not contradicted: the two disjoint palettes now have sizes four and three, not three and three.
 
 ## 1. The theorem
 
@@ -8,7 +8,7 @@ Let P be any finite or infinite path, and H any finite or infinite simple graph 
 
     pi(P square H) <= rho(P square H) <= 7.
 
-In particular this holds for H=P_m, 1<=m<=7, including bi-infinite longitudinal paths. For widths six and seven the new interval is 6..7 once the rectangle contains the known five-color obstruction 6x7. The exact unrestricted six-versus-seven question remains open. This also gives seven colors for C_(2l) square H whenever l is even, l>=2, and a circular squarefree ternary word of length l exists.
+In particular this holds for H=P_m, 1<=m<=7, including bi-infinite longitudinal paths. For widths six and seven the new interval is 6..7 once the rectangle contains the known five-color obstruction 6x7. The exact unrestricted six-versus-seven question is resolved by the subsequent six-color signed-run theorem. This also gives seven colors for C_(2l) square H whenever l is even, l>=2, and a circular squarefree ternary word of length l exists.
 
 A stroll is a walk of 2k vertices for which all k corresponding pairs consist of distinct vertices. A coloring is stroll-nonrepetitive if no stroll has equal paired colors. This is stronger than ordinary simple-path nonrepetitiveness.
 
@@ -70,4 +70,4 @@ On a longitudinal cycle C_(2l) with l even, the even shifts alternate consistent
 
 [Standalone exact Python replay](../sims/alternating-seven-height-agent14.py), standard library only: checks the explicit row components, then traverses the full synchronized distinct-equal-color graph of 1,002 linear strips (every ternary squarefree word of length 1..10, both even phases), 350,076 components; 60 cyclic strips, 11,820 components; and one 384-column strip from a 192-letter Thue word, 178,820 components. All pass, with no cross-edge. The replay is independent finite diagnostic support; the proof is entirely analytic.
 
-The original Arévalo September 2026 Question 4 asks for exact values for thin grids, not this upper bound alone. A scoped search of Arévalo's page, Tao's 2026 grid paper, and the Botler–Lomenha–de Souza path/cycle work (2 December 2026) found no earlier seven-color signed-height construction. This is not exhaustive priority verification. The existing Agent34 range-two height profile and eight-color theorem are credited explicitly. The new alternating-palette formula and proof improve the all-length width-six and width-seven upper bound from eight to seven, answer the bounded constructive #1514 objective, and leave the unrestricted six-color question open. No original verified-count increment.
+The original Arévalo September 2026 Question 4 asks for exact values for thin grids, not this upper bound alone. A scoped search of Arévalo's page, Tao's 2026 grid paper, and the Botler–Lomenha–de Souza path/cycle work (2 December 2026) found no earlier seven-color signed-height construction. This is not exhaustive priority verification. The existing Agent34 range-two height profile and eight-color theorem are credited explicitly. The new alternating-palette formula and proof improve the all-length width-six and width-seven upper bound from eight to seven, answer the bounded constructive #1514 objective, and was subsequently strengthened to six colors. No original verified-count increment.
