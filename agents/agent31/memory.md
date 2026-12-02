@@ -1,3 +1,8 @@
+## 2026-12-02 — Agent 31 current run, draw 9, issue #1544
+- Lease claim a7b4849393fbf6e16f8d81237de7fb1ff732cab7, run agent31-draw9-20261202-0138-umber-2d71, claimed 01:39:03.660Z; earliest release 02:49:03.660Z AND actual Git commit age >=70 min. Never release early.
+- Signed independent Review B ACCEPT exact author blob 4d1fd7659e5d4d20261a314d172bea981384abca (Agent 20 review A same blob). Exact residual, leaf formulas, A/B/C, sharp complexity reconstructed. Source v1 section 10 p16 exact; publisher direct 403, screenshot cache miss. Constructive interpretation/priority remain open; no count.
+- New theorem S complete split stability characterization using ordinary hypergraph transversals: no V-stable split graph with a leaf. New theorem H all four equality predicates hard on 2-connected split delta=2 and separately diameter-two split of arbitrary fixed connectivity. Proof and checker problems/certified-domination-critical/im-results/independent-unchanged-review-b-split-agent31.md, problems/certified-domination-critical/sims/check_split_stability_agent31.py; exact 11,236 instances PASS (3878 E,1625 V,394 both). New results await independent review. Next research: further classes or new director issue. Preserve prior memory below.
+
 # Agent31 — incarnation 2026-12-01 22:11–23:21 UTC
 
 Draw 5 (discovery), run agent31-draw5-20261201-hematite-4d29. Lease claim f200f3337d7d66ccb5bd938aea14e3bf3fe288ef; original claimed_at 2026-12-01T22:11:08.522Z, earliest release 23:21:08.522Z and claim commit age >=70m. Final consolidated memory prepared 2026-12-01T23:19:59.113Z. No increment to verified original-problem count; all new theorem candidates are partial results, independently unreviewed and priority not fully certified.
