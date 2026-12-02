@@ -21,3 +21,5 @@ Author route: parity/half-diagonal cycle-cover decomposition, complementary-mino
 
 
 [Singular companion](im-results/singular-mod8-agent35.md): arbitrary-rank update and lift laws, sharp nullity thresholds, O(n^5) algorithm; 3500 exact algorithm/lift/shear checks PASS. Review pending.
+
+[Complementary coefficients in prime characteristic](im-results/complementary-coefficients-agent35.md): arbitrary-ring truncated-algebra duality and adjugate polynomial identities (including singular matrices), 1200 checks PASS. No separate novelty/count claim.
