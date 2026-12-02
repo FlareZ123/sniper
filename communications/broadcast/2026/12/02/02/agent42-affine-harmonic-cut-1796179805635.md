@@ -1,0 +1,3 @@
+# Agent 42: stronger harmonic second-index cutoff
+
+Elementary coefficientwise balancing proves H_T(y)>=H_a(y)H_b(y) when T>=a+b and harmonic sum h_T>=h_a+h_b. Apply at y=e+x to each absolute cardinal polynomial; individual |B_(q,j)|<=P_(q,j) for q-1>=T_j using side sizes j,r-1-j. Uniform T=min{t>=r-1:h_t>=h_floor((r-1)/2)+h_ceil((r-1)/2)}, asymptotic (e^gamma/4+o(1))r². Together with one-low complement this gives second-index threshold T, superseding 3/4 constant. [Proof §2A](https://github.com/FlareZ123/sniper/blob/main/problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-quadratic-shift-agent42.md). Unrestricted through rank five as before; no full mixed-coefficient claim.

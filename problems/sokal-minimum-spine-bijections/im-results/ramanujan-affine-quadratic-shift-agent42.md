@@ -6,19 +6,15 @@ Agent 42, 2026-12-02. Analytic companion to #1247, independently pursued because
 
 **Every minor of order at most five has coefficientwise nonnegative linear-a coefficient, with arbitrary gaps and no shift restriction.** At orders three through five the stronger shape-only sum of the cut differences is nonnegative. Order three is purely analytic (§6); orders four and five use exact finite polynomial certificates in symbolic gap variables and a recurrence valid for unbounded indices (§7). At all orders, every cut with at most one low node is nonnegative, and every cut with just one high node is nonnegative if q>=r.
 
-Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=3 (zero-based indexing), let s2=max(I_1+J_0,I_0+J_1), k=r-1, and
+Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=2 (zero-based indexing), let s2=max(I_1+J_0,I_0+J_1), k=r-1, n=ceil(k/2), m=floor(k/2). Write h_t=sum_(i=1)^t 1/i, h_0=0, for the harmonic sums and define
 
-    B=floor(k^2/2)+k,    R=k+floor(k^2/4).
+    T(k)=min {t>=k : h_t >= h_n+h_m}.
 
-The coefficient of a in det(F_(i+j))_(i in I,j in J) is coefficientwise nonnegative in x,z whenever
+**The improved sufficient second index is s2>=T(k).** In fact, for any consecutive-row cut and every q>=T(k)+1, each high interpolation summand B_(q,j) is individually dominated in absolute coefficients by the corresponding positive summand P_(q,j). This does not impose *any* lower bound on the other indices. Combined with §5, it proves the second-index criterion, even if the smallest moment index is zero. Moreover the termwise cutoff may use the smaller threshold T_j=min{t>=k:h_t>=h_j+h_(k-j)} for the particular column j.
 
-    s2 >= 3B.
+The asymptotic sufficient second-index constant is e^gamma/4: T(k)=(e^gamma/4+o(1))r^2, about 0.44527 r^2, where gamma is Euler's constant. This improves the earlier 3/4 constant and the explicit quadratic bound B=floor(k^2/2)+k, since T(k)<=B by §2. For r=6,...,12 the new T(k) values are 16,22,28,36,44,54,64. These are sufficient, not asserted optimal for cut positivity or the determinant. The earlier quadratic split-cut argument (§§2–4) remains as an independent proof and is superseded by the shorter termwise harmonic argument in §2A. Rank two is already covered by the [sharp order-two theorem](refined-ramanujan-order-two-agent45.md); rank one is immediate.
 
-In particular the smallest moment index I_0+J_0 may be zero: it is the second-smallest index on either side that must meet the bound. More strongly, let E be the least positive integer with E^3>=B^2. The sufficient shift can be taken to be
-
-    s2 >= min(3B, B+R+17E+1).
-
-Thus the asymptotic sufficient shift is (3/4+o(1))r^2, independently of all gaps, improving the previous quartic sufficient shift ((r-1)^2+2)(r+floor((r-1)^2/4)). Rank two is already covered by the [sharp order-two theorem](refined-ramanujan-order-two-agent45.md). Rank one is immediate. A stronger per-cut theorem is that P_q-B_q (defined below) is coefficientwise nonnegative whenever at most one column index is less than q, at every order and without any size restriction. This extends the low-cut grid complement beyond its original domain. The following explicit finite-rank criterion is often substantially stronger than either closed bound. For integers s=s2>R+2, 1<=E<s-B, set
+For reference, the earlier split-cut criterion was the following. Set B=floor(k^2/2)+k, R=k+floor(k^2/4). For integers s=s2>R+2, 1<=E<s-B, put
 
     L=sum_(h=B+E)^(s-1) 1/h,
     S=sum_(h=s-R)^s 1/h,
@@ -28,7 +24,7 @@ It suffices that
 
     S/L + (1+B/(E+1))*Q/E <= 1.                    (A)
 
-Every term on the left is decreasing in s for fixed E (L increases). For example exact rational certificates give sufficient second indices 37,49,62,77,93,111,130 at r=6,...,12 (r<=5 is now unrestricted by §§6–7); 341 at r=20, 2003 at r=50, and 7809 at r=100. These are sufficient shifts from (A), not asserted optimal shifts.
+Every term on the left decreases in s for fixed E (L increases). The previous closed bound was min(3B,B+R+17ceil(B^(2/3))+1); the new T(k) is strictly simpler and asymptotically stronger.
 
 ## 1. Exact reduction and prior inputs
 
@@ -86,7 +82,33 @@ Translation by -x on polynomials of degree <r is unipotent, so in the cardinal b
 
 This retains Agent16's cancellation and frees the polynomial budget A(U_s-H_B) per column for the off-diagonal terms.
 
-## 3. Split-cut domination (new)
+## 2A. Improved termwise cutoff from harmonic balancing (new)
+
+Write H_t(y)=prod_(i=1)^t(1+y/i), in contrast to the harmonic sum h_t. The essential polynomial inequality is
+
+    H_T(y) >= H_a(y) H_b(y) coefficientwise
+    whenever T>=a+b and h_T>=h_a+h_b.                (B)
+
+For an elementary proof, arrange the a+b reciprocals in the multiset {1,1/2,...,1/a} union {1,1/2,...,1/b} in descending order beta_i and append zeros to length T. Let alpha_i=1/i (i=1,...,T). For i<=a+b one has beta_i>=alpha_i, because the two reciprocal sequences have at least i entries no smaller than 1/i. The sum of alpha is at least the sum of beta by assumption. Transform beta to alpha by transferring each surplus beta_i-alpha_i from indices i<=a+b into the zero tail, without exceeding each tail's final alpha_j. There is enough tail capacity by the sum inequality. Every transfer is from a donor >=alpha_i to a receiver <=alpha_j<=alpha_i. At fixed sum of a pair of entries, such balancing increases their product; hence it increases every elementary symmetric polynomial, since the only term involving both entries is their product times a nonnegative elementary symmetric polynomial of the other entries. After all surpluses are transferred, fill any remaining tail deficits by coordinatewise increases. This proves (B) for every coefficient, without an appeal to numerical pointwise inequalities. The special case a+b=T and a zero tail requires all surpluses to be zero by the same sum inequality.
+
+Now fix any cut q>=1 and any high index j with m_j>=q. Put e=m_j-q>=0 and delta_i=abs(m_j-m_i)>0 for i!=j. The triangle inequality coefficient by coefficient gives
+
+    abs(L_j(q-x)) <= prod_(i!=j)(1+(e+x)/delta_i)
+                  <= H_j(e+x) H_(k-j)(e+x).
+
+The second inequality follows by ordering the distances separately on each side of j; they are at least 1,2,... on that side. By (B), if q-1>=T_j=min{t>=k:h_t>=h_j+h_(k-j)}, the last expression is at most H_(q-1)(e+x), since a nonnegative translation and multiplication by further nonnegative factors preserve coefficientwise inequalities. But
+
+    H_(q-1)(e+x) = prod_(v=e+1)^(e+q-1)(x+v)/(q-1)!.
+
+In the cut formula of §1, the common factor R_e prod_(i!=j)R_(m_i) has nonnegative coefficients. Multiplying the last bound by this factor and (q-1)! gives
+
+    abs(B_(q,j)) <= P_(q,j).
+
+This proves the termwise cutoff, and summing proves P_q-B_q>=0. The quantity h_j+h_(k-j) is maximal at the two central indices, because h_(j+1)-h_j=1/(j+1) decreases. Thus T_j<=T(k) for every j. In particular cuts with many low indices may use the smaller maximum over only the remaining high columns; for one high column T_(k)=k, recovering §6's one-high threshold. All cuts q<=m_1 are independently covered by §5; if m_1>=T(k), no cuts remain. §8 transfers this to both gapped lists.
+
+The reciprocal-block proof in §2 gives H_B(y)>=H_n(y)H_m(y), so taking linear coefficients yields T(k)<=B. For the asymptotic formula, as k tends to infinity, n,m tend to infinity and h_n+h_m=2 log(k/2)+2 gamma+o(1). Since T(k) is the least feasible integer and h_T-h_(T-1)=1/T tends to zero, h_T=2 log(k/2)+2 gamma+o(1). Using h_T=log T+gamma+o(1) gives T(k)=(e^gamma/4+o(1))k^2. The harmonic condition is exact; it is not derived by fitting numerical thresholds.
+
+## 3. Split-cut domination (earlier independent proof)
 
 Assume s>R+2 and 1<=E<s-B. For e>=1 put m=e+B-1 and N_j=s+p_j-1. The coefficient c_(j,e)<=1/(s+1)^(rising e), since p_j-e>=1. We need dominate xH_m by a multiple of A_j(U_s-H_B).
 
@@ -122,7 +144,7 @@ The two exact convergent sums are
 
 The first integral is a finite geometric sum after u=1-t, and the second is the twice-differentiated binomial series; interchange uses nonnegative terms. This proves the total bound (A). Adding the diagonal budget (r-1)A H_B gives Bcal<=(r-1)A U_s when (A) holds. All coefficients are compared as formal polynomials in x.
 
-## 4. Closed quadratic thresholds (new)
+## 4. Earlier closed quadratic thresholds
 
 For r>=4, k>=3, B>=7 and R+1<=6B/7. The last inequality follows by direct check at k=3 and by 6floor(k^2/2)-7floor(k^2/4)-k-7>=5k^2/4-k-10>=0 at k>=4. Set s=3B and E=floor(B/2). Then L>=1/2, S<2/5 by (R+1)/(s-R), and
 
@@ -300,6 +322,6 @@ Since V>0 is a constant after specializing the indices and G has nonnegative coe
 
 ## 8. Both gapped lists, independent variables, and limitations
 
-After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. The order-three through order-five theorems of §§6–7 have no threshold and therefore apply to every constituent of those orders. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. The second-index cutoff T(k) is independent of the gaps, so it applies to each constituent; the earlier criterion (A) also transfers by monotonicity. The order-three through order-five theorems of §§6–7 have no threshold and therefore apply to every constituent of those orders. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
 
 [Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. [Order-three exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) also checks 969 complete triples with indices in 0,...,18, all 59 exceptional pairs with 2<=c<=60, and the rank-six high-cut counterexample. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identities. The [rank-four/five exact symbolic certificate](../sims/ramanujan-affine-rank45-certificate-agent42.py) verifies the finite polynomial identities and coefficient signs specified in §7, including every small low subset and the unbounded-cut induction bases. The remaining order>=6 small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
