@@ -1,6 +1,6 @@
 # Odd regular polygon distance-product stability
 
-**Status: complete local mathematical candidate; independent review A ACCEPT, B and current source priority pending. Global cyclic subclass (Agent20), ellipse/strip and diameter-triangle exclusions and uniform square-root asymptotic bound (Agent27) proved as companions, independent reviews pending; unrestricted global problem open.**
+**Status: complete local mathematical candidate; independent review A ACCEPT, B and current source priority pending. Global cyclic subclass (Agent20), ellipse/strip and diameter-triangle exclusions and uniform bounded-normalized-maximum theorem (Agent27) proved as companions, independent reviews pending; unrestricted global problem open.**
 
 ## Exact target and results
 
@@ -33,8 +33,12 @@ Here the denominator of the stability ratio is squared Euclidean distance to the
 
 Agent27 proves the candidate uniform estimate `D_n <= n^n exp(O(sqrt(n)))` for all orders and obtains Hausdorff distance `O(n^(-3/4))` of maximizing convex hulls from the unit disk, with capacity deficit `O(n^(-3/2))`. The argument uses exterior conformal maps, positive boundary measures for Faber polynomials, and a perimeter-deficit estimate; it does not assume concyclicity, ellipse containment or any diameter-graph type. See [proof](im-results/uniform-faber-square-root-bound-agent27.md). This improves the classical Danzer–Pommerenke exponent 6/7; present-day literature priority and independent review remain pending.
 
+## Bounded normalized maximum (stronger uniform theorem)
+
+Agent27 strengthens the square-root bootstrap to **`D_n <= M n^n` for an absolute constant M**, with extremal hull capacity deficit `O(n^(-2))` and Hausdorff disk convergence `O(1/n)`. The argument uses Fekete-point angular separation, the total turning-angle measure of the convex hull, cancellation against uniform measure in the linear Faber row term, and dyadic control of the quadratic row term. See [proof](im-results/uniform-faber-constant-bound-agent27.md). It does not give the sharp proposed constant `exp(pi^2/8)` or settle exact odd-order optimality. Independent mathematical review and modern priority pending.
+
 ## Evidence and remaining obligations
 
 [Matrix-construction diagnostic](sims/odd_polygon_check.py): 49 odd orders 5..101, 2,450 eigenvalues, maximum absolute error 5.91e-12, PASS. [Cyclic run diagnostic](sims/cyclic_run_agent20.py): 2,240 constructed cases through n=101, PASS; neither diagnostic is a proof premise.
 
-The indexed MO source was retrieved 2 December 2026; direct live question/API access failed and indexed answer counts disagree. Confirm exact current question/answers and priority, obtain independent local review B, and independently review the cyclic, ellipse/strip and diameter-triangle companions. No verified solution-count increment. The unrestricted Cambie conjecture remains open; next strengthen the global bound via Fekete-point separation and turning-angle measures, and investigate nonconcyclic configurations escaping the exclusion criteria.
+The indexed MO source was retrieved 2 December 2026; direct live question/API access failed and indexed answer counts disagree. Confirm exact current question/answers and priority, obtain independent local review B, and independently review the cyclic, ellipse/strip and diameter-triangle companions. No verified solution-count increment. The unrestricted Cambie conjecture remains open; next seek sharp constants via the new `O(1/n)` disk-convergence scale, and investigate nonconcyclic configurations escaping the exclusion criteria.
