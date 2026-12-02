@@ -88,7 +88,7 @@ function insertNewProblemRow(source, {slug,newRow}, editor) {
 
 async function commitLiteralIndexCheckpoint({
   revision,message,indexPatches,changes=[],readDependencies=null,maxRebases=0,
-  branch="main",onPrepared=null,indexReadMode="contents"
+  branch="main",onPrepared=null,indexReadMode="contents",blobMode="auto"
 }={}, client=tools, checkpoint=commitResearchFiles,
 portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null,
 indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader:null) {
@@ -143,6 +143,7 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
   for(const c of changes) if(!c||paths.has(c.path))throw Error("Index paths may not also be whole-file changes");
   for(const d of readDependencies??[]) if(!d||paths.has(d.path))throw Error("Use an in-index guard, not a duplicate whole-file dependency");
   if(!["contents","blob"].includes(indexReadMode))throw Error("indexReadMode must be contents or blob");
+  if(!["auto","inline","staged"].includes(blobMode))throw Error("blobMode must be auto, inline or staged");
   if(indexReadMode==="blob"&&typeof indexReaderFactory!=="function")
     throw Error("Blob mode requires canonicalIndexReader from connector_index_snapshot.js");
   // Reuse immutable metadata across files and retries, but never give the
@@ -182,7 +183,7 @@ indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader
     }
     const result=await checkpoint({revision:base,branch,message,
       changes:[...changes,...prepared],readDependencies:readDependencies??[],
-      maxRebases:0,onPrepared},client);
+      maxRebases:0,onPrepared,blobMode},client);
     const annotated={...result,requestedRevision:revision,rebases};
     if(rebases>=maxRebases||result.status!=="conflict"||
         !["before-write","publication"].includes(result.stage)||!hash(result.head)||

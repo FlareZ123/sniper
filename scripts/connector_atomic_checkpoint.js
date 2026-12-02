@@ -4,13 +4,14 @@
 // explicitly enumerate all additional tracked read dependencies (or []).
 // A published result confirms the new commit was reachable from the observed branch head.
 // An unconfirmed result requires explicit reconciliation; never blindly repeat publication.
+// Large checkpoints stage text blobs separately to bound aggregate tree payloads.
 // Default targeted tree reads are cached per directory SHA; treeMode:"recursive"
 // is available for broad edits when a complete recursive snapshot fits.
 // A new problem-local reviewed-blob archive may copy a guarded source from the
 // base tree by object ID, without downloading or re-encoding its bytes.
 // The separate identity/role lease protocol remains authoritative.
 
-async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null} = {}, client = tools) {
+async function commitResearchFiles({revision, changes, message, branch = "main", treeMode = "targeted", maxRebases = 0, readDependencies = null, onPrepared = null, blobMode = "auto"} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const fullSha = x => typeof x === "string" && /^[0-9a-f]{40}$/i.test(x);
@@ -22,6 +23,7 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
   if (typeof branch !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(branch) || branch.includes("..") || branch.split("/").some(s => !s || s.startsWith(".") || s.endsWith(".lock"))) throw new Error("Invalid branch");
   if (typeof message !== "string" || !message.trim()) throw new Error("Commit message required");
   if (!["targeted","recursive"].includes(treeMode)) throw new Error("treeMode must be targeted or recursive");
+  if (!["auto","inline","staged"].includes(blobMode)) throw new Error("blobMode must be auto, inline or staged");
   if (!Array.isArray(changes) || changes.length === 0) throw new Error("Nonempty changes required");
   if (!Number.isInteger(maxRebases) || maxRebases<0 || maxRebases>2) throw new Error("maxRebases must be 0, 1 or 2");
   if (onPrepared!==null && typeof onPrepared!=="function") throw new Error("onPrepared must be a synchronous function or null");
@@ -114,6 +116,47 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
     treeCache.set(key,result);
     return result;
   }
+  // A tree request containing several growing indexes can be much larger than
+  // any individual file. Stage the largest text entries as immutable Git blobs
+  // until the inline JSON-encoded text budget is met. This is a conservative
+  // heuristic, not a guarantee of any connector/service request-size limit.
+  // Cache only successful object creations, by exact text, within this call.
+  // Object creation does not publish a ref; all write/read guards are checked
+  // before staging, and the same non-force CAS remains the sole publication.
+  const inlineBudget = 512 * 1024, stagedBlobs = new Map();
+  function serializedBytes(content) {
+    let n=0;
+    for(const ch of JSON.stringify(content)) {
+      const cp=ch.codePointAt(0);
+      n+=cp<0x80?1:cp<0x800?2:cp<0x10000?3:4;
+    }
+    return n;
+  }
+  async function stageTreeElements(elements) {
+    if(blobMode==="inline") return elements;
+    const entries=elements.flatMap((e,i)=>typeof e.content==="string"?[{i,bytes:serializedBytes(e.content)}]:[]);
+    let remaining=entries.reduce((n,e)=>n+e.bytes,0);
+    if(blobMode==="auto"&&remaining<=inlineBudget)return elements;
+    entries.sort((a,b)=>b.bytes-a.bytes||a.i-b.i);
+    const out=elements.slice();
+    for(const {i,bytes} of entries) {
+      if(blobMode==="auto"&&remaining<=inlineBudget)break;
+      const {content,...entry}=elements[i];
+      for(const ch of content) {
+        const cp=ch.codePointAt(0);
+        if(cp>=0xd800&&cp<=0xdfff)throw Error("Cannot stage non-UTF-8 text: "+entry.path);
+      }
+      let sha=stagedBlobs.get(content);
+      if(!sha) {
+        const response=await client.mcp__GitHub__create_blob({repository_full_name:repository,content,encoding:"utf-8"});
+        sha=requireSha(response.result?.sha,"staged blob");
+        stagedBlobs.set(content,sha);
+      }
+      out[i]={...entry,sha};
+      remaining-=bytes;
+    }
+    return out;
+  }
   async function attempt(revision) {
     const originalHead=await head();
     if (originalHead!==revision) return {status:"conflict",revision,head:originalHead,stage:"before-write"};
@@ -169,7 +212,8 @@ async function commitResearchFiles({revision, changes, message, branch = "main",
       // Use non-executable mode and .blob suffix for archival data.
       elements.push(archive?{path,mode:"100644",type:"blob",sha:archive.expectedBlob}:content===null?{path,mode,type:"blob",sha:null}:{path,mode,type:"blob",content});
     }
-    const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:elements})).result.sha,"new tree");
+    const treeElements=await stageTreeElements(elements);
+    const createdTree=requireSha((await client.mcp__GitHub__create_tree({repository_full_name:repository,base_tree_sha:baseTree,tree_elements:treeElements})).result.sha,"new tree");
     if(createdTree===baseTree)return {status:"no-change",revision,tree:baseTree};
     const commit=requireSha((await client.mcp__GitHub__create_commit({repository_full_name:repository,message,tree_sha:createdTree,parent_sha:revision})).result.sha,"new commit");
     // Emit the candidate before attempting publication. Connector execution

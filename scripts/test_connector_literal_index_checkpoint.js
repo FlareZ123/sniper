@@ -43,6 +43,14 @@ async function runLiteralIndexTests(apply, commit, portfolioEditor) {
   });
   eq(r.status,"published");eq(r.rebases,1);eq(calls[1].changes[0].expectedBlob,D);
   eq(calls[1].changes[0].content,"remote unrelated\ntitle\n"+mark+"new $& \\(x\\)\nother\n");n++;
+  eq(calls[0].blobMode,"auto");eq(calls[1].blobMode,"auto");n++;
+  for(const blobMode of ["inline","staged"]){
+    const r=await commit({...opts,blobMode},client,async args=>{
+      eq(args.blobMode,blobMode);return {status:"published"};
+    });
+    eq(r.status,"published");n++;
+  }
+  await rejectAsync(()=>commit({...opts,blobMode:"invalid"},client,async()=>{throw Error("unexpected write");}),"blobMode");
   const changedClient={...client,mcp__GitHub__fetch_file:async({ref})=>({result:{...(ref===R?snapshots[R]:{content:src.replace("old","changed"),sha:D}),encoding:"utf-8"}})};
   let invocations=0;
   const stale=await commit(opts,changedClient,async()=>{invocations++;return{status:"conflict",stage:"publication",head:S};});

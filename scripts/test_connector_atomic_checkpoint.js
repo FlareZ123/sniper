@@ -34,6 +34,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
         else throw Error("Unexpected URL "+url);
         return {result:{content:JSON.stringify(o)}};
       },
+      async mcp__GitHub__create_blob(args){calls.push(["blob",args]);if(opts.blobError)throw Error("blob creation failed");return {result:{sha:opts.badBlob?"invalid":g}}},
       async mcp__GitHub__create_tree(args){calls.push(["tree",args]);return {result:{sha:opts.sameTree?b:c}}},
       async mcp__GitHub__create_commit(args){calls.push(["commit",args]);return {result:{sha:f}}},
       async mcp__GitHub__update_ref(args){
@@ -50,7 +51,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
   const input={revision:a,message:"Agent 99: checkpoint",changes:[{path:"results/old.md",expectedBlob:d,content:"exact \\math\n"},{path:"results/new.md",expectedBlob:null,content:"new proof"}]};
   const assert=(cond,message)=>{if(!cond)throw Error(message)};
   const equal=(x,y,message)=>assert(JSON.stringify(x)===JSON.stringify(y),message+":"+JSON.stringify(x));
-  const checkNoWrites=m=>assert(!m.calls.some(([k])=>["tree","commit","update"].includes(k)),"Unexpected writes");
+  const checkNoWrites=m=>assert(!m.calls.some(([k])=>["blob","tree","commit","update"].includes(k)),"Unexpected writes");
   let count=0;
   async function expectError(m,args,pattern){let err;try{await commitResearchFiles(args,m.client)}catch(e){err=e}assert(err&&pattern.test(String(err)),"Expected "+pattern+" but got "+err);checkNoWrites(m);count++;}
   {
@@ -155,6 +156,7 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
         } else throw Error("Unexpected URL "+url);
         return {result:{content:JSON.stringify(o)}};
       },
+      async mcp__GitHub__create_blob(args){calls.push(["blob",args]);return {result:{sha:h}}},
       async mcp__GitHub__create_tree(args){calls.push(["tree",args]);return {result:{sha:args.base_tree_sha===b?c:newTree2}}},
       async mcp__GitHub__create_commit(args){calls.push(["commit",args]);return {result:{sha:args.parent_sha===a?f:newCommit2}}},
       async mcp__GitHub__update_ref(args){
@@ -281,6 +283,74 @@ async function runAtomicCheckpointTests(commitResearchFiles) {
     count++;
   }
   await expectError(mock(),{...input,onPrepared:"not a function"},/onPrepared/);
+  // Simulate multiple catalog-sized files and verify their exact UTF-8 text
+  // stays out of the aggregate tree request without changing publication.
+  {
+    const large="é😀\\\n".repeat(90000), medium="m".repeat(200000);
+    const m=mock(),r=await commitResearchFiles({...input,changes:[
+      {path:"results/old.md",expectedBlob:d,content:large},
+      {path:"results/new.md",expectedBlob:null,content:medium}
+    ]},m.client);
+    equal(r.status,"published","large automatic staged checkpoint");
+    const blobs=m.calls.filter(([k])=>k==="blob");
+    equal(blobs.length,1,"only enough largest entries staged");
+    assert(blobs[0][1].content===large&&blobs[0][1].encoding==="utf-8","exact Unicode and backslash text staged");
+    const tree=m.calls.find(([k])=>k==="tree")[1];
+    equal(tree.tree_elements,[{path:"results/old.md",mode:"100644",type:"blob",sha:g},{path:"results/new.md",mode:"100644",type:"blob",content:medium}],"tree contains blob ID and remaining inline text");
+    assert(JSON.stringify(tree).length<210000,"aggregate request substantially reduced");count++;
+  }
+  {
+    const m=mock(),aText="é".repeat(150000),bText="x".repeat(300000);
+    const r=await commitResearchFiles({...input,changes:[
+      {path:"results/old.md",expectedBlob:d,content:aText},
+      {path:"results/new.md",expectedBlob:null,content:bText}]},m.client);
+    equal(r.status,"published","combined UTF-8 byte budget triggers staging");
+    assert(m.calls.filter(([k])=>k==="blob").length===1,"aggregate byte count, not per-file or UTF-16 count");
+    count++;
+  }
+  {
+    const m=mock(),large="x".repeat(600000);
+    const r=await commitResearchFiles({...input,blobMode:"inline",changes:[{path:"results/old.md",expectedBlob:d,content:large}]},m.client);
+    equal(r.status,"published","explicit inline fallback");
+    assert(!m.calls.some(([k])=>k==="blob"),"inline mode does not stage");
+    assert(m.calls.find(([k])=>k==="tree")[1].tree_elements[0].content===large,"inline override preserves content");count++;
+  }
+  {
+    const m=mock(),same="same text";
+    const r=await commitResearchFiles({...input,blobMode:"staged",changes:[
+      {path:"scripts/run",expectedBlob:d,content:same},
+      {path:"results/new.md",expectedBlob:null,content:same},
+      {path:"results/old.md",expectedBlob:d,content:null},archiveChange]},m.client);
+    equal(r.status,"published","forced staging coexists with deletes and archives");
+    equal(m.calls.filter(([k])=>k==="blob").length,1,"identical content staged once");
+    equal(m.calls.find(([k])=>k==="tree")[1].tree_elements,[
+      {path:"scripts/run",mode:"100755",type:"blob",sha:g},
+      {path:"results/new.md",mode:"100644",type:"blob",sha:g},
+      {path:"results/old.md",mode:"100644",type:"blob",sha:null},
+      {path:archive,mode:"100644",type:"blob",sha:pBlob}],"mode, deletion and exact archive reference retained");count++;
+  }
+  {
+    const m=mock(),r=await commitResearchFiles({...input,blobMode:"staged",changes:[{path:"results/old.md",expectedBlob:e,content:"wrong"}]},m.client);
+    equal(r.stage,"blob-precondition","stale write checked before staging");checkNoWrites(m);count++;
+  }
+  for(const [opts,pattern] of [[{blobError:true},/blob creation failed/],[{badBlob:true},/Invalid staged blob SHA/]]){
+    const m=mock(opts);let err;try{await commitResearchFiles({...input,blobMode:"staged"},m.client)}catch(e){err=e}
+    assert(err&&pattern.test(String(err)),"staging error propagated");
+    assert(!m.calls.some(([k])=>["tree","commit","update"].includes(k)),"staging failure cannot publish");count++;
+  }
+  {
+    const m=movingMock({race:true}),r=await commitResearchFiles({...guarded,blobMode:"staged"},m.client);
+    equal(r.status,"published","staged guarded rebase");
+    equal(m.calls.filter(([k])=>k==="blob").length,2,"each exact content staged once across retry");
+    equal(m.calls.filter(([k])=>k==="update").length,2,"same bounded CAS retry semantics");count++;
+  }
+  {
+    const m=movingMock({race:true,changedWrite:true}),r=await commitResearchFiles({...guarded,blobMode:"staged"},m.client);
+    equal([r.status,r.stage],["conflict","blob-precondition"],"staged rebase still refuses changed write");
+    equal(m.calls.filter(([k])=>k==="update").length,1,"no second publication");count++;
+  }
+  await expectError(mock(),{...input,blobMode:"bad"},/blobMode/);
+  await expectError(mock(),{...input,blobMode:"staged",changes:[{path:"results/new.md",expectedBlob:null,content:"\ud800"}]},/non-UTF-8/);
   return count;
 }
 
