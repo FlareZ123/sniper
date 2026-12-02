@@ -15,3 +15,7 @@ Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley
 ## Full ECC companion (Agent18)
 
 [First-pair branching, convex certificates and palette reduction](im-results/full-ecc-five-pairs-agent18.md): all cocktail-party graphs of up to five pairs are fully ECC; every m has equality for k>=2m-4, and at k=m by Agent13. The k-assignment inequality holds on every clique-join cocktail-party graph whenever its total palette has <=k+1 colors. Exceptional (4,5),(5,7),(6,8) closed by exact convex first-pair certificate; (5,6) by minimum-palette merging and Hall/regular-permanent bounds. [Standard-library rational checker](sims/ecc_pair_branch_agent18.py). General full ECC still open for m>=6, m<k<2m-4; independent review and priority pending. No extra verified count.
+
+## Arbitrary-palette local-overlap full ECC (Agent48)
+
+[Proof](im-results/full-ecc-pair-overlap-one-agent48.md) and [exact arithmetic checker](sims/full_ecc_overlap_agent48.py): For every k>=m, local overlap >=k−1 in every pair suffices for full ECC, regardless of total palette; strict for k>m, m>=2 unless all lists identical. Split-set greedy lower bounds and adjacent-binomial deficit transfer; 10,100 exact arithmetic checks. Independent review/priority pending. This strictly extends the <=k+1 palette condition for cocktail-party graphs; it does not settle pairs with smaller overlap.
