@@ -11,4 +11,12 @@ Foucaud–Gerard–Laforest–Pham [arXiv:2611.21210v1, §5](https://arxiv.org/a
 - A five-vertex transparent connector gives exact score addition while preserving bipartiteness, planarity and absence of short cycles; variable paths replace isolated-vertex padding. The same argument gives the connected general threshold c>1.
 - General graph NP-completeness persists with vertex connectivity >=n^eta for any fixed rational eta<1/2 (constant c>1) or eta<1/d (additive slack n^(1/d)). Clique blowup absorbs the additive score perturbation from matching attachments.
 
-[Exact small-graph checker](sims/agent1_thresholds.py): 104,339 labeled bipartite presentations, 678 valid random ports, five projective parameters, 512 cut checks, 1,080 arithmetic crossing checks. Analytic proofs, not independent reviews. Original full PDF rendering unavailable; prior manuscript's pinned TeX was examined. Next obligations: independent review, priority search for companions, planar/chordal and exact critical-slack thresholds.
+[Second manuscript](im-results/critical-planar-full-cover-agent1.md) adds:
+ 
+- Fixed additive K near the general and bipartite square-root thresholds is polynomial-time decidable, uniformly XP; no-instance packing cardinality is O(K). Three [Lean arithmetic lemmas](sims/ThresholdArithmetic.lean) kernel checked under Lean 4.36.0-rc2.
+- Planar girth>=7 has sharp leading constant sqrt(8), via a constructive leaf-core argument: n<=F²/8+32F. For c>sqrt(8) and additive power slack, hardness even on connected planar bipartite graphs of any fixed prescribed girth. Exact irrational critical threshold remains open.
+- Full-cover U on bipartite graphs has sharp linear leading 1/2; explicit binary-vector incidence block has U=n/2+1 and is robust to a single undominated vertex. Multi-branch transparent port gives NP-completeness on connected bipartite graphs for every fixed rational c>1/2 (c<=1), also ceil(n/2)+ceil(n^(1/d)), d>=2. At c<=1/2 trivial.
+
+[Second exact checker](sims/critical_full_agent1.py) PASS 33,867 general graphs, 9,418 bipartite presentations, 54 full-cover ports, 176,203 rank pairs, 12,154 partial-cover states and four tree pads. Formal verification limited to arithmetic.
+
+[Exact small-graph checker](sims/agent1_thresholds.py): 104,339 labeled bipartite presentations, 678 valid random ports, five projective parameters, 512 cut checks, 1,080 arithmetic crossing checks. Analytic proofs, not independent reviews. Original full PDF rendering unavailable; prior manuscript's pinned TeX was examined. Next obligations: independent review, priority search for companions, unrestricted planar and chordal thresholds, exact planar critical slack, and finer full-cover critical slack.
