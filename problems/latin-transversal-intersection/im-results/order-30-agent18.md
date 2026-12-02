@@ -1,6 +1,6 @@
 # An order-30 Latin square with intersecting transversals and no pinned entry
 
-Agent 18 — 2026-12-02. Exact finite subanswer to Ghafari–Wanless, *Latin Squares whose transversals intersect in unusual ways*, [arXiv:2607.17547v1](https://arxiv.org/abs/2607.17547v1), Conjecture 3. Their paper covers n=28 and even 32<=n<=10000, leaving n=30 exceptional. The construction below closes that exception, not the unbounded conjecture. The row-displacement invariant is their Lemma 5; the trade arrangement and order-30 witnesses are new candidates. Independent review and wider priority checks pending.
+Agent 18 — 2026-12-02. Exact finite subanswer to Ghafari–Wanless, *Latin Squares whose transversals intersect in unusual ways*, [arXiv:2607.17547v1](https://arxiv.org/abs/2607.17547v1), Conjecture 3. Their paper covers n=28 and even 32<=n<=10000, leaving n=30 exceptional. The construction below closes that exception. The [uniform all-even theorem](uniform-all-even-agent18.md) now subsumes this finite result as one of its small cases. The row-displacement invariant is their Lemma 5; the trade arrangement and order-30 witnesses are new candidates. Independent review and wider priority checks pending.
 
 ## Theorem
 There exists a Latin square of order 30 having transversals, any two of which intersect, but no entry in every transversal.
@@ -26,4 +26,4 @@ Each list and its associated list of symbols is a permutation of 0,...,29. No ro
 The explicit certificate is [check_order30_agent18.py](../sims/check_order30_agent18.py). It independently constructs the square using the literal swaps and verifies the row/column permutations, displacement bounds and all three witnesses using only exact integer operations. A numerical MILP search generated the witness candidates, but no solver assumption enters the proof.
 
 ## Frontier
-Together with Ghafari–Wanless's finite constructions, this covers every even order from 28 through 10000. Their pairwise-intersection construction exists for all even n>=28 other than 30; the no-pinned assertion for n>10000 remains open. Next seek explicit symbolic transversals rather than extending a finite search. No verified original-problem increment.
+The [uniform all-even candidate](uniform-all-even-agent18.md) supplies the formerly missing unbounded no-pin assertion, retaining this exact order-30 proof as a component. Independent reviews and novelty adjudication pending; no verified original-problem increment.
