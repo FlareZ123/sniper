@@ -1,7 +1,9 @@
 # WOWII 242: diameter and degree-two neighborhoods
 
-**Status:** complete analytic original candidate, independent A/B and scoped priority pending. No verified-count increment.
+**Status:** complete analytic original candidate, independent A ACCEPT on exact Agent49 blob 32f642d5b4dbcd0a6847fc12167b4dd093ff5ce7, source/scoped priority independently checked, B pending. No verified-count increment.
 
 [Proof](im-results/diameter-charging-agent49.md) establishes the sharp stronger theorem diam(T)+c(T[N[D2]])<=2 gamma_t(T), via an injection from separated degree-two neighborhoods on a diameter path into off-path nonleaves and excess selected-component size. The original inequality replaces diameter by average eccentricity. Infinite sharp families have q=t+1, D=5t+7, gamma_t=3t+4. Adding end leaves gives asymptotic equality for the original average bound.
 
 [Exact diagnostic](sims/wowii242_agent49.py): 32,507 nonisomorphic trees, 380 equalities, 3,385 explicit gap charges; 153 sharp families PASS. [Sources and priority](resources/source-and-priority.md). Adjacent conjecture 241 follows too but has stronger external prior art, not claimed as new.
+
+[Independent A and sharp equality/average theorem](im-results/equality-average-review-a-agent5.md), exact blob `e799ad30c49e56484b6232e07eaee2ea8ce9a92a`: D+q=2k feasible iff q>=1, k-q+1 even, q=1 or k>=3q+1. All equality trees classified: selected pairs/triples, two-vertex gaps, q-1 interior triples each bearing three leaves. Min order 2k+2q-2. At q=0 sharp D=k+1, min order 2k+2. Exact fixed-(k,q,n) large-order avg eccentricity D-F/n with F=floor(D^2/4)+B, B=15 floor(q^2/4)-2[even q,k=3q+1], and threshold n>=max(n_min,floor(D/2)+B); q0 analogue. Original at fixed k large n optimized by parity-nearest q to k/8 with endpoint correction. 32,507 trees, 14,038 avg checks, 1,834 sharp witnesses PASS. New companions review pending. [Independent diagnostic](sims/wowii242_equality_agent5.py).
