@@ -2,7 +2,7 @@
 import functools,random,time,math,networkx as nx,itertools
 def nbmask(g):
     g=nx.convert_node_labels_to_integers(g,ordering="sorted")
-    return [sum(1<<j for j in g[i]) for i in g]
+    return [sum(1<<j for j in g[i]) for i in range(len(g))]
 def zclosure(a,s):
     while True:
         t=s

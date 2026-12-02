@@ -97,7 +97,7 @@ def graph_seed(C,T,n,R):
 
 def nbmask(g):
     g=nx.convert_node_labels_to_integers(g,ordering="sorted")
-    return [sum(1<<j for j in g[i]) for i in g]
+    return [sum(1<<j for j in g[i]) for i in range(len(g))]
 
 def zclosure(a,s):
     while True:
