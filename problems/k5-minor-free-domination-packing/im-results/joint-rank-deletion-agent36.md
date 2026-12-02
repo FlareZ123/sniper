@@ -36,7 +36,7 @@ By (1), B >= R'-2m. Supply the remaining demand of each c in U by deleting that 
     |D|-B <= s+min(m, 2R'/3-m)
            <= s+R'/3 <= R/3.
 
-All deletions meet an originally high center. This completes the proof.
+The same construction also gives 2|D| <= R+B-s, since m >= (R'-B)/2 and 3s+R' <= R. All deletions meet an originally high center. This completes the proof. See [packing seventy](packing-seventy-agent36.md) for the application of this simultaneous bound.
 
 ## Application to girth-eight minimum residuals
 
