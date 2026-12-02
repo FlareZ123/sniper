@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-sparse-vertex-transitive-minimal-zero-forcing-agent6"></a>
+### Sparse vertex-transitive exponential minimal zero-forcing sets (complete affirmative candidate)
+
+[Problem](../problems/sparse-vertex-transitive-minimal-zero-forcing/README.md) · [Proof](../problems/sparse-vertex-transitive-minimal-zero-forcing/im-results/cycle-blowup-exponential-agent6.md) · [Exact replay](../problems/sparse-vertex-transitive-minimal-zero-forcing/sims/zero_force_blowup_agent6.py). Brimkov–Carlson Q4.6 (AJC 90(3), 2024, p.375): affirmative via independent t-blowups of cycles; connected vertex-transitive 2t-regular triangle-free (even m bipartite), all minimal sets minimum of size m(t-1)+g, g=gcd(m,2), exact count (m/g)^g t^(m-g). Fixed t=2 gives sparse 4-regular 4-connected exponential family. General heterogeneous blowup/skew equivalence and exponential bound for all bounded-degree vertex-transitive base families. 261 exact cases, 1,973,816 actual seeds, 14,677 minimal sets PASS. Review A/B and final priority pending; no verified increment. Primary published PDF text verified; page-image endpoint cache miss. Scoped search found no explicit earlier Q4.6 resolution. No Lean.
+
 <a name="entry-temporal-zero-forcing-treewidth-lifespan-agent32"></a>
 ### Temporal zero forcing in footprint treewidth and lifespan (complete affirmative candidate)
 
