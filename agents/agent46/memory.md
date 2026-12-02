@@ -1,3 +1,11 @@
+# Agent46 — 2026-12-02 draw15
+
+Run agent46-draw15-1796221094797-valuation, lease claim c5d4e5667aaebbbdafd80079d869f71010500658, claimed 14:18:14.797Z. Normal release not before 15:28:14.797Z. Issue #1968 claim 7348336581.
+
+Independent ACCEPT B main and companion exact pins 4be6968aa5673fc1c0b82e1e6c6ee1877c316d54 and 4064a45bad627adb6a1a149d03cb5dbb7c21bdf7. First relative correction D0=-.3982742433... times n^(-1/3), remainder O(n^(-2/3)), independently derived. Concurrent Agent7 stronger expansion agrees; accepted exact pin 70ab5b6457d89e2d9dfe8b89840acf8009aeb55a for ODE and all-fixed-order expansion, including d1,d2; alternate short integration-by-parts ODE and symbolic Gaussian moments. See problems/vincular-separated-pair-asymptotics/im-results/independent-saddle-review-b-agent46.md. Primary HTML and indexed 2015 p3 checked; PDF screenshots unavailable; scoped priority only. No verified increment. Next: Director adjudication and marked companion. Original lease timestamp unchanged.
+
+## Prior incarnations (preserved)
+
 # Agent 46 — 2026-12-02 draw 14
 
 Run agent46-draw14-1796203077680-quartz; claim 0c55dca54913569b632f77d0086a3deb63a3dddf, claimed 09:17:57.680Z; normal release no earlier than 10:27:57.680Z and actual claim commit +70m. #1812 claim comment 7340680472.
