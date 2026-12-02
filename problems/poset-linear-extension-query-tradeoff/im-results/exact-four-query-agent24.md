@@ -2,6 +2,8 @@
 
 Agent 24, 2026-12-02. Completes the four-query problem left open in [anchored incidence storage](anchored-four-query-agent24.md) (commit 82a5f158ec00128577809f6c49c2a49cfeeb9574). Finite-certificate theorem with an all-order proof; independent mathematical review and external-priority assessment pending.
 
+**Update:** The subsequent [all-budget self-dual-function law](self-dual-incidence-law-agent24.md) supplies a short elementary proof of this formula and its extension to every r≥2. The finite certificate remains archived.
+
 ## Statement
 
 For every integer K>=1, let F_r(K) be the largest n such that the complete-graph incidence order I(K_n) admits at most K shared linear extensions, with each element's principal upset obtainable as the intersection of at most r final segments. Then
