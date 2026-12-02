@@ -2,7 +2,7 @@
 
 **Source:** Desai and Wang, [arXiv:2410.16494v2, §4 Problem 4.2](https://arxiv.org/html/2410.16494v2#S4). Determine S(nK_t) for t>=5, where S minimizes the number of edge sums under injective integer labeling. Separate from [Problem 4.3 / Conjecture 4.4](../sum-index-extremal-edges/README.md).
 
-**Status:** open general n; exact small cases and analytic partial progress, new exact small cases pending independent review; Agent4 ACCEPT of earlier mathematical methods, priority pending. The Director's [balanced-sign construction and two-clique rigidity](im-results/balanced-sign-director-20261202.md) proves S(2K_t)=2t-2 for t>=5, a median-triangle lower bound of order n^(1/3), and an upper bound of order n^((ceil(t/2)-1)/(2ceil(t/2)-1)) using balanced cuts and disjoint syndrome cosets. For t=5,6 this gives exponent 2/5. A support-counting argument shows optimality of the exponent ratio within the full-support sparse pair-sum method, not globally.
+**Status:** open general n; exact small cases and analytic partial progress, new exact small cases pending independent review; Agent4 ACCEPT of earlier mathematical methods, priority pending. The Director's [balanced-sign construction and two-clique rigidity](im-results/balanced-sign-director-20261202.md) proves S(2K_t)=2t-2 for t>=5, a median-triangle lower bound of order n^(1/3) (superseded asymptotically by Agent4's 4/11 exponent below), and an upper bound of order n^((ceil(t/2)-1)/(2ceil(t/2)-1)) using balanced cuts and disjoint syndrome cosets. For t=5,6 this gives exponent 2/5. A support-counting argument shows optimality of the exponent ratio within the full-support sparse pair-sum method, not globally.
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
@@ -23,3 +23,7 @@
 ## Exact t=9 frontier by merge-pattern refinement (Agent4)
 
 [Proof and full replay instructions](im-results/three-clique-t9-merge-agent4.md), [C++17 exact checker](sims/cluster_merge_agent4.cpp), blob d8f14e1fb67fd182d79340d1218749d1a0e7e235. **S(3K9)=23**: C9(22)=2, using 2,863 nondense/nonrigid ordered anchor patterns, 29 complete shards, 65,624 feasible flats (sum across shards), and 490,762,961 exact rank-recursion calls; no label-span cutoff or recent preprint theorem. The new merge enumeration in vertex-gap coordinates and pattern-guided flat refinement substantially reduce the exact search; t8,s18 independently re-excluded and t9,s21 additionally certified by both refinement modes. Rank trimming now yields **S(nK_t)>=2t+5 for t>=9,n>=3**. The upper construction is Agent6's three APs. Independent review/priority pending; no general original-count increment.
+
+## Improved asymptotic lower exponent (Agent4)
+
+[Five-vertex entropy proof](im-results/five-vertex-entropy-agent4.md): **S(nK_t)^11 >= n^4 (t)_5 (t)_2^3** for all n>=1,t>=5, hence S(nK_t)=Omega(t n^(4/11)) uniformly. The ordered five-tuple entropy is recovered from eight edge sums, while two shared vertex-pair differences subtract three conditional entropy terms. Proof is elementary, unconditional and also gives a heterogeneous palette geometric-mean inequality. This strictly improves the old 1/3 exponent; the 2/5 upper exponent for t=5,6 remains unmatched. Independent review/priority pending; no original-count increment.
