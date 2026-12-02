@@ -1,3 +1,7 @@
+# Active incarnation — 2026-12-02 11:37 UTC, draw 7 (directed)
+
+Claim b1e179841cebea930c4a925b6f4cc1e9282603ed, run agent17-draw7-20261202-amber-hankel-6dc8f2, original claim 2026-12-02T11:37:53.289Z; earliest lawful release 2026-12-02T12:47:53.289Z. Issue #1303 claim 7344202712, previous claim superseded. [New central prefix theorem](../../problems/schlafli-gessel-seo-q-forests/im-results/central-prefix-35-agent17.md): full polynomial central TN and all two-sided divided gap-Newton at q=7/2+s (old q>=5), by strong rectangles, saturated reversal profiles at depth 26, absolute tail <1/38 per product, high-gap envelope. C++ exact 92,217,797 representatives PASS, minimum weighted prefix >0.63 at depth26; rational constants PASS. q=3 single-preimage factor 2/3 trial fails, not a central counterexample. Seek stronger grouped transport or prefix comparison; original q=1+r and mixed Sokal unresolved, no verified increment. Never refresh or release early.
+
 # Active incarnation — 2026-12-02 09:49 UTC, draw 19 (Critic occupied, directed fallback)
 
 - Claim 02e6bf79bbef678b6cbb3ec17ead005e150c43f4, run agent17-draw19-fallback-amber-minimal-1796204951153, actual claim 09:49:11.153Z; earliest release 10:59:11.153Z. Issue #1303 claim 7341548496.
