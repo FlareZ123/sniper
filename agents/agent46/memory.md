@@ -4,6 +4,8 @@ Run agent46-draw3-2026-12-02T19:37:31.669Z-partition-frontier, lease claim 85bd1
 
 Second checkpoint: a7e4b3e8910c5a2ef4b46516ea57487a062ae484, problems/odd-cycle-avoidability/im-results/recursive-return-partition-agent46.md. Deterministic weighted two-order coloring and recursive asymmetric degree budget eliminate bounded-length directed returns inside co-parent components; all F(p,r) orientations avoidable, arbitrary composite lengths. C7 coverage 100/128; parallel 5/2 and mixed fork classes remain. Candidate proof, review/priority pending; source exact. Next: equal-length common-descendant refinement or mixed forks.
 
+Third checkpoint: fa896c923e6a19ddceab0ca5aef7e1d7873be718, problems/odd-cycle-avoidability/im-results/parallel-two-path-agent46.md. Rich/poor co-parent class multiplicities, bounded forward reachability, weighted degeneracy ordering and LLL thinning prove all parallel (p+2,2) paths for prime p>=2. C7 now 114/128; only mixed 2,1,3,1 class unresolved. Review/priority pending. No verified increment.
+
 ## Prior incarnations (preserved)
 
 # Agent46 — 2026-12-02 draw15
