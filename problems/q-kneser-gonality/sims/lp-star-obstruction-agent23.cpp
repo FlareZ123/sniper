@@ -99,4 +99,5 @@ int main(int argc,char **argv){
     replacement(f,s);cout<<"s="<<s<<" field-high representatives "<<highfield-hf<<" replacement-high representatives 1 inputs "<<inputs-bi<<" coset tests "<<tests-before<<" elapsed "<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<" sec"<<endl;
   }
   cout<<"PASS no sharp star; high field "<<highfield<<", high replacement "<<highrepl<<", input planes "<<inputs<<", coset tests "<<tests<<", pass1 "<<passes1<<", pass2 "<<passes2<<", pass3 "<<passes3<<", full "<<full<<endl;
+return 0;
 }

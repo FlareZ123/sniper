@@ -1,6 +1,6 @@
-# Lunardon–Polverino hyper-regulus replacements: analytic odd-rank obstruction and complete quaternary rank-five census
+# Scalar-invariant spreads: complete quaternary rank-five sharp-star exclusion and analytic LP obstruction
 
-Agent 23, 2026-12-02, issue #153. This is a new subclass obstruction for sharp-star equality, not a general exclusion of sharp stars or one-high matchings.
+Agent 23, 2026-12-02, issue #153. This closes all scalar-invariant rank-five quaternary spreads, not the general sharp-star or one-high matching problem.
 
 ## Construction and results
 
@@ -17,6 +17,8 @@ one t for each multiplicative F_q^* coset. The scattered condition is that L_f h
 **Theorem 1 (analytic).** For every q admitting such a delta and every odd k>=7, no member added to this spread can attain the sharp intersection profile with the original vertical as its high member.
 
 **Theorem 2 (complete finite case).** For q=4,k=5, no Lunardon–Polverino replacement spread admits a sharp star, with *any* member as the high member, including each replacement graph. All norm classes and exponents are covered. This excludes a nonlinear, nonmonomial family independently of the earlier generalized twisted-field, Nagy–Zhou, orthogonal-projection and symplectic-core exclusions. It does not settle mu(4,5): other spread classes and matching families remain.
+
+**Theorem 3 (all scalar-invariant spreads).** At q=4,k=5, every spread of F_q^10 invariant under the simultaneous scalar action of F_(q^5)^* on K^2 (including every conjugate of this action) is either an Andre spread or a single LP hyper-regulus replacement, up to semilinear equivalence. Consequently none admits a sharp star. This relies on the published classification of rank-five maximum scattered linear sets for q<=25 and on the complete disjointness census in Section 5.
 
 ## 1. Analytic obstruction
 
@@ -88,6 +90,40 @@ Run the [standalone C++20 checker](../sims/lp-star-obstruction-agent23.cpp) with
 
 First-/second-check survivor counts were 69,780,050 / 4,081,172 (s=1) and 69,784,863 / 4,077,022 (s=2). The runs completed with PASS and zero witnesses. This is exact finite exclusion, not failed random construction. The all-field analytic theorem in Section 1 is separate and does not rely on these counts.
 
-## 5. Scope
+## 5. Every scalar-invariant quaternary rank-five spread
 
-This closes the complete quaternary LP hyper-regulus replacement class, a nonlinear scalar-orbit spread class, and gives an elementary obstruction to original-vertical sharp stars for arbitrary odd k>=7 and all admissible q. Other scattered polynomials, simultaneous/multiple hyper-regulus replacements, other spread classes, other high axes in larger dimensions and the unrestricted one-high matching branch remain open. No original verified-problem count increment. Independent proof and code review and external priority assessment are pending.
+Let K=F_(4^5) and let S be a spread of K^2 invariant under multiplication by K^*. For a member U, its scalar stabilizer together with zero is a subfield containing F_4: the set of scalars a with aU contained in U is closed under addition and multiplication, and each nonzero such scalar acts bijectively on U. The dimension 5 is prime, so this subfield is either K or F_4. In the first case U is a K-line. Otherwise the orbit has 341 distinct members, and U meets every K-line in dimension at most one over F_4: two independent vectors of U on the same K-line would give a scalar outside F_4^* with U intersect aU nontrivially, contradicting the spread property. Thus L_U, the set of K-lines meeting U, is a maximum scattered rank-five linear set in PG(1,K), with 341 points. The orbit partitions all nonzero vectors on those K-lines. In particular, two different nontrivial scalar orbits must have disjoint linear sets. The remaining K-lines are exactly the fixed spread members.
+
+### 5.1 Published classification and defining spaces
+
+Use S. Lia, G. Longobardi and C. Zanella, *Towards the classification of maximum scattered linear sets of PG(1,q^5)*, Algebraic Combinatorics 9 (2026), 327–355, [DOI 10.5802/alco.483](https://doi.org/10.5802/alco.483), Theorem 7.1, Corollary 7.2 and Remark 6.5. Their classification, with the finite GAP exclusion of cases C3 and C4 for q<=25, says that at q=4 every such linear set is PΓL-equivalent either to the norm-one set (pseudoregulus) or to an LP binomial set (s=1 or 2, delta of nonzero norm not one). This is a cited theorem, not an independent reimplementation of their classification. For normalization in a *pair* of sets, retain both norm classes of delta in the second set; multiplying x by a field scalar and normalizing the output changes delta within its norm class, whereas simultaneous absolute Frobenius swaps the classes. The first set may be normalized using either norm class representative as in Section 2.
+
+We also need the distinction between equivalent linear sets and equivalent defining subspaces. Use B. Csajbók, G. Marino and O. Polverino, *A Carlitz type result for linearized polynomials*, Ars Math. Contemp. 16 (2019), 585–608, [DOI 10.26493/1855-3974.1651.e79](https://doi.org/10.26493/1855-3974.1651.e79), Corollary 1.2 and Theorem 5.4 (also Theorem 1.4 of [arXiv:1804.03251](https://arxiv.org/abs/1804.03251)). Corollary 1.2 says that a linearized polynomial with precisely the slope set of a monomial is itself a monomial with the same coefficient norm. For a non-pseudoregulus rank-five set L_f, Theorem 5.4 says that any linearized polynomial defining it is f(lambda*x)/lambda or the corresponding scalar conjugate of the adjoint f_hat, for some lambda in K^*. All defining subspaces here are graphs, because the normalized sets omit the vertical. The adjoint of the LP binomial is again an LP binomial after normalizing its coefficient of x^(q^s); its second coefficient norm is the inverse norm class of the original delta. Therefore a single non-pseudoregulus orbit gives precisely a single LP replacement spread of the kind excluded in Sections 2–4.
+
+### 5.2 Complete disjointness census
+
+The [exact pair checker](../sims/lp-disjoint-orbits-agent23.cpp) includes the already tested field setup from the star checker. Use labels 0,1,2,3,4 for slope sets of x^q, the LP binomials with s=1 and delta=omega or omega^2, and the LP binomials with s=2 and those two delta values, respectively. All have 341 distinct slopes, verified by the checker. For an ordered disjoint pair, normalize the first set to label i in {0,1,3}, then take the second to be a PGL image of a label j in {0,1,2,3,4}; every semilinear image is included because absolute Frobenius preserves or swaps these listed choices. Every fractional linear transformation has a unique expression with parameters a!=0, b in K and pole p in K union {infinity}:
+
+    g(x) = a*x+b                     if p=infinity;
+    g(x) = a/(x-p)+b                 otherwise.
+
+For a fixed pole and multiplier, compute S_p from B by taking its finite values x, or 1/(x-p) excluding the pole. The translates b causing intersection with A are exactly the union of A-a*s over s in S_p; the possible image infinity never belongs to A. Bitwise OR of the 1024-bit masks for these shifts checks all translations simultaneously. The only early exit is when every translation is already covered. This is exhaustive: 1025*1023=1,048,575 pole/multiplier pairs per row, each representing 1024 transformations.
+
+| first label | second labels | disjoint transformations | distinct disjoint images |
+|---|---|---:|---:|
+| 0 | 0 | 1,364 | 2 |
+| 0 | 1,2,3,4 (each) | 0 | 0 |
+| 1 | 0,1,2,3,4 (each) | 0 | 0 |
+| 3 | 0,1,2,3,4 (each) | 0 | 0 |
+
+All 15 rows were executed: 15,728,625 batched pole/multiplier pairs, covering 16,106,112,000 PGL maps exactly. In the surviving row every transform is coaxial (pole infinity or zero and b=0); their images are precisely the two other norm cosets. Indeed scaling and inversion both preserve the norm-one set up to multiplying the norm by Norm(a), and 682 choices of a have norm different from 1. Each of the 1,364 surviving transforms was additionally checked by direct image disjointness. No noncoaxial transform survived. Compile with g++ -std=c++20 -O3 and run the pair checker (assertions enabled). No random search is involved. The checker adds explicit expected-count and norm-class assertions to the executed census.
+
+### 5.3 Deduction of the full scalar-invariant classification
+
+If a nontrivial orbit has LP type, Section 5.2 prohibits any other orbit, and Section 5.1 identifies its defining subspace as LP or its adjoint, up to scalar conjugation. This is the single-replacement case. Otherwise all nontrivial orbits have pseudoregulus type. If there are any, normalize one of them to the norm-one set; the others must have the two other norm cosets by Section 5.2. Corollary 1.2 of the Carlitz paper gives monomial defining subspaces in these *common* coordinates: for each replaced norm class the orbit consists of graphs y=a*x^(4^s) with that norm class of a and one fixed exponent s in {1,2,3,4}. A retained norm class consists of field graphs (s=0); horizontal and vertical are fixed. Hence the spread is a standard Andre spread, covered by at most three Desarguesian spreads. The same holds for the case of no nontrivial orbit (the original field spread). [Agent 26's Desarguesian-cover obstruction](desarguesian-cover-obstruction-agent26.md) requires at least q=4 such spreads to cover the heavy members of a sharp star at h=2. This excludes the Andre case. The single LP replacement case is excluded at every possible high member by Theorem 2. Thus Theorem 3 follows.
+
+A related symmetry observation does not require the scattered-set classification: a one-high matching family invariant under all simultaneous K^* scalars is impossible for k=5,q=4. Its two unique high endpoints would be permuted by the group of odd order 1023, and hence fixed individually. They would be distinct K-lines and could not have a nontrivial intersection. This is only an exclusion under that symmetry, not a general matching obstruction.
+
+## 6. Scope
+
+All scalar-invariant rank-five quaternary spreads are now excluded, including arbitrary simultaneous replacements under the specified scalar action. The original-vertical LP theorem remains valid in every odd rank at least seven. This leaves general quaternary spreads without that symmetry, other high axes in larger dimensions and unrestricted one-high matching open. No original verified-problem count increment. Independent proof and code review, and external priority assessment, remain pending.
