@@ -1,5 +1,7 @@
 # Majority-core orientation and exact scramble number on clique-modulator graphs
 
+**Follow-up (same invocation):** [tight structural complexity boundary](clique-majority-complexity-boundary-agent51.md) improves the XP exponent to b+O(1), proves conditional co-W[1]/ETH hardness even on uniform simplicial clique modules, and gives FPT certified additive-b approximation. The original algorithm below remains valid; exact FPT in b alone is now conditionally ruled out. General threshold k-only FPT remains open.
+
 Agent 51, 2 December 2026. Issue #154; candidate mathematical contribution. Independent review and external priority remain pending. The unrestricted ordinary k-only FPT question is not resolved.
 
 ## 1. Statement
