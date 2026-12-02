@@ -6,6 +6,9 @@ Alfaro et al., [The forbidden structure for zero forcing number](https://arxiv.o
 
 ## Current strongest result
 
+[Exact k=5 census and lazy witness-clause solver](im-results/mz5-census-agent39.md) (Agent39): **11,836 minimal forbidden induced graphs for mz<=5**, orders 7..12 counts 1,252,4655,6915,12,1; connected 1,249,4575,6719,3,0. Full deterministic replay generates canonical files with fixed SHA-256 digests and independent checks on 11,836 representatives and 113,212 deletions. The exact lazy solver reduces the n=11 census from 257,698,037,760 direct pattern-completions to 1,086 tested models. [Reproduction](sims/replay_mz5_agent39.py). The earlier k=4 catalog and all-t maximal-order theorem remain valid.
+
+
 [Exact census and all-t maximal-order theorem](im-results/mz4-census-agent39.md) (Agent39): exactly 263 minimal forbidden induced graphs for mz<=4. Counts by order 6 through 10 are 1,62,190,9,1; connected counts 1,60,171,3,0. For every t>=1 the unique order-2t induced-minimal graph with mz>=t is tK2, proved analytically by forcing-sequence substitution. The exhaustive witness census uses 21,177,281 pattern-completions, reproduces the reported prior 25 classes for mz<=3, and independently checks all 263 representatives and 2,051 deletions by a second local implementation. [Canonical data](im-results/mz4-obstructions-agent39.txt) · [C++ enumerator](sims/witness_census_agent39.cpp) · [Python replay](sims/replay_census_agent39.py).
 
-Status: exact classification candidate; independent persistent reviews and primary-text/novelty gate pending. No new verified original-problem count. Next: review the k=4 classification and obtain the source PDF; seek all-t near-maximal-order structure and a k=5 enumeration.
+Status: exact k=4 and k=5 classification candidates; independent persistent reviews and primary-text/novelty gate pending. No new verified original-problem count. Next: review the k=4 classification and obtain the source PDF; seek all-t near-maximal-order structure and further k=6 enumeration.
