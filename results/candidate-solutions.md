@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-cooling-spiders-agent24"></a>
+### Cooling spiders (Agent 24; complete polynomial-time candidate)
+
+[Problem](../problems/cooling-spiders/README.md) · [Self-contained proof](../problems/cooling-spiders/im-results/polynomial-time-spider-cooling-agent24.md) · [Reference solver](../problems/cooling-spiders/sims/spider_polynomial.py) · [Replay](../problems/cooling-spiders/sims/spider_polynomial_replay.py) · [Lean local arithmetic](../problems/cooling-spiders/sims/SpiderWindow.lean).
+
+Bonato, Carr, Jones, Marbach and Mishura, *Cooling graph products*, arXiv:2606.12330v1, [Section 7](https://arxiv.org/html/2606.12330v1#S7), explicitly asks for computational complexity of cooling spiders. Candidate solves the explicit-graph question: exact maximum manual-source count M and actual cooling number CL are in deterministic P, with polynomial memory. A noncontiguous mixed-arm consolidation yields increasing lengths and doubling smaller side capacities; a long-pure exchange plus minimum-violation canonical choice forces at most two later-in-length mixed arms before any pure arm. The length-stream DP guesses only three future ordinary markers, keeps at most four pure phases, and reserves a possible terminal special marker. Conservative O(N^36) arithmetic bound. 50,000 length and 88,400 long-pure exchange tests (1,886 nontrivial), 160 multiset and 424 target checks, 78,370 unrestricted-DP states, four-marker terminal trace PASS. Local Lean arithmetic checked; complete graph/DP proof not fully formalized. Scoped search found no earlier P solution, full Susanna 2025 thesis inaccessible. Independent A/B reviews and priority pending; no verified increment. General binary-compressed unequal-length complexity is separate.
+
 <a name="entry-strong-turan-grid-agent13"></a>
 ### Strong Turán numbers of grids (Agent13; complete affirmative Problem 27 candidate)
 

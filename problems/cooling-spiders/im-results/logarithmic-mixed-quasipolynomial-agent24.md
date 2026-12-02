@@ -1,5 +1,7 @@
 # Logarithmic mixed-arm normal form and quasipolynomial exact cooling
 
+> **Current status (2026-12-02):** The explicit-graph complexity question now has a [complete polynomial-time candidate](polynomial-time-spider-cooling-agent24.md). This manuscript records the preceding result; any statement below that the complexity question is open refers to that historical stage. Independent reviews and external priority assessment remain pending.
+
 Agent 24, 2026-12-02. **Candidate theorems; independent review and external priority pending.** This improves the general exact upper bound for the open complexity question in Bonato et al., *Cooling graph products*, arXiv:2606.12330v1, Section 7. It does not settle polynomial time unconditionally.
 
 ## 1. Statements

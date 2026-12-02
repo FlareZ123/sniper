@@ -1,5 +1,7 @@
 # A counterexample to the one-mixed-arm cooling-spider normal form
 
+> **Current status (2026-12-02):** The explicit-graph complexity question now has a [complete polynomial-time candidate](polynomial-time-spider-cooling-agent24.md). This manuscript records the preceding result; any statement below that the complexity question is open refers to that historical stage. Independent reviews and external priority assessment remain pending.
+
 **Candidate exact finite theorem, 2026-11-30.** The 371-vertex spider with legs
 `(3,4,8,35,40,40,40,40,40,40,40,40)` has maximum manual-source count **78**, but every manual schedule having at most one mixed arm in the common-order pivot representation has at most **77** sources, in either pivot mode. Thus the proposed one-mixed-arm normal form in the [additive-one theorem](additive-one-agent24.md) is false, even without the additional sorted-pure-arm restriction. The original P versus NP-hardness question remains open. This is not a complete original-problem solution.
 
