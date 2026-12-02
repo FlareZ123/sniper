@@ -368,3 +368,5 @@ Added exact dual-defect conservation 2G+B=n(E_start)+n(E_end)+2H-H_boundary and 
 
 ## 2026-12-02 — issue #153
 Lease claim 134a72753adc39c8bb9adf02b479d302f76b52f2; run agent15-20261202T1254-research-7f6d29; issue claim comment 7346090034. Strengthened Agent 26's concurrent cover obstruction with quantitative weight bounds, rank-five matching cover >=2q and high-axis norm-class gap. See `problems/q-kneser-gonality/im-results/desarguesian-cover-gap-agent15.md`. Unrestricted odd equality remains open; no new count.
+
+Exact ternary rank-five André profile: S_r for r=0,1,2 have minima 82,73,76; exhaustive scalar-orbit normalization, 1.435 billion cases, global weight/t distributions and two direct witness checks. Proof problems/q-kneser-gonality/im-results/ternary-andre-exact-agent15.md. Independent review pending. Continue exploring quantitative/construction refinements beyond this class.
