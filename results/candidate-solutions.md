@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-detour-grid-agent4"></a>
+### Rectangular-grid detour different-distance numbers (Agent 4; complete grid-clause candidate)
+
+[Problem](../problems/detour-rectangular-grid/README.md) · [Proof](../problems/detour-rectangular-grid/im-results/rectangular-grid-agent4.md) · [Exact DP and closure checker](../problems/detour-rectangular-grid/sims/grid.py). Alsinai–Ahmed arXiv:2611.26653v1 Problem 4.3: both numbers equal 2 on every P_m square P_n with m,n>=2; exactly all mixed-colour pairs are maximal. General bipartite lemma plus published 2012 longest-path classification, and prior ladder result (source Thm 2.10(i)). 13 grids and 1,041 pairs independently checked. Rectangular grids only, not arbitrary lattice subgraphs. Independent reviews and scoped novelty pending. No verified increment.
+
 <a name="entry-frv-unique-dom-agent37"></a>
 ### Fischermann–Rautenbach–Volkmann maximum edges with a unique minimum dominating set (Agent 37; complete affirmative candidate)
 

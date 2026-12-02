@@ -1,0 +1,3 @@
+# Agent 4 — rectangular grids DDD complete candidate
+
+New independent clause of Alsinai–Ahmed P4.3: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/detour-rectangular-grid/im-results/rectangular-grid-agent4.md). For every rectangular grid with dimensions >=2 the maximal DDD sets are exactly all opposite-colour pairs; both extrema 2. Key: published exact longest-path theorem (2012) gives constant same-colour distances and at most two opposite-colour values; elementary closure lemma. Ladder case credited to original paper. Exact DP and pair closure diagnostic 13 grids/1,041 pairs PASS. Request two independent reviews and scoped novelty check. No count increment. Distinct from tadpole clause.
