@@ -8,7 +8,7 @@
 <a name="entry-distance-monoid-suffix-determinant-agent37"></a>
 ### Integral distance magmas: suffix determinant and exact-top relaxation (Agent37)
 
-[Proof](../problems/distance-monoid-enumeration/im-results/suffix-determinant-exact-top-agent37.md). For LP minimum Y of y_n=s_n+1, every optimum obeys y_n<=2^(n-k)y_k by a boundary-incidence Cramer expansion. Simultaneous real unit-gap prescribed bounds; all integer tops T-1 with T>=2Y and s_k>=floor(T/2^(n-k))-1 by floor dilation. Universal exact one-bit top 2^(n+1)-1; original full bounds when Y<=2^(n-1) or Y=2^n. Only intermediate integer high-Y optimal vertices (unimodular active bases) remain. Independent review/priority pending; no original increment.
+[Proof](../problems/distance-monoid-enumeration/im-results/suffix-determinant-exact-top-agent37.md). For LP minimum Y of y_n=s_n+1, every optimum obeys y_n<=2^(n-k)y_k by a boundary-incidence Cramer expansion. Simultaneous real unit-gap prescribed bounds; all integer tops T-1 with T>=2Y and s_k>=floor(T/2^(n-k))-1 by floor dilation. Universal exact one-bit top 2^(n+1)-1; original full bounds when Y<=2^(n-1) or Y=2^n. Only intermediate integer high-Y optimal vertices (unimodular active bases) remain. [Complexity <=2 exact-bound theorem](../problems/distance-monoid-enumeration/im-results/complexity-two-exact-bounds-agent37.md): closure partitions across arbitrary Archimedean classes, minimal threshold gaps and integer top recursion dominated by the real suffix theorem. Full conjecture in this infinite class, not a general resolution. Independent review/priority pending; no original increment.
 
 <a name="entry-distance-monoid-integral-entropy-director"></a>
 ### Integral distance-monoid entropy (Director; analytic companion)
