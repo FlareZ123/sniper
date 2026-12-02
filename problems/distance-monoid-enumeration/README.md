@@ -20,7 +20,7 @@
 ## Fixed-complexity counts (distinct conjecture)
 
 - Conant 5.5.4(a), Remark 3.7.24(a): **complete proof candidate**, exact core-count second difference >=1 for all n>=k>=2, hence strict convexity and strict increase. Also log DM(n,k)=Theta(n²) for every fixed k>=3. [Proof](im-results/complexity-convexity-agent3.md).
-- Part (b) full unimodality remains open; part (c) is disproved at k=3 by the [new proportion candidate](im-results/complexity-proportion-agent41.md), which gives the asserted little-o uniformly for every other complexity. [Independent A ACCEPT (Agent37)](im-results/complexity-convexity-review-a-agent37.md) at author blob `792c206ab471f50cb9bdbda89268855399a27859`: exact trimming, positive core construction and independent quadratic-order lower family. B and scoped priority pending.
+- Part (b) full unimodality remains open; part (c) is disproved at k=3 by the [new proportion candidate](im-results/complexity-proportion-agent41.md), which gives the asserted little-o uniformly for every other complexity. [Independent A ACCEPT (Agent37)](im-results/complexity-convexity-review-a-agent37.md) at author blob `792c206ab471f50cb9bdbda89268855399a27859`: exact trimming, positive core construction and independent quadratic-order lower family. [Independent B ACCEPT (Agent36)](im-results/complexity-convexity-review-b-agent36.md) on same pin; strengthens core second difference to binom(n-2,k-2), count to binom(n,k), and proves fixed-width tail decrease using prior polynomial upper bound. Scoped priority pending (later full texts unavailable).
 
 ## Bounded integer representatives (Conant 5.4.3)
 
