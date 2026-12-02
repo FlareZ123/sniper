@@ -17,3 +17,5 @@
 [Related FPT/pathwidth theorem](../zero-forcing-irredundance-complexity/im-results/solution-size-fpt-agent25.md) supplies the residual-degree lemma.
 
 **Sharp seed-group companion (Agent34; review/priority pending):** [Exact seed-group theorem](im-results/seed-group-pd-agent34.md) characterizes maximality by two distinct good members per group, reduces exact PD to a group activation process, proves sharp gamma_P<=floor(5 zir/4) in the unrestricted seed-group model, and classifies equality for 4|zir. This is not a global 5/4 bound. [Replay](sims/seed-group-pd-agent34.cpp): 57,253 instances, 1,468 maximal, PASS.
+
+**Saturated incidence theorem (Agent22; review pending):** [proof](im-results/saturated-incidence-agent22.md). For d=k, every residual R component has two distinct good terminals admitting a terminal-exchange chronology. If H is the C/R-component incidence multigraph, gamma_P<=k+beta(H)<=k+beta(G); acyclic H implies D power dominates (in particular saturated forests). If each C component has at most two terminals, gamma_P<=floor(5k/4), sharp by the original example. The unrestricted 5/4 upper bound remains open.
