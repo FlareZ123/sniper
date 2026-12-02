@@ -12,23 +12,25 @@ Thus 3t-7 <= S(3K_t) <= 3t-4, leaving only four possible integer values, rather 
 
 ## Elementary dense-lattice exclusion lemma
 
-Let t>=5, n>=3 and A_i be disjoint t-element integer sets. Write R_i={x+y:x,y in A_i, x!=y}, s=|union R_i|, a_i=min A_i, d_i=gcd(A_i-a_i)>0, ell_i=(max A_i-a_i)/d_i=t-1+e_i. Suppose all |R_i|>=ell_i+t-2=2t-3+e_i and s<=3t-6. Then no such family exists.
+Let t>=5, n>=3 and A_i be disjoint t-element integer sets. Write R_i={x+y:x,y in A_i, x!=y}, s=|union R_i|, a_i=min A_i, d_i=gcd(A_i-a_i)>0, ell_i=(max A_i-a_i)/d_i=t-1+e_i. Suppose all |R_i|>=ell_i+t-2=2t-3+e_i and s<=3t-5. Then no such family exists.
 
-Proof. Put c=s-(2t-3), so 0<=e_i<=c<=t-3. For i!=j,
+Proof. Put c=s-(2t-3), so 0<=e_i<=c<=t-2. For i!=j,
 
     |R_i intersect R_j| >= 2t-3+e_i+e_j-c.
 
-Each R_i lies in a single residue class 2a_i mod d_i and in [2a_i+d_i, 2a_i+(2ell_i-1)d_i]. If d_i!=d_j, their lcm is at least twice one of the two steps, say d_i. The intersection then has at most ell_i=t-1+e_i points, contradicting the displayed lower bound because t-2+e_j-c>0. All d_i=d. Pairwise intersection is nonempty, hence all 2a_i are congruent modulo d; at most two vertex residue classes are possible.
+Each R_i lies in a single residue class 2a_i mod d_i and in [2a_i+d_i, 2a_i+(2ell_i-1)d_i]. If d_i!=d_j, their lcm is at least twice one of the two steps, say d_i. The intersection then has at most ell_i=t-1+e_i points, contradicting the displayed lower bound when c<=t-3. For c=t-2, this forces equality, e_j=0, and |R_i|=ell_i+t-2, |R_j|=2t-3, R_i union R_j equal to the global palette. The lcm/d_i ratio must be exactly two: a ratio >=3 gives at most floor((2ell_i-2)/3)+1<ell_i. If lcm/d_j>=2, the same argument gives lcm/d_j=2 and hence d_i=d_j, impossible. Therefore d_j=2d_i. In particular A_j is a full AP, and R_i intersect R_j is exactly the ell_i-point alternating progression from 2a_i+d_i through 2a_i+(2ell_i-1)d_i (equality in the enclosing-interval bound). Its residue modulo 2d_i is 2a_i+d_i, which equals 2a_j modulo 2d_i.
 
-Choose two cliques A,B in the same class. Their enclosing intervals in that lattice contain t+e_A and t+e_B points, both <2t. Since A and B are disjoint, neither interval can contain the other (otherwise it would contain at least 2t points). Relabel so min A<min B and max A<max B. Every point of A at or above min B lies in B's enclosing interval, and is one of its e_B holes. Thus A has at least t-e_B vertices strictly below min B. Their restricted sums are all below every element of R_B. A set of k>=2 distinct increasing integers has at least 2k-3 restricted sums by the increasing edge chain. Here k>=t-e_B>=3. Consequently
+If all d_i=d, pairwise intersection is nonempty and all 2a_i are congruent modulo d; at most two vertex residue classes are possible. Otherwise we are in the boundary c=t-2 case; all distinct steps have ratio two, so precisely two step types d and 2d occur. There cannot be two large-step cliques B,C: fix a small-step clique A. Both R_B and R_C contain the exact same alternating progression R_A intersect R_B=R_A intersect R_C, and their complements outside R_A both equal the global palette minus R_A. Hence R_B=R_C. Both are full APs with step 2d; the minimum sum uniquely fixes the initial vertex, so B=C, impossible. Thus at least two cliques A,C have step d. For the unique large-step clique B, the congruence above gives 2min A+d=2min C+d modulo 2d, so min A=min C modulo d. In either case there are two cliques with the same step d and the same vertex residue modulo d.
+
+Choose such two cliques A,B. Their enclosing intervals in that lattice contain t+e_A and t+e_B points, both <2t. Since A and B are disjoint, neither interval can contain the other (otherwise it would contain at least 2t points). Relabel so min A<min B and max A<max B. Every point of A at or above min B lies in B's enclosing interval, and is one of its e_B holes. Thus A has at least t-e_B vertices strictly below min B. Their restricted sums are all below every element of R_B. A set of k>=2 distinct increasing integers has at least 2k-3 restricted sums by the increasing edge chain. Here k>=t-e_B>=2. Consequently
 
     s >= |R_B| + 2(t-e_B)-3
       >= 4t-6-e_B
       >= 4t-6-c = 6t-9-s.
 
-Therefore s>=ceil((6t-9)/2)=3t-4, contradicting s<=3t-6. QED.
+Therefore s>=ceil((6t-9)/2)=3t-4, contradicting s<=3t-5. QED.
 
-All estimates use actual lattice holes, not assumed consecutive palettes.
+All estimates use actual lattice holes, not assumed consecutive palettes. In particular, every putative palette below 3t-4 must contain a clique violating |R_i|>=ell_i+t-2. For t>=8, the full Freiman–Lev theorem (or the published small-diameter branch alone) forces such a clique to have normalized diameter >=2t-4. This excludes the dense branch at all three remaining below-upper-bound finite values, not just s<3t-7.
 
 ## Published asymptotic consequence
 
