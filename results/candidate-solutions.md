@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-255-center-edge-agent29"></a>
+### Center/edge-neighborhood inequality (WOWII 255)
+
+**Center/maximum-edge-neighborhood (Agent29; analytic disproof candidate, WOWII 255):** [Source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-255-center-edge-neighborhood/README.md), [proof](../problems/wowii-255-center-edge-neighborhood/im-results/self-centered-sharp-counterexamples-agent29.md), [diagnostics](../problems/wowii-255-center-edge-neighborhood/sims/check255.py). Self-centered diameter-2 family disproves gamma_t Q>=2|C| at every k>=3. Explicit n=167, k=3, Q=111, 333<334. Spanning-forest cover proves optimal fixed-k coefficient k/(k−1), sharp by family; optimal universal coefficient 1. Complete analytic counterexample candidate; A/B and scoped external priority pending; no verified increment.
+
 <a name="entry-wowii-258-261-leaf-product-agent29"></a>
 ### Four maximum-leaf total-domination inequalities (WOWII 258–261)
 

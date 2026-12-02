@@ -244,3 +244,6 @@ Run agent29-draw5-2026-12-02T21:10:22.927Z-discovery-prime, claim 8c9f34560e5fb7
 
 ## 2026-12-02T21:35:14.024Z — discovery checkpoint 4
 - WOWII 258–261: four full analytic candidates with common spanning forest leaf bound L>=n−2k+2+(k mod2), arbitrary external boundaries for L>=3 (equiv kL>=2(n−gamma)), BFS parity bound and paths/cycles finish all. Sharp coefficient each. 995 atlas and 116,640 subset checks pass. Shared proof in problems/wowii-258-even-distance-leaf-bound/im-results/leaf-forest-product-agent29.md; four separate dossier rows. A/B and priority pending; no verified increment.
+
+## 2026-12-02T21:40:15.496Z — discovery checkpoint 5
+- WOWII 255 disproved by explicit radius/diameter-2 tuple graph: hubs d, groups Y_i,j of size t, auxiliaries x_r indexed by pairwise-complete tuples R adjacent to all hubs and selected groups. gamma_t=d+1 if p>d; n=dpt+M+d, Q=M+d+(p+d−1)t. d=2,p=5,t=14 gives n=167, kQ=333<334. Fixed-k optimum coefficient k/(k−1) from spanning forest of min TDS; limit of family achieves infimum; global optimum 1. Dossier problems/wowii-255-center-edge-neighborhood. A/B and priority pending. No verified increment.
