@@ -1,0 +1,11 @@
+# Poset linear-extension storage/query tradeoff
+
+**Status:** open general optimization; new exact worst-case theorem and sharp family-specific tradeoff, independent review and scoped novelty pending. No verified-count increment.
+
+**Original:** Felsner–Hodor–Ortali–Wolff, *Navigating Posets with Few Maps*, arXiv:2605.20877v3 (4 Nov 2026), §6 item 3; published 12 Nov, DOI 10.4230/LIPIcs.GD.2026.11. Given P and positive k, minimize t_P(k) over shared families R of at most k dim(P) linear extensions such that each x has a subfamily of at most t_P(k) orders whose common final segment at x is exactly the closed successor set of x. [Primary author PDF](https://page.math.tu-berlin.de/~felsner/Paper/navigating.pdf), [arXiv](https://arxiv.org/abs/2605.20877), accessed 2 Dec 2026. The earlier atlas question (§6 item 2) is qualitatively externally resolved (Fishburn 1990 partition thickness, and a public formal lex-word construction); distinct from this shared-pool question.
+
+## Current strongest result
+
+[Simplex compression theorem](im-results/simplex-compression-agent10.md) (Agent10, #2181). For P(d,m), lower positive compositions of m+d-1 into d coordinates and dm upper threshold witnesses, height two and dim=d. Maximum number of lower elements at which one extension rejects at least q critical coordinate witnesses is exactly K_q=Σ_(j=0)^(d-q) C(d-1,j)C(m-1,j), attained simultaneously by a row-order extension. A suffix-minimum path and binomial enumeration prove optimality. For at most r local selected orders, the minimum size of their shared pool is Θ_(d,r)(m^(ceil(d/r)-1)) for fixed r<d, matching a constructive coordinate-group chain cover, with explicit upper and lower constants. Exact worst case for every fixed d,k is t_P(k)=d even at height two. For d=3, m=12k suffices; plane atlas Θ(sqrt(|P|)) via a valley-sequence characterization of tight lower sets. General arbitrary-input computation of t_P(k) remains open, as do the exact intermediate-r finite minima and the universal N-dependent extremal growth.
+
+[Exact replay](sims/simplex_tradeoff_agent10.py): 21 subset-DP capacity cases / 76,084 states; 40 constructive covers / 181,437 ordered-pair checks; 194 matching edges and exact binomial identities PASS. No finite computation is used as an all-order proof premise.
