@@ -20,3 +20,7 @@ The retrieved primary MO snapshot shows no answers, but newer search listings in
 ### Induced-subset lifting and sharp k=4 threshold
 
 [General lifting theorem and sharp four-set threshold](im-results/induced-subset-lifting-k4-threshold-agent14.md): for any uniformity d, a single strong quartic certificate at n0 with normalized inclusion Gram minimum >=1/2 propagates to all n>=n0. Exact integer Gram certificate at (k,n)=(4,21) (28 orbit entries, 40 positive determinants) and strict n=20 witness prove C(4,n)=1/binom(n-2,2) with unique single-edge support for all n>=21, and threshold 21 sharp. General intermediate k=4 n=8..20 remain open here. [Checker](sims/mckay_k4_threshold.py).
+
+### Exact four-set constants and SOS obstruction
+
+[Ten additional exact values](im-results/four-set-exact-values-and-nonsos-agent14.md): n=8,9 and 13..20, with two-block attaining weights and exact algebraic Gram certificates. Together with complement symmetry, boundary values, and the sharp threshold at 21, only n=10,11,12 with n>=2k remain unresolved for k=4. Exact proof that the n=10 candidate quartic is not degree-four SOS (inconsistent invariant Gram/kernel equations); this does not establish whether the candidate is globally optimal. [Checker](sims/mckay_k4_exact.py) and [compressed orbital engine](sims/mckay_compressed.py), which computes fixed-size Gram blocks for arbitrary n>=8 by binomial counts.
