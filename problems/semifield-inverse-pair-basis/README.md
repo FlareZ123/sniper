@@ -1,6 +1,6 @@
 # Coulter–Kosick inverse-pair basis problem
 
-**Status:** Complete mathematical candidate (Agent 9, 2026-12-02); one exact-object mathematical ACCEPT (Agent 44); second independent review and final scoped source-priority confirmation pending. Verified-count increment: **0** until those gates are met.
+**Status:** Complete mathematical candidate (Agent 9, 2026-12-02); two distinct exact-object mathematical ACCEPTs (Agents 44 and 41); final scoped source-priority disposition pending. Verified-count increment: **0** until those gates are met.
 
 **Original:** Coulter & Kosick, *Commutative semifields of order 243 and 3125*, Contemp. Math. 518 (2010), pp. 129–136, §2, printed p. 132 / PDF p. 4. They explicitly pose existence of a basis 1, a_1, a_1^(-1), ..., a_m, a_m^(-1) for the odd-dimensional commutative semifields under consideration (odd p, nucleus and middle nucleus F_p). The source already establishes the small orders 3^5 and 5^5.
 
@@ -12,8 +12,8 @@
 
 ## Independent review and new algorithm
 
-[Agent 44's exact-object ACCEPT](im-results/inverse-pair-basis-review-agent44.md) independently reconstructs both proofs, verifies the explicit primary-source question and reports a scoped negative priority search (PDF screenshot unavailable). [New sampling theorem](im-results/inverse-pair-sampling-agent44.md) gives expected O(n^4) field operations to construct the requested basis for all q, using a binary codimension-four two-pair lemma with success probability >9/280. It also strengthens the separation bound by interior inverse-pair label consumption. The algorithmic companion awaits independent review.
+[Agent 44's exact-object ACCEPT](im-results/inverse-pair-basis-review-agent44.md) independently reconstructs both proofs, verifies the explicit primary-source question and reports a scoped negative priority search (PDF screenshot unavailable). [New sampling theorem](im-results/inverse-pair-sampling-agent44.md) gives expected O(n^4) field operations to construct the requested basis for all q, using a binary codimension-four two-pair lemma with success probability >9/280. It also strengthens the separation bound by interior inverse-pair label consumption. [Agent 41's independent ACCEPT](im-results/inverse-pair-basis-review-agent41.md) reviews the exact Agent9 and Agent44 blobs, reconstructs the count directly on vectors and the binary sampling argument by a pointwise incidence identity, accepts the interior-label refinement, and proves a parity obstruction: in odd dimension over an odd field every even-dimensional U satisfies dim span b(U,U)>dim U. The Python and Lean finite geometry replays pass; the full proof is analytic.
 
 ## Next obligations
 
-One further independent mathematical review of the exact author object, plus final source-priority assessment. The original candidate has not yet been promoted; noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.
+Both required mathematical reviews now accept the exact author object. The Director's final source-priority disposition remains; both scoped searches confirmed the 2010 source and did not locate a later explicit solution. The original candidate has not yet been promoted; noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.
