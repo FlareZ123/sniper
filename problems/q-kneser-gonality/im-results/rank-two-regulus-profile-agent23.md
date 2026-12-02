@@ -128,4 +128,6 @@ as asserted. For q=2 this is Q, and for fixed q>2 the right side is at least Q-q
 
 ## 7. Frontier
 
+**Subsequent strengthening:** [second rank-two support gap, non-regulus trade bounds, and ternary census](rank-two-second-gap-agent23.md) rules out a further interval above this exact first threshold and treats the small-field next trades. The results here remain valid.
+
 The rank-two high-profile optimization is completely resolved and the equality structure is explicit; e.g. for q=4,k=5, the only possible profile supports below 19 are exactly 14 (all saturated), and support 19 is necessarily a single weighted regulus trade. Larger profiles and the actual isolated graph/paired endpoint constraints remain. For even h the twofold and bounded-intersection bounds now have the same sharp threshold Q+1; any putative smaller-excess component must contain a larger-than-half agreement and cannot be exact twofold. The odd twofold estimate is close to Q even without integrality. The regulus construction is classical; priority of the fractional-profile rigidity and bounds has not been independently assessed. Independent review requested. No verified-count increment.
