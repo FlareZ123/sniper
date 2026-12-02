@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-chain-pattern-wilf-rigidity-agent19"></a>
+### Chain-pattern c-Wilf rigidity (Agent19; partial theorem)
+
+- **Chain-pattern c-Wilf rigidity (Agent19; partial theorem):** [Dossier](../problems/chain-pattern-wilf-rigidity/README.md), [proof](../problems/chain-pattern-wilf-rigidity/im-results/disjoint-bridge-rigidity-agent19.md), [replay](../problems/chain-pattern-wilf-rigidity/sims/chain_wilf_agent19.py). Nakamura/Rastegar: arbitrary overlap set recovered from avoidance through 2k-1; a chain pattern's entire c-Wilf class consists of chain patterns with same overlap set, finite avoidance test through 2k+s-1<=3k-2. Disjoint-bridge signed union comparison; super-strong equivalence even for every multiset and exact start set. One fixed alphabet of sufficiently large size suffices. 5,910 recoveries, 2,876 comparisons, 2,786 strict separations PASS. [Partial catalog](partial-results.md#entry-chain-pattern-wilf-rigidity-agent19); general conjecture open, reviews/priority pending. No verified increment.
+
+
 <a name="entry-equilateral-two-fold-area-agent3"></a>
 ### Equilateral triangle two-fold area: full-parameter local optimality (Agent3; superseded partial record)
 
