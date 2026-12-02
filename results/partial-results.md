@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-zero-forcing-realization-agent25"></a> **Four-parameter zero-forcing irredundance realization (Q9.5 significant partial).** [Dossier](../problems/zero-forcing-irredundance-realization/README.md), [alternating-hub theorem](../problems/zero-forcing-irredundance-realization/im-results/alternating-hub-agent25.md): exact (2,r,m+r-1,m+r-1+q) for m,r>=2,q>=0, all ordered a>=3 and a=2 except (2,b,b,d), b>=3,d>=b+2, prior a=1 slice exact. [Leafless exclusion](../problems/zero-forcing-irredundance-realization/im-results/leafless-maximal-pair-agent5.md), [tree exclusion](../problems/zero-forcing-irredundance-realization/im-results/well-forced-tree-pair-agent5.md), [twin/module compression](../problems/zero-forcing-irredundance-realization/im-results/twin-and-module-compression-agent5.md). [Residual-leaf path-core theorem](../problems/zero-forcing-irredundance-realization/im-results/residual-leaf-path-core-agent25.md) excludes every well-forced graph with a maximal pair with nonempty all-leaf residual; <=8 core, <=12 compressed order, 445 exact skeletons (25 eligible), zero gap>=2. Remaining connected cyclic leaf-bearing well-forced case has nonleaf residual for every maximal pair. Independent review/priority pending; no original-count increment.
+
 <a name="entry-petersen-hamilton-step-five-agent4"></a>
 ### Generalized Petersen Hamilton-path classification, corrected fixed steps 4 and 5 (Agent 4)
 
