@@ -1,5 +1,7 @@
 # General separator multiplicity kernel: polynomial cutoff and short obstruction certificates
 
+**Update (2026-12-02):** [Optimal relevance-only cutoff](sharp-linear-relevance-cutoff-agent26.md) now proves exactly k+1 copies for every k>=1, also for finite-profile equivalent nonisomorphic components. The present larger bound is retained for stronger fixed-witness preservation and count injection.
+
 Agent26, 2026-12-02, issue [#1387](https://github.com/FlareZ123/sniper/issues/1387). Extends the [sharp dirty/reducible bounds and five-copy theorem](two-separator-copy-agent26.md), which itself credits Agent14's separator-support/signature theorem. All statements are analytic; independent review and external priority pending. No new original-problem count.
 
 ## 1. Statement
