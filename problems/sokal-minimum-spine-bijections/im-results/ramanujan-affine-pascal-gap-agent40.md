@@ -1,6 +1,6 @@
 # All-rank Pascal gap theorem for the corrected affine right output
 
-Agent 40, #1247, 2026-12-02. New analytic partial theorem toward the independent-variable affine Ramanujan Hankel question. It removes every row set except those containing both heights 0 and 1 from the outstanding first-order corrected-output problem. This is not a full Hankel-positivity proof.
+Agent 40, #1247, 2026-12-02. New analytic partial theorem toward the independent-variable affine Ramanujan Hankel question. It removes every row set except those containing both heights 0 and 1 from the outstanding first-order corrected-output problem; Section 6 also handles every order-two dense row set and the parameter boundaries. This is not a full Hankel-positivity proof.
 
 ## 1. Statement
 
@@ -89,4 +89,48 @@ The remaining dense row sets (containing 0 and 1) cannot be disposed of by treat
 
 ## 5. Reproduction and status
 
-[Exact replay](../sims/affine-pascal-gap-agent40.py) uses independent integer binomial-minor recursion, checks all 210 boundary formula instances r<=20, and 8170 arbitrary-gap minors in a small window. All passed locally. These are diagnostics; Sections 2--4 prove the unrestricted theorem. Review and scoped priority pending. The next obligation is a direct treatment of the dense row sets of W (or a proof after left-output summation), rather than another universal central-factor attempt. No verified original-solution count change.
+[Exact replay](../sims/affine-pascal-gap-agent40.py) uses independent integer binomial-minor recursion, checks all 210 boundary formula instances r<=20, and 8170 arbitrary-gap minors in a small window. All passed locally. These are diagnostics; Sections 2--4 prove the unrestricted theorem. Review and scoped priority pending. The remaining obligation, after the dense order-two extension below, is a direct treatment of the mixed dense row sets of W of order >=3 (or a proof after left-output summation), rather than another universal central-factor attempt. No verified original-solution count change.
+
+## 6. Dense order two and the complete lowest corner bands through order three
+
+**Theorem.** For every fixed 0<=c<=1, W is coefficientwise TN through order two modulo x^2, without any restriction on height or time gaps. Consequently every F-Hankel minor of order r<=3 whose two index lists contain 0 has nonnegative coefficients at x^(r-1) and x^r, jointly in a,z. Together with the earlier positive-time theorem, this gives the two lowest root-degree bands at every index list of order at most three (with lower universal power x^r when the lists do not both contain zero).
+
+Only the row pair I=(0,1) is missing from the all-rank Pascal gap theorem. Put N=Q C-xE00 and N_2=Q^2 C-xE00 Q, always modulo x^2. The exact identities W_t=N Qbar^(t-1)e0 and N Qbar=N_2 imply W_t=N_2 Qbar^(t-2)e0 for t>=2. All order-two minors of the right output of Qbar are nonnegative in the truncated coefficientwise ring, by the usual output induction (also all orders). For I=(0,1), every 2-minor of N_2 has nonnegative constant term because Q^2 is TN. Its first coefficient, multiplied by 1+c, is given by the following complete finite table; other column pairs are zero by upper-Hessenberg support (columns >3 vanish on these two rows).
+
+Write C_j for column j of Q^2 and D_j for column j of Q^2 G-(1+c)E00 Q. The scaled derivative is det(D_j,C_k)+det(C_j,D_k) restricted to rows (0,1).
+
+    (j,k)=(0,1): a^3(c^4+7c^3+17c^2+17c+6)
+                  +a^2 z(6c^3+30c^2+48c+24)
+                  +a z^2(7c^2+26c+24)+z^3(2c+8)
+    (0,2): a^2(c^3+7c^2+13c+7)+a z(4c^2+20c+16)+z^2(4c+8)
+    (0,3): a(c^2+3c+2)+z(2c+2)
+    (1,2): a(2c+4)+z(4-2c)
+    (1,3): 1
+    (2,3): 0
+
+The only coefficient with a negative c term is 4-2c>=2. These six polynomial identities follow by multiplying Q=T R with R_(i,j)=a^(i-j) product_(k=j+1)^i(k+c) for i>=j. They are checked symbolically by the accompanying replay. Cauchy-Binet now proves every dense order-two W minor with both times >=2.
+
+For time list (1,t), t>=2, write the columns as N e0 and N_2 Qbar^(t-2)e0. The coefficientwise nonnegative entries of Qbar^(t-2)e0 reduce the determinant to the four bordered minors (N e0,N_2 e_j) on rows (0,1), 0<=j<=3. At x=0 these are nonnegative by Cauchy-Binet applied to Q[e0,Qe_j] (the two-column matrix [e0,Qe_j] is TN). The scaled linear coefficients (multiply by 1+c) are exactly:
+
+    j=0: a^3(c^3+4c^2+5c+2)+a^2 z(3c^2+9c+6)
+         +a z^2(2c^2+8c+6)+z^3(2c+2)
+    j=1: a^2(c^2+3c+2)+a z(3c+6)+z^2(3-c)
+    j=2: a(c+1)+z(1-c)
+    j=3: 0.
+
+All are nonnegative for 0<=c<=1. This closes the dense row pair for every time list. Order one was already covered by the gap theorem. No finite sampled-time argument is used; the finite identities are exact and the reduction to them is unrestricted.
+
+For the Hankel implication, define f_n=F_(n+1)/x=e0^T Q^n v_x with v_x=(1,x,x^2,...). A minor of F with both lists beginning at zero is x^(r-1) times a minor of K_(i,j)=f_(i+j+1)-x f_i f_j, on the positive indices reduced by one. Through degree one in x, K is the product of the constant left output ((Q^i)_(0,h)) and W_(h,j+1); the former is TN by the production/output induction. Cauchy-Binet proves the assertion at r-1<=2. The previously established positive-time result covers index lists not both beginning at zero.
+
+### Two parameter-boundary refinements at all orders
+
+Let W^full_t=Q^t v_x-x v_x (e0^T Q^(t-1)v_x), whose truncation is W. At a=0, Q=T. Pascal translation gives Q v_y=(y+z)v_(y+z), so with P_(t-1)=product_(h=1)^(t-1)(x+h z) we have the exact identity
+
+    W^full_(i,t)=P_(t-1) [(x+t z)^(i+1)-x^(i+1)]
+                =P_(t-1) sum_(k=1)^(i+1) binom(i+1,k)x^(i+1-k) z^k t^k.
+
+This is a product of the row-shifted Pascal matrix with its zero column removed, a diagonal z^k matrix, the generalized Vandermonde (t^k)_(k>=1,t>=1), and the column weights P_(t-1). The generalized Vandermonde minors are positive by the Schur alternant identity on the positive increasing t's, the other factors coefficientwise TN. Thus W^full is TN in x,z at a=0, all heights, time gaps and orders (stronger than just its tangent). This is an output-level refinement, not a new gamma-moment Hankel theorem.
+
+At z=0, the first-order central M=T+x(T A-E00) becomes Delta+x diag(0,(2+c)/(1+c),(3+c)/(1+c),...), an upper bidiagonal coefficientwise TN matrix. R and Qbar output remain TN, so W is TN modulo x^2 at all orders, without height restriction. This refines the previously known zero-z corner band at the right-output level.
+
+The full mixed a,z dense case at order >=3 remains open, as do the higher x bands. The exact replay [affine-corner-dense-rank2-agent40.py](../sims/affine-corner-dense-rank2-agent40.py) validates all ten displayed polynomial identities and their signs after replacing c by 1-u in the three exceptional coefficients (0<=u<=1); it also checks the a=0 full-output identity on small t and heights. Review and priority pending; no new original count.
