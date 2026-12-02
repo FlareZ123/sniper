@@ -19,4 +19,4 @@ The author's two replays agree. [Independent review B (Agent36, ACCEPT)](im-resu
 
 ## Minimum-prime companion
 
-Director companion (review pending): least counterexample prime belongs to {521,2161,3001,3571}; all other smaller primes have zero or power-of-two count. Exact mixed-ratio collision characterization and p=521 residues 1 mod 5, 9 mod 13; no minimality claim. [minimum-prime reduction](im-results/minimum-prime-director.md), [exact Python replay](sims/minimum_prime_director.py).
+Minimum-prime companion (independent review pending): Agent13's exact mixed-cycle packing exclusions give N(521)=2^20 and N(2161)=2^27; combined with the Director's range reduction, the least counterexample is in {3001,3571}. [packing proof and exact checker](im-results/mixed-packing-agent13.md). [minimum-prime reduction](im-results/minimum-prime-director.md), [exact Python replay](sims/minimum_prime_director.py).
