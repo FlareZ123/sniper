@@ -6,11 +6,12 @@ async function runTests(problemDossier) {
   const rev=sha("a"), group=sha("b"), sub=sha("c"), actual=sha("d"), other=sha("e");
   const docs={
     "problems/README.md":`[p](demo/proof.md) blob ${actual}\n[p](demo-other/proof.md) blob ${actual}`,
-    "results/README.md":"[extended](extended-synthesis.md)",
+    "results/README.md":"[extended](extended-synthesis.md) [current](current-findings-detail.md)",
     "results/complete-solutions.md":`[same](../problems/demo/proof.md) (exact blob \`${actual.toUpperCase()}\`); [same](../problems/demo/proof.md), pinned blob ${other}\n[missing](../problems/demo/missing.md) blob ${actual}\n[dir](../problems/demo/evidence) at blob ${actual}\n[external](https://github.com/FlareZ123/sniper/blob/${rev}/problems/demo/proof.md) blob ${actual}\n[encoded](../problems/demo/a%20b.md#fragment) blob ${actual}\n[detached](../problems/demo/proof.md) prose blob ${other}\n[too-long](../problems/demo/proof.md) blob ${actual}a\n~~~\n[fenced](../problems/demo/proof.md) blob ${other}\n~~~`,
     "results/candidate-solutions.md":"",
     "results/partial-results.md":"",
     "results/extended-synthesis.md":`[another](../problems/demo/proof.md) blob ${actual}`,
+    "results/current-findings-detail.md":`[current](../problems/demo/proof.md) blob ${actual}`,
     "problems/demo/README.md":`[p](proof.md) at pinned blob ${actual}\n[p](bad%ZZ.md) blob ${actual}`
   };
   const entry=(path,type,sha)=>({path,type,sha,size:type==="blob"?12:undefined});
@@ -35,9 +36,9 @@ async function runTests(problemDossier) {
   const result=await problemDossier({slug:"demo",includeUnlinked:true},mock);
   const row=p=>result.rows.find(r=>r.path===p);
   const counts=result.summary.explicitLocalReviewPins;
-  assert(reads===11,"unexpected number of reads "+reads);
-  assert(counts.match===5&&counts.different===1&&counts.missing===1&&counts.notBlob===1,"bad pin counts "+JSON.stringify(counts));
-  assert(row("proof.md").reviewPins.length===5,"proof references are not individually retained");
+  assert(reads===12,"unexpected number of reads "+reads);
+  assert(counts.match===6&&counts.different===1&&counts.missing===1&&counts.notBlob===1,"bad pin counts "+JSON.stringify(counts));
+  assert(row("proof.md").reviewPins.length===6,"proof references are not individually retained");
   assert(row("proof.md").reviewPins[2].status==="different"&&row("proof.md").reviewPins[2].expected===other,"same-line links paired incorrectly");
   assert(row("proof.md").reviewPins[1].expected===actual,"uppercase SHA not normalized");
   assert(row("missing.md").reviewPins[0].status==="missing","missing target not detected");
@@ -45,11 +46,33 @@ async function runTests(problemDossier) {
   assert(row("a b.md").reviewPins[0].status==="match","encoded path failed");
   assert(row("unlinked.md")&&!row("unlinked.md").reviewPins,"unlinked file gained pin");
   assert(result.summary.malformedPercentEncodedLinksSkipped===1,"invalid percent encoding not counted");
-  assert(result.sources[row("proof.md").reviewPins[4].source]==="problems/demo/README.md","problem README source missing");
+  assert(result.sources[row("proof.md").reviewPins[5].source]==="problems/demo/README.md","problem README source missing");
   const page=await problemDossier({slug:"demo",revision:rev,limit:1},mock);
   assert(page.rows[0].path==="missing.md"&&page.page.nextOffset===1,"pagination or missing sort changed");
   assert(JSON.stringify(page.summary.explicitLocalReviewPins)===JSON.stringify(counts),"page count is not global");
-  return "connector dossier: all fixture assertions passed";
+  // A full scan and its two disjoint partitions must agree on every
+  // source-labelled citation and review pin at the same pinned revision.
+  const before = reads;
+  const synthesis = await problemDossier({slug:"demo",revision:rev,scope:"synthesis",includeUnlinked:true},mock);
+  assert(reads-before===8,"synthesis must not fetch the three catalogs");
+  const middle = reads;
+  const catalogs = await problemDossier({slug:"demo",revision:rev,scope:"catalogs",includeUnlinked:true},mock);
+  assert(reads-middle===6,"catalogs must not fetch synthesis or the local README");
+  assert(result.scope==="all"&&synthesis.scope==="synthesis"&&catalogs.scope==="catalogs","source scope must be explicit");
+  assert(synthesis.readmeIncluded&&catalogs.problemReadmeTracked&&!catalogs.readmeIncluded,"local README coverage ambiguous");
+  const sorted = xs => xs.sort().join("\\n");
+  assert(sorted([...synthesis.sources,...catalogs.sources])===sorted([...result.sources]),"scope source partitions differ from full scan");
+  const refs = d => d.rows.flatMap(r=>r.refs.flatMap(([i,lines])=>lines.map(n=>JSON.stringify([r.path,d.sources[i],n]))));
+  const pins = d => d.rows.flatMap(r=>(r.reviewPins||[]).map(p=>JSON.stringify([r.path,d.sources[p.source],p.line,p.expected,p.status])));
+  assert(sorted([...refs(synthesis),...refs(catalogs)])===sorted(refs(result)),"partitioned citation locations differ");
+  assert(sorted([...pins(synthesis),...pins(catalogs)])===sorted(pins(result)),"partitioned review pins differ");
+  for(const key of Object.keys(counts)) assert(counts[key]===synthesis.summary.explicitLocalReviewPins[key]+catalogs.summary.explicitLocalReviewPins[key],"partitioned pin count differs: "+key);
+  assert(synthesis.rows.find(r=>r.path==="a b.md").refs.length===0,"catalog-only citation leaked into synthesis");
+  assert(synthesis.revision===catalogs.revision&&synthesis.revision===result.revision,"snapshot changed");
+  let rejected=false; const prior=reads;
+  try {await problemDossier({slug:"demo",scope:"unknown"},mock)} catch(e) {rejected=/scope/.test(String(e))}
+  assert(rejected&&reads===prior,"invalid scope must fail before any repository reads");
+  return "connector dossier: full scan and source partition fixture assertions passed";
 }
 
 runTests(problemDossier).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

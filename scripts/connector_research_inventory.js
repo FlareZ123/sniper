@@ -1,15 +1,17 @@
 // Read-only Code Mode helper; paste this function into functions.exec, then call:
 // text(await problemDossier({slug:"single-lamination-disk-real-rooted"}));
-// Page with the returned revision and nextOffset; use includeUnlinked:true for all tracked non-directory entries.
+// Page with the returned revision, scope and nextOffset; use includeUnlinked:true for all tracked non-directory entries.
+// scope:"synthesis" and scope:"catalogs" are disjoint source partitions, for constrained connector calls.
 // This is an evidence locator, not a proof review or task assignment. No writes or CI runs.
 
-async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false} = {}, client = tools) {
+async function problemDossier({slug, revision = null, offset = 0, limit = 30, includeUnlinked = false, scope = "all"} = {}, client = tools) {
   const repository = "FlareZ123/sniper";
   const api = "https://api.github.com/repos/" + repository;
   const root = "problems/" + slug;
   if (typeof slug !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)) throw new Error("Use an exact problem directory name.");
   if (revision !== null && (typeof revision !== "string" || !/^[0-9a-f]{40}$/i.test(revision))) throw new Error("revision must be a full commit SHA.");
   if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 50 || typeof includeUnlinked !== "boolean") throw new Error("Use offset >= 0, limit 1..50, and a boolean includeUnlinked.");
+  if (!["all", "synthesis", "catalogs"].includes(scope)) throw new Error("scope must be all, synthesis or catalogs.");
   async function getJSON(path) {
     const value = await client.mcp__GitHub__fetch({url:api+path});
     return JSON.parse(value.result.content);
@@ -26,11 +28,14 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   }
   const rev = revision || (await getJSON("/git/refs/heads/main")).object.sha;
   if (!/^[0-9a-f]{40}$/i.test(rev)) throw new Error("Unexpected branch head.");
-  const sources = ["problems/README.md", "results/README.md", "results/complete-solutions.md", "results/candidate-solutions.md", "results/partial-results.md"];
+  const scanSynthesis = scope !== "catalogs";
+  const synthesisSources = ["problems/README.md", "results/README.md"];
+  const catalogSources = ["results/complete-solutions.md", "results/candidate-solutions.md", "results/partial-results.md"];
+  const sources = scope === "all" ? [...synthesisSources, ...catalogSources] : scope === "synthesis" ? synthesisSources : catalogSources;
   const [rootTree, documents] = await Promise.all([getTree(rev), Promise.all(sources.map(p=>getDocument(p,rev)))]);
   // The root link is present from the split revision onward; older revisions lack it.
   for (const name of ["extended-synthesis.md", "current-findings-detail.md"]) {
-    if (!documents[1].includes("]("+name)) continue;
+    if (!scanSynthesis || !documents[1].includes("]("+name)) continue;
     const path = "results/"+name;
     documents.push(await getDocument(path,rev));
     sources.push(path);
@@ -43,7 +48,8 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   const entries = new Map([[root,{type:"tree",sha:problem.sha}]]);
   for (const e of subtree) entries.set(root+"/"+e.path,e);
   const readme = root+"/README.md";
-  const readmeIncluded = entries.get(readme)?.type === "blob";
+  const problemReadmeTracked = entries.get(readme)?.type === "blob";
+  const readmeIncluded = scanSynthesis && problemReadmeTracked;
   if (readmeIncluded) {
     sources.push(readme);
     documents.push(await getDocument(readme,rev));
@@ -116,7 +122,7 @@ async function problemDossier({slug, revision = null, offset = 0, limit = 30, in
   return {
     revision:rev,root,
     browserBase:"https://github.com/"+repository,
-    readmeIncluded,sources,
+    scope,problemReadmeTracked,readmeIncluded,sources,
     summary:{trackedNonDirectories:subtree.filter(e=>e.type!=="tree").length,linkedTargets:linked.size,missingLinkedTargets:[...linked.keys()].filter(p=>!entries.has(p)).length,matchingLinesBySource:matchingLines.map(s=>s.size),malformedPercentEncodedLinksSkipped:malformedEncoding,explicitLocalReviewPins:pinCounts},
     page:{includeUnlinked,offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},
     rows:rows.slice(offset,offset+limit)
