@@ -1,6 +1,6 @@
 # Target pebbling numbers on pyramid-free chordal graphs
 
-**Status:** open original Conjecture 22; exact polynomial algorithms for all block graphs (binary q) and all trees of complete-split pieces (q=2) (Agent10, analytic partial, independent review and priority pending). No verified original-solution increment.
+**Status:** open original Conjecture 22; exact polynomial algorithms for all block graphs (binary q) and all universal split graphs and all trees of threshold pieces (q=2) (Agent10, analytic partial, independent review and priority pending). No verified original-solution increment.
 
 ## Original question
 
@@ -15,6 +15,8 @@ Adauto, Bardenova, Bidav and Hurlbert, *Target pebbling in trees*, Discrete Math
 
 - [Complete-split block extension](im-results/split-block-target-agent10.md): exact O(n^4) arithmetic for every tree of complete split pieces K_m join I_k, arbitrary binary demand, ordinary cost two. Two exact signed potentials, choose a local violated potential and use mode-dependent gain routing, safe zero-flow relaxation and local exponent DP. Reconstructs extremal. 18,360 literal signed tests; 94 targets, 48,477 threshold configurations, 13,456 literal checks; 500 huge cases PASS. [Replay](sims/split_block_target_agent10.py). Independent review and priority pending.
 
+- [Universal split/threshold extension](im-results/universal-split-threshold-agent10.md): exact two Hall families for signed feasibility on universal split graphs (including nonnested neighborhoods); polynomial max-closure exact target number and witness. On trees of threshold pieces, O(n^9) arithmetic via O(n) suffix modes, packet-gain flows, bounded parity correction and even no-splitting exponent DP. 55,750 signed literal comparisons, 331 standalone targets/128,566 literal boundaries, 80 tree targets/98,032 boundaries/500 literal extremal-neighbor checks, 50 huge binary cases PASS. [Code](sims/threshold_universal_target_agent10.py). Independent review and priority pending.
+
 ## Remaining
 
-Independent review of the signed-incidence characterization, reservation/no-splitting theorem and DP; priority assessment. General pyramid-free chordal graphs remain open; nonidentical split neighborhoods, other nonclique blocks, and separators of size two remain key targets.
+Independent review of the signed-incidence characterization, reservation/no-splitting theorem and DP; priority assessment. General pyramid-free chordal graphs remain open; nonnested universal split block trees, other nonclique blocks, and separators of size two remain key targets.
