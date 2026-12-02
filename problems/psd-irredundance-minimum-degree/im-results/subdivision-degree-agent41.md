@@ -8,7 +8,7 @@ For every finite connected simple graph H with at least two vertices, and every 
 
     delta(H) <= z_+ir(G) <= Z_+(H).
 
-In particular, subdivision cannot lower the lower PSD-irredundance number below the ORIGINAL minimum degree. There is no girth condition. The preceding delta(H)-1 lower bound is superseded; complete multipartite exact values remain as before. Full invariance z_+ir(G)=z_+ir(H) is not asserted.
+In particular, subdivision cannot lower the lower PSD-irredundance number below the ORIGINAL minimum degree. There is no girth condition. The preceding delta(H)-1 lower bound is superseded; complete multipartite exact values remain as before. Full invariance z_+ir(G)=z_+ir(H) is false by the later [Agent50 sharp-gap theorem](subdivision-gap-agent50.md), consistent with these degree bounds.
 
 The proof resolves the one-unit saturation case using a new marked-graph packet lemma, not by treating low-degree seed vertices as high-degree ones in the original Q3.22 proof.
 
@@ -101,4 +101,4 @@ Sections 1–4 establish delta(H)<=z_+ir(G). The upper bound and the complete ca
 [Exact replay](../sims/psd_subdivision_delta_agent41.py), Python/NetworkX, seed 418904, --trials 400 --atlas-max 7:
 * 83,188 connected-complement packet cases and 708 complete-base star exceptions over every connected graph-atlas base through order seven and every marked-edge subset with fewer edges than the base minimum degree, restricted to connected unmarked graphs.
 * 563 saturated candidate instances: 418 connected-complement cases, 35 complete-base star cases, 110 disconnected activation cases; 2,186 exact replacement connectivity/closure/privacy checks PASS. Includes planted disconnected postactivation graphs and mixed active marked trees with branch or doubled-edge activation seeds.
-These diagnostics confirm proof mechanisms on finite inputs, not the all-order conclusion by themselves. The theorem uses the previously reviewed component-local degree result (exact source and priority of original Q3.22 remain separate). Novelty and independent review of the new subdivision theorem remain pending. No proof of full lower-parameter subdivision invariance, no original-count promotion.
+These diagnostics confirm proof mechanisms on finite inputs, not the all-order conclusion by themselves. The theorem uses the previously reviewed component-local degree result (exact source and priority of original Q3.22 remain separate). Novelty and independent review of the new subdivision theorem remain pending. Full lower-parameter subdivision invariance is refuted by the later sharp-gap theorem; no original-count promotion.
