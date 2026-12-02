@@ -134,4 +134,4 @@ In particular if P=H e, then u,z are H times quotient representatives depending 
 
 ## Scope
 
-All arguments are analytic. The threshold is deliberately safe rather than optimized. Generic maximality is a coefficient-count theorem, not an exhaustive classification. The quartic base-point branch, general degree>=4 exceptional leading forms, nonmonomial twists, small fields, and unrestricted sharp equality remain open. No original-solution count change; independent review requested.
+All arguments are analytic. The threshold is deliberately safe rather than optimized. Generic maximality is a coefficient-count theorem, not an exhaustive classification. The rational base-point hypothesis in Theorem 3 was subsequently removed by [the full pure-radical quartic theorem](rank-three-quartic-basepoint-agent13.md). The zero-pure-radical quartic branch, general degree>=4 exceptional leading forms, nonmonomial twists, small fields, and unrestricted sharp equality remain open. No original-solution count change; independent review requested.
