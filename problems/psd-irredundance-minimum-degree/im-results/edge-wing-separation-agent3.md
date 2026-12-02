@@ -128,6 +128,69 @@ Finally if r=1, all edges are two-ear edges, and there is exactly one selected c
 
 No excess is possible, proving Z_+IR(D(H))<=2m for connected nontrivial H, and additivity completes the proof.
 
+## 4c. Maximum minimal PSD forcing: core reduction and exact forest formula
+
+Write Zbar_+(G) for the maximum size of an inclusion-minimal PSD forcing set. A PSD forcing set is minimal exactly when it is irredundant (deleting any seed leaves that seed white: otherwise the remaining set would still force all vertices).
+
+**Theorem.** For every H, with c_*(H) the number of nonsingleton connected components and alpha(H) the independence number,
+
+    Zbar_+(D(H)) <= m+k-c_*(H).
+    Zbar_+(D(H)) = m+alpha(H) if H is a forest.
+
+For complete cores K_k with k>=2 the general upper bound is attained because Section 4 gives Z_+(D(K_k))=m+k-1. Thus all four parameters are explicit for both forest and complete cores.
+
+### Exact normalized core dynamics
+
+Every forcing set A must meet every W_e. Write the wing's nonempty seed mask using b,p,q. The following table specifies its normalized core mode and endpoints that become blue unconditionally.
+
+| Wing seeds | Core mode | Additional initial core seeds |
+|---|---|---|
+| b | normal bidirectional | none |
+| p (u-ear) | normal u -> v only | none |
+| q (v-ear) | normal v -> u only | none |
+| b,p | normal bidirectional | u |
+| b,q | normal bidirectional | v |
+| p,q | shortcut | none |
+| b,p,q | normal bidirectional | u,v |
+
+Start with the selected core vertices plus all additional initial core seeds from the table. A shortcut colors both endpoints when either endpoint becomes blue, without a component restriction. A normal permitted arc x->y can color white y from blue x precisely when y is the unique H-neighbor of x in its current white H-component. The white-component and neighbor-count tests always use the full undirected H, including edges whose normal orientation forbids the contemplated force. Iterate both rules to closure. This is exactly the core projection of PSD closure in D(H), and D(H) is fully forced iff the core is fully forced.
+
+Proof: b+p forces u immediately via p, and b+q forces v immediately via q. If both ears are seeded, a blue u lets p force b and q force v; the other direction is symmetric. These moves are legal independently of the rest of the graph. The one-ear state p can never internally color either endpoint by Section 4. Until u turns blue, b and q remain white: neither p nor v can force b while u is white, and v cannot force q while b is white (two white neighbors in the same component); neither can q turn blue from white b. Consequently the direct core force v->u is blocked by white b adjacent to u and v. Once u is blue, p forces b, and u can use the permitted normal force to v under the ordinary core component condition. State q is symmetric. In the center-only state neither endpoint is internally forced, and both normal directions are available. In a two-ear shortcut state the only possible first internally forced endpoint needs the other endpoint already blue (Section 4), which the shortcut exactly models. These observations prove that every actual core-coloring step is allowed by the reduced closure, since the current white H-component is contained in the actual white component and extra blue core vertices only shrink it.
+
+Conversely, implement every reduced step. First perform the unconditional initial internal forces and saturate all shortcuts; these are legal as just shown. Before a normal force x->y, clear each wing whose endpoints are both blue (from any nonempty wing seed this is possible: a seeded ear forces b if necessary and blue b forces the isolated remaining ears). In every wing on a permitted arc from blue x to a white core neighbor, first make its center blue if necessary using x's seeded ear. The x-ear is then either blue or an isolated white vertex. For a blue core vertex x the white components meeting H have exactly the connectivity given by white H: wing paths cannot connect two distinct white core components because their two endpoints are already adjacent in H. Every remaining white wing neighbor of x in the component of a target is attached through a white core neighbor of x, except for wings with both endpoints blue, which have been cleared. The unique-neighbor condition in H says that only y is such a white core neighbor in the target component. The permitted x->y mode on its wing makes b blue and the x-ear blue or isolated, so that x has exactly one white neighbor in this component in D(H), namely y. Thus each reduced step is realizable. Once all core vertices turn blue, all wings clear as above.
+
+### Normal form for maximum minimal forcing
+
+Call each original core seed or endpoint contributed by a center+ear or triple wing a trigger, counting multiplicity. For a minimal forcing set no two triggers lie in the same connected component of the graph L of shortcut edges: otherwise delete one trigger (remove a core seed or the appropriate ear while retaining its center); the normal arcs do not change and shortcut saturation restores that trigger, leaving full closure unchanged. Also L is a forest: a shortcut on a cycle can lose either ear, turning it into a normal directed edge, without changing shortcut components. Its loss cannot affect any previously reachable vertex because every old shortcut component still saturates from any one of its vertices. This contradicts minimality.
+
+Replace every center+ear wing by its center only plus the ear's corresponding core vertex as a seed; replace every triple wing by its center only plus both core endpoints as seeds. This gives another minimal forcing set of exactly the same cardinality. The triggers are distinct by the preceding argument, and the reduced rules are identical. Deleting a new core seed duplicates deletion of the corresponding ear in the original set, while preserving all modes. Deleting an original core seed or one of the shortcut ears likewise duplicates the original deletion. Every other seed is its wing's sole seed, whose deletion misses the private wing fort and therefore fails to force. Hence minimality is preserved. In particular there is an exact finite optimization on H: maximize
+
+    m + |T| + |E(L)|
+
+over a core seed set T, shortcut forest L, and arbitrary choices of bidirectional or one-way normal modes on the remaining edges, subject to full reduced closure, failure of full closure on deleting any seed of T, and failure on replacing any shortcut by either one-way mode. The normal form and the table prove necessity and sufficiency, not just an upper bound.
+
+### Universal upper bound
+
+Consider a connected core H with k>=2. In normal form the shortcut graph L is a forest with r components, so |E(L)|=k-r. There is at most one core seed in each component, hence |T|<=r and |A|<=m+k.
+
+If equality holds, every shortcut component contains exactly one seed. Suppose a shortcut component is nontrivial. Choose a leaf x of that tree not equal to its unique core seed, and let y be its shortcut neighbor. Delete the ear of xy corresponding to x, retaining the y-ear, which changes xy to the normal arc y->x. Every remaining shortcut component other than the now-singleton x still contains a seed; saturating them colors all vertices except x. The normal arc y->x then forces x since the white core component is a singleton. This contradicts minimality. If there are no shortcuts, equality would mean all k core vertices seeded. Choose any edge, select one of its permitted normal directions y->x, and remove seed x. Again x is the lone white core vertex and is forced. Thus equality m+k is impossible and |A|<=m+k-1. Isolates require one core seed apiece; full forcing and minimality decompose over connected components. Summation gives m+k-c_*(H).
+
+### Exact forest case
+
+If H is a forest, normal PSD steps along permitted arcs reduce to ordinary directed reachability because two distinct neighbors of any blue vertex lie in different white components. A shortcut is simply a bidirectional reachability edge. No shortcut can survive in a minimal forcing set: in any successful reachability chronology select a directed parent edge for each vertex reached from the initial core seeds. These edges form a directed rooted forest, so a particular shortcut's two opposing directions cannot both be used. Change that shortcut to a one-way edge retaining the used direction (arbitrary if unused), by deleting its other ear; all chosen parent steps still work. Thus all wings can be taken to contain exactly one seed in normal form.
+
+In this normal form minimality requires exactly one core seed in each source strongly connected component of the directed graph and none elsewhere. Indeed a directed graph is reached from seeds iff each source component has a seed; other components are reachable from some source component. Since each underlying edge has at least one permitted direction, no two source components are adjacent. Choosing one representative from each yields an independent set, hence at most alpha(H) core seeds. This proves Zbar_+(D(H))<=m+alpha(H).
+
+For the reverse inequality choose a maximum independent set I of H, seed I in the core, and choose one ear in each wing so that every edge incident to I points away from I, orienting other edges arbitrarily. Every non-I vertex has a neighbor in I, by maximality of I. All are reached by normal directed steps (the forest condition). Deleting any core seed in I leaves it without an incoming arc, so it remains white, and deleting any wing seed misses that wing fort. This set is minimal and has size m+alpha(H).
+
+For a forest with c components and i isolates, Z_+(H)=c (one root per tree), so the entire quadruple on D(H), in the order lower irredundance, minimum forcing, maximum minimal forcing, upper irredundance, is
+
+    (k, k, m+alpha(H), 2m+i).
+
+For K_k with k>=2 it is (k, m+k-1, m+k-1, 2m). In particular forest-core decorations satisfy equality of the lower two parameters, while complete-core decorations have all inclusion-minimal PSD forcing sets of the same size, with unbounded gaps on both sides.
+
+The exact core-state reduction was exhaustively replayed on 53 labeled cores (orders 1 through 4, at most three edges): 126,338 full core-closure comparisons, 3,022 minimal forcing sets and cardinality-preserving normal forms; forest equality and universal bounds checked. Another 20,000 random core reductions on 250 cores of orders 5 through 14 passed. [Replay](../sims/psd_edge_wings_minimal_agent3.py). The proof does not depend on these tests.
+
 ## 5. Consequences
 
 **Unbounded multiplicative separation on connected chordal graphs.** Take H=K_k for k>=2, m=k(k-1)/2. The graph D(K_k) is connected and chordal: every added vertex has two adjacent earlier neighbors, and reversing the construction after the added vertices gives a perfect elimination ordering. Since Z_+(K_k)=k-1, the theorem gives
