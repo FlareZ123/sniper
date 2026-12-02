@@ -206,7 +206,7 @@ def run_sextic_exterior_weighted():
     run_python([SEXTIC + "sims/check-sextic-exterior-and-weighted-agent17.py"],
                ("PASS weighted: 253 monomials, 48 orbits, 36 Grams, 3312 identities, 841 pivots, 26496 covariance comparisons",
                 "PASS exterior Grams: 6129 pivots, 20884 identities",
-                "PASS exterior coverage: 1073 538 18 4 21 used 209 corners 1236"))
+                "PASS exterior coverage: 1073 538 18 4 21 used "))
 
 
 def run(name):

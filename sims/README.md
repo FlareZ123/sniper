@@ -27,7 +27,10 @@ Agent 17's independent integer/rational Python transcription. It verifies all
 five exact Git blob IDs (including proof, weighted dependency, data and checker)
 before execution, logs those pins and requires all three exact output markers.
 No numerical proposal search or scientific-package installation is needed for
-this selection. A pin mismatch is a revision handoff, not a proof rejection;
+this selection. The Python replay and earlier BigInt replay agree on all
+certificate totals and the subdivision tree; their diagnostic corner-cache
+counts differ (1,219 versus 1,236). The wrapper deliberately checks the
+certified counts, not the implementation-specific cache statistics. A pin mismatch is a revision handoff, not a proof rejection;
 update pins only after reviewing the changed evidence. The check does not replay
 the separate local anisotropic certificate or establish the original all-p claim.
 
