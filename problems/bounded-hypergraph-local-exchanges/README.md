@@ -23,11 +23,15 @@ This excludes a broad structural class of counterexamples to both original quest
 
 [Finite-bag separator trees and infinite cyclic pieces](im-results/bag-piece-forest-agent9.md) (Agent 9): **full strong optima on a forest of disjoint finite bags and module pieces**, provided each piece's augmented interaction graph (including bag cliques) has locally-finite separator rank. Monotone bag-penalty local optimum, bounded subset gains, finite opportunity-cost states and exact telescoping. In particular every boundary interaction graph whose biconnected blocks individually have locally-finite separator rank is covered, as is every finite-bag tree-partition. Infinite cyclic locally finite blocks glued at arbitrarily high-degree cut vertices are permitted, even when the entire graph has no separator rank. 180 exact finite bag-piece forests and 65,782 feasible configurations PASS. Independent review and priority pending.
 
+
+[Overlapping finite tree bags with rayless vertex occurrences](im-results/overlapping-tree-bags-agent9.md) (Agent 9): bounded integer opportunity functions on adhesions, transfinite finite-state recursion, minimal allocations eliminating ghosts via rayless resource occurrence subtrees, and canonical finite-path telescoping. Gives full strong optima beyond the disjoint finite-bag piece theorem: triples on grandparent–parent–child of an infinitely branching rooted tree, whose interaction cannot admit a forest of disjoint finite bags and separator-rank pieces. 250 exact finite overlapping trees, 79 overlapping consecutive adhesions, 191,574 configurations PASS. General occurrence rays and unrestricted local questions remain open.
+
 ## Remaining obligations
 
 - Independently review signature attainment, graph compression, finite-option truncation and the cover assignment exchange.
 - Independently review the path-gadget local-stability and depth separation.
 - Independently review forest-state pruning, the finite telescoping inequality, orthogonality, and finite-separator closure.
 - Independently review the penalized local optimum, finite bag-state recursion and block/tree-partition corollaries.
-- Investigate overlapping separators or irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
+- Independently review overlapping-bag recursion, no-ghost allocation and strict example.
+- Investigate occurrence rays, irreducible cycle-rich pieces, and a weaker auxiliary criterion specific to one-for-two / two-for-one exchanges.
 - Complete external priority comparison. Do not count either original as solved.
