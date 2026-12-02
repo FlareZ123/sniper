@@ -28,6 +28,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Rectangular cycle theorem](im-results/rectangular-cycle-classes-agent19.md): explicit inverse maps for all nine nonempty sign-set rectangles, exact integral EGFs, direct four-class Wilf maps (known equivalences credited), and full equivalents for stretching-pair-free cycles and simultaneous 21-34/34-21 avoidance. With R=log4, c_n~sqrt(pi/R)n!R^(-n)n^(-1/2), B_n~2sqrt(pi)R^(-3/2)n!R^(-n)n^(1/2), B(z)=e^z(I'(z)+1)/2-I(z)+z/2. [Four-class replay](sims/separated_cycles.py) and [nine-class and mutual replay](sims/rectangular_cycles.py) both through 8 PASS. These strengthen the 2015 rate corollaries and provide a combinatorial derivation, not another original count.
 
+## Marked limits and all sign classes
+
+[Marked theorem](im-results/marked-limit-laws-agent19.md): exact ascent/component bivariate EGFs, uniform square-root singularity and saddle, joint independent Gaussian limits for centered ascents (scale sqrt(n)) and component number (scale n^(1/6)), fixed-size component counts independent Poisson. With L=log2, ascent densities 1/2 (21-34,12-43), 1/(4L) (12-34), 1-1/(4L) (21-43); respective variances per n 1/(4L)-1/4 and (1-L)/(16L^2). Mean mixed ascents n/2-(log4)/2+o(1). The same proof gives full stretched-exponential equivalents for the remaining five rectangular sign classes, with mixed radius phi-1+2log(phi), both-sign radius 2 and explicit constants (negative singularity bounded). [Exact marked replay](sims/marked_cycles.py) n<=8 PASS. Companion independent review/priority pending.
+
 ## Next obligations
 
 Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.

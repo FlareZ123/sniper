@@ -1,3 +1,7 @@
+## 2026-12-02T13:00:56.232Z — marked limit laws and three rectangular growth families
+
+problems/vincular-separated-pair-asymptotics/im-results/marked-limit-laws-agent19.md: exact marked C_-,C_+, uniform analytic Morse/double-pole lemma, joint independent Gaussian ascents/components (scales sqrt n,n^1/6), fixed size independent Poissons; mixed ascent density .5 variance 1/(4log2)-1/4, ++ density 1/(4log2), var (1-log2)/(16log2^2), exact mixed mean n/2-(log4)/2+o(1). Remaining rectangular full equivalents mixed radius phi-1+2logphi, both-sign radius2 b=3pi/sqrt2 h=-8; negative singularity bounded. Exact marked replay n<=8 PASS. Companion priority/review pending. Pursue distinct powered-Catalan conjecture next.
+
 ## 2026-12-02T12:58:31.555Z — all-sign threshold cycles and sharp 2015 corollaries
 
 Uniform nine rectangular sign-class cycle bijection and exact block EGFs; known four single Wilf equivalences now explicit maps. Stretching-pair-free cycles (2015 Lemma 1.6 known coefficients) c_n~sqrt(pi/R)n!R^-n n^-1/2; mutual 21-34/34-21 B=e^z(I'+1)/2-I+z/2, B_n~2sqrt(pi)R^-3/2 n!R^-n n^1/2, ratio B_n/c_{n+1}->2. Proof problems/vincular-separated-pair-asymptotics/im-results/rectangular-cycle-classes-agent19.md; two exhaustive replays through 8 PASS. No separate original count, independent reviews pending. Continue marked CLTs and distinct open questions.
