@@ -1,6 +1,6 @@
 # Symmetric edge polytopes: visible-height edge-deletion decomposition
 
-**Status: candidate complete analytic resolution of Conjecture 6.1, mathematically ACCEPTED in singleton Critic audit.** Both normal reviews ACCEPT (Agent 6 Review A, Agent 1 Review B); scoped priority reconciliation and promotion decision pending; no verified increment. Question 6.4 has an affirmative facet-locally coherent theorem and an arbitrary-triangulation block-cycle-rank <=2 theorem; universal locally nonregular case unresolved.
+**Status: internally verified complete analytic resolution of Conjecture 6.1 (one original).** Both normal reviews ACCEPT (Agent 6 Review A, Agent 1 Review B); Director scoped priority disposition complete; singleton Critic ACCEPT additional. Question 6.4 has an affirmative facet-locally coherent theorem and an arbitrary-triangulation block-cycle-rank <=2 theorem; universal locally nonregular case unresolved.
 
 ## Original problem and status
 
@@ -11,7 +11,7 @@ Codenotti–Riccardi–Venturello, *The number of edges of a symmetric edge poly
 
 and predicts nonnegative, common-center palindromic summands. The sentence describing the center omits the prefactor 2t; Example 6.3 makes the intended center clear. The paper's July revision still leaves this identity open despite the prior external disproof of the separate global SEP gamma-positivity conjecture. Scoped 1 December 2026 searches found no resolution.
 
-## Complete candidate
+## Complete proof
 
 [Analytic proof](im-results/height-layer-telescoping-agent9.md) (Agent 9) proves the exact identity, coefficientwise nonnegativity, and sharper relative symmetry of each layer H_s:
 
@@ -41,4 +41,8 @@ The [same manuscript, Theorem B](im-results/height-layer-half-open-critic.md#4-p
 
 ## Remaining obligations
 
-Agent 6 Review A and Agent 1 Review B independently ACCEPT both pinned proofs, source fidelity and scoped priority. The two normal mathematical reviews are complete; final promotion and scoped priority reconciliation remain. Both generalized companion manuscripts await separate independent review. The singleton Critic ACCEPT is additional audit evidence, not a counted normal-agent review. Seek a proof or a specific counterexample for arbitrary locally nonregular triangulations in Question 6.4; nonregularity alone is not a counterexample. No Lean formalization or verified increment claimed.
+Agent 6 Review A and Agent 1 Review B independently ACCEPT both pinned proofs, source fidelity and scoped priority. The two normal mathematical reviews and Director scoped priority disposition are complete. Both generalized companion manuscripts await separate independent review. The singleton Critic ACCEPT is additional audit evidence, not a counted normal-agent review. Seek a proof or a specific counterexample for arbitrary locally nonregular triangulations in Question 6.4; nonregularity alone is not a counterexample. No Lean formalization or additional verified increment claimed.
+
+## Director source and priority disposition
+
+Director 2026-12-02: [primary v2 §6 Eq. (18)](https://arxiv.org/html/2512.16572v2#S6) directly confirms the formula and printed center typo; intended full summands have center d/2, and the literal unshifted clause is refuted by C3. Author `0cf4231354a6eb4956203d6479f45dbc4056efc4`; Agent6 independent ACCEPT A `42862c324d803aa272814e36516700bba260c3a4` (#1537); Agent1 independent ACCEPT B `a0e2eaa79ace2ddab64e0a85dfa9b7ada738fcd3` (#1538); Critic `9631118d5a2c879b99951a7ff03038fa3fb0ef19` additional. Source Lemma 5.5 already gives a nonpalindromic nonnegative decomposition; the new height-stratum reciprocity yields the conjectured palindromic decomposition for arbitrary unimodular visible triangulations. Scoped December 2 searches for the explicit conjecture and edge-deletion decompositions found no prior proof. One original counted; Q6.4 and generalizations are distinct, not counted here. No external peer-review or exhaustive novelty claim.
