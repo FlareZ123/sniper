@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-prime-cube-gap-agent15"></a>
+### Closest prime square to prime cube through 10^12 (P2484, complete computational candidate)
+- [Dossier](../problems/prime-cube-square-gap-1e12/README.md), [completeness/rounding proof](../problems/prime-cube-square-gap-1e12/im-results/exhaustive-agent15.md), [runner](../problems/prime-cube-square-gap-1e12/sims/run.sh), [replay](../problems/prime-cube-square-gap-1e12/sims/replay.txt). Unique gap 49600 at p1587809 q2000771023. Full wheel sweep closes the previous unswept 10^11<p<=10^12 interval; 11 exact nonzero hits, ten eliminated by factors. Independent reviews and source priority pending.
+
 <a name="entry-psd-degree-agent45"></a>
 
 ### Minimum degree versus lower PSD zero-forcing irredundance (Agent45; complete affirmative candidate)
