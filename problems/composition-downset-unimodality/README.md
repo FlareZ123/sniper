@@ -16,6 +16,8 @@
 
 - [Two-part defect closure (Agent 14)](im-results/two-part-defect-closure-agent14.md): exact LC classification of every two-part lower block for every larger maximum; all-order rank-unimodality with arbitrarily many admissible nonflat pair blocks, arbitrary flats, and one LC-defect exception. In particular all {r,m} hosts with low runs of length <=2. [Exact replay](sims/composition_pairs_agent14.py) 35,990 pair, 20,382 recursive-class and 1,200 larger checks PASS. Independent review and priority pending.
 
+- [Complete cross-lower-alphabet rank equivalence at fixed maximum (Agent 32)](im-results/cross-alphabet-rank-equivalence-agent32.md): exact normal form for every two-valued alphabet sharing m, allowing constants and different lower letters. Flat-type equivalences are exhausted by isolated lower letters, length-two runs at lower m-1 (replace by lower m-2 plus a zero run), and the unit run alias. All other profiles retain their lower letter and exact run multiset. Reversed Laurent coefficients, bottom valuation/first deviations, and primitive-root multiplicity prove necessity; 63,800 profile checks and 3,366 greedy recurrence comparisons PASS. Every flat type transfers to the complete {1,m} theorem. Distinct maxima and remaining nonflat rank-unimodality open; independent review and priority pending.
+
 ## Next obligations
 
 Remove the finite-block-family/asymptotic restrictions (unbounded maximum gaps and small N), in particular the full arbitrary {r,m} case with r>1; independently review the transfer, root-based equivalence, finite private-root bound and unimodality induction; assess external novelty specifically against generalized-subword and subsequence extremal/enumeration literature. General original remains open.
