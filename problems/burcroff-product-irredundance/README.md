@@ -12,6 +12,8 @@ Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete 
 
 [Agent35 ACCEPT B and exact nonindependent optimum](im-results/punctured-support-review-agent35.md) independently reconstructs all principal proof obligations on blob f695fabed533abcd7b263775440d365a3a41dd05, with favorable scoped source screen. New companion: all-social maximum 2^d for d>=3 and all factors with >=3 parts; mixed lonely/social maximum W+2, where W is the maximum weighted complement-free downset of size 2^(d-1)-1. Both terms attained; exact dimension-two boundary and high-bias polynomial evaluation. This gives the exact maximum nonindependent irredundant size and a stronger absolute gap, pending independent review.
 
+[Closed puncture evaluation](im-results/closed-puncture-agent35.md) now solves W for **all** biases: if all b_i>a_i choose a minimum b_i/a_i coordinate and use its punctured star, otherwise H={i:b_i<=a_i}, L=H^c, V and m the sum and minimum of the heavier complementary pair weights on H, and W=V prod_L(a_i+b_i)-m prod_L b_i. The proof uses EKR layer dominance and multiaffine section bounds. Gives exact M(K_q^d)=q^(d-1)-(q-1)^(d-1)+2 for q>=3,d>=4 and exact weighted stability gaps. 640 deterministic cases PASS; independent review pending.
+
 ## Independent earlier balanced-only closure
 
 [Finite-exception manuscript](im-results/close-exceptions-agent51.md) and [exact replay](sims/close_exceptions_agent51.py) cover all 37 Alon–Defant Theorem 1.2 exceptions, 34 distinct blowup types: 32 exact searches (3,926 normalized witness types, 7,139 nodes, 14 refined subsets, zero failures) plus two six-factor stability arguments. The analytic principal proof subsumes this route; no replay or stability theorem is required for it.
