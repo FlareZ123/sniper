@@ -59,4 +59,4 @@ The [standalone checker](../sims/golden_alpha6_glued_agent4.py) constructs every
 
     PASS: 2052 vertices, alpha=6, exact clique vector [1, 2052, 1056, 6156, 3160, 2052, 1053]
 
-The companion [joint normalized clique-count lower bound](golden-alpha6-joint-bound-agent4.md) now sharpens the restricted candidate interval to 1632–2052. The preceding 2376 construction remains valid but is superseded as the best upper bound. No original-solution count increment.
+The companion [joint normalized clique-count lower bound](golden-alpha6-joint-bound-agent4.md) gave 1632–2052. The [colored-shadow refinement and partial fourth-part construction](golden-alpha6-colored-partial-agent4.md) now improve this to 1730–1863. The preceding 2376 construction remains valid but is superseded as the best upper bound. No original-solution count increment.
