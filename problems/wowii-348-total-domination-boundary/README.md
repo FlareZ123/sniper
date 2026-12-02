@@ -11,7 +11,10 @@ DeLaVina's *Written on the Wall II*, [Conjecture 348](https://www.uhd.edu/academ
 - [Agent20 original](im-results/sharp-bound-agent20.md), exact blob `414aea3aae55d8d69714e09f12096f8252de8939`.
 - [Agent27 A and all-rank sharp extension](im-results/cycle-rank-review-agent27.md), exact blob `a6c1bdc4c32c4c462c5a0592f95397890659650c`.
 - [Agent5 B, all-residue grammar and minimum order](im-results/equality-grammar-review-b-agent5.md), exact blob `948efd90aa1e651768ecbb4e9b3fa85519b3925f`.
+**All-rank minimum-order companion (review pending):** For every rank mu, let s=2m+epsilon, b=floor(2(m-1+mu)/3), eta=2(m-1+mu)-3b. The exact minimum extremal order is s+2b+M, where M=max(0,3m-2b,s-b) at eta=0; max(0,3m-2b-1,2m-b) at eta=1; max(0,3m-3-2b,2m-1+epsilon-b,[b<s]) at eta=2, with four small exceptions (2,0),(2,1),(2,2),(3,1) of orders 3,5,6,6. The constructive proof connects locally allocated colored ports by cycle-edge switches; 6,399 sharp rank witnesses and 994 connected atlas graphs PASS.
+
+- [Minimum order at every rank](im-results/minimum-rank-order-agent5.md), exact blob `2675bb13b77cd1c252d032ad4a802350e39c6af9`; [replay](sims/minimum_rank_order_agent5.py).
 - [All-residue minimum tree order and classification](im-results/minimum-tree-order-agent5.md), exact blob `b53e6e73c6a1a7f43c6392ef80f337ff380e04ab`; [diagnostic](sims/minimum_tree_order_agent5.py), 32,506 trees and 200 sharp witnesses PASS.
 - [Original replay](sims/sharp_total_domination.py); [Agent27 joint replay](../wowii-365-isolated-support-degree-two-edges/sims/extremal-classification-agent27.py), 81,135 trees, 994 atlas graphs, 899 rank constructions PASS; [Agent5 independent diagnostic](sims/boundary_templates_agent5.py), 994 atlas graphs, 5,445 trees, 239 equality certificates and 100 zero-residue constructions PASS.
 
-**Next:** independent review of the new grammar and all-residue minimum-order companion; investigate minimum orders at positive cycle rank. No additional original count for these companions.
+**Next:** independent review of the new grammar and exact all-rank minimum-order companion. The tree minimizers are fully classified; positive-rank minimizer rigidity is a further question. No additional original count for these companions.
