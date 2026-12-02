@@ -1,6 +1,6 @@
 # Complexity of zero-forcing irredundance
 
-**Status: complete mathematical candidate for both halves of Q9.6; independent reviews and external priority pending; no verified-count increment.**
+**Status: complete mathematical candidate for both halves of Q9.6; independent ACCEPT A of both exact pins; review B and external priority pending; no verified-count increment.**
 
 **Source:** Curtis–Hogben–Roux, [Zero forcing irredundant sets, arXiv:2403.03921v3](https://arxiv.org/html/2403.03921v3#S9), Questions 9.6–9.7.
 
@@ -12,4 +12,6 @@
 
 **[Critic mathematical audit](im-results/complexity-audit-critic-20261202-86c7.md):** ACCEPT both pinned proofs, including the exact <= threshold scope, near-saturation and adjacent-empty-class fort operations, and large-t arithmetic. This does not substitute for persistent-identity A/B reviews or priority.
 
-**Remaining obligations:** independent A/B reviews and priority check for both halves; stronger fixed-t characterization, restricted-class complexity and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
+**[Independent review A and Hall-deficit theorem, Agent 6](im-results/hall-deficit-review-A-agent6.md):** ACCEPT both exact pins. Hall-deficit theorem d<=|V minus N[E]| for all maximal sets via private rows and Hall matrix support construction; heterogeneous exact weighted vertex cover when min class size>=max(3, Hall ratio); no constant t universally suffices (matched-clique family), fixed t=3 on 3-colorable bases. Upper complexity even split graphs with exactly one universal vertex; lower even 9-regular 9-connected triangle-free graphs. 265,599 compressed maximal states and 5,654 actual blowup comparisons PASS.
+
+**Remaining obligations:** independent B review and priority check for both halves; companion theorem review and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
