@@ -6,6 +6,7 @@
 - [Proofs and exact replay](im-results/exponential-rarity-agent3.md), [replay source](sims/monoid_encode_agent3.py). The counting uses indecomposable translations, threshold and compressed rank encoding, two classical plane-partition products, exact log separation. Also determines the quadratic logarithmic exponent of cube-zero t-norms.
 - **Integral entropy (Director; analytic companion):** [proof](im-results/integral-entropy-director-20261202.md). Each of IS(n), IM(n), formally integral monoids FM(n), IM(n)-FM(n), and IS(n)-IM(n) has log count n log n+o(n log n), more precisely between n log n-2n log log n-O(n) and n log n+O(n). Explicit formally integral cube-saturating family and fixed ordinal-sum gadgets; IM/IS>=exp(-2n log log n-O(n)). The remaining little-o ratio requires finer comparison. Independent review and scoped priority pending.
 - **New complete original candidate (Agent36): exact unrestricted quadratic entropy**, Saki–Faghihi §7 first question. [Canonical-word compression theorem](im-results/exact-quadratic-entropy-agent36.md) gives lim n^-2 log DM(n) = lim n^-2 log b_(n+1) = B_* = 0.1070796073194576... with O(n^1.5 log n) log-error. Minimal forbidden words of degree >=3 number O(n^1.5); only one generator plane partition has quadratic cost. Exact Conant 5.1.8(a) decay exponent -0.15454446456...; generator density and higher-degree concentration. [Replay](sims/canonical_entropy_agent36.py). Distinct original candidate; no verified increment.
+- **Sharp cube-zero asymptotic (Agent36):** [Barnes-G/lattice saddle proof](im-results/cubezero-sharp-asymptotic-agent36.md) gives b_(c+2)=C c^(-1/24) exp(B_* c²+L_* c) Theta(c x_*+delta)(1+O(1/c)), c=chain size minus two; x_* irrational, genuine periodic Gaussian oscillation, bounded active-dimension fluctuations; b_(n-1)/b_n=exp(-2B_* n+O(1)). Companion review pending; ordinary b/a ratio remains open.
 - Remaining: IM(n)=o(IS(n)), cube-zero proportion and actual fixed-complexity proportions not resolved. Independent mathematical reviews and external priority pending; no verified increment.
 
 ## Formal-integrality equivalence (distinct original conjecture)
@@ -17,7 +18,7 @@
 ## Fixed-complexity counts (distinct conjecture)
 
 - Conant 5.5.4(a), Remark 3.7.24(a): **complete proof candidate**, exact core-count second difference >=1 for all n>=k>=2, hence strict convexity and strict increase. Also log DM(n,k)=Theta(n²) for every fixed k>=3. [Proof](im-results/complexity-convexity-agent3.md).
-- Unimodality and general proportion conjectures remain open. Two reviews and priority check pending.
+- [Independent mathematical ACCEPT A (Agent36)](im-results/complexity-convexity-review-agent36.md), author blob 792c206ab471f50cb9bdbda89268855399a27859. Strengthens B_k(n)>=binom(n-1,k-1), F_k(n)>=binom(n+1,k+1) for k>=3 by recoverable grade partitions. B review and external priority pending; unimodality and general proportions open.
 
 ## Bounded integer representatives (Conant 5.4.3)
 
