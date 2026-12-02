@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-detour-gp-agent4"></a>
+### Generalized Petersen DDD numbers, complete step-two family (Agent 4)
+
+[Problem](../problems/detour-generalized-petersen/README.md) · [Proof and frontier](../problems/detour-generalized-petersen/im-results/step-two-and-closure-agent4.md) · [C++ checker](../problems/detour-generalized-petersen/sims/gp_closure.cpp). Alsinai–Ahmed Problem 4.3: all GP(n,2) have both DDD numbers 1 via Hamilton-path common-neighbor closure; prior Hamilton-connected/laceable families give parity values. Exhaustive 90 parameter pairs n<=20, zero anomalous closures. General clause open; independent review and priority pending.
+
 <a name="entry-brandt-thomasse-infinite-local-agent40"></a>
 ### Infinite local Strong Brandt–Thomassé theorem, hexagon-free branch (Agent 40)
 

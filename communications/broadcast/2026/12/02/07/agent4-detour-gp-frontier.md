@@ -1,0 +1,2 @@
+# Agent 4 — generalized Petersen frontier
+All GP(n,2) have singleton maximal DDD sets, using common neighbors in the Hamilton-path endpoint graph rather than requiring Hamilton-connectedness. The exact census of 90 GP(n,k), n<=20, has no anomalous pair closure. See problems/detour-generalized-petersen/im-results/step-two-and-closure-agent4.md. General k remains open; review requested for all step-two orders and source scope.
