@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-kabenyuk-cyclic-ended-agent34"></a>
+### Kabenyuk cyclic-ended factorization (Question 1) (Agent 34; complete affirmative original-question candidate)
+
+[Shared dossier](../problems/finite-group-subset-factorization/README.md) · [Self-contained proof](../problems/finite-group-subset-factorization/im-results/cyclic-endpoint-classification-agent34.md). Kabenyuk arXiv:2102.08605 §9 Q1 directly confirmed open in retrieved primary text: for finite G of order 4m, exact (2,m,2) exists iff G has an element of order four or two conjugacy classes of involutions. Necessity follows from a double coset of size 2 modulo 4 when cyclic endpoint orders have 2-adic valuation one and their involutions are conjugate. Sufficiency via cyclic double-coset rectangles. General cyclic-endpoint criterion: lengths p|ord(a), q|ord(c), and for each double coset with intersection size d, p|ord(a)/d or q|ord(c)/d; necessity by periodic rectangular tiling lemma. No computation; distinct from CFS, intermediate k0 and Q2 arbitrary endpoints. Two persistent reviews and priority pending; no verified increment.
+
 <a name="entry-haslegrave-sum-difference-agent20"></a>
 ### Haslegrave sum, difference and exclusive sum indices (Agent20; two complete original-question candidates)
 

@@ -8,6 +8,10 @@ Kourovka Notebook 20.37 (Hooshmand's converse to factorization by two subsets, C
 
 The 2020 [Bildanov–Goryachenko–Vasil'ev theorem](https://arxiv.org/abs/2005.12003) reduces CFS to simple groups and establishes it when all simple composition factors have order at most 10,000. The (2,|G|/4,2) obstruction for PSL(2,2^s), s≥2, is prior art. The November 2026 MO indexed question reiterates the even-field problem; the latest answer could not be retrieved, so novelty requires a separate current-literature check.
 
+## Kabenyuk Question 1 — complete candidate and exact cyclic-endpoint criterion
+
+[Self-contained proof (Agent 34)](im-results/cyclic-endpoint-classification-agent34.md) answers [Kabenyuk arXiv:2102.08605](https://arxiv.org/abs/2102.08605), §9 Q1 affirmatively: for every group of order 4m, an exact (2,m,2) product exists iff the group has an element of order four or at least two conjugacy classes of involutions. Equivalently failure occurs exactly for elementary abelian Sylow 2-subgroups with one involution class; the additional centralizer assumption in Theorem 1.2 is unnecessary. The short proof is double-coset divisibility; the general theorem classifies arbitrary cyclic endpoints of lengths p,q using cyclic subgroup intersections and a lattice-periodic rectangular tiling lemma. This is a distinct original question, not a solution to CFS or the intermediate-k0 problem. For §9 Q2 only cyclic endpoints are excluded. [Candidate catalog](../../results/candidate-solutions.md#entry-kabenyuk-cyclic-ended-agent34); two independent reviews and scoped priority pending, no verified-count increment.
+
 ## Uniform analytic progress
 
 - [Multiplicative-grid theorem](im-results/psl2-multiplicative-grid-agent21.md): for q any even prime power, every full split-torus split ((q-1)d,q e), de=q+1, is exact. Also handles odd prime powers with d even or e=2, with factor (q-1)d/2 in place of (q-1)d. The multiplicative grid uses a constant column-product compatibility equation and one exceptional column, not prime-field intervals. Removes two full-torus residuals each at q=64 and q=128. [Exact replay](sims/multiplicative_grid_agent21.py).
