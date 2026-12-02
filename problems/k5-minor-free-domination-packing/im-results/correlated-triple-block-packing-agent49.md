@@ -46,5 +46,45 @@ Both yield (2\rho_X>m\ge\gamma_X); integrality gives the desired additive inequa
 ## Degree-sensitive extensions and remaining gap
 Formula (1) gives a verifiable sufficient condition without any rank bound: ((b-h)/3+\sum z_rf(r)<m/2). For any (g\ge7) and rank cap (R\ge2), put (a=\max_{2\le r\le R} f(r)/((g-2)r-g)). Wherever (2) is applicable, the sufficient condition is ((b-h)/3+a((g+4)m-2g-(g-2)b)<m/2). Using the actual matching number (h) gives stronger cases beyond the uniform caps. E.g. if all boundary cycles are even, (h\ge b/2), so use (b/6) in place of (2b/9). The coefficients are exact, and high-rank centers need not be excluded if sufficiently sparse. For unbounded ranks the ratio tends to (1/(3(g-2))), and the elementary Euler/expectation argument alone does not prove factor two. Also, arbitrary marked components need not be partitionable into consecutive triples. Neither restriction is hereditary under removal of arbitrary marks, so the unrestricted K5-minor-free/planar equivalence of [marked-port absorption](marked-port-absorption-agent49.md) cannot be invoked to transfer this particular restricted theorem to all K5-minor-free graphs.
 
+## Unbounded external ranks in the minimum-degree-three residual
+
+Let $E=\sum_{r\ge2}r z_r$ be the number of incidences from marks to surviving unmarked vertices, and let $\delta=5m-2b-E$. Equivalently $\delta=\sum_{v\in X}(3-d_{\rm red}(v))$, the signed deficiency of the marked degrees in the reduced graph (after discarding unmarked–unmarked edges and unmarked vertices of marked rank at most one). In particular $\delta\le0$ whenever every target has reduced degree at least three, as is necessarily the case in a minimum counterexample to the **unrestricted** arbitrary-target additive inequality.
+
+**Unbounded-rank theorem, girth eight.** Under the same path/cycle triple-partition hypothesis, for planar girth at least eight and $m\ge2$,
+$
+\rho_X\ge\frac{7m}{12}+\frac{10}{9}+\frac b{36}-\frac{\delta}{12}.
+\tag{3}
+$
+In particular $\gamma_X\le2\rho_X-1$ if $\delta<m+40/3+b/3$, and hence whenever $\delta\le0$. Thus the arbitrary-target minimum-counterexample problem at girth eight has no counterexample whose marked graph has the triple-partition structure, **even with unbounded marked and unmarked degrees in the host**.
+
+Proof: for every integer $r\ge2$ (without upper bound),
+$
+f(r)\le r/3-5/9=\frac5{36}(3r-4)-\frac r{12},
+$
+using $(2/3)^r\le4/9$. Substitute this majorant and $h\ge b/3$ into (1), and use the girth-eight normalization of (2). The expected deletion cost is at most
+$
+\frac{2b}{9}+\frac5{36}(6m-8-3b)-\frac E{12}
+=\frac{5m}{12}-\frac{10}{9}-\frac b{36}+\frac{\delta}{12}.
+$
+Subtract from $m$ to obtain (3). The cases $m=1$ are trivial for the additive inequality.
+
+**Unbounded-rank theorem, girth seven with long marked components.** Let $b_9$ be the number of triple-boundaries in marked components that are 9-cycles (three per such component). For planar girth at least seven and $m\ge2$,
+$
+\rho_X\ge\frac{4m}{9}+\frac{10}{9}+\frac{22b}{315}+\frac{b_9}{5}-\frac{4\delta}{63}.
+\tag{4}
+$
+In particular when $\delta\le0$ and $b\ge4m/5$, the additive inequality holds (the coefficient $4/9+(22/315)(4/5)=1/2+1/3150$). This covers every union of marked cycles of orders divisible by three, and every union of such cycles and paths each having at least fifteen marks and order divisible by three. More generally (4) gives an explicit sufficient condition even with signed positive deficiency.
+
+Proof: replace the sampling law on each marked 9-cycle by one unit of three triples, all choosing the same index. Their marked-only conflicts disappear, including the wrap-around boundary. An unmarked center cannot touch two vertices on this cycle, since their shorter marked arc has length at most four, giving a cycle of length at most six. For all other components retain the boundary-matching law. All remaining boundary cycles have length at least four, and the ratio of matching number to edge count for a path or a cycle of length at least four is at least $2/5$. Hence unmatched boundaries contribute expected deletions at most $(b-b_9)/5$. Unmarked-center costs still satisfy the same bound $f(r)$, since the special units each contribute at most one selected neighbor of probability $1/3$. For all $r\ge2$,
+$
+f(r)\le r/3-5/9=\frac5{63}(5r-7)-\frac{4r}{63}.
+$
+Thus the deletion cost is at most
+$
+\frac{b-b_9}{5}+\frac5{63}(11m-14-5b)-\frac{4E}{63}
+=\frac{5m}{9}-\frac{10}{9}-\frac{22b}{315}-\frac{b_9}{5}+\frac{4\delta}{63}.
+$
+This proves (4). Both unbounded-rank theorems are direct consequences of the affine bound and do not rely on bounded-rank diagnostics. The path/cycle partition restriction remains; a nonhereditary restriction cannot justify selecting a smaller counterexample within that restriction and assuming its marked degrees are at least three. Here the degree assumption is explicit, or obtained from minimality of the **unrestricted** problem.
+
 ## Exact diagnostics
 [Replay](../sims/correlated_triple_block_agent49.py) (Python 3 + NetworkX): exact rational coefficient tests, 241 seeded planar girth-seven/eight models, all 8,937 representative assignments, 36 double-neighbor matched-unit incidences including the explicit seven-cycle. Conflicting boundaries, center expected costs, feasibility of repaired packing, and strict integer target bound all PASS. The proof above is analytic and does not rely on the samples.
