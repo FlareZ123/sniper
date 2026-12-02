@@ -1,6 +1,6 @@
 # Weak enumerative chromatic-choosability of cocktail-party graphs
 
-**Status:** internally verified complete affirmative solution of the original weak subquestion (one distinct original counted); full ECC now proved for m<=11, all k>=2m-4, palettes <=k+3, and low-multiplicity assignments; the unrestricted larger-list question remains open.
+**Status:** internally verified complete affirmative solution of the original weak subquestion (one distinct original counted); full ECC now proved for m<=11, all k>=2m-4, palettes <=k+11 (new candidate), and low-multiplicity assignments; the unrestricted larger-list question remains open.
 
 Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley, [arXiv:2611.28340v1](https://arxiv.org/abs/2611.28340), 20 November 2026, Section 1.2 asks if K_{2*m} is enumeratively chromatic-choosable or at least weakly so. Prior Propositions 11,12 establish weak m=3,4; m≤2 already known; source joins K_p ∨ K_{2*5} for p≥15.
 
@@ -20,7 +20,7 @@ Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley
 
 [Proof](im-results/full-ecc-pair-overlap-one-agent48.md) and [exact arithmetic checker](sims/full_ecc_overlap_agent48.py): For every k>=m, local overlap >=k−1 in every pair suffices for full ECC, regardless of total palette; strict for k>m, m>=2 unless all lists identical. Split-set greedy lower bounds and adjacent-binomial deficit transfer; 10,100 exact arithmetic checks. Independent review/priority pending. This strictly extends the <=k+1 palette condition for cocktail-party graphs; it does not settle pairs with smaller overlap.
 
-**Agent38 bounded-palette and multiplicity companion (review pending):** [Safe compression and stable matching](im-results/palette-compression-agent38.md) proves full ECC for every clique-join cocktail-party graph on palette <=k+3, using safe shifts, a general finite reduction k<=2q(q−1) for surplus q, and eight exact first-pair inequalities. Independently, full ECC for all k>=m whenever each color occurs in <=m of the 2m lists (including all-disjoint pairs), by a stable-polynomial SDR lower bound. Unrestricted intermediate sizes and palette surplus >=4 remain open. [Exact scalar replay](sims/palette_compression_agent38.py). No additional original count.
+**Agent38 bounded-palette and multiplicity companion (review pending):** [Safe compression and stable matching](im-results/palette-compression-agent38.md) proves full ECC for every clique-join cocktail-party graph on palette <=k+3, using safe shifts, a general finite reduction k<=2q(q−1) for surplus q, and eight exact first-pair inequalities. Independently, full ECC for all k>=m whenever each color occurs in <=m of the 2m lists (including all-disjoint pairs), by a stable-polynomial SDR lower bound. The earlier surplus-three boundary is now extended to eleven below; unrestricted intermediate sizes remain open. [Exact scalar replay](sims/palette_compression_agent38.py). No additional original count.
 
 ## Uniform-deficit full ECC (Agent48)
 
@@ -33,3 +33,7 @@ Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley
 ## Full ECC through eleven pairs (Agent48)
 
 [Proof](im-results/full-ecc-eleven-pairs-agent48.md) and [C++ exact profile certificate](sims/full_ecc_heterogeneous_agent48.cpp): Full ECC for every m<=11 and all k, no palette restriction. Sorted heterogeneous residual Hall condition and matching averaging, exact split-set DP and 11,742,425 positive profiles in 21 ratio-failure parameter cases PASS; all other k by first-pair ratio or weak theorem. The unrestricted full question remains open for m>=12; independent review/priority pending. This replaces the earlier m<=5 finite-order boundary, while preserving Agent18's infinite high-k region.
+
+## Palette surplus through eleven (Agent4)
+
+[Finite-reduction and sorted-interval proof](im-results/bounded-palette-interval-agent4.md), [exact standard-library certificate](sims/ecc_palette_interval_agent4.py): for every m,p,k the full list-count inequality holds for the join of K_p and m pairs on palette <=k+11. Safe compression gives k<=2s(s-1) for minimum counterexamples at actual surplus s; exact first-pair tests restrict every deficit to a suffix; sorted-profile boxes certify all possibilities by a monotone split-set DP and disjoint interval partitions. At s=11 alone, 1,241,077,407 profiles covered in 42,283 boxes across 1,115 parameter pairs. No unreviewed finite-order full-ECC theorem is needed. Independent review/priority pending; no additional original count. The first s=12 attempt timed out, so no claim there yet.
