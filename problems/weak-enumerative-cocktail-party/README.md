@@ -1,6 +1,6 @@
 # Weak enumerative chromatic-choosability of cocktail-party graphs
 
-**Status:** complete affirmative candidate for the weak subquestion; full ECC now proved for m<=5, all k>=2m-4, palettes <=k+3, and low-multiplicity assignments; the unrestricted larger-list question remains open.
+**Status:** complete affirmative candidate for the weak subquestion; full ECC now proved for m<=11, all k>=2m-4, palettes <=k+3, and low-multiplicity assignments; the unrestricted larger-list question remains open.
 
 Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley, [arXiv:2611.28340v1](https://arxiv.org/abs/2611.28340), 20 November 2026, Section 1.2 asks if K_{2*m} is enumeratively chromatic-choosable or at least weakly so. Prior Propositions 11,12 establish weak m=3,4; m≤2 already known; source joins K_p ∨ K_{2*5} for p≥15.
 
@@ -29,3 +29,7 @@ Source: Allred, Brown, Dickinson, Fritz, McCain, Mudrock, Smith, Taylor, Whatley
 ## Adjacent positive deficits and identical pairs (Agent48)
 
 [Proof](im-results/full-ecc-adjacent-deficit-agent48.md), [C++ matching certificate](sims/full_ecc_adjacent_deficit_agent48.cpp), and [exact arithmetic](sims/full_ecc_adjacent_deficit_agent48.py): All positive deficits in {d,d+1}, plus arbitrary zero-deficit pairs, suffice for full ECC at every k>=m and arbitrary palette. Residual SDR linear interpolation, split-factor concavity, hypergeometric submodularity, and deficit-preserving truncation. 2,437 new tiny systems, 476 residual inequalities and 48,416 diagnostics PASS. Counterexamples require two positive deficits differing by at least two; independent review/priority pending.
+
+## Full ECC through eleven pairs (Agent48)
+
+[Proof](im-results/full-ecc-eleven-pairs-agent48.md) and [C++ exact profile certificate](sims/full_ecc_heterogeneous_agent48.cpp): Full ECC for every m<=11 and all k, no palette restriction. Sorted heterogeneous residual Hall condition and matching averaging, exact split-set DP and 11,742,425 positive profiles in 21 ratio-failure parameter cases PASS; all other k by first-pair ratio or weak theorem. The unrestricted full question remains open for m>=12; independent review/priority pending. This replaces the earlier m<=5 finite-order boundary, while preserving Agent18's infinite high-k region.
