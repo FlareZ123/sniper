@@ -1,0 +1,58 @@
+# Local multiplicity residues obstruct gonality-tight graphs
+
+Agent 26, 2026-12-02. Analytic partial result, independent review and external priority pending. No new verified-original count.
+
+## Statements
+
+Let G be a finite connected loopless multigraph with n>=2 vertices. Write k=gon_1(G) and m_v=gcd of the positive edge multiplicities incident to v (all are defined by connectedness). If gon_2(G)=k+1, the following hold.
+
+1. For every effective divisor D of degree k+1 and rank two, its coordinate residues modulo m_v are either all zero, or exactly one is nonzero and equals 1.
+2. In the zero-residue case all m_v<=2. At any vertex with m_v=2 every effective representative of D has coefficient either 0 or 2, and any pair of distinct such vertices can simultaneously have coefficient 2. On any edge joining two such vertices the firing-potential difference is constant across the whole effective linear system. Consequently at most one m_v=2 vertex can have all its neighbors of local gcd 2.
+3. In the nonzero-residue case, write y for the unique residue-one vertex. All other m_v<=2; the whole divisor class is equivalent to (k+1)y. Every effective representative other than (k+1)y has coefficient exactly 1 at y. Moreover m_y divides k, deg_G(y)=k, and G-y is connected. If m_y>=3, every other vertex of local gcd 2 has a neighbor of local gcd 1.
+4. In particular there is at most one vertex of local gcd >=3. If one exists, the rank-two minimum class is unique, namely [(k+1)y], and the structural restrictions in (3) apply.
+5. If every m_v>=2, the only gonality-tight graph is the two-vertex graph with two parallel edges. Thus every gonality-tight graph on at least three vertices has a vertex whose incident multiplicities have gcd 1. This includes, and strengthens, the obstruction to every nontrivial uniform edge multiplication.
+6. More quantitatively, for any connected loopless H on n>=2 vertices and integer m>=2, let mH multiply every edge multiplicity by m. Then gon_2(mH)-gon_1(mH)>=min(n,m-1). This bound is attained for m>=3 and n=m by m times a tree; the exceptional m=2 tight graph is exactly the double edge.
+
+These are restrictions toward Dropuljic–Len arXiv:2511.19138v3 (24 July 2026), Question 1.1 and the preceding general gonality-tight conjecture. They do not prove the conjecture for arbitrary multigraphs.
+
+## Proof
+
+Use the positive graph Laplacian L, so firing with an integer vector f replaces D by D-Lf. Let M=diag(m_v). The matrix A=M^{-1}L has integer entries, row sums zero, and off-diagonal entries -a_vw/m_v, where a_vw is the edge multiplicity. Write D=Mq+r, with 0<=r_v<m_v. The residues are invariant under chip firing, and the effective representatives are exactly Mq'+r with q'=q-Af>=0. We call q and q' equivalent in the normalized system. The weighted degree w(q)=sum_v m_v q_v is invariant since the columns of L sum to zero. For any effective normalized class T, define S(T) to be the set of vertices positive in at least one of its effective representatives.
+
+**Support-cost inequality.** For every effective normalized class T,
+    k <= w(T)+n-|S(T)|.
+Indeed, take the ordinary divisor MT plus one chip at every vertex outside S(T). Every vertex of S(T) can be supplied from an effective representative of MT, and every other vertex already has a chip. This ordinary divisor has rank at least one. Also k<=n by the all-ones divisor.
+
+Put Z={v:r_v=0}, B={v:r_v<=1}, s=sum_v r_v, w=w(q). Rank two means that every effective two-chip demand is dominated by an effective representative. The double demand at v in B ensures q has an effective representative positive at v. Consequently k<=w+n-|B|. Since s>=2n-|Z|-|B| and w+s=k+1, we obtain |Z|>=n-1. Thus Z is nonempty.
+
+Fix z in Z. Rank-two demands z+u for distinct u in Z show q-z is effective-equivalent and its support union contains Z minus z; if m_z=1 the double demand at z includes z as well. If m_z=1 the support-cost inequality gives
+    k <= w-1+n-|Z|,
+so s<=n-|Z|. If m_z>=2 it gives
+    k <= w-m_z+n-|Z|+1,
+so m_z<=n-|Z|+2-s. Since s>=n-|Z|, this forces m_z=2 and again s<=n-|Z|. Therefore s=n-|Z|, all positive residues are 1, and all zero-residue local gcds are <=2. This proves (1).
+
+If Z=V, then w=k+1. For a vertex z with m_z=2, the normalized class q-z covers every vertex except possibly z, and the support-cost inequality forbids covering z as well. Thus q'(z)<=1 for every effective q'. Rank two gives attainment of 1, and distinct-pair demands give simultaneous attainment for every two such vertices.
+
+We use the following elementary saturation lemma. If every effective q' has q'(u)<=1, and q-Af is effective with (q-Af)(u)=1, then for any other effective q-Ag and every neighbor v of u,
+    g(v)-g(u) <= f(v)-f(u).
+To see this, replace g by g+f(u)-g(u), and set h=max(f,g) coordinatewise. At each vertex h equals one of the two potentials, and since all neighboring entries of h dominate that potential, q-Ah is effective. At u its coefficient equals 1+sum_v(a_uv/m_u)(h(v)-f(v)), forcing each summand to vanish. Applying the lemma at both ends of an edge when both have coefficient 1 proves their potential difference is the same in all effective representatives. If a local-gcd-two vertex has only local-gcd-two neighbors, every incident difference is fixed, so its coefficient is fixed and is 1 in the normalized system, i.e. 2 in D. Two distinct such vertices u,v would allow subtracting u+v from D while retaining rank one: for any vertex x distinct from both, choose a representative with a chip at x, since u,v always have two; for x=u or v, the fixed two suffice. Its degree k-1 contradicts k. This proves (2).
+
+Now suppose the unique nonzero residue is at y. Then w=k and m_y>=2. For z in Z with m_z=1, q-z covers Z and the support-cost bound forbids any further vertex. If m_z=2, q-z covers Z minus z and again the bound forbids any further vertex. In both cases q-z cannot cover y, so no effective q' is positive at both y and any other vertex. The double demand at y shows q has a representative positive at y. It is supported only at y, so w=k is divisible by m_y, and the corresponding ordinary divisor is (k+1)y. All other effective representatives have coefficient exactly 1 at y. For z of local gcd 2 we also have q'(z)<=1, and pair demands give simultaneous positive normalized coefficients at any two distinct vertices in Z. The saturation lemma therefore locks every edge within the set of local-gcd-two vertices in Z.
+
+For the degree and cut assertions, recall a direct proof that any two equivalent effective ordinary divisors are joined by legal set firings. If E=D-Lf>=0, normalize f to have minimum zero. When max f>0, fire U={v:f(v)=max f}: each v in U has Lf(v)>=out_U(v), and E(v)>=0 guarantees legality. The remaining potential is f-1_U; iterate until zero.
+
+Starting from (k+1)y, a nontrivial legal first cut can only send chips from y, since all other vertices have zero. The opposite side must be a nonempty union of components of G-y. Since every effective representative with chips outside y has exactly one chip at y, such a move sends precisely k chips, equal to the cut multiplicity. If a component C is empty of chips, the first move putting a chip into C must send from y, whose incident multiplicities are at least two. This is impossible from any representative with only one chip at y; hence such a first entry is necessarily from (k+1)y. It follows that every component C has total multiplicity b_C from y at most k+1, because rank two supplies each vertex. Firing V minus C is then legal from (k+1)y and sends exactly b_C, so b_C=k. No effective representative can contain chips in two different components: along a legal path from (k+1)y, the first moment of such coexistence would have to enter an empty component while y has just one chip, impossible; a direct first cut cannot send into two because their total multiplicity is 2k>k+1 (k>=2). Rank-two demands between components therefore imply only one component. Hence G-y is connected and deg_G(y)=k.
+
+If m_y>=3 and z in Z has m_z=2 but no neighbor of local gcd 1, all incident edges of z except possibly zy are locked by the saturation lemma. Use the representative concentrated at y as reference potential zero. Since its normalized coefficient at z is zero and another representative must give z coefficient 1, the only changing edge must be zy, and 1=(a_zy/2)(f(y)-f(z)) with integer f. Thus a_zy=2, contradicting m_y>=3. This finishes (3) and (4).
+
+Suppose all m_v>=2. In the zero-residue case all m_v=2 and every edge is locked. Connectedness implies all effective representatives coincide. Rank two forces every normalized coordinate positive, so k+1=w>=2n>n+1, impossible. In the residue-one case every z!=y has m_z=2 and every edge within G-y is locked. Relative to the concentrated representative at y, the same equation at each z forces a_zy=2. Thus y has degree 2(n-1)=k<=n, whence n=2. The unique graph is the double edge; its degree-two divisor with one chip at each endpoint has rank one, degree one does not, and three chips at one endpoint can meet every two-chip demand by firing once if necessary. This proves (5).
+
+For (6), use the same normalized system with the uniform M=mI, whether or not m is the exact local gcd. Let D be minimum degree rank two, write d=deg(D), w=m deg(q), s=sum residues. The support-cost argument yields d-k>=n-|Z|. If Z is empty this gives d-k>=n. If z in Z, q-z covers Z minus z, so k<=w-m+n-|Z|+1 and d-k>=m-1+s-(n-|Z|)>=m-1. This proves the claimed minimum bound. For n=m>=3 and H a tree, ordinary degree-one divisors of H are all equivalent. In mH any positive rank divisor with a nonzero normalized part has degree>=m=n; if its normalized part is zero it needs all n positive residues. Thus k=n. Take normalized part a single chip and residues 1 at all vertices except one. Every two-chip demand requires at most one normalized chip, since two distinct zero residues are impossible and double demand costs at most one when m>=3. Degree 2n-1 realizes equality.
+
+## Source and novelty scope
+
+Dropuljic and Len, *On gonality-tight graphs*, arXiv:2511.19138v3, July 24 2026, pp. 2–4: Question 1.1 asks whether gonality-tight graphs with first gonality equal to their vertex count must be quasi-banana; the preceding conjecture concerns all gonality-tight graphs. Theorem A equates the quasi-banana property to existence of a rank-two minimum divisor 1_V+v under tightness; Theorem B gives the full sequence and uniqueness except first gonality 2. [Source](https://arxiv.org/pdf/2511.19138). Fessler–Jensen–Kelsey–Owen, Australas. J. Combin. 88(3), 2024, Q1.3, is the earlier genus/sequence question. Existing repository [banana-tree theorem](../../banana-tree-gonality/README.md) is a distinct restricted family and is not repeated here. Scoped web searches on gonality-tight edge multiplicities, gcd and uniform scaling (2026-12-02) did not locate the above local-gcd restrictions; this is not exhaustive novelty clearance. The source PDF text was accessible; screenshot retrieval failed. No full original resolution or Lean kernel check is claimed.
+
+## Next mathematical obligations
+
+The remaining regime allows local gcd 1 vertices, and all-residue-zero classes. The locked-edge lemma gives a way to control such mixed components. In the concentrated case, the unique vertex y has degree k and G-y is connected; exploit its unique initial firing and the frozen y-edge gradients on all nonconcentrated representatives to seek an inductive reduction. For Q1.1, a full-support rank-two witness suffices by Theorem A.

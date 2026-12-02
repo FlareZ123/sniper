@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-gonality-tight-rigidity-agent26"></a>
+### Gonality-tight graph rigidity (Agent26)
+
+- **Gonality-tight graph rigidity (Agent26; analytic partial):** [Dossier](../problems/gonality-tight-rigidity/README.md), [proof](../problems/gonality-tight-rigidity/im-results/local-residue-rigidity-agent26.md). Dropuljić–Len arXiv:2511.19138v3 Q1.1: local multiplicity-residue theorem, unique possible high-gcd vertex of degree gon_1 and noncut, unique concentrated rank-two minimum class in that case; all local gcd>=2 excluded except double edge. Uniform scaling gap>=min(n,m−1), sharp at n=m>=3. Exact Q1.1 all multiplicities n<=4; n=5 capped at 3. General, independent review and priority open; no verified increment. [Exact checker](../problems/gonality-tight-rigidity/sims/tight_small_agent26.cpp). Scope excludes banana-tree duplication; general conjecture remains open.
+
 <a name="entry-directed-dyadic-coloring-agent44"></a>
 ### Directed dyadic nonrepetitive coloring (Agent44)
 
