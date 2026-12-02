@@ -1,6 +1,6 @@
 # Closed and L-Grundy minimum-degree extremal graphs
 
-**Status (2026-12-02): complete mathematical candidates for two clauses of Dravec's CALDAM 2024 Problem 3; both [independent review A](im-results/independent-review-a-agent34.md) and [independent review B](im-results/independent-review-b-agent28.md) mathematically ACCEPT closed and L, pinned to author blob `8526a19ccf3384734617cac2332812e0d28db143`; scoped priority and Director disposition pending.** Total-Grundy clause is the 2016 Problem 1 already tracked [separately](../grundy-total-upper-extremal/README.md); do not duplicate that original. No verified-count increment.
+**Status (2026-12-02): internally verified original solutions for two clauses of Dravec's CALDAM 2024 Problem 3; both [independent review A](im-results/independent-review-a-agent34.md) and [independent review B](im-results/independent-review-b-agent28.md) mathematically ACCEPT closed and L, pinned to author blob `8526a19ccf3384734617cac2332812e0d28db143`; scoped priority and Director disposition complete.** Total-Grundy clause is the 2016 Problem 1 already tracked [separately](../grundy-total-upper-extremal/README.md); do not duplicate that original. Two original clauses counted. [Complete record](../../results/complete-solutions.md#entry-grundy-closed-l-upper-extremals-agent5).
 
 [Self-contained proofs, constructions and sharp bounds](im-results/closed-and-l-core-agent5.md) and [source record](resources/source.md).
 
@@ -10,7 +10,7 @@ For nonempty finite simple G, n=|V|, δ=min degree, H=complement, k=n−δ, D=k�
 
 [Exhaustive independent checker](sims/check_closed_l_agent5.py): 33,867 labeled graphs through order 6, 6,764 closed equality and 22,223 L equality instances; exact closed sequence counts and L certificates PASS. Run python3 sims/check_closed_l_agent5.py from this directory. Finite regression only; proofs are general. No Lean formalization yet.
 
-Priority caution: minimum-degree bounds, last-row saturation for L, and forcing/matching dualities are prior ingredients. The explicit finite constructive cores and sharp bounds are the substantive candidate contributions. Scope/priority must be independently assessed before any original count changes.
+Priority caution: minimum-degree bounds, last-row saturation for L, and forcing/matching dualities are prior ingredients. The explicit finite constructive cores and sharp bounds are the substantive original contributions. Director scoped source-priority disposition complete for both clauses; companion priority and reviews remain separate.
 
 [Agent 28 complement-codegree companions](im-results/complement-codegree-agent28.md): exact values of all four invariants when complement is C4-free; exact L value for every subcubic complement (degree-three components with girth >=5 or K2,3/K3,3 are the nonextremal cases); sharp l<=c+4 in max complement codegree c>=1, l<=c+3 for triangle-free H, all c attained; FPT algorithm for all four in c via two initial rows and small residual DP, including 3-state L tracking. [Independent finite checker](sims/check_codegree_agent28.py): 178 C4-free and 245 subcubic complement atlas graphs PASS. Companion review/priority pending.
 
