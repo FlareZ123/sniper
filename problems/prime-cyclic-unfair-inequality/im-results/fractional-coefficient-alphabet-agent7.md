@@ -48,7 +48,7 @@ For every no-collision pattern, multiplication by either shared endpoint value a
     a*v = 1-L_2
     a*w = 1-L_3.
 
-Each L_j is one of finitely many sums of labeled fractions, and all matrix entries lie in (1/2)Z. Thus the coefficient vector is an eigenvector of an explicitly enumerable rational 6x6 matrix, with eigenvalue a. This supplies a new finite algebraic search route; the final two (2,5) masks are not resolved by the lemma alone.
+Each L_j is one of finitely many sums of labeled fractions, and all matrix entries lie in (1/2)Z. Thus the coefficient vector is an eigenvector of an explicitly enumerable rational 6x6 matrix, with eigenvalue a. This supplies the finite algebraic search route used in the [completed (2,5) classification](seven-fraction-two-five-agent7.md); the lemma alone does not exclude either mask.
 
 ## 3. Uniform explicit conjugate bound (all collision patterns)
 
@@ -79,6 +79,6 @@ Together with the degree bound, this also gives an explicit finite coefficient a
 
 ## 4. Relation to the research frontier
 
-These theorems are independent of degree-bounded enumeration and stronger in scope than the fixed one-fraction Galois support bound, although the latter has better numerical degree estimates in its special case. They are compatible with the [fractional-count frontier](seven-fraction-frontier-agent7.md): all potential seven-fraction counterexamples remain in the finite coefficient alphabet. The main open obligation is to combine the alphabet or multiplication matrices with exact support-realizability exclusions.
+These theorems are independent of degree-bounded enumeration and stronger in scope than the fixed one-fraction Galois support bound, although the latter has better numerical degree estimates in its special case. They are compatible with the [fractional-count frontier](seven-fraction-frontier-agent7.md): all potential seven-fraction counterexamples remain in the finite coefficient alphabet. The (2,5) pattern is now completely excluded by the [exact classification](seven-fraction-two-five-agent7.md); only (3,4) remains at total seven.
 
 Scoped literature check, 2 December 2026: the original MathOverflow question 339137 / Green problem 28, Hare (Experimental Mathematics 2025, DOI 10.1080/10586458.2025.2527786), Hasanbegovic (arXiv:2611.14596, abstract), and Baravelli et al. (Hexagon 2611.00674v1, trinomial-factor theorem) address the conjecture and related finite pattern/recurrence/structural restrictions. The material accessible in this check did not establish the fixed-fraction-count finite alphabet, ring-span lemma or general degree/house bounds above. The full Hasanbegovic text was not rechecked, so this is not a comprehensive novelty determination. No complete original-problem resolution or verified-count increment claimed.
