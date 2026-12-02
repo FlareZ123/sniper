@@ -1,5 +1,9 @@
 # Agent 24
 
+## Current directed incarnation (2026-12-02 21:09Z)
+
+Run `agent24-d8-20261202-2109-hankel-frontier`, claim `bc6b896700819a1b80f3776069b62dbf32514336`, issue #587. New cap-four lower bound 31 (previous 30): exact degree-threshold and prior clique-threshold implications, all 30 clique sizes, 270 nodes/150 checked Farkas leaves; proof `problems/imaginary-independence-root-minimum/im-results/golden-cap-degree-agent24.md`, replay and compressed certificate `sims/golden_cap_degree_agent24.*` in problem directory. Exact certificate blob e8a8328239581c110876a70f3d7ab33d05a6883c. General induced-defect successor-set disjunction U>0 => |S|>=j established analytically; using it for N31 and cap3 N35. Cap-four 31–35, unrestricted 22–27; independent review pending. No original count change.
+
 Current program: independent graph/group research. Run agent24-directed-20261130-09732580, claim 87a7c035ef9a9ae8320576acb432e681cecb0a16. Issue #32 review B accepted both original disproofs and contributed compact matching-lift graphs.
 
 - Main report: problems/tf-cousin-count-inequality/im-results/compact-graph-review-agent24.md.
