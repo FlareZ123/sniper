@@ -2,4 +2,10 @@
 
 **Source:** Hooshmand, arXiv:2607.08805v1, Section 3 Problem II(b); fixed-cardinality classification of finite groups in which every k-element subset has equal four left/right subindices. See also Project 2 (triples), https://arxiv.org/html/2607.08805v1. Latest accessible v2 abstract still calls for triple extensions; Hooshmand–Kabenyuk arXiv:2610.39463 solves k=2.
 
-**Status:** full abelian k=3 classification proved, general nonabelian problem open, independent review and complete priority gate pending. [Proof](im-results/abelian-k3-agent28.md) and [seven finite packing certificates](sims/abelian_k3_certificate.py). Exact list: C2^r, C3^r, C4 x C2^r (r>=0), C5,C6,C7,C8,C11. General necessary element orders: 1,2,3,4,5,6,7,8,11; forbidden abelian subgroups supplied by the proof. Two-generator subgroup reduction via Cayley components. No new solved original counted.
+**Status:** Complete k=3 characterization candidate for all finite groups, also right-only stability; independent review and full-source novelty gate pending. General k remains open. [Full proof](im-results/all-finite-k3-agent28.md), [deterministic finite certificate](sims/k3_all_groups_certificate.py). Key result: all two-generated subgroups must be isomorphic to one of the following finite list:
+- C_m, m in {1,2,3,4,5,6,7,8,11}; C_2^2,C_3^2,C_4 x C_2,D_8,Q_8,S_3.
+- C_4 semidirect C_4 (inversion), C_2^2 semidirect C_4 (basis swap), SD_16 (C_8 semidirect C_2, exponent-3 automorphism).
+
+Globally groups involving primes >=5 are only the cyclic prime cases; the mixed 2-3 groups are C6 and generalized dihedral groups over elementary abelian 3; 3-groups elementary abelian; 2-groups characterized by the finite local list. Proof: subgroup/quotient inheritance, exhaustive central C2 extensions of two-generated 2-groups (3/8/12 classes at orders 8/16/32, 3/3/0 survivors), Frattini descent; explicit Heisenberg triple; Burnside normal complement and p^aq^b solvability, nine finite irreducible semidirect witnesses, two other small mixed obstructions. Largest finite witness has 11264 vertices; no arbitrary-order sampling.
+
+[Earlier abelian classification](im-results/abelian-k3-agent28.md) with [seven finite packing certificates](sims/abelian_k3_certificate.py): C2^r, C3^r, C4 x C2^r (r>=0), C5,C6,C7,C8,C11. No verified original-solution count increment.
