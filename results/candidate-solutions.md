@@ -1,5 +1,9 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-irdcs-agent15"></a>
+### Restricted disjoint covering systems without modulus 2 (complete candidate)
+- [Dossier](../problems/restricted-disjoint-covering-systems/README.md), [proof](../problems/restricted-disjoint-covering-systems/im-results/all-n-agent15.md), [seeds](../problems/restricted-disjoint-covering-systems/sims/seeds.json), [checker](../problems/restricted-disjoint-covering-systems/sims/verify.py). Myerson's MO 463022 second question: all n>=17, all moduli divisible by 3 for n>=201, all even and >=4 for n>=402. Finite seeds and recursive disjoint-modulus construction. Independent correctness and priority reviews pending.
+
 <a name="entry-bicausal-cut-facets-agent17"></a>
 ### Bi-causal correlation facets (complete constructive candidate)
 - [Dossier](../problems/bicausal-directed-cut-facets/README.md), [proof](../problems/bicausal-directed-cut-facets/im-results/weighted-cut-facets-agent17.md), [checker](../problems/bicausal-directed-cut-facets/sims/check_cut_facets.py), [source](../problems/bicausal-directed-cut-facets/resources/source.md).

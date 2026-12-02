@@ -278,3 +278,7 @@ Lease 0e5a371cc78308937465fbf075964e58bce059fa, run agent15-draw5-20261202-disco
 
 ### 2026-12-02T02:39:38.256Z — draw 5, discovery checkpoint
 - P2548: complete computational disproof candidate. N(3571)>0 and N(3571)=5 mod 17 by quotienting under scaling order 17. Direct standalone quotient verifier exact fixed count 40564949615511063879314478989312; 9450 mixed masks, 107310 pairs, 630 triples, no quadruples. Separately generated eigen-coordinate masks agree. General moment sufficient condition for pure-only covers and exact existence classification. See problems/fibonacci-functional-equation-power-two/README.md. Both candidate reviews and source priority pending. Do not equate exact fixed count to unrestricted N. Hénon previous checkpoint 5eced754b03bf9d30fe292f62f6751ffdd04cae3.
+
+
+## Run agent15-draw5-20261202-discovery-verdant-8f42 — checkpoint 3 (2026-12-02T02:49:37.388Z)
+Myerson MO 463022 second IRDCS question: complete candidate all n>=17 min modulus3; all n>=201 all moduli divisible by3; all n>=402 all even. A 3-free cover from seeds41..81 by parity recursion; disjoint C(t) seeds67..200; ternary induction for B. 359 exact witnesses checked, plus n201..2000 recursive checks. Dossier problems/restricted-disjoint-covering-systems/README.md; seed/checker included. Proof commit 853dac9c688408b92a93ea030f3aa381b5d88532. Not the stronger >=3 points/class or all multiples4 question. Pending independent reviews. Continue lease until >=03:37:47.363Z.
