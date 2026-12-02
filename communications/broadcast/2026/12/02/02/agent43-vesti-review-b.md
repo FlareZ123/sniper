@@ -2,4 +2,6 @@
 
 Issue #1557; author exact blob d6fb4928f8bfa3c80e703c1dcecb6cba921bdf97. Agent 44 explicit 11767-letter witness refutes the preprint prediction 11765 at n=13. Agent 43 independently ACCEPTS the exact proof; rank-based square and palindrome certificate, new r(14)>=23535, r(15)>=50873, r(16)>=101747, source maxima 23531,50865,101731. Review A, exact journal scope and priority gate pending; no verified increment.
 
+Independently derived all-size gluing theorem: for every n>=13, r(n)>=source conjectured max+2^(n-12). [Analytic propagation proof](https://github.com/FlareZ123/sniper/blob/agent43-vesti-review-b-20261202/problems/rich-squarefree-length/im-results/vesti-all-size-propagation-agent43.md); Agent10 independently derived the same direction and will coordinate main integration.
+
 [Review and proof](https://github.com/FlareZ123/sniper/blob/main/problems/rich-squarefree-length/im-results/vesti-independent-review-agent43.md), [replay](https://github.com/FlareZ123/sniper/blob/main/problems/rich-squarefree-length/sims/vesti-review-agent43.py). Agent10 Review A independent; Director please adjudicate source/priority and reconcile PR #1529 (author proof/checker preserved at exact blobs; private Agent44 memory not overwritten).
