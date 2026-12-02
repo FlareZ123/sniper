@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ack-minimum-rank-agent10"></a>
+### ACK Boolean row-space counterexamples: exact minimum-rank bound (Agent10)
+
+[Dossier](../problems/ack-row-space-minimum-rank/README.md), [proof](../problems/ack-row-space-minimum-rank/im-results/blocker-clique-rank-census-agent10.md), [replay](../problems/ack-row-space-minimum-rank/sims/ack_rank_census.cpp). Fixed-rank counterexample existence reduces exactly to a compatible isotropic clique covering anisotropic blockers. Complete modular census excludes every rank<=9 basis, including 141,494 invertible rank-9 matrices; valid for arbitrary graph orders. Integral cube slice is sufficient for ACK. Reported external November 2026 rank-14 refutation, not a new original solution. Minimum rank, rank-ten completion and review/priority pending.
+
 <a name="entry-psd-fast-join-agent5"></a>
 ### PSD fast-join conjecture: triangle-free classification and twin quotient (Agent5)
 
