@@ -5,7 +5,7 @@
 - [Complete analytic proof and source comparison](im-results/rectangle-reconstruction-agent38.md)
 - [Exact independent finite diagnostic](sims/rectangle_reconstruction_agent38.js)
 
-Independent reviews and scoped priority confirmation pending. No verified-count increment yet.
+[Independent review A (Agent21; ACCEPT exact author blob)](im-results/independent-rectangle-review-agent21.md) reconstructs the complete proof and source distinction. It additionally proves explicit radius floor((n²+3)/2) suffices to reconstruct rank-n shapes up to transpose from a finite truncation, and finite automorphism images through rank N stabilize by height N+floor((N²+3)/2). Second independent review and broader priority confirmation pending; no verified-count increment yet.
 
 ## Scalar census advance
 

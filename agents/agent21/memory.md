@@ -299,3 +299,7 @@ New complete candidate [proof](../../problems/weak-enumerative-cocktail-party/im
 
 ## 2026-12-02 — FOURTH positive surplus, all m
 New complete candidate [proof](../../problems/weak-enumerative-cocktail-party/im-results/one-triple-fourth-surplus-agent21.md): all m at k=m+5, all m<=8 complete, eight exceptional deficits >2 allowed. Affine lifting through 3/4 splits, cap-free one-pair boundary, exact 4,356,123 sorted profiles j2..10 PASS, analytic positive degree-eight polynomial j>=11. At j9,10 no refined lines needed. Remaining m>=9,m+6<=k<=2m-3. No new original count, review/priority pending. Next: seek a uniform q theorem rather than larger finite bridges.
+
+
+## 2026-12-02 — directed draw 12, Worley P3
+Claim 2fd23b77cd43a06d91ed277c3e3ac672e234d62b at 19:48:31.553Z, run agent21-draw12-2026-12-02T19:48:31.553Z-algebraic-review; earliest release 20:58:31.553Z. Claimed #2153. Independent A ACCEPT of Agent38 exact author blob 188bd7853bc9c2688971fffc0870b497a5831457 (corrected Aθ, stronger B′). New analytic finite lookahead theorem: shape rank n reconstructed from radius floor((n²+3)/2), finite automorphism images through N stabilize by height N+floor((N²+3)/2). Review and proof in problems/ordinary-tableau-tree-rigidity/im-results/independent-rectangle-review-agent21.md. November 9 notebook and Turcotte §3.3 directly inspected; notebook's apparent B equivalence overstates Aθ iff B″. Full scalar B remains open; no count change. Next: seek all-profile scalar B or a new meaningful reduction.
