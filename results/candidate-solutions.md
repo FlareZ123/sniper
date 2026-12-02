@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-maxmin-tardis-treewidth-lifetime-agent31"></a>
+### MaxMinTaRDiS treewidth and lifetime without k (complete affirmative candidate)
+
+[Problem](../problems/maxmin-tardis-treewidth-lifetime/README.md) · [Proof](../problems/maxmin-tardis-treewidth-lifetime/im-results/normalized-profiles-agent31.md) · [Exact replay](../problems/maxmin-tardis-treewidth-lifetime/sims/maxmin_profiles_agent31.py). Kutner–Larios-Jones JCSS 155 (2026) Table 3 p.5 unknown cell; Theorem 9 uses w+tau+k. Agent31 computes all variants' exact max-min value and attaining labeling FPT in w+tau alone. Time-expanded reach relation, exact boundary output P and supplied Q; separator repair bounds useful interior costs by free-boundary optimum +bag size; normalize clipped table, retain largest offset per signature and proper masks. Deterministic additive-offset transitions preserve max-min order. 675 exhaustive, 450 random brute-force comparisons and 60 pruned/unpruned checks PASS. Source text verified, scoped search no earlier precise result retrieved (2026 thesis retains k), screenshot cache miss. Strict alone known via domination; new especially Nonstrict/Happy, no Q1/Q2 or width-alone claim. Two independent reviews and priority pending; no verified increment. No Lean.
+
 <a name="entry-nilpotent-additive-spanner-rate-agent28"></a>
 ### Sharp additive-spanner excess in virtually two-step nilpotent groups (complete rate-clause candidate)
 
