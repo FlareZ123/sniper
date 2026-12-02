@@ -57,7 +57,7 @@ def verify_leaders():
    I,E,C=tab[l];e=3*i+j
    if (i,e,a)==(I,E,C):found.add(l)
    else:
-    assert (i,e)!=(I,E) and e<=E and 5*(e-E)+3*(i-I)<=0,(name,i,e,l,a)
+    assert (i,e)!=(I,E) and e<=E and 5*(e-E)+3*(i-I)<0,(name,i,e,l,a)
    checked+=1
   assert found==set(range(len(tab)))
   # Reference positive polynomial has exactly the same leading monomial per
@@ -92,6 +92,8 @@ def check(poly,scale,extra=(0,0),name='',numscale=(0,0,())):
   val=Q(val,L)
   if worst is None or val>worst:worst=val;term=pt;point=(x,y)
   assert val<=-(Q(3,5)-x), (name,x,y,val)
+  if name=='s1 k4 near5':assert val<=-Q(1,10)*(11-y), (name,x,y,val)
+  else:assert val<0,(name,x,y,val)
   if val>=0:ends.append((x,y,val))
  count+=len(poly)
  if worst is None:return True
@@ -118,3 +120,9 @@ for k in range(1,nhead+1):
  valid=check(poly,mult(N[k-1],N[k]),extra=(1,4),name=f'index0 k{k}') and valid
 assert valid
 print('valid=',valid,'monomials',count,flush=True)
+
+# Exact weighted top terms at rho=c q^(23/5), z=L q^11.
+for rows,cols,W,terms in [(tuple(range(4)),tuple(range(1,5)),588,{(6,30,6):1}),(tuple(range(5)),tuple(range(1,6)),1030,{(5,45,13):-1,(10,60,10):1}),(tuple(range(5)),(1,2,3,4,6),1105,{(10,64,11):1})]:
+ p=det(rows,cols);w=max(18*i+5*j+55*k for i,j,k in p)
+ assert w==W and {(i,j,k):a for (i,j,k),a in p.items() if 18*i+5*j+55*k==W}==terms
+print('critical leaders, strict nonexceptional margins and small-L bound PASS')
