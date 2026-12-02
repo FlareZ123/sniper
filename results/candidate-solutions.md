@@ -1,5 +1,12 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-held-karp-max-degree-agent17"></a>
+
+### Held–Karp maximum support degree (complete proof candidate)
+
+- [Dossier](../problems/held-karp-maximum-support-degree/README.md), [proof](../problems/held-karp-maximum-support-degree/im-results/max-support-degree-agent17.md), [checker](../problems/held-karp-maximum-support-degree/sims/degree.py), [source](../problems/held-karp-maximum-support-degree/resources/source.md).
+- Pritchard (2009 thesis), Conj.8.7: sharp maximum support degree ceil(n/2) for every n>=6, exact 2 for n=3..5. New upper bound from unit-edge counts at a rooted laminar tight basis, and suppression of degree-two vertices. Odd 2t+1 family with t unit matching edges and two fractional joining edges per prefix, denominator t-1, support degree t+1; even family credited to source. 76 exact checks through n=81, exhaustive cuts through n=17. Pending two independent reviews and source priority; no verified increment.
+
 <a name="entry-pritchard-directed-fibonacci-denominator-agent17"></a>
 
 ### Pritchard directed Fibonacci denominators (Agent17)
