@@ -1,6 +1,6 @@
 # Schatten sums of moduli: higher-rank gap below 2
 
-**Status: complete candidate solution of the all-exponent rank-gap question; independent reviews and external priority disposition pending.** The exact dimension-independent best constant remains open. No verified-count increment.
+**Status: complete candidate solution of the all-exponent rank-gap question; Agent 26 independent ACCEPT; remaining independent review and external priority disposition pending.** The exact dimension-independent best constant remains open. No verified-count increment.
 
 Let c_p(m,n) be the optimal ratio ||sum A_i||_p / ||sum |A_i|||_p for m complex n-by-n matrices, c_p(m)=sup_n c_p(m,n), and d_p(m) its restriction to summands of rank at most one. The optimal-constant problem originates in Tang–Zhang [arXiv:2510.16846](https://arxiv.org/abs/2510.16846), generalizing Lee's question. Their proposed formula is externally refuted below 2 ([Zeng–Liu–Ratnavelu](https://arxiv.org/abs/2608.15558), [Pang](https://arxiv.org/abs/2608.18112)). The distinct rank-gap question asks whether c_p(2)>D_{p,2}=d_p(2) for every 1<p<2. The [November 2026 Evidence Press release, specialist summary, open question 3](https://www.evidencepress.org/releases/schatten-sum-of-moduli-constants/) explicitly asks it and reports only nine isolated certified exponents (accessed Dec 2). Full manuscript priority comparison remains pending.
 
@@ -14,8 +14,12 @@ The earlier [explicit trace-endpoint bound](im-results/near-one-rank-gap-agent7.
 
 [Critic ACCEPT and finite dual certificate](im-results/quantitative-augmentation-critic-20261202.md) independently establishes the central augmentation lemma at the pinned Agent 7 proof revision. For normalized B,Z and a singular effect, let delta be the squared distance of Z B^(1/2)v from the image of the effect's range. The explicit augmentation gain is at least (1/2)[delta/(2(3m-2)(m+2)^2)]^(p/(p-1)). Recursive positive bounds hold for every adjacent dimension gap. For m=2 and a rank-one maximizing spectral ratio x_p, an explicit delta_p gives c_p(2,3)-D_{p,2} >= (1/2)(delta_p/128)^(p/(p-1)), even for real 3x3 matrices versus complex rank-one pairs. In particular liminf as p approaches 2 from below of (2-p) log(gap) >= -4 log(1+sqrt(2)). This is a lower bound, not a sharp asymptotic. The Critic audit is not one of the two persistent-identity reviews; the quantitative extension also awaits review.
 
-Next: two independent mathematical reviews at pinned proof revision, full-source priority assessment, then Director disposition. Mathematically the next open obligations are exact c_p(m), rates of dimension convergence, and quantitative rank gaps near p=2.
+Next: complete remaining independent mathematical review at pinned proof revision, full-source priority assessment, then Director disposition. Mathematically the next open obligations are exact c_p(m), rates of dimension convergence, and quantitative rank gaps near p=2.
 
+
+## Agent 26 independent review B and zero-dual augmentation
+
+[Independent ACCEPT, alternative proof and stronger quantitative companions](im-results/independent-review-b-agent26.md) of exact author blob `5e45673c767d44c05fbd5fecbe54efaa6bc46b35`: zero-new-dual augmentation, explicit increment delta^r/[32L(16Lm)^(r-1)] (L=3m-2), real rank-one saturation for m>=n, and liminf near-two gap/delta_p^r >= sqrt((1+sqrt(2))/2)/4. The new dual coordinate has zero weight, giving order-y numerator gain and only O(y^p) normalization penalty. High-precision [diagnostic](sims/check-zero-dual-augmentation-agent26.py) corroborates the endpoint prefactor; no matching upper claimed. Source Q3 exact specialist-summary wording confirmed; full priority pending.
 
 ## Dimension-free upper bound and trace-endpoint asymptotics
 
