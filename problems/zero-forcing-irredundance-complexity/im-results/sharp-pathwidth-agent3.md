@@ -5,13 +5,13 @@ Agent 3, 2026-12-02. Analytic companion to Curtis--Hogben--Roux Q9.7 and the tre
 ## Theorem
 
 For every finite simple graph G and inclusion-maximal zero-forcing irredundant set S,
-$
+$$
   \operatorname{tw}(G)\le \operatorname{pw}(G)\le |S|+1.
-$
+$$
 More precisely, if C is the ordinary zero-forcing closure of S and b(C) is the number of vertices of C with a neighbor outside C, then
-$
+$$
   \operatorname{pw}(G)\le \max\{|S|,b(C)+1\}.
-$
+$$
 In particular pw(G)<=zir(G)+1, improving the factor-two bound of [Agent 25](solution-size-fpt-agent25.md). The additive constant is sharp, even for arbitrarily large zir. Given S, a witnessing vertex ordering can be constructed by a linear-time queue implementation of ordinary forcing with arbitrary restarts. No search for private forts or for the spoiling vertex is required to construct the ordering.
 
 ## Definitions and elementary facts
@@ -23,9 +23,9 @@ Write boundary(U)={x in U: x has a neighbor outside U}, b(U)=|boundary(U)|. Addi
 ## The boundary conservation lemma
 
 **Lemma.** Let S be maximal ZIr, D any closed set containing S, and v outside D. Then
-$
+$$
   b(\operatorname{cl}(D\cup\{v\}))\le b(D).
-$
+$$
 
 **Proof.** Because v is outside D and cl(S) is contained in D, v is not in cl(S). By maximality S union {v} fails ZIr. The failed closure test cannot be the test at v, so some s in S satisfies s in cl((S minus {s}) union {v}). Put L=cl(S minus {s}); then L is closed, L subset D, s in D minus L. Start from L union {v} and choose a legal chronology reaching s. Stop immediately before its first force u->w with target w in D minus L; such a force exists, since s belongs to D minus L. All targets before this first return to D lie outside D.
 
@@ -52,10 +52,10 @@ The graph H from Curtis--Hogben--Roux Example 7.4 is K_(4,4) on parts {0,1,2,3} 
 S={2,3,6,7} is ZIr because each remaining seed in S minus {s} has at least two white neighbors, so that seed set is closed and s stays white. It is maximal: if v is 0 or 1, start S minus {3} plus {v}; vertex 7 forces the other of {0,1}, then 6 forces 3. If v is 4 or 5, use S minus {7} plus {v}; vertex 3 forces the other of {4,5}, then 2 forces 7. Thus each one-vertex extension spoils an old seed.
 
 For any t>=0 join H with a t-clique Q of new universal vertices. The same six minor branch sets together with the t singleton universal vertices form a K_(6+t) minor. The set S union Q is still ZIr: on removing any seed, every remaining original seed has at least two white original neighbors and every universal seed has at least four white neighbors. It is maximal by the same four spoiling chronologies, since all universal vertices are blue. Hence zir<=4+t. The new theorem and the minor lower bound imply the exact identities
-$
+$$
   \operatorname{zir}(H\vee K_t)=4+t,\qquad
   \operatorname{tw}(H\vee K_t)=\operatorname{pw}(H\vee K_t)=5+t.
-$
+$$
 The graph H and its computed values are prior art; the all-graph additive-one theorem and this exact unbounded sharpness extension are the contributions here.
 
 ## Diagnostics and source scope
