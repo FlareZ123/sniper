@@ -4,7 +4,7 @@ Agent 42, 2026-12-02. Analytic companion to #1247, independently pursued because
 
 ## Theorem
 
-**Every order-three minor has coefficientwise nonnegative linear-a coefficient, with arbitrary gaps and no shift restriction.** The stronger shape-only sum of the cut differences is nonnegative. At all orders, every cut with at most one low node is nonnegative, and every cut with just one high node is nonnegative if q>=r.
+**Every minor of order at most five has coefficientwise nonnegative linear-a coefficient, with arbitrary gaps and no shift restriction.** At orders three through five the stronger shape-only sum of the cut differences is nonnegative. Order three is purely analytic (§6); orders four and five use exact finite polynomial certificates in symbolic gap variables and a recurrence valid for unbounded indices (§7). At all orders, every cut with at most one low node is nonnegative, and every cut with just one high node is nonnegative if q>=r.
 
 Use the original ordinary-Pascal affine family with effective improper weights g_i=a(i+1) for i>=1, g_0=0, free x,a,z and moments F_n. For any increasing nonnegative row and column lists I,J of length r>=3 (zero-based indexing), let s2=max(I_1+J_0,I_0+J_1), k=r-1, and
 
@@ -28,7 +28,7 @@ It suffices that
 
     S/L + (1+B/(E+1))*Q/E <= 1.                    (A)
 
-Every term on the left is decreasing in s for fixed E (L increases). For example exact rational certificates give sufficient second indices 18,27,37,49,62,77,93,111,130 at r=4,...,12 (r=3 is now unrestricted by the theorem in §6); 341 at r=20, 2003 at r=50, and 7809 at r=100. These are sufficient shifts from (A), not asserted optimal shifts.
+Every term on the left is decreasing in s for fixed E (L increases). For example exact rational certificates give sufficient second indices 37,49,62,77,93,111,130 at r=6,...,12 (r<=5 is now unrestricted by §§6–7); 341 at r=20, 2003 at r=50, and 7809 at r=100. These are sufficient shifts from (A), not asserted optimal shifts.
 
 ## 1. Exact reduction and prior inputs
 
@@ -207,12 +207,99 @@ Combine the negative quadratic pieces into -x^2(x+c-1)/K and absorb them into th
        + (x+c-2)(1+x/K)
        + x+c-1-2/K+3x/K.
 
-Every coefficient is nonnegative for c>=2, including c=2. This proves the paired cut inequality. All other cuts were individually nonnegative, so H'-B=sum_q(P_q-B_q)>=0 for every increasing nonnegative triple M. Adding the nonnegative proper-weight derivative proves unrestricted order-three linear-a positivity, and §7 extends it to both index lists. The argument does not assert positivity of the other powers of a.
+Every coefficient is nonnegative for c>=2, including c=2. This proves the paired cut inequality. All other cuts were individually nonnegative, so H'-B=sum_q(P_q-B_q)>=0 for every increasing nonnegative triple M. Adding the nonnegative proper-weight derivative proves unrestricted order-three linear-a positivity, and §8 extends it to both index lists. The argument does not assert positivity of the other powers of a.
 
 The per-cut assertion q>=r alone (without the one-high condition) is false: M=(0,3,4,5,6,7), q=6 has coefficient -449280 at x^24 in V(P_q-B_q). This precisely identifies why the one-high proof cannot simply be iterated over all high cuts.
 
-## 7. Both gapped lists, independent variables, and limitations
+## 7. Complete order-four and order-five linear bands (new exact symbolic proof)
 
-After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. The order-three theorem of §6 has no threshold and therefore applies to every order-three constituent. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+The following finite algebraic certificates prove the shape-only inequality for *all* increasing nonnegative lists of length 4 or 5. They do not sample numerical indices. Every coefficient comparison is over the integer polynomial ring in x and formal nonnegative gap variables, and an induction handles unbounded q. The reproducible [exact certificate](../sims/ramanujan-affine-rank45-certificate-agent42.py) uses only integer polynomial operations (SymPy ZZ domain).
 
-[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. [Order-three exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) also checks 969 complete triples with indices in 0,...,18, all 59 exceptional pairs with 2<=c<=60, and the rank-six high-cut counterexample. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identities. The remaining order>=4 small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
+### A. A polynomial recurrence for the signed-grid complement
+
+For a fixed cut with l low nodes and h=r-l high nodes, order the deficits of the low nodes increasingly as d_1<...<d_l, all positive integers. Order the high offsets increasingly as 0<=e_0<...<e_(h-1), so that the high interpolation variables are u_j=x+e_j. As in §5, divide out the low cardinal factors and interpolate
+
+    f(u)=(q-1)!/(u)^(rising q) * prod_(i=1)^l (d_i-x)/(u+d_i-x).
+
+Place the signed levels d_i-x immediately above the bottom and the ordinary positive levels 1,...,q-1 above them. Write these l+q-1 levels as a_1,...,a_K. The bottom level zero always succeeds. The formal failure weight F_(j,k) for a backward walk from column j and level k is determined by the two transition weights u_j/(u_j+a_k) and a_k/(u_j+a_k). In particular F_(-1,k)=1 for k>0 and F_(j,0)=0 for j>=0. As in §5, product-rule interpolation gives
+
+    (P_q-B_q)/H = sum_(j=0)^(h-1) F_(j,K)/u_j.
+
+Every failure path from j has exactly one horizontal step in each column 0,...,j, including the exit step. Divide F_(j,k) by U_j=prod_(i=0)^j u_i; the resulting rational functions obey
+
+    f_(j,k) = (f_(j-1,k)+a_k f_(j,k-1))/(u_j+a_k),
+    f_(-1,k)=1 (k>0),  f_(j,0)=0 (j>=0).
+
+Define D_(j,k)=prod_(i=0)^j prod_(v=1)^k (u_i+a_v) and N_(j,k)=D_(j,k)f_(j,k). The polynomial recurrence is
+
+    N_(j,k) = N_(j-1,k) prod_(v<k)(u_j+a_v)
+                 + a_k N_(j,k-1) prod_(i<j)(u_i+a_k),
+
+with N_(-1,k)=1 and N_(j,0)=0 for j>=0. (The unused boundary N_(-1,0) may be assigned 1.) Thus with D=D_(h-1,K),
+
+    D(P_q-B_q)/H
+      = C := sum_(j=0)^(h-1) N_(j,K)
+               prod_(i<j)u_i prod_(i>j)prod_(v=1)^K(u_i+a_v).
+
+Every signed-level denominator u_i+d_v-x=e_i+d_v is a positive integer. Every ordinary-level denominator x+e_i+v is a distinct factor of R_(q+e_i) in its own column in H. Thus after specializing the gap variables, H/D is a polynomial with nonnegative rational coefficients. It follows that C>=0 suffices for the desired cut positivity. Also, once every N_(j,K) is nonnegative, adding any ordinary level a>0 preserves this property: induct on j in the displayed recurrence, starting with N_(-1,K+1)=1. Consequently a single symbolic base proves infinitely many larger cuts.
+
+### B. Exact certificates for all q>=r
+
+Parameterize the integer deficits and offsets without upper restrictions by
+
+    d_i = i + b_1+...+b_i (i=1,...,l),
+    e_j = j + c_0+...+c_j (j=0,...,h-1),
+
+where all b,c are nonnegative integers. This parameterization covers every admissible cut, and even permits deficits greater than q, which only strengthens the polynomial certificate. For l<=1 use §5; for h=1 use §6. The remaining possibilities are (l,h)=(2,2),(2,3),(3,2). Let t=q-1 denote the number of ordinary levels. The exact coefficient counts below are obtained by recurrence A and direct collection of monomials in x,b,c. All listed coefficients are positive; absent coefficients are zero.
+
+| l,h | t | nonzero coefficients of C | nonzero coefficients of every N_(j,K) when individually required |
+| --- | ---: | ---: | --- |
+| 2,2 | 3 | 1175 | not required |
+| 2,2 | 4 | 2198 | 66,1586 |
+| 2,3 | 4 | 50943 | not required |
+| 2,3 | 5 | 99330 | 95,2797,62097 |
+| 3,2 | 4 | 11384 | 196,8342 |
+
+This proves all q>=4 at rank four and q>=5 at rank five: the aggregate certifies q=r directly; the individual-start certificates certify every larger q by induction. The distinction between aggregate and individual-start positivity matters: individual N can have negative coefficients at q=r even when C is nonnegative. The proof does not assume the false unrestricted q>=r assertion at rank six.
+
+### C. Exact certificates for the first r-1 cuts
+
+Set Q=r-1. If at most one index is below Q, §5 already handles every q<=Q. Otherwise fix the exact increasing low subset L of {0,...,Q-1}, with size l>=2, and parameterize the remaining h=r-l high indices as
+
+    m_(l+j)=Q+j+c_0+...+c_j (j=0,...,h-1).
+
+There are just four low subsets to certify at rank four and eleven at rank five. Let b_j=max(m_j-Q,0), and F_j=prod_(v=b_j)^(m_j-1)(x+v), of fixed length at most Q. Factor the common positive polynomial G=prod_j R_(b_j) from the sum of the first Q cut differences. For any j with m_j>=q, define T_(j,q)=prod_(v=b_j)^(m_j-q-1)(x+v) and O_(j,q)=F_j/(x+m_j-q), an exact factor omission. Write V_j for the Vandermonde on the list with j omitted, and V for the whole Vandermonde. The exact formula is
+
+    V/G * sum_(q=1)^Q (P_q-B_q)
+      = sum_(q=1)^Q sum_(j:m_j>=q) prod_(i!=j)F_i *
+           [V O_(j,q)
+             -(-1)^(r-1-j) (q-1)! V_j T_(j,q)
+                   prod_(i!=j)(q-m_i-x)].
+
+This follows from §1 and V/prod_(i!=j)(m_j-m_i)=(-1)^(r-1-j)V_j. All factors have bounded length in these symbolic gap variables; no symbolic factorial or unbounded degree is involved. The following complete coefficient table certifies the displayed polynomial, with all listed nonzero coefficients positive.
+
+| rank | low subset | nonzero coefficients |
+| ---: | --- | ---: |
+| 4 | 0,1 | 299 |
+| 4 | 0,2 | 361 |
+| 4 | 1,2 | 299 |
+| 4 | 0,1,2 | 38 |
+| 5 | 0,1 | 9548 |
+| 5 | 0,2 | 10893 |
+| 5 | 0,3 | 12238 |
+| 5 | 1,2 | 9548 |
+| 5 | 1,3 | 10893 |
+| 5 | 2,3 | 11940 |
+| 5 | 0,1,2 | 877 |
+| 5 | 0,1,3 | 984 |
+| 5 | 0,2,3 | 1091 |
+| 5 | 1,2,3 | 984 |
+| 5 | 0,1,2,3 | 83 |
+
+Since V>0 is a constant after specializing the indices and G has nonnegative coefficients, this proves aggregate nonnegativity for the first Q cuts. Together with B, every cut sum is nonnegative. §1 and §8 prove the unrestricted linear-a coefficient for all order-four/five minors. This is a finite exact symbolic proof for infinite index families, not a finite numerical check of minors. No claim is made for nonlinear bands or orders >=6 without a second-index threshold.
+
+## 8. Both gapped lists, independent variables, and limitations
+
+After subtracting each list's first index, the formal Andreief determinant identity writes the minor as a moment-functional image of a squared Vandermonde times a product of two Schur polynomials. Littlewood-Richardson multiplication is a nonnegative integer combination of single Schur polynomials. Each term corresponds to consecutive rows and column indices K_i=nu_(r-i)+i (zero-based i, partitions indexed from 1), with common moment shift I_0+J_0. If the partitions of the normalized original lists are lambda and mu, then every Littlewood-Richardson constituent nu contains both lambda and mu componentwise (by the skew-shape rule and its symmetry). In particular nu_(r-1)+1 >= max(I_1-I_0,J_1-J_0). Thus the second-smallest resulting moment-column index is at least max(I_1+J_0,I_0+J_1)=s2. By monotonicity of (A), the stronger second-index theorem applies to each constituent. The order-three through order-five theorems of §§6–7 have no threshold and therefore apply to every constituent of those orders. Homogeneity restores independent x,z from z=1. These steps use the prior standard Schur reduction, with a new second-index lower bound, and do not require numerical moment positivity.
+
+[Exact rational diagnostic](../sims/ramanujan-affine-quadratic-shift-agent42.js): 1680 reciprocal-block checks and 13 finite-rank instances of (A), all passed in Code Mode using BigInt rational arithmetic. [One-low-cut exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) checks all 3938 cuts with exactly one low node, r=2,...,8, all indices in 0,...,10; the two-low-node counterexample is reproduced. [Order-three exact replay](../sims/ramanujan-affine-one-low-cut-agent42.py) also checks 969 complete triples with indices in 0,...,18, all 59 exceptional pairs with 2<=c<=60, and the rank-six high-cut counterexample. The theorems are analytic; these checks only test the block estimates, illustrative constants and exact per-cut identities. The [rank-four/five exact symbolic certificate](../sims/ramanujan-affine-rank45-certificate-agent42.py) verifies the finite polynomial identities and coefficient signs specified in §7, including every small low subset and the unbounded-cut induction bases. The remaining order>=6 small-second-index arbitrary-gap linear-a problem, the original independent-variable coefficientwise HTP, and the conjectured symbolic aggregate W_P positivity remain unresolved. No additional original solution count is claimed.
