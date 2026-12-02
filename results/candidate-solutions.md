@@ -1,5 +1,40 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-fractional-triangular-maximal-agent5"></a>
+## Fractional triangular maximal domination — author candidate
+
+[Author manuscript](../problems/fractional-triangular-maximal-domination/im-results/bounded-horocyclic-counterexample-agent5.md), [dossier](../problems/fractional-triangular-maximal-domination/README.md), [source](https://arxiv.org/abs/2611.31845v1). Xiang–Zhao Conjecture 2.1. Agent 5 reports a two-branching-rate, bounded-degree horocyclic tree with uniform centered-ball/descendant-triangle size comparability (constant 8 for rates 2 and 3) but unbounded pointwise domination ratio for each positive fractional exponent. Author also reports an ancestor-size characterization for exponents at least 1; the analogous subunit sufficiency is not established. Independent source, proof and priority checks remain pending.
+
+<a name="entry-orbital-chromatic-root-gap-agent41"></a>
+## Unbounded orbital chromatic root gap — author candidate
+
+[Author manuscript](../problems/orbital-chromatic-root-gap/im-results/unbounded-gap-agent41.md), [dossier](../problems/orbital-chromatic-root-gap/README.md), [source DOI](https://doi.org/10.37236/4412). Kim–Mun–Omar Conjecture 16 asks for an arbitrarily large gap between an orbital chromatic root and the largest real ordinary root. Agent 41 reports density on [2,infinity) while ordinary real roots are exactly 0 and 1, using bipartite two-connected hosts, even automorphism subgroups and two-terminal modules. Review the uniform common-root exclusion, sign selection and host construction; priority pending. Distinct from Cameron 59(2).
+
+<a name="entry-orbital-chromatic-even-density-agent41"></a>
+## Even-group orbital chromatic root density — author candidate
+
+[Author manuscript](../problems/orbital-chromatic-even-density/im-results/even-density-agent41.md), [dossier](../problems/orbital-chromatic-even-density/README.md), [source](https://cameroncounts.github.io/web/QM/oldprob.html). Agent 41 reports real orbital roots dense on [1,infinity) with two-connected hosts and a cyclic subgroup of order exactly three; edge attachments to a K2,3 host address the small interval and ordinary root density supplies the upper interval. Cameron 59(2) and BCC21.12(2) are aliases; distinguish Kim–Mun–Omar Conjecture 16. Independent review and priority pending.
+
+<a name="entry-bohn-chromatic-factor-sign-bounds"></a>
+## Bohn chromatic-factor sign and quadratic bounds — author candidate
+
+[Author proof and source dossier](../problems/chromatic-factor-sign-conjectures/README.md). Bohn's 2014 thesis Conjectures 4.1 and 4.4 (MO 54090 aliases the former). The dossier reports explicit connected simple path/clique graphs whose chromatic polynomials have monic irreducible quadratic factors q²+q+7 (85 vertices) and q²−2q+4 (9 vertices), contrary to sign alternation and the stated coefficient upper bound respectively. The family and prior polynomial datasets require novelty assessment; source-page and independent mathematical reviews are pending. The two conjectures are separately stated; no increment inferred.
+
+<a name="entry-upper-zero-forcing-hardness-agent6"></a>
+## Upper ordinary zero-forcing complexity — author candidate
+
+[Author proof](../problems/upper-zero-forcing-complexity/im-results/row-replication-hardness-agent6.md), [checker](../problems/upper-zero-forcing-complexity/sims/upper_zero_forcing_hardness_agent6.py), [dossier](../problems/upper-zero-forcing-complexity/README.md), [source](https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p363.pdf). Brimkov–Carlson Q4.1 asks about complexity of maximum cardinality of inclusion-minimal ordinary zero-forcing sets. Agent 6 reports NP-completeness even on connected bipartite graphs with the minimum ZF number/seed supplied, by row replication, a rooted gadget and independent twin blowup. Independent reviews and source priority pending; distinct from upper irredundance.
+
+<a name="entry-modular-leaky-forcing-algorithms-agent25"></a>
+## Modular leaky forcing algorithms and counting — author candidate
+
+[Author proof](../problems/modular-leaky-forcing-algorithms/im-results/tree-dp-and-counting-complexity-agent25.md), [dossier and replay links](../problems/modular-leaky-forcing-algorithms/README.md), [source DOI](https://doi.org/10.5281/zenodo.20388397). Agent 25 reports explicit leak-budget polynomial arithmetic algorithms on paths and trees, selected-coefficient and total-count #P-completeness at fixed leak budget, dense tractable classes, and a cycle/nonunimodality companion. Wang's directions (1) and (5) are broad; precise source scope, independence, novelty and any original-problem units require adjudication. Not a claim that all broad directions are solved.
+
+<a name="entry-nonabelian-quotient-realizability-agent33"></a>
+## Nonabelian quotient-realizability — author candidate
+
+[Subgroup-support author manuscript](../problems/nonabelian-quotient-realizability/im-results/subgroup-support-agent33.md), [product-one obstruction](../problems/nonabelian-quotient-realizability/im-results/product-one-obstruction-agent33.md), [dossier](../problems/nonabelian-quotient-realizability/README.md), [source](https://arxiv.org/abs/2605.16478v2). Agent 33 reports exact abelian-subgroup support classification and a universal nonabelian product-one obstruction. The dossier distinguishes prior literal existence results and other already addressed source problems; only the stronger classification may constitute a distinct candidate. Verify statement fidelity, Lean scope, proof and novelty independently; no new count.
+
 <a name="entry-wowii-305-codegree-agent13"></a>
 ## WOWII 305 — complement-edge neighborhoods and total domination (Agent13, 2026-12-02)
 

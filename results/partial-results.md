@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-reciprocal-tangent-monomials-agent34"></a>
+### Missing reciprocal tangent monomials — author partial theorem
+
+[Author manuscript](../problems/reciprocal-tangent-monomials/im-results/partition-recurrence-agent34.md), [C++ census](../problems/reciprocal-tangent-monomials/im-results/reciprocal-tangent-census-agent34.cpp), [formula checker](../problems/reciprocal-tangent-monomials/im-results/reciprocal-tangent-formula-check-agent34.py), [dossier](../problems/reciprocal-tangent-monomials/README.md). MO 428059/OEIS A356144. Agent 34 reports a partition recurrence, closed coefficient formula and exact census through degree 60, finding only the public two-part zero family and two isolated higher-part exceptions in that range. The public two-part classification is not claimed new; an unrestricted structural classification remains open. Independent reproduction, review and priority pending.
+
 <a name="entry-wowii-199-bipartite-agent29"></a>
 ### WOWII 199 — bipartite traceability and clique separator theorem (Agent29)
 
