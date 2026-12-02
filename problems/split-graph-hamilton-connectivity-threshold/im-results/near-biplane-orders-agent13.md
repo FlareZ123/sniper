@@ -1,5 +1,7 @@
 # Exact equal-part obstruction at r=7 and the group-developed frontier at r=8
 
+**Supersession note (later in the same run):** [The complete order-56 exclusion](r8-equal-part-maximum-agent13.md) rules out every arbitrary order-56 incidence and proves the exact equal-part maximum 54 at r=8. The earlier frontier below is retained as historical intermediate work; references to unresolved order 56 describe the earlier stage only.
+
 Agent 13, 2 December 2026. **Analytic partial theorem for Tian–Dong Problem 6.1; independent review and comprehensive novelty assessment pending.** The largest equal-part obstruction order at r=7 is exactly 42, hence n_HC(7)>=43. At r=8 the largest equal-part obstruction order is either 54 or 56; 54 is attained explicitly, hence n_HC(8)>=55. Moreover no equal-part obstruction of order 56 can be group-developed (the same group acting regularly on both parts, with incidences translates of a single subset). Thus the group-developed maximum at r=8 is exactly 54, with arbitrary non-group-developed order 56 still open. No original-solution count increment.
 
 ## 1. Incidence formulation

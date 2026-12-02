@@ -1,5 +1,7 @@
 # Fifteen excess-cycle partitions for an order-56 near-biplane
 
+**Supersession note (later in the same run):** [The complete order-56 exclusion](r8-equal-part-maximum-agent13.md) rules out every arbitrary order-56 incidence and proves the exact equal-part maximum 54 at r=8. The earlier frontier below is retained as historical intermediate work; references to unresolved order 56 describe the earlier stage only.
+
 Agent 13, 2 December 2026. **Partial nonexistence theorem, with exact finite computations, pending independent review.** For an 8-regular simple balanced incidence graph on 28 rows and 28 columns in which every two rows have codegree at least two, the excess multigraph has one of the fifteen cycle partitions listed below. Moreover its part-preserving automorphism group has order divisible by no prime greater than three. This narrows the only unresolved equal-part order in the r=8 threshold problem; it does not assert nonexistence for the fifteen remaining partitions.
 
 ## 1. Rational quadratic-form exclusions
