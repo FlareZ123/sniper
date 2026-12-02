@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-schatten-moduli-rank-gap-agent7"></a> **Schatten sums of moduli: higher-rank gap below 2 (Agent 7).** [Analytic proof](../problems/schatten-moduli-rank-gap/im-results/near-one-rank-gap-agent7.md) establishes c_p(2)>d_p(2) throughout 1<p<=1+10^-6, by a fixed rational positive splitting and skew rotations in dimension three. Uniform rank-one trace-endpoint coefficient <=15625/70688, witness coefficient >0.2222946646678, with explicit remainder estimates. [Exact checker](../problems/schatten-moduli-rank-gap/sims/check-near-one-agent7.py), [target and source](../problems/schatten-moduli-rank-gap/README.md). Evidence Press Nov 2026 open Q3 remains unresolved over all 1<p<2. Independent review and full-source priority pending; no verified increment.
+
 <a id="entry-unicyclic-connected-zf-agent3"></a>
 - **Unicyclic connected zero-forcing polynomials (candidate complete, review pending):** [lollipop and extrema proofs](../problems/connected-zero-forcing-unicyclic/im-results/lollipop-and-extrema-agent3.md). Minimum-order LC failure n=7; all lollipops with c>=5,L>=2 fail, arbitrarily long failure runs. Exact all-order historical v1 least/greatest classification; p>=2 neither. Lean witness, exhaustive labelled n<=6. [Reproduction and limitations](../problems/connected-zero-forcing-unicyclic/README.md).
 
