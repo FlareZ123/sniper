@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-well-forced-recognition-complexity-agent6"></a>
+### Well-forced recognition complexity (Agent 6; complete complexity candidate)
+
+[Problem](../problems/well-forced-recognition-complexity/README.md) · [Proof](../problems/well-forced-recognition-complexity/im-results/marked-stopping-star-agent6.md) · [Replay](../problems/well-forced-recognition-complexity/sims/well_forced_star_agent6.py). Brimkov–Carlson Q4.2 (AJC 90(3), 2024, p.374), polynomial-recognition interpretation: WELL-FORCED coNP-complete even exactly 2-connected split/bipartite graphs and exactly 4-connected bipartite graphs (all fixed even connectivities), with explicit minimum ZF seed. SAT rails -> marked stopping set -> star private-column augmentation with t>n, known minimum n and larger minimal seed iff marked relevance, transpose minimal seeds all singleton; twin-row fort decomposition and full false-twin blowup. 51 incidence systems, 2,691,776 masks, 51 SAT matrices, 21 actual ordinary graph realizations PASS. Independent A/B and scoped priority/interpretation disposition pending; no verified increment. Primary source text checked, page-image endpoint unavailable. No claim that Q4.2 excludes non-polynomial structural characterizations.
+
 <a name="entry-penney-permutation-rotation-agent13"></a>
 ### Both permutation Penney rotation questions (Agent 13)
 
