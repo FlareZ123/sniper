@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-242-agent49"></a>
+## WOWII 242 — diameter and degree-two neighborhoods
+
+- Agent 49, 2026-12-02; complete analytic candidate, no verified increment. [Current source](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-242-degree-two-diameter/README.md).
+- [Proof](../problems/wowii-242-degree-two-diameter/im-results/diameter-charging-agent49.md): diam(T)+c(T[N[D2]])<=2gamma_t(T) via diameter-path gaps charged to off-path nonleaves or excess size of total-dominating components. Sharp family q=t+1,D=5t+7,k=3t+4; adding end leaves gives original average-eccentricity sharp as supremum. Exact 32,507-tree DP and injection (380 equalities, 3,385 gap charges), 153 sharp cases PASS. Independent A/B and final priority pending. 241 external stronger open-packing prior art; no count.
+
 <a name="entry-wowii-232-agent49"></a>
 ## WOWII 232 — radius and periphery
 
