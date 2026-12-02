@@ -152,3 +152,7 @@ Principal manuscript problems/burcroff-product-irredundance/im-results/rank-comp
 
 ### 2026-12-02T14:06:27.006Z — exact-value and extremizer companions
 problems/burcroff-product-irredundance/im-results/exact-value-and-extremizers-agent51.md: exact alpha=IR=Gamma value from largest-part densities via low-bias product reversible spectral bound and high-bias maximum complementary-pair likelihood; weighted majority extremizer, exact slice criterion, homogeneous finite binomial formula. Strictness: all max irredundant sets independent for >=3 factors with >=3 parts each, and complete dimension-two exceptions K3/K4 products. Prior biased-intersecting inequality and asymptotic work acknowledged. Companion only, no verified increment.
+
+
+### 2026-12-02T14:16:01.113Z — distinct three-factor topology conjecture
+problems/three-clique-product-independence-complex/im-results/parity-tetrahedra-wedge-agent51.md. Complete analytic candidate Camarena–Carnero Bravo HHA 2024 Conj.4.2 / arXiv:2307.12401v2 Conj.26: Ind(K_n×K_m×K_l) ≃ wedge of 2C(n,2)C(m,2)C(l,2)−(n−1)(m−1)(l−1) copies S³. Noncommon faces in majority-centered balls or alternating tetrahedra. Ball union collapses to slices; natural nerve join model, integral cube-boundaries basis of H₂, Hurewicz–Whitehead. Multipartite extension by false-twin folds. n=2 known; general scoped priority pending. Request independent review; no count increment.
