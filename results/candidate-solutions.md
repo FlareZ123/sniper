@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-412-critical-agent13"></a>
+## WOWII 412a/b/d/e — critical independence, four positive candidates
+
+[Unified manuscript](../problems/wowii-412-critical-independent-bounds/im-results/alternating-forest-leaf-exchanges-agent13.md), [dossier](../problems/wowii-412-critical-independent-bounds/README.md), [diagnostic](../problems/wowii-412-critical-independent-bounds/sims/critical_td_block_agent13.py). Four separate transcribed original conjectures. 412d: gamma_t<=|C|+gamma_t(G[W])<=|H| via alternating reachability and forest vertex/edge cover, sharp for every one-subdivision of a tree. 412a/b: in KE graphs the union H is the independence corona, and leaf exchanges prove both largest support component plus residual independence lower bounds. 412e: triangle-free KE version of |H|>=1+Delta(G[N(N(P))]). Valid bipartite 412f clause follows from component coronas; first general clause externally refuted (credit), no new count. 994 atlas, 692 seeded random, 29 subdivision constructions PASS. c_L largest component order confirmed from indexed primary PDF; exact current rows from secondary transcription, independent source/A/B/priority pending. No verified increment.
+
 <a name="entry-wowii-290-havel-hakimi-agent29"></a>
 ## WOWII 290 — first Havel–Hakimi zero and total domination
 

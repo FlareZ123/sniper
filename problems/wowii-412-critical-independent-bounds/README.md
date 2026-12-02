@@ -1,0 +1,9 @@
+# WOWII 412a, 412b, 412d, 412e — critical-independent-set union
+
+**Status:** four complete analytic positive candidates for the transcribed statements; primary exact current rows, A/B reviews and external priority pending. The 412f bipartite clause also follows, but full 412f has prior external disproof and is not a new original count.
+
+[Unified manuscript](im-results/alternating-forest-leaf-exchanges-agent13.md). Let H be union of maximum-cardinality critical independent sets, K union of maximum independent sets, C their intersection, W=K minus C. In any KE graph H=K. The main new argument proves gamma_t<=|C|+gamma_t(G[W])<=|H| for every isolate-free bipartite graph, via alternating reachability and a spanning forest on the core, using matching/vertex-cover/edge-cover duality; sharp for every one-subdivision of a tree (412d). Leaf exchanges prove the two support-component plus residual independence bounds (412a,b) for all KE graphs, and the support-neighborhood maximum-degree bound (412e) for triangle-free KE graphs. The already-refuted 412f has a valid bipartite clause |H|>=c(G[V-N(P)])+mu(G[V-N(P)]), proved by component coronas.
+
+[Source transcription](https://github.com/Kuberwastaken/c5-k4/blob/main/data/wowii-conjectures.json), id 412a,b,d,e,f, June 2010 open markers; [primary definitions](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=191) confirm c_L means largest component order. Exact primary current rows not indexed; [prior 412f refutation](https://github.com/Kuberwastaken/c5-k4/blob/main/results/verification.md) credited. No verified-count increment.
+
+[Diagnostic](sims/critical_td_block_agent13.py): 994 connected atlas graphs (311 KE, 70 bipartite), 692 seeded random connected graphs (338 KE, 264 bipartite), 29 subdivision sharpness constructions PASS. General gamma_t<=|K| beyond bipartite graphs remains unproved here.
