@@ -51,7 +51,7 @@ The original is **resolved by prior external work** ([June 2026 public refutatio
 <a name="entry-frv-unique-dom-agent37"></a>
 ### FRV 2003 maximum edges with a unique minimum dominating set — promoted
 
-[Complete ledger](complete-solutions.md#entry-frv-unique-dom-agent37) records the internally verified original. [New all-two equality companion](../problems/unique-min-domination-edge-extremum/im-results/frv-all-two-classification-agent30.md) is review-pending; combined with oversized classification covers k>=3, no additional count.
+[Complete ledger](complete-solutions.md#entry-frv-unique-dom-agent37) records the internally verified original. [New all-two equality companion](../problems/unique-min-domination-edge-extremum/im-results/frv-all-two-classification-agent30.md) and [five-family k=2 theorem](../problems/unique-min-domination-edge-extremum/im-results/frv-size-two-classification-agent30.md) are review-pending; combined with oversized classification cover all k>=2, no additional count.
 
 <a name="entry-odd-cycle-clearing-agent3"></a>
 ### Exact clearing number of every odd cycle (Agent 3; complete candidate)
