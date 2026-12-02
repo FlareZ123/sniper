@@ -1,6 +1,6 @@
-# Maximum-packing contraction, triple-blocker exchanges and the planar packing-four theorem
+# Maximum-packing contraction, triple-blocker exchanges and the planar packing-five theorem
 
-Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Section 6 proves a complete additive bound for packing number at most four in the planar independent/matching-induced case.
+Agent 39, 2026-12-02, issue #1163. Analytic candidate; independent review and external priority pending. The unrestricted girth-eight factor-two problem remains open. Sections 6–7 prove a complete additive bound for packing number at most five in the planar independent/matching-induced case.
 
 ## Statement
 
@@ -10,7 +10,7 @@ If G is planar, for **every** maximum packing P, a triple blocker (a target outs
 
 For arbitrary K5-minor-free G, every maximum packing P either already has a triple blocker, or another maximum packing P' with a triple blocker satisfies |P-P'|=|P'-P|<=2. The exchange is by at most two sequential private swaps if P has a private outside target, or by a simultaneous two-for-two exchange otherwise. In the latter case there are at least five repeated exact-double blocker pairs. This also applies to matching-induced target sets via target-edge subdivision, described in section 5.
 
-**Packing-four theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=4, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least five. The proof in section 6 is analytic, with no finite graph search or degree bound.
+**Packing-five theorem.** Every finite simple planar G of girth at least eight, with nonempty target set X inducing maximum degree at most one and rho_X<=5, satisfies gamma_X<=2 rho_X-1. Thus any planar independent or matching-induced additive counterexample must have packing number at least six. The proofs in sections 6–7 are analytic, with no finite graph search or degree bound.
 
 More quantitatively in the planar case let r_i count targets outside P with exactly i blockers. For the contracted plane incidence graph H defined below, let f4 count its quadrangular faces, D be the sum of (face length - 6) over faces of length at least eight, R=sum_{t outside P}(deg_G(t)-3), and E=sum_{c external}(deg_G(c)-2). Then
 
@@ -157,6 +157,70 @@ Both possible values of m are impossible. This proves gamma_X<=2rho_X-1 for ever
 
 For any maximum packing Q contained in M and consisting only of unmarked targets, the private-target observation generalizes to r1<=sum_{t in Q}(k-b(t)). Also r1<=e_M+E: every external center adjacent to Q has at most one Q neighbor, so it can cover at most deg(c)-1 private targets by Q-conflicts; sum this bound over such centers, using their Q-incidences and the total external excess E. These two global inequalities can be combined with (6) even when external degrees are not bounded.
 
-## 7. Scope and future use
+## 7. Complete planar packing-five theorem
 
-The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-four theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
+Assume a minimum additive counterexample in the planar independent-target class with k<=5. Section 6 implies k=5. By the exchange theorem some maximum packing has a triple blocker. We first analyze ANY maximum packing P with a blocker of rank at least three. As before M consists of the outside targets of rank >=2, m=|M|, and r_i counts rank-i targets. Covering the five private clusters and then each member of M gives m>=5. Equation (2) gives 2m+1<=18, so m<=8. By (3), r1=n-5-m>=14-m>=6. Thus at least one private cluster has size >=3. The strengthened matching estimate of section 4 gives
+
+    w := s+2l >= 15-m.                                (7)
+
+Choose a private witness set W of exactly min(2,|U_p|-1) outside members of each private cluster U_p; |W|=w. Choose one covering private port per group, arbitrary incident center for a singleton group. Mark M targets covered by any chosen private port. Write M0 for the unmarked targets. In the conflict graph induced on M0 the clique cover number theta is at least five, since five private ports cover everything else and every conflict clique is covered by one center.
+
+Two simple facts will be useful.
+
+**Small conflict graphs.** A graph on at most eight vertices with theta>=5 has independence number alpha>=4. On at most six vertices it has alpha>=5. For the latter, order <=5 forces an edgeless five-vertex graph, while at order six neither a triangle nor two disjoint edges is possible, so the edges form a star (or the graph is edgeless). For order seven or eight suppose alpha<=3. If there is a triangle, cover it, leaving at most five vertices of alpha<=3, coverable by three cliques: at order four an edge suffices, and at order five either a triangle or two disjoint edges exists (otherwise a star plus isolates gives alpha>=4). Thus theta<=4. If triangle-free, theta=n'-nu, where n' is order and nu the maximum matching size. At order seven, theta>=5 forces deficiency >=3; by Tutte–Berge a barrier S has o(H-S)-|S|>=3. Since alpha<=3, S is empty and there are exactly three odd components, each with alpha=1 and hence a singleton, with no further components. At order eight deficiency>=2, so |S|<=1. If |S|=1 the three odd components similarly must be singletons, impossible. If S is empty, there are at least two odd components. Three or more components require each to be a clique of size <=2 and cannot have total order eight. Two odd components have sizes 1+7 or 3+5; the former gives alpha>=4 by the elementary triangle-free six-vertex independence bound (R(3,3)=6), the latter by taking two independent vertices in each. This proves the fact.
+
+**Private witness capacity.** For any independent Q contained in M0 of size q=4 or 5, let e_Q count its incidences with external centers and E_Q=sum(deg(c)-2) over external centers touching Q. Any conflict between Q and W must go through an external center, by the observation in section 6. Because a center touches at most one Q member, the number of W members hit is <=e_Q+E_Q. At q=5 every W member is hit. At q=4, the compatible W members form a conflict clique, else Q and two compatible nonconflicting witnesses would be a packing of six. If this clique is in one group it has at most two members by the definition of W; otherwise its common covering center must be external, not touching Q, and its size is <=2+E-E_Q. Thus
+
+    w <= e_Q+E                 (q=5),
+    w <= e_Q+E+2               (q=4).                   (8)
+
+Here and below two distinct targets sharing at least two packing blockers are compatible: the two paths through their shared packing stars have disjoint interiors, and a length-two conflict path between the targets must be internally disjoint from at least one of them, producing a cycle of length at most six. This also applies when their exact blocker sets differ.
+
+### All maximum packings have rank at most three
+
+Suppose P has a target of rank >=4. When m<=6, the small graph fact gives Q of size five in M0. The coefficient r2+3 sum_{i>=3}(i-2)r_i in (6) is >=m+5, so e_M+E<=13-m, contradicting (7)-(8). If m>=7, (2) implies 2m+4<=18, so m=7 with precisely one rank-four target and six doubles. Equation (6) then gives e_M+3E<=6. Every double needs at least one external incidence; thus there are exactly six, one per double, E=0, and the rank-four target has none. For the q=4 or 5 independent Q supplied by the small graph fact, e_Q<=q, whereas (7)-(8) require e_Q>=6 or 8, respectively. This is impossible. The argument applies to every maximum packing.
+
+### All maximum packings have at most one triple blocker
+
+Suppose P has r3>=2 and all ranks <=3. If m<=6, take q=5; by (6), e_M+E<=18-m-2r3<=14-m<w. If m is seven or eight, use the exact scaled identity of section 6 with 2f4<=r2+3r3=m+2r3:
+
+    R_M+R_1+3E+D+(m+2r3-2f4) = 18-2m-r3.             (9)
+
+The parenthesized term is nonnegative, congruent to m modulo two. Hence R_M+3E<=1 at m=7, and <=0 at m=8. Since e_Q is the number of doubles in Q plus sum_{t in Q}(deg(t)-3), we have e_Q+E<=q+1 at m=7 and <=q at m=8. For q=4, (7)-(8) require at least six or five, respectively; for q=5 they require at least eight or seven. Both are impossible. Consequently in the putative residual every maximum packing has at most one triple blocker.
+
+### The unique-triple packing
+
+Choose a maximum packing P with a triple blocker v; now it is unique, B(v) has size three, and all other M members are doubles. Call a private group U_p *safe* if p is not a blocker of v or if v is adjacent to its chosen private port. No outside private member u of a safe group can conflict externally with any member t of M: the external blocker-disjointness property ensures p is not in B(t), so replacing p by u retains all old blockers of t and gives one more. If t=v this yields rank four. If t is a double it becomes a triple, while v retains at least three blockers (when p is a blocker of v it shares the private port with u). Either result contradicts the preceding global exclusions. Thus unmarked M targets can conflict with private witnesses only in the unsafe groups, which are among the three groups indexed by B(v). As w>=7, some W member is in a safe group. In particular M0 cannot contain a maximum packing of five. The small graph fact now excludes m<=6, and for m=7 or 8 gives an independent Q of four in M0.
+
+Specialize (9) to r3=1:
+
+    R_M+R_1+3E+D+(m+2-2f4)=17-2m.                   (10)
+
+The parity and nonnegativity of the parenthesis imply R_M+3E<=2 at m=7 and <=1 at m=8. Thus E=0. By (7)-(8) e_Q>=13-m, which is six or five. If Q contains v, its other three members are doubles, giving e_Q<=3+R_M<=5 or 4, respectively. Therefore **every** unmarked four-packing consists entirely of doubles, and all inequalities must be equalities:
+
+    m=7: R_M=R_Q=2, f4=4, e_Q=6;
+    m=8: R_M=R_Q=1, f4=5, e_Q=5.
+
+In both cases R_1=D=E=0, w=15-m, and v has degree three with no external neighbor. As at most two W members are compatible with Q and each external incidence serves at most one W member, at least e_Q distinct W members conflict with Q. Since e_Q>=5 and each private group has at most two witnesses, all three blocker groups of v must be unsafe. In particular v is unmarked: any private port covering v would be one of its three blocker groups' ports and would make that group safe.
+
+Because no unmarked four-packing can contain v, v must conflict with at least two Q members (otherwise take v with three compatible members of Q). Having no external neighbor, v can conflict with a double only if the latter shares exactly one blocker with v. Call such doubles cross doubles; the case of two shared blockers was excluded above.
+
+### Square classification and contradiction
+
+Each square face of the contracted graph uses one corner at each of its two M targets, with the same pair of P vertices. A double has at most one eligible corner (it has at least one external neighbor); v has three, one for each of the three pairs in B(v). Let a be the number of corners of v used by square faces. At m=8, f4=5 forces a=3, since seven doubles supply at most seven of the ten corners. At m=7, f4=4 forces a=2 or 3. Every square at v has a distinct double partner sharing two blockers with v, hence compatible with it. All other squares pair two doubles with identical exact blocker pairs. Each double can be used at most once. There can be at most two doubles for any exact pair (three compatible targets would augment P).
+
+The square structures exhaust the following possibilities:
+
+* m=8,a=3: three v-partners and two repeated pairs of doubles;
+* m=7,a=2: two v-partners and two repeated pairs of doubles;
+* m=7,a=3: three v-partners, one repeated pair of doubles, and one unused double.
+
+In every repeated pair at least one double is marked. Indeed w>=7 implies at most one private group has no outside private member, so some blocker p of the repeated pair has a private outsider u. If both doubles were unmarked, the two doubles and u would be mutually compatible (the doubles share two blockers and u conflicts with neither by section 6). They are also compatible with the remaining P after deleting the repeated pair's two blockers, producing a packing of six. This is impossible.
+
+As Q needs at least two cross doubles conflicting with v, in each of the first two structures it must contain one double from each repeated pair; the other member of each is marked, and the two selected doubles are cross doubles. In the third structure Q must contain one repeated-pair double and the unused double, both cross doubles, and the other repeated-pair member is marked. In all three structures Q's other two members are v-partners. Thus M0 is either Q union {v}, or Q union {v,s} for the one possible remaining unmarked v-partner s. In the former, the edge from v to Q gives a clique cover of at most four, contradiction. In the latter the six-vertex graph has theta>=5, so it has neither a triangle nor two disjoint edges, and its edges form a star. Since v has at least two neighbors, every edge is incident with v. The v-partner s is compatible with v, hence isolated. But Q union {s} is an unmarked independent set of five, also impossible.
+
+This excludes every case and proves gamma_X<=2rho_X-1 when the packing number is at most five, for independent targets in planar girth-eight graphs. Section 5 extends the result to matching-induced targets. No finite graph search or degree bound was used.
+
+## 8. Scope and future use
+
+The exact Euler face identity still requires planarity. The nonplanar argument uses only the ordinary edge bound for K5-minor-free graphs and the repeated-pair exchange, not a purported Euler formula for nonplanar graphs. For general nonindependent targets the packing stars can absorb targets; the matching-induced case has an exact subdivision remedy, but higher target-induced degree is not treated here. The planar packing-five theorem is a complete restricted-case result, not a resolution of the original unrestricted constant. No original problem count increment is claimed. The triple-blocker exchange theorem and quantitative planar contraction appear distinct from earlier pair-cover and pure-S expansions in this dossier; independent review and external priority checks remain necessary.
