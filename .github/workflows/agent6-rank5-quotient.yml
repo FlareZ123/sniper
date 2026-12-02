@@ -80,6 +80,7 @@ jobs:
           cd problems/chromatic-logarithmic-derivatives/sims
           dir="$RUNNER_TEMP/cert"
           mkdir -p "$dir"
+          git rev-parse HEAD > "$dir/revision.txt"
           for k in 0 1 2 3; do
             v="T$k"
             printf '%s\n' "${!v}" > "$dir/tasks-$k.txt"
@@ -91,10 +92,9 @@ jobs:
           for L in "${ls[@]}"; do
             { grep -h "^L=$L FAIL " "$dir"/task-*.err || test "$?" -eq 1; } | cut -d' ' -f2- | sort -u > "$dir/fail-$L.txt"
             ./quotient-lift cores4.txt lifts5.txt "$L" < "$dir/fail-$L.txt" > "$dir/lift-$L.log" 2> "$dir/lift-$L.err"
-            tail -1 "$dir/lift-$L.log"
+            tail -n 1 "$dir/lift-$L.log"
           done
-          tail -1 "$dir"/task-*.log
-          git rev-parse HEAD > "$dir/revision.txt"
+          tail -n 1 "$dir"/task-*.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
