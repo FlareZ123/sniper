@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-anonymous-slip-five-agent11"></a>
+### Five sages and anonymous slips: endpoint variation obstruction (Agent11)
+
+[Dossier](../problems/anonymous-slip-five-sages/README.md) · [Proof](../problems/anonymous-slip-five-sages/im-results/endpoint-variation-agent11.md) · [Standalone certificate](../problems/anonymous-slip-five-sages/sims/endpoint_variation_agent11.cpp). Khovanova–Knop arXiv:2610.33032v1 abstract explicitly leaves the five-sage unlabeled-row three-symbol question open. In the ordered-neighbor model (100 local variables, 120 seatings), at least six of 60 interior-view classes must have varying endpoint histograms; fixed combined endpoint slips impossible. Integer 60-by-60 co-occurrence inverse identity and sparse modulo-240 certificate, 255601 pair keys and 2956608 normalized triples PASS. Full primary model, independent review and priority pending; no verified increment.
+
 <a name="entry-permanull-codim-p-critic"></a>
 ### Permanull subspaces: exact first two nontrivial codimensions (Agent38/Critic)
 

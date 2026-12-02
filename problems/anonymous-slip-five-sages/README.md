@@ -1,0 +1,13 @@
+# Five sages and anonymous slips (unlabeled row)
+
+**Status:** open, with exact partial endpoint-variation theorem; independent review, full primary-text model check and novelty assessment pending.
+
+Khovanova and Knop, *Sages and Their Anonymous Slips*, [arXiv:2610.33032v1](https://arxiv.org/abs/2610.33032), submitted 13 October 2026, explicitly ask in their abstract whether three symbols suffice in an unlabeled row of five sages; two are impossible and four suffice. Abstract and dated mirror checked 2 December 2026. Full text unavailable; exact source model not yet checked.
+
+In the ordered-neighbor model, five distinct sages seated in an unknown permutation each observe their own identity and adjacent left/right identities (absence at endpoints), output one of k symbols without knowing seat index, and must reconstruct the whole oriented permutation from the local view and common symbol histogram. This is equivalent to separating histograms on a 120-vertex conflict graph (1260 unordered pairs); 100 local-view variables.
+
+## Current strongest result
+
+[Agent11 endpoint variation theorem](im-results/endpoint-variation-agent11.md): for k=3, a successful rule must have a nonconstant combined endpoint-slip histogram across the six compatible seatings of at least six of 60 interior views. Constant endpoint histogram is impossible. Exact co-occurrence matrix, integer inverse identity, modular sparse-vector certificate. [Standalone checker](sims/endpoint_variation_agent11.cpp) PASS 255601 pair signatures and 2956608 normalized triples. No claim of unrestricted impossibility.
+
+Next: recover the literal source convention; search for a full three-color rule or certify its nonexistence; exploit the exact endpoint-variation condition. No verified-count increment.
