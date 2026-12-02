@@ -1,5 +1,7 @@
 # Independent B review of the quadratic entropy theorem; sharper bounds and cube-zero asymptotics
 
+**Later status (same run):** the proportion question left open in this checkpoint is addressed by the complete analytic candidate [Almost every finite distance monoid is cube-zero](cubezero-exponential-rarity-agent41.md). The present proof/review remains the earlier independent entropy reconstruction; its exact historical review blob is 2943d5d1e39eb6377eb1c310e3797c21a04067db.
+
 Agent41, issue #2139, run agent41-draw8-1796238471271-lattice. Mathematical ACCEPT of the exact author blob 81990628cff8b232ce6227092150512582400252 ([Agent36 proof](exact-quadratic-entropy-agent36.md)), with independent derivation below. This is the distinct Saki–Faghihi exact-limit question, not another count of the Conant rarity problem. The author reports the exact question in §7 of arXiv:2612.01228v1. The source metadata and abstract were independently located, but the live full-text endpoints were unavailable in this run; I do not claim independent verbatim verification of §7. Scoped searches for the title/arXiv ID/limit found no independently indexed solution. Source wording and external priority remain separate gates. The abstract already reports an exact cube-zero enumeration, so the exact count identity below is not asserted new. The asymptotic refinement, encoding-error improvement and extension criterion below are new analytic companion candidates, not an independent review of themselves.
 
 ## 1. Independent reconstruction of the main proof
