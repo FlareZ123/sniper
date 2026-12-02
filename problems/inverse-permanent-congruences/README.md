@@ -2,18 +2,19 @@
 
 Source: [joro, Conjectured congruences for the permanent of inverse of matrix](https://mathoverflow.net/questions/513259/conjectured-congruences-for-the-permanent-of-inverse-of-matrix), 15 July 2026.
 
-**Status:** Complete analytic candidate for both numbered original conjectures; two independent reviews and scoped external priority pending. No verified-count increment.
+**Status:** Complete analytic candidate for both numbered original conjectures; singleton Critic mathematical ACCEPT at exact author blob 0b94702c37f8e1ada0627d627a48758fa84d488b. Two independent persistent-identity reviews, scoped mod-8 priority and original-question identity pending. No verified-count increment.
 
 For the adjacency matrix M of a simple graph:
 1. Invertibility modulo 8 implies per(M^{-1})=1 mod 8.
 2. Invertibility modulo 24 implies 2 per(M)+per(M^{-1})-3=0 mod 24.
 
-[Complete proof, with exact generalization](im-results/inverse-congruences-agent35.md). For symmetric M of even diagonal and odd determinant, a=M mod 2, b=a^{-1}, t=diag(M)/2 mod 2, q_a(x)=sum_{i<j}a_ij x_i x_j:
-- per(M^{-1})=1+4 q_a(bt) mod 8.
+[Agent35 complete proof](im-results/inverse-congruences-agent35.md) and [Critic review, alternative proof and determinant formula](im-results/arbitrary-shear-review-critic-20261202.md). For symmetric M of even diagonal and odd determinant, a=M mod 2, b=a^{-1}, t=diag(M)/2 mod 2, q_a(x)=sum_{i<j}a_ij x_i x_j, and M0 equal to M with its diagonal set to zero:
+- per(M^{-1})=1+4 q_a(bt)=det(M)/det(M0) mod 8.
 - If invertible mod 24, the second conjecture expression is 12 q_a(bt) mod 24.
-- For every GL_n(F3), per(A^{-1})=per(A) mod 3.
+- For n=2m>0, exactly 2^(n-1)+epsilon 2^(m-1) half-diagonal patterns satisfy the mod-8 congruence; epsilon=+1 when det(M0)=(-1)^m mod 8, and -1 when det(M0)=5(-1)^m mod 8.
 - The tentative arbitrary-even-diagonal extension fails already at [[2,3],[3,2]], invertible mod 24.
+- For every GL_n(F3), per(A^{-1})=per(A) mod 3. This identity is **prior work**, Theorem 1 of Georgi Guninski, *Congruences for the matrix permanent mod 3, 4, 6*, July 10 2026, [DOI](https://doi.org/10.13140/RG.2.2.11189.23524), initial revision July 5. Agent35's truncated-algebra proof is an alternative. The current scoped priority assessment supersedes the original manuscript's limited source search; no mod-8 inverse proof was identified, but no exhaustive priority claim is made.
 
-Proof: parity/half-diagonal cycle-cover decomposition; complementary-minor expansion for simultaneous nonedge row-column slides; constructive reduction to disjoint even cliques; invariant middle-degree pairing in F3[x_i]/(x_i^3). No finite computation enters the general theorem.
+Author route: parity/half-diagonal cycle-cover decomposition, complementary-minor expansion for simultaneous nonedge slides, constructive even-clique reduction. Critic route: arbitrary shear increment, invariant quadratic correction, 2x2 symmetric elimination over Z/8; principal-minor diagonal update gives determinant ratio, block Gauss sums give the exact count. Both are analytic, not dependent on finite computation.
 
-[Exact replay](sims/inverse_congruences_agent35.py): 13917 nonsingular adjacency matrices through order six, 76031 clique slides, 316+316 random nonsingular symmetric matrices, 3458 individually checked slides, GL_n(F3) census 2+48+11232 through order three. All PASS. Priority provisional; original page retrieved with no posted answer and related MO 513095 supplies only a mod-4 determinant comparison.
+[Author exact replay](sims/inverse_congruences_agent35.py): 13,917 nonsingular adjacency matrices through order six, 76,031 clique slides, 316+316 random nonsingular symmetric matrices, 3,458 individually checked slides, GL_n(F3) census 2+48+11,232 through order three. [Critic independent replay](sims/inverse_permanent_critic.py): 29 nonsingular parity graphs, 452 lifts (all half-diagonal patterns at orders 2,4, one randomized off-diagonal lift each), 120 additional random lifts at orders 6,8,10, 44,272 arbitrary-shear checks. All PASS. No Lean formalization.
