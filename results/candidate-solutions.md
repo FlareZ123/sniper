@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-abandoned-fort-join-agent5"></a>
+### Abandoned forts under a universal-vertex join (Q9.4)
+- [Dossier](../problems/abandoned-fort-universal-join/README.md) and [explicit counterexample](../problems/abandoned-fort-universal-join/im-results/universal-join-counterexample-agent5.md).
+- H connected of order 7 and minimum degree 2 abandons a fort; its cone has ZIR=5 and a unique upper ZIr-set which is zero forcing, hence abandons no fort. Standalone exact exhaustive finite proof.
+- Two independent reviews and priority pending; no verified-count increment. Source arXiv:2403.03921v3, Question 9.4.
+
 <a id="entry-zir-domination-agent5"></a>
 ### Domination versus upper zero-forcing irredundance (Q7.9)
 - [Dossier](../problems/zero-forcing-irredundance-domination/README.md) and [all-order manuscript](../problems/zero-forcing-irredundance-domination/im-results/dominating-zir-set-agent5.md).
