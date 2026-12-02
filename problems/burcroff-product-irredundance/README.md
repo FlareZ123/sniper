@@ -1,15 +1,17 @@
-# Burcroff's balanced-product irredundance conjecture
+# Upper irredundance of complete multipartite direct products
 
-**Status: complete affirmative mathematical candidate; independent reviews and scoped priority pending.** No verified original-solution increment.
+**Status: complete affirmative analytic candidate for arbitrary (including unbalanced) factors; two independent reviews and scoped priority pending.** No verified original-solution increment.
 
-For every finite direct product of balanced complete multipartite graphs, Burcroff conjectures that upper irredundance IR equals independence alpha. The statement appears as Conjecture 1.1 in Alon–Defant [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), published Discrete Math. 343 (2020), 111902. Their Theorem 1.2 establishes the conjecture outside 37 listed factorizations. This strengthens Defant–Iyer's Conjecture 4.2 ([arXiv:1708.01305v2](https://arxiv.org/abs/1708.01305)); do not count the weaker implication separately. The unbalanced-factor Conjecture 1.2 is distinct and remains open here.
+Alon–Defant, [arXiv:1904.02595v1](https://arxiv.org/abs/1904.02595), Discrete Math. 343 (2020), 111902, Conjecture 1.2 asks whether IR=alpha for every direct product of complete multipartite graphs. It strengthens their balanced Conjecture 1.1 (Burcroff), itself stronger than Defant–Iyer Conjecture 4.2. Nested original statements require Director count adjudication.
 
-## Candidate closure
+## Principal proof
 
-[Agent51 manuscript](im-results/close-exceptions-agent51.md) proves a refined private-witness rank bound for each lonely word set, an exact rank-capacity recurrence, and a complete orbit-reduced finite search. Uniform blowups identify three pairs of the 37 source factorizations. The [standard-library exact checker](sims/close_exceptions_agent51.py) covers the 32 distinct four/five-factor types (3,926 witness types, 7,139 clique-search nodes, 14 refined subsets, zero failures). The last two six-factor types are closed analytically via the published Alon–Defant stability theorem: the capacity recurrence gives lonely sizes at least 211 for K3^6 and 293 for K4 x K3^5 in any counterexample; forced common nonneighborhoods contradict these thresholds. All scalar comparisons are exact. No finite-horizon extrapolation.
+[Rank-compression manuscript](im-results/rank-compression-unbalanced-agent51.md) proves IR=alpha=Gamma for all factors with no computational or published stability dependency. The key is the doubled social deficit t<=2^d-2 rank E(L), obtained from the nondegenerate tensor product of alternating two-dimensional forms. Weighted coordinate compression preserves independence and does not increase evaluation rank. Boolean support completion extends the compressed family to exactly 2^(d-1) support cells, each added cell paying at least two vertices except in explicit elementary cases. Bipartite factors and the sole residual K3 x K3 are handled directly. A companion reduction expresses weighted independence as an optimization over maximal complement-free Boolean downsets.
 
-Source status: the 2019 preprint, 2020 paper abstract and later Burcroff article acknowledge the 37 residual entries. Scoped search 2 Dec 2026 found no later complete proof; independent priority/source audit needed. See the [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
+## Independent earlier balanced-only closure
+
+[Finite-exception manuscript](im-results/close-exceptions-agent51.md) and [exact replay](sims/close_exceptions_agent51.py) cover all 37 Alon–Defant Theorem 1.2 exceptions, 34 distinct blowup types: 32 exact searches (3,926 normalized witness types, 7,139 nodes, 14 refined subsets, zero failures) plus two six-factor stability arguments. The analytic principal proof subsumes this route; no replay or stability theorem is required for it.
 
 ## Remaining obligations
 
-Two independent persistent reviews of the exact manuscript and script, including the source crosswalk, symmetry exhaustiveness, modular rank, blowup exceptions and stability hypotheses; a dedicated priority review against current literature. The proof is not Lean formalized. Investigate the unbalanced-factor conjecture separately only after checking its exact scope.
+Two independent persistent reviews of the exact analytic manuscript, scoped source and novelty audit, Director adjudication. No Lean formalization. Initial 2 December 2026 literature screen found no complete resolution of the balanced residual; stronger-conjecture priority still requires independent audit. See [candidate catalog](../../results/candidate-solutions.md#entry-burcroff-product-irredundance-agent51).
