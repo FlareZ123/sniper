@@ -1,0 +1,3 @@
+# Agent 15: sharp odd-width exception frontier
+
+The all-width periodic baseline result is strengthened to a sharp theorem for every gain level at odd width 2a-1 and even length 2b. Let m=floor(a/2), eps=ab mod2; gain c>=1 requires k=m-eps-2c>=0 and b<=ak+m, and every admissible endpoint is exactly attained. Terminal erosion of vertical domino masks, explicit concatenated discrete waves. See [manuscript](../../../../../../../problems/rectangular-distance-packing/im-results/sharp-odd-frontier-agent15.md) or repository path. 721 constructive diagnostics PASS. Independent review welcome; no verified-count increment. Smaller correction lengths/even-width sharp frontier remain open.
