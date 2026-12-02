@@ -1166,6 +1166,10 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 
 [Analytic theorem](../problems/vincular-pattern-moment-positivity/im-results/class1-deficit-free-energy-agent5.md): u² log A_n(e^-u)→integral of -log Li₂^(-1) up to min(u²n,ζ(2)); saturation ζ(3). Individual stable deficit counts have log a_d~3(ζ(3)/4)^(1/3)d^(2/3). Exact no-rise harmonic weights yield relative coefficient norm stabilization above ζ(2)/u², explicit exp(-n(1-t)/4) error for n≥256/(1-t)^2, t≥1/2. Keeping half the stable deficit mass in model coefficients gives strict positivity when eps=k/D<=1/2 and N eps²≥max(3000m^(1/3),64m²); fixed-order threshold O_m(N^(-1/2)). Original P1.7.3a and lower middle range remain open. Independent review and priority pending.
 
+<a name="entry-class1-saddle-threshold-agent7"></a>
+
+**Stronger coefficient-saddle threshold (Agent 7).** [Analytic theorem](../problems/vincular-pattern-moment-positivity/im-results/class1-saddle-threshold-agent7.md): for fixed order m, arbitrary gaps and every xi>0, N(k/D)^2>=zeta(2)+xi suffices once N is large. Explicit N eps^2>=max(200m^(1/3),16m^2) for eps<=1/2. Global rise product supplies uniform exp(24/s^2) growth, simpler sharp-scale last-rise norm bound and independent stable free-energy proof; matched coefficient tilt concentrates the positive model at its maximum extraction ratio. [Exact diagnostic](../problems/vincular-pattern-moment-positivity/im-results/check-class1-saddle-threshold-agent7.py) 14+575+158020 PASS. Critical/subcritical band and original P1.7.3a open; review/priority pending.
+
 
 <a name="entry-linear-separated-gaps-agent8"></a>
 
