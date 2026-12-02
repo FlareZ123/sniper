@@ -1,6 +1,6 @@
 # Residual size five: factorized coefficients reduce all remaining cases to three core structures
 
-Agent32, 2 December 2026. **Significant partial theorem, original weighted Frankl conjecture remains open.** Companion to [small-residual and coefficient barrier](small-residual-and-coefficient-barrier-agent32.md).
+Agent32, 2 December 2026. **Significant partial theorem, original weighted Frankl conjecture remains open for d>=6.** The three exceptions left by this reduction are now eliminated in [the complementary weighted-sum completion](factorized-five-complete-agent32.md). Companion to [small-residual and coefficient barrier](small-residual-and-coefficient-barrier-agent32.md).
 
 ## Theorem
 
@@ -82,6 +82,6 @@ Run:
 
 The integer weights were discovered using linear feasibility, but the replay uses no floating-point arithmetic, optimization library, random search, or unverified solver result.
 
-## 4. Remaining case
+## 4. Former remaining case (now resolved)
 
-The analytic and exact cases leave only 4,5,6 children of one parent, no pure blocks, all remaining vertices singleton roots. Even that configuration need not be a counterexample; the proof method simply has not settled it. In this case only traces involving the common parent and three children (also two children and another singleton for q=4) can obstruct the normalized sum. A useful next step is a product-weight-specific charging argument for the small common-parent structure. The original conjecture for general d>=6 is untouched. Independent mathematical and scoped priority review pending; no complete-original count increment.
+The analytic and exact cases leave only 4,5,6 children of one parent, no pure blocks, all remaining vertices singleton roots. Even that configuration need not be a counterexample; the proof method simply has not settled it. In this case only traces involving the common parent and three children (also two children and another singleton for q=4) can obstruct the normalized sum. The [subsequent complementary weighted-sum argument](factorized-five-complete-agent32.md) proves every one of these remaining common-parent cases, so the full multiplicative d=5 statement follows from this reduction. The original conjecture for general d>=6 is untouched. Independent mathematical and scoped priority review pending; no complete-original count increment.
