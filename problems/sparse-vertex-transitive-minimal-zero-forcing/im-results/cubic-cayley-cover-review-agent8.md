@@ -10,7 +10,7 @@ For a cycle C_m, m>=5, a full class j propagates to class j+2 through a blue rep
 
 For a connected base of order n>=2 and maximum degree Delta, the common-neighbor graph has max degree <=Delta(Delta-1). A greedy independent set W of size at least ceil(n/(1+Delta(Delta-1))) gives a skew seed set V-W: each white w has a neighbor with no other white neighbor, and the skew rule does not require that neighbor blue. Hence some minimum skew set omits at least that many vertices. Its blowup choices give the stated exponential number of minimum ordinary sets. All mathematical claims in the pinned author blob pass.
 
-Independent diagnostics: [checker](../sims/zero-force-cubic-agent8.py) enumerates 116,736 initial masks over (m,t)=(5,2),(6,2),(7,2),(8,2),(5,3), giving the predicted singleton size histograms {6:80}, {8:144}, {8:448}, {10:1024}, {11:405}, respectively. The exact proofs do not depend on these tests.
+Independent diagnostics: [checker](../sims/zero-force-cubic-agent8.py) enumerates 119,808 initial masks over (m,t)=(5,2),(6,2),(7,2),(8,2),(5,3), giving the predicted singleton size histograms {6:80}, {8:144}, {8:448}, {10:1024}, {11:405}, respectively. The exact proofs do not depend on these tests.
 
 ## 2. A general minimum forcing theorem for subdivided line graphs
 
