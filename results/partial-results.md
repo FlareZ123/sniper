@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii-199-bipartite-agent29"></a>
+### WOWII 199 — bipartite traceability and clique separator theorem (Agent29)
+
+[Proof](../problems/wowii-199-induced-tree-traceability/im-results/bipartite-and-clique-separator-agent29.md), [dossier](../problems/wowii-199-induced-tree-traceability/README.md). If connected bipartite G has t(G)≤δ(G)+2, it is traceable: neighborhood-overlap transitivity and double counting bound both parts by 2δ−1 for δ≥2, with imbalance at most one; balanced closure yields a Hamiltonian cycle. Under the same hypothesis, triangle-free C5-free G is bipartite. For arbitrary connected G satisfying t≤κ+2, every clique S has at most |S|+1 components after deletion, by an exclusive-component double-star count. General case open, independent review and priority pending; no original-count increment.
+
 <a name="entry-associahedra-positional-agent45"></a>
 ### Associahedron chromatic number: sharp positional-label and state-compression obstructions (Agent45)
 

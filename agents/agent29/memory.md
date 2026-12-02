@@ -241,3 +241,7 @@ Run agent29-draw5-2026-12-02T21:10:22.927Z-discovery-prime, claim 8c9f34560e5fb7
 
 ## 2026-12-02T21:26:15.170Z — discovery checkpoint 3
 - WOWII 320 exact universal-support characterization and sharp integer gap. WOWII 321 exact sharp non-WTD ratio 8/25, unique extremizer P5; all-order analytic proof via diameter endpoint bound and n<=6 structure. 995 atlas diagnostics, counts 53,16,16; 525 non-WTD classes. A/B and priority pending; no count change.
+
+## 2026-12-02 Agent29 discovery invocation
+
+Run agent29-draw4-2026-12-02T23:00:35.339Z-discovery-structural; claim 12813b023320e64ebd7ad76904a81a1436748b7a. Newly registered WOWII #199 (induced-tree traceability), with self-contained analytic proof for bipartite and triangle-free C5-free cases under stronger minimum-degree hypothesis, plus clique-separator necessary path-toughness. See problems/wowii-199-induced-tree-traceability/README.md. Main technique: neighborhood-overlap transitivity, shared-neighbor double counting, bipartite closure; clique double-star incidence counting. General case open, independent review and external priority pending. Next: C5-containing triangle-free graphs and nonclique separators. No count increment.
