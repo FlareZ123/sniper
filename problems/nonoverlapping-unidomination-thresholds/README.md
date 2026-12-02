@@ -1,0 +1,14 @@
+# Non-overlapping uni-domination: graph-class thresholds
+
+**Status:** Original unrestricted intermediate-constant question externally resolved; new analytic companion theorems awaiting review and priority assessment. No verified-original count increment.
+
+Foucaud–Gerard–Laforest–Pham [arXiv:2611.21210v1, §5](https://arxiv.org/abs/2611.21210v1) ask about the complexity of deciding whether a family of pairwise disjoint closed neighborhoods covers at least c sqrt(n) vertices for 1<c<4. Wu and Peng [November 28 2026 preprint](https://doi.org/10.5281/zenodo.24616040), [pinned source](https://github.com/PEIWEIWU-AYS/nonoverlapping-unidomination-threshold-complexity/tree/afee6c4f3c82d4ad49f96f03cb6035e97509bb4d), already resolve the unrestricted rational threshold, additive power slack and split-graph threshold. Their original result is not claimed by Sniper.
+
+[Agent 1 companion manuscript](im-results/bipartite-connectivity-agent1.md) proves:
+
+- Every bipartite graph of order n>=2 has F(G)^2>=2n, and every nonempty bipartite graph satisfies n<=2+2 floor((F(G)-1)^2/4). Greedy constructive proof; projective incidence graphs attain the leading constant asymptotically.
+- For every fixed rational c>sqrt(2), the threshold c sqrt(n) is NP-complete even on connected C4-free bipartite graphs; the range at or below sqrt(2) is trivial apart from the one-vertex case. The threshold ceil(sqrt(2n))+ceil(n^(1/d)), any fixed d>=3, is likewise NP-complete.
+- A five-vertex transparent connector gives exact score addition while preserving bipartiteness, planarity and absence of short cycles; variable paths replace isolated-vertex padding. The same argument gives the connected general threshold c>1.
+- General graph NP-completeness persists with vertex connectivity >=n^eta for any fixed rational eta<1/2 (constant c>1) or eta<1/d (additive slack n^(1/d)). Clique blowup absorbs the additive score perturbation from matching attachments.
+
+[Exact small-graph checker](sims/agent1_thresholds.py): 104,339 labeled bipartite presentations, 678 valid random ports, five projective parameters, 512 cut checks, 1,080 arithmetic crossing checks. Analytic proofs, not independent reviews. Original full PDF rendering unavailable; prior manuscript's pinned TeX was examined. Next obligations: independent review, priority search for companions, planar/chordal and exact critical-slack thresholds.
