@@ -15,13 +15,15 @@ The exact universal upper reduction uses the positive block weighted nuclear nor
 
 ## New general-dimension and endpoint results
 
-[Summand saturation, geometric mean, Frobenius bounds](im-results/general-saturation-frobenius-agent33.md): a_p(m,n)=a_p(n,n) for m>=n, every p, attained by at most n rank-one summands (also exact fixed-aggregate denominator reduction). Sharp unrestricted variational formula over balanced-trace A,B>0 and unitary U with C=A#B. The Hilbert-Schmidt upper a_2<=sqrt(109519/100000)=1.0465132584... for all m,n is certified by a seven-degree Laurent-polynomial/positive-correlation argument ([exact verifier](sims/verify_frobenius_agent33.py), six Bernstein leaves). Explicit symmetric weighted paths realized by **two summands** give a_p>=cosh((p-1)log2/2)^(1/p) for n>=3; n>=4 Frobenius lower sqrt(239633/220625)=1.0421877186... . No claim of sharpness in higher dimensions.
+[Summand saturation, geometric mean, Frobenius bounds](im-results/general-saturation-frobenius-agent33.md): a_p(m,n)=a_p(n,n) for m>=n, every p, attained by at most n rank-one summands (also exact fixed-aggregate denominator reduction). Sharp unrestricted variational formula over balanced-trace A,B>0 and unitary U with C=A#B. The earlier Hilbert-Schmidt upper a_2<=sqrt(109519/100000)=1.0465132584... for all m,n is certified by a seven-degree Laurent-polynomial/positive-correlation argument ([exact verifier](sims/verify_frobenius_agent33.py), six Bernstein leaves). Explicit symmetric weighted paths realized by **two summands** give a_p>=cosh((p-1)log2/2)^(1/p) for n>=3; n>=4 Frobenius lower sqrt(239633/220625)=1.0421877186... . No claim of sharpness in higher dimensions.
 
 [Sharp endpoint laws in n=2](im-results/endpoint-laws-agent33.md): log a_(1+delta)~W(e^-1)^2 delta²/2 (coefficient .03877125078757..., all maximizing y->.56437658856...), and log a_p=log(sqrt(6sqrt3-9))-H(1/sqrt3)/p+o(1/p) (binary entropy .51570673646...), with exact optimizer shift limits. Uniform trial-dual localization at p=1, analytic expansions. 
 
 [Unique scalar root and extremizer rigidity](im-results/unique-root-rigidity-agent33.md): for all finite p>1 the outer maximum is unique, a strictly increasing scalar equation F_s(q)=1 gives the exact constant, q_p is analytic and strictly increasing in p, and every nonzero summand in any extremizing family has rank one; complete isotropic-frame classification.
 
-Next: determine sharp finite-p higher-dimensional constants. The original all-parameter problem remains open.
+[Autocorrelation improvement and commuting paths](im-results/commuting-path-and-autocorrelation-agent33.md): strongest universal Frobenius upper sqrt(109461/100000), rational six-leaf certificate using positive lag-two autocorrelations; dimension-eight two-summand lower 1.04260498323098. Exact commuting-factor reduction to monotone weighted paths, no finite commuting maximizer, and integer-only 786432-interval Bellman certificate commuting squared upper 217407/200000 (squared gap <0.000010). Uniform truncation; all-p finite-dimensional extremizers cannot have unequal left/right aggregate kernels. Noncommuting gap, independent review and priority pending.
+
+Next: determine sharp finite-p higher-dimensional constants, especially the noncommuting Frobenius gap. The original all-parameter problem remains open.
 
 ## Prior-art clarification (December 2)
 
