@@ -4,7 +4,8 @@
 - **Complete analytic candidate:** associative magma proportion DM(n)/R(n) <= exp(-n²/200) eventually. This resolves original Conant 5.1.8(a), assuming independent review; source parts (b) and (c) already respectively proved/disproved by earlier work.
 - **Two distinct additional complete candidates:** integral magmas IS(n)=o(R(n)) and integral monoids IM(n)=o(DM(n)), explicitly posed p.145; stronger IS(n)=o(DM(n)). Arrangement gives IS(n)<=(3e²n)^n.
 - [Proofs and exact replay](im-results/exponential-rarity-agent3.md), [replay source](sims/monoid_encode_agent3.py). The counting uses indecomposable translations, threshold and compressed rank encoding, two classical plane-partition products, exact log separation. Also determines the quadratic logarithmic exponent of cube-zero t-norms.
-- Remaining: IM(n)=o(IS(n)), exact unrestricted entropy constant and cube-zero proportion not resolved. Independent mathematical reviews and external priority pending; no verified increment.
+- **Integral entropy (Director; analytic companion):** [proof](im-results/integral-entropy-director-20261202.md). Each of IS(n), IM(n), formally integral monoids FM(n), IM(n)-FM(n), and IS(n)-IM(n) has log count n log n+o(n log n), more precisely between n log n-2n log log n-O(n) and n log n+O(n). Explicit formally integral cube-saturating family and fixed ordinal-sum gadgets; IM/IS>=exp(-2n log log n-O(n)). The remaining little-o ratio requires finer comparison. Independent review and scoped priority pending.
+- Remaining: IM(n)=o(IS(n)), exact unrestricted quadratic entropy constant and cube-zero proportion not resolved. Independent mathematical reviews and external priority pending; no verified increment.
 
 ## Formal-integrality equivalence (distinct original conjecture)
 

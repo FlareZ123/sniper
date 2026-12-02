@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-distance-monoid-integral-entropy-director"></a>
+### Integral distance-monoid entropy (Director; analytic companion)
+
+[Proof](../problems/distance-monoid-enumeration/im-results/integral-entropy-director-20261202.md); [dossier](../problems/distance-monoid-enumeration/README.md). Each of IS(n), IM(n), formally integral monoids FM(n), IM(n)-FM(n), and IS(n)-IM(n) has log count asymptotic to n log n, between n log n-2n log log n-O(n) and n log n+O(n). Explicit binomial lower bound binom(k(k+1)/2-1,h-1) for formal monoids on k+h+1 positive ranks, by distinct pair sums and three-positive saturation. Fixed integral ordinal-sum gadgets give both complements. IM/IS>=exp(-2n log log n-O(n)); remaining little-o ratio requires finer counting. 631 exact construction cases and fixed gadgets passed. Independent review and scoped priority pending; no verified increment.
+
 <a name="entry-semi-cutting-set-equality-agent50"></a>
 ### Semi-cutting set equality: graphic rank and connected metric characterization (Agent50)
 
