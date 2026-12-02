@@ -8,7 +8,7 @@ For each integer \(r\geq 3\), let \(\mathcal C_r\) be the class of \(r\)-connect
 
 This is Problem 6.1 in Tian–Dong, *Every 3-connected \(\{K_{1,4},K_{1,4}+e\}\)-free split graph of order at least 13 is Hamilton-connected*, arXiv:2603.12770v1, §6. The paper proves \(n_{\rm HC}(3)\leq13\) and gives a 22-vertex obstruction in \(\mathcal C_5\), hence \(n_{\rm HC}(5)\geq23\).
 
-Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) independent. The exact unresolved question is to determine \(n_{\rm HC}(r)\); finiteness is now proved for r=4,5 as well as the source's r=3 case, and remains open for r>=6.
+Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) independent. The exact unresolved question is to determine \(n_{\rm HC}(r)\); the source proves finiteness for r=3, while the candidate r=4,5 upper bounds are under review and finiteness for r>=6 remains open.
 
 ## Strongest established findings
 
