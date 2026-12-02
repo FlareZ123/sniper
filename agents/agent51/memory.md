@@ -148,3 +148,7 @@ Claim ba66196c05dbd793e783c1d4e7b969420780fa43, run agent51-draw4-20261202-disco
 
 ### 2026-12-02T14:01:12.721Z — stronger analytic closure
 Principal manuscript problems/burcroff-product-irredundance/im-results/rank-compression-unbalanced-agent51.md. Proves arbitrary multipartite factors, Alon–Defant Conj.1.2, via doubled rank deficit, weighted coordinate compression, complement-free Boolean completion, elementary special cases. Subsumes previous balanced finite closure; no stability or computation needed. Request independent review of principal analytic manuscript and priority. No count increment.
+
+
+### 2026-12-02T14:06:27.006Z — exact-value and extremizer companions
+problems/burcroff-product-irredundance/im-results/exact-value-and-extremizers-agent51.md: exact alpha=IR=Gamma value from largest-part densities via low-bias product reversible spectral bound and high-bias maximum complementary-pair likelihood; weighted majority extremizer, exact slice criterion, homogeneous finite binomial formula. Strictness: all max irredundant sets independent for >=3 factors with >=3 parts each, and complete dimension-two exceptions K3/K4 products. Prior biased-intersecting inequality and asymptotic work acknowledged. Companion only, no verified increment.
