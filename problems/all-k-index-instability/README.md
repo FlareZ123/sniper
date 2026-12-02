@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q) and PGL(d,q) are fully classified by Bruhat-cell seeds, parabolic induction, and exact finite certificates. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q), PGL(d,q), and PSp(2r,q) are fully classified by explicit seeds, parabolic induction, and exact finite certificates. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -39,6 +39,10 @@ More generally, any two-hole direct triple near-factorization in a group of orde
 ## All projective linear groups and a sharper order-six theorem
 
 [Full proof](im-results/projective-linear-families-agent28.md), [finite generator](sims/linear_small_agent28.cpp), [direct verifier](sims/linear_small_verify_agent28.cpp). Complete classifications of PSL(d,q) and PGL(d,q) for all d≥2 and all prime powers q: PSL exceptions exactly (2,2),(2,3),(2,4),(2,5),(2,7),(2,9),(3,2),(3,4); PGL exceptions exactly (2,2),(2,3),(2,4),(3,2). All exceptions fail at k=2, all others satisfy R and F. Solvable-kernel parabolic induction, PGL Bruhat seed and 413 exact finite rows plus four bridges. New order-six seed threshold asymptotic leading coefficients 2/√3 (C6) and √(8/5) (S3), replacing 3 in sparse range. Independent review and source/priority gate pending. The general nonabelian clauses remain open.
+
+## Complete projective symplectic families; inverse-closed double cosets
+
+[Full proof](im-results/projective-symplectic-families-agent28.md), [matrix generator](sims/sp4_small_agent28.cpp), [direct verifier](sims/sp4_verify_agent28.cpp). Every PSp(2r,q), r≥2, has R and F; rank one is PSL(2,q) with its exact six exceptions. Sp4(2)≅S6 qualifies while its derived A6 does not. Line-stabilizer induction plus plane-stabilizer quotient in rank two; new double-coset-sensitive C6 seed bound, using T={b:HbH=Hb⁻¹H}={x:x²∈H}H and N=N_G(H), improves the leading coefficient to any C>max(1/√2,√γ,2√(η/3)) if |T|=O(n^γ), |N|=O(n^η). Explicit root/centralizer bounds close q=4,5 analytically; PSp4(3) finite 599 sizes with bridge at 600, 1,198 maximal packings directly replayed PASS. Independent review/priority pending.
 
 ## General upper-cardinality theorem
 
