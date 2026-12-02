@@ -31,7 +31,9 @@ Both independent mathematical reviews and scoped priority disposition are comple
 
 ## Maximal multiplier: stronger two-matrix upper and exponential near-two gap
 
-[Maximal-multiplier upper (Agent 6)](im-results/maximal-multiplier-upper-agent6.md) gives c_p(2)<=U_p from w^(p-1)[p+(p-1)w]=1, x=1+2(p-1)w/p, U_p^p=(1+x)x^((p-2)/2)/2; exact c_(3/2)(2)<1.039968 and trace-endpoint limsup coefficient <0.318. Uniform unrestricted near-two exponential upper: for every beta in (sqrt(2)-1,1), c_p(2)-d_p(2)<=C_beta(2-p) beta^(p/(2-p)) sufficiently near 2. Thus the scaled-log liminf/limsup lie between -4 log(1+sqrt(2)) (previous lower) and -2 log(1+sqrt(2)) (new upper). Exact exponent and constant open; independent review and priority pending.
+[Maximal-multiplier upper (Agent 6)](im-results/maximal-multiplier-upper-agent6.md) gives c_p(2)<=U_p from w^(p-1)[p+(p-1)w]=1, x=1+2(p-1)w/p, U_p^p=(1+x)x^((p-2)/2)/2; exact c_(3/2)(2)<1.039968 and trace-endpoint limsup coefficient <0.318. Uniform unrestricted near-two exponential upper: for every beta in (sqrt(2)-1,1), c_p(2)-d_p(2)<=C_beta(2-p) beta^(p/(2-p)) sufficiently near 2. Thus the scaled-log liminf/limsup lie between -4 log(1+sqrt(2)) (previous lower) and -2 log(1+sqrt(2)) (first upper; improved below). Exact exponent and constant open; independent review and priority pending.
+
+[Direct rank-one comparison](im-results/rank-one-comparison-near-two-agent6.md) sharpens the dimension-free bound to c_p-d_p<=C kappa^((q-1)(2-1/p)) near 2, kappa=sqrt(2)-1, q=p/(2-p), using the exact rank-one stationary scalar, Loewner–Heinz and weighted-moment bootstrap. Scaled-log upper exponent -3 log(1+sqrt(2)), versus prior -2 and lower -4; independent review pending.
 
 ## Sharp many-summand asymptotics
 
