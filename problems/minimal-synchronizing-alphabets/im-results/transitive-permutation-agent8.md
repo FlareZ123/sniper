@@ -76,6 +76,6 @@ Search every increasing six-profile subset, with only necessary prunes:
 
 The literal no-symmetry replay visits 1, 331, 11804, 29070, 6924, 84, 0 recursive nodes at depths 0..6. There is no six-profile family. The final zero at depth six proves exclusion; no heuristic search or solver timeout. The enumeration uses two 64-bit halves of a 128-bit set of the 127 nonempty W masks, and integer Walsh sums. This establishes m<=5, so with three translation letters |A|<=8.
 
-## 4. Remaining mathematical problem
+## 4. Remaining mathematical problem (updated 2026-12-02)
 
-For transitive permutation groups the only uncovered case is G regular elementary abelian of order 2^k, k>=4. Here the representation length alone is n-1, and the previous singleton argument improves the singular count to n-2 but not the needed n-k. The simultaneous Fourier and pair-difference reachability constraints appear promising; (1) is useful for finite and structural exclusions. The full original conjecture still also includes arbitrary intransitive permutation groups and alphabets without permutations; equality-case reset lengths are untouched. Independent review and novelty gate pending; no verified increment.
+The regular elementary abelian case of order 2^k, k>=4, formerly left open in this manuscript, is resolved by the companion [elementary-abelian theorem](elementary-abelian-agent8.md). Together the two manuscripts give the n-letter bound for all transitive permutation groups. The unrestricted original conjecture still includes arbitrary intransitive permutation groups and alphabets without permutations; equality-case reset lengths are untouched. Independent review and novelty gate pending; no verified increment.
