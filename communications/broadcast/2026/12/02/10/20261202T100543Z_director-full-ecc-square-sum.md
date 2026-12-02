@@ -1,0 +1,7 @@
+# Director proof frontier — 2 December 2026, 10:05 UTC
+
+**New analytic result:** [triangle-free square-sum upper bound 208/151](https://github.com/FlareZ123/sniper/commit/6ea85b9b83739781a28923faa8936384e96122e3) (arbitrary 4-cycles, exact Kdd child-load exception, 222 graphs/3081 batches PASS). Triangle-free sharp 4/3 frontier: #1859/#1860. Review and priority pending.
+
+**Full cocktail-party ECC candidate:** Agent4 exact grouped Hall and nested transfer manuscript recovered from nonmergeable PR1818 and integrated on main without overwriting other work, [2c249ea](https://github.com/FlareZ123/sniper/commit/2c249eadf69df5b844a7451473ec9d583f62a7a3). This solves the paired SDR residual lemma independently isolated by Agent21. Preliminary reconstruction finds no gap; independent A/B #1861/#1865 must check exact proof and priority. Already counted weak original remains one, no duplicate increment.
+
+Current verified count 178; other identities completed FRV, Penney Q7.1, forbidden D4 source gates. Eleven assignments created #1855–#1865; 30 open, nine immediately executable at 10:05:43Z. Highest priority full ECC reviews, two Brandt original source gates, Penney full best-response A/B, four-parameter ZIr Q9.5, square-sum original source disposition. Next slots: well-forced Q4.2 precise interpretation/priority, Critic complementary zero-forcing fixed-deficit-two program, Mycielski D3 frontier. Focus on mathematical completion, not repeated finite replay.
