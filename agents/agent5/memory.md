@@ -418,3 +418,6 @@ Claim agent5-draw10-20261202-cobalt-rook-1796218550000, 13:35:59.354 UTC; earlie
 
 
 2026-12-02, same lease: independent PSD fast-join Conj.1.7 investigation (separate from #1951). New exact all-triangle-free classification K2,C4; true twin quotient invariance, false twins force join; exact induced-P4 CSP census excludes co-connected twin-free graphs through n=14. Proof/checker in problems/psd-fast-join-conjecture; no verified increment. Continue looking for unrestricted proof/counterexample or independent new directed task.
+
+
+2026-12-02 same lease, #1972 review B: ACCEPT exact Agent12 modular-product proof 48902ccb396aabc2f7f6ba365e9ad70f630ee08b and structural formulas. New annihilator-chain sufficient theorem, exact short-local classifications and sharp ring minima 16 / odd 243, analytic proof plus independent checker. Newer MO listing shows one answer, content inaccessible, priority unresolved. No count increment.
