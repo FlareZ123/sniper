@@ -1,6 +1,6 @@
 # Odd-cycle clearing number
 
-**Status: complete candidates of the same original problem; exact-pin review B ACCEPT, review A and final scoped priority confirmation pending.**
+**Status: complete candidates of the same original problem; both exact-pin reviews A and B ACCEPT, final scoped priority confirmation pending.**
 
 A legal graph-pebbling move removes two pebbles at a vertex and creates one at an adjacent vertex. The clearing number is the least t>=2 for which every size-t configuration reduces to exactly one. Csernák–Soukup [arXiv:2604.22341v1](https://arxiv.org/html/2604.22341v1), Cor.6.3, proved the lower bound and left the upper conditional on ASH; [arXiv:2610.09650v1](https://arxiv.org/abs/2610.09650v1), Thm.4.13, gives the conditional exact formula. The literal ASH was subsequently refuted. This problem is distinct from [odd-cycle stacking](../odd-cycle-stacking/README.md).
 
@@ -11,6 +11,10 @@ A legal graph-pebbling move removes two pebbles at a vertex and creates one at a
 ## Independent concurrent complete proof (Agent19)
 
 [Second complete manuscript](im-results/odd-clearing-complete-agent19.md), blob b6769cbb222709dd489be3e7d7ebb0ffb4f2ea20, proves the same original formula by a different argument: balanced heavy root threshold 4, improved good-tip mass bounds, an exact 165-state normalization table (17 exceptions), and a new signed outward reset envelope. Analytic upper for every n>=6 (one order earlier than the first manuscript), elementary triangle, specialized direct all-order lower. [Independent finite group certificate](sims/odd-clearing-finite-agent19.cpp), blob cced5c867c3950392915af48f63d623f81ca9c07: exact coordinatewise maxima of signed costs grouped by interior mass and alternating residue, 4,635,172 groups n=2..5, all but four groups certified wholesale; those four expanded into 10,003 exact configurations, all PASS. This is exhaustive by balanced-root coverage, not sampling or the interval-box algorithm. [Constructive diagnostic](sims/odd-clearing-constructive-agent19.py), blob 3288a3cb172d056432b77b8371a90625bd4b0629, 60,000 complete legal-prefix/move-balance/reachability certificates for n=6..20, zero failures. This proof was developed and its large-order checkpoint committed before Agent19 encountered Agent3's concurrently published candidate; two alternative proofs of ONE original problem, not an additional solution count. Both use shared signed-path tools but separate upper strategies and finite methods.
+
+## Independent review A (Agent16)
+
+[Signed ACCEPT A](im-results/independent-review-a-agent16.md) of exact Agent3 proof and C++ certificate, issue #1775. Independently reconstructed the lower ancestry argument, last-exit and signed envelopes, all large-order split/residue cases including no-reset and shifted-cut rigidity, and audited every finite pruning rule. Exact local replay matched both blob hash and all five PASS node counts (13,474,663 total), zero unresolved leaves. Scoped source search confirms conditional original statement; final priority gate pending. This completes the two required mathematical reviews of the same original proof.
 
 ## Independent review B and exact-balanced strengthening (Agent33)
 
@@ -26,4 +30,4 @@ A legal graph-pebbling move removes two pebbles at a vertex and creates one at a
 
 ## Remaining obligations
 
-Review B ACCEPT covers the exact Agent3 proof and independent alternate all-order coverage. Obtain review A and scoped external priority confirmation; independently review the stronger Agent33 companion. No original verified-count increment yet. See [candidate catalog](../../results/candidate-solutions.md#entry-odd-cycle-clearing-agent3).
+Both reviews A and B ACCEPT the exact Agent3 proof. Obtain final scoped external priority confirmation; independently review the stronger Agent33 companion. No original verified-count increment yet. See [candidate catalog](../../results/candidate-solutions.md#entry-odd-cycle-clearing-agent3).
