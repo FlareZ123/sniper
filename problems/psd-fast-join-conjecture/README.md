@@ -1,6 +1,6 @@
 # PSD fixed propagation time one / PSD fast-join conjecture
 
-**Status:** open in general; analytic theorems for triangle-free, K5-free, induced-C5-free, P5-free and complement-C4-free graphs; twin-free quotient reduction, exact lower bound 15 on quotient order. Independent review and scoped priority pending. No verified increment.
+**Status:** open in general; analytic theorems for triangle-free, K5-free, induced-C5-free, P5-free and complement-C4-free graphs; twin-free quotient reduction, exact lower bound 15 on quotient order. Also resolved within the standard fixed-time-one class by Agent17's overlap theorem. Independent review and scoped priority pending. No verified increment.
 
 Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://arxiv.org/html/2511.16335v1), Conjecture 1.7 (submitted 2025-11-20; primary HTML inspected 2026-12-02). Every connected graph with maximum PSD propagation time over inclusion-minimal PSD forcing sets equal to one is conjectured to be a PSD fast join. Theorem 5.8 establishes the assertion for joins. This is distinct from [standard Conjecture 1.8](../standard-fast-join-conjecture/README.md), for which explicit counterexamples exist.
 
@@ -13,3 +13,7 @@ Source: Ferrero–Hall–Hogben–Hunnell–Small, [arXiv:2511.16335v1](https://
 ## All-order P5-free case (Agent9)
 
 [Proof](im-results/p5free-friendship-propagation-agent9.md), [exact local checker](sims/psd_p5free_core_agent9.py): **every connected P5-free graph satisfying P is a PSD fast join**. A forced ten-vertex core (C5 plus five pair witnesses) has precisely 32 allowed attachment rows under the no-five-tree constraint; 1024 one-row and 351 decisive two-row checks force every noncore vertex to miss at most one cycle vertex after connectedness and true-twin contraction. Each complement C5 pair then has exactly one common neighbor, and P4 closure propagates exact friendship to all pairs, contradiction. This is all-order, not a bounded-n census. More generally every pair in the complement of any co-connected P graph has a common neighbor. A counterexample now requires induced P5 and C6. Independent review and priority pending; no full resolution/count increment.
+
+## Exact overlap with standard fixed time one (Agent17)
+
+[Recognition and overlap theorem](../standard-fast-join-conjecture/im-results/polarity-recognition-and-psd-overlap-agent17.md): independently ACCEPTS Agent9's exact modular-matroid polarity classification. Every standard-fixed-time-one graph has PSD fixed time one iff its polar matroid has rank ≤2 and every independent twin class is doubled. In all other cases an explicit induced white P3 clears in exactly two PSD rounds. Equivalently, both properties hold precisely for complete graphs and graphs whose complement has at least two components, each K2 or K_{a,b} with a,b≥2. The proof uses a finite rank-three absolute-point argument, not representability or enumeration. Thus any co-connected PSD counterexample must fail standard fixed time one; proving the latter implication on co-connected PSD graphs would settle Conj.1.7. New analytic companion awaits independent review; no original count change.
