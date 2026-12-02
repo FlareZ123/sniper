@@ -147,3 +147,39 @@ From the sibling sims directory:
     python3 fort_top13_scalars_agent20.py
 
 The source-rebuilding wrapper blob cbabb2845efe757f120172d043dfc34673bae211 regenerates exactly tested sources: runner 40422d2b027482c27520da88b37e01f35a7b7667, third 6e5a421b05431c76c93d41b126087abcb4bc047f, fourth 51a42cb7848e8831afcee908e38328dbb105f84a, spider 006eee513fc712c45349ea9ec3f106732f2b6e0b, spider3 cfdc8f5a1b4fe37126d4b70e0290b2f051b55799. All five locally executed PASS through orders 190,183,183,190,190 respectively. Wrapper literal-base/hash check and CSV rank postconditions PASS. Rank scalars exact blob 2b05c199a0fa31d223ee288fb99c6e82d89f7d16 PASS; top13 scalars PASS. The sharper finite cutoffs for ranks 5–13 and lower count levels remain open. No Lean formalization; independent mathematical reviews and external priority of the new companion results remain pending. No new distinct original-problem count.
+
+### Improved thirteen-level cutoff: 23427; lower bounds on sharp cutoffs
+
+Use exactly 25 internal degree-two vertices of any sufficiently long skeleton segment; extra vertices are absorbed as unary extensions of its endpoints. At n≥938+24*937+1=23427, the same leaf-count reduction guarantees such a segment. Endpoint sizes a,b sum to n-25, so one is at least 20 and the other at least 1. In the exact joining identity the D-terms now contribute at most (5/2)p^(-25)(p^(-1)+p^(-20)) rather than 5p^(-26). Also P_m > .545115 p^m for all m≥80 by the three exact bases 80,81,82 and the recurrence. The same exceptional rooted mass bound .915 thus excludes all nonfamily trees, with the exact upper/lower comparison below. No other change to the proof is needed. This improves the sufficient cutoff to 23427.
+
+Exact certificate (Python 3):
+```python
+from fractions import Fraction as Q
+A=Q(132471795724474,10**14); B=Q(132471795724475,10**14)
+assert A**3-A-1<0<B**3-B-1
+h=1/A; r=h*h
+dmax=2*B+r; dmin=2*A+1/B**2
+cmax=B**2/dmin
+v=(A,1/B,Q(1)); w=(Q(1),1/B,A)
+J=((0,1,1),(0,0,1),(1,0,0))
+M=tuple(tuple(int(i==j) for j in range(3)) for i in range(3))
+P=[0,1,1,1]
+for n in range(4,103): P.append(P[n-2]+P[n-3])
+for n in (80,81,82): assert P[n]>Q(545115,1000000)*B**n
+lower=Q(545115,1000000)*(4/B**5)**3*(3/B**4)
+for ell in range(1,26):
+    M=tuple(tuple(sum(M[i][k]*J[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+alpha=max(Q(M[i][j])*dmax/(A**25*v[i]*w[j]) for i in range(3) for j in range(3))
+upper=alpha*cmax*Q(915,1000)+Q(5,2)*A**(-25)*(h+h**20)
+assert upper<lower
+assert 938+24*937+1==23427
+# Explicit radius-two obstruction witnesses for ranks 5--13.
+forms=[(1,0,0),(4,5,6),(3,4,3),(16,10,12),(12,9,9),(9,8,6),(64,15,18),(48,14,15),(36,13,12),(5,6,10),(27,12,9),(256,20,24),(192,19,21)]
+for rank,n in [(5,91),(6,96),(7,96),(8,96),(9,101),(10,101),(11,101),(12,101),(13,101)]:
+    k=(n+3)//5; b=5*k-n+1
+    radius=3**b*4**(k-b)+3*b+6*(k-b)
+    values=[a*P[n-s]+d for a,s,d in forms]
+    assert all(x>y for x,y in zip(values,values[1:]))
+    assert radius>values[rank-1] and radius not in values
+```
+The rational bounds are approximately .50050699527238 < .50054636982645; the necessary sharp permanent cutoffs for ranks 5,6,7,8,9,10,11,12,13 are respectively at least 92,97,97,97,102,102,102,102,102. These are lower bounds only, not sharp classifications.
