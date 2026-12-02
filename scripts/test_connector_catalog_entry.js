@@ -47,7 +47,16 @@ async function runTests(assert, catalogEntry){
     let bad=false;try{await catalogEntry({catalog:"candidate",revision:rev,...opts},mock(searchDoc));}catch(e){bad=true;}
     assert(bad,"reject invalid slug discovery arguments");
   }
-  return "Existing excerpt tests and 10 new discovery checks passed";
+  const nextRev="c".repeat(40);
+  let headReads=0;
+  const recovery={mcp__GitHub__fetch_commit:async()=>({result:{commit:{sha:++headReads===1?rev:nextRev}}}),mcp__GitHub__fetch_file:async a=>{if(a.ref===rev)throw Error("NOT_FOUND: pruned");return {result:{content:doc,encoding:"utf-8",sha}};}};
+  const resumed=await catalogEntry({catalog:"candidate",anchor:"entry-one",expectedBlob:sha,offset:7,limit:8},recovery);
+  assert(resumed.revision===nextRev&&resumed.text===Array.from(one.text).slice(7,15).join("")&&headReads===2,"fresh head retry and identical blob resume");
+  for(const opts of [{expectedBlob:"d".repeat(40),offset:7},{offset:7},{revision:rev,expectedBlob:sha,offset:7}]){
+    let rejected=false;try{await catalogEntry({catalog:"candidate",anchor:"entry-one",...opts},recovery);}catch(e){rejected=true;}
+    assert(rejected,"reject changed blob, unpinned continuation, and missing explicit revision");
+  }
+  return "Catalog excerpt, discovery and snapshot recovery checks passed";
 }
 
 runTests(assert,catalogEntry).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});

@@ -3,20 +3,27 @@
 // Or discover anchors: text(await catalogEntry({catalog:"candidate",slug:"square-pi-extremal"}));
 // Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
-async function catalogEntry({catalog,anchor,slug,revision=null,offset=0,limit=null}={}, api=tools){
+async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null}={}, api=tools){
   const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md"};
   const repository="FlareZ123/sniper";
   if(!Object.prototype.hasOwnProperty.call(paths,catalog))throw new Error("Choose complete, candidate, partial or extended.");
   const search=slug!==undefined;
   if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
-  if(revision!==null&&(typeof revision!=="string"||!/^[a-f0-9]{40}$/i.test(revision)))throw new Error("Use a full commit SHA.");
+  const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
+  if(revision!==null&&!hash(revision)||expectedBlob!==null&&!hash(expectedBlob))throw new Error("Use full SHA values for revision and expectedBlob.");
+  if(offset>0&&revision===null&&expectedBlob===null)throw new Error("A later page requires the previous revision or expectedBlob.");
   limit=limit??(search?20:4000);
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(search?40:8000))throw new Error(search?"Use offset >= 0 and limit 1..40 entries.":"Use offset >= 0 and limit 1..8000 code points.");
-  const rev=revision||(await api.mcp__GitHub__fetch_commit({repo_full_name:repository,commit_sha:"main"})).result.commit.sha;
-  if(!/^[a-f0-9]{40}$/i.test(rev))throw new Error("Invalid resolved revision.");
   const path=paths[catalog];
-  const file=(await api.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;
-  if(typeof file.content!=="string"||file.encoding!=="utf-8"||file.git_lfs_pointer||!/^[a-f0-9]{40}$/i.test(file.sha))throw new Error("Incomplete or non-text catalog response.");
+  let rev,file;
+  for(let attempt=0;attempt<(revision===null?3:1);attempt++){
+    rev=revision??(await api.mcp__GitHub__fetch_commit({repo_full_name:repository,commit_sha:"main"})).result.commit.sha;
+    if(!hash(rev))throw new Error("Invalid resolved revision.");
+    try{file=(await api.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;break;}
+    catch(e){if(revision!==null||attempt===2||!/404|NOT_FOUND|No commit found/i.test(String(e)))throw e;}
+  }
+  if(typeof file?.content!=="string"||file.encoding!=="utf-8"||file.git_lfs_pointer||!hash(file.sha))throw new Error("Incomplete or non-text catalog response.");
+  if(expectedBlob!==null&&file.sha.toLowerCase()!==expectedBlob.toLowerCase())throw new Error("Catalog blob changed; rerun discovery instead of reusing an anchor page.");
   const lines=file.content.split(/\r\n|\n|\r/);
   const markers=[],visible=lines.map(()=>true);
   let fence=null;

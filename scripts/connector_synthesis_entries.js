@@ -2,17 +2,24 @@
 // Discover: text(await synthesisEntries({slug:"minimal-fort-exponential-growth"}));
 // Excerpt: reuse the returned revision and entry line. No writes or review claims.
 
-async function synthesisEntries({slug,revision=null,line=null,offset=0,limit=null}={},client=tools){
+async function synthesisEntries({slug,revision=null,expectedBlob=null,line=null,offset=0,limit=null}={},client=tools){
   const repository="FlareZ123/sniper",path="results/README.md";
   if(typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug))throw Error("Supply an exact problem directory slug.");
-  if(revision!==null&&(typeof revision!=="string"||!/^[0-9a-f]{40}$/i.test(revision)))throw Error("Use a full commit SHA.");
-  if(line!==null&&(!Number.isSafeInteger(line)||line<1||revision===null))throw Error("Entry line requires a positive integer and the discovery revision.");
+  const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
+  if(revision!==null&&!hash(revision)||expectedBlob!==null&&!hash(expectedBlob))throw Error("Use full SHA values for revision and expectedBlob.");
+  if(line!==null&&(!Number.isSafeInteger(line)||line<1||revision===null&&expectedBlob===null))throw Error("Entry line requires a positive integer and the discovery revision or expectedBlob.");
+  if(offset>0&&revision===null&&expectedBlob===null)throw Error("A later page requires the previous revision or expectedBlob.");
   limit=limit??(line===null?20:4000);
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(line===null?40:8000))throw Error("Invalid page: use offset >= 0 and limit 1..40 entries or 1..8000 excerpt code points.");
-  const rev=revision??JSON.parse((await client.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object.sha;
-  if(!/^[a-f0-9]{40}$/i.test(rev))throw Error("Unexpected branch revision.");
-  const f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;
-  if(typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||!/^[0-9a-f]{40}$/i.test(f.sha))throw Error("Incomplete or non-text synthesis.");
+  let rev,f;
+  for(let attempt=0;attempt<(revision===null?3:1);attempt++){
+    rev=revision??JSON.parse((await client.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repository}/git/ref/heads/main`})).result.content).object.sha;
+    if(!hash(rev))throw Error("Unexpected branch revision.");
+    try{f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path,ref:rev})).result;break;}
+    catch(e){if(revision!==null||attempt===2||!/404|NOT_FOUND|No commit found/i.test(String(e)))throw e;}
+  }
+  if(typeof f?.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||!hash(f.sha))throw Error("Incomplete or non-text synthesis.");
+  if(expectedBlob!==null&&f.sha.toLowerCase()!==expectedBlob.toLowerCase())throw Error("Synthesis blob changed; rerun discovery instead of reusing line or offset.");
   const lines=f.content.split(/\r\n|\n|\r/),blocks=[];
   let fence=null,block=null,heading=null,malformed=0;
   const target=`problems/${slug}`;

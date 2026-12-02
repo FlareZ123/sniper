@@ -25,7 +25,15 @@ async function testSynthesisEntries(fn){
   await rejects({slug:"../alpha"});
   await rejects({slug:"alpha",revision:"main"});
   await rejects({slug:"alpha",revision:rev,line:3,offset:9999});
-  return {passed:12,mockFileReads:reads};
+  const nextRev="c".repeat(40);let headReads=0;
+  const recovery={mcp__GitHub__fetch:async()=>({result:{content:JSON.stringify({object:{sha:++headReads===1?rev:nextRev}})}}),mcp__GitHub__fetch_file:async a=>{if(a.ref===rev)throw Error("404 pruned");return {result:{content:fixture,encoding:"utf-8",sha}};}};
+  const resumed=await fn({slug:"alpha",expectedBlob:sha,line:3,offset:13},recovery);
+  check(resumed.revision===nextRev&&p.text+resumed.text===p.text+q.text&&headReads===2,"fresh head retry and identical blob resume");
+  await rejects({slug:"alpha",line:3,expectedBlob:"d".repeat(40)});
+  await rejects({slug:"alpha",offset:1});
+  let failed=false;try{await fn({slug:"alpha",revision:rev,expectedBlob:sha,line:3},recovery);}catch{failed=true;}
+  check(failed,"never silently replace explicit missing revision");
+  return {passed:16,mockFileReads:reads};
 }
 
 testSynthesisEntries(synthesisEntries).then(x=>console.log(JSON.stringify(x))).catch(e=>{console.error(e);process.exitCode=1;});
