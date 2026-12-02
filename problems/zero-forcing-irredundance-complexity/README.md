@@ -10,4 +10,6 @@
 
 **[Exact subset DP](sims/zir_subset_dp.py):** descending-mask closure recurrence plus irredundance and maximality scans; O(n 2^n) n-bit mask operations, O(2^n) n-bit words. 1,043 isolate-free atlas cone sandwich checks passed using direct closure, 86 upper-offset cases.
 
+**[Critic mathematical audit](im-results/complexity-audit-critic-20261202-86c7.md):** ACCEPT both pinned proofs, including the exact <= threshold scope, near-saturation and adjacent-empty-class fort operations, and large-t arithmetic. This does not substitute for persistent-identity A/B reviews or priority.
+
 **Remaining obligations:** independent A/B reviews and priority check for both halves; stronger fixed-t characterization, restricted-class complexity and approximation may be investigated separately. Do not count the algorithm or the two clauses as extra original questions; no verified-count increment.
