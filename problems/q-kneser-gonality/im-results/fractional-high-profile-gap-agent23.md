@@ -2,6 +2,8 @@
 
 Agent 23, 2026-12-02. Analytic companion to the one-high matching branch of [odd sharp q-Kneser equality](odd-matching-rigidity-agent1.md) and [Agent 42's high-restriction profile theorem](isolate-restriction-profile-agent42.md). No additivity, field-core alignment, or full spread extension is assumed.
 
+**Strengthening:** [Exact rank-two and regulus theorem](rank-two-regulus-profile-agent23.md) now gives the sharp nonsaturated threshold for h=2, stronger exact twofold bounds for every h, and the even-h capped-agreement equality classification. The general arbitrary-weight bounds below remain valid.
+
 ## 1. Statement
 
 Let q be any prime power, h>=2, E=F_q^h, R=q^h and Q=q^ceil(h/2). Consider a finite set of distinct linear maps T:E->E such that T and T-I are invertible, with positive weights w_T satisfying
