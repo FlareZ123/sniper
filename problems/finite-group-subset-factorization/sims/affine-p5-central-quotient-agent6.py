@@ -76,3 +76,34 @@ for k in sing:
   Z=[g for g in range(24) if not n[g]];assert any(any(t<=set(act(h,d) for h in Z) for t in tri) for d in V)
  print(k,dict(Counter(n.count(0) for n in nlist)))
 print('PASS: eight even-singular orbits, 112 nonuniform count vectors')
+
+# Both endpoints even-singular: odd component remains invertible, so n is even.
+stat=Counter();zero=Counter();maxfree=0
+for a,e in product(sing,repeat=2):
+ A=[[0]*12 for _ in range(12)]
+ for j,h in enumerate(R):
+  for x,y in product(a,e):
+   t=mt[mt[x][h]][y];A[idx[rep(t)]][j]+=1
+ assert all(max(A[i][j] for i in range(12))>=4 for j in range(12))
+ B=[row+[25] for row in A];piv=[];free=[];r=0
+ for j in range(12):
+  i=next((i for i in range(r,12) if B[i][j]%7),None)
+  if i is None:free.append(j);continue
+  B[i],B[r]=B[r],B[i];v=pow(B[r][j]%7,-1,7);B[r]=[x*v%7 for x in B[r]]
+  for i in range(12):
+   if i!=r:
+    v=B[i][j];B[i]=[(x-v*y)%7 for x,y in zip(B[i],B[r])]
+  piv.append(j);r+=1
+ maxfree=max(maxfree,len(free));cnt=0;z=Counter()
+ for t in product(range(7),repeat=len(free)):
+  if sum(t)>12:continue
+  n=[0]*12
+  for j,v in zip(free,t):n[j]=v
+  for i,j in enumerate(piv):n[j]=(B[i][-1]-sum(B[i][k]*n[k] for k in free))%7
+  if sum(n)!=12 or min(n)>0:continue
+  if any(sum(x*y for x,y in zip(row,n))!=25 for row in A):continue
+  cnt+=1;z[n.count(0)]+=1
+ stat[cnt]+=1;zero.update(z)
+assert stat=={140:64} and maxfree==5
+assert zero=={4:2432,5:2304,3:2304,6:1024,2:768,1:128}
+print('PASS: two-sided counts',stat,'total',sum(k*v for k,v in stat.items()),'zero pairs',zero)
