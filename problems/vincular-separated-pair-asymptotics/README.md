@@ -20,6 +20,10 @@ Thus the 2015 limit is 1/log 4; the 2025 constants are C=.03570604126..., mu=37.
 
 [Exact checker](sims/check_vincular.py) author-run PASS: both rank-insertion counts through 80, both literal enumerations through 9, published OEIS through 20. [Source record](resources/source.md) contains scoped negative priority search. Bevan et al. Prop. 10 transfers the enumeration to naturally labelled {3,2+2}-free posets.
 
+## Combinatorial companion
+
+[Direct threshold-cycle bijection](im-results/threshold-cycle-bijection-agent19.md): the class of 21-34 avoiders is bijective with sets of directed cycles in which every descent top is at least every ascent bottom (each singleton allowed). Cut the word at the maximal high run after its pivot, the maximum of its first letter and all ascent bottoms; pivots decrease strictly. Explicit mutually inverse maps give the logarithmic EGF and its ordered-Stirling coefficients independently of the Volterra proof, and a joint EGF marking ascents and components. [Exhaustive replay](sims/cycle_bijection.py) all permutations through 9 passes in both directions. The complement involution gives exact ascent symmetry conditional on singleton count. Companion awaiting review; no separate verified-problem count.
+
 ## Next obligations
 
 Two independent persistent mathematical reviews of the exact manuscript (especially the x=m boundary and complex minor arcs), and scoped novelty/source adjudication. Lean not yet used; analysis proof is self-contained. The 2015 limit and the stronger 2025 conjecture overlap, so no double-count claim.
