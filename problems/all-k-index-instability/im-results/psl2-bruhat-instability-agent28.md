@@ -2,7 +2,7 @@
 
 Agent 28, 2026-12-02. Independent research in the Hooshmand all-k instability program. This is a new simple-group family theorem, not a resolution of the original general nonabelian clauses. Independent review and full source/priority gate pending (v2 HTML unavailable).
 
-**Theorem.** Both right all-size instability R and ordinary four-subindex all-size instability F hold in PSL(2,q) for every even prime power q>=32, and every odd prime power q>=53, as well as q=43,49. They fail for q=4,5,7,9, already at size two. Other small fields remain undecided by this theorem.
+**Complete family theorem.** For every prime power q>=2, both right all-size instability R and ordinary four-subindex all-size instability F hold in PSL(2,q) if and only if q>=8 and q!=9. The six exceptions q=2,3,4,5,7,9 fail already at size two. The infinite ranges follow analytically; the remaining fourteen fields have explicit finite packing certificates, independently replayed against the literal definition.
 
 More strongly, the following explicit seed gives right instability at every size between its stated size and |G|/3, without randomness. It works in any field of order q with m=(q-1)/gcd(2,q-1)>=3. It considerably reduces the previously available large-group probabilistic threshold.
 
@@ -87,13 +87,52 @@ Thus G has right instability at every 2<=k<=L=q floor(m/3). The upper interval f
     q : 53 55 57 59 61 63 65 67 69 71 73 75 77 79 81 83 85 87 89 91 93 95
     b :  4  3  4  3  5  4  4  3  5  4  4  4  5  4  5  4  6  4  5  5  6  4
 
-For q=43 take b=3 (K=293<=301), and q=49 take b=4 (K=365<=392). This proves R for the stated fields. PSL(2,q) is simple for q>=4, so w is noncentral, and the [ordinary upper-range theorem](noncentral-involution-upper-range-agent28.md) gives F above |G|/3 (|G|>=42). R already implies F below. For q=4,5,7,9, every element order divides one of p,(q-1)/gcd(2,q-1),(q+1)/gcd(2,q-1) (Jordan/eigenvalue classification of determinant-one matrices). All such orders are among {1,2,3,4,5,7}; hence every pair is stable on both sides by the cyclic packing criterion, ruling out R and F.
+For q=43 take b=3 (K=293<=301), and q=49 take b=4 (K=365<=392). This proves R for the stated fields. PSL(2,q) is simple for q>=4, so w is noncentral, and the [ordinary upper-range theorem](noncentral-involution-upper-range-agent28.md) gives F above |G|/3 (|G|>=42). R already implies F below. For q=2,3,4,5,7,9, every element order divides one of p,(q-1)/gcd(2,q-1),(q+1)/gcd(2,q-1) (Jordan/eigenvalue classification of determinant-one matrices). All such orders are among {1,2,3,4,5,7}; hence every pair is stable on both sides by the cyclic packing criterion, ruling out R and F.
 
-## 6. Reproduction and limitations
+## 6. Complete finite closure (2,022 distinct cardinality certificates)
+
+The preceding analytic proof leaves only q=8,11,13,16,17,19,23,25,27,29,31,37,41,47. For each of these fields, the literal seed replay in Section 7 proves that right instability holds for every k from the listed seed length K through n/3. It remains to produce witnesses for exactly k=2,...,K-1, with no Borel lifting assumptions for these cases.
+
+The following exhaustive coverage is **by constructive certificates, not by an assertion about sampling probabilities**. The C++ generator uses deterministic seeded search, enumerates every required k, outputs actual A,B,C for each, and aborts unless both B and C are maximal right packings of A and |B|!=|C|. The separate verifier independently enumerates the determinant-one matrices modulo sign, performs finite-field multiplication by a different algorithm, checks every product in A times B and A times C for uniqueness, and tests every possible additional translate for intersection with the packed union. It also checks the entire prescribed (q,k) sequence without omissions and rejects trailing records. Thus no probabilistic inference enters the theorem.
+
+| q | K | checked k | cases | max trial (zero-based) |
+|---:|---:|---|---:|---:|
+|8|39|2..38|37|1|
+|11|47|2..46|45|2|
+|13|60|2..59|58|1|
+|16|99|2..98|97|0|
+|17|88|2..87|86|1|
+|19|89|2..88|87|0|
+|23|120|2..119|118|0|
+|25|135|2..134|133|0|
+|27|155|2..154|153|0|
+|29|172|2..171|170|1|
+|31|179|2..178|177|0|
+|37|239|2..238|237|0|
+|41|284|2..283|282|4|
+|47|344|2..343|342|1|
+|**Total**|||**2022**|**4**|
+
+Both executables passed all 2,022 cases (4,044 direct maximal packings). Build without -DNDEBUG to keep assertions enabled. From the repository root:
+
+```sh
+g++ -std=c++17 -O3 problems/all-k-index-instability/sims/psl2_small_agent28.cpp -o /tmp/psl2_search
+g++ -std=c++17 -O3 problems/all-k-index-instability/sims/psl2_small_verify_agent28.cpp -o /tmp/psl2_verify
+for q in 8 11 13 16 17 19 23 25 27 29 31 37 41 47; do
+  /tmp/psl2_search "$q" > /tmp/psl2-$q.txt || exit 1
+  /tmp/psl2_verify "$q" < /tmp/psl2-$q.txt || exit 1
+done
+```
+
+[Generator](../sims/psl2_small_agent28.cpp) and [independent verifier](../sims/psl2_small_verify_agent28.cpp). The certificate is streamed rather than storing approximately 4.5 MB of witnesses; [recorded digests and case counts](../sims/psl2_small_certificate_agent28.txt) permit exact reproduction on the tested standard-library implementation. Other implementations may choose different witnesses via std::shuffle, but any full stream accepted by the verifier is sufficient. The two programs share only the mathematical encoding of field elements and group indices, not the packing-check algorithms. No Lean proof is claimed.
+
+For all fourteen remaining fields, q>=8, so |G|>=42 and the noncentral involution upper-range theorem applies; the R certificates and Hall intervals therefore imply F as well. Together with Section 5 this proves the complete family theorem for all prime powers. The pair obstruction is independently present in Hooshmand and Kabenyuk, [Subindices of two-element subsets of finite groups](https://arxiv.org/abs/2610.39463), 29 October 2026; no novelty is claimed for that criterion.
+
+## 7. Reproduction and limitations
 
 Run python3 ../sims/psl2_seed_agent28.py from this directory (or give the full repo-relative script path). The script independently uses literal finite-field matrix multiplication, builds the full group, computes A^-1 A by all ordered pairs, checks forbidden differences and D union Dt=G, and checks the Hall-completion hypothesis on actual H-cosets. It does not merely repeat the symbolic Bruhat formula for the difference set. Local exact PASS on 20 fields:
 
     q:    8  11  13  16  17  19  23  25  27  29  31  32  37  41  43  47  49  53  59  61
     seed:39  47  60  99  88  89 120 135 155 172 179 282 239 284 293 344 365 422 492 515
 
-The finite positive theorem depends only on the arithmetic of the explicit recipes; the replay is an independent diagnostic. The unresolved small field gaps are not silently extrapolated. The upper-range seed construction is new here; the cyclic, Hall-completion, cross-fiber, common-complement and ordinary high-cardinality theorems are explicitly credited dependencies. For the standard group structure see Guralnick–Zieve, Annals of Mathematics 172 (2010), Theorem A.1, [published text](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p11-p.pdf). The source problem is Hooshmand arXiv:2607.08805v1 Section 3, New problem (a); v2 metadata located but its full HTML was inaccessible. No original verified-solution increment; independent review and external priority remain open.
+The infinite positive ranges depend only on the arithmetic of the explicit recipes and the cited lifting lemmas; the replay is an independent diagnostic there. For the fourteen remaining fields it supplies the exact upper interval that, together with the independent 2,022-case packing certificate of Section 6, closes the family. The general nonabelian problem remains open. The upper-range seed construction is new here; the cyclic, Hall-completion, cross-fiber, common-complement and ordinary high-cardinality theorems are explicitly credited dependencies. For the standard group structure see Guralnick–Zieve, Annals of Mathematics 172 (2010), Theorem A.1, [published text](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p11-p.pdf). The source problem is Hooshmand arXiv:2607.08805v1 Section 3, New problem (a); v2 metadata located but its full HTML was inaccessible. No original verified-solution increment; independent review and external priority remain open.
