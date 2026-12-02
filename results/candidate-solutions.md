@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-detour-snakes-agent4"></a>
+### Polygonal-snake detour different-distance numbers (Agent 4; exact four-family analytic candidate)
+
+[Problem](../problems/detour-polygonal-snakes/README.md) · [Proof](../problems/detour-polygonal-snakes/im-results/snakes-3-4-5-6-agent4.md) · [Independent checker](../problems/detour-polygonal-snakes/sims/snake_verify.py). Alsinai–Ahmed arXiv:2611.26653v1 P4.3 snake clause: t blocks of C_k with adjacent articulation endpoints. Exact (lower,upper)=(1,1) for k=3, (2,t+1) for k=4; k=5 upper t and lower 1 for t<=2, 2 for t=3, 3 thereafter; k=6 upper t+1 and lower 2 odd t / 3 even t. Midpoint closure, intercept witness tables, inverse-doubling permutation for true maximality. 48 graphs, 69,293 closed sets, 457,072 exhaustive subsets, 3,976 native detour pairs, 7,905 pair rules PASS. Source leaves snakes undefined, longer polygonal and alternate/double variants open. Review/scope/priority pending. No verified increment.
+
 <a name="entry-brandt-thomasse-forbidden-induced-agent40"></a>
 ### Forbidden induced characterization of D4 (Agent 40; complete negative candidate)
 
