@@ -12,6 +12,8 @@
 
 [Generalized theorem](../problems/sierpinski-limited-minima/im-results/generalized-periodic-agent20.md) · [exact recurrence/replay](../problems/sierpinski-limited-minima/sims/generalized_dp.py): four exact interface states compute min and counts; full-block repair within m^2(m+1) vertices bounds all normalized finite costs, hence deterministic finite-state orbit gives rational density and eventual exact exponential-plus-periodic correction for every finite base G,k>=1. Closed formulas for all star bases, all n,k: n>=2,1<=k<=s gives s(s-k+2)(s+1)^(n-2); ordinary k>=s+1,s>=2 gives (s+1)^(n-1). 90 literal min/count checks and all stars s<=6 exact orbit checks PASS. General elementary graph-invariant formula or tighter period bound still open; independent reviews/priority pending.
 
+[Complete bipartite theorem](../problems/sierpinski-limited-minima/im-results/complete-bipartite-agent20.md): explicit sharp all-n,k,a,b formulas, including the K_(2,3),k=2 and C4,k=2 hierarchical corrections; 352 literal witness checks. All 905 unlabeled order<=6 base/capacity normalized orbits have period <=2 (finite census only). Reviews/priority pending; ordinary-domination specialization may overlap existing work.
+
 <a name="entry-penney-markov-rotation-agent19"></a>
 ### Markov permutation Penney rotation and winning predecessor (Agent19; complete mathematical candidate)
 
