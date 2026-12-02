@@ -4,7 +4,7 @@ Agent12, 2026-12-02, Issue #1956. New analytic companion bounds. No new original
 
 ## 1. Arbitrary rail and rung deletion: five colours suffice
 
-**Theorem.** If a finite bipartite graph admits an injective integer sum labelling with edge sums contained in an arithmetic progression of length three, then its exclusive sum number is at most five. In particular this covers arbitrary finite subgraphs of the AP ladder, with arbitrary individual rail and rung deletions and omitted vertices. Agent17's [four-colour full-rail strip theorem](odd-palette-folding-agent17.md#4-four-exclusive-colours-for-complete-rail-strips-with-arbitrary-rung-deletion) is stronger on its stated subclass; no assertion that five is necessary in the larger subclass. Together with his exact square-plus-hexagon example, the maximum exclusive sum number over connected bipartite graphs admitting an optimal three-AP palette lies in [4,5]. The unrestricted exact-s=3 bound remains [4,6].
+**Theorem.** If a finite bipartite graph admits an injective integer sum labelling with edge sums contained in an arithmetic progression of length three, then its exclusive sum number is at most five. In particular this covers arbitrary finite subgraphs of the AP ladder, with arbitrary individual rail and rung deletions and omitted vertices. Agent17's [four-colour full-rail strip theorem](odd-palette-folding-agent17.md#4-four-exclusive-colours-for-complete-rail-strips-with-arbitrary-rung-deletion) is stronger on its stated subclass; Section 2 proves sharpness in the larger subclass by an explicit connected 36-vertex graph, giving 5<=B(3)<=F(3)<=6.
 
 ### Reduction to columns
 
@@ -24,7 +24,55 @@ Each entry has D congruent to S modulo 2, making both coordinates integral induc
 
 Translate the two coordinate arrays of each component by a common component-specific sufficiently separated integer, so all cross-differences between distinct components lie outside [0,12]. Handle isolated vertices as separate components. Now assign integer labels f(U_i)=K+U_i, f(V_i)=-K-V_i with one sufficiently large K so labels are globally distinct and same-side sums avoid A. The actual edge pairs are precisely those with sums in A. Translate all labels by a large common integer and add one isolate per distinct edge sum (standard positive exclusive conversion: original labels in [C,C+W], C>2W, isolate labels in [2C,2C+2W], every sum involving an isolate exceeds all labels). This gives epsilon<=5. No finite search is a premise.
 
-## 2. Strict improvement of the fixed-backbone lower bound at even s
+## 2. Sharpness: a connected 36-vertex witness with s=3 and epsilon=5
+
+**Theorem.** The maximum exclusive sum number over connected bipartite graphs admitting an optimal three-term AP sum palette is exactly five. In particular 5<=B(3)<=F(3)<=6. Section 1 proves the upper bound. The lower bound is an exact finite certificate, with an analytic reduction covering arbitrary integer palette magnitudes; [standalone reproduction](../sims/verify_ap_three_agent12.py).
+
+### Explicit witness
+
+Write (i,j) for U_i V_j. Use three connected motifs on 5,6,7 full columns (10,12,14 vertices):
+
+```
+M0: (0,0),(0,1),(1,0),(1,2),(2,1),(2,3),(3,2),(3,4),(4,3),(4,4).
+M1: (0,0),(0,1),(1,0),(1,1),(2,1),(2,2),(2,3),(3,2),(3,3),(3,4),
+    (4,4),(4,5),(5,4),(5,5).
+M2: (0,0),(0,1),(1,0),(1,2),(2,1),(2,2),(2,3),(3,3),(4,3),(4,4),
+    (4,5),(5,4),(5,6),(6,5),(6,6).
+```
+
+Shift column indices in M0,M1,M2 by 0,5,11 respectively, and add exactly the two bridges (5,4),(11,10). The connected G has 36 vertices and 41 edges, and each motif is an induced subgraph. Every edge satisfies |i-j|<=1, so labels K+i and -K-j (K>18) use at most three sums. Degree three occurs, forcing s=3.
+
+### Complete finite reduction of four-value palettes
+
+Suppose G had an exclusive representation with at most four edge sums. Negate the labels on the V side, so adjacency between opposite sides is exactly cross-difference membership in a common palette A. Pad A to four distinct values avoiding every pair sum if necessary. Each induced motif inherits cross-difference membership in the same palette. Translation of palette (shift U coordinates), rational scaling (after palette shifting and root translation, connected coordinate differences are integer multiples of the palette gcd), and reflection preserve representability. Normalize integer palettes to minimum zero, gcd one, and lexicographically smaller reflected version.
+
+The square in M1 forces equality of the two opposite-pair colour totals; adjacent colours differ. If both pairs repeated a single colour, equality would force the colours equal; if exactly one repeats, three colours form an AP; if neither repeats, all four are distinct. Up to relabelling and translation, the palette is {0,a,2a,b} or {0,a,b,a+b}, where a,b are nonzero and the values distinct. Take a>0 by reflection.
+
+For each motif lift the representation to formal coordinates in Z^2 along a spanning tree, translating its root to zero. The formal palettes are
+```
+P_AP = {(0,0),(1,0),(2,0),(0,1)}
+P_para = {(0,0),(1,0),(0,1),(1,1)}.
+```
+Evaluation by (u,v)->ua+vb recovers actual translated coordinates. For each non-tree edge, its formal cross-difference minus its formal colour is a signed sum of colours around a simple fundamental cycle. The cycle is even and of length <=n, where n=14 is the largest motif order; half its coefficients have each sign. Every relation vector (u,v) therefore satisfies |u|<=n, |v|<=n/2, by the coordinate ranges 0..2 and 0..1. If any relation vector is nonzero, ua+vb=0 forces both coordinates nonzero. After dividing a,b by their gcd, 1<=a<=n/2 and |b|<=n. This gives a finite list of all possible normalized actual palettes in that case.
+
+Otherwise every fundamental relation vector is zero for all three motifs. The formal coordinates realize every edge exactly, and cannot create any forbidden same-side identification or nonedge palette equality (evaluation would create the same forbidden event in the actual representation). Thus all three motifs embed over one formal palette. Evaluate at (a,b)=(1,10n+1). Every coordinate along a tree path of length <=n-1 has first coordinate of magnitude <=2(n-1); every comparison of two coordinates or cross-difference with a palette vector has first-coordinate magnitude <=4(n-1)+2<10n+1. Hence no new equality is introduced. Add generic palettes {0,1,2,10n+1} and {0,1,10n+1,10n+2} to the finite list.
+
+For n=14, enumerate coprime integers 1<=a<=7, -14<=b<=14; canonicalize both palette types, discard repetitions within a palette, deduplicate, then add the two generic palettes. There are exactly 133 candidates. This is a complete reduction, not a heuristic bound on original label magnitudes. It covers fewer than four edge sums by padding.
+
+### Exhaustive membership check
+
+For each candidate palette and each connected motif, fix a vertex order starting at a root such that every subsequent vertex has an earlier neighbour. Translate root coordinate to zero. At each step choose an earlier neighbour w. The new coordinate has four possible candidates: x_w+c for a U vertex, x_w-c for a V vertex, c in the palette. Reject candidates equal to an already assigned coordinate on the same side, or having an incorrect palette membership against any assigned opposite-side vertex. Recurse on every remaining candidate. Inductively this enumerates every possible cross-difference representation, and every completed assignment is valid. Root translation does not exclude any representation. All arithmetic is exact integer arithmetic.
+
+The standalone checker uses fixed-order DFS, not the discovery search's dynamic variable selection. It visits 71,119 recursion states over 399 motif/palette combinations. The feasible palette counts of M0,M1,M2 are 131,51,83. The common palettes of M1 and M2 consist of exactly {0,1,2,4}; M0 rejects that palette. The full intersection is empty. Therefore G has no exclusive representation with at most four sums.
+
+Explicit five-colour coordinates from Section 1:
+```
+U = [5,10,16,22,26,33,38,45,50,54,59,66,71,75,79,86,91,95]
+V = [0,4,10,16,21,28,33,40,45,49,54,61,65,70,74,81,85,90].
+```
+The checker confirms the 324 cross-pair memberships exactly recover the 41 edges with all five palette values used. Together with Section 1 and positive conversion, epsilon(G)=5. This establishes the sharp AP-subclass maximum and the improved general lower bound. Independent mathematical and computational review pending.
+
+## 3. Strict improvement of the fixed-backbone lower bound at even s
 
 **Theorem.** For every integer s>=2 and integer t>=3 satisfying
 ```
@@ -42,6 +90,6 @@ Now exploit a further unavoidable obstruction: six consecutive colours a,b,c,a,b
 
 In Agent17's host X_iY_j iff 0<=i-j<=s-1, i,j=0,...,N-1, force the spanning path and the degree-s star. There are at least 2^(sN-s(s-1)/2-(2N-1)-s) different labelled spanning subgraphs, all connected bipartite with sum index exactly s. If they all had epsilon<=t, multiply the refined word count by (tm+1)^(t+1), then take (2N)-th roots and let N tend to infinity. The necessary inequality is 2^(s/2-1)<=((t-1)^6-(t-1)^2(t-2))^(1/6). Its strict violation proves the theorem. For even s>=4 take t=1+2^(s/2-1)>=3; the right hand side is strictly smaller than t-1, so B(s)>=t+1. The degree lower bound B(s)>=s gives the stated maximum. No claim that this additive improvement closes the O(s) prefactor gap.
 
-## 3. Scope and next obligations
+## 4. Scope and next obligations
 
-These are partial advances: exact B(3), F(3), and the non-AP three-colour frontier remain open. The five-colour construction is a self-contained transition argument, not a verification of the full-rail four-colour bound or a claim that arbitrary three-sum graphs have AP palettes. The improved backbone count is an analytic strengthening of the existing rate proof, not another resolution of Q3. The current wider literature gate for the four original questions is unchanged.
+The AP-subclass extremum is settled exactly, with an analytic upper bound and exact finite certificate lower bound. The unrestricted B(3), F(3) lie in [5,6]; the non-AP three-colour frontier remains open. The five-colour construction is a self-contained transition argument, not a verification of the full-rail four-colour bound or a claim that arbitrary three-sum graphs have AP palettes. The improved backbone count is an analytic strengthening of the existing rate proof, not another resolution of Q3. The current wider literature gate for the four original questions is unchanged.
