@@ -219,4 +219,104 @@ def main():
         total['subdivided_formulas']+=i%11==0
     print(dict(total),'PASS')
 
-if __name__=='__main__':main()
+
+def pad_all_literals(v, clauses):
+    z,w = v+1,v+2
+    present = {l for c in clauses for l in c}
+    C = list(clauses)+[(z,),(w,),(-z,w),(-w,z)]
+    C += [(l,z) for i in range(1,v+1) for l in (i,-i) if l not in present]
+    return v+2,C
+
+
+def connected_after_deletion(adj, deleted=None):
+    start = next((i for i in range(len(adj)) if i!=deleted),None)
+    if start is None:return True
+    seen={start}; stack=[start]
+    while stack:
+        a=stack.pop()
+        for b in adj[a]-seen:
+            if b!=deleted:seen.add(b);stack.append(b)
+    return len(seen)==len(adj)-(deleted is not None)
+
+
+def incidence(rows,n):
+    adj=[set() for _ in range(n+len(rows))]
+    for i,r in enumerate(rows):
+        adj[n+i].update(r)
+        for c in r:adj[c].add(n+i)
+    return adj
+
+
+def weighted_graph(rows,n,kappa):
+    if kappa==2:
+        weights=[1]*n+[2]*len(rows)
+    else:
+        b=(kappa+1)//2
+        weights=[b]*(n+len(rows))
+        if kappa%2:
+            c=next(iter(next(r for r in rows if len(r)==2)))
+            weights[c]-=1
+    classes=[]; p=0
+    for a in weights:
+        classes.append(set(range(p,p+a)));p+=a
+    adj=[set() for _ in range(p)]
+    for i,r in enumerate(rows):
+        R=classes[n+i]
+        for c in r:
+            C=classes[c]
+            for u in C:adj[u].update(R)
+            for u in R:adj[u].update(C)
+    return adj,classes
+
+
+def check_connected(v,clauses,subdiv=False):
+    v,clauses=pad_all_literals(v,clauses)
+    rows,cols,roots,X,Q,P,T,sat,unsat=make(v,clauses)
+    assert unsat
+    nodes=check_clutter(len(cols),rows,P)+check_clutter(len(rows),cols,T)
+    deletion_tests=0; seed_tests=0; expansions=0
+    for expand in ([False,True] if subdiv else [False]):
+        rr,nn=subdivide(rows,len(cols),1) if expand else (rows,len(cols))
+        H=incidence(rr,nn)
+        assert min(map(len,H))==2
+        for a in range(len(H)):
+            assert connected_after_deletion(H,a)
+            deletion_tests+=1
+        for k in (2,3,4,5):
+            G,cls=weighted_graph(rr,nn,k)
+            assert min(map(len,G))==k
+            assert max(map(len,G))<=7*((k+1)//2)
+            base=set().union(*(c-{min(c)} for c in cls))
+            A={roots[-l] for l in unsat[0]}|{nn+j for j in Q[:-1]}
+            S=base|set().union(*(cls[j] for j in A))
+            assert len(S)==len(base)+v+len(Q)-1
+            seed_tests+=check_seed(G,S)
+            if sat:
+                A={roots[-l] for l in sat[0]}|{nn+j for j in Q[:-1]}|{X[0]}
+                S=base|set().union(*(cls[j] for j in A))
+                assert len(S)==len(base)+v+len(Q)
+                seed_tests+=check_seed(G,S)
+            expansions+=1
+    return nodes,deletion_tests,seed_tests,expansions
+
+
+def main_connected():
+    rng=Random(2026120207)
+    cases=[(1,[]),(1,[(1,),(-1,)]),(2,[(1,2),(-1,),(-2,)])]
+    for i in range(37):
+        v=rng.randint(1,4)
+        C=[]
+        for _ in range(rng.randint(0,6)):
+            c=tuple(j*rng.choice((-1,1)) for j in rng.sample(range(1,v+1),rng.randint(1,min(3,v))))
+            C.append(c)
+        cases.append((v,C))
+    total=Counter()
+    for i,(v,C) in enumerate(cases):
+        a,b,c,d=check_connected(v,C,subdiv=(i%7==0))
+        total['formulas']+=1;total['csp_nodes']+=a
+        total['base_vertex_deletions']+=b;total['ordinary_closures']+=c;total['weighted_expansions']+=d
+    print(dict(total),'PASS (all-literal padded, prescribed connectivity)')
+
+if __name__=='__main__':
+    main()
+    main_connected()
