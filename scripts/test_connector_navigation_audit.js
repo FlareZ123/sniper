@@ -29,9 +29,64 @@ async function testCanonicalNavigationAudit(){
   eq(s.linksInScope,3,"subtree selected links");eq(s.counts.missingPath,0,"subtree matches");eq(s.counts.malformedEncoding,1,"malformed remains reported");
   const missing=await canonicalNavigationAudit({source:"portfolio",revision:rev,prefix:"problems/problems"},mock);
   eq(missing.prefixExists,false,"missing prefix");eq(missing.counts.missingPath,1,"missing prefix target");
-  truncate=true;let failed=false;try{await canonicalNavigationAudit({source:"portfolio",revision:rev},mock)}catch(e){failed=String(e).includes("Incomplete tree");}eq(failed,true,"truncation must fail");
+  truncate=true;let failed=false;try{await canonicalNavigationAudit({source:"portfolio",revision:rev,treeMode:"full"},mock)}catch(e){failed=String(e).includes("Incomplete tree");}eq(failed,true,"truncation must fail");
   eq(navigationPath("problems/README.md","../../outside"),"../outside","escape root not normalized into existing file");
   return "PASS: full and scoped tree scans, absent prefix, directory/encoded links, explicit anchors, malformed encoding, pagination, fenced examples, truncation";
 }
 
-testCanonicalNavigationAudit().then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
+async function testNavigationLargeTree(){
+  const rev="1".repeat(40),root="2".repeat(40),problems="3".repeat(40),results="4".repeat(40),slug="5".repeat(40),b="6".repeat(40),c="7".repeat(40),unrelated="8".repeat(40);
+  const e=(path,sha,type="blob")=>({path,sha,type});
+  const entries=[e("problems",problems,"tree"),e("problems/README.md",b),e("problems/demo",slug,"tree"),e("problems/demo/proof.md",c),e("results",results,"tree"),e("results/candidate-solutions.md",c),e("unrelated",unrelated,"tree"),e("unrelated/data",b)];
+  const docs={"problems/README.md":"[good](demo/proof.md) [missing](demo/absent.md) [dir](demo) [anchor](../results/candidate-solutions.md#entry-good) [bad anchor](../results/candidate-solutions.md#entry-bad) [outside](../../escape.md)","results/candidate-solutions.md":'<a name="entry-good"></a>'};
+  let rootBehavior="full",problemBehavior="full",directBehavior="full",badIdentity=false,calls=[];
+  const data=(sha,tree,truncated=false)=>({sha,tree,truncated});
+  const client={async mcp__GitHub__fetch({url}){
+    const p=url.split("/git/")[1];calls.push(p);let x;
+    if(p==="ref/heads/main")x={object:{sha:rev}};
+    else if(p==="commits/"+rev)x={sha:rev,tree:{sha:root}};
+    else if(p==="trees/"+root+"?recursive=1"){
+      if(rootBehavior==="oversize")throw Error("Response too large");
+      if(rootBehavior==="rate")throw Error("API rate limit exceeded");
+      x=data(root,rootBehavior==="truncated"?entries.slice(0,3):entries,rootBehavior==="truncated");
+    }else if(p==="trees/"+root)x=data(root,entries.filter(z=>!z.path.includes("/")));
+    else if(p==="trees/"+problems+"?recursive=1"){
+      if(problemBehavior==="oversize")throw Error("Payload size limit");
+      x=data(badIdentity?unrelated:problems,problemBehavior==="truncated"?[e("README.md",b),e("demo",slug,"tree")]:[e("README.md",b),e("demo",slug,"tree"),e("demo/proof.md",c)],problemBehavior==="truncated");
+    }else if(p==="trees/"+problems)x=data(problems,[e("README.md",b),e("demo",slug,"tree")],directBehavior==="truncated");
+    else if(p==="trees/"+slug+"?recursive=1")x=data(slug,[e("proof.md",c)]);
+    else if(p==="trees/"+results+"?recursive=1")x=data(results,[e("candidate-solutions.md",c)]);
+    else throw Error("Unexpected URL "+url);
+    return {result:{content:JSON.stringify(x)}};
+  },async mcp__GitHub__fetch_file({ref,path}){if(ref!==rev||!(path in docs))throw Error("Unexpected file");return {result:{content:docs[path],encoding:"utf-8",sha:path.startsWith("problems")?b:c}};}};
+  let checks=0;
+  const eq=(got,want,msg)=>{if(JSON.stringify(got)!==JSON.stringify(want))throw Error(msg+": "+JSON.stringify(got));checks++;};
+  const rejects=async(fn,pattern,msg)=>{let err;try{await fn();}catch(e){err=e;}eq(!!err&&pattern.test(String(err)),true,msg);};
+  const full=await canonicalNavigationAudit({},client);
+  eq(full.counts,{missingPath:2,missingAnchor:1,duplicateAnchor:0,noncanonicalAnchor:0,malformedEncoding:0},"baseline");
+  calls=[];const linked=await canonicalNavigationAudit({treeMode:"linked"},client);
+  eq(linked.issues,full.issues,"linked audit parity");
+  eq(calls.some(p=>p==="trees/"+root+"?recursive=1"||p.includes(unrelated)),false,"does not read unrelated subtree or recursive root");
+  eq(linked.treeLookup.used,"linked","coverage reported");
+  rootBehavior="truncated";problemBehavior="truncated";
+  const partial=await canonicalNavigationAudit({},client);
+  eq(partial.issues,full.issues,"truncated presence plus exact resolution");
+  eq(partial.treeLookup.initialRecursive,"truncated","initial truncation reported");
+  eq(partial.treeLookup.linkedTruncated,1,"child truncation reported");
+  rootBehavior="oversize";problemBehavior="oversize";
+  const large=await canonicalNavigationAudit({},client);
+  eq(large.issues,full.issues,"oversized recursive response fallback");
+  eq(large.treeLookup.linkedOversized,1,"child oversize reported");
+  await rejects(()=>canonicalNavigationAudit({treeMode:"linked",maxTreeRequests:1},client),/budget exhausted/,"budget failure is not a clean audit");
+  directBehavior="truncated";
+  await rejects(()=>canonicalNavigationAudit({treeMode:"linked"},client),/Incomplete/,"incomplete direct listing fails closed");
+  directBehavior="full";problemBehavior="full";badIdentity=true;
+  await rejects(()=>canonicalNavigationAudit({treeMode:"linked"},client),/Incomplete/,"wrong immutable tree identity fails closed");
+  badIdentity=false;rootBehavior="rate";
+  await rejects(()=>canonicalNavigationAudit({},client),/rate limit/,"rate limit not misclassified as oversized");
+  rootBehavior="truncated";
+  await rejects(()=>canonicalNavigationAudit({treeMode:"full"},client),/Incomplete/,"explicit full mode still rejects truncation");
+  return checks;
+}
+
+testCanonicalNavigationAudit().then(async msg=>{console.log(msg);console.log(`PASS: ${await testNavigationLargeTree()} large-tree regression assertions`);}).catch(e=>{console.error(e);process.exitCode=1;});
