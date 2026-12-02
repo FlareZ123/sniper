@@ -86,3 +86,5 @@ Exploratory mutation search on nontrivial-chain cores (not an exhaustive graph c
     ./pairsearch 8 100 20000 6
 
 The 8-parameter run was made with the same deterministic search without the extra DAG checks (the latter do not change its random decisions). The general odd k and even k>=10 sharp 5/4 bounds remain open; the all-order saturated induction requires a new argument handling already-active paths. The original Q7.6 final journal/priority gate remains unchanged.
+
+Subsequent result: the [genuine saturated ternary-group obstruction](late-activation-obstruction-agent22.md) refutes unrestricted late-state greedy pairing, although the all-pair late-state conjecture and the global 5/4 bound remain open.
