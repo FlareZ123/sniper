@@ -6,12 +6,12 @@ Agent 12, 2026-12-02. Analytic partial theorem, independent mathematical review 
 
 Let A be a finite-dimensional commutative associative nilpotent algebra over a perfect field k of characteristic three. Let F(x)=x³, R=F(A), K=ker F, D=R∩K, d=dim A, r=dim R, s=dim R². Over the separably closed generic extension use H(u,v)=λ(uv), N=rad H, n=dim N, n_R=dim(R∩N), P=K^perp, ρ=dim K/P, g=dim((A²∩K+P)/P), c=ρ−g. Define B=(A²+N)/N and j=dim(B^perp/(B∩B^perp)) in the nondegenerate space A/N; 0≤j≤c.
 
-**Boundary theorem (conditional only on the explicit residual below).** If the generic rank m=rank H(D,R) is at least three and the regular image is not the degenerate hyperplane specified in §5, then
+**Boundary theorem (conditional only on the explicit residual below).** If the generic rank m=rank H(D,R) is at least three and the regular map does not have the one-dimensional kernel in the degenerate hyperplane specified in §5, then
 
     d ≥ 3r−2s+6+2c−j+(n−n_R)
       ≥ 3r−2s+6+c+(n−n_R).
 
-In particular, full Eggert d≥3r holds for s=3 and m≥3, regardless of the rank of F(R), the generic radical, or the embedding dimension. This eliminates all excess-five regular-image possibilities except one degenerate hyperplane. Cases m≤2 at s=3, the degenerate hyperplane, and unrestricted characteristic three remain open here.
+In particular, for s=3 and m≥3, d≥3r unless the remaining one-dimensional regular kernel occurs. The residual is narrower than a general degenerate hyperplane: it has the binary cubic kernel structure described in §7 and a single length-three quotient multiplication block. Cases m≤2 at s=3, this explicitly described residual, and unrestricted characteristic three remain open here.
 
 There are two reusable ingredients: generic radical differentiation followed by p-independence works for **arbitrary codimension**, and a sharp small-kernel multiplier argument treats nondegenerate regular images with up to two complement dimensions.
 
@@ -100,10 +100,95 @@ Use subscripts 0,1 for constant and ε coefficients, writing c0 hereafter as c w
 
 ## 5. Remaining generic degenerate hyperplane
 
-Here k0=h+4 and dim Y=h+5, I has radical line J=I^perp. By the regular-kernel lemma ker β(e,−)=T with β(T,X)⊂J. The following strengthening of the p-independence argument excludes this case directly.
+Here k0=h+4 and dim Y=h+5, I has radical line J=I^perp. By the regular-kernel lemma ker β(e,−)=T with β(T,X)⊂J. The following strengthening reduces this case further.
 
 Because I^perp=J⊂I, take generic e over L=Ω(e) and j0∈J nonzero. For every u in rad G_e, the derivative identity from §2 and polarization give G(β(e,u),β(w,v))=0 for all u,v∈rad G_e, w∈X. Choose u with β(e,u)=j0. Then β(rad G_e,X)⊂I. Also β(u,u)∈J, by flatness. This proves rad G_e⊂S (already proved generally), but does not by itself contradict (2), where rank G_e=h+3. To exclude this rank we use the quotient construction below.
 
 Let T=ker β(e,−) over L. If t∈T, β(t,X)⊂J; write β(t,x)=ℓ_t(x)j0. For a nonzero such ℓ_t, flatness implies G(j0,β(x,y))=a ℓ_t(x)ℓ_t(y) with a≠0 (products span Y). It follows that for any t'∈T, ℓ_t' is proportional to ℓ_t, and the common radical condition gives dim T≤1. More importantly H(t,x³)=a ℓ_t(x)^3. Since t is in S this is not a contradiction. Thus T might be nonzero. A further argument is needed for this degenerate hyperplane.
 
-**Status of this boundary:** Sections 2–4 establish the full inequality unless the maximal generic image is a degenerate hyperplane of dimension h+4 in Y of dimension h+5. In particular every other excess-five case is excluded. We do not yet claim the unrestricted rank-three statement of §1 in this exceptional case; the displayed inequality is established conditional on exclusion of this explicit residual. The unconditional preceding bound +5 remains valid. This manuscript preserves the new generic radical lemma and the nondegenerate excess-five exclusion; the degenerate hyperplane is the next obligation.
+### Ground-field refinement
+
+Do the differentiation of §2 before passing to the perfect closure, over E(e_i). The coefficients H(u³,b_i) lie in E(e_i³) (not necessarily its cube subfield), and the independent e_i are linearly independent over E(e_i³). The conclusion H(u³,A)=0 therefore holds over this field. The generic detector still applies: the independent variables λ_j remain p-independent after adjoining independent e_i and passing to a separable extension; for each ground vector a, λ(au³)=0 implies au³=0. Thus rad G_e is contained in the ground-defined cube-annihilator subspace S0=F^−1(Ann A)/(A³)^perp, of codimension h0=r−dim(R∩Ann A). As the three rows from D have rank at least three, rank G_e≥h0+3. In the degenerate hyperplane case equality rank G_e=h+3 forces h=h0.
+
+In particular, when s=3, m≥3 and d<3r, the +5 bound forces d=3r−1, c=j=0 and N⊂R. At this boundary we have just shown dim(R∩N)=dim(R∩Ann A), so N=Ann A⊂R. The coisotropic identity and c=0 then give K⊂A²: P⊂A²+N=A², and K=(A²∩K)+P. Moreover dim(A/A²)=r−3 by the embedding identity. Hence X=A/Ann(A³), Y=A²/Ann(A²) and β are ground-defined. Indeed N=Ann A implies H(x,A^i)=0 iff xA^i=0 for i≥2: H(x,A^i)=0 gives xA^{i−1}⊂N by associativity and A·A^{i−1}=A^i, and the reverse implication is immediate. Thus the relevant quotient radicals are ground-defined.
+
+## 6. Degenerate hyperplane with zero regular kernel
+
+Suppose dim X=k0=h+4. Choose a regular e over Ω, write B(x)=β(e,x), I=B(X), J=I^perp=Ωj. All multipliers M_a preserve I and J and kill J by nilpotence.
+
+For x∈X, define an operator L_x on I by L_x B(y)=β(x,y), and extend it linearly in x to a self-adjoint operator on Y. Such an extension exists: on I×I the prescribed bilinear form is symmetric by flatness, and its values on I×Y are prescribed by G; only one complementary diagonal entry remains free. Choose L_e=1. Each commutator [M_a,L_x] vanishes on I by the multiplier identity. It is skew-adjoint, and has rank at most one since I is a hyperplane. A skew-adjoint operator over a field of odd characteristic has even rank, so this commutator vanishes identically.
+
+Write M=M_e. On I, M L_x=M_x; their difference is self-adjoint and annihilates I, so it is a scalar multiple of Q(v)=G(j,v)j. Since all M_a kill J, they annihilate Q on both sides. Consequently the M L_x commute with one another, and M²[L_x,L_y]=0. The restrictions of the L_x to V=M²Y are therefore commuting operators.
+
+Put v=M²B(e). We have L_x v=M²B(x) and L_x L_y v=M²β(x,y). The products β(x,y) span Y, so V is cyclic under the commutative unital operator algebra generated by the L_x. Evaluation at v identifies this algebra faithfully with V (an operator killing v kills all its cyclic translates). Thus V becomes a finite-dimensional commutative unital associative algebra with unit v, with M acting by multiplication by t=Mv: M commutes with the generating operators, so its value at v determines its action. The case V=0 immediately gives B(x³)=0 and is excluded. In this normalized algebra,
+
+    B(x³)=M_x² B(x)=L_x³ v=(L_x v)^3.
+
+In particular rank H(R,R)≤dim F(V).
+
+A second semilinear map C':X→Y/J, defined by C'(x)=[L_x³B(e)], represents H(x³,y) by pairing with B(y). Indeed self-adjointness of L_x gives
+
+    G(L_x³B(e),B(y))=G(β(x,x),β(x,y)).
+
+The pairing of Y/J with I is nondegenerate. Thus ker C'=S, dim S=4, and C'(U_e x)=M³ C'(x) modulo J, where U_e is identified with M|I via B. This gives two useful rank restrictions:
+
+    rank U_e − rank U_e³ ≤ 4,
+    rank U_e − 4 ≤ rank C'(U_e X) ≤ dim t F(V).
+
+For the first inequality note that the action on Y/J is dual to that on I. For the second note M³L_x³B(e)=M B(x³)∈tF(V). If q is the largest Jordan block of U_e, then im U_e^ceil(q/3)⊂S, so q≤7. The Jordan blocks of U_e=M|I are obtained from those of M on Y by shortening one block by one (possibly deleting a length-one block). This follows by choosing a Jordan decomposition adapted to a nonzero invariant functional with kernel I; the shortest block on which that functional is nonzero can be chosen to carry it. The difference rank U_e−rank U_e³ counts min(b−1,2) per block of size b. It follows that V=M²Y has at most two nonzero Jordan blocks.
+
+We now bound its Frobenius image. If there is one block, V is cyclic for multiplication by t and has the form Ω[t]/(t^l), l≤6; hence dim F(V)=ceil(l/3)≤2. If two blocks are in two local factors of V, each factor is t-cyclic by the same reasoning. If both blocks are in one local factor, the radical J_V has dimension at most dim V−1. In all cases below dim V≤7; coisotropy applied to J_V gives rank F(J_V)≤2, since its radical for a generic form contains a nonzero annihilator. Thus dim F(J_V)²≤1, and the rank-two Eggert theorem gives dim F(J_V)≤floor((dim V−1)/3).
+
+For q≤4 each of the two blocks of V has length at most three, and dim V≤5: two blocks of length three would require U_e blocks of sizes 5 and 4 or 5 and 5, inconsistent with q≤4. The split local case gives dim F(V)≤2, and the one-local case gives the same. For q=5 or 6, im U_e²⊂S, so dim V≤5; only split blocks (4,1) can yield rank F(V)>2. This would require U_e blocks (5,3) or (6,2), hence rank U_e≥6, while dim tF(V)=1, contrary to the rank restriction above.
+
+For q=7, im U_e³⊂S, and the size-seven block already contributes four. All other blocks have size at most three, and the rank-difference restriction gives dim V≤7. Both local possibilities give dim F(V)≤3 (in the split case use the sum of the two ceiling lengths). If another U_e block has length three, rank U_e≥8, impossible since rank U_e−4≤dim tF(V)≤3. If there is a length-two block but no other length-three block, rank U_e≥7; either V has one block, or its two lengths are (5,1), obtained by lengthening a length-two U_e block. In the latter case dim tF(V)≤2 (split case directly; one-local case dim V=6 gives dim F(V)≤2), again impossible. Otherwise V has one block. This proves rank H(R,R)≤2 in all cases, excluding zero regular kernel.
+
+## 7. The one-dimensional kernel: binary structural reduction
+
+We record a further necessary structure, without claiming to have excluded it.
+
+Return to the generic point e. Now dim X=h+5, dim S=5, dim T=1, dim C_e=dim rad G_e=2. The three independent D rows fill the row space G_e(S,X), so S=D+C_e. For j spanning J=I^perp, let f_j(x,y)=G(j,β(x,y)). All D are products of positive degree at least three, so f_j(D,X)=0 because the multipliers kill J. Differentiating and polarizing G_e on C_e gives
+
+    G(β(e,u),β(w,v))+G(β(e,v),β(w,u))=0
+
+for u,v∈C_e. Choose u with β(e,u)=j and then first take v=u. This shows f_j(C_e,X)=0 and therefore f_j(S,X)=0.
+
+Choose a primitive homogeneous polynomial kernel vector t(e) spanning T over Ω(e). It has degree at most four, since the rank-four matrix β(e,−)|S is linear in e and its kernel vector is given by four-row minors followed by division by the gcd. Its rank-one product matrix factors as
+
+    β(t(e),x)=j(e) ℓ(e,x),
+
+where the polynomial vector j and polynomial linear functional in x, ℓ, are primitive and homogeneous in e. This factorization over the polynomial ring follows by primitive column extraction and the gcd condition; β has zero common radical, so the entries of β(t(e),−) have gcd one. The flatness identity gives f_{j(e)}=a(e) ℓ(e,−)⊗ℓ(e,−). The map j↦f_j is an injective constant linear map since β products span Y. Both polynomial factors are primitive, forcing a to be a nonzero scalar. Hence deg j=2 deg ℓ and deg t=3 deg ℓ. The equality ℓ(e,e)=0 forces deg ℓ≥1; deg t≤4 implies deg ℓ=1. In particular ℓ is a nonzero alternating bilinear form.
+
+If its rank is b, then the span of t(e) has dimension binom(b+2,3): the constant linear injection j↦f_j identifies the coefficient span of j(e) with the full symmetric square of the b independent linear forms occurring in ℓ. Under the injective map t↦β(t,−), the coefficients of j(e)⊗ℓ(e,−) consequently span the full degree-three monomials in those b forms (each monomial occurs as a product of one linear and one quadratic coefficient). Since t(e)∈S, b is even and binom(b+2,3)≤5, so b=2. Write
+
+    ℓ(e,x)=p(e)q(x)−q(e)p(x),
+
+with independent linear p,q on X. Let T0 be the four-dimensional span of t(e), W the three-dimensional span of j(e), and X0=ker p∩ker q. Then:
+
+* S⊂X0, since f_j(S,X)=0.
+* β(T0,X)⊂W and β(T0,X0)=0. Each T(e) is invariant under U_a and one-dimensional, so U_a kills T0. Each J(e) is invariant under M_a and one-dimensional, so M_a kills W.
+* W is totally isotropic: β(T0,X)⊂W and f_{j(e)}(T0,X)=0 since T0⊂S. As β(T0,X) spans W, this gives G(W,W)=0.
+* X²⊂X0 because f_{j(e)}(U_a x,y)=0, hence ℓ(e,U_a x)=0 identically.
+* H(t(e),x³)=a ℓ(e,x)^3. Consequently rank H(T0,R)=2 and H(T0,F(X0))=0.
+* Differentiating β(e,t(e))=0 yields β(e,∂_w t(e))=−j(e)ℓ(e,w). The derivatives lie in T0 and a nonzero image spans J(e), so C_e⊂T0.
+
+Thus the residual consists of a universal binary cubic kernel and one remaining dimension of S. Moreover rank H(D,R)=3, and H(D,F(X0)) has rank one: the full rank is at least three while T0 contributes at most two and S/T0 has dimension one.
+
+### Residual quotient
+
+For generic e the map B_e:X0→W^perp is surjective (dimensions h+2, kernel one), and B_e(T0)=W (the binary cubic coefficients contract onto all three binary quadratic coefficients). It induces an isomorphism
+
+    b: Q=X0/T0 → Y0=W^perp/W,
+
+both of dimension h−1, with nondegenerate induced metric on Y0. Let X'=X/T0. Products βbar(y,x), for y∈X', x∈Q, are well-defined in Y0 by the identities above. Use b to define L_y b(x)=βbar(y,x). These operators are self-adjoint by flatness, commute with all induced multipliers, and satisfy M_e L_y=M_y on Y0 by the multiplier identity. Set M=M_e on Y0. The original quotient X' has multiplication taking values in Q; via b its restriction to Q is the induced multiplier action.
+
+The semilinear map C0:Q→(X')*, C0(x)(y)=H(x³,y), is well-defined because H(T0,F(X0))=0 and T0⊂S. Its kernel is S/T0 of dimension one. On X' write U=U_e, whose image lies in Q and whose restriction to Q is M via b. Then
+
+    C0(Mx)=(U*)³ C0(x),
+    rank M−1 ≤ rank U³ ≤ rank M².
+
+Thus M has at most one Jordan block of length at least two. If q is its largest block length, U has nilpotence index at most q+1, so im M^ceil((q+1)/3) lies in the one-dimensional kernel of C0. This forces q≤3.
+
+If M²=0, then for any d=y³, L_d=M_y² L_y=M² L_y³=0 (use the multiplier identity with one argument in Q). For x∈X0 we obtain H(d,x³)=G(β(d,x),β(x,x))=0 by reduction to Y0, contradicting H(D,F(X0))≠0. Hence M has exactly one length-three Jordan block, all others length one, and S/T0=im M² under b.
+
+This is the remaining obligation. The displayed constraints are independent of any proposed solution of the unrestricted Eggert problem. Further progress must exclude this binary-kernel/length-three configuration (or use additional information about dim R²=3). No verified problem count increment is claimed.
