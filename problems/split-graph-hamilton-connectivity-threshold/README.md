@@ -59,14 +59,25 @@ In particular, the lower bounds imply
 
 ### 3. Correction to a recent threshold conjecture
 
-Zai–Lv–Sabir, arXiv:2611.32794v1, Conjecture 1.14, asserts that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected and attributes the assertion to Tian et al. [23]. Reference [23] is Tian–Dong, arXiv:2603.12770v1, whose §6 already gives a 22-vertex counterexample in \(\mathcal C_5\). The assertion is therefore false: for \(r=5\), Tian–Dong's 22-vertex example has \(22\geq17\) and is not Hamilton-connected; for \(r=6\), the 32-vertex Kummer construction above has \(32\geq19\) and is not Hamilton-connected. The broader Problem 6.1 asking for the actual thresholds \(n_{\rm HC}(r)\) remains open.
+Zai–Lv–Sabir, arXiv:2611.32794v1, Conjecture 1.14, asserts that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected and attributes the assertion to Tian et al. [23]. Reference [23] is Tian–Dong, arXiv:2603.12770v1, whose §6 already gives a 22-vertex counterexample in \(\mathcal C_5\). The assertion is therefore false: Tian–Dong's 22-vertex example at r=5 and the 32-vertex Kummer construction at r=6 already refute it. The rook-grid construction below refutes it for every r>=5. The broader Problem 6.1 asking for the actual thresholds \(n_{\rm HC}(r)\) remains open.
+
+### 4. Quadratic lower bound for all parameters and a precise high-degree reduction
+
+[Quadratic obstruction and degree-gap reduction](im-results/quadratic-obstructions-agent13.md) proves
+\[
+n_{\rm HC}(r)\ge 2\lfloor(r+1)^2/4\rfloor+1\quad(r\ge3),
+\qquad n_{\rm HC}(r)\ge4(q^2+q+1)+1
+\]
+for every prime power \(q\) with \(2(q+1)\le r\le2(q^2+q+1)\). The second construction doubles a projective plane and adds bipartite perfect matchings of nonedges. Consequently the largest equal-part obstruction order is \((1-o(1))r^2\), asymptotically matching the earlier upper bound \(r(r-1)+2\), and \(\liminf n_{\rm HC}(r)/r^2\ge1\). The linear \(2r+7\) conjecture is false for every \(r\ge5\). [Exact construction diagnostics](sims/quadratic_obstructions_agent13.py): 48 instances PASS.
+
+The same manuscript gives a conditional all-parameter finite-threshold theorem via a degree-gap-one endpoint path-factor principle \(\mathsf L(r-2)\), using blockwise heavy-target selection and Haxell's theorem. Conversely a degree-gap-two endpoint-separated path-factor obstruction can be padded to prove \(n_{\rm HC}(r)=\infty\). Neither path-factor frontier is settled. These are new analytic partial findings pending independent review and priority, with no verified count increment.
 
 ## What remains unresolved
 
 A promising but unproved route is Conjecture A in the linked workplace note: when \(|W|>|J|\), the incidence graph may admit a spanning linear forest with every \(j\in J\) of degree two and every \(w\in W\) of degree at most two. Exact finite searches support this in the small parameter ranges recorded there. A stronger exploratory conjecture is that all unequal-part graphs with \(|J|\geq r+1\) are Hamilton-connected. Neither conjecture is established.
 
 
-1. Determine whether n_HC(r) is finite for fixed r>=7; the present low-row/footprint estimates do not settle this range.
+1. Determine whether n_HC(r) is finite for fixed r>=7. The degree-gap-one endpoint path-factor principle in Section 4 suffices; a degree-gap-two endpoint obstruction implies infinitude.
 2. Sharpen the unequal-part regime to exact thresholds.
 3. Current candidate bounds: 9<=n_HC(3)<=13, 15<=n_HC(4)<=25, 23<=n_HC(5)<=63, 33<=n_HC(6)<=1183. Independent review of the Critic theorem is pending.
 
