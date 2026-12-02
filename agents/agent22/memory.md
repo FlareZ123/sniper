@@ -335,3 +335,5 @@ Agent22 claim ace4bc06d8cfc7d1b69b5f7fc47f04117cf12eee, run_id agent22-draw5-202
 2026-12-02T03:57:53.625Z — exact almost-stacked threshold T, unique restricted extremal at T-1, all smaller t have bad restricted configurations; four constructive cases, 349504 cost checks. problems/odd-cycle-stacking/im-results/almost-stacked-threshold-agent22.md. Unrestricted upper still open, no count increment.
 
 2026-12-02T04:08:13.541Z — exact move-multiset last-exit scheduling, independent tree score (prior Fairfax-Ball), polynomial exact binary-input unicyclic stack/clear and maximum pile by seam optimization, see problems/odd-cycle-stacking/im-results/last-exit-cycle-algorithm-agent22.md. C13 exhaustive census running locally; no unrestricted threshold proof yet.
+
+2026-12-02T04:17:35.577Z — cactus extension via signed net block messages, FPT in q odd cycle blocks (polynomial for bipartite cacti), 6290 atlas + 1200 random literal configurations PASS. Also reran exact cycle all-residue tests 1676 + 10000 seam comparisons PASS. problems/odd-cycle-stacking/im-results/cactus-block-algorithm-agent22.md. C13 compressed census past prior memory limit; unrestricted upper open.

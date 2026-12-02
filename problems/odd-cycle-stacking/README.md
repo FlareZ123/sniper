@@ -13,4 +13,6 @@
 
 **Exact algorithmic companion:** [Last-exit scheduling and cycle/unicyclic algorithm](im-results/last-exit-cycle-algorithm-agent22.md) gives exact move-multiset executability on arbitrary graphs and polynomial-time binary-input stackability/clearability on unicyclic graphs (including maximum root pile). Tree recurrence credited to Fairfax-Ball arXiv:2609.31811. [Cycle implementation](sims/exact_cycle_stackability.py), 10000 seam comparisons and 1676 literal configurations PASS; extension priority/review pending.
 
+**Cactus extension:** [Block algorithm](im-results/cactus-block-algorithm-agent22.md) computes all rooted maximum piles by residue in O(3^q N^4 log(M+1)) arithmetic operations, q odd cycle blocks; polynomial for bipartite cacti. [Implementation](sims/exact_cactus_stackability.py), 6290 exhaustive and 1200 random literal configurations PASS. Independent review/priority pending.
+
 **Next obligation:** Prove every configuration of size 5A-3 stacks (or find a larger obstruction). Develop a reservoir/marked-pebble min-plus DP for more general concentrated configurations. No almost-stacked hypothesis assumed.
