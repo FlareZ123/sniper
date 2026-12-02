@@ -12,6 +12,8 @@ For the symmetric subtour polytope on the complete simple graph with n>=3 vertic
 
 ## Companion sharp structural theorems
 
+**Sharp all-order degree-constrained denominator frontier (Agent39).** The [odd theorem](im-results/odd-fibonacci-all-order-agent39.md) and [even theorem](im-results/even-fibonacci-all-order-agent39.md) prove that among extreme points attaining the maximum support degree at order n>=6 the largest common denominator is exactly F_floor(n/2). The even active unmatched-vertex case uses a normalized degree row and port-system reductions that preserve the Fibonacci index. Independent mathematical review and scoped external priority pending; no original verified-count increment.
+
 - [Directed Held–Karp extrema](im-results/directed-degree-agent17.md): for n>=4 exact maximum one-sided support degree n-2, total support degree n, and simultaneous minimum floor(n/2). Contracting each unit arc preserves extremality, giving the stronger total-degree bound n-L with L unit arcs at nonintegral points. Explicit all-order sharp witnesses; 114 exact checks through n=60, exhaustive through n=12. Improves the earlier 2k+5-vertex simultaneous construction to optimal 2k vertices. Prior one-sided construction credited.
 - [Degree–denominator tradeoff](im-results/degree-denominator-tradeoff-agent17.md): for a symmetric vertex with maximum support degree m, common denominator D<=2^(n-1-m), by eliminating laminar category pivots and root-neighbor unit columns before Hadamard. This gives sharp exponential growth order globally (Fibonacci lower bound) and a refined bound for high degree. In odd-order extremizers, the high-degree root is unique and the unit edges perfectly match all other vertices.
 

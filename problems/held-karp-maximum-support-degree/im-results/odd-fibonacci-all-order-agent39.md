@@ -95,3 +95,7 @@ The [odd Fibonacci split construction](odd-fibonacci-denominator-agent39.md) sup
 In particular the earlier exact finite calculations for t=3..8 and the binary unique-parent DAG path bound are now strictly subsumed. They remain independent diagnostics. The proof does not claim that F_t bounds all vertices of H_(2t+1), or even those with root degree t rather than t+1. The unsuppressed even-order near-perfect-unit case has an unmatched nonroot vertex with residual degree two, which is not covered by the active-row orientation/reduction. The theorem is conditional only on the already proved odd maximum-degree matching-first cycle normal form and the cited even construction (including the proved split preservation), not on any finite search.
 
 Priority: the even Fibonacci construction and the splitting operation are credited above. The acyclic two-port matching bound and its reduction from the full positive-parent system are new arguments in this work. Independent review and external priority check remain pending; do not increment the original verified resolution count based on this companion.
+
+## Subsequent even-order extension
+
+The [even theorem](even-fibonacci-all-order-agent39.md) resolves the additional unmatched-active-vertex case. Thus the exact degree-constrained frontier is F_floor(n/2) for every n>=6, with the same review/priority status.
