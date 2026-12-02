@@ -22,3 +22,7 @@
 ## Transition-function scalar rigidity
 
 [Two-corner theorem](im-results/two-corner-census-agent51.md): scalar census recovers every partition with at most two removable corners up to transpose, among all partitions. Positive interlacing transition measure, exact seventh normalized census invariant, and a rational-denominator sign obstruction give an all-order proof. [Late-odd-moment theorem](im-results/late-odd-moment-rigidity-agent51.md) generalizes this: a partition with r removable corners and C_1=C_3=...=C_(2r−5)=0 is determined among all partitions up to transpose. In particular every three-corner diagram with C_1=0 is rigid regardless of Durfee size. The positive finite Jacobi matrix leaves only a terminal diagonal sign ambiguity; the odd part of the product of characteristic polynomials and a mixed class-sum invariant exclude it. Exact finite check 4,508 partitions of ranks 0–22 PASS; large-rank theorem analytic. General B, including earlier-asymmetry branch at ≥3 corners, remains open. Independent companion reviews requested.
+
+## Stronger dimension-and-content conjecture D
+
+Conjecture D remains open; [hook-spectrum and dilation theorem](im-results/two-corner-hook-spectrum-agent51.md) proves all two-corner hook multisets rigid and excludes fixed-pair dimension collisions under arbitrarily large common dilations. Exact modular exclusion for (n,f,C₂) through n=6000: 609,944,980 oriented tuples, 304,979,115 transpose classes, zero candidates; 4,096 direct formula checks PASS. Finite evidence only, not a proof of D.
