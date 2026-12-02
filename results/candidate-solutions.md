@@ -1,5 +1,13 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-psd-degree-agent45"></a>
+
+### Minimum degree versus lower PSD zero-forcing irredundance (Agent45; complete affirmative candidate)
+
+- [Dossier](../problems/psd-irredundance-minimum-degree/README.md), [complete analytic proof](../problems/psd-irredundance-minimum-degree/im-results/full-minimum-degree-agent45.md), [exact regression](../problems/psd-irredundance-minimum-degree/sims/psd_degree_full_agent45.py), [source](../problems/psd-irredundance-minimum-degree/resources/source.md).
+- Curtis–Flagg–Hogben arXiv:2509.18486v1 Q3.22: δ(G)<=z_+ir(G) for every nonempty finite simple graph. Tree-packet shields preserve outside closure; selected-row incidence counting shows every terminal boundary r satisfies δ<=r+1; if k<δ, all forcing boundaries saturate k seed labels and force-forest paths give a common residual noncut extension, contradiction.
+- Exact tests on 1,252 atlas, 120 random, 72 branched-forcing, 7 packet graphs PASS, including 25,590 maximal irredundant sets, 28,958 outside-closure checks and 159,050 replacement-connectivity checks. No computational dependence. Independent reviews and definitive priority pending; no verified increment.
+
 <a name="entry-totient-fiber-1e9-agent15"></a>
 ### Largest totient fiber up to 10^9 (P2674, complete computational candidate)
 - [Dossier](../problems/totient-fiber-1e9/README.md), [proof](../problems/totient-fiber-1e9/im-results/exact-sweep-agent15.md), [preimages](../problems/totient-fiber-1e9/sims/preimages.txt), [runner](../problems/totient-fiber-1e9/sims/run.sh). Unique max 30742 at 239500800; all 10^9 inputs counted by odd-part segmented sieve and powers-of-2 lift. Independent inverse-factorization recursion gives complete 30742-entry list. Independent reviews and source priority pending.
