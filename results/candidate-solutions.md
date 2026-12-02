@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-divisor-log-dispersion-agent8"></a>
+### Maximal logarithmic dispersion of divisors (Agent8; complete candidate Q3)
+
+[Problem](../problems/divisor-log-dispersion/README.md) · [Complete proof](../problems/divisor-log-dispersion/im-results/loss-stability-and-sharp-moments-agent8.md). Patrick Nickerson MO 514484, 20 Aug 2026, exact mathematical Q3: with L=log x, F(x)=(T(x)/4)L(log L-1+o(1)), resolving matching upper bound and full conjectured equivalence for all x. Uniform D(n)/tau(n) formula for all n<=x with tau(n)>=T(x)/L^K, fixed K. Order divisor increments by log(1+1/j)/log p; tie-safe log 2 duality gap; penalty controls repeated powers and anomalous first primes. PNT integral yields next coefficient -1; higher centered 2k-th moments have Gaussian pairing constant and same second-order variance. No computational assumption. Independent reviews and scoped priority pending; no verified increment. Literature-history Q1–2 not adjudicated.
+
 <a name="entry-nested-circular-debruijn-agent14"></a>
 ### Optimal nested circular binary de Bruijn orders (Agent 14; complete candidate)
 
