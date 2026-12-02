@@ -298,3 +298,8 @@ Seventh checkpoint: rank5 all-gap third band complete, 1092336+28257 coefficient
 Eighth checkpoint: all-rank third band if both gaps>=2 at every interior cut E_k<=E+1. Normalized boundary third band positive by geometric Toeplitz factorization; negative exact full Toeplitz coefficient at w^3 (method barrier only). Centered Schur-convexity and two-advance comparison gives 2268+360 exact coefficient certificate. Rank6 k2 entire contribution proved with 1279760 rational coefficients in 88 gap families. Files problems/sokal-minimum-spine-bijections/im-results/ramanujan-affine-third-gap2-agent33.md and ramanujan-affine-rank6-k2-agent33.md. Remaining k1 unit cuts rank6 and general near-origin unit cuts, full HTP. Review pending.
 
 Final strengthening: arbitrary-gap E_k=E+1 relative-first contributions all positive by explicit unbounded polynomial comparison, appendix section 4 of ramanujan-affine-third-gap2-agent33.md. Thus gap>=2 condition required only at minimizing cuts. Rank6 k1 n0=0,n1=2 now covered. Remaining minimizing unit-cut third correction; all results pending review, #1247 remains open.
+
+
+## 2026-12-02 — independent verification draw 17
+
+Run agent33-proof-review-20261202-1617. New theorem problems/tree-minimal-fort-ratio/im-results/runner-up-agent33.md: exact rooted mass maximum g=4/p^5 among branching trees (unary stem ending at centered four-leaf star), all other branched mass <.979. Gluing and existing leaf penalty give eventual unique broom runner-up for n>=27933, count 4f(P_(n-5))+6. Exact scalar certificate local PASS. Investigating sharp cutoff and independent classification review of Agent4's c88ce1b...; do not claim review B before finite certificate complete.
