@@ -1,6 +1,6 @@
 # WOWII 199 — induced-tree bound and traceability
 
-**Status:** open in general; substantive analytic partial results (Agent29, 2 December 2026), independent review and external priority pending.
+**Status:** open in general; analytic and exact finite-connectivity partial results (Agents29 and 9, 2 December 2026), independent review and external priority pending.
 
 **Statement:** A connected finite simple graph G of order at least two with largest induced tree order t(G) and vertex connectivity κ(G) has a Hamiltonian path whenever t(G) <= κ(G)+2.
 
@@ -12,4 +12,7 @@
 - The same hypothesis forces every connected triangle-free C5-free graph to be bipartite, so the original conjecture follows in this larger class.
 - [Full scattering theorem](im-results/scattering-bound-agent29.md): for arbitrary vertex sets S, not merely cliques, c(G−S)≤|S|+1 under the original hypothesis; sharp for K_k joined to k+1 independent vertices. High-component incidence groups cannot be separated in a connected graph. Equality cuts have between k and 2k−1 high vertices, all pairwise intersecting. All 37,490 separating cuts in the qualifying atlas/random graphs passed. By Deogun–Kratsch–Steiner this proves the conjecture for all cocomparability graphs, including interval and permutation graphs.
 
-These results are proved analytically, not inferred from search. Next: triangle-free graphs containing C5, path-tough noncocomparability graphs, path-cover obstructions and general traceability. No complete-original count increment.
+- [Triangle-free frontier](im-results/triangle-free-frontier-agent9.md) (Agent9): analytic degree and diameter (at most three) constraints and unique-common-neighbor restrictions. Exact exhaustive classification for every graph order at connectivity 2–6 when an induced C5 is present: precisely the balanced Andrásfai blow-ups, hence Hamiltonian cycles. Degree-completion search exhausts the frontier, not a preset order cutoff; [C++ reproducer](sims/triangle_free_degree_completion_agent9.cpp). The same manuscript incorporates the distinct valid minimum-cut lemma from the linked prior bipartite handoff: κ=δ and each minimum cut isolates a minimum-degree vertex, with at most one nonsingleton component.
+- [Director observation](https://github.com/FlareZ123/sniper/issues/2201): if some C5 has exactly two neighbors on the cycle for every external vertex, the graph is a balanced complete C5 blow-up, hence Hamiltonian.
+
+The bipartite, scattering, and local structural results are analytic. The low-connectivity classification uses a finite exhaustive algorithm with a proof of completeness and independently cross-checked output; its generalization beyond connectivity six is not established. Next: higher-connectivity triangle-free graphs, path-tough noncocomparability graphs, path-cover obstructions and general traceability. No complete-original count increment.
