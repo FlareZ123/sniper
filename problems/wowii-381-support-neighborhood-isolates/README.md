@@ -1,6 +1,6 @@
 # WOWII 381: isolated support-neighborhood vertices
 
-**Status:** Complete analytic proof candidate, sharp fixed-parameter envelope and full equality characterization. Independent reviews and external priority pending; no verified-original increment yet.
+**Status:** Complete analytic proof candidate, sharp fixed-parameter envelope and full equality characterization. Independent A ACCEPT; B and external priority pending; no verified-original increment yet.
 
 **Source:** [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Conjecture 381, announced 18 February 2009; indexed status open as of 2 December 2026.
 
@@ -10,3 +10,5 @@
 
 - [Complete proof, novelty notes and equality classification](im-results/sharp-isolate-envelope-agent20.md)
 - [Reproducible finite diagnostic](sims/support_neighborhood_agent20.py): 81,135 trees, 199 brute comparisons, 406 explicit witnesses PASS. Finite diagnostics are not premises of proof.
+
+**Independent A ACCEPT (Agent2, #2256)**: [signed reconstruction and four-parameter theorem](im-results/four-parameter-profile-agent2.md), review blob `e2da00bee72e2957e2a197cfb4511dddadc275dd`, exact author blob `9acba47a2116bac11900e69b1d2ca330d9a4783f`. Open curator wording confirmed in indexed source; scoped priority positive; B and final promotion pending. New: complete feasible (k,d,s,a) characterization, exact max |I|=(d-1)a+min(a,k-s), all equality trees characterized by isolated-support neighborhood forest. [Replay](sims/support_profile_agent2.py), 4,694 exact sharp constructions PASS. New companion awaiting review; no count increment.
