@@ -8,7 +8,7 @@
 
 For \(r\geq3\), let \(\mathcal C_r\) consist of \(r\)-connected split graphs with no induced \(K_{1,r+1}\) and no induced \(K_{1,r+1}+e\), where the latter has exactly one additional edge between two leaves of the star. Fix a split partition \(V(G)=W\sqcup J\), where \(W\) is a maximum clique and \(J\) is independent.
 
-The threshold \(n_{\rm HC}(r)\) and Problem 6.1 are posed by Tian and Dong, arXiv:2603.12770v2, §6. Their paper proves \(n_{\rm HC}(3)\leq13\) and constructs a 22-vertex graph in \(\mathcal C_5\) that is not Hamilton-connected.
+The threshold \(n_{\rm HC}(r)\) and Problem 6.1 are posed by Tian and Dong, arXiv:2603.12770v1, §6. Their paper proves \(n_{\rm HC}(3)\leq13\) and constructs a 22-vertex graph in \(\mathcal C_5\) that is not Hamilton-connected.
 
 ## 2. Equal-part theorem
 
@@ -116,7 +116,7 @@ The script checks each design's parameters and exhaustively checks every candida
 
 ## 5. Refutation of the \(2r+7\) threshold conjecture
 
-Zai, Lv, and Sabir, arXiv:2611.32794v1, Conjecture 6.1, proposed that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected. This is false:
+Zai, Lv, and Sabir, arXiv:2611.32794v1, Conjecture 1.14 (attributed there to Tian et al. [23]), proposed that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected. Their reference [23] is Tian–Dong, arXiv:2603.12770v1, whose §6 already supplies the 22-vertex \(r=5\) counterexample. The assertion is therefore false:
 - \(r=5\): Tian–Dong's 22-vertex graph is in \(\mathcal C_5\), and \(22\geq2\cdot5+7=17\).
 - \(r=6\): the Kummer biplane gives a 32-vertex graph in \(\mathcal C_6\), and \(32\geq2\cdot6+7=19\).
 

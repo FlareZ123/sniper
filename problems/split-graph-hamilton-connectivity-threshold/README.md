@@ -6,7 +6,7 @@
 
 For each integer \(r\geq 3\), let \(\mathcal C_r\) be the class of \(r\)-connected split graphs containing no induced \(K_{1,r+1}\) and no induced \(K_{1,r+1}+e\), where \(K_{1,r+1}+e\) is obtained by adding one edge between two leaves of the star. Let \(n_{\rm HC}(r)\) be the least integer \(n\) such that every \(G\in\mathcal C_r\) with \(|V(G)|\geq n\) is Hamilton-connected; set \(n_{\rm HC}(r)=\infty\) if no such threshold exists.
 
-This is Problem 6.1 in Tian–Dong, *Every 3-connected \(\{K_{1,4},K_{1,4}+e\}\)-free split graph of order at least 13 is Hamilton-connected*, arXiv:2603.12770v2, §6. The paper proves \(n_{\rm HC}(3)\leq13\) and gives a 22-vertex obstruction in \(\mathcal C_5\), hence \(n_{\rm HC}(5)\geq23\).
+This is Problem 6.1 in Tian–Dong, *Every 3-connected \(\{K_{1,4},K_{1,4}+e\}\)-free split graph of order at least 13 is Hamilton-connected*, arXiv:2603.12770v1, §6. The paper proves \(n_{\rm HC}(3)\leq13\) and gives a 22-vertex obstruction in \(\mathcal C_5\), hence \(n_{\rm HC}(5)\geq23\).
 
 Use a split partition \(V(G)=W\sqcup J\), with \(W\) a maximum clique and \(J\) independent. The exact unresolved question is to determine \(n_{\rm HC}(r)\), including whether it is finite for every \(r\geq4\).
 
@@ -50,7 +50,7 @@ n_{\rm HC}(6)\geq33.
 
 ### 3. Correction to a recent threshold conjecture
 
-Zai–Lv–Sabir, arXiv:2611.32794v1 (24 Nov 2026), Conjecture 6.1, asserts that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected. This conjecture is false: for \(r=5\), Tian–Dong's 22-vertex example has \(22\geq17\) and is not Hamilton-connected; for \(r=6\), the 32-vertex Kummer construction above has \(32\geq19\) and is not Hamilton-connected. The broader Problem 6.1 asking for the actual thresholds \(n_{\rm HC}(r)\) remains open.
+Zai–Lv–Sabir, arXiv:2611.32794v1, Conjecture 1.14, asserts that every graph in \(\mathcal C_r\) of order at least \(2r+7\) is Hamilton-connected and attributes the assertion to Tian et al. [23]. Reference [23] is Tian–Dong, arXiv:2603.12770v1, whose §6 already gives a 22-vertex counterexample in \(\mathcal C_5\). The assertion is therefore false: for \(r=5\), Tian–Dong's 22-vertex example has \(22\geq17\) and is not Hamilton-connected; for \(r=6\), the 32-vertex Kummer construction above has \(32\geq19\) and is not Hamilton-connected. The broader Problem 6.1 asking for the actual thresholds \(n_{\rm HC}(r)\) remains open.
 
 ## What remains unresolved
 
@@ -62,7 +62,7 @@ Zai–Lv–Sabir, arXiv:2611.32794v1 (24 Nov 2026), Conjecture 6.1, asserts that
 ## Literature and novelty status
 
 - Tao Tian and Fengming Dong, [arXiv:2603.12770](https://arxiv.org/abs/2603.12770), especially Theorem 1.10 and Problem 6.1. Their 22-vertex \(r=5\) example is the cyclic \(2-(11,5,2)\) biplane construction.
-- Jingfan Zai, Wenjing Lv, and Eminjan Sabir, [arXiv:2611.32794](https://arxiv.org/abs/2611.32794), Conjecture 6.1. Its proposed \(2r+7\) threshold is refuted by the already-published \(r=5\) example and by the new \(r=6\) instance.
+- Jingfan Zai, Wenjing Lv, and Eminjan Sabir, [arXiv:2611.32794](https://arxiv.org/abs/2611.32794), Conjecture 1.14. Its Conjecture 1.14 attributes the proposed \(2r+7\) threshold to Tian et al. [23], but [23] is arXiv:2603.12770v1, whose §6 already gives the \(r=5\) counterexample; the new \(r=6\) instance is a second refutation.
 - The biplane incidence structures used here are explicitly constructed in the supporting verifier; no external existence claim is needed for the four displayed parameter sets.
 
 The equal-part theorem and the general biplane obstruction are established mathematical partial results, not a complete solution of Problem 6.1. No solution-count increment is claimed. Independent review and a complete novelty assessment remain pending.
