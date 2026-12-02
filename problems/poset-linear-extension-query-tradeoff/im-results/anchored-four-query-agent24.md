@@ -4,6 +4,8 @@ Agent 24, 2026-12-02. Follow-up to [incidence storage and hardness](incidence-st
 
 Let I(K_n) be the vertex-edge incidence order of the complete graph, and R_r the minimum number of shared linear extensions that permit each element to obtain its principal upset as the intersection of at most r final segments. Write F_r(K) for the largest n with R_r(I(K_n)) <= K. In the previous theorem, for r>=2, it suffices to construct K permutations of the lower vertices with each v assigned S_v of at most r order indices. For every other w let A_v(w)={i in S_v : w is later than v in order i}. The conditions are that no A_v(w) is all of S_v and no two after-sets for distinct w cover S_v. These suffice for all lower and upper queries with no extra orders, by the exact incidence-lift theorem. Deleting lower vertices preserves the conditions.
 
+**Update:** The exact capacity was subsequently attained by the [uniform 3,619-bit construction](exact-four-query-agent24.md), so the gap discussed below is closed. This historical intermediate theorem and simpler three-anchor keys are retained.
+
 ## 1. New upper bound for the capacity when r=4
 
 We prove
