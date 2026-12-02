@@ -10,4 +10,6 @@
 
 [Exact disjoint-power criterion](im-results/disjoint-power-criterion-agent29.md): eventual AF of m disjoint copies is equivalent to the absence of a nontrivial extreme coefficient-one component-count vector. Explicit seven-vertex counterexample to an intermediate step of Searns Lemma 3.4 (not to the full assertion); no full counterexample through order 10.
 
+[Prime-module reduction and conditional amplification](im-results/prime-module-reduction-agent29.md): every smallest non-singleton maximal proper module of an asymmetric AF graph is itself asymmetric AF. Consequently a minimum-order example must be modularly prime, and every example contains a prime example on a strong module. Lexicographic powers of a prime example would yield infinitely many. Covers the unique-module case by maximal anchors, mixed adjacency and covering. Analytic; independent review and priority pending.
+
 General existence remains open, source priority and independent review pending, no verified-count increment. Next: seek alternative asymmetric constructions outside these classes, or exploit conditional deletion-isomorphism closure. The finite exclusions do not apply to arbitrary graphs of those orders.
