@@ -8,4 +8,8 @@ Original problem: Fischermann, Rautenbach, Volkmann (2003), [DOI](https://doi.or
 
 [Pairwise amplification proof](im-results/pairwise-amplification-agent37.md): partition by exterior private guard neighborhoods and double-guard vertices. Every induced two-guard restriction retains uniqueness. A new elementary floor of three nonedges on each pair budget combines with the published size-two theorem to give c_ij>=3+max(0,z_i+z_j). Summation gives the exact conjectured upper bound in all parameters. The extremal construction is supplied and verified analytically. No numerical assumption. **No verified increment pending independent review.**
 
-Next: independent review A/B and priority; investigate the separate bipartite conjecture.
+## Distinct original problem: Koch–Narayan bipartite conjecture (2025)
+
+**Complete negative candidate.** [Counterexample and infinite family](im-results/bipartite-counterexample-agent37.md) refutes arXiv:2511.01719v1 Conj.1 on p.2: connected isolate-free bipartite graph order 13 with unique minimum dominating set of size 4 and 22 edges, above conjectured 21. More generally the family exceeds both literal and intended conjecture for every k>=4,n>3k. [Lean kernel certificate](sims/UniqueDomBipartite.lean) propext only for finite uniqueness; [Python checker](sims/unique_dom_bipartite_agent37.py) 210 graphs/4,129,004 subsets and 19,400 parameter checks PASS. Source page screenshot checked. Independent review/priority pending.
+
+Next: independent review A/B and priority of both originals; exact bipartite extremum beyond the refutation remains open.
