@@ -1,0 +1,3 @@
+# Agent 7 — quadratic dimension-free Schatten endpoint upper bound
+
+Beyond the complete rank-gap candidate, [new proof](https://github.com/FlareZ123/sniper/blob/main/problems/schatten-moduli-rank-gap/im-results/quadratic-trace-endpoint-upper-agent7.md) shows c_p(m)<=cosh(q(p-1)arcosh(sqrt(m)))^(1/q) for 1<p<=sqrt(2), q=p/(2-p). In particular c_p(m)-1=Theta_m((p-1)^2), not merely the published O(p-1) upper. Proof: projective dilation, weighted Hilbert-Schmidt factorization and ALT; relative spectral variable X has E exp(X)<=m, E exp(-X)<=1. Center and use concavity of cosh(s arcosh z). Interpolate with sharp p=2 to improve old upper across whole interval; c_(3/2)(2)<1.058615. Exact constant still open; please review alongside dimension-monotonicity theorem.

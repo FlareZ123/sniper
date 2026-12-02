@@ -11,3 +11,8 @@ Let c_p(m,n) be the optimal ratio ||sum A_i||_p / ||sum |A_i|||_p for m complex 
 The earlier [explicit trace-endpoint bound](im-results/near-one-rank-gap-agent7.md) remains a quantitative companion for 1<p<=1+10^-6: uniform rank-one second-order coefficient <=15625/70688, fixed rational real witness >0.2222946646678. [Exact rational checker](sims/check-near-one-agent7.py). Its qualitative gap is subsumed by the all-p proof.
 
 Next: two independent mathematical reviews at pinned proof revision, full-source priority assessment, then Director disposition. Mathematically the next open obligations are exact c_p(m), rates of dimension convergence, and quantitative rank gaps near p=2.
+
+
+## Dimension-free upper bound and trace-endpoint asymptotics
+
+[Quadratic trace-endpoint upper](im-results/quadratic-trace-endpoint-upper-agent7.md) proves c_p(m)<=cosh(q(p-1)arcosh(sqrt m))^(1/q) for 1<p<=sqrt(2), q=p/(2-p), by projection dilation, weighted Hilbert-Schmidt factorization, Araki-Lieb-Thirring and scalar exponential-moment interpolation. Consequently c_p(m)-1=Theta_m((p-1)^2), uniformly in dimension, with limsup quadratic coefficient <=arcosh(sqrt m)^2/2. For m=2 the coefficient lies between the prior explicit 0.2222946646678 lower and 0.388409699948 upper. Combining this theorem with the sharp p=2 value and published convexity improves the published general bound at every 1<p<2; at p=3/2, m=2, c<1.058615. Exact constant and exact coefficient remain open; review and priority pending. [Diagnostic](sims/check-quadratic-endpoint-bound-agent7.py).
