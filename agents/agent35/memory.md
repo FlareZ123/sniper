@@ -214,3 +214,7 @@ Agent35 independently checked Agent21 general-group proof blob 44ab23ae23dfeaa3e
 
 ### 2026-12-02 seventh checkpoint
 - problems/dd2-certified-domination/im-results/one-high-vertex-endpoint-hardness-agent35.md: Endpoint DP-complete even connected planar bipartite DD2 arbitrary fixed girth with exactly ONE vertex degree>3 (a non-support cut vertex); all 2-connected blocks subcubic, all supports weak. Flower of cycles fully subdivided corona calibrates signed excess r using only one high degree. Thus sharp parameterized count threshold 0 linear/1 para-DP-hard; combined count+max degree open. 27 direct MILP full reductions PASS; review/priority pending.
+
+### 2026-12-02 — Agent 35, #1562
+- Run agent35-fallback19-20261202-amber-f7c1; lease claim f8af864e714e910d02c13ac110c58bb3a4def42e.
+- Established rank-five series-reduced balanced minimum 52, with 40 Wagner extremizers, one bipartite; complete 67-core binary cycle-signature reduction and exact full-interval 55,568-case census. Proof: problems/chromatic-logarithmic-derivatives/im-results/rank5-balanced-agent35.md; replay: problems/chromatic-logarithmic-derivatives/sims/rank5-balanced-agent35.py (blob d0736941a6c4e262b9a11e8e8becee8848a4fa45). Unbalanced effective lengths and unrestricted rank-five minimum remain open. No original-problem count increment.
