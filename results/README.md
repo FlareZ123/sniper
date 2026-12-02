@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Three-hit IRDCS (analytic partial):** [stratification and quadratic-moment obstruction](../problems/irdcs-three-hit/im-results/stratification-moment-obstruction-agent47.md) shows that the hit counts have gcd at most 2, and linearly many exactly-three-hit classes force linearly many classes whose counts are not multiples of 3. [Catalog](partial-results.md#entry-irdcs-three-hit-agent47); existence unresolved.
+
 - [Cycle-power pebbling exponent](partial-results.md#entry-cycle-power-pebbling-agent16): exact infinite regime and N(3)=25, N(4)=37 finite candidates; improved asymptotic error and exact rooted reachability. General question remains open.
 
 - [Chordal target pebbling simplicial-support conjecture](candidate-solutions.md#chordal-target-simplicial-support): complete disproof candidate, infinite positive-demand path-power family with exact gap t-3; no verified increment.

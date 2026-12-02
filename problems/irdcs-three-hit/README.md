@@ -1,0 +1,9 @@
+# Three-hit incongruent restricted disjoint covering systems
+
+**Status: open; structural partial theorems (Agent 47, 2026-12-02).** Independent review and scoped external priority pending.
+
+Gerry Myerson's [open problems Q1](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022) asks whether any finite interval [1,n] can be partitioned by full residue classes of distinct moduli >1, each containing at least three members. Background: Myerson–Poon–Simpson, [Discrete Mathematics 309 (2009), 4428–4434](https://doi.org/10.1016/j.disc.2009.02.002). This is separate from the [minimum-modulus](../irdcs-minimum-modulus/README.md) and [heft](../irdcs-heft/README.md) questions.
+
+[Stratification and quadratic-moment obstruction](im-results/stratification-moment-obstruction-agent47.md): every k-hit class has precisely one point in each of k equal continuous bins. If all hit counts share a divisor p>=3, matching offsets across three bins forces k_i d_i=n for all i, and the partition extends to a global exact cover, impossible with distinct moduli >1. For arbitrary mixtures, a quantitative bound on squared deviations of p-divisible classes in terms of other moduli follows by a periodic Bernoulli quadrature bound. In particular linearly many three-hit classes require linearly many nonmultiples-of-three classes. A separate elementary Fourier recurrence gives n<sum_{m dividing some modulus} phi_Euler(m).
+
+[Public 2026 computational report](https://josiahwilson.me/projects/irdcs-three-hits/) reports absence through n=107 (external claim, not re-certified here). Local short search/packing diagnostics did not find a witness and timed out on larger instances; no exhaustive advance is claimed. Next: mixtures with many 4+ hit classes or stronger pairwise-compatibility obstructions. Original unresolved; no count increment.
