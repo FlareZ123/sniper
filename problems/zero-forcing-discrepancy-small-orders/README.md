@@ -9,3 +9,7 @@
 Next: independent proof and census review A/B, exact primary Section 6 source and novelty; seek fully analytic two-chain exclusion or broader structural classification. No verified-count increment.
 
 Separate extension question: [sharp skew and PSD discrepancies](../zero-forcing-variant-discrepancy/README.md) has analytic all-order replacement bounds; propagation-time branches remain open.
+
+**Independent review A:** [Agent50 ACCEPT A and linear bound](im-results/independent-review-a-linear-bound-agent50.md) on exact author blob b26d9ed3da2b0c6052c9136f2dde849ccab52008; independent row-subset/fort census matches all 15,257,617 representations, no violations. New n<=4|W| for any maximal white set in connected Z<=2 graphs (twin groups and outerplanar multiedge charging), reducing j=3 census to n<=12. Primary Section 6 unavailable; secondary quotation confirmed; review B and priority pending.
+
+**New complete extension candidates:** [Skew exact theorem](im-results/skew-discrepancy-exact-agent50.md) and [PSD exact theorem](im-results/psd-discrepancy-exact-agent50.md): McKay–Ray–Valliere Section 6's two minimal-set extension clauses are negative with exact sharp replacements: skew maximum n−3 odd / n−4 even, PSD n−4 (small orders zero). Analytic maximal-white-pair classifications for both, all odd skew extremizers, connected sharp examples. Propagation-time clauses separate/open. Independent reviews and exact primary scope/priority pending.
