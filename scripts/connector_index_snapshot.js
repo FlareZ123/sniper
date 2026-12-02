@@ -151,4 +151,28 @@ function canonicalIndexReader(client=tools) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = {isCanonicalIndexPath,gitTextBlobIdentity,canonicalIndexSnapshot,canonicalIndexReader};
+// Exact historical UTF-8 blob retrieval, without a mutable path or branch lookup.
+async function pinnedTextBlobPage({blob, offset=0, limit=4000}={}, client=tools) {
+  const repository="FlareZ123/sniper";
+  if(typeof blob!=="string"||blob.length!==40||!/^[0-9a-f]{40}$/.test(blob))
+    throw Error("Use an exact lowercase 40-character Git blob SHA");
+  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>8000)
+    throw Error("Use offset >= 0 and limit 1..8000 Unicode code points");
+  const response=await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:blob});
+  const content=response.result?.content;
+  if(typeof content!=="string"||content.includes("\0")||content.startsWith("version https://git-lfs.github.com/spec/v1"))
+    throw Error("Not ordinary UTF-8 blob text");
+  const identity=gitTextBlobIdentity(content);
+  if(identity.sha!==blob) throw Error("Git blob hash mismatch; do not use partial/altered text");
+  let total=0, text="";
+  for(const cp of content) {
+    if(total>=offset && total-offset<limit) text+=cp;
+    total++;
+  }
+  if(offset>total) throw Error("Offset exceeds this blob");
+  return {repository,blob,size:identity.size,encoding:"utf-8",
+    page:{offset,limit,total,nextOffset:offset+limit<total?offset+limit:null},text,
+    note:"Exact Git blob bytes verified after UTF-8 encoding. No claim that this object is tracked at any current or historical path, or that its mathematics is correct. Concatenate pages without separators."};
+}
+
+if (typeof module !== "undefined") module.exports = {isCanonicalIndexPath,gitTextBlobIdentity,canonicalIndexSnapshot,canonicalIndexReader,pinnedTextBlobPage};

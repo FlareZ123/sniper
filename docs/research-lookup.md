@@ -110,6 +110,16 @@ A difference is a revision handoff, not a proof rejection: keep the original rev
 
 The `current` selector of `catalogEntry` reads `results/current-findings-detail.md` at the requested revision. Root synthesis lookup reports its `entry-current-*` links; problem dossier, local lookup and explicit pin/link checks include the companion when present. It contains detailed continuations, not new catalog counts.
 
+### Read exact historical proof text by recorded blob SHA
+
+When a review names a full Git blob but the path has since changed or its old commit has been pruned, the optional `pinnedTextBlobPage` function in [connector_index_snapshot.js](../scripts/connector_index_snapshot.js) retrieves the object itself, if GitHub still serves it. Paste `gitTextBlobIdentity` and `pinnedTextBlobPage` into Code Mode. Use the actual full lowercase SHA from the review, not the current path's hash:
+
+```js
+text(await pinnedTextBlobPage({blob:"7e7677c54fbb3d352ed2c03f592b78c3cd55e3ed"}));
+```
+
+Continue with the identical `blob` and returned `page.nextOffset` until it is null. Offsets and limits are Unicode code points (default 4,000, maximum 8,000); concatenate `text` fields without separators, retaining line endings. Each call uses one blob fetch and recomputes the Git object SHA-1 over the exact UTF-8 bytes before returning an excerpt and byte size. The underlying text is limited to 4 MiB by the existing hash helper and by connector service limits. Binary data, LFS pointers, invalid text, missing objects and hash mismatches fail explicitly; there is no fallback to a newer proof. The helper establishes text-object identity only, not its historical path, reachability, review validity, or correctness. Use an archived proof link or separate path/revision evidence for those claims. It does not replace preservation of reviewed blobs in the repository. Regression cases are included in `node scripts/test_connector_index_snapshot.js` and the existing manual layout workflow.
+
 ## Large canonical index reads by immutable Git blob
 
 The portfolio and result catalogs are growing toward the Contents API's 1 MiB inline-content boundary. Avoid retrieving an entire catalog into the conversation, and do not interpret a truncated/failed file response as missing mathematical evidence. The optional [immutable index reader](../scripts/connector_index_snapshot.js) reads one of the seven existing canonical index files (`problems/README.md`, `results/README.md`, and the five existing result companions) from its exact blob ID rather than relying on inline Contents API text. It resolves a full commit, checks the two direct Git trees and ordinary file mode, fetches the pinned blob, and recomputes its Git SHA-1 object ID and UTF-8 byte length. It rejects incomplete trees, altered or partial bytes, stale explicit blob pins, and files over a conservative 4 MiB safety bound.

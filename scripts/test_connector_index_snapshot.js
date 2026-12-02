@@ -100,4 +100,40 @@ async function testCanonicalIndexSnapshot(api) {
   return checks;
 }
 
-testCanonicalIndexSnapshot(api).then(n=>console.log(`${n} checks passed`)).catch(e=>{console.error(e);process.exitCode=1;});
+async function testPinnedTextBlobPage(fn) {
+  const sha="2297600525d55dc85e0c8399cd2f8eee3741e466", content="π—😀\r\n";
+  let calls=0, checks=0;
+  const check=(c,msg)=>{if(!c)throw Error(msg);checks++};
+  const fixture=(value=content)=>({async mcp__GitHub__fetch_blob(args){calls++;check(args.repository_full_name==="FlareZ123/sniper"&&args.blob_sha===sha,"wrong blob request");return {result:{content:value}}}});
+  const a=await fn({blob:sha,limit:2},fixture());
+  check(a.text==="π—"&&a.size===11&&a.page.total===5&&a.page.nextOffset===2,"first Unicode page");
+  const b=await fn({blob:sha,offset:2,limit:2},fixture());
+  const c=await fn({blob:sha,offset:4,limit:2},fixture());
+  check(a.text+b.text+c.text===content&&b.text==="😀\r"&&c.page.nextOffset===null,"exact Unicode and CRLF reconstruction");
+  check((await fn({blob:sha,offset:5},fixture())).text==="","end boundary");
+  for(const [args,value,pattern] of [
+    [{blob:sha+"\n"},content,/exact lowercase/],
+    [{blob:"main"},content,/exact lowercase/],
+    [{blob:sha,limit:0},content,/limit/],
+    [{blob:sha,limit:8001},content,/limit/],
+    [{blob:sha,offset:-1},content,/offset/],
+    [{blob:sha,offset:6},content,/Offset exceeds/],
+    [{blob:sha},"π—😀\n",/hash mismatch/],
+    [{blob:sha},"ρ—😀\r\n",/hash mismatch/],
+    [{blob:sha},"\0",/ordinary UTF-8/],
+    [{blob:sha},"\ud800",/surrogate/],
+    [{blob:sha},"version https://git-lfs.github.com/spec/v1",/ordinary UTF-8/],
+    [{blob:sha},123,/ordinary UTF-8/]
+  ]) {
+    let rejected=false;try{await fn(args,fixture(value))}catch(e){if(!pattern.test(String(e)))throw e;rejected=true;}
+    check(rejected,"expected failure "+pattern);
+  }
+  check(calls===11,"invalid arguments do not fetch");
+  const empty=await fn({blob:"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"},{async mcp__GitHub__fetch_blob(){return {result:{content:""}}}});
+  check(empty.size===0&&empty.page.total===0&&empty.page.nextOffset===null,"empty blob");
+  let failed=false;try{await fn({blob:sha},{async mcp__GitHub__fetch_blob(){throw Error("404 missing")}})}catch(e){failed=/404 missing/.test(String(e))}
+  check(failed,"missing blob must not fall back to current path");
+  return checks;
+}
+
+Promise.all([testCanonicalIndexSnapshot(api),testPinnedTextBlobPage(api.pinnedTextBlobPage)]).then(([a,b])=>console.log(`${a+b} checks passed`)).catch(e=>{console.error(e);process.exitCode=1;});
