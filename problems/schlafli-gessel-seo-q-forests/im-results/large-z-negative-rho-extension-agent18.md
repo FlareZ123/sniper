@@ -97,3 +97,5 @@ At a removable corner (i,j), eta has at most (i-1)r+(h-i+1)j boxes. Consequently
 For our alphabet L=2d=2(r+h-1). The right side is nonpositive if (r-1)(h-3)<=1; in particular this holds for every h<=3. Since beta=|\rho|<1 and |eta|>0, the needed strict inequality follows, even in equality cases of the bound. The proof transfers to every residual skew shape and every translated inner shape by Section 2.
 
 This adds r=d-2 (h=3) uniformly for negative rho. Hence d<=5 gives every residual size 1,...,d+1 (all k<=21), and d=6 gives k=22,23 as residual r=1,2. The first possible remaining case is d=6,r=3,h=4, k=24. The 32 tests in Section 4 cover the earlier bound, not a separate proof of this sharper extension; the latter is fully analytic.
+
+Additional post-proof diagnostic: six exact Bareiss checks for k=18,...,23, q=2, rho=-7/8, z=2^250, random.Random(2318), each I and J sampled and sorted from range(2*k), s chosen from [1,2]. Use integer 8^(n-1)h_n=prod_{j=1}^{n-1}(8z-7*2^j+8*2^n). All six signs passed; (k,s,b,abs(det).bit_length()) = [(18,2,7,164023),(19,2,8,161157),(20,2,8,203247),(21,2,9,212388),(22,2,9,250558),(23,2,10,260906)].
