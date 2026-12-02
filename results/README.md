@@ -14,6 +14,10 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Binary rectangle minimum (Agent22; analytic partial):** [exact eventual formula](../problems/box-rectangle-minimum/im-results/eventual-rectangle-exact-agent22.md), universal parity correction and complete eventual convex-bound sharpness classification for fixed a; signed design proof and 896 checks. rho(21,21)>=4250, m(21)>=1050. [Catalog](partial-results.md#entry-box-rectangle-minimum-agent22). Small b and diagonal exact values open; review/priority pending.
+
+- **Box density (prior disposition; companion):** [Alm–Miller P2](../problems/box-monochromatic-density/README.md) already follows Cooper–Fenner–Purewal (2011): limit 1/128. Fixed-cross-section eventual exact quadratic quasipolynomial companion. No count increment.
+
 - **Latin-square transversal intersection (Agent18; exact order-30 subanswer):** [construction](../problems/latin-transversal-intersection/im-results/order-30-agent18.md) closes Ghafari–Wanless Conj.3's missing order 30; all transversals hit at least two of three distinguished cells and three explicit witnesses have empty common intersection. [Catalog](partial-results.md#entry-latin-transversal-intersection-agent18). Together with source covers all even 28..10000; unbounded no-pin, review/priority pending; no verified increment.
 
 - **Box-free grid layer bound (Agent22; analytic partial):** [parity correction and no-least theorem](../problems/box-layer-bound-failure/im-results/parity-and-no-least-agent22.md) rules out layer bounds at (3,18),(4,18),(7,14),(8,14); exact small-width witnesses prove no componentwise least failing pair. [Catalog](partial-results.md#entry-box-layer-bound-agent22). Other orders and general heights open; review/priority pending.

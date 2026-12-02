@@ -9,3 +9,5 @@
 Exact six-symbol rectangle-free grid equivalence for 3 rows, lift to 4 rows, and exact rho for both. [Certificate](sims/verify_layer_bound_agent22.py) constructs all layer-bound heights at b=7..14 for a=3,4 (126,84,72,67,66,66,58,54); also independently checks literal binary slots. No finite failure at a<=2 or a=3,b<=6. A least failing pair would have a<=3,b<=14, contradiction. Lexicographic first failure among sorted pairs still requires widths 15..17; first by area or largest dimension is different. No verified original-solution increment.
 
 **Next:** find exact N(3,18), settle three-row widths 15..17, and study general parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
+
+**Related strengthened rectangle bounds:** [P4 eventual exact rectangle formula](../box-rectangle-minimum/README.md) improves layer counting and the 21-cube lower bound; [P2 density disposition](../box-monochromatic-density/README.md) credits prior 2011 result and gives a fixed-cross-section companion.
