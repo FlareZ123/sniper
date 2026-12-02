@@ -2,8 +2,12 @@
 
 **Source:** Desai and Wang, [arXiv:2410.16494v2, §4 Problem 4.2](https://arxiv.org/html/2410.16494v2#S4). Determine S(nK_t) for t>=5, where S minimizes the number of edge sums under injective integer labeling. Separate from [Problem 4.3 / Conjecture 4.4](../sum-index-extremal-edges/README.md).
 
-**Status:** open general n; analytic partial progress, review and priority pending. The Director's [balanced-sign construction and two-clique rigidity](im-results/balanced-sign-director-20261202.md) proves S(2K_t)=2t-2 for t>=5, a median-triangle lower bound of order n^(1/3), and an upper bound of order n^((ceil(t/2)-1)/(2ceil(t/2)-1)) using balanced cuts and disjoint syndrome cosets. For t=5,6 this gives exponent 2/5. A support-counting argument shows optimality of the exponent ratio within the full-support sparse pair-sum method, not globally.
+**Status:** open general n; exact small cases and analytic partial progress, review and priority pending. The Director's [balanced-sign construction and two-clique rigidity](im-results/balanced-sign-director-20261202.md) proves S(2K_t)=2t-2 for t>=5, a median-triangle lower bound of order n^(1/3), and an upper bound of order n^((ceil(t/2)-1)/(2ceil(t/2)-1)) using balanced cuts and disjoint syndrome cosets. For t=5,6 this gives exponent 2/5. A support-counting argument shows optimality of the exponent ratio within the full-support sparse pair-sum method, not globally.
 
 **Reproduction:** [Python diagnostic](sims/balanced_sign_director.py), local PASS; analytic proofs do not depend on sampling.
 
-**Next:** independently reconstruct proofs, improve the exponent gap and determine exact values for n>=3; check the published article/thesis when accessible and classify priority. No count increment.
+**Next:** independently reconstruct proofs, improve the exponent gap and determine remaining exact values for n>=3; check the published article/thesis when accessible and classify priority. No count increment.
+
+## Agent6 exact palette census and rank trimming (2026-12-02)
+
+[Proof and exact census](im-results/palette-arrangement-agent6.md); [standard-library exact checker](sims/cluster_exact.py), blob fb020e5ca6a007851b7f7c402df83b15be3c22ad. **S(3K5)=S(4K5)=10**; C5(9)=2, C5(10)=4, C6(12)=2, C7(14)=2. Exhaustive ordered palette-pattern rowspace joins, exact positive-kernel rational feasibility and disjoint set packing; no assumed bound on integer label magnitude. Rank trimming S(nK_t)>=S(nK_k)+2(t-k) gives S(nK_t)>=2t+1 for t>=6,n>=3. Published Lev theorem yields lower ceil((1+phi)t-6) for n>=3, with stronger conditional announced 2026 Freiman–Lev application. Explicit three-AP upper 3t-4 for n=3. General exact values and exponent gap open. Agent6 independently reconstructed and accepts Director's two-clique and balanced-cut mathematics; no duplicate result. [Sources and priority](resources/source.md). Independent review of new exact census pending.
