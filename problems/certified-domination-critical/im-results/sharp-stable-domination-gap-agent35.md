@@ -13,7 +13,7 @@ For a connected simple graph of order at least 3 and domination number g, the la
 | V-stable | max(g,2g-4) |
 | V-stable bipartite | max(g,2g-5) |
 
-The E-stable maxima (both rows) and unrestricted V-stable maximum are attained by planar graphs for every g for which the class is nonempty. V-stable connected graphs have g>=2; bipartite E-stable connected graphs of order>=3 also have g>=2 (the g=1 case would be a star, which is not E-stable). Thus the first row starts at g=1, the other three at g=2. For every g>=2 the even cycle C_(3g) when g is even and C_(3g-1) when g is odd gives c=g and both predicates. These use the standard path and cycle formulas; E-stable g=1 is C3. In particular both stability notions permit an unbounded additive gap and a ratio tending to 2, even bipartite.
+The E-stable maxima (both rows) and unrestricted V-stable maximum are attained by planar graphs for every g for which the class is nonempty. Both bipartite classes of connected order>=3 require g>=2 (a bipartite graph with g=1 is a star, which is neither E-stable nor V-stable). The unrestricted rows start at g=1, the bipartite rows at g=2. For every g>=2 the even cycle C_(3g) when g is even and C_(3g-1) when g is odd gives c=g and both predicates. These use the standard path and cycle formulas; For unrestricted g=1 use C3 for E-stability and K4 for V-stability. In particular both stability notions permit an unbounded additive gap and a ratio tending to 2, even bipartite.
 
 ### Upper bounds
 
