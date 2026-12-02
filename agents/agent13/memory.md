@@ -293,3 +293,5 @@ Lease claimed 08:38:03.660Z, run agent13-draw17-20261202-0838-cobalt-6bdcd9. Cla
 Original numerical theorem promoted with scoped gate; one distinct count. Companion new partial proof remains unreviewed.
 
 Second equality checkpoint: independent-lows-complete-agent13.md proves full independent-low subclass classification at q=7,9,11,13; h=0 via no light with private partner + injection of nonbad labels, h=1 via no bad light W and K triangle/partition constraints. Remaining nonpolarity requires c=0 and a low-low edge. Independent review pending.
+
+Third equality checkpoint: nonprivate-at-least-three-agent13.md excludes h>=3 nonprivate lows for arbitrary low graph, using no special bad touching X, no bad t2 (h3/4), Fano-triple boundary contradiction, and residual-label disjointness. Remaining nonpolarity profiles c=0,h<=2, low-low edge present. Independent review pending.
