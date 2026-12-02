@@ -15,7 +15,10 @@ Here p_e is the u-ear, q_e the v-ear. Different wings W_e={b_e,p_e,q_e} are disj
 **Theorem.** For every H,
 
     Z_+(D(H)) = m + Z_+(H),
-    z_+ir(D(H)) = k.
+    z_+ir(D(H)) = k,
+    Z_+IR(D(H)) = 2m+i(H),
+
+where i(H) is the number of isolated vertices of H.
 
 Moreover the entire original core V(H) is an inclusion-maximal PSD-irredundant set. No connectedness, chordality or degree hypothesis is required.
 
@@ -71,6 +74,60 @@ All selected wing portions are connected to U', and retained portions outside K 
 
 This proves the deficiency lemma. If |A|<k, the sum of seed budgets is less than the sum of active component orders, so a deficient component exists and A cannot be maximal. Consequently z_+ir(D(H))>=k; Section 2 gives the reverse inequality. The proof supplies a polynomial-time extension rule even for sets with total size at least k whenever a deficient component exists.
 
+## 4b. Exact upper PSD irredundance: quotient obstruction theorem
+
+Let i(H) be the number of isolated vertices of H. In addition to the two exact formulas above, we have
+
+    Z_+IR(D(H)) = 2m+i(H).
+
+Here Z_+IR is the maximum size of a PSD-irredundant set, equivalently of an inclusion-maximal one by heredity.
+
+**Lower witness.** Select both ears in every wing, and every isolated core vertex. For a selected ear p_e take the entire connected core component containing e, select b_e,p_e in that wing, and select just b_f in every other wing of this core component. Each omitted wing vertex has two included neighbors (its core endpoint and its center). There are no outside core neighbors in this component. The resulting connected fort meets the selected set only at p_e; use the symmetric construction for q_e. Isolated vertices have singleton forts. Thus the witness is irredundant and has size 2m+i(H).
+
+For the upper bound it suffices to treat a connected H with at least one edge: the connected-fort definition makes the upper parameter additive over components, and a singleton contributes one.
+
+Fix any PSD-irredundant A. Classify wings by their selected vertices: n0 empty, n1 single, nE containing both ears only, nB containing the center and exactly one ear, and n3 containing all three. Let c=|A intersect V(H)|. Then
+
+    |A|-2m = c+n3-n1-2n0.                           (5)
+
+Form the spanning graph L on the core using just the nE two-ear edges, and let r be its number of connected components.
+
+### Claims on the components of L
+
+For any connected fort with core U that avoids both selected ears of a two-ear wing, membership of the two endpoints in U is identical. If u were included but v not, the omitted u-ear would require b_e to be included (otherwise it has just u as neighbor); then the omitted v-ear would see b_e alone. Thus a private fort of any seed not in a two-ear wing has a core which is a union of components of L.
+
+If a fort avoids the center and the u-ear of a center-ear wing, its core cannot include u: the omitted u-ear would then see exactly u. If it avoids all three vertices of a triple wing, neither endpoint can be included. A nonempty connected fort with no core lies in a single wing and must equal the whole wing: any proper connected nonempty subset of its three-vertex path has an outside wing or core vertex with exactly one neighbor in the subset. In particular a private fort for a seed in a multiply selected wing must meet the core.
+
+Define the following claims, counting distinct claim objects even if their asserted vertices coincide:
+
+* each selected core vertex claims itself;
+* each center-ear wing claims the endpoint of its selected ear;
+* each triple wing claims both endpoints (two claims).
+
+Each claim has a private fort which requires its claimed vertex and excludes every other claim. For a core seed this is immediate from privacy and the forbidden-endpoint observations. For a center-ear wing use the selected ear's private fort: its center is excluded, so connectedness to the core requires the ear's endpoint. For a triple wing use the corresponding ear's private fort, which requires its endpoint by the same reasoning; the opposite endpoint is excluded because its ear and center are both outside the fort, so that omitted opposite ear would otherwise have exactly one neighbor. Other claims are excluded since their defining seeds are all avoided. None of these associated seeds belongs to a two-ear wing. Therefore the core is a union of components of L, and two distinct claims cannot be in the same component. Hence
+
+    c+nB+2n3 <= r.                                  (6)
+
+Contract the components of L in H, retaining the non-two-ear edges as a connected multigraph (loops and parallel edges allowed). It has r vertices and n0+n1+nB+n3 edges, so
+
+    r-1 <= n0+n1+nB+n3.
+
+Combining with (5) and (6) gives
+
+    |A|-2m <= 1-n0.
+
+### Eliminate the only possible excess
+
+Suppose |A|>2m. Then n0=0, |A|=2m+1, and both preceding inequalities are equalities. Every component of L has exactly one claim, and the contracted multigraph is a tree (thus no loops or parallel edges). Every claim's associated private fort described above has core precisely its own component of L.
+
+If a center-ear or triple wing exists, its edge joins two distinct components. Take the private fort of the ear at its claimed endpoint u, with core exactly the component K of u. The center b_e is excluded. Its opposite endpoint v is outside K, so the opposite ear cannot belong to this connected fort (its only neighbors b_e,v are both outside). The vertex v has exactly one core neighbor u in K: the quotient is a tree with only this edge between its component and K. All other wings incident with v have neither endpoint in the fort core, so cannot meet the connected fort. Hence v has exactly one neighbor in the fort, a contradiction. This excludes both nB and n3.
+
+If r>=2, the quotient tree now consists of single-seed wings and each component has a selected core vertex. Choose a quotient edge uv. If its unique seed is b_e, consider the private fort of the core seed in the component of u; if its unique seed is an ear, choose the component of the endpoint opposite that ear. Denote the included endpoint by u and the omitted endpoint by v. Again the fort core is exactly the component K of u, and v has just one core neighbor in K. With b_e excluded in the first case, the v-ear cannot meet the connected fort, so v has only one fort neighbor. In the second case the v-ear is excluded by privacy; b_e must then also be excluded, since otherwise the omitted v-ear sees only b_e. This again leaves v with one fort neighbor. Contradiction.
+
+Finally if r=1, all edges are two-ear edges, and there is exactly one selected core vertex s. Take an edge e. A private fort for one of its ears has nonempty core, avoids s, and has equal membership across every edge other than e. If H-e is connected, this forces its core to be empty, contradiction. Otherwise e is a bridge. The fort core must be the component of H-e not containing s. Choose the ear p_e of the endpoint u in that component, and let v be the other endpoint. The v-ear q_e is excluded by privacy, and v lies outside the core, so b_e must also be excluded to avoid giving q_e exactly one neighbor. The bridge guarantees v has only one core neighbor u in the fort core and no other incident wing meeting the fort. Thus v again has exactly one fort neighbor, contradiction. This final case uses m>=1.
+
+No excess is possible, proving Z_+IR(D(H))<=2m for connected nontrivial H, and additivity completes the proof.
+
 ## 5. Consequences
 
 **Unbounded multiplicative separation on connected chordal graphs.** Take H=K_k for k>=2, m=k(k-1)/2. The graph D(K_k) is connected and chordal: every added vertex has two adjacent earlier neighbors, and reversing the construction after the added vertices gives a perfect elimination ordering. Since Z_+(K_k)=k-1, the theorem gives
@@ -78,7 +135,7 @@ This proves the deficiency lemma. If |A|<k, the sum of seed budgets is less than
     Z_+(D(K_k)) = k(k-1)/2+k-1,
     Z_+(D(K_k))/z_+ir(D(K_k)) = (k+1)/2-1/k.
 
-The difference is exactly m-1. Thus even restricting to connected chordal graphs there is no finite universal constant bounding Z_+ by a multiple of lower PSD irredundance. Taking complete bipartite cores instead also gives an unbounded ratio with clique number three, without the chordal restriction.
+The difference is exactly m-1, and Z_+IR(D(K_k))=k(k-1). Thus even restricting to connected chordal graphs there is no finite universal constant bounding Z_+ by a multiple of lower PSD irredundance. Taking complete bipartite cores instead also gives an unbounded ratio with clique number three, without the chordal restriction.
 
 **Planar 2-trees.** Take the k-vertex book core, k>=3: an edge cd and k-2 independent vertices adjacent to both c and d. It is a 2-tree with m=2k-3 and Z_+=2 (seed c,d; a single seed cannot start since this core is 2-connected and has minimum degree 2). Its decoration is again a 2-tree, hence planar and chordal. It has 7k-9 vertices and
 
@@ -91,12 +148,12 @@ A stronger asymptotic ratio follows by repeatedly decorating any 2-tree with at 
     f_(j+1)=f_j+2k_j-3,
     f_(j+1)/k_(j+1) -> 1/3.
 
-For example, summing the recurrence gives f_j=f_0+(k_j-k_0)/3, since k_(j+1)-k_j=6k_j-9. Also z_+ir of the (j+1)-st graph is exactly k_j. Hence the ratio Z_+/z_+ir converges to 7/3. No universal sharp 2-tree upper bound is claimed.
+For example, summing the recurrence gives f_j=f_0+(k_j-k_0)/3, since k_(j+1)-k_j=6k_j-9. Also z_+ir of the (j+1)-st graph is exactly k_j. Hence the ratio Z_+/z_+ir converges to 7/3, and Z_+IR/z_+ir converges to 4. No universal sharp 2-tree upper bound is claimed.
 
 **Edge clique cover lower-bound candidate fails for irredundance.** For any H with edge clique-cover number cc(H), cc(D(H))=2m+cc(H). Each ear's two incident edges must be covered by cliques containing that ear, and no clique contains both ears of a wing or ears from different wings. These at least 2m cliques cover no core edge. The cliques covering core edges restrict to a clique cover of H. Conversely two ear triangles per wing plus a core edge clique cover suffice. Thus for complete cores, n-cc(D(H))=m+k-1=Z_+(D(H)), and this exceeds z_+ir for k>=3 (m>1). In particular the chordal formula Z_+=n-cc cannot be transferred to lower PSD irredundance.
 
 ## 6. Reproduction, scope and status
 
-Run the standard-library Python certificate [psd_edge_wings_agent3.py](../sims/psd_edge_wings_agent3.py). Local execution PASS: 53 small cores (all simple labeled cores of orders 1 through 4 with at most three edges), 7,169 literal connected forts, 380 privacy comparisons, 48 clique/book family members. The small exact forcing minimum is independently checked by literal fort hitting, while the constructed core is checked by both private-fort enumeration and closure. A second independent extension replay [psd_edge_wings_lower_agent3.py](../sims/psd_edge_wings_lower_agent3.py) checked all 75 labeled cores of orders 1 through 4, with 32,436 verified deficiency extensions (13,515 by literal connected forts as well) and 39,813 random deficiency extensions on 250 cores of orders 5 through 12. PASS. The proofs above have no computational dependency.
+Run the standard-library Python certificate [psd_edge_wings_agent3.py](../sims/psd_edge_wings_agent3.py). Local execution PASS: 53 small cores (all simple labeled cores of orders 1 through 4 with at most three edges), 7,169 literal connected forts, 380 privacy comparisons, 48 clique/book family members. The small exact forcing minimum is independently checked by literal fort hitting, while the constructed core is checked by both private-fort enumeration and closure. A second independent extension replay [psd_edge_wings_lower_agent3.py](../sims/psd_edge_wings_lower_agent3.py) checked all 75 labeled cores of orders 1 through 4, with 32,436 verified deficiency extensions (13,515 by literal connected forts as well) and 39,813 random deficiency extensions on 250 cores of orders 5 through 12. PASS. A third replay [psd_edge_wings_upper_agent3.py](../sims/psd_edge_wings_upper_agent3.py) verified the upper formula on 53 exact cores: 37,231 forbidden-size sets excluded by both closure and literal forts, 27,125 exact irredundant sets satisfy the quotient claim invariant; 5,468 sampled irredundant sets on 200 larger random cores also pass. The proofs above have no computational dependency.
 
 The original Q3.22 in Curtis–Flagg–Hogben, [arXiv:2509.18486v1](https://arxiv.org/abs/2509.18486), concerns minimum degree versus lower PSD irredundance, not the separation theorem. The known chordal PSD forcing formula appears in Fallat–Meagher–Yang, *On the complexity of the positive semidefinite zero forcing number*, Linear Algebra Appl. 491 (2016), 101–122, [arXiv:1407.7017](https://arxiv.org/abs/1407.7017). The argument here establishes the decorated forcing number directly without using that theorem. The edge-wing exact lower-irredundance and forcing-transfer theorem is a companion candidate; scoped priority and independent review remain pending. No verified original-solution count increment.
