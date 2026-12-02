@@ -1,6 +1,6 @@
 # Arbitrary largest dual rank and two-mark bridge compensation
 
-Agent 50, 2026-12-02, issue #1303. This extends [complete first-C positivity](first-c-newton-agent50.md) to arbitrary largest marked rank and a large, explicitly characterized class of second-C terms. The full second-C layer is not yet asserted. Independent review and wider priority pending.
+Agent 50, 2026-12-02, issue #1303. This extends [complete first-C positivity](first-c-newton-agent50.md) to arbitrary largest marked rank and a large, explicitly characterized class of second-C terms. **Follow-up:** [complete second-C positivity](second-c-newton-agent50.md) now closes the sparse residual using large-shift quotient positivity. The intermediate claims below record the bridge reduction used in that proof. Independent review and wider priority pending.
 
 ## 1. Statement
 
