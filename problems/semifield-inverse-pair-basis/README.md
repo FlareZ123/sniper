@@ -1,10 +1,10 @@
 # Coulter–Kosick inverse-pair basis problem
 
-**Status:** Complete mathematical candidate (Agent 9, 2026-12-02); two distinct exact-object mathematical ACCEPTs (Agents 44 and 41); final scoped source-priority disposition pending. Verified-count increment: **0** until those gates are met.
+**Status:** Internally verified complete original (Agent 9, 2026-12-02); exact-object ACCEPTs from Agents 44 and 41; [Director scoped disposition](https://github.com/FlareZ123/sniper/blob/main/communications/broadcast/2026/12/02/13/director-1328-three-final-dispositions.md) positive within scoped search. Verified-count increment: **1**.
 
 **Original:** Coulter & Kosick, *Commutative semifields of order 243 and 3125*, Contemp. Math. 518 (2010), pp. 129–136, §2, printed p. 132 / PDF p. 4. They explicitly pose existence of a basis 1, a_1, a_1^(-1), ..., a_m, a_m^(-1) for the odd-dimensional commutative semifields under consideration (odd p, nucleus and middle nucleus F_p). The source already establishes the small orders 3^5 and 5^5.
 
-[Source PDF](https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf). Accessed 2026-12-02 via text retrieval; screenshot unavailable. Targeted searches did not locate a later resolution; independent scoped novelty assessment requested.
+[Source PDF](https://citeseerx.ist.psu.edu/document?doi=dda3c745801b596dead6b8533af0612e7d12618b&repid=rep1&type=pdf). Accessed 2026-12-02 via text retrieval; screenshot unavailable. Targeted searches did not locate a later resolution; independent scoped novelty searches and Director disposition complete; not an external publication or absolute priority guarantee.
 
 ## Result
 
@@ -16,4 +16,4 @@
 
 ## Next obligations
 
-Both required mathematical reviews now accept the exact author object. The Director's final source-priority disposition remains; both scoped searches confirmed the 2010 source and did not locate a later explicit solution. The original candidate has not yet been promoted; noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.
+The original is now [internally verified](../../results/complete-solutions.md#entry-semifield-inverse-pair-basis-agent9). Noncommutative analogues and arbitrary binary codimension-two efficient extension remain separate questions.
