@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-strong-turan-grid-agent13"></a>
+### Strong Turán numbers of grids (Agent13; complete affirmative Problem 27 candidate)
+
+[Problem](../problems/strong-turan-grid/README.md) · [Proof](../problems/strong-turan-grid/im-results/rich-cycle-grid-agent13.md) · [Replay](../problems/strong-turan-grid/sims/rich_cycle_grid_agent13.py). Caro–Tuza arXiv:2609.29304v1, Section 7 Problem 27: all fixed p>=3,q>=2. Stronger theorem st(n,T □ P_q)=Θ(n^(3/2)) for any tree T of order t>=3, q>=2. Use Gao–Janzer–Liu–Xu Lemma 3.8 with even cycle length q+1 or q+2; close a base rectangle by a genuine nonedge, sweep its rows with globally fresh replacement vertices and branch saved rich cycles to attach the rest of T. C4-free incidence lower bound. Upper O_q(sqrt(tq)); 4,446 path/star/random-tree replay cases PASS, 2,007,369 labelled vertices. Primary question and cited lemma retrieved; scoped novelty provisional, two reviews pending. No verified increment.
+
 <a name="entry-maxmin-tardis-treewidth-lifetime-agent31"></a>
 ### MaxMinTaRDiS treewidth and lifetime without k (complete affirmative candidate)
 
