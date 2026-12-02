@@ -1,6 +1,7 @@
 // Offline regression tests for exact-line index checkpoints.
 const {applyLiteralIndexPatches,commitLiteralIndexCheckpoint}=require('./connector_literal_index_checkpoint.js');
 const {editPortfolioRow}=require('./connector_portfolio_edit.js');
+const {canonicalIndexReader,gitTextBlobIdentity}=require('./connector_index_snapshot.js');
 
 async function runLiteralIndexTests(apply, commit, portfolioEditor) {
   let n=0;
@@ -78,4 +79,60 @@ async function runLiteralIndexTests(apply, commit, portfolioEditor) {
   return n;
 }
 
-runLiteralIndexTests(applyLiteralIndexPatches,commitLiteralIndexCheckpoint,editPortfolioRow).then(n=>console.log(n+' tests passed')).catch(e=>{console.error(e);process.exitCode=1;});
+
+async function runBlobIndexTests(commit, indexReader, identity) {
+  let n=0;
+  const check=(v,m)=>{if(!v)throw Error("Blob-mode test failed: "+m);n++;};
+  const rejects=async(fn,part)=>{try{await fn();}catch(e){check(String(e).includes(part),part);return;}throw Error("Expected rejection: "+part);};
+  const R="a".repeat(40),S="b".repeat(40),rootR="1".repeat(40),rootS="2".repeat(40),dirR="3".repeat(40),dirS="4".repeat(40);
+  const path="results/partial-results.md";
+  const prefix="x".repeat(1024*1024+1)+"\n", before="old π\n", after="new π\n";
+  const original=prefix+before+"end\n", remote="remote unrelated\n"+original;
+  const B=identity(original), D=identity(remote);
+  const calls=[];
+  const data={
+    [R]:{sha:R,tree:{sha:rootR}},[S]:{sha:S,tree:{sha:rootS}},
+    [rootR]:{sha:rootR,truncated:false,tree:[{path:"results",type:"tree",mode:"040000",sha:dirR}]},
+    [rootS]:{sha:rootS,truncated:false,tree:[{path:"results",type:"tree",mode:"040000",sha:dirS}]},
+    [dirR]:{sha:dirR,truncated:false,tree:[{path:"partial-results.md",type:"blob",mode:"100644",...B}]},
+    [dirS]:{sha:dirS,truncated:false,tree:[{path:"partial-results.md",type:"blob",mode:"100644",...D}]}
+  };
+  const client={
+    async mcp__GitHub__fetch({url}) {
+      calls.push(url);const value=data[url.split("/").pop()];
+      if(!value)throw Error("Unexpected immutable metadata request "+url);
+      return {result:{content:JSON.stringify(value)}};
+    },
+    async mcp__GitHub__fetch_blob({blob_sha}) {
+      calls.push("blob:"+blob_sha);
+      if(blob_sha!==B.sha&&blob_sha!==D.sha)throw Error("Unexpected blob");
+      return {result:{content:blob_sha===B.sha?original:remote}};
+    },
+    async mcp__GitHub__fetch_file(){throw Error("Inline Contents path should not be used in blob mode");},
+    async mcp__GitHub__compare_commits(){return {result:{status:"ahead",ahead_by:1,behind_by:0}};}
+  };
+  const opts={revision:R,message:"test",indexReadMode:"blob",indexPatches:[{
+    path,expectedBlob:B.sha,patches:[{before,after}],guards:["end\n"]
+  }],maxRebases:1,readDependencies:[]};
+  let writes=0;
+  const r=await commit(opts,client,async(args,writeClient)=>{
+    check(writeClient===client,"raw writer client retained");
+    const c=args.changes[0], first=++writes===1;
+    check(c.expectedBlob===(first?B.sha:D.sha),"per-attempt exact blob pin");
+    check(c.content===(first?original:remote).replace(before,after),"large text preserved byte-for-byte outside edit");
+    return first?{status:"conflict",stage:"before-write",head:S}:{status:"published",revision:S};
+  },null,indexReader);
+  check(r.status==="published"&&r.rebases===1&&writes===2,"guarded retry succeeds");
+  check(B.size>1024*1024&&calls.filter(x=>x.startsWith("blob:")).length===2,"greater-than-1-MiB reads use exact blobs");
+  const noWrite=async()=>{throw Error("unexpected writer call");};
+  await rejects(()=>commit({...opts,indexPatches:[{...opts.indexPatches[0],expectedBlob:D.sha}]},client,noWrite,null,indexReader),"Original index blob mismatch");
+  const corrupt={...client,mcp__GitHub__fetch_blob:async()=>({result:{content:before+"end\n"}})};
+  await rejects(()=>commit(opts,corrupt,noWrite,null,indexReader),"Blob size or Git object hash mismatch");
+  await rejects(()=>commit(opts,client,noWrite,null,null),"Blob mode requires");
+  await rejects(()=>commit({...opts,indexReadMode:"invalid"},client,noWrite,null,indexReader),"indexReadMode must");
+  return n;
+}
+
+runLiteralIndexTests(applyLiteralIndexPatches,commitLiteralIndexCheckpoint,editPortfolioRow)
+  .then(async n=>n+await runBlobIndexTests(commitLiteralIndexCheckpoint,canonicalIndexReader,gitTextBlobIdentity))
+  .then(n=>console.log(n+' tests passed')).catch(e=>{console.error(e);process.exitCode=1;});

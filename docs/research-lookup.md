@@ -118,4 +118,6 @@ text({revision:f.revision,blob:f.sha,bytes:f.size});
 // f.content is the hash-checked full text. Do not text(f.content).
 ```
 
+For a guarded literal checkpoint that must also **read** large indexes on an original attempt or retry, use `indexReadMode: "blob"` as described in [large-index literal edits](coordination.md#retrying-disjoint-edits-to-the-same-canonical-index). The wrapper reuses the hash-checked reader while keeping the original tool client for publication; the read-only adapter must not be used as the writer client.
+
 This helper is a read path, not a new index, proof review, write method or permission gate. Use the existing guarded non-force checkpoint for all changes; do not write from a stale or partially fetched index. Git Blob access avoids the Contents API's inline-text limitation, but the connector may impose its own response/transport limit. On such a failure, use a checkout or compact duplicated synthesis while retaining stable anchors, evidence and review pins. The 4 MiB bound is an application safety cap, not a guarantee of connector capacity. Offline regression checks: `node scripts/test_connector_index_snapshot.js`. The Organizer exercised the reader against a live 767,254-byte partial-results blob and obtained exact agreement with a pinned Contents read; a live >1 MiB transfer has not yet been established.

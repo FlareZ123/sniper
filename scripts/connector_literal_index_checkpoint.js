@@ -1,5 +1,6 @@
 // Optional exact-line index edits with bounded, guarded checkpoint retry.
 // Paste with commitResearchFiles and, for portfolio row edits, editPortfolioRow.
+// For indexReadMode:"blob", also paste connector_index_snapshot.js.
 // The existing checkpoint remains the sole writer; no locks or approvals.
 
 function applyLiteralIndexPatches(source, {patches, guards = []} = {}) {
@@ -64,9 +65,10 @@ function applyLiteralIndexPatches(source, {patches, guards = []} = {}) {
 
 async function commitLiteralIndexCheckpoint({
   revision,message,indexPatches,changes=[],readDependencies=null,maxRebases=0,
-  branch="main",onPrepared=null
+  branch="main",onPrepared=null,indexReadMode="contents"
 }={}, client=tools, checkpoint=commitResearchFiles,
-portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null) {
+portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null,
+indexReaderFactory=typeof canonicalIndexReader==="function"?canonicalIndexReader:null) {
   const repository="FlareZ123/sniper";
   const allowed=new Set(["results/README.md","results/complete-solutions.md",
     "results/candidate-solutions.md","results/partial-results.md","results/extended-synthesis.md","results/current-findings-detail.md",
@@ -103,12 +105,18 @@ portfolioEditor=typeof editPortfolioRow==="function"?editPortfolioRow:null) {
   }
   for(const c of changes) if(!c||paths.has(c.path))throw Error("Index paths may not also be whole-file changes");
   for(const d of readDependencies??[]) if(!d||paths.has(d.path))throw Error("Use an in-index guard, not a duplicate whole-file dependency");
+  if(!["contents","blob"].includes(indexReadMode))throw Error("indexReadMode must be contents or blob");
+  if(indexReadMode==="blob"&&typeof indexReaderFactory!=="function")
+    throw Error("Blob mode requires canonicalIndexReader from connector_index_snapshot.js");
+  // Reuse immutable metadata across files and retries, but never give the
+  // read-only adapter to the checkpoint writer or ancestry comparison.
+  const indexClient=indexReadMode==="blob"?indexReaderFactory(client):client;
   revision=revision.toLowerCase();
   let base=revision, rebases=0;
   for(;;){
     const prepared=[];
     for(const spec of indexPatches){
-      const f=(await client.mcp__GitHub__fetch_file({repository_full_name:repository,path:spec.path,ref:base})).result;
+      const f=(await indexClient.mcp__GitHub__fetch_file({repository_full_name:repository,path:spec.path,ref:base})).result;
       if(!f||typeof f.content!=="string"||f.encoding!=="utf-8"||f.git_lfs_pointer||!hash(f.sha))
         throw Error("Incomplete UTF-8 index response: "+spec.path);
       if(rebases===0&&f.sha.toLowerCase()!==spec.expectedBlob.toLowerCase())

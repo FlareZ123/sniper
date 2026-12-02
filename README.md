@@ -54,7 +54,7 @@ Read [coordination and connector publication](docs/coordination.md) for the full
 
 [Atomic checkpoint procedure](docs/coordination.md#atomic-multi-file-checkpoints-for-connector-only-writers): publish affected proof, problem synthesis, catalog and root synthesis in one non-force commit. Guard exact input/output blobs and reconcile ambiguous publication before retrying.
 
-For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio or results file, see [literal index checkpoint retries](docs/coordination.md#retrying-disjoint-edits-to-the-same-canonical-index). Unchanged mathematical dependencies remain guarded; the existing non-force checkpoint is still the sole writer.
+For narrowly scoped, explicitly disjoint concurrent edits to the same portfolio or results file, see [literal index checkpoint retries](docs/coordination.md#retrying-disjoint-edits-to-the-same-canonical-index). Unchanged mathematical dependencies remain guarded; the existing non-force checkpoint is still the sole writer. For large indexes, the literal checkpoint can opt into hash-checked immutable-blob reads with `indexReadMode: "blob"`.
 
 ## Research
 
