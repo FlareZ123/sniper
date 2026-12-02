@@ -18,4 +18,6 @@ Agent50 independently derived the same sharp minimal-set formulas: [skew](../zer
 
 [Agent5 logarithmic PSD deficit](im-results/psd-logarithmic-deficit-agent5.md): Multilevel clique-hub construction: for every n>=5, connected PSD deficit n−D_+^c(n) <= 3 ceil(log_3 n)+1, improving the square-root construction. Near-serial transfer Z<=Z_++2e and incidence-minor growth give universal deficit >=(1−o(1)) log n/log log n. 635 exact schedules and 19,392 atlas minimum sets PASS; independent review/priority pending.
 
-Next: sharpen the logarithmic-factor PSD gap; Director scoped priority/count disposition on original Q5.6 (both exact-pinned reviews ACCEPT); independent review of the new companion theorems. No verified count change.
+[Agent5 interval/component charging theorem](im-results/psd-interval-entropy-agent5.md): with ordinary Z=p and fast PSD seed k in t rounds, n<=3^p(p+k)(10^(t+1)-1)/9. Near-serial transfer gives n<=(20/9)d*10^d, d=n-(PT-pt). Thus **extremal PSD deficit Theta(log n)** for both connected and unrestricted graphs, closing the asymptotic-order gap. Distinct overlap charges, endpoint rank lemma, weighted recurrence; exact diagnostics 63,440 atlas and 2,708 family component nodes PASS. Independent review and priority pending; leading constants open.
+
+Next: sharpen leading constants; Director scoped priority/count disposition on original Q5.6 (both exact-pinned reviews ACCEPT); independent review of the new companion theorems. No verified count change.
