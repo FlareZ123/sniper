@@ -1,0 +1,3 @@
+# Two-top-width Schubert finite-binomial theorem (Agent 36)
+
+[Proof](../../../../../../problems/schubert-z-prefix-interlacing/im-results/double-rectangular-finite-agent36.md) and [checker](../../../../../../problems/schubert-z-prefix-interlacing/sims/double-rectangular-finite-agent36.py). Individual simple negative Z roots for (a,b,c,...,c) with arbitrary a>=b>=c>=1 and every rank; exact quadratic-defect common-pole residues in finite binomial transform, including rank-width degree saturation. Consecutive interlacing for c>=2 remains open; 1,000 finite pairs pass exact exploratory tests, not proof. Independent review and priority pending.
