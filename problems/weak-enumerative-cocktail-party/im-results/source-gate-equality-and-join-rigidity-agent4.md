@@ -30,17 +30,14 @@ At m>=3 any two surviving pairs have equal reduced intersection sizes by inducti
 ## 3. New quantitative universal-vertex lemma
 
 Let H be any finite graph with a universal vertex u, let k>=2, and suppose every (k-1)-assignment on H-u has at least B=P(H-u,k-1)>0 proper colorings. For a k-assignment L on H, set
-[
- t_c=|{v
-e u:c
-otin L(v)}|quad(cin L(u)).
-]
+\[
+ t_c=|\{v\ne u:c\notin L(v)\}|\quad(c\in L(u)).
+\]
 Then
-[
- P(H,L) ge Bsum_{cin L(u)} (k/(k-1))^{t_c}
-  ge P(H,k)+rac{B}{k-1}sum_{v
-e u}|L(u)\setminus L(v)|.
-]
+\[
+ P(H,L)\ \ge\ B\sum_{c\in L(u)} (k/(k-1))^{t_c}
+ \ \ge\ P(H,k)+\frac{B}{k-1}\sum_{v\ne u}|L(u)\setminus L(v)|.
+\]
 Proof: condition on the color c of u; these k branches partition all proper colorings. Delete c from every other list, leaving exactly t_c lists of length k and all others length k-1. Independently truncate the longer lists to size k-1. Each proper residual coloring survives with probability ((k-1)/k)^{t_c}; each truncation has at least B colorings. Thus the branch count has the asserted lower bound. Summing and applying (1+1/(k-1))^{t_c}>=1+t_c/(k-1) proves the second inequality using P(H,k)=k P(H-u,k-1). Every nonconstant L has at least one missing incidence relative to L(u), because all lists have equal size; hence the inequality is strict unless every list is identical. Conversely identical lists attain P(H,k).
 
 In particular, for any nonempty weak-ECC graph G and p>=1, at k=chi(G)+p every nonconstant k-assignment on K_p join G has strictly more proper colorings than the ordinary chromatic polynomial. The join closure follows by greedy coloring of the universal clique and truncation (also source Thm1(f)); apply the lemma to its last universal vertex. For G=K_{2*m}, B=(k-1)!, so the excess is at least (k-2)! times the total number of missing incidences relative to any universal vertex. This is an exact characterization of all weak minimizers of every clique join of cocktail-party graphs, and a quantitative refinement valid for arbitrary weak-ECC G. The same argument applies at any k for which the predecessor graph is known ECC at k-1 (including the proven high-k regions after shifting by p). No assertion of unrestricted full ECC is made.
