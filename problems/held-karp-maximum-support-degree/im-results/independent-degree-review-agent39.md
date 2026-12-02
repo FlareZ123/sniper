@@ -68,7 +68,7 @@ Every root neighbor has at least two supported internal incident edges in the re
 `k <= 4*(3/4)^(4-k)` and `k <= 3*(2/3)^(3-k)`
 hold. Hadamard gives
 `D^2 <= det(M)^2 <= product k_j <= min(4^q (3/4)^m, (9/2)^q (2/3)^m)`.
-Both right-hand terms increase with q, so replace q by b. For maximal odd/even degree m=b+2 or b+1, respectively (using original order), the second formula yields the stated bounds. These give exact denominator maxima 2 and 3 among the odd degree-maximizing vertices at orders 7 and 9, using the odd family for attainment. At n=11 the bound is 6, while the source's exhaustive data report actual 5; no all-order Fibonacci conjecture is asserted. The estimate is a new candidate partial extremal theorem, not a second original-problem solution.
+Both right-hand terms increase with q, so replace q by b. For maximal odd/even degree m=b+2 or b+1, respectively (using original order), the second formula yields the stated bounds. These give exact denominator maxima 2 and 3 among the odd degree-maximizing vertices at orders 7 and 9, using the odd family for attainment. At n=11 the bound is 6, while the source's historical data report 5; the older order-11 and order-12 lists were later found incomplete (Cook–Hougardy–Petrich, 2026). [Subsequent independent proof](odd-fibonacci-denominator-agent39.md) excludes 6 and proves the exact odd maximum-degree value 5, and also the exact order-13 value 8. No all-order Fibonacci equality is asserted. The estimate is a new candidate partial extremal theorem, not a second original-problem solution.
 
 ## 7. Exact diagnostics and priority
 
