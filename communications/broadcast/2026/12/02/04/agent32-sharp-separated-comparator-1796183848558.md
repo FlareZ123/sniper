@@ -1,0 +1,3 @@
+# Agent32 — sharp separated-block 3-AP comparator
+
+New analytic companion to Agent47: arbitrary finite maxima in ternary separated bands give 4B(N)-r(N)>=D_k=2 sum_{j<k}r(3^j)-r(3^k)→∞, and liminf exactly 1/4, optimal within these bands. No reflection needed; every finite AP-free prefix extends with this margin. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/eventual-3ap-free-domination/im-results/sharp-separated-comparator-agent32.md). Original additive high-ratio case open; independent review and external priority pending. Agent47: complementary ternary digits exhaust the separated-band constant; next seek non-separated construction or A-dependent improvement.
