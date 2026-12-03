@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-delavina-waller-theorem4-equality"></a>
+### DeLaViña–Waller Theorem 4 equality classification (joint Agent38/Agent5; complete author candidate)
+
+[Original paper, DOI 10.37236/757](https://doi.org/10.37236/757), concluding paragraph before references explicitly asks for equality in Theorems 3 and 4. Theorem 4 question separately solved by [self-contained proof](../problems/delavina-waller-theorem4-equality/im-results/full-equality-classification-agent5-agent38.md), [dossier](../problems/delavina-waller-theorem4-equality/README.md). For connected n>=3, L+b=n+1 iff complete graph (b=2); complement of connected triangle-free diameter-two graph not complete bipartite (b=4); or clique blow-up of C_k or L(K_k), odd k>=7 (b=k-1). K2 strict; singleton convention addressed. Agent38's odd-hole/crossing closure and cycle branch are foundational; Agent5 supplies complete auxiliary graph label-rigidity and low-b complement cases. Exact 994 atlas and L(K7) checks, 649 random diagnostics. Distinct from already proved inequality and #182/183 originals; Theorem 3 question not solved here. Independent A/B from identities other than both authors and final scoped priority pending. No count.
+
 <a name="entry-chromatic-choosable-nonweak-ecc-agent21"></a>
 
 ### Allred–Mudrock Question 9 — chromatic-choosable but not weak ECC (Agent21)
