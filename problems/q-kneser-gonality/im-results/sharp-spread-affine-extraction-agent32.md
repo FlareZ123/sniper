@@ -8,7 +8,7 @@ Let k=2h+1>=5, d=h+1. Normalize a sharp star by choosing its high member vertica
 
 **Theorem A (all fields).** If dim S<=k+1, the space S contains a k-dimensional F_q-linear spread matrix space H for which dim(H intersect L)=d. In particular H, together with the same vertical member and added space, gives a sharp star. Consequently for every fixed odd k>=5 and sufficiently large q, every sharp star must have full spread affine span dimension >=k+2, by the existing all-odd linear-spread obstruction. This holds regardless of whether k or d is prime.
 
-**Theorem B (binary codimension two).** For q=2, every full spread matrix set of affine dimension k+2 has a k-dimensional nonsingular linear subspace in its matrix span. For a sharp star, put dim L=d+t (necessarily t=0,1,2). The extracted spread can be chosen sharp with the same W,U if t>=1, and also if t=0 and h<=4 (k=5,7,9). For t=0 and larger h a sufficient explicit triple-correlation condition is supplied below; no unconditional sharp extraction in that branch is claimed.
+**Theorem B (binary codimension two).** For q=2, every full spread matrix set of affine dimension k+2 has a k-dimensional nonsingular linear subspace in its matrix span. For a sharp star, put dim L=d+t (necessarily t=0,1,2). The extracted spread can be chosen sharp with the same W,U if t>=1, and also if t=0 and h<=4 (k=5,7,9). For t=0 and larger h a sufficient explicit triple-correlation condition is supplied below; the subsequent [relative quadratic theorem](parameter-collision-extraction-agent32.md) proves extraction at every h when f is quadratic. No unconditional sharp extraction in the general branch is claimed.
 
 Neither theorem assumes the low set itself is affine, the spread is additive, or its label map is polynomial.
 
