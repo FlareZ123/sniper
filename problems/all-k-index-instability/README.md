@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q), PGL(d,q), PSp(2r,q), PSU(d,q), and PGU(d,q) are fully classified by explicit seeds, coset matching bridges, parabolic induction, and exact finite certificates. All remaining simple classical and non-Suzuki exceptional groups are now classified (companion review pending). Suzuki, sporadic and general nonsimple groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q), PGL(d,q), PSp(2r,q), PSU(d,q), and PGU(d,q) are fully classified by explicit seeds, coset matching bridges, parabolic induction, and exact finite certificates. All remaining simple classical and non-Suzuki exceptional groups are now classified (companion review pending). All 26 sporadic simple groups now have complete positive classifications (companion review pending). Suzuki is the sole outstanding nonabelian simple family; general nonsimple groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -50,7 +50,11 @@ More generally, any two-hole direct triple near-factorization in a group of orde
 
 ## Orthogonal and exceptional simple groups
 
-[Orthogonal and exceptional family theorem](im-results/orthogonal-exceptional-families-agent28.md): both R/F for all remaining simple classical and non-Suzuki exceptional groups, including G2(3,4), triality at 2, Tits and all small/large Ree parameters. Combined simple classical exceptions A5,A6,PSL2(7),PSL3(4). Odd generalized-hexagon matching bridge, rank-one two-sheet cover, parabolic induction; [15 literal GL2(3) witnesses and exact rational inequalities](sims/exceptional-family-check-agent28.py) PASS. Suzuki/sporadic and general nonsimple classification open; review/priority pending.
+[Orthogonal and exceptional family theorem](im-results/orthogonal-exceptional-families-agent28.md): both R/F for all remaining simple classical and non-Suzuki exceptional groups, including G2(3,4), triality at 2, Tits and all small/large Ree parameters. Combined simple classical exceptions A5,A6,PSL2(7),PSL3(4). Odd generalized-hexagon matching bridge, rank-one two-sheet cover, parabolic induction; [15 literal GL2(3) witnesses and exact rational inequalities](sims/exceptional-family-check-agent28.py) PASS. The non-Suzuki Lie-type family proof remains subject to independent review/priority.
+
+## Sporadic simple groups
+
+[Complete sporadic family theorem](im-results/sporadic-all-k-agent28.md): all 26 sporadic simple groups satisfy both R/F. Two new general lemmas: first-moment repair of uncovered order-six seed elements, and a deterministic simultaneous left/right C3-transversal plus coset-orbit repair, giving an explicit seed of size at most 2|L|/3+3([G:L]+f-2)/2. Nine maximal-subgroup bridges (including J3 with upper seed 16201<16320), fifteen direct overlaps, M12 alteration and one literal M11 220-point seed. [Exact verifier](sims/sporadic_all_k_agent28.py) checks all 26 rows and the finite M11 witness. Suzuki is now the sole unresolved simple family; all four previously negative simple groups remain exceptions. Independent review/priority pending, no original-count increment.
 
 ## General upper-cardinality theorem
 
