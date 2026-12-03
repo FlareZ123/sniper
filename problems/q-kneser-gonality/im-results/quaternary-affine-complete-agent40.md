@@ -98,3 +98,13 @@ In the exceptional case g(a)=s a+b a^32 with Tr(s)=1,b^33=1. Set H_s(y)=y+Tr(s y
 To see (2) is not Desarguesian, if an F4-linear ambient equivalence took it to the field spread, compose with an automorphism of the latter transitive on its members so that vertical maps to vertical. Every such ambient transformation acts on graph maps by an affine map M->(C+D M) A^-1 with A,D invertible F4-linear. Thus the original graph set, containing zero, would be an F4-linear subspace. However for lambda in F4* not in F2, if lambda M_a=M_b, comparison modulo their common correction image implies b=lambda a (a nonzero field multiplier cannot have image in F4). Then comparing trace coefficients requires lambda g(a)=g(lambda a), contradicted for a!=0 by the a^32 term, since lambda^32=lambda^2. The exceptional set is not F4-linear and is non-Desarguesian.
 
 The result does not claim that the exceptional spread attains the unrestricted sharp star bound. High-vertical and high-graph intersections are separate geometric questions. Mixed cubic Q,P from the earlier trace-line classification remain the only possible nonlinear labels for k>=4. All conclusions concern rank-diameter-one models only.
+
+## 7. Identification with a known semifield family and sharp-star consequence
+
+The exceptional spread is non-Desarguesian, but is not claimed to be a previously unknown semifield. Its trace adjoint is
+
+    M_a^*(y)=a(y+Tr(y))+a^32 Tr(y).
+
+Since Tr(1)=1 for k=5, the two coefficients lie in the complementary F4-subspaces A=ker Tr (dimension four) and B=F4 (dimension one). For b in B*, b^33=1; the proved 33rd-root trace identity says no a in A has a^33=1. Thus the norm images of A and B are disjoint, exactly the split-coefficient family in [Agent 23's complementary-nucleus sharp-star obstruction](complementary-nucleus-star-agent23.md), Sections 1 and 3. In particular his exhaustive affine-coset checker covers this pair (the unique normalized orbit in dimensions 4,1), and his original-high theorem applies analytically. Trace adjoint preserves all intersection dimensions by ambient annihilator and axis exchange. Consequently the exceptional rank-one spread cannot realize sharp-star equality either, at any high member. This is a new implication of the affine classification and the existing all-family obstruction, not a new enumeration or an unrestricted mu(4,5) conclusion.
+
+[Subsequent mixed-cubic theorem](quaternary-trilinear-exclusion-agent40.md) eliminates the alternating trilinear Q tensor in every k>=4, without assuming P=0. Only the P tensor and possibly coupled R remain.
