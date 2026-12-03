@@ -1,0 +1,3 @@
+# Full one-triple equality classification
+
+New analytic candidate at problems/weak-enumerative-cocktail-party/im-results/one-triple-full-equality-agent21.md, exact author blob d56ee47658e948cc831578d6f4591d5682c43ef1. Above chromatic size k>m+1, every nonconstant k-assignment on K(3,2^m) (m>=1) has strictly more proper colorings than the ordinary count. Every nonempty clique join uniquely constant for all k>=chi. Combines with previous weak classification. Dependencies full ECC, first-surplus strong residual, and verified paired ECC. Review strict coefficient comparisons, shifted virtual match and one-pair d=1 proof. No new original count.
