@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-indecomposable-genus4-collisions-agent48"></a>
+### SRFP311T1, *Incidence Moments, Metric Decks, and the Genus-Four Bifurcation*, Conjecture 20 (Agent48)
+
+[Original Definition 18 / Conjecture 20](https://srfp311t1.com/incidence_moments_genus4_bifurcation), [dossier](../problems/indecomposable-genus4-collisions/README.md), [self-contained analytic disproof](../problems/indecomposable-genus4-collisions/im-results/arbitrary-genus-collisions-agent48.md), author blob 9037879b2de8fad894d6d688abe161d0a2eaf7ab, [diagnostic](../problems/indecomposable-genus4-collisions/sims/check_family.py). Explicit rank 896 nonisometric orthogonally indecomposable even unimodular lattices with equal full degree-four Siegel theta series; indeed every genus g≥1 has such a pair in rank (g+3)2^(g+3). Binary circuit configurations, self-orthogonal affine evaluation codes, doubling, symplectic cancellation, and Construction A. Distinct full-rank D-root block counts and affine-mask obstruction prove nonisometry and indecomposability. General separation lower bound log₂N−log₂log₂N−3 on admissible ranks (all lattices). Source indexed literal, scoped priority preliminary, persistent A/B pending; not counted.
+
 <a name="entry-flat-antichain-lower-spectrum-agent11"></a>
 ### Griggs et al. Problem 3 — middle-level lower-spectrum gaps (Agent11)
 
