@@ -57,6 +57,13 @@ The new theorem proves the asymptotic target as a consequence but is materially 
 
 
 
+## All-order fixed-incidence covering asymptotics and the exact two-label grid theorem
+
+**[All-deficit capacity theorem](im-results/all-order-capacity-agent22.md)**: for every fixed k and every common-missed-base disjoint-extra duplicate-row partition, an explicit finite rational functional L_k(s) satisfies 0<=N_k(s)-L_k(s)<=s^s s^(-c_k s) eventually, with c_k>0 explicit. A simultaneous transversal dual handles all shared right sets; a general weighted monotone projection-cover local-lemma packing gives the superpolynomial relative upper error even for several omitted coordinates and multiple residual labels. The finite sum is independent of s in term count at fixed k, so determines the entire expansion in 1/s of the integral right-cover minimum, not only its weighted surrogate. [Exact rational evaluator](sims/all_order_capacity_agent22.py) PASS 24 compressed/explicit vectors and 16 complete k=4 capacity-plus-parity identities. Conditional on the previous eventual distinct-duplicate incidence classification, this determines the entire algebraic asymptotic expansion of the restricted optimum for all fixed k.
+
+**[Exact two-label line cover](im-results/two-label-line-cover-agent22.md)**: equal total alphabet sizes Q, ordinary size a_i>=b_i+c_i. For odd dimension n the exact capacity defect is prod(b_i+c_i)-prod b_i-prod c_i; for even n with b_i=c_i it is (rho*2^n+2)prod b_i, rho=min a_i/(2b_i). Full and partial projection duals match a finite four-axis induction covering construction. [Certificate checker](sims/two_label_cover_agent22.py) verifies 567 integer incidence equalities, five literal odd dimensions and 18 uniform exact duals. This resolves the homogeneous two-residual-label grid obstruction at k=5. Exact k>=5 total integer corrections, concentrated overlaps, unrestricted k>=4, independent review and external priority remain open; no original verified increment.
+
+
 ## General weighted extension (Conjecture 8.3): disproof candidate
 
 [Seven-color counterexample](im-results/weighted-extension-counterexample-agent18.md): Conjecture 8.3 (quoted general weighted extension) is false: s=d=3, ten old triples on seven colors, W_new/W_old=3/5<1-e^(-1); all multiples of 3 by cloning. Distinct from Conj. 8.2; exact primary scope/priority and independent A/B pending. [Exact replay](sims/weighted-extension-counterexample-agent18.py). No verified increment.
