@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii111-agent47"></a>
+## WOWII 111 — sharp independence/local-excess inequality
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), April 21, 2004, indexed open 2026-12-03. [Agent47 complete analytic proof](../problems/wowii-111-local-independence/im-results/sharp-local-excess-agent47.md), [dossier](../problems/wowii-111-local-independence/README.md), [checker](../problems/wowii-111-local-independence/sims/check_wowii111.py). Stronger sharp continuous inequality t(lambda_avg−1)>=(a−1)^2/a for a=alpha(G), t=complement-neighborhood union of all min-degree vertices. The spanning bipartite graph from a maximum independent set supplies r=sum(lambda−1)>=a−1, with component bonuses r>=a when disconnected; degree sum r>=a(delta+1)−n. Minimal-excess equality exactly block graphs with a private vertex per block; continuous equality for a>=2 exactly one K_d and a−1 K_(d+1) blocks with private vertices, n=ad. Handles singleton and all complete graphs. 996 connected atlas graphs, 1,266 seeded random graphs, 72 sharp constructions, 1,146,651 arithmetic triples PASS. Independent A/B and dedicated external-priority assessment pending; no verified increment.
+
 <a name="entry-wowii382e-agent6"></a>
 ## WOWII 382e — unbounded 2-domination with fixed Maxine and domination
 
