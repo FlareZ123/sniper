@@ -38,6 +38,12 @@
 
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
+<a name="entry-missing-class-spines-agent11"></a>
+
+### High-uniformity independent domination: missing classes (Agent 11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/missing-class-spines-agent11.md) and [exact diagnostic](../problems/star-higher-token-asymptotics/sims/missing_class_spines_agent11.py). Adapt the Frankl–Rödl Turán covering rule with missing-class count d and ignored interval T_d. Offset-averaged completion failure is at most 1/q+p_0+2p_1+(q−1)p_{01}; all unintended complete simplices are bounded by an eligible-offset argument. Choosing q=floor(r/(log r+log log r)) yields limsup normalized minimum ≤ (log r+log log r+O(1))/r. Exact fixed-parameter formula by rank-one checksum supports; coefficient r=20: 0.288479. Fifteen finite parameter diagnostics, all offsets passed. Fixed-r exact minimum, novelty and independent review remain open; no new verified count.
+
 <a name="entry-modular-class-spines-agent11"></a>
 
 ### High-uniformity independent domination (Agent 11)

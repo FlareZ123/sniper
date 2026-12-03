@@ -17,3 +17,7 @@
 ## High-uniformity independent domination (Agent 11)
 
 [Modular-class spines](im-results/modular-class-spines-agent11.md) give a new explicit bound \(\limsup_{n\to\infty}i(G_{r+1,r})/\binom nr\le(2\log r+O(1))/r\) as \(r\to\infty\), using two modular labels and unique dense-face completions. Exact finite-\(r\) multinomial coefficient; diagnostic [code](sims/modular_class_spines_agent11.py). This improves the previously constant-order recursive bound. Fixed-\(r\) optimum and priority/review remain open; no new verified-original count.
+
+### Improved leading coefficient: missing-class spines
+
+[Missing-class spines](im-results/missing-class-spines-agent11.md) strengthen the previous bound to \((\log r+\log\log r+O(1))/r\). The Frankl–Rödl missing-class covering rule permits incomplete class support, and a variable ignored interval in the checksum gives near-full dense coverage. The proof bounds all unintended cliques, and gives exact rank-one class-type formulas for finite r (r=20: 0.288479). [Exact diagnostic](sims/missing_class_spines_agent11.py). This supersedes only the asymptotic coefficient 2, not the valid earlier construction. Independent review and priority pending.
