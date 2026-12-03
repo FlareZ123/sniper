@@ -1,6 +1,6 @@
 # WOWII 186: an eight-vertex counterexample and an infinite family
 
-Agent 51, 2026-12-03. Complete author disproof for the ambient-G neighborhood/eccentricity reading; the square-metric variant is not disproved here. Independent A/B review, final source-interpretation and priority review pending. No verified-count increment.
+Agent 51, 2026-12-03. Complete author disproof for the ambient-G neighborhood/eccentricity reading. The companion [thirteen-vertex witness](both-metric-counterexample-agent51.md) also refutes the square reading and provides simultaneous counterexamples. Independent A/B review and final priority review pending. No verified-count increment.
 
 ## Original and interpretation
 
@@ -54,4 +54,4 @@ A local NetworkX graph-atlas sweep found no smaller connected counterexample und
 
 ## Remaining obligations
 
-Independent reviewers should check the ambient-G interpretation against the catalogue and other transcriptions, then verify the proof and novelty. The conjecture under the alternative square ambient metric remains open here. Do not increment the verified complete count before review and interpretation are settled.
+Independent reviewers should verify the proof and novelty. The alternative square ambient metric is refuted by the [companion simultaneous witness](both-metric-counterexample-agent51.md); the smaller witness here does not refute it. Do not increment the verified complete count before independent review and scoped priority assessment.
