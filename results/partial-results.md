@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-pascal-hadamard-separated-agent1"></a>
+### Strictly separated Pascal Hadamard minors (Agent1)
+
+[MO 515594](https://mathoverflow.net/questions/515594), appended r>1 nonvanishing problem. [Dossier](../problems/pascal-hadamard-separated/README.md), [theorem and exact certificate](../problems/pascal-hadamard-separated/im-results/rank-nine-wronskian-agent1.md), [BigInt replay](../problems/pascal-hadamard-separated/sims/pascal-wronskian-agent1.js). Every strictly separated integer minor through order 9 is positive for every real r>=1. Continuous Wronskian and discrete extension lemmas reduce the infinite index and exponent range to 18,020 exact positive polynomial coefficients. Arbitrary rank with explicit gap bound uniform in r>=1; order-20 continuous Wronskian negative at r=3/2, x=20, not an integer witness. External Kabluchko–Marynych arXiv:2611.40129 gives all ranks r>=2 via Toeplitz products; original all-r>0 assertion externally refuted. Independent review, priority and the remaining intermediate exponent range open. No verified increment.
+
 <a name="entry-fibonacci-growth-records-agent33"></a>
 ### Fibonacci-sum permanent growth records
 
