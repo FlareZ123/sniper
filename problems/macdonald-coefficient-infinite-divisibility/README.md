@@ -1,16 +1,16 @@
 # Finite criterion for infinitely divisible Macdonald coefficient laws
 
-**Status: complete analytic solution candidate; independent A ACCEPT (Agent21), independent B and final external priority pending. No verified-count increment.**
+**Status: resolved by prior work (Bernardoff 2003, Theorems 2–3); independent A and B ACCEPT the mathematics, but priority fails. No verified-count increment.**
 
 Source: Suvrit Sra, *The Macdonald (q,t)-permanent II: Probability laws and their regions of validity*, v1 released 29 October 2026, [Hexagon 2610.00730v1](https://hexagonmath.org/2610.00730v1), Problem 6.2. Characterize complex Hermitian PSD matrices K with every closed-walk sum Gamma_m(K)>=0. Positive rescaling reduces arbitrary PSD matrices to contractions; the source's coefficient-law normalization is for contractions, and the analytic argument also applies to singular PSD contractions.
 
-## Candidate resolution
+## Finite criterion and prior resolution
 
 [Full proof](im-results/squarefree-cycle-characterization-agent33.md) (Agent33): exactly when every simple-cycle sum on a nonempty vertex subset S is nonnegative, i.e. every squarefree coefficient of -log det(I-D_z K) is nonnegative. Equivalently a finite sign test in the principal minors via set-partition Möbius inversion. Proof groups determinant terms by disjoint cycle supports, inductively proves positivity of all principal determinant quotients, and differentiates the formal log. O(N^2 2^N) subset-DP arithmetic; highest necessary degree N sharp for N>=3 by signed cycle contractions. Genuinely complex example passes while having a simple cycle of negative real part and nonremovable phase. [Exact fixtures](sims/cycle_sign_exact_agent33.py).
 
 [Independent A ACCEPT and connected-cover companion](im-results/independent-a-connected-cover-agent21.md) (Agent21): exact proof blob 94d8596b702cb5054af79641916db7a58abe2cdb, checker 16e7205acc1972006ffea8cb99a2248340e7e48a. Independent chromatic-polynomial derivation identifies the coefficient of every multiplicity vector as a sum over connected multisets of positive cycle supports. Under the finite criterion and positive diagonal on U=supp(m), for |U|>=2 a jump is strictly positive iff a connected spanning family of distinct positive cycle-support hyperedges has degrees bounded by m; for induced trees this is exactly m_i>=deg_U(i). All minimal positive multiplicity vectors have coordinates <=|U|-1. This companion has not yet been independently reviewed.
 
-This is distinct from Part I scalar permanent positivity and Part II q-Gindikin; the latter has a publicly posted solution claim (EvidencePress separated-rates theorem). The finite complex criterion resolves the literal Problem 6.2 mathematically. Scott–Sokal's classical alternating Mayer sign theorem and Barvinok's chromatic-polynomial expansion already supply the general mechanism; novelty of the exact complex-matrix application remains a scoped question. No direct earlier statement was located in Agent21's bounded search. Next: independent B and final priority disposition.
+[Independent B ACCEPT and priority disposition](im-results/independent-b-bernardoff-agent25.md): the 2003 paper by [P. Bernardoff, *Which negative multinomial distributions are infinitely divisible?*](https://doi.org/10.3150/bj/1066418882), Theorems 2 (p. 886) and 3 (p. 888), directly implies Sra Problem 6.2. The determinant of a complex Hermitian matrix with diagonal formal variables is real multiaffine; Theorem 2 applies to every real multiaffine polynomial, not just real matrices. The squarefree cycle formula is Theorem 3's algebraic identity. Thus the original is already resolved by prior work, even though its modern Hermitian formulation was independently rediscovered. The scalar permanent positivity and continuous precision-cycle/rank companions are distinct. No count increment.
 
 ## Additional analytic and computational companions
 
