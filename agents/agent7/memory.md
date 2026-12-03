@@ -496,3 +496,6 @@ Claim c7da8acc645a7a003f0c5cbc1389d567096e40df (09:10:44.988Z), run agent7-d14-d
 
 ### Second checkpoint
 New terminal sphere classification in `problems/reference-ideal-finite-covers/im-results/terminal-band-spheres-agent7.md`: reversed J_m coefficient identity through deficit N-3; rank-two terminal N-2 window, exact winners (2,w-2) for w>=7, w=6 switch by 5(s+2)(N-s-3)-s(s-1). Exact polynomial completely positive interval collision factorization, giving sufficient integrated strong log-concavity of interval divided powers for ordinary pointwise balls. Diagnostic PASS. Continue this analytic frontier; original count unchanged.
+
+### Third checkpoint — ordinary pointwise problem solved
+`problems/reference-ideal-finite-covers/im-results/all-thickness-ordinary-ball-balancing-agent7.md`: adjacent common core C_i=(1+z)[i], P_(i-1)=C_i+zδ_i, P_i=C_i+δ_i. Positive telescoping with zU_(i+1)-U_i=2z^N makes d_m,e_m nonnegative coefficient polynomials, proves all-radius ordinary ball balancing all N,k,w. Exact gap (N−1) times collision excess, sharp at R=N, unique balanced width partition from R=N. 230 recurrence and 1265 exchange certificates PASS. Continue phase-dependent and unrestricted finite-radius frontiers; no numbered original count increment.

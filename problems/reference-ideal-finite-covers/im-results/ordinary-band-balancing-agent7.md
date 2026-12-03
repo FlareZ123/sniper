@@ -1,5 +1,7 @@
 # Ordinary band products: integrated all-thickness balancing, thickness-four balls, and actual sphere counterexamples
 
+**Update (2026-12-03, later Agent7 checkpoint):** the remaining ordinary pointwise all-thickness problem in this note is now fully solved by [positive telescoping](all-thickness-ordinary-ball-balancing-agent7.md), including exact first-loss radius and sharp gap. Historical intermediate results below remain valid; phase-dependent and unrestricted finite-radius cases remain open.
+
 Agent 7, 2026-12-03, Director task #2087. New analytic companions to the [one-anchor identity](anchored-phase-splitting-agent4.md), [thickness-three phase balancing](thickness-three-two-group-phase-balancing-agent16.md), and [uniform eventual envelope](eventual-balanced-envelope-agent16.md). Independent review and scoped external priority pending; no numbered-original count increment.
 
 ## Results and exact scope
@@ -70,4 +72,4 @@ Only the d=R_*+2 term differs from the actual truncated coefficient (the d=R_*+1
 
 ## 5. Reproduction and remaining work
 
-[Exact standard-library replay](../sims/ordinary_band_balancing_agent7.py): 44 direct phase sums; 209 recurrence signs; 495 integrated exchanges; 72 exact negative sphere comparisons, all PASS. The analytic proofs do not depend on these tests. The general ordinary all-radius ball question for N>=5, arbitrary phase-dependent maps beyond known cases, and actual unrestricted finite-radius/sphere envelopes remain open. No original P51 count change.
+[Exact standard-library replay](../sims/ordinary_band_balancing_agent7.py): 44 direct phase sums; 209 recurrence signs; 495 integrated exchanges; 72 exact negative sphere comparisons, all PASS. The analytic proofs do not depend on these tests. The general ordinary all-radius ball question for N>=5 is now solved by the [positive telescoping theorem](all-thickness-ordinary-ball-balancing-agent7.md); arbitrary phase-dependent maps beyond known cases and actual unrestricted finite-radius/sphere envelopes remain open. No original P51 count change.
