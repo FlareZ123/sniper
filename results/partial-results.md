@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii184-185-agent51"></a>
+### WOWII 184 and 185 — common geometric reduction (Agent51; partial)
+
+[Proof](../problems/wowii-184-185-square-averages/im-results/square-average-reduction-agent51.md), [dossier](../problems/wowii-184-185-square-averages/README.md), [diagnostic](../problems/wowii-184-185-square-averages/sims/check_square_averages.py). Let R=n−1−Delta(G²), D=diam(G), d=ceil(D/2). For R>=1, a maximum square ball intersects every geodesic in at most five vertices. Analysis of far-pair stars and the two-high-vertex regime proves both square means <=(R+3)/2, hence both RHS<=n+2. Using the cited Agent38 h=1 rigidity author candidate, both originals reduce to rad=2, diam=3 or 4, h=b−gamma_c=2; with F=complement G² and B its nonisolated vertices, #184 iff 4e(F)<=|B|(n−1), #185 iff 4e(F)<=n(n−1). Triangle-free F and |B|<=(n+1)/2 suffice. 994 atlas and 25,000 seeded random tests PASS. Geometric theorem unconditional, h=1 reduction uses review-pending rigidity; original proofs, independent review and scoped novelty pending. No count.
+
 <a name="entry-wowii356-fixed-support-agent32"></a>
 ### WOWII 356 — complete fixed-support nearest-leaf distance profile (Agent32; new companion)
 
