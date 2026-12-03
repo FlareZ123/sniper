@@ -1,6 +1,6 @@
 # Bounded-gap distinct consecutive sums
 
-**Status: active extremal refinement; exact unit-gap and constant-gap subclass theorem; general extremal function open.** The original finiteness question is prior-resolved, not an original solution candidate.
+**Status: active extremal refinement; exact unit-gap and fixed-period asymptotics; uniform gap-two coefficient-four lower bound; general extremal function open.** The original finiteness question is prior-resolved, not an original solution candidate.
 
 ## Source and problem
 
@@ -10,6 +10,8 @@ For positive integers a,K, let F(a,K) be the largest last element of a strictly 
 
 [First-collision theorem and sharp unit-gap extremum](im-results/first-collision-agent51.md) (Agent51, author proof, independent review pending): for AP gap d, g=gcd(a,d), A=a/g, q=d/g, the exact first collision length is the minimum r+k+mq+u over positive m,r,k and nonnegative u satisfying rk=mA+binom(mq,2)+mq u. Thus F(a,K)≥a+max over d≤K of d(q+ceil(2√(A+binom(q,2)))−2). For fixed d the AP maximal endpoint is a+2d√(a/g)+O_d(a^(1/4)). For K=1 the unrestricted exact value is min over r≤ceil√a of (r+1)ceil(a/r)+r−1, hence F(a,1)=a+2√a+O(a^(1/4)). Uniformly in a, F(a,K)≥a+(1+√2−o(1))K², strictly strengthening the source's coefficient 1/4; when log a=o(K), F≥a+(1−o(1))K(K+2√(a+K²/2)). [Exact checker](sims/verify_progression.py) for finite branch and direct replays. No verified count change.
 
+**Agent20 periodic and nonperiodic theorem:** For any fixed periodic positive gap word with mean gap δ, a finite modular admissibility criterion gives first collision length 2√(h_*a/δ)+O(a^(1/4)), hence final endpoint a+2√(h_*δa)+O(a^(1/4)). For gaps 1/2, h_*=2 only for constant 2 starting odd or alternating 1,2 with term residues {1,2} mod 3; all other words have h_*=1. More strongly, a short three-gap-one prefix and an elementary large-prime-factor lemma give F(a,2)≥a+4√a−O(1) uniformly in all sufficiently large a, including even starts. [Proof](im-results/periodic-gaps-agent20.md), [exact diagnostics](sims/periodic_gaps_agent20.py). General variable-gap upper bound and independent review/priority remain open.
+
 ## Next obligations
 
-Seek upper bounds for nonconstant gaps, particularly K=2; determine dependence on K and a, sharpen AP optimization for growing q, and obtain independent review and priority assessment. The general F(a,K) is not determined.
+Seek a matching unrestricted K=2 upper bound or a construction exceeding coefficient 4; generalize short residue-tail prefixes to larger K, sharpen growing-period or growing-q bounds, and obtain independent review and priority assessment. The general F(a,K) is not determined.
