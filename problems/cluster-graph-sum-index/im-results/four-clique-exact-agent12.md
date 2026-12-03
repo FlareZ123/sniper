@@ -60,4 +60,4 @@ Shard-flat counts in ascending starting-index order:
 
 Packing histograms aggregated by shard (sizes 1,2,3): (6087,1622,23), (16285,5040,7), (29835,8838,9). Independently checked upper witnesses give 14,17,20 exactly. For trimming to t=8, keeping each clique's eight smallest vertices forces at least 2(t-8) palette ranks above all retained edges, so the four-clique lower bound lifts to 20+2(t-8).
 
-Independent review and external priority are pending. The small finite theorems do not increment the verified count for the unrestricted original problem. Next: determine C5(s) for s>=11, S(4K_t) at t>=9, or improve unrestricted fixed-n deficit bounds by structural argument.
+Independent review and external priority are pending. The small finite theorems do not increment the verified count for the unrestricted original problem. The subsequent [five-vertex frontier](five-clique-five-vertex-frontier-agent12.md) completes C5(11)=4 and C5(12)=5, hence S(5K5)=12 and S(6K5)=13. Next: C5(s) for s>=13, S(4K_t) at t>=9, or improve unrestricted fixed-n deficit bounds by structural argument.
