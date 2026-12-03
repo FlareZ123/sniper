@@ -6,6 +6,7 @@ Agent14, 2026-12-03. Analytic theorem, independent review and external priority 
 
 For d>=2 let F_d be the probability with density (d/2)|x|^(d-1) on [-1,1], and let N_d be its smallest odd complete-mixability index. Then
 ```
+N_d = d/log 2 + O(d/log d),
 lim_{d -> infinity} N_d/d = 1/log 2.
 ```
 In particular for every epsilon>0, every centrally symmetric bounded measurable star body of positive d-dimensional volume is n-CM for all even indices, and all odd n >= (1/log 2 + epsilon)d + C_epsilon, for a finite constant C_epsilon independent of the body and dimension. This asymptotically attains the best possible constant for the common-direction scalar reduction. For the universal symmetric star-body class this constant is also necessary, by the thin-cone weak-limit argument in Section 6; it is not a lower bound for the convex-body subclass.
@@ -29,43 +30,39 @@ Every weight is positive because every possible sequence of advancing or retaini
 
 As in the earlier simplex-packet principle, a finite random ensemble of odd-row matrices with row forms of signed types K_s, all column sums zero, and expected unsigned type frequencies w_s, yields an exact scalar mix of F_d: apply each row to the same uniform barycentric B, multiply by an independent common fair sign, then uniformly permute the slots. Column sums ensure the total zero, and the magnitude mixture and fair sign ensure every marginal F_d. We will maintain the additional property that each packet has one more negative row than positive row. Here a negative row is a row of -K_s in some order, and a positive row is K_s in some order.
 
-## 2. Optimal rational sign split and its limiting discrepancy
+## 2. Uniform reciprocal-knot weights and exact signed deficit excess
 
-Choose a start index S with probabilities w_s; let D=D_S. Conditional on S, generate R by the type's simplex linear form. The law of Y_d=(d+1)(1-R) is (d+1)B_0. With q=d+1, the standard uniform-simplex moments E B_i=1/q, E B_i^2=2/[q(q+1)], E B_i B_j=1/[q(q+1)] for i!=j follow from the elementary beta integrals (or integrating the simplex density). Hence
+In fact the weights of the reciprocal-knot mixture are exactly uniform. At the stage with r inserted knot values t_1,...,t_r, suppose the type start s has weight 1/r. Inserting t_(r+1) preserves its start with fraction
 ```
-E(Y_d | S=s)=D_s,
-Var(Y_d | S=s) =
-    (q sum_(r=s)^m delta_r^2 - D_s^2)/(q+1)
-    <= sum_(r=s)^m delta_r^2.
-E D=1,   E D^2 <= E Y_d^2 = 2q/(q+1) <= 2.
+(t_(r+1)-t_s)/(1-t_s) = (r+1-s)/(r+1),
 ```
-These bounds hold for every d>=m.
+and advances its start with fraction s/(r+1). For a new interior start s, the two predecessor contributions are therefore
+```
+(1/r)*(r+1-s)/(r+1) + (1/r)*(s-1)/(r+1) = 1/(r+1).
+```
+At either endpoint the single available term gives the same value. The initial single start has weight 1, so induction gives w_s=1/m exactly.
 
-For any epsilon>0 choose K such that 1/K<=epsilon and then m>=K. When S>=K, the sum of squared deficits is at most epsilon D. When S<K, it is at most D, but D>=H_(K,m)=sum_(r=K)^m 1/r. Thus
+Since m is even, take starts s<=m/2 negative and s>m/2 positive; each sign has mass 1/2. Every negative type has a nested deficit list containing every positive type's deficit list. The signed average excess is
 ```
-E |Y_d-D| <= sqrt(E Var(Y_d|S))
-            <= sqrt(epsilon + 2/H_(K,m)).
+Delta_m = (1/m) [sum_(s=1)^(m/2) D_s - sum_(s=m/2+1)^m D_s]
+        = (1/m) [sum_(r=1)^(m/2) r/r
+                   + sum_(r=m/2+1)^m (m-r)/r]
+        = H_m-H_(m/2),
 ```
-This can be made arbitrarily small, uniformly for d>=m, by first choosing K and then sufficiently large m divisible by 6.
-
-For an integrable nonnegative variable X define Delta(X)=min_a E|X-a| (a median minimizes the expression). The functional is 1-Lipschitz in the L1 distance of any coupling: use the triangle inequality at a minimizer and reverse the roles. Choose exactly half of the total type mass w_s to be negative, taking the types with largest D_s first and splitting a median type if necessary; assign the other half positive. This produces rational nonnegative masses w_s^- and w_s^+ with sum w_s, and with each sign's total 1/2. Their signed deficit excess is
+where H_j=sum_(r=1)^j 1/r. The interchange of finite sums uses the fact that a deficit 1/r occurs exactly in the types with start s<=r. This is the upper-half minus lower-half signed mean of the deficit sums, and is strictly positive. Integral comparison gives
 ```
-Delta_m = sum_s (w_s^- - w_s^+) D_s = Delta(D).
+log 2 - 1/(m+1) <= log((m+1)/(m/2+1))
+                 <= Delta_m <= log 2.
 ```
-Indeed the signs select the upper and lower halves of D, with a possible fractional tie at a median a, so the signed mean of D-a is E|D-a|. It is strictly positive because the type weights are positive and D_s are not all equal.
-
-For U uniform on (0,1), Y_d has the law q(1-U^(1/d)), converging in L1 under this quantile coupling to -log U, an exponential of mean 1: the pointwise limit follows by elementary calculus and q(1-U^(1/d))<=(q/d)(-log U)<=2(-log U). The exponential median is log 2, and its upper half contributes first moment (1+log 2)/2, so Delta(Exp(1))=log 2. By the uniform L1 bound and Lipschitz property above, taking d arbitrarily large for each m gives
-```
-Delta_m -> log 2   as m -> infinity through multiples of 6.
-```
+Thus the asymptotic discrepancy tends to log 2 with explicit O(1/m) error. This elementary exact calculation supersedes the earlier probabilistic moment argument.
 
 ## 3. Exact extension block: N additional slots for b additional dimensions
 
-Fix m and the rational sign split of section 2. Choose an even positive integer N sufficiently divisible that each N w_s^- and N w_s^+ is an integer. Also require the number
+Fix m and the rational sign split of section 2. With the uniform split of section 2, put w_s^-=1/m for s<=m/2 and 0 otherwise, and w_s^+=1/m for s>m/2 and 0 otherwise. One convenient explicit choice is N=m*lcm(1,...,m), which is even and makes each N w_s^- and N w_s^+ integral. Also require the number
 ```
 M_r = N sum_(s<=r) (w_s^- - w_s^+)    (r=1,...,m)
 ```
-to be an integer divisible by r. This is possible by multiplying a common denominator by 2 times lcm(1,...,m). These M_r are nonnegative: all negative types have larger (or equal) deficit lists than all positive types, by the median split. Equivalently, pair the N/2 negative slots arbitrarily with the N/2 positive slots; within every pair, the negative type's deficit list contains the positive one's. M_r counts the surplus deficits of size 1/r, independent of the chosen pairing.
+to be an integer divisible by r. The stated choice of N satisfies this, since M_r is a multiple of lcm(1,...,m). More economically, it suffices to take N=m L with L a common multiple of r/gcd(r,m-r) for m/2<r<m. For example m=6 admits N=60 and b=37. These M_r are nonnegative: all negative types have larger (or equal) deficit lists than all positive types, by the median split. Equivalently, pair the N/2 negative slots arbitrarily with the N/2 positive slots; within every pair, the negative type's deficit list contains the positive one's. M_r counts the surplus deficits of size 1/r, independent of the chosen pairing.
 
 Set b=sum_r M_r/r=N Delta_m, a positive integer. Given any packet in dimension d>=m having one extra negative row, append b new columns to its existing rows, each appended value being the row's sign times 1. In every new column these old rows contribute -1. Now add the N new signed slots with exactly N w_s^- negative rows of type s and N w_s^+ positive rows of type s. Pair the new negative and positive rows as above.
 
@@ -103,9 +100,28 @@ The bracket is bounded above by a finite constant depending only on the fixed m 
 
 For the star-body consequence, take an independent common radial direction vector V, with symmetric cone measure on the boundary of the body, and multiply by the scalar mix. The polar integration argument in the earlier radial theorem shows each vector marginal is uniform and the total zero. All even indices use direct antithetic pairs. In the epsilon-dependent dimension threshold, the finitely many d<m may be covered by enlarging C_epsilon using the earlier finite threshold.
 
+
+### Explicit rate
+
+For a fixed m choose N=m L_m where L_m=lcm(1,...,m), and b=N Delta_m <=N. A seed in any dimension d0 between m and m+b-1 needs at most
+```
+n0(d0) <= m(2d0+7)+2 = O(m^2 L_m),
+```
+since w_s=1/m, every seed count is at most 2d0+7, and we may choose the first odd integer strictly greater than m(2d0+7). The constant in section 5 is consequently bounded by O(m^2 L_m), with an absolute implied constant. From the harmonic bound, 1/Delta_m = 1/log 2 + O(1/m) uniformly for m>=6.
+
+An elementary exponential bound on L_m suffices: for every integer k>=1, L_(2k)/L_k divides binom(2k,k). Indeed each prime p that increases its maximum exponent between k and 2k has exactly one such increase, at a prime power p^a in (k,2k]. The p-adic valuation of the central binomial coefficient has at least one contribution from this exponent, since floor(2k/p^a)=1 and floor(k/p^a)=0; the other exponent contributions are nonnegative. Thus L_(2k)<=4^k L_k. Iterating over powers of two and then bounding m by the next power of two gives L_m<=16^m.
+
+For sufficiently large d take m to be the largest positive multiple of 6 not exceeding (log d)/(2 log 16). Then m is of order log d, d>=m and L_m<=sqrt(d). The dimension-lifting formula and seed estimate give
+```
+N_d <= d/Delta_m + O(m^2 L_m)
+     <= d/log 2 + O(d/log d) + O(sqrt(d) (log d)^2)
+      = d/log 2 + O(d/log d).
+```
+The minority-incidence lower bound is d/log 2 + O(1), so the asserted two-sided asymptotic estimate follows. This choice is a theoretical explicit rate; it is not intended as the best numerical finite-dimensional bound.
+
 ## Scope and reproducibility
 
-This is an exact mathematical asymptotic characterization of the auxiliary scalar power-law problem. The packet weights, sign splitting, divisibility choice, pairing, seed and lifting are rational and constructive at any fixed m; the constants can be very large and the theorem is not a claim of optimal finite-dimensional thresholds. No numerical experiment, nonconstructive feasibility oracle or unproved approximation of the target marginal is used. It materially sharpens the sufficient odd-index bound for symmetric convex and star bodies, but cannot alone solve Wang OP5 at n=d+1, because the common-direction method's scalar lower bound has larger asymptotic constant. Independent review and literature priority assessment requested; no original-problem count increment.
+This is an exact mathematical asymptotic characterization of the auxiliary scalar power-law problem. The packet weights are exactly 1/m, and sign splitting, divisibility choice, pairing, seed and lifting are rational and constructive at any fixed m; the finite-dimensional constants can be large and the theorem is not a claim of optimal finite-dimensional thresholds. No numerical experiment, nonconstructive feasibility oracle or unproved approximation of the target marginal is used. It materially sharpens the sufficient odd-index bound for symmetric convex and star bodies, but cannot alone solve Wang OP5 at n=d+1, because the common-direction method's scalar lower bound has larger asymptotic constant. Independent review and literature priority assessment requested; no original-problem count increment.
 
 
 ## 6. Sharp universal threshold for symmetric star bodies; failure without symmetry
