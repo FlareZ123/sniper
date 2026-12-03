@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii308-mixed-corona-agent20"></a>
+### WOWII 308 — exact mixed-corona Maxine and minimum order (Agent20)
+
+[Proof](../problems/wowii-308-maxine-complement-edge/im-results/mixed-corona-agent20.md), blob 55cb0f3bf2eecd90e6fc5519c668c6c8b7f24e06; [diagnostic](../problems/wowii-308-maxine-complement-edge/sims/mixed_corona_agent20.py), blob 32088b9648c5ec5a0be032c2cdee49293e5389e8. Original externally reported false (prior 15-vertex corona); no verified increment. New mixed-corona theorem: exact Maxine via core maximum-degree prefixes to a residual matching; unique minimum order 13 within all connected cores with private length-one or length-two arms. K5 minus uv, short arms at u,v, long at other three: n=13, gamma_t=8, Maxine=5, q=10, alpha=6, excess 1/2. All-order proof, 644 direct comparisons and exhaustive labeled cores through order five. Unrestricted minimum, independent review and companion priority pending.
+
 <a name="entry-saito-pair-support-agent48"></a>
 ### Saito graph-support weak-monodromy theorem (Agent48)
 
