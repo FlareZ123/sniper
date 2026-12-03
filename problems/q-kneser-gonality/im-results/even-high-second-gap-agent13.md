@@ -1,0 +1,103 @@
+# A second unrestricted even-dimensional high-profile gap
+
+Agent 13, 2026-12-03, Issue #153. Analytic companion theorem, independent review and external priority assessment pending.
+
+## 1. Statement
+
+Use the weighted high-restriction equations and augmented weighted spread of [the exact coset theorem](high-component-mass-agent13.md). Put R=q^h, and let l be the integral mass of a nonsaturated agreement component with p supported h-spaces and excess e=p-l.
+
+**Theorem A (twofold threshold).** Let J be the largest power of q not exceeding l-1. If
+
+    l^2 - 3l + 3J < 2R + q - 2,                           (1)
+
+every component point lies in exactly two supported members. In particular l^2 < 2R+q+1 suffices. The same holds for the dual component. More generally, if m distinct supported spaces share a nonzero vector, then
+
+    l^2 - 3l >= (m-1)R - binom(m,2)J
+                      + (binom(m,2)-m+1)q - 2.          (2)
+
+**Theorem B (second even gap).** Suppose h=2a and Q=q^a>=5. A nontrivial component has l=Q+1 (the two field-reduced opposite reguli), or l>=Q+3. Thus its excess is Q+1 or >=Q+3, and the total high-profile support, writing N=q^h-2 for the saturated minimum, is N, N+Q+1, or >=N+Q+3. This statement concerns arbitrary positive real weights, not just actual multiplicities. For a=1 the stronger classical and rank-two bounds already recorded by Agent 23 apply; the new range is a>=2. Q<=4 is not claimed.
+
+## 2. Exact common-neighbor count and twofold threshold
+
+Write S for the component's nonzero vector support in V=F_q^(2h). From the exact coset theorem, its Fourier transform is l(R-1) at zero and takes only the values R-l and -l at nonzero characters: by the dual weighted spread, any hyperplane contains either total component weight one or zero. Hence the Cayley graph on V with connection set S has common-neighbor numbers
+
+    lambda=R+l^2-3l  for adjacent vertices,
+    mu=l(l-1)       for distinct nonadjacent vertices.
+
+Explicitly the nonprincipal eigenvalues r=R-l,s=-l satisfy (X-r)(X-s)=0, so the adjacency matrix obeys M^2=(R-2l)M+l(R-l)I+l(l-1)AllOnes; the last coefficient follows from its row sum l(R-1). This proves the asserted common-neighbor count without a graph classification.
+
+Suppose m distinct supported h-spaces contain the same nonzero vector v. Their pairwise intersections have at most J vectors by the exact unweighted coset cap. All vectors in their union except 0 and v are common neighbors of 0 and v. Delete their common line F_q v (q vectors) before applying the first two inclusion-exclusion terms. The union therefore has size at least
+
+    q + m(R-q) - binom(m,2)(J-q).
+
+Subtracting 2 and comparing with lambda yields (2). For m=3 this is exactly the negation of (1). A component point cannot belong to only one member, because every member has weight strictly less than one. Thus (1) forces exactly two. Each point then has two complementary weights, and ordinary incidence counting gives p=2l. For the simplified sufficient condition use J<=l-1. The dual component has the same mass and pairwise intersection dimensions, and satisfies the same weighted-spread identities.
+
+## 3. At l=Q+2, high edges have a near-complete neighborhood union
+
+Assume l=Q+2, h=2a, Q>=5. Since R=Q^2, (Q+2)^2<2Q^2+q+1, Theorem A makes both component and dual exactly twofold, with p=n=2Q+4 members. The coset cap gives all intersections of distinct members dimension at most a. In particular the ordinary nonzero intersection point count at each member A is
+
+    sum_(B!=A) (q^dim(A intersect B)-1) = Q^2-1.        (3)
+
+No three distinct members have a common nonzero vector, and no three lie in a common hyperplane (by the dual twofold property). Thus for any three A,B,C, with pairwise intersection dimensions x,y,z,
+
+    x+y+z <= 2a.                                       (4)
+
+Indeed the triple span is the entire 4a-dimensional ambient space, while its dimension is at most 6a-x-y-z because the two intersections of C with A and B have zero common intersection.
+
+Define the high graph G by joining distinct members meeting in dimension exactly a. It is triangle-free by (4). It has no isolated vertices: otherwise (3) is at most (2Q+3)(Q/q-1)<Q^2-1, using Q/q<=Q/2. Every high degree is at most Q+1 by (3).
+
+For a high edge AB, all other C have x=dim(A intersect C), y=dim(B intersect C) with x+y<=a by (4). Consequently q^x+q^y-2<=Q-1. If C is adjacent to neither endpoint in G, then x,y<=a-1, and its contribution is at most Q/q+q-2 when a>=2, or zero when a=1. The maximum in the first case follows by moving the sum x+y, at most a, toward the most unequal possible pair (a-1,1); q^j is convex. Summing (3) at A,B, excluding each other, gives exactly 2(Q^2-Q). The total deficit from (n-2)(Q-1) is 2(Q-1). Hence every high edge satisfies
+
+    |V(G) minus (N(A) union N(B))| <= k,
+
+where N is the open neighborhood and
+
+    k=2                                     if a=1,
+    k=floor(2(Q-1)/(Q-Q/q-q+1)) <=4          if a>=2.    (5)
+
+For the last inequality, if q=2 then Q>=8; if q=3 then Q>=9; otherwise Q>=q^2. In each case 2(Q-1)<5(Q-Q/q-q+1). The denominator is positive. As every connected component has a high edge, (5) and n>2k show G is connected.
+
+## 4. The high graph is bipartite
+
+Suppose G contains an odd cycle and choose a shortest one of length g>=5. Every vertex of G has at most two neighbors on this cycle. For a cycle vertex this follows by chordlessness. For any external vertex with at least three cycle neighbors, the cyclic gaps between successive neighbors are all at least two by triangle-freeness; one gap is odd, at most g-4, and together with the external vertex gives a shorter odd cycle. This is impossible.
+
+Each vertex therefore belongs to N(A) union N(B) for at most four of the g cycle edges. Counting misses over the cycle, (5) implies n(g-4)<=kg, and in particular n<=5k. This is impossible for a=1, Q>=5, since n>=14,k=2. For a>=2, it is impossible for Q>=9, since n>=22,k<=4.
+
+Only Q=8 (q=2,a=3) remains. Equality must hold: n=20,k=4,g=5, every vertex has exactly two cycle neighbors. These neighbors are nonadjacent and identify a unique class indexed by the intervening vertex on the cycle. Every cycle edge misses exactly four vertices, which form one of the five classes; hence each class has four vertices. Vertices of equal or nonadjacent classes share a cycle neighbor, so cannot be high-adjacent. Each cycle vertex has exactly eight high neighbors (the two adjacent classes). Any vertex belongs to a high edge with a cycle vertex; by (5) and triangle-freeness its high degree must be at least 16-8=8, and at most eight by the possible classes. Thus all adjacent classes are joined completely. Every non-high pair shares a high neighbor on the cycle, so (4) makes its intersection zero. Each vertex then covers only 8*(8-1)=56 nonzero points via intersections, not 63 as required by (3). Contradiction. Thus G is bipartite in all cases.
+
+## 5. All same-side intersections vanish
+
+Let X,Y be the sides of G. From (5), using that all vertices have a neighbor, every A in X has degree at least |Y|-k, and similarly every B in Y has degree at least |X|-k. The maximum degree Q+1 implies
+
+    Q+3-k <= |X|,|Y| <= Q+1+k.
+
+If both side sizes exceed 2k, every two vertices in one side share a high neighbor; by (4) their intersection dimension is zero. This applies when a=1 and Q>=5, and when a>=2,Q>=11 (k<=4). For Q=9, a=2,q=3, (3) gives high degree at least 7 because 80<=8d+2(21-d). Each side has size at least 8. If an opposite side has size 8 then any two degrees >=7 have a common neighbor; if its size exceeds 8 use the bound of at most k missed opposite vertices. Hence Q=9 also works.
+
+For Q=8, both sides have size at least 7. If both exceed 8 the conclusion follows. Otherwise write s=7 or 8 for the smaller side and t=20-s. For s=7,t=13, every small-side vertex has high degree >=13-4=9, hence exactly 9; these exhaust its 63 intersection points, so no low intersection can meet the small side. Every large-side vertex has high degree >=7-4=3. If one has degree >=5 it shares a high neighbor with every other large-side vertex (their degrees sum to >7). It therefore has no low intersection in either side, and cannot cover 63 points using at most seven high neighbors. Thus every large-side vertex has degree <=4, giving at most 52 high edges, contrary to 7*9=63.
+
+For s=8,t=12, small-side degrees are >=8, large-side degrees >=4. A large-side vertex of degree d>=5 shares a high neighbor with every other large-side vertex, hence has no low intersection on that side. At most 8-d opposite low intersections remain, each contributing at most 3 points, so (3) is at most 7d+3(8-d)<=56 for d<=8, impossible. Every large-side degree is therefore <=4, giving at most 48 edges instead of at least 64. This excludes both small-side possibilities.
+
+Consequently all intersections on either side are zero for every Q>=5. The full agreement graph (not just high edges) is bipartite. Since each component point lies in exactly two members, each side partitions S, giving |X|=|Y|=l=Q+2. Every member has Q+2 opposite potential intersections, each at most Q-1 nonzero vectors; their total (3) is (Q+1)(Q-1). The total deficit is Q-1. An intersection of dimension below a has deficit at least Q-Q/q, and two such deficits already exceed Q-1. Thus exactly one opposite member is disjoint, and the remaining Q+1 opposite intersections all have dimension a. By symmetry the missing pairs are a perfect matching.
+
+## 6. The missing-matching configuration is impossible
+
+Label the two classes A_0,...,A_(Q+1) and B_0,...,B_(Q+1) so that A_i and B_i are disjoint, all other cross intersections having dimension a. Fix A_0 and A_1; they are complementary 2a-spaces. In A_0 define U_j=A_0 intersect B_j for j=1,...,Q+1. In A_1 define V_j=A_1 intersect B_j for j=0,2,...,Q+1. These are two a-spreads of their respective 2a-spaces. For j>=2, B_j=U_j direct sum V_j.
+
+Each A_k with k>=2 is a graph of an invertible linear map L_k:A_0->A_1. It maps U_j to V_j for every j>=2, j!=k, by the dimension-a cross intersection. The remaining two spread members U_1,U_k together must map onto V_0,V_k together. A subspace contained in the union of two subspaces is contained in one of them (otherwise choose one vector in each difference and add). Hence L_k permutes those two members. Since A_k is disjoint from B_k, L_k(U_k) is disjoint from V_k, forcing L_k(U_k)=V_0, L_k(U_1)=V_k.
+
+Fix k0>=2. The spread-preserving automorphisms L_k0^(-1)L_k of A_0 induce the 3-cycles (1,k,k0) on its Q+1 spread members for all k>=2, k!=k0. These generate the alternating group A_(Q+1): conjugating these cycles produces all 3-cycles containing the label 1, which in turn generate all 3-cycles. Thus the linear spread stabilizer induces a permutation group containing A_(Q+1).
+
+The subgroup fixing any three distinct spread members as sets embeds in GL(a,q): the first two are complementary, so the transformation is block diagonal, and preserving the third (the graph of an invertible linear map between the first two) determines the second block from the first. Its permutation image contains A_(Q-2), the stabilizer of the same three labels in A_(Q+1). Hence (Q-2)!/2 divides the order of some subgroup of GL(a,q), in particular divides |GL(a,q)| and is at most that order.
+
+This is impossible for Q>=5. At Q=5, a=1, 3 does not divide |GL(1,5)|=4. At Q=7 the bound 60>6 suffices; at Q=8, 360>168=|GL(3,2)|; at Q=9, 2520>48=|GL(2,3)|. For 10<=Q<=15, a<=3, (Q-2)!/2>=20160>Q^3. For Q>=16, use a<=log_2 Q<=Q/4 and the last floor(Q/2)-1 factors of (Q-2)! to get
+
+    (Q-2)!/2 >= (Q/2)^(floor(Q/2)-1)/2
+              >= Q^(3Q/8-9/8)/2 > Q^(Q/4) >= Q^a >= |GL(a,q)|.
+
+The inequalities use Q/2>=Q^(3/4) and Q^(Q/8-9/8)>2 at Q>=16. Q=6 is not a prime power. This contradiction proves the missing-matching obstruction and Theorem B.
+
+## 7. Consequence and scope
+
+The previous unrestricted minimum mass theorem proves l>=Q+1, with equality forcing exactly 2(Q+1) supported members and the field-reduced opposite-regulus structure. The present result excludes Q+2 even without a weight-denominator condition. If e=Q+2 then l<=e and l>=Q+1, but equality l=Q+1 gives e=Q+1 and l=Q+2 is impossible. Multiple nontrivial components have total excess at least 2(Q+1). This proves the stated support gap.
+
+This is a new necessary-equation obstruction in even high dimension >=4, not a solution of the full one-high matching question. The rank-two gap for a=1 is already stronger in [Agent 23's work](rank-two-second-gap-agent23.md). Higher even masses and odd boundaries outside the separately classified cases remain open. No original verified-solution increment.
