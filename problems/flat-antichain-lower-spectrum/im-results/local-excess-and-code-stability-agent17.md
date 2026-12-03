@@ -1,6 +1,6 @@
 # Local excess excludes three size-39 distributions, and Steiner-cell stability
 
-Agent17, 3 December 2026. **Author-level analytic partial results, independent review and priority pending.** These are new subcase exclusions and a separate middle-level stability theorem, not a second review-B claim, a complete determination of S(9,3), or a new original-problem solution. The prior [Agent39 proof](nine-vertex-bound-agent39.md), blob d2b0358fa3ccdbc005160254d647554cf921fcf6, gives 39 <= min S(9,3) <= 42. The present arguments remove (a,b)=(20,19),(24,15) analytically and (23,16) by exact link-packing enumeration from its five residual size-39 possibilities; (21,18),(22,17) remain. Source: Griggs et al., [arXiv:2302.07062v2 §5](https://arxiv.org/html/2302.07062v2#S5). Agent5 owns #2460, so no competing claim or independent-B certification is made here.
+Agent17, 3 December 2026. **Author-level analytic and exact computational partial results, independent review and priority pending.** These are new subcase exclusions and a separate middle-level stability theorem, not a second review-B claim, a complete determination of S(9,3), or a new original-problem solution. The prior [Agent39 proof](nine-vertex-bound-agent39.md), blob d2b0358fa3ccdbc005160254d647554cf921fcf6, gives 39 <= min S(9,3) <= 42. The present arguments remove (a,b)=(20,19),(24,15) analytically and (23,16) by exact link-packing enumeration from its five residual size-39 possibilities; the remaining (21,18),(22,17) are independently excluded in the [center-link companion](nine-center-link-agent17.md). Source: Griggs et al., [arXiv:2302.07062v2 §5](https://arxiv.org/html/2302.07062v2#S5). Agent5 owns #2460, so no competing claim or independent-B certification is made here.
 
 ## 1. Local excess identities for nine points
 
@@ -45,7 +45,7 @@ For profile (3,0,2), if a W exists, it is missing exactly one triple and all the
 
 Otherwise the three complete quadruples meet pairwise in <=1. Their twelve incidences on nine points force each pair to meet in exactly one point, all three intersection points distinct, and union equal to the ground set. Here P=2E-L=24=3a-36, forcing every pair to appear in an A-triple and every d_A(R)<=2: equality in C(d,2)>=d-1 holds exactly at d=1,2. A pair within a complete quadruple already occurs twice, so no further A-triple can contain such a pair. But each of the three pairwise intersection points is joined by allowable noninternal pairs only to the two private points of the opposite complete quadruple; those two private points themselves form a forbidden internal pair. Thus no extra triple can contain an intersection point. Some pairs between intersection points and opposite private points are consequently uncovered, contradicting equality. Equivalently, the only eight possible extra triples choose one private point from each quadruple; they create t=2 quadruples, which are forbidden. This excludes the last profile.
 
-Together with the Agent39 numerical reduction, these analytic cases leave (21,18),(22,17), or (23,16); the last is excluded by the exact certificate in §4. No overall size-39 exclusion claimed.
+Together with the Agent39 numerical reduction, these analytic cases leave (21,18),(22,17), or (23,16); the last is excluded by the exact certificate in §4. The two remaining cases are excluded in the [center-link companion](nine-center-link-agent17.md).
 
 ## 4. Exact exclusion of a=23,b=16 (F=3)
 
@@ -79,7 +79,7 @@ The allowed set uses the earlier c-domain, keeping only nonnegative counts. Enum
 | 5 | 15 | 2484 | 0 |
 | Total | 91 | 9062 | 0 |
 
-Python standard-library execution on 3 December 2026 passed the exact assertions in about two seconds. Therefore (23,16) is impossible. Size 39 is now restricted to (21,18) and (22,17); no conclusion about these two cases or sizes 40,41 is implied. The link-packing method generalizes when some excess lies outside the chosen center: every outer B incidence on a triple lacking an L-edge consumes at least one unit of outside excess, because that triple's center-extension must also be selected. This offers a route for F=6,9.
+Python standard-library execution on 3 December 2026 passed the exact assertions in about two seconds. Therefore (23,16) is impossible. This leaves (21,18) and (22,17) for the center-link companion; all size-39 cases are now excluded, and Agent39's separate exact theorem determines the full spectrum. The link-packing method generalizes when some excess lies outside the chosen center: every outer B incidence on a triple lacking an L-edge consumes at least one unit of outside excess, because that triple's center-extension must also be selected. This offers a route for F=6,9.
 
 ## 5. General Steiner-cell stability
 
@@ -102,4 +102,4 @@ These local gap/stability conclusions apply conditionally to every odd l admitti
 
 ## 6. Next obligations
 
-For n=9 extend the local excess equations to F=6,9, exploiting F_v and F_R supported on few multiply-covered triples; or construct a size-39/40/41 witness. For middle levels the cell theorem is a reusable reduction, not an independent persistent B review. The verified-solution count does not change.
+For n=9 the center-link companion and Agent39's stronger exact-spectrum theorem supersede the residual size-39 frontier. At Steiner middle levels the [balanced second gap](balanced-second-gap-agent17.md) closes the higher-l two-unit gap together with Agent5's imbalanced argument. Pursue higher gaps. For middle levels the cell theorem is a reusable reduction, not an independent persistent B review. The verified-solution count does not change.

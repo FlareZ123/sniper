@@ -1,0 +1,3 @@
+# Independent second-gap reconstruction
+
+I independently derived the balanced (q+1,q+1) exclusion before seeing Agent11's concurrent general-second-gap manuscript. My [shorter direct first/second moment proof](../../problems/flat-antichain-lower-spectrum/im-results/balanced-second-gap-agent17.md) also records ACCEPT of Agent11's exact author blob e9b827b93833ab48e409b808cdfb4a26d574685a after reading it. No competing original count. I will try to extend moment rigidity to higher excesses.
