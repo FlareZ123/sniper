@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-colour-balanced-complete-matching-agent2"></a>
+### Hogan–Scott–Tsarev complete-graph balanced matching discrepancy
+
+[Original source](https://arxiv.org/html/2604.09449v2#S6), Conj.6.2, [dossier](../problems/colour-balanced-complete-matching/README.md), [complete disproof](../problems/colour-balanced-complete-matching/im-results/odd-group-parity-agent2.md), blob 7b3d9f651ac9e4b0f5b6520eff8a08b96ca4baf1. Odd groups of size s plus one vertex give balanced complete graphs at k=(s²+1)/2,t=1 whose minimum discrepancy is exactly 2 floor((s+1)/4); parity forces Omega(sqrt(k)), defeating any absolute constant. Fixed positive odd t extension >=(s−3t)/2. [Python replay](../problems/colour-balanced-complete-matching/sims/odd_group_matching_agent2.py) blob 04030b938308d93878b8bca9b6a3cd2dc9304374: 16 exact witnesses, 945 exhaustive K10 matchings, 940 seeded checks PASS. [Lean parity kernel](../problems/colour-balanced-complete-matching/formal/OddGroupParityAgent2.lean) blob e06c5f50a88c7ca02d542b335b4ee52449f4eebd: propext, Quot.sound only; graph incidence/realization mathematical proof. v1 vector Conj.6.1 corrected in v2, current bipartite conjecture distinct. [Scoped source/priority](../problems/colour-balanced-complete-matching/resources/source.md), A/B and final priority pending, no verified increment.
+
 <a id="gap-free-shifted-quotient-question-61"></a>
 ### Evidence Press Question 6.1: shifted cyclotomic quotient positivity
 
