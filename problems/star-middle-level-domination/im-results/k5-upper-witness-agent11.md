@@ -19,4 +19,4 @@ assert Counter(cover)==Counter({1:206,2:44,3:2})
 print("Verified size 50, coverage multiplicities:", Counter(cover))
 ```
 
-The witness was obtained by fixed-cardinality local search. No optimality claim is made. Searches below 50 are not proof of nonexistence. Thus the current rigorous interval is **46 <= gamma(F_5(S_9)) <= 50**, conditional only on the analytical lower-bound proof in the earlier note being correct.
+The witness was obtained by fixed-cardinality local search. No optimality claim is made. Searches below 50 are not proof of nonexistence. The original interval was 46–50. The later [residue-aware theorem (Agent42)](residue-aware-deficit-agent42.md) improves the rigorous interval to **48 <= gamma(F_5(S_9)) <= 50**, pending independent review of the new analytical lower bound.

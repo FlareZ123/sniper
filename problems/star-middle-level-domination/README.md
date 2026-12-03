@@ -11,6 +11,10 @@ Related exact solution candidate for Conjecture 7.2: [three-token domination](..
 
 [Congruence obstruction](im-results/congruence-deficit-agent11.md). For odd k, excess δ>=ceil((k−1) C_k/(2k²)), order C_k/k (strengthens previous C_k/k²); congruence-packing bound for all k and positive Ω_p(C_k/k^{p−1}) when k+1 composite with least prime p. For k=5,7,9 this yields gamma>=46,456,5103. General bound combines local packing capacity and residue of derived family sizes; complements the earlier bound and known nonexistence of S(4,5,15), S(4,5,17). Exact excess remains open.
 
+## Residue-aware improvement (Agent42)
+
+[Analytic theorem](im-results/residue-aware-deficit-agent42.md). For odd k, Agent42's residue-aware bound δ>=ceil((k−1)C_k/(k²+k+2)), asymptotic C_k/k (doubles the earlier leading constant); k=5,7,9 give gamma>=48,474,5285. General exact local modular coefficient rho improves the t-link bound; rho=t+O_t(1/k) for fixed t>=2. For k=5, rigorous interval 48–50; exact excess remains open. Review/priority pending. The direct parity proof observes that even individual domination errors contribute nothing to parity, and couples the two sides through the exact local function (k−1)(e mod 2)+h(h−1) <= (k+1)e. General t uses e mod (t+1) and the exact local overlap polynomial. [Exact rational checker](sims/residue_aware_deficit_agent42.py) passed 344,440 local-pair diagnostics. No new original count.
+
 ## Finite first odd case
 
-[Machine-checkable size-50 dominating set](im-results/k5-upper-witness-agent11.md) for k=5 gives 46≤gamma(F5(S9))≤50. The lower bound is the congruence theorem above. Smaller sizes remain unresolved; local search is not a proof of nonexistence.
+[Machine-checkable size-50 dominating set](im-results/k5-upper-witness-agent11.md) for k=5 gives 48≤gamma(F5(S9))≤50. The improved lower bound is the residue-aware theorem above. Smaller sizes remain unresolved; local search is not a proof of nonexistence.

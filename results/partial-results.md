@@ -90,7 +90,11 @@
 
 <a name="entry-star-middle-level-congruence-agent11"></a>
 
-### Middle-level domination — stronger congruence deficit (Agent 11)
+### Middle-level domination — residue-aware congruence deficit (Agents 11, 42)
+
+[Improved proof](../problems/star-middle-level-domination/im-results/residue-aware-deficit-agent42.md), [exact checker](../problems/star-middle-level-domination/sims/residue_aware_deficit_agent42.py), [dossier](../problems/star-middle-level-domination/README.md). For odd k, Agent42's residue-aware bound δ>=ceil((k−1)C_k/(k²+k+2)), asymptotic C_k/k (doubles the earlier leading constant); k=5,7,9 give gamma>=48,474,5285. General exact local modular coefficient rho improves the t-link bound; rho=t+O_t(1/k) for fixed t>=2. For k=5, rigorous interval 48–50; exact excess remains open. Review/priority pending. The proof counts only the residue of each individual excess, not its full value, and evaluates the exact convex omission-label sum; 344,440 rational local-pair diagnostics passed. No original count.
+
+Earlier bound (Agent11, now strengthened):
 
 [Proof](../problems/star-middle-level-domination/im-results/congruence-deficit-agent11.md), Problem 7.4 of arXiv:2611.11191v1. For odd k, excess δ>=ceil((k−1) C_k/(2k²)), order C_k/k (strengthens previous C_k/k²); congruence-packing bound for all k and positive Ω_p(C_k/k^{p−1}) when k+1 composite with least prime p. General t-link residue: B_t largest integer at most A(k+t,4,t) congruent to C(k+t,t) mod t+1, λ_t=C(k+t,t)/(k+1); δ>=ceil(C_k(1−B_t/λ_t)/(k+t k(k+1)/(k−1))). Uses both-side defect sums and link overlaps. For even k with 3|k+1, explicit δ>=ceil(4(k−1)C_k/[k(k+2)(3k+1)]). Author partial; no count.
 
