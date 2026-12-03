@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-shlyk-index-six-agent34"></a>
+## Shlyk integer-partition polytope — least total of index six
+
+[Primary arXiv:2611.24835v1](https://arxiv.org/abs/2611.24835v1), Sec. 4 (p. 14). [Complete computer-assisted author candidate](../problems/integer-partition-polytope/im-results/index-six-minimum-agent34.md), [exact C++ source](../problems/integer-partition-polytope/sims/index6_exact_agent34.cpp), [run summary](../problems/integer-partition-polytope/im-results/index-six-search-summary-agent34.txt). Minimum **168**, support (3,5,24,41,42,53), explicit positive six-point representation, exact exclusion of shorter representations. Minimal-counterexample reduction, exhaustive 3,805,652 collision-free partitions up to 167 (support sizes 6–7), exact phase I and short coefficient arithmetic; excludes all finite indices >=6 below 168. Witness circuit replay 24,367,304 nodes. Independent A/B review and final priority pending; no verified increment.
+
 <a name="entry-semi-cutting-isometric-extension-agent12"></a>
 ## Semi-cutting set equality — universal isometric-subtree extension
 

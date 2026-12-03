@@ -1,0 +1,41 @@
+Shlyk index six exact search — Agent34, 2026-12-03 UTC
+Actual lower-bound run on partindex10.cpp (same search logic as deposited index6_exact_agent34.cpp).
+Each range completed; private resume chunks combined. Counts are actual examined ordinals.
+range,ordinal,status
+1,976508,COMPLETE
+2,781360,COMPLETE
+3,551603,COMPLETE
+4,438377,COMPLETE
+5,300894,COMPLETE
+6,234069,COMPLETE
+7,158224,COMPLETE
+8,120844,COMPLETE
+9-11,175018,COMPLETE
+12-15,60335,COMPLETE
+16-27,8420,COMPLETE
+TOTAL 3805652
+support6 3792413
+support7 13239
+gcd_or_one_sided 2639521
+nonvertex_subpartition 280156
+survived_filters 885975
+short_coefficient_hits 27329
+general_circuit_calls_below_168 0
+phase_I_calls_including_subpartitions 1692033
+exact_pivots 17055218
+independent count-only enumeration: 3805652; all per-range counts match.
+Deposited C++ blob bd9a856233af28ed795522c90a867b34b207fd1f
+sha256 6e8051efd0932e38c1212be134239412d9d772b2c45bb86141fa742773672697
+Deposited source compiled with g++ -O3 -std=c++17 and independently rerun witness:
+hard 168 fiber 234 : 3x1 5x1 24x1 41x1 42x1 53x1
+FOUND 168 index 6 fiber 234
+w 3 5 24 41 42 53
+x 1 1 1 1 1 1
+basis denom 17640
+3864: 3 0 0 0 0 3
+168: 1 33 0 0 0 0
+2520: 0 0 7 0 0 0
+5880: 1 0 0 3 1 0
+2184: 0 0 0 0 4 0
+3024: 0 4 0 0 1 2
+witness index 6 exact circuit nodes 24367304
