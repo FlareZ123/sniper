@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii382b-k-domination-rigidity-agent24"></a>
+
+### WOWII 382b — exact exception and higher-k rigidity
+
+[Proof](../problems/wowii-382b-k-domination-rigidity/im-results/k-domination-rigidity-agent24.md), [dossier](../problems/wowii-382b-k-domination-rigidity/README.md), [diagnostic](../problems/wowii-382b-k-domination-rigidity/sims/check_k_domination_rigidity_agent24.py). Original K3 disproof publicly known; only exception proved. More generally for connected n>k>=2 with delta+|A1|>=k, unique counterexample K_(k+1) to gamma_k<=alpha(delta+|A1|)-1. Equality gamma_k=k alpha forces minimum degree>=k and pendant groups of k degree-k true twins with distinct higher-degree supports when n>k+1. A small simplicial clique with fewer than k private vertices guarantees unit saving; k-colorable witness lemma gives j-unit saving, exact residual weighted domination formula, sharp families. 994 atlas, 4,790 graph-threshold, 8,234 simplicial checks. Independent review/priority pending; no verified increment.
+
 <a name="entry-inversion-triples-class129-agent19"></a>
 ### Inversion triples Class 129 — exact first-side infinite-series OGF (Agent19; partial)
 
