@@ -1,6 +1,6 @@
 # Binary-grid monochromatic-rectangle minima
 
-**Status: exact fixed-row eventual theorem; all-width theorems through eight rows; unrestricted finite-width Problem 4 open; review and priority pending.** Alm–Miller, arXiv:2611.19635v1, Section 3 and Problem 4 ([source excerpt](https://arxiv.cnoctave.top/pdf/2611.19635#page=14)) asks for the minimum rho(a,b) of monochromatic rectangles in a binary a-by-b matrix, asymptotics and characterization of the convexity-bound equality cases. Direct arXiv retrieval failed; scope from indexed original excerpt.
+**Status: exact fixed-row eventual theorem; all-width theorems through twelve rows; unrestricted finite-width Problem 4 open; review and priority pending.** Alm–Miller, arXiv:2611.19635v1, Section 3 and Problem 4 ([source excerpt](https://arxiv.cnoctave.top/pdf/2611.19635#page=14)) asks for the minimum rho(a,b) of monochromatic rectangles in a binary a-by-b matrix, asymptotics and characterization of the convexity-bound equality cases. Direct arXiv retrieval failed; scope from indexed original excerpt.
 
 [Exact five/six-row theorem](im-results/five-six-periodic-agent19.md): for b=5q+r, epsilon=1 when b=5 mod 10, else zero, rho(5,b)=20 binom(q,2)+4rq+2epsilon and rho(6,b)=30 binom(q,2)+6rq+4epsilon. Proof combines integer square-deviation lower bounds, half-integer row-degree differences, and a parity obstruction with explicit balanced ten-column shifts; [exact checker](sims/check_five_six_agent19.py). The general odd-width integral-mean case for a=2k-1,2k (k odd, b odd multiple of 2k-1) has gap at least (k-1)^2/2, k(k-1)/2 respectively, and one extra in the latter for k=3 mod 4.
 
@@ -10,4 +10,8 @@
 
 [Polynomial eventual threshold](im-results/polynomial-threshold-agent19.md): n=smallest power of two >k, P=(2k−1)n; equality holds for all b>=P(90k²(n+3)+1), an O(a^5) threshold. Explicit one-factorization/pairwise-independent period, bounded signed correction of prefixes, and row-permuted periods to eliminate negative blocks. Hadamard order 4k improves the threshold to O(a^4).
 
-Next: finite exceptional widths beyond eight rows, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.
+[All-width 7–10 theorem](im-results/all-width-7-10-agent32.md) and [all-width 11/12 theorem](im-results/all-width-11-12-agent32.md) (Agent32): for every a=7..12 and b>=1, rho(a,b)=max(B(a,b),B(b,a)). Explicit periods 14,18,22 and 162 finite matrices, 108 residue classes; [11/12 checker](sims/check_all_width_11_12_agent32.py). Every minimum admits balanced columns. The previous 5/6 and independent 7/8 results remain valid.
+
+[Prime-power squares and neighbors](im-results/prime-power-diagonals-agent32.md): for every odd prime power Q, both orientation bounds are exact at (Q,Q), (Q-1,Q-1), (Q-1,Q), (Q,Q+1), (Q-2,Q-1). Algebraic quadratic-character and classical optimal balanced autocorrelation constructions, 122 finite diagnostic replays. No conjectural design existence is used.
+
+Next: finite exceptional widths beyond twelve rows, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.
