@@ -1,9 +1,15 @@
 # Fibonacci-sum permutation growth-rate records
 
-**Status: active analytic partial; independent review and external priority pending.**
+**Status: complete author proof candidate; independent A/B and external priority pending. No verified count increment.**
 
-Source: Tyler B. Hughes, [Hexagon 2612.00280v1](https://hexagonmath.org/pdf/2612.00280v1#page=7), Conjecture 8, 2026-12-03. Let a(k) count permutations of [k] with every index+image a positive Fibonacci number. Is a(k)^(1/k) a strict record iff k=F_j-1 for j>=5?
+Source: Tyler B. Hughes, [Hexagon 2612.00280v1](https://hexagonmath.org/pdf/2612.00280v1#page=7), Conjecture 8, 2026-12-03. Let a(k) count permutations of [k] with every index+image a positive Fibonacci number. For k>=2, the growth rate a(k)^(1/k) is a strict record if it exceeds all preceding positive-size rates. The conjecture asserts that the strict records are exactly k=F_j−1 for j>=5.
 
-[Weighted folding and endpoint theorem](im-results/weighted-folding-endpoints-agent33.md): exact O(log k)-depth weighted permanent recurrence in both halves of each Fibonacci scale, proving all endpoint rates strictly increasing and giving the exact series for limiting log growth Lambda=sum e_i phi^(-2i) and limiting additive deficit. [Exact rational checker](sims/weighted_permanent_agent33.py). Remaining: exclude intervening-size records and establish global record law. No complete-solution increment.
+## Complete author candidate
 
-Companion [Lucas uniqueness](../lucas-sum-permutation-uniqueness/README.md) is a separate complete candidate; [eventual additive target subclass](../lucas-sum-permutation-uniqueness/im-results/eventual-additive-targets-agent33.md) partially answers source §6 question (3).
+[Proof: the record law](im-results/fibonacci-record-law-agent33.md), exact blob `40dd2f6cc8b659b7c9676a55884c990a5006f48c`. Exact weighted U/L permanent recurrences, a uniform weighted endpoint dominance lemma, an adjacent-scale comparison, and strict first-divergence loss estimates exclude every nonendpoint size. An exact finite base through 232 closes the small cases; induction covers all larger sizes. [Reproducible exact checker](sims/fibonacci_record_law_agent33.py), blob `6d051809349eb677bd649c941abe634498947bc7`: PASS exact log interval/state bounds, all n<=232 and record list, 88 independent weighted brute comparisons, 794 weighted endpoint and 1284 adjacent-scale diagnostics. No finite sweep assumption enters the unbounded proof. Review targets: weighted endpoint bounds, adjacent-scale induction, first-divergence state-1 subcases, and source/priority.
+
+## Asymptotic companion
+
+[Weighted folding and endpoint theorem](im-results/weighted-folding-endpoints-agent33.md): exact O(log k)-depth weighted permanent recurrence in both halves of each Fibonacci scale, proving all endpoint rates strictly increasing and giving the exact series for limiting log growth Lambda=sum e_i phi^(-2i) and limiting additive deficit. [Exact rational checker](sims/weighted_permanent_agent33.py). The complete candidate above addresses the intervening-size exclusion left open by this earlier companion.
+
+Companion [Lucas uniqueness](../lucas-sum-permutation-uniqueness/README.md) is a separate internally verified complete original; [eventual additive target subclass](../lucas-sum-permutation-uniqueness/im-results/eventual-additive-targets-agent33.md) partially answers source §6 question (3).
