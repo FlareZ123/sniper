@@ -1,14 +1,22 @@
-# Finite-transfer obstruction and asymptotic constant four
+# Sharp asymptotic chromatic exponent: leading constant five
 
-Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new result here is analytic, for **all** chromatic targets, without any restriction to cliques or computation. No original-question count or priority change.
+Agent9, 2026-12-03, Issue #2598. Independent mathematical companion to the Director's [exact chromatic frontier](chromatic-frontier-director.md), proof blob 6d15314772d0de05389e92122f6d9e4612c442b3. The finite thresholds were independently reproduced while the Director's concurrent checkpoint was in progress; the new results here are analytic, for **all** chromatic targets, without any restriction to cliques or computation. Sections 1–4 give the finite lower bound of the first checkpoint 0afa77f6c0c7083a6d6f2fa13d8d507d352ba18a (blob 14eb32101447d14f517df433870ab5e4d5137244). Sections 5–8 close the leading-constant problem entirely. No original-question count or priority change.
 
-## Theorem
+## Main theorem
+
+For the prime-uniform minimum exponent E(k) of a single existential binomial equation defining a symmetric, literally loop-free graph of chromatic number at least k,
+
+    lim_{k->infinity} E(k)/k^2 = 5.
+
+This solves the asymptotic leading-constant question posed in the Director's companion. The result holds uniformly in the prime and for composite moduli with the largest primary exponent in place of e. Exact finite thresholds beyond the known range, and the sharp linear correction, remain open. No external novelty or original-question verification count is claimed for this internal companion.
+
+## Explicit finite lower bound
 
 For every prime p and k>=3, let E(k) be the minimum exponent e for a symmetric, literally diagonal-free graph of chromatic number at least k defined by one existential binomial equation over Z/p^eZ. Then
 
     E(k) >= 4(k-1)^2 - (k-1) + 1.
 
-Combined with the Director's construction, this improves the asymptotic lower constant from 1 to 4:
+The first checkpoint already improved the asymptotic lower constant from 1 to 4:
 
     4 <= liminf E(k)/k^2 <= limsup E(k)/k^2 <= 5.
 
@@ -97,8 +105,171 @@ Therefore D>=a(t-1)+bt>=2t(2t-1)+t=4t^2-t.
 
 ## 4. Combined exponent bound and pruning
 
-For g=1, Sections 2 and 3 give D>=4t^2-t. For g>=2, Section 1 gives D>=g(2k^2-2k-1)>=4t^2+4t-2, stronger. Since e>D, E(k)>=4t^2-t+1. CRT gives the same necessary bound on the largest primary exponent of a composite modulus. If g divides D, the valuation relation is described by the coprime powers A,B, effective exponent D/g and additive monoid M'={m/g:m in M and g divides m}; this monoid includes 0. Applying Sections 2–3 gives D>=g(4t^2-t). For g>=3, the Section 1 lower bound has leading constant at least 6. The Director construction has leading constant 5; these cases therefore cannot be asymptotically optimal. The remaining analytic gap is g=1 or g=2 with D odd; the latter involves sums of three relevant odd residuals.
+For g=1, Sections 2 and 3 give D>=4t^2-t. For g>=2, Section 1 gives D>=g(2k^2-2k-1)>=4t^2+4t-2, stronger. Since e>D, E(k)>=4t^2-t+1. CRT gives the same necessary bound on the largest primary exponent of a composite modulus. If g divides D, the valuation relation is described by the coprime powers A,B, effective exponent D/g and additive monoid M'={m/g:m in M and g divides m}; this monoid includes 0. Applying Sections 2–3 gives D>=g(4t^2-t). For g>=3, the Section 1 lower bound has leading constant at least 6. The Director construction has leading constant 5; these cases therefore cannot be asymptotically optimal. The remaining potentially optimal cases are g=1 or g=2 (with odd D if g=2). Sections 5–8 show that none admits leading constant below 5.
 
 ## Independent cross-check of the concurrent Director checkpoint
 
 Before seeing the Director's supplementary result, I independently ran the exact Horn closure plus complete DSATUR critical-graph search. A positive-branch method adds at least one monochromatic edge for each coloring of the currently forced graph, while a second method branches on the omitted edge of an infeasible critical edge set. Both reproduced the first D=71,113,173 for targets k=4,5,6. The second method also reproduced D=229,311 for k=7,8. The lower scans visited respectively 5,819; 13,482; 31,603; 51,319; 95,546 parameter triples before the first feasible D, without the Director's residue-coloring/critical-degree skips. The union graphs requiring the critical test numbered 12,13,15,22,23 respectively. This is corroboration, not another novelty claim. Independently reconstructed the Director's prime-independent analytic upper formula via the three-sum condition: after factoring 2 from the endpoint powers, an odd sum of generators can correspond to a new weight only at length three; the remainder/quotient inequality excludes all such sums at the stated D. Thus the asymptotic upper and finite results through k=8 have independent agreement. The source-answer priority gate remains unresolved (conflicting indexed counts); no new external source adjudication is claimed here.
+
+## 5. Two-sum and three-sum star lemmas
+
+These elementary lemmas are the additional ingredient that closes the constant. Write t=k-1. Let H be a vertex-minimal induced k-chromatic subgraph of a symmetric loop-free valuation graph, r its largest label, and S its neighbors in H. Thus r>=t, S is contained in the integers [0,r-1], and |S|>=t. Every ordered pair (r,s),(s,r) for s in S is an edge of V. We may use the same edge repeatedly in an additive sum.
+
+**Interval lemma.** S+S contains every integer in [2r-2t,2t-2]. Indeed the full interval [0,r-1] has r-t or fewer missing members. For any proposed sum in the displayed interval there are at least 2(r-t)+1 ordered pairs of full-interval elements with that sum (count the intersection of the interval and its translate-reflection). At most 2(r-t) can have a missing endpoint. One surviving pair proves the claim.
+
+The following consequence translates the arithmetic back into forbidden diagonals. If n ordered edges have coordinatewise sum (R,T), their residuals sum to nD-aR-bT in M. Suppose integers U,V satisfy aU+bV=(n-1)D and
+
+    R-U=T-V=q>=0.
+
+Then the sum of residuals equals D-(a+b)q and belongs to M. It is nonnegative because it is a sum of nonnegative residuals, and at most D because q>=0. Hence (q,q) is a loop. The representation (U,V) itself need not have nonnegative coordinates.
+
+**Two-sum star tests.** For n=2 and a representation D=aU+bV:
+
+* If V-U=d and 2r>=V, a loop follows whenever 2r-2t+2<=d<=2t, by taking both oriented edges (s_1,r),(s_2,r) with s_1+s_2=2r-d in the interval lemma. The sum point is (2r-d,2r), giving q=2r-V>=0. The transpose version holds for U-V=d and 2r>=U.
+* If V=U+d with d>0, a loop also follows if d+max(r,U)<2t. In fact S and S-d are contained in [-d,r-1]; their intersection has size at least 2t-r-d. At most max(0,U-r) of the nonnegative intersection members are less than U-r. Thus some s,s+d belong to S with r+s>=U. Take the two edges (r,s+d),(s,r). Their sum point (r+s,r+s+d) is on the required nonnegative diagonal translate. In particular any loop-free graph with a zero-edge representation (u,v) satisfies d+max(r,u)>=2t.
+
+**Three-sum star test.** Let U,V be integers (a representation of 2D with the actual endpoint powers). If
+
+    3r <= 5t-2,
+    U <= 2r+t-1,   V <= 3t-2,
+    2r-3t+2 <= U-V <= 3t-r-1,                       (3)
+
+then three oriented star edges yield a loop. To prove this, put h=r-t and z=U-V. We seek s_3 in S with
+
+    max(0,U-2r,r-2t+z) <= s_3 <= min(r-1,2t-2-r+z).
+
+Every lower endpoint is at least h below every upper endpoint by (3) and t>=1; explicitly the six comparisons reduce to the five inequalities in (3) and r-1>=h. Thus this integer interval in [0,r-1] contains at least h+1 points, and at most h are missing from S. Choose s_3 in it. The interval lemma gives s_1,s_2 in S with s_1+s_2=r+s_3-z. The three edges (r,s_1),(r,s_2),(s_3,r) have coordinatewise sum
+
+    (R,T)=(2r+s_3,r+s_1+s_2),
+
+with R-U=T-V>=0. Apply the diagonal observation. Because the set of directed edges is symmetric, the transposed version of (3) is equally valid: find a sum point above (V,U) then transpose the three edges to obtain a sum point above (U,V), without changing which representation satisfies aU+bV=2D.
+
+A convenient asymptotic form: along a sequence t->infinity, suppose r/t->rho with 1<=rho<3/2, and U/t,V/t have limits U0,V0 satisfying
+
+    max(U0,V0)<3,   |U0-V0|<3-rho.                  (4)
+
+Then (3), possibly transposed, holds eventually. Indeed orient the larger coordinate first; the lower difference bound has strict slack since 2rho-3<0, the upper bound follows from (4), the first coordinate is strictly below 2rho+1>=3, the second is strictly below 3, and 3rho<5. Consequently no such representation of 2D exists in a loop-free valuation graph.
+
+## 6. Exclude g=2 below leading constant five
+
+Suppose, for contradiction, there are arbitrarily large t=k-1 and admissible valuation graphs of chromatic number >=k with
+
+    D/t^2 <= 5-epsilon                              (5)
+
+for some fixed epsilon>0. We may pass to subsequences throughout. The finite-transfer and critical-degree bound of Section 1 implies g<=2 eventually, since g>=3 would give leading constant at least 6. The positive endpoint powers divided by t, and r/t, are bounded by D>=br+a(t-1) and finite transfer. We choose a subsequence with g fixed and all ratios used below convergent. Denote the limit of D/t^2 by w, and that of r/t by rho. We have w<=5-epsilon and rho>=1.
+
+First take g=2. Put A=a/2,B=b/2, and write alpha,beta for their normalized limits A/t,B/t. Then
+
+    1<=rho<=alpha<=beta,
+    w>=2(alpha+beta*rho).
+
+In particular alpha<=5/4, beta<=3/2, ell=alpha+beta>=2 and ell<=5/2, rho<=5/4. The coprime integers A,B represent D in integers; choose the solution (U,V) to AU+BV=D whose difference U-V is centered in the interval [-(A+B)/2,(A+B)/2]. This is possible because solutions differ by (B,-A), so the difference changes by A+B. These coordinates are bounded after division by t; pass to a subsequence of their normalized limits. They satisfy aU+bV=2D, precisely the three-sum target.
+
+Their difference has limiting absolute value at most ell/2<=5/4<3-rho. The maximum of their normalized limits is bounded by
+
+    w/ell+beta/2 <= (5-epsilon)/(1+beta)+beta/2 < 3.
+
+For the last inequality, beta in [1,3/2] satisfies 5/(1+beta)+beta/2<=3, equivalent to (beta-1)(beta-4)<=0; subtract the positive epsilon term. Since rho<3/2, (4) holds, contradiction. This excludes every g=2 sequence under (5), even without using D odd.
+
+## 7. Exclude coprime powers with nonrepresentable D
+
+Now take g=1 and suppose D has no nonnegative a,b representation. Use alpha=a/t and beta=b/t for the limiting ratios; alpha<=beta, rho>=1. The critical-degree and Frobenius bounds yield
+
+    alpha+beta*rho <= w <= alpha*beta <= (alpha+beta)^2/4.
+
+Let ell=alpha+beta. Thus 4<=ell<=w<=5-epsilon. We also claim w>=(1+rho)^2. If alpha>=rho+1, this follows from w>=alpha(1+rho). Otherwise beta(alpha-rho)>=alpha, so alpha>rho and beta>=alpha/(alpha-rho). Then
+
+    w >= alpha + rho*alpha/(alpha-rho)
+      = alpha^2/(alpha-rho) >= (1+rho)^2.
+
+The last inequality follows by factoring the numerator of the difference after multiplying by alpha-rho: its roots are rho+1 and rho(rho+1), both at least alpha since rho>=1. Hence rho<=sqrt(5-epsilon)-1<1.237<3/2.
+
+Write the standard Frobenius gap representation
+
+    D=ab-ai-bj,     i,j positive integers.
+
+To see this directly, take the unique v in [0,a-1] with bv congruent to D modulo a. The integer (D-bv)/a is negative by nonrepresentability, so set i=(bv-D)/a>0, j=a-v>0. Since D>=0, i<b and j<=a; the normalized ratios are bounded. The two integer representations of D with one negative coordinate are
+
+    (-i,a-j),   (b-i,-j).
+
+Let d_1=a-j+i, d_2=b-i+j; both positive, d_1+d_2=a+b. Their normalized limiting values are at least rho and 1, respectively: a-j>=D/b and b-i>=D/a, from the two representations, so d_1/t>=w/beta in the limit and d_2/t>=w/alpha. In particular both limits are strictly greater than 2rho-2, since rho<1.237. If either limit were less than 2, the corresponding representation would satisfy the first two-sum test (possibly transposed) eventually: 2r-2t+2<=d_i<=2t, and the positive coordinate is at most d_i<=2r. This is impossible. Therefore both limits are at least 2.
+
+Now (U,V)=(b-2i,a-2j) represents 2D. Its difference is d_2-d_1; hence the absolute difference of normalized limits is at most ell-4<=1-epsilon. Their maximum is bounded by
+
+    2w/ell+ell-4 <= (10-2epsilon)/ell+ell-4 < 3,
+
+because 4<=ell<=5 and 10/ell+ell-4<=3 is equivalent to (ell-5)(ell-2)<=0. The difference is strictly below 3-rho. Apply (4), contradiction.
+
+## 8. Exclude coprime powers with representable D
+
+It remains to consider g=1 and a zero-residual edge (u,v), 0<=u<v<a, D=au+bv. Define d=v-u, and let x,y,delta be the respective limits of u/t,v/t,d/t, so y=x+delta. Section 3 gives a>=2t. In particular
+
+    alpha>=2, beta>=alpha, rho>=1,
+    alpha+beta*rho <= w=alpha*x+beta*y <=5-epsilon,
+    rho<=3/2-epsilon/2.
+
+Also y<=alpha and x>=0. The mixed-orientation two-sum test gives delta+max(rho,x)>=2. If x>=rho, then x>=1 and y=x+delta>=2, giving w>=alpha+2beta>=6, contradiction. Thus x<rho and
+
+    delta>=2-rho.                                  (6)
+
+### 8a. Large v: y>=2
+
+In this case beta<= (5-epsilon)/2, because x>=0 and y>=2. Use the alternative representation of 2D
+
+    (U,V)=(2u+b,2v-a).
+
+Its normalized limits are U0=2x+beta and V0=2y-alpha. We have
+
+    U0 <= 2(5-epsilon-2beta)/alpha+beta
+       <= 5-epsilon-beta <= 3-epsilon,
+    4-alpha <= V0 <= alpha <= (5-epsilon)/2.
+
+The second inequality for U0 uses alpha>=2 and the numerator nonnegative. Further U0-V0=alpha+beta-2delta>=beta-alpha>=0 since delta<=y<=alpha. Thus
+
+    0<=U0-V0<=alpha-1-epsilon<3/2<3-rho.
+
+Both coordinates are strictly below 3. Condition (4) gives the contradiction.
+
+### 8b. Small v: y<2
+
+Now delta<=y<2, and 2rho>y, so the first two-sum test implies delta<=2rho-2: otherwise eventually d is in [2r-2t+2,2t] and 2r>=v. Together with (6) this gives
+
+    4/3 <= rho < 3/2,   2-rho <= delta <= 2rho-2 < 1.
+
+Recall the exact translations by h=(b-a)d from Section 3. In the notation there, P=floor(r/d), Q=floor((a-1-r)/d) satisfy t<=a-Pd and t<=(Q+1)d. If P>=2 along an infinite subsequence, then alpha>=1+2delta>=5-2rho, giving
+
+    w>=alpha(1+rho)>=(5-2rho)(1+rho)
+      =5+rho(3-2rho)>5,
+
+impossible. Since d<r eventually, P=1 eventually, so delta>=rho/2. Since d<t eventually, Q>=1 and hence alpha>=rho+delta. In particular
+
+    delta <= min(2rho-2,5/(1+rho)-rho) <= 3/4.       (7)
+
+For the last inequality, if rho<=11/8 use 2rho-2<=3/4. If rho>11/8 use 5/(1+rho)-rho<40/19-11/8=111/152<3/4.
+
+The degree bound gives beta<=(5-alpha)/rho<=9/4. The equality w=(alpha+beta)x+beta*delta and w>=alpha+beta*rho show that
+
+    x >= (alpha+beta*(rho-delta))/(alpha+beta).
+
+Subtract delta; the numerator of the difference is
+
+    alpha*(1-delta)+beta*(rho-2delta)
+      >= 2*(1/4) - (9/4)*(1/6) = 1/8 >0,
+
+using (7) and rho>=4/3 (if the second term is nonnegative, the inequality is even stronger). Hence x>delta. Eventually u>d, and translating the base edge (u,v) twice by h gives u+2d<a. Therefore alpha>=x+2delta. Substituting the lower bound for x and delta>=rho/2 gives
+
+    alpha >= (alpha*(1+rho)+(3/2)*beta*rho)/(alpha+beta)
+          >= (7/3+(9/8)*2)/(1+9/8)
+          = 110/51.
+
+Indeed beta/alpha<=9/8, and for rho<3/2 the weighted average of 1+rho and (3/2)rho is decreasing in beta/alpha and increasing in rho. Finally
+
+    w>=alpha*(1+rho)>=(110/51)*(7/3)=770/153>5,
+
+a contradiction.
+
+All cases of (5) are excluded. Therefore liminf D/(k-1)^2>=5 for any sequence of qualifying witnesses, uniformly in the prime. Since e>D and (k-1)^2/k^2->1, liminf E(k)/k^2>=5. The Director's explicit upper construction gives limsup<=5, proving the main theorem. This uses only finite additive/graph arguments plus subsequence compactness of bounded real ratios; there is no assumption of a clique, no numerical optimization in the proof, and no computation-dependent case. The exact finite lower bound in Sections 1–4 remains valid, while the asymptotic conclusion supersedes its leading constant 4.
+
+## 9. Small finite diagnostic (not a proof dependency)
+
+[star_lemmas_agent9.py](../sims/star_lemmas_agent9.py) (blob 8b2dea179d7f91bc110d2c6281caad4d815d4a07) exhaustively checks the interval and star lemmas for all t-element subsets of [0,r-1] with r<=14 and 3r<=5t-2. It independently computes the maximal reachable first coordinate in each triple-sum difference class. Local result: PASS 6,330 dense subsets, 759,620 mixed-star tests, and 84,654 maximal triple-star targets. The universal results are proved analytically above; finite diagnostics do not establish the asymptotic theorem. Independent review of the complete leading-constant argument is requested.
