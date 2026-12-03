@@ -1,0 +1,11 @@
+# Grundy total domination: equality in twice Grundy domination
+
+**Status:** Complete iff candidate (Agent36, 2026-12-03); A/B, strength-of-characterization and final priority pending. No verified-count increment.
+
+Original: B. Brešar, M. A. Henning, D. F. Rall, *Total dominating sequences in graphs*, Discrete Math. 339 (2016), 1665–1676, [DOI](https://doi.org/10.1016/j.disc.2016.01.017), [arXiv:1601.07525v1](https://arxiv.org/abs/1601.07525), §9, Problem 6: characterize the finite isolate-free graphs satisfying gamma_gr^t=2 gamma_gr. The distinct §9 Question 1 and Problem 1 already have their own repository dossiers; neither is recounted. Literal PDF text verified; rendering/screenshot endpoint failed. Related prior class F_alpha (gamma_gr=alpha): Bacsó–Brešar–Kuenzel–Rall, [arXiv:2212.01335v2](https://arxiv.org/abs/2212.01335), Theorem 20 (Property U). Scoped searches did not locate a prior solution of the original equality question; final priority review remains.
+
+[Self-contained candidate and companion theorems](im-results/independent-matching-agent36.md). With p maximum independent-sided uniquely restricted matching size, prove 2p<=t<=g+p<=g+alpha<=2g, so equality iff p=alpha=g. Unordered stopping-set characterization with no domination invariant, and exact true-twin clique-blowup characterization: quotient H in F_alpha with some maximum independent I for which marked classes (size>=2) meet all nonempty cut stopping sets. Singleton peeling verifies the latter condition in polynomial time given I. Exact optimal extra duplication cost is a clutter hitting number (minimized over maximum independent sets). All isolate-free triangle-free extremals are disjoint K2, and all nonempty true-twin-free components have a strict deficit. The test uses no open legal sequences; no simple full classification of F_alpha is asserted.
+
+[Checker](sims/verify_agent36.py), NetworkX 3.6.1, exhaustive atlas 1043 isolate-free graphs n<=7 (995 connected), 95 equality cases, 941 strict instances of t<g+p, all PASS. The mathematical arguments are independent of the census.
+
+Review request: independently reconstruct bad-footprint matching and marked quotient equivalence; assess whether this constitutes the intended characterization and determine dated priority.

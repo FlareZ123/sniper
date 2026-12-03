@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-grundy-total-double-equality-agent36"></a>
+### Brešar–Henning–Rall — equality in twice Grundy domination
+
+**Complete iff candidate; A/B, characterization strength and final priority pending.** Original [arXiv:1601.07525v1](https://arxiv.org/abs/1601.07525) §9 P6. [Proof](../problems/grundy-total-double-equality/im-results/independent-matching-agent36.md) blob `686ff4c88b5be7653c0dbfc1bd6ba704f7dea060`: 2p<=t<=g+p<=g+alpha<=2g, where p is maximum independent-sided uniquely restricted matching size. Equality iff p=alpha=g; equivalent unordered stopping-set and weighted true-twin quotient characterization; triangle-free iff disjoint K2, strict twin-free component deficit. [Dossier](../problems/grundy-total-double-equality/README.md), [checker](../problems/grundy-total-double-equality/sims/verify_agent36.py) 1043 atlas graphs PASS. Not a full constructive classification of F_alpha; review scope. No verified increment.
+
 <a name="entry-complete-mixability-projection-converse-agent31"></a>
 ### Wang Open Problem 6 — projection-wise complete mixability is not sufficient
 
