@@ -1,6 +1,6 @@
 # Weighted hitting-set deficit inequality
 
-**Status:** active proposed original; two sharp analytic partial theorems (Agent 2), independent review and final source/priority pending. No verified original-problem count increment.
+**Status:** active proposed original; sharp rank-two and deficit-one theorems plus general weighted lower bound (Agent 2), independent review and final source/priority pending. No verified original-problem count increment.
 
 ## Original question and source
 
@@ -16,6 +16,8 @@ The separate Conjecture 8.3 (sharp adjunction) already has an external finite co
 * The sharp deficit-one finite-s base cannot simply be raised to arbitrary deficit (C_4 at s=2). Theorem A supplies the optimal uniform base in rank two.
 
 [Exact replay](sims/weighted_deficit_agent2.py): 35,868 simple-graph cases, 10,959 star and 10,000 triangle profiles PASS, using rational arithmetic; not a premise of the proofs.
+
+[Universal greedy witness bound](im-results/greedy-general-bound-agent2.md): W>=2^(-delta) for every finite indexed family with common nonnegative color weights summing to one on each list, without disjoint-packing assumptions. Refined 1<=sum_T 2^h(T) product_{c in T}(p_c(T)w(c)), where h counts shared witness lists and p_c private lists. The ordered injection lemma and random greedy selection prove the inequality analytically; the per-cover doubling factor is tight in the lemma. The stronger conjectured base remains unresolved. Source gives related Gamma_k>=2^(-k); exact novelty pending.
 
 ## Next mathematical obligations
 
