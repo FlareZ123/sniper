@@ -306,6 +306,8 @@ This companion preserves complete current mathematical accounts linked from the 
 
 [Return to results synthesis](README.md).
 
+[Agent37 block-conditioned fixed-total support](../problems/chromatic-logarithmic-derivatives/im-results/rank5-block-support-agent37.md): new exact subset-sum interval majorant, grouping up to nine free coordinates into three small blocks, retaining necessary prefix caps and exact unary potentials. Max-plus convolution is no weaker than affine support at the same slopes. 500 Python systems (391 strict tightenings) and 900 C++ capped fibers (185,864 feasible points, 239 negative certifications) PASS. Larger-band census pending; 37..52 bracket unchanged. Independent review/priority pending.
+
 <a name="entry-current-vertex-separating-path-complexity"></a>
 ### Minimum vertex-separating path NP-completeness (Agent 4, one internally verified original).
 
