@@ -1,0 +1,69 @@
+# All 2-connected line-graph bases with matroidal PSD closure
+**Agent 10, 2026-12-03.** Author-level theorem and exact diagnostic; independent review and external priority pending. Companion to issue #1689, not a new numbered original solution. This extends [the complete multipartite classification](psd-line-multipartite-agent10.md) to all 2-connected bases.
+
+## Main theorem
+For a finite simple 2-connected graph H, the PSD forcing closure on L(H) is matroidal if and only if H is:
+- a cycle C_m, m>=3;
+- a complete graph K_m, 3<=m<=6;
+- the diamond K_4-e;
+- K_{2,3}, or K_{2,3} with one edge added within its part of size three;
+- K_{2,2,1};
+- K_{3,3} or the triangular prism.
+
+In each case the dual PSD matroid is the rank-(m-2) truncation of the graphic matroid of H. Thus for 2-connected noncycle bases all positive cases have at most six vertices; there is no nonuniform positive line-graph family of arbitrarily large 2-connected base order.
+
+## 1. General 2-connected truncation characterization
+Use the leaf-saturation lemma and dual cyclic-set criterion proved in [the preceding paper](psd-line-multipartite-agent10.md): a connected edge set C is a PSD fort of L(H) iff every leaf of C has all its H-neighbors in its vertex support. Graphic cycles and spanning trees are forts; every spanning tree of a connected induced subgraph spans its induced edge set in any possible dual PSD matroid N.
+
+We prove that in 2-connected H, N exists iff **every connected proper-support fort is bridgeless**. First, for any specified vertex t and neighbor s, there is an ordering starting at s and ending at t with each intermediate vertex having earlier and later neighbors. To see this directly, start with a cycle containing st, ordered along its other s-t path. If some vertices remain, a component outside the ordered set has two distinct attachments to it by 2-connectivity. Find a path through that component between two attachments, and insert its internal vertices in path order between the earlier and later attachment. Iteration gives the desired order. Choose one earlier-neighbor edge for each vertex other than s,t; these form a spanning tree T of H-t, with m-2 edges. In any nonempty subtree of T the maximum ordered vertex is a leaf, with a later H-neighbor outside that subtree. So no subtree is a fort, and T is fort-free.
+
+If N exists, the tree T is independent in N and spans E(H-t), hence that induced edge set has rank m-2. Every other spanning tree of H-t spans the same set and has m-2 edges, hence is independent. A proper-support tree fort would omit some t and extend to a spanning tree of H-t, contradiction. Now the general truncation criterion of the preceding paper applies: in the absence of proper-support tree forts, the fort-free sets are precisely forests with at most m-2 edges, and their matroid has cyclic sets exactly the PSD forts iff every proper-support connected fort has no bridge. Since a tree has bridges, the single stated bridge criterion is both necessary and sufficient. This argument also gives a polynomial-time constructive fort-free (m-2)-edge forest.
+
+We now classify the bases with no proper-support connected fort containing a bridge. Call these bases admissible. Every obstruction constructed below is a connected edge set on a strict subset of the base vertices, with a bridge and all leaves saturated.
+
+## 2. Two elementary obstructions
+**Adjacent degree-two vertices.** If H is not a cycle but has adjacent degree-two vertices x,y, take a shortest cycle containing xy. It is not spanning: otherwise the path from x to y in H-xy visits all vertices, and any extra edge would shorten it. Deleting xy from this proper cycle gives a path whose only leaves x,y are saturated. Thus admissible noncycles have independent degree-two vertices.
+
+**Nonadjacent pair in minimum degree at least three.** Suppose delta(H)>=3, x and v are nonadjacent, H-{x,v} is connected, and at most one common neighbor of x,v has degree three. Start with all edges of H-{x,v}; add x as a leaf adjacent to the unique common degree-three neighbor if there is one, otherwise to any neighbor. The support is all of H except v. All neighbors of v have white degree at least two: losing only v leaves degree at least two, losing both x,v leaves degree at least two unless degree three, and the sole possible exception receives the new edge. Every leaf therefore avoids N(v), and is saturated. The new edge is a bridge. Consequently admissibility implies that for every nonadjacent pair whose deletion leaves a connected graph, there are at least two common degree-three neighbors.
+
+## 3. Two-vertex cut obstructions
+Let {u,v} be a two-cut and A a component of H-{u,v}. Every component has both attachments u,v by 2-connectivity. For support consisting of u,v and one or more complete components of H-{u,v}, all vertices of those components have all H-neighbors in the support. Thus a connected spanning subgraph on that support with u,v nonleaves is automatically a fort.
+
+(a) If uv is an edge and |A|>=2, take a u-v path through A and close it with uv. If this cycle misses vertices of A, extend by tree edges to cover A, creating a bridge. Otherwise delete an edge between internal path vertices, giving a tree with u,v nonleaves. Either is a proper bridge fort, since another component is omitted. Therefore an admissible cut with adjacent endpoints has only singleton components. Such H is K_{2,t}+uv. For t>=3 choose the path x-u-v-y through two singleton vertices, omitting another. The only possible case is t=2 (diamond).
+
+(b) If uv is not an edge and there are at least three components, with some nonsingleton A, include A and a second component B. A u-v path through each forms a cycle. Extend by tree edges to cover A,B if necessary; otherwise delete an edge internal to the longer path. As in (a), this gives a proper bridge fort. So admissible H in this case is K_{2,t}, t>=3. For t>=4 the path x-u-z-v-y using three singleton vertices is a proper saturated tree; only t=3 survives.
+
+(c) Suppose uv is not an edge, and u,v each have at least two neighbors in a component A. Choose two edges from each endpoint into A. Unless both chosen neighbor pairs are identical, the four edges form a forest, and extending that forest to a spanning tree of H[A union {u,v}] preserves u,v nonleaf. Thus admissibility requires the two neighbor sets to be the same pair {a,b} (if either larger, choose unequal pairs). The four edges form a K_{2,2}. If |A|>=3, attach the remaining vertices by tree edges to obtain a bridge fort. Hence A consists of a,b with ab an edge (connectedness). This is a diamond side: a,b adjacent, both adjacent to u,v, and neither has other neighbors in H.
+
+## 4. Noncycles with degree two
+Let x have degree two, neighbors u,v. For a noncycle admissible H, both u,v have degree at least three by the adjacent-degree-two obstruction. Except for order three (a cycle), {u,v} is a two-cut with singleton side {x}. If uv is an edge, (a) forces the diamond. If uv is not an edge and there are at least three components, (b) forces K_{2,3}. Otherwise there is exactly one other component A; since u,v have degree at least three, each has at least two neighbors in A. By (c), A is a diamond side of two adjacent vertices. The resulting graph is exactly K_{2,3} plus one edge within the size-three part. This proves necessity in all degree-two noncycles.
+
+## 5. Minimum degree at least three: no two-cut
+Suppose H is admissible, delta>=3 and has a two-cut. No component is a singleton, since that vertex would have degree two. By (a),(b), each two-cut has nonadjacent endpoints and exactly two components. Choose a cut {u,v} and side A with minimum size among all sides of all two-cuts. If u had a unique neighbor a in A, then removing {a,v} separates the nonempty set A-{a} from u and the other original side. A component of this deletion has size less than |A|, contradiction. Similarly v has at least two neighbors in A. By (c), A is a diamond side {a,b}. The adjacent vertices a,b are true twins in H, each of degree three. For every z in the other side B, the nonadjacent pair a,z has connected deletion: H-z is connected, and deleting a preserves connectedness because b can replace a in any path. Their common neighbors are among u,v. The pair obstruction of Section 2 requires both u and v to have degree three and be adjacent to every z in B. But both already see a,b, so |B|<=1, impossible. Thus admissible H of minimum degree at least three is 3-connected.
+
+## 6. The 3-connected case
+All nonadjacent pairs now have connected deletion, so the common-degree-three-neighbor condition holds globally. If delta>=4, H must be complete, since no degree-three common neighbor exists. Complete graphs are admissible exactly for m<=6 (two disjoint triangles joined by an edge give a proper bridge fort for m>=7).
+
+Otherwise choose a degree-three vertex u. Its m-4 nonneighbors must each have at least two neighbors among the degree-three neighbors of u. Each of the latter has at most two available edges besides its edge to u. Hence 2(m-4)<=6, so m<=7. If m=7 equality forces all three neighbors of u to have degree three. The same argument applies to every degree-three vertex, propagating by connectedness to make H cubic on seven vertices, contradicting parity. Hence m<=6.
+
+For m=4 only K4 is possible. For m=5 the complement has maximum degree one. The complete graph and complement of two independent edges (K_{2,2,1}) satisfy the condition; the complement of exactly one edge fails it (the nonadjacent pair has no degree-three common neighbor).
+
+For m=6, the complement J has maximum degree two, hence its nontrivial components are paths and cycles. Each edge xy of J must have two vertices of degree two in J outside {x,y}, adjacent in J to neither x nor y. The following exhausts the possibilities:
+- A P2 component requires at least two degree-two vertices in the other four vertices, which must be P4, C4, or C3 plus isolate. An internal edge of P4 or any edge of C4/C3 then fails the condition (there are not two qualifying outside degree-two vertices).
+- A P3 component requires at least two degree-two vertices outside it, hence C3 on the other three; an edge of that C3 fails since P3 has only one degree-two vertex.
+- A path P_l, 4<=l<=6, has an edge between internal vertices whose endpoints and their outside path neighbors exclude four consecutive vertices, leaving at most two candidates, not both degree two (for l=4 the outside set has size two; for l=5,6 one candidate is an endpoint).
+- A C3 component requires another C3 on the other three vertices. A C4 edge excludes the whole C4, leaving at most two vertices of degree at most one. A C5 edge leaves at most one degree-two candidate. C6 satisfies the condition.
+Thus the only admissible possibilities are J empty, 2C3 or C6, giving K6, K_{3,3} and the triangular prism. This proves necessity.
+
+## 7. Sufficiency
+Cycles are admissible: any connected proper-support edge set is a path with an unsaturated endpoint. The complete graphs, diamond K_{2,1,1}, K_{2,3}, K_{2,2,1} and K_{3,3} are covered by the preceding multipartite theorem. It remains to check the two extra nonmultipartite bases.
+
+In K_{2,3} plus one edge, let the size-two part be {u,v}, the size-three part {x,a,b}, with added edge ab. Consider an omitted vertex t. If t=x, the only possible leaves are a,b. Saturation of either requires u,v in the support; they both have white degree at least two because adjacent to t, forcing all four edges between {u,v} and {a,b}, a contradiction to a leaf. If t=u or v, the only possible leaf is the other size-two-part vertex. Its saturation requires x in the support, but x would have at most one available edge and an omitted neighbor t, impossible. If t=a or b, the only possible leaf is x; saturation requires u,v included, and both must have their two available edges to x and the other added-edge endpoint, again impossible. Thus any proper fort has no leaf. A connected min-degree-two graph with a bridge needs at least six vertices (each side contains a cycle), more than the four available here.
+
+For the triangular prism H=complement(C6), fix an omitted t. The two nonneighbors of t are the only possible leaves. Each has two neighbors in N_H(t), whose degrees in H-t are exactly two. Saturation of a leaf would require both such neighbors included, and their degree constraints force both incident edges to the supposed leaf, contradiction. Thus every proper fort has minimum degree two and has at most five vertices, so cannot have a bridge. All cases are admissible. The truncation characterization proves the theorem.
+
+## 8. Reproducible evidence
+Run `python sims/psd_line_biconnected_agent10.py` from the problem directory with NetworkX installed. The script constructs the specific bridge fort for each negative base, independently checks it using the literal PSD rule, and constructs and checks the fort-free st-order forest for each base. It covers every 2-connected graph-atlas base (orders through seven) plus 990 fixed-seed random Hamiltonian bases of orders 8 through 40. 1,528 st-order forests, 1,514 negative proper bridge forts, 14 positive atlas cases; exhaustive direct closure exchange on all 70 2-connected atlas bases through order six. All agree. These are diagnostics, not the proof.
+
+## Status
+Author-level complete analytic classification; independent review and external priority pending. The 2-connected result subsumes the nonstar multipartite classification and adds two nonmultipartite positive cases (prism and the augmented K_{2,3}), with a general structural necessity absent from the earlier argument. The remaining connected-base question is whether any graph with both a cycle and a cut vertex can be positive. Trees give block-graph line graphs and are positive. No original Q3.22 count increment.
