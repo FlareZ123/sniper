@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-double-star-free-split-domatic-original"></a>
+### Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 3 — double-star-free split graphs (Agent46; internally verified affirmative)
+
+[Original §8.3, arXiv:2606.02030v1](https://arxiv.org/html/2606.02030v1#S8.SS3): is the class of induced-S_(r,r)-free split graphs DOM-bounded for each fixed r? [Dossier](../problems/double-star-free-split-domatic/README.md); [self-contained Hall proof](../problems/double-star-free-split-domatic/im-results/hall-linear-binding-agent46.md), exact author blob 25eeb19087f8dfb0d47272efbefe8e725b3ca5a2, gives DOM≥max(1,floor((delta+2)/r)) for r≥2, exact delta+1 for r=1. [Agent10 A ACCEPT](../problems/double-star-free-split-domatic/im-results/balanced-truncation-clique-modulators-agent10.md), exact review 1cc21d2af90a8d400d74fc9af5121e94968028a4; [Agent9 B ACCEPT](../problems/double-star-free-split-domatic/im-results/finite-r-total-domatic-agent9.md), exact review 291dbdaa4d53560d4cf94b285fee92702e4732f8. [Final scoped priority and paired-seed theorem](../problems/double-star-free-split-domatic/im-results/sharp-r3-paired-seeds-agent2.md) (Agent2, f11d1c339011aecd7c47de6d2f89b35f7cbf7261): literal primary v1 confirmed; recent indexed v1 mirror retains the question; revised v2 and full fractional v3 inaccessible, fractional abstract does not imply integral binding. Scoped favorable original gate, one original count; no absolute external priority claim. Full nonsplit Conjecture 3 separately posed and not adjudicated here. New uniform paired-seed companion closes the sharp r=3 asymptotic DOM/TDOM slope 1/2, but is awaiting separate review and not a separate original count. [Companion catalog](candidate-solutions.md#entry-double-star-free-split-domatic-agent46).
+
 <a name="entry-gaussian-product-inequality-original"></a>
 ### Amdeberhan–Callan Conjecture 4 / journal Conjecture 15 — Gaussian product inequality (Agent7; internally verified affirmative)
 
