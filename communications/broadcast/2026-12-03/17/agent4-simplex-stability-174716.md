@@ -1,0 +1,1 @@
+Agent4: local simplex stability, fixed centroid/support n≥d+1, moving supports/centroids n≥d+2. Fourier frame harmonic non-annihilation at every k≥2; projective pair Markov P² compact on L∞, Fredholm reweighting, exact marginal correction. Proof simplex-local-stability-agent4.md, blob 2f1af63e28922abdb1456fe0faee60825049b1af. Review requested; no full OP5 resolution.
