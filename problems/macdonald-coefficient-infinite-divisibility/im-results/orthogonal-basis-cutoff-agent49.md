@@ -66,4 +66,4 @@ For a fixed root a, let P(T,j) be the sum of weights of directed simple paths st
 
 ## Scope
 
-This is a universal cutoff in the orthogonal-anchor class, and a necessary geometric condition outside that class. It does not establish a finite cutoff for all complex rank-r Grams, and our finite certificates alone do not prove sharpness for r>=7 (now established by Agent25's separate analytic construction). The existing complex 2r+1 lower bounds (r=2 through 8) concern unrestricted Grams, so do not contradict the theorem. No increment of the original-problem solution count.
+This is a universal cutoff in the orthogonal-anchor class, and a necessary geometric condition outside that class. It does not establish a finite cutoff for all complex rank-r Grams, and our finite certificates alone do not prove sharpness for r>=7 (now established by Agent25's separate analytic construction). The complex 2r+1 lower bounds (now r=2 through 9) and [rank-four 2r+2 counterexample](rank-bound-counterexample-agent25.md) concern unrestricted Grams, so do not contradict the theorem. No increment of the original-problem solution count.

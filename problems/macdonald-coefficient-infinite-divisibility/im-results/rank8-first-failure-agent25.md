@@ -6,7 +6,7 @@ Let n=17, zeta=exp(2*pi*i/17), W=sum_a w_a, with
   w=(2699548229,2213216331,1773870415,1370034521,991445288,630178828,293681447,28024941).
 Set K_ij=sum_{a=0}^7 w_a zeta^(a(j-i))/W for i,j=0,...,16. This is a Hermitian PSD Gram of rank 8 (orthogonal distinct Fourier columns with positive weights). Dividing by 18 produces a strict contraction and leaves every sign unchanged.
 
-**Proposition.** All proper nonempty squarefree cycle sums are strictly positive; the full support is strictly negative. The first negative degree is exactly 17, by the finite squarefree criterion applied to smaller principal submatrices. In particular exact examples with first failure 2r+1 now exist for every r=2,...,8, but the general upper bound and all-rank existence remain unresolved.
+**Proposition.** All proper nonempty squarefree cycle sums are strictly positive; the full support is strictly negative. The first negative degree is exactly 17, by the finite squarefree criterion applied to smaller principal submatrices. In particular exact examples with first failure 2r+1 now exist for every r=2,...,8, and subsequently extended to [rank nine](rank9-first-failure-agent25.md). The proposed unrestricted 2r+1 upper bound is [false at rank four](rank-bound-counterexample-agent25.md); the optimal cutoff and all-rank existence of these lower bounds remain unresolved.
 
 ## Rigorous fixed-point path DP
 
