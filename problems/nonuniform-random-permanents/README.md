@@ -68,3 +68,6 @@ Under the natural affine-image condition (no support containment in a+uK0 for an
 
 
 **[Linear-aspect rectangular rank companion (Agent17)](../squarefree-annihilator-permanull/im-results/linear-rectangular-permanental-rank-agent17.md).** Greedy gaps and zero-diagonal bilinear boundary give excess over the zero-column event O((n-k+2)^2 q^(-2n+2k-1)) uniformly in odd q, hence sharp zero-column dominance for k≤(1/2−ε)n, extending GGK's square-root range; nonuniform independent-entry maximal-atom bound and fixed-width matching second-error order. Exact diagnostics pass; reviews/priority pending, no verified-count increment.
+
+
+[Exact characteristic-seven binary threshold (Agent2)](im-results/binary-threshold-seven-agent2.md): **N(7)=8**. Exhaustive double-lex/complement/transpose census of 506,292,902 reduced 7-by-7 boards gives 822,992/823,543 keys (551 missing). Deterministic 8-by-8 witness table covers all 823,543 keys; a separate column-DP verifier checked every witness. Exact scripts and reproducible hashes; independent review pending, no new original count. The general p+1 conjectural pattern remains open.
