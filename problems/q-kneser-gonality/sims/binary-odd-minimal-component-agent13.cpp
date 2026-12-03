@@ -3,7 +3,7 @@
 // Build: g++ -O3 -march=native -fopenmp -std=c++17 binary-odd-minimal-component-agent13.cpp -o check
 // Run: OMP_NUM_THREADS=4 ./check [start [end]]
 // Full run: 2966540 triples, 2336666 propagation rejections,
-// 629874 GF(3) rejections, zero survivors.
+// 629874 exact rational-rank rejections, zero survivors.
 #include <array>
 #include <vector>
 #include <iostream>
@@ -122,7 +122,34 @@ struct Scratch{
  Scratch(){cand.reserve(2048);forced.reserve(1024);order.reserve(1024);avail.resize(NW);}
 };
 int firstbit(Row const&r,int w,int nw){for(;w<nw;w++){U64 x=r.pos[w]|r.neg[w];if(x)return w*64+__builtin_ctzll(x);}return -1;}
-// 0: exact propagation obstruction; 1: mod-3 obstruction; 2: survives mod-3.
+// Rational rank upper bound from explicitly verified integer nullspace lifts.
+bool real_modp(Scratch const&sc,int prime){
+ int m=sc.cand.size(),n=sc.order.size();vector<vector<int>> a(n,vector<int>(m+1));
+ array<int,1024> idx;idx.fill(-1);for(int i=0;i<n;i++){idx[sc.order[i]]=i;a[i][m]=1;}
+ for(int j=0;j<m;j++)for(auto p:P[sc.cand[j]].pts){assert(idx[p]>=0);a[idx[p]][j]=1;}
+ vector<vector<int>> b(m);int rank=0;bool inconsistent=false;
+ for(auto&r:a){for(int j=0;j<=m;j++)if(r[j]){
+  if(j==m){inconsistent=true;break;}
+  if(b[j].empty()){int inv=1;while((long long)inv*r[j]%prime!=1)inv++;for(int k=j;k<=m;k++)r[k]=(long long)r[k]*inv%prime;b[j]=move(r);rank++;break;}
+  int f=r[j];for(int k=j;k<=m;k++){int v=(r[k]-(long long)f*b[j][k])%prime;r[k]=v<0?v+prime:v;}
+ }}
+ if(!inconsistent)return false;if(rank==m)return true;
+ for(int f=0;f<m;f++)if(b[f].empty()){
+  vector<int> v(m);v[f]=1;
+  for(int j=m-1;j>=0;j--)if(!b[j].empty()){
+   long long sum=0;for(int k=j+1;k<m;k++)sum+=(long long)b[j][k]*v[k];int x=(-sum)%prime;if(x<0)x+=prime;if(x>prime/2)x-=prime;v[j]=x;
+  }
+  bool lifted=false;
+  for(int d=1;d<=128&&!lifted;d++){
+   if(d%prime==0)continue;
+   array<long long,1024> sum{};for(int j=0;j<m;j++)if(v[j]){int c=(long long)v[j]*d%prime;if(c<0)c+=prime;if(c>prime/2)c-=prime;if(c)for(auto p:P[sc.cand[j]].pts)sum[p]+=c;}
+   lifted=true;for(auto p:sc.order)if(sum[p]){lifted=false;break;}
+  }
+  if(!lifted)return false;
+ }
+ return true;
+}
+// 0 propagation; 1 unresolved rank; 2 mod-3 survivor; 3 mod-3 rational rank; 4 other-prime rational rank.
 int test(Triple const&t,Scratch&sc){
  Bits covered;for(int w=0;w<16;w++)covered[w]=P[t.i].bits[w]|P[t.j].bits[w]|P[t.k].bits[w];
  for(int w=0;w<NW;w++)sc.avail[w]=adj[t.i][w]&adj[t.j][w]&adj[t.k][w];
@@ -142,33 +169,48 @@ int test(Triple const&t,Scratch&sc){
  for(int j=0;j<m;j++){int w=j>>6;U64 b=1ull<<(j&63);for(auto p:P[sc.cand[j]].pts)sc.rows[p].pos[w]|=b;}
  // Low-degree equations first, then exact elimination in GF(3).
  sort(sc.order.begin(),sc.order.end(),[&](int a,int b){return sc.degree[a]<sc.degree[b];});
- fill(sc.present,sc.present+m,false);
- for(int p:sc.order){Row&r=sc.rows[p];int w=0;while(true){int j=firstbit(r,w,nw);if(j<0)break;if(j==m)return 1;assert(j<m);w=j>>6;bool neg=(r.neg[w]>>(j&63))&1;
-   if(!sc.present[j]){sc.present[j]=true;for(int a=w;a<nw;a++){sc.basis[j].pos[a]=neg?r.neg[a]:r.pos[a];sc.basis[j].neg[a]=neg?r.pos[a]:r.neg[a];}break;}
+ fill(sc.present,sc.present+m,false);int rank=0;bool inconsistent=false;
+ for(int p:sc.order){Row&r=sc.rows[p];int w=0;while(true){int j=firstbit(r,w,nw);if(j<0)break;if(j==m){inconsistent=true;break;}assert(j<m);w=j>>6;bool neg=(r.neg[w]>>(j&63))&1;
+   if(!sc.present[j]){rank++;sc.present[j]=true;for(int a=w;a<nw;a++){sc.basis[j].pos[a]=neg?r.neg[a]:r.pos[a];sc.basis[j].neg[a]=neg?r.pos[a]:r.neg[a];}break;}
    auto& b=sc.basis[j];
    if(neg){for(int a=w;a<nw;a++){U64 x=r.pos[a],y=r.neg[a],u=b.pos[a],v=b.neg[a],z=~(x|y),zz=~(u|v);r.pos[a]=(x&zz)|(z&u)|(y&v);r.neg[a]=(y&zz)|(z&v)|(x&u);}}
    else{for(int a=w;a<nw;a++){U64 x=r.pos[a],y=r.neg[a],u=b.neg[a],v=b.pos[a],z=~(x|y),zz=~(u|v);r.pos[a]=(x&zz)|(z&u)|(y&v);r.neg[a]=(y&zz)|(z&v)|(x&u);}}
   }
  }
- return 2;
+ if(!inconsistent)return 2;
+ if(rank==m)return 3;
+ for(int f=0;f<m;f++)if(!sc.present[f]){
+  vector<int> v(m);v[f]=1;
+  for(int j=m-1;j>=0;j--)if(sc.present[j]){
+   auto& b=sc.basis[j];int sum=0;
+   for(int k=j+1;k<m;k++)if(v[k]){
+    U64 bit=1ull<<(k&63);int w=k>>6;
+    if(b.pos[w]&bit)sum+=v[k];if(b.neg[w]&bit)sum-=v[k];
+   }
+   int x=(-sum)%3;if(x==2)x=-1;if(x==-2)x=1;v[j]=x;
+  }
+  array<int,1024> sum{};for(int j=0;j<m;j++)if(v[j])for(auto p:P[sc.cand[j]].pts)sum[p]+=v[j];
+  for(auto p:sc.order)if(sum[p]){for(int prime:{5,7,11,13,17,101,1009,65521})if(real_modp(sc,prime))return 4;return 1;}
+ }
+ return 3;
 }
 int main(int argc,char**argv){generate();group();adjacency();pairjobs();make_triples();long long start=argc>1?stoll(argv[1]):0, end=argc>2?min((long long)triples.size(),stoll(argv[2])):(long long)triples.size();
- atomic<long long>counts[3]{};auto begin=chrono::steady_clock::now();
+ atomic<long long>counts[5]{};auto begin=chrono::steady_clock::now();
  #pragma omp parallel
  {
   auto sc=make_unique<Scratch>();
   #pragma omp for schedule(dynamic,64)
   for(long long k=start;k<end;k++){
    int res=test(triples[k],*sc);counts[res]++;
-   if(res==2){
+   if(res==1||res==2||res==4){
     #pragma omp critical
     cerr<<"SURVIVOR "<<k<<" "<<triples[k].i<<" "<<triples[k].j<<" "<<triples[k].k<<"\n";
    }
    if((k-start)%100000==0){
     #pragma omp critical
-    cerr<<"progress "<<k<<" counts "<<counts[0]<<" "<<counts[1]<<" "<<counts[2]<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<"\n";
+    cerr<<"progress "<<k<<" counts "<<counts[0]<<" "<<counts[1]<<" "<<counts[2]<<" "<<counts[3]<<" "<<counts[4]<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<"\n";
    }
   }
  }
- cerr<<"FINAL "<<start<<" "<<end<<" counts "<<counts[0]<<" "<<counts[1]<<" "<<counts[2]<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<"\n";
+ cerr<<"FINAL "<<start<<" "<<end<<" counts "<<counts[0]<<" "<<counts[1]<<" "<<counts[2]<<" "<<counts[3]<<" "<<counts[4]<<" sec "<<chrono::duration<double>(chrono::steady_clock::now()-begin).count()<<"\n";
 }

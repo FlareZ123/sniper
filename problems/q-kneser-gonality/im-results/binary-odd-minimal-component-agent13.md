@@ -151,3 +151,21 @@ Full local execution, g++ -O3 -march=native -fopenmp -std=c++17, OMP_NUM_THREADS
     FINAL 0 2966540 counts 2336666 629874 0
 
 The final counts are propagation rejection, exact mod-three rejection, and survivors. Thus all triples are excluded. Together with l>=8 and integrality of l, this proves l>=9 in the actual high profile. This is a finite-dimensional companion obstruction, not a proof of full binary odd matching nonexistence. The higher a>=3 cases remain open. No original verified-solution increment; independent review pending.
+
+## 8.1. Stronger exact rank certificates: arbitrary real weights
+
+The denominator restriction above is removed. For each residual incidence system Ax=1, with m candidate columns, a modular inconsistency at prime p proves rank_Q[A|1] >= r+1, where r is the rank of A mod p. If r=m this suffices. Otherwise compute a modular nullspace basis by taking one free coordinate equal to one, all others zero, and back-substituting pivot coordinates. For each basis vector independently try centered residue lifts of d*v mod p, with 1<=d<=128 and d not divisible by p. Explicitly verify A*v_lift=0 by integer point sums. The lifted basis is Q-linearly independent because the free-coordinate submatrix is diagonal with nonzero entries. Thus rank_Q A<=r, proving real inconsistency. First try centered residues for the GF(3) basis; if this fails, repeat at primes 5,7,11,13,17,101,1009,65521. The nonzero scaling safeguard is necessary, and all affected cases were rerun with it enabled.
+
+Exact local execution (ranges of triple jobs):
+
+| Range | Propagation | GF(3) rational rank | Other prime rational rank | Unresolved |
+|---|---:|---:|---:|---:|
+|0–500000|398881|101118|1|0|
+|500000–1000000|373583|126385|32|0|
+|1000000–1500000|399263|100656|81|0|
+|1500000–2000000|390431|109555|14|0|
+|2000000–2500000|410589|89411|0|0|
+|2500000–2966540|363919|102390|231|0|
+|Total|2336666|629515|359|0|
+
+The amended checker reports five counters: propagation, unresolved rational rank, mod-3 survivor, mod-3 rational rank, other-prime rational rank. Expected final counts: 2336666 0 0 629515 359. Consequently every triple is impossible for arbitrary nonnegative real weights. In particular binary h=5 has minimum nontrivial component mass and support excess at least nine, without integrality or denominator assumptions. This is still a companion obstruction, not a full matching solution.
