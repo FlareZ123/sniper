@@ -101,3 +101,77 @@ If first operator coercive mixture is coercive immediately; if second coercive, 
 ## Scope
 
 New deductions are the second Hamburger phase, linear support correction and mixture rigidity, not independent proofs of canonical-kernel framework. This does not prove a signed derivative of the actual z-path, full connectedness, or universal physical K inequality. Next target is exact positive-mixture interpolation or signed derivative identity linking rigidity to the actual z-path. No original verified-problem count change.
+
+## Stronger classification: analytic-multiplier rigidity
+
+The two scalar tests (2) can be strengthened to an essentially complete classification. **Theorem 4.** In Theorem 3, noncoercivity is possible only in either of these cases:
+
+* a=1, rho_1=rho_2 and z_1=z_2 (K may differ);
+* a=p^2, rho_1=rho_2=-z_1, 0<z_1<1, and z_2=q z_1.
+
+This is a necessary classification. The second case is the exact horizontal shift identity L_(n+1)(rho,q z_1)=L_n(rho,z_1) for n>=1. We do not assert that a singular pair actually occurs there. In particular at fixed nonnegative rho, or at unequal rho of either sign, all nonidentical parameter points strictly separate for every 0<a<=1. Even at fixed negative rho, the only possible exceptional mixed-parameter dilation is this one explicitly specified pair.
+
+### Common-kernel coefficient lemma
+
+Every nonzero kernel function f at shift tau is a polynomial times its canonical F at S. Indeed divide successively by any extra zero or any redundant copy of a support zero; each division puts the function in F_(tau+2), preserving vanishing on the support of the even-shift measure, whose zero atom if any disappears after the first division. Eventual coercivity bounds the number of such divisions. Genus-zero Hadamard factorization then yields the polynomial factor. If this polynomial has degree d, its leading monomial dominates all other monomials in the coefficient asymptotic, each lower degree costing at least p^(4i). Formula (4), with its index shifted by d, thus gives the normalized coefficients at tau in the form
+
+    u_i=c t0^i [1+p^(2i)(A i^2+B i+C0)+O(p^(17i/8))],
+    t0=-p^h, h=2r-2tau-1-4d,
+    A=-z p^(tau+(h+1)/2) D^2/C^2.
+
+Here c!=0; h is an odd positive integer, because h<=0 would contradict square summability. Constants B,C0 are real. In particular A=-z p^tau Phi(p t0)/Phi_1(p^2 t0). This also holds if the kernel must vanish at zero (then its polynomial factor contains x).
+
+**Multiplier lemma.** Let A_n=L_n/ lambda be the normalized q-SGS moment factors for z>0. Suppose a nonzero u as above is annihilated both by the bounded normalized Hankel at tau and by a second matrix whose entries in all sufficiently large rows are
+
+    p^((i-j)^2) A_(tau+i+j) R(p^(tau+i+j)),
+
+where R(t) is real analytic near t=0, R(0)=1. Then R=1 identically near zero. No positivity assumption on the second matrix is needed in this lemma.
+
+To prove this, if R is nonconstant let e>=1 be its first nonzero Taylor index, R(t)=1+c_e t^e+c_(e+1)t^(e+1)+O(t^(e+2)), c_e!=0. The sequence difference at n is
+
+    A_n(R(p^n)-1)=c_e p^(en)
+      +p^((e+1)n)[c_(e+1)+c_e(zn+d0)]
+      +O((n+1)^2 p^((e+2)n)),
+
+with d0=-z(1+H). In the difference of the two kernel equations set j=i+l and extend each leading Gaussian sum bilaterally. The missing l<-i terms are super-Gaussian. If e odd, the leading term is
+
+    c c_e p^(e tau) (t0 p^(2e))^i Phi(p^e t0),
+
+nonzero because p^e t0 is a negative even power of p, not a theta zero. All other terms are smaller by an exponential times a polynomial. Contradiction.
+
+If e even, the displayed leading term vanishes. At the next exponential order (t0 p^(2e+2))^i, the contribution from c_e times the kernel's p^(2j) correction has its quadratic coefficient killed by Phi(p^(e+2)t0)=0, leaving the coefficient 2A Phi_1(p^(e+2)t0) of i. The contribution from c_e z n has coefficient 2z p^tau Phi(p^(e+1)t0). Thus the total coefficient of i, after removing c c_e p^(e tau), is
+
+    2z p^tau Phi_1(p^(e+2)t0)
+      [Phi(p^(e+1)t0)/Phi_1(p^(e+2)t0)
+        -Phi(p t0)/Phi_1(p^2 t0)].
+
+The ratios are respectively p^((h+e+1)/2) D^2/C^2 and p^((h+1)/2) D^2/C^2, distinct for e>0. All the indicated theta derivatives are nonzero. The remaining contributions at this exponential order are constant in i; all remainders are smaller by an exponential times a polynomial, by the bilateral Gaussian bound and the O(p^(17j/8)) kernel error. More explicitly the remainder from this kernel error has rate p^((h+2e+17/8)i) and the higher moment remainder rate at most O((i+1)^2 p^((h+2e+4)i)). Contradiction. This proves the lemma.
+
+### Align the two moment sequences
+
+If a common kernel exists in Theorem 3, its support inclusion proved above gives a=q^(4j+2r_1-2r_2), so a=p^(2k) for some integer k>=0. Equation (2) then yields z_2=q^k z_1. Let f correspond to the common vector u at shift tau. The function g(x)=f(a x) belongs to F_(tau+k), since w_(tau+k,i) a^i/w_(tau,i) is a constant independent of i. It vanishes on the support of the second representing measure. It is consequently killed by B_(tau+k)^(2), even if k is odd and that measure has negative atoms: its shifted signed form is bounded, and the absolute-measure form differs by finitely many continuous point-evaluation squares (there are only finitely many negative atoms). Thus polynomial approximants converge in that absolute-measure norm to g, whose value is zero on its support. The normalized vector at shift tau+k for g is a scalar times u, proving the claimed second kernel equation.
+
+Set z=z_1 and t=p^n. The two aligned normalized sequences have ratio
+
+    R(t)=(L_(n+k)(rho_2,q^k z)/lambda_2)/(L_n(rho_1,z)/lambda_1)
+        =(1+z t)^k (lambda_1/lambda_2)
+          * (-rho_2 p/(1+z t);p)_infinity / (-rho_1 p/(1+z t);p)_infinity
+          * (-rho_1 t/(1+z t);p)_infinity / (-rho_2 p^k t/(1+z t);p)_infinity.
+
+The finite-product cancellation follows directly by factoring 1+z p^n from all n-1 factors, then extending the remaining product to infinity. The same cancellation works at n+k using q^k z p^(n+k)=z p^n. The ratio is analytic near t=0 and R(0)=1 since lambda_i>0. The multiplier lemma gives R=1 identically there.
+
+### Classify the exact ratio identity
+
+If k=0, (2) and strict monotonicity of H at fixed z give rho_1=rho_2. Suppose k>=1. Substitute w=t/(1+z t) into R=1, clear denominators and use analytic continuation of the resulting entire products in w:
+
+    (-rho_2 p(1-z w);p)_infinity (-rho_1 w;p)_infinity
+       =(lambda_2/lambda_1)(1-z w)^k
+         (-rho_1 p(1-z w);p)_infinity (-rho_2 p^k w;p)_infinity.    (5)
+
+All products converge normally on compact subsets because p<1; no pole cancellation is assumed in (5).
+
+At w=1/z, the first product on each side equals 1. Thus the left's second product must vanish, giving rho_1=-z p^(-j0) for some integer j0>=0. It has a simple zero there, whereas the right has multiplicity at least k. Hence k=1 and rho_1<0.
+
+If rho_2>0, the left has infinitely many positive zeros from both products, while the right has no positive zeros except w=1/z: the affine product for negative rho_1 has zeros (1+1/(rho_1 p^j))/z<0 for j>=1 (since -1<rho_1<0), and the other product for positive rho_2 has only negative zeros. If rho_2=0, the left has no negative zeros, the right infinitely many. Both contradict (5). Therefore rho_2<0. Comparing negative zero sets in (5) now compares just the two affine products: their largest negative zero is (1+1/(rho_i p))/z. Equality forces rho_2=rho_1. Cancel the equal affine factors and the common tail in the other products. Equation (5) becomes 1+rho_1 w=1-z w, so rho_1=rho_2=-z. The range rho>-1 gives 0<z<1. Conversely these parameters do have the stated exact shift identity of L_n for n>=1, by the one-factor cancellation with rho+p z_2=0. This does not imply singularity or a common kernel, and leaves the possible occurrence of that special pair open.
+
+Theorem 4 follows. This is a new restriction on simultaneous singularity of positively mixed Hankels, not a monotonicity theorem for the individual z-path.
