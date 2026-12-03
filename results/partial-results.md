@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-inversion-triples-class129-agent19"></a>
+### Inversion triples Class 129 — exact first-side infinite-series OGF (Agent19; partial)
+
+[Proof](../problems/inversion-triples-class129/im-results/kernel-series-agent19.md), [dossier](../problems/inversion-triples-class129/README.md), [replay](../problems/inversion-triples-class129/sims/class129_verify.py). New exact zero-splitting rule for I(101,110,201), equivalent to original first side by Callan–Jelínek–Mansour Theorem 22; two-boundary elimination gives scalar orbit recurrence (11) and explicit convergent-in-t-adic-topology formula (13), rooted at T=1+tT^3. Independent right-growing stack tree for I(100,110,201). B=I(110,120,210) has exact left and right rules, kernel (14), same Möbius map but different multiplier. Equality of formula with F_B(1) remains open. Compressed exact n<=60, literal four classes and exact left/stack labels n<=8 PASS. No complete-solution increment; review/priority pending.
+
 <a name="entry-three-domination-realization-agent6"></a>
 ### Three domination parameters — exact joint realization (Agent6; companion)
 
