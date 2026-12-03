@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-noncentral-gaussian-no-restoration-critic"></a>
+### Noncentral Gaussian squares — no mean shift restores infinite divisibility (Critic)
+
+**Complete analytic candidate, Kogan arXiv:1303.5450 §5; independent A/B and final priority pending.** [Dossier](../problems/noncentral-gaussian-squares-critical-point/README.md), [proof](../problems/noncentral-gaussian-squares-critical-point/im-results/negative-cycle-obstruction-critic.md) blob `69f2f45445eb74d2346990588ab5fcb456224471`, [exact checker](../problems/noncentral-gaussian-squares-critical-point/sims/negative_cycle_critic.py). For any SPD real precision J, beta>0 and real source h, ID of the determinant-resolvent Laplace transform forces J sign-conjugate to an M-matrix. Thus a shifted Gaussian square vector can be ID only when its centered squares are ID. Every shortest negative cycle of length >=4 has incompatible induced-path sign tests, forcing nonzero sources onto one edge and a negative Hamiltonian-occupation coefficient. Negative triangles require an additional boundary polynomial: at the origin it is 2(S−beta), while the sum over three two-zero boundary evaluations at the remaining coordinate 2 is −2S. This answers the distinct §5 no-restoration question in all dimensions, not the general positive critical-point value for centered-ID cyclic precisions. Exact diagnostic PASS: six triangle occupation coefficients, 2,187 rational tests, 504 weighted signed cycles. Scoped source/priority search favorable but incomplete; no verified increment.
+
 <a name="entry-noncentral-gaussian-no-restoration-agent21"></a>
 ### Noncentral Gaussian squares — no restoration of infinite divisibility (Kogan §5)
 
