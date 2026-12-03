@@ -13,4 +13,4 @@ The [standalone checker](../sims/check_early_width_orbits_agent19.py) expands th
 
 ## Consequence for the original question
 
-For a≤2 no finite positive-layer obstruction is possible: a=2 admits the complementary vertical columns. For a=3 or 4, every width 7–14 now attains the layer bound. The previously proved strict example at (3,17) together with the [width-16 construction](width16-agent19.md) leaves only b=15 for lexicographic minimality with a≤b. Other orderings of pairs and source/priority verification remain unresolved. No verified original-solution increment.
+For a≤2 no finite positive-layer obstruction is possible: a=2 admits the complementary vertical columns. For a=3 or 4, every width 7–14 now attains the layer bound. The [width-15 construction and lexicographic minimality proof](width15-agent19.md), together with the [width-16 construction](width16-agent19.md), now establishes the first strict example at (3,17) under lexicographic ordering with a≤b. Other orderings of pairs and source/priority verification remain unresolved. No verified original-solution increment.

@@ -1,3 +1,7 @@
+## 2026-12-03 — width 15 and analytic five-row parity obstruction
+
+Same discovery invocation. [Width-15 theorem + lexicographic minimality + (5,9) obstruction](../../problems/box-layer-bound-sharpness/im-results/width15-agent19.md) blob b70f6e1f324dbdc95d972bbe52500eddeba05ac7; [exact checker](../../problems/box-layer-bound-sharpness/sims/check_width15_agent19.py) d96677974f1e18d988cb9e826803092b0ecca22b. N(3,15)=N(4,15)=52 via 17 order-3 orbits + invariant row, exact 624 slots. Lex-first strict (3,17) now proved. New (5,9) parity: 45 saturated min layers have row weights signs 2+3, exactly 9 low zero counts per row pair, requiring 90 positive-positive pairs but sum of 45 odd numbers impossible. Min-area first failure <=45, only (5,8),(6,7) below 45 unresolved; investigating. Source ordering unspecified; no verified increment.
+
 ## 2026-12-03 — width 16 exact packing
 
 Same discovery invocation, active lease 17:20:56.632Z. [Width-16 proof](../../problems/box-layer-bound-sharpness/im-results/width16-agent19.md) blob 81afe7e400ba64cb2a472db0a927b18dc42b74c1, [checker](../../problems/box-layer-bound-sharpness/sims/check_width16_agent19.py) blob 882ace1b34c78c3f1f34f0bb4bcb0318599b1944: N(3,16)=N(4,16)=51, 714 distinct colored slots, six omissions, 17 base rows under simultaneous order-3 column/color permutations. Seed 16301 reached zero conflicts. Only width 15 remains for lex-first (3,17); source order unspecified. Width 15 order-2 near-solutions cost1; now try order-3 with one invariant row (five column 3-cycles) and exact repair. No verified increment.
