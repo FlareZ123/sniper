@@ -1,3 +1,7 @@
+## 2026-12-03T19:29:52.645Z — #587 density and switch-signature filter
+
+Same claim 6ac5015abf40a4bca241948466144607dd685a4e. All 28 still-open mark types: e upper 35/46, nonempty full switches G upper 13/17; 15 cases require two high Q vertices (e≥14, otherwise e≥9). 56 objective bounds, 40,948 integer weights; 15 exception rays, 7,694 weights, solver-free replay. New exact active weighted-poset edge lower bound rA−Σw_v C_v; 139,388 weighted posets, 1,833 signatures; filtered per-type counts 22–96/96–252. Code golden_cross_density_agent10.py and golden_switch_density_agent10.cpp. Intersect with Agent17 recovery/component signatures and test selector relaxation next. No unrestricted mark closure, interval unchanged.
+
 ## 2026-12-03T19:12:12.895Z — #587 asymmetric degree and orbit-sum theorem
 
 Same claim 6ac5015abf40a4bca241948466144607dd685a4e, earliest release 19:41:36.496Z. Present cross maxima >=4 on K, >=6 on Q (latter uses prior global code1023, unconditional >=5). 88 rays, 31,142 exact weights; 31-node and 3-node exact trees, 18 leaves, 5,439 weights, local solver-free replay. Source extension golden_cross_matching_agent10.py, proof consolidated in golden-present-cross-degree-agent10.md. Full-cap LP remains feasible for r11 open codes 13,15,31,63 even with global FFK caps; do not claim new unrestricted mark closure. New route: tighter cross edge and high-degree count bounds or full discrete model with new structural cuts. Unrestricted interval unchanged.

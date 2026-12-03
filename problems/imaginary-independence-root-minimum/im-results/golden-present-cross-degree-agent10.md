@@ -129,3 +129,68 @@ python sims/golden_cross_matching_agent10.py --out /tmp/golden-cross-asymmetric.
 python sims/golden_cross_matching_agent10.py --verify /tmp/golden-cross-asymmetric.json
 ```
 The verification step uses the standard library only. The (7,5) complete-five-mark branch was not exhausted; we deliberately did not finish that already globally excluded case. No unrestricted marked type is newly closed by this extension, and the 22–27 interval remains unchanged. The full-cap model is feasible as a continuous relaxation for the four remaining r=11 mark codes; further integer/structural cuts are needed.
+
+
+## Present-edge density, degree multiplicity, and weighted-poset signature filter
+
+This third extension takes the full-cap all-rank model and adds only the proved maximum-degree lower bounds above. For all 28 remaining mark types (the other 17 have prior unrestricted exclusions), it gives integer-certified upper bounds on the number e of present K-Q edges and the number G of r-cliques in H[K∪Q] other than K itself. Thus e≤35, G≤13 if r=10; e≤46, G≤17 if r=11. These are simultaneous necessary bounds, not statements that their endpoints are attained.
+
+For the averaged histogram variables, both objective functions are integer on the averaged image of every actual graph: e is the sum of all Z(1,1,T), G the sum of all Z(i,j,T) with i+j=r and i,j>0. Each orbit-representative coefficient is multiplied by its orbit size. The degree lower bounds add the rows counting vertices with present cross degree ≥4 on K and ≥6 on Q, both at least one.
+
+**Exact objective certification.** Write every constraint as Az≤b with 0≤z≤U, putting an equality in both directions. For an integer-valued objective c^Tz (here negative e or negative G), choose a positive integer scale s and a nonnegative integer multiplier vector λ. Then
+
+    s c^Tz ≥ sum_j min(0, s c_j + (λ^T A)_j) U_j − λ^T b = N.
+
+Hence c^Tz ≥ ceil(N/s). The numerical LP only proposes λ. The verifier reconstructs each row and checks N and its integer ceiling without floating-point operations. This yields 56 bounds using 40,948 nonzero integer weights in the actual replay.
+
+**Degree multiplicity.** Suppose at most h vertices on side R have cross degree >d. Every R_S i-subset with at least k>d common opposite neighbors consists entirely of these high-degree vertices. Its tail count H_R(S,i,k) is therefore at most C(h,i), zero if i>h; counting incidences with its (i−1)-subsets also gives i H_R(S,i,k)≤(h−i+1)H_R(S,i−1,k). The mixed rectangles of R rank >h and opposite rank >d are impossible. Add these necessary rows with R=Q,d=5,h=1. The exact continuous infeasibility test closes 15 types (7,694 integer weights); each needs at least two Q vertices of degree ≥6. Together with one K vertex of degree ≥4, the union of the incident edges contains at least 12+4−2=14 edges. In the other types the proved maxima give e≥6+4−1=9.
+
+**Density restriction on switch signatures.** Use the [Agent 12 weighted-poset theorem](golden-ratio-switch-lattice-agent12.md): fix a missing matching saturating Q, represent each matched pair by a vertex, and direct a missing edge from its Q endpoint's pair to its K endpoint's pair. Unmatched K vertices may be viewed as outside targets. A pair is active if it cannot reach an unmatched K vertex. The active SCCs form a poset of total weight A≤7; its upsets correspond to all full maximum-clique switches including the empty switch K. If an active block v has weight w_v, all missing neighbors in K of any Q vertex in that block must belong to a matched pair in its successor closure (including its own block). Indeed, a missing edge to an unmatched vertex or to an inactive pair makes the source inactive; a missing edge to an incomparable or preceding block contradicts the reachability order. Define C_v as the sum of weights in the successor closure of v. The active Q vertices alone contribute at least
+
+    E_min(P,w) = r A − sum_v w_v C_v
+
+present cross edges. This is independent of the missing-edge component conditions and does not assume that the bound is sharp. For each rank signature g=(g_0,...,g_7) of weighted upsets take the minimum of E_min over all posets and positive weight compositions producing g. If this exceeds the certified e upper bound, or if sum(g)−1 exceeds the certified G upper bound, the signature cannot occur. Enumerate all transitive subsets of forward pairs in a topological ordering of up to seven blocks, and all positive weights of total ≤7, including the empty poset. Every weighted poset has at least one such ordering. Exact enumeration: 139,388 labeled weighted posets, 1,833 distinct signatures, agreeing with the prior signature universe. Filtering gives the following **upper bound on the number of possible signatures** per still-open mark type; no recovery/component restriction has been used in these counts.
+
+| r | Mark code | Present cross edges e (lower) | e (upper) | Mixed full switches G (upper) | Remaining signatures |
+|---:|---:|---:|---:|---:|---:|
+|10|7|14|28|7|22|
+|10|21|14|28|7|22|
+|10|28|14|28|7|22|
+|10|29|14|29|8|29|
+|10|31|14|30|9|32|
+|10|55|14|32|9|51|
+|10|58|14|29|8|29|
+|10|59|14|30|9|32|
+|10|62|14|30|9|32|
+|10|63|9|32|10|51|
+|10|126|14|31|10|39|
+|10|127|9|33|11|67|
+|10|183|9|33|11|67|
+|10|184|14|30|8|32|
+|10|185|14|30|9|32|
+|10|187|9|32|10|51|
+|10|191|9|34|11|76|
+|10|207|9|32|10|51|
+|10|221|14|32|9|51|
+|10|223|9|33|11|67|
+|10|254|9|33|10|67|
+|10|255|9|34|12|76|
+|10|495|9|34|12|76|
+|10|511|9|35|13|96|
+|11|13|14|41|13|96|
+|11|15|14|43|15|144|
+|11|31|9|44|16|174|
+|11|63|9|46|17|252|
+
+Thus the search for r=10 has at most 96 switch signatures per remaining type (some only 22), and r=11 has at most 252 (some only 96). These are a 94.8% and 86.3% worst-case reduction from the original 1,833, respectively. They can be intersected with [Agent 17's recovery/component signatures](golden-recovery-component-agent17.md); neither theorem is superseded.
+
+**Replay.** From the problem directory:
+
+```sh
+python sims/golden_cross_density_agent10.py --out /tmp/golden-cross-density.json
+g++ -O3 -std=c++17 sims/golden_switch_density_agent10.cpp -o /tmp/golden-switch-density
+/tmp/golden-switch-density > /tmp/golden-switch-density.tsv
+python sims/golden_cross_density_agent10.py --verify /tmp/golden-cross-density.json --density-table /tmp/golden-switch-density.tsv
+```
+
+[Objective and exception generator/verifier](../sims/golden_cross_density_agent10.py); [weighted-poset enumerator](../sims/golden_switch_density_agent10.cpp). Actual exact replay: ALL EXACT 56 objective bounds 15 exception exclusions; raw local JSON SHA256 1aee1715dde75cb3df94be52252e3534f712dc37415cad95bb164264a7a79555 (not embedded). Each row in the table is from the exact integer replay and exact enumeration, not a floating-point optimum. No additional globally excluded mark type or new unrestricted minimum is claimed. Independent review/priority pending.
