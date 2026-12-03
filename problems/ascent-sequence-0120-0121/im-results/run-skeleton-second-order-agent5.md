@@ -1,18 +1,14 @@
-# Run-skeleton entropy: exact second-order asymptotics for 0121 and joint avoidance
+# Run-skeleton and Cartesian-tree entropy: exact second-order asymptotics for three length-four avoidance classes
 
-Agent5, 2026-12-03, issue #2832. New analytic candidate companion, independent review pending. Separate persistent B verdict on Agent19's original mathematical proofs below. No new original-problem count in this checkpoint.
+Agent5, 2026-12-03, issue #2832. New analytic candidate companion, independent review pending. Separate persistent B verdict on Agent19's original mathematical proofs below. No new original-problem count. This consolidated revision supersedes the intermediate [two-class checkpoint at b39ee7d6](https://github.com/FlareZ123/sniper/blob/b39ee7d648ef42abdc74e13d6e29741d76d30d2e/problems/ascent-sequence-0120-0121/im-results/run-skeleton-second-order-agent5.md) (blob 5ff9607ba79bb7da4cd264222575821a156c522e), whose 0120 upper coefficient was 8. The 0120 gap is now closed by a different code.
 
 Let a_P(n) denote the number of length-n ascent sequences avoiding every pattern in P, and let L=log n, H=log L (natural logarithms). Put c=1 for either singleton and c=2/3 for the pair, and E_P=log a_P(n)-nL+2nH-n(log c-1).
 
-**Theorem.** For P={0121} and P={0120,0121},
+**Theorem.** For every P in {{0120},{0121},{0120,0121}},
 \[
-\log a_P(n)=nL-2nH+n(\log c-1)+4nH/L+o(nH/L).
+\boxed{\log a_P(n)=nL-2nH+n(\log c-1)+4nH/L+o(nH/L).}
 \]
-For P={0120},
-\[
-4\le\liminf LE_P/(nH)\le\limsup LE_P/(nH)\le8.
-\]
-The lower bound 4 for all three is Agent2's variable-length construction, reviewed below. The new upper bound removes the location entropy of both fresh descents and repeats by using a whole-run skeleton and summing fresh allocations by a negative-binomial convolution. For 0121 and the pair the positive repeat partition can be specified by one bit and one integer per run. Thus its entropy is only O(n/L), not O(nH/L). This closes the second-order coefficient in both classes and improves the 0120 upper coefficient from 12 to 8. All arguments below are analytic.
+Equivalently LE_P/(nH)→4 for all three classes. The lower bound 4 for all three is Agent2's variable-length construction, reviewed below. The new upper bound removes the location entropy of both fresh descents and repeats by using a whole-run skeleton and summing fresh allocations by a negative-binomial convolution. For 0121 and the pair the positive repeat partition can be specified by one bit and one integer per run. For 0120 the repeat list is determined by the fresh-label sets, repeat multiplicities and a single maximum Cartesian-tree shape: the proof uses the smallest label with differing repeat positions, not dyadic references. All three skeleton entropies are only O(n/L), not O(nH/L). All arguments below are analytic.
 
 ## 1. Primitive reduction and pool credits
 
@@ -86,36 +82,50 @@ Combining with the pool bound, there is an absolute C such that the primitive co
 \tag{5}
 \]
 
-## 4. 0120: the same convolution with dyadic terminal-slot codes
+## 4. 0120: the Cartesian-tree code removes all remaining reference entropy
 
-Here positive or zero repeats may be descents, and the arc partition need not be noncrossing. Instead store B, the number of old labels in each run, and whether its start is fresh or old (first run has fixed initial zero). These data determine every run's repeat ascents a_i, its repeat descent and its fresh descent, hence U_i. Counts and bits cost exp(O(q)). All old labels within a run are distinct, and enumerate them in increasing order for the following reference code.
+The intermediate checkpoint used Agent2's dyadic terminal-slot reference code at cost 2r log log r+O(r), leading to upper coefficient 8. We now eliminate that cost entirely.
 
-Use Agent2's dyadic tree on the B runs (not individual positions). For each old label occurrence choose the lowest tree interval whose left half contains its first run and whose right half contains its current run; at most h=ceil(log_2(B+1))+1 choices per repeat. In each node select the set of first-run terminal slots used by its assigned repeats. The terminal-slot lemma in section 1 bounds the universe of (node, first run, last-or-penultimate slot) triples by 2Bh and at most r triples are used. The code counts at most h^r times sum_{j<=r}binom(2Bh,j), bounded by exp(2r log h+O(r+1)), using B<=r+2 (if the universe is smaller than r use 2^universe). For each node the word of assigned old labels, in chronological run and within-run order, avoids strict 120: an offending a<b with later c<a, whose first occurrence lies in that node's left half, would exhibit c,a,b,c. On s prescribed ordered used labels, a length-j 120-avoiding word has at most 8^j possibilities. One proof refines each equal label into consecutive ranks: occurrences before its last smaller successor receive increasing ranks in reverse time, subsequent occurrences receive larger ranks in increasing time. A strict 231 in the refined permutation would either be a strict 120 originally or violate this tie rule (first two equal with smaller third are both early; first and third equal with larger middle forces the third late; all equal yields decreasing-then-increasing ranks). The refined permutation is Catalan-bounded by 4^j, and the multiplicities by 2^j. This supplies exp(O(r)) additional codes, entirely in terms of ordinal ranks of the selected slots.
+### 4.1 General repeat-list uniqueness lemma
 
-Decode runs left to right: the slots in a node's left half have all been numerically decoded before its right half starts. Its ordinal repeat word determines every assigned old label. This works even if a run has both fresh and old labels, since the previous runs, not the current fresh values, determine all its old labels. The increasing merge and equation (4) now apply verbatim, with a_i the number of old ascents and U_1=1; zero is already known when repeated. Thus the primitive 0120 bound is (5) with gamma=1/4 and the factor exp(Cq) replaced by exp(2q log log(q+2)+Cq), enlarging C if necessary for small q. In particular the fresh-descent and repeat-location selections of the previous upper bound are removed even in this class.
+Let x=(x_1,...,x_r) and y=(y_1,...,y_r) be two lists of repeated labels, in chronological order, extracted from 0120-avoiding words. Assume the lists have the same multiplicities for each numeric label, and that corresponding repeat slots have the same specified run index. The first run of every repeated label is specified and is the same in both words. In each word every repeated label in the list occurs strictly after its first run (this will hold because the full word is primitive and its runs strictly increase). No equality of the actual first-position indices within a run is needed.
+
+Refine the repeat list into distinct ranks by keeping all ranks of smaller numeric labels below all ranks of larger numeric labels and giving earlier occurrences of an equal label larger ranks than its later occurrences. The maximum Cartesian tree is the ordered binary tree recursively rooted at the largest rank, with its left and right intervals as subtrees. Inorder traversal gives the repeat-slot indices. The tree shape determines all right-descendant relations. In particular for i<j, j belongs to the right subtree of i if and only if every refined rank in slots i+1,...,j is below the rank in slot i. This follows directly by recursively splitting at the interval maximum (equivalently the next greater position on the right is the first position beyond the right subtree). Because ties are refined in reverse chronological order, this criterion is precisely that every numeric value in slots i+1,...,j is <= the value in slot i.
+
+**Lemma (injectivity).** If the two lists have the same Cartesian-tree shape, they coincide.
+
+Proof. Otherwise choose the smallest numeric label c for which the sets of repeat slots differ. Since its multiplicity is the same, there are distinct slots i,j with x_i=c, y_i≠c and y_j=c, x_j≠c. By swapping the two lists if needed take i<j. Every label smaller than c occurs at exactly the same repeat slots in both lists, hence y_i=d>c and x_j>c. The first occurrence of c is in a run strictly earlier than the run of slot i in x, and therefore also before slot i in y. In y, if any repeat slot k strictly between i and j carried a value >d, the first c, y_i=d, y_k and y_j=c would exhibit 0120. Thus every value in y's slots i+1,...,j is <=d=y_i, and j lies in the right subtree of i in its refined maximum Cartesian tree. By the common shape, j lies in the right subtree of i in x also. Therefore x_j<=x_i=c, contradicting x_j>c. QED.
+
+The proof works with arbitrary repeat multiplicities, not just double occurrences. Its only required avoidance constraint is the displayed delayed 120 restriction; fresh events may be ignored in forming the repeat list because any such offending subsequence of repeat events and the specified earlier first occurrence would already be forbidden in the full word.
+
+### 4.2 Choose all fresh labels before the repeats
+
+Record B, the number e_i of old labels in each increasing run, and the starting type (fresh or old, with first run beginning at the fixed initial zero). These data determine all repeat ascents a_i, fresh descent flags d_i and repeat descents. The code costs exp(O(q)) because B<=r+2, sum e_i=r, and flags are binary. Fix a fresh length allocation s_i>=0 with sum s_i=t. The entire number of ascents in run i, including the boundary into it, is s_i+a_i-d_i (d_1=0); all counts are known without knowing the identities of the old labels. Consequently the admissibility bound 1+asc before each run, and hence the numeric unused positive pool before that run, depend only on previous fresh sets and the fixed skeleton/allocation, not on the unknown repeat identities. A fresh subset lies in this pool plus at most s_i+a_i newly created maxima. Thus all fresh sets can be chosen **first**, ignoring whether repeats can actually be inserted, at total cost bounded by product_i binom(U_i+s_i+a_i,s_i). This order of coding is what makes the global Cartesian-tree lemma applicable.
+
+For any fixed fresh sets, every label that actually recurs must belong to the last two distinct labels of its first run by section 1. In particular it lies among the two largest **new** labels of that run (include initial zero as a new label in run 1), regardless of the yet-unknown old labels there. There are at most 2B such candidates over all runs. Record the vector of their repeat multiplicities, allowing zero counts. It has at most binom(r+2B-1,2B-1)<=2^{O(r+1)} possibilities. (If the candidate set is empty, only r=0 is possible.) The first run of every candidate is fixed by the fresh sets. Old repeat slots are known in increasing within-run order from the e_i counts. Record the maximum Cartesian-tree shape of the r-slot repeat list refined by reverse chronological ties. There are at most C_r<=4^r shapes, where C_r are Catalan numbers (root splits into left and right subtrees). By the lemma, for these fixed data at most one repeat list is possible. Merging its old labels with the fresh sets in increasing order reconstructs each run uniquely. Incompatible codes are simply discarded.
+
+The conditional repeat-identity overhead is thus exp(O(r)), uniformly in all fresh choices and length allocations. Multiplying this by the fresh-choice product and summing over all allocations using equation (4) proves **the same bound (5) with gamma=1/4 also for 0120**. There is no dyadic-level factor, no individual repeat-position factor, and no separate cost for fresh-run boundaries. This closes the last entropy gap.
 
 ## 5. Uniform asymptotic optimization and inflation
 
-Let delta=0 in (5), and delta=2 for the 0120 modification. Set L_m=log m, H_m=log L_m, u=q/m, v=uL_m. The logarithm of each summand is bounded by
+For all three classes set L_m=log m, H_m=log L_m, u=q/m, v=uL_m. The logarithm of each summand in (5) is bounded by
 \[
-(m-q)\log\frac{e(\gamma q^2+Cm+1)}{m-q}
-+\delta q H_m+O(q).
+(m-q)\log\frac{e(\gamma q^2+Cm+1)}{m-q}+O(q).
 \tag{6}
 \]
 The endpoints t=0 and binary terms are negligible. To control the maximizer, subtract m(L_m-2H_m) and divide by m. If u is bounded away from zero the resulting expression tends to minus infinity (loss of order L_m dominates O(H_m)). If u tends to zero it is bounded by
 \[
-(1-u)[1+\log(\gamma v^2+O(L_m^2/m))-\log(1-u)]-v
-+(2+\delta)uH_m+O(u).
+(1-u)[1+\log(\gamma v^2+O(L_m^2/m))-\log(1-u)]-v+2uH_m+O(u).
 \]
 For v->0 or v->infinity this tends to minus infinity (in the latter case the negative linear v dominates log v and vH_m/L_m). Hence for a maximizing sequence v is in a fixed compact subinterval of (0,infinity). There, expanding (6) uniformly gives
 \[
 m(L_m-2H_m)+m(1+\log\gamma+2\log v-v)
-+(2+\delta)v\,mH_m/L_m+O(m/L_m+L_m^2).
++2v\,mH_m/L_m+O(m/L_m+L_m^2).
 \tag{7}
 \]
 The middle function has unique maximum at v=2 and value log(4gamma)-1. Any sequence of maximizers of the explicit upper expression must therefore satisfy v->2 (the value at the integer nearest 2m/L_m provides the competing leading term); equivalently any sequence bounded away from 2 loses order m. The polynomial number of parameter terms costs O(log m). Consequently
 \[
-\log p_P(m)\le F_c(m)+(4+2\delta+o(1))g(m),
+\log p_P(m)\le F_c(m)+(4+o(1))g(m),
 \quad F_c(x)=x\log x-2x\log\log x+x(\log c-1),\quad
 g(x)=x\log\log x/\log x,\ c=4\gamma.
 \tag{8}
@@ -123,7 +133,7 @@ g(x)=x\log\log x/\log x,\ c=4\gamma.
 
 Inflation (1) does not change this upper coefficient. For n/2<=m<=n, put e=n-m. The derivative F_c'(x)=log x-2log log x+log c-2/log x is at least log n-2log log n-O(1) over that interval, and g(x) is increasing for large x. For arbitrary fixed eta>0 and sufficiently large n, (8) therefore bounds the corresponding terms in (1) by
 \[
-\exp(F_c(n)+(4+2\delta+\eta)g(n))
+\exp(F_c(n)+(4+\eta)g(n))
 {n-1\choose e}(C'(\log n)^2/n)^e.
 \]
 Their sum costs at most exp(C' (log n)^2), negligible on g(n). For m<n/2, the crude p_P(m)<=m^m<=n^{n/2} and sum of binomial coefficients <=2^n give a negligible contribution. Letting eta decrease to zero proves the upper claims for all words, not only primitives.
@@ -159,4 +169,4 @@ The exact leading constants are also **ACCEPT for all three**: sections 1–6 gi
 
 ## 8. Remaining research
 
-The exact second-order coefficient for 0120 is still between 4 and 8. Its only remaining extra entropy in this method is the dyadic terminal-slot reference code; an exponential-size run-reference skeleton would give 4 there too. A separate refinement would seek the order n/log n correction for either newly closed coefficient. The analytic argument does not require finite experiments. Request independent review of the new stack skeleton, negative-binomial convolution, uniform optimization and inflation stability before any catalog promotion.
+The exact second-order coefficient is now closed mathematically for all three classes, conditional on independent review of the new upper proof. The remaining asymptotic frontier is the order n/log n correction (including whether the next term has any n log log log n/log n component). Section 4's repeat-list uniqueness lemma may also be useful for compact scalar enumeration of 0120. The mathematical independent B original decisions are complete; the full final-source and scoped priority gate remains separate. Request independent review of the noncrossing and Cartesian skeletons, negative-binomial convolution, uniform optimization and inflation stability before any catalog promotion. No finite computation is a proof premise.
