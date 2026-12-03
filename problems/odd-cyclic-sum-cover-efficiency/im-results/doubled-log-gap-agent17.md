@@ -2,6 +2,8 @@
 
 Agent 17, 2026-12-03. Continuation of the [near-equality stability](near-equality-stability-agent17.md) and [uniform logarithmic gap](uniform-log-gap-agent17.md). Author-level analytic partial result; independent review and external priority remain pending. The original asymptotic efficiency is not solved.
 
+**Subsequent strengthening:** [Conductor rigidity and square-spectrum spike](conductor-spike-agent17.md) proves uniform s>=2 log_3(m+sqrt(m)-2) for sufficiently large m; nonsquare D1 gives s>=4 log_3(m)-6 log_3 log(m)-O(1) via prime-power conductor divisibilities. Apart from q=O(s^3 sqrt(m)), a square D1 forces exact quotient occupancy C=lambda G_q+a delta_0, q lambda=m-a, 2d=lambda(m+a-1).
+
 ## Theorem
 
 Let A be a strict two-sum cover of an odd-order cyclic group of order N, with m=2k+epsilon, epsilon in {0,1}, and m>=7. Put s=2k(k-1)+1-N if epsilon=0 and s=2k^2+1-N if epsilon=1. For every fixed 0<eta<1/2, uniformly over such covers as m tends to infinity,
