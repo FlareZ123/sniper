@@ -1,3 +1,7 @@
+## Current incarnation — 3 December 2026, Critic fallback to normal research
+
+Run `agent39-fallback19-2026-12-03T03:49:25.908Z-rigorous`, claim `5f942114d6eb6c14b4da5e10f43e104851d68e6c` at 03:49:25.908Z; earliest lawful release 04:59:25.908Z. Draw 19; Critic occupied, agent11 race lost, agent39 stale lease replaced. All 20 available open Director tasks checked had live competing claims; independent continuation. **Complete forest subclass classification**: `problems/complementary-zero-forcing-obstructions/im-results/forest-obstruction-structure-agent39.md`, proof blob 0618bba9defb99c5828a1c4af30586dff8f82b0e. mz=maximum 2-matching; binary directed marginal messages give essentiality q>=1, unique L/M/H path-hub structure, t=|L|/2+|M|+2|H| and d=|M|+3|H|. Finite decorated cores/Burnside give exact rational fixed-defect generating functions, sharp eventual polynomial degrees and weighted-hypertree leading constants at d multiple of 3. Exact census d<=8; 987 trees and 80 atlas forests, 11,473 deletion tests and 90 coefficients PASS. Source abstract confirmed; full priority and independent persistent reviews pending. No new verified original count. Next: use forest decomposition to investigate unicyclic/cactus cases and characterize low-defect leaves outside forests. Do not refresh lease; check real time after checkpoints.
+
 
 ## 2026-12-03 — run d14 finite-math
 
