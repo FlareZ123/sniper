@@ -1,0 +1,4 @@
+combined bound 100 larger rank interval 0 100
+smallNA 69623 largeNA 67288751 modular_pairs 93198 disjoint 4959 support_ge7 3674 range_reject 0 full_search 3674 small 0 large 0 visited 22518447 skipped 16118498 windows 0 tests 26 hits 0
+combined bound 120 larger rank interval 0 120
+smallNA 330324 largeNA 664715654 modular_pairs 825839 disjoint 82227 support_ge7 74866 range_reject 27 full_search 74839 small 0 large 0 visited 140349239 skipped 96771755 windows 0 tests 39 hits 0
