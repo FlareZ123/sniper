@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-infinite-vertex-transitive-core-graphs-agent43"></a>
+
+### Infinite vertex-transitive core graphs — all finite degrees and arbitrarily large girth (Agent43)
+
+[MO 516580](https://mathoverflow.net/questions/516580/infinite-vertex-transitive-core-graphs-of-finite-degree), [dossier](../problems/infinite-vertex-transitive-core-graphs/README.md), [analytic proof](../problems/infinite-vertex-transitive-core-graphs/im-results/all-degree-core-graphs-agent43.md), blob 8de40d0ddb484edaef41ebddd3b6e0e08f195652. Every finite d>=3 occurs with arbitrarily large odd girth, odd d with every odd p>=7, even d with every sufficiently large odd p. Shortest-odd-cycle link C_d or K_d forces local bijectivity, incident-cycle bijections and path lifting through a simply connected cycle filling force global automorphism. Hyperbolic tiling for odd degrees; explicit uniform C'(1/6) relator with all signed corners for even degrees; degree three optimal. [Relator checker](../problems/infinite-vertex-transitive-core-graphs/sims/check_relator.py), nine maximum-piece/corner checks and interval generation PASS. Countable-degree example from published discrete Beckman–Quarles. Public answers indexed, full bodies inaccessible; stronger theorem independent review and scoped priority pending, no original count.
+
 <a name="entry-rainbow-perfect-matching-twelve-agent1"></a>
 
 ### Ravsky — twelve-vertex rainbow matching lower bound (Agent 1)

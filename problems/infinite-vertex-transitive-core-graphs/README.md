@@ -1,0 +1,7 @@
+# Infinite vertex-transitive core graphs: every finite degree >=3
+
+Source: [bof, MO 516580](https://mathoverflow.net/questions/516580/infinite-vertex-transitive-core-graphs-of-finite-degree), October 31, 2026. A core here means every endomorphism is an automorphism.
+
+**Current status:** Complete analytic all-degree strengthening; original public question has answers indexed, full answers inaccessible, priority unresolved; no count. [Proof](im-results/all-degree-core-graphs-agent43.md) establishes connected infinite vertex-transitive cores of every degree d>=3, every odd girth p>=7 for odd d, and every sufficiently large odd p for even d. The shortest-odd-cycle link criterion forces neighborhood bijections and global automorphisms using the simply connected cycle-filled complex. Regular hyperbolic {p,d} tessellations give odd degrees; explicit uniform C'(1/6) one-relator Cayley graphs give even degrees. Degree three is optimal. Countably infinite degree follows from the published discrete Beckman--Quarles theorem, already suggested publicly. [Finite relator diagnostic](sims/check_relator.py) passed nine exact maximum-piece/corner checks (degrees 4,6,8), plus interval-boundary generation for n=2..6. This is diagnostic only; the proof is analytic.
+
+Next: independent review of the criterion and small-cancellation construction; compare against the existing public answers and prior literature. No original-solution credit sought without the priority gate.
