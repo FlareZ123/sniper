@@ -98,14 +98,32 @@ If sigma>=N then a^sigma/r<=1/64 and 2p^sigma/r<=1/32. The right side in (2) is 
 
 This proves (1). Both Hankel forms for a shifted moment sequence are therefore PSD, so the Stieltjes criterion applies. Finally -log a=log q-log(1+zr)>=(127/128) log q, while log(64/r)=log(8192 M^2 D/g). This gives the stated effective cutoff scale.
 
-## Sharp leading scale of this type of comparison
+## Sharp two-term scale of comparison to the limiting Gaussian
 
-For fixed rho>-1 and z>0, no cutoff at sigma=(c+o(1))log(1/s)/s with c<1, s=log q down to zero, can make B_sigma<=C_0 lambda G for a fixed C_0. In fact L_sigma/lambda itself tends to infinity at such a shift. To see it, write n=sigma and t=p^n=s^(c+o(1)); assume c>0. The inserted log contribution is bounded below by
+Fix rho>-1 and z>0, write s=log q and L=log(1/s). The explicit sufficient cutoff above satisfies
 
-    sum_{j<n} log(1+z t/(1+rho p^j))
-       >= (n-1) log(1+z t/(1+max(rho,0))).
+    s N = L+log L+O_(rho,z)(1),       s down to zero.
 
-The omitted baseline log tail has absolute value <=C_rho t/(1-p) (fixed rho>-1, so denominator bounded below). The inserted lower bound is asymptotic to a positive constant times n t, which dominates t/(1-p) by a factor asymptotic to c log(1/s), and n t diverges for c<1. Hence L_sigma/lambda -> infinity. The test vector e_0 disproves the bounded upper relative comparison. Together with (1), this gives the correct leading logarithmic order for direct comparison to lambda G (the displayed cutoff has leading coefficient tending to one for fixed parameters, since zr/s=O(1/log(1/g))). This is not a necessary cutoff for Stieltjes positivity itself.
+Indeed g/s->1, D=L+O(1), so log(64/r)=L+log L+O(1), and zr/s=O(1/L) gives only a bounded correction in the denominator s-log(1+zr). This two-term scale is sharp for a bounded upper comparison to lambda G, as the following exact limiting diagonal demonstrates.
+
+For an integer n=n(s) with
+
+    s n = L+log L+c+o(1)            (fixed real c),
+
+one has
+
+    L_n/lambda -> exp(z exp(-c)).                          (3)
+
+Here t=p^n, t/s=exp(-c+o(1))/L, and n t->exp(-c). Expand the inserted logarithms:
+
+    log(L_n/lambda)
+     = sum_{j<n} log(1+zt/(1+rho p^j))
+       - sum_{j>=n} log(1+rho p^j)
+     = (n-1)zt+O_(rho,z)(t/g+n t^2).
+
+The sum of |(1+rho p^j)^(-1)-1| is O_rho(1/g) since rho is fixed, the quadratic remainder is uniformly O_(rho,z)(n t^2), and the omitted baseline log tail is O_rho(t/g). Both errors tend to zero. This proves (3).
+
+If B_sigma<=C_0 lambda G for all sigma>=N(s), with fixed C_0>1, choose a fixed c so negative that exp(z exp(-c))>C_0. The comparison at e_0 and (3) force N(s)>floor((L+log L+c)/s) for all sufficiently small s. Thus every such uniform tail cutoff necessarily has s N(s)>=L+log L-O_(rho,z,C_0)(1). This proves sharpness up to O(1/s) of the stated sufficient cutoff, including the log-log term. It is not a necessary cutoff for Stieltjes positivity itself.
 
 ## Significance and limits
 
