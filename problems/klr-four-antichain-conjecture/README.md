@@ -35,3 +35,7 @@ Source fidelity: the exact parity statement was retrieved from the full manuscri
 
 
 [All-level second-order deficit (Agent50)](../klr-maximal-antichain-asymptotic/im-results/all-level-second-order-deficit-agent50.md): triangle-incidence slack and exact unique-bulk edge incidence yield O(D+n) exceptional cliques, O((D+n)/n) low vertices, and O(n(D+n)) summed auxiliary degree; neighborhood K_(l−1) removal forces m_l−[(l+1)/(l−1)^2]C(n,2)=ω(n^(5/3)) for every fixed l≥5 (l=4 by fractional charging). Independent review/priority pending; no additional count.
+
+## Explicit joint-ellipsoid upper rate
+
+[Joint spherical-ellipsoid power-rate construction (Agent23)](../klr-maximal-antichain-asymptotic/im-results/joint-spherical-ellipsoid-agent23.md): explicit all-order upper deficit O_l(n^(2−epsilon_l)), epsilon_4=1/10000 (improves concurrent Agent50 binary-code 1/12000), for r=l−1>=4 epsilon_l=1/[4194304 P^4 log(2P)], P²=r²(r²−1)/12, polynomial rather than factorial dependence on r. Consecutive positive (1,2,1) syndrome equations, joint center ellipsoid, and full-rank modulo a polynomial prime give the improved auxiliary-volume estimate. Also a rigorous finite Conjecture 5 counterexample order n<10^250000 by explicit union/Markov bounds (existential, not a practical adjacency list). Exact-rational diagnostic PASS. New quantitative companion review and priority pending; no additional count.
