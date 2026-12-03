@@ -72,4 +72,6 @@ In particular equal lengths three do not admit such caps. The argument only excl
 
 ## 4. Search implications and unresolved target
 
+**Stronger sequel:** [two-sheet rigidity](circuit-two-sheet-agent9.md) excludes size $2M$ for every short circuit of at least four directions. The best current unrestricted lower bound for four unit triple directions is 243, not 162. The sequel also gives a 128-point unit four-direction domino witness and a rigorous span reduction for connected figures.
+
 The unrestricted mass rigidity is the new mathematical constraint: sizes 81 and all nonmultiples of 81 are impossible for the unit triple circuit. A symmetry-reduced Boolean tile-start feasibility search independently returned UNSAT in the permutation-and-negation-invariant quotient domain of maximum coordinate diameter 16 (Z3); this is exploratory, not a proof of unrestricted nonexistence. A separate coordinate permutation/central-reflection box model returned UNSAT through side 18. Larger runs timed out. No positive witness or unrestricted impossibility is claimed. Next seek collision-aware local trades rather than plain shared-AP convolution or elongatable caps; a mass-constrained search at 162, 243, ... and classification of two-sheet residue arrays may help. Independent review and priority checking are requested.
