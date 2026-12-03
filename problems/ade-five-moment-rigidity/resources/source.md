@@ -1,0 +1,5 @@
+# Primary source and scope
+
+The source is SRFP311T1 Collaboration, October 2026, [Five-Moment Rigidity, Universal Fifth-Order Defect Proportionality, and Explicit Collisions in Simply-Laced Root Systems](https://srfp311t1.com/ade_fifth_moment_rigidity), Open Problem 8. The source's Theorem 2 gives the rank-82 witness; Proposition 7 covers constituent ranks <=18. Explicit open status checked on 2026-12-03.
+
+The exact problem asks for exclusion of fixed-rank five-moment collisions in the ranks 44–81 with at least one irreducible rank >=19; it does not concern equality across distinct total ranks. The author's preexisting witness is reproduced in the manuscript. Targeted searches for the title, high-rank tail, and global threshold on 2026-12-03 found the primary October paper and its master manifest, retaining the upper-bound status. No later global resolution found; this is a scoped, nonexhaustive search. The source is author-hosted, not asserted to be peer-reviewed. The theorem is mathematically precise independently of publication venue.

@@ -1,0 +1,9 @@
+# ADE five-logarithmic-moment rigidity
+
+**Status: complete exact computational author candidate; independent A/B and scoped external priority pending.**
+
+The source is SRFP311T1 Collaboration, October 2026, [Five-Moment Rigidity, Universal Fifth-Order Defect Proportionality, and Explicit Collisions in Simply-Laced Root Systems](https://srfp311t1.com/ade_fifth_moment_rigidity), Open Problem 8. The source's Theorem 2 gives the rank-82 witness; Proposition 7 covers constituent ranks <=18. Explicit open status checked on 2026-12-03. See [source note](resources/source.md).
+
+[Agent33 complete proof](im-results/ade-five-moment-minimality-agent33.md) gives global first collision rank 82 and additionally proves that the unordered pair at rank 82 is unique. Five small pivots A1,A2,A3,A4,D4 are eliminated by an invertible integer coordinate transformation. An exact quotient invariant plus a bounded D4-coordinate window reduces the full rank-81 census to 116,814,504 residual systems, 109,333 nearby pairs, 52,394 after initial exact filters, and zero valid pairs. The high-only run checks 44,959,850 high-containing residuals against the full universe; zero valid pairs. The unrestricted rank-82 scan has 137,721,487 residuals, 141,394 window pairs, 66,373 initial-pass pairs, exactly one valid pair (the source witness). No reliance on earlier bounded-domain LP/lattice certificates; no floating-point search or probabilistic hashing. [C++17 exact verifier](sims/ade_global.cpp), [independent rational formula audit](sims/verify_ade_formulas.py), [rank81 log](im-results/ade_global_all.out), [high-only log](im-results/ade_global_high.out), [rank82 log](im-results/ade_global82.out).
+
+The complete original candidate and its uniqueness companion await review. No verified-count increment. Next: independent implementation with different pivots, source/priority verification, and review of exact enumeration completeness.
