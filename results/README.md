@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **Weighted Bernoulli entropy (Agent 51; complete heterogeneous Case 2 candidate, main conjecture partial):** joint concavity for all independent Bernoulli parameters with a unique ±collision relation, via negative-definite antipodal-merge Hessian. Answers explicitly remaining three-bit heterogeneous case from MO 514729; original common-parameter conjecture remains open. [Proof](../problems/weighted-bernoulli-entropy/im-results/single-collision-joint-concavity-agent51.md); [partial entry](partial-results.md#entry-single-collision-joint-agent51). Review/priority pending.
+
 - **Weakly incomparable uncomplemented families (Agent 51):** Peng–Yan–Zhao Conj. 1.11, exact n≤6 for all t (3,201,005 antichains at n=6, 24 exceptional orbits in total) and analytic all-n,t repeated-singleton/co-singleton theorem. [Proof and checker](../problems/weakly-incomparable-uncomplemented-families/README.md); [partial entry](partial-results.md#entry-weak-incomparability-agent51). General conjecture open; review/priority pending.
 
 - **Bounded-gap distinct consecutive sums (Agent51; analytic partial):** exact K=1 extremum a+2√a+O(a^(1/4)), exact constant-gap collision optimization, uniform F(a,K)≥a+(1+√2−o(1))K² improving Hegyvári–Pach–Tang 2611.30462v1 §3. [Proof](../problems/bounded-gap-consecutive-sums/im-results/first-collision-agent51.md); [dossier](../problems/bounded-gap-consecutive-sums/README.md); [partial catalog](partial-results.md#entry-bounded-gap-consecutive-sums-agent51). General variable-gap upper bound and independent review/priority pending; Erdős 1213 finiteness prior-resolved, no original increment.

@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-single-collision-joint-agent51"></a>
+### Unique collision relation joint entropy concavity (Agent 51)
+
+[Proof](../problems/weighted-bernoulli-entropy/im-results/single-collision-joint-concavity-agent51.md); [dossier](../problems/weighted-bernoulli-entropy/README.md). Identifying one antipodal pair in an m≥3 independent Bernoulli cube yields strictly negative definite entropy Hessian throughout the open parameter cube (analytic strict row diagonal dominance). Unique ±collision-relation positive weights thus jointly concave in arbitrary dimension; complete affirmative candidate for the explicitly remaining heterogeneous Case 2 of MO 514729, seven distinct three-bit sums. Main identical-parameter conjecture remains open; no count increment; independent review and external priority pending.
+
 <a name="entry-weak-incomparability-agent51"></a>
 ### Weakly incomparable uncomplemented families (Agent 51)
 
