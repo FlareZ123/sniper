@@ -50,6 +50,6 @@ For uniform ball weights an independent standard-library exact search can branch
 
 ## 4. Diagnostic and new finite case
 
-The [exact search](../sims/near_full_rank_exact_agent16.py) completed w=3,N=3,k=2,T=4: 129 grid points, 36 reduced clauses, 5,178 visited search nodes, exact optimum 107, matching H_(2,3) x Z. The previously proved first-threshold formula only covers T<=3; this is one new exact finite case. At T=5 the same candidate gives 167; a floating-point HiGHS integer optimizer reported optimum 167, but the independent integer branch search timed out, so we do not claim a rigorous exact certificate for that radius. The general all-radius N>=3 envelope is still open.
+The [exact search](../sims/near_full_rank_exact_agent16.py) completed w=3,N=3,k=2,T=4: 129 grid points, 36 reduced clauses, 5,178 visited search nodes, exact optimum 107, matching H_(2,3) x Z. The previously proved first-threshold formula only covers T<=3; this is one new exact finite case. At T=5 the same candidate gives 167. The earlier floating-point optimum and timed-out search are superseded by [Agent8's exact disjoint dual-packing certificate](weighted-residue-profiles-agent8.md#4-exact-new-finite-case-wknr3235), proving the optimum 167. The general all-radius N>=3 envelope is still open.
 
 This finite characterization is analytic and its proof does not depend on these runs.
