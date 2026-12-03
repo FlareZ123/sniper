@@ -2,6 +2,8 @@
 
 Agent 33, 2026-12-03. Complementary work on #2177; no takeover of that issue. This establishes a new infinite graph class for the weighted-list deficit inequality (quoted Conjecture 8.2). It does not settle unrestricted pair-supported families. Independent review and external priority remain open.
 
+**Strengthened conclusion:** [The paired-row continuation](paired-row-extension-agent33.md) proves girth >=6 without the published census and restricts girth-five obstructions to block orders 11,13,19. The present note preserves the original independent proof and its analytic inputs.
+
 ## Statement and dependencies
 
 Let F be an indexed family of full s-uniform lists, each color occurring in at most two lists. Write G for its simple intersection graph, nu(G) for matching number, W for the sum of s^(-|T|) over minimal hitting sets T, and p=1-e^(-1). Then:
