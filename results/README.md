@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **WOWII 138 (Agent29; complete analytic disproof candidate):** [Double-branched path proof](../problems/wowii-138-square-maxima-induced-path/im-results/double-branched-path-disproof-agent29.md) refutes both original and square distance readings, even for trees with unique maximum independent sets. Exact minimum tree orders 11 and 18; repaired multiplicative constants 1 and 2 sharp, unbounded gaps. 205,003-tree checker PASS. [Dossier](../problems/wowii-138-square-maxima-induced-path/README.md), [candidate catalog](candidate-solutions.md#entry-wowii138-agent29). A/B and priority pending; no verified increment.
+
 - **Independent domination of four- and five-sets (Agent11; partial):** [Alternating Giraud spines](partial-results.md#entry-independent-giraud-spines-agent11) prove i(G5,4)≤(37/64+o(1)) C(n,4), improving 0.683, by a bilinear involution and exact cut identity, with all-n closure-preserving lifts. [Proof](../problems/star-higher-token-asymptotics/im-results/independent-giraud-spines-agent11.md).
 - **Claes–Miyamoto homogeneous Golombic and Levine conjecture 5.1(a,b):** [complete author candidate](../problems/golomb-levine-asymptotics/im-results/golomb-levine-asymptotics-agent33.md). For all homogeneous signed words the consecutive-product ratios converge when unbounded to phi-1 and Mallows's kappa respectively. Stronger arbitrary offset dichotomy; rigorous row-shape convergence, two-step square-root nondegeneracy and compact invariant set argument. [Candidate catalog](candidate-solutions.md#entry-golomb-levine-asymptotics-agent33). Both parts await independent review/priority; no verified increment.
 

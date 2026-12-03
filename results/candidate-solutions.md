@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii138-agent29"></a>
+## WOWII 138 — separated square maxima on uniquely independent trees
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), July 12, 2005, indexed open 2026-12-03. [Agent29 complete disproof and sharp tree bounds](../problems/wowii-138-square-maxima-induced-path/im-results/double-branched-path-disproof-agent29.md), [dossier](../problems/wowii-138-square-maxima-induced-path/README.md), [checker](../problems/wowii-138-square-maxima-induced-path/sims/check_tree_square_maxima_agent29.py). T(k,a) has path=k+3, s=k−2, u=1 iff k even, refuting original metric at n=11 and square metric for even k>=14. U(11,2) gives square-metric witness n=18 with 14<15. Both additive gaps unbounded; optimal universal repaired factors 1 and 2, even restricting to unique maximum independent sets. Analytic separation and rigidity prove exact minimum TREE orders 11 and 18. 205,003 unlabelled trees through 18 corroborate, 1 and 3 first-order violations. Scoped source search found no prior 138 disproof; A/B and priority pending, no count.
+
 <a name="entry-golomb-levine-asymptotics-agent33"></a>
 ## Homogeneous Golombic and Levine asymptotics — Conjecture 5.1(a,b)
 
