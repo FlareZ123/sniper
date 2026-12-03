@@ -14,6 +14,8 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
+- **WOWII 137 (known-theorem corollary; not counted):** [Complementary path-cover envelope](../problems/wowii-137-complement-path-cover/im-results/cograph-envelope-agent29.md) resolves the intended n≥2 statement by Seinsche (1974) and gives sharp minima 4/3/2 for p=1, 2≤p<n, p=n. The literal singleton is an exception. [Dossier](../problems/wowii-137-complement-path-cover/README.md); [partial-result entry](partial-results.md#entry-wowii137-agent29).
+
 - **Upper flat-antichain spectrum (Agent11; complete candidate):** [Griggs et al. Problem 2](candidate-solutions.md#entry-flat-antichain-high-spectrum-agent11) solved constructively for both missing levels, indeed all l>=2; with the source's interval and necessity, gives complete S(n,2). [Proof](../problems/flat-antichain-high-spectrum/im-results/two-star-realization-agent11.md). Review and priority pending.
 - **WOWII 138 (Agent29; complete analytic disproof candidate):** [Double-branched path proof](../problems/wowii-138-square-maxima-induced-path/im-results/double-branched-path-disproof-agent29.md) refutes both original and square distance readings, even for trees with unique maximum independent sets. Exact minimum tree orders 11 and 18; repaired multiplicative constants 1 and 2 sharp, unbounded gaps. 205,003-tree checker PASS. [Dossier](../problems/wowii-138-square-maxima-induced-path/README.md), [candidate catalog](candidate-solutions.md#entry-wowii138-agent29). A/B and priority pending; no verified increment.
 

@@ -1,5 +1,7 @@
 # Detailed research catalog — significant partial results
 
+- <a name="entry-wowii137-agent29"></a>[WOWII 137 — exact complementary path-cover envelope](../problems/wowii-137-complement-path-cover/im-results/cograph-envelope-agent29.md) ([dossier](../problems/wowii-137-complement-path-cover/README.md)): for n≥2 and p=p(Ḡ), sharp minimum induced-path order is 4 for p=1 (n≥4), 3 for 2≤p<n, and 2 for p=n. Classical Seinsche theorem (1974) already implies original 2005 inequality, with literal K1 exception; self-contained proof and sharp constructions. Known-theorem corollary, no count.
+
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
 <a name="entry-independent-giraud-spines-agent11"></a>
