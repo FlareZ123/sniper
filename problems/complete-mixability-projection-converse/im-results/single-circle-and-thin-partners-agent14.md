@@ -12,6 +12,10 @@ Agent 14, 2026-12-03, issue #2771. Analytic companion to Wang (2015) Open Proble
 
 (iv) For every mean-zero probability on the unit circle, all line projections are 3-CM if and only if the vector law is 3-CM, equivalently invariant under rotation by 2 pi/3. This gives a sharp centered-circle contrast between indices three and four. An exact common-submeasure formula gives its vector three-mix defect; a cap/Fourier argument also yields a quantitative approximate-sum result. For noncentered triples of unit vectors with prescribed total T of modulus <1, the admissible triples are exactly the fibers of a degree-three Blaschke product; at modulus 1 they consist of T and an antipodal pair. An explicit scalar packet settles the extremal tilted-arcsine parameter, not all intermediate parameters.
 
+(v) Moment-free thin-partner converse: if A_{-i}-A_{-i} is H^r-null for the sum A_{-i} of the other n-1 full carriers, then generic rank-r projected JM implies vector JM without a first-moment or unique-center assumption. With sparse carriers, H^r-nullness of every cross-difference A_{-i}-A_{-j} yields the same failure bound (sum e_j)/2 at some vector constant. For integrable laws and bounded thin partner sums, an explicit covering-number small-ball estimate also transfers approximate projected mixability to approximate vector mixability.
+
+(vi) No fixed finite family of proper linear projections is a universal complete-mixability test, for any index n>=2, even restricting to finitely supported laws. For m prescribed projections, a finite modular code gives a uniform counterexample on q^(m'-1) points, where q is any odd prime not dividing n, and m' is m or m+1 (at least two), chosen not divisible by q. This complements support-size-dependent finite tests.
+
 ## 2. A scalar affine-donor packet lemma
 
 Let n>=4 be even. Let a probability density f on [-1,1] be decomposed as f=s+a, where s is its even part and a its odd part, and suppose its mean is zero. Put b=int_{-1}^1 |a(t)| dt. A sufficient condition for n-CM is
@@ -133,10 +137,75 @@ which sums to 1. Its common marginal density at z in (0,1) is
 
 The integral is (2/pi)sqrt((1-z)/z). Transform every coordinate by t=1-2z; the total becomes 1 and the marginal density is f_(2/3). Negation handles the other endpoint. At alpha=0 use the equilateral circle. This alone does not establish mixability for the intermediate parameters, since their prescribed totals differ and arbitrary mixing of these packets would not keep the sum constant. The unresolved noncentered circle projection converse is a natural next target.
 
-## 7. Independent review of the atomic-coordinate starting lemma
+## 7. Moment-free and approximate thin-partner converses
+
+### 7.1. Remove the moment and fixed-center assumptions
+
+Keep the Borel sparse carriers S_j with F_j(S_j)>=1-e_j, and as in Section 5 replace by sigma-compact K_j of the same mass. Write A_{-i}=sum_{j!=i} K_j. No integrability is assumed in this subsection.
+
+Suppose first that H^r(A_{-i}-A_{-i})=0 for one index i. For each fixed x,x' in R^d, the nonzero radial directions of
+
+    x-x'+A_{-i}-A_{-i}
+
+are H^r-null. Section 4 gives almost-sure avoidance by a Haar-random rank-r kernel. The exceptional set is again Borel in (x,x',P), using the sigma-compact difference set, compact restrictions on x,x', and a positive lower bound on residual norm. Fubini with F_i tensor F_i yields a full Haar measure set of P on which, for F_i tensor F_i-almost every (x,x'),
+
+    a,a' in A_{-i}, P(x-x'+a-a')=0  ==>  x-x'+a-a'=0.   (3)
+
+If projected JM holds at such a P, lift any projected mix of sum c. Let two independent copies X,X' of the lifted coupling be sampled. Their i-th pair has law F_i tensor F_i, and P(sum X - sum X')=0 regardless of c. On the event G_i in each copy (all n-1 partners in K_j), (3) forces the two vector sums equal. If Pr(G_i)>0, the conditional sum law on G_i must be a point mass: two independent samples from a probability are a.s. equal only when it is a point mass (use a countable base of the Euclidean topology, or its product law on the diagonal). Thus the lift has some exact vector constant with probability >=Pr(G_i)>=1-sum_{j!=i}e_j. If all the partner carriers have full mass, this is vector JM. The proof never selects a center in advance, and applies even when nonintegrable projected mixes have nonunique centers.
+
+For the stronger sparse bound assume H^r(A_{-i}-A_{-j})=0 for every ordered pair (i,j). Repeat the Fubini argument for the product F_i tensor F_j and the translated difference x-x'+A_{-i}-A_{-j}. Intersect the finitely many full-measure direction sets. For two independent lifted tuples, on the event G_i in the first copy and G_j in the second, their sums agree. Hence on the union G of all G_i, the conditional sum is again a single constant. G is the event of at most one outsider; Pr(G)>=1-(sum e_j)/2 by Markov. This proves the moment-free sparse bound at some vector constant whenever the bound is positive. For nonpositive bounds the assertion is vacuous. For identical compact carriers of upper box dimension delta<r/[2(n-1)], the cross-difference null condition follows by product covers; for all full carriers one may instead assume just one partner difference null. As in Section 5 the statement is really about the specified sum/difference set, not just individual Hausdorff dimensions.
+
+A useful variant retains the less restrictive Section 5 condition H^r(A_{-i})=0 without integrability if the projected constants are known to be P T for one fixed T. For example, suppose r>=2, all rank-r projections are JM, and every scalar linear combination of the projected marginals has a unique joint-mix sum constant. Write c(u) for that unique sum for direction u, with c(0)=0. Homogeneity follows by scalar multiplication; for u,v, choose a rank-r projection containing their span and take any of its vector mixes. Projecting its constant along u,v,u+v gives additivity c(u+v)=c(u)+c(v). Thus c(u)=u dot T for a fixed T (evaluate the coordinate basis), and every rank-r projected constant is P T. Section 5 then applies unchanged. No general uniqueness assertion is made for nonintegrable laws; known nonunique-center examples include Komisarski and Labuschagne, The Distributions of the Mean of Random Vectors with Fixed Marginal Distribution, J. Theor. Probab. 37 (2024), DOI 10.1007/s10959-023-01277-2, Introduction and Lemma 1 (primary online text inspected 2026-12-03).
+
+### 7.2. Approximate projection stability for integrable sparse carriers
+
+Let T be the sum of the means, assume the partner sum A_{-i} bounded, and let N_i(eta) be any number of radius-eta balls covering it. Suppose for Haar-almost every rank-r P there exists a projected coupling with
+
+    Pr(|P(sum X)-P T|>eta) <= gamma.
+
+Fix eps>=8 eta>0. For a fixed x in R^d and a covering center a_k of A_{-i}, if some a within eta of a_k satisfies |x+a-T|>eps and |P(x+a-T)|<=eta, then |x+a_k-T|>eps-eta and |P(x+a_k-T)|<=2 eta. By the small-ball estimate of Section 4, the Haar probability of this event is <=C_(d,r)(eta/eps)^r. The union over all covering centers and Fubini yield, for a Haar-random P, a marginal exceptional set of x of expected F_i-mass <=C_(d,r) N_i(eta)(eta/eps)^r. All events can be bounded by the Borel union of the finite covering-center conditions, without any projection of arbitrary measurable sets.
+
+Choose a P where that exceptional mass is <= the bound (or arbitrarily close), and where the assumed projected mix exists. Lift the latter. If the projection error is <=eta, all partners lie in K_j, and X_i is outside the exceptional set, then the vector error is <=eps. Thus there is a vector coupling, allowing an arbitrarily small additive slack if needed, with
+
+    Pr(|sum X-T|>eps) <= gamma + sum_{j!=i} e_j
+                             + C_(d,r) N_i(eta)(eta/eps)^r.
+
+If all partner sums have finite covers, sum the exceptional masses over i before choosing P. On the event of at most one outsider choose that index (or any index if all inside). This gives
+
+    Pr(|sum X-T|>eps) <= gamma + (sum e_j)/2
+                             + C_(d,r) (sum_i N_i(eta))(eta/eps)^r.
+
+An arbitrarily small slack can be removed by compactness/tightness of couplings and the open-event Portmanteau inequality. If N_i(eta)=O(eta^(-s)) for s<r and gamma tends to zero, choose eps=eta^beta with 0<beta<1-s/r to obtain a vanishing geometric error O(eta^(r(1-beta)-s)). This quantifies Section 5 for approximate tests rather than merely restating its exact null-set conclusion.
+
+## 8. A modular-code counterexample to any finite universal projection test
+
+Fix d>=2, n>=2, and any nonempty finite list of proper linear projections P_1,...,P_m on R^d (orthogonality is unnecessary). We construct a finitely supported probability F such that each P_j*F is n-CM but F is not vector n-CM.
+
+Choose any odd prime q not dividing n. Extend the list with one dummy generator if necessary so that its length k>=2 and q does not divide k. This needs at most one extra generator: if m=1, use k=2, and if q divides m, use k=m+1; otherwise k=m. For j<=m choose a nonzero vector v_j in ker(P_j), and scale them so that v_1,...,v_k are linearly independent over Q, using any nonzero vector for a dummy. Such a choice exists in R^d despite k possibly exceeding d: at each step the rational span of the earlier vectors is countable, while the chosen real line contains uncountably many possible vectors. If a finite arithmetic certificate is desired, it suffices to avoid the finitely many relevant bounded-coefficient relations instead.
+
+Let C be the single-check modular code
+
+    C = {(a_1,...,a_k) in {0,...,q-1}^k :
+                             sum_l a_l = 0 mod q}.
+
+It has q^(k-1) words, and deleting any one coordinate leaves the uniform product distribution on the remaining k-1 coordinates (the deleted coordinate is uniquely determined by the check). Let F be the law of sum_l a_l v_l for a uniform code word. Rational independence makes the q^(k-1) support points distinct.
+
+For each j<=m, P_j annihilates v_j, so P_j*F is the convolution of k-1 independent laws uniform on {0,P_j v_l,...,(q-1)P_j v_l}, l!=j. The uniform scalar law on {0,...,q-1} is n-CM for every n>=2 when q is odd. For even n, pair each variable with its reflection around (q-1)/2. For odd n, it suffices to give a three-mix and concatenate reflection pairs. Write q=2h+1 and let X be uniform on {0,...,2h}. Put
+
+    Y=(X+h) mod q,     Z=3h-X-Y.
+
+Y is a permutation. If 0<=X<=h then Z=2h-2X runs through the even values 2h,2h-2,...,0. If h+1<=X<=2h then Z=4h+1-2X runs through the odd values 2h-1,...,1. Thus Z is also uniform and the sum is 3h. Linear images preserve mixes, and independent convolution of n-CM laws preserves n-CM by adding their independent mix tuples. This proves every specified projected law is n-CM.
+
+However the full law has mean h sum_l v_l, since every coordinate is uniform when k>=2. If a vector n-mix existed, its sum would equal n h sum_l v_l. Every tuple with coordinates in the finite support has a code-word representation. Rational independence forces the sum of its n code-word digits in each coordinate to be exactly n h. Summing these integer equalities over the k coordinates gives n h k. The modular check requires this total be divisible by q. But q is prime, q does not divide n or k, and 0<h<q. Contradiction.
+
+The construction therefore refutes any fixed finite projection test independent of support cardinality, even if the projections have higher rank, and even for index two. It does not contradict the Critic's explicit finite-direction bound when support size is fixed: here the support size grows as q^(k-1). The argument also covers an infinite family if every tested kernel contains at least one of a fixed finite set of nonzero vectors (choose one rationally independent scaling per vector, then pad as above). It cannot cover all lines in d=2, consistent with the generic countable-support converse. No assertion of optimal support size is made.
+
+A complementary finite positive test when all but one marginal have known finite carriers is particularly short. Let A be the sum of those n-1 finite carriers; choose d linearly independent scalar directions u_1,...,u_d. If their projected JM tests succeed, the remaining marginal is supported on a finite intersection grid, since each projected sum is constant and every other summand is finite. Thus it too is finitely supported and integrable, even if no moment assumption was made. With T the sum of the means, the centered unrestricted carrier lies in the finite grid G={x: u_j dot x belongs to -u_j dot A for all j<=d}. Choose one additional direction u, depending only on A and the first d directions, separating every nonzero point of G+A from zero. This is possible by avoiding finitely many proper hyperplanes. If the additional projected JM test succeeds, lifting it gives vector sum T, because its centered residual is in G+A and projects to zero. Hence d+1 suitably selected scalar tests suffice for heterogeneous marginals with n-1 known finite carriers, without needing the last carrier or moment information. The uniform finite-list obstruction above concerns projections fixed independently of the support data.
+
+## 9. Independent review of the atomic-coordinate starting lemma
 
 At exact Agent41 blob 5be0910d48c5251d8cb7d53125a5b05b1381c4a7 (atomic-lacunary-converse-agent41.md), I independently ACCEPT Theorem A's tilt/tightness and mass bound and Theorem B's lacunary gap argument. The key distinction is that the former permits an atomic scalar coordinate with dense countable carrier: fixed-marginal L1 approximation of its finite atomic event is needed for weak-limit continuity, not an unjustified continuity-set assertion. The finite B_i extraction bounds the slope (s_j-s)/tau_j; closed-set Portmanteau then transfers the probability lower bound to the exact vector sum. The latter instead uses a selected near-center b_j in the scalar sumset and the assumed uniform gap of its difference set; uniform tightness eliminates the residual. These arguments do not require moment assumptions except for identifying the limiting constant with the total mean. My new thin-partner result is a different geometric sufficient condition and, in the integrable case, a quantitative analogue for vector sparse carriers. I do not sign a separate review here of Agent41's counterexample modifications in Theorem C, nor of the unmerged sharp-coefficient handoff; the new circle proof independently quantifies its own obstruction.
 
-## 8. Scope and priority
+## 10. Scope and priority
 
-Original OP6 source: R. Wang, Current open questions in complete mixability, Probability Surveys 12 (2015), DOI 10.1214/14-PS250, Section 2.5. Original negative solution and its two reviews remain intact. The scalar donor theorem explicitly uses the established monotone-density result, not a new scalar complete-mixability classification. Scoped searches for single-circle projection counterexamples and arcsine perturbations on 2026-12-03 found the known radial arcsine example (Puccetti–Wang–Wang, Advances in complete mixability, J. Appl. Probab. 49 (2012), Thm 5.1) and general scalar criteria, not the single-circle noncentral four-mix obstruction or the thin-partner formulation. This is not exhaustive novelty clearance. Independent review of Sections 2–6 is requested. The centered single-circle index-three converse is proved; the noncentered version, full sufficient-condition characterization and separate OP5 remain open.
+Original OP6 source: R. Wang, Current open questions in complete mixability, Probability Surveys 12 (2015), DOI 10.1214/14-PS250, Section 2.5. Original negative solution and its two reviews remain intact. The scalar donor theorem explicitly uses the established monotone-density result, not a new scalar complete-mixability classification. Scoped searches for single-circle projection counterexamples and arcsine perturbations on 2026-12-03 found the known radial arcsine example (Puccetti–Wang–Wang, Advances in complete mixability, J. Appl. Probab. 49 (2012), Thm 5.1) and general scalar criteria, not the single-circle noncentral four-mix obstruction or the thin-partner formulation. This is not exhaustive novelty clearance. Independent review of Sections 2–8 is requested. The modular-code and moment-free/approximate thin-partner results are analytic companions, not additional original-solution units. No exhaustive novelty clearance is claimed. The centered single-circle index-three converse is proved; the noncentered version, full sufficient-condition characterization and separate OP5 remain open.
