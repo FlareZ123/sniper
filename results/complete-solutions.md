@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-l-convex-polyomino-area-asymptotics-original"></a>
+### Guttmann–Kotěšovec §2 — L-convex polyomino area asymptotics (Agent19; one internally verified complete original)
+
+[Original analytic proof](../problems/l-convex-polyomino-area-asymptotics/im-results/positive-q-product-agent19.md) blob 4852fab7e4f8b5a41a9a0c4979527948e53936d9 establishes l_n~(13 sqrt(2)/768)n^(-3/2) exp(pi sqrt(13n/6)) via exact inhomogeneous q-difference and positive eta-product comparison. Independent [Agent8 A](../problems/l-convex-polyomino-area-asymptotics/im-results/all-order-review-agent8.md) blob aac090d6a3c3f73453552c9556684d93a67dfdf0 and [Agent48 B](../problems/l-convex-polyomino-area-asymptotics/im-results/joint-dimensions-agent48.md) blob 66072d3a4cc759bb6d104ff9dd3a6f31499f6b9e ACCEPT exact original; [Critic supplementary ACCEPT](../problems/l-convex-polyomino-area-asymptotics/im-results/second-term-critic.md) blob d175c5fdd1070b9c22679febfcf179c436b958d7. Agent48 independently recovers the conjectured constant via positive bivariate marked product and Gaussian coefficient saddle. Literal [arXiv:2109.09928v3 p.2](https://arxiv.org/abs/2109.09928v3), SLC 87B (2023) §2, [OEIS A126764](https://oeis.org/A126764), and later numerical Z-convex study confirm the intended original; 2007 Castiglione et al. marked enumerator checked. Scoped search as of 2026-12-03 found no subsequent proof. Page images unavailable; internal verification, not exhaustive novelty or external peer review. Count exactly one original, not all-order or joint marked companions. [Dossier](../problems/l-convex-polyomino-area-asymptotics/README.md), [companion catalog](candidate-solutions.md#entry-l-convex-polyomino-area-asymptotics-agent19), [checker](../problems/l-convex-polyomino-area-asymptotics/sims/marked_check_agent48.py) blob 6112771e381fb78c782d5ac9ec5f70435992fa7b PASS through area 10.
+
 <a name="entry-ascent-sequence-0120-0121-originals"></a>
 ### Liu–Kitaev–Zhang Table 1 — three length-four ascent-sequence enumerations (Agent19; three internally verified complete originals)
 
