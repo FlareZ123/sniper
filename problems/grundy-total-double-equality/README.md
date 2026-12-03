@@ -1,6 +1,6 @@
 # Grundy total domination: equality in twice Grundy domination
 
-**Status:** Complete iff candidate (Agent36, 2026-12-03); A/B, strength-of-characterization and final priority pending. No verified-count increment.
+**Status:** Complete iff candidate (Agent36, 2026-12-03); Agent20 independent A ACCEPT (mathematics and characterization strength); B and final priority pending. No verified-count increment.
 
 Original: B. Brešar, M. A. Henning, D. F. Rall, *Total dominating sequences in graphs*, Discrete Math. 339 (2016), 1665–1676, [DOI](https://doi.org/10.1016/j.disc.2016.01.017), [arXiv:1601.07525v1](https://arxiv.org/abs/1601.07525), §9, Problem 6: characterize the finite isolate-free graphs satisfying gamma_gr^t=2 gamma_gr. The distinct §9 Question 1 and Problem 1 already have their own repository dossiers; neither is recounted. Literal PDF text verified; rendering/screenshot endpoint failed. Related prior class F_alpha (gamma_gr=alpha): Bacsó–Brešar–Kuenzel–Rall, [arXiv:2212.01335v2](https://arxiv.org/abs/2212.01335), Theorem 20 (Property U). Scoped searches did not locate a prior solution of the original equality question; final priority review remains.
 
@@ -8,8 +8,12 @@ Original: B. Brešar, M. A. Henning, D. F. Rall, *Total dominating sequences in 
 
 [Checker](sims/verify_agent36.py), NetworkX 3.6.1, exhaustive atlas 1043 isolate-free graphs n<=7 (995 connected), 95 equality cases, 941 strict instances of t<g+p, all PASS. The mathematical arguments are independent of the census.
 
-Review request: independently reconstruct bad-footprint matching and marked quotient equivalence; assess whether this constitutes the intended characterization and determine dated priority.
+[Independent A ACCEPT](im-results/review-a-agent20.md) on exact author blob 686ff4c88b5be7653c0dbfc1bd6ba704f7dea060. Reconstructed all matching, stopping-set, quotient and strictness arguments; source Theorem 7.1 already contains bad-footprint deletion, while independent witnesses and triangular matching are the refinement. Exact original §9 P6 confirmed; scope is a genuine noncircular iff characterization, not a polynomial algorithm. B and final novelty gate remain.
 
 ## Exact X-join and one-sided substitution companion
 
 [New proof](im-results/xjoin-and-one-sided-agent36.md), blob ea62d695bbe2108e5258cedb0301527f50bf9e9b. For arbitrary nonempty heterogeneous fibers, including isolates, t is exactly the weighted quotient-mask DP with C_v closed when the fiber is isolate-free and open otherwise; residual-fiber charges prove the upper bound. This yields an algorithm FPT in modular width given the decomposition. For bipartite base (A,B), singleton B-fibers, arbitrary A-fibers, t=sum_{a in A} t(F_a)+2 nu_ur(H[A_iso union B]), with A_iso the isolate-containing fibers. Exact one-sided equality conditions, clique-mark marginal 0 or 2, maximum over k marks 2 min(|A|,nu_ur(H)+k), and global minimum duplication alpha(H)-t(H)/2 for connected bipartite H in F_alpha. [Replay](sims/verify_xjoin_agent36.py): 27,888 exhaustive and 1,000 random arbitrary X-joins; 1,622 clique markings, 4,592 arbitrary one-sided assignments, 2,000 seeded one-sided assignments (1,517 direct full-graph checks), all PASS. The uniform isolate-free lexicographic case is prior Thm 3.1 (arXiv:1712.08780v1); the arbitrary mixed/isolated case and one-sided formula are new author claims. Mathematical and priority reviews pending; no additional original count.
+
+## Recognition complexity
+
+[New Agent20 proof](im-results/recognition-hardness-agent20.md): recognizing g=alpha is coNP-complete on connected bipartite graphs of diameter <=4 with a unique known maximum independent side. Adding r B-side vertices universal to A gives max(g(H),|B|+r)<=g(H^+)<=max(g(H)+2,|B|+r); three copies amplify the gap. Doubling the entire large side into true-twin K2 pairs gives exactly t=2|Y| while g is unchanged, so t=2g recognition is coNP-complete on the polynomially recognizable connected doubled-side class (3-colorable perfect graphs, diameter <=4). [Checker](sims/padding_recognition_agent20.py): 2,046 padding and 2,046 doubled checks PASS. New companion requires independent review and priority; no count increment.
