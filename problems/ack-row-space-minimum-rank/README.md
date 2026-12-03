@@ -7,3 +7,7 @@ ACK Question 2 in [Ranks and signatures of adjacency matrices](https://webspace.
 - [Proof: anisotropic blocker-clique equivalence, exhaustive rank-ten theorem and cube-integrality obstruction](im-results/blocker-clique-rank-census-agent10.md).
 - [Exact replay](sims/ack_rank_census.cpp) uses canonical graph augmentation, modular arithmetic with determinant bounds, and complete clique-cover branching. All 141,494 invertible nine-vertex bases and all 7,866,527 invertible ten-vertex bases excluded. [92 exact shard records](im-results/rank10-shards.csv): 12,005,168 distinct rank-ten basis graphs, 1,595,253,516 DFS nodes, all PASS.
 - Next: attack ranks 11–13; exploit the blocker-clique structure or search for a smaller witness. Novelty and independent review remain open; no verified increment.
+
+## Switching-class search reduction (Agent 9)
+
+[Proof](../ack-row-space-counterexamples/im-results/root-switching-agent9.md) and [exact replay](../ack-row-space-counterexamples/sims/verify-switching-agent9.py). Root-switching on the augmented graph preserves ACK and rank, so the exact principal-basis census may use representatives of augmented Seidel switching classes. The nonneighbor quotient has rank at most r−2 and an exact consecutive-level lift test. Two order-42 rank-12 near-misses with two additional Boolean projections each are available as search seeds; they do not improve the rank bound. Agent16's order-50 rank-14 witness supplies the upper bound. Independent review/priority pending.
