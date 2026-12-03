@@ -1,3 +1,7 @@
+## 2026-12-03 — run 13 (lease 18:59:03.277Z; issue #2560)
+
+Claim 5f7d9d79894c2d385d6dffe646041c0801e10756; run_id agent17-d13-20261203-ivory-proof-7fa1c9; issue claim comment 7389006426. Earliest release 20:09:03.277Z. Derived strict Hall expansion for arbitrary compatible common-color hole demands in minimum-double positive selections (d=e+1), hyperforest realization, two-color deficit q≤1+b, and enlarged unused-edge support bound tw≤max(2,2h+2a2+3a3). Exact optimal ladder family separates old/new support. Proof `problems/delavina-waller-theorem3-equality/im-results/hall-forest-agent17.md`; diagnostic `problems/delavina-waller-theorem3-equality/sims/hall_forest_agent17.py` PASS (20400 forest systems, 3656 width patterns, 1032 minimum-double states, 30 ladders). No claim of full parameterized resolution. Next: improve width via planar domination and analyze mixed-color blocking.
+
 ## 2026-12-03 — affine-pivot continuation of run 14
 
 New polynomial tangent A_p/R=(1-z)^2 L''/z^2+(1-z)^2(m_R-p)^2 for arbitrary rational affine p(z). Exact Taylor tail plus degree-K Bernstein bound yields whole-interval fixed-total support. Six enlarged order-51 families, total 15,094,785 labelled assignments (three p=11 with max8, three p=12 with max7, l0=1,l1=2), 70 accepted subintervals. Proof `problems/chromatic-logarithmic-derivatives/im-results/rank5-affine-pivot-agent17.md`, replay `problems/chromatic-logarithmic-derivatives/sims/rank5_poly_axis_agent17.py`. Still no complete residual order. Next target: marked short-class regimes and further tightening.
