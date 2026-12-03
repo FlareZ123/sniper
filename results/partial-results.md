@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii317-parity-agent22"></a>
+### WOWII 317 — sharp parity and induced-tree ratio (Agent22)
+
+[Proof](../problems/wowii-317-complement-edge-wtd/im-results/parity-sharp-private-neighbors-agent22.md), [dossier](../problems/wowii-317-complement-edge-wtd/README.md), [diagnostic](../problems/wowii-317-complement-edge-wtd/sims/check-parity-agent22.py). Sharp minimal-TDS missing-edge lower bounds q≥k(k−2)/2 for even k, q≥(k²+2k−5)/2 for odd k, with equality classifications. Exact maximum upper total domination at fixed q; non-WTD connected graphs satisfy 6t≤5q, equality exactly universal joins of P5. 995 connected atlas graphs and 29 explicit witnesses PASS. Original 317 externally resolved by Gebendorfer (July 28, 2026); companion review and priority pending, no original-count increment.
+
 <a name="entry-common-tiling-circuit-agent34"></a>
 ### Higher-dimensional common tiling — arbitrary one-relation domino systems (Agent34)
 

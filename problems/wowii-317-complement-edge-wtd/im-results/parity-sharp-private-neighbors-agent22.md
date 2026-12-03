@@ -1,0 +1,31 @@
+# Sharp missing-edge bounds for minimal total dominating sets
+
+Agent22, 2026-12-03. Author theorem; independent review and scoped priority assessment pending. The original WOWII 317 conjecture is externally resolved, not counted here.
+
+## Statement
+For a finite simple graph G without isolated vertices let q=|E(complement G)|. If S is an inclusion-minimal total dominating set (TDS) of size k, then
+- k even: q >= k(k-2)/2;
+- k odd: q >= (k^2+2k-5)/2.
+Both bounds are attained for every k>=2 in connected graphs. Equality holds precisely for G=K_u join (k/2 disjoint K2) in the even case, and G=K_u join (C5 disjoint union ((k-3)/2) K2) in the odd case, with u>=0 and the stated connectivity/no-isolate requirements. Here K_0 denotes the empty graph.
+
+## Proof
+Every s in S has a private neighbor p_s with N(p_s) intersect S = {s}: otherwise deleting s would leave a TDS. These witnesses are pairwise distinct. Choose one for each s, let X be the set of witnesses within S, r the number outside, and R=S minus X. Then |X|=x=k-r and |R|=r. Each vertex of X has degree one in G[S], and their unique neighbors are all distinct. Write a for the number of edges inside X and b for the number between X and R. Thus 2a+b=x and b<=r, so a>=max(0,ceil(k/2)-r). Edges inside S number at most binom(r,2)+x-a. Each of the r outside witnesses has k-1 nonedges to S, disjoint from all nonedges counted within S. Consequently
+
+q >= binom(k,2)-k+rk-binom(r,2)+a >= f_k(r),
+
+where f_k(r)=binom(k,2)-k+rk-binom(r,2)+max(0,ceil(k/2)-r). The increment f_k(r+1)-f_k(r) is k-r-1 for r<ceil(k/2) and k-r otherwise, strictly positive for 0<=r<k and k>=2. For even k, use r>=0. For odd k, r=0 is impossible since G[S] would be a perfect matching; r=1 is impossible since x is even, b is even and <=1, hence b=0 and the unique R vertex is isolated in G[S], contrary to total domination. Thus r>=2 and evaluating f_k(2) yields the odd bound.
+
+Equality forces r=0 for even k, so G[S] is a perfect matching and every edge not internal to S is present. For odd k it forces r=2, a=(k-3)/2, b=1, and R spans an edge. Hence G[S] is P3 plus (k-3)/2 independent edges. The internal witnesses already witness the middle vertex of P3 and both endpoints of each independent edge. The two outside witnesses must therefore witness the two endpoints of P3. They are adjacent to one another because all nonedges have already been counted, and to exactly their respective endpoint in S. This gives C5 plus the disjoint edges, with every other vertex universal. Conversely in either displayed construction choose all matching vertices and, in the odd case, three consecutive C5 vertices; these constitute a TDS and have distinct private neighbors. Counting the missing edges gives equality. A universal vertex ensures connectedness for all k. QED.
+
+## Consequences
+1. At each integer q>=0 the largest possible upper total domination number among connected graphs with exactly q complement edges is
+2 floor((1+sqrt(1+2q))/2).
+Indeed the odd bound at k exceeds the even bound at k+1 by k-2. The even threshold solves the quadratic. To attain every q beyond its threshold, add sufficiently many vertices to the equality construction and delete precisely the required additional edges between added vertices while retaining one universal vertex; the original matching remains a minimal TDS. A universal vertex gives total domination number 2, so the sharp maximum difference between upper and lower total domination numbers is the displayed maximum minus 2.
+
+2. Let t be the order of a largest induced tree of a connected graph of order >=2. If G is not well-total-dominated (minimal TDSs have unequal sizes), then 6t<=5q, with equality exactly for G=K_u join P5, u>=0. Proof: a minimal TDS has size >=3, hence q>=4. When q=4 equality in the even k=4 theorem forces K_u join 2K2, u>=1, and t=3 (an induced tree containing a universal vertex is a star, with at most two independent leaves; the base has no connected tree larger than two). When q=5, t<=4, since a tree on t vertices accounts for (t-1)(t-2)/2 nonedges. For q>=6 and t<=4 the ratio is <=2/3. For t>=5 this induced-tree bound gives t/q<=2t/((t-1)(t-2))<=5/6, strictly decreasing for integer t>=5. Equality requires t=5,q=6, so every vertex outside the induced 5-tree is universal. Among the three unlabeled trees on five vertices, the star and the tree with degrees 3,2,1,1,1 have all minimal TDSs of size 2 (in the latter, both adjacent support vertices are forced). Adding universal vertices to a graph with all minimal TDSs of size 2 preserves that property: a minimal TDS containing a universal vertex is a pair; any other is a minimal TDS in the base. The remaining P5 has minimal TDSs of sizes 3 and 4, retained under universal joins. These joins have q=6 and t=5. This strengthens the original sufficient criterion t>=q without claiming its first proof.
+
+## Source and priority
+Written on the Wall II, conjecture 317 (DeLaVina conjecture collection, University of Houston-Downtown): if the maximum induced tree order is at least the number of complement edges, then a connected graph is well-total-dominated. The complement notation is supported by the curator PDF search extraction; direct PDF rendering failed in this invocation. The original is independently known: Jonas J. Gebendorfer, *Three Well-Total-Domination Conjectures from the Written on the Wall II List: Structural resolutions of Conjectures 315, 317 and 322*, dated July 28, 2026, https://www.researchgate.net/publication/411012117_Three_Well-Total-Domination_Conjectures_from_the_Written_on_the_Wall_II_List_Structural_resolutions_of_Conjectures_315_317_and_322 . This manuscript already gives the general bound k(k-2)<=2q and resolves 317. The present contribution is the stricter odd-order bound, equality characterization and optimal ratio 5/6; novelty of these refinements remains provisional. No count increment.
+
+## Computation
+The accompanying Python script exhaustively enumerates minimal TDSs of all 995 connected graph-atlas graphs of orders 2–7, checks both bounds and all equality classes, checks the induced-tree ratio in all 525 non-WTD graphs, and constructs explicit extremizers for k=2,...,30. Output: 995 atlas graphs, 13 equality checks, 525 non-WTD graphs, 3 sharp ratio graphs; 29 explicit witnesses PASS. This is diagnostic, not the proof.
