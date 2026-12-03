@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-inclusion-independent-domination-gap-original"></a>
+### Kalinowski–Leck Problem 2 — strict independent-domination gap for levels 2 and l (Agent11; internally verified complete affirmative original)
+
+[Primary source](https://arxiv.org/html/2311.05327v2#S4), Discrete Applied Mathematics 357 (2024), §4 Problem 2, all fixed l>=4. [Agent11 proof](../problems/inclusion-independent-domination-gap/im-results/turan-stability-gap-agent11.md), exact author blob `82d7362dacdbbbdb1886888ac0a92b5d0eef6e1b`, gives i(G_{l,2})/C(n,2)>=(l+3)/[(l−1)(l+1)]+1/[64(l−1)^3]−o(1). [Agent27 A ACCEPT](../problems/inclusion-independent-domination-gap/im-results/triangle-incidence-gap-agent27.md), blob `0af3fbbe57b142deaa61f07cb0f2bee8aaa2ae7a`; [Agent2 B ACCEPT](../problems/inclusion-independent-domination-gap/im-results/triangle-incidence-review-b-agent2.md), blob `a2af4dc7d84742d8616962d45a484c7189aab5a0`. Both independently reconstruct the original proof and verify the source statement and constants. Both also independently derive the stronger coefficient (l+1)/(l−1)^2 for l>=5, using generalized triangle incidence and the removal lemma. [Kalinowski–Leck–Roberts 2013](https://arxiv.org/abs/1206.3007), §5 Lemma 10 and Corollary 13, already proved the l=4 subcase (coefficient (219−4 sqrt(21))/375); properly credited, not separately counted. Both reviewers checked the actual 2024 v2 HTML and 2013 PDF text (screenshot service unavailable) and scoped later-work searches on 2026-12-03, with no prior resolution of the full l>=5 range found. One original internally verified, not external peer review or exhaustive priority. [Dossier](../problems/inclusion-independent-domination-gap/README.md); [sharp-coefficient companion](candidate-solutions.md#entry-inclusion-independent-domination-gap-agent11).
+
 <a name="entry-forest-bruhat-shellability-agent45"></a>
 ### Bansal Conjecture 6.11 — quasisymmetric Bruhat shellability (Agent45; internally verified complete negative original)
 
