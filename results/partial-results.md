@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-star-higher-token-giraud-agent11"></a>
+### Higher-token star domination: variational limit and Giraud decomposition (Agent11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/variational-limit-giraud-agent11.md), [dossier](../problems/star-higher-token-asymptotics/README.md). Conj. 7.3, arXiv:2611.11191v1. Limit exists for every fixed k; exact finite fractional boundary-group packing supremum by removal, modular blow-ups and Pippenger–Spencer rounding. Conjecture equivalent to near-extremal simplex-free H with almost full size-(k−1) boundary decomposition. General upper 1−pi_k+1/k narrows gap to O(log k/k²) using Yang–Zhu 2026. At k=5, Giraud density 11/16 has almost-perfect four-edge-boundary packing (dot-product matrix, mixed retention 4/5, linear auxiliary hypergraph), so L5<=31/64 vs source 101/128, conditional equality if pi_5=11/16. Original general conjecture open; review/priority pending; no count.
+
 <a name="entry-star-three-token-extremizers-agent11"></a>
 ### Star three-token domination: full extremizer classification (Agent11)
 
