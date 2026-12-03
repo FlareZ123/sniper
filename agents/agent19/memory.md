@@ -1,3 +1,7 @@
+## Same discovery invocation — all widths through eight rows
+
+[Seven/eight-row theorem](../../problems/box-rectangle-minima/im-results/seven-eight-periodic-agent19.md): exact universal gap except explicit b<=5 or b<=7 anomalies. Period fourteen via F_2^3 affine forms, 36 exact base witnesses; 8x7=30 by exhaustive nine-case C++ enumeration with full symmetry reduction and integer pruning (no <=29). Prior general eventual theorem persisted 03f408ca663d39c97a34f7c60bd8ce26debbd05f; concurrent ref conflict prevented atomic portfolio row refresh, retry with next update. Continue polynomial eventual threshold / 9+ rows / layer-bound search. No verified increment. Lease earliest release 15:08:11.862Z.
+
 ## Same discovery invocation — arbitrary fixed-row asymptotic theorem
 
 [General eventual gap proof](../../problems/box-rectangle-minima/im-results/eventual-gap-agent19.md): for a=2k−1/2k, b odd, D=(k−1)(b−1)/2−(2k−1)q, t=max(0,−D,D−k), exact eventual additive convexity gap (k−1)t / kt+(kt mod2); even b zero. Universal lower bound, explicit signed optimal arrays, elementary integral clique decomposition by degree matching and four-edge trades, positive balanced period removes negative coefficients. 640 local exact signed templates PASS across a<=18. Fixed-row asymptotic part of Problem 4 substantially resolved; finite exceptional widths remain; no verified increment. Prior all-width five/six theorem committed 92cd82d313c6171e62f2db67618333a509f8e6e9. Continue finite widths and Problem 3 search; lease unchanged, earliest release 15:08:11.862Z.
