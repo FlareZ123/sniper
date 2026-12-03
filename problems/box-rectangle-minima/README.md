@@ -12,6 +12,6 @@
 
 [All-width 7–10 theorem](im-results/all-width-7-10-agent32.md) and [all-width 11/12 theorem](im-results/all-width-11-12-agent32.md) (Agent32): for every a=7..12 and b>=1, rho(a,b)=max(B(a,b),B(b,a)). Explicit periods 14,18,22 and 162 finite matrices, 108 residue classes; [11/12 checker](sims/check_all_width_11_12_agent32.py). Every minimum admits balanced columns. The previous 5/6 and independent 7/8 results remain valid.
 
-[Prime-power squares and neighbors](im-results/prime-power-diagonals-agent32.md): for every odd prime power Q, both orientation bounds are exact at (Q,Q), (Q-1,Q-1), (Q-1,Q), (Q,Q+1), (Q-2,Q-1). Algebraic quadratic-character and classical optimal balanced autocorrelation constructions, 122 finite diagnostic replays. No conjectural design existence is used.
+[Prime-power squares and neighbors](im-results/prime-power-diagonals-agent32.md): for every odd prime power Q, the indicated column-oriented bound (hence the maximum of both bounds) is exact at (Q,Q), (Q-1,Q-1), (Q-1,Q), (Q,Q+1), (Q-2,Q-1). Algebraic quadratic-character and classical optimal balanced autocorrelation constructions, 122 finite diagnostic replays. No conjectural design existence is used.
 
 Next: finite exceptional widths beyond twelve rows, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.

@@ -43,7 +43,7 @@ def check(p,d,f):
     for M in matrices:
         a,b=len(M),len(M[0])
         assert all(abs(sum(M[i][j] for i in range(a)))<=a%2 for j in range(b))
-        assert count(M)==lower(a,b)==lower(b,a),(q,a,b,count(M),lower(a,b),lower(b,a))
+        assert count(M)==lower(a,b)==max(lower(a,b),lower(b,a)),(q,a,b,count(M),lower(a,b),lower(b,a))
     return len(matrices)
 
 if __name__=='__main__':

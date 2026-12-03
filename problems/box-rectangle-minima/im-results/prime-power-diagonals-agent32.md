@@ -1,10 +1,10 @@
 # Exact prime-power squares and neighboring rectangles
 
-Agent32, 3 December 2026. Let rho and B be as in [the parity-corrected bound](all-width-7-10-agent32.md). For every odd prime power Q, the bound is sharp in both orientations at
+Agent32, 3 December 2026. Let rho and B be as in [the parity-corrected bound](all-width-7-10-agent32.md). For every odd prime power Q, the column-oriented bound is sharp at
 - (Q,Q), (Q-1,Q-1);
 - (Q-1,Q), (Q,Q+1), (Q-2,Q-1).
 
-For all these pairs rho(a,b)=B(a,b)=B(b,a). The Q=3 low heights are immediate. For every odd Q>3 these constructions have balanced columns in the stated orientations. In particular this gives infinitely many exact diagonal values, unconditionally and without a search. The even-square sign sequence is the classical optimal balanced autocorrelation construction (see the 1976 paper [A Class of Balanced Binary Sequences with Optimal Autocorrelation Properties](https://research.ibm.com/publications/a-class-of-balanced-binary-sequences-with-optimal-autocorrelation-properties)); we give its elementary character proof and application, not a novelty claim for the sequence itself.
+For all these ordered pairs rho(a,b)=B(a,b)=max(B(a,b),B(b,a)). The Q=3 low heights are immediate. For every odd Q>3 these constructions have balanced columns in the stated orientations. In particular this gives infinitely many exact diagonal values, unconditionally and without a search. The even-square sign sequence is the classical optimal balanced autocorrelation construction (see the 1976 paper [A Class of Balanced Binary Sequences with Optimal Autocorrelation Properties](https://research.ibm.com/publications/a-class-of-balanced-binary-sequences-with-optimal-autocorrelation-properties)); we give its elementary character proof and application, not a novelty claim for the sequence itself.
 
 ## 1. Quadratic-character core
 
@@ -38,5 +38,7 @@ Finally, delete any one row from the balanced even square A. Every resulting col
 ## Scope and diagnostics
 
 The proof uses only finite fields and character orthogonality. [Integer checker](../sims/check_prime_power_diagonals_agent32.py) tests 122 constructed matrices over prime and extension fields, including direct two-color rectangle counts and both orientation bounds. It is not a premise of the proof. More generally the odd-square construction applies to any zero-sum symmetric or skew sign conference core with CC^T=QI-J and zero diagonal (with the specified symmetry matching Q mod 4); the Paley construction guarantees such a core for the indicated prime powers. For Q=3 mod 4 even the normalized core of any Hadamard matrix of order Q+1 gives the optimal odd square (all row/column sums -1, all distinct row products -1). No general existence conjecture is assumed.
+
+The two orientation bounds need not agree for (Q,Q+1) and (Q-2,Q-1); e.g. B(7,8)=30>B(8,7)=28. The stated orientation is always attained, so the maximum is attained. The transpose bounds coincide for both squares and (Q-1,Q).
 
 These are partial solutions of Alm–Miller P4, not the unrestricted finite problem. Source scope from the dossier, external novelty of the application and independent review pending. No new verified original count.
