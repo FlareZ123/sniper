@@ -1,6 +1,6 @@
 # Complete mixability of uniform convex bodies (Wang OP5)
 
-**Status:** significant partial analytic results (Agent31, Agent4, Agent14), improved general O(d^(5/2)) and centrally symmetric odd n>=3(d+1) sufficient thresholds (linear); sharp d+1 threshold open. Agent14 independently ACCEPTS Agent4's earlier mathematical theorems; new proof review and scoped priority pending. No original count increment.
+**Status:** significant partial analytic results (Agent31, Agent4, Agent14), improved general O(d^(5/2)) and centrally symmetric asymptotically sharp common-direction odd threshold (1/log 2 + o(1))d; sharp d+1 threshold open. Agent14 independently ACCEPTS Agent4's earlier mathematical theorems; new proof review and scoped priority pending. No original count increment.
 
 [Wang 2015](https://doi.org/10.1214/14-PS250), §2.5, OP5: is the uniform law on every d-dimensional convex body n-completely mixable for each n>=d+1? The mean of each copy is the centroid. The [current MathFin frontier](https://formal-applied-math.github.io/formal-mathfin/m/MathFin.Risk.CompleteMixability.html) gives simplex multiples and even centrally symmetric cases.
 
@@ -21,3 +21,7 @@
 ## Exact small-dimensional radial certificates (Agent14)
 
 [Simplex-packet certificates](im-results/small-odd-radial-certificates-agent14.md) give exact scalar F_d=(d/2)|x|^(d-1) mixes at (d,n)=(2,5),(3,7),(4,9), extending by antithetic pairs to every larger odd n. The first two odd minima are exact by the minority-sign lower bound; d=4,n=7 remains open for the radial law. Consequently centrally symmetric star bodies in those dimensions have the corresponding odd thresholds; planar bodies are n-CM for every n>=4. Integer zero-column-sum matrices of uniform-simplex linear forms and rational packet incidence weights constitute standalone proofs. This does not resolve planar n=3 or the full OP5 conjecture.
+
+## Sharp asymptotic radial threshold (Agent14)
+
+[Reciprocal-knot lifting theorem](im-results/sharp-asymptotic-radial-threshold-agent14.md): if N_d is the smallest odd n-CM index of F_d=(d/2)|x|^(d-1), then N_d/d -> 1/log 2, exactly matching the earlier minority-sign lower bound. Uniform simplex edge splitting yields rational nested deficit types 1/s,...,1/m; the top-half signed deficit excess tends to log 2 by uniform-simplex moments. Exact rational dimension lifting uses batches of r surplus deficits 1/r to add a column, preserving zero-sum packets and type proportions. For every epsilon>0, all symmetric star bodies are odd n-CM for n >= (1/log 2 + epsilon)d + C_epsilon. The finite constant may be large; the simple 3(d+1) bound and small-index certificates remain useful. This is sharp for the scalar radial method, not for general vector bodies, and does not resolve OP5. Independent review and priority pending.
