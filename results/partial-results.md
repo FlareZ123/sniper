@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-general-star-asymptotic-agent45"></a>
+### Lee consecutive-star decomposition — asymptotically sharp general-graph threshold (Agent45)
+
+[Analytic proof](../problems/multipartite-consecutive-stars/im-results/general-graph-asymptotic-agent45.md), blob 31b271e0987c16c3df26f289391398ef5f11a39e; [integer interval checker](../problems/multipartite-consecutive-stars/sims/general_star_bounds_agent45.cpp), blob f58223a32aaea1c7a082065ab2df0c60f96564b8. Lee arXiv:2611.24973v1 §6(ii): k²<=c_k<=min(4k(k−1)−3,k²+9k−14,2k²+5); hence c_k/k²→1. Arbitrary-offset orientation via maximal (2k−2)-tree-connected induced blocks, sparse quotient and reverse absorption, plus Hasanvand's published modulo-k bounded-outdegree theorem. Independent max-cut and bipartite list avoidance: exact arithmetic profiles yield c_3<=17, c_4<=29, c_5<=45, c_6<=69, c_7<=93, c_8<=121; 168,184,298 interval profiles k=3..70 PASS. Exact general threshold and c_3=9 remain open. No reliance on recent Jafari preprint. Independent review and scoped priority pending; no verified increment.
+
 <a name="entry-achour-tree-gap-agent7"></a>
 ### Achour degree-spread conjecture — sharp tree gap (Agent7)
 
