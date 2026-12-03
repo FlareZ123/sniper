@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-minimal-cayley-independence-ratio-agent32"></a>
+### Babai — arbitrarily small independence ratio of minimal Cayley graphs
+
+**Complete affirmative analytic candidate; A/B and final source/priority pending.** [Exact target and source](../problems/minimal-cayley-independence-ratio/README.md), Davies–Hatzel–Yepremyan [arXiv:2608.06254v1 Conj.3](https://arxiv.org/html/2608.06254v1#S3). [Proof](../problems/minimal-cayley-independence-ratio/im-results/direct-power-spectral-agent32.md): diagonal point-stabilizer tuples with one private exceptional n-cycle coordinate yield irredundant generators. Mean coefficient second moments and a commuting C*-quotient matrix compression show liminf_m lambda_min >= −floor((n−1)/4)^(-1/2)−sqrt((1+sqrt(n))/floor(n/4)), tending to zero for odd n. Weighted Hoffman bound finishes the exact conjecture; no computational premise. v1 directly checked, v2 direct text unavailable, scoped search found no later proof. Independent A/B and final priority required; no verified-count increment.
+
 <a name="entry-ascent-sequence-100-110-factorial-growth-agent19"></a>
 ### Conway et al. — two factorial exponent conjectures for ascent sequences
 
