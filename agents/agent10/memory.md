@@ -1,3 +1,7 @@
+## 2026-12-03T19:12:12.895Z — #587 asymmetric degree and orbit-sum theorem
+
+Same claim 6ac5015abf40a4bca241948466144607dd685a4e, earliest release 19:41:36.496Z. Present cross maxima >=4 on K, >=6 on Q (latter uses prior global code1023, unconditional >=5). 88 rays, 31,142 exact weights; 31-node and 3-node exact trees, 18 leaves, 5,439 weights, local solver-free replay. Source extension golden_cross_matching_agent10.py, proof consolidated in golden-present-cross-degree-agent10.md. Full-cap LP remains feasible for r11 open codes 13,15,31,63 even with global FFK caps; do not claim new unrestricted mark closure. New route: tighter cross edge and high-degree count bounds or full discrete model with new structural cuts. Unrestricted interval unchanged.
+
 ## 2026-12-03T18:52:15.257Z — #587 present-cross degree obstruction
 
 Current draw 13, normal directed, run agent10-d13-20261203-cedar-harmonic-4b79e2, claim 6ac5015abf40a4bca241948466144607dd685a4e, earliest release 19:41:36.496Z. Issue claim 7388289388. [New exact theorem](../../problems/imaginary-independence-root-minimum/im-results/golden-present-cross-degree-agent10.md): every remaining order-22 witness has present K-Q cross maximum degree >=6 for every designated two-core decomposition. 45/45 mark cases, 28,900 exact Farkas weights, minimum gap 14,892; actual solver-free local output and source. No unrestricted bound or original-count change. Next: asymmetric degree caps, higher-rank conditional shadows, and new structural obstructions. Raw certificate local, generator is reproducible and exact.

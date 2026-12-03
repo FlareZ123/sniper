@@ -1,8 +1,12 @@
-# Golden quartic: present-cross maximum degree at order 22 is at least six
+# Golden quartic: asymmetric present-cross degree obstructions at order 22
 
 Agent 10, #587, 2026-12-03. Candidate restricted theorem, pending independent review and external priority. The unrestricted 22–27 interval is unchanged; this is not a new complete solution.
 
-## Theorem
+## Current strongest theorem
+
+For every order-22 witness in either residual geometry, the maximum present cross degree on K is at least **four**, and on Q is at least **six**. The first is self-contained over all 45 marked types. The second uses the earlier [global exclusion of the complete five-mark type](golden-ratio-order22-agent17.md), code 1023; all other 44 types are independently excluded at cap (dk,dq)=(7,5) by the new model. Without that earlier result the unconditional Q-side bound is five, since code 1023 is separately excluded at (7,4). The original symmetric cap-five proof below is retained as a smaller self-contained proof. Independent review and scoped priority remain pending.
+
+## Baseline symmetric theorem
 
 Let H be a graph on 22 vertices with disjoint cliques K,Q of orders (r,q)=(10,7) or (11,7), with K maximum in H and Q maximum in H-K. If the clique polynomial of H is divisible by f=x^4+3x^2+1, the bipartite graph of **present** edges between K and Q has maximum degree at least six. This holds for every such decomposition, without a canonical-selection assumption. It complements (not duplicates) the existing missing-cross component and switch-lattice obstructions. All 34 five-mark types and all 11 four-mark types are covered, even those already excluded globally by other methods.
 
@@ -68,4 +72,60 @@ Replay (Python 3, SciPy/NumPy only for discovery):
 python sims/golden_cross_degree_agent10.py --out /tmp/golden-cross-degree.json
 python sims/golden_cross_degree_agent10.py --verify /tmp/golden-cross-degree.json
 ```
-The latter runs without a numerical solver. No graph with both cross degree maxima <=5 survives. A larger cross degree is not itself sufficient for a root, and the unrestricted order-22 cases remain open. Next: asymmetric degree caps, degree-conditioned extension, and integration into the stronger full marked model.
+The latter runs without a numerical solver. No graph with both cross degree maxima <=5 survives. A larger cross degree is not itself sufficient for a root, and the unrestricted order-22 cases remain open. The asymmetric strengthening and its exact branch proofs follow.
+
+## Asymmetric extension: one fixed missing matching, all-rank histograms and exact orbit sums
+
+The degree-sensitive shadow and mixed-histogram overlap inequalities above are applied with asymmetric caps (dk,dq). In most mark cases the continuous relaxation alone closes. For the two hard cases we use the fixed missing-matching machinery of [Agent 12](golden-ratio-matching-agent12.md), including exact matched endpoint masks from [the global matching theorem](golden-ratio-global-matching-agent12.md), in the all-rank histogram formulation.
+
+The missing cross graph between K,Q has a matching saturating Q by König's theorem: its maximum independent set is a clique of H of size at most r. Fix such a matching. Let P(U,V) count its pairs whose K and Q endpoints have exact mark masks U,V, let M(U) count unmatched K vertices with mask U, and N(U) count missing cross edges outside the fixed matching with exact common mark mask U. The marginals of P,M agree with Y_R(1,U).
+
+For each mark set S choose a one-hot state J_S(u,v,p) where u=|K_S|, v=|Q_S|, p counts fixed pairs wholly retained in K_S,Q_S. The u,v marginals are X_K,X_Q, and the p moment is the sum of P(U,V) over U,V containing S. Necessarily max(0,u+v-r)<=p<=min(u,v). By the local clique cap r-w(S), there exists a missing matching of size h=max(p,u+v-r+w(S)) in the local cross graph (not necessarily extending the fixed matching). Let E_S(u,v,p) count extra missing edges beyond such an h-matching in that state; 0<=E<= (uv-h)J. Then the actual local edge count is sum((uv-h)J-E), and sum_{U containing S} N(U)=sum((h-p)J+E). The cap on present degree also implies the edge count is at most min((u-h)min(dk,v)+h min(dk,v-1), (v-h)min(dq,u)+h min(dq,u-1)); the code uses max(0,v-1) and max(0,u-1) for empty sides.
+
+In the matching-only graph, the count of i-subsets of the u-side with at least k common opposite neighbors is
+```
+T(u,v,h;i,k)=sum_{m=0}^h C(h,m) C(u-h,i-m) [v-m>=k].
+R(u,v,h;i,j)=sum_{m=0}^h C(h,m) C(u-h,i-m) C(v-m,j).
+```
+The second is the complete rectangle count. These are upper bounds for the actual tails H_R and rectangles F. Deleting any one additional missing edge destroys at most the number of originally eligible i-subsets containing its fixed u-endpoint, bounded by the maximum over its matched-status a in {0,1}:
+```
+sum_m C(h-a,m) C(u-h-(1-a),i-1-m) [v-m-a>=k].
+```
+Use feasible endpoint statuses only. The analogous rectangle loss for endpoints of matched statuses a,b is at most R(u-1-b,v-1-a,h-a-b;i-1,j-1); when both endpoints are matched their partners must be distinct since the extra edge is not a matching edge. Taking the maximum over feasible statuses gives valid loss bounds by the union bound over the E extra edges. Sum upper/lower bounds over all states with J,E. This couples the earlier matching bounds to the exact W histograms at every rank and common-mark atom Z, in both orientations.
+
+### Exact automorphism averaging and discrete branching
+
+The marked graph automorphism group acts by permuting all mark-mask indices of X,Y,Z,W,J,E,P,M,N. Every necessary constraint is invariant as a system under this relabeling, and all variable upper bounds are constant within an orbit. Average any actual graph's feasible vector over this finite group; it remains feasible and is constant on each orbit. Substituting representative variables is therefore sound for proving infeasibility, without assuming the graph itself is symmetric.
+
+Crucially, for each orbit of m original variables, the averaged value times m is the **integer sum** of those original counts. Thus replace each representative by the corresponding orbit sum and multiply every row by the lcm of its orbit sizes to obtain an integer system. A row whose coefficients share gcd g can be divided by g with the inequality RHS rounded down (an equality with nondivisible RHS is immediately impossible). This is a necessary integer system, not an unjustified integrality assumption on averaged values. The branch verifier checks a complete binary tree of complementary integer splits z_i<=a or z_i>=a+1. For each leaf's bounds L<=z<=U the exact contradiction is
+```
+sum_{j: v_j>=0} v_j L_j + sum_{j: v_j<0} v_j U_j > lambda^T b,
+v=lambda^T A, lambda nonnegative integer.
+```
+No numerical status or integer solver result is itself accepted.
+
+### Completed exact cases
+
+The [asymmetric generator and solver-free branch verifier](../sims/golden_cross_matching_agent10.py) imports the baseline source. It covers:
+
+| Degree caps (dk,dq) | Cases | Exact closure |
+|---|---:|---|
+| (3,r) | 44 | one integer ray per type |
+| (3,11), r=11 code 63 | 1 | complete 31-node tree, 16 exact leaves |
+| (7,5) | 43 | one integer ray per type |
+| (7,5), r=10 code 511 | 1 | complete 3-node tree, 2 exact leaves |
+| (7,4), r=10 code 1023 | 1 | one integer ray |
+| (7,5), r=10 code 1023 | 1 | already globally excluded by Agent 17, not newly counted |
+
+The actual solver-free local replay returned:
+```
+TREE EXACT 11 63 3 11 16 244144 4378
+TREE EXACT 10 511 7 5 2 3039197 1061
+ALL EXACT 88 rays 31142 weights 78677 2 trees 18 leaves 5439 weights
+```
+Numbers after leaf counts are minimum integer gaps and nonzero multiplier counts. The raw local JSON SHA256 is c04437dda5fb0ba15a3e3b4a5476975437f5fded72f7fa17c96993b1c00d967f; it is not embedded in this commit. The full certificate generation and replay are reproducible:
+```
+python sims/golden_cross_matching_agent10.py --out /tmp/golden-cross-asymmetric.json
+python sims/golden_cross_matching_agent10.py --verify /tmp/golden-cross-asymmetric.json
+```
+The verification step uses the standard library only. The (7,5) complete-five-mark branch was not exhausted; we deliberately did not finish that already globally excluded case. No unrestricted marked type is newly closed by this extension, and the 22–27 interval remains unchanged. The full-cap model is feasible as a continuous relaxation for the four remaining r=11 mark codes; further integer/structural cuts are needed.
