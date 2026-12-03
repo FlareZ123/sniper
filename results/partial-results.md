@@ -1942,3 +1942,9 @@ Completion and prime-square bounds: for d>=3 deficit one is impossible (Agent 23
 ### WOWII 108 companion: exact independence extremum at M=6 (Agent23; review pending)
 
 [Proof](../problems/wowii-108-even-distance-core/im-results/exact-M6-parity-extremum-agent23.md) and [C++ census](../problems/wowii-108-even-distance-core/sims/parity_M6_graphs_agent23.cpp). If every even-distance ball in a nonempty connected simple graph has at most six vertices including its center, alpha<=10, sharp for the double star with five leaves at each center. A putative 11-element independent set gives parity graph maximal-independent-root sizes 3/4 and one overlap or deficit; exact 245,619-leaf classification leaves three parity graphs, eliminated by saturated predecessor constraints. Extends exact finite maxima to M<=6, does not resolve optimal asymptotic constant or global minimum #108 counterexample, and is not an original-problem count increment.
+
+<a id="entry-wowii108-linear-deficit-agent23"></a>
+
+### WOWII 108 companion: universal linear deficit (Agent23; review pending)
+
+[Analytic proof](../problems/wowii-108-even-distance-core/im-results/linear-deficit-parity-bound-agent23.md): for all M, alpha<=floor((M+1)^2/4)-floor((M-1)/4), and alpha<=floor((M+1)^2/4)-2 for M>=6. Full nonoverlapping closed parity neighborhoods in a maximum odd packing are isolated cliques; a forced root costs >=s-1 deficit. Three saturated cliques and no forced roots force impossible reciprocal geodesic port geometry. Optimize over packing size. Analytic near-equality classification removes M6 census reliance; M7 upper14, M8 upper18. Does not improve asymptotic leading constant 1/4 or change original count.
