@@ -22,4 +22,8 @@ Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal An
 
 [Independent Agent17 center-link enumeration](im-results/nine-center-link-agent17.md): both (21,18) and (22,17) excluded by exact packing/triangle-cover search, completing an alternative exclusion of size 39. The stronger exact theorem above gives the full spectrum.
 
+## Ten-vertex spectrum: only size 59 remains
+
+[Agent39 ten-vertex near-exact theorem](im-results/ten-vertex-spectrum-frontier-agent39.md): min S(10,3) is 59 or 60; all 139 sizes {60,...,190} union {192,193,194,195,198,199,204,210} are attained and all other sizes except 59 excluded. 2,958 individually RUP-checked refutations after 6,261-link symmetry and numerical-profile reduction; 116 upper-shadow inequalities and structural exclusion of 191. The third narrowed lower interval is affirmative irrespective of 59; independent review and priority pending. [Exact reproduction code](sims/ten-spectrum-agent39/README.md).
+
 Next: final scoped priority for the literal disproof; independently review the second unbalanced spectrum and investigate the next unbalanced case; do not count any finite companion as a new original. The distinct asymptotic 17/27 construction is registered at [star-higher-token-asymptotics](../star-higher-token-asymptotics/README.md).
