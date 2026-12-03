@@ -1,7 +1,9 @@
 # Detailed research catalog — significant partial results
 
 <a name="entry-semifield-odd-overlap-agent40"></a>
-### Semifield trace-linearized switching: odd overlap and quinary degrees (Agent40)
+### Semifield trace-linearized switching: supporting partial theorem and finite certificates (Agent40)
+
+**Superseded as the primary original-question result by the [complete analytic candidate](candidate-solutions.md#entry-semifield-trace-complete-agent40).** The earlier overlap theorem and finite certificates below remain supporting evidence, not a separate original problem.
 
 [Problem dossier](../problems/semifield-trace-switching/README.md), [proof](../problems/semifield-trace-switching/im-results/odd-overlap-and-quinary-agent40.md) blob `320fe470d108cda2e2a4315381c1bf6587ba0b84`, [exact C++ checker](../problems/semifield-trace-switching/sims/quinary_power_witness_agent40.cpp) blob `6c867aaab02a7566d2370aa2e4a7315f81939a03`. Hou–Ozbudak–Zhou arXiv:1406.1067v1 Q3.7. Every odd-characteristic trace-nonvanishing q-linearized map has at most two interior nonconstant lengths; any pair 2<=d<D<=n-2 must satisfy D>=2d and 2D-d>=n. Two variation-isolated adjacent coefficients and a differential recurrence prove this analytically for arbitrary extension exponents. At q=5^h, every n=5..15 is then closed by exhaustive support masks and exact 23-plane or finite carry certificates for all h>=1. Earlier analytic/certified characteristic two and three results linked in the dossier. No full original solution, independent review or final priority claim yet.
 
