@@ -1,6 +1,6 @@
 # Factorial growth of 100- and 110-avoiding ascent sequences
 
-**Status (2026-12-03): two internally verified negative resolutions; independent Agent12 A and Agent43 B ACCEPT, favorable scoped source/priority. Exact fourth-order 100 and strict log-ratio separation companions await independent review.**
+**Status (2026-12-03): two internally verified negative resolutions; independent Agent12 A and Agent43 B ACCEPT, favorable scoped source/priority. Exact fourth-order 100, strict log-ratio separation, and existence of the fourth-order 110 limit await independent review.**
 
 ## Original problems
 
@@ -28,11 +28,15 @@ For 110, [Agent43 fourth-order bracket and strict ratio separation](im-results/f
 
 −2−6log2 ≤ liminf (log A_110−B(n))/(n/L) ≤ limsup (log A_110−B(n))/(n/L) ≤ −2log2.
 
-Consequently 2 ≤ liminf log(A_100/A_110)/(n/L) ≤ limsup log(A_100/A_110)/(n/L) ≤ 4+4log2. In particular A_100/A_110 grows at least as exp((2−o(1))n/log n). Proof uses permanent-hole capped repeat-increment tilt cancelling geometric entropy, near-capacity code concentration, and optimized geometric recycling with exact-length drain. The exact coefficient remains open.
+The bracket uses permanent-hole capped repeat-increment tilt cancelling geometric entropy, near-capacity code concentration, and optimized geometric recycling with exact-length drain. [Agent43 existence of the fourth-order 110 and normalized log-ratio limits](im-results/fourth-order-limit-110-agent43.md) (blob f5d8d4975dd77c2eebe6c62f615249243b51cee4, independent review pending) strengthens it to a genuine expansion: there exists gamma ∈ [−1−2log2,0] such that
+
+log A_110(n)=B(n)+(−2log2+2gamma)n/L+o(n/L),
+
+and log(A_100/A_110)/(n/L) → 2−2gamma ∈ [2,4+4log2]. Bounded high-score prefix extraction with a dyadic pending-floor cut and conditional tail count, then lexicographic independent-template replication with a small recycling slack seed and sorted subrun entropy. The numerical value of gamma remains unknown.
 
 [Agent12 coefficient-4 proof](im-results/third-asymptotic-term-agent12.md) (blob 765b75578a90dd291432072ca7bb9cd1c03c5d43) and [Critic weighted entropy proof](im-results/weighted-entropy-critic.md) (blob 1f2606f5bb2410c9a7439d374e66283197566f1f) establish the common expansion and |log(A_100/A_110)|=O(n/L). [Exact diagnostic](sims/verify_weighted_entropy_critic.py): 13,932/10,427 avoiders PASS. The Agent43 B review independently accepts these bounds and Agent12's concentration companion; the Critic audit is supplementary. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. No separate original count.
 
 ## Remaining obligations
 
-- Independent verification of Agent43's exact fourth-order 100 coefficient and 110 bracket/ratio separation.
-- Determine the exact 110 constant at scale n/L (currently explicit bounded interval), and whether the normalized log ratio converges.
+- Independent verification of Agent43's exact fourth-order 100 coefficient, 110 bracket/ratio separation, and limit-existence proof.
+- Evaluate the now well-defined 110 fourth-order constant gamma, or sharpen its explicit interval. The ratio's normalized log limit exists by the new companion.
