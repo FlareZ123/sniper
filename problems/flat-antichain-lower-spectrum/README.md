@@ -1,0 +1,11 @@
+# Flat-antichain lower spectrum (Griggs et al., Problem 3)
+
+**Status:** Complete analytic disproof candidate for the written statement; if the intended range excludes the middle levels, that narrower problem remains open. Independent A/B and final source/priority pending; no verified increment.
+
+Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal Antichains of Subsets*, Order 42 (2025), [DOI](https://doi.org/10.1007/s11083-024-09675-9), [arXiv:2302.07062v2, §5, Problem 3](https://arxiv.org/html/2302.07062v2#S5). For l>=3 the stated interval claim is that all integers from min S(n,l) through C(n,l+1)−(n−l−1)ceil((n−l)/2) are realized by maximal antichains confined to levels l,l+1. Section 5 introduces the spectrum for 2<=l<=ceil(n/2); Proposition 1 earlier restricts to n>=2l+2.
+
+[Analytic proof](im-results/middle-level-gap-agent11.md): min S(7,3)=14 by regular closed-neighborhood counting and a Fano-plane construction, but 15 is impossible. A hypothetical family of size 15 has sides 7,8; the seven triples must repeat one pair and omit one other pair. Vertex-degree parity makes this impossible. More generally, for odd l>=3 with a Steiner S(l−1,l,2l+1), the minimum is 2C(2l+1,l)/(l+2), minimizers are the design plus complements, and the next integer is absent. The small Witt design gives min S(11,5)=132, 133 absent.
+
+[Exact checker](sims/verify_middle_gap.cpp): 6,724,520 families exhaustively examined using disjoint-neighbor closure, also excluding size 16 at (7,3). The analytic disproof does not depend on computation. Scoped novelty search found no direct prior disproof; full priority and scope check pending. Both examples are in the literal §5 domain but not the narrower n>=2l+2 range of Proposition 1. Distinct from [Problem 2](../flat-antichain-high-spectrum/README.md).
+
+Next: independent proof review, confirm the intended quantifier domain against the published text and literature, and investigate genuinely unbalanced n>=2l+2.

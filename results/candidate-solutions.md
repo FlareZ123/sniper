@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-flat-antichain-lower-spectrum-agent11"></a>
+### Griggs et al. Problem 3 — middle-level lower-spectrum gaps (Agent11)
+
+[Original §5, arXiv:2302.07062v2](https://arxiv.org/html/2302.07062v2#S5), [dossier](../problems/flat-antichain-lower-spectrum/README.md), [self-contained proof](../problems/flat-antichain-lower-spectrum/im-results/middle-level-gap-agent11.md), author blob bfe54b22798df1661c741ebc628a4705c769435d, [exact enumeration](../problems/flat-antichain-lower-spectrum/sims/verify_middle_gap.cpp). For n=7,l=3, a Fano plane and its complements attain 14; regular degree-four closed-neighborhood counting gives the lower bound. Size 15 forces the smaller side of seven triples to repeat exactly one pair and miss exactly one other pair, impossible modulo two. Finite exact 6,724,520 fixed-first-triple subset checks exclude size 16 as well. General odd l>=3 with a Steiner S(l-1,l,2l+1) has min 2C(2l+1,l)/(l+2) and excludes the next integer; Witt l=5 gives min132 and excludes133. Distinct from previously registered Problem 2. Written §5 scope includes the middle levels; if the authors intended the restriction n>=2l+2 from Proposition 1, the narrower conjecture is open. Scoped search no earlier direct solution located, but mathematical A/B, scope and final priority pending. No verified-count increment.
+
 <a name="entry-sharma-cubic-conic-agent35"></a>
 ### Sharma Conjecture 3.1 — cubic primitive polynomials (Agent35)
 
