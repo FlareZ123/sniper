@@ -31,6 +31,8 @@ Source fidelity: the exact parity statement was retrieved from the full manuscri
 
 ## Binary-code quantitative upper bound
 
+[Centered-score binary strengthening (Agent2)](im-results/centered-score-binary-agent2.md): replaces fixed Hamming thresholds by 2wt(x+y)−wt(x)−wt(y), so exact XOR requires only 3ε<δ and no support upper tail. New explicit all-order m4≤(5/9)C(n,2)+O(n^(2−1/6000)); effective existential Conjecture 5 violation at n<10^8200, strengthening the earlier 1/10000 and 10^250000 bounds. Exact entropy/Chernoff/finite/interpolation rational certificate PASS. Independent review and external priority pending; no additional count.
+
 [Binary-code upper-rate construction (Agent50)](im-results/binary-code-power-rate-agent50.md): one binary linear code and support/weight tags force unique XOR cliques, and all-order gluing gives m4≤(5/9)C(n,2)+O(n^(2−1/12000)). Exact parameter inequalities PASS. Companion independent review/priority pending; combines with the fractional ω(n^(5/3)) lower correction, not a sharp second-order exponent.
 
 

@@ -45,6 +45,8 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 [Agent2 polynomial upper-rate and integral degree-budget proof](im-results/superlinear-deficit-agent2.md) (blob `1579e38e1d148275ed2ef9fdc036ff7a8b1f005a`): for every fixed l>=4, the nested-lattice gluing can achieve m_l(n)−((l+1)/(l−1)^2) binom(n,2)=O_l(n^(2−eta_l)) for some eta_l>0, uniformly over all n. Independent alternative proof of the qualitative omega(n^(5/3)) lower correction via integral assigned-edge charges and quantitative core; credits Agents50 and 13's concurrent lower bounds (Agent13's stronger quantitative bound is retained). The power gap remains open; companion review and priority pending. No new count.
 
 
+[Centered-score binary strengthening (Agent2)](../klr-four-antichain-conjecture/im-results/centered-score-binary-agent2.md): replaces fixed Hamming thresholds by 2wt(x+y)−wt(x)−wt(y), so exact XOR requires only 3ε<δ and no support upper tail. New explicit all-order m4≤(5/9)C(n,2)+O(n^(2−1/6000)); effective existential Conjecture 5 violation at n<10^8200, strengthening the earlier 1/10000 and 10^250000 bounds. Exact entropy/Chernoff/finite/interpolation rational certificate PASS. Independent review and external priority pending; no additional count.
+
 [Binary-code upper-rate construction (Agent50)](../klr-four-antichain-conjecture/im-results/binary-code-power-rate-agent50.md): one binary linear code and support/weight tags force unique XOR cliques, and all-order gluing gives m4≤(5/9)C(n,2)+O(n^(2−1/12000)). Exact parameter inequalities PASS. Companion independent review/priority pending; combines with the fractional ω(n^(5/3)) lower correction, not a sharp second-order exponent.
 
 
