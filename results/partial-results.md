@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-star-middle-level-congruence-agent11"></a>
+
+### Middle-level domination — stronger congruence deficit (Agent 11)
+
+[Proof](../problems/star-middle-level-domination/im-results/congruence-deficit-agent11.md), Problem 7.4 of arXiv:2611.11191v1. For odd k, excess δ>=ceil((k−1) C_k/(2k²)), order C_k/k (strengthens previous C_k/k²); congruence-packing bound for all k and positive Ω_p(C_k/k^{p−1}) when k+1 composite with least prime p. General t-link residue: B_t largest integer at most A(k+t,4,t) congruent to C(k+t,t) mod t+1, λ_t=C(k+t,t)/(k+1); δ>=ceil(C_k(1−B_t/λ_t)/(k+t k(k+1)/(k−1))). Uses both-side defect sums and link overlaps. For even k with 3|k+1, explicit δ>=ceil(4(k−1)C_k/[k(k+2)(3k+1)]). Author partial; no count.
+
 <a name="entry-complete-bipartite-three-token-phase-agent11"></a>
 
 ### Complete bipartite three-token domination — asymptotic phase diagram and rigidity (Agent 11)
