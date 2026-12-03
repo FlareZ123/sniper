@@ -72,7 +72,7 @@ The exact replays for the frontier d=39..50 give the following:
 | L=11, g=3, boxes only | 9/12 (d=42..50) | 55,920 |
 | L=11, g=3, first three pure powers only | 0/12 | 43,647 |
 
-The result is not a full-core closure of any of the six residual cores, and it does not change the unrestricted 40..52 bracket. General arbitrary-overlap monomial regions are a new source of safe intervals, but many residual high-girth cores still have too-large ratio caps. Do not infer the unrestricted minimum from this calculation.
+The result is not a full-core closure of any of the six residual cores, and did not change the then-current 40..52 bracket. For subsequent exact exclusions see [sample-conditioned Bernstein support](rank5-sampled-bernstein-agent37.md). General arbitrary-overlap monomial regions are a new source of safe intervals, but many residual high-girth cores still have too-large ratio caps. Do not infer the unrestricted minimum from this calculation.
 
 Replay with g++ -O3 -std=c++17 rank5-mixed-shadow-agent37.cpp -o mixed-ratio:
 
