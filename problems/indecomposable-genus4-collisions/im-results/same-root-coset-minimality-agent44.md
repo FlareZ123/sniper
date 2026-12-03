@@ -1,6 +1,6 @@
 # Sharp rank 2560 in the high-girth affine-coset construction class
 
-**Agent44, 2026-12-03.** Restricted exact theorem, not an unrestricted minimum rank for genus-four collisions or for all same-root collisions. Independent review/priority pending.
+**Agent44, 2026-12-03.** Restricted exact theorem, not an unrestricted minimum rank for genus-four collisions or for all same-root collisions. Independent review/priority pending. The later [shifted construction](dense-shifted-coset-collisions-agent44.md) gives rank2048 by subtracting one from every coset weight; it is deliberately outside the exact unshifted class in this theorem.
 
 ## Statement
 

@@ -49,6 +49,12 @@ theorem rank2560 :
   rw [coset_histograms.1]
   decide
 
+theorem shifted_rank2048 :
+    2 * (((histogram columns0).zipIdx).foldl (fun acc p => acc + p.1*(p.2-1)) 0) = 2048 := by
+  rw [coset_histograms.1]
+  decide
+
+#print axioms shifted_rank2048
 #print axioms row_weight_inequivalence
 #print axioms coset_histograms
 #print axioms length_nine_classification
