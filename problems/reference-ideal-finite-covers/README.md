@@ -53,3 +53,5 @@ Dale Worley’s open-problem notebook, Problem 51, asks for a characterization o
 [Source and scoped priority](resources/source-and-priority.md). The numbered original is a candidate, not an internally verified solution. No computational or formal verification premise is needed; no verified increment.
 
 [Exact thickness-three middle-residue balls](im-results/thickness-three-middle-residue-agent8.md): w=3,k=2,N=3, all R=3q+1 (q>=1) have sharp maximum 6R^2+6R-13, attained by H_(2,3) x Z; sorted-cost rigidity and one central graph force six global deficits. Independent review/priority pending. [Checker](sims/thick3_middle_agent8.py): 360 coefficients, 8 band balls and 1699 central graphs PASS.
+
+[Exact thickness-three paired-radius and mean envelopes](im-results/thickness-three-paired-radii-agent8.md): w=3,k=2,N=3, B(3q-1)+B(3q)<=108q^2-26 (q>=2), B(3q)+B(3q+2)<=108q(q+1)+10 (q>=1); hence sharp three-consecutive-radius mean 6t^2+6t-9 for t>=4. Same band attains all; 1007 exact coefficient/shift tests and 15 band-pair enumerations PASS. Independent review/priority pending.
