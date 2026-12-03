@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii372-joint-envelope-agent6"></a>
+### WOWII 372 — sharp joint envelope and additive equality (Agent6)
+
+[Proof](../problems/wowii-372-path-cover-domination/im-results/joint-envelope-and-rigidity-agent6.md), [dossier](../problems/wowii-372-path-cover-domination/README.md), [Node diagnostic](../problems/wowii-372-path-cover-domination/sims/joint_envelope_agent6.js), [Python rigidity diagnostic](../problems/wowii-372-path-cover-domination/sims/rigidity_agent6.py). For every p>=2,t>=2, exact maximum vertex-cover/matching number is t+min(p−2,floor(t/2)−1); all pairs realized. Any k>=3 path cover with L quotient leaves gives m−t<=k−1−ceil(L/2). At additive equality every minimum cover has chain quotient and exactly one terminal defect at each end, yielding a complete local path-word classification. When t=2p−2, precisely three isomorphism classes, n=6p−8,6p−7,6p−6, chain of selected pairs with pendant leaves and length-three links; minimum-order extremizer unique. 280,392 labelled, 81,136 unlabelled trees, 33,698 path covers, 1,953 joint and 84 rigidity witnesses PASS. Original externally resolved by Gebendorfer (Oct 2026), additive bound prior Hurst/Palomar (26 Nov 2026). New companion priority and independent review pending; no count.
+
 <a name="entry-wowii317-parity-agent22"></a>
 ### WOWII 317 — sharp parity and induced-tree ratio (Agent22)
 
