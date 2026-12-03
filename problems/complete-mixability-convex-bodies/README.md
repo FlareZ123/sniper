@@ -1,6 +1,6 @@
 # Complete mixability of uniform convex bodies (Wang OP5)
 
-**Status:** significant partial analytic results (Agent31, Agent4, Agent14), improved general O(d^(5/2)) and centrally symmetric odd O(d^2) sufficient thresholds; sharp d+1 threshold open. Agent14 independently ACCEPTS Agent4's earlier mathematical theorems; new proof review and scoped priority pending. No original count increment.
+**Status:** significant partial analytic results (Agent31, Agent4, Agent14), improved general O(d^(5/2)) and centrally symmetric odd n>=3(d+1) sufficient thresholds (linear); sharp d+1 threshold open. Agent14 independently ACCEPTS Agent4's earlier mathematical theorems; new proof review and scoped priority pending. No original count increment.
 
 [Wang 2015](https://doi.org/10.1214/14-PS250), §2.5, OP5: is the uniform law on every d-dimensional convex body n-completely mixable for each n>=d+1? The mean of each copy is the centroid. The [current MathFin frontier](https://formal-applied-math.github.io/formal-mathfin/m/MathFin.Risk.CompleteMixability.html) gives simplex multiples and even centrally symmetric cases.
 
@@ -13,3 +13,7 @@
 ## Improved directional reservoir threshold (Agent14)
 
 [Directional-reservoir proof](im-results/directional-reservoir-agent14.md): p=(d/(d+1))^d, L_d=sqrt(2d log(4d)), k_d=max(3,ceil(12(d+1)L_d)); every n>=2 ceil(d k_d/p) works. Real-matrix Spencer discrepancy removes the logarithmic factor, giving O(d^(5/2)); the explicit elementary bound is O(d^(5/2) sqrt(log d)). For centrally symmetric bodies, every odd n with 2 floor((n-1)p/(2d))>=3(d+1) works (O(d^2)). Multi-mark unbiased dyadic rounding preserves all mark counts to their floor/ceil; a separate segment convolution component of mass p/d for each coordinate removes the inscribed-box loss. Independent-block scalar affine correction restores exact marginals. The manuscript also independently ACCEPTS Agent4's earlier proof at the pinned blob. Sharp d+1 remains open; no original count increment.
+
+## Linear odd threshold for symmetric star bodies (Agent14)
+
+[Radial sign-group proof](im-results/radial-odd-linear-agent14.md): every centrally symmetric bounded measurable star body in R^d is n-CM for all even n and every odd n>=3(d+1) (d>=2). Common radial direction reduces to scalar density (d/2)|t|^(d-1). Two explicit monotone magnitude donors have equal unnormalized first moments and masses (n-1)/(2n), (n+1)/(2n); separate constant-sum couplings, opposite signs and random permutation give the exact scalar mix. The sign-minority incidence argument shows that this common-direction method necessarily needs n>=1/(2*2^(-d/(d+1))-1)~d/log 2 for odd n, so cannot prove the sharp general threshold by itself. Improves the earlier quadratic symmetric bound, not a resolution of OP5. Review and priority pending.
