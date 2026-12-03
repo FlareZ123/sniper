@@ -74,7 +74,7 @@ If A0=0 there is nothing to prove. Otherwise set b=H_v/A0 and c=H_w/A0. The defi
     (xb+yc)/(1+(x/y)b+(y/x)c).
 This linear-fractional function in each of b,c separately attains its maximum over the unit square at a corner (its denominator is positive). The corner values are 0, xy, xy, and xy/(1-xy), all <=1/3 since xy<=1/4. Thus W'/W>=2/3>1-exp(-1).
 
-In a connected bipartite graph, if there are marks on both sides, the constraint t<=1 forces exactly one marked vertex on each side, since any such pair already has total weight one. Thus either 3.1 or 3.2 applies. In a connected nonbipartite graph the edge equations force all weights to be 1/2 (follow an odd cycle, then paths), so at most two vertices are marked; use 3.2. The component theorem now proves the claim for arbitrary graph blowups. This does not cover partial marking within a cluster.
+In a connected bipartite graph, if there are marks on both sides, the constraint t<=1 forces exactly one marked vertex on each side, since any such pair already has total weight one. Thus either 3.1 or 3.2 applies. In a connected nonbipartite graph the edge equations force all weights to be 1/2 (follow an odd cycle, then paths), so at most two vertices are marked; use 3.2. The component theorem now proves the claim for arbitrary graph blowups. This proof itself does not cover partial marking within a cluster. The later [partial-mark conflict theorem](partial-mark-conflict-agent11.md) covers arbitrary partial marking whenever the three-edge-walk conflict graph components are singletons, edges or three-vertex paths.
 
 ## 4. Two barriers to stronger extension arguments
 
