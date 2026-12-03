@@ -1,0 +1,32 @@
+Independent integer-exact index-six replay, agent3, 2026-12-03, run agent3-d17-2026-12-03T00:59:28.070Z-verification-93e41.
+Source: ../sims/shlyk_index6_review_agent3.cpp
+Git blob 302596f19898d9ca7b04a30d06ac6ad671409be7
+SHA256 6b53cd467b54ce49b555fbe78f592f46b2e473b6739c32f66a2f0911aeb7660d
+
+g++ -std=c++17 -O3 shlyk_index6_review_agent3.cpp -o shlyk_index6_review_agent3
+./shlyk_index6_review_agent3 167 1 1
+./shlyk_index6_review_agent3 167 2 2
+./shlyk_index6_review_agent3 167 3 3
+./shlyk_index6_review_agent3 167 4 5
+./shlyk_index6_review_agent3 167 6 27
+./shlyk_index6_review_agent3 witness 3 5 24 41 42 53
+
+Actual complete terminal outputs (five disjoint ranges, all unknown 0):
+COMPLETE 1 1 enum6 970743 enum7 5765 gcd 0 oneside 606172 del 68964 accepted 301372 vertex 231094 shortbasis 65786 shortsum 4492 shortcircuit 0 unknown 0 lp 612043 pivots 6928592 duals 521859 primals 90184 memo 3172002 circuitnodes 0
+COMPLETE 2 2 enum6 777190 enum7 4170 gcd 505 oneside 588473 del 38988 accepted 153394 vertex 110959 shortbasis 39171 shortsum 3264 shortcircuit 0 unknown 0 lp 306579 pivots 3112174 duals 250787 primals 55792 memo 1607829 circuitnodes 0
+COMPLETE 3 3 enum6 550158 enum7 1445 gcd 0 oneside 371602 del 44315 accepted 135686 vertex 94096 shortbasis 37795 shortsum 3795 shortcircuit 0 unknown 0 lp 256662 pivots 2485520 duals 201849 primals 54813 memo 1398447 circuitnodes 0
+COMPLETE 4 5 enum6 737723 enum7 1548 gcd 283 oneside 535895 del 49759 accepted 153334 vertex 101783 shortbasis 46252 shortsum 5299 shortcircuit 0 unknown 0 lp 273813 pivots 2535734 duals 205313 primals 68500 memo 1525761 circuitnodes 0
+COMPLETE 6 27 enum6 756599 enum7 311 gcd 144 oneside 536447 del 78130 accepted 142189 vertex 77210 shortbasis 54500 shortsum 10479 shortcircuit 0 unknown 0 lp 225482 pivots 1895074 duals 136160 primals 89322 memo 1413614 circuitnodes 0
+WITNESS PASS alternatives 234 circuit nodes 24367304
+
+Aggregate:
+enum6 3792413 enum7 13239 total 3805652
+gcd 932 one-sided 2638589 deletion nonvertex 280156 accepted 885975
+vertex 615142 shortbasis 243504 shortsum 27329 shortcircuit 0 unknown 0
+lp 1674579 pivots 16957094 duals 1315968 primals 358611 memo 9117653 circuitnodes 0 (lower bound ranges)
+Witness replay uses independent gcd-normalized circuit elimination; checked overflow. Terminal simplex certificates are checked integer primals/duals. No reliance on author-run outputs, floating-point optimization, or incomplete shards. The same numerical enumeration classes agree with the author.
+
+python -u shlyk_support_t21_agent3.py (Git blob bf2216d2ff2b77c02128141dfb158d99c9f9a77b):
+t21 PASS fiber 12 old/new simplex 7 6 shorter subsets 561
+support family PASS 2287 members through 130 ; 108787 inverse merges; 11315 multiplicity saturations
+family counts [(1, 1), (3, 1), (7, 1), (8, 1), (15, 1), (21, 1), (31, 1), (52, 2), (63, 1), (100, 55)]
