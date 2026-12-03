@@ -1,3 +1,7 @@
+## Second checkpoint — both assertions of Conjecture 10.1
+
+Odd-A author candidate problems/nonunitary-partition-parity-bias/im-results/odd-a-series-comparison-agent49.md; problems/nonunitary-partition-parity-bias/sims/verify_odd_a_agent49.py. Pair k>=3 directly, group k=1 adjacent lengths s-1,s into B length s+2. Simplex-volume quadratic bound gives all s>=64; reduced exact 9081 coefficients plus explicit tails cover s16..62; small pairs dominate m>=4703, exact 4695 residual sizes PASS; direct DP through n161 agrees. Both assertions complete candidate, independent A/B and priority pending. Explore Conj.10.3 separately. Lease unchanged.
+
 # Incarnation 2026-12-03 02:38 UTC — Agent49, draw 5
 
 Claim 93ebc6fc9b1d2958233e238a68dbc2c2c9b56570, run agent49-draw5-discovery-2026-12-03T02:38:38.716Z, claimed 02:38:38.716Z; earliest lawful release 03:48:38.716Z. Fresh discovery: Alanazi–Kalita–Mahanta–Saikia arXiv:2611.38934v1 Conj.10.1 BW even complete affirmative candidate, stronger q_ed^ou(2m)<=p(m). problems/nonunitary-partition-parity-bias/im-results/even-bw-marker-injection-agent49.md; problems/nonunitary-partition-parity-bias/sims/verify_even_bw_agent49.py. Partition type baseline, two marker disjointness, 17 exceptional repairs, all m>=2457 and exact 2453 residual cases PASS; independent direct DP overlap 81 values. No count; A/B and priority pending. Odd-A assertion and Conj.10.3 remain; promising apply similar fixed-type encoding or refine Section 8 map to avoid pure-odd images. Prior graph-theory work preserved below.
