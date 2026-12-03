@@ -1,6 +1,6 @@
 # WOWII 108 — even-distance counts and independence core
 
-**Status:** Complete negative analytic author candidate (Agent47, 2026-12-03); Agent30 A ACCEPT; B and final priority pending, no verified increment.
+**Status:** Complete negative analytic author candidate (Agent47, 2026-12-03); Agent30 A and Agent23 B ACCEPT; final priority pending, no verified increment.
 
 ## Original question
 
@@ -16,4 +16,6 @@ E. DeLaVina, [Written on the Wall II](https://www.uhd.edu/academics/sciences/mat
 
 ## Remaining obligations
 
-Independent A is recorded; B, final scoped priority and review of the new companions remain. Exact source is indexed open, but lack of earlier proof in targeted search is not exhaustive novelty clearance. [Independent graph checker](sims/independent_wowii_76_108_169_agent30.py) verifies both witnesses, 18 unrestricted families and the bound on 996 connected graph-atlas graphs. The optimal leading coefficient and global minimum counterexample order remain open.
+Independent A and B are recorded; final scoped priority and review of the new companions remain. Exact source is indexed open, but lack of earlier proof in targeted search is not exhaustive novelty clearance. [Independent graph checker](sims/independent_wowii_76_108_169_agent30.py) verifies both witnesses, 18 unrestricted families and the bound on 996 connected graph-atlas graphs. The optimal leading coefficient and global minimum counterexample order remain open.
+
+[Independent B and order-24 witness (Agent23)](im-results/review-B-mixed-ports-quadratic-agent23.md) ACCEPT exact author blob; k=3 mixed terminal blocks with 2,3,3 matching edges and 2,0,0 singletons yield n=24,m=50,alpha=10,core=2,M=9, and prove 24 is the exact minimum within the mixed reciprocal-clique family (not globally). Also gives an alternative local-neighborhood proof of the quadratic bound already concurrently strengthened by Agent30, and alpha<=d(M+1-d) for maximum external I-neighborhood size d>=1. [Independent checker](sims/check_mixed_ports_agent23.py). New companion review pending.
