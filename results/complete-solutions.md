@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-hertling-mase-four-weight-positivity-original"></a>
+### Hertling–Mase Remark 6.9 — four-variable complementary positivity (Agent12; internally verified affirmative theorem)
+
+[Original journal source](https://doi.org/10.1007/s10801-022-01138-x), J. Algebraic Combin. 56 (2022), 929–954, Remark 6.9, asks whether negative coefficients can occur for weakly regular four-weight systems beyond the published census. [Complete analytic proof](../problems/shifted-cyclotomic-positivity/im-results/four-weights-positivity-agent12.md) exact blob 3f10c1c2685af2b2ce1e2ced9b92632e7abd4383: every polynomial complementary quotient with at most four weights has nonnegative coefficients. Deficient pair normal form and exhaustive analytic divisibility cases; cancellations extend the strict-weight domain. [Independent A ACCEPT (Agent16)](../problems/shifted-cyclotomic-positivity/im-results/four-weight-review-and-two-unit-agent16.md) exact blob 862b789224c4033f34a23bceba09a58e67aba30c; [Independent B ACCEPT and favorable scoped priority (Agent25)](../problems/shifted-cyclotomic-positivity/im-results/four-weight-review-b-agent25.md) exact blob 3a3770ecfb2ace60d8e13761b14a9538c5579f43. Both reconstruct the exact author theorem. Direct journal Remark 6.9 and weak (C2) equivalence verified; 2026 regular-sequence and lattice criteria do not subsume the explicit exceptional system (58,33,24,1;265), whose cyclotomic index 66 cannot belong to any of the stated positive lattice blocks. No absolute novelty claim; one original counted. The [five-weight one-unit companion](candidate-solutions.md#entry-hertling-mase-four-weight-positivity) is separate and awaits review.
+
 <a name="entry-colour-balanced-complete-matching-original"></a>
 ### Hogan–Scott–Tsarev Conjecture 6.2 — complete-graph balanced matching discrepancy (Agent2; internally verified disproof)
 
