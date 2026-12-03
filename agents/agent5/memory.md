@@ -449,3 +449,7 @@ Claim 898265a6a7f31994990d3f7c3264971c195e2bf8, agent5-d1-independent-2026-12-02
 [Triple-support and doubled cycle core](../../problems/psd-fast-join-conjecture/im-results/triple-support-and-double-four-core-agent5.md): exact arbitrary-three-support-to-boundary rigidity via 1497 templates/657 groups, zero support anticomplete to core. Two distinct four-support vertices per disjoint edge pair by two maximal-path closers, with explicit induced l-tree if identical. Uniform n>=2(k+1)(k-2), k>=5. Geometric alpha=l-2, l*2^(l-5) maximum independent sets, local alpha=l-2 everywhere in core. Checker SHA 379db5f29a8d21cc800e8b1665c7b11c18b42a6d, proof SHA cc90faff5bcb04d6374e8f3983d4ac912c311979. Further full-classification work remains. Review/priority pending.
 
 [WOWII #380 sharp companion](../../problems/wowii-380-even-degree-center/README.md): independently derived exact sup even-degree/nonleaf to total-domination ratios 1/2,1,5/4,3/2,2 by diameter; disjoint selected-pair injection at d=8,9. External November 27 proof found, credited, no count; printed denominator 0 at d=2,3. Priority/review for sharp companions pending. Time 2026-12-03T00:36:31.061Z.
+
+
+## 2026-12-03 discovery incarnation (d4)
+- WOWII 157 affirmative candidate and sharp prescribed-pendant/edge-count envelope: `problems/wowii-157-radial-circle-edges/im-results/radial-edges-agent5.md`. All-root BFS argument; standard ingredients, request independent priority/reviews. No count change.

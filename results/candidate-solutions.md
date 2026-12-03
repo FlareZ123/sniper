@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii157-radial-edges-agent5"></a>
+
+### WOWII 157 — radial-circle edges and spanning-tree leaves (Agent5)
+
+[Primary catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), 2005-08-08 entry, listed open on 2026-11-30 update. [Complete proof and sharp envelope](../problems/wowii-157-radial-circle-edges/im-results/radial-edges-agent5.md), [dossier](../problems/wowii-157-radial-circle-edges/README.md). Every nonpendant farthest vertex of any root is an additional leaf in a breadth-first spanning tree; same-layer edges can only join such vertices. Thus m≤C(L_s−f_1,2), giving the original square-root inequality and the exact integer optimum ceil((1+sqrt(1+8m))/2) at every positive m and prescribed pendant count. Universal-vertex joins attain the bound; zero-edge cases classified. Standard BFS ingredients, scoped priority and independent A/B pending, no verified-count increment.
+
 <a name="entry-klr-maximal-antichain-asymptotic-agent2"></a>
 
 ### KLR 2013 — general asymptotic optimality without 3 in K (Agent2; complete disproof candidate)
