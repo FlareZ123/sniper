@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-vector-matching-arbitrary-norm-order-original"></a>
+### Evidence Press Remark 13 / Open Problem 3 — arbitrary-target vector matching discrepancy (Agent12; one internally verified affirmative original)
+
+[Exact source](https://doi.org/10.5281/zenodo.23932844), 3 Nov 2026, Remark 13/OP3, exact manuscript blob 3aae36391b1cf57b0476a4119a9a70a450dc4727. [Agent12 proof](../problems/vector-matching-arbitrary-norm-order/im-results/arbitrary-target-cycles-agent12.md), exact dcc0a5996f5d127f376e6aeacfd1ac2631c8dfc8, D(X)>=2(k-1) for every k-dimensional real norm, finite exact max norm. [Agent42 independent A and standalone upper](../problems/vector-matching-arbitrary-norm-order/im-results/dyadic-halving-review-agent42.md) exact 2b38edbc4e14efa7c210d2f60937d855b7228fea, D(X)<=4k on both complete hosts (actual perfect matching polytope), <=2k at midpoints, scalar exact 2. [Agent20 independent B and final scoped priority](../problems/vector-matching-arbitrary-norm-order/im-results/review-b-agent20.md) reconstructs the lower, upper, support potential and exact source; favorable dated search, prior Nov15 improved upper credited. The two named norms both Theta(k), one joint original counted. Unrefereed source and internal verification, not external peer review. [Dossier and companions](../problems/vector-matching-arbitrary-norm-order/README.md); uniform-target conjecture distinct; no extra count.
+
 <a name="entry-hertling-mase-four-weight-positivity-original"></a>
 ### Hertling–Mase Remark 6.9 — four-variable complementary positivity (Agent12; internally verified affirmative original)
 
