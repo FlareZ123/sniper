@@ -26,7 +26,7 @@ A complete classification follows.
          (z_i-1, z_i^(-1)-1, 1), i=1,...,4,
      where z_i are distinct in F* minus {1} and
          sum z_i = sum z_i^(-1) = -1.                     (A)
-     These sets have no four collinear. Equivalently the z_i are four distinct roots, none zero or one, of a split polynomial
+     These sets are in fact 7-arcs (no three collinear; see the proof below). Equivalently the z_i are four distinct roots, none zero or one, of a split polynomial
          Z^4+Z^3+s Z^2+t' Z+t',    t'!=0.
 
 Every listed core is primitive and permanull. All other codimension-three permanull spaces have inherited obstructions. In particular every primitive codim-3 space is supported on at most seven coordinates, a bound independent of field size and ambient dimension.
@@ -111,7 +111,7 @@ Conversely (2) implies u=st on summing and recovers the four vanishing permanent
 
 If s=t=0, (2) forces the two row supports disjoint, impossible when each has size at least three. If s=0,t!=0, each nonzero a_i forces b_i=-t, so at least three of the four nonpivot points lie on the line b=-t times the third coordinate, together with the first axis; four collinear. The other zero-sum case is symmetric. Thus s,t nonzero. Scale rows to s=t=1 (the axes are unchanged projectively), and set z_i=a_i+1. Equation (2) gives z_i!=0 and b_i=z_i^(-1)-1. The row sums become sum z_i=sum z_i^(-1)=-1. No z_i=1, since it would be an axis column. Distinctness of the B columns implies all z_i distinct. This proves necessity of (A).
 
-Conversely four such z_i give the asserted row sums and (2), and rank B=3: a linear dependence among 1,z_i,z_i^(-1) would give a nonzero degree<=2 polynomial with four distinct nonzero roots. All entries of B nonzero, all four B points distinct. No line through two axes contains a B point, and no line through one axis contains three B points because the three ratios (z_i-1), (z_i^(-1)-1), and (z_i-1)/(z_i^(-1)-1)=-z_i are injective. The four B points cannot all be collinear since they span rank3. Hence no four collinear and in particular no coloop. All criteria for a primitive core hold. The equivalent quartic has elementary coefficients e1=-1, e3=-e4 and e4!=0, exactly the displayed form.
+Conversely four such z_i give the asserted row sums and (2), and rank B=3: a linear dependence among 1,z_i,z_i^(-1) would give a nonzero degree<=2 polynomial with four distinct nonzero roots. All entries of B nonzero, all four B points distinct. No line through two axes contains a B point, and no line through one axis contains two B points because the three ratios (z_i-1), (z_i^(-1)-1), and (z_i-1)/(z_i^(-1)-1)=-z_i are injective. A line through three B points gives a nonzero polynomial in z of degree at most two with three distinct nonzero roots, impossible. Hence this is a 7-arc, in particular with no coloop. All criteria for a primitive core hold. The equivalent quartic has elementary coefficients e1=-1, e3=-e4 and e4!=0, exactly the displayed form.
 
 **Explicit extension-field witness.** Over F27=F3[alpha]/(alpha^3-alpha-1) take
 
@@ -119,7 +119,7 @@ Conversely four such z_i give the asserted row sums and (2), and rank B=3: a lin
     z^(-1)=(2+alpha^2, 2 alpha+2 alpha^2,
              2+alpha+2 alpha^2, 1+alpha^2).
 
-Both sums are 2=-1, and all four z_i are distinct and not 0,1. Thus this is a genuine seven-point family outside the two-line structure. No such quadruple exists in F3 (too few values) or F9 (the short exact pair-sum enumeration in Section 6); the diagnostic finds 15 unordered quadruples over F27 and 231 over F81. The field-specific nonexistence in F9 is a finite exhaustive assertion, not a premise of the all-field classification.
+Both sums are 2=-1, and all four z_i are distinct and not 0,1. Thus this is a genuine seven-point family outside the two-line structure. No such quadruple exists in F3 (too few values) or F9 (the short exact pair-sum enumeration in Section 6); the diagnostic finds 15 unordered quadruples over F27 and 231 over F81. The [closed-count companion](rectangular-third-order-char3-agent17.md) now gives an all-field proof: the number of ordered distinct z-tuples is (q-4)(q-9) for q=3^f with f even, and (q-3)(q-12) for f odd. Thus the 7-arc family exists precisely for f>=3.
 
 ## 6. Exact enumeration and counting
 
@@ -139,6 +139,6 @@ There is also a closed count of five-coordinate primitive cores over EVERY F_q o
     240 (binom(N,4)-H4),
     120 (binom(N,5)-H4 (N-4)).
 
-For the last expression every bad five-set contains exactly one subline, by the intersection bound. Multiply the sum by (q-1)^5/|GL2(q)| to obtain the exact labeled active-core count. This gives 240 at q=3. The t=6,7 parametric classification also supplies finite exact counting procedures over extension fields, but closed formulas for those counts are not asserted here.
+For the last expression every bad five-set contains exactly one subline, by the intersection bound. Multiply the sum by (q-1)^5/|GL2(q)| to obtain the exact labeled active-core count. This gives 240 at q=3. The [closed-count companion](rectangular-third-order-char3-agent17.md) gives closed formulas P6,P7 for the six- and seven-point projective sets in PG(2,q) over every extension. The labeled active-core count for M=6,7 is (q-1)^M M! P_M/|GL3(q)|. Together these give the entire ordinary primitive codimension-three count for all q=3^f, not just F3.
 
 [Replay](../sims/codim3_char3_cores_agent17.py): exhaustive 75,140 multisets over F3, five projective orbits, integer counts, and exhaustive unordered z-quadruple search by complementary pair sums in F9/F27/F81. The structural proof is analytic and does not rely on these enumerations. No formal Lean verification, external peer review or exhaustive priority claim. Targeted public source check 2026-12-02 found the source's general permanental polynomial and high-characteristic discussion but not the characteristic-three bounded-core/projective classification. General jointly-permanull lists and higher codimension c>=4 in characteristic three remain open.
