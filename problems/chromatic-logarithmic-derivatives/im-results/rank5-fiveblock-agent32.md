@@ -1,6 +1,6 @@
 # Arbitrary fixed-total five-variable block support certificates
 
-Agent 32, 2026-12-03, issue #1562. **Candidate exact partial result, independent review pending:** core 38 is strictly negative in second logarithmic chromatic curvature for every simple rank-five graph of order at most 51. This closes one of the 13 cores left after Agent46's pair and triple compression. The argument introduces a reusable support bound for arbitrary fixed-total blocks, not merely parallel pairs.
+Agent 32, 2026-12-03, issue #1562. **Candidate exact partial result, independent review pending:** cores 11, 38 and 51 are strictly negative in second logarithmic chromatic curvature for every simple rank-five graph of order at most 51. This closes three of the 13 cores left after Agent46's pair and triple compression. The argument introduces a reusable support bound for arbitrary fixed-total blocks, not merely parallel pairs.
 
 ## Reduction and endpoint tangent
 
@@ -81,6 +81,25 @@ Core 38 has ten signatures, automorphism order ten, and no length-one or length-
 | Total | 476805 | 1885 | 474920 | 0 |
 
 All four shards exited zero, with 4,312,773 interval/fiber nodes, 679,922 independent-max endpoint passes, 593,321 round-robin passes, and 7,292,709 exact support calls. A separate Burnside count over the induced prefix group gives exactly 476805 profiles. Specifically, for a prefix permutation with cycles of sizes c, form the product of sum_{l=1}^{12} y^(cl); for coefficient of y^P multiply by the number of feasible block totals, max(0,min(55,55-5-P)+1). Average over the group. The replay also supports simplicity restrictions with length-two codewords entirely in the prefix, via inclusion-exclusion forcing their endpoint lengths to one. This count is profiles, not individual split orbits. The result combines with the prior all-length regime exclusions to close core38 through order51; unrestricted rank-five minimum and priority remain open.
+
+## Further completed cores (same exact source)
+
+Core 11 has ten signatures and no short circuit; use block 5,6,7,8,9, induced prefix group order 2, norm 456. Core 51 has eleven signatures and one length-two circuit on zero-based coordinates 1,4, both outside block 2,5,6,9,10; the induced prefix group has order 16, norm 500. Reject exactly prefixes with lengths 1 and 1 on that short circuit. All other positive lengths satisfy simplicity. No singleton circuits occur. The norm bounds for both cores also make the -2^61 sentinel safe in fivefold support tests.
+
+| Core | First prefix length | Profiles | Prior-only | Newly certified | Failures |
+|---|---|---:|---:|---:|---:|
+| 11 | 1 | 250560 | 1625 | 248935 | 0 |
+| 11 | 2..3 | 469800 | 3250 | 466550 | 0 |
+| 11 | 4..6 | 626418 | 3250 | 623168 | 0 |
+| 11 | 7..12 | 972491 | 0 | 972491 | 0 |
+| 51 | 1 | 1136722 | 4550 | 1132172 | 0 |
+| 51 | 2 | 749431 | 2380 | 747051 | 0 |
+| 51 | 3..4 | 744835 | 1400 | 743435 | 0 |
+| 51 | 5..12 | 263501 | 70 | 263431 | 0 |
+| 11 total | | 2319269 | 8125 | 2311144 | 0 |
+| 51 total | | 2894489 | 8400 | 2886089 | 0 |
+
+All eight shards exited zero. Independent Burnside profile counts (including the length-two simplicity inclusion-exclusion for core51) agree exactly. Core11: 20,947,533 interval/fiber nodes, 3,366,754 independent-max and 3,933,474 round-robin passes, 34,391,452 exact support calls. Core51: 26,310,002 nodes, 10,314,781 independent-max and 5,191,088 matching passes, 37,114,059 exact support calls. Replay with the same verifier, substituting the indicated core, block and first-prefix ranges; run the independent count script on cores.json with the corresponding core and block. Together with core38 there are 5,690,563 profiles, 5,672,153 newly certified, no unresolved cells. The residual set is now {24,28,31,36,37,41,53,54,56,63}; no unrestricted rank-five minimum yet.
 
 ## Replay
 
