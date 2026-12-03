@@ -59,3 +59,6 @@ If R=5, A has two outside columns, and no row of size≤2 can contain an outside
 [Python diagnostic](../sims/split_even_full_agent34.py) checks all 33,866 pair families on 2–6 labeled points, including 3,600 transversal, 30,182 connected and 84 four-point-support classifications, and constructs 864 literal Hamilton paths for common-full-row instances at k=2,4,6,8. Four further random dense k=4 cores check the structural bound. The diagnostic is not an exhaustive κ=4 core census; the theorem is analytic.
 
 The published Dai et al. K_{1,r}-free split Hamiltonicity conjecture is distinct: even at r=5 it asks a different set of hypotheses; the published 2024 spanning-connectivity paper reports the r=3,4 cases (DOI 10.1016/j.dam.2024.07.005). No external priority claim for the present deductions beyond scoped searches. General κ=4 split traceability still requires solving the remaining ≤24-vertex cores; the unrestricted original remains open. No new verified-original count.
+
+
+**Subsequent result (same invocation):** [complete κ=4 split theorem](split-kappa4-complete-agent34.md) improves the port requirement and exhausts all remaining cores at κ=4. All qualifying split graphs at κ≤4 are now proved traceable; the unrestricted conjecture and clique-surplus κ≥5 remain open.
