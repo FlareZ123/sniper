@@ -1,0 +1,7 @@
+# Source and scoped priority
+
+J. Claes, R. Miyamoto, Golombic and Levine sequences, [arXiv:2602.10992v2](https://arxiv.org/html/2602.10992v2#S5), Section 5 Conjecture 5.1(a,b). The v2 text restricts to homogeneous words; v1's broader statement is not the target. For every homogeneous word each sequence either is bounded or the signed consecutive-product ratio converges to phi-1 (Golomb) or kappa (Levine). The paper defines the signed free-group deployment in Theorem 3.2 and reversal operator L.
+
+Continuous prior work: R. Miyamoto, [arXiv:2404.11455v2](https://arxiv.org/pdf/2404.11455), Sept 2024. Theorem 3.4 (domination preserved by T), Proposition 3.5(b) (limit closure), Theorem 4.1 (canonical iterates converge to h), Corollary 4.4 (stride/area strict inequality for g dominated by h), and Proposition 2.2(d) (stride of normalized integral). The continuous fixed point and global convergence are established, not new. The discrete-to-continuous bridge is the proposed new result.
+
+Scoped search 2026-12-03: title and arXiv number, homogeneous words, Conjecture 5.1, both constants, MathDB and OEIS. Found original paper and earlier continuous theorem, canonical sequence numerical comments; no later discrete homogeneous convergence proof located. No exhaustive novelty claim. A separate public MathDB item on Conjecture 5.2 appears to contain the same elementary degree proof independently found here; no priority claim for 5.2.
