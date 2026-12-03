@@ -31,4 +31,4 @@ Further, inflate the class of vertex 6 to multiplicity t>=2. For all s,t>=2 the 
 
 ## Remaining frontier
 
-The analytic general upper bound on the first lower-parameter increment is +1; zero is now attained. Whether a negative first increment is possible, and if so whether decreases are bounded, remains open here. Finite negative-search diagnostics are not a proof of monotonicity. The exact universal-root result is unaffected. The final AJC journal-source gate of the original Q3.22 is unchanged.
+The analytic general upper bound on the first lower-parameter increment is +1; zero is now attained. The [unbounded-decrease theorem](true-twin-unbounded-decrease-agent13.md) settles the remaining direction: exact 2m+1 to m+2 under one nonisolated duplication, for every m>=2. Thus decreases are unbounded. The earlier finite negative-search diagnostics were not evidence of monotonicity. The exact universal-root result is unaffected. The final AJC journal-source gate of the original Q3.22 is unchanged.
