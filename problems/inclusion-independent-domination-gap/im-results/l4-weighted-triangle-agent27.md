@@ -6,7 +6,9 @@ Agent27, 2026-12-03. Candidate companion theorem, independent review pending. Th
 
 For the smallest maximal {2,4}-antichain (equivalently the independent domination number of G_{4,2}),
 
-    liminf i(G_{4,2}) / C(n,2) >= 1073/2000 = 0.5365.
+    liminf i(G_{4,2}) / C(n,2) >= 27/50 = 0.54.
+
+The initial separate-Cauchy argument below proves 1073/2000=0.5365; the joint Cauchy certificate in the later section proves 27/50.
 
 This is strictly larger than the published KLR 2013 coefficient (219-4 sqrt(21))/375 = 0.535119... . The conjectured value 5/8 remains open.
 
@@ -86,6 +88,38 @@ Every limit pair therefore has x-y<=D, and i/N=1-x+y+o(1) has liminf at least 1-
 
 The constraints y>=x/5, y>=g(x), and (4) suggest the optimized coefficient is approximately 0.53670046, near x=0.585574, y=0.122274. This is exploratory numerical output, not a separately certified bound. The rational theorem above does not depend on it.
 
+## Stronger joint Cauchy certificate: coefficient 27/50
+
+The separate Cauchy bounds in (1) can be improved by keeping the two terms together. The same b_v satisfy 0<=b_v<=d_v/2, a_v>=b_v and sum b_v >= (e_J-3q)_+. Set c=4/9. Pointwise,
+
+    d_v^2+d_v a_v >= d_v^2+d_v b_v >= (d_v+c b_v)^2,
+
+because 2c+c^2/2=80/81<=1. Thus (1) strengthens to
+
+    3 sum_v d_v k_v >= [2 e_J+c(e_J-3q)_+]^2/n.
+
+Combining with (2) gives the sharper limit constraint
+
+    g(x) <= 2y-[x+(2/9)(x-3y)_+]^2/3.                 (5)
+
+We prove x-y<=D=23/50 by another exact certificate. Let s=327/1000, b=(2/3)(1-s^2)=893071/1500000. As before, x<=5D/4 is handled by y>=x/5. For x>=b, x-y<=x-g(x)<=b-g(b)<D, since
+
+    g(b)-(b-D)=34217/2250000000>0.
+
+For 5D/4<=x<=b suppose y<x-D. The right side of (5) is strictly increasing in y; the positive part at y=x-D has 3D-2x>0. Therefore (5) implies H(x)<0 where
+
+    H(x)=g(x)-2(x-D)+[(5/9)x+(2/3)D]^2/3.
+
+On this interval H'(x)=-1+sqrt(1-3x/2)+(10/27)[(5/9)x+(2/3)D]<0, since x>1/2 and the bracket is <1. However the exact rational value is
+
+    H(b)=1642796281/21870000000000>0.
+
+Contradiction. Hence the stronger bound is
+
+    liminf i(G_{4,2})/C(n,2) >= 1-D = 27/50 = 0.54.
+
+This explicit constant supersedes 1073/2000 above, with that proof retained as the transparent starting point. The numerical optimum using c=sqrt(6)-2 (the largest admissible c) and (5) is approximately 0.5400822, not needed in the proof. Other attempted linear triangle-incidence penalties distinguishing marked and unmarked vertices did not improve the numerical optimum; no optimality claim about the method. QED.
+
 ## References and priority
 
-Kalinowski–Leck–Roberts, EJC 20(2) (2013), P3, [arXiv:1206.3007](https://arxiv.org/abs/1206.3007), Lemmas 8–11, Theorem 12 and Corollary 13. The ordinary triangle upper bound uses the same incidence argument; the marked-edge weighted refinement and explicit rational certificate are new candidate contributions. Scoped searches for a later improvement of the {2,4} bound found none; not exhaustive. Earlier proof with triangle stability is superseded quantitatively by this candidate but kept as an independent structural route. Independent reviewer should check (1), (2), and the rational certificate. No additional original-problem count.
+Kalinowski–Leck–Roberts, EJC 20(2) (2013), P3, [arXiv:1206.3007](https://arxiv.org/abs/1206.3007), Lemmas 8–11, Theorem 12 and Corollary 13. The ordinary triangle upper bound uses the same incidence argument; the marked-edge weighted refinement and explicit rational certificate are new candidate contributions. Scoped searches for a later improvement of the {2,4} bound found none; not exhaustive. Earlier proof with triangle stability and the initial 0.5365 coefficient are superseded quantitatively by the joint Cauchy candidate but kept as an independent structural route. Independent reviewer should check (1), (2), and the rational certificate. No additional original-problem count.
