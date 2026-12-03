@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from research_lookup import INDEXES, audit
+from research_lookup import INDEXES, audit, local_targets, unfenced_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "| Problem | Status | Current result / next obligation |"
@@ -52,6 +52,35 @@ def index_capacity_warnings(documents: dict[str, str]) -> list[str]:
 def pipe_count(line: str) -> int:
     """GFM table separators are pipes preceded by an even number of backslashes."""
     return sum(len(m.group(1)) % 2 == 0 for m in re.finditer(r"(\\*)\|", line))
+
+
+SUPPORT_HEADING = "## Supporting directories for already registered questions"
+SUPPORT_LINK = re.compile(r"^- \[[^\]]+\]\(([A-Za-z0-9][A-Za-z0-9_.-]*)/README\.md\)")
+
+
+def documented_supporting_directories(portfolio: str, tracked: set[str], registered: set[str]) -> set[str]:
+    """Recognize explicit aliases, not incidental mentions or chains of unregistered aliases."""
+    active = False
+    aliases: set[str] = set()
+    for _, line in unfenced_lines(portfolio):
+        if re.match(r"^#{1,2}(?:\s|$)", line):
+            active = line == SUPPORT_HEADING
+            continue
+        if not active:
+            continue
+        match = SUPPORT_LINK.match(line)
+        if not match:
+            continue
+        slug = match.group(1)
+        if f"problems/{slug}/README.md" not in tracked:
+            continue
+        for _, target in local_targets("problems/README.md", line[match.end():]):
+            parts = PurePosixPath(target).parts
+            if (len(parts) >= 3 and parts[0] == "problems" and parts[1] in registered
+                    and parts[1] != slug and target in tracked):
+                aliases.add(slug)
+                break
+    return aliases
 
 
 def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
@@ -100,7 +129,8 @@ def check(portfolio: str, paths: list[str]) -> tuple[list[str], list[str]]:
             if f"problems/{target}" not in tracked:
                 errors.append(f"portfolio:{i+1}: untracked problem link: {target}")
             seen.add(parts[0])
-    for directory in sorted(children.get("problems", set()) - seen):
+    aliases = documented_supporting_directories(portfolio, tracked, seen)
+    for directory in sorted(children.get("problems", set()) - seen - aliases):
         if f"problems/{directory}" in children:
             warnings.append(f"problems/{directory}: no portfolio row; register or document alias/support status")
     # Reuse the canonical link parser so working-tree validation catches bad

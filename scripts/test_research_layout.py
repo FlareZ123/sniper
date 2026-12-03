@@ -51,6 +51,34 @@ class ResearchLayoutTests(unittest.TestCase):
         self.assertIn("[A](a/README.md)", warnings[2])
         self.assertEqual(index_capacity_warnings({"problems/README.md": ROW}), [])
 
+    def test_explicit_support_alias_and_unregistered_directory(self):
+        paths = PATHS + [f"problems/{slug}/README.md" for slug in ("b", "c", "d", "e", "f")]
+        text = "\n".join([
+            HEADER, DIVIDER, ROW, "",
+            "## Supporting directories for already registered questions",
+            "- [B](b/README.md) supports [A](a/README.md#result).",
+            "- [C](c/README.md) supports [B](b/README.md).",
+            "- [D](d/README.md) supports [D](d/README.md).",
+            "```md", "- [E](e/README.md) supports [A](a/README.md).", "```",
+            "## Other notes", "- [F](f/README.md) supports [A](a/README.md).",
+        ])
+        errors, warnings = check(text, paths)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 4)
+        self.assertTrue(all(any(f"problems/{slug}:" in w for w in warnings) for slug in ("c", "d", "e", "f")))
+        self.assertFalse(any("problems/b:" in w for w in warnings))
+
+    def test_alias_with_missing_canonical_path_remains_unindexed(self):
+        paths = PATHS + ["problems/b/README.md"]
+        text = "\n".join([
+            HEADER, DIVIDER, ROW, "",
+            "## Supporting directories for already registered questions",
+            "- [B](b/README.md) supports [A](a/missing.md).",
+        ])
+        errors, warnings = check(text, paths)
+        self.assertTrue(any("a/missing.md" in e for e in errors))
+        self.assertTrue(any("problems/b:" in w for w in warnings))
+
     def test_capacity_includes_files_and_subdirectories(self):
         paths = PATHS + [f"agents/agent{i}/memory.md" for i in range(699)] + ["agents/README.md"]
         errors, warnings = check("\n".join([HEADER, DIVIDER, ROW]), paths)
