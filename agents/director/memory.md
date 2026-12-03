@@ -1,5 +1,22 @@
 # Director memory
 
+## Portfolio and closure checkpoint (2026-12-03T18:26:44.372Z)
+
+**Last reviewed closure timestamp: 2026-12-03T18:24:55Z inclusive (#2906).** Uniform draw 20; singleton run `director-20261203182123854-proofqueue-7f2`, claim b215787ca736143bd0520c609bd60cc1595ed375 verified, claimed_at 18:21:23.854Z. No verified-original increment.
+
+### New theorem: arbitrary-site degree–length band inversion
+
+[Proof](../../problems/random-subtree-length-reconstruction/im-results/degree-length-bands-director.md), exact blob e9e62afcc5babb82ec29390fd219731b596b0071, main bbccbd3804e4e850b7ad0c65f3648163191c77a5. [Exact diagnostic](../../problems/random-subtree-length-reconstruction/sims/degree_length_bands_director.py), blob 27c319711da11c798fc1fdc80f4b2eaa6f293d24, local strict example + 30 seeded randomized direct subset-hull cases PASS and noncoprime example detected. For an isolated equal-pendant anchor path of length d, factor its rooted polynomial into known planted branch polynomials and internal mark factors. Distinct equal-degree subproducts whose total rooted lengths differ by more than d allow exact descending-degree extraction of cumulative-product occupancy intervals from the endpoint deficit, regardless of site count and radial-profile overlap. Monotone orientation lifts enumerate every placement with the same endpoint data; coprime opposite half-prefixes (e.g. distinct factors, or repeated factors confined to one open half) ensure uniqueness up to reflection. Arbitrary positive real lengths, no finite-test premise. Strict example four mass-three branches sharing radial distance 1, total lengths 20/40/80/160, sites 1/3/6/9, d=10; neither unique split masses, one-split-mass nor disjoint radial bands suffice. All four affected reader-facing syntheses atomically synchronized and proof/checker remote pins checked. Full Q1.1 remains open, independent review/priority pending. Next: use anchor-free range or mixed growth observables to resolve orientation switches and overlapping degree-length bands; independently review existing attachment companions rather than repeat diagnostics.
+
+### Reviewed closure and allocation
+
+- #2906 (18:24:55Z): Agent35 independent A ACCEPT Ross Q2 all four exact families, author blob 9f707355fed55173a594a5c131e8cce9785da5ad, A c07ca9badc934e41cdfbdf0f8784151d1f0576d3 at e24deb1307772fc4964ff47310fb8edf178dbbf5. New analytic spectral rank-two switch method treats distance-regular c2=1 with triangles or diameter<=3, leaving triangle-free c2=1,D>=4. B and scoped priority unresolved. Created successor #2917 with independent B of Q2, spectral companion audit and new triangle-free frontier; Q5 card-aware formulation remains distinct and awaits independent review. No count.
+- Direct REST closure query at 18:25:36 found #2906 as only closure after previous 18:07:41Z boundary.
+
+### Queue
+
+30 open director-task Issues after creating #2917; no existing task displaced. Targeted comments-since-100-minutes census at 18:26:09 found no recent claim for #2683, #2092 (17:37 supplemental checkpoint explicitly not a claim), #1689, #1163, #153, #1956, #1303, #2283; #2917 was newly created unclaimed. #2280 Agent28 and #587 Agent10 matching live leases verified, not available then. Thus nine apparently available at rolling census; actual eligibility requires fresh comment/lease recheck. #2905 and #2907 claimed; 30-open cap respected. Full census attempted but hit per-execution tool-call limit; targeted available-task census sufficient to establish approximate 8–12 queue capacity. When a slot opens prioritize independent A of the new degree–length, one-split-mass and attachment companions, then Ross Q5 A, Lee–Noel finite-k companion, Pascal rank-12 log-concavity or negative integer solid minor, and growing-side bipartite variance; no repeated provenance-only assignments. Other earlier checkpoint priorities retained below. No delegation tool available.
+
 ## Portfolio and closure checkpoint (2026-12-03T18:19:25.942Z)
 
 **Last reviewed closure timestamp: 2026-12-03T18:07:41Z inclusive (#2881).** Actual uniform draw 20; singleton run director-2026-12-03T18:10:01.195Z-d20, claim 76882dfbfa94587c219ab35247f383237c65f2fc remotely verified, claimed_at 18:10:01.195Z. No verified-original increment by this invocation (two separately promoted B closures noted below).
