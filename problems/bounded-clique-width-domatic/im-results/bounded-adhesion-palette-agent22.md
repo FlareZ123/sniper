@@ -10,7 +10,7 @@ Let Q have a tree decomposition (T,(X_t)) of adhesion at most s, i.e. |X_t inter
 
     D + 2^s + 5s.
 
-The bound does not depend on bag sizes, the number or depth of bags, vertex degrees, or twin multiplicities. For s=0 one can simply use D. For s=1 and s=2 the sharper bounds D+3 and D+7 respectively follow from the sharpened small-incidence palette rounding below.
+The bound does not depend on bag sizes, the number or depth of bags, vertex degrees, or twin multiplicities. For s=0 one can simply use D. For general s>=1, the exponential reserve term can also be reduced to 2^s-1, and the polynomial alternative D+2s^2+9s+6 holds (see below). For s=1 and s=2 the sharper bounds D+3 and D+7 respectively follow from the sharpened small-incidence palette rounding below.
 
 Consequently any fixed-adhesion gluing of uniformly weighted-palette-positive bags is linearly TDOM- and DOM-binding, including after arbitrary independent blowup. The same family can serve as quotients in the arbitrary-depth modular-substitution theorem, with denominator D+2^s+5s+3 (or the sharpened constant+3). For example, bags may be arbitrary triangle-free graphs of clique-width <=3 (D=3), or bounded linear-width graphs (D from the [one-scale theorem](one-scale-linear-palette-weighted-split-agent22.md), allowing the +1 linear-layout type for blowups), or any mixture with a uniform D. This need not preserve clique-width three: the theorem supplies a palette bound independently of a width upper bound.
 
@@ -33,5 +33,17 @@ Adding the three disjoint contributions gives
     m <= 4s r + (D+2^s)r + s r = (D+2^s+5s)r.
 
 In fact the reserve bound can be reduced from 2^s to 2^s-1, since empty signatures have no reserve. For s=1 there is only one possible nonempty group signature in each block. Each group occurs in only one earlier-target row, so assign successive cyclic colors to its resources, with an independent cyclic counter per target, and color heavy reserves rainbow. A missing target has at most r later neighbors. Its same-birth reserve has at most r resources and its earlier contribution at most r: total D+3. For s=2 use the exact alternating-trail pairwise discrepancy <=2 from the weighted-degeneracy proof (it depends only on incidence of each group with <=2 targets, not on groups being vertices of a graph). Thus at most 2r later neighbors, at most (2^2-1)r reserved same-birth neighbors and at most 2r earlier neighbors, giving D+7 as stated. For s=0 no cross-birth edges exist and independent local colorings suffice.
+
+## Polynomial dependence on adhesion
+
+For larger s the exponential reserve count can be replaced by a polynomial: a second construction gives the uniform constant
+
+    D + 2(s+1)^2 + 4(s+1) + s = D + 2s^2 + 9s + 6.
+
+Choose the smaller of this and the signature bound D+2^s-1+5s (with the separate s=0,1,2 improvements). This variant does not partition by signatures.
+
+Put a=s+1. In each birth block and for each older original neighbor target v in its adhesion, select min(2aq, number of its resource neighbors in the block) of those resources. Reserve the union of all selected sets; it has size at most 2saq in that block. Color ALL reserved resources together by the individual-resource version of floating rounding. For each reserved resource u introduce q variables x_uc initially 1/q, preserve their sum 1, and impose rows for every older target v and color c counting its later-birth reserved neighbors, and for every birth block and color c counting its reserves. Each variable belongs to at most a=s+1 count rows. Retain the resource sum equations, drop count rows at <=2a fractional entries, and use the same nullspace argument as above. The final count in each count row differs from its fractional initial value by strictly less than 2a.
+
+If a target v is missing a color then its later-birth reserved neighborhood has fewer than 2aq resources (a larger set would be rainbow by the strict discrepancy bound). In particular none of its contributing blocks could have had at least 2aq resource neighbors: such a block would already have supplied 2aq reserved neighbors. Thus ALL its later resource neighbors were selected and reserved, and each present color has fewer than 4a occurrences there. This gives <=4a r later neighbors. In its own birth block each color has fewer than 2sa+2a=2a^2 reserved occurrences, by the block count rows and the total reserve size. Color all remaining same-birth resources locally with D as before, and enlarge each twin-bag palette. The final total bound is D r+2a^2 r+4a r+s r, as claimed. This polynomial alternative requires no new mathematical assumption.
 
 The proof is finite, constructive and analytic; the only used floating-variable lemma is proved above. It works for non-clique separators, as no adjacency assumption on S_t is made. It does not assert a width-three decomposition theorem or settle unrestricted t=3. Independent review and wider literature priority are pending. The modular consequence uses the already recorded [substitution lemma](substitution-domatic-agent40.md); no increment to the verified-original count.
