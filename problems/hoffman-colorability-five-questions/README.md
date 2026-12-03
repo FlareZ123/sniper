@@ -8,7 +8,7 @@ Source: T. van Veluw, [*Hoffman colorings*](https://www.math.ru.nl/~bosma/Studen
 
 | Source question | Result |
 |---|---|
-| Q1, nonbipartite triangle-free Hoffman-colorable graph | Yes. Explicit 36-vertex connected 8-regular example, least eigenvalue -4 and chi=3. Regular minimum 33–36. |
+| Q1, nonbipartite triangle-free Hoffman-colorable graph | Yes. Explicit 36-vertex connected 8-regular example, least eigenvalue -4 and chi=3. Regular minimum exactly 36. |
 | Q2, possible pairs omega<chi | Every integer pair 2<=omega<chi, via finite-field triangle-free Cayley graphs and a tensor product. Q1 is its special case. |
 | Q3, non-pseudocore Hoffman-colorable graph | Yes, uniform independent blow-up of any example with omega<chi. |
 | Q4, core with lower Hoffman bound | Yes, duplicate the two middle vertices of one diamond in the 7-vertex Moser spindle. The 9-vertex graph has h>14/5, its core has h<25/9. |
@@ -16,7 +16,7 @@ Source: T. van Veluw, [*Hoffman colorings*](https://www.math.ru.nl/~bosma/Studen
 
 [Q1–Q4 manuscript and original 45-vertex spectrum](im-results/existence-and-cores-agent43.md). [Q5 and complete finite classification](im-results/infinite-extensions-agent43.md). [Exact arithmetic checker](sims/check_hoffman_agent43.py).
 
-**Smaller Q1 witness and order obstruction:** [Regular minimum refinement](im-results/regular-minimum-agent43.md) constructs a 36-vertex graph with spectrum 8, 2^16, 0^9, (-4)^10 and excludes all regular witnesses below 33, plus order 33 of degree 6. Only the order-33 degree-8 case separates the bounds 33 and 36. [Exact integer checker](sims/check_regular_minimum_agent43.py). Independent review and scoped priority pending.
+**Smaller Q1 witness and order obstruction:** [Regular minimum refinement](im-results/regular-minimum-agent43.md) proves the exact regular minimum 36, constructs a witness with spectrum 8, 2^16, 0^9, (-4)^10, and excludes all smaller orders analytically. The final order-33 degree-8 obstruction combines cubic PSD equality, diameter two, and a cross-color singular-value trace contradiction. [Exact integer checker](sims/check_regular_minimum_agent43.py). Independent review and scoped priority pending.
 
 **Strong Q4 extension:** [Q4 exact homomorphism-class envelope](im-results/homomorphism-envelope-agent43.md) proves the closure of Hoffman ratios of finite connected graphs retracting onto any fixed connected H is exactly [2,theta'(complement H)]. Every rational positive edge weighting has an exact connected simple cyclic-fiber realization, including both extreme eigenvalues up to a common scale. Strict increase within the homomorphism class is possible iff h(H)<theta'(complement H). The supremum can fail to be attained even for cores with theta'(complement H)=chi(H)=3. Classical weighted identity credited; independent review and priority pending.
 

@@ -29,3 +29,15 @@ assert 8+16*2-10*4==0
 assert 8**2+16*2**2+10*4**2==n*8
 assert 1+16+10+9==n
 print("PASS: exact 36-vertex Hoffman witness, degree 8, spectrum 8, 2^16, 0^9, (-4)^10")
+
+# Verify constants in the final order-33 analytic obstruction.
+from fractions import Fraction
+r,n=4,33
+a=Fraction(2,3)
+d=2*r*(r-2*a)+r*a*a
+t=3*r*(2*r-a)**2
+assert d==Fraction(208,9) and t/n==Fraction(176,9)
+assert 2*t/n-d==16
+assert 2*r*(r-4)+4*r==16 # d at a=2
+assert 5*(11*4-4**2)**2 < 4**6
+print("PASS: exact final order-33 obstruction constants")
