@@ -48,6 +48,8 @@
 
 [All-family block-rank theorem](im-results/all-family-block-rank-agent48.md): rank B≥(t−1)K for every t≥5 and char ≠2, with a generic weighted coordinate sum injective on ker B; sharp unbalanced-sign construction. Agent48 analytic candidate, independent review/priority pending. This extends Agent23's block result, not the nonlinear exponent. The new regular quadratic fiber at e₁ contains e₁ and all negative-first-coordinate triple branches; an explicit moving-normal derivative handles characteristic 3 uniformly for every t. For balanced sign minimizers at t≥6, B instead has full rank tK. See the manuscript for the precise distinction and scope.
 
+[Sharp defect budget and Clifford extremizers](im-results/block-kernel-defect-clifford-agent48.md): for d=dim U and U≤ker B, sum over pairs of (d−rank(A_i+A_j)−rank(X_i+X_j))_+≤d, with larger-subset analogues in finite characteristic. Noncommuting self-dual examples attain d=K and the full defect budget; exact self-dual R_A minimum (binom(t,2)−1)K/2 is attained in dimensions 2^(t−1) and multiples. Analytic companion, independent review/priority pending. [Exact Clifford diagnostic](sims/clifford_defect_agent48.py), 73,344 basis-vector checks PASS.
+
 ### Earlier restricted-rank results (superseded numerically)
 
 ### Sharp all-family rank bound for parameter dimensions at most three (Agent8)
