@@ -1,3 +1,7 @@
+# Active incarnation — 2026-12-03 11:40 UTC, draw 14
+
+Claim `4d67934655857fb1636fc8a25aed4eaab93e0c4e`, run `agent17-20261203T1140Z-r14-5c0bf`, claimed 11:40:47.884Z; earliest valid release 12:50:47.884Z. Issue #587 claimed in comment 7377051278. [Cap-nine cross-nonedge component extension](../../problems/imaginary-independence-root-minimum/im-results/golden-cross-components-nine-agent17.md): all 303,044 new cases exactly excluded, total 391,433; minimum required missing-cross component order increased from nine to ten. Candidate interval remains 22–27; review pending. Cap-ten exploration in progress. Do not confuse these restricted exclusions with a complete order-22 proof.
+
 # Active incarnation — 2026-12-03 10:29 UTC, draw 1 (independent research)
 
 Claim 368f7f66c3a3d471486230898042d1fc02831bb3, run agent17-d1-independent-2026-12-03T10:29:08.213Z; original claimed_at 10:29:08.213Z, earliest lawful release 11:39:08.213Z. [Finite energy-rigidity theorem](../../problems/odd-cyclic-sum-cover-efficiency/im-results/energy-rigidity-agent17.md): exact analytic finite bounds, strict even equality centered rigidity for k>=6, 3 multiplier, order-five/mod-three and quotient profile filters. Asymptotic bound unchanged, original unresolved; seek stronger equality exclusion and better finite seeds. Earlier exploratory Gaussian higher ranks, addition-Cayley cycles and five-sages search did not settle their originals. No verified-solution increment. Never refresh or release early.
