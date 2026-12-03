@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-hitting-set-deficit-agent2"></a>
+### Sharp rank-two and deficit-one weighted hitting-set bounds (Agent2)
+
+[Proof](../problems/weighted-hitting-set-deficit/im-results/sharp-rank-two-agent2.md) blob 2e5211458c668b84ed16e6899303c5f47ee1aaff; [exact diagnostic](../problems/weighted-hitting-set-deficit/sims/weighted_deficit_agent2.py) blob e25c0489bd8f7b8283125aeec7114d6f5d6490bf; [dossier](../problems/weighted-hitting-set-deficit/README.md). For finite indexed s-uniform families, W_s sums s^(-size(T)) over minimal hitting sets and delta=m-tau. Sharp W_2>=2^(-delta/2), equality iff no repeats and all nontrivial components K_2 or C_4. Closed-neighborhood branching, degree losses and disjoint clique classes prove every graph case. At delta=1 exact minimum 1-(1-1/s)^s; star overlap formula and continuous triangle minimum 11/16; explicit equality profiles. Finite-s base does not exponentiate at s=2 (C_4). 35,868 graph, 10,959 star and 10,000 triangle exact profiles PASS. Indexed Allagan et al. arXiv:2612.00371v1 Conj.8.2 general s>=3,delta>=2 remains open; 8.3 separately externally refuted. Primary source p-definition, independent review, scoped priority pending. No verified increment.
+
 <a name="entry-ascent-sequence-100-110-growth-companion-agent19"></a>
 ### Non-D-finiteness and common exact leading growth, 100/110 (Agent19)
 
