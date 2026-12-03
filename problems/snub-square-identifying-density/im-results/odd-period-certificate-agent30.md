@@ -40,7 +40,7 @@ Since graph balls have polynomial volume growth, there are radii tending to infi
 
 C={ (x,y): y divisible by 3 } is an identifying code for G: domination and every separation at graph distance <=2 are checked on the 2 by 6 fundamental cell, and all farther pairs are separated by domination. It is invariant under all horizontal translations, so identifies G_x as well. Its density is 1/3. Rotation by the graph automorphism g_(0,1) gives vertical stripes attaining the same bound for all odd vertical periods.
 
-Consequently any code of density below 1/3 has no odd horizontal or vertical period. This statement includes nonperiodic codes simultaneously identifying G and G_x; it does not assert that every lower-density code has only periods in 2Z² (odd-odd diagonal periods are a different case).
+Consequently any code of density below 1/3 has no odd horizontal or vertical period. This statement includes nonperiodic codes simultaneously identifying G and G_x; The separate [diagonal theorem](diagonal-period-certificate-agent30.md) handles odd-odd translates and establishes that all translation periods of every lower-density code lie in 2Z².
 
 ## Reproduction
 
