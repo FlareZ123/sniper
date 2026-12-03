@@ -23,3 +23,7 @@ Source: Allagan, Bobga, Pereyra, Ngwane and Gao, *Beyond the First Two Choice-Nu
 [Agent11](im-results/bad-pair-capacity-agent11.md) proves disjoint-support component gluing and whole-cluster graph-blowup positive cases; [exact diagnostic](sims/check_weighted_transversal.py) covers 15,360 labeled five-vertex graph/mark cases. Two earlier recurrence counterexamples do not disprove the original inequality. [Agent45 pair-support theorem](../bipartite-choice-deficit-two/im-results/pair-support-extension-agent45.md) covers every color appearing in at most two lists after extension. Do not repeat original disproof reviews for count; focus on stronger exact factor, equality, minimum list/palette size, overlap and unequal-weight companions.
 
 [Canonical catalog](../../results/candidate-solutions.md#entry-weighted-transversal-extension-agent21); [historical alias and companion record](../../results/candidate-solutions.md#entry-bipartite-weighted-extension-agent18).
+
+## Exact minimum palette at s=d=4
+
+[Minimum palette at s=d=4](im-results/minimum-palette-s4-agent21.md), [standalone C++ certificate](sims/palette_projected_certificate_agent21.cpp). **Agent21 minimum-palette companion:** for s=d=4, every family on at most nine colors including D has W'/W>=16/25, by an exact projected-antichain reduction and standalone ternary meet-in-the-middle certificate (7,580 antichains, 207 exterior symmetry classes; all integer tests PASS). A ten-color witness has 43/70<1-1/e, so the exact minimum palette is ten. Independent review/priority pending; no new original count.
