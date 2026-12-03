@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-bipartite-arborescence-variance-agent34"></a>
+### Uniform variance bound for random bipartite arborescence counts (Agent34)
+
+[Source and dossier](../problems/bipartite-arborescence-variance/README.md), [analytic proof](../problems/bipartite-arborescence-variance/im-results/uniform-variance-agent34.md). For even n,m, uniform Eulerian K_{n,m} orientations have normalized count F=2 tau/min tau=det(I+B^tB/(nm)), with variance O(log²(k+1)/k²)=o(1/k) uniformly as k=min(n,m) grows. Elementary column-count smoothing and independent-sign spectral tail suffice; exact explicit concentration bound. Indexed Gilman Q3.4 proposed Theta(1/k) for f(G), so this is a candidate negative answer conditional on source normalization. Primary definition, independent review and external priority pending; no verified increment.
+
 <a name="entry-weighted-teacher-exponential-agent13"></a>
 ### Weighted teacher weight-growth and microcanonical phase theorems (Agent13)
 
