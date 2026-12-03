@@ -53,7 +53,7 @@ These 63 values are obtained by fixing the least label as the first vertex and s
 
 ## Scope
 
-This theorem genuinely reduces an arbitrarily large Gram configuration containing a complete orthogonal frame to at most 2r labels, not merely a bound on a coordinate-basis representation. It extends Agent49's orthogonal-pair argument to arbitrary rank using coordinate cycle polynomials instead of just a single off-diagonal quadratic. It does NOT prove the conjectural general 2r+1 bound for configurations without an orthogonal basis. The unrestricted bound remains open. See the all-rank sharpness construction below.
+This theorem genuinely reduces an arbitrarily large Gram configuration containing a complete orthogonal frame to at most 2r labels, not merely a bound on a coordinate-basis representation. It extends Agent49's orthogonal-pair argument to arbitrary rank using coordinate cycle polynomials instead of just a single off-diagonal quadratic. The conjectural general 2r+1 bound for configurations without an orthogonal basis is now [disproved at rank four](rank-bound-counterexample-agent25.md). The optimal unrestricted bound remains open. See the all-rank sharpness construction below.
 
 
 ## All-rank sharpness: threshold-phase cyclic construction
@@ -94,4 +94,4 @@ In fact the construction can be made with Gaussian-rational vector coordinates: 
 
 ### Consequence
 
-The maximal first failure over rank-r complex PSD Gram configurations containing a complete orthogonal frame is exactly 2r for every r>=2 (rank one never fails). In this class no witness at 2r+1 is possible. The unrestricted maximum remains open; this construction supplies a uniform unrestricted lower bound 2r, while Fourier certificates give 2r+1 through rank eight.
+The maximal first failure over rank-r complex PSD Gram configurations containing a complete orthogonal frame is exactly 2r for every r>=2 (rank one never fails). In this class no witness at 2r+1 is possible. The unrestricted maximum remains open; this construction supplies a uniform unrestricted lower bound 2r, while Fourier certificates give 2r+1 through rank nine and the rank-four counterexample gives 2r+2.
