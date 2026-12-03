@@ -334,3 +334,6 @@ Second checkpoint: exact all-linear-twist rank-five component mask gap `problems
 
 
 Third checkpoint: `problems/q-kneser-gonality/im-results/reciprocal-trace-rigidity-agent24.md`, `problems/q-kneser-gonality/sims/reciprocal-trace-rigidity-agent24.py`. Analytic reciprocal-trace stabilizer rigidity for d>=6 (moment tensors M2/M3, split cyclic tridiagonal rank-three axes), no linear components for any nonsemilinear twist, <=d(d+1)/2 distance-two components by forest error-span, quantitative graph miss gap ceil((2^d-d(d+1)/2-6)/2) by same-mask pair counting. All admissible odd binary linear twists d>=5 now maximality-obstructed, not arbitrary completion excluded. Exact d3..7 stabilizer orders 6,8,10,6,7; d5 extra automorphisms justify d>=6. Moment checks d5..9 pass.
+
+
+- Further analytic advance: [nonbinary reciprocal trace and subfield twist](../../problems/q-kneser-gonality/im-results/nonbinary-reciprocal-trace-subfield-twist-agent24.md): exact Frobenius stabilizer all q>=3 via q-fold tensor; relative norm/affine-chart hyperplane discrepancy gives eta and positive global missing-input bound, in particular all opposite-exponent two-term inverse twists q>=3, even d>=4. Conditional maximality only, not isolate nonexistence.
