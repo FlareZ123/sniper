@@ -73,7 +73,7 @@ All colour classes are disjoint, all have L edges, and they partition (E(K_N)); 
 
 ## 3. Parity obstruction with mixed colours
 
-For each main group i let (a_i) be the number of matching edges with exactly one endpoint in (G_i). Since every internal matching edge covers two vertices, (a_i=qpmod 2).
+For each main group i let (a_i) be the number of matching edges with exactly one endpoint in (G_i). Since every internal matching edge covers two vertices, `a_i ≡ q (mod 2)`.
 
 Let (p_i) count the matching edges coloured by the s-1 cross colours incident with i and the u external colours dedicated to i. This is a predicted incidence, not necessarily actual incidence. At exact colour balance its value is
 
@@ -81,14 +81,14 @@ Let (p_i) count the matching edges coloured by the s-1 cross colours incident wi
 
 Since t is odd, this reference has parity opposite to (a_i) at every group.
 
-Associate to each edge its actual incidence vector in ({0,1}^s): coordinate i is one iff exactly one endpoint belongs to (G_i). Its predicted vector has ones at the two indices of a cross colour, at the single index of a dedicated external colour, or nowhere for all other colours.
+Associate to each edge its actual incidence vector in `{0,1}^s`: coordinate i is one iff exactly one endpoint belongs to (G_i). Its predicted vector has ones at the two indices of a cross colour, at the single index of a dedicated external colour, or nowhere for all other colours.
 
 * Genuine cross and genuine dedicated external edges have identical actual and predicted vectors.
 * A helper filler edge is wholly in O, so its vectors differ in one coordinate. A matching uses at most h such edges in total, since each touches a helper vertex.
 * An edge of a mixed colour has predicted vector zero, and actual vector of weight at most two.
 * An edge of any remaining colour has both vectors zero.
 
-Write (C_{m mix}) for the set of m mixed colours and (epsilon_{m mix}=sum_{cin C_{m mix}}|m_c-t|). Summing these vectors over M, the number of indices where (a_i) and (p_i) differ in parity is at most
+Write `C_mix` for the set of m mixed colours and `epsilon_mix = sum_{c in C_mix} |m_c-t|`. Summing these vectors over M, the number of indices where (a_i) and (p_i) differ in parity is at most
 
     h + 2 sum_{c in C_mix} m_c
     <= h + 2tm + 2 epsilon_mix.
