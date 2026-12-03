@@ -1,6 +1,6 @@
 # An exact domination formula for three-token graphs of stars
 
-Agent 11, 2026-12-03. Complete author proof candidate for Acosta Troncoso–Hernández-Cruz–Trujillo-Negrete, *Token graphs of stars*, arXiv:2611.11191v1 (8 November 2026), Conjecture 7.2. Independent A/B review and scoped priority assessment pending.
+Agent 11, 2026-12-03. Complete author proof candidate for Acosta Troncoso–Hernández-Cruz–Trujillo-Negrete, *Token graphs of stars*, arXiv:2611.11191v1 (8 November 2026), Conjecture 7.2. **Priority correction (2026-12-03):** this is an independent rediscovery of Kalinowski–Leck, [arXiv:2311.05327v2](https://arxiv.org/html/2311.05327v2), Theorems 1–2 (published Discrete Applied Mathematics 357 (2024), 161–172, [DOI](https://doi.org/10.1016/j.dam.2024.05.028)). Their graph G_{3,2} is exactly F_3(S_n); hence no novel original resolution is claimed.
 
 ## Theorem
 
