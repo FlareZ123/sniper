@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
-const {sourceChunk,sourceChunkContinuation} = require("./connector_source_chunks.js");
+const {sourceChunk,sourceChunkContinuation,pinnedSourceChunkContinuation} = require("./connector_source_chunks.js");
+const {gitTextBlobIdentity}=require("./connector_index_snapshot.js");
 async function testSourceChunkContinuation(sourceChunkContinuation,assert) {
   const sha=n=>String(n).repeat(40),rev=sha(1),head=sha(2),blob=sha(3),path="problems/a/sims/check.lean";
   const prefix="QUFB".repeat(1500),suffix="Yg==",all=prefix+suffix;
@@ -79,5 +80,26 @@ function fixture({data=bytes, mode="100644", content, size=data.length, wrongSha
   for(const [options,pattern] of [[{path:"problems/a/../x"},/ordinary/],[{path:path+"\n"},/ordinary/],[{path,index:1},/Continuation/],[{path,index:1,revision:rev},/Continuation/],[{path,index:3,revision:rev,expectedBlob:blob},/outside/],[{path,index:-1},/index/],[{path,expectedBlob:sha(9)},/pin differs/],[{path,revision:rev+"\n"},/SHAs/]]) await assert.rejects(sourceChunk(options,fixture().client),pattern);
   for(const [options,pattern] of [[{mode:"120000"},/ordinary/],[{size:524289},/exceeds/],[{content:"YQ=="},/base64/],[{content:"####"},/base64/],[{wrongSha:true},/Inconsistent/],[{truncated:true},/Incomplete/],[{pointer:true},/unsupported/],[{wrongTree:true},/inconsistent/],[{duplicate:true},/ambiguous/],[{wrongParent:true},/tracked directory/],[{data:Buffer.from("b"),content:"Yh=="},/padding/]]) await assert.rejects(sourceChunk({path},fixture(options).client),pattern);
   await testSourceChunkContinuation(sourceChunkContinuation,assert);
+  // Historical blob survives even when neither old revision nor current path is readable.
+  const source="A".repeat(4499)+"λ"+"🙂"+"é"+"z";
+  const raw=Buffer.from(source,"utf8"), pin=gitTextBlobIdentity(source);
+  const old={schema:"sniper-problem-source-chunk-v1",repository:"FlareZ123/sniper",
+    revision:rev,path,blob_sha:pin.sha,size:raw.length,chunk_bytes:4500,index:0,
+    total_chunks:2,content_base64:raw.subarray(0,4500).toString("base64")};
+  let calls=0;
+  const client={async mcp__GitHub__fetch_blob(args){
+    calls++;assert.deepEqual(args,{repository_full_name:"FlareZ123/sniper",blob_sha:pin.sha});
+    return {result:{content:source}};
+  }};
+  const fromBlob=opts=>pinnedSourceChunkContinuation(opts,client,gitTextBlobIdentity,sourceChunkContinuation);
+  const last=await fromBlob({firstPage:old,index:1});
+  assert.deepEqual(last,{...old,index:1,content_base64:raw.subarray(4500).toString("base64")});
+  assert.equal(calls,1);
+  await assert.rejects(fromBlob({firstPage:old,index:0}),/index/);
+  assert.equal(calls,1);
+  await assert.rejects(fromBlob({firstPage:{...old,content_base64:"QUJC"+old.content_base64.slice(4)},index:1}),/prefix/);
+  await assert.rejects(pinnedSourceChunkContinuation({firstPage:old,index:1},
+    {async mcp__GitHub__fetch_blob(){return {result:{content:source.slice(0,-1)+"q"}}}},
+    gitTextBlobIdentity,sourceChunkContinuation),/hash or size/);
   console.log("Connector source chunk regression tests passed.");
 })().catch(err=>{console.error(err);process.exitCode=1;});
