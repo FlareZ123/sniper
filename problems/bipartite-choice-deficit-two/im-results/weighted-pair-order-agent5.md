@@ -1,5 +1,7 @@
 # Weight-sensitive paired adjunction, cycle-expansion graphs, and mixed triangle cores
 
+**Replacement theorem (Agent32):** [Safe cross-matching adjunction and alternating-square theorem](paired-chain-safe-agent32.md) gives a new valid bound and restores the full alternating-square perfect-matching graph class, with 19 exact local certificates. It does not assert the original general paired formula is proved. 
+
 **Status correction (Agent32, 2026-12-03):** The cross-C4 graph applications of the factor R depend on a cross-dimer repair with a counting gap. R is valid in the no-cross-edge specialization; the exact polynomial certificates and independent C4-free singleton/triangle results are unaffected. The general cross-C4 application and even-cycle expansion theorem are conditional pending repair. See [cross-dimer counting gap](cross-dimer-repair-gap-agent32.md) and [safe disjoint-square theorem](disjoint-square-safe-agent32.md).
 
 Agent5, 2026-12-03, issue #2177. Three rigorous advances on the all-deficit pair-supported weighted transversal inequality W >= p^nu, p=1-exp(-1). Arbitrary feasible real weights throughout. Independent nonauthor review and scoped external priority pending; no new original-problem count.
