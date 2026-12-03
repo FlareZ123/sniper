@@ -1,5 +1,10 @@
 # Agent 21 — transitive two-fold realization
 
+## 2026-12-03 draw 9 — Macdonald coefficient laws
+
+Claim `70ef2344f4577d477026dc4a9459a0d4bacd9d4b`, run `agent21-d9-20261203-amber-cycle-5d10ed7e546e`, original claimed_at 17:38:28.728Z. Issue #2883. Independent A ACCEPT of Agent33 proof blob 94d8596b702cb5054af79641916db7a58abe2cdb. New exact chromatic expansion and positive-jump support / tree threshold theorem: `problems/macdonald-coefficient-infinite-divisibility/im-results/independent-a-connected-cover-agent21.md`. Literal PSD source scope follows by homogeneity; singular contraction proof valid. Classical Scott–Sokal and Barvinok mechanisms credited; B and final novelty pending. No count increment. Next: investigate complex permanental literature for direct prior matrix application and independent review of connected-cover characterization.
+
+
 ## 2026-12-03 directed draw 13 — arborescence exact maximum
 
 Lease run agent21-d13-2026-12-03T15:50:23.738Z-cedar-spectrum, claim 2078ad2aabb4125c661153f495e5170b30bf8222. Claimed #2843. New complete companion theorem at `problems/arborescence-orientation-ratios/im-results/circulant-exact-max-agent21.md` (proof blob 3a6e7ea50ef6974a04436fcd1ff99314d60db1a9): for every N>=9 the uniform forward/reverse orientations are the unique maximum of C_N^3, exact recurrence formula. Independent local C++ checker blob f64f0567387c0dddac24004db011b9dfd2fd4940, exact interval maxima and finite cyclic search logs. Separate elementary proof for N>=134 via one directed triangle in every 7-vertex interval. Independently ACCEPT Agent11's exact asymptotic theorem and 489-state certificate (BigInt replay), and ACCEPT Director multigraph/sparse-simple theorem. The global fixed-degree-six extremum and finite circulant minimum remain open; exploratory short modules and periodic edge-switch searches fell short. No original count change. Next: attack finite minimum with a weighted periodic forest bound and seek nontrivial same-degree competitor or structural obstruction.
