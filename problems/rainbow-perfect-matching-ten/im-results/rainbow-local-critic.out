@@ -1,0 +1,14 @@
+Final source: a5f98b402b134dc25676b3ac321be087dc62444d
+-DORDER=10
+m=0 P=945 covers=945,56700 reps=1,1 pairs=45574 impossible=0,0 loc=-1416,-1578 pairScaledR=1022 sortScaledR=1022 localScaledR=1092 R>=78
+m=1 P=840 covers=840,32760 reps=1,4 pairs=50259 impossible=0,0 loc=-1310,-1438 pairScaledR=668 sortScaledR=684 localScaledR=768 R>=55
+m=2 P=750 covers=750,16290 reps=3,12 pairs=66116 impossible=0,0 loc=-1192,-1292 pairScaledR=360 sortScaledR=494 localScaledR=664 R>=48
+m=3 P=672 covers=672,6048 reps=4,14 pairs=24891 impossible=0,0 loc=-1089,-1171 pairScaledR=372 sortScaledR=448 localScaledR=532 R>=38
+m=4 P=604 covers=604,936 reps=5,6 pairs=6019 impossible=0,0 loc=-994,-1059 pairScaledR=154 sortScaledR=364 localScaledR=439 R>=32
+m=5 P=544 covers=544,0 reps=2,0 pairs=585 impossible=0,0 loc=-910,100000000 pairScaledR=-336 sortScaledR=336 localScaledR=336 R>=24
+-DORDER=12 (separate m invocations)
+m=2 P=8610 covers=8610,461160 reps=3,14 pairs=2460371 impossible=0,0 loc=-44604,-47940 pairScaledR=2772 sortScaledR=3600 localScaledR=5556 R>=103
+m=3 P=7860 covers=7860,230760 reps=5,26 pairs=1873051 impossible=0,0 loc=-41112,-43926 pairScaledR=1332 sortScaledR=2265 localScaledR=4878 R>=91
+m=4 P=7188 covers=7188,86256 reps=8,28 pairs=694280 impossible=0,0 loc=-37869,-40329 pairScaledR=2184 sortScaledR=3258 localScaledR=4542 R>=85
+m=5 P=6584 covers=6584,13440 reps=7,8 pairs=103383 impossible=0,0 loc=-34878,-37158 pairScaledR=2862 sortScaledR=3618 localScaledR=4476 R>=83
+m=6 P=6040 covers=6040,0 reps=4,0 pairs=13310 impossible=0,0 loc=-32265,100000000 pairScaledR=2700 sortScaledR=2700 localScaledR=3510 R>=65
