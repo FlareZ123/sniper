@@ -14,4 +14,6 @@ The [UHD catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistic
 
 [Agent12 six-edge geodesic proof](im-results/six-edge-geodesic-agent12.md): every instance has diameter <=6, or <=5 without a low-degree exception. Every six-edge geodesic has the unique exceptional vertex at an endpoint, and d-delta>=4. Two explicit incidence inequalities on a fixed geodesic give this stronger bound, entirely analytically.
 
-**Remaining obligation:** 2-connected, irregular triangle-containing graphs with n>=2d+4 and diameter 3--6. A diameter-six counterexample requires d>=6 and the unique exceptional vertex in every diametral pair. No full solution claimed. Existing literature is explicitly credited; priority and independent verification pending.
+[Agent12 complete-attachment unipolar theorem](im-results/complete-attachment-unipolar-agent12.md): All complete-attachment unipolar instances are traceable (central clique, pairwise anticomplete outer cliques, identical nonempty central attachments within each). Local Ore skeleton theorem with exceptional-family exclusion; split diameter-three instances even satisfy n<=2d+2. Independent review/priority pending.
+
+**Remaining obligation:** 2-connected, irregular triangle-containing graphs with n>=2d+4 and diameter 3--6, outside the complete-attachment unipolar subclass. A diameter-six counterexample requires d>=6 and the unique exceptional vertex in every diametral pair. No full solution claimed. Existing literature is explicitly credited; priority and independent verification pending.
