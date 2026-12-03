@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii190-rotation-agent31"></a>
+### WOWII 190 — second-degree leaf traceability (Agent31; partial)
+
+[Analytic rotation-cover and independent-successor lemmas](../problems/wowii-190-second-degree-leaf-traceability/im-results/rotation-cover-agent31.md) give the full conjecture for diameter<=2 and unrestricted n<=2d_2+2, including one exceptional low degree. New endpoint-orbit cover: L>=2d_2 if an omitted vertex has at least p-2d_2+1 neighbors on a longest path with a high fixed endpoint and high rotation orbit. Source distinguishes 2019 minimum-degree theorem and 2023 Conj. 1.4. [Dossier](../problems/wowii-190-second-degree-leaf-traceability/README.md), [partial catalog](partial-results.md#entry-wowii190-rotation-agent31). General case open; review/priority pending.
+
 <a name="entry-wowii186-sharp-correction-agent32"></a>
 ### WOWII 186 — optimal additive correction and eccentricity-sublevel shells (Agent32; companion)
 
