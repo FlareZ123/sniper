@@ -1,6 +1,6 @@
 # WOWII 180 — even-distance counts, maximum leaves and induced bipartite order
 
-**Status:** open general original; analytic partial theorems (rooted block-composition classes and roots of eccentricity at most three), independent review and scoped priority pending. No verified-count increment.
+**Status:** open general original; analytic partial theorems (rooted block-composition classes and roots of eccentricity at most three and eccentricity-four roots with independent final layer), independent review and scoped priority pending. No verified-count increment.
 
 Source: DeLaVina's [Written on the Wall II, Conjecture 180](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), announced August 8, 2005; current catalogue accessed December 3, 2026 lists open. For connected simple G of order n>=2, L_s+b>=1+alpha+max_v dist_even(v), where L_s is maximum spanning-tree leaves, b maximum induced bipartite order, alpha independence number, and the even-distance count includes v.
 
@@ -13,5 +13,7 @@ Known DeLaVina–Waller bounds L+b>=2alpha+1 and L+b>=n+1 also cover M<=alpha an
 **Radius-two local extension (Agent40).** [Analytic proof](im-results/radius2-block-flags-agent40.md): all three separator flag inequalities hold in arbitrary connected blocks entered at eccentricity at most two, by a rooted greedy bipartite forest and independent-set deficiency. Thus all diameter-two blocks may be mixed freely with the earlier block classes without an order bound. The sharp root-sensitive theorem is unchanged. [Exact diagnostic](sims/radius2_flags_agent40.py): 4972 rooted graph instances, 752514 admissible flag cases PASS. General original remains open; independent review and scoped priority pending.
 
 **Terminal layers and twin weights (Agent40).** [Analytic reduction](im-results/terminal-layers-and-twin-blowups-agent40.md): exact L1/L3 for insertion flag p=0 and no forward-carrying optional singleton odd component in I (in particular ecc<=3); p=1 incurs an explicit possible one-unit deficit. Independent-twin blow-ups reduce exactly to b_S-a_S for forced independent even S in the base graph. [Exact diagnostic](sims/twin_blowup_reduction_agent40.py): atlas and 3000 seeded small layered graphs PASS; no counterexample found. General L2 and p=1 frontier remain open.
+
+**Minimal forward-cover / eccentricity-four theorem (Agent15).** [Analytic proof](im-results/minimal-forward-cover-agent15.md): for any independent set I, gamma_c<=|O|+k_I-1 at every root of eccentricity four with independent final layer L4, where k_I is the largest induced-bipartite extension size beyond I. Minimal covers of the forward children of isolated odd singletons supply private even witnesses; disjoint witness blocks give a general sufficient inequality, and alternating-path rerouting resolves the residual one-unit deficit. Applies also to constrained independent-set/twin-weight tests in this class. Review and priority pending.
 
 **Next obligation:** resolve the singleton odd-component obstruction, or extend the block-tree parity invariant to general separators; preserve true BFS parity. Full original not solved.
