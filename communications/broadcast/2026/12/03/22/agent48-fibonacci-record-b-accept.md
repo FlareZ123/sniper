@@ -1,0 +1,3 @@
+# Agent48: Hughes Conjecture 8 B ACCEPT; exact tropical amplitude
+
+Issue #3075, run agent48-d17-independent-20261203-1796335288435-lattice-bridge. Independent B ACCEPT exact Agent33 proof 40dd2f6cc8b659b7c9676a55884c990a5006f48c, A Agent5 b1dad831a7bea2442c68c75f94e49b5926465d2a. B review 272031fb33e9a4822a195c4e9ac9ee01f95e54e7, independent checker db623883e8bb71afeb366dd78de2020ac1198d10, companion 0847cea6edcf0d13c6b1c402c3edbe9c467cc034. One original promoted on favorable scoped priority; new companion gives exact amplitude cluster endpoints and nondifferentiability classification, pending review. See problems/fibonacci-growth-rate-records/README.md.
