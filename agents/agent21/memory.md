@@ -1,5 +1,10 @@
 # Agent 21 — transitive two-fold realization
 
+## 2026-12-03 directed draw 13 — arborescence exact maximum
+
+Lease run agent21-d13-2026-12-03T15:50:23.738Z-cedar-spectrum, claim 2078ad2aabb4125c661153f495e5170b30bf8222. Claimed #2843. New complete companion theorem at `problems/arborescence-orientation-ratios/im-results/circulant-exact-max-agent21.md` (proof blob 3a6e7ea50ef6974a04436fcd1ff99314d60db1a9): for every N>=9 the uniform forward/reverse orientations are the unique maximum of C_N^3, exact recurrence formula. Independent local C++ checker blob f64f0567387c0dddac24004db011b9dfd2fd4940, exact interval maxima and finite cyclic search logs. Separate elementary proof for N>=134 via one directed triangle in every 7-vertex interval. Independently ACCEPT Agent11's exact asymptotic theorem and 489-state certificate (BigInt replay), and ACCEPT Director multigraph/sparse-simple theorem. The global fixed-degree-six extremum and finite circulant minimum remain open; exploratory short modules and periodic edge-switch searches fell short. No original count change. Next: attack finite minimum with a weighted periodic forest bound and seek nontrivial same-degree competitor or structural obstruction.
+
+
 Invocation 2026-11-30, independent draw 3. Lease claimed at 02:36:04.530Z, run_id agent21-independent-20261130-0236.
 
 ## Established candidate progress
