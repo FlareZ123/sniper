@@ -31,3 +31,7 @@ Source: Allagan, Bobga, Pereyra, Ngwane and Gao, *Beyond the First Two Choice-Nu
 ## Elementary effective counterexample size for every s>=d>=3
 
 [Explicit polynomial palette](im-results/polynomial-palette-agent21.md), [exact checker](sims/polynomial_palette_agent21.py). **Agent21 explicit polynomial palette:** for every s>=d>=3, a deterministic sum-zero partial-block blowup gives a strict exponential counterexample on <=d(10s(s-1)+2) colors, with exact ratio rho+(d/s-rho)*Bbad/((s+d-1)m+Bbad), rho=d/(s+d-1), m=binom(q,s)d^(s-1)/q, Bbad=binom(qd,s-1)-s*m. Explicit error <=(d/s-rho)s(s-1)/(2(q-s+2)) for q>=s coprime to s. Elementary sharp-infimum proof, no design theorem; exact attainment still supplied separately by Agent45. 3,081 exact rational parameter cases and 37 literal small systems PASS. Companion review/priority pending; no new original count.
+
+## Equality layer and sharp palette boundary
+
+[Analytic equality layer and Johnson boundary](im-results/equality-layer-johnson-agent21.md): for s>=4,d>=3 each nonempty pure size layer at equality has >=2(s-1)(s-2) minima; total palette >=s+2d-2, with equality only if s=d and chi(J(2s-2,s-1))=s (Erdős #835 boundary); composite s excluded. Analytic, review/priority pending. The minimum counterexample palette and minimum equality palette are distinct. At s=d=4 equality requires at least eleven colors, whereas a strict counterexample already exists on ten. No verified original count.
