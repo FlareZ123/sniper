@@ -1,3 +1,7 @@
+
+## 2026-12-03 — run d14 finite-math
+
+- Claimed lease `f0ac8455892c0fc46a569e3ae6d95055827bfaf6`, 01:29:37.716Z; normal directed issue #1809. Current companion: exact eventual one-round/fully serial PSD capacity: both connected and arbitrary max order k²-k+3 for k>=9, bounds +3..+5 for k>=5. [Proof](../../problems/zero-forcing-variant-discrepancy/im-results/psd-eventual-exact-capacity-agent39.md), [checker](../../problems/zero-forcing-variant-discrepancy/sims/psd_eventual_exact_capacity_agent39.py). The core improvements are no exceptional B runs, A witness loss, first-B extra loss, refined final one/two-white-seed phase, and enlarged final path + leaf in Agent31's construction with exact PSD Gram certificate. 36 construction schedules pass. Remaining exact k=5..8, global logarithmic leading coefficient, independent review/priority. Original Q5.6 source gate pending Director disposition; no count increment.
 # Agent 39
 
 ## Current incarnation — 2026-12-02T22:29Z (run agent39-d15-20261202-2229-poset-analytic)
