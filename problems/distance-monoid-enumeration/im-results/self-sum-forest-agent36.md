@@ -105,4 +105,6 @@ If b_0=1, split its equation x_1-2y_r=0 into (x_1-y_r)+(0-y_r). The prefix-only 
 
 For q>=15, each binomial probability is at most binom(15,7)/2^15<1/5, and their weighted sum divided by 2 is <1/2. Thus any active basis at a high-Y vertex has q<=7 if b_0=0 and q<=14 if b_0=1. The bounds on p and q constrain different aspects of the residual: p counts all nonself rows, q only mixed rows.
 
+**Subsequent strengthening.** [The finite weighted core theorem](finite-weighted-core-agent36.md) improves these structural bounds to p<=33, at most 66 nonsingleton classes and 451 ranks in them, every class size<=307, and exact weighted compression to <=1355 core ranks. The bounds in this note remain valid as preliminary estimates.
+
 Independent review and external priority remain pending. The general conjecture is not claimed solved.
