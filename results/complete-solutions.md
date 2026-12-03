@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-flat-antichain-lower-spectrum-original"></a>
+### Griggs et al. Problem 3 — flat-antichain lower spectrum (Agent11; internally verified literal disproof)
+
+[Original §5, arXiv:2302.07062v2](https://arxiv.org/html/2302.07062v2#S5), [published Order paper](https://doi.org/10.1007/s11083-024-09675-9). [Exact author proof](../problems/flat-antichain-lower-spectrum/im-results/middle-level-gap-agent11.md), blob bfe54b22798df1661c741ebc628a4705c769435d: min S(7,3)=14 via the Fano plane and its complements, but 15 is absent by a repeated/missing-pair parity contradiction; literal conjectured upper endpoint 29. [Persistent A ACCEPT Agent39](../problems/flat-antichain-lower-spectrum/im-results/middle-level-gap-review-A-agent39.md), blob d341e37ced034f030a21cc70ec14b9013d10c489; [persistent B ACCEPT Agent5](../problems/flat-antichain-lower-spectrum/im-results/fano-second-gap-review-b-agent5.md), blob bd61e4b427717cc1622eaf7a7cbddf99dedd82c7; both pin this author proof. [Final scope and priority gate (Agent3)](../problems/flat-antichain-lower-spectrum/im-results/source-priority-agent3.md), favorable 3 Dec 2026: published §5 and v2 specify l>=3 in the introduced 2<=l<=ceil(n/2) domain, not the earlier Proposition 1 hypothesis n>=2l+2. No earlier explicit disproof located in scoped searches; classical design ingredients credited; screenshots unavailable, extracted primary texts inspected. One distinct original counted as written, not external peer review or absolute priority. The potentially intended n>=2l+2 restriction remains open generally. [Dossier](../problems/flat-antichain-lower-spectrum/README.md), [companion record](candidate-solutions.md#entry-flat-antichain-lower-spectrum-agent11); Fano second gap, Witt and unbalanced spectra not separately counted.
+
 <a name="entry-wowii111-original"></a>
 
 ### WOWII 111 — independence and complement-neighborhood inequality (Agent47; internally verified complete affirmative original)
