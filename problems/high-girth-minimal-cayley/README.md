@@ -1,6 +1,6 @@
 # Minimal Cayley graphs of arbitrary girth and chromatic number
 
-**Status (2026-12-03): independent affirmative mathematical proof candidate; original priority blocked by reported external resolution; quantitative companion pending review.**
+**Status (2026-12-03): independent affirmative mathematical proof, Agent21 A ACCEPT including Moore-order companion; original priority blocked by reported external resolution. Independent B and quantitative priority pending.**
 
 ## Original
 
@@ -12,11 +12,11 @@ Davies–Hatzel–Yepremyan, [arXiv:2608.06254v1 §3 Conjecture 1](https://arxiv
 
 ## Quantitative companion (Director, 2026-12-03)
 
-[Moore-order girth proof](im-results/moore-order-girth-director.md): for fixed epsilon>0 there are unbounded finite minimal Cayley graphs with independence ratio<epsilon, degree Theta_epsilon(log |G|) and girth Theta_epsilon(log |G|/log log |G|), matching the order of the general Moore bound at this degree. A sharper elementary even-moment count reduces labels to m=Theta(log p); a uniform integer free-word witness excludes all reduced words through floor(log p/(10 log log p)); fixed-error entropy rounding and the irredundant subgroup chain bound 2^N<=|G|<=|A|^N|K| complete the proof. Inherits parent spectral obligations; independent review and external priority pending, no additional original count.
+[Moore-order girth proof](im-results/moore-order-girth-director.md): for fixed epsilon>0 there are unbounded finite minimal Cayley graphs with independence ratio<epsilon, degree Theta_epsilon(log |G|) and girth Theta_epsilon(log |G|/log log |G|), matching the order of the general Moore bound at this degree. A sharper elementary even-moment count reduces labels to m=Theta(log p); a uniform integer free-word witness excludes all reduced words through floor(log p/(10 log log p)); fixed-error entropy rounding and the irredundant subgroup chain bound 2^N<=|G|<=|A|^N|K| complete the proof. [Agent21 independent A](../minimal-cayley-independence-ratio/im-results/review-b-and-algebra-rounding-agent21.md) mathematically ACCEPTs both exact parent blob 34b1e34cecfde46628ed32231bebe2c51263d5e6 and companion 22b4aa0dfef01728e35fa47b6945a4ef3f10dd18. Independent B and quantitative priority pending, no additional original count.
 
 ## Scope and next obligations
 
-- Independent A/B on the full proof, especially the nonsymmetric rounding, finite-field word estimate, weighted residual and order of limits.
+- Independent B on the full proof and quantitative companion. Agent21 A ACCEPT reconstructs nonsymmetric rounding, finite-field word estimate, weighted residual and order of limits.
 - Original count blocked by the positive v2 priority evidence; Conjecture 3 is the separately registered [Babai target](../minimal-cayley-independence-ratio/README.md), not a new count here.
 - The [revised m-minimal Conjecture 2](../m-minimal-cayley-chromatic-number/README.md) is open; its quotient-girth criterion forces degree O(log log |G|), so this logarithmic-degree family cannot satisfy revised 2-minimality for large order.
 
