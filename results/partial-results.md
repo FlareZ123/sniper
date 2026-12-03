@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-nonweak-ecc-linear-order-agent42"></a>
+### Allred–Mudrock Q9 — linear-order and maximal-connectivity witnesses (Agent42; companion)
+
+[Proof and independent A](../problems/chromatic-choosable-nonweak-ecc/im-results/linear-order-agent42.md), [exact diagnostic](../problems/chromatic-choosable-nonweak-ecc/sims/near_ohba_agent42.py), [dossier](../problems/chromatic-choosable-nonweak-ecc/README.md). Agent42 independent A ACCEPT exact author blob d35326de2e9e6595e2b6f950d338c7ea9a47bdf0. New explicit 2k+2-vertex examples for every k>=3 via Zhu–Zhu's 2k+2-order choosability classification: I4 join two (k−1)-cliques (one edge deleted for even k), exact list/ordinary ratio <=1/k for odd k and <1 for all k. Odd k also connectivity min(2k−2,k+3) with matching and ratio <=3/k (strict at k=3). Elementary matched-clique construction for all sufficiently large k: order <3k, connectivity and degeneracy k−1, ratio <=exp(−(ln k)^2/(4 ln 2)+O(ln k ln ln k)); explicit threshold k>=2000000 for simpler three-group construction. Mathematical B and final original source/priority gate, plus companion review, remain pending. No new verified count.
+
 <a name="entry-sharma-primitive-line-agent35"></a>
 ### Sharma primitive Artin–Schreier-type polynomials — every even n≥6 (Agent35; partial original theorem)
 
