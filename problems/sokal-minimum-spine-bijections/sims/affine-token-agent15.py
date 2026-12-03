@@ -4,7 +4,7 @@ from math import prod
 
 def strict(h): return all(x<y for x,y in zip(h,h[1:])) and all(x>=0 for x in h)
 
-def paths(I,T,N,delayed):
+def paths(I,T,N,delayed=False,bad=None):
     # Each record: (first active index, heights just after up, microstep outputs, R outputs).
     def go(t,b,h,rec):
         if b==len(I):
@@ -18,7 +18,12 @@ def paths(I,T,N,delayed):
                 out=tuple(x-y for x,y in zip(v,d))
                 if strict(out):yield from micros(out,M+[out])
         for k,M in micros(up,[]):
-            for l in product(*(range(0 if j==0 else k[j-1]+1,x+1) for j,x in enumerate(k))):
+            if bad is not None and T[bad]==t:
+                if b!=bad or len(k)<2 or k[0]!=0:continue
+                choices=[(0,0)+v for v in product(*(range(k[j-1]+1,k[j]+1) for j in range(2,len(k))))]
+            else:
+                choices=product(*(range(0 if j==0 else k[j-1]+1,x+1) for j,x in enumerate(k)))
+            for l in choices:
                 if T[b]==t and l[0]!=0:continue
                 if delayed and t==1 and l[0]!=0:continue
                 cut=int(T[b]==t)
@@ -35,11 +40,15 @@ def weights(rec,N,c):
             for h in range(y+1,x+1): w*=F(h+c,h+1)
     return dz,da,w/N**dz
 
-def lift(rec,T,N):
-    token=0; result=[]; mark=None
+def lift(rec,T,N,bad=None):
+    token=0 if bad is None else None; result=[]; mark=None
     for t,(b,up,M,l) in enumerate(rec,1):
         if token is None:
-            result.append((b,up,M,l));continue
+            if bad is not None and t==T[bad]:
+                assert b==bad and l[:2]==(0,0)
+                result.append((b,up,M,(0,1)+l[2:]));token=bad+1
+            else:result.append((b,up,M,l))
+            continue
         j=token-b; u=list(up);u[j]+=1; assert strict(u)
         newup=tuple(u); k=up; outM=[]
         for v in M:
@@ -62,15 +71,14 @@ def lift(rec,T,N):
     return tuple(result),mark
 
 def test():
-    count=0; cases=0; minratio=None
+    count=bad_count=0; cases=0; minratio=None; minbad=None
     for N in (1,2):
       for r in (1,2,3):
        for J in combinations(range(1,4),r-1):
         I=(0,)+J
         for T in combinations(range(1,5),r):
-         # Keep the diagnostic bounded; all proof statements are independent of this scan.
          if r==3 and T[-1]>3:continue
-         seen=set(); ordinary=set(paths(I,T,N,False));cases+=1
+         seen=set(); ordinary=set(paths(I,T,N));cases+=1
          for old in paths(I,T,N,True):
             new,mark=lift(old,T,N)
             assert new in ordinary and (new,mark) not in seen
@@ -79,5 +87,14 @@ def test():
                 z,a,w=weights(old,N,c);Z,A,W=weights(new,N,c)
                 ratio=W/(w*F(1+c,2));assert (Z,A)==(z,a+1) and ratio>=2
                 minratio=ratio if minratio is None else min(minratio,ratio)
-    print('PASS',cases,'configurations,',count,'injective lifted ensembles; minimum normalized ratio',minratio)
+         for j in range(r-1):
+          for old in paths(I,T,N,bad=j):
+            new,mark=lift(old,T,N,bad=j)
+            assert new in ordinary and (new,mark) not in seen
+            seen.add((new,mark));bad_count+=1
+            for c in (F(0),F(1,3),F(1)):
+                z,a,w=weights(old,N,c);Z,A,W=weights(new,N,c)
+                ratio=W/w;assert (Z,A)==(z,a) and ratio>=1
+                minbad=ratio if minbad is None else min(minbad,ratio)
+    print('PASS',cases,'configurations,',count,'delayed and',bad_count,'bad-shortened ensembles; min ratios',minratio,minbad)
 if __name__=='__main__':test()
