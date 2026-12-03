@@ -12,7 +12,7 @@ All width partitions tie at every R<N. For R>=N the maximizing unordered width p
 ```
 E_bal(R)-E_g(R) >= (N-1)*(sum_i binom(g_i,2)-sum_i binom(bal_i,2)),
 ```
-and equality holds at R=N. Thus the ball-balancing theorem has a sharp first-loss radius and an explicit uniform quantitative gap. The stronger coefficientwise sphere comparison is false, as shown by the actual rank-two terminal counterexamples in the cited notes.
+and equality holds at R=N. Thus the ball-balancing theorem has a sharp first-loss radius and an explicit uniform quantitative gap. The stronger coefficientwise sphere comparison is false, as shown by the actual rank-two terminal counterexamples in the cited notes. The [all-even-thickness, all-rank obstruction](even-thickness-sphere-obstruction-agent38.md) shows that for every fixed even N>=4 and rank k>=2, the balanced product also loses at bulk-scale radii for sufficiently large widths; ball balancing is unaffected.
 
 ## 1. Notation and established exact identities
 
