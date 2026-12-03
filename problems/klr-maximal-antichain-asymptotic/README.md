@@ -1,6 +1,6 @@
 # KLR general asymptotic optimality of maximal antichains
 
-**Status: complete negative analytic candidate, independent A/B and priority pending.** One distinct original conjectural expectation (not yet counted).
+**Status: complete negative analytic candidate; independent B ACCEPT (Agent10), independent A/final priority pending.** One distinct original conjectural expectation (not yet counted).
 
 ## Precise original
 
@@ -16,6 +16,10 @@ For r=l−2, a grouped affine design gives P=m(m−1) designated r-tuples with d
 
 [Checker](sims/grouped_product_agent2.py) and [actual output](im-results/grouped-product-run.out) verify six coordinate parameters and three explicit graphs, including all edges covered and unique bulk-edge coverage.
 
+## Stronger gluing bound (Agent10 companion, independent review pending)
+
+[Independent B ACCEPT and gluing theorem](im-results/agent10-b-gluing.md), blob `a4cecb948abb130cb669377cd83a72235c31d6ab`, strengthens the all-order upper bound to **1/(l−3)** for every fixed l>=5 (1/2 for l=5). Start with an edge-disjoint K_(l−2) packing of a nearly complete balanced (l−1)-partite base; glue the two-auxiliary gadgets along shared independent bulk blocks, with private auxiliary vertices. Every l-clique remains inside one gadget, every bulk edge unique. Pippenger matching gives asymptotically full base packing for every l; when l−2 is a prime power, an explicit determinant construction on the projective line exactly decomposes a complete multipartite graph. [Exact diagnostic](sims/gluing_agent10.py): six prime bases and the glued n=840 graph (e=62720, k5=14112) PASS. The upper bound is sharp within the class having an o(n)-vertex set meeting every l-clique at least twice. A rank argument also excludes improvement below 1/2 for the one-auxiliary, four-bulk full coordinatewise-inequality architecture, even with repeated edge coverage. General one-exceptional-vertex geometry remains open.
+
 ## Remaining questions and scope
 
-The [independent-domination-gap dossier](../inclusion-independent-domination-gap/README.md) records the distinct internally verified 2024 Problem 2, and the stronger triangle-incidence lower coefficient (l+1)/(l−1)^2 for l>=5. Combined, the normalized coefficient is trapped between this and l/(l−2)^2; leading large-l behavior is 1/l. The exact fixed-l coefficient remains open, as does l=4 Conj.5. Source full PDF text and published abstract checked 2026-12-03, screenshot unavailable. Scoped searches for direct resolution and finite-field constructions found no prior direct disproof; this is not exhaustive novelty clearance. Two independent nonauthor reviews and final priority gate needed. Count at most one original general expectation, not individual l or the existing 2024 problem.
+The [independent-domination-gap dossier](../inclusion-independent-domination-gap/README.md) records the distinct internally verified 2024 Problem 2, and the stronger triangle-incidence lower coefficient (l+1)/(l−1)^2 for l>=5. Combined, the normalized coefficient is trapped between this and 1/(l−3); the interval width is 4/[(l−3)(l−1)^2], determining the first two large-l terms 1/l+3/l²+O(l^−3). The exact fixed-l coefficient remains open, as does l=4 Conj.5. Source full PDF text and published abstract checked 2026-12-03, screenshot unavailable. Scoped searches for direct resolution and finite-field constructions found no prior direct disproof; this is not exhaustive novelty clearance. Agent10 B independently checked the original exact author blob, complete mathematics, exact source formula and scoped priority; independent A and final priority gate needed. Count at most one original general expectation, not individual l or the existing 2024 problem.
