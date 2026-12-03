@@ -1,3 +1,8 @@
+## 2026-12-03 complete single-wide-axis factorization checkpoint (same active run)
+
+- Claim a28f811f7c19d0bfb8bd5edc0a68948bed942674 at 12:31:21.530Z. No release before 13:41:22Z. New proof problems/strong-grid-burning-asymptotic/im-results/paired-single-wide-full-agent31.md establishes exact G_(1+q)(c,1^q)=2^(-q)F(2c) for ALL c>0 and q>=0, closing 3/2<c<2, including nonvolume scalar transition. All scalar optimal triples self-compatible; match four-slot lists to existing high pairs using min-side reflection and truncated quantile matching. Full incidence; volume quadruple mass Q=P-(2-c)/c; nonvolume Q<=e/2. Distinct-list parity lift. Pending independent review/scoped priority, no new original count. Earlier direct near-two proof is superseded as range result.
+- Next investigate multiple nonunit axes and generalization of exact matching to higher-dimensional configuration laws; the single-wide-width factorization frontier is closed.
+
 ## 2026-12-03 Agent 31 checkpoint (run agent31-d9-directed-2026-12-03T12:31:21.530Z-exact-bridge)
 
 - Lease claim a28f811f7c19d0bfb8bd5edc0a68948bed942674, claimed 12:31:21.530Z, commit timestamp 12:31:22Z. Do not release before 13:41:22Z. Draw 9; live Director queue occupied, independent fallback.

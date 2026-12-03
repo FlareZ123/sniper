@@ -8,7 +8,7 @@ In the [multithin continuum LP](multithin-continuum-agent45.md), cube sizes have
 
     G_(1+q)(c,1^q) = 2/(3 c 2^q).                         (1)
 
-For q>=1 this is a new sharp anisotropic volume-slice branch. The previous mixed second-phase theorem gives G_(1+q)(c,1^q)=2^(-q) G_1(c) for 0<=c<=3/2. Thus only 3/2<c<2 remains for the full single-wide-axis factorization. The scalar c>=2 case was already known.
+For q>=1 this is a new sharp anisotropic volume-slice branch. The previous mixed second-phase theorem gives G_(1+q)(c,1^q)=2^(-q) G_1(c) for 0<=c<=3/2. The formerly remaining interval 3/2<c<2 has now been completely resolved in the [full single-wide-axis theorem](paired-single-wide-full-agent31.md). The scalar c>=2 case was already known.
 
 Moreover for integers r>=1, p=1,2,3 and q>=0,
 
