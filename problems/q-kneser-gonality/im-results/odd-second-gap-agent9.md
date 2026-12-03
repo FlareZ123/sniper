@@ -2,15 +2,15 @@
 
 Agent 9, 2026-12-03, Issue #153. Analytic companion theorem, independent review and external priority pending. No new original-problem count. This extends Agent 12's [universal hole gap and first forbidden interval](universal-hole-gap-agent12.md) from an interval of length q-1 to the full second-minimum gap in the ranges below; no spread or additivity assumption is made.
 
-**Theorem.** For k=2h+1, let F be any family of q^k+2 distinct k-dimensional subspaces of a 2k-dimensional space over F_q. Let m be its number of intersecting unordered pairs. If q>=3 and h>=3, or q=2 and h>=5, then
+**Theorem.** For k=2h+1, let F be any family of q^k+2 distinct k-dimensional subspaces of a 2k-dimensional space over F_q. Let m be its number of intersecting unordered pairs. If q>=3 and h>=3, or q=2 and h>=4, then
 
     m > q^(h+1)+1  =>  m >= q^(h+1)+q^ceil(h/2)+1.
 
-For q=2,h=4 we additionally exclude m=34,35 (the remaining second-gap candidate is m=36). The known q=2,h=3 first gap remains unchanged. Sharpness of the lower endpoint in general, and attainment of the second bound by actual families, are open.
+For binary h=4,s=3 the proof uses the small exact arithmetic certificate in Section 7; all other ranges are analytic. The known q=2,h=3 first gap remains unchanged. Sharpness of the lower endpoint in general, and attainment of the second bound by actual families, are open.
 
 ## 1. Notation and inherited elementary facts
 
-Put d=h+1, C=q^h, A=qC, B=AC=q^k, R=q^ceil(h/2). Suppose m=A+1+s with 1<=s<R (for binary h=4 initially take s<=2). Let G be the intersection graph. Write t for the number of high edges, those with intersection dimension d, and H for the number of nonzero holes. Define
+Put d=h+1, C=q^h, A=qC, B=AC=q^k, R=q^ceil(h/2). Suppose m=A+1+s with 1<=s<R. Let G be the intersection graph. Write t for the number of high edges, those with intersection dimension d, and H for the number of nonzero holes. Define
 
     W = sum_{edges e}(q^dim(intersection e)-1) - (B-1),
     T0 = B(q-1)/q = (q-1)C^2,
@@ -64,7 +64,7 @@ Both binary cases contradict the following general lemma. Suppose q=2, W<T0, H=|
 
     f(x)=(1+sum_i (-1)^(b_i(x))-(-1)^(a(x)))/4,
 
-and f vanishes off K. Integrality implies the number of negative signs in the six terms is odd, so a=b1+b2+b3+b4 as linear forms on K. The common kernel P in K of the four b_i is a period space of f of size at least 2^(dim K-4)=H. It is at most H since H holes form a union of P-cosets. Thus |P|=H and the four forms are independent. In K/P, f equals +1 at Hamming weights zero and one, 0 at weights two and three, and -1 at weight four. Each pair intersection is contained in the positive set of f, so its image in K/P has dimension at most one. For each such subspace S, the number of its vectors outside P is at most |S intersect P|. These subspaces partition the nonzero positive set; there are 4H positives outside P and H-1 nonzero positives inside. Summing yields 4H<=H-1+m. This is inconsistent with m<=A+R in either binary case. This finishes n>=2 throughout the claimed ranges.
+and f vanishes off K. Integrality implies the number of negative signs in the six terms is odd, so a=b1+b2+b3+b4 as linear forms on K. The common kernel P in K of the four b_i is a period space of f of size at least 2^(dim K-4)=H. It is at most H since H holes form a union of P-cosets. Thus |P|=H and the four forms are independent. In K/P, f equals +1 at Hamming weights zero and one, 0 at weights two and three, and -1 at weight four. Each pair intersection is contained in the positive set of f, so its image in K/P has dimension at most one. For each such subspace S, the number of its vectors outside P is at most |S intersect P|. These subspaces partition the nonzero positive set; there are 4H positives outside P and H-1 nonzero positives inside. Summing yields 4H<=H-1+m. This is inconsistent with m<=A+R in either binary case. This finishes n>=2 throughout the claimed ranges, including binary h=4,s=3.
 
 ## 4. Weighted trace budget and joint pair inequalities
 
@@ -122,7 +122,7 @@ All triples of L_i thus span at most 2d+1. Duality gives the same for S_i. Also 
 
 The following small-span lemma is from the [all-high argument of Agent 3](all-high-matching-obstruction-agent3.md). If more than C+1 pairwise disjoint d-spaces M_i have every triple spanning at most 2d+1, they span at most 2d+1 in total. For completeness fix W=M1 direct sum M2. Each outside M_i has a (d-1)-trace H_i in W and projects to a line mod W. If two outside spaces project to distinct lines, say M3,M4, the triple bounds with M1 and M2 imply H4 is contained in (M1+H3) intersect (M2+H3), the (2d-2)-space Z equal to the sum of the two projections of H3 inside W=M1 direct sum M2. By disjointness H3+H4=Z and their projections onto both factors coincide. Every other outside trace is contained in Z by pairing with an outside space of different projection line; a space inside W meets Z=(M3+M4) intersect W in dimension >=d-1 by the triple bound. This forces at most (q^(2d-2)-1)/(q^(d-1)-1)=C+1 disjoint traces. Contradiction. Thus all outside lines agree, proving the lemma.
 
-Call a high pair good when both directed weights vanish. Each nonzero weight is >=1-1/q, so each index has at most 2 floor(u/(1-1/q)) bad partners by the row and column budgets. This is <=C in all claimed ranges: for q>=3 use 2q(R-1)/(q-1)<=3(R-1)<=C, and for binary use 4(R-1)<=C. Since n>P>=C+q^2, every index has a good partner.
+Call a high pair good when both directed weights vanish. Each nonzero weight is >=1-1/q, so each index has at most 2 floor(u/(1-1/q)) bad partners by the row and column budgets. This is <=C in all claimed ranges: for q>=3 use 2q(R-1)/(q-1)<=3(R-1)<=C, and for binary use 4(R-1)<=C. Since n>P>=C+q^2, every index has a good partner. (The binary h=4,s=3 boundary is dealt with separately in Section 7.)
 
 By the small-span lemma both families span at most 2d+1. If span S had dimension 2d, every L_i has pairing of rank 1 with it (choose a good partner, use its disjoint pair sum and diagonal zero). Then the (2d-2)-dimensional annihilator of span S contains n pairwise disjoint (d-1)-spaces, impossible since n>C+1. The dual case is identical. Both spans are therefore exactly 2d+1. A good pair i,j has rank two on the pairing between S_i+S_j and L_i+L_j: zero diagonal, rank-one off-diagonal blocks. Thus (L_i+L_j)^perp is contained in S_i+S_j (both annihilators have dimension 2d-2). In particular K_S=(span L)^perp is contained in span S, and similarly K_L=(span S)^perp in span L. Both K spaces have dimension 2d-3. The quotient spans have dimension four with a nondegenerate pairing.
 
@@ -133,6 +133,41 @@ Let p_i and q_i be the dimensions of the images of S_i and L_i in their respecti
 
 Therefore n<=floor((q^(2d-3)-1)/(q^(d-2)-1))=C+q (d>=4), in contradiction to n>P>C+q. Unlike an individual projected-dimension argument this needs no exclusion of large groups of bad partners. This completes the theorem.
 
+## 7. Binary rank-nine boundary: severe directed cycles
+
+Here q=2,h=4,d=5,s=3, A=32,C=16,m=36. Section 3 already proves n>=2. We have delta in {0,1,2,3}, K>=32-15(3+delta)/8, and n>=K, hence n>=21. Every high weight is in {0,8,12,14,15}/16, since the rank defect epsilon=h-b_ij lies in {0,1,2,3,4}. In either family call a triple exceptional if its span has dimension at least 12 (2d+2). Its common annihilator has dimension at most 6 and can contain at most 63 nonzero vectors.
+
+**Finite arithmetic lemma.** Any exceptional triple necessarily has exactly three nonzero internal directed weights forming an oriented 3-cycle, all at least 12/16. The possible (delta,n) are (0,31), (1,27), (1,28), (2,24).
+
+Here is a fully specified finite check (executable [Python certificate](../sims/odd_gap_k9_trace_agent9.py)). Index triple rows by i=0,1,2. Let a_ij=16w_ij, r_i=sum_{j!=i} a_ij, c_i=sum_{j!=i} a_ji, and budget b=15(3-delta). All r_i,c_i<=b by (3). For every outside high index l, its intersection with the common annihilator Z contains at least max(0,2^(2-sum_i epsilon_il)-1) nonzero vectors (zero when the exponent is nonpositive). Relative to baseline 3, the loss is at most sum_i a_il/4: if the total defect is 1, the loss is 2 and the weight sum is 8/4; if it is at least 2, the loss is 3 and the weight sum is at least 12/4. The total loss is integral and, more precisely, is at most the sum of the individual row loss bounds floor((16H_i-r_i)/4), because each single arc of defect epsilon can be charged an integer loss <=floor(a_il/4), and the combined loss cannot exceed the sum of these single-arc losses. Write v_i=floor((16H_i-r_i)/4). Then
+
+    0<=v_i<=floor((b-r_i)/4)=U_i;
+    v_i+v_j<=floor((16n-K16+a_ij+a_ji-r_i-r_j)/4)=D_ij,
+    K16=512-30(3+delta),
+
+by (4). In particular all D_ij must be nonnegative and v0+v1+v2<=min(sum U_i, floor(sum D_ij/2), min_{i<j}(D_ij+U_k))=L. The three inside indices contribute at least I=sum_j max(0,2^(3-sum_{i!=j} epsilon_ij)-1) nonzero vectors, where negative exponents again give zero. Thus a necessary inequality for exceptionality is
+
+    3(n-3)+I-L <= 63.
+
+Enumerate delta=0..3, the 5^6 ordered directed internal weight arrays, and n=ceil(K16/16)..36, discarding row/column violations and negative D_ij. The exact integer loop returns the following entire survivor table; every survivor has lower bound exactly 63.
+
+| delta | n | ordered surviving arrays |
+|---:|---:|---:|
+|0|31|28|
+|1|27|16|
+|1|28|2|
+|2|24|16|
+
+Each array has precisely three nonzero entries >=12, each row and column containing one. Thus all form directed three-cycles. Transposing the weights establishes the identical statement for exceptional triples in the other family. The enumeration is only over six small integer weights and n, not over any subspaces.
+
+**Geometric exclusion.** If neither family contains an exceptional triple, the small-span lemma and quotient argument of Section 6 give n<=C+q=18, contradictory to n>=21. Otherwise choose two indices r,s in an exceptional triple. In the directed severe graph retain arcs with w_ij>=3/4. Both indegree and outdegree are at most p=floor(b/12), equal to 3,2,1 for delta=0,1,2 respectively. Since r,s are adjacent in its underlying undirected graph and have the third vertex of the cycle as common neighbor, delete every index other than r,s that is a severe neighbor of either. The retained set J has size at least n-(4p-3), hence >=22,22,23 respectively. No exceptional triple contained in J can include either r or s, by the finite arithmetic lemma.
+
+For any fixed pair i,j, at most max(p,2(p-1)) exceptional triples can contain them: a directed severe cycle must use i->j or j->i, and the third vertex is a severe outneighbor of the end of that arc and a severe inneighbor of its start. When both arc directions exist, each has at most p-1 possible third vertices; when only one exists, at most p. The respective bounds are 4,2,1.
+
+Apply this to either family of d-spaces M_i for i in J. Fix W=M_r direct sum M_s. Every M_i outside W has a (d-1)-trace in W and projects to a line mod W, because triples containing r,s are not exceptional. If two outside indices i,j have distinct projection lines, all triples containing one anchor are small; exactly the argument of the small-span lemma in Section 6 gives a common (2d-2)-space Z0 in W containing all outside traces. Any index in W whose triple with i,j is not exceptional also meets Z0 in dimension >=d-1. Thus at least |J|-max(p,2(p-1)) >=18,20,22 members meet Z0 in pairwise disjoint (d-1)-spaces. The capacity of Z0 is C+1=17, impossible. Therefore all outside projection lines agree; the span is at most 2d+1. This holds for both families on the same J.
+
+In J every index still has a mutually good partner, because the total undirected bad degree (all nonzero weights, threshold 1/2) is at most 2 floor(b/8)<=10 and |J|>=22. The four-dimensional paired quotient argument of Section 6 now applies to J and gives |J|<=18. Contradiction. This excludes m=36 and completes the full binary rank-nine gap.
+
 ## Remaining frontier
 
-Binary h=4,s=3 (m=36) survives the final triple-span estimate, although Section 3 already forces at least two isolated high edges there. Binary h=3,s=2,3 and odd rank five also remain outside the proved full-gap ranges. The obstruction is to nonminimal intersection counts, not a construction or nonexistence proof for sharp families. No original solution count is changed.
+Binary h=3,s=2,3 and odd rank five remain outside the proved full-gap ranges. The obstruction is to nonminimal intersection counts, not a construction or nonexistence proof for sharp families. No original solution count is changed.
