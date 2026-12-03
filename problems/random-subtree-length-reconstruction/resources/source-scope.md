@@ -9,3 +9,7 @@ Accessed 2026-12-03.
 - The unrelated DOW enumeration arXiv:2612.00880v1 was screened out: an external formal proof of Conj.6.1 is already publicly described at https://the-omega-institute.github.io/trureturing-mdbook/Problems/cohen-rider-riehl-wang-hu-2026-index-two.html. Do not duplicate.
 
 Status: Q10.2 literal elementary solution; Q10.3 exact expected-vector solution candidate with known antecedent formula; Q10.1 already externally answered negatively; Q1.1 partial only. Two independent mathematical reviews and final priority needed before any original count. The broader open-ended first sentence of Q10.3 is not a single precise numerical claim and is not asserted completely resolved beyond the requested expectation characterization.
+
+## Remark 1.8 and Remark 4.1 (additional exact original questions)
+
+Published primary text explicitly asks whether the random-length law determines general-position or ultrametric class membership; Theorems 1.5–1.6 assume the class a priori. Both are now affirmative analytic candidates in [the new manuscript](../im-results/remark-1-8-detectability-agent28.md). Scoped priority search found no explicit prior answer; Lin's newer full body still inaccessible, so final novelty and independent A/B are pending. The new conclusions do not solve the full Q1.1/Q1.2 deterministic conjecture.
