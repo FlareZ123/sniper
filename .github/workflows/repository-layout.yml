@@ -43,7 +43,9 @@ jobs:
           node scripts/test_connector_literal_index_checkpoint.js
       - name: Test bounded connector direct directory navigation
         if: ${{ always() && !cancelled() }}
-        run: node scripts/test_connector_directory_page.js
+        run: |
+          node scripts/test_connector_directory_page.js
+          node scripts/connector_capacity_snapshot.js
       - name: Test targeted research lookup
         if: ${{ always() && !cancelled() }}
         run: python3 scripts/test_research_lookup.py

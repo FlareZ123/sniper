@@ -29,7 +29,7 @@ async function capacitySnapshot({revision=null}={},client=tools) {
     }
     return tree(sha);
   }
-  const limits={contentsEntries:1000,contentsInlineBytes:1048576,workflowBytes:512000};
+  const limits={contentsEntries:1000,contentsInlineBytes:1048576,workflowBytes:500000};
   const directoryPaths=[".","agents","communications","communications/broadcast","problems","results","recovery","scripts","docs",".github/workflows"];
   const directories=[];
   for(const path of directoryPaths){
@@ -60,7 +60,7 @@ async function testCapacitySnapshot(){
   const blob=(path,size)=>({path,type:"blob",sha:sha(next++),size});
   const results=dir("results",["README.md","complete-solutions.md","candidate-solutions.md","partial-results.md","extended-synthesis.md","current-findings-detail.md"].map((p,i)=>blob(p,i===2?1048577:900000)));
   const problems=dir("problems",[blob("README.md",1048576),...Array.from({length:1000},(_,i)=>blob("p"+i,1))]);
-  const workflows=dir("workflows",[blob("big.yml",512001),blob("small.yaml",17),blob("README.md",999999)]);
+  const workflows=dir("workflows",[blob("big.yml",500001),blob("small.yaml",17),blob("README.md",999999)]);
   const root=[dir("agents",[]),dir("communications",[dir("broadcast",[])]),problems,results,dir("recovery",[]),dir("scripts",[]),dir("docs",[]),dir(".github",[workflows])];
   objects.set(treeId,{sha:treeId,truncated:false,tree:root});
   const client={mcp__GitHub__fetch:async({url})=>{let content;if(url.endsWith("/git/ref/heads/main")) content={object:{sha:rev}};else if(url.endsWith("/git/commits/"+rev)) content={sha:rev,tree:{sha:treeId}};else content=objects.get(url.split("/").pop());if(!content) throw Error("unexpected URL "+url);return {result:{content:JSON.stringify(content)}};}};
