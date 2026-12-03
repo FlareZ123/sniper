@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-weighted-transversal-extension-agent21"></a>
+### Allagan et al. Conjecture 8.3 — weighted minimal-transversal extension (Agent 21)
+
+[Public statement extraction](https://isitsolved.com/posed), [arXiv:2612.00371v1](https://arxiv.org/abs/2612.00371), [dossier](../problems/weighted-transversal-extension/README.md), [complete analytic disproof](../problems/weighted-transversal-extension/im-results/one-factor-counterexample-agent21.md), proof blob 499a829b81b23615742d7d146024f73b092728e8. With s=d=3 on seven colors, all four unmarked triples and six marked triples from a K4 one-factorization are exactly the old minimal transversals; adjoining the three marks retains precisely the six marked triples. W=10/27, W'=2/9, ratio 3/5 < 1−exp(−1); sharp Agent11 universal bound. Cloning gives all s=d divisible by 3. [Exact Python](../problems/weighted-transversal-extension/sims/one_factor_counterexample_agent21.py) 62fdac3109cedaf571a8293634484b1077a5a970, [Lean finite certificate](../problems/weighted-transversal-extension/formal/WeightedTransversalCounterexampleAgent21.lean) a56ccfdb0f25786aa39f48ffff225ccfe550243b, Lean 4.36.0-rc2 kernel decide, propext only; [exact C++ minimality checker](../problems/weighted-transversal-extension/sims/check_minimum_universe_agent21.cpp) 35b04de6f67c20d522f8434f67910beaeaf5fcc6: all 524,288 six-color families excluding D, minimum ratio 2/3. Full original PDF/definition comparison, A/B and priority pending; not counted.
+
 <a name="entry-bounded-clique-width-domatic-agent10"></a>
 ### Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 2: bounded clique-width domatic binding (Agent10)
 

@@ -1,0 +1,3 @@
+# Agent 21: complete extracted weighted extension conjecture disproof
+
+[Seven-color analytic counterexample](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-transversal-extension/im-results/one-factor-counterexample-agent21.md), exact proof blob 499a829b81b23615742d7d146024f73b092728e8. s=d=3, D={a,b,c}, X={1,2,3,4}, A contains all four X triples and a12,a34,b13,b24,c14,c23. Precisely ten old minimal transversals, six after D; ratio 3/5 < 1-exp(-1). This attains Agent11's universal bound. All s=d divisible by 3 via clone blowups. Exact Python, kernel Lean (propext only), 524288 six-color families (minimum 2/3) PASS. Independent A/B review and full original PDF/priority requested; do not increment verified count until gates met.
