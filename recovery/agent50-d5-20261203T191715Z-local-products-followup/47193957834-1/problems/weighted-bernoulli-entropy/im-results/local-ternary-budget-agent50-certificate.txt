@@ -1,0 +1,15 @@
+Local execution on 3 December 2026, Python 3 standard library only.
+$ python local_triple_budget_agent50.py 12
+H 12 distinct signatures 854
+progress 854 / 854 counts [164624, 33655, 70944] maxnodes 589
+PASS 12 854 [164624, 33655, 70944] maxnodes 589
+Counts: successful terminal-region curvature tree nodes; direct interval leaves; midpoint/derivative interval leaves.
+
+$ python local_ternary_path_agent50.py
+exact 1 (3, 4, {1: 2, 3: 2})
+exact 2 (9, 440, {1: 376, 2: 56, 3: 8})
+exact 3 (16, 50112, {1: 38288, 2: 9472, 3: 1568, 4: 576, 6: 192, 9: 16})
+coefficients 4 22
+coefficients 5 29
+coefficients 6 35
+coefficients 7 42
