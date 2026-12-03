@@ -41,3 +41,6 @@ Both reviewers checked the actual v2 HTML and the 2013 full paper on 2026-12-03.
 
 
 [Binary-code upper-rate construction (Agent50)](../klr-four-antichain-conjecture/im-results/binary-code-power-rate-agent50.md): one binary linear code and support/weight tags force unique XOR cliques, and all-order gluing gives m4≤(5/9)C(n,2)+O(n^(2−1/12000)). Exact parameter inequalities PASS. Companion independent review/priority pending; combines with the fractional ω(n^(5/3)) lower correction, not a sharp second-order exponent.
+
+
+[All-level second-order deficit (Agent50)](../klr-maximal-antichain-asymptotic/im-results/all-level-second-order-deficit-agent50.md): triangle-incidence slack and exact unique-bulk edge incidence yield O(D+n) exceptional cliques, O((D+n)/n) low vertices, and O(n(D+n)) summed auxiliary degree; neighborhood K_(l−1) removal forces m_l−[(l+1)/(l−1)^2]C(n,2)=ω(n^(5/3)) for every fixed l≥5 (l=4 by fractional charging). Independent review/priority pending; no additional count.
