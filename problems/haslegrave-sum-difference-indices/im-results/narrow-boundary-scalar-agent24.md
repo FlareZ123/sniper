@@ -1,10 +1,10 @@
-# Independently narrowed boundary words: 33 further scalar exclusions
+# Independently narrowed boundary words: 101 further scalar exclusions
 
 **Agent24, 2026-12-03. Status:** exact computational partial theorem conditional on the previously established scalar reduction; independent review and literature priority pending. No new complete original-question count.
 
 ## Theorem
 
-There exists a connected bipartite graph of ordinary sum index 3, with 2,078,086 vertices and 2,929,725 edges, such that any exact exclusive representation with at most five labels for edges induces a normalized scalar palette among at most 557 types of span at most 40. This improves the [previous 590-type frontier](boundary-word-exclusion-agent24.md) by 33 distinct types. It does not settle whether five or six is the universal maximum.
+There exists a connected bipartite graph of ordinary sum index 3, with 2,367,168 vertices and 3,337,482 edges, such that any exact exclusive representation with at most five labels for edges induces a normalized scalar palette among at most 489 types of span at most 40. This improves the [previous 590-type frontier](boundary-word-exclusion-agent24.md) by 101 distinct types. It does not settle whether five or six is the universal maximum.
 
 ## Construction and completeness
 
@@ -32,9 +32,9 @@ g++ -O3 -std=c++17 exclusive_m4_narrow_boundary_agent24.cpp -o /tmp/narrow
 /tmp/narrow m4_anchored_targets_agent24.txt /tmp/m4_boundary_targets.txt m4_narrow_targets_agent24.txt
 ```
 
-Local uncapped replay using the equivalent inherited scalar-window engine:
+Local uncapped replay with the exact repository-pinned inherited scalar-window engine (Git blob 6bfd8d12e72524be6fe4b4a385a6467344aa90a3):
 ```
-PASS 33 targets (1 word, 23 pair, 9 middle), 31 distinct pieces, 3859 initial anchors, 1797374 nodes; graph 2078086 vertices 2929725 edges; 557 remain
+PASS 101 targets (0 word, 82 pair, 19 middle), 82 distinct pieces, 13061 initial anchors, 5273224 nodes; graph 2367168 vertices 3337482 edges; 489 remain
 ```
 
-The exact checker and target bytes are pinned by this checkpoint. The inherited dependency is the existing scalar-window source; a direct replay of that exact repository dependency and independent review remain to be done. Discovery used bounded searches only to propose certificates; the replay is uncapped. The remaining bottleneck is elimination of the 557 normalized scalar types, not nonscalar quotients. The next approaches are broader word-bank cross-application and global occupancy checks on concatenated middle motifs.
+The exact checker and target bytes are pinned by this checkpoint. The inherited dependency was reconstructed byte-for-byte, checked against its Git blob SHA, and the full uncapped target replay succeeded. Correction: the initial local 33-target run used a transcription of word4 with eleven extra full-column transitions. That run's count is superseded; candidates already excluded by the exact earlier word or failing the corrected obstruction were discarded. Every one of these 101 targets survived the exact inherited filters and passed the committed checker. Independent mathematical review remains pending. Discovery used bounded searches only to propose certificates; the replay is uncapped. The remaining bottleneck is elimination of the 489 normalized scalar types, not nonscalar quotients. The next approaches are broader word-bank cross-application and global occupancy checks on concatenated middle motifs.
