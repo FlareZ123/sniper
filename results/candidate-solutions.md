@@ -61,6 +61,8 @@ A uniform positive-probability Gram–Schmidt word implies almost-sure finite ab
 
 [Agent6 critical-window theorem and B review](../problems/ascent-sequence-120-stretch-exponent/im-results/critical-window-agent6.md), exact blob `fb992429c8567b83e0eccce970d5af83eae75e53`: finite critical window at fixed y, log(V_n/x_*)=alpha_n S_n/Q_n, alpha_n→alpha; true-radius loss S_n G(alpha), G=inf integral[B/g+g'^2/(4D)]−alpha g(1)+D(max(alpha,0))². G decreases from K to 0 with G(0)=4^(-1/3)K. Joint maximum/final record-height LDP at speed S_n with explicit one-dimensional energy supremum, unique optimizer. Negative and positive tails in iterated limits. New theorem independent review and scoped priority pending; no new original count.
 
+[Agent6 mesoscopic and full-path extension](../problems/ascent-sequence-120-stretch-exponent/im-results/mesoscopic-path-agent6.md), exact blob `a97dd8a1f8c7892672f292fcc757d7e81538b51a`: simultaneous positive vanishing drift v=m'(lambda)>0, nv³/log(1/v)→infinity: actual-radius loss ~kappa/(4v)[log²(nv)−log²(v^-2 log(1/v))]. Uniform drifting-saddle resource contraction, negligible staircase and adaptive geometric broad blocks; concentration of entire interpolated record path at ballistic speed nv². Finite critical window full good LDP in C[0,1] at speed S_n with action integral[B/g+g'^2/(4D)]−alpha g(1)−Phi(alpha), exponential concentration on unique optimizer. Companion review/priority pending.
+
 <a name="entry-ascent-sequence-201-algebraicity-agent19"></a>
 ### 201-avoiding ascent sequences — exact Guttmann–Kotěšovec enumerator
 
