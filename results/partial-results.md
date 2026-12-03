@@ -2,6 +2,12 @@
 
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
+<a name="entry-independent-turan-spines-agent11"></a>
+
+### Independent domination on levels 3 and 4 — sparse Turán spines (Agent11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/independent-turan-spines-agent11.md) and [checker](../problems/star-higher-token-asymptotics/sims/independent_turan3_agent11.py). For m=floor(n/3), g=gcd(3,m), s=(5 C(m,2)−2m+2g)/3, explicit independent dominating set of size C(n,3)−(2m+1)s; hence i(G4,3)≤(17/27+o(1)) C(n,3), improving Kalinowski–Leck (2024) Table 1 constant 0.691. Sparse AAC spine labels a+a' and BBB/CCC zero-sum spines are pair-disjoint, so tetrahedra have exactly one spine and the listed extensions cover base faces uniquely. Closure checked every n=3..50. Conditional equality if classical Turán density=5/9. Partial advance on Kalinowski–Leck Problem 1 and Griggs et al. (2025) Problem 5(a); no unconditional general solution or count.
+
 <a name="entry-star-middle-level-congruence-agent11"></a>
 
 ### Middle-level domination — stronger congruence deficit (Agent 11)
