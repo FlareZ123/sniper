@@ -42,6 +42,17 @@ async function runTests(assert, catalogEntry){
   assert(search.page.total===2&&search.entries[0].anchor==="entry-a"&&search.entries[0].matchingLineCount===2&&search.page.nextOffset===1,"exact slug, decoded path, bounded page");
   assert(search.matchingLineCount===7&&search.unassignedMatchingLineCount===4&&search.ambiguousMatchingAnchorCount===1&&search.ambiguousMatchingAnchors[0]==="entry-dupe","unanchored and duplicate matches reported, not selectable");
   assert(search.malformedPercentEncodedLinksSkipped===1&&calls.length===2&&calls[1][2]===rev,"malformed link and immutable revision");
+  assert(search.unassignedPage.total===4&&search.unassignedMatches.length===4&&search.unassignedMatches[0].line===2&&search.unassignedMatches[0].reason==="no-recognized-record","unanchored lines have direct discovery records");
+  assert(search.unassignedMatches.filter(x=>x.reason==="ambiguous-anchor").length===2&&search.unassignedMatches[0].url.endsWith("#L2"),"ambiguous lines remain discoverable without assigning a unique anchor");
+  const leftover1=await catalogEntry({catalog:"candidate",slug:"exact",revision:rev,unassignedLimit:2},mock(searchDoc));
+  const leftover2=await catalogEntry({catalog:"candidate",slug:"exact",expectedBlob:sha,unassignedOffset:leftover1.unassignedPage.nextOffset,unassignedLimit:2},mock(searchDoc));
+  assert(leftover1.unassignedPage.nextOffset===2&&leftover2.unassignedPage.nextOffset===null&&[...leftover1.unassignedMatches,...leftover2.unassignedMatches].map(x=>x.line).join(",")===search.unassignedMatchingLines.join(","),"independent, lossless unassigned pagination and identical-blob resume");
+  const longDoc="# Catalog\n"+"😀".repeat(300)+" [proof](../problems/exact/p.md) "+"x".repeat(300);
+  const longHit=(await catalogEntry({catalog:"partial",slug:"exact",revision:rev},mock(longDoc))).unassignedMatches[0];
+  assert(longHit.preview.includes("proof")&&Array.from(longHit.preview).length<=242&&longHit.preview.startsWith("…"),"bounded Unicode preview around actual matching link");
+  for(const opts of [{unassignedOffset:1},{revision:rev,unassignedOffset:5},{revision:rev,unassignedLimit:21},{revision:rev,unassignedOffset:-1},{expectedBlob:"d".repeat(40),unassignedOffset:2}]){
+    let rejected=false;try{await catalogEntry({catalog:"candidate",slug:"exact",...opts},mock(searchDoc));}catch{rejected=true;}assert(rejected,"reject invalid, unpinned or changed-blob unassigned pagination");
+  }
   const next=await catalogEntry({catalog:"candidate",slug:"exact",revision:rev,offset:search.page.nextOffset,limit:1},mock(searchDoc));
   assert(next.entries[0].anchor==="entry-d"&&next.page.nextOffset===null,"second page and problem-directory link");
   const exact=await catalogEntry({catalog:"candidate",anchor:search.entries[0].anchor,revision:search.revision},mock(searchDoc));
@@ -65,11 +76,11 @@ async function runTests(assert, catalogEntry){
   const combined=await catalogEntry({catalog:"all",slug:"exact",limit:1},mock(searchDoc,calls));
   assert(combined.revision===rev&&combined.summary.catalogCount===5&&combined.summary.matchingEntries===10&&combined.summary.returnedEntries===5&&combined.summary.catalogsWithMore.length===5,"all-catalog scan has bounded first page per catalog and structural totals");
   assert(calls.length===6&&calls[0][0]==="ref"&&calls.slice(1).every(c=>c[0]==="file"&&c[2]===rev)&&new Set(calls.slice(1).map(c=>c[1])).size===5,"all catalogs read once at one pinned revision");
-  assert(combined.catalogs.every(c=>c.blob===sha&&c.entries[0].anchor==="entry-a"&&c.page.nextOffset===1),"per-catalog continuation metadata");
+  assert(combined.catalogs.every(c=>c.blob===sha&&c.entries[0].anchor==="entry-a"&&c.page.nextOffset===1&&c.unassignedMatches.length===2&&c.unassignedPage.nextOffset===2)&&combined.summary.catalogsWithMoreUnassigned.length===5,"per-catalog continuation metadata for both independent cursors");
   const resumedCatalog=combined.catalogs.find(c=>c.catalog==="partial");
   const page2=await catalogEntry({catalog:resumedCatalog.catalog,slug:"exact",revision:combined.revision,offset:resumedCatalog.page.nextOffset,limit:1},mock(searchDoc));
   assert(page2.entries[0].anchor==="entry-d","resume one catalog without rescanning the others");
-  for(const opts of [{anchor:"entry-a"},{slug:"exact",offset:1},{slug:"exact",expectedBlob:sha},{slug:"exact",limit:9}]){
+  for(const opts of [{anchor:"entry-a"},{slug:"exact",offset:1},{slug:"exact",expectedBlob:sha},{slug:"exact",limit:9},{slug:"exact",unassignedOffset:1},{slug:"exact",unassignedLimit:5}]){
     let bad=false;try{await catalogEntry({catalog:"all",revision:rev,...opts},mock(searchDoc));}catch{bad=true;}assert(bad,"reject ambiguous/unbounded all-catalog request");
   }
   let missing=false;try{await catalogEntry({catalog:"all",slug:"exact",revision:rev},{...mock(searchDoc),mcp__GitHub__fetch_file:async a=>{if(a.path.endsWith("partial-results.md"))throw Error("NOT_FOUND");return {result:{content:searchDoc,encoding:"utf-8",sha}};}});}catch{missing=true;}

@@ -4,7 +4,7 @@
 // Search all five catalogs at one revision: text(await catalogEntry({catalog:"all",slug:"square-pi-extremal"}));
 // Pin revision and use nextOffset for paging. Structural excerpts, not proof reviews.
 
-async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null}={}, api=tools){
+async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null,offset=0,limit=null,unassignedOffset=0,unassignedLimit=null}={}, api=tools){
   const paths={complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const repository="FlareZ123/sniper";
   const all=catalog==="all";
@@ -13,10 +13,14 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
   if(search?(anchor!==undefined||typeof slug!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(slug)):(typeof anchor!=="string"||!/^entry-[A-Za-z0-9._-]+$/.test(anchor)))throw new Error("Supply exactly one exact entry-* anchor or problem slug.");
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/i.test(s);
   if(revision!==null&&!hash(revision)||expectedBlob!==null&&!hash(expectedBlob))throw new Error("Use full SHA values for revision and expectedBlob.");
-  if(offset>0&&revision===null&&expectedBlob===null)throw new Error("A later page requires the previous revision or expectedBlob.");
-  if(all&&(!search||offset!==0||expectedBlob!==null))throw new Error("All-catalog discovery requires a slug, offset 0 and no expectedBlob; continue an individual catalog at the returned revision.");
+  if((offset>0||unassignedOffset>0)&&revision===null&&expectedBlob===null)throw new Error("A later page requires the previous revision or expectedBlob.");
+  if(all&&(!search||offset!==0||unassignedOffset!==0||expectedBlob!==null))throw new Error("All-catalog discovery requires a slug, offset 0 and no expectedBlob; continue an individual catalog at the returned revision.");
   limit=limit??(all?4:search?20:4000);
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>(all?8:search?40:8000))throw new Error(all?"Use limit 1..8 entries per catalog.":search?"Use offset >= 0 and limit 1..40 entries.":"Use offset >= 0 and limit 1..8000 code points.");
+  if(!search&&(unassignedOffset!==0||unassignedLimit!==null))throw Error("Unassigned line paging requires slug discovery.");
+  unassignedLimit=unassignedLimit??(all?2:8);
+  if(!Number.isSafeInteger(unassignedOffset)||unassignedOffset<0||!Number.isSafeInteger(unassignedLimit)||unassignedLimit<1||unassignedLimit>(all?4:20))
+    throw Error("Use unassignedOffset >= 0 and unassignedLimit 1.."+(all?4:20)+".");
   if(all){
     // A single immutable revision for the whole scan. A disappearing fresh head
     // retries the entire scan, never a mixture of revisions. Each catalog is
@@ -27,7 +31,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
       const catalogs=[];
       try{
         for(const key of Object.keys(paths)){
-          const {revision:used,slug:ignored,...result}=await catalogEntry({catalog:key,slug,revision:rev,limit},api);
+          const {revision:used,slug:ignored,...result}=await catalogEntry({catalog:key,slug,revision:rev,limit,unassignedLimit},api);
           if(used!==rev)throw Error("Catalog revision mismatch.");
           catalogs.push({catalog:key,...result});
         }
@@ -36,6 +40,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
         catalogCount:catalogs.length,matchingEntries:catalogs.reduce((n,c)=>n+c.page.total,0),
         returnedEntries:catalogs.reduce((n,c)=>n+c.entries.length,0),
         catalogsWithMore:catalogs.filter(c=>c.page.nextOffset!==null).map(c=>c.catalog),
+        catalogsWithMoreUnassigned:catalogs.filter(c=>c.unassignedPage.nextOffset!==null).map(c=>c.catalog),
         unassignedMatchingLineCount:catalogs.reduce((n,c)=>n+c.unassignedMatchingLineCount,0),
         ambiguousMatchingAnchorCount:catalogs.reduce((n,c)=>n+c.ambiguousMatchingAnchorCount,0)},
         note:"Bounded first pages at one revision; entry totals are navigation records, not distinct problems or verified solutions. Continue each catalog using its own nextOffset, catalog, slug and this revision (or identical expectedBlob). Missing catalogs fail the scan."};
@@ -94,7 +99,7 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
   }
   if(search){
     // Match canonical simple relative Markdown links, not arbitrary name mentions.
-    const root="problems/"+slug, linked=[];
+    const root="problems/"+slug, linked=[], firstLink=new Map();
     let malformedPercentEncodedLinksSkipped=0;
     for(let i=0;i<lines.length;i++){
       if(!visible[i])continue;
@@ -110,25 +115,34 @@ async function catalogEntry({catalog,anchor,slug,revision=null,expectedBlob=null
           if(piece===".."&&parts.length&&parts[parts.length-1]!=="..")parts.pop();else parts.push(piece);
         }
         const target=parts.join("/");
-        if(target===root||target.startsWith(root+"/"))hit=true;
+        if(target===root||target.startsWith(root+"/")){hit=true;if(!firstLink.has(i))firstLink.set(i,m.index);}
       }
       if(hit)linked.push(i);
     }
-    const rows=[],assigned=new Set(),ambiguous=new Set();
+    const rows=[],assigned=new Set(),ambiguous=new Set(),ambiguousLines=new Set();
     for(const marker of markers){
       const {b,end}=section(marker);
       const hits=linked.filter(i=>i>=b.start&&i<end);
       if(!hits.length)continue;
-      if(!unique(marker)){ambiguous.add(marker.anchor);continue;}
+      if(!unique(marker)){ambiguous.add(marker.anchor);hits.forEach(i=>ambiguousLines.add(i));continue;}
       hits.forEach(i=>assigned.add(i));
       const title=Array.from(lines[b.head].replace(/<a (?:name|id)="entry-[A-Za-z0-9._-]+"><\/a>/g,"").trim()).slice(0,160).join("");
       rows.push({...record(marker,b,end),title,matchingLineCount:hits.length,matchingLines:hits.slice(0,8).map(i=>i+1)});
     }
     if(offset>rows.length)throw new Error("Offset exceeds entry count.");
     const unmatched=linked.filter(i=>!assigned.has(i));
+    if(unassignedOffset>unmatched.length)throw Error("Unassigned offset exceeds matching line count.");
+    const unassignedMatches=unmatched.slice(unassignedOffset,unassignedOffset+unassignedLimit).map(i=>{
+      const chars=Array.from(lines[i]),at=Array.from(lines[i].slice(0,firstLink.get(i))).length;
+      const start=Math.max(0,at-100),end=Math.min(chars.length,start+240);
+      return {line:i+1,reason:ambiguousLines.has(i)?"ambiguous-anchor":"no-recognized-record",
+        url:`https://github.com/${repository}/blob/${rev}/${path}#L${i+1}`,
+        preview:(start?"…":"")+chars.slice(start,end).join("")+(end<chars.length?"…":"")};
+    });
     return {revision:rev,blob:file.sha,path,slug,
       scope:"simple problem-local links in visible structural catalog sections only; not exhaustive evidence or a review",
       matchingLineCount:linked.length,unassignedMatchingLineCount:unmatched.length,unassignedMatchingLines:unmatched.slice(0,20).map(i=>i+1),
+      unassignedPage:{offset:unassignedOffset,limit:unassignedLimit,total:unmatched.length,nextOffset:unassignedOffset+unassignedLimit<unmatched.length?unassignedOffset+unassignedLimit:null},unassignedMatches,
       ambiguousMatchingAnchorCount:ambiguous.size,ambiguousMatchingAnchors:[...ambiguous].slice(0,20),malformedPercentEncodedLinksSkipped,
       page:{offset,limit,total:rows.length,nextOffset:offset+limit<rows.length?offset+limit:null},entries:rows.slice(offset,offset+limit)};
   }
