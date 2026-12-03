@@ -1,0 +1,126 @@
+name: Publish prepared catalog compaction
+run-name: Catalog compaction ${{ inputs.prepared_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      prepared_commit:
+        description: Exact prepared single-parent commit (catalog records and bounded Markdown shard only)
+        required: true
+        type: string
+      run_id:
+        description: Active Organizer run ID
+        required: true
+        type: string
+      claimed_at:
+        description: Exact original Organizer lease timestamp
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replay literal catalog edits against fresh main
+        env:
+          PREPARED: ${{ inputs.prepared_commit }}
+          RUN_ID: ${{ inputs.run_id }}
+          CLAIMED_AT: ${{ inputs.claimed_at }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import difflib, json, os, re, subprocess, time
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.check_output(["git", *args]).decode("utf-8")
+
+          def run(*args):
+              subprocess.run(["git", *args], check=True)
+
+          def read(ref, path):
+              return git("show", f"{ref}:{path}")
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          prepared = os.environ["PREPARED"]
+          require(re.fullmatch(r"[0-9a-f]{40}", prepared), "Expected exact commit SHA")
+          # Fetch by immutable SHA; this content is never executed.
+          run("fetch", "--depth=2", "origin", prepared)
+          parents = git("show", "-s", "--format=%P", prepared).strip().split()
+          require(len(parents) == 1, "Prepared commit must have one parent")
+          parent = parents[0]
+          changes = [line.split("\t") for line in git("diff", "--name-status", "--no-renames", parent, prepared).splitlines()]
+          canonical = {"results/candidate-solutions.md", "results/partial-results.md"}
+          modified = [path for status, path in changes if status == "M" and path in canonical]
+          added = [path for status, path in changes if status == "A" and re.fullmatch(r"results/catalog-details-[0-9]{8}-[a-z0-9-]+\.md", path)]
+          require(1 <= len(modified) <= 2 and len(added) == 1 and len(changes) == len(modified) + 1,
+                  "Only candidate/partial catalogs and one new bounded detail shard may change")
+          shard = added[0]
+          detail = read(prepared, shard)
+          require(len(detail.encode()) <= 131072, "Detail shard exceeds 128 KiB")
+          anchor = re.compile(r'<a name="(entry-[^"]+)"></a>')
+          link = re.compile(r"\[[^\]\n]+\]\([^()\n]+\)")
+          pin = re.compile(r"\b[0-9a-f]{40}\b")
+          edits = {}
+          for path in modified:
+              old = read(parent, path)
+              new = read(prepared, path)
+              require(anchor.findall(old) == anchor.findall(new), "Canonical anchors changed")
+              before, after = old.splitlines(keepends=True), new.splitlines(keepends=True)
+              pairs = []
+              for op, i, j, k, l in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+                  if op == "equal":
+                      continue
+                  require(op == "replace" and j-i == l-k, "Expected one-for-one literal record replacements")
+                  for a, b in zip(before[i:j], after[k:l]):
+                      require(len(a.encode()) > len(b.encode()) and len(a) > 600, "Expected a shorter record")
+                      require(set(link.findall(a)) <= set(link.findall(b)), "Original inline evidence link removed")
+                      require(set(pin.findall(a)) <= set(pin.findall(b)), "Original exact pin removed")
+                      body = anchor.sub("", a).removeprefix("- ").strip()
+                      require(body in detail, "Original full record not preserved verbatim in detail shard")
+                      refs = re.findall(re.escape(Path(shard).name) + r"#(entry-[A-Za-z0-9_-]+)\)", b)
+                      require(len(refs) == 1 and anchor.findall(detail).count(refs[0]) == 1,
+                              "Expected unique detail link and anchor")
+                      require(Path(path).name + "#" in detail, "Missing canonical backlink")
+                      pairs.append((a, b))
+              require(pairs, "No literal records changed")
+              edits[path] = pairs
+
+          expected = {"run_id": os.environ["RUN_ID"], "claimed_at": os.environ["CLAIMED_AT"]}
+          run("config", "user.name", "github-actions[bot]")
+          run("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1, 21):
+              run("fetch", "--depth=1", "origin", "main")
+              run("reset", "--hard", "FETCH_HEAD")
+              require(json.loads(Path("agents/organizer/.lease.json").read_text()) == expected,
+                      "Organizer lease no longer matches")
+              require(not Path(shard).exists(), "Detail destination already exists; reconcile before retry")
+              for path, pairs in edits.items():
+                  text = Path(path).read_bytes().decode("utf-8")
+                  for old, new in pairs:
+                      require(text.count(old) == 1, "Stale or ambiguous literal record: " + path)
+                      text = text.replace(old, new, 1)
+                  Path(path).write_bytes(text.encode("utf-8"))
+              Path(shard).write_bytes(detail.encode("utf-8"))
+              run("add", "--", *modified, shard)
+              staged = set(git("diff", "--cached", "--name-only").splitlines())
+              require(staged == set(modified + [shard]), "Unexpected staged change")
+              run("commit", "-m", "Organizer: publish guarded catalog compaction " + prepared[:12])
+              commit = git("rev-parse", "HEAD").strip()
+              push = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"])
+              if push.returncode == 0:
+                  print("Published " + commit + " from prepared " + prepared)
+                  break
+              # No force update; refresh and repeat only unchanged literal edits.
+              time.sleep(min(2 * attempt, 10))
+          else:
+              raise RuntimeError("Publication retries exhausted")
+          PY
