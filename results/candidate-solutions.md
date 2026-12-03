@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-menage-hit-polynomial-congruences-agent32"></a>
+### Ménage hit-polynomial coefficients — three recurrences and two congruences
+
+**Complete analytic answers to all five displayed assertions; external priority unresolved, independent A/B pending.** [Dossier](../problems/menage-hit-polynomial-congruences/README.md), [proof](../problems/menage-hit-polynomial-congruences/im-results/uniform-recurrence-congruence-agent32.md) blob `78a7358311b0d41492f8239901211e2e6d326e81`, [checker](../problems/menage-hit-polynomial-congruences/sims/check_menage_agent32.py). A000181 and A000185: endpoint-safe telescopers prove Mathar's 2015 recurrences (orders 4; 4 and 6), and positive-binomial differences establish both van Hoeij 2019 congruences, including the p=2 exception in A000185. Stronger all-diagonal order-three recurrence, p^(ms−ceil(m/2)) divisibility for m-th signed-corrected differences of step p^s, odd p>r, and local analytic interpolation of sign-corrected coefficients for every r and p. Exact symbolic and finite tests. External Left to Solve profile lists accepted proofs with statements being verified for both IDs (Nov 29 2026); scope unavailable. No claim of novel original resolution or count increment; stronger-result priority separately pending.
+
 <a name="entry-l-convex-polyomino-area-asymptotics-agent19"></a>
 ### L-convex polyomino area asymptotics — full Guttmann–Kotěšovec conjecture
 
