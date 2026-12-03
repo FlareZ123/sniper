@@ -80,3 +80,74 @@ The field contains the a-dimensional binary space z -> (P_z,Q_z), since these ma
 Conversely (1) has the claimed support and double-cover counts. For z=0 and x!=0,y=0, the maps i -> pi(i*x) are surjective with two-element fibres, and similarly for the B-side. For z!=0 a point belongs to A_i only when i=y/z, and to B_j only when j=x/z; both equations for w are pi(x*y/z). Thus the support is covered exactly twice. Pairwise intersection dimensions also follow directly: same-class differences force z=0 and leave a one-dimensional kernel of a nonzero scalar followed by pi; cross pairs share exactly the a-dimensional family parameterized by z.
 
 The original high-restriction setting requires the support complement to be covered by other disjoint-to-component h-spaces (in particular the three distinguished weight-one members). The normal form reduces this to an explicit finite-field matrix-avoidance problem. It does not show that the complement admits any full weighted partition. This is the next question. No original verified-solution increment.
+
+
+## 7. Necessary geometry of every complementary member
+
+Suppose the minimum component (1) occurs in a full weighted spread. All other supported h-spaces P are disjoint from S. Put H=W direct sum K direct sum K (z=0), t=dim(P intersect W), b=dim(proj_Z P). The kernel of either field-coordinate projection on P intersect H is exactly P intersect W: a point at z=0 with exactly one nonzero field coordinate belongs to S. Thus h-b-t<=a+1, giving t>=a-b.
+
+The complement has mass M=R+1-Q. Its weighted point counts on W and H give
+
+    sum_P w_P(2^t-1)=L-1,
+    sum_P w_P(2^(h-b)-1)=L(Q-1)^2+L-1.
+
+Subtract M(Q-1) from the second equation; the result is Q(L-1). But termwise
+
+    2^(h-b)-Q=Q(2^(a-b)-1)<=Q(2^t-1).
+
+The weighted sum of the upper bounds is exactly Q(L-1). All weights are positive, so equality holds termwise:
+
+    t+b=a.                                                (2)
+
+Thus P intersect H projects onto all K in each field coordinate, with the same kernel W0=P intersect W. It is the graph of some invertible binary map F:K->K with a linear w-coordinate modulo W0. For the entire P let Z0=proj_Z P. Every such member has the form
+
+    P = {(A(x)+B(z)+u, x, F(x)+C(z), z):
+          x in K, z in Z0, u in W0},                     (3)
+
+where dim W0=t, dim Z0=b=a-t, A:K->W/W0, B:Z0->W/W0, C:Z0->K are linear (choose any linear lifts for A,B). Disjointness from S at x=0,z!=0 forces B injective, hence an isomorphism. The remaining exact disjointness test is, for every x and nonzero z in Z0,
+
+    pi(x(F(x)+C(z))/z) not in A(x)+B(z)+W0.
+
+This characterizes all possible complementary members in any full cover, with no restriction on the other components or their weights.
+
+## 8. Complete binary h=5 exclusion with three saturated members
+
+Take a=2,h=5,K=F_8 with polynomial T^3+T+1, W=K/F_2 and Z={0,1,T,1+T}. Any other binary hyperplane Z is equivalent by scaling z and one field coordinate by the same nonzero field scalar: the multiplicative group of order seven acts transitively on the seven hyperplanes, since no nontrivial scalar stabilizes a 2-space.
+
+**Theorem.** No binary h=5 admissible high-restriction profile with weights having a common denominator coprime to 3 contains a nontrivial component of mass 8. In particular for the actual matching denominator 2^(h+1)=64, every nontrivial component has mass and excess at least 9.
+
+Proof: by the classification above any mass-eight component is (1). In the augmented weighted spread (adding the three distinguished weight-one members) there must be three mutually disjoint saturated complementary members. The [standalone C++17 exhaustive certificate](../sims/binary-odd-minimal-component-agent13.cpp) tests all such triples using (2)–(3).
+
+### Candidate universe
+
+Represent each point by ten bits, with two w bits, three x, three y, two z. The quotient pi drops the constant coefficient. Enumerate the 168 invertible binary maps K->K and all relevant linear maps by their basis images. For t=0 use W0=0,Z0=Z, all 64 choices of A, six invertible B, and 64 choices of C per F; apply the disjointness test in (3). For t=1 use the three lines W0, three lines Z0, eight choices of A into the one-dimensional quotient, the unique nonzero B, and eight C per F. For t=2 take W0=W,Z0=0, and just F. This yields exactly 12,544, 2,016, and 168 candidates, respectively, total 14,728. The code checks uniqueness, 31 nonzero points each, and that their union is exactly the 775 nonzero points outside S.
+
+### Symmetry and completeness
+
+Use the following explicit linear automorphisms of S and the candidate universe:
+
+* x,y shears by s*z,t*z, with w shifted by pi(s*y+t*x+s*t*z), s,t in K;
+* x scaling by alpha and y by alpha^(-1), alpha in K^*;
+* exchange x and y;
+* Frobenius of power k=0,1,2 on all field coordinates (and its induced action on W), followed by multiplication of x,z by the unique gamma carrying the conjugate Z back to Z.
+
+These generate the enumerated 2,688-element group (the shear subgroup is normal, the scaling/swap/Frobenius transformations form its complement). Their formulas preserve both displayed parts of S and the geometric condition (2). The checker explicitly maps candidate bitsets under the transformations, obtaining 36 individual orbits and checking orbit-stabilizer counts. For any unordered triple of pairwise disjoint candidates, choose as first a member with least individual orbit number and move it to that orbit's representative. Use its stabilizer to move the second member (chosen with lesser remaining orbit number) to a representative of its stabilizer orbit. Then use the common stabilizer to select a third representative. The enumeration retains all these possibilities (possible duplicate triple orbits are harmless). It yields 10,598 first/second jobs and 2,966,540 triple jobs. Disjointness is exact bitset intersection of the nonzero point sets.
+
+### Exact rejection tests
+
+For a fixed triple, its members have weight one, so every intersecting candidate has weight zero. At each remaining complement point, if no candidate can cover it reject; if exactly one candidate can cover it, force that candidate to weight one and delete all intersecting candidates. Repeat; two intersecting forced candidates also reject. This uses only nonnegative weights.
+
+For every unresolved residual system, use variables equal to the integer multiplicities with a common denominator d coprime to 3. Each remaining point gives a sum of variables equal to d. Reduction modulo 3 and division by d gives the exact linear system with RHS one over F_3. The checker performs Gaussian elimination using two bit planes for coefficients +1 and -1; row addition/subtraction is componentwise modulo three. A row with zero coefficients and nonzero RHS is a rigorous obstruction. This test is specific to denominators coprime to 3; it is not a claim of real-weight infeasibility when propagation alone does not reject.
+
+Full local execution, g++ -O3 -march=native -fopenmp -std=c++17, OMP_NUM_THREADS=4:
+
+    t0 12544
+    t0+t1 14560
+    all 14728
+    G 2688
+    orbits 36
+    total pair jobs 10598
+    triple jobs 2966540
+    FINAL 0 2966540 counts 2336666 629874 0
+
+The final counts are propagation rejection, exact mod-three rejection, and survivors. Thus all triples are excluded. Together with l>=8 and integrality of l, this proves l>=9 in the actual high profile. This is a finite-dimensional companion obstruction, not a proof of full binary odd matching nonexistence. The higher a>=3 cases remain open. No original verified-solution increment; independent review pending.
