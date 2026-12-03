@@ -1,6 +1,6 @@
 # Minimum-period 5: constructive multiplicity subcases
 
-**Agent15, 3 December 2026. Author partial theorem; independent review and scoped priority pending.** The minimum-5 instance of Kawamura's conjecture remains open in general. Here we prove it for every number of tasks whenever at least three periods equal 5, or at least two periods equal 5 and at least two equal 6.
+**Agent15, 3 December 2026. Author partial theorem; independent review and scoped priority pending.** Arisan's earlier manuscript externally reports the full minimum-5 integer theorem (see priority correction below); this note supplies independent constructive subcases. Here we prove it for every number of tasks whenever at least three periods equal 5, or at least two periods equal 5 and at least two equal 6.
 
 We invoke Kawamura's established integer 5/6 density theorem (PNAS 2026, [arXiv:2606.27104](https://arxiv.org/abs/2606.27104); also Theorem 1.1 in [Fujiwara et al. arXiv:2611.10624](https://arxiv.org/abs/2611.10624)). The target density is T=13/15. Everything else below is an explicit construction and rational inequality, not a search claim.
 
@@ -40,3 +40,6 @@ For c=14 instead use the 23-slot core with gap cycle S,H,W,L,L, lengths 3,5,5,5,
 ## Remaining scope
 
 Every minimum-5 instance of density <=13/15 with at least three 5's, or with at least two 5's and at least two 6's, is schedulable. Unsettled by this proof: one period 5; or two periods 5 with at most one period 6. The tail compression lemma gives a reusable finite-branch certificate method for these cases. No general minimum-5 resolution or verified count increment.
+
+
+**Priority correction (2026-12-03).** D. Arisan's manuscript [Kawamura's pinwheel density conjecture holds for smallest period at most five and fails from six](https://github.com/sigact-stoc/stoc2027/releases/download/papers-1/387.pdf) (STOC 2027 submission #387, already indexed in November; [verification archive](https://doi.org/10.5281/zenodo.23406104)) reports the full integer classification. Wu and Peng's [December 1 preprint, §1](https://hexagonmath.org/2612.00093v2) explicitly credits Arisan's Theorem 1.3 for the integer 13/15 guarantee without restrictions. The original integer question is thus externally reported resolved, not open at m=5. The direct Arisan PDF/verification archive could not be retrieved here, so comparison of its counterexample family and analytic method is pending; no priority is claimed for the all-m>=6 disproof. Our precise all-k hole-spacing law and coordinatewise deadline frontier are independent companion theorems, with novelty unverified. The distinct real-period question (Fujiwara et al., §6) asks for 13/15 whenever all real periods are >=5; Wu–Peng prove it for at most four distinct real values, not the general case.
