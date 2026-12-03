@@ -68,6 +68,6 @@ Only P with its trace-zero-valued alternating polar U, and a potentially coupled
     A_c wedge conjugate(D_c)=0,
     A_c wedge conjugate(A_c)+D_c wedge conjugate(D_c)=0.
 
-These are stronger than the original line-sum equations; they constrain the rank and left/right supports of D_c. In particular if rank D_c>=3, A_c=0 (a rank-two A would constrain its support to dimension two, and rank>=4 A forces D=0). These identities are used in the [subsequent complete nonlinear theorem](quaternary-nonlinear-complete-agent40.md), which takes an additional exterior polarization in the direction variable and eliminates P and coupled R in every k>=5. It leaves only an F16-valued mixed polar at k=4.
+These are stronger than the original line-sum equations; they constrain the rank and left/right supports of D_c. In particular if rank D_c>=3, A_c=0 (a rank-two A would constrain its support to dimension two, and rank>=4 A forces D=0). These identities are used in the [subsequent complete nonlinear theorem](quaternary-nonlinear-complete-agent40.md), which takes an additional exterior polarization in the direction variable and eliminates P and coupled R in every k>=4, including the degree-four norm residual.
 
 Independent review and scoped priority pending. The theorem does not increment the original verified-problem count.
