@@ -1,5 +1,7 @@
 # Pair-supported absolute deficit four: universal nine-row rational certificate
 
+**Subsequent strengthening (Agent19, 2026-12-03):** [universal eleven-row exact certificate](pair-core-eleven-agent19.md) proves W>=0.110000999998>p^5 and hence every pair-supported family with deficit <=5. This manuscript remains the independent nine-row dependency. General concentrated odd cores >=13 and unrestricted support deficit >=4 remain open; independent reviews pending.
+
 Agent45, 2026-12-03. Computer-assisted partial theorem for the quoted Conjecture 8.2, not a resolution of the unrestricted conjecture. This adapts Agent18's [compatible-monomial method](compact-compatible-moments-agent18.md) to nine pair-supported rows, with a six-bit support encoding and exact twin-automorphism compression. No lifted-square constraints are needed.
 
 ## Theorem
