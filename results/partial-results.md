@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-linfinity-balance-agent8"></a>
+### Self-approaching sequences and sharp maximum-norm Voronoi balance (Agent8)
+
+[Problem dossier](../problems/euclidean-self-approaching-sequences/README.md), [analytic proof](../problems/euclidean-self-approaching-sequences/im-results/linfinity-balance-agent8.md), [clock theorem](../problems/euclidean-self-approaching-sequences/im-results/linfinity-exact-agent8.md). Conroy et al. arXiv:2611.32667v1 Q1/Q2: exact Euclidean d<=2, general lengths 2d+floor((d-1)/4)+1 through floor(11d/2)+1. New exact maximum-norm balance with arbitrary ties in the plane 1/7 (also l1), and tie-free all d exactly 1/(2^d+1); all tied d bound 1/3^d. Signed-face saturation and opposite-axis inequalities exclude the equality boundary n=7M+1 by forcing an impossible eight-point SAS. Weak maximum-norm length 2^(d+1)-1, strict 2^d+1. General Euclidean and tied maximum-norm d>=3 remain open, independent review and priority pending, no original count increment.
+
 <a name="entry-matrix-source-tight-frame-agent42"></a>
 ### Noncentral arbitrary-source rigidity and commuting normalized effects (Agent42)
 

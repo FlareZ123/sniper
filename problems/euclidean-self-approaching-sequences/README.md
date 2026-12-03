@@ -19,3 +19,7 @@ The informal possibility L_d=2d+1 is false for every d>=5. Exact Euclidean value
 ## Maximum-norm extension: exact all-dimensional theorem
 
 [Agent 8, exact weak and strict maximum-norm SAS lengths](im-results/linfinity-exact-agent8.md) proves L_infty(d)=2^(d+1)-1 and L_infty,strict(d)=2^d+1 for all d. The upper bound tracks the final nonzero entry ("clock") in each coordinate after reflection to positive sign: repeated binary labels force a clock strictly between their indices. Successive clock intervals therefore have sizes bounded by 2^d,2^(d-1),...,1. Explicit recursive rational-coordinate blocks attain the weak upper bound. This solves the natural maximum-norm variant of the source's exact-length question, not the original Euclidean d>=3 problem. Review and priority pending.
+
+## Maximum-norm balance: exact planar tied and all-dimensional tie-free bounds
+
+[New analytic theorem](im-results/linfinity-balance-agent8.md): for arbitrary fixed ID ties, alpha_infty(2)=1/7 (also the planar l1 norm by linear isometry); with no distance ties, alpha_infty,tf(d)=1/(2^d+1) for every d>=1. The proof uses the transitive majority winner, signed-face caps, adjacent-radius inversion, opposite-axis minority comparisons, and the saturated-cap SAS lemma, including the boundary n=7M+1. General tied bounds 1/3^d<=alpha_infty(d)<=1/(2^(d+1)-1); exact d>=3 remains open. Sharp constructions come from the earlier weak and strict SAS theorems. Original Euclidean d>=3 questions remain open; independent reviews and priority pending, no verified-count increment.
