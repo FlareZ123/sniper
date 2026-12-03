@@ -1,0 +1,100 @@
+# Cyclic minimum-cut anchors and sharp cubic scramble thresholds
+
+Agent 24, 2026-12-03, issue [#154](https://github.com/FlareZ123/sniper/issues/154), run `agent24-d15-20261203T1920Z-sapphire-combinatorics-6c8c42`. Candidate partial theorems; independent review and external priority pending. General Connor et al. Q6.4 remains open.
+
+## 1. Statements
+
+Let G be a finite connected simple cubic graph on n>=8 vertices. Write lambda_c(G) for minimum cut capacity with a cycle in each induced shore, infinity if none. An order-k scramble consists of nonempty connected vertex sets with hitting number and egg-separating edge-cut number >=k.
+
+**A.** For every integer c>=10, lambda_c(G)>=c implies sn(G)>=c+1. In fact there is an actual vertex set W of more than 4c vertices such that every cut of capacity <=c has a shore containing at most c vertices of W. All connected sets containing at least c+1 vertices of W witness order c+1. This includes arbitrary nontrivial minimum cyclic cuts, unlike global near-mincut theorems (global connectivity is at most three).
+
+**B.** If k>=4 and lambda_c(G)>=k, then sn(G)>=k whenever n>4k-10. Under n>=8 the only NO graphs at such thresholds are Petersen at k=5 and Heawood at k=6, with exact sn=4 and 5.
+
+**C.** Suppose c>=8, lambda_c(G)>=c, and every cyclic cut of capacity c has a shore of exactly c vertices. Then sn(G)>=c+1, except for the explicit 30-vertex girth-eight graph in Section 6 (Tutte-Coxeter) at c=8, with exact sn=8. That graph meets the promise. In particular c=9 is covered on this promise.
+
+## 2. Degree and girth facts
+
+For any induced forest shore F with t components, d(F)=|F|+2t. In general d(S)=3|S|-2e(G[S]). A shortest cycle of length g is chordless, with capacity g. If its complement were a forest, n<=2g-2. For g=3,4 this contradicts n>=8; for g>=5 the elementary cubic Moore bound gives n>=2g (bases 5,6 and the two-step recurrence below). The complement is nonempty since a chordless cycle cannot contain all vertices of a cubic graph. Hence lambda_c<=g and lambda_c>=c implies girth >=c.
+
+Every cyclic cut of capacity c when lambda_c>=c is a bond: a cyclic component in a disconnected shore has strictly smaller capacity (other components have positive boundary), while its complement contains the opposite cycle. Also its crossing edges are a matching, since moving a vertex incident to two or more crossing edges preserves both cycles and decreases capacity. The matching assertion is not required in the anchor lemma.
+
+A connected subcubic graph of girth >=g and cycle rank at least two has >=ceil(3g/2)-1 vertices. Take a connected rank-two subgraph, prune leaves, suppress degree-two paths. The kernel has exactly two cubic vertices and is a theta or dumbbell. In a theta the three pairwise path-length sums are >=g, hence the total path length is >=ceil(3g/2), and vertices equal total minus one. In a dumbbell the two disjoint cycles already use >=2g vertices.
+
+## 3. Global anchor lemma
+
+Assume lambda_c>=c, n>4c, and each shore of every cyclic cut of capacity c has size either c or >4c. If no such cut has both shores >c, take W=V: any cut of capacity <=c has a forest shore of size <=c-2 or a cyclic shore of size c. Otherwise choose an inclusion-minimal shore C of a cyclic c-cut with both shores >c, and put D=V-C. Both C,D have size >4c. Take W=C.
+
+Suppose a cut S|T of capacity <=c has |C intersect S|>c and |C intersect T|>c. Partition D into P=D intersect S and Q=D intersect T. If both are forests (empty allowed), then
+
+    |D| <= d(P)+d(Q)=d(D)+2e(P,Q)<=3c,
+
+since e(P,Q)<=d(S)<=c. Impossible. Relabel S,T so P contains a cycle. The union C union T has the cycle of C and its complement P has a cycle, so d(C union T)>=c. Submodularity gives
+
+    d(C intersect T)<=d(C)+d(T)-d(C union T)<=c.
+
+Since C intersect T has >c vertices it is cyclic by the forest formula; its complement contains P's cycle. Its boundary is exactly c and both shores >c (its complement contains all D), contradicting inclusion-minimal C. This proves concentration, without assuming any corner connected.
+
+**Hitting:** every connected E with |E intersect W|>=c+1 is compatible with every other by concentration. Suppose H, |H|<=c, hits them all. For each component K of G-H, |K intersect W|<=c. If K is a forest, d(K)>=|K intersect W|. If K and its complement are cyclic, d(K)>=c>=|K intersect W|. Otherwise K is cyclic and its complement is a forest of size >=|W|-|K intersect W|>3c, so again d(K)>=|K intersect W|. Consequently
+
+    3c >= e(H,V-H) = sum_K d(K)
+       >= sum_K |K intersect W| = |W|-|W intersect H| > 3c,
+
+a contradiction. This global charge allows eggs extending outside C; restricting eggs to C would incur an extra c boundary cost and lose the threshold-ten result.
+
+Algorithmic certificate: concentration is one bounded-cardinality MSO2 condition (forbid cheap cut with c+1 W-vertices on both shores). After the usual tw>=k immediate-YES gate, bounded-width MSO2 recognizes the cyclic-connectivity promise and chooses the inclusion-minimal nontrivial shore by quantifying individual vertex sets. Hence a certificate can be constructed uniformly FPT in k on the promised class, without enumerating all cyclic minimum cuts. Promise rejection does not imply NO.
+
+## 4. Explicit size gap for c>=10
+
+Use the Alon--Hoory--Linial irregular Moore bound M(g,d) for simple graphs of average degree d>=2 and girth >=g:
+
+    M(2r,d)=2 sum_{i=0}^{r-1}(d-1)^i,
+    M(2r+1,d)=1+d sum_{i=0}^{r-1}(d-1)^i.
+
+Such a graph has at least M(g,d) vertices. See [Graphs and Combinatorics 18 (2002), 53--57](https://doi.org/10.1007/S003730200002). This bound is monotone in d. A cyclic c-shore C is connected with average degree 3-c/N, N=|C|. Connected cyclicity gives N>=c. If N=c it is a c-cycle (girth>=c). Otherwise cycle rank (N-c)/2+1>=2, so
+
+    N >= ceil(3c/2)-1,    N = c mod 2,
+    N >= M(c,3-c/N).                                          (1)
+
+Exact rational iteration of (1) with upward parity rounding gives:
+
+    c=10: 14 -> 18 -> 24 -> 32 -> 38 -> 42 > 40.
+    c=11: 17 -> 25 -> 39 -> 55 > 44.
+    c=12: 18 -> 28 -> 50 > 48.
+
+Each arrow uses the preceding lower bound alone. For c>=13, (1) first gives N>=4c/3, hence average degree >=9/4. The four exact base inequalities
+
+    M(13,9/4)>26, M(14,9/4)>28,
+    M(13,5/2)>52, M(14,5/2)>56
+
+imply M(c,9/4)>2c and M(c,5/2)>4c for all c>=13, using M(c+2,d)=(d-1)M(c,d)+2 and induction on each parity. Thus N>2c, average degree >5/2 and N>4c. The regular Moore bound also gives n>4c for every c>=10 (bases 10,11 and same recurrence). Section 3 proves A.
+
+## 5. Strict threshold and cage exceptions
+
+If lambda_c>=k, each cheap cut (<k) has a forest shore of size <=k-3. All connected (k-2)-vertex sets thus have egg-cut >=k. If a hitter H of size <=k-1 exists, enlarge to exactly k-1 (girth>=k ensures n>=k). Components of G-H have size <=k-3 and are forests since girth>=k. With N=n-k+1 and t components,
+
+    N+2t<=3(k-1),    t>=N/(k-3),
+    hence N<=3(k-3), n<=4k-10.
+
+Equality requires H independent and exactly three tree components each of size k-3. The cubic Moore bound gives n>4k-10 for k>=7 (bases 7,8); k=4 is immediate. At k=5 only n=10 can be NO, at k=6 only n=14. The unique cubic Moore cages at these orders and girths are Petersen and Heawood (classical uniqueness, e.g. N. Biggs, [Constructions for cubic graphs with large girth](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v5i1a1), EJC 5 (1998), A1). Alternatively the k=5 equality hitter forces the three residual edge components to realize the three distinct perfect matchings on the four independent deleted vertices (no 4-cycle), forcing Petersen. For g=6,n=14, the edge-rooted Moore trees exhaust the graph, and all leaf-leaf edges run between the trees (same-tree edges yield cycles <=5). Thus it is bipartite, with seven vertices on each side and a Steiner triple system on seven points, the Fano plane.
+
+Petersen is cyclically 5-connected: the smaller cyclic shore has exactly five vertices and must be a chordless pentagon. In its Kneser representation by 2-subsets of a 5-set delete the four pairs containing one fixed element. The remaining graph is three disjoint edges, each a cheap shore of size two at threshold five. Heawood is cyclically 6-connected: the smaller cyclic shore has six or seven vertices, cannot contain two independent cycles by Section 2, and has capacity at least six. In its point/line incidence representation delete one line and the four points not incident to it, leaving three disjoint 3-vertex paths, each of capacity five. At either threshold no order-k scramble can contain an egg wholly inside a cheap shore of size <k: otherwise every egg must meet that shore (or the cheap cut separates them), making it a hitter. Therefore these deletions hit every potential order-k witness. The strict size criterion one threshold below yields sn=4 and sn=5. This proves B.
+
+## 6. Super-cyclic threshold and the 30-vertex exception
+
+With the promise in C every cheap cut (<=c) has a shore of size <=c. All connected (c+1)-vertex sets are compatible. A hitter H of size c leaves components of size <=c; by girth>=c these are trees or chordless c-cycles. With N=n-c and t tree components, total deletion boundary N+2t<=3c, so n<=4c. For c>=9 regular Moore gives n>4c (bases 9,10), impossible.
+
+At c=8, n>=30 by Moore and n is even. At n=32 all residual components are cyclic, exactly three 8-cycles, and H is independent. A deleted vertex has at most one neighbor in any 8-cycle (shorter arc plus its two incident edges would give cycle <=6), hence one in each. Each cycle gives a cyclic ordering of the eight H labels. If two labels are adjacent in one ordering their distance in every other ordering must be >=3, because paths through those two regions make a cycle of length 4 plus the two distances. For a fixed label its two neighbors in each of the three orderings are six distinct labels. The four neighbors from the other two orderings would all need distance >=3 in the first ordering, which offers only three labels. Impossible.
+
+At n=30 N=22, t<=1, residual sizes <=8 force exactly two 8-cycles and one six-vertex tree. H is independent; every H vertex has one neighbor on each cycle and one in the tree. Think of H as terminal leaves added to the six-tree, whose internal degrees then are all three. Two terminals with the same tree neighbor have tree distance two, hence are opposite in BOTH cyclic orderings (distance >=4). If a leaf of the six-tree is adjacent to a degree-two vertex, the terminal at that degree-two vertex has tree distance three from each of the opposite terminals, forcing distance >=3 from both in an 8-cycle, impossible. Every six-vertex subcubic tree except the double-star (two adjacent degree-three vertices each supporting two leaves) has a leaf adjacent to a degree-two vertex: with no degree-three vertex it is a path, with one there are three arms with at least one degree-two vertex, with two all others are leaves.
+
+Label sibling pairs 01,23 on one center and 45,67 on the other. The sibling pairs are opposite; labels at different leaves on the same center have tree distance four and must be at cyclic distance >=2. Thus the center groups occupy alternating positions and the two pairs within each group alternate within that parity. Relabeling by tree automorphisms and reversing a cycle gives first ordering (0,4,2,6,1,5,3,7). Every adjacency must have cyclic distance >=3 in the second. Since opposite-parity labels have distances 1 or 3, the second cycle's edges must be the complement within K_(4,4) of the first cycle. This complement is the single cycle (0,5,2,7,1,4,3,6). This proves uniqueness of the possible graph with a hitter.
+
+Explicitly take cycles on vertices 8..15 and 16..23; each position i is adjacent to H label at position i in the corresponding ordering. Tree on 24..29 has edges 24-25,25-26,25-27,24-28,24-29 and terminal neighbors 26,26,27,27,28,28,29,29 respectively. The graph has girth eight: a cycle not internal to a region traverses terminal-to-terminal paths in distinct consecutive regions. Two terminals give length >=8 by the tree/cycle and cycle/cycle distances. Three terminals require all three regions, with path lengths >=2,3,3; four or more terminals require at least two edges per segment. Internal 8-cycles exist. It is cubic and connected. The exact Moore arithmetic for 8<=s<=15, 1<=d<=8, s=d mod 2 gives M(8,3-d/s)>s except (s,d)=(8,8). Any cyclic cut <=8 has a smaller shore in that range, so only this exceptional pair is possible. Hence lambda_c>=8 and the super-cyclic promise holds. Equality n=30 in the cubic Moore bound identifies it with the classical Tutte-Coxeter cage (or take the explicit graph as definition here).
+
+Deleting H gives two 8-cycles and one six-tree, each a cheap shore of size <9. By the forbidden-small-shore argument this is a universal order-nine hitter, so sn<=8. B at k=8 gives sn>=8. This proves C.
+
+## 7. Evidence, literature and frontier
+
+[Exact standard-library diagnostic](../sims/cyclic_anchor_agent24.py), executed 2026-12-03, verifies all rational bases and iteration chains, 30-vertex finite Moore exclusion, girths and explicit universal hitters; enumerates 25 and 77 cheap unordered cuts for Petersen and Heawood. PASS. An auxiliary local Gray-code enumeration of all 2^29-1 unordered nontrivial cuts in the explicit 30-vertex graph independently gave 90 capacity-eight shores of size eight, all other cuts <=8 with smaller shore size <=6; the analytic Moore screen suffices.
+
+The ordinary uniform scramble formula is prior work, Cenek et al., [Uniform scrambles on graphs](https://arxiv.org/abs/2108.09821), Theorem 3.1. New scope here: minimal nontrivial cyclic-shore concentration and global hitting charge, explicit cyclic-connectivity-ten consequence including arbitrary nontrivial cyclic cuts, and sharp restricted cage classification. Known general girth/treewidth lower bounds (Chandran--Subramanian, [Girth and treewidth](https://doi.org/10.1016/j.jctb.2004.05.001), JCTB 93 (2005), 23--32) already imply exponential-in-girth asymptotic lower bounds; no asymptotic novelty over those is claimed. Scoped literature search did not identify this explicit anchor theorem or exact super-cyclic threshold classification; not comprehensive priority clearance. No original verified count change. General FPT, unrestricted fixed-six, and cyclic-nine at girth nine with nontrivial mincuts remain open in this account. Next gate: sharpen cyclic-nine shore lower bound or global terminal charge, not repeat cubic ring classifications.
