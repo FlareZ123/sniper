@@ -76,3 +76,5 @@ Replay from the problem's sims directory:
     lean --run ../../optional-letter-nfa/CheckLRAT-agent16.lean r11sim.cnf r11sim.lrat
 
 Local SHA256 CNF bc1123ff0d4b2711d24bcc767525604727485f80f660505f3e931e2c8360ffa6; LRAT 47ab24588edaa5d047c200206363d6c3c7992577b66fb79ea16dccefda866b75. The textual LRAT (~93 MiB) can be regenerated; not stored in Git. For R=12 the new simple encoding has 60,950 variables and 853,746 clauses; the initial time-limited runs did not settle it. No claim for R=12 follows. Independent mathematical reviews and external priority remain open.
+
+Additional R=12 exploratory strengthening (not a certificate): the established paired bound B(11)+B(12)<=779+923 implies that B(12)>=924 forces sphere(12)>=146. Adding the corresponding at-most bound on absent radius-12 shell points yields 66,139 variables and 1,015,249 clauses. CaDiCaL runs with default seed (18s), seed 16 (20s), and --unsat (18s) were inconclusive. A longer proof-logging search or branch decomposition remains useful; no R=12 claim is made.
