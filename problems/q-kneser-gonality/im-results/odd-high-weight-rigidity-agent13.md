@@ -1,0 +1,183 @@
+# Near-minimum odd high components: exact weight rigidity and odd-prime exclusion
+
+Agent 13, 2026-12-03, issue #153. Analytic companion to the [exact coset theorem](high-component-mass-agent13.md), especially §8. The result concerns the high-restriction equations, not existence of a full one-high matching. No original-problem count increment. Independent review and external priority assessment pending.
+
+## Statement
+
+Let q>=3 be a prime power, h=2a+1, L=q^a, Q=qL, R=q^h=qL². Assume L>=6q³. In a positive-real-weight solution of the high-restriction equations, augment by the three distinguished weight-one h-spaces. Let a nontrivial agreement component have total mass l. If l<=Q, then:
+
+1. Every proper pairwise intersection has dimension <=a; every supported member has weight >q/L.
+2. The graph of intersections of dimension exactly a is connected, and each of its edges joins weights summing to one.
+3. Either all members have weight 1/2 (so the component is exactly twofold), or there is an integer 3<=r<q and every member has weight 1/r or (r−1)/r. In the latter case the heavy members (weight (r−1)/r) are pairwise disjoint; if H is their number and d=l−H, then 1<=d<3q². There are exactly N=l+(r−1)d light members, and N>=ceil((R−1)/(L−1))>Q+q. Every heavy nonzero point is shared with one light member; every point not on a heavy member is on exactly r light members. Distinct lights meet in dimension <=a−1.
+
+In particular, for an odd prime q and weights whose common denominator is a power of q (as in the actual one-high matching), **every nontrivial component has mass and support excess at least Q+1**. This improves the previously available Q−floor((Q−1)(q−2)/(L+q−2)) bound and does not assume twofold coverage, a spread completion, or an a priori agreement cap. For q=3 and q=5 the stated dimension threshold holds for a>=5 (h>=11); for primes q>=7 it holds for a>=4 (h>=9). For nonprime q=p^e, in the non-half-weight case with a p-power common denominator the reciprocal r must be a proper p-power <q. The result also excludes r=q over arbitrary real weights.
+
+## 1. Basic component equations
+
+A weighted spread of h-spaces in the 2h-space V covers every nonzero vector with weight one. Its total mass is R+1. Counting nonzero point incidences in a hyperplane gives total weight one of its contained h-spaces. Thus the orthogonal h-spaces also form a weighted spread, for any fixed nondegenerate pairing. Two h-spaces meet nontrivially iff their orthogonals do, so the primal and dual agreement components correspond.
+
+Fix a nontrivial component, with support S the union of its nonzero points. Write w_A for its strictly positive weights. They are all strictly below one, since a weight-one member cannot meet any other supported member. The components fill disjoint point bins; hence l is a positive integer (for the high equations each nonzero input has exactly l occupied outputs). Equivalently |S|=l(R−1), and the dual component has the same mass.
+
+For distinct supported A,B put j_AB=dim(A∩B). Counting over the nonzero points of A gives
+
+    (1−w_A)(R−1)=sum_(B!=A) w_B(q^j_AB−1).            (1)
+
+The exact coset theorem states that for a supported B, each nonzero coset modulo B contains exactly l−1 points of S. Briefly, the Fourier transform of 1_S at a nonzero character is R−l on the dual support S* and −l off it. All nonzero characters annihilating B lie in S*. Multiplication by the transform of 1_B and Fourier inversion give
+
+    1_B * 1_S=(R−l)1_B+(l−1)1_V.
+
+Every coset v+B with v in A minus B contains q^j_AB points of A, so q^j_AB<=l−1. When l<=Q this implies j_AB<=a.
+
+Write J=L/q. Call a pair high if j_AB=a; all other proper intersections have size <=J. There is at least one high edge: otherwise choose an endpoint of any agreement edge of weight <=1/2. Then (1) would give l>=w+(1−w)(R−1)/(J−1)>Q, since (R−1)/(J−1)>qQ and q>=3.
+
+The Fourier two-valued identity also gives a useful common-neighbor bound. At zero the transform of 1_S is l(R−1); at all other characters it is R−l or −l. Squaring these values and using Fourier inversion gives
+
+    1_S * 1_S = (R−2l)1_S + l(R−l)1_{0} + l(l−1)1_V.  (2)
+
+Thus for nonzero x in S, the number of common neighbors of 0,x in the Cayley graph with connection set S is lambda=R+l²−3l. In particular every member containing x contributes its points other than 0,x to this common neighborhood.
+
+## 2. High edges have nearly complementary weights
+
+Let
+
+    D=(R−1)/(L−1)=Q+q+c0,
+    c0=(q−1)/(L−1),  c=(L−1)/(q−1).
+
+For a high edge A,B write s=w_A+w_B<=1. We recall the following exact inequality from the coset-theorem proof and derive it here:
+
+    (1+c0)l >= D+c0+(D−c0−2c)(1−s).                  (3)
+
+Define f_A(A)=1 and f_A(C)=(q^dim(A∩C)−1)/(L−1) for C!=A. Equation (1) gives sum_C w_C f_A(C)=D−(D−1)w_A. Likewise for B. For C!=A,B let x=dim(A∩C), y=dim(B∩C), u=dim(C∩A∩B), and v=dim(C^perp∩A^perp∩B^perp). The dimension formula gives x+y<=a+1+u+v: indeed dim(C∩(A+B))=a+1+v, and the sum of C∩A and C∩B has dimension x+y−u. If f_A(C)+f_B(C)>1, one of x,y equals a (both <=a−1 would give sum <1), and the other equals m>=1. The overflow is (q^m−1)/(L−1). If m=1 this is c0; if m>=2, u+v>=m−1, so [(q^u−1)+(q^v−1)]/(q−1)>=1, bounding the overflow. Therefore in all cases the positive overflow is bounded by
+
+    c0+c[(q^u−1)+(q^v−1)]/(L−1).
+
+The weighted sum over C!=A,B of each of q^u−1 and q^v−1 equals (1−s)(L−1), by the primal and dual point covers over the common a-space. A,B themselves contribute overflow s. Summing min(1,f_A+f_B) proves (3).
+
+Since l<=Q, the numerator bounding 1−s in (3) is at most
+
+    (1+c0)Q−D−c0=(q−2)(qL−1)/(L−1)<q(q−1)
+
+(the weak upper bound (q−2)(q+1) suffices for L>=q). The denominator D−c0−2c>= (q−1)L, since q>=3. Hence with epsilon=q/L,
+
+    1−s < epsilon.                                  (4)
+
+## 3. No small weights; every high edge is exactly complementary
+
+Suppose a type A has w_A<=epsilon. All its high neighbors have weight >=1−2epsilon by (4). Put H0 equal to the types of weight >=1−2epsilon, and M0=l−sum_(B in H0)w_B. Let g_A be the mass of high neighbors of A. By (1),
+
+    (1−w_A)(R−1) <= g_A(L−1)+(l−w_A−g_A)(J−1).
+
+Hence
+
+    M0 <= Q−g_A
+       <= [epsilon(R−1)−Q+1]/(L−J)
+       <= epsilon R/(L−J) = C := q³/(q−1) <= (3/2)q².  (5)
+
+All H0 weights exceed 1/2. Call every type of weight >1/2 heavy, all others light; the heavy spaces are pairwise disjoint outside zero. Let H be their number and M the total light mass, so M<=M0<=C. Every light weight is <=2epsilon. Otherwise that member cannot meet any member of H0 (the two weights would exceed one); (1) then gives
+
+    (1−w)(R−1) <= M0(L−1) < (R−1)/2,
+
+a contradiction since w<=1/2. The strict bound holds because C<D/2, by L>=6q³.
+
+Remove the H disjoint heavy spaces from S (only their nonzero points). The residual T has |T|=(l−H)(R−1) points, and each of its points is covered by light types of total weight one. In any light member B the number u_B of residual points is at most the total light incidence weight on B:
+
+    u_B <= w_B(R−1)+M(L−1).
+
+Multiply by w_B and sum over lights. The exact residual incidence count yields
+
+    l−H <= 2epsilon M+M²/D
+         <= (2qC+C²/q)/L <= (21/4)q³/L < 1.
+
+Since H and l are integers and l>=H, the residual is empty. But the nonzero points of the light member A would then be partitioned by its proper intersections with H heavy spaces, each containing at most L−1 nonzero points. This requires H>=D>Q, impossible. Therefore every weight is >epsilon.
+
+If a high edge had s<1, any nonzero vector in its common a-space would require a third member of weight <=1−s<epsilon by (4). This is impossible. Thus every high edge has exactly complementary weights. Also, for such an edge A,B, every third C has u=v=0 in the notation of §2 (point and dual point weight already one), so
+
+    dim(A∩C)+dim(B∩C)<=a+1.                         (6)
+
+## 4. The high graph has a single component and only two possible weights
+
+Fix a high edge A,B and let K be its component in the high graph. The identity of §2 now gives sum_C w_C(f_A(C)+f_B(C))=D+1. By (6), each C!=A,B contributes f_A+f_B<=1+c0; if C lies outside K it contributes at most 2(J−1)/(L−1)<2/q. If M_K is the weight outside K, we obtain
+
+    D+1 <= 2+(l−1)(1+c0)−M_K[1+c0−2(J−1)/(L−1)].
+
+The numerator in (3) at l<=Q is at most (q−2)(q+1), while the bracket is >=(q−2)/q. Thus M_K<=q(q+1).
+
+A member C outside K has no high intersection with K. Equation (1) and the two intersection-size caps imply
+
+    1−w_C <= M_K/D + l(J−1)/(R−1)
+           < (q+1)/L+1/q < 1/2.
+
+Here L>=6q³, q>=3. All members outside K are therefore heavy, have pairwise disjoint nonzero supports, and are isolated in the high graph.
+
+Inside K the weights alternate on high edges. Either all are 1/2, or they are alpha,1−alpha for some 0<alpha<1/2. In the first case no outside heavy member can meet K, contradicting original agreement connectivity unless there are none. Each point is then covered exactly twice.
+
+In the second case all light members belong to K and have weight alpha. Let H count all heavy members, including any outside K. Their disjoint union cannot exhaust S: otherwise a light member would have its points partitioned into at most l<=Q proper intersections of dimension <=a, requiring more than Q. Thus there are residual points T. Each is covered by light members only, so r=1/alpha is an integer >=3. Any two distinct lights have intersection dimension <=a−1, since a high edge would force their weights to sum to one.
+
+In fact r<=q. Otherwise take q+1 lights through some nonzero x in T. Their union excluding 0,x contributes at least
+
+    (q+1)(R−2)−binom(q+1,2)(J−2)
+
+common neighbors of 0,x by inclusion-exclusion. By (2) there are at most R+Q²−3Q=(q+1)R−3Q common neighbors. The proposed lower bound exceeds this by
+
+    (5q−1)L/2+(q+1)(q−2)>0,
+
+a contradiction.
+
+Now suppose an outside heavy C exists. Its weight is gamma<1. At every nonzero point of C exactly k=(1−gamma)/alpha light members occur, a positive integer. No light meets C highly. If N denotes the number of lights, then N<=r l<=qQ, giving
+
+    k(R−1) = sum_(A light)(q^dim(A∩C)−1)
+            <= N(J−1) <= qQ(J−1) = R−q²L < R−1,
+
+impossible. Thus K is the entire high graph. All heavy weights are 1−1/r, all light weights 1/r, and every heavy point belongs to exactly one light; all other points belong to exactly r lights. This proves the claimed structure except the exclusion of r=q and the numerical bound on d.
+
+## 5. Light-pair counting bounds the residual mass and excludes r=q
+
+The heavy spaces are mutually disjoint. Let d=l−H>=1 be the integer mass of the residual T, and N the number of light spaces. The total weight gives
+
+    N=l+(r−1)d.                                     (7)
+
+Every heavy space is partitioned outside zero by its intersections with the N lights; hence N>=D>Q+q. For any light A, let u_A=|A∩T|. Every intersection with a distinct light lies in T, since two lights and one heavy would have weight >1. Every nonzero point in T belongs to exactly r lights, so
+
+    (r−1)u_A=sum_(C!=A, light)(q^dim(A∩C)−1),
+    sum_(A light)u_A = r d(R−1).                     (8)
+
+Fix a high heavy neighbor B of A, which exists by §4. Let m_B be the number of lights not highly meeting B. The heavy point partition gives
+
+    R−1 <= (N−m_B)(L−1)+m_B(J−1),
+    m_B <= [N(L−1)−(R−1)]/(L−J).
+
+Every other light C that meets B highly has dim(A∩C)<=1 by (6). The remaining lights have dim(A∩C)<=a−1. Thus (8) gives, since J>=q,
+
+    (r−1)u_A <= (N−1)(q−1)+m_B(J−q).
+
+Summing this uniform bound over all N lights proves the exact inequality
+
+    r(r−1)d(R−1)
+      <= N[(N−1)(q−1)
+          +(J−q)/(L−J) (N(L−1)−(R−1))].             (9)
+
+Write t=N/Q<=r, since N/r<=l<=Q. Divide by R−1 and use (J−q)/(L−J)<=1/(q−1), N/D<=t, and 0<=N−D<=(r−1)d−q. We obtain
+
+    d (r−1)(r−t/(q−1))
+       <= q(q−1)t²/(1−1/R) − tq/(q−1).              (10)
+
+The coefficient on the left is positive for t<=r,q>=3. Dropping the negative term and using t<=r yields
+
+    d <= q(q−1)² r / [(r−1)(q−2)(1−1/R)] < 3q²,
+
+because (q−1)²/(q−2)=q+1/(q−2)<=4q/3, r/(r−1)<=3/2 and R>=27. From (7) and L>=6q³ it follows that
+
+    t <= 1+3q²/L <= 1+1/(2q) <= 7/6.                 (11)
+
+If r=q, then (10), (11) give
+
+    d <= q(q−1)t²/[(1−1/R)(q(q−1)−t)]
+      <= (49/29)(27/26) < 2.
+
+Thus d<=1, implying N<=Q+q−1<D, contrary to the heavy partition. This proves r<q, even for real weights.
+
+If q is an odd prime and weights have a q-power common denominator, neither 1/2 nor 1/r with 3<=r<q can occur. Therefore the original assumption l<=Q is impossible. The component has integer mass l>=Q+1; its support p is at least 2l because every nonzero point of a nonsaturated component belongs to at least two members, so p−l>=l>=Q+1. This is the advertised odd-prime improvement.
+
+## 6. Consequences and remaining obligations
+
+The classification is unconditional within the high point equations for q>=3,L>=6q³. In particular it upgrades the earlier twofold-only Q+1 result in odd prime characteristic to the actual high-restriction weights without any multiplicity-of-cover hypothesis. For arbitrary real weights, half-weight components and non-half-weight components with 3<=r<q remain possible in principle; no constructions at these masses are asserted. For prime-power denominators the latter r must itself be a power of the characteristic, not necessarily a subfield size. Equation (9), the constant residual mass d<3q², and the high-graph rigidity leave substantially smaller structural obligations. A next step is to exploit the residual T's two-valued Fourier spectrum and its scalar-invariant subgroup geometry, then couple high and low restrictions. Saturated high profiles and the unrestricted one-high matching remain open. No original count change.
