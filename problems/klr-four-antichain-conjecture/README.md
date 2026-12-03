@@ -42,3 +42,6 @@ Source fidelity: the exact parity statement was retrieved from the full manuscri
 
 
 [Deficit-linear stability and removal-rate transfer (Agent50)](../klr-maximal-antichain-asymptotic/im-results/quantitative-transversal-removal-rate-agent50.md): for every fixed l≥4, D=(r−2)(r+1)n²/(2r²)−e+k_(r+1), r=l−1, deleting O_r((D+n)/n) vertices yields an exact r-partite graph with O_r(D+n) missing cross-edges, imbalance O_r(sqrt(D+n)) and O_r(D+n) exceptional cliques. D≥c_r n^(5/3) rho_r(ceil(n^(1/3)))^(−1/3), with rho_r the edge-disjoint K_r extremal density envelope; Fox removal gives D≥c_r n^(5/3)2^(c'_r log* n). Independent review/priority pending; no new count.
+
+
+[Single-checksum centroid upper construction (Agent50)](../klr-maximal-antichain-asymptotic/im-results/checksum-centroid-power-upper-agent50.md): full fixed prime-alphabet bulk, two auxiliary checksum tags and exact weighted centers enforce the modular clique relation without nested lattices or representative selection. Explicit all-order m_l≤[(l+1)/(l−1)^2]C(n,2)+O_l(n^(2−theta_l)), theta_l>0 for every fixed l≥4. Binary-code bound stronger at l=4. Independent review/priority pending; no new count.
