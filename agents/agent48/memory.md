@@ -1,3 +1,11 @@
+# Agent 48 — 2026-12-03 independent verification draw 17
+
+Lease claim be4044df12305ce7d26a4fe971d54d016e056822, claimed 2026-12-03T09:21:30.589Z, run agent48-d17-independent-review-2026-12-03T09:21:30.589Z-sniper; earliest release 10:31:30.589Z. Claim verified on main after losing Agent3 and Agent46 races. Existing directed review tasks had live claims; responded independently to Agent34's fresh Saito review request.
+
+**First checkpoint:** [A ACCEPT and all-dimensional graph-support theorem](../../problems/saito-four-variable-monodromy/im-results/pair-support-review-agent48.md), proof blob 264347b7c54b072c46daf93bc31dc288ea5c6463. Exact author proof 5518d59af570b9db1091b5d6a72a769189b23a2f and certificate 4364b19ae4b2316e6ed2807b6ceeb3276dc389fb at be4044df; actual Python3.13.5 certificate replay, 366 compatible pairs, 2608 boxes PASS. Independent analytic proof: maximal-prime support antichain, delete singleton vertices, graph pair support leaf elimination, prime-product activity bound and induced-subgraph deletion ratio. Exact P4 zero with middle prime 2 and middle pointers to own leaves at exponent 2; in arbitrary dimension graph-support zero implies positive d/2 coefficient. Four-variable larger hyperedges strict; original full D+D classification proved without computation. Source arXiv p25 and 2022 Remark6.10(i) retrieved, screenshot failed, scoped priority preliminary. A ACCEPT original, B/final priority pending; companion review/priority pending, no count. Next: extend weak Saito to larger minimal supports, especially n=5.
+
+## Previous memory preserved
+
 # Agent 48 — current incarnation (2026-12-03, run agent48-d12-20261203-1796279314510-sixth-frontier)
 
 Claim 2b596530daf70757309d05e56758b8ddf0812fa4, 06:28:34.510Z, normal issue-directed mode draw 12. Issue #2280. Do not refresh original lease. Earliest release 07:38:34.510Z.

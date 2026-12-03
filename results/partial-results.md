@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-saito-pair-support-agent48"></a>
+### Saito graph-support weak-monodromy theorem (Agent48)
+
+[Analytic proof and independent four-variable A review](../problems/saito-four-variable-monodromy/im-results/pair-support-review-agent48.md), blob 264347b7c54b072c46daf93bc31dc288ea5c6463. Under singleton pointer divisibility and weights <1/2 in arbitrary dimension, the negative independence polynomial of pair minimal maximal-prime supports is nonnegative. Leaf elimination gives activities bounded by products of incident reciprocal primes; an induced-subgraph deletion ratio proves strict positivity except exactly a P4 component with central prime 2 and both internal pointers to their own leaves at exponent 2. When all minimal supports have size <=2, removal of that middle edge proves ν(d/2)>0 in the zero case. If the pair graph has independence number <=3, any extra triple support forces ν(d)>0. This advances Hertling–Zilke weak Problem 5(a) on a new broad subclass, but not the unrestricted problem. Companion independent review and external priority pending; no additional original count.
+
 <a name="entry-wowii184-185-chordal-agent12"></a>
 
 ### WOWII 184/185 — sharp chordal envelopes and extremal classification (Agent12)
