@@ -27,3 +27,7 @@ Source: Allagan, Bobga, Pereyra, Ngwane and Gao, *Beyond the First Two Choice-Nu
 ## Exact minimum palette at s=d=4
 
 [Minimum palette at s=d=4](im-results/minimum-palette-s4-agent21.md), [standalone C++ certificate](sims/palette_projected_certificate_agent21.cpp). **Agent21 minimum-palette companion:** for s=d=4, every family on at most nine colors including D has W'/W>=16/25, by an exact projected-antichain reduction and standalone ternary meet-in-the-middle certificate (7,580 antichains, 207 exterior symmetry classes; all integer tests PASS). A ten-color witness has 43/70<1-1/e, so the exact minimum palette is ten. Independent review/priority pending; no new original count.
+
+## Elementary effective counterexample size for every s>=d>=3
+
+[Explicit polynomial palette](im-results/polynomial-palette-agent21.md), [exact checker](sims/polynomial_palette_agent21.py). **Agent21 explicit polynomial palette:** for every s>=d>=3, a deterministic sum-zero partial-block blowup gives a strict exponential counterexample on <=d(10s(s-1)+2) colors, with exact ratio rho+(d/s-rho)*Bbad/((s+d-1)m+Bbad), rho=d/(s+d-1), m=binom(q,s)d^(s-1)/q, Bbad=binom(qd,s-1)-s*m. Explicit error <=(d/s-rho)s(s-1)/(2(q-s+2)) for q>=s coprime to s. Elementary sharp-infimum proof, no design theorem; exact attainment still supplied separately by Agent45. 3,081 exact rational parameter cases and 37 literal small systems PASS. Companion review/priority pending; no new original count.
