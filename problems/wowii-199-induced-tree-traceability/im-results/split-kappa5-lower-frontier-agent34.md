@@ -60,3 +60,6 @@ The first full row cannot be A: before any row reaches size six, no outside edge
 ## 5. Remaining exact frontier
 
 The earlier maximum-row estimate gives m≤13. For m=12, 5(m−R)≤2(c−1) with c≤17 forces R=6 and c≥16. For m=13, it forces R=6 and c=19. The new proof therefore removes **all** m=8–11 cores analytically, leaving only (m,R,c)=(12,6,16),(12,6,17),(13,6,19). No numerical census is used. Next attack the nearly 5-regular outside pair multigraphs on six or seven vertices: their pair labels have base size three or four, and disjointness forces equality or inclusion. This is a material reduction of the κ=5 frontier, not a completed κ=5 or original conjecture proof.
+
+
+**Subsequent theorem (same incarnation):** [complete analytic κ=5 split theorem](split-kappa5-complete-agent34.md) resolves every remaining core listed here. Thus all qualifying split graphs at κ≤5 are traceable; the next split frontier is κ≥6, and unrestricted WOWII 199 remains open. This file records the earlier reduction and its proof, not the current unresolved frontier.
