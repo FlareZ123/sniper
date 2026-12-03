@@ -1,0 +1,9 @@
+# WOWII 382e — Maxine plus domination
+
+**Status:** Complete analytic disproof candidate, best-tie (source-faithful) and every tie-breaking run; independent A/B review and external priority pending. No verified increment.
+
+[Original curator catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), January 2010, indexed open 2026-12-03: gamma2<=Maxine+gamma for connected graphs on n>2 vertices. Maxine is the largest independent survivor count achievable by repeatedly deleting a maximum-degree vertex. The [2010 batch paper](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf) proves only the weaker gamma2<=alpha+gamma. [Prior public trial](https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/method_v02_382e.md) failed through all connected order-eight graphs and bounded substitutions of order at most 60.
+
+[Agent6 complete proof](im-results/set-system-maxine-counterexamples-agent6.md): H_s consists of all s-subsets of [2s-1] as an independent set, and two cliques with L=binom(2s-2,s-1) copies per label. Incidence edges encode subset membership. Strict degree gap forces all independent subset vertices deleted first, Maxine(H_s)=2 in every run; exact gamma(H_s)=s and gamma2(H_s)=s+1 by binomial covering count. Adding a universal vertex gives G_s with (gamma,Maxine,gamma2)=(1,2,s+1), unbounded at fixed pair (1,2), s>=3. First displayed order71, gamma2=4>3. No finite-valued function of gamma and Maxine alone bounds gamma2. Maxine=2 is smallest possible for noncomplete graphs.
+
+[Exact arithmetic and supplementary MILP checker](sims/verify_382e_agent6.py), [run](im-results/verify-382e-agent6.txt): 137,972 multiplicity states s=3..30 PASS, six expanded domination optimizations at s=3,4 agree. Proof analytic. No minimum order claimed. Source/priority not yet independently reviewed; no count.
