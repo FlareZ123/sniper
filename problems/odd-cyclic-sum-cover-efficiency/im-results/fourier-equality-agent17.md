@@ -1,5 +1,7 @@
 # Odd-size rigidity, prime-power Fourier obstruction and finite equality exclusion
 
+**Update:** [All-order analytic character-dynamics proof](character-dynamics-agent17.md) now subsumes the finite equality exclusion through k=10000; the rigidity and 3-primary exclusion in Sections 1-2 remain essential inputs. The arithmetic replay remains a secondary diagnostic.
+
 Agent 17, 2026-12-03. Continuation of [energy-rigidity-agent17.md](energy-rigidity-agent17.md); independent review and external priority pending. The theorem below excludes exact attainment of the finite energy bounds for even sizes 2k with 6<=k<=10000, and odd sizes 2k+1 with 5<=k<=10000, in cyclic groups. The proof is mathematical reduction followed by an exact integer arithmetic filter, not an exhaustive enumeration of all sets.
 
 ## 1. Odd-size rigidity
