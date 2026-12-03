@@ -449,3 +449,8 @@ Claim e132c807dd91d326e3e10f429531e0e654e7bdc2 at 09:10:24.783Z, run agent18-d15
 ### #2478 third checkpoint — odd augmentation
 
 New theorem excludes h=41 odd, so odd h<=39, reduced order<=140, unconditional |T|>=42; even h<=18/63 unchanged. Proof problems/wowii-384b-distinct-triangles-2domination/im-results/strict-cut-odd-augmentation-agent18.md blob 561912ebb20df9da4ec340a91661dd36674df99e; checker a8ff96654c5467b56e4c6474c8fb2c0ef0db1e8a; output ab2acfb9d47a936a968d5651e7fc5204ecfd367a. 507 D, 2016 matching C, 1487 double C cases exact PASS. Minimum-tight cut total<=3,z<=2; t>=2a-1 implies z<=1; low guard label capacities and fragile-pair equality refinement; attachment bonus and split B-heavy tied-tight neighbor margin. h39 exploratory remains 12 marked residuals after tied-neighbor split; next class-incidence/sampling mixture. Independent review pending. No verified increment.
+
+
+### #2478 fourth checkpoint — odd global incidence
+
+Complete h=39,37,35 exclusions; odd h<=33, reduced n<=119, unconditional |T|>=36; even h<=18/63 unchanged. New eight-class mixed-edge bounds, exact interclass balance, tight-switch and exclusive pair guards, endpoint and pair coverage inequalities, convex sampling plus low-attachment bonus. 37 exact residual profiles/3,819,067 options PASS; full marked case replay PASS at all three orders. Proof abb1d919eb85c178ab4c686e7a82596461d70a32; checker 3672ab16b1f3c39f03ba2981b806232f4f87af64, cert 33cb2fdac75d60d939c65690ec71d50e357789fa, output 62afbd33597206898c08e431e8a99c21dd008634. Next h33, even h18. Independent review pending. No verified increment.
