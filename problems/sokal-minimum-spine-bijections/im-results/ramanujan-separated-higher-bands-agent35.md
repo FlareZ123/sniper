@@ -115,3 +115,5 @@ Use F_0=1 and F_(n+1)=x e0^T Q^n v_x. If the smallest moment index in a minor is
 The proof is analytic, using the established local lift geometry but a new signed-exit swap, multi-lift inverse, and factorially weighted image multiplicity budget. A local deterministic randomized network diagnostic recovered the exact original from each marked image for 1,219 negative families (1,183 distinct image/mark configurations), degrees 1 through 6, ranks 2 through 5, up to five simultaneous lifts, and checked exact rational gains for g_h=h, h+1, min(3h,2h+2); the gap-four degree-two bound was checked on 16 applicable families. The diagnostic is supplementary, not a finite certificate for an unbounded assertion.
 
 Full higher-band positivity at unrestricted gaps (and the corrected F_0 corner beyond first order) remains open. No original-solution count increment.
+
+**Subsequent extension:** [Corrected separated corner theorem](ramanujan-separated-corner-agent35.md) treats the higher F_0 bands under gap (3d−1)(2d+1), or gap five for d=2. The unrestricted-gap corner remains open.
