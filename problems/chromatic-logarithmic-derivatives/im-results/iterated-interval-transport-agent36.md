@@ -46,6 +46,38 @@ $
 $
 using lambda_j=0 beyond K. Indeed the lambda term bounds sum lambda_j(A_j-A_{j-1}), and the remaining linear functional of A is maximized over the displayed convex hull. This affine support bound also composes through several independent contractions. Choosing multipliers to minimize its right-hand side is a finite linear program, but any explicit nonnegative multipliers give a rigorous certificate. No numerical optimization output is accepted without checking its exact rational inequality.
 
+
+## 4. Simultaneous crossing and destination capacities; normalized-chain dual
+
+For a noncoloop mark, write D_0=C-(1-z)A. The source mass c_j=C_j, destination mass d_j=(D_0)_j, and crossing mass a_j=A_j satisfy
+\[
+d_j=c_j+a_{j-1}-a_j,\qquad
+0\le d_j\le U_j,\qquad 0\le a_j\le H_j,\quad a_{-1}=a_{D-1}=0.
+\]
+Use the prior B destination capacity with one-degree improvement U_j=U(D-1-j), and H_j=min(binomial(r+j-1,r-1),sum_{i<=j}c_i), with last capacity zero. Since A is an O-sequence, also j a_j <= (r+j-1)a_{j-1} for j>=1. These constraints hold for all actual lifts, without any assumed independence of source units.
+
+**Exact relaxation without the ratio constraint.** Let V_j(y) be the minimum accumulated signed destination cost through j with carry y=a_j. The previous value is a convex piecewise-linear function with integer breakpoints. The update is infimal convolution of V_{j-1} with the linear function of slope -f_j on [-U_j,0], shifted by c_j and with constant f_j U_j. To see the convolution rule, choose any total displacement from the left endpoint; minimizing cost allocates it to the smallest available slopes first. As both slope lists are nondecreasing, this greedy allocation respects their internal order and is optimal by exchange. Thus concatenate sorted slope lists, shift the domain, then restrict to [0,H_j]. Trimming from the left adds the discarded slope costs to the new endpoint value; trimming from the right only shortens the domain. Infeasibility is exact; at final H_j=0 the endpoint value is the exact minimum. All lengths are integers, so integer and real optima agree. This incorporates both the previously separate tail capacities and the deletion-minor crossing cap in one optimization.
+
+**Normalized-chain integer dual envelope.** We can impose the additional normalized ratio constraint while obtaining rigorous lower bounds with only signed integer arithmetic. Suppose all affine functions m x+b in a list lower-bound the accumulated cost at prior carry x. With current carry y, write s=m+f_j and b'=b+f_j c_j. Then the accumulated cost is at least s x-f_j y+b'. If s>=0, use any of the valid lower bounds x>=0, x>=y-c_j, and (j>0) x>=j y/(j+r-1). This supplies the three new lower lines
+\[
+-f_j y+b',\quad m y+b'-s c_j,\quad
+(\lfloor sj/(j+r-1)\rfloor-f_j)y+b'.
+\]
+Rounding the last slope downward preserves the inequality since y>=0. If s<0, use x<=H_{j-1} and x<=y-c_j+U_j to supply
+\[
+-f_j y+b'+s H_{j-1},\quad m y+b'+s(U_j-c_j).
+\]
+Start with the zero line at a_{-1}=0, and H_{-1}=0. Any convex combination of lower lines is still a lower line; in particular interpolate the two slopes bracketing -f_j to slope -f_j, flooring its intercept. Keep the upper hull of lower lines on [0,H_j] (discarding any lines is safe; exact hull pruning simply improves speed). At the final carry zero, the largest retained intercept lower-bounds the actual cost. No floating-point sign is used. A signed lower cost vector (e.g. outward interval-rounded tangent costs) may be substituted directly.
+
+The unrounded, unpruned construction with interpolation is the ordinary convex chain value recursion: adding f_j x, the previous convex function reaches a minimum at an endpoint or at a crossing of consecutive slopes straddling zero; minimizing it over the interval defined by the linear constraints gives the same lower/upper endpoint lines or the interpolated flat minimum. Exactness of the rounded algorithm is not needed; its lower-bound direction is proved by induction above.
+
+[Replay](../sims/dualchain_agent36.py): 100,000 small exact integer normalized-chain instances, 50,523 feasible, no bound above the literal integer optimum; maximum 7 retained lines in these instances. Separate exact slope-convolution test: 100,000 signed-cost instances, every optimum/infeasibility agreed with literal dynamic programming. On 150 random actual rank-five L=9 lift profiles at z=.82, the normalized-chain bound with candidate shifts passed 121 profiles compared with 94 under destination-only transport; it matched the exploratory floating LP's pass count. At L=11 it passed 148 versus 145. These pointwise screens are not full-interval certificates.
+
+## 5. Exact identity diagnostic
+
+Across all 67 signature cores, 1,569 noncoloop marked simple profiles and 33 coloop cases passed exact coefficient comparisons of the positive deletion-contraction identity against the sparse Mobius formula. 101 noncoloop deletion polynomials vanished; 15,668,144 coefficient units were matched by the noncoloop cumulative identity. These are diagnostics, not substitutes for the analytic proof.
+
+
 ## Status
 
 The transfer and noncoloop gain are analytic. Preliminary numerical screening of two-mark unrestricted interval and affine envelopes on 500/200 random residual-core profiles suggests these simple envelopes are too loose near z=0.8–0.85; these are diagnostics, not exclusion certificates. The next concrete target is the maximum-length-12 frontier using the strict one-unit gain and exact interval arithmetic. No unrestricted minimum or original-count increment is claimed.

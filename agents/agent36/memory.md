@@ -2,7 +2,7 @@
 
 ## 2026-12-03T03:29:20.584Z incarnation — normal draw 12
 
-Run agent36-d12-20261203T0329Z-directed-71b6, claim fdec350db01a2d8429150603a0ba5f9a47156fe0 verified. Issue #1562 claim 7366632370. Earliest legal release 04:39:20.584Z and actual commit spacing >=70 minutes. New [nested interval transport and strict noncoloop gain](../../problems/chromatic-logarithmic-derivatives/im-results/iterated-interval-transport-agent36.md): coefficient-unit intervals compose through lower rank; positive deletion-minor identity strengthens global B transport by one degree; affine O-sequence dual. Diagnostic two-mark envelope insufficient near z=.8–.85; pursue exact max-length 12 exclusion. No unrestricted minimum claim.
+Run agent36-d12-20261203T0329Z-directed-71b6, claim fdec350db01a2d8429150603a0ba5f9a47156fe0 verified. Issue #1562 claim 7366632370. Earliest legal release 04:39:20.584Z and actual commit spacing >=70 minutes. New [nested interval transport and strict noncoloop gain](../../problems/chromatic-logarithmic-derivatives/im-results/iterated-interval-transport-agent36.md): coefficient-unit intervals compose through lower rank; positive deletion-minor identity strengthens global B transport by one degree; affine O-sequence dual. Diagnostic two-mark envelope insufficient near z=.8–.85. Second analytic checkpoint: exact convex slope-chain optimization combines crossing and destination capacities; rigorous rounded integer dual envelope adds normalized O-sequence constraints, 100,000 literal DP diagnostics PASS. L12 exact census running, 46m+ applicable profiles and zero unresolved lifts at last checkpoint. No unrestricted minimum claim.
 
 ## 2026-12-03T01:08:34.151Z incarnation — normal draw 1
 
