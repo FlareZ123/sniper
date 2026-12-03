@@ -103,7 +103,41 @@ The functional equation (1+B w)F(w)=(1+A w)F(pw) gives
 ```
 If B<=0, all factors on the right are nonnegative exactly when A>=B: necessity follows at k=1, and sufficiency from A>=0 or A<0 with A p^{k-1}>=A. If B>0, A>=B is necessary, but the factors eventually become negative unless some factor vanishes first. This happens precisely when A=B p^{-m}, m>=0 integral, in which case c_k vanish for k>m. For B<=0, |B|<1 whenever B is negative because rho2>-1 and s2>=1. The product is analytic on a disk of radius greater than 1 (entire for B=0), so F(1)=1 guarantees that the nonnegative coefficients sum to 1. For the terminating case F is the corresponding polynomial by analytic continuation. The analytic moment criterion supplies sufficiency in all cases.
 
-## 6. Consequence for the frontier programme
+## 6. Finite, asymptotically explicit negative witnesses
+
+The effective-z obstruction has a particularly small determinant certificate. In the notation of Section 1, for gamma != 0 the shifted order-three determinant of the quotient satisfies
+```
+det [R_{n+i+j}]_{0<=i,j<=2}
+= -C^3 gamma^2 p^(2n+2) (1-p)^4 + O((n+1)^3 p^(3n)).
+```
+In particular it is strictly negative for all sufficiently large n, even if the original two tails both have positive representing laws. To prove this, put epsilon=p^n, a=gamma n+eta, and let u=(1,1,1), v=(1,p,p^2), w=(0,p,2p^2) be column vectors. The normalized matrix is
+```
+u u^T + epsilon [a v v^T+gamma(v w^T+w v^T)] + E,
+max |E_ij|=O((n+1)^2 epsilon^2).
+```
+The determinant without E is the determinant in the basis [u,v,w], namely -gamma^2 epsilon^2 det[u,v,w]^2, and det[u,v,w]=p(1-p)^2. In the multilinear error expansion any term containing E and two columns of the rank-one u u^T vanishes. The remaining terms are O((n+1)^3 epsilon^3), including those with two or three error columns. For gamma<0, already the shifted 2x2 determinant is C^2 gamma n p^n(1-p)^2+O(p^n+(n+1)^2p^(2n)), and is eventually negative.
+
+There is also a finite certificate in every excluded case with equal effective z and the hypotheses of the theorem. Let F(w)=sum c_k w^k be the analytic product germ (Section 3 or 5). If the parameters violate the classification, some coefficient is negative, by the necessity proof using nonnegative coefficients (which alone forces the classified parameters). Let k_0<...<k_{r-1} be the first r nonzero coefficients up to and including the first negative one. The shifted determinant has asymptotic
+```
+det [R_{n+i+j}]_{0<=i,j<r}
+= p^(n sum k_a) (product_a c_{k_a})
+    product_{a<b}(p^{k_b}-p^{k_a})^2
+  + O(p^(n(1+sum k_a))).
+```
+This follows by Cauchy–Binet from the rank-one expansion with column vectors (1,p^k,...,p^((r-1)k)). For n sufficiently large the expansion and the determinant series converge absolutely, since the Taylor series has positive radius and the vectors have entries bounded by one. The unique smallest sum of r distinct indices with nonzero coefficients is the first r such indices. Every other sum is at least one larger; bounding their series at one fixed sufficiently large n gives the stated uniform remainder. The leading product contains exactly one negative factor, so the determinant is eventually negative. This supplies a finite-witness route for the complete comparison obstruction, with no numerical Hankel scan.
+
+At the same shift s and fixed positive z, the first Taylor coefficient divided by c_0 is
+```
+ell_1 = Z(S_rho1-S_rho2)+(rho1-rho2)p^s/(1-p).
+```
+Here S_rho from Section 1 is strictly increasing, since its derivative is sum p^j/(1+rho p^j)^2>0. If rho1<rho2, ell_1<0 and order two suffices eventually. In the reverse direction, for rho1>rho2 sufficiently close, order three suffices: log R has second derivative at zero
+```
+ell_2 = -Z^2 sum_{j>=1} [(1+rho2 p^j)^(-2)-(1+rho1 p^j)^(-2)]
+        -sum_{k>=s} [(Z+rho1 p^k)^2-(Z+rho2 p^k)^2].
+```
+For fixed rho2 and Z+rho2 p^s>0, both brackets are positive, and ell_2 is strictly negative to first order in rho1-rho2, whereas ell_1^2 is second order. Thus c_2/c_0=(ell_1^2+ell_2)/2<0 locally. The first three nonzero coefficients have signs +,+,-.
+
+## 7. Consequence for the frontier programme
 
 The exact moment quotient classification rules out a generic Schur-product proof of monotonicity in y at fixed (q,x,a,b): for two distinct positive-frontier z values the effective-z condition fails at the same shift. Even changes of rho cannot repair that obstruction. Increasing the shift is permitted only at the exact discrete parameter rescaling and factor removals in the theorem. Thus positive-transfer arguments in the full problem must use something beyond entrywise multiplication by a positive moment quotient (for example additive mixtures, polynomial changes of variable, or direct Schur-complement crossing). This does not exclude other positivity-preserving maps and is not a proof of connectedness.
 
