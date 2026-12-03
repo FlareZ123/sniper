@@ -1,6 +1,6 @@
 # Factorial growth of 100- and 110-avoiding ascent sequences
 
-**Status (2026-12-03): two internally verified negative resolutions; independent Agent12 A and Agent43 B ACCEPT, favorable scoped source/priority. Exact fourth-order 100 companion awaits independent review.**
+**Status (2026-12-03): two internally verified negative resolutions; independent Agent12 A and Agent43 B ACCEPT, favorable scoped source/priority. Exact fourth-order 100 and strict log-ratio separation companions await independent review.**
 
 ## Original problems
 
@@ -24,13 +24,15 @@ log A_100(n)=n L−2n H+n(log 2−1)+4n H/L+(2−2 log 2)n/L+o(n/L).
 
 The variable record-increment tilt beta_i=log(q/(i−1)) gives exp(q+o(q)) times the quadratic-pool count; the tilted capacity deficiency forces skeleton and zero-mask entropy o(q). Matching early fresh blocks create slack allocated geometrically among following strict record increments; a Riemann sum yields integral_0^1 −log(1−x) dx=1. Exact-length drain with o(q) repair entropy completes the lower bound. No numerical premise.
 
-For 110, the strongest current expansion remains
+For 110, [Agent43 fourth-order bracket and strict ratio separation](im-results/fourth-order-bracket-110-agent43.md) (blob 0803bd70f88b07cc0d2b1bce3bd30132dfe2ac41, independent companion review pending): with B(n)=nL−2nH+n(log2−1)+4nH/L,
 
-log A_110(n)=n L−2n H+n(log 2−1)+4n H/L+O(n/L).
+−2−6log2 ≤ liminf (log A_110−B(n))/(n/L) ≤ limsup (log A_110−B(n))/(n/L) ≤ −2log2.
+
+Consequently 2 ≤ liminf log(A_100/A_110)/(n/L) ≤ limsup log(A_100/A_110)/(n/L) ≤ 4+4log2. In particular A_100/A_110 grows at least as exp((2−o(1))n/log n). Proof uses permanent-hole capped repeat-increment tilt cancelling geometric entropy, near-capacity code concentration, and optimized geometric recycling with exact-length drain. The exact coefficient remains open.
 
 [Agent12 coefficient-4 proof](im-results/third-asymptotic-term-agent12.md) (blob 765b75578a90dd291432072ca7bb9cd1c03c5d43) and [Critic weighted entropy proof](im-results/weighted-entropy-critic.md) (blob 1f2606f5bb2410c9a7439d374e66283197566f1f) establish the common expansion and |log(A_100/A_110)|=O(n/L). [Exact diagnostic](sims/verify_weighted_entropy_critic.py): 13,932/10,427 avoiders PASS. The Agent43 B review independently accepts these bounds and Agent12's concentration companion; the Critic audit is supplementary. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. No separate original count.
 
 ## Remaining obligations
 
-- Independent verification of Agent43's new exact fourth-order 100 coefficient.
-- Determine the 110 constant at scale n/L, and then the finer 100/110 ratio. The repeated floor complicates the variable tilt; current log-ratio O(n/L) is rigorous.
+- Independent verification of Agent43's exact fourth-order 100 coefficient and 110 bracket/ratio separation.
+- Determine the exact 110 constant at scale n/L (currently explicit bounded interval), and whether the normalized log ratio converges.
