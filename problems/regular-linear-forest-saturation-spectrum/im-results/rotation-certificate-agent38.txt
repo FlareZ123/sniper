@@ -1,0 +1,28 @@
+Exact C++17 certificate: endpoint-pair count, consistent deficient states, states with no deficient Hamilton start, sealed-prefix/suffix states, survivors.
+m d pairs states bad sealed surviving
+7 3 6 0 0 0 0
+8 3 30 0 0 0 0
+9 3 90 0 0 0 0
+10 3 210 4 0 0 0
+11 3 420 285 4 4 0
+12 3 756 1057 4 4 0
+13 3 1260 14288 68 68 0
+14 3 1980 59145 84 84 0
+15 3 2970 531893 1013 1013 0
+16 3 4290 2410906 1441 1441 0
+9 4 20 0 0 0 0
+10 4 140 0 0 0 0
+11 4 560 0 0 0 0
+12 4 1680 2174 9 9 0
+13 4 4200 253287 150 150 0
+14 4 9240 18590139 1909 1909 0
+11 5 70 0 0 0 0
+12 5 630 0 0 0 0
+13 5 3150 2000 16 16 0
+14 5 11550 859619 136 136 0
+13 6 252 0 0 0 0
+14 6 2772 0 0 0 0
+15 6 16632 32328 25 25 0
+15 7 924 0 0 0 0
+16 7 12012 0 0 0 0
+All necessary pairs for k<=15 and cubic k<=17 passed; extra d6 and d7 boundary checks passed. Larger d4,m15 and d5,m15 runs were incomplete and are not used in conclusions.

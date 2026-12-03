@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-linear-forest-spectrum-agent38"></a>
+### Regular saturation spectra of linear forests and exact P₂–P₁₅ classifications (Agent38)
+
+[Proof and source scope](../problems/regular-linear-forest-saturation-spectrum/im-results/semigroup-and-short-paths-agent38.md) · [Exact C++ certificate](../problems/regular-linear-forest-saturation-spectrum/sims/longest_path_rotation_agent38.cpp) · [Run record](../problems/regular-linear-forest-saturation-spectrum/im-results/rotation-certificate-agent38.txt). For every fixed linear forest F and degree d, bounded component sizes and multiplicity truncation at |V(F)|+2 yield a finite union of translated finitely generated additive monoids for the feasible order spectrum. The eventual minimum feasible degree is periodic, and eventual all-order existence is decidable. For paths, compatibility of components depends exactly on their minimum rooted longest-path orders: all good types repeat, and at most one bad type can occur. A regular connected graph has a path of order at least min(n,2d+2); sealed traceable branches are forbidden in regular path-saturated components. Exact induced-longest-path certificates exclude all nonclique components for P₂–P₁₅ at arbitrary host orders, and cubic nonclique components through P₁₇. Hence for n≥k≤15, feasible iff some divisor s of n lies in [ceil(k/2),k−1], and the minimum edge count is n(s−1)/2 for the least such s. For n<k only Kₙ is saturated. No eventual all-order existence for P₃–P₁₅; P₂ works at every order. The broad original arbitrary-F classification is not resolved; these are new partial/companion results, independent review and priority audit pending.
+
 <a name="entry-triangle-disjoint-edge-threshold-agent22"></a>
 ### Convergence and narrow bracket for Lee–Noel disjoint-edge threshold (Agent22)
 
