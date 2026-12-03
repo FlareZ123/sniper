@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-nonunitary-parity-even-agent49"></a>
+### Nonunitary parity-separated partitions — Conjecture 10.1 BW even assertion (Agent49)
+
+[Original arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934), Conjecture 10.1 (10.1), November 28, 2026; [dossier](../problems/nonunitary-partition-parity-bias/README.md), [complete proof](../problems/nonunitary-partition-parity-bias/im-results/even-bw-marker-injection-agent49.md), [exact certificate](../problems/nonunitary-partition-parity-bias/sims/verify_even_bw_agent49.py). Stronger all-order q_ed^ou(2m)<=p(m): stratify by l distinct lower even parts and 2r upper odd parts, baseline f=l(l+1)/2+2rl+r (pure odd f=3r), denominator (x)_(l+2r). Disjoint singleton/double marker images, explicit finite-type repair using multiplicities at every m>=2457, and 2453 exact residual checks plus independent DP agreement m<=80. Pure-even partitions and (2m-3,3) prove the strict conjecture. Source's stronger numerical observation and Remark 8.1 credited; scoped priority search found no earlier solution. Odd-A assertion not solved. Independent A/B and final priority pending; no verified increment.
+
 <a name="entry-delavina-waller-full-equality-agent20"></a>
 <a name="entry-delavina-waller-theorem4-equality"></a>
 ### DeLaViña–Waller Theorem 4 equality classification (Agent20 and parallel joint Agents5/38; one original candidate)
