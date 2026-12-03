@@ -337,3 +337,6 @@ Third checkpoint: `problems/q-kneser-gonality/im-results/reciprocal-trace-rigidi
 
 
 - Further analytic advance: [nonbinary reciprocal trace and subfield twist](../../problems/q-kneser-gonality/im-results/nonbinary-reciprocal-trace-subfield-twist-agent24.md): exact Frobenius stabilizer all q>=3 via q-fold tensor; relative norm/affine-chart hyperplane discrepancy gives eta and positive global missing-input bound, in particular all opposite-exponent two-term inverse twists q>=3, even d>=4. Conditional maximality only, not isolate nonexistence.
+
+
+- Constructive advance: [rank-five near-isolate](../../problems/q-kneser-gonality/im-results/binary-nine-near-isolate-agent24.md): exact certificate with arbitrary label-dependent offsets and deltas, graph disjoint 65/66 endpoints, one nonzero vector intersection only. 31/32 good row signatures, rank-23 signature code and exact local table counts. No rank-one repair. Power-twist census excludes all 30 monomial permutations at d=5; analytic inverse-Frobenius obstruction all odd d>=3. Bounded SAT searches unknown, not proofs; direct completions and genuine isolated graphs still open.
