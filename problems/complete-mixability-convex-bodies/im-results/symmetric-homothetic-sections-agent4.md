@@ -16,9 +16,9 @@ $$
  K=\{(t,c(t)+r(t)y): -a\le t\le a,\ y\in B\}.
 $$
 
-**Theorem.** For p≥3 (d≥4), uniform K is 3-completely mixable and hence n-CM for every n≥2. For every p≥1 (d≥2), uniform K is n-CM for every n≥4, and in particular satisfies Wang's conjectured n≥d+1 threshold when d≥3.
+**Theorem.** For p≥2 (d≥3), uniform K is 3-completely mixable and hence n-CM for every n≥2. For every p≥1 (d≥2), uniform K is n-CM for every n≥4, and in particular satisfies Wang's conjectured n≥d+1 threshold when d≥3.
 
-The p≥3 conclusion is stronger than the dimension-dependent conjectured threshold. It applies to arbitrary symmetric concave profiles, not only affine profiles or ellipsoids. It includes centrally symmetric bodies of revolution in dimensions ≥4, double cones over ellipsoids or boxes, and symmetric cylinders with curved homothetic caps. The result remains valid under arbitrary invertible affine changes.
+The p≥2 conclusion is stronger than the dimension-dependent conjectured threshold. It applies to arbitrary symmetric concave profiles, not only affine profiles or ellipsoids. It includes centrally symmetric bodies of revolution in dimensions ≥3, double cones over ellipsoids or boxes, and symmetric cylinders with curved homothetic caps. The result remains valid under arbitrary invertible affine changes.
 
 Remove c by an affine shear and translation. It suffices to construct a constant-sum mix at zero in the centered case. Uniform volume has height T with symmetric density proportional to r(t)^p, and given T=t its transverse coordinate is uniform on r(t)B. To couple n such vectors, it suffices to find a symmetric-height n-mix such that
 
@@ -51,7 +51,7 @@ $$
  \sum_i r(T_i)\ge r(0)\left(n-\frac{\sum_i|T_i|}{a}\right)\ge 2r(0).
 $$
 
-This proves the requisite polygon condition for all odd n≥5. Even n are immediate by central symmetry (antipodal pairs). It remains to establish n=3 when p≥3.
+This proves the requisite polygon condition for all odd n≥5. Even n are immediate by central symmetry (antipodal pairs). It remains to establish n=3 when p≥2.
 
 ## 3. Scalar triple density lemma
 
@@ -89,69 +89,109 @@ $$
 
 These inequalities will ensure a nonnegative residual slice density after removing the extreme height packets.
 
-## 4. Extreme-height donor packets
+## 4. Extreme-height donor packets: adaptive slope
 
 Write R_0=r(0)>0. If r(a)≥R_0/2, every triple of heights automatically has the polygon condition on the scales, because all scales lie in [R_0/2,R_0]. The symmetric unimodal height density is 3-CM by the uniform-interval mixture and the first three slots in Section 2.
 
-Otherwise choose b∈(0,a) with r(b)=R_0/2. Concavity implies b≥a/2, and the left derivative at this interior point is finite and negative. Put L=−r'_−(b)>0. On [0,b], r is L-Lipschitz by concavity and monotonicity; beyond b, r(c)≤r(b)−L(c−b). Also L≥R_0/(2b)=r(b)/b from the secant slope to zero.
+Otherwise choose b∈(0,a) with r(b)=R_0/2. Rescale height by b and radii by r(b), so b=1, r(0)=2, r(1)=1, and a>1. Concavity implies a≤2. Write g(t)=A r(t)^p for the magnitude density.
 
-Let g(t)=A r(t)^p, 0≤t≤a, be the normalized density of the magnitude |T|, A>0. For every tail magnitude c∈(b,a) choose
-
-$$
- \delta(c)=r(c)/(2L),\qquad
- A_c\sim U[c/2-\delta(c),\,c/2+\delta(c)],\qquad B_c=c-A_c.
-$$
-
-Both A_c,B_c lie in [0,b]: indeed r(c)/L≤r(b)/L−(c−b)≤2b−c, giving δ(c)≤b−c/2, and c>b. The signed triple (−c,A_c,B_c) sums to zero. Its scales satisfy the polygon condition because r(A_c),r(B_c)≥r(c), and the difference between the two larger scales is at most L|A_c−B_c|≤r(c). Thus the largest scale is no larger than the sum of the others.
-
-Use such a triple with mixing weight measure 3g(c)dc over c∈(b,a), and independently randomize its global sign and permutation. Its incidence-averaged magnitude density on the tail is exactly g(c)dc (one of three slots). On the inner interval [0,b] its magnitude density is
+**Adaptive slope.** There is a number K≥1, with β=(1+1/K)/2, such that r is K-Lipschitz on [0,β] and its slope is at most −K to the right of β. Indeed, the nonnegative one-sided magnitudes of the derivatives of the concave decreasing profile are nondecreasing. As K rises from 1, the location β(K) decreases continuously from 1 to 1/2. At K=1, the left derivative magnitude at 1 is at least 1 by the secant from 0 to 1; for large K the slope magnitude at β(K) is bounded by the finite slope magnitude at, say, 3/4. The crossing therefore gives a K with
 
 $$
- h(t)=\int_b^a \frac{g(c)}{\delta(c)}\,
- 1_{\{|t-c/2|\le\delta(c)\}}\,dc .
+ -r'_-(\beta)\le K\le -r'_+(\beta).
 $$
 
-Both companion magnitudes have the same conditional uniform density; the factor two from their two slots cancels the 2 in the interval length. Thus ∫_0^b h=2∫_b^a g. Endpoint degeneracies have zero height probability and can be ignored.
-
-Two key bounds hold:
-
-* h is nonnegative and nondecreasing on [0,b/2]. For any fixed c>b, the interval's upper endpoint exceeds b/2, so as t increases in [0,b/2] its indicator can only increase.
-* Everywhere, h(t)≤(2/p)g(b). Dropping the indicator and using δ=r/(2L) gives h≤2LA∫_b^a r(c)^{p−1}dc. The upper linear bound r(c)≤r(b)−L(c−b) and nonnegativity imply that this integral is at most r(b)^p/(pL). Thus the stated bound follows.
-
-For p≥3, h≤(2/3)g(b)≤g(t) on [0,b]. The residual magnitude density f(t)=g(t)−h(t) on [0,b] is nonnegative. Its total mass is 1−3∫_b^a g; this identity, with f≥0, also proves that the total donor mixing weight is at most one.
-
-## 5. Residual slice positivity
-
-We prove \(\mathcal W f\ge0\) using only the two bounds on h and concavity. Put u=t/b. On [0,b],
+For precision take the infimum of K≥1 for which the first inequality holds. The left slope magnitude of a concave function is left-continuous in position and the right slope magnitude is its right limit, so approaching the crossing from above and below gives the two inequalities. If the crossing is K=1, the right inequality follows from the secant and concavity. Thus the assertions also hold at corners of the profile. Integrating the right slope bound on [β,1] gives
 
 $$
- g(t)\ge (2-u)^p g(b)
+ r(\beta)\ge1+K(1-\beta)=(K+1)/2,\qquad
+ \beta\,r(\beta)\ge(K+1)^2/(4K)\ge1.
 $$
 
-by the chord from r(0)=2r(b) to r(b).
-
-For 0<t≤b/2, the transform bounds in Section 3 imply
+For each tail magnitude c∈(1,a) choose
 
 $$
- \mathcal W f(t)\ge \frac{t}{b^2}[g(t)-4h(t)]\ge0,
+ \delta(c)=r(c)/(2K),\qquad A_c\sim U[c/2-\delta(c),c/2+\delta(c)],\qquad B_c=c-A_c.
 $$
 
-since g(t)≥(3/2)^p g(b) and 4h≤(8/p)g(b). For p=3, (3/2)^3=27/8≥8/3, and the inequality strengthens with p.
+Both companions belong to [0,β]. In fact r(c)≤1−K(c−1) and K≥1; the upper endpoint u(c)=(c+r(c)/K)/2 is at most β, and the lower endpoint l(c)=(c−r(c)/K)/2 is nonnegative. The signed triple (−c,A_c,B_c) sums to zero. As r(A_c),r(B_c)≥r(c), the only nontrivial polygon inequality is the difference of the two larger radii being at most r(c), which follows from their K-Lipschitz bound and |A_c−B_c|≤2δ(c).
 
-For b/2≤t≤b, the other transform bound gives
+Use this triple with mixing weight measure 3g(c)dc over c∈(1,a), independently randomizing its global sign and permutation. Its incidence-averaged magnitude density on the tail is exactly g(c)dc, and on the inner interval [0,1] it is
 
 $$
- \mathcal W f(t)\ge \frac{t}{b^2}g(t)-\frac{h(t)}{t}\ge0,
+ h(t)=\int_1^a \frac{g(c)}{\delta(c)}1_{\{l(c)\le t\le u(c)\}}\,dc .
 $$
 
-provided \(u^2(2-u)^p\ge2/p\). For p≥3 it suffices to check p=3. The logarithm of u²(2−u)^3 is concave in u∈[1/2,1], so its minimum is at an endpoint; the smaller endpoint value is 27/32>2/3. Hence the inequality holds uniformly.
+Indeed the two companions have the same uniform density conditional on c. Thus h is supported in [0,β] and ∫_0^1 h=2∫_1^a g. Endpoint degeneracies have zero height probability.
 
-By Section 3 the residual signed height measure admits a constant-zero-sum triple measure of its own mass. Every residual height has |t|≤b, so all three scales belong to [R_0/2,R_0], automatically satisfying the polygon inequality. Combine this residual triple with the donor triples of Section 4. Their total mass is one, and their incidence marginals add to exactly the original symmetric height law. Every resulting triple sums to zero and satisfies the scale inequality.
+## 5. Residual slice positivity, including p=2
 
-The conditional weighted polygon coupling on B now lifts these triples to uniform K variables with constant sum. This proves 3-CM for p≥3. Concatenation with symmetric pairs proves every n≥2.
+Define the nonnegative integral
+
+$$
+ J=\int_1^a \frac{g(c)}{\delta(c)u(c)^2}\,dc.
+$$
+
+The key estimate is J≤g(1)/β² for every p≥2. To see it, put y(c)=r(c), v(c)=c+y(c)/K=2u(c). On the tail, y≤1 and −y'≥K almost everywhere. The profile is locally absolutely continuous on the open interval by concavity, and
+
+$$
+ -\frac{d}{dc}\left(\frac{y(c)}{v(c)}\right)^2
+ =\frac{2y(c)(-c y'(c)+y(c))}{v(c)^3}
+ \ge \frac{2K y(c)}{v(c)^2}.
+$$
+
+Since y^{p−1}≤y when p≥2, integrate on [1,a] (or first on [1,a−ε], then take the limit):
+
+$$
+ J=8AK\int_1^a\frac{y^{p-1}}{v^2}\,dc
+ \le 4A\left(\frac{y(1)}{v(1)}\right)^2
+ = A/\beta^2.
+$$
+
+Here A=g(1). Since u(c)≤β, this also implies h(t)≤β²J≤g(1), so f=g−h on [0,1] is nonnegative and its mass 1−3∫_1^a g is nonnegative.
+
+For t>0, the scalar transform from Section 3 applied to an interval indicator satisfies
+
+$$
+ (\mathcal W1_{[l,u]})(t)=
+ \begin{cases}
+ -t(l^{-2}-u^{-2}),&0<t<l,\\
+ t/u^2,&l<t<u,\\
+ 0,&u<t.
+ \end{cases}
+$$
+
+The formula is valid almost everywhere (including l=0 by omitting the first case). Therefore by linearity and integration of the finite nonnegative/negative terms for each t>0,
+
+$$
+ (\mathcal Wh)(t)\le t J\le t g(1)/\beta^2.
+$$
+
+If t>β then h and its transform vanish. For 0<t≤β the decreasing-density bound in Section 3 gives
+
+$$
+ (\mathcal Wg)(t)\ge t g(t)
+ \ge t g(1) r(\beta)^p
+ \ge t g(1)/\beta^2,
+$$
+
+because r(β)≥1, p≥2 and βr(β)≥1. Consequently Wf≥0 almost everywhere. The residual signed height measure admits a constant-zero-sum triple measure of its own mass. Every residual height has |t|≤1, so its scale belongs to [1,2], making the polygon inequality automatic. Combining the residual triple and the tail donor triples gives precisely the original height law and the scale inequality. The conditional weighted polygon lift proves uniform K is 3-CM for p≥2. Concatenation with symmetric pairs proves every n≥2.
+
+## 6. A genuine planar obstruction to this conditional-uniform strategy
+
+The p=1 limitation is not merely a loose inequality: for the planar diamond with profile r(t)=1−|t| on [−1,1], no height triple with the correct marginal and zero sum can satisfy the pointwise scale polygon condition almost surely. Nevertheless the diamond itself is an affine image of a square and is 3-CM.
+
+To prove the obstruction, its height magnitude density is g(t)=2(1−t) on [0,1]. In every real zero-sum triple, if the magnitudes sorted increasingly are x≤y≤c, then c=x+y. The largest radius is 1−x; the polygon inequality requires 1−x≤(1−y)+(1−c), equivalently y≤1/2. Thus at most one magnitude can exceed 1/2. Let M denote the maximum magnitude. The zero-sum identity gives 2 E M=3 E|T|=1, while
+
+$$
+ E\big[M1_{\{M>1/2\}}\big]
+ =3\int_{1/2}^1 t\,2(1-t)\,dt=1/2.
+$$
+
+Hence M=0 almost surely on the event M≤1/2. But this event has probability 1−3 P(|T|>1/2)=1/4, contradicting the atomless marginal at zero. Thus a three-fold proof for all planar reflection-symmetric bodies must go beyond conditioning on a height tuple and giving every transverse slot its original uniform conditional law for that entire tuple. A globally correct one-slot conditional law may still be obtained by averaging over other slots.
 
 ## Scope and next directions
 
-This supplies a dimension-independent three-fold threshold for a broad class of centrally symmetric nonellipsoidal convex bodies. It is not a solution of general Wang OP5. The p=2 and p=1 cases of three-fold mixing are not claimed by the donor proof; for p=2 the five-fold construction suffices to reach the original dimension+1 threshold in dimension three. The two-dimensional symmetric planar case n=3 remains open by this route. The explicit residual transform is independently useful for symmetric scalar density perturbations that are not necessarily unimodal.
+This supplies a dimension-independent three-fold threshold for a broad class of centrally symmetric nonellipsoidal convex bodies. It is not a solution of general Wang OP5. The p=1 case of three-fold mixing is not established by this proof, and the diamond obstruction in Section 6 explains why a different conditional construction is required. The planar n=3 case remains open in general. The explicit residual transform is independently useful for symmetric scalar density perturbations that are not necessarily unimodal.
 
 Reference: R. Wang, *Current open questions in complete mixability*, Probability Surveys 12 (2015), [DOI](https://doi.org/10.1214/14-PS250), OP5. The weighted polygon property comes from elementary polygon closure and a common Haar rotation; no new claim for that property itself. Independent review and external priority assessment pending; no verified original-problem count increment.

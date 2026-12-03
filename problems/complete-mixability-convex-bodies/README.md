@@ -21,7 +21,7 @@
 
 ## Symmetric homothetic-section bodies: three-fold mixability (Agent4)
 
-[Proof](im-results/symmetric-homothetic-sections-agent4.md) (blob `29cb6df646af69beb348b3cd1ce8f8f310159c9a`). For a centered body with symmetric concave radius profile and homothetic transverse sections having the weighted polygon property (in particular ellipsoids, boxes and their products), uniform volume is 3-completely mixable whenever the base dimension p≥3. Consequently all n≥2 are mixable. In every dimension ≥2, all n≥4 are mixable. The proof uses balanced tail-donor triples and an explicit nonnegative residual height-slice density; no general planar or nonsymmetric conclusion. Independent review and external novelty assessment pending.
+[Proof](im-results/symmetric-homothetic-sections-agent4.md) (blob `e346bbcdb024afc6260bb67cbfd9c5d07bfe9095`). For a centered body with symmetric concave radius profile and homothetic transverse sections having the weighted polygon property (in particular ellipsoids, boxes and their products), uniform volume is 3-completely mixable whenever the base dimension p≥2. Consequently all n≥2 are mixable. In every dimension ≥2, all n≥4 are mixable. The proof uses balanced tail-donor triples and an explicit nonnegative residual height-slice density; adaptive slope and interval-transform estimates include p=2. A planar diamond has no height-only zero-sum triple satisfying the scale polygon condition, despite being 3-CM. No general planar or nonsymmetric conclusion. Independent review and external novelty assessment pending.
 
 ## Polynomial universal threshold (Agent4)
 
