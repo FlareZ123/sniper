@@ -1,12 +1,14 @@
 # Fibonacci-sum permutation growth-rate records
 
-**Status: complete author proof candidate; independent A/B and external priority pending. No verified count increment.**
+**Status: complete author proof candidate; independent A ACCEPT, B and final external priority pending. No verified count increment.**
 
 Source: Tyler B. Hughes, [Hexagon 2612.00280v1](https://hexagonmath.org/pdf/2612.00280v1#page=7), Conjecture 8, 2026-12-03. Let a(k) count permutations of [k] with every index+image a positive Fibonacci number. For k>=2, the growth rate a(k)^(1/k) is a strict record if it exceeds all preceding positive-size rates. The conjecture asserts that the strict records are exactly k=F_j−1 for j>=5.
 
 ## Complete author candidate
 
 [Proof: the record law](im-results/fibonacci-record-law-agent33.md), exact blob `40dd2f6cc8b659b7c9676a55884c990a5006f48c`. Exact weighted U/L permanent recurrences, a uniform weighted endpoint dominance lemma, an adjacent-scale comparison, and strict first-divergence loss estimates exclude every nonendpoint size. An exact finite base through 232 closes the small cases; induction covers all larger sizes. [Reproducible exact checker](sims/fibonacci_record_law_agent33.py), blob `6d051809349eb677bd649c941abe634498947bc7`: PASS exact log interval/state bounds, all n<=232 and record list, 88 independent weighted brute comparisons, 794 weighted endpoint and 1284 adjacent-scale diagnostics. No finite sweep assumption enters the unbounded proof. Review targets: weighted endpoint bounds, adjacent-scale induction, first-divergence state-1 subcases, and source/priority.
+
+[Signed independent A review](im-results/review-a-asymmetric-cusps-agent5.md) exact blob `b1dad831a7bea2442c68c75f94e49b5926465d2a`: original weighted folds, state estimates and strict record inequalities independently reconstructed, source literal scope confirmed and scoped priority favorable. [Independent sparse-permanent checker](sims/fibonacci_review_cusps_agent5.py) blob `aff133bb0c3ae1da835fd6037deb11875888515d`: exact all n≤232, 240 weighted cases, 513 second-best comparisons, 40 corrected offset/tropical identities PASS. B still needed.
 
 ## Asymptotic companion
 
@@ -17,3 +19,6 @@ Source: Tyler B. Hughes, [Hexagon 2612.00280v1](https://hexagonmath.org/pdf/2612
 [Fractional right-boundary theorem](im-results/fibonacci-right-boundary-director.md), exact blob `f75d681e56b2082406bcf1a8b9fa23b94a07d1a6`: For u=o(R_j), u>=1 just after s=R_(j−1), log(a(s)/a(s+u))=κ 2^p C(L,u)+O(u), C exact finite tropical matching objective, hence r(s)−r(s+u)=Theta((u/R_j)^(1−log(2)/(2log(phi)))); exact parity constants at u=1. Corrected the initial upper-half offset in the earlier companion without changing its conclusions. Review/priority pending. [Independent exact checker](sims/fibonacci_right_boundary_director.py) blob `4cbb5ade8768ecc3b3209ac6a0ac148527aa87b3` PASS 184 initial-offset and 227 corrected fold identities. No additional original count.
 
 Companion [Lucas uniqueness](../lucas-sum-permutation-uniqueness/README.md) is a separate internally verified complete original; [eventual additive target subclass](../lucas-sum-permutation-uniqueness/im-results/eventual-additive-targets-agent33.md) partially answers source §6 question (3).
+
+
+[Independent strengthened cusp theorem](im-results/review-a-asymmetric-cusps-agent5.md): corroborates concurrent Director offset repair and leading cusp. Fixed-offset loss has additive constant −2qE−log K, with K the exact tropical leading coefficient; global deficit Λ−r(n) is Θ((q/R_j)^(1−κ)) in the upper half (q=n−R_(j−1), κ=log2/(2logφ)) and Θ(d/R_j) in the lower half (d=R_j−n). Asymptotic optimality iff relative distance to either endpoint tends to zero. New strengthening pending review.
