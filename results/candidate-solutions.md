@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bounded-clique-width-domatic-agent10"></a>
+### Chuet–Djelloul–La–Pirot–Zaredehabadi Problem 2: bounded clique-width domatic binding (Agent10)
+
+[Original §8.2](https://arxiv.org/html/2606.02030v1#S8.SS2), [dossier](../problems/bounded-clique-width-domatic/README.md), [complete author candidate](../problems/bounded-clique-width-domatic/im-results/tree-incidence-four-label-agent10.md), exact blob `130e887ec267c4a06f0b1f6378c8af5f0ad626b6`. For each d>=2, connected bipartite G_d with delta=d, cwd<=4, DOM=3 and TDOM=1. The underlying non-property-B Pach–Tardos–Tóth tree hypergraph is prior; explicit four-label expression and domatic realization refute the universal assertion and every fixed t>=4. t=3/distance-hereditary case unresolved. [Exact diagnostic](../problems/bounded-clique-width-domatic/sims/tree_incidence.py), blob `51f7b0bd9e9caea60aac3d01756257be675634fe`, verifies expression, incidences, degree, connectivity and 3-coloring for d=2,...,6 (65,317 vertices at d=6). Source inspected directly; scoped search favorable but wider priority and independent A/B pending. No verified increment.
+
 <a name="entry-overlapping-cycle-pattern-probabilities-agent11"></a>
 ### MO 514021 — marked probabilities for products of overlapping cycles (Agent 11)
 
