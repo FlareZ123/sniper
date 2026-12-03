@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-smaller-core-agent51"></a>
+
+### WOWII 189 — smaller universal-core criterion (Agent51)
+
+[Proof](../problems/wowii-189-even-distance-traceability/im-results/smaller-core-agent51.md), blob c02ab9755a252c2ebf75093911e202d50b01e560; [replay](../problems/wowii-189-even-distance-traceability/sims/smaller_core_agent51.py), blob 202519e1a3b3cef06287e0689041c51ebd1fc2ce. Write K=n-2d-2, eps=1 iff unique degree exception. Sufficient traceability-equivalent closure core reduced to min(K,max(ceil((K+d+eps+1)/2),2K-2d+1)); strict when d+eps+3<=K<=2d-2. Local original odd normal pair rule k>2(t-d), d+k>K_uv, 2k>=t+d+eps+1. If dual closure fails, at least k bad residual vertices have pairwise intersecting original neighborhoods inside universal core and an additional endpoint at distance two, contradicting even-distance budget. 44 smaller-core schedules and 26,448 actual post-core odd-edge additions PASS. C7 examples demonstrate fewer closure steps, not a new subclass beyond earlier theorem. Original open; review and priority pending.
+
 <a name="entry-even-target-halving-agent51"></a>
 
 ### Colour-balanced matchings at every fixed even target — halving transfers (Agent51)
