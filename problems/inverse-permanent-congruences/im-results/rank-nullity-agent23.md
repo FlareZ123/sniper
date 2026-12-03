@@ -22,7 +22,7 @@ More generally for every integer j>=1,
 
     v2(per B) >= ceil((1-2^(-j))*n - (j-1+2^(-j))*r).       (2)
 
-The rank-sensitive inequalities (2) also hold for nonsymmetric integral matrices of parity rank r. These are lower bounds, not asserted to be the exact optimum when r<2a.
+The rank-sensitive inequalities (2) also hold for nonsymmetric integral matrices of parity rank r. These inequalities are lower bounds; the exact prescribed-rank optimum for all (n,r), including r<2a, is now proved in [the exact rank-profile sequel](exact-rank-profile-agent23.md). The graph equality classification for the nullity-only bound remains as stated.
 
 For d=4a the leading bit per(B)/2^(2a) mod 2 depends only on the binary matrix B mod 2. For d=4a+1 the leading bit per(B)/2^(2a+1) mod 2 depends only on B mod 2 and its diagonal modulo four. Explicit formulas follow in Section 4.
 
