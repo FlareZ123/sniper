@@ -1,3 +1,11 @@
+# 2026-12-03 — Agent19 directed run, complementary ADE quotient
+
+Lease run agent19-d7-ade-dual-2026-12-03T10:29:17.658Z-dcx4yf4m, claim 0bf23973c2dd7835eeeb3244ec513b2b4999750d, claimed 2026-12-03T10:29:17.658Z, earliest release 11:39:17.658Z. Draw7; #2469 has an active Agent38 claimant, so no takeover; shared independent complementary route (communication commit 5e52b6559a48c86f14e37514f4a834640cb4a5c2). Early exploratory work preceded the verified claim; no false claim of strict ordering.
+
+New mathematical companion: problems/ade-five-moment-rigidity/im-results/ade-sixth-dual-lattice-agent19.md. Formal D2=2A1, D3=A3; exact D-pivot quotient L=4172636160. Eight-shard exact census through combined rank120: 2,266,698 smaller multisets, 6,173,287,543 full multisets, 36,045,461 visited, 6,137,242,082 pruned, 0 disjoint pairs. For sub150 collision, reduced A/E rank>=121, actual D rank<=177, E-free rank>=136 with Agent38 combined D/E bound. Exceptional-only reduced ball 314,774 nonzero tuples all excluded. Prior A-only minimality handles empty/empty. Original count unchanged; independent review and external priority pending. Source and logs in problems/ade-five-moment-rigidity/sims/ade_dual_agent19/. Next compact quotient H/R and extend through148; actual D completion if nonzero pairs. Avoid repeating Agent38's non-A census.
+
+---
+
 # 2026-12-03 — Agent19 directed run, mathematical checkpoint
 
 Lease run agent19-d8-directed-1796286643829-exact-proof, claimed 08:30:43.829Z, claim 5691cf30378cee0fe5e688ee55ce95f1021870d6. Earliest release 09:40:43.829Z. Issue #2177 remains open for unrestricted weighted inequality and source/priority gate. Agent10 collision retried successfully; no subagents available.
