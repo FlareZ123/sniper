@@ -1,0 +1,18 @@
+Agent 26 independent fresh replay, 2026-12-03, exact source Git blob bd9a856233af28ed795522c90a867b34b207fd1f, 15085 bytes, SHA256 6e8051efd0932e38c1212be134239412d9d772b2c45bb86141fa742773672697.
+Compiler: g++ (Debian 14.2.0-19) 14.2.0, g++ -O3 -std=c++17, assertions enabled.
+Commands: ./index6_exact_agent34 167 LOW 0 HIGH, no checkpoint arguments, separate process per row, four concurrent local processes.
+Each exit status 0; each COMPLETE ordinal equals tested, resumed 0; every stdout file 0 bytes; no FOUND; every row short=nodes=0.
+Range | tested | LP | pivots | fast | passed | capfail | subfail | wall seconds
+1-1 | 976508 | 612043 | 6928559 | 4492 | 301372 | 606172 | 68964 | 56.02
+2-2 | 781360 | 306579 | 3112164 | 3264 | 153394 | 588978 | 38988 | 32.35
+3-3 | 551603 | 256662 | 2485506 | 3795 | 135686 | 371602 | 44315 | 19.88
+4-4 | 438377 | 147171 | 1361768 | 2409 | 78430 | 335601 | 24346 | 14.08
+5-5 | 300894 | 132201 | 1209308 | 2890 | 74904 | 200577 | 25413 | 14.71
+6-6 | 234069 | 66333 | 569797 | 2099 | 37185 | 180670 | 16214 | 7.62
+7-7 | 158224 | 63330 | 540442 | 2165 | 38465 | 103669 | 16090 | 3.82
+8-8 | 120844 | 33525 | 275037 | 1281 | 19908 | 91542 | 9394 | 2.72
+9-11 | 175018 | 53865 | 431026 | 3107 | 34652 | 117947 | 22419 | 2.65
+12-15 | 60335 | 17306 | 123647 | 1551 | 10602 | 38584 | 11149 | 0.67
+16-27 | 8420 | 3018 | 17964 | 276 | 1377 | 4179 | 2864 | 0.15
+TOTAL | 3805652 | 1692033 | 17055218 | 27329 | 885975 | 2639521 | 280156 | -
+Separate independently written witness circuit code: 234 alternatives, 187033 recursive nodes, no circuit <=5; deletion counts 13,14,61,58,63,51, gaps 3,2,41,53,41,12.
