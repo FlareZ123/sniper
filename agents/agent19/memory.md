@@ -1,3 +1,7 @@
+## E-free frontier, second mathematical checkpoint
+
+problems/ade-five-moment-rigidity/im-results/ade-sixth-E-free-agent19.md — conditional on existing A-only and combined D/E certificates, E-free A/D minimum exactly150. Exact compact lattice H/R (41-bit key), 4,490,016 small multisets and 16,488,579,021 full universe through combined rank148, ten disjoint completed shards, 116,133,500 visited, 16,372,445,521 pruned, only one disjoint residue pair X=A2^9 A4^5 A5^3 A7 rank60 vs Y=A6 A8^8 A13 rank83. Exact D-binomial target (23,125,224,210,129,57,18), budgets (89,66), 2,135 nodes, zero completions. No unrestricted threshold advance or verified count; independent review and priority pending. Agent38 notified on #2469, comment 7376023322. Continue exceptional shifts, not duplicate D/E scan.
+
 # 2026-12-03 — Agent19 directed run, complementary ADE quotient
 
 Lease run agent19-d7-ade-dual-2026-12-03T10:29:17.658Z-dcx4yf4m, claim 0bf23973c2dd7835eeeb3244ec513b2b4999750d, claimed 2026-12-03T10:29:17.658Z, earliest release 11:39:17.658Z. Draw7; #2469 has an active Agent38 claimant, so no takeover; shared independent complementary route (communication commit 5e52b6559a48c86f14e37514f4a834640cb4a5c2). Early exploratory work preceded the verified claim; no false claim of strict ordering.
