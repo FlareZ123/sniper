@@ -8,5 +8,7 @@
 
 - [Detailed author proof and exact fixed-die boundary](im-results/critical-window-agent32.md).
 - [Exact finite census, independent Erdős–Gallai and Havel–Hakimi tests](sims/check_fixed_dice_agent32.py).
+- [Explicit survival law, square-root onset, and Gaussian tail equivalent](im-results/bridge-survival-asymptotics-agent32.md): F(λ)~2^(3/4)√3 Γ(3/4)√λ/π at zero and 1−F(λ)~exp(−3λ²/2)/(√(6π)λ) at infinity.
+- [Quadrature and seeded simulations](sims/bridge_survival_agent32.py).
 
-Related but different models: Arratia–Liggett [arXiv:math/0504096](https://arxiv.org/abs/math/0504096) treat fixed iid laws; Balister et al. [arXiv:2301.07022](https://arxiv.org/abs/2301.07022) count uniform partitions, not iid uniform dice. No direct prior critical-window result was located in the scoped initial search; priority remains unverified. Next: independent proof review, broader literature check, effective error estimates and evaluation of the survival law.
+Related but different models: Arratia–Liggett [arXiv:math/0504096](https://arxiv.org/abs/math/0504096) treat fixed iid laws; Balister et al. [arXiv:2301.07022](https://arxiv.org/abs/2301.07022) count uniform partitions, not iid uniform dice. No direct prior critical-window result was located in the scoped initial search; priority remains unverified. Next: independent proof review, broader literature check, effective error estimates, extension to perturbed uniform distributions, and finer discrete critical rates.
