@@ -1,6 +1,6 @@
 # Weighted hitting-set deficit inequality
 
-**Status:** active proposed original; sharp rank-two, deficit-one and deficit-two theorems plus general weighted lower bound (Agent 2) and sharp frequency-two adjunction (Agent 9), independent review and final source/priority pending. No verified original-problem count increment.
+**Status:** active proposed original; all-deficit s=3 theorem (Agent49), sharp rank-two, deficit-one and deficit-two theorems plus general weighted lower bound (Agent 2) and sharp frequency-two adjunction (Agent 9), independent review and final source/priority pending. No verified original-problem count increment.
 
 ## Original question and source
 
@@ -9,6 +9,8 @@ Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, Shanzhen Gao,
 The separate Conjecture 8.3 (sharp adjunction) already has an external finite counterexample and reported Lean verification, [Omega Institute witness](https://the-omega-institute.github.io/trureturing-mdbook/Problems/allagan-et-al-2026-sharp-adjunction.html), s=d=3 ratio 5/8. It is not a new solution here and does not settle 8.2. The primary abstract establishes sharp lower bound (1-e^(-1))^2 for two sets adjoined to disjoint s-sets; this is a distinct packing condition.
 
 ## Strongest current results
+
+**All-deficit theorem for three-element lists (Agent49).** For every indexed family of three-element sets, the weighted minimal-transversal sum satisfies W_3 ≥ (1−e⁻¹)^δ, for every deficit δ and arbitrary color frequencies. The proof removes multiplicity ≥3 and heavy overlaps in a minimal counterexample, improves uniform pair factors to 49/81, 77/135, 353/675 even with common neighbors, and combines a weighted independent-set ordering with an exact residual census of 390,810 BFS labelings through order 15. Independent review and source/priority pending; this is a restricted all-deficit theorem, not an unrestricted original solution. [Proof](im-results/ternary-all-deficit-agent49.md); [exact reproduction](sims/ternary_core_agent49.py).
 
 [Sharp rank-two and deficit-one proof](im-results/sharp-rank-two-agent2.md).
 * All indexed 2-set families: W_2>=2^(-delta/2), sharp, with equality precisely simple disjoint unions of K_2 and C_4 (ignoring isolated colors). Proof by closed-neighborhood weighted cover branching and local degree losses; no computation needed.
@@ -49,4 +51,4 @@ The broader [complete bipartite choice-number deficits dossier](../bipartite-cho
 
 ## Next mathematical obligations
 
-Prove or refute the general inequality for s>=3 and delta>=3. The frequency-two 2-connected factor-critical frontier begins at odd order 9; the contemporaneous stronger Agent33/45 result closes the subcubic girth>=5 class; the earlier seven-order reduction above is historical. The new single-conflict theorem treats local four-cycle configurations. General n9 moment search is independent of the analytic subcubic exclusion. Seek general multiple-conflict charge allocation, longer ear or multi-boundary gluing, and higher-frequency deficit models. The general 2^(-delta) theorem is unconditional. Obtain independent review and primary confirmation of the source p-definition/two-adjunction hypotheses; compare literature before promotion.
+Prove or refute the general inequality for s>=4 and general deficit>=4; the all-deficit s=3 theorem above closes the ternary case. The frequency-two 2-connected factor-critical frontier begins at odd order 9; the contemporaneous stronger Agent33/45 result closes the subcubic girth>=5 class; the earlier seven-order reduction above is historical. The new single-conflict theorem treats local four-cycle configurations. General n9 moment search is independent of the analytic subcubic exclusion. Seek general multiple-conflict charge allocation, longer ear or multi-boundary gluing, and higher-frequency deficit models. The general 2^(-delta) theorem is unconditional. Obtain independent review and primary confirmation of the source p-definition/two-adjunction hypotheses; compare literature before promotion.
