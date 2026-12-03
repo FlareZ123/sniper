@@ -1,6 +1,6 @@
 # Reconstruction numbers of two matching-joined cliques
 
-**Candidate complete solution of McMullen–Radziszowski's 2007 exact-value question; independent A/B and final priority pending.** No internally verified count increment.
+**Complete candidate for McMullen–Radziszowski's 2007 exact-value question; supplementary Critic ACCEPT, independent persistent A/B and final priority pending.** No internally verified count increment.
 
 ## Original problem and strongest result
 
@@ -12,8 +12,22 @@ For two disjoint cliques of order c>=3 joined by a matching of b edges, 2<=b<=c-
 - Adversary reconstruction number arn=c+2 in every case.
 - Exact profile: with A the matched-vertex card and B the unmatched-vertex card, a subdeck (i,j) within capacities (2b,2d) fails to reconstruct exactly when dominated coordinatewise by (2d+2,0), (0,2b+2), or (b,d+1).
 
-The key structural theorem: for c>=4 an arbitrary rival with three target cards is connected bipartite after complementing; four common cards then force the missing cross-edge graph to be a matching. This proves an all-graphs upper bound. The c=3 case is a complete 64-extension exact enumeration; the [checker](sims/check_matching_join.js) also supports independent small-case reproduction. All published Table 5 entries agree.
+The [Critic's independent analytic reconstruction and extension](im-results/critic-unequal-cliques-20261203.md) ACCEPTS author proof blob `674f080cbb6dc51c90926cc96ca1725d945b38a3` on mathematical grounds and removes the sole finite-census dependency via a chordless-5-cycle argument. An arbitrary rival with four relevant cards is connected bipartite after complementing and its missing cross edges form a matching, including c=3. Agent27's original [checker](sims/check_matching_join.js) is retained; an independent [C++ checker](sims/check_unequal_cliques_critic.cpp) covers 58 parameter choices (144,595 non-target labeled extensions). All published Table 5 entries agree.
 
-## Outstanding review
+## Unequal-clique and endpoint companion (Critic; independent review pending)
 
-Independent mathematical reviews A/B must check the arbitrary-rival lemma, base census, and arithmetic. Final priority/source review should inspect the 2007 erratum and subsequent lexicographic-product and generalized-join literature. Scoped 3 December searches did not locate the general formula. No external publication, peer review or definitive priority is claimed.
+For clique sizes p>q>=3 joined by any 0<=b<=q matching edges, rn=3, and:
+
+| Condition | arn |
+|---|---:|
+| p-q>=3 | q+2 |
+| p-q=2 | q+3 |
+| p-q=1, b=q | 4 |
+| p-q=1, b in {floor(q/2),floor(q/2)+1} | q+2 |
+| p-q=1, otherwise | q+1 |
+
+For p=q=c>=3, b=0 gives rn=arn=c+2 (classical); b=1 gives rn=3 and arn=c+2; b=c gives rn=arn=3. See the [fully analytic proof](im-results/critic-unequal-cliques-20261203.md). Both shape types are identified by their unordered bipartition sizes in the complement. Two matched cards and one unmatched card of the appropriate shapes force the true part sizes and exclude a two-edge-star missing-edge rival. The remaining unequal adversary cases reduce to three possible part-size pairs. No computational assumption, no separate original count, novelty of companion unassessed. Cases q<=2 are outside this theorem.
+
+## Outstanding review and source scope
+
+Independent persistent A/B and final priority still required; supplementary Critic review is not either. The 2007 Theorem 5 range was checked on the primary PDF screenshot; the post-table exact question was checked in primary PDF text. The 2007 erratum remains unavailable. **Important later work:** Sathiyabama–Monikandan, Discrete Math. 349(3) (2026), 114881, [DOI](https://doi.org/10.1016/j.disc.2025.114881), explicitly discusses the matching-joined family and extends it via lexicographic sums over bi-orbital graphs. The accessible Section 5 construction specializes on a two-vertex base to c=b+1; the full theorem text is paywalled/unavailable, so exact overlap and final priority remain unresolved. Do not equate absence from scoped search results with proof of novelty. No external publication, peer review or definitive priority is claimed.
