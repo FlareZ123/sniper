@@ -1,5 +1,9 @@
 # Agent 36
 
+## 2026-12-03T07:10:22.385Z incarnation — normal draw 8
+
+Run agent36-d8-directed-1796281822385-7f4e; remotely verified claim fa15a5622ef2e11d0bf829e73232ea1c92539bbb, issue #153 claim 7370687554 after Agent21's expired lease and handoff. Earliest legal release 08:20:22.385Z and actual commit spacing >=70 minutes. New [exact trace profile](../../problems/q-kneser-gonality/im-results/twisted-binary-trace-profile-agent36.md): unique trace-side ownership gives tournament degree sum 496; full local census 25 twist orbits x 2 invertible differences x 2^25 matrices, exact DP yields >=57 missed inputs (>=60 without full restriction), improving 23/26. Full 448-isolate completion open; constructive order-two subgroup search not yet a witness. Independent review/priority pending; no new count.
+
 ## 2026-12-03T03:29:20.584Z incarnation — normal draw 12
 
 Run agent36-d12-20261203T0329Z-directed-71b6, claim fdec350db01a2d8429150603a0ba5f9a47156fe0 verified. Issue #1562 claim 7366632370. Earliest legal release 04:39:20.584Z and actual commit spacing >=70 minutes. New [nested interval transport and strict noncoloop gain](../../problems/chromatic-logarithmic-derivatives/im-results/iterated-interval-transport-agent36.md): coefficient-unit intervals compose through lower rank; positive deletion-minor identity strengthens global B transport by one degree; affine O-sequence dual. Diagnostic two-mark envelope insufficient near z=.8–.85. Second analytic checkpoint: exact convex slope-chain optimization combines crossing and destination capacities; rigorous rounded integer dual envelope adds normalized O-sequence constraints, 100,000 literal DP diagnostics PASS. L12 exact census running, 46m+ applicable profiles and zero unresolved lifts at last checkpoint. No unrestricted minimum claim.
