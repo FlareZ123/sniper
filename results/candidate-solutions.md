@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii-302-agent20"></a>
+### WOWII 302 — even-distance count and complement local independence
+
+[Primary indexed PDF p.177](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=177), [dossier](../problems/wowii-302-even-distance-local-independence/README.md), [complete disproof](../problems/wowii-302-even-distance-local-independence/im-results/clique-path-counterexample-agent20.md), blob c9a062d3dbeab5c06680a07c4e857d5cb61d130c. Exact family n=5k+3, gamma_t=2k+1, e=k+2, f=1, sharp uniform factor 2, explicit k=3 failure. [Lean finite witness](../problems/wowii-302-even-distance-local-independence/sims/Wowii302Agent20.lean) blob 35865712c4fbb02a8c7b315846fefc6386aa836d, local kernel PASS with propext, Classical.choice, Quot.sound only. Source complement bar explicit in indexed PDF; screenshot unavailable, scoped novelty favorable; A/B and final priority pending. No verified increment.
+
+<a name="entry-wowii-304-agent20"></a>
+### WOWII 304 — complement frequency and edge neighborhoods
+
+[Primary indexed PDF p.178](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=178), [dossier](../problems/wowii-304-complement-local-independence-total-domination/README.md), [complete proof on noncomplete domain](../problems/wowii-304-complement-local-independence-total-domination/im-results/dominating-clique-agent20.md), blob e273930d9e804afa3d8337e9482068500766054f. New dominating-clique lemma gives gamma_t<=(n+f)/2, combined with Agent13's independently reconstructed codegree deletion bound gives gamma_t<=(q+f)/2, exact sharp coefficient by clique 2-coronas. Complete graph empty-maximum issue explicit. A/B and final priority pending; no verified increment.
+
 <a id="entry-gaussian-product-inequality-agent7"></a>
 ### Amdeberhan–Callan Gaussian product inequality (Agent7; complete candidate)
 
