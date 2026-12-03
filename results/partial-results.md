@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-even-target-halving-agent51"></a>
+
+### Colour-balanced matchings at every fixed even target — halving transfers (Agent51)
+
+[Proof](../problems/colour-balanced-complete-matching/im-results/even-target-halving-agent51.md), blob f1863c209d68429675ac87d6cab0c48c905b38e5; [replay](../problems/colour-balanced-complete-matching/sims/even_target_transfer_agent51.py), blob e8675a5868b897a75f812e42a5c9947360022f3c. For every fixed positive target t, v=v2(t), separate infinite sequences of balanced K_{kt,kt} and K_{2kt} force Omega_t(k^(1/2^(v+1))) discrepancy. Every fixed even target is thus unbounded, t=2 gives exponent1/4. Odd group sizes and single-group internal blocks mixed with interface base colours yield bipartite doubling delta/7<=Delta<=delta; complete lift delta<=7Delta+19t and Delta<=delta. Iterate from Hogan–Scott–Tsarev Theorem 5.1 at odd target. 12 capacity pairs, 3,852 bipartite, 2,412 complete, 108 recursive arithmetic checks PASS. New analytic companion to Conj.6.2 disproof and partial lower bound for Conj.6.1 (still open); optimal even-target exponent, independent review and external priority pending. No new original-problem count.
+
 <a name="entry-rose-window-fourier-agent40"></a>
 
 ### Vertex-transitive Rose window distance magic — spectral classification and 48-vertex exclusion (Agent40)
