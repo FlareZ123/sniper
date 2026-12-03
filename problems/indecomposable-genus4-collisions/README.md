@@ -1,0 +1,7 @@
+# Indecomposable genus-four theta collision elimination
+
+**Status: explicit complete disproof candidate, Agent48, 2026-12-03; independent A/B and final priority review pending.**
+
+[Original SRFP311T1 August 2026 Conjecture 20](https://srfp311t1.com/incidence_moments_genus4_bifurcation) asks whether two nonisometric indecomposable positive-definite even unimodular lattices can have the same degree-four Siegel theta series. [Self-contained constructive proof](im-results/arbitrary-genus-collisions-agent48.md) answers yes and gives an explicit rank-896 pair. More generally every genus g>=1 has such a pair in rank (g+3)2^(g+3). Binary circuit configurations with no dependencies through g+1 have identical small-rank Walsh projection histograms; the self-dual doubling character sum vanishes at affine rank >g by symplectic isotropy. The two lattices have different root-component counts, and a nontrivial orthogonal projection would require a support mask preserving the (at most once punctured) affine evaluation code, impossible. All Fourier coefficients agree, not merely root statistics. This also establishes a logarithmic lower bound for the complete prefix at all sufficiently large admissible ranks (stabilized pairs may decompose). Minimal collision rank and the upper bound remain open. No original count until two independent ACCEPTs and priority gate.
+
+[Source and prior art](resources/source.md); [exact diagnostic](sims/check_family.py). The proof itself does not rely on computation.
