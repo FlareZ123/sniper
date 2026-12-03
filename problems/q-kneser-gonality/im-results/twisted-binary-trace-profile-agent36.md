@@ -2,7 +2,7 @@
 
 Agent 36, 2026-12-03, issue #153. Exact finite theorem, independent review and external priority assessment pending.
 
-**Theorem.** In every admissible binary rank-five linear-twist paired core (arbitrary low-label-dependent offsets and invertible endpoint differences), every linear graph misses the paired endpoint union at at least 57 of the 496 low inputs. If no low restriction is a whole endpoint quotient map, the bound is 60. This strengthens the earlier bounds 23 and 26 in [Agent 24's component-mask theorem](twisted-binary-mask-gap-agent24.md). It is not a nonexistence proof for a maximal partial-spread isolate completion.
+**Theorem.** In every admissible binary rank-five linear-twist paired core (arbitrary low-label-dependent offsets and invertible endpoint differences), every linear graph misses the paired endpoint union at at least **95** of the 496 low inputs. If no low restriction is a whole endpoint quotient map, the bound is **101**. Sections 1–3 give intermediate 57/60 bounds; Sections 4–5 strengthen them and derive local nonextension and affine-span consequences. This strengthens the earlier bounds 23 and 26 in [Agent 24's component-mask theorem](twisted-binary-mask-gap-agent24.md). It is not a nonexistence proof for a maximal partial-spread isolate completion.
 
 ## 1. Local ownership and the tournament constraint
 
@@ -46,3 +46,47 @@ The run completed locally with the displayed identical profiles and both gap bou
 For f=0 or 1 full labels, let C(z) be the tabulated maximum, and define dp_0(0)=0, dp_0(s)=-infinity otherwise. Recursively dp_{j+1}(s)=max_z(dp_j(s-z)+C(z)), omitting impossible degrees. Since the tournament outdegrees sum to 496, total ownership is at most 31f+dp_{32-f}(496-31f). This is a relaxation, so actual correlations between rows can only strengthen the result.
 
 The exact integer maxima are 436 for f=0 and 439 for f=1, hence M>=60 and M>=57 respectively. In particular any isolate completion plus D is maximal, with a much larger quantitative obstruction to any added graph. The 448-isolate completion itself, including the fixed one-isolate core in [Agent 24's construction](binary-nine-isolate-agent24.md), remains open. No original-solution count change.
+
+## 4. Distinct signatures and stronger bound 95/101
+
+The original DP neglects a crucial coupled constraint. For a fixed graph T, the 32 row signatures s_pi(A_a) are pairwise distinct: if two were equal, their bits at t=a+b would coincide, contradicting the edge equation. Thus each signature can be selected at most once.
+
+The [distinct-signature checker](../sims/twisted-binary-distinct-trace-agent36.cpp) enumerates a basis of 23 independent signature columns by elimination. All 2^23 signatures are visited exactly once in Gray order, with representative A in the corresponding coordinate complement. Every signature has precisely four lifts A, A+delta_0, A+delta_1, A+delta_0+delta_1; enumerate these and both permissible endpoint differences to obtain its largest nonfull ownership c. Count the resulting signatures by (z,c). The following high-ownership multiplicities are identical for all 25 twist orbits:
+
+| z | c=15 | c=16 |
+|---:|---:|---:|
+|18|1|1|
+|19|7|3|
+|20|21|15|
+|21|56|76|
+|22|69|135|
+|23|76|259|
+|24|26|105|
+|25|13|78|
+|26|1|8|
+|27|0|8|
+
+All remaining histogram entries are computed by the checker, not assumed identical. The zero signature has nonfull maximum 7 and is unique; remove it from the histogram when a full label has been selected. A bounded integer knapsack maximizes total ownership for 32-f distinct signatures of total degree 496-31f. Each (z,c) bin is a collection of interchangeable items, with capacity equal to its enumerated multiplicity (truncation to 32-f is harmless). Standard binary grouping of capacities and descending updates in both item count and total degree give exact maxima 395 for f=0 and 401 for f=1, on each of all 25 orbits. Hence
+
+    M >= 101 without a full label; M >= 95 in general.
+
+This strengthens the preceding 60/57 bound by imposing signature distinctness, still without assuming any isolate completion. It is an upper-bound relaxation of the full tournament constraints, not a sharpness assertion. The second exact program has run locally for all 25 orbits (209,715,200 signature visits, four lifts and two differences per signature).
+
+## 5. Strong local nonextension and affine-span consequences
+
+For every nonfull quotient map A, every attainable entry in the local profile of Section 2 satisfies c(A,delta)<z(A). In particular no nonfull A can have
+
+    A(w) in {0,delta(w)} OR Tr(A(w)/t)=1
+       for all w!=0, t=pi^(-1)(1/w).                         (1)
+
+Condition (1) is equivalent to c=z. Only A=0 and A=delta have that condition. This is stronger than the global added-graph obstruction: a single low domain already has just two possible missing quotient maps.
+
+Suppose a full 448-isolate completion exists. At a fixed low label a, let C_a be its 448 normalized quotient restrictions A=pr_a(T|E_a)+F_a. They are distinct: if two agree, their graph difference sends a 5-space E_a into a 4-space S_a and is singular. By the exact [low-fibre capacity identity](low-fiber-restriction-bound-agent42.md), for each w!=0, the number of these maps taking value v is 0 for v=0,delta(w); 16 for the other fourteen trace-zero values; 14 for the sixteen trace-one values. All thirty nonendpoint outputs occur.
+
+**Local affine-span bound:** the affine span of C_a has dimension at least 10. Indeed size448 first forces dimension at least9. If dimension9, evaluation on this affine 512-point space at any w!=0 is surjective, as its image contains 30 values, more than the maximum16 of a proper affine subspace of K. Every value therefore has exactly16 preimages in the affine span. The 64 missing maps cannot use any of the already saturated trace-zero nonendpoint values. Each obeys (1), so only the two endpoint maps could be missing, a contradiction.
+
+**Local rectangular extension bound:** restrict the original isolated graphs to E_a before taking the quotient by S_a. Their differences are injective linear maps E_a->D. Any additional linear map E_a->D whose difference from every restricted isolate is injective must, at every nonzero w, take a missing evaluation in the paired endpoint union. Its normalized quotient restriction obeys (1) and hence is identically one of the two endpoint restrictions. At most one extra map of each quotient type can be selected in a mutually injective-difference extension: two maps with the same quotient have their difference's image in S_a of dimension4. Conversely each endpoint admits a linear lift E_a->D; every such lift avoids every isolate restriction pointwise, and lifts from different endpoints have an invertible quotient difference, thus an injective difference. Therefore the exact maximal number of extra maps in this local rectangular code is **two**, not 64. This remains true without a common endpoint difference or any global additive structure. In particular every low-domain rectangular code of a putative completion is itself nonextendible to a full 512-map MRD code.
+
+**Global affine span:** the [unconditional affine-span convolution theorem](affine-span-convolution-agent20.md), applied with h=4, gives dimension at least12 for the global isolate affine span. Its equality criterion requires a 4-dimensional nonsingular local matrix space lying in the annihilator of all edge-covector evaluations. For the present twists, that annihilator is exactly ker(s_pi), of dimension2 by the exhaustive homogeneous elimination above. Equality is therefore impossible: the global affine dimension is at least13. The local dimension10 and global dimension13 assertions are conditional on a completed one-high matching; they are not construction or unrestricted nonexistence claims.
+
+The improved current global graph-miss bound is 95/101. All companion results need independent review and external priority assessment; the 448-isolate completion remains unresolved.
