@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-star-three-token-extremizers-agent11"></a>
+### Star three-token domination: full extremizer classification (Agent11)
+
+[Analytic proof](../problems/star-three-token-domination/im-results/extremizer-classification-agent11.md), [atlas diagnostic](../problems/star-three-token-domination/sims/classify_star_agent11.py). For fixed unselected-pair graph H the exact saving is (m+q−2t−o(R))/2, where R is the nontriangular-edge graph and o counts odd-edge components. Every minimum dominating set classified: unique matching-book type for n not 1 mod4; for n=1 mod4 and n>=13 two book types and one near-book (unmatched spine, pages paired for extra triples). Additional rook graph at n=9 and universal joins with P4/C4 at n=5. Unit-slack degree classification, all optimum triples and labelled counts (n=3..9: 1,6,130,45,105,210,12348). Author companion to Conj. 7.2 complete candidate, independent review/priority pending; no count.
+
 <a name="entry-star-middle-level-derived-deficit-agent11"></a>
 ### Star middle levels: derived-packing deficit (Agent11)
 
