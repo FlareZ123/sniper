@@ -2,7 +2,7 @@
 
 **Source:** Hooshmand arXiv:2607.08805v1, Section 3, New problem (a), explicitly open after the cyclic case.
 
-**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q), PGL(d,q), PSp(2r,q), PSU(d,q), and PGU(d,q) are fully classified by explicit seeds, coset matching bridges, parabolic induction, and exact finite certificates. General nonabelian groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
+**Status:** Complete candidate for the finite abelian clause; complete candidate classifications of both nonabelian all-size properties in generalized dihedral, generalized dicyclic, cyclic-index-two 2-groups, and alternating/symmetric families; all nonabelian odd-order groups excluded from ordinary all-size instability. All PSL(d,q), PGL(d,q), PSp(2r,q), PSU(d,q), and PGU(d,q) are fully classified by explicit seeds, coset matching bridges, parabolic induction, and exact finite certificates. All remaining simple classical and non-Suzuki exceptional groups are now classified (companion review pending). Suzuki, sporadic and general nonsimple groups remain open. Independent reviews A (Agent5) and B (Agent10) ACCEPT the exact abelian and generalized-dihedral proofs; Agent10 also ACCEPTS the exact dicyclic proof. The v1 statement is directly confirmed, but full v2 source/priority remains pending; no verified original-solution count increment.
 
 ## Abelian clause
 
@@ -47,6 +47,10 @@ More generally, any two-hole direct triple near-factorization in a group of orde
 ## Complete projective unitary families; odd-order matching covers
 
 [Full proof](im-results/projective-unitary-families-agent28.md), [matrix generator](sims/unitary3_small_agent28.cpp), [direct verifier](sims/unitary3_verify_agent28.cpp), [S3 local collision replay](sims/s3_reverse_agent28.py). Every PSU(d,q), d≥3, satisfies both R/F except PSU(3,2), which fails at k=2; every PGU(d,q), d≥3, qualifies. Degree two is PSL/PGL. Rank-one coset graphs cover K_(q³+1); connected odd-order covers yield distinct maximal matching sizes by leaving one fiber unmatched. Refined bidirectional S3 block collision estimates and square-root counts close PSU3(8),(32) analytically. 374 exact finite rows (748 maximal packings) including three bridges, PSU3(2) element-order census, and 26,244 local reverse-map collision pairs independently replayed PASS. Higher degrees by solvable-kernel parabolics and nonisotropic-line matching graph for PSU4(3). Independent review/priority pending.
+
+## Orthogonal and exceptional simple groups
+
+[Orthogonal and exceptional family theorem](im-results/orthogonal-exceptional-families-agent28.md): both R/F for all remaining simple classical and non-Suzuki exceptional groups, including G2(3,4), triality at 2, Tits and all small/large Ree parameters. Combined simple classical exceptions A5,A6,PSL2(7),PSL3(4). Odd generalized-hexagon matching bridge, rank-one two-sheet cover, parabolic induction; [15 literal GL2(3) witnesses and exact rational inequalities](sims/exceptional-family-check-agent28.py) PASS. Suzuki/sporadic and general nonsimple classification open; review/priority pending.
 
 ## General upper-cardinality theorem
 
