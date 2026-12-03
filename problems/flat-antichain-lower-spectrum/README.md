@@ -11,3 +11,7 @@ Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal An
 [Exact spectra and general overlap-parity bounds](im-results/exact-small-spectra-agent11.md): S(7,3)={14}∪[17,30]∪{32,35}; S(8,3)=[26,63]∪{66,70}. Analytic n=8 minimum 26 via local overlap parity and full-four-set classification, 57 explicit closure witnesses [verified](sims/verify_spectra.py); high exclusions by KK (n=7) and source necessary form (n=8). Thus the first unbalanced case satisfies the proposed interval [26,58]. General efficient domination exists iff balanced odd middle levels with a Steiner S(l−1,l,2l+1); modular overlap identities give stronger bounds in unbalanced levels. Companion review/priority pending.
 
 Next: independent proof review, confirm the intended quantifier domain, and investigate n>=2l+2 beyond the exact n=8 result.
+
+## Nine-point spectrum progress
+
+[Analytic overlap theorem and witnesses](im-results/nine-point-overlap-agent11.md): 39≤min S(9,3)≤42; all 42..114 plus 116,117,121,126 attained; only 39–41 unresolved. New even-d pair-parity bound and at-most-two-partial quadruple cluster classification exclude every m≤38 and the a=20,b=19 branch at m=39. [Exact witness replay](sims/verify_nine_point.py). Independent review pending.

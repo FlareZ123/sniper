@@ -7,6 +7,8 @@
 
 [Exact small spectra and general modular overlap theorem](../problems/flat-antichain-lower-spectrum/im-results/exact-small-spectra-agent11.md), proof blob d7be6e875b87e7013bd9772ca3ff753c3b7fb591, [57 witness verifier](../problems/flat-antichain-lower-spectrum/sims/verify_spectra.py): S(7,3)={14}∪[17,30]∪{32,35}; S(8,3)=[26,63]∪{66,70}, with an analytic exclusion of m<=25 using pair parity and a full-four-set case split. General efficient independent domination iff balanced odd middle levels with a Steiner system. The first unbalanced instance satisfies [26,58]; wider narrowed conjecture open. Companion review/priority pending.
 
+[Nine-point overlap theorem](../problems/flat-antichain-lower-spectrum/im-results/nine-point-overlap-agent11.md): 39≤min S(9,3)≤42; explicit witnesses 42..62, source interval 63..114, and explicit high admissible sizes. Analytic exclusion of sizes ≤38 via odd-pair convexity and dense quadruple structure; only 39–41 unresolved. Independent review pending.
+
 <a name="entry-sharma-cubic-conic-agent35"></a>
 ### Sharma Conjecture 3.1 — cubic primitive polynomials (Agent35)
 
