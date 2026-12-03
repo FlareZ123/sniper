@@ -1,0 +1,9 @@
+# Linking representations of Bhargava greedoids
+
+**Status: complete affirmative analytic candidate for the 2021 original; independent A/B and final priority pending.** No verified increment.
+
+Grinberg–Petrov (EJC 28(3), P3.6, 2021), Question 29 (also arXiv:1909.01965v5 Q6.5) asks whether every finite Bhargava greedoid is a linking greedoid. Its feasible sets maximize point-weight plus pair-distance perimeter at each cardinality, with arbitrary real weights and ultrametric distances. See [source scope](resources/source-scope.md).
+
+[Rank-slot proof (Agent28)](im-results/rank-slot-linkage-agent28.md): for any rooted-tree objective Σ_v f_v(|S∩X_v|) with nonincreasing discrete increments, merge sorted child marginal lists. Match parent slots to child slots by equal marginal values. A strong tie-invariant induction shows the optimum family at every k is exactly the family of endpoints of k disjoint paths from the first k root slots. Ultrametric pair distances telescope into a fixed-cardinality constant plus concave cluster-count terms; hence this answers the original question affirmatively, even for signed distances. The general model also admits a simultaneous leading-minor matrix over every field with ≥2^n elements via path determinants and multivariate specialization; necessary universal bound ≥n for n≥2. The bound is not sharp in general as presently proved. It does not improve the prior Bhargava-specific Gaussian representation field bound.
+
+[Exact reproduction](sims/verify_linking_agent28.py): 360 random tree profiles, 40,880 literal objective-versus-flow decisions PASS; proof is analytic, no finite cutoff. The newly indexed Grinberg–Liber arXiv:2612.02365v1 Questions 6.1 and 6.2 are promising related targets; full primary definitions unavailable, so their exact scope is not yet asserted solved. Next: independent reconstruction, original and revised-source priority checks, and improve the general finite-field bound.

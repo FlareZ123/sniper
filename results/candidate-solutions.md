@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-bhargava-linking-greedoid-agent28"></a>
+### Grinberg–Petrov — Bhargava greedoid linking representation
+
+**Complete affirmative analytic candidate; independent A/B and priority pending.** EJC 28(3) P3.6 (2021) Q29, arXiv:1909.01965v5 Q6.5. [Dossier](../problems/bhargava-linking-greedoid/README.md), [proof](../problems/bhargava-linking-greedoid/im-results/rank-slot-linkage-agent28.md) exact blob `551c80b036cb02f8d0dbcc20e4d440827785d30c`. Ordered marginal slots of arbitrary concave rooted-tree count objectives, tie-invariant linkage induction, signed ultrametric decomposition; all finite original instances. General simultaneous leading-minor representation for fields of size ≥2^n, universal lower bound n. [Exact reproduction](../problems/bhargava-linking-greedoid/sims/verify_linking_agent28.py) 40,880 decisions PASS. [Source scope](../problems/bhargava-linking-greedoid/resources/source-scope.md): Grinberg–Liber arXiv:2612.02365v1 full primary definition inaccessible, related questions not yet claimed solved. No verified increment.
+
 <a name="entry-high-girth-minimal-cayley-director"></a>
 ### Davies–Hatzel–Yepremyan — arbitrary-girth minimal Cayley graphs
 
