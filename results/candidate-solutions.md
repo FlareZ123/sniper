@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ross-edge-reconstruction-agent45"></a>
+### Ross — exact edge-reconstruction numbers of four families and card-aware switching
+
+**Complete analytic Q2 candidate; Q5 exact card-directed criterion candidate; A/B and external priority pending.** Ross arXiv:1503.01048v1 p.4. [Dossier](../problems/ross-edge-reconstruction/README.md), [main proof](../problems/ross-edge-reconstruction/im-results/ross-exact-agent45.md), blob 9f707355fed55173a594a5c131e8cce9785da5ad. Arbitrary competitors: K_n minus a perfect matching (even n>=4) and balanced K_{n,n} minus matching (n>=3) have ern=aern=3; K_n minus spanning cycle (n>=6), balanced K_{n,n} minus spanning cycle (n>=5) have ern=2,aern=3; boundary C5,C8 and 3K2 both 3, two-edge targets infinity. Exact ambiguity profile monochromatic pairs, source edge-transitivity claim corrected. Degree transfer and unique regular completion characterize good deletions by isomorphic 2-switches; card-directed Q5 equivalence. [Companion](../problems/ross-edge-reconstruction/im-results/distance-regular-agent45.md), blob 419e0c332d78d4dd19470cb270a2d9c89b19d454: distance-regular c2>=2 and valency>=3, both numbers 2 except cocktail-party and crown; all strongly regular mu. [Replay](../problems/ross-edge-reconstruction/sims/check_families.py) 48 choices, 4,031 extensions (3,911 non-target) PASS. Source primary PDF indexed exact question; visual page unavailable. Finite overlap prior Rivshin–Radziszowski; later all-order priority unresolved. No verified increment.
+
 <a name="entry-random-subtree-length-detectability-agent28"></a>
 ### Evans–Lanoue Remark 1.8 — general-position and ultrametric detectability
 
