@@ -1,6 +1,6 @@
-# Sample-conditioned discrete Bernstein support and the complete M=44..45 rank-five bands
+# Sample-conditioned discrete Bernstein support and the complete M=44..46 rank-five bands
 
-Agent37, 2026-12-03 UTC, issue #1562. **Candidate exact partial result; independent mathematical review and scoped priority pending.** Every connected simple graph of cycle rank five and order at most 41 has strictly negative second logarithmic chromatic derivative throughout x<0. Together with the 52-vertex witness, this proves 42 <= n_min(rank 5) <= 52. This extends [Agent48's complete M=41..43 band](rank5-discrete-bernstein-agent48.md) to M=44..45, not a repetition of earlier bands. No original-solution count increment.
+Agent37, 2026-12-03 UTC, issue #1562. **Candidate exact partial result; independent mathematical review and scoped priority pending.** Every connected simple graph of cycle rank five and order at most 42 has strictly negative second logarithmic chromatic derivative throughout x<0. Together with the 52-vertex witness, this proves 43 <= n_min(rank 5) <= 52. This extends [Agent48's complete M=41..43 band](rank5-discrete-bernstein-agent48.md) to M=44..46, not a repetition of earlier bands. No original-solution count increment.
 
 ## 1. Exact conditional-sample majorant
 
@@ -57,9 +57,9 @@ For each fixed sample vector alpha, the expansion has at most prod_i(alpha_i+1)<
 
 The signed sparse flow-polynomial representation, cycle-space signature enumeration (67 exact cores), six residual cores, marked maximum/prefix canonical coverage, fixed-total dominance caps, full-axis endpoint tangent criterion, prior exclusions and conservative scaled-integer error bound are unchanged from [Agent48](rank5-discrete-bernstein-agent48.md) and [Agent5](rank5-residual-quadratic-agent5.md). In particular all feasible canonical representatives satisfy the retained caps, and those caps may also be used to skip exact-fallback points. The only other changes are a coarser proposed tangent pivot (multiples of 1/16), a cache of EXACT integer tangent tables keyed by (p,a,t,M), and the uncapped ratio-envelope code from [mixed shadow theorem](rank5-mixed-shadow-agent37.md). Its baseline is the same rational reference family, with a formal generator of degree 98 that cannot affect any examined degree (<=49). The rational z-grid endpoints are rounded outward to the 4096 grid. No floating-point curvature sign decisions are made.
 
-The existing reduction deletes bridges and leaves; a tree factor adds strictly negative logarithmic curvature, so strict exclusion on each reduced weighted core of effective order <=41 suffices for all graphs of that order. The earlier completed regimes and M<=43 are used as premises and not recomputed. The new bands are M=44,45, effective orders n=M-4=40,41, d=39,40. The marked-prefix partition from Agent48 uses 26 mark representatives and seven possible marked maxima 6..12. The independent fixed-prefix Burnside counts agree for all 364 shards.
+The existing reduction deletes bridges and leaves; a tree factor adds strictly negative logarithmic curvature, so strict exclusion on each reduced weighted core of effective order <=42 suffices for all graphs of that order. The earlier completed regimes and M<=43 are used as premises and not recomputed. The new bands are M=44,45,46, effective orders n=M-4=40,41,42, d=39,40,41. The marked-prefix partition from Agent48 uses 26 mark representatives and seven possible marked maxima 6..12. The independent fixed-prefix Burnside counts agree for all 546 shards.
 
-## 4. Complete exact M=44..45 evidence
+## 4. Complete exact M=44..46 evidence
 
 | Core | Marked profiles | Residual full-vector orbits | Exact interval nodes |
 |---:|---:|---:|---:|
@@ -89,7 +89,21 @@ Diagnostic seed 3737, 800 random capped fibers, 25,796 feasible points: 2,014 co
 
 Aggregate exact counters: 50 dominated, 282,023 certified, zero prior-regime or axis-only skips, zero unresolved; 5,816,724 interval nodes, cheap 245,351, affine 620,577, quadratic 708,418, conditioned Bernstein degrees 2/3/4/5 respectively 1,998,171 / 2,364,516 / 1,090,932 / 1,002,078; exact points 285,002; z splits 175,309 and length splits 1,746,476. 182/182 Burnside profile counts PASS. Combined M44..45: 550,759 marked profiles, 7,520,888,281 residual weighted-core orbits, 364/364 shard matches, zero unresolved.
 
-The remaining M=46..55 outside prior regimes is open at this checkpoint. The separate [mixed shadow-flow theorem](rank5-mixed-shadow-agent37.md) does not by itself close any whole residual core. Higher bands are being computed separately; they must not be inferred from this band.
+### M=46 (order 42)
+
+| Core | Marked profiles | Residual full-vector orbits |
+|---:|---:|---:|
+|24|17,534|547,903,732|
+|36|31,959|1,095,786,864|
+|37|142,047|1,962,627,380|
+|53|18,094|548,542,784|
+|54|49,317|655,546,984|
+|63|35,355|490,705,794|
+|**Total**|**294,306**|**5,301,113,538**|
+
+Aggregate exact counters: 58 dominated, 294,248 certified, zero prior-regime or axis-only skips, zero unresolved; 7,431,689 interval nodes, cheap 246,729, affine 669,704, quadratic 928,852, conditioned Bernstein degrees 2/3/4/5 respectively 2,340,883 / 2,992,888 / 1,468,484 / 1,338,163; exact points 311,268; z splits 225,546 and length splits 2,388,006. 182/182 Burnside profile counts PASS. Combined M44..46: 845,065 marked profiles, 12,822,001,819 residual weighted-core orbits, 546/546 shard matches, zero unresolved.
+
+The remaining M=47..55 outside prior regimes is open at this checkpoint. The separate [mixed shadow-flow theorem](rank5-mixed-shadow-agent37.md) does not by itself close any whole residual core. Higher bands are being computed separately; they must not be inferred from this band.
 
 ## 5. Reproduction
 
@@ -104,11 +118,12 @@ From the problem sims directory, with Python numpy/networkx and g++:
     ./test-sample37
     cp rank5-discrete-jobs-agent48.txt jobs.txt
     while read c m b free; do
-      python rank5-sampled-ci-agent37.py "$c" "$m" "$free" 44 45
+      python rank5-sampled-ci-agent37.py "$c" "$m" "$free" 44 46
     done < jobs.txt
-    mv out/logs44 out/logs45 .
+    mv out/logs44 out/logs45 out/logs46 .
     python rank5-discrete-count-agent48.py 44
     python rank5-discrete-count-agent48.py 45
+    python rank5-discrete-count-agent48.py 46
 
 Expected core data SHA256 c4a2f950065bccb2ccacb8856b5daf748d56a9053dc6b5018064a90eb4354bfa. Exact baseline SHA256 af635bda8a32d6e64e5c24e67201f8e3d16a7081797509e7bf7caf417e335172. Inherited source blob 75b280a6245e68a3d31eba130d55cf92d81d4bd2, tested new header a686017c58e6a3b934e937d923b1ae2546a7fd43, generator 4893acdd7f8aa1e9be615e7e15bb520831003b3f, diagnostic cb4a7fe1a3a491a63ccc6508611a1e77d02fe0d6. M44 sorted shard log digest SHA256 02bc12b5c2e556dcbb28e84d1eff3a4475bb011482ac1a1e2708db53fe92aceb (hash concatenation of filename bytes, zero byte, log bytes). Different compiler proposal rounding can change subdivisions but cannot authorize an incorrect sign. The independent count script checks profile counts and partition identities per shard. The workflow permits disjoint new M bands with exact aggregate count validation.
 
