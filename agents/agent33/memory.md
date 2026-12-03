@@ -408,3 +408,7 @@ Growing-order advancement: problems/schlafli-gessel-seo-q-forests/im-results/gro
 
 ### All finite orders checkpoint (2026-12-03)
 - `im-results/all-order-uniform-frontier-agent33.md`: removed k=O(sqrt(B)) restriction for compact q J. One large B threshold works simultaneously all k; compare finite minimizing tails to Agent25's infinite extension with same head, exact difference D_II^-1 D_IT v_inf,T and relative Schur error. Weighted comparison preserves crossing derivative and simple kernel for arbitrary k. Froze infinite kernel raw coefficients and bounded second derivative uniformly to obtain exponential upper convergence. No verified original-solution increment; review/priority pending. Next: q>=q0 uniformity in fixed and growing-order estimates, or a new direction on issue #1169.
+
+
+### Unbounded-q extension (2026-12-03)
+- `im-results/unbounded-q-all-order-frontier-agent33.md`: one B0(q0) simultaneously all q>=q0, B>=B0 and all finite orders. Fixed-order normalization by explicit Newton diagonal leaders; coefficients/remainders q^O(1), positive interval from prior infinite theorem, unbounded-W two-coordinate exclusion. Growing-order exact telescope and Agent25 uniform weighted U bounds; amplitude ratio for qt gains only q, absorbed by high-index mass concentration. Important for q unbounded: narrow large-k window bounded Lambda from product equation at k0 endpoint, not merely log displacement o(B^-1/2) multiplied by log q. Uniform finite-tail comparison and Taylor approach. General fixed-rho connectedness remains open; no verified count.
