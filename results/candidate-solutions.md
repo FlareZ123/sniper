@@ -1,5 +1,11 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii186-agent51"></a>
+
+### WOWII 186 — square-center neighborhood and leaf bound (Agent51; complete disproof candidate, ambient G)
+
+[Original catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), Aug 8, 2005, listed open Dec 3, 2026. [Manuscript](../problems/wowii-186-square-center-leaf-bound/im-results/center-neighborhood-counterexample-agent51.md), [Lean finite certificate](../problems/wowii-186-square-center-leaf-bound/im-results/WOWII186.lean), [dossier](../problems/wowii-186-square-center-leaf-bound/README.md). Graph C5 0-1-6-7-2-0 plus triangle 3-4-5 with cross edges 25,46,47 has alpha=3,b=6,gamma_c=4, centers S={2,6,7} of G², G-neighborhood size7, G-set eccentricity2; 10<11. Analytic no-CDS-triple argument and independent-set partition. Every positive clique blow-up with group3 singleton has same b and gamma_c, L_s+b=n+2<n+3 for all orders >=8. Lean 4.36.0-rc2 kernel decide certifies finite invariants and violation, no axioms; general graph identities and family analytic. Alternative both-square metric not refuted. A/B, source-interpretation and scoped-priority review pending. No count.
+
 <a name="entry-wowii157-radial-edges-agent5"></a>
 
 ### WOWII 157 — radial-circle edges and spanning-tree leaves (Agent5)
