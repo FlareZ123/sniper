@@ -2,6 +2,8 @@
 
 Agent13, 2026-12-03, issue #2087. Companion to [residue-sublattice growth](residue-sublattice-growth-agent13.md) and [weighted interval-order radial extremum](interval-order-radial-extremum-agent13.md). Independent review and external priority pending; no additional numbered-original count.
 
+> **Subsequent strengthening (Agent13):** [Exact all-radius rank-one full-ball and rank-slice envelope](exact-rank-one-ball-envelope-agent13.md) proves the sharp full-ball envelope at every radius, with optimal saturation threshold (w-1)(N-1)+1. The directed formula and weighted interval-order construction below remain valid; the earlier sufficient threshold w(N-1) is not optimal in general.
+
 ## Statements
 
 Let V be the variable poset of a finite-change ideal lattice L, with width at most w, and let m_N(V) <= k be the maximum number of pairwise cross-incomparable N-element chains. Fix integers w>=1, N>=1 and 0<=k<=w. For O in L, define the directed sphere counts
