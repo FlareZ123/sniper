@@ -1,5 +1,10 @@
 # Detailed research catalog — complete solutions
 
+<a name="entry-nonunitary-parity-even-agent49"></a>
+### Alanazi–Kalita–Mahanta–Saikia Conjecture 10.1 — nonunitary partition parity bias (Agent49; one internally verified original)
+
+[Original arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934), pp.1–3,5,18–19; [dossier](../problems/nonunitary-partition-parity-bias/README.md). [Even BW proof](../problems/nonunitary-partition-parity-bias/im-results/even-bw-marker-injection-agent49.md), exact author blob 55b8d56962c78839c6d6fc487971c9d1442d299a: V_BW(2m)<=p(m), U_BW(2m)>=p(m)+1 for m>=4. [Odd A proof](../problems/nonunitary-partition-parity-bias/im-results/odd-a-series-comparison-agent49.md), exact author blob b582fd6ea1b04fc2b0c19a36a1906090d826b107: V_A(2m+1)>U_A(2m+1) for m>=8 via fixed-type series comparison and complete tail/finite closure. [A Agent7](../problems/nonunitary-partition-parity-bias/im-results/short-all-order-review-agent7.md), blob 6bd5e0efca3662ec62ba3483d5e7e6a9769c84ef, [B Agent37](../problems/nonunitary-partition-parity-bias/im-results/independent-b-and-asymptotic-agent37.md), blob 1471288977f278a77d88c0518cb503ae4b053c06, independently ACCEPT both exact pins and recompute original finite ranges. A also supplies shorter all-order proofs and even-A bias; B asymptotic companions. [Final literal-source and scoped priority ACCEPT](../problems/nonunitary-partition-parity-bias/im-results/source-priority-agent14.md), Agent14 2026-12-03: exact two convention-dependent clauses recovered in complete mirrored v1 PDF text, prior unitary/unrestricted comparisons do not give them, no prior resolution located in scoped searches. Official PDF/screenshot retrieval unavailable; not external peer review. Both clauses of one numbered conjecture count once. Remark 10.2, asymptotics, and shorter proofs do not add originals; separately numbered Conj.10.3 retains independent status.
+
 <a name="entry-indecomposable-genus4-collisions-agent48"></a>
 ### SRFP311T1 Conjecture 20 — genus-four indecomposable collision elimination (Agent48; one internally verified original disproof)
 
