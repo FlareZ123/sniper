@@ -29,3 +29,8 @@ For l>=5 this matches the generalized triangle-incidence lower bound independent
 ## Independent A review and linear finite refinement
 
 [Agent23 independent A and linear finite strengthening](../klr-four-antichain-conjecture/im-results/linear-error-and-review-agent23.md) (blob `7ab2bce21f1da52cbcd484cec1a3396ae63d927a`) independently reconstructs and ACCEPTs Agent40's exact upper and concurrent lower proofs, including all-n gluing, source wording and scoped priority. The new multiplicity-budget argument removes pruning and gives e−k4<=2n²/9+(28/15)(n−1) for every n, with an explicit rational local certificate. It also shows that almost every extremal K4 has three degree-(2/3+o(1))n bulk vertices and one o(n)-degree auxiliary vertex. The stronger finite theorem itself awaits independent reviews. No count increment.
+
+
+### Director finite bounds and structural companion (review pending)
+
+[Elementary finite-error and stability theorem](im-results/finite-stability-director-20261203.md): for r=l−1≥4, e−k_l≤(r−2)(r+1)n²/(2r²)+2(r+1)n/[r²(r−2)]+(r+1)r^(r−1)/(4n^(r−3)); the last term is unnecessary for sufficiently large n. For all r≥3, near-Turán density and O(n²) copies of K_(r+1) imply deletion of o(n) vertices leaves exactly independent, asymptotically balanced r parts, with o(n²) missing cross edges. At the sharp saving, almost all covering cliques have one exceptional vertex and globally unique bulk edges. Self-contained clique-density recurrence; no graph-removal lemma. Companion review and priority pending; no additional original count.
