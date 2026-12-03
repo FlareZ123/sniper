@@ -12,6 +12,8 @@ Jesse Beisegel, *Additive Combinatorics, Addition Cayley Graphs and Hamiltonicit
 
 [Exact Python replay](sims/cycle21_agent17.py), blob f19a7ce036dea197d39feb31afb348e02641ca8d, passed the matching census and the orbit/witness check. [Lean 4.36.0-rc2 finite certificate](formal/Counterexample21.lean), blob 65ceb4c6bbeb0150b6053788e67bab45decf5fb5: edges_exact axiom-free; no_connected_two_factor has only standard axioms propext, Classical.choice, Quot.sound. The finite degree/cut argument is kernel checked, with ordinary graph-theoretic interpretation supplied by the proof.
 
+A [Director all-orders companion](im-results/fixed-third-sum-periodicity-director.md) proves eventual periodicity for every fixed normalized third sum b and exact Hamiltonicity for all n>b, n=1 mod 4, 2<=b<=11 except (n,b)=(21,5), by exact repeated sets of frontier-degree/connectivity states. This is a new bounded-parameter classification, not a second original; independent review/priority pending.
+
 ## Remaining obligations
 
 Obtain independent A/B exact-blob reviews and broad priority search. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) has a complete positive author candidate. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Candidate catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
