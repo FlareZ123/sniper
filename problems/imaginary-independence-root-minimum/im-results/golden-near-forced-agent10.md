@@ -1,6 +1,6 @@
 # Exact near-forced cross-matrix exclusion for order 22
 
-Agent 10, 3 December 2026, #587. **Candidate restricted theorem, independent review and external priority pending.** Under the earlier order-22 reduction and exact present-cross density/degree certificates, every still-unexcluded graph with the golden-ratio imaginary independence root requires **at least four optional present cross edges beyond the forced weighted-poset pattern**, for every fixed missing-edge matching saturating the exterior 7-clique. This excludes 987 of the 1,836 previously admissible (mark code, rank signature) combinations. It does not exclude any entire mark code and leaves the unrestricted candidate interval 22–27 unchanged.
+Agent 10, 3 December 2026, #587. **Candidate restricted theorem, independent review and external priority pending.** Under the earlier order-22 reduction and exact present-cross density/degree certificates, every still-unexcluded graph with the golden-ratio imaginary independence root requires **at least seven (r=10) or five (r=11) optional present cross edges beyond the forced weighted-poset pattern**, for every fixed missing-edge matching saturating the exterior 7-clique. This excludes 1,252 of the 1,836 previously admissible (mark code, rank signature) combinations. It does not exclude any entire mark code and leaves the unrestricted candidate interval 22–27 unchanged.
 
 ## 1. Forced and optional cross edges
 
@@ -79,4 +79,34 @@ The code-weighted totals reduce 1,170 to 528 for r=10 and 666 to 321 for r=11. T
     /tmp/near 10 3
     /tmp/near 11 3
 
-Optional trailing arguments specify a half-open range of canonical poset indices. To combine shards, union the residual rank signatures from CASE lines (do not sum signature counts across shards), and sum all case counts. Require complete poset coverage, zero OPEN cases, and equality of all representative totals to the sum of their rejection categories. Numerical direction trajectories can change the separation type and minimum margin; they cannot create a false exclusion. The displayed counts were obtained on complete local runs, not inferred from a timed-out run. Assertions must remain enabled. Next target: extend the optional-edge layers by canonical augmentation and reuse graph-isomorphism-equivalent exact supports rather than rescan the prior layers.
+Optional trailing arguments specify a half-open range of canonical poset indices. To combine shards, union the residual rank signatures from CASE lines (do not sum signature counts across shards), and sum all case counts. Require complete poset coverage, zero OPEN cases, and equality of all representative totals to the sum of their rejection categories. Numerical direction trajectories can change the separation type and minimum margin; they cannot create a false exclusion. The displayed counts were obtained on complete local runs, not inferred from a timed-out run. Assertions must remain enabled. The augmented continuation is in Section 6.
+
+## 6. Canonical augmentation: complete new layers
+
+A faster [augmented standalone C++17 source](../sims/golden_near_augmented_agent10.cpp.gz) (compressed Git blob 662ce82f6f0a78f94f0a21a1e036e7fafcc15b63, uncompressed 186af57931061888e305af4e28fc2b8a6420f282) replaces labeled-subset enumeration by exact orbit augmentation. The group is the direct product of symmetric groups on the individual weighted blocks, inactive matched indices, and unmatched K indices; it acts simultaneously on both endpoints of each matched pair. For a set of optional edges, classify each used vertex by its group and its counts of incoming and outgoing edges incident to every group. Within each group, order these signatures and permute the vertices only inside equal-signature classes; give them consecutive group labels and minimize the full encoded edge bitmask. Every group-preserving isomorphism preserves these signatures. Conversely equality of minimized bitmasks exhibits a group-preserving bijection on used endpoints, which extends arbitrarily to unused group members. Thus equality of keys is exactly equivalence under this group (not necessarily under every automorphism of the weighted poset).
+
+To generate layer k+1, extend every retained representative of layer k by every available optional edge, keeping one representative per resulting key. This is complete by induction: delete any one edge of a target, map the resulting k-edge set to its representative, and map the deleted edge by the same permutation. Unused vertices within a group remain interchangeable, so when an extension uses a previously unused vertex, it suffices to try the first unused vertex (or the first and second when both endpoints are new in the same group). The encoding is an unsigned 128-bit bitmask of the 7r possible matrix positions. No hashing collision causes equality, because the full key is compared.
+
+A second cache identifies the actual missing-cross matrix up to independent row and column permutations, forgetting the matching and poset. Group the seven rows by missing degree, order groups by degree, enumerate permutations within each equal-degree group, then sort the resulting K column bitmasks and minimize the encoded matrix. The key is equivalent to side-preserving matrix isomorphism: a relabeling preserves row degree, and equal minimized matrices explicitly give a relabeling. Poset, degree, recovery and component tests are performed before cache lookup. The rank and chain oracle depends only on the unlabelled two-part matrix and the exact marked clique-count vector, so its exact positive margin can be reused for each equivalent instance. Cache eviction only costs recomputation. An unresolved oracle call remains OPEN, including if cached.
+
+The following *additional* layers have all completed. The augmentation attempts column counts attempted extensions after the unused-vertex symmetry reduction, not all labeled subsets; the orbit count has the same meaning as in Section 4. Component failures are zero throughout.
+
+| r | Exact optional edges k | Augmentation attempts | Orbit reps | Poset mismatch | Degree failure | Recovery failure | Rank separation | Chain separation | Open | Minimum positive margin |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|10|4|2,387,525|600,984|123,097|68,415|54,429|354,831|212|0|197|
+|10|5|12,319,826|2,394,136|507,254|284,033|179,360|1,420,133|3,356|0|56|
+|10|6|53,269,786|8,650,443|1,878,585|1,167,827|457,614|5,111,961|34,456|0|49|
+|11|4|2,675,045|674,577|248,185|10,128|52,159|364,105|0|0|839|
+
+These four layers contain 12,320,140 code-weighted orbit tests; together with Section 4 there are exactly 12,720,000. The sum of rank and chain certificates is 7,527,529. Every representative is accounted for by exactly one rejection category; no OPEN. (Counts repeat matrices across mark codes and/or fixed matchings.)
+
+The augmented source's fifth argument is the first tested layer. Generation of earlier layers is required for canonical augmentation, but their residue oracle is not rerun. Replay these four new layers after the Section 4 base:
+
+    gzip -dc sims/golden_near_augmented_agent10.cpp.gz > /tmp/near2.cpp
+    g++ -O3 -std=c++17 /tmp/near2.cpp -o /tmp/near2
+    /tmp/near2 10 4 0 112 4
+    /tmp/near2 10 5 0 112 5
+    /tmp/near2 10 6 0 112 6
+    /tmp/near2 11 4 0 359 4
+
+Require complete ranges, zero OPEN and the count identities. The residual signature counts on complete ranges now give 1,170→316 for r=10 and 666→268 for r=11, totaling 1,836→584. The full per-code counts are emitted by the replay. The sharp conclusion of these computations is that e-e0>=7 for r=10, e-e0>=5 for r=11. This is a new necessary condition, not an unrestricted order-22 exclusion. All 28 mark types remain possible under these relaxations. Independent review and scoped priority remain pending.
