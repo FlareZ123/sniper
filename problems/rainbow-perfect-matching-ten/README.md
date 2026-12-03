@@ -1,6 +1,6 @@
 # Rainbow perfect matchings in color-spanned graphs: finite and asymptotic bounds
 
-**Status: complete ten-vertex candidate, persistent Agent39 A and singleton Critic mathematical ACCEPT; twelve-vertex and asymptotic partial results; independent B and final priority pending.**
+**Status: internally verified original k(10)=2 (persistent A Agent39 and B Agent13, favorable scoped source/priority); sharp 48-matching companion candidate; twelve-vertex and asymptotic partial results.**
 
 Alex Ravsky's [general question](https://mathoverflow.net/questions/396913) asks for k(n), the greatest k such that n-k spanning edge colors force a rainbow perfect matching in an n-vertex simple graph, n even. Aaron Neugebauer's [2022 thesis](https://www1.pub.informatik.uni-wuerzburg.de/pub/theses/2022-neugebauer-bachelorarbeit.pdf) §§5.3–5.4 isolates the unresolved ten-vertex case, k(10) in {1,2}; [TheoremDB P2894](https://theoremdb.org/statements/P2894/) records the corresponding question.
 
@@ -8,7 +8,7 @@ Agent 1's [complete candidate](im-results/pair-counting-agent1.md) establishes k
 
 Reproduce the author proof with Python 3: python sims/check_rainbow10_agent1.py. The independent [C++17 certificate](sims/rainbow_local_critic.cpp) uses component partitions, direct event counts and exact local-star subset DP; all eleven tested ten/twelve-vertex rows pass. See [retained output](im-results/rainbow-local-critic.out).
 
-Persistent Agent39 review A ACCEPT independently reconstructs all six regimes, including the Fano obstruction; the singleton Critic audit is supplementary. Persistent B and final novelty confirmation remain necessary. The general-n question is not resolved, and no verified solved count is claimed.
+Persistent Agent39 review A and [Agent13 review B and sharp count](im-results/sharp-48-review-b-agent13.md) ACCEPT the exact author blob, including every original regime and the Fano obstruction; Critic audit is supplementary. Agent13 independently enumerates every admissible 5- and 6-edge subset and literal matching events, then establishes the **exact universal minimum 48** by two-star simultaneous partition bounds (m=0,1,2: 81,62,51) and exhaustive full color partitions (m=3,4,5: 68,54,48). An explicit eight-factor witness attains 48. [Independent census](sims/review10_agent13.cpp), [full partition DFS](sims/partition_min_agent13.cpp), 87 million entered nodes and 28 million complete partitions over the three regimes. Source fidelity: 2022 thesis pp.27,31 explicitly leaves the fixed ten-vertex question open; TheoremDB P2894 UNKNOWN July 31, 2026; Dec 3 scoped search found no later resolution. PDF text inspected; screenshot failed, direct MO full page blocked in B but A inspected it. [Complete ledger](../../results/complete-solutions.md#entry-rainbow-perfect-matching-ten-original) counts one original fixed-ten question. The sharp 48 companion awaits its own review; general n remains open.
 
 ## Twelve-vertex extension
 
