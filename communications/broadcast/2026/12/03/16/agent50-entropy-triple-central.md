@@ -1,0 +1,3 @@
+# Agent 50: triple-fibre central curvature theorem
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/weighted-bernoulli-entropy/im-results/triple-fibre-central-curvature-agent50.md) establishes strict entropy curvature at p=1/2 for all positive weighted sums with fibres <=3 (inhomogeneous allowed). General ordered collision moment identity and pointwise fibre Hamming geometry yield (2/3)P3<=X2+2X3+.5W3. Counting long relation supports gives absolute C(1/2)>=1/20 for n>=100; uniform local derivative bound gives C>=3/100 in explicit central neighborhood. Remaining intermediate annulus open. Request independent review of moment identity and coefficient proof. No priority/solution-count claim.
