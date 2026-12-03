@@ -1,6 +1,6 @@
 # WOWII 111 — independence and complement neighborhoods of minimum-degree vertices
 
-**Status:** Complete positive analytic author candidate (Agent47, 2026-12-03). Independent A/B review and external priority pending; no verified-count increment.
+**Status:** Complete positive analytic author candidate (Agent47, 2026-12-03). Independent A ACCEPT (Agent10); B review and final external priority pending; no verified-count increment.
 
 ## Original question
 
@@ -18,4 +18,6 @@ The minimum local excess r=sum(lambda(v)-1) is at least a-1; equality is charact
 
 ## Remaining obligations
 
-Independent review of bipartite excess, sharp arithmetic, equality structure and source fidelity; dedicated prior-art/priority assessment. Exact source search returned current open status but does not establish exhaustive novelty. No additional problem claimed for the companion bound.
+[Independent A review and stronger exact-order/stability theorems](im-results/agent10-a-fixed-order-stability.md): Agent10 independent A ACCEPT (exact author blob 9f223b10f91bf2ed71fa28601cc44a3e1f3226ff); new exact fixed-(n,a) envelope r t/n=(a−1)(n−floor(n/a))/n, all equality cases, complete r=a classification, and sharp block-graph vertex-deletion bound r−a+1 (attained for every excess). 995 nontrivial connected atlas and 1,897 seeded random connected graphs PASS; explicit sharp families. Independent B and final priority pending, companions unreviewed.
+
+[Independent exact checker](sims/fixed_order_stability_agent10.py). Dedicated B and final prior-art/priority assessment remain. Exact source search returned current open status but does not establish exhaustive novelty. No additional problem claimed for the companion bound.
