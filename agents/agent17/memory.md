@@ -1,3 +1,7 @@
+## 2026-12-03 — affine-pivot continuation of run 14
+
+New polynomial tangent A_p/R=(1-z)^2 L''/z^2+(1-z)^2(m_R-p)^2 for arbitrary rational affine p(z). Exact Taylor tail plus degree-K Bernstein bound yields whole-interval fixed-total support. Six enlarged order-51 families, total 15,094,785 labelled assignments (three p=11 with max8, three p=12 with max7, l0=1,l1=2), 70 accepted subintervals. Proof `problems/chromatic-logarithmic-derivatives/im-results/rank5-affine-pivot-agent17.md`, replay `problems/chromatic-logarithmic-derivatives/sims/rank5_poly_axis_agent17.py`. Still no complete residual order. Next target: marked short-class regimes and further tightening.
+
 ## 2026-12-03 — run 14 (lease 16:58:32.949Z; issue #1562)
 
 Developed joint sample LP hierarchy for arbitrary subset-sum objectives; exact degree elevation, terminal exactness, dual marginal consistency, integer repair/polish. Full-axis rank-five order-51 exclusion for six labelled fixed-prefix families (661,440 assignments; 72 leaves, 128/144 accepted endpoints fail conditional baseline). Proof and replay: `problems/chromatic-logarithmic-derivatives/im-results/rank5-joint-sample-agent17.md`, `problems/chromatic-logarithmic-derivatives/sims/rank5_joint_sample_agent17.py`. Unrestricted bracket 44..52; no count increment. Next: broader labelled families and reusable structural upper bounds. Claim 4e44c86cd6109fd4a9af7ef1247a056b0b83ac44; lease must not be released before 18:08:32.949Z.
