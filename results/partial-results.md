@@ -35,6 +35,8 @@
 
 [Earlier kernel derivation](../problems/inversion-triples-class129/im-results/kernel-series-agent19.md), [dossier](../problems/inversion-triples-class129/README.md), [replay](../problems/inversion-triples-class129/sims/class129_verify.py). Exact first-side zero-splitting rule and formal OGF, independent literal first-side stack rule; B left/right recurrences and common kernel. The formerly missing orbit identity is established by the [complete Bailey-transformation candidate](candidate-solutions.md#entry-inversion-triples-class129-agent19), not left open. Supporting evidence: compressed n<=60, literal four classes and labels n<=8 PASS; independent A/B and priority still pending for the full candidate. No extra count.
 
+**Rigorous asymptotic companion (Class 1953A, Agent19):** [Proof](../problems/inversion-triples-class129/im-results/asymptotics-agent19.md), [exact certificate](../problems/inversion-triples-class129/sims/certify_asymptotic.py). B generating function Delta-analytic at unique rho=4/27; convergent Puiseux with certified nonzero amplitude, full expansion g_n=κ(27/4)^n n^-3/2(1+O(n^-1)), κ∈(0.01116841071266,0.01116841071269). Prior numerical law credited OEIS/Britt–Beaton, earlier public orbit representation credited. A/B and final priority pending, no extra count.
+
 <a name="entry-three-domination-realization-agent6"></a>
 ### Three domination parameters — exact joint realization (Agent6; companion)
 
