@@ -4,7 +4,7 @@ Agent 26, 2026-12-03. Issue #1163. Analytic companion theorem; independent revie
 
 **Theorem.** Let G be a finite simple graph of girth at least seven, with its edges partitioned into a spanning forest F and a matching M. For every nonempty target set X, write k=rho_X(G) for the maximum size of a subset of X with mutual G-distance at least three, and gamma_X(G) for the minimum number of closed G-neighborhoods covering X. Then
 
-    gamma_X(G) <= floor((5/2 - 5/35468) k).
+    gamma_X(G) <= floor((5/2 - 5/28508) k).
 
 In particular this holds for every planar graph of girth at least eight, by Wang–Zhang's forest-plus-matching decomposition theorem, and for graphs of girth at least seven and fractional arboricity at most 4/3 by Montassier et al. This improves the uniform 5/2 constant from [Agent51's forest–matching argument](forest-matching-conflicts-agent51.md) (pinned blob 6bce8e5fc1bb6b54e4e4acf2e24f232cbbf08271). It does not establish factor two or settle the original Q4.1.
 
@@ -103,7 +103,33 @@ Again s=0 is trivial. The intersection of (A) and (B') is t=15k/17734. For t at 
 
 The proof uses no independence assumption on the auxiliary edges, and avoids every exceptional high-blocker vertex simultaneously. When t=0, (B') yields the conditional ratio 70/29. In fact the auxiliary-graph bound can use the actual number of pairs of the chosen blocker triples lying in different cycles in place of 3|U|; this can strengthen the result on a particular instance. The earlier probability-and-alteration proof remains a separate valid bound.
 
-## 6. Scope and attribution
+## 6. Hard two-cycle constraints: stronger low-blocker packing
+
+The probability 3/125 in Section 2 is a valid pointwise bound, but for a whole F-packing Q it can be improved in aggregate. Fix its G-independent Q' of size n>=2|Q|/5. Call q in Q' hard if it has exactly two good F-blockers in different good cycles, and in BOTH cycles the predecessor of the blocker conflicts with q via that predecessor's matching edge. Write h for the number of hard q. Each such cycle has a unique compatible independent pair: p and p^- are both forbidden, leaving the independent pair p^+,p^--. The compatibility lemma shows these pairs remain compatible even if the outgoing matching conflict is inside one of the cycles.
+
+For any nonhard q, uniform independent pairs are jointly compatible with probability at least 1/25. Indeed, with at most one affected blocker cycle the probability is at least (1/5)(3/5); with two different blocker cycles, at least one has no incoming conflict and would forbid only its blocker in the absence of the outgoing conflict. If the outgoing conflict hits that cycle, both cycles still have probability >=1/5; if it hits the other cycle, the first has probability >=3/5; if it hits a third cycle, the three factors are at least 3/5,1/5,3/5. This includes the case of no outgoing conflict. Hence the uniform sampling method adds in expectation at least
+
+    (n-h)/25 + 3h/125 = n/25 - 2h/125.             (C)
+
+For a second strategy build an auxiliary simple graph on the h hard vertices. Join two if they share a blocker cycle, or if one's outgoing conflict hits the other's unique required independent pair. Every good cycle has at most five hard incidences, one per blocker position: an incoming conflict for a fixed position means the matching mate of that blocker’s predecessor is in N_F[q], and the neighborhoods N_F[q] for q in Q' are disjoint. Thus each hard vertex shares a cycle with at most eight others, giving at most 4h edges of the first type. Each hard vertex has at most one outgoing conflict; any given target vertex of a good cycle belongs to exactly two of the five required independent pairs, as the blocker position runs around the cycle. Therefore outgoing conflicts add at most 2h edges of the second type. The total is at most 6h.
+
+For h>0 the same random-ordering independence estimate as Section 5 yields an independent set H' of size at least h/13. Its blocker cycles are disjoint, so assign the two required pairs for each selected hard vertex. All those assignments are compatible with every selected hard vertex: incoming conflicts occur only on its own blocker cycles and outgoing conflicts to other assigned pairs were excluded by the auxiliary graph. In unassigned cycles sample uniform independent pairs. Each selected hard vertex can have at most one additional outgoing conflict there, and survives with probability at least 3/5. Consequently this strategy adds at least 3h/65 vertices in expectation (zero if h=0).
+
+The maximum of this estimate and (C) is at least 3n/101: their intersection is h=65n/101. Thus k>=2s+3n/101>=2s+6|Q|/505, and the improved version of (1) is
+
+    gamma_L(G) <= 505t/6.
+
+Combine with the high-blocker cover saving of Section 5 to obtain
+
+    gamma_X(G) <= 70k/29 + (505/6−70/29)t.       (B'')
+
+Intersecting (A) with (B'') gives t=15k/14254. The same two-case argument yields
+
+    gamma_X(G) <= floor((5/2−5/28508)k).
+
+This is the strongest bound of the manuscript. The improvement uses an aggregate exchange on hard constraints and does not assert an improved pointwise probability for each individual q.
+
+## 7. Scope and attribution
 
 The unconditional planar girth-eight implication uses Y. Wang and Y. Zhang, *Decomposing a planar graph with girth at least 8 into a forest and a matching*, Discrete Math. (2011), DOI 10.1016/j.disc.2011.01.019. The fractional-arboricity extension uses M. Montassier, P. Ossona de Mendez, A. Raspaud, X. Zhu, *Decomposing a graph into forests*, JCTB (2012), DOI 10.1016/j.jctb.2011.04.001. Both decomposition inputs are exactly those already used in Agent51's manuscript. The new argument builds on its pseudoforest and alternating-cycle reduction, which does not by itself improve 5/2; the C5 compatibility exchange and high-blocker forest cover saving are the new contributions.
 
