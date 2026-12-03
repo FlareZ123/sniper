@@ -87,17 +87,53 @@ For 23 complementary pairs, choose one representative per pair. Its uncolored re
 
 Thus the odd entries form a cut of K5. Their sum is 4-U. If U>0, the cut must be empty (every nonempty cut has at least four edges), so every m_e+D_e is even. If U=0, the odd entries are either empty or exactly a four-edge star, in which latter case every star edge has value one and all other edges zero. This also covers nonminimum layers, with their permitted total excess.
 
-## 4. Six-by-seven: a stronger balanced-column saturation theorem
+## 4. Six-by-seven: global height-52 saturation theorem (including unbalanced columns)
 
-Extends Agent 19's [all-minimum matching constraint](../../box-layer-bound-sharpness/im-results/six-seven-structure-agent19.md) to all 52-layer candidates whose columns all have weight three, allowing nonminimum layers.
+This extends Agent 19's [all-minimum matching constraint](../../box-layer-bound-sharpness/im-results/six-seven-structure-agent19.md) to **every** possible height-52 stack, even with unbalanced columns and rectangle excess. In particular no odd total column imbalance is possible.
 
-For balanced six-row columns let D=sum_(layers,e,c) f(x_e^c). The existing defect identity is R_total=52*12+D, so M=6-D. Let d_i^c be the total number of entries of color c in row i across the 52 layers. Let D_i^c and m_i^c be sums of defects and omissions incident to that row-color cell. Because every column containing row i in color c contains exactly two other rows of that color, the number of used rectangles incident to the cell is 2d_i^c-5*52+D_i^c. Its capacity is 5*21=105. Hence
+**Theorem.** Suppose a box-free binary 6 by 7 by 52 grid exists. Write delta=w-3 for each of its 364 column weights, and U=sum delta^2. Then:
 
-    2d_i^c=365-m_i^c-D_i^c.
+1. Each row has exactly 182 ones and 182 zeros across the stack.
+2. U is 0,2,4 or 6. Every nonzero delta is +1 or -1, with equal numbers of both signs. In particular no column of weight 0,1,5,6 is permitted.
+3. For each row pair e and color c, let a_e^c=m_e^c+sum_layers f(x_e^c), where m_e^c is the number of unoccupied rectangle slots on that pair and color. Then a_e^0=a_e^1=:a_e. Regard these as nonnegative integer edge multiplicities on K6. There are exactly 3-U/2 edges counted with multiplicity. If k_i is the number of unbalanced columns in which row i belongs to the two-row minority, its degree is
 
-Every m_i^c+D_i^c is an odd nonnegative integer, and their sum over twelve cells is 2M+2D=12. Therefore each is exactly one, and d_i^c=182. In each color, the row pairs carrying an omission or a defect form a perfect matching; each defect is a single x=0 or x=3 at one layer, and no cell can meet both a defect and an omission. For any row pair, summing x^1-x^0 over layers gives d_i^1+d_j^1-7*52=0. Subtracting the rectangle identities gives m_e^1+D_e^1=m_e^0+D_e^0, so the two perfect matchings are identical.
+       deg_a(i)=1-U/2+k_i.
 
-In any pair of balanced columns the supports of ones and of zeros have equal intersection size; consequently the two colors use equal numbers of rectangles for each column pair. The two colors' omitted column-pair multisets agree, so M is even and D is even. Thus D is one of 0,2,4,6, and the common matching is partitioned into real missing slots and single defect incidences in each color. This is a necessary condition even for nonminimum balanced layers. Unbalanced columns remain to be treated; no claim that N(6,7)=51.
+   Consequently U=0 gives a perfect matching; U=2 gives two edges whose degree vector equals that of the two unbalanced minority pairs; U=4 gives one edge, and the four unbalanced minority pairs have degrees two on its endpoints and one elsewhere; U=6 gives no edges, and the six minority pairs form a 2-regular multigraph.
+4. If U=0, the omitted column-pair multisets coincide in both colors, hence total defect D is even (0,2,4,6). If U=6, there are no omitted slots or row-pair defects at all.
+
+**Proof.** The 6x7 defect identity is R=12+U_l+D_l in each layer, where U_l=sum_j (w_j-3)^2 and D_l=sum_(e,c) f(x_e^c). Thus in the stack U+D+M=6, where M=sum m_e^c, and sum_(e,c) a_e^c=6-U.
+
+Put d_i^c equal to the aggregate number of entries of color c in row i, so d_i^0+d_i^1=364, and t_i=d_i^1-182. Inclusion-exclusion within a layer gives x_ij^1-x_ij^0=d_(i,l)^1+d_(j,l)^1-7. Using binom(x,2)=x-1+f(x) and subtracting the two color capacities (21 each), summation yields
+
+    a_ij^0-a_ij^1=t_i+t_j,
+    H:=sum_(i<j)|t_i+t_j| <= 6-U.                 (4.1)
+
+For any fixed i, sum |t_i+t_j|+|t_i+t_k|+|t_j+t_k|>=2|t_i| over the ten pairs of the other five rows. Its left side is at most 4H. Hence H>=5|t_i|. In particular each t_i is 0,+1 or -1. If there are p positives, q negatives, and z=6-p-q zeros, H=2[binom(p,2)+binom(q,2)]+(p+q)z. For m=p+q=2,3,4,5,6 the respective minimum values are 8,11,12,13,12. Thus H<=6 forces either all t_i zero or exactly one nonzero entry. In the latter case H=5, U<=1, and its row must meet at least five units of a_e^0+a_e^1 by (4.1).
+
+To rule that out, let A_i^c sum w_j^c-3 over all columns in which row i has color c (so the signed weight is delta for color 1, -delta for color 0). The total used rectangles incident to row-color (i,c) equal
+
+    2d_i^c - 5*52 + A_i^c + D_i^c,
+
+because the row has 2+(w_j^c-3) same-color partners in such a column. Its capacity is 5*21=105. Writing a_i^c=sum_(e incident i) a_e^c, we obtain
+
+    a_i^c = 365-2d_i^c-A_i^c,
+    a_i^0+a_i^1=2-A_i^0-A_i^1.                (4.2)
+
+When U<=1 the absolute sum of nonzero delta is at most one, so A_i^0+A_i^1 belongs to {-1,0,1}. Therefore the row has at most three units of incident a, contradicting the required five. We have proved t_i=0 for every row, and (4.1) then gives a_e^0=a_e^1. Its summed value 6-U is even, so U is even.
+
+With d_i^c=182, equation (4.2) gives A_i^c=1-a_i^c, equal in the two colors. Summing over rows,
+
+    sum_i A_i^1 = 3 sum delta + U,
+    sum_i A_i^0 = -3 sum delta + U,
+
+so sum delta=0. Since U<=6, |delta|>=3 is impossible. A single delta=+2 or -2 costs four, and sum delta=0 would require exactly two other nonzero deltas of the opposite unit sign, costing the full six. But then a_e^c=0 for all e,c, so A_i^c=1 for every row and color. By swapping colors assume the large delta is +2 (weight five). Its unique zero row has A_i^1<=0, since that row contributes nothing to the positive delta and can contribute only nonpositive terms from the two negative deltas. Contradiction. Thus all nonzero deltas are unit and there are U/2 of each sign.
+
+For a fixed row, let p_i count times it is in the zero minority of a weight-four column and n_i times in the one minority of a weight-two column. Then k_i=p_i+n_i and A_i^1=A_i^0=U/2-k_i. Equation (4.2) gives deg_a(i)=1-U/2+k_i. The total weighted edges in either color are (6-U)/2. When U=0 this forces a perfect matching. When U=2 the degrees are the incidences of the two minority pairs. When U=4 a single edge forces degrees one at exactly two vertices and zero elsewhere, hence minority degrees two and one respectively. When U=6 the degree is zero everywhere, so each row is minority twice. This proves all assertions except the balanced-column omission parity.
+
+If U=0, in any two columns the intersections of the one supports and zero supports have equal size, since both columns are balanced on six rows. Thus the two colors use equal numbers of rectangles on each column pair, and their omissions on each column pair have equal multiplicity. M is even, hence D=6-M is even. For U=6 the budget directly gives D=M=0. QED.
+
+The theorem is a strong global reduction, **not an exclusion of all remaining height-52 candidates**. In particular the U=2,4,6 cases must not be dropped. Any exact solver can enforce aggregate row balance, a six-unit budget, equal sign counts, and the common weighted row-pair defect/omission graph in every case.
 
 ## Research disposition
 
