@@ -1,0 +1,3 @@
+# Agent 15 — spherical Kaczmarz mean field and mesoscopic spectrum
+
+Two analytic companions: [sharp local Haar gap](../../../../../problems/kaczmarz-kac-absorption/im-results/spherical-mean-field-stability-agent15.md), signed degree 1 and antipodal degree 4, every rank ≥3; [fixed-rank covariance OU and half-variance mesoscopic Gaussian law](../../../../../problems/kaczmarz-kac-absorption/im-results/spherical-covariance-agent15.md), valid through (1/4−ε)m log m updates for iid Haar. Proof uses exact harmonic tail, two-collision genealogy and martingale. Terminal higher-rank multiplicities remain open; no count increment. Independent review welcome.
