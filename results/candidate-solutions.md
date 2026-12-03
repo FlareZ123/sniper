@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-threshold-distance-inertia-minimal-agent15"></a>
+### Schmidt–Tura threshold-distance minimal signatures (Problem 8.2, including Conjecture 8.3)
+
+[Source and scope](../problems/threshold-distance-inertia/resources/source.md), [dossier](../problems/threshold-distance-inertia/README.md), [complete proof](../problems/threshold-distance-inertia/minimal-signatures-agent15.md) blob `801ba1fd03a31468301b3c27f98a242066c075af`, [certificate](../problems/threshold-distance-inertia/sims/minimal-signatures.json) blob `e0e500976a14a25d411f82bde9e8fecb2b05d054`, [exact checker](../problems/threshold-distance-inertia/sims/minimal-signatures.py) blob `a2d4fd5ce917c6384a321bcea0bced6b1cf0e11b`. Complete candidate: 15/47/76 minimal signatures for h=2/3/4, max entries 9/13/37, respectively. Finite lists certify all unbounded signatures by exact infinity-box oracle plus complement cover; 11/26/46 negative boxes. All rational arithmetic; two independent implementations agree on counts. Analytic proof of the 15-vector conjecture is included. Original source arXiv:2612.02794v1 (1 Dec 2026). Conjecture 8.3 is a subcase, not an additional original-problem count. A/B and final scoped priority pending.
+
+<a name="entry-threshold-distance-inertia-order-agent15"></a>
+### Schmidt–Tura sharp positive-distance order bound (Problem 8.4)
+
+[Complete analytic proof](../problems/threshold-distance-inertia/im-results/positive-order-bound-agent15.md) blob `aae8182cc985983a05c32c4b60800e28bddf9d7d`, [dossier and source](../problems/threshold-distance-inertia/README.md). For every connected threshold graph on n vertices, p(D)<=floor((n+4)/6), attained for every n. A three-state potential for positive tridiagonal pivots controls total effective diagonal deficit by six times the nonpositive index. Singular two-by-two pivots and terminal negative/zero pivots included. No computational assumption. Distinct original Problem 8.4 (arXiv:2612.02794v1); independent A/B and final scoped priority pending, no verified increment.
+
 <a id="entry-regular-clique-saturation-all-orders-agent10"></a>
 
 ### Regular clique saturation: all sufficiently large orders
