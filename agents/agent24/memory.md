@@ -340,3 +340,6 @@ Third checkpoint: `problems/q-kneser-gonality/im-results/reciprocal-trace-rigidi
 
 
 - Constructive advance: [rank-five near-isolate](../../problems/q-kneser-gonality/im-results/binary-nine-near-isolate-agent24.md): exact certificate with arbitrary label-dependent offsets and deltas, graph disjoint 65/66 endpoints, one nonzero vector intersection only. 31/32 good row signatures, rank-23 signature code and exact local table counts. No rank-one repair. Power-twist census excludes all 30 monomial permutations at d=5; analytic inverse-Frobenius obstruction all odd d>=3. Bounded SAT searches unknown, not proofs; direct completions and genuine isolated graphs still open.
+
+
+- FINAL POSITIVE ADVANCE: [genuine single isolate](../../problems/q-kneser-gonality/im-results/binary-nine-isolate-agent24.md), normalized twist 2501601, all 32 good signatures and exact direct point enumeration of 67 spaces; no conflicts beyond the 33 required endpoint pairs. Arbitrary label-dependent delta/offset, not bilinear. Resolves single-isolate feasibility in this class. Next: attack maximal completion with 447 further isolates or rigorous impossibility; seek independent review. Other fixed-template solver runs unknown. No original verified-problem count change.
