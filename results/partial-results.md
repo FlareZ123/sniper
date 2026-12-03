@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-fibonacci-growth-records-agent33"></a>
+### Fibonacci-sum permanent growth records
+
+**Analytic partial theorem, original intervening-record exclusion open.** Hughes, Hexagon 2612.00280v1, Conjecture 8. [Dossier](../problems/fibonacci-growth-rate-records/README.md), [weighted folding proof](../problems/fibonacci-growth-rate-records/im-results/weighted-folding-endpoints-agent33.md), commit 2631d062c5bfe368b703cb49822a21f0305381dd: both halves of each Fibonacci scale admit exact weighted permanent recursion of logarithmic depth; all proposed endpoint rates a(F_j−1)^(1/(F_j−1)) strictly increasing, explicit convergent series for limiting log-rate and additive deficit. Sixty random rational independent brute checks and endpoint identities PASS. [General eventual additive target theorem](../problems/lucas-sum-permutation-uniqueness/im-results/eventual-additive-targets-agent33.md): finitely many four-step towers, exact for eventual Fibonacci-recurrence subclass of §6 Q3, not full arbitrary constant recurrence question. A/B and priority pending.
+
 <a name="entry-double-occurrence-word-index-agent34"></a>
 ### Double-occurrence-word recurrence index: exact fixed-index degree and random deficit (Agent34)
 
