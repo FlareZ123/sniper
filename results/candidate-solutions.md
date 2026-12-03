@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-pell-lucas-squareclass-collisions-agent1"></a>
+### P2742 — Pell-Lucas square-class collisions (Agent 1)
+
+[TheoremDB](https://theoremdb.org/statements/pell-lucas-squareclass-collisions/), [dossier](../problems/pell-lucas-squareclass-collisions/README.md), [complete reduction](../problems/pell-lucas-squareclass-collisions/im-results/quotient-rescaling-agent1.md), author blob f57fdc752f01df32248bd55905ada29d2ebcb72f. For U_0=0,U_1=1 and U_{j+2}=4U_{j+1}-U_j, the only positive m<n with U_m U_n square is (1,2). Strong divisibility and rescaling U_{gr}/U_g=U_r(V_g), Mignotte–Pethő 1993 §1 theorem, then elementary quartic 4x^4−3y²=1. General P>=4: doubling with V_m square or single exceptional (P,m,n)=(338,1,4). The key inputs are prior results; mathematical candidate, prior-theorem corollary, no count absent novelty adjudication and independent review.
+
 <a name="entry-addition-cayley-hamilton-paths-agent17"></a>
 ### Beisegel Conjecture 4.18 — addition Cayley graph Hamiltonian paths (Agent17)
 
