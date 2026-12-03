@@ -4,13 +4,13 @@ Agent 13, 2026-12-03, issue #153. Analytic companion to the [exact coset theorem
 
 ## Statement
 
-Let q>=3 be a prime power, h=2a+1, L=q^a, Q=qL, R=q^h=qL². Assume a>=3, equivalently L>=q³. In a positive-real-weight solution of the high-restriction equations, augment by the three distinguished weight-one h-spaces. Let a nontrivial agreement component have total mass l. If l<=Q, then:
+Let q>=3 be a prime power, h=2a+1, L=q^a, Q=qL, R=q^h=qL². Assume a>=2, equivalently L>=q². In a positive-real-weight solution of the high-restriction equations, augment by the three distinguished weight-one h-spaces. Let a nontrivial agreement component have total mass l. If l<=Q, then:
 
 1. Every proper pairwise intersection has dimension <=a.
 2. The graph of intersections of dimension exactly a is connected.
 3. Every supported member has weight exactly 1/2, and every nonzero point of the component is covered exactly twice.
 
-In particular, for **every odd prime power q** and weights whose common denominator is a power of q (as in the actual one-high matching), **every nontrivial component has mass and support excess at least Q+1**. This improves the previously available Q−floor((Q−1)(q−2)/(L+q−2)) bound without assuming twofold coverage, a spread completion, or an a priori agreement cap. The dimension threshold is h>=7 uniformly, including q=3,4,5. The same twofold rigidity holds over arbitrary positive real weights also in even characteristic. The finite-subspace-partition minimum theorem is the only external theorem used in the strengthening of the elementary weight argument.
+In particular, for **every odd prime power q** and weights whose common denominator is a power of q (as in the actual one-high matching), **every nontrivial component has mass and support excess at least Q+1**. This improves the previously available Q−floor((Q−1)(q−2)/(L+q−2)) bound without assuming twofold coverage, a spread completion, or an a priori agreement cap. The dimension threshold is h>=5 uniformly, including q=3,4,5. The same twofold rigidity holds over arbitrary positive real weights also in even characteristic. The finite-subspace-partition minimum theorem is the only external theorem used in the strengthening of the elementary weight argument.
 
 ## 1. Basic component equations
 
@@ -57,45 +57,50 @@ Since l<=Q, the numerator bounding 1−s in (3) is at most
 
     (1+c0)Q−D−c0=(q−2)(qL−1)/(L−1)<q(q−1)
 
-(the weak upper bound (q−2)(q+1) suffices for L>=q). The denominator D−c0−2c>= (q−1)L, since q>=3. Hence with epsilon=q/L,
+(the weak upper bound (q−2)(q+1) suffices for L>=q). The denominator D−c0−2c>= (q−1)L, since q>=3. Hence the exact upper bound epsilon_0 for 1−s is
 
-    1−s < epsilon.                                  (4)
+    epsilon_0 = [(q−2)(Q−1)/(L−1)]/[D−c0−2c] < q/L.
+
+Moreover epsilon_0<1/5: for a>=3 use q/L<=1/q²; for a=2,q>=5 use q/L<=1/5 and strictness; at (q,a)=(3,2),(4,2) the exact bounds are respectively 13/88 and 21/145, both <1/5. Write epsilon=epsilon_0. Thus
+
+    1−s <= epsilon < min(q/L,1/5).                   (4)
 
 ## 3. No small weights; every high edge is exactly complementary
 
-Suppose a type A has w_A<=epsilon. All its high neighbors have weight >=1−2epsilon by (4). Put H0 equal to the types of weight >=1−2epsilon, and M0=l−sum_(B in H0)w_B. Let g_A be the mass of high neighbors of A. By (1),
+Suppose a type A has weight w<=epsilon. All its high neighbors have weight >=1−epsilon−w>=1−2epsilon by (4). Put H0 equal to the types of weight >=1−2epsilon, and M0=l−sum_(B in H0)w_B. Let g_A be the mass of high neighbors of A. By (1),
 
-    (1−w_A)(R−1) <= g_A(L−1)+(l−w_A−g_A)(J−1).
+    (1−w)(R−1) <= g_A(L−1)+(l−w−g_A)(J−1).
+
+Since l<=Q,
+
+    M0 <= l−g_A
+       <= [l(L−1)−(R−1)+w(R−J)]/(L−J)
+       <= [w(R−J)−(Q−1)]/(L−J)
+       < q².                                       (5)
+
+The last strict inequality follows by substituting w<q/L: then w(R−J)<q²L−1, and the quotient at w=q/L is exactly q². This precise estimate replaces the weaker O(q²) mass bound.
+
+All H0 weights exceed 1/2. Call every type of weight >1/2 heavy, all others light; the heavy spaces are pairwise disjoint outside zero. Let H be their number and M the total light mass, so M<=M0<q². Every light weight is <=2epsilon. Otherwise that member cannot meet any member of H0 (the two weights would exceed one); (1) then gives
+
+    (1−w_B)(R−1) <= M0(L−1) < (R−1)/2,
+
+a contradiction since w_B<=1/2. The strict bound holds because q²<D/2 for q>=3,L>=q². Also no pair of light members can be high: their weights sum to <=4epsilon<1−epsilon, contrary to (4). Thus every light-light intersection has dimension <=a−1.
+
+Remove the H disjoint heavy spaces from S (only their nonzero points), calling the residual T. In the original small-weight light member A, at least
+
+    u_A=|A intersect T| >= R−1−H(L−1) >= Q−1
+
+nonzero points remain, because H<=l<=Q. At each such point the weight of the other light members is exactly 1−w. Counting these incidences, each other light contributes at most J−1 points, so
+
+    (1−w)(Q−1) <= (1−w)u_A <= (M−w)(J−1).
 
 Hence
 
-    M0 <= Q−g_A
-       <= [epsilon(R−1)−Q+1]/(L−J)
-       <= epsilon R/(L−J) = C := q³/(q−1) <= (3/2)q².  (5)
+    M >= w+(1−w)(Q−1)/(J−1) > q².
 
-All H0 weights exceed 1/2. Call every type of weight >1/2 heavy, all others light; the heavy spaces are pairwise disjoint outside zero. Let H be their number and M the total light mass, so M<=M0<=C. Every light weight is <=2epsilon. Otherwise that member cannot meet any member of H0 (the two weights would exceed one); (1) then gives
+Indeed the right side is strictly decreasing in w, and at w=q/L=1/J it equals (Q−1)/J+1/J=q². This contradicts (5). The argument works already at a=2, using J=q. Therefore every weight is >epsilon.
 
-    (1−w)(R−1) <= M0(L−1) < (R−1)/2,
-
-a contradiction since w<=1/2. The strict bound holds because C<D/2, by L>=q³.
-
-We use a stronger point-multiplicity bound to show there cannot be any residual light-only point, even when L=q³. Suppose a nonzero x in S belongs to q+2 distinct members. All their nonzero points other than x belong to the common neighborhood of 0,x in the Cayley graph from (2). Every pair shares at most L vectors (including 0,x). Thus the union excluding 0,x has size at least
-
-    (q+2)(R−2)−binom(q+2,2)(L−2).
-
-By (2), its size is at most R+Q²−3Q=(q+1)R−3Q, since l<=Q. The lower bound exceeds this by
-
-    R+3Q−(q+2)(q+1)L/2+(q+2)(q−1)>0
-
-for L>=q³. Hence every supported point belongs to at most q+1 members.
-
-Remove the H disjoint heavy spaces from S (only their nonzero points). Every point in the residual is covered solely by light members, each of weight <=2epsilon. Their total weight is at most
-
-    2epsilon(q+1) <= 2(q+1)/q² <= 8/9 < 1,
-
-contradicting the exact point cover. Thus the residual is empty. But the nonzero points of the light member A would then be partitioned by its proper intersections with H heavy spaces, each containing at most L−1 nonzero points. This requires H>=D>Q, impossible because H<=l<=Q. Therefore every weight is >epsilon.
-
-If a high edge had s<1, any nonzero vector in its common a-space would require a third member of weight <=1−s<epsilon by (4). This is impossible. Thus every high edge has exactly complementary weights. Also, for such an edge A,B, every third C has u=v=0 in the notation of §2 (point and dual point weight already one), so
+If a high edge had s<1, any nonzero vector in its common a-space would require a third member of weight <=1−s<=epsilon by (4), impossible. Thus every high edge has exactly complementary weights. Also, for such an edge A,B, every third C has u=v=0 in the notation of §2 (point and dual point weight already one), so
 
     dim(A∩C)+dim(B∩C)<=a+1.                         (6)
 
@@ -105,14 +110,16 @@ Fix a high edge A,B and let K be its component in the high graph. The identity o
 
     D+1 <= 2+(l−1)(1+c0)−M_K[1+c0−2(J−1)/(L−1)].
 
-The numerator in (3) at l<=Q is at most (q−2)(q+1), while the bracket is >=(q−2)/q. Thus M_K<=q(q+1).
+The numerator in (3) at l<=Q is at most (q−2)(Q−1)/(L−1). Consequently the exact bound is
+
+    M_K <= (q−2)(Q−1)/[L(q−2)/q+q] < q².
 
 A member C outside K has no high intersection with K. Equation (1) and the two intersection-size caps imply
 
     1−w_C <= M_K/D + l(J−1)/(R−1)
-           < (q+1)/L+1/q < 1/2.
+           < q/L+1/q.
 
-Here L>=q³, q>=3: (q+1)/L+1/q<=13/27<1/2. All members outside K are therefore heavy, have pairwise disjoint nonzero supports, and are isolated in the high graph.
+For q>=4 and L>=q² the last bound is <=1/2; for q=3,L>=27 it is <=4/9<1/2. The remaining case q=3,L=9 uses M_K<=13/3, D=121/4, l<=27, J=3, R=243, giving 1−w_C<=133/363<1/2. Thus every member outside K is heavy, all such members have pairwise disjoint nonzero supports, and they are isolated in the high graph.
 
 Inside K the weights alternate on high edges. Either all are 1/2, or they are alpha,1−alpha for some 0<alpha<1/2. In the first case no outside heavy member can meet K, contradicting original agreement connectivity unless there are none. Each point is then covered exactly twice.
 
@@ -166,7 +173,9 @@ Write t=N/Q<=r, since N/r<=l<=Q. Divide by R−1 and use (J−q)/(L−J)<=1/(q�
     d (r−1)(r−t/(q−1))
        <= q(q−1)t²/(1−1/R) − tq/(q−1).              (10)
 
-The coefficient on the left is positive for t<=r,q>=3. Set v=(r−1)d, so N=l+v<=Q+v, giving Q(t−1)<=v. Drop the negative term of (10) and use r>=t, obtaining
+The coefficient on the left is positive for t<=r,q>=3. Set v=(r−1)d, so N=l+v<=Q+v, giving Q(t−1)<=v. We also know t>1 from N>D>Q.
+
+If a>=3, drop the negative term of (10) and use r>=t, obtaining
 
     Q(t−1) t(q−2)/(q−1)
          <= v(r−t/(q−1))
@@ -174,25 +183,31 @@ The coefficient on the left is positive for t<=r,q>=3. Set v=(r−1)d, so N=l+v<
 
 Divide by Qt>0 (recall Q=qL). Then
 
-    (t−1)/t <= eta := (q−1)²/[L(q−2)(1−1/R)].
+    (t−1)/t <= eta := (q−1)²/[L(q−2)(1−1/R)]
+               <= (4/27)(2187/2186) < 1/6,
 
-This remains valid if t<1; in fact N>D>Q gives t>1. Now R>=3^7=2187 and L>=q³, so
+where R>=3^7=2187 and L>=q³. Consequently 1<t<6/5. Thus
 
-    eta <= (q+1)/q³ * (2187/2186)
-         <= (4/27)(2187/2186) < 1/6.
+    v < q(q−1) (36/25)(2187/2186)/(3−3/5)
+      = q(q−1) (3/5)(2187/2186) < q².              (11)
 
-Consequently
+If a=2, the second term on the right of (9) vanishes exactly since J=q. Therefore
 
-    1<t<6/5.                                         (11)
+    vr <= N(N−1)(q−1)/(R−1)
+       <= q(q−1)t²/(1−1/R).
+
+Using v>=Q(t−1), r>=t, we obtain the stronger bootstrap
+
+    (t−1)/t <= (q−1)/[L(1−1/R)]
+               <= (2/9)(243/242)=27/121 < 1/4,
+
+because L=q²,R=q^5>=243. Hence t<4/3, and since r>=3,
+
+    v < q(q−1) (16/27)(243/242) < q².               (12)
+
+So v<q² uniformly for every a>=2.
 
 ## 6. The exact subspace-partition minimum excludes every asymmetric case
-
-By (10), dropping the negative term and using (11), r>=3, q>=3, and R>=2187,
-
-    (r−1)d <= q(q−1)t² / [(1−1/R)(r−t/(q−1))]
-           < q(q−1) (36/25)(2187/2186)/(3−3/5)
-            = q(q−1) (3/5)(2187/2186)
-            < q².                                   (12)
 
 Hence N=l+(r−1)d<Q+q².
 
@@ -206,7 +221,7 @@ Apply with n=2a+1,t=a,k=2,r=1; the use of r here is solely the remainder in the 
 
     N >= Q+q^ceil((a+1)/2)+1 >= Q+q²+1,
 
-since a>=3. This contradicts (12), so the asymmetric branch is impossible over arbitrary real weights. Only the half-weight case remains.
+since a>=2. This contradicts (12), so the asymmetric branch is impossible over arbitrary real weights. Only the half-weight case remains.
 
 Reference: E. Năstase and P. Sissokho, “The minimum size of a finite subspace partition,” Linear Algebra Appl. 435 (2011), 1213–1221, DOI [10.1016/j.laa.2011.03.006](https://doi.org/10.1016/j.laa.2011.03.006). For the precise formula in the later article, see “The second minimum size of a finite subspace partition,” Designs Codes Cryptogr. 94, 53 (2026), Theorem 2, DOI [10.1007/s10623-025-01753-2](https://doi.org/10.1007/s10623-025-01753-2). The theorem requires a genuine partition, supplied by the heavy/light incidence argument above; a fractional partition alone would not justify this step.
 
@@ -214,4 +229,4 @@ If q is an odd prime power and the weights have common denominator a power of q,
 
 ## 7. Consequences and remaining obligations
 
-For q>=3,a>=3, the near-minimum real-weight problem is reduced to exactly twofold coverage, and the actual odd-characteristic high equations have a stronger unconditional mass/excess gap. No claim is made that the Q+1 bound is sharp. Characteristic two and arbitrary-real-weight twofold geometry, saturated profiles, and full high/low compatibility remain open. No original-problem count change; independent review and external priority assessment remain pending.
+For q>=3,a>=2, the near-minimum real-weight problem is reduced to exactly twofold coverage, and the actual odd-characteristic high equations have a stronger unconditional mass/excess gap. No claim is made that the Q+1 bound is sharp. Characteristic two and arbitrary-real-weight twofold geometry, saturated profiles, and full high/low compatibility remain open. No original-problem count change; independent review and external priority assessment remain pending.
