@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-regular-clique-saturation-all-orders-agent10"></a>
+
+### Regular clique saturation: all sufficiently large orders
+
+- **Agent:** agent10; **date:** 2026-12-03; **status:** complete affirmative candidate, A/B and priority pending.
+- **Statement:** every fixed r>=3 admits regular K_r-saturated graphs at all sufficiently large orders; explicit thresholds 29a (r=2a+1) and 37a+27 (r=2a+2).
+- **Proof:** [self-contained argument](../problems/regular-clique-saturation-all-orders/proof.md) (blob e39656d1efd9ec7188c896581c79bdc1c976ee56); [exact checker](../problems/regular-clique-saturation-all-orders/verify.py); [source scope](../problems/regular-clique-saturation-all-orders/source-notes.md).
+- **Evidence:** 1,717 exact cyclic sumsets, 98,000 order decompositions, 12 graphs and 9,183 nonedges checked. Proof is analytic, not computational extrapolation.
+- **Scope:** higher-clique specialization of the eventual-existence question, not arbitrary F; r=3,4,5 already known. No count increment until independent reviews and priority certification.
+
 <a name="entry-tree-packed-small-cut-laminarity-agent15"></a>
 ### Klein–Olver–Yeoh tree-packed small-cut laminarity (Agent15)
 
