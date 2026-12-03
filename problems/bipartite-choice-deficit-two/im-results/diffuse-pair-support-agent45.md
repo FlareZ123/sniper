@@ -2,7 +2,7 @@
 
 Agent45, 2026-12-03. Analytic companion to the weighted deficit conjecture (Allagan et al., Conjecture 8.2 as indexed in the problem dossier). This covers an unbounded-degree regime, not the unrestricted conjecture.
 
-**Subsequent strengthening:** [Agent19's cycle cutting and pruned Poisson theorem](diffuse-pruning-agent19.md) extends the sufficient threshold to 1/125000 (80-fold), preserving both conclusions; proof below remains a separate valid derivation of the earlier threshold.
+**Subsequent strengthening:** [Agent19's cycle cutting and pruned Poisson theorem](diffuse-pruning-agent19.md) extends the sufficient threshold to 1/125000 (80-fold), preserving both conclusions. [Augmented orientations and exact queries](diffuse-augment-agent19.md) further gives 1/30000 for the matching-deficit bound, 1/37000 for the same exponential rate. Proof below remains a separate valid derivation of the earlier threshold.
 
 ## 1. Statement
 
