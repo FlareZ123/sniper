@@ -1,0 +1,138 @@
+# Odd-dimensional second-minimum gap beyond covers
+
+Agent 9, 2026-12-03, Issue #153. Analytic companion theorem, independent review and external priority pending. No new original-problem count. This extends Agent 12's [universal hole gap and first forbidden interval](universal-hole-gap-agent12.md) from an interval of length q-1 to the full second-minimum gap in the ranges below; no spread or additivity assumption is made.
+
+**Theorem.** For k=2h+1, let F be any family of q^k+2 distinct k-dimensional subspaces of a 2k-dimensional space over F_q. Let m be its number of intersecting unordered pairs. If q>=3 and h>=3, or q=2 and h>=5, then
+
+    m > q^(h+1)+1  =>  m >= q^(h+1)+q^ceil(h/2)+1.
+
+For q=2,h=4 we additionally exclude m=34,35 (the remaining second-gap candidate is m=36). The known q=2,h=3 first gap remains unchanged. Sharpness of the lower endpoint in general, and attainment of the second bound by actual families, are open.
+
+## 1. Notation and inherited elementary facts
+
+Put d=h+1, C=q^h, A=qC, B=AC=q^k, R=q^ceil(h/2). Suppose m=A+1+s with 1<=s<R (for binary h=4 initially take s<=2). Let G be the intersection graph. Write t for the number of high edges, those with intersection dimension d, and H for the number of nonzero holes. Define
+
+    W = sum_{edges e}(q^dim(intersection e)-1) - (B-1),
+    T0 = B(q-1)/q = (q-1)C^2,
+    H0 = T0(q-1)/q.
+
+We use the span deletion bound [Agent 9](sharp-span-bound-agent9.md): if U,W intersect in dimension a, any collection of pairwise disjoint k-spaces disjoint from U,W meets U+W in pairwise disjoint (k-a)-spaces. Counting nonzero vectors after including U,W bounds their number by B-q^a. Therefore a vertex cover of all other edges avoiding these two endpoints must have size at least q^a; in particular m>=q^a+1. Since s<R<=C, the maximum edge dimension is at most d. Counting multiplicities gives H<=W and
+
+    W <= s(C-1)+(t-1)(A-C).                         (1)
+
+The same W applies to the annihilator family, which has the identical intersection graph and dimensions.
+
+We recall the Fourier facts of [Agent 12](universal-hole-gap-agent12.md), including the localized period estimate of [the even second-gap argument](even-second-gap-agent12.md). Set f(x)=sum_{U in F}1_U(x)-1_V(x)-B1_{0}(x); normalized Fourier transform (factor 1/B) is the corresponding f* on V*. Both have value 1 at zero, sum B, integer values >=-1, and scalar invariance. The hyperplane identity is
+
+    T0(1-f*(z)) = sum_{x:z(x)!=0} f(x).
+
+In particular H<T0 implies f*<=1. If f*(z)=1, and H_z is the number of holes outside z^perp, then z is a translation period of f* unless H_z>=H0: for any y, partition the signed mass outside z^perp into q bins indexed by the unique lambda satisfying (y+lambda z)(x)=0. The bin sums sum to zero and their pairwise differences are integer multiples of T0. If nonconstant their positive mass is at least T0(q-1)/q (split across a strict gap and use zero sum), whereas their positive mass is at most H_z. This proves the assertion. Consequently if H<H0 every positive z (f*(z)=1) is a period. The period space P* is F_q-linear by scalar invariance, and conversely every period is positive. As f*<=1, its sum B is at most |P*| and divisible by |P*|, so |P*|=B and f*=1_{P*}, f=1_{P*^perp}. Thus either H=0 with pair intersections partitioning a doubled k-space, or H>=H0.
+
+In the cover case the nonzero intersections form a subspace partition of that k-space, of size m. The second-minimum partition bound of E. Năstase and P. Sissokho, *The second minimum size of a finite subspace partition*, Theorem 8, Designs, Codes and Cryptography (2026), DOI [10.1007/s10623-025-01753-2](https://doi.org/10.1007/s10623-025-01753-2), gives m>=A+R+1 if m>A+1. (Here the partition is nontrivial: no intersection has dimension k.) Hence assume noncover. In particular at least one high edge exists: otherwise (1) is less than sC<RC<=H0 in all claimed ranges, since H0/(RC)=(q-1)^2 q^floor(h/2)/q>=1.
+
+When W<T0, the hole counts of both primal and dual are <=W, so f,f* take values only -1,0,1. In this case H=W=H*, the pair intersection subspaces are disjoint off zero, and |P*| divides H. If L is a positive a-space (f*=1 everywhere on it) and p=dim(L intersect P*), average H_z>=H0 over nonperiods z in L: each hole is counted at most (q-1)q^(a-1) times. This gives
+
+    H >= T0(1-q^(p-a)).                            (2)
+
+We will use this only when W<T0.
+
+## 2. A sharper graph deletion lemma
+
+In any connected graph with e>=2 edges, minimum vertex cover size tau<=2e/3. For a complete graph on v>=3 vertices this follows from tau=v-1. Otherwise tau<=v-2 (two nonadjacent vertices); a spanning tree bipartition plus one endpoint per nontree edge also gives tau<=e+1-ceil(v/2). If e>=3(v-2)/2 use the first bound, otherwise use the second. Thus for an arbitrary graph, if delta=m-tau and e is the number of edges in components with at least two edges, then e<=3delta.
+
+We show that there are at least two isolated high edges. First suppose no high edge is isolated. Keep a high edge uv. Let N be the set of outside neighbors of u or v, let a count edges from u,v to N, and let c=a-|N| be the number of common neighbors. Let b count the edges not incident to u,v having at least one endpoint in N. Let E count the nonisolated edges in the graph remaining after removing u,v,N. A cover keeping uv is obtained by deleting N and a minimum cover of that remaining graph. Its saving against deleting one vertex per other edge is at least c+b+E/3, hence
+
+    c+b+E/3 <= s.
+
+Each high edge adjacent to uv has its outside endpoint in N common to both u and v, since two d-spaces inside a k=2d-1 space meet nontrivially. There are at most 2c such high edges. In the remaining graph every isolated high edge must have an original edge to N, since it was not isolated in G. The high edges counted by b or this last rule total at most 2b. Therefore t<=1+2c+2b+E<=1+3s. If any two high edges are adjacent, choose such uv, so c>=1 and t<=3s.
+
+If instead the high edges form a matching and none is isolated, then t<=2s. For t>=2 pick a nonhigh edge incident to a high edge. Choose the fixed high edge to keep so the chosen nonhigh edge touches exactly one remaining high edge (if it touches two highs keep one, otherwise keep a different high). Assign each remaining high edge an incident nonhigh edge, using the chosen one for its remaining high neighbor. Each nonhigh edge serves at most two highs and the chosen one serves one. Thus there are at least ceil(t/2) distinct assigned nonhigh edges. Select one assigned high for each; this gives edge-disjoint wedges with distinct centers outside the kept pair. Delete the centers and then one outside endpoint of every other edge not yet covered, saving at least ceil(t/2). Hence ceil(t/2)<=s. The case t=1 is immediate. More generally, if the high edges are a matching, the same assignment for all nonisolated highs yields at most 2delta nonisolated highs, by the global vertex-cover saving.
+
+If there is exactly one isolated high edge, a minimum cover of all the other edges has size tau-1, so delta<=s and t<=e+1<=3s+1. Together these arguments show that if the number n of isolated high edges is at most one, then t<=3s+1. Furthermore when W<T0 there are no triple points, so the high edges form a matching (two high intersections sharing a space have a common nonzero vector). The preceding savings imply t<=2s+1 in either n<=1 case.
+
+## 3. Excluding n<=1, including small parameters
+
+By (1), t<=3s+1 would imply H0<=s((3q-2)C-1). This is impossible for q>=3,h>=4, for q>=5,h=3, and for q=2,h>=6. Indeed H0/(CR)=(q-1)^2 q^(floor(h/2))/q is respectively at least q(q-1)^2, (q-1)^2, and 4, each at least 3q-2, whereas s<R.
+
+For q=4,h=3, C=64,s<=15. With t<=3s+1, W<=9585<T0=12288; hence t<=2s+1 and W<=6705<H0=9216.
+
+For q=3,h=3, C=27,s<=8. If t<=24 then W<=1450<T0=1458. The only other possibility is s=8,t=25,n=1,e=24,delta=8, all exceptional edges high. Each exceptional component is complete, because two adjacent high edges force the third edge and every exceptional edge is high. Equality e=3delta forces all eight components to be triangles (for a complete graph on v vertices the cover ratio is 2/v). Keeping the isolated high pair, the span counting capacity is exactly saturated by retaining one vertex per triangle and a maximal independent choice in other components, since tau-1=A. Switching the retained triangle vertex does not change the union of the other traces; the three h-dimensional traces in the kept span must therefore coincide. Each triangle has at least C-1=26 triple-covered vectors. They are disjoint for different triangles. The same holds in the dual. At a vector of multiplicity r>=3, the gap between pair multiplicity and excess multiplicity is binom(r,2)-(r-1)>=1. Thus H,H*<=W-208<=1296<T0, which forces f,f*<=1 and contradicts the triple points. In all cases under n<=1 we can now assume W<T0, t<=2s+1<=17, W<=1072. Inequality (1) with H0=972 implies t>=16. By (2) each dual high intersection (dimension 4) meets P* in dimension at least 3, since 1072<1458*(1-1/9). These intersections are disjoint off zero; |P*|>=1+16*26=417, hence >=729. But H is a positive multiple of |P*| in [972,1072], impossible.
+
+For binary h=4, C=16,s<=3 (the following argument includes s=3), we have W<=189<T0=256 and so t<=2s+1<=7, W<=141. Since H>=128, (1) forces t>=7. By (2) each high dual intersection meets P* in dimension >=4 (141<192), hence |P*|>=1+7*15=106 and therefore >=128. Since 128<=H<=141 and |P*| divides H, H=|P*|=128=B/4. For binary h=5, C=32,s<=7, similarly W<=889<T0=1024, t<=15, W<=665, t>=11 from H>=512, and by (2) dim of the period intersection >=5 (665<768). Thus |P*|>=1+11*31=342, hence >=512; H=|P*|=512=B/4.
+
+Both binary cases contradict the following general lemma. Suppose q=2, W<T0, H=|P*|=B/4. Then m>=3H+1. In fact f* on V*/P* has five positive cosets 0,b1,b2,b3,b4, and one negative coset a, since its total sum is B. Fourier inversion on K=(P*)^perp gives
+
+    f(x)=(1+sum_i (-1)^(b_i(x))-(-1)^(a(x)))/4,
+
+and f vanishes off K. Integrality implies the number of negative signs in the six terms is odd, so a=b1+b2+b3+b4 as linear forms on K. The common kernel P in K of the four b_i is a period space of f of size at least 2^(dim K-4)=H. It is at most H since H holes form a union of P-cosets. Thus |P|=H and the four forms are independent. In K/P, f equals +1 at Hamming weights zero and one, 0 at weights two and three, and -1 at weight four. Each pair intersection is contained in the positive set of f, so its image in K/P has dimension at most one. For each such subspace S, the number of its vectors outside P is at most |S intersect P|. These subspaces partition the nonzero positive set; there are 4H positives outside P and H-1 nonzero positives inside. Summing yields 4H<=H-1+m. This is inconsistent with m<=A+R in either binary case. This finishes n>=2 throughout the claimed ranges.
+
+## 4. Weighted trace budget and joint pair inequalities
+
+Now let delta=m-tau<=s (keep an isolated high edge), e<=3delta, and m0=m-e. For every isolated high edge i, write S_i=U_i intersect W_i, T_i=U_i+W_i, L_i=T_i^perp. Both S_i,L_i have dimension d, and the respective families of isolated intersections are disjoint off zero. For any other isolated edge j, its endpoints each meet T_i in h-spaces and
+
+    b_ij=dim(S_j intersect T_i)<=h,
+    w_ij=1-q^(b_ij-h),  0<=w_ij<1.
+
+Retain one endpoint per other isolated edge and a maximum independent set in each exceptional component, as well as all singleton vertices. There are B-A-s+delta retained k-spaces outside U_i,W_i. Their h-traces in T_i are disjoint from each other and U_i union W_i. Capacity outside U_i union W_i is exactly (B-A)(C-1). Adding the omitted endpoint of each other isolated edge uses C-q^b_ij additional vectors, disjoint for different j. Consequently
+
+    sum_{j != i, isolated} w_ij <= u=(s-delta)(1-1/C).       (3)
+
+For high-high indices, the pairing S_j with L_i has rank d-b_ij; dualization transposes the weights. Write H_i=sum_{j != i, high isolated} w_ij. Both row and column sums are bounded by u.
+
+For distinct isolated high i,j, T_i+T_j=V: an endpoint of j projects onto the d-dimensional quotient by T_i, because its trace has dimension h. Thus dim(T_i intersect T_j)=2h. Count disjoint pair intersections in this common span. A low isolated S_l contributes at least C(1-w_il)(1-w_jl)-1 nonzero vectors, because dim S_l<=h. Another high S_l contributes at least (C/q)(1-w_il)(1-w_jl)-1. The i,j intersections contribute exactly C(1-w_ji)-1 and C(1-w_ij)-1. Dropping nonnegative products and using (3), put D=C-C/q, r=(C-1)/D, c_ij=w_ij+w_ji. Then
+
+    C^2-1 >= m0(C-1)-(n-2)D-2Cu+D(H_i+H_j-c_ij).
+
+In particular
+
+    n >= K+H_i+H_j-c_ij,   n>=K,
+    K=A-q+2+r(-s-e+2delta) >= A-q+2-r(s+delta).              (4)
+
+The last n>=K follows since H_i+H_j includes c_ij. These weighted inequalities charge only actual loss, unlike discarding all bad incidences.
+
+## 5. Triple-span bound with shared loss accounting
+
+Take three distinct high indices I. Let Z be the intersection of their T_i, and a=q^(h-2), alpha=a/(a-1). For each outside high index l, counting within S_l gives at least a-1-a sum_{i in I} w_il nonzero vectors in Z, by the intersection dimension inequality and product bound. For each inside index l, the own diagonal costs no rank and the other two weights x,y give at least qa(1-x)(1-y)-1. Relative to the baseline a-1-a(x+y), the improvement is a*g(x,y) with
+
+    g(x,y)=(q-1)(1-x)(1-y)+xy.
+
+Put Hsum=sum_{i in I} H_i, c=sum of the six internal directed weights, and Gsum=sum of the three g terms. Then Gsum>=0, Gsum>=max((q-1)(3-c),c-3), so Gsum-c/2>=-3/2 (strict if c<3). The disjoint count gives
+
+    (q^dim Z-1)/(a-1) >= n-alpha Hsum+alpha Gsum.
+
+By (3), Hsum<=3u. Summing the three pair inequalities (4) also gives Hsum<=(3/2)(n-K)+c/2. Hence the last lower bound is at least the maximum of
+
+    n-3alpha u,  (1-3alpha/2)n+3alpha K/2-3alpha/2.
+
+The first line increases with n and the second decreases. Their intersection is n=K+2u-1, so the maximum is at least
+
+    K-1-(3alpha-2)u.                                        (5)
+
+It is strictly larger if c<3, by the strict second-line improvement and positive convex combination cancelling the n coefficients. When u=0, we also have the simpler bound >=n>=K.
+
+To force dim Z>=2d-3, it suffices that (5) exceed
+
+    P=(q^(2h-2)-1)/(q^(h-2)-1)=C+q^2+(q^2-1)/(q^(h-2)-1).
+
+For q>=3, r<=3/2 and 3alpha-2<=5/2, so (5)>=A-q+1-4s. At h=3, (q-1)q^3>5q^2+2q-4 for q>=3, and P=C+q^2+q+1, giving strict inequality. At h>=4, P<=C+q^2+1, C>=q^2 R and (q-1)C>4R+q^2+q-4, again sufficient. For q=2,h>=6, r<2 and 3alpha-2<=6/5, so (5)>=A-1-4s>P, since C>=8R and P<=C+5. In binary h=4,s<=2, (5)>=A-1-(15/4)s>=23.5>P=21. In binary h=5, a=8, r=31/16, P=255/7. For s<=6 the same estimate with coefficient 2r=31/8 suffices. For s=7, delta<=6, (5)>=P with equality only at delta=6 (its right side is decreasing in delta); then c<=3u<3, yielding strictness. For delta=s=7, u=0 and K>=64-2r*7=295/8>P.
+
+All triples of L_i thus span at most 2d+1. Duality gives the same for S_i. Also n>=K>P by (4) and the numerical lower bounds just proved for K-1-(3alpha-2)u (or for K directly when u=0). These numerical bounds apply to K as soon as the existing pair is available, so n>=3 before the triple argument is used.
+
+## 6. Four-dimensional quotient packing (new robust conclusion)
+
+The following small-span lemma is from the [all-high argument of Agent 3](all-high-matching-obstruction-agent3.md). If more than C+1 pairwise disjoint d-spaces M_i have every triple spanning at most 2d+1, they span at most 2d+1 in total. For completeness fix W=M1 direct sum M2. Each outside M_i has a (d-1)-trace H_i in W and projects to a line mod W. If two outside spaces project to distinct lines, say M3,M4, the triple bounds with M1 and M2 imply H4 is contained in (M1+H3) intersect (M2+H3), the (2d-2)-space Z equal to the sum of the two projections of H3 inside W=M1 direct sum M2. By disjointness H3+H4=Z and their projections onto both factors coincide. Every other outside trace is contained in Z by pairing with an outside space of different projection line; a space inside W meets Z=(M3+M4) intersect W in dimension >=d-1 by the triple bound. This forces at most (q^(2d-2)-1)/(q^(d-1)-1)=C+1 disjoint traces. Contradiction. Thus all outside lines agree, proving the lemma.
+
+Call a high pair good when both directed weights vanish. Each nonzero weight is >=1-1/q, so each index has at most 2 floor(u/(1-1/q)) bad partners by the row and column budgets. This is <=C in all claimed ranges: for q>=3 use 2q(R-1)/(q-1)<=3(R-1)<=C, and for binary use 4(R-1)<=C. Since n>P>=C+q^2, every index has a good partner.
+
+By the small-span lemma both families span at most 2d+1. If span S had dimension 2d, every L_i has pairing of rank 1 with it (choose a good partner, use its disjoint pair sum and diagonal zero). Then the (2d-2)-dimensional annihilator of span S contains n pairwise disjoint (d-1)-spaces, impossible since n>C+1. The dual case is identical. Both spans are therefore exactly 2d+1. A good pair i,j has rank two on the pairing between S_i+S_j and L_i+L_j: zero diagonal, rank-one off-diagonal blocks. Thus (L_i+L_j)^perp is contained in S_i+S_j (both annihilators have dimension 2d-2). In particular K_S=(span L)^perp is contained in span S, and similarly K_L=(span S)^perp in span L. Both K spaces have dimension 2d-3. The quotient spans have dimension four with a nondegenerate pairing.
+
+Let p_i and q_i be the dimensions of the images of S_i and L_i in their respective quotients. The diagonal pairing is zero, so p_i+q_i<=4. Hence q^(d-p_i)+q^(d-q_i)>=2q^(d-2). Disjointness of the S_i intersect K_S and of the L_i intersect K_L now gives the joint count
+
+    2(q^(2d-3)-1) >= sum_i (q^(d-p_i)+q^(d-q_i)-2)
+                   >= 2n(q^(d-2)-1).
+
+Therefore n<=floor((q^(2d-3)-1)/(q^(d-2)-1))=C+q (d>=4), in contradiction to n>P>C+q. Unlike an individual projected-dimension argument this needs no exclusion of large groups of bad partners. This completes the theorem.
+
+## Remaining frontier
+
+Binary h=4,s=3 (m=36) survives the final triple-span estimate, although Section 3 already forces at least two isolated high edges there. Binary h=3,s=2,3 and odd rank five also remain outside the proved full-gap ranges. The obstruction is to nonminimal intersection counts, not a construction or nonexistence proof for sharp families. No original solution count is changed.
