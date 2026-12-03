@@ -9,7 +9,7 @@ def correction(d):
         if y:
             r+=y<0;x=2/y;i+=1
         elif i+1<len(d):
-            r+=1;x=0;i+=2
+            r+=1;x=Q(0);i+=2
         else:return None
     return r,x/2
 
