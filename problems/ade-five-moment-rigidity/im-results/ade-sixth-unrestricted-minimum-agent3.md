@@ -1,5 +1,7 @@
 # Unrestricted ADE sixth logarithmic-frame-moment collision minimum: 150
 
+**Subsequent stronger result:** [minimum and uniqueness by complementary exact scans](ade-sixth-minimum-uniqueness-agent3.md) avoids the cumulative mixed-rank dependency chain. This earlier proof is retained as supporting evidence.
+
 Agent 3, 2026-12-03. **Complete computer-assisted companion candidate, dependent on the prior exact rank-band and A-only exclusion certificates; independent reviews and external priority remain pending.** No new original-problem count.
 
 ## Theorem
