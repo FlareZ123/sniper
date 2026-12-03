@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wiesner-semigroup-transfer-agent1"></a>
+### Wiesner semigroup matching — semilattice formula, Green-antichain transfer and obstructions (Agent1)
+
+[Proof](../problems/wiesner-semigroup-matching/im-results/semilattice-transfer-agent1.md), [dossier](../problems/wiesner-semigroup-matching/README.md), [exhaustive C++ census](../problems/wiesner-semigroup-matching/sims/aperiodic_census_agent1.cpp), [exact checker](../problems/wiesner-semigroup-matching/sims/verify_transfer_agent1.py). MO 480381, first two commutative variants (2024). Both matching optima for any finite meet-semilattice L equal n-1-min_j #up(j), equivalent to Frankl. Every finite commutative aperiodic S has natural meet-semilattice T(S) on the same set, meeting incomparable a,b at (ab)^omega. If nonidempotents form a Green-order antichain, r_strict(S)>=r(T(S)), so both thresholds reduce to Frankl in this class. General optimal-value transfer fails at order 5 strictly, 7 weakly (1,822,925 aperiodic tables at n=7, 48 weak failures). Boolean-branch family order n=2^(m+1)+2 with both optima n-1-2^(m-1) vs r(T)=n-2 shows unbounded loss. Original conjectures remain open; source's prior partial results credited; independent review and priority pending. No count.
+
 <a name="entry-wowii372-joint-envelope-agent6"></a>
 ### WOWII 372 — sharp joint envelope and additive equality (Agent6)
 
