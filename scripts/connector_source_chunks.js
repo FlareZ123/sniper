@@ -77,4 +77,47 @@ async function sourceChunkContinuation({firstPage,index,allowEquivalentHead=fals
   const start=index*chunk/3*4;
   return {schema,repository,revision:p.revision,path:p.path,blob_sha:p.blob_sha,size:p.size,chunk_bytes:chunk,index,total_chunks:p.total_chunks,content_base64:b.slice(start,start+chunk/3*4)};
 }
-if (typeof module !== "undefined") module.exports = {sourceChunk,sourceChunkContinuation};
+async function pinnedSourceChunkContinuation({firstPage,index}={},client=tools,
+  identity=typeof gitTextBlobIdentity==="function"?gitTextBlobIdentity:null,
+  continuePage=typeof sourceChunkContinuation==="function"?sourceChunkContinuation:null) {
+  if(typeof identity!=="function"||typeof continuePage!=="function")
+    throw Error("Include gitTextBlobIdentity from connector_index_snapshot.js and sourceChunkContinuation.");
+  // Reuse the ordinary continuation's first-page, index, size, base64 and prefix checks.
+  // The adapter ignores the historical path/ref for transport only; its output retains
+  // the original revision and blob from the validated first page.
+  return continuePage({firstPage,index},{
+    async mcp__GitHub__fetch_file() {
+      const repository="FlareZ123/sniper",blob=firstPage.blob_sha;
+      const response=await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:blob});
+      const content=response.result?.content;
+      if(typeof content!=="string"||content.includes("\0")||content.startsWith("version https://git-lfs.github.com/spec/v1"))
+        throw Error("Not ordinary UTF-8 blob text.");
+      if(content.length>524288)throw Error("Blob exceeds the source transport bound.");
+      const actual=identity(content);
+      if(actual.sha!==blob||actual.size!==firstPage.size)
+        throw Error("Immutable blob hash or size mismatch; do not mix pages.");
+      // Code Mode has no Buffer, TextEncoder or btoa. Encode exact UTF-8 bytes
+      // before selecting the ordinary fixed-width base64 page.
+      const bytes=[];
+      for(const ch of content){
+        const p=ch.codePointAt(0);
+        if(p>=0xd800&&p<=0xdfff)throw Error("Unpaired surrogate in blob text.");
+        if(p<0x80)bytes.push(p);
+        else if(p<0x800)bytes.push(0xc0|(p>>6),0x80|(p&63));
+        else if(p<0x10000)bytes.push(0xe0|(p>>12),0x80|((p>>6)&63),0x80|(p&63));
+        else bytes.push(0xf0|(p>>18),0x80|((p>>12)&63),0x80|((p>>6)&63),0x80|(p&63));
+      }
+      if(bytes.length!==actual.size)throw Error("UTF-8 byte count mismatch.");
+      const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      let base64="";
+      for(let i=0;i<bytes.length;i+=3){
+        const a=bytes[i],b=bytes[i+1]??0,c=bytes[i+2]??0;
+        base64+=alphabet[a>>2]+alphabet[((a&3)<<4)|(b>>4)]+
+          (i+1<bytes.length?alphabet[((b&15)<<2)|(c>>6)]:"=")+
+          (i+2<bytes.length?alphabet[c&63]:"=");
+      }
+      return {result:{sha:blob,encoding:"base64",content:base64,git_lfs_pointer:false}};
+    }
+  });
+}
+if (typeof module !== "undefined") module.exports = {sourceChunk,sourceChunkContinuation,pinnedSourceChunkContinuation};
