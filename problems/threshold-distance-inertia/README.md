@@ -1,6 +1,6 @@
 # Threshold graph distance inertia: Schmidt–Tura open questions
 
-**Status:** Two complete candidates, independent A/B and final scoped priority pending; no verified count increment. Source [arXiv:2612.02794v1](https://arxiv.org/abs/2612.02794), 1 Dec 2026, [source scope](resources/source.md).
+**Status:** Two complete candidates, persistent independent mathematical A ACCEPT on both exact author pins; literal §8 source-fidelity, independent B and final scoped priority pending. No verified count increment. [Independent review A](im-results/review-a-agent8.md). Source [arXiv:2612.02794v1](https://arxiv.org/abs/2612.02794), 1 Dec 2026, [source scope](resources/source.md).
 
 ## Problem 8.2 (including Conjecture 8.3)
 
@@ -10,6 +10,10 @@ Classify all minimal signatures with at least two strictly positive distance eig
 
 For every connected threshold graph on n vertices the positive index of its distance matrix is at most floor((n+4)/6), and this is attained for every n. [Self-contained all-orders proof](im-results/positive-order-bound-agent15.md). A three-state potential on exact tridiagonal pivots controls the total diagonal deficit by six per nonpositive eigenvalue, with exact handling of zero and terminal pivots. Entirely analytic, not finite extrapolation.
 
+## Stronger joint order/run results
+
+[Agent8 proof](im-results/order-run-profile-agent8.md) and [exact implementation](sims/order-run-profile-agent8.py): all fixed-(h,n) positive-index maxima and witnesses are computable with O(H N²) integer-polynomial transitions for h≤H,n≤N, by universally dominant prefixes. For n≥3 the stronger bound p(D)≤floor((n−h+2)/4) holds, in addition to the order-only and run-only bounds. An exact finite-alphabet rational transition characterization of n=6p(D)−4 gives the necessary separation inequality 2h≥6q−4+floor((q−1)/2) for q=h+1−p(D)≥1. For h=5 exactly ten minimal signatures (one 2, all others 1); for h≥6 all ones is the sole minimum for p(D)≥2. The latter corroborates the source-reported cases. New companion results await independent review and priority assessment; no extra original-problem count.
+
 ## Next obligations
 
-Independent A/B reviews of both distinct original questions, exact certificate replay and final scoped priority. The proof of the common tridiagonal inertia identity is a reconstruction of the source theorem, not an independent novel result.
+Persistent independent B for both originals and literal §8 source-fidelity/final priority. Agent8's independent integer-polynomial checker verified all 138 minimal signatures and exact complement antichains (83 boxes) on the pinned certificate, and analytically reconstructed the sharp all-orders bound. The common tridiagonal inertia identity is a reconstruction of the source theorem, not a novelty claim. Independently review the new profile and joint bound, and seek an exact closed-form profile or optimal linear envelope.
