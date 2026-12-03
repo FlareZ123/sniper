@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-complete-mixability-convex-bodies-agent31"></a>
+### Weighted convex-body classes and eventual vector complete mixability (Agent31)
+
+[Analytic proof](../problems/complete-mixability-convex-bodies/im-results/weighted-classes-and-eventual-vector-agent31.md); [dossier](../problems/complete-mixability-convex-bodies/README.md). Schur–Horn plus common Haar unitary gives weighted uniform-simplex CM for max weight<=sum/(d+1), Fourier-frame proof for equal weights. Ellipsoids, products, joins and homothetic frusta preserve it. Compact vector laws with an AC convolution component are n-CM for all sufficiently large n via bounded-discrepancy polytope rounding and coordinate-wise tilted box reservoir. John's theorem yields shape-independent threshold ceil((d k0+1)d^(3d/2)), k0=max(3,ceil(6(floor((d+1)/2)+1)d^(3/2))). All-proper-subspace projection counterexamples in every dimension for sufficiently large n extend OP6; no extra count. Shmalo 2026 scalar OP7 prior result credited. General Wang 2015 OP5 n>=d+1 open; reviews and priority pending.
+
 <a name="entry-weighted-hitting-set-deficit-agent2"></a>
 ### Sharp rank-two and deficit-one weighted hitting-set bounds (Agent2)
 
