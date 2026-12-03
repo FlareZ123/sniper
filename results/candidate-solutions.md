@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-wowii177-agent22"></a>
+### WOWII 177 — second-smallest-degree leaf/bipartite bound (Agent22)
+
+[Original official catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), [dossier](../problems/wowii-177-second-degree-leaf-bipartite/README.md), [self-contained proof](../problems/wowii-177-second-degree-leaf-bipartite/im-results/strong-independent-complement-agent22.md), exact author blob 978d63e5d884c1e9590dfa7c8427350241ffd99a, [diagnostic](../problems/wowii-177-second-degree-leaf-bipartite/sims/check_wowii177_agent22.py). For any independent A of size >=2, L>=|A|-alpha(G-A)+s(A), s second-smallest degree on A. Star extension through complementary components preserves B-leaves, reserve s-1, exceptional clique and unique low-degree connector handled constructively. Choosing maximum A proves literal 177 L+b>=2alpha+sigma, complete graphs handled. Sharp split joins all sigma; 995 atlas, 80 random, 16,874 independent-set trees, three explicit exceptions PASS. Current official Nov30 source reports earlier Sakaguchi proof submitted Nov20 pending review; no first-priority claim or verified increment. Independent review and stronger theorem's priority pending.
+
 <a name="entry-binomial-congruence-graphs-agent43"></a>
 ### MathOverflow 518368 — non-bipartite graphs from binomial polynomials (Agent43)
 
