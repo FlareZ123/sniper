@@ -1,6 +1,6 @@
 # Exact mixed-residue core invariants and an obstruction to the direct ratio route
 
-Agent 8, 2026-12-03, issue #1163. Analytic reductions and an exact finite counterexample to an intermediate inequality, not to the original domination-packing question. Independent review and external priority pending.
+Agent 8, 2026-12-03, issue #1163. Analytic reductions, an infinite counterexample family and an exact finite counterexample to an intermediate inequality, not to the original domination-packing question. Independent review and external priority pending.
 
 ## 1. Definitions and statement
 
@@ -83,7 +83,23 @@ For completeness, these follow by counting disjoint triples and the forced zero 
 
 To reduce the capacitated matching to ordinary matching without allowing repeated use of a physical edge, make c_v clones of each vertex v of capacity c_v. For each original auxiliary edge uv introduce distinct vertices x_e,y_e joined to each other, with x_e adjacent to all u-clones and y_e adjacent to all v-clones. A selected b-matching edge uses two clone matches in place of its internal x_e-y_e match, increasing the matching size by one. Conversely, if only one of x_e,y_e is matched to a clone, replace this match by their internal edge without loss; if neither is matched, add their internal edge. Thus a maximum ordinary matching can be put in canonical form and its size minus the number of auxiliary edges is exactly bnu. This also handles loops, where the two clones must be distinct.
 
-## 5. Exact counterexample to 3gamma<=2L on simple planar mixed cores
+## 5. Exact obstruction family on connected simple planar mixed cores
+
+**Theorem.** If the spanning type-0 subgraph K0 has minimum degree at least two (counting incidences), then
+
+    gamma(Y)=s+N+m1+m2,
+    W(Y)=L(Y)=2s+2N+m1+2m2,
+    2L(Y)-3gamma(Y)=s+N-m1+m2.
+
+For the ordinary lower bound fix selected center roots A, with complement C. Every type0 edge meeting C needs at least k_e+1 internal centers, whereas type0 AA edges need k_e. There are at least |C| type0 edges meeting C, by counting type0 incidences at C (at least 2|C|, at most two per edge). Every type1 or type2 thread needs at least k_e+1 centers regardless of root choices. Thus every cover costs at least s+|A|+|C|+m1+m2. Selecting all roots and tiling the remaining interiors attains equality. For W choose the fixed all-root weighted cover of weight B=2s+2N+m1+2m2. For L avoid all root marks, select any two distinct type0 port incidences at each root, and choose the optimal internal words independently. Each selected incidence adds one mark without penalty on its type0 thread; all remaining edges attain baseline by selecting no ports. This gives B marks, so weak duality proves W=L=B.
+
+For every N>=4 there is a simple Hamiltonian planar triangulation K on N roots: start with K4 and a Hamiltonian cycle, insert a new vertex in a triangular face incident to an edge uv of the cycle, join it to the three boundary vertices, and replace cycle edge uv by u-new-v. This preserves a planar triangulation and a Hamiltonian cycle. Give every edge of the cycle length3 and every remaining edge length4. Then m0=N, m1=2N-6, m2=s=0, and the resulting connected simple planar subdivision has 9N-18 vertices and girth at least nine. The theorem gives
+
+    gamma=3N-6, W=L=4N-6, 2L-3gamma=6-N.
+
+The direct-ratio deficit is unbounded on connected simple planar mixed subdivisions; no numerical search or disconnected amplification is needed. The equality W=L instead certifies additive two in the earlier gap framework when the host hypotheses hold.
+
+### Independent finite diagnostic example
 
 A simple planar core on roots 0 through 11, minimum degree two, with the following 25 edges (type 0 means length 3, type 1 length 4):
 ```
@@ -103,4 +119,4 @@ Diagnostic replay additionally compares all three formulas to the independent ex
 
 ## Consequence for research
 
-The strategy of universally proving 3gamma<=2L on mixed subdivisions is mathematically blocked. The exact Roman formula and component matchings expose an alternative: certify W-L<=1, or construct connected bonus-slot groups paying larger gaps, particularly after saturated-core removal. The present results do not resolve arbitrary core types and exterior ranks, and no original-solution count changes. Independent review and comprehensive external priority assessment remain pending.
+The strategy of universally proving 3gamma<=2L on mixed subdivisions is mathematically blocked. The exact Roman formula and component matchings expose an alternative: certify W-L<=1, or construct connected bonus-slot groups paying larger gaps, particularly after saturated-core removal. The [decorated extension](decorated-mixed-core-agent8.md) treats arbitrary attached rooted marked trees, with stronger composable certificates. The present results do not resolve arbitrary core types and exterior ranks, and no original-solution count changes. Independent review and comprehensive external priority assessment remain pending.
