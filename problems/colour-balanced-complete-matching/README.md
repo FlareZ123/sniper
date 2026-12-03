@@ -1,0 +1,9 @@
+# Complete-graph colour-balanced perfect matching discrepancy
+
+**Status: complete negative author candidate for original Conjecture 6.2; independent A/B and final priority pending.** No verified increment.
+
+Source: Hogan–Scott–Tsarev, [Colour-balanced subgraphs, arXiv:2604.09449v2](https://arxiv.org/html/2604.09449v2#S6), 11 July 2026, Conj.6.2. For all positive k,t, does each balanced k-edge-colouring of K_{2kt} have a perfect matching whose L1 colour-count discrepancy from t is bounded by an absolute constant? [Source and scoped priority](resources/source.md).
+
+[Complete analytic disproof](im-results/odd-group-parity-agent2.md): for odd s>=3, k=(s²+1)/2, t=1, split K_{s²+1} into s groups of size s plus one vertex. Each cross pair is a private colour with exactly s² edges; remaining edges partition exactly into (s+1)/2 classes of size s². For every perfect matching, all but one groups have odd cross degree instead of the even target s-1, forcing total deviation >=(s-1)/2. Evenness sharpens to **2 floor((s+1)/4)**, and the manuscript gives a matching attaining it for its paired-diagonal construction. Thus the original constant bound is false, with necessary error Omega(sqrt(k)). For each fixed positive odd t the auxiliary t-block extension gives error >=(s-3t)/2. Distinct from the current v2 bipartite Conjecture 6.1 and from the prior constant lower bound of Theorem 5.3.
+
+[Exact Python diagnostic](sims/odd_group_matching_agent2.py): 16 exact optimal witnesses, 945 exhaustive K10 perfect matchings, 940 seeded checks PASS. [Lean arithmetic parity kernel](formal/OddGroupParityAgent2.lean), Lean 4.36.0-rc2 PASS, only propext and Quot.sound for named declarations; graph realization and incidence assumptions justified in manuscript. Source v1 vector Conj.6.1 was corrected in v2, so no additional count there. Next: independent A/B reviews, final scoped priority, and sharpen asymptotic upper/lower bounds; source Conj.6.1 remains open here.
