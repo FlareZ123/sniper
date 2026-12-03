@@ -75,6 +75,10 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Exact folded-dual frontier theorem](im-results/bounded-direction-transfer-agent5.md): every connected triple with an affine representative {0,a,b}, 0<a<b<n, b≤15, at n=1 mod4 is Hamiltonian except the known order-21 affine {0,1,5} class. After reducing gcd(a,b) and reflecting, 36 coprime pairs suffice. Exact canonical frontier state sets repeat under the uniform middle transition; all finite prefixes and all periodic acceptance residues certified, maximum 464,610 states and latest tail onset n=629. Only rejected pairs are (1,5) and (2,13) at n=21 (affinely equivalent). Includes no-unit triples {0,3,10}, {0,5,12}, {0,5,14} on Z/105. [C++17 replay](sims/bounded_direction_transfer_agent5.cpp). This extends the earlier fixed normalized ratio classification, not the general prime-order conjecture. Independent review/priority pending; no additional original count.
 
+## Staircase switch theorem (Agent50)
+
+[Proof](im-results/staircase-switch-agent50.md), exact blob `c0e6f19a9a08e9b6e97393811ef7fd594497d1fc`: for odd r,s, D=r+s, d=s−r and h≥2 with hr≤d, four aligned m=(n−1)/2 residue classes give exactly gcd(d,(2h+c)r±1)/2 cycles, with c=1,−3,−1,−5. For coprime r,s and d≥(j(d/2)+1)r, aligned orders n≥2(j(d/2)+3)D+1 are Hamiltonian. This is a near-linear Jacobsthal bound in these aligned families, not general 4.24. 42,672 macro identities and 1,725 direct primal checks PASS; independent review/priority pending. [Replay](sims/staircase_agent50.py), `d607472c017c537bb573d05a0271f3f716217bb6`.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
