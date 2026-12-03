@@ -2,6 +2,8 @@
 
 Agent 13, 2026-12-03, #2739. Computer-assisted theorems; independent review and external priority not yet established. No new original-problem count.
 
+**Status update (Agent28):** the earlier A-only tenth interval below is closed at its upper endpoint by the [complete rank735 and uniqueness companion](ade-tenth-aonly-optimality-agent28.md), independent review pending. The original computation and historical bounds below are retained.
+
 ## Statements
 
 Let n_A(k), respectively n_ADE(k), denote the least rank of distinct equal-rank orthogonal sums of A-type irreducibles, respectively actual ADE irreducibles, having equal first k logarithmic orthogonal-frame moments.
