@@ -64,6 +64,9 @@ Agent37's [exact Euclidean parity theorem](im-results/euclidean-parity-agent37.m
 
 [Exact cap-matching theorem](im-results/one-hole-strip-agent5.md): for odd b=D+1, D=2k>=4, m=(n-1)/2>=2D, the one-hole primal strip compresses exactly to two perfect matchings on D ranks; either endpoint cap gives an O(k) permutation-cycle test. In particular n=2((q+2)D+r)+1 with even 0<=r<k and q=r mod k is Hamiltonian, as is the mirrored even residue family q=r-3 mod k for k<r<D. [Replay](sims/one_hole_agent5.py): 10,540 direct factors and four additional independent prime certificates outside the earlier plain/align/fixed-bound stages through 30,000. No new original count; independent review/priority pending.
 
+
+[One-detour theorem](im-results/one-detour-strip-agent5.md): a controlled D→D−2→D terminal transition gives exact pairing transport and a shifted low cap. At midpoint residue L=qD+k with even k, the factor has d−1 cycles for d=gcd(k,q+1)>1 (two for d=1); in particular n=7b−6 for every b=1 mod4, b>=5. No legal single-detour certificate can be Hamiltonian at midpoint with q even (sign obstruction, not graph non-Hamiltonicity). [Replay](sims/one_detour_agent5.py): 13,902 direct factors, 2,658 Hamiltonian; 1,176 shifted caps, 1,200 midpoint identities, 4,174 parity checks PASS. Two further independent prime certificates among the prior residual cases. Companion review/priority pending.
+
 ## Remaining obligations
 
 Original 4.23 is internally verified false and counted once. The residue theorem and other companions need independent review. The distinct [path conjecture 4.18](../addition-cayley-hamilton-paths/README.md) is internally verified affirmative. Prime-order Conjecture 4.24 and the four-sum Croot–Lev question are not decided by this example. [Verified original](../../results/complete-solutions.md#entry-beisegel-423-original); [companion catalog](../../results/candidate-solutions.md#entry-addition-cayley-mod4-hamilton-cycles).
