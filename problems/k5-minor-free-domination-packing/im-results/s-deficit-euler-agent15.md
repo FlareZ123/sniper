@@ -138,6 +138,45 @@ Let P be the private D vertices, k the number of their distinct A blockers, and 
 
 In particular for a pure nonmaximum ball with beta=a+1, at least a-k+6+z units of boundary degree deficit, intrinsic marked branching surplus, or private-conflict vertex cover are necessary. If G[Y] has maximum degree at most two, the marked surplus 2delta-f is nonpositive; if the private marks are independent, tau=0. Such a ball must then have eta>=a-k+6+z. More generally the branching excess D_3 of G[Y] can replace 2delta-f in (13). This is a local global-expansion obstruction accounting for the coupling to the rest of the host, not a claim that all such balls are impossible.
 
-## 6. Scope
+## 6. All-blocker accounting and stronger high-center burden
+
+There is a stronger form of (1) retaining every blocker and the private-clique structure, valid for arbitrary marked F. For x in A let P_x be the targets in B whose unique blocker in A is x, let q be the number of x with P_x empty, and define
+
+    C = sum_{x in A} max(|P_x|-1,0),
+    Z = sum_{v in B} max(|N_J(v) intersect A|-2,0),
+    H_A = sum_{c in O_A}(deg_G(c)-2),
+    T_A = sum_{v in N_F(A)} (deg_F(v)-1),
+
+where O_A is the set of high non-target centers adjacent to A. Here N_F(A) is the union of open marked neighborhoods of A. Then
+
+    H_A + T_A + C + 2delta-f >= 3d-9a+10+Z+q
+                              >= 3omega+1+Z+q.         (14)
+
+Moreover each nonempty P_x together with x is a clique in J: two compatible private targets would replace x to increase A. By the girth-seven clique-center fact, this whole clique lies in a single closed neighborhood of a center in N_G[x]. In particular, if R_x=max_{c in N_G[x]} |N_G[c] intersect X|, then C <= sum_{x:P_x nonempty} max(R_x-2,0). This is an upper bound on the same C in (14), not a new structural assumption.
+
+**Proof.** Each high non-target c adjacent to A has exactly one A neighbor; its other deg(c)-1 neighbors in X contribute that many O-mediated blocker pairs. Each v in N_F(A) has exactly one A neighbor and gives deg_F(v) such pairs, namely the direct pair to v and a distance-two pair to each marked neighbor of v other than that A neighbor. The latter count includes no duplicate pair: two distinct length-two paths with the same endpoints give a four-cycle, and a direct edge plus a length-two path gives a triangle. Thus the total number J_O of O-mediated blocker pairs is
+
+    J_O = sum_{c in O_A}(deg_G(c)-1) + sum_{v in N_F(A)} deg_F(v)
+        = b_A + f_A + H_A + T_A.
+
+There are exactly E S-blocker pairs. All B targets have at least one blocker by maximality, and the number with exactly one is sum |P_x|=a-q+C. Therefore
+
+    E+J_O = 2d-(a-q+C)+Z,
+    sigma-z = 2d-E = a-q+C-Z+J_O.
+
+Substitute the last identity into (1) and cancel b_A+f_A. This gives (14) with no approximation.
+
+**Independent or matching-induced targets.** When maximum degree of F is at most one, T_A=0 and 2delta-f=-f<=0. No closed neighborhood centered at a marked vertex contains more than two marks. If |P_x|>=2, the center of the clique {x} union P_x must be a high non-target adjacent to x. Choosing one such center per x (each meets A once) shows C<=H_A. Hence
+
+    2H_A >= 3d-9a+10+Z+q+f.                           (15)
+
+The weaker independent-target bound (4) is superseded numerically by this more precise all-blocker gate. Write epsilon=n-4a. For independent X and high rank at most three, H_A=|O_A|, and C is exactly the number of A targets with two private neighbors. Consequently
+
+    |O_A| + |{x in A: |P_x|=2}| >= 3epsilon+10+Z+q,
+    |O_A| >= ceil((3epsilon+10+Z+q)/2).                 (16)
+
+Since epsilon>=0 in the presence of a rank-three center, at least five such centers are met by every maximum packing; if the independently established stronger independent-residual order n>=4a+4 is used, at least eleven are met. For general rank, (15) requires at least ceil((3omega+1)/(2omega-4)) high centers when omega>=3, plus the nonnegative correction Z+q+f. More importantly the exact (14) penalizes targets with no private neighbors and every blocker beyond two, and only allows private-clique excess at one center per A target, even if it meets many high centers. This makes the criterion usable in mixed S/O exchange arguments without counting every O neighborhood as a private source. No unrestricted solution or count change follows.
+
+## 7. Scope
 
 All arguments are analytic; only the classical strict triangle-free planar independence bound and Tutte-Berge are external ingredients, plus Agent42's established local-ball lower bound for (12)-(13). No computation or novelty claim substitutes for independent review. This excludes entirely pure maximum packings for independent, matching-induced, and more generally path/cycle-induced target sets, and constrains nearly pure maxima and low-excess nonmaximum pure balls. It does not exclude maximum packings meeting sufficiently many high centers, nor arbitrary branching marked targets. The unrestricted girth-eight additive problem and original Q4.1 remain open; no verified original-solution count increment.
