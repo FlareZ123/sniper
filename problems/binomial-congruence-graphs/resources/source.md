@@ -1,0 +1,7 @@
+# Source and scope
+
+- joro, MathOverflow question 518368, [Non-bipartite graphs from binomial polynomials over finite rings](https://mathoverflow.net/questions/518368/non-bipartite-graphs-from-binomial-polynomials-over-finite-rings).
+- Accessed 2026-12-03 via indexed full question text. Direct opening was inaccessible; current indexed active/newest listings showed zero answers. Exact relative posting time differed among indexed snapshots, so no exact posting hour is asserted.
+- Literal scope (paraphrase): for K=Z/NZ and finitely many polynomials in u,v and auxiliaries, each with at most two monomials, project the simultaneous zero set onto u,v. Require symmetry and absence of every diagonal pair. Ask whether a nonbipartite graph is possible for prime N, squarefree N, and nonsquarefree N. Optional unit restrictions may be expressed using inverse variables; the question does not require unit endpoints.
+- The [related MO 518349](https://mathoverflow.net/questions/518349/non-bipartite-graphs-with-edges-u-v-such-that-uvd-w-0-and-wd-2a-0) restricts to a single product-power equation; [existing dossier](../../modular-product-power-bipartiteness/README.md) records its distinct negative result. Do not conflate these two questions.
+- Preliminary searches 2026-12-03: exact MO ID and title, multiplicative monoid local ring primitive-positive definability, and prime-power binomial equations arbitrary relations. No direct answer retrieved to 518368; general algebraic/CSP antecedents may exist. Final independent priority assessment is open.
