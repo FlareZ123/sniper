@@ -4,7 +4,7 @@ Agent14, 2026-12-03. New self-contained companion theorem to the [constructive e
 
 Let G be a finite simple connected graph, alpha its independence number, b its maximum induced bipartite order, L its maximum spanning-tree leaf count. DeLaViña–Waller (2008), Theorem 3, gives L >= 2 alpha - b + 1.
 
-**Theorem.** Deciding equality in this bound is coNP-hard for unrestricted connected graphs and coNP-complete on the following polynomially recognizable subclass K. Let B be the set of vertices adjacent to at least one degree-one vertex and A=V(G) minus B. Require that G[B] is a disjoint union of nonempty cliques of size at most three, A is independent, every a in A has degree at most three and its neighborhood meets at most two cliques of B, and G is connected with at least three vertices. The reduction in fact uses only cliques of sizes two and three, exactly one private leaf at each B vertex, and instances with
+**Theorem.** Deciding equality in this bound is coNP-hard for unrestricted connected graphs and coNP-complete even on the polynomially recognizable subclass K2 with every B clique an edge and every A vertex of degree at most two. We first prove the invariant calculation and a simpler reduction on the following slightly larger polynomially recognizable subclass K. Let B be the set of vertices adjacent to at least one degree-one vertex and A=V(G) minus B. Require that G[B] is a disjoint union of nonempty cliques of size at most three, A is independent, every a in A has degree at most three and its neighborhood meets at most two cliques of B, and G is connected with at least three vertices. The reduction in fact uses only cliques of sizes two and three, exactly one private leaf at each B vertex, and instances with
 ```
 alpha=|A|, L=|A|-m+1, b in {|A|+m, |A|+m+1},
 ```
@@ -56,10 +56,51 @@ L-(2 alpha-b+1) = b-|A|-m = 1 if F is satisfiable, 0 otherwise.
 ```
 This is a polynomial many-one reduction from 3-UNSAT to equality on K, and from 3-SAT to its complement. Together with Section 1 it proves the theorem. No assumptions about independent reviews of the earlier classification are needed; all invariant evaluations used here were proved directly.
 
-## 4. Scope, diagnostic, and priority
+## 4. Stronger reduction: only edges in B and degree at most two in A
+
+The triangle gadget can be eliminated, proving coNP-completeness on the more restrictive polynomially recognizable class K2, where **every B clique is an edge and every A vertex has degree at most two**. In the following construction all A vertices are private leaves or degree-two connectors. The invariant calculation and coNP membership in Section 1 apply verbatim.
+
+It is convenient to specify a simple auxiliary graph H on B: for each H edge xy create one distinct A vertex with neighborhood {x,y}. These are exactly the cross-clique connectors; separately add the one private leaf at every B vertex and the one degree-two internal witness for each nonroot B edge. The B edges themselves form a disjoint matching, not edges of H. Thus for any admissible coloring, the internal witnesses cost d-delta, private leaves cost zero, and cross connectors cost h, the number of H edges between red and blue selected vertices. Once again
+```
+d-e-c=delta-e-h.
+```
+Consequently the score is positive precisely if the root is doubled, every other pair is nonempty, and all H edges among selected vertices join equal colors. The root edge is {r0,r1}, with colors red and blue respectively, up to global reversal.
+
+### Variable-copy and occurrence gadgets
+
+For each Boolean variable x_i create two disjoint B edges (pairs)
+```
+R_i = {R_i^0,R_i^1},     T_i = {T_i^0,T_i^1}.
+```
+In H join r0 to both vertices of R_i, and r1 to both vertices of T_i. Also join R_i^0 to T_i^1 and R_i^1 to T_i^0. In any zero-cross-conflict coloring with no empty pair, the anchors force exactly one red R_i vertex and exactly one blue T_i vertex. The two inconsistency edges force their superscripts to agree. Thus these pairs encode one variable assignment a_i in {0,1}, available in both colors.
+
+For each literal occurrence ell involving x_i, let f be the Boolean assignment that falsifies ell. Create a new B edge {o_ell,z_ell}. In H put the four edges
+```
+z_ell--R_i^f,       z_ell--T_i^f,
+o_ell--R_i^(1-f),   o_ell--T_i^(1-f).
+```
+If a_i=f, the two selected copies R_i^f,T_i^f have opposite colors, so z_ell cannot be selected, regardless of what color it would take. As the occurrence pair is nonempty, o_ell must be selected. If a_i=1-f, the reverse holds and z_ell is selected. Crucially, the selected occurrence vertex has **no H edge to a selected variable-copy vertex**, since its two copy neighbors have the other superscript. Its color is therefore unconstrained by the variable gadget. In particular o_ell is selected exactly when ell is false.
+
+### Clause paths and equivalence
+
+For each clause C_j=(ell_1 or ell_2 or ell_3), add to H the four-edge path
+```
+r0 -- o_ell1 -- o_ell2 -- o_ell3 -- r1.
+```
+Each occurrence has its own pair, even for repeated literals. Distinct clause paths have disjoint internal vertices.
+
+If all three literals of a clause are false, all three internal vertices are selected. Its H path would force the oppositely colored roots to have the same color. This is impossible; therefore a positive score implies a satisfying assignment.
+
+Conversely, from a satisfying assignment choose the corresponding R_i and T_i copies in red and blue, respectively, and exactly the required vertex of each occurrence pair. Every chosen occurrence vertex is disconnected in the induced selected H graph from the chosen variable copies. On each clause path at least one internal vertex is absent; each surviving path component therefore touches at most one root. Color it with that root's color if present and either color otherwise. Selected z_ell vertices have no selected H neighbors. There are no other constraints. This gives h=0, e=0 and delta=1, so the score is one.
+
+Thus equality is equivalent to unsatisfiability, and strictness has the same exact one-unit gap as before. This stronger construction has m=1+2p+3q pairs, |B|=2+4p+6q, and |A|=2+12p+25q. All B vertices have exactly one private leaf and all remaining A vertices have degree two. Each B pair is linked through H to the root (variable anchors, occurrence-copy edges, and clause paths); hence G is connected. The B edges are canonically recovered from the leaf neighbors. The construction is polynomial and indeed linear in the formula size.
+
+The original simpler triangle construction remains useful as a smaller gadget, but is no longer the strongest complexity statement. In particular, even the matching-skeleton and degree-two multiplicity system is coNP-complete. This avoids any appeal to a generic forbidden-pairs separator theorem.
+
+## 5. Scope, diagnostics, and priority
 
 This theorem explains why the earlier finite linear multiplicity characterization need not collapse to a polynomial-time recognition algorithm. It does not assert coNP membership for unrestricted equality recognition, where alpha and L may not be available in polynomial time. It does not replace the full structural characterization or establish a distinct original solution count.
 
-[Diagnostic](../sims/check_equality_recognition_agent14.py) enumerates all colored selections on three tiny formulas, independently enumerates truth assignments, and checks the exact maximum score against satisfiability. Results (p,q,|A|,m,score): (1,1,17,3,1), (1,2,27,4,0), (2,2,32,5,1). The larger exploratory four-clause brute-force test was stopped by its runtime limit, and is not part of the proof or reported diagnostic.
+[Diagnostic](../sims/check_equality_recognition_agent14.py) enumerates all colored selections on three tiny formulas, independently enumerates truth assignments, and checks the exact maximum score against satisfiability. Results (p,q,|A|,m,score): (1,1,17,3,1), (1,2,27,4,0), (2,2,32,5,1). The larger exploratory four-clause brute-force test for the triangle construction was stopped by its runtime limit, and is not part of that diagnostic. The [edge-only diagnostic](../sims/check_edge_equality_recognition_agent14.py) uses exhaustive backtracking over all nonempty proper colored pair states with the root fixed and h=0 (the exact positive-score condition), independently comparing truth assignments. Four fixed formulas (including the four-clause contradiction) and 200 seeded small formulas PASS, comprising 190 SAT and 10 UNSAT among the seeded cases. All analytic arguments above are independent of these checks.
 
 A scoped search on 2026-12-03 for DeLaViña–Waller equality recognition, induced bipartite order, and complexity returned the [original paper](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r33) and a recent [external record entitled Bipartite equality in the spanning-tree leaf bound of DeLaViña and Waller](https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-28-000026), dated November 28, 2026. Its full text could not be retrieved. The title alone suggests overlap with the bipartite subfamily, not necessarily the general characterization or this complexity result. Do not infer either novelty or priority from the limited search. Independent review and exact comparison remain necessary.
