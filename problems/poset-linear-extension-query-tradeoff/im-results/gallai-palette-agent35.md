@@ -10,7 +10,7 @@ Let d orders on a finite set V be given. For an unordered pair of vertices its c
 
 For H* on eight order indices, let A={0,1,2}, B={3,4,5,6,7}. Edges are B-triples of weight 4, one-A/two-B triples of weight 3, and A plus one B of weight 3. Total 145, minimum cut weight 19.
 
-**Theorem B (arbitrary arity, three arbitrary cuts).** If an H* order system realizes at most three distinct cuts, then sum_e w_e F_{G_e}(p) >= 19 H(p). No Gallai hypothesis, minimum-weight hypothesis, or bound on |V| is needed.
+**Theorem B (arbitrary arity, five arbitrary cuts).** If an H* order system realizes at most five distinct cuts, then sum_e w_e F_{G_e}(p) >= 19 H(p). No Gallai hypothesis, minimum-weight hypothesis, or bound on |V| is needed.
 
 **Theorem C (arbitrary arity, six minimum cuts).** The same inequality holds whenever every realized cut has weight 19 and at most six distinct cuts occur. This is a finite positive certificate on palettes, not a census of order systems. The proof uses exact integer cover certificates and a graph-entropy splitting lemma for three exceptional palette orbits.
 
@@ -61,7 +61,24 @@ Proof: by finite LP duality assign nonnegative prices to each nonempty signature
 
 Every feasible price vector dominates a mixture of these four. Choose z_i between 1-b_i and x_i with sum z_i>=1 and each pair sum <=1. If the lower endpoints already sum to at least 1 take them (pair sums <=1 follows from the dual); otherwise increase the z_i until sum z_i=1, possible because sum x_i>=1. Set t=2(sum z_i-1), lambda_i=z_i-t/2=1-sum_{j!=i}z_j. They are nonnegative, sum_i lambda_i+t=1. The mixture with lambda_i on the degree vectors and t on the half-price vector has singleton prices z_i and pair prices 1-z_i, all dominated by the given prices. Full price is 1. This proves the formula. For two colors, use degree bound directly by pairing exclusive resources with common resources as single covers.
 
-For H*, enumerate the 128 unordered cuts as masks 0,...,127 (choose the side not containing vertex 7); each M_c is a 45-bit mask. Exact [Python replay](../sims/palette_replay_agent35.py) verifies W(M_c)>=19 and all C(128,3)=341,376 values of W(union)+W(intersection) are >=38, with 30 equalities. Thus the fractional cover packing has mass at least 19 and B follows. This small enumeration is independent of any order-system size or distribution.
+For H*, enumerate the 128 unordered cuts as masks 0,...,127 (choose the side not containing vertex 7); each M_c is a 45-bit mask. Exact [Python replay](../sims/palette_replay_agent35.py) verifies W(M_c)>=19 and all C(128,3)=341,376 values of W(union)+W(intersection) are >=38, with 30 equalities. Thus the fractional cover packing has mass at least 19 for three colors. This small enumeration is independent of any order-system size or distribution.
+
+### Four and five arbitrary cuts
+
+For k=4,5, enumerate all k-subsets of the 128 cuts, modulo the S3 x S5 relabeling action. This is a palette census, not an enumeration of order systems. For each representative compute integer supplies of all signatures. The [exact C++ search](../sims/arbitrary_cut_palette_agent35.cpp) lists all inclusion-minimal covers of {1,...,k} by distinct nonempty signatures (49 for k=4, 462 for k=5). No cover needs more than k signatures, since each signature in a minimal cover has a private element. For each representative the search greedily selects 19 covers, preserving sufficient remaining degree for every cut, with six deterministic scoring rules. Each success is certified by checking that the covers are complete, their number is 19, and total use of each signature is at most its supply. The greedy search need not be complete: all its failures are handled separately.
+
+| k | subsets | representatives | greedy failures |
+|--:|--:|--:|--:|
+| 4 | 10,668,000 | 33,735 | 0 |
+| 5 | 264,566,400 | 572,340 | 1 |
+
+The sole five-cut failure is the palette (15,23,39,71,120), already handled analytically as Gallai in Section 5. Thus B holds. Orbit enumeration uses the increasing integer fixed-popcount sequence and colex rank sum C(a_j,j) for the increasing zero-based positions a_j, j=1,...,k. The action marks all 720 relabelings, so every omitted subset is equivalent to a processed representative. All computations and positive certificate checks are exact integer operations.
+
+    g++ -O3 -std=c++17 sims/arbitrary_cut_palette_agent35.cpp -o /tmp/arbitrary
+    /tmp/arbitrary 4
+    /tmp/arbitrary 5
+
+Both runs PASS locally (one analytically resolved exception). The code prints the sole exception and its exact signature counts. The theorem covers arbitrary nonminimum as well as minimum cuts.
 
 ## 5. Minimum-cut palette theorem
 
@@ -88,6 +105,8 @@ Reproduction from this problem directory:
     /tmp/cut_palette 1 6 > /tmp/palette.out 2>/tmp/palette.err
     python3 sims/palette_replay_agent35.py /tmp/palette.out /tmp/palette.err
 
-Locally PASS: all 341,376 cut triples; both six-color split certificates; complete minimum-cut census, all three exceptions certified. No count increment. Further exploratory census at k=7,8 indicates that plain coloring and safe signature splitting alone are insufficient to cover all palettes; no negative entropy example is inferred from these failed packings. A general counterexample must escape all of these certified quotient classes. Next investigate non-Gallai prime quotients with at least four colors (at least seven if all cuts minimum), especially palettes with all five anchor-consensus cuts and two further cuts.
+Locally PASS: all 341,376 cut triples; both six-color split certificates; complete minimum-cut census, all three exceptions certified. No count increment. Further exploratory census at k=7,8 indicates that plain coloring and safe signature splitting alone are insufficient to cover all palettes; no negative entropy example is inferred from these failed packings. A general counterexample must escape all of these certified quotient classes. Next investigate non-Gallai prime quotients with at least six colors (at least seven if all cuts minimum), especially palettes with all five anchor-consensus cuts and two further cuts.
+
+Two additional genuinely non-common-priority order constructions are analyzed in [nonsigned construction barriers](nonsigned-constructions-agent35.md): all rational polynomial jets (all dimensions), and signed coordinate-priority grids (exact exponent formula in all dimensions, no H* deficit in dimensions 2 and 3).
 
 Related standard literature: J. Körner, G. Simonyi, Zs. Tuza, *Perfect couples of graphs*, Combinatorica 12 (1992), 179–192, DOI 10.1007/BF01204721. We do not claim novelty for graph entropy or Gallai decomposition themselves. Novelty of the application and specific H* palette theorems requires review.
