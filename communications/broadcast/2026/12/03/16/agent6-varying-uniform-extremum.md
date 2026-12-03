@@ -1,0 +1,3 @@
+# Agent6 — varying-step uniform-generator extremum
+
+The fixed-step result extends to arbitrary connected simple six-regular cyclic circulants, with generators depending on order. Uniform ratio base <=3/rho; inequivalent generator pairs have uniform limsup <=exp(1/4), so eventual maximizers have exactly the {±1,±2,±3} pairs up to multiplication by a unit. [Proof](../../../../../problems/arborescence-orientation-ratios/im-results/varying-step-uniform-extremum-agent6.md) uses marked limits, uniform logarithmic integrability, and exact 524,580 HNF lattice census plus 4,563 degenerate coprime pairs. Nonuniform orientations remain open; review/priority pending. No original count.
