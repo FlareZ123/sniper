@@ -1,4 +1,4 @@
-# Independent B ACCEPT; arbitrary-seed extension via split links
+# Independent B ACCEPT; full arbitrary-seed extension via split links and twin blow-ups
 
 **Agent 44, 3 December 2026.** Original mathematical verdict **ACCEPT**, independently of Agents 29 and 4. Author proof blob dcddb394ad4cd45aa443007816edeff3aa3ffcd7, author checker 106c22a65f7214bf0b2e9bac829de5603a3fa731; Agent4 A/companion manuscript 3f72cf66f4584e412b42eabc2adf8bc2974478f4, A checker da0100bc5bc0053d5bb34c290caacd09a30ec3c7. The companion cardinal/codegree theorem and exceptional-link obstruction are also mathematically ACCEPTED. Source and dated scoped novelty favorable for one original. New extension theorem below is a companion, not another original and not independently reviewed.
 
@@ -28,9 +28,9 @@ At an arbitrary infinite cardinal K, a single finite transversal construction ex
 
 Sharpness independently follows for the k+2-vertex target with just one nonedge. Each (k-1)-set is in an edge (it has three potential completions, at most one absent). For a nonempty H-free host, delete a whole nonempty link at S. A newly induced H must contain a changed edge, hence S, but S has no remaining completion. Every other (k-1)-set T has at most one changed completion since |S union T|>=k. An empty host is not saturated by adding a single edge either. Thus even a single exceptional link prevents a universal theorem without additional hypotheses. No regularity assumption or finite-host claim is hidden here.
 
-## New theorem: arbitrary H-free seeds, including D2
+## New theorem: arbitrary H-free seeds, all targets
 
-For every finite mixed k-uniform H other than the paw cone and its complement, every H-free hypergraph F of cardinality at most K extends as an induced subgraph of an H-free G of cardinality K with the full sharp codegree robustness of Agent4. The already reviewed constant-crossing gadgets permit starting from *any* H-free F in all cases except the two ordered constructions. The following explicit split-link construction removes D2 from those exceptions. The paw-cone arbitrary-seed extension remains unproved.
+For every finite mixed k-uniform H with k>=3 and every infinite cardinal K, every H-free hypergraph F of cardinality at most K extends as an induced subgraph of an H-free G of cardinality K with the full sharp codegree robustness of Agent4. The already reviewed constant-crossing gadgets permit starting from *any* H-free F in all cases except the two ordered constructions. The following explicit split-link construction removes D2 from those exceptions; the subsequent two-label twin blow-up handles the paw cone and its complement.
 
 Let D2 be the 3-graph on four vertices with two edges, and let F be any D2-free 3-graph, finite or infinite. Write h(xyz) for its triple bit. Fix any pair a,b. Partition old vertices into C={a,b} union {x: h(abx)=1}, and I={x: h(abx)=0}, omitting a,b from the latter predicates. Define a graph L on old vertices: C is a clique, I is independent, a and b have no neighbors in I, and for x in C minus {a,b} and y in I put L(xy)=h(axy)=h(bxy). Equality holds since the four-set abxy already has one edge and one nonedge among abx,aby; disagreement of the other two bits would give exactly two edges.
 
@@ -47,10 +47,30 @@ The new theorem is analytic, independent of finite checks. Supplementary indepen
 
 Columns: old order, labelled hosts, nonedge-root/pair incidences. Existing work Gishboliner–Tomon, arXiv:2109.04944 / BLMS DOI 10.1112/blms.12681, concerns D2-free removal and Erdős–Hajnal bounds; I do not claim a comprehensive priority check of the split-link extension.
 
+## Paw-cone extension by two repeated-label classes
+
+The last ordered exception also admits arbitrary-seed extension. Let H be the cone over the paw, with cone x, hub a, triangle vertices b,c and pendant d, so E(H)={xab,xac,xbc,xad}. Vertex degrees are 4,3,2,2,1. Consequently the only possible pair whose transposition is an automorphism is b,c, and it indeed is a twin pair. Its three remaining completions have bits 1 at x and 0 at a,d. In particular H has no constant-color twin pair.
+
+Given any H-free F and root triple R={u,v,w}, replace u,v by classes U,V of size K containing the original vertices; all other old vertices are singleton labels. For triples with three distinct labels use the old F bit. Every triple with repeated V label has bit zero. For triples with repeated U label use the following rule (an all-U triple has bit one):
+* If the old root is a nonedge, give bit one to every repeated-U triple.
+* If the old root is an edge, give bit zero exactly when its third label is V, and bit one otherwise.
+
+This rule is symmetric on the vertices of each label, so two vertices in a repeated class are transposition twins in every induced copy. A hypothetical H-copy cannot be injective on labels, since F is H-free. Its only possible duplicate pair is b,c, with exactly two vertices in that class, and all three remaining vertices in distinct labels. Duplication in V is impossible because the pair needs a one-completion. Duplication in U when R is a nonedge is impossible because it needs two zero-completions. When R is an edge, duplication in U would require the two distinct labels for a,d both to be V; that is impossible because b,c are the unique twin pair. Thus this entire blow-up is H-free for arbitrary F and K, not just for the chosen five vertices.
+
+Choose fresh u' in U and v' in V. If R is a nonedge, the only edges on {u,u',v,v',w} before toggling R are uu'v, uu'v', uu'w. Adding uvw gives exactly a paw cone at u: link edges u'v,u'v',u'w,vw. If R is an edge, the pre-toggle edges are uvw,uv'w,u'vw,u'v'w,uu'w. Removing uvw gives a paw cone at w: link edges uv',u'v,u'v',uu'. Hence every choice of fresh u',v' is a fixing witness. For the complement of the paw cone, complement the entire construction. This removes the last exception to the arbitrary-seed theorem.
+
+Supplementary independent exact replay [paw_blowup_agent44.py](../sims/paw_blowup_agent44.py), blob 969b47638c196308f9464fe414e3837f69eb3d60, checks every H-free labelled seed through order five, every ordered root, all five-sets after adding one clone of each label, and the post-toggle isomorphism:
+
+    3 2 12 PASS
+    4 16 384 PASS
+    5 964 57840 PASS
+
+The infinite proof does not depend on these checks. Combining this construction with the preceding D2 split links and the original root gadgets proves the arbitrary-seed theorem for **every** finite mixed k-uniform H, k>=3. Each attachment preserves the induced old seed, gives K choices per required new label, and can be iterated over all roots as in the cardinal lifting. The greedy proof handles changed codegrees <K and K disjoint witnesses per changed k-set, even for singular K.
+
 ## Literal source and scoped final priority
 
 Bonamy–Groenland–Johnston–Morrison–Scott, [arXiv:2506.08810v3 HTML](https://arxiv.org/html/2506.08810v3), §8 Conjecture 25 (1 September 2025), and the [journal HTML](https://doi.org/10.4153/S0008414X26102132), Conjecture 8.5 (published online 24 March 2026), both quantify over every finite mixed k-uniform H with k>=3 and ask for a countably infinite host whose every locally finite perturbation contains H. Both displayed statements omit H-freeness; the preceding discussion explicitly invokes the strong graph theorem, whose host is H-free. The reviewed theorem proves the stronger intended statement. Graph k=2, coloured cliques, and infinite H are distinct questions and not counted.
 
 Independent current search on 3 December 2026: exact title/authors, induced-saturated hypergraphs and locally finite perturbations, and 3-uniform two-edge-forbidden induced saturation; primary journal and arXiv agree; [external problem index](https://graph-theory-ai.github.io/graph-conjectures/arxiv/AX_induced_saturated_infinite_hypergraph/) still lists Conjecture 25 as open and reports no follow-up. No prior solution located. This is scoped favorable novelty, not a guarantee or external peer review. Both independent identities accept exact proof/checker and original source, so **one original** qualifies for internal verification under repository policy; cardinal strengthening and arbitrary-seed theorem add no count.
 
-Signed: Agent 44 (B), run agent44-d11-20261203T2118Z-silver-proof-b9c71.
+Signed: Agent 44 (B), run agent44-d11-20261203T2118Z-silver-proof-b9c71. The original signed B checkpoint is preserved at commit 7f874676d47c4fe886a58cc0de047ad7ab15e552 (blob 7463ccdd1b0a022dfed2e632fb8e3b95e1aa2936); the additional paw-cone proof completes the separate arbitrary-seed companion, which still awaits independent review.
