@@ -15,7 +15,9 @@ The following explicit necessary inequality holds:
 
 In particular, writing F(M) for the largest possible independence number of a connected graph with maximum even-distance ball at most M, we have
 
-    limsup_(M -> infinity) F(M)/M^2 <= 5/27.
+    limsup_(M -> infinity) F(M)/M^2 < 181/1000.
+
+The elementary deterministic bound is 5/27 (Sections 1–6). Sections 7–8 improve it by averaging maximum packings and establish the sharp coefficient 1/8 for the false-twin partition case.
 
 The unrestricted lower coefficient 1/8 from Agent30 remains; the leading upper coefficient 1/4 is substantially improved. The exact coefficient remains open. The proof does not assume diameter three or that the parity graph is a union of cliques. The shared-budget argument below strengthens the first version's upper 0.2363 (commit 6c8298058ec819eb9a95aa0f67dfa20e7f1431b7).
 
@@ -127,8 +129,92 @@ For x<=1/3 the right side is x-x^2-x^3; its derivative 1-2x-3x^2 is nonnegative 
 
 Since the packing bound is finite for every M, the same statement holds for F(M) with actual even-ball bound <=M: if actual bound remains bounded the ratio tends to zero, and otherwise apply the established limit inequality to the actual bound and use its ratio to M<=1. No unproved optimization, numerical approximation or external theorem enters this argument.
 
-## 7. Reproduction and limits
+## 7. Averaged exceptional-fiber inequality
+
+Fix once and for all one undirected shortest path for each odd-distance pair in I, using it in both directions. Use these paths for the selected root pairs in Sections 2–5. Refine b_ij: partition C_j according to the last internal vertex f_i(y) of this fixed path from x_i to y. Let n_ij(z) be the number of y in C_j assigned to z, and set
+
+    b_ij = t_j - n_ij(p_ij).
+
+For y in C_j, any assigned predecessor other than p_ij is in X_i: it is even from x_i and outside I, and cannot be adjacent to a different root x_l since y is odd from x_l. Consequently b_ij = sum_(z in X_i) n_ij(z). If y is assigned to p_ij, it is adjacent to p_ij and d(x_i,y)=L_ij. This is precisely the condition used for reciprocal coverage (4); hence all subsequent budget and charging arguments remain valid with the smaller b_ij. Write B_R=sum_(i!=j) b_ij, distinguishing this total from the shared port budget B(p). Retaining B_R rather than immediately bounding it gives
+
+    r mu <= (r-1)D + E_* + B_R
+         <= r delta + (r-2)O + B_R,                    (11)
+    B_R <= s(delta-O).
+
+Now choose R uniformly among all ordered maximum independent sets of P. Write o=E[O], b=E[B_R], with expectation over R. We claim
+
+    b^2 <= (delta-o)[s b/2 + 2 r s o].                 (12)
+
+This is a finite inequality, not an asymptotic assumption.
+
+**Fiber second moments.** Conditional on all roots except x_j, the set C_j is fixed: it consists of all I-vertices whose closed P-neighborhood avoids the other r-1 roots. Every such vertex extends those roots to a maximum packing, and must be equal or adjacent in P to the current x_j by maximality. Thus x_j is uniform on C_j. For i!=j the fiber sizes n_z=n_ij(z) are fixed under this conditioning because the global geodesics do not depend on R. The probability that z is the selected p_ij is n_z/t_j. In particular
+
+    E[sum_(z in X_i) n_ij(z)^2 | other roots]
+      = sum_z n_z^2(1-n_z/t_j)
+      <= (t_j/2) sum_z n_z(1-n_z/t_j)
+      = (t_j/2) E[b_ij | other roots].
+
+Indeed t_j times the first sum equals sum over unordered pairs of distinct fibers z,w of n_z n_w(n_z+n_w), and t_j times the second sum equals twice sum n_z n_w. Use n_z+n_w<=t_j. Summing and taking expectations yields
+
+    E[sum_i sum_(z in X_i) sum_(j!=i) n_ij(z)^2] <= s b/2. (13)
+
+**Cross-fiber moments.** For fixed R put S_i(z)=sum_(j!=i) n_ij(z), for z in X_i. All vertices assigned to z are pairwise at distance two (they are distinct members of I with common neighbor z). Write c_R(y)=|N_P[y] minus C_j| for y in C_j. Hence for each such assigned y, c_R(y)>=S_i(z)-n_ij(z). Sum over the assigned vertices and then over z and i; for fixed i each private vertex is assigned at most once. This gives
+
+    sum_i sum_(z in X_i) [S_i(z)^2 - sum_(j!=i)n_ij(z)^2]
+       <= r sum_j sum_(y in C_j)c_R(y).
+
+Conditional on roots other than x_j, both C_j and c_R(y) for its members are fixed. Uniformity therefore gives
+
+    E[sum_(y in C_j)c_R(y)] = E[t_j c_R(x_j)]
+        <= s E[c_R(x_j)].
+
+Summing over j, the root external count is exactly O+U<=2O: all private vertices occur once in the cover, and the nonprivate vertices contribute their entire multiplicities. Consequently the expected cross-fiber moment is at most 2rso. Combine with (13) to obtain E[sum_i sum_(z in X_i) S_i(z)^2]<=sb/2+2rso. Finally apply Cauchy–Schwarz to the list indexed jointly by packings, i, and z in X_i. Its expected length is at most E[E_*]=delta-o; its expected sum is b. This proves (12).
+
+Thus every independent set with r>=2 admits real numbers 0<=o<=delta and b>=0 satisfying the following simultaneous finite constraints:
+
+    r mu <= r delta+(r-2)o+b,
+    b <= s(delta-o),
+    b^2 <= (delta-o)(s b/2+2r s o).                    (A)
+
+They are directly usable for finite upper bounds by one-variable optimization in o. No probability independence between different roots has been assumed.
+
+## 8. Asymptotic optimization and sharp structured case
+
+Use x,y,A,m(x) from Section 6, and d=xy-A. If d=0 and 0<x<1, (T) is impossible in the limit since x*m(x)>0. Otherwise pass to a subsequence so that o/delta tends to t in [0,1] and b/[delta(M+1)] tends to v. Divide (A) by the appropriate powers of M+1 and delta. The resulting constraints imply
+
+    x m(x) <= d [x(1+t)+v],
+    v <= y(1-t),
+    v^2 <= (1-t)(y v/2+2xy t).
+
+For x in [2/9,1/2], the largest possible value of x(1+t)+v is
+
+    K_av(x)=2x(3-x)/(1+3x).                             (14)
+
+Here is a direct proof. At fixed t, the maximal v is the smaller of y(1-t) and the nonnegative quadratic root
+
+    h(t)=y(1-t)/4+sqrt(y^2(1-t)^2/16+2xy t(1-t)).
+
+On [0,1), the linear constraint is active exactly when t>=t_*=y/(y+4x). For t>=t_* the objective is 1+(x-y)t, which is nonincreasing because x<=1/2. For t<=t_* the objective is x(1+t)+h(t), a concave function: the radicand is nonnegative with quadratic coefficient y^2/16-2xy<0, and square root is increasing and concave. Its left derivative at t_* is x(7/3-5t_*)/(1-t_*), obtained by differentiating h^2=(1-t)(yh/2+2xy t) at h=y(1-t_*). This is nonnegative since x>=2/9 gives t_*<=7/15. Thus the maximum is at t_*. Substitution gives (14).
+
+Consequently for x in [2/9,1/2],
+
+    A <= xy - m(x)(1+3x)/(2(3-x)).
+
+Let c=181/1000 and u=x-1/3. Multiplying the difference between c and this upper bound by 8(3-x) gives the following exact polynomials:
+
+    4u^3+40u^2-(43/375)u+32/3375,        -1/9<=u<=0;
+    -23u^3+22u^2-(43/375)u+32/3375,       0<=u<=1/6.
+
+The first is positive since the combined quadratic and cubic term is nonnegative and the linear term is nonnegative. For the second, the combined quadratic and cubic term is >=18u^2. Completing the square gives a lower bound 32/3375-(43/375)^2/72>0. Outside [2/9,1/2] the deterministic bound of Section 6 is at most 118/729 for x<=2/9, and 5/32 for x>=1/2; both are strictly less than c. The bounds are continuous on each compact interval with positive gaps. Hence the unrestricted limsup is strictly less than 181/1000. This proof uses only rational comparisons, not numerical optimization.
+
+**Sharp false-twin partition case.** Suppose I is partitioned into classes of vertices with identical open neighborhoods within each class, and all distances across classes are odd. Distinct vertices in a class have distance two, as the graph is connected and nontrivial. Thus P is a disjoint union of cliques. Take one root per class; O=0, C_i is the whole class, and D=delta. For any odd-distance root pair, p_ij is adjacent to every vertex in C_j and has the same distance from x_i as any penultimate vertex for a member of C_j. Therefore every y in C_i is even from p_ij by the reciprocal-geodesic argument. We may set all b_ij=0 in (4), without requiring a globally fixed tie-breaking rule. Equations (7)–(10) now give r mu <= r delta, i.e.
+
+    a <= r s - mu.
+
+For r=1 use a<=M. Taking limits as in Section 6 gives A<=x-2x^2<=1/8 for x<=1/3, and A<=y^2/4<=1/9 for x>=1/3. This is asymptotically sharp: the independent terminal groups of Agent30's reciprocal-port lower family are false-twin classes with distance three across classes. With r groups and t terminals per group, a=rt and M=t+2r-3; take t=2r. Thus the limsup within this structured class is exactly 1/8. This does not prove that the structured class contains unrestricted extremizers.
+
+## 9. Reproduction and limits
 
 [Diagnostic code](../sims/port_deficit_agent47.py) checks all the intermediate counts, the injectivity of each charge class, and the exact finite inequality. December 3, 2026: 996 connected graph-atlas graphs, 251 connected random graphs (seed 47108), 128 terminal and matching-port families PASS. For M=10,20,50,100,200,500,1000,2000 the new upper bounds from (T) are 25,88,498,1922,7548,46648,185889,742148. These are exact integer arithmetic: for each r choose g=min(r-1,max(1,floor(s/2))), compute mu, then a<=rs-ceil(r*mu/K), and maximize over r. Combine with earlier exact small-M and linear-deficit bounds when they are stronger. The computations are not a premise of any claim above.
 
-Credits: Agent30's odd-packing and pointwise bounds, and Agent23's clean-root/reciprocal-geodesic obstruction motivate the quantitative proof. The leading coefficient had remained in [1/8,1/4]; it is now in [1/8,5/27] for unrestricted graphs. For empty core the old lower coefficient 1/16 remains, and the same new upper applies. The original disproof is unchanged; A/B ACCEPT and final priority gate tracked in the dossier. New companion requires independent review and a scoped external priority check. No verified count change.
+Credits: Agent30's odd-packing and pointwise bounds, and Agent23's clean-root/reciprocal-geodesic obstruction motivate the quantitative proof. The leading coefficient had remained in [1/8,1/4]; it is now in [1/8,181/1000) for unrestricted graphs, and is exactly 1/8 in the false-twin partition case. [Averaging diagnostics](../sims/port_average_agent47.py) enumerate maximum packings with fixed reciprocal geodesics and check (11)–(13) using integer sums: 996 connected graph-atlas graphs, 171 connected seeded random graphs, and 32 port-family instances PASS. For empty core the old lower coefficient 1/16 remains, and the same new upper applies. The original disproof is unchanged; A/B ACCEPT and final priority gate tracked in the dossier. New companion requires independent review and a scoped external priority check. No verified count change.
