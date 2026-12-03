@@ -163,3 +163,35 @@ For q>=64 and a>=3, take any d<=q-1. The first two inequalities hold since 2(q-1
     q^(a-1)-5 > 3a^2 log_2 q.
 
 At a=3 this holds for all q>=64 (q^2-5>27 log_2 q, increasing difference). Increasing a preserves the inequality since q^(a)-5>q(q^(a-1)-5), while q>(a+1)^2/a^2. The two claimed mass intervals follow. The final possible support-excess threshold after the regulus case is therefore >=Q+floor(q/2)+2 at a=2, and >=Q+q+1 at a>=3, for q>=64. These are lower bounds, not asserted sharp constructions.
+
+## 9. Extending the forbidden interval by the deficiency-one hole theorem
+
+**Theorem D.** For a>=3, q>=3, Q=q^a, replace the first two inequalities of (6) by the single condition 1<=d<=2(q-1). The other two inequalities of (6) still imply nonexistence of l=Q+d+1. In particular for every q>=64, a>=3, no mass Q+2 through Q+2q-1 occurs; after the regulus case the next possible support excess is at least Q+2q. Also for q=2,a>=9, mass Q+3 is impossible, so the next support excess after Q+1 is at least Q+4.
+
+### 9.1. A partial spread with deficiency one always completes
+
+Let H be a 2a-space and let Q=q^a pairwise disjoint a-spaces be given in H (disjoint off zero). The nonzero holes, together with zero, form a scalar-closed set F of size Q. In every hyperplane H_0 of H, each of the given a-spaces contributes either zero or q^(a-1)(q-1) vectors outside H_0. The whole space contributes q^(2a-1)(q-1) such vectors, so |F minus H_0| is a multiple of q^(a-1)(q-1). Since |F|-1=Q-1<2q^(a-1)(q-1), this outside count is zero or q^(a-1)(q-1).
+
+For any nonzero F_q-linear functional on H, if it vanishes on F the character sum over F is Q. Otherwise, scalar closure and the outside count show that each of its q field-value fibres on F has size q^(a-1); its character sum is zero. Thus the Fourier transform of 1_F is Q on precisely the annihilator of the linear span of F, and zero elsewhere. Fourier inversion at zero gives Q times the size of that annihilator equal to |H|=Q^2. The span has size Q, hence equals F. This proves unique completion, without a field-extension assumption.
+
+### 9.2. Larger row deficits are still regular missing graphs
+
+For q>=3 and d<=2(q-1), under the other inequalities of (6) the high graph proof in Section 8.1 remains valid through its bipartition. At each member there is total row deficit d(Q-1) across its l=Q+d+1 opposite potential intersections. If m of these have dimension smaller than a, then
+
+    d <= m <= d(Q-1)/(Q-Q/q) < dq/(q-1) <= d+2.
+
+Hence m=d or d+1. If m=d, all are zero intersections as before. If m=d+1, the remaining Q intersections are a-spaces, pairwise disjoint, partitioning all but Q-1 nonzero vectors of the row member. By Section 9.1 the holes are one full a-space. The at most m smaller nonzero intersections must partition that hole space, so by the partition bound of Section 8.2, m>=q^ceil(a/2)+1. But m<=2q-1<q^2+1 for a>=3. Contradiction. Thus every row has precisely d zeros and otherwise dimension-a intersections. The d-regular missing graph results.
+
+The argument of Sections 8.2–8.3 now applies because 2d<=4(q-1)<=q^2<=q^ceil(a/2). This proves the claimed extension. At q>=64,a>=3 and d<=2(q-1), Q>12d and the last inequality of (6) follows from
+
+    q^(a-1)-10 > 6a^2 log_2 q.
+
+This holds at a=3 for q>=64 (q^2-10>54 log_2 q, increasing difference), and propagates to all larger a by multiplication by q. Thus every d up to 2(q-1) is excluded, giving the explicit interval.
+
+### 9.3. Binary mass Q+3 in high dimension
+
+Take q=2,d=2,l=Q+3,a>=9. Theorem A and the coset cap again give twofold covers on both sides, max agreement dimension a, and n=2Q+6. The high graph has no isolated vertex, by the following stronger argument needed for q=2. If a member had no high intersections, all its intersections would have dimension <=a-1. The maximum possible contribution of n-1=2Q+5 such intersections in (3) is (2Q+5)(Q/2-1), exceeding Q^2-1 by Q/2-4. Every intersection below dimension a-1 incurs deficit >=Q/4, so at most one can be smaller; at least one must be smaller because Q/2-4>0. Its deficit equals Q/2-4, giving dimension exactly two. This would partition the 2a-space into (2Q+4) subspaces of dimension a-1 and one of dimension two. Choose a hyperplane not containing the latter. The outside vector count of each dimension-(a-1) subspace is zero or 2^(a-2); that of the two-space is 2. Since the total outside count 2^(2a-1) is divisible by 2^(a-2), this is impossible at a>=4. Thus no isolated vertices exist.
+
+The high-edge deficit bound now gives k=floor(4(Q-1)/(Q/2-1))=8 for Q>=16. With Q>=512, n>5k and both side sizes exceed 2k after the same connectedness and bipartition proof. All same-side intersections vanish. The row argument in Section 9.2 holds also for q=2,d=2: m=2 or 3, and the deficiency-one hole partition excludes m=3 since a>=9. The resulting 2-regular missing graph yields spread-preserving maps by Section 8.2 because 4<=2^ceil(a/2). The group growth contradiction follows from Q+1-10>6a^2 at a>=9: 503>486 at a=9, and the inequality persists as a increases by doubling Q while (a+1)^2/a^2<2. Hence l=Q+3 is impossible. Together with Theorem B and minimum-mass rigidity, this gives the binary support-excess gap claimed in Theorem D.
+
+All these are necessary-equation results for arbitrary positive real weights. No assumption of the original integral denominator, full spread completion, or low-restriction alignment is made. Independent review remains pending.
