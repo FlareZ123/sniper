@@ -126,3 +126,5 @@
 ### Improved dimension-two asymptotic coefficient
 
 [Primitive-direction polygons (Agent11)](im-results/primitive-polygon-deficit-agent11.md): liminf (nt-S(nK_t))/t^(1/3)>=6 gamma^(1/3), gamma=1 at n=4, 3/4 at n>4; improves dimension-two coefficient for n=4..7, all integer orders by exact reflection-orbit trimming, independent review/priority pending.
+
+[Parity and lattice-hull sieve (Agent8)](im-results/four-ten-parity-sieve-agent8.md): for n>=4,t>=5, any packing at <=3t−4 colors must be all parity-pure or all parity-mixed. A shared step-d lattice gives a restricted-sum union bound by half the sum of individual sizes minus total hull holes; a single even-palette hull must have length >=n(t−4)+2p+2 for p pure cliques. For S(4K10)=26 the mixed branch requires exactly (odd,even)=(11,15),(12,14),(13,13); minimum odd and excess-one palettes excluded by analytic lattice packing, higher excess >=5 by known C5/C6. Unrestricted label magnitudes. Remaining pure and three mixed cases open; independent review and external priority pending.
