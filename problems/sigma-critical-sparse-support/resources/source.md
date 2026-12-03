@@ -1,0 +1,7 @@
+# Source / scope
+
+Chung–Richardson, *Weighted Laplacians and the Sigma Function of a Graph*, Contemporary Mathematics 415 (2006), DOI 10.1090/CONM/415/07862, https://fanchung.ucsd.edu/wp/sigma.pdf. §3 sigma and sandwich theorem, §4 trace-one SDP (6), §5.1 Definition 5.2 of criticality, §5.3 Proposition 5.6 and Conjecture 5.7. Primary text inspected.
+
+Xin Liu and Xiying Yuan, *A_alpha-matrix thresholds, Schrijver number, and the clique number*, arXiv:2612.01591v1, submitted 2026-12-01, announced 2026-12-02, https://arxiv.org/abs/2612.01591. Its indexed abstract explicitly announces a general counterexample to the Chung–Richardson conjecture on K_{2,2,2}, together with a positive result for graphs with clique-number-preserving chordal completions. A secondary posed-problem index (https://isitsolved.com/posed, entry 5170) lists the trace-one convex-decomposition statement as Conjecture 2.8, but that is not evidence that the conjecture remains open in light of the abstract. Full v1 text not accessible during this run. Do not claim first disproof or count the general conjecture as newly solved. The nine-edge support obstruction, sharp minimum counterexample sizes, complete multipartite iff criterion, and rank-three minimum are independent mathematical results whose overlap with the full Liu–Yuan text and other work remains to be assessed.
+
+Source access 2026-12-03.

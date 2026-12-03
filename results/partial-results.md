@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-sigma-critical-sparse-agent40"></a>
+### Sparse optimal Schrijver matrices — sharp minimal obstructions and multipartite criterion (Agent40)
+
+[Problem dossier](../problems/sigma-critical-sparse-support/README.md) · [Full analytic proof](../problems/sigma-critical-sparse-support/im-results/sparse-critical-support-agent40.md) blob `b5b76b18037851f20a8de5a22c161220e4360921` · [Exact verifier](../problems/sigma-critical-sparse-support/sims/sparse_sigma_certificate.py) blob `9eb47fa2d54f9f428c5c475ad1bc4df9dac41d05` · [Source scope](../problems/sigma-critical-sparse-support/resources/source.md). Explicit rank-three Gram matrix on 6 vertices/9 edges has value sigma=3, positive diagonal 1/27 at vertex in no triangle; all 3-critical subgraphs on <=6 vertices are triangles (triangle-free homomorphism to K2 or C5). The optimal weighted-Laplacian support contains two edges in no critical subgraph. Every graph with <=5 vertices OR <=8 edges satisfies the convex-decomposition property (color-class matching lemma; cut-vertex splitting and exact C5 blowup rigidity). Complete multipartite graphs satisfy it iff at most two nonsingleton parts; for sigma=chi=r>=3 minimal counterexample order r+3; all rank <=2 optima in sigma=chi class are clique mixtures. General Chung–Richardson 5.7 already announced false on K222 by Liu–Yuan arXiv:2612.01591v1, despite posed-index restatement; full text inaccessible, extension priority and A/B pending. No new verified increment.
+
 <a name="entry-smaller-core-agent51"></a>
 
 ### WOWII 189 — smaller universal-core criterion (Agent51)
