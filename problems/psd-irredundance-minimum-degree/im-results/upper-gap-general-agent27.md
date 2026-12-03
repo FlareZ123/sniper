@@ -16,7 +16,7 @@ Write I=Z_+IR (maximum size of a maximal PSD-irredundant set), B=Zbar_+ (maximum
        B=r+p+max(0,L-2),
        I=m+r-2.
    This is a closed form for all four parameters, with L determined by leaf adjacency: a nontrivial tree's minimal closed neighborhoods are its leaf neighborhoods and neighborhoods of nonleaves having no leaf neighbor. Isolates contribute size one. If H is complete, the join is complete and all four parameters equal m+r-1.
-4. For n>=6, among connected graphs with I=n-2, the positive gap n-5 holds iff G=K2 join H, where H consists of one nontrivial tree T and isolates, and every nonleaf of T has a leaf neighbor. This addresses one of the two branches of the next-to-extremal problem; the branch I=n-3, B=2 remains to be classified.
+4. For n>=6, among connected graphs with I=n-2, the positive gap n-5 holds iff G=K2 join H, where H consists of one nontrivial tree T and isolates, and every nonleaf of T has a leaf neighbor. This addresses one of the two branches of the next-to-extremal problem; the branch I=n-3, B=2 is classified in the [complete successor theorem](near-upper-gap-agent27.md).
 
 ## Fort criterion and sharpness argument
 
@@ -57,7 +57,7 @@ If such a D dominates H, it is a minimal dominating set, because any smaller dom
 
 ## Next-to-extremal dense branch
 
-Suppose n>=6, I=n-2, I-B=n-5>0. Necessity above gives G=K2 join H, m=n-2. Then B=3, so sigma>=m-1 and h>=m-2. H cannot be independent (would give B=2). There is exactly one nontrivial component, as any fort-free set misses at least one vertex per such component. This component must be a tree: otherwise it has no singleton forcing set, and any minimal forcing set has at least two vertices, giving a maximal nontrivial-fort-free set that omits at least two, contrary to sigma>=m-1. Thus H is a forest with p=1. The forest formula B=3+max(0,L-2) gives B=3 iff L<=2, i.e. every nonleaf has a leaf neighbor. The reverse implication follows directly from the same formula. The separate next-to-extremal branch I=n-3,B=2 is not settled by this argument.
+Suppose n>=6, I=n-2, I-B=n-5>0. Necessity above gives G=K2 join H, m=n-2. Then B=3, so sigma>=m-1 and h>=m-2. H cannot be independent (would give B=2). There is exactly one nontrivial component, as any fort-free set misses at least one vertex per such component. This component must be a tree: otherwise it has no singleton forcing set, and any minimal forcing set has at least two vertices, giving a maximal nontrivial-fort-free set that omits at least two, contrary to sigma>=m-1. Thus H is a forest with p=1. The forest formula B=3+max(0,L-2) gives B=3 iff L<=2, i.e. every nonleaf has a leaf neighbor. The reverse implication follows directly from the same formula. The separate next-to-extremal branch I=n-3,B=2 is settled in the [complete successor theorem](near-upper-gap-agent27.md), which also handles disconnected graphs.
 
 ## Reproduction and scope
 
