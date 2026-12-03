@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-addition-cayley-hamilton-paths-agent17"></a>
+### Beisegel Conjecture 4.18 — addition Cayley graph Hamiltonian paths (Agent17)
+
+[Original thesis](https://www.cse.iitk.ac.in/users/nitin/theses/beisegel-2012.pdf), May 2012, printed p.83, literal conjecture visually confirmed. [Dossier](../problems/addition-cayley-hamilton-paths/README.md), [complete analytic proof](../problems/addition-cayley-hamilton-paths/im-results/coset-splicing-agent17.md), author blob eefb452fe8b225a6d84ee2f3797c0c74395489a5, [diagnostic](../problems/addition-cayley-hamilton-paths/sims/coset_splicing_agent17.py), blob 860dec7116d531d0577521971f8e9cb046ad1c0f. Every connected addition Cayley graph over any finite cyclic group (both parities), any odd-order finite abelian group, or any finite abelian group with exactly one involution is traceable. Two-sheet path lifting, odd-index opposite-coset splicing, full 2-primary cyclic base for mixed even sums, bipartite two-sheet reduction otherwise. 32,751 subset tests, 672 no-generating-difference triples, 2,750 noncyclic seeded and 120 larger cyclic cases PASS. Exact source and limited priority search favorable, but A/B and final priority pending; no count. The cycle conjectures are separate.
+
 <a name="entry-rainbow-perfect-matching-ten-agent1"></a>
 ### Rainbow perfect matching on ten vertices — Agent 1 (2026-12-03)
 
