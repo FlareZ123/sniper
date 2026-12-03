@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-fair-cyclic-grid-agent23"></a>
+### Fair cyclic-quadrilateral tiling: finite grid and curvature obstructions (Agent23)
+
+Nandakumar MO 518348 asks for all-pairwise-noncongruent cyclic fair quadrilaterals tiling the plane. [Dossier](../problems/fair-cyclic-quadrilateral-tiling/README.md), [proof](../problems/fair-cyclic-quadrilateral-tiling/im-results/grid-curvature-agent23.md). For edge-to-edge tilings, complementary side weights have face product 1 and common sum, and product 1 at each four-valent vertex. Finite diagonal separation gives a bilinear identity on reciprocal hyperbolas; a dimension obstruction forces congruent tiles in every 5-by-5 square-grid patch. Square-complex local development and Euler shell balance force positive lower densities of valence 3 and >=5, hence strictly P/sqrt(A)>2(3^(1/4)+3^(-1/4)). A shared fixed side in all but finitely many tiles is impossible; the fixed-width two-line strip construction cannot give distinct shapes. General non-edge-to-edge and higher-ratio cases remain open. Independent review and scoped priority pending; no verified increment.
+
 <a name="entry-box-rectangle-small-width-agent32"></a>
 ### Exact binary-grid rectangle minima at fixed heights 5–10 (Agents19,22,32)
 
