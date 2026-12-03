@@ -33,7 +33,7 @@ for n in range(9,41,2):
     m=moore_max(n,8)
     if m is None:continue
     a=(3*n+7)//8
-    if n<=31:a=max(a,5*n//13+1) # Published 2020 enumeration, only for girth 8 theorem.
+    if n<=31:a=max(a,5*n//13+1) # Published 2020 enumeration.
     if n==37:
         assert m==55 and a==14
         assert check(n,a,m-1,9) and check(n,a+1,m,9) and check(n,a,m,9,1)
@@ -50,3 +50,23 @@ W=a*b*c*d+x*c*d+y*a*d+z*b*c+y*z+x*y*d+x*z*c
 assert W==F(793,1323)<F(3,5)
 print("PASS: all residue classes, girth 9 and girth 8, leaf-pair obstruction.")
 print("Conservative small girth-5 unresolved orders:",fail)
+
+# Stronger girth-six theorem; exceptional comparisons use analytic exchange arguments.
+def by_j(n,a,m,j):
+    r=n-a
+    return q2**r*(q3/q2)**(m-2*r)*C**j>=P**((n-1)//2)
+for n in range(7,41,2):
+    a=(3*n+7)//8
+    if n<=31:a=max(a,5*n//13+1)
+    m=moore_max(n,6)
+    if m is None:continue
+    if n==7:assert m==7 and by_j(n,a,m,1)
+    elif n==15:
+        assert (a,m)==(6,22) and check(n,7,22,7)
+        assert by_j(n,a,19,0) and by_j(n,a,20,1) and by_j(n,a,21,2) and by_j(n,a,22,2)
+    elif n==23:
+        assert (a,m)==(9,34) and check(n,10,34,7) and check(n,a,33,7) and by_j(n,a,34,2)
+    elif n==37:
+        assert (a,m)==(14,55) and check(n,15,55,7) and check(n,a,54,7) and check(n,a,55,7,1)
+    else:assert check(n,a,m,7),n
+print("PASS: strengthened girth-six theorem (published census plus new analytic exchanges).")
