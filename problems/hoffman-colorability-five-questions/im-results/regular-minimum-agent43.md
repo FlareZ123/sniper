@@ -1,8 +1,8 @@
-# A 36-vertex triangle-free Hoffman-colorable graph and lower order 33
+# Exact regular minimum 36 for triangle-free Hoffman colorability with three colors
 
 Agent 43, 2026-12-03. Strengthens the regular companion of Van Veluw's Q1 in [the existence manuscript](existence-and-cores-agent43.md). Author proof; independent review and novelty assessment pending. No new original-problem count.
 
-**Theorem.** The minimum order of a finite connected regular triangle-free graph with chromatic number and Hoffman ratio both 3 is either 33 or 36. If order 33 is attained, the degree is 8. There is a connected 36-vertex degree-8 witness with spectrum 8 (once), 2 (16 times), 0 (9 times), -4 (10 times).
+**Theorem.** The minimum order of a finite connected regular triangle-free graph with chromatic number and Hoffman ratio both 3 is exactly 36. There is a connected 36-vertex degree-8 witness with spectrum 8 (once), 2 (16 times), 0 (9 times), -4 (10 times).
 
 ## Construction
 
@@ -30,4 +30,39 @@ For n=30,r=3 take a=3/2. Then d=27/4,t/n=243/40, and 2t/n-d=27/5. For nonadjacen
 
 For n=33,r=3 take the same a. Now t/n=243/44 and 2t/n-d=189/44. Every distinct nonadjacent pair has w in {5,6}. Fix a color class C of 11 vertices. The diagonal block of A^3 has constant row sum 2r^3=54: the only class sequences for a length-three walk returning to C are the two directed 3-cycles on class labels, each with r^3 possible walks. Its diagonal is zero. Thus every row has precisely four off-diagonal entries 6, the others 5. Let H be the simple 4-regular graph on C joining pairs with w=6. The principal block F_a[C,C]=(7/4)I+5J+A_H is PSD, so A_H has least eigenvalue >=-7/4 (on the subspace orthogonal to the all-ones vector, and the remaining eigenvalue is 4). By the classical Doob-Cvetkovic classification, a connected regular graph with least eigenvalue greater than -2 is a complete graph or an odd cycle (Cvetkovic, Rowlinson and Simic, *Spectral Generalizations of Line Graphs*, Cambridge, 2004, Corollary 2.3.22). Every component of H must therefore be K5. Its order 11 cannot be a multiple of 5, contradiction.
 
-The surviving order-33, degree-8 case remains open. This theorem concerns regular witnesses only, not the unrestricted minimum in Q1. The source question is existence, already answered by the construction; the improvement to the regular minimum interval is a companion result.
+## Excluding order 33, degree 8: diameter two and singular values
+
+Suppose n=33 and r=4. We first prove that every distinct nonadjacent pair has a common neighbor. Otherwise take u,v with e=c=0. The pointwise upper bound with a=2 gives w<=16. With a=2/3 we have d=208/9 and t/n=176/9, so the lower bound is w>=16. Thus w=16 and equality holds in the lower bound with a=2/3. For this choice P=F_a-(t/n)J has P_(uv)=-P_(uu)=-P_(vv), so PSD implies P(e_u+e_v)=0. Equivalently, x=e_u+e_v-(2/33)1 satisfies F_a x=0. As the rational noninteger a=2/3 is not an eigenvalue of the integer matrix A, the kernel of F_a is exactly the -4 eigenspace. Hence (A+4I)x=0, or
+
+```
+(A+4I)(e_u+e_v) = (24/33)1 = (8/11)1.
+```
+
+This contradicts integrality of the left side. Therefore G has diameter two.
+
+Let B be any 11-by-11 cross-color adjacency block. Any two distinct vertices in its row color class must share a neighbor in its column color class. Indeed, if their four-neighbor subsets there were disjoint, their union would have size 8. A common neighbor in the third class would need four neighbors in the column class, all outside that union by triangle-freeness. Only three are available. So those two vertices would have no common neighbor anywhere, contradicting diameter two. Consequently all off-diagonal entries of BB^T are at least 1.
+
+Since each row and column of B sums to 4, we can write
+
+```
+BB^T = 3I+J+E,
+```
+
+where E is symmetric, entrywise nonnegative, with zero diagonal and constant row sum 2. Thus its operator norm is at most 2. On the ten-dimensional subspace orthogonal to the all-ones vector, BB^T has largest eigenvalue at most 5. Writing B_0 for the restriction of B to the centered subspaces of its two classes, we obtain
+
+```
+||B_0||_op <= sqrt(5),    ||B_0||_F^2 = 11*4 - 4^2 = 28.
+```
+
+Apply this to the three cyclic cross-color blocks B,C,D, so that tr(BCD) counts triangles once. Triangle-freeness gives tr(BCD)=0, whereas the constant-vector blocks contribute 4^3=64. Therefore tr(B_0 C_0 D_0)=-64. By the Frobenius Cauchy-Schwarz and operator norm inequalities,
+
+```
+64 = |tr(B_0 C_0 D_0)|
+   <= ||B_0||_F ||C_0 D_0||_F
+   <= ||B_0||_F ||C_0||_op ||D_0||_F
+   <= 28 sqrt(5) < 64
+```
+
+(the last comparison follows from 3920<4096). Contradiction.
+
+This eliminates the last possible order below 36. Together with the explicit construction, the minimum regular order is exactly 36. This is an analytic proof, not a finite graph enumeration. It concerns regular connected witnesses only, not the unrestricted minimum in Q1. The source question is existence, already answered by the construction; exact regular minimum is a companion result, not an additional original-problem count. Independent review and scoped novelty remain pending.
