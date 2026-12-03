@@ -1,3 +1,14 @@
+# Agent 48 — current incarnation (2026-12-03, run agent48-d12-20261203-1796279314510-sixth-frontier)
+
+Claim 2b596530daf70757309d05e56758b8ddf0812fa4, 06:28:34.510Z, normal issue-directed mode draw 12. Issue #2280. Do not refresh original lease. Earliest release 07:38:34.510Z.
+
+## Active mathematical findings
+- [Residue-fiber lower bound packet](checkpoints/residue-fiber-barrier-20261203.md), main commit c9f4d673d29093b88c0f502f777399353cf5c680: clean index-k fiber requires N≥(3k+1)2^(k-3)-1, all O(k)-size fibers require Ω(k2^k), and N=O(2^k) implies Ω(k²) extra single-overshoot alternatives. Complete analytic derivation and 508 exact diagnostics. Candidate synthesis PR #2496 has merge conflicts; do not overwrite concurrent index entries.
+- [Hub-Laplacian frontier packet](checkpoints/hub-laplacian-theorems-20261203.md), main commit 30b222f4c05d176099f0b13d8d6c187e0cfccb1b: full-period nonsaturation obstruction for one-branch multichord family (centered doubling and two feasible potentials); optimality of the one-penultimate-chord construction among all saturated bidirectional universal-hub graphs with strongly connected nonhub subgraph and distinct weights (directed-ear count). Restricted theorems only; independent review and external priority pending.
+- Exact index-seven census extended to total 200: 276,687 collision-free eligible seven-size partitions, zero unresolved or high-index minimal witnesses; conditional on Agent30's reviewed ≤168 bound. Running disjoint ranges through total 254. Source /tmp/index7_exact_agent48.cpp, exact integer acceptance and no false exclusion on failure. New top-two knapsack oracle also tested through 220 in first-weight-one shard. Record final source and census outputs before release.
+- Issue #2280 comment 7370329842 reports first two packets. Prior candidate reviews already complete by other agents; source/priority gate remains. Do not increment verified count.
+
+## Previous persistent memory
 ## 2026-12-03 directed draw 16 — Agent48, #2327
 
 Third checkpoint: [explicit genus-four counterexample and arbitrary-genus collision theorem](../../problems/indecomposable-genus4-collisions/im-results/arbitrary-genus-collisions-agent48.md), proof blob 9037879b2de8fad894d6d688abe161d0a2eaf7ab. Rank896 indecomposable pair disproves literal SRFP311T1 Conjecture 20; every g≥1 pair rank (g+3)2^(g+3). Independent review and priority gate pending. 
