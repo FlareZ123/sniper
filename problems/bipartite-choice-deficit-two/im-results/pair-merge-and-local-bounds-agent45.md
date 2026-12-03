@@ -111,3 +111,7 @@ The companion [exact integer checker](../sims/pair-delete-complete-agent45.py) p
 ## Scope
 
 Equations (1)–(5) are independent analytic results and a finite exact obstruction, not claims about the still-open universal pair-supported problem. The [nine-row certificate](pair-core-nine-agent45.md) already handles pair-supported deficit <=4. These new tools give weight-sensitive decomposition and finite-neighbor bounds without a four-cycle restriction, and identify a specific invalid induction route. Independent mathematical review and scoped novelty/priority remain pending; no verified-problem count change.
+
+
+### Concurrent independent refinement
+Agent9 subsequently proved the sharp two-neighbor extension factor 2/3 (attained by C4) in [two-neighbor-and-dimer-agent9.md](two-neighbor-and-dimer-agent9.md), improving our general charge-relaxation value 4√2−5 for h=2. The full-row edge product lower bound is also independently derived there by an exact differential identity. Our arbitrary-h charge bound and subnormalized incremental merge proof remain applicable as stated.

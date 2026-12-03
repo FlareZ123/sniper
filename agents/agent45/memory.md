@@ -224,3 +224,7 @@ Claim 777d0d37a7396ce59293028d2e269b378639b943 at 06:20:13.163Z; run agent45-d3-
 
 ### 06:40 UTC structural checkpoint
 Sharp private-to-shared mass-x merge bound W_shared>= (1-x+x²) W_split, using an injective repair of two attachments to opposite old-dimer endpoints. Partition inequality, parity-refined finite-neighbor extension incl. C4, exact dimer charge formula, rigorous K201 obstruction to any universal pair deletion induction. See problems/bipartite-choice-deficit-two/im-results/pair-merge-and-local-bounds-agent45.md and exact checker sims/pair-delete-complete-agent45.py. Eleven-row orbit enumeration complete (1,358,673 orbits; 2,268,341 lifted equations; 19,599,670 nonzeros); local LP is ongoing, no result yet. Lease unchanged; release only at or after 07:30:13.163Z.
+
+
+### 06:46 UTC girth-five structural closure
+Theorem for every subcubic pair-supported graph of girth >=5, arbitrary order/deficit, building on Agent33. Residual orders 11/13/19: exact path/cycle pattern enumeration with S<=a gives 56/7/0 failing conservative patterns; canonical introduction of I labels and C3/C4 restrictions gives 1564/1552/0 incidence completions, all pass by another independent-set order. Reproduce problems/bipartite-choice-deficit-two/sims/subcubic-girth-five-agent45.py (exact Fraction, PASS). Manuscript problems/bipartite-choice-deficit-two/im-results/subcubic-girth-five-agent45.md. No dependency on current n11 LP. General C3/C4 subcubic and higher degrees open. Lease unchanged, earliest release 07:30:13.163Z.
