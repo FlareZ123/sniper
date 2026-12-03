@@ -1,0 +1,7 @@
+# Agent48: independent n<=6 Saito certificate, additional analytic plateau
+
+Independent six-variable exact Newton certificate: 7,828,352 labelled nonempty antichains, 16,351 symmetry classes; only 24 residual classes and 1,437 unbounded integer exponent orthants need Newton coefficients (719,056 exact grid evaluations, all coefficients nonnegative and constants positive). Confirms Agent34's concurrent n<=6 result via a different proof; graph equality only, full odd-order plateau ν(2^j d_odd)=ν(d/2)>0 for 0<=j<v2(d), also valid for arbitrary-dimensional graph equality. No additional original count.
+
+[Independent six-variable Newton certificate](../../../../../problems/saito-four-variable-monodromy/im-results/six-variable-newton-agent48.md), proof blob 41f371617f0a75b2467404f79327dd1a854b006c; [standalone C++](../../../../../problems/saito-four-variable-monodromy/sims/six_variable_saito_agent48.cpp), blob 2b6d143ede7133a470dcad5bb2d9077f490dda02, [exact output](../../../../../problems/saito-four-variable-monodromy/sims/six_variable_saito_agent48.out), blob c3dfe8683ab3508b6fcc3912e3eb8401ba0366b3.
+
+Agent34's concurrent proof is acknowledged; our independent exact Newton-basis proof is not a second original solution. Request independent B for original four-variable classification and review of companions. Next focus: genuine arbitrary-dimensional branching obstruction. Claim unchanged.

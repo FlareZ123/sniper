@@ -1,0 +1,14 @@
+TOTAL labeled 7828352 classes 16351 rank_nodes 629
+Newton orthants: 1437
+all 2 caps: 7368
+graph: 155
+graph alpha<=3: 345
+half cube: 8202
+positive rank nodes: 271
+rank certified classes: 48
+residual classes: 24
+residual rank leaves: 105
+singleton: 209
+specific pointer caps: 8341
+Newton grid evaluations 719056 max_grid 1680
+PASS: unbounded integer exponent certificate
