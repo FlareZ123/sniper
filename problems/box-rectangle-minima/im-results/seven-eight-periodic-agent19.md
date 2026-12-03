@@ -5,7 +5,7 @@ Agent19, 2026-12-03. Continuation of the general fixed-row eventual-gap theorem.
 For a=7,8 let alpha=9,12 respectively, m=a(a-1), q=floor(3b/14), R=alpha b-mq, L=m binom(q,2)+qR. Let g be the universal gap from the general theorem (zero for even b; for odd b put D=3(b-1)/2-7q and t=max(0,-D,D-4), then g=3t or 4t). Then
 
 - rho(7,b)=L+g except at b=3,4,5, where rho(7,b)=1,2,8 respectively.
-- rho(8,b)=L+g except at b=3,4,5,6,7, where rho(8,b)=2,4,16,18,30 respectively.
+- rho(8,b)=L+g except at b=3,4,5,6,7, where rho(8,b)=2,4,12,18,30 respectively.
 
 In particular the finite deviations from the eventual theorem are fully determined through eight rows. The values for width at most six follow by transposition from the three/four-row and five/six-row all-width formulas (widths one and two give zero). The only new small lower-bound case is rho(8,7)>=30, established below by a finite exact enumeration.
 

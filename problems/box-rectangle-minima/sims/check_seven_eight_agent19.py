@@ -23,7 +23,7 @@ data="""1 0f
 def drop(m,i):return (m&((1<<i)-1))|((m>>(i+1))<<i)
 def rectangles(a,C):
     return sum(comb((x&y).bit_count(),2)+comb((((1<<a)-1)&~(x|y)).bit_count(),2) for x,y in combinations(C,2))
-exception={7:{3:1,4:2,5:8},8:{3:2,4:4,5:16,6:18,7:30}}
+exception={7:{3:1,4:2,5:8},8:{3:2,4:4,5:12,6:18,7:30}}
 def predicted(a,b):
     _,_,m,q,R,_,_,g=parameters(a,b)
     return exception[a].get(b,m*comb(q,2)+q*R+g)
