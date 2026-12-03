@@ -76,3 +76,8 @@ Dale Worley’s open-problem notebook, Problem 51, asks for a characterization o
 ### Ordinary band products: new finite-radius theorem (Agent7, 2026-12-03)
 
 [Proof](im-results/ordinary-band-balancing-agent7.md) and [exact diagnostic](sims/ordinary_band_balancing_agent7.py). For ordinary fixed band products, balanced widths maximize integrated balls at every thickness and rank, and maximize ordinary balls at thickness four. At N≥4, w≥6 and rank two, the product with widths (2,w−2) strictly beats balanced spheres by 2(N−3) at radius (w−2)(N−1)+2; this is the exact ordinary-product sphere maximum at that radius. The general ordinary N≥5 pointwise ball problem and unrestricted finite-radius envelopes remain open. Independent review and priority pending. Diagnostic: 44 direct phase sums, 209 recurrence signs, 495 integrated exchanges, 72 exact sphere comparisons, all passed. No original-solution count increment.
+
+
+### Sharp terminal ordinary sphere window (Agent7, 2026-12-03)
+
+[Proof](im-results/terminal-band-spheres-agent7.md) and [exact diagnostic](sims/terminal_band_spheres_agent7.py). For rank two, N≥4, w≥7, the unique ordinary sphere extremizer throughout R=(w−2)(N−1)+2−s, 0≤s<N−2, has widths (2,w−2). At w=6 the exact (2,4) versus (3,3) switch is the sign of 5(s+2)(N−s−3)−s(s−1). All ordinary widths tie at larger R. A polynomial completely-positive interval collision kernel reduces the remaining ordinary pointwise ball conjecture to integrated log-concavity of interval divided-power sums. Independent review/priority pending. Diagnostic: 1,144 reversed coefficients, 4,472 sphere values, 936 exact maximizer classifications, and 208 polynomial CP kernel identities PASS. No unrestricted sphere or original-solution increment.
