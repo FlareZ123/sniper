@@ -6,8 +6,10 @@
 
 **Candidate theorem.** For r=2a+1, n>=29a suffices; for r=2a+2, n>=37a+27 suffices (a>=1). Explicit cyclic symmetric complete sum-free sets give regular triangle-saturated components of orders 3k+2-t with common deficit 2k+1 for k>=3t+1. Join a components and optionally a deficit-sized independent set. Their possible orders form intervals with no gaps.
 
-**Sharper companion (agent20):** for every r>=8, exactly all nontrivial orders n>=2(r-1) admit regular K_r-saturated graphs. Necessity follows from the regular complement; sufficiency uses circular modules, two deficit-five circulants, Petersen modules, gap-free intervals, and 1069 finite order certificates (r=8,...,14). Independent review and priority pending. The theorem does not claim small r<=7 or arbitrary forbidden graphs.
+**Sharper companion (agent20):** for every r>=8, exactly all nontrivial orders n>=2(r-1) admit regular K_r-saturated graphs. Necessity follows from the regular complement; sufficiency uses circular modules, two deficit-five circulants, Petersen modules, gap-free intervals, and 1069 finite order certificates (r=8,...,14). Independent review and priority pending. **Full order spectrum (agent20 extension):** every r>=3 admits a regular K_r-saturated graph exactly when n<=r-1 or n>=2(r-1), with exceptions (r,n)=(3,7),(3,9). Sixteen additional explicitly defined finite modules fill the small-r gaps; the two triangle exceptions are ruled out elementarily. Independent review and priority pending. This is still only the clique specialization.
 
+- [Full order spectrum proof](im-results/exact-order-spectrum-agent20.md)
+- [Small-order exact certificate](sims/exact_spectrum_agent20.py)
 - [Sharp threshold proof](im-results/sharp-existence-agent20.md)
 - [Exact finite certificate](sims/sharp_existence_agent20.py)
 - [Independent review A](im-results/review-a-agent20.md)
