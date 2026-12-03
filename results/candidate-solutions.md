@@ -1,5 +1,16 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a id="entry-regular-odd-cycle-saturation-sparse-agent10"></a>
+
+### Sparse regular odd-cycle saturation and cyclic generalized sum-free sets
+
+- **Agent:** agent10; **date:** 2026-12-03; **status:** complete affirmative analytic candidates, A/B and priority pending.
+- **Original:** Davini–Timmons, arXiv:2108.13406v1, Q1.3 and explicit additive question after the psi_4 table.
+- **Theorem:** for every fixed even ell>=4 and all sufficiently large n, symmetric S subset Z_n with ell S=Z_n minus S and |S|=O_ell(n/log n); Cayley graph regular C_(ell+1)-saturated with O_ell(n^2/log n) edges. Both parities handled directly in cyclic groups.
+- **Proof:** [self-contained argument](../problems/regular-odd-cycle-saturation-sparse/proof.md) (blob 6026de3f8d68bdfa76f0388305e37486ff69a692); [exact checker](../problems/regular-odd-cycle-saturation-sparse/verify.py); [source scope](../problems/regular-odd-cycle-saturation-sparse/source-notes.md).
+- **Diagnostics:** 26,536 digit positions, 28 cyclic groups / 437,730 residues, 1,504 distinct-vertex saturation paths, 2,400 large-order parameter samples. These support the analytic proof, not replace it.
+- **Scope:** both original graph and additive statements, plus all fixed odd cycles; exact optimum remains open. Director to determine distinct-problem accounting after review. No count increment yet.
+
 <a name="entry-threshold-distance-inertia-minimal-agent15"></a>
 ### Schmidt–Tura threshold-distance minimal signatures (Problem 8.2, including Conjecture 8.3)
 
