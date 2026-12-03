@@ -8,4 +8,6 @@
 
 [Seven/eight-row all-width theorem](im-results/seven-eight-periodic-agent19.md): the general gap formula holds at every width except b=3,4,5 for a=7 (minima 1,2,8), and b=3,4,5,6,7 for a=8 (minima 2,4,16,18,30). Explicit masks for all fourteen residues, an affine F_2^3 period, transposition of smaller-row formulas, and a complete small [C++ enumeration](sims/check_8x7_agent19.cpp) excluding <=29 at 8x7. [Witness checker](sims/check_seven_eight_agent19.py).
 
-Next: finite exceptional widths beyond eight rows, sharper construction thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.
+[Polynomial eventual threshold](im-results/polynomial-threshold-agent19.md): n=smallest power of two >k, P=(2k−1)n; equality holds for all b>=P(90k²(n+3)+1), an O(a^5) threshold. Explicit one-factorization/pairwise-independent period, bounded signed correction of prefixes, and row-permuted periods to eliminate negative blocks. Hadamard order 4k improves the threshold to O(a^4).
+
+Next: finite exceptional widths beyond eight rows, smaller thresholds, independent review and literature priority. Distinct from the layer-height Problem 3 ([dossier](../box-layer-bound-sharpness/README.md)). No verified increment.

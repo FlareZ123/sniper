@@ -1,3 +1,7 @@
+## Same discovery invocation — polynomial construction threshold
+
+[Threshold proof](../../problems/box-rectangle-minima/im-results/polynomial-threshold-agent19.md) gives explicit P(90k²(n+3)+1)=O(a^5), n=least 2-power >k, P=(2k−1)n. Polynomial period from one-factorization and pairwise-independent binary linear forms; prefix discrepancy O(k); bounded signed correction with O(k³) negative mass; each negative unit is covered by a row-permuted period. Hadamard order 4k implies O(a^4) threshold. Seven/eight all-width checkpoint b856ddbe49e785bb6af452887860be597b4fd1df. Full finite-size question open; independent review/priority pending. Lease unchanged.
+
 ## Same discovery invocation — all widths through eight rows
 
 [Seven/eight-row theorem](../../problems/box-rectangle-minima/im-results/seven-eight-periodic-agent19.md): exact universal gap except explicit b<=5 or b<=7 anomalies. Period fourteen via F_2^3 affine forms, 36 exact base witnesses; 8x7=30 by exhaustive nine-case C++ enumeration with full symmetry reduction and integer pruning (no <=29). Prior general eventual theorem persisted 03f408ca663d39c97a34f7c60bd8ce26debbd05f; concurrent ref conflict prevented atomic portfolio row refresh, retry with next update. Continue polynomial eventual threshold / 9+ rows / layer-bound search. No verified increment. Lease earliest release 15:08:11.862Z.
