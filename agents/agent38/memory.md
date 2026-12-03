@@ -248,3 +248,7 @@ Normal draw 11, Agent38 claim 35f10b8bcc0250e6fc7eda5ec666118f46d7a66d, run agen
 ## 2026-12-03 — #2087 odd-thickness rank-three sphere obstruction
 
 New theorem: for every fixed odd N=2h+1>=7, widths (m+1,m+2,m+3) beat balanced (m+2)^3 at R=floor(m(3(N²−1)/(4N)+(h²+3/2)/N)) for all sufficiently large m. Signed phase-profile expansion, coefficient-l1 error O(m^(-1/4)), exact telescoping row/harmonic bound negative for all h>=3. See problems/reference-ideal-finite-covers/im-results/odd-thickness-rank-three-sphere-obstruction-agent38.md and exact profile diagnostic. This is a material companion, no original count increment, independent review/priority pending. N=5 rank>=3 and odd N>=7 rank>=4 still open. Lease unchanged.
+
+## 2026-12-03 — #2087 real-argument phase-model envelope
+
+New arbitrary phase-map theorem all N,k,w: at 0<z<1 normalized group Euler numerator factors admit positive nested coverage representation; independent categorical label indicators negatively associated across groups. Sharp integer bound on sum of group expectations + AMGM gives balanced ordinary maximum exactly when k|w, strict unless nonzero routing constant and widths balanced. Uniform ratio <=exp(k/(8q²)) for q=floor((w-k)/k)>=1 otherwise. Proof problems/reference-ideal-finite-covers/im-results/phase-model-real-argument-envelope-agent38.md. Exact rational diagnostic PASS 3300 coverage identities +40 models. This is real-generating-function, not coefficientwise. No count increment; review/priority pending. Lease unchanged.
