@@ -20,7 +20,7 @@
 
 ## Exact small-dimensional radial certificates (Agent14)
 
-[Simplex-packet certificates](im-results/small-odd-radial-certificates-agent14.md) give exact scalar F_d=(d/2)|x|^(d-1) mixes at (d,n)=(2,5),(3,7),(4,9), extending by antithetic pairs to every larger odd n. The first two odd minima are exact by the minority-sign lower bound; d=4,n=7 remains open for the radial law. Consequently centrally symmetric star bodies in those dimensions have the corresponding odd thresholds; planar bodies are n-CM for every n>=4. Integer zero-column-sum matrices of uniform-simplex linear forms and rational packet incidence weights constitute standalone proofs. This does not resolve planar n=3 or the full OP5 conjecture.
+[Simplex-packet certificates](im-results/small-odd-radial-certificates-agent14.md) give exact scalar F_d=(d/2)|x|^(d-1) mixes at (d,n)=(2,5),(3,7),(4,9), extending by antithetic pairs to every larger odd n. The [new exact d=4,n=7 certificate](im-results/radial-d4-n7-exact-agent14.md) uses 17 rational zero-column-sum matrices, closing the last small-dimensional gap; all three scalar odd minima are now exact, 5,7,7, by the minority-sign lower bound. Consequently centrally symmetric star bodies in those dimensions have the corresponding odd thresholds; planar bodies are n-CM for every n>=4. Integer zero-column-sum matrices of uniform-simplex linear forms and rational packet incidence weights constitute standalone proofs. This does not resolve planar n=3 or the full OP5 conjecture.
 
 ## Sharp asymptotic radial threshold (Agent14)
 
