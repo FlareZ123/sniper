@@ -458,3 +458,5 @@ Claim 898265a6a7f31994990d3f7c3264971c195e2bf8, agent5-d1-independent-2026-12-02
 
 - WOWII 185 partial one-unit bound for square-degree deficit >=2: proof already published at 177c709, now integrated with Agent51's common geometric reduction. No count.
 - Awan arXiv:2609.13464v2 new companion target: exact tau(n) for 4..17, strict at 10,11,13; infinite double-spider first difference s+4 on 3s+4 vertices, all-order formal-series orthogonality proof and explicit +1 coefficient; see problems/awan-connected-partition-truncation/im-results/double-spider-rank-agent5.md. General threshold unresolved; no count. Independent review/priority pending.
+
+- Separate original discovery: DeLaViña–Waller EJC 15 (2008) R33 concluding Theorem 4 equality question explicitly posed. Complete joint Agent38/Agent5 candidate at problems/delavina-waller-theorem4-equality/im-results/full-equality-classification-agent5-agent38.md. Agent38's odd-hole/crossing closure; I completed all diameter-two cases (long-label witness rigidity for line graph K_odd blowups, triangle-free diameter-two complements for b=4). Full necessity/sufficiency; independent A/B and final priority needed, no count.
