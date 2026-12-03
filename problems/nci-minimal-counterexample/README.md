@@ -22,6 +22,9 @@ Exact random-marking moment certificates reduce existential upper bounds further
 
 [Coatom-meet compression and all-height-three theorem](im-results/rank-three-token-exchange-agent16.md): exact equivalence between a lattice and its coatom-meet closure for general and left-linear winnability, preserving minimum expression length. Every bounded poset of height <=3 wins left-linearly via active-atom exchanges and a bounded scalar scheduling lemma. A smallest losing lattice or separation must be coatom-meet generated and have height >=4. [Exact diagnostic](sims/nci_rank3_agent16.py): 348824 incidence presentations, 2922 zero-bottom cases, PASS. Source Remark 3.4 already explains the meet-generated lattice representation; we distinguish that prior representation from the exact game-preserving compression lemma.
 
+
+[Sharp forest-incidence companion](im-results/rank-three-forest-optimal-agent16.md): on height-three bounded posets whose coatom/active-atom incidence graph is a forest, both unrestricted and literal left-linear minimum nonempty leaf count is exactly 2v-1, v coatoms. Postorder monotone construction and unique zeta coefficients. Review pending.
+
 ## Next obligations
 
 Independent A/B reviews and external priority for exact proofs, especially complete explicit subquestion. Investigate smaller marked designs or stronger plus-node/dual trace constraints, exact zero-label optimization, and compressed height-four/small-lattice separation. No verified solution count change.
