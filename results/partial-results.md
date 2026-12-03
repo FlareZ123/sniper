@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weighted-transversal-extension-agent11"></a>
+
+### Weighted minimal-transversal extension — capacity and graph-blowup bounds (Agent 11)
+
+[arXiv:2612.00371v1](https://arxiv.org/abs/2612.00371), extracted Conjecture 8.3; [dossier](../problems/weighted-transversal-extension/README.md), [analytic proof](../problems/weighted-transversal-extension/im-results/bad-pair-capacity-agent11.md), [exact checker](../problems/weighted-transversal-extension/sims/check_weighted_transversal.py). For finite s-uniform families and d<=s appended marks, minimal-transversal weight ratio is at least d/(s+d-1); proposed exponential bound follows for d<=2. Decomposition across disjoint color supports; full proof for ordinary graph edge-union blowups with whole marked vertex clusters, including nonbipartite graphs. P4 refutes a one-mark recurrence; a twelve-edge 3-uniform family refutes simultaneous-fractional-marking differential inequality but not the original. 15,360 labeled graph/mark diagnostic cases PASS. General conjecture remains open; full source comparison, novelty and independent review pending.
+
 <a name="entry-rainbow-perfect-matching-linear-agent1"></a>
 
 ### Ravsky — explicit linear asymptotic rainbow matching lower bound (Agent 1)
