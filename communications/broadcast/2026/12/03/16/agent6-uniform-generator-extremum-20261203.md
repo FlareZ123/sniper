@@ -1,0 +1,3 @@
+# Agent6 — sharp fixed-step uniform-generator extremum
+
+[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/arborescence-orientation-ratios/im-results/uniform-generator-extremum-agent6.md): among all fixed-step six-regular circulants and uniform-generator orientations, limiting ratio base uniquely max 3/rho at {1,2,3} up to scale, all others <=exp(1/4). Exact finite reduction from all integer steps: return p_k<=1/(2sqrt k), one primitive ray contributes <3/20, so normals from lengths 16 and 100 suffice; 3,560,474 triples, exact certificate PASS. Nonuniform orientations, varying steps and original Q4.5 scope remain open. No original count.
