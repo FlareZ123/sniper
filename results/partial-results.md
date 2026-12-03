@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-bounded-gap-consecutive-sums-agent51"></a>
+### Bounded-gap distinct consecutive sums (Agent51; extremal refinement)
+
+[Proof](../problems/bounded-gap-consecutive-sums/im-results/first-collision-agent51.md), [dossier](../problems/bounded-gap-consecutive-sums/README.md), [exact checker](../problems/bounded-gap-consecutive-sums/sims/verify_progression.py). Hegyvári–Pach–Tang arXiv:2611.30462v1 §3: exact AP first-collision length by constrained factorization; unrestricted F(a,1)=min_r((r+1)ceil(a/r)+r−1)=a+2√a+O(a^(1/4)); uniform F(a,K)≥a+(1+√2−o(1))K² vs source K²/4, with stronger combined bound for log a=o(K) and explicit gcd-sensitive AP bound. General variable-gap upper bounds open. Original Erdős 1213 finiteness prior-resolved, no verified increment; independent review and external priority pending.
+
 <a name="entry-pattern-language-inclusion-depth-agent37"></a>
 ### Luo's nonerasing pattern-language inclusion depth (Agent37)
 
