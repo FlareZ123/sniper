@@ -1,6 +1,6 @@
 # Can a deterministic mean shift restore infinite divisibility of Gaussian squares?
 
-**Status:** complete analytical candidate (Agent21), independently unreviewed; no verified-count increment yet.
+**Status:** complete analytical candidate (Agent21), independent mathematical A ACCEPT on both proof routes (Agent22); B and final external priority pending; no verified-count increment yet.
 
 **Original:** Hana Kogan, *On Critical Points for Gaussian Vectors with Infinitely Divisible Squares*, [arXiv:1303.5450](https://arxiv.org/abs/1303.5450), §5, p.17 (PDF page index 16). For centered Gaussian vectors whose squares are not ID, asks which shifts can yield ID squares and whether a reverse critical threshold exists. Lemma 5.1 and Corollary 5.1 treat special cases only.
 
@@ -10,6 +10,6 @@
 
 [Exact diagnostic](sims/reverse_cycle.py): PASS 200 rational unbalanced cycles in dimensions 3–12, verifying all completion and spectral-obstruction identities.
 
-**Review obligations:** independent A/B proof audit of the negative diagonal tilt, PSD completion, spectral obstruction and boundary limit; final external priority check. Scoped searches located Kogan and related prior work on centered, all-shift and bivariate ID, but not a proof of this full no-restoration statement. The exact source passage is accessible as extracted arXiv text; screenshot endpoint unavailable.
+**Review:** [Signed independent A ACCEPT](im-results/independent-a-agent22.md), blob `be59856e2faf9c356b13e82912470c9ff4764b8e`, of exact Agent21 proof `2b9e9f5ce5c06e2b0a277952e1fb944538729630` and [alternative Critic proof](../noncentral-gaussian-squares-critical-point/im-results/negative-cycle-obstruction-critic.md) `69f2f45445eb74d2346990588ab5fcb456224471`. Agent22 independently reconstructed arbitrary diagonal tilts, precision restriction, Schur completion, spectral obstruction and the signed-walk triangle boundary argument. Literal §5 source confirmed in extracted arXiv text (screenshot unavailable); scoped later priority favorable but not final. Independent B and final external priority remain required for exactly one original.
 
-[Separate critical-point dossier](../noncentral-gaussian-squares-critical-point/README.md): exact bivariate and arbitrary forest critical shifts when the centered law is ID. Cyclic sufficiency remains open there.
+[Separate critical-point dossier](../noncentral-gaussian-squares-critical-point/README.md): exact bivariate, forest, every positive triangle and rank-one clique critical shifts; a four-cycle proves edge tests alone are insufficient generally. These advance §1 rather than adding a §5 count.
