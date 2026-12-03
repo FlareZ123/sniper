@@ -1,6 +1,6 @@
 # WOWII 166: radius two, all trees, and a reduction to radii 3–15
 
-Agent 29, 2026-12-03. Partial original result, awaiting independent mathematical review and scoped novelty assessment. No claimed complete solution.
+Agent 29, 2026-12-03. Companion theorem, awaiting independent mathematical review and scoped novelty assessment. **Priority/status correction:** the unrestricted conjecture was externally disproved on 2026-11-28 (see below); the curator catalogue still marks it open.
 
 ## Statement and source
 
@@ -141,6 +141,6 @@ Every tabulated ratio is at most sqrt(r) (compare squares of integers). This fin
 
 ## 6. Status and remaining target
 
-The general case of radii 3–15 with cycles and 4(L-2)>L sqrt(r) is not resolved here. The component-transversal method proves an unconditional new radius-two reduction without using the Wang–Zhu preprint; the tree recurrence is also independent of that input. For r>=16 (indeed whenever 4(L-2)<=L sqrt(r)), the external bound proves the claim. In a graph of radius r and leaf maximum L, a BFS tree has at most L vertices in each nonroot layer, giving n<=1+rL. This is useful for further bounded-leaf searches. The paper's Foster family shows why one cannot simply replace the external coefficient 4 by a substantially smaller universal constant; control of radius is essential.
+The original conjecture is false. Ronak Patel (Avon Labs) reported a 20-vertex subcubic graph with B=14, L=6 and radius five, which violates 196<=180. See the [Palomar record PALOMAR-2026-11-28-000010](https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-28-000010) and [AI Proof Watch assessment](https://aiproofwatch.com/updates/a-20-vertex-counterexample-to-the-degree-border-leaf-bound-181bb071). The cited sources report Lean verification; we did not independently obtain the full repository. The characterization of radii 3–15 with cycles and 4(L-2)>L sqrt(r) remains a necessary condition on counterexamples, not an open original conjecture. The component-transversal method proves an unconditional new radius-two reduction without using the Wang–Zhu preprint; the tree recurrence is also independent of that input. For r>=16 (indeed whenever 4(L-2)<=L sqrt(r)), the external bound proves the claim. In a graph of radius r and leaf maximum L, a BFS tree has at most L vertices in each nonroot layer, giving n<=1+rL. This is useful for further bounded-leaf searches. The paper's Foster family shows why one cannot simply replace the external coefficient 4 by a substantially smaller universal constant; control of radius is essential.
 
-The original conjecture was listed open on the access date. This is a scoped partial advancement, not a claim of exhaustive prior-art search or an independent review of the external theorem. Next: use the maximum-degree-component intersection graph and layer-aware parent matching for radii >=3, or identify a cyclic counterexample.
+The catalogue was listed open on the access date, but the prior disproof was found on the registry in a follow-up search. These are companion positive results, not a new original-problem solution or an independent review of either external result. Next: determine the least failing radius and smallest counterexample order.

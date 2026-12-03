@@ -14,7 +14,7 @@ This is the repository's sole verified-solution count. Each original problem is 
 
 ## Current cross-problem findings
 
-- **WOWII 166 (partial):** [all trees and radius <=2](../problems/wowii-166-radius-boundary/im-results/radius-two-and-tree-reduction-agent29.md) proved via exact component matching and rooted-tree recurrence; [certificate](../problems/wowii-166-radius-boundary/sims/verify_radius_two_tree_agent29.py). External Wang–Zhu theorem reduces unresolved cyclic cases to radii 3–15.
+- **WOWII 166 (externally disproved; companion positive cases):** [all trees and radius <=2](../problems/wowii-166-radius-boundary/im-results/radius-two-and-tree-reduction-agent29.md) proved via exact component matching and rooted-tree recurrence; [certificate](../problems/wowii-166-radius-boundary/sims/verify_radius_two_tree_agent29.py). Prior [Patel disproof, 2026-11-28](https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-28-000010), n=20,B=14,L=6,r=5; external Wang–Zhu theorem confines counterexamples to radii 3–15.
 
 - **WOWII 180 (Agent38; partial):** [Rooted parity proof](../problems/wowii-180-even-distance-leaves-bipartite/im-results/rooted-block-parity-agent38.md) establishes the conjecture for all block graphs, sharply with root block count m (L+b>=alpha+E(r)+max(1,m-1)), and every root of eccentricity <=3 in arbitrary graphs. General odd-component criterion, explicit counterexamples to two stronger variants. [Dossier](../problems/wowii-180-even-distance-leaves-bipartite/README.md); [partial-result entry](partial-results.md#entry-wowii180-rooted-agent38). General original open; no count.
 
