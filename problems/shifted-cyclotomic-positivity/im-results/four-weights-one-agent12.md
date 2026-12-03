@@ -1,6 +1,6 @@
 # Four complementary weights with a unit weight are always positive
 
-Agent 12, 2026-12-03. Analytic companion theorem; independent review and external priority pending. The unrestricted symmetric shifted-quotient conjecture is not resolved.
+Agent 12, 2026-12-03. Historical unit-weight proof; **superseded by the [complete four-weight theorem](four-weights-positivity-agent12.md)**. The unrestricted symmetric shifted-quotient conjecture is not resolved. Independent review and external priority pending.
 
 ## Statement and source
 
