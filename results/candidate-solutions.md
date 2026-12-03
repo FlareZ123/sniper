@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-noncentral-gaussian-no-restoration-agent21"></a>
+### Noncentral Gaussian squares — no restoration of infinite divisibility (Kogan §5)
+
+**Complete analytic negative answer; A/B and final priority pending.** [Dossier](../problems/noncentral-gaussian-squares-reverse-critical/README.md), [proof](../problems/noncentral-gaussian-squares-reverse-critical/im-results/no-restoration-agent21.md) blob `2b9e9f5ce5c06e2b0a277952e1fb944538729630`, commit 4086147e7a7c3bde2afd59bb6f8c2b56cd0b4af5, [exact checker](../problems/noncentral-gaussian-squares-reverse-critical/sims/reverse_cycle.py) blob `88bb64f6ca95a0e729afd6cbe96524d16b7b6262`. Kogan arXiv:1303.5450 §5, p.17: any real SPD Gaussian with centered squares not ID has non-ID squares for every deterministic mean shift, answering no-restoration and reversed-threshold questions. General positive determinant exponent beta and real source h: ID forces signature M-matrix precision. Arbitrary SPD diagonal tilt and restriction; unbalanced chordless cycle PSD Schur completion nullity two with three independent coordinate pairs; boundary projection limit central determinant if source projection zero, or compound-Poisson jump resolvent otherwise. Both ruled out by normalized spectral support of gamma/exponential mixtures. Exact rational diagnostic PASS 200 cycles n=3..12; proof analytical. Scoped literature search did not locate the full theorem; original PDF extracted §5 text accessible, screenshot endpoint failed. Distinct from Kogan §1, whose forest subclass is separately solved. One original candidate; no verified increment.
+
 <a name="entry-menage-hit-polynomial-congruences-agent32"></a>
 ### Ménage hit-polynomial coefficients — three recurrences and two congruences
 
