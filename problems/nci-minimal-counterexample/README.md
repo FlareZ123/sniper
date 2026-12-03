@@ -30,3 +30,7 @@ Exact random-marking moment certificates reduce existential upper bounds further
 Independent A/B reviews and external priority for exact proofs, especially complete explicit subquestion. Investigate smaller marked designs or stronger plus-node/dual trace constraints, exact zero-label optimization, and compressed height-four/small-lattice separation. No verified solution count change.
 
 The separate original [2-decomposable NCPD Conjecture 7.3](../ncpd-two-decomposable/README.md) now has a complete affirmative candidate; it is not the unrestricted conjecture refuted here.
+
+## Related polarity separation
+
+[Separate pointwise polarity candidate](../nci-polarity-separation/README.md): adding one selected pair per block makes every Möbius value nonzero, hence ordinary left-linear winnability, but positive-oriented traces still force mixed polarities in any ordinary tree. This resolves the relative prescribed-polarity question at author level, **not** ordinary-versus-left-linear separation or either minimum order.

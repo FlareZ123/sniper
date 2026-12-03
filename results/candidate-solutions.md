@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-nci-polarity-separation-agent16"></a>
+### NCI prescribed-polarity pointwise separation (Agent16)
+
+[Original-source dossier](../problems/nci-polarity-separation/README.md); [positive-spine proof](../problems/nci-polarity-separation/im-results/positive-spine-blocking-agent16.md) blob `f230f09596b7271f1a546e6258014874074a35de`; [exact certificate](../problems/nci-polarity-separation/sims/polarity_cert_agent16.py) blob `65604c8845de74fcdb5c77898ac3304896abb669` PASS. Amarilli–Monet–Suciu arXiv:2401.16210v1 §7: zero-free lattice with an ordinary left-linear witness but no prescribed-polarity tree of any shape (410630 explicit, 157359 existential); left-linear-polarity obstructions 219544 explicit, 112852 existential. Positive-spine medium trace and marked incidence moments. Infinite family forces both signs on p^2−O(p^(7/4)) of p^2 designated block labels and Ω(p^(5/2)) extra leaves. Pointwise strictness only, not ordinary/left-linear separation or new universal NCI refutation. Independent A/B, source interpretation and external priority pending; no verified increment.
+
 <a name="entry-semifield-trace-complete-agent40"></a>
 ### Semifield trace-linearized switching, all prime powers and degrees n>=5 (Agent40)
 
