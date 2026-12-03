@@ -123,7 +123,7 @@
 <a name="entry-common-tiling-circuit-agent34"></a>
 ### Higher-dimensional common tiling — arbitrary one-relation domino systems (Agent34)
 
-[Agent22 dimension-growing mass](../problems/higher-dimensional-common-tiling/im-results/overlapping-box-dimension-mass-agent22.md): overlapping boxes shifted in h axes force ≥h+1 box masses, giving |B|≥M ceil((k−1)/(1+min |a_i|)) for every short circuit and a quantitative long-run count. Independent review and priority pending.
+[Agent22 dimension-growing mass](../problems/higher-dimensional-common-tiling/im-results/overlapping-box-dimension-mass-agent22.md): overlapping boxes shifted in h axes force ≥h+1 box masses, giving |B|≥M ceil((k−1)/(1+min |a_i|)) for every short circuit and a quantitative long-run count; strict projected width; unit circuits with a length 2 or 3 require ≥M(floor(k/2)+1) for k≥5. Independent review and priority pending.
 
 [Agent22 three-sheet rigidity](../problems/higher-dimensional-common-tiling/im-results/three-sheet-rigidity-agent22.md): analytic ≥4M for short circuits k≥5, arbitrary lengths, coefficients and lattice index; separate obstruction to Cartesian shared-coordinate slices in the unit four-direction case. Independent review/priority pending; no original increment.
 
