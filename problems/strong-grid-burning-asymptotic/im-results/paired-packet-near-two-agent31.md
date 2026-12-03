@@ -8,7 +8,7 @@ For every integer q >= 0 and every real c >= 77/40,
 \[
 G_{1+q}(c,1^q)=\frac{2}{3c\,2^q}.
 \]
-The case c >= 2 is the prior wide-axis packet theorem; the new interval is 77/40 <= c < 2. In particular this closes a positive-length part of the previous (3/2,2) gap. All new configurations use at most three scalar slots (at most 3*2^q cubes after lifting). The remaining general single-wide-axis factorization gap is (3/2,77/40), including the scalar nonvolume transition.
+The case c >= 2 is the prior wide-axis packet theorem; the new interval is 77/40 <= c < 2. In particular this closes a positive-length part of the previous (3/2,2) gap. All new configurations use at most three scalar slots (at most 3*2^q cubes after lifting). The formerly remaining general gap (3/2,77/40) has now been completely resolved in the [full single-wide-axis theorem](paired-single-wide-full-agent31.md); the present proof remains an independent direct construction for its stated range.
 
 Here G is the continuum fixed-transverse box-cover capacity with size incidence bounded by \(\mu(ds)=2s\,ds\) on (0,1]. We give an exact full-incidence construction, not a discretization.
 
