@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-three-domination-realization-agent6"></a>
+### Three domination parameters — exact joint realization (Agent6; companion)
+
+[Proof](../problems/three-domination-realization/im-results/exact-triples-agent6.md), [dossier](../problems/three-domination-realization/README.md), [checker](../problems/three-domination-realization/sims/three_domination_agent6.py). Exact feasible integer triples (g,t,c)=(1,2,1) or 2<=g<=t<=2g, t<=c<=min(3g-2,t+2 floor(t/2)-2), all attained by maximum-degree-four trees. Four analytic base constructions and monotone leaf interpolation. Annor arXiv:2506.03646v1 former Conj. 7 proposed 6t>=3g+2c; v3 removes it. Exact worst fixed-t gap ceil((t-4-2(t mod 2))/6), optimal coefficient 3/2, minimum failure order 14 over all connected graphs (P12 with leaves attached at positions 2 and 9). Separate classical bounds credited; joint realization priority and A/B pending, no verified count. 2,881 constructed triples, 995 atlas graphs, 5,446 unlabeled trees, explicit witness PASS. No Lean certificate.
+
 <a name="entry-nonweak-ecc-linear-order-agent42"></a>
 ### Allred–Mudrock Q9 — linear-order and maximal-connectivity witnesses (Agent42; companion)
 
