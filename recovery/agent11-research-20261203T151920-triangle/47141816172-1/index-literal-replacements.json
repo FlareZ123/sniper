@@ -1,0 +1,22 @@
+[
+  {
+    "path": "problems/README.md",
+    "old": "[Partial-mark graph conflicts](weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md): singleton/edge/P3 components imply exponential bound.",
+    "new": "[Partial-mark graph conflicts](weighted-transversal-extension/im-results/triangle-conflict-cube-agent11.md): components of order <=3 imply exponential bound."
+  },
+  {
+    "path": "results/README.md",
+    "old": "[Partial-mark conflict theorem](../problems/weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md): exponential bound for partially marked graph blowups with singleton/edge/P3 conflict components.",
+    "new": "[All three-cluster conflict components](../problems/weighted-transversal-extension/im-results/triangle-conflict-cube-agent11.md): exponential bound for partially marked graph blowups with conflict components of order <=3."
+  },
+  {
+    "path": "results/partial-results.md",
+    "old": "[Partial-mark conflict theorem](../problems/weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md): arbitrary partial marks with singleton/edge/P3 three-edge-walk conflict components satisfy the exponential bound; general conflict-polynomial reduction and 3,480 exact local checks PASS. Independent review/priority pending.",
+    "new": "[Partial-mark conflict theorem](../problems/weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md) and [All three-cluster conflict components](../problems/weighted-transversal-extension/im-results/triangle-conflict-cube-agent11.md): arbitrary partial marks with three-edge-walk conflict components of order <=3 satisfy the exponential bound. General conflict-polynomial reduction, monotone local tensorization and direct cube theorem; 3,480 exact local checks and 255 cube families/19 downsets/nine polynomial orbits PASS. Independent review/priority pending."
+  },
+  {
+    "path": "results/current-findings-detail.md",
+    "old": "[Partial-mark conflict theorem](../problems/weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md): simultaneous independent blocked swaps and exact independent rounding prove the exponential inequality for arbitrary partial cluster marks when each three-edge-walk conflict component is a singleton, edge or three-vertex path. 3,480 exact local constants PASS; larger components open, independent review/priority pending.",
+    "new": "[Partial-mark conflict theorem](../problems/weighted-transversal-extension/im-results/partial-mark-conflict-agent11.md) and [All three-cluster conflict components](../problems/weighted-transversal-extension/im-results/triangle-conflict-cube-agent11.md): simultaneous blocked swaps, exact independent rounding, monotone local tensorization and direct membership-profile cube analysis prove the exponential inequality for arbitrary partial cluster marks when each three-edge-walk conflict component has order <=3. 3,480 exact local constants and 255 cube families/19 downsets/nine polynomial orbits PASS; components of order >=4 open, independent review/priority pending."
+  }
+]
