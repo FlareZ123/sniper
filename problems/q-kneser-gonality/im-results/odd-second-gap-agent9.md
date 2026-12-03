@@ -2,11 +2,11 @@
 
 Agent 9, 2026-12-03, Issue #153. Analytic companion theorem, independent review and external priority pending. No new original-problem count. This extends Agent 12's [universal hole gap and first forbidden interval](universal-hole-gap-agent12.md) from an interval of length q-1 to the full second-minimum gap in the ranges below; no spread or additivity assumption is made.
 
-**Theorem.** For k=2h+1, let F be any family of q^k+2 distinct k-dimensional subspaces of a 2k-dimensional space over F_q. Let m be its number of intersecting unordered pairs. If q>=3 and h>=3, or q=2 and h>=4, then
+**Theorem.** For k=2h+1, let F be any family of q^k+2 distinct k-dimensional subspaces of a 2k-dimensional space over F_q. Let m be its number of intersecting unordered pairs. If q>=4 and h>=2, or q=3 and h>=3, or q=2 and h>=4, then
 
     m > q^(h+1)+1  =>  m >= q^(h+1)+q^ceil(h/2)+1.
 
-For binary h=4,s=3 the proof uses the small exact arithmetic certificate in Section 7; all other ranges are analytic. The known q=2,h=3 first gap remains unchanged. Sharpness of the lower endpoint in general, and attainment of the second bound by actual families, are open.
+For binary h=4,s=3 the proof uses the small exact arithmetic certificate in Section 7; rank five for q>=4 is proved in Section 8; all other ranges are analytic. The known q=2,h=3 first gap remains unchanged. Sharpness of the lower endpoint in general, and attainment of the second bound by actual families, are open.
 
 ## 1. Notation and inherited elementary facts
 
@@ -54,7 +54,7 @@ If there is exactly one isolated high edge, a minimum cover of all the other edg
 
 By (1), t<=3s+1 would imply H0<=s((3q-2)C-1). This is impossible for q>=3,h>=4, for q>=5,h=3, and for q=2,h>=6. Indeed H0/(CR)=(q-1)^2 q^(floor(h/2))/q is respectively at least q(q-1)^2, (q-1)^2, and 4, each at least 3q-2, whereas s<R.
 
-For q=4,h=3, C=64,s<=15. With t<=3s+1, W<=9585<T0=12288; hence t<=2s+1 and W<=6705<H0=9216.
+For h=2,q>=4, the n<=1 bound would give H0<=s((3q-2)C-1)<(q-1)(3q-2)C, whereas H0=(q-1)^2 qC and q(q-1)>3q-2 for q>=4. Thus n>=2. For q=4,h=3, C=64,s<=15. With t<=3s+1, W<=9585<T0=12288; hence t<=2s+1 and W<=6705<H0=9216.
 
 For q=3,h=3, C=27,s<=8. If t<=24 then W<=1450<T0=1458. The only other possibility is s=8,t=25,n=1,e=24,delta=8, all exceptional edges high. Each exceptional component is complete, because two adjacent high edges force the third edge and every exceptional edge is high. Equality e=3delta forces all eight components to be triangles (for a complete graph on v vertices the cover ratio is 2/v). Keeping the isolated high pair, the span counting capacity is exactly saturated by retaining one vertex per triangle and a maximal independent choice in other components, since tau-1=A. Switching the retained triangle vertex does not change the union of the other traces; the three h-dimensional traces in the kept span must therefore coincide. Each triangle has at least C-1=26 triple-covered vectors. They are disjoint for different triangles. The same holds in the dual. At a vector of multiplicity r>=3, the gap between pair multiplicity and excess multiplicity is binom(r,2)-(r-1)>=1. Thus H,H*<=W-208<=1296<T0, which forces f,f*<=1 and contradicts the triple points. In all cases under n<=1 we can now assume W<T0, t<=2s+1<=17, W<=1072. Inequality (1) with H0=972 implies t>=16. By (2) each dual high intersection (dimension 4) meets P* in dimension at least 3, since 1072<1458*(1-1/9). These intersections are disjoint off zero; |P*|>=1+16*26=417, hence >=729. But H is a positive multiple of |P*| in [972,1072], impossible.
 
@@ -92,7 +92,7 @@ The last n>=K follows since H_i+H_j includes c_ij. These weighted inequalities c
 
 ## 5. Triple-span bound with shared loss accounting
 
-Take three distinct high indices I. Let Z be the intersection of their T_i, and a=q^(h-2), alpha=a/(a-1). For each outside high index l, counting within S_l gives at least a-1-a sum_{i in I} w_il nonzero vectors in Z, by the intersection dimension inequality and product bound. For each inside index l, the own diagonal costs no rank and the other two weights x,y give at least qa(1-x)(1-y)-1. Relative to the baseline a-1-a(x+y), the improvement is a*g(x,y) with
+In this section assume h>=3; rank five (h=2) uses Section 8 instead. Take three distinct high indices I. Let Z be the intersection of their T_i, and a=q^(h-2), alpha=a/(a-1). For each outside high index l, counting within S_l gives at least a-1-a sum_{i in I} w_il nonzero vectors in Z, by the intersection dimension inequality and product bound. For each inside index l, the own diagonal costs no rank and the other two weights x,y give at least qa(1-x)(1-y)-1. Relative to the baseline a-1-a(x+y), the improvement is a*g(x,y) with
 
     g(x,y)=(q-1)(1-x)(1-y)+xy.
 
@@ -139,7 +139,7 @@ Here q=2,h=4,d=5,s=3, A=32,C=16,m=36. Section 3 already proves n>=2. We have del
 
 **Finite arithmetic lemma.** Any exceptional triple necessarily has exactly three nonzero internal directed weights forming an oriented 3-cycle, all at least 12/16. The possible (delta,n) are (0,31), (1,27), (1,28), (2,24).
 
-Here is a fully specified finite check (executable [Python certificate](../sims/odd_gap_k9_trace_agent9.py)). Index triple rows by i=0,1,2. Let a_ij=16w_ij, r_i=sum_{j!=i} a_ij, c_i=sum_{j!=i} a_ji, and budget b=15(3-delta). All r_i,c_i<=b by (3). For every outside high index l, its intersection with the common annihilator Z contains at least max(0,2^(2-sum_i epsilon_il)-1) nonzero vectors (zero when the exponent is nonpositive). Relative to baseline 3, the loss is at most sum_i a_il/4: if the total defect is 1, the loss is 2 and the weight sum is 8/4; if it is at least 2, the loss is 3 and the weight sum is at least 12/4. The total loss is integral and, more precisely, is at most the sum of the individual row loss bounds floor((16H_i-r_i)/4), because each single arc of defect epsilon can be charged an integer loss <=floor(a_il/4), and the combined loss cannot exceed the sum of these single-arc losses. Write v_i=floor((16H_i-r_i)/4). Then
+Here is a fully specified finite check (executable [Python certificate](../sims/odd_gap_k9_trace_agent9.py); independently transcribed [Lean 4.36.0-rc2 finite certificate](../sims/OddGapK9TraceAgent9.lean), executed successfully with native_decide, whose reported dependencies are propext and the generated native-computation axiom; the geometric implications are not formalized). Index triple rows by i=0,1,2. Let a_ij=16w_ij, r_i=sum_{j!=i} a_ij, c_i=sum_{j!=i} a_ji, and budget b=15(3-delta). All r_i,c_i<=b by (3). For every outside high index l, its intersection with the common annihilator Z contains at least max(0,2^(2-sum_i epsilon_il)-1) nonzero vectors (zero when the exponent is nonpositive). Relative to baseline 3, the loss is at most sum_i a_il/4: if the total defect is 1, the loss is 2 and the weight sum is 8/4; if it is at least 2, the loss is 3 and the weight sum is at least 12/4. The total loss is integral and, more precisely, is at most the sum of the individual row loss bounds floor((16H_i-r_i)/4), because each single arc of defect epsilon can be charged an integer loss <=floor(a_il/4), and the combined loss cannot exceed the sum of these single-arc losses. Write v_i=floor((16H_i-r_i)/4). Then
 
     0<=v_i<=floor((b-r_i)/4)=U_i;
     v_i+v_j<=floor((16n-K16+a_ij+a_ji-r_i-r_j)/4)=D_ij,
@@ -168,6 +168,34 @@ Apply this to either family of d-spaces M_i for i in J. Fix W=M_r direct sum M_s
 
 In J every index still has a mutually good partner, because the total undirected bad degree (all nonzero weights, threshold 1/2) is at most 2 floor(b/8)<=10 and |J|>=22. The four-dimensional paired quotient argument of Section 6 now applies to J and gives |J|<=18. Contradiction. This excludes m=36 and completes the full binary rank-nine gap.
 
+## 8. Rank five over fields q>=4: robust Grassmann reduction
+
+Now h=2,d=3,C=q^2,A=q^3,R=q,1<=s<=q-1. Section 3 gives n>=2. The weighted pair inequalities (4) and row/column budget (3) still hold. Put D_bad=2(s-delta). Each row or column has at most s-delta nonzero weights: each costs at least 1-1/q, and u/(1-1/q)=(s-delta)(q+1)/q has floor s-delta. Thus in the undirected bad-pair graph (where at least one direction is nonzero) the maximum degree is at most D_bad. Below write D=D_bad. We have
+
+    n>=q^3-q+2-r(s+delta),  r=(q+1)/q.
+
+For every q>=4, using s<=q-1 and 0<=delta<=s, this implies
+
+    n-6D >= q^3-14q+14+1/q > q^2+q+1,
+    n-7D >= q^3-16q+16+1/q > 3q,
+    n-5D-2q+1 >= q^3-14q+13+1/q > q^2+1.         (6)
+
+The strict inequalities follow at q=4 by direct substitution and for larger q by increasing polynomial differences (e.g. q^3-q^2-15q+13 is positive and increasing for integer q>=4). A good pair is one with both off-diagonal pairing ranks one, i.e. both weights zero.
+
+**Good triples have span at most seven.** The argument adapts the rank-five case of [Agent 3](all-high-matching-obstruction-agent3.md) to a bounded bad-pair graph. Take a pairwise-good triple L1,L2,L3. Its common annihilator Z meets each S1,S2,S3 in at least a line (two rank-one restrictions); hence dim Z>=2 and their span is at most eight. If the span is eight, a nonzero relation ell1+ell2+ell3=0 with ell_i in L_i spans a two-dimensional relation space K=span(ell1,ell2,ell3). All ell_i are nonzero since the L_i are disjoint. The annihilator Z has dimension two, and each S1,S2,S3 meets it in exactly a line; thus at most q-2 further S_i meet Z nontrivially.
+
+Discard indices bad to any member of the triple (at most 3D) and outside indices meeting Z (at most q-2). Every remaining S_i annihilates K: outside the triple the combined evaluation map into (L1+L2+L3)^* has rank three, and each of the three blocks has rank one. The three scalar functionals on S_i from these blocks are therefore independent, so evaluation of the relation forces each ell_j to vanish on S_i separately. Inside the triple the own block is zero and the other two independent since the kernel is the line S_i intersect Z. The same conclusion holds. Also discard indices whose L_i intersects K nontrivially, at most q+1 since they are disjoint. There remain N>=n-3D-2q+1 indices.
+
+For any good pair i,j of these indices, the rank-two paired-sum argument from Section 6 gives (L_i+L_j)^perp subset S_i+S_j subset K^perp, hence K subset L_i+L_j. In V*/K, the projected L_i are distinct 3-spaces (identical projections would place two disjoint 3-spaces in a 5-space), and for good pairs their sums have dimension four, intersections dimension two.
+
+Choose a good projected pair P,Q, possible as N>D+1. Put H=P intersect Q, U=P+Q. At least N-2D projections, including P,Q, are good to both anchors (or equal to an anchor). Any such 3-space lies in U or contains H: if it does not contain H, its two 2-dimensional intersections with P,Q intersect in dimension one and span it. The exclusive classes, those containing H but outside U and those inside U but not containing H, have all cross pairs bad (their intersections have dimension at most one). If both exclusive classes are nonempty, both have size at most D; at most q+1 projections both contain H and lie in U. This would give N-2D<=2D+q+1, contrary to (6), which implies N>4D+q+1. Hence at least N-2D projections either all contain H or all lie in U.
+
+In the first case, the 4-dimensional preimage of H contains pairwise disjoint 2-spaces from every corresponding L_i; capacity q^2+1. In the second, the 6-dimensional preimage M of U contains all corresponding L_i, and each has a good partner there since N-2D>D+1. The sum of a good pair is M, so the pairing of S_i with M has rank one, forcing a 2-dimensional S_i intersect M^perp for every index. Again capacity q^2+1. Both contradict N-2D>=n-5D-2q+1>q^2+1 by (6). Thus pairwise-good triples have span at most seven, in both families by duality.
+
+**Robust small-span lemma.** More generally, suppose n pairwise disjoint d-spaces have a symmetric bad-pair graph of maximum degree D, all pairwise-good triples span at most 2d+1, and n-4D>C+1. Then at least n-3D of the spaces lie in one (2d+1)-space. To prove this, choose a good pair of anchors (n>D+1), W their direct sum, and remove all indices bad to either. At least n-2D remain, including the anchors. Outside spaces project to lines modulo W, with (d-1)-dimensional traces. If there are outside i,j projecting to distinct lines and forming a good pair, the two anchor triples give the common trace space Z0 of dimension 2d-2 by the small-span proof of Section 6. Every remaining index good to both i,j meets Z0 in dimension >=d-1: for outside indices use the anchor triples with whichever of i,j has a different projection line; for inside indices use the good triple with i,j. At least n-4D such indices would exceed the capacity C+1. Hence there are no good pairs between different outside projection line groups. Retain all inside indices and one nonempty outside group (if any). For any index in that group every outside index in another group is bad, so at most D are discarded. The retained spaces lie in W extended by one line. This proves the lemma.
+
+Apply the robust small-span lemma to S and L, using (6). Intersect the two retained index sets, giving at least n-6D>q^2+q+1 indices, each with a good partner because D<=2(q-1). The paired quotient packing of Section 6 works unchanged in d=3, with bound floor((q^(2d-3)-1)/(q^(d-2)-1))=q^2+q+1. Contradiction. This proves the full rank-five gap for every prime power q>=4.
+
 ## Remaining frontier
 
-Binary h=3,s=2,3 and odd rank five remain outside the proved full-gap ranges. The obstruction is to nonminimal intersection counts, not a construction or nonexistence proof for sharp families. No original solution count is changed.
+Binary h=3,s=2,3, binary h=2,s=1, and ternary h=2,s=1,2 remain outside the proved full-gap ranges. The obstruction is to nonminimal intersection counts, not a construction or nonexistence proof for sharp families. No original solution count is changed.
