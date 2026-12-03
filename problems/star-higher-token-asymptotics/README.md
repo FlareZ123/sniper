@@ -9,3 +9,7 @@
 ## Independent domination: improved level-3/4 construction
 
 [New sparse-spine proof](im-results/independent-turan-spines-agent11.md) gives i(G4,3)≤(17/27+o(1)) C(n,3) and explicit finite upper C(n,3)−(2m+1)(5 C(m,2)−2m+2gcd(3,m))/3, m=floor(n/3). Improves the 2024 independent upper 0.691; conditional equality if classical π(K4^3)=5/9. Closure and exact counts verified for n=3..50. Partial advance on Kalinowski–Leck Problem 1 and Griggs et al. Problem 5(a). No original count.
+
+## Independent domination: level-4/5 alternating Giraud spines
+
+[Proof](im-results/independent-giraud-spines-agent11.md) improves the known independent upper constant 0.683 to 37/64. A sparse three-linear family of pure and mixed spines has exactly two candidate mixed extensions for each odd rectangle; the resulting regular multigraph admits a cut yielding the claimed saving. Modular lifts preserve clique closure for arbitrary order. Checked m=4,16. This is a partial result; the ordinary upper 31/64 and conditional lower remain as above.
