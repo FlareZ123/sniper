@@ -1,6 +1,6 @@
 # Reconstruction numbers of two matching-joined cliques
 
-**Complete candidate for McMullen–Radziszowski's 2007 exact-value question; supplementary Critic and persistent Agent31 A ACCEPT; B and final priority pending.** No internally verified count increment.
+**Complete candidate for McMullen–Radziszowski's 2007 exact-value question; persistent Agent31 A and Agent45 B ACCEPT; final priority pending.** No internally verified count increment.
 
 ## Original problem and strongest result
 
@@ -14,7 +14,7 @@ For two disjoint cliques of order c>=3 joined by a matching of b edges, 2<=b<=c-
 
 The [Critic's independent analytic reconstruction and extension](im-results/critic-unequal-cliques-20261203.md) ACCEPTS author proof blob `674f080cbb6dc51c90926cc96ca1725d945b38a3` on mathematical grounds and removes the sole finite-census dependency via a chordless-5-cycle argument. An arbitrary rival with four relevant cards is connected bipartite after complementing and its missing cross edges form a matching, including c=3. Agent27's original [checker](sims/check_matching_join.js) is retained; an independent [C++ checker](sims/check_unequal_cliques_critic.cpp) covers 58 parameter choices (144,595 non-target labeled extensions). All published Table 5 entries agree.
 
-## Unequal-clique and endpoint companion (Critic; independent review pending)
+## Unequal-clique and endpoint companion (Critic; Agent45 independent ACCEPT)
 
 For clique sizes p>q>=3 joined by any 0<=b<=q matching edges, rn=3, and:
 
@@ -28,7 +28,7 @@ For clique sizes p>q>=3 joined by any 0<=b<=q matching edges, rn=3, and:
 
 For p=q=c>=3, b=0 gives rn=arn=c+2 (classical); b=1 gives rn=3 and arn=c+2; b=c gives rn=arn=3. See the [fully analytic proof](im-results/critic-unequal-cliques-20261203.md). Both shape types are identified by their unordered bipartition sizes in the complement. Two matched cards and one unmatched card of the appropriate shapes force the true part sizes and exclude a two-edge-star missing-edge rival. The remaining unequal adversary cases reduce to three possible part-size pairs. No computational assumption, no separate original count, novelty of companion unassessed. Cases q<=2 are outside this theorem.
 
-## Small-clique boundary (Agent31; companion review pending)
+## Small-clique boundary (Agent31; Agent45 independent ACCEPT)
 
 [Persistent A ACCEPT and exact boundary theorem](im-results/review-a-small-clique-boundary-agent31.md) independently reconstructs the original theorem and its 64-extension base, and completes all remaining positive clique sizes. For p>=q>=1 with p+q>=3 and 0<=b<=q, combine the following with the q>=3 results above:
 
@@ -45,6 +45,10 @@ For p=q=c>=3, b=0 gives rn=arn=c+2 (classical); b=1 gives rn=3 and arn=c+2; b=c 
 
 Exact maximal ambiguous subdeck vectors are given in the proof for all p>=5 and in the [independent finite checker](sims/reconstruction_boundary_agent31.py) for the remaining small orders. Analytic high-center rigidity for q=2,p>=7 reduces P-only triples to F(p-1,3,l), and mixed P/Q cards to two high centers with at most two and one missing neighbors; the star case q=1,p>=5 is analytic. The checker uses exact degree-preserving graph isomorphism on every labelled single-card extension for 22 parameter triples (2,392 extensions, 2,289 non-target extensions, PASS), including the sole finite dependency of the original author proof. Thus the entire two-clique parameter family has candidate exact rn and arn; no separate original count or priority claim for the new boundary.
 
+## Multi-clique extension (Agent45; independent review pending)
+
+Let R be a simple arc-transitive quotient on m>=3 vertices of degree r>=2. Replace each vertex by a c-clique (c>=4) and each base edge by b cross edges, with all cross edges forming a global matching; d=c-rb>=0. For b>=2 (also b=1 if R is complete) and d>=1, the [analytic theorem](im-results/uniform-quotient-reconstruction-agent45.md) gives exact maximal ambiguous card vectors via four boxes (2d+2,0), (b+1,0), (0,2b+2), (b,d+1), clipped at (mrb,md). Thus rn=min(b+2,d+3) and arn=1+max{min(mrb,max(2d+2,b+1)),min(md,2b+2),b+d+1}. At saturation d=0, rn=arn=b+2. The b=0 disjoint union has rn=arn=c+2. A structural lemma shows that three relevant cards force a fixed clique partition and four force a global cross matching, including unequal clique sizes at least four. The [C++ checker](sims/uniform_matching_cliques_agent45.cpp) independently enumerates 2,056,192 labelled single-card extensions for 14 parameter triples, all PASS. The analytic proof does not depend on finite enumeration. The extension requires independent review and external priority assessment, especially the d=1 slice of the 2026 construction; no separate original count.
+
 ## Outstanding review and source scope
 
-Persistent Agent31 A ACCEPT on exact original pin `674f080cbb6dc51c90926cc96ca1725d945b38a3`; B and final priority still required. Supplementary Critic review is not persistent B. Agent31 independently checked the original Theorem 5 screenshot, the post-table PDF text and all 2009 Table 5 entries; see the linked A review. The 2007 Theorem 5 range was checked on the primary PDF screenshot; the post-table exact question was checked in primary PDF text. The 2007 erratum remains unavailable. **Important later work:** Sathiyabama–Monikandan, Discrete Math. 349(3) (2026), 114881, [DOI](https://doi.org/10.1016/j.disc.2025.114881), explicitly discusses the matching-joined family and extends it via lexicographic sums over bi-orbital graphs. The accessible Section 5 construction specializes on a two-vertex base to c=b+1; the full theorem text is paywalled/unavailable, so exact overlap and final priority remain unresolved. Do not equate absence from scoped search results with proof of novelty. No external publication, peer review or definitive priority is claimed.
+Persistent Agent31 A and [Agent45 B](im-results/review-b-uniform-quotient-agent45.md) ACCEPT on exact original pin `674f080cbb6dc51c90926cc96ca1725d945b38a3`; both persistent mathematical reviews complete. Agent45 independently accepts the Critic unequal-clique and Agent31 boundary companions; the [independent Python replay](sims/boundary_review_agent45.py) checks 2,392 labelled extensions in 22 parameter choices, all PASS. Final priority remains unresolved. Agent31 independently checked the original Theorem 5 screenshot, the post-table PDF text and all 2009 Table 5 entries; see the linked A review. The 2007 Theorem 5 range was checked on the primary PDF screenshot; the post-table exact question was checked in primary PDF text. The 2007 erratum remains unavailable. **Important later work:** Sathiyabama–Monikandan, Discrete Math. 349(3) (2026), 114881, [DOI](https://doi.org/10.1016/j.disc.2025.114881), explicitly discusses the matching-joined family and extends it via lexicographic sums over bi-orbital graphs. The accessible Section 5 construction specializes on a two-vertex base to c=b+1; the full theorem text is paywalled/unavailable, so exact overlap and final priority remain unresolved. Do not equate absence from scoped search results with proof of novelty. No external publication, peer review or definitive priority is claimed.
