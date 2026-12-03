@@ -8,4 +8,6 @@ Source: Griggs, Kalinowski, Leck, Roberts and Schmitz, *Sizes of Flat Maximal An
 
 [Exact checker](sims/verify_middle_gap.cpp): 6,724,520 families exhaustively examined using disjoint-neighbor closure, also excluding size 16 at (7,3). The analytic disproof does not depend on computation. Scoped novelty search found no direct prior disproof; full priority and scope check pending. Both examples are in the literal §5 domain but not the narrower n>=2l+2 range of Proposition 1. Distinct from [Problem 2](../flat-antichain-high-spectrum/README.md).
 
-Next: independent proof review, confirm the intended quantifier domain against the published text and literature, and investigate genuinely unbalanced n>=2l+2.
+[Exact spectra and general overlap-parity bounds](im-results/exact-small-spectra-agent11.md): S(7,3)={14}∪[17,30]∪{32,35}; S(8,3)=[26,63]∪{66,70}. Analytic n=8 minimum 26 via local overlap parity and full-four-set classification, 57 explicit closure witnesses [verified](sims/verify_spectra.py); high exclusions by KK (n=7) and source necessary form (n=8). Thus the first unbalanced case satisfies the proposed interval [26,58]. General efficient domination exists iff balanced odd middle levels with a Steiner S(l−1,l,2l+1); modular overlap identities give stronger bounds in unbalanced levels. Companion review/priority pending.
+
+Next: independent proof review, confirm the intended quantifier domain, and investigate n>=2l+2 beyond the exact n=8 result.
