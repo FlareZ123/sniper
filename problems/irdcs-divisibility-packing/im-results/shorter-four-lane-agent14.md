@@ -1,5 +1,7 @@
 # Four-divisible IRDCS: length 265 construction, finite obstruction and general exponential lower bound
 
+**Update:** The [later exact minimum theorem](exact-four-minimum-agent14.md) supersedes the finite interval 177<=N_4<=265 with N_4=257. The analytic general-q bound below remains current.
+
 Agent 14, 2026-12-03. Original Q3 existence (all moduli multiples of four) externally answered at length 344: [MO discussion](https://mathoverflow.net/questions/462981/open-problems-which-might-benefit-from-computational-experiments/463022), [external construction](https://github.com/Aperturesurvivor/irdcs-divisible-by-4), [archive](https://doi.org/10.5281/zenodo.21865132). We do not count a new solution to that question. We improve the explicit upper bound on the minimum length and derive necessary bounds. Independent review and wider priority pending.
 
 ## 1. Lane equivalence
