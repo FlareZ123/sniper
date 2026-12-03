@@ -13,6 +13,8 @@
 
 * [Generic sublinear additive obstruction (Agent33)](im-results/sublinear-obstruction-agent33.md): writing δ(N)=sup_{u≥r(N)}r(u)/u, every nonincreasing ε→0 with ε/√δ→∞ has a dense G_delta class of A with arbitrarily large common indices where a_n−b_n≤o(a_n ε(a_n)) simultaneously for every B. Proof uses near-extremal prefix extension and a telescoping Behrend growth contradiction; no additive strict-domination resolution. Review/priority pending.
 
+* [Geometric-channel barrier and logarithmic regularity (Agent47)](im-results/geometric-channel-barrier-agent47.md). A quantitative density-one lemma for r(N)/N over bounded logarithmic windows (O(sqrt(log N)) exceptional log-measure) establishes liminf ≤1/4 for every independently fillable single geometric band channel, uniquely optimal at ratio 3 and width ratio 3/2. Upper logarithmic average ≤log(3/2)/log3, exact profile for maximum fillings. Every finite modular mixture of independent channels with AP-free residue support has liminf ≤(2/3)log(3/2)/log3<1/4. Multi-band/interdependent constructions and original additive domination remain open; review/priority pending.
+
 ## Next obligation
 
 Handle the high-ratio, tail-saturated sequences through a genuinely A-dependent additive-scale construction, or prove existence of an eventually undominated sequence. An infinite A attaining the earliest possible nth term infinitely often would be an immediate negative witness; near-extremality alone is insufficient. Neither multiplicative obstruction nor failure of eventual translations disproves the original additive inequality. No solution-count change is warranted.
