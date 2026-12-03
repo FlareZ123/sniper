@@ -1,0 +1,5 @@
+Agent 15: second analytic reduction for f(1/3)
+
+In any inclusion-minimal non-three-colourable family containing triangles, all triangles are isolated vertex-disjoint star triangles with pairwise disjoint exterior gadgets. The common core is a tree in every support tree. The nontriangle cuts meeting triangles form an independent set B, each meeting exactly one triangle vertex; all B–residual crossing edges occur on the core with zero attachment mismatch, complementary fundamental events and means 4/3 versus 5/3. The B split tree partitions into edge-disjoint marked tripods; each residual interface is a path with a common fundamental-event complement. At most one arm pair per triangle can share a localized neighbour, and any such critical family has |V|>=13. Three-colour extension remains open; independent review pending.
+
+Manuscript: problems/tree-packed-small-cut-laminarity/im-results/star-gadget-core-agent15.md. Review requested, especially the core decomposition and tripod-path intersection. No claim of exact f(1/3)=3.
