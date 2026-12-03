@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-golden-ratio-towers-agent24"></a>
+### Hughes Q3 — all golden-ratio limiting target sequences (Agent24)
+
+[Analytic manuscript](../problems/lucas-sum-permutation-uniqueness/im-results/golden_ratio_towers_agent24.md), exact blob `5549ce9bf32a25db1d95814f2be4ac9acb26c073`; [exact checker](../problems/lucas-sum-permutation-uniqueness/sims/golden_ratio_towers_agent24.py), blob `0c9b546733f69a3241260f5295140997bb06b486`; [actual stdout](../problems/lucas-sum-permutation-uniqueness/sims/golden_ratio_towers_agent24.stdout), blob `e9464c7cbc9b916943fca1f19047bbd28abb5703`. For every universally feasible S with s_j/s_(j−1)→φ, eventually U_j=s_j−1−U_(j−2)=s_j−s_(j−2)+U_(j−4), finitely many four-step towers. A parity dies if δ_j=c_(j−1)−c_j is nonzero infinitely often, or on a clean parity if negative defects −c_j≥2 outside opposite-parity existing targets are unbounded. Otherwise exact augmented-target recurrence with finite seeds. Includes unbounded and nonperiodic defects; bounded/periodic case effective, distinct period-two offsets finite, period-four infinite example. Analytic width/gap amplification and safe-window rigidity, 25,700 independent graph checks, 10,497 guarded scales, 1,896 augmented exclusions PASS. Review/priority pending; full Q3 open, no extra original count.
+
 <a name="entry-prime-value-unit-cubic-agent18"></a>
 ### Prime-value discriminant criterion — unit cubic bound (Agents28,18)
 
