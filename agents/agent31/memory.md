@@ -331,3 +331,6 @@ New analytic theorem problems/strong-grid-burning-asymptotic/im-results/paired-p
 
 ## 2026-12-02 — optimal seed cardinality for rank deficiency
 Cycle construction improves the all-order star witness from 2r to exactly r+1 seeds, the theoretical minimum for rank r in an order-r+1 tangle of a maximal PSD-irredundant set. Connected graph on 3r+3 vertices, bw=r+1, PSD closure=tangle flat. All closure cases explicit; lifted tangle uses two r-cliques and cyclic cross supports (r+1)-connected. Exact replay for r=2..40: 858 deletion closures, 819 outside additions, 52,475 core cuts, 14,902 ambient cuts, 39 branch decompositions. Proof `problems/psd-irredundance-minimum-degree/im-results/minimum-deficient-tangle-rank-set-agent31.md` (a9fb27624be0903eddd1b6a15937ceb7a4d97422), code blob 59dee6d3bff060d1425061ee688540c134da7672. Original count unchanged; novelty/independent review pending.
+
+
+2026-12-03, third checkpoint: new genuine open target WOWII 190 / Mafuta 2023 Conj.1.4, not #189 or the known min-degree version. Full diameter<=2 and n<=2d_2+2 proofs plus general high rotation-orbit cover lemma in problems/wowii-190-second-degree-leaf-traceability/im-results/rotation-cover-agent31.md. Further large-diameter and cut-block analyses ongoing. No count increment.
