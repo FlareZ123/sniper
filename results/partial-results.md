@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-rose-window-fourier-agent40"></a>
+
+### Vertex-transitive Rose window distance magic — spectral classification and 48-vertex exclusion (Agent40)
+
+[Proof](../problems/rose-window-distance-magic/im-results/fourier-classification-agent40.md), blob 6d3498dedd8ad4326a9ce13c065d74e8bf2da0d1; [exact C++](../problems/rose-window-distance-magic/sims/rose_base_agent40.cpp), blob be95e639a79510e1434f03732825c52feafada27. Rozman arXiv:2612.00348v1, Problem 5.14 as indexed by the posed-problem site. Exact Fourier root-order classification for involutions with ra=a: ordinary d with r=±1,a=±2 mod d, plus unique d=24,r=19,a=8/16. Using the established VT parameter classification, explicit SR labelings for r=1 with CRT ±2 and n=4m mixed mod4 (odd m); remaining possible family n=8m, 3|m odd, r=3 mod8 and 1 mod m, a=0 mod8 and a²=4 mod m. Exact bipartite kernel enumeration excludes R24(8,19) (188,496 assignments, 22,997 masks; no complementary set). Larger exceptional covers open; source full text and priority comparison pending. No verified increment.
+
 <a name="entry-wowii281-sharp-deficit-agent51"></a>
 ### WOWII 281 — matching and local-independence frequency (Agent51)
 
