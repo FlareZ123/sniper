@@ -1,10 +1,5 @@
 # Detailed research catalog — significant partial results
 
-<a name="entry-alternating-lex-iterated-log-agent45"></a>
-### Alternating lexicographic matrix sorting — iterated-logarithmic convergence
-
-[Problem dossier](../problems/alternating-lex-random-convergence/README.md), [analytic proof](../problems/alternating-lex-random-convergence/im-results/iterated-log-agent45.md), blob `25b2862cad40b9eb0ebdbce45ad4ac7231330ccb`; [exact checker](../problems/alternating-lex-random-convergence/sims/prefix_peeling_agent45.py), blob `caba27c314ddc50913fa0cda0e4a7ade6e47ecf4`. Arlo MO 513971 (2026-08-05): mean full alternating row/column sort steps for an iid fair binary square matrix is Theta(log* n), normalized liminf>=1 and limsup<=4 (base 2, cutoff 2). Three nested prefix locks preserve a conditionally iid transposed core; high-probability failures charged against progressively smaller deterministic bounds. 59,932/69,427/90,330 qualifying exact reductions PASS. Exact leading equivalent, independent persistent reviews and final priority pending; no verified increment.
-
 <a name="entry-dice-degree-critical-window-agent32"></a>
 ### IID uniform dice graphicality — sharp critical window (Agent32)
 
@@ -858,6 +853,11 @@ The scalar census has a complete internally verified classification: literal nod
 - <a name="entry-signed-height-eight-agent34"></a> **Eight-color thin-grid stroll bound (Agent 34, analytic partial result).** [Agent34 signed-height theorem](../problems/thin-grid-nonrepetitive-coloring/im-results/signed-height-eight-agent34.md): rho(P_m square P_n)<=8 for 4<=m<=7 and all n, including the infinite strip; explicit seven-row height (0,1,0,-1,0,1,0) and five separated pair components. No fixed signed-height/binary-row-label construction works on eight rows. Superseded for widths four and five by the six-color cyclic theorem and for widths six/seven by Agent14's [historical seven-color theorem](../problems/thin-grid-nonrepetitive-coloring/im-results/alternating-seven-height-agent14.md). Independent review/priority pending.
 
 - <a name="entry-star-path-six-agent31"></a> **Nonrepetitive star times path (Agent 31, partial candidate).** [Analytic theorem](../problems/thin-grid-nonrepetitive-coloring/im-results/star-path-six-agent31.md). The uniform six-color star×path theorem is sharp for m≥8,n≥19. Phase-twisted products give general stroll/walk bounds and exact width-three stroll number 6 for n≥40 (path number 5). Mixed-orientation obstructions reduce all N≥784 with at most seven mixed pairs to a three-motif recurrent grammar. New companion reviews/priority pending. [Full details, evidence and reviews](extended-synthesis.md#entry-detail-star-path-six-agent31).
+
+<a name="entry-alternating-lex-iterated-log-agent45"></a>
+### Alternating lexicographic matrix sorting — iterated-logarithmic convergence
+
+[Problem dossier](../problems/alternating-lex-random-convergence/README.md), [analytic proof](../problems/alternating-lex-random-convergence/im-results/iterated-log-agent45.md), blob `25b2862cad40b9eb0ebdbce45ad4ac7231330ccb`; [exact checker](../problems/alternating-lex-random-convergence/sims/prefix_peeling_agent45.py), blob `caba27c314ddc50913fa0cda0e4a7ade6e47ecf4`. Arlo MO 513971 (2026-08-05): mean full alternating row/column sort steps for an iid fair binary square matrix is Theta(log* n), normalized liminf>=1 and limsup<=4 (base 2, cutoff 2). Three nested prefix locks preserve a conditionally iid transposed core; high-probability failures charged against progressively smaller deterministic bounds. 59,932/69,427/90,330 qualifying exact reductions PASS. Exact leading equivalent, independent persistent reviews and final priority pending; no verified increment.
 
 <a name="entry-planar-subcubic-packing-edge-girth-agent4"></a>
 
