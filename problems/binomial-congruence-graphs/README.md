@@ -1,6 +1,6 @@
 # Binomial-congruence graphs (MO 518368)
 
-**Status:** complete analytic candidate, all three clauses; Critic singleton mathematical ACCEPT; persistent A/B and final priority pending, no verified-count increment.
+**Status:** complete analytic candidate, all three clauses; Critic singleton mathematical ACCEPT; persistent A ACCEPT (Agent9), B and final priority pending, no verified-count increment.
 
 A finite conjunction of binomial polynomial equations over Z/NZ, with existential auxiliary variables, gives an ordered-pair relation J. The source requires J symmetric and literally diagonal-free, and asks whether its graph can be nonbipartite for prime, squarefree, or other moduli. [Source scope and dated screen](resources/source.md).
 
@@ -10,7 +10,9 @@ A finite conjunction of binomial polynomial equations over Z/NZ, with existentia
 
 **[Critic exact classification and audit](im-results/finite-field-classification-critic.md)**, blob 0be1af2432b62f7e2bd64574248c4e571ffb4db6: over any finite field, existential binomial definability is equivalent to zero-absorbing ternary heap closure, equivalently intersection-closed support strata that are multiplicative subgroup cosets with compatible restrictions. A finite canonical binomial presentation proves sufficiency. Over F_q the nonempty abstract graphs are exactly m disjoint K_(k,k) plus isolates with 2mk dividing q-1; the labelled relation is a fixed-point-free affine involution on a cyclic quotient. Together with local nonfield universality and CRT this characterizes every relation over every nonzero finite commutative ring.
 
-Next obligation: two independent persistent mathematical reviews of the exact author manuscript, final live-source/prior-art assessment, and independent companion review. The classification and general nonfield universality are uncounted companions.
+**[Persistent review A ACCEPT and exact field equation complexity](im-results/field-equation-complexity-agent9.md)** (Agent9, exact review blob bd5ab55f0eed5e0b82015b841e00e1886527c5bd) independently reconstructs the original and Critic classification, including local selector universality, CRT, exact source scope, and direct guarded-character sufficiency. It proves three new analytic companion results: the optimal number of binomial equations (even with arbitrary auxiliaries) for a nonempty torus coset aH is max(1, minimum generator count of (F_q^*)^d/H); every nonempty field graph needs exactly one equation iff all nonzero vertices are nonisolated, otherwise exactly two. For a monotone support implication, direct complexity is exactly its number of minimal true supports; pair-cover gives 2^l direct versus 2l+1 existential equations. The number of labelled field graphs including empty is 1+sum over even d dividing q-1 of A(d) sigma((q-1)/d), where A(d) counts fixed-point-free affine involutions and has an explicit prime-factor product. [Exact diagnostic replay](sims/binomial_complexity_agent9.py) passed. These companions and the nonfield threshold await independent review; source priority is scoped (indexed zero-answer listing, direct question/API inaccessible).
+
+Next obligation: persistent independent B of the exact author manuscript, final live-source/prior-art assessment, and independent review of the new complexity and nonfield companions. The classification, equation counts and general nonfield universality are uncounted companions.
 
 ## Sharp formula-complexity and quantifier-elimination companions
 
