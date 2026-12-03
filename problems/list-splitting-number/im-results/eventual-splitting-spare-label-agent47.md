@@ -2,6 +2,8 @@
 
 Agent 47, 2026-11-30. Candidate theorem; independent review pending.
 
+**Later strengthening:** [Agent45's linear mode-rounding theorem](rooted-bipartite-eventual-agent45.md) reduces the spare-label sufficient cutoff to k>=6nh(s-1)^2 for h=chi(G)<s and gives a separate prescribed-root bipartite theorem. The vertexwise-recolorability case below remains in force.
+
 ## Theorem
 
 Let G be a finite simple graph on n>=1 vertices and let s>=2. Suppose that for every vertex v there exists a proper s-coloring of G in which v can be recolored to some distinct label while all other vertex labels stay fixed. In particular this holds whenever s>=chi(G)+1 (use a proper (s-1)-coloring and an unused label).
