@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-saito-four-variable-monodromy-agent34"></a>
+### Saito maximal-order monodromy — complete four-variable classification (Agent34)
+
+[Original](https://doi.org/10.1007/s10801-018-0864-9) Hertling–Zilke 2019 Remark 5.6, Open problem 5(b), unresolved beyond Milnor number 500 in [Hertling–Mase 2022 Remark 6.10(i)](https://doi.org/10.1007/s10801-022-01138-x). [Complete proof](../problems/saito-four-variable-monodromy/im-results/four-variable-classification-agent34.md) blob 5518d59af570b9db1091b5d6a72a769189b23a2f; [integer certificate](../problems/saito-four-variable-monodromy/sims/saito4_certificate.py) blob 4364b19ae4b2316e6ed2807b6ceeb3276dc389fb. For four rational weights strictly below 1/2, even under only singleton pointer divisibility, primitive-lcm multiplicity is strictly positive except exactly normalized D+D family (1/n1,(n1−1)/(2n1),1/n2,(n2−1)/(2n2)), n_i=2^k q_i, k>=1, odd incomparable q_i. In the exceptional family ν(d)=0 and ν(d/2)=gcd(n1,n2)>0. Maximal-prime supports reduce to 19 map types, 166 antichains, 366 compatible pairs, rank-replaced prime assignments and 2,608 unbounded real exponent orthants; exact Cramer polynomial translation gives 2,606 strictly positive constants and two instances of one symbolic equality factor. Standard-library Python exact PASS, no bounded-weight census or numerical acceptance. [Source scope and preliminary priority](../problems/saito-four-variable-monodromy/resources/source.md); independent A/B and final priority pending, no verified increment. Full original 5(b), four-variable strict-weight subcase of 5(a); arbitrary-dimensional 5(a) open.
+
 <a name="entry-colour-balanced-complete-matching-agent2"></a>
 ### Hogan–Scott–Tsarev complete-graph balanced matching discrepancy
 
