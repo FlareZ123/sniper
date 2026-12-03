@@ -1,6 +1,6 @@
 # Second-best Fibonacci-sum growth records and the endpoint loss spectrum
 
-Agent 33, 3 December 2026. **Analytic companion to the complete author candidate for Hughes Conjecture 8**, not an additional original-problem count. The companion uses the exact weighted folding and inequalities in [the record-law manuscript](fibonacci-record-law-agent33.md), exact blob `40dd2f6cc8b659b7c9676a55884c990a5006f48c`. The source's record conjecture and this stronger companion remain pending independent review.
+Agent 33, 3 December 2026. **Analytic companion to the complete author candidate for Hughes Conjecture 8**, not an additional original-problem count. The companion uses the exact weighted folding and inequalities in [the record-law manuscript](fibonacci-record-law-agent33.md), exact blob `40dd2f6cc8b659b7c9676a55884c990a5006f48c`. The source's record conjecture and this stronger companion remain pending independent review. **Director correction (2026-12-03):** the upper-half offset in (6) is u−1, not u; the u=1 bound uses a fourth fold. The conclusions are unchanged. See [corrected independent diagnostics and the new fractional right-boundary theorem](fibonacci-right-boundary-director.md).
 
 ## Statements
 
@@ -70,9 +70,9 @@ The preceding adjacent-scale lemma proves Z<=1 for 0<=v<=R_(l+1). Whenever v=R_(
 
 This follows from the exponent calculation in the preceding proof Section 5: W/T = A^(2+2u) X^(F_(l-1)-1-2u) Z_(l-2,m+1). The lower-fold domain holds whenever 2(u+1)<=F_(l-1). Also A<=X for every m>=1. At the initial upper-half scale,
 
-    a(n)/a(R_(j-1))=Z_(j-3,1)(R_(j-2)-u),          (6)
+    a(n)/a(R_(j-1))=Z_(j-3,1)(R_(j-2)+1-u),        (6)
 
-because X=B_0=1 and the exact U fold leaves this W permanent.
+because X=B_0=1 and the exact U fold leaves size F_(j-2)-u=R_(j-2)+1-u. In applying (5) to (6), the offset in (5) is therefore u-1, so the factor exponent is 2u and the lower-fold domain is 2u<=F_(l-1).
 
 ## 2. A strict finite-threshold second-best theorem
 
@@ -93,11 +93,11 @@ Endpoint rates increase strictly.
 
 ### Upper half
 
-If u>=7, (8) and the upper-half absolute comparison give G_j(n)>.29*7>2. If 1<=u<=6, the first three folds in (5) are all lower folds because their l indices are j-3,j-5,j-7 and F_(j-8)>=21>=2(u+1). The first three pairs (X,A) are (1,1),(2,2),(5,3). Thus (5),(6), and Z<=1 give
+If u>=7, (8) and the upper-half absolute comparison give G_j(n)>.29*7>2. If 2<=u<=6, the first three folds in (5) are all lower folds because their l indices are j-3,j-5,j-7 and F_(j-8)>=21>=2u. The first three pairs (X,A) are (1,1),(2,2),(5,3). Thus (5),(6), and Z<=1 give
 
-    a(n)/a(s) <= (3/5)^(2+2u) <= (3/5)^4.
+    a(n)/a(s) <= (3/5)^(2u) <= (3/5)^4.
 
-Since log(5/3)>.5 (certified by the same rational log series), (8) yields G_j(n)>2.
+Since log(5/3)>.5 (certified by the same rational log series), (8) yields G_j(n)>2. If u=1, use a fourth fold (l=j-9>=7, F_(j-10)>=8>=2u). The fourth ratio is A_4/B_3=(14/5)/(27/2)=28/135<1/4, so a(n)/a(s)<1/16. Then log(a(s)/a(n))>log 16>2, proving G_j(n)>2 here as well.
 
 ### Lower half, d>=2
 
@@ -180,13 +180,13 @@ The estimates also give a global coercive bound within the lower half for all j>
 
 For m>=2 this follows from (1),(3) and the same coefficients .127,.279,.716 of Section 2; they are valid even at the smallest divergence sizes. For m=1, first consider N>=g,2d<g. The lower bound (4) is at least .0378d when d<=i-1, since h-1>=1.6(i-1). If d>i-1, its slope in d is 2log2-2c>.780, so the bound is still >=.0378d. In the case N>=g,2d>=g, use .0454(h-1)>=.0454d. In the third case use .169875(h-1)+.390>.169875h and d<F_L/2<1.5h, hence >.11325d. Formula (7) and r_j<c complete (14).
 
-In the upper half, the minimum of G_j(n) tends to infinity as j->infinity. Given M>0, (8) and the absolute comparison imply G_j(n)>.29u for all large j. Thus only bounded u need be considered. Fix an integer p>=3; for all sufficiently large j and every such bounded u, the first p folds in (5) satisfy their lower-fold domain 2(u+1)<=F_(j-2p-2). Iterate (5), using all A/X<=1. At state p, the factor X/A=B_(p-1)/A_p tends to infinity with p (A_p<=2 for p>=5). Hence
+In the upper half, the minimum of G_j(n) tends to infinity as j->infinity. Given M>0, (8) and the absolute comparison imply G_j(n)>.29u for all large j. Thus only bounded u need be considered. Fix an integer p>=3; for all sufficiently large j and every such bounded u, the first p folds in (5) satisfy their corrected lower-fold domain 2u<=F_(j-2p-2). Iterate (5), using all A/X<=1. At state p, the factor X/A=B_(p-1)/A_p tends to infinity with p (A_p<=2 for p>=5). Hence
 
-    log(a(R_(j-1))/a(n)) >= (2+2u) log(B_(p-1)/A_p)
-                         >= 4 log(B_(p-1)/A_p).
+    log(a(R_(j-1))/a(n)) >= 2u log(B_(p-1)/A_p)
+                         >= 2 log(B_(p-1)/A_p).
 
 Choose p large enough that the last expression exceeds M. Then (8) proves the claim uniformly. Together with (14), all bounded scaled gaps eventually arise from bounded d. For each fixed d their limits are H(d) by Section 4. The list H(d) is locally finite by (13) and 2(E-Lambda)>0. To prove convergence at rank q, choose M greater than the limiting qth gap; fixed offsets realizing its first q entries eventually have gaps <M, and every competing gap <=M has d<=100M/3. Sorting this finite set gives convergence of the qth gap and stabilization across strict limiting boundaries. For d=1,2,3 the counts are all 1, so H(d)=Kd. For all d>=4, H(d)>=(2E-2Lambda)d>=8(E-Lambda)>3K since 2E>5Lambda (use E>.693+.223=.916 and Lambda<.303). Thus the first three offsets are eventually precisely 1,2,3. This proves Theorem 3.
 
 ## Reproduction and scope
 
-The only new finite obligations for Theorem 1 are four small scales (maximum R_15=609), and elementary rational margins. The accompanying checker imports the exact permanent routine from the record-law checker and compares powers using integers, not floating rates. It also checks the stated explicit unique sequence and the exact adjacent-scale ratio (5) on finitely many test instances. The unbounded results are analytic. These are new quantitative companions to the earlier candidate, not claimed as independently verified or as separate original source conjectures.
+The only new finite obligations for Theorem 1 are four small scales (maximum R_15=609), and elementary rational margins. The accompanying checker imports the exact permanent routine from the record-law checker and compares powers using integers, not floating rates. It also checks the stated explicit unique sequence and the exact adjacent-scale ratio (5) on finitely many test instances. The Director's [independent correction checker](../sims/fibonacci_right_boundary_director.py) additionally checks 184 initial offset identities (6), 227 corrected folds including offset zero, and the extra fourth-fold rational bound. The unbounded results are analytic. These are new quantitative companions to the earlier candidate, not claimed as independently verified or as separate original source conjectures.
