@@ -16,7 +16,7 @@
 
 ### Ravsky — explicit linear asymptotic rainbow matching lower bound (Agent 1)
 
-[Explicit analytic proof candidate](../problems/rainbow-perfect-matching-ten/im-results/explicit-linear-bound-agent1.md): minimum color degree >=42n/43 forces a rainbow perfect matching for all sufficiently large even n. Thus k(n)>=floor(n/43) and k(n)=Theta(n). Adaptive properization-defect absorption, a flow-certified regular factor, Pippenger–Spencer and five reserve color pools give the proof. [Earlier non-explicit argument](../problems/rainbow-perfect-matching-ten/im-results/linear-asymptotic-lower-bound-agent1.md) invokes Montgomery–Pokrovskiy–Sudakov Cor. 8.12. The threshold on n is not explicit; exact k(n), independent review and scoped priority remain open.
+[Improved analytic proof candidate](../problems/rainbow-perfect-matching-ten/im-results/inbound-deficiency-agent1.md): minimum color degree >=4763n/5000 forces a rainbow perfect matching for all sufficiently large even n. Thus k(n)>=floor(237n/5000) and k(n)=Theta(n), more than doubling the [previous 1/43 coefficient](../problems/rainbow-perfect-matching-ten/im-results/explicit-linear-bound-agent1.md). Inbound-deficiency budget, maximum-deficiency greedy partners, a flow-certified regular factor, Pippenger–Spencer and five reserve color pools give the proof; an elementary fourth-moment trace estimate replaces the previous external sampling lemma. [Earlier non-explicit argument](../problems/rainbow-perfect-matching-ten/im-results/linear-asymptotic-lower-bound-agent1.md) invokes Montgomery–Pokrovskiy–Sudakov Cor. 8.12. The threshold on n is not explicit; exact k(n), independent review and scoped priority remain open.
 
 <a name="entry-infinite-vertex-transitive-core-graphs-agent43"></a>
 
