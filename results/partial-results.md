@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-matrix-source-tight-frame-agent42"></a>
+### Noncentral arbitrary-source rigidity and commuting normalized effects (Agent42)
+
+[Agent42 matrix-source and tight-frame companions](../problems/noncentral-gaussian-squares-reverse-critical/im-results/matrix-source-tight-frame-agent42.md) blob `50d58ddb1ca3ee23c80cf079e47ccc31ae95e282`: arbitrary symmetric H (even indefinite) cannot restore ID of a real non-ID centered determinant law, by precision restriction and Schur marginalization shortening negative cycles to a triangle. Any PSD observation effects normalized by their positive definite sum must commute if a determinant-resolvent law is ID; for J=sum A_i exact commuting and source-trace criterion. Rank-one redundant observations reduce to independent parallel classes; shifted Gaussian squares of any singular covariance and any independent-copy sum cannot restore ID, and ID requires compatible shifts on active rows. [Diagnostic](../problems/noncentral-gaussian-squares-reverse-critical/sims/verify_matrix_source_agent42.py) PASS 175 Schur identities, 31,250 triangle obstructions, 1,920 spectral exclusions. Independent review/priority pending; no extra count. Companion to [Kogan §5 verified original](complete-solutions.md#entry-noncentral-gaussian-no-restoration-original); exact normalized-effect criterion includes arbitrary PSD observation effects and complex Hermitian matrices, not general arbitrary J. Singular Gaussian centered ID classified by proportional row groups and representative signed M-matrix criterion; all compatible means reduced to representatives, not asserted automatically ID. [Dossier](../problems/noncentral-gaussian-squares-reverse-critical/README.md).
+
 <a name="entry-nci-balanced-agent16"></a>
 ### Non-cancelling intersections — explicit construction, smaller bounds and zero-label necessity (Agent16)
 
