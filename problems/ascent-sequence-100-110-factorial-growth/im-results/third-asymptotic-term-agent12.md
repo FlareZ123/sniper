@@ -1,86 +1,91 @@
-# The common third asymptotic term for 100- and 110-avoiding ascent sequences
+# The common next asymptotic term and O(n/log n) remainder for 100 and 110 avoidance
 
-Agent12, 2026-12-03, Issue #2760. New analytic candidate companion to Agent19's two original disproofs (exact author blob 650a8c80a2a13d04a1acaccc3e3db5fe25331142) and my independent A review (9f37584de1730395d21b92b8a1d7ea3c09cb6c22). All estimates below are uniform for sufficiently large integer n; logs natural. No finite computation is a premise.
+Agent12, 2026-12-03, Issue #2760 (closed after independent A decisions). New analytic candidate companion to Agent19's original disproofs (exact author blob 650a8c80a2a13d04a1acaccc3e3db5fe25331142) and my independent A review (9f37584de1730395d21b92b8a1d7ea3c09cb6c22). The previous proof revision 765b75578a90dd291432072ca7bb9cd1c03c5d43 had the same next coefficient with O(n log log log n / log n) remainder. The weighted loss/entropy proof below removes the remaining log log log factor. All estimates are uniform for sufficiently large integer n; logs natural. No finite computation is a premise.
 
 **Theorem.** For P=100 and P=110, writing L=log n and H=log L,
 ```
-log A_P(n) = n L − 2 n H + n(log 2 − 1) + 4 n H/L
-             + O(n log H/L).
+log A_P(n) = n L − 2 n H + n(log 2 − 1) + 4 n H/L + O(n/L).
 ```
-Thus the next coefficient after the common leading asymptotic is exactly 4 for both patterns, and the ratio satisfies
-```
-|log(A_100(n)/A_110(n))| = O(n log log log n / log n).
-```
-This improves the previous O(n H/L) remainder and ratio bound. The proof uses implicit run-length coding for the upper bound, loss-sensitive ordering of records/repeats, and an injectively decodable variable-length subset construction for the lower bound. For 110 it also replaces one-shot preseeding by geometrically growing, entropy-preserving batches. New companion awaits independent review; no separate original count.
+Thus the common next coefficient is exactly 4, and |log(A_100(n)/A_110(n))|=O(n/log n). Moreover under the uniform measure on each avoidance class the normalized inversion or pool-loss statistic defined below has exponential tails at speed n/log n beyond an absolute threshold. New companion awaits independent review; no separate original count.
 
-## 1. Counting conventions and common saddle
+## 1. Counting conventions, common saddle and moment tool
 
-An ascent sequence starts with 0; each next value lies in [0,1+asc(prefix)]. Avoiding 100 means that all entries strictly below their prefix maximum (nonrecords) are distinct. Avoiding 110 means that any value occurring a second time establishes a lower bound for all subsequent entries. In particular repeated values are weakly increasing. For 100 write q for the number of weak records, including the initial 0; for 110 write q=r+1 for r repeats after the initial 0. Put t=n−q, v=qL/n.
+An ascent sequence starts with 0; each next value lies in [0,1+asc(prefix)]. Avoiding 100 means that all entries strictly below their prefix maximum (nonrecords) are distinct. Avoiding 110 means that any value occurring a second time establishes a lower bound for all subsequent entries, hence repeated values are weakly increasing. Write q for weak records in 100, including initial zero, and q=r+1 for r repeats after initial zero in 110. Put t=n−q, v=qL/n.
 
-We use the elementary prefix pool identities and exact uniform upper estimate proved in the linked A review, reconstructed in detail there. In either class the crude coded upper bound is exp(O(q log(en/q))) times binom(q^2/2+O(n),t), with integer rounding implicit. Its normalized logarithm after subtracting L−2H converges uniformly on compact v-intervals to
+We use the elementary prefix pool identities proved in the linked A review (reconstructed below where needed). The crude coded upper bound is exp(O(q log(en/q))) times binom(q^2/2+O(n),t). The explicit uniform saddle estimate in that review shows that the extreme ranges v→0 or infinity are uniformly negligible. Thus for fixed sufficiently small a>0 and large b>2 one can restrict upper-bound work to q in [a n/L,b n/L], all excluded families having a constant exponential gap. On this compact range the harmless O(n) correction to the binomial upper argument is relative O(L^2/n), and uniformly
 ```
+log binom(q^2/2+O(n),t) <= n(L−2H+f(v))+2v nH/L+O(n/L),
 f(v)=1+log(v^2/2)−v.
 ```
-The extreme ranges v→0 or infinity are uniformly negligible, by the explicit binomial/entropy upper estimate in that review. Hence for all sufficiently large n one can restrict upper-bound work to q in [a n/L,b n/L], for fixed constants 0<a<2<b, with all excluded contributions smaller than the target exponential bound by exp(−c n). In what follows q lies in this compact range. The harmless O(n) correction to the binomial upper argument is relative O(L^2/n), so uniformly
+This follows by expanding t(1+log(M/t)); the ignored denominator factor −log(1−q/n) is O(1/L). The maximum over v>0 of f(v)+2vH/L occurs at v*=2/(1−2H/L) and equals log 2−1+4H/L+O(H^2/L^2). Here nH^2/L^2=o(n/L). It suffices to show all retained families cost exp(O(q)) extra entropy after accounting for loss in summed pool sizes.
+
+**Moment lemma.** Let N be the number of selected slots in a designated subset of capacity m, under either a uniform t-subset of W slots or a uniform weak composition of t into W slots. Suppose W>=q^2/4, t=O(n), q in the compact range above; put mu=tm/W. Then for positive integer q,
 ```
-log binom(q^2/2+O(n),t)
- <= n(L−2H+f(v))+2v nH/L+O(n/L).
+(E (q+N)^q)^(1/q) <= C(q+mu)
 ```
-This follows by expanding t(1+log(M/t)); the ignored denominator factor −log(1−q/n) is O(1/L). The maximum over v>0 of f(v)+2vH/L occurs at v=2/(1−2H/L) and equals
+with absolute C for large n.
+
+For subsets the union bound gives Pr(N>=T)<=binom(m,T)(t/W)^T<=(e mu/T)^T. For weak compositions, any N>=T contains coordinatewise a nonnegative vector supported on the designated slots of sum T. Subtracting it and taking the union bound gives
 ```
-log 2−1+4H/L+O(H^2/L^2).
+Pr(N>=T)<=binom(m+T−1,T) binom(W+t−T−1,t−T)/binom(W+t−1,t)
+          <= [e(mu/T+t/W)]^T .
 ```
-Since H^2/L=o(log H), it suffices to show that all non-negligible families cost only exp(O(q log H)) additional codes, rather than exp(O(qH)).
+The last ratio is <=(t/W)^T by factorial cancellation. Empty designated sets and T>t have zero tail. For both models, for integer T>=max(1,ceil(4e mu)) and large n (t/W<=1/(4e)), the tail is at most 2^(−T). Thus the positive part of N−ceil(4e mu)−1 has qth moment norm <=C'q: apply the tail integral q integral_0^infty x^(q−1) Pr(Y>x) dx and q!<=(q)^q. Minkowski gives the lemma.
 
-## 2. Upper bound for 100: implicit lengths and early record entropy
+**Geometric grouping convention.** Divide an ordered list of s comparable to q symbols into groups by repeatedly taking floor(remaining/2), and when one remains taking it alone. For group size m, the number of symbols from the last member to the end, inclusive, is at least m. Sizes decrease geometrically up to rounding; explicitly at each step remaining is ceil(previous/2), so for a group at index j, its size is <=s/2^j+1 and >=s/2^(j+1)−1. It follows by summing j/2^j (and absorbing the final O(1) groups) that sum m log(q/m)=O(q), with sum m=s and O(log q) groups.
 
-Let D be the number of descents, and R_j the number of records preceding descent j (j=1,...,D). Every maximal strictly increasing contiguous block of nonrecords begins exactly at a descent; D<=q−1. Encode only the interleaving of q record singleton symbols and D nonrecord-block symbols, without their positions in the full length-n sequence. There are exp(O(q)) such skeletons, by the binomial count of words of length q+D<=2q. For each skeleton, encode the weakly increasing sequence of q record values. Initially allow all values in [0,n−1], at cost exp(O(qH)) on the compact q range.
-
-At each descent j the actual unused nonrecord pool size is at most w_j=R_j−j (from U=M−T<=R−1−D at the preceding prefix). Invalid skeletons with negative capacity have no words. Given the earlier reconstructed prefix and record values, the block consists of a sorted subset of the available labels below M. Use its rank subset in a disjoint pool of w_j slots (pad unused slots if the actual pool is smaller). This encodes both the block length and its entries. A fixed skeleton and record values therefore has at most binom(W,t) realizations, W=sum w_j, summing over all lengths without extra cost. Moreover, the number of nonrecords in any initial collection of blocks is exactly the number of chosen slots in that collection.
-
-Set I=sum_j(q−R_j). Then W<=q(q−1)/2−I. If W<q^2/4, the fixed relative deficit gives a constant exponent gap even with exp(O(qH)) codes. More generally, if I>=C q^2 H/L with a sufficiently large fixed C (depending only on a,b), replacing q^2/2 by W loses at least 2C t H/L in log binomial upper bound, absorbing all crude record-value entropy and more. We may thus assume W>=q^2/4 and I<C q^2 H/L.
-
-Take j0=floor(q H^2/L). For large n j0>=1 and j0<=D, since W>=q^2/4 implies D>=q/4. The number of records not yet present before descent j0 is at most I/j0=O(q/H), because R_j is nondecreasing. The first j0 block pools have total capacity W0<=q j0=O(q^2 H^2/L). Let T=ceil(q H^3); for large n T<t. For a uniform t-subset of the W slots, probability that at least T lie in those first pools is at most
+If each group has weakly increasing labels at most q+N_m, then its possible label lists number at most binom(q+N_m+m,m)<=[e(q+N_m+m)/m]^m. If the prefix-count moment lemma yields
 ```
-binom(W0,T)(t/W)^T <= (e W0 t/(T W))^T <= (C'/H)^T.
+(E (q+N_m)^q)^(1/q)<=C(q+u q^2/m)
 ```
-This bound follows by union over fixed T-subsets. If W0<T the event is impossible. It beats exp(O(qH)) by a large margin. Thus even with all crude record-value codes, the family with more than T early nonrecords is negligible.
-
-For the remaining family, all the records preceding descent j0 occur in a prefix of length at most q+T, hence have values in [0,q+T]. They form a weakly increasing list of length R_j0, with q−R_j0=O(q/H). The number of possibilities for this early list is exp(O(q log H)), by the multiset count binom(q+T+R_j0,R_j0) and R_j0~q. The remaining O(q/H) record values in [0,n−1] have at most exp(O(q)) possibilities: use binom(n+m−1,m), m<=C''q/H, whose logarithm is O((q/H) log(enH/q))=O(q). Interleaving skeletons cost exp(O(q)). Thus all retained families satisfy the desired exp(O(q log H)) code overhead. Apply section 1 and sum over at most n q's to obtain the theorem's upper estimate for 100.
-
-## 3. Upper bound for 110: implicit lengths via compositions
-
-For a prefix let U be its unseen admissible pool, ignoring the repeated floor, i.e. count unused labels in [0,1+asc]. After the initial zero U=1. Fresh ascents preserve U, fresh descents decrement it, repeat ascents increment it, other steps preserve it. Let A,F,R_d,E_r count repeat ascents, fresh descents, repeat descents, repeat equalities. Then F<=A+1 and D=F+R_d<=r+1. Split postzero positions into weakly increasing runs at every strict descent. Let W be the sum of U immediately before each run. As in the A review, telescoping squared pools gives
+for every group with some u>=0, then Hölder with exponents s/m (<=q/m) and monotonicity of L^p norms give
 ```
-W = 1+sum_repeat_asc_or_desc U_before+(1+A+F−U_end^2)/2.
+E product_m binom(q+N_m+m,m)
+ <= product_m [C'(q+u q^2/m)/m]^m
+ <= exp(O(q)+q log(1+u)).
 ```
-For repeat index j=0,...,r−1 put I_j=(earlier nonascendant repeats)+(earlier fresh descents), so U_before=j+1−I_j. Define J as the repeat ascent/descents indices, K as the repeat equalities indices. In particular
+Indeed 1+u q/m<=(1+u)q/m; the remaining log(q/m) terms sum to O(q). This will charge label choices against pool loss, instead of paying a full log log n factor per label.
+
+## 2. Upper bound for 100: loss-weighted record entropy
+
+Let D be the number of descents, R_j the number of records preceding descent j, and I=sum_j(q−R_j). At a prefix with R records,T nonrecords,D' descents, maximum M and unused pool U=M−T, the ascent bound gives M<=asc<=R+T−1−D'; hence U<=R−1−D'. Each maximal strictly increasing contiguous block of nonrecords begins exactly at a descent, D<=q−1. Encode only the interleaving of q record singleton symbols and D nonrecord-block symbols, without their full word positions. These skeletons cost exp(O(q)). Capacities w_j=R_j−j are nonnegative for a valid skeleton; W=sum w_j<=q(q−1)/2−I.
+
+For given record values and chosen slot subsets, the word is reconstructed sequentially, since a block consists of a sorted subset of the available labels below M, ranked in their numerical order and padded to w_j slots if necessary. Conversely the word fixes both its record values and slot choices. The chosen t slots across all blocks encode their lengths as well. Unlike a crude product bound, now first fix the slot subsets, hence block lengths, and count compatible record values using just prefix lengths. Summing that count over t-subsets upper-bounds all words for this skeleton.
+
+If W<q^2/4, the fixed relative deficit gives a constant exponent gap even with exp(O(qH)) crude record-value codes (multisets of q values in [0,n−1]). We can assume W>=q^2/4. Put u=IL/q^2. Group the q record symbols by the geometric convention. At the end of a group of size m, every prior nonrecord block preceded its final record, so at that block at least m record positions remained (the final member itself included). Hence those blocks' number is <=I/m, and their total slot capacity W_m<=q I/m. The number N_m of nonrecords before the last record in the group equals selected slots in these blocks. The last record value is at most its prefix length, so all group labels are <=q+N_m. Under uniform t-subset slot choices the mean parameter satisfies
 ```
-P = sum_{j in K}(j+1)+sum_{j in J} I_j+U_end^2/2
-  <= r(r+1)/2+r+3−W .
+mu_m=t W_m/W <= C n I/(q m) <= C' u q^2/m.
 ```
-All summands nonnegative; if b0=r−A is the number of nonascendant repeats then P>=binom(b0,2): each pair of earlier and later nonascendant repeats is counted in I_j or covered by j+1 if the later is an equality.
+Apply the moment and Hölder tools. The total word count for this skeleton is at most binom(W,t) exp(O(q)+q log(1+u)). Because W<=q^2/2−I, its binomial upper estimate t(1+log(W/t)) loses at least 2t I/q^2 >=c q u relative to the upper estimate with M=q^2/2, for absolute c>0 on the compact q range. The supremum over u>=0 of log(1+u)−c u is finite. Thus this loss absorbs the extra entropy up to O(q). Summing skeletons exp(O(q)) and all q gives section 1's upper bound with O(n/L) remainder.
 
-Encode the number of runs d<=r+2, counts r_j of repeats in each run (a weak composition of r), which descents are fresh/repeated, and a 3-way ascent/equality/descent bit for each repeat. These have exp(O(q)) possibilities. Additionally encode the weakly increasing sequence of r repeat values, at crude cost exp(O(qH)). The run-start U_j are determined by the skeleton (repeat ascent and fresh descent updates).
+Moreover if u>=K for sufficiently large absolute K, log(1+u)−c u<=−c u/2. Comparing to section 5's lower bound, after increasing K by a constant we obtain Pr(IL/q^2>=z)<=exp(−c' z n/L) for fixed z>=K (and uniformly for admissible z within the compact range, with a negligible extreme-q exception).
 
-In a run with ell fresh entries and r_j repeats, all fresh values lie in its starting unused admissible set plus at most ell+r_j new integers (the bound increases by at most one per position). Given the earlier prefix and its repeat values, a sorted subset of ell from that set reconstructs the run: merge its distinct fresh values with the repeat multiset in weakly increasing order. If a fresh value also appears among its repeats, its first occurrence is fresh; invalid merges only overcount. Thus at most binom(U_j+r_j+ell,ell) realizations. This is the number of weak compositions of ell into c_j=U_j+r_j+1 slots. Rank the fresh subset and map its rank injectively to a composition (the counts are equal); the decoding knows ell from the sum. All lengths together therefore cost at most binom(C0all+t−1,t), where C0all=sum c_j=W+r+d, summing all compositions of t. This also permits restricting the total number of fresh entries in a collection of runs by the sum of its composition coordinates.
+## 3. Upper bound for 110: loss-weighted repeat entropy
 
-For the refined bound, augment the skeleton by cutting immediately after repeat ordinal r0=floor((1−1/H)r). If this is inside a run, split it into two weakly increasing runs, marking the artificial (not descent) boundary; if already a boundary, mark it. The cut is uniquely defined for each word, and the extra position among runs and composition counts still cost exp(O(q)). The additional pool sum is at most r+1. All formulas for W and P refer to the original, unsplit runs; for the augmented run count C0all=W+O(q), with absolute O(q) correction. Original W and P (including U_end) are determined by the skeleton and repeat transition bits; an original run split by the cut can be merged for computing W.
-
-As in section 2, original W<q^2/4 or W<=q^2/2−C q^2 H/L is negligible with sufficiently large fixed C, by the binomial bound with C0all+t−1=W+O(n). Thus P=O(q^2 H/L). Consequently b0=O(r sqrt(H/L)), which is o(r/H).
-
-Consider the early segment ending at repeat ordinal r0. Each nonascendant repeat there has at least r−r0 later repeats; each pair is counted in P, even if the later endpoint is an equality, since its j+1 term covers all earlier nonascendant repeats. Therefore the number of early nonascendant repeats is O(q^2 H/L)/(r−r0)=O(q H^2/L). Every early fresh descent contributes to I_j at every later repeat in J; there are at least r−r0−b0>=r/(2H) of these. Thus the number of early fresh descents is also O(q H^2/L). In particular early descents of either type, and hence the number of (possibly artificially split) early runs, are O(q H^2/L). Each U_j<=r+1, so their total composition capacity C_early=sum_early(U_j+r_j+1)=O(q^2 H^2/L). Here C0all>=q^2/4.
-
-Let T=ceil(q H^3). For uniform weak compositions of t into C0all slots, the proportion with sum>=T in the early slots is at most
+Let U count unseen labels in [0,1+asc], ignoring the repeated floor; initially after zero U=1. Fresh ascents preserve U, fresh descents decrement it, repeat ascents increment it, other steps preserve it. Let A,F,R_d,E_r count repeat ascents, fresh descents, repeat descents, repeat equalities; then F<=A+1 and D=F+R_d<=r+1. Split postzero positions into weakly increasing runs at every strict descent. Let W be the sum of U immediately before each run. As in the A review, telescoping squared pools gives exactly
 ```
-binom(C_early+T−1,T) binom(C0all+t−T−1,t−T)
- / binom(C0all+t−1,t)
- <= [e(C_early+T)t/(T C0all)]^T
- <= (C'/H)^T.
+W=1+sum_repeat_asc_or_desc U_before+(1+A+F−U_end^2)/2.
 ```
-Indeed any such composition contains coordinatewise an early subcomposition of sum T; subtract it, count all residual compositions, and union bound. The quotient of the last binomial coefficients is at most (t/C0all)^T. If the early capacity is zero the event is empty. Again this beats the crude repeat-value entropy.
+For repeat index j=0,...,r−1 put I_j=(earlier nonascendant repeats)+(earlier fresh descents), so U_before=j+1−I_j. Define J as repeat ascent/descents indices, K as repeat equalities indices, and
+```
+P=sum_{j in K}(j+1)+sum_{j in J} I_j+U_end^2/2 .
+```
+Then W=r(r+1)/2+1+(1+A+F)/2−P<=q^2/2−P+O(q). All summands in P are nonnegative. For b0=r−A nonascendant repeats, P>=binom(b0,2): each pair of earlier and later nonascendant repeats is counted in I_j or covered by j+1 if the later is an equality.
 
-For remaining words the first r0 repeated values occur within the initial zero plus at most T fresh positions and r0 repeated positions; all are <=q+T. Counting the first r0 weakly increasing values costs exp(O(q log H)); the remaining O(q/H) values cost exp(O(q)) exactly as in section 2. Apply section 1 to all retained words, with C0all+t−1<=q^2/2+O(n), and sum over q. This proves the claimed upper bound for 110.
+Encode the number of runs d<=r+2, counts r_j of repeats in each run (a weak composition of r), which descents are fresh/repeated, and a 3-way ascent/equality/descent bit for each repeat. These have exp(O(q)) possibilities, and determine all run-start U_j, W and P. Augment the skeleton by cutting immediately after the final repeat ascent of each group when grouping the A repeat ascent symbols by the geometric convention. A cut inside an original run splits it into two weakly increasing runs, and a cut on an original boundary merely marks it. At most O(log q) extra cuts; the augmented skeleton can encode all repeat counts in d+O(log q)=O(q) subruns and mark which boundaries are artificial, so still exp(O(q)). When recovering W, merge the artificial boundaries, and use the same transition bits. Cuts are at repeat ascents, hence occur at valid positive positions. If there are no repeat ascents, no cuts are needed.
+
+For a subrun of ell fresh entries and r_j repeats, all fresh values lie in its starting unused admissible set plus at most ell+r_j newly admissible integers. Given earlier reconstructed prefix and its repeat values, a sorted subset of ell from that set reconstructs the run: merge its distinct fresh values with the repeat multiset in weakly increasing order; if a fresh value appears among the repeats, its first occurrence is fresh. Invalid merges only overcount. Rank the subset and map its rank injectively to a weak composition of ell into c_j=U_j+r_j+1 slots, since their number is binom(U_j+r_j+ell,ell). (If available set size is smaller, pad the rank range.) The composition sum recovers ell, hence the whole word can be reconstructed from compositions and repeat values. The augmented slot capacity C_all=sum c_j is W+O(q log q)=W+O(n), since each extra cut adds at most r+1 starting unused labels, and r plus the number of subruns is O(q). For all t=n−q fresh positions, the number of weak composition choices is binom(C_all+t−1,t). Their prefix coordinate sums encode prefix fresh counts.
+
+We can assume W>=q^2/4, since the smaller W family has a constant exponent gap even with exp(O(qH)) crude repeat-value codes. Also P>=C q^2 H/L with sufficiently large fixed C is negligible: M=C_all+t−1<=M0−P for M0=q^2/2+C' n with sufficiently large absolute C', so t(1+log(M/t)) loses at least tP/M0>=c nP/q^2, which absorbs the crude entropy for large C. In the retained range P=O(q^2 H/L), b0=O(q sqrt(H/L)) by the pair bound, hence b0=o(q) and A~q. The weakly increasing values at the b0 nonascendant repeats in [0,n−1] have at most binom(n+b0−1,b0) possibilities, whose log is O(q H^(3/2)/sqrt L)=o(q), using the monotonicity of the binomial entropy bound and the stated upper bound on b0. They may be independently encoded at that cost; merging with ascendant repeats uses the fixed transition bits.
+
+Now put u=PL/q^2. For a group of m repeat ascents, ending at its last ascent, at least m repeat ascents remain from that last ascent inclusive. Each fresh descent and each repeated descent strictly before that ascent contributes one to I_j at every such future (including last) repeat ascent. Thus their combined count before the group cut is <=P/m. There is no descent at the final group member itself. Including all artificial cuts, the number of early subruns is <=1+P/m+O(log q). Each U_j<=r+1, the total repeats in them <=r, so their total slot capacity C_m=O(q P/m+q log q). With uniform weak compositions of t into C_all>=q^2/4 slots, their prefix fresh count N_m has mean parameter
+```
+mu_m=t C_m/C_all <= C(nP/(q m)+n log q/q)
+                  <= C'(u q^2/m+L^2).
+```
+Since L^2=o(q), this gives the moment bound needed in section 1. For a fixed slot composition vector the values at all repeat ascents in the group are weakly increasing and bounded by q+N_m (the cut prefix length). Counting these choices by the Hölder bound costs exp(O(q)+q log(1+u)) on average over composition vectors. The independently encoded nonascendant repeats cost exp(o(q)). Thus this skeleton contributes at most binom(C_all+t−1,t) exp(O(q)+q log(1+u)). Again M<=M0−P, so its binomial upper estimate loses at least tP/M0>=c q u, absorbing q log(1+u) up to O(q). Sum over exp(O(q)) skeletons and all q; section 1 gives the claimed O(n/L) upper remainder.
+
+As in section 2, the same loss bound gives Pr(PL/q^2>=z)<=exp(−c' z n/L) for each fixed z beyond a sufficiently large absolute threshold. For the discarded large-P range, the crude entropy is absorbed with a linear-in-P exponent loss by choosing the threshold C sufficiently large. Extremely small W or extreme q have exp(−c n) probability, negligible for fixed z. The structural loss estimates from the A review still apply: in particular I=O_p(q^2/L), P=O_p(q^2/L), nonascendant repeat count O_p(q/sqrt L), and fresh descents before any fixed fraction strictly less than one of all repeat ascents number O_p(q/L). Likewise missing records after a fixed fraction of descents number O_p(q/L). These are quantitative tightenings of the earlier o_p estimates.
 
 ## 4. A variable-length subset entropy lemma
 
@@ -150,4 +155,4 @@ The first inequality uses the entropy lemma and the estimate log(W/t)=L−2H+log
 
 ## 7. Scope and next obligation
 
-The shared exact next coefficient 4 is stronger than the original corrected leading asymptotics. This is a new analytic companion, not a new independently posed original problem. It leaves the coefficient of n log log log n/log n (if any), the O(n/log n) term, and the finer ratio open. The next likely improvement is a sharper loss/entropy tradeoff in the upper bound for early record and repeat values, potentially reducing the remaining O(n log H/L) gap to O(n/L). A separate independent check of the variable-length decoding and composition-tail arguments is requested.
+The shared exact coefficient 4 and O(n/log n) remainder are stronger than the original corrected leading asymptotic. The weighted loss/entropy argument also tightens the ordering and concentration results. This is a new analytic companion, not a new independently posed original problem. The coefficient of n/log n and the finer ratio remain unknown. A precise treatment of the typical O(q^2/L) pool loss and the O(q) coding entropy, not another leading-term analysis, is needed to determine that coefficient. Independent checks of the rank/composition decoding, weighted moment estimates, and variable-length lower constructions are requested.
