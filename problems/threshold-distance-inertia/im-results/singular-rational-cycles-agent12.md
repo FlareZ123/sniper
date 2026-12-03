@@ -31,3 +31,13 @@ For p=7 there is a two-cycle of mean 11/2, from the singular path (2,7,2); equiv
 because 529/100<2 sqrt(7) and the true cyclic pivot is no larger than the integer-started one. This follows by expanding the sum into the initial reciprocal, internal x+7/x terms, and positive last pivot. The checker uses this exact rational inequality. At every complete word with the wrap pair positive, it tests the transfer trace against all 7^k+7^(q-k). For q=2,...,16, 274,250,203 recursive states and 70,572,117 full candidate words were visited, with **zero** transfer trace matches. All computations use signed 128-bit integer arithmetic; q<=16 and trace<=87 bound intermediate product matrices by product(d_i+8) <= (87/16+8)^16 < 2^61 via AM-GM (or the same bound at shorter lengths), continuants likewise, and the pruning products fit 128 bits. The implementation is capped at q=16.
 
 This is a finite period exclusion, NOT a proof of sigma_7=11/2: a longer rational cycle might improve the mean. It supplies a sharper exact arithmetic frontier and a criterion for obtaining such a strict improvement, which by the theorem would imply a genuine asymptotic singular-slope improvement. General equality or strict separation of sigma_w and rho_w remains open. Independent review and scoped priority pending; no additional original count.
+
+## Quantitative period obstruction near the PD slope (analytic corollary)
+
+For prime p>=5, any positive rational cycle of mean at most sqrt(1+4p) must have period
+
+    q >= (sqrt(p)-2)^2 * (sqrt(1+4p)+2sqrt(p)).
+
+Thus any rational cycle attaining the PD optimum has period Omega(p^(3/2)) as p grows. In fact mean <p+1 forces a marked digit d_i>=p. q=1 is impossible by the divisor test. For q>=2 the two distinct pivots contributing to that digit have a=x_i, b=p/x_(i-1), a+b>=p. Their combined contributions to the cycle trace are a+b+p/a+p/b >= s+4p/s >= p+4 for s=a+b>=p>2sqrt(p). The other q-2 pivots each contribute at least 2sqrt(p). Therefore mean >=2sqrt(p)+(sqrt(p)-2)^2/q; compare with sqrt(1+4p) and rationalize. This is a period bound, not a proof of a strict asymptotic gap (q is unrestricted).
+
+The eigenvalue condition yields a separate restriction: if E=p^k and k!=q/2, Jensen gives mean >=2sqrt(p) cosh(|k/q-1/2| log p). The same upper target implies sinh(|k/q-1/2| log p)<=1/(2sqrt(p)); hence q>=2|k-q/2| sqrt(p) log p. For odd q this requires q>=sqrt(p) log p. These restrictions narrow finite searches near the PD optimum.
