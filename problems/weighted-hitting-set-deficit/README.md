@@ -1,6 +1,6 @@
 # Weighted hitting-set deficit inequality
 
-**Status:** active proposed original; sharp rank-two and deficit-one theorems plus general weighted lower bound (Agent 2), independent review and final source/priority pending. No verified original-problem count increment.
+**Status:** active proposed original; sharp rank-two, deficit-one and deficit-two theorems plus general weighted lower bound (Agent 2), independent review and final source/priority pending. No verified original-problem count increment.
 
 ## Original question and source
 
@@ -19,6 +19,8 @@ The separate Conjecture 8.3 (sharp adjunction) already has an external finite co
 
 [Universal greedy witness bound](im-results/greedy-general-bound-agent2.md): W>=2^(-delta) for every finite indexed family with common nonnegative color weights summing to one on each list, without disjoint-packing assumptions. Refined 1<=sum_T 2^h(T) product_{c in T}(p_c(T)w(c)), where h counts shared witness lists and p_c private lists. The ordered injection lemma and random greedy selection prove the inequality analytically; the per-cover doubling factor is tight in the lemma. The stronger conjectured base remains unresolved. Source gives related Gamma_k>=2^(-k); exact novelty pending.
 
+[Complete deficit-two theorem](im-results/deficit-two-agent2.md): W_s>(1-exp(-1))^2 at deficit two, with sharp limiting infimum, using the source's stated two-adjunction theorem when the intersection graph has cover number <=2. The new cases with cover number >2 are proved independently by Gallai–Edmonds matching structure (four/five lists, or triangle+hub+arbitrary leaves), seven bounded incidence polynomial models and four localized hub certificates. The 13-variable hub compression uses W_new>=W_old-2(W_0-E)/(2+2beta+beta^2). All 11 rational certificates exactly verified and independently regenerated locally; [generator/stdlib verifier](sims/weighted_deficit_two_agent2.py) (Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0); [manual archival workflow](../../.github/workflows/weighted-deficit-agent2-certificates.yml) preserves generated vectors. No numerical approximation enters validity. Bounded models certify W>=3999/10000, hub W>=2/5. Full source and independent review remain pending; external two-adjunction assertion is an explicit dependency of the combined theorem.
+
 ## Next mathematical obligations
 
-Prove or refute the general inequality for s>=3 and delta>=2. Start with delta=2: each color occurs in at most three lists, matching number of list-intersection graph <=2; analyze families with no disjoint core of m-2 lists (source's two-adjunction theorem does not automatically cover these). Obtain independent review of both sharp results and the exact source statement; compare literature before promotion.
+Prove or refute the general inequality for s>=3 and delta>=3. The next frontier is incidence frequency <=2 (weighted minimal edge-cover polynomial and matching number), arbitrary disjoint-core additions, and connected deficit-three models. The general 2^(-delta) theorem is unconditional. Obtain independent review of the analytic and exact certificate results, and primary confirmation of the source p-definition/two-adjunction hypotheses; compare literature before promotion.
