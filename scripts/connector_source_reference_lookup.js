@@ -1,5 +1,5 @@
 // Read-only connector helper: paste sourceReferenceLookup into Code Mode.
-// Find explicit arXiv/MO source references before knowing the problem slug.
+// Find explicit arXiv/MO/WOWII source references before knowing the problem slug.
 // text(await sourceReferenceLookup({source:"arXiv:2404.05963",scope:"all"}));
 // No new generated index, equivalence decision, research gate or writes.
 
@@ -8,19 +8,48 @@ async function sourceReferenceLookup({source,scope="portfolio",revision=null,off
   const paths={portfolio:"problems/README.md",root:"results/README.md",complete:"results/complete-solutions.md",candidate:"results/candidate-solutions.md",partial:"results/partial-results.md",extended:"results/extended-synthesis.md",current:"results/current-findings-detail.md"};
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const hash=s=>typeof s==="string"&&/^[a-f0-9]{40}$/.test(s);
-  if(typeof source!=="string"||source.length>250)throw Error("Supply one arXiv identifier or MathOverflow question reference.");
+  if(typeof source!=="string"||source.length>250)throw Error("Supply one arXiv identifier, MathOverflow question reference or WOWII problem number.");
   const q=source.trim();
   const arxivID="(?:\\d{4}\\.\\d{4,5}|[a-z][a-z.-]*/\\d{7})";
   const arxivPrefix="(?:\\barxiv\\s*[:#]?\\s*|https?://(?:www\\.)?arxiv\\.org/(?:abs|pdf|html)/)";
   const moPrefix="(?:\\b(?:MO|MathOverflow)(?:\\s+questions?)?\\s*[:#]?\\s*|https?://(?:www\\.)?mathoverflow\\.net/(?:questions|q)/)";
   const arxivQuery=new RegExp("^(?:"+arxivPrefix+")?("+arxivID+")(?:v[1-9]\\d*)?(?:\\.pdf)?/?$","i").exec(q);
   const moQuery=new RegExp("^"+moPrefix+"([1-9]\\d*)(?:/[^\\s?#]*)?(?:[?#][^\\s]*)?$","i").exec(q);
-  if(!arxivQuery&&!moQuery)throw Error("Use arXiv:YYMM.NNNNN (or a legacy ID/URL) or MO <question number>/question URL; bare integers are ambiguous.");
-  const kind=arxivQuery?"arxiv":"mathoverflow",id=(arxivQuery??moQuery)[1].toLowerCase();
+  const wowQuery=/^(?:WOWII|Written on the Wall II)[ \t]+#?[ \t]*([1-9]\d{0,3}[a-z]?)$/i.exec(q);
+  if(!arxivQuery&&!moQuery&&!wowQuery)throw Error("Use arXiv:YYMM.NNNNN (or a legacy ID/URL), MO <question number>/question URL or WOWII <problem number and optional letter>; bare integers are ambiguous.");
+  const kind=arxivQuery?"arxiv":moQuery?"mathoverflow":"wowii",id=(arxivQuery??moQuery??wowQuery)[1].toLowerCase();
   const escaped=id.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const pattern=kind==="arxiv"
     ? new RegExp(arxivPrefix+escaped+"(?:v([1-9]\\d*))?(?:\\.pdf)?(?![a-z0-9_/-]|\\.\\d)","gi")
     : new RegExp(moPrefix+escaped+"(?![a-z0-9])","gi");
+  function wowiiHits(s){
+    // Only explicit textual source labels; never infer identifiers from slugs or arbitrary numbers.
+    // Support adjacent enumerations, slash-letter shorthand and unspaced numeric ranges.
+    const hits=[];
+    for(const start of s.matchAll(/\b(?:WOWII|Written on the Wall II)[ \t]+#?[ \t]*([1-9]\d{0,3}[a-z]?)(?![a-z0-9])/gi)){
+      let last=start[1].toLowerCase(),end=start.index+start[0].length,found=last===id;
+      for(;;){
+        const tail=s.slice(end);
+        const range=/^[–-]([1-9]\d{0,3})(?![a-z0-9])/i.exec(tail);
+        if(range&&/^\d+$/.test(last)&&Number(range[1])>=Number(last)){
+          if(/^\d+$/.test(id)&&Number(last)<=Number(id)&&Number(id)<=Number(range[1]))found=true;
+          last=range[1];end+=range[0].length;continue;
+        }
+        const shorthand=/^\/([a-z])(?![a-z0-9])/i.exec(tail);
+        if(shorthand&&/^\d+[a-z]$/.test(last)){
+          last=last.slice(0,-1)+shorthand[1].toLowerCase();end+=shorthand[0].length;
+          if(last===id)found=true;
+          continue;
+        }
+        const item=/^[ \t]*(?:,?[ \t]+and[ \t]+|[,/&][ \t]*)#?[ \t]*([1-9]\d{0,3}[a-z]?)(?![a-z0-9])/i.exec(tail);
+        if(!item)break;
+        last=item[1].toLowerCase();end+=item[0].length;
+        if(last===id)found=true;
+      }
+      if(found)hits.push(Object.assign([s.slice(start.index,end)],{index:start.index}));
+    }
+    return hits;
+  }
   if(scope!=="all"&&!own(paths,scope))throw Error("Choose all, portfolio, root, complete, candidate, partial, extended or current.");
   const selected=scope==="all"?Object.keys(paths):[scope];
   if(revision!==null&&!hash(revision))throw Error("Use a full lowercase immutable commit SHA.");
@@ -59,7 +88,7 @@ async function sourceReferenceLookup({source,scope="portfolio",revision=null,off
       const marker=s.match(/^ {0,3}(`{3,}|~{3,})/);
       if(fence){if(marker&&marker[1][0]===fence[0]&&marker[1].length>=fence.length&&!s.slice(marker[0].length).trim())fence=null;continue;}
       if(marker){fence=marker[1];continue;}
-      const hits=[...s.matchAll(pattern)];
+      const hits=kind==="wowii"?wowiiHits(s):[...s.matchAll(pattern)];
       if(!hits.length)continue;
       matched++;occurrences+=hits.length;
       const slugs=linkedSlugs(s,path),chars=Array.from(s);
@@ -75,7 +104,7 @@ async function sourceReferenceLookup({source,scope="portfolio",revision=null,off
     coverage.push({document:key,path,blob:f.sha,matchedLines:matched,referenceOccurrences:occurrences});
   }
   const common={revision:rev,query:{kind,id},scope,coverage,
-    note:"Explicit source mentions only. Versions of one arXiv identifier are grouped; same-line problem links are navigation leads, not proof of attribution, equivalence, novelty or solution status. Unmatched text, local dossiers, unlinked or implicit references, external content and fenced examples are outside this search. No result is not proof of absence."};
+    note:"Explicit source mentions only. Versions of one arXiv identifier are grouped; WOWII grouped labels are navigation leads, not statement identifications; same-line problem links are navigation leads, not proof of attribution, equivalence, novelty or solution status. Unmatched text, local dossiers, unlinked or implicit references, external content and fenced examples are outside this search. No result is not proof of absence."};
   if(excerpt){
     const r=rows.find(x=>x.document===document&&x.line===line);
     if(!r)throw Error("Line is not an explicit matching source reference at this revision.");

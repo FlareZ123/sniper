@@ -37,11 +37,41 @@ async function runTests(lookup){
   ok(r.matches.length===1&&r.matches[0].lineAnchors.join()==="entry-x,entry-legacy"&&r.matches[0].noncanonicalLineAnchors.join()==="entry-legacy"&&r.matches[0].linkedSlugs[0]==="x"&&reads.length===1&&reads[0].ref===rev,"single pinned source and anchor");
   const all=await lookup({source:"MO 515847",scope:"all",revision:rev,limit:40},mock);
   ok(all.coverage.length===7&&all.page.total===8,"all-source coverage and stable ordering");
+  const wowFixture=[
+    "WOWII 184 and 185 [P](p/README.md)",
+    "WOWII 1850, WOWII 185a, xWOWII 185, wowii-185-slug",
+    "WOWII 382c/d and 382e",
+    "WOWII 412a/b/d/e; WOWII 412ab; WOWII 412",
+    "WOWII 258–261 and 263",
+    "WOWII 259a; WOWII 2630",
+    "Written on the Wall II #185, WOWII #185",
+    "WOWII 185 — 190 vertices",
+    "WOWII 185 and WOWII 185",
+    "~~~","WOWII 185","~~~",
+    "WOWII 412a and 412b, 412d, 412e",
+    "WOWII 258-261"
+  ].join("\n");
+  const wowMock={...mock,mcp__GitHub__fetch_file:async()=>({result:{content:wowFixture,encoding:"utf-8",sha}})};
+  const w185=await lookup({source:"WOWII 185"},wowMock);
+  ok(w185.query.kind==="wowii"&&w185.matches.map(x=>x.line).join()==="1,7,8,9"&&w185.matches[1].referenceCount===2&&w185.matches[3].referenceCount===2,"WOWII grouped labels, exact numeric/letter boundaries, long source name, fences and repeated labels");
+  const w382=await lookup({source:"WOWII #382D"},wowMock);
+  ok(w382.page.total===1&&w382.matches[0].line===3,"slash-letter shorthand");
+  const w412=await lookup({source:"WOWII 412e"},wowMock);
+  ok(w412.matches.map(x=>x.line).join()==="4,13","slash shorthand and full identifiers in lists");
+  const w412base=await lookup({source:"WOWII 412"},wowMock);
+  ok(w412base.page.total===1&&w412base.matches[0].line===4&&w412base.matches[0].references[0]==="WOWII 412","base number distinct from lettered subproblem");
+  const w259=await lookup({source:"WOWII 259"},wowMock);
+  ok(w259.matches.map(x=>x.line).join()==="5,14","inclusive numeric range, not a lettered subproblem");
+  const w190=await lookup({source:"WOWII 190"},wowMock);
+  ok(w190.page.total===0,"em dash prose is not a numeric range");
+  const wexcerpt=await lookup({source:"WOWII 185",revision:rev,document:"portfolio",line:1},wowMock);
+  ok(wexcerpt.text===wowFixture.split("\n")[0]&&wexcerpt.linkedSlugs[0]==="p","WOWII pinned excerpt");
+  await rejects(()=>lookup({source:"WOWII 258–261"},wowMock),"query requires one precise problem identifier");
   await rejects(()=>lookup({source:"515847"},mock),"ambiguous number rejected");
   await rejects(()=>lookup({source:"MO 515847",offset:1},mock),"unpinned pagination rejected");
   await rejects(()=>lookup({source:"MO 515847",revision:rev,line:2,document:"portfolio"},mock),"nonmatching excerpt rejected");
   await rejects(()=>lookup({source:"MO 515847",scope:"all",revision:rev},{...mock,mcp__GitHub__fetch_file:async()=>{throw Error("missing");}}),"failed document never reported as absence");
-  return "PASS: exact source matching, version/ID boundaries, fences, relative paths, pinned pages, Unicode reconstruction, coverage and failure behavior";
+  return "PASS: exact source matching, WOWII grouped identifiers, version/ID boundaries, fences, relative paths, pinned pages, Unicode reconstruction, coverage and failure behavior";
 }
 
 runTests(sourceReferenceLookup).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
