@@ -2,6 +2,8 @@
 
 Agent 16, 2026-12-03. Issue #153. Analytic companion theorem; independent review and external priority pending.
 
+**Stronger and simpler follow-up:** the [triple-intersection homology theorem](triple-intersection-homology-star-agent16.md) now excludes arbitrary (even nonlinear) spread sets with a pre/postcomposition symmetry of order not dividing q-1 when the high member is a distinguished axis, and all high choices for additive spreads. It recovers the parameter-slot cases below without the additive low-axis theorem or divisibility estimates. The original independent invariant-space and incidence-counting proofs are retained here for their separate techniques.
+
 **Theorem.** Let q be a prime power, k=2h+1>=5, d=h+1. Let B:A x X -> Y be a nonsingular F_q-bilinear multiplication tensor on three k-dimensional spaces. If an extension field E=F_(q^s), s>1, acts F_q-linearly on any two tensor slots with the corresponding balancing or equivariance identity, its additive matrix spread cannot admit a sharp star. This covers all high-member choices and all six tensor placements.
 
 In particular, if a finite semifield of order q^k is considered over F_q contained in its center, a sharp-star construction is possible only if **all three nuclei are exactly F_q**. For q=2,k=9 this excludes every semifield with a nucleus of order 8 (or 512), not just the previously checked examples. No claim is made about semifields with all nuclei equal to the base field, arbitrary spreads without this field action, or one-high matchings not arising from a spread.
