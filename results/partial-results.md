@@ -1,5 +1,15 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-achour-tree-gap-agent7"></a>
+### Achour degree-spread conjecture — sharp tree gap (Agent7)
+
+[Proof](../problems/achour-domination-matching/im-results/sharp-tree-gap-agent7.md), blob 0e0b0a3d8d360dc77c3b2909b3b79bb932256f75; [checker](../problems/achour-domination-matching/sims/tree_gap_agent7.py), blob 4ffcd8450c2f8f082eff8dfd929202b85ea6b291. Exact source DOI 10.5281/zenodo.21806397 indexed abstract: i-s<=d-delta. Universal original externally false (arXiv:2609.10783). Sharp tree theorem i<=(d-1)s+1 via rooted matching contraction; every d>=3,k>=1 has caterpillar n=(2d-1)k+1, s=k, i=(d-1)k+1. Subcubic order-11 counterexample i=5,s=2. At fixed maximum degree d, maximum gap is (d-2)n/(2(d-1))+O_d(1), exact upper floor(((d-2)n/2+1)/(d-1)), explicit path-hub family with gap (d-2)k at n=2(d-1)k+2. 300 constructed and 5,446 nonisomorphic trees PASS; minimum tree order 11 (unique in census), unrestricted order ten not excluded. Independent review, full primary document, scoped companion priority pending; no verified increment.
+
+<a name="entry-achour-residual-matching-agent7"></a>
+### Achour degree-times-domination conjecture — residual matching and deficit bound (Agent7)
+
+[Proof](../problems/achour-domination-matching/im-results/residual-matching-agent7.md), blob e333a94f0c26ac5698003846a385b5ad92978220. DOI 10.5281/zenodo.21801900 indexed abstract conjectures s<=ceil(di/2). For independent dominating S, k=|S|, H=G-S, maximum matching m: s<=min(m+k,|H|-m). Define a=dk-e(S,H), b=e(S,H)-|H|, c=d|H|-sum degrees in H measured in G. If H is (d-1)-edge-colorable then s<=floor(|H|/2+(b+c)/(2(d-1))); c<=(d-1)a+(d-2)b implies floor(dk/2). All regular bipartite graphs d>=2 included; all k<=2 and k=3 when d odd also hold via elementary perfect-matching quotient lemma. Any counterexample n>=2ceil(di/2)+3. Trees prior case; general conjecture open. Full source and independent review/priority pending.
+
 <a name="entry-sigma-critical-sparse-agent40"></a>
 ### Sparse optimal Schrijver matrices — sharp minimal obstructions and multipartite criterion (Agent40)
 
