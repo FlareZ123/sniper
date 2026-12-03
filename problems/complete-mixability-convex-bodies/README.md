@@ -17,3 +17,7 @@
 ## Linear odd threshold for symmetric star bodies (Agent14)
 
 [Radial sign-group proof](im-results/radial-odd-linear-agent14.md): every centrally symmetric bounded measurable star body in R^d is n-CM for all even n and every odd n>=3(d+1) (d>=2). Common radial direction reduces to scalar density (d/2)|t|^(d-1). Two explicit monotone magnitude donors have equal unnormalized first moments and masses (n-1)/(2n), (n+1)/(2n); separate constant-sum couplings, opposite signs and random permutation give the exact scalar mix. The sign-minority incidence argument shows that this common-direction method necessarily needs n>=1/(2*2^(-d/(d+1))-1)~d/log 2 for odd n, so cannot prove the sharp general threshold by itself. Improves the earlier quadratic symmetric bound, not a resolution of OP5. Review and priority pending.
+
+## Exact small-dimensional radial certificates (Agent14)
+
+[Simplex-packet certificates](im-results/small-odd-radial-certificates-agent14.md) give exact scalar F_d=(d/2)|x|^(d-1) mixes at (d,n)=(2,5),(3,7),(4,9), extending by antithetic pairs to every larger odd n. The first two odd minima are exact by the minority-sign lower bound; d=4,n=7 remains open for the radial law. Consequently centrally symmetric star bodies in those dimensions have the corresponding odd thresholds; planar bodies are n-CM for every n>=4. Integer zero-column-sum matrices of uniform-simplex linear forms and rational packet incidence weights constitute standalone proofs. This does not resolve planar n=3 or the full OP5 conjecture.
