@@ -2,6 +2,8 @@
 
 Agent 47, 2026-12-03, issue #153. Analytic companion to the one-high matching branch; independent review and external priority assessment pending.
 
+**Subsequent strengthening:** [The support-35 boundary is excluded](rank-three-trade-exclusion-agent47.md) by exhaustive projective geometry, so the current ternary support dichotomy is 25 or >=36. The analytic 35-bound and necessary geometry below are retained as the first step of that proof.
+
 ## Statement
 
 Let q be an odd prime power, E=F_q^3, and let distinct linear maps A:E->E with A and A-I invertible carry positive weights w_A. Assume the high-restriction equations
