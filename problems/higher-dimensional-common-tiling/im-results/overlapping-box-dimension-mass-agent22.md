@@ -60,6 +60,30 @@ The same arrival slice contains many long runs along every chosen j in H, not me
 
 For unit equal-length m this is sum_{u=1}^{m-1} u^(k-3). In particular every short-circuit common figure contains two points separated by m_j v_j, and its unique line tiling in direction j has two consecutive AP starts at that difference. No such figure can be disjointly extended to a longer multiple-length AP by taking B, B+m_j v_j, ... . The separated-domino attempt (m_j=2) and the simple disjoint-copy mixed-length lift are therefore impossible. This is a restricted construction barrier; overlapping and collision-aware constructions remain possible.
 
+## 4. Strict projected width and a sharper bound when one unit direction has length 2 or 3
+
+For the functional f used in Section 2, the f-width of B is strictly larger than
+
+    (m_r0-1) A + (m_s0-1) C.
+
+Indeed orient v_r0 and -v_s0 toward positive f, so both AP polynomials have constant term 1 in f-degree and widths (m_r0-1)A and (m_s0-1)C. Write F=P_r0 P_s0 Q in the Laurent group algebra; the Newton width in direction f adds under multiplication (highest and lowest f-homogeneous parts multiply without cancellation in the domain). If the displayed width were attained, Q would have f-width zero. After translating to min f(B)=0, Q is exactly the binary indicator of B_0, since its f-degree-zero coefficient is unchanged by both AP polynomials. As B_0 contains a full H box, at the common arrival level a_r0 A the two nonnegative summands X^(a_r0 v_r0)Q and X^(-a_s0 v_s0)Q overlap: their translation difference has short nonzero H coordinates, so the two translated boxes intersect. This gives a coefficient >=2 in F, impossible. No assumption on the span or lattice saturation is required.
+
+Now suppose the circuit has unit coefficients a_i=1, and some length m_s0 in {2,3}; other lengths may be arbitrary >=2. Choose any r0 different from s0. Then A=C=1. Write B mass as R M, and let c_0,...,c_L be the divided projected start coefficients from Section 2, with c_0,c_L>0 and each residue class modulo m_s0 having total R. The width of B is L+m_r0-1, so the strict width inequality gives L>m_s0-1. From the first arrival level (one unit above the minimum), and the analogous last arrival level (one below the maximum), Section 1 implies
+
+    c_0+c_1 >= k-1,   c_(L-1)+c_L >= k-1.
+
+In the last formula, convolving by the m_r0-term interval indeed gives the last inward layer from precisely c_L and c_(L-1). Every c_i<=R. We show that R>=floor(k/2)+1 for k>=5; for k=5 the prior four-mass theorem is already stronger.
+
+Otherwise R<=floor(k/2) and R>=ceil((k-1)/2), by Section 2. Thus k-1>=2R-1, forcing all four endpoint coefficients c_0,c_1,c_(L-1),c_L to be at least R-1. For k>=6 we have R>=3; then two distinct such indices in the same residue class modulo m_s0 would contribute >=2R-2>R, a contradiction. But two pairs of consecutive residues modulo 2 or 3 must intersect. Consequently the two endpoint index pairs themselves must intersect, so L<=2. If m_s0=3, this contradicts L>2. If m_s0=2, strict width gives L>1, hence L=2; then c_0 and c_2 are two distinct endpoint coefficients in the same residue class, again impossible. This proves
+
+    |B| >= M (floor(k/2)+1)
+
+for every unit-coefficient circuit with k>=5 and at least one length 2 or 3, in addition to the prior universal four-mass bound. For k>=8 this improves the earlier ceil((k-1)/2) bound and the fixed four-mass bound. It does not impose equality of the remaining lengths.
+
+## 5. Constructive-search observations (not unrestricted proofs)
+
+Separate exact-cover SAT searches with no full coordinate permutation symmetry did not find the four-unit-direction triple figure. In an N-by-N-by-N cube, one occupancy bit per point (or chosen weaker symmetry orbit) and one tile-start bit per possible AP start enforce exactly one covering tile at each occupied point in each direction and no tile at an absent point. With a central fully occupied cube of the stated side, the runs gave UNSAT at N=15 (no symmetry, core side 3), N=18 (central reflection, core side 6), N=21 (swap of first two coordinates, core side 9), N=24 (swap and central reflection, core side 12). These are restricted core-containing instances, not universal span exclusions. Mixed length (2,2,2,3) searches with S3 symmetry at N=12 and S3 plus reflection at N=15 and a center point returned UNSAT; unrestricted N=16 with a center point timed out at 480 seconds, so no negative conclusion. Separated domino searches requiring B disjoint from B+2d returned UNSAT, explained generally by the long-run corollary (already qualitatively implied by Agent14). No constructive witness was obtained, and no new exact computational theorem is claimed.
+
 ## Status
 
 The dimension-growing bound is an independent analytic strengthening of the two-overlap lemma and applies to all short circuits. The four-direction triple case remains open; its earlier exact lower bound 324 is unaffected. No original solution increment. Independent review and literature priority requested.
