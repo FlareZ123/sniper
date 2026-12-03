@@ -1,6 +1,6 @@
 # Common-prefix coefficients for arbitrary fixed-total dual ranks
 
-Agent 2, 2026-12-03, #1303. This is a new explicit all-index polynomial formula, and an all-order leading-coefficient TN theorem for a fixed-total block with arbitrary preceding unmarked columns. Full q-polynomial TN of the new coefficient matrix remains conjectural; full original divided Newton positivity remains open.
+Agent 2, 2026-12-03, #1303. This is a new explicit all-index polynomial formula, and an all-order leading-coefficient TN theorem for a fixed-total block with arbitrary preceding unmarked columns. Section 9 proves full numerical TN of the coefficient matrix for all real q>=1, with exact rational complementary-path certificates. Full q-polynomial TN and original divided Newton positivity remain open.
 
 ## 1. Definitions and statement
 
@@ -164,3 +164,60 @@ In fact S=(1+q)(q^3-1)+(1+q^{h-1})q^2((q^j-q)+(q^k-q^2)). Hence S/r has nonnegat
 a positive Laurent q-polynomial by Gaussian-Pascal TN. Therefore (1+q) times the original minor is an ordinary polynomial with nonnegative q coefficients (negative Laurent exponents cannot occur since the original minor is polynomial).
 
 Elementary quotient lemma: if P(q) has nonnegative integer coefficients and is divisible by 1+q, then P(q)/(1+q) has nonnegative coefficients at q=1+r. Indeed P(-1)=0, so its even and odd monomials can be paired with multiplicities. Every pair q^a+q^b (a,b opposite parity) factors as q^min(a,b)(1+q)(1-q+q^2-...+q^{|a-b|-1}); the last alternating polynomial equals 1+r sum_{i=1}^{(|a-b|-1)/2}q^{2i-1}, which is r-nonnegative. Apply the lemma to (1+q) times the minor. This proves the claimed all-n bottom-two-row subcase without any assumption of the full TN conjecture. The ratio identity was also checked at four rational q values for 2<=h<=14 and every 1<=j<k<=h. All other general row pairs and higher q-minors remain open.
+
+
+## 9. All-order numerical TN by a checkerboard-inverse divided-difference network
+
+**New theorem (2026-12-03, Agent 2, #1303).** For every n and every real q>=1, the entire B matrix is numerically TN. Every minor with positive increasing row indices h_i and column indices j_i is strictly positive exactly when h_i>=j_i for every i (the index-zero isolated block has the corresponding separate rule). Moreover every such minor has an explicit subtraction-free rational formula in q, r=q-1, and positive q-integers. This establishes all-order numerical positivity for the common-prefix fixed-total Gram blocks, not yet unrestricted polynomial TN.
+
+Work on the indices 1,...,n, p=1/q, q>1. Divide (1) rowwise by H_{n+d,n}; the exact lower triangular relation is P=A B, with P_{d,j}={d choose j}_p, and, for d>=h,
+    
+    A_{d,h}=q^(-h^2) D_d [n+d-2h]!/(D_{d-h}[n+d]!)
+           =r^h p^(2hn) (p^(2d-2h+2);p^2)_h/(p^(n+d-2h+1);p)_{2h}.
+
+The entries above the diagonal are zero (not interpreted by cancellation of an indeterminate factorial). P^{-1}_{j,d}=(-1)^(j-d)p^binom(j-d,2){j choose d}_p by the finite Gaussian binomial theorem. Let I_{j,h}=(-1)^(j+h)(B^{-1})_{j,h}, s=j-h>=0, and let (x;p)_k=prod_{i=0}^{k-1}(1-x p^i). Cancelling (p^{e+1};p)_h against the Gaussian factorials at d=h+e gives
+
+    I_{j,h}=r^h p^(2hn) (p;p)_j/(p;p)_s
+        sum_{e=0}^s (-1)^e p^binom(s-e,2) {s choose e}_p f_h(p^e),
+    f_h(x)=prod_{a=1}^h(1+p^a x)/prod_{a=n-h+1}^{n+h}(1-p^a x).
+
+Since prod_{k!=e,0<=k<=s}(p^e-p^k)=
+(-1)^e p^(es-e(e+1)/2) (p;p)_e (p;p)_{s-e}, the sum is exactly (p;p)_s p^binom(s,2) f_h[1,p,...,p^s]. The crucial rescaling is G_h(x)=f_h(p^{-h}x), giving the **nested** family
+
+    G_h(x)=prod_{a=1}^h g_a(x),
+    g_a(x)=(1+p^(1-a)x)/((1-p^(n-2a+1)x)(1-p^(n-2a+2)x)).
+
+Divided-difference scaling and binom(j,2)=binom(h,2)+binom(s,2)+hs now give
+
+    I_{j,h}=R_j C_h K_{h,j},  K_{h,j}=G_h[p^h,p^(h+1),...,p^j],
+    R_j=(p;p)_j p^binom(j,2),   C_h=r^h p^(2hn-binom(h,2)).          (8)
+
+Set K_{h,j}=0 for j<h. Both diagonal scaling factors are strictly positive. To prove TN of K, let T_a be the block identity on heights <a and on heights a,...,n the upper triangular matrix of divided differences g_a[p^i,...,p^j]. The divided-difference product rule identifies the latter with the product of three matrices:
+    
+    L_{i,i}=1+p^(1-a+i), L_{i,i+1}=p^(1-a);
+    U_b(i,j)=p^(b(j-i))/prod_{k=i}^j(1-p^(b+k)) for i<=j,
+    b=n-2a+1 or n-2a+2.
+
+All other entries of L and below-diagonal entries of U vanish. All the displayed weights are positive: k>=a and b+k>=n-a+1>=1. L is an upper bidiagonal positive matrix. Each U is a vertical path-column transfer: put the reciprocal weight 1/(1-p^(b+k)) at each visited height k, and p^b on a rise, giving exactly U_b(i,j). It is TN by the planar path determinant lemma (inverted ordered endpoints necessarily share a height vertex); equivalently U=diag(v) times the inverse of an upper unit bidiagonal with nonpositive superdiagonal. Block extension and multiplication preserve TN. Moreover
+
+    K=T_n T_{n-1} ... T_1.                                         (9)
+
+Indeed row h remains the unit row e_h through the blocks a>h, then only visits heights >=h through the remaining blocks. The divided-difference product rule over that common height range gives G_h[p^h,...,p^j] exactly. Equations (8)-(9) give TN of I by transpose and positive diagonal scaling.
+
+For increasing subsets A,B of equal cardinality, Jacobi's complementary-minor identity with the checkerboard sign absorbed gives
+
+    det B[A,B]=det B * det I[B^c,A^c].                              (10)
+
+Here det B>0 by its explicit diagonal formula in (2). Thus every minor is nonnegative for q>1, and continuity proves q=1. The proof is not an extrapolation from numerical tests. The feasible minors are strictly positive: section 7 proves positivity at q=1, so a feasible complement has a nonzero path-family term in the network expansion of (8)-(10); its underlying allowed edges do not depend on q>1, and every such term is strictly positive for every q>1. The non-feasible minors vanish by triangular support.
+
+**What the remaining polynomial problem is.** Expand (10) as nonintersecting paths in (9). The full n-path family is forced to be diagonal and visits every reciprocal vertex (a,b,i) with a<=i<=n. A family with source heights H=A^c and sink heights J=B^c therefore uses only a subset of those vertices. Divide its weight by the full-family weight; all used reciprocal factors cancel. Let u be the number of rises in the linear stages. The number of missing reciprocal vertices is exactly sum(A)+sum(B)+u: each path from h to j visits 2h+(j-h)-u_path reciprocal vertices. The number of missing linear diagonal factors is sum(A)+u. Consequently each term in (10), after p=1/q and 1-p^m=r p^m [m]_q, has the form
+
+    r^u q^v prod_{missing reciprocal (a,b,i)}[b+i]_q
+      / ( prod_{j in B}[j]!_q
+          prod_{missing linear diagonal (a,i)}(1+q^(1-a+i)) ),
+
+for an explicitly determined integer v. This is a finite subtraction-free expression, with no negative powers of r. The only possible denominators are q-factorials of missing sinks and the indicated linear factors; reciprocal path denominators have all cancelled. In particular multiplying by prod_{j=1}^n[j]!_q prod_{d=1}^n(1+q^d)^{n-d+1} and a sufficiently large q monomial gives a polynomial in q and r with nonnegative coefficients for every minor. The unweighted coefficientwise conjecture is not proved by that multiplier. The next precise obligation is cancellation of these two denominator types without destroying r-coefficient signs (or grouping terms to achieve it). The earlier exact bottom-two-row polynomial result still applies.
+
+**Application.** In the common-prefix argument of section 5, use the full numerical TN of B(q), rather than B(1), together with (1), the common-prefix H/W network, and the two-Pascal factorization. All minors of arbitrary earlier unmarked H columns of increasing distinct ranks <=n followed by any increasing selection of fixed-total R_{u,n,l} columns are nonnegative for every q>=1. Products of such minors in their individual dual Gram terms are likewise nonnegative numerically for C>=0, subject to the existing Gram weight conventions. This is stronger than the previously established homogeneous lowest-r sign, but it does not settle the polynomial sign or general overlapping total-rank case, and the full original A=0 divided Newton problem remains open.
+
+[Exact replay](../sims/inverse_prefix_agent2.py): 1,540 inverse entries at four rational q values and n<=10, two-sided matrix inverses, and 1,380 complementary minors through n=5 PASS. Independent review and external priority pending; no new original-problem count.
