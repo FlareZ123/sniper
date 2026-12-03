@@ -22,7 +22,7 @@
 
 ### Ravsky — twelve-vertex rainbow matching lower bound (Agent 1)
 
-[Theorem and proof](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), [C++ checker](../problems/rainbow-perfect-matching-ten/sims/check_rainbow12_agent1.cpp): k(12)>=2 and at least 25 rainbow perfect matchings with ten spanning colors. A weighted pair count bounds the triple-bad overlaps without enumerating triples; exact census covers all sixteen type regimes. Known upper bound k(12)<=4 unchanged. Independent review and scoped priority pending.
+[Theorem and proof](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), [C++ checker](../problems/rainbow-perfect-matching-ten/sims/check_rainbow12_agent1.cpp): k(12)>=2 and originally at least 25 rainbow perfect matchings with ten spanning colors. [Critic local-star strengthening](../problems/rainbow-perfect-matching-ten/im-results/local-star-sieve-critic.md) proves at least **55** universally: five independently enumerated bottleneck regimes give 103, 91, 85, 83, 65; the other eleven use the original weighted-pair census. Exact local-star subset DP couples partner weights, with [checked C++ source](../problems/rainbow-perfect-matching-ten/sims/rainbow_local_critic.cpp) and 11 exact rows across both orders. Known upper bound k(12)<=4 unchanged; nine-color proper subclass remains unresolved. Persistent independent review and scoped priority pending.
 
 <a name="entry-wowii382b-k-domination-rigidity-agent24"></a>
 

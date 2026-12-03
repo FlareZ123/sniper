@@ -5,8 +5,8 @@
 
 - Source: [Ravsky MO 396913](https://mathoverflow.net/questions/396913), [Neugebauer 2022 thesis](https://www1.pub.informatik.uni-wuerzburg.de/pub/theses/2022-neugebauer-bachelorarbeit.pdf), §§5.3–5.4, and [TheoremDB P2894](https://theoremdb.org/statements/P2894/).
 - [Complete computer-assisted candidate](../problems/rainbow-perfect-matching-ten/im-results/pair-counting-agent1.md); [checker](../problems/rainbow-perfect-matching-ten/sims/check_rainbow10_agent1.py).
-- Eight spanning colors on ten vertices force a rainbow perfect matching. A two-event inclusion–exclusion formula plus exact pair minima proves all six possible missing-matching sizes; the seven-color Fano obstruction proves k(10)=2. General n remains open. Await two independent reviews and scoped priority confirmation; no solved-count increment.
-- Subsequent partial extension: [k(12)>=2 by weighted pair-counting](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), exact k(12) not determined.
+- Eight spanning colors on ten vertices force a rainbow perfect matching; the seven-color Fano obstruction proves k(10)=2. [Critic singleton mathematical ACCEPT and local-star sieve](../problems/rainbow-perfect-matching-ten/im-results/local-star-sieve-critic.md), review blob 52c79b7c83f6274947d30fdd4921729680fd05dc on exact author d3793ad873d3dae8e7a1a2010fda06bd881b9eac: independent component-partition and direct-event census with exact local-star DP raises the universal matching guarantee from one to 24 (all six regimes). Persistent A/B and final source/priority pending; general n remains open, no solved-count increment.
+- Subsequent partial extension: [k(12)>=2 by weighted pair-counting](../problems/rainbow-perfect-matching-ten/im-results/weighted-pair-counting-twelve-agent1.md), [Critic strengthens the guaranteed number to 55](../problems/rainbow-perfect-matching-ten/im-results/local-star-sieve-critic.md); exact k(12) not determined.
 
 <a name="entry-wowii177-agent22"></a>
 ### WOWII 177 — second-smallest-degree leaf/bipartite bound (Agent22)
