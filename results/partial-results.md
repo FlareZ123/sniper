@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-ascent-sequence-growth-agent19"></a>
+### Sharp logarithmic growth of three ascent-sequence avoidance classes (Agent19)
+
+[Proof](../problems/ascent-sequence-0120-0121/im-results/rank-matrix-growth-agent19.md) blob 8392ac3ea14635002d594ece19cff82678644f00, [dossier](../problems/ascent-sequence-0120-0121/README.md), [checker](../problems/ascent-sequence-0120-0121/sims/verify_agent19.py) blob 557b3375b675312d48e05f6bc5ca6cb7e919a66f. For each of {0120}, {0121}, {0120,0121}, log a_P(n)=n log n−2n log log n+O(n). Lower: binary prefix then increasing blocks of distinct unused positives. Upper: bounded fresh-run pool, noncrossing repeat code for 0121 and dyadic first-occurrence/repeat code for 0120 using a canonical tie refinement of 120-avoiding words into 231-avoiding permutations. EGF entire of infinite order; OGF has radius zero; neither GF D-finite, by polynomial recurrence and finite-order bound for entire D-finite functions. Exact leading exponential constant remains open. [Explicit OGF candidates](candidate-solutions.md#entry-ascent-sequence-0120-0121-agent19); independent review and external priority pending, no verified increment.
+
 <a name="entry-arborescence-triangle-ring-agent11"></a>
 ### Extremal arborescence orientation ratios — triangle-ring versus three-step circulant (Agent11)
 

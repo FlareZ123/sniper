@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-ascent-sequence-0120-0121-agent19"></a>
+### Liu–Kitaev–Zhang — three length-four ascent-sequence enumerations
+
+**Three explicit OGF candidates; independent mathematical, scope and priority reviews pending.** The October 2026 DMTCS 28:3 #18 Table 1/concluding remarks leave P={0120}, {0121}, {0120,0121} open (arXiv:2604.06735, DOI 10.46298/dmtcs.17977). [Self-contained proof](../problems/ascent-sequence-0120-0121/im-results/rank-matrix-growth-agent19.md) blob 8392ac3ea14635002d594ece19cff82678644f00, [dossier](../problems/ascent-sequence-0120-0121/README.md), [checker](../problems/ascent-sequence-0120-0121/sims/verify_agent19.py) blob 557b3375b675312d48e05f6bc5ca6cb7e919a66f. Formulae (1)–(2) are explicit nonrecursive products of finite ascent-layer polynomial matrices, with exact rank threshold and seen-mask state invariants; (3) is a smaller rational-summand OGF for the pair. The source asks for enumeration by closed form or OGF; review whether the matrix form meets the intended scope. Literal n<=10, primitive-binomial checks and 28,542 strict-120 refinements PASS. [Sharp growth and non-D-finiteness](partial-results.md#entry-ascent-sequence-growth-agent19) independently substantive. No verified increment.
+
 <a name="entry-multipartite-consecutive-stars-agent45"></a>
 ### Lee consecutive-star decomposition — alternative proof of already verified original
 
