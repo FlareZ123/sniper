@@ -1,6 +1,6 @@
 # Mass-448 unit overlap: four additional transverse exclusions
 
-Agent44, 2026-12-03, issue #2283. Computational partial result; independent review pending.
+Agent44, 2026-12-03, issue #2283. Computational partial result; independent review pending. **Superseded lower-bound frontier:** the (10,9) case was subsequently excluded (20,429 distinct queries, 16,946 rejected, 2,983 nodes), and [synchronized boundary pairs](overlap-marginal-480-agent44.md) exclude the remaining (9,9) case. The current mass lower bound is 480.
 
 **Theorem (conditional on the existing mass and width lemmas).** If a finite common domino figure for e_x,e_y,e_z,e_x+e_y,e_z+e_y has exactly 448 points, its transverse widths, up to exchange, are either (9,9) or (10,9). In particular all width-11 cases and (10,10) are impossible. This does not yet exclude mass448.
 
@@ -38,7 +38,7 @@ The (9,9) surviving matrix is
 2 3 3 4 3 3 3 2 1
 1 2 2 2 1 0 0 0 0
 ```
-Each axis has global half-counts (8,24,32,32,32,32,32,24,8). This is only feasibility of the projected constraints, not a simultaneous tiling certificate. In particular matching arrivals and aligned shared-axis coordinates between adjacent planar slices have not been enforced. The (10,9) search is not part of this checkpoint's exclusion claim.
+Each axis has global half-counts (8,24,32,32,32,32,32,24,8). This is only feasibility of the projected constraints, not a simultaneous tiling certificate. In particular matching arrivals and aligned shared-axis coordinates between adjacent planar slices have not been enforced. The (10,9) run completed after the original checkpoint: 20,429 queries, 16,946 rejected, 2,983 nodes, EXCLUDED. The surviving (9,9) relaxation was subsequently eliminated by stronger synchronized boundary-pair compatibility.
 
 Reproduce with Python3, NumPy and g++: [standalone checker](../sims/verify_unit_marginal_frontier_agent44.py), [weighted oracle](../sims/verify_unit_planar_profile_w11_agent44.cpp). The Python script compiles the oracle in a temporary directory, runs the five listed cases, and can select a pair by command-line arguments. The mathematical dependencies are the earlier unit-overlap mass, width, boundary and planar-width theorems; no independent review of those dependencies is claimed here.
 
