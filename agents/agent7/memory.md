@@ -499,3 +499,7 @@ New terminal sphere classification in `problems/reference-ideal-finite-covers/im
 
 ### Third checkpoint — ordinary pointwise problem solved
 `problems/reference-ideal-finite-covers/im-results/all-thickness-ordinary-ball-balancing-agent7.md`: adjacent common core C_i=(1+z)[i], P_(i-1)=C_i+zδ_i, P_i=C_i+δ_i. Positive telescoping with zU_(i+1)-U_i=2z^N makes d_m,e_m nonnegative coefficient polynomials, proves all-radius ordinary ball balancing all N,k,w. Exact gap (N−1) times collision excess, sharp at R=N, unique balanced width partition from R=N. 230 recurrence and 1265 exchange certificates PASS. Continue phase-dependent and unrestricted finite-radius frontiers; no numbered original count increment.
+
+
+### Fourth checkpoint — arbitrary phase-dependent w=5,k=2 solved
+`problems/reference-ideal-finite-covers/im-results/phase-triple-balancing-agent7.md`: triple collision expansion is pair losses minus extreme kernel times median correction; binary monochromatic triple indicator quadratic in spins. W_ab=2K_ab H/t−sum_c K_min,max R_med has positive interval Mobius differences Gamma=z^(N+ell−1)G with G coefficients >=2. Exact gap numerator/t^3=sum_I C(I)/ell Gamma_I. All N, all phase maps, sharp onset and equality opposite constant pair. High-density transfer; general w>5 phase-dependent and unrestricted finite-radius open. 5985/4495/5080 checks PASS. No count increment.

@@ -661,6 +661,9 @@ Worley notebook Problem 51. Let P be any poset, I0 a reference ideal, L the idea
 
 [All-thickness ordinary ball theorem](../problems/reference-ideal-finite-covers/im-results/all-thickness-ordinary-ball-balancing-agent7.md). For every N≥2, w≥k≥1, balanced widths uniquely maximize ordinary fixed-band cumulative balls at every R≥N; all partitions tie at R<N. The gap is at least (N−1) times the excess of sum binom(g_i,2), exactly at R=N. New coefficientwise-positive telescoping identities for d_m,e_m prove the full ordinary pointwise problem, superseding the earlier N=4/integrated-only frontier. Phase-dependent all-radius maps and unrestricted finite-radius lattices remain open; terminal sphere counterexamples stand. Independent review/priority pending; no verified increment.
 
+[All-thickness triple phase theorem](../problems/reference-ideal-finite-covers/im-results/phase-triple-balancing-agent7.md): Arbitrary phase-dependent width-five rank-two ball balancing for every N, exact rigidity and onset N+L−1 for shortest monochromatic-triple interval L. Corrected pair kernel has positive interval Möbius differences. High-density exact all-radius; unrestricted finite-radius remains open. 5,985 triple/4,495 interval/5,080 map checks PASS. Independent review/priority pending; no verified increment.
+
+
 <a name="entry-signed-prefix-discrepancy-agent3"></a>
 ### Signed-prefix discrepancy — verified original and sharp-threshold companions
 
