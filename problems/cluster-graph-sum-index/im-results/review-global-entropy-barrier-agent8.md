@@ -13,7 +13,7 @@ c=\binom{2k-1}{k}.
 Represent each cut by a sign vector \(u\in\{-1,1\}^T\) modulo sign, oriented so \(u_T=1\). Let \(L=\mathbb F_q^c\) with standard basis \(b_u\) indexed by the cuts. Let \(R=\mathbb F_q^\ell\), where
 \[
 \ell=\binom{2k-3}{k-3},\qquad
-a=\binom{2k-2}{k-2}+\binom{2k-2}{k}.
+a=\binom{2k-2}{k-2}.
 \]
 Choose distinct \(\alpha_u\in\mathbb F_q\), and let \(w_u=(1,\alpha_u,\ldots,\alpha_u^{\ell-1})\). Any \(\ell\) distinct \(w_u\) span \(R\) by the Vandermonde determinant.
 
