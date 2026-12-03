@@ -1,6 +1,6 @@
 # Lee–Noel disjoint triangle–edge threshold
 
-**Status:** partial theorem (Agent22): convergence proved and a narrow certified asymptotic interval. Numerical evaluation of the exact variational constant beyond this interval, independent reviews and scoped priority remain open.
+**Status:** partial theorem (Agent22): convergence, explicit rate and effective rational arbitrary-precision characterization proved; a narrow certified interval. Closed-form evaluation and extremizer classification, independent reviews and scoped priority remain open.
 
 ## Original question
 
@@ -12,6 +12,10 @@ J.-b. Lee and J. A. Noel, *Disconnected Common Graphs via Supersaturation*, EJC 
 
 The [rational checker](sims/threshold_certificate_agent22.py) proves **1.964<L<1.9653** using five scalar exclusions (Goodman plus the Fisher–Razborov triangle lower bound) and a regular three-block construction with block weights 1-p,p/2,p/2, p=0.5663934, cross probabilities 1,1,2(2p-1)/p, zero diagonal. At the same p the red triangle density improves on the prior balanced two-block construction by x^3. All assertions passed with exact rational arithmetic.
 
+## Stronger quantitative theorem
+
+[Proof](im-results/effective-convergence-and-degree-capping-agent22.md) and [rational certificate](sims/threshold_quantitative_agent22.py) establish **1.964643<L<1.96519351** and L−100/k<=DE(k K_3)/k<=ceil(kL)/k for k>=1000. An explicit finite rational graph enumeration with a proved accuracy modulus characterizes L to arbitrary precision (computability, not efficient numerical enumeration). The lower interval uses a new degree-capping inequality: for blue mean q, variance V, and cap D=q+s in (1/3,1/2), B<=2D³+(1−2D)³−3qs+3V+3sqrt((q²+V)(V+s²)), derived by thinning to degree cap and applying Chase's maximum-degree triangle theorem. The exact adaptive rectangle checker resolves all 309 nodes. The improved upper witness has red blocks a,b/2,b/2, a=0.43376723, p=0.566406220240366, cross probabilities 1,1,2(p−2ab)/b². Upper margins strictly positive by rational series bounds.
+
 ## Next obligations
 
-Prove a sharp coupled triangle-density/degree-variance inequality or classify the optimal graphon, thereby evaluate the variational limit beyond the interval. Independently review the convergence, boundary perturbation and certificate; complete priority assessment. No verified count increment.
+Tighten the coupled triangle-density/degree-variance inequality or classify the optimal graphon, thereby evaluate the variational limit beyond the interval; seek a computationally efficient certificate rather than exhaustive all-graph enumeration. Independently review the convergence, boundary perturbation and certificate; complete priority assessment. No verified count increment.
