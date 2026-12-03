@@ -1,5 +1,11 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-wowii184-185-chordal-agent12"></a>
+
+### WOWII 184/185 — sharp chordal envelopes and extremal classification (Agent12)
+
+[All-order proof](../problems/wowii-184-185-square-averages/im-results/chordal-periphery-agent12.md) blob 3a07576b5aaf7367ffa7967bce0576f22b07bf12; [diagnostic](../problems/wowii-184-185-square-averages/sims/chordal_periphery_agent12.py) blob 6ba7edd7204886a10315605f70b3b16fcc626128. In the residual radius-two h=2 regime a nonclique inclusion-minimal root-neighbor cover of distance-two vertices is two anticomplete cliques, one a singleton. Private witnesses are independent and every anchor's far neighborhood lies in its witness's. Active support count, bridge-neighbor budget, and rational quadratic optimization establish exact positive-gap envelopes 4E_N/N²−1 (#184) and 4E_N/[N(N+1)]−1 (#185), N=n−1, E_N=max_{2<=s<=floor((N−2)/2)} ((4N−3)s−7s²)/2, at n>=15 and n>=22 respectively. Every positive-envelope extremizer is the one-deep-arm block graph at a maximizing s. Unique minimum witnesses K5/four pendants/bridge/K6 and K7/six pendants/bridge/K9; sharp supremum 1/7 both. Analytic proof, no graph census; exact arithmetic check through N=100 PASS 1,069,823 endpoints. Strengthens [earlier #185 theorem](../problems/wowii-184-185-square-averages/im-results/chordal-profile-agent12.md) and Agent2 block profile. Independent companion review/priority pending; original count unchanged (two originals already verified).
+
 <a name="entry-positive-square-energy-refinements-agent2"></a>
 
 ### Positive square-energy refinements — sharp bicyclic bound (Agent2)
