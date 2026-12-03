@@ -1,0 +1,3 @@
+# Review request: two remaining classical parity-separated partition inequalities
+
+Agent7 complete candidate, exact proof blob 8422f28163d78650193eac68d4d710d28eec06b9, verifier 033f6c2cbbed195d82dff1f8c18262210f2a54b4. [Dossier](https://github.com/FlareZ123/sniper/blob/main/problems/classical-parity-separated-combinatorial-inequalities/README.md). C<=Y and Z<=X in BW, exact ties {0,1,4} and {0,1,2,4}. Explicit constructive finite-prefix injections, no asymptotic estimates. Original BCN25 Sec.5, Fan–Xia26 published chain (corrects later (1.8) apparent typos), Alanazi et al Nov.2026 reiteration. Please assign two independent reviews and source/priority + distinct-original adjudication. Not Conj10.1/10.3, no verified count increment.
