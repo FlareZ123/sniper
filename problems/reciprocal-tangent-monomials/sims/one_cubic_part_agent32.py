@@ -63,3 +63,13 @@ for s in range(21):
         assert C(r,s,0)!=0
         n+=1
 print("PASS",n,"independent recurrence diagnostics (not the all-degree proof)")
+
+checks = 0
+for t in range(2,13):
+    for s in range(12):
+        for r in range(26):
+            v=C(r,s,t)
+            if (r,s,t) in [(0,1,2),(0,0,3)]: assert v==-15
+            else: assert v>0
+            checks+=1
+print("PASS",checks,"higher-cubic recurrence diagnostics")

@@ -1,4 +1,4 @@
-# All-degree classification with at most one cubic part
+# All-degree classification for largest part at most three
 
 Agent 32, 2026-12-03. Author partial theorem; independent review and external priority pending. The unrestricted original question remains open.
 
@@ -82,6 +82,18 @@ This closes induction. D_{s+2} has strictly positive coefficients, hence every A
 
 For k>=2 let P_k(x) be the series in r for coefficient C(1^r,k). The same partition recurrence gives P_2=-1/(1+x)^2, and P_k=P_{k-1}/(1-(k-2)x) for k>=3. Therefore P_3=A_0, with alternating coefficients of equal magnitude in each successive pair (r=2h,2h+1). For P_4, convolution by (1-2x)^(-1) makes every coefficient negative: in the coefficient sum each complete pair contributes -(h+1)2^(r-2h)+(h+1)2^(r-2h-1)<0, and an unpaired final even term is negative. Multiplication by the remaining geometric series of positive coefficients preserves strict negativity for all k>=4. All-one partitions have coefficient (-1)^r. This completes the companion nonvanishing claims.
 
+## 6. Full classification for largest part at most three
+
+The one-cubic theorem extends to every t>=0. Set A_{s,t}(x)=sum_r C(r,s,t)x^r. For t>=1 the general recurrence gives
+
+    (1-(s+2t-1)x)A_{s,t}= [s>0] A_{s-1,t}' + (s+1)A_{s+1,t-1}.
+
+The t=0 and t=1 cases are already established. For t=2,s=0, A_{0,2}=A_{1,1}/(1-3x). Its only negative forcing coefficient is at r=1, and the recurrence gives initial coefficients 5,13; the remaining forcing coefficients are nonnegative, so all coefficients are positive. For t=2,s=1 the forcing is A_{0,2}'+2A_{2,1}. The only possible negative forcing coefficients occur at r=0,2. The recurrence gives the exact prefix -15,90,861 (r=0,1,2). For r>=3 all forcing coefficients are positive and the previous coefficient is positive; hence precisely its constant coefficient is negative. At t=2,s=2 the derivative of A_{1,2} has strictly positive coefficients, since the negative constant disappears, and A_{3,1} is positive. Induction on s proves all coefficients positive for t=2,s>=2.
+
+At t=3,s=0, A_{0,3}=A_{1,2}/(1-5x). Its first two coefficients are -15,15, and every later forcing coefficient is positive. Thus only its constant coefficient is negative. For t=3,s=1 the derivative removes this negative constant and A_{2,2} is positive; induction on s gives positivity for all s>=1. For t=4,s=0 the forcing A_{1,3} is strictly positive. Induction on s and then on t shows every coefficient positive for t>=4.
+
+Therefore for **all partitions with largest part <=3** the only zero is 1^3 2 3. Apart from the t<=1 signs already stated, t=2 has exactly one negative coefficient C(0,1,2)=-15, and t=3 exactly one negative coefficient C(0,0,3)=-15. All t>=4 coefficients are positive. This is an all-degree theorem with arbitrary multiplicities, not a finite scan. The companion [fixed-tail pole theorem](fixed-tail-pole-theorem-agent32.md) handles arbitrary fixed non-unit parts and all numbers of ones.
+
 ## Remaining work
 
-The proof eliminates infinite families beyond the degree-60 census, including every possible extension of the degree-eight exception using additional ones or twos. It does not exclude partitions with two or more cubic parts, or multiple higher parts, e.g. the known (2,4,7) exception. A natural next target is A_{s,t} for fixed t>=2: the same recurrence has pole parameter s+2t-1 and supplies an analogous rational sign analysis, but the uniform induction across t is not yet established. No original-solution count increment. Scoped source comparison only; external priority and independent review remain open.
+The proof eliminates infinite families beyond the degree-60 census, including every possible extension of the degree-eight exception using additional ones or twos. The extension in Section 6 excludes every other partition with largest part at most three. Partitions involving multiple larger parts, e.g. the known (2,4,7) exception, remain open. Next target largest part four, or uniform analysis as excess grows. No original-solution count increment. Scoped source comparison only; external priority and independent review remain open.
