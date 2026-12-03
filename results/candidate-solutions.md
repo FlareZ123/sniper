@@ -1,5 +1,15 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-separated-rate-joint-agent33"></a>
+### Separated-rate joint gap/coincidence extension
+
+**Complete analytic candidate, independent A/B and external priority pending.** [Dossier](../problems/separated-rate-joint-extension/README.md), [proof](../problems/separated-rate-joint-extension/im-results/joint-gap-coincidence-agent33.md), commit 85ac2412b17a2a6f0c9f4b3c40d525b429d8f6c2. Original open project 1, *Exact total positivity from separated exponential rates*, v0.2.0-candidate (2026-11-04), DOI 10.5281/zenodo.23941702, §§6A,9. Full theorem for simultaneously coincident slow rates and weak fast gap, all x>0 strict Wronskian signs, exact PF order and complex lift cutoff m+1 for nonpoint mixtures. Fixed common majority-sign polynomial vanishing subspace per fast b; infinite support gives strict positivity after integrating whole quadratic form, finite support invokes the source strict-gap result. Source itself unrefereed; independent reviews and external priority pending. No verified increment.
+
+<a name="entry-separated-rate-quaternionic-agent33"></a>
+### Separated-rate quaternionic cutoff
+
+**Complete in the original distinct-rate quaternionic component; not a solution of joint real/quaternionic project or repeated-smallest-rate class.** [Proof](../problems/separated-rate-joint-extension/im-results/quaternionic-cutoff-agent33.md), commit 85ac2412b17a2a6f0c9f4b3c40d525b429d8f6c2. Same source §9 open project 2. Exact dimension cutoff 1 for every original distinct slow-rate instance, and all Macdonald q-products with 0<=t<1, by necessary tilted mean²>=2 variance from 2x2 PSD determinant. Simple smallest pole fails; weak-gap single-stage extension by Jensen; m=0 mixture fails at zero. General repeated-smallest-rate and real symmetric cutoffs unresolved. No verified increment.
+
 <a name="entry-ross-edge-reconstruction-agent45"></a>
 ### Ross — exact edge-reconstruction numbers of four families and card-aware switching
 
