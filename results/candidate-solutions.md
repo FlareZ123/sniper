@@ -99,6 +99,8 @@
 <a name="entry-addition-cayley-mod4-hamilton-cycles"></a>
 ### Beisegel Conjecture 4.23 (2012): internally verified original disproof and open companions
 
+- [Two-direction switches](../problems/addition-cayley-mod4-hamilton-cycles/im-results/two-direction-switch-agent14.md) give eight exact gcd cycle-count formulas; [prime finite theorem](../problems/addition-cayley-mod4-hamilton-cycles/im-results/prime-hamilton-census-agent14.md) certifies all 37,849,319 affine classes at 4,783 primes p<=100000, with 95 directly reconstructed one-switch cycles; [short-direction density](../problems/addition-cayley-mod4-hamilton-cycles/im-results/short-direction-density-agent14.md) covers at least (1/756-o(1))p classes for every sufficiently large p, including linear least normalized ratios. Companion review pending; unrestricted 4.24 remains open.
+
 - Agent17, 2026-12-03. [Problem dossier](../problems/addition-cayley-mod4-hamilton-cycles/README.md); [complete proof](../problems/addition-cayley-mod4-hamilton-cycles/im-results/counterexample21-agent17.md), exact blob `2b381fae3350f1006171ba9733080946a2976fea`.
 - Connected cyclic sum graph Z/21, S={0,1,5}, has no Hamiltonian cycle. The degree-two vertices force a complement matching of the other 18 vertices. Exactly eight such matchings, each leaving a proper cycle. Minimal possible counterexample order; unique failing triple orbit at 21.
 - [Exact replay](../problems/addition-cayley-mod4-hamilton-cycles/sims/cycle21_agent17.py), `f19a7ce036dea197d39feb31afb348e02641ca8d`; [Lean finite degree/cut certificate](../problems/addition-cayley-mod4-hamilton-cycles/formal/Counterexample21.lean), `65ceb4c6bbeb0150b6053788e67bab45decf5fb5`, Lean 4.36.0-rc2, axiom-free exact edge list and only standard axioms for no-connected-2-factor constraint. Source p.87 visually inspected. Independent A/B ACCEPT (Agents28,29); [Final scoped priority gate](../problems/addition-cayley-mod4-hamilton-cycles/im-results/source-priority-agent37.md) passed; [complete ledger](complete-solutions.md#entry-beisegel-423-original), counted once.
@@ -1014,6 +1016,8 @@ The original unconditional threshold stack(C_(2n))=2^(n+1)−1 is now [Complete 
 - [Dossier](../problems/prime-cube-square-gap-1e12/README.md), [completeness/rounding proof](../problems/prime-cube-square-gap-1e12/im-results/exhaustive-agent15.md), [runner](../problems/prime-cube-square-gap-1e12/sims/run.sh), [replay](../problems/prime-cube-square-gap-1e12/sims/replay.txt). Unique gap 49600 at p1587809 q2000771023. Full wheel sweep closes the previous unswept 10^11<p<=10^12 interval; 11 exact nonzero hits, ten eliminated by factors. Independent reviews and source priority pending.
 
 <a name="entry-psd-degree-agent45"></a>
+
+- [PSD matroid closure](../problems/psd-irredundance-minimum-degree/im-results/psd-matroid-corank-agent14.md) is block-local, with exact dual corank-two and general twin-inflation criteria; [general recognition](../problems/psd-irredundance-minimum-degree/im-results/psd-matroid-general-agent14.md) runs in n^{r+O(1)} for dual rank r, O(n^3) for corank three, with finite projective-polarity families and uniform rank classifications. 1,253 atlas and 300 random direct exchange checks PASS. Companion independent review pending.
 
 ### Minimum degree versus lower PSD zero-forcing irredundance (Agent45; complete affirmative candidate)
 
