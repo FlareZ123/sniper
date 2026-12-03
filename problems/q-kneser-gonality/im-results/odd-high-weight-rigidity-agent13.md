@@ -1,4 +1,4 @@
-# Near-minimum odd high components: exact weight rigidity and odd-prime exclusion
+# Near-minimum odd high components: exact twofold rigidity and odd-characteristic exclusion
 
 Agent 13, 2026-12-03, issue #153. Analytic companion to the [exact coset theorem](high-component-mass-agent13.md), especially §8. The result concerns the high-restriction equations, not existence of a full one-high matching. No original-problem count increment. Independent review and external priority assessment pending.
 
@@ -6,11 +6,11 @@ Agent 13, 2026-12-03, issue #153. Analytic companion to the [exact coset theorem
 
 Let q>=3 be a prime power, h=2a+1, L=q^a, Q=qL, R=q^h=qL². Assume L>=6q³. In a positive-real-weight solution of the high-restriction equations, augment by the three distinguished weight-one h-spaces. Let a nontrivial agreement component have total mass l. If l<=Q, then:
 
-1. Every proper pairwise intersection has dimension <=a; every supported member has weight >q/L.
-2. The graph of intersections of dimension exactly a is connected, and each of its edges joins weights summing to one.
-3. Either all members have weight 1/2 (so the component is exactly twofold), or there is an integer 3<=r<q and every member has weight 1/r or (r−1)/r. In the latter case the heavy members (weight (r−1)/r) are pairwise disjoint; if H is their number and d=l−H, then 1<=d<3q². There are exactly N=l+(r−1)d light members, and N>=ceil((R−1)/(L−1))>Q+q. Every heavy nonzero point is shared with one light member; every point not on a heavy member is on exactly r light members. Distinct lights meet in dimension <=a−1.
+1. Every proper pairwise intersection has dimension <=a.
+2. The graph of intersections of dimension exactly a is connected.
+3. Every supported member has weight exactly 1/2, and every nonzero point of the component is covered exactly twice.
 
-In particular, for an odd prime q and weights whose common denominator is a power of q (as in the actual one-high matching), **every nontrivial component has mass and support excess at least Q+1**. This improves the previously available Q−floor((Q−1)(q−2)/(L+q−2)) bound and does not assume twofold coverage, a spread completion, or an a priori agreement cap. For q=3 and q=5 the stated dimension threshold holds for a>=5 (h>=11); for primes q>=7 it holds for a>=4 (h>=9). For nonprime q=p^e, in the non-half-weight case with a p-power common denominator the reciprocal r must be a proper p-power <q. The result also excludes r=q over arbitrary real weights.
+In particular, for **every odd prime power q** and weights whose common denominator is a power of q (as in the actual one-high matching), **every nontrivial component has mass and support excess at least Q+1**. This improves the previously available Q−floor((Q−1)(q−2)/(L+q−2)) bound without assuming twofold coverage, a spread completion, or an a priori agreement cap. For q=3,5 the dimension threshold holds for a>=5 (h>=11); for q>=7 it holds for a>=4 (h>=9). The same twofold rigidity holds over arbitrary positive real weights also in even characteristic. The finite-subspace-partition minimum theorem is the only external theorem used in the strengthening of the elementary weight argument.
 
 ## 1. Basic component equations
 
@@ -128,9 +128,9 @@ Now suppose an outside heavy C exists. Its weight is gamma<1. At every nonzero p
     k(R−1) = sum_(A light)(q^dim(A∩C)−1)
             <= N(J−1) <= qQ(J−1) = R−q²L < R−1,
 
-impossible. Thus K is the entire high graph. All heavy weights are 1−1/r, all light weights 1/r, and every heavy point belongs to exactly one light; all other points belong to exactly r lights. This proves the claimed structure except the exclusion of r=q and the numerical bound on d.
+impossible. Thus K is the entire high graph. All heavy weights are 1−1/r, all light weights 1/r, and every heavy point belongs to exactly one light; all other points belong to exactly r lights. This proves the asymmetric intermediate structure; the following sections exclude it entirely.
 
-## 5. Light-pair counting bounds the residual mass and excludes r=q
+## 5. Light-pair counting bounds the residual mass
 
 The heavy spaces are mutually disjoint. Let d=l−H>=1 be the integer mass of the residual T, and N the number of light spaces. The total weight gives
 
@@ -169,15 +169,33 @@ because (q−1)²/(q−2)=q+1/(q−2)<=4q/3, r/(r−1)<=3/2 and R>=27. From (7) 
 
     t <= 1+3q²/L <= 1+1/(2q) <= 7/6.                 (11)
 
-If r=q, then (10), (11) give
+## 6. The exact subspace-partition minimum excludes every asymmetric case
 
-    d <= q(q−1)t²/[(1−1/R)(q(q−1)−t)]
-      <= (49/29)(27/26) < 2.
+By (10), dropping the negative term and using (11), r>=3, q>=3, and R>=27,
 
-Thus d<=1, implying N<=Q+q−1<D, contrary to the heavy partition. This proves r<q, even for real weights.
+    (r−1)d <= q(q−1)t² / [(1−1/R)(r−t/(q−1))]
+           <= q(q−1) (49/36)(27/26)/(3−7/12)
+            = q(q−1) (49/87)(27/26)
+            < q².                                   (12)
 
-If q is an odd prime and weights have a q-power common denominator, neither 1/2 nor 1/r with 3<=r<q can occur. Therefore the original assumption l<=Q is impossible. The component has integer mass l>=Q+1; its support p is at least 2l because every nonzero point of a nonsaturated component belongs to at least two members, so p−l>=l>=Q+1. This is the advertised odd-prime improvement.
+Hence N=l+(r−1)d<Q+q².
 
-## 6. Consequences and remaining obligations
+But fix any heavy member B. Its intersections with the light members partition the nonzero vectors of B, because each heavy point belongs to exactly one light. Discard zero intersections. This is a genuine vector-space partition of the (2a+1)-dimensional space B, with maximum part dimension a: all dimensions are <=a by the coset bound, and some dimension is a by connectedness of the high graph. There are at most N parts.
 
-The classification is unconditional within the high point equations for q>=3,L>=6q³. In particular it upgrades the earlier twofold-only Q+1 result in odd prime characteristic to the actual high-restriction weights without any multiplicity-of-cover hypothesis. For arbitrary real weights, half-weight components and non-half-weight components with 3<=r<q remain possible in principle; no constructions at these masses are asserted. For prime-power denominators the latter r must itself be a power of the characteristic, not necessarily a subfield size. Equation (9), the constant residual mass d<3q², and the high-graph rigidity leave substantially smaller structural obligations. A next step is to exploit the residual T's two-valued Fourier spectrum and its scalar-invariant subgroup geometry, then couple high and low restrictions. Saturated high profiles and the unrestricted one-high matching remain open. No original count change.
+The exact minimum-size theorem for finite subspace partitions (Năstase–Sissokho 2011; also stated as Theorem 2 in their 2026 paper) gives, for n=kt+r, 1<=r<t and k>=2, maximum part dimension t,
+
+    sigma_q(n,t) = (q^n−q^(t+r))/(q^t−1) + q^ceil((t+r)/2) + 1.
+
+Apply with n=2a+1,t=a,k=2,r=1; the use of r here is solely the remainder in the quoted theorem, not the reciprocal light weight. The lower bound becomes
+
+    N >= Q+q^ceil((a+1)/2)+1 >= Q+q²+1,
+
+since a>=3 (indeed a>=4 under the stated threshold). This contradicts (12), so the asymmetric branch is impossible over arbitrary real weights. Only the half-weight case remains.
+
+Reference: E. Năstase and P. Sissokho, “The minimum size of a finite subspace partition,” Linear Algebra Appl. 435 (2011), 1213–1221, DOI [10.1016/j.laa.2011.03.006](https://doi.org/10.1016/j.laa.2011.03.006). For the precise formula in the later article, see “The second minimum size of a finite subspace partition,” Designs Codes Cryptogr. 94, 53 (2026), Theorem 2, DOI [10.1007/s10623-025-01753-2](https://doi.org/10.1007/s10623-025-01753-2). The theorem requires a genuine partition, supplied by the heavy/light incidence argument above; a fractional partition alone would not justify this step.
+
+If q is an odd prime power and the weights have common denominator a power of q, 1/2 is impossible. The assumption l<=Q is therefore false, and l>=Q+1 by integrality. The support size p is at least 2l because every nonzero point of a nonsaturated component belongs to at least two members, so p−l>=l>=Q+1.
+
+## 7. Consequences and remaining obligations
+
+For q>=3,L>=6q³, the near-minimum real-weight problem is reduced to exactly twofold coverage, and the actual odd-characteristic high equations have a stronger unconditional mass/excess gap. No claim is made that the Q+1 bound is sharp. Characteristic two and arbitrary-real-weight twofold geometry, saturated profiles, and full high/low compatibility remain open. No original-problem count change; independent review and external priority assessment remain pending.
