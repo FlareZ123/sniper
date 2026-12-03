@@ -3,20 +3,20 @@
 from collections import Counter
 
 ROWS = (
-    (12, 30, 27, 15, 6, 0, 0),
-    (12, 30, 63, 63, 30, 12, 0),
-    (0, 24, 60, 54, 30, 12, 0),
-    (0, 24, 24, 102, 102, 24, 24),
-    (0, 0, 48, 120, 108, 60, 24),
-    (0, 0, 48, 120, 124, 124, 120),
-    (0, 0, 0, 96, 112, 88, 120),
+    (12, 30, 27, 15, 6, 0, 0, 0),
+    (12, 30, 63, 63, 30, 12, 0, 0),
+    (0, 24, 60, 54, 30, 12, 0, 0),
+    (0, 24, 24, 102, 102, 24, 24, 0),
+    (0, 0, 48, 120, 108, 60, 24, 0),
+    (0, 0, 48, 120, 252, 252, 120, 48),
+    (0, 0, 0, 96, 240, 216, 120, 48),
 )
 DIRECTIONS = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1))
 
 def verify():
-    assert all(0 <= v < 128 for row in ROWS for v in row)
+    assert all(0 <= v < 256 for row in ROWS for v in row)
     B = {(i, j, k) for i, row in enumerate(ROWS)
-         for j, mask in enumerate(row) for k in range(7) if mask & (1 << k)}
+         for j, mask in enumerate(row) for k in range(8) if mask & (1 << k)}
     assert len(B) == 128
     for d in DIRECTIONS:
         used = set()

@@ -51,19 +51,19 @@ For a hypothetical 243-point common triple figure this is 23, giving a rigorous 
 
 ## 4. Explicit 128-point four-direction domino figure
 
-For the unit four-circuit take $\mathbb Z^3$ with directions $e_1,e_2,e_3,(1,1,1)$. The following 7 by 7 array of row masks specifies the set: at position $(i,j)$, bit $k$ of the entry records whether $(i,j,k)$ is included, with all coordinates zero-based. No other points are present.
+For the unit four-circuit take $\mathbb Z^3$ with directions $e_1,e_2,e_3,(1,1,1)$. The following 7 by 8 array (bits 0 through 7) of row masks specifies the set: at position $(i,j)$, bit $k$ of the entry records whether $(i,j,k)$ is included, with all coordinates zero-based. No other points are present.
 
-```text
-12 30 27 15   6   0  0
-12 30 63 63  30  12  0
- 0 24 60 54  30  12  0
- 0 24 24 102 102 24 24
- 0  0 48 120 108 60 24
- 0  0 48 120 124 124 120
- 0  0  0  96 112 88 120
+```
+ 12  30  27  15   6   0   0   0
+ 12  30  63  63  30  12   0   0
+  0  24  60  54  30  12   0   0
+  0  24  24 102 102  24  24   0
+  0   0  48 120 108  60  24   0
+  0   0  48 120 252 252 120  48
+  0   0   0  96 240 216 120  48
 ```
 
-This is a nonempty 128-point set. For **each** of the four directions its maximal consecutive runs comprise 28 of length 2, 12 of length 4, and 4 of length 6, totaling 128 points. Pairing successive points of each run gives exactly 64 disjoint dominoes. The [standard-library verifier](../sims/verify_small_unit_domino_agent9.py) checks every point and every direction, not the discovery solver's status. The figure was found by a finite Boolean tile-start search, with no symmetry restriction. By the exact digit-coset lift from [Agent34](one-relation-domino-agent34.md#2-arbitrary-integer-circuit-coefficients-and-ap-lengths), this improves the upper bound for every four-direction domino circuit from $224\prod_i|a_i|$ to $128\prod_i|a_i|$, and also yields AP lengths dividing $2|a_i|$. The 128-point figure does not tile by length-three APs and is not claimed minimal.
+This is a nonempty 128-point set. For **each** of the four directions its maximal consecutive runs comprise 28 of length 2, 12 of length 4, and 4 of length 6, totaling 128 points. Pairing successive points of each run gives exactly 64 disjoint dominoes. The [standard-library verifier](../sims/verify_small_unit_domino_agent9.py) checks every point and every direction, not the discovery solver's status. The figure was found by a finite Boolean tile-start search, with no symmetry restriction. **Certificate correction (Agent19, 3 December 2026):** the earlier 7-by-7 array inadvertently omitted the eighth column and high bits of the final two rows, encoding only 120 points with four odd vertical fibers. Reconstructing the omitted data in an 8-cube yields the array above; all four exact matchings and the stated run counts independently replay. The 128-point bound is unchanged. By the exact digit-coset lift from [Agent34](one-relation-domino-agent34.md#2-arbitrary-integer-circuit-coefficients-and-ap-lengths), this improves the upper bound for every four-direction domino circuit from $224\prod_i|a_i|$ to $128\prod_i|a_i|$, and also yields AP lengths dividing $2|a_i|$. The 128-point figure does not tile by length-three APs and is not claimed minimal.
 
 **Stronger sequel:** [finite-domain rigidity](circuit-third-mass-exclusion-agent9.md) uses overlapping-box layer bounds and an exact standalone finite search to exclude size 243 for the unit triple circuit and sizes 48,64 for unit dominoes. Current unrestricted bounds: triple >=324; domino 80--128.
 
