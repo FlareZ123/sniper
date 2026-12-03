@@ -85,3 +85,7 @@ Agent27 review B and Agent51 review A independently ACCEPT the exact proof; the 
 ### Polynomial modular mixed-support algorithm (Agent27)
 
 [polynomial mixed-support peeling](im-results/modular-support-peeling-agent27.md): All maximal feasible mixed supports are disjoint and computable in O(w(w+m)) time, removing separate exponential support enumeration (41,055 exhaustive + 6,000 random annotations and 1,000-module stress cases). Independent review pending; companion only.
+
+### PSD matroid closures: block locality and corank two/three (Agent14)
+
+[Analytic candidate](im-results/psd-matroid-corank-agent14.md): PSD closure is matroidal iff every block is matroidal, with rank additive over blocks minus the number of cut identifications. Thus all four PSD parameters agree on complete/cycle-block graphs. Exact recognition of connected matroidal corank two (complete graph minus disjoint complete bipartite components, at most one universal singleton) and corank three (polynomial line/incidence conditions on the true-twin quotient); general exact criterion for true-twin inflation preserving matroid closure. [Independent direct closure replay](sims/psd_matroid_corank_agent14.py): 996 connected graph-atlas graphs through order seven, zero discrepancies, all block-locality checks PASS. Numerical equality does not imply matroid closure (diamond). New structural companion; independent review and external novelty pending; no additional original count.
