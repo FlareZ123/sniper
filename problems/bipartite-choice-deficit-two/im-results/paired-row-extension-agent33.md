@@ -116,3 +116,11 @@ We claim |S|>=3. If |S|=1 then T is empty and d_I=0, so its unique I-neighbor ha
 Thus no subcubic factor-critical block of girth >=6 remains unresolved. The result is independent of the earlier published census and the earlier special n=15,23,37 exchange arguments. It combines the new analytic adjacent-pair inequality with only bounded rational component-pattern checks at n=7,13. Girth-five possible obstruction orders 11,13,19 remain; this is a reduction, not a disproof at these orders.
 
 Reproduction: [paired-order-agent33.py](../sims/paired-order-agent33.py) checks the finite comparisons, monotonicity ratio and complete component patterns in standard-library exact fractions. It prints PASS with the three residual girth-five orders. The asymptotic large-order proof and p upper bound are in the earlier note/checker. No new graph enumeration or numerical search is assumed.
+
+## 6. Sharp finite-degree leaf-pair extension
+
+The missing h=0 case has an exact sharp uniform constant. Suppose one appended row v has no old neighbors and the other u has k>=0 old neighbors, with the full graph C4-free. Set x=mass(uv), y=1-x. By the leaf-pair construction in the earlier note the loss is sum_(u avoid) w(T) y(x+Z_u). The finite-neighbor removable charge gives (x+Z_u)/G_u <= (1-y/(k+1))^(k+1) for k>=1, by the same AM-GM and maximization as Section 3 (for k=0, Z_u=0 and the right-hand side equals x). Therefore
+
+    W_new/W >= 1-y(1-y/(k+1))^(k+1) >= q_(k+1).
+
+The second inequality follows by maximizing y(1-y/(k+1))^(k+1) at y=(k+1)/(k+2). Both inequalities are sharp simultaneously: take k disjoint full old rows, u meeting each in mass 1/(k+2), v meeting u in mass 1/(k+2), with all remaining mass private. This is the star with k+1 leaves and all incident overlaps equal, whose weighted minimum-transversal count is 1-(k+1)/(k+2)*((k+1)/(k+2))^(k+1)=q_(k+1); the old weight is 1. Uniform realization requires s divisible by k+2. At k=0 this is simply the sharp two-row bound 3/4. This covers all paired-block cases, with q_h q_k for both endpoints having old neighbors and q_(k+1) for only one. Independent review pending.
