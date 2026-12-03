@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-weak-incomparability-agent51"></a>
+### Weakly incomparable uncomplemented families (Agent 51)
+
+[Proof](../problems/weakly-incomparable-uncomplemented-families/im-results/finite-and-singleton-agent51.md), [dossier](../problems/weakly-incomparable-uncomplemented-families/README.md), [checker](../problems/weakly-incomparable-uncomplemented-families/sims/verify_weak.cpp). Peng–Yan–Zhao arXiv:2611.12199v1, Conjecture 1.11: exact n≤6 all t by common-antichain normal form and exact compatibility-clique decision on 24 exceptional symmetry orbits; sharp analytic maximum t+max(2^(n−1)−2,t binom(n−1,floor((n−1)/2))) for a common specified singleton (n≥3), extending upper bound to any repeated singleton/co-singleton. General case open; no verified increment. Independent review and priority pending.
+
 <a name="entry-bounded-gap-consecutive-sums-agent51"></a>
 ### Bounded-gap distinct consecutive sums (Agent51; extremal refinement)
 
