@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Exact integer diagnostics; the proof itself is symbolic."""
+"""Exact diagnostics of the two analytic exchange identities and mixed theorem."""
 from functools import lru_cache
+from random import Random
 
 
 def add(a,b,sgn=1):
@@ -46,41 +47,71 @@ def check(k,C,D,singles,x,y,slack):
     assert min(add(p,q,-1))>=0,(k,C,D,singles,x,y,slack)
 
 
+def gamma(k,s,m):
+    return tuple(i if i<s else s+4 if i==s else k+i+2 for i in range(1,m+1))
+
+
+def prefix(a,b):
+    u=v=0
+    for x,y in zip(sorted(a),sorted(b)):
+        u+=x;v+=y
+        if u<v:return False
+    return True
+
+
+def div2(a):
+    if a==(0,):return a
+    out=[];prev=0
+    for c in a:
+        v=c-prev;out.append(v);prev=v
+    assert out[-1]==0 and min(out)>=0
+    return tuple(out[:-1])
+
+
 def main():
-    trade=0
+    exchange=compression=0
     for z in range(5):
         for C in range(3,14):
             for s in range(1,C-1):
                 lhs=add(mul(G(z+C-1,2),qi(z+s+2)),mul(G(z+C,2),qi(z+s)),-1)
                 rhs=shift(mul(qi(C-s-2),qi(z+C-1)),z+s)
-                assert lhs==rhs,(z,C,s,lhs,rhs)
-                trade+=1
-    full=0
-    for m in (1,2):
-        for k in range(2,13):
-            K=k+2+m
-            ell=k+((m+2)**2+4+m+2*K-1)//(2*K)
-            for l in range(ell,K+1):
-                for x in range(4):
-                    for d in range(1,4):
-                        for slack in (0,1):
-                            check(k,l,l,(l,)*m,x,x+d,slack)
-                            full+=1
-    mixed=0
+                assert lhs==rhs
+                exchange+=1
+    for n in range(3,24):
+        for k in range(2,n):
+            lhs=add(mul(G(n,k),G(n,2)),mul(G(n-1,k),G(n+1,2)),-1)
+            rhs=shift(add(mul(div2(mul(qi(k),qi(k-1))),G(n,k)),shift(mul(div2(mul(qi(k+1),qi(k-2))),G(n,k+1)),k+1)),n-k)
+            assert lhs==rhs,(n,k,lhs,rhs)
+            compression+=1
+    baseline=mixed=uniform=equivalence=0
+    rng=Random(2647)
     for k in range(2,11):
-        for C,D,c in [(k+1,k+2,3),(k+2,k+2,3),(k+3,k+3,k+2)]+([(k+1,k+1,5)] if k>=4 else []):
-            for x in range(4):
-                for d in range(1,4):
-                    check(k,C,D,(c,),x,x+d,0)
-                    mixed+=1
-    general=0
-    for m in range(1,7):
-        threshold=(m*m+3*m+4)//2
-        for k in (threshold,threshold+1):
-            for x in (0,1,2):
-                for d in (1,2):
-                    check(k,k+1,k+1,(k+1,)*m,x,x+d,0)
-                    general+=1
-    print(f'PASS: {trade} exchange identities; {full} common-top m=1,2; {mixed} mixed one-singleton; {general} general m sharp k+1.')
+        for s in range(1,8):
+            l=k+s
+            for m in range(9):
+                g=gamma(k,s,m)
+                holes=tuple(i for i in range(1,k+m+4+s) if not s+1<=i<=l)[:m+2]
+                assert len(holes)==m+2
+                for _ in range(8):
+                    c=tuple(sorted(rng.randint(1,k+s+m+3) for _ in range(m)))
+                    assert prefix(c,g)==prefix(c+(l-1,l),holes),(k,s,m,c,g,holes)
+                    equivalence+=1
+                    if prefix(c,g):
+                        check(k,l,l,c,rng.randrange(3),4,rng.randrange(2))
+                        mixed+=1
+                for x,y,slack in [(0,1,0),(1,3,0),(2,3,1)]:
+                    check(k,l,l,g,x,y,slack)
+                    baseline+=1
+    for m in range(11):
+        for k in range(2,18):
+            K=k+2+m
+            ell=k+(m*m+5*m+8+2*K-1)//(2*K)
+            for l in (ell,ell+1):
+                assert prefix((l,)*m,gamma(k,l-k,m))
+                for x,y,slack in [(0,1,0),(0,3,1),(1,2,0),(2,4,0),(2,3,1)]:
+                    check(k,l,l,(l,)*m,x,y,slack)
+                    uniform+=1
+            if ell>k+1:assert not prefix((ell-1,)*m,gamma(k,ell-1-k,m))
+    print(f'PASS: {exchange} singleton exchanges; {compression} block compressions; {equivalence} prefix equivalences; {baseline} mixed baselines; {mixed} mixed targets; {uniform} common-top thresholds.')
 
-if __name__=='__main__': main()
+if __name__=='__main__':main()
