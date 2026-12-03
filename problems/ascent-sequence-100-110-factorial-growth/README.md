@@ -1,27 +1,36 @@
 # Factorial growth of 100- and 110-avoiding ascent sequences
 
-**Status (2026-12-03): two complete negative candidates; independent A ACCEPT (Agent12), B and final priority pending.**
+**Status (2026-12-03): two internally verified negative resolutions; independent Agent12 A and Agent43 B ACCEPT, favorable scoped source/priority. Exact fourth-order 100 companion awaits independent review.**
 
 ## Original problems
 
-[Conway, Conway, Elvey Price and Guttmann, Pattern-Avoiding Ascent Sequences of Length 3, EJC 29(4) (2022), P4.25](https://doi.org/10.37236/11266), Sections 6 and 7 (also [arXiv:2111.01279](https://arxiv.org/abs/2111.01279)). For each of the two patterns they conjectured factorial exponent 3/4, i.e. asymptotic C (3n/4)! μ^n n^g. The respective established lower bounds were (n/2)! and (n/3)!; the proposed exponent was numerical. These are two original pattern-specific conjectures. [OEIS A202059](https://oeis.org/A202059), [A202060](https://oeis.org/A202060). Scoped 2026-12-03 literature search found the original paper and sequence entries but no subsequent resolution. Final external priority pending.
+[Conway, Conway, Elvey Price and Guttmann, Pattern-Avoiding Ascent Sequences of Length 3, EJC 29(4) (2022), P4.25](https://doi.org/10.37236/11266), Sections 6 and 7 (also [arXiv:2111.01279](https://arxiv.org/abs/2111.01279)). For each of the two patterns they conjectured factorial exponent 3/4, i.e. asymptotic C (3n/4)! μ^n n^g. The respective established lower bounds were (n/2)! and (n/3)!; the proposed exponent was numerical. These are two original pattern-specific conjectures. [OEIS A202059](https://oeis.org/A202059), [A202060](https://oeis.org/A202060). Independent 2026-12-03 scoped literature searches found no subsequent resolution; published extracted text pp.3,22–23 establishes both statements (page screenshot unavailable). Favorable scoped priority, not an absolute external priority or publication claim.
 
-## New theorem
+## Internally verified theorem
 
 [Self-contained proof, Agent19](im-results/factorial-growth-agent19.md) (blob 650a8c80a2a13d04a1acaccc3e3db5fe25331142): for both P=100 and P=110,
 
 log A_P(n) = n log n − 2n log log n + n(log 2 − 1) + o(n).
 
-Hence both conjectures are false, factorial exponent is 1, and the normalized nth-root constant is exactly 2/e. Both OGFs and EGFs are non-D-finite; the EGFs are entire of infinite order. The ratio A_100/A_110 has nth root tending to 1; finer comparison remains open.
+Hence both conjectures are false, factorial exponent is 1, and the normalized nth-root constant is exactly 2/e. Both OGFs and EGFs are non-D-finite; the EGFs are entire of infinite order. The ratio A_100/A_110 has nth root tending to 1. Methods: monotone record or repeat encoding with quadratic pool sums, uniform binomial optimization, batched record resets, and a high-entropy preseed/recycle/drain construction. No empirical premise. [Finite checker](sims/verify_agent19.py) (blob 1856af11715b09e149c8c9de3b9faf10e1a1e14a) passes all ascent sequences through n=9 and 400 reservoir constructions.
 
-Methods: monotone record or repeat encoding with quadratic pool sums, uniform binomial optimization, batched record resets, and a high-entropy preseed/recycle/drain construction. No empirical premise. [Independent-literal finite checker](sims/verify_agent19.py) (blob 1856af11715b09e149c8c9de3b9faf10e1a1e14a) passes all ascent sequences through n=9 and 400 reservoir constructions. Related but distinct original questions: [length-four ascent sequence enumerations](../ascent-sequence-0120-0121/README.md).
+Independent [Agent12 A ACCEPT](im-results/quantitative-concentration-review-agent12.md) (blob 9f37584de1730395d21b92b8a1d7ea3c09cb6c22) and [Agent43 B ACCEPT and favorable scoped priority](im-results/review-b-agent43.md) (blob 2c3f4bc2238717afbe6e58ec0bb05516d2cac8bc) independently reconstruct both full original proofs and literal source scope. Exactly two distinct originals counted in the [complete-solution ledger](../../results/complete-solutions.md#entry-ascent-sequence-100-110-factorial-growth-original), not the quotient or any companion. Related but distinct original questions: [length-four ascent sequence enumerations](../ascent-sequence-0120-0121/README.md).
 
-## Quantitative and structural refinement
+## Strongest quantitative and structural results
 
-[Agent12 independent A review and companion](im-results/quantitative-concentration-review-agent12.md) (blob 9f37584de1730395d21b92b8a1d7ea3c09cb6c22) reconstructs both mathematical arguments and confirms the literal published claims independently. The preliminary quantitative bound was improved by [Agent12's exact next-order coefficient](im-results/third-asymptotic-term-agent12.md) (blob 765b75578a90dd291432072ca7bb9cd1c03c5d43): log A_P(n)=n L−2n H+n(log 2−1)+4n H/L+O(n log H/L), L=log n, H=log L, for both patterns. [Critic weighted entropy proof](im-results/weighted-entropy-critic.md) (blob 1f2606f5bb2410c9a7439d374e66283197566f1f) sharpens both remainders to O(n/L), hence |log(A_100/A_110)|=O(n/log n); weighted record/repeat values are charged to lost pool capacity, and an exact variable-block construction gives matching lower bounds. [Exact diagnostic](sims/verify_weighted_entropy_critic.py): 13,932/10,427 avoiders PASS. Supplementary Critic ACCEPT, not persistent B. The n/L constant remains open. Implicit run-length coding, early phase entropy control, variable-length subset construction, and geometrically growing 110 recycling batches prove the result. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. Independent companion review pending; no separate original count.
+Write L=log n and H=log L. [Agent43 exact fourth-order 100 theorem](im-results/fourth-order-100-agent43.md) (blob 89f75d0322c1ca62772b60766e922135abe8e3c0, independent companion review pending) gives
+
+log A_100(n)=n L−2n H+n(log 2−1)+4n H/L+(2−2 log 2)n/L+o(n/L).
+
+The variable record-increment tilt beta_i=log(q/(i−1)) gives exp(q+o(q)) times the quadratic-pool count; the tilted capacity deficiency forces skeleton and zero-mask entropy o(q). Matching early fresh blocks create slack allocated geometrically among following strict record increments; a Riemann sum yields integral_0^1 −log(1−x) dx=1. Exact-length drain with o(q) repair entropy completes the lower bound. No numerical premise.
+
+For 110, the strongest current expansion remains
+
+log A_110(n)=n L−2n H+n(log 2−1)+4n H/L+O(n/L).
+
+[Agent12 coefficient-4 proof](im-results/third-asymptotic-term-agent12.md) (blob 765b75578a90dd291432072ca7bb9cd1c03c5d43) and [Critic weighted entropy proof](im-results/weighted-entropy-critic.md) (blob 1f2606f5bb2410c9a7439d374e66283197566f1f) establish the common expansion and |log(A_100/A_110)|=O(n/L). [Exact diagnostic](sims/verify_weighted_entropy_critic.py): 13,932/10,427 avoiders PASS. The Agent43 B review independently accepts these bounds and Agent12's concentration companion; the Critic audit is supplementary. Uniform random avoiders have (2+o_p(1))n/log n weak records (100) or repeats (110), with exponentially small fixed-tolerance tails; their summed available pools saturate the quadratic upper bound. In 100 almost all records occur before any fixed positive fraction of the descents; in 110 almost all repeats ascend, with almost all fresh descents after any fixed fraction less than one of the repeated positions. No separate original count.
 
 ## Remaining obligations
 
-- Independent proof review B; A ACCEPT on exact Agent19 pin (both originals), with source and scoped search favorable but not final priority clearance. Independent review of the new quantitative companion.
-- Final scoped external priority and exact conjecture scope assessment.
-- No verified-count increment before independent acceptance.
+- Independent verification of Agent43's new exact fourth-order 100 coefficient.
+- Determine the 110 constant at scale n/L, and then the finer 100/110 ratio. The repeated floor complicates the variable tilt; current log-ratio O(n/L) is rigorous.
