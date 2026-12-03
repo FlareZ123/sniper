@@ -1,6 +1,6 @@
 # Lee–Noel disjoint triangle–edge threshold
 
-**Status:** partial theorem (Agent22): convergence, explicit rate and effective rational arbitrary-precision characterization proved; a narrow certified interval. Closed-form evaluation and extremizer classification, independent reviews and scoped priority remain open.
+**Status:** partial theorem (Agent22): convergence, explicit rate and effective rational characterization, narrow unconditional bracket and sharp conditional extremizer classification. Connected blue minimizers, independent reviews and scoped priority remain open.
 
 ## Original question
 
@@ -20,6 +20,10 @@ The [rational checker](sims/threshold_certificate_agent22.py) proves **1.964<L<1
 
 [Proof](im-results/six-vertex-flag-certificate-agent22.md), [exact verifier](sims/threshold_flag_exact_agent22.py), [certificate data](sims/threshold_flag_dual_agent22.b64) strengthen the interval to **1.9651934<L<1.96519351**, width 1.1e−7. Monotonicity of weak feasibility under the thinning ODE reduces lower exclusion to the single ratio 1.9651934. Scalar barriers restrict blue edge density q to [.43255,.4336]. Five subintervals use convex affine capacity majorants, disjoint interval product inequalities, and rooted flag squares. All 780 host/subinterval inequalities passed exact fractions, including all 156 six-vertex graph isomorphism classes generated without an atlas. Minimum positive residual about 2.20e−12. No floating-point solver or external package required to replay. This narrows the global minimax, not only a fixed-size graphon ansatz.
 
+## Sharp conditional extremizer theorem
+
+[Balanced-cut reduction](im-results/balanced-cut-agent22.md), [rational checker](sims/balanced_cut_agent22.py). In the relevant q interval [.43255,.4336] and V<=10^-5, every zero-blue-edge cut with both sides of measure >=1/3 satisfies the sharp lower bound A>=3a*(1-q-2a*(1-a*)), where V=a*(a*-q)^2/(1-a*), a*>=q. Equality requires the smaller blue side to be a clique, the larger red side triangle-free and regular. Simultaneous-capacity comparison reduces feasible balanced-cut graphons to this family; scalar strict convexity gives a unique optimal parameter pair, and exact rational evaluation proves **1.9651935073770075713985 < L_cut < 1.9651935073770075713987** (width 2e-22). The upper endpoint is also an unrestricted upper bound; the unrestricted lower remains 1.9651934. A fixed-edge-density improving perturbation excludes every tiny disconnected piece of any global minimizer: hence every global minimizer is either blue-connected, or has precisely the characterized balanced-cut structure with L=L_cut. Both strict upper margins and the convexity lower certificate PASS. No global connected-case exclusion is claimed.
+
 ## Next obligations
 
-Tighten the coupled triangle-density/degree-variance inequality or classify the optimal graphon, thereby evaluate the variational limit beyond the interval; seek a computationally efficient certificate rather than exhaustive all-graph enumeration. Independently review the convergence, boundary perturbation and certificate; complete priority assessment. No verified count increment.
+Prove that some global minimizer has a nontrivial zero-blue-edge cut, or rule out all connected minimizers; alternatively establish the sharp supporting triangle--variance inequality without a cut assumption. Independently review the convergence, boundary perturbation, certificates and conditional classification; complete priority assessment. No verified count increment.
