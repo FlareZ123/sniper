@@ -2,6 +2,12 @@
 
 - [ADE full-frame reconstruction and all-order bounds](../problems/ade-five-moment-rigidity/im-results/ade-frame-irreducibility-agent33.md) — every irreducible ADE frame polynomial is irreducible over Q; unique factorization gives unrestricted reconstruction. A-only log-moment power-sum reduction gives polynomial O(k^4 log^2 k) collision-rank upper bound, explicit rank-150 sixth-moment collision, exact finite-difference explanation of rank-43 collision. Independent review/priority pending; companion, no verified count.
 
+<a name="entry-independent-giraud-spines-agent11"></a>
+
+### Independent domination on levels 4 and 5 — alternating Giraud spines (Agent11)
+
+[Proof](../problems/star-higher-token-asymptotics/im-results/independent-giraud-spines-agent11.md) and [checker](../problems/star-higher-token-asymptotics/sims/independent_giraud_agent11.py). Proves i(G5,4)≤(37/64+o(1)) C(n,4), improving 0.683. Classical Giraud four-graph plus pure affine quadruple spines and mixed even rectangles with differences u=Jv, alternating involution J, condition a·v+x·u=1. Spines are three-linear; every odd rectangle has exactly two candidate mixed spines. In the 2m-regular multigraph of candidates each odd rectangle is an edge, cut c gives net gain c/2 after paying for all mixed cliques. Any cut ≥E/2 gives odd-face saving ≥E/4, in addition to pure-spine saving 3e0/4. Sum-zero restricted spine lifts extend to every n. Exhaustive clique/closure checks m=4,16 pass. Partial result, exact optimum open.
+
 <a name="entry-independent-turan-spines-agent11"></a>
 
 ### Independent domination on levels 3 and 4 — sparse Turán spines (Agent11)
