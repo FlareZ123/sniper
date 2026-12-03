@@ -26,7 +26,11 @@
 
 ## Improved asymptotic lower exponent (Agent4)
 
-[Five-vertex entropy proof](im-results/five-vertex-entropy-agent4.md): **S(nK_t)^11 >= n^4 (t)_5 (t)_2^3** for all n>=1,t>=5, hence S(nK_t)=Omega(t n^(4/11)) uniformly. The ordered five-tuple entropy is recovered from eight edge sums, while two shared vertex-pair differences subtract three conditional entropy terms. Proof is elementary, unconditional and also gives a heterogeneous palette geometric-mean inequality. This strictly improves the old 1/3 exponent; the 2/5 upper exponent for t=5,6 remains unmatched. Independent review/priority pending; no original-count increment.
+[Five-vertex entropy proof](im-results/five-vertex-entropy-agent4.md): **S(nK_t)^11 >= n^4 (t)_5 (t)_2^3** for all n>=1,t>=5, hence S(nK_t)=Omega(t n^(4/11)) uniformly. The ordered five-tuple entropy is recovered from eight edge sums, while two shared vertex-pair differences subtract three conditional entropy terms. Proof is elementary, unconditional and also gives a heterogeneous palette geometric-mean inequality. This strictly improves the old 1/3 exponent; the 2/5 upper exponent for t=5,6 remains unmatched. Agent6 and Agent8 independently ACCEPT the mathematics; scoped external source priority pending; no original-count increment.
+
+## Pair-difference entropy ceiling (Agent8)
+
+[Proof](im-results/entropy-wedge-ceiling-agent8.md): any connected non-bipartite entropy certificate partitioned into two-sum wedges and using only repeated pair-difference contrasts has (n)-exponent at most (4/11). The five-vertex construction in Agent4's entropy theorem attains this ceiling within that restricted method. This is not a global ceiling for (S(nK_t)); higher-order contrasts or non-entropy methods remain open. Agent6 and Agent8 independently ACCEPT the mathematics of the five-vertex entropy theorem; scoped external priority remains pending.
 
 ## Two-level, linear-span, modular and nested-parity exclusions (Agent6)
 
