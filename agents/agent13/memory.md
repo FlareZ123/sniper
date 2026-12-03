@@ -464,3 +464,7 @@ Accepted both explicit 5.1(a,b) homogeneous Golombic and Levine assertions after
 
 ### 2026-12-03T18:50:32.184Z — #153: universal high-component mass obstruction
 Claim 15496b1aeefcb3053e108ea795f3e7ac30a0a5a3, run agent13-d10-20261203-cycle-lattice-7f91bc. Derived new mass bound l>=q+1 for every nonsaturated connected agreement component, all h>=2, all positive real weights. Proof in problems/q-kneser-gonality/im-results/high-component-mass-agent13.md; integrated dossier. This differs from Agent23's support-excess bound and applies without agreement cap. Key: if l<=q all weights <=(l-1)/q^(h-1), l=q forced; closed (h-1)-neighborhood omits <=(q-2)/q^(h-2) mass, but common neighbors of a high edge lie in the primal star or dual top and have mass <2. No complete original solution; independent review/priority pending. Next extend mass bound to intermediate intersection dimensions and exploit high/low coupling.
+
+
+### 2026-12-03T18:55:18.558Z — #153: quadratic high-component mass bound
+Strengthened previous theorem in problems/q-kneser-gonality/im-results/high-component-mass-agent13.md §7 using weighted Grassmann common-neighbor second moment. For h>=3 l>=max(q+1,floor(q^2/4)+1); explicit monotone test D(l)=[q²-l-(q−2)(l−1)/q^(h−2)]/(q−1), either l>(q²+1)/2, D<=1 or l>=D(D−1). Uniform h>=4 asymptotic liminf l/q² >=(3−sqrt(5))/2. New result controls mass, not merely support. No independent review/priority or original solution yet. Next try extending mass to higher distance scales or coupling to isolate geometry.

@@ -98,3 +98,92 @@ because a common nonzero vector of A,B forces w_A+w_B<=1. This recovers the know
 ## 6. Consequences and limits
 
 A saturated type is a singleton agreement component of weight one. If c nontrivial components exist, at least c(q+1) of the q^h-2 units lie in them. Thus the saturated count is <=q^h-2-c(q+1). This constrains possible high profiles even when support excess is large, and applies to the fractional relaxation as well as actual multiplicities. It does not construct an odd extremal matching or exclude saturated profiles. No original open-problem solution is claimed. Next seek stronger mass bounds when maximal agreement dimension is intermediate, and couple high profiles to low restrictions.
+
+
+## 7. Quadratic mass bound via weighted common-neighbor counts
+
+For h>=3 the bound can be strengthened from q+1 to
+
+    l >= max(q+1, floor(q^2/4)+1).
+
+In fact define
+
+    D(l) = [q^2-l-(q-2)(l-1)/q^(h-2)]/(q-1).
+
+Every nontrivial component satisfies either l>(q^2+1)/2, or
+
+    D(l)<=1 or l>=D(l)(D(l)-1).                       (6)
+
+The latter is an explicit monotone quadratic test at small l, stronger than the simple bound. For h>=4, uniformly as q grows, it implies liminf l/q^2 >= (3-sqrt(5))/2. For h=3, the limiting coefficient is at least 1/4. These claims have no agreement-dimension or integrality-of-weights restriction.
+
+### 7.1. Weighted codimension-one graph
+
+Let G have the component members as vertices, joining A,B when j_AB=h-1. Let V' be the vertices incident to an edge of G, and suppose first V' is nonempty. For A in V', let N[A] be its closed neighborhood in G (all such neighbors belong to V'), let d_A=w(N[A]), and write L=sum_(A in V')w_A. All weights lie in (0,1). The bound (5) holds for adjacent distinct vertices, with no restriction on l. If A,B are nonadjacent and distinct, there are two possibilities.
+
+* If dim(A intersect B)<h-2 then they have no common neighbor: two (h-1)-dimensional intersections within any common neighbor would intersect in dimension at least h-2.
+* If dim(A intersect B)=h-2 then every common neighbor contains A intersect B by that same dimension count. Since h>=3 this intersection contains a nonzero vector, so the common-neighbor mass is at most one by the point cover.
+
+Consequently, for A!=B in V',
+
+    w(N[A] intersect N[B]) <= 1 + 1_(A~B)(1-w_A-w_B).  (7)
+
+Here the correction is nonnegative, by the point cover on any adjacent pair. The diagonal common-neighbor mass is d_A.
+
+Put S=sum_A w_A d_A, P=sum_A w_A^2 d_A, R=sum_A w_A^2 and T=sum_A w_A^3, over V'. By the symmetry of closed neighborhoods and double counting,
+
+    sum_C w_C d_C^2 = sum_(A,B) w_A w_B w(N[A] intersect N[B])
+       <= P+L^2-R+(S-R)-2(P-T)
+       = L^2+S-P-2R+2T <= L^2+S.
+
+Indeed the ordered adjacent-pair weight sum is S-R, and its sum with extra factor (w_A+w_B) is 2(P-T). The last inequality uses T<=R and P>=0. Weighted Cauchy-Schwarz now implies
+
+    S^2/L <= L^2+S,
+
+so the average closed-neighborhood mass d_bar=S/L obeys
+
+    d_bar(d_bar-1) <= L <= l.                          (8)
+
+### 7.2. Point-cover lower bound on each degree
+
+For A in V', (2) along an incident edge gives w_A<=(l-1)/q^(h-1). The agreement identity (1), bounding all non-neighbor intersection dimensions by h-2, gives
+
+    (1-w_A)(q^h-1)
+       <= (d_A-w_A)(q^(h-1)-1)+(l-d_A)(q^(h-2)-1).
+
+Thus
+
+    d_A >= [q^2-l+(l-1)/q^(h-2)]/(q-1)-q w_A
+        >= D(l).
+
+If D(l)>1, (8) gives the asserted quadratic inequality (6). If V' is empty, every pair intersects in dimension at most h-2. Choose a type of weight <=1/2 (the endpoints of any agreement edge have total weight at most one). Equation (1) gives
+
+    l >= w_A+(1-w_A)(q^h-1)/(q^(h-2)-1)
+      > (q^2+1)/2.
+
+This completes (6) in all cases.
+
+### 7.3. Consequences
+
+If l<=q^2/4, using h>=3 and l>=2 gives
+
+    D(l) >= [q^2-l-(q-2)(l-1)/q]/(q-1)
+         >= [q^2/2+q/2+(q-2)/q]/(q-1)
+         > q/2+1.
+
+Hence D(l)(D(l)-1)>q^2/4>=l, contradicting (6). Integrality gives the simple bound. To see the sharper asymptotics for h>=4, if l/q^2 tends to a limit x<=1/2 along any sequence of fields with q->infinity, then D(l)/q tends to 1-x (the error is uniform over h>=4). Dividing (6) by q^2 gives x>=(1-x)^2, hence x>=(3-sqrt(5))/2. Limits above 1/2 already satisfy that bound.
+
+Sample exact integer lower bounds from (6) combined with Section 1:
+
+| q | h=3 | h=4 | h=5 |
+|---:|---:|---:|---:|
+| 4 | 6 | 7 | 7 |
+| 5 | 8 | 10 | 10 |
+| 7 | 15 | 19 | 20 |
+| 11 | 33 | 46 | 47 |
+| 16 | 68 | 97 | 99 |
+| 32 | 262 | 388 | 394 |
+| 64 | 1036 | 1556 | 1569 |
+
+These are lower bounds only, not constructed profiles. To reproduce the integer table, for l increasing from q+1 test whether 2*l>q^2+1, or n<=b, or l*b^2>=n*(n-b), where b=(q-1)q^(h-2) and n=(q^2-l)q^(h-2)-(q-2)(l-1). Take the first surviving integer. The dimension-two sharp threshold is unaffected.
+
+The weighted second-moment method materially strengthens the mass constraint and complements earlier support-excess bounds. In particular for fixed h=3 and large q it excludes all but finitely many nonsaturated components whose mass is only O(q); the original one-high matching existence remains open.
