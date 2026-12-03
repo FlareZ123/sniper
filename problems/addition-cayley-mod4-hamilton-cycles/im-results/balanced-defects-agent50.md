@@ -45,6 +45,18 @@ The integer is even by the general theorem.
 
 For the normalized gcd identity, write s=alpha*r-ell*n, with 0<=ell<r. Since s,r are coprime and n,r coprime, gcd(ell,r)=1, so ell>0. As n odd, the residue t=s*n^(-1) mod2r equals beta*r-ell for beta as stated. Thus 2Q=r*(alpha+beta*k-L)-ell*(n+k). Also J*ell=-1 modr. With H=(1+J*ell)/r an integer, C=H*(n+k)-J*(alpha+beta*k-L). The transformation from (alpha+beta*k-L,n+k) to (2Q,C) has matrix [[r,-ell],[-J,H]] of determinant 1, proving the gcd identity.
 
+## Arithmetic spread test without the alignment restriction
+
+Suppose g=k+1=gcd(2Q,C) and gcd(r,g)=1, but allow arbitrary n modulo 2r. For each of the k centered jump residues u of F, form
+
+    z(u) = floor((m-n*u)/r) - (F(u)-F(0)) mod g.
+
+The spread criterion holds if and only if these k residues are distinct. In particular this gives an arithmetic-only sufficient Hamiltonicity test in arbitrary phase, without constructing the tracks or their reflected cap edges.
+
+Indeed the unique high-r eligible endpoint with centered w-coordinate u is y=n*u+r*floor((m-n*u)/r), in [m+1-r,m]. The path formula gives q=(y+k*u)/r-(F(u)-F(0)) modulo g, where division denotes multiplication by the inverse of r. Since g divides n+k, this is z(u). The correspondence of the general defect theorem maps these labels bijectively to M by q -> C-1-q, so their residues are distinct exactly when the residues of M are distinct. Because |M|=g-1, M is reflection invariant and contains exactly one fixed label, distinctness is equivalent to taking one nonfixed pair from every noninvariant residue pair {a,-a}. This is precisely spread. This does not claim that spread is necessary for Hamiltonicity by other mechanisms.
+
+The aligned case below proves the distinctness analytically. In arbitrary phase the floor term gives the remaining explicit arithmetic obstruction; this refinement follows directly from the proved cap and path identities, without a separate computational replay.
+
 ## Automatic spread in the aligned case
 
 Assume n=2rK+1, g=k+1=gcd(2Q,C), gcd(r,g)=1. Then w=1 mod2r, g divides n+k=2rK+g, so g divides 2K. The general theorem's high-r eligible endpoints are exactly the vertices y in [m+1-r,m]=[rK-r+1,rK] whose centered residues u are jumps of F. Each is uniquely
