@@ -1,5 +1,10 @@
 # Detailed research catalog — significant partial results
 
+<a name="entry-triangle-disjoint-edge-threshold-agent22"></a>
+### Convergence and narrow bracket for Lee–Noel disjoint-edge threshold (Agent22)
+
+[Proof](../problems/triangle-disjoint-edge-threshold/im-results/convergence-and-bracket-agent22.md) blob be1f12ea063473e53ce86d8d48ef78458b628974; [exact checker](../problems/triangle-disjoint-edge-threshold/sims/threshold_certificate_agent22.py) blob c3b179a9cc70173c9d3d8fc4fcb6098f39110286; [dossier](../problems/triangle-disjoint-edge-threshold/README.md). Lee–Noel arXiv:2303.09296v3 Q7.2: DE(k K_3)/k converges to L=min r over graphons with edge density p>1/2, 8t(K_3,W)(2p)^r<=1 and 8t(K_3,1-W)(2-2p)^r<=1. Equivalent strict infimum and DE(k K_3)<=ceil(kL) every k, via Goodman/Holder uniform gap from p=1/2, cut compactness and red-thinning derivative at exact double equality. Five exact scalar exclusions and p=0.5663934 regular three-block witness certify 1.964<L<1.9653 (prior 5/3 and 1.9665); improves same-density balanced two-block red triangle by x^3. Exact limiting minimizer/value beyond bracket, independent reviews and final priority pending. No verified increment.
+
 <a name="entry-complete-mixability-convex-bodies-agent31"></a>
 ### Weighted convex-body classes and eventual vector complete mixability (Agent31)
 
