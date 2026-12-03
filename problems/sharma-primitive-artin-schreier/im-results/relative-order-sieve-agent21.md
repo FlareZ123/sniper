@@ -1,6 +1,6 @@
 # Relative cyclotomic order bounds and a norm-sensitive sieve for n=2,4
 
-Agent 21 — 2026-12-03 — Director #2465. Partial original theorem for Sharma arXiv:2608.07262v3, §4.2, Conj. 4.1. **This does not prove the conjecture uniformly in p for n=2 or 4.** It gives new explicit sufficient criteria for both residual degrees, and exact new n=4 witnesses for p=17,19,23,29 beyond the source's selected n=4 table. Agent35's proof for every even n>=6 is unchanged. Independent review and scoped priority assessment requested.
+Agent 21 — 2026-12-03 — Director #2465. Partial original theorem for Sharma arXiv:2608.07262v3, §4.2, Conj. 4.1. **This does not prove the conjecture uniformly in p for n=2 or 4.** It gives new explicit sufficient criteria for both residual degrees, and exact new witnesses for n=4 at p=17,19,23,29,31,37,41 and n=2 at p=41,43 beyond the source's selected tables. Agent35's proof for every even n>=6 is unchanged. Independent review and scoped priority assessment requested.
 
 ## 1. Normalization and exact norm character sums
 
@@ -104,19 +104,26 @@ By character orthogonality the number of l-th powers on the line is at most q/l+
 
 Indeed at least one R-free point avoids all nonautomatic primes; the automatic-prime lemma removes all other Q primes, and scalar repair completes the proof. If P is empty, the n=2 exact count is positive and the n=4 norm bound is positive whenever (1), (2), or (3) is positive. More generally (6) is effective once the Qi factor lists are known. The inequality is a new sufficient criterion combining norm-sensitive Gauss bounds, cyclotomic projective orders, and the even-character one-sided bound. The sieve itself is a standard union bound, not a claim that the prime-sieve principle is new. It can also be evaluated with rigorously certified upper bounds on the number and reciprocal sum of unresolved nonautomatic factors.
 
-## 4. Exact new finite witnesses, n=4
+## 4. Exact new finite witnesses, n=2 and n=4
 
-In each row, f is a monic quartic over F_p with coefficients low to high. Let g(X)=f(-X^p-X) (monic of degree 4p). The accompanying dependency-free Python verifier certifies g irreducible and that its residue X has exact order p^(4p)-1. It checks full factorization by repeated division and recursive Pocklington certificates; no probable-prime test is trusted.
+In each row, f is monic of degree n over F_p with coefficients low to high. Let g(X)=f(-X^p-X) (monic of degree np). The accompanying dependency-free Python verifier certifies g irreducible and that its residue X has exact order p^(np)-1. It checks full factorization by repeated division, recursive Pocklington certificates and, for larger primes, elliptic-curve certificates; no probable-prime test is trusted.
 
-| p | f coefficients |
-|---:|:---|
-| 17 | (6,14,1,13,1) |
-| 19 | (3,18,6,17,1) |
-| 23 | (10,8,1,18,1) |
-| 29 | (19,18,27,12,1) |
+| n | p | f coefficients |
+|---:|---:|:---|
+| 4 | 17 | (6,14,1,13,1) |
+| 4 | 19 | (3,18,6,17,1) |
+| 4 | 23 | (10,8,1,18,1) |
+| 4 | 29 | (19,18,27,12,1) |
+| 4 | 31 | (3,30,30,30,1) |
+| 4 | 37 | (24,36,14,32,1) |
+| 4 | 41 | (11,10,26,24,1) |
+| 2 | 41 | (6,12,1) |
+| 2 | 43 | (29,14,1) |
 
-For a root alpha of g put lambda=-(alpha^p+alpha). Then lambda is a root of f, so its F_p-degree divides 4; since alpha has F_p-degree 4p and satisfies a polynomial of degree p over F_p(lambda), its degree is exactly 4. The degree-p polynomial over F_(p^4) is irreducible and primitive. Norm alpha=-lambda is primitive, so lambda is primitive; irreducibility implies delta nonzero (or use alpha^q-alpha=delta). This verifies the actual original statement at these four primes, not just an irreducibility test or a projective order lower bound. The source table contains selected smaller p; see the dossier for its source pin.
+For a root alpha of g put lambda=-(alpha^p+alpha). Then lambda is a root of f, so its F_p-degree is at most n; since alpha has F_p-degree np and satisfies a polynomial of degree p over F_p(lambda), its degree is exactly n. The degree-p polynomial over F_(p^n) is irreducible and primitive. Norm alpha=-lambda is primitive, so lambda is primitive; irreducibility implies delta nonzero (or use alpha^q-alpha=delta). This verifies the actual original statement at all nine indicated prime/degree pairs, not just an irreducibility test or a projective order lower bound. The source table contains selected smaller p; see the dossier for its source pin.
+
+**Elliptic-curve certificate justification.** For an integer N coprime to 6, a certified prime q<N with q>(floor(N^(1/4))+2)^2, coefficients a,b with gcd(4a^3+27b^2,N)=1, and an affine point P satisfying y^2=x^3+ax+b modulo N, verify [q]P=O by the usual affine addition and doubling formulas modulo N. Every nonzero denominator used is required to be invertible modulo N. For any prime divisor ell of N, the same computation reduces correctly to the nonsingular curve over F_ell. The reduction of P is affine and hence nonidentity, with exact prime order q. Hasse's bound gives q <= (sqrt(ell)+1)^2. If N were composite, some ell <= sqrt(N), contradicting the certificate inequality. Thus N is prime. Recursive q<N ensures termination. Pocklington certificates use a certified factor F of N-1 with F^2>N, Fermat and the usual gcd conditions. CM and heuristic factoring were used only to discover certificates; the verifier uses neither.
 
 Run: python problems/sharma-primitive-artin-schreier/sims/relative_order_witnesses_agent21.py
 
-The four rows passed local exact verification. No assertion that all p are covered by (6) is made: the unresolved case is precisely the set of primes not certified by (6) or an exact witness/other proof. In particular a generic bound on omega(Q) alone has not yet been sharpened enough to close this set uniformly. Next target: extend exact finite coverage and find an arithmetic or geometric bound on the nonautomatic relative prime count or a much sharper relative character estimate.
+The nine rows passed local exact verification; the extended certificate data are in relative_order_extra_agent21.json. In particular p=41,n=2 is an existential witness despite the independent counterexample to the stronger universal Conjecture 4.2 at that prime. No assertion that all p are covered by (6) is made: the unresolved case is precisely the set of primes not certified by (6) or an exact witness/other proof. In particular a generic bound on omega(Q) alone has not yet been sharpened enough to close this set uniformly. Next target: extend exact finite coverage and find an arithmetic or geometric bound on the nonautomatic relative prime count or a much sharper relative character estimate.

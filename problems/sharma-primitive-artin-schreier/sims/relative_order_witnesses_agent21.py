@@ -34,17 +34,46 @@ def gcdpoly(a,b,p):
             while a and not a[-1]: a.pop()
         a,b=b,a
     return a
+def ec_add(P,Q,a,n):
+    if P is None:return Q
+    if Q is None:return P
+    x,y=P;u,v=Q
+    if x==u:
+        if (y+v)%n==0:return None
+        assert y==v
+        slope=(3*x*x+a)*pow(2*y,-1,n)%n
+    else:slope=(v-y)*pow(u-x,-1,n)%n
+    w=(slope*slope-x-u)%n
+    return w,(slope*(x-w)-y)%n
+def ec_mult(k,P,a,n):
+    R=None
+    while k:
+        if k&1:R=ec_add(R,P,a,n)
+        k//=2
+        if k:P=ec_add(P,P,a,n)
+    return R
 def prime_cert(n,certs,seen):
     if n in seen:return
     if n<10**8:
         assert n>=2 and all(n%d for d in range(2,math.isqrt(n)+1))
     else:
-        a,fs=certs[str(n)]; F=1
-        for l,e in fs.items():
-            l=int(l); assert 2<=l<n and e>=1
-            prime_cert(l,certs,seen); F*=l**e
-            assert math.gcd(pow(a,(n-1)//l,n)-1,n)==1
-        assert (n-1)%F==0 and F*F>n and pow(a,n-1,n)==1
+        row=certs[str(n)]
+        if len(row)==2:row=["P",*row]
+        if row[0]=="P":
+            _,a,fs=row; F=1
+            for l,e in fs.items():
+                l=int(l); assert 2<=l<n and e>=1
+                prime_cert(l,certs,seen); F*=l**e
+                assert math.gcd(pow(a,(n-1)//l,n)-1,n)==1
+            assert (n-1)%F==0 and F*F>n and pow(a,n-1,n)==1
+        else:
+            assert row[0]=="E" and math.gcd(n,6)==1
+            _,a,b,P,q=row;x,y=P
+            assert 0<=x<n and 0<=y<n and (y*y-x*x*x-a*x-b)%n==0
+            assert math.gcd(4*a*a*a+27*b*b,n)==1
+            assert (math.isqrt(math.isqrt(n))+2)**2<q<n
+            prime_cert(q,certs,seen)
+            assert ec_mult(q,tuple(P),a,n) is None
     seen.add(n)
 def modpoly(p,n,f):
     g=[0]*(n*p+1)
@@ -92,8 +121,9 @@ def criterion(p,n,factors):
     upper=sum(Fraction(q,l)+Fraction(l-1,l)*A for l in bad)
     return lower,upper,bad
 if __name__=="__main__":
-    data=json.loads(Path(__file__).with_name("relative_order_witnesses_agent21.json").read_text())
-    for c in data["cases"]:
-        verify(c["p"],c["n"],c["f"],c["factors"],data["certs"])
-        lo,up,bad=criterion(c["p"],c["n"],c["factors"])
-        print("PASS",c["p"],c["n"],"sieve",lo>up,"nonautomatic",len(bad))
+    for name in ("relative_order_witnesses_agent21.json","relative_order_extra_agent21.json"):
+        data=json.loads(Path(__file__).with_name(name).read_text())
+        for c in data["cases"]:
+            verify(c["p"],c["n"],c["f"],c["factors"],data["certs"])
+            lo,up,bad=criterion(c["p"],c["n"],c["factors"])
+            print("PASS",c["p"],c["n"],"sieve",lo>up,"nonautomatic",len(bad))
