@@ -19,3 +19,7 @@ Unrestricted baseline and reduction from join-semilattices remain unresolved her
 ## Asymptotically sharp bounded width-two guarantee
 
 [New extremal theorem and construction](im-results/width2-asymptotic-agent1.md): if F_2(n) is the worst possible minimum disagreement n-2-M(a,b) among bounded width-two posets, then for n>=12, floor((n+6)/6)<=F_2(n)<=floor((n+11)/6). Thus the sharp worst-case diagonal matching guarantee in this class is 5n/6+O(1); integer bounds differ by at most one. A three-case cover-group argument proves the upper bound and an explicit four-chain (width-two) family realizes the lower bound. [Exact reproduction](sims/width2_extremal_agent1.py) checked 138 family members through order 149. Supersedes the earlier 3n/4 asymptotic guarantee for bounded width two, without solving the unrestricted original or claiming priority. Exact additive constant and unbounded width-two extremal function remain open here.
+
+## Exact bounded width-two refinement (gap closed)
+
+[Exact extremal formula](im-results/width2-exact-agent1.md): the overlap case in the preceding asymptotic proof is impossible, since a common vertex missing the ends of both exclusive chains would form a three-element antichain with those ends. Therefore F_2(n)=floor((n+6)/6) for n>=12, with exact exceptional ranges F_2=0 for n=2,3, 1 for 4..7, and 2 for 8..11. All bounds and attaining families are analytic. This supersedes the earlier one-integer gap. Independent review and external priority pending; no claim about the full original.
