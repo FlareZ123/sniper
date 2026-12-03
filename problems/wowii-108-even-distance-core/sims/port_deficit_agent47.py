@@ -59,6 +59,39 @@ def check(G, I, R=None):
             for i in inds:
                 assert g[j]-1 <= q[i,j]+q[j,i]+d[i]
     assert sum(x*(x-1) for x in g) <= (r-1+2*M)*sum(d)
+    O=sum(len(E[x]&I) for x in R)-a
+    e=[s-len(E[x]&I) for x in R]
+    assert sum(e)==delta-O and all(len(X[i])<=e[i] for i in range(r))
+    assert Q <= (r-1)*sum(d)+s*sum(e)
+    # Each virtual port has several labels, but its entire even budget is shared.
+    charged=defaultdict(set)
+    odd_charged=defaultdict(set)
+    budget={}
+    for j,T in enumerate(groups):
+        for v,inds in T.items():
+            budget[v]=sum(q[i,j] for i in inds)-(len(inds)-1)*(s-1)
+            assert budget[v]>=0
+            assert len({w for w in E[v]-I-{v} if any(G.has_edge(w,R[k]) for k in inds+[j])})<=budget[v]
+            i=inds[0]
+            u=p[j,i]
+            for w in T:
+                if w==v: continue
+                if not G.has_edge(v,w):
+                    assert w in E[v] and w not in charged[v]
+                    charged[v].add(w)
+                elif w in E[u]:
+                    assert w not in charged[u]
+                    charged[u].add(w)
+                else:
+                    assert w in X[i] and w not in odd_charged[i]
+                    odd_charged[i].add(w)
+    assert all(len(W)<=budget[v] for v,W in charged.items())
+    assert all(len(W)<=e[i] for i,W in odd_charged.items())
+    assert sum(x*(x-1) for x in g)+(r*(r-1)-sum(g))*(s-1)<=Q+sum(e)
+    if r>=2:
+        mu=min(g*(g-1)+(r-1-g)*(s-1) for g in range(1,r))
+        K=max(M+1,2*(r-1))
+        assert r*mu<=K*delta
     if s > 1:
         L = max(0, Fraction(r*(r-1)) - Fraction(2*M*delta,s-1))
         assert L*L <= r*(2*(r-1+2*M)*delta+r*(r-1))
@@ -97,6 +130,17 @@ def upper(M):
     return best
 
 
+def upper_shared(M):
+    best=M
+    for r in range(2,M+1):
+        s=M-r+1
+        g=min(r-1,max(1,s//2))
+        mu=g*(g-1)+(r-1-g)*(s-1)
+        K=max(M+1,2*(r-1))
+        best=max(best,r*s-(r*mu+K-1)//K)
+    return best
+
+
 def main():
     N=0
     for G in nx.graph_atlas_g():
@@ -120,6 +164,6 @@ def main():
     print('port families',N,'PASS')
     for M in [10,20,50,100,200,500,1000,2000]:
         U=upper(M)
-        print(M,U,U/(M+1)**2)
+        print(M,U,U/(M+1)**2,upper_shared(M),upper_shared(M)/(M+1)**2)
 
 if __name__=='__main__': main()
