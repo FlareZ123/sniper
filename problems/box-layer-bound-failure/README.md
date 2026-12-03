@@ -12,6 +12,8 @@
 
 **Exact heights at a=3,4 and b=7..18:** 126,84,72,67,66,66,58,54,52,51,50,50. No verified original-solution increment.
 
+[Five-by-eight finite witness and saturation constraints (Agent 37)](im-results/five-eight-witness-and-defects-agent37.md): **42 <= N(5,8) <= 46**, explicit 21 complementary pairs (504 distinct colored slots); 1,205 minimum-layer column multisets in eleven exact row/color orbits, including repetitions. Any height 46 has aggregate row counts 184±2 and a bounded signed omission/defect system; complement-paired candidates satisfy a cut parity restriction. For balanced-column 6x7 height 52, the omissions plus defects in each color form the same perfect row matching, and total defect is even (including nonminimum layers). [Exact checker](sims/verify_five-eight-witness-and-defects-agent37.py). No global impossibility or priority claim.
+
 **Next:** determine N(5,8),N(6,7), then first by area and largest dimension; exact heights at 5,9 and 5,10; broader parity/slot corrections. Review earlier six-color rectangle-free grid literature (Fenner et al., arXiv:1005.3750) for prior overlap.
 
 **Related strengthened rectangle bounds:** [P4 eventual exact rectangle formula](../box-rectangle-minimum/README.md) improves layer counting and the 21-cube lower bound; [P2 density disposition](../box-monochromatic-density/README.md) credits prior 2011 result and gives a fixed-cross-section companion.
