@@ -82,6 +82,8 @@ Follow the full [portfolio and results maintenance guide](docs/portfolio-and-res
 
 [Large canonical index reads by immutable Git blob](docs/research-lookup.md#large-canonical-index-reads-by-immutable-git-blob): hash-check large portfolio and catalog text without depending on the Contents API inline-text response; use bounded existing locators.
 
+[Revision-pinned review navigation and cached index sessions](docs/research-lookup.md#reuse-one-verified-index-snapshot-across-review-lookups): locate exact catalog anchor backlinks and reuse verified canonical text across repeated lookups.
+
 ## Proof revision checks
 
 [Review-pin audit](docs/research-lookup.md#proof-revision-checks): independent review applies to the actual proof/certificate blobs inspected, not later contents. A mismatch is a revision handoff, not automatic rejection or a change to the verified count.
