@@ -73,4 +73,4 @@ Exact code: [mixed13_agent11.cpp](../sims/mixed13_agent11.cpp), blob ed330d32f7e
 
 Complete replay: mode 0, 9 orbits, PASS 12996 row nodes; mode 1, 12 orbits, PASS 12372; mode 2, 9 orbits, PASS 1431; mode 3, 9 orbits, PASS 493. Total 27292 row nodes. The earlier disjoint-binary certificate independently reports PASS 139778 final equality/deletion nodes; its proof covers the last profile. The elementary graph classification closes every possible strict counterexample at N=13.
 
-New complete finite-N companion theorem (together with earlier work, N<=13). Independent review and scoped external priority pending. The unrestricted nonlinear exponent and original P4.2 are unresolved; no verified-original increment.
+New complete finite-N companion theorem (together with earlier work, N<=13); superseded by [the general solver through N=15](support-frontier-agent11.md). Independent review and scoped external priority pending. The unrestricted nonlinear exponent and original P4.2 are unresolved; no verified-original increment.
