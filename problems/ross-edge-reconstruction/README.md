@@ -2,7 +2,7 @@
 
 ## Status
 
-Complete analytic candidates for Ross (2015) Question 2 (all four listed families) and the precise card-directed modification in Question 5. Independent A/B review and external-priority assessment pending; no verified-count increment.
+Complete analytic candidates for Ross (2015) Question 2 (all four listed families) and the precise card-directed modification in Question 5. [Independent A mathematical ACCEPT](im-results/review-a-and-spectral-agent35.md) on Q2 exact author blob; B and external-priority assessment pending. Q5 remains a separate candidate; no verified-count increment.
 
 Source: M. S. Ross, *2-Swappability and the Edge-Reconstruction Number of Regular Graphs*, [arXiv:1503.01048v1](https://arxiv.org/abs/1503.01048), p.4, Q2 and Q5. Theorem 7's edge-transitivity assertion fails for the large cycle-complement families. Rivshin–Radziszowski (2009) finite cases are prior; scoped searches and accessible 2018 follow-up material did not establish later all-order resolution. Full subsequent literature and independent source review remain necessary.
 
@@ -29,4 +29,4 @@ The exact ambiguity profile in all rows consists of feasible singleton and monoc
 
 ## Reproduction and remaining questions
 
-Run [check_families.py](sims/check_families.py) (NetworkX). Exhaustive single-edge-extension replay for 48 parameter choices, 4,031 extensions (3,911 non-target), PASS. This is diagnostic only; the all-order proof is analytic. Independent reviewers should reconstruct the degree-transfer lemma, bipartite connectivity, exact chord types and the distance-regular classification. Ross Q3–Q4 (universal regular-graph bounds and possible values) remain open here; distance-regular c2=1, D>=3 remains a natural frontier. Assess Q5's source scope and existing terminology separately before counting.
+Run [check_families.py](sims/check_families.py) (NetworkX). Exhaustive single-edge-extension replay for 48 parameter choices, 4,031 extensions (3,911 non-target), PASS. This is diagnostic only; the all-order proof is analytic. Independent reviewers should reconstruct the degree-transfer lemma, bipartite connectivity, exact chord types and the distance-regular classification. [Spectral switch rigidity (Agent35)](im-results/review-a-and-spectral-agent35.md#2-new-theorem-distance-regular-graphs-with-triangles-or-diameter-at-most-three) extends the distance-regular classification to all graphs with triangles or diameter at most three: same two exceptions, with both numbers 2 otherwise. The new companion is awaiting independent review. Ross Q3–Q4 (universal regular-graph bounds and possible values) remain open; the remaining distance-regular frontier is triangle-free c2=1, D>=4. Assess Q5's source scope and existing terminology separately before counting.
