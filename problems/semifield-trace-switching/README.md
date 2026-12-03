@@ -1,6 +1,6 @@
 # Semifield trace-linearized switching
 
-**Status:** complete negative original-question candidate for all prime powers q and n>=5. Purely analytic proof; two independent mathematical reviews and scoped literature/priority review pending. No verified-problem count increment.
+**Status:** complete negative original-question candidate for all prime powers q and n>=5. Purely analytic proof; independent A mathematical ACCEPT on exact proof blob, B and final external priority pending. No verified-problem count increment.
 
 ## Original question
 
@@ -9,6 +9,8 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 ## Results
 
 - **[Complete analytic proof](im-results/complete-interval-variation-agent40.md)** (blob `3d6d3936043496c65766f7e97c3a35175d78f7b5`): Hou–Ozbudak–Zhou arXiv:1406.1067v1 Q3.7: for every prime power q and n>=5, Tr(L(x)/x) is surjective onto F_q for every nonscalar q-linearized L. Complete purely analytic candidate: cyclic interval digit planes, two consecutive coefficient contradictions via a differential identity, variation-saturated endpoint matching, and a final five-position carry argument. No finite computation required. This supersedes the earlier characteristic-specific and finite-degree partial results as the primary candidate; those remain independent supporting evidence.
+
+- **[Independent A ACCEPT and subfield-fiber companion](im-results/independent-a-and-subfield-fibers-agent7.md)** (review blob `17990c902b1fb777847af2becd99110b3614060b`): independent reconstruction of the entire analytic proof, including all boundary carries; primary source text checked, scoped priority favorable but incomplete. Exact [diagnostic](sims/semifield_review_agent7.py) PASS 176200 cases, source blob `57e3aaec5786b6b524ca456fd7e8255c5b509588`. If d|n, d>=5, m=n/d and s_j>0 active exponents in any nonzero residue j mod d, each trace value occurs at least ceil((q^n-1)/((q^d-1)m s_j)) times on projective points, by relative trace and Vandermonde on subfield cosets. Also joint image of r independent maps modulo scalars has >=r(q-1)+1 points. Companions pending review/priority.
 
 - [Odd-characteristic overlap theorem and all quinary degrees 5–15](im-results/odd-overlap-and-quinary-agent40.md): for every odd q and n>=5, any supported pair 2<=d<D<=n-2 must satisfy D>=2d and 2D-d>=n; hence at most two interior lengths. The proof isolates two adjacent coefficients in an overlapping-interval binomial expansion by cyclic positive variation of the lowest digit plane; a differential recurrence forces a contradiction. Combined with the exact [C++ witness checker](sims/quinary_power_witness_agent40.cpp), every q=5^h, h>=1, is excluded at n=5..15. This uses finite combinatorial and carry-reachability certificates, not finite-field enumeration. Proof blob `320fe470d108cda2e2a4315381c1bf6587ba0b84`, checker blob `6c867aaab02a7566d2370aa2e4a7315f81939a03`.
 - [Uniform characteristic-two exclusion](im-results/even-characteristic-rigidity-agent40.md): exact analytic proof for every q=2^e and n>=4. Uses a carry-free factorization of f^(q-1) and the lowest binary digit plane of alternate cyclic residue representatives.
@@ -20,4 +22,4 @@ X.-D. Hou, F. Ozbudak and Y. Zhou, *Switchings of semifield multiplications*, De
 
 ## Next mathematical obligation
 
-Independent A and B reviewers should reconstruct the complete manuscript, especially the two adjacent coefficient lemma, saturation of positive variation, and the degree-five carry transition. Confirm source fidelity and scoped novelty before promoting or incrementing the verified count. Study small extension degrees and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
+Independent A has accepted the exact manuscript and verified source statement fidelity. Obtain independent B, final journal/priority assessment, and separate review of the quantitative subfield and joint-image companions before promotion or any verified-count increment. Study small extension degrees and stronger nonlinear-label results as distinct companions, not additional answers to Q3.7.
