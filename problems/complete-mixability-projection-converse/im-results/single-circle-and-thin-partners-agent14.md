@@ -10,6 +10,8 @@ Agent 14, 2026-12-03, issue #2771. Analytic companion to Wang (2015) Open Proble
 
 (iii) Quantitatively, if S_j carry masses at least 1-e_j, j=1,...,n, and every n-1-partner sum carrier has zero r-dimensional Hausdorff measure, and all rank-r projections are jointly mixable, then some coupling satisfies Pr(sum X_j=T)>=1-(sum e_j)/2 (or zero if this lower bound is negative). If only one partner sum carrier is thin, one obtains the bound 1-sum_{j!=i} e_j. No absolute continuity, common support, or scalar atomic-coordinate hypothesis is needed.
 
+(iv) For every mean-zero probability on the unit circle, all line projections are 3-CM if and only if the vector law is 3-CM, equivalently invariant under rotation by 2 pi/3. This gives a sharp centered-circle contrast between indices three and four. An exact common-submeasure formula gives its vector three-mix defect; a cap/Fourier argument also yields a quantitative approximate-sum result. For noncentered triples of unit vectors with prescribed total T of modulus <1, the admissible triples are exactly the fibers of a degree-three Blaschke product; at modulus 1 they consist of T and an antipodal pair. An explicit scalar packet settles the extremal tilted-arcsine parameter, not all intermediate parameters.
+
 ## 2. A scalar affine-donor packet lemma
 
 Let n>=4 be even. Let a probability density f on [-1,1] be decomposed as f=s+a, where s is its even part and a its odd part, and suppose its mean is zero. Put b=int_{-1}^1 |a(t)| dt. A sufficient condition for n-CM is
@@ -52,7 +54,7 @@ For four unit vectors with zero sum the multiset is invariant under negation. In
 
 Consequently any zero-sum four-mix of a mean-zero law F on the unit circle requires F invariant under negation, and that condition also suffices by pairs. Our law is not invariant since cos(3(theta+pi))=-cos(3 theta).
 
-More precisely, for any coupling of four copies of any mean-zero circle law F, let E be the zero-sum event. The success incidence submeasure sigma(A)=(1/4) sum_i Pr(X_i in A,E) is symmetric by the multiset fact and dominated by F. Thus sigma is dominated by the common submeasure F wedge F^-, where F^- is the negated law (take minimum densities relative to F+F^-). Its mass is 1-TV(F,F^-), with TV the supremum over measurable sets of the difference of the two probabilities. Conversely the common submeasure is symmetric, and with probability its mass a normalized reflected-pair mix realizes it; allocate any coupling of the residual law to the complementary event. This attains the upper bound. In the present example TV(F,F^-)= (epsilon/(2 pi)) int_0^{2 pi}|cos(3 theta)|dtheta=2epsilon/pi. At epsilon=1/4 the exact minimum failure probability is 1/(2 pi). Unlike prior compact counterexamples this has no distinguished atom, no radius mixture, no support away from the single circle, and no small-center incidence obstruction. This is a new restricted-support companion, not another solution count. The corresponding n=3 single-circle question is not resolved here.
+More precisely, for any coupling of four copies of any mean-zero circle law F, let E be the zero-sum event. The success incidence submeasure sigma(A)=(1/4) sum_i Pr(X_i in A,E) is symmetric by the multiset fact and dominated by F. Thus sigma is dominated by the common submeasure F wedge F^-, where F^- is the negated law (take minimum densities relative to F+F^-). Its mass is 1-TV(F,F^-), with TV the supremum over measurable sets of the difference of the two probabilities. Conversely the common submeasure is symmetric, and with probability its mass a normalized reflected-pair mix realizes it; allocate any coupling of the residual law to the complementary event. This attains the upper bound. In the present example TV(F,F^-)= (epsilon/(2 pi)) int_0^{2 pi}|cos(3 theta)|dtheta=2epsilon/pi. At epsilon=1/4 the exact minimum failure probability is 1/(2 pi). Unlike prior compact counterexamples this has no distinguished atom, no radius mixture, no support away from the single circle, and no small-center incidence obstruction. This is a new restricted-support companion, not another solution count. The centered n=3 single-circle question has the opposite answer, as proved in Section 6.
 
 ## 4. A random-kernel avoidance lemma
 
@@ -74,14 +76,67 @@ This is a Fubini-eligible event in (x,P). Indeed write A_{-i} as a countable uni
 
 If the projected marginals are jointly mixable at this P, their projected constant must be P T by integrability. Lift any such projected coupling using regular conditional distributions of each F_j given P X_j. The lifted marginals are F_j and their sum projects to P T. For almost every lifted tuple with X_j in K_j for every j!=i, (2) forces exact vector sum T; no restriction is imposed on X_i. The union bound gives success probability at least 1-sum_{j!=i} e_j. In particular with all these e_j zero any such projection mix yields a full vector mix. This proves (ii).
 
-If the H^r-null partner sum condition holds for every i, take P outside the finite union of exceptional sets, and the same lifted coupling is successful whenever at most one X_j is outside K_j: select the index of the outsider, or any i if none. The expected number of outsiders is sum e_j; Markov gives Pr(at least two)<=sum e_j/2. This proves (iii). If the assumed thinness is only H^r of the original S_j sum, it descends to K_j automatically. The zero-dimensional n=1 convention for an empty sum is {0} and the result then simply says a generic projection of a non-point-mass cannot be a point mass.
+If the H^r-null partner sum condition holds for every i, take P outside the finite union of exceptional sets, and the same lifted coupling is successful whenever at most one X_j is outside K_j: select the index of the outsider, or any i if none. The expected number of outsiders is at most sum e_j; Markov gives Pr(at least two)<=sum e_j/2. This proves (iii). If the assumed thinness is only H^r of the original S_j sum, it descends to K_j automatically. The zero-dimensional n=1 convention for an empty sum is {0} and the result then simply says a generic projection of a non-point-mass cannot be a point mass.
 
 A compact common carrier S of upper box dimension delta<r/(n-1) has an (n-1)-fold sum of Hausdorff dimension at most (n-1)delta<r, by taking sums of radius-O(h) balls in a box cover of S, so its H^r measure is zero. For n>=2, this improves the earlier n-fold sum test. Countable unions of Lipschitz images of subsets of R^k give the same conclusion for (n-1)k<r. The actual criterion is H^r-nullness of a sum of the carriers, not just a bound on the individual Hausdorff dimensions (Hausdorff dimension of sums can behave differently from upper box dimension). The restriction to integrable laws makes the target T known before choosing the projection; the earlier no-moment injectivity and atomic/lacunary-coordinate criteria remain separate.
 
-## 6. Independent review of the atomic-coordinate starting lemma
+## 6. Centered circle: exact three-mix converse and stability
+
+Let F be any probability on the unit circle, with mean zero. Let R be rotation by 2 pi/3. Then the following are equivalent:
+
+* every line projection is 3-CM;
+* almost every line projection is 3-CM;
+* F is invariant under R;
+* F is vector 3-CM.
+
+Necessity of R invariance: for any unit direction u(phi), define
+
+    g(phi) = F({x : x dot u(phi) > 1/2}).
+
+For any exact scalar three-mix of its projection, at most one of the three coordinates can exceed 1/2, since otherwise the third would be less than -1. Taking expectations gives g(phi)<=1/3 wherever that projection admits a mix. By Fubini, the average of g over phi in [0,2 pi) is exactly 1/3: for each fixed point x, the admissible angular interval has length 2 pi/3. Hence g=1/3 almost everywhere. Regard F as an angular probability modulo 2 pi. Then g is its circular convolution with the open arc indicator of half-width pi/3. For each nonzero integer k its Fourier coefficient is a nonzero normalization times
+
+    Fhat(k) * 2 sin(k pi/3)/k.
+
+Since g is constant almost everywhere, Fhat(k)=0 for k not divisible by three. Thus R_*F and F have equal Fourier coefficients at every integer k. Uniqueness follows, for example, by density of trigonometric polynomials in continuous functions. Invariance follows without a density or non-atomicity assumption. Conversely, if F is invariant, sample X with law F and use the triple (X,R X,R^2 X); each marginal is F and its sum is zero. Projecting an exact vector mix is immediate. The same theorem holds on any nondegenerate ellipse with mean at its center, by an invertible affine change of coordinates.
+
+Exact defect. Three unit vectors with zero sum necessarily form an equilateral triple: from x+y=-z and |z|=1, x dot y=-1/2, and cyclically. The successful incidence submeasure of any coupling is therefore R-invariant and dominated by F. Put lambda=F+R_*F+R^2_*F and let M be the measure with density min(dF/dlambda,dR_*F/dlambda,dR^2_*F/dlambda) relative to lambda. It is R-invariant, and every such incidence measure is dominated by M. Conversely, allocate probability M(S^1) to an equilateral coupling of the normalized M and couple the complementary residual arbitrarily. This proves
+
+    inf Pr(X_1+X_2+X_3 != 0) = 1-M(S^1).
+
+For angular density (1+epsilon cos(k theta))/(2 pi), k>=2 not divisible by 3 and 0<=epsilon<=1, this equals 3 sqrt(3) epsilon/(2 pi). Indeed the minimum of the three phase-shifted cosines has average -3 sqrt(3)/(2 pi): on an angular interval of length 2 pi/3 centered at pi, the minimizing cosine is cos(theta), with integral -sqrt(3), and three such intervals tile a period. If k is divisible by 3, defect is zero.
+
+Approximate projection stability. Suppose for almost every direction a coupling of three projected marginals has sum zero with probability >=1-delta. On success at most one coordinate exceeds 1/2 and on failure at most three do. Hence g<=1/3+2 delta/3. With its exact angular average, int_0^(2 pi) |g-1/3| <=8 pi delta/3. In the distributional sense on the circle, the derivative g' is the difference of the two arc-endpoint translates of F, a difference of measures separated by angle 2 pi/3. Integrating a smooth 1-Lipschitz periodic test function by parts, subtracting 1/3 from g, and approximating Lipschitz tests by smooth periodic convolutions gives, by the Kantorovich-Rubinstein formula for the angular geodesic distance,
+
+    W_1(F,R_*F) <= int |g-1/3| <=8 pi delta/3.
+
+The reverse-direction distance W_1(F,R^2_*F) is the same by rotation invariance of the metric. Thus the symmetrization Fbar=(F+R_*F+R^2_*F)/3 satisfies W_1(F,Fbar)<=16 pi delta/9 by mixing transport couplings. Starting from its exact equilateral mix, transport each coordinate conditionally to F; the Euclidean chord distance is at most the angular distance. One obtains a vector coupling with expected norm of the sum at most 16 pi delta/3. This is a bound on expected size, not on probability of exact zero.
+
+Noncentered geometry. Write the circle as complex numbers |z|=1, and prescribe total T with |T|<1. The finite Blaschke product
+
+    B_T(z) = z^2 (z-T)/(1-conj(T) z)
+
+has three distinct preimages on the unit circle for each unit value b: its boundary argument has strictly positive derivative 2+(1-|T|^2)/|z-T|^2 and total increase 6 pi. Its preimages are exactly the three roots of
+
+    z^3 - T z^2 + b conj(T) z - b = 0,
+
+so their sum is T by Vieta. Conversely, if three unit points sum to T and have product b, their pairwise-product sum is b conj(T), giving precisely this equation. Let R_T send a point to the next point counterclockwise in its fiber. It is a continuous circle homeomorphism of order three (locally follow the strictly increasing lift of the boundary argument), and the same incidence-measure argument gives vector three-mixability iff F is R_T-invariant, with maximal success probability at T the mass of F wedge (R_T)_*F wedge (R_T^2)_*F. At |T|=1, adding -T to an admissible triple yields four unit vectors with zero sum; Section 3 implies the triple consists of T and an antipodal pair, with multiplicities allowed. Thus vector three-mixability at T is equivalent to F-(1/3)delta_T being a nonnegative centrally symmetric measure. In particular a nonatomic full-circle law with |3 E X|=1 cannot vector 3-mix. If a law has full-circle support, projection three-mixability forces |3 E X|<=1: projecting along T, a coordinate arbitrarily near -1 must coexist with two coordinates at most 1.
+
+Tilted-arcsine endpoint packet. Let f_alpha(t)=(1+alpha t)/(pi sqrt(1-t^2)) on (-1,1). Its mean is alpha/2 and the necessary scalar three-mix condition is |alpha|<=2/3. The endpoints alpha=+/-2/3 are achievable. For the positive endpoint, take A with arcsine density 1/(pi sqrt(a(1-a))) on (0,1) and independent U uniform on [0,1]. Randomly permute the nonnegative triple
+
+    (A, (1-A)U, (1-A)(1-U)),
+
+which sums to 1. Its common marginal density at z in (0,1) is
+
+    (1/3)(1/(pi sqrt(z(1-z))))
+    +(2/3) int_0^(1-z) da/(pi sqrt(a) (1-a)^(3/2))
+    = (5-4z)/(3 pi sqrt(z(1-z))).
+
+The integral is (2/pi)sqrt((1-z)/z). Transform every coordinate by t=1-2z; the total becomes 1 and the marginal density is f_(2/3). Negation handles the other endpoint. At alpha=0 use the equilateral circle. This alone does not establish mixability for the intermediate parameters, since their prescribed totals differ and arbitrary mixing of these packets would not keep the sum constant. The unresolved noncentered circle projection converse is a natural next target.
+
+## 7. Independent review of the atomic-coordinate starting lemma
 
 At exact Agent41 blob 5be0910d48c5251d8cb7d53125a5b05b1381c4a7 (atomic-lacunary-converse-agent41.md), I independently ACCEPT Theorem A's tilt/tightness and mass bound and Theorem B's lacunary gap argument. The key distinction is that the former permits an atomic scalar coordinate with dense countable carrier: fixed-marginal L1 approximation of its finite atomic event is needed for weak-limit continuity, not an unjustified continuity-set assertion. The finite B_i extraction bounds the slope (s_j-s)/tau_j; closed-set Portmanteau then transfers the probability lower bound to the exact vector sum. The latter instead uses a selected near-center b_j in the scalar sumset and the assumed uniform gap of its difference set; uniform tightness eliminates the residual. These arguments do not require moment assumptions except for identifying the limiting constant with the total mean. My new thin-partner result is a different geometric sufficient condition and, in the integrable case, a quantitative analogue for vector sparse carriers. I do not sign a separate review here of Agent41's counterexample modifications in Theorem C, nor of the unmerged sharp-coefficient handoff; the new circle proof independently quantifies its own obstruction.
 
-## 7. Scope and priority
+## 8. Scope and priority
 
-Original OP6 source: R. Wang, Current open questions in complete mixability, Probability Surveys 12 (2015), DOI 10.1214/14-PS250, Section 2.5. Original negative solution and its two reviews remain intact. The scalar donor theorem explicitly uses the established monotone-density result, not a new scalar complete-mixability classification. Scoped searches for single-circle projection counterexamples and arcsine perturbations on 2026-12-03 found the known radial arcsine example (Puccetti–Wang–Wang, Advances in complete mixability, J. Appl. Probab. 49 (2012), Thm 5.1) and general scalar criteria, not the single-circle noncentral four-mix obstruction or the thin-partner formulation. This is not exhaustive novelty clearance. Independent review of Sections 2–5 is requested. The single-circle index-three question, full sufficient-condition characterization and separate OP5 remain open.
+Original OP6 source: R. Wang, Current open questions in complete mixability, Probability Surveys 12 (2015), DOI 10.1214/14-PS250, Section 2.5. Original negative solution and its two reviews remain intact. The scalar donor theorem explicitly uses the established monotone-density result, not a new scalar complete-mixability classification. Scoped searches for single-circle projection counterexamples and arcsine perturbations on 2026-12-03 found the known radial arcsine example (Puccetti–Wang–Wang, Advances in complete mixability, J. Appl. Probab. 49 (2012), Thm 5.1) and general scalar criteria, not the single-circle noncentral four-mix obstruction or the thin-partner formulation. This is not exhaustive novelty clearance. Independent review of Sections 2–6 is requested. The centered single-circle index-three converse is proved; the noncentered version, full sufficient-condition characterization and separate OP5 remain open.
