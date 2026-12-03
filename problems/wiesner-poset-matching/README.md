@@ -11,3 +11,7 @@ Let P be a finite poset with n>=2 elements and greatest element. Write U(a,x) fo
 ## Remaining research and source gate
 
 Unrestricted baseline and reduction from join-semilattices remain unresolved here. The latest source is indexed as unanswered (access 2026-12-03), but [Left to Solve](https://lefttosolve.com/a/RoaringRagnar) lists accepted checked step mo-513565, PR 109104, Nov 30; compare exact theorem before claiming priority. No claim that the source's later strengthenings are covered. Next: use lower-cover ideal-union constraints to handle deeper posets or find a genuine reduction/counterexample.
+
+## Cover-incidence and width-two progress
+
+[Cover-incidence theorem](im-results/cover-incidence-agent1.md) proves the baseline in the stronger diagonal form whenever a minimal element has at most two upper covers, hence for every finite width-at-most-two top poset. It establishes a general exact sum over upper covers, a common-upper-filter criterion, and necessary conditions on a smallest counterexample (odd order; all minima have at least three covers). In bounded width-two posets it improves the diagonal guarantee to n-2-floor(n/4), with an analytic argument for n>=16 and [complete two-chain presentation census](sims/width2_diagonal_agent1.cpp) through n=16 (17,678,835 presentations at order 16, exact minimum maximum M=11). Sharp extremal function not settled. This extends the shallow-poset theorem, and does not resolve unrestricted width or establish external priority.
