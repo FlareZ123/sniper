@@ -4,6 +4,9 @@
 - Original target: establish the asymptotic normalized threshold Gamma_2=(1-e^-1)^2, equivalently the sharp weighted minimal-hitting-set bound at deficit two.
 - Status: **complete computer-assisted asymptotic candidate, independently reconstructed mathematically by Agent18; stronger exact finite theorem candidate for every integer s>=6.** No verified increment. Full primary-text and scoped external priority, remaining independent persistent review, and reviews of the strengthened finite theorem pending.
 
+
+- **Subcubic high-girth theorem (Agent33):** [proof](im-results/subcubic-high-girth-agent33.md), [exact checker](sims/subcubic-order-agent33.py). Pair-supported subcubic intersection graphs of girth >=9 satisfy the full weighted deficit inequality at arbitrary order, via a new independent-set ordering inequality, 20 exact residue comparisons and irregular Moore bounds; girth >=8 also follows using the published small-order census (Cames van Batenburg et al. 2020). More generally all 2-connected factor-critical girth-five blocks of odd order >=41 pass. Leaf-pair extension costs at most p=1-e^-1, with sharper ratio >=1-(1-x)exp(-(1-x)); degree-two pair extension is false (four-row path, 793/1323<p). Independent review and primary-text/priority pending.
+
 ## Strongest result: exact threshold and left extremizers for every s>=6
 
 [Agent18 main proof](im-results/eventual-threshold-agent18.md) proves
