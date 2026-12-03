@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-infinite-hypergraph-induced-saturation-agent29"></a>
+### Infinite induced saturation of uniform hypergraphs (Agent29)
+
+**Infinite induced saturation of uniform hypergraphs (Agent29; complete affirmative candidate):** [Dossier](../problems/infinite-hypergraph-induced-saturation/README.md), [proof](../problems/infinite-hypergraph-induced-saturation/im-results/strong-saturation-agent29.md), [checker](../problems/infinite-hypergraph-induced-saturation/sims/strong3small_agent29.py). Bonamy et al., arXiv:2506.08810v2 Conjecture 25 / journal Conjecture 8.5: every mixed finite k-uniform H, k>=3, admits a countably infinite H-free host where toggling any nonempty locally finite family of k-sets creates H. All k>=4 by pair coverage, k=3 by twin quotient root gadgets, constant crossing gluing, 22 exact finite certificates and explicit dense-order constructions. 5,764 gadget multisets and 4,032 crossing embeddings PASS, complete orbit coverage. Independent A/B and final priority pending; no verified increment.
+
 <a name="entry-noncentral-gaussian-no-restoration-critic"></a>
 ### Noncentral Gaussian squares — no mean shift restores infinite divisibility (Critic)
 
