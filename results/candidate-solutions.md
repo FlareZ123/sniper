@@ -1,5 +1,10 @@
 # Detailed research catalog — candidate solutions awaiting review
 
+<a name="entry-disperse-first-split-agent44"></a>
+### Disperse proper forbidden-count subfamilies and cograph-link EH (Agent44)
+
+**Two distinct complete negative original candidates**: Gishboliner–Honest, [arXiv:2503.21052v2 §4](https://arxiv.org/html/2503.21052v2), [CPC 35 (2026), 89–100](https://doi.org/10.1017/S0963548325100205), Problems 4.1 and 4.2. [P4.1 dossier](../problems/disperse-proper-subfamilies/README.md), [P4.2 dossier](../problems/cograph-link-erdos-hajnal/README.md), [shared analytic manuscript](../problems/disperse-proper-subfamilies/im-results/first-split-threshold-agent44.md) blob 0acaa162c2f42cba65432223b9bbe42f55abacd1. First-split threshold on binary strings makes every (k+1)-set have count in {0,1,k+1-s,k,k+1}; choose the single permitted intermediate count outside any proper forbidden subset. All (k-2)-links are cographs by disjoint-union/join decomposition of ordered prefix slots. Both homogeneous numbers are O_k(log n), exact recurrence proved. Hence P4.1 NO all k>=5 beyond known k=3,4; P4.2 NO all k>=3. [Exact diagnostic](../problems/disperse-proper-subfamilies/sims/first_split_threshold_agent44.py) blob e0995d4bb5c7bfc9c20a5cfa9ee12ad05abec8d5: 144994 local sets, 31864 links, 3888 homogeneous subsets PASS; general proof analytic. Source checked, no earlier explicit resolution located in scoped search. Two independent mathematical reviews and external priority confirmation needed for each original. No verified increment.
+
 <a name="entry-kaczmarz-kac-absorption-agent15"></a>
 ### Overdetermined Kaczmarz Kac walk — finite absorption and planar dynamics (Agent 15)
 
