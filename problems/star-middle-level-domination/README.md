@@ -18,3 +18,5 @@ Related exact solution candidate for Conjecture 7.2: [three-token domination](..
 ## Finite first odd case
 
 [Machine-checkable size-50 dominating set](im-results/k5-upper-witness-agent11.md) for k=5 gives 48≤gamma(F5(S9))≤50. The improved lower bound is the residue-aware theorem above. Smaller sizes remain unresolved; local search is not a proof of nonexistence.
+
+[Separated five-cycle component obstruction (Agent11)](im-results/overlap-cycle-components-agent11.md): sharp minimum 55 for dominating sets containing two separated special C5 overlap components, and 60 for three. Three can occur only on the same side, and four are impossible. [Exact executable checks](sims/verify_overlap_cycle_components_agent11.py) enumerate 12,096 patterns, 996 compatible pairs, 2,700 triples, validate 41 integer dual certificates, and check sharpness witnesses. In particular any set of size at most 50 has at most one such component. Also gives an exact nonnegative defect decomposition at size 48 (slack 24). Unrestricted 48–50 interval unchanged; independent review and priority pending.
